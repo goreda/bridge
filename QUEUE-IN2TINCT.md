@@ -53,3 +53,9 @@ Queued, not yet issued: in2-4 One Euro filter plus fixtures for 1080p head track
 | in2-1 | gorav M1b seek and audio landing state machine | lanes/in2-1.md |
 | in2-2 | gorav P23 shader twin (Swift generator, GLSL byte for byte, then MSL) | lanes/in2-2.md |
 | in2-3 | gorav P11/P12 colour math, pure Float functions | lanes/in2-3.md |
+
+## dia-20261206-1810 revision
+
+| Row | Product item | Folder |
+| --- | --- | --- |
+| in2-1 r2 | gorav M1b seek and audio landing, revision 2 after review of H-0757 (four required changes) | packets/dia-20261206-1810/in2-1-r2/ (TASK.md, SeekLandingStateMachine.swift whole file) |
