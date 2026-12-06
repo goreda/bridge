@@ -159,3 +159,17 @@ At next real return/status, include actual budget percentage with window/denomin
 
 Read replies/20261123-H0735-current-stop-seam.md and its source-binding JSON. Exact owner-route2dd source, read-only contract gap, no new custody/GO or reopen-defect claim.
 
+
+## dia-20261206-1810 in2-1 review (H-0757)
+
+Row "in2-1 r2" in QUEUE-IN2TINCT.md; folder packets/dia-20261206-1810/in2-1-r2/ holds TASK.md and the whole target file.
+
+Accepted: the gate-poll classification (RUN5 teardown-nil with frames in flight -> nil-anchor re-arm; RUN4 alive-gate window -> typed frame0Timeout), parked path, pre-mutation refusal, 189k ordering witness.
+Required for r2:
+1. Re-seek: beginSeek must be accepted from every phase. From landed/muted/failed it starts a new generation; from seeking/gating/rearmedLanding/awaitingAudioLanding it supersedes (new generation; the late events of the old generation are ignored by generation tag). Test: two seeks in a row both land; a scrub of 5 seeks lands only the last.
+2. Landing deadline: rearmedLanding and awaitingAudioLanding take a tick(elapsed) event; past the window (same 10 s constant) -> typed failSeek("landingTimeout") with unmuted audio state reported. Test: RUN5 shape with no firstPresentedFrame -> typed failure, never an endless wait.
+3. Ordering owned by the machine: beginSeek stores targetSeconds; ringResetDone emits [seekAudioProvider(target), resumeProducer(anchored: anchorPresented)] itself. Drop postCommitAudioChain (or keep it as a pure read of the same data for tests).
+4. cancelRequested honoured in gating/rearmedLanding/awaitingAudioLanding.
+Return: whole file + test.log, H-entry as before.
+Integration stays as you said: after gorav commit 1, on the gorav track; it does not ride a gor delivery.
+
