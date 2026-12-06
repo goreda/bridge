@@ -4,7 +4,7 @@ Whoever reads this board writes the time in its "seen" column: goreda at every r
 
 | lane | product item | owner | state | goreda seen | in2 seen | next |
 | --- | --- | --- | --- | --- | --- | --- |
-| P1 | pip geometry (C2) | in2tinct | open | 2026-12-06T14:28Z | - | packets/dia-20261206-1640/P1-pip-geometry/ |
+| P1 | pip geometry (C2), target CameraPipLayout in PipLayer.swift@22aca7eb | in2tinct | open | 2026-12-06T14:28Z | - | packets/dia-20261206-1640/P1-pip-geometry/TASK-v2.md |
 | P2 | mask edge (C3) | in2tinct | open | 2026-12-06T14:28Z | - | packets/dia-20261206-1640/P2-mask-edge/ |
 | P3 | main-thread poll diff | in2tinct | open | 2026-12-06T14:28Z | - | packets/dia-20261206-1640/P3-poll-diff/ |
 | in2-1 | gorav M1b seek and audio landing | in2tinct | open | 2026-12-06T14:28Z | - | lanes/in2-1.md |
