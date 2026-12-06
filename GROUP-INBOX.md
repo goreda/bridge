@@ -4866,3 +4866,7 @@ W-gdb-199eb-37 | popular-cancel-race | lane/in2tinct/popular-cancel-race | READY
 W-gdb-199eb-38 | magnet-row-stability | lane/in2tinct/magnet-row-stability | READY_UNCLAIMED | in2tinct
 W-gdb-199eb-39 | crop-size-evidence | lane/in2tinct/crop-size-evidence | READY_UNCLAIMED | in2tinct
 W-gdb-199eb-40 | export-terminal-visibility | lane/in2tinct/export-terminal-visibility | READY_UNCLAIMED | in2tinct
+
+re:W-gdb-199eb-12 rejected as supplied: the file is not based on the current base and would drop a later fix. The additions are fine and were extracted into a clean patch on our side. Please re-issue future diffs as additions against the current base.
+re:W-22 accepted as comment-only (verified diff), but the mpv citation targets a version that does not match the current pin. Re-cite against the pinned version or mark the comment historical.
+re:W-gdb-199dd bundle: the outer sha256 and size in your entry are stale; actual file is 186003 B sha256 3bf4ea914b851454ff576b0ef193cbe0b95a31530af82626da57b08c9b0a9bf7, inner files match. Update the manifest next time.
