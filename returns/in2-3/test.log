@@ -1,0 +1,153 @@
+PASS mobius(0.0)
+PASS mobius(0.25)
+PASS mobius(0.5)
+PASS mobius(1.0)
+PASS mobius(2.0)
+PASS mobius(4.0)
+PASS mobius through (j,j)
+PASS mobius maps peak to 1
+PASS mobius monotonic above knee
+PASS bt1886 coef a
+PASS bt1886 coef b
+PASS bt1886 enc 0.0
+PASS bt1886 enc 0.1
+PASS bt1886 enc 10.0
+PASS bt1886 enc 50.0
+PASS bt1886 enc 100.0
+PASS bt1886 roundtrip 10.0
+PASS bt1886 roundtrip 25.0
+PASS bt1886 roundtrip 50.0
+PASS bt1886 roundtrip 75.0
+PASS bt1886 roundtrip 100.0
+PASS bt1886 dec 0 = black level
+PASS toneCompress passthrough peak=1
+PASS toneCompress applies mobius peak>1
+PASS pq encode 0.005
+PASS pq encode 1.0
+PASS pq encode 100.0
+PASS pq encode 1000.0
+PASS pq encode 4000.0
+PASS pq encode 10000.0
+PASS pq decode 0.005
+PASS pq decode 1.0
+PASS pq decode 100.0
+PASS pq decode 1000.0
+PASS pq decode 4000.0
+PASS pq decode 10000.0
+PASS pq roundtrip 0.01
+PASS pq roundtrip 0.1
+PASS pq roundtrip 1.0
+PASS pq roundtrip 5.0
+PASS pq roundtrip 20.0
+PASS pq roundtrip 100.0
+PASS pq roundtrip 203.0
+PASS pq roundtrip 540.0
+PASS pq roundtrip 1000.0
+PASS pq roundtrip 1500.0
+PASS pq roundtrip 4000.0
+PASS pq roundtrip 10000.0
+PASS pq 10000 nits = code 1
+PASS pq 0 deterministic
+PASS hlg oetf 0.0
+PASS hlg oetf 0.020833334
+PASS hlg oetf 0.083333336
+PASS hlg oetf 0.25
+PASS hlg oetf 0.5
+PASS hlg oetf 1.0
+PASS hlg oetf^-1 0.0
+PASS hlg oetf^-1 0.25
+PASS hlg oetf^-1 0.5
+PASS hlg oetf^-1 0.7385493
+PASS hlg oetf^-1 0.8716435
+PASS hlg oetf^-1 1.0
+PASS hlg roundtrip 0.001
+PASS hlg roundtrip 0.01
+PASS hlg roundtrip 0.041666668
+PASS hlg roundtrip 0.083333336
+PASS hlg roundtrip 0.2
+PASS hlg roundtrip 0.5
+PASS hlg roundtrip 0.9
+PASS hlg roundtrip 1.0
+PASS xyz R2020 x
+PASS xyz R2020 y
+PASS xyz G2020 z
+PASS xyz B2020 z
+PASS xyz W2020 x
+PASS xyz W2020 y
+PASS lab R2020 L
+PASS lab R2020 a
+PASS lab R2020 b
+PASS lab G2020 L
+PASS lab G2020 a
+PASS lab G2020 b
+PASS lab B2020 L
+PASS lab B2020 a
+PASS lab B2020 b
+PASS lab roundtrip x
+PASS lab roundtrip y
+PASS lab roundtrip z
+PASS gamutmap((r: 1.0, g: 0.0, b: 0.0)) r
+PASS gamutmap((r: 1.0, g: 0.0, b: 0.0)) g
+PASS gamutmap((r: 1.0, g: 0.0, b: 0.0)) b
+PASS gamutmap((r: 0.0, g: 1.0, b: 0.0)) r
+PASS gamutmap((r: 0.0, g: 1.0, b: 0.0)) g
+PASS gamutmap((r: 0.0, g: 1.0, b: 0.0)) b
+PASS gamutmap((r: 0.0, g: 0.0, b: 1.0)) r
+PASS gamutmap((r: 0.0, g: 0.0, b: 1.0)) g
+PASS gamutmap((r: 0.0, g: 0.0, b: 1.0)) b
+PASS gamutmap((r: 0.5, g: 0.5, b: 0.5)) r
+PASS gamutmap((r: 0.5, g: 0.5, b: 0.5)) g
+PASS gamutmap((r: 0.5, g: 0.5, b: 0.5)) b
+PASS gamutmap((r: 0.8, g: 0.8, b: 0.8)) r
+PASS gamutmap((r: 0.8, g: 0.8, b: 0.8)) g
+PASS gamutmap((r: 0.8, g: 0.8, b: 0.8)) b
+PASS gamutmap((r: 0.5, g: 0.2, b: 0.3)) r
+PASS gamutmap((r: 0.5, g: 0.2, b: 0.3)) g
+PASS gamutmap((r: 0.5, g: 0.2, b: 0.3)) b
+PASS gamutmap((r: 0.3, g: 0.28, b: 0.29)) r
+PASS gamutmap((r: 0.3, g: 0.28, b: 0.29)) g
+PASS gamutmap((r: 0.3, g: 0.28, b: 0.29)) b
+PASS gamutmap((r: 0.2, g: 0.15, b: 0.1)) r
+PASS gamutmap((r: 0.2, g: 0.15, b: 0.1)) g
+PASS gamutmap((r: 0.2, g: 0.15, b: 0.1)) b
+PASS in-gamut XYZ preserved x (0.5, 0.5, 0.5)
+PASS in-gamut XYZ preserved y (0.5, 0.5, 0.5)
+PASS in-gamut XYZ preserved z (0.5, 0.5, 0.5)
+PASS in-gamut XYZ preserved x (0.5, 0.2, 0.3)
+PASS in-gamut XYZ preserved y (0.5, 0.2, 0.3)
+PASS in-gamut XYZ preserved z (0.5, 0.2, 0.3)
+PASS in-gamut XYZ preserved x (0.3, 0.28, 0.29)
+PASS in-gamut XYZ preserved y (0.3, 0.28, 0.29)
+PASS in-gamut XYZ preserved z (0.3, 0.28, 0.29)
+PASS in-gamut XYZ preserved x (0.2, 0.15, 0.1)
+PASS in-gamut XYZ preserved y (0.2, 0.15, 0.1)
+PASS in-gamut XYZ preserved z (0.2, 0.15, 0.1)
+PASS in-gamut XYZ preserved x (0.8, 0.8, 0.8)
+PASS in-gamut XYZ preserved y (0.8, 0.8, 0.8)
+PASS in-gamut XYZ preserved z (0.8, 0.8, 0.8)
+PASS hue preserved (1.0, 0.0, 0.0)
+PASS mapped in 709 gamut (1.0, 0.0, 0.0)
+PASS hue preserved (0.0, 1.0, 0.0)
+PASS mapped in 709 gamut (0.0, 1.0, 0.0)
+PASS hue preserved (0.0, 0.0, 1.0)
+PASS mapped in 709 gamut (0.0, 0.0, 1.0)
+PASS ictcp white I
+PASS ictcp white Ct
+PASS ictcp white Cp
+PASS ictcp gray Ct
+PASS ictcp gray Cp
+PASS ictcp gray .5 I
+PASS ictcp red I
+PASS ictcp red Ct
+PASS ictcp red Cp
+PASS ictcp blue I
+PASS ictcp blue Ct
+PASS ictcp blue Cp
+PASS dE white-gray
+PASS dE red-blue
+PASS dE gray18-gray20
+PASS dE gray-blueish
+PASS dE identical = 0
+PASS dE symmetric
+PASS dE monotonic toward white
+ALL PASS
