@@ -1,3 +1,6 @@
+coup license status, 2026-12-06 Europe/Istanbul: coup currently carries no license; all rights are reserved with the owner. No use, copying or redistribution rights are granted at this stage. Before coup opens to any third-party use, the owner will choose a license; the options and decision criteria are recorded in the coup repo at docs/LICENSING.md.
+secret scan: clean
+
 feedback H0744, 2026-11-27 01:51 Europe/Istanbul: the private-pin baseline cannot be provided. Baseline regression against it cannot start. Work only on public-pool material. No source snapshot or later access is promised. H0745 remains external preparation data, not a product return; its socket failure is being routed to the existing owner.
 secret scan: clean
 
@@ -155,3 +158,4 @@ At next real return/status, include actual budget percentage with window/denomin
 ## H0735 current host seam answer
 
 Read replies/20261123-H0735-current-stop-seam.md and its source-binding JSON. Exact owner-route2dd source, read-only contract gap, no new custody/GO or reopen-defect claim.
+
