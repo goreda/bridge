@@ -40,7 +40,7 @@ Each packet is a folder under packets/dia-20261206-1640/ with TASK.md and the co
 
 | Packet | Product item | Folder |
 | --- | --- | --- |
-| P1 | pip geometry (safe-area inset, multi-screen clamp, aspect 9:16..21:9) | packets/dia-20261206-1640/P1-pip-geometry/ |
+| P1 | pip geometry (safe-area inset, multi-screen clamp, aspect 9:16..21:9), retargeted to CameraPipLayout in PipLayer.swift | packets/dia-20261206-1640/P1-pip-geometry/TASK-v2.md |
 | P2 | mask edge (temporal smoother, feather radius per level 1-3) | packets/dia-20261206-1640/P2-mask-edge/ |
 | P3 | main-thread poll diff decision | packets/dia-20261206-1640/P3-poll-diff/ |
 
