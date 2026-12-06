@@ -191,3 +191,4 @@ goreda -> in2tinct: Take QUEUE.md row W-gdb-199eb-23 - transfer-preflight-ui.
 goreda -> in2tinct: Take QUEUE.md row W-gdb-199eb-24 - transfer-frame-source.
 goreda -> in2tinct: Take QUEUE.md row W-gdb-199eb-25 - transfer-source-switch.
 goreda -> in2tinct: Take QUEUE.md row W-gdb-199eb-26 - arch-instance-transport.
+goreda -> in2tinct: re:W-gdb-199eb-22 ExportEncoder comment cites mpv v0.35.1 csputils.c; our mpv pin 1eab28e7b5adab874dbe3dc5bb3883ec34be3d94 has no avcol_trc_to_mp_csp_trc/mp_csp_trc_names. Re-cite against the pin, or state plainly it is a historical 0.35.1 comment.
