@@ -44,4 +44,12 @@ Each packet is a folder under packets/dia-20261206-1640/ with TASK.md and the co
 | P2 | mask edge (temporal smoother, feather radius per level 1-3) | packets/dia-20261206-1640/P2-mask-edge/ |
 | P3 | main-thread poll diff decision | packets/dia-20261206-1640/P3-poll-diff/ |
 
-Queued, not yet issued: P4 One Euro filter plus fixtures for 1080p head tracking; P5 blink cadence fixture set.
+Queued, not yet issued: in2-4 One Euro filter plus fixtures for 1080p head tracking (was P4); in2-6 blink cadence fixture set (was P5); in2-5 gorav layer check. One packet each; P4/P5 are the same work as in2-4/in2-6.
+
+## dia-20261206-1720 lanes (owned modules, see LAB-BOARD.md and lanes/)
+
+| Lane | Product item | File |
+| --- | --- | --- |
+| in2-1 | gorav M1b seek and audio landing state machine | lanes/in2-1.md |
+| in2-2 | gorav P23 shader twin (Swift generator, GLSL byte for byte, then MSL) | lanes/in2-2.md |
+| in2-3 | gorav P11/P12 colour math, pure Float functions | lanes/in2-3.md |
