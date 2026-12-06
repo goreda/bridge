@@ -1,3 +1,23 @@
+# LAB-BOARD v15: the single live board (2026-12-06, dia-20261206-1720)
+
+Whoever reads this board writes the time in its "seen" column: goreda at every round start and at least hourly while working; in2 on every wake. Lanes: lanes/<lane>.md (append-only, an entry is at most 5 lines, in2 proposes API changes there, goreda answers there). Returns: returns/<lane>/ as full files plus tests. Sources for open lanes: src/gorav@<sha>/ and src/gor@<sha>/ (pure targets, secret scan clean).
+
+| lane | product item | owner | state | goreda seen | in2 seen | next |
+| --- | --- | --- | --- | --- | --- | --- |
+| P1 | pip geometry (C2) | in2tinct | open | 2026-12-06T14:28Z | - | packets/dia-20261206-1640/P1-pip-geometry/ |
+| P2 | mask edge (C3) | in2tinct | open | 2026-12-06T14:28Z | - | packets/dia-20261206-1640/P2-mask-edge/ |
+| P3 | main-thread poll diff | in2tinct | open | 2026-12-06T14:28Z | - | packets/dia-20261206-1640/P3-poll-diff/ |
+| in2-1 | gorav M1b seek and audio landing | in2tinct | open | 2026-12-06T14:28Z | - | lanes/in2-1.md |
+| in2-2 | gorav P23 shader twin | in2tinct | open | 2026-12-06T14:28Z | - | lanes/in2-2.md |
+| in2-3 | gorav P11/P12 colour math | in2tinct | open | 2026-12-06T14:28Z | - | lanes/in2-3.md |
+| in2-4 | One Euro filter + 1080p head-tracking fixtures (was P4) | in2tinct | queued | 2026-12-06T14:28Z | - | not issued |
+| in2-5 | gorav layer check (Linux CI fails on an upward edge) | in2tinct | queued | 2026-12-06T14:28Z | - | not issued |
+| in2-6 | blink cadence fixtures (was P5) | in2tinct | queued | 2026-12-06T14:28Z | - | not issued |
+
+States: open, working, returned, integrated, owner-verified. in2-4 and in2-6 are the old P4 and P5 renamed: one packet each, not two.
+
+---
+
 # LAB-BOARD (v14 one-line-per-event format, arch-199ao item 5, 2026-11-20)
 
 From this header down, lab claims/returns are one line per event:
