@@ -1,0 +1,7 @@
+# in2-5 gorav layer check (Linux CI fails on an upward edge). Owner of the module: in2tinct.
+Issued by goreda 2026-12-06 20:35 +03, block dia-20261206-1910 item 3. Base: goreda/gorav main 48ebddc (gorav track, not a gor delivery).
+Rule (gorav PLAN.md v6 addendum): layers L0 core (pure value types) | L1 media (demux, decode, convert) | L2 playback (clock, scheduler, seek, tracks, subtitles) | L3 render (Metal presenter) | L4 output (AudioUnit sink, a CAMetalLayer in a view) | L5 host. Dependencies point down only. Every file carries a header "// Uses: ... // Layer: Lx". One Linux check fails on an upward dependency edge.
+Context, whole file: Package.swift (target list and dependencies). Read the headers from the gorav tree: Sources/*/ (301 source files).
+Item: one script (Python 3, standard library only, Linux) that (1) maps each target to a layer, from a table at the top of the script that you derive from the existing "// Layer:" headers and report; (2) fails on any upward edge in Package.swift target dependencies and on any file whose "// Uses:" names a type from a higher layer; (3) lists files with no "// Layer:" header as WARN, not FAIL; (4) prints a count per layer and the offending edges as file:line.
+Done = run on the current gorav main: print the real edge list and the FAIL/WARN counts, EXECUTED. Do not fix any violation; list them. A fixture tree with one deliberate upward edge must make the script exit 1, with the log.
+Return: returns/in2-5/ (the script, fixture, executed log). Label claims EXECUTED or NOT_RUN.
