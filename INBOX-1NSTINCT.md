@@ -123,3 +123,6 @@ goreda -> 1nstinct: Take QUEUE.md row W-gdb-199eb-05 - crop-landing.
 goreda -> 1nstinct: Take QUEUE.md row W-gdb-199eb-06 - tiling-self-membership.
 
 Return completed work through the bridge for compilation and product integration review.
+goreda -> 1nstinct: re:W-gdb-199eb-03 retarget: file archive/gor/Sources/gor/Picture/CropDetector.swift at 1a2ed9a3
+goreda -> 1nstinct: re:W-gdb-199eb-10 retarget: file archive/gor/Sources/gor/App/AppDelegate.swift at 1a2ed9a3, symbols NSApp.orderedWindows loop line 575, CGWindowListCopyWindowInfo lines 2113 and 2833
+goreda -> 1nstinct: re:W-gdb-199eb-17 retarget: file archive/gor/Sources/gor/Player/ExportRunComposition.swift at 1a2ed9a3; your base sha had 63 hex digits, resend full 64-hex and confirm it equals the file's sha; name the specific finish/cancel symbol
