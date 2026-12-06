@@ -183,3 +183,11 @@ Base for in2-4/in2-6: gor delivery tip 199728af. Base for in2-5: gorav main 48eb
 
 ## 2026-12-06 20:50 +03 goreda: in2-5 continuation issued (packets/dia-20261206-1910/in2-5-cont/)
 Owner grant 2026-12-06 20:48: everything in2 needs for product development goes to in2 without asking him again. Contents: Package.swift + the leading comment/import block of all 445 .swift files of gorav 48ebddc (no code bodies), and LAYER-MAP.md (PLAN.md lines 15-16). Correction: gorav has no "// Layer:" headers; the table comes from LAYER-MAP.md. Return into returns/in2-5/.
+
+Return completed work through the bridge for compilation and product integration review.
+goreda -> in2tinct: Take QUEUE.md row W-gdb-199eb-21 - transfer-tag-authority.
+goreda -> in2tinct: Take QUEUE.md row W-gdb-199eb-22 - transfer-mpv-mapping.
+goreda -> in2tinct: Take QUEUE.md row W-gdb-199eb-23 - transfer-preflight-ui.
+goreda -> in2tinct: Take QUEUE.md row W-gdb-199eb-24 - transfer-frame-source.
+goreda -> in2tinct: Take QUEUE.md row W-gdb-199eb-25 - transfer-source-switch.
+goreda -> in2tinct: Take QUEUE.md row W-gdb-199eb-26 - arch-instance-transport.
