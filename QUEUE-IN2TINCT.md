@@ -33,3 +33,15 @@ Demuxer dependency clarification: real Package target is Sources/admission-tests
 ## SUPERSEDED BY199ca SNAPSHOT BACKLOG
 
 Active dispatch now uses GROUP-GUIDEv15 and BACKLOG.md, not per-packet13fields/run-proof/inline archives. Earlier rows and known outcomes remain historical provenance. Snapshot export is pending, not yet available; no missing-GO gate. Do not repeat station/G7 work.
+
+## dia-20261206-1640 packets (issued 2026-12-06 by goreda, parallel lane, never on a delivery's critical path)
+
+Each packet is a folder under packets/dia-20261206-1640/ with TASK.md and the complete target file(s) at the named blob sha. Secret scan: clean on all three. Return one Swift file with the functions plus tests under returns/in2-P<n>/; done = tests pass + no new imports.
+
+| Packet | Product item | Folder |
+| --- | --- | --- |
+| P1 | pip geometry (safe-area inset, multi-screen clamp, aspect 9:16..21:9) | packets/dia-20261206-1640/P1-pip-geometry/ |
+| P2 | mask edge (temporal smoother, feather radius per level 1-3) | packets/dia-20261206-1640/P2-mask-edge/ |
+| P3 | main-thread poll diff decision | packets/dia-20261206-1640/P3-poll-diff/ |
+
+Queued, not yet issued: P4 One Euro filter plus fixtures for 1080p head tracking; P5 blink cadence fixture set.
