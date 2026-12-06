@@ -1,0 +1,8 @@
+# in2-4 One Euro filter + 1080p head-tracking fixtures (was P4). Owner of the module: in2tinct.
+Issued by goreda 2026-12-06 20:35 +03, block dia-20261206-1910 item 3. Base: gor delivery tip 199728af (mac-source-sync-20261103).
+Context, whole file: Sensing.swift (Sources/gor/Camera/, 1974 lines). Struct HeadTracker.OneEuro (line 156) and the constants stillCutoffHz 0.35, turnCutoffHz 2.0, speedFilterCutoffHz 0.3, angleRefSpeed 1.0, boxRefSpeed 0.25 (lines 197-206) are the filter in use today.
+Item: move OneEuro into its own pure file (Foundation only, no Vision/AppKit/clock) with the same behaviour, and write fixtures for head tracking at 1080p.
+Fixtures (pure arrays, reference values inside the tests): the vision pass runs on a 640 px longest-side copy since C5 while the camera picture is 720p30 (1080p is a menu preset), so the same head movement reaches the filter as different pixel noise; the fixtures state which picture size each noise level assumes. Cover: still head with 1 px landmark noise at 1920x1080 and at the 640 copy; a 0.5 rad turn at 1 rad/s; a one-frame impulse; irregular frame spacing (dt 1/30 with 2 dropped frames); non-finite input; reset after faceLost.
+Done = each fixture states its tolerance and passes; jitter ratio versus the fixed tau 0.25 filter is printed for sigma .01/.02/.05 rad (the comment above stillCutoffHz holds the synthetic numbers to compare).
+Rules: behaviour must be bit-identical for the existing OneEuro cases (state this with a test); one type family per file; do not edit Sensing.swift, return the new file and tests, goreda integrates.
+Return: returns/in2-4/ (whole files + executed test log). Label claims EXECUTED or NOT_RUN with the prerequisite. Platform: Linux runnable, Foundation only.

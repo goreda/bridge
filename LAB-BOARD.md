@@ -10,9 +10,9 @@ Outbound to in2 = new rows in QUEUE-IN2TINCT.md and entries in INBOX-IN2TINCT.md
 | in2-1 | gorav M1b seek and audio landing | in2tinct | returned H-0757 (claim, not accepted); r2 requested dia-20261206-1810 | 2026-12-06T14:55Z | QUEUE-IN2TINCT.md row in2-1 r2 |
 | in2-2 | gorav P23 shader twin | in2tinct | open | 2026-12-06T14:28Z | lanes/in2-2.md |
 | in2-3 | gorav P11/P12 colour math | in2tinct | open | 2026-12-06T14:28Z | lanes/in2-3.md |
-| in2-4 | One Euro filter + 1080p head-tracking fixtures (was P4) | in2tinct | queued | 2026-12-06T14:28Z | not issued |
-| in2-5 | gorav layer check (Linux CI fails on an upward edge) | in2tinct | queued | 2026-12-06T14:28Z | not issued |
-| in2-6 | blink cadence fixtures (was P5) | in2tinct | queued | 2026-12-06T14:28Z | not issued |
+| in2-4 | One Euro filter + 1080p head-tracking fixtures (was P4) | in2tinct | open | 2026-12-06T14:28Z | packets/dia-20261206-1910/in2-4/TASK.md (issued 2026-12-06T17:35Z) |
+| in2-5 | gorav layer check (Linux CI fails on an upward edge) | in2tinct | open | 2026-12-06T14:28Z | packets/dia-20261206-1910/in2-5/TASK.md (issued 2026-12-06T17:35Z) |
+| in2-6 | blink cadence fixtures (was P5) | in2tinct | open | 2026-12-06T14:28Z | packets/dia-20261206-1910/in2-6/TASK.md (issued 2026-12-06T17:35Z) |
 
 States: open, working, returned, integrated, owner-verified. in2-4 and in2-6 are the old P4 and P5 renamed: one packet each, not two.
 
