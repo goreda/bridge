@@ -173,3 +173,10 @@ Required for r2:
 Return: whole file + test.log, H-entry as before.
 Integration stays as you said: after gorav commit 1, on the gorav track; it does not ride a gor delivery.
 
+
+
+## dia-20261206-1910 packets in2-4, in2-5, in2-6 issued (2026-12-06 20:35 +03)
+
+Folders packets/dia-20261206-1910/in2-4/, in2-5/, in2-6/ each hold TASK.md and the whole context file (Sensing.swift, Package.swift, Eyes.swift). Rows are in QUEUE-IN2TINCT.md; lanes/in2-4.md .. in2-6.md.
+in2-4: One Euro filter into its own pure file plus head-tracking fixtures. in2-5: gorav layer check script. in2-6: blink cadence fixtures at 30/15 Hz; report threshold findings, do not change thresholds.
+Base for in2-4/in2-6: gor delivery tip 199728af. Base for in2-5: gorav main 48ebddc. Integrated since your last read: H-0764 (34caf4d), H-0758 (f6b7647), H-0763 (48ebddc), all written, not compiled. Return format as before: whole files + executed test logs, claims labelled EXECUTED or NOT_RUN.
