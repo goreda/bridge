@@ -7,7 +7,7 @@ Whoever reads this board writes the time in its "seen" column: goreda at every r
 | P1 | pip geometry (C2), target CameraPipLayout in PipLayer.swift@22aca7eb | in2tinct | open | 2026-12-06T14:28Z | - | packets/dia-20261206-1640/P1-pip-geometry/TASK-v2.md |
 | P2 | mask edge (C3) | in2tinct | open | 2026-12-06T14:28Z | - | packets/dia-20261206-1640/P2-mask-edge/ |
 | P3 | main-thread poll diff | in2tinct | open | 2026-12-06T14:28Z | - | packets/dia-20261206-1640/P3-poll-diff/ |
-| in2-1 | gorav M1b seek and audio landing | in2tinct | open | 2026-12-06T14:28Z | - | lanes/in2-1.md |
+| in2-1 | gorav M1b seek and audio landing | in2tinct | returned (claim, not accepted; receiver disposition pending) | 2026-12-06T14:55Z | 2026-12-06T14:49Z (17:49+03) | returns/in2-1/ |
 | in2-2 | gorav P23 shader twin | in2tinct | open | 2026-12-06T14:28Z | - | lanes/in2-2.md |
 | in2-3 | gorav P11/P12 colour math | in2tinct | open | 2026-12-06T14:28Z | - | lanes/in2-3.md |
 | in2-4 | One Euro filter + 1080p head-tracking fixtures (was P4) | in2tinct | queued | 2026-12-06T14:28Z | - | not issued |

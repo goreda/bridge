@@ -1,0 +1,41 @@
+PASS run4 terminal frame0Timeout
+PASS run4 producer stopped first
+PASS run4 gate armed after commit
+PASS run4 typed failure emitted
+PASS run4 no typed-mute effect
+PASS run4 no audio close at all (failure is the video leg's)
+PASS run4 clock never started
+PASS run4 no anchor
+PASS run5 teardown-nil re-arms, no mute
+PASS run5 NO typed mute (the fixed defect)
+PASS run5 ring reset follows commit
+PASS run5 audio provider seek chained
+PASS run5 nil-anchor resume (supported shape)
+PASS run5 anchor presented at first accepted present
+PASS run5 RUN TRACE ENDS IN A LANDED FRAME
+PASS run5 clock started only after landing
+PASS run5 unmute at landing
+PASS run5 clock start at landing
+PASS 189k ordering invariant over 22620 reachable transitions
+PASS parked skips the gate
+PASS parked gate never armed
+PASS parked ring reset follows commit
+PASS parked nil-anchor resume
+PASS parked lands and starts clock
+PASS videoRefused returns to idle
+PASS videoRefused exact effect order
+PASS videoRefused no state mutation
+PASS post-commit ringResetRefusedMuted
+PASS ringResetRefusedMuted typed close effect
+PASS ringResetRefusedMuted clock never started
+PASS post-commit refusedMuted
+PASS refusedMuted typed close effect
+PASS refusedMuted clock never started
+PASS post-commit resumeRefusedMuted
+PASS resumeRefusedMuted typed close effect
+PASS resumeRefusedMuted clock never started
+PASS empty teardown fails typed
+PASS empty teardown failure effect
+PASS empty teardown never resets the ring
+PASS landed absorbs late polls
+ALL PASS
