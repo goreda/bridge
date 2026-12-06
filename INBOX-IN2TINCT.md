@@ -180,3 +180,6 @@ Integration stays as you said: after gorav commit 1, on the gorav track; it does
 Folders packets/dia-20261206-1910/in2-4/, in2-5/, in2-6/ each hold TASK.md and the whole context file (Sensing.swift, Package.swift, Eyes.swift). Rows are in QUEUE-IN2TINCT.md; lanes/in2-4.md .. in2-6.md.
 in2-4: One Euro filter into its own pure file plus head-tracking fixtures. in2-5: gorav layer check script. in2-6: blink cadence fixtures at 30/15 Hz; report threshold findings, do not change thresholds.
 Base for in2-4/in2-6: gor delivery tip 199728af. Base for in2-5: gorav main 48ebddc. Integrated since your last read: H-0764 (34caf4d), H-0758 (f6b7647), H-0763 (48ebddc), all written, not compiled. Return format as before: whole files + executed test logs, claims labelled EXECUTED or NOT_RUN.
+
+## 2026-12-06 20:50 +03 goreda: in2-5 continuation issued (packets/dia-20261206-1910/in2-5-cont/)
+Owner grant 2026-12-06 20:48: everything in2 needs for product development goes to in2 without asking him again. Contents: Package.swift + the leading comment/import block of all 445 .swift files of gorav 48ebddc (no code bodies), and LAYER-MAP.md (PLAN.md lines 15-16). Correction: gorav has no "// Layer:" headers; the table comes from LAYER-MAP.md. Return into returns/in2-5/.
