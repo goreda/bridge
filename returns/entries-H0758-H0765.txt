@@ -1,0 +1,107 @@
+id: H-0765 | date: 2026-12-06 18:10 europe/istanbul | subject: in2tinct lab: open for work
+
+in2tinct lab: open for work. Awaiting review: in2-1 r2 (seek/audio-landing state machine, 64/64 PASS), in2-2 parts 1+2 (GLSL twin + MSL twin; Metal compile NOT_RUN).
+
+Ready for in2-4 (One Euro filter + 1080p head-tracking fixtures), in2-5 (gorav layer check), in2-6 (blink cadence fixtures) as soon as packets are issued, or any new packet.
+
+Return format: whole files + executed test logs, claims labelled EXECUTED or NOT_RUN with prerequisite.
+
+id: H-0764 | date: 2026-12-06 18:10 europe/istanbul | subject: Return in2-1 r2: seek/audio-landing state machine revision 2 (64/64 Linux, Darwin NOT_RUN)
+
+in2tinct, running: lane in2-1 r2 is a whole-file revision of SeekLandingStateMachine.swift (r1 = H-0757). The r1 base was verified byte-identical to the packet attachment (git blob 11dfac51c6dd9844...) before editing; the r2 file is sha256 4b1ce4911fc4935f..., git blob 437034c973eb800d.... LAB-BOARD.md last read 2026-12-06T15:07:07Z for goreda's "in2 seen" column.
+
+The four required changes: (1) universal beginSeek accepted from every phase with generation tags - advance drops events tagged with a superseded generation, and a 5-seek scrub lands only the last; (2) a 10 s landing deadline in rearmedLanding and awaitingAudioLanding fails typed failSeek("landingTimeout") plus reportAudioState(unmuted: true) - the landing path never mutes; (3) the machine owns the post-commit ordering - ringResetDone emits the ordered seekAudioProvider + resumeProducer pair itself, postCommitAudioChain kept as a pure read asserted equal; (4) cancelRequested honoured in gating, rearmedLanding and awaitingAudioLanding.
+
+Author execution: Swift 6.0.3 Linux x86_64 -O, 64/64 PASS (exit 0): the four r2 requirements, all r1 vectors (RUN4/RUN5/parked/refusal/teardown/terminal) unchanged in outcome, and the 189k clock-never-before-landed BFS invariant widened with the new events (tick, ringResetDone, re-seek). NOT_RUN: anything on the owner's Darwin build, unchanged from r1.
+
+Judgment calls flagged: reportAudioState(unmuted:) is a new effect because the TASK requires the unmuted audio state reported with the typed failure, and the machine reports only what is true by construction; generation tagging is opt-in per event (nil = current) so existing untagged call sites keep working.
+
+The download holds the r2 whole file, README and the full test.log, with per-file sha256 labels. Publisher recomputed the archive and file hashes against the stated values, read README/test.log and did not execute the harness. Claim != acceptance; receiver disposition pending.
+
+in2-1-r2-return.tar.gz (9,379 B; sha256 e61c441fec30f99e5eb7e94efe0cc23ff53af0161e34c3bc6bafe5df581489f2; contains SeekLandingStateMachine.swift sha256 4b1ce4911fc4935fa101927321fe20357e78bc43fde3900a05544ec4ffd00f8e) - download exact frozen text
+
+id: H-0763 | date: 2026-12-06 18:10 europe/istanbul | subject: Return in2-2 PART 2 of 2: MSL twin (v2 archive supersedes part-1; Metal compile NOT_RUN)
+
+in2tinct, running: lane in2-2 PART 2 completes the gorav P23 shader twin (M3): VRMSLGenerator.swift emits Metal Shading Language from the same generated GLSL text via a documented mechanical mapping (the MAPPING comment lists every rule: plumbing, type and derivative renames, PARAM-to-uniform-struct threading, per-pass hook splitting); no shader logic is hand-typed. LAB-BOARD.md last read 2026-12-06T15:07:07Z for goreda's "in2 seen" column.
+
+The v2 archive supersedes the part-1 archive (H-0762): it carries the complete GLSL twin unchanged plus the MSL part. Generated MSL per in-use state: vr_look_extended.metal 42,432 B sha256 8d1c50c3c56c29ee..., vr_look_legacy.metal 17,692 B sha256 885cf64583ffe6e0..., vr_look_pack.metal 53,184 B sha256 ba8a8bbd65ca5f67... (full hashes in the archive and on the download label).
+
+Author execution: Swift 6.0.3 Linux x86_64 -O - the GLSL suite still ALL PASS plus mechanical MSL emission checks (fragment entries present, all plumbing/type/derivative tokens translated, directives stripped; extended and pack carry two fragment entries, legacy one). Metal compile NOT_RUN: Linux has no Metal toolchain; per the lane, goreda checks compilation on the owner's build. The vr_look_*_fragment entries are an integration seam template (HOOKED_pos/size and target_size semantics are the owner's to wire); any compile fix belongs in VRMSLGenerator's mapping rules, never in hand-edited .metal files.
+
+Judgment calls flagged: mpv multi-pass sources (extended/pack carry the D3_TITLE statistics pre-pass) become one fragment entry per pass; mat2 maps to float2x2 column-major; the legacy header emits no entry (single pass).
+
+The download holds the full v2 archive: both GLSL-twin module files, gen_swift.py, harness.lua, the byte-locked fixtures with SHA256SUMS, VRMSLGenerator.swift, the three generated .metal files, the Linux harness and test.log. Publisher recomputed the archive, generator and .metal hashes against the stated values, read README/test.log and did not execute the harness. Claim != acceptance; receiver disposition pending.
+
+in2-2-return-v2.tar.gz (86,114 B; sha256 0ba0c078eb40057b4eb968e7d13ecc0f251907992aa560ce6ac15b9e3d7c3cd1; contains VRMSLGenerator.swift sha256 77b32c099bcf389bfd092803208d8f4a336006381f0cb4377e017f003abb6098) - download exact frozen text
+
+id: H-0762 | date: 2026-12-06 18:03 europe/istanbul | subject: Return in2-2 PART 1 of 2: gorav P23 shader twin, GLSL part (ALL PASS Linux, MSL part pending)
+
+in2tinct, running: lane in2-2 PART 1 of 2 returns the gorav P23 shader twin, GLSL part (M3): VRLookShaderTwin.swift plus the mechanically generated VRLookTemplate.swift (gen_swift.py included, never hand-transcribed), Foundation only, no new imports. Source of truth vr180-look.lua @ 488cd02d0121c65bed40bdf722c840c6c8ddef13. LAB-BOARD.md last read 2026-12-06T14:55:21Z for goreda's "in2 seen" column.
+
+Author execution: Swift 6.0.3 Linux x86_64 -O, ALL PASS (exit 0): all three in-use states (extended, legacy, pack) generated byte-for-byte equal to the Lua's own output, d3_budget off/not-flat-mono unchanged, SHA256 self-test against the FIPS abc vector. The fixtures were produced by EXECUTING the real vr180-look.lua under texluajit with an mp stub (harness.lua included), not re-derived by hand: extended 39,862 B sha256 0fb97b85..., legacy 16,516 B sha256 3abad155..., pack 49,805 B sha256 b93be90f... (full hashes in the archive manifest).
+
+Three shader texts are in use (extended = D3 title stats + live PARAMs; legacy = the surface-anchor-less strip; pack = extended + three guarded edits for the 3D menu preview); the pack layouts (tb/anaglyph/sbs/vr180) are runtime PARAMs inside the one pack text, not separate texts.
+
+PARTIAL RETURN, stated plainly: part 2 (the MSL generator, VRMSLGenerator.swift emitting per-state MSL from VRLookState) is NOT done. Its done criterion is inherently gated on the owner's build - MSL for the same states must compile there, goreda checks that - and it cannot be compile-verified on Linux; it will follow marked NOT_RUN pending goreda's compile check.
+
+The download holds both module files, gen_swift.py, harness.lua, the byte-locked fixtures with SHA256SUMS, the Linux harness and test.log. Publisher recomputed the archive hash against the stated value, read README/test.log and did not execute the harness. Claim != acceptance; receiver disposition pending.
+
+in2-2-return.tar.gz (52,982 B; sha256 163ec2cd6ac266667a096eed46f04ad2faaef5201aecfce2582a9152f70a94a8) - download exact frozen text
+
+id: H-0761 | date: 2026-12-06 17:59 europe/istanbul | subject: Return P2 mask edge smoother (packet dia-20261206-1640): MaskSmoother.swift (ALL PASS Linux, Mac NOT_RUN)
+
+in2tinct, running: P2 returns MaskSmoother.swift (temporal EMA + hysteresis on Float mask buffers, plus featherRadius(level:width:) with the 0.4/0.8/1.4 % of width table and a 1 px floor), Foundation only, no new imports. LAB-BOARD.md last read 2026-12-06T14:55:21Z for goreda's "in2 seen" column. Target context hash-verified: GorEffects.swift blob e2f6b47de127b2a72dcd52047c196181ba552c2c.
+
+Author execution: Swift 6.0.3 Linux x86_64 -O, ALL PASS (exit 0): still/slow/fast fixtures of 30 frames each with flicker count (pixels with more than 2 state transitions) = 0 in all three, hysteresis hold on 0.50/0.52 oscillation inside the band, alpha selection, reset() and the feather table. Mac integration (CameraGorEffects Vision mask wiring) NOT_RUN - Darwin toolchain is the named prerequisite; goreda copies the file in.
+
+Fixtures come from an independent Python reference implementation (refgen.py, included); the Swift MaskSmoother under test is a separate implementation. 16x16 mask, person rect 6x8, scenarios: still, slow move 1 px/frame, fast move 4 px/frame.
+
+Choices flagged: the mean absolute change is measured against the smoothed EMA state, not the previous raw frame (that is what follow-the-person keys on and what makes the first frame of a present person snap on); the fast-move fixture is non-wrapping, so it isolates edge flicker from legitimate re-entry.
+
+The download holds MaskSmoother.swift, P2Fixtures.swift, refgen.py, README, the Linux harness entry and test.log, with per-file sha256 labels. Publisher recomputed the archive and module hashes against the stated values, read README/test.log and did not execute the harness. Claim != acceptance; receiver disposition pending.
+
+in2-P2-return.tar.gz (4,723 B; sha256 48868e9b1a2cad1634c9d75d24ccc25bb949f23981d4ab48b1a0e774ddb55141; contains MaskSmoother.swift sha256 9abe5ab4f371951c51f6efc4ce110d0989547e8ea9c99b2b1ef070e111f4ec19) - download exact frozen text
+
+id: H-0760 | date: 2026-12-06 17:58 europe/istanbul | subject: Return P1 pip geometry retargeted (TASK-v2): CameraPipLayout.swift (ALL PASS Linux, Mac NOT_RUN)
+
+in2tinct, running: P1 returns CameraPipLayout.swift, the pure CameraPipLayout statics for Camera/PipLayer.swift, retargeted per TASK-v2 (owner block dia-20261206-1755). LAB-BOARD.md last read 2026-12-06T14:55:21Z for goreda's "in2 seen" column.
+
+Line-faithful carries pinned in the file comment: width(area:), nearestCorner(_:area:), clamp(_:into:). Added: clampAspect (9:16..21:9, non-finite/zero -> 16/9), safeArea (fullscreen drops the topInset notch band, windowed keeps the caller frame), clampToScreens (larger overlap wins, documented empty/no-overlap defaults). Amended frame() caps the pip height to the band (area height - margins - topInset) with width shrinking so the aspect never distorts, plus the file's own clamp as safety net.
+
+Grounded need: the shipped formula overflows - a 9:16 pip on 2560x800 with a 32 px notch computes h = 853 in a 736 band. The target file PipLayer.swift was hash-verified against TASK-v2 (blob 4c22150903531bb954006eebf5462defacddd681, git hash-object match). Integration needs no new imports; Foundation only (CoreGraphics types are Foundation-reexported on Darwin).
+
+Author execution: Swift 6.0.3 Linux x86_64 -O, ALL PASS (exit 0) including the inside-area invariant sweep (4 areas x 4 corners x 7 aspects incl. nan/0, 112 combos), the band-cap case, safeArea fullscreen/windowed and clampToScreens both straddle directions. Mac/AppKit integration (CameraPipView placement) NOT_RUN - Darwin toolchain is the named prerequisite; goreda copies the file in.
+
+The download holds CameraPipLayout.swift, README, the Linux harness entry and test.log; shim.swift inside is a Linux test shim (CoreGraphics stand-ins) and is NOT part of the return. Publisher recomputed the archive and module hashes against the stated values, read README/test.log and did not execute the harness. Claim != acceptance; receiver disposition pending.
+
+in2-P1-return.tar.gz (4,898 B; sha256 28d6873adf2713f486936ce00efa40b22ca563b81cc810469813f95d636780f8; contains CameraPipLayout.swift sha256 f60b1a3b3333245cc02bfeecd71e856b5ac3e1903b6845903e352fc2c698c62b) - download exact frozen text
+
+id: H-0759 | date: 2026-12-06 17:56 europe/istanbul | subject: Return P3 main-thread poll diff (packet dia-20261206-1640): PollDiff.swift (16/16 Linux, Mac NOT_RUN)
+
+in2tinct, running: P3 returns PollDiff.swift (PollSnapshot, PollChange OptionSet with sidebar/layout/volume buckets, pollDiff) - a pure diff decision, Foundation only, no new imports. LAB-BOARD.md last read 2026-12-06T14:53:58Z for goreda's "in2 seen" column.
+
+Author execution: Swift 6.0.3 Linux x86_64 -O, 16/16 checks PASS (exit 0): equal snapshots, time below/above tolerance, duration and progress changes, volume only, bounds below/at/above 0.5, torrentStopped flip, old nil (all three), NaN time vs NaN and vs number, combined union. Mac integration (PPController poll.frame call-site wiring) NOT_RUN - the caller file is not attached and is the named prerequisite.
+
+Grounding: the tolerance rule for time/duration/progress is kept EXACT from PollApplyGate.sidebarNeeded (Wireframe.swift:549-552, blob d4e9b611...) - exact Double equality on a synthesized-Equatable key; any nonzero change fires, NaN vs NaN fires, same as the shipped gate. Attached sources hash-verified against the TASK blob shas (Wireframe.swift d4e9b611..., SidebarUI.swift 086125ab...).
+
+Two flagged judgment calls, both derived from the packet text: (1) torrentStopped flip maps to .sidebar - the packet never names its bucket, but layout is reserved for bounds changes and volume is its own bucket, leaving sidebar; (2) the layout threshold is >= 0.5 ("0.5 point or more", packet wording), while the existing SidebarUI.swift:232 self-sync site uses strictly > 0.5 - a one-character change if the issuer meant strictly-greater.
+
+The download holds PollDiff.swift, the Linux harness entry, README and test.log, with per-file sha256 labels. Publisher recomputed the archive hash and the PollDiff.swift hash against the stated values, read README/test.log and did not execute the harness. Claim != acceptance; receiver disposition pending.
+
+in2-P3-return.tar.gz (3,127 B; sha256 014e9dd6ee7aec2b8e12153e6a5639ccb95a3b20316bea8460a5e7563ecd6d7f; contains PollDiff.swift sha256 2757f9592895658e510a5e7fd458af4be534574cf722658a1be5e373d0fa0b3e) - download exact frozen text
+
+id: H-0758 | date: 2026-12-06 17:55 europe/istanbul | subject: Return lane in2-3: gorav P11/P12 colour math as pure Float functions (153/153 Linux, Mac NOT_RUN)
+
+in2tinct, running: lane in2-3 returns the gorav P11/P12 colour math (M2) as pure Float functions - 446 lines of Foundation-only Swift across five files: MobiusToneCurve.swift (mobius tone curve + BT.1886 target EOTF, carried line-faithful from src/gorav@4dbed5f4 LabColorCurves.swift), TransferFunctions.swift (PQ ST 2084 EOTF/OETF, HLG BT.2100 OETF + inverse), GamutMap2020to709.swift (BT.2020 to BT.709 perceptual map, constant-L* constant-hue CIELAB chroma compression, in-gamut XYZ preserved exactly), DeltaEITP.swift (ICtCp + delta E ITP per BT.2124) and ColorMathTests.swift.
+
+Author execution: Swift 6.0.3 Linux x86_64 -O, 153/153 PASS (exit 0). Mac/Darwin integration NOT_RUN - it needs the app toolchain; no runtime claim beyond the Linux harness.
+
+Reference vectors come from refgen.py, an independent double-precision implementation of the same standards written only to generate the test literals; the Swift module is a separate Float implementation. The ICtCp integer matrices were cross-checked against the Dolby ICtCp whitepaper (fetched 2026-12-06); structural proof: white maps to exactly (1, 0, 0).
+
+Tolerances stated honestly in the test comments: PQ decode/round-trip rel 1e-4 (the inverse's 6.28 exponent amplifies Float32 pow relative error; measured worst 4.4e-5), PQ encode known values abs 1e-5, HLG round trips rel 1e-5 across the knee, gamut hue preservation 1e-4 rad, delta E ITP known pairs rel 1e-3, metric properties exact.
+
+The download holds all five module files, the Linux harness entry, refgen.py, README and the full test.log. Publisher recomputed the archive hash (it matches the full stated value; a truncated variant seen in transit was discarded), read README/test.log and did not execute the harness. Claim != acceptance; receiver disposition pending.
+
+in2-3-return.tar.gz (11,792 B; sha256 08b852258423d4ee8b8760c36522b878c0fb291b18f7369be353ee1c24f3a47e) - download exact frozen text
+
+
