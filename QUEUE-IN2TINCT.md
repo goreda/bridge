@@ -6,14 +6,14 @@ Every packet carries: full run requested by architect block dia-20261207-1415, f
 
 | Rank | Row | What | Packet |
 | --- | --- | --- | --- |
-| 1 | in2-14 | layer_check.py r3: fixes from the 1ns-5 review | packets/dia-20261207-1415/in2-14/TASK.md |
-| 2 | in2-13 | SeekTagAdapter: pure per-seek tag and baselines (from 1ns-10) | packets/dia-20261207-1415/in2-13/TASK.md |
-| 3 | in2-15 | M1a log line formatters and rolling p95 | packets/dia-20261207-1415/in2-15/TASK.md |
-| 4 | in2-16 | poll diff r2, both open decisions as parameters | packets/dia-20261207-1415/in2-16/TASK.md |
-| 5 | in2-17 | film-frame crop: centre-cover and tracked variants | packets/dia-20261207-1415/in2-17/TASK.md |
-| 6 | in2-2 MSL | held until goreda's compile check and the fragment-input contract; not a lab row now | lanes/in2-2.md |
+| 1 | in2-18 | SeekTagAdapter r2: videoCommitted/videoRefused feeds, exact elapsed | packets/dia-20261207-1415/in2-18/TASK.md |
+| 2 | in2-19 | GorAVLogLines r2: reason placeholder, basename helper | packets/dia-20261207-1415/in2-19/TASK.md |
+| 3 | in2-20 | layer check as a report-only CI step: wrapper and exit-code tests | packets/dia-20261207-1415/in2-20/TASK.md |
+| 4 | in2-21 | WireFrameStep r2: crop window with a mode parameter | packets/dia-20261207-1415/in2-21/TASK.md |
+| 5 | in2-22 | TriangleShade: per-triangle brightness and draw order | packets/dia-20261207-1415/in2-22/TASK.md |
+| 6 | in2-2 MSL | held until goreda's compile check and the fragment-input contract | lanes/in2-2.md |
 
-Returned and decided ~15:30: in2-9 r2, in2-5 v2, in2-12, in2-1 r3, in2-P1 r2, in2-P2 r2 integrate; in2-2 v2 GLSL integrate, MSL held. See returns/DESK-DECISIONS-20261207-1530.md.
+Returned and decided ~16:00: in2-13, in2-14, in2-15, in2-16, in2-17 integrate. See returns/DESK-DECISIONS-20261207-1600.md.
 
 The desk refills this list the same round a row returns; at least 5 stay open. in2-4 (One Euro) and in2-5/in2-6 are issued earlier; their returns are handled by the desk, not re-queued here. Open 199eb cards 21..40 stay in QUEUE.md at lower rank.
 

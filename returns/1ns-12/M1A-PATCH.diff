@@ -1,0 +1,75 @@
+diff -ruN a/Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift b/Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift
+--- a/Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift
++++ b/Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift
+@@ -561,6 +561,7 @@
+             startSubtitleObserver()
+             openedPath = path
+             onEvent?(.opened)
++            print("[gorav] open path=\((path as NSString).lastPathComponent)")
+             if audioBinding == nil {
+                 // Honest degradation, NOT a success stub: audio plays
+                 // unbound (runPaced, trunk fallback); seek refuses typed.
+diff -ruN a/Sources/GorAVMacShell/ShellFrameSource.swift b/Sources/GorAVMacShell/ShellFrameSource.swift
+--- a/Sources/GorAVMacShell/ShellFrameSource.swift
++++ b/Sources/GorAVMacShell/ShellFrameSource.swift
+@@ -69,6 +69,8 @@
+     /// render thread. Nil keeps the baseline path byte-identical. Tap
+     /// refusals never disturb playback: an untapped frame still plays.
+     public var frameTap: FrameTap?
++    /// M1a log gate: the `[gorav] decode` line is printed once, for the first admitted frame.
++    private var decodeLineLogged = false
+     /// P27 helper: offer one decoded frame to the tap. The admit pre-check
+     /// skips the production copy for rate-dropped frames; the fence call
+     /// advances the tap's generation to the producer's current revision so
+@@ -188,6 +190,10 @@
+                                    generation: admittedGeneration, source: origin.source)
+                     }
+                 }
++                if !decodeLineLogged {
++                    decodeLineLogged = true
++                    print("[gorav] decode vt zero-copy=\(vtPayload != nil ? "yes" : "no") reason=\(decoder.l3RunReport(session: session)?.hardware?.fallbackReason ?? "-")")
++                }
+                 await decoder.releaseFrame(handle: f.handle, session: session)
+                 if let vt = vtPayload {
+                     guard nativeSourceBinding() == nativeOrigin else { continue }
+@@ -372,6 +378,10 @@
+                         offerToTap(handle: f.handle, pts: pts, copy: copy, generation: 0, source: nil)
+                     }
+                 }
++                if !decodeLineLogged {
++                    decodeLineLogged = true
++                    print("[gorav] decode vt zero-copy=\(vtPayload != nil ? "yes" : "no") reason=\(decoder.l3RunReport(session: session)?.hardware?.fallbackReason ?? "-")")
++                }
+                 await decoder.releaseFrame(handle: f.handle, session: session)
+                 if let vt = vtPayload {
+                     guard nativeSourceBinding() == nativeOrigin else { continue }
+diff -ruN a/Sources/GorAVMetalPresenter/core/GorAVMetalShellApp.swift b/Sources/GorAVMetalPresenter/core/GorAVMetalShellApp.swift
+--- a/Sources/GorAVMetalPresenter/core/GorAVMetalShellApp.swift
++++ b/Sources/GorAVMetalPresenter/core/GorAVMetalShellApp.swift
+@@ -132,9 +132,26 @@
+             }
+             let hbT0 = Date()
+             let heartbeat = Task { @MainActor [weak audio] in
++                var presentTick = 0
+                 while !Task.isCancelled {
+                     try? await Task.sleep(nanoseconds: 1_000_000_000)
+                     guard let audio else { return }
++                    presentTick += 1
++                    #if GORAV_D8_PROBES
++                    if presentTick % 10 == 0 {
++                        let cutoff = D8Probes.now() - 10
++                        let ms = D8Probes.shared.snapshot()
++                            .filter { $0.t0 >= cutoff }
++                            .compactMap { r -> Double? in
++                                guard let e = r.encodeEnd, let c = r.commitEnd else { return nil }
++                                return (c - e) * 1000
++                            }
++                            .sorted()
++                        if !ms.isEmpty {
++                            print("[gorav] present p95=\(String(format: "%.2f", ms[min(ms.count - 1, Int(Double(ms.count) * 0.95))])) ms over 10 s")
++                        }
++                    }
++                    #endif
+                     print("gorav play-metal hb t=\(Int(Date().timeIntervalSince(hbT0)))s displayUploaded=\(MetalPresenterTelemetry.uploads) displayVisibleUploads=\(MetalPresenterTelemetry.visibleUploads) displayNoPixel=\(MetalPresenterTelemetry.noPixels) windowClosedByUser=\(MetalPresenterTelemetry.closedByUser ? 1 : 0) audioConsumed=\(audio.kitConsumedBytes) overrunDrops=\(audio.overrunDrops) underrunBytes=\(audio.underrunBytes) resizeEvents=\(MetalPresenterTelemetry.resizeEvents) drawableNilPresents=\(MetalPresenterTelemetry.drawableNilPresents)")
+                 }
+             }
