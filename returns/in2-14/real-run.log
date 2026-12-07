@@ -1,0 +1,298 @@
+INFO ignored until present in Package.swift: GorAVLab; aliases: GorAVAudioClockSwift->L2
+INFO report-only: False
+LAYER-MAP MODE: 17 mapped targets from /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/LAYER-MAP.md
+  // Uses: file-level check downgraded to WARN (prose headers); Package.swift edges are the FAIL source
+TARGET-LAYER TABLE (from the architect's layer map):
+  AudioMasterScheduler: L2
+  BridgeVTDecode: L1
+  CFFmpeg: L1
+  GorAVAudioClock: L2
+  GorAVAudioClockSwift: L2
+  GorAVCAtomics: L0
+  GorAVCore: L0
+  GorAVDVRPU: L1
+  GorAVDolbyVision: L1
+  GorAVEmbeddedShell: L5
+  GorAVFFmpegAdapter: L1
+  GorAVMacShell: L4
+  GorAVMetalPresenter: L3
+  GorAVNativeProbeKit: L1
+  GorAVPlaybackCore: L2
+  GorAVSeekComposition: L2
+  GorAVSubtitles: L2
+PACKAGE TARGET EDGES:
+  open-intent-dispatch-tests(?) -> GorAVPlaybackCore(L2) [exempt executableTarget]
+  open-intent-dispatch-tests(?) -> GorAVCore(L0) [exempt executableTarget]
+  PhotonPresenterProducerTests(?) -> GorAVPlaybackCore(L2) [exempt testTarget]
+  PhotonPresenterProducerTests(?) -> GorAVTestPixelEvidence(?) [exempt testTarget]
+  PhotonPresenterProducerTests(?) -> GorAVMetalPresenter(L3) [cond] [exempt testTarget]
+  vt-public-producer-tests(?) -> GorAVFFmpegAdapter(L1) [exempt executableTarget]
+  vt-public-producer-tests(?) -> GorAVPlaybackCore(L2) [exempt executableTarget]
+  vt-public-producer-tests(?) -> CFFmpeg(L1) [exempt executableTarget]
+  vt-producer-tests(?) -> GorAVPlaybackCore(L2) [exempt executableTarget]
+  vt-producer-tests(?) -> GorAVMetalPresenter(L3) [exempt executableTarget]
+  n6-native-tests(?) -> GorAVMetalPresenter(L3) [exempt executableTarget]
+  n6-native-tests(?) -> GorAVPlaybackCore(L2) [exempt executableTarget]
+  n6-native-tests(?) -> GorAVSubtitles(L2) [exempt executableTarget]
+  n6-native-tests(?) -> GorAVTestPixelEvidence(?) [exempt executableTarget]
+  uniform-packing-tests(?) -> GorAVPlaybackCore(L2) [exempt executableTarget]
+  active-transport-tests(?) -> GorAVCore(L0) [exempt executableTarget]
+  active-transport-tests(?) -> GorAVFFmpegAdapter(L1) [exempt executableTarget]
+  active-transport-tests(?) -> GorAVNativeProbeKit(L1) [exempt executableTarget]
+  active-transport-tests(?) -> CFFmpeg(L1) [exempt executableTarget]
+  frame-lease-tests(?) -> GorAVPlaybackCore(L2) [exempt executableTarget]
+  frame-lease-tests(?) -> GorAVNativeProbeKit(L1) [exempt executableTarget]
+  frame-lease-tests(?) -> GorAVCore(L0) [exempt executableTarget]
+  audio-interrupt-tests(?) -> GorAVCore(L0) [exempt executableTarget]
+  audio-interrupt-tests(?) -> GorAVFFmpegAdapter(L1) [exempt executableTarget]
+  audio-continuity-tests(?) -> GorAVCore(L0) [exempt executableTarget]
+  audio-continuity-tests(?) -> GorAVFFmpegAdapter(L1) [exempt executableTarget]
+  audio-continuity-tests(?) -> GorAVNativeProbeKit(L1) [exempt executableTarget]
+  codec-decode-matrix-tests(?) -> GorAVCore(L0) [exempt executableTarget]
+  codec-decode-matrix-tests(?) -> GorAVPlaybackCore(L2) [exempt executableTarget]
+  codec-decode-matrix-tests(?) -> GorAVNativeProbeKit(L1) [exempt executableTarget]
+  codec-decode-matrix-tests(?) -> GorAVFFmpegAdapter(L1) [exempt executableTarget]
+  codec-decode-matrix-tests(?) -> GorAVSeekComposition(L2) [exempt executableTarget]
+  cue-output-tests(?) -> GorAVSubtitles(L2) [exempt executableTarget]
+  cue-output-tests(?) -> GorAVPlaybackCore(L2) [exempt executableTarget]
+  render-graph-tests(?) -> GorAVPlaybackCore(L2) [exempt executableTarget]
+  render-graph-tests(?) -> GorAVNativeProbeKit(L1) [exempt executableTarget]
+  photon-measurement-tests(?) -> GorAVPlaybackCore(L2) [exempt executableTarget]
+  photon-measurement-tests(?) -> GorAVMetalPresenter(L3) [exempt executableTarget]
+  photon-admission-tests(?) -> GorAVPlaybackCore(L2) [exempt executableTarget]
+  chrome-state-tests(?) -> GorAVPlaybackCore(L2) [exempt executableTarget]
+  hud-state-tests(?) -> GorAVPlaybackCore(L2) [exempt executableTarget]
+  live-control-tests(?) -> GorAVPlaybackCore(L2) [exempt executableTarget]
+  photon-sharp-tests(?) -> GorAVPlaybackCore(L2) [exempt executableTarget]
+  hdr-presenter-tests(?) -> GorAVMetalPresenter(L3) [exempt executableTarget]
+  decoder-lifetime-tests(?) -> GorAVPlaybackCore(L2) [exempt executableTarget]
+  decoder-lifetime-tests(?) -> GorAVFFmpegAdapter(L1) [exempt executableTarget]
+  decoder-lifetime-tests(?) -> GorAVCore(L0) [exempt executableTarget]
+  decoder-inventory-tests(?) -> GorAVPlaybackCore(L2) [exempt executableTarget]
+  PreparedVideoSwapTests(?) -> GorAVPlaybackCore(L2) [exempt testTarget]
+  EmbeddedPreparedShotTests(?) -> GorAVEmbeddedShell(L5) [cond] [exempt testTarget]
+  EmbeddedPreparedShotTests(?) -> GorAVPlaybackCore(L2) [exempt testTarget]
+  EmbeddedPreparedShotTests(?) -> GorAVNativeProbeKit(L1) [exempt testTarget]
+  color-stage-tests(?) -> GorAVPlaybackCore(L2) [exempt executableTarget]
+  crop-tests(?) -> GorAVPlaybackCore(L2) [exempt executableTarget]
+  crop-tests(?) -> GorAVNativeProbeKit(L1) [exempt executableTarget]
+  frame-tap-tests(?) -> GorAVPlaybackCore(L2) [exempt executableTarget]
+  frame-tap-tests(?) -> GorAVNativeProbeKit(L1) [exempt executableTarget]
+  active-media-inventory-tests(?) -> GorAVCore(L0) [exempt executableTarget]
+  active-media-inventory-tests(?) -> GorAVFFmpegAdapter(L1) [exempt executableTarget]
+  media-inventory-tests(?) -> GorAVCore(L0) [exempt executableTarget]
+  media-inventory-tests(?) -> GorAVFFmpegAdapter(L1) [exempt executableTarget]
+  video-remote-open-tests(?) -> GorAVCore(L0) [exempt executableTarget]
+  video-remote-open-tests(?) -> GorAVFFmpegAdapter(L1) [exempt executableTarget]
+  remote-source-tests(?) -> GorAVCore(L0) [exempt executableTarget]
+  remote-source-tests(?) -> GorAVFFmpegAdapter(L1) [exempt executableTarget]
+  subtitle-controller-tests(?) -> GorAVSubtitles(L2) [exempt executableTarget]
+  prepared-shot-tests(?) -> GorAVPlaybackCore(L2) [exempt executableTarget]
+  hosttransform-tests(?) -> GorAVPlaybackCore(L2) [exempt executableTarget]
+  timepos-tests(?) -> GorAVPlaybackCore(L2) [exempt executableTarget]
+  timepos-vector-tests(?) -> GorAVPlaybackCore(L2) [exempt executableTarget]
+  controlbus-tests(?) -> GorAVPlaybackCore(L2) [exempt executableTarget]
+  BridgeVTDecode(L1) -> BridgeDemux(?)
+  EngineContractTests(?) -> BridgeVTDecode(L1) [exempt testTarget]
+  EngineContractTests(?) -> BridgeDemux(?) [exempt testTarget]
+  EngineContractTests(?) -> AudioMasterScheduler(L2) [exempt testTarget]
+  e1-headless-tests(?) -> BridgeDemux(?) [exempt executableTarget]
+  e1-headless-tests(?) -> AudioMasterScheduler(L2) [exempt executableTarget]
+  e1-headless-tests(?) -> CFFmpeg(L1) [exempt executableTarget]
+  e1-headless-tests(?) -> GorAVPlaybackCore(L2) [exempt executableTarget]
+  e1-headless-tests(?) -> GorAVFFmpegAdapter(L1) [exempt executableTarget]
+  e1-headless-tests(?) -> GorAVMetalPresenter(L3) [exempt executableTarget]
+  e1-vt-live-gate(?) -> GorAVCore(L0) [exempt executableTarget]
+  e1-vt-live-gate(?) -> GorAVFFmpegAdapter(L1) [exempt executableTarget]
+  e1-vt-live-gate(?) -> GorAVMacShell(L4) [exempt executableTarget]
+  e1-vt-live-gate(?) -> GorAVMetalPresenter(L3) [exempt executableTarget]
+  e1-vt-live-gate(?) -> GorAVPlaybackCore(L2) [exempt executableTarget]
+  e1-vt-live-gate(?) -> GorAVTestPixelEvidence(?) [exempt executableTarget]
+  gorav-probe(?) -> GorAVCore(L0) [exempt executableTarget]
+  gorav-probe(?) -> GorAVFFmpegAdapter(L1) [exempt executableTarget]
+  GorAVCore(L0) -> GorAVCAtomics(L0)
+  vtt-parser-tests(?) -> GorAVSubtitles(L2) [exempt executableTarget]
+  avsync-golden-tests(?) -> GorAVPlaybackCore(L2) [exempt executableTarget]
+  parity-pixel-tests(?) -> GorAVFFmpegAdapter(L1) [exempt executableTarget]
+  parity-pixel-tests(?) -> GorAVCore(L0) [exempt executableTarget]
+  parity-pixel-tests(?) -> GorAVNativeProbeKit(L1) [exempt executableTarget]
+  parity-pixel-tests(?) -> GorAVPlaybackCore(L2) [exempt executableTarget]
+  untagged-color-tests(?) -> GorAVPlaybackCore(L2) [exempt executableTarget]
+  l3-convert-matrix-tests(?) -> GorAVFFmpegAdapter(L1) [exempt executableTarget]
+  subtitle-srt-tests(?) -> GorAVSubtitles(L2) [exempt executableTarget]
+  subtitle-ass-tests(?) -> GorAVSubtitles(L2) [exempt executableTarget]
+  subtitle-track-tests(?) -> GorAVSubtitles(L2) [exempt executableTarget]
+  subtitle-plan-tests(?) -> GorAVSubtitles(L2) [exempt executableTarget]
+  GorAVNativeProbeKit(L1) -> GorAVCore(L0)
+  GorAVDolbyVision(L1) -> GorAVDVRPU(L1)
+  GorAVDolbyVision(L1) -> CFFmpeg(L1)
+  GorAVDolbyVision(L1) -> GorAVCore(L0)
+  GorAVDolbyVision(L1) -> GorAVFFmpegAdapter(L1)
+  dovi-selftest(?) -> GorAVDVRPU(L1) [exempt executableTarget]
+  dovi-hdrtest(?) -> GorAVDVRPU(L1) [exempt executableTarget]
+  dovi-vectest(?) -> GorAVDVRPU(L1) [exempt executableTarget]
+  dovi-fuzz(?) -> GorAVDVRPU(L1) [exempt executableTarget]
+  GorAVFFmpegAdapter(L1) -> CFFmpeg(L1)
+  GorAVFFmpegAdapter(L1) -> GorAVCore(L0)
+  GorAVFFmpegAdapter(L1) -> GorAVNativeProbeKit(L1)
+  GorAVFFmpegAdapter(L1) -> GorAVPlaybackCore(L2)
+  l4-hwdecode-tests(?) -> GorAVFFmpegAdapter(L1) [exempt executableTarget]
+  l4-hwdecode-tests(?) -> GorAVCore(L0) [exempt executableTarget]
+  l4-hwdecode-tests(?) -> GorAVPlaybackCore(L2) [exempt executableTarget]
+  l4-hwdecode-tests(?) -> CFFmpeg(L1) [exempt executableTarget]
+  gorav-first-frame(?) -> GorAVFFmpegAdapter(L1) [exempt executableTarget]
+  gorav-first-frame(?) -> GorAVCore(L0) [exempt executableTarget]
+  gorav-first-frame(?) -> GorAVNativeProbeKit(L1) [exempt executableTarget]
+  refusal-tests(?) -> GorAVFFmpegAdapter(L1) [exempt executableTarget]
+  refusal-tests(?) -> GorAVCore(L0) [exempt executableTarget]
+  refusal-tests(?) -> GorAVNativeProbeKit(L1) [exempt executableTarget]
+  playback-test(?) -> GorAVFFmpegAdapter(L1) [exempt executableTarget]
+  playback-test(?) -> GorAVCore(L0) [exempt executableTarget]
+  playback-test(?) -> GorAVNativeProbeKit(L1) [exempt executableTarget]
+  playback-test(?) -> GorAVPlaybackCore(L2) [exempt executableTarget]
+  audio-test(?) -> GorAVFFmpegAdapter(L1) [exempt executableTarget]
+  audio-test(?) -> GorAVCore(L0) [exempt executableTarget]
+  audio-test(?) -> GorAVNativeProbeKit(L1) [exempt executableTarget]
+  audio-test(?) -> GorAVPlaybackCore(L2) [exempt executableTarget]
+  seek-test(?) -> GorAVFFmpegAdapter(L1) [exempt executableTarget]
+  seek-test(?) -> GorAVCore(L0) [exempt executableTarget]
+  seek-test(?) -> GorAVNativeProbeKit(L1) [exempt executableTarget]
+  e1-shapes-tests(?) -> GorAVEmbeddedShell(L5) [cond] [exempt executableTarget]
+  e1-shapes-tests(?) -> GorAVMetalPresenter(L3) [cond] [exempt executableTarget]
+  e1-shapes-tests(?) -> GorAVPlaybackCore(L2) [cond] [exempt executableTarget]
+  seek-restart-probe(?) -> GorAVFFmpegAdapter(L1) [exempt executableTarget]
+  seek-restart-probe(?) -> GorAVCore(L0) [exempt executableTarget]
+  seek-restart-probe(?) -> GorAVNativeProbeKit(L1) [exempt executableTarget]
+  audio-refusal-tests(?) -> GorAVFFmpegAdapter(L1) [exempt executableTarget]
+  audio-refusal-tests(?) -> GorAVCore(L0) [exempt executableTarget]
+  audio-refusal-tests(?) -> GorAVNativeProbeKit(L1) [exempt executableTarget]
+  video-refusal-tests(?) -> GorAVFFmpegAdapter(L1) [exempt executableTarget]
+  video-refusal-tests(?) -> GorAVCore(L0) [exempt executableTarget]
+  video-refusal-tests(?) -> GorAVNativeProbeKit(L1) [exempt executableTarget]
+  coexist-test(?) -> GorAVFFmpegAdapter(L1) [exempt executableTarget]
+  coexist-test(?) -> GorAVCore(L0) [exempt executableTarget]
+  coexist-test(?) -> GorAVNativeProbeKit(L1) [exempt executableTarget]
+  isolation-test(?) -> GorAVFFmpegAdapter(L1) [exempt executableTarget]
+  isolation-test(?) -> GorAVCore(L0) [exempt executableTarget]
+  isolation-test(?) -> GorAVNativeProbeKit(L1) [exempt executableTarget]
+  trace-dump(?) -> GorAVFFmpegAdapter(L1) [exempt executableTarget]
+  trace-dump(?) -> GorAVCore(L0) [exempt executableTarget]
+  trace-dump(?) -> GorAVNativeProbeKit(L1) [exempt executableTarget]
+  core-seek-tests(?) -> GorAVPlaybackCore(L2) [exempt executableTarget]
+  core-seek-tests(?) -> GorAVCore(L0) [exempt executableTarget]
+  core-seek-tests(?) -> GorAVNativeProbeKit(L1) [exempt executableTarget]
+  real-seek-tests(?) -> GorAVPlaybackCore(L2) [exempt executableTarget]
+  real-seek-tests(?) -> GorAVCore(L0) [exempt executableTarget]
+  real-seek-tests(?) -> GorAVNativeProbeKit(L1) [exempt executableTarget]
+  real-seek-tests(?) -> GorAVFFmpegAdapter(L1) [exempt executableTarget]
+  seek-ring-reset-tests(?) -> GorAVPlaybackCore(L2) [exempt executableTarget]
+  GorAVSeekComposition(L2) -> GorAVPlaybackCore(L2)
+  GorAVSeekComposition(L2) -> GorAVFFmpegAdapter(L1)
+  GorAVSeekComposition(L2) -> GorAVCore(L0)
+  GorAVSeekComposition(L2) -> GorAVNativeProbeKit(L1)
+  seek-pacing-tests(?) -> GorAVPlaybackCore(L2) [exempt executableTarget]
+  seek-composition-tests(?) -> GorAVSeekComposition(L2) [exempt executableTarget]
+  seek-composition-tests(?) -> GorAVPlaybackCore(L2) [exempt executableTarget]
+  seek-composition-tests(?) -> GorAVFFmpegAdapter(L1) [exempt executableTarget]
+  seek-composition-tests(?) -> GorAVCore(L0) [exempt executableTarget]
+  seek-composition-tests(?) -> GorAVNativeProbeKit(L1) [exempt executableTarget]
+  audio-seek-tests(?) -> GorAVFFmpegAdapter(L1) [exempt executableTarget]
+  audio-seek-tests(?) -> GorAVCore(L0) [exempt executableTarget]
+  audio-seek-tests(?) -> GorAVNativeProbeKit(L1) [exempt executableTarget]
+  demux-parity-tests(?) -> BridgeDemux(?) [exempt executableTarget]
+  demux-parity-tests(?) -> CFFmpeg(L1) [exempt executableTarget]
+  audio-baseline-tests(?) -> GorAVFFmpegAdapter(L1) [exempt executableTarget]
+  audio-baseline-tests(?) -> GorAVCore(L0) [exempt executableTarget]
+  audio-baseline-tests(?) -> GorAVNativeProbeKit(L1) [exempt executableTarget]
+  seek-contract-tests(?) -> GorAVNativeProbeKit(L1) [exempt executableTarget]
+  seek-contract-tests(?) -> GorAVCore(L0) [exempt executableTarget]
+  seek-contract-tests(?) -> GorAVFFmpegAdapter(L1) [exempt executableTarget]
+  seek-landing-tests(?) -> GorAVPlaybackCore(L2) [exempt executableTarget]
+  color-math-tests(?) -> GorAVPlaybackCore(L2) [exempt executableTarget]
+  adversarial-seek-tests(?) -> GorAVPlaybackCore(L2) [exempt executableTarget]
+  adversarial-seek-tests(?) -> GorAVCore(L0) [exempt executableTarget]
+  adversarial-seek-tests(?) -> GorAVNativeProbeKit(L1) [exempt executableTarget]
+  adversarial-seek-tests(?) -> GorAVFFmpegAdapter(L1) [exempt executableTarget]
+  shell-seek-bridge-tests(?) -> GorAVPlaybackCore(L2) [exempt executableTarget]
+  shell-seek-bridge-tests(?) -> GorAVCore(L0) [exempt executableTarget]
+  shell-seek-bridge-tests(?) -> GorAVNativeProbeKit(L1) [exempt executableTarget]
+  shell-seek-bridge-tests(?) -> GorAVFFmpegAdapter(L1) [exempt executableTarget]
+  k9-adversarial(?) -> GorAVPlaybackCore(L2) [exempt executableTarget]
+  shell-mac-test(?) -> GorAVMacShell(L4) [exempt executableTarget]
+  shell-mac-test(?) -> GorAVPlaybackCore(L2) [exempt executableTarget]
+  frame-dump(?) -> GorAVFFmpegAdapter(L1) [exempt executableTarget]
+  frame-dump(?) -> GorAVCore(L0) [exempt executableTarget]
+  frame-dump(?) -> GorAVNativeProbeKit(L1) [exempt executableTarget]
+  frame-dump(?) -> GorAVPlaybackCore(L2) [exempt executableTarget]
+  GorAVAudioClockSwift(L2) -> GorAVAudioClock(L2)
+  GorAVAudioClockSwift(L2) -> GorAVCAtomics(L0)
+  GorAVAudioClockSwift(L2) -> GorAVPlaybackCore(L2)
+  GorAVPlaybackCore(L2) -> GorAVCAtomics(L0)
+  GorAVPlaybackCore(L2) -> GorAVCore(L0)
+  GorAVPlaybackCore(L2) -> GorAVNativeProbeKit(L1)
+  GorAVPlaybackCore(L2) -> StereoLookNativeContract(?)
+  session-venue-tests(?) -> GorAVPlaybackCore(L2) [exempt executableTarget]
+  session-venue-tests(?) -> GorAVEmbeddedShell(L5) [cond] [exempt executableTarget]
+  b-gate-tests(?) -> GorAVPlaybackCore(L2) [exempt executableTarget]
+  b-gate-tests(?) -> GorAVEmbeddedShell(L5) [cond] [exempt executableTarget]
+  GorAVAudioClockTests(?) -> GorAVAudioClockSwift(L2) [exempt testTarget]
+  ReadinessAnchorTests(?) -> GorAVPlaybackCore(L2) [exempt testTarget]
+  AudioPacingTests(?) -> GorAVAudioClockSwift(L2) [exempt testTarget]
+  AudioPacingTests(?) -> GorAVPlaybackCore(L2) [exempt testTarget]
+  J3AudioControlTests(?) -> GorAVAudioClockSwift(L2) [exempt testTarget]
+  J3AudioControlTests(?) -> GorAVPlaybackCore(L2) [exempt testTarget]
+  DecodeHeartbeatTests(?) -> GorAVPlaybackCore(L2) [exempt testTarget]
+  PlayerControlPlaneTests(?) -> GorAVPlaybackCore(L2) [exempt testTarget]
+  pause-resume-tests(?) -> GorAVPlaybackCore(L2) [exempt executableTarget]
+  race-witness-tests(?) -> GorAVPlaybackCore(L2) [exempt executableTarget]
+  admission-tests(?) -> GorAVCore(L0) [exempt executableTarget]
+  admission-tests(?) -> GorAVNativeProbeKit(L1) [exempt executableTarget]
+  admission-tests(?) -> GorAVFFmpegAdapter(L1) [exempt executableTarget]
+  open-url-tests(?) -> GorAVCore(L0) [exempt executableTarget]
+  audio-delay-tests(?) -> GorAVPlaybackCore(L2) [exempt executableTarget]
+  audio-delay-tests(?) -> GorAVAudioClockSwift(L2) [exempt executableTarget]
+  window-mode-tests(?) -> GorAVPlaybackCore(L2) [exempt executableTarget]
+  observation-tests(?) -> GorAVPlaybackCore(L2) [exempt executableTarget]
+  timing-ledger-tests(?) -> GorAVPlaybackCore(L2) [exempt executableTarget]
+  gorav-sink-check(?) -> GorAVMacShell(L4) [exempt executableTarget]
+  gorav-play(?) -> GorAVMacShell(L4) [exempt executableTarget]
+  gorav-play(?) -> GorAVMetalPresenter(L3) [exempt executableTarget]
+  gorav-play(?) -> GorAVPlaybackCore(L2) [exempt executableTarget]
+  GorAVEmbeddedShell(L5) -> GorAVSubtitles(L2)
+  GorAVEmbeddedShell(L5) -> GorAVCore(L0)
+  GorAVEmbeddedShell(L5) -> GorAVPlaybackCore(L2)
+  GorAVEmbeddedShell(L5) -> GorAVNativeProbeKit(L1)
+  GorAVEmbeddedShell(L5) -> GorAVMacShell(L4)
+  GorAVEmbeddedShell(L5) -> GorAVMetalPresenter(L3)
+  GorAVEmbeddedShell(L5) -> GorAVFFmpegAdapter(L1)
+  GorAVEmbeddedShell(L5) -> GorAVSeekComposition(L2)
+  GorAVEmbeddedShell(L5) -> GorAVAudioClockSwift(L2)
+  GorAVMacShell(L4) -> GorAVFFmpegAdapter(L1)
+  GorAVMacShell(L4) -> GorAVCore(L0)
+  GorAVMacShell(L4) -> GorAVPlaybackCore(L2)
+  GorAVMacShell(L4) -> GorAVNativeProbeKit(L1)
+  GorAVMacShell(L4) -> GorAVSeekComposition(L2)
+  GorAVMacShell(L4) -> GorAVAudioClockSwift(L2)
+  GorAVMetalPresenter(L3) -> GorAVMacShell(L4)
+  GorAVMetalPresenter(L3) -> GorAVPlaybackCore(L2)
+  GorAVMetalPresenter(L3) -> GorAVFFmpegAdapter(L1)
+  GorAVMetalPresenter(L3) -> GorAVCore(L0)
+  GorAVMetalPresenter(L3) -> GorAVSubtitles(L2)
+  gorav-metal-check(?) -> GorAVMetalPresenter(L3) [exempt executableTarget]
+  gorav-metal-check(?) -> GorAVMacShell(L4) [exempt executableTarget]
+  gorav-metal-check(?) -> GorAVPlaybackCore(L2) [exempt executableTarget]
+INFO files with no // Layer: header: 445 (expected in layer-map mode; the tree carries none)
+INFO files in unmapped targets: 283
+FILES PER LAYER:
+  L0: 3
+  L1: 25
+  L2: 110
+  L3: 16
+  L4: 7
+  L5: 1
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped library target BridgeDemux (target)
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped library target GorAVTestPixelEvidence (target)
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped library target StereoLookNativeContract (target)
+FAIL /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: upward Package.swift edge GorAVFFmpegAdapter(L1) -> GorAVPlaybackCore(L2)
+FAIL /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: upward Package.swift edge GorAVMetalPresenter(L3) -> GorAVMacShell(L4)
+SUMMARY files=445 targets=17 packageEdges=260 conditionedEdges=7 WARN=3 FAIL=2

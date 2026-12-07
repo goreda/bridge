@@ -1,0 +1,41 @@
+=== triangle faces (8) ===
+  C1 LB0 LEl
+  C1 LEb LEl
+  C2 CL OD0
+  C3 OD1 OD2
+  C4 CR OD3
+  C5 RB3 REr
+  C5 REb REr
+  LB3 NT RB0
+=== degree per role ===
+C0:1 C1:6 C2:4 C3:4 C4:4 C5:6 C6:1 CL:4 CR:4 ID0:3 ID1:3 IL:3 IR:3 IU0:3 IU1:3 LB0:3 LB1:3 LB2:2 LB3:4 LEb:3 LEl:4 LEr:4 LEt:3 NL:3 NR:3 NT:4 OD0:3 OD1:4 OD2:4 OD3:3 OU0:2 OU1:3 OU2:3 OU3:2 RB0:4 RB1:2 RB2:3 RB3:3 REb:3 REl:4 REr:4 REt:3
+=== edges in more than 2 triangles ===
+  none
+=== nose-mouth edges ===
+  none
+=== asymmetric triangles (mirror missing) ===
+  C1 LB0 LEl  -> mirror C5 RB0 REl NOT a triangle
+  C1 LEb LEl  -> mirror C5 REb REl NOT a triangle
+  C5 RB3 REr  -> mirror C1 LB3 LEr NOT a triangle
+  C5 REb REr  -> mirror C1 LEb LEr NOT a triangle
+  LB3 NT RB0  -> mirror LB0 NT RB3 NOT a triangle
+=== asymmetric edges (mirror missing) ===
+  C1-LB0 -> mirror C5-RB0 NOT an edge
+  C1-LEl -> mirror C5-REl NOT an edge
+  C5-RB3 -> mirror C1-LB3 NOT an edge
+  C5-REr -> mirror C1-LEr NOT an edge
+  LB1-LEt -> mirror RB1-REt NOT an edge
+  LB3-NT -> mirror RB3-NT NOT an edge
+  LB3-RB0 -> mirror RB3-LB0 NOT an edge
+  NL-LEr -> mirror NR-REr NOT an edge
+  NR-REl -> mirror NL-LEl NOT an edge
+  RB0-NT -> mirror LB0-NT NOT an edge
+  RB2-REt -> mirror LB2-LEt NOT an edge
+PASS | edge table count | 69 edges restated verbatim from Wireframe.swift
+PASS | triangle derivation | 8 triangles from 69 edges
+PASS | each edge in at most 2 triangles | invariant holds
+PASS | no nose-mouth edge | invariant holds
+PASS | mirror map is an involution | mirror(mirror(r)) == r for every role
+PASS | mirror preserves role set | mirrored roles exist in the table
+PASS | asymmetry reported | 5 triangles and 11 edges lack their mirror today; reported as data, edge table not edited
+ALL PASS
