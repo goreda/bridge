@@ -1,0 +1,37 @@
+PASS mesh table has 69 edges | 69
+PASS mesh: 69 stamps, none removed, none capped
+PASS mesh: stamps in input order
+PASS mesh: every stamp in exactly one role group, roles unique | 19 groups
+PASS mesh: groups hold their own role in input order
+PASS mesh: role order is first appearance
+PASS mesh: weight 0.5 gives axis 500 on 100...900
+PASS mesh: each stamp equals WireStroker.stamp for its segment
+PASS hand: 22 bones give 22 stamps in one group | 22
+PASS hand: weight from bone alpha, axis in range
+PASS mixed: axis 100, 900, 300; weights above 1 and below 0 clamp
+PASS mixed: stored weights clamped
+PASS mixed: groups x [0,2], y [1,3], z [4]
+PASS cap: 6 kept, 4 dropped
+PASS cap: lowest weights dropped first (0.1 x3, then 0.2), survivors keep input order | [0, 2, 4, 5, 7, 8]
+PASS cap: equal weights keep the earlier lines | [0, 1, 2]
+PASS cap 0 and negative cap drop everything, counted
+PASS cap equal to the count drops nothing
+PASS mesh plus hand = 91 stamps, under the proposed cap 256
+PASS bad: 2 kept, 4 removed and counted (zero-length, NaN point, NaN weight, infinite point)
+PASS bad: survivors keep their source index and group
+PASS bad glyph metrics: all removed and counted
+PASS zero line width removed and counted
+PASS empty input
+PASS order stable: two runs equal, source indices ascending
+PASS counts add up: stamps + capped + removed = input
+PASS axis range and default line width are parameters
+
+case                         input stamps removed capped
+69-edge mesh frame           69    69     0       0
+hand 21-joint frame          22    22     0       0
+mixed weights                5     5      0       0
+cap hit (10 lines, cap 6)    10    6      0       4
+zero-length and non-finite   6     2      4       0
+bad glyph metrics            1     0      1       0
+empty input                  0     0      0       0
+ALL PASS

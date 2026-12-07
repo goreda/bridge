@@ -13,7 +13,7 @@ Every packet carries: full run requested by architect block dia-20261207-1415, f
 | 5 | in2-29 | manifest of all in2 returns and the list not yet on the bridge | packets/dia-20261207-1415/in2-29/TASK.md |
 | - | in2-2 MSL | held until goreda's compile check and the fragment-input contract | lanes/in2-2.md |
 
-Returned 15:30..16:15 (H-0809..H-0815: in2-18..24): not yet decided by the desk.
+Returned 15:30..16:15 (H-0809..H-0815: in2-18..24): all decided INTEGRATE by the desk, see returns/DESK-DECISIONS-20261207-1630.md.
 
 The desk refills this list the same round a row returns; at least 5 stay open. in2-4 (One Euro) and in2-5/in2-6 are issued earlier; their returns are handled by the desk, not re-queued here. Open 199eb cards 21..40 stay in QUEUE.md at lower rank.
 
