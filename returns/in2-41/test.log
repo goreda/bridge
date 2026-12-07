@@ -1,0 +1,35 @@
+PASS fixture: 8 triangles, 5 stamps
+PASS empty: no fill, no run: empty list
+PASS empty: zero triangles, zero stamps: empty list
+PASS stamps only: 5 items, 4 vertices and 6 indices each
+PASS stamps only: run order and roles kept
+PASS stamps only: vertices equal StampQuads output
+PASS fill only: 8 triangle items
+PASS fill only: back to front, the fill's drawOrder | [2, 0, 1, 4, 3, 7, 5, 6]
+PASS fill only: brightness per triangle from the fill
+PASS both: 8 triangles first, then 5 stamps
+PASS both: equals fill-only followed by stamps-only
+PASS order stable: same input, same list
+PASS equal depth: table order kept
+PASS dropped triangles: missing-role triangles dropped and counted, items = input - dropped | dropped 1
+PASS dropped triangles: every kept vertex is finite
+PASS dropped stamps: non-finite stamp dropped and counted, source indices keep the gap
+PASS counts: items = (triangles - dropped) + (stamps - dropped) on all 9 input combinations
+PASS a drawOrder that is not a permutation: table order, nothing dropped
+
+idx kind          src label                 brightness/weight  vertices
+0   meshTriangle  2   C2-CL-OD0             b=0.948849         (0.882,0.618) (0.700,0.846) (0.207,0.228)
+1   meshTriangle  0   C1-LB0-LEl            b=0.970758         (0.896,0.560) (0.251,0.813) (0.104,0.560)
+2   meshTriangle  1   C1-LEb-LEl            b=0.966142         (0.896,0.560) (0.118,0.618) (0.104,0.560)
+3   meshTriangle  4   C4-CR-OD3             b=0.938348         (0.830,0.725) (0.646,0.872) (0.354,0.128)
+4   meshTriangle  3   C3-OD1-OD2            b=0.925462         (0.860,0.674) (0.251,0.187) (0.300,0.154)
+5   meshTriangle  7   LB3-NT-RB0            b=0.977630         (0.140,0.674) (0.170,0.275) (0.646,0.128)
+6   meshTriangle  5   C5-RB3-REr            b=0.560454         (0.793,0.772) (0.793,0.228) (0.882,0.382)
+7   meshTriangle  6   C5-REb-REr            b=0.524701         (0.793,0.772) (0.830,0.275) (0.882,0.382)
+8   stamp         0   hand                  w=0.200000         (-0.005,0.001) (0.005,-0.001) (0.055,0.199) (0.045,0.201)
+9   stamp         1   hand                  w=0.400000         (0.095,0.001) (0.105,-0.001) (0.155,0.209) (0.145,0.211)
+10  stamp         2   hand                  w=0.600000         (0.195,0.001) (0.205,-0.001) (0.255,0.219) (0.245,0.221)
+11  stamp         3   mesh                  w=0.800000         (0.295,0.001) (0.305,-0.001) (0.355,0.229) (0.345,0.231)
+12  stamp         4   mesh                  w=1.000000         (0.395,0.001) (0.405,-0.001) (0.455,0.239) (0.445,0.241)
+items=13 triangles 8 dropped 0; stamps 5 dropped 0
+ALL PASS

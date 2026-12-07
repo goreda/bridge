@@ -6,12 +6,14 @@ Every packet carries: full run requested by architect block dia-20261207-1415, f
 
 | Rank | Row | What | Packet |
 | --- | --- | --- | --- |
-| 1 | in2-41 | WireDrawList: one ordered draw list (A1, WL-8) | packets/dia-20261207-1415/in2-41/TASK.md |
-| 2 | in2-42 | final composed step, rerun the 90-frame fixture (A1, WL-34) | packets/dia-20261207-1415/in2-42/TASK.md |
-| 3 | in2-43 | in2-40 r2: one-target build with the newest files | packets/dia-20261207-1415/in2-43/TASK.md |
-| 4 | in2-44 | layer_check r5: plugin and binaryTarget kinds as an option | packets/dia-20261207-1415/in2-44/TASK.md |
-| 5 | in2-45 | WireDefaults.swift: every in2 default in one table | packets/dia-20261207-1415/in2-45/TASK.md |
+| 1 | in2-46 | font wf end to end: draw list to stamps on the 90-frame fixture (A1, WL-8) | packets/dia-20261207-1415/in2-46/TASK.md |
+| 2 | in2-47 | face hold parameter table over the 90-frame fixture (A1, WL-34) | packets/dia-20261207-1415/in2-47/TASK.md |
+| 3 | in2-48 | one-module build of 20 product files (in2-43 set plus WireDrawList and WireDefaults) | packets/dia-20261207-1415/in2-48/TASK.md |
+| 4 | in2-49 | SeekLandingStateMachine with the stale header comment fixed | packets/dia-20261207-1415/in2-49/TASK.md |
+| 5 | in2-50 | layer_check r5 option on the gorav headers copy | packets/dia-20261207-1415/in2-50/TASK.md |
 | - | in2-2 MSL | held until goreda's compile check and the fragment-input contract | lanes/in2-2.md |
+
+Returned 18:08 (H-0834..H-0838: in2-41..45): decided, see returns/DESK-DECISIONS-20261207-2025.md.
 
 Returned 16:31 to 17:38 (H-0816..H-0833: in2-25..40): decided, see returns/DESK-DECISIONS-20261207-1700.md, -1745.md and -1815.md.
 

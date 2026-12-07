@@ -1,0 +1,8 @@
+# in2-43 in2-40 r2: one-module product set, newest file per name (LAB-BOARD last read 14:59 UTC, tip e708a520)
+18 files in product/ (same names as in2-40; no file added, so no new collisions). Replaced versus in2-40: SeekLandingStateMachine.swift (now in2-39/seek, was in2-37), WireFrameStep.swift (now in2-39/wire, was in2-28), WireFrameFill.swift (now in2-38, was in2-28). FaceHoldMachine.swift is in2-34 (unchanged from in2-40). All other files are byte copies of the in2-40 product files (FILE-LIST.md has sha256 and source row for each). No test mains, no reference copies, no SeekLandingTests.swift, no test enum.
+EXECUTED (Linux swiftc 6.0.3), run in the product/ directory:
+- `swiftc -parse-as-library -emit-module -module-name In2Product -emit-module-path In2Product.swiftmodule *.swift` exit 0, no output (build.txt).
+- `swiftc -parse-as-library -c -wmo -module-name In2Product -o In2Product.o *.swift` exit 0, no output (build-c.txt).
+Collision list: none. No extra file was added to the 18. (Collision list for superseded files is unchanged from in2-40 collisions-all-files.txt; not re-run.)
+Notes: SeekLandingStateMachine.swift header comment is unchanged from in2-37 and still says "Tests ride inside the module (SeekLandingTests.run())", but the tests are in SeekLandingTests.swift, which is NOT in the product set (the desk says keep it in the test target). Machine now has GatePollComparison (default .atLeast, earlier behaviour); WireFrameStep has fillWinding (default .sorted) and CropConfig (defaults unchanged). Choices among those defaults belong to goreda and the owner.
+NOT_RUN: Darwin, the test targets, any behaviour test on this set (behaviour tests are in the in2-37/38/39 returns).

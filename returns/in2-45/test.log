@@ -1,0 +1,45 @@
+name                                      value              source file:line   symbol
+stamp cap                                 256                WireGlyphRun.swift:26                  WireGlyphRun.Config.maxStamps
+axis min                                  100.0              WireGlyphRun.swift:28                  WireGlyphRun.Config.axisMin
+axis max                                  900.0              WireGlyphRun.swift:29                  WireGlyphRun.Config.axisMax
+line width                                0.01               WireGlyphRun.swift:31                  WireGlyphRun.Config.defaultLineWidth
+mesh weight                               0.5                WireFrameStep.swift:36                 WireFrameStep.Input.meshWeight
+fill winding                              sorted             WireFrameStep.swift:45                 WireFrameStep.Input.fillWinding
+crop mode                                 centreCover        WireFrameStep.swift:64                 WireFrameStep.CropConfig.mode
+crop tracked centre                       0.5,0.5            WireFrameStep.swift:65                 WireFrameStep.CropConfig.trackedCentre
+crop aspect                               1.7777777777777777 WireFrameStep.swift:66                 WireFrameStep.CropConfig.aspect
+missing z value                           1.0                TriangleShade.swift:43                 TriangleShade.init missingZValue
+face confidence threshold                 0.4                FaceHoldMachine.swift:32               FaceHoldMachine.Config.confThreshold
+face overlap threshold                    0.2                FaceHoldMachine.swift:36               FaceHoldMachine.Config.overlapThreshold
+leave count (good frames)                 3                  FaceHoldMachine.swift:33               FaceHoldMachine.Config.goodFramesToLeave
+priority                                  fail,hand,conf     FaceHoldMachine.swift:35               FaceHoldMachine.Config.priority
+max hold frames                           10                 FaceHold.swift:31                      FaceHold.init maxHoldFrames
+gate poll comparison                      atLeast            SeekLandingStateMachine.swift:157      SeekLandingStateMachine.gatePollComparison
+gate window seconds                       10.0               SeekLandingStateMachine.swift:156      SeekLandingStateMachine.gateWindowSeconds
+hand joint confidence threshold           0.3                HandDepthStyle.swift:62                HandDepthStyle.confidenceThreshold
+hand full-size switch                     true               HandInputChoice.swift:55               HandInputChoice.fullSizeSwitch
+hand first buffer                         copy               HandInputChoice.swift:40               HandInputChoice.WorkerState.current
+hand tie, both see hands, from copy       copy               HandInputChoice.swift:79               HandInputChoice.decide
+hand tie, both see hands, from full       full               HandInputChoice.swift:79               HandInputChoice.decide
+hand tie, neither sees a hand, from copy  copy               HandInputChoice.swift:80               HandInputChoice.decide
+hand tie, neither sees a hand, from full  full               HandInputChoice.swift:80               HandInputChoice.decide
+
+PASS every row has a source file:line | rows 24 located 24
+PASS reading twice gives the same struct
+PASS default stamp cap 256
+PASS default axis range 100...900
+PASS default line width 0.01
+PASS default mesh weight 0.5
+PASS default missing z value 1.0
+PASS default face confidence threshold 0.4
+PASS default face overlap threshold 0.20
+PASS default leave count 3
+PASS default priority fail, hand, conf
+PASS default winding sorted
+PASS default crop centreCover, 0.5/0.5, 16:9
+PASS default gate poll atLeast, window 10 s
+PASS default max hold frames 10, hand joint confidence 0.3
+PASS default hand switch on, first buffer copy
+PASS hand tie, both see hands: keep the current buffer
+PASS hand tie, neither sees a hand: keep the current buffer
+ALL PASS
