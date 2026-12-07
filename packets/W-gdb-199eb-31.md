@@ -3,7 +3,7 @@ Revision:199ef. Prior199eb excerpt, 199ee patch-only and the WAIT_STATION_REPIN 
 State: REISSUED_FULL_TARGET. This record does not invent a new unclaimed assignment and does not undo an earlier application.
 Target: goreda/instinct archive/gor/Sources/gor/App/AppDelegate.swift@1a2ed9a3b614813de66a5ef9cf53aff5dd726883
 Blob: 33097610297361f4150dc54fa939e886ad848fe0
-Complete target attached: [AppDelegate.swift](199ef/W-gdb-199eb-31/AppDelegate.swift)
+Complete target attached: [AppDelegate.swift](../199ef/W-gdb-199eb-31/AppDelegate.swift)
 Issue-time refreshed snapshot: [complete file](../snapshots/LATEST/archive/gor/Sources/gor/App/AppDelegate.swift)
 Attachment SHA256: 27ab4c7c2466c53273af2c961b63e611db59247930cc9f15ebea2701f1ac0de7
 Projection: source complete except one owner-message identifier removed from a comment (line 3367, replaced by "[owner message id removed]"); no executable behavior omitted. The Blob above is the git blob of the unredacted file at the pin; the attachment SHA256 is of the redacted bytes.
