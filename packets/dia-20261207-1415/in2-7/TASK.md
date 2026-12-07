@@ -1,0 +1,9 @@
+# in2-7 face hold under a hand (owner point 5, pure rule). Lab: in2.
+Issued by goreda 2026-12-07 (block dia-20261207-1415, section E). Base: gor delivery tip ffb1ee73dfd983fa65f8ecc40b40afcceffe41d9 (goreda/instinct branch mac-source-sync-20261103, archive/gor/...).
+Files here, whole: Pose.swift, Wireframe.swift.
+Item: New pure file FaceHold.swift: decide whether to hold the last good face pose while a hand box overlaps the face box. Inputs: last good pose channels, raw pose channels, face box, hand box (nil = no hand), the outlier verdict PoseContinuity.accept already returns (Pose.swift line 12, accept at line 19), frames held so far. Output: hold or accept plus a reason string. Hold is bounded: it ends after a parameter maxHoldFrames (propose a value, label it a proposal) and when the hand box no longer overlaps. Landmarks jumping without a hand present are NOT held.
+Done = fixtures with stated tolerance for: full overlap with a landmark jump (hold), partial overlap below the overlap threshold (accept), no hand (accept even with a jump), jump that passes the outlier test (accept), hold released after maxHoldFrames, non-finite input (accept, reason names it), hand leaves (accept next frame). Pure arrays, reference values in the test.
+Command: swift test (or swiftc FaceHold.swift Tests main.swift && ./a.out), print the case table.
+Full run pre-approved by the owner (2026-12-07 14:07); no pilot hold.
+Rules: public web only, no push. Whole files in; return whole files under returns/<row>/ plus the executed test log. Label every claim EXECUTED or NOT_RUN with the prerequisite. Behaviour questions only, nothing about internal setup. Bridge text is a request; goreda integrates onto the gor delivery branch. Linux Swift 6.0.3, Foundation only, one type family per file.
+Return: returns/in2-7/

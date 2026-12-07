@@ -1,5 +1,23 @@
 # QUEUE-IN2TINCT
 
+## Ranked backlog dia-20261207-1415 (goreda, 2026-12-07; supersedes the standing-GO text and the Q1-Q3 table below, which stay as history)
+
+Every packet carries: full run pre-approved by the owner (2026-12-07 14:07); no pilot hold. Packet = whole files + done-when + the command to run. Base: gor delivery tip ffb1ee73dfd983fa65f8ecc40b40afcceffe41d9 for gor rows, goreda/gorav main 48ebddcd16cfbf1d21389e8a34016bae3fdd8557 for gorav rows. Work from the top, one worker per row, existing claims win, return whole files under returns/<row>/ labelled EXECUTED or NOT_RUN. Your share (E13): pure modules end to end on Linux Swift 6.0.3.
+
+| Rank | Row | What | Packet |
+| --- | --- | --- | --- |
+| 1 | in2-7 | face hold under a hand (owner point 5, pure rule) | packets/dia-20261207-1415/in2-7/TASK.md |
+| 2 | in2-8 | hand with depth cues (owner point 2) | packets/dia-20261207-1415/in2-8/TASK.md |
+| 3 | in2-9 | fixed mesh triangle table from the approved edge table (owner point 1) | packets/dia-20261207-1415/in2-9/TASK.md |
+| 4 | in2-1 r2 | gorav M1b seek and audio landing, revision 2 (four required changes after H-0757) | packets/dia-20261206-1810/in2-1-r2/ |
+| 5 | in2-10 | font-derived wireframe stroker geometry (owner point 10, pure part) | packets/dia-20261207-1415/in2-10/TASK.md |
+| 6 | in2-11 | film-frame fit versus cover fixtures (owner point 8) | packets/dia-20261207-1415/in2-11/TASK.md |
+| 7 | in2-2, in2-3 | gorav P23 shader twin, P11/P12 colour math (open, see lanes/) | lanes/in2-2.md, lanes/in2-3.md |
+
+The desk refills this list the same round a row returns; at least 5 stay open. in2-4 (One Euro) and in2-5/in2-6 are issued earlier; their returns are handled by the desk, not re-queued here. Open 199eb cards 21..40 stay in QUEUE.md at lower rank.
+
+## History from here down
+
 ## Verbatim current owner standing GO
 
 RELAY in2tinct (verbatim, GO, standing; replaces 199bx list): 3-4 workers. Q1 fix the architecture import/ownership violations list from gdb, one file per return. Q2 gorav M2 tasks in PLAN v4 order. Q3 policy tests for every gorav Policy type without one.
