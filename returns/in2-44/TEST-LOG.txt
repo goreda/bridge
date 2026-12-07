@@ -1,0 +1,28 @@
+PASS clean fixture: exit 0
+PASS clean fixture: FAIL and WARN lists print (none)
+PASS upward-edge fixture: exit 0 (report-only)
+PASS upward-edge fixture: both FAIL lines printed
+PASS upward-edge fixture: WARN list printed
+PASS missing map: exit 2, message on stderr, nothing on stdout
+PASS missing Package.swift: exit 2
+PASS one argument only: exit 2 with usage
+PASS missing layer_check.py: exit 2
+PASS layer_check.py crashes (traceback, exit 1): wrapper exits 2 and shows the error
+PASS script exits 0 but prints no SUMMARY: wrapper exits 2
+PASS wrapper: zero parsed edges: exit 2, the WARN line on stderr, nothing on stdout
+PASS wrapper: skipped elements: exit 2
+PASS wrapper: script exit 3 (crash): exit 2 and the one-line message shown
+
+case                          exit
+clean fixture                 0
+fixture with upward edges     0
+missing map                   2
+missing Package.swift         2
+missing argument              2
+missing layer_check.py        2
+script crashes                2
+script prints no SUMMARY      2
+zero parsed edges (F2)        2
+skipped elements (F2)         2
+script exits 3 (F9)           2
+ALL PASS
