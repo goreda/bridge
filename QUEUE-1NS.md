@@ -10,7 +10,7 @@ Your share (E13): read-heavy review work on public snapshots: audits of returns,
 | Rank | Row | What | Packet |
 | --- | --- | --- | --- |
 | 1 | 1ns-21 | stale-test batch (WL-15), tied to A1 | packets/dia-20261207-1415/1ns-21/TASK.md |
-| 2 | 1ns-22 | review of the vendor-refresh file list (WL-14), tied to A1 | packets/dia-20261207-1415/1ns-22/TASK.md |
+| 2 | 1ns-22 | BLOCKED on architect ruling (WL-14: re-baseline vs additions-only): do not start; the file list is the substance and it does not exist yet | packets/dia-20261207-1415/1ns-22/TASK.md |
 | 3 | 1ns-17 | review of the M1a patch against the formatter text | packets/dia-20261207-1415/1ns-17/TASK.md |
 | 4 | 1ns-20 | dry-run of the 1ns-13 BEFORE blocks against the snapshot | packets/dia-20261207-1415/1ns-20/TASK.md |
 | 5 | 1ns-19 | dry-run of the 1ns-8 ledger patch | packets/dia-20261207-1415/1ns-19/TASK.md |
