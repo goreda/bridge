@@ -1,0 +1,37 @@
+PASS horizontal: 4 vertices, indices 0 1 2 0 2 3
+PASS horizontal: corners within 1e-9 of the stroke ends | p0 end 0.0,0.0 p1 end 1.0,0.0
+PASS horizontal: width 0.1 and length equal the segment
+PASS vertical: 4 vertices, indices 0 1 2 0 2 3
+PASS vertical: corners within 1e-9 of the stroke ends | p0 end 0.5,0.0 p1 end 0.5,2.0
+PASS vertical: width 0.1 and length equal the segment
+PASS 45 degrees: 4 vertices, indices 0 1 2 0 2 3
+PASS 45 degrees: corners within 1e-9 of the stroke ends | p0 end 0.0,0.0 p1 end 1.0,1.0
+PASS 45 degrees: width 0.1 and length equal the segment
+PASS reversed horizontal: 4 vertices, indices 0 1 2 0 2 3
+PASS reversed horizontal: corners within 1e-9 of the stroke ends | p0 end 1.0,0.0 p1 end 0.0,0.0
+PASS reversed horizontal: width 0.1 and length equal the segment
+PASS reversed 45: 4 vertices, indices 0 1 2 0 2 3
+PASS reversed 45: corners within 1e-9 of the stroke ends | p0 end 3.0,3.0 p1 end 1.0,1.0
+PASS reversed 45: width 0.1 and length equal the segment
+PASS down-left offset: 4 vertices, indices 0 1 2 0 2 3
+PASS down-left offset: corners within 1e-9 of the stroke ends | p0 end -2.0,5.0 p1 end -4.0,4.0
+PASS down-left offset: width 0.1 and length equal the segment
+PASS horizontal p0 to p1: v0 (0,0.05) v1 (0,-0.05) v2 (1,-0.05) v3 (1,0.05)
+PASS all quads have the same winding, reversed stamps included
+PASS each quad is a rectangle (area = width x length)
+PASS empty list
+PASS 256 stamps: 1024 vertices, 1536 indices
+PASS indices stay inside the vertex list, stamp order kept
+PASS every quad uses its own 4 vertices
+PASS non-finite, zero, negative and overflowing stamps dropped and counted (5), kept stamps numbered densely | kept [0, 2, 7]
+PASS no index points at a dropped quad, all vertices finite
+PASS unusable glyph metrics: all dropped and counted
+PASS from a capped WireGlyphRun (cap 6): 6 quads in the run's order, the cap is not redone here
+PASS each run stamp's quad sits on its own line, in the run's order
+
+vertex table (3 stamps, width 0.1)
+stamp                 v0                  v1                  v2                  v3
+horizontal            (  0.0000,  0.0500) (  0.0000, -0.0500) (  1.0000, -0.0500) (  1.0000,  0.0500)
+vertical              (  0.4500,  0.0000) (  0.5500,  0.0000) (  0.5500,  2.0000) (  0.4500,  2.0000)
+45 degrees            ( -0.0354,  0.0354) (  0.0354, -0.0354) (  1.0354,  0.9646) (  0.9646,  1.0354)
+ALL PASS

@@ -8,7 +8,7 @@ Written by the bridge desk 2026-12-07 16:05. Rule: a return that is only mirrore
 | 1ns-2 STALE | 1ns | yes | integrate | none recorded | port set, 1ns-9, 1ns-21 |
 | 1ns-3 RECITE | 1ns | yes | integrate with revise note | none recorded | cards 07..20 retargets |
 | 1ns-4 LEDGER-CHECK | 1ns | yes | integrate | none recorded | 1ns-8 patch |
-| 1ns-5 REVIEW | 1ns | yes | PARTIAL, open (the return says it is blocked on returns/in2-5; QUEUE waits for in2-14 files too) | none | in2-5, in2-14 |
+| 1ns-5 REVIEW (r1 partial, r2) | 1ns | yes (REVIEW.md partial, REVIEW-r2.md sha256 42275543... verified) | r2 integrate as review of record: layer_check fit for CI report-only with conditions F1, F2, F8, F9 (row in2-36); F4 (layer of BridgeDemux, StereoLookNativeContract) needs an owner or architect ruling | none recorded | in2-5, in2-14, in2-20 |
 | 1ns-6 M1A-PLACEMENT | 1ns | yes | integrate | none recorded | M1a, WL-12 |
 | 1ns-7 RETARGET | 1ns | yes | integrate | none recorded | cards 07..20 |
 | 1ns-8 LEDGER-PATCH | 1ns | yes | integrate (12 rows, evidence text only) | none recorded | gorav LEDGER.tsv |
@@ -63,4 +63,15 @@ Written by the bridge desk 2026-12-07 16:05. Rule: a return that is only mirrore
 | in2-28 WireFrameFill | in2 | yes, returns/in2-28/ (bundle sha256 2a293cde... matches) | integrate on top of in2-25 (its WireFrameStep.swift supersedes in2-25's); winding by sorted role name and missing z = 1.0 are proposals | pending goreda | mesh fill, in2-22 |
 | in2-29 manifest (r1 and r2) | in2 | yes, returns/in2-29/ and returns/in2-29-r2/ (bundle sha256 match) | integrate as evidence only; r2 counts replace r1 (58 archives, 283 files; 14 fully, 15 partly, 29 not on the bridge); the author's README still says 57 | none | bridge completeness |
 
-No row is marked rejected. Superseded: in2-1 r1, in2-2 v1 (rejected in 1ns-1 as superseded). Rows tied to A1 from this block: in2-23, in2-24, 1ns-21, 1ns-22. All in2 rows 18..29 are decided as of 17:00; none ran on Darwin (Linux Swift 6.0.3 harness only, not swift test).
+| 1ns-27 IN2-REVIEW | 1ns | yes (sha256 c3453aa5... verified) | integrate: 7 returns, hashes and PASS counts match; one FAIL: in2-18 SeekLandingStateMachine.swift holds a public test enum with print calls (row in2-37) | none | in2-18..24 |
+| 1ns-28 COMPOSE-REVIEW | 1ns | yes (sha256 83caa2c8... verified) | integrate: 4 of 5 checks yes; winding is not a parameter and one equality case is missing (row in2-38) | none | in2-25..28 |
+| 1ns-29 PARKED-POINTS | 1ns | yes (sha256 6723c58d... verified) | integrate as the table of points left to goreda; not asked as a batch | none | goreda points |
+| 1ns-30 PUBLIC-SCAN | 1ns | yes, PUBLIC-SCAN.md (sha256 08ae6506... verified); PATHS.tsv is bundle only | integrate as finding; needs goreda or owner action, see DESK-DECISIONS-1745 (key-shaped literal, font files in snapshots/, build output) | none | repo public safety |
+| in2-30 WireLogCollector | in2 | yes, returns/in2-30/ (bundle sha256 6b0f0904... matches) | integrate; in-frame order wire, hand, eye, face is a proposal | pending goreda | D1/D2/D3 logs |
+| in2-31 StampQuads | in2 | yes, returns/in2-31/ (bundle sha256 e6ecbe0e... matches) | integrate (A1 WL-8); vertex order is the author's | pending goreda | WL-8 font wf |
+| in2-32 SeekLandingStateMachine r4 + ExactElapsed | in2 | yes, returns/in2-32/ (bundle sha256 2ba6caf6... matches, SHA256SUMS OK) | integrate; embedded test enum to be moved first (row in2-37); +inf via .tick now refused, gate poll still >= | pending goreda, Mac compile | M1b |
+| in2-33 Wire90Frames | in2 | yes, returns/in2-33/ (bundle sha256 65bcfb04... matches) | integrate as test support only, no product use | pending goreda | fixtures |
+| in2-34 FaceHoldMachine r2 | in2 | yes, returns/in2-34/ (bundle sha256 641a36b4... matches, SHA256SUMS OK) | integrate (A1 WL-34); supersedes the in2-24 machine file; defaults unchanged, priority and leave count are goreda's choice; the R1 reference file is TEST-ONLY | pending goreda, Mac compile | D3 face hold |
+| in2-35 INDEX | in2 | yes, returns/in2-35/INDEX.md (sha256 verified) | evidence only | none | bridge completeness |
+
+No row is marked rejected. Superseded: in2-1 r1, in2-2 v1 (rejected in 1ns-1 as superseded). Rows tied to A1 from this block: in2-23, in2-24, 1ns-21, 1ns-22. All in2 rows 18..35 are decided as of 17:45; none ran on Darwin (Linux Swift 6.0.3 harness only, not swift test).
