@@ -1,0 +1,22 @@
+1c1
+< // WireFrameFill.swift (in2-28). Pure, Foundation only. The optional mesh-fill output for
+---
+> // WireFrameFill.swift (in2-28, r2 in2-38: winding parameter). Pure, Foundation only. The optional mesh-fill output for
+7a8,11
+> // r2 (in2-38): `Winding` chooses the vertex order handed to TriangleShade: .sorted (default, the order above) or
+> // .reversed (c, b, a). Reversed turns every front-facing triangle into a back-facing one and the other way round;
+> // the triangles keep their sorted role lists and their table order, and the draw order (mean z) does not change.
+> // Which one the product needs is for goreda and the owner; the default is the r1 behaviour.
+13a18,20
+>     /// Vertex order used for the shade. PROPOSAL default .sorted (r1 behaviour).
+>     enum Winding: Equatable { case sorted, reversed }
+> 
+27c34,35
+<     static func compute(positions: [String: WireStroker.Point], z: [String: Double]?, shade: TriangleShade) -> Output {
+---
+>     static func compute(positions: [String: WireStroker.Point], z: [String: Double]?, shade: TriangleShade,
+>                         winding: Winding = .sorted) -> Output {
+34c42
+<             let r = shade.shade(pts[0], pts[1], pts[2])
+---
+>             let r = winding == .sorted ? shade.shade(pts[0], pts[1], pts[2]) : shade.shade(pts[2], pts[1], pts[0])

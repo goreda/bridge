@@ -1,0 +1,24 @@
+4c4
+< // Packet: in2-12, r2 in2-21: crop window with a mode parameter. r3 in2-25: composes WireGlyphRun (in2-23) and FaceHoldMachine (in2-24). r3 part 2 in2-28: optional mesh fill (WireFrameFill). r3 part 3 in2-38: fillWinding. Lab: in2.
+---
+> // Packet: in2-12, r2 in2-21: crop window with a mode parameter. r3 in2-25: composes WireGlyphRun (in2-23) and FaceHoldMachine (in2-24). r3 part 2 in2-28: optional mesh fill (WireFrameFill). r3 part 3 in2-38: fillWinding. in2-39: CropConfig. Lab: in2.
+24a25,29
+>         /// in2-39: the crop model as one named value over cropMode, trackedCentre and cropAspect.
+>         var crop: CropConfig {
+>             get { CropConfig(mode: cropMode, trackedCentre: trackedCentre, aspect: cropAspect) }
+>             set { cropMode = newValue.mode; trackedCentre = newValue.trackedCentre; cropAspect = newValue.aspect }
+>         }
+53a59,71
+> 
+>     /// in2-39: the crop model as ONE named value. `Input.crop` reads and writes the three existing fields
+>     /// (cropMode, trackedCentre, cropAspect), so there is no second copy and the earlier call sites are unchanged.
+>     /// Default = centreCover, centre 0.5/0.5, aspect 16/9 (the shipped behaviour). goreda and the owner pick later.
+>     struct CropConfig: Equatable {
+>         var mode: CropMode = .centreCover
+>         var trackedCentre: TrackedCentre = TrackedCentre(x: 0.5, y: 0.5)
+>         var aspect: Double = 16.0 / 9.0
+>         static let centreCover = CropConfig()
+>         static func tracked(x: Double, y: Double, aspect: Double = 16.0 / 9.0) -> CropConfig {
+>             CropConfig(mode: .tracked, trackedCentre: TrackedCentre(x: x, y: y), aspect: aspect)
+>         }
+>     }

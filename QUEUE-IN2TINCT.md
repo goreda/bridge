@@ -6,14 +6,14 @@ Every packet carries: full run requested by architect block dia-20261207-1415, f
 
 | Rank | Row | What | Packet |
 | --- | --- | --- | --- |
-| 1 | in2-36 | layer_check r4: five fixes from the 1ns-5 r2 review | packets/dia-20261207-1415/in2-36/TASK.md |
-| 2 | in2-37 | move the embedded test enum out of the machine file | packets/dia-20261207-1415/in2-37/TASK.md |
-| 3 | in2-38 | WireFrameFill r2: winding parameter, missing equality case | packets/dia-20261207-1415/in2-38/TASK.md |
-| 4 | in2-39 | gate-poll strictness and crop model as one-parameter versions | packets/dia-20261207-1415/in2-39/TASK.md |
-| 5 | in2-40 | one-target build of all integrated in2 product files | packets/dia-20261207-1415/in2-40/TASK.md |
+| 1 | in2-41 | WireDrawList: one ordered draw list (A1, WL-8) | packets/dia-20261207-1415/in2-41/TASK.md |
+| 2 | in2-42 | final composed step, rerun the 90-frame fixture (A1, WL-34) | packets/dia-20261207-1415/in2-42/TASK.md |
+| 3 | in2-43 | in2-40 r2: one-target build with the newest files | packets/dia-20261207-1415/in2-43/TASK.md |
+| 4 | in2-44 | layer_check r5: plugin and binaryTarget kinds as an option | packets/dia-20261207-1415/in2-44/TASK.md |
+| 5 | in2-45 | WireDefaults.swift: every in2 default in one table | packets/dia-20261207-1415/in2-45/TASK.md |
 | - | in2-2 MSL | held until goreda's compile check and the fragment-input contract | lanes/in2-2.md |
 
-Returned 16:31 and 17:15 (H-0816..H-0827: in2-25..35): decided, see returns/DESK-DECISIONS-20261207-1700.md and -1745.md.
+Returned 16:31 to 17:38 (H-0816..H-0833: in2-25..40): decided, see returns/DESK-DECISIONS-20261207-1700.md, -1745.md and -1815.md.
 
 Returned 15:30..16:15 (H-0809..H-0815: in2-18..24): all decided INTEGRATE by the desk, see returns/DESK-DECISIONS-20261207-1630.md.
 

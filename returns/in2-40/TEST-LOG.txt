@@ -1,0 +1,5 @@
+swiftc -parse-as-library -emit-module -module-name In2Product -o In2Product.swiftmodule product/*.swift   (18 files)
+exit 0, output empty (build-A.txt)
+swiftc -parse-as-library -c -wmo -module-name In2Product product/*.swift: exit 0, 0 warnings (build-A-wmo-c.txt)
+
+grep -n 'print(' over product/*.swift: none (the word SeekLandingTests appears once, in a stale header comment of the machine)

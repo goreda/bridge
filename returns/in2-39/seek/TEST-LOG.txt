@@ -1,0 +1,206 @@
+PASS no tag before the first seek
+PASS first seek mints tag 1
+PASS tag.machineGeneration equals the machine's generation | 1
+PASS tag is stable until the next seek
+PASS begin event is beginSeek(seconds:)
+PASS closure event with the current tag passes with the machine tag
+PASS machine accepts the adapter's feed
+PASS second seek mints tag 2, mirror still equals the machine | 2
+PASS late event of seek 1 dropped with staleTag | dropped(t.SeekTagAdapter.Drop.staleTag(eventSeek: 1, currentSeek: 2))
+PASS machine independently drops the same stale tag (second line of defence)
+PASS late poll of seek 1 dropped with staleTag
+PASS a dropped stale poll does not move the counters
+PASS seek 1 delta = reading - baseline | Optional(t.Frame0Poll(tornDown: false, cancelled: false, shown: 3, submitted: 5, nilSubmitIDs: 0, refusalCount: 0, stalePulls: 2))
+PASS seek 2 delta uses the seek 2 baseline, not seek 1 | Optional(t.Frame0Poll(tornDown: false, cancelled: false, shown: 1, submitted: 4, nilSubmitIDs: 0, refusalCount: 3, stalePulls: 0))
+PASS poll feed carries the seek 2 machine tag
+PASS cancelled flag passes through, same counters same delta
+PASS counter reset: poll dropped with the field and values | dropped(t.SeekTagAdapter.Drop.counterWentBackwards(field: "shown", was: 100, now: 5))
+PASS after a reset the next poll counts since the reset (baseline restarts at zero) | Optional(t.Frame0Poll(tornDown: false, cancelled: false, shown: 7, submitted: 9, nilSubmitIDs: 0, refusalCount: 0, stalePulls: 0))
+PASS a single field going backwards is enough to drop
+PASS accepted deltas are never negative
+PASS teardown before any seek: nothing to feed, flag remembered
+PASS a later seek's polls carry tornDown from the earlier teardown
+PASS teardown is fed to the CURRENT generation, never dropped as stale | accepted(t.SeekTagAdapter.Feed(event: t.SeekLegEvent.gatePoll(t.Frame0Poll(tornDown: true, cancelled: false, shown: 0, submitted: 3, nilSubmitIDs: 0, refusalCount: 0, stalePulls: 0), elapsedSeconds: 0.3), taggedGeneration: 2))
+PASS machine takes the teardown poll with submitted frames as the supported nil-anchor shape | rearmedLanding
+PASS teardown does not make other old-seek events valid
+PASS event before any seek dropped: noSeekInFlight
+PASS RUN5 shape through the adapter re-arms (cumulative counters turned into deltas) | rearmedLanding
+PASS video feed before any seek: noSeekInFlight
+PASS committedAndReset -> tagged videoCommitted | accepted(t.SeekTagAdapter.Feed(event: t.SeekLegEvent.videoCommitted, taggedGeneration: 1))
+PASS machine takes videoCommitted: gating, awaitFrame0Gate
+PASS noChange -> tagged videoRefused | accepted(t.SeekTagAdapter.Feed(event: t.SeekLegEvent.videoRefused, taggedGeneration: 1))
+PASS machine takes videoRefused: idle, resumeProducerIntact
+PASS other outcome: dropped, outcomeHasNoMachineEvent | dropped(t.SeekTagAdapter.Drop.outcomeHasNoMachineEvent(t.SeekTagAdapter.VideoOutcome.other))
+PASS stale committedAndReset dropped with staleTag
+PASS stale noChange dropped with staleTag
+PASS stale other reports staleTag first, not the unmapped outcome
+PASS current seek 2 committedAndReset passes with machine tag 2
+PASS parked seek: videoCommitted reaches rearmedLanding (wiring rows 4, 21 live)
+PASS elapsed 10 s + 0 = 10.0 exactly
+PASS elapsed 10 s + 1 ns is above 10.0
+PASS elapsed 10 s + 1 ns == 10.000000001
+PASS elapsed 9.999999999 s is below 10.0
+PASS elapsed 0 s + 0.5 s = 0.5 (sub-second kept)
+PASS Duration.seconds(10) -> 10.0
+PASS Duration 10 s + 1 ns -> 10.000000001
+PASS Duration 250 ms -> 0.25
+PASS documented limit: 10 s + 1 attosecond is not distinguishable from 10.0 in a Double
+PASS negative duration stays negative (-2.5)
+PASS tick at exactly 10.0 (from Duration) still waits
+PASS tick at 10.000000001 fails landingTimeout | failed(reason: "landingTimeout")
+PASS tick at 9.999999999 still waits
+PASS whole-seconds-only path (what the wiring note used) agrees at exact seconds
+PASS whole-seconds-only path loses the nanosecond: 10 s + 1 ns reads 10.0 (the gap this helper closes)
+PASS run4 terminal frame0Timeout
+PASS run4 producer stopped first
+PASS run4 gate armed after commit
+PASS run4 typed failure emitted
+PASS run4 no typed-mute effect
+PASS run4 no audio close at all (failure is the video leg's)
+PASS run4 clock never started
+PASS run4 no anchor
+PASS run5 teardown-nil re-arms, no mute
+PASS run5 NO typed mute (the fixed defect)
+PASS run5 ring reset follows commit
+PASS run5 ringResetDone emits ordered chain
+PASS run5 pure read agrees with reducer
+PASS run5 anchor presented at first accepted present
+PASS run5 RUN TRACE ENDS IN A LANDED FRAME
+PASS run5 clock started only after landing
+PASS run5 unmute at landing
+PASS run5 clock start at landing
+PASS 189k ordering invariant over 69904 reachable transitions
+PASS parked skips the gate
+PASS parked gate never armed
+PASS parked ring reset follows commit
+PASS parked ringResetDone emits nil-anchor chain
+PASS parked lands and starts clock
+PASS videoRefused returns to idle
+PASS videoRefused exact effect order
+PASS videoRefused no state mutation
+PASS post-commit ringResetRefusedMuted
+PASS ringResetRefusedMuted typed close effect
+PASS ringResetRefusedMuted clock never started
+PASS post-commit refusedMuted
+PASS refusedMuted typed close effect
+PASS refusedMuted clock never started
+PASS post-commit resumeRefusedMuted
+PASS resumeRefusedMuted typed close effect
+PASS resumeRefusedMuted clock never started
+PASS empty teardown fails typed
+PASS empty teardown failure effect
+PASS empty teardown never resets the ring
+PASS landed absorbs late polls
+PASS reseek bumps generation
+PASS reseek restarts with new target
+PASS reseek effect
+PASS old-generation event ignored by tag
+PASS second seek lands
+PASS scrub stores the last target
+PASS scrub gen1 event ignored
+PASS scrub gen2 event ignored
+PASS scrub gen3 event ignored
+PASS scrub gen4 event ignored
+PASS scrub last generation commits
+PASS scrub lands ONLY the last seek
+PASS seek from landed starts a clean generation
+PASS timeout vector re-arms first
+PASS tick before window keeps waiting
+PASS tick exactly at window still waits (r3.2: past, not at)
+PASS landingTimeout typed
+PASS landingTimeout failure effect
+PASS unmuted audio state reported
+PASS landingTimeout never muted audio
+PASS landingTimeout clock never started
+PASS awaitingAudioLanding: exactly at window still waits
+PASS awaitingAudioLanding deadline identical
+PASS cancel in gating
+PASS cancel in rearmedLanding
+PASS cancel in awaitingAudioLanding
+PASS untagged late event dropped
+PASS tagged current event accepted
+PASS cancel in seeking
+ALL PASS
+PASS SeekLandingStateMachine r3 suite still ALL PASS in the same build
+ALL PASS
+PASS fixture machine is in rearmedLanding
+PASS 10 s + 1 attosecond is past the deadline (landingTimeout) | failed(reason: "landingTimeout")
+PASS 10 s + 0 is not past the deadline (still waiting)
+PASS 9 s + 999999999999999999 as still waits
+PASS 10 s + 1 ns is past the deadline
+PASS 11 s fails
+PASS 0 s waits
+PASS fixture machine is in awaitingAudioLanding
+PASS awaitingAudioLanding: 10 s + 0 waits
+PASS awaitingAudioLanding: 10 s + 1 attosecond fails, effects identical
+PASS Duration.seconds(10) components wait
+PASS 10 s + 1 ns from Duration components fails
+PASS ExactElapsed from a Duration, ordering
+PASS wrapper .tick(elapsedSeconds:) equals the old Double compare on 3012 values (incl. 10.0, the Doubles next to 10.0)
+PASS wrapper at 10.0 equals the old result: waits
+PASS wrapper at the next Double above 10.0 fails (strict)
+PASS refused: negative seconds: no effect, phase unchanged, refused flagged
+PASS refused: negative attoseconds: no effect, phase unchanged, refused flagged
+PASS refused: attoseconds = 1e18 (not normalised): no effect, phase unchanged, refused flagged
+PASS refused: both negative: no effect, phase unchanged, refused flagged
+PASS refused: Int64.min: no effect, phase unchanged, refused flagged
+PASS wrapper -1.0: refused or zero, no failure, keeps waiting
+PASS wrapper -0.0 is zero: refused or zero, no failure, keeps waiting
+PASS wrapper NaN: refused or zero, no failure, keeps waiting
+PASS wrapper +inf: refused or zero, no failure, keeps waiting
+PASS wrapper -inf: refused or zero, no failure, keeps waiting
+PASS wrapper 1e30: refused or zero, no failure, keeps waiting
+PASS -0.0 splits to (0, 0)
+PASS Double split: 10.0 is (10, 0), the next Double has attoseconds > 0 | 1776
+PASS 2.5 is (2, 5e17)
+PASS tick with an old or wrong generation dropped
+PASS untagged exact tick dropped (r3.1 rule)
+PASS exact tick in seeking: no effect
+PASS exact tick in idle: no effect
+PASS terminal failed absorbs a second tick
+PASS window 2.5: (2, 5e17) waits
+PASS window 2.5: (2, 5e17 + 1) fails
+PASS unusable window (NaN): waits, never fails on a guess
+PASS negative window: waits
+PASS default window is (10, 0)
+PASS gate poll path untouched: still gating before any poll (the >= compare there is the r3 behaviour)
+PASS gate poll comparison default is .atLeast
+PASS default (.atLeast): elapsed == window fails the gate (earlier behaviour)
+PASS .atLeast explicitly equals the default at the window
+PASS .greaterThan: elapsed == window keeps gating
+PASS .greaterThan: the next Double above the window fails
+PASS .atLeast: 10.001 fails
+PASS both settings: 9.99 keeps gating
+PASS cancelled, shown, tornDown and far-past polls: identical under both settings (only the window boundary differs)
+PASS .atLeast equals the old >= compare and .greaterThan equals > on 3000 elapsed values
+PASS landing deadline (strict, r4) unchanged under .greaterThan
+
+gate poll case                input                    phase after
+default, at window            gatePoll(10.0)           failed(reason: "frame0Timeout")
+.atLeast, at window           gatePoll(10.0)           failed(reason: "frame0Timeout")
+.greaterThan, at window       gatePoll(10.0)           gating
+.greaterThan, just past       gatePoll(10.000000000000 failed(reason: "frame0Timeout")
+.atLeast, just past           gatePoll(10.001)         failed(reason: "frame0Timeout")
+.atLeast, before              gatePoll(9.99)           gating
+.greaterThan, before          gatePoll(9.99)           gating
+
+case                          input                    phase after
+10 s + 1 as                   (10, 1)                  failed(reason: "landingTimeout")
+10 s + 0                      (10, 0)                  rearmedLanding
+9 s + .999.. as               (9, 999999999999999999)  rearmedLanding
+10 s + 1 ns                   (10, 1e9)                failed(reason: "landingTimeout")
+awaiting, 10 s + 1 as         (10, 1)                  failed(reason: "landingTimeout")
+wrapper 10.0                  tick(10.0)               rearmedLanding
+refused: negative seconds     (-1, 0)                  rearmedLanding
+refused: negative attoseconds (10, -1)                 rearmedLanding
+refused: attoseconds = 1e18 ( (9, 1000000000000000000) rearmedLanding
+refused: both negative        (-5, -5)                 rearmedLanding
+refused: Int64.min            (-9223372036854775808, 0 rearmedLanding
+wrapper -1.0                  tick(-1.0)               rearmedLanding
+wrapper -0.0 is zero          tick(-0.0)               rearmedLanding
+wrapper NaN                   tick(nan)                rearmedLanding
+wrapper +inf                  tick(inf)                rearmedLanding
+wrapper -inf                  tick(-inf)               rearmedLanding
+wrapper 1e30                  tick(1e+30)              rearmedLanding
+window 2.5, +1 as             (2, 5e17+1)              failed(reason: "landingTimeout")
+ALL PASS (r4)
