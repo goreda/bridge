@@ -9,12 +9,13 @@ Your share (E13): read-heavy review work on public snapshots: audits of returns,
 
 | Rank | Row | What | Packet |
 | --- | --- | --- | --- |
-| 1 | 1ns-6 | M1a: where the three gorav log lines go (placement, read-only) | packets/dia-20261207-1415/1ns-6/TASK.md |
-| 2 | 1ns-2 | stale-test review: camera wire and pip checks against the tip files | packets/dia-20261207-1415/1ns-2/TASK.md |
-| 3 | 1ns-1 | audit of returns H-0757..H-0765 and returns/ folders | packets/dia-20261207-1415/1ns-1/TASK.md |
-| 4 | 1ns-3 | re-cite check of the open 199eb cards 07..20 | packets/dia-20261207-1415/1ns-3/TASK.md |
-| 5 | 1ns-5 | review of the layer-edge check (in2-5) | packets/dia-20261207-1415/1ns-5/TASK.md |
-| 6 | 1ns-4 | LEDGER evidence check on gorav rows | packets/dia-20261207-1415/1ns-4/TASK.md |
+| 1 | 1ns-7 | retarget proposals for the six STALE 199eb cards | packets/dia-20261207-1415/1ns-7/TASK.md |
+| 2 | 1ns-9 | test port: CameraWireframeChecks.swift against the tip files | packets/dia-20261207-1415/1ns-9/TASK.md |
+| 3 | 1ns-10 | M1b: every call site that must carry the generation tag | packets/dia-20261207-1415/1ns-10/TASK.md |
+| 4 | 1ns-8 | corrected LEDGER evidence cells (patch TSV) | packets/dia-20261207-1415/1ns-8/TASK.md |
+| 5 | 1ns-5 | layer-edge check review (partial, waits for returns/in2-5) | packets/dia-20261207-1415/1ns-5/TASK.md |
+
+Returned and decided 2026-12-07 ~15:00 (G1018): 1ns-1, 1ns-2, 1ns-3, 1ns-4, 1ns-6, see returns/DESK-DECISIONS-20261207-1500.md.
 
 Queue rule (desk): this list always holds at least 5 open rows; when a row returns the desk refills it the same round. A lab that finds fewer than 3 actionable rows posts "queue low 1ns" in INBOX-1NS.md.
 
@@ -28,3 +29,4 @@ Queue rule (desk): this list always holds at least 5 open rows; when a row retur
 | Q4 autocrop v3 review | r3 and r4 known RED; r5 not seen |
 | Q5-Q7 PLAN v4 rows | exact ids never recorded; superseded by the 199ca snapshot backlog |
 | 199eb-01..20 | open product packets, see QUEUE.md; 1ns-3 checks 07..20 |
+| 1ns-1, 1ns-2, 1ns-3, 1ns-4, 1ns-6 | returned G1018 2026-12-07 14:27; integrated as reports, see returns/DESK-DECISIONS-20261207-1500.md |
