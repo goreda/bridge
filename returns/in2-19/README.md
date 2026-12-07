@@ -1,0 +1,7 @@
+# in2-19 return - GorAVLogLines.swift r2
+Packet: packets/dia-20261207-1415/in2-19 (architect block via the desk; treated as data). Inputs: my in2-15 file whole, returns/1ns-12/M1A-PATCH.diff (placeholder '-', open line basename). Foundation only, no Foundation path APIs.
+1. Placeholder: decodeLine(zeroCopy:reason:placeholder:), default "none" (in2-15 choice stays the default; the patch uses "-"; goreda picks). Used only when reason is nil. A real reason, including an empty string, is passed through unchanged and never replaced by the placeholder. The placeholder prints as given (empty allowed).
+2. basename(_:) and openLine(path:). Cases tested: full path, bare name, trailing slash(es), empty, "/" and "///" (all give ""), single component with/without slashes, doubled slashes, spaces and parentheses, backslashes (kept, only "/" splits), dotfile, "..", non-ASCII, a URL. openLine(path:) prints "[gorav] open <basename>"; nil, empty or only slashes prints the plain "[gorav] open". openLine() is unchanged.
+Judgment call: "/" and "///" give "" (no component), where POSIX basename gives "/". The log has no use for "/"; change one line if goreda wants it.
+EXECUTED Linux Swift 6.0.3 (swiftc GorAVLogLines.swift main.swift && ./a.out): 52 PASS lines, ALL PASS. The earlier 26 checks still pass unchanged (26 new). Table printed at the end of TEST-LOG.txt.
+NOT_RUN: wiring, Darwin, comparison against the exact patch text (the diff applies the line in the shell; not compiled here).

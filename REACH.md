@@ -43,6 +43,12 @@ Written by the bridge desk 2026-12-07 16:05. Rule: a return that is only mirrore
 | in2-15 GorAVLogLines | in2 | no | integrate | none recorded | WL-12 M1a |
 | in2-16 PollDiff r2 | in2 | no | integrate | none recorded | PollApplyGate |
 | in2-17 WireCropVariants | in2 | no | integrate | none recorded | crop mode |
-| in2-18..in2-24 (H-0809..H-0815) | in2 | no | NOT DECIDED: the desk has not seen the entry text or bytes yet | none | see next round |
+| in2-18 SeekTagAdapter r2 | in2 | yes, returns/in2-18/ (6 files; bundle sha256 75c80852... matches, file sha256 match the entry; desk EXECUTED: sha and secret scan only) | integrate | pending goreda, Mac compile | M1b sites; frame0 gate poll still fails at >= (open) |
+| in2-19 GorAVLogLines r2 | in2 | yes, returns/in2-19/ (bundle sha256 b940e409... matches) | integrate | pending goreda | WL-12 M1a; placeholder default none vs "-" and basename of "/" parked for goreda |
+| in2-20 ci/layer-check.sh | in2 | yes, returns/in2-20/ (bundle sha256 1cf8df16... matches); desk ran run_ci_tests.py: ALL PASS, and the script on fixture-clean (exit 0) and fixture-r3 (2 FAIL, exit 0) | integrate | pending goreda | CI report-only; no workflow file touched |
+| in2-21 WireFrameStep r2 | in2 | yes, returns/in2-21/ (bundle sha256 e... matches) | integrate | pending goreda | crop mode param, default centreCover; entry says 13 earlier checks, packet said 15 |
+| in2-22 TriangleShade | in2 | yes, returns/in2-22/ (bundle sha256 782b6224... matches) | integrate module; z direction, winding, back-face 0 are proposals for goreda | pending goreda | mesh fill |
+| in2-23 WireGlyphRun | in2 | yes, returns/in2-23/ (bundle sha256 8a37f864... matches) | integrate (first, with in2-24) | pending goreda | A1 WL-8 font wf glyph geometry; maxStamps 256 is a proposal |
+| in2-24 FaceHoldMachine | in2 | yes, returns/in2-24/ (bundle sha256 7cef4e4e... matches) | integrate (first) | pending goreda, Mac compile | A1 WL-34 B5/D3 face-hold; priority fail>hand>conf is a proposal |
 
-No row is marked rejected. Superseded: in2-1 r1, in2-2 v1 (rejected in 1ns-1 as superseded). Rows tied to A1 from this block: in2-23, in2-24, 1ns-21, 1ns-22.
+No row is marked rejected. Superseded: in2-1 r1, in2-2 v1 (rejected in 1ns-1 as superseded). Rows tied to A1 from this block: in2-23, in2-24, 1ns-21, 1ns-22. All in2 rows 18..24 are decided as of 16:30; none ran on Darwin (Linux Swift 6.0.3 harness only, not swift test).

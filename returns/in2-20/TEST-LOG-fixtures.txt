@@ -1,0 +1,18 @@
+PASS default mode exits 1 when FAIL present
+PASS conditioned upward edge counted as FAIL
+PASS upward edge AFTER a conditioned dependency still read
+PASS exactly the two upward edges FAIL (got 2)
+PASS test and executable targets depending upward do not FAIL
+PASS exempt testTarget edge is printed, marked exempt
+PASS conditioned exempt executable edge printed
+PASS unmapped library target warns
+PASS test and executable targets never warn as unmapped
+PASS alias GorAVAudioClockSwift -> L2 does not warn
+PASS alias target carries L2 and its down edge is checked
+PASS GorAVLab dropped from the table, INFO line names it
+PASS summary counts 2 conditioned edges (Low->High, tool->High)
+PASS report-only exits 0
+PASS report-only still prints both FAIL lines
+PASS report-only prints its marker line
+PASS header-mode fixture (r2) unchanged: exit 1, 2 FAIL
+ALL PASS

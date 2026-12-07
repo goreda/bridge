@@ -1,0 +1,49 @@
+PASS flat triangle facing the light = 1.0
+PASS tilted 45 degrees = 1/sqrt(2) | 0.7071067811865475
+PASS back-facing = 0, reason back-facing
+PASS tilted 60 degrees from the light = 0.5 | 0.5000000000000001
+PASS flat triangle, light edge-on = 0, front-facing unlit
+PASS light is normalised: (0,0,5) = 1.0
+PASS scale does not change brightness
+PASS missing z on any vertex = constant 1.0 (PROPOSAL)
+PASS no z at all = constant 1.0
+PASS missing-z constant is a parameter
+PASS constant is clamped to 0...1
+PASS collinear = fallback 0.0, degenerate
+PASS three equal points = degenerate
+PASS NaN x = fallback 0.0, non-finite
+PASS infinite z = non-finite
+PASS non-finite xy beats missing z
+PASS zero light = fallback, bad light
+PASS NaN light = bad light
+PASS NaN fallback never leaks: 0
+PASS 5000 random triangles: brightness always finite in 0...1
+PASS order: ascending mean z (back to front)
+PASS equal z keeps input order (stable)
+PASS ties inside groups keep input order
+PASS no depth (nil or NaN) goes first in input order
+PASS empty input
+PASS mesh table has 8 triangles | 8
+PASS mesh order is a permutation of 0..<8 | [0, 2, 1, 4, 3, 7, 5, 6]
+PASS mesh order is non-decreasing in mean z
+PASS mesh with equal z: order is the table order 0..7
+PASS meanZ, and nil when a z is missing
+
+case                                 brightness  reason
+flat, facing the light               1.000000    lit
+tilted 45 deg                        0.707107    lit
+back-facing (winding swapped)        0.000000    back-facing
+tilted 60 deg                        0.500000    lit
+light from the side                  0.000000    front-facing, turned away from the light
+non-unit light (0,0,5)               1.000000    lit
+large triangle (x1000)               1.000000    lit
+missing z (one vertex)               1.000000    missing z on a vertex: constant
+missing z (all)                      1.000000    missing z on a vertex: constant
+degenerate (collinear)               0.000000    degenerate triangle (area below minArea)
+degenerate (same point)              0.000000    degenerate triangle (area below minArea)
+non-finite x                         0.000000    non-finite vertex
+non-finite z                         0.000000    non-finite vertex
+non-finite x, z missing              0.000000    non-finite vertex
+zero light                           0.000000    light direction zero or non-finite
+mesh order (8 triangles, z rising with role index): [0, 2, 1, 4, 3, 7, 5, 6]
+ALL PASS
