@@ -1,0 +1,4 @@
+# gorav PLAN.md v6 addendum, lines 15-16 verbatim (layer rule and target map), base 48ebddc
+
+Layers (dependencies point down only): L0 core (pure value types) | L1 media (demux, decode, convert) | L2 playback (clock, scheduler, seek, tracks, subtitles) | L3 render (Metal presenter) | L4 output (AudioUnit sink, a CAMetalLayer in a view the HOST provides; gorav never creates windows, P28) | L5 session (the only face gor sees; gor imports L5 + L0 only).
+Target map, no renames until a slice touches them: L0 GorAVCore, GorAVCAtomics | L1 GorAVFFmpegAdapter, CFFmpeg, BridgeVTDecode, GorAVNativeProbeKit, GorAVDVRPU, GorAVDolbyVision | L2 GorAVPlaybackCore, AudioMasterScheduler, GorAVAudioClock, GorAVSeekComposition, GorAVSubtitles | L3 GorAVMetalPresenter | L4 GorAVMacShell | L5 the embedded session target (GorAVEmbeddedShell today, named in the inbox). Lab*.swift in GorAVPlaybackCore are not product: they go to a GorAVLab target gor never links.

@@ -1,0 +1,10 @@
+# in2-22 return - TriangleShade.swift (new, pure, Foundation only)
+Files whole: TriangleShade.swift (new), MeshTriangles.swift (in2-9 r2, unchanged, for the 8-triangle fixture), main.swift (fixtures).
+API: TriangleShade(light:missingZValue:fallbackValue:minArea:).shade(p0,p1,p2) -> (brightness 0...1, reason); static drawOrder(meanZ:) and meanZ(p0,p1,p2).
+Conventions, all PROPOSAL, none read from the product: normal = (p1-p0)x(p2-p0), so winding sets the sign; +z points at the viewer, larger z is nearer; light = vector from the surface toward the light, normalised here, default (0,0,1); brightness = max(0, n.L), no ambient; back-facing (normal z < 0) = 0.0; edge-on counts as front.
+Constants: missing z on any vertex = 1.0 (PROPOSAL, a parameter). Degenerate (cross length <= minArea 1e-12), non-finite vertex, zero or non-finite light = fallback 0.0 (parameter, my choice) with a reason. Non-finite xy is checked before missing z. Results are always finite and clamped to 0...1.
+Draw order: ascending mean z (back to front, since larger z is nearer), stable for equal z. Triangles with no usable mean z (nil or non-finite) go first, in input order (my call, flagged).
+Command: swiftc -o t MeshTriangles.swift TriangleShade.swift main.swift && ./t
+EXECUTED Linux Swift 6.0.3: 30 PASS, ALL PASS. Fixtures: flat facing the light 1.0; tilted 45 deg 0.707107; 60 deg 0.5; back-facing 0; light edge-on (unlit) 0; missing z 1.0; degenerate (collinear, same point); non-finite x, z, and with z missing; zero and NaN light; non-unit light; scale; 5000 random triangles always in 0...1; draw order stable for equal z, mesh table has 8 triangles, order is a permutation and non-decreasing in mean z (z per role is synthetic), equal z gives 0...7. Printed table at the end of TEST-LOG.txt.
+Judgment calls for goreda: z direction, winding, whether back-facing should be 0 or lit double-sided, the fallback 0.0, nil-z order.
+NOT_RUN: swift test (executable with swiftc instead, no package), real mesh z values, wiring, Darwin.

@@ -1,0 +1,6 @@
+# in2-20 return - ci/layer-check.sh (report-only wrapper)
+Usage: ci/layer-check.sh PACKAGE_SWIFT LAYER_MAP_MD. POSIX sh. Runs layer_check.py (same dir, or LAYER_CHECK_PY) with --report-only, prints FAIL list, WARN list, SUMMARY. Exit 0 always when the check ran. Exit 2 only when an input is missing, python3 or layer_check.py is missing, the script crashes (non-zero), or prints no SUMMARY line. Never exits 1. No workflow file touched. layer_check.py is the in2-14 r3 file, unchanged.
+Commands (from this directory): python3 run_ci_tests.py (wrapper, 3 required cases plus 5 extra); python3 run_fixtures.py (in2-14 fixtures, still pass).
+EXECUTED Linux, python3 stdlib, sh: required cases: clean fixture exit 0; upward-edge fixture (fixture-r3) FAIL lines printed, exit 0; missing map exit 2. Extra: missing Package.swift, one argument, missing layer_check.py, crashing script, script with no SUMMARY, all exit 2. ALL PASS. Exit-code table at end of TEST-LOG.txt.
+Judgment calls: (1) crash is detected by non-zero exit of layer_check.py, since report-only should never exit non-zero otherwise; (2) a missing SUMMARY line counts as a crash; (3) layer_check.py CLI form assumed from r3 (root, --package, --layer-map, --report-only), as used by run_fixtures.py.
+NOT_RUN: a real GitHub Actions run, macOS sh, the real gorav Package.swift and map.

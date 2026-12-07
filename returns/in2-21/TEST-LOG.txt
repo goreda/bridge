@@ -1,0 +1,49 @@
+case                    decision frames bones stamps axis
+no hand + jump          accept   0      0    0     260.0
+PASS | no hand = face path only | accept: no hand box
+hand over face + jump   hold   1      22    22     260.0
+PASS | hold under hand | hold: hand overlaps face (overlap 1.0), frame 1/10
+PASS | no z = flat style | 22 bones flat
+hand with z             accept   0      22    22     260.0
+PASS | z gives depth style | width differs from flat
+PASS | all stamps valid | 22 stamps
+frames 1-10: hold,hold,hold,hold,hold,hold,hold,hold,hold,hold | frame 11: accept
+PASS | 30 frames state carried | 10 holds then release at maxHoldFrames
+PASS | state counted | framesHeld 3
+PASS | hand leaves resets | accept: no hand box
+nan joint               accept   0      0    0     260.0
+PASS | non-finite joint: no hand output | bones empty
+nan pose                accept   0      22    22     260.0
+PASS | non-finite pose accepts | accept: non-finite input
+PASS | nan weight: axis nil, no bones | axis nil
+PASS | axis at rest weight | 0.2 -> 260 on 100...900
+PASS | r2 default: no cropWindow gives picture nil | nil
+PASS | r2 defaults: centreCover, centre 0.5/0.5, aspect 16/9 | defaults
+PASS | centreCover 498.4x487.2 | x=-183.8667 y=  0.0000 w= 866.1333 h=487.2000
+PASS | centreCover 1017.6x837.1 | x=-235.2889 y=  0.0000 w=1488.1778 h=837.1000
+PASS | centreCover ignores the tracked centre | cx 0.9
+PASS | tracked 498.4x487.2 cx=0.65 | x=-313.7867 y=  0.0000 w= 866.1333 h=487.2000
+PASS | tracked 1017.6x837.1 cx=0.65 | x=-458.5156 y=  0.0000 w=1488.1778 h=837.1000
+PASS | tracked at (0.5,0.5) equals centreCover, both rects | equal
+PASS | tracked clamps at the edges (cx 0, cx 1, out of range) | clamped
+PASS | tracked NaN centre falls back to 0.5 | nan
+PASS | degenerate aspect 0 returns the window | rect
+PASS | picture present with hand, and hold result unchanged | hold + 22 bones
+PASS | picture present on non-finite hand path | bones empty
+PASS | 30 frames: hold sequence equals the r1 run (crop mode does not touch state) | 10 holds then accept
+PASS | 30 frames: centreCover frames all equal the centre picture | 15 frames
+PASS | 30 frames: tracked frames follow the centre and stay inside the picture | x moves left to right
+PASS | 30 frames: state after the run equals the r1 run | framesHeld 8
+
+mode          rect          cx    picture rect (view coords)
+centreCover   498.4x487.2   0.50  x=-183.8667 y=  0.0000 w= 866.1333 h=487.2000
+tracked       498.4x487.2   0.00  x=   0.0000 y=  0.0000 w= 866.1333 h=487.2000
+tracked       498.4x487.2   0.30  x= -10.6400 y=  0.0000 w= 866.1333 h=487.2000
+tracked       498.4x487.2   0.65  x=-313.7867 y=  0.0000 w= 866.1333 h=487.2000
+tracked       498.4x487.2   1.00  x=-367.7333 y=  0.0000 w= 866.1333 h=487.2000
+centreCover   1017.6x837.1  0.50  x=-235.2889 y=  0.0000 w=1488.1778 h=837.1000
+tracked       1017.6x837.1  0.00  x=   0.0000 y=  0.0000 w=1488.1778 h=837.1000
+tracked       1017.6x837.1  0.30  x=   0.0000 y=  0.0000 w=1488.1778 h=837.1000
+tracked       1017.6x837.1  0.65  x=-458.5156 y=  0.0000 w=1488.1778 h=837.1000
+tracked       1017.6x837.1  1.00  x=-470.5778 y=  0.0000 w=1488.1778 h=837.1000
+ALL PASS
