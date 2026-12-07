@@ -6,15 +6,14 @@ Every packet carries: full run requested by architect block dia-20261207-1415, f
 
 | Rank | Row | What | Packet |
 | --- | --- | --- | --- |
-| 1 | in2-5 cont | gorav layer check, real run on gorav-headers-48ebddc (1ns-5 waits for returns/in2-5: script, fixture, log; mirror it here as whole files first) | packets/dia-20261206-1910/in2-5-cont/TASK.md |
-| 2 | in2-9 r2 | mesh triangle table, mirror map corrected by the desk | packets/dia-20261207-1415/in2-9r2/TASK.md |
-| 3 | in2-1 r3 | gorav M1b seek and audio landing, three changes after the 1ns audit | packets/dia-20261207-1415/in2-1r3/TASK.md |
-| 4 | in2-P1 r2 | pip geometry CameraPipLayout, three changes | packets/dia-20261207-1415/in2-P1r2/TASK.md |
-| 5 | in2-P2 r2 | mask smoother, five changes | packets/dia-20261207-1415/in2-P2r2/TASK.md |
-| 6 | in2-12 | one pure frame step composing FaceHold, HandDepthStyle, WireStroker | packets/dia-20261207-1415/in2-12/TASK.md |
-| 7 | in2-2 v2 | GLSL part integrates; the HOOKED_pos/size and target_size contract for the fragment entries, or mark them not wired | lanes/in2-2.md |
+| 1 | in2-14 | layer_check.py r3: fixes from the 1ns-5 review | packets/dia-20261207-1415/in2-14/TASK.md |
+| 2 | in2-13 | SeekTagAdapter: pure per-seek tag and baselines (from 1ns-10) | packets/dia-20261207-1415/in2-13/TASK.md |
+| 3 | in2-15 | M1a log line formatters and rolling p95 | packets/dia-20261207-1415/in2-15/TASK.md |
+| 4 | in2-16 | poll diff r2, both open decisions as parameters | packets/dia-20261207-1415/in2-16/TASK.md |
+| 5 | in2-17 | film-frame crop: centre-cover and tracked variants | packets/dia-20261207-1415/in2-17/TASK.md |
+| 6 | in2-2 MSL | held until goreda's compile check and the fragment-input contract; not a lab row now | lanes/in2-2.md |
 
-Returned and decided ~15:00: in2-7, in2-8, in2-10, in2-11 integrate; in2-9 revise (row 2); in2-3 integrate. See returns/DESK-DECISIONS-20261207-1500.md.
+Returned and decided ~15:30: in2-9 r2, in2-5 v2, in2-12, in2-1 r3, in2-P1 r2, in2-P2 r2 integrate; in2-2 v2 GLSL integrate, MSL held. See returns/DESK-DECISIONS-20261207-1530.md.
 
 The desk refills this list the same round a row returns; at least 5 stay open. in2-4 (One Euro) and in2-5/in2-6 are issued earlier; their returns are handled by the desk, not re-queued here. Open 199eb cards 21..40 stay in QUEUE.md at lower rank.
 
