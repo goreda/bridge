@@ -1,0 +1,54 @@
+PASS both present: [L, R] and the eyes log | [wire] eyes L=0.0,0.0,960.0x1080.0 R=960.0,0.0,960.0x1080.0 src=shader
+PASS only L: the left eye only, missing line
+PASS only R: R not drawn, left eye = frame rect (PROPOSAL), missing line
+PASS none: left eye only (frame rect), missing line
+PASS none with an unusable frame size: no rects, missing line, reason
+PASS NaN or negative frame size: no rects
+PASS exact equality with the published numbers (no rounding, no drift), negative y allowed
+PASS bit-identical doubles
+PASS tabs, repeated spaces and trailing spaces parse
+PASS exponent notation parses
+PASS malformed (zero width): rejected with a reason, missing line | eye=L: width or height not positive
+PASS malformed (negative height): rejected with a reason, missing line | eye=R: width or height not positive
+PASS malformed (NaN): rejected with a reason, missing line | eye=L: non-finite number
+PASS malformed (inf): rejected with a reason, missing line | eye=L: non-finite number
+PASS malformed (text): rejected with a reason, missing line | eye=L: not a number
+PASS malformed (too few): rejected with a reason, missing line | expected 'eye=L|R x y w h', got 4 tokens
+PASS malformed (too many): rejected with a reason, missing line | expected 'eye=L|R x y w h', got 6 tokens
+PASS malformed (wrong eye): rejected with a reason, missing line | unknown eye token
+PASS malformed (lower case): rejected with a reason, missing line | unknown eye token
+PASS malformed (empty value): rejected with a reason, missing line | expected 'eye=L|R x y w h', got 1 tokens
+PASS malformed (no space after eye): rejected with a reason, missing line | unknown eye token
+PASS rejected later lines never replace a good earlier line, 2 reasons
+PASS duplicate eye lines: the last good one wins
+PASS duplicate R: last wins, order in the list does not matter
+PASS lines without an eye token are ignored, no reason
+PASS published rects pass through unchanged
+PASS published rect not usable counts as absent, with a reason
+PASS log rect text uses %.1f like WireRectsLine | 1.2,-2.0,960.0x1080.0
+PASS line order does not change the log (L first)
+
+case                           rects log
+both present                   2     [wire] eyes L=0.0,0.0,960.0x1080.0 R=960.0,0.0,960.0x1080.0 src=shader
+only L                         1     [wire] eye-rect missing
+only R                         1     [wire] eye-rect missing
+none                           1     [wire] eye-rect missing
+none, bad frame size           0     [wire] eye-rect missing
+exact values                   2     [wire] eyes L=0.1,0.2,960.0x1079.1 R=960.3,-0.7,960.2x1079.1 src=shader
+tabs and spaces                2     [wire] eyes L=0.0,0.0,960.0x1080.0 R=960.0,0.0,960.0x1080.0 src=shader
+malformed: zero width          1     [wire] eye-rect missing
+malformed: negative height     1     [wire] eye-rect missing
+malformed: NaN                 1     [wire] eye-rect missing
+malformed: inf                 1     [wire] eye-rect missing
+malformed: text                1     [wire] eye-rect missing
+malformed: too few             1     [wire] eye-rect missing
+malformed: too many            1     [wire] eye-rect missing
+malformed: wrong eye           1     [wire] eye-rect missing
+malformed: lower case          1     [wire] eye-rect missing
+malformed: empty value         1     [wire] eye-rect missing
+malformed: no space after eye  1     [wire] eye-rect missing
+bad line after good            2     [wire] eyes L=0.0,0.0,960.0x1080.0 R=960.0,0.0,960.0x1080.0 src=shader
+duplicate L, last wins         2     [wire] eyes L=5.0,5.0,100.0x100.0 R=960.0,0.0,960.0x1080.0 src=shader
+duplicate R, last wins         2     [wire] eyes L=0.0,0.0,960.0x1080.0 R=960.0,0.0,960.0x1080.0 src=shader
+other message lines            2     [wire] eyes L=0.0,0.0,960.0x1080.0 R=960.0,0.0,960.0x1080.0 src=shader
+ALL PASS

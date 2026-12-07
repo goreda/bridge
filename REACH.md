@@ -8,7 +8,7 @@ Written by the bridge desk 2026-12-07 16:05. Rule: a return that is only mirrore
 | 1ns-2 STALE | 1ns | yes | integrate | none recorded | port set, 1ns-9, 1ns-21 |
 | 1ns-3 RECITE | 1ns | yes | integrate with revise note | none recorded | cards 07..20 retargets |
 | 1ns-4 LEDGER-CHECK | 1ns | yes | integrate | none recorded | 1ns-8 patch |
-| 1ns-5 REVIEW | 1ns | yes | PARTIAL, open (r2 waits for in2-14 files on the bridge) | none | in2-14 |
+| 1ns-5 REVIEW | 1ns | yes | PARTIAL, open (the return says it is blocked on returns/in2-5; QUEUE waits for in2-14 files too) | none | in2-5, in2-14 |
 | 1ns-6 M1A-PLACEMENT | 1ns | yes | integrate | none recorded | M1a, WL-12 |
 | 1ns-7 RETARGET | 1ns | yes | integrate | none recorded | cards 07..20 |
 | 1ns-8 LEDGER-PATCH | 1ns | yes | integrate (12 rows, evidence text only) | none recorded | gorav LEDGER.tsv |
@@ -22,27 +22,27 @@ Written by the bridge desk 2026-12-07 16:05. Rule: a return that is only mirrore
 | 1ns-16 RECHECK-21-40 | 1ns | yes | integrate (12 of 13 confirmed) | none recorded | cards 21..40 retargets |
 | 1ns-17 M1A-REVIEW | 1ns | yes | integrate; owner decisions parked | none recorded | M1a patch (1ns-12) |
 | 1ns-18 CARDS-STATUS | 1ns | yes | integrate (40 cards: 15 applied, 11 open, 5 wrong target, 3 stale, 6 unknown) | none recorded | owner supply list |
-| 1ns-19 LEDGER dry-run | 1ns | partial: result line only; apply.py text did not match its page sha256, so it is not mirrored; patched TSV is in the lab bundle only | integrate the result (12 rows, 680 lines, column 7 only) | none recorded | gorav LEDGER.tsv |
+| 1ns-19 LEDGER dry-run | 1ns | partial: apply.py mirrored (sha256 4a971cbd... verified against the page, the earlier mismatch was the desk's rebuild); LEDGER.patched.tsv only as a 25-line page excerpt, full file is in the lab bundle | integrate the result (12 rows, 680 lines, column 7 only) | none recorded | 1ns-8 patch |
 | 1ns-20 BEFORE-CHECK | 1ns | yes (BEFORE-CHECK.md, check.py) | integrate: 5 of 7 matched; row 5 range one line short, row 17 no range | none recorded | 1ns-13 (fix row 1ns-23) |
 | 1ns-21 STALE-BATCH | 1ns | yes (3 files) | integrate; whole files wait for the Mac compile (portable 67, needs-file 6, darwin-only 2 of 75) | none recorded | CameraWireframeChecks, CameraPipLayoutChecks |
 | 1ns-22 VENDOR-REVIEW | 1ns | yes | read-only map; BLOCKED on WL-14 ruling; summary for the architect in returns/1ns-22/ARCHITECT-SUMMARY.md | none | WL-14 |
-| in2-7 FaceHold | in2 | no (entry text only) | integrate | none recorded | D3 face hold; in2-24 |
-| in2-8 HandDepthStyle | in2 | no | integrate module; no visible effect without joint z | none recorded | hand draw; blocked on z source |
+| in2-7 FaceHold | in2 | partly (1 of 4; README, TEST-LOG, main missing) | integrate | none recorded | D3 face hold; in2-24 |
+| in2-8 HandDepthStyle | in2 | partly (1 of 4) | integrate module; no visible effect without joint z | none recorded | hand draw; blocked on z source |
 | in2-9 MeshTriangles | in2 | no | revise, then in2-9 r2 integrate | none recorded | mesh fill (in2-22) |
-| in2-10 WireStroker | in2 | no | integrate | none recorded | WL-8 font wf; in2-23 |
-| in2-11 WireFitFixtures | in2 | no | integrate | none recorded | fit/cover tests |
-| in2-12 WireFrameStep | in2 | no | integrate | none recorded | wire overlay step |
-| in2-1 r3 SeekLandingStateMachine | in2 | no | integrate | none recorded | M1b, no call site yet |
+| in2-10 WireStroker | in2 | partly (1 of 4; main, README, TEST-LOG missing) | integrate | none recorded | WL-8 font wf; in2-23 |
+| in2-11 WireFitFixtures | in2 | no (not on the bridge, in2-29) | integrate | none recorded | fit/cover tests |
+| in2-12 WireFrameStep | in2 | partly (3 of 7; WireFrameStep.swift missing) | integrate | none recorded | wire overlay step |
+| in2-1 r3 SeekLandingStateMachine | in2 | partly (2 of 4 files; README, TEST-LOG missing, in2-29) | integrate | none recorded | M1b, no call site yet |
 | in2-5 v2 layer_check | in2 | no | integrate as evidence | none recorded | CI report-only (in2-20) |
-| in2-P1 r2 CameraPipLayout | in2 | no | integrate | none recorded | PipLayer.swift paste-in |
-| in2-P2 r2 MaskSmoother | in2 | no | integrate | none recorded | GorEffects paste-in |
-| in2-2 v2 shader twin | in2 | no | GLSL integrate, MSL held | none recorded | P23; MSL not wired |
-| in2-9 r2 MeshTriangles | in2 | no | integrate | none recorded | in2-22 |
-| in2-13 SeekTagAdapter | in2 | no | integrate module | none recorded | M1b sites (1ns-13) |
-| in2-14 layer_check r3 | in2 | no | integrate | none recorded | CI |
-| in2-15 GorAVLogLines | in2 | no | integrate | none recorded | WL-12 M1a |
-| in2-16 PollDiff r2 | in2 | no | integrate | none recorded | PollApplyGate |
-| in2-17 WireCropVariants | in2 | no | integrate | none recorded | crop mode |
+| in2-P1 r2 CameraPipLayout | in2 | partly (1 of 5; CameraPipLayout.swift missing) | integrate | none recorded | PipLayer.swift paste-in |
+| in2-P2 r2 MaskSmoother | in2 | partly (1 of 4; MaskSmoother.swift missing) | integrate | none recorded | GorEffects paste-in |
+| in2-2 v2 shader twin | in2 | partly (9 of 16 files; MSL files and README missing, in2-29) | GLSL integrate, MSL held | none recorded | P23; MSL not wired |
+| in2-9 r2 MeshTriangles | in2 | partly (1 of 4) | integrate | none recorded | in2-22 |
+| in2-13 SeekTagAdapter | in2 | partly (1 of 5; SeekTagAdapter.swift missing) | integrate module | none recorded | M1b sites (1ns-13) |
+| in2-14 layer_check r3 | in2 | partly (11 of 15; logs missing) | integrate | none recorded | CI |
+| in2-15 GorAVLogLines | in2 | no (not on the bridge, in2-29) | integrate | none recorded | WL-12 M1a |
+| in2-16 PollDiff r2 | in2 | no (not on the bridge, in2-29) | integrate | none recorded | PollApplyGate |
+| in2-17 WireCropVariants | in2 | partly (1 of 4) | integrate | none recorded | crop mode |
 | in2-18 SeekTagAdapter r2 | in2 | yes, returns/in2-18/ (6 files; bundle sha256 75c80852... matches, file sha256 match the entry; desk EXECUTED: sha and secret scan only) | integrate | pending goreda, Mac compile | M1b sites; frame0 gate poll still fails at >= (open) |
 | in2-19 GorAVLogLines r2 | in2 | yes, returns/in2-19/ (bundle sha256 b940e409... matches) | integrate | pending goreda | WL-12 M1a; placeholder default none vs "-" and basename of "/" parked for goreda |
 | in2-20 ci/layer-check.sh | in2 | yes, returns/in2-20/ (bundle sha256 1cf8df16... matches); desk ran run_ci_tests.py: ALL PASS, and the script on fixture-clean (exit 0) and fixture-r3 (2 FAIL, exit 0) | integrate | pending goreda | CI report-only; no workflow file touched |
@@ -51,4 +51,14 @@ Written by the bridge desk 2026-12-07 16:05. Rule: a return that is only mirrore
 | in2-23 WireGlyphRun | in2 | yes, returns/in2-23/ (bundle sha256 8a37f864... matches) | integrate (first, with in2-24) | pending goreda | A1 WL-8 font wf glyph geometry; maxStamps 256 is a proposal |
 | in2-24 FaceHoldMachine | in2 | yes, returns/in2-24/ (bundle sha256 7cef4e4e... matches) | integrate (first) | pending goreda, Mac compile | A1 WL-34 B5/D3 face-hold; priority fail>hand>conf is a proposal |
 
-No row is marked rejected. Superseded: in2-1 r1, in2-2 v1 (rejected in 1ns-1 as superseded). Rows tied to A1 from this block: in2-23, in2-24, 1ns-21, 1ns-22. All in2 rows 18..24 are decided as of 16:30; none ran on Darwin (Linux Swift 6.0.3 harness only, not swift test).
+| 1ns-23 M1B-WIRING r2 | 1ns | yes (M1B-WIRING.md sha256 53fb893a... verified, CHECK-OUTPUT.txt verified) | integrate; replaces returns/1ns-13/M1B-WIRING.md (lab: check.py matched 7 of 7, EXECUTED by the lab) | none recorded | M1b |
+| 1ns-24 VENDOR-RECHECK | 1ns | yes (sha256 verified) | integrate as evidence: counts 433/878/412/21/466/34 all exact, 50 of 51 rows match, 1 loose wording; symlink caveat added to the architect summary | none | WL-14 ruling |
+| 1ns-25 NEEDS-FILE | 1ns | yes (sha256 verified) | integrate as finding: ThreeDDiskLine, CameraPipFormat, CameraPipServer are not in the snapshot (source_commit 2ddfc14e, older than ffb1ee73); the 6 needs-file checks stay needs-file; goreda greps ffb1ee73 and posts the declaring files | none | 1ns-21 checks |
+| 1ns-26 REACH-AUDIT | 1ns | yes (sha256 50baefdd... verified) | integrate: 20 of 22 1ns rows matched; the 2 misses (1ns-5 caller, 1ns-19 result with no folder) and the Mirrored cells for in2-2 v2, P1 r2, P2 r2 are fixed in this file | none | REACH |
+| in2-25 WireFrameStep r3 | in2 | yes, returns/in2-25/ (bundle sha256 77dcac2d... matches, file sha256 match the entry) | integrate; the step in in2-28 builds on it | pending goreda, Mac compile | A1: composes in2-23 and in2-24; FaceHold and machine outputs stay separate |
+| in2-26 HandInputChoice | in2 | yes, returns/in2-26/ (bundle sha256 3ab47660... matches) | integrate; tie rules are author proposals | pending goreda | D1 |
+| in2-27 EyeRectResolver | in2 | yes, returns/in2-27/ (bundle sha256 3f0dcb64... matches) | integrate; L-missing and R-without-L rules are author proposals | pending goreda | D2 |
+| in2-28 WireFrameFill | in2 | yes, returns/in2-28/ (bundle sha256 2a293cde... matches) | integrate on top of in2-25 (its WireFrameStep.swift supersedes in2-25's); winding by sorted role name and missing z = 1.0 are proposals | pending goreda | mesh fill, in2-22 |
+| in2-29 manifest (r1 and r2) | in2 | yes, returns/in2-29/ and returns/in2-29-r2/ (bundle sha256 match) | integrate as evidence only; r2 counts replace r1 (58 archives, 283 files; 14 fully, 15 partly, 29 not on the bridge); the author's README still says 57 | none | bridge completeness |
+
+No row is marked rejected. Superseded: in2-1 r1, in2-2 v1 (rejected in 1ns-1 as superseded). Rows tied to A1 from this block: in2-23, in2-24, 1ns-21, 1ns-22. All in2 rows 18..29 are decided as of 17:00; none ran on Darwin (Linux Swift 6.0.3 harness only, not swift test).

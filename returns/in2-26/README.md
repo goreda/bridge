@@ -1,0 +1,9 @@
+# in2-26 return - HandInputChoice.swift (D1, new, pure, Foundation only)
+API: HandInputChoice(fullSizeSwitch: true).decide(observation, state) -> (Decision{buffer, reason, logs, refused}, State). Observation = worker, copy result, full result (hand count, width, height; nil = not run this frame), orientation string, mirrored. State keeps per worker: current buffer, input line logged, last buffer logged.
+Rule: switch off = copy always (switch default ON, packet). Full n>0 and copy n=0 = full (packet). PROPOSALS: copy n>0 and full n=0 = copy; both n>0 keeps the current buffer (no flip-flop); both 0 or a missing result keeps the current buffer; the first choice is copy.
+Refused: width or height non-finite or <= 0, or a negative count. The refused buffer is not used to decide, its reason is returned, and it never produces a log line or uses up the once-per-worker input line.
+Logs (returned as strings): '[hand] input=<w>x<h> orient=<o> mirrored=<b>' once per worker, for the first used buffer with a valid size (whole numbers print without a decimal); '[hand] buffer=<copy|full> <w>x<h> n=<count>' on the first decision and whenever the buffer in use changes (my reading of "a line naming the buffer used"; per frame would be noise, one flag to change). 
+Judgment calls: the second line's text and its on-change timing; the input line uses the size of the buffer actually used; the tie rule when both see hands.
+Command: swiftc -o t HandInputChoice.swift main.swift && ./t
+EXECUTED Linux Swift 6.0.3: 27 PASS, ALL PASS. Each decision branch, switch off, once-per-worker logs with two workers, buffer-change logs, six refused-size cases (zero, NaN, infinite, negative, negative count), both refused, 100-frame run giving 2 log lines. Case table at the end of TEST-LOG.txt.
+NOT_RUN: swift test (swiftc executable), real Vision calls, the owner log, wiring, Darwin.

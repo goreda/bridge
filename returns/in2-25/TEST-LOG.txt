@@ -1,0 +1,84 @@
+case                    decision frames bones stamps axis
+no hand + jump          accept   0      0    0     260.0
+PASS | no hand = face path only | accept: no hand box
+hand over face + jump   hold   1      22    22     260.0
+PASS | hold under hand | hold: hand overlaps face (overlap 1.0), frame 1/10
+PASS | no z = flat style | 22 bones flat
+hand with z             accept   0      22    22     260.0
+PASS | z gives depth style | width differs from flat
+PASS | all stamps valid | 22 stamps
+frames 1-10: hold,hold,hold,hold,hold,hold,hold,hold,hold,hold | frame 11: accept
+PASS | 30 frames state carried | 10 holds then release at maxHoldFrames
+PASS | state counted | framesHeld 3
+PASS | hand leaves resets | accept: no hand box
+nan joint               accept   0      0    0     260.0
+PASS | non-finite joint: no hand output | bones empty
+nan pose                accept   0      22    22     260.0
+PASS | non-finite pose accepts | accept: non-finite input
+PASS | nan weight: axis nil, no bones | axis nil
+PASS | axis at rest weight | 0.2 -> 260 on 100...900
+PASS | r2 default: no cropWindow gives picture nil | nil
+PASS | r2 defaults: centreCover, centre 0.5/0.5, aspect 16/9 | defaults
+PASS | centreCover 498.4x487.2 | x=-183.8667 y=  0.0000 w= 866.1333 h=487.2000
+PASS | centreCover 1017.6x837.1 | x=-235.2889 y=  0.0000 w=1488.1778 h=837.1000
+PASS | centreCover ignores the tracked centre | cx 0.9
+PASS | tracked 498.4x487.2 cx=0.65 | x=-313.7867 y=  0.0000 w= 866.1333 h=487.2000
+PASS | tracked 1017.6x837.1 cx=0.65 | x=-458.5156 y=  0.0000 w=1488.1778 h=837.1000
+PASS | tracked at (0.5,0.5) equals centreCover, both rects | equal
+PASS | tracked clamps at the edges (cx 0, cx 1, out of range) | clamped
+PASS | tracked NaN centre falls back to 0.5 | nan
+PASS | degenerate aspect 0 returns the window | rect
+PASS | picture present with hand, and hold result unchanged | hold + 22 bones
+PASS | picture present on non-finite hand path | bones empty
+PASS | 30 frames: hold sequence equals the r1 run (crop mode does not touch state) | 10 holds then accept
+PASS | 30 frames: centreCover frames all equal the centre picture | 15 frames
+PASS | 30 frames: tracked frames follow the centre and stay inside the picture | x moves left to right
+PASS | 30 frames: state after the run equals the r1 run | framesHeld 8
+
+mode          rect          cx    picture rect (view coords)
+centreCover   498.4x487.2   0.50  x=-183.8667 y=  0.0000 w= 866.1333 h=487.2000
+tracked       498.4x487.2   0.00  x=   0.0000 y=  0.0000 w= 866.1333 h=487.2000
+tracked       498.4x487.2   0.30  x= -10.6400 y=  0.0000 w= 866.1333 h=487.2000
+tracked       498.4x487.2   0.65  x=-313.7867 y=  0.0000 w= 866.1333 h=487.2000
+tracked       498.4x487.2   1.00  x=-367.7333 y=  0.0000 w= 866.1333 h=487.2000
+centreCover   1017.6x837.1  0.50  x=-235.2889 y=  0.0000 w=1488.1778 h=837.1000
+tracked       1017.6x837.1  0.00  x=   0.0000 y=  0.0000 w=1488.1778 h=837.1000
+tracked       1017.6x837.1  0.30  x=   0.0000 y=  0.0000 w=1488.1778 h=837.1000
+tracked       1017.6x837.1  0.65  x=-458.5156 y=  0.0000 w=1488.1778 h=837.1000
+tracked       1017.6x837.1  1.00  x=-470.5778 y=  0.0000 w=1488.1778 h=837.1000
+PASS | absent new inputs equal the r2 output, 10 cases (hold, bones, palm, stamps, axis, picture, state) | field by field against the renamed r2 file
+PASS | 30 frames with carried state: r3 equals r2 every frame, face machine untouched | 
+PASS | face given, good frame: tracking, no log | 
+PASS | face fail: hold, log text carried in the step output | [face] hold reason=fail ms=0
+PASS | good 1 of 3: still held, ms=33 | 
+PASS | good 2 of 3: still held | 
+PASS | good 3 of 3: recovered, tracking | 
+PASS | hand box overlapping the face: hold reason=hand | [face] hold reason=hand ms=0
+PASS | hand box away from the face: tracking | 
+PASS | conf 0.39 holds, 0.4 does not | 
+PASS | FaceHold (in2-7) decision unchanged beside the machine's own hold | 
+PASS | stamp count without cap pressure: 22 bones + 69 mesh edges = 91 | 91
+PASS | groups: hand 22, then mesh 69 | 
+PASS | stamp count with cap 40: 40 kept, 51 dropped and counted | 
+PASS | no hand: mesh edges only, 69 | 
+PASS | no mesh points: bones only, 22 | 
+PASS | one mesh role without a position: its edge skipped and counted (1), 90 stamps | 
+PASS | glyphConfig nil: no stamp list, r2 per-bone stamps still there | 
+PASS | r2 stamps and the run coexist | 
+PASS | non-finite hand joint: no bones, mesh stamps only | 
+PASS | first run stamp equals the r2 bone stamp | 
+PASS | 30 frames, state carried: crop and 60-stamp run every frame, hold from frame 5, 7 bad + 2 good held (9 logs), recovered by frame 14 | last [face] hold reason=fail ms=264
+PASS | face machine runs only when a face state is given | 
+PASS | a frame without face state leaves the machine state as it was | 
+
+case                              stamps capped skipped face log
+bones+mesh, no cap                91     0      0       -
+bones+mesh, cap 40                40     51     0       -
+mesh only (no hand)               69     0      0       -
+bones only (no mesh)              22     0      0       -
+one role missing                  90     0      1       -
+non-finite hand                   69     0      0       -
+face fail                         -      -      -       [face] hold reason=fail ms=0
+hand overlap                      -      -      -       [face] hold reason=hand ms=0
+conf 0.39                         -      -      -       [face] hold reason=conf ms=0
+ALL PASS

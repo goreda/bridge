@@ -1,0 +1,54 @@
+PASS full n>0 and copy n=0: full | full n=3 and copy n=0: full
+PASS copy n>0 and full n=0: copy
+PASS both 0 on a fresh worker: first choice is copy | neither buffer sees a hand: keep copy
+PASS both >0 on a fresh worker: keep copy | both buffers see hands: keep copy
+PASS full not run: keep current
+PASS both >0 while on full: stay on full (no flip-flop)
+PASS both 0 while on full: stay on full
+PASS copy n>0 and full 0 while on full: back to copy
+PASS switch off: copy even when only full sees hands
+PASS switch default is on
+PASS switch off also returns a worker that was on full
+PASS first observation: input line (once) and buffer line | [hand] input=1920x1080 orient=right mirrored=true / [hand] buffer=full 1920x1080 n=2
+PASS same worker, same buffer, next frame: no log lines
+PASS second worker logs its own input line once | [hand] input=640x360 orient=up mirrored=false / [hand] buffer=copy 640x360 n=1
+PASS buffer change logs the buffer line only, not the input line again | [hand] buffer=full 1920x1080 n=5
+PASS workers are independent: w1 unaffected by w2
+PASS copy refused (zero width): reason given, no log line, once-ness not consumed | copy buffer refused: size 0x360 n=1
+PASS copy refused (zero height): reason given, no log line, once-ness not consumed | copy buffer refused: size 640x0 n=1
+PASS copy refused (NaN width): reason given, no log line, once-ness not consumed | copy buffer refused: size nanx360 n=1
+PASS copy refused (infinite height): reason given, no log line, once-ness not consumed | copy buffer refused: size 640xinf n=1
+PASS copy refused (negative size): reason given, no log line, once-ness not consumed | copy buffer refused: size -640x360 n=1
+PASS copy refused (negative count): reason given, no log line, once-ness not consumed | copy buffer refused: size 640x360 n=-1
+PASS full size refused: not chosen, copy stays | full buffer refused: size 0x0 n=3
+PASS both refused: two reasons, no logs
+PASS after a refusal the input line still comes once, with the first valid size
+PASS non-whole width prints as is | [hand] input=640.5x360 orient=up mirrored=false
+PASS 100 frames: 2 log lines in total (input once, buffer once) | 2
+
+case                      buffer logs refused
+full n>0, copy 0          full   2    0
+copy n>0, full 0          copy   2    0
+both 0, fresh             copy   2    0
+both >0, fresh            copy   2    0
+copy only                 copy   2    0
+switch to full            full   2    0
+both >0, on full          full   0    0
+both 0, on full           full   0    0
+copy works again          copy   1    0
+switch off                copy   2    0
+w1 first                  full   2    0
+w1 second                 full   0    0
+w2 first                  copy   2    0
+w2 switch to full         full   1    0
+w1 still quiet            full   0    0
+refused: zero width       copy   0    1
+refused: zero height      copy   0    1
+refused: NaN width        copy   0    1
+refused: infinite height  copy   0    1
+refused: negative size    copy   0    1
+refused: negative count   copy   0    1
+full refused, copy 0      copy   2    1
+both refused              copy   0    2
+then valid                copy   2    0
+ALL PASS
