@@ -1,0 +1,38 @@
+PASS default mode exits 1 when FAIL present
+PASS conditioned upward edge counted as FAIL
+PASS upward edge AFTER a conditioned dependency still read
+PASS exactly the two upward edges FAIL (got 2)
+PASS test and executable targets depending upward do not FAIL
+PASS exempt testTarget edge is printed, marked exempt
+PASS conditioned exempt executable edge printed
+PASS unmapped library target warns
+PASS test and executable targets never warn as unmapped
+PASS alias GorAVAudioClockSwift -> L2 does not warn
+PASS alias target carries L2 and its down edge is checked
+PASS GorAVLab dropped from the table, INFO line names it
+PASS summary counts 2 conditioned edges (Low->High, tool->High)
+PASS report-only exits 0
+PASS report-only still prints both FAIL lines
+PASS report-only prints its marker line
+PASS header-mode fixture (r2) unchanged: exit 1, 2 FAIL
+PASS F1 clean fixture: exit 0, FAIL=0, edges were read
+PASS F2 zero parsed edges: WARN and exit 2
+PASS F2 zero parsed edges: exit 2 also under --report-only
+PASS F2 skipped elements: two WARN lines with their lines (9, 10), exit 2, the one real edge still read
+PASS F3 targets array anchored on Package(...): products reformatted, 3 edges read, upward edge found
+PASS F8 FAIL cite line 12 (the dependency list), WARN cites line 18 (the element)
+PASS F8 no FAIL or WARN cites the placeholder line 1
+PASS F9 crash: exit 3, one line on stderr, no traceback
+
+case                               exit
+F1 clean tree, default mode        0
+F1 clean tree, report-only         0
+F2 zero parsed edges               2
+F2 zero edges, report-only         2
+F2 skipped elements                2
+F3 products reformatted            1
+F8 real line numbers               1
+F9 crash (map unreadable)          3
+FAIL present, default              1
+FAIL present, report-only          0
+ALL PASS

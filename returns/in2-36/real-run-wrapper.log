@@ -1,0 +1,10 @@
+layer-check (report-only): /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift with /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/LAYER-MAP.md
+--- FAIL list
+FAIL /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:110: upward Package.swift edge GorAVFFmpegAdapter(L1) -> GorAVPlaybackCore(L2)
+FAIL /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:229: upward Package.swift edge GorAVMetalPresenter(L3) -> GorAVMacShell(L4)
+--- WARN list
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:14: unmapped library target GorAVTestPixelEvidence (target)
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:50: unmapped library target BridgeDemux (target)
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:172: unmapped library target StereoLookNativeContract (target)
+--- summary
+SUMMARY files=445 targets=17 packageEdges=260 conditionedEdges=7 WARN=3 FAIL=2
