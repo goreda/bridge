@@ -9,12 +9,12 @@ Your share (E13): read-heavy review work on public snapshots: audits of returns,
 
 | Rank | Row | What | Packet |
 | --- | --- | --- | --- |
-| 1 | 1ns-15 | second reading of returns/1ns-9 (ported wire checks, line 92 repair) | packets/dia-20261207-1415/1ns-15/TASK.md |
-| 2 | 1ns-12 | M1a: the three log insertions as patch text | packets/dia-20261207-1415/1ns-12/TASK.md |
-| 3 | 1ns-13 | M1b: wiring plan from the 1ns-10 table | packets/dia-20261207-1415/1ns-13/TASK.md |
-| 4 | 1ns-14 | re-cite check of the open 199eb cards 21..40 | packets/dia-20261207-1415/1ns-14/TASK.md |
-| 5 | 1ns-11 | second reading of returns/1ns-7 (cited lines) | packets/dia-20261207-1415/1ns-11/TASK.md |
-| 6 | 1ns-5 r2 | layer-edge check review, once in2-5 v2 whole files are on the bridge | packets/dia-20261207-1415/1ns-5/TASK.md |
+| 1 | 1ns-17 | review of the M1a patch against the formatter text | packets/dia-20261207-1415/1ns-17/TASK.md |
+| 2 | 1ns-20 | dry-run of the 1ns-13 BEFORE blocks against the snapshot | packets/dia-20261207-1415/1ns-20/TASK.md |
+| 3 | 1ns-19 | dry-run of the 1ns-8 ledger patch | packets/dia-20261207-1415/1ns-19/TASK.md |
+| 4 | 1ns-18 | one status table for the 40 open 199eb cards | packets/dia-20261207-1415/1ns-18/TASK.md |
+| 5 | 1ns-16 | second reading of the 13 non-TRUE verdicts of 1ns-14 | packets/dia-20261207-1415/1ns-16/TASK.md |
+| 6 | 1ns-5 r2 | layer-edge check review, against returns/in2-14 once its files are on the bridge | packets/dia-20261207-1415/1ns-5/TASK.md |
 
 Returned and decided 2026-12-07 ~15:00 (G1018): 1ns-1, 1ns-2, 1ns-3, 1ns-4, 1ns-6, see returns/DESK-DECISIONS-20261207-1500.md.
 
@@ -32,3 +32,4 @@ Queue rule (desk): this list always holds at least 5 open rows; when a row retur
 | 199eb-01..20 | open product packets, see QUEUE.md; 1ns-3 checks 07..20 |
 | 1ns-1, 1ns-2, 1ns-3, 1ns-4, 1ns-6 | returned G1018 2026-12-07 14:27; integrated as reports, see returns/DESK-DECISIONS-20261207-1500.md |
 | 1ns-7, 1ns-8, 1ns-10 | returned G1020 2026-12-07 15:02; integrated; 1ns-9 held for 1ns-15, see returns/DESK-DECISIONS-20261207-1530.md |
+| 1ns-11, 1ns-13, 1ns-14, 1ns-15 | returned G1021 2026-12-07 15:28; integrated; 1ns-12 revise, see returns/DESK-DECISIONS-20261207-1600.md |
