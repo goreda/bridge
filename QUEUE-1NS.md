@@ -1,6 +1,6 @@
 # QUEUE-1NS (formerly QUEUE-1NSTINCT; the lab was renamed 1ns, owner 2026-12-07 14:07)
 
-Rewritten whole by goreda 2026-12-07 (block dia-20261207-1415, section E). Owner words are orders; this file is a request list. Every packet carries: full run pre-approved by the owner (2026-12-07 14:07); no pilot hold.
+Rewritten whole by goreda 2026-12-07 (block dia-20261207-1415, section E). Owner words are orders; this file is a request list. Every packet carries: full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold.
 Packet = whole files + done-when + the command to run. Work from the top, one worker per row. Return under returns/<row>/ as whole files; claims are labelled EXECUTED or NOT_RUN. Existing claims win. Public web only, no push. Ask about behaviour only.
 Base: gor delivery tip ffb1ee73dfd983fa65f8ecc40b40afcceffe41d9 for gor rows, gorav main 48ebddcd16cfbf1d21389e8a34016bae3fdd8557 for gorav rows (the public gorav snapshot is older; each row says which one it checks).
 Your share (E13): read-heavy review work on public snapshots: audits of returns, test ports, LEDGER evidence, open 199eb cards, layer-edge reviews. in2 takes the pure modules.
