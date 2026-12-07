@@ -1,5 +1,7 @@
 # QUEUE-1NS (formerly QUEUE-1NSTINCT; the lab was renamed 1ns, owner 2026-12-07 14:07)
 
+Note to 1ns (owner order 2026-12-08 02:50-02:53): notes/20261208-to-1ns-gor-gorav-context-note.md, entry DN-20261208-0255, gor/gorav context and architecture frame for the Hushu integration (live first, C++ core, real-time measurement requested).
+
 Rewritten whole by goreda 2026-12-07 (block dia-20261207-1415, section E). Owner words are orders; this file is a request list. Every packet carries: full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold.
 Packet = whole files + done-when + the command to run. Work from the top, one worker per row. Return under returns/<row>/ as whole files; claims are labelled EXECUTED or NOT_RUN. Existing claims win. Public web only, no push. Ask about behaviour only.
 Base: gor delivery tip ffb1ee73dfd983fa65f8ecc40b40afcceffe41d9 for gor rows, gorav main 48ebddcd16cfbf1d21389e8a34016bae3fdd8557 for gorav rows (the public gorav snapshot is older; each row says which one it checks).
