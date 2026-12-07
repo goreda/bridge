@@ -1,0 +1,40 @@
+# REACH, one row per lab return (block dia-20261207-1545, section F row 11)
+
+Written by the bridge desk 2026-12-07 16:05. Rule: a return that is only mirrored on the bridge is not work done. "Fate" is the desk decision. "Integrated sha" stays empty until goreda integrates and records a commit; the desk records no sha it has not seen. "Caller" is where the product would call it.
+
+| Return | Lab | Mirrored here | Fate (desk) | Integrated sha | Caller / reach |
+| --- | --- | --- | --- | --- | --- |
+| 1ns-1 AUDIT | 1ns | yes | integrate as audit of record | none recorded | feeds rows in2-1r3, P1r2, P2r2 |
+| 1ns-2 STALE | 1ns | yes | integrate | none recorded | port set, 1ns-9, 1ns-21 |
+| 1ns-3 RECITE | 1ns | yes | integrate with revise note | none recorded | cards 07..20 retargets |
+| 1ns-4 LEDGER-CHECK | 1ns | yes | integrate | none recorded | 1ns-8 patch |
+| 1ns-5 REVIEW | 1ns | yes | PARTIAL, open (r2 waits for in2-14 files on the bridge) | none | in2-14 |
+| 1ns-6 M1A-PLACEMENT | 1ns | yes | integrate | none recorded | M1a, WL-12 |
+| 1ns-7 RETARGET | 1ns | yes | integrate | none recorded | cards 07..20 |
+| 1ns-8 LEDGER-PATCH | 1ns | yes | integrate (12 rows, evidence text only) | none recorded | gorav LEDGER.tsv |
+| 1ns-9 ported checks | 1ns | yes | integrate after the Mac compile (1ns-15 found 0 non-compiling lines) | none recorded | CameraWireframeChecks (WL-15) |
+| 1ns-10 TAG-SITES | 1ns | yes | integrate | none recorded | M1b wiring |
+| 1ns-11 RECHECK | 1ns | yes | integrate | none recorded | 1ns-7 cites |
+| 1ns-12 M1A-PATCH.diff | 1ns | yes | REVISE (open owner points parked) | none | WL-12 M1a |
+| 1ns-13 M1B-WIRING | 1ns | yes | integrate as plan | none recorded | M1b |
+| 1ns-14 RECITE-21-40 | 1ns | yes | integrate | none recorded | cards 21..40 |
+| 1ns-15 PORT-REVIEW | 1ns | yes | integrate | none recorded | 1ns-9 |
+| in2-7 FaceHold | in2 | no (entry text only) | integrate | none recorded | D3 face hold; in2-24 |
+| in2-8 HandDepthStyle | in2 | no | integrate module; no visible effect without joint z | none recorded | hand draw; blocked on z source |
+| in2-9 MeshTriangles | in2 | no | revise, then in2-9 r2 integrate | none recorded | mesh fill (in2-22) |
+| in2-10 WireStroker | in2 | no | integrate | none recorded | WL-8 font wf; in2-23 |
+| in2-11 WireFitFixtures | in2 | no | integrate | none recorded | fit/cover tests |
+| in2-12 WireFrameStep | in2 | no | integrate | none recorded | wire overlay step |
+| in2-1 r3 SeekLandingStateMachine | in2 | no | integrate | none recorded | M1b, no call site yet |
+| in2-5 v2 layer_check | in2 | no | integrate as evidence | none recorded | CI report-only (in2-20) |
+| in2-P1 r2 CameraPipLayout | in2 | no | integrate | none recorded | PipLayer.swift paste-in |
+| in2-P2 r2 MaskSmoother | in2 | no | integrate | none recorded | GorEffects paste-in |
+| in2-2 v2 shader twin | in2 | no | GLSL integrate, MSL held | none recorded | P23; MSL not wired |
+| in2-9 r2 MeshTriangles | in2 | no | integrate | none recorded | in2-22 |
+| in2-13 SeekTagAdapter | in2 | no | integrate module | none recorded | M1b sites (1ns-13) |
+| in2-14 layer_check r3 | in2 | no | integrate | none recorded | CI |
+| in2-15 GorAVLogLines | in2 | no | integrate | none recorded | WL-12 M1a |
+| in2-16 PollDiff r2 | in2 | no | integrate | none recorded | PollApplyGate |
+| in2-17 WireCropVariants | in2 | no | integrate | none recorded | crop mode |
+
+No row is marked rejected. Superseded: in2-1 r1, in2-2 v1 (rejected in 1ns-1 as superseded). Rows tied to A1 from this block: in2-23, in2-24, 1ns-21, 1ns-22.

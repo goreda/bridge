@@ -9,12 +9,14 @@ Your share (E13): read-heavy review work on public snapshots: audits of returns,
 
 | Rank | Row | What | Packet |
 | --- | --- | --- | --- |
-| 1 | 1ns-17 | review of the M1a patch against the formatter text | packets/dia-20261207-1415/1ns-17/TASK.md |
-| 2 | 1ns-20 | dry-run of the 1ns-13 BEFORE blocks against the snapshot | packets/dia-20261207-1415/1ns-20/TASK.md |
-| 3 | 1ns-19 | dry-run of the 1ns-8 ledger patch | packets/dia-20261207-1415/1ns-19/TASK.md |
-| 4 | 1ns-18 | one status table for the 40 open 199eb cards | packets/dia-20261207-1415/1ns-18/TASK.md |
-| 5 | 1ns-16 | second reading of the 13 non-TRUE verdicts of 1ns-14 | packets/dia-20261207-1415/1ns-16/TASK.md |
-| 6 | 1ns-5 r2 | layer-edge check review, against returns/in2-14 once its files are on the bridge | packets/dia-20261207-1415/1ns-5/TASK.md |
+| 1 | 1ns-21 | stale-test batch (WL-15), tied to A1 | packets/dia-20261207-1415/1ns-21/TASK.md |
+| 2 | 1ns-22 | review of the vendor-refresh file list (WL-14), tied to A1 | packets/dia-20261207-1415/1ns-22/TASK.md |
+| 3 | 1ns-17 | review of the M1a patch against the formatter text | packets/dia-20261207-1415/1ns-17/TASK.md |
+| 4 | 1ns-20 | dry-run of the 1ns-13 BEFORE blocks against the snapshot | packets/dia-20261207-1415/1ns-20/TASK.md |
+| 5 | 1ns-19 | dry-run of the 1ns-8 ledger patch | packets/dia-20261207-1415/1ns-19/TASK.md |
+| 6 | 1ns-18 | one status table for the 40 open 199eb cards | packets/dia-20261207-1415/1ns-18/TASK.md |
+| 7 | 1ns-16 | second reading of the 13 non-TRUE verdicts of 1ns-14 | packets/dia-20261207-1415/1ns-16/TASK.md |
+| 8 | 1ns-5 r2 | layer-edge check review, against returns/in2-14 once its files are on the bridge | packets/dia-20261207-1415/1ns-5/TASK.md |
 
 Returned and decided 2026-12-07 ~15:00 (G1018): 1ns-1, 1ns-2, 1ns-3, 1ns-4, 1ns-6, see returns/DESK-DECISIONS-20261207-1500.md.
 
