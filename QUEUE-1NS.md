@@ -9,11 +9,10 @@ Your share (E13): read-heavy review work on public snapshots: audits of returns,
 
 | Rank | Row | What | Packet |
 | --- | --- | --- | --- |
-| 1 | 1ns-42 | review of in2-41..45 | packets/dia-20261207-1415/1ns-42/TASK.md |
-| 2 | 1ns-43 | diff review of layer_check r5 against r4 | packets/dia-20261207-1415/1ns-43/TASK.md |
-| 3 | 1ns-44 | WireDefaults table against the module sources (A1, WL-8, WL-34) | packets/dia-20261207-1415/1ns-44/TASK.md |
-| 4 | 1ns-45 | REACH audit 3 against the bridge files and recorded shas | packets/dia-20261207-1415/1ns-45/TASK.md |
-| 5 | 1ns-46 | compile-risk review of the ported camera checks (A1, WL-15) | packets/dia-20261207-1415/1ns-46/TASK.md |
+| 1 | 1ns-47 | review of the B4 port list before push (has / adds / conflict per file); input file supplied by goreda or the gor lane | packets/dia-20261207-1415/1ns-47/TASK.md |
+| 2 | 1ns-48 | CAM-1 LiveSource contract check against the camera helper CVPixelBuffer path | packets/dia-20261207-1415/1ns-48/TASK.md |
+| 3 | 1ns-46 | compile-risk review of the ported camera checks (A1, WL-15) | packets/dia-20261207-1415/1ns-46/TASK.md |
+| - | 1ns-42..45 | PARKED by the open-entry cap (block dia-20261207-2335 item 9): in2-41..45 review, r5 diff, WireDefaults check, REACH audit 3; packets stay, not open | packets/dia-20261207-1415/1ns-42..45/TASK.md |
 | - | 1ns-34 | CLOSED by owner decision 2026-12-07 17:27; do not start | packets/dia-20261207-1415/1ns-34/TASK.md |
 | - | 1ns-22 | BLOCKED on architect ruling WL-14; do not start | packets/dia-20261207-1415/1ns-22/TASK.md |
 
@@ -27,7 +26,7 @@ Returned and decided 2026-12-07 16:50 (G1024): 1ns-23, 1ns-24, 1ns-25, 1ns-26, s
 
 Returned and decided 2026-12-07 ~15:00 (G1018): 1ns-1, 1ns-2, 1ns-3, 1ns-4, 1ns-6, see returns/DESK-DECISIONS-20261207-1500.md.
 
-Queue rule (desk): this list always holds at least 5 open rows; when a row returns the desk refills it the same round. A lab that finds fewer than 3 actionable rows posts "queue low 1ns" in INBOX-1NS.md.
+Queue rule (desk, replaced by block dia-20261207-2335 item 9, 2026-12-07 23:35): at most 3 open 1ns packets and at most 3 open in2 packets. No new packet while more than 5 in2 returns sit on the delivery branch without a caller. A lab that finds fewer than 3 actionable rows posts "queue low 1ns" in INBOX-1NS.md.
 
 ## History (the November queue, kept as one line per row; full text in git history of QUEUE-1NSTINCT.md)
 
