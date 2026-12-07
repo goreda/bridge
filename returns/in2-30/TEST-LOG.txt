@@ -1,0 +1,41 @@
+PASS 100 frames: hand lines 2 in total (input once, buffer once) | 2
+PASS hostile feed repeating the hand lines every frame: still 2 hand lines
+PASS face hold: one line per held frame (10 fail + 2 good-streak, 3 hand + 2 good-streak = 17) | 17
+PASS face lines come on exactly the held frames 20..31 and 50..54
+PASS eye line on change only: frames 0 (missing), 40 (both), 70 (left only), 90 (both) | [0, 40, 70, 90]
+PASS wire line repeated 100 times prints once
+PASS frame 0 lines: hand input, hand buffer, eye missing | [hand] input=1920x1080 orient=up mirrored=false / [hand] buffer=full 1920x1080 n=2 / [wire] eye-rect missing
+PASS frame 20: the face line alone
+PASS order inside a frame: wire, hand, eye, face | [wire] a / [hand] input=1x1 orient=up mirrored=true / [hand] buffer=copy 1x1 n=0 / [wire] eye-rect missing / [face] hold reason=conf ms=5
+PASS same input twice gives the same lines (deterministic) | 24 lines
+PASS input line once per worker: B prints its own, A's repeat is dropped
+PASS hand buffer line: change-only, a return to an earlier value prints again
+PASS identical face lines on three frames all print
+PASS empty frame: no lines, state unchanged
+PASS blank lines dropped and counted (5), state unchanged
+PASS nil eye and face print nothing
+PASS a blank eye line between two equal ones does not make the second print
+
+frame line
+0     [hand] input=1920x1080 orient=up mirrored=false
+0     [hand] buffer=full 1920x1080 n=2
+0     [wire] eye-rect missing
+20    [face] hold reason=fail ms=0
+21    [face] hold reason=fail ms=33
+22    [face] hold reason=fail ms=66
+23    [face] hold reason=fail ms=99
+24    [face] hold reason=fail ms=132
+25    [face] hold reason=fail ms=165
+26    [face] hold reason=fail ms=198
+27    [face] hold reason=fail ms=231
+28    [face] hold reason=fail ms=264
+29    [face] hold reason=fail ms=297
+30    [face] hold reason=fail ms=330
+31    [face] hold reason=fail ms=363
+40    [wire] eyes L=0.0,0.0,960.0x1080.0 R=960.0,0.0,960.0x1080.0 src=shader
+50    [face] hold reason=hand ms=0
+51    [face] hold reason=hand ms=33
+52    [face] hold reason=hand ms=66
+53    [face] hold reason=hand ms=99
+... 23 lines printed in 100 frames, 96 dropped by the collector (real modules); hand 2, face 17, eye 4
+ALL PASS

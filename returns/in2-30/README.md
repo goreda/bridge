@@ -1,0 +1,8 @@
+# in2-30 return - WireLogCollector.swift (new, pure, Foundation only, no printing, no clock)
+Files whole: WireLogCollector.swift (new); FaceHold, FaceHoldMachine (in2-24), HandInputChoice (in2-26), EyeRectResolver (in2-27), all unchanged and needed for the 100-frame fixture; main.swift.
+API: WireLogCollector().collect(Frame{wire, hand[(worker, line)], eye, face}, state) -> Output{lines, dropped, state}.
+Rules: hand line starting "[hand] input=" prints once per worker, ever; other hand lines print on change per worker (a return to an earlier value prints again); eye line on change only; other wire lines on change only; face line prints on every frame it is given (one per held frame), never deduplicated. Order inside a frame (PROPOSAL): wire, hand, eye, face. Blank lines dropped and counted. No clock: ms is already inside the face line from the caller.
+Judgment calls: the collector dedupes the hand input line itself as well as HandInputChoice (a repeating feed still prints 2 hand lines); the held frame count includes the 2 good frames of the leave streak, as FaceHoldMachine logs on them (17 held frames = 10 + 2 + 3 + 2 in the fixture).
+Command: swiftc -o t FaceHold.swift FaceHoldMachine.swift HandInputChoice.swift EyeRectResolver.swift WireLogCollector.swift main.swift && ./t
+EXECUTED Linux Swift 6.0.3: 17 PASS, ALL PASS. 100-frame run over the real modules: hand lines 2 in total (also 2 with a hostile repeating feed), face hold one line per held frame on frames 20..31 and 50..54 (17), eye line on change only at frames 0, 40, 70, 90 (4), order stable, determinism (same input twice), empty frame, blank lines, independent workers. First 20 printed lines in TEST-LOG.txt.
+NOT_RUN: swift test (swiftc executable), real log output, wiring, Darwin.
