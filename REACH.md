@@ -26,23 +26,25 @@ Written by the bridge desk 2026-12-07 16:05. Rule: a return that is only mirrore
 | 1ns-20 BEFORE-CHECK | 1ns | yes (BEFORE-CHECK.md, check.py) | integrate: 5 of 7 matched; row 5 range one line short, row 17 no range | none recorded | 1ns-13 (fix row 1ns-23) |
 | 1ns-21 STALE-BATCH | 1ns | yes (3 files) | integrate; whole files wait for the Mac compile (portable 67, needs-file 6, darwin-only 2 of 75) | none recorded | CameraWireframeChecks, CameraPipLayoutChecks |
 | 1ns-22 VENDOR-REVIEW | 1ns | yes | read-only map; BLOCKED on WL-14 ruling; summary for the architect in returns/1ns-22/ARCHITECT-SUMMARY.md | none | WL-14 |
-| in2-7 FaceHold | in2 | partly (1 of 4; README, TEST-LOG, main missing) | integrate | none recorded | D3 face hold; in2-24 |
-| in2-8 HandDepthStyle | in2 | partly (1 of 4) | integrate module; no visible effect without joint z | none recorded | hand draw; blocked on z source |
-| in2-9 MeshTriangles | in2 | no | revise, then in2-9 r2 integrate | none recorded | mesh fill (in2-22) |
-| in2-10 WireStroker | in2 | partly (1 of 4; main, README, TEST-LOG missing) | integrate | none recorded | WL-8 font wf; in2-23 |
-| in2-11 WireFitFixtures | in2 | no (not on the bridge, in2-29) | integrate | none recorded | fit/cover tests |
-| in2-12 WireFrameStep | in2 | partly (3 of 7; WireFrameStep.swift missing) | integrate | none recorded | wire overlay step |
-| in2-1 r3 SeekLandingStateMachine | in2 | partly (2 of 4 files; README, TEST-LOG missing, in2-29) | integrate | none recorded | M1b, no call site yet |
-| in2-5 v2 layer_check | in2 | no | integrate as evidence | none recorded | CI report-only (in2-20) |
-| in2-P1 r2 CameraPipLayout | in2 | partly (1 of 5; CameraPipLayout.swift missing) | integrate | none recorded | PipLayer.swift paste-in |
-| in2-P2 r2 MaskSmoother | in2 | partly (1 of 4; MaskSmoother.swift missing) | integrate | none recorded | GorEffects paste-in |
-| in2-2 v2 shader twin | in2 | partly (9 of 16 files; MSL files and README missing, in2-29) | GLSL integrate, MSL held | none recorded | P23; MSL not wired |
-| in2-9 r2 MeshTriangles | in2 | partly (1 of 4) | integrate | none recorded | in2-22 |
-| in2-13 SeekTagAdapter | in2 | partly (1 of 5; SeekTagAdapter.swift missing) | integrate module | none recorded | M1b sites (1ns-13) |
-| in2-14 layer_check r3 | in2 | partly (11 of 15; logs missing) | integrate | none recorded | CI |
-| in2-15 GorAVLogLines | in2 | no (not on the bridge, in2-29) | integrate | none recorded | WL-12 M1a |
-| in2-16 PollDiff r2 | in2 | no (not on the bridge, in2-29) | integrate | none recorded | PollApplyGate |
-| in2-17 WireCropVariants | in2 | partly (1 of 4) | integrate | none recorded | crop mode |
+| in2-7 FaceHold | in2 | yes, returns/in2-7/ (whole files from the in2 data bundle; byte size matches the entry; unchanged-file sha256 cross-checked against later entries; Mac compile pending) | integrate | none recorded | D3 face hold; in2-24 |
+| in2-8 HandDepthStyle | in2 | yes, returns/in2-8/ (whole files from the in2 data bundle; byte size matches the entry; unchanged-file sha256 cross-checked against later entries; Mac compile pending) | integrate module; no visible effect without joint z | none recorded | hand draw; blocked on z source |
+| in2-9 MeshTriangles | in2 | yes, returns/in2-9/ (whole files from the in2 data bundle; byte size matches the entry; unchanged-file sha256 cross-checked against later entries; Mac compile pending) | revise, then in2-9 r2 integrate | none recorded | mesh fill (in2-22) |
+| in2-10 WireStroker | in2 | yes, returns/in2-10/ (whole files from the in2 data bundle; byte size matches the entry; unchanged-file sha256 cross-checked against later entries; Mac compile pending) | integrate | none recorded | WL-8 font wf; in2-23 |
+| in2-11 WireFitFixtures | in2 | yes, returns/in2-11/ (whole files from the in2 data bundle; byte size matches the entry; unchanged-file sha256 cross-checked against later entries; Mac compile pending) | integrate | none recorded | fit/cover tests |
+| in2-12 WireFrameStep | in2 | yes, returns/in2-12/ (whole files from the in2 data bundle; byte size matches the entry; unchanged-file sha256 cross-checked against later entries; Mac compile pending) | integrate | none recorded | wire overlay step |
+| in2-1 r3 SeekLandingStateMachine | in2 | yes, returns/in2-1-r3/ (whole files from the in2 data bundle; byte size matches the entry; unchanged-file sha256 cross-checked against later entries; Mac compile pending) | integrate | none recorded | M1b, no call site yet |
+| in2-5 v2 layer_check | in2 | yes, returns/in2-5-v2/ (whole files from the in2 data bundle; byte size matches the entry; unchanged-file sha256 cross-checked against later entries; Mac compile pending) | integrate as evidence | none recorded | CI report-only (in2-20) |
+| in2-P1 r2 CameraPipLayout | in2 | yes, returns/in2-P1-r2/ (whole files from the in2 data bundle; byte size matches the entry; unchanged-file sha256 cross-checked against later entries; Mac compile pending) | integrate | none recorded | PipLayer.swift paste-in |
+| in2-P2 r2 MaskSmoother | in2 | yes, returns/in2-P2-r2/ (whole files from the in2 data bundle; byte size matches the entry; unchanged-file sha256 cross-checked against later entries; Mac compile pending) | integrate | none recorded | GorEffects paste-in |
+| in2-2 v2 shader twin | in2 | yes, returns/in2-2-v2/ (whole files from the in2 data bundle; byte size matches the entry; unchanged-file sha256 cross-checked against later entries; Mac compile pending) | GLSL integrate, MSL held | none recorded | P23; MSL not wired |
+| in2-9 r2 MeshTriangles | in2 | yes, returns/in2-9-r2/ (whole files from the in2 data bundle; byte size matches the entry; unchanged-file sha256 cross-checked against later entries; Mac compile pending) | integrate | none recorded | in2-22 |
+| in2-13 SeekTagAdapter | in2 | yes, returns/in2-13/ (whole files from the in2 data bundle; byte size matches the entry; unchanged-file sha256 cross-checked against later entries; Mac compile pending) | integrate module | none recorded | M1b sites (1ns-13) |
+| in2-14 layer_check r3 | in2 | yes, returns/in2-14/ (whole files from the in2 data bundle; byte size matches the entry; unchanged-file sha256 cross-checked against later entries; Mac compile pending) | integrate | none recorded | CI |
+| in2-15 GorAVLogLines | in2 | yes, returns/in2-15/ (whole files from the in2 data bundle; byte size matches the entry; unchanged-file sha256 cross-checked against later entries; Mac compile pending) | integrate | none recorded | WL-12 M1a |
+| in2-16 PollDiff r2 | in2 | yes, returns/in2-16/ (whole files from the in2 data bundle; byte size matches the entry; unchanged-file sha256 cross-checked against later entries; Mac compile pending) | integrate | none recorded | PollApplyGate |
+| in2-17 WireCropVariants | in2 | yes, returns/in2-17/ (whole files from the in2 data bundle; byte size matches the entry; unchanged-file sha256 cross-checked against later entries; Mac compile pending) | integrate | none recorded | crop mode |
+| in2-4 HeadTrackingFilter (One Euro) | in2 | yes, returns/in2-4/ (whole files, byte size matches the entry) | integrate as fixtures; the verbatim claim was made against tip 199728af, goreda rechecks it against ffb1ee73 before pasting | none recorded | Sensing.swift HeadTracker.OneEuro |
+| in2-6 BlinkHarness | in2 | yes, returns/in2-6/ (whole files, byte size matches the entry) | integrate as fixtures; the finding that sampledWell is false at 15 Hz is a goreda point (no threshold changed), and BlinkControlDetector was not in the attached Eyes.swift | none recorded | Eyes.swift blink |
 | in2-18 SeekTagAdapter r2 | in2 | yes, returns/in2-18/ (6 files; bundle sha256 75c80852... matches, file sha256 match the entry; desk EXECUTED: sha and secret scan only) | integrate | pending goreda, Mac compile | M1b sites; frame0 gate poll still fails at >= (open) |
 | in2-19 GorAVLogLines r2 | in2 | yes, returns/in2-19/ (bundle sha256 b940e409... matches) | integrate | pending goreda | WL-12 M1a; placeholder default none vs "-" and basename of "/" parked for goreda |
 | in2-20 ci/layer-check.sh | in2 | yes, returns/in2-20/ (bundle sha256 1cf8df16... matches); desk ran run_ci_tests.py: ALL PASS, and the script on fixture-clean (exit 0) and fixture-r3 (2 FAIL, exit 0) | integrate | pending goreda | CI report-only; no workflow file touched |

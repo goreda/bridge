@@ -1,0 +1,36 @@
+rect                   aspect  fit                              cover
+498.4x487.2 a=1.7777777777777777 | fit 498.4x280.35@(0.0,103.42499999999998) | cover 866.1333333333332x487.2@(-183.86666666666662,0.0)
+PASS | film chrome 498.4x487.2 (owner log) fit | expected 498.4x280.35, tol 1e-06
+PASS | film chrome 498.4x487.2 (owner log) cover | expected 866.1333333333x487.2, tol 1e-06
+1017.6x837.1 a=1.7777777777777777 | fit 1017.6x572.4000000000001@(0.0,132.34999999999997) | cover 1488.1777777777777x837.1@(-235.28888888888883,0.0)
+PASS | film chrome 1017.6x837.1 (owner log) fit | expected 1017.6x572.4, tol 1e-06
+PASS | film chrome 1017.6x837.1 (owner log) cover | expected 1488.1777777778x837.1, tol 1e-06
+1920.0x1080.0 a=1.7777777777777777 | fit 1920.0x1080.0@(10.0,20.0) | cover 1920.0x1080.0@(10.0,20.0)
+PASS | 16:9 rect 1920x1080 fit | expected 1920.0x1080.0, tol 1e-09
+PASS | 16:9 rect 1920x1080 cover | expected 1920.0x1080.0, tol 1e-09
+100.0x10000.0 a=1.7777777777777777 | fit 100.0x56.25@(0.0,4971.875) | cover 17777.777777777777x10000.0@(-8838.888888888889,0.0)
+PASS | tall extreme 100x10000 fit | expected 100.0x56.25, tol 1e-06
+PASS | tall extreme 100x10000 cover | expected 17777.7777777778x10000.0, tol 1e-06
+10000.0x100.0 a=1.7777777777777777 | fit 177.77777777777777x100.0@(4911.111111111111,0.0) | cover 10000.0x5625.0@(0.0,-2762.5)
+PASS | wide extreme 10000x100 fit | expected 177.7777777778x100.0, tol 1e-06
+PASS | wide extreme 10000x100 cover | expected 10000.0x5625.0, tol 1e-06
+0.0x100.0 a=1.7777777777777777 | fit 0.0x100.0@(5.0,5.0) | cover 0.0x100.0@(5.0,5.0)
+PASS | zero width fit | expected 0.0x100.0, tol 1e-12
+PASS | zero width cover | expected 0.0x100.0, tol 1e-12
+100.0x-5.0 a=1.7777777777777777 | fit 100.0x-5.0@(0.0,0.0) | cover 100.0x-5.0@(0.0,0.0)
+PASS | negative height fit | expected 100.0x-5.0, tol 1e-12
+PASS | negative height cover | expected 100.0x-5.0, tol 1e-12
+nanx100.0 a=1.7777777777777777 | fit nanx100.0@(0.0,0.0) | cover nanx100.0@(0.0,0.0)
+PASS | non-finite size fit | expected nanx100.0, tol 1e-12
+PASS | non-finite size cover | expected nanx100.0, tol 1e-12
+100.0x100.0 a=nan | fit 100.0x100.0@(0.0,0.0) | cover 100.0x100.0@(0.0,0.0)
+PASS | non-finite aspect fit | expected 100.0x100.0, tol 1e-12
+PASS | non-finite aspect cover | expected 100.0x100.0, tol 1e-12
+100.0x100.0 a=0.0 | fit 100.0x100.0@(0.0,0.0) | cover 100.0x100.0@(0.0,0.0)
+PASS | zero aspect fit | expected 100.0x100.0, tol 1e-12
+PASS | zero aspect cover | expected 100.0x100.0, tol 1e-12
+REPORT: cover(aspect, rect) always contains rect: YES
+REPORT: centre never moves (fit and cover): YES
+PASS | cover always contains | no input where cover is smaller than rect on an axis
+PASS | centre never moves | fit and cover stay centred on rect
+ALL PASS
