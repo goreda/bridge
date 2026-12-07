@@ -18,3 +18,6 @@ Binaries: two ffmpeg tarballs (about 11 MB each), Resources/vendor/mus2/mus2 (Ma
 
 ## The question for the architect
 Re-baseline (take the gorav side, 466 additions and 34 changes, keep nothing local without --preserve) or additions-only (add the 466 and leave the 34 size-differing files alone)? Under either, the script's extension filter drops the .md/.sh/.py/.ass/.srt runners and fixtures, so those need an explicit add rule.
+
+## Addendum 2026-12-07 ~17:00 (from returns/1ns-24, second reading, all EXECUTED by the lab on Linux)
+The counts in this summary were rechecked: 433 / 878 files, 412 common, 21 gor-only, 466 gorav-only, 34 size-differing paths with identical byte values. Binary, archive and licensed-font sizes match. Caveat: the gorav side holds 11 symlinks (Tests/CaptureStats/*.swift 8, cache-parity-tests 3); the 878 and 466 count regular files only (with symlinks 889 and 477). The ruling re-baseline vs additions-only is still open.
