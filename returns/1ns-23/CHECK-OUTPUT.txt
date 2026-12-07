@@ -1,0 +1,13 @@
+E GorAVEmbeddedShell/GorAVEmbeddedSession.swift sha256=70e71210bb3b6e531cf1f39b2d27bef06cda860b9d2c0a8adc55c30e62c4ce78 lines=1756
+P GorAVPlaybackCore/PlaybackCore.swift sha256=dbf6764fbcd8a1c2e3980ba6b25a8578c8038192dccc6554f311611566c7ed66 lines=1612
+S GorAVSeekComposition/SeekComposition.swift sha256=6c43336c8b29721bf9af9bd501799bf5b9da086c32eec3fc6b4ec92044c4dbeb lines=312
+| row | file:line | result | detail |
+| --- | --- | --- | --- |
+| Preconditions (apply once, before the hunks) | E:355 | match | 1 line(s) identical |
+| Row 1 | E:1000-1002 | match | 3 line(s) identical |
+| Row 4 | E:1023-1038 | match | 16 line(s) identical |
+| Row 5 | E:1036-1037 | match | 2 line(s) identical |
+| Row 15 | E:710-712 | match | 3 line(s) identical |
+| Row 17 | P:642 | match | 1 line(s) identical |
+| Row 21 | E:920-922 | match | 3 line(s) identical |
+matched 7 of 7

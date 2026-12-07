@@ -1,0 +1,29 @@
+PASS fill off equals the earlier r3 output, 6 cases (all fields, incl. crop, face machine, stamp run)
+PASS fill off, 30 frames with carried state: equals r3 every frame
+PASS fill is nil by default
+PASS fill on, z all 0, roles counter-clockwise: 8 triangles all 1.0 lit
+PASS same, roles clockwise: all back-facing 0
+PASS plane z = x: every triangle 1/sqrt(2) (analytic) | 0.707107
+PASS plane z = 2x: 1/sqrt(5)
+PASS plane z = x with the light along the normal: 1.0
+PASS triangles are the mesh table's 8 faces, in table order
+PASS fill on, no z: constant 1.0, reason missing z
+PASS no z: the constant is TriangleShade's parameter (0.6)
+PASS one role without z: only the triangles that use it get the constant
+PASS role without a position: non-finite vertex, brightness 0, reason
+PASS fill on but no mesh points: all non-finite, order 0...7, no crash
+PASS draw order: permutation of 0..<8, non-decreasing mean z | [2, 0, 1, 4, 3, 7, 5, 6]
+PASS draw order stable for equal z: table order 0...7
+PASS draw order repeatable
+PASS the nearest triangle draws last
+PASS equal-z triangles keep table order beside a nearer one
+PASS fill, stamp run, crop and face machine together over 30 frames, state carried
+
+case                         brightness reason
+flat ccw                     1.000000 lit   order [0, 1, 2, 3, 4, 5, 6, 7]
+flat cw                      0.000000 back-facing   order [0, 1, 2, 3, 4, 5, 6, 7]
+z = x                        0.707107 lit   order [7, 1, 0, 3, 2, 4, 5, 6]
+z = 2x                       0.447214 lit   order [7, 1, 0, 3, 2, 4, 5, 6]
+no z                         1.000000 missing z on a vertex: constant   order [0, 1, 2, 3, 4, 5, 6, 7]
+rising z by role index: order [2, 0, 1, 4, 3, 7, 5, 6]
+ALL PASS

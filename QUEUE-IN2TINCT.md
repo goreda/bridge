@@ -6,12 +6,14 @@ Every packet carries: full run requested by architect block dia-20261207-1415, f
 
 | Rank | Row | What | Packet |
 | --- | --- | --- | --- |
-| 1 | in2-25 | WireFrameStep r3: compose WireGlyphRun and FaceHoldMachine | packets/dia-20261207-1415/in2-25/TASK.md |
-| 2 | in2-26 | hand input choice (D1): decision and log text | packets/dia-20261207-1415/in2-26/TASK.md |
-| 3 | in2-27 | eye rects (D2): resolver and log text | packets/dia-20261207-1415/in2-27/TASK.md |
-| 4 | in2-28 | TriangleShade into the mesh output | packets/dia-20261207-1415/in2-28/TASK.md |
-| 5 | in2-29 | manifest of all in2 returns and the list not yet on the bridge | packets/dia-20261207-1415/in2-29/TASK.md |
+| 1 | in2-30 | one log collector for wire, hand, eye and face logs | packets/dia-20261207-1415/in2-30/TASK.md |
+| 2 | in2-31 | stamp quads from WireGlyphRun stamps (A1, WL-8) | packets/dia-20261207-1415/in2-31/TASK.md |
+| 3 | in2-32 | SeekLandingStateMachine r4, integer deadline compare | packets/dia-20261207-1415/in2-32/TASK.md |
+| 4 | in2-33 | 90-frame end-to-end fixture | packets/dia-20261207-1415/in2-33/TASK.md |
+| 5 | in2-34 | FaceHoldMachine r2, priority and leave count as parameters (A1, WL-34) | packets/dia-20261207-1415/in2-34/TASK.md |
 | - | in2-2 MSL | held until goreda's compile check and the fragment-input contract | lanes/in2-2.md |
+
+Returned 16:31 (H-0816..H-0821: in2-25..29): decided INTEGRATE, see returns/DESK-DECISIONS-20261207-1700.md.
 
 Returned 15:30..16:15 (H-0809..H-0815: in2-18..24): all decided INTEGRATE by the desk, see returns/DESK-DECISIONS-20261207-1630.md.
 
