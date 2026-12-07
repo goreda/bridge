@@ -9,8 +9,8 @@ Every packet carries: full run requested by architect block dia-20261207-1415, f
 | 1 | in2-46 | font wf end to end: draw list to stamps on the 90-frame fixture (A1, WL-8) | packets/dia-20261207-1415/in2-46/TASK.md |
 | 2 | in2-47 | face hold parameter table over the 90-frame fixture (A1, WL-34) | packets/dia-20261207-1415/in2-47/TASK.md |
 | 3 | in2-48 | one-module build of 20 product files (in2-43 set plus WireDrawList and WireDefaults) | packets/dia-20261207-1415/in2-48/TASK.md |
-| 4 | in2-49 | SeekLandingStateMachine with the stale header comment fixed | packets/dia-20261207-1415/in2-49/TASK.md |
-| 5 | in2-50 | layer_check r5 option on the gorav headers copy | packets/dia-20261207-1415/in2-50/TASK.md |
+| - | in2-49, in2-50 | PARKED by the open-entry cap (block dia-20261207-2335 item 9); packets stay, not open | packets/dia-20261207-1415/in2-49/TASK.md, in2-50/TASK.md |
+| - | next, not issued | RUN5 seek landing pure state machine (audio first frame after seek, muted session, fixtures from RUN5 log values) and subtitle cue timing for M1c (block item 10). Held by the gate: 17 in2 returns sit on the delivery branch without a caller (19 returns, 2 wired), limit is 5. Also waits on the architect's seek landing contract (block 2335 item 6) | none |
 | - | in2-2 MSL | held until goreda's compile check and the fragment-input contract | lanes/in2-2.md |
 
 Returned 18:08 (H-0834..H-0838: in2-41..45): decided, see returns/DESK-DECISIONS-20261207-2025.md.
@@ -19,7 +19,7 @@ Returned 16:31 to 17:38 (H-0816..H-0833: in2-25..40): decided, see returns/DESK-
 
 Returned 15:30..16:15 (H-0809..H-0815: in2-18..24): all decided INTEGRATE by the desk, see returns/DESK-DECISIONS-20261207-1630.md.
 
-The desk refills this list the same round a row returns; at least 5 stay open. in2-4 (One Euro) and in2-5/in2-6 are issued earlier; their returns are handled by the desk, not re-queued here. Open 199eb cards 21..40 stay in QUEUE.md at lower rank.
+Cap from block dia-20261207-2335 item 9: at most 3 open in2 packets; no new in2 packet while more than 5 in2 returns sit on the delivery branch without a caller. in2-4 (One Euro) and in2-5/in2-6 are issued earlier; their returns are handled by the desk, not re-queued here. Open 199eb cards 21..40 stay in QUEUE.md at lower rank.
 
 ## History from here down
 
