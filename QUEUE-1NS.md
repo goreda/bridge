@@ -12,8 +12,9 @@ Your share (E13): read-heavy review work on public snapshots: audits of returns,
 | 1 | 1ns-31 | review of in2-30..34 (A1: StampQuads, FaceHoldMachine r2) | packets/dia-20261207-1415/1ns-31/TASK.md |
 | 2 | 1ns-32 | diff review of SeekLandingStateMachine r4 | packets/dia-20261207-1415/1ns-32/TASK.md |
 | 3 | 1ns-33 | inventory of the bridge tree by top-level directory | packets/dia-20261207-1415/1ns-33/TASK.md |
-| 4 | 1ns-34 | where a key-shaped literal in SubtitleView.swift appears (no value printed) | packets/dia-20261207-1415/1ns-34/TASK.md |
+| 4 | 1ns-36 | open items by who must act | packets/dia-20261207-1415/1ns-36/TASK.md |
 | 5 | 1ns-35 | REACH audit r2 against rounds 7 to 10 | packets/dia-20261207-1415/1ns-35/TASK.md |
+| - | 1ns-34 | CLOSED by owner decision 2026-12-07 17:27 (subtitle-site API keys are intentionally public); do not start | packets/dia-20261207-1415/1ns-34/TASK.md |
 | - | 1ns-22 | BLOCKED on architect ruling WL-14; do not start | packets/dia-20261207-1415/1ns-22/TASK.md |
 
 Returned and decided 2026-12-07 17:45 (G1025, G1026): 1ns-27..30, 1ns-5 r2, see returns/DESK-DECISIONS-20261207-1745.md.
