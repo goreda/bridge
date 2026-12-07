@@ -9,12 +9,14 @@ Your share (E13): read-heavy review work on public snapshots: audits of returns,
 
 | Rank | Row | What | Packet |
 | --- | --- | --- | --- |
-| 1 | 1ns-27 | review of in2-18..24 (A1: WL-8, WL-34 pieces) | packets/dia-20261207-1415/1ns-27/TASK.md |
-| 2 | 1ns-28 | review of in2-25..28 composition (A1) | packets/dia-20261207-1415/1ns-28/TASK.md |
-| 3 | 1ns-29 | one table of the parked goreda points | packets/dia-20261207-1415/1ns-29/TASK.md |
-| 4 | 1ns-30 | public-safety scan of the bridge tree | packets/dia-20261207-1415/1ns-30/TASK.md |
-| 5 | 1ns-5 r2 | layer-edge check review, against returns/in2-14 (whole files now on the bridge) and returns/in2-5-v2 | packets/dia-20261207-1415/1ns-5/TASK.md |
+| 1 | 1ns-31 | review of in2-30..34 (A1: StampQuads, FaceHoldMachine r2) | packets/dia-20261207-1415/1ns-31/TASK.md |
+| 2 | 1ns-32 | diff review of SeekLandingStateMachine r4 | packets/dia-20261207-1415/1ns-32/TASK.md |
+| 3 | 1ns-33 | inventory of the bridge tree by top-level directory | packets/dia-20261207-1415/1ns-33/TASK.md |
+| 4 | 1ns-34 | where a key-shaped literal in SubtitleView.swift appears (no value printed) | packets/dia-20261207-1415/1ns-34/TASK.md |
+| 5 | 1ns-35 | REACH audit r2 against rounds 7 to 10 | packets/dia-20261207-1415/1ns-35/TASK.md |
 | - | 1ns-22 | BLOCKED on architect ruling WL-14; do not start | packets/dia-20261207-1415/1ns-22/TASK.md |
+
+Returned and decided 2026-12-07 17:45 (G1025, G1026): 1ns-27..30, 1ns-5 r2, see returns/DESK-DECISIONS-20261207-1745.md.
 
 Returned and decided 2026-12-07 16:50 (G1024): 1ns-23, 1ns-24, 1ns-25, 1ns-26, see returns/DESK-DECISIONS-20261207-1700.md.
 

@@ -6,14 +6,14 @@ Every packet carries: full run requested by architect block dia-20261207-1415, f
 
 | Rank | Row | What | Packet |
 | --- | --- | --- | --- |
-| 1 | in2-30 | one log collector for wire, hand, eye and face logs | packets/dia-20261207-1415/in2-30/TASK.md |
-| 2 | in2-31 | stamp quads from WireGlyphRun stamps (A1, WL-8) | packets/dia-20261207-1415/in2-31/TASK.md |
-| 3 | in2-32 | SeekLandingStateMachine r4, integer deadline compare | packets/dia-20261207-1415/in2-32/TASK.md |
-| 4 | in2-33 | 90-frame end-to-end fixture | packets/dia-20261207-1415/in2-33/TASK.md |
-| 5 | in2-34 | FaceHoldMachine r2, priority and leave count as parameters (A1, WL-34) | packets/dia-20261207-1415/in2-34/TASK.md |
+| 1 | in2-36 | layer_check r4: five fixes from the 1ns-5 r2 review | packets/dia-20261207-1415/in2-36/TASK.md |
+| 2 | in2-37 | move the embedded test enum out of the machine file | packets/dia-20261207-1415/in2-37/TASK.md |
+| 3 | in2-38 | WireFrameFill r2: winding parameter, missing equality case | packets/dia-20261207-1415/in2-38/TASK.md |
+| 4 | in2-39 | gate-poll strictness and crop model as one-parameter versions | packets/dia-20261207-1415/in2-39/TASK.md |
+| 5 | in2-40 | one-target build of all integrated in2 product files | packets/dia-20261207-1415/in2-40/TASK.md |
 | - | in2-2 MSL | held until goreda's compile check and the fragment-input contract | lanes/in2-2.md |
 
-Returned 16:31 (H-0816..H-0821: in2-25..29): decided INTEGRATE, see returns/DESK-DECISIONS-20261207-1700.md.
+Returned 16:31 and 17:15 (H-0816..H-0827: in2-25..35): decided, see returns/DESK-DECISIONS-20261207-1700.md and -1745.md.
 
 Returned 15:30..16:15 (H-0809..H-0815: in2-18..24): all decided INTEGRATE by the desk, see returns/DESK-DECISIONS-20261207-1630.md.
 
