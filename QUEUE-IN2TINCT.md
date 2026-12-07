@@ -2,7 +2,7 @@
 
 ## Ranked backlog dia-20261207-1415 (goreda, 2026-12-07; supersedes the standing-GO text and the Q1-Q3 table below, which stay as history)
 
-Every packet carries: full run pre-approved by the owner (2026-12-07 14:07); no pilot hold. Packet = whole files + done-when + the command to run. Base: gor delivery tip ffb1ee73dfd983fa65f8ecc40b40afcceffe41d9 for gor rows, goreda/gorav main 48ebddcd16cfbf1d21389e8a34016bae3fdd8557 for gorav rows. Work from the top, one worker per row, existing claims win, return whole files under returns/<row>/ labelled EXECUTED or NOT_RUN. Your share (E13): pure modules end to end on Linux Swift 6.0.3.
+Every packet carries: full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold. Packet = whole files + done-when + the command to run. Base: gor delivery tip ffb1ee73dfd983fa65f8ecc40b40afcceffe41d9 for gor rows, goreda/gorav main 48ebddcd16cfbf1d21389e8a34016bae3fdd8557 for gorav rows. Work from the top, one worker per row, existing claims win, return whole files under returns/<row>/ labelled EXECUTED or NOT_RUN. Your share (E13): pure modules end to end on Linux Swift 6.0.3.
 
 | Rank | Row | What | Packet |
 | --- | --- | --- | --- |
