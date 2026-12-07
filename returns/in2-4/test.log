@@ -1,0 +1,22 @@
+INFO still-1920x1080: sigma=0.0009696273622190719 rad adaptiveStd=0.0007097201192275394 fixedStd=0.0005992634159362663 ratio=1.184320785073622
+PASS still 1920x1080: filter suppresses noise vs raw
+PASS still 1920x1080: within 3x of fixed-tau reference
+INFO still-640copy: sigma=0.0016362461737446838 rad adaptiveStd=0.001190579566601401 fixedStd=0.0010112570143924497 ratio=1.177326386523693
+PASS still 640copy: filter suppresses noise vs raw
+PASS still 640copy: within 3x of fixed-tau reference
+PASS turn: 90% in ~0.67 s (study's adaptive number)
+INFO turn: adaptive t90=Optional(0.6666666666666666) fixed t90=Optional(0.9) (study: adaptive .67 s, old fixed .90 s)
+PASS impulse suppressed
+PASS impulse decays next frame
+PASS irregular dt converges
+PASS zero dt clamped to 1/240 s, finite
+PASS non-finite input holds last value
+PASS non-finite timestamp holds
+PASS fresh filter NaN -> 0
+PASS reset re-seeds: first sample passes through exactly
+PASS hold keeps value
+PASS bit-identical replay of the shipped OneEuro
+JITTER sigma=0.01: adaptive/fixed mean ratio over 12 seeds = 1.0214431141198788 (Sensing.swift synthetic study: 1.37/1.62/2.08x at sigma .01/.02/.05)
+JITTER sigma=0.02: adaptive/fixed mean ratio over 12 seeds = 0.9648640436370509 (Sensing.swift synthetic study: 1.37/1.62/2.08x at sigma .01/.02/.05)
+JITTER sigma=0.05: adaptive/fixed mean ratio over 12 seeds = 0.8964001032142109 (Sensing.swift synthetic study: 1.37/1.62/2.08x at sigma .01/.02/.05)
+ALL PASS

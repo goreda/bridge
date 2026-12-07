@@ -1,0 +1,20 @@
+case                    decision frames bones stamps axis
+no hand + jump          accept   0      0    0     260.0
+PASS | no hand = face path only | accept: no hand box
+hand over face + jump   hold   1      22    22     260.0
+PASS | hold under hand | hold: hand overlaps face (overlap 1.0), frame 1/10
+PASS | no z = flat style | 22 bones flat
+hand with z             accept   0      22    22     260.0
+PASS | z gives depth style | width differs from flat
+PASS | all stamps valid | 22 stamps
+frames 1-10: hold,hold,hold,hold,hold,hold,hold,hold,hold,hold | frame 11: accept
+PASS | 30 frames state carried | 10 holds then release at maxHoldFrames
+PASS | state counted | framesHeld 3
+PASS | hand leaves resets | accept: no hand box
+nan joint               accept   0      0    0     260.0
+PASS | non-finite joint: no hand output | bones empty
+nan pose                accept   0      22    22     260.0
+PASS | non-finite pose accepts | accept: non-finite input
+PASS | nan weight: axis nil, no bones | axis nil
+PASS | axis at rest weight | 0.2 -> 260 on 100...900
+ALL PASS

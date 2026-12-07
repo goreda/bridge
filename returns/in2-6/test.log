@@ -1,0 +1,51 @@
+CADENCE | CASE | end | nClosed | durS | maxGapS | unusable | verdict
+TABLE 30hz | blink-100ms | reopened | 3 | 0.100 | 0.033 | 0 | possible
+TABLE 30hz | blink-150ms | reopened | 5 | 0.167 | 0.033 | 0 | confirmed
+TABLE 30hz | blink-300ms | reopened | 9 | 0.300 | 0.033 | 0 | confirmed
+TABLE 30hz | long-closure-1000ms | abandoned | 19 | 0.600 | 0.033 | 0 | held
+TABLE 30hz | blink-300ms-unusable-inside | reopened | 8 | 0.300 | 0.067 | 1 | possible
+TABLE 15hz | blink-100ms | reopened | 2 | 0.133 | 0.067 | 0 | possible
+TABLE 15hz | blink-150ms | reopened | 3 | 0.200 | 0.067 | 0 | confirmed
+TABLE 15hz | blink-300ms | reopened | 5 | 0.333 | 0.067 | 0 | confirmed
+TABLE 15hz | long-closure-1000ms | abandoned | 11 | 0.667 | 0.067 | 0 | held
+TABLE 15hz | blink-300ms-unusable-inside | reopened | 4 | 0.333 | 0.133 | 1 | possible
+TABLE 15hz-jitter | blink-100ms | reopened | 2 | 0.135 | 0.080 | 0 | possible
+TABLE 15hz-jitter | blink-150ms | reopened | 3 | 0.190 | 0.080 | 0 | confirmed
+TABLE 15hz-jitter | blink-300ms | reopened | 5 | 0.325 | 0.080 | 0 | possible
+TABLE 15hz-jitter | long-closure-1000ms | abandoned | 11 | 0.675 | 0.080 | 0 | held
+TABLE 15hz-jitter | blink-300ms-unusable-inside | reopened | 4 | 0.325 | 0.135 | 1 | possible
+TABLE 15hz | blink-300ms-dropped-frame | reopened | 4 | 0.333 | 0.133 | 0 | confirmed
+TABLE 30hz | double-blink-gap-250ms | two-episodes | 2 | 0.250 | 0.000 | 0 | confirmed+confirmed
+TABLE 30hz | double-blink-gap-400ms | two-episodes | 2 | 0.400 | 0.000 | 0 | confirmed+confirmed
+TABLE 30hz | double-blink-gap-600ms | two-episodes | 2 | 0.600 | 0.000 | 0 | confirmed+confirmed
+TABLE 15hz | double-blink-gap-250ms | two-episodes | 2 | 0.250 | 0.000 | 0 | confirmed+confirmed
+TABLE 15hz | double-blink-gap-400ms | two-episodes | 2 | 0.400 | 0.000 | 0 | confirmed+confirmed
+TABLE 15hz | double-blink-gap-600ms | two-episodes | 2 | 0.600 | 0.000 | 0 | confirmed+confirmed
+PASS 30hz 100ms: 3 closed, possible
+PASS 15hz 100ms: 2 closed, possible
+PASS 15hz-jitter 100ms: 2 closed, possible
+PASS 30hz 150ms: 5 closed, confirmed
+PASS 15hz 150ms: 3 closed, confirmed
+PASS 15hz-jitter 150ms: 3 closed, confirmed
+PASS 30hz 300ms: 9 closed, confirmed
+PASS 15hz 300ms: 5 closed, confirmed
+PASS 15hz-JITTER 300ms: possible (dMax .405 > blinkMaxS .40)
+PASS 30hz long closure: abandoned at .600, held
+PASS 15hz long closure: abandoned at .667, held
+PASS 15hz-jitter long closure: abandoned, held
+PASS 30hz unusable-inside: possible, unusable=1
+PASS 15hz unusable-inside: possible, unusable=1
+PASS 15hz-jitter unusable-inside: possible, unusable=1
+PASS 15hz dropped-frame: maxGap .133 (>.05 tracker, <.15 recognizer), confirmed
+PASS 30hz double gap 250: two confirmed episodes
+PASS 30hz double gap 400: two confirmed episodes
+PASS 30hz double gap 600: two confirmed episodes
+PASS 15hz double gap 250: two confirmed episodes
+PASS 15hz double gap 400: two confirmed episodes
+PASS 15hz double gap 600: two confirmed episodes
+DIFF blink-100ms: 3 closed samples at 30 Hz vs 2 at 15 Hz (phase 0): verdict possible at both, but the tracker minClosedSamples 3 threshold is met only at 30 Hz.
+DIFF long-closure-1000ms: abandon fires at dur .600 at 30 Hz vs .667 at 15 Hz: the t - t0 > 0.6 crossing is seen one 66.7 ms sample later.
+DIFF jitter-300ms: CONFIRMED at regular 15 Hz, POSSIBLE with 55/80 ms jitter: the uneven spacing stretches dMax (tBefore -> reopen) to .405, past blinkMaxS .40. Closed-sample count is identical (5); the spacing alone flips the verdict.
+DIFF dropped-frame: observable only at 15 Hz here: maxGap .133 exceeds tracker maxGapLimitS .05 (Event.sampledWell false) yet stays under recognizer maxConfirmedGapS .15: the two quality gates disagree at this cadence.
+FINDING (report only; thresholds NOT changed): at 15 Hz every intra-episode gap is .067 s, above tracker maxGapLimitS .05: Event.sampledWell is structurally false at 15 Hz, so Event.qualityOK can never fire at 15 Hz even for textbook blinks. minClosedSamples 3 also excludes 100 ms blinks at 15 Hz (2 samples). The recognizer still confirms 150/300 ms blinks at regular 15 Hz (its maxConfirmedGapS .15 tolerates the spacing) but NOT with 55-80 ms jitter at 300 ms (dMax crosses .40).
+ALL PASS

@@ -1,0 +1,70 @@
+PASS run4 terminal frame0Timeout
+PASS run4 producer stopped first
+PASS run4 gate armed after commit
+PASS run4 typed failure emitted
+PASS run4 no typed-mute effect
+PASS run4 no audio close at all (failure is the video leg's)
+PASS run4 clock never started
+PASS run4 no anchor
+PASS run5 teardown-nil re-arms, no mute
+PASS run5 NO typed mute (the fixed defect)
+PASS run5 ring reset follows commit
+PASS run5 ringResetDone emits ordered chain
+PASS run5 pure read agrees with reducer
+PASS run5 anchor presented at first accepted present
+PASS run5 RUN TRACE ENDS IN A LANDED FRAME
+PASS run5 clock started only after landing
+PASS run5 unmute at landing
+PASS run5 clock start at landing
+PASS 189k ordering invariant over 69904 reachable transitions
+PASS parked skips the gate
+PASS parked gate never armed
+PASS parked ring reset follows commit
+PASS parked ringResetDone emits nil-anchor chain
+PASS parked lands and starts clock
+PASS videoRefused returns to idle
+PASS videoRefused exact effect order
+PASS videoRefused no state mutation
+PASS post-commit ringResetRefusedMuted
+PASS ringResetRefusedMuted typed close effect
+PASS ringResetRefusedMuted clock never started
+PASS post-commit refusedMuted
+PASS refusedMuted typed close effect
+PASS refusedMuted clock never started
+PASS post-commit resumeRefusedMuted
+PASS resumeRefusedMuted typed close effect
+PASS resumeRefusedMuted clock never started
+PASS empty teardown fails typed
+PASS empty teardown failure effect
+PASS empty teardown never resets the ring
+PASS landed absorbs late polls
+PASS reseek bumps generation
+PASS reseek restarts with new target
+PASS reseek effect
+PASS old-generation event ignored by tag
+PASS second seek lands
+PASS scrub stores the last target
+PASS scrub gen1 event ignored
+PASS scrub gen2 event ignored
+PASS scrub gen3 event ignored
+PASS scrub gen4 event ignored
+PASS scrub last generation commits
+PASS scrub lands ONLY the last seek
+PASS seek from landed starts a clean generation
+PASS timeout vector re-arms first
+PASS tick before window keeps waiting
+PASS tick exactly at window still waits (r3.2: past, not at)
+PASS landingTimeout typed
+PASS landingTimeout failure effect
+PASS unmuted audio state reported
+PASS landingTimeout never muted audio
+PASS landingTimeout clock never started
+PASS awaitingAudioLanding: exactly at window still waits
+PASS awaitingAudioLanding deadline identical
+PASS cancel in gating
+PASS cancel in rearmedLanding
+PASS cancel in awaitingAudioLanding
+PASS untagged late event dropped
+PASS tagged current event accepted
+PASS cancel in seeking
+ALL PASS

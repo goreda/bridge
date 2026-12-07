@@ -1,0 +1,99 @@
+PASS no tag before the first seek
+PASS first seek mints tag 1
+PASS tag.machineGeneration equals the machine's generation | 1
+PASS tag is stable until the next seek
+PASS begin event is beginSeek(seconds:)
+PASS closure event with the current tag passes with the machine tag
+PASS machine accepts the adapter's feed
+PASS second seek mints tag 2, mirror still equals the machine | 2
+PASS late event of seek 1 dropped with staleTag | dropped(t.SeekTagAdapter.Drop.staleTag(eventSeek: 1, currentSeek: 2))
+PASS machine independently drops the same stale tag (second line of defence)
+PASS late poll of seek 1 dropped with staleTag
+PASS a dropped stale poll does not move the counters
+PASS seek 1 delta = reading - baseline | Optional(t.Frame0Poll(tornDown: false, cancelled: false, shown: 3, submitted: 5, nilSubmitIDs: 0, refusalCount: 0, stalePulls: 2))
+PASS seek 2 delta uses the seek 2 baseline, not seek 1 | Optional(t.Frame0Poll(tornDown: false, cancelled: false, shown: 1, submitted: 4, nilSubmitIDs: 0, refusalCount: 3, stalePulls: 0))
+PASS poll feed carries the seek 2 machine tag
+PASS cancelled flag passes through, same counters same delta
+PASS counter reset: poll dropped with the field and values | dropped(t.SeekTagAdapter.Drop.counterWentBackwards(field: "shown", was: 100, now: 5))
+PASS after a reset the next poll counts since the reset (baseline restarts at zero) | Optional(t.Frame0Poll(tornDown: false, cancelled: false, shown: 7, submitted: 9, nilSubmitIDs: 0, refusalCount: 0, stalePulls: 0))
+PASS a single field going backwards is enough to drop
+PASS accepted deltas are never negative
+PASS teardown before any seek: nothing to feed, flag remembered
+PASS a later seek's polls carry tornDown from the earlier teardown
+PASS teardown is fed to the CURRENT generation, never dropped as stale | accepted(t.SeekTagAdapter.Feed(event: t.SeekLegEvent.gatePoll(t.Frame0Poll(tornDown: true, cancelled: false, shown: 0, submitted: 3, nilSubmitIDs: 0, refusalCount: 0, stalePulls: 0), elapsedSeconds: 0.3), taggedGeneration: 2))
+PASS machine takes the teardown poll with submitted frames as the supported nil-anchor shape | rearmedLanding
+PASS teardown does not make other old-seek events valid
+PASS event before any seek dropped: noSeekInFlight
+PASS RUN5 shape through the adapter re-arms (cumulative counters turned into deltas) | rearmedLanding
+PASS run4 terminal frame0Timeout
+PASS run4 producer stopped first
+PASS run4 gate armed after commit
+PASS run4 typed failure emitted
+PASS run4 no typed-mute effect
+PASS run4 no audio close at all (failure is the video leg's)
+PASS run4 clock never started
+PASS run4 no anchor
+PASS run5 teardown-nil re-arms, no mute
+PASS run5 NO typed mute (the fixed defect)
+PASS run5 ring reset follows commit
+PASS run5 ringResetDone emits ordered chain
+PASS run5 pure read agrees with reducer
+PASS run5 anchor presented at first accepted present
+PASS run5 RUN TRACE ENDS IN A LANDED FRAME
+PASS run5 clock started only after landing
+PASS run5 unmute at landing
+PASS run5 clock start at landing
+PASS 189k ordering invariant over 69904 reachable transitions
+PASS parked skips the gate
+PASS parked gate never armed
+PASS parked ring reset follows commit
+PASS parked ringResetDone emits nil-anchor chain
+PASS parked lands and starts clock
+PASS videoRefused returns to idle
+PASS videoRefused exact effect order
+PASS videoRefused no state mutation
+PASS post-commit ringResetRefusedMuted
+PASS ringResetRefusedMuted typed close effect
+PASS ringResetRefusedMuted clock never started
+PASS post-commit refusedMuted
+PASS refusedMuted typed close effect
+PASS refusedMuted clock never started
+PASS post-commit resumeRefusedMuted
+PASS resumeRefusedMuted typed close effect
+PASS resumeRefusedMuted clock never started
+PASS empty teardown fails typed
+PASS empty teardown failure effect
+PASS empty teardown never resets the ring
+PASS landed absorbs late polls
+PASS reseek bumps generation
+PASS reseek restarts with new target
+PASS reseek effect
+PASS old-generation event ignored by tag
+PASS second seek lands
+PASS scrub stores the last target
+PASS scrub gen1 event ignored
+PASS scrub gen2 event ignored
+PASS scrub gen3 event ignored
+PASS scrub gen4 event ignored
+PASS scrub last generation commits
+PASS scrub lands ONLY the last seek
+PASS seek from landed starts a clean generation
+PASS timeout vector re-arms first
+PASS tick before window keeps waiting
+PASS tick exactly at window still waits (r3.2: past, not at)
+PASS landingTimeout typed
+PASS landingTimeout failure effect
+PASS unmuted audio state reported
+PASS landingTimeout never muted audio
+PASS landingTimeout clock never started
+PASS awaitingAudioLanding: exactly at window still waits
+PASS awaitingAudioLanding deadline identical
+PASS cancel in gating
+PASS cancel in rearmedLanding
+PASS cancel in awaitingAudioLanding
+PASS untagged late event dropped
+PASS tagged current event accepted
+PASS cancel in seeking
+ALL PASS
+PASS SeekLandingStateMachine r3 suite still ALL PASS in the same build
+ALL PASS

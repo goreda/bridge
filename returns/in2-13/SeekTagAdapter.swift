@@ -1,0 +1,129 @@
+// SeekTagAdapter.swift (in2-13, M1b r4). Pure, Foundation only, plain structs.
+// Sits between the shell and SeekLandingStateMachine (r3):
+//  - mints ONE tag per seek (the shell's seekCounter semantics: +1 at each
+//    seek that begins, never tracker.generation; TAG-SITES.md R1);
+//  - snapshots the cumulative pump counters at seek begin and turns later
+//    cumulative readings into per-seek deltas (Frame0Poll fields, R3);
+//  - turns a late closure event into advance(_, taggedGeneration:) input, or
+//    drops it with a reason (stale tag, counter went backwards, no seek).
+// No shell types. The adapter does not call the machine; it returns the
+// event plus the tag to pass, and the caller feeds the machine.
+//
+// Mapping assumption (tested against the real machine): the machine bumps its
+// own generation by exactly 1 on every beginSeek it is fed, starting at 0.
+// The adapter mirrors that count, so Tag.machineGeneration is what
+// advance(_:taggedGeneration:) must receive. Feed EVERY beginSeek the adapter
+// returns to the machine, in order, or the mirror drifts.
+import Foundation
+
+struct SeekTagAdapter: Equatable {
+    /// Cumulative pump counters (they never reset per seek in the shell).
+    struct Counters: Equatable {
+        var shown = 0, submitted = 0, nilSubmitIDs = 0, refusalCount = 0, stalePulls = 0
+        init(shown: Int = 0, submitted: Int = 0, nilSubmitIDs: Int = 0, refusalCount: Int = 0, stalePulls: Int = 0) {
+            self.shown = shown; self.submitted = submitted; self.nilSubmitIDs = nilSubmitIDs
+            self.refusalCount = refusalCount; self.stalePulls = stalePulls
+        }
+    }
+
+    /// What a closure captures at seek begin and hands back with its late event.
+    struct Tag: Equatable {
+        let seek: UInt64               // the seekCounter value of that seek
+        let machineGeneration: UInt64  // what advance(_:taggedGeneration:) needs
+    }
+
+    struct Begin: Equatable {
+        let tag: Tag
+        let event: SeekLegEvent        // .beginSeek(seconds:), feed to the machine untagged-exempt
+    }
+
+    /// Input for SeekLandingStateMachine.advance(_:taggedGeneration:).
+    struct Feed: Equatable {
+        let event: SeekLegEvent
+        let taggedGeneration: UInt64
+    }
+
+    enum Drop: Equatable {
+        case noSeekInFlight                                  // nothing has begun yet
+        case staleTag(eventSeek: UInt64, currentSeek: UInt64)
+        case counterWentBackwards(field: String, was: Int, now: Int)
+    }
+
+    enum Result: Equatable {
+        case accepted(Feed)
+        case dropped(Drop)
+        var feed: Feed? { if case .accepted(let f) = self { return f }; return nil }
+        var drop: Drop? { if case .dropped(let d) = self { return d }; return nil }
+    }
+
+    private(set) var seekCounter: UInt64 = 0
+    private(set) var machineGeneration: UInt64 = 0
+    private(set) var baseline = Counters()
+    private(set) var lastSeen = Counters()
+    /// Teardown (EOF / pumpDidFinish) is not generation scoped: once seen it
+    /// stays true and rides on every later poll, for every generation.
+    private(set) var tornDown = false
+
+    init() {}
+
+    var currentTag: Tag? {
+        seekCounter == 0 ? nil : Tag(seek: seekCounter, machineGeneration: machineGeneration)
+    }
+
+    /// New seek: mint the tag, take the baseline from the cumulative counters.
+    mutating func beginSeek(seconds: Double, cumulative: Counters) -> Begin {
+        seekCounter &+= 1
+        machineGeneration &+= 1
+        baseline = cumulative
+        lastSeen = cumulative
+        return Begin(tag: Tag(seek: seekCounter, machineGeneration: machineGeneration),
+                     event: .beginSeek(seconds: seconds))
+    }
+
+    /// A non-poll event from a closure that captured `tag` (videoCommitted,
+    /// firstPresentedFrame, firstAudioLanding, tick, cancelRequested, ...).
+    func late(_ event: SeekLegEvent, capturedTag tag: Tag) -> Result {
+        guard seekCounter != 0 else { return .dropped(.noSeekInFlight) }
+        guard tag.seek == seekCounter else {
+            return .dropped(.staleTag(eventSeek: tag.seek, currentSeek: seekCounter))
+        }
+        return .accepted(Feed(event: event, taggedGeneration: tag.machineGeneration))
+    }
+
+    /// A gate poll built from cumulative counters. Fields become deltas since
+    /// the seek began. A counter lower than the last reading means the
+    /// counters were reset: that poll is dropped with the reason, and the
+    /// baseline restarts at zero (later polls count since the reset).
+    mutating func poll(cumulative c: Counters, cancelled: Bool, elapsedSeconds: Double,
+                       capturedTag tag: Tag) -> Result {
+        guard seekCounter != 0 else { return .dropped(.noSeekInFlight) }
+        guard tag.seek == seekCounter else {
+            return .dropped(.staleTag(eventSeek: tag.seek, currentSeek: seekCounter))
+        }
+        let pairs: [(String, Int, Int)] = [("shown", lastSeen.shown, c.shown), ("submitted", lastSeen.submitted, c.submitted),
+                                           ("nilSubmitIDs", lastSeen.nilSubmitIDs, c.nilSubmitIDs),
+                                           ("refusalCount", lastSeen.refusalCount, c.refusalCount),
+                                           ("stalePulls", lastSeen.stalePulls, c.stalePulls)]
+        if let bad = pairs.first(where: { $0.2 < $0.1 }) {
+            baseline = Counters()
+            lastSeen = c
+            return .dropped(.counterWentBackwards(field: bad.0, was: bad.1, now: bad.2))
+        }
+        lastSeen = c
+        let p = Frame0Poll(tornDown: tornDown, cancelled: cancelled,
+                           shown: c.shown - baseline.shown, submitted: c.submitted - baseline.submitted,
+                           nilSubmitIDs: c.nilSubmitIDs - baseline.nilSubmitIDs,
+                           refusalCount: c.refusalCount - baseline.refusalCount,
+                           stalePulls: c.stalePulls - baseline.stalePulls)
+        return .accepted(Feed(event: .gatePoll(p, elapsedSeconds: elapsedSeconds), taggedGeneration: tag.machineGeneration))
+    }
+
+    /// Teardown signal. Never dropped as stale: it applies to every generation.
+    /// Returns the poll for the CURRENT seek with tornDown set (nil before the
+    /// first seek; the flag is still remembered for later seeks).
+    mutating func teardown(cumulative c: Counters, elapsedSeconds: Double) -> Result {
+        tornDown = true
+        guard let tag = currentTag else { return .dropped(.noSeekInFlight) }
+        return poll(cumulative: c, cancelled: false, elapsedSeconds: elapsedSeconds, capturedTag: tag)
+    }
+}

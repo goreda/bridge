@@ -1,0 +1,401 @@
+LAYER-MAP MODE: 16 mapped targets from /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/LAYER-MAP.md
+  // Uses: file-level check downgraded to WARN (prose headers); Package.swift edges are the FAIL source
+TARGET-LAYER TABLE (from the architect's layer map):
+  AudioMasterScheduler: L2
+  BridgeVTDecode: L1
+  CFFmpeg: L1
+  GorAVAudioClock: L2
+  GorAVCAtomics: L0
+  GorAVCore: L0
+  GorAVDVRPU: L1
+  GorAVDolbyVision: L1
+  GorAVEmbeddedShell: L5
+  GorAVFFmpegAdapter: L1
+  GorAVMacShell: L4
+  GorAVMetalPresenter: L3
+  GorAVNativeProbeKit: L1
+  GorAVPlaybackCore: L2
+  GorAVSeekComposition: L2
+  GorAVSubtitles: L2
+PACKAGE TARGET EDGES:
+  open-intent-dispatch-tests(?) -> GorAVPlaybackCore(L2)
+  open-intent-dispatch-tests(?) -> GorAVCore(L0)
+  PhotonPresenterProducerTests(?) -> GorAVPlaybackCore(L2)
+  PhotonPresenterProducerTests(?) -> GorAVTestPixelEvidence(?)
+  PhotonPresenterProducerTests(?) -> GorAVMetalPresenter(L3)
+  vt-public-producer-tests(?) -> GorAVFFmpegAdapter(L1)
+  vt-public-producer-tests(?) -> GorAVPlaybackCore(L2)
+  vt-public-producer-tests(?) -> CFFmpeg(L1)
+  vt-producer-tests(?) -> GorAVPlaybackCore(L2)
+  vt-producer-tests(?) -> GorAVMetalPresenter(L3)
+  n6-native-tests(?) -> GorAVMetalPresenter(L3)
+  n6-native-tests(?) -> GorAVPlaybackCore(L2)
+  n6-native-tests(?) -> GorAVSubtitles(L2)
+  n6-native-tests(?) -> GorAVTestPixelEvidence(?)
+  uniform-packing-tests(?) -> GorAVPlaybackCore(L2)
+  active-transport-tests(?) -> GorAVCore(L0)
+  active-transport-tests(?) -> GorAVFFmpegAdapter(L1)
+  active-transport-tests(?) -> GorAVNativeProbeKit(L1)
+  active-transport-tests(?) -> CFFmpeg(L1)
+  frame-lease-tests(?) -> GorAVPlaybackCore(L2)
+  frame-lease-tests(?) -> GorAVNativeProbeKit(L1)
+  frame-lease-tests(?) -> GorAVCore(L0)
+  audio-interrupt-tests(?) -> GorAVCore(L0)
+  audio-interrupt-tests(?) -> GorAVFFmpegAdapter(L1)
+  audio-continuity-tests(?) -> GorAVCore(L0)
+  audio-continuity-tests(?) -> GorAVFFmpegAdapter(L1)
+  audio-continuity-tests(?) -> GorAVNativeProbeKit(L1)
+  codec-decode-matrix-tests(?) -> GorAVCore(L0)
+  codec-decode-matrix-tests(?) -> GorAVPlaybackCore(L2)
+  codec-decode-matrix-tests(?) -> GorAVNativeProbeKit(L1)
+  codec-decode-matrix-tests(?) -> GorAVFFmpegAdapter(L1)
+  codec-decode-matrix-tests(?) -> GorAVSeekComposition(L2)
+  cue-output-tests(?) -> GorAVSubtitles(L2)
+  cue-output-tests(?) -> GorAVPlaybackCore(L2)
+  render-graph-tests(?) -> GorAVPlaybackCore(L2)
+  render-graph-tests(?) -> GorAVNativeProbeKit(L1)
+  photon-measurement-tests(?) -> GorAVPlaybackCore(L2)
+  photon-measurement-tests(?) -> GorAVMetalPresenter(L3)
+  photon-admission-tests(?) -> GorAVPlaybackCore(L2)
+  chrome-state-tests(?) -> GorAVPlaybackCore(L2)
+  hud-state-tests(?) -> GorAVPlaybackCore(L2)
+  live-control-tests(?) -> GorAVPlaybackCore(L2)
+  photon-sharp-tests(?) -> GorAVPlaybackCore(L2)
+  hdr-presenter-tests(?) -> GorAVMetalPresenter(L3)
+  decoder-lifetime-tests(?) -> GorAVPlaybackCore(L2)
+  decoder-lifetime-tests(?) -> GorAVFFmpegAdapter(L1)
+  decoder-lifetime-tests(?) -> GorAVCore(L0)
+  decoder-inventory-tests(?) -> GorAVPlaybackCore(L2)
+  PreparedVideoSwapTests(?) -> GorAVPlaybackCore(L2)
+  EmbeddedPreparedShotTests(?) -> GorAVEmbeddedShell(L5)
+  color-stage-tests(?) -> GorAVPlaybackCore(L2)
+  crop-tests(?) -> GorAVPlaybackCore(L2)
+  crop-tests(?) -> GorAVNativeProbeKit(L1)
+  frame-tap-tests(?) -> GorAVPlaybackCore(L2)
+  frame-tap-tests(?) -> GorAVNativeProbeKit(L1)
+  active-media-inventory-tests(?) -> GorAVCore(L0)
+  active-media-inventory-tests(?) -> GorAVFFmpegAdapter(L1)
+  media-inventory-tests(?) -> GorAVCore(L0)
+  media-inventory-tests(?) -> GorAVFFmpegAdapter(L1)
+  video-remote-open-tests(?) -> GorAVCore(L0)
+  video-remote-open-tests(?) -> GorAVFFmpegAdapter(L1)
+  remote-source-tests(?) -> GorAVCore(L0)
+  remote-source-tests(?) -> GorAVFFmpegAdapter(L1)
+  subtitle-controller-tests(?) -> GorAVSubtitles(L2)
+  prepared-shot-tests(?) -> GorAVPlaybackCore(L2)
+  hosttransform-tests(?) -> GorAVPlaybackCore(L2)
+  timepos-tests(?) -> GorAVPlaybackCore(L2)
+  timepos-vector-tests(?) -> GorAVPlaybackCore(L2)
+  controlbus-tests(?) -> GorAVPlaybackCore(L2)
+  BridgeVTDecode(L1) -> BridgeDemux(?)
+  EngineContractTests(?) -> BridgeVTDecode(L1)
+  EngineContractTests(?) -> BridgeDemux(?)
+  EngineContractTests(?) -> AudioMasterScheduler(L2)
+  e1-headless-tests(?) -> BridgeDemux(?)
+  e1-headless-tests(?) -> AudioMasterScheduler(L2)
+  e1-headless-tests(?) -> CFFmpeg(L1)
+  e1-headless-tests(?) -> GorAVPlaybackCore(L2)
+  e1-headless-tests(?) -> GorAVFFmpegAdapter(L1)
+  e1-headless-tests(?) -> GorAVMetalPresenter(L3)
+  e1-vt-live-gate(?) -> GorAVCore(L0)
+  e1-vt-live-gate(?) -> GorAVFFmpegAdapter(L1)
+  e1-vt-live-gate(?) -> GorAVMacShell(L4)
+  e1-vt-live-gate(?) -> GorAVMetalPresenter(L3)
+  e1-vt-live-gate(?) -> GorAVPlaybackCore(L2)
+  e1-vt-live-gate(?) -> GorAVTestPixelEvidence(?)
+  gorav-probe(?) -> GorAVCore(L0)
+  gorav-probe(?) -> GorAVFFmpegAdapter(L1)
+  GorAVCore(L0) -> GorAVCAtomics(L0)
+  vtt-parser-tests(?) -> GorAVSubtitles(L2)
+  avsync-golden-tests(?) -> GorAVPlaybackCore(L2)
+  parity-pixel-tests(?) -> GorAVFFmpegAdapter(L1)
+  parity-pixel-tests(?) -> GorAVCore(L0)
+  parity-pixel-tests(?) -> GorAVNativeProbeKit(L1)
+  parity-pixel-tests(?) -> GorAVPlaybackCore(L2)
+  untagged-color-tests(?) -> GorAVPlaybackCore(L2)
+  l3-convert-matrix-tests(?) -> GorAVFFmpegAdapter(L1)
+  subtitle-srt-tests(?) -> GorAVSubtitles(L2)
+  subtitle-ass-tests(?) -> GorAVSubtitles(L2)
+  subtitle-track-tests(?) -> GorAVSubtitles(L2)
+  subtitle-plan-tests(?) -> GorAVSubtitles(L2)
+  GorAVNativeProbeKit(L1) -> GorAVCore(L0)
+  GorAVDolbyVision(L1) -> GorAVDVRPU(L1)
+  GorAVDolbyVision(L1) -> CFFmpeg(L1)
+  GorAVDolbyVision(L1) -> GorAVCore(L0)
+  GorAVDolbyVision(L1) -> GorAVFFmpegAdapter(L1)
+  dovi-selftest(?) -> GorAVDVRPU(L1)
+  dovi-hdrtest(?) -> GorAVDVRPU(L1)
+  dovi-vectest(?) -> GorAVDVRPU(L1)
+  dovi-fuzz(?) -> GorAVDVRPU(L1)
+  GorAVFFmpegAdapter(L1) -> CFFmpeg(L1)
+  GorAVFFmpegAdapter(L1) -> GorAVCore(L0)
+  GorAVFFmpegAdapter(L1) -> GorAVNativeProbeKit(L1)
+  GorAVFFmpegAdapter(L1) -> GorAVPlaybackCore(L2)
+  l4-hwdecode-tests(?) -> GorAVFFmpegAdapter(L1)
+  l4-hwdecode-tests(?) -> GorAVCore(L0)
+  l4-hwdecode-tests(?) -> GorAVPlaybackCore(L2)
+  l4-hwdecode-tests(?) -> CFFmpeg(L1)
+  gorav-first-frame(?) -> GorAVFFmpegAdapter(L1)
+  gorav-first-frame(?) -> GorAVCore(L0)
+  gorav-first-frame(?) -> GorAVNativeProbeKit(L1)
+  refusal-tests(?) -> GorAVFFmpegAdapter(L1)
+  refusal-tests(?) -> GorAVCore(L0)
+  refusal-tests(?) -> GorAVNativeProbeKit(L1)
+  playback-test(?) -> GorAVFFmpegAdapter(L1)
+  playback-test(?) -> GorAVCore(L0)
+  playback-test(?) -> GorAVNativeProbeKit(L1)
+  playback-test(?) -> GorAVPlaybackCore(L2)
+  audio-test(?) -> GorAVFFmpegAdapter(L1)
+  audio-test(?) -> GorAVCore(L0)
+  audio-test(?) -> GorAVNativeProbeKit(L1)
+  audio-test(?) -> GorAVPlaybackCore(L2)
+  seek-test(?) -> GorAVFFmpegAdapter(L1)
+  seek-test(?) -> GorAVCore(L0)
+  seek-test(?) -> GorAVNativeProbeKit(L1)
+  e1-shapes-tests(?) -> GorAVEmbeddedShell(L5)
+  seek-restart-probe(?) -> GorAVFFmpegAdapter(L1)
+  seek-restart-probe(?) -> GorAVCore(L0)
+  seek-restart-probe(?) -> GorAVNativeProbeKit(L1)
+  audio-refusal-tests(?) -> GorAVFFmpegAdapter(L1)
+  audio-refusal-tests(?) -> GorAVCore(L0)
+  audio-refusal-tests(?) -> GorAVNativeProbeKit(L1)
+  video-refusal-tests(?) -> GorAVFFmpegAdapter(L1)
+  video-refusal-tests(?) -> GorAVCore(L0)
+  video-refusal-tests(?) -> GorAVNativeProbeKit(L1)
+  coexist-test(?) -> GorAVFFmpegAdapter(L1)
+  coexist-test(?) -> GorAVCore(L0)
+  coexist-test(?) -> GorAVNativeProbeKit(L1)
+  isolation-test(?) -> GorAVFFmpegAdapter(L1)
+  isolation-test(?) -> GorAVCore(L0)
+  isolation-test(?) -> GorAVNativeProbeKit(L1)
+  trace-dump(?) -> GorAVFFmpegAdapter(L1)
+  trace-dump(?) -> GorAVCore(L0)
+  trace-dump(?) -> GorAVNativeProbeKit(L1)
+  core-seek-tests(?) -> GorAVPlaybackCore(L2)
+  core-seek-tests(?) -> GorAVCore(L0)
+  core-seek-tests(?) -> GorAVNativeProbeKit(L1)
+  real-seek-tests(?) -> GorAVPlaybackCore(L2)
+  real-seek-tests(?) -> GorAVCore(L0)
+  real-seek-tests(?) -> GorAVNativeProbeKit(L1)
+  real-seek-tests(?) -> GorAVFFmpegAdapter(L1)
+  seek-ring-reset-tests(?) -> GorAVPlaybackCore(L2)
+  GorAVSeekComposition(L2) -> GorAVPlaybackCore(L2)
+  GorAVSeekComposition(L2) -> GorAVFFmpegAdapter(L1)
+  GorAVSeekComposition(L2) -> GorAVCore(L0)
+  GorAVSeekComposition(L2) -> GorAVNativeProbeKit(L1)
+  seek-pacing-tests(?) -> GorAVPlaybackCore(L2)
+  seek-composition-tests(?) -> GorAVSeekComposition(L2)
+  seek-composition-tests(?) -> GorAVPlaybackCore(L2)
+  seek-composition-tests(?) -> GorAVFFmpegAdapter(L1)
+  seek-composition-tests(?) -> GorAVCore(L0)
+  seek-composition-tests(?) -> GorAVNativeProbeKit(L1)
+  audio-seek-tests(?) -> GorAVFFmpegAdapter(L1)
+  audio-seek-tests(?) -> GorAVCore(L0)
+  audio-seek-tests(?) -> GorAVNativeProbeKit(L1)
+  demux-parity-tests(?) -> BridgeDemux(?)
+  demux-parity-tests(?) -> CFFmpeg(L1)
+  audio-baseline-tests(?) -> GorAVFFmpegAdapter(L1)
+  audio-baseline-tests(?) -> GorAVCore(L0)
+  audio-baseline-tests(?) -> GorAVNativeProbeKit(L1)
+  seek-contract-tests(?) -> GorAVNativeProbeKit(L1)
+  seek-contract-tests(?) -> GorAVCore(L0)
+  seek-contract-tests(?) -> GorAVFFmpegAdapter(L1)
+  seek-landing-tests(?) -> GorAVPlaybackCore(L2)
+  color-math-tests(?) -> GorAVPlaybackCore(L2)
+  adversarial-seek-tests(?) -> GorAVPlaybackCore(L2)
+  adversarial-seek-tests(?) -> GorAVCore(L0)
+  adversarial-seek-tests(?) -> GorAVNativeProbeKit(L1)
+  adversarial-seek-tests(?) -> GorAVFFmpegAdapter(L1)
+  shell-seek-bridge-tests(?) -> GorAVPlaybackCore(L2)
+  shell-seek-bridge-tests(?) -> GorAVCore(L0)
+  shell-seek-bridge-tests(?) -> GorAVNativeProbeKit(L1)
+  shell-seek-bridge-tests(?) -> GorAVFFmpegAdapter(L1)
+  k9-adversarial(?) -> GorAVPlaybackCore(L2)
+  shell-mac-test(?) -> GorAVMacShell(L4)
+  shell-mac-test(?) -> GorAVPlaybackCore(L2)
+  frame-dump(?) -> GorAVFFmpegAdapter(L1)
+  frame-dump(?) -> GorAVCore(L0)
+  frame-dump(?) -> GorAVNativeProbeKit(L1)
+  frame-dump(?) -> GorAVPlaybackCore(L2)
+  GorAVAudioClockSwift(?) -> GorAVAudioClock(L2)
+  GorAVAudioClockSwift(?) -> GorAVCAtomics(L0)
+  GorAVAudioClockSwift(?) -> GorAVPlaybackCore(L2)
+  GorAVPlaybackCore(L2) -> GorAVCAtomics(L0)
+  GorAVPlaybackCore(L2) -> GorAVCore(L0)
+  GorAVPlaybackCore(L2) -> GorAVNativeProbeKit(L1)
+  GorAVPlaybackCore(L2) -> StereoLookNativeContract(?)
+  session-venue-tests(?) -> GorAVPlaybackCore(L2)
+  session-venue-tests(?) -> GorAVEmbeddedShell(L5)
+  b-gate-tests(?) -> GorAVPlaybackCore(L2)
+  b-gate-tests(?) -> GorAVEmbeddedShell(L5)
+  GorAVAudioClockTests(?) -> GorAVAudioClockSwift(?)
+  ReadinessAnchorTests(?) -> GorAVPlaybackCore(L2)
+  AudioPacingTests(?) -> GorAVAudioClockSwift(?)
+  AudioPacingTests(?) -> GorAVPlaybackCore(L2)
+  J3AudioControlTests(?) -> GorAVAudioClockSwift(?)
+  J3AudioControlTests(?) -> GorAVPlaybackCore(L2)
+  DecodeHeartbeatTests(?) -> GorAVPlaybackCore(L2)
+  PlayerControlPlaneTests(?) -> GorAVPlaybackCore(L2)
+  pause-resume-tests(?) -> GorAVPlaybackCore(L2)
+  race-witness-tests(?) -> GorAVPlaybackCore(L2)
+  admission-tests(?) -> GorAVCore(L0)
+  admission-tests(?) -> GorAVNativeProbeKit(L1)
+  admission-tests(?) -> GorAVFFmpegAdapter(L1)
+  open-url-tests(?) -> GorAVCore(L0)
+  audio-delay-tests(?) -> GorAVPlaybackCore(L2)
+  audio-delay-tests(?) -> GorAVAudioClockSwift(?)
+  window-mode-tests(?) -> GorAVPlaybackCore(L2)
+  observation-tests(?) -> GorAVPlaybackCore(L2)
+  timing-ledger-tests(?) -> GorAVPlaybackCore(L2)
+  gorav-sink-check(?) -> GorAVMacShell(L4)
+  gorav-play(?) -> GorAVMacShell(L4)
+  gorav-play(?) -> GorAVMetalPresenter(L3)
+  gorav-play(?) -> GorAVPlaybackCore(L2)
+  GorAVEmbeddedShell(L5) -> GorAVSubtitles(L2)
+  GorAVEmbeddedShell(L5) -> GorAVCore(L0)
+  GorAVEmbeddedShell(L5) -> GorAVPlaybackCore(L2)
+  GorAVEmbeddedShell(L5) -> GorAVNativeProbeKit(L1)
+  GorAVEmbeddedShell(L5) -> GorAVMacShell(L4)
+  GorAVEmbeddedShell(L5) -> GorAVMetalPresenter(L3)
+  GorAVEmbeddedShell(L5) -> GorAVFFmpegAdapter(L1)
+  GorAVEmbeddedShell(L5) -> GorAVSeekComposition(L2)
+  GorAVEmbeddedShell(L5) -> GorAVAudioClockSwift(?)
+  GorAVMacShell(L4) -> GorAVFFmpegAdapter(L1)
+  GorAVMacShell(L4) -> GorAVCore(L0)
+  GorAVMacShell(L4) -> GorAVPlaybackCore(L2)
+  GorAVMacShell(L4) -> GorAVNativeProbeKit(L1)
+  GorAVMacShell(L4) -> GorAVSeekComposition(L2)
+  GorAVMacShell(L4) -> GorAVAudioClockSwift(?)
+  GorAVMetalPresenter(L3) -> GorAVMacShell(L4)
+  GorAVMetalPresenter(L3) -> GorAVPlaybackCore(L2)
+  GorAVMetalPresenter(L3) -> GorAVFFmpegAdapter(L1)
+  GorAVMetalPresenter(L3) -> GorAVCore(L0)
+  GorAVMetalPresenter(L3) -> GorAVSubtitles(L2)
+INFO files with no // Layer: header: 445 (expected in layer-map mode; the tree carries none)
+INFO files in unmapped targets: 285
+FILES PER LAYER:
+  L0: 3
+  L1: 25
+  L2: 108
+  L3: 16
+  L4: 7
+  L5: 1
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped dependency target BridgeDemux (of BridgeVTDecode)
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped dependency target BridgeDemux (of EngineContractTests)
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped dependency target BridgeDemux (of demux-parity-tests)
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped dependency target BridgeDemux (of e1-headless-tests)
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped dependency target GorAVAudioClockSwift (of AudioPacingTests)
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped dependency target GorAVAudioClockSwift (of GorAVAudioClockTests)
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped dependency target GorAVAudioClockSwift (of GorAVEmbeddedShell)
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped dependency target GorAVAudioClockSwift (of GorAVMacShell)
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped dependency target GorAVAudioClockSwift (of J3AudioControlTests)
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped dependency target GorAVAudioClockSwift (of audio-delay-tests)
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped dependency target GorAVTestPixelEvidence (of PhotonPresenterProducerTests)
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped dependency target GorAVTestPixelEvidence (of e1-vt-live-gate)
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped dependency target GorAVTestPixelEvidence (of n6-native-tests)
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped dependency target StereoLookNativeContract (of GorAVPlaybackCore)
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target AudioPacingTests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target DecodeHeartbeatTests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target EmbeddedPreparedShotTests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target EngineContractTests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target GorAVAudioClockSwift
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target GorAVAudioClockTests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target J3AudioControlTests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target PhotonPresenterProducerTests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target PlayerControlPlaneTests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target PreparedVideoSwapTests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target ReadinessAnchorTests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target active-media-inventory-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target active-transport-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target admission-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target adversarial-seek-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target audio-baseline-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target audio-continuity-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target audio-delay-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target audio-interrupt-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target audio-refusal-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target audio-seek-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target audio-test
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target avsync-golden-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target b-gate-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target chrome-state-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target codec-decode-matrix-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target coexist-test
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target color-math-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target color-stage-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target controlbus-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target core-seek-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target crop-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target cue-output-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target decoder-inventory-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target decoder-lifetime-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target demux-parity-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target dovi-fuzz
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target dovi-hdrtest
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target dovi-selftest
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target dovi-vectest
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target e1-headless-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target e1-shapes-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target e1-vt-live-gate
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target frame-dump
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target frame-lease-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target frame-tap-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target gorav-first-frame
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target gorav-play
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target gorav-probe
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target gorav-sink-check
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target hdr-presenter-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target hosttransform-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target hud-state-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target isolation-test
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target k9-adversarial
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target l3-convert-matrix-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target l4-hwdecode-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target live-control-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target media-inventory-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target n6-native-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target observation-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target open-intent-dispatch-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target open-url-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target parity-pixel-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target pause-resume-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target photon-admission-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target photon-measurement-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target photon-sharp-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target playback-test
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target prepared-shot-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target race-witness-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target real-seek-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target refusal-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target remote-source-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target render-graph-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target seek-composition-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target seek-contract-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target seek-landing-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target seek-pacing-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target seek-restart-probe
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target seek-ring-reset-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target seek-test
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target session-venue-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target shell-mac-test
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target shell-seek-bridge-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target subtitle-ass-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target subtitle-controller-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target subtitle-plan-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target subtitle-srt-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target subtitle-track-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target timepos-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target timepos-vector-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target timing-ledger-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target trace-dump
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target uniform-packing-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target untagged-color-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target video-refusal-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target video-remote-open-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target vt-producer-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target vt-public-producer-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target vtt-parser-tests
+WARN /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: unmapped target window-mode-tests
+FAIL /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: upward Package.swift edge GorAVFFmpegAdapter(L1) -> GorAVPlaybackCore(L2)
+FAIL /tmp/bridge-new/packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Package.swift:1: upward Package.swift edge GorAVMetalPresenter(L3) -> GorAVMacShell(L4)
+SUMMARY files=445 targets=16 packageEdges=253 WARN=116 FAIL=2

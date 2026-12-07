@@ -1,0 +1,66 @@
+PASS centre-cover 498.4x487.2 | x=-183.8667 y=  0.0000 w= 866.1333 h=487.2000
+PASS centre-cover 1017.6x837.1 | x=-235.2889 y=  0.0000 w=1488.1778 h=837.1000
+PASS tracked 498.4x487.2 cx=0.0 | x=   0.0000 y=  0.0000 w= 866.1333 h=487.2000
+PASS tracked 498.4x487.2 cx=0.25 | x=   0.0000 y=  0.0000 w= 866.1333 h=487.2000
+PASS tracked 498.4x487.2 cx=0.3 | x= -10.6400 y=  0.0000 w= 866.1333 h=487.2000
+PASS tracked 498.4x487.2 cx=0.5 | x=-183.8667 y=  0.0000 w= 866.1333 h=487.2000
+PASS tracked 498.4x487.2 cx=0.65 | x=-313.7867 y=  0.0000 w= 866.1333 h=487.2000
+PASS tracked 498.4x487.2 cx=0.75 | x=-367.7333 y=  0.0000 w= 866.1333 h=487.2000
+PASS tracked 498.4x487.2 cx=1.0 | x=-367.7333 y=  0.0000 w= 866.1333 h=487.2000
+PASS tracked 1017.6x837.1 cx=0.0 | x=   0.0000 y=  0.0000 w=1488.1778 h=837.1000
+PASS tracked 1017.6x837.1 cx=0.3 | x=   0.0000 y=  0.0000 w=1488.1778 h=837.1000
+PASS tracked 1017.6x837.1 cx=0.5 | x=-235.2889 y=  0.0000 w=1488.1778 h=837.1000
+PASS tracked 1017.6x837.1 cx=0.65 | x=-458.5156 y=  0.0000 w=1488.1778 h=837.1000
+PASS tracked 1017.6x837.1 cx=0.75 | x=-470.5778 y=  0.0000 w=1488.1778 h=837.1000
+PASS tracked 1017.6x837.1 cx=1.0 | x=-470.5778 y=  0.0000 w=1488.1778 h=837.1000
+PASS tracked (0.5,0.5) equals centre-cover 498.4x487.2
+PASS cy=0.0 changes nothing 498.4x487.2 (no vertical overflow)
+PASS cy=0.2 changes nothing 498.4x487.2 (no vertical overflow)
+PASS cy=1.0 changes nothing 498.4x487.2 (no vertical overflow)
+PASS tracked (0.5,0.5) equals centre-cover 1017.6x837.1
+PASS cy=0.0 changes nothing 1017.6x837.1 (no vertical overflow)
+PASS cy=0.2 changes nothing 1017.6x837.1 (no vertical overflow)
+PASS cy=1.0 changes nothing 1017.6x837.1 (no vertical overflow)
+PASS left edge: picture left = window left 498.4x487.2
+PASS right edge: picture right = window right 498.4x487.2
+PASS cx -5 clamps to 0 498.4x487.2
+PASS cx 7 clamps to 1 498.4x487.2
+PASS cx NaN falls back to centre 498.4x487.2
+PASS infinite centre falls back to 0.5 on each axis 498.4x487.2
+PASS left edge: picture left = window left 1017.6x837.1
+PASS right edge: picture right = window right 1017.6x837.1
+PASS cx -5 clamps to 0 1017.6x837.1
+PASS cx 7 clamps to 1 1017.6x837.1
+PASS cx NaN falls back to centre 1017.6x837.1
+PASS infinite centre falls back to 0.5 on each axis 1017.6x837.1
+PASS wide 1920x800 cy=0: picture top = window top
+PASS wide 1920x800 cy=0.5 = centre-cover
+PASS wide 1920x800 cy=1: picture bottom = window bottom
+PASS wide 1920x800 cy=0.25 clamps to the top
+PASS wide: tracked centre equals centre-cover
+PASS offset rect keeps the window origin (cx=0.3) | x=  89.3600 y= 50.0000 w= 866.1333 h=487.2000
+PASS sweep 5 rects x 441 centres (incl. out of range): picture covers the window, size equals centre-cover
+PASS aspect 0 returns rect
+PASS zero width returns rect
+PASS NaN aspect returns rect
+
+rect          cx    variant        picture rect (view coords, window = rect)                 shift vs centre-cover
+498.4x487.2   0.50  centre-cover   x=-183.8667 y=  0.0000 w= 866.1333 h=487.2000   0.0000
+498.4x487.2   0.00  tracked        x=   0.0000 y=  0.0000 w= 866.1333 h=487.2000    183.8667
+498.4x487.2   0.25  tracked        x=   0.0000 y=  0.0000 w= 866.1333 h=487.2000    183.8667
+498.4x487.2   0.30  tracked        x= -10.6400 y=  0.0000 w= 866.1333 h=487.2000    173.2267
+498.4x487.2   0.50  tracked        x=-183.8667 y=  0.0000 w= 866.1333 h=487.2000      0.0000
+498.4x487.2   0.65  tracked        x=-313.7867 y=  0.0000 w= 866.1333 h=487.2000   -129.9200
+498.4x487.2   0.75  tracked        x=-367.7333 y=  0.0000 w= 866.1333 h=487.2000   -183.8667
+498.4x487.2   1.00  tracked        x=-367.7333 y=  0.0000 w= 866.1333 h=487.2000   -183.8667
+1017.6x837.1  0.50  centre-cover   x=-235.2889 y=  0.0000 w=1488.1778 h=837.1000   0.0000
+1017.6x837.1  0.00  tracked        x=   0.0000 y=  0.0000 w=1488.1778 h=837.1000    235.2889
+1017.6x837.1  0.25  tracked        x=   0.0000 y=  0.0000 w=1488.1778 h=837.1000    235.2889
+1017.6x837.1  0.30  tracked        x=   0.0000 y=  0.0000 w=1488.1778 h=837.1000    235.2889
+1017.6x837.1  0.50  tracked        x=-235.2889 y=  0.0000 w=1488.1778 h=837.1000      0.0000
+1017.6x837.1  0.65  tracked        x=-458.5156 y=  0.0000 w=1488.1778 h=837.1000   -223.2267
+1017.6x837.1  0.75  tracked        x=-470.5778 y=  0.0000 w=1488.1778 h=837.1000   -235.2889
+1017.6x837.1  1.00  tracked        x=-470.5778 y=  0.0000 w=1488.1778 h=837.1000   -235.2889
+
+largest difference: 498.4x487.2 = 183.8667 pt (cx 0 or 1), 1017.6x837.1 = 235.2889 pt (cx 0 or 1); the picture overflows the window by 367.7333 and 470.5778 pt horizontally; the variants agree at cx 0.5 and on the vertical axis (no vertical overflow at these rects).
+ALL PASS

@@ -1,0 +1,154 @@
+PASS 1920x1080 width 460.8
+PASS corner0 bottom right
+PASS corner1 bottom left
+PASS corner2 top left
+PASS corner3 top right
+PASS 1440x900 width 345.6
+PASS notch top left below band
+PASS notch top right y
+PASS tall pip stays inside 2560x800+notch
+PASS tall pip height capped to band
+PASS tall pip width shrinks with height
+PASS tall pip 1440x900 uncapped
+PASS inside area 1920x1080 c0 a0.5625
+PASS inside area 1920x1080 c0 a1.7777777777777777
+PASS inside area 1920x1080 c0 a2.3333333333333335
+PASS inside area 1920x1080 c0 a0.1
+PASS inside area 1920x1080 c0 a10.0
+PASS inside area 1920x1080 c0 anan
+PASS inside area 1920x1080 c0 a0.0
+PASS inside area 1920x1080 c1 a0.5625
+PASS inside area 1920x1080 c1 a1.7777777777777777
+PASS inside area 1920x1080 c1 a2.3333333333333335
+PASS inside area 1920x1080 c1 a0.1
+PASS inside area 1920x1080 c1 a10.0
+PASS inside area 1920x1080 c1 anan
+PASS inside area 1920x1080 c1 a0.0
+PASS inside area 1920x1080 c2 a0.5625
+PASS inside area 1920x1080 c2 a1.7777777777777777
+PASS inside area 1920x1080 c2 a2.3333333333333335
+PASS inside area 1920x1080 c2 a0.1
+PASS inside area 1920x1080 c2 a10.0
+PASS inside area 1920x1080 c2 anan
+PASS inside area 1920x1080 c2 a0.0
+PASS inside area 1920x1080 c3 a0.5625
+PASS inside area 1920x1080 c3 a1.7777777777777777
+PASS inside area 1920x1080 c3 a2.3333333333333335
+PASS inside area 1920x1080 c3 a0.1
+PASS inside area 1920x1080 c3 a10.0
+PASS inside area 1920x1080 c3 anan
+PASS inside area 1920x1080 c3 a0.0
+PASS inside area 1440x900 c0 a0.5625
+PASS inside area 1440x900 c0 a1.7777777777777777
+PASS inside area 1440x900 c0 a2.3333333333333335
+PASS inside area 1440x900 c0 a0.1
+PASS inside area 1440x900 c0 a10.0
+PASS inside area 1440x900 c0 anan
+PASS inside area 1440x900 c0 a0.0
+PASS inside area 1440x900 c1 a0.5625
+PASS inside area 1440x900 c1 a1.7777777777777777
+PASS inside area 1440x900 c1 a2.3333333333333335
+PASS inside area 1440x900 c1 a0.1
+PASS inside area 1440x900 c1 a10.0
+PASS inside area 1440x900 c1 anan
+PASS inside area 1440x900 c1 a0.0
+PASS inside area 1440x900 c2 a0.5625
+PASS inside area 1440x900 c2 a1.7777777777777777
+PASS inside area 1440x900 c2 a2.3333333333333335
+PASS inside area 1440x900 c2 a0.1
+PASS inside area 1440x900 c2 a10.0
+PASS inside area 1440x900 c2 anan
+PASS inside area 1440x900 c2 a0.0
+PASS inside area 1440x900 c3 a0.5625
+PASS inside area 1440x900 c3 a1.7777777777777777
+PASS inside area 1440x900 c3 a2.3333333333333335
+PASS inside area 1440x900 c3 a0.1
+PASS inside area 1440x900 c3 a10.0
+PASS inside area 1440x900 c3 anan
+PASS inside area 1440x900 c3 a0.0
+PASS inside area 2560x800 c0 a0.5625
+PASS inside area 2560x800 c0 a1.7777777777777777
+PASS inside area 2560x800 c0 a2.3333333333333335
+PASS inside area 2560x800 c0 a0.1
+PASS inside area 2560x800 c0 a10.0
+PASS inside area 2560x800 c0 anan
+PASS inside area 2560x800 c0 a0.0
+PASS inside area 2560x800 c1 a0.5625
+PASS inside area 2560x800 c1 a1.7777777777777777
+PASS inside area 2560x800 c1 a2.3333333333333335
+PASS inside area 2560x800 c1 a0.1
+PASS inside area 2560x800 c1 a10.0
+PASS inside area 2560x800 c1 anan
+PASS inside area 2560x800 c1 a0.0
+PASS inside area 2560x800 c2 a0.5625
+PASS inside area 2560x800 c2 a1.7777777777777777
+PASS inside area 2560x800 c2 a2.3333333333333335
+PASS inside area 2560x800 c2 a0.1
+PASS inside area 2560x800 c2 a10.0
+PASS inside area 2560x800 c2 anan
+PASS inside area 2560x800 c2 a0.0
+PASS inside area 2560x800 c3 a0.5625
+PASS inside area 2560x800 c3 a1.7777777777777777
+PASS inside area 2560x800 c3 a2.3333333333333335
+PASS inside area 2560x800 c3 a0.1
+PASS inside area 2560x800 c3 a10.0
+PASS inside area 2560x800 c3 anan
+PASS inside area 2560x800 c3 a0.0
+PASS inside area 640x480 c0 a0.5625
+PASS inside area 640x480 c0 a1.7777777777777777
+PASS inside area 640x480 c0 a2.3333333333333335
+PASS inside area 640x480 c0 a0.1
+PASS inside area 640x480 c0 a10.0
+PASS inside area 640x480 c0 anan
+PASS inside area 640x480 c0 a0.0
+PASS inside area 640x480 c1 a0.5625
+PASS inside area 640x480 c1 a1.7777777777777777
+PASS inside area 640x480 c1 a2.3333333333333335
+PASS inside area 640x480 c1 a0.1
+PASS inside area 640x480 c1 a10.0
+PASS inside area 640x480 c1 anan
+PASS inside area 640x480 c1 a0.0
+PASS inside area 640x480 c2 a0.5625
+PASS inside area 640x480 c2 a1.7777777777777777
+PASS inside area 640x480 c2 a2.3333333333333335
+PASS inside area 640x480 c2 a0.1
+PASS inside area 640x480 c2 a10.0
+PASS inside area 640x480 c2 anan
+PASS inside area 640x480 c2 a0.0
+PASS inside area 640x480 c3 a0.5625
+PASS inside area 640x480 c3 a1.7777777777777777
+PASS inside area 640x480 c3 a2.3333333333333335
+PASS inside area 640x480 c3 a0.1
+PASS inside area 640x480 c3 a10.0
+PASS inside area 640x480 c3 anan
+PASS inside area 640x480 c3 a0.0
+PASS clampAspect 0.5625 passthrough
+PASS clampAspect 1.7778 passthrough
+PASS clampAspect 2.3333 passthrough
+PASS clampAspect 0.1 -> 9:16
+PASS clampAspect 10 -> 21:9
+PASS clampAspect nan -> 16:9
+PASS clampAspect zero -> 16:9
+PASS clampAspect inf -> 16:9
+PASS clampAspect negative -> 9:16
+PASS safeArea fullscreen
+PASS safeArea windowed unchanged
+PASS larger overlap picks right screen
+PASS clamp keeps size
+PASS straddle right
+PASS straddle left
+PASS no screens unchanged
+PASS exact centre -> 0
+PASS left of centre, on mid-Y -> 1
+PASS on mid-X, above centre -> 3
+PASS left and above -> 2
+PASS bottom left point -> 1
+PASS top right point -> 3
+PASS squat area c0: no negative size
+PASS squat area c1: no negative size
+PASS squat area c2: no negative size
+PASS squat area c3: no negative size
+PASS squat area: height clamps to 0
+PASS safeArea fullscreen: height clamps to 0
+PASS safeArea fullscreen: normal height unchanged
+ALL PASS

@@ -1,0 +1,14 @@
+PASS | full overlap + jump holds | hold: hand overlaps face (overlap 1.0), frame 1/10
+PASS | full overlap fraction | overlap == 1.0 (tol 1e-12)
+PASS | partial overlap accepts | accept: overlap 0.09999999999999998 below threshold 0.2
+PASS | partial overlap fraction | overlap == 0.1 (tol 1e-12)
+PASS | overlap at threshold holds | hold: hand overlaps face (overlap 0.19999999999999996), frame 1/10
+PASS | no hand accepts | accept: no hand box
+PASS | passed outlier accepts | accept: pose passed outlier test
+PASS | bound releases | accept: hold bound reached (10 frames)
+PASS | frame 9 of 10 still holds | hold: hand overlaps face (overlap 1.0), frame 10/10
+PASS | non-finite raw accepts | accept: non-finite input
+PASS | non-finite face box accepts | accept: non-finite input
+PASS | non-finite hand box accepts | accept: non-finite input
+PASS | hand leaves accepts next frame | frame1: hold: hand overlaps face (overlap 1.0), frame 1/10 -> frame2: accept: no hand box
+ALL PASS (8 cases, 11 assertions)

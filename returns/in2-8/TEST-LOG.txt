@@ -1,0 +1,13 @@
+PASS | monotonic in z | width and alpha non-increasing as z goes -1..1 (step 0.05)
+PASS | extreme z clamped | z=-1000 -> w 0.003125 a 1.0; z=1000 -> w 0.000625 a 0.4
+PASS | missing joint breaks chain | index chain bones: ["7-8"]
+PASS | z-less equals flat style | 22 bones, every width == 0.00125, alpha == 1.0
+PASS | palm polygon closed, unique | palm indices: [0, 1, 5, 9, 13, 17]
+PASS | palm winding consistent | signed area 0.0029 (CCW >= 0)
+PASS | mirrored winding consistent | signed area 0.0029000000000000002 (CCW >= 0)
+PASS | missing palm joint -> nil | middleMCP below confidence
+z     width      alpha
+-1   0.0031250  1.000
++0   0.0031250  1.000
++1   0.0006250  0.400
+ALL PASS

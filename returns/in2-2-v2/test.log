@@ -1,0 +1,31 @@
+PASS sha256 self-test
+PASS extended fixture sha256 locked
+PASS extended byte-for-byte equal (39862 vs 39862 bytes)
+PASS extended generated sha256 matches manifest
+PASS legacy fixture sha256 locked
+PASS legacy byte-for-byte equal (16516 vs 16516 bytes)
+PASS legacy generated sha256 matches manifest
+PASS pack fixture sha256 locked
+PASS pack byte-for-byte equal (49805 vs 49805 bytes)
+PASS pack generated sha256 matches manifest
+PASS d3 budget off = unchanged
+PASS d3 budget not flat-mono = unchanged
+PASS extended msl has fragment entry
+PASS extended msl plumbing translated
+PASS extended msl directives stripped
+PASS extended msl fragment entries marked NOT WIRED
+PASS extended msl type/derivative tokens translated
+msl extended: 42773 bytes
+PASS legacy msl has fragment entry
+PASS legacy msl plumbing translated
+PASS legacy msl directives stripped
+PASS legacy msl fragment entries marked NOT WIRED
+PASS legacy msl type/derivative tokens translated
+msl legacy: 18009 bytes
+PASS pack msl has fragment entry
+PASS pack msl plumbing translated
+PASS pack msl directives stripped
+PASS pack msl fragment entries marked NOT WIRED
+PASS pack msl type/derivative tokens translated
+msl pack: 53525 bytes
+ALL PASS

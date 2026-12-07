@@ -1,0 +1,26 @@
+PASS still flicker 0 (expected 0)
+PASS still final mask matches fixture
+PASS slow flicker 0 (expected 0)
+PASS slow final mask matches fixture
+PASS fast flicker 0 (expected 0)
+PASS fast final mask matches fixture
+PASS hysteresis holds inside the band
+PASS slow path: small change keeps gentle alpha
+PASS fast path: big change snaps to the person
+PASS on before reset
+PASS off after reset
+PASS feather 1 of 1000 = 4
+PASS feather 2 of 1000 = 8
+PASS feather 3 of 1000 = 14
+PASS feather floor 1px
+PASS feather level 0 = 0
+PASS feather level 4 = 0
+PASS feather negative = 0
+PASS size change by count: resized 2x3
+PASS resized frame processed from the initial state (alpha 0.9 -> on)
+PASS explicit size change: resized 5x1
+PASS non-divisible count: one row, state reset (off)
+PASS empty mask does not trap
+PASS parameter stored
+PASS references differ on a slow ramp (turns on at frame: smoothedState 8, previousRaw 9)
+ALL PASS

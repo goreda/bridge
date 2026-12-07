@@ -1,0 +1,35 @@
+PASS equal snapshots nil
+PASS identical time is nil
+PASS time above tolerance sidebar
+PASS duration change sidebar
+PASS progress change sidebar
+PASS volume only
+PASS bounds below 0.5 nil
+PASS bounds at 0.5 layout
+PASS bounds above 0.5 layout
+PASS torrentStopped flip sidebar
+PASS old nil all three
+PASS NaN vs NaN sidebar (exact rule)
+PASS NaN vs number sidebar
+PASS combined union
+PASS torrentStopped .sidebar: flip fires sidebar
+PASS torrentStopped .none: flip alone is nil
+PASS torrentStopped default is .sidebar (r1 behaviour)
+PASS torrentStopped .none: other buckets unaffected (volume)
+PASS torrentStopped .none: time still fires sidebar
+PASS torrentStopped .sidebar: flip back fires sidebar
+PASS torrentStopped .none: old nil still all three
+PASS layout .atLeast: width +0.4 is nil
+PASS layout .atLeast: width +0.5001 fires layout
+PASS layout .atLeast: height -0.5001 fires layout
+PASS layout .greaterThan: width +0.4 is nil
+PASS layout .greaterThan: width +0.5001 fires layout
+PASS layout .greaterThan: height -0.5001 fires layout
+PASS layout .atLeast: width +0.5 exactly fires layout
+PASS layout .greaterThan: width +0.5 exactly is nil
+PASS layout .atLeast: height -0.5 exactly fires layout
+PASS layout .greaterThan: height -0.5 exactly is nil
+PASS layout default is .atLeast (r1 behaviour)
+PASS both parameters strict: flip plus 0.5 is nil
+PASS both parameters r1: flip plus 0.5 fires both
+ALL PASS

@@ -1,0 +1,37 @@
+LAYER-MAP MODE: 7 mapped targets from fixture-r3/LAYER-MAP.md
+  // Uses: file-level check downgraded to WARN (prose headers); Package.swift edges are the FAIL source
+TARGET-LAYER TABLE (from the architect's layer map):
+  Core: L0
+  GorAVAudioClock: L2
+  GorAVLab: L3
+  High: L3
+  High2: L3
+  Low: L1
+  Low2: L1
+PACKAGE TARGET EDGES:
+  High(L3) -> Core(L0)
+  High2(L3) -> Core(L0)
+  Low(L1) -> Core(L0)
+  Low(L1) -> High(L3)
+  Low2(L1) -> Core(L0)
+  GorAVAudioClockSwift(?) -> Core(L0)
+  GorAVAudioClockSwift(?) -> Low(L1)
+  Stray(?) -> Core(L0)
+  CoreTests(?) -> High(L3)
+  CoreTests(?) -> Low(L1)
+  tool(?) -> High(L3)
+INFO files with no // Layer: header: 1 (expected in layer-map mode; the tree carries none)
+INFO files in unmapped targets: 0
+FILES PER LAYER:
+  L0: 1
+  L1: 0
+  L2: 0
+  L3: 0
+  L4: 0
+  L5: 0
+WARN /tmp/work/in2-14/fixture-r3/Package.swift:1: unmapped target CoreTests
+WARN /tmp/work/in2-14/fixture-r3/Package.swift:1: unmapped target GorAVAudioClockSwift
+WARN /tmp/work/in2-14/fixture-r3/Package.swift:1: unmapped target Stray
+WARN /tmp/work/in2-14/fixture-r3/Package.swift:1: unmapped target tool
+FAIL /tmp/work/in2-14/fixture-r3/Package.swift:1: upward Package.swift edge Low(L1) -> High(L3)
+SUMMARY files=1 targets=7 packageEdges=11 WARN=4 FAIL=1

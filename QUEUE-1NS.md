@@ -13,7 +13,7 @@ Your share (E13): read-heavy review work on public snapshots: audits of returns,
 | 2 | 1ns-28 | review of in2-25..28 composition (A1) | packets/dia-20261207-1415/1ns-28/TASK.md |
 | 3 | 1ns-29 | one table of the parked goreda points | packets/dia-20261207-1415/1ns-29/TASK.md |
 | 4 | 1ns-30 | public-safety scan of the bridge tree | packets/dia-20261207-1415/1ns-30/TASK.md |
-| 5 | 1ns-5 r2 | layer-edge check review, against returns/in2-14 once its files are on the bridge | packets/dia-20261207-1415/1ns-5/TASK.md |
+| 5 | 1ns-5 r2 | layer-edge check review, against returns/in2-14 (whole files now on the bridge) and returns/in2-5-v2 | packets/dia-20261207-1415/1ns-5/TASK.md |
 | - | 1ns-22 | BLOCKED on architect ruling WL-14; do not start | packets/dia-20261207-1415/1ns-22/TASK.md |
 
 Returned and decided 2026-12-07 16:50 (G1024): 1ns-23, 1ns-24, 1ns-25, 1ns-26, see returns/DESK-DECISIONS-20261207-1700.md.

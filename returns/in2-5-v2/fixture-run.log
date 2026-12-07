@@ -1,0 +1,17 @@
+TARGET-LAYER TABLE (derived from // Layer: headers):
+  Bad: L1
+  Core: L0
+  Render: L3
+PACKAGE TARGET EDGES:
+  Render(L3) -> Core(L0)
+  Bad(L1) -> Render(L3)
+FILES PER LAYER:
+  L0: 1
+  L1: 1
+  L2: 0
+  L3: 1
+  L4: 0
+  L5: 0
+FAIL /tmp/work/in2-5/fixture/Package.swift:1: upward Package.swift edge Bad(L1) -> Render(L3)
+FAIL /tmp/work/in2-5/fixture/Sources/Bad/Upward.swift:1: // Uses: Presenter declared in higher layer L3 (file is L1)
+SUMMARY files=3 targets=3 packageEdges=2 WARN=0 FAIL=2
