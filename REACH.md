@@ -19,6 +19,13 @@ Written by the bridge desk 2026-12-07 16:05. Rule: a return that is only mirrore
 | 1ns-13 M1B-WIRING | 1ns | yes | integrate as plan | none recorded | M1b |
 | 1ns-14 RECITE-21-40 | 1ns | yes | integrate | none recorded | cards 21..40 |
 | 1ns-15 PORT-REVIEW | 1ns | yes | integrate | none recorded | 1ns-9 |
+| 1ns-16 RECHECK-21-40 | 1ns | yes | integrate (12 of 13 confirmed) | none recorded | cards 21..40 retargets |
+| 1ns-17 M1A-REVIEW | 1ns | yes | integrate; owner decisions parked | none recorded | M1a patch (1ns-12) |
+| 1ns-18 CARDS-STATUS | 1ns | yes | integrate (40 cards: 15 applied, 11 open, 5 wrong target, 3 stale, 6 unknown) | none recorded | owner supply list |
+| 1ns-19 LEDGER dry-run | 1ns | partial: result line only; apply.py text did not match its page sha256, so it is not mirrored; patched TSV is in the lab bundle only | integrate the result (12 rows, 680 lines, column 7 only) | none recorded | gorav LEDGER.tsv |
+| 1ns-20 BEFORE-CHECK | 1ns | yes (BEFORE-CHECK.md, check.py) | integrate: 5 of 7 matched; row 5 range one line short, row 17 no range | none recorded | 1ns-13 (fix row 1ns-23) |
+| 1ns-21 STALE-BATCH | 1ns | yes (3 files) | integrate; whole files wait for the Mac compile (portable 67, needs-file 6, darwin-only 2 of 75) | none recorded | CameraWireframeChecks, CameraPipLayoutChecks |
+| 1ns-22 VENDOR-REVIEW | 1ns | yes | read-only map; BLOCKED on WL-14 ruling; summary for the architect in returns/1ns-22/ARCHITECT-SUMMARY.md | none | WL-14 |
 | in2-7 FaceHold | in2 | no (entry text only) | integrate | none recorded | D3 face hold; in2-24 |
 | in2-8 HandDepthStyle | in2 | no | integrate module; no visible effect without joint z | none recorded | hand draw; blocked on z source |
 | in2-9 MeshTriangles | in2 | no | revise, then in2-9 r2 integrate | none recorded | mesh fill (in2-22) |
@@ -36,5 +43,6 @@ Written by the bridge desk 2026-12-07 16:05. Rule: a return that is only mirrore
 | in2-15 GorAVLogLines | in2 | no | integrate | none recorded | WL-12 M1a |
 | in2-16 PollDiff r2 | in2 | no | integrate | none recorded | PollApplyGate |
 | in2-17 WireCropVariants | in2 | no | integrate | none recorded | crop mode |
+| in2-18..in2-24 (H-0809..H-0815) | in2 | no | NOT DECIDED: the desk has not seen the entry text or bytes yet | none | see next round |
 
 No row is marked rejected. Superseded: in2-1 r1, in2-2 v1 (rejected in 1ns-1 as superseded). Rows tied to A1 from this block: in2-23, in2-24, 1ns-21, 1ns-22.

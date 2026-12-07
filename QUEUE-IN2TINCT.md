@@ -6,16 +6,14 @@ Every packet carries: full run requested by architect block dia-20261207-1415, f
 
 | Rank | Row | What | Packet |
 | --- | --- | --- | --- |
-| 1 | in2-23 | font wf (WL-8): whole-frame glyph stamp list, tied to A1 | packets/dia-20261207-1415/in2-23/TASK.md |
-| 2 | in2-24 | face-hold state machine (D3) with fixtures, tied to A1 | packets/dia-20261207-1415/in2-24/TASK.md |
-| 3 | in2-18 | SeekTagAdapter r2: videoCommitted/videoRefused feeds, exact elapsed | packets/dia-20261207-1415/in2-18/TASK.md |
-| 4 | in2-19 | GorAVLogLines r2: reason placeholder, basename helper | packets/dia-20261207-1415/in2-19/TASK.md |
-| 5 | in2-20 | layer check as a report-only CI step: wrapper and exit-code tests | packets/dia-20261207-1415/in2-20/TASK.md |
-| 6 | in2-21 | WireFrameStep r2: crop window with a mode parameter | packets/dia-20261207-1415/in2-21/TASK.md |
-| 7 | in2-22 | TriangleShade: per-triangle brightness and draw order | packets/dia-20261207-1415/in2-22/TASK.md |
-| 8 | in2-2 MSL | held until goreda's compile check and the fragment-input contract | lanes/in2-2.md |
+| 1 | in2-25 | WireFrameStep r3: compose WireGlyphRun and FaceHoldMachine | packets/dia-20261207-1415/in2-25/TASK.md |
+| 2 | in2-26 | hand input choice (D1): decision and log text | packets/dia-20261207-1415/in2-26/TASK.md |
+| 3 | in2-27 | eye rects (D2): resolver and log text | packets/dia-20261207-1415/in2-27/TASK.md |
+| 4 | in2-28 | TriangleShade into the mesh output | packets/dia-20261207-1415/in2-28/TASK.md |
+| 5 | in2-29 | manifest of all in2 returns and the list not yet on the bridge | packets/dia-20261207-1415/in2-29/TASK.md |
+| - | in2-2 MSL | held until goreda's compile check and the fragment-input contract | lanes/in2-2.md |
 
-Returned and decided ~16:00: in2-13, in2-14, in2-15, in2-16, in2-17 integrate. See returns/DESK-DECISIONS-20261207-1600.md.
+Returned 15:30..16:15 (H-0809..H-0815: in2-18..24): not yet decided by the desk.
 
 The desk refills this list the same round a row returns; at least 5 stay open. in2-4 (One Euro) and in2-5/in2-6 are issued earlier; their returns are handled by the desk, not re-queued here. Open 199eb cards 21..40 stay in QUEUE.md at lower rank.
 
