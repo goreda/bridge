@@ -3,7 +3,7 @@ Revision:199ef. Prior199eb excerpt, 199ee patch-only and the WAIT_STATION_REPIN 
 State: REISSUED_FULL_TARGET. This record does not invent a new unclaimed assignment and does not undo an earlier application.
 Target: goreda/instinct archive/gor/Sources/gor/Player/PPController.swift@1a2ed9a3b614813de66a5ef9cf53aff5dd726883
 Blob: 9b2a3dc186488dc97c8b94f8eeb9a42087f0744c
-Complete target attached: [PPController.swift](199ef/W-gdb-199eb-33/PPController.swift)
+Complete target attached: [PPController.swift](../199ef/W-gdb-199eb-33/PPController.swift)
 Issue-time refreshed snapshot: [complete file](../snapshots/LATEST/archive/gor/Sources/gor/Player/PPController.swift)
 Attachment SHA256: 22913edbbcb172591e28d52218dcc1f620b860af99831b354dac3ed11025dca8
 Projection: complete file as stored at the pin; no content removed or edited by the writer. Blob hash recomputed from the attached bytes.

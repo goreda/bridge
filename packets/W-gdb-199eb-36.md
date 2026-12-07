@@ -3,7 +3,7 @@ Revision:199ef. Prior199eb excerpt, 199ee patch-only and the WAIT_STATION_REPIN 
 State: REISSUED_FULL_TARGET. This record does not invent a new unclaimed assignment and does not undo an earlier application.
 Target: goreda/instinct archive/gor/Sources/gor/Media/MagnetBrowser.swift@1a2ed9a3b614813de66a5ef9cf53aff5dd726883
 Blob: 60d81bd64f18c8ca371fbee7466f634272ca1575
-Complete target attached: [MagnetBrowser.swift](199ef/W-gdb-199eb-36/MagnetBrowser.swift)
+Complete target attached: [MagnetBrowser.swift](../199ef/W-gdb-199eb-36/MagnetBrowser.swift)
 Issue-time refreshed snapshot: [complete file](../snapshots/LATEST/archive/gor/Sources/gor/Media/MagnetBrowser.swift)
 Attachment SHA256: e1d3913fda04b2fc0ef93758477c47fbbe910ab46a2f7294beebd1e9c307a9db
 Projection: complete file as stored at the pin; no content removed or edited by the writer. Blob hash recomputed from the attached bytes.

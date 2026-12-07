@@ -3,7 +3,7 @@ Revision:199ef. Prior199eb excerpt, 199ee patch-only and the WAIT_STATION_REPIN 
 State: REISSUED_FULL_TARGET. This record does not invent a new unclaimed assignment and does not undo an earlier application.
 Target: goreda/instinct archive/gor/Sources/gor/Picture/ExportEncoder.swift@1a2ed9a3b614813de66a5ef9cf53aff5dd726883
 Blob: 091a4cece179e16786410cdf1dd1ace469331f44
-Complete target attached: [ExportEncoder.swift](199ef/W-gdb-199eb-22/ExportEncoder.swift)
+Complete target attached: [ExportEncoder.swift](../199ef/W-gdb-199eb-22/ExportEncoder.swift)
 Issue-time refreshed snapshot: [complete file](../snapshots/LATEST/archive/gor/Sources/gor/Picture/ExportEncoder.swift)
 Attachment SHA256: c584666650e99b9b2e77420325d969861e20f356bfc381521fd060c2862a8786
 Projection: complete file as stored at the pin; no content removed or edited by the writer. Blob hash recomputed from the attached bytes.
