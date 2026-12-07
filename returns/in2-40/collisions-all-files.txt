@@ -1,0 +1,64 @@
+FaceHoldMachine.swift:27:8: error: invalid redeclaration of 'FaceHoldMachine'
+SeekLandingStateMachine.swift:104:13: error: invalid redeclaration of 'SeekLegEffect'
+SeekLandingStateMachine.swift:120:13: error: invalid redeclaration of 'SeekLegPhase'
+SeekLandingStateMachine.swift:131:15: error: invalid redeclaration of 'SeekLandingStateMachine'
+SeekLandingStateMachine.swift:131:15: error: type 'SeekLandingStateMachine' does not conform to protocol 'Equatable'
+SeekLandingStateMachine.swift:137:36: error: 'SeekLegPhase' is ambiguous for type lookup in this context
+SeekLandingStateMachine.swift:154:19: error: type 'SeekLandingStateMachine.ExactTickResult' does not conform to protocol 'Equatable'
+SeekLandingStateMachine.swift:155:30: error: 'SeekLegEffect' is ambiguous for type lookup in this context
+SeekLandingStateMachine.swift:165:66: error: 'SeekLegEffect' is ambiguous for type lookup in this context
+SeekLandingStateMachine.swift:202:43: error: 'SeekLegEvent' is ambiguous for type lookup in this context
+SeekLandingStateMachine.swift:203:71: error: 'SeekLegEffect' is ambiguous for type lookup in this context
+SeekLandingStateMachine.swift:347:44: error: 'SeekLegEffect' is ambiguous for type lookup in this context
+SeekLandingStateMachine.swift:70:15: error: invalid redeclaration of 'Frame0Poll'
+SeekLandingStateMachine.swift:86:13: error: invalid redeclaration of 'SeekLegEvent'
+SeekLandingStateMachine.swift:86:13: error: type 'SeekLegEvent' does not conform to protocol 'Equatable'
+SeekLandingStateMachine.swift:90:19: error: 'Frame0Poll' is ambiguous for type lookup in this context
+SeekLandingStateMachine_in2-18.swift:102:13: error: invalid redeclaration of 'SeekLegEffect'
+SeekLandingStateMachine_in2-18.swift:118:13: error: invalid redeclaration of 'SeekLegPhase'
+SeekLandingStateMachine_in2-18.swift:129:15: error: invalid redeclaration of 'SeekLandingStateMachine'
+SeekLandingStateMachine_in2-18.swift:129:15: error: type 'SeekLandingStateMachine' does not conform to protocol 'Equatable'
+SeekLandingStateMachine_in2-18.swift:135:36: error: 'SeekLegPhase' is ambiguous for type lookup in this context
+SeekLandingStateMachine_in2-18.swift:160:43: error: 'SeekLegEvent' is ambiguous for type lookup in this context
+SeekLandingStateMachine_in2-18.swift:161:71: error: 'SeekLegEffect' is ambiguous for type lookup in this context
+SeekLandingStateMachine_in2-18.swift:305:44: error: 'SeekLegEffect' is ambiguous for type lookup in this context
+SeekLandingStateMachine_in2-18.swift:318:11: error: 'SeekLandingStateMachine' is ambiguous for type lookup in this context
+SeekLandingStateMachine_in2-18.swift:327:13: error: invalid redeclaration of 'SeekLandingTests'
+SeekLandingStateMachine_in2-18.swift:68:15: error: invalid redeclaration of 'Frame0Poll'
+SeekLandingStateMachine_in2-18.swift:84:13: error: invalid redeclaration of 'SeekLegEvent'
+SeekLandingStateMachine_in2-18.swift:84:13: error: type 'SeekLegEvent' does not conform to protocol 'Equatable'
+SeekLandingStateMachine_in2-18.swift:88:19: error: 'Frame0Poll' is ambiguous for type lookup in this context
+SeekLandingStateMachine_in2-32.swift:131:15: error: type 'SeekLandingStateMachine' does not conform to protocol 'Equatable'
+SeekLandingStateMachine_in2-32.swift:137:36: error: 'SeekLegPhase' is ambiguous for type lookup in this context
+SeekLandingStateMachine_in2-32.swift:154:19: error: type 'SeekLandingStateMachine.ExactTickResult' does not conform to protocol 'Equatable'
+SeekLandingStateMachine_in2-32.swift:155:30: error: 'SeekLegEffect' is ambiguous for type lookup in this context
+SeekLandingStateMachine_in2-32.swift:165:66: error: 'SeekLegEffect' is ambiguous for type lookup in this context
+SeekLandingStateMachine_in2-32.swift:202:43: error: 'SeekLegEvent' is ambiguous for type lookup in this context
+SeekLandingStateMachine_in2-32.swift:203:71: error: 'SeekLegEffect' is ambiguous for type lookup in this context
+SeekLandingStateMachine_in2-32.swift:347:44: error: 'SeekLegEffect' is ambiguous for type lookup in this context
+SeekLandingStateMachine_in2-32.swift:360:11: error: 'SeekLandingStateMachine' is ambiguous for type lookup in this context
+SeekLandingStateMachine_in2-32.swift:86:13: error: type 'SeekLegEvent' does not conform to protocol 'Equatable'
+SeekLandingStateMachine_in2-32.swift:90:19: error: 'Frame0Poll' is ambiguous for type lookup in this context
+SeekTagAdapter.swift:19:8: error: invalid redeclaration of 'SeekTagAdapter'
+SeekTagAdapter.swift:39:12: error: type 'SeekTagAdapter.Begin' does not conform to protocol 'Equatable'
+SeekTagAdapter.swift:41:20: error: 'SeekLegEvent' is ambiguous for type lookup in this context
+SeekTagAdapter.swift:45:12: error: type 'SeekTagAdapter.Feed' does not conform to protocol 'Equatable'
+SeekTagAdapter.swift:46:20: error: 'SeekLegEvent' is ambiguous for type lookup in this context
+SeekTagAdapter.swift:90:24: error: 'SeekLegEvent' is ambiguous for type lookup in this context
+SeekTagAdapter_in2-18.swift:39:12: error: type 'SeekTagAdapter.Begin' does not conform to protocol 'Equatable'
+SeekTagAdapter_in2-18.swift:41:20: error: 'SeekLegEvent' is ambiguous for type lookup in this context
+SeekTagAdapter_in2-18.swift:45:12: error: type 'SeekTagAdapter.Feed' does not conform to protocol 'Equatable'
+SeekTagAdapter_in2-18.swift:46:20: error: 'SeekLegEvent' is ambiguous for type lookup in this context
+SeekTagAdapter_in2-18.swift:90:24: error: 'SeekLegEvent' is ambiguous for type lookup in this context
+WireFrameStep.swift:54:12: error: type 'WireFrameStep.State' does not conform to protocol 'Equatable'
+WireFrameStep.swift:57:26: error: 'FaceHoldMachine' is ambiguous for type lookup in this context
+WireFrameStep.swift:70:23: error: 'FaceHoldMachine' is ambiguous for type lookup in this context
+WireFrameStep.swift:7:8: error: invalid redeclaration of 'WireFrameStep'
+WireFrameStepR3Reference.swift:50:12: error: type 'WireFrameStepR3.State' does not conform to protocol 'Equatable'
+WireFrameStepR3Reference.swift:53:26: error: 'FaceHoldMachine' is ambiguous for type lookup in this context
+WireFrameStepR3Reference.swift:66:23: error: 'FaceHoldMachine' is ambiguous for type lookup in this context
+WireFrameStep_in2-21.swift:7:8: error: invalid redeclaration of 'WireFrameStep'
+WireFrameStep_in2-25.swift:49:12: error: type 'WireFrameStep.State' does not conform to protocol 'Equatable'
+WireFrameStep_in2-25.swift:52:26: error: 'FaceHoldMachine' is ambiguous for type lookup in this context
+WireFrameStep_in2-25.swift:65:23: error: 'FaceHoldMachine' is ambiguous for type lookup in this context
+error: emit-module command failed with exit code 1 (use -v to see invocation)

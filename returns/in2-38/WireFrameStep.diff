@@ -1,0 +1,11 @@
+4c4
+< // Packet: in2-12, r2 in2-21: crop window with a mode parameter. r3 in2-25: composes WireGlyphRun (in2-23) and FaceHoldMachine (in2-24). r3 part 2 in2-28: optional mesh fill (WireFrameFill). Lab: in2.
+---
+> // Packet: in2-12, r2 in2-21: crop window with a mode parameter. r3 in2-25: composes WireGlyphRun (in2-23) and FaceHoldMachine (in2-24). r3 part 2 in2-28: optional mesh fill (WireFrameFill). r3 part 3 in2-38: fillWinding. Lab: in2.
+38a39,40
+>         /// r3 part 3 (in2-38): triangle winding for the fill. Default .sorted (earlier behaviour). Read only when fill is set.
+>         var fillWinding: WireFrameFill.Winding = .sorted
+126c128
+<             out.fill = WireFrameFill.compute(positions: input.meshPoints ?? [:], z: input.meshZ, shade: shade)
+---
+>             out.fill = WireFrameFill.compute(positions: input.meshPoints ?? [:], z: input.meshZ, shade: shade, winding: input.fillWinding)

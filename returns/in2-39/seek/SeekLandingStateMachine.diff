@@ -1,0 +1,22 @@
+130a131,136
+> /// r5 (in2-39): how the frame0 gate poll compares the elapsed time with the window.
+> /// .atLeast (default, the r3/r4 behaviour): elapsed >= window fails the gate.
+> /// .greaterThan: only elapsed > window fails it (the same strictness the landing deadline has since r3.2).
+> /// Which one the product needs is for goreda and the owner; the default is unchanged.
+> public enum GatePollComparison: Equatable, Sendable { case atLeast, greaterThan }
+> 
+133a140,141
+>     /// r5 (in2-39): strictness of the frame0 gate poll against the window. Default .atLeast (earlier behaviour).
+>     public var gatePollComparison: GatePollComparison
+148c156,157
+<     public init(gateWindowSeconds: Double = 10.0, parkedVideo: Bool = false) {
+---
+>     public init(gateWindowSeconds: Double = 10.0, parkedVideo: Bool = false,
+>                 gatePollComparison: GatePollComparison = .atLeast) {
+149a159
+>         self.gatePollComparison = gatePollComparison
+265c275,276
+<             if elapsed >= gateWindowSeconds {
+---
+>             let gateWindowElapsed = gatePollComparison == .atLeast ? (elapsed >= gateWindowSeconds) : (elapsed > gateWindowSeconds)
+>             if gateWindowElapsed {
