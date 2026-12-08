@@ -1,0 +1,10 @@
+1ns-69 executed log (Linux, g++ -std=c++17 -O2), 2026-12-08 UTC
+HARNESS: g++ -std=c++17 -O2 harness_1ns69.cpp -ldl (chain hit_detect, gen60 3s/20hits seed 1000, mono)
+(a) rev9 scans: 44100 ss 1..500 + 501..1000, 48000 ss 1..500 + 501..1000 (~70s per 500): 2000 schedules.
+    Result: 1723/2000 differ; 3489 onset shifts; 0 strength, 0 klass; |dt| max 12.086 p50 4.580 p95 10.340 ms.
+    Boundary correlation: replayed schedules in python (xorshift64* identical), simulated envh_ shift points
+    (size 2048+0.1sr+4096, shift to block start; condition need+2048>size): 3489/3489 shifted onsets within
+    refine_back of a shift boundary (2813 schedule side, 1386 uniform-8192 side, 710 both; 0 neither).
+(b) shadow: /tmp/rt69/shadow = master + env_keep_ = 2048+refine_back shift keep, envh_ resized. Build + ctest 13/13.
+    Rerun same 2000 schedules: 0/2000 differ. Multiples vs rev9 (1ns-66 signal set, harness66 grid+ghost):
+    166/246 cells differ, 223 detections, onset-only, max 22.958 ms (ghost 48000 blk 128).

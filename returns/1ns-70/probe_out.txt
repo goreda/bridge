@@ -1,0 +1,8 @@
+P1 unknown stage -> NULL: OK
+P2 bad param -> NULL: OK
+P3 oversize untouched: OK
+P4 4096 cap, oldest dropped: n=4096 first=190.408 s OK
+P5 has_prepass(v7)=1: OK
+P5 has_prepass(live)=0: OK
+P6 delay_frames: hd;tr=4096 tr=0: OK
+P6 delay_frames(tr)=2048: OK

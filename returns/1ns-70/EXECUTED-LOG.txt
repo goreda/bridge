@@ -1,0 +1,11 @@
+1ns-70 executed log, 2026-12-08 UTC (Linux g++ -std=c++17 -O2, rev9 master)
+READ: hushu.h (101 lines), README.md (76), hushu_gorav.hpp (113) — full texts.
+MAP: 22 promises -> 13 ctest cases (table in REPORT).
+PROBES (probe_1ns70.cpp, built against rev9 lib, probe_out.txt):
+  P1 unknown stage -> NULL: OK
+  P2 bad param (pre_ms=abc) -> NULL: OK
+  P3 oversize block returns -1 AND buffer memcmp-identical: OK
+  P4 detections cap: 600 s, 25 ms thumps every 100 ms (~6000 fires): hushu_chain_detections returns 4096, first kept onset 190.408 s (oldest dropped): OK (27.7 s runtime)
+  P5 has_prepass: v7 chain -> 1, live chain -> 0: OK
+  P6 delay_frames: hd;tr -> 4096, tr alone -> 2048: OK
+  (-2 exception path and thread rule: no probe possible; noted in report. Alias rule: verified unchecked by grep of api.cpp/chain.cpp.)

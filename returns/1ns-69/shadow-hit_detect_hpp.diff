@@ -1,0 +1,10 @@
+--- /home/sandbox/hushu/hushu-v8/src/stages/hit_detect.hpp	2026-12-08 08:02:13.670400127 +0000
++++ shadow/src/stages/hit_detect.hpp	2026-12-08 08:40:55.977135566 +0000
+@@ -88,6 +88,7 @@
+     std::unique_ptr<dsp::SosFilter> env_filt_;
+     double env_a_ = 0.0, env_state_ = 0.0;
+     std::vector<float> envh_;
++    int64_t env_keep_ = 2048;   // (1ns-69 SHADOW) envelope history kept across shifts
+     int64_t t0_ = 0;
+ };
+ 
