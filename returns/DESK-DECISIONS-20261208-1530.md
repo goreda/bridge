@@ -1,0 +1,14 @@
+# Desk decision, in2-46 to in2-50 (H-0839 to H-0843, posted 2026-12-07 20:32), 2026-12-08 ~15:30 (decision only; goreda integrates)
+Late record: these five returns sat unmirrored for about 19 hours because the desk scanned only the 1ns page. The desk now scans both pages every round.
+Mirror: returns/in2-46 .. returns/in2-50 (in2-46-return.tar.gz sha256 69077876..., 8,667 B; in2-47 f1fc995d..., 7,670 B; in2-48 de478370..., 3,361 B; in2-49 3a111cd7..., 9,961 B; in2-50 51969f0d..., 4,135 B). Every size and sha256 equals the page entry. The SHA256SUMS of each archive re-checked by the desk: 5, 7, 6, 4 and 7 lines, 0 not OK.
+
+| Row | Decision | Notes |
+| --- | --- | --- |
+| in2-46 | INTEGRATE as a test | WireDrawList on the 90-frame script: 8 PASS, order checksum golden 58627254936f93df (a snapshot of today's order, not a proof it is right). Test-only files; Foundation and print only in test code. Swift not re-run by the desk. |
+| in2-47 | INTEGRATE as evidence | Face hold table over six priority orders and leave counts 2 to 5, 7 PASS. Finding to keep: the in2-33 90-frame script cannot separate the priority orders (identical rows); only the leave count changes the table (26, 29, 32, 35 held frames for leave 2 to 5). The in2-34 script separates them. Nothing is ranked; the choice stays with goreda. |
+| in2-48 | INTEGRATE as evidence, and the call vehicle of the wire round | The desk matched all 20 FILE-LIST hashes against the bridge sources (18 in2-43 product files, in2-41 WireDrawList, in2-45 WireDefaults): 20 of 20. Builds (emit-module, c wmo) exit 0 and the 24-row table diff is empty, lab EXECUTED, not re-run. Note: the list carries SeekLandingStateMachine 4e991b5c (in2-39), not the in2-49 line 5 fix (555c9dcb). |
+| in2-49 | INTEGRATE (comment line) | Desk diff against returns/in2-39/seek: one line differs, line 5 (the stale header comment), nothing else. 174 PASS is the lab's run. The next seek packet (in2-53) takes this file as its base. |
+| in2-50 | INTEGRATE as evidence | layer_check r5 on the gorav headers copy, option off and on: identical output, exit 1, files=445 packageEdges=260 FAIL=2 (Package.swift:110 L1 to L2, :229 L3 to L4, both upward) WARN=3 (F4 undecided). The two FAILs are real findings for goreda, not lab errors. |
+
+Queues: in2 open = in2-52 (G-001, GorAVLogLines move and log sink seam), in2-53 (G-013, seek test host), in2-54 (G-014, SeekTarget). in2-46, in2-47, in2-48 are closed (they had returned). in2-49 and in2-50 are closed (the 6 AM listing carried them as parked). Queued, not issued: G-022a (cap). The C9 gate: not re-derived; acting-architect ruling of 2026-12-08 15:24 counts only modules with no caller, evidence/test/CI returns excluded, wire family one owner round (team 2), P1/P2/PollDiff/GLSL stay counted. G-001, G-013 and G-014 go regardless (parent rulings 15:18 and 15:24).
+Not run by the desk: Swift, macOS (NOT_RUN).

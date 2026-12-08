@@ -1,0 +1,63 @@
+--- face hold sweep over the in2-33 90-frame script (no ranking) ---
+priority=fail>hand>conf leave=2 held=26 longest=17 starts=3 first=20,50,60 reasonFrames(fail,hand,conf)=5,17,4
+priority=fail>hand>conf leave=3 held=29 longest=18 starts=3 first=20,50,60 reasonFrames(fail,hand,conf)=6,18,5
+priority=fail>hand>conf leave=4 held=32 longest=19 starts=3 first=20,50,60 reasonFrames(fail,hand,conf)=7,19,6
+priority=fail>hand>conf leave=5 held=35 longest=20 starts=3 first=20,50,60 reasonFrames(fail,hand,conf)=8,20,7
+priority=fail>conf>hand leave=2 held=26 longest=17 starts=3 first=20,50,60 reasonFrames(fail,hand,conf)=5,17,4
+priority=fail>conf>hand leave=3 held=29 longest=18 starts=3 first=20,50,60 reasonFrames(fail,hand,conf)=6,18,5
+priority=fail>conf>hand leave=4 held=32 longest=19 starts=3 first=20,50,60 reasonFrames(fail,hand,conf)=7,19,6
+priority=fail>conf>hand leave=5 held=35 longest=20 starts=3 first=20,50,60 reasonFrames(fail,hand,conf)=8,20,7
+priority=hand>fail>conf leave=2 held=26 longest=17 starts=3 first=20,50,60 reasonFrames(fail,hand,conf)=5,17,4
+priority=hand>fail>conf leave=3 held=29 longest=18 starts=3 first=20,50,60 reasonFrames(fail,hand,conf)=6,18,5
+priority=hand>fail>conf leave=4 held=32 longest=19 starts=3 first=20,50,60 reasonFrames(fail,hand,conf)=7,19,6
+priority=hand>fail>conf leave=5 held=35 longest=20 starts=3 first=20,50,60 reasonFrames(fail,hand,conf)=8,20,7
+priority=hand>conf>fail leave=2 held=26 longest=17 starts=3 first=20,50,60 reasonFrames(fail,hand,conf)=5,17,4
+priority=hand>conf>fail leave=3 held=29 longest=18 starts=3 first=20,50,60 reasonFrames(fail,hand,conf)=6,18,5
+priority=hand>conf>fail leave=4 held=32 longest=19 starts=3 first=20,50,60 reasonFrames(fail,hand,conf)=7,19,6
+priority=hand>conf>fail leave=5 held=35 longest=20 starts=3 first=20,50,60 reasonFrames(fail,hand,conf)=8,20,7
+priority=conf>fail>hand leave=2 held=26 longest=17 starts=3 first=20,50,60 reasonFrames(fail,hand,conf)=5,17,4
+priority=conf>fail>hand leave=3 held=29 longest=18 starts=3 first=20,50,60 reasonFrames(fail,hand,conf)=6,18,5
+priority=conf>fail>hand leave=4 held=32 longest=19 starts=3 first=20,50,60 reasonFrames(fail,hand,conf)=7,19,6
+priority=conf>fail>hand leave=5 held=35 longest=20 starts=3 first=20,50,60 reasonFrames(fail,hand,conf)=8,20,7
+priority=conf>hand>fail leave=2 held=26 longest=17 starts=3 first=20,50,60 reasonFrames(fail,hand,conf)=5,17,4
+priority=conf>hand>fail leave=3 held=29 longest=18 starts=3 first=20,50,60 reasonFrames(fail,hand,conf)=6,18,5
+priority=conf>hand>fail leave=4 held=32 longest=19 starts=3 first=20,50,60 reasonFrames(fail,hand,conf)=7,19,6
+priority=conf>hand>fail leave=5 held=35 longest=20 starts=3 first=20,50,60 reasonFrames(fail,hand,conf)=8,20,7
+--- end table ---
+PASS one row for every pair: 6 priority orders x 4 leave counts
+PASS reproducible: same table twice in one run
+PASS on the in2-33 script the 6 priority orders give identical rows per leave count (the script never has two reasons at once)
+--- same sweep on the in2-34 scripted run (it has frames where two reasons apply), extra table ---
+priority=fail>hand>conf leave=2 held=49 longest=26 starts=7 first=5,10,40,50,60,77,80 reasonFrames(fail,hand,conf)=12,20,17
+priority=fail>hand>conf leave=3 held=56 longest=27 starts=6 first=5,10,40,50,60,77 reasonFrames(fail,hand,conf)=15,20,21
+priority=fail>hand>conf leave=4 held=62 longest=28 starts=6 first=5,10,40,50,60,77 reasonFrames(fail,hand,conf)=17,20,25
+priority=fail>hand>conf leave=5 held=68 longest=34 starts=5 first=5,40,50,60,77 reasonFrames(fail,hand,conf)=19,20,29
+priority=fail>conf>hand leave=2 held=49 longest=26 starts=7 first=5,10,40,50,60,77,80 reasonFrames(fail,hand,conf)=12,13,24
+priority=fail>conf>hand leave=3 held=56 longest=27 starts=6 first=5,10,40,50,60,77 reasonFrames(fail,hand,conf)=15,13,28
+priority=fail>conf>hand leave=4 held=62 longest=28 starts=6 first=5,10,40,50,60,77 reasonFrames(fail,hand,conf)=17,13,32
+priority=fail>conf>hand leave=5 held=68 longest=34 starts=5 first=5,40,50,60,77 reasonFrames(fail,hand,conf)=19,13,36
+priority=hand>fail>conf leave=2 held=49 longest=26 starts=7 first=5,10,40,50,60,77,80 reasonFrames(fail,hand,conf)=10,22,17
+priority=hand>fail>conf leave=3 held=56 longest=27 starts=6 first=5,10,40,50,60,77 reasonFrames(fail,hand,conf)=13,22,21
+priority=hand>fail>conf leave=4 held=62 longest=28 starts=6 first=5,10,40,50,60,77 reasonFrames(fail,hand,conf)=15,22,25
+priority=hand>fail>conf leave=5 held=68 longest=34 starts=5 first=5,40,50,60,77 reasonFrames(fail,hand,conf)=17,22,29
+priority=hand>conf>fail leave=2 held=49 longest=26 starts=7 first=5,10,40,50,60,77,80 reasonFrames(fail,hand,conf)=10,22,17
+priority=hand>conf>fail leave=3 held=56 longest=27 starts=6 first=5,10,40,50,60,77 reasonFrames(fail,hand,conf)=13,22,21
+priority=hand>conf>fail leave=4 held=62 longest=28 starts=6 first=5,10,40,50,60,77 reasonFrames(fail,hand,conf)=15,22,25
+priority=hand>conf>fail leave=5 held=68 longest=34 starts=5 first=5,40,50,60,77 reasonFrames(fail,hand,conf)=17,22,29
+priority=conf>fail>hand leave=2 held=49 longest=26 starts=7 first=5,10,40,50,60,77,80 reasonFrames(fail,hand,conf)=12,13,24
+priority=conf>fail>hand leave=3 held=56 longest=27 starts=6 first=5,10,40,50,60,77 reasonFrames(fail,hand,conf)=15,13,28
+priority=conf>fail>hand leave=4 held=62 longest=28 starts=6 first=5,10,40,50,60,77 reasonFrames(fail,hand,conf)=17,13,32
+priority=conf>fail>hand leave=5 held=68 longest=34 starts=5 first=5,40,50,60,77 reasonFrames(fail,hand,conf)=19,13,36
+priority=conf>hand>fail leave=2 held=49 longest=26 starts=7 first=5,10,40,50,60,77,80 reasonFrames(fail,hand,conf)=10,15,24
+priority=conf>hand>fail leave=3 held=56 longest=27 starts=6 first=5,10,40,50,60,77 reasonFrames(fail,hand,conf)=13,15,28
+priority=conf>hand>fail leave=4 held=62 longest=28 starts=6 first=5,10,40,50,60,77 reasonFrames(fail,hand,conf)=15,15,32
+priority=conf>hand>fail leave=5 held=68 longest=34 starts=5 first=5,40,50,60,77 reasonFrames(fail,hand,conf)=17,15,36
+--- end extra table ---
+PASS on the in2-34 scripted run the priority order changes the reason counts
+shipped defaults row: priority=fail>hand>conf leave=3 held=29 longest=18 starts=3 first=20,50,60 reasonFrames(fail,hand,conf)=6,18,5
+held frames of the defaults row: [20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 50, 51, 52, 53, 54, 55, 60, 61, 62, 63, 64]
+PASS defaults row equals the in2-33 log: same held frames | log 29 frames, row 29
+in2-34 scripted run, defaults: held=62 longest=28 starts=6 first=[5, 10, 40, 50, 60, 77]
+FAIL defaults row equals the in2-34 log: held frames on the in2-34 scripted run | row 62, log 56
+PASS the sweep is sensitive to the leave count
+FAILURES=1

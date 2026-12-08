@@ -1,0 +1,11 @@
+--- orig.swift	2026-12-07 17:28:13.702994127 +0000
++++ SeekLandingStateMachine.swift	2026-12-07 17:28:22.454067997 +0000
+@@ -2,7 +2,7 @@
+ // machine for the seek leg: frame0 gate, audio first-frame landing,
+ // mute/unmute, timeout policy. Foundation only, no AppKit, no concurrency
+ // primitives beyond what the reducer needs (it is value-typed: callers own
+-// scheduling). Tests ride inside the module (SeekLandingTests.run()).
++// scheduling). The tests are in SeekLandingTests.swift (the test target), not in this file.
+ //
+ // Grounding (src/gorav@4dbed5f4):
+ // - 189k PERMANENT ENGINE RULE (ReadinessAnchorSession.swift header): the
