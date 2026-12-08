@@ -1,0 +1,6 @@
+aac: last differing sample 251388 (frame 125694); samples after that bit-identical: True
+aac: p2 head silent? max abs of first 2048 p2 samples: 31113; p1 same region: 32660
+mp3: pass2 == extra_head + pass1 exactly: True; extra head max abs LSB 453, head all zero: False
+opus: pass2 == extra_head + pass1 exactly: True; extra head max abs LSB 234, head all zero: False
+ac3: pass2 == extra_head + pass1 exactly: True; extra head max abs LSB 70, head all zero: False
+eac3: pass2 == extra_head + pass1 exactly: True; extra head max abs LSB 70, head all zero: False

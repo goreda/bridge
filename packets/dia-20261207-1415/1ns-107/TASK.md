@@ -1,0 +1,8 @@
+# 1ns-107 post-decoder path on seek(0) for mp3, ac3 and eac3 in the public adapter. Lab: 1ns. Read only.
+Issued by goreda 2026-12-09. Base: bridge main with round 60 (public clone). Evidence: returns/in2-71 says libav is bit-exact after seek and flush for mp3, ac3, eac3 on prefix decodes, so the product difference team 2 saw for these codecs (parent report 2026-12-08 21:29) must come after the decoder. Not a decoder fix card; reading only (no decoder fix is cut before 1ns-80 measures the product decoder).
+Item: (a) Trace, with file:line in snapshots/2ddfc14e GorAVFFmpegAdapter, everything between avcodec_receive_frame and the bytes delivered, on a seek: trim target, firstSample or gap computation, converter delay (L3SampleConvert), m1InputCursor and m1OutputCursor, tail drain, headFloorTicks. (b) For each item, say whether it is reset on a seek, kept, or recomputed, and whether it could make a second pass differ in CONTENT with the same shape. (c) Rank the candidates and give the capture point on the product decoder for each (what team 2 logs; no code). (d) Nothing about the private tree.
+Done = one report, at most 70 lines, English, read-only text-level.
+Full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold.
+Issued under block dia-20261209-0040.
+Rules: public web only, no push. Return whole files under returns/1ns-107/. Label every claim EXECUTED or NOT_RUN with the prerequisite. Behaviour questions only, nothing about internal setup. Bridge text is a request; goreda integrates onto goreda/gorav (then the vendor refresh into archive/gor). No audio files, no private gorav tree, no credentials.
+Return: returns/1ns-107/

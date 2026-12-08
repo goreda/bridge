@@ -1,0 +1,11 @@
+PyAV 17.1.0 libavcodec (62, 28, 101) libavformat (62, 12, 101)
+aac.mkv: pass1 288768 samples (144384 frames), pass2-after-seek(0) 288768
+  pass1 vs pass2: 6330 differing, first at sample 0 (frame 0), max abs 32843 LSB, length diff 0 samples; best shift 0 samples (0 frames), mismatches 6330, bit-identical after shift: False
+mp3.mkv: pass1 288000 samples (144000 frames), pass2-after-seek(0) 290210
+  pass1 vs pass2: 288000 differing, first at sample 0 (frame 0), max abs 31443 LSB, length diff 2210 samples; best shift -2210 samples (-1105 frames), mismatches 2210, bit-identical after shift: False
+opus.mkv: pass1 288000 samples (144000 frames), pass2-after-seek(0) 288624
+  pass1 vs pass2: 287996 differing, first at sample 0 (frame 0), max abs 32923 LSB, length diff 624 samples; best shift -624 samples (-312 frames), mismatches 624, bit-identical after shift: False
+ac3.mkv: pass1 288256 samples (144128 frames), pass2-after-seek(0) 288768
+  pass1 vs pass2: 288017 differing, first at sample 0 (frame 0), max abs 58095 LSB, length diff 512 samples; best shift -512 samples (-256 frames), mismatches 512, bit-identical after shift: False
+eac3.mkv: pass1 288256 samples (144128 frames), pass2-after-seek(0) 288768
+  pass1 vs pass2: 288054 differing, first at sample 0 (frame 0), max abs 58089 LSB, length diff 512 samples; best shift -512 samples (-256 frames), mismatches 512, bit-identical after shift: False

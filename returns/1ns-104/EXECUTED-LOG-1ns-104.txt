@@ -1,0 +1,19 @@
+EXECUTED-LOG 1ns-104 (adapter root-cause reading)
+Bridge /tmp/bridge70 at e355780c. Card packets/dia-20261207-1415/1ns-104/TASK.md, sha256 cf411d4fa4b940d4... (matches).
+in2-71 NOT read (held file list). No Sensing/Eyes/photon-grain/GrainReliability files touched.
+
+EXECUTED (reads and greps only):
+- snapshots/2ddfc14e/.../GorAVFFmpegAdapter/: directory listing; FFmpegSoftwareAudioDecoder.swift
+  :555-700 (seekDescriptor, seek, converted-path codec replacement, emitConvertedChunk) and :780-870
+  (bound trim, SKIP_SAMPLES hard fail, drain flush, headFloorTicks skip) read in full; FFmpegSoftwareDecoder.swift
+  seek lines :419-429 and L3AVCoordinator.swift :28,:90 noted as the video-side and joint seams.
+- FFmpeg source /tmp/rt83/src, RELEASE file = 7.1: aac/aacdec.c flush :525-541 and random_state :1230;
+  mpegaudiodec_template.c mp_flush :1624-1630, flush :1632-1635; opus/dec.c opus_decode_flush :632-650 (.flush :781);
+  ac3dec.c and eac3dec.c greps show no .flush callback; ac3dec.h :170-172, :247 (delay buffers).
+- 1ns-102 measurement results (PyAV open-context seek(0), this session) used as the reproduced shape for candidate 1.
+- returns/1ns-96 used for the admission-table reference (audio-only m4a/mp3/ogg/flac refused).
+
+NOT_RUN: everything behavioural about the product decoder; no Swift, no macOS, no private tree.
+
+Files: REPORT-1ns-104.md, EXECUTED-LOG-1ns-104.txt.
+secret scan: clean

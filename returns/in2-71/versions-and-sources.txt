@@ -1,0 +1,9 @@
+python3 -m venv /tmp/venv-av; pip install av==17.1.0 numpy 2.2.6   (PyAV wheel av-17.1.0-cp310-cp310-manylinux_2_28_x86_64)
+av.library_versions: libavutil 60.26.101, libavcodec 62.28.101, libavformat 62.12.101, libswresample 6.3.101
+ffmpeg CLI (signal encoding only): 8.1.3-instinct
+FFmpeg source read at tag n8.1, raw.githubusercontent.com/FFmpeg/FFmpeg/n8.1/:
+ libavcodec/aac/aacdec.c (flush :556-571, random_state init :1265), libavcodec/aac/aacdec_proc_template.c (:93-104),
+ libavcodec/mpegaudiodec_template.c (:1629-1640), libavcodec/ac3dec.c (:149-157), libavcodec/opus/dec.c (:633-651),
+ libavcodec/decode.c (skip_samples :317-383, ff_decode_flush_buffers :2308-2323), libavcodec/avcodec.c (:357),
+ libavformat/demux.c (:1545-1547), libavformat/seek.c (:742), libavformat/oggdec.c (:185-186, 246-247, 877-886), libavformat/oggparseopus.c (:62-63)
+Adapter: snapshots/2ddfc14e/archive/gor/Packages/gorav/Sources/GorAVFFmpegAdapter/FFmpegSoftwareAudioDecoder.swift, L3SampleConvert.swift
