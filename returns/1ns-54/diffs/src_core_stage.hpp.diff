@@ -1,0 +1,34 @@
+--- a/src/core/stage.hpp (rev2)
++++ b/src/core/stage.hpp (1ns-54)
+@@ -29,6 +29,14 @@
+     const std::vector<std::vector<float>>* reference = nullptr;
+ };
+ 
++// Detections store bound (per stage). When full, the OLDEST detection is
++// dropped (fixed ring semantics over a capped contiguous store).
++constexpr size_t kMaxDetections = 4096;
++inline void push_detection(std::vector<Detection>& d, const Detection& det) {
++    if (d.size() >= kMaxDetections) d.erase(d.begin());
++    d.push_back(det);
++}
++
+ class Stage {
+ public:
+     virtual ~Stage() = default;
+@@ -37,6 +45,16 @@
+     virtual int lookaheadFrames() const { return 0; }
+     virtual void init(int sr, int channels) { (void)sr; (void)channels; }
+ 
++    // Called once by the chain after init: preallocate every per-block
++    // scratch buffer for the live path. After prepare(), process_block
++    // must not allocate for any block of up to block_frames.
++    virtual void prepare(int64_t /*block_frames*/) {}
++
++    // Largest block the stage's internal history buffers can hold at
++    // this sample rate. The chain rejects block_frames above the
++    // strictest live stage's limit in hushu_chain_create.
++    virtual int64_t maxBlockFrames(int /*sr*/) const { return INT64_MAX; }
++
+     // Pre-pass entry (whole file, per channel planes).
+     virtual void run_whole(std::vector<std::vector<float>>& /*ch*/,
+                            const std::vector<std::vector<float>>& /*ref*/) {}

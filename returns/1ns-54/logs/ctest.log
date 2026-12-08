@@ -1,0 +1,15 @@
+$ cd build && ctest --output-on-failure
+    Start 2: test_filters
+2/6 Test #2: test_filters .....................   Passed    0.00 sec
+    Start 3: test_wav
+3/6 Test #3: test_wav .........................   Passed    0.00 sec
+    Start 4: test_chain
+4/6 Test #4: test_chain .......................   Passed    0.19 sec
+    Start 5: test_detector
+5/6 Test #5: test_detector ....................   Passed    0.44 sec
+    Start 6: test_noalloc
+6/6 Test #6: test_noalloc .....................   Passed    1.15 sec
+
+100% tests passed, 0 tests failed out of 6
+
+Total Test time (real) =   1.79 sec

@@ -1,0 +1,7 @@
+$ python3 tests/python/test_parity.py  (HUSHU_CLIPS not set: SBR parity skipped, needs the Alizadeh clip)
+PASS v7 core matches Python reference (SNR > 60 dB)
+v7+TRHD parity SNR 137.1 dB, max diff 5.96e-08
+PASS v7+TRHD chain matches Python reference (SNR > 60 dB)
+PASS both detectors: 0 false fires on identical hiss (py 0, c++ 0)
+HUSHU_CLIPS not set: skipped SBR parity on the Alizadeh clip
+FAILURES: 0

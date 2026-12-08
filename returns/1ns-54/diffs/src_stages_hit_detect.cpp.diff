@@ -1,0 +1,168 @@
+--- a/src/stages/hit_detect.cpp (rev2)
++++ b/src/stages/hit_detect.cpp (1ns-54)
+@@ -9,18 +9,20 @@
+ static constexpr double IQRN = 1.349;
+ 
+ bool TrailQ::push(double v, double& med, double& iqr) {
+-    buf_.insert(v);
+-    q_.push_back(v);
+-    if ((int)q_.size() > win_) {
+-        auto it = buf_.find(q_.front());
+-        if (it != buf_.end()) buf_.erase(it);
+-        q_.pop_front();
++    if (count_ == (size_t)win_) {
++        double old = ring_[head_];
++        head_ = (head_ + 1) % (size_t)win_;
++        auto it = std::lower_bound(sorted_.begin(), sorted_.end(), old);
++        if (it != sorted_.end() && *it == old) sorted_.erase(it);
++    } else {
++        count_++;
+     }
+-    size_t n = buf_.size();
++    ring_[(head_ + count_ - 1) % (size_t)win_] = v;
++    sorted_.insert(std::lower_bound(sorted_.begin(), sorted_.end(), v), v);
++    size_t n = sorted_.size();
+     if (n < 20) return false;
+-    auto at = [&](size_t i) { auto it = buf_.begin(); std::advance(it, i); return *it; };
+-    med = at(n / 2);
+-    iqr = at((size_t)(n * 0.75)) - at((size_t)(n * 0.25));
++    med = sorted_[n / 2];
++    iqr = sorted_[(size_t)(n * 0.75)] - sorted_[(size_t)(n * 0.25)];
+     return true;
+ }
+ 
+@@ -43,17 +45,19 @@
+     min_gap_ = (int)(0.025 / hop_s);
+     refine_back = (int)(0.035 * sr);
+     past_.assign(5, std::vector<float>(nb, 0.0f));
++    floor_.assign(nb, 0.0f);
++    refv_.assign(nb, 0.0f);
+ }
+ 
+ bool HitDetector::process_frame(const float* P, double* zhi_out, double* zlo_out) {
+     int nb = Nf / 2 + 1;
+     if (first_) {
+-        floor_.assign(P, P + nb);
+-        for (int r = 0; r < 5; r++) past_[r].assign(P, P + nb);
++        std::copy(P, P + nb, floor_.begin());
++        for (int r = 0; r < 5; r++) std::copy(P, P + nb, past_[r].begin());
+         first_ = false;
+     }
+-    // ref = max(median(past 5) or last past, floor)
+-    std::vector<float> ref(nb);
++    // ref = max(median(past 5) or last past, floor); refv_ is preallocated scratch
++    float* ref = refv_.data();
+     if (past_n_ >= 3) {
+         for (int b = 0; b < nb; b++) {
+             float v[5] = {past_[0][b], past_[1][b], past_[2][b], past_[3][b], past_[4][b]};
+@@ -65,7 +69,7 @@
+     }
+     // shift past ring
+     for (int r = 0; r < 4; r++) past_[r] = past_[r + 1];
+-    past_[4].assign(P, P + nb);
++    std::copy(P, P + nb, past_[4].begin());
+     past_n_++;
+     double nov_lo = 0.0, nov_hi = 0.0;
+     for (int b : lo_idx_) nov_lo += std::max(0.0, log10((double)P[b] / ((double)ref[b] + 1e-30)));
+@@ -121,23 +125,36 @@
+     envh_.assign(det_->Nf + (int)(0.1 * sr) + 4096, 0.0f);
+     t0_ = 0; clock_ = 0;
+     dets_.clear();
++    dets_.reserve(kMaxDetections);
++}
++
++void HitDetectStage::prepare(int64_t block_frames) {
++    det_sig_.assign(block_frames, 0.0f);
++    bp_.assign(block_frames, 0.0f);
++    env_.assign(block_frames, 0.0f);
++    x_.assign(det_->Nf + block_frames, 0.0f);
++    fr_.assign(det_->Nf, 0.0f);
++    spec_.assign(det_->Nf / 2 + 1, {0.f, 0.f});
++    P_.assign(det_->Nf / 2 + 1, 0.0f);
++    merged_.assign(det_->Nf + block_frames, 0.0f);
+ }
+ 
+ void HitDetectStage::process_block(std::vector<std::vector<float>>& ch, const BlockContext& ctx) {
+     int64_t n = ch[0].size();
+     int Nf = det_->Nf, hp = det_->hp;
++    if (n > (int64_t)det_sig_.size()) prepare(n);   // standalone misuse only; the chain enforces maxBlockFrames
+     // detection signal: mean of reference (or input) channels
+     const std::vector<std::vector<float>>& src = ctx.reference ? *ctx.reference : ch;
+-    std::vector<float> det_sig(n);
++    float* det_sig = det_sig_.data();
+     for (int64_t i = 0; i < n; i++) {
+         double a = 0.0;
+         for (int c = 0; c < channels_; c++) a += src[c][i];
+         det_sig[i] = (float)(a / channels_);
+     }
+     // causal bandpass envelope for onset refinement
+-    std::vector<float> bp(n);
+-    env_filt_->process_block(det_sig.data(), bp.data(), (int)n);
+-    std::vector<float> env(n);
++    float* bp = bp_.data();
++    env_filt_->process_block(det_sig, bp, (int)n);
++    float* env = env_.data();
+     double s = env_state_;
+     for (int64_t i = 0; i < n; i++) { s += env_a_ * ((double)std::fabs(bp[i]) - s); env[i] = (float)s; }
+     env_state_ = s;
+@@ -151,20 +168,21 @@
+             t0_ += shift;
+         }
+     }
+-    std::memcpy(envh_.data() + (clock_ - t0_), env.data(), sizeof(float) * n);
++    std::memcpy(envh_.data() + (clock_ - t0_), env, sizeof(float) * n);
+     // frame loop
+-    std::vector<float> x(Nf + n);
+-    std::memcpy(x.data(), frame_buf_.data(), sizeof(float) * Nf);
+-    std::memcpy(x.data() + Nf, det_sig.data(), sizeof(float) * n);
+-    int64_t steps = ((int64_t)x.size() - Nf) / hp;
+-    std::vector<float> fr(Nf);
+-    std::vector<std::complex<float>> spec(Nf / 2 + 1);
+-    std::vector<float> P(Nf / 2 + 1);
++    float* x = x_.data();
++    std::memcpy(x, frame_buf_.data(), sizeof(float) * Nf);
++    std::memcpy(x + Nf, det_sig, sizeof(float) * n);
++    int64_t steps = n / hp;
++    int nb = Nf / 2 + 1;
++    float* fr = fr_.data();
++    std::complex<float>* spec = spec_.data();
++    float* P = P_.data();
+     for (int64_t si = 1; si <= steps; si++) {
+         for (int k = 0; k < Nf; k++) fr[k] = x[si * hp + k] * win_[k];
+-        fft_.rfft(fr.data(), spec.data());
+-        for (size_t b = 0; b < spec.size(); b++) P[b] = std::norm(spec[b]);
+-        bool fired = det_->process_frame(P.data());
++        fft_.rfft(fr, spec);
++        for (int b = 0; b < nb; b++) P[b] = std::norm(spec[b]);
++        bool fired = det_->process_frame(P);
+         if (fired) {
+             int64_t t_frame_end = clock_ + si * hp;
+             int64_t a = std::max(t0_, t_frame_end - det_->refine_back);
+@@ -178,19 +196,19 @@
+                 }
+                 t_on = a + (bi - j0);     // a + 1 + argmax(diff), diff[k]=env[j0+k+1]-env[j0+k]
+             }
+-            double strength = det_->low_lift_db(P.data());
++            double strength = det_->low_lift_db(P);
+             int klass = det_->classify(strength);
+-            dets_.push_back({(double)t_on / sr_, strength, klass});
++            push_detection(dets_, {(double)t_on / sr_, strength, klass});
+         }
+     }
+-    std::memcpy(frame_buf_.data(), x.data() + ((int64_t)x.size() - Nf), sizeof(float) * Nf);
++    std::memcpy(frame_buf_.data(), x + n, sizeof(float) * Nf);
+     // audio: delay by Nf
++    float* merged = merged_.data();
+     for (int c = 0; c < channels_; c++) {
+-        std::vector<float> merged(det_->Nf + n);
+-        std::memcpy(merged.data(), delay_line_[c].data(), sizeof(float) * det_->Nf);
+-        std::memcpy(merged.data() + det_->Nf, ch[c].data(), sizeof(float) * n);
+-        std::memcpy(ch[c].data(), merged.data(), sizeof(float) * n);
+-        std::memcpy(delay_line_[c].data(), merged.data() + n, sizeof(float) * det_->Nf);
++        std::memcpy(merged, delay_line_[c].data(), sizeof(float) * det_->Nf);
++        std::memcpy(merged + det_->Nf, ch[c].data(), sizeof(float) * n);
++        std::memcpy(ch[c].data(), merged, sizeof(float) * n);
++        std::memcpy(delay_line_[c].data(), merged + n, sizeof(float) * det_->Nf);
+     }
+     clock_ += n;
+ }

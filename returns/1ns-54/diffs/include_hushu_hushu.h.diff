@@ -1,0 +1,54 @@
+--- a/include/hushu/hushu.h (rev2)
++++ b/include/hushu/hushu.h (1ns-54)
+@@ -7,7 +7,9 @@
+  * parameters). Live stages process fixed-or-variable size interleaved
+  * float32 blocks in place. Pre-pass stages run only through
+  * hushu_chain_process_offline (first-open pass and whole-file export).
+- * No allocation and no locks inside hushu_chain_process.
++ * No allocation and no locks inside hushu_chain_process after the first
++ * (warm-up) block: verified by an operator-new counter test, create +
++ * one warm-up block + 1000 blocks, 0 allocations (tests/cpp/test_noalloc.cpp).
+  */
+ #ifndef HUSHU_H
+ #define HUSHU_H
+@@ -24,7 +26,12 @@
+  * key=value after ':'. Example:
+  *   "v7:floor_db=-35,match_rms=true;transient_restore_hd"
+  * Stage capability (live vs pre-pass) is a property of the stage itself,
+- * not of the config. Unknown stage name or bad parameter -> NULL. */
++ * not of the config. Unknown stage name or bad parameter -> NULL.
++ * block_frames must be >= 32 and no larger than the strictest live
++ * stage's internal history capacity, otherwise create returns NULL.
++ * At 44.1 kHz that limit is 8192 frames for chains containing
++ * transient_restore_hd, and 2048 + 0.1*sample_rate + 4096 (10554) for
++ * hit_detect-only chains. */
+ hushu_chain_t* hushu_chain_create(const char* config,
+                                   int sample_rate,
+                                   int channels,
+@@ -40,8 +47,11 @@
+ 
+ /* Live path: process `frames` interleaved samples in place.
+  * Runs live stages only; pre-pass stages are skipped here by design.
+- * `frames` may be any size up to block_frames. */
+-void hushu_chain_process(hushu_chain_t* chain, float* interleaved, int64_t frames);
++ * `frames` may be any size up to block_frames.
++ * Returns 0 on success, -1 on bad arguments or frames > block_frames
++ * (the block is left unprocessed), -2 on internal error. No exception
++ * crosses the C boundary. */
++int hushu_chain_process(hushu_chain_t* chain, float* interleaved, int64_t frames);
+ 
+ /* Offline path (first-open pre-pass and export): run the FULL chain,
+  * pre-pass stages included, over `frames` samples. The output is
+@@ -53,7 +63,11 @@
+                                 int64_t frames);
+ 
+ /* Diagnostics: detections recorded by the live hit detector stage
+- * (stage index in config order). Returns the number copied. */
++ * (stage index in config order). Returns the number copied.
++ * The store is bounded at 4096 detections per stage; when full, the
++ * OLDEST detection is dropped. Thread rule: call only from the same
++ * thread as hushu_chain_process, or after it has returned; concurrent
++ * calls with hushu_chain_process are a data race (no lock by design). */
+ typedef struct {
+     double time_s;        /* refined onset time */
+     double strength_db;   /* low-band lift over floor, dB */

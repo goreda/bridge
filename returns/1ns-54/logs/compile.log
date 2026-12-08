@@ -1,0 +1,5 @@
+$ g++ -std=c++17 -O2 -I include -I src -c <each of the 11 src/*.cpp>
+all 11 sources compile OK, no errors
+
+$ gorav header standalone syntax check against the new hushu.h
+g++ -std=c++17 -fsyntax-only: PASS

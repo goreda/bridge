@@ -1,0 +1,29 @@
+--- a/src/core/chain.hpp (rev2)
++++ b/src/core/chain.hpp (1ns-54)
+@@ -13,7 +13,12 @@
+ 
+ class Chain {
+ public:
+-    Chain(int sr, int channels, int block_frames) : sr_(sr), channels_(channels), block_(block_frames) {}
++    Chain(int sr, int channels, int block_frames) : sr_(sr), channels_(channels), block_(block_frames) {
++        // Live-path planes preallocated to the maximum block; process()
++        // only ever resize()s within this capacity, so it never allocates.
++        in_planes_.assign(channels_, std::vector<float>(block_));
++        ref_planes_.assign(channels_, std::vector<float>(block_));
++    }
+     void add_stage(std::unique_ptr<Stage> s);
+     void finalize();   // init stages, compute totals
+ 
+@@ -26,8 +31,10 @@
+     bool has_prepass() const { return has_prepass_; }
+     int64_t delay_frames() const { return delay_; }
+ 
+-    // live: interleaved in place, live stages only, any frames <= block_
+-    void process(float* interleaved, int64_t frames);
++    // live: interleaved in place, live stages only, any frames <= block_.
++    // Returns 0 on success, -1 when frames is out of range (block left
++    // unprocessed). Never throws.
++    int process(float* interleaved, int64_t frames);
+     // offline: full chain, delay-compensated
+     void process_offline(const float* in, float* out, int64_t frames);
+ 

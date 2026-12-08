@@ -1,0 +1,128 @@
+--- a/src/stages/transient_restore_hd.cpp (rev2)
++++ b/src/stages/transient_restore_hd.cpp (1ns-54)
+@@ -21,6 +21,21 @@
+     const char* name() const override { return "transient_restore_hd"; }
+     bool isLive() const override { return true; }
+     int lookaheadFrames() const override { return 2048; }
++    // History cap is 2048 + 8192 + bump; after a shift the base is 2048, so
++    // a block of up to 8192 frames always fits, independent of bump config
++    // (conservative: at the default bump the true bound is 8192 + bump).
++    int64_t maxBlockFrames(int /*sr*/) const override { return 8192; }
++    void prepare(int64_t block_frames) override {
++        dref_.assign(channels_, std::vector<float>(block_frames));
++        dout_.assign(channels_, std::vector<float>(block_frames));
++        det_sig_.assign(block_frames, 0.0f);
++        env_in_.assign(block_frames, 0.0f);
++        env_.assign(block_frames, 0.0f);
++        x_.assign(Nf_ + block_frames, 0.0f);
++        fr_.assign(Nf_, 0.0f);
++        spec_.assign(Nf_ / 2 + 1, {0.f, 0.f});
++        P_.assign(Nf_ / 2 + 1, 0.0f);
++    }
+ 
+     void init(int sr, int channels) override {
+         sr_ = sr; channels_ = channels;
+@@ -49,13 +64,16 @@
+         t0_ = 0; clock_ = 0;
+         frame_buf_.assign(Nf_, 0.0f);
+         dets_.clear();
++        dets_.reserve(kMaxDetections);
+     }
+ 
+     void process_block(std::vector<std::vector<float>>& ch, const BlockContext& ctx) override {
+         int64_t n = ch[0].size();
+         const std::vector<std::vector<float>>& ref = ctx.reference ? *ctx.reference : ch;
+-        // per-channel band-limited difference
+-        std::vector<std::vector<float>> dref(channels_), dout(channels_);
++        // per-channel band-limited difference (scratch preallocated in prepare)
++        if (n > (int64_t)det_sig_.size()) prepare(n);   // standalone misuse only
++        std::vector<std::vector<float>>& dref = dref_;
++        std::vector<std::vector<float>>& dout = dout_;
+         for (int c = 0; c < channels_; c++) {
+             dref[c].resize(n); dout[c].resize(n);
+             ref_filt_[c]->process_block(ref[c].data(), dref[c].data(), (int)n);
+@@ -63,14 +81,15 @@
+         }
+         // detection signal: mean of reference channels; envelope from its
+         // bandpassed form (mean of per-channel dref, same for mono)
+-        std::vector<float> det_sig(n), env_in(n);
++        float* det_sig = det_sig_.data();
++        float* env_in = env_in_.data();
+         for (int64_t i = 0; i < n; i++) {
+             double a = 0.0, b = 0.0;
+             for (int c = 0; c < channels_; c++) { a += ref[c][i]; b += dref[c][i]; }
+             det_sig[i] = (float)(a / channels_);
+             env_in[i] = (float)std::fabs(b / channels_);
+         }
+-        std::vector<float> env(n);
++        float* env = env_.data();
+         double es = env_state_;
+         for (int64_t i = 0; i < n; i++) { es += env_a_ * ((double)env_in[i] - es); env[i] = (float)es; }
+         env_state_ = es;
+@@ -100,20 +119,21 @@
+                 dh_[c][base + i] = dref[c][i] - dout[c][i];
+             }
+         }
+-        std::memcpy(envh_.data() + base, env.data(), sizeof(float) * n);
++        std::memcpy(envh_.data() + base, env, sizeof(float) * n);
+         // detection over frames ending inside this block
+-        std::vector<float> x(Nf_ + n);
+-        std::memcpy(x.data(), frame_buf_.data(), sizeof(float) * Nf_);
+-        std::memcpy(x.data() + Nf_, det_sig.data(), sizeof(float) * n);
+-        int64_t steps = ((int64_t)x.size() - Nf_) / hp_;
+-        std::vector<float> fr(Nf_);
+-        std::vector<std::complex<float>> spec(Nf_ / 2 + 1);
+-        std::vector<float> P(Nf_ / 2 + 1);
++        float* x = x_.data();
++        std::memcpy(x, frame_buf_.data(), sizeof(float) * Nf_);
++        std::memcpy(x + Nf_, det_sig, sizeof(float) * n);
++        int64_t steps = n / hp_;
++        int nb = Nf_ / 2 + 1;
++        float* fr = fr_.data();
++        std::complex<float>* spec = spec_.data();
++        float* P = P_.data();
+         for (int64_t si = 1; si <= steps; si++) {
+             for (int k = 0; k < Nf_; k++) fr[k] = x[si * hp_ + k] * win_[k];
+-            fft_.rfft(fr.data(), spec.data());
+-            for (size_t b = 0; b < spec.size(); b++) P[b] = std::norm(spec[b]);
+-            bool fired = det_->process_frame(P.data());
++            fft_.rfft(fr, spec);
++            for (int b = 0; b < nb; b++) P[b] = std::norm(spec[b]);
++            bool fired = det_->process_frame(P);
+             if (fired) {
+                 int64_t t_frame_end = clock_ + si * hp_;
+                 int64_t a = std::max(t0_, t_frame_end - det_->refine_back);
+@@ -127,9 +147,9 @@
+                     }
+                     t_on = a + (bj - j0);
+                 }
+-                double strength = det_->low_lift_db(P.data());
++                double strength = det_->low_lift_db(P);
+                 int klass = det_->classify(strength);
+-                dets_.push_back({(double)t_on / sr_, strength, klass});
++                push_detection(dets_, {(double)t_on / sr_, strength, klass});
+                 int64_t start = t_on - pre_;
+                 int64_t k0 = start - t0_, k1 = start + (int64_t)bump_.size() - t0_;
+                 if (k0 >= 0 && k1 <= (int64_t)wh_.size())
+@@ -137,7 +157,7 @@
+                         wh_[j] = std::max(wh_[j], bump_[j - k0]);
+             }
+         }
+-        std::memcpy(frame_buf_.data(), x.data() + ((int64_t)x.size() - Nf_), sizeof(float) * Nf_);
++        std::memcpy(frame_buf_.data(), x + n, sizeof(float) * Nf_);
+         // emit: y = xh + wh*dh at absolute [clock - lookahead, clock - lookahead + n)
+         int64_t e0 = clock_ - 2048 - t0_;
+         for (int c = 0; c < channels_; c++) {
+@@ -166,7 +186,11 @@
+     std::vector<float> wh_, envh_;
+     int64_t t0_ = 0, clock_ = 0;
+     std::vector<float> frame_buf_;
+-    std::vector<Detection> dets_;
++    std::vector<Detection> dets_;   // bounded: kMaxDetections, oldest dropped
++    // per-block scratch, sized in prepare() (never allocated in process_block)
++    std::vector<std::vector<float>> dref_, dout_;
++    std::vector<float> det_sig_, env_in_, env_, x_, fr_, P_;
++    std::vector<std::complex<float>> spec_;
+ };
+ 
+ std::unique_ptr<Stage> make_transient_restore_hd(double band_lo, double band_hi,

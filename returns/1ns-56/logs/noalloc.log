@@ -1,0 +1,5 @@
+$ ./test_noalloc (zero-allocation property from 1ns-54)
+create block_frames limits: OK (TR 8192, hit_detect 10554 @44.1k)
+oversize/null block handling: OK (returns -1, no throw)
+allocations inside hushu_chain_process over 1000 blocks (after warm-up): 0
+PASS: 0 allocations
