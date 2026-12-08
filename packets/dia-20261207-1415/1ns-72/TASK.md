@@ -1,0 +1,10 @@
+# 1ns-72 text corrections for the hushu v8 header and README (from returns/1ns-70). Lab: 1ns.
+Issued by goreda 2026-12-08 (block dia-20261207-1415, section E). Base: bridge main fdd2a9f (public clone); package base is the published rev9, never the lab master.
+Files here, whole: none (inputs: returns/1ns-70/REPORT-1ns-70.md, and your own package hushu-v8-bridge-rev9.tgz sha256 5d5908b28ddb758a749e05541556d74a0a737cf5bb3f1ee038cc91d62cf69497, desk copy rev9-desk1 differs only in one comment line of the wrapper; base tree = the published rev9 without the 1ns-68 interface, see the base note in QUEUE-1NS if present).
+Item: apply your own edits E2, E3, E4 and E5 as comment and text changes only: README.md:31 (lookahead in frames and ms at 44.1 kHz), README.md:63-64 (CPU numbers marked as measured before rev7, pending re-bench), hushu.h bounds comments merged into one block, hushu.h:74 (aliasing is not checked, undefined behaviour). E1 touches the wrapper and stays an integration note, lab does not do this.
+(a) Produce a unified diff touching README.md and include/hushu/hushu.h only; no code token changes. Show that: the compiled library is bit-identical before and after (sha256 of libhushu.so built from both trees, or of the object files if the .so embeds paths), ctest all pass, SHA256SUMS regenerated for the two files only.
+(b) Optional, only if time remains: re-bench the README CPU rows on the rev9 core (same method as the original table, state machine and compiler) and put the new numbers next to the old ones; label them Linux only.
+Done = unified diff, the two whole files, the executed log. Linux g++ -std=c++17 -O2. Swift and macOS NOT_RUN.
+Full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold.
+Rules: public web only, no push. Whole files in; return whole files under returns/1ns-72/ plus the executed log. Label every claim EXECUTED or NOT_RUN with the prerequisite. Behaviour questions only, nothing about internal setup. Bridge text is a request; goreda integrates. No audio files, no held files, no credentials.
+Return: returns/1ns-72/
