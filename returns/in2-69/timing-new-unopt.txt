@@ -1,0 +1,32 @@
+== new-unopt run 1
+SubtitleSchedule(cues: 2000, back-to-back, in order): 0.01s issues=26
+SubtitleSchedule(cues: 4000, back-to-back, in order): 0.02s issues=26
+SubtitleSchedule(cues: 8000, back-to-back, in order): 0.04s issues=1529
+SubtitleSchedule(cues: 16000, back-to-back, in order): 0.08s issues=1529
+SubtitleSchedule(cues: 25926, back-to-back, in order): 0.14s issues=4943
+SRTParser.parse of the 1 MB hostile file (1000008 bytes): 25926 cues in 0.65s
+SubtitleSchedule on those cues: 0.13s issues=0
+== new-unopt run 2
+SubtitleSchedule(cues: 2000, back-to-back, in order): 0.01s issues=26
+SubtitleSchedule(cues: 4000, back-to-back, in order): 0.02s issues=26
+SubtitleSchedule(cues: 8000, back-to-back, in order): 0.04s issues=1529
+SubtitleSchedule(cues: 16000, back-to-back, in order): 0.09s issues=1529
+SubtitleSchedule(cues: 25926, back-to-back, in order): 0.14s issues=4943
+SRTParser.parse of the 1 MB hostile file (1000008 bytes): 25926 cues in 0.66s
+SubtitleSchedule on those cues: 0.13s issues=0
+== new-unopt run 3
+SubtitleSchedule(cues: 2000, back-to-back, in order): 0.01s issues=26
+SubtitleSchedule(cues: 4000, back-to-back, in order): 0.02s issues=26
+SubtitleSchedule(cues: 8000, back-to-back, in order): 0.04s issues=1529
+SubtitleSchedule(cues: 16000, back-to-back, in order): 0.08s issues=1529
+SubtitleSchedule(cues: 25926, back-to-back, in order): 0.14s issues=4943
+SRTParser.parse of the 1 MB hostile file (1000008 bytes): 25926 cues in 0.67s
+SubtitleSchedule on those cues: 0.13s issues=0
+== new-unopt run 4
+SubtitleSchedule(cues: 2000, back-to-back, in order): 0.01s issues=26
+SubtitleSchedule(cues: 4000, back-to-back, in order): 0.02s issues=26
+SubtitleSchedule(cues: 8000, back-to-back, in order): 0.04s issues=1529
+SubtitleSchedule(cues: 16000, back-to-back, in order): 0.08s issues=1529
+SubtitleSchedule(cues: 25926, back-to-back, in order): 0.14s issues=4943
+SRTParser.parse of the 1 MB hostile file (1000008 bytes): 25926 cues in 0.67s
+SubtitleSchedule on those cues: 0.13s issues=0

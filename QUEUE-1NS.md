@@ -98,3 +98,5 @@ Queue rule (desk, replaced by block dia-20261207-2335 item 9, 2026-12-07 23:35):
 | 1ns-16..1ns-22 | returned G1022 16:06, G1023 16:12; integrated except 1ns-22 (blocked), see returns/DESK-DECISIONS-20261207-1625.md |
 | 1ns-97, 1ns-98 | returned G1093 20:59, G1094 21:01; integrated, see returns/DESK-DECISIONS-20261208-2130.md |
 | 1ns-99, 1ns-100, 1ns-101 | open (cut 2026-12-08 21:25): second reader of in2-67 and 68; SubtitleSchedule tree check; sidecar repeated index | packets/dia-20261207-1415/ |
+| 1ns-99, 1ns-100, 1ns-101 | returned G1095, G1096, G1097; integrated, see returns/DESK-DECISIONS-20261209-0030.md | |
+| 1ns-102, 1ns-103, 1ns-104 | open (cut 2026-12-09 00:30): matroska CLI rerun; second reader of in2-69/70; independent G-017 reading | packets/dia-20261207-1415/ |

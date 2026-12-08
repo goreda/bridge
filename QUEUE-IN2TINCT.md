@@ -107,3 +107,7 @@ Issued 2026-12-06 20:35: in2-4 (was P4), in2-5, in2-6 (was P5), see the dia-2026
 | --- | --- | --- |
 | in2-1 r2 | gorav M1b seek and audio landing, revision 2 after review of H-0757 (four required changes) | packets/dia-20261206-1810/in2-1-r2/ (TASK.md, SeekLandingStateMachine.swift whole file) |
 | 4 | in2-70 | ASSParser duplicate Text in Format, fix and tests (not counted by C9) | packets/dia-20261207-1415/in2-70/TASK.md |
+| returned H-0861, H-0862, H-0863 | in2-69 and addenda | see returns/DESK-DECISIONS-20261209-0030.md | |
+| returned H-0864 | in2-70 | | |
+| 6 | in2-71 | G-017 seek(0) re-decode root cause, measured (parent 2026-12-08 21:29, not counted by C9) | packets/dia-20261207-1415/in2-71/TASK.md |
+| 7 | in2-72 | sidecar SRT repeated index, running counter pin and fix (parent 2026-12-09 00:20, not counted by C9) | packets/dia-20261207-1415/in2-72/TASK.md |
