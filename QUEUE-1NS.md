@@ -11,11 +11,13 @@ Your share (E13): read-heavy review work on public snapshots: audits of returns,
 
 | Rank | Row | What | Packet |
 | --- | --- | --- | --- |
-| 1 | 1ns-52 | fix the findings of returns/1ns-51 in the Hushu v7.1 and v8 bridge packages (docs, one header, harness unit; no measured number changes) | packets/dia-20261207-1415/1ns-52/TASK.md |
+| 1 | 1ns-54 | make the v8 C++ live path obey the real-time rule (fix the BREAKS of returns/1ns-53) | packets/dia-20261207-1415/1ns-54/TASK.md |
 | 2 | 1ns-46 | compile-risk review of the ported camera checks (A1, WL-15) | packets/dia-20261207-1415/1ns-46/TASK.md |
-| 3 | 1ns-53 | real-time rule review of the v8 C++ core source (read-only; not an A1 row) | packets/dia-20261207-1415/1ns-53/TASK.md |
+| 3 | 1ns-55 | confirm RT review rows 39-41 and two open v8 README rows (checks and wording, no core change) | packets/dia-20261207-1415/1ns-55/TASK.md |
 | - | 1ns-34 | CLOSED by owner decision 2026-12-07 17:27; do not start | packets/dia-20261207-1415/1ns-34/TASK.md |
 | - | 1ns-22 | BLOCKED on architect ruling WL-14; do not start | packets/dia-20261207-1415/1ns-22/TASK.md |
+
+Returned and decided 2026-12-08 06:40 (G1045, G1046): 1ns-52, 1ns-53, see returns/DESK-DECISIONS-20261208-0640.md.
 
 Returned and decided 2026-12-07 20:25 (G1028): 1ns-37..41, see returns/DESK-DECISIONS-20261207-2025.md.
 

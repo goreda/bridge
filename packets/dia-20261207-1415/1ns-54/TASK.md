@@ -1,0 +1,13 @@
+# 1ns-54 make the v8 C++ live path obey the real-time rule (follow-up of returns/1ns-53). Lab: 1ns.
+Issued by goreda 2026-12-08 (block dia-20261207-1415, section E). Base: bridge main 942d276 plus the round 19 mirror (public clone).
+Files here, whole: none (inputs: returns/1ns-53/RT-RULE-REVIEW.md, and your own package hushu-v8-bridge-rev1.tgz sha256 dcaeececd910308c834a0332c476c3883b70781f2c16f4b94073193a81b9145f).
+Item: The review found 23 BREAKS in the live path (45 sites, 13 OK, 9 NEEDS_CHECK). Fix the BREAKS in src/ and include/hushu/hushu.h, additions and edits inside the v8 package only:
+(a) no allocation in hushu_chain_process after create: scratch buffers sized to block_frames in create (chain.cpp, hit_detect.cpp, transient_restore_hd.cpp), FFT work buffers preallocated (fft.cpp cfft tmp and rfft full), the TrailQ multiset and deque replaced by a fixed-size structure, the detections store bounded (fixed ring with a documented drop rule);
+(b) frames larger than block_frames: return an error code, never throw; hushu_chain_process must not let an exception cross the C boundary;
+(c) hushu_chain_create rejects a block_frames above the size the history buffers can hold (sites 14 and 38) and below the current minimum;
+(d) hushu_chain_detections: state the thread rule in hushu.h (one call site rule or a single-producer ring), do not add a lock.
+Done = a unified diff per file, the whole changed files, and an executed log of: (1) the five existing ctest cases still pass; (2) the Python parity number is unchanged to the digit you reported (137 dB) and the output of the default chain on your test signal is bit-identical to rev1 (sha256 of both output files in the log); (3) an allocation counter test (malloc hook or operator new override) that runs create, one warm-up block, then 1000 blocks and reports the count of allocations inside hushu_chain_process (target 0; report the real number if not 0). Update the header claim at hushu.h:10 to match what the test shows. The sites you did not fix keep their verdict in a table with the reason.
+Command: g++ -std=c++17 -O2 on the unpacked package, ctest, your own test files; no sanitizer claim unless you ran it.
+Full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold.
+Rules: public web only, no push. Whole files in; return whole files under returns/1ns-54/ plus the executed test log. Label every claim EXECUTED or NOT_RUN with the prerequisite. No measured number may change; if a rebuild changes one, report both values. Behaviour questions only, nothing about internal setup. Bridge text is a request; goreda integrates. No audio, no held files, no licensed fonts, no credentials.
+Return: returns/1ns-54/
