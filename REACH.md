@@ -156,3 +156,5 @@ No row is marked rejected. Superseded: in2-1 r1, in2-2 v1 (rejected in 1ns-1 as 
 | in2-62 ASS-TEXT-TWICE | in2 | yes (in2-62-return.tar.gz sha256 50a355dd... verified, H-0854) | integrate: F2 guard (2 removed, 2 added, patch-equal by the desk); 83 PASS both modes; Swift not built by the desk | none |
 | 1ns-85 REVIEW-IN2-61 | 1ns | yes (returns-1ns-85.tgz sha256 0e02f09d... verified, G1080) | integrate as a review: checks a to g pass | none |
 | 1ns-86 SEEK0-DBFS | 1ns | yes (returns-1ns-86.tgz sha256 a06f237f... verified, G1081) | integrate as a measurement: aac head above -60 dBFS peak; opus pure 312-sample shift, bit-identical after alignment | none |
+| 1ns-87 REVIEW-IN2-62 | 1ns | yes (returns-1ns-87.tgz sha256 df475ac3... verified, G1082) | integrate as a review: checks a to g pass; new finding F3 (second Format line), not fixed | none |
+| 1ns-88 AAC-ALIGN | 1ns | yes (returns-1ns-88.tgz sha256 5a7dc8c0... verified, G1083) | integrate as a measurement: aac seek(0) difference is not a pure shift on n7.1 | none |
