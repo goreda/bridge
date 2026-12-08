@@ -11,10 +11,10 @@ Your share (E13): read-heavy review work on public snapshots: audits of returns,
 
 | Rank | Row | What | Packet |
 | --- | --- | --- | --- |
-| 1 | 1ns-50 | B4 review revision: settle the duplicate open-intent claims from the public 48ebddc headers tree (revises 1ns-47, which was PARTIAL against a stand-in) | packets/dia-20261207-1415/1ns-50/TASK.md |
-| 2 | 1ns-42 | review of in2-41..45 (unparked 2026-12-08; not an A1 row) | packets/dia-20261207-1415/1ns-42/TASK.md |
+| 1 | 1ns-44 | WireDefaults table against the module sources (A1, WL-8 and WL-34 defaults) | packets/dia-20261207-1415/1ns-44/TASK.md |
+| 2 | 1ns-45 | REACH audit 3 against the bridge files and the recorded shas (unparked 2026-12-08) | packets/dia-20261207-1415/1ns-45/TASK.md |
 | 3 | 1ns-46 | compile-risk review of the ported camera checks (A1, WL-15) | packets/dia-20261207-1415/1ns-46/TASK.md |
-| - | 1ns-43..45 | PARKED by the open-entry cap (block dia-20261207-2335 item 9): r5 diff, WireDefaults check, REACH audit 3; packets stay, not open | packets/dia-20261207-1415/1ns-43..45/TASK.md |
+| - | 1ns-43 | PARKED by the open-entry cap (block dia-20261207-2335 item 9): r5 diff of layer_check; packet stays, not open | packets/dia-20261207-1415/1ns-43/TASK.md |
 | - | 1ns-34 | CLOSED by owner decision 2026-12-07 17:27; do not start | packets/dia-20261207-1415/1ns-34/TASK.md |
 | - | 1ns-22 | BLOCKED on architect ruling WL-14; do not start | packets/dia-20261207-1415/1ns-22/TASK.md |
 
