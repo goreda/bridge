@@ -1,0 +1,32 @@
+--- a/SHA256SUMS (G1037 shipped)
++++ b/SHA256SUMS (1ns-52)
+@@ -1,13 +1,10 @@
+ 45fbe0531b3f8622114540ab1b34ca5371ef2f7842f201f91ee8ef6cdf0bdee4  ./CHANGELOG.md
+-e7e0b199a277e35370dd03809456d369e7391c426a721fbc00850eab4b00aee4  ./README.md
++d4e4d2f7554dffd6ee7c877e552ba2ff6b2bc01bb4f0d3770195afc420a4cd35  ./README.md
+ e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./hushu_lab/__init__.py
+-a02909b593d130c9ea0f9f68c525d600fe40d2a6d2b7918046f9278d57cd1ccb  ./hushu_lab/__pycache__/__init__.cpython-310.pyc
+ e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./hushu_lab/bench/__init__.py
+-1e8d1a66cc67d7bee246553f82847d442e5de254c782b62949020da661506554  ./hushu_lab/bench/__pycache__/__init__.cpython-310.pyc
+-ee20707b4131c7dec724020fa1866728066651c795fd77eef22674dadc6df98d  ./hushu_lab/bench/__pycache__/diff_probes.cpython-310.pyc
+ 27872916cdf8b30916e37509829d0a8b6a07b31238cd87deec04785d8efd8632  ./hushu_lab/bench/diff_probes.py
+ e4f0540665fa8d2a141a314f8ebaba331ef2fc9bc19d40f49ea2370bfa7a7c57  ./hushu_lab/bench/metrics.py
+-bd2cc68d7134097d2cb54377afc1c78c623c9cf9865cdcf96ebeccb310237089  ./hushu_lab/bench/run_bench.py
++3b757a704342ec617a915f90d6d19501c550d47031b2f040e1d7d6ccb3d36d89  ./hushu_lab/bench/run_bench.py
+ 596f63177eafb2ca92246a5d0c2e8c555f17d6c7f13a2c732b4733feb47687e2  ./hushu_lab/bench/run_bench_combined.py
+ e74b15a6b8bc0f7577be1820e4ce2a06ca498df225997cd4d1b69cad90af3acb  ./hushu_lab/bench/runner.py
+ 74b9d7fdc8c6e29babb2410704218ce2d92b0d6bd970e77306a41510bc5cc207  ./hushu_lab/bench/synth.py
+@@ -28,10 +25,10 @@
+ 599ca35a6d1d8605aaf8afea199cd7a9032ce821eb3e0ec50d7972b054550304  ./hushu_lab/stages/transient_restore_hd.py
+ efb976502e6c5b4d9d6f1f674ca51339a39e16c8631267e645ee277bf05a17a1  ./hushu_lab/stages/tt_split.py
+ 535ee698a96d7946c19c78e6e18cdd05a69ef18e917c9836256f574b695f21c0  ./hushu_lab/stages/v7stage.py
+-72556d86875461ccd5bb99a5e3cbe1708fce53c56f4d040b4823afb8a8ee2eec  ./results.csv
+-d829541e12a390b222705d19ba4245dde759bf126de708c43b31fba0a65c8094  ./results.md
++4c722e4daa3c7e11fd9e919a58ea282f662f2c2b0d59bfaacb54dfa0e0df9d34  ./results.csv
++5c2130f009a999cda91089796f20b75b4bc24e26740f8337df99c4c8de387871  ./results.md
+ fafd46ec2e3cdd5668d2316d953ad27a3a8c630d770a85429651845b39ce0dc9  ./results_combined.csv
+-84802901748df76b45b3614b5cc6ff2b1cee15e6be93b1e60ef91e742667587e  ./results_combined.md
++16e401e22aad50f002cbfb1ca71154a77ed315cbadf721391907c8b95be2a2cb  ./results_combined.md
+ 72d1f6ad5e4f5294661040b93253adf0ba9f26f98304500e330a26564889c096  ./run_mac.sh
+ 869ad85097aff9feb165525b6ef219aabee849ac94d3105e7fae8c73cc30cee6  ./vendor/README.txt
+ e986db42f8b2c7397919aade66646cc04a8bda7e1b844eae4a9ca308ba3471a3  ./vendor/hushu-v7/CHANGELOG.md

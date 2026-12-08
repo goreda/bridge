@@ -1,0 +1,47 @@
+--- a/docs/results_combined_oracle.md (G1038 shipped)
++++ b/docs/results_combined_oracle.md (1ns-52)
+@@ -55,13 +55,17 @@
+ ## Module-order recommendation (from the numbers above)
+ 
+ PRE-PASS layer (per file, non-causal allowed):
+-1. bt_block standalone (self-repair on) is the best measured base: passes attack on
+-   all 3 inputs (worst peak -0.38 ghost synthetic, -0.12 alizadeh, -0.28 pirniyakan;
+-   e20 within 0.5 except ghost shape -1.32, which every method fails), gap quieter
+-   than v7 everywhere (-1.2 synthetic, -3.4 alizadeh, +0.23 pirniyakan), SDR +0.69 vs
+-   v7 -6.92, and ~3x cheaper than v7 (4.7-5.2% of a core vs 8.5-11.7%).
++1. bt_block standalone (self-repair on) is the best measured base by the bench
++   metrics: passes attack on all 3 inputs (worst peak -0.38 ghost synthetic,
++   -0.12 alizadeh, -0.28 pirniyakan; e20 within 0.5 except ghost shape -1.32,
++   which every method fails), gap quieter than v7 everywhere (-1.2 synthetic,
++   -3.4 alizadeh, +0.23 pirniyakan), SDR +0.69 vs v7 -6.92, and about 2x cheaper
++   than v7 alone (4.7-5.2% of a core vs v7_core 7.6-12.0%; the 8.5-13.2% range is
++   v7+TR(batch), not v7 alone). REJECTED BY EAR (owner, 2026-12-08): audible
++   distortions on pirniyakan although it passed every bench metric; kept for
++   reference only, not default anywhere.
+    Caveat: on SBR sources (alizadeh) its top band is cut 3.4 dB deeper than v7 in
+-   post-hit windows; no copy-consistent masking yet. Ear check owns this decision.
++   post-hit windows; no copy-consistent masking yet.
+ 2. nmf_perc+TR(batch) is the best v7-line pre-pass: passes everything on synthetic and
+    alizadeh (-0.14/-0.28, gap +0.087); pirniyakan attack passes (-0.47/-0.33) but gap
+    +0.70 dB FAILS (gates land in the gap window; gate (1,0) follow-up unbenched).
+@@ -70,7 +74,8 @@
+ LIVE layer (causal, ~5-10 ms blocks):
+ 1. v7+TRHD(10ms) fixes the causal detector false-fire (pirniyakan gap 0.0 vs TRC
+    +12.09) and holds real-clip attack at -0.45/-1.87 (vs TRC -2.24/-2.50). Cost in
+-   Python ~10-18% of a core incl. v7 - too heavy as-is, but the detector+restore is
++   Python 15.0-18.7% of a core for the chain incl. v7 (v7 alone 7.6-12.0%) -
++   too heavy as-is, but the detector+restore is
+    the live mechanism to port to C; its stroke-class estimator is broken (unused by
+    the restore path).
+ 2. streaming_nmf is inside the Linux timing budget (2.6-5.1% stage-only) but fails
+@@ -78,7 +83,8 @@
+    false-fire failure (+10.4 dB pirniyakan). Not the live answer until the nmf_perc
+    hit-gate is ported in and the HD detector replaces TRC.
+ 
+-Suggested v8 order: [first-open pre-pass: bt_block or nmf_perc+TR] -> [live: streaming
++Suggested v8 order: [first-open pre-pass: nmf_perc+TR; bt_block is REJECTED BY
++EAR (owner, 2026-12-08), reference only] -> [live: streaming
+ dehiss + HD-detector transient restore, 46 ms lookahead] -> crossfade when pre-pass
+ lands. Next benched items: bt_block SBR-aware variant, nmf_perc gate (1,0), HD
+ detector as the live restore trigger on the pre-pass output, M1-Air timing run.
+\ No newline at end of file

@@ -1,0 +1,11 @@
+--- a/hushu_lab/bench/run_bench.py (G1037 shipped)
++++ b/hushu_lab/bench/run_bench.py (1ns-52)
+@@ -112,7 +112,7 @@
+         rows.append({'method': 'TransientRestoreCausal stage only (%s blocks)' % tag, 'input': 'timing-only',
+                      'causal': True, 'lookahead_ms': round(delay/sr*1000, 1),
+                      'total_s': round(float(times.sum()), 3),
+-                     'ms_per_10ms_block': round(float(np.median(times)) / blk * 441 * 1, 4) if blk == 441 else round(float(np.median(times)) * 441 / blk, 4),
++                     'ms_per_10ms_block': round(float(np.median(times)) / blk * 441 * 1000, 4) if blk == 441 else round(float(np.median(times)) * 441 / blk * 1000, 4),
+                      'pct_one_core': round(100 * float(np.median(times)) / (blk / sr), 2),
+                      'block_p95_ms': round(float(np.percentile(times, 95)) * 1000, 4)})
+ 

@@ -1,0 +1,5 @@
+#include "wrappers/gorav/hushu_gorav.hpp"
+---
+g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+$ g++ -std=c++17 -fsyntax-only -I hushu-v8 /tmp/gorav_inc_test.cpp
+exit 0: PASS (header compiles standalone; the file above only includes it)
