@@ -13,11 +13,13 @@ Base note (parent ruling 2026-12-08 12:27): the published rev9 (sha256 5d5908b2.
 
 | Rank | Row | What | Packet |
 | --- | --- | --- | --- |
-| 1 | 1ns-83 | aac head ripple on a stock FFmpeg n7.1 build (G-017 part f) | packets/dia-20261207-1415/1ns-83/TASK.md |
-| 2 | 1ns-84 | second-reader review of in2-59 and in2-60 | packets/dia-20261207-1415/1ns-84/TASK.md |
+| 1 | 1ns-85 | second-reader review of in2-61 (F1 fix) | packets/dia-20261207-1415/1ns-85/TASK.md |
+| 2 | 1ns-86 | size of the seek(0) differences in dBFS, aac and opus (G-017 part g) | packets/dia-20261207-1415/1ns-86/TASK.md |
 | 3 | 1ns-46 | compile-risk review of the ported camera checks (A1, WL-15); never staffed by the lab as of 1ns-76 | packets/dia-20261207-1415/1ns-46/TASK.md |
 | - | 1ns-34 | CLOSED by owner decision 2026-12-07 17:27; do not start | packets/dia-20261207-1415/1ns-34/TASK.md |
 | - | 1ns-22 | BLOCKED on architect ruling WL-14; do not start | packets/dia-20261207-1415/1ns-22/TASK.md |
+
+Returned and decided 2026-12-08 18:15 (G1078, G1079): 1ns-83 (aac on stock n7.1) and 1ns-84 (second reader in2-59/60), see returns/DESK-DECISIONS-20261208-1815.md.
 
 Returned and decided 2026-12-08 17:50 (G1077): 1ns-82 (aac -ss 0 cause), see returns/DESK-DECISIONS-20261208-1750.md.
 

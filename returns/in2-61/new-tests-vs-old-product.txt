@@ -1,0 +1,7 @@
+FAIL in2-61 (a1) CHANGED: Text in middle + comma in text returns []
+FAIL in2-61 (a1b) CHANGED: Text in middle, comma-free text also returns [] (the rule looks at the Format line, not the text)
+FAIL in2-61 (a3) CHANGED: Text first, comma-free text returns []
+FAIL in2-61 (a5) Text second of three returns []
+FAIL in2-61 (a9) refusal gives no partial events
+TOTAL PASS 71 FAIL 5
+FAILURES

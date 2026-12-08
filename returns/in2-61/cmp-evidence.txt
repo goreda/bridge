@@ -1,0 +1,17 @@
+diff vs returns/in2-57/EmbeddedCuePacket.swift: see EmbeddedCuePacket.diff (+2 lines, 0 removed)
+removed lines: 0
+orig.swift byte-equal to bridge returns/in2-57/EmbeddedCuePacket.swift
+9b95504845cfb24e21f5167c817ac9bbdf670c533b599b8b98c5a3d9341ff679  orig.swift
+f6f1ec89ac8d72c818a7ae77f7a62a3836134bcc7a7772f21782c79ad813748e  returns/in2-61/EmbeddedCuePacket.swift
+test file base: returns/in2-60/EmbeddedCuePacketTests.swift
+dd730900bccd256848cb42a47e0afc5b60ab35f27ab8cbaf25aa52c9940366c0  /tmp/bridge-new/returns/in2-60/EmbeddedCuePacketTests.swift
+nine inputs:
+ASSParser.swift: OK
+SRTParser.swift: OK
+VTTParser.swift: OK
+SubtitleCue.swift: OK
+SubtitleCueOutput.swift: OK
+SubtitleController.swift: OK
+SubtitleSchedule.swift: OK
+SubtitleTrack.swift: OK
+SubtitlePlan.swift: OK

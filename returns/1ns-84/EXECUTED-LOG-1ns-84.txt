@@ -1,0 +1,17 @@
+EXECUTED-LOG 1ns-84 (read-only review on /tmp/bridge70)
+
+(a) $ cd returns/in2-59 && sha256sum -c SHA256SUMS   -> 8 lines ": OK", 0 failures
+    $ cd returns/in2-60 && sha256sum -c SHA256SUMS   -> 6 lines ": OK", 0 failures
+(b) $ grep -c '^PASS' in2-59 test log -> 58 (README: 58); grep -c '^FAIL' -> 0
+    $ grep -c '^PASS' in2-60 test log -> 72 (README: 72); grep -c '^FAIL' -> 0
+(c) $ cmp in2-57/Sources/.../EmbeddedCuePacket.swift in2-60/.../EmbeddedCuePacket.swift -> identical
+    $ diff <(grep '^PASS' in2-60 log | head -55) <(grep '^PASS' in2-57 log | head -55) -> identical (swift5 and swift6 logs)
+(d) sed -n '74,95p' in2-57 EmbeddedCuePacket.swift: guards at :80/:82, value mapping
+    :85-91 without Text-last check, :93 parser-success + 1 cue only.
+(e) grep -rn 'print(' in2-59/Sources -> 0 hits; FileHandle writes at main.swift:6/:16;
+    main.swift:12 fail() interpolates label only; tests at Tests main.swift
+    :163/:166/:195/:198; exit-code cases :42,:48,:53,:67,:71 (1), :57,:62,:82 (0),
+    :77,:81 (2), :197,:200,:202,:203,:204 (3).
+(f) awk NR==83 snapshots/2ddfc14e/archive/gor/Sources/gor/Session/Diag.swift -> contains vr=%d
+    awk NR==7 snapshots/2ddfc14e/archive/gor/Tests/PlaybackCost/capture.py -> PATTERN without vr=
+    awk NR==2283 snapshots/2ddfc14e/archive/gor/build.sh -> cpu_system_pct=/cpu_temp_c= prefix fields
