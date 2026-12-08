@@ -1,0 +1,87 @@
+diff -ruN '--exclude=build' /tmp/rt63/rev6/src/stages/transient_restore_hd.cpp work/src/stages/transient_restore_hd.cpp
+--- /tmp/rt63/rev6/src/stages/transient_restore_hd.cpp	2026-12-08 05:27:46.000000000 +0000
++++ work/src/stages/transient_restore_hd.cpp	2026-12-08 06:12:21.527676866 +0000
+@@ -63,11 +63,33 @@
+         // (1ns-59). 633 samples at 44.1 kHz (refine_back truncates
+         // 0.035*44100 = 1543.5 to 1543), 496 at 48 kHz.
+         int64_t pre_bound = 2048 + hp_ - det_->refine_back;
+-        if ((int64_t)pre > pre_bound) {
+-            char msg[192];
+-            std::snprintf(msg, sizeof msg,
+-                "transient_restore_hd: pre_ms %g above limit %g ms (%lld samples at %d Hz)",
+-                pre_ms_, pre_bound * 1000.0 / sr, (long long)pre_bound, sr);
++        // (1ns-62) The bound is a worst case: it assumes the refine reach
++        // spends the whole refine_back window, so it is <= 0 from
++        // 62172 Hz up and refused every pre_ms there, default included.
++        // Measured (returns/1ns-62, 1ns-58 method): at 88200 and 96000 Hz
++        // the default pre 10 ms is clip-free (min margin +511 / +119
++        // samples), so at those rates the limit is floored at the default
++        // pre in samples and 0..10 ms is accepted. At 192000 Hz the
++        // default clips in every class (refine_back 6720 vs the 2048
++        // lookahead; t_on lands up to 4227 samples early, margins to
++        // -2080 even at pre 0), so no floor there: only a larger
++        // lookahead would fix 192000, and a delay change is out of
++        // scope. Rates with no measurement keep the worst-case bound.
++        int64_t pre_limit = pre_bound;
++        if (sr == 88200 || sr == 96000) {
++            int64_t default_pre = (int64_t)(10.0 / 1000.0 * sr);
++            if (pre_limit < default_pre) pre_limit = default_pre;
++        }
++        if ((int64_t)pre > pre_limit) {
++            char msg[224];
++            if (pre_limit >= 0)
++                std::snprintf(msg, sizeof msg,
++                    "transient_restore_hd: pre_ms %g above limit %g ms (%lld samples at %d Hz)",
++                    pre_ms_, pre_limit * 1000.0 / sr, (long long)pre_limit, sr);
++            else
++                std::snprintf(msg, sizeof msg,
++                    "transient_restore_hd: pre_ms %g refused: no clip-free pre_ms at %d Hz (limit %lld samples)",
++                    pre_ms_, sr, (long long)pre_limit);
+             throw std::runtime_error(msg);
+         }
+         bump_.assign(pre + hold + rel, 1.0f);
+diff -ruN '--exclude=build' /tmp/rt63/rev6/tests/cpp/test_tr_pre_limit.cpp work/tests/cpp/test_tr_pre_limit.cpp
+--- /tmp/rt63/rev6/tests/cpp/test_tr_pre_limit.cpp	2026-12-08 05:27:46.000000000 +0000
++++ work/tests/cpp/test_tr_pre_limit.cpp	2026-12-08 06:12:24.855676866 +0000
+@@ -44,6 +44,33 @@
+         } else printf("error text: %s\n", m.c_str());
+     }
+     if (!threw) { fprintf(stderr, "FAIL: pre_ms 15 @44.1k init did not throw\n"); fails++; }
++    // 1ns-62: rate-aware floor at the measured-clean rates (returns/1ns-62).
++    // 88.2 kHz: bound -911 floored at the default 882 samples -> pre 0..10
++    // accepted (10 ms = 882 = limit), 11 ms (970) refused.
++    expect_chain("transient_restore_hd", 88200, true);
++    expect_chain("transient_restore_hd:pre_ms=0", 88200, true);
++    expect_chain("transient_restore_hd:pre_ms=10", 88200, true);
++    expect_chain("transient_restore_hd:pre_ms=11", 88200, false);
++    // 96 kHz: bound -1184 floored at the default 960 samples.
++    expect_chain("transient_restore_hd", 96000, true);
++    expect_chain("transient_restore_hd:pre_ms=0", 96000, true);
++    expect_chain("transient_restore_hd:pre_ms=10", 96000, true);
++    expect_chain("transient_restore_hd:pre_ms=11", 96000, false);
++    // 192 kHz: the default clips (1ns-62 measurement), no floor: default
++    // and pre_ms 0 refused; the refusal text names the rate and the limit.
++    expect_chain("transient_restore_hd", 192000, false);
++    expect_chain("transient_restore_hd:pre_ms=0", 192000, false);
++    auto st3 = hushu::stages::make_transient_restore_hd(2000.0, 8000.0, 10.0, 8.0, 10.0);
++    threw = false;
++    try { st3->init(192000, 1); }
++    catch (const std::runtime_error& e) {
++        threw = true;
++        std::string m = e.what();
++        if (m.find("192000") == std::string::npos || m.find("-4544") == std::string::npos) {
++            fprintf(stderr, "FAIL: 192k refusal text does not name rate and limit: %s\n", m.c_str()); fails++;
++        } else printf("192k refusal text: %s\n", m.c_str());
++    }
++    if (!threw) { fprintf(stderr, "FAIL: default pre @192k init did not throw\n"); fails++; }
+     // At the bound a full run works: process some blocks at pre_ms 14.35.
+     auto st2 = hushu::stages::make_transient_restore_hd(2000.0, 8000.0, 14.35, 8.0, 10.0);
+     st2->init(44100, 1);
+@@ -51,6 +78,6 @@
+     std::vector<std::vector<float>> ch(1, std::vector<float>(512, 0.0f));
+     hushu::BlockContext ctx; ctx.sr = 44100; ctx.channels = 1;
+     for (int b = 0; b < 20; b++) st2->process_block(ch, ctx);
+-    if (fails == 0) printf("pre_ms limit guard: OK (bound 633 @44.1k, 496 @48k)\n");
++    if (fails == 0) printf("pre_ms limit guard: OK (bound 633 @44.1k, 496 @48k; floor 882 @88.2k, 960 @96k; refused @192k)\n");
+     return fails ? 1 : 0;
+ }
