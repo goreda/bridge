@@ -1,0 +1,20 @@
+# 1ns-101: two blocks both numbered 7 (A 1-2 s, B 5-6 s)
+  cue indices: [7, 7]
+  t=1.5: appeared(cueIndex 7, A)
+  t=5.5: no event
+  t=7.0: disappeared(cueIndex 7)
+# overlapping repeat: both 7, A 1-4 s, B 3-6 s
+  cue indices: [7, 7]
+  t=1.5: appeared(cueIndex 7, A)
+  t=3.5: no event
+  t=6.5: disappeared(cueIndex 7)
+# file numbered 5, 6, 7
+  cue indices: [5, 6, 7]
+  t=1.5: appeared(cueIndex 5, A)
+  t=5.5: disappeared(cueIndex 5), appeared(cueIndex 6, B)
+  t=9.5: disappeared(cueIndex 6), appeared(cueIndex 7, C)
+# normal file 1, 2
+  cue indices: [1, 2]
+  t=1.5: appeared(cueIndex 1, A)
+  t=5.5: disappeared(cueIndex 1), appeared(cueIndex 2, B)
+  t=7.0: disappeared(cueIndex 2)

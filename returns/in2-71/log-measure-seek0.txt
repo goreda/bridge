@@ -1,0 +1,181 @@
+PyAV 17.1.0; libs {'libavutil': (60, 26, 101), 'libavcodec': (62, 28, 101), 'libavformat': (62, 12, 101), 'libavdevice': (62, 3, 101), 'libavfilter': (11, 14, 101), 'libswscale': (9, 5, 101), 'libswresample': (6, 3, 101)}
+
+===== decode 0..3.0 s, then seek to the stream origin =====
+
+# aac_m4a.m4a  decoder format fltp  pass1 samples 144384 first frame pts 0 frame sizes [1024, 1024, 1024]..
+  first packets pass1: ['pts=-1024 dts=-1024 dur=1024 size=296 side=[]', 'pts=0 dts=0 dur=1024 size=357 side=[]']
+  reopen       samples 144384 vs 144384 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 0 | packets ['pts=-1024 dts=-1024 dur=1024 size=296 side=[]', 'pts=0 dts=0 dur=1024 size=357 side=[]']
+  seek         samples 144384 vs 144384 | first differing sample 0 | max abs LSB 4484.6968 | differing samples 143616 | steady-state shift None | first frame pts 0 | packets ['pts=0 dts=0 dur=1024 size=357 side=[]', 'pts=1024 dts=1024 dur=1024 size=296 side=[]']
+  seek2        samples 144384 vs 144384 | first differing sample 0 | max abs LSB 4484.6968 | differing samples 143616 | steady-state shift None | first frame pts 0 | packets ['pts=0 dts=0 dur=1024 size=357 side=[]', 'pts=1024 dts=1024 dur=1024 size=296 side=[]']
+  seek+newctx  samples 144384 vs 144384 | first differing sample 0 | max abs LSB 4484.6968 | differing samples 143616 | steady-state shift None | first frame pts 0 | packets ['pts=0 dts=0 dur=1024 size=357 side=[]', 'pts=1024 dts=1024 dur=1024 size=296 side=[]']
+  seek@first   samples 144384 vs 144384 | first differing sample 0 | max abs LSB 1151.8410 | differing samples 143616 | steady-state shift None | first frame pts 0 | packets ['pts=-1024 dts=-1024 dur=1024 size=296 side=[]', 'pts=0 dts=0 dur=1024 size=357 side=[]']
+  seek@first x2 samples 144384 vs 144384 | first differing sample 0 | max abs LSB 1056.1670 | differing samples 143616 | steady-state shift None | first frame pts 0 | packets ['pts=-1024 dts=-1024 dur=1024 size=296 side=[]', 'pts=0 dts=0 dur=1024 size=357 side=[]']
+  seek@first+newctx samples 144384 vs 144384 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 0 | packets ['pts=-1024 dts=-1024 dur=1024 size=296 side=[]', 'pts=0 dts=0 dur=1024 size=357 side=[]']
+  seek2 vs seek (pass3 vs pass2): first differing 448 max LSB 1181.5862 differing 143168
+
+# aac_m4a_nopns.m4a  decoder format fltp  pass1 samples 144384 first frame pts 0 frame sizes [1024, 1024, 1024]..
+  first packets pass1: ['pts=-1024 dts=-1024 dur=1024 size=244 side=[]', 'pts=0 dts=0 dur=1024 size=259 side=[]']
+  reopen       samples 144384 vs 144384 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 0 | packets ['pts=-1024 dts=-1024 dur=1024 size=244 side=[]', 'pts=0 dts=0 dur=1024 size=259 side=[]']
+  seek         samples 144384 vs 144384 | first differing sample 0 | max abs LSB 4470.5283 | differing samples 576 | steady-state shift 0 | first frame pts 0 | packets ['pts=0 dts=0 dur=1024 size=259 side=[]', 'pts=1024 dts=1024 dur=1024 size=290 side=[]']
+  seek2        samples 144384 vs 144384 | first differing sample 0 | max abs LSB 4470.5283 | differing samples 576 | steady-state shift 0 | first frame pts 0 | packets ['pts=0 dts=0 dur=1024 size=259 side=[]', 'pts=1024 dts=1024 dur=1024 size=290 side=[]']
+  seek+newctx  samples 144384 vs 144384 | first differing sample 0 | max abs LSB 4470.5283 | differing samples 576 | steady-state shift 0 | first frame pts 0 | packets ['pts=0 dts=0 dur=1024 size=259 side=[]', 'pts=1024 dts=1024 dur=1024 size=290 side=[]']
+  seek@first   samples 144384 vs 144384 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 0 | packets ['pts=-1024 dts=-1024 dur=1024 size=244 side=[]', 'pts=0 dts=0 dur=1024 size=259 side=[]']
+  seek@first x2 samples 144384 vs 144384 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 0 | packets ['pts=-1024 dts=-1024 dur=1024 size=244 side=[]', 'pts=0 dts=0 dur=1024 size=259 side=[]']
+  seek@first+newctx samples 144384 vs 144384 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 0 | packets ['pts=-1024 dts=-1024 dur=1024 size=244 side=[]', 'pts=0 dts=0 dur=1024 size=259 side=[]']
+  seek2 vs seek (pass3 vs pass2): first differing None max LSB 0.0000 differing 0
+
+# aac_mka.mka  decoder format fltp  pass1 samples 144384 first frame pts 0 frame sizes [1024, 1024, 1024]..
+  first packets pass1: ['pts=-21 dts=-21 dur=0 size=296 side=[]', 'pts=0 dts=0 dur=21 size=357 side=[]']
+  reopen       samples 144384 vs 144384 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 0 | packets ['pts=-21 dts=-21 dur=0 size=296 side=[]', 'pts=0 dts=0 dur=21 size=357 side=[]']
+  seek         samples 144384 vs 144384 | first differing sample 0 | max abs LSB 4484.6968 | differing samples 143616 | steady-state shift None | first frame pts 0 | packets ['pts=0 dts=0 dur=21 size=357 side=[]', 'pts=21 dts=21 dur=21 size=296 side=[]']
+  seek2        samples 144384 vs 144384 | first differing sample 0 | max abs LSB 4484.6968 | differing samples 143616 | steady-state shift None | first frame pts 0 | packets ['pts=0 dts=0 dur=21 size=357 side=[]', 'pts=21 dts=21 dur=21 size=296 side=[]']
+  seek+newctx  samples 144384 vs 144384 | first differing sample 0 | max abs LSB 9894.1665 | differing samples 144384 | steady-state shift None | first frame pts 21 | packets ['pts=0 dts=0 dur=21 size=357 side=[]', 'pts=21 dts=21 dur=21 size=296 side=[]']
+  seek@first   samples 144384 vs 144384 | first differing sample 0 | max abs LSB 9749.7085 | differing samples 144384 | steady-state shift None | first frame pts -21 | packets ['pts=-21 dts=-21 dur=21 size=296 side=[]', 'pts=0 dts=0 dur=21 size=357 side=[]']
+  seek@first x2 samples 144384 vs 144384 | first differing sample 0 | max abs LSB 9909.8208 | differing samples 144384 | steady-state shift None | first frame pts -21 | packets ['pts=-21 dts=-21 dur=21 size=296 side=[]', 'pts=0 dts=0 dur=21 size=357 side=[]']
+  seek@first+newctx samples 144384 vs 144384 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 0 | packets ['pts=-21 dts=-21 dur=21 size=296 side=[]', 'pts=0 dts=0 dur=21 size=357 side=[]']
+  seek2 vs seek (pass3 vs pass2): first differing 448 max LSB 1181.5862 differing 143168
+
+# ac3.ac3  decoder format fltp  pass1 samples 144384 first frame pts 0 frame sizes [1536, 1536, 1536]..
+  first packets pass1: ['pts=0 dts=0 dur=2880 size=768 side=[]', 'pts=2880 dts=2880 dur=2880 size=768 side=[]']
+  reopen       samples 144384 vs 144384 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 0 | packets ['pts=0 dts=0 dur=2880 size=768 side=[]', 'pts=2880 dts=2880 dur=2880 size=768 side=[]']
+  seek         samples 144384 vs 144384 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 0 | packets ['pts=0 dts=0 dur=2880 size=768 side=[]', 'pts=2880 dts=2880 dur=2880 size=768 side=[]']
+  seek2        samples 144384 vs 144384 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 0 | packets ['pts=0 dts=0 dur=2880 size=768 side=[]', 'pts=2880 dts=2880 dur=2880 size=768 side=[]']
+  seek+newctx  samples 144384 vs 144384 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 0 | packets ['pts=0 dts=0 dur=2880 size=768 side=[]', 'pts=2880 dts=2880 dur=2880 size=768 side=[]']
+  seek@first   samples 144384 vs 144384 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 0 | packets ['pts=0 dts=0 dur=2880 size=768 side=[]', 'pts=2880 dts=2880 dur=2880 size=768 side=[]']
+  seek@first x2 samples 144384 vs 144384 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 0 | packets ['pts=0 dts=0 dur=2880 size=768 side=[]', 'pts=2880 dts=2880 dur=2880 size=768 side=[]']
+  seek@first+newctx samples 144384 vs 144384 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 0 | packets ['pts=0 dts=0 dur=2880 size=768 side=[]', 'pts=2880 dts=2880 dur=2880 size=768 side=[]']
+  seek2 vs seek (pass3 vs pass2): first differing None max LSB 0.0000 differing 0
+
+# eac3.eac3  decoder format fltp  pass1 samples 144384 first frame pts 0 frame sizes [1536, 1536, 1536]..
+  first packets pass1: ['pts=0 dts=0 dur=2880 size=768 side=[]', 'pts=2880 dts=2880 dur=2880 size=768 side=[]']
+  reopen       samples 144384 vs 144384 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 0 | packets ['pts=0 dts=0 dur=2880 size=768 side=[]', 'pts=2880 dts=2880 dur=2880 size=768 side=[]']
+  seek         samples 144384 vs 144384 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 0 | packets ['pts=0 dts=0 dur=2880 size=768 side=[]', 'pts=2880 dts=2880 dur=2880 size=768 side=[]']
+  seek2        samples 144384 vs 144384 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 0 | packets ['pts=0 dts=0 dur=2880 size=768 side=[]', 'pts=2880 dts=2880 dur=2880 size=768 side=[]']
+  seek+newctx  samples 144384 vs 144384 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 0 | packets ['pts=0 dts=0 dur=2880 size=768 side=[]', 'pts=2880 dts=2880 dur=2880 size=768 side=[]']
+  seek@first   samples 144384 vs 144384 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 0 | packets ['pts=0 dts=0 dur=2880 size=768 side=[]', 'pts=2880 dts=2880 dur=2880 size=768 side=[]']
+  seek@first x2 samples 144384 vs 144384 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 0 | packets ['pts=0 dts=0 dur=2880 size=768 side=[]', 'pts=2880 dts=2880 dur=2880 size=768 side=[]']
+  seek@first+newctx samples 144384 vs 144384 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 0 | packets ['pts=0 dts=0 dur=2880 size=768 side=[]', 'pts=2880 dts=2880 dur=2880 size=768 side=[]']
+  seek2 vs seek (pass3 vs pass2): first differing None max LSB 0.0000 differing 0
+
+# mp3.mp3  decoder format fltp  pass1 samples 144047 first frame pts 324870 frame sizes [47, 1152, 1152]..
+  first packets pass1: ['pts=0 dts=0 dur=338688 size=384 side=[]', 'pts=338688 dts=338688 dur=338688 size=384 side=[]']
+  reopen       samples 144047 vs 144047 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 324870 | packets ['pts=0 dts=0 dur=338688 size=384 side=[]', 'pts=338688 dts=338688 dur=338688 size=384 side=[]']
+  seek         samples 144047 vs 144047 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 324870 | packets ['pts=0 dts=0 dur=338688 size=384 side=[]', 'pts=338688 dts=338688 dur=338688 size=384 side=[]']
+  seek2        samples 144047 vs 144047 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 324870 | packets ['pts=0 dts=0 dur=338688 size=384 side=[]', 'pts=338688 dts=338688 dur=338688 size=384 side=[]']
+  seek+newctx  samples 144047 vs 144047 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 324870 | packets ['pts=0 dts=0 dur=338688 size=384 side=[]', 'pts=338688 dts=338688 dur=338688 size=384 side=[]']
+  seek@first   samples 144047 vs 144047 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 324870 | packets ['pts=0 dts=0 dur=338688 size=384 side=[]', 'pts=338688 dts=338688 dur=338688 size=384 side=[]']
+  seek@first x2 samples 144047 vs 144047 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 324870 | packets ['pts=0 dts=0 dur=338688 size=384 side=[]', 'pts=338688 dts=338688 dur=338688 size=384 side=[]']
+  seek@first+newctx samples 144047 vs 144047 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 324870 | packets ['pts=0 dts=0 dur=338688 size=384 side=[]', 'pts=338688 dts=338688 dur=338688 size=384 side=[]']
+  seek2 vs seek (pass3 vs pass2): first differing None max LSB 0.0000 differing 0
+
+# opus_mka.mka  decoder format fltp  pass1 samples 144648 first frame pts 0 frame sizes [648, 960, 960]..
+  first packets pass1: ['pts=-7 dts=-7 dur=20 size=379 side=[]', 'pts=14 dts=14 dur=20 size=190 side=[]']
+  reopen       samples 144648 vs 144648 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 0 | packets ['pts=-7 dts=-7 dur=20 size=379 side=[]', 'pts=14 dts=14 dur=20 size=190 side=[]']
+  seek         samples 144648 vs 144000 | first differing sample 0 | max abs LSB 5720.9668 | differing samples 144000 | steady-state shift None | first frame pts 14 | packets ['pts=14 dts=14 dur=20 size=190 side=[]', 'pts=34 dts=34 dur=20 size=178 side=[]']
+  seek2        samples 144648 vs 144000 | first differing sample 0 | max abs LSB 5720.9668 | differing samples 144000 | steady-state shift None | first frame pts 14 | packets ['pts=14 dts=14 dur=20 size=190 side=[]', 'pts=34 dts=34 dur=20 size=178 side=[]']
+  seek+newctx  samples 144648 vs 144648 | first differing sample 0 | max abs LSB 8109.0095 | differing samples 144648 | steady-state shift None | first frame pts 21 | packets ['pts=14 dts=14 dur=20 size=190 side=[]', 'pts=34 dts=34 dur=20 size=178 side=[]']
+  seek@first   samples 144648 vs 144000 | first differing sample 0 | max abs LSB 6593.9324 | differing samples 144000 | steady-state shift -312 | first frame pts -7 | packets ['pts=-7 dts=-7 dur=20 size=379 side=[]', 'pts=14 dts=14 dur=20 size=190 side=[]']
+  seek@first x2 samples 144648 vs 144000 | first differing sample 0 | max abs LSB 6593.9324 | differing samples 144000 | steady-state shift -312 | first frame pts -7 | packets ['pts=-7 dts=-7 dur=20 size=379 side=[]', 'pts=14 dts=14 dur=20 size=190 side=[]']
+  seek@first+newctx samples 144648 vs 144648 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 0 | packets ['pts=-7 dts=-7 dur=20 size=379 side=[]', 'pts=14 dts=14 dur=20 size=190 side=[]']
+  seek2 vs seek (pass3 vs pass2): first differing None max LSB 0.0000 differing 0
+
+# opus_ogg.ogg  decoder format fltp  pass1 samples 144648 first frame pts 0 frame sizes [648, 960, 960]..
+  first packets pass1: ['pts=-312 dts=-312 dur=960 size=379 side=[]', 'pts=648 dts=648 dur=960 size=190 side=[]']
+  reopen       samples 144648 vs 144648 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 0 | packets ['pts=-312 dts=-312 dur=960 size=379 side=[]', 'pts=648 dts=648 dur=960 size=190 side=[]']
+  seek         samples 144648 vs 144000 | first differing sample 0 | max abs LSB 6593.9324 | differing samples 144000 | steady-state shift -312 | first frame pts -312 | packets ['pts=-312 dts=-312 dur=960 size=379 side=[]', 'pts=648 dts=648 dur=960 size=190 side=[]']
+  seek2        samples 144648 vs 144000 | first differing sample 0 | max abs LSB 6593.9324 | differing samples 144000 | steady-state shift -312 | first frame pts -312 | packets ['pts=-312 dts=-312 dur=960 size=379 side=[]', 'pts=648 dts=648 dur=960 size=190 side=[]']
+  seek+newctx  samples 144648 vs 144648 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 0 | packets ['pts=-312 dts=-312 dur=960 size=379 side=[]', 'pts=648 dts=648 dur=960 size=190 side=[]']
+  seek@first   samples 144648 vs 144000 | first differing sample 0 | max abs LSB 6593.9324 | differing samples 144000 | steady-state shift -312 | first frame pts -312 | packets ['pts=-312 dts=-312 dur=960 size=379 side=[]', 'pts=648 dts=648 dur=960 size=190 side=[]']
+  seek@first x2 samples 144648 vs 144000 | first differing sample 0 | max abs LSB 6593.9324 | differing samples 144000 | steady-state shift -312 | first frame pts -312 | packets ['pts=-312 dts=-312 dur=960 size=379 side=[]', 'pts=648 dts=648 dur=960 size=190 side=[]']
+  seek@first+newctx samples 144648 vs 144648 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 0 | packets ['pts=-312 dts=-312 dur=960 size=379 side=[]', 'pts=648 dts=648 dur=960 size=190 side=[]']
+  seek2 vs seek (pass3 vs pass2): first differing None max LSB 0.0000 differing 0
+
+===== decode 0..0.5 s, then seek to the stream origin =====
+
+# aac_m4a.m4a  decoder format fltp  pass1 samples 24576 first frame pts 0 frame sizes [1024, 1024, 1024]..
+  first packets pass1: ['pts=-1024 dts=-1024 dur=1024 size=296 side=[]', 'pts=0 dts=0 dur=1024 size=357 side=[]']
+  reopen       samples 24576 vs 24576 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 0 | packets ['pts=-1024 dts=-1024 dur=1024 size=296 side=[]', 'pts=0 dts=0 dur=1024 size=357 side=[]']
+  seek         samples 24576 vs 24576 | first differing sample 0 | max abs LSB 4484.6968 | differing samples 23808 | steady-state shift None | first frame pts 0 | packets ['pts=0 dts=0 dur=1024 size=357 side=[]', 'pts=1024 dts=1024 dur=1024 size=296 side=[]']
+  seek2        samples 24576 vs 24576 | first differing sample 0 | max abs LSB 4484.6968 | differing samples 23808 | steady-state shift None | first frame pts 0 | packets ['pts=0 dts=0 dur=1024 size=357 side=[]', 'pts=1024 dts=1024 dur=1024 size=296 side=[]']
+  seek+newctx  samples 24576 vs 24576 | first differing sample 0 | max abs LSB 4484.6968 | differing samples 23808 | steady-state shift None | first frame pts 0 | packets ['pts=0 dts=0 dur=1024 size=357 side=[]', 'pts=1024 dts=1024 dur=1024 size=296 side=[]']
+  seek@first   samples 24576 vs 24576 | first differing sample 0 | max abs LSB 1329.4680 | differing samples 23808 | steady-state shift None | first frame pts 0 | packets ['pts=-1024 dts=-1024 dur=1024 size=296 side=[]', 'pts=0 dts=0 dur=1024 size=357 side=[]']
+  seek@first x2 samples 24576 vs 24576 | first differing sample 0 | max abs LSB 1361.3537 | differing samples 23808 | steady-state shift None | first frame pts 0 | packets ['pts=-1024 dts=-1024 dur=1024 size=296 side=[]', 'pts=0 dts=0 dur=1024 size=357 side=[]']
+  seek@first+newctx samples 24576 vs 24576 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 0 | packets ['pts=-1024 dts=-1024 dur=1024 size=296 side=[]', 'pts=0 dts=0 dur=1024 size=357 side=[]']
+  seek2 vs seek (pass3 vs pass2): first differing 448 max LSB 1436.4589 differing 23360
+
+# aac_m4a_nopns.m4a  decoder format fltp  pass1 samples 24576 first frame pts 0 frame sizes [1024, 1024, 1024]..
+  first packets pass1: ['pts=-1024 dts=-1024 dur=1024 size=244 side=[]', 'pts=0 dts=0 dur=1024 size=259 side=[]']
+  reopen       samples 24576 vs 24576 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 0 | packets ['pts=-1024 dts=-1024 dur=1024 size=244 side=[]', 'pts=0 dts=0 dur=1024 size=259 side=[]']
+  seek         samples 24576 vs 24576 | first differing sample 0 | max abs LSB 4470.5283 | differing samples 576 | steady-state shift None | first frame pts 0 | packets ['pts=0 dts=0 dur=1024 size=259 side=[]', 'pts=1024 dts=1024 dur=1024 size=290 side=[]']
+  seek2        samples 24576 vs 24576 | first differing sample 0 | max abs LSB 4470.5283 | differing samples 576 | steady-state shift None | first frame pts 0 | packets ['pts=0 dts=0 dur=1024 size=259 side=[]', 'pts=1024 dts=1024 dur=1024 size=290 side=[]']
+  seek+newctx  samples 24576 vs 24576 | first differing sample 0 | max abs LSB 4470.5283 | differing samples 576 | steady-state shift None | first frame pts 0 | packets ['pts=0 dts=0 dur=1024 size=259 side=[]', 'pts=1024 dts=1024 dur=1024 size=290 side=[]']
+  seek@first   samples 24576 vs 24576 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 0 | packets ['pts=-1024 dts=-1024 dur=1024 size=244 side=[]', 'pts=0 dts=0 dur=1024 size=259 side=[]']
+  seek@first x2 samples 24576 vs 24576 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 0 | packets ['pts=-1024 dts=-1024 dur=1024 size=244 side=[]', 'pts=0 dts=0 dur=1024 size=259 side=[]']
+  seek@first+newctx samples 24576 vs 24576 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 0 | packets ['pts=-1024 dts=-1024 dur=1024 size=244 side=[]', 'pts=0 dts=0 dur=1024 size=259 side=[]']
+  seek2 vs seek (pass3 vs pass2): first differing None max LSB 0.0000 differing 0
+
+# aac_mka.mka  decoder format fltp  pass1 samples 24576 first frame pts 0 frame sizes [1024, 1024, 1024]..
+  first packets pass1: ['pts=-21 dts=-21 dur=0 size=296 side=[]', 'pts=0 dts=0 dur=21 size=357 side=[]']
+  reopen       samples 24576 vs 24576 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 0 | packets ['pts=-21 dts=-21 dur=0 size=296 side=[]', 'pts=0 dts=0 dur=21 size=357 side=[]']
+  seek         samples 24576 vs 24576 | first differing sample 0 | max abs LSB 4484.6968 | differing samples 23808 | steady-state shift None | first frame pts 0 | packets ['pts=0 dts=0 dur=21 size=357 side=[]', 'pts=21 dts=21 dur=21 size=296 side=[]']
+  seek2        samples 24576 vs 24576 | first differing sample 0 | max abs LSB 4484.6968 | differing samples 23808 | steady-state shift None | first frame pts 0 | packets ['pts=0 dts=0 dur=21 size=357 side=[]', 'pts=21 dts=21 dur=21 size=296 side=[]']
+  seek+newctx  samples 24576 vs 24576 | first differing sample 0 | max abs LSB 9191.8538 | differing samples 24576 | steady-state shift None | first frame pts 21 | packets ['pts=0 dts=0 dur=21 size=357 side=[]', 'pts=21 dts=21 dur=21 size=296 side=[]']
+  seek@first   samples 24576 vs 24576 | first differing sample 0 | max abs LSB 9347.3799 | differing samples 24576 | steady-state shift None | first frame pts -21 | packets ['pts=-21 dts=-21 dur=21 size=296 side=[]', 'pts=0 dts=0 dur=21 size=357 side=[]']
+  seek@first x2 samples 24576 vs 24576 | first differing sample 0 | max abs LSB 9365.8574 | differing samples 24576 | steady-state shift None | first frame pts -21 | packets ['pts=-21 dts=-21 dur=21 size=296 side=[]', 'pts=0 dts=0 dur=21 size=357 side=[]']
+  seek@first+newctx samples 24576 vs 24576 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 0 | packets ['pts=-21 dts=-21 dur=21 size=296 side=[]', 'pts=0 dts=0 dur=21 size=357 side=[]']
+  seek2 vs seek (pass3 vs pass2): first differing 448 max LSB 1436.4589 differing 23360
+
+# ac3.ac3  decoder format fltp  pass1 samples 24576 first frame pts 0 frame sizes [1536, 1536, 1536]..
+  first packets pass1: ['pts=0 dts=0 dur=2880 size=768 side=[]', 'pts=2880 dts=2880 dur=2880 size=768 side=[]']
+  reopen       samples 24576 vs 24576 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 0 | packets ['pts=0 dts=0 dur=2880 size=768 side=[]', 'pts=2880 dts=2880 dur=2880 size=768 side=[]']
+  seek         samples 24576 vs 24576 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 0 | packets ['pts=0 dts=0 dur=2880 size=768 side=[]', 'pts=2880 dts=2880 dur=2880 size=768 side=[]']
+  seek2        samples 24576 vs 24576 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 0 | packets ['pts=0 dts=0 dur=2880 size=768 side=[]', 'pts=2880 dts=2880 dur=2880 size=768 side=[]']
+  seek+newctx  samples 24576 vs 24576 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 0 | packets ['pts=0 dts=0 dur=2880 size=768 side=[]', 'pts=2880 dts=2880 dur=2880 size=768 side=[]']
+  seek@first   samples 24576 vs 24576 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 0 | packets ['pts=0 dts=0 dur=2880 size=768 side=[]', 'pts=2880 dts=2880 dur=2880 size=768 side=[]']
+  seek@first x2 samples 24576 vs 24576 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 0 | packets ['pts=0 dts=0 dur=2880 size=768 side=[]', 'pts=2880 dts=2880 dur=2880 size=768 side=[]']
+  seek@first+newctx samples 24576 vs 24576 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 0 | packets ['pts=0 dts=0 dur=2880 size=768 side=[]', 'pts=2880 dts=2880 dur=2880 size=768 side=[]']
+  seek2 vs seek (pass3 vs pass2): first differing None max LSB 0.0000 differing 0
+
+# eac3.eac3  decoder format fltp  pass1 samples 24576 first frame pts 0 frame sizes [1536, 1536, 1536]..
+  first packets pass1: ['pts=0 dts=0 dur=2880 size=768 side=[]', 'pts=2880 dts=2880 dur=2880 size=768 side=[]']
+  reopen       samples 24576 vs 24576 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 0 | packets ['pts=0 dts=0 dur=2880 size=768 side=[]', 'pts=2880 dts=2880 dur=2880 size=768 side=[]']
+  seek         samples 24576 vs 24576 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 0 | packets ['pts=0 dts=0 dur=2880 size=768 side=[]', 'pts=2880 dts=2880 dur=2880 size=768 side=[]']
+  seek2        samples 24576 vs 24576 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 0 | packets ['pts=0 dts=0 dur=2880 size=768 side=[]', 'pts=2880 dts=2880 dur=2880 size=768 side=[]']
+  seek+newctx  samples 24576 vs 24576 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 0 | packets ['pts=0 dts=0 dur=2880 size=768 side=[]', 'pts=2880 dts=2880 dur=2880 size=768 side=[]']
+  seek@first   samples 24576 vs 24576 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 0 | packets ['pts=0 dts=0 dur=2880 size=768 side=[]', 'pts=2880 dts=2880 dur=2880 size=768 side=[]']
+  seek@first x2 samples 24576 vs 24576 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 0 | packets ['pts=0 dts=0 dur=2880 size=768 side=[]', 'pts=2880 dts=2880 dur=2880 size=768 side=[]']
+  seek@first+newctx samples 24576 vs 24576 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 0 | packets ['pts=0 dts=0 dur=2880 size=768 side=[]', 'pts=2880 dts=2880 dur=2880 size=768 side=[]']
+  seek2 vs seek (pass3 vs pass2): first differing None max LSB 0.0000 differing 0
+
+# mp3.mp3  decoder format fltp  pass1 samples 24239 first frame pts 324870 frame sizes [47, 1152, 1152]..
+  first packets pass1: ['pts=0 dts=0 dur=338688 size=384 side=[]', 'pts=338688 dts=338688 dur=338688 size=384 side=[]']
+  reopen       samples 24239 vs 24239 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 324870 | packets ['pts=0 dts=0 dur=338688 size=384 side=[]', 'pts=338688 dts=338688 dur=338688 size=384 side=[]']
+  seek         samples 24239 vs 24239 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 324870 | packets ['pts=0 dts=0 dur=338688 size=384 side=[]', 'pts=338688 dts=338688 dur=338688 size=384 side=[]']
+  seek2        samples 24239 vs 24239 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 324870 | packets ['pts=0 dts=0 dur=338688 size=384 side=[]', 'pts=338688 dts=338688 dur=338688 size=384 side=[]']
+  seek+newctx  samples 24239 vs 24239 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 324870 | packets ['pts=0 dts=0 dur=338688 size=384 side=[]', 'pts=338688 dts=338688 dur=338688 size=384 side=[]']
+  seek@first   samples 24239 vs 24239 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 324870 | packets ['pts=0 dts=0 dur=338688 size=384 side=[]', 'pts=338688 dts=338688 dur=338688 size=384 side=[]']
+  seek@first x2 samples 24239 vs 24239 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 324870 | packets ['pts=0 dts=0 dur=338688 size=384 side=[]', 'pts=338688 dts=338688 dur=338688 size=384 side=[]']
+  seek@first+newctx samples 24239 vs 24239 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 324870 | packets ['pts=0 dts=0 dur=338688 size=384 side=[]', 'pts=338688 dts=338688 dur=338688 size=384 side=[]']
+  seek2 vs seek (pass3 vs pass2): first differing None max LSB 0.0000 differing 0
+
+# opus_mka.mka  decoder format fltp  pass1 samples 24648 first frame pts 0 frame sizes [648, 960, 960]..
+  first packets pass1: ['pts=-7 dts=-7 dur=20 size=379 side=[]', 'pts=14 dts=14 dur=20 size=190 side=[]']
+  reopen       samples 24648 vs 24648 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 0 | packets ['pts=-7 dts=-7 dur=20 size=379 side=[]', 'pts=14 dts=14 dur=20 size=190 side=[]']
+  seek         samples 24648 vs 24000 | first differing sample 0 | max abs LSB 5279.3162 | differing samples 24000 | steady-state shift None | first frame pts 14 | packets ['pts=14 dts=14 dur=20 size=190 side=[]', 'pts=34 dts=34 dur=20 size=178 side=[]']
+  seek2        samples 24648 vs 24000 | first differing sample 0 | max abs LSB 5279.3162 | differing samples 24000 | steady-state shift None | first frame pts 14 | packets ['pts=14 dts=14 dur=20 size=190 side=[]', 'pts=34 dts=34 dur=20 size=178 side=[]']
+  seek+newctx  samples 24648 vs 24648 | first differing sample 0 | max abs LSB 7220.6943 | differing samples 24648 | steady-state shift None | first frame pts 21 | packets ['pts=14 dts=14 dur=20 size=190 side=[]', 'pts=34 dts=34 dur=20 size=178 side=[]']
+  seek@first   samples 24648 vs 24000 | first differing sample 0 | max abs LSB 6593.9324 | differing samples 24000 | steady-state shift None | first frame pts -7 | packets ['pts=-7 dts=-7 dur=20 size=379 side=[]', 'pts=14 dts=14 dur=20 size=190 side=[]']
+  seek@first x2 samples 24648 vs 24000 | first differing sample 0 | max abs LSB 6593.9324 | differing samples 24000 | steady-state shift None | first frame pts -7 | packets ['pts=-7 dts=-7 dur=20 size=379 side=[]', 'pts=14 dts=14 dur=20 size=190 side=[]']
+  seek@first+newctx samples 24648 vs 24648 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 0 | packets ['pts=-7 dts=-7 dur=20 size=379 side=[]', 'pts=14 dts=14 dur=20 size=190 side=[]']
+  seek2 vs seek (pass3 vs pass2): first differing None max LSB 0.0000 differing 0
+
+# opus_ogg.ogg  decoder format fltp  pass1 samples 24648 first frame pts 0 frame sizes [648, 960, 960]..
+  first packets pass1: ['pts=-312 dts=-312 dur=960 size=379 side=[]', 'pts=648 dts=648 dur=960 size=190 side=[]']
+  reopen       samples 24648 vs 24648 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 0 | packets ['pts=-312 dts=-312 dur=960 size=379 side=[]', 'pts=648 dts=648 dur=960 size=190 side=[]']
+  seek         samples 24648 vs 24000 | first differing sample 0 | max abs LSB 6593.9324 | differing samples 24000 | steady-state shift None | first frame pts -312 | packets ['pts=-312 dts=-312 dur=960 size=379 side=[]', 'pts=648 dts=648 dur=960 size=190 side=[]']
+  seek2        samples 24648 vs 24000 | first differing sample 0 | max abs LSB 6593.9324 | differing samples 24000 | steady-state shift None | first frame pts -312 | packets ['pts=-312 dts=-312 dur=960 size=379 side=[]', 'pts=648 dts=648 dur=960 size=190 side=[]']
+  seek+newctx  samples 24648 vs 24648 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 0 | packets ['pts=-312 dts=-312 dur=960 size=379 side=[]', 'pts=648 dts=648 dur=960 size=190 side=[]']
+  seek@first   samples 24648 vs 24000 | first differing sample 0 | max abs LSB 6593.9324 | differing samples 24000 | steady-state shift None | first frame pts -312 | packets ['pts=-312 dts=-312 dur=960 size=379 side=[]', 'pts=648 dts=648 dur=960 size=190 side=[]']
+  seek@first x2 samples 24648 vs 24000 | first differing sample 0 | max abs LSB 6593.9324 | differing samples 24000 | steady-state shift None | first frame pts -312 | packets ['pts=-312 dts=-312 dur=960 size=379 side=[]', 'pts=648 dts=648 dur=960 size=190 side=[]']
+  seek@first+newctx samples 24648 vs 24648 | first differing sample None | max abs LSB 0.0000 | differing samples 0 | steady-state shift None | first frame pts 0 | packets ['pts=-312 dts=-312 dur=960 size=379 side=[]', 'pts=648 dts=648 dur=960 size=190 side=[]']
+  seek2 vs seek (pass3 vs pass2): first differing None max LSB 0.0000 differing 0

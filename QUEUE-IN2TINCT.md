@@ -111,3 +111,6 @@ Issued 2026-12-06 20:35: in2-4 (was P4), in2-5, in2-6 (was P5), see the dia-2026
 | returned H-0864 | in2-70 | | |
 | 6 | in2-71 | G-017 seek(0) re-decode root cause, measured (parent 2026-12-08 21:29, not counted by C9) | packets/dia-20261207-1415/in2-71/TASK.md |
 | 7 | in2-72 | sidecar SRT repeated index, running counter pin and fix (parent 2026-12-09 00:20, not counted by C9) | packets/dia-20261207-1415/in2-72/TASK.md |
+| returned H-0866, H-0865 | in2-71, in2-72 | see returns/DESK-DECISIONS-20261209-0100.md | |
+| 8 | in2-73 | G-017 reconcile in2-71 and 1ns-102 (measurement; issued under block dia-20261209-0040) | packets/dia-20261207-1415/in2-73/TASK.md |
+| 9 | in2-74 | SRTParser R7 hole fix and tests (not counted by C9; block dia-20261209-0040) | packets/dia-20261207-1415/in2-74/TASK.md |

@@ -1,0 +1,23 @@
+EXECUTED-LOG 1ns-102 (G-017 matroska rerun)
+Bridge /tmp/bridge70 at e355780c. Card packets/dia-20261207-1415/1ns-102/TASK.md, sha256 621bfb731e8fca47... (matches).
+
+EXECUTED (all on this Linux box):
+- ffmpeg -version: 8.1.3-instinct, gcc 11 (Ubuntu 11.4.0). Encoders used: aac, libmp3lame, libopus, ac3, eac3
+  (listed via -encoders; native opus encoder is experimental so libopus; mp3 via libmp3lame).
+- gen_1ns102.sh: master.f32 (3 s 440 Hz stereo 48 kHz, 144000 frames) + five mkv muxes, sizes 49-74 KB.
+- measure_1ns102.py: plain vs input -ss 0 vs output -ss 0 decodes to s16le stereo; full output in measure-log.txt.
+  aac: plain 144384 frames, in-ss0 143360 (priming trim), max 60375 LSB, best shift +1024 frames not exact;
+  out-ss0 bit-identical. mp3/opus/ac3/eac3: bit-identical in all three modes.
+- (c) pip install av -> PyAV 17.1.0 (bundled libavcodec 62.28.101 / libavformat 62.12.101).
+  openseek_1ns102.py: pass1 vs pass2 around container.seek(0, stream=...) on one open context, per mkv.
+  openseek-log.txt: all five diverge; followup-log.txt / followup2-log.txt: mp3/opus/ac3/eac3 pass2 =
+  untrimmed head (1105 / 312 / 256 / 256 frames) + pass1 exactly; aac same length, first 1024-frame block
+  max 32843 LSB, then +/-1-5 LSB sparse to frame 125694, bit-identical after.
+- n7.1 minimal build not extended to matroska (not needed: the CLI part used 8.1.3, the open-context part PyAV).
+
+NOT_RUN: the product decoder (nothing claimed about it), macOS, the private gorav tree.
+The n7.1 CLI column of 1ns-95 was not rerun (no matroska demuxer in that minimal build; 8.1.3 covers the CLI ask).
+
+Files: REPORT-1ns-102.md, EXECUTED-LOG-1ns-102.txt, gen_1ns102.sh, measure_1ns102.py, measure-log.txt,
+openseek_1ns102.py, openseek-log.txt, followup-log.txt, followup2-log.txt. No audio files committed.
+secret scan: clean

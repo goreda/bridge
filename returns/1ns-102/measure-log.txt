@@ -1,0 +1,15 @@
+aac.mkv: plain 288768 samples (144384 frames), in -ss 0: 286720, out -ss 0: 288768
+  plain vs in -ss 0:  286715 differing, first at sample 0 (frame 0), max abs 60375 LSB, length diff 2048 samples; best shift 2048 samples (1024 frames), mismatches there 6994, bit-identical after shift: False
+  plain vs out -ss 0: bit-identical; best shift 0 samples (0 frames), mismatches there 0, bit-identical after shift: True
+mp3.mkv: plain 288000 samples (144000 frames), in -ss 0: 288000, out -ss 0: 288000
+  plain vs in -ss 0:  bit-identical; best shift 0 samples (0 frames), mismatches there 0, bit-identical after shift: True
+  plain vs out -ss 0: bit-identical; best shift 0 samples (0 frames), mismatches there 0, bit-identical after shift: True
+opus.mkv: plain 288000 samples (144000 frames), in -ss 0: 288000, out -ss 0: 288000
+  plain vs in -ss 0:  bit-identical; best shift 0 samples (0 frames), mismatches there 0, bit-identical after shift: True
+  plain vs out -ss 0: bit-identical; best shift 0 samples (0 frames), mismatches there 0, bit-identical after shift: True
+ac3.mkv: plain 288256 samples (144128 frames), in -ss 0: 288256, out -ss 0: 288256
+  plain vs in -ss 0:  bit-identical; best shift 0 samples (0 frames), mismatches there 0, bit-identical after shift: True
+  plain vs out -ss 0: bit-identical; best shift 0 samples (0 frames), mismatches there 0, bit-identical after shift: True
+eac3.mkv: plain 288256 samples (144128 frames), in -ss 0: 288256, out -ss 0: 288256
+  plain vs in -ss 0:  bit-identical; best shift 0 samples (0 frames), mismatches there 0, bit-identical after shift: True
+  plain vs out -ss 0: bit-identical; best shift 0 samples (0 frames), mismatches there 0, bit-identical after shift: True

@@ -1,0 +1,11 @@
+total differing 6330
+  |diff| 1..1: 4539
+  |diff| 2..4: 541
+  |diff| 5..64: 100
+  |diff| 65..1024: 30
+  |diff| 1025..1073741824: 1120
+differing frames 4630 first 0 last 125694
+frame positions of |diff|>1024: [ 2  3  4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21]
+diffs per aac-frame (1024):  []
+per-1024-frame max LSB, first 12: [32843, 4, 5, 1, 0, 1, 1, 1, 0, 1, 1, 1]
+frames with any diff, as multiples of 1024: [0, 1, 2, 3, 5, 6, 7, 9, 10, 11, 12, 14, 15, 16, 18, 19, 20, 21, 22, 23]
