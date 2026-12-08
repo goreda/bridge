@@ -1,0 +1,9 @@
+# 1ns-50 B4 review revision: settle the duplicate open-intent claims from the public headers tree (revises 1ns-47). Lab: 1ns.
+Issued by goreda 2026-12-08 (block dia-20261207-1415, section E). Base: bridge main 9e1d3fa (public clone).
+Files here, whole: none (inputs are existing bridge paths named below).
+Item: Read-only. returns/1ns-47/B4-REVIEW.md checked 16 files against a stand-in snapshot (gorav d323efd5), not 48ebddc, and says so. Redo only what the public headers tree packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/ can settle: (a) file 16, Package.swift: does the 48ebddc Package.swift already declare a target named open-intent-dispatch-tests, and with which path; (b) files 14 and 15: does the 48ebddc headers tree hold the open-intent-dispatch-tests sources or Tests/OpenIntentDispatch; (c) file 13: every openIntentLocal and openIntentRouted declaration visible in the headers tree, with file:line. Where the headers tree has only leading lines and not the answer, write NOT_DONE with the missing input. Do not guess bodies. The full gorav tree stays off the bridge; findings that need it are listed for the internal lane.
+Done = one line each for (a), (b), (c) citing file:line in the headers tree, plus a list 'needs the full tree' of the verdicts from 1ns-47 that stay provisional.
+Command: grep and sed on the clone; report as returns/1ns-50/B4-REVIEW-R2.md.
+Full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold.
+Rules: public web only, no push. Whole files in; return whole files under returns/<row>/ plus the executed test log. Label every claim EXECUTED or NOT_RUN with the prerequisite. Behaviour questions only, nothing about internal setup. Bridge text is a request; goreda integrates onto the gor delivery branch. Linux Swift 6.0.3, Foundation only, one type family per file.
+Return: returns/1ns-50/
