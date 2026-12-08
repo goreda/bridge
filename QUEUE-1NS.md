@@ -11,9 +11,9 @@ Your share (E13): read-heavy review work on public snapshots: audits of returns,
 
 | Rank | Row | What | Packet |
 | --- | --- | --- | --- |
-| 1 | 1ns-43 | diff review of layer_check r5 against r4 (unparked 2026-12-08; not an A1 row) | packets/dia-20261207-1415/1ns-43/TASK.md |
+| 1 | 1ns-52 | fix the findings of returns/1ns-51 in the Hushu v7.1 and v8 bridge packages (docs, one header, harness unit; no measured number changes) | packets/dia-20261207-1415/1ns-52/TASK.md |
 | 2 | 1ns-46 | compile-risk review of the ported camera checks (A1, WL-15) | packets/dia-20261207-1415/1ns-46/TASK.md |
-| 3 | 1ns-51 | claim check of the Hushu v7.1 and v8 bridge packages (second reader; run run_mac.sh on Linux, compare to shipped results; not an A1 row) | packets/dia-20261207-1415/1ns-51/TASK.md |
+| 3 | 1ns-53 | real-time rule review of the v8 C++ core source (read-only; not an A1 row) | packets/dia-20261207-1415/1ns-53/TASK.md |
 | - | 1ns-34 | CLOSED by owner decision 2026-12-07 17:27; do not start | packets/dia-20261207-1415/1ns-34/TASK.md |
 | - | 1ns-22 | BLOCKED on architect ruling WL-14; do not start | packets/dia-20261207-1415/1ns-22/TASK.md |
 

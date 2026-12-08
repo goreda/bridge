@@ -1,0 +1,9 @@
+# 1ns-53 real-time rule review of the v8 C++ core source (read-only, not an A1 row). Lab: 1ns.
+Issued by goreda 2026-12-08 (block dia-20261207-1415, section E). Base: bridge main 88d86f2 (public clone).
+Files here, whole: none (input: your own package hushu-v8-bridge.tgz, entry G1038, sha256 9dde194913e0940e5218b1494f406dba4dc9ad3aa21a381af7efa2014218ffd4, files under src/ and include/hushu/hushu.h).
+Item: Read-only. The v8 plan sets a real-time rule for the block process call: no allocation, no locks, no blocking calls, bounded work per block, reported delay. Read every file reachable from the C ABI process function and list each site that breaks or may break the rule: new, malloc, std::vector growth or resize, std::string, mutex, atomic wait, file or print calls, loops without a fixed bound, and first-call setup done inside process. One line each with file:line, what it does, and whether it runs on every block, on the first block, or on a parameter change. Also list the places that keep a ring buffer for look-ahead and check that the reported delay equals the buffer delay in the code.
+Done = a table with file:line, call, frequency (every block, first block, parameter change), verdict (OK, BREAKS, NEEDS_CHECK) and a count line 'sites <n>, breaks <b>, needs check <c>'; plus a short list of the files read. No compile or run claim beyond grep/sed.
+Command: grep and sed on the unpacked package; report as returns/1ns-53/RT-RULE-REVIEW.md.
+Full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold.
+Rules: public web only, no push. Whole files in; return whole files under returns/<row>/ plus the executed test log. Label every claim EXECUTED or NOT_RUN with the prerequisite. Behaviour questions only, nothing about internal setup. Bridge text is a request; goreda integrates onto the gor delivery branch. Linux Swift 6.0.3, Foundation only, one type family per file.
+Return: returns/1ns-53/
