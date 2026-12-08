@@ -1,0 +1,35 @@
+--- base/SRTParser.swift	2026-12-08 21:57:25.680919817 +0000
++++ in2-74/SRTParser.swift	2026-12-08 21:57:38.655323419 +0000
+@@ -16,7 +16,11 @@
+ /// (trackContentID, cueIndex) needs that) and a file numbered 5, 6, 7 or 7, 7
+ /// parses as 1, 2, 3 or 1, 2. File order is preserved; playback does not depend
+ /// on the file's numbering. A cue number line directly followed by a valid timing line inside
+-/// cue text (blank separator missing) is refused as missingBlockSeparator.
++/// cue text (blank separator missing) is refused as missingBlockSeparator. The same
++/// holds when that following line contains "-->" but its timing is INVALID (bad
++/// timestamp, dot milliseconds, end not after start, no spaces around the arrow):
++/// it is a broken header, not text. Cost: real cue text of the shape digits-only
++/// line + text line containing "-->" is refused too.
+ public enum SRTParser {
+ 
+     public enum ParseError: Error, Equatable {
+@@ -26,7 +30,7 @@
+         case badTimestamp(line: Int)
+         case endNotAfterStart(line: Int)
+         case missingText(line: Int)
+-        /// A cue number line followed directly by a timing line inside cue text: the blank
++        /// A cue number line followed directly by a timing-shaped line ("-->") inside cue text: the blank
+         /// line between two blocks is missing. line = the number line (1-based).
+         case missingBlockSeparator(line: Int)
+     }
+@@ -57,8 +61,8 @@
+             i += 1
+             var textLines: [String] = []
+             while i < lines.count && !lines[i].trimmingCharacters(in: .whitespaces).isEmpty {
+-                // A positive integer line directly followed by a valid timing line is the next block's header, not text: refuse instead of merging two cues.
+-                if isPositiveInt(lines[i]), i + 1 < lines.count, (try? parseTiming(lines[i + 1], line: i + 2)) != nil {
++                // A positive integer line directly followed by a timing-shaped line (one that contains "-->", valid or not) is the next block's header, not text: refuse instead of merging two cues.
++                if isPositiveInt(lines[i]), i + 1 < lines.count, lines[i + 1].contains("-->") {
+                     throw ParseError.missingBlockSeparator(line: i + 1)
+                 }
+                 textLines.append(lines[i])

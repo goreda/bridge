@@ -1,0 +1,10 @@
+1ns-105 EXECUTED LOG (bridge main c8af183c, Ubuntu x86_64, Swift NOT_RUN)
+1. cd /tmp/bridge70/returns/in2-71 && sha256sum -c SHA256SUMS  -> 6/6 OK
+2. cd /tmp/bridge70/returns/in2-72 && sha256sum -c SHA256SUMS  -> 26/26 OK
+3. cp returns/in2-72/SRTParser.swift /tmp/srtp-rev.swift; patch -R -p1 /tmp/srtp-rev.swift < returns/in2-72/SRTParser.diff (clean);
+   sha256sum /tmp/srtp-rev.swift -> 52d44fe89c9d04ca1c9f016b72fa3fdc28c6ce891754e14dd71dda0f1de842fd == sha256sum returns/in2-69/SRTParser.swift
+4. Read returns/in2-72/SRTParser.swift :35-81: badIndex guard :51 unchanged; running counter :52 `let index = cues.count + 1`; R7 missingBlockSeparator :61-62 unchanged; all refusals throw (parse() throws, no partial result).
+5. Grep pinned SubtitlePlan.swift (snapshots/LATEST/gorav, 74195407): compute :134, cue-index hash feed :166, duplicateCueIndices finding :223-243.
+6. Read returns/in2-71/REPORT-in2-71.md in full (PyAV 17.1.0, libavcodec 62.28.101, n8.1): ac3/eac3/mp3 bit-exact seek+flush; aac differs (PNS random_state, aacdec.c:1265; flush :556-571 does not reset it); opus/aac skip_samples armed once in avcodec_open2 (avcodec.c:357), not re-armed by flush (decode.c:2308-2323); ac3_decode_flush EXISTS in n8.1 (ac3dec.c:149-157) -> my 1ns-104 (b) ac3/eac3 "no .flush" row was read on 7.1, version-dependent.
+7. Read FAD (snapshots/2ddfc14e FFmpegSoftwareAudioDecoder.swift): codec-replacement condition `m1Converter != nil` :598, fresh context prepared :599-612, flush old :617, swap :618-622, resets :623-631; headFloorTicks set :513-515 (W073 D3 comment :508-514), declared :557, consumed :859-866; converter delay read :747 `converter.currentInputDelay(inputRate:)`, m1OutputCursor anchor :751.
+NOT_RUN: every Swift compile/test; all behaviour claims are source reads.

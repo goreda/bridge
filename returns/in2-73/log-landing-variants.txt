@@ -1,0 +1,4 @@
+noise3_ac3.mkv       start_time=0 open=[-5, 27, 59] seek0->[-5, 27] seek_start_time->[-5, 27] seek_firstpkt->[-5, 27]
+noise3_mp3.mkv       start_time=0 open=[-23, 1, 25] seek0->[-23, 1] seek_start_time->[-23, 1] seek_firstpkt->[-23, 1]
+sine6_ac3.mkv        start_time=0 open=[-5, 27, 59] seek0->[27, 59] seek_start_time->[27, 59] seek_firstpkt->[-5, 27]
+sine6_mp3.mkv        start_time=0 open=[-23, 1, 25] seek0->[1, 25] seek_start_time->[1, 25] seek_firstpkt->[-23, 1]

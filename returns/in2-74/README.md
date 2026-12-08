@@ -1,0 +1,20 @@
+# in2-74 SRTParser R7 hole: digits-only line + INVALID timing line (fix, tests)
+Base: returns/in2-72 SRTParser.swift (cmp equal to the bridge file). Changed whole file: SRTParser.swift, diff SRTParser.diff (one code line plus comments). New tests: SRTInvalidTimingTests.swift. Bridge last read 2026-12-08 21:57 UTC, tip c8af183c. Linux swiftc 6.0.3; macOS, Package build, private gorav tree: NOT_RUN.
+
+## (a) Reproduce (EXECUTED, repro-a.txt)
+Input: block 1 valid, then lines "2" and "00:00:03.000 --> 00:00:04.000" and "B" with no blank line. Unfixed: parses 1 cue, lines [A, 2, 00:00:03.000 --> 00:00:04.000, B], no error. The broken block is text of cue 1.
+## (b) Fix
+In the text loop the check changed from "next line is a VALID timing" to "next line contains -->" (a valid timing always does). Throws the existing missingBlockSeparator(line: number line). Why reuse: the enum stays unchanged (no new case for callers and switches), and the cause is the same: a block boundary without a blank line. The error does not say the timing was broken; a new case would, but nothing downstream reads it (NOT_RUN on the private tree). Judgment call for goreda: add badTimingAfterNumber if the message matters.
+False-positive cost (CHANGED, tests f1 f2): cue text of the shape digits-only line + text line that contains "-->" (for example "42" then "A --> B") is now refused. Before the file loaded. Single-dash arrows, time-like text without an arrow and digits followed by ordinary text are still text (n2, n4, n5). A text line with --> that does not follow a digits-only line stays text (n6).
+Residual (not fixed, by design): a number line followed by a malformed header WITHOUT "-->" (for example "00:00:03,000 - 00:00:04,000") is still text; a whitespace-padded number line is still text.
+## (c) Tests (EXECUTED)
+- New SRTInvalidTimingTests: 25 PASS, 0 FAIL, ALL PASS, Swift 6 and 5. Shapes: S20, bad timestamp, dot ms, end before start, no spaces around the arrow, minutes 60, first text line, CRLF, CR+BOM, third block, unchanged validators with a blank separator, normal file, digits text + ordinary text, f1 f2, sidecar load.
+- Unfixed file (in2-72): 11 PASS, 14 FAIL (b1-b9, f1, f2, m1, m2, l1), logs o6-it o5-it.
+- Stay green on the fixed file: in2-72 counter tests 20, in2-69 schedule tests 24, in2-65 decoder tests 144 (Swift 6 and 5), snapshot SRTTests ALL_CHECKS_PASS (Swift 5; no count printed).
+- CONFLICT with the card ("in2-69 24 stay green"): the in2-69 R7 tests a4b and a4c PINNED the old behaviour (digits line + dot-separator timing, and end-not-after-start timing, "stay text"). The fix reverses exactly those two on purpose: unchanged in2-69 file on the fixed parser = 22 PASS, 2 FAIL (a4b, a4c), log n6-r7 n5-r7. File in2-69-SRTR7Tests.in2-74-changed.swift flips only those two (marked CHANGED, refused at line 3): 24 PASS on the fixed parser (n6-r7c n5-r7c); on the unfixed parser it gives 22 PASS 2 FAIL (o6-r7c), as expected. The other 22 in2-69 checks are untouched. in2-69 a4 (no number line), a4d (number 0) and a4e (coordinate tail) stay as they were.
+## (d) Sidecar behaviour change
+Refused afterwards, loaded before: any file where a digits-only text line is directly followed by a line containing "-->" that is not a valid timing. Examples: "2" + "00:00:03.000 --> 00:00:04.000" (dot ms, the 1ns-103 shape; a typical export error), "2" + "00:00:04,000 --> 00:00:03,000", "2" + "00:00:03,000-->00:00:04,000"; and the false positive "42" + "A --> B". Before: loaded with the broken block as text of the previous cue, silently. Files that were already refused or valid are unchanged (u1 u2). Embedded packets are not parsed here.
+## (e) Not touched: ASSParser, the schedule, the embedded packet, Package.swift.
+Log names: n = fixed parser, o = unfixed (in2-72) parser, 6 or 5 = Swift mode; it = new tests, r7 = in2-69 R7 tests, r7c = changed copy, rc = in2-72 counter tests, st = in2-69 schedule tests, d65 = in2-65 decoder tests, srtt = snapshot SRTTests.
+## EXECUTED vs NOT_RUN
+EXECUTED: all above (Linux). NOT_RUN: macOS, private gorav tree, vendor refresh, SubtitleSidecarSession callers.

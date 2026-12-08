@@ -1,0 +1,171 @@
+PyAV 17.1.0; libs {'libavutil': (60, 26, 101), 'libavcodec': (62, 28, 101), 'libavformat': (62, 12, 101), 'libavdevice': (62, 3, 101), 'libavfilter': (11, 14, 101), 'libswscale': (9, 5, 101), 'libswresample': (6, 3, 101)}
+
+# noise3_ac3.mkv  start_time=0 time_base=1/1000 dur=3.00s codec=ac3 fmt=fltp  prefix need 72000 samples
+  prefix/zero/raw            pass1   73472 pass2   72192  HEAD+256 len-1280 (first 0, max 9279.7)
+  prefix/start_time/raw      pass1   73472 pass2   72192  HEAD+256 len-1280 (first 0, max 9279.7)
+  prefix/firstpkt/raw        pass1   73472 pass2   72192  HEAD+256 len-1280 (first 0, max 9279.7)
+  full_nodrain/zero/raw      pass1  144128 pass2  144384  HEAD+256 len+256 (first 0, max 9678.3)
+  full_nodrain/start_time/raw pass1  144128 pass2  144384  HEAD+256 len+256 (first 0, max 9678.3)
+  full_nodrain/firstpkt/raw  pass1  144128 pass2  144384  HEAD+256 len+256 (first 0, max 9678.3)
+  full_drain/zero/raw        pass1  144128 pass2  144384  HEAD+256 len+256 (first 0, max 9678.3)
+  full_drain/start_time/raw  pass1  144128 pass2  144384  HEAD+256 len+256 (first 0, max 9678.3)
+  full_drain/firstpkt/raw    pass1  144128 pass2  144384  HEAD+256 len+256 (first 0, max 9678.3)
+  prefix/zero/fwd/raw        pass1   73472 pass2   72192  DIFF first 0 max 8734.9 len-1280
+  prefix/zero/s16            pass1   73472 pass2   72192  HEAD+256 len-1280 (first 0, max 9280.0)
+  prefix/reopen/raw          pass1   73472 pass2   73472  ID
+  full_drain/zero/fwd/raw    pass1  144128 pass2  142848  DIFF first 0 max 9090.1 len-1280
+  full_drain/zero/s16        pass1  144128 pass2  144384  HEAD+256 len+256 (first 0, max 9678.0)
+  full_drain/reopen/raw      pass1  144128 pass2  144128  ID
+  full_drain/reopen/s16      pass1  144128 pass2  144128  ID
+
+# noise3_mp3.mkv  start_time=0 time_base=1/1000 dur=3.02s codec=mp3float fmt=fltp  prefix need 72000 samples
+  prefix/zero/raw            pass1   72623 pass2   72576  HEAD+1105 len-47 (first 0, max 6766.1)
+  prefix/start_time/raw      pass1   72623 pass2   72576  HEAD+1105 len-47 (first 0, max 6766.1)
+  prefix/firstpkt/raw        pass1   72623 pass2   72576  HEAD+1105 len-47 (first 0, max 6766.1)
+  full_nodrain/zero/raw      pass1  144000 pass2  145105  HEAD+1105 len+1105 (first 0, max 6766.1)
+  full_nodrain/start_time/raw pass1  144000 pass2  145105  HEAD+1105 len+1105 (first 0, max 6766.1)
+  full_nodrain/firstpkt/raw  pass1  144000 pass2  145105  HEAD+1105 len+1105 (first 0, max 6766.1)
+  full_drain/zero/raw        pass1  144000 pass2  145105  HEAD+1105 len+1105 (first 0, max 6766.1)
+  full_drain/start_time/raw  pass1  144000 pass2  145105  HEAD+1105 len+1105 (first 0, max 6766.1)
+  full_drain/firstpkt/raw    pass1  144000 pass2  145105  HEAD+1105 len+1105 (first 0, max 6766.1)
+  prefix/zero/fwd/raw        pass1   72623 pass2   72576  HEAD-47 len-47 (first 0, max 8513.0)
+  prefix/zero/s16            pass1   72623 pass2   72576  HEAD+1105 len-47 (first 0, max 6766.0)
+  prefix/reopen/raw          pass1   72623 pass2   72623  ID
+  full_drain/zero/fwd/raw    pass1  144000 pass2  143953  HEAD-47 len-47 (first 0, max 8513.0)
+  full_drain/zero/s16        pass1  144000 pass2  145105  HEAD+1105 len+1105 (first 0, max 6766.0)
+  full_drain/reopen/raw      pass1  144000 pass2  144000  ID
+  full_drain/reopen/s16      pass1  144000 pass2  144000  ID
+
+# sine6_ac3.mkv  start_time=0 time_base=1/1000 dur=6.00s codec=ac3 fmt=fltp  prefix need 144000 samples
+  prefix/zero/raw            pass1  144128 pass2  144384  DIFF first 0 max 48704.4 len+256
+  prefix/start_time/raw      pass1  144128 pass2  144384  DIFF first 0 max 48704.4 len+256
+  prefix/firstpkt/raw        pass1  144128 pass2  144384  HEAD+256 len+256 (first 0, max 58082.5)
+  full_nodrain/zero/raw      pass1  288512 pass2  287232  DIFF first 0 max 48706.7 len-1280
+  full_nodrain/start_time/raw pass1  288512 pass2  287232  DIFF first 0 max 48706.7 len-1280
+  full_nodrain/firstpkt/raw  pass1  288512 pass2  288768  HEAD+256 len+256 (first 0, max 58082.5)
+  full_drain/zero/raw        pass1  288512 pass2  287232  DIFF first 0 max 48706.7 len-1280
+  full_drain/start_time/raw  pass1  288512 pass2  287232  DIFF first 0 max 48706.7 len-1280
+  full_drain/firstpkt/raw    pass1  288512 pass2  288768  HEAD+256 len+256 (first 0, max 58082.5)
+  prefix/zero/fwd/raw        pass1  144128 pass2  144384  DIFF first 0 max 48704.4 len+256
+  prefix/zero/s16            pass1  144128 pass2  144384  DIFF first 0 max 48705.0 len+256
+  prefix/reopen/raw          pass1  144128 pass2  144128  ID
+  full_drain/zero/fwd/raw    pass1  288512 pass2  287232  DIFF first 0 max 48706.7 len-1280
+  full_drain/zero/s16        pass1  288512 pass2  287232  DIFF first 0 max 48707.0 len-1280
+  full_drain/reopen/raw      pass1  288512 pass2  288512  ID
+  full_drain/reopen/s16      pass1  288512 pass2  288512  ID
+
+# sine6_mp3.mkv  start_time=0 time_base=1/1000 dur=6.02s codec=mp3float fmt=fltp  prefix need 144000 samples
+  prefix/zero/raw            pass1  144047 pass2  144000  HEAD-47 len-47 (first 0, max 60829.4)
+  prefix/start_time/raw      pass1  144047 pass2  144000  HEAD-47 len-47 (first 0, max 60829.4)
+  prefix/firstpkt/raw        pass1  144047 pass2  144000  HEAD+1105 len-47 (first 0, max 31442.8)
+  full_nodrain/zero/raw      pass1  288000 pass2  287953  HEAD-47 len-47 (first 0, max 60829.4)
+  full_nodrain/start_time/raw pass1  288000 pass2  287953  HEAD-47 len-47 (first 0, max 60829.4)
+  full_nodrain/firstpkt/raw  pass1  288000 pass2  289105  HEAD+1105 len+1105 (first 0, max 31442.8)
+  full_drain/zero/raw        pass1  288000 pass2  287953  HEAD-47 len-47 (first 0, max 60829.4)
+  full_drain/start_time/raw  pass1  288000 pass2  287953  HEAD-47 len-47 (first 0, max 60829.4)
+  full_drain/firstpkt/raw    pass1  288000 pass2  289105  HEAD+1105 len+1105 (first 0, max 31442.8)
+  prefix/zero/fwd/raw        pass1  144047 pass2  144000  HEAD-47 len-47 (first 0, max 60829.4)
+  prefix/zero/s16            pass1  144047 pass2  144000  HEAD-47 len-47 (first 0, max 60829.0)
+  prefix/reopen/raw          pass1  144047 pass2  144047  ID
+  full_drain/zero/fwd/raw    pass1  288000 pass2  287953  HEAD-47 len-47 (first 0, max 60829.4)
+  full_drain/zero/s16        pass1  288000 pass2  287953  HEAD-47 len-47 (first 0, max 60829.0)
+  full_drain/reopen/raw      pass1  288000 pass2  288000  ID
+  full_drain/reopen/s16      pass1  288000 pass2  288000  ID
+
+=================== TABLE (pass 2 vs pass 1; ID = bit-identical; HEAD+n = pass 2 has n extra head samples then equals pass 1; DIFF = other) ===================
+
+--- variant prefix/zero/raw
+  noise3_ac3.mkv         HEAD+256 len-1280 (first 0, max 9279.7)
+  noise3_mp3.mkv         HEAD+1105 len-47 (first 0, max 6766.1)
+  sine6_ac3.mkv          DIFF first 0 max 48704.4 len+256
+  sine6_mp3.mkv          HEAD-47 len-47 (first 0, max 60829.4)
+
+--- variant prefix/start_time/raw
+  noise3_ac3.mkv         HEAD+256 len-1280 (first 0, max 9279.7)
+  noise3_mp3.mkv         HEAD+1105 len-47 (first 0, max 6766.1)
+  sine6_ac3.mkv          DIFF first 0 max 48704.4 len+256
+  sine6_mp3.mkv          HEAD-47 len-47 (first 0, max 60829.4)
+
+--- variant prefix/firstpkt/raw
+  noise3_ac3.mkv         HEAD+256 len-1280 (first 0, max 9279.7)
+  noise3_mp3.mkv         HEAD+1105 len-47 (first 0, max 6766.1)
+  sine6_ac3.mkv          HEAD+256 len+256 (first 0, max 58082.5)
+  sine6_mp3.mkv          HEAD+1105 len-47 (first 0, max 31442.8)
+
+--- variant full_nodrain/zero/raw
+  noise3_ac3.mkv         HEAD+256 len+256 (first 0, max 9678.3)
+  noise3_mp3.mkv         HEAD+1105 len+1105 (first 0, max 6766.1)
+  sine6_ac3.mkv          DIFF first 0 max 48706.7 len-1280
+  sine6_mp3.mkv          HEAD-47 len-47 (first 0, max 60829.4)
+
+--- variant full_nodrain/start_time/raw
+  noise3_ac3.mkv         HEAD+256 len+256 (first 0, max 9678.3)
+  noise3_mp3.mkv         HEAD+1105 len+1105 (first 0, max 6766.1)
+  sine6_ac3.mkv          DIFF first 0 max 48706.7 len-1280
+  sine6_mp3.mkv          HEAD-47 len-47 (first 0, max 60829.4)
+
+--- variant full_nodrain/firstpkt/raw
+  noise3_ac3.mkv         HEAD+256 len+256 (first 0, max 9678.3)
+  noise3_mp3.mkv         HEAD+1105 len+1105 (first 0, max 6766.1)
+  sine6_ac3.mkv          HEAD+256 len+256 (first 0, max 58082.5)
+  sine6_mp3.mkv          HEAD+1105 len+1105 (first 0, max 31442.8)
+
+--- variant full_drain/zero/raw
+  noise3_ac3.mkv         HEAD+256 len+256 (first 0, max 9678.3)
+  noise3_mp3.mkv         HEAD+1105 len+1105 (first 0, max 6766.1)
+  sine6_ac3.mkv          DIFF first 0 max 48706.7 len-1280
+  sine6_mp3.mkv          HEAD-47 len-47 (first 0, max 60829.4)
+
+--- variant full_drain/start_time/raw
+  noise3_ac3.mkv         HEAD+256 len+256 (first 0, max 9678.3)
+  noise3_mp3.mkv         HEAD+1105 len+1105 (first 0, max 6766.1)
+  sine6_ac3.mkv          DIFF first 0 max 48706.7 len-1280
+  sine6_mp3.mkv          HEAD-47 len-47 (first 0, max 60829.4)
+
+--- variant full_drain/firstpkt/raw
+  noise3_ac3.mkv         HEAD+256 len+256 (first 0, max 9678.3)
+  noise3_mp3.mkv         HEAD+1105 len+1105 (first 0, max 6766.1)
+  sine6_ac3.mkv          HEAD+256 len+256 (first 0, max 58082.5)
+  sine6_mp3.mkv          HEAD+1105 len+1105 (first 0, max 31442.8)
+
+--- variant prefix/zero/fwd/raw
+  noise3_ac3.mkv         DIFF first 0 max 8734.9 len-1280
+  noise3_mp3.mkv         HEAD-47 len-47 (first 0, max 8513.0)
+  sine6_ac3.mkv          DIFF first 0 max 48704.4 len+256
+  sine6_mp3.mkv          HEAD-47 len-47 (first 0, max 60829.4)
+
+--- variant prefix/zero/s16
+  noise3_ac3.mkv         HEAD+256 len-1280 (first 0, max 9280.0)
+  noise3_mp3.mkv         HEAD+1105 len-47 (first 0, max 6766.0)
+  sine6_ac3.mkv          DIFF first 0 max 48705.0 len+256
+  sine6_mp3.mkv          HEAD-47 len-47 (first 0, max 60829.0)
+
+--- variant prefix/reopen/raw
+  noise3_ac3.mkv         ID
+  noise3_mp3.mkv         ID
+  sine6_ac3.mkv          ID
+  sine6_mp3.mkv          ID
+
+--- variant full_drain/zero/fwd/raw
+  noise3_ac3.mkv         DIFF first 0 max 9090.1 len-1280
+  noise3_mp3.mkv         HEAD-47 len-47 (first 0, max 8513.0)
+  sine6_ac3.mkv          DIFF first 0 max 48706.7 len-1280
+  sine6_mp3.mkv          HEAD-47 len-47 (first 0, max 60829.4)
+
+--- variant full_drain/zero/s16
+  noise3_ac3.mkv         HEAD+256 len+256 (first 0, max 9678.0)
+  noise3_mp3.mkv         HEAD+1105 len+1105 (first 0, max 6766.0)
+  sine6_ac3.mkv          DIFF first 0 max 48707.0 len-1280
+  sine6_mp3.mkv          HEAD-47 len-47 (first 0, max 60829.0)
+
+--- variant full_drain/reopen/raw
+  noise3_ac3.mkv         ID
+  noise3_mp3.mkv         ID
+  sine6_ac3.mkv          ID
+  sine6_mp3.mkv          ID
+
+--- variant full_drain/reopen/s16
+  noise3_ac3.mkv         ID
+  noise3_mp3.mkv         ID
+  sine6_ac3.mkv          ID
+  sine6_mp3.mkv          ID

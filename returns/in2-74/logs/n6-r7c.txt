@@ -1,0 +1,26 @@
+PASS in2-69 (a1) the S20 shape (number + timing right after the text) is refused as missingBlockSeparator at the number line (4)
+PASS in2-69 (a1b) CRLF version: same refusal, same line
+PASS in2-69 (a1c) CR-only version: same refusal, same line
+PASS in2-69 (a1d) third block without a separator: line of the third number (8)
+PASS in2-69 (a2) a normal two-cue file parses as before
+PASS in2-69 (a2b) a whitespace-only line still separates blocks
+PASS in2-69 (a2c) multi-line text and a coordinate tail parse as before
+PASS in2-69 (a3) a digits-only text line not followed by a timing stays text
+PASS in2-69 (a3b) digits-only text line followed by more text stays text
+PASS in2-69 (a3c) digits-only text line followed by a blank line and a normal block
+PASS in2-69 (a4) a timing-looking line inside text with no number line before it stays text
+PASS in2-69 (a4b) CHANGED by in2-74: a digits line followed by a timing with a dot separator is now refused (was: stays text)
+PASS in2-69 (a4c) CHANGED by in2-74: a digits line followed by a timing with end not after start is now refused (was: stays text)
+PASS in2-69 (a4d) the number '0' (not a positive integer) followed by a timing stays text
+PASS in2-69 (a4e) a digits line followed by a timing with trailing junk after the end stamp (coordinate tail) is refused
+PASS in2-69 (a5) the first text line is a number followed by a timing (cue 1 has no text, no blank line): refused at that line (3)
+PASS in2-69 (a5b) leading zeros '007' count as a number
+PASS in2-69 (a5c) a number line with a trailing space is not a number line (as the index check): stays text
+PASS in2-69 (a6) the existing refusals are unchanged: badIndex
+PASS in2-69 (a6b) the existing refusals are unchanged: missingText at EOF
+PASS in2-69 (a6c) BOM and trailing blank lines unchanged
+PASS in2-69 (a7) decoder: packet text 'Hello' unchanged
+PASS in2-69 (a7b) decoder: packet text '42' alone unchanged
+PASS in2-69 (a7c) CHANGED: decoder: packet text '2\n00:00:03,000 --> 00:00:04,000' (number + valid timing) is now [] (before: a cue with those two lines)
+TOTAL PASS 24 FAIL 0
+ALL PASS

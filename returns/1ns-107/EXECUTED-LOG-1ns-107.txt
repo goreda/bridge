@@ -1,0 +1,5 @@
+1ns-107 EXECUTED LOG (read-only; bridge main c8af183c; Swift NOT_RUN)
+1. grep -n of FAD (snapshots/2ddfc14e .../GorAVFFmpegAdapter/FFmpegSoftwareAudioDecoder.swift) for receive_frame, landingTarget, firstSample, gapFromTarget, m1 cursors, drain, headFloorTicks, SKIP_SAMPLES, emitConvertedChunk, currentInputDelay, filledInputGap, av_seek_frame, avcodec_flush_buffers: hits at :616,:617,:630,:637,:657-672,:693,:705-750,:792-794,:798-808,:822-830,:859; headFloor set :513-515, declared :557; seek-conditional codec replacement :598/:618-622; open-path resets :476/:479.
+2. grep/read of L3SampleConvert.swift: output 44100/2ch :12-13; currentInputDelay :34-39 with fresh-context-zero-delay comment :36-37; convert :57-76; resetForSeek :92; drain :104-111; reinitCount :29; seekCount :44.
+3. sed verification of cited ranges FAD :505-560, :590-640, :654-676, :693-760, :786-870, L3SC :12-111.
+NOT_RUN: every Swift compile/test; claims are source reads only.

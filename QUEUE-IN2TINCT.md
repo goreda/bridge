@@ -114,3 +114,7 @@ Issued 2026-12-06 20:35: in2-4 (was P4), in2-5, in2-6 (was P5), see the dia-2026
 | returned H-0866, H-0865 | in2-71, in2-72 | see returns/DESK-DECISIONS-20261209-0100.md | |
 | 8 | in2-73 | G-017 reconcile in2-71 and 1ns-102 (measurement; issued under block dia-20261209-0040) | packets/dia-20261207-1415/in2-73/TASK.md |
 | 9 | in2-74 | SRTParser R7 hole fix and tests (not counted by C9; block dia-20261209-0040) | packets/dia-20261207-1415/in2-74/TASK.md |
+| returned H-0868, H-0867 | in2-73, in2-74 | see returns/DESK-DECISIONS-20261209-0130.md | |
+| 10 | in2-75 | G-017 landing rule per container (measurement; block dia-20261209-0040) | packets/dia-20261207-1415/in2-75/TASK.md |
+| 11 | in2-76 | defect hunt SubtitlePlan, SubtitleTrack, SubtitleController (block dia-20261209-0040) | packets/dia-20261207-1415/in2-76/TASK.md |
+| 12 | in2-77 | regression hunt of the fixed parser stack (block dia-20261209-0040) | packets/dia-20261207-1415/in2-77/TASK.md |
