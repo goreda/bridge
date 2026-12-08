@@ -1,0 +1,10 @@
+FIRE t_frame_end=96522 t_on=96200 (1.002083 s) strength=28.523 klass=2 zhi=7.477 zlo=17.567
+FIRE t_frame_end=192845 t_on=192340 (2.003542 s) strength=8.835 klass=0 zhi=4.471 zlo=2.351
+FIRE t_frame_end=250616 t_on=250122 (2.605437 s) strength=11.279 klass=0 zhi=4.303 zlo=1.258
+FIRE t_frame_end=308828 t_on=307731 (3.205531 s) strength=6.892 klass=0 zhi=10.012 zlo=1.059
+FIRE t_frame_end=366414 t_on=365441 (3.806677 s) strength=11.147 klass=0 zhi=13.382 zlo=1.538
+FIRE t_frame_end=424185 t_on=424027 (4.416948 s) strength=5.698 klass=0 zhi=11.111 zlo=1.328
+FIRE t_frame_end=481700 t_on=481156 (5.012042 s) strength=9.270 klass=0 zhi=5.126 zlo=2.483
+FIRE t_frame_end=539286 t_on=538709 (5.611552 s) strength=13.992 klass=1 zhi=5.442 zlo=6.878
+FIRE t_frame_end=597242 t_on=596925 (6.217969 s) strength=9.850 klass=0 zhi=9.459 zlo=2.018
+sr=96000 blk=441 gates: z_thr_=4.00 z_thump_min_=1.00 burn_in_=375 min_gap_=18 refine_back=3360 qwin=1500 spread_lo=0.06708 spread_hi=0.01326 lo_bins=5 hi_bins=128
