@@ -1,0 +1,186 @@
+diff -ruN '--exclude=build' '--exclude=__pycache__' /tmp/rt64/rev7/CMakeLists.txt work/CMakeLists.txt
+--- /tmp/rt64/rev7/CMakeLists.txt	2026-12-08 05:27:34.000000000 +0000
++++ work/CMakeLists.txt	2026-12-08 07:00:39.425342456 +0000
+@@ -46,7 +46,7 @@
+ 
+ if(HUSHU_BUILD_TESTS)
+   enable_testing()
+-  foreach(t test_fft test_filters test_wav test_chain test_detector test_noalloc test_ref_alignment test_tr_pre_limit)
++  foreach(t test_fft test_filters test_wav test_chain test_detector test_noalloc test_ref_alignment test_tr_pre_limit test_nonfinite)
+     add_executable(${t} tests/cpp/${t}.cpp)
+     target_include_directories(${t} PRIVATE src include)
+     target_link_libraries(${t} PRIVATE hushu)
+diff -ruN '--exclude=build' '--exclude=__pycache__' /tmp/rt64/rev7/include/hushu/hushu.h work/include/hushu/hushu.h
+--- /tmp/rt64/rev7/include/hushu/hushu.h	2026-12-08 04:36:26.000000000 +0000
++++ work/include/hushu/hushu.h	2026-12-08 07:00:29.949342456 +0000
+@@ -57,14 +57,18 @@
+  * Runs live stages only; pre-pass stages are skipped here by design.
+  * `frames` may be any size up to block_frames.
+  * Returns 0 on success, -1 on bad arguments or frames > block_frames
+- * (the block is left unprocessed), -2 on internal error. No exception
+- * crosses the C boundary. */
++ * (the block is left unprocessed), -2 on internal error, -3 when any
++ * sample is non-finite (NaN or +/-Inf): the block is left untouched and
++ * nothing is stored in stage state (1ns-65). No exception crosses the
++ * C boundary. */
+ int hushu_chain_process(hushu_chain_t* chain, float* interleaved, int64_t frames);
+ 
+ /* Offline path (first-open pre-pass and export): run the FULL chain,
+  * pre-pass stages included, over `frames` samples. The output is
+  * delay-compensated (the live lookahead delay is trimmed, so out is
+- * time-aligned with in). in and out may not alias. Returns 0 on success. */
++ * time-aligned with in). in and out may not alias. Returns 0 on success,
++ * -1 on bad arguments, -2 on internal error, -3 when any input sample is
++ * non-finite (out untouched, nothing stored; 1ns-65). */
+ int hushu_chain_process_offline(hushu_chain_t* chain,
+                                 const float* interleaved_in,
+                                 float* interleaved_out,
+diff -ruN '--exclude=build' '--exclude=__pycache__' /tmp/rt64/rev7/src/core/api.cpp work/src/core/api.cpp
+--- /tmp/rt64/rev7/src/core/api.cpp	2026-12-08 03:45:33.000000000 +0000
++++ work/src/core/api.cpp	2026-12-08 07:00:29.949342456 +0000
+@@ -3,6 +3,7 @@
+ #include "registry.hpp"
+ #include <new>
+ #include <cstdint>
++#include <cmath>
+ 
+ using hushu::Chain;
+ using hushu::Registry;
+@@ -46,6 +47,13 @@
+ 
+ int hushu_chain_process(hushu_chain_t* chain, float* interleaved, int64_t frames) {
+     if (!chain || !interleaved || frames < 0) return -1;
++    // (1ns-65) Refuse non-finite input before any stage sees it: IIR filter
++    // states (SosFilter w_) and envelope states (env_state_) never flush a
++    // NaN/Inf, so one bad sample would poison all later output (1ns-63b).
++    // The block is left untouched and nothing is stored.
++    int64_t total = frames * chain->chain.channels();
++    for (int64_t i = 0; i < total; i++)
++        if (!std::isfinite(interleaved[i])) return -3;
+     try {
+         return chain->chain.process(interleaved, frames);
+     } catch (...) {
+@@ -55,6 +63,11 @@
+ 
+ int hushu_chain_process_offline(hushu_chain_t* chain, const float* in, float* out, int64_t frames) {
+     if (!chain || !in || !out || frames < 0) return -1;
++    // (1ns-65) Same non-finite guard as hushu_chain_process: return -3 with
++    // out untouched and nothing stored.
++    int64_t total = frames * chain->chain.channels();
++    for (int64_t i = 0; i < total; i++)
++        if (!std::isfinite(in[i])) return -3;
+     try {
+         chain->chain.process_offline(in, out, frames);
+         return 0;
+diff -ruN '--exclude=build' '--exclude=__pycache__' /tmp/rt64/rev7/tests/cpp/test_nonfinite.cpp work/tests/cpp/test_nonfinite.cpp
+--- /tmp/rt64/rev7/tests/cpp/test_nonfinite.cpp	1970-01-01 00:00:00.000000000 +0000
++++ work/tests/cpp/test_nonfinite.cpp	2026-12-08 07:00:58.941342456 +0000
+@@ -0,0 +1,94 @@
++// 1ns-65(c): non-finite input guard at the C boundary. NaN, +Inf, -Inf in
++// the first, middle and last block, live and offline: the call returns -3,
++// the block is left untouched, nothing is stored (detections unchanged), and
++// later blocks keep finite output. Clean runs must be unaffected.
++#include "hushu/hushu.h"
++#include "core/registry.hpp"
++#include <cmath>
++#include <cstdio>
++#include <cstring>
++#include <vector>
++namespace hushu { void register_builtin_stages(Registry&); }
++static int fails = 0;
++static void fill(std::vector<float>& b, uint64_t& s) {
++    for (auto& v : b) { s = s * 6364136223846793005ULL + 1442695040888963407ULL; v = (float)(((int64_t)(s >> 33) % 2000) / 20000.0 - 0.05); }
++}
++static void run_live(const char* name, int nblk, int blk, int poison_blk, int poison_pos, float poison) {
++    hushu_chain_t* c = hushu_chain_create("hit_detect;transient_restore_hd", 44100, 1, blk);
++    if (!c) { fprintf(stderr, "FAIL %s: create\n", name); fails++; return; }
++    uint64_t s = 7;
++    int rc_seen = 0; bool touched = false, later_finite = true; bool other_rc_bad = false;
++    for (int b = 0; b < nblk; b++) {
++        std::vector<float> buf(blk);
++        fill(buf, s);
++        if (b == poison_blk) buf[poison_pos] = poison;
++        std::vector<float> before = buf;
++        int rc = hushu_chain_process(c, buf.data(), blk);
++        if (b == poison_blk) {
++            rc_seen = rc;
++            if (std::memcmp(buf.data(), before.data(), sizeof(float) * blk) != 0) touched = true;
++        } else {
++            if (rc != 0) other_rc_bad = true;
++            for (float v : buf) if (!std::isfinite(v)) later_finite = false;
++        }
++    }
++    if (rc_seen != -3) { fprintf(stderr, "FAIL %s: poisoned block rc=%d, want -3\n", name, rc_seen); fails++; }
++    if (touched) { fprintf(stderr, "FAIL %s: poisoned block was modified\n", name); fails++; }
++    if (other_rc_bad) { fprintf(stderr, "FAIL %s: clean block rc != 0\n", name); fails++; }
++    if (!later_finite) { fprintf(stderr, "FAIL %s: non-finite output after poisoned block\n", name); fails++; }
++    // nothing stored: detections equal an all-clean run
++    hushu_detection_t d1[64];
++    int64_t n1 = hushu_chain_detections(c, 0, d1, 64);
++    hushu_chain_destroy(c);
++    hushu_chain_t* c2 = hushu_chain_create("hit_detect;transient_restore_hd", 44100, 1, blk);
++    uint64_t s2 = 7;
++    for (int b = 0; b < nblk; b++) { std::vector<float> buf(blk); fill(buf, s2); hushu_chain_process(c2, buf.data(), blk); }
++    hushu_detection_t d2[64];
++    int64_t n2 = hushu_chain_detections(c2, 0, d2, 64);
++    if (n1 != n2 || (n1 > 0 && std::memcmp(d1, d2, sizeof(hushu_detection_t) * n1) != 0)) {
++        fprintf(stderr, "FAIL %s: detections differ from clean run (%lld vs %lld)\n", name, (long long)n1, (long long)n2); fails++;
++    }
++    hushu_chain_destroy(c2);
++}
++static void run_offline(const char* name, int64_t at, float poison, int64_t frames) {
++    hushu_chain_t* c = hushu_chain_create("hit_detect;transient_restore_hd", 44100, 1, 8192);
++    std::vector<float> in(frames), out(frames, 123.0f);
++    uint64_t s = 7;
++    fill(in, s);
++    in[at] = poison;
++    int rc = hushu_chain_process_offline(c, in.data(), out.data(), frames);
++    if (rc != -3) { fprintf(stderr, "FAIL %s: offline rc=%d, want -3\n", name, rc); fails++; }
++    for (float v : out) if (v != 123.0f) { fprintf(stderr, "FAIL %s: offline out touched\n", name); fails++; break; }
++    // clean run unaffected
++    std::vector<float> in2(frames), out2(frames);
++    uint64_t s3 = 7;
++    fill(in2, s3);
++    rc = hushu_chain_process_offline(c, in2.data(), out2.data(), frames);
++    if (rc != 0) { fprintf(stderr, "FAIL %s: clean offline rc=%d\n", name, rc); fails++; }
++    for (float v : out2) if (!std::isfinite(v)) { fprintf(stderr, "FAIL %s: clean offline non-finite\n", name); fails++; break; }
++    hushu_chain_destroy(c);
++}
++int main() {
++    hushu::register_builtin_stages(hushu::Registry::instance());
++    const float nanv = 0.0f / 0.0f, pinf = 1.0f / 0.0f, ninf = -1.0f / 0.0f;
++    const int NB = 100, BK = 441;
++    const char* kind[3] = {"nan", "+inf", "-inf"};
++    float pv[3] = {nanv, pinf, ninf};
++    int blk_idx[3] = {0, NB / 2, NB - 1};
++    const char* pos[3] = {"first", "middle", "last"};
++    char nm[64];
++    for (int k = 0; k < 3; k++)
++        for (int pi = 0; pi < 3; pi++) {
++            snprintf(nm, sizeof nm, "live %s %s-block", kind[k], pos[pi]);
++            run_live(nm, NB, BK, blk_idx[pi], pi == 2 ? BK - 1 : 0, pv[k]);
++        }
++    int64_t FR = 132300;
++    int64_t ats[3] = {0, FR / 2, FR - 1};
++    for (int k = 0; k < 3; k++)
++        for (int pi = 0; pi < 3; pi++) {
++            snprintf(nm, sizeof nm, "offline %s %s-block", kind[k], pos[pi]);
++            run_offline(nm, ats[pi], pv[k], FR);
++        }
++    if (fails == 0) printf("non-finite guard: OK (-3 live+offline, block untouched, later output finite)\n");
++    return fails ? 1 : 0;
++}
+diff -ruN '--exclude=build' '--exclude=__pycache__' /tmp/rt64/rev7/wrappers/gorav/hushu_gorav.hpp work/wrappers/gorav/hushu_gorav.hpp
+--- /tmp/rt64/rev7/wrappers/gorav/hushu_gorav.hpp	2026-12-08 04:36:26.000000000 +0000
++++ work/wrappers/gorav/hushu_gorav.hpp	2026-12-08 07:00:29.949342456 +0000
+@@ -76,6 +76,10 @@
+ 
+     // Last hushu_chain_process error seen by process() (0 since construction
+     // or the last successful block), and the total number of failed blocks.
++    // integration note (1ns-65): a core return of -3 (non-finite input) is
++    // already covered here: record() counts it in failedBlocks_ and the PCM
++    // block is left untouched; s16 input cannot be NaN/Inf, so -3 can only
++    // come from a future float entry point.
+     int lastError() const { return lastError_; }
+     int64_t failedBlocks() const { return failedBlocks_; }
+ 
