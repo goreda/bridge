@@ -1,0 +1,3 @@
+chain "transient_restore_hd": delay=2048 frames, max |out[i+d]-in[i]|=0 (input peak 0.2452), rms=0, samples>1e-6: 0 of 220500
+chain "hit_detect;transient_restore_hd": delay=4096 frames, max |out[i+d]-in[i]|=0.0720859 (input peak 0.2452), rms=0.001846, samples>1e-6: 4928 of 220500
+VERDICT item c: CONFIRMED (reference misaligned by the hit_detect delay) (standalone TR residual 0, hit_detect;TR residual 0.0721)

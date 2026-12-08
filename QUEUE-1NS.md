@@ -13,9 +13,11 @@ Your share (E13): read-heavy review work on public snapshots: audits of returns,
 | --- | --- | --- | --- |
 | 1 | 1ns-54 | make the v8 C++ live path obey the real-time rule (fix the BREAKS of returns/1ns-53) | packets/dia-20261207-1415/1ns-54/TASK.md |
 | 2 | 1ns-46 | compile-risk review of the ported camera checks (A1, WL-15) | packets/dia-20261207-1415/1ns-46/TASK.md |
-| 3 | 1ns-55 | confirm RT review rows 39-41 and two open v8 README rows (checks and wording, no core change) | packets/dia-20261207-1415/1ns-55/TASK.md |
+| 3 | 1ns-56 | fix the transient_restore_hd reference alignment in the hit_detect;transient_restore_hd chain (finding (c) of returns/1ns-55) | packets/dia-20261207-1415/1ns-56/TASK.md |
 | - | 1ns-34 | CLOSED by owner decision 2026-12-07 17:27; do not start | packets/dia-20261207-1415/1ns-34/TASK.md |
 | - | 1ns-22 | BLOCKED on architect ruling WL-14; do not start | packets/dia-20261207-1415/1ns-22/TASK.md |
+
+Returned and decided 2026-12-08 07:00 (G1047, G1048): 1ns-55 and hushu-v8-bridge-rev2, see returns/DESK-DECISIONS-20261208-0700.md.
 
 Returned and decided 2026-12-08 06:40 (G1045, G1046): 1ns-52, 1ns-53, see returns/DESK-DECISIONS-20261208-0640.md.
 

@@ -1,0 +1,15 @@
+Test project /tmp/w/hushu-v8/build
+    Start 1: test_fft
+1/5 Test #1: test_fft .........................   Passed    0.00 sec
+    Start 2: test_filters
+2/5 Test #2: test_filters .....................   Passed    0.00 sec
+    Start 3: test_wav
+3/5 Test #3: test_wav .........................   Passed    0.00 sec
+    Start 4: test_chain
+4/5 Test #4: test_chain .......................   Passed    0.23 sec
+    Start 5: test_detector
+5/5 Test #5: test_detector ....................   Passed    0.57 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) =   0.81 sec
