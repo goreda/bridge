@@ -1,0 +1,17 @@
+base orig.swift byte-equal to bridge returns/in2-64/EmbeddedCuePacket.swift
+248509c2156a139d5e002c620dc731037603bb08256cddb93523e46044553827  ../../orig.swift
+11a30b20bb43e425689b0182f340f77769679afe99d75bf889d1768c5abb7195  EmbeddedCuePacket.swift
+diff: +2 -2 lines
+differential (1536 cases, in2-64 vs in2-65 product): IDENTICAL; also equal to bridge returns/in2-64/differential-new-product.txt
+test base returns/in2-64/EmbeddedCuePacketTests.swift:
+2f952907ef5b45b6469a97caaf216803ef766b2649b01931f6e7fba5e4ecfc9c  /tmp/bridge-new/returns/in2-64/EmbeddedCuePacketTests.swift
+nine inputs:
+ASSParser.swift: OK
+SRTParser.swift: OK
+VTTParser.swift: OK
+SubtitleCue.swift: OK
+SubtitleCueOutput.swift: OK
+SubtitleController.swift: OK
+SubtitleSchedule.swift: OK
+SubtitleTrack.swift: OK
+SubtitlePlan.swift: OK

@@ -1,0 +1,1537 @@
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello"], styleName: Optional("Default")))
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Hello, world", "second line"], styleName: Optional("Default")))
+
+appeared(slot: GorAVSubtitles.SubtitleController.Slot.primary, identity: GorAVSubtitles.SubtitleController.CueIdentity(trackContentID: 0, cueIndex: 1), cue: GorAVSubtitles.SubtitleCue(index: 1, startSeconds: 5.0, endSeconds: 7.0, lines: ["Top"], styleName: Optional("Sign")))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CASES 1536
