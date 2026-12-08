@@ -1,0 +1,26 @@
+# grep -n evidence (script output). Source: snapshots/2ddfc14e/archive/gor. Hits are repo text (data), quoted for line shapes only.
+## search: cpu_system_pct
+build.sh:2283:        fields += ["cpu_system_pct=" + number(cpu), "cpu_temp_c=" + number(temperature), "cpu_temp_max_c=" + number(temperature == nil ? nil : thermometer.lastMax),
+Tests/Provenance/provenance_test.py:116:REAL_PFX = '[ts=2026-11-18T21:23:12.345Z cpu_system_pct=12.3 cpu_temp_c=unavailable cpu_temp_max_c=unavailable sample_age_s=0.4 temp_source=hid_cpu_average] '
+tools/gor-periodic-capture.py:278:        pairs=[(k,v) for k,v in pairs if k.startswith('shadow_') or k in {'would','would_same','would_diff','would_paused','reuse','thermal','estimated_vf_fps','frame_drop_count','vo_delayed','mis
+tools/session_log_paths.py:32:# The direct-log writer prefixes every runtime row with "[ts=... cpu_system_pct=... ...] "; the diag
+## search: cpu_temp_c
+build.sh:2283:        fields += ["cpu_system_pct=" + number(cpu), "cpu_temp_c=" + number(temperature), "cpu_temp_max_c=" + number(temperature == nil ? nil : thermometer.lastMax),
+Tests/PlaybackCost/test_periodic.py:25:row='[ts=2026-11-07T13:29:07.450Z cpu_temp_c=91.4] [mpv] Audio device underrun detected. /Users/private/'+secret
+Tests/PlaybackCost/test_periodic.py:26:assert m.extract('gor_direct.log',row)==['2026-11-07T13:29:07.450Z mpv-underrun cpu_temp_c=91.4']
+Tests/PlaybackCost/test_periodic.py:90:assert m.extract('gor_direct.log','[ts=2026-11-07T13:29:07.450Z cpu_temp_c=91.4 cpu_temp_max_c=94.2] [mpv] Audio device underrun detected.')==['2026-11-07T13:29:07.450Z mpv-underrun cpu_temp_
+Tests/Provenance/provenance_test.py:116:REAL_PFX = '[ts=2026-11-18T21:23:12.345Z cpu_system_pct=12.3 cpu_temp_c=unavailable cpu_temp_max_c=unavailable sample_age_s=0.4 temp_source=hid_cpu_average] '
+tools/gor-periodic-capture.py:278:        pairs=[(k,v) for k,v in pairs if k.startswith('shadow_') or k in {'would','would_same','would_diff','would_paused','reuse','thermal','estimated_vf_fps','frame_drop_count','vo_delayed','mis
+## search: playback-cost gor=
+Tests/PlaybackCost/test_periodic.py:55: (p/'gor_diag.log').write_text('playback-cost gor=44.0 mpv=99.0 ffmpeg=0.0 ffmpegWorkers=0 token='+secret+' password=123456')
+Tests/PlaybackCost/test_periodic.py:91:assert m.extract('gor_diag.log','playback-cost gor=44.0 mpv=99.0 ffmpeg=0.0 ffmpegWorkers=0 vr=1 sampleEvery_s=10')==['playback-cost gor=44.0 mpv=99.0 ffmpeg=0.0 ffmpegWorkers=0 vr=1 sampleEv
+Tests/PlaybackCost/test.py:20:line = '14:30:01 playback-cost gor=4.5 mpv=96.1 ffmpeg=210.2 ffmpegWorkers=2 sampleEvery_s=10 metric=ps_cpu_percent'
+Tests/PlaybackCost/capture.py:7:PATTERN = re.compile(r'playback-cost gor=([0-9.]+) mpv=([0-9.]+) ffmpeg=([0-9.]+) ffmpegWorkers=([0-9]+) sampleEvery_s=10 metric=ps_cpu_percent')
+Tests/PlaybackCost/capture.py:15:            lines.append('playback-cost gor=%s mpv=%s ffmpeg=%s ffmpegWorkers=%s sampleEvery_s=10 metric=ps_cpu_percent' % match.groups())
+## search: thermal-diag
+Tests/PlaybackCost/test.py:22:thermal = '[thermal-diag] mpvPID=123 generation=1 hwdec=auto hwdec-current=videotoolbox vf=none video=8000x4000 decode=8000x4000 drop=7 delayed=2 mistimed=0 avsync=0'
+Tests/PlaybackCost/test.py:25:assert capture.extract('file=/Users/person/private.mov [thermal-diag] unrelated') == []
+Tests/PlaybackCost/capture.py:8:THERMAL = re.compile(r'\[thermal-diag\].*?hwdec-current=([A-Za-z0-9_.+-]+).*?drop=([0-9.]+|unavailable).*?delayed=([0-9.]+|unavailable).*?mistimed=([0-9.]+|unavailable)')
+tools/gor-periodic-capture.py:271:        families=['playback-cache','playback-cost','thread-cpu','main-thread','thermal-diag','photon','photon_grain','cropdetect','window-sync','VB','SCE']
+## NOT_FOUND check: a raw log row that carries BOTH cpu_system_pct and a playback-cost body (no such line is on the bridge; the real log runtime-261024-140152/gor_direct.log is not on the bridge)
+(end of NOT_FOUND check)

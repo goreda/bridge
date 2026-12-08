@@ -1,0 +1,60 @@
+PASS hotter (temp): exit 1
+PASS hotter (temp): names cpu_temp_c only
+PASS hotter (temp): diff printed +10.00
+PASS hotter (cpu only): exit 1
+PASS hotter (cpu only): names cpu_system_pct only
+PASS hotter (both): lists both
+PASS equal: exit 0
+PASS equal: VERDICT OK, diffs +0.00
+PASS cooler: exit 0
+PASS cooler: negative diff printed
+PASS barely hotter (0.1 C) is HOTTER (strict >, no tolerance)
+PASS cooler temp but hotter cpu is still HOTTER
+PASS 4 cpu samples (gorav): INSUFFICIENT exit 2
+PASS INSUFFICIENT line names metric and counts only
+PASS INSUFFICIENT carries no VERDICT line
+PASS 4 temp samples (mpv): INSUFFICIENT
+PASS exactly 5 samples: enough
+PASS empty logs: INSUFFICIENT
+PASS hotter data but too few samples stays INSUFFICIENT, not HOTTER
+PASS all cpu_temp_c unavailable: INSUFFICIENT on cpu_temp_c
+PASS first 1 s excluded: spike at +0.5 s and +0.999 s ignored (equal, exit 0)
+PASS first 1 s excluded: sample count is 5
+PASS sample exactly at +1.000 s is kept
+PASS exclusion relative to first ts of the run (6 rows, first dropped)
+PASS median odd
+PASS median even is mean of the middle two
+PASS median empty is nil
+PASS median resists one outlier: median 1.00 despite a 1000 sample
+PASS median not mean: two high samples do not flip the verdict
+PASS ps median printed with diff
+PASS ps percent not in the verdict
+PASS no playback-cost rows: ps n/a, verdict unaffected
+PASS playback-cost row with a different shape is ignored
+PASS writer shape with vr= and a thermal= tail (Diag.swift:83) is read
+PASS vr= with a bad value is not read
+PASS GPU n/a always printed
+PASS unavailable values are not samples
+PASS rows with no prefix are not samples
+PASS malformed numeric field skipped
+PASS prefix row without ts counted as no_ts, not a sample
+PASS CRLF log accepted
+PASS bad timestamp row never starts the run
+PASS epoch known value
+PASS invalid UTF-8 bytes in a log do not crash
+PASS path in log lines: not in output text
+PASS path in log lines: the rows still count as samples
+PASS binary: hotter exits 1
+PASS binary: cooler exits 0
+PASS binary: INSUFFICIENT exits 2
+PASS binary: stdout and stderr never contain the path
+PASS binary: unreadable file exits 3
+PASS binary: unreadable file message has no path
+PASS binary: unreadable mpv file exits 3, names the label only
+PASS binary: one argument exits 3 with usage
+PASS binary: no arguments exits 3
+PASS binary: three arguments exits 3
+PASS binary: argument order matters (swapped hot/cool changes verdict)
+PASS binary output equals ThermalDiag.compare text
+TOTAL PASS 58 FAIL 0
+ALL PASS

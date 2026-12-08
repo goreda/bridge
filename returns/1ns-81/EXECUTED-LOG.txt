@@ -1,0 +1,25 @@
+1ns-81 executed log, 2026-12-08 UTC, Linux. Bridge clone /tmp/bridge70 at a3dddcd9.
+(a) sha256sum -c SHA256SUMS in returns/in2-55 (5 OK), in2-56 (5), in2-57 (7),
+    in2-58 (4); 0 failures.
+(b) grep -c '^PASS' / '^FAIL' on both logs each: in2-55 18/0 (x2), in2-56 19/0
+    (x2), in2-57 55/0 (x2), in2-58 70/0 (x2); README claims 18/19/55/70.
+(c) grep -n 'print(|Date|ProcessInfo|FileManager|URLSession' over all return
+    .swift files: hits only in test hosts (in2-55/in2-56 main.swift print;
+    in2-57 EmbeddedCuePacketTests.swift print; in2-58 main.swift print,
+    FileManager, Date - allowed by the card).
+(d) grep -n 'enum Test|struct Test|class Test|func check|XCTest' on the three
+    product files: no hits.
+(e) in2-57: sorted diff of INPUT-SHA256S.txt vs sha256sum of the 9 files under
+    snapshots/LATEST/gorav/Sources/GorAVSubtitles: empty. in2-58: sha256sum of
+    YtdlpProcessSource.swift (cf2f1c3c..., 123 lines) and LabYtdlpAdapter.swift
+    (dc04b472..., 243 lines) under snapshots/4f8ae6aa.../GorAVPlaybackCore:
+    match README; YtdlpProcessSource.swift in snapshots/2ddfc14e: cf2f1c3c...
+    (matches the README side claim).
+(f) in2-57 judgment calls 1-6 read against EmbeddedCuePacket.swift
+    (:25-26, :39, :45-48, :66-72, :73-78, :85-92, :102) and
+    EmbeddedCuePacketTests.swift (:39-46, :57, :66, :78-90); call 5 second
+    half untested (flagged). in2-58: grep of the 7 unreachable tokens in
+    YtdlpProcessSource.swift (throw sites :34, :42, :44, :48, :50, :58, :61,
+    :98) and main.swift (zero hits); sed YtdlpProcessSource.swift:28-36
+    (#else process_platform_unavailable) and main.swift:222-235 (#else
+    NOT_RUN print).

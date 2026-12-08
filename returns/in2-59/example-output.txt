@@ -1,0 +1,8 @@
+gorav-heat-compare: first 1.00 s of each run excluded, minimum 5 samples per metric
+samples gorav: cpu_system_pct=7 cpu_temp_c=7 ps_cpu_percent=7 no_ts=0
+samples mpv:   cpu_system_pct=7 cpu_temp_c=7 ps_cpu_percent=7 no_ts=0
+cpu_system_pct median gorav=20.00 mpv=10.00 diff=+10.00
+cpu_temp_c median gorav=70.00 mpv=60.00 diff=+10.00
+ps_cpu_percent(gor=) median gorav=5.00 mpv=96.00 diff=-91.00
+GPU n/a
+VERDICT HOTTER: gorav above mpv on cpu_system_pct, cpu_temp_c
