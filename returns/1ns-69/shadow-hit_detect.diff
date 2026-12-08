@@ -1,0 +1,24 @@
+--- /home/sandbox/hushu/hushu-v8/src/stages/hit_detect.cpp	2026-12-08 08:02:13.670400127 +0000
++++ shadow/src/stages/hit_detect.cpp	2026-12-08 08:40:55.977135566 +0000
+@@ -122,7 +122,11 @@
+     env_filt_.reset(new dsp::SosFilter(dsp::butter_bandpass(4, 2000.0, 8000.0, sr)));
+     env_a_ = 1.0 - exp(-1.0 / (0.001 * sr));
+     env_state_ = 0.0;
+-    envh_.assign(det_->Nf + (int)(0.1 * sr) + 4096, 0.0f);
++    // (1ns-69 SHADOW) Keep refine_back + 2048 samples of envelope across
++    // shifts so the refine window [t_frame_end - refine_back, t_frame_end)
++    // never clamps at t0_ (t_frame_end >= clock_ + hp, hp >= 128).
++    env_keep_ = 2048 + det_->refine_back;
++    envh_.assign(env_keep_ + (det_->Nf + (int)(0.1 * sr) + 4096) + 2048, 0.0f);
+     t0_ = 0; clock_ = 0;
+     dets_.clear();
+     dets_.reserve(kMaxDetections);
+@@ -161,7 +165,7 @@
+     // env history shift/append
+     int64_t need = clock_ + n - t0_;
+     if (need + 2048 > (int64_t)envh_.size()) {
+-        int64_t shift = clock_ - t0_;
++        int64_t shift = clock_ - env_keep_ - t0_;
+         if (shift > 0) {
+             std::memmove(envh_.data(), envh_.data() + shift, sizeof(float) * (envh_.size() - shift));
+             std::memset(envh_.data() + (envh_.size() - shift), 0, sizeof(float) * shift);
