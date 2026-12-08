@@ -11,11 +11,13 @@ Your share (E13): read-heavy review work on public snapshots: audits of returns,
 
 | Rank | Row | What | Packet |
 | --- | --- | --- | --- |
-| 1 | 1ns-61 | guard the transient_restore_hd pre_ms setting against the bump clip regime (follow-up of returns/1ns-59) | packets/dia-20261207-1415/1ns-61/TASK.md |
+| 1 | 1ns-62 | make the transient_restore_hd pre_ms guard rate-aware (rev6 refuses the default above 62 kHz) | packets/dia-20261207-1415/1ns-62/TASK.md |
 | 2 | 1ns-46 | compile-risk review of the ported camera checks (A1, WL-15) | packets/dia-20261207-1415/1ns-46/TASK.md |
-| 3 | 1ns-60 | second-reader review of the allocation-free rewrite in hushu v8 rev3 (differential test rev2 against rev5) | packets/dia-20261207-1415/1ns-60/TASK.md |
+| 3 | 1ns-63 | offline path, NaN/Inf and 4096-detection review of hushu v8 (follow-up of 1ns-60) | packets/dia-20261207-1415/1ns-63/TASK.md |
 | - | 1ns-34 | CLOSED by owner decision 2026-12-07 17:27; do not start | packets/dia-20261207-1415/1ns-34/TASK.md |
 | - | 1ns-22 | BLOCKED on architect ruling WL-14; do not start | packets/dia-20261207-1415/1ns-22/TASK.md |
+
+Returned and decided 2026-12-08 09:00 (G1054, G1055): 1ns-60 and 1ns-61 (rev6), see returns/DESK-DECISIONS-20261208-0900.md.
 
 Returned and decided 2026-12-08 08:30 (G1053): 1ns-59, see returns/DESK-DECISIONS-20261208-0830.md.
 

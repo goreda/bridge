@@ -1,0 +1,11 @@
+--- orig/CMakeLists.txt	2026-12-08 05:26:37.145191901 +0000
++++ work/CMakeLists.txt	2026-12-08 05:27:34.257191901 +0000
+@@ -46,7 +46,7 @@
+ 
+ if(HUSHU_BUILD_TESTS)
+   enable_testing()
+-  foreach(t test_fft test_filters test_wav test_chain test_detector test_noalloc test_ref_alignment)
++  foreach(t test_fft test_filters test_wav test_chain test_detector test_noalloc test_ref_alignment test_tr_pre_limit)
+     add_executable(${t} tests/cpp/${t}.cpp)
+     target_include_directories(${t} PRIVATE src include)
+     target_link_libraries(${t} PRIVATE hushu)
