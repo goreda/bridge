@@ -1,0 +1,3 @@
+e9b69de5ba75e88ed97f0d538aa91ae088eec84625c9e082eb15e6dd4d6b2dda  schedule-differential-old-product.txt
+e9b69de5ba75e88ed97f0d538aa91ae088eec84625c9e082eb15e6dd4d6b2dda  schedule-differential-new-product.txt
+cmp: identical (wc -l 2530 each)

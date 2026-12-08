@@ -1,0 +1,20 @@
+EXECUTED-LOG 1ns-101 (sidecar SRT repeated index)
+Bridge /tmp/bridge70 at 33d46744d6f8883be61a5e91445686a90ecf6b9a.
+Card packets/dia-20261207-1415/1ns-101/TASK.md, sha256 6b05a0deae70690e... (matches).
+
+EXECUTED (reads and greps only):
+- SRTParser.swift :1-70 (a8153e1a): index handling :43-45, append :59, documented deviation :11-15.
+- SubtitleTrack.swift :44-53 (.srt load path).
+- SubtitleSidecarSession.swift :90-94, SubtitleController.swift :39-42 and :95-98,
+  SubtitleCueOutput.swift :68-84, SubtitleCueDelivery.swift :71-88 (re-used from 1ns-98 reads, files unchanged:
+  SubtitleCueDelivery.swift c0def67c identical at a8153e1a and LATEST/gorav, verified by hash in 1ns-98).
+- Tests swept for a repeated-index pin: SRTTests.swift (1ee9b6b6, identical at a8153e1a and LATEST/gorav,
+  sha256 EXECUTED), p1-n8 case list read; SubtitleTrackTests.swift (:48-75 region);
+  SubtitleControllerTests.swift (:70-83, C1 is cross-track). No repeated-index-within-one-track pin found.
+- sha256 of SRTTests.swift at a8153e1a and LATEST/gorav: both 1ee9b6b6...
+
+NOT_RUN: any compile, run, or trace execution. The trace in (a) is a source read; prerequisite a Swift run.
+Fixture invented for the trace, as the card expects.
+
+Files: REPORT-1ns-101.md, EXECUTED-LOG-1ns-101.txt.
+secret scan: clean

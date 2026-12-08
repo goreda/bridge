@@ -1,0 +1,11 @@
+--- base/ASSParser.swift	2026-12-08 18:26:49.271546379 +0000
++++ variant/ASSParser.start-end-variant.swift	2026-12-08 18:28:09.091582377 +0000
+@@ -138,6 +138,8 @@
+                     guard haveEventFormat else { throw ParseError.dialogueBeforeFormat(line: lineNo) }
+                     // A Dialogue row is split with maxSplits = fields - 1, so only a LAST Text field can hold commas; with Text elsewhere the text is cut at the first comma.
+                     guard eventFields.last == "text" else { throw ParseError.missingEventsFormat(line: lineNo) }
++                    // Start, End and Text must each be named exactly once: parseDialogue reads the FIRST column of a name, so a repeated Text would use one slice and drop the rest, a repeated Start or End would ignore the later column.
++                    guard ["start", "end", "text"].allSatisfy({ name in eventFields.filter { $0 == name }.count == 1 }) else { throw ParseError.missingEventsFormat(line: lineNo) }
+                     let (cue, report) = try parseDialogue(String(line.dropFirst(9)), fields: eventFields, line: lineNo, index: cues.count + 1)
+                     cues.append(cue)
+                     if let report { overrideReports.append(report) }
