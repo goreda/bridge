@@ -1,0 +1,27 @@
+# REPORT 1ns-105: second reader of in2-71 and in2-72, reconcile with 1ns-104. Read plus patch only. Base: bridge main c8af183c. Swift NOT_RUN throughout; hash/patch facts EXECUTED. FAD = snapshots/2ddfc14e FFmpegSoftwareAudioDecoder.swift.
+
+## (a) EXECUTED. sha256sum -c: in2-71 6/6 OK, in2-72 26/26 OK.
+
+## (b) EXECUTED. patch -R -p1 returns/in2-72/SRTParser.diff on returns/in2-72/SRTParser.swift: clean, sha256 52d44fe89c9d04ca... equals returns/in2-69/SRTParser.swift (desk figure confirmed).
+
+## (c) in2-72 checks (NOT_RUN, read on returns/in2-72/SRTParser.swift)
+- R7 and badIndex kept: YES. :51 guard isPositiveInt else throw badIndex (unchanged), :61-62 the R7 missingBlockSeparator check (unchanged); the only code change is :52 `let index = cues.count + 1` replacing Int(lines[i])!. The number line is validated and then unused.
+- Refused block aborts the whole parse: YES. Every refusal (:51, :54, :62, :69, :72) is a throw out of parse(); no partial result exists, so the running counter can never skip a number (README judgment call 2 confirmed by reading).
+- SubtitlePlanContentID lines hashing the cue index (pinned LATEST/gorav SubtitlePlan.swift 74195407): :166 `feed(UInt64(bitPattern: Int64(c.index)))` inside compute (:134); the docstring at :110 says "per cue: index, start/end". (The a8153e1a copy ab71ef74 has the same feed at :149.)
+
+## (d) in2-71's three adapter claims vs the public text (EXECUTED reads)
+- "codec replaced when m1Converter != nil (:599-621)": CORRECT within a line. The condition is at :598 (`if m1Converter != nil`), the fresh context is prepared at :599-612 and swapped at :618-622; the flush at :617 runs on the OLD context. m1Converter itself is declared at :554.
+- "headFloorTicks (:513, :557)": CORRECT. Set at :513-515 (with the W073 D3 comment :508-514: pre-origin audio packets "are encoder-delay priming, not content... dropped on EVERY read"; the example is AAC-in-matroska, audio pts 0, video start 21 ms), declared at :557, consumed at :859-866.
+- "converter delay read near :746": CORRECT within a line. :747 `let delay = converter.currentInputDelay(inputRate:)`; it anchors m1OutputCursor = inputStart - delay at :751.
+
+## (e) in2-71 (c) candidates vs returns/1ns-104 (NOT_RUN, by reading both)
+Agree: 1ns-104 #1 (demuxer asymmetry: first packets and their trim side data) = in2-71 #1 (packet sequence after seek: landing packet, pre-origin drop, priming packet); 1ns-104 #3 (SKIP_SAMPLES divergence) sits inside in2-71 #1/#4 (container-level start skip, demux.c:1545 + seek.c:742); 1ns-104 #2 (headFloorTicks carryover) is in2-71 #1's pre-origin drop (:859); 1ns-104 #4 (landing/trim rounding) is inside in2-71 #2 (adapter-side post-decoder state); 1ns-104 #5 (aac PNS on the non-converted path) = in2-71 #3 (context kept when m1Converter == nil).
+Differences: in2-71 has EXECUTED measurements (PyAV 17.1.0, libavcodec 62.28.101): mp3/ac3/eac3 bit-exact after seek+flush, so for those three ONLY the demuxer/adapter classes remain; aac differs via PNS noise state and opus via the skip_samples arming (armed once in avcodec_open2, avcodec.c:357; not re-armed by flush, decode.c:2308-2323); and a third class, seek LANDING (seek(origin) lands one packet after the first for aac/opus-mka). 1ns-104 had no measurements and ranked headFloorTicks higher than in2-71 does. VERSION NOTE for 1ns-104 (b): my ac3/eac3 row was read on FFmpeg 7.1, where ac3dec.c has NO .flush; in2-71 read n8.1, where ac3_decode_flush EXISTS (ac3dec.c:149-157, memsets from frame_type, re-seeds the dither LFG) and measured ac3/eac3 exact. 1ns-104's ac3/eac3 decoder-state row holds for 7.1 only; on 8.1 it is moot. (Line-number shifts aac 525/1230 vs 556/1265, opus 632 vs 633 are the same functions across versions.)
+Separating experiment (agreed shape): dump pts/dts/size/side-data kinds of the first 5 packets at avcodec_send_packet, open vs seek(0), per codec — different = demuxer class; identical = go post-decoder. Then capture avcodec_receive_frame output (pre-converter) both runs — equal before, different after = adapter-side class; and re-run the open pass with a fresh L3SampleConverter to test converter equality.
+
+## (f) 1ns-102 vs in2-71 on mp3/ac3/eac3 (NOT_RUN; named, not resolved - in2-73 owns)
+- 1ns-102 statement that could carry the difference: "mp3/opus/ac3/eac3 in mkv: pass2 = untrimmed head (+1105/+312/+256/+256 frames) + pass1 exactly" — measured on the MATROSKA container with WHOLE-FILE passes and container.seek(0). The returning head is a matroska/container start-skip effect (in2-71's own demux.c:1545-1547 and seek.c:742 reading: the container start skip is armed on open and cleared on seek), not decoder state.
+- in2-71 statement that could carry the difference: "with the libraries alone, ac3, eac3 and mp3 are BIT-EXACT after seek + flush" — measured on RAW mp3 and RAW ac3/eac3 elementary streams (its container list: m4a, mka, ogg, raw ac3/eac3, mp3) with fixed-prefix decodes and its own stop rule; raw streams have no container start skip to clear, so the mkv-specific head never appears, and the statement's scope is those containers and that harness.
+Both can hold at once: 1ns-102's head is a matroska demuxer behavior on whole-file second passes; in2-71's bit-exactness is the decoder on raw streams. Resolution belongs to in2-73.
+
+Swift and macOS NOT_RUN; every behaviour claim is a source read (prerequisite a Swift run).

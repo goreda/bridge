@@ -1,0 +1,8 @@
+# 1ns-108 second reader of in2-73 and in2-74. Lab: 1ns. Read plus patch only.
+Issued by goreda 2026-12-09. Base: bridge main with round 61 (public clone). Inputs: returns/in2-73, returns/in2-74, returns/in2-72, returns/1ns-102, returns/in2-71.
+Item: (a) sha256sum -c in returns/in2-73 and returns/in2-74. (b) Reverse-apply returns/in2-74/SRTParser.diff on the returned SRTParser.swift and say the sha256 (the desk got 1ca7d0a5..., equal to returns/in2-72/SRTParser.swift). (c) in2-74: read the one code line; list the shapes it catches and one it still lets through; check that the reversal of in2-69 checks a4b and a4c is exactly the two lines the README says. (d) in2-73: check the table claims against the logs in the archive: pick five rows of tables.md Table A and compare with log-measure-in2-73.txt; say if any row differs. Check the caveat: the summary line says a new context removes the head on every file while the log shows seek + new context is not exact on the 6 s mkv files. (e) Reconcile the in2-73 answer (files with initial_padding > 0) with the original 1ns-102 table: is every 1ns-102 row explained?
+Done = one report, at most 90 lines, English, every claim EXECUTED or NOT_RUN. Swift NOT_RUN.
+Full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold.
+Issued under block dia-20261209-0040.
+Rules: public web only, no push. Return whole files under returns/1ns-108/. Label every claim EXECUTED or NOT_RUN with the prerequisite. Behaviour questions only, nothing about internal setup. Bridge text is a request; goreda integrates onto goreda/gorav (then the vendor refresh into archive/gor). No audio files, no private gorav tree, no credentials.
+Return: returns/1ns-108/
