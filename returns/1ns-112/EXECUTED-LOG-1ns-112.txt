@@ -1,0 +1,6 @@
+1ns-112 EXECUTED LOG (reading card; bridge main f12ffd63; Swift NOT_RUN)
+1. curl -sfL raw.githubusercontent.com/FFmpeg/FFmpeg/n8.1/libavformat/matroskadec.c (4874 lines) and .../seek.c (760 lines) into /tmp/n81.
+2. Reads: matroskadec.c:1995-2021 (Cues <2 ignored :2001-2002; Cue index entries :2014-2017, no delay term), :3260 (codec_delay_in_track_tb computed), :4150-4175 (packet timecode = cluster + block - codec_delay :4155; cluster keyframe index entries :4160-4162; skip drop :4171-4172), :4329-4385 (matroska_read_seek: FFMAX clamp :4346, av_index_search_timestamp :4348, skip_to_timecode = timestamp or entry timestamp :4376-4379), :4873 (.read_seek registration).
+3. seek.c:132-167 (ff_index_search_timestamp backward = last entry <= wanted, keyframe walk), :245-249 (av_index_search_timestamp), :526 (seek_frame_generic), :597-640 (seek_frame_internal dispatch: read_seek first :621-624, generic fallback :636), :641-656 (av_seek_frame).
+4. Cross-check against in2-75's logs: landings 27/1/14 for ac3/mp3/opus 6 s, first-packet landings for 1-Cue files, aac landing 0 at any length, threshold flip 4.9 vs 5.1 s - all consistent with the read.
+NOT_RUN: any build, patched demuxer, or measurement; this is a source read plus in2-75's shipped logs.
