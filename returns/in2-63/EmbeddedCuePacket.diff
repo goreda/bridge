@@ -1,0 +1,20 @@
+--- orig.swift	2026-12-08 16:16:52.381799313 +0000
++++ returns/in2-63/EmbeddedCuePacket.swift	2026-12-08 16:17:17.126643074 +0000
+@@ -113,13 +113,15 @@
+     /// Lower-cased field names of the Format line inside [Events], if any.
+     private static func eventsFormatFields(_ t: String) -> [String]? {
+         var inEvents = false
++        var found: [String]? = nil
+         for raw in t.split(separator: "\n", omittingEmptySubsequences: false) {
+             let l = raw.trimmingCharacters(in: .whitespaces)
+             if l.hasPrefix("[") && l.hasSuffix("]") { inEvents = l.lowercased() == "[events]"; continue }
++            // ASSParser lets every Format line in [Events] replace the previous one, so the LAST one governs the Dialogue rows.
+             if inEvents && l.lowercased().hasPrefix("format:") {
+-                return ASSParser.splitFields(String(l.dropFirst(7)))
++                found = ASSParser.splitFields(String(l.dropFirst(7)))
+             }
+         }
+-        return nil
++        return found
+     }
+ }
