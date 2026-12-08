@@ -1,0 +1,10 @@
+1ns-73 executed log, 2026-12-08 UTC, Linux g++ -std=c++17 -O2
+1. sha256sum /tmp/rt67/hushu-v8-bridge-rev9.tgz -> 5d5908b2...97 (matches published rev9)
+2. diff -rq old master vs fresh rev9 extract (excluding build/): 5 differing paths, all 1ns-68:
+   CMakeLists.txt, include/hushu/hushu.h, src/core/api.cpp, src/core/stage.hpp, tests/cpp/test_minblock.cpp (only in master)
+3. archived those 5 files whole + 89-line diff to archive-1ns-68/
+4. reset: replaced master tree with rev9 package contents at /home/sandbox/hushu/hushu-v8
+5. sha256sum -c SHA256SUMS in reset tree: 83/83 OK
+6. cmake + make + ctest: 12/12 pass (20.27 s), log in CTEST-LOG.txt
+7. file table: 83 files, all match=yes (FILE-TABLE.txt); tree has 84 files, extra is SHA256SUMS itself
+8. grep minBlockFrames|test_minblock|minblock (excluding build/): 0 hits
