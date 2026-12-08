@@ -1,0 +1,16 @@
+--- orig/CMakeLists.txt	2026-12-08 04:35:08.953371679 +0000
++++ work/CMakeLists.txt	2026-12-08 04:36:46.509371679 +0000
+@@ -52,6 +52,13 @@
+     target_link_libraries(${t} PRIVATE hushu)
+     add_test(NAME ${t} COMMAND ${t})
+   endforeach()
++
++  # gorav wrapper test (1ns-57): one binary, two ctest cases.
++  add_executable(test_gorav_wrapper tests/cpp/test_gorav_wrapper.cpp)
++  target_include_directories(test_gorav_wrapper PRIVATE src include)
++  target_link_libraries(test_gorav_wrapper PRIVATE hushu)
++  add_test(NAME test_gorav_wrapper_create COMMAND test_gorav_wrapper create)
++  add_test(NAME test_gorav_wrapper_process COMMAND test_gorav_wrapper process)
+ endif()
+ 
+ # Behaviour probes (1ns-55/1ns-56): print findings, always exit 0, not in ctest.
