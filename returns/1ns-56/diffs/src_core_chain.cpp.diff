@@ -1,0 +1,70 @@
+--- a/src/core/chain.cpp (rev3)
++++ b/src/core/chain.cpp (1ns-56)
+@@ -13,6 +13,8 @@
+         if (!s->isLive()) has_prepass_ = true;
+         else { delay_ += s->lookaheadFrames(); s->prepare(block_); }
+     }
++    ref_hist_.resize(channels_);
++    for (int c = 0; c < channels_; c++) ref_hist_[c].assign(delay_ + block_, 0.0f);
+ }
+ 
+ int Chain::process(float* interleaved, int64_t frames) {
+@@ -22,16 +24,29 @@
+         in_planes_[c].resize(frames);
+         for (int64_t i = 0; i < frames; i++) in_planes_[c][i] = interleaved[i * channels_ + c];
+     }
++    // append the current input to the reference delay line
++    const int64_t S = delay_ + block_;
+     for (int c = 0; c < channels_; c++) {
+-        ref_planes_[c].resize(frames);
+-        std::memcpy(ref_planes_[c].data(), in_planes_[c].data(), sizeof(float) * (size_t)frames);
++        std::memmove(ref_hist_[c].data(), ref_hist_[c].data() + frames, sizeof(float) * (size_t)(S - frames));
++        std::memcpy(ref_hist_[c].data() + (S - frames), in_planes_[c].data(), sizeof(float) * (size_t)frames);
+     }
+     BlockContext ctx;
+     ctx.sr = sr_;
+     ctx.channels = channels_;
+     ctx.reference = &ref_planes_;
++    int64_t preceding = 0;   // summed lookahead of the live stages before this one
+     for (auto& s : stages_)
+-        if (s->isLive()) s->process_block(in_planes_, ctx);
++        if (s->isLive()) {
++            // reference = chain input delayed by `preceding`, matching the
++            // signal this stage sees after the earlier stages' delays
++            for (int c = 0; c < channels_; c++) {
++                ref_planes_[c].resize(frames);
++                std::memcpy(ref_planes_[c].data(), ref_hist_[c].data() + (S - preceding - frames),
++                            sizeof(float) * (size_t)frames);
++            }
++            s->process_block(in_planes_, ctx);
++            preceding += s->lookaheadFrames();
++        }
+     for (int c = 0; c < channels_; c++)
+         for (int64_t i = 0; i < frames; i++) interleaved[i * channels_ + c] = in_planes_[c][i];
+     return 0;
+@@ -66,8 +81,24 @@
+             }
+             BlockContext ctx;
+             ctx.sr = sr_; ctx.channels = channels_; ctx.reference = &rblk;
++            int64_t preceding = 0;   // summed lookahead of the live stages before this one
+             for (auto& s : stages_)
+-                if (s->isLive()) s->process_block(blk, ctx);
++                if (s->isLive()) {
++                    // reference = original input delayed by `preceding`
++                    // (zero-padded before the stream start), matching the
++                    // signal this stage sees after the earlier stages' delays
++                    for (int c = 0; c < channels_; c++) {
++                        rblk[c].assign(n, 0.0f);
++                        int64_t src0 = pos - preceding;
++                        int64_t copy0 = std::max<int64_t>(src0, 0);
++                        int64_t cnt = n - (copy0 - src0);
++                        if (cnt > 0)
++                            std::copy(ref[c].begin() + copy0, ref[c].begin() + copy0 + cnt,
++                                      rblk[c].begin() + (copy0 - src0));
++                    }
++                    s->process_block(blk, ctx);
++                    preceding += s->lookaheadFrames();
++                }
+             for (int c = 0; c < channels_; c++)
+                 std::copy(blk[c].begin(), blk[c].end(), cur[c].begin() + pos);
+         }

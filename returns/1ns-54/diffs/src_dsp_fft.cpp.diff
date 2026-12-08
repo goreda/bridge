@@ -1,0 +1,46 @@
+--- a/src/dsp/fft.cpp (rev2)
++++ b/src/dsp/fft.cpp (1ns-54)
+@@ -45,6 +45,8 @@
+         tw_[k] = std::complex<float>((float)cos(2.0 * PI * k / n), (float)-sin(2.0 * PI * k / n));
+ #endif
+     buf_.assign(n, {0.f, 0.f});
++    tmp_.assign(n, {0.f, 0.f});
++    full_.assign(n, {0.f, 0.f});
+ }
+ 
+ FFT::~FFT() {
+@@ -67,8 +69,8 @@
+     }
+     (void)b;
+ #else
+-    std::vector<std::complex<float>> tmp(in, in + n_);   // `in` may alias buf_
+-    for (int i = 0; i < n_; i++) buf_[rev_[i]] = tmp[i];
++    std::memcpy(tmp_.data(), in, sizeof(std::complex<float>) * (size_t)n_);   // `in` may alias buf_
++    for (int i = 0; i < n_; i++) buf_[rev_[i]] = tmp_[i];
+     for (int len = 2; len <= n_; len <<= 1) {
+         int half = len >> 1, step = n_ / len;
+         for (int i = 0; i < n_; i += len) {
+@@ -94,9 +96,8 @@
+ void FFT::rfft(const float* in, std::complex<float>* out) {
+     for (int i = 0; i < n_; i++) buf_[i] = {in[i], 0.f};
+     // Full complex FFT, keep the first n/2+1 bins.
+-    std::vector<std::complex<float>> full(n_);
+-    cfft(buf_.data(), full.data(), false);
+-    std::memcpy(out, full.data(), sizeof(std::complex<float>) * (size_t)bins());
++    cfft(buf_.data(), full_.data(), false);
++    std::memcpy(out, full_.data(), sizeof(std::complex<float>) * (size_t)bins());
+ }
+ 
+ void FFT::irfft(const std::complex<float>* in, float* out) {
+@@ -105,9 +106,8 @@
+     for (int k = 1; k < n_ / 2; k++) buf_[k] = in[k];
+     buf_[n_ / 2] = in[n_ / 2];
+     for (int k = n_ / 2 + 1; k < n_; k++) buf_[k] = std::conj(in[n_ - k]);
+-    std::vector<std::complex<float>> full(n_);
+-    cfft(buf_.data(), full.data(), true);
+-    for (int i = 0; i < n_; i++) out[i] = full[i].real();
++    cfft(buf_.data(), full_.data(), true);
++    for (int i = 0; i < n_; i++) out[i] = full_[i].real();
+ }
+ 
+ } // namespace hushu::dsp

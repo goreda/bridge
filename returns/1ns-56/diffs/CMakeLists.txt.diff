@@ -1,0 +1,20 @@
+--- a/CMakeLists.txt (rev3)
++++ b/CMakeLists.txt (1ns-56)
+@@ -46,7 +46,7 @@
+ 
+ if(HUSHU_BUILD_TESTS)
+   enable_testing()
+-  foreach(t test_fft test_filters test_wav test_chain test_detector test_noalloc)
++  foreach(t test_fft test_filters test_wav test_chain test_detector test_noalloc test_ref_alignment)
+     add_executable(${t} tests/cpp/${t}.cpp)
+     target_include_directories(${t} PRIVATE src include)
+     target_link_libraries(${t} PRIVATE hushu)
+@@ -54,7 +54,7 @@
+   endforeach()
+ endif()
+ 
+-# 1ns-55 probes: print findings, always exit 0, not part of ctest.
++# Behaviour probes (1ns-55/1ns-56): print findings, always exit 0, not in ctest.
+ option(HUSHU_BUILD_PROBES "Build behaviour probes" OFF)
+ if(HUSHU_BUILD_PROBES)
+   add_executable(probe_tr_alignment tests/cpp/probe_tr_alignment.cpp)

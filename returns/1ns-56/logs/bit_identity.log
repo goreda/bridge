@@ -1,0 +1,8 @@
+single-stage outputs, rev3 build vs 1ns-56 build, hushu_export on the 12 s synthetic test signal
+9e017056d2206624b77a97ca203ec2c2e775df5a5e973af5885130a0bea8ed03  /tmp/rt56/out_rev3_hit_detect.wav
+9e017056d2206624b77a97ca203ec2c2e775df5a5e973af5885130a0bea8ed03  /tmp/rt56/out_rev3_transient_restore_hd.wav
+8dcfe98e0433755d2374b205d2f2e58d070dc3f97b3dfcb9df6291114a8f0abe  /tmp/rt56/out_rev3_v7_transient_restore_hd.wav
+9e017056d2206624b77a97ca203ec2c2e775df5a5e973af5885130a0bea8ed03  /tmp/rt56/out_new_hit_detect.wav
+9e017056d2206624b77a97ca203ec2c2e775df5a5e973af5885130a0bea8ed03  /tmp/rt56/out_new_transient_restore_hd.wav
+8dcfe98e0433755d2374b205d2f2e58d070dc3f97b3dfcb9df6291114a8f0abe  /tmp/rt56/out_new_v7_transient_restore_hd.wav
+VERDICT: all three pairs bit-identical

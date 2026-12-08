@@ -1,0 +1,10 @@
+--- a/src/dsp/fft.hpp (rev2)
++++ b/src/dsp/fft.hpp (1ns-54)
+@@ -31,6 +31,7 @@
+     std::vector<std::complex<float>> tw_;
+ #endif
+     std::vector<std::complex<float>> buf_;
++    std::vector<std::complex<float>> tmp_, full_;   // work buffers, preallocated in the ctor
+ };
+ 
+ } // namespace hushu::dsp

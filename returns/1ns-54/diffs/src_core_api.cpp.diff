@@ -1,0 +1,40 @@
+--- a/src/core/api.cpp (rev2)
++++ b/src/core/api.cpp (1ns-54)
+@@ -2,6 +2,7 @@
+ #include "chain.hpp"
+ #include "registry.hpp"
+ #include <new>
++#include <cstdint>
+ 
+ using hushu::Chain;
+ using hushu::Registry;
+@@ -23,6 +24,13 @@
+         if (specs.empty()) return nullptr;
+         hushu_chain_t* h = new hushu_chain(sample_rate, channels, block_frames);
+         for (auto& sp : specs) h->chain.add_stage(Registry::instance().create(sp.name, sp.params));
++        // (c) reject blocks above the strictest live stage's history capacity
++        int64_t lim = INT64_MAX;
++        for (int i = 0; i < h->chain.n_stages(); i++) {
++            int64_t m = h->chain.stage(i)->maxBlockFrames(sample_rate);
++            if (m < lim) lim = m;
++        }
++        if ((int64_t)block_frames > lim) { delete h; return nullptr; }
+         h->chain.finalize();
+         return h;
+     } catch (...) {
+@@ -36,8 +44,13 @@
+ 
+ int64_t hushu_chain_delay_frames(const hushu_chain_t* chain) { return chain ? chain->chain.delay_frames() : 0; }
+ 
+-void hushu_chain_process(hushu_chain_t* chain, float* interleaved, int64_t frames) {
+-    if (chain) chain->chain.process(interleaved, frames);
++int hushu_chain_process(hushu_chain_t* chain, float* interleaved, int64_t frames) {
++    if (!chain || !interleaved || frames < 0) return -1;
++    try {
++        return chain->chain.process(interleaved, frames);
++    } catch (...) {
++        return -2;   // no exception crosses the C boundary
++    }
+ }
+ 
+ int hushu_chain_process_offline(hushu_chain_t* chain, const float* in, float* out, int64_t frames) {

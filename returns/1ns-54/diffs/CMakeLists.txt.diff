@@ -1,0 +1,11 @@
+--- a/CMakeLists.txt (rev2)
++++ b/CMakeLists.txt (1ns-54)
+@@ -46,7 +46,7 @@
+ 
+ if(HUSHU_BUILD_TESTS)
+   enable_testing()
+-  foreach(t test_fft test_filters test_wav test_chain test_detector)
++  foreach(t test_fft test_filters test_wav test_chain test_detector test_noalloc)
+     add_executable(${t} tests/cpp/${t}.cpp)
+     target_include_directories(${t} PRIVATE src include)
+     target_link_libraries(${t} PRIVATE hushu)
