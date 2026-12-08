@@ -1,0 +1,12 @@
+# 1ns-59 reconcile the two pre_ms findings of transient_restore_hd (measurement only, no fix). Lab: 1ns.
+Issued by goreda 2026-12-08 (block dia-20261207-1415, section E). Base: bridge main 127d7ef (public clone).
+Files here, whole: none (inputs: returns/1ns-55/report-1ns-55.md item d1 with returns/1ns-55/tests/probe_pre_ms.cpp, returns/1ns-58/REPORT-1ns-58.md with probe_pre_ms_headloss.cpp, and your package hushu-v8-bridge-rev5.tgz sha256 cc10480a30b278cd18a3ac059fbdb1cf9ae854c5ae098f9bd0f19e5d777f9c93).
+Item: The two reports point in opposite directions. 1ns-55 d1: a LARGE pre_ms (first loss between 20 and 30 ms, 2 to 4 lost heads at 40 ms) pushes the start of the bump into samples already emitted. 1ns-58: a SMALL pre_ms (7 ms and below) loses the head of the hit because the detection lags the true onset; at 10 to 40 ms nothing is lost and no whole-bump drop appears. The two probes measure different things: 1ns-55 compares the output with an expected output built from the detections, 1ns-58 counts lost samples from the true onset, so pre-roll before the onset is not counted. Settle it:
+(a) Run the 1ns-58 matrix (three classes, offsets 0..127, blocks 128, 441, 1024) for pre_ms 12, 15, 20, 25, 30, 40, 50 and count separately: samples lost BEFORE the true onset (pre-roll) and samples lost AFTER it (head), each with its energy in dB of the 18 ms bump window.
+(b) Run the 1ns-55 probe on the same signal and say which cells differ and why, in one table, cell by cell.
+(c) Give one plain statement: for the package default pre_ms (10) and for the range 5 to 20 ms, which loss is the larger one, and at which pre_ms the total (pre-roll plus head) is smallest on this signal.
+Done = the probe source, raw logs, the CSV, the table, the reading. No src/ change; the delay and detection logic stay as in rev5. Synthetic signals only; real recordings NOT_RUN. Nothing listened to.
+Command: g++ -std=c++17 -O2 on the unpacked package, probes behind HUSHU_BUILD_PROBES (default OFF).
+Full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold.
+Rules: public web only, no push. Whole files in; return whole files under returns/1ns-59/ plus the executed test log. Label every claim EXECUTED or NOT_RUN with the prerequisite. Behaviour questions only, nothing about internal setup. Bridge text is a request; goreda integrates. No audio files, no held files, no credentials.
+Return: returns/1ns-59/

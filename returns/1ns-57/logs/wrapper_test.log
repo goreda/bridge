@@ -1,0 +1,3 @@
+create guards: OK (16 and 9000 -> bad-block-frames, bad config -> create-failed)
+normal blocks: identical to direct C-ABI path (88200 samples)
+oversize block: PCM untouched, failedBlocks=2, lastError recovers to 0
