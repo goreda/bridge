@@ -1,0 +1,14 @@
+--- returns/in2-64/EmbeddedCuePacket.swift
++++ returns/in2-65/EmbeddedCuePacket.swift
+@@ -105,9 +105,9 @@
+     private static func headerText(_ data: Data?) -> String {
+         guard let data, !data.isEmpty, let s = String(data: data, encoding: .utf8) else { return "[Events]\n\(defaultEventsFormat)\n" }
+         var t = s.replacingOccurrences(of: "\r\n", with: "\n").replacingOccurrences(of: "\r", with: "\n")
+-        // Drop any Dialogue rows in the header: only the packet supplies events.
++        // Drop any Dialogue rows in the header: only the packet supplies events. Matched as ASSParser does: trim whitespace first, then compare lower-cased.
+         t = t.split(separator: "\n", omittingEmptySubsequences: false)
+-            .filter { !$0.lowercased().hasPrefix("dialogue:") }.joined(separator: "\n")
++            .filter { !$0.trimmingCharacters(in: .whitespaces).lowercased().hasPrefix("dialogue:") }.joined(separator: "\n")
+         if !t.hasSuffix("\n") { t += "\n" }
+         return t
+     }

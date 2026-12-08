@@ -1,0 +1,20 @@
+EXECUTED-LOG 1ns-46 (compile-risk review of returns/1ns-9, A1 / WL-15)
+Bridge clone /tmp/bridge70 reset to head 3fe8ed502c27c3405f94bd307b24f3cd2b35eb5b ("Bridge desk round 38").
+Card: packets/dia-20261207-1415/1ns-46/TASK.md, 1351 B, sha256 ff85b795fdd5e1255888e8915728b8d60f36f17c1f6ab3419b57f29cf7846eff.
+
+EXECUTED (text-level only, per card "no code run"):
+1. Held-material check on all inputs: returns/1ns-9/*.swift and the 1ns-21 tip copies carry no Sensing.swift, Eyes.swift, photon-grain, font, in2tinct or private-gorav content (grep: the words appear in comments of the tip files only). All inputs are public clone paths.
+2. Located the named risks: returns/1ns-15/PORT-REVIEW.md:17-19 names line 221 (type checker) and line 151 (SpineT...) of returns/1ns-9/CameraWireframeChecks.swift, via returns/1ns-26/REACH-AUDIT.md:20.
+3. Read both returns/1ns-9 files in full and the risk lines in place (:221, :146-151).
+4. grep -rn SpineTrafficColors across the clone: uses in Wireframe.swift copies and check copies only, no declaration in any shipped file.
+5. Symbol checks against the 1ns-21 tip copies: WirePoseRole (Wireframe.swift:61-70, NSColor at :64), WireSwitches storeKeys :535 (5 keys), CameraHelperIPC.FaceLandmarks (Pose.swift:504-512, memberwise labels defaulted), HandJoint (Pose.swift:818), CameraPipLayout (PipLayer.swift:6-7, frame at :41 with defaulted topInset), meshEdgeNames/meshRoles present in tip Wireframe.swift, fixtureFace defined in the check file :169, CameraPipFormat/CameraPipServer/ThreeDDiskLine absent from the tip files and referenced by the check file in comments only.
+6. diff returns/1ns-9/CameraWireframeChecks.swift vs the 1ns-21 copy: 1ns-9 carries the line-92 repair and the 5-flag WireSwitches set; the 1ns-21 copy is the stale one.
+7. Import lines of the tip files: Wireframe.swift:6 AppKit; Pose.swift:5 Foundation; PipLayer.swift:1-2 AppKit+QuartzCore.
+
+NOT_RUN:
+- Swift compile: NOT_RUN (no Swift toolchain on this machine, `swift --version` fails; the card also forbids a compile).
+- Behaviour claims: NOT_RUN (read-only card).
+- macOS/AppKit run time (whiteComponent raise): NOT_RUN, prerequisite a Darwin machine with the Spine file.
+
+Files: COMPILE-RISK.md, EXECUTED-LOG-1ns-46.txt. No whole swift files returned (the card asks for the report only; inputs are existing bridge paths).
+secret scan: clean

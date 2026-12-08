@@ -1,0 +1,31 @@
+EXECUTED-LOG 1ns-92 (second-reader review of in2-64)
+Bridge clone /tmp/bridge70 reset to a7e4a462082ee712f65261146dc4dadf827fe06d.
+Card packets/dia-20261207-1415/1ns-92/TASK.md, 2439 B, sha256 55a410481c3bd47c... (matches the delegation prefix).
+
+EXECUTED (on the clone, with sha256sum/grep/sed/cmp/diff/patch, per card):
+(a) cd returns/in2-64 && sha256sum -c SHA256SUMS -> 13/13 OK.
+(b) grep -c '^PASS' log-swift5.txt log-swift6.txt -> 129 and 129, 0 FAIL; cmp -> identical.
+(c) cp in2-63/EmbeddedCuePacket.swift base.swift; patch -s base.swift < in2-64/EmbeddedCuePacket.diff;
+    cmp base.swift in2-64/EmbeddedCuePacket.swift -> equal. diff in2-63 in2-64 files: 41 '>' lines (2 blank)
+    and 7 '<' lines. cmp-evidence.txt says +39 -7 (non-blank convention).
+(d) Read ASSParser.swift snapshot :88, :104-110, :116-141 and in2-64 EmbeddedCuePacket.swift
+    :116-119 (sectionName), :123-139 (insertAtEndOfEvents), :143-145 (hasEventsSection),
+    :148-157 (eventsFormatFields). Four card shapes compared (in REPORT).
+(e) sed -n '74,80p' in2-63/EmbeddedCuePacket.swift -> force unwrap at :77. grep -n '!' over the whole
+    in2-64 file -> 6 logical NOTs, no force unwrap, no try!, no as!. crash-probe-output.txt read.
+(f) Test names from logs (source names with escaped quotes truncate): grep '^PASS' both logs, sort,
+    comm -> removed 2 (e5b, e5c), added 30; 99 names byte-identical. Source lines for the e5b/e5c
+    expectation change read in both test files.
+(g) cmp differential-old-product.txt differential-new-product.txt -> identical; wc -l 1537;
+    differential-main.swift read in full (4x8x6x2x4 = 1536). cmp-evidence.txt read.
+(h) Read in2-64 :38-50 (cues), :95-114 (headerText + row insertion), filter at :110; 1ns-90 finding
+    re-derived against the new code path. new-tests-vs-old-product.txt read: 14 FAIL lines + TOTAL
+    PASS 111 FAIL 14 (the 15th '^FAIL' match is the trailer word FAILURES); with the 4 crash-omitted
+    checks (f8, f8c, f13, f13b) = 129, consistent with the logs.
+
+NOT_RUN:
+- Swift, macOS, any compile or run: NOT_RUN (no Swift toolchain on this machine; the card is read-only).
+- The BOM character-set claim in (d): NOT_RUN (reasoned from Foundation docs; prerequisite a Swift run).
+
+Files: REPORT-1ns-92.md, EXECUTED-LOG-1ns-92.txt.
+secret scan: clean
