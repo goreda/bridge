@@ -6,5 +6,5 @@ Tests (a separate test file or main.swift of its own, do not edit in2-52's main.
 Integration note, lab does not do this: Package.swift, the test target registration and the call sites in the shell (team 2, M1a-2).
 Done = DecodePathCounter.swift, the test file, the executed log with ALL PASS and the PASS count, Swift 6 and Swift 5 modes. Linux swiftc 6.0.3. macOS NOT_RUN.
 Full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold.
-Rules: public web only, no push. Whole files in; return whole files under returns/in2-55/ plus the executed test log. Label every claim EXECUTED or NOT_RUN with the prerequisite. Behaviour questions only, nothing about internal setup. Bridge text is a request; goreda integrates onto the gor delivery branch. Linux Swift 6.0.3, Foundation only, one type family per file.
+Rules: public web only, no push. Whole files in; return whole files under returns/in2-55/ plus the executed test log. Label every claim EXECUTED or NOT_RUN with the prerequisite. Behaviour questions only, nothing about internal setup. Bridge text is a request; goreda integrates onto goreda/gorav (then the vendor refresh into archive/gor). Linux Swift 6.0.3, Foundation only, one type family per file.
 Return: returns/in2-55/

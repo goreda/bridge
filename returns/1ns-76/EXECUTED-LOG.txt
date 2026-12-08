@@ -1,0 +1,21 @@
+1ns-76 executed log, 2026-12-08 UTC, Linux, bridge clone at 0ed1f8e1 (git fetch + checkout).
+(a) sha256sum -c SHA256SUMS in returns/in2-52 (8 OK/9 files), in2-53 (11 OK/12),
+    in2-54 (5 OK/6); SHA256SUMS excludes itself in each.
+(b) grep -c '^PASS': in2-52 regression-in2-19-main.log 52 (README claim 52),
+    run-swift5/6.log 26 each; in2-53 run-plain/run-swift5/run-swift6.log 174 each
+    (claim 174); in2-54 run-swift5/6.log 32 each (claim 32).
+(c) grep -n '\bprint(|\bdebugPrint(|\bdump(|\bDate\b|ProcessInfo|FileManager|URLSession'
+    over the four product files: one hit, in2-52/GorAVLogSink.swift:12 (declared
+    default sink, README bullet quotes it).
+(d) grep -n 'enum .*Test|XCTest|func run(|TestHelper|Helper' over the same files: 0 hits.
+(e) sed 's/public //g' in2-52/GorAVLogLines.swift | cmp - in2-19/GorAVLogLines.swift: equal.
+    visibility.diff: 81 lines, 13 '^+[^+]' added, 13 '^-[^-]' removed.
+    cmp in2-53/SeekLandingStateMachine.swift in2-49's: equal.
+    sed 's/nonisolated(unsafe) //g' in2-53/SeekLandingTests.swift | cmp - in2-37's: equal.
+    sed 's/nonisolated(unsafe) //g' in2-53/main.swift | cmp - in2-39/seek/main.swift: equal.
+(f) READ returns/in2-54/SeekTarget.swift + main.swift case names (32 checks listed)
+    vs packets/dia-20261207-1415/in2-54/TASK.md rule and case list: all card cases
+    present; extensions: overflow-sum->current, negative-duration->0 (file header
+    marks both "lab's call").
+(g) 1ns-46: not started here. Inputs present: ls returns/1ns-9 (3 check files),
+    find packets/dia-20261207-1415/1ns-21 -name Wireframe/Pose/PipLayer.swift: all 3.
