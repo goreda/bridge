@@ -1,0 +1,7 @@
+# 1ns-100 SubtitleSchedule: which tree has which implementation (R8 base check). Lab: 1ns. Read only.
+Issued by goreda 2026-12-08 (block dia-20261207-1415, section E). Base: bridge main with round 59 (public clone). Evidence: returns/1ns-97/REPORT-1ns-97.md (input-set note: LATEST/gorav pins carry the quadratic SubtitleSchedule dd2afbc4, the a8153e1a and 2ddfc14e line carries 845bf184 with a coordinate-compressed index).
+Item: (a) List every SubtitleSchedule.swift and SubtitlePlan.swift under snapshots/ with sha256 and the snapshot it belongs to. (b) For 845bf184, read the build: is it O(n log n) or O(n log^2 n), and does it produce the same schedule as dd2afbc4 for overlapping, unsorted and equal-start cues? Argue by reading with file:line; name any input where the two could differ. (c) Which of the two is in the snapshot the in2 lab used for in2-66 R8 and in the card in2-69 pins? Say it plainly, with hashes.
+Done = one report, at most 60 lines, English, NOT_RUN for anything not executed (sha256 is executed).
+Full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold.
+Rules: public web only, no push. Return whole files under returns/1ns-100/. Label every claim EXECUTED or NOT_RUN with the prerequisite. Behaviour questions only, nothing about internal setup. Bridge text is a request; goreda integrates onto goreda/gorav (then the vendor refresh into archive/gor). No audio files, no private gorav tree, no credentials.
+Return: returns/1ns-100/

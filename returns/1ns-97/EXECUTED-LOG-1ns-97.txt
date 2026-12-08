@@ -1,0 +1,30 @@
+EXECUTED-LOG 1ns-97 (second-reader review of in2-66)
+Bridge clone /tmp/bridge70 reset to 1417945082ed786693e5c9612f97e3e90fa61d70.
+Card packets/dia-20261207-1415/1ns-97/TASK.md, 2084 B, sha256 9df74e7c86d42090... (matches).
+
+EXECUTED:
+(a) sha256sum -c returns/in2-66/SHA256SUMS -> 14/14 OK.
+Input-set: sha256 of every GorAVSubtitles file at a8153e1a vs in2-57 INPUT-SHA256S.txt:
+7/9 identical; SubtitleSchedule.swift and SubtitlePlan.swift differ. Pinned bytes located at
+snapshots/LATEST/gorav (and gorav-d323efd5); the a8153e1a/2ddfc14e/LATEST-archive line carries
+845bf184 (Fenwick SubtitleSchedule) / ab71ef74 (SubtitlePlan).
+(b) R1: ASSParser.swift (pinned hash) :255-277 read. R2: :190-200, :126-131 read.
+R3: in2-65 EmbeddedCuePacket.swift :36-50 + ASSParser :135. R4: EmbeddedCuePacket :39,:43.
+R5: ASSParser :168-176. R6: :110-116. R7: SRTParser.swift :40-60.
+R8: snapshots/LATEST/gorav SubtitleSchedule.swift :20-36 (quadratic loop) and the a8153e1a
+Fenwick version :18-62 read for contrast.
+(c) PROPOSED-FIXES.diff split into its two file sections; patch --dry-run against the pinned
+ASSParser.swift (2 hunks) and returns/in2-65/EmbeddedCuePacket.swift (1 hunk): both clean.
+(d) grep of in2-65/EmbeddedCuePacketTests.swift for \h / Unicode-space texts (none) and for
+Text-not-last Format pins (:118, :129, :135, :139-140, :144 listed; all decoder-guard refusals).
+(e) cleanText :232-277 traced for {a{\b1}c}d.
+(f) duplicate-Text gap derived from :194-196 + the proposed guard text.
+
+NOT_RUN:
+- Swift, macOS, any compile or run: NOT_RUN (no toolchain; read-only card).
+- All behaviour verdicts in (b), (d), (e), (f): reasoned from source text; prerequisite a Swift run.
+- The lab's R8 timings: not re-run; the code shape (quadratic loop) verified by reading.
+- libass comparison for the nested-override shape: not checked (the lab did not either).
+
+Files: REPORT-1ns-97.md, EXECUTED-LOG-1ns-97.txt.
+secret scan: clean

@@ -1,0 +1,72 @@
+--- a/ASSParser.swift (snapshot 07091c9c)
++++ b/ASSParser.swift
+@@ -57,7 +57,8 @@
+ 
+     /// A Style row that failed to parse: caller-visible, never a silent drop.
+     /// reason: "field count", "missing required field", "bad fontsize",
+-    /// "bad colour".
++    /// "bad colour". A PlayResX or PlayResY line that failed to parse is recorded here too
++    /// (reason "bad PlayResX" or "bad PlayResY"; line = that line).
+     public struct SkippedStyle: Equatable, Sendable {
+         public let line: Int
+         public let reason: String
+@@ -111,8 +112,12 @@
+             let lowered = line.lowercased()
+             switch section {
+             case "script info":
+-                if let v = infoValue(line, key: "PlayResX") { playResX = Int(v) }
+-                if let v = infoValue(line, key: "PlayResY") { playResY = Int(v) }
++                if let v = infoValue(line, key: "PlayResX") {
++                    if let n = parsePlayRes(v) { playResX = n } else { skippedStyles.append(SkippedStyle(line: lineNo, reason: "bad PlayResX")) }
++                }
++                if let v = infoValue(line, key: "PlayResY") {
++                    if let n = parsePlayRes(v) { playResY = n } else { skippedStyles.append(SkippedStyle(line: lineNo, reason: "bad PlayResY")) }
++                }
+             case "v4+ styles", "v4 styles":
+                 if lowered.hasPrefix("format:") {
+                     styleFields = splitFields(String(line.dropFirst(7)))
+@@ -131,6 +136,8 @@
+                     haveEventFormat = true
+                 } else if lowered.hasPrefix("dialogue:") {
+                     guard haveEventFormat else { throw ParseError.dialogueBeforeFormat(line: lineNo) }
++                    // A Dialogue row is split with maxSplits = fields - 1, so only a LAST Text field can hold commas; with Text elsewhere the text is cut at the first comma.
++                    guard eventFields.last == "text" else { throw ParseError.missingEventsFormat(line: lineNo) }
+                     let (cue, report) = try parseDialogue(String(line.dropFirst(9)), fields: eventFields, line: lineNo, index: cues.count + 1)
+                     cues.append(cue)
+                     if let report { overrideReports.append(report) }
+@@ -170,11 +177,34 @@
+               let fi = fields.firstIndex(of: "fontname"),
+               let si = fields.firstIndex(of: "fontsize"),
+               let ci = fields.firstIndex(of: "primarycolour") else { return .skipped(reason: "missing required field") }
+-        guard let size = Double(values[si]) else { return .skipped(reason: "bad fontsize") }
++        guard let size = parseFontSize(values[si]) else { return .skipped(reason: "bad fontsize") }
+         guard let argb = parseColour(values[ci]) else { return .skipped(reason: "bad colour") }
+         return .ok(Style(name: values[ni], fontName: values[fi], fontSize: size, primaryColourARGB: argb))
+     }
+ 
++    private static func isDigits(_ s: Substring) -> Bool {
++        !s.isEmpty && s.unicodeScalars.allSatisfy { $0.value >= 0x30 && $0.value <= 0x39 }
++    }
++
++    /// Fontsize: ASCII digits with an optional ".digits" part, finite and greater than 0.
++    /// No sign, exponent, hex float, "nan", "inf", ".5" or "48." (Swift's Double(String) takes all of those).
++    static func parseFontSize(_ s: String) -> Double? {
++        let parts = s.split(separator: ".", maxSplits: 1, omittingEmptySubsequences: false)
++        guard let whole = parts.first, isDigits(whole), parts.count == 1 || isDigits(parts[1]) else { return nil }
++        guard let v = Double(s), v.isFinite, v > 0 else { return nil }
++        return v
++    }
++
++    /// PlayResX / PlayResY: a positive integer, or a decimal whose fraction is all zeros ("1920.0").
++    /// Anything else ("1920.5", "abc", "-5", "0", "", "1920.", overflow) is refused and recorded by the caller.
++    static func parsePlayRes(_ s: String) -> Int? {
++        let parts = s.split(separator: ".", maxSplits: 1, omittingEmptySubsequences: false)
++        guard let whole = parts.first, isDigits(whole) else { return nil }
++        if parts.count == 2 { guard isDigits(parts[1]), parts[1].unicodeScalars.allSatisfy({ $0.value == 0x30 }) else { return nil } }
++        guard let n = Int(whole), n > 0 else { return nil }
++        return n
++    }
++
+     /// "&HAABBGGRR" (8 hex digits) or "&HBBGGRR" (6) -> AARRGGBB.
+     static func parseColour(_ s: String) -> UInt32? {
+         var t = s.trimmingCharacters(in: .whitespaces)

@@ -1,0 +1,23 @@
+--- a/ASSParser.swift
++++ b/ASSParser.swift
+@@ -274,7 +274,8 @@
+             let found = extractTags(String(content))
+             tags.formUnion(found.isEmpty ? ["block"] : found)
+         }
+-        return (out.trimmingCharacters(in: .whitespaces), tags.sorted())
++        // Trim only space and tab: .whitespaces also holds U+00A0, which "\\h" produces, so a leading or trailing "\\h" was lost.
++        return (out.trimmingCharacters(in: CharacterSet(charactersIn: " \t")), tags.sorted())
+     }
+ 
+     /// Backslash tag names inside one override block, e.g. "\\pos(1,2)\\fad(0,0)"
+--- a/EmbeddedCuePacket.swift
++++ b/EmbeddedCuePacket.swift
+@@ -36,7 +36,7 @@
+     static let synthEnd = "0:00:01.00"
+ 
+     public func cues(payload: Data, pts: Double, duration: Double) -> [CueOutputEvent] {
+-        guard pts.isFinite, duration.isFinite, duration > 0 else { return [] }
++        guard pts.isFinite, duration.isFinite, duration > 0, (pts + duration).isFinite else { return [] }
+         guard !payload.isEmpty, let text = String(data: payload, encoding: .utf8) else { return [] }
+         guard let parsed = parse(text) else { return [] }
+         return parsed.map { cue in

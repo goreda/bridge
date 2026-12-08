@@ -1,0 +1,9 @@
+ASSTests snapshot-product exit=0 last: ALL_CHECKS_PASS
+ASSTests in2-68-product exit=0 last: ALL_CHECKS_PASS
+SRTTests snapshot-product exit=0 last: ALL_CHECKS_PASS
+SRTTests in2-68-product exit=0 last: ALL_CHECKS_PASS
+SubtitleTrackTests snapshot-product exit=0 last: ALL_CHECKS_PASS
+SubtitleTrackTests in2-68-product exit=0 last: ALL_CHECKS_PASS
+SubtitlePlanTests snapshot-product exit=0 last: ALL_CHECKS_PASS
+SubtitlePlanTests in2-68-product exit=0 last: ALL_CHECKS_PASS
+SubtitleControllerTests NOT_RUN (needs SubtitleAutoLoad.swift, not among the input files)

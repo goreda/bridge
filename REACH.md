@@ -171,3 +171,7 @@ No row is marked rejected. Superseded: in2-1 r1, in2-2 v1 (rejected in 1ns-1 as 
 | 1ns-94 REVIEW-IN2-65 | 1ns | yes (returns-1ns-94.tgz sha256 6a586dc8... verified, G1090) | integrate as a review: all checks pass; erratum on 1ns-92 (BOM) | none |
 | 1ns-95 SEEK0-WAV-FLAC-VORBIS-ALAC | 1ns | yes (returns-1ns-95.tgz sha256 d8cf67ac... verified, G1091) | integrate as a measurement: zero on all four; desk reproduced | none |
 | 1ns-96 PRODUCT-SEEK-STATIC-READ | 1ns | yes (returns-1ns-96.tgz sha256 1ba1a64c... verified, G1092) | integrate as a review of the old public snapshot 2ddfc14e: seek, flush, trim, admission; product measurement plan for goreda | none |
+| in2-67 R4-R1-FIX | in2 | yes (in2-67-return.tar.gz sha256 81f62a0a... verified, H-0859) | integrate: R4 finite-end guard, R1 \h edge; 158 and 28 checks; patch cmp by the desk | none |
+| in2-68 R2-R5-R6-FIX | in2 | yes (in2-68-return.tar.gz sha256 1fece981... verified, H-0860) | integrate: 74 new checks; sidecar .ass change (Text not last now refused) is for goreda to accept; patch cmp by the desk | none |
+| 1ns-97 REVIEW-IN2-66 | 1ns | yes (returns-1ns-97.tgz sha256 e53f55b9... verified, G1093) | integrate as a review: R1-R8 follow; new sibling (duplicate Text); R8 tree note | none |
+| 1ns-98 R3-WIRING-PUBLIC | 1ns | yes (returns-1ns-98.tgz sha256 fc95378e... verified, G1094) | integrate as a read: (track,1) collision confirmed in public text; two options; private wiring to gor lane | none |

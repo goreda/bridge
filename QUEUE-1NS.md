@@ -96,3 +96,5 @@ Queue rule (desk, replaced by block dia-20261207-2335 item 9, 2026-12-07 23:35):
 | 1ns-7, 1ns-8, 1ns-10 | returned G1020 2026-12-07 15:02; integrated; 1ns-9 held for 1ns-15, see returns/DESK-DECISIONS-20261207-1530.md |
 | 1ns-11, 1ns-13, 1ns-14, 1ns-15 | returned G1021 2026-12-07 15:28; integrated; 1ns-12 revise, see returns/DESK-DECISIONS-20261207-1600.md |
 | 1ns-16..1ns-22 | returned G1022 16:06, G1023 16:12; integrated except 1ns-22 (blocked), see returns/DESK-DECISIONS-20261207-1625.md |
+| 1ns-97, 1ns-98 | returned G1093 20:59, G1094 21:01; integrated, see returns/DESK-DECISIONS-20261208-2130.md |
+| 1ns-99, 1ns-100, 1ns-101 | open (cut 2026-12-08 21:25): second reader of in2-67 and 68; SubtitleSchedule tree check; sidecar repeated index | packets/dia-20261207-1415/ |

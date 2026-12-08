@@ -14,9 +14,9 @@ Every packet carries: full run requested by architect block dia-20261207-1415, f
 
 | Rank | Row | What | Packet |
 | --- | --- | --- | --- |
-| 2 | in2-68 | ASSParser R2, R5, R6 fix and tests, sidecar change visible (parent 20:55) | packets/dia-20261207-1415/in2-68/TASK.md |
+| returned H-0860 | in2-68 | ASSParser R2, R5, R6 fix and tests, sidecar change visible (parent 20:55) | packets/dia-20261207-1415/in2-68/TASK.md |
 | 3 | in2-69 | SRTParser R7 and SubtitleSchedule R8 (measured), fix and tests (parent 20:55) | packets/dia-20261207-1415/in2-69/TASK.md |
-| 1 | in2-67 | apply and test R4 and R1 of in2-66 (not counted by C9; parent 20:16) | packets/dia-20261207-1415/in2-67/TASK.md |
+| returned H-0859 | in2-67 | apply and test R4 and R1 of in2-66 (not counted by C9; parent 20:16) | packets/dia-20261207-1415/in2-67/TASK.md |
 | - | in2-66 | RETURNED 2026-12-08 20:34 (H-0858), decided in returns/DESK-DECISIONS-20261208-2100.md; R2, R3, R5 to R8 wait for a ruling | none |
 | - | in2-65 | RETURNED 2026-12-08 19:54 (H-0857), decided in returns/DESK-DECISIONS-20261208-2030.md | none |
 | - | in2-64 | RETURNED 2026-12-08 19:42 (H-0856), decided in returns/DESK-DECISIONS-20261208-2000.md | none |
@@ -106,3 +106,4 @@ Issued 2026-12-06 20:35: in2-4 (was P4), in2-5, in2-6 (was P5), see the dia-2026
 | Row | Product item | Folder |
 | --- | --- | --- |
 | in2-1 r2 | gorav M1b seek and audio landing, revision 2 after review of H-0757 (four required changes) | packets/dia-20261206-1810/in2-1-r2/ (TASK.md, SeekLandingStateMachine.swift whole file) |
+| 4 | in2-70 | ASSParser duplicate Text in Format, fix and tests (not counted by C9) | packets/dia-20261207-1415/in2-70/TASK.md |
