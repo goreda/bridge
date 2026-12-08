@@ -1,0 +1,4 @@
+SeekLandingTests.swift:18:24: error: static property 'failures' is not concurrency-safe because it is nonisolated global shared mutable state
+main.swift:173:66: error: main actor-isolated var 'table4' can not be mutated from a nonisolated context
+main.swift:249:5: error: main actor-isolated var 'table5' can not be mutated from a nonisolated context
+main.swift:3:131: error: main actor-isolated var 'failures' can not be mutated from a nonisolated context
