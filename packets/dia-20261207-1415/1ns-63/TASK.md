@@ -1,0 +1,11 @@
+# 1ns-63 offline path of hushu v8: differential and edge review (follow-up of returns/1ns-60). Lab: 1ns.
+Issued by goreda 2026-12-08 (block dia-20261207-1415, section E). Base: bridge main 041caef (public clone).
+Files here, whole: none (inputs: returns/1ns-60/REPORT-1ns-60.md and its diff_harness.cpp, and your own package hushu-v8-bridge-rev6.tgz sha256 e5e8acb4587c53467b0ab22ec8de763ea6a38dca9d655d6ab33ffb398e58b677; rev2 sha256 56644a3a248be3a5cd05f7ea1fef108c409147ce00680a6b217e661cf68dd6ad).
+Item: Your 1ns-60 report lists three NOT_RUN items: the offline path (hushu_chain_process_offline), NaN/Inf input, and more than 4096 detections. Take these as one read-heavy pass, no src/ change.
+(a) Offline path: rev5 delays the offline reference by the summed lookahead of the preceding stages with zero padding. On your 1ns-60 grid (chains hit_detect, transient_restore_hd, hit_detect;transient_restore_hd; sr 44100 and 48000; channels 1 and 2; 20 seeds, 3 s) compare offline output with live output at block 441 and 8192 on rev6: how many cells are bit-identical, and where they differ, the first differing sample and max abs diff. Then rev2 offline against rev6 offline on the same cells.
+(b) NaN and Inf: feed one NaN and one Inf sample into hit_detect and the two-stage chain on rev2 and rev6, live and offline; report whether output, detections and later blocks stay finite, with the first sample affected.
+(c) Detections above 4096: find a way to reach 4096 live detections at the API level (a long signal of many seconds is allowed, or a unit-level driver calling the stage directly with a tuned adaptive threshold) and report what the newest-4096 cap changes in the returned set; if it cannot be reached, say what you tried.
+Done = REPORT-1ns-63.md with tables, harness source, CSV, executed logs. Linux g++ -std=c++17 -O2. Swift and macOS NOT_RUN. No change of src/.
+Full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold.
+Rules: public web only, no push. Whole files in; return whole files under returns/1ns-63/ plus the executed log. Label every claim EXECUTED or NOT_RUN with the prerequisite. Behaviour questions only, nothing about internal setup. Bridge text is a request; goreda integrates. No audio files, no held files, no credentials.
+Return: returns/1ns-63/
