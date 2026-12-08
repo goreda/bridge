@@ -1,0 +1,76 @@
+PASS in2-68 (r1) Text last: cue as before
+FAIL in2-68 (r2) Text not last, row with a comma in the text: refused as missingEventsFormat at the row's line (3)
+FAIL in2-68 (r2b) CHANGED: Text not last, no comma in the text: refused (before: a cue 'Hello' with style Default)
+PASS in2-68 (r2c) Text not last and no Dialogue row: parses, no cues (unchanged)
+PASS in2-68 (r2d) first Format Text off the end, last standard: cue (last Format governs, unchanged)
+FAIL in2-68 (r2e) standard Format, then a later Format with Text not last, then a row: refused at the row (line 4)
+FAIL in2-68 (r2f) Format with a trailing comma: refused as missingEventsFormat (before badDialogueFieldCount)
+FAIL in2-68 (r2g) Text first in the Format: refused
+PASS in2-68 (r2h) Comment row under a Text-not-last Format is still ignored, no refusal
+PASS in2-68 (r2i) Format with only Start, End, Text: Text last, cue (unchanged)
+PASS in2-68 (r3) sidecar .ass with Text last loads
+FAIL in2-68 (r3b) CHANGED: sidecar .ass with Text not last (no comma in the text) no longer loads
+PASS in2-68 (f1) Fontsize '48' accepted as 48.0
+PASS in2-68 (f1) Fontsize '20.5' accepted as 20.5
+PASS in2-68 (f1) Fontsize '0.5' accepted as 0.5
+PASS in2-68 (f1) Fontsize '48.00' accepted as 48.0
+PASS in2-68 (f1) Fontsize '  48  ' accepted as 48.0
+PASS in2-68 (f1) Fontsize '007' accepted as 7.0
+FAIL in2-68 (f2) Fontsize 'nan': Style skipped with reason 'bad fontsize', file and cue still read
+FAIL in2-68 (f2) Fontsize 'NaN': Style skipped with reason 'bad fontsize', file and cue still read
+FAIL in2-68 (f2) Fontsize 'inf': Style skipped with reason 'bad fontsize', file and cue still read
+FAIL in2-68 (f2) Fontsize '-inf': Style skipped with reason 'bad fontsize', file and cue still read
+FAIL in2-68 (f2) Fontsize 'infinity': Style skipped with reason 'bad fontsize', file and cue still read
+FAIL in2-68 (f2) Fontsize '-5': Style skipped with reason 'bad fontsize', file and cue still read
+FAIL in2-68 (f2) Fontsize '0': Style skipped with reason 'bad fontsize', file and cue still read
+FAIL in2-68 (f2) Fontsize '0.0': Style skipped with reason 'bad fontsize', file and cue still read
+FAIL in2-68 (f2) Fontsize '+48': Style skipped with reason 'bad fontsize', file and cue still read
+FAIL in2-68 (f2) Fontsize '1e2': Style skipped with reason 'bad fontsize', file and cue still read
+FAIL in2-68 (f2) Fontsize '1E2': Style skipped with reason 'bad fontsize', file and cue still read
+FAIL in2-68 (f2) Fontsize '0x10': Style skipped with reason 'bad fontsize', file and cue still read
+PASS in2-68 (f2) Fontsize '': Style skipped with reason 'bad fontsize', file and cue still read
+PASS in2-68 (f2) Fontsize 'abc': Style skipped with reason 'bad fontsize', file and cue still read
+FAIL in2-68 (f2) Fontsize '.5': Style skipped with reason 'bad fontsize', file and cue still read
+FAIL in2-68 (f2) Fontsize '48.': Style skipped with reason 'bad fontsize', file and cue still read
+PASS in2-68 (f2) Fontsize '4 8': Style skipped with reason 'bad fontsize', file and cue still read
+FAIL in2-68 (f2) Fontsize '400 digits': Style skipped with reason 'bad fontsize', file and cue still read
+PASS in2-68 (f3) bad colour still 'bad colour' (unchanged)
+FAIL in2-68 (f3b) bad fontsize and bad colour in one row: the fontsize reason is recorded first (the order of the checks is unchanged; before, nan passed the first check and the record said bad colour)
+FAIL in2-68 (f3c) a good Style next to a skipped one is kept
+PASS in2-68 (p1) PlayRes '1920' gives 1920, no record
+FAIL in2-68 (p1) PlayRes '1920.0' gives 1920, no record
+FAIL in2-68 (p1) PlayRes '1920.000' gives 1920, no record
+PASS in2-68 (p1) PlayRes '  1080  ' gives 1080, no record
+PASS in2-68 (p1) PlayRes '384' gives 384, no record
+FAIL in2-68 (p2) PlayResX '1920.5': playResX nil and one record 'bad PlayResX'; PlayResY unaffected
+FAIL in2-68 (p2b) PlayResY '1920.5': playResY nil and one record 'bad PlayResY'; PlayResX unaffected
+FAIL in2-68 (p2) PlayResX 'abc': playResX nil and one record 'bad PlayResX'; PlayResY unaffected
+FAIL in2-68 (p2b) PlayResY 'abc': playResY nil and one record 'bad PlayResY'; PlayResX unaffected
+FAIL in2-68 (p2) PlayResX '-5': playResX nil and one record 'bad PlayResX'; PlayResY unaffected
+FAIL in2-68 (p2b) PlayResY '-5': playResY nil and one record 'bad PlayResY'; PlayResX unaffected
+FAIL in2-68 (p2) PlayResX '0': playResX nil and one record 'bad PlayResX'; PlayResY unaffected
+FAIL in2-68 (p2b) PlayResY '0': playResY nil and one record 'bad PlayResY'; PlayResX unaffected
+FAIL in2-68 (p2) PlayResX '0.0': playResX nil and one record 'bad PlayResX'; PlayResY unaffected
+FAIL in2-68 (p2b) PlayResY '0.0': playResY nil and one record 'bad PlayResY'; PlayResX unaffected
+FAIL in2-68 (p2) PlayResX '': playResX nil and one record 'bad PlayResX'; PlayResY unaffected
+FAIL in2-68 (p2b) PlayResY '': playResY nil and one record 'bad PlayResY'; PlayResX unaffected
+FAIL in2-68 (p2) PlayResX '1920.': playResX nil and one record 'bad PlayResX'; PlayResY unaffected
+FAIL in2-68 (p2b) PlayResY '1920.': playResY nil and one record 'bad PlayResY'; PlayResX unaffected
+FAIL in2-68 (p2) PlayResX '99999999999999999999': playResX nil and one record 'bad PlayResX'; PlayResY unaffected
+FAIL in2-68 (p2b) PlayResY '99999999999999999999': playResY nil and one record 'bad PlayResY'; PlayResX unaffected
+FAIL in2-68 (p2) PlayResX '1e3': playResX nil and one record 'bad PlayResX'; PlayResY unaffected
+FAIL in2-68 (p2b) PlayResY '1e3': playResY nil and one record 'bad PlayResY'; PlayResX unaffected
+FAIL in2-68 (p2) PlayResX '+5': playResX nil and one record 'bad PlayResX'; PlayResY unaffected
+FAIL in2-68 (p2b) PlayResY '+5': playResY nil and one record 'bad PlayResY'; PlayResX unaffected
+FAIL in2-68 (p2) PlayResX '.5': playResX nil and one record 'bad PlayResX'; PlayResY unaffected
+FAIL in2-68 (p2b) PlayResY '.5': playResY nil and one record 'bad PlayResY'; PlayResX unaffected
+FAIL in2-68 (p2) PlayResX '19 20': playResX nil and one record 'bad PlayResX'; PlayResY unaffected
+FAIL in2-68 (p2b) PlayResY '19 20': playResY nil and one record 'bad PlayResY'; PlayResX unaffected
+FAIL in2-68 (p3) the record carries the line of the PlayRes line (X on line 2, Y on line 3)
+FAIL in2-68 (p4) a valid line after a bad one: the valid value wins, the record stays
+FAIL in2-68 (p5) CHANGED: a bad line after a valid one keeps the valid value and adds a record (before: nil)
+PASS in2-68 (p6) no PlayRes lines: nil and no record (unchanged)
+FAIL in2-68 (p7) a bad PlayResX changes the content identity against an absent one
+FAIL in2-68 (p8) key match is case-insensitive as before: 'playresx: 1920.0'
+TOTAL PASS 20 FAIL 54
+FAILURES

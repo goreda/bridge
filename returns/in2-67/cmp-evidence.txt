@@ -1,0 +1,18 @@
+orig ASSParser.swift byte-equal to the snapshot file
+orig EmbeddedCuePacket.swift byte-equal to bridge returns/in2-65
+orig tests byte-equal to bridge returns/in2-65
+4c16b99f1e1e78c7bd84346b35b0be6d670dff2df193bc9f69ac2a0ddc7d18f6  orig/ASSParser.swift
+cb40cee1a15b3fdacbb2f5bca45a8d0573f4a91aecd20d4ce06ae3f215f3cd3a  returns/in2-67/ASSParser.swift
+11a30b20bb43e425689b0182f340f77769679afe99d75bf889d1768c5abb7195  orig/EmbeddedCuePacket.swift
+17edb286796e4ea7352fa26dbf103c629f8744235fbbfa08b1a09cfa722eeace  returns/in2-67/EmbeddedCuePacket.swift
+FIXES.diff: ASSParser +2 -1, EmbeddedCuePacket +1 -1 (non-blank)
+nine inputs:
+ASSParser.swift: OK
+SRTParser.swift: OK
+VTTParser.swift: OK
+SubtitleCue.swift: OK
+SubtitleCueOutput.swift: OK
+SubtitleController.swift: OK
+SubtitleSchedule.swift: OK
+SubtitleTrack.swift: OK
+SubtitlePlan.swift: OK

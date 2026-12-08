@@ -1,0 +1,30 @@
+FAIL in2-67 (e1) '\h\hHi' keeps the NBSP indent
+FAIL in2-67 (e2) 'Hi\h' keeps the trailing NBSP
+FAIL in2-67 (e3) CHANGED: '\h' alone is a cue with one NBSP (was missingText)
+FAIL in2-67 (e3b) '\h\h\h' alone is a cue with three NBSP
+FAIL in2-67 (e4) CHANGED: '{\an8}\h' is a cue with one NBSP and the override reported (was overrideOnlyText)
+PASS in2-67 (e5) '{\b1}' alone is still overrideOnlyText
+PASS in2-67 (e5b) '{}' alone is still overrideOnlyText
+PASS in2-67 (e6) empty text is still missingText
+PASS in2-67 (e6b) spaces only is still missingText
+PASS in2-67 (e6c) tabs and spaces only is still missingText
+PASS in2-67 (e7) leading and trailing spaces and tabs are still trimmed
+FAIL in2-67 (e7b) spaces around a '\h' are trimmed, the NBSP stays
+PASS in2-67 (e8) 'A\hB' keeps the inner NBSP
+FAIL in2-67 (e9) '\h\N\h' gives two lines of one NBSP each
+PASS in2-67 (e10) line breaks at the edge unchanged: 'Hi\N' gives [Hi, '']
+PASS in2-67 (e10b) line breaks at the edge unchanged: '\NHi' gives ['', Hi]
+FAIL in2-67 (e11) text with commas and '\h' at the edge
+FAIL in2-67 (e12) CHANGED: a literal leading U+00A0 is kept (was trimmed)
+PASS in2-67 (e12b) a literal trailing U+00A0 is still trimmed (the line trim at ASSParser.swift:104, unchanged)
+FAIL in2-67 (e12c) CHANGED: a leading U+3000 is kept (was trimmed)
+PASS in2-67 (e12d) a trailing U+2003 is still trimmed (line trim, unchanged)
+PASS in2-67 (e12e) a text of only U+3000 is still missingText (line trim, unchanged)
+PASS in2-67 (e12f) a text of only U+00A0 is still missingText (line trim, unchanged)
+FAIL in2-67 (e12h) CHANGED: a leading U+2003 is kept (was trimmed)
+FAIL in2-67 (e12i) 'Hi\h' followed by a literal U+00A0: the literal one is trimmed with the line, the NBSP made by '\h' stays
+FAIL in2-67 (e12g) spaces before a U+3000 are trimmed, the U+3000 stays
+PASS in2-67 (e13) styleName and index unchanged with '\h' text
+FAIL in2-67 (e14) unterminated '{' after a '\h' keeps the NBSP and reports the override
+TOTAL PASS 14 FAIL 14
+FAILURES
