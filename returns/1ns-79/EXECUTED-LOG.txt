@@ -1,0 +1,16 @@
+1ns-79 executed log, 2026-12-08 UTC, Linux. Read-only. No gorav tree/code.
+1. Bridge clone /tmp/bridge70 at f3630fff; card packets/dia-20261207-1415/1ns-79/TASK.md.
+2. n7.1 tarball (codeload tag n7.1). Extracted mpegaudiodec_float.c,
+   mpegaudiodec_fixed.c, mpegaudiodec_template.c, mpegaudiodsp_template.c,
+   libavformat/mp3dec.c, plus n8.1 counterparts.
+3. grep -n anchors (n7.1): mpegaudiodec_template.c:92 dither_state field,
+   :313 ff_thread_once, :1544 synth dither arg, :1624 mp_flush,
+   :1626-1629 synth_buf/mdct_buf memset + last_buf_size/dither_state zero,
+   :1632 flush; mpegaudiodec_float.c:85-86/:102-103/:119-120/:136-137 caps,
+   :87 .flush; mpegaudiodsp_template.c:35-40 float round_sample,
+   :56-64 fixed round_sample, :143/:173 dither carry; avcodec.c:204 priv_data
+   av_mallocz; libavformat/mp3dec.c:174-189 Xing/Info (LAME) tag parse.
+4. n8.1 comparison (EXECUTED): mpegaudiodec_template.c:1631-1634 same mp_flush
+   body (av_cold added); caps identical; dither plumbing :92/:1548/:1634.
+5. 1ns-74 inputs used: 34 samples in [158,191] differ; 4 fresh opens gave 4
+   distinct digests (11-34 samples); ffmpeg CLI twice: identical digests.
