@@ -1,0 +1,37 @@
+EXECUTED-LOG 1ns-83 (all commands on the Linux bench, workspace box)
+
+1) Build
+$ cd /tmp/rt83/src  # ffmpeg-7.1 public tarball, extracted
+$ ./configure --disable-everything --disable-asm --disable-x86asm --disable-doc \
+    --disable-programs --enable-ffmpeg --enable-demuxer=mov --enable-decoder=aac \
+    --enable-encoder=pcm_s16le --enable-muxer=pcm_s16le --enable-protocol=file \
+    --enable-filter=aresample,aformat,anull,abuffer,abuffersink,atrim,asetpts,acopy
+  (first run used --enable-muxer=s16le: warning "did not match anything";
+   ./configure --list-muxers showed the component name pcm_s16le; re-ran as above)
+$ make -j3 ffmpeg
+  AR libavutil/libavutil.a ; LD ffmpeg_g ; STRIP ffmpeg ; exit 0
+$ ./ffmpeg -version
+  ffmpeg version 7.1 Copyright (c) 2000-2024 the FFmpeg developers
+  built with gcc 11 (Ubuntu 11.4.0-1ubuntu1~22.04.3)
+
+2) Decodes (input /tmp/rt74/gen_aac.m4a, 3 s aac tone with edit list)
+$ ./ffmpeg -v error -i gen_aac.m4a -f s16le -acodec pcm_s16le -ac 2 -ar 48000 -y plain_n71.raw
+$ ./ffmpeg -v error -ss 0 -i gen_aac.m4a ... -y ss0_n71.raw
+$ ./ffmpeg -v error -ss 0.0213333 -i gen_aac.m4a ... -y ss1024_n71.raw
+$ sha256sum:
+  7a12e76c...0d2a  plain_n71.raw   (577536 bytes)
+  2bf2da95...f2f0  ss0_n71.raw     (577536 bytes)
+  9980b567...b45f  ss1024_n71.raw  (573440 bytes = 1024 frames fewer)
+8.1.3 references from 1ns-82 (/tmp/rt82):
+  20905d95...778c  orig_plain.raw ; b3f626af...e0aa5 orig_ss0.raw ; 59710328...55bd ss1024.raw
+
+3) Compare (python3 + numpy, int16; stereo frame = 2 sample values)
+  n71 plain vs ss0:            n=288768 diffs=3816 span=[0,66789]  max LSB 3189
+  n71 plain[2048:] vs ss1024:  n=286720 diffs=3690 span=[0,65053]  max LSB 2902
+  813 plain vs ss0:            n=288768 diffs=3816 span=[0,66789]  max LSB 3189
+  813 plain[2048:] vs ss1024:  n=286720 diffs=3686 span=[0,65053]  max LSB 2902
+  n71 vs 813 plain:            diffs=18  span=[27750,286479]  max LSB 1
+  n71 vs 813 ss0:              diffs=14  span=[21236,286479]  max LSB 1
+  n71 vs 813 ss1024:           diffs=22  span=[13094,284431]  max LSB 1
+  (3816 samples = 1908 stereo frames; 3690 = 1845; 3686 = 1843;
+   frame spans = sample spans / 2: [0,33394] and [0,32526])

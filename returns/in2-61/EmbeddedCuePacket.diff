@@ -1,0 +1,11 @@
+--- orig.swift	2026-12-08 14:56:37.641253050 +0000
++++ returns/in2-61/EmbeddedCuePacket.swift	2026-12-08 14:56:41.430175794 +0000
+@@ -76,6 +76,8 @@
+             headerText += Self.hasEventsSection(headerText) ? "\n\(Self.defaultEventsFormat)\n" : "\n[Events]\n\(Self.defaultEventsFormat)\n"
+             return Self.eventsFormatFields(headerText)!
+         }()
++        // ASSParser splits a Dialogue row with maxSplits = fields - 1, so only a LAST Text field can hold commas.
++        guard fields.last == "text" else { return nil }
+         let line = payload.replacingOccurrences(of: "\r\n", with: "\n").replacingOccurrences(of: "\r", with: "\n")
+         guard !line.contains("\n") else { return nil } // one event per packet
+         let parts = line.split(separator: ",", maxSplits: Self.matroskaASSFields.count - 1, omittingEmptySubsequences: false).map(String.init)
