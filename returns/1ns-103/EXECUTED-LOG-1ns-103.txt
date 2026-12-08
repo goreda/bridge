@@ -1,0 +1,23 @@
+EXECUTED-LOG 1ns-103 (second reader of in2-69 / in2-70)
+Bridge /tmp/bridge70 at e355780c. Card packets/dia-20261207-1415/1ns-103/TASK.md, sha256 9d6b86d940e7d915... (matches).
+
+EXECUTED:
+(a) sha256sum -c: in2-69 (all mirrored files OK; schedule-differential-old-product.txt.gz listed but not mirrored,
+"could not be read" x1, expected per card; gunzip sha e9b69de5... in cmp-evidence.txt, both products equal),
+in2-69-addendum 2/2, in2-69-addendum2 5/5, in2-70 28/28.
+(b) patch -p1 in2-69/FIXES.diff on pinned SRTParser.swift (49ab4d12..., identical at LATEST/gorav and a8153e1a,
+verified by hash) and SubtitleSchedule.swift (dd2afbc4..., LATEST/gorav): cmp byte-equal to both returned files.
+patch -R -p1 in2-70/ASSParser.diff on returns/in2-70/ASSParser.swift: clean, sha256
+225e91dbdb8c57da145f552f2969ec459bd8371e762194014d41c61004fd0e10 (= the 1ns-99 combined file).
+(c) Read returns/in2-69/SubtitleSchedule.swift in full (OverlapIndex :62-107, fallback :33-41) and FIXES.diff.
+(d) Read returns/in2-69/SRTParser.swift :44-68 and README (R7 section, judgment calls, 24 PASS claim);
+read packets/dia-20261207-1415/in2-72/TASK.md for the counter plan.
+(e) Read returns/in2-70/ASSParser.diff (+2 lines) and README; splitFields lowercase at combined ASSParser.swift:163
+(re-used from 1ns-99 reads).
+(f) Read in2-69-addendum2/schedule-tests-on-845bf184.txt (g1-g10 FAIL, 14 PASS), schedule-file-sha256s.txt,
+differential-vs-845bf184.txt (1523 full / 2530 prefix / 2530 total / 0 failing).
+
+NOT_RUN: Swift, macOS, any compile or run. All behaviour verdicts are source reads; prerequisite a Swift run.
+
+Files: REPORT-1ns-103.md, EXECUTED-LOG-1ns-103.txt.
+secret scan: clean
