@@ -14,8 +14,8 @@ Every packet carries: full run requested by architect block dia-20261207-1415, f
 
 | Rank | Row | What | Packet |
 | --- | --- | --- | --- |
-| 1 | in2-64 | Dialogue row inside [Events] (F4 of in2-63): fix and tests, not counted by C9 (parent 19:30) | packets/dia-20261207-1415/in2-64/TASK.md |
-| 1 | in2-65 | header Dialogue row with leading whitespace (F6 of 1ns-90): fix and tests, not counted by C9 (parent 19:44) | packets/dia-20261207-1415/in2-65/TASK.md |
+| - | in2-65 | RETURNED 2026-12-08 19:54 (H-0857), decided in returns/DESK-DECISIONS-20261208-2030.md | none |
+| - | in2-64 | RETURNED 2026-12-08 19:42 (H-0856), decided in returns/DESK-DECISIONS-20261208-2000.md | none |
 | - | in2-64 | RETURNED 2026-12-08 19:42 (H-0856), decided in returns/DESK-DECISIONS-20261208-2000.md | none |
 | - | in2-63 | RETURNED 2026-12-08 19:19 (H-0855), decided in returns/DESK-DECISIONS-20261208-1930.md; finding F4 waits for the parent | none |
 | - | in2-62 | RETURNED 2026-12-08 18:17 (H-0854), decided in returns/DESK-DECISIONS-20261208-1845.md | none |

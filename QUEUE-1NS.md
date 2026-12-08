@@ -13,11 +13,12 @@ Base note (parent ruling 2026-12-08 12:27): the published rev9 (sha256 5d5908b2.
 
 | Rank | Row | What | Packet |
 | --- | --- | --- | --- |
-| 1 | 1ns-92 | second-reader review of in2-64 (F4 and crash fix) | packets/dia-20261207-1415/1ns-92/TASK.md |
-| 2 | 1ns-93 | mp3 seek(0): size and cause, G-017 part k | packets/dia-20261207-1415/1ns-93/TASK.md |
-| 3 | 1ns-46 | compile-risk review of the ported camera checks (A1, WL-15); never staffed by the lab as of 1ns-76 | packets/dia-20261207-1415/1ns-46/TASK.md |
+| 1 | 1ns-94 | second-reader review of in2-65 (F6 fix) | packets/dia-20261207-1415/1ns-94/TASK.md |
+| 2 | 1ns-95 | seek(0) on wav, flac, vorbis, alac, G-017 part l | packets/dia-20261207-1415/1ns-95/TASK.md |
 | - | 1ns-34 | CLOSED by owner decision 2026-12-07 17:27; do not start | packets/dia-20261207-1415/1ns-34/TASK.md |
 | - | 1ns-22 | BLOCKED on architect ruling WL-14; do not start | packets/dia-20261207-1415/1ns-22/TASK.md |
+
+Returned and decided 2026-12-08 20:30 (G1087 to G1089): 1ns-46, 1ns-92, 1ns-93, see returns/DESK-DECISIONS-20261208-2030.md.
 
 1ns-46 re-issued 2026-12-08 19:45 with a GO note (parent order).
 
