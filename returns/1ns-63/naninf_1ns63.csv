@@ -1,0 +1,17 @@
+rev,chain,mode,kind,proc_rc,frames,first_nonfinite,last_nonfinite,n_nonfinite,out_at_end_finite,n_dets,dets_nonfinite
+rev2,hit_detect,live441,nan,0,132300,102048,102048,1,1,6,1
+rev2,hit_detect,offline,nan,0,132300,100000,100000,1,1,6,1
+rev2,hit_detect,live441,inf,0,132300,102048,102048,1,1,7,2
+rev2,hit_detect,offline,inf,0,132300,100000,100000,1,1,7,2
+rev2,hit_detect;transient_restore_hd,live441,nan,0,132300,102048,132299,30252,0,6,1
+rev2,hit_detect;transient_restore_hd,offline,nan,0,132300,97952,132299,34348,0,6,1
+rev2,hit_detect;transient_restore_hd,live441,inf,0,132300,102048,132299,30252,0,7,2
+rev2,hit_detect;transient_restore_hd,offline,inf,0,132300,97952,132299,34348,0,7,2
+rev6,hit_detect,live441,nan,0,132300,102048,102048,1,1,6,1
+rev6,hit_detect,offline,nan,0,132300,100000,100000,1,1,6,1
+rev6,hit_detect,live441,inf,0,132300,102048,102048,1,1,7,2
+rev6,hit_detect,offline,inf,0,132300,100000,100000,1,1,7,2
+rev6,hit_detect;transient_restore_hd,live441,nan,0,132300,104096,132299,28204,0,6,1
+rev6,hit_detect;transient_restore_hd,offline,nan,0,132300,100000,132299,32300,0,6,1
+rev6,hit_detect;transient_restore_hd,live441,inf,0,132300,104096,132299,28204,0,7,2
+rev6,hit_detect;transient_restore_hd,offline,inf,0,132300,100000,132299,32300,0,7,2

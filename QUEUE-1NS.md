@@ -11,11 +11,13 @@ Your share (E13): read-heavy review work on public snapshots: audits of returns,
 
 | Rank | Row | What | Packet |
 | --- | --- | --- | --- |
-| 1 | 1ns-64 | diagnose the hit_detect miss of one hit at 88200 Hz (follow-up of returns/1ns-62) | packets/dia-20261207-1415/1ns-64/TASK.md |
+| 1 | 1ns-65 | non-finite input guard for hushu_chain_process (follow-up of returns/1ns-63) | packets/dia-20261207-1415/1ns-65/TASK.md |
 | 2 | 1ns-46 | compile-risk review of the ported camera checks (A1, WL-15) | packets/dia-20261207-1415/1ns-46/TASK.md |
-| 3 | 1ns-63 | offline path, NaN/Inf and 4096-detection review of hushu v8 (follow-up of 1ns-60) | packets/dia-20261207-1415/1ns-63/TASK.md |
+| 3 | 1ns-66 | does hit_detect output depend on the block size (follow-up of returns/1ns-64) | packets/dia-20261207-1415/1ns-66/TASK.md |
 | - | 1ns-34 | CLOSED by owner decision 2026-12-07 17:27; do not start | packets/dia-20261207-1415/1ns-34/TASK.md |
 | - | 1ns-22 | BLOCKED on architect ruling WL-14; do not start | packets/dia-20261207-1415/1ns-22/TASK.md |
+
+Returned and decided 2026-12-08 10:00 (G1057, G1058): 1ns-63 and 1ns-64, see returns/DESK-DECISIONS-20261208-1000.md.
 
 Returned and decided 2026-12-08 09:30 (G1056): 1ns-62 (rev7), see returns/DESK-DECISIONS-20261208-0930.md.
 
