@@ -167,3 +167,7 @@ No row is marked rejected. Superseded: in2-1 r1, in2-2 v1 (rejected in 1ns-1 as 
 | 1ns-46 COMPILE-RISK-1NS-9 | 1ns | yes (returns-1ns-46.tgz sha256 23560e65... verified, G1087) | integrate as a review: both named risks confirmed, rewrites given, all NOT_RUN; Mac compile needed | none |
 | 1ns-92 REVIEW-IN2-64 | 1ns | yes (returns-1ns-92.tgz sha256 7729a4a0... verified, G1088) | integrate as a review: all checks pass; F6 persisted in in2-64, fixed by in2-65 | none |
 | 1ns-93 MP3-SEEK0 | 1ns | yes (returns-1ns-93.tgz sha256 c4ad562c... verified, G1089) | integrate as a measurement: mp3 seek(0) zero difference; desk reproduced | none |
+| in2-66 DEFECT-HUNT-SUBTITLE-PARSERS | in2 | yes (in2-66-return.tar.gz sha256 49e90460... verified, H-0858) | integrate as evidence: 8 reproduced findings R1 to R8, 3 diffs proposed not applied; R4 line read by the desk | none |
+| 1ns-94 REVIEW-IN2-65 | 1ns | yes (returns-1ns-94.tgz sha256 6a586dc8... verified, G1090) | integrate as a review: all checks pass; erratum on 1ns-92 (BOM) | none |
+| 1ns-95 SEEK0-WAV-FLAC-VORBIS-ALAC | 1ns | yes (returns-1ns-95.tgz sha256 d8cf67ac... verified, G1091) | integrate as a measurement: zero on all four; desk reproduced | none |
+| 1ns-96 PRODUCT-SEEK-STATIC-READ | 1ns | yes (returns-1ns-96.tgz sha256 1ba1a64c... verified, G1092) | integrate as a review of the old public snapshot 2ddfc14e: seek, flush, trim, admission; product measurement plan for goreda | none |

@@ -1,0 +1,30 @@
+EXECUTED-LOG 1ns-96 (static read of the product audio decoder seek path, snapshot 2ddfc14e)
+Bridge clone /tmp/bridge70 at b8be5610df69e1034aaa1be7c4ad906de0a0f142.
+Card packets/dia-20261207-1415/1ns-96/TASK.md, 2632 B, sha256 c93f1d06bacbeed0... (matches the delegation prefix).
+
+EXECUTED (grep/sed/cat on the clone only; nothing built or run):
+1. Read FFmpegSoftwareAudioDecoder.swift regions: :51-76 (descriptor/result types), :405-474
+   (admission wavProfile/muxedMovProfile, decoder setup, converter rule), :483-517 (reference
+   origin, R6 comment, W073 D3 headFloor), :551-640 (seekDescriptor, seek, replacement, flush,
+   landingTarget), :655-676 (converted-path trim), :780-817 (native-path trim + SKIP_SAMPLES
+   failure), :850-872 (headFloor packet drop), :125-140 (trimSamples), :895-918 (teardown).
+2. grep for av_seek_frame/avformat_seek_file/avcodec_flush_buffers/open/close across
+   FFmpegSoftwareAudioDecoder.swift, FFmpegSoftwareDecoder.swift, GorAVSeekContract.swift:
+   audio seek only at FAD:616 (+:617 flush); video seeks FSD:419/422, :1908, :2740-2762;
+   no avformat_seek_file anywhere; no reopen on the seek path.
+3. AdmissionTable.swift read: containers :14, muxedContainers :16, audioCodecs :28,
+   isAdmittedMuxedAudio :73-75. Basis for the exposure calls in (c).
+4. Held-material check: no Sensing.swift, Eyes.swift, PhotonGrain*/photon-grain file, font or
+   in2tinct body opened; the card's inputs did not include any.
+5. Returns 1ns-77, 1ns-82, 1ns-86, 1ns-89, 1ns-91, 1ns-93: the four G-017 findings mapped in (c)
+   are from my own 1ns-86/89/91/93 measurements this session (opus +312 pure shift; aac m4a
+   priming edit list; ADTS +51200 below 0.05 s on n7.1; mp3 zero difference), consistent with
+   those returns.
+
+NOT_RUN:
+- Product decoder: NOT_RUN (read-only card; the snapshot is not built here).
+- Any claim about the current private tree: not made (older public snapshot only).
+- The pinned FFmpeg's version and per-codec head behaviour: cannot tell from the text (stated in (c)).
+
+Files: REPORT-1ns-96.md, EXECUTED-LOG-1ns-96.txt.
+secret scan: clean
