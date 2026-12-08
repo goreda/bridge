@@ -13,11 +13,12 @@ Base note (parent ruling 2026-12-08 12:27): the published rev9 (sha256 5d5908b2.
 
 | Rank | Row | What | Packet |
 | --- | --- | --- | --- |
-| 1 | 1ns-87 | second-reader review of in2-62 (F2 fix) | packets/dia-20261207-1415/1ns-87/TASK.md |
-| 2 | 1ns-88 | aac seek(0): shift alignment, G-017 part h | packets/dia-20261207-1415/1ns-88/TASK.md |
+| 1 | 1ns-89 | aac seek(0): edit list as the cause, G-017 part i | packets/dia-20261207-1415/1ns-89/TASK.md |
 | 3 | 1ns-46 | compile-risk review of the ported camera checks (A1, WL-15); never staffed by the lab as of 1ns-76 | packets/dia-20261207-1415/1ns-46/TASK.md |
 | - | 1ns-34 | CLOSED by owner decision 2026-12-07 17:27; do not start | packets/dia-20261207-1415/1ns-34/TASK.md |
 | - | 1ns-22 | BLOCKED on architect ruling WL-14; do not start | packets/dia-20261207-1415/1ns-22/TASK.md |
+
+Returned and decided 2026-12-08 19:15 (G1082, G1083): 1ns-87 and 1ns-88, see returns/DESK-DECISIONS-20261208-1915.md.
 
 Returned and decided 2026-12-08 18:45 (G1080, G1081): 1ns-85 and 1ns-86, see returns/DESK-DECISIONS-20261208-1845.md.
 

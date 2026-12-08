@@ -1,0 +1,24 @@
+EXECUTED-LOG 1ns-87 (read-only review on /tmp/bridge70 @ 5ad2e9fa)
+
+(a) $ cd returns/in2-62 && sha256sum -c SHA256SUMS -> 8x ": OK", 0 failures
+(b) $ grep -c '^PASS' log-swift5.txt log-swift6.txt -> 83, 83 ; '^FAIL' -> 0, 0
+    $ cmp log-swift5.txt log-swift6.txt -> identical
+(c) $ cat EmbeddedCuePacket.diff -> one hunk @@ -76,8 +76,8 @@ (+2/-2: comment + guard)
+    $ cp in2-61/EmbeddedCuePacket.swift /tmp/rt87_patch.swift
+    $ patch -s /tmp/rt87_patch.swift < in2-62/EmbeddedCuePacket.diff
+    $ cmp /tmp/rt87_patch.swift in2-62/EmbeddedCuePacket.swift -> identical
+(d) guard at in2-62/EmbeddedCuePacket.swift:80 (comment :79); fields :75-78;
+    defaultEventsFormat :34; headerText :99-100; eventsFormatFields :114-123;
+    cues() nil guard :41; splitFields ASSParser.swift:154-156;
+    missingEventsFormat ASSParser.swift:128-130.
+(e) $ diff in2-61/EmbeddedCuePacketTests.swift in2-62/EmbeddedCuePacketTests.swift
+    removed check lines: in2-60 (d1), (d2), (d3); added: in2-62 (d1),(d2),(d4),(d4b),
+    (d5),(d6),(d6b),(d7),(d8) + reworded in2-60 (d3). 76 - 3 + 10 = 83.
+(f) $ grep FAIL in2-62/new-tests-vs-old-product.txt -> (d1),(d2),(d6),(d6b),(d7);
+    "TOTAL PASS 78 FAIL 5"; grep -c '^PASS' -> 78.
+(g) sed -n '82,145p;193,216p' snapshots/a8153e1a.../GorAVSubtitles/ASSParser.swift
+    (sha256 4c16b99f1e1e78c7bd84346b35b0be6d670dff2df193bc9f69ac2a0ddc7d18f6 =
+    in2-57 INPUT-SHA256S.txt): eventFields overwritten per Format line :126-127;
+    field() firstIndex :196; maxSplits :194; splitFields trim+lowercase :154-156.
+    EmbeddedCuePacket.swift: first-Format return :119-121; values map :87-93;
+    doc build :94; parse guard :95.
