@@ -1,0 +1,25 @@
+EXECUTED-LOG 1ns-94 (second-reader review of in2-65)
+Bridge clone /tmp/bridge70 reset to b8be5610df69e1034aaa1be7c4ad906de0a0f142.
+Card packets/dia-20261207-1415/1ns-94/TASK.md, 2007 B, sha256 946e63e2ebfe390c... (matches the delegation prefix).
+
+EXECUTED (on the clone, per card):
+(a) cd returns/in2-65 && sha256sum -c SHA256SUMS -> 12/12 OK.
+(b) grep -c '^PASS' both logs -> 144 and 144, 0 FAIL; cmp -> identical.
+(c) cp in2-64/EmbeddedCuePacket.swift base.swift; patch -s base.swift < in2-65/EmbeddedCuePacket.diff;
+    cmp base.swift in2-65/EmbeddedCuePacket.swift -> equal. Diff body read: +2 -2 (comment + filter line).
+(d) grep trimmingCharacters in the ASSParser snapshot -> :104 (and :107, :151). Read the decoder filter
+    at in2-65 EmbeddedCuePacket.swift:108-112. Character-set membership per character reasoned from the
+    Foundation definition (NOT_RUN). Also read parser :84 (document-leading BOM strip) - basis of the erratum.
+(e) Log-name diff (same method as 1ns-92): removed 0, added 15; names listed in REPORT.
+    new-tests-vs-old-product.txt read: 135 PASS 9 FAIL, no traps.
+(f) cmp in2-65/differential-old-product.txt in2-64/differential-new-product.txt -> identical;
+    cmp in2-65/differential-old-product.txt in2-65/differential-new-product.txt -> identical.
+(g) Shapes reasoned against in2-65:108-112 and parser :84-88, :104-105, :126-141; g-series pins cross-checked.
+
+NOT_RUN:
+- Swift, macOS, any compile or run: NOT_RUN (no toolchain; card is read-only).
+- Character-set membership claims in (d): NOT_RUN (Foundation definition; prerequisite a Swift run).
+- The erratum consequence chain: NOT_RUN (text-level).
+
+Files: REPORT-1ns-94.md, EXECUTED-LOG-1ns-94.txt.
+secret scan: clean

@@ -1,0 +1,29 @@
+EXECUTED-LOG 1ns-95 (G-017 part l: wav, flac, vorbis ogg, alac m4a)
+Environment: Linux workspace box, 2 cores. Python 3, numpy 2.2.6.
+
+EXECUTED:
+1. n7.1 rebuild: /tmp/rt83/src reconfigured with the 1ns-83+1ns-93 flags plus
+   --enable-demuxer=wav --enable-demuxer=flac --enable-demuxer=ogg
+   --enable-decoder=pcm_s16le --enable-decoder=flac --enable-decoder=vorbis --enable-decoder=alac.
+   Verified present via -demuxers / -decoders.
+2. Masters copied from /tmp/rt93 (sine 1ns-74 recipe, sig2 1ns-86 seed 86, 144000 samples f32).
+3. Encodes (8.1.3-instinct, /opt/instinct/media/bin/ffmpeg):
+   ffmpeg -f f32le -ac 1 -ar 48000 -i MASTER -c:a pcm_s16le out.wav
+   ... -c:a flac out.flac
+   ... -c:a libvorbis -b:a 128k out.ogg   (libvorbis present, used; native vorbis not needed)
+   ... -c:a alac out.m4a
+4. measure_1ns95.py: per file x CLI: plain, input -ss 0, output -ss 0 (f32le 48 kHz mono);
+   lengths, differing-sample stats, best integer shift in -2048..+2048 with bit-identical check.
+   All 16 rows: 144000/144000/144000, bit-identical everywhere, shift 0.
+5. atom_1ns95.py: mov atom walk of sine.m4a: moov/trak/edts/elst version 0, 1 entry,
+   segment_duration 3000 (mvhd timescale 1000), media_time 0, rate 1 -> identity edit list.
+   (ffmpeg writes an edit list for alac m4a, but it trims nothing.)
+
+NOT_RUN:
+- Product decoder (gorav): NOT_RUN (not on the bridge, per card).
+- Audibility judgment: not made (per card).
+- Native vorbis encoder: not used (libvorbis present).
+
+Files: REPORT-1ns-95.md, EXECUTED-LOG-1ns-95.txt, measure_1ns95.py, atom_1ns95.py.
+No audio files included (convention). Masters and encodes stay in /tmp/rt95.
+secret scan: clean

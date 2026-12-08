@@ -1,0 +1,123 @@
+S01 | BOM at start | 1 cue(s) [1.0-2.0 ["Hi"] style=nil]
+S02 | BOM only | ERR emptyDocument
+S03 | CRLF mixed with CR and LF between blocks | 3 cue(s) [1.0-2.0 ["A"] style=nil] [1.0-2.0 ["B"] style=nil] [1.0-2.0 ["C"] style=nil]
+S04 | index line ' 1' (leading space) | ERR badIndex(line: 1)
+S05 | index line '1 ' (trailing space) | ERR badIndex(line: 1)
+S06 | index '001' | 1 cue(s) [1.0-2.0 ["Hi"] style=nil]
+S07 | index '+1' | ERR badIndex(line: 1)
+S08 | index 20 digits | ERR badIndex(line: 1)
+S09 | zero-length cue | ERR endNotAfterStart(line: 2)
+S10 | overlapping cues | 2 cue(s) [1.0-5.0 ["A"] style=nil] [2.0-3.0 ["B"] style=nil]
+S11 | dot instead of comma | ERR badTimestamp(line: 2)
+S12 | hours 100 | 1 cue(s) [360001.0-360002.0 ["Hi"] style=nil]
+S13 | hours 20 digits | ERR badTimestamp(line: 2)
+S14 | hours 9223372036854775807 | ERR endNotAfterStart(line: 2)
+S15 | milliseconds 2 digits | ERR badTimestamp(line: 2)
+S16 | milliseconds 4 digits | ERR badTimestamp(line: 2)
+S17 | negative start | ERR badTimestamp(line: 2)
+S18 | empty text cue then next cue | ERR missingText(line: 3)
+S19 | empty text cue at EOF | ERR missingText(line: 3)
+S20 | missing blank line between blocks (merge) | 1 cue(s) [1.0-2.0 ["A", "2", "00:00:03,000 --> 00:00:04,000", "B"] style=nil]
+S21 | U+2028 inside text line | 1 cue(s) [1.0-2.0 ["A\\u{2028}B"] style=nil]
+S22 | line holding only U+2028 inside text | 1 cue(s) [1.0-2.0 ["A", "\\u{2028}", "B"] style=nil]
+S23 | line holding only U+00A0 inside text | ERR badIndex(line: 5)
+S24 | line holding only ideographic space U+3000 inside text | ERR badIndex(line: 5)
+S25 | text line that contains ' --> ' | 1 cue(s) [1.0-2.0 ["A --> B"] style=nil]
+S26 | text line that is only digits | 1 cue(s) [1.0-2.0 ["42"] style=nil]
+S27 | timing line with trailing space | 1 cue(s) [1.0-2.0 ["Hi"] style=nil]
+S28 | timing line with trailing tab | ERR badTimestamp(line: 2)
+S29 | timing with coordinate tail | 1 cue(s) [1.0-2.0 ["Hi"] style=nil]
+S30 | non-monotonic indexes | 2 cue(s) [1.0-2.0 ["A"] style=nil] [3.0-4.0 ["B"] style=nil]
+S31 | U+FEFF in the middle of text | 1 cue(s) [1.0-2.0 ["A\\u{feff}B"] style=nil]
+S32 | cue text with trailing spaces | 1 cue(s) [1.0-2.0 ["Hi   "] style=nil]
+S33 | start later than previous end, reversed order of cues | 2 cue(s) [9.0-10.0 ["A"] style=nil] [1.0-2.0 ["B"] style=nil]
+S34 | digit + combining mark in index '1́' | ERR badIndex(line: 1)
+S35 | minutes 60 | ERR badTimestamp(line: 2)
+S36 | double space around --> | ERR badTimestamp(line: 2)
+S37 | 1 MB single text line | 1 cue(s) [1.0-2.0 ["xxxxxxxxxxxxxxxxxxxx (0.30s)
+S38 | 1 MB of blank lines then a cue | 1 cue(s) [1.0-2.0 ["Hi"] style=nil] (0.63s)
+S39 | 100000 cues | 100000 cue(s) [1.0-2.0 ["line" (2.55s)
+S40 | 1 MB of whitespace-only line inside a cue | ERR badIndex(line: 5) (0.14s)
+A01 | BOM at start | 1 cue(s) [1.0-2.0 ["Hi"] style=Default] styles=["Default:48.0"] playRes=Optional(1920)xOptional(1080)
+A02 | CR, CRLF and LF mixed | 2 cue(s) [1.0-2.0 ["A"] style=Default] [3.0-4.0 ["B"] style=Default] styles=["Default:48.0"] playRes=Optional(1920)xOptional(1080)
+A03 | Style row with fewer fields than Format | 1 cue(s) [1.0-2.0 ["Hi"] style=Default] skipped=["field count"] styles=[] playRes=Optional(1920)xOptional(1080)
+A04 | Style fontsize 'nan' | 1 cue(s) [1.0-2.0 ["Hi"] style=Default] styles=["Default:nan"] playRes=Optional(1920)xOptional(1080)
+A05 | Style fontsize 'inf' | 1 cue(s) [1.0-2.0 ["Hi"] style=Default] styles=["Default:inf"] playRes=Optional(1920)xOptional(1080)
+A06 | Style fontsize '-5' | 1 cue(s) [1.0-2.0 ["Hi"] style=Default] styles=["Default:-5.0"] playRes=Optional(1920)xOptional(1080)
+A07 | Style fontsize '0x10' | 1 cue(s) [1.0-2.0 ["Hi"] style=Default] styles=["Default:16.0"] playRes=Optional(1920)xOptional(1080)
+A08 | Dialogue with fewer commas than Format | ERR badDialogueFieldCount(line: 11)
+A09 | Dialogue with Text containing commas | 1 cue(s) [1.0-2.0 ["a,b,c"] style=Default] styles=["Default:48.0"] playRes=Optional(1920)xOptional(1080)
+A10 | Format with Text not last (Text before Style) | 1 cue(s) [1.0-2.0 ["Hello"] style=world,Default] styles=["Default:48.0"] playRes=Optional(1920)xOptional(1080)
+A11 | Text '\N' only | 1 cue(s) [1.0-2.0 ["", ""] style=Default] styles=["Default:48.0"] playRes=Optional(1920)xOptional(1080)
+A12 | Text leading and trailing '\N' | 1 cue(s) [1.0-2.0 ["", "Hi", ""] style=Default] styles=["Default:48.0"] playRes=Optional(1920)xOptional(1080)
+A13 | Text '\h' only | ERR missingText(line: 11)
+A14 | Text '\h\hHi' (indent) | 1 cue(s) [1.0-2.0 ["Hi"] style=Default] styles=["Default:48.0"] playRes=Optional(1920)xOptional(1080)
+A15 | Text 'Hi\h' (trailing NBSP) | 1 cue(s) [1.0-2.0 ["Hi"] style=Default] styles=["Default:48.0"] playRes=Optional(1920)xOptional(1080)
+A16 | Text '{\an8}\h' (override then NBSP) | ERR overrideOnlyText(line: 11)
+A17 | Text 'A\hB' (inner NBSP) | 1 cue(s) [1.0-2.0 ["A\\u{a0}B"] style=Default] styles=["Default:48.0"] playRes=Optional(1920)xOptional(1080)
+A18 | unterminated '{' | 1 cue(s) [1.0-2.0 ["Hi"] style=Default] overrides=[["\\i"]] styles=["Default:48.0"] playRes=Optional(1920)xOptional(1080)
+A19 | stray '}' | 1 cue(s) [1.0-2.0 ["Hi } there"] style=Default] styles=["Default:48.0"] playRes=Optional(1920)xOptional(1080)
+A20 | nested '{a{\b1}c}d' | 1 cue(s) [1.0-2.0 ["d"] style=Default] overrides=[["\\b"]] styles=["Default:48.0"] playRes=Optional(1920)xOptional(1080)
+A21 | empty braces '{}Hi' | 1 cue(s) [1.0-2.0 ["Hi"] style=Default] overrides=[["block"]] styles=["Default:48.0"] playRes=Optional(1920)xOptional(1080)
+A22 | text only in braces '{\b1}' | ERR overrideOnlyText(line: 11)
+A23 | U+2028 inside text | 1 cue(s) [1.0-2.0 ["A\\u{2028}B"] style=Default] styles=["Default:48.0"] playRes=Optional(1920)xOptional(1080)
+A24 | U+2029 inside text | 1 cue(s) [1.0-2.0 ["A\\u{2029}B"] style=Default] styles=["Default:48.0"] playRes=Optional(1920)xOptional(1080)
+A25 | hours 100 | 1 cue(s) [360001.0-360002.0 ["Hi"] style=Default] styles=["Default:48.0"] playRes=Optional(1920)xOptional(1080)
+A26 | hours 20 digits | ERR badTimestamp(line: 11)
+A27 | hours Int.max | ERR endNotAfterStart(line: 11)
+A28 | 3-digit fraction '0:00:01.500' | ERR badTimestamp(line: 11)
+A29 | zero-length cue | ERR endNotAfterStart(line: 11)
+A30 | Dialogue before Format | ERR dialogueBeforeFormat(line: 2)
+A31 | no [Events] | ERR missingEventsSection
+A32 | Format without Text | ERR missingEventsFormat(line: 2)
+A33 | PlayResX '1920.0' | 1 cue(s) [1.0-2.0 ["Hi"] style=nil] styles=[] playRes=nilxOptional(1080)
+A34 | Style colour 6 digits / odd length | 1 cue(s) [1.0-2.0 ["Hi"] style=Default] skipped=["bad colour"] styles=[] playRes=Optional(1920)xOptional(1080)
+A35 | 'FORMAT:' and 'DIALOGUE:' upper case | 1 cue(s) [1.0-2.0 ["Hi"] style=Default] styles=["Default:48.0"] playRes=Optional(1920)xOptional(1080)
+A36 | 'Dialogue:' with no space after colon | 1 cue(s) [1.0-2.0 ["Hi"] style=Default] styles=["Default:48.0"] playRes=Optional(1920)xOptional(1080)
+A37 | Comment row skipped | 1 cue(s) [1.0-2.0 ["Hi"] style=Default] styles=["Default:48.0"] playRes=Optional(1920)xOptional(1080)
+A38 | Dialogue row in [Fonts] section is ignored | 0 cue(s)  styles=["Default:48.0"] playRes=Optional(1920)xOptional(1080)
+A39 | Text with literal backslash-n lower case '\n' | 1 cue(s) [1.0-2.0 ["A", "B"] style=Default] styles=["Default:48.0"] playRes=Optional(1920)xOptional(1080)
+A40 | Text with '\\N' (escaped backslash then N) | 1 cue(s) [1.0-2.0 ["A\\", "B"] style=Default] styles=["Default:48.0"] playRes=Optional(1920)xOptional(1080)
+A41 | Text ends with a lone backslash | 1 cue(s) [1.0-2.0 ["Hi\\"] style=Default] styles=["Default:48.0"] playRes=Optional(1920)xOptional(1080)
+A42 | Style name and cue style with spaces | 1 cue(s) [1.0-2.0 ["Hi"] style=Default] styles=["Default:48.0"] playRes=Optional(1920)xOptional(1080)
+A43 | overlapping and out-of-order cues | 2 cue(s) [5.0-6.0 ["B"] style=Default] [1.0-2.0 ["A"] style=Default] styles=["Default:48.0"] playRes=Optional(1920)xOptional(1080)
+A44 | 1 MB text line | 1 cue(s) [1.0-2.0 ["xxxxxxxxxxxxxxxxxxxx (0.47s)
+A45 | 1 MB of '{' (unterminated, deep) | ERR overrideOnlyText(line: 11) (0.24s)
+A46 | 500000 '{\b1}' blocks | 1 cue(s) [1.0-2.0 ["Hi"] style=Default] overrides=[["\\b"]]  (1.38s)
+A47 | 1 MB of '\N' | 1 cue(s) [1.0-2.0 ["", "", "", "", "", "", "", "", "", "", " (0.72s)
+A48 | 100000 Dialogue rows | 100000 cue(s) [1.0-2.0 ["x"] s (3.92s)
+A49 | section header '[Events]' repeated, Format in the first only | 2 cue(s) [1.0-2.0 ["A"] style=Default] [3.0-4.0 ["B"] style=Default] styles=["Default:48.0"] playRes=Optional(1920)xOptional(1080)
+A50 | Format line with trailing comma | ERR badDialogueFieldCount(line: 11)
+D01 | ass: pts 1e308 + duration 1e308 (sum overflows) | appeared id=(7,1) [1e+308-inf ["Hi"] style=Default]
+D02 | ass: negative pts | appeared id=(7,1) [-3.0--1.0 ["Hi"] style=Default]
+D03 | ass: pts NaN / duration inf / duration 0 / duration negative | [] (no event) || [] (no event) || [] (no event) || [] (no event)
+D04 | ass: two packets, identities | appeared id=(7,1) [1.0-6.0 ["First"] style=Default] || appeared id=(7,1) [2.0-7.0 ["Second"] style=Default]
+D05 | srt: two packets, identities | appeared id=(7,1) [1.0-6.0 ["First"] style=nil] || appeared id=(7,1) [2.0-7.0 ["Second"] style=nil]
+D06 | webvtt: two packets, identities | appeared id=(7,1) [1.0-6.0 ["First"] style=nil] || appeared id=(7,1) [2.0-7.0 ["Second"] style=nil]
+D07 | ass: header with BOM then [Events] and custom Format | appeared id=(7,1) [5.0-7.0 ["Hi"] style=Default]
+D08 | ass: header BOM, Format with Actor instead of Name | appeared id=(7,1) [5.0-7.0 ["Hi"] style=Default]
+D09 | ass: packet text '\h' only | [] (no event)
+D10 | ass: packet text with U+2028 | appeared id=(7,1) [5.0-7.0 ["A\\u{2028}B"] style=Default]
+D11 | ass: packet text with U+0085 (NEL) | appeared id=(7,1) [5.0-7.0 ["A\\u{85}B"] style=Default]
+D12 | ass: payload with CR only between two rows (one event per packet) | [] (no event)
+D13 | ass: empty text field | [] (no event)
+D14 | ass: Style field has spaces | appeared id=(7,1) [5.0-7.0 ["Hi"] style=Default]
+D15 | srt: packet with blank line inside ('A\n\nB') | appeared id=(7,1) [5.0-7.0 ["A", "B"] style=nil]
+D16 | srt: packet with a NBSP-only line inside | appeared id=(7,1) [5.0-7.0 ["A", "B"] style=nil]
+D17 | srt: packet text contains ' --> ' | appeared id=(7,1) [5.0-7.0 ["A --> B"] style=nil]
+D18 | srt: packet is only a digit string '42' | appeared id=(7,1) [5.0-7.0 ["42"] style=nil]
+D19 | srt: packet starts with U+FEFF | appeared id=(7,1) [5.0-7.0 ["\\u{feff}Hi"] style=nil]
+D20 | webvtt: packet text contains ' --> ' | [] (no event)
+D21 | webvtt: packet text starts with 'NOTE' | appeared id=(7,1) [5.0-7.0 ["NOTE this is the text"] style=nil]
+D22 | webvtt: packet text 'STYLE'/'REGION' lines | appeared id=(7,1) [5.0-7.0 ["STYLE", "REGION"] style=nil]
+D23 | webvtt: packet with a tag and timestamp '<00:00:01.000>word' | appeared id=(7,1) [5.0-7.0 ["a <00:00:01.000>word"] style=nil]
+D24 | srt: 1 MB packet | appeared id=(7,1) [5.0-7.0 ["xxxxxxxxxxx (0.45s)
+D25 | ass: 1 MB packet text | appeared id=(7,1) [5.0-7.0 ["xxxxxxxxxxx (0.54s)
+D26 | ass: 1 MB header (many Style rows), packet ok | appeared id=(7,1) [5.0-7.0 ["Hi"] style=Default] (0.68s)
+D27 | ass: header nil | appeared id=(7,1) [5.0-7.0 ["Hi"] style=Default]
+D28 | ass: payload invalid UTF-8 | [] (no event)
+D29 | ass: header invalid UTF-8 | appeared id=(0,1) [1.0-2.0 ["Hi"] style=Default]
+D30 | ass: packet text '{\an8}Hi' (override, tags reported?) | appeared id=(7,1) [5.0-7.0 ["Hi"] style=Default]
+C01 | identities of packets A and B are equal | true a=CueIdentity(trackContentID: 7, cueIndex: 1) b=CueIdentity(trackContentID: 7, cueIndex: 1)
+C02 | after appear A, appear B: consumer shows | Second
+C03 | then disappear(A) (A ends first or arrives late): consumer shows | nil (B was cleared)

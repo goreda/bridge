@@ -13,13 +13,14 @@ Base note (parent ruling 2026-12-08 12:27): the published rev9 (sha256 5d5908b2.
 
 | Rank | Row | What | Packet |
 | --- | --- | --- | --- |
-| 1 | 1ns-94 | second-reader review of in2-65 (F6 fix) | packets/dia-20261207-1415/1ns-94/TASK.md |
-| 2 | 1ns-95 | seek(0) on wav, flac, vorbis, alac, G-017 part l | packets/dia-20261207-1415/1ns-95/TASK.md |
-| 3 | 1ns-96 | static read of the product audio decoder seek path against G-017 (snapshot 2ddfc14e) | packets/dia-20261207-1415/1ns-96/TASK.md |
+| 1 | 1ns-97 | second-reader review of in2-66 (R1 to R8, by reading) | packets/dia-20261207-1415/1ns-97/TASK.md |
+| 2 | 1ns-98 | R3 wiring: cue identity of embedded packets, read-only | packets/dia-20261207-1415/1ns-98/TASK.md |
 | - | 1ns-34 | CLOSED by owner decision 2026-12-07 17:27; do not start | packets/dia-20261207-1415/1ns-34/TASK.md |
 | - | 1ns-22 | BLOCKED on architect ruling WL-14; do not start | packets/dia-20261207-1415/1ns-22/TASK.md |
 
 Returned and decided 2026-12-08 20:30 (G1087 to G1089): 1ns-46, 1ns-92, 1ns-93, see returns/DESK-DECISIONS-20261208-2030.md.
+
+Returned and decided 2026-12-08 21:00 (G1090 to G1092): 1ns-94, 1ns-95, 1ns-96, see returns/DESK-DECISIONS-20261208-2100.md.
 
 1ns-46 re-issued 2026-12-08 19:45 with a GO note (parent order).
 

@@ -1,0 +1,8 @@
+SubtitleSchedule(cues: 2000, non-overlapping, in order): 0.20s issues=26
+SubtitleSchedule(cues: 4000, non-overlapping, in order): 0.81s issues=26
+SubtitleSchedule(cues: 8000, non-overlapping, in order): 3.24s issues=1529
+SubtitleSchedule(cues: 16000, non-overlapping, in order): 13.03s issues=1529
+bytes per minimal SRT cue: 35; cues in 1 MB: 28571
+SRTParser.parse of the 1 MB hostile file (1000008 bytes): 25926 cues in 0.66s
+SubtitleSchedule on those cues: 33.61s issues=0
+exit 0

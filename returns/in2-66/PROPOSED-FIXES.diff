@@ -1,0 +1,30 @@
+--- Sources/GorAVSubtitles/ASSParser.swift (snapshot 07091c9c)
++++ ASSParser.swift (proposed, NOT applied)
+@@ -131,6 +131,7 @@
+                     haveEventFormat = true
+                 } else if lowered.hasPrefix("dialogue:") {
+                     guard haveEventFormat else { throw ParseError.dialogueBeforeFormat(line: lineNo) }
++                    guard eventFields.last == "text" else { throw ParseError.missingEventsFormat(line: lineNo) }
+                     let (cue, report) = try parseDialogue(String(line.dropFirst(9)), fields: eventFields, line: lineNo, index: cues.count + 1)
+                     cues.append(cue)
+                     if let report { overrideReports.append(report) }
+@@ -274,7 +275,7 @@
+             let found = extractTags(String(content))
+             tags.formUnion(found.isEmpty ? ["block"] : found)
+         }
+-        return (out.trimmingCharacters(in: .whitespaces), tags.sorted())
++        return (out.trimmingCharacters(in: CharacterSet(charactersIn: " \t")), tags.sorted())
+     }
+ 
+     /// Backslash tag names inside one override block, e.g. "\\pos(1,2)\\fad(0,0)"
+--- returns/in2-65/EmbeddedCuePacket.swift
++++ EmbeddedCuePacket.swift (proposed, NOT applied)
+@@ -36,7 +36,7 @@
+     static let synthEnd = "0:00:01.00"
+ 
+     public func cues(payload: Data, pts: Double, duration: Double) -> [CueOutputEvent] {
+-        guard pts.isFinite, duration.isFinite, duration > 0 else { return [] }
++        guard pts.isFinite, duration.isFinite, duration > 0, (pts + duration).isFinite else { return [] }
+         guard !payload.isEmpty, let text = String(data: payload, encoding: .utf8) else { return [] }
+         guard let parsed = parse(text) else { return [] }
+         return parsed.map { cue in
