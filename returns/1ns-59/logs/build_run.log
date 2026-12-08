@@ -1,0 +1,4 @@
+g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+probe_a: g++ -std=c++17 -O2 -I work/src -I work/include probe_pre_ms_split.cpp work/src/dsp/*.cpp work/src/core/*.cpp work/src/stages/hit_detect.cpp work/src/stages/v7_stage.cpp
+probe_b: same + work/src/stages/transient_restore_hd.cpp, -I .
+runs: ./probe_split split_cells.csv split_hits.csv (10.7 s); ./probe_b55 b55_cells.csv b55_hits.csv (11.1 s); SIGNAL55=1 ./probe_b55 (verification)
