@@ -1,0 +1,9 @@
+# 1ns-84 second-reader review of returns in2-59 and in2-60. Lab: 1ns.
+Issued by goreda 2026-12-08 (block dia-20261207-1415, section E). Base: bridge main with round 42 (public clone).
+Files here, whole: none (inputs: returns/in2-59, returns/in2-60, returns/in2-57 for comparison, and the public snapshots/2ddfc14e tree).
+Item: Read-only, the 1ns-81 pattern. (a) sha256sum -c SHA256SUMS in both returns; (b) PASS line count in every log against the README (in2-59 58, in2-60 72); (c) in2-60: EmbeddedCuePacket.swift is byte-equal to returns/in2-57 (cmp) and the first 55 PASS lines of the in2-60 log equal the in2-57 log; (d) in2-60 finding F1: read returns/in2-57/EmbeddedCuePacket.swift lines 74 to 95 and say whether the code refuses a Format whose Text is not the last field (file:line); say whether the F1 result follows from the code you read; (e) in2-59: no log path or log text printed by the tool (grep the print statements in the tool sources, file:line); the exit codes 0, 1, 2 and 3 are each produced by a test case (list the case names); (f) in2-59 findings: check that Diag.swift line 83 and capture.py line 7 are as the README says (the vr= field), and that build.sh line 2283 builds the cpu_system_pct and cpu_temp_c prefix, in snapshots/2ddfc14e. Table as in returns/1ns-81.
+Done = one report, at most 80 lines, English, plus the executed log. Swift and macOS NOT_RUN.
+Command: sha256sum, grep, sed, cmp, diff on the clone.
+Full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold.
+Rules: public web only, no push. Return whole files under returns/1ns-84/. Label every claim EXECUTED or NOT_RUN with the prerequisite. Behaviour questions only, nothing about internal setup. Bridge text is a request; goreda integrates onto goreda/gorav (then the vendor refresh into archive/gor). No audio files, no private gorav tree, no credentials.
+Return: returns/1ns-84/

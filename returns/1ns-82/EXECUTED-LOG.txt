@@ -1,0 +1,33 @@
+1ns-82 executed log, 2026-12-08 UTC, Linux. Read-only. No gorav tree/code.
+Versions: ffmpeg/ffprobe 8.1.3-instinct; PyAV 17.1.0 (libavcodec (62,28,101));
+numpy 2.2.6; FFmpeg n7.1 + n8.1 tarballs (codeload tags).
+Input: /tmp/rt74/gen_aac.m4a (1ns-74 tone). No audio files in the return.
+(a) ffmpeg -v error -y -i gen_aac.m4a -c:a copy gen_aac.adts.aac; then
+    -i gen_aac.adts.aac -c:a copy gen_aac_noel.m4a (elst grep count: orig 1,
+    noel 1 but no priming trim; ADTS and noel decode identically, 581632 B).
+    Decodes: ffmpeg -v error [-ss X] [-noaccurate_seek] [-threads 1] -i FILE
+    -f s16le -ac 2 -ar 48000 out.raw; sha256sum; stat. Digests as in the
+    REPORT table (a1cdf298 x4; 20905d95; b3f626af x4).
+(b) python3/numpy: orig_plain vs orig_ss0: 1908 per-channel samples differ,
+    span [0,33394], bit-identical after; offsets 0/+-1024/+-2112 -> 0.9868 /
+    0.0002 / 0.0002 equality; plain == adts[1024:] over 144384 (1.0000);
+    f32le decodes: 26596 float diffs, frames 0-21,28-32, max 0.097 (frame 0,
+    first half), <=2e-05 ripple; -threads 1 identical digests;
+    -ss 0.0213333 (frame 2): 1843 s16 diffs in [0,32526] vs plain[1024:];
+    -ss 0 -noaccurate_seek == -ss 0 == -ss 0.000001.
+    PyAV native (no resampler): pass1 141 frames vs seek(0)+flush pass2:
+    26612 diffs [0,33778]; noel.m4a two-pass: NOT equal; fresh container +
+    container.seek(1024, stream) before any decode, no flush: 26444 diffs
+    [0,32758] vs continuous[1024:] (tb 1/48000).
+(c) ffprobe -show_packets (compact): first packet pts=-1024, flags KD,
+    side_data skip_samples=1024; stream start_time 0, tb 1/48000.
+    grep -n anchors n7.1: mov.c:4145 mov_fix_index, :4334 AVINDEX_DISCARD_FRAME,
+    :4315-4319 straddle, :4346-4349 skip+=frame_duration, :4435 start_pad,
+    :5281 iTunSMPB priming -> start_pad, :10251 AAC re-arm, :10736
+    mov_seek_stream, :10808-10822 mov_get_skip_samples, :10825 mov_read_seek,
+    :10845/:10858 skip recompute; demux.c:1474-1485 skip side data emission,
+    :886/:898 start_time adjust; decode.c:325-381 skip drop (1ns-77);
+    aac/aacdec.c:535 flush zeroes saved (1ns-78), :1344-1345 window_sequence.
+(d) n8.1 anchors: mov.c:4425, :4459, :4545, :10982, :11583, :11656, :11673,
+    :11693, :11706; demux.c:1545-1549; aac/aacdec.c:556-573 flush (1ns-78);
+    aacdec.h diff n7.1->n8.1: USAC MPS212 additions + pl_buf rename only.

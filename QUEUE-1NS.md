@@ -13,10 +13,13 @@ Base note (parent ruling 2026-12-08 12:27): the published rev9 (sha256 5d5908b2.
 
 | Rank | Row | What | Packet |
 | --- | --- | --- | --- |
-| 1 | 1ns-82 | aac in m4a: why -ss 0 differs from the plain decode, measurement and read card (G-017 part e) | packets/dia-20261207-1415/1ns-82/TASK.md |
-| 2 | 1ns-46 | compile-risk review of the ported camera checks (A1, WL-15); never staffed by the lab as of 1ns-76 | packets/dia-20261207-1415/1ns-46/TASK.md |
+| 1 | 1ns-83 | aac head ripple on a stock FFmpeg n7.1 build (G-017 part f) | packets/dia-20261207-1415/1ns-83/TASK.md |
+| 2 | 1ns-84 | second-reader review of in2-59 and in2-60 | packets/dia-20261207-1415/1ns-84/TASK.md |
+| 3 | 1ns-46 | compile-risk review of the ported camera checks (A1, WL-15); never staffed by the lab as of 1ns-76 | packets/dia-20261207-1415/1ns-46/TASK.md |
 | - | 1ns-34 | CLOSED by owner decision 2026-12-07 17:27; do not start | packets/dia-20261207-1415/1ns-34/TASK.md |
 | - | 1ns-22 | BLOCKED on architect ruling WL-14; do not start | packets/dia-20261207-1415/1ns-22/TASK.md |
+
+Returned and decided 2026-12-08 17:50 (G1077): 1ns-82 (aac -ss 0 cause), see returns/DESK-DECISIONS-20261208-1750.md.
 
 Returned and decided 2026-12-08 17:15 (G1075, G1076): 1ns-80 (digest harness test) and 1ns-81 (second reader in2-55..58), see returns/DESK-DECISIONS-20261208-1715.md.
 

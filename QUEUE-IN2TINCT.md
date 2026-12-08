@@ -14,7 +14,7 @@ Every packet carries: full run requested by architect block dia-20261207-1415, f
 
 | Rank | Row | What | Packet |
 | --- | --- | --- | --- |
-| 1 | in2-60 | EmbeddedCueDecoder missing test, ASS Format with Text not last (follow-up of in2-57); test only | packets/dia-20261207-1415/in2-60/TASK.md |
+| - | in2-60 | RETURNED 2026-12-08 17:16 (H-0852), decided in returns/DESK-DECISIONS-20261208-1750.md; finding F1 to goreda | none |
 | - | in2-59 | RETURNED 2026-12-08 16:55 (H-0851), decided in returns/DESK-DECISIONS-20261208-1715.md | none |
 | - | in2-58 | RETURNED 2026-12-08 16:33 (H-0850), decided in returns/DESK-DECISIONS-20261208-1645.md | none |
 | - | in2-55, in2-56, in2-57 | RETURNED 2026-12-08 15:44 to 15:47 (H-0847..H-0849), decided in returns/DESK-DECISIONS-20261208-1620.md | none |
