@@ -1,0 +1,10 @@
+--- a/wrappers/gorav/hushu_gorav.hpp (G1038 shipped)
++++ b/wrappers/gorav/hushu_gorav.hpp (1ns-52)
+@@ -16,6 +16,7 @@
+ //    thread, never on the render deadline
+ #pragma once
+ #include "../../include/hushu/hushu.h"
++#include <cstddef>
+ #include <cstdint>
+ #include <vector>
+ 

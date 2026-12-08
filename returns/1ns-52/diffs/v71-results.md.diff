@@ -1,0 +1,19 @@
+--- a/results.md (G1037 shipped)
++++ b/results.md (1ns-52)
+@@ -2,6 +2,8 @@
+ 
+ Platform: Linux cloud VM, Xeon 2.60 GHz (2 shared cores), NumPy+OpenBLAS, Python (NOT an M2)
+ 
++Note (2026-12-08, 1ns-52): the two timing-only rows previously carried seconds in ms_per_10ms_block; values are now in ms (derived from pct_one_core: ms per 10 ms block = pct_one_core x 0.1). Harness fixed in hushu_lab/bench/run_bench.py.
++
+ | SDR_vs_truth | block_p95_ms | causal | e20_err_all_dB | e20_err_ghost_dB | e20_err_loud_dB | e20_err_medium_dB | e20_err_roll_dB | gap_hiss_vs_v7_dB | input | lookahead_ms | method | ms_per_10ms_block | pct_one_core | peak_err_all_dB | peak_err_ghost_dB | peak_err_loud_dB | peak_err_medium_dB | peak_err_roll_dB | total_s |
+ |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+ | -6.92 |  | False |  | -10.68 | -0.84 | -2.39 | -0.68 | 0.0 | synthetic-hits+real-hiss | 0.0 | v7_core | 1.1984 | 11.98 |  | -9.94 | -1.11 | -1.96 | -1.06 | 2.876 |
+@@ -13,5 +15,5 @@
+ |  |  | False | -2.15 |  |  |  |  | 0.0 | pirniyakan-real | 0.0 | v7_core | 1.2381 | 12.38 | -3.85 |  |  |  |  | 4.952 |
+ |  |  | False | -1.09 |  |  |  |  | 0.0 | pirniyakan-real | 0.0 | v7+TransientRestore(batch) | 1.3346 | 13.35 | -1.85 |  |  |  |  | 5.338 |
+ |  |  | True | -1.84 |  |  |  |  | 12.093 | pirniyakan-real | 46.4 | v7+TransientRestoreCausal(10ms blocks) | 1.403 | 14.03 | -2.5 |  |  |  |  | 5.612 |
+-|  | 0.1074 | True |  |  |  |  |  |  | timing-only | 46.4 | TransientRestoreCausal stage only (5ms blocks) | 0.0001 | 1.33 |  |  |  |  |  | 0.607 |
+-|  | 0.2196 | True |  |  |  |  |  |  | timing-only | 46.4 | TransientRestoreCausal stage only (10ms blocks) | 0.0002 | 1.55 |  |  |  |  |  | 0.669 |
++|  | 0.1074 | True |  |  |  |  |  |  | timing-only | 46.4 | TransientRestoreCausal stage only (5ms blocks) | 0.133 | 1.33 |  |  |  |  |  | 0.607 |
++|  | 0.2196 | True |  |  |  |  |  |  | timing-only | 46.4 | TransientRestoreCausal stage only (10ms blocks) | 0.155 | 1.55 |  |  |  |  |  | 0.669 |
