@@ -1,0 +1,38 @@
+# grep -n evidence (script-generated), source: snapshots/LATEST/gorav (source_commit 07091c9c06f7d036f8776d18458429a947b70b92 per SNAPSHOT-MANIFEST.json)
+## ASSParser.swift: static func parse
+82:    public static func parse(_ content: String) throws -> Document {
+164:    static func parseStyle(_ body: String, fields: [String]) -> StyleResult {
+179:    static func parseColour(_ s: String) -> UInt32? {
+193:    static func parseDialogue(_ body: String, fields: [String], line: Int, index: Int) throws -> (SubtitleCue, OverrideReport?) {
+220:    static func parseTimestamp(_ s: String) -> Double? {
+## ASSParser.swift: Dialogue
+5:/// via their own Format), [Events] (Format + Dialogue; Comment rows skipped).
+13:/// (cosmetic) while a malformed Dialogue row refuses (content).
+22:        case badDialogueFieldCount(line: Int)
+134:                    let (cue, report) = try parseDialogue(String(line.dropFirst(9)), fields: eventFields, line: lineNo, index: cues.count + 1)
+193:    static func parseDialogue(_ body: String, fields: [String], line: Int, index: Int) throws -> (SubtitleCue, OverrideReport?) {
+195:        guard parts.count == fields.count else { throw ParseError.badDialogueFieldCount(line: line) }
+## ASSParser.swift: Format
+5:/// via their own Format), [Events] (Format + Dialogue; Comment rows skipped).
+18:        case missingEventsFormat(line: Int)
+19:        case dialogueBeforeFormat(line: Int)
+94:        var haveEventFormat = false
+129:                        throw ParseError.missingEventsFormat(line: lineNo)
+131:                    haveEventFormat = true
+133:                    guard haveEventFormat else { throw ParseError.dialogueBeforeFormat(line: lineNo) }
+165:        guard !fields.isEmpty else { return .skipped(reason: "no style Format") }
+## ASSParser.swift: hasPrefix("dialogue:")
+132:                } else if lowered.hasPrefix("dialogue:") {
+## ASSParser.swift: missingEventsSection
+17:        case missingEventsSection
+144:        guard sawEvents else { throw ParseError.missingEventsSection }
+## SRTParser.swift: static func parse
+28:    public static func parse(_ content: String) throws -> [SubtitleCue] {
+70:    static func parseTiming(_ line: String, line number: Int) throws -> (Double, Double) {
+83:    static func parseTimestamp(_ s: String) -> Double? {
+## VTTParser.swift: parseThrowing
+134:    public static func parseThrowing(_ text: String) throws -> [SubtitleCue] {
+## CueOutputEvent definition
+11:public enum CueOutputEvent: Equatable, Sendable {
+## extradata / packet / ReadOrder in GorAVSubtitles (expect NOT_FOUND)
+/tmp/bridge-new/snapshots/LATEST/gorav/Sources/GorAVSubtitles/VTTParser.swift:122:    /// Mirrors SRTParser.parse, with the Result form named by the packet.

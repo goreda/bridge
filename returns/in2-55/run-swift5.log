@@ -1,0 +1,21 @@
+PASS new counter is at zero
+PASS first frame yes: line with zero-copy=yes | Optional("[gorav] decode vt zero-copy=yes reason=none")
+PASS line equals the formatter output byte for byte
+PASS second frame: nil
+PASS third frame (cpu, with a reason): still nil, no second line
+PASS counters exact after three frames (2 zero-copy, 1 cpu)
+PASS first frame no: line with zero-copy=no and the token reason | Optional("[gorav] decode vt zero-copy=no reason=vt-native-payload-refused")
+PASS a later zero-copy frame does not print a second line
+PASS counters exact (1, 1)
+PASS first frame no with nil reason: default placeholder none
+PASS reason is passed through unchanged, even with zero-copy yes
+PASS empty reason is passed through, not replaced
+PASS reset clears both counters
+PASS after reset the first frame emits a line again (this time no) | Optional("[gorav] decode vt zero-copy=no reason=vt-unavailable-platform")
+PASS and only that first frame
+PASS reset twice in a row is the same as once: next frame emits
+PASS mixed run of 10 frames: 6 zero-copy, 4 cpu, exactly one line | 6,4,1
+PASS 10000 frames: counts add up (6666 zero-copy, 3334 cpu), one line
+
+TOTAL checks=18 passed=18 failed=0
+ALL PASS
