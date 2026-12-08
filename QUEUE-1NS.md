@@ -13,11 +13,11 @@ Base note (parent ruling 2026-12-08 12:27): the published rev9 (sha256 5d5908b2.
 
 | Rank | Row | What | Packet |
 | --- | --- | --- | --- |
-| 1 | 1ns-74 | reproduce the audio seek(0) re-decode difference for five codecs on Linux (backlog G-017, read-only) | packets/dia-20261207-1415/1ns-74/TASK.md |
-| 2 | 1ns-75 | classify the three layer_check WARN lines of in2-50, real edge or table gap (backlog G-040e, read-only) | packets/dia-20261207-1415/1ns-75/TASK.md |
-| 3 | 1ns-46 | compile-risk review of the ported camera checks (A1, WL-15) | packets/dia-20261207-1415/1ns-46/TASK.md |
+| 1 | 1ns-46 | compile-risk review of the ported camera checks (A1, WL-15) | packets/dia-20261207-1415/1ns-46/TASK.md |
 | - | 1ns-34 | CLOSED by owner decision 2026-12-07 17:27; do not start | packets/dia-20261207-1415/1ns-34/TASK.md |
 | - | 1ns-22 | BLOCKED on architect ruling WL-14; do not start | packets/dia-20261207-1415/1ns-22/TASK.md |
+
+Returned and decided 2026-12-08 15:45 (G1069, G1070): 1ns-74 (seek(0) reproduction) and 1ns-75 (WARN classification), see returns/DESK-DECISIONS-20261208-1545b.md.
 
 Returned and decided 2026-12-08 15:20 (G1067, G1068): 1ns-71 (rev10) and 1ns-72, see returns/DESK-DECISIONS-20261208-1520.md. Base from now on: rev10-desk1.
 

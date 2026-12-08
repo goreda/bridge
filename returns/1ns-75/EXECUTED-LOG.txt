@@ -1,0 +1,17 @@
+1ns-75 executed log, 2026-12-08 UTC, Linux. Read-only; layer_check not run.
+1. git fetch origin; checkout ff37ec0d (bridge head at delegation).
+2. READ packets/dia-20261207-1415/1ns-75/TASK.md (done-when lines).
+3. READ returns/in2-50/README.md + run-off.log: three WARN lines at Package.swift
+   :14/:50/:172, option --read-plugin-binary off, F4 left undecided (quoted in card).
+4. READ returns/in2-44/layer_check.py (r5): FAIL rule line 355 (strict >), r3.2 exempt
+   kinds, r3.2 unmapped-library WARN, LAYER-MAP mode notes, r4 F4 note.
+5. READ LAYER-MAP.md (layers + target map line).
+6. grep -n over gorav-headers-48ebddc/Package.swift (235 lines): all 12 mention lines
+   for the three targets (:9,:13,:14,:17,:50,:51,:53,:54,:57,:144,:171,:172);
+   non-exempt dependents only :51 (BridgeVTDecode->BridgeDemux) and :171
+   (GorAVPlaybackCore->StereoLookNativeContract).
+7. grep -rn '^import ' in the three target dirs: Foundation only (10 files, READ).
+   PixelEvidence.swift:3 header names ImageIO+CoreGraphics (Darwin-only system
+   frameworks, comment prose, not target edges).
+8. Thickness: wc -l on the three targets' files (113 lines total).
+No writes outside returns/1ns-75/. No NOT_FOUND items: every search hit.
