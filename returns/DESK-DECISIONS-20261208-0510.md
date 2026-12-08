@@ -1,0 +1,9 @@
+# Desk decisions, G1039 (1ns-50) and G1040 (1ns-42), 2026-12-08 ~05:10 (decision only; goreda integrates)
+Mirror: returns/1ns-50/B4-REVIEW-R2.md (sha256 64e337ee...) and returns/1ns-42/IN2-REVIEW-4.md (sha256 37b103d5...) from the entry downloads on the 1ns bridge page; each sha256 equals the entry value. Secret scan clean.
+
+| Row | Decision | Notes |
+| --- | --- | --- |
+| 1ns-50 | INTEGRATE as a partial settlement | Settled from the public 48ebddc headers tree: the open-intent-dispatch-tests target name and path already exist in Package.swift (:11-12), so a port with that name duplicates it; no Sources/ path and no DummyView.swift. Not settled: openIntentLocal/openIntentRouted at 48ebddc (zero declarations visible), and files 1..12 and the count. Those need the full gorav tree, which is not on the public bridge, so they go to the internal lane. |
+| 1ns-42 | INTEGRATE | 53 of 53 sums OK across in2-41..45, PASS counts equal README claims, no print/Date/ProcessInfo/FileManager code in product files, 18 of 18 in2-43 product hashes equal FILE-LIST. One finding, re-checked by the desk: in2-40/product SeekLandingStateMachine.swift is f9c1ff63 (the in2-37 version, as in2-40 FILE-LIST says); in2-43 holds 4e991b5c (in2-39/seek). The desk rule already stands: in2-43 replaces the in2-40 list. Take the seek machine from in2-43; in2-40/product is evidence only. Related: 1ns-37 and 1ns-39 flagged the same stale name; in2-49 (parked) covers the stale line 5 comment. |
+
+Queues: 1ns open = 1ns-44 (A1, WL-8 and WL-34 defaults), 1ns-45 (REACH audit 3, unparked), 1ns-46 (A1, WL-15). Three open, at the cap. 1ns-43 parked, 1ns-22 blocked on WL-14, 1ns-34 closed, 1ns-49 parked (private source, local only). in2 unchanged: in2-46, in2-47 (A1), in2-48 open; no new in2 packet (gate: 17 uncalled returns, limit 5).
