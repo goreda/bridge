@@ -13,11 +13,12 @@ Base note (parent ruling 2026-12-08 12:27): the published rev9 (sha256 5d5908b2.
 
 | Rank | Row | What | Packet |
 | --- | --- | --- | --- |
-| 1 | 1ns-80 | aac, mp3, opus head digests: decoder or harness, measurement (G-017 part d) | packets/dia-20261207-1415/1ns-80/TASK.md |
-| 2 | 1ns-81 | second-reader review of in2-55..58 | packets/dia-20261207-1415/1ns-81/TASK.md |
-| 3 | 1ns-46 | compile-risk review of the ported camera checks (A1, WL-15); never staffed by the lab as of 1ns-76 | packets/dia-20261207-1415/1ns-46/TASK.md |
+| 1 | 1ns-82 | aac in m4a: why -ss 0 differs from the plain decode, measurement and read card (G-017 part e) | packets/dia-20261207-1415/1ns-82/TASK.md |
+| 2 | 1ns-46 | compile-risk review of the ported camera checks (A1, WL-15); never staffed by the lab as of 1ns-76 | packets/dia-20261207-1415/1ns-46/TASK.md |
 | - | 1ns-34 | CLOSED by owner decision 2026-12-07 17:27; do not start | packets/dia-20261207-1415/1ns-34/TASK.md |
 | - | 1ns-22 | BLOCKED on architect ruling WL-14; do not start | packets/dia-20261207-1415/1ns-22/TASK.md |
+
+Returned and decided 2026-12-08 17:15 (G1075, G1076): 1ns-80 (digest harness test) and 1ns-81 (second reader in2-55..58), see returns/DESK-DECISIONS-20261208-1715.md.
 
 Returned and decided 2026-12-08 16:45 (G1073, G1074): 1ns-78 (aac flush state) and 1ns-79 (mp3 variation), see returns/DESK-DECISIONS-20261208-1645.md.
 

@@ -1,0 +1,8 @@
+105f9fe6af259bdc3654970adaa19d4d2134d914eaf20527fe0803777989f188  ./README.md
+70932b47b1943165ffa2a3461ae7339ca855f9035aed35bb59349b401755bbcc  ./Sources/gorav-heat-compare/ThermalDiag.swift
+125eb0c148e21e32dac4668a8be7382228b7c1c51cad225dfa36191f611c8fe2  ./Sources/gorav-heat-compare/main.swift
+b0e531a5c3b0b566ce3bc8f2f59e71addecd540a5320e2a15382c4fd11a2d7a7  ./Tests/gorav-heat-compare-tests/main.swift
+9db44b3aa146c491376a2b69cda562cdee472e7614e433a24ad93e7286ac1c54  ./example-output.txt
+c8e874914f565513a0e4cd0691e98bda9cf71b5392f53f3de220fba4f4b64041  ./grep-evidence.txt
+e49301b9203a47cfe85f4ee8569ef4749bb164caf593203a2bd2833e120d482f  ./log-swift5.txt
+e49301b9203a47cfe85f4ee8569ef4749bb164caf593203a2bd2833e120d482f  ./log-swift6.txt
