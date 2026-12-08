@@ -1,0 +1,57 @@
+--- a/README.md (G1037 shipped)
++++ b/README.md (1ns-52)
+@@ -17,8 +17,9 @@
+ - Hushu v7, frozen, untouched, in `vendor/hushu-v7` (core `hushu_v7.py`
+   byte-identical to the frozen v7). Final settings: NMF (N=4096, hop 1024,
+   K=48, noise estimate x1.5, 2nd-percentile floor), floor -35 dB, 3-frame
+-  gain smoothing, copy-consistent masking above the SBR patch when one is
+-  detected (`--sbr auto`), output level matched to the input.
++  smoothing of the noise-floor power estimate (5 bins x 3 frames; the gain
++  itself is not smoothed over frames), copy-consistent masking above the
++  SBR patch when one is detected (`--sbr auto`), output level matched to the input.
+ - Run it: `python3 vendor/hushu-v7/hushu_v7.py input.wav output.wav`
+ - v7 is the only configuration with final settings. Everything below is
+   experimental.
+@@ -28,15 +29,21 @@
+ harness (`hushu_lab/bench/`), and candidate stages. Status as of 2026-12-08,
+ all measured on the bench (Linux-only timings), decisions by ear pending:
+ - `transient_restore` (batch): add-back of what v7 removes around detected
+-  hits, 2-8 kHz. Passes synthetic + alizadeh; pirniyakan attack still -1.85 dB.
++  hits, 2-8 kHz. Passes synthetic (loud/medium/ghost within the 0.5 dB
++  rule; the roll class at -0.76 dB is outside it) and alizadeh; pirniyakan
++  attack still -1.85 dB.
+ - `hit_detect` + `transient_restore_hd`: causal detector + restore (46 ms
+   lookahead). Fixes the old causal variant's false-fires on loud flat hiss
+   (pirniyakan gap 0.0 vs +12.09 dB). Stroke-class estimator broken (unused).
+-  Python cost ~10-18% of a core; a C port target, not a ship candidate.
+-- `nmf_perc`: v7-line NMF with per-hit gated band lift. Best v7-line attack
+-  (pirniyakan -0.47 dB) but KNOWN DEFECT (measured 2026-12-08): its gates
+-  leak original-level hiss into gaps (pops up to +38 dB local, gap +0.7 dB on
+-  pirniyakan). Under rework; do not ship.
++  Python cost 15.0-18.7% of a core for the chain incl. v7 (v7 alone
++  7.6-12.0%); a C port target, not a ship candidate.
++- `nmf_perc`: v7-line NMF with per-hit gated band lift. With transient_restore
++  on top (nmf_perc+TR) it gives the best v7-line attack (pirniyakan -0.47 dB;
++  nmf_perc alone is -2.60 dB) but KNOWN DEFECT (measured 2026-12-08): its
++  gates leak original-level hiss into gaps (gap +0.7 dB on pirniyakan; pops
++  up to +38 dB local - figure from an earlier research run, not preserved in
++  any file in this package, so unmeasured as far as this package is
++  concerned). Under rework; do not ship.
+ - `streaming_nmf`: causal live-path NMF, fast enough on Linux, fails ghost
+   hits (-6.8 dB synthetic). Research direction, not a candidate yet.
+ - `transient_restore_causal`: superseded by transient_restore_hd.
+@@ -60,9 +67,12 @@
+ alone anymore; a candidate must also pass the probes and a listening check.
+ 
+ ## The bench
+-`./run_mac.sh` (semi-synthetic set, no audio needed) or
++`./run_mac.sh` (semi-synthetic set, no audio needed; writes a
++synthetic-bed-only results table) or
+ `./run_mac.sh /path/to/clip1.wav /path/to/clip2.wav` to add real-recording rows
+-from your own files. `run_bench_combined.py` runs every candidate in one
++from your own files. NOTE: the shipped `results.md`/`results.csv` were
++produced WITH the owner's two clips (real-hiss bed); a no-argument run does
++NOT reproduce them - it writes the synthetic set on a fully synthetic bed only. `run_bench_combined.py` runs every candidate in one
+ session. Results so far: `results.md` (v7/TR baseline), `results_combined.md`
+ (all pool candidates + negatives + module-order recommendation).
+ Pass/fail machine for the live path: a base-model Apple silicon laptop
