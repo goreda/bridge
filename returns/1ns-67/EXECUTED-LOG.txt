@@ -1,0 +1,10 @@
+1ns-67 executed log (Linux, g++ -std=c++17 -O2), 2026-12-08 UTC
+EDIT: hit_detect.cpp + transient_restore_hd.cpp frame loops -> stream-locked grid (off = hp - clock_%hp); test_block_carry.cpp added; CMake registered.
+BUILD+CTEST rev9: 12/12 PASS (incl. test_noalloc 1ns-54 counting test, test_block_carry). Fresh-extract package verify: SHA256SUMS OK, rebuild, 12/12.
+(1) sched grid rev9: 4 chunks (seeds 1000-1005/1005-1010/1010-1015/1015-1020) + ghost: 220/220 x4 + 22/22 = 902/902 cells identical to uniform 8192 (audio + TR detections exact).
+    rev8 baseline (sched_rev8_check.csv, seeds 1000-1001): audio identical in all 88 cells, detections NOT (0 or 18 of 19 at small blocks, time wobble elsewhere) — TR audio inert, see REPORT.
+(2) multiples grid rev8 vs rev9, blocks {128,4096,8192}: 4 chunks x 180 = 720/720 cells audio byte-identical AND detection lists exactly equal.
+(3) first hit at 441/1000 == reference onset, exact (test + sched grid).
+(5) delay 4096 unchanged (test).
+(c) rev9 hit_detect detections re-run on the 1ns-66 signal set (harness66 grid+ghost, 738 runs): differ from rev8 only at non-multiples of 128 (32/100/127/129/441/1000: 82/82; 128/4096/8192: 0/82). sha256 pairs in differs_from_rev8.csv.
+TR-inertia check (dbg2): TR chain out == hit_detect out + 2048 delay, max abs diff 0.0, rev8 and rev9.
