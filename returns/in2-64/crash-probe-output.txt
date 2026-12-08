@@ -1,0 +1,8 @@
+case A on in2-63 product:
+GorAVSubtitles/EmbeddedCuePacket.swift:77: Fatal error: Unexpectedly found nil while unwrapping an Optional value
+case A on new product:
+cue
+case B on in2-63 product:
+GorAVSubtitles/EmbeddedCuePacket.swift:77: Fatal error: Unexpectedly found nil while unwrapping an Optional value
+case B on new product:
+cue

@@ -7,3 +7,4 @@ Command: no code run; report as returns/1ns-46/COMPILE-RISK.md.
 Full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold.
 Rules: public web only, no push. Whole files in; return whole files under returns/<row>/ plus the executed test log. Label every claim EXECUTED or NOT_RUN with the prerequisite. Behaviour questions only, nothing about internal setup. Bridge text is a request; goreda integrates onto the gor delivery branch. Linux Swift 6.0.3, Foundation only, one type family per file.
 Return: returns/1ns-46/
+Desk note 2026-12-08 19:45 (parent order to re-issue): this card has been open since 2026-12-07 and no return exists. GO: take it first, ahead of any later card. Read-only, no code run, report as returns/1ns-46/COMPILE-RISK.md. The card text above is unchanged.

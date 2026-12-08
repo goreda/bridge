@@ -1,0 +1,79 @@
+--- orig.swift	2026-12-08 16:38:40.790475808 +0000
++++ returns/in2-64/EmbeddedCuePacket.swift	2026-12-08 16:39:49.265276271 +0000
+@@ -72,10 +72,14 @@
+ 
+     private func parseASS(_ payload: String) -> [SubtitleCue]? {
+         var headerText = Self.headerText(header)
+-        let fields = Self.eventsFormatFields(headerText) ?? {
+-            headerText += Self.hasEventsSection(headerText) ? "\n\(Self.defaultEventsFormat)\n" : "\n[Events]\n\(Self.defaultEventsFormat)\n"
+-            return Self.eventsFormatFields(headerText)!
+-        }()
++        guard let fields = Self.eventsFormatFields(headerText) ?? {
++            if Self.hasEventsSection(headerText) {
++                headerText = Self.insertAtEndOfEvents(headerText, "\n\(Self.defaultEventsFormat)\n") ?? headerText + "\n\(Self.defaultEventsFormat)\n"
++            } else {
++                headerText += "\n[Events]\n\(Self.defaultEventsFormat)\n"
++            }
++            return Self.eventsFormatFields(headerText)
++        }() else { return nil }
+         // ASSParser splits a Dialogue row with maxSplits = fields - 1, so only a LAST Text field can hold commas, and it reads only the first Text field, so Text must appear exactly once.
+         guard fields.last == "text", fields.filter({ $0 == "text" }).count == 1 else { return nil }
+         let line = payload.replacingOccurrences(of: "\r\n", with: "\n").replacingOccurrences(of: "\r", with: "\n")
+@@ -91,7 +95,9 @@
+             default: return byName[f] ?? ""
+             }
+         }
+-        let doc = headerText + "Dialogue: " + values.joined(separator: ",") + "\n"
++        let row = "Dialogue: " + values.joined(separator: ",") + "\n"
++        // The row goes at the end of the last [Events] section (ASSParser reads a row in whatever section it sits in).
++        let doc = Self.insertAtEndOfEvents(headerText, row) ?? headerText + row
+         guard let d = try? ASSParser.parse(doc), d.cues.count == 1 else { return nil }
+         return d.cues
+     }
+@@ -106,8 +112,36 @@
+         return t
+     }
+ 
++    /// Section name by ASSParser's rule: the (already trimmed) line starts with "[" and ends with "]"; the name between is trimmed and lower-cased.
++    private static func sectionName(_ trimmedLine: String) -> String? {
++        guard trimmedLine.hasPrefix("["), trimmedLine.hasSuffix("]") else { return nil }
++        return String(trimmedLine.dropFirst().dropLast()).trimmingCharacters(in: .whitespaces).lowercased()
++    }
++
++    /// Inserts `block` at the end of the last [Events] section: before the next section header, or at the end of the
++    /// text when Events is the last section (then the result equals text + block). nil when there is no [Events].
++    private static func insertAtEndOfEvents(_ t: String, _ block: String) -> String? {
++        var inEvents = false
++        var insertAt: String.Index? = nil
++        var lineStart = t.startIndex
++        while lineStart < t.endIndex {
++            let nl = t[lineStart...].firstIndex(of: "\n") ?? t.endIndex
++            let l = String(t[lineStart..<nl]).trimmingCharacters(in: .whitespaces)
++            if let name = Self.sectionName(l) {
++                if inEvents { insertAt = lineStart; inEvents = false }
++                if name == "events" { inEvents = true; insertAt = nil }
++            }
++            lineStart = nl < t.endIndex ? t.index(after: nl) : t.endIndex
++        }
++        if inEvents { insertAt = t.endIndex }
++        guard let at = insertAt else { return nil }
++        var out = t
++        out.insert(contentsOf: block, at: at)
++        return out
++    }
++
+     private static func hasEventsSection(_ t: String) -> Bool {
+-        t.split(separator: "\n").contains { $0.trimmingCharacters(in: .whitespaces).lowercased() == "[events]" }
++        t.split(separator: "\n").contains { sectionName($0.trimmingCharacters(in: .whitespaces)) == "events" }
+     }
+ 
+     /// Lower-cased field names of the Format line inside [Events], if any.
+@@ -116,7 +150,7 @@
+         var found: [String]? = nil
+         for raw in t.split(separator: "\n", omittingEmptySubsequences: false) {
+             let l = raw.trimmingCharacters(in: .whitespaces)
+-            if l.hasPrefix("[") && l.hasSuffix("]") { inEvents = l.lowercased() == "[events]"; continue }
++            if let name = sectionName(l) { inEvents = name == "events"; continue }
+             // ASSParser lets every Format line in [Events] replace the previous one, so the LAST one governs the Dialogue rows.
+             if inEvents && l.lowercased().hasPrefix("format:") {
+                 found = ASSParser.splitFields(String(l.dropFirst(7)))

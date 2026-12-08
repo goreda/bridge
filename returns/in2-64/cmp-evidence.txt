@@ -1,0 +1,17 @@
+base orig.swift byte-equal to bridge returns/in2-63/EmbeddedCuePacket.swift
+e6fe2f44efe33b7a0e82ca4bce9b28a75b45cff149e27a6a853613161cbbe0a8  ../../orig.swift
+248509c2156a139d5e002c620dc731037603bb08256cddb93523e46044553827  EmbeddedCuePacket.swift
+diff: +39 -7 lines
+differential (Events-last headers, 1536 cases, old vs new product): IDENTICAL
+test base returns/in2-63/EmbeddedCuePacketTests.swift:
+374ca9a2637ae7e0a3e11fb4507d10932626cd6cabbe9b3526c2ef667c3debe7  /tmp/bridge-new/returns/in2-63/EmbeddedCuePacketTests.swift
+nine inputs:
+ASSParser.swift: OK
+SRTParser.swift: OK
+VTTParser.swift: OK
+SubtitleCue.swift: OK
+SubtitleCueOutput.swift: OK
+SubtitleController.swift: OK
+SubtitleSchedule.swift: OK
+SubtitleTrack.swift: OK
+SubtitlePlan.swift: OK

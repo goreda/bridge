@@ -1,0 +1,16 @@
+FAIL in2-64 (e5b) CHANGED: [Events] followed by another section returns the cue (was [] = F4)
+FAIL in2-64 (e5c) CHANGED: a Format line in the later section does not count, cue correct (was [] = F4)
+FAIL in2-64 (f1) Events in the middle (Styles before, Fonts and Graphics after): cue, style kept
+FAIL in2-64 (f2) Events first, Styles after: cue
+FAIL in2-64 (f4) blank line and ';' comment line at the end of Events, then another section: cue
+FAIL in2-64 (f5) next section header with trailing spaces "[Fonts]   ": cue
+FAIL in2-64 (f5b) next section header with leading spaces and tab: cue
+FAIL in2-64 (f5c) next section header "[ Fonts ]": cue
+FAIL in2-64 (f5d) Events header with trailing spaces "[Events]   " is read as Events by the insertion
+FAIL in2-64 (f6d) two [Events] sections followed by another section: cue
+FAIL in2-64 (f9c) two Format lines, last governs, Events in the middle: cue
+FAIL in2-64 (f10) a Dialogue row in the header (in Events and in Fonts) is dropped, the packet's row is the only cue
+FAIL in2-64 (f11) CHANGED: section "[ Events ]" is Events everywhere: its Format (Text off the end) is read and refused
+FAIL in2-64 (f12) pts and duration pass-through with Events in the middle
+TOTAL PASS 111 FAIL 14
+FAILURES
