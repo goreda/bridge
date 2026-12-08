@@ -1,0 +1,10 @@
+FAIL in2-63 (e1) two Format lines, both end in Text once: the last one governs, cue correct
+FAIL in2-63 (e1b) same two lines in the other order: the last one governs, cue correct
+FAIL in2-63 (e2c) first Format ends in Text, second swaps Text and Style: returns [] (before the fix: a cue whose lines were ["Default"], the style name as text)
+FAIL in2-63 (e2d) same, comma-free payload: returns []
+FAIL in2-63 (e4) first Format has Text off the end, last is standard: cue correct (was [])
+FAIL in2-63 (e6) three Format lines, last ends in Text once: cue
+FAIL in2-63 (e7b) first names Text twice, last once and last: cue (the last governs)
+FAIL in2-63 (e9) header Dialogue row between two Format lines is dropped, last Format governs
+TOTAL PASS 93 FAIL 8
+FAILURES

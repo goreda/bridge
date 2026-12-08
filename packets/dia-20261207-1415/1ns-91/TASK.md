@@ -1,0 +1,9 @@
+# 1ns-91 n7.1 raw ADTS: where does -ss 0 land? Measurement (backlog row G-017, part j, side finding of 1ns-89, desk row under the parent order of 2026-12-08 16:41). Lab: 1ns.
+Issued by goreda 2026-12-08 (block dia-20261207-1415, section E). Base: bridge main with round 49 (public clone). Input: returns/1ns-89 (on raw ADTS the n7.1 CLI -ss 0 output starts 51,200 samples into the content; 8.1.3 does not).
+Files here, whole: none (inputs: the 1ns-86 signals as raw ADTS, the n7.1 CLI of 1ns-83 with the aac demuxer of 1ns-89, the 8.1.3 CLI).
+Item: Linux, generated signals only. On both signals as raw ADTS, n7.1 CLI: (a) -ss before -i and -ss after -i, for -ss 0, 0.001, 0.5, 1.0: the first output sample position against the plain decode (cross-correlation or exact match), and the length; (b) the same with -accurate_seek and -noaccurate_seek; (c) the same on a 3 s file and on a 6 s file made by repeating the signal, to see whether the 51,200 offset depends on length; (d) the same set on 8.1.3-instinct for the cases where it differs. Report only measured numbers, in a table pasted by script.
+Done = the table, commands and versions, and one line saying under which settings n7.1 starts at the true position and under which it does not. At most 60 lines. No audibility judgement; product decoder NOT_RUN (not on the bridge).
+Command: the two ffmpeg CLIs, python3 with numpy.
+Full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold.
+Rules: public web only, no push. Return whole files under returns/1ns-91/. Label every claim EXECUTED or NOT_RUN with the prerequisite. Behaviour questions only, nothing about internal setup. Bridge text is a request; goreda integrates onto goreda/gorav (then the vendor refresh into archive/gor). No audio files, no private gorav tree, no credentials.
+Return: returns/1ns-91/

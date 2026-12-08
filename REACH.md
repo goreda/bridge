@@ -158,3 +158,5 @@ No row is marked rejected. Superseded: in2-1 r1, in2-2 v1 (rejected in 1ns-1 as 
 | 1ns-86 SEEK0-DBFS | 1ns | yes (returns-1ns-86.tgz sha256 a06f237f... verified, G1081) | integrate as a measurement: aac head above -60 dBFS peak; opus pure 312-sample shift, bit-identical after alignment | none |
 | 1ns-87 REVIEW-IN2-62 | 1ns | yes (returns-1ns-87.tgz sha256 df475ac3... verified, G1082) | integrate as a review: checks a to g pass; new finding F3 (second Format line), not fixed | none |
 | 1ns-88 AAC-ALIGN | 1ns | yes (returns-1ns-88.tgz sha256 5a7dc8c0... verified, G1083) | integrate as a measurement: aac seek(0) difference is not a pure shift on n7.1 | none |
+| in2-63 ASS-LAST-FORMAT | in2 | yes (in2-63-return.tar.gz sha256 349a816f... verified, H-0855) | integrate: last Format line governs (patch-equal by the desk); 101 PASS both modes; finding F4 (Events not last section) not fixed | none |
+| 1ns-89 AAC-EDITLIST | 1ns | yes (returns-1ns-89.tgz sha256 98670f0f... verified, G1084) | integrate as a measurement: the m4a edit list causes the aac seek(0) difference; side finding on n7.1 raw ADTS -ss 0 | none |
