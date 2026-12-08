@@ -1,0 +1,85 @@
+PASS ass lines
+PASS ass style
+PASS ass pts passthrough
+PASS ass end = pts+duration
+PASS ass nil header uses standard format
+PASS ass header with reordered Format (Text last)
+PASS ass override tags stripped
+PASS ass override-only text -> []
+PASS ass truncated line -> []
+PASS ass empty text -> []
+PASS ass dialogue rows in header ignored
+PASS ass multi-line payload -> []
+PASS srt lines
+PASS srt pts passthrough
+PASS srt end
+PASS srt styleName nil
+PASS srt CRLF payload
+PASS srt inline tag kept verbatim
+PASS srt blank-line payload compacted
+PASS srt whitespace-only -> []
+PASS vtt lines
+PASS vtt pts passthrough
+PASS vtt end
+PASS vtt payload with arrow -> []
+PASS vtt header nil ok
+PASS ass empty -> []
+PASS srt empty -> []
+PASS vtt empty -> []
+PASS ass invalid utf8 -> []
+PASS srt invalid utf8 -> []
+PASS vtt invalid utf8 -> []
+PASS ass lone continuation -> []
+PASS srt lone continuation -> []
+PASS vtt lone continuation -> []
+PASS ass zero duration -> []
+PASS ass negative duration -> []
+PASS ass NaN pts -> []
+PASS ass infinite duration -> []
+PASS ass sub-centisecond duration kept exact
+PASS ass negative pts passes through
+PASS srt zero duration -> []
+PASS srt negative duration -> []
+PASS srt NaN pts -> []
+PASS srt infinite duration -> []
+PASS srt sub-centisecond duration kept exact
+PASS srt negative pts passes through
+PASS vtt zero duration -> []
+PASS vtt negative duration -> []
+PASS vtt NaN pts -> []
+PASS vtt infinite duration -> []
+PASS vtt sub-centisecond duration kept exact
+PASS vtt negative pts passes through
+PASS default slot primary, content id 0, cueIndex 1
+PASS custom slot/content id carried
+PASS pure: same input same output
+PASS in2-60 (b) Text last: cue returned with commas and \N intact
+PASS in2-60 (b) Text last: style, pts and end
+PASS in2-60 (b) Text last, short Format (4 fields): cue returned
+PASS in2-60 (b) Text last, Text is the only extra field after Start and End
+PASS in2-61 (a1) CHANGED: Text in middle + comma in text returns []
+PASS in2-61 (a1b) CHANGED: Text in middle, comma-free text also returns [] (the rule looks at the Format line, not the text)
+PASS in2-61 (a3) CHANGED: Text first, comma-free text returns []
+PASS in2-60 (a4) Text first + comma in text returns [] (unchanged result, now by the Format rule)
+PASS in2-61 (a5) Text second of three returns []
+PASS in2-61 (a6) Format without a Text field returns []
+PASS in2-61 (a7) Text-last Format with the same other fields still returns the cue
+PASS in2-61 (a8) Format keyword case does not matter: "text" last returns the cue
+PASS in2-61 (a9) refusal gives no partial events
+PASS in2-60 (c) [Events] section without a Format line: standard Format used
+PASS in2-60 (c) header with no [Events] section: standard Format used
+PASS in2-60 (c) header Format line outside [Events] is not used
+PASS in2-60 (c) empty header data: standard Format used
+PASS in2-60 (c) header with invalid UTF-8: standard Format used
+PASS in2-62 (d1) CHANGED: Text twice, Text last, comma in text returns []
+PASS in2-62 (d2) CHANGED: Text twice, Text last, comma-free text returns []
+PASS in2-62 (d4) Text twice, Text not last returns []
+PASS in2-62 (d4b) Text twice, Text not last, comma-free text returns []
+PASS in2-62 (d5) Text once and last still decodes with commas
+PASS in2-62 (d6) TEXT twice (upper case) returns []
+PASS in2-62 (d6b) Text and text (mixed case) returns []
+PASS in2-62 (d7) Text twice in a Format of only Start, End, Text, Text returns []
+PASS in2-60 (d3) duplicate Start field: cue returned, pts/duration pass-through (unchanged)
+PASS in2-62 (d8) a Text twice header does not affect the fallback: nil header still decodes
+TOTAL PASS 83 FAIL 0
+ALL PASS
