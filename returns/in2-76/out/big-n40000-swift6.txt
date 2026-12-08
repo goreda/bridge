@@ -1,0 +1,6 @@
+T|B01 | SubtitleSchedule(cues:) n=40000 disjoint cues | issues=0 | 0.922s
+T|B02 | SubtitlePlan(track:) n=40000 | findings=0 | 0.932s
+T|B03 | SubtitlePlanContentID n=40000 | a2b78b9c277722cf | 0.001s
+T|B04 | controller.selectPrimary n=40000 | #20001 | 0.928s
+T|B05 | overlay x1000 at mid n=40000 | hits=1000 | 0.059s
+T|B06 | controller.activeCue x1000 at mid n=40000 | hits=1000 | 0.060s

@@ -1,0 +1,5 @@
+1ns-113 EXECUTED LOG (read-only; bridge main f12ffd63; Swift NOT_RUN)
+1. grep -rn av_seek_frame across snapshots/2ddfc14e .../GorAVFFmpegAdapter/: 4 call sites (FFmpegSoftwareAudioDecoder.swift:616; FFmpegSoftwareDecoder.swift:419, :1908, :2760) plus comments at FAD:68 and L3AVCoordinator.swift:28.
+2. sed reads: FAD:570-640 (seek function: common = origin + target :592, ticks = floorTicks to audio tb :593, BACKWARD call :616), FAD:470-520 (referenceOrigin: audio start_time :486, video start for muxed profile :487-495, pcm fallback :499-501; headFloorTicks = floorTicks(reference) :513-515), FAD:853-868 (drop predicate pts < headFloorTicks and the D3==D1 comment); FSD:405-420 (checkedOriginSum + call), :1898-1912 (resumePTS), :2748-2765 (seconds Double path); SC:147-165 (floorTicks 128-bit floor division), :222-225 (checkedOriginSum).
+3. Arithmetic for (b): target ticks = 0 (origin = start_time = 0 per in2-75 log headers); first packet pts -5/-23/-7/-21 (in2-75); 0 > each, so NOT at or below.
+NOT_RUN: every Swift compile/test; all claims are source reads of the public snapshot and in2-75's shipped logs.

@@ -1,0 +1,8 @@
+# 1ns-116 does the head floor absorb the landing difference? Arithmetic only. Lab: 1ns. Reading card, no decoder fix.
+Issued by goreda 2026-12-09. Base: bridge main with round 63 (public clone). Reading and arithmetic only; no decoder fix card before 1ns-80 measures the product decoder (parent item 15). Inputs: returns/1ns-113 (c), returns/in2-75 and in2-78 logs (first packet pts and landings per codec), snapshots/2ddfc14e GorAVFFmpegAdapter FFmpegSoftwareAudioDecoder.swift (:593, :616, :637, :663-670, :843-864).
+Item: For ac3, eac3, mp3, opus and aac in mkv (encoder-written, 6 s and 2 s), build a table: target sent to av_seek_frame, landing pts, whether the packet is dropped by the head floor, landingTarget, trim samples computed at :663-670, and the first delivered sample index against the open path. Say per row whether open and seek(0) deliver the same first sample by arithmetic, and which rows depend on facts you cannot see in the public text (name them). End with the one capture point of returns/1ns-109 that would settle each such row.
+Done = one report, at most 80 lines, table first, English, every claim read or arithmetic; Swift NOT_RUN.
+Full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold.
+Issued under block dia-20261209-0040.
+Rules: public web only, no push. Return whole files under returns/1ns-116/. Label every claim EXECUTED or NOT_RUN with the prerequisite. Behaviour questions only, nothing about internal setup. Bridge text is a request; goreda integrates onto goreda/gorav (then the vendor refresh into archive/gor). No audio files, no private gorav tree, no credentials.
+Return: returns/1ns-116/
