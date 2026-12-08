@@ -7,3 +7,4 @@ Command: grep, sed, cat on the clone.
 Full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold.
 Rules: public web only, no push. Return whole files under returns/1ns-98/. Label every claim EXECUTED or NOT_RUN with the prerequisite. Behaviour questions only, nothing about internal setup. Bridge text is a request; goreda integrates onto goreda/gorav (then the vendor refresh into archive/gor). No audio files, no private gorav tree, no credentials.
 Return: returns/1ns-98/
+Desk note 2026-12-08 20:55 (parent ruling): this is the read-only public-text part of R3. The wiring that emits disappeared on the private gorav tree goes to the gor lane (team 2) as its own row; do not claim anything about the private tree.
