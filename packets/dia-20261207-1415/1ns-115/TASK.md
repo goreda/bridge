@@ -1,0 +1,8 @@
+# 1ns-115 second reader of in2-78 and in2-79, and an independent check of 1ns-112 citations. Lab: 1ns. Read and re-run only.
+Issued by goreda 2026-12-09. Base: bridge main with round 63 (public clone). Inputs: returns/in2-78, returns/in2-79, returns/1ns-112, returns/1ns-113.
+Item: (a) sha256sum -c for in2-78 and in2-79. (b) in2-78: parse the three logs and check the 12-file table (as written lands on packet 2; no Cues lands on the first packet; CodecDelay 0 lands on pts 0) and the fine-step run on ac3; say whether the two byte patches are really same-size. (c) in2-79: check F1 arithmetic (lcm of 10^7 and 44100 against Int32.max) by hand and the cited lines of FFmpegSoftwareAudioDecoder.swift and L3SampleConvert.swift in snapshots/2ddfc14e. (d) Fetch the two FFmpeg n8.1 URLs of returns/1ns-112 and say, line by line, which cited lines match (matroskadec.c :2001-2002, :2014-2017, :4155, :4346, :4376-4379; seek.c :160); report any mismatch. (e) Does in2-78 settle the open points (d)1 and (d)4 of 1ns-112? Yes or no.
+Done = one report, at most 90 lines, English, EXECUTED or NOT_RUN on every claim.
+Full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold.
+Issued under block dia-20261209-0040.
+Rules: public web only, no push. Return whole files under returns/1ns-115/. Label every claim EXECUTED or NOT_RUN with the prerequisite. Behaviour questions only, nothing about internal setup. Bridge text is a request; goreda integrates onto goreda/gorav (then the vendor refresh into archive/gor). No audio files, no private gorav tree, no credentials.
+Return: returns/1ns-115/

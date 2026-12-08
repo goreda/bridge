@@ -106,3 +106,5 @@ Queue rule (desk, replaced by block dia-20261207-2335 item 9, 2026-12-07 23:35):
 | 1ns-108, 1ns-109, 1ns-110 | open (cut 2026-12-09 01:25, block dia-20261209-0040) | packets/dia-20261207-1415/ |
 | 1ns-108, 1ns-109, 1ns-110 | returned G1104, G1105, G1106; integrated, see returns/DESK-DECISIONS-20261209-0200.md | |
 | 1ns-111, 1ns-112, 1ns-113 | open (cut 2026-12-09 01:55, block dia-20261209-0040) | packets/dia-20261207-1415/ |
+| 1ns-111, 1ns-112, 1ns-113 | returned G1107, G1108, G1109; integrated, see returns/DESK-DECISIONS-20261209-0230.md | |
+| 1ns-114, 1ns-115, 1ns-116 | open (cut 2026-12-09 02:45, block dia-20261209-0040) | packets/dia-20261207-1415/ |

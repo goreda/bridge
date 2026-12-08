@@ -121,3 +121,7 @@ Issued 2026-12-06 20:35: in2-4 (was P4), in2-5, in2-6 (was P5), see the dia-2026
 | returned H-0869, H-0870 | in2-75, in2-77 | see returns/DESK-DECISIONS-20261209-0200.md | |
 | 13 | in2-78 | G-017 isolate the mkv landing cause (measurement; block dia-20261209-0040) | packets/dia-20261207-1415/in2-78/TASK.md |
 | 14 | in2-79 | defect hunt L3SampleConvert and adapter pure logic (block dia-20261209-0040) | packets/dia-20261207-1415/in2-79/TASK.md |
+| returned H-0871, H-0872, H-0873 | in2-76, in2-78, in2-79 | see returns/DESK-DECISIONS-20261209-0230.md | |
+| 15 | in2-80 | fix card F4, F5, F7 of in2-76 (not counted by C9; block dia-20261209-0040) | packets/dia-20261207-1415/in2-80/TASK.md |
+| 16 | in2-81 | defect hunt SubtitleCueDelivery, SubtitleCueOutput, VTTParser | packets/dia-20261207-1415/in2-81/TASK.md |
+| 17 | in2-82 | fix card in2-79 F2 converter accounting (not counted by C9) | packets/dia-20261207-1415/in2-82/TASK.md |

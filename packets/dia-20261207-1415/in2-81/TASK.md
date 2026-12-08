@@ -1,0 +1,8 @@
+# in2-81 defect hunt: SubtitleCueDelivery, SubtitleCueOutput and VTTParser (public snapshot). Lab: in2.
+Issued by goreda 2026-12-09. Base: bridge main with round 63 (public clone). Defect hunt, findings only, nothing applied; not counted by C9. in2-76 left SubtitleCueDelivery and SubtitleCueOutput outside its scope.
+Item: (a) Build the module files named above with the fixed parsers on Linux (list stubs, written from public text only). (b) At least 60 probes: delivery order across a seek, cues starting exactly at the seek target, repeated delivery after reset, duplicate or equal-time cues, empty and huge cue text, NaN and infinite times, VTT with cue settings, notes, no hours, a BOM, CRLF, a missing blank line, overlapping cues, a 100000-cue file. (c) Swift 6 and 5; list crashes, hangs over 5 s, wrong results, mode differences. (d) Each finding: input, expected, actual, file:line, one-line diff proposed and NOT applied. Also answer whether SubtitleTrack.load should route .vtt (in2-76 F9), with the evidence.
+Done = one report (at most 120 lines), program and outputs whole, findings worst first, EXECUTED or NOT_RUN on every claim.
+Full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold.
+Issued under block dia-20261209-0040.
+Rules: public web only, no push. Return whole files under returns/in2-81/. Label every claim EXECUTED or NOT_RUN with the prerequisite. Behaviour questions only, nothing about internal setup. Bridge text is a request; goreda integrates onto goreda/gorav (then the vendor refresh into archive/gor). No audio files, no private gorav tree, no credentials.
+Return: returns/in2-81/
