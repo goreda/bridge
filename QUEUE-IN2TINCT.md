@@ -14,6 +14,7 @@ Every packet carries: full run requested by architect block dia-20261207-1415, f
 
 | Rank | Row | What | Packet |
 | --- | --- | --- | --- |
+| 1 | in2-66 | defect hunt in the public subtitle parsers (executed probes, not counted by C9; parent 20:16) | packets/dia-20261207-1415/in2-66/TASK.md |
 | - | in2-65 | RETURNED 2026-12-08 19:54 (H-0857), decided in returns/DESK-DECISIONS-20261208-2030.md | none |
 | - | in2-64 | RETURNED 2026-12-08 19:42 (H-0856), decided in returns/DESK-DECISIONS-20261208-2000.md | none |
 | - | in2-64 | RETURNED 2026-12-08 19:42 (H-0856), decided in returns/DESK-DECISIONS-20261208-2000.md | none |
