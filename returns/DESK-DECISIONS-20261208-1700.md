@@ -1,0 +1,8 @@
+# Desk rows cut, round 41, 2026-12-08 16:50 (parent order 16:41: labs must not idle). Cards only, no returns this round.
+| Card | Lab | Row | Why it was cut | Counts for C9? |
+| --- | --- | --- | --- | --- |
+| 1ns-80 | 1ns | G-017 part d (new desk row, parent's example) | 1ns-78 and 1ns-79 point away from the decoder core; this measures CLI against PyAV variants to tell decoder from harness. The product decoder is not on the bridge, so the card says NOT_RUN for it. | n/a (measurement) |
+| 1ns-81 | 1ns | review of in2-55..58 (1ns-76 pattern) | second reader on four returns that the desk could not build | n/a (review) |
+| in2-59 | in2 | G-030c gorav-heat-compare | tool plus test host, an executable not a library module; the desk calls it not counted, the card asks the lab to say so if the architect counts it. cpu_system_pct and cpu_temp_c line shapes and the two real log lines are not on the bridge, so the card forbids inventing a log format and uses invented labelled fixtures | desk reading: no (executable tool); ruling needed if disputed |
+Open after this round: 1ns = 1ns-46, 1ns-80, 1ns-81 (3 of 3). in2 = in2-59 (1 of 3).
+Not cut, with cause: G-012 depends on G-010 (team 2); G-006 depends on G-004 (team 2); G-050d waits for team 2's gor half (parent); G-040b1..b4, G-070a/b/c and G-004/005/010/015/016 are team 2; G-022a and other product modules (G-020 pure selection, G-021, G-022b, G-041 pure) are held by the C9 gate; G-030a is a pure formatter module (counts). A second in2 non-counting row was not found in the backlog: every remaining in2 row either adds a product module or needs a private tree.

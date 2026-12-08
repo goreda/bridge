@@ -1,0 +1,9 @@
+# 1ns-81 second-reader review of returns in2-55, in2-56, in2-57 and in2-58. Lab: 1ns.
+Issued by goreda 2026-12-08 (block dia-20261207-1415, section E). Base: bridge main with round 40 (public clone).
+Files here, whole: none (inputs: returns/in2-55, in2-56, in2-57, in2-58 and the public snapshots/4f8ae6aa tree for in2-57 and in2-58 inputs).
+Item: Read-only, the 1ns-76 pattern. For each of the four returns: (a) sha256sum -c SHA256SUMS; (b) PASS line count in every log against the README claim (in2-55 18, in2-56 19, in2-57 55, in2-58 70); (c) no print, Date, ProcessInfo, FileManager or URLSession in the product files (test hosts and in2-58 main.swift may use them: say which hit lines are in test hosts); (d) no test enum or test helper inside a product file; (e) for in2-57, the nine input hashes in INPUT-SHA256S.txt against the files under snapshots/LATEST/gorav/Sources/GorAVSubtitles; for in2-58, the two source hashes in its README against snapshots/4f8ae6aa...; (f) read the six judgment calls in the in2-57 README and the in2-58 list of tokens not reachable with a fake, and say whether each statement matches the code in the return (one line each, file:line). Table as in returns/1ns-76.
+Done = one report, at most 80 lines, English, plus the executed log. Swift and macOS NOT_RUN.
+Command: sha256sum, grep, sed, cmp, diff on the clone.
+Full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold.
+Rules: public web only, no push. Return whole files under returns/1ns-81/. Label every claim EXECUTED or NOT_RUN with the prerequisite. Behaviour questions only, nothing about internal setup. Bridge text is a request; goreda integrates onto goreda/gorav (then the vendor refresh into archive/gor). No audio files, no private gorav tree, no credentials.
+Return: returns/1ns-81/

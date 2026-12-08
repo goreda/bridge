@@ -14,6 +14,7 @@ Every packet carries: full run requested by architect block dia-20261207-1415, f
 
 | Rank | Row | What | Packet |
 | --- | --- | --- | --- |
+| 1 | in2-59 | gorav-heat-compare tool and tests (backlog G-030c); desk reading: not counted by C9 | packets/dia-20261207-1415/in2-59/TASK.md |
 | - | in2-58 | RETURNED 2026-12-08 16:33 (H-0850), decided in returns/DESK-DECISIONS-20261208-1645.md | none |
 | - | in2-55, in2-56, in2-57 | RETURNED 2026-12-08 15:44 to 15:47 (H-0847..H-0849), decided in returns/DESK-DECISIONS-20261208-1620.md | none |
 | - | in2-49, in2-50 | RETURNED 2026-12-07 20:32 (H-0842, H-0843), decided in returns/DESK-DECISIONS-20261208-1530.md | none |
