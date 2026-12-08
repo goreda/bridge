@@ -1,0 +1,4 @@
+Class calibration (block 441, pre 10): strength_db of non-prime detections vs hit recipe. Prime strength 28.9 dB, so deep >= 20.9, medium 12.9..20.9, ghost < 12.9.
+single-scale amplitude scan (both bands scaled together): detections were either about 23-27 dB (deep) or missed; no medium/ghost.
+low x0.05 high x0.3: 11.5-17.3 ; low x0.06 high x0.3: 13.2-18.3 ; low x0.07 high x0.3: 14.5-19.2 (chosen medium)
+low x0.0 high x0.3: 7.0-12.2 (chosen ghost)

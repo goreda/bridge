@@ -1,0 +1,17 @@
+--- orig/include/hushu/hushu.h	2026-12-08 04:35:08.953371679 +0000
++++ work/include/hushu/hushu.h	2026-12-08 04:36:26.513371679 +0000
+@@ -20,6 +20,14 @@
+ extern "C" {
+ #endif
+ 
++/* Live block size limits for hushu_chain_create, as named constants for
++ * hosts that validate before calling create. The core also enforces a
++ * per-stage history limit (see the create comment) which for chains
++ * without transient_restore_hd can be larger than HUSHU_MAX_BLOCK_FRAMES;
++ * this range is the conservative cross-chain guard from the ABI contract. */
++#define HUSHU_MIN_BLOCK_FRAMES 32
++#define HUSHU_MAX_BLOCK_FRAMES 8192
++
+ typedef struct hushu_chain hushu_chain_t;
+ 
+ /* Config text: stages separated by ';', parameters as comma-separated
