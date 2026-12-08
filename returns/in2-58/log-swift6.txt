@@ -1,0 +1,72 @@
+PASS success: no error
+PASS success: returns the URL
+PASS success: title, height, codecs
+PASS argv: -J --no-playlist present, url after --
+PASS argv: height cap in format string
+PASS stdin is /dev/null (reads EOF)
+PASS maxHeight 480: cap in argv
+PASS success: stderr noise with exit 0 is ignored
+PASS success: output split across writes
+PASS process_config: relative executable
+PASS process_config: ./relative executable
+PASS process_config: empty executable
+PASS process_config: timeout 0
+PASS process_config: timeout negative
+PASS process_config: timeout NaN
+PASS process_config: timeout infinite
+PASS process_config: timeout 301
+PASS process_config: nothing was spawned
+PASS bad_url: ftp scheme
+PASS bad_url: no scheme
+PASS cap_invalid: maxHeight 0
+PASS cap_invalid: maxHeight 1081
+PASS cap_invalid: maxHeight negative
+PASS cookies_missing: absent file
+PASS config refusals spawned nothing (still)
+PASS cookies: existing file passes
+PASS cookies: path passed after --cookies
+PASS spawn_failed: absolute path that does not exist
+PASS spawn_failed: file without exec bit
+PASS bad_json: not JSON
+PASS bad_json: empty stdout
+PASS bad_json: JSON array, not object
+PASS bad_json: truncated object
+PASS no_formats: empty object
+PASS no_formats: empty formats list
+PASS no_format_within_cap: only a 2160p video
+PASS no_format_within_cap: cap flag set when a 4k exists beside a 720p
+PASS split formats: video+audio URLs
+PASS exit 1 + stderr -> auth_required
+PASS exit 1 + stderr -> geo_blocked
+PASS exit 1 + stderr -> unsupported_url
+PASS exit 1 + stderr -> network
+PASS exit 1 + stderr -> unavailable
+PASS exit 1 + stderr -> extractor_failed
+PASS exit 1 with empty stderr -> extractor_failed
+PASS non-zero exit wins over valid stdout JSON
+PASS killed by signal (kill -9 self) -> extractor_failed
+PASS error token does not carry stderr text
+PASS stdout_limit: more than 8 MiB on stdout
+PASS stderr_limit: more than 64 KiB on stderr
+PASS big but under the cap: 1 MiB padding inside valid JSON
+PASS timeout: typed token
+PASS timeout: returns promptly (< 3 s)
+PASS timeout: pid files were written
+PASS timeout: background child sleep is gone
+PASS timeout: group leader is gone
+PASS timeout, TERM ignored: typed token
+PASS timeout, TERM ignored: escalates to SIGKILL within 3 s
+PASS timeout, TERM ignored: child is gone
+PASS timeout after printing valid JSON still fails as timeout
+PASS cancel before start: typed token
+PASS cancel before start: nothing spawned
+PASS cancel before start: immediate (< 1 s)
+PASS cancel during run: typed token
+PASS cancel during run: returns long before the timeout (< 5 s)
+PASS cancel during run: background child is gone
+PASS cancelled token stays cancelled on a second call
+PASS fresh token after a cancelled one succeeds
+PASS cancel after completion changes nothing
+PASS 3 repeated timeouts leave no child behind
+TOTAL PASS 70 FAIL 0
+ALL PASS

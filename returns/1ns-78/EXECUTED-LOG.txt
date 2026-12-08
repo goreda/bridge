@@ -1,0 +1,16 @@
+1ns-78 executed log, 2026-12-08 UTC, Linux. Read-only. No gorav tree/code.
+1. Bridge clone /tmp/bridge70 at f3630fff; card packets/dia-20261207-1415/1ns-78/TASK.md.
+2. n7.1 tarball (codeload tag n7.1, fetched for 1ns-77). tar listing: no
+   libavcodec/aacdec.c; decoder under libavcodec/aac/. Extracted aac/,
+   aacsbr*.[ch], aac_defines.h, plus n8.1 counterparts for the version check.
+3. grep -n anchors (n7.1): avcodec.c:365 avcodec_flush_buffers, :392-394
+   ffcodec(avctx->codec)->flush call; aac/aacdec.c:525 flush, :535 memset
+   che->ch[j].saved, :541 ff_aac_usac_reset_state, :2549/:2572 .flush;
+   aac/aacdec.h:223-224 predictor_state, :325 } sbr;; aacdec.c:1345, :1374-1377,
+   :1385 prediction rejected for AAC-LC.
+4. Profile evidence: 1ns-74 EXECUTED-LOG encode line (-c:a aac -b:a 128k);
+   ffprobe /tmp/rt74/gen_aac.m4a: codec_name=aac profile=LC 48000 Hz mono (EXECUTED).
+5. n8.1 comparison (EXECUTED): aac/aacdec.c:556-573 flush body same resets;
+   avcodec.c:408-410 same codec->flush call; n8.1 adds aacdec_usac_mps212.c/h.
+   Region diff: comment/guard drift only.
+6. 1ns-74 inputs used: 3788 diffs in [0, 69127] of 297792, variants A/B identical.

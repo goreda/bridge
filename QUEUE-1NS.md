@@ -13,11 +13,11 @@ Base note (parent ruling 2026-12-08 12:27): the published rev9 (sha256 5d5908b2.
 
 | Rank | Row | What | Packet |
 | --- | --- | --- | --- |
-| 1 | 1ns-78 | aac state after avcodec_flush_buffers, read card (G-071b) | packets/dia-20261207-1415/1ns-78/TASK.md |
-| 2 | 1ns-79 | mp3 first-frame non-determinism, read card (G-071c) | packets/dia-20261207-1415/1ns-79/TASK.md |
-| 3 | 1ns-46 | compile-risk review of the ported camera checks (A1, WL-15); never staffed by the lab as of 1ns-76 | packets/dia-20261207-1415/1ns-46/TASK.md |
+| 1 | 1ns-46 | compile-risk review of the ported camera checks (A1, WL-15); never staffed by the lab as of 1ns-76 | packets/dia-20261207-1415/1ns-46/TASK.md |
 | - | 1ns-34 | CLOSED by owner decision 2026-12-07 17:27; do not start | packets/dia-20261207-1415/1ns-34/TASK.md |
 | - | 1ns-22 | BLOCKED on architect ruling WL-14; do not start | packets/dia-20261207-1415/1ns-22/TASK.md |
+
+Returned and decided 2026-12-08 16:45 (G1073, G1074): 1ns-78 (aac flush state) and 1ns-79 (mp3 variation), see returns/DESK-DECISIONS-20261208-1645.md.
 
 Returned and decided 2026-12-08 16:20 (G1071, G1072): 1ns-76 (second reader of in2-52/53/54) and 1ns-77 (G-071a opus pre-skip), see returns/DESK-DECISIONS-20261208-1620.md.
 
