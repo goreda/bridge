@@ -1,5 +1,7 @@
 # QUEUE-IN2TINCT
 
+Returned and decided 2026-12-08 15:45 (H-0844..H-0846: in2-52 G-001, in2-54 G-014, in2-53 G-013): see returns/DESK-DECISIONS-20261208-1545.md.
+
 Returned and decided 2026-12-08 15:30 (late, H-0839..H-0843: in2-46..50): see returns/DESK-DECISIONS-20261208-1530.md.
 
 ## Ranked backlog dia-20261207-1415 (goreda, 2026-12-07; supersedes the standing-GO text and the Q1-Q3 table below, which stay as history)
@@ -8,11 +10,12 @@ Every packet carries: full run requested by architect block dia-20261207-1415, f
 
 | Rank | Row | What | Packet |
 | --- | --- | --- | --- |
-| 1 | in2-52 | GorAVLogLines move and log sink seam (backlog G-001, M1a-1; exempt from the gate) | packets/dia-20261207-1415/in2-52/TASK.md |
-| 2 | in2-53 | seek-landing test host, Swift 6 follow-up (backlog G-013) | packets/dia-20261207-1415/in2-53/TASK.md |
-| 3 | in2-54 | SeekTarget relative seek resolution (backlog G-014) | packets/dia-20261207-1415/in2-54/TASK.md |
+| 1 | in2-55 | DecodePathCounter, first-frame decode line rule (backlog G-002) | packets/dia-20261207-1415/in2-55/TASK.md |
+| 2 | in2-56 | PresentSampler and heartbeat line (backlog G-003) | packets/dia-20261207-1415/in2-56/TASK.md |
+| 3 | in2-57 | EmbeddedCueDecoder, subtitle packet to cue, pure (backlog G-060a, ahead of G-022a) | packets/dia-20261207-1415/in2-57/TASK.md |
 | - | in2-49, in2-50 | RETURNED 2026-12-07 20:32 (H-0842, H-0843), decided in returns/DESK-DECISIONS-20261208-1530.md | none |
-| - | G-022a SubtitleStyle | queued behind in2-52..54, not issued (cap) | none |
+| - | G-022a SubtitleStyle, G-050f, G-050d | queued behind in2-55..57, not issued (cap) | none |
+| - | G-040b1..b4 | NOT issued: moves out of the gorav tree, which the in2 lab does not hold; decision with the parent | none |
 | - | next, not issued | RUN5 seek landing pure state machine (audio first frame after seek, muted session, fixtures from RUN5 log values) and subtitle cue timing for M1c (block item 10). Held by the gate: 17 in2 returns sit on the delivery branch without a caller (19 returns, 2 wired), limit is 5. Also waits on the architect's seek landing contract (block 2335 item 6) | none |
 | - | in2-2 MSL | held until goreda's compile check and the fragment-input contract | lanes/in2-2.md |
 

@@ -1,0 +1,27 @@
+--- ../base/main.swift	2026-12-08 12:33:39.381115827 +0000
++++ main.swift	2026-12-08 12:33:59.332325198 +0000
+@@ -1,5 +1,5 @@
+ import Foundation
+-var failures = 0
++nonisolated(unsafe) var failures = 0
+ func check(_ c: Bool, _ n: String, _ d: String = "") { print("\(c ? "PASS" : "FAIL") \(n)\(d.isEmpty ? "" : " | " + d)"); if !c { failures += 1 } }
+ typealias C = SeekTagAdapter.Counters
+ 
+@@ -169,7 +169,7 @@
+     _ = x.adv(.ringResetDone)
+     return x
+ }
+-var table4: [(String, String, String)] = []
++nonisolated(unsafe) var table4: [(String, String, String)] = []
+ func rec4(_ n: String, _ input: String, _ phase: SeekLegPhase) { table4.append((n, input, "\(phase)")) }
+ var r = rearmed()
+ check(r.phase == .rearmedLanding, "fixture machine is in rearmedLanding")
+@@ -243,7 +243,7 @@
+ }
+ let alivePoll = Frame0Poll(tornDown: false, cancelled: false, shown: 0, submitted: 0, nilSubmitIDs: 0, refusalCount: 0, stalePulls: 0)
+ let timeoutFx0: [SeekLegEffect] = [.failSeek(reason: "frame0Timeout")]
+-var table5: [(String, String, String)] = []
++nonisolated(unsafe) var table5: [(String, String, String)] = []
+ func gate5(_ name: String, _ cmp: GatePollComparison?, _ elapsed: Double) -> (SeekLegPhase, [SeekLegEffect]) {
+     var x = gating(cmp); let fx = x.adv(.gatePoll(alivePoll, elapsedSeconds: elapsed))
+     table5.append((name, "gatePoll(\(elapsed))", "\(x.phase)")); return (x.phase, fx)
