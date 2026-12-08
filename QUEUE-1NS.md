@@ -13,12 +13,13 @@ Base note (parent ruling 2026-12-08 12:27): the published rev9 (sha256 5d5908b2.
 
 | Rank | Row | What | Packet |
 | --- | --- | --- | --- |
-| 1 | 1ns-73 | reset the working master to the published rev9 (1ns-68 interface rejected); do this first | packets/dia-20261207-1415/1ns-73/TASK.md |
-| 2 | 1ns-71 | onset refine independent of the block schedule (core rev10), branch from the reset tree | packets/dia-20261207-1415/1ns-71/TASK.md |
-| 3 | 1ns-72 | text fixes E2-E5 in README.md and hushu.h, compiled library byte-identical | packets/dia-20261207-1415/1ns-72/TASK.md |
-| 4 | 1ns-46 | compile-risk review of the ported camera checks (A1, WL-15) | packets/dia-20261207-1415/1ns-46/TASK.md |
+| 1 | 1ns-71 | onset refine independent of the block schedule (core rev10), branch from the reset tree | packets/dia-20261207-1415/1ns-71/TASK.md |
+| 2 | 1ns-72 | text fixes E2-E5 in README.md and hushu.h, compiled library byte-identical | packets/dia-20261207-1415/1ns-72/TASK.md |
+| 3 | 1ns-46 | compile-risk review of the ported camera checks (A1, WL-15) | packets/dia-20261207-1415/1ns-46/TASK.md |
 | - | 1ns-34 | CLOSED by owner decision 2026-12-07 17:27; do not start | packets/dia-20261207-1415/1ns-34/TASK.md |
 | - | 1ns-22 | BLOCKED on architect ruling WL-14; do not start | packets/dia-20261207-1415/1ns-22/TASK.md |
+
+Returned and decided 2026-12-08 12:52 (G1065, G1066): 1ns-73 (master reset to rev9), see returns/DESK-DECISIONS-20261208-1300.md.
 
 Returned and decided 2026-12-08 12:30 (G1063, G1064): 1ns-69 and 1ns-70, see returns/DESK-DECISIONS-20261208-1230.md.
 
