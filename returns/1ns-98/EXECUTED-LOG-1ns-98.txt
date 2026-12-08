@@ -1,0 +1,15 @@
+EXECUTED-LOG 1ns-98 (R3 wiring, read-only)
+Bridge clone /tmp/bridge70 at 1417945082ed786693e5c9612f97e3e90fa61d70.
+Card packets/dia-20261207-1415/1ns-98/TASK.md, 2442 B, sha256 c9a053676d5e8da7... (matches).
+
+EXECUTED (reads and greps only):
+- sha256 of SubtitleCueDelivery.swift at a8153e1a and LATEST/gorav vs returns/in2-66/TENTH-INPUT-SHA256.txt: both c0def67c..., matches the pin.
+- Read in full: SubtitleCueDelivery.swift (89 lines), SubtitleCueOutput.swift (86), SubtitleController.swift (100), SubtitleSidecarSession.swift (153) at a8153e1a.
+- grep -rn 'EmbeddedCuePacket|EmbeddedCueDecoder' over snapshots/*.swift: zero hits (caller not on bridge).
+- SRTParser.swift:40-60 re-read for the per-cue index source (:45,:59); ASSParser.swift:135 re-used from 1ns-97 evidence.
+- EmbeddedCuePacket.swift:38-49 re-used from returns/in2-65 (1ns-97 evidence).
+
+NOT_RUN: everything behavioural. No Swift, no macOS, no compile, no test run; every claim in REPORT-1ns-98.md is a text-level read of public bridge files, prerequisite a Swift run. No claims about the private tree.
+
+Files: REPORT-1ns-98.md, EXECUTED-LOG-1ns-98.txt.
+secret scan: clean

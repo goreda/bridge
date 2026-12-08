@@ -1,0 +1,15 @@
+BEFORE (snapshot ASSParser):
+A Text last (usual file): loaded, 1 cue(s) ["[\"Hello, world\"] style=Default"], styles=["Default:48.0"], playRes=nilxOptional(1080), skipped=[]
+B Text not last, no comma in the text: loaded, 1 cue(s) ["[\"Hello\"] style=Default"], styles=["Default:48.0"], playRes=nilxOptional(1080), skipped=[]
+C Text not last, comma in the text: loaded, 1 cue(s) ["[\"Hello\"] style=world,Default"], styles=["Default:48.0"], playRes=nilxOptional(1080), skipped=[]
+D Text not last, no Dialogue rows: loaded, 0 cue(s) [], styles=["Default:48.0"], playRes=nilxOptional(1080), skipped=[]
+E Fontsize nan: loaded, 1 cue(s) ["[\"Hello\"] style=nil"], styles=["Default:nan"], playRes=nilxOptional(1080), skipped=[]
+F PlayResX 1920.5: loaded, 1 cue(s) ["[\"Hello\"] style=nil"], styles=["Default:48.0"], playRes=nilxOptional(1080), skipped=[]
+
+AFTER (in2-68):
+A Text last (usual file): loaded, 1 cue(s) ["[\"Hello, world\"] style=Default"], styles=["Default:48.0"], playRes=Optional(1920)xOptional(1080), skipped=[]
+B Text not last, no comma in the text: refused, missingEventsFormat(line: 11)
+C Text not last, comma in the text: refused, missingEventsFormat(line: 11)
+D Text not last, no Dialogue rows: loaded, 0 cue(s) [], styles=["Default:48.0"], playRes=Optional(1920)xOptional(1080), skipped=[]
+E Fontsize nan: loaded, 1 cue(s) ["[\"Hello\"] style=nil"], styles=[], playRes=Optional(1920)xOptional(1080), skipped=["line 7 bad fontsize"]
+F PlayResX 1920.5: loaded, 1 cue(s) ["[\"Hello\"] style=nil"], styles=["Default:48.0"], playRes=nilxOptional(1080), skipped=["line 2 bad PlayResX"]
