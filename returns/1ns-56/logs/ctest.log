@@ -1,0 +1,13 @@
+$ ctest (7 cases)
+    Start 4: test_chain
+4/7 Test #4: test_chain .......................   Passed    0.19 sec
+    Start 5: test_detector
+5/7 Test #5: test_detector ....................   Passed    0.44 sec
+    Start 6: test_noalloc
+6/7 Test #6: test_noalloc .....................   Passed    1.16 sec
+    Start 7: test_ref_alignment
+7/7 Test #7: test_ref_alignment ...............   Passed    0.76 sec
+
+100% tests passed, 0 tests failed out of 7
+
+Total Test time (real) =   2.56 sec

@@ -1,0 +1,15 @@
+--- a/src/core/chain.hpp (rev3)
++++ b/src/core/chain.hpp (1ns-56)
+@@ -44,6 +44,12 @@
+     bool has_prepass_ = false;
+     int64_t delay_ = 0;
+     std::vector<std::vector<float>> in_planes_, ref_planes_;
++    // Reference delay line: the last delay_ + block_ input samples per
++    // channel. Each live stage gets the chain input delayed by the sum of
++    // the lookaheads of the live stages BEFORE it (derived from
++    // Stage::lookaheadFrames()), so its reference matches the signal it
++    // sees (1ns-56). Sized in finalize(); process() only memmoves.
++    std::vector<std::vector<float>> ref_hist_;
+ };
+ 
+ } // namespace hushu

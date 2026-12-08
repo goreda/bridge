@@ -1,0 +1,6 @@
+default chain "v7;transient_restore_hd", block 441, 12 s synthetic test signal (hiss + tone + 7 hits), hushu_export
+rev2 build (pristine rev2 tree; rev2 differs from rev1 only in the mac loader files, C++ identical):
+8dcfe98e0433755d2374b205d2f2e58d070dc3f97b3dfcb9df6291114a8f0abe  /tmp/rt54/out_rev2.wav
+1ns-54 build:
+8dcfe98e0433755d2374b205d2f2e58d070dc3f97b3dfcb9df6291114a8f0abe  /tmp/rt54/out_new.wav
+VERDICT: bit-identical
