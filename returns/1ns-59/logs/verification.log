@@ -1,0 +1,83 @@
+== probe_a (PRES=5,10,15,20,25,30,40, block 441) vs 1ns-58 matrix_cells.csv ==
+ghost 5 detected=8 lost_head=5 worst=178 -5.36
+ghost 10 detected=8 lost_head=0 worst=0 -999.00
+ghost 15 detected=8 lost_head=0 worst=0 -999.00
+ghost 20 detected=8 lost_head=0 worst=0 -999.00
+ghost 25 detected=8 lost_head=0 worst=0 -999.00
+ghost 30 detected=8 lost_head=0 worst=0 -999.00
+ghost 40 detected=8 lost_head=0 worst=0 -999.00
+medium 5 detected=8 lost_head=5 worst=178 -5.36
+medium 10 detected=8 lost_head=0 worst=0 -999.00
+medium 15 detected=8 lost_head=0 worst=0 -999.00
+medium 20 detected=8 lost_head=0 worst=0 -999.00
+medium 25 detected=8 lost_head=0 worst=0 -999.00
+medium 30 detected=8 lost_head=0 worst=0 -999.00
+medium 40 detected=8 lost_head=0 worst=0 -999.00
+deep 5 detected=8 lost_head=3 worst=172 -7.57
+deep 10 detected=8 lost_head=0 worst=0 -999.00
+deep 15 detected=8 lost_head=0 worst=0 -999.00
+deep 20 detected=8 lost_head=0 worst=0 -999.00
+deep 25 detected=8 lost_head=0 worst=0 -999.00
+deep 30 detected=8 lost_head=0 worst=0 -999.00
+deep 40 detected=8 lost_head=0 worst=0 -999.00
+-- 1ns-58 published (block 441):
+ghost 5 detected=8 lost_head=5 worst=178 -5.36
+ghost 10 detected=8 lost_head=0 worst=0 -999.00
+ghost 15 detected=8 lost_head=0 worst=0 -999.00
+ghost 20 detected=8 lost_head=0 worst=0 -999.00
+ghost 25 detected=8 lost_head=0 worst=0 -999.00
+ghost 30 detected=8 lost_head=0 worst=0 -999.00
+ghost 40 detected=8 lost_head=0 worst=0 -999.00
+medium 5 detected=8 lost_head=5 worst=178 -5.36
+medium 10 detected=8 lost_head=0 worst=0 -999.00
+medium 15 detected=8 lost_head=0 worst=0 -999.00
+medium 20 detected=8 lost_head=0 worst=0 -999.00
+medium 25 detected=8 lost_head=0 worst=0 -999.00
+medium 30 detected=8 lost_head=0 worst=0 -999.00
+medium 40 detected=8 lost_head=0 worst=0 -999.00
+deep 5 detected=8 lost_head=3 worst=172 -7.57
+deep 10 detected=8 lost_head=0 worst=0 -999.00
+deep 15 detected=8 lost_head=0 worst=0 -999.00
+deep 20 detected=8 lost_head=0 worst=0 -999.00
+deep 25 detected=8 lost_head=0 worst=0 -999.00
+deep 30 detected=8 lost_head=0 worst=0 -999.00
+deep 40 detected=8 lost_head=0 worst=0 -999.00
+
+== probe_b SIGNAL55=1 vs 1ns-55 d1_pre_ms.log (block 441) ==
+5 margin_neg_all=0 worst=845 maxabs=5.109e-05 nbad=425
+10 margin_neg_all=0 worst=624 maxabs=4.524e-05 nbad=425
+12 margin_neg_all=0 worst=536 maxabs=4.828e-05 nbad=423
+15 margin_neg_all=0 worst=404 maxabs=5.503e-05 nbad=423
+20 margin_neg_all=0 worst=183 maxabs=5.836e-05 nbad=426
+25 margin_neg_all=1 worst=-37 maxabs=0.001212 nbad=457
+30 margin_neg_all=1 worst=-258 maxabs=0.004268 nbad=680
+40 margin_neg_all=3 worst=-699 maxabs=0.004731 nbad=1379
+50 margin_neg_all=8 worst=-1140 maxabs=0.03674 nbad=5990
+5 margin_neg_all=0 worst=845 maxabs=5.109e-05 nbad=425
+10 margin_neg_all=0 worst=624 maxabs=4.524e-05 nbad=425
+12 margin_neg_all=0 worst=536 maxabs=4.828e-05 nbad=423
+15 margin_neg_all=0 worst=404 maxabs=5.503e-05 nbad=423
+20 margin_neg_all=0 worst=183 maxabs=5.836e-05 nbad=426
+25 margin_neg_all=1 worst=-37 maxabs=0.001212 nbad=457
+30 margin_neg_all=1 worst=-258 maxabs=0.004268 nbad=680
+40 margin_neg_all=3 worst=-699 maxabs=0.004731 nbad=1379
+50 margin_neg_all=8 worst=-1140 maxabs=0.03674 nbad=5990
+5 margin_neg_all=0 worst=845 maxabs=5.109e-05 nbad=425
+10 margin_neg_all=0 worst=624 maxabs=4.524e-05 nbad=425
+12 margin_neg_all=0 worst=536 maxabs=4.828e-05 nbad=423
+15 margin_neg_all=0 worst=404 maxabs=5.503e-05 nbad=423
+20 margin_neg_all=0 worst=183 maxabs=5.836e-05 nbad=426
+25 margin_neg_all=1 worst=-37 maxabs=0.001212 nbad=457
+30 margin_neg_all=1 worst=-258 maxabs=0.004268 nbad=680
+40 margin_neg_all=3 worst=-699 maxabs=0.004731 nbad=1379
+50 margin_neg_all=8 worst=-1140 maxabs=0.03674 nbad=5990
+-- 1ns-55 log:
+5.0, 441, 8, 0, 845, 5.109e-05, 425
+10.0, 441, 8, 0, 624, 4.524e-05, 425
+11.0, 441, 8, 0, 580, 4.828e-05, 425
+11.4, 441, 8, 0, 563, 4.828e-05, 424
+12.0, 441, 8, 0, 536, 4.828e-05, 423
+15.0, 441, 8, 0, 404, 5.503e-05, 423
+20.0, 441, 8, 0, 183, 5.836e-05, 426
+30.0, 441, 8, 1, -258, 0.004268, 680
+40.0, 441, 8, 3, -699, 0.004731, 1379
