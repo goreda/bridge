@@ -1,0 +1,64 @@
+== new-O run 1
+SubtitleSchedule(cues: 2000, back-to-back, in order): 0.00s issues=26
+SubtitleSchedule(cues: 4000, back-to-back, in order): 0.00s issues=26
+SubtitleSchedule(cues: 8000, back-to-back, in order): 0.00s issues=1529
+SubtitleSchedule(cues: 16000, back-to-back, in order): 0.00s issues=1529
+SubtitleSchedule(cues: 25926, back-to-back, in order): 0.01s issues=4943
+SRTParser.parse of the 1 MB hostile file (1000008 bytes): 25926 cues in 0.32s
+SubtitleSchedule on those cues: 0.01s issues=0
+== new-O run 2
+SubtitleSchedule(cues: 2000, back-to-back, in order): 0.00s issues=26
+SubtitleSchedule(cues: 4000, back-to-back, in order): 0.00s issues=26
+SubtitleSchedule(cues: 8000, back-to-back, in order): 0.00s issues=1529
+SubtitleSchedule(cues: 16000, back-to-back, in order): 0.00s issues=1529
+SubtitleSchedule(cues: 25926, back-to-back, in order): 0.01s issues=4943
+SRTParser.parse of the 1 MB hostile file (1000008 bytes): 25926 cues in 0.32s
+SubtitleSchedule on those cues: 0.01s issues=0
+== new-O run 3
+SubtitleSchedule(cues: 2000, back-to-back, in order): 0.00s issues=26
+SubtitleSchedule(cues: 4000, back-to-back, in order): 0.00s issues=26
+SubtitleSchedule(cues: 8000, back-to-back, in order): 0.00s issues=1529
+SubtitleSchedule(cues: 16000, back-to-back, in order): 0.00s issues=1529
+SubtitleSchedule(cues: 25926, back-to-back, in order): 0.01s issues=4943
+SRTParser.parse of the 1 MB hostile file (1000008 bytes): 25926 cues in 0.32s
+SubtitleSchedule on those cues: 0.01s issues=0
+== new-O run 4
+SubtitleSchedule(cues: 2000, back-to-back, in order): 0.00s issues=26
+SubtitleSchedule(cues: 4000, back-to-back, in order): 0.00s issues=26
+SubtitleSchedule(cues: 8000, back-to-back, in order): 0.00s issues=1529
+SubtitleSchedule(cues: 16000, back-to-back, in order): 0.00s issues=1529
+SubtitleSchedule(cues: 25926, back-to-back, in order): 0.01s issues=4943
+SRTParser.parse of the 1 MB hostile file (1000008 bytes): 25926 cues in 0.32s
+SubtitleSchedule on those cues: 0.01s issues=0
+== old-O run 1
+SubtitleSchedule(cues: 2000, back-to-back, in order): 0.00s issues=26
+SubtitleSchedule(cues: 4000, back-to-back, in order): 0.01s issues=26
+SubtitleSchedule(cues: 8000, back-to-back, in order): 0.03s issues=1529
+SubtitleSchedule(cues: 16000, back-to-back, in order): 0.12s issues=1529
+SubtitleSchedule(cues: 25926, back-to-back, in order): 0.33s issues=4943
+SRTParser.parse of the 1 MB hostile file (1000008 bytes): 25926 cues in 0.32s
+SubtitleSchedule on those cues: 0.33s issues=0
+== old-O run 2
+SubtitleSchedule(cues: 2000, back-to-back, in order): 0.00s issues=26
+SubtitleSchedule(cues: 4000, back-to-back, in order): 0.01s issues=26
+SubtitleSchedule(cues: 8000, back-to-back, in order): 0.03s issues=1529
+SubtitleSchedule(cues: 16000, back-to-back, in order): 0.12s issues=1529
+SubtitleSchedule(cues: 25926, back-to-back, in order): 0.33s issues=4943
+SRTParser.parse of the 1 MB hostile file (1000008 bytes): 25926 cues in 0.31s
+SubtitleSchedule on those cues: 0.33s issues=0
+== old-O run 3
+SubtitleSchedule(cues: 2000, back-to-back, in order): 0.00s issues=26
+SubtitleSchedule(cues: 4000, back-to-back, in order): 0.01s issues=26
+SubtitleSchedule(cues: 8000, back-to-back, in order): 0.03s issues=1529
+SubtitleSchedule(cues: 16000, back-to-back, in order): 0.12s issues=1529
+SubtitleSchedule(cues: 25926, back-to-back, in order): 0.33s issues=4943
+SRTParser.parse of the 1 MB hostile file (1000008 bytes): 25926 cues in 0.31s
+SubtitleSchedule on those cues: 0.33s issues=0
+== old-O run 4
+SubtitleSchedule(cues: 2000, back-to-back, in order): 0.00s issues=26
+SubtitleSchedule(cues: 4000, back-to-back, in order): 0.01s issues=26
+SubtitleSchedule(cues: 8000, back-to-back, in order): 0.03s issues=1529
+SubtitleSchedule(cues: 16000, back-to-back, in order): 0.12s issues=1529
+SubtitleSchedule(cues: 25926, back-to-back, in order): 0.33s issues=4943
+SRTParser.parse of the 1 MB hostile file (1000008 bytes): 25926 cues in 0.32s
+SubtitleSchedule on those cues: 0.33s issues=0

@@ -1,0 +1,23 @@
+EXECUTED-LOG 1ns-99 (second reader of in2-67 / in2-68)
+Bridge /tmp/bridge70 reset to 33d46744d6f8883be61a5e91445686a90ecf6b9a.
+Card packets/dia-20261207-1415/1ns-99/TASK.md, sha256 2419670fd8d9aaa7... (matches).
+
+EXECUTED:
+(a) sha256sum -c returns/in2-67/SHA256SUMS -> 19/19 OK; returns/in2-68/SHA256SUMS -> 18/18 OK.
+(b) Snapshot ASSParser.swift sha256 4c16b99f1e1e... (matches the in2-57 pin).
+T1: patch -p1 in2-67/FIXES.diff on snapshot ASSParser.swift + in2-65 EmbeddedCuePacket.swift:
+    cmp byte-equal to returns/in2-67/ASSParser.swift and returns/in2-67/EmbeddedCuePacket.swift.
+T3: patch -p1 in2-68/ASSParser.diff on snapshot ASSParser.swift: cmp byte-equal to returns/in2-68/ASSParser.swift.
+T4a/T4b: both diffs, both orders: no fuzz, cmp byte-identical,
+    combined sha256 225e91dbdb8c57da145f552f2969ec459bd8371e762194014d41c61004fd0e10 (lab claim matches).
+(c) Read returned in2-68 ASSParser.swift (:116-119, :140, :180, :191-205), in2-67 ASSParser.swift:278,
+    in2-67 EmbeddedCuePacket.swift:39,:43.
+(d) Read ASSParserEdgeTests.swift (54 lines, 28 checks) and ASSParserR2R5R6Tests.swift (84 lines, 74 checks) in full;
+    old-product-asstext-tests.txt TOTAL PASS 14 FAIL 14; old-product-asstests.txt TOTAL PASS 20 FAIL 54.
+(e) Judgment-call items taken from the two READMEs and returns/DESK-DECISIONS-20261208-2130.md rows H-0859 / H-0860.
+
+NOT_RUN: Swift, macOS, any compile or run (no toolchain on this lane; read-plus-patch card).
+All behaviour verdicts are source reads; prerequisite a Swift run.
+
+Files: REPORT-1ns-99.md, EXECUTED-LOG-1ns-99.txt.
+secret scan: clean

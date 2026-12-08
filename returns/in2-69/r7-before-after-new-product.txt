@@ -1,0 +1,10 @@
+# S20 shape: number + timing right after text, no blank line
+  refused: missingBlockSeparator(line: 4)
+# digits-only text line, next line is plain text (real text)
+  parsed 1 cue(s): #1 [room][101][is open]
+# digits-only last text line, then blank, then a normal cue
+  parsed 2 cue(s): #1 [the year][1999] #2 [next]
+# digits line then a timing-looking line (real text shape)
+  refused: missingBlockSeparator(line: 4)
+# normal file
+  parsed 2 cue(s): #1 [hi] #2 [there]

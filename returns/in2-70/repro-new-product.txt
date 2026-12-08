@@ -1,0 +1,10 @@
+# (a) Format: Start, End, Text, Text; text has a comma
+  refused: missingEventsFormat(line: 3)
+# Format: Start, Start, End, Text
+  parsed: #1 1.0-2.0 ["hi"] style=nil
+# Format: Start, End, End, Text
+  parsed: #1 1.0-2.0 ["hi"] style=nil
+# Format: Start, End, Style, Style, Text
+  parsed: #1 1.0-2.0 ["hi"] style=One
+# standard Format
+  parsed: #1 1.0-2.0 ["Hello, world"] style=Default

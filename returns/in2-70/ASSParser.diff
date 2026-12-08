@@ -1,0 +1,11 @@
+--- base/ASSParser.swift	2026-12-08 18:26:49.271546379 +0000
++++ in2-70/ASSParser.swift	2026-12-08 18:28:07.567447226 +0000
+@@ -138,6 +138,8 @@
+                     guard haveEventFormat else { throw ParseError.dialogueBeforeFormat(line: lineNo) }
+                     // A Dialogue row is split with maxSplits = fields - 1, so only a LAST Text field can hold commas; with Text elsewhere the text is cut at the first comma.
+                     guard eventFields.last == "text" else { throw ParseError.missingEventsFormat(line: lineNo) }
++                    // Text must be named exactly once: parseDialogue reads the FIRST column of a name, so a repeated Text used one slice and silently dropped the rest. (A repeated Start or End is left as is: the first column wins, pinned by in2-60 d3.)
++                    guard eventFields.filter({ $0 == "text" }).count == 1 else { throw ParseError.missingEventsFormat(line: lineNo) }
+                     let (cue, report) = try parseDialogue(String(line.dropFirst(9)), fields: eventFields, line: lineNo, index: cues.count + 1)
+                     cues.append(cue)
+                     if let report { overrideReports.append(report) }

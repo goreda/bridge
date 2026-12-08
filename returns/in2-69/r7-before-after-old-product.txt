@@ -1,0 +1,10 @@
+# S20 shape: number + timing right after text, no blank line
+  parsed 1 cue(s): #1 [hello][2][00:00:03,000 --> 00:00:04,000][world]
+# digits-only text line, next line is plain text (real text)
+  parsed 1 cue(s): #1 [room][101][is open]
+# digits-only last text line, then blank, then a normal cue
+  parsed 2 cue(s): #1 [the year][1999] #2 [next]
+# digits line then a timing-looking line (real text shape)
+  parsed 1 cue(s): #1 [the train leaves at][9][00:00:30,000 --> 00:00:40,000 is not a time]
+# normal file
+  parsed 2 cue(s): #1 [hi] #2 [there]

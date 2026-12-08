@@ -1,0 +1,19 @@
+EXECUTED-LOG 1ns-100 (SubtitleSchedule / SubtitlePlan trees)
+Bridge /tmp/bridge70 at 33d46744d6f8883be61a5e91445686a90ecf6b9a.
+Card packets/dia-20261207-1415/1ns-100/TASK.md, sha256 54d671990b36697f... (matches).
+
+EXECUTED:
+(a) find snapshots -name SubtitleSchedule.swift -o -name SubtitlePlan.swift, sha256 of each (16 files).
+Two generations: dd2afbc4 / 74195407 at LATEST/gorav + gorav-d323efd5; 845bf184 / ab71ef74 at the six
+archive/gor/Packages/gorav copies (2ddfc14e, 4f8ae6aa, LATEST/archive, a8153e1a, c050ad2e, e789bae7).
+(b) Read in full: 845bf184 SubtitleSchedule.swift (135 lines, a8153e1a copy) and dd2afbc4 SubtitleSchedule.swift
+(49 lines, LATEST/gorav copy). Complexity and equivalence argued from the text with the line refs in the report.
+(c) grep of returns/in2-57/INPUT-SHA256S.txt: SubtitleSchedule dd2afbc48525765a..., SubtitlePlan 7419540715e11adf...
+(confirms the 1ns-97 input-set note). Read packets/dia-20261207-1415/in2-69/TASK.md incl. the desk note 2026-12-08 21:25.
+ls returns/: in2-69 not present at this head.
+
+NOT_RUN: any compile, run, or measurement. The O(n log^2 n) bound and the equivalence argument are source reads;
+prerequisite a Swift run. in2-69 has not returned, so nothing about its results, only its card.
+
+Files: REPORT-1ns-100.md, EXECUTED-LOG-1ns-100.txt.
+secret scan: clean

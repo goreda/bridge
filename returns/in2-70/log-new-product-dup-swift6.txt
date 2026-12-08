@@ -1,0 +1,21 @@
+PASS in2-70 (d1) 'Start, End, Text, Text' with a comma in the text: refused as missingEventsFormat at the row's line (3)
+PASS in2-70 (d1b) the same without a comma in the text: refused too
+PASS in2-70 (d1c) Text first and last: 'Text, Start, End, Text' refused
+PASS in2-70 (d1d) 'TEXT' and 'text' count as the same name (case-insensitive, as splitFields lowers)
+PASS in2-70 (d2) duplicate Start left as is: 'Start, Start, End, Text' parses, the FIRST Start column wins (1.00-2.00)
+PASS in2-70 (d2b) duplicate End left as is: 'Start, End, End, Text' parses, the FIRST End column wins (1.00-2.00)
+PASS in2-70 (d2c) duplicate Start, End AND Text together: refused because of the Text
+PASS in2-70 (u1) standard Format: cue as before, comma kept in the text
+PASS in2-70 (u2) Format Start, End, Text: cue as before
+PASS in2-70 (u3) duplicate Format and NO Dialogue row: parses, no cues (the check runs at the row, like R2)
+PASS in2-70 (u4) Comment row under a duplicate Format is ignored, no refusal
+PASS in2-70 (u5) duplicate Style column is NOT refused (left as is, reported): first Style column wins
+PASS in2-70 (u6) duplicate Name column is not refused (the parser never reads Name)
+PASS in2-70 (u7) the later good Format fixes the refusal: bad Format, good Format, row: cue
+PASS in2-70 (u8) good Format, then a bad duplicate Format, then a row: refused at the row (line 4)
+PASS in2-70 (u9) a missing field is still reported at the Format line (unchanged): 'Start, Text'
+PASS in2-70 (u10) Text not last is still refused by R2 (in2-68): 'Start, End, Text, Style'
+PASS in2-70 (s1) CHANGED: sidecar .ass with 'Start, End, Text, Text' and a Dialogue row no longer loads (before: loaded, first Text slice, tail dropped)
+PASS in2-70 (s2) sidecar .ass with a standard Format still loads
+TOTAL PASS 19 FAIL 0
+ALL PASS

@@ -1,0 +1,6 @@
+in2-69 addendum 2 (desk note 2026-12-08 21:25, R8 base check).
+Base: my timing and fix are on the pinned file dd2afbc4 (quadratic), full sha256 in schedule-file-sha256s.txt. Fixed result sha256 8648da00... The returned in2-69 SubtitleSchedule.swift replaces dd2afbc4 only.
+845bf184 (snapshots/LATEST/archive/gor/Packages/gorav/Sources/GorAVSubtitles/SubtitleSchedule.swift, same hash in a8153e1a, 2ddfc14e) compiled with the other eight pinned files (EXECUTED, Linux swiftc 6.0.3, language mode 6). It differs in API: issues is capped at the first 64 witnesses and issueTotal carries the exact count. So it cannot be byte-equal to the full list.
+Differential (same 2530 generated lists as in2-69): 845bf184 issues == first 64 of the reference (the snapshot loop) for 2530 of 2530 lists, issueTotal == reference count for 2530 of 2530. 1007 lists have more than 64 reference issues, so the cap is exercised; for 1523 lists issues equals the full reference.
+My SubtitleScheduleTests run on 845bf184: 14 PASS, 10 FAIL, all 10 are the generated-list checks g1-g10, which compare the full list, so they fail by the cap. That is expected from the design, not a wrong answer; the prefix and total comparison above is the right check.
+Not measured: 845bf184 timing (not asked). NOT_RUN: macOS, private tree.

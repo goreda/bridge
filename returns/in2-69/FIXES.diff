@@ -1,0 +1,122 @@
+--- a/SRTParser.swift (snapshot 07091c9c)
++++ b/SRTParser.swift
+@@ -12,7 +12,8 @@
+ /// the timing separator must be exactly " --> " (tabs or other spacing refuse);
+ /// cue indices must be positive integers but monotonic sequence is NOT required
+ /// (accepted deviation: file order is preserved; playback does not depend on
+-/// index order).
++/// index order). A cue number line directly followed by a valid timing line inside
++/// cue text (blank separator missing) is refused as missingBlockSeparator.
+ public enum SRTParser {
+ 
+     public enum ParseError: Error, Equatable {
+@@ -22,6 +23,9 @@
+         case badTimestamp(line: Int)
+         case endNotAfterStart(line: Int)
+         case missingText(line: Int)
++        /// A cue number line followed directly by a timing line inside cue text: the blank
++        /// line between two blocks is missing. line = the number line (1-based).
++        case missingBlockSeparator(line: Int)
+     }
+ 
+     /// Parses whole-document SRT text into cues in file order.
+@@ -50,6 +54,10 @@
+             i += 1
+             var textLines: [String] = []
+             while i < lines.count && !lines[i].trimmingCharacters(in: .whitespaces).isEmpty {
++                // A positive integer line directly followed by a valid timing line is the next block's header, not text: refuse instead of merging two cues.
++                if isPositiveInt(lines[i]), i + 1 < lines.count, (try? parseTiming(lines[i + 1], line: i + 2)) != nil {
++                    throw ParseError.missingBlockSeparator(line: i + 1)
++                }
+                 textLines.append(lines[i])
+                 i += 1
+             }
+--- a/SubtitleSchedule.swift (snapshot 07091c9c)
++++ b/SubtitleSchedule.swift
+@@ -17,6 +17,10 @@
+     public init(cues: [SubtitleCue]) {
+         var found: [Issue] = []
+         var maxStart = -Double.infinity
++        // Overlap search: the old code compared every cue with every earlier cue (O(n^2)).
++        // OverlapIndex returns the same earlier cues, in the same order, in O((1 + k) log n)
++        // per cue (k = the overlaps found). nil when a time is not finite: then the old loop runs.
++        let index = OverlapIndex(cues)
+         for i in 0..<cues.count {
+             // Out-of-order vs the running maximum start, not just the previous
+             // cue: an early cue after several later ones is still flagged.
+@@ -26,9 +30,15 @@
+             maxStart = max(maxStart, cues[i].startSeconds)
+             // Overlap against EVERY earlier cue, not only the adjacent one:
+             // out-of-order input can hide non-adjacent interval intersections.
+-            for j in 0..<i where cues[j].startSeconds < cues[i].endSeconds
+-                    && cues[i].startSeconds < cues[j].endSeconds {
+-                found.append(.overlap(index: cues[i].index, previous: cues[j].index))
++            if let index {
++                for j in index.earlierOverlaps(of: i) {
++                    found.append(.overlap(index: cues[i].index, previous: cues[j].index))
++                }
++            } else {
++                for j in 0..<i where cues[j].startSeconds < cues[i].endSeconds
++                        && cues[i].startSeconds < cues[j].endSeconds {
++                    found.append(.overlap(index: cues[i].index, previous: cues[j].index))
++                }
+             }
+         }
+         self.cues = cues
+@@ -46,4 +56,56 @@
+         }
+         return best
+     }
++
++    /// Max-end segment tree over the cues sorted by start. earlierOverlaps(of: i) lists, in
++    /// ascending order, every j < i with start_j < end_i and start_i < end_j (the old test).
++    private struct OverlapIndex {
++        let starts: [Double]
++        let ends: [Double]
++        let sortedStarts: [Double]
++        let order: [Int]          // sorted position -> cue index
++        let size: Int             // leaf count, a power of two
++        var tree: [Double]        // max end per node, -infinity for padding
++
++        init?(_ cues: [SubtitleCue]) {
++            guard !cues.isEmpty else { return nil }
++            for c in cues where !(c.startSeconds.isFinite && c.endSeconds.isFinite) { return nil }
++            starts = cues.map { $0.startSeconds }
++            ends = cues.map { $0.endSeconds }
++            let s = starts
++            order = Array(cues.indices).sorted { s[$0] < s[$1] || (s[$0] == s[$1] && $0 < $1) }
++            sortedStarts = order.map { s[$0] }
++            var n = 1
++            while n < cues.count { n <<= 1 }
++            size = n
++            var t = [Double](repeating: -Double.infinity, count: 2 * n)
++            for (pos, j) in order.enumerated() { t[n + pos] = ends[j] }
++            var node = n - 1
++            while node >= 1 { t[node] = max(t[2 * node], t[2 * node + 1]); node -= 1 }
++            tree = t
++        }
++
++        func earlierOverlaps(of i: Int) -> [Int] {
++            // Cues whose start is below end_i form a prefix of the sorted order.
++            var lo = 0, hi = sortedStarts.count
++            while lo < hi { let mid = (lo + hi) / 2; if sortedStarts[mid] < ends[i] { lo = mid + 1 } else { hi = mid } }
++            let prefix = lo
++            var found: [Int] = []
++            collect(node: 1, from: 0, to: size, prefix: prefix, above: starts[i], earlierThan: i, into: &found)
++            found.sort()
++            return found
++        }
++
++        private func collect(node: Int, from: Int, to: Int, prefix: Int, above: Double, earlierThan i: Int, into found: inout [Int]) {
++            if from >= prefix || !(tree[node] > above) { return }
++            if to - from == 1 {
++                let j = order[from]
++                if j < i { found.append(j) }
++                return
++            }
++            let mid = (from + to) / 2
++            collect(node: 2 * node, from: from, to: mid, prefix: prefix, above: above, earlierThan: i, into: &found)
++            collect(node: 2 * node + 1, from: mid, to: to, prefix: prefix, above: above, earlierThan: i, into: &found)
++        }
++    }
+ }

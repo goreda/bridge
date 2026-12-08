@@ -1,0 +1,160 @@
+PASS ass lines
+PASS ass style
+PASS ass pts passthrough
+PASS ass end = pts+duration
+PASS ass nil header uses standard format
+PASS ass header with reordered Format (Text last)
+PASS ass override tags stripped
+PASS ass override-only text -> []
+PASS ass truncated line -> []
+PASS ass empty text -> []
+PASS ass dialogue rows in header ignored
+PASS ass multi-line payload -> []
+PASS srt lines
+PASS srt pts passthrough
+PASS srt end
+PASS srt styleName nil
+PASS srt CRLF payload
+PASS srt inline tag kept verbatim
+PASS srt blank-line payload compacted
+PASS srt whitespace-only -> []
+PASS vtt lines
+PASS vtt pts passthrough
+PASS vtt end
+PASS vtt payload with arrow -> []
+PASS vtt header nil ok
+PASS ass empty -> []
+PASS srt empty -> []
+PASS vtt empty -> []
+PASS ass invalid utf8 -> []
+PASS srt invalid utf8 -> []
+PASS vtt invalid utf8 -> []
+PASS ass lone continuation -> []
+PASS srt lone continuation -> []
+PASS vtt lone continuation -> []
+PASS ass zero duration -> []
+PASS ass negative duration -> []
+PASS ass NaN pts -> []
+PASS ass infinite duration -> []
+PASS ass sub-centisecond duration kept exact
+PASS ass negative pts passes through
+PASS srt zero duration -> []
+PASS srt negative duration -> []
+PASS srt NaN pts -> []
+PASS srt infinite duration -> []
+PASS srt sub-centisecond duration kept exact
+PASS srt negative pts passes through
+PASS vtt zero duration -> []
+PASS vtt negative duration -> []
+PASS vtt NaN pts -> []
+PASS vtt infinite duration -> []
+PASS vtt sub-centisecond duration kept exact
+PASS vtt negative pts passes through
+PASS default slot primary, content id 0, cueIndex 1
+PASS custom slot/content id carried
+PASS pure: same input same output
+PASS in2-60 (b) Text last: cue returned with commas and \N intact
+PASS in2-60 (b) Text last: style, pts and end
+PASS in2-60 (b) Text last, short Format (4 fields): cue returned
+PASS in2-60 (b) Text last, Text is the only extra field after Start and End
+PASS in2-61 (a1) CHANGED: Text in middle + comma in text returns []
+PASS in2-61 (a1b) CHANGED: Text in middle, comma-free text also returns [] (the rule looks at the Format line, not the text)
+PASS in2-61 (a3) CHANGED: Text first, comma-free text returns []
+PASS in2-60 (a4) Text first + comma in text returns [] (unchanged result, now by the Format rule)
+PASS in2-61 (a5) Text second of three returns []
+PASS in2-61 (a6) Format without a Text field returns []
+PASS in2-61 (a7) Text-last Format with the same other fields still returns the cue
+PASS in2-61 (a8) Format keyword case does not matter: "text" last returns the cue
+PASS in2-61 (a9) refusal gives no partial events
+PASS in2-60 (c) [Events] section without a Format line: standard Format used
+PASS in2-60 (c) header with no [Events] section: standard Format used
+PASS in2-60 (c) header Format line outside [Events] is not used
+PASS in2-60 (c) empty header data: standard Format used
+PASS in2-60 (c) header with invalid UTF-8: standard Format used
+PASS in2-62 (d1) CHANGED: Text twice, Text last, comma in text returns []
+PASS in2-62 (d2) CHANGED: Text twice, Text last, comma-free text returns []
+PASS in2-62 (d4) Text twice, Text not last returns []
+PASS in2-62 (d4b) Text twice, Text not last, comma-free text returns []
+PASS in2-62 (d5) Text once and last still decodes with commas
+PASS in2-62 (d6) TEXT twice (upper case) returns []
+PASS in2-62 (d6b) Text and text (mixed case) returns []
+PASS in2-62 (d7) Text twice in a Format of only Start, End, Text, Text returns []
+FAIL in2-60 (d3) duplicate Start field: cue returned, pts/duration pass-through (unchanged)
+PASS in2-62 (d8) a Text twice header does not affect the fallback: nil header still decodes
+PASS in2-63 (e1) two Format lines, both end in Text once: the last one governs, cue correct
+PASS in2-63 (e1b) same two lines in the other order: the last one governs, cue correct
+PASS in2-63 (e2) first Format ends in Text, second moves Text off the end: returns [] (was a cut cue)
+PASS in2-63 (e2b) same with a comma-free text: returns []
+PASS in2-63 (e2c) first Format ends in Text, second swaps Text and Style: returns [] (before the fix: a cue whose lines were ["Default"], the style name as text)
+PASS in2-63 (e2d) same, comma-free payload: returns []
+PASS in2-63 (e3) first Format odd, second standard: returns [] (ASSParser refuses the odd line)
+PASS in2-63 (e4) first Format has Text off the end, last is standard: cue correct (was [])
+PASS in2-63 (e5) a Format line in [V4+ Styles] before [Events] does not count
+PASS in2-64 (e5b) CHANGED: [Events] followed by another section returns the cue (was [] = F4)
+PASS in2-64 (e5c) CHANGED: a Format line in the later section does not count, cue correct (was [] = F4)
+PASS in2-63 (e5d) [Events] as the last section with other sections before it works
+PASS in2-63 (e6) three Format lines, last ends in Text once: cue
+PASS in2-63 (e6b) three Format lines, last has Text off the end: []
+PASS in2-63 (e7) last Format line names Text twice: []
+PASS in2-63 (e7b) first names Text twice, last once and last: cue (the last governs)
+PASS in2-63 (e8) one Format line behaves as before
+PASS in2-63 (e9) header Dialogue row between two Format lines is dropped, last Format governs
+PASS in2-64 (f1) Events in the middle (Styles before, Fonts and Graphics after): cue, style kept
+PASS in2-64 (f2) Events first, Styles after: cue
+PASS in2-64 (f3) Events last: cue (unchanged)
+PASS in2-64 (f3b) Events last, header without final newline: cue (unchanged)
+PASS in2-64 (f4) blank line and ';' comment line at the end of Events, then another section: cue
+PASS in2-64 (f4b) blank and comment lines at the end of Events, Events last: cue
+PASS in2-64 (f5) next section header with trailing spaces "[Fonts]   ": cue
+PASS in2-64 (f5b) next section header with leading spaces and tab: cue
+PASS in2-64 (f5c) next section header "[ Fonts ]": cue
+PASS in2-64 (f5d) Events header with trailing spaces "[Events]   " is read as Events by the insertion
+PASS in2-64 (f6) two [Events] sections, Format in the first only: cue (the first Format still governs)
+PASS in2-64 (f6b) two [Events] sections, Format in both, the second is last and good: cue
+PASS in2-64 (f6c) two [Events] sections, the LAST Format moves Text off the end: []
+PASS in2-64 (f6d) two [Events] sections followed by another section: cue
+PASS in2-64 (f7) no [Events] section: cue (unchanged)
+PASS in2-64 (f8) [Events] without a Format line, followed by [Fonts]: cue (was [])
+PASS in2-64 (f8b) [Events] without a Format line, last section: cue (unchanged)
+PASS in2-64 (f8c) [Events] without a Format line, Events in the middle, Styles before: cue
+PASS in2-64 (f9) Text off the end with Events in the middle: []
+PASS in2-64 (f9b) Text twice with Events in the middle: []
+PASS in2-64 (f9c) two Format lines, last governs, Events in the middle: cue
+PASS in2-64 (f10) a Dialogue row in the header (in Events and in Fonts) is dropped, the packet's row is the only cue
+PASS in2-64 (f11) CHANGED: section "[ Events ]" is Events everywhere: its Format (Text off the end) is read and refused
+PASS in2-64 (f11b) section "[ Events ]" with a good Format: cue
+PASS in2-64 (f13) [Events] then [ Events ] with no Format anywhere: cue (in2-63 product: process trap)
+PASS in2-64 (f13b) [Events] without a Format line, [Fonts] after: cue (in2-63 product: process trap)
+PASS in2-64 (f12) pts and duration pass-through with Events in the middle
+PASS in2-64 (f12b) a malformed packet still returns [] with Events in the middle
+PASS in2-65 (g1) leading space before Dialogue in the header: only the packet's cue
+PASS in2-65 (g2) leading tab before Dialogue in the header: only the packet's cue
+PASS in2-65 (g3) upper-case DIALOGUE with leading spaces: only the packet's cue
+PASS in2-65 (g3b) mixed case dIaLoGuE without spaces: only the packet's cue
+PASS in2-65 (g3c) leading U+00A0 before Dialogue (ASSParser trims it): only the packet's cue
+PASS in2-65 (g4) Dialogue row (plain) before the Format line in Events: only the packet's cue
+PASS in2-65 (g4b) Dialogue row with leading spaces before the Format line in Events: only the packet's cue
+PASS in2-65 (g5) indented Dialogue in Events in the middle, then [Fonts]: only the packet's cue
+PASS in2-65 (g5b) indented Dialogue in a Fonts section: only the packet's cue
+PASS in2-65 (g6) CRLF header with an indented Dialogue row: only the packet's cue
+PASS in2-65 (g6b) no trailing newline after the indented Dialogue row: only the packet's cue
+PASS in2-65 (g7) indented Comment row stays and does not break the packet
+PASS in2-65 (g7b) indented Comment row with a malformed body stays and does not break the packet
+PASS in2-65 (g8) a line that only starts like Dialogue (Dialogues:) is not a Dialogue row and is not dropped (header refused as before)
+PASS in2-65 (g9) pts and duration pass-through with an indented header row
+PASS in2-67 (h1) ass: pts 1e308 + duration 1e308 (sum overflows) gives []
+PASS in2-67 (h1b) ass: pts 1.7e308 + duration 1e308 gives []
+PASS in2-67 (h1c) ass: pts -1.7e308 + duration -1 is still [] (duration not positive)
+PASS in2-67 (h2) ass: pts 1e308 + duration 1 (finite sum) is a cue
+PASS in2-67 (h2b) ass: pts 1e308 + duration 7e307 (sum 1.7e308, finite) is a cue
+PASS in2-67 (h2c) ass: pts -1e308 + duration 1e308 (sum 0) is a cue
+PASS in2-67 (h3) ass: normal pts 5, duration 2 unchanged
+PASS in2-67 (h4) srt: pts 1e308 + duration 1e308 gives []
+PASS in2-67 (h4b) webvtt: pts 1e308 + duration 1e308 gives []
+PASS in2-67 (h4c) srt: normal pts and duration unchanged
+PASS in2-67 (h5) ass packet text '\h\hHi' keeps the NBSP indent
+PASS in2-67 (h5b) ass packet text 'Hi\h' keeps the trailing NBSP
+PASS in2-67 (h5c) CHANGED: ass packet text '\h' alone is a cue (was [])
+PASS in2-67 (h5d) ass packet text '{\b1}' alone is still []
+TOTAL PASS 157 FAIL 1
+FAILURES

@@ -1,0 +1,1 @@
+The 11.8 MB schedule-differential-old-product.txt.gz of the lab archive is NOT mirrored here. Desk check: gunzip sha256 e9b69de5ba75e88e... equals cmp-evidence.txt. Rebuild: schedule-differential-main.swift on the pinned snapshot file.

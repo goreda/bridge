@@ -1,0 +1,8 @@
+== old-unopt run 1
+SubtitleSchedule(cues: 2000, back-to-back, in order): 0.20s issues=26
+SubtitleSchedule(cues: 4000, back-to-back, in order): 0.79s issues=26
+SubtitleSchedule(cues: 8000, back-to-back, in order): 3.15s issues=1529
+SubtitleSchedule(cues: 16000, back-to-back, in order): 12.97s issues=1529
+SubtitleSchedule(cues: 25926, back-to-back, in order): 33.95s issues=4943
+SRTParser.parse of the 1 MB hostile file (1000008 bytes): 25926 cues in 0.67s
+SubtitleSchedule on those cues: 33.97s issues=0
