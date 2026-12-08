@@ -1,0 +1,11 @@
+--- ../base/SeekLandingTests.swift	2026-12-08 12:33:39.381069453 +0000
++++ SeekLandingTests.swift	2026-12-08 12:33:53.113430670 +0000
+@@ -15,7 +15,7 @@
+ }
+ 
+ public enum SeekLandingTests {
+-    private static var failures = 0
++    nonisolated(unsafe) private static var failures = 0
+     private static func check(_ cond: Bool, _ name: String, _ detail: String = "") {
+         if !cond { failures += 1; print("FAIL \(name) \(detail)") }
+         else { print("PASS \(name)") }
