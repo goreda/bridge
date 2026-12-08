@@ -1,0 +1,22 @@
+EXECUTED-LOG 1ns-90 (read-only review on /tmp/bridge70 @ a36d9757)
+
+(a) $ cd returns/in2-63 && sha256sum -c SHA256SUMS -> 10x ": OK", 0 failures
+(b) $ grep -c '^PASS' log-swift5.txt log-swift6.txt -> 101, 101; '^FAIL' -> 0, 0
+    $ cmp log-swift5.txt log-swift6.txt -> identical
+(c) $ cat EmbeddedCuePacket.diff -> one hunk @@ -113,13 +113,15 @@ (+4/-2)
+    $ cp in2-62/EmbeddedCuePacket.swift /tmp/rt90_patch.swift
+    $ patch -s /tmp/rt90_patch.swift < in2-63/EmbeddedCuePacket.diff
+    $ cmp /tmp/rt90_patch.swift in2-63/EmbeddedCuePacket.swift -> identical
+(d) sed -n '124,141p' snapshot ASSParser.swift (sha256 4c16b99f... matches in2-57
+    INPUT-SHA256S.txt): eventFields replaced per Format line :126-127; Dialogue
+    uses current eventFields :132-134; styles Format :116-118; default :140-141.
+    in2-63 eventsFormatFields :114-125 (found :116, comment :121, assign :122,
+    return :125). badTimestamp throw :197.
+(e) $ diff in2-62/EmbeddedCuePacketTests.swift in2-63/EmbeddedCuePacketTests.swift
+    -> removed check lines: 0; added: 18 (e1,e1b,e2,e2b,e2c,e2d,e3,e4,e5,e5b,e5c,
+    e5d,e6,e6b,e7,e7b,e8,e9). 83 + 18 = 101.
+(f) $ grep FAIL in2-63/new-tests-vs-old-product.txt -> e1,e1b,e2c,e2d,e4,e6,e7b,e9;
+    "TOTAL PASS 93 FAIL 8". File has no ^PASS lines (failures + TOTAL only).
+(g) in2-63/EmbeddedCuePacket.swift: doc build :94; parse guard :95; cues() :41;
+    Dialogue drop filter :103-104 (no trim); parser trim :104, dialogue case :132,
+    dialogueBeforeFormat :133, section tracking :107.

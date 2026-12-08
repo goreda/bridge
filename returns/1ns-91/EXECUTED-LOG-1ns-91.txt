@@ -1,0 +1,32 @@
+EXECUTED-LOG 1ns-91 (G-017 part j, raw ADTS -ss landing)
+Environment: Linux workspace box, 2 cores. Python 3, numpy 2.2.6.
+CLI A: /tmp/rt83/src/ffmpeg = n7.1 minimal build from 1ns-83
+  (configure flags per 1ns-83/1ns-86/1ns-89 logs: mov+aac demuxers, aac decoder,
+  pcm_s16le/pcm_f32le encoders+muxers; aac demuxer added under 1ns-89 card permission).
+CLI B: /opt/instinct/media/bin/ffmpeg = 8.1.3.
+
+EXECUTED:
+1. Inputs (already on disk from 1ns-86/1ns-89): sine_adts.aac, sig2_adts.aac (3 s ADTS).
+   6 s files: cat FILE FILE > FILE_6s (double the ADTS stream). Plain refs decoded with
+   both CLIs, lengths 145408 (3 s) / 290816 (6 s), n7.1 and 8.1.3 identical.
+2. probe_1ns91.py: full matrix. For each CLI x signal x length (3 s, 6 s) x
+   t in {0, 0.001, 0.5, 1.0} x mode in {in (-ss T), in-noacc (-noaccurate_seek -ss T),
+   out (-i FILE -ss T)}: decode to f32le, find landing = unique bit-exact window match
+   vs plain, record length. Output: landings and lengths as in REPORT tables.
+3. heads_1ns91.py: for rows with a correct landing, first index from which the tail is
+   bit-exact vs plain at that offset; head peak/RMS in dBFS over the differing prefix.
+   Output: head table as in REPORT (n7.1 and 8.1.3 identical numbers).
+4. bracket_1ns91.py: n7.1 input -ss accurate, sine 3 s, t in
+   {0.01, 0.05, 0.1, 0.2, 0.3, 1.0666, 1.0667, 1.1, 2.0}. Output as in REPORT.
+5. Follow-up on the sig2 t=0.5 input-seek alignment miss in probe 1: content offset
+   confirmed 24000 (correct landing); the miss was the 9792-sample fresh-decode head
+   overlapping the probe windows. Resolved, folded into the head table.
+
+NOT_RUN:
+- Product decoder (gorav): NOT_RUN (card is CLI measurement only).
+- Swift/macOS: NOT_RUN (Linux card).
+- Audibility judgment: not made (excluded by card).
+
+Files: REPORT-1ns-91.md, EXECUTED-LOG-1ns-91.txt, probe_1ns91.py, heads_1ns91.py,
+bracket_1ns91.py. No audio files included (convention).
+secret scan: clean
