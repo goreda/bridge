@@ -1,15 +1,18 @@
 # QUEUE-IN2TINCT
 
+Returned and decided 2026-12-08 15:30 (late, H-0839..H-0843: in2-46..50): see returns/DESK-DECISIONS-20261208-1530.md.
+
 ## Ranked backlog dia-20261207-1415 (goreda, 2026-12-07; supersedes the standing-GO text and the Q1-Q3 table below, which stay as history)
 
 Every packet carries: full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold. Packet = whole files + done-when + the command to run. Base: gor delivery tip ffb1ee73dfd983fa65f8ecc40b40afcceffe41d9 for gor rows, goreda/gorav main 48ebddcd16cfbf1d21389e8a34016bae3fdd8557 for gorav rows. Work from the top, one worker per row, existing claims win, return whole files under returns/<row>/ labelled EXECUTED or NOT_RUN. Your share (E13): pure modules end to end on Linux Swift 6.0.3.
 
 | Rank | Row | What | Packet |
 | --- | --- | --- | --- |
-| 1 | in2-46 | font wf end to end: draw list to stamps on the 90-frame fixture (A1, WL-8) | packets/dia-20261207-1415/in2-46/TASK.md |
-| 2 | in2-47 | face hold parameter table over the 90-frame fixture (A1, WL-34) | packets/dia-20261207-1415/in2-47/TASK.md |
-| 3 | in2-48 | one-module build of 20 product files (in2-43 set plus WireDrawList and WireDefaults) | packets/dia-20261207-1415/in2-48/TASK.md |
-| - | in2-49, in2-50 | PARKED by the open-entry cap (block dia-20261207-2335 item 9); packets stay, not open | packets/dia-20261207-1415/in2-49/TASK.md, in2-50/TASK.md |
+| 1 | in2-52 | GorAVLogLines move and log sink seam (backlog G-001, M1a-1; exempt from the gate) | packets/dia-20261207-1415/in2-52/TASK.md |
+| 2 | in2-53 | seek-landing test host, Swift 6 follow-up (backlog G-013) | packets/dia-20261207-1415/in2-53/TASK.md |
+| 3 | in2-54 | SeekTarget relative seek resolution (backlog G-014) | packets/dia-20261207-1415/in2-54/TASK.md |
+| - | in2-49, in2-50 | RETURNED 2026-12-07 20:32 (H-0842, H-0843), decided in returns/DESK-DECISIONS-20261208-1530.md | none |
+| - | G-022a SubtitleStyle | queued behind in2-52..54, not issued (cap) | none |
 | - | next, not issued | RUN5 seek landing pure state machine (audio first frame after seek, muted session, fixtures from RUN5 log values) and subtitle cue timing for M1c (block item 10). Held by the gate: 17 in2 returns sit on the delivery branch without a caller (19 returns, 2 wired), limit is 5. Also waits on the architect's seek landing contract (block 2335 item 6) | none |
 | - | in2-2 MSL | held until goreda's compile check and the fragment-input contract | lanes/in2-2.md |
 

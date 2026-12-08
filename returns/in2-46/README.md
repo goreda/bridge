@@ -1,0 +1,10 @@
+# in2-46 WireDrawList on the 90-frame script (LAB-BOARD last read 17:24 UTC, tip 29203b38)
+New test-support file WireDrawListRun.swift (test only, not product) and main.swift. No product file changed. Inputs used from the bridge: in2-43/product (18 files), in2-41/WireDrawList.swift, in2-33/Wire90Frames.swift (byte-identical to my copies where I compared: WireDrawList, Wire90Frames).
+Per frame it rebuilds the in2-33 step input from Wire90Frames helpers, runs WireFrameStep, builds the WireDrawList from the step's fill, mesh points and glyph run, takes the WireStroker stamp of every stamp item (run.stamps[sourceIndex].stamp), rebuilds its quad with StampQuads and compares it with the item's vertices.
+EXECUTED (Linux swiftc 6.0.3): `swiftc -o t product/*.swift Wire90Frames.swift WireDrawListRun.swift main.swift`, `./t`: 90 rows (test.log), 8 PASS, ALL PASS, exit 0.
+- Counts: 0 mismatching frames. Every frame: items = triangle items + stamp items; triangle items = fill triangles - dropped; stamp items = run stamps (0 dropped stamps); stamp item vertices equal the StampQuads quad of its WireStroker stamp; triangles first in the fill drawOrder, then stamps in run order.
+- Frames 30 to 32 (mesh role missing): 7 triangle items of 8 fill triangles (1 dropped, the fill marked it non-finite), 77 stamps, 84 items. Frame 0 and most others: 8 triangles, 91 stamps, 99 items. The stamp count on every frame is whatever the run kept (cap and removed frames included); see test.log.
+- Cross-check: stamp count and fill count per frame equal the in2-33 table on all 90 frames.
+- Order test: checksum over every frame's kind and source-index sequence, golden 58627254936f93df (recorded from the first run). mutation.log: a copy of WireDrawList that walks drawOrder reversed fails the checksum and the count/order check (exit 2). The copy was deleted.
+First and last stamp vertices are printed as 4 (x,y) corners each, in view units.
+NOT_RUN: Darwin, drawing. The golden checksum is a snapshot of today's order, not a statement that the order is right.

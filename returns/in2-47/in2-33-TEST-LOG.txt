@@ -1,0 +1,104 @@
+--- 90-frame table (run 1) ---
+F00 hold=tracking/accept buf=copy in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=200.0,100.0,40.0x20.0 R=300.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F01 hold=tracking/accept buf=copy in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=201.0,100.0,40.0x20.0 R=301.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F02 hold=tracking/accept buf=copy in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=202.0,100.0,40.0x20.0 R=302.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F03 hold=tracking/accept buf=copy in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=203.0,100.0,40.0x20.0 R=303.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F04 hold=tracking/accept buf=copy in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=204.0,100.0,40.0x20.0 R=304.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F05 hold=tracking/accept buf=copy in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=205.0,100.0,40.0x20.0 R=305.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F06 hold=tracking/accept buf=copy in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=206.0,100.0,40.0x20.0 R=306.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F07 hold=tracking/accept buf=copy in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=207.0,100.0,40.0x20.0 R=307.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F08 hold=tracking/accept buf=copy in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=208.0,100.0,40.0x20.0 R=308.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F09 hold=tracking/accept buf=copy in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=209.0,100.0,40.0x20.0 R=309.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F10 hold=tracking/accept buf=copy in=69 stamps=69 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=200.0,100.0,40.0x20.0 R=300.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F11 hold=tracking/accept buf=copy in=69 stamps=69 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=201.0,100.0,40.0x20.0 R=301.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F12 hold=tracking/accept buf=copy in=69 stamps=69 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=202.0,100.0,40.0x20.0 R=302.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F13 hold=tracking/accept buf=copy in=69 stamps=69 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=203.0,100.0,40.0x20.0 R=303.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F14 hold=tracking/accept buf=copy in=69 stamps=69 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=204.0,100.0,40.0x20.0 R=304.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F15 hold=tracking/accept buf=copy in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=205.0,100.0,40.0x20.0 R=305.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F16 hold=tracking/accept buf=copy in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=206.0,100.0,40.0x20.0 R=306.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F17 hold=tracking/accept buf=copy in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=207.0,100.0,40.0x20.0 R=307.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F18 hold=tracking/accept buf=copy in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=208.0,100.0,40.0x20.0 R=308.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F19 hold=tracking/accept buf=copy in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=209.0,100.0,40.0x20.0 R=309.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F20 hold=holding(t.FaceHoldMachine.Reason.hand)/hold buf=copy in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=200.0,100.0,40.0x20.0 R=300.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F21 hold=holding(t.FaceHoldMachine.Reason.hand)/hold buf=copy in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=201.0,100.0,40.0x20.0 R=301.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F22 hold=holding(t.FaceHoldMachine.Reason.hand)/hold buf=copy in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=202.0,100.0,40.0x20.0 R=302.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F23 hold=holding(t.FaceHoldMachine.Reason.hand)/hold buf=copy in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=203.0,100.0,40.0x20.0 R=303.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F24 hold=holding(t.FaceHoldMachine.Reason.hand)/hold buf=copy in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=204.0,100.0,40.0x20.0 R=304.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F25 hold=holding(t.FaceHoldMachine.Reason.hand)/hold buf=copy in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eye-rect missing pub=no rej=0
+F26 hold=holding(t.FaceHoldMachine.Reason.hand)/hold buf=copy in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eye-rect missing pub=no rej=0
+F27 hold=holding(t.FaceHoldMachine.Reason.hand)/hold buf=copy in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eye-rect missing pub=no rej=0
+F28 hold=holding(t.FaceHoldMachine.Reason.hand)/hold buf=copy in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=208.0,100.0,40.0x20.0 R=308.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F29 hold=holding(t.FaceHoldMachine.Reason.hand)/hold buf=copy in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=209.0,100.0,40.0x20.0 R=309.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F30 hold=holding(t.FaceHoldMachine.Reason.hand)/accept buf=copy in=77 stamps=77 capped=0 removed=0 skipped=14 fill=8 eye=[wire] eyes L=200.0,100.0,40.0x20.0 R=300.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F31 hold=holding(t.FaceHoldMachine.Reason.hand)/accept buf=copy in=77 stamps=77 capped=0 removed=0 skipped=14 fill=8 eye=[wire] eyes L=201.0,100.0,40.0x20.0 R=301.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F32 hold=holding(t.FaceHoldMachine.Reason.hand)/accept buf=copy in=77 stamps=77 capped=0 removed=0 skipped=14 fill=8 eye=[wire] eyes L=202.0,100.0,40.0x20.0 R=302.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F33 hold=holding(t.FaceHoldMachine.Reason.hand)/accept buf=copy in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=203.0,100.0,40.0x20.0 R=303.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F34 hold=holding(t.FaceHoldMachine.Reason.hand)/accept buf=copy in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=204.0,100.0,40.0x20.0 R=304.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F35 hold=holding(t.FaceHoldMachine.Reason.hand)/accept buf=copy in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=205.0,100.0,40.0x20.0 R=305.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F36 hold=holding(t.FaceHoldMachine.Reason.hand)/accept buf=full in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=206.0,100.0,40.0x20.0 R=306.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F37 hold=holding(t.FaceHoldMachine.Reason.hand)/accept buf=full in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=207.0,100.0,40.0x20.0 R=307.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F38 hold=tracking/accept buf=full in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=208.0,100.0,40.0x20.0 R=308.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F39 hold=tracking/accept buf=full in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=209.0,100.0,40.0x20.0 R=309.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F40 hold=tracking/accept buf=full in=69 stamps=69 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=200.0,100.0,40.0x20.0 R=300.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F41 hold=tracking/accept buf=full in=69 stamps=69 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=201.0,100.0,40.0x20.0 R=301.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F42 hold=tracking/accept buf=full in=69 stamps=69 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=202.0,100.0,40.0x20.0 R=302.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F43 hold=tracking/accept buf=full in=69 stamps=69 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=203.0,100.0,40.0x20.0 R=303.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F44 hold=tracking/accept buf=full in=69 stamps=69 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=204.0,100.0,40.0x20.0 R=304.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F45 hold=tracking/accept buf=full in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=205.0,100.0,40.0x20.0 R=305.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F46 hold=tracking/accept buf=full in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=206.0,100.0,40.0x20.0 R=306.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F47 hold=tracking/accept buf=full in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=207.0,100.0,40.0x20.0 R=307.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F48 hold=tracking/accept buf=copy in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=208.0,100.0,40.0x20.0 R=308.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F49 hold=tracking/accept buf=copy in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=209.0,100.0,40.0x20.0 R=309.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F50 hold=holding(t.FaceHoldMachine.Reason.fail)/accept buf=copy in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=200.0,100.0,40.0x20.0 R=300.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F51 hold=holding(t.FaceHoldMachine.Reason.fail)/accept buf=copy in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=201.0,100.0,40.0x20.0 R=301.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F52 hold=holding(t.FaceHoldMachine.Reason.fail)/accept buf=copy in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=202.0,100.0,40.0x20.0 R=302.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F53 hold=holding(t.FaceHoldMachine.Reason.fail)/accept buf=copy in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=203.0,100.0,40.0x20.0 R=303.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F54 hold=holding(t.FaceHoldMachine.Reason.fail)/accept buf=copy in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=204.0,100.0,40.0x20.0 R=304.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F55 hold=holding(t.FaceHoldMachine.Reason.fail)/accept buf=copy in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=205.0,100.0,40.0x20.0 R=305.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F56 hold=tracking/accept buf=copy in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=206.0,100.0,40.0x20.0 R=306.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F57 hold=tracking/accept buf=copy in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=207.0,100.0,40.0x20.0 R=307.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F58 hold=tracking/accept buf=copy in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=208.0,100.0,40.0x20.0 R=308.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F59 hold=tracking/accept buf=copy in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=209.0,100.0,40.0x20.0 R=309.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F60 hold=holding(t.FaceHoldMachine.Reason.conf)/accept buf=copy in=91 stamps=40 capped=51 removed=0 skipped=0 fill=8 eye=[wire] eyes L=200.0,100.0,40.0x20.0 R=300.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F61 hold=holding(t.FaceHoldMachine.Reason.conf)/accept buf=copy in=91 stamps=40 capped=51 removed=0 skipped=0 fill=8 eye=[wire] eyes L=201.0,100.0,40.0x20.0 R=301.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F62 hold=holding(t.FaceHoldMachine.Reason.conf)/accept buf=copy in=91 stamps=40 capped=51 removed=0 skipped=0 fill=8 eye=[wire] eyes L=202.0,100.0,40.0x20.0 R=302.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F63 hold=holding(t.FaceHoldMachine.Reason.conf)/accept buf=copy in=91 stamps=40 capped=51 removed=0 skipped=0 fill=8 eye=[wire] eyes L=203.0,100.0,40.0x20.0 R=303.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F64 hold=holding(t.FaceHoldMachine.Reason.conf)/accept buf=copy in=91 stamps=40 capped=51 removed=0 skipped=0 fill=8 eye=[wire] eyes L=204.0,100.0,40.0x20.0 R=304.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F65 hold=tracking/accept buf=copy in=91 stamps=40 capped=51 removed=0 skipped=0 fill=8 eye=[wire] eyes L=205.0,100.0,40.0x20.0 R=305.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F66 hold=tracking/accept buf=copy in=91 stamps=40 capped=51 removed=0 skipped=0 fill=8 eye=[wire] eye-rect missing pub=no rej=1
+F67 hold=tracking/accept buf=copy in=91 stamps=40 capped=51 removed=0 skipped=0 fill=8 eye=[wire] eyes L=207.0,100.0,40.0x20.0 R=307.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F68 hold=tracking/accept buf=copy in=91 stamps=40 capped=51 removed=0 skipped=0 fill=8 eye=[wire] eyes L=208.0,100.0,40.0x20.0 R=308.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F69 hold=tracking/accept buf=copy in=91 stamps=40 capped=51 removed=0 skipped=0 fill=8 eye=[wire] eyes L=209.0,100.0,40.0x20.0 R=309.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F70 hold=tracking/accept buf=copy in=69 stamps=69 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=200.0,100.0,40.0x20.0 R=300.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F71 hold=tracking/accept buf=copy in=69 stamps=69 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=201.0,100.0,40.0x20.0 R=301.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F72 hold=tracking/accept buf=copy in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=202.0,100.0,40.0x20.0 R=302.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F73 hold=tracking/accept buf=copy in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=203.0,100.0,40.0x20.0 R=303.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F74 hold=tracking/accept buf=copy in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=204.0,100.0,40.0x20.0 R=304.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F75 hold=tracking/accept buf=copy in=91 stamps=90 capped=0 removed=1 skipped=0 fill=8 eye=[wire] eyes L=205.0,100.0,40.0x20.0 R=305.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F76 hold=tracking/accept buf=copy in=91 stamps=90 capped=0 removed=1 skipped=0 fill=8 eye=[wire] eyes L=206.0,100.0,40.0x20.0 R=306.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F77 hold=tracking/accept buf=copy in=91 stamps=90 capped=0 removed=1 skipped=0 fill=8 eye=[wire] eyes L=207.0,100.0,40.0x20.0 R=307.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F78 hold=tracking/accept buf=copy in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=208.0,100.0,40.0x20.0 R=308.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F79 hold=tracking/accept buf=copy in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=209.0,100.0,40.0x20.0 R=309.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F80 hold=tracking/accept buf=copy in=69 stamps=69 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=200.0,100.0,40.0x20.0 R=300.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F81 hold=tracking/accept buf=copy in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=201.0,100.0,40.0x20.0 R=301.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F82 hold=tracking/accept buf=copy in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=202.0,100.0,40.0x20.0 R=302.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F83 hold=tracking/accept buf=copy in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=203.0,100.0,40.0x20.0 R=303.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F84 hold=tracking/accept buf=copy in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=204.0,100.0,40.0x20.0 R=304.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F85 hold=tracking/accept buf=copy in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=205.0,100.0,40.0x20.0 R=305.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F86 hold=tracking/accept buf=copy in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=206.0,100.0,40.0x20.0 R=306.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F87 hold=tracking/accept buf=copy in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=207.0,100.0,40.0x20.0 R=307.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F88 hold=tracking/accept buf=copy in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=208.0,100.0,40.0x20.0 R=308.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+F89 hold=tracking/accept buf=copy in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=209.0,100.0,40.0x20.0 R=309.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+--- end table ---
+PASS script has 90 frames
+PASS same output twice in one run (determinism)
+PASS stamps + capped + removed = input on every frame | bad frames: []
+PASS script exercises the stamp cap | capped total 510
+PASS script exercises removed-unstampable | removed total 3
+PASS script exercises a hold state
+PASS both buffer choices occur
+PASS eye line published and not published both occur
+PASS mesh edges skipped on the missing-role frames
+FRAME 0 : F00 hold=tracking/accept buf=copy in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=200.0,100.0,40.0x20.0 R=300.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+FRAME 89: F89 hold=tracking/accept buf=copy in=91 stamps=91 capped=0 removed=0 skipped=0 fill=8 eye=[wire] eyes L=209.0,100.0,40.0x20.0 R=309.0,100.0,40.0x20.0 src=shader pub=yes rej=0
+ALL PASS
