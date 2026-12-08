@@ -1,0 +1,36 @@
+EXECUTED-LOG 1ns-86 (Linux bench, workspace box)
+
+Versions: ffmpeg 8.1.3-instinct (/opt/instinct/media/bin/ffmpeg); n7.1 minimal CLI
+from 1ns-83 (gcc 11.4.0; this run adds --enable-encoder=pcm_f32le
+--enable-muxer=pcm_f32le, verified CONFIG_PCM_F32LE_(ENCODER|MUXER)=yes, decoder
+set unchanged); PyAV 17.1.0 (libavcodec 62.28.101); numpy 2.2.6.
+
+1) Signal 2 (noise+burst): numpy default_rng(86); white noise scaled to RMS 0.1
+   (-20 dBFS); plus 100 ms 1 kHz sine burst amplitude 0.5 at t=0.5 s; 3 s, 48 kHz,
+   mono float -> /tmp/rt86/sig2.f32 (measured RMS -18.49 dBFS, peak 0.8703).
+   Encodes (8.1.3-instinct, 1ns-74 recipes):
+   ffmpeg -f f32le -ar 48000 -ac 1 -i sig2.f32 -c:a aac -b:a 128k sig2_aac.m4a
+   ffmpeg -f f32le -ar 48000 -ac 1 -i sig2.f32 -c:a libopus -b:a 96k sig2_opus.ogg
+   ffprobe: sig2_aac.m4a first packet pts=-1024 (priming edit list present);
+   sig2_opus.ogg codec_name=opus 48000 Hz mono.
+
+2) Decodes (all mono f32le):
+   n7.1: plain and -ss 0 of /tmp/rt74/gen_aac.m4a and sig2_aac.m4a
+   (-i X -f f32le -acodec pcm_f32le -ac 1 -ar 48000; -ss 0 before -i for the seek).
+   8.1.3 CLI: plain of /tmp/rt74/gen_opus.ogg and sig2_opus.ogg.
+   PyAV: 1ns-74 variant B procedure (decode pass, c.seek(0),
+   s.codec_context.flush_buffers(), re-decode to EOF), thread_count=1.
+
+3) Measure: measure_1ns86.py / measure_opus_1ns86.py (attached logic in report dir
+   not required; scripts kept in /tmp/rt86). Key raw outputs:
+   aac sine:   frames=24522 span=[0,33640]=700.9 ms peak=-17.2 RMS100=-30.6 rel=-9.5
+               RMSspan=-39.0 rel=-17.9 ; >0.5LSB: 706 samples, 153.2 ms
+   aac sig2:   frames=32000 span=[0,32767]=682.7 ms peak=-10.0 RMS100=-23.9 rel=-3.4
+               RMSspan=-26.2 rel=-10.5 ; >0.5LSB: 31961 samples
+   opus sine:  plain n=144000, seek0+flush n=144312 (delta 312 = pre-skip);
+               best shift s=+312, residual RMS 0.0 (bit-identical after alignment);
+               unaligned frames=144000 span=3000.0 ms peak=-17.8 RMS100=-22.3
+               rel=-1.3 RMSspan=-22.5 rel=-1.4
+   opus sig2:  same delta/shift; unaligned frames=144000 span=3000.0 ms peak=+2.7
+               RMS100=-17.9 rel=+2.8 RMSspan=-14.9 rel=+4.2
+   sanity: PyAV continuous vs CLI plain max|d| = 0.0 for both opus signals.

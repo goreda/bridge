@@ -1,0 +1,21 @@
+EXECUTED-LOG 1ns-85 (read-only review on /tmp/bridge70 @ b8878f22)
+
+(a) $ cd returns/in2-61 && sha256sum -c SHA256SUMS -> 8x ": OK", 0 failures
+(b) $ grep -c '^PASS' in2-61/log-swift5.txt -> 76 ; log-swift6.txt -> 76
+    $ grep -c '^FAIL' both -> 0,0 ; $ cmp log-swift5.txt log-swift6.txt -> identical
+    log-swift5.txt trailer: "TOTAL PASS 76 FAIL 0" / "ALL PASS"
+(c) $ wc -l in2-61/EmbeddedCuePacket.diff -> 11 (hunk @@ -76,6 +76,8 @@)
+    $ cp in2-57/EmbeddedCuePacket.swift /tmp/rt85_patch.swift
+    $ patch -s /tmp/rt85_patch.swift < in2-61/EmbeddedCuePacket.diff
+    $ cmp /tmp/rt85_patch.swift in2-61/EmbeddedCuePacket.swift -> identical
+(d) guard at in2-61/EmbeddedCuePacket.swift:80; fields :75-78; defaultEventsFormat :34;
+    headerText :99-100; hasEventsSection :109-111; eventsFormatFields :114-123
+    (lower-cased "format:" match :119); cues() nil guard :41.
+(e) $ diff in2-60/EmbeddedCuePacketTests.swift in2-61/EmbeddedCuePacketTests.swift
+    -> 25 diff lines, one hunk region; removed check( lines: 5, added check( lines: 9;
+    72 - 5 + 9 = 76.
+(f) $ grep FAIL in2-61/new-tests-vs-old-product.txt -> (a1), (a1b), (a3), (a5), (a9);
+    trailer "TOTAL PASS 71 FAIL 5"; grep -c '^PASS' -> 71.
+(g) sed -n '60,96p' in2-61/EmbeddedCuePacket.swift: values map :87-93 (default :91),
+    doc build :94, ASSParser.parse guard :95, maxSplits comment :79;
+    d1 pin at EmbeddedCuePacketTests.swift:137, d2 at :138 (unchanged vs in2-60).

@@ -1,0 +1,7 @@
+FAIL in2-62 (d1) CHANGED: Text twice, Text last, comma in text returns []
+FAIL in2-62 (d2) CHANGED: Text twice, Text last, comma-free text returns []
+FAIL in2-62 (d6) TEXT twice (upper case) returns []
+FAIL in2-62 (d6b) Text and text (mixed case) returns []
+FAIL in2-62 (d7) Text twice in a Format of only Start, End, Text, Text returns []
+TOTAL PASS 78 FAIL 5
+FAILURES
