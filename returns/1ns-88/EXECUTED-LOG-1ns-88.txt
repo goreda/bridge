@@ -1,0 +1,40 @@
+EXECUTED-LOG 1ns-88 (Linux bench, workspace box)
+
+Versions: n7.1 minimal CLI from 1ns-83/1ns-86 (gcc 11.4.0, mov demuxer + aac decoder
++ pcm_f32le out); numpy 2.2.6. Inputs: /tmp/rt74/gen_aac.m4a (1ns-74 sine),
+/tmp/rt86/sig2_aac.m4a (1ns-86 noise+burst).
+
+1) Decodes (n7.1 CLI, mono f32le 48 kHz; -ss before -i):
+   plain, -ss 0, -ss 0.0213333, -ss 0.0426667 for both signals ->
+   aac_{sine,sig2}_{plain,ss0,ss1024,ss2048}_n71.f32
+   sizes: plain/ss0 577536 B (144384 samples); ss1024 573440 B (143360);
+   ss2048 569344 B (142336).
+
+2) Measure: measure_1ns88.py (attached): integer shift scan s in -2048..+2048
+   minimising full-overlap RMS of (other[k+s] - plain[k]); metrics per 1ns-86.
+   Key raw outputs:
+   sine440:
+     (a) plain n=144384; ss0 n=144384 delta 0, first=0, last=33640
+     (b) scan-min s=+1200 (11 periods of 440 Hz); full-overlap RMS: s=0 -45.34,
+         s=+1200 -45.97 dBFS; bit-identical at best shift: False
+         shift0: 24522 frames, 700.9 ms, peak -17.2, RMS100 -30.6 rel -9.5,
+         RMSspan -39.0 rel -17.9 ; >0.5LSB 706 samples [0,7353] = 153.2 ms
+         s=+1200: 143122 frames, 2983.0 ms, peak -18.0, RMSspan -46.0 rel -24.9
+     (c) -ss 0.0213333: n=143360 (delta -1024); natural s=-1024: 24375 frames,
+         680.0 ms, peak -18.0, RMSspan -39.4 rel -18.3; scan-min s=+1376
+         (2400 samples = 22 periods vs true alignment; full-overlap RMS
+         -45.90 vs -45.85 at s=-1024): 141943 frames, 2958.0 ms, RMSspan -45.9
+         -ss 0.0426667: n=142336 (delta -2048); natural s=-2048 = scan-min:
+         23274 frames, 657.6 ms, peak -18.2, RMSspan -42.5 rel -21.4
+         >0.5LSB: 1046 samples [0,5596] = 116.6 ms; bit-identical: False
+   noise+burst:
+     (a) plain n=144384; ss0 delta 0, first=0, last=32767
+     (b) scan-min s=+0 = natural; 32000 frames, 682.7 ms, peak -10.0,
+         RMS100 -23.9 rel -3.4, RMSspan -26.2 rel -10.5; >0.5LSB 31961 samples;
+         bit-identical: False
+     (c) -ss 0.0213333: natural s=-1024 = scan-min: 31743 frames, 661.3 ms,
+         peak -10.4, RMSspan -26.2 rel -10.7; >0.5LSB 31670 [0,31738]
+         -ss 0.0426667: natural s=-2048 = scan-min: 30719 frames, 640.0 ms,
+         peak -10.9, RMSspan -26.2 rel -10.7; >0.5LSB 30644 [0,30717]
+         bit-identical: False (both)
+   (d) no integer shift makes any pair bit-identical for either signal.
