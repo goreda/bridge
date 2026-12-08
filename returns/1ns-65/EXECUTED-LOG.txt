@@ -1,0 +1,17 @@
+1ns-65 executed log (Linux, g++ -std=c++17 -O2), 2026-12-08 UTC
+
+BUILD rev8 (work/): cmake -S work -B work/build -DCMAKE_BUILD_TYPE=Release && cmake --build work/build -j
+BUILD opt2 experiment (work2/, not shipped): same, rev7 api.cpp + TR zeroing
+CTEST rev8: 11/11 PASS (ctest_rev8.log; incl. new test_nonfinite: NaN/+Inf/-Inf x first/middle/last block x live/offline)
+
+BENCH (harness_1ns65.cpp, chain hit_detect;transient_restore_hd, 44100 mono, iters 3000/3000/400 @ 128/441/8192):
+rev7       blk=128: 241992 ns/block | blk=441: 730980  | blk=8192: 15364333
+rev8-opt1  blk=128: 244049 (+0.85%) | blk=441: 741366 (+1.42%) | blk=8192: 15349094 (-0.10%)
+rev8-opt2  blk=128: 243144 (+0.48%) | blk=441: 729508 (-0.20%) | blk=8192: 15359982 (-0.03%)
+
+BIT-IDENTITY GRID rev7 vs rev8 (1ns-60 generator, 3 chains x 2 sr x 2 ch x 7 blocks x 20 seeds):
+chunk 1000-1005: 420/420 bit-identical
+chunk 1005-1010: 420/420 bit-identical
+chunk 1010-1015: 420/420 bit-identical
+chunk 1015-1020: 420/420 bit-identical
+TOTAL: 1680/1680 bit-identical (grid_*.csv)

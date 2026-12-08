@@ -1,0 +1,6 @@
+1ns-66 executed log (Linux, g++ -std=c++17 -O2), 2026-12-08 UTC
+BUILD: g++ -std=c++17 -O2 -o harness66 harness_1ns66.cpp -ldl  (rev7 lib /tmp/rt64/rev7/build/libhushu.so, rev7 package sha256 41362d4f21ee8607e4c7aa2fa36cf72d5a9d91f40d5b6e684cc4874881759f7a)
+RUN: ./harness66 grid libhushu.so dets_a.csv 1000 1010  (34.2s; 360 runs)
+RUN: ./harness66 grid libhushu.so dets_b.csv 1010 1020  (36.4s; 360 runs)
+RUN: ./harness66 ghost libhushu.so dets_ghost.csv        (4.6s; 18 runs)
+738 runs total, all rc=0. Analysis: python3 time-match at 20 ms; outputs compare_summary.txt / compare_cells.csv.
