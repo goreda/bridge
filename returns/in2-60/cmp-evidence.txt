@@ -1,0 +1,15 @@
+cmp EmbeddedCuePacket.swift vs bridge returns/in2-57/EmbeddedCuePacket.swift:
+BYTE-EQUAL (cmp exit 0)
+sha256:
+9b95504845cfb24e21f5167c817ac9bbdf670c533b599b8b98c5a3d9341ff679  EmbeddedCuePacket.swift
+9b95504845cfb24e21f5167c817ac9bbdf670c533b599b8b98c5a3d9341ff679  /tmp/bridge-new/returns/in2-57/EmbeddedCuePacket.swift
+nine GorAVSubtitles inputs vs returns/in2-57/INPUT-SHA256S.txt:
+ASSParser.swift: OK
+SRTParser.swift: OK
+VTTParser.swift: OK
+SubtitleCue.swift: OK
+SubtitleCueOutput.swift: OK
+SubtitleController.swift: OK
+SubtitleSchedule.swift: OK
+SubtitleTrack.swift: OK
+SubtitlePlan.swift: OK
