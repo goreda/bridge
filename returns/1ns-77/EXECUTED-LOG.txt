@@ -1,0 +1,16 @@
+1ns-77 executed log, 2026-12-08 UTC, Linux. No gorav tree/code.
+1. curl -sL codeload.github.com/FFmpeg/FFmpeg/tar.gz/refs/tags/n7.1 (15881667 B).
+   tar listing: no libavcodec/opusdec.c at n7.1 (native decoder is libavcodec/opus/*);
+   extracted opus/, decode.c, avcodec.c, oggdec.c, oggparseopus.c.
+2. grep -n anchors (n7.1): oggparseopus.c:61-63 pre_skip->initial_padding+start_trimming;
+   oggdec.c:181-182/:239-240 start_trimming zeroed; :867-876 skip side data once;
+   opus/parse.c:334-336 delay + internal->skip_samples; decode.c:325-326 side-data read,
+   :349-381 sample drop; avcodec.c:365 flush; decode.c:2275 ff_decode_flush_buffers
+   (full body printed: no skip_samples restore).
+3. ffprobe -show_streams /tmp/rt74/gen_opus.ogg: codec_name=opus, initial_padding=312.
+   1ns-74 comparison numbers: initial 299008, seek0 299584 s16 values, delta 576
+   (=288 per channel at 48 kHz).
+4. n8.1 tarball fetched for the version-difference check: same anchors verified;
+   ff_decode_flush_buffers decode.c:2308 unchanged; oggdec.c:185/:246/:877-885 same;
+   oggparseopus.c:61-63 same; libavcodec/opus/parse.c:323 sets avctx->delay only,
+   grep -rn skip_samples libavcodec/opus/: 0 hits (n7.1 parse.c:336 had the seeding).
