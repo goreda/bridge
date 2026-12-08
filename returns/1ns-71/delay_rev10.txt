@@ -1,0 +1,9 @@
+hit_detect sr=44100 delay=2048
+transient_restore_hd sr=44100 delay=2048
+hit_detect;transient_restore_hd sr=44100 delay=4096
+hit_detect sr=48000 delay=2048
+transient_restore_hd sr=48000 delay=2048
+hit_detect;transient_restore_hd sr=48000 delay=4096
+hit_detect sr=96000 delay=2048
+transient_restore_hd sr=96000 delay=2048
+hit_detect;transient_restore_hd sr=96000 delay=4096
