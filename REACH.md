@@ -153,3 +153,6 @@ No row is marked rejected. Superseded: in2-1 r1, in2-2 v1 (rejected in 1ns-1 as 
 | in2-61 ASS-TEXT-LAST | in2 | yes (in2-61-return.tar.gz sha256 4a0b0d9c... verified, H-0853) | integrate: F1 guard (two added lines, patch-equal by the desk); 76 PASS both modes; finding F2 (Text twice) not fixed, decision to the parent | none |
 | 1ns-83 AAC-N71-BUILD | 1ns | yes (returns-1ns-83.tgz sha256 163398b2... verified, G1078) | integrate as a measurement: both aac seek effects reproduce on stock n7.1 with the 8.1.3 numbers; not rebuilt by the desk | none |
 | 1ns-84 REVIEW-IN2-59-60 | 1ns | yes (returns-1ns-84.tgz sha256 0a9bf062... verified, G1079) | integrate as a review: six checks pass, F1 and the vr= mismatch confirmed | none |
+| in2-62 ASS-TEXT-TWICE | in2 | yes (in2-62-return.tar.gz sha256 50a355dd... verified, H-0854) | integrate: F2 guard (2 removed, 2 added, patch-equal by the desk); 83 PASS both modes; Swift not built by the desk | none |
+| 1ns-85 REVIEW-IN2-61 | 1ns | yes (returns-1ns-85.tgz sha256 0e02f09d... verified, G1080) | integrate as a review: checks a to g pass | none |
+| 1ns-86 SEEK0-DBFS | 1ns | yes (returns-1ns-86.tgz sha256 a06f237f... verified, G1081) | integrate as a measurement: aac head above -60 dBFS peak; opus pure 312-sample shift, bit-identical after alignment | none |
