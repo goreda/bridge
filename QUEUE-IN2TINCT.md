@@ -14,6 +14,7 @@ Every packet carries: full run requested by architect block dia-20261207-1415, f
 
 | Rank | Row | What | Packet |
 | --- | --- | --- | --- |
+| 1 | in2-63 | second Format line in [Events] (F3 of 1ns-87): fix and tests, not counted by C9 (parent 19:13) | packets/dia-20261207-1415/in2-63/TASK.md |
 | - | in2-62 | RETURNED 2026-12-08 18:17 (H-0854), decided in returns/DESK-DECISIONS-20261208-1845.md | none |
 | - | in2-61 | RETURNED 2026-12-08 17:58 (H-0853), decided in returns/DESK-DECISIONS-20261208-1815.md; finding F2 waits for the parent | none |
 | - | in2-60 | RETURNED 2026-12-08 17:16 (H-0852), decided in returns/DESK-DECISIONS-20261208-1750.md; finding F1 to goreda | none |
