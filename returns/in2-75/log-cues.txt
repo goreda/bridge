@@ -1,0 +1,60 @@
+
+# aac_3s.mkv  TimecodeScale=1000000 CodecDelay(ns)=[21333333] SeekPreRoll(ns)=[] clusters=1 cues=1
+  cluster 0: segpos 469 timecode 0 blocks 142 first block times [0, 21, 42]
+  cue time 0 track 1 -> cluster 0 (first block time 0)
+  cue times (all): [0]
+
+# aac_6s.mkv  TimecodeScale=1000000 CodecDelay(ns)=[21333333] SeekPreRoll(ns)=[] clusters=2 cues=2
+  cluster 0: segpos 469 timecode 0 blocks 234 first block times [0, 21, 42]
+  cluster 1: segpos 82007 timecode 4992 blocks 49 first block times [4992, 5013, 5034]
+  cue time 0 track 1 -> cluster 0 (first block time 0)
+  cue time 4992 track 1 -> cluster 1 (first block time 4992)
+  cue times (all): [0, 4992]
+
+# ac3_3s.mkv  TimecodeScale=1000000 CodecDelay(ns)=[5333333] SeekPreRoll(ns)=[] clusters=1 cues=1
+  cluster 0: segpos 468 timecode 0 blocks 94 first block times [0, 32, 64]
+  cue time 0 track 1 -> cluster 0 (first block time 0)
+  cue times (all): [0]
+
+# ac3_6s.mkv  TimecodeScale=1000000 CodecDelay(ns)=[5333333] SeekPreRoll(ns)=[] clusters=2 cues=2
+  cluster 0: segpos 468 timecode 0 blocks 156 first block times [0, 32, 64]
+  cluster 1: segpos 121384 timecode 4992 blocks 32 first block times [4992, 5024, 5056]
+  cue time 0 track 1 -> cluster 0 (first block time 0)
+  cue time 4992 track 1 -> cluster 1 (first block time 4992)
+  cue times (all): [0, 4992]
+
+# eac3_3s.mkv  TimecodeScale=1000000 CodecDelay(ns)=[5333333] SeekPreRoll(ns)=[] clusters=1 cues=1
+  cluster 0: segpos 462 timecode 0 blocks 94 first block times [0, 32, 64]
+  cue time 0 track 1 -> cluster 0 (first block time 0)
+  cue times (all): [0]
+
+# eac3_6s.mkv  TimecodeScale=1000000 CodecDelay(ns)=[5333333] SeekPreRoll(ns)=[] clusters=2 cues=2
+  cluster 0: segpos 462 timecode 0 blocks 156 first block times [0, 32, 64]
+  cluster 1: segpos 121378 timecode 4992 blocks 32 first block times [4992, 5024, 5056]
+  cue time 0 track 1 -> cluster 0 (first block time 0)
+  cue time 4992 track 1 -> cluster 1 (first block time 4992)
+  cue times (all): [0, 4992]
+
+# mp3_3s.mkv  TimecodeScale=1000000 CodecDelay(ns)=[23020833] SeekPreRoll(ns)=[] clusters=1 cues=1
+  cluster 0: segpos 480 timecode 0 blocks 126 first block times [0, 24, 48]
+  cue time 0 track 1 -> cluster 0 (first block time 0)
+  cue times (all): [0]
+
+# mp3_6s.mkv  TimecodeScale=1000000 CodecDelay(ns)=[23020833] SeekPreRoll(ns)=[] clusters=2 cues=2
+  cluster 0: segpos 480 timecode 0 blocks 208 first block times [0, 24, 48]
+  cluster 1: segpos 81824 timecode 4992 blocks 43 first block times [4992, 5016, 5040]
+  cue time 0 track 1 -> cluster 0 (first block time 0)
+  cue time 4992 track 1 -> cluster 1 (first block time 4992)
+  cue times (all): [0, 4992]
+
+# opus_3s.mkv  TimecodeScale=1000000 CodecDelay(ns)=[6500000] SeekPreRoll(ns)=[80000000] clusters=1 cues=1
+  cluster 0: segpos 494 timecode 0 blocks 151 first block times [0, 21, 41]
+  cue time 0 track 1 -> cluster 0 (first block time 0)
+  cue times (all): [0]
+
+# opus_6s.mkv  TimecodeScale=1000000 CodecDelay(ns)=[6500000] SeekPreRoll(ns)=[80000000] clusters=2 cues=2
+  cluster 0: segpos 494 timecode 0 blocks 249 first block times [0, 21, 41]
+  cluster 1: segpos 44522 timecode 4981 blocks 52 first block times [4981, 5001, 5021]
+  cue time 0 track 1 -> cluster 0 (first block time 0)
+  cue time 4981 track 1 -> cluster 1 (first block time 4981)
+  cue times (all): [0, 4981]

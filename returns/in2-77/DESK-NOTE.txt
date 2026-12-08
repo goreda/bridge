@@ -1,0 +1,1 @@
+The four per-stage fuzz outputs out/fuzz-s0_6.txt.gz to fuzz-s3_6.txt.gz (about 1.27 MB each) are NOT mirrored. They are listed in SHA256SUMS of the lab archive (checked by the desk, 25 of 25). The 1536-case outputs are mirrored and byte-identical across the four stages (desk: same sha256 for all four).

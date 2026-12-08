@@ -1,0 +1,5 @@
+1ns-109 EXECUTED LOG (writing card; bridge main 080c6891; Swift NOT_RUN)
+1. Capture-point line numbers verified by grep/sed on snapshots/2ddfc14e GorAVFFmpegAdapter files: av_read_frame FAD:843, EOF flush send :846, avcodec_send_packet :872, avcodec_receive_frame :693, SKIP_SAMPLES refusal :792-794, emitConvertedChunk :657-672 (timing fields :670-671), delay read :746, anchor :750, gap fill :705-740, headFloorTicks set :513-515 / declared :557 / drop :859, codec-replacement gate :598 / swap :618-622, fresh converter install :629, EOF drain :822-830; L3SC reinitCount :29, seekCount :44, fresh-context zero-delay comment :36-37, drain :104-111.
+2. Test-file matrix and initial_padding values taken from returns/in2-73 (tables.md, REPORT (a)-(c)); PNS class from returns/in2-71; product-path reading from returns/1ns-104/1ns-107.
+3. TEAM2-CAPTURE-PLAN.md written (38 lines, under the 90 cap). No code, no audio, no private-tree content.
+NOT_RUN: every Swift compile/test and every runtime claim; the plan states expectations, it does not measure.

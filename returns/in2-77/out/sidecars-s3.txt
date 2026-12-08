@@ -1,0 +1,9 @@
+D1 full 10-field Format, ordinary rows => OK 2 cues [1.0-2.5|Default|Hello, world¦second line][3.0-4.0|Default|Two] styles ["Default:48.0"]
+D2 Event Format trailing comma, Dialogue 10 fields => ERR missingEventsFormat(line: 12)
+D3 Event Format trailing comma, Dialogue 11 fields (trailing comma) => ERR missingEventsFormat(line: 12)
+D4 Event Format normal, Dialogue ends with comma => OK 1 cues [1.0-2.5|Default|Hello,] styles ["Default:48.0"]
+D5 Style Format trailing comma, Style row trailing comma => OK 1 cues [1.0-2.5|Default|Hello, world¦second line] styles ["Default:48.0"]
+D6 Style Format trailing comma only => OK 1 cues [1.0-2.5|Default|Hello, world¦second line] styles []
+D7 aegisub-style Fontsize 48.5 => OK 1 cues [1.0-2.5|Default|Hello, world¦second line] styles ["Default:48.5"]
+D8 CRLF + BOM file => OK 1 cues [1.0-2.5|Default|Hello, world¦second line] styles ["Default:48.0"]
+D9 Comment + blank Text dialogue => ERR missingText(line: 14)
