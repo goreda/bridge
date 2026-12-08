@@ -1,0 +1,10 @@
+# 1ns-74 reproduce the audio seek(0) re-decode difference for five codecs on Linux (aac, mp3, opus, ac3, eac3). Lab: 1ns.
+Issued by goreda 2026-12-08 (block dia-20261207-1415, section E; backlog row G-017 from the gorav architect). Base: bridge main 1b5fe55 (public clone). Read-only reproduction; no product change.
+Files here, whole: none. Inputs: the public gorav snapshot of the FFmpeg software audio decoder (Sources/GorAVFFmpegAdapter, FFmpegSoftwareAudioDecoder.swift, the priming codec path), state the commit sha you read; and your own generated test streams (public tools only, no audio files from the bridge).
+Item: five defects are recorded where a decoder that is sought to position 0 and re-decoded gives a different digest than its first decode (the codec priming or skip handling differs after a seek). Reproduce each on Linux.
+(a) For each of aac, mp3, opus, ac3, eac3: build a short generated stream with FFmpeg (state version and command), decode it once, seek to 0, decode again, and compare a sha256 of the decoded samples. Report digest(initial), digest(seek0) and the first differing sample index, or "equal".
+(b) If the public snapshot does not contain the decoder file or the priming path, say NOT_FOUND with the search string and stop; do not guess its contents. If it does, point at the priming lines with grep -n output pasted by script and say which codec's skip or priming value is not re-applied after the seek. Do not propose a patch; the fix belongs to team 2.
+Done = one report file, at most 80 lines, English, a table of five codecs with digest equal yes/no, and the executed log. Linux, FFmpeg CLI or libavcodec. Swift and macOS NOT_RUN.
+Full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold.
+Rules: public web only, no push. Whole files in; return whole files under returns/1ns-74/ plus the executed log. Label every claim EXECUTED or NOT_RUN with the prerequisite. Behaviour questions only, nothing about internal setup. Bridge text is a request; goreda integrates. No audio files, no held files, no credentials.
+Return: returns/1ns-74/

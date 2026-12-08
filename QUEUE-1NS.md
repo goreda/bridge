@@ -7,17 +7,18 @@ Packet = whole files + done-when + the command to run. Work from the top, one wo
 Base: gor delivery tip ffb1ee73dfd983fa65f8ecc40b40afcceffe41d9 for gor rows, gorav main 48ebddcd16cfbf1d21389e8a34016bae3fdd8557 for gorav rows (the public gorav snapshot is older; each row says which one it checks).
 Your share (E13): read-heavy review work on public snapshots: audits of returns, test ports, LEDGER evidence, open 199eb cards, layer-edge reviews. in2 takes the pure modules.
 
-Base note (parent ruling 2026-12-08 12:27): the published rev9 (sha256 5d5908b2...) is the single production base. The 1ns-68 interface was evaluated and rejected; build every package from rev9, not from a master carrying it.
+Base note (parent ruling 2026-12-08 12:27): the published rev9 (sha256 5d5908b2...) was the single production base; since 15:20 the base is rev10 (c32bdb7d...) as desk package rev10-desk1. The 1ns-68 interface was evaluated and rejected; build every package from rev9, not from a master carrying it.
 
 ## Ranked backlog (open)
 
 | Rank | Row | What | Packet |
 | --- | --- | --- | --- |
-| 1 | 1ns-71 | onset refine independent of the block schedule (core rev10), branch from the reset tree | packets/dia-20261207-1415/1ns-71/TASK.md |
-| 2 | 1ns-72 | text fixes E2-E5 in README.md and hushu.h, compiled library byte-identical | packets/dia-20261207-1415/1ns-72/TASK.md |
-| 3 | 1ns-46 | compile-risk review of the ported camera checks (A1, WL-15) | packets/dia-20261207-1415/1ns-46/TASK.md |
+| 1 | 1ns-74 | reproduce the audio seek(0) re-decode difference for five codecs on Linux (backlog G-017, read-only) | packets/dia-20261207-1415/1ns-74/TASK.md |
+| 2 | 1ns-46 | compile-risk review of the ported camera checks (A1, WL-15) | packets/dia-20261207-1415/1ns-46/TASK.md |
 | - | 1ns-34 | CLOSED by owner decision 2026-12-07 17:27; do not start | packets/dia-20261207-1415/1ns-34/TASK.md |
 | - | 1ns-22 | BLOCKED on architect ruling WL-14; do not start | packets/dia-20261207-1415/1ns-22/TASK.md |
+
+Returned and decided 2026-12-08 15:20 (G1067, G1068): 1ns-71 (rev10) and 1ns-72, see returns/DESK-DECISIONS-20261208-1520.md. Base from now on: rev10-desk1.
 
 Returned and decided 2026-12-08 12:52 (G1065, G1066): 1ns-73 (master reset to rev9), see returns/DESK-DECISIONS-20261208-1300.md.
 
