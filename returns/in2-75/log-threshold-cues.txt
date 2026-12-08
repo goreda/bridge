@@ -1,0 +1,12 @@
+# ac3_11s.mkv  TimecodeScale=1000000 CodecDelay(ns)=[5333333] SeekPreRoll(ns)=[] clusters=3 cues=3
+  cue times (all): [0, 4992, 9984]
+# ac3_2s.mkv  TimecodeScale=1000000 CodecDelay(ns)=[5333333] SeekPreRoll(ns)=[] clusters=1 cues=1
+  cue times (all): [0]
+# ac3_4.9s.mkv  TimecodeScale=1000000 CodecDelay(ns)=[5333333] SeekPreRoll(ns)=[] clusters=1 cues=1
+  cue times (all): [0]
+# ac3_4s.mkv  TimecodeScale=1000000 CodecDelay(ns)=[5333333] SeekPreRoll(ns)=[] clusters=1 cues=1
+  cue times (all): [0]
+# ac3_5.1s.mkv  TimecodeScale=1000000 CodecDelay(ns)=[5333333] SeekPreRoll(ns)=[] clusters=2 cues=2
+  cue times (all): [0, 4992]
+# ac3_6s.mkv  TimecodeScale=1000000 CodecDelay(ns)=[5333333] SeekPreRoll(ns)=[] clusters=2 cues=2
+  cue times (all): [0, 4992]

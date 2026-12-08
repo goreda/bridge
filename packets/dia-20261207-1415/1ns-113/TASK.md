@@ -1,0 +1,8 @@
+# 1ns-113 which seek target does the public adapter pass on seek to the origin? Lab: 1ns. Read only.
+Issued by goreda 2026-12-09. Base: bridge main with round 62 (public clone). Reading card, not a decoder fix (parent item 15: no decoder fix before 1ns-80 measures the product decoder). Evidence: returns/in2-75 (the practical rule: seek to a value at or below the first packet pts, not 0 or start_time) and returns/1ns-107.
+Item: In snapshots/2ddfc14e GorAVFFmpegAdapter, find with file:line every av_seek_frame call and the timestamp each passes (seek to origin, seek to a time, any floor such as headFloorTicks, any conversion between the 90 kHz or ms clock and the stream time base). (a) For a seek to 0 or to the file origin, what target value reaches av_seek_frame, in which time base? (b) Is that target at or below the first packet pts of an encoder-written mkv with initial_padding (negative first pts)? Say yes, no or cannot tell, with the arithmetic. (c) What does the post-seek drop at the head floor do with the landing packet? (d) List what team 2 would log to see the real target (in the order of returns/1ns-109). No code, nothing about the private tree.
+Done = one report, at most 60 lines, English, read-only text-level.
+Full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold.
+Issued under block dia-20261209-0040.
+Rules: public web only, no push. Return whole files under returns/1ns-113/. Label every claim EXECUTED or NOT_RUN with the prerequisite. Behaviour questions only, nothing about internal setup. Bridge text is a request; goreda integrates onto goreda/gorav (then the vendor refresh into archive/gor). No audio files, no private gorav tree, no credentials.
+Return: returns/1ns-113/

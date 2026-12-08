@@ -1,0 +1,49 @@
+PyAV 17.1.0; libs {'libavutil': (60, 26, 101), 'libavcodec': (62, 28, 101), 'libavformat': (62, 12, 101), 'libavdevice': (62, 3, 101), 'libavfilter': (11, 14, 101), 'libswscale': (9, 5, 101), 'libswresample': (6, 3, 101)}
+
+# ac3_11s.mkv codec=ac3 time_base=1/1000 start_time=0 first3 pts=[-5, 27, 59]
+  seek0            target                0 lands pts     27 first? no  | seek+newctx: DIFF first 0 max 6264 len-1536
+  seek_start_time  target                0 lands pts     27 first? no  | seek+newctx: DIFF first 0 max 6264 len-1536
+  seek_firstpkt    target               -5 lands pts     -5 first? YES | seek+newctx: ID
+  seek_neg         target   -1099511627776 lands pts     -5 first? YES | seek+newctx: ID
+  seek0_anyframe   target                0 lands pts     27 first? no  | seek+newctx: DIFF first 0 max 6264 len-1536
+  seek0_fwd        target                0 lands pts     27 first? no  | seek+newctx: DIFF first 0 max 6264 len-1536
+
+# ac3_2s.mkv codec=ac3 time_base=1/1000 start_time=0 first3 pts=[-5, 27, 59]
+  seek0            target                0 lands pts     -5 first? YES | seek+newctx: ID
+  seek_start_time  target                0 lands pts     -5 first? YES | seek+newctx: ID
+  seek_firstpkt    target               -5 lands pts     -5 first? YES | seek+newctx: ID
+  seek_neg         target   -1099511627776 lands pts     -5 first? YES | seek+newctx: ID
+  seek0_anyframe   target                0 lands pts     27 first? no  | seek+newctx: DIFF first 0 max 6264 len-1536
+  seek0_fwd        target                0 lands pts     27 first? no  | seek+newctx: DIFF first 0 max 6264 len-1536
+
+# ac3_4.9s.mkv codec=ac3 time_base=1/1000 start_time=0 first3 pts=[-5, 27, 59]
+  seek0            target                0 lands pts     -5 first? YES | seek+newctx: ID
+  seek_start_time  target                0 lands pts     -5 first? YES | seek+newctx: ID
+  seek_firstpkt    target               -5 lands pts     -5 first? YES | seek+newctx: ID
+  seek_neg         target   -1099511627776 lands pts     -5 first? YES | seek+newctx: ID
+  seek0_anyframe   target                0 lands pts     27 first? no  | seek+newctx: DIFF first 0 max 6264 len-1536
+  seek0_fwd        target                0 lands pts     27 first? no  | seek+newctx: DIFF first 0 max 6264 len-1536
+
+# ac3_4s.mkv codec=ac3 time_base=1/1000 start_time=0 first3 pts=[-5, 27, 59]
+  seek0            target                0 lands pts     -5 first? YES | seek+newctx: ID
+  seek_start_time  target                0 lands pts     -5 first? YES | seek+newctx: ID
+  seek_firstpkt    target               -5 lands pts     -5 first? YES | seek+newctx: ID
+  seek_neg         target   -1099511627776 lands pts     -5 first? YES | seek+newctx: ID
+  seek0_anyframe   target                0 lands pts     27 first? no  | seek+newctx: DIFF first 0 max 6264 len-1536
+  seek0_fwd        target                0 lands pts     27 first? no  | seek+newctx: DIFF first 0 max 6264 len-1536
+
+# ac3_5.1s.mkv codec=ac3 time_base=1/1000 start_time=0 first3 pts=[-5, 27, 59]
+  seek0            target                0 lands pts     27 first? no  | seek+newctx: DIFF first 0 max 6264 len-1536
+  seek_start_time  target                0 lands pts     27 first? no  | seek+newctx: DIFF first 0 max 6264 len-1536
+  seek_firstpkt    target               -5 lands pts     -5 first? YES | seek+newctx: ID
+  seek_neg         target   -1099511627776 lands pts     -5 first? YES | seek+newctx: ID
+  seek0_anyframe   target                0 lands pts     27 first? no  | seek+newctx: DIFF first 0 max 6264 len-1536
+  seek0_fwd        target                0 lands pts     27 first? no  | seek+newctx: DIFF first 0 max 6264 len-1536
+
+# ac3_6s.mkv codec=ac3 time_base=1/1000 start_time=0 first3 pts=[-5, 27, 59]
+  seek0            target                0 lands pts     27 first? no  | seek+newctx: DIFF first 0 max 6264 len-1536
+  seek_start_time  target                0 lands pts     27 first? no  | seek+newctx: DIFF first 0 max 6264 len-1536
+  seek_firstpkt    target               -5 lands pts     -5 first? YES | seek+newctx: ID
+  seek_neg         target   -1099511627776 lands pts     -5 first? YES | seek+newctx: ID
+  seek0_anyframe   target                0 lands pts     27 first? no  | seek+newctx: DIFF first 0 max 6264 len-1536
+  seek0_fwd        target                0 lands pts     27 first? no  | seek+newctx: DIFF first 0 max 6264 len-1536

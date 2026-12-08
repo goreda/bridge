@@ -1,0 +1,16 @@
+ASS	1	R1	OK -> OK	1	154	ex id 1
+ASS	2	R2 refusal	OK -> ERR missingEventsFormat	0	41	ex id 321
+ASS	2	R2 refusal (trailing-comma Format)	OK -> ERR missingEventsFormat	0	3	ex id 465
+ASS	2	R5 fontsize refused	OK -> OK	0	141	ex id 8
+ASS	2	R6 PlayRes parsed (1920.0)	OK -> OK	0	24	ex id 247
+ASS	2	R6 PlayRes parsed (1920.0)	OK -> OK	1	3	ex id 511
+ASS	2	R6 PlayRes refused/recorded	OK -> OK	0	157	ex id 7
+ASS	2	R6 PlayRes refused/recorded	OK -> OK	1	7	ex id 67
+ASS	2	UNCLASSIFIED	ERR badDialogueFieldCount -> ERR missingEventsFormat	0	18	ex id 189
+ASS	2	UNCLASSIFIED	ERR badTimestamp -> ERR missingEventsFormat	0	13	ex id 69
+ASS	3	dup Text refusal	OK -> ERR missingEventsFormat	0	21	ex id 105
+SRT	1	R7	OK -> ERR missingBlockSeparator	0	170	ex id 9
+SRT	2	counter	OK -> OK	0	47	ex id 10
+SRT	2	counter	OK -> OK	1	200	ex id 5
+SRT	3	invalid timing	OK -> ERR missingBlockSeparator	0	66	ex id 10
+SRT	3	invalid timing	OK -> ERR missingBlockSeparator	1	70	ex id 31

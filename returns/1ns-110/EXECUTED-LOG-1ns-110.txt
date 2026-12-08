@@ -1,0 +1,6 @@
+1ns-110 EXECUTED LOG (read-only; bridge main 080c6891; Swift NOT_RUN)
+1. Read in full: returns/in2-67/README.md, in2-68/README.md, in2-69/README.md, in2-70/README.md, in2-72/README.md (prior session), in2-74/README.md, DESK-DECISIONS-20261209-0030.md, DESK-DECISIONS-20261209-0100.md.
+2. Diff-text checks per row: in2-67 FIXES.diff hunks @@ -274,7 +274,8 @@ (R1 trim) and @@ -36,7 +36,7 @@ (R4 isFinite); in2-68 ASSParser.diff hunks @@ -111,8 +112,12 @@ (R6 records), @@ -131,6 +136,8 @@ (R2 guard), @@ -170,11 +177,34 @@ (R5 skip + parseFontSize) plus parsePlayRes lines; in2-69 FIXES.diff hunks @@ -50,6 +54,10 @@ (R7 check) and @@ -22,6 +23,9 @@ (enum case) plus OverlapIndex/isFinite fallback lines; in2-70 ASSParser.diff (+2 lines, duplicate-Text guard after the R2 guard); in2-72 SRTParser.diff (index = cues.count + 1, verified in 1ns-105); in2-74 SRTParser.diff (@@ -57,8 +61,8 @@, contains("-->"), verified in 1ns-108).
+3. Packet-decoder column: in2-70 README (d) (in2-62 guard EmbeddedCuePacket.swift:84), in2-68 README sidecar section (decoder refuses Text-not-last earlier), in2-67 README (h5c CHANGED, packet path changed identically), in2-69 README judgment call 2 (packet decodes to []).
+4. Ledger written (10 rows incl. the no-change R8 row, 18 lines, under the 90 cap).
+NOT_RUN: every Swift compile/test; the R8 differential was read, not regenerated.

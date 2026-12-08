@@ -1,0 +1,129 @@
+PyAV 17.1.0; libs {'libavutil': (60, 26, 101), 'libavcodec': (62, 28, 101), 'libavformat': (62, 12, 101), 'libavdevice': (62, 3, 101), 'libavfilter': (11, 14, 101), 'libswscale': (9, 5, 101), 'libswresample': (6, 3, 101)}
+
+# aac_3s.m4a codec=aac time_base=1/48000 start_time=0 first3 pts=[-1024, 0, 1024]
+  seek0            target                0 lands pts      0 first? no  | seek+newctx: DIFF first 0 max 4485 len+0
+  seek_start_time  target                0 lands pts      0 first? no  | seek+newctx: DIFF first 0 max 4485 len+0
+  seek_firstpkt    target            -1024 lands pts  -1024 first? YES | seek+newctx: ID
+  seek_neg         target   -1099511627776 lands pts  -1024 first? YES | seek+newctx: ID
+  seek0_anyframe   target                0 lands pts      0 first? no  | seek+newctx: DIFF first 0 max 4485 len+0
+  seek0_fwd        target                0 lands pts      0 first? no  | seek+newctx: DIFF first 0 max 4485 len+0
+
+# aac_3s.mkv codec=aac time_base=1/1000 start_time=0 first3 pts=[-21, 0, 21]
+  seek0            target                0 lands pts      0 first? no  | seek+newctx: DIFF first 0 max 9894 len-1024
+  seek_start_time  target                0 lands pts      0 first? no  | seek+newctx: DIFF first 0 max 9894 len-1024
+  seek_firstpkt    target              -21 lands pts    -21 first? YES | seek+newctx: ID
+  seek_neg         target   -1099511627776 lands pts    -21 first? YES | seek+newctx: ID
+  seek0_anyframe   target                0 lands pts      0 first? no  | seek+newctx: DIFF first 0 max 9894 len-1024
+  seek0_fwd        target                0 lands pts      0 first? no  | seek+newctx: DIFF first 0 max 9894 len-1024
+
+# aac_6s.m4a codec=aac time_base=1/48000 start_time=0 first3 pts=[-1024, 0, 1024]
+  seek0            target                0 lands pts      0 first? no  | seek+newctx: DIFF first 0 max 4485 len+0
+  seek_start_time  target                0 lands pts      0 first? no  | seek+newctx: DIFF first 0 max 4485 len+0
+  seek_firstpkt    target            -1024 lands pts  -1024 first? YES | seek+newctx: ID
+  seek_neg         target   -1099511627776 lands pts  -1024 first? YES | seek+newctx: ID
+  seek0_anyframe   target                0 lands pts      0 first? no  | seek+newctx: DIFF first 0 max 4485 len+0
+  seek0_fwd        target                0 lands pts      0 first? no  | seek+newctx: DIFF first 0 max 4485 len+0
+
+# aac_6s.mkv codec=aac time_base=1/1000 start_time=0 first3 pts=[-21, 0, 21]
+  seek0            target                0 lands pts      0 first? no  | seek+newctx: DIFF first 0 max 9940 len-1024
+  seek_start_time  target                0 lands pts      0 first? no  | seek+newctx: DIFF first 0 max 9940 len-1024
+  seek_firstpkt    target              -21 lands pts    -21 first? YES | seek+newctx: ID
+  seek_neg         target   -1099511627776 lands pts    -21 first? YES | seek+newctx: ID
+  seek0_anyframe   target                0 lands pts      0 first? no  | seek+newctx: DIFF first 0 max 9940 len-1024
+  seek0_fwd        target                0 lands pts      0 first? no  | seek+newctx: DIFF first 0 max 9940 len-1024
+
+# ac3_3s.mkv codec=ac3 time_base=1/1000 start_time=0 first3 pts=[-5, 27, 59]
+  seek0            target                0 lands pts     -5 first? YES | seek+newctx: ID
+  seek_start_time  target                0 lands pts     -5 first? YES | seek+newctx: ID
+  seek_firstpkt    target               -5 lands pts     -5 first? YES | seek+newctx: ID
+  seek_neg         target   -1099511627776 lands pts     -5 first? YES | seek+newctx: ID
+  seek0_anyframe   target                0 lands pts     27 first? no  | seek+newctx: DIFF first 0 max 6264 len-1536
+  seek0_fwd        target                0 lands pts     27 first? no  | seek+newctx: DIFF first 0 max 6264 len-1536
+
+# ac3_6s.mkv codec=ac3 time_base=1/1000 start_time=0 first3 pts=[-5, 27, 59]
+  seek0            target                0 lands pts     27 first? no  | seek+newctx: DIFF first 0 max 6264 len-1536
+  seek_start_time  target                0 lands pts     27 first? no  | seek+newctx: DIFF first 0 max 6264 len-1536
+  seek_firstpkt    target               -5 lands pts     -5 first? YES | seek+newctx: ID
+  seek_neg         target   -1099511627776 lands pts     -5 first? YES | seek+newctx: ID
+  seek0_anyframe   target                0 lands pts     27 first? no  | seek+newctx: DIFF first 0 max 6264 len-1536
+  seek0_fwd        target                0 lands pts     27 first? no  | seek+newctx: DIFF first 0 max 6264 len-1536
+
+# alac_3s.m4a codec=alac time_base=1/48000 start_time=0 first3 pts=[0, 4096, 8192]
+  seek0            target                0 lands pts      0 first? YES | seek+newctx: ID
+  seek_start_time  target                0 lands pts      0 first? YES | seek+newctx: ID
+  seek_firstpkt    target                0 lands pts      0 first? YES | seek+newctx: ID
+  seek_neg         target   -1099511627776 lands pts      0 first? YES | seek+newctx: ID
+  seek0_anyframe   target                0 lands pts      0 first? YES | seek+newctx: ID
+  seek0_fwd        target                0 lands pts      0 first? YES | seek+newctx: ID
+
+# alac_6s.m4a codec=alac time_base=1/48000 start_time=0 first3 pts=[0, 4096, 8192]
+  seek0            target                0 lands pts      0 first? YES | seek+newctx: ID
+  seek_start_time  target                0 lands pts      0 first? YES | seek+newctx: ID
+  seek_firstpkt    target                0 lands pts      0 first? YES | seek+newctx: ID
+  seek_neg         target   -1099511627776 lands pts      0 first? YES | seek+newctx: ID
+  seek0_anyframe   target                0 lands pts      0 first? YES | seek+newctx: ID
+  seek0_fwd        target                0 lands pts      0 first? YES | seek+newctx: ID
+
+# eac3_3s.mkv codec=eac3 time_base=1/1000 start_time=0 first3 pts=[-5, 27, 59]
+  seek0            target                0 lands pts     -5 first? YES | seek+newctx: ID
+  seek_start_time  target                0 lands pts     -5 first? YES | seek+newctx: ID
+  seek_firstpkt    target               -5 lands pts     -5 first? YES | seek+newctx: ID
+  seek_neg         target   -1099511627776 lands pts     -5 first? YES | seek+newctx: ID
+  seek0_anyframe   target                0 lands pts     27 first? no  | seek+newctx: DIFF first 0 max 6215 len-1536
+  seek0_fwd        target                0 lands pts     27 first? no  | seek+newctx: DIFF first 0 max 6215 len-1536
+
+# eac3_6s.mkv codec=eac3 time_base=1/1000 start_time=0 first3 pts=[-5, 27, 59]
+  seek0            target                0 lands pts     27 first? no  | seek+newctx: DIFF first 0 max 6396 len-1536
+  seek_start_time  target                0 lands pts     27 first? no  | seek+newctx: DIFF first 0 max 6396 len-1536
+  seek_firstpkt    target               -5 lands pts     -5 first? YES | seek+newctx: ID
+  seek_neg         target   -1099511627776 lands pts     -5 first? YES | seek+newctx: ID
+  seek0_anyframe   target                0 lands pts     27 first? no  | seek+newctx: DIFF first 0 max 6396 len-1536
+  seek0_fwd        target                0 lands pts     27 first? no  | seek+newctx: DIFF first 0 max 6396 len-1536
+
+# mp3_3s.mkv codec=mp3float time_base=1/1000 start_time=0 first3 pts=[-23, 1, 25]
+  seek0            target                0 lands pts    -23 first? YES | seek+newctx: ID
+  seek_start_time  target                0 lands pts    -23 first? YES | seek+newctx: ID
+  seek_firstpkt    target              -23 lands pts    -23 first? YES | seek+newctx: ID
+  seek_neg         target   -1099511627776 lands pts    -23 first? YES | seek+newctx: ID
+  seek0_anyframe   target                0 lands pts      1 first? no  | seek+newctx: DIFF first 0 max 9768 len-1152
+  seek0_fwd        target                0 lands pts      1 first? no  | seek+newctx: DIFF first 0 max 9768 len-1152
+
+# mp3_6s.mkv codec=mp3float time_base=1/1000 start_time=0 first3 pts=[-23, 1, 25]
+  seek0            target                0 lands pts      1 first? no  | seek+newctx: DIFF first 0 max 9768 len-1152
+  seek_start_time  target                0 lands pts      1 first? no  | seek+newctx: DIFF first 0 max 9768 len-1152
+  seek_firstpkt    target              -23 lands pts    -23 first? YES | seek+newctx: ID
+  seek_neg         target   -1099511627776 lands pts    -23 first? YES | seek+newctx: ID
+  seek0_anyframe   target                0 lands pts      1 first? no  | seek+newctx: DIFF first 0 max 9768 len-1152
+  seek0_fwd        target                0 lands pts      1 first? no  | seek+newctx: DIFF first 0 max 9768 len-1152
+
+# opus_3s.mkv codec=opus time_base=1/1000 start_time=0 first3 pts=[-7, 14, 34]
+  seek0            target                0 lands pts     -7 first? YES | seek+newctx: ID
+  seek_start_time  target                0 lands pts     -7 first? YES | seek+newctx: ID
+  seek_firstpkt    target               -7 lands pts     -7 first? YES | seek+newctx: ID
+  seek_neg         target   -1099511627776 lands pts     -7 first? YES | seek+newctx: ID
+  seek0_anyframe   target                0 lands pts     14 first? no  | seek+newctx: DIFF first 0 max 8109 len-960
+  seek0_fwd        target                0 lands pts     14 first? no  | seek+newctx: DIFF first 0 max 8109 len-960
+
+# opus_3s.ogg codec=opus time_base=1/48000 start_time=0 first3 pts=[-312, 648, 1608]
+  seek0            target                0 lands pts   -312 first? YES | seek+newctx: ID
+  seek_start_time  target                0 lands pts   -312 first? YES | seek+newctx: ID
+  seek_firstpkt    target             -312 lands pts   -312 first? YES | seek+newctx: ID
+  seek_neg         target   -1099511627776 lands pts   -312 first? YES | seek+newctx: ID
+  seek0_anyframe   target                0 lands pts   -312 first? YES | seek+newctx: ID
+  seek0_fwd        target                0 lands pts   -312 first? YES | seek+newctx: ID
+
+# opus_6s.mkv codec=opus time_base=1/1000 start_time=0 first3 pts=[-7, 14, 34]
+  seek0            target                0 lands pts     14 first? no  | seek+newctx: DIFF first 0 max 8109 len-960
+  seek_start_time  target                0 lands pts     14 first? no  | seek+newctx: DIFF first 0 max 8109 len-960
+  seek_firstpkt    target               -7 lands pts     -7 first? YES | seek+newctx: ID
+  seek_neg         target   -1099511627776 lands pts     -7 first? YES | seek+newctx: ID
+  seek0_anyframe   target                0 lands pts     14 first? no  | seek+newctx: DIFF first 0 max 8109 len-960
+  seek0_fwd        target                0 lands pts     14 first? no  | seek+newctx: DIFF first 0 max 8109 len-960
+
+# opus_6s.ogg codec=opus time_base=1/48000 start_time=0 first3 pts=[-312, 648, 1608]
+  seek0            target                0 lands pts   -312 first? YES | seek+newctx: ID
+  seek_start_time  target                0 lands pts   -312 first? YES | seek+newctx: ID
+  seek_firstpkt    target             -312 lands pts   -312 first? YES | seek+newctx: ID
+  seek_neg         target   -1099511627776 lands pts   -312 first? YES | seek+newctx: ID
+  seek0_anyframe   target                0 lands pts   -312 first? YES | seek+newctx: ID
+  seek0_fwd        target                0 lands pts   -312 first? YES | seek+newctx: ID
