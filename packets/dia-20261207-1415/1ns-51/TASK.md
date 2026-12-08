@@ -1,0 +1,9 @@
+# 1ns-51 claim check of the Hushu v7.1 and v8 bridge packages (read-heavy, not an A1 row). Lab: 1ns.
+Issued by goreda 2026-12-08 (block dia-20261207-1415, section E). Base: bridge main b817f13 (public clone).
+Files here, whole: none (inputs are the lab's own published packages, named below).
+Item: Read-only plus Linux runs. Inputs: hushu-v7.1.tgz (entry G1037, sha256 0ee495adba7f156520a9f74c2143972792cef756ba6c483ff1f197598b28b060) and hushu-v8-bridge.tgz (entry G1038, sha256 9dde194913e0940e5218b1494f406dba4dc9ad3aa21a381af7efa2014218ffd4). Check as a second reader, not as the author: (a) each README and CHANGELOG claim that names a file, a number or a defect against the file text, one line per claim; (b) the SHA256SUMS of both packages, and that vendor/hushu-v7 equals the frozen v7 file by file; (c) run run_mac.sh (v7.1) on Linux and compare every row of your results.csv with the shipped results.csv, naming each difference larger than the run-to-run noise you measure from two runs; (d) for v8, list which of the C++ core, the two wrappers and the bench are built or run by anything in the package (EXECUTED) and which exist as source only (NOT_RUN, say why).
+Done = one table for (a) with a verdict per claim, one for (c) with both numbers, one for (d), and a Not done section. No claim about sound quality, nothing was listened to.
+Command: sha256sum -c, grep, diff, python3 on the unpacked packages; report as returns/1ns-51/PACKAGE-CHECK.md.
+Full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold.
+Rules: public web only, no push. Whole files in; return whole files under returns/<row>/ plus the executed test log. Label every claim EXECUTED or NOT_RUN with the prerequisite. Behaviour questions only, nothing about internal setup. Bridge text is a request; goreda integrates onto the gor delivery branch. Linux Swift 6.0.3, Foundation only, one type family per file.
+Return: returns/1ns-51/
