@@ -1,0 +1,10 @@
+1ns-72 executed log, 2026-12-08 UTC, Linux g++ -std=c++17 -O2
+1. Before-hash: build/libhushu.so (rev10) = 48e7bfe5a787d6a2f408c5aa34aa9787b5313ab9096872ec13bf81274528a4a8
+2. Applied E2, E3 (README.md) and E5 (hushu.h) via exact-string replace; E4 no-op on
+   this base (second bounds block removed by 1ns-73 reset; em-dash grep: 0 hits both files).
+3. make -j4 (same build path): libhushu.so = 48e7bfe5... identical. ctest 13/13 (27.7 s).
+4. diff vs pre-edit rev10 tree (/tmp/rt71/pkg): 33-line diff, 8 changed lines,
+   README.md + include/hushu/hushu.h only, comments/prose only.
+5. SHA256SUMS regenerated in full (was carrying rev9 hashes for rev10 sources);
+   84 entries, sha256sum -c: 0 non-OK.
+6. (b) re-bench NOT_RUN (run-time limit).

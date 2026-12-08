@@ -1,0 +1,33 @@
+--- /tmp/rt71/pkg/hushu-v8/README.md	2026-12-08 09:54:26.000000000 +0000
++++ README.md	2026-12-08 09:56:00.593739490 +0000
+@@ -28,7 +28,7 @@
+   - `hit_detect` — the HD causal hit detector (whitened, floor-relative,
+     robust z-score thresholds; false-fire-free on loud flat hiss).
+   - `transient_restore_hd` — live transient restore driven by the HD
+-    detector (46.4 ms lookahead, reported).
++    detector (2048 frames lookahead, 46.4 ms at 44.1 kHz, reported).
+   - `v7` — the frozen v7 line as a pre-pass stage (NMF hiss reduction with
+     measured noise term, copy-consistent SBR masking).
+ - `src/dsp/` — thin FFT/vector layer (vDSP on Apple, portable radix-2
+@@ -61,7 +61,8 @@
+   (attack peak -0.43/-0.6/-0.03/-0.64 dB per class synthetic, -0.45 dB
+   Alizadeh, -1.87 dB Pirniyakan; gap hiss = v7 +/- 0.0 dB).
+ - Live transient restore stage: 3.2% of one core at 5 ms blocks, 4.6% at
+-  10 ms blocks (Xeon 2.6 GHz; Linux-only, not a pass/fail number).
++  10 ms blocks (Xeon 2.6 GHz, measured before rev7, pending re-bench on the
++  current core; Linux-only, not a pass/fail number).
+ 
+ ## Rules carried from the v8 plan
+ 
+--- /tmp/rt71/pkg/hushu-v8/include/hushu/hushu.h	2026-12-08 08:01:32.000000000 +0000
++++ include/hushu/hushu.h	2026-12-08 09:56:00.593739490 +0000
+@@ -66,7 +66,8 @@
+ /* Offline path (first-open pre-pass and export): run the FULL chain,
+  * pre-pass stages included, over `frames` samples. The output is
+  * delay-compensated (the live lookahead delay is trimmed, so out is
+- * time-aligned with in). in and out may not alias. Returns 0 on success,
++ * time-aligned with in). in and out may not alias (not checked; aliasing
++ * is undefined behaviour). Returns 0 on success,
+  * -1 on bad arguments, -2 on internal error, -3 when any input sample is
+  * non-finite (out untouched, nothing stored; 1ns-65). */
+ int hushu_chain_process_offline(hushu_chain_t* chain,

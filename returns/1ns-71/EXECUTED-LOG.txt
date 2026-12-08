@@ -1,0 +1,19 @@
+1ns-71 executed log, 2026-12-08 UTC, Linux g++ -std=c++17 -O2 (2-core box)
+1. Applied env_keep_ fix to reset master (1ns-73 tree): hit_detect.hpp member,
+   hit_detect.cpp init sizing + shift, comments re-labeled (1ns-71).
+2. New tests/cpp/test_schedule_invariance.cpp: 12 schedules x {44100,48000} x {1,2} ch,
+   hit_detect detection list memcmp-exact vs uniform 8192 + audio memcmp. CMake registered.
+3. Build + ctest: 13/13 pass (27.5 s). Fresh package extract rebuild: 13/13 (27.5 s).
+4. (1) harness_1ns69 (binary from 1ns-69) vs rev10 lib, sig seed 1000, sched seeds
+   1..500 + 501..1000 at 44100 and 48000 (~70 s per 500): 0 differing schedules per rate.
+5. (2)(3) harness_1ns71 grid: rev9 lib = fresh build of the verified rev9 package extract
+   (libhushu.so d87b3b2f...). 10 chunks x 2 seeds, 2-way parallel on 2 cores, ~68 s/chunk pair.
+   1680/1680 audio bit-identical; 0 strength, 0 klass, 0 count diffs; 206 onset changes, max 10.6042 ms.
+6. (5) probe_delay on both libs: delay_frames identical (2048/2048/4096 at 44100/48000/96000).
+7. (6) envh_ sizing: 2048+refine_back+(2048+0.1sr+4096)+2048 floats = 16193/16720/23200 fl
+   = 64772/66880/92800 B at 44100/48000/96000.
+8. Package: README changelog appended; SHA256SUMS regenerated (84 files, excludes itself);
+   verified from fresh extract: sha256sum -c 0 non-OK, ctest 13/13.
+   hushu-v8-bridge-rev10.tgz 110340 B sha256 c32bdb7d39153d68f9ed8fbe51ea9b17b9e6fbda88b919a83e0aa098c1b61691
+Note: two grid waves were killed by the 120 s per-command cap (5-way parallel on 2 cores);
+all reported numbers come from the clean 2-seed-chunk reruns; grid_all.csv = concatenation of the 10 chunk CSVs.
