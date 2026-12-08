@@ -1,0 +1,6 @@
+1ns-106 EXECUTED LOG (read-only; bridge main c8af183c; Swift NOT_RUN)
+1. grep -rn 'SubtitlePlanContentID|\.index|CueIdentity|trackContentID|identity' across snapshots/a8153e1a.../GorAVSubtitles/*.swift and subtitle-tests/*.swift; per-hit verification by sed of the cited ranges.
+2. Readers found: SubtitleController :13-20,:32-33,:42,:49,:97-98; SubtitlePlan :149(pinned copy :166),:223,:269,:332; SubtitleCueOutput :13,:15,:36-37,:70,:74,:78; SubtitleCueDelivery :60,:79,:82-83; SubtitleSchedule :103,:113; SubtitleCue :18; tests SRTTests :30,:32 / ASSTests :54,:57 / SubtitlePlanTests :30,:32,:178,:181 / SubtitleTrackTests :83,:97. SubtitleSidecarSession: no hits.
+3. Producers: SRTParser :45 (file number, pre-fix), VTTParser :202 (running counter), ASSParser :212 (parser-assigned).
+4. Tests scan for non-1..n file indices: none; all snapshot fixtures use 1..n.
+NOT_RUN: every Swift compile/test; claims are source reads only.

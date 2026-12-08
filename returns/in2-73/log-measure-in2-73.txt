@@ -1,0 +1,1055 @@
+PyAV 17.1.0; libs {'libavutil': (60, 26, 101), 'libavcodec': (62, 28, 101), 'libavformat': (62, 12, 101), 'libavdevice': (62, 3, 101), 'libavfilter': (11, 14, 101), 'libswscale': (9, 5, 101), 'libswresample': (6, 3, 101)}
+
+# s102_aac.m4a  start_time=0 time_base=1/48000 dur=3.01s codec=aac fmt=fltp  prefix need 72000 samples
+  prefix/zero/raw            pass1   72720 pass2   72720  DIFF first 0 max 39.1 len+0
+  prefix/start_time/raw      pass1   72720 pass2   72720  DIFF first 0 max 39.1 len+0
+  prefix/firstpkt/raw        pass1   72720 pass2   72720  DIFF first 0 max 39.1 len+0
+  full_nodrain/zero/raw      pass1  144400 pass2  144400  DIFF first 0 max 41.5 len+0
+  full_nodrain/start_time/raw pass1  144400 pass2  144400  DIFF first 0 max 41.5 len+0
+  full_nodrain/firstpkt/raw  pass1  144400 pass2  144400  DIFF first 0 max 41.5 len+0
+  full_drain/zero/raw        pass1  144400 pass2  144400  DIFF first 0 max 41.5 len+0
+  full_drain/start_time/raw  pass1  144400 pass2  144400  DIFF first 0 max 41.5 len+0
+  full_drain/firstpkt/raw    pass1  144400 pass2  144400  DIFF first 0 max 41.5 len+0
+  prefix/zero/fwd/raw        pass1   72720 pass2   72704  DIFF first 0 max 32478.7 len-16
+  prefix/zero/s16            pass1   72720 pass2   72720  DIFF first 0 max 39.0 len+0
+  prefix/reopen/raw          pass1   72720 pass2   72720  ID
+  full_drain/zero/fwd/raw    pass1  144400 pass2  144384  DIFF first 0 max 32478.7 len-16
+  full_drain/zero/s16        pass1  144400 pass2  144400  DIFF first 0 max 42.0 len+0
+  full_drain/reopen/raw      pass1  144400 pass2  144400  ID
+  full_drain/reopen/s16      pass1  144400 pass2  144400  ID
+
+# s102_aac.mkv  start_time=0 time_base=1/1000 dur=3.02s codec=aac fmt=fltp  prefix need 72000 samples
+  prefix/zero/raw            pass1   72704 pass2   72704  DIFF first 0 max 32843.0 len+0
+  prefix/start_time/raw      pass1   72704 pass2   72704  DIFF first 0 max 32843.0 len+0
+  prefix/firstpkt/raw        pass1   72704 pass2   72704  DIFF first 0 max 59932.2 len+0
+  full_nodrain/zero/raw      pass1  144384 pass2  144384  DIFF first 0 max 32843.0 len+0
+  full_nodrain/start_time/raw pass1  144384 pass2  144384  DIFF first 0 max 32843.0 len+0
+  full_nodrain/firstpkt/raw  pass1  144384 pass2  145408  DIFF first 0 max 60375.9 len+1024
+  full_drain/zero/raw        pass1  144384 pass2  144384  DIFF first 0 max 32843.0 len+0
+  full_drain/start_time/raw  pass1  144384 pass2  144384  DIFF first 0 max 32843.0 len+0
+  full_drain/firstpkt/raw    pass1  144384 pass2  145408  DIFF first 0 max 60375.9 len+1024
+  prefix/zero/fwd/raw        pass1   72704 pass2   72704  DIFF first 0 max 32843.0 len+0
+  prefix/zero/s16            pass1   72704 pass2   72704  DIFF first 0 max 32843.0 len+0
+  prefix/reopen/raw          pass1   72704 pass2   72704  ID
+  full_drain/zero/fwd/raw    pass1  144384 pass2  144384  DIFF first 0 max 32843.0 len+0
+  full_drain/zero/s16        pass1  144384 pass2  144384  DIFF first 0 max 32843.0 len+0
+  full_drain/reopen/raw      pass1  144384 pass2  144384  ID
+  full_drain/reopen/s16      pass1  144384 pass2  144384  ID
+
+# s102_ac3.ac3  start_time=0 time_base=1/90000 dur=3.01s codec=ac3 fmt=fltp  prefix need 72000 samples
+  prefix/zero/raw            pass1   72192 pass2   72192  ID
+  prefix/start_time/raw      pass1   72192 pass2   72192  ID
+  prefix/firstpkt/raw        pass1   72192 pass2   72192  ID
+  full_nodrain/zero/raw      pass1  144384 pass2  144384  ID
+  full_nodrain/start_time/raw pass1  144384 pass2  144384  ID
+  full_nodrain/firstpkt/raw  pass1  144384 pass2  144384  ID
+  full_drain/zero/raw        pass1  144384 pass2  144384  ID
+  full_drain/start_time/raw  pass1  144384 pass2  144384  ID
+  full_drain/firstpkt/raw    pass1  144384 pass2  144384  ID
+  prefix/zero/fwd/raw        pass1   72192 pass2   72192  ID
+  prefix/zero/s16            pass1   72192 pass2   72192  ID
+  prefix/reopen/raw          pass1   72192 pass2   72192  ID
+  full_drain/zero/fwd/raw    pass1  144384 pass2  144384  ID
+  full_drain/zero/s16        pass1  144384 pass2  144384  ID
+  full_drain/reopen/raw      pass1  144384 pass2  144384  ID
+  full_drain/reopen/s16      pass1  144384 pass2  144384  ID
+
+# s102_ac3.mkv  start_time=0 time_base=1/1000 dur=3.00s codec=ac3 fmt=fltp  prefix need 72000 samples
+  prefix/zero/raw            pass1   73472 pass2   72192  HEAD+256 len-1280 (first 0, max 58082.5)
+  prefix/start_time/raw      pass1   73472 pass2   72192  HEAD+256 len-1280 (first 0, max 58082.5)
+  prefix/firstpkt/raw        pass1   73472 pass2   72192  HEAD+256 len-1280 (first 0, max 58082.5)
+  full_nodrain/zero/raw      pass1  144128 pass2  144384  HEAD+256 len+256 (first 0, max 58095.6)
+  full_nodrain/start_time/raw pass1  144128 pass2  144384  HEAD+256 len+256 (first 0, max 58095.6)
+  full_nodrain/firstpkt/raw  pass1  144128 pass2  144384  HEAD+256 len+256 (first 0, max 58095.6)
+  full_drain/zero/raw        pass1  144128 pass2  144384  HEAD+256 len+256 (first 0, max 58095.6)
+  full_drain/start_time/raw  pass1  144128 pass2  144384  HEAD+256 len+256 (first 0, max 58095.6)
+  full_drain/firstpkt/raw    pass1  144128 pass2  144384  HEAD+256 len+256 (first 0, max 58095.6)
+  prefix/zero/fwd/raw        pass1   73472 pass2   72192  DIFF first 0 max 48704.2 len-1280
+  prefix/zero/s16            pass1   73472 pass2   72192  HEAD+256 len-1280 (first 0, max 58083.0)
+  prefix/reopen/raw          pass1   73472 pass2   73472  ID
+  full_drain/zero/fwd/raw    pass1  144128 pass2  142848  DIFF first 0 max 48715.6 len-1280
+  full_drain/zero/s16        pass1  144128 pass2  144384  HEAD+256 len+256 (first 0, max 58095.0)
+  full_drain/reopen/raw      pass1  144128 pass2  144128  ID
+  full_drain/reopen/s16      pass1  144128 pass2  144128  ID
+
+# s102_eac3.eac3  start_time=0 time_base=1/90000 dur=3.01s codec=eac3 fmt=fltp  prefix need 72000 samples
+  prefix/zero/raw            pass1   72192 pass2   72192  ID
+  prefix/start_time/raw      pass1   72192 pass2   72192  ID
+  prefix/firstpkt/raw        pass1   72192 pass2   72192  ID
+  full_nodrain/zero/raw      pass1  144384 pass2  144384  ID
+  full_nodrain/start_time/raw pass1  144384 pass2  144384  ID
+  full_nodrain/firstpkt/raw  pass1  144384 pass2  144384  ID
+  full_drain/zero/raw        pass1  144384 pass2  144384  ID
+  full_drain/start_time/raw  pass1  144384 pass2  144384  ID
+  full_drain/firstpkt/raw    pass1  144384 pass2  144384  ID
+  prefix/zero/fwd/raw        pass1   72192 pass2   72192  ID
+  prefix/zero/s16            pass1   72192 pass2   72192  ID
+  prefix/reopen/raw          pass1   72192 pass2   72192  ID
+  full_drain/zero/fwd/raw    pass1  144384 pass2  144384  ID
+  full_drain/zero/s16        pass1  144384 pass2  144384  ID
+  full_drain/reopen/raw      pass1  144384 pass2  144384  ID
+  full_drain/reopen/s16      pass1  144384 pass2  144384  ID
+
+# s102_eac3.mkv  start_time=0 time_base=1/1000 dur=3.00s codec=eac3 fmt=fltp  prefix need 72000 samples
+  prefix/zero/raw            pass1   73472 pass2   72192  HEAD+256 len-1280 (first 0, max 58079.6)
+  prefix/start_time/raw      pass1   73472 pass2   72192  HEAD+256 len-1280 (first 0, max 58079.6)
+  prefix/firstpkt/raw        pass1   73472 pass2   72192  HEAD+256 len-1280 (first 0, max 58079.6)
+  full_nodrain/zero/raw      pass1  144128 pass2  144384  HEAD+256 len+256 (first 0, max 58089.1)
+  full_nodrain/start_time/raw pass1  144128 pass2  144384  HEAD+256 len+256 (first 0, max 58089.1)
+  full_nodrain/firstpkt/raw  pass1  144128 pass2  144384  HEAD+256 len+256 (first 0, max 58089.1)
+  full_drain/zero/raw        pass1  144128 pass2  144384  HEAD+256 len+256 (first 0, max 58089.1)
+  full_drain/start_time/raw  pass1  144128 pass2  144384  HEAD+256 len+256 (first 0, max 58089.1)
+  full_drain/firstpkt/raw    pass1  144128 pass2  144384  HEAD+256 len+256 (first 0, max 58089.1)
+  prefix/zero/fwd/raw        pass1   73472 pass2   72192  DIFF first 0 max 48704.4 len-1280
+  prefix/zero/s16            pass1   73472 pass2   72192  HEAD+256 len-1280 (first 0, max 58080.0)
+  prefix/reopen/raw          pass1   73472 pass2   73472  ID
+  full_drain/zero/fwd/raw    pass1  144128 pass2  142848  DIFF first 0 max 48714.4 len-1280
+  full_drain/zero/s16        pass1  144128 pass2  144384  HEAD+256 len+256 (first 0, max 58089.0)
+  full_drain/reopen/raw      pass1  144128 pass2  144128  ID
+  full_drain/reopen/s16      pass1  144128 pass2  144128  ID
+
+# s102_mp3.mkv  start_time=0 time_base=1/1000 dur=3.02s codec=mp3float fmt=fltp  prefix need 72000 samples
+  prefix/zero/raw            pass1   72623 pass2   72576  HEAD+1105 len-47 (first 0, max 31442.8)
+  prefix/start_time/raw      pass1   72623 pass2   72576  HEAD+1105 len-47 (first 0, max 31442.8)
+  prefix/firstpkt/raw        pass1   72623 pass2   72576  HEAD+1105 len-47 (first 0, max 31442.8)
+  full_nodrain/zero/raw      pass1  144000 pass2  145105  HEAD+1105 len+1105 (first 0, max 31442.8)
+  full_nodrain/start_time/raw pass1  144000 pass2  145105  HEAD+1105 len+1105 (first 0, max 31442.8)
+  full_nodrain/firstpkt/raw  pass1  144000 pass2  145105  HEAD+1105 len+1105 (first 0, max 31442.8)
+  full_drain/zero/raw        pass1  144000 pass2  145105  HEAD+1105 len+1105 (first 0, max 31442.8)
+  full_drain/start_time/raw  pass1  144000 pass2  145105  HEAD+1105 len+1105 (first 0, max 31442.8)
+  full_drain/firstpkt/raw    pass1  144000 pass2  145105  HEAD+1105 len+1105 (first 0, max 31442.8)
+  prefix/zero/fwd/raw        pass1   72623 pass2   72576  HEAD-47 len-47 (first 0, max 60829.4)
+  prefix/zero/s16            pass1   72623 pass2   72576  HEAD+1105 len-47 (first 0, max 31443.0)
+  prefix/reopen/raw          pass1   72623 pass2   72623  ID
+  full_drain/zero/fwd/raw    pass1  144000 pass2  143953  HEAD-47 len-47 (first 0, max 60829.4)
+  full_drain/zero/s16        pass1  144000 pass2  145105  HEAD+1105 len+1105 (first 0, max 31443.0)
+  full_drain/reopen/raw      pass1  144000 pass2  144000  ID
+  full_drain/reopen/s16      pass1  144000 pass2  144000  ID
+
+# s102_mp3.mp3  start_time=324870 time_base=1/14112000 dur=3.00s codec=mp3float fmt=fltp  prefix need 72000 samples
+  prefix/zero/raw            pass1   72623 pass2   72623  ID
+  prefix/start_time/raw      pass1   72623 pass2   72623  ID
+  prefix/firstpkt/raw        pass1   72623 pass2   72623  ID
+  full_nodrain/zero/raw      pass1  144000 pass2  144000  ID
+  full_nodrain/start_time/raw pass1  144000 pass2  144000  ID
+  full_nodrain/firstpkt/raw  pass1  144000 pass2  144000  ID
+  full_drain/zero/raw        pass1  144000 pass2  144000  ID
+  full_drain/start_time/raw  pass1  144000 pass2  144000  ID
+  full_drain/firstpkt/raw    pass1  144000 pass2  144000  ID
+  prefix/zero/fwd/raw        pass1   72623 pass2   72623  ID
+  prefix/zero/s16            pass1   72623 pass2   72623  ID
+  prefix/reopen/raw          pass1   72623 pass2   72623  ID
+  full_drain/zero/fwd/raw    pass1  144000 pass2  144000  ID
+  full_drain/zero/s16        pass1  144000 pass2  144000  ID
+  full_drain/reopen/raw      pass1  144000 pass2  144000  ID
+  full_drain/reopen/s16      pass1  144000 pass2  144000  ID
+
+# s102_opus.mkv  start_time=0 time_base=1/1000 dur=3.01s codec=opus fmt=fltp  prefix need 72000 samples
+  prefix/zero/raw            pass1   72648 pass2   72000  HEAD+312 len-648 (first 0, max 33329.1)
+  prefix/start_time/raw      pass1   72648 pass2   72000  HEAD+312 len-648 (first 0, max 33329.1)
+  prefix/firstpkt/raw        pass1   72648 pass2   72000  HEAD+312 len-648 (first 0, max 33329.1)
+  full_nodrain/zero/raw      pass1  144000 pass2  144312  HEAD+312 len+312 (first 0, max 33329.1)
+  full_nodrain/start_time/raw pass1  144000 pass2  144312  HEAD+312 len+312 (first 0, max 33329.1)
+  full_nodrain/firstpkt/raw  pass1  144000 pass2  144312  HEAD+312 len+312 (first 0, max 33329.1)
+  full_drain/zero/raw        pass1  144000 pass2  144312  HEAD+312 len+312 (first 0, max 33329.1)
+  full_drain/start_time/raw  pass1  144000 pass2  144312  HEAD+312 len+312 (first 0, max 33329.1)
+  full_drain/firstpkt/raw    pass1  144000 pass2  144312  HEAD+312 len+312 (first 0, max 33329.1)
+  prefix/zero/fwd/raw        pass1   72648 pass2   72000  DIFF first 0 max 32241.8 len-648
+  prefix/zero/s16            pass1   72648 pass2   72000  HEAD+312 len-648 (first 0, max 32923.0)
+  prefix/reopen/raw          pass1   72648 pass2   72648  ID
+  full_drain/zero/fwd/raw    pass1  144000 pass2  143352  DIFF first 0 max 32241.8 len-648
+  full_drain/zero/s16        pass1  144000 pass2  144312  HEAD+312 len+312 (first 0, max 32923.0)
+  full_drain/reopen/raw      pass1  144000 pass2  144000  ID
+  full_drain/reopen/s16      pass1  144000 pass2  144000  ID
+
+# s102_opus.ogg  start_time=24 time_base=1/48000 dur=3.01s codec=opus fmt=fltp  prefix need 72000 samples
+  prefix/zero/raw            pass1   72648 pass2   72000  HEAD+312 len-648 (first 0, max 33329.1)
+  prefix/start_time/raw      pass1   72648 pass2   72000  HEAD+312 len-648 (first 0, max 33329.1)
+  prefix/firstpkt/raw        pass1   72648 pass2   72000  HEAD+312 len-648 (first 0, max 33329.1)
+  full_nodrain/zero/raw      pass1  144024 pass2  144336  HEAD+312 len+312 (first 0, max 33329.1)
+  full_nodrain/start_time/raw pass1  144024 pass2  144336  HEAD+312 len+312 (first 0, max 33329.1)
+  full_nodrain/firstpkt/raw  pass1  144024 pass2  144336  HEAD+312 len+312 (first 0, max 33329.1)
+  full_drain/zero/raw        pass1  144024 pass2  144336  HEAD+312 len+312 (first 0, max 33329.1)
+  full_drain/start_time/raw  pass1  144024 pass2  144336  HEAD+312 len+312 (first 0, max 33329.1)
+  full_drain/firstpkt/raw    pass1  144024 pass2  144336  HEAD+312 len+312 (first 0, max 33329.1)
+  prefix/zero/fwd/raw        pass1   72648 pass2   72000  HEAD+312 len-648 (first 0, max 33329.1)
+  prefix/zero/s16            pass1   72648 pass2   72000  HEAD+312 len-648 (first 0, max 32923.0)
+  prefix/reopen/raw          pass1   72648 pass2   72648  ID
+  full_drain/zero/fwd/raw    pass1  144024 pass2  144336  HEAD+312 len+312 (first 0, max 33329.1)
+  full_drain/zero/s16        pass1  144024 pass2  144336  HEAD+312 len+312 (first 0, max 32923.0)
+  full_drain/reopen/raw      pass1  144024 pass2  144024  ID
+  full_drain/reopen/s16      pass1  144024 pass2  144024  ID
+
+# s102r_mp3.mkv  start_time=0 time_base=1/1000 dur=3.02s codec=mp3float fmt=fltp  prefix need 72000 samples
+  prefix/zero/raw            pass1   72623 pass2   72576  HEAD+1105 len-47 (first 0, max 31442.8)
+  prefix/start_time/raw      pass1   72623 pass2   72576  HEAD+1105 len-47 (first 0, max 31442.8)
+  prefix/firstpkt/raw        pass1   72623 pass2   72576  HEAD+1105 len-47 (first 0, max 31442.8)
+  full_nodrain/zero/raw      pass1  144000 pass2  145105  HEAD+1105 len+1105 (first 0, max 31442.8)
+  full_nodrain/start_time/raw pass1  144000 pass2  145105  HEAD+1105 len+1105 (first 0, max 31442.8)
+  full_nodrain/firstpkt/raw  pass1  144000 pass2  145105  HEAD+1105 len+1105 (first 0, max 31442.8)
+  full_drain/zero/raw        pass1  144000 pass2  145105  HEAD+1105 len+1105 (first 0, max 31442.8)
+  full_drain/start_time/raw  pass1  144000 pass2  145105  HEAD+1105 len+1105 (first 0, max 31442.8)
+  full_drain/firstpkt/raw    pass1  144000 pass2  145105  HEAD+1105 len+1105 (first 0, max 31442.8)
+  prefix/zero/fwd/raw        pass1   72623 pass2   72576  HEAD-47 len-47 (first 0, max 60829.4)
+  prefix/zero/s16            pass1   72623 pass2   72576  HEAD+1105 len-47 (first 0, max 31443.0)
+  prefix/reopen/raw          pass1   72623 pass2   72623  ID
+  full_drain/zero/fwd/raw    pass1  144000 pass2  143953  HEAD-47 len-47 (first 0, max 60829.4)
+  full_drain/zero/s16        pass1  144000 pass2  145105  HEAD+1105 len+1105 (first 0, max 31443.0)
+  full_drain/reopen/raw      pass1  144000 pass2  144000  ID
+  full_drain/reopen/s16      pass1  144000 pass2  144000  ID
+
+# s71_aac_m4a.m4a  start_time=0 time_base=1/48000 dur=6.00s codec=aac fmt=fltp  prefix need 144000 samples
+  prefix/zero/raw            pass1  144384 pass2  144384  DIFF first 0 max 4484.7 len+0
+  prefix/start_time/raw      pass1  144384 pass2  144384  DIFF first 0 max 4484.7 len+0
+  prefix/firstpkt/raw        pass1  144384 pass2  144384  DIFF first 0 max 1151.8 len+0
+  full_nodrain/zero/raw      pass1  288768 pass2  288768  DIFF first 0 max 4484.7 len+0
+  full_nodrain/start_time/raw pass1  288768 pass2  288768  DIFF first 0 max 4484.7 len+0
+  full_nodrain/firstpkt/raw  pass1  288768 pass2  288768  DIFF first 0 max 1213.5 len+0
+  full_drain/zero/raw        pass1  288768 pass2  288768  DIFF first 0 max 4484.7 len+0
+  full_drain/start_time/raw  pass1  288768 pass2  288768  DIFF first 0 max 4484.7 len+0
+  full_drain/firstpkt/raw    pass1  288768 pass2  288768  DIFF first 0 max 1213.5 len+0
+  prefix/zero/fwd/raw        pass1  144384 pass2  144384  DIFF first 0 max 4484.7 len+0
+  prefix/zero/s16            pass1  144384 pass2  144384  DIFF first 0 max 4485.0 len+0
+  prefix/reopen/raw          pass1  144384 pass2  144384  ID
+  full_drain/zero/fwd/raw    pass1  288768 pass2  288768  DIFF first 0 max 4484.7 len+0
+  full_drain/zero/s16        pass1  288768 pass2  288768  DIFF first 0 max 4485.0 len+0
+  full_drain/reopen/raw      pass1  288768 pass2  288768  ID
+  full_drain/reopen/s16      pass1  288768 pass2  288768  ID
+
+# s71_aac_m4a.mkv  start_time=0 time_base=1/1000 dur=6.02s codec=aac fmt=fltp  prefix need 144000 samples
+  prefix/zero/raw            pass1  144384 pass2  144384  DIFF first 0 max 1086.8 len+0
+  prefix/start_time/raw      pass1  144384 pass2  144384  DIFF first 0 max 1086.8 len+0
+  prefix/firstpkt/raw        pass1  144384 pass2  144384  DIFF first 0 max 1086.8 len+0
+  full_nodrain/zero/raw      pass1  289792 pass2  289792  DIFF first 0 max 1213.5 len+0
+  full_nodrain/start_time/raw pass1  289792 pass2  289792  DIFF first 0 max 1213.5 len+0
+  full_nodrain/firstpkt/raw  pass1  289792 pass2  289792  DIFF first 0 max 1213.5 len+0
+  full_drain/zero/raw        pass1  289792 pass2  289792  DIFF first 0 max 1213.5 len+0
+  full_drain/start_time/raw  pass1  289792 pass2  289792  DIFF first 0 max 1213.5 len+0
+  full_drain/firstpkt/raw    pass1  289792 pass2  289792  DIFF first 0 max 1213.5 len+0
+  prefix/zero/fwd/raw        pass1  144384 pass2  144384  DIFF first 0 max 1086.8 len+0
+  prefix/zero/s16            pass1  144384 pass2  144384  DIFF first 3 max 1086.0 len+0
+  prefix/reopen/raw          pass1  144384 pass2  144384  ID
+  full_drain/zero/fwd/raw    pass1  289792 pass2  289792  DIFF first 0 max 1213.5 len+0
+  full_drain/zero/s16        pass1  289792 pass2  289792  DIFF first 3 max 1213.0 len+0
+  full_drain/reopen/raw      pass1  289792 pass2  289792  ID
+  full_drain/reopen/s16      pass1  289792 pass2  289792  ID
+
+# s71_aac_mka.mka  start_time=0 time_base=1/1000 dur=6.02s codec=aac fmt=fltp  prefix need 144000 samples
+  prefix/zero/raw            pass1  144384 pass2  144384  DIFF first 0 max 4484.7 len+0
+  prefix/start_time/raw      pass1  144384 pass2  144384  DIFF first 0 max 4484.7 len+0
+  prefix/firstpkt/raw        pass1  144384 pass2  144384  DIFF first 0 max 9749.7 len+0
+  full_nodrain/zero/raw      pass1  288768 pass2  288768  DIFF first 0 max 4484.7 len+0
+  full_nodrain/start_time/raw pass1  288768 pass2  288768  DIFF first 0 max 4484.7 len+0
+  full_nodrain/firstpkt/raw  pass1  288768 pass2  289792  DIFF first 0 max 10020.7 len+1024
+  full_drain/zero/raw        pass1  288768 pass2  288768  DIFF first 0 max 4484.7 len+0
+  full_drain/start_time/raw  pass1  288768 pass2  288768  DIFF first 0 max 4484.7 len+0
+  full_drain/firstpkt/raw    pass1  288768 pass2  289792  DIFF first 0 max 10020.7 len+1024
+  prefix/zero/fwd/raw        pass1  144384 pass2  144384  DIFF first 0 max 4484.7 len+0
+  prefix/zero/s16            pass1  144384 pass2  144384  DIFF first 0 max 4485.0 len+0
+  prefix/reopen/raw          pass1  144384 pass2  144384  ID
+  full_drain/zero/fwd/raw    pass1  288768 pass2  288768  DIFF first 0 max 4484.7 len+0
+  full_drain/zero/s16        pass1  288768 pass2  288768  DIFF first 0 max 4485.0 len+0
+  full_drain/reopen/raw      pass1  288768 pass2  288768  ID
+  full_drain/reopen/s16      pass1  288768 pass2  288768  ID
+
+# s71_aac_mka.mkv  start_time=0 time_base=1/1000 dur=6.04s codec=aac fmt=fltp  prefix need 144000 samples
+  prefix/zero/raw            pass1  144384 pass2  144384  DIFF first 0 max 4484.7 len+0
+  prefix/start_time/raw      pass1  144384 pass2  144384  DIFF first 0 max 4484.7 len+0
+  prefix/firstpkt/raw        pass1  144384 pass2  144384  DIFF first 0 max 9749.7 len+0
+  full_nodrain/zero/raw      pass1  288768 pass2  288768  DIFF first 0 max 4484.7 len+0
+  full_nodrain/start_time/raw pass1  288768 pass2  288768  DIFF first 0 max 4484.7 len+0
+  full_nodrain/firstpkt/raw  pass1  288768 pass2  289792  DIFF first 0 max 10020.7 len+1024
+  full_drain/zero/raw        pass1  288768 pass2  288768  DIFF first 0 max 4484.7 len+0
+  full_drain/start_time/raw  pass1  288768 pass2  288768  DIFF first 0 max 4484.7 len+0
+  full_drain/firstpkt/raw    pass1  288768 pass2  289792  DIFF first 0 max 10020.7 len+1024
+  prefix/zero/fwd/raw        pass1  144384 pass2  144384  DIFF first 0 max 4484.7 len+0
+  prefix/zero/s16            pass1  144384 pass2  144384  DIFF first 0 max 4485.0 len+0
+  prefix/reopen/raw          pass1  144384 pass2  144384  ID
+  full_drain/zero/fwd/raw    pass1  288768 pass2  288768  DIFF first 0 max 4484.7 len+0
+  full_drain/zero/s16        pass1  288768 pass2  288768  DIFF first 0 max 4485.0 len+0
+  full_drain/reopen/raw      pass1  288768 pass2  288768  ID
+  full_drain/reopen/s16      pass1  288768 pass2  288768  ID
+
+# s71_ac3.ac3  start_time=0 time_base=1/90000 dur=6.02s codec=ac3 fmt=fltp  prefix need 144000 samples
+  prefix/zero/raw            pass1  144384 pass2  144384  ID
+  prefix/start_time/raw      pass1  144384 pass2  144384  ID
+  prefix/firstpkt/raw        pass1  144384 pass2  144384  ID
+  full_nodrain/zero/raw      pass1  288768 pass2  288768  ID
+  full_nodrain/start_time/raw pass1  288768 pass2  288768  ID
+  full_nodrain/firstpkt/raw  pass1  288768 pass2  288768  ID
+  full_drain/zero/raw        pass1  288768 pass2  288768  ID
+  full_drain/start_time/raw  pass1  288768 pass2  288768  ID
+  full_drain/firstpkt/raw    pass1  288768 pass2  288768  ID
+  prefix/zero/fwd/raw        pass1  144384 pass2  144384  ID
+  prefix/zero/s16            pass1  144384 pass2  144384  ID
+  prefix/reopen/raw          pass1  144384 pass2  144384  ID
+  full_drain/zero/fwd/raw    pass1  288768 pass2  288768  ID
+  full_drain/zero/s16        pass1  288768 pass2  288768  ID
+  full_drain/reopen/raw      pass1  288768 pass2  288768  ID
+  full_drain/reopen/s16      pass1  288768 pass2  288768  ID
+
+# s71_ac3.mkv  start_time=0 time_base=1/1000 dur=6.02s codec=ac3 fmt=fltp  prefix need 144000 samples
+  prefix/zero/raw            pass1  144384 pass2  144384  ID
+  prefix/start_time/raw      pass1  144384 pass2  144384  ID
+  prefix/firstpkt/raw        pass1  144384 pass2  144384  ID
+  full_nodrain/zero/raw      pass1  288768 pass2  288768  ID
+  full_nodrain/start_time/raw pass1  288768 pass2  288768  ID
+  full_nodrain/firstpkt/raw  pass1  288768 pass2  288768  ID
+  full_drain/zero/raw        pass1  288768 pass2  288768  ID
+  full_drain/start_time/raw  pass1  288768 pass2  288768  ID
+  full_drain/firstpkt/raw    pass1  288768 pass2  288768  ID
+  prefix/zero/fwd/raw        pass1  144384 pass2  144384  ID
+  prefix/zero/s16            pass1  144384 pass2  144384  ID
+  prefix/reopen/raw          pass1  144384 pass2  144384  ID
+  full_drain/zero/fwd/raw    pass1  288768 pass2  288768  ID
+  full_drain/zero/s16        pass1  288768 pass2  288768  ID
+  full_drain/reopen/raw      pass1  288768 pass2  288768  ID
+  full_drain/reopen/s16      pass1  288768 pass2  288768  ID
+
+# s71_eac3.eac3  start_time=0 time_base=1/90000 dur=6.02s codec=eac3 fmt=fltp  prefix need 144000 samples
+  prefix/zero/raw            pass1  144384 pass2  144384  ID
+  prefix/start_time/raw      pass1  144384 pass2  144384  ID
+  prefix/firstpkt/raw        pass1  144384 pass2  144384  ID
+  full_nodrain/zero/raw      pass1  288768 pass2  288768  ID
+  full_nodrain/start_time/raw pass1  288768 pass2  288768  ID
+  full_nodrain/firstpkt/raw  pass1  288768 pass2  288768  ID
+  full_drain/zero/raw        pass1  288768 pass2  288768  ID
+  full_drain/start_time/raw  pass1  288768 pass2  288768  ID
+  full_drain/firstpkt/raw    pass1  288768 pass2  288768  ID
+  prefix/zero/fwd/raw        pass1  144384 pass2  144384  ID
+  prefix/zero/s16            pass1  144384 pass2  144384  ID
+  prefix/reopen/raw          pass1  144384 pass2  144384  ID
+  full_drain/zero/fwd/raw    pass1  288768 pass2  288768  ID
+  full_drain/zero/s16        pass1  288768 pass2  288768  ID
+  full_drain/reopen/raw      pass1  288768 pass2  288768  ID
+  full_drain/reopen/s16      pass1  288768 pass2  288768  ID
+
+# s71_eac3.mkv  start_time=0 time_base=1/1000 dur=6.02s codec=eac3 fmt=fltp  prefix need 144000 samples
+  prefix/zero/raw            pass1  144384 pass2  144384  ID
+  prefix/start_time/raw      pass1  144384 pass2  144384  ID
+  prefix/firstpkt/raw        pass1  144384 pass2  144384  ID
+  full_nodrain/zero/raw      pass1  288768 pass2  288768  ID
+  full_nodrain/start_time/raw pass1  288768 pass2  288768  ID
+  full_nodrain/firstpkt/raw  pass1  288768 pass2  288768  ID
+  full_drain/zero/raw        pass1  288768 pass2  288768  ID
+  full_drain/start_time/raw  pass1  288768 pass2  288768  ID
+  full_drain/firstpkt/raw    pass1  288768 pass2  288768  ID
+  prefix/zero/fwd/raw        pass1  144384 pass2  144384  ID
+  prefix/zero/s16            pass1  144384 pass2  144384  ID
+  prefix/reopen/raw          pass1  144384 pass2  144384  ID
+  full_drain/zero/fwd/raw    pass1  288768 pass2  288768  ID
+  full_drain/zero/s16        pass1  288768 pass2  288768  ID
+  full_drain/reopen/raw      pass1  288768 pass2  288768  ID
+  full_drain/reopen/s16      pass1  288768 pass2  288768  ID
+
+# s71_mp3.mkv  start_time=0 time_base=1/1000 dur=6.02s codec=mp3float fmt=fltp  prefix need 144000 samples
+  prefix/zero/raw            pass1  144000 pass2  144000  ID
+  prefix/start_time/raw      pass1  144000 pass2  144000  ID
+  prefix/firstpkt/raw        pass1  144000 pass2  144000  ID
+  full_nodrain/zero/raw      pass1  289105 pass2  289105  ID
+  full_nodrain/start_time/raw pass1  289105 pass2  289105  ID
+  full_nodrain/firstpkt/raw  pass1  289105 pass2  289105  ID
+  full_drain/zero/raw        pass1  289105 pass2  289105  ID
+  full_drain/start_time/raw  pass1  289105 pass2  289105  ID
+  full_drain/firstpkt/raw    pass1  289105 pass2  289105  ID
+  prefix/zero/fwd/raw        pass1  144000 pass2  144000  ID
+  prefix/zero/s16            pass1  144000 pass2  144000  ID
+  prefix/reopen/raw          pass1  144000 pass2  144000  ID
+  full_drain/zero/fwd/raw    pass1  289105 pass2  289105  ID
+  full_drain/zero/s16        pass1  289105 pass2  289105  ID
+  full_drain/reopen/raw      pass1  289105 pass2  289105  ID
+  full_drain/reopen/s16      pass1  289105 pass2  289105  ID
+
+# s71_mp3.mp3  start_time=324870 time_base=1/14112000 dur=6.00s codec=mp3float fmt=fltp  prefix need 144000 samples
+  prefix/zero/raw            pass1  144047 pass2  144047  ID
+  prefix/start_time/raw      pass1  144047 pass2  144047  ID
+  prefix/firstpkt/raw        pass1  144047 pass2  144047  ID
+  full_nodrain/zero/raw      pass1  288000 pass2  288000  ID
+  full_nodrain/start_time/raw pass1  288000 pass2  288000  ID
+  full_nodrain/firstpkt/raw  pass1  288000 pass2  288000  ID
+  full_drain/zero/raw        pass1  288000 pass2  288000  ID
+  full_drain/start_time/raw  pass1  288000 pass2  288000  ID
+  full_drain/firstpkt/raw    pass1  288000 pass2  288000  ID
+  prefix/zero/fwd/raw        pass1  144047 pass2  144047  ID
+  prefix/zero/s16            pass1  144047 pass2  144047  ID
+  prefix/reopen/raw          pass1  144047 pass2  144047  ID
+  full_drain/zero/fwd/raw    pass1  288000 pass2  288000  ID
+  full_drain/zero/s16        pass1  288000 pass2  288000  ID
+  full_drain/reopen/raw      pass1  288000 pass2  288000  ID
+  full_drain/reopen/s16      pass1  288000 pass2  288000  ID
+
+# s71_opus_mka.mka  start_time=0 time_base=1/1000 dur=6.01s codec=opus fmt=fltp  prefix need 144000 samples
+  prefix/zero/raw            pass1  144648 pass2  144000  DIFF first 0 max 5721.0 len-648
+  prefix/start_time/raw      pass1  144648 pass2  144000  DIFF first 0 max 5721.0 len-648
+  prefix/firstpkt/raw        pass1  144648 pass2  144000  HEAD+312 len-648 (first 0, max 6593.9)
+  full_nodrain/zero/raw      pass1  288000 pass2  287352  DIFF first 0 max 5895.0 len-648
+  full_nodrain/start_time/raw pass1  288000 pass2  287352  DIFF first 0 max 5895.0 len-648
+  full_nodrain/firstpkt/raw  pass1  288000 pass2  288312  HEAD+312 len+312 (first 0, max 6593.9)
+  full_drain/zero/raw        pass1  288000 pass2  287352  DIFF first 0 max 5895.0 len-648
+  full_drain/start_time/raw  pass1  288000 pass2  287352  DIFF first 0 max 5895.0 len-648
+  full_drain/firstpkt/raw    pass1  288000 pass2  288312  HEAD+312 len+312 (first 0, max 6593.9)
+  prefix/zero/fwd/raw        pass1  144648 pass2  144000  DIFF first 0 max 5721.0 len-648
+  prefix/zero/s16            pass1  144648 pass2  144000  DIFF first 0 max 5721.0 len-648
+  prefix/reopen/raw          pass1  144648 pass2  144648  ID
+  full_drain/zero/fwd/raw    pass1  288000 pass2  287352  DIFF first 0 max 5895.0 len-648
+  full_drain/zero/s16        pass1  288000 pass2  287352  DIFF first 0 max 5895.0 len-648
+  full_drain/reopen/raw      pass1  288000 pass2  288000  ID
+  full_drain/reopen/s16      pass1  288000 pass2  288000  ID
+
+# s71_opus_mka.mkv  start_time=0 time_base=1/1000 dur=6.01s codec=opus fmt=fltp  prefix need 144000 samples
+  prefix/zero/raw            pass1  144648 pass2  144000  DIFF first 0 max 5721.0 len-648
+  prefix/start_time/raw      pass1  144648 pass2  144000  DIFF first 0 max 5721.0 len-648
+  prefix/firstpkt/raw        pass1  144648 pass2  144000  HEAD+312 len-648 (first 0, max 6593.9)
+  full_nodrain/zero/raw      pass1  288000 pass2  287352  DIFF first 0 max 5895.0 len-648
+  full_nodrain/start_time/raw pass1  288000 pass2  287352  DIFF first 0 max 5895.0 len-648
+  full_nodrain/firstpkt/raw  pass1  288000 pass2  288312  HEAD+312 len+312 (first 0, max 6593.9)
+  full_drain/zero/raw        pass1  288000 pass2  287352  DIFF first 0 max 5895.0 len-648
+  full_drain/start_time/raw  pass1  288000 pass2  287352  DIFF first 0 max 5895.0 len-648
+  full_drain/firstpkt/raw    pass1  288000 pass2  288312  HEAD+312 len+312 (first 0, max 6593.9)
+  prefix/zero/fwd/raw        pass1  144648 pass2  144000  DIFF first 0 max 5721.0 len-648
+  prefix/zero/s16            pass1  144648 pass2  144000  DIFF first 0 max 5721.0 len-648
+  prefix/reopen/raw          pass1  144648 pass2  144648  ID
+  full_drain/zero/fwd/raw    pass1  288000 pass2  287352  DIFF first 0 max 5895.0 len-648
+  full_drain/zero/s16        pass1  288000 pass2  287352  DIFF first 0 max 5895.0 len-648
+  full_drain/reopen/raw      pass1  288000 pass2  288000  ID
+  full_drain/reopen/s16      pass1  288000 pass2  288000  ID
+
+# s71_opus_ogg.mkv  start_time=0 time_base=1/1000 dur=6.01s codec=opus fmt=fltp  prefix need 144000 samples
+  prefix/zero/raw            pass1  144648 pass2  144000  DIFF first 0 max 5721.0 len-648
+  prefix/start_time/raw      pass1  144648 pass2  144000  DIFF first 0 max 5721.0 len-648
+  prefix/firstpkt/raw        pass1  144648 pass2  144000  HEAD+312 len-648 (first 0, max 6593.9)
+  full_nodrain/zero/raw      pass1  288000 pass2  287352  DIFF first 0 max 5895.0 len-648
+  full_nodrain/start_time/raw pass1  288000 pass2  287352  DIFF first 0 max 5895.0 len-648
+  full_nodrain/firstpkt/raw  pass1  288000 pass2  288312  HEAD+312 len+312 (first 0, max 6593.9)
+  full_drain/zero/raw        pass1  288000 pass2  287352  DIFF first 0 max 5895.0 len-648
+  full_drain/start_time/raw  pass1  288000 pass2  287352  DIFF first 0 max 5895.0 len-648
+  full_drain/firstpkt/raw    pass1  288000 pass2  288312  HEAD+312 len+312 (first 0, max 6593.9)
+  prefix/zero/fwd/raw        pass1  144648 pass2  144000  DIFF first 0 max 5721.0 len-648
+  prefix/zero/s16            pass1  144648 pass2  144000  DIFF first 0 max 5721.0 len-648
+  prefix/reopen/raw          pass1  144648 pass2  144648  ID
+  full_drain/zero/fwd/raw    pass1  288000 pass2  287352  DIFF first 0 max 5895.0 len-648
+  full_drain/zero/s16        pass1  288000 pass2  287352  DIFF first 0 max 5895.0 len-648
+  full_drain/reopen/raw      pass1  288000 pass2  288000  ID
+  full_drain/reopen/s16      pass1  288000 pass2  288000  ID
+
+# s71_opus_ogg.ogg  start_time=0 time_base=1/48000 dur=6.01s codec=opus fmt=fltp  prefix need 144000 samples
+  prefix/zero/raw            pass1  144648 pass2  144000  HEAD+312 len-648 (first 0, max 6593.9)
+  prefix/start_time/raw      pass1  144648 pass2  144000  HEAD+312 len-648 (first 0, max 6593.9)
+  prefix/firstpkt/raw        pass1  144648 pass2  144000  HEAD+312 len-648 (first 0, max 6593.9)
+  full_nodrain/zero/raw      pass1  288000 pass2  288312  HEAD+312 len+312 (first 0, max 6593.9)
+  full_nodrain/start_time/raw pass1  288000 pass2  288312  HEAD+312 len+312 (first 0, max 6593.9)
+  full_nodrain/firstpkt/raw  pass1  288000 pass2  288312  HEAD+312 len+312 (first 0, max 6593.9)
+  full_drain/zero/raw        pass1  288000 pass2  288312  HEAD+312 len+312 (first 0, max 6593.9)
+  full_drain/start_time/raw  pass1  288000 pass2  288312  HEAD+312 len+312 (first 0, max 6593.9)
+  full_drain/firstpkt/raw    pass1  288000 pass2  288312  HEAD+312 len+312 (first 0, max 6593.9)
+  prefix/zero/fwd/raw        pass1  144648 pass2  144000  HEAD+312 len-648 (first 0, max 6593.9)
+  prefix/zero/s16            pass1  144648 pass2  144000  HEAD+312 len-648 (first 0, max 6594.0)
+  prefix/reopen/raw          pass1  144648 pass2  144648  ID
+  full_drain/zero/fwd/raw    pass1  288000 pass2  288312  HEAD+312 len+312 (first 0, max 6593.9)
+  full_drain/zero/s16        pass1  288000 pass2  288312  HEAD+312 len+312 (first 0, max 6594.0)
+  full_drain/reopen/raw      pass1  288000 pass2  288000  ID
+  full_drain/reopen/s16      pass1  288000 pass2  288000  ID
+
+# s71d_aac.mkv  start_time=0 time_base=1/1000 dur=6.02s codec=aac fmt=fltp  prefix need 144000 samples
+  prefix/zero/raw            pass1  144384 pass2  144384  DIFF first 0 max 4484.7 len+0
+  prefix/start_time/raw      pass1  144384 pass2  144384  DIFF first 0 max 4484.7 len+0
+  prefix/firstpkt/raw        pass1  144384 pass2  144384  DIFF first 0 max 9749.7 len+0
+  full_nodrain/zero/raw      pass1  288768 pass2  288768  DIFF first 0 max 4484.7 len+0
+  full_nodrain/start_time/raw pass1  288768 pass2  288768  DIFF first 0 max 4484.7 len+0
+  full_nodrain/firstpkt/raw  pass1  288768 pass2  289792  DIFF first 0 max 10020.7 len+1024
+  full_drain/zero/raw        pass1  288768 pass2  288768  DIFF first 0 max 4484.7 len+0
+  full_drain/start_time/raw  pass1  288768 pass2  288768  DIFF first 0 max 4484.7 len+0
+  full_drain/firstpkt/raw    pass1  288768 pass2  289792  DIFF first 0 max 10020.7 len+1024
+  prefix/zero/fwd/raw        pass1  144384 pass2  144384  DIFF first 0 max 4484.7 len+0
+  prefix/zero/s16            pass1  144384 pass2  144384  DIFF first 0 max 4485.0 len+0
+  prefix/reopen/raw          pass1  144384 pass2  144384  ID
+  full_drain/zero/fwd/raw    pass1  288768 pass2  288768  DIFF first 0 max 4484.7 len+0
+  full_drain/zero/s16        pass1  288768 pass2  288768  DIFF first 0 max 4485.0 len+0
+  full_drain/reopen/raw      pass1  288768 pass2  288768  ID
+  full_drain/reopen/s16      pass1  288768 pass2  288768  ID
+
+# s71d_ac3.mkv  start_time=0 time_base=1/1000 dur=6.00s codec=ac3 fmt=fltp  prefix need 144000 samples
+  prefix/zero/raw            pass1  144128 pass2  144384  DIFF first 0 max 9090.1 len+256
+  prefix/start_time/raw      pass1  144128 pass2  144384  DIFF first 0 max 9090.1 len+256
+  prefix/firstpkt/raw        pass1  144128 pass2  144384  HEAD+256 len+256 (first 0, max 9678.3)
+  full_nodrain/zero/raw      pass1  288512 pass2  287232  DIFF first 0 max 9642.9 len-1280
+  full_nodrain/start_time/raw pass1  288512 pass2  287232  DIFF first 0 max 9642.9 len-1280
+  full_nodrain/firstpkt/raw  pass1  288512 pass2  288768  HEAD+256 len+256 (first 0, max 9810.3)
+  full_drain/zero/raw        pass1  288512 pass2  287232  DIFF first 0 max 9642.9 len-1280
+  full_drain/start_time/raw  pass1  288512 pass2  287232  DIFF first 0 max 9642.9 len-1280
+  full_drain/firstpkt/raw    pass1  288512 pass2  288768  HEAD+256 len+256 (first 0, max 9810.3)
+  prefix/zero/fwd/raw        pass1  144128 pass2  144384  DIFF first 0 max 9090.1 len+256
+  prefix/zero/s16            pass1  144128 pass2  144384  DIFF first 0 max 9090.0 len+256
+  prefix/reopen/raw          pass1  144128 pass2  144128  ID
+  full_drain/zero/fwd/raw    pass1  288512 pass2  287232  DIFF first 0 max 9642.9 len-1280
+  full_drain/zero/s16        pass1  288512 pass2  287232  DIFF first 0 max 9643.0 len-1280
+  full_drain/reopen/raw      pass1  288512 pass2  288512  ID
+  full_drain/reopen/s16      pass1  288512 pass2  288512  ID
+
+# s71d_eac3.mkv  start_time=0 time_base=1/1000 dur=6.00s codec=eac3 fmt=fltp  prefix need 144000 samples
+  prefix/zero/raw            pass1  144128 pass2  144384  DIFF first 0 max 9267.6 len+256
+  prefix/start_time/raw      pass1  144128 pass2  144384  DIFF first 0 max 9267.6 len+256
+  prefix/firstpkt/raw        pass1  144128 pass2  144384  HEAD+256 len+256 (first 0, max 9666.7)
+  full_nodrain/zero/raw      pass1  288512 pass2  287232  DIFF first 0 max 9515.9 len-1280
+  full_nodrain/start_time/raw pass1  288512 pass2  287232  DIFF first 0 max 9515.9 len-1280
+  full_nodrain/firstpkt/raw  pass1  288512 pass2  288768  HEAD+256 len+256 (first 0, max 9666.7)
+  full_drain/zero/raw        pass1  288512 pass2  287232  DIFF first 0 max 9515.9 len-1280
+  full_drain/start_time/raw  pass1  288512 pass2  287232  DIFF first 0 max 9515.9 len-1280
+  full_drain/firstpkt/raw    pass1  288512 pass2  288768  HEAD+256 len+256 (first 0, max 9666.7)
+  prefix/zero/fwd/raw        pass1  144128 pass2  144384  DIFF first 0 max 9267.6 len+256
+  prefix/zero/s16            pass1  144128 pass2  144384  DIFF first 0 max 9268.0 len+256
+  prefix/reopen/raw          pass1  144128 pass2  144128  ID
+  full_drain/zero/fwd/raw    pass1  288512 pass2  287232  DIFF first 0 max 9515.9 len-1280
+  full_drain/zero/s16        pass1  288512 pass2  287232  DIFF first 0 max 9516.0 len-1280
+  full_drain/reopen/raw      pass1  288512 pass2  288512  ID
+  full_drain/reopen/s16      pass1  288512 pass2  288512  ID
+
+# s71d_mp3.mkv  start_time=0 time_base=1/1000 dur=6.02s codec=mp3float fmt=fltp  prefix need 144000 samples
+  prefix/zero/raw            pass1  144047 pass2  144000  HEAD-47 len-47 (first 0, max 8513.0)
+  prefix/start_time/raw      pass1  144047 pass2  144000  HEAD-47 len-47 (first 0, max 8513.0)
+  prefix/firstpkt/raw        pass1  144047 pass2  144000  HEAD+1105 len-47 (first 0, max 6766.1)
+  full_nodrain/zero/raw      pass1  288000 pass2  287953  HEAD-47 len-47 (first 0, max 9063.5)
+  full_nodrain/start_time/raw pass1  288000 pass2  287953  HEAD-47 len-47 (first 0, max 9063.5)
+  full_nodrain/firstpkt/raw  pass1  288000 pass2  289105  HEAD+1105 len+1105 (first 0, max 6766.1)
+  full_drain/zero/raw        pass1  288000 pass2  287953  HEAD-47 len-47 (first 0, max 9063.5)
+  full_drain/start_time/raw  pass1  288000 pass2  287953  HEAD-47 len-47 (first 0, max 9063.5)
+  full_drain/firstpkt/raw    pass1  288000 pass2  289105  HEAD+1105 len+1105 (first 0, max 6766.1)
+  prefix/zero/fwd/raw        pass1  144047 pass2  144000  HEAD-47 len-47 (first 0, max 8513.0)
+  prefix/zero/s16            pass1  144047 pass2  144000  HEAD-47 len-47 (first 0, max 8513.0)
+  prefix/reopen/raw          pass1  144047 pass2  144047  ID
+  full_drain/zero/fwd/raw    pass1  288000 pass2  287953  HEAD-47 len-47 (first 0, max 9063.5)
+  full_drain/zero/s16        pass1  288000 pass2  287953  HEAD-47 len-47 (first 0, max 9064.0)
+  full_drain/reopen/raw      pass1  288000 pass2  288000  ID
+  full_drain/reopen/s16      pass1  288000 pass2  288000  ID
+
+# s71d_opus.mkv  start_time=0 time_base=1/1000 dur=6.01s codec=opus fmt=fltp  prefix need 144000 samples
+  prefix/zero/raw            pass1  144648 pass2  144000  DIFF first 0 max 5721.0 len-648
+  prefix/start_time/raw      pass1  144648 pass2  144000  DIFF first 0 max 5721.0 len-648
+  prefix/firstpkt/raw        pass1  144648 pass2  144000  HEAD+312 len-648 (first 0, max 6593.9)
+  full_nodrain/zero/raw      pass1  288000 pass2  287352  DIFF first 0 max 5895.0 len-648
+  full_nodrain/start_time/raw pass1  288000 pass2  287352  DIFF first 0 max 5895.0 len-648
+  full_nodrain/firstpkt/raw  pass1  288000 pass2  288312  HEAD+312 len+312 (first 0, max 6593.9)
+  full_drain/zero/raw        pass1  288000 pass2  287352  DIFF first 0 max 5895.0 len-648
+  full_drain/start_time/raw  pass1  288000 pass2  287352  DIFF first 0 max 5895.0 len-648
+  full_drain/firstpkt/raw    pass1  288000 pass2  288312  HEAD+312 len+312 (first 0, max 6593.9)
+  prefix/zero/fwd/raw        pass1  144648 pass2  144000  DIFF first 0 max 5721.0 len-648
+  prefix/zero/s16            pass1  144648 pass2  144000  DIFF first 0 max 5721.0 len-648
+  prefix/reopen/raw          pass1  144648 pass2  144648  ID
+  full_drain/zero/fwd/raw    pass1  288000 pass2  287352  DIFF first 0 max 5895.0 len-648
+  full_drain/zero/s16        pass1  288000 pass2  287352  DIFF first 0 max 5895.0 len-648
+  full_drain/reopen/raw      pass1  288000 pass2  288000  ID
+  full_drain/reopen/s16      pass1  288000 pass2  288000  ID
+
+=================== TABLE (pass 2 vs pass 1; ID = bit-identical; HEAD+n = pass 2 has n extra head samples then equals pass 1; DIFF = other) ===================
+
+--- variant prefix/zero/raw
+  s102_aac.m4a           DIFF first 0 max 39.1 len+0
+  s102_aac.mkv           DIFF first 0 max 32843.0 len+0
+  s102_ac3.ac3           ID
+  s102_ac3.mkv           HEAD+256 len-1280 (first 0, max 58082.5)
+  s102_eac3.eac3         ID
+  s102_eac3.mkv          HEAD+256 len-1280 (first 0, max 58079.6)
+  s102_mp3.mkv           HEAD+1105 len-47 (first 0, max 31442.8)
+  s102_mp3.mp3           ID
+  s102_opus.mkv          HEAD+312 len-648 (first 0, max 33329.1)
+  s102_opus.ogg          HEAD+312 len-648 (first 0, max 33329.1)
+  s102r_mp3.mkv          HEAD+1105 len-47 (first 0, max 31442.8)
+  s71_aac_m4a.m4a        DIFF first 0 max 4484.7 len+0
+  s71_aac_m4a.mkv        DIFF first 0 max 1086.8 len+0
+  s71_aac_mka.mka        DIFF first 0 max 4484.7 len+0
+  s71_aac_mka.mkv        DIFF first 0 max 4484.7 len+0
+  s71_ac3.ac3            ID
+  s71_ac3.mkv            ID
+  s71_eac3.eac3          ID
+  s71_eac3.mkv           ID
+  s71_mp3.mkv            ID
+  s71_mp3.mp3            ID
+  s71_opus_mka.mka       DIFF first 0 max 5721.0 len-648
+  s71_opus_mka.mkv       DIFF first 0 max 5721.0 len-648
+  s71_opus_ogg.mkv       DIFF first 0 max 5721.0 len-648
+  s71_opus_ogg.ogg       HEAD+312 len-648 (first 0, max 6593.9)
+  s71d_aac.mkv           DIFF first 0 max 4484.7 len+0
+  s71d_ac3.mkv           DIFF first 0 max 9090.1 len+256
+  s71d_eac3.mkv          DIFF first 0 max 9267.6 len+256
+  s71d_mp3.mkv           HEAD-47 len-47 (first 0, max 8513.0)
+  s71d_opus.mkv          DIFF first 0 max 5721.0 len-648
+
+--- variant prefix/start_time/raw
+  s102_aac.m4a           DIFF first 0 max 39.1 len+0
+  s102_aac.mkv           DIFF first 0 max 32843.0 len+0
+  s102_ac3.ac3           ID
+  s102_ac3.mkv           HEAD+256 len-1280 (first 0, max 58082.5)
+  s102_eac3.eac3         ID
+  s102_eac3.mkv          HEAD+256 len-1280 (first 0, max 58079.6)
+  s102_mp3.mkv           HEAD+1105 len-47 (first 0, max 31442.8)
+  s102_mp3.mp3           ID
+  s102_opus.mkv          HEAD+312 len-648 (first 0, max 33329.1)
+  s102_opus.ogg          HEAD+312 len-648 (first 0, max 33329.1)
+  s102r_mp3.mkv          HEAD+1105 len-47 (first 0, max 31442.8)
+  s71_aac_m4a.m4a        DIFF first 0 max 4484.7 len+0
+  s71_aac_m4a.mkv        DIFF first 0 max 1086.8 len+0
+  s71_aac_mka.mka        DIFF first 0 max 4484.7 len+0
+  s71_aac_mka.mkv        DIFF first 0 max 4484.7 len+0
+  s71_ac3.ac3            ID
+  s71_ac3.mkv            ID
+  s71_eac3.eac3          ID
+  s71_eac3.mkv           ID
+  s71_mp3.mkv            ID
+  s71_mp3.mp3            ID
+  s71_opus_mka.mka       DIFF first 0 max 5721.0 len-648
+  s71_opus_mka.mkv       DIFF first 0 max 5721.0 len-648
+  s71_opus_ogg.mkv       DIFF first 0 max 5721.0 len-648
+  s71_opus_ogg.ogg       HEAD+312 len-648 (first 0, max 6593.9)
+  s71d_aac.mkv           DIFF first 0 max 4484.7 len+0
+  s71d_ac3.mkv           DIFF first 0 max 9090.1 len+256
+  s71d_eac3.mkv          DIFF first 0 max 9267.6 len+256
+  s71d_mp3.mkv           HEAD-47 len-47 (first 0, max 8513.0)
+  s71d_opus.mkv          DIFF first 0 max 5721.0 len-648
+
+--- variant prefix/firstpkt/raw
+  s102_aac.m4a           DIFF first 0 max 39.1 len+0
+  s102_aac.mkv           DIFF first 0 max 59932.2 len+0
+  s102_ac3.ac3           ID
+  s102_ac3.mkv           HEAD+256 len-1280 (first 0, max 58082.5)
+  s102_eac3.eac3         ID
+  s102_eac3.mkv          HEAD+256 len-1280 (first 0, max 58079.6)
+  s102_mp3.mkv           HEAD+1105 len-47 (first 0, max 31442.8)
+  s102_mp3.mp3           ID
+  s102_opus.mkv          HEAD+312 len-648 (first 0, max 33329.1)
+  s102_opus.ogg          HEAD+312 len-648 (first 0, max 33329.1)
+  s102r_mp3.mkv          HEAD+1105 len-47 (first 0, max 31442.8)
+  s71_aac_m4a.m4a        DIFF first 0 max 1151.8 len+0
+  s71_aac_m4a.mkv        DIFF first 0 max 1086.8 len+0
+  s71_aac_mka.mka        DIFF first 0 max 9749.7 len+0
+  s71_aac_mka.mkv        DIFF first 0 max 9749.7 len+0
+  s71_ac3.ac3            ID
+  s71_ac3.mkv            ID
+  s71_eac3.eac3          ID
+  s71_eac3.mkv           ID
+  s71_mp3.mkv            ID
+  s71_mp3.mp3            ID
+  s71_opus_mka.mka       HEAD+312 len-648 (first 0, max 6593.9)
+  s71_opus_mka.mkv       HEAD+312 len-648 (first 0, max 6593.9)
+  s71_opus_ogg.mkv       HEAD+312 len-648 (first 0, max 6593.9)
+  s71_opus_ogg.ogg       HEAD+312 len-648 (first 0, max 6593.9)
+  s71d_aac.mkv           DIFF first 0 max 9749.7 len+0
+  s71d_ac3.mkv           HEAD+256 len+256 (first 0, max 9678.3)
+  s71d_eac3.mkv          HEAD+256 len+256 (first 0, max 9666.7)
+  s71d_mp3.mkv           HEAD+1105 len-47 (first 0, max 6766.1)
+  s71d_opus.mkv          HEAD+312 len-648 (first 0, max 6593.9)
+
+--- variant full_nodrain/zero/raw
+  s102_aac.m4a           DIFF first 0 max 41.5 len+0
+  s102_aac.mkv           DIFF first 0 max 32843.0 len+0
+  s102_ac3.ac3           ID
+  s102_ac3.mkv           HEAD+256 len+256 (first 0, max 58095.6)
+  s102_eac3.eac3         ID
+  s102_eac3.mkv          HEAD+256 len+256 (first 0, max 58089.1)
+  s102_mp3.mkv           HEAD+1105 len+1105 (first 0, max 31442.8)
+  s102_mp3.mp3           ID
+  s102_opus.mkv          HEAD+312 len+312 (first 0, max 33329.1)
+  s102_opus.ogg          HEAD+312 len+312 (first 0, max 33329.1)
+  s102r_mp3.mkv          HEAD+1105 len+1105 (first 0, max 31442.8)
+  s71_aac_m4a.m4a        DIFF first 0 max 4484.7 len+0
+  s71_aac_m4a.mkv        DIFF first 0 max 1213.5 len+0
+  s71_aac_mka.mka        DIFF first 0 max 4484.7 len+0
+  s71_aac_mka.mkv        DIFF first 0 max 4484.7 len+0
+  s71_ac3.ac3            ID
+  s71_ac3.mkv            ID
+  s71_eac3.eac3          ID
+  s71_eac3.mkv           ID
+  s71_mp3.mkv            ID
+  s71_mp3.mp3            ID
+  s71_opus_mka.mka       DIFF first 0 max 5895.0 len-648
+  s71_opus_mka.mkv       DIFF first 0 max 5895.0 len-648
+  s71_opus_ogg.mkv       DIFF first 0 max 5895.0 len-648
+  s71_opus_ogg.ogg       HEAD+312 len+312 (first 0, max 6593.9)
+  s71d_aac.mkv           DIFF first 0 max 4484.7 len+0
+  s71d_ac3.mkv           DIFF first 0 max 9642.9 len-1280
+  s71d_eac3.mkv          DIFF first 0 max 9515.9 len-1280
+  s71d_mp3.mkv           HEAD-47 len-47 (first 0, max 9063.5)
+  s71d_opus.mkv          DIFF first 0 max 5895.0 len-648
+
+--- variant full_nodrain/start_time/raw
+  s102_aac.m4a           DIFF first 0 max 41.5 len+0
+  s102_aac.mkv           DIFF first 0 max 32843.0 len+0
+  s102_ac3.ac3           ID
+  s102_ac3.mkv           HEAD+256 len+256 (first 0, max 58095.6)
+  s102_eac3.eac3         ID
+  s102_eac3.mkv          HEAD+256 len+256 (first 0, max 58089.1)
+  s102_mp3.mkv           HEAD+1105 len+1105 (first 0, max 31442.8)
+  s102_mp3.mp3           ID
+  s102_opus.mkv          HEAD+312 len+312 (first 0, max 33329.1)
+  s102_opus.ogg          HEAD+312 len+312 (first 0, max 33329.1)
+  s102r_mp3.mkv          HEAD+1105 len+1105 (first 0, max 31442.8)
+  s71_aac_m4a.m4a        DIFF first 0 max 4484.7 len+0
+  s71_aac_m4a.mkv        DIFF first 0 max 1213.5 len+0
+  s71_aac_mka.mka        DIFF first 0 max 4484.7 len+0
+  s71_aac_mka.mkv        DIFF first 0 max 4484.7 len+0
+  s71_ac3.ac3            ID
+  s71_ac3.mkv            ID
+  s71_eac3.eac3          ID
+  s71_eac3.mkv           ID
+  s71_mp3.mkv            ID
+  s71_mp3.mp3            ID
+  s71_opus_mka.mka       DIFF first 0 max 5895.0 len-648
+  s71_opus_mka.mkv       DIFF first 0 max 5895.0 len-648
+  s71_opus_ogg.mkv       DIFF first 0 max 5895.0 len-648
+  s71_opus_ogg.ogg       HEAD+312 len+312 (first 0, max 6593.9)
+  s71d_aac.mkv           DIFF first 0 max 4484.7 len+0
+  s71d_ac3.mkv           DIFF first 0 max 9642.9 len-1280
+  s71d_eac3.mkv          DIFF first 0 max 9515.9 len-1280
+  s71d_mp3.mkv           HEAD-47 len-47 (first 0, max 9063.5)
+  s71d_opus.mkv          DIFF first 0 max 5895.0 len-648
+
+--- variant full_nodrain/firstpkt/raw
+  s102_aac.m4a           DIFF first 0 max 41.5 len+0
+  s102_aac.mkv           DIFF first 0 max 60375.9 len+1024
+  s102_ac3.ac3           ID
+  s102_ac3.mkv           HEAD+256 len+256 (first 0, max 58095.6)
+  s102_eac3.eac3         ID
+  s102_eac3.mkv          HEAD+256 len+256 (first 0, max 58089.1)
+  s102_mp3.mkv           HEAD+1105 len+1105 (first 0, max 31442.8)
+  s102_mp3.mp3           ID
+  s102_opus.mkv          HEAD+312 len+312 (first 0, max 33329.1)
+  s102_opus.ogg          HEAD+312 len+312 (first 0, max 33329.1)
+  s102r_mp3.mkv          HEAD+1105 len+1105 (first 0, max 31442.8)
+  s71_aac_m4a.m4a        DIFF first 0 max 1213.5 len+0
+  s71_aac_m4a.mkv        DIFF first 0 max 1213.5 len+0
+  s71_aac_mka.mka        DIFF first 0 max 10020.7 len+1024
+  s71_aac_mka.mkv        DIFF first 0 max 10020.7 len+1024
+  s71_ac3.ac3            ID
+  s71_ac3.mkv            ID
+  s71_eac3.eac3          ID
+  s71_eac3.mkv           ID
+  s71_mp3.mkv            ID
+  s71_mp3.mp3            ID
+  s71_opus_mka.mka       HEAD+312 len+312 (first 0, max 6593.9)
+  s71_opus_mka.mkv       HEAD+312 len+312 (first 0, max 6593.9)
+  s71_opus_ogg.mkv       HEAD+312 len+312 (first 0, max 6593.9)
+  s71_opus_ogg.ogg       HEAD+312 len+312 (first 0, max 6593.9)
+  s71d_aac.mkv           DIFF first 0 max 10020.7 len+1024
+  s71d_ac3.mkv           HEAD+256 len+256 (first 0, max 9810.3)
+  s71d_eac3.mkv          HEAD+256 len+256 (first 0, max 9666.7)
+  s71d_mp3.mkv           HEAD+1105 len+1105 (first 0, max 6766.1)
+  s71d_opus.mkv          HEAD+312 len+312 (first 0, max 6593.9)
+
+--- variant full_drain/zero/raw
+  s102_aac.m4a           DIFF first 0 max 41.5 len+0
+  s102_aac.mkv           DIFF first 0 max 32843.0 len+0
+  s102_ac3.ac3           ID
+  s102_ac3.mkv           HEAD+256 len+256 (first 0, max 58095.6)
+  s102_eac3.eac3         ID
+  s102_eac3.mkv          HEAD+256 len+256 (first 0, max 58089.1)
+  s102_mp3.mkv           HEAD+1105 len+1105 (first 0, max 31442.8)
+  s102_mp3.mp3           ID
+  s102_opus.mkv          HEAD+312 len+312 (first 0, max 33329.1)
+  s102_opus.ogg          HEAD+312 len+312 (first 0, max 33329.1)
+  s102r_mp3.mkv          HEAD+1105 len+1105 (first 0, max 31442.8)
+  s71_aac_m4a.m4a        DIFF first 0 max 4484.7 len+0
+  s71_aac_m4a.mkv        DIFF first 0 max 1213.5 len+0
+  s71_aac_mka.mka        DIFF first 0 max 4484.7 len+0
+  s71_aac_mka.mkv        DIFF first 0 max 4484.7 len+0
+  s71_ac3.ac3            ID
+  s71_ac3.mkv            ID
+  s71_eac3.eac3          ID
+  s71_eac3.mkv           ID
+  s71_mp3.mkv            ID
+  s71_mp3.mp3            ID
+  s71_opus_mka.mka       DIFF first 0 max 5895.0 len-648
+  s71_opus_mka.mkv       DIFF first 0 max 5895.0 len-648
+  s71_opus_ogg.mkv       DIFF first 0 max 5895.0 len-648
+  s71_opus_ogg.ogg       HEAD+312 len+312 (first 0, max 6593.9)
+  s71d_aac.mkv           DIFF first 0 max 4484.7 len+0
+  s71d_ac3.mkv           DIFF first 0 max 9642.9 len-1280
+  s71d_eac3.mkv          DIFF first 0 max 9515.9 len-1280
+  s71d_mp3.mkv           HEAD-47 len-47 (first 0, max 9063.5)
+  s71d_opus.mkv          DIFF first 0 max 5895.0 len-648
+
+--- variant full_drain/start_time/raw
+  s102_aac.m4a           DIFF first 0 max 41.5 len+0
+  s102_aac.mkv           DIFF first 0 max 32843.0 len+0
+  s102_ac3.ac3           ID
+  s102_ac3.mkv           HEAD+256 len+256 (first 0, max 58095.6)
+  s102_eac3.eac3         ID
+  s102_eac3.mkv          HEAD+256 len+256 (first 0, max 58089.1)
+  s102_mp3.mkv           HEAD+1105 len+1105 (first 0, max 31442.8)
+  s102_mp3.mp3           ID
+  s102_opus.mkv          HEAD+312 len+312 (first 0, max 33329.1)
+  s102_opus.ogg          HEAD+312 len+312 (first 0, max 33329.1)
+  s102r_mp3.mkv          HEAD+1105 len+1105 (first 0, max 31442.8)
+  s71_aac_m4a.m4a        DIFF first 0 max 4484.7 len+0
+  s71_aac_m4a.mkv        DIFF first 0 max 1213.5 len+0
+  s71_aac_mka.mka        DIFF first 0 max 4484.7 len+0
+  s71_aac_mka.mkv        DIFF first 0 max 4484.7 len+0
+  s71_ac3.ac3            ID
+  s71_ac3.mkv            ID
+  s71_eac3.eac3          ID
+  s71_eac3.mkv           ID
+  s71_mp3.mkv            ID
+  s71_mp3.mp3            ID
+  s71_opus_mka.mka       DIFF first 0 max 5895.0 len-648
+  s71_opus_mka.mkv       DIFF first 0 max 5895.0 len-648
+  s71_opus_ogg.mkv       DIFF first 0 max 5895.0 len-648
+  s71_opus_ogg.ogg       HEAD+312 len+312 (first 0, max 6593.9)
+  s71d_aac.mkv           DIFF first 0 max 4484.7 len+0
+  s71d_ac3.mkv           DIFF first 0 max 9642.9 len-1280
+  s71d_eac3.mkv          DIFF first 0 max 9515.9 len-1280
+  s71d_mp3.mkv           HEAD-47 len-47 (first 0, max 9063.5)
+  s71d_opus.mkv          DIFF first 0 max 5895.0 len-648
+
+--- variant full_drain/firstpkt/raw
+  s102_aac.m4a           DIFF first 0 max 41.5 len+0
+  s102_aac.mkv           DIFF first 0 max 60375.9 len+1024
+  s102_ac3.ac3           ID
+  s102_ac3.mkv           HEAD+256 len+256 (first 0, max 58095.6)
+  s102_eac3.eac3         ID
+  s102_eac3.mkv          HEAD+256 len+256 (first 0, max 58089.1)
+  s102_mp3.mkv           HEAD+1105 len+1105 (first 0, max 31442.8)
+  s102_mp3.mp3           ID
+  s102_opus.mkv          HEAD+312 len+312 (first 0, max 33329.1)
+  s102_opus.ogg          HEAD+312 len+312 (first 0, max 33329.1)
+  s102r_mp3.mkv          HEAD+1105 len+1105 (first 0, max 31442.8)
+  s71_aac_m4a.m4a        DIFF first 0 max 1213.5 len+0
+  s71_aac_m4a.mkv        DIFF first 0 max 1213.5 len+0
+  s71_aac_mka.mka        DIFF first 0 max 10020.7 len+1024
+  s71_aac_mka.mkv        DIFF first 0 max 10020.7 len+1024
+  s71_ac3.ac3            ID
+  s71_ac3.mkv            ID
+  s71_eac3.eac3          ID
+  s71_eac3.mkv           ID
+  s71_mp3.mkv            ID
+  s71_mp3.mp3            ID
+  s71_opus_mka.mka       HEAD+312 len+312 (first 0, max 6593.9)
+  s71_opus_mka.mkv       HEAD+312 len+312 (first 0, max 6593.9)
+  s71_opus_ogg.mkv       HEAD+312 len+312 (first 0, max 6593.9)
+  s71_opus_ogg.ogg       HEAD+312 len+312 (first 0, max 6593.9)
+  s71d_aac.mkv           DIFF first 0 max 10020.7 len+1024
+  s71d_ac3.mkv           HEAD+256 len+256 (first 0, max 9810.3)
+  s71d_eac3.mkv          HEAD+256 len+256 (first 0, max 9666.7)
+  s71d_mp3.mkv           HEAD+1105 len+1105 (first 0, max 6766.1)
+  s71d_opus.mkv          HEAD+312 len+312 (first 0, max 6593.9)
+
+--- variant prefix/zero/fwd/raw
+  s102_aac.m4a           DIFF first 0 max 32478.7 len-16
+  s102_aac.mkv           DIFF first 0 max 32843.0 len+0
+  s102_ac3.ac3           ID
+  s102_ac3.mkv           DIFF first 0 max 48704.2 len-1280
+  s102_eac3.eac3         ID
+  s102_eac3.mkv          DIFF first 0 max 48704.4 len-1280
+  s102_mp3.mkv           HEAD-47 len-47 (first 0, max 60829.4)
+  s102_mp3.mp3           ID
+  s102_opus.mkv          DIFF first 0 max 32241.8 len-648
+  s102_opus.ogg          HEAD+312 len-648 (first 0, max 33329.1)
+  s102r_mp3.mkv          HEAD-47 len-47 (first 0, max 60829.4)
+  s71_aac_m4a.m4a        DIFF first 0 max 4484.7 len+0
+  s71_aac_m4a.mkv        DIFF first 0 max 1086.8 len+0
+  s71_aac_mka.mka        DIFF first 0 max 4484.7 len+0
+  s71_aac_mka.mkv        DIFF first 0 max 4484.7 len+0
+  s71_ac3.ac3            ID
+  s71_ac3.mkv            ID
+  s71_eac3.eac3          ID
+  s71_eac3.mkv           ID
+  s71_mp3.mkv            ID
+  s71_mp3.mp3            ID
+  s71_opus_mka.mka       DIFF first 0 max 5721.0 len-648
+  s71_opus_mka.mkv       DIFF first 0 max 5721.0 len-648
+  s71_opus_ogg.mkv       DIFF first 0 max 5721.0 len-648
+  s71_opus_ogg.ogg       HEAD+312 len-648 (first 0, max 6593.9)
+  s71d_aac.mkv           DIFF first 0 max 4484.7 len+0
+  s71d_ac3.mkv           DIFF first 0 max 9090.1 len+256
+  s71d_eac3.mkv          DIFF first 0 max 9267.6 len+256
+  s71d_mp3.mkv           HEAD-47 len-47 (first 0, max 8513.0)
+  s71d_opus.mkv          DIFF first 0 max 5721.0 len-648
+
+--- variant prefix/zero/s16
+  s102_aac.m4a           DIFF first 0 max 39.0 len+0
+  s102_aac.mkv           DIFF first 0 max 32843.0 len+0
+  s102_ac3.ac3           ID
+  s102_ac3.mkv           HEAD+256 len-1280 (first 0, max 58083.0)
+  s102_eac3.eac3         ID
+  s102_eac3.mkv          HEAD+256 len-1280 (first 0, max 58080.0)
+  s102_mp3.mkv           HEAD+1105 len-47 (first 0, max 31443.0)
+  s102_mp3.mp3           ID
+  s102_opus.mkv          HEAD+312 len-648 (first 0, max 32923.0)
+  s102_opus.ogg          HEAD+312 len-648 (first 0, max 32923.0)
+  s102r_mp3.mkv          HEAD+1105 len-47 (first 0, max 31443.0)
+  s71_aac_m4a.m4a        DIFF first 0 max 4485.0 len+0
+  s71_aac_m4a.mkv        DIFF first 3 max 1086.0 len+0
+  s71_aac_mka.mka        DIFF first 0 max 4485.0 len+0
+  s71_aac_mka.mkv        DIFF first 0 max 4485.0 len+0
+  s71_ac3.ac3            ID
+  s71_ac3.mkv            ID
+  s71_eac3.eac3          ID
+  s71_eac3.mkv           ID
+  s71_mp3.mkv            ID
+  s71_mp3.mp3            ID
+  s71_opus_mka.mka       DIFF first 0 max 5721.0 len-648
+  s71_opus_mka.mkv       DIFF first 0 max 5721.0 len-648
+  s71_opus_ogg.mkv       DIFF first 0 max 5721.0 len-648
+  s71_opus_ogg.ogg       HEAD+312 len-648 (first 0, max 6594.0)
+  s71d_aac.mkv           DIFF first 0 max 4485.0 len+0
+  s71d_ac3.mkv           DIFF first 0 max 9090.0 len+256
+  s71d_eac3.mkv          DIFF first 0 max 9268.0 len+256
+  s71d_mp3.mkv           HEAD-47 len-47 (first 0, max 8513.0)
+  s71d_opus.mkv          DIFF first 0 max 5721.0 len-648
+
+--- variant prefix/reopen/raw
+  s102_aac.m4a           ID
+  s102_aac.mkv           ID
+  s102_ac3.ac3           ID
+  s102_ac3.mkv           ID
+  s102_eac3.eac3         ID
+  s102_eac3.mkv          ID
+  s102_mp3.mkv           ID
+  s102_mp3.mp3           ID
+  s102_opus.mkv          ID
+  s102_opus.ogg          ID
+  s102r_mp3.mkv          ID
+  s71_aac_m4a.m4a        ID
+  s71_aac_m4a.mkv        ID
+  s71_aac_mka.mka        ID
+  s71_aac_mka.mkv        ID
+  s71_ac3.ac3            ID
+  s71_ac3.mkv            ID
+  s71_eac3.eac3          ID
+  s71_eac3.mkv           ID
+  s71_mp3.mkv            ID
+  s71_mp3.mp3            ID
+  s71_opus_mka.mka       ID
+  s71_opus_mka.mkv       ID
+  s71_opus_ogg.mkv       ID
+  s71_opus_ogg.ogg       ID
+  s71d_aac.mkv           ID
+  s71d_ac3.mkv           ID
+  s71d_eac3.mkv          ID
+  s71d_mp3.mkv           ID
+  s71d_opus.mkv          ID
+
+--- variant full_drain/zero/fwd/raw
+  s102_aac.m4a           DIFF first 0 max 32478.7 len-16
+  s102_aac.mkv           DIFF first 0 max 32843.0 len+0
+  s102_ac3.ac3           ID
+  s102_ac3.mkv           DIFF first 0 max 48715.6 len-1280
+  s102_eac3.eac3         ID
+  s102_eac3.mkv          DIFF first 0 max 48714.4 len-1280
+  s102_mp3.mkv           HEAD-47 len-47 (first 0, max 60829.4)
+  s102_mp3.mp3           ID
+  s102_opus.mkv          DIFF first 0 max 32241.8 len-648
+  s102_opus.ogg          HEAD+312 len+312 (first 0, max 33329.1)
+  s102r_mp3.mkv          HEAD-47 len-47 (first 0, max 60829.4)
+  s71_aac_m4a.m4a        DIFF first 0 max 4484.7 len+0
+  s71_aac_m4a.mkv        DIFF first 0 max 1213.5 len+0
+  s71_aac_mka.mka        DIFF first 0 max 4484.7 len+0
+  s71_aac_mka.mkv        DIFF first 0 max 4484.7 len+0
+  s71_ac3.ac3            ID
+  s71_ac3.mkv            ID
+  s71_eac3.eac3          ID
+  s71_eac3.mkv           ID
+  s71_mp3.mkv            ID
+  s71_mp3.mp3            ID
+  s71_opus_mka.mka       DIFF first 0 max 5895.0 len-648
+  s71_opus_mka.mkv       DIFF first 0 max 5895.0 len-648
+  s71_opus_ogg.mkv       DIFF first 0 max 5895.0 len-648
+  s71_opus_ogg.ogg       HEAD+312 len+312 (first 0, max 6593.9)
+  s71d_aac.mkv           DIFF first 0 max 4484.7 len+0
+  s71d_ac3.mkv           DIFF first 0 max 9642.9 len-1280
+  s71d_eac3.mkv          DIFF first 0 max 9515.9 len-1280
+  s71d_mp3.mkv           HEAD-47 len-47 (first 0, max 9063.5)
+  s71d_opus.mkv          DIFF first 0 max 5895.0 len-648
+
+--- variant full_drain/zero/s16
+  s102_aac.m4a           DIFF first 0 max 42.0 len+0
+  s102_aac.mkv           DIFF first 0 max 32843.0 len+0
+  s102_ac3.ac3           ID
+  s102_ac3.mkv           HEAD+256 len+256 (first 0, max 58095.0)
+  s102_eac3.eac3         ID
+  s102_eac3.mkv          HEAD+256 len+256 (first 0, max 58089.0)
+  s102_mp3.mkv           HEAD+1105 len+1105 (first 0, max 31443.0)
+  s102_mp3.mp3           ID
+  s102_opus.mkv          HEAD+312 len+312 (first 0, max 32923.0)
+  s102_opus.ogg          HEAD+312 len+312 (first 0, max 32923.0)
+  s102r_mp3.mkv          HEAD+1105 len+1105 (first 0, max 31443.0)
+  s71_aac_m4a.m4a        DIFF first 0 max 4485.0 len+0
+  s71_aac_m4a.mkv        DIFF first 3 max 1213.0 len+0
+  s71_aac_mka.mka        DIFF first 0 max 4485.0 len+0
+  s71_aac_mka.mkv        DIFF first 0 max 4485.0 len+0
+  s71_ac3.ac3            ID
+  s71_ac3.mkv            ID
+  s71_eac3.eac3          ID
+  s71_eac3.mkv           ID
+  s71_mp3.mkv            ID
+  s71_mp3.mp3            ID
+  s71_opus_mka.mka       DIFF first 0 max 5895.0 len-648
+  s71_opus_mka.mkv       DIFF first 0 max 5895.0 len-648
+  s71_opus_ogg.mkv       DIFF first 0 max 5895.0 len-648
+  s71_opus_ogg.ogg       HEAD+312 len+312 (first 0, max 6594.0)
+  s71d_aac.mkv           DIFF first 0 max 4485.0 len+0
+  s71d_ac3.mkv           DIFF first 0 max 9643.0 len-1280
+  s71d_eac3.mkv          DIFF first 0 max 9516.0 len-1280
+  s71d_mp3.mkv           HEAD-47 len-47 (first 0, max 9064.0)
+  s71d_opus.mkv          DIFF first 0 max 5895.0 len-648
+
+--- variant full_drain/reopen/raw
+  s102_aac.m4a           ID
+  s102_aac.mkv           ID
+  s102_ac3.ac3           ID
+  s102_ac3.mkv           ID
+  s102_eac3.eac3         ID
+  s102_eac3.mkv          ID
+  s102_mp3.mkv           ID
+  s102_mp3.mp3           ID
+  s102_opus.mkv          ID
+  s102_opus.ogg          ID
+  s102r_mp3.mkv          ID
+  s71_aac_m4a.m4a        ID
+  s71_aac_m4a.mkv        ID
+  s71_aac_mka.mka        ID
+  s71_aac_mka.mkv        ID
+  s71_ac3.ac3            ID
+  s71_ac3.mkv            ID
+  s71_eac3.eac3          ID
+  s71_eac3.mkv           ID
+  s71_mp3.mkv            ID
+  s71_mp3.mp3            ID
+  s71_opus_mka.mka       ID
+  s71_opus_mka.mkv       ID
+  s71_opus_ogg.mkv       ID
+  s71_opus_ogg.ogg       ID
+  s71d_aac.mkv           ID
+  s71d_ac3.mkv           ID
+  s71d_eac3.mkv          ID
+  s71d_mp3.mkv           ID
+  s71d_opus.mkv          ID
+
+--- variant full_drain/reopen/s16
+  s102_aac.m4a           ID
+  s102_aac.mkv           ID
+  s102_ac3.ac3           ID
+  s102_ac3.mkv           ID
+  s102_eac3.eac3         ID
+  s102_eac3.mkv          ID
+  s102_mp3.mkv           ID
+  s102_mp3.mp3           ID
+  s102_opus.mkv          ID
+  s102_opus.ogg          ID
+  s102r_mp3.mkv          ID
+  s71_aac_m4a.m4a        ID
+  s71_aac_m4a.mkv        ID
+  s71_aac_mka.mka        ID
+  s71_aac_mka.mkv        ID
+  s71_ac3.ac3            ID
+  s71_ac3.mkv            ID
+  s71_eac3.eac3          ID
+  s71_eac3.mkv           ID
+  s71_mp3.mkv            ID
+  s71_mp3.mp3            ID
+  s71_opus_mka.mka       ID
+  s71_opus_mka.mkv       ID
+  s71_opus_ogg.mkv       ID
+  s71_opus_ogg.ogg       ID
+  s71d_aac.mkv           ID
+  s71d_ac3.mkv           ID
+  s71d_eac3.mkv          ID
+  s71d_mp3.mkv           ID
+  s71d_opus.mkv          ID
