@@ -1,0 +1,6 @@
+e2c old:
+cue lines=["Default"] style=Optional("Hello, world\\Nsecond line")
+e1 old:
+0 events
+e2 old:
+0 events
