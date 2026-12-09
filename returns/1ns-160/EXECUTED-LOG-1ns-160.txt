@@ -1,0 +1,7 @@
+EXECUTED (Linux, read-only):
+- sha256sum -c returns/in2-127/SHA256SUMS (1/1), in2-129 (3/3), in2-130 (1/1): all OK.
+- git show 957e378e (destination line); git checkout 0aa3c499; TASK sha256 verified.
+- cat: REPORT-in2-127.md, SUPERSEDED-in2-129.md, REPORT-in2-124-reissue.md, REPORT-in2-126-reissue.md, MAC-COMMANDS-in2-130.md.
+- grep/sed reads: snapshots/LATEST/gorav GorAVSubtitles (SubtitleTrack:43-47, AutoLoad:36/46-47/57-58/76, SidecarSession:50/56/60, ASS:84/86-87, SRT:30/32-33, Plan:137-164, VTT:213-214); returns/in2-89, -92, -95, -96, -106, -108, -124; stack2 VTTParser.swift:43 + missingText grep; GorAVEmbeddedSession.swift print line in LATEST/gorav (:334) and 2ddfc14e archive (:469).
+- command -v swift swiftc: none present.
+NOT_RUN (prerequisite): builds, runs, patches (reading card); Swift on this box (no toolchain); Darwin (no Mac).
