@@ -1,0 +1,5 @@
+1. sha256sum -c: in2-118 6/6, in2-119 7/7, in2-120 40/40 OK.
+2. patch in2-119.diff on before-swift5.txt: fwd cmp= after-swift5.txt; after-swift5 cmp= in2-115/after-expect-rows.txt and cmp= observed-M2-swift5.txt; rev cmp= before-swift5.txt; before-swift5 cmp= in2-115/before-expect-rows.txt; rerun cmp= in2-100/out-shapes-M2-swift5.txt; diff -/+ lines 24 (22 + 2 header).
+3. Read in2-118 out/E3c and R1L run-p118.txt and run-dup.txt: all table ids and the L6 refusal match.
+4. Read in2-120 out/E3c, D1, D2 run-p113.txt: R1/R3/R5 per option match; t83 0 differences and t89 42/0 in D1/D2; nine programs cmp-equal to E3c; R1b/R1c/R2 read in D1 and D2.
+No writes outside /tmp. No audio, no credentials, no private gorav tree.

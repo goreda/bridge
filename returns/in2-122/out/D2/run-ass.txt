@@ -1,0 +1,2 @@
+ALL_CHECKS_PASS
+exit 0

@@ -1,0 +1,13 @@
+R0 no region, no settings | cid=3c06d188688acc2b | findings=[]
+R1 region r1 (width:40%), no settings | cid=20b080ab7ae9c9f9 | findings=["regions[\"r1@3\"]"]
+R1b region r1 (width:80% lines:3), no settings | cid=20b080ab7ae9c9f9 | findings=["regions[\"r1@3\"]"]
+R1c region r2 (width:40%), no settings | cid=20b07dab7ae9c4e0 | findings=["regions[\"r2@3\"]"]
+R2 regions r1 and r2 | cid=a9741b30a77d6940 | findings=["regions[\"r1@3\", \"r2@6\"]"]
+R3 region r1 used by cue 1 (region:r1) | cid=7b21238ac6d2fd82 | findings=["settings[\"#1:region\"]"]
+R6 regions r1 (used by cue 1) and r2 (unused) | cid=6891a8e16bbe701 | findings=["settings[\"#1:region\"]", "regions[\"r2@6\"]"]
+R7 regions r1 (cue 1) and r2 (cue 2) both used | cid=1b830002a51c223e | findings=["settings[\"#1:region\", \"#2:region\"]"]
+R4 no region, cue 1 align:start | cid=73c3e3819f799fb8 | findings=["settings[\"#1:align\"]"]
+R5 region r1 unused, cue 1 align:start | cid=96140426d2d5128e | findings=["settings[\"#1:align\"]", "regions[\"r1@3\"]"]
+SRT cid=fd7ba76017ddb8c7 findings=0
+ASS cid=2f2766dbfbfafcaa findings=0
+exit 0

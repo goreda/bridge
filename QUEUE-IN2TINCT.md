@@ -181,3 +181,7 @@ Issued 2026-12-06 20:35: in2-4 (was P4), in2-5, in2-6 (was P5), see the dia-2026
 | 56 | in2-121 | plan card E3c sorted region ids (not counted by C9; block dia-20261209-0040) | packets/dia-20261207-1415/in2-121/TASK.md |
 | 57 | in2-122 | plan card report block only when no cue names it (not counted by C9) | packets/dia-20261207-1415/in2-122/TASK.md |
 | 58 | in2-123 | plan card D5 decision sheet (not counted by C9) | packets/dia-20261207-1415/in2-123/TASK.md |
+| returned H-0915, H-0916, H-0917 | in2-121, in2-122, in2-123 | see returns/DESK-DECISIONS-20261209-1200.md | |
+| 59 | in2-124 | plan card decision sheet D1 to D4, D6, D7 (not counted by C9; block dia-20261209-0040) | packets/dia-20261207-1415/in2-124/TASK.md |
+| 60 | in2-125 | plan card landing order sheet (not counted by C9) | packets/dia-20261207-1415/in2-125/TASK.md |
+| 61 | in2-126 | plan card what is blocked on a Mac (not counted by C9) | packets/dia-20261207-1415/in2-126/TASK.md |
