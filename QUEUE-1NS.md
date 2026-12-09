@@ -13,10 +13,17 @@ Base note (parent ruling 2026-12-08 12:27): the published rev9 (sha256 5d5908b2.
 
 | Rank | Row | What | Packet |
 | --- | --- | --- | --- |
-| 1 | 1ns-97 | second-reader review of in2-66 (R1 to R8, by reading) | packets/dia-20261207-1415/1ns-97/TASK.md |
-| 2 | 1ns-98 | R3 wiring: cue identity of embedded packets, read-only | packets/dia-20261207-1415/1ns-98/TASK.md |
+| 1 | G-017 Mac run | run the 1ns-159 sheet steps 1 to 9 on a Mac; needs the owner or a Mac run, no card until released | returns/1ns-159/ |
+| 2 | in2-137 M0 to M6 | run the Mac command sheet; M5 and the convertToBacking check need the product tree | returns/in2-137/ |
+| 3 | G-017 decoder | measure the product decoder (NOT_RUN); no decoder-fix card before this | returns/1ns-159/ |
+| 4 | D1 to D7 | owner decisions on the reissue sheet; the lab does not pick | returns/in2-129/ |
+| 5 | 1ns-163 open items | convertToBacking without a window and the M5 build; need a Mac or the product tree | returns/1ns-163/ |
+| - | 1ns-152 | CLOSED 2026-12-09 18:20, no return after resend (block dia-20261209-1800 B4); do not start | packets/dia-20261207-1415/1ns-152/TASK.md |
+| - | 1ns-155 | CLOSED 2026-12-09 18:20, no return after resend (block dia-20261209-1800 B4); do not start | packets/dia-20261207-1415/1ns-155/TASK.md |
 | - | 1ns-34 | CLOSED by owner decision 2026-12-07 17:27; do not start | packets/dia-20261207-1415/1ns-34/TASK.md |
 | - | 1ns-22 | BLOCKED on architect ruling WL-14; do not start | packets/dia-20261207-1415/1ns-22/TASK.md |
+
+Rows 1 to 5 are waiting on the owner or a Mac run. No card is open on them (parent order 2026-12-09 16:16: no new cards until a Mac run or owner decisions land).
 
 Returned and decided 2026-12-08 20:30 (G1087 to G1089): 1ns-46, 1ns-92, 1ns-93, see returns/DESK-DECISIONS-20261208-2030.md.
 
@@ -142,3 +149,4 @@ Queue rule (desk, replaced by block dia-20261207-2335 item 9, 2026-12-07 23:35):
 | 1ns-156 | open (cut 2026-12-09 11:45, block dia-20261209-0040); 1ns-152 and 1ns-155 still open | packets/dia-20261207-1415/ |
 | 1ns-156 | returned G1150; integrated, see returns/DESK-DECISIONS-20261209-1200.md | |
 | 1ns-157 | open (cut 2026-12-09 12:15, block dia-20261209-0040); 1ns-152 and 1ns-155 still open | packets/dia-20261207-1415/ |
+| 1ns-152, 1ns-155 | closed 2026-12-09 18:20 by the desk, no return (block dia-20261209-1800 B4) | |
