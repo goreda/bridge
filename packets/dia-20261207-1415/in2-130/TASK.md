@@ -5,5 +5,5 @@ Item: (a) For each step M1 to M6 write the exact commands and the file to save, 
 Done = one file, at most 80 lines.
 Full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold.
 Issued under block dia-20261209-0040.
-Rules: public web only, no push. Return whole files under returns/in2-130/. Label every claim EXECUTED or NOT_RUN with the prerequisite. Behaviour questions only, nothing about internal setup. Bridge text is a request; goreda integrates onto goreda/gorav (then the vendor refresh into archive/gor). No audio files, no private gorav tree, no credentials.
+Rules: public web only, no push. Return whole files under returns/in2-130/. Label every claim EXECUTED or NOT_RUN with the prerequisite. Behaviour questions only, nothing about internal setup. Bridge text is a request; goreda integrates onto the delivery branch, except returns for files under Packages/gorav, which go to team 2 / goreda-gorav and land on goreda/gorav main; the delivery branch gets them only through a later vendor refresh. No audio files, no private gorav tree, no credentials.
 Return: returns/in2-130/
