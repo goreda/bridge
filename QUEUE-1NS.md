@@ -138,3 +138,5 @@ Queue rule (desk, replaced by block dia-20261207-2335 item 9, 2026-12-07 23:35):
 | 1ns-151, 1ns-152, 1ns-153 | open (cut 2026-12-09 10:45, block dia-20261209-0040) | packets/dia-20261207-1415/ |
 | 1ns-151, 1ns-153 | returned G1147, G1148; integrated, see returns/DESK-DECISIONS-20261209-1100.md | |
 | 1ns-154, 1ns-155 | open (cut 2026-12-09 11:25, block dia-20261209-0040); 1ns-152 still open | packets/dia-20261207-1415/ |
+| 1ns-154 | returned G1149; integrated, see returns/DESK-DECISIONS-20261209-1130.md | |
+| 1ns-156 | open (cut 2026-12-09 11:45, block dia-20261209-0040); 1ns-152 and 1ns-155 still open | packets/dia-20261207-1415/ |

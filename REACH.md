@@ -279,3 +279,7 @@ No row is marked rejected. Superseded: in2-1 r1, in2-2 v1 (rejected in 1ns-1 as 
 | in2-117 SIDECAR-PLAN-TEST-FILE | in2 | yes (data: href 13,928 B sha256 7a220ac7..., SHA256SUMS OK, H-0911) | integrate as a check result: 11 rows, new target, desk Package diff forward cmp equal | none |
 | 1ns-151 SECOND-READER-IN2-112-113 | 1ns | yes (returns-1ns-151.tgz sha256 62104124... verified, G1147) | integrate as a review: no defect, gaps named | none |
 | 1ns-153 G017-MAC-RUN-SHEET | 1ns | yes (returns-1ns-153.tgz sha256 013a83a6... verified, G1148) | integrate as a plan: Mac run sheet for steps 2 to 9, nothing run | Mac and product decoder run |
+| in2-119 SWIFT5-EXPECTATION-COPY | in2 | yes (data: href 1,763 B sha256 0ccc32a2..., SHA256SUMS OK, no archive sha on the page entry, H-0912) | integrate as a fix proposal: equals the Swift 6 after file, desk forward cmp equal | none |
+| in2-118 E3C-ORDER-LINE-ROWS | in2 | yes (data: href 2,990 B sha256 f73848ae..., SHA256SUMS OK, H-0913) | integrate as a check result: order moves the id, line does not (D5) | owner pick |
+| in2-120 REGION-NAMED-CUE-OPTIONS | in2 | yes (data: href 8,366 B sha256 27587811..., SHA256SUMS OK) | integrate as an options result, no pick (D5) | owner pick |
+| 1ns-154 SECOND-READER-IN2-115-116 | 1ns | yes (returns-1ns-154.tgz sha256 81febb79... verified, G1149) | integrate as a review: no defect, table omits R3 and R5 | none |

@@ -1,0 +1,4 @@
+Desk note, round 80. Page entries H-0912 and H-0913 (in2-119, in2-118) give no archive sha; in2-120 was in the page data list but its entry text was not yet read by the desk at download time. Desk values (sha256 of the data: href payload, SHA256SUMS result):
+in2-118 2,990 B f73848aebd203ccb612bbd9000ae44030ce2d773687f653d2107b0fa2b0a88e5 SHA256SUMS OK
+in2-119 1,763 B 0ccc32a295554dd9556e9f9d6decd045846b4e3df8d664d2fb8e351c382f6c7a SHA256SUMS OK
+in2-120 8,366 B 275878115f4c5b46369133db864828f74ee84c3343e34e5c411602e1f3754c95 SHA256SUMS OK

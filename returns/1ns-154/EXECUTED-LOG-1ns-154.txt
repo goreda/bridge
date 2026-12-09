@@ -1,0 +1,5 @@
+1. sha256sum -c: in2-115 7/7 OK, in2-116 41/41 OK.
+2. Chain: before + in2-112.diff cmp= base-after-in2-112.txt (also cmp= in2-112/after-expect-rows.txt); + in2-115.diff cmp= after-expect-rows.txt cmp= observed-M2-today.txt (19 rows); reverse both, cmp equal at each step.
+3. Seven row pairs read from before-expect-rows.txt and observed-M2-today.txt: all match.
+4. Read out/E3c, R1L, R1V run-p116.txt and run-ids.txt; cmp of run-{track,ctl,plan,srt,ass,vtt,cue,ids,p110}.txt per variant against E3c (all equal); t83 differences=0 and t89 42/0 in R1L and R1V; in2-116 E3c run-p113 cmp= in2-113 E3c run-p113.
+No writes outside /tmp. No audio, no credentials, no private gorav tree.

@@ -177,3 +177,7 @@ Issued 2026-12-06 20:35: in2-4 (was P4), in2-5, in2-6 (was P5), see the dia-2026
 | 53 | in2-118 | check card E3c order and line independence (not counted by C9; block dia-20261209-0040) | packets/dia-20261207-1415/in2-118/TASK.md |
 | 54 | in2-119 | fix card Swift 5 expectation copy (not counted by C9) | packets/dia-20261207-1415/in2-119/TASK.md |
 | 55 | in2-120 | plan card double finding options (not counted by C9) | packets/dia-20261207-1415/in2-120/TASK.md |
+| returned H-0912, H-0913, in2-120 | in2-119, in2-118, in2-120 | see returns/DESK-DECISIONS-20261209-1130.md | |
+| 56 | in2-121 | plan card E3c sorted region ids (not counted by C9; block dia-20261209-0040) | packets/dia-20261207-1415/in2-121/TASK.md |
+| 57 | in2-122 | plan card report block only when no cue names it (not counted by C9) | packets/dia-20261207-1415/in2-122/TASK.md |
+| 58 | in2-123 | plan card D5 decision sheet (not counted by C9) | packets/dia-20261207-1415/in2-123/TASK.md |
