@@ -1,0 +1,22 @@
+--- a/SubtitleSchedule.swift	2026-12-09 03:43:48.707030964 +0000
++++ b/SubtitleSchedule.swift	2026-12-09 03:43:50.444911484 +0000
+@@ -41,7 +41,7 @@
+     /// not a model one).
+     public func activeCue(at t: Double) -> SubtitleCue? {
+         var best: SubtitleCue? = nil
+-        for cue in cues where cue.contains(seconds: t) {
++        for cue in cues where cue.contains(seconds: t) && !cue.lines.isEmpty {
+             if best == nil || cue.startSeconds > best!.startSeconds { best = cue }
+         }
+         return best
+--- a/SubtitlePlan.swift	2026-12-09 03:43:48.706957906 +0000
++++ b/SubtitlePlan.swift	2026-12-09 03:43:50.445010109 +0000
+@@ -342,7 +342,7 @@
+         // Aligned with SubtitleSchedule.activeCue, which also keeps the FIRST
+         // maximal (strictly-greater replacement) - no drift between the two
+         // winner paths (gdb u8r1 review note 4, noted not changed).
+-        let covering = track.cues.filter { $0.startSeconds <= ptsSeconds && ptsSeconds < $0.endSeconds }
++        let covering = track.cues.filter { $0.startSeconds <= ptsSeconds && ptsSeconds < $0.endSeconds && !$0.lines.isEmpty }
+         guard let winner = covering.max(by: { $0.startSeconds < $1.startSeconds }) else {
+             return .empty(planRevision: planRevision)
+         }

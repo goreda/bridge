@@ -1,0 +1,11 @@
+--- a/SubtitlePlan.swift	2026-12-09 03:43:48.706957906 +0000
++++ b/SubtitlePlan.swift	2026-12-09 03:43:50.445010109 +0000
+@@ -342,7 +342,7 @@
+         // Aligned with SubtitleSchedule.activeCue, which also keeps the FIRST
+         // maximal (strictly-greater replacement) - no drift between the two
+         // winner paths (gdb u8r1 review note 4, noted not changed).
+-        let covering = track.cues.filter { $0.startSeconds <= ptsSeconds && ptsSeconds < $0.endSeconds }
++        let covering = track.cues.filter { $0.startSeconds <= ptsSeconds && ptsSeconds < $0.endSeconds && !$0.lines.isEmpty }
+         guard let winner = covering.max(by: { $0.startSeconds < $1.startSeconds }) else {
+             return .empty(planRevision: planRevision)
+         }

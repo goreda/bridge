@@ -1,0 +1,22 @@
+--- tests/vtt/main.swift	2026-12-09 03:47:18.773889607 +0000
++++ edited/vtt/main.swift	2026-12-09 03:50:07.516871560 +0000
+@@ -4,8 +4,8 @@
+ // Portable tests for VTTParser. Run from the package root: swift run vtt-parser-tests
+ // Fixture dir: env VTT_FIXTURES or ./kits/vtt-fixtures. A missing fixture dir is a FAIL, never a skip.
+ 
+-var pass = 0
+-var fail = 0
++nonisolated(unsafe) var pass = 0
++nonisolated(unsafe) var fail = 0
+ func check(_ ok: Bool, _ name: String, _ detail: @autoclosure () -> String = "") {
+     if ok { pass += 1 } else { fail += 1; if !name.hasPrefix("NEGCTL-selftest") { print("FAIL \(name) \(detail())") } }
+ }
+@@ -127,7 +127,7 @@
+ check(outcome(VTTParser.parse("WEBVTT\n\n00:00:01.000 --> 00:00:02.000\nA\n\n00:00:03.000 --> 00:00:04.000\nB\n", limits: one)) == "err:tooManyCues", "maxCues")
+ check(outcome(VTTParser.parse("WEBVTT\n\n00:00:01.000 --> 00:00:02.000\nA\n", limits: one)) == "ok:1", "at limit ok")
+ // a large valid document stays fast and exact
+-var bigDoc = "WEBVTT\n\n"
++nonisolated(unsafe) var bigDoc = "WEBVTT\n\n"
+ for k in 0..<5000 { bigDoc += "00:00:\(String(format: "%02d", k % 60)).000 --> 01:00:00.000\ncue \(k)\n\n" }
+ if case .success(let c) = VTTParser.parse(bigDoc) { check(c.count == 5000 && c[4999].lines == ["cue 4999"], "5000 cues") } else { check(false, "5000 cues parse") }
+ // throwing form agrees with Result form

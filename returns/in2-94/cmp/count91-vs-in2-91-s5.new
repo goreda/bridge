@@ -1,0 +1,14 @@
+s5 disjoint|10000|disjoint|10000|issueCount=0 (expected 0)
+s5 disjoint|100000|disjoint|100000|issueCount=0 (expected 0)
+s5 chain|10000|chain|10000|issueCount=19997
+s5 chain|100000|chain|100000|issueCount=199997
+s5 allovl|10000|allovl|10000|issueCount=49995000 (n(n-1)/2 = 49995000)
+s5 allovl|100000|allovl|100000|issueCount=4999950000 (n(n-1)/2 = 4999950000)
+s5 nested|10000|nested|10000|issueCount=49995000 (n(n-1)/2 = 49995000)
+s5 nested|100000|nested|100000|issueCount=4999950000 (n(n-1)/2 = 4999950000)
+s5 nan|10000|nan|10000|issueCount=0 (expected 0)
+s5 nan|100000|nan|100000|issueCount=0 (expected 0)
+s5 invfail|10000|invfail|10000|issueCount=0 (expected 0)
+s5 invfail|100000|invfail|100000|issueCount=0 (expected 0)
+s5 zerolen|10000|zerolen|10000|issueCount=9999
+s5 zerolen|100000|zerolen|100000|issueCount=99999
