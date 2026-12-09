@@ -2,10 +2,14 @@
 
 Every card carries: full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold. Issued under blocks dia-20261209-0040 and dia-20261210-0045. Capacity: 8 open cards per lab at all times; the desk refills every round. Allowed kinds: gorav slice with its call site, test port into an existing gorav test target, M1b and M1c pure modules with their gorav caller. Not allowed: plan cards, options tables, decision sheets, comment-only fix cards, check-of-a-check cards.
 
-## Open cards (0 of 8 at 2026-12-10 02:00)
+## Open cards (2 of 8 at 2026-12-10 02:10: only the cards that can be made honestly)
 
-No card is open. 1ns-164 to 1ns-171 returned and decided (returns/DESK-DECISIONS-20261210-0130.md); 1ns-172 to 1ns-179 returned G1165, all eight on the stop rule (returns/DESK-DECISIONS-20261210-0200.md): none of the nine gor-side modules has a gorav test target as a home, and the 1ns machine has no Swift toolchain. The remaining allowed kinds need either one. No invented counted row; the shortfall and the proposed fix are in the desk report to the parent. If the architect provides gor-side test homes or a Swift toolchain for 1ns, cut test ports and the before/after runs first.
+| Rank | Row | What | Packet |
+| --- | --- | --- | --- |
+| 1 | 1ns-180 | test-first host for the pump submitted and refusal counters (in2 runs it against in2-151) | packets/dia-20261207-1415/1ns-180/TASK.md |
+| 2 | 1ns-181 | test-first host for the embedded subtitle session side (in2 runs it against in2-150) | packets/dia-20261207-1415/1ns-181/TASK.md |
 
+Parent ruling 02:00 (option c): 1ns gets read-and-spec cards that produce a concrete patch or test file for in2 to run, no fake fill. The count stays at 2 until a real card of an allowed kind exists. 1ns-164 to 1ns-179 returned and decided (returns/DESK-DECISIONS-20261210-0130.md, -0200.md).
 
 ## Rows 1 to 5 of the old list (needed a Mac run)
 

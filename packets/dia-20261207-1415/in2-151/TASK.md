@@ -2,6 +2,7 @@
 Issued by goreda 2026-12-10. Base: bridge main with round 94 (public clone); newest full public gorav tree on the bridge is snapshots/gorav-d323efd57a8056eadac9c5e96ed59cda2453168a (gorav main 81400b46 is the architect's private read, not on the bridge; name the tree you used). Gor-side sites are the packet attachments named in returns/in2-147.
 Inputs: returns/in2-139, returns/in2-145. Caller card (block dia-20261210-0045 B3): a product slice with its call site; not a plan card.
 Item: (a) in2-139 and in2-145 map the gate driver to the pump anchor but state that the pump exposes no live submitted or refusal counters. Add them to the pump behind the existing API (defaults unchanged), name the file:line, and feed them to SeekGateDriver where the return says the mapping is missing. (b) Whole files and patches.
+Test-first input: when returns/1ns-180 is on the bridge, run its host against your change and report its TOTAL line; a failing check is yours to fix or to name as a test defect.
 Done = Linux swift build of the target that holds the call site, plus that target's tests, plus the call site file:line named in the report. A macOS-only site: file:line plus a patch file for team 2, macOS build NOT_RUN. A gor-tree site: file:line and a patch for the delivery branch, from the packet attachment; if the site is on no tree on the bridge, name it as a gap in one line and stop.
 Full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold.
 Issued under block dia-20261209-0040.
