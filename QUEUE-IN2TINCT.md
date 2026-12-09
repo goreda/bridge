@@ -2,15 +2,12 @@
 
 Every card carries: full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold. Issued under blocks dia-20261209-0040 and dia-20261210-0045. Capacity: 8 open cards per lab at all times; the desk refills every round (B3 replaces the 3-card cap, the 5-returns-without-caller stop, the 12-09 16:16 no-cards order and C9 as a card stopper). Caller cards go first. Not allowed: plan cards, options tables, decision sheets, comment-only fix cards, check-of-a-check cards. Done-when of a caller card: Linux swift build of the target that holds the call site, its tests, and the call site file:line named. A return whose caller is macOS-only goes to team 2 as the call site file:line plus a patch file.
 
-## Open cards (8 of 8, refilled 2026-12-10 02:35)
+## Open cards (5 of 8; 3 slots stay empty until real gorav slices return, parent 02:37)
 
 | Rank | Row | What | Packet |
 | --- | --- | --- | --- |
 | 1 | in2-151 | pump-side submitted and refusal counters (takes returns/1ns-180) | packets/dia-20261207-1415/in2-151/TASK.md |
-| 2 | in2-152 | wire WireLogCollector (in2-30) at the gor wire log site | packets/dia-20261207-1415/in2-152/TASK.md |
-| 3 | in2-153 | wire StampQuads and WireGlyphRun (in2-31, in2-23) | packets/dia-20261207-1415/in2-153/TASK.md |
 | 4 | in2-154 | wire WireDrawList (in2-41) | packets/dia-20261207-1415/in2-154/TASK.md |
-| 5 | in2-155 | wire WireFrameFill r2 (in2-38) | packets/dia-20261207-1415/in2-155/TASK.md |
 | 6 | in2-156 | run the 1ns-181 host against the in2-150 series | packets/dia-20261207-1415/in2-156/TASK.md |
 | 7 | in2-159 | wire SeekTagAdapter r2 (in2-18) into its gorav call site (B4 first card) | packets/dia-20261207-1415/in2-159/TASK.md |
 | 8 | in2-160 | wire SeekLandingStateMachine (in2-37) into its gorav call site (B4 first card) | packets/dia-20261207-1415/in2-160/TASK.md |
@@ -227,3 +224,5 @@ Issued 2026-12-06 20:35: in2-4 (was P4), in2-5, in2-6 (was P5), see the dia-2026
 | 59 | in2-124 | plan card decision sheet D1 to D4, D6, D7 (not counted by C9; block dia-20261209-0040) | packets/dia-20261207-1415/in2-124/TASK.md |
 | 60 | in2-125 | plan card landing order sheet (not counted by C9) | packets/dia-20261207-1415/in2-125/TASK.md |
 | 61 | in2-126 | plan card what is blocked on a Mac (not counted by C9) | packets/dia-20261207-1415/in2-126/TASK.md |
+
+Closed as cards 2026-12-10 02:50 (parent decision, B3 gor caller work): in2-152, in2-153, in2-155. Any return that still arrives goes to the gor lane.
