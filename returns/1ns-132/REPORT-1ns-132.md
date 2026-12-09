@@ -1,0 +1,24 @@
+# 1ns-132 second reader: in2-96 (empty cue options, E08 of in2-93)
+EXECUTED: hash checks, patch/cmp forward and reverse on all four diffs, code reads of SubtitlePlan.swift and SubtitleSchedule.swift, probe and test output reads. NOT_RUN: Swift, builds, probes, tests.
+
+## (a) Diffs forward and reverse
+sha256sum -c: 0 non-OK. orig/GorAVSubtitles/{SubtitlePlan,SubtitleSchedule}.swift cmp-match snapshots/LATEST/gorav (so the LATEST forward application has no fuzz or offset, as logs-applyB records; stack-2 offsets 104 and 5, 0 fuzz, also as logged). OPTION-B.diff: forward on orig == new (diff -r), reverse on new == orig. Each part alone (OPTION-B-schedule.diff, OPTION-B-plan.diff): forward produces its new/ file and leaves the other at orig; reverse restores orig. OPTION-C-reverse-h3.diff: forward on in2-89 after/VTTParser.swift == vttC/VTTParser.swift; reverse on vttC == in2-89 after. vttC differs from in2-89 before/ at line 172, as expected (before lacks the H1/H2 changes; C reverses only H3). All CONFIRMED.
+
+## (b) B keys on lines.isEmpty; [""] is not skipped; E08 under B
+EXECUTED by reading the two hunks. Schedule hunk (SubtitleSchedule.swift:44): the activeCue loop predicate becomes `cue.contains(seconds: t) && !cue.lines.isEmpty`. Plan hunk (SubtitlePlan.swift:345): the covering filter becomes `startSeconds <= pts && pts < endSeconds && !$0.lines.isEmpty`. Both key on lines.isEmpty and nothing else. A cue with lines == [""] has isEmpty == false, so it is NOT skipped and still wins; only a real empty payload (lines == []) is skipped. The caveat in the report says the same. E08 followed by hand under B: text cue 1 (0..10, ["visible text"]) and empty cue 2 (2..4, []). At t=3 the plan filter keeps only cue 1; max(by start) over one element is cue 1; suppressed = covering minus winner = []. activeCue at 3 likewise returns cue 1. Matches probes93-optB: E08 winner index=1 suppressed=[] scheduleIssues=[overlap(index: 2, previous: 1)], E10 at3=1 ["visible text"]. CONFIRMED.
+
+## (c) Three table rows cell for cell vs outputs
+1. "E08 viewer sees (t=3)": A = winner empty cue, text suppressed (E08 winner 2 lines=[] suppressed=[1], E10 at3=2) matches probes93-optA; B = text cue stays (winner 1, suppressed [], at3=1) matches optB; C = file refused (probes93-optC stops at E01 missingText(line: 4), no later rows). MATCH.
+2. "Lone empty cue": A = E06 .cue index=1 lines=[], E11 identity idx 1, E12 batch with appeared lines=[] all match optA; B = E06 not .cue, E11 cue.lines=nil identity=nil, E12 no batch, E13 no batch all match optB; C = refused at E01. MATCH.
+3. "in2-89 tests89 (stack 2)": A and B both SUMMARY H1 pass=12 H2 pass=6 H3 pass=6 K pass=18 (tests89-optA/B-s6.txt); C = H3 pass=0 fail=6, H1 12, H2 6, K 18 (tests89-optC-s6.txt). MATCH. Also the tests83 row: all three option files show the same tail (activeCue vs brute force runs=41000 differences=0; capped runs=103388 differences=0). MATCH. Swift 5 files cmp-equal their s6 counterparts for A, B and C.
+
+## (d) Plan readers under B
+EXECUTED by code read. suppressedCueIndices is computed from the same filtered `covering` (SubtitlePlan.swift:349: covering.filter { $0.index != winner.index }), so a skipped empty cue can never appear in the suppressed list and the winner and suppressed list cannot disagree; consistent by construction. The producer batch path (SubtitleCueDelivery.swift:28 sample -> SubtitleCueOutput.sample -> controller activeCue) reads the same schedule/overlay winners that B patches, so a lone empty cue yields no events and no batch (optB E11/E12/E13: nil, no batch, no batch). The contentID reader (SubtitlePlan.swift:171) is untouched: lines stay in the id, E03 identical under A and B, E15 id fbf6e13979d2dfcf identical. One real inconsistency remains and the report discloses it in Caveats: the schedule issue list is NOT patched, so it still reports overlap(index: 2, previous: 1) for a cue that under B can never show (visible in optB E08 scheduleIssues). Not a plan-reader inconsistency, but a stated behavior split; the report notes the third hunk was not made. No other plan reader found.
+
+## (e) What the report does not say
+1. Probe E06 prints "not .cue" under B, which does not by itself distinguish .empty from .hdrUnsupported; the probe source passes surfaceIsHDR: false (probes93.swift:21), so .empty is the only other reachable case. The claim "overlay .empty" holds, but the output line alone is weaker than the claim.
+2. orig/ cmp-matching LATEST/gorav is not stated in the report; it is what makes the no-fuzz forward application on LATEST possible.
+3. vttC vs in2-89 before/ differs at line 172 (expected: before lacks H1/H2); not stated, no impact.
+4. Nothing contradicts the issuer.
+
+Swift NOT_RUN throughout; verification by patch, cmp and log/output reads. Second reader: 1ns-132. Max 90 lines.

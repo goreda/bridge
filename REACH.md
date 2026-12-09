@@ -235,3 +235,8 @@ No row is marked rejected. Superseded: in2-1 r1, in2-2 v1 (rejected in 1ns-1 as 
 | 1ns-127 SECOND-READER-IN2-90 | 1ns | yes (returns-1ns-127.tgz sha256 21538786... verified, G1123) | integrate as a review: replay and conflict reproduced | none |
 | 1ns-128 SECOND-READER-IN2-92 | 1ns | yes (returns-1ns-128.tgz sha256 ebd8b94c... verified, G1124) | integrate as a review: 6.4 tail read, nothing refuses | none |
 | 1ns-129 SECOND-READER-IN2-93 | 1ns | yes (returns-1ns-129.tgz sha256 37d1c710... verified, G1125) | integrate as a review: reader table complete; presenter guard risk needs a Mac | none |
+| in2-97 REGION-OPTIONS | in2 | yes (in2-97-return.tar.gz sha256 fb64b90d... verified, H-0891) | integrate as a decision table: REGION unknown name A/B, lines overflow A/B/C, no pick | goreda decides D2 |
+| in2-99 VTT-WIRING-PLAN | in2 | yes (data: href 4,309 B sha256 7dc3e5aa..., SHA256SUMS OK, no archive sha on the page entry, H-0892) | integrate as a plan: 13 touch points, 7 owner decisions, smallest change SubtitleTrack only | goreda decides D1 to D7 |
+| 1ns-130 SECOND-READER-IN2-94 | 1ns | yes (returns-1ns-130.tgz sha256 cd0697b3... verified, G1126) | integrate as a review: stack 2 holds, order changes only the offset | none |
+| 1ns-131 SECOND-READER-IN2-95 | 1ns | yes (returns-1ns-131.tgz sha256 f7e080ff... verified, G1127) | integrate as a review: outputs identical; one shipped diff has the wrong base (in2-101) | none |
+| 1ns-132 SECOND-READER-IN2-96 | 1ns | yes (returns-1ns-132.tgz sha256 50e55be5... verified, G1128) | integrate as a review: option diffs and table hold | none |

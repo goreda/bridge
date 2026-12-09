@@ -122,3 +122,5 @@ Queue rule (desk, replaced by block dia-20261207-2335 item 9, 2026-12-07 23:35):
 | 1ns-127, 1ns-128, 1ns-129 | open (cut 2026-12-09 06:30, block dia-20261209-0040) | packets/dia-20261207-1415/ |
 | 1ns-127, 1ns-128, 1ns-129 | returned G1123, G1124, G1125; integrated, see returns/DESK-DECISIONS-20261209-0700.md | |
 | 1ns-130, 1ns-131, 1ns-132 | open (cut 2026-12-09 07:02, block dia-20261209-0040) | packets/dia-20261207-1415/ |
+| 1ns-130, 1ns-131, 1ns-132 | returned G1126, G1127, G1128; integrated, see returns/DESK-DECISIONS-20261209-0730.md | |
+| 1ns-133, 1ns-134, 1ns-135 | open (cut 2026-12-09 07:35, block dia-20261209-0040) | packets/dia-20261207-1415/ |
