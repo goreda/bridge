@@ -1,0 +1,11 @@
+--- a/subtitle-tests/SubtitleTrackTests.swift
++++ b/subtitle-tests/SubtitleTrackTests.swift
+@@ -10,7 +10,7 @@
+ 
+ @main
+ struct SubtitleTrackTests {
+-    static var failures = 0
++    nonisolated(unsafe) static var failures = 0
+     static func check(_ cond: Bool, _ name: String) {
+         if cond { print("PASS: \(name)") } else { print("FAIL: \(name)"); failures += 1 }
+     }

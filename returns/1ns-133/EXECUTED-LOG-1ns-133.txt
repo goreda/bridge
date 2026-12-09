@@ -1,0 +1,8 @@
+1ns-133 EXECUTED LOG (bridge main e7cce232, Ubuntu x86_64, Swift NOT_RUN)
+1. sha256sum -c returns/in2-97/SHA256SUMS -> 0 non-OK.
+2. /tmp/p117/w97: hunk-NB/OB/OC each fwd on in2-94 stack2 VTTParser.swift -> cmp after/{NB,OB,OC} EQUAL; rev -> cmp base EQUAL. NB+OB -> cmp after/NBOB EQUAL; NB+OC -> cmp after/NBOC EQUAL.
+3. sed line reads: base 388 = duplicate check, 395 = allDigits/Int/n>=0 guard; NB 388 = six-name filter (before duplicate at 389); OB 395-396 = saturate; OC 396-397 = allDigits + regionLinesOverflow (shifted by enum case at :49); NBOB/NBOC as in the report. Filter names == the six parseRegion switch cases (grep/sed parseRegion :378-412).
+4. out/ reads: probe-A/NB/OB/OC/NBOB/NBOC-swift6 rows G15,G24,R01-R08,R10,R13,R16 as quoted; cmp each swift5 == swift6; tests89 SUMMARY H1 12 H2 6 H3 6 K 18 on A/NBOB/NBOC.
+5. contentID: 25 LOAD rows of probe-A, cid compared across all six variants -> 0 mismatches; distinct cids appear 6x each, c42fac x113 (decomposed in the report). SubtitlePlan.swift:134 compute signature read: no region input.
+6. probes/R13.vtt read: REGION line `id:r1 lines:99999999999999999999 colour:red` (combined overflow + unknown name). R04 (colour:), R05 (colour), R16 (width:50% width:60% colour:red) read.
+NOT_RUN: swiftc, builds, probes, tests, Darwin.

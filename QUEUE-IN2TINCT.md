@@ -151,3 +151,7 @@ Issued 2026-12-06 20:35: in2-4 (was P4), in2-5, in2-6 (was P5), see the dia-2026
 | returned H-0891, H-0892 | in2-97, in2-99 | see returns/DESK-DECISIONS-20261209-0730.md | |
 | 35 | in2-100 | plan layout of the missing fixture packs (not counted by C9; block dia-20261209-0040) | packets/dia-20261207-1415/in2-100/TASK.md |
 | 36 | in2-101 | fix card wrong-base diff of in2-95 (not counted by C9) | packets/dia-20261207-1415/in2-101/TASK.md |
+| returned H-0893, H-0894, H-0895 | in2-98, in2-101, in2-100 | see returns/DESK-DECISIONS-20261209-0800.md | |
+| 37 | in2-102 | plan one Mac checklist (not counted by C9; block dia-20261209-0040) | packets/dia-20261207-1415/in2-102/TASK.md |
+| 38 | in2-103 | check LATEST/gorav controller and plan tests in Swift 6 (not counted by C9) | packets/dia-20261207-1415/in2-103/TASK.md |
+| 39 | in2-104 | fix card stale VTTParser header comment (not counted by C9) | packets/dia-20261207-1415/in2-104/TASK.md |
