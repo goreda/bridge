@@ -124,3 +124,9 @@ Secret scan: clean.
 | in2-131 | in2 | check the M1 to M4 code of in2-130 against public AppKit documentation | packets/dia-20261207-1415/in2-131/TASK.md |
 | in2-132 | in2 | second reader of the revised Mac run sheet 1ns-159 | packets/dia-20261207-1415/in2-132/TASK.md |
 | 1ns-160 | 1ns | second reader of in2-127, in2-129, in2-130 | packets/dia-20261207-1415/1ns-160/TASK.md |
+| in2-131 M1-M4-CODE-VS-APPKIT-DOCS | in2 | yes (data: href 2,424 B sha256 7703135a..., SHA256SUMS OK, H-0926) | integrate as a review; defect: M2 and M3 of in2-130 do not compile against the gorav presenter copy; revise in2-130 (card in2-133) | Mac run |
+| in2-132 SECOND-READER-1NS-159 | in2 | yes (data: href 2,056 B sha256 6f3098c8..., SHA256SUMS OK, H-0925) | integrate as a review: 6 of 9 items fixed, 2 partly, 1 marked as a product-tree question | none |
+| 1ns-160 SECOND-READER-IN2-127-129-130 | 1ns | yes (returns-1ns-160.tgz 2,878 B sha256 12bbbe8b... verified, G1154) | integrate as a review: small wording defects in in2-127, in2-129 footer and in2-130 M5 (card in2-134) | none |
+| in2-133 | in2 | reissue the Mac commands with the in2-131 defect fixed | packets/dia-20261207-1415/in2-133/TASK.md |
+| in2-134 | in2 | fix the wording defects found by 1ns-160 | packets/dia-20261207-1415/in2-134/TASK.md |
+| 1ns-161 | 1ns | read the unverified AppKit items of in2-131 | packets/dia-20261207-1415/1ns-161/TASK.md |

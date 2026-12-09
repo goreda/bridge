@@ -1,0 +1,1 @@
+in2-132 data: href 2056 B sha256 6f3098c8c0d7d3ffe3a7931c25a1c1adfe5d6eb63f72fafd0a2d969bd17b73f1; SHA256SUMS by the desk: all OK; page entry gives no archive sha.
