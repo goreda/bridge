@@ -134,3 +134,6 @@ Secret scan: clean.
 | in2-134 WORDING-FIXES-127-129 | in2 | yes (data: href 5,798 B sha256 bd587ffc..., SHA256SUMS OK, H-0927) | integrate; replaces in2-127 and the in2-129 SUPERSEDED list; BOM lines checked by the desk: LATEST VTTParser.swift:214, stack 2 :213 | none |
 | in2-135 | in2 | supersession index of the subtitle returns | packets/dia-20261207-1415/in2-135/TASK.md |
 | in2-136 | in2 | second reader of the in2-133 probes against the presenter sources | packets/dia-20261207-1415/in2-136/TASK.md |
+| in2-135 SUPERSESSION-INDEX | in2 | yes (data: href 1,785 B sha256 139f96d2..., SHA256SUMS OK, H-0930) | integrate as the read-and-skip index; rows 7 to 11 rest on titles, not diffs | none |
+| in2-136 SECOND-READER-IN2-133-PROBES | in2 | yes (data: href 2,937 B sha256 94294c53..., SHA256SUMS OK, H-0929) | integrate as a review: all names exist; one real gap (all-zero frames mean no layout, not no refusal); revise in2-133 (card in2-137) | none |
+| in2-137 | in2 | reissue the Mac commands with the layout gap closed | packets/dia-20261207-1415/in2-137/TASK.md |
