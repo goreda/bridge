@@ -1,0 +1,56 @@
+PASS srt fresh decoder counter is 0
+PASS srt second packet after an end gets a new identity (1 then 2)
+PASS srt same text twice: identities differ, cue text equal
+PASS srt disappear for the first while the second shows: second stays
+PASS srt disappear for the second hides it
+PASS srt seek without counter reset: stale same-generation expiry does not hide the re-decoded cue
+PASS srt resetIdentityCounter sets the counter to 0
+PASS srt after the reset the next packet gets index 1 again
+PASS srt empty payload yields no event
+PASS srt NaN pts yields no event
+PASS srt failed packets leave the counter at 0
+PASS srt first good packet after failures gets index 1
+PASS srt two decoders: independent counters, track id kept
+PASS srt old cues(payload:pts:duration:) keeps index 1
+PASS srt explicit index is used
+PASS srt cue text, times, style unchanged by the counter
+PASS srt 1000 packets: 1000 distinct identities, counter 1000
+PASS srt secondary slot decoder keeps its slot
+PASS ass fresh decoder counter is 0
+PASS ass second packet after an end gets a new identity (1 then 2)
+PASS ass same text twice: identities differ, cue text equal
+PASS ass disappear for the first while the second shows: second stays
+PASS ass disappear for the second hides it
+PASS ass seek without counter reset: stale same-generation expiry does not hide the re-decoded cue
+PASS ass resetIdentityCounter sets the counter to 0
+PASS ass after the reset the next packet gets index 1 again
+PASS ass empty payload yields no event
+PASS ass NaN pts yields no event
+PASS ass failed packets leave the counter at 0
+PASS ass first good packet after failures gets index 1
+PASS ass two decoders: independent counters, track id kept
+PASS ass old cues(payload:pts:duration:) keeps index 1
+PASS ass explicit index is used
+PASS ass cue text, times, style unchanged by the counter
+PASS ass 1000 packets: 1000 distinct identities, counter 1000
+PASS ass secondary slot decoder keeps its slot
+PASS vtt fresh decoder counter is 0
+PASS vtt second packet after an end gets a new identity (1 then 2)
+PASS vtt same text twice: identities differ, cue text equal
+PASS vtt disappear for the first while the second shows: second stays
+PASS vtt disappear for the second hides it
+PASS vtt seek without counter reset: stale same-generation expiry does not hide the re-decoded cue
+PASS vtt resetIdentityCounter sets the counter to 0
+PASS vtt after the reset the next packet gets index 1 again
+PASS vtt empty payload yields no event
+PASS vtt NaN pts yields no event
+PASS vtt failed packets leave the counter at 0
+PASS vtt first good packet after failures gets index 1
+PASS vtt two decoders: independent counters, track id kept
+PASS vtt old cues(payload:pts:duration:) keeps index 1
+PASS vtt explicit index is used
+PASS vtt cue text, times, style unchanged by the counter
+PASS vtt 1000 packets: 1000 distinct identities, counter 1000
+PASS vtt secondary slot decoder keeps its slot
+TOTAL PASS 54 FAIL 0
+exit=0

@@ -1,0 +1,16 @@
+srt-06 | A, B replaces A, late disappear for A (expect final 'bravo') | [+(42,1)'alpha'] -> 'alpha' ; [+(42,1)'bravo'] -> 'bravo' ; [-(42,1)] -> nothing | final nothing
+srt-09 | same text after an end: A at 1, A at 5, then the expiry for the 1.0 cue (expect final 'alpha') | [+(42,1)'alpha'] -> 'alpha' ; [+(42,1)'alpha'] -> 'alpha' ; [-(42,1)] -> nothing | final nothing
+srt-10 | two packets, same start, same slot (both lines were due; slot rule unchanged) | [+(42,1)'line-one'] -> 'line-one' ; [+(42,1)'line-two'] -> 'line-two' | final 'line-two'
+srt-12a | seek, re-decode (counter NOT reset), stale same-generation expiry for the pre-seek copy (expect final 'alpha') | [+(42,1)'alpha'] -> 'alpha' ; [-(42,1)] -> nothing ; [+(42,1)'alpha'] -> 'alpha' ; [-(42,1)] -> nothing | final nothing
+srt-1000 | 1000 successive packets: distinct cueIndex values | 1 of 1000 | -
+ass-06 | A, B replaces A, late disappear for A (expect final 'bravo') | [+(42,1)'alpha'] -> 'alpha' ; [+(42,1)'bravo'] -> 'bravo' ; [-(42,1)] -> nothing | final nothing
+ass-09 | same text after an end: A at 1, A at 5, then the expiry for the 1.0 cue (expect final 'alpha') | [+(42,1)'alpha'] -> 'alpha' ; [+(42,1)'alpha'] -> 'alpha' ; [-(42,1)] -> nothing | final nothing
+ass-10 | two packets, same start, same slot (both lines were due; slot rule unchanged) | [+(42,1)'line-one'] -> 'line-one' ; [+(42,1)'line-two'] -> 'line-two' | final 'line-two'
+ass-12a | seek, re-decode (counter NOT reset), stale same-generation expiry for the pre-seek copy (expect final 'alpha') | [+(42,1)'alpha'] -> 'alpha' ; [-(42,1)] -> nothing ; [+(42,1)'alpha'] -> 'alpha' ; [-(42,1)] -> nothing | final nothing
+ass-1000 | 1000 successive packets: distinct cueIndex values | 1 of 1000 | -
+vtt-06 | A, B replaces A, late disappear for A (expect final 'bravo') | [+(42,1)'alpha'] -> 'alpha' ; [+(42,1)'bravo'] -> 'bravo' ; [-(42,1)] -> nothing | final nothing
+vtt-09 | same text after an end: A at 1, A at 5, then the expiry for the 1.0 cue (expect final 'alpha') | [+(42,1)'alpha'] -> 'alpha' ; [+(42,1)'alpha'] -> 'alpha' ; [-(42,1)] -> nothing | final nothing
+vtt-10 | two packets, same start, same slot (both lines were due; slot rule unchanged) | [+(42,1)'line-one'] -> 'line-one' ; [+(42,1)'line-two'] -> 'line-two' | final 'line-two'
+vtt-12a | seek, re-decode (counter NOT reset), stale same-generation expiry for the pre-seek copy (expect final 'alpha') | [+(42,1)'alpha'] -> 'alpha' ; [-(42,1)] -> nothing ; [+(42,1)'alpha'] -> 'alpha' ; [-(42,1)] -> nothing | final nothing
+vtt-1000 | 1000 successive packets: distinct cueIndex values | 1 of 1000 | -
+exit=0

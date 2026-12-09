@@ -1,0 +1,30 @@
+S0 prerequisite (not a patch): EmbeddedCuePacket.swift is not in the snapshot; copied from returns/in2-65 (sha256 11a30b20bb43e425)
+=== 1 in2-67 (ASS R1, EmbeddedCuePacket R4)  (/tmp/bridge-new/returns/in2-67/FIXES.diff)
+patching file ASSParser.swift
+patching file EmbeddedCuePacket.swift
+exit=0
+=== 2 in2-68 (ASS R2, R5, R6)  (/tmp/bridge-new/returns/in2-68/ASSParser.diff)
+patching file ASSParser.swift
+exit=0
+=== 3 in2-69 SRT hunks only (R7; base of in2-72; not on the card list)  (/tmp/work/in2-90/in2-90/logs/in2-69-SRT-hunks.diff)
+patching file SRTParser.swift
+exit=0
+=== 4 in2-70 (ASS dup Text guard)  (/tmp/bridge-new/returns/in2-70/ASSParser.diff)
+patching file ASSParser.swift
+exit=0
+=== 5 in2-72 (SRT running counter)  (/tmp/bridge-new/returns/in2-72/SRTParser.diff)
+patching file SRTParser.swift
+exit=0
+=== 6 in2-74 (SRT invalid timing)  (/tmp/bridge-new/returns/in2-74/SRTParser.diff)
+patching file SRTParser.swift
+exit=0
+=== 7 in2-80 (SubtitlePlan, SubtitleController)  (/tmp/bridge-new/returns/in2-80/FIXES.diff)
+patching file SubtitlePlan.swift
+patching file SubtitleController.swift
+exit=0
+=== 8 in2-83 (SubtitleSchedule sweep)  (/tmp/bridge-new/returns/in2-83/FIXES.diff)
+patching file SubtitleSchedule.swift
+exit=0
+=== 9 in2-86 (EmbeddedCuePacket counter)  (/tmp/bridge-new/returns/in2-86/FIXES.diff)
+patching file EmbeddedCuePacket.swift
+exit=0

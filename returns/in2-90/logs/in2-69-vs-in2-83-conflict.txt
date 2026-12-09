@@ -1,0 +1,6 @@
+patching file SubtitleSchedule.swift
+69-schedule on base exit=0
+checking file SubtitleSchedule.swift
+Hunk #1 FAILED at 12.
+1 out of 1 hunk FAILED
+83 after 69 exit=1

@@ -1,0 +1,123 @@
+O01 | clock before first cue | []
+O02 | clock exactly at cue 1 start (1.0) | [+P#1]
+O03 | steady inside cue 1 (2.0) | []
+O04 | clock exactly at cue 1 end = cue 2 start (3.0): disappear precedes appear | [-P#1 +P#2]
+O05 | gap (6.0) | [-P#2]
+O06 | jump to cue 3 (11) then back to cue 1 (1.5) in one step each | [+P#3] then [-P#3 +P#1]
+O07 | counters after O01-O06 | Counters(appeared: 4, disappeared: 3, skippedNonFiniteClock: 0, fencedSamples: 0, steady: 2, resets: 0)
+O08 | NaN clock | [] skipped=1
+O09 | +inf and -inf clock | [][] skipped=3
+O10 | state kept after non-finite: steady sample at 2.0 emits nothing | []
+O11 | wrong session sample | [] fenced=1
+O12 | clock -1e308 and 1e308 (finite extremes) | [-P#1][]
+O13 | reset with nothing active: events and counters | [] Counters(appeared: 0, disappeared: 0, skippedNonFiniteClock: 0, fencedSamples: 0, steady: 0, resets: 1)
+O14 | reset twice | [] resets=2
+O15 | reset with active cue then same clock re-emits | [-P#1] then [+P#1]
+O16 | controller swapped to a different track with the same cue index: replacement events | [-P#1 +P#1]
+O17 | HAND-BUILT track with two cues sharing index 1, adjacent: crossing 5.0 emits | []
+O18 | delay set to 5 while cue 1 active (clock 2) | [-P#1]
+O19 | visible false while a cue is active | []
+O20 | visible true again (clock 7 with delay 5 -> cue at 2) | [+P#1]
+O21 | both slots appear in one sample (order primary, secondary) | [+P#1 +S#1]
+O22 | controller.reset() drops secondary only | [-S#1]
+O23 | two cues with identical start and end: which one is active (strict > start rule keeps file order) | [+P#1]
+O24 | overlap: short cue starts inside long cue | [+P#1][-P#1 +P#2][-P#2 +P#1]
+O25 | HAND-BUILT cue times NaN / infinite, empty text, empty lines: sample 1, 2, 7, 8.5 | [+P#3] [] [] [-P#3 +P#5]
+O26 | 1,000,000-char cue text carried whole in the event | 1000000
+O27 | visible false while cue 1 is active (clock 2, no delay) | [-P#1]
+O28 | visible true again | [+P#1]
+O29 | setDelay NaN / inf ignored, state steady | [] delay=0.0
+O30 | setDelay -1e308 (finite): clock 2 minus delay is finite 1e308, no cue | [-P#1]
+O31 | setDelay 1e308 with clock -1e308 (t - delay overflows to -inf) | []
+D01 | first sample inside cue 1 | b(g0 s1 reset=false closed=false [+P#1])
+D02 | consumer after | P=#1 S=nil g0
+D03 | steady sample returns nil | nil
+D04 | advance (seek): clear delivered | b(g1 s2 reset=true closed=false [-P#1])
+D05 | consumer after seek clear | P=nil S=nil g1
+D06 | same time re-sampled after reset: cue re-delivered | b(g1 s3 reset=false closed=false [+P#1])
+D07 | consumer | P=#1 S=nil g1
+D08 | sample with the stale generation 0 after advance | nil
+D09 | sample with future generation 5 | nil
+D10 | sample wrong session | nil
+D11 | sample NaN / inf film time | nil nil
+D12 | advance with nothing active still emits a reset batch (empty events) | b(g1 s1 reset=true closed=false [])
+D13 | seek to a time exactly at cue 2 start (3.0) after cue 1 was active | b(g2 s3 reset=true closed=false [-P#1]) b(g2 s4 reset=false closed=false [+P#2])
+D14 | seek into the gap (6) after that | b(g3 s5 reset=true closed=false [-P#2]) nil
+D15 | close: clears and fences | b(g3 s6 reset=true closed=true []) second close=nil advance=nil sample=nil
+D16 | reset batch dropped in transport, only the later batch delivered | consume(b)=false P=#1 S=nil g0
+D17 | then the reset batch arrives late (older sequence) | consume(r)=true P=nil S=nil g1
+D18 | consume the same batch twice | true false
+D19 | disappear with a different trackContentID does not clear (stale fence) | true P=#1 S=nil g0
+D20 | batch from another session | false
+D21 | future generation without reset | false
+D22 | future generation with reset, empty | true P=nil S=nil g4
+D23 | older generation reset | false
+D24 | same generation reset with higher sequence clears | true P=nil S=nil g4
+D25 | closed batch fences the consumer | true then false
+D26 | appear then disappear of the same identity in one batch | P=nil S=nil g0
+D27 | disappear then appear (same identity) | P=#1 S=nil g0
+D28 | sequence UInt64.max then any further batch | true false
+V01 | minimal cue | OK n=1 #1[1.0-2.0]["hi"]
+V02 | no hours, 2-digit minutes | OK n=1 #1[62.5-63.0]["hi"]
+V03 | with hours | OK n=1 #1[3600.0-3601.0]["hi"]
+V04 | 1-digit hours | ERR badTimestamp(line: 3)
+V05 | UTF-8 BOM | OK n=1 #1[1.0-2.0]["hi"]
+V06 | CRLF endings | OK n=2 #1[1.0-2.0]["hi"] #2[3.0-4.0]["yo"]
+V07 | CR-only endings | OK n=1 #1[1.0-2.0]["hi"]
+V08 | mixed endings, \r\n\r\n then \n\n | OK n=2 #1[1.0-2.0]["hi"] #2[3.0-4.0]["yo"]
+V09 | cue settings | OK n=1 #1[1.0-2.0]["hi"]
+V10 | unknown setting (spec: ignore; parser: refuse) | ERR badSetting(line: 3)
+V11 | duplicate setting | ERR duplicateSetting(line: 3)
+V12 | settings separated by tab | OK n=1 #1[1.0-2.0]["hi"]
+V13 | NOTE block before and between cues | OK n=2 #1[1.0-2.0]["hi"] #2[3.0-4.0]["yo"]
+V14 | NOTE containing --> | ERR noteContainsArrow(line: 3)
+V15 | missing blank line between cues | ERR textContainsArrow(line: 5)
+V16 | missing blank line after WEBVTT header (cue timing on line 2) | ERR badHeader(line: 2)
+V17 | overlapping cues kept in file order | OK n=2 #1[1.0-5.0]["a"] #2[2.0-3.0]["b"]
+V18 | out-of-order cues | OK n=2 #1[5.0-6.0]["a"] #2[1.0-2.0]["b"]
+V19 | equal start and end | ERR endNotAfterStart(line: 3)
+V20 | end before start | ERR endNotAfterStart(line: 3)
+V21 | identifier line | OK n=1 #1[1.0-2.0]["hi"]
+V22 | identifier containing space and a colon | OK n=1 #1[1.0-2.0]["hi"]
+V23 | empty document | ERR emptyDocument
+V24 | only WEBVTT, no newline | OK n=0 
+V25 | WEBVTT with trailing text, tab and no space | OK n=0  | OK n=0  | ERR missingSignature(line: 1)
+V26 | lowercase webvtt and Turkish dotted/dotless forms | ERR missingSignature(line: 1) | ERR badTimingLine(line: 4)
+V27 | text line is whitespace only (kept as cue text, not a blank line) | OK n=1 #1[1.0-2.0][" ", "hi"]
+V28 | cue with timing line but no text | ERR missingText(line: 4)
+V29 | cue text contains --> | ERR textContainsArrow(line: 4)
+V30 | arrow without spaces in timing line | ERR badTimingLine(line: 3)
+V31 | milliseconds with 2 and 4 digits | ERR badTimestamp(line: 3) | ERR badTimestamp(line: 3)
+V32 | comma decimal separator (SRT style) | ERR badTimestamp(line: 3)
+V33 | seconds 60 and minutes 60 | ERR badTimestamp(line: 3) | ERR badTimestamp(line: 3)
+V34 | huge hours (19 digits, overflow Int) and 10-digit hours | ERR badTimestamp(line: 3) | OK n=1 #1[35999999996400.0-35999999996401.0]["hi"]
+V35 | non-ASCII digits (Arabic-Indic) in timestamp | ERR badTimestamp(line: 3)
+V36 | REGION block, then cue using region | OK n=1 #1[1.0-2.0]["hi"]
+V37 | REGION after first cue | ERR misplacedBlock(line: 6)
+V38 | STYLE block before cues; STYLE after cue | OK n=1 #1[1.0-2.0]["hi"] | ERR misplacedBlock(line: 6)
+V39 | inline tags and entities kept verbatim | OK n=1 #1[1.0-2.0]["<b>hi</b> &amp; <c.x>y</c> <00:01.500>z"]
+V40 | line:-1 and line:0 and line:100.5% | OK n=1 #1[1.0-2.0]["hi"] | OK n=1 #1[1.0-2.0]["hi"] | ERR badSetting(line: 3)
+V41 | line:99999999999999999999 (Int overflow) | ERR badSetting(line: 3)
+V42 | position:50%,line-left (spec value) | OK n=1 #1[1.0-2.0]["hi"]
+V43 | extra blank lines and trailing blanks | OK n=1 #1[1.0-2.0]["hi"]
+V44 | cue text empty line count, text with 3 lines | OK n=1 #1[1.0-2.0]["a", "b", "c"]
+V45 | NUL and U+2028 in text | OK n=1 #1[1.0-2.0]["a\0b c"]
+V46 | line of exactly 65536 scalars OK, 65537 refused | OK n=1 #1[1.0-2.0]["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa | ERR lineTooLong(line: 4, limit: 65536)
+V47 | cue count limit: 200000 ok, 200001 refused (timing excluded) | OK 200000 | ERR tooManyCues(limit: 200000)
+V48 | input over 16 MiB | failure(GorAVSubtitles.VTTParser.VTTError.inputTooLarge(limit: 16777216))
+V49 | tooManyLines: 1,000,001 blank lines | failure(GorAVSubtitles.VTTParser.VTTError.tooManyLines(limit: 1000000))
+V50 | header block with extra header line | OK n=1 #1[1.0-2.0]["hi"]
+V51 | parseDocument cueInfo identifier/timingLine | id=a line=4 align=Optional(GorAVSubtitles.VTTParser.Align.end); id=nil line=7 align=nil
+V52 | whitespace before timestamp (leading space on timing line) | OK n=1 #1[1.0-2.0]["hi"]
+V53 | form feed / no-break space as separator around --> | ERR badTimingLine(line: 3)
+V54 | cue id NOTE-prefixed 'NOTES' (not a note) | OK n=1 #1[1.0-2.0]["hi"]
+V55 | timing line then arrow in identifier slot | ERR badTimestamp(line: 3)
+E01 | VTT file through producer and consumer, forward play | t1.0:[+P#1] t3.0:[-P#1 +P#2] t5.0:[-P#2] t11.0:[+P#3] -> P=#3 S=nil g0
+E02 | seeks around cues; each seek = advance then sample at target | seek11.0:[-P#3] [+P#3] (P=#3 S=nil g1) seek1.5:[-P#3] [+P#1] (P=#1 S=nil g2) seek3.0:[-P#1] [+P#2] (P=#2 S=nil g3) seek12.0:[-P#2] (P=nil S=nil g4) seek0.5:[] (P=nil S=nil g5)
+E03 | SubtitleTrack.load on .vtt (in2-76 F9) | ERR unknownFormat(path: "<tmp>/a.vtt")
+E04 | two successive embedded webvtt packets: identities | id=(42,1) ["first"] | id=(42,1) ["second"]
+E05 | cue A appears, cue B replaces it, then A's (late) disappear arrives: is B cleared? | P=nil S=nil g0 B-still-shown=false
+E06 | embedded webvtt packet whose text contains --> | 0 events
+E07 | embedded webvtt packet with 2 text lines | 1 events
+E08 | VTT file with BOM read the way load() reads files (String(data:encoding:.utf8)) then parsed | firstScalarIsBOM=true OK n=1 #1[1.0-2.0]["hi"]
+exit=0

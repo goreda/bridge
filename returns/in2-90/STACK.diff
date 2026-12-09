@@ -1,0 +1,489 @@
+diff -ruN '--exclude=SHA256S.txt' base/ASSParser.swift stack/ASSParser.swift
+--- base/ASSParser.swift	2026-12-09 02:45:48.264309829 +0000
++++ stack/ASSParser.swift	2026-12-09 02:46:00.096255040 +0000
+@@ -57,7 +57,8 @@
+ 
+     /// A Style row that failed to parse: caller-visible, never a silent drop.
+     /// reason: "field count", "missing required field", "bad fontsize",
+-    /// "bad colour".
++    /// "bad colour". A PlayResX or PlayResY line that failed to parse is recorded here too
++    /// (reason "bad PlayResX" or "bad PlayResY"; line = that line).
+     public struct SkippedStyle: Equatable, Sendable {
+         public let line: Int
+         public let reason: String
+@@ -111,8 +112,12 @@
+             let lowered = line.lowercased()
+             switch section {
+             case "script info":
+-                if let v = infoValue(line, key: "PlayResX") { playResX = Int(v) }
+-                if let v = infoValue(line, key: "PlayResY") { playResY = Int(v) }
++                if let v = infoValue(line, key: "PlayResX") {
++                    if let n = parsePlayRes(v) { playResX = n } else { skippedStyles.append(SkippedStyle(line: lineNo, reason: "bad PlayResX")) }
++                }
++                if let v = infoValue(line, key: "PlayResY") {
++                    if let n = parsePlayRes(v) { playResY = n } else { skippedStyles.append(SkippedStyle(line: lineNo, reason: "bad PlayResY")) }
++                }
+             case "v4+ styles", "v4 styles":
+                 if lowered.hasPrefix("format:") {
+                     styleFields = splitFields(String(line.dropFirst(7)))
+@@ -131,6 +136,10 @@
+                     haveEventFormat = true
+                 } else if lowered.hasPrefix("dialogue:") {
+                     guard haveEventFormat else { throw ParseError.dialogueBeforeFormat(line: lineNo) }
++                    // A Dialogue row is split with maxSplits = fields - 1, so only a LAST Text field can hold commas; with Text elsewhere the text is cut at the first comma.
++                    guard eventFields.last == "text" else { throw ParseError.missingEventsFormat(line: lineNo) }
++                    // Text must be named exactly once: parseDialogue reads the FIRST column of a name, so a repeated Text used one slice and silently dropped the rest. (A repeated Start or End is left as is: the first column wins, pinned by in2-60 d3.)
++                    guard eventFields.filter({ $0 == "text" }).count == 1 else { throw ParseError.missingEventsFormat(line: lineNo) }
+                     let (cue, report) = try parseDialogue(String(line.dropFirst(9)), fields: eventFields, line: lineNo, index: cues.count + 1)
+                     cues.append(cue)
+                     if let report { overrideReports.append(report) }
+@@ -170,11 +179,34 @@
+               let fi = fields.firstIndex(of: "fontname"),
+               let si = fields.firstIndex(of: "fontsize"),
+               let ci = fields.firstIndex(of: "primarycolour") else { return .skipped(reason: "missing required field") }
+-        guard let size = Double(values[si]) else { return .skipped(reason: "bad fontsize") }
++        guard let size = parseFontSize(values[si]) else { return .skipped(reason: "bad fontsize") }
+         guard let argb = parseColour(values[ci]) else { return .skipped(reason: "bad colour") }
+         return .ok(Style(name: values[ni], fontName: values[fi], fontSize: size, primaryColourARGB: argb))
+     }
+ 
++    private static func isDigits(_ s: Substring) -> Bool {
++        !s.isEmpty && s.unicodeScalars.allSatisfy { $0.value >= 0x30 && $0.value <= 0x39 }
++    }
++
++    /// Fontsize: ASCII digits with an optional ".digits" part, finite and greater than 0.
++    /// No sign, exponent, hex float, "nan", "inf", ".5" or "48." (Swift's Double(String) takes all of those).
++    static func parseFontSize(_ s: String) -> Double? {
++        let parts = s.split(separator: ".", maxSplits: 1, omittingEmptySubsequences: false)
++        guard let whole = parts.first, isDigits(whole), parts.count == 1 || isDigits(parts[1]) else { return nil }
++        guard let v = Double(s), v.isFinite, v > 0 else { return nil }
++        return v
++    }
++
++    /// PlayResX / PlayResY: a positive integer, or a decimal whose fraction is all zeros ("1920.0").
++    /// Anything else ("1920.5", "abc", "-5", "0", "", "1920.", overflow) is refused and recorded by the caller.
++    static func parsePlayRes(_ s: String) -> Int? {
++        let parts = s.split(separator: ".", maxSplits: 1, omittingEmptySubsequences: false)
++        guard let whole = parts.first, isDigits(whole) else { return nil }
++        if parts.count == 2 { guard isDigits(parts[1]), parts[1].unicodeScalars.allSatisfy({ $0.value == 0x30 }) else { return nil } }
++        guard let n = Int(whole), n > 0 else { return nil }
++        return n
++    }
++
+     /// "&HAABBGGRR" (8 hex digits) or "&HBBGGRR" (6) -> AARRGGBB.
+     static func parseColour(_ s: String) -> UInt32? {
+         var t = s.trimmingCharacters(in: .whitespaces)
+@@ -274,7 +306,8 @@
+             let found = extractTags(String(content))
+             tags.formUnion(found.isEmpty ? ["block"] : found)
+         }
+-        return (out.trimmingCharacters(in: .whitespaces), tags.sorted())
++        // Trim only space and tab: .whitespaces also holds U+00A0, which "\\h" produces, so a leading or trailing "\\h" was lost.
++        return (out.trimmingCharacters(in: CharacterSet(charactersIn: " \t")), tags.sorted())
+     }
+ 
+     /// Backslash tag names inside one override block, e.g. "\\pos(1,2)\\fad(0,0)"
+diff -ruN '--exclude=SHA256S.txt' base/EmbeddedCuePacket.swift stack/EmbeddedCuePacket.swift
+--- base/EmbeddedCuePacket.swift	1970-01-01 00:00:00.000000000 +0000
++++ stack/EmbeddedCuePacket.swift	2026-12-09 02:46:00.106681364 +0000
+@@ -0,0 +1,181 @@
++import Foundation
++
++/// Pure packet-to-cue decoder for embedded subtitle streams (G-060a).
++/// Foundation only; reuses ASSParser, SRTParser and VTTParser; no FFmpeg module.
++///
++/// Packet shapes assumed (Matroska style, as demuxers hand them over):
++/// - srt:    payload = cue text only (no index, no timing line).
++/// - webvtt: payload = cue text only (no identifier, no timing line); header ignored.
++/// - ass:    payload = "ReadOrder,Layer,Style,Name,MarginL,MarginR,MarginV,Effect,Text"
++///           (no timing); header = the stream header (extradata): the full
++///           [Script Info]/[V4+ Styles]/[Events] text with the Events Format line.
++/// The parsers only take whole-document text, so the decoder wraps each packet
++/// in a synthetic one-cue document with fixed timing, lets the real parser
++/// decide, then sets the cue times to pts and pts+duration exactly.
++/// Any failure (bad UTF-8, parser refusal, bad pts/duration) returns [].
++public struct EmbeddedCueDecoder: Sendable {
++
++    public enum Codec: Equatable, Sendable { case srt, ass, webvtt }
++
++    public let codec: Codec
++    public let header: Data?
++    public let slot: SubtitleController.Slot
++    public let trackContentID: UInt64
++
++    public init(codec: Codec, header: Data?,
++                slot: SubtitleController.Slot = .primary, trackContentID: UInt64 = 0) {
++        self.codec = codec
++        self.header = header
++        self.slot = slot
++        self.trackContentID = trackContentID
++    }
++
++    static let matroskaASSFields = ["readorder", "layer", "style", "name", "marginl", "marginr", "marginv", "effect", "text"]
++    static let defaultEventsFormat = "Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text"
++    static let synthStart = "0:00:00.00"
++    static let synthEnd = "0:00:01.00"
++
++    public func cues(payload: Data, pts: Double, duration: Double, index: Int = 1) -> [CueOutputEvent] {
++        guard pts.isFinite, duration.isFinite, duration > 0, (pts + duration).isFinite else { return [] }
++        guard !payload.isEmpty, let text = String(data: payload, encoding: .utf8) else { return [] }
++        guard let parsed = parse(text) else { return [] }
++        return parsed.map { cue in
++            let out = SubtitleCue(index: index, startSeconds: pts, endSeconds: pts + duration,
++                                  lines: cue.lines, styleName: cue.styleName)
++            return .appeared(slot: slot,
++                             identity: SubtitleController.CueIdentity(trackContentID: trackContentID, cueIndex: out.index),
++                             cue: out)
++        }
++    }
++
++    /// Identity counter owned by this decoder instance (a new decoder, for a new
++    /// track or session, starts at 0). `decode` gives the next packet that yields
++    /// a cue the cueIndex `identityCounter + 1`, so two packets of one decoder never
++    /// share a CueIdentity. A packet that yields no cue does not use an index.
++    /// The counter is NOT reset by a seek unless the caller calls
++    /// `resetIdentityCounter()`: continuing keeps a stale event from before the
++    /// seek from matching a cue decoded after it.
++    public private(set) var identityCounter: Int = 0
++
++    /// Same decoding as `cues(payload:pts:duration:index:)`, with the index taken
++    /// from (and advancing) the instance counter. `cues(payload:pts:duration:)`
++    /// without `index` keeps its old behaviour (index 1).
++    public mutating func decode(payload: Data, pts: Double, duration: Double) -> [CueOutputEvent] {
++        let events = cues(payload: payload, pts: pts, duration: duration, index: identityCounter &+ 1)
++        if !events.isEmpty { identityCounter &+= 1 }
++        return events
++    }
++
++    public mutating func resetIdentityCounter() { identityCounter = 0 }
++
++    private func parse(_ text: String) -> [SubtitleCue]? {
++        switch codec {
++        case .srt:
++            guard let body = compactText(text) else { return nil }
++            return try? SRTParser.parse("1\n00:00:00,000 --> 00:00:01,000\n" + body)
++        case .webvtt:
++            guard let body = compactText(text) else { return nil }
++            return try? VTTParser.parseThrowing("WEBVTT\n\n00:00:00.000 --> 00:00:01.000\n" + body)
++        case .ass:
++            return parseASS(text)
++        }
++    }
++
++    /// Cue text with CR/LF normalised and blank lines dropped (a blank line
++    /// would end the synthetic cue block). nil when nothing is left.
++    private func compactText(_ s: String) -> String? {
++        let lines = s.replacingOccurrences(of: "\r\n", with: "\n").replacingOccurrences(of: "\r", with: "\n")
++            .split(separator: "\n", omittingEmptySubsequences: true)
++            .filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty }
++        return lines.isEmpty ? nil : lines.joined(separator: "\n")
++    }
++
++    private func parseASS(_ payload: String) -> [SubtitleCue]? {
++        var headerText = Self.headerText(header)
++        guard let fields = Self.eventsFormatFields(headerText) ?? {
++            if Self.hasEventsSection(headerText) {
++                headerText = Self.insertAtEndOfEvents(headerText, "\n\(Self.defaultEventsFormat)\n") ?? headerText + "\n\(Self.defaultEventsFormat)\n"
++            } else {
++                headerText += "\n[Events]\n\(Self.defaultEventsFormat)\n"
++            }
++            return Self.eventsFormatFields(headerText)
++        }() else { return nil }
++        // ASSParser splits a Dialogue row with maxSplits = fields - 1, so only a LAST Text field can hold commas, and it reads only the first Text field, so Text must appear exactly once.
++        guard fields.last == "text", fields.filter({ $0 == "text" }).count == 1 else { return nil }
++        let line = payload.replacingOccurrences(of: "\r\n", with: "\n").replacingOccurrences(of: "\r", with: "\n")
++        guard !line.contains("\n") else { return nil } // one event per packet
++        let parts = line.split(separator: ",", maxSplits: Self.matroskaASSFields.count - 1, omittingEmptySubsequences: false).map(String.init)
++        guard parts.count == Self.matroskaASSFields.count else { return nil }
++        var byName: [String: String] = [:]
++        for (k, v) in zip(Self.matroskaASSFields, parts) { byName[k] = v }
++        let values = fields.map { f -> String in
++            switch f {
++            case "start": return Self.synthStart
++            case "end": return Self.synthEnd
++            default: return byName[f] ?? ""
++            }
++        }
++        let row = "Dialogue: " + values.joined(separator: ",") + "\n"
++        // The row goes at the end of the last [Events] section (ASSParser reads a row in whatever section it sits in).
++        let doc = Self.insertAtEndOfEvents(headerText, row) ?? headerText + row
++        guard let d = try? ASSParser.parse(doc), d.cues.count == 1 else { return nil }
++        return d.cues
++    }
++
++    private static func headerText(_ data: Data?) -> String {
++        guard let data, !data.isEmpty, let s = String(data: data, encoding: .utf8) else { return "[Events]\n\(defaultEventsFormat)\n" }
++        var t = s.replacingOccurrences(of: "\r\n", with: "\n").replacingOccurrences(of: "\r", with: "\n")
++        // Drop any Dialogue rows in the header: only the packet supplies events. Matched as ASSParser does: trim whitespace first, then compare lower-cased.
++        t = t.split(separator: "\n", omittingEmptySubsequences: false)
++            .filter { !$0.trimmingCharacters(in: .whitespaces).lowercased().hasPrefix("dialogue:") }.joined(separator: "\n")
++        if !t.hasSuffix("\n") { t += "\n" }
++        return t
++    }
++
++    /// Section name by ASSParser's rule: the (already trimmed) line starts with "[" and ends with "]"; the name between is trimmed and lower-cased.
++    private static func sectionName(_ trimmedLine: String) -> String? {
++        guard trimmedLine.hasPrefix("["), trimmedLine.hasSuffix("]") else { return nil }
++        return String(trimmedLine.dropFirst().dropLast()).trimmingCharacters(in: .whitespaces).lowercased()
++    }
++
++    /// Inserts `block` at the end of the last [Events] section: before the next section header, or at the end of the
++    /// text when Events is the last section (then the result equals text + block). nil when there is no [Events].
++    private static func insertAtEndOfEvents(_ t: String, _ block: String) -> String? {
++        var inEvents = false
++        var insertAt: String.Index? = nil
++        var lineStart = t.startIndex
++        while lineStart < t.endIndex {
++            let nl = t[lineStart...].firstIndex(of: "\n") ?? t.endIndex
++            let l = String(t[lineStart..<nl]).trimmingCharacters(in: .whitespaces)
++            if let name = Self.sectionName(l) {
++                if inEvents { insertAt = lineStart; inEvents = false }
++                if name == "events" { inEvents = true; insertAt = nil }
++            }
++            lineStart = nl < t.endIndex ? t.index(after: nl) : t.endIndex
++        }
++        if inEvents { insertAt = t.endIndex }
++        guard let at = insertAt else { return nil }
++        var out = t
++        out.insert(contentsOf: block, at: at)
++        return out
++    }
++
++    private static func hasEventsSection(_ t: String) -> Bool {
++        t.split(separator: "\n").contains { sectionName($0.trimmingCharacters(in: .whitespaces)) == "events" }
++    }
++
++    /// Lower-cased field names of the Format line inside [Events], if any.
++    private static func eventsFormatFields(_ t: String) -> [String]? {
++        var inEvents = false
++        var found: [String]? = nil
++        for raw in t.split(separator: "\n", omittingEmptySubsequences: false) {
++            let l = raw.trimmingCharacters(in: .whitespaces)
++            if let name = sectionName(l) { inEvents = name == "events"; continue }
++            // ASSParser lets every Format line in [Events] replace the previous one, so the LAST one governs the Dialogue rows.
++            if inEvents && l.lowercased().hasPrefix("format:") {
++                found = ASSParser.splitFields(String(l.dropFirst(7)))
++            }
++        }
++        return found
++    }
++}
+diff -ruN '--exclude=SHA256S.txt' base/SRTParser.swift stack/SRTParser.swift
+--- base/SRTParser.swift	2026-12-09 02:45:48.266008200 +0000
++++ stack/SRTParser.swift	2026-12-09 02:46:00.100475949 +0000
+@@ -10,9 +10,17 @@
+ /// renderer.
+ /// Explicit boundaries (strict by design, documented per independent review):
+ /// the timing separator must be exactly " --> " (tabs or other spacing refuse);
+-/// cue indices must be positive integers but monotonic sequence is NOT required
+-/// (accepted deviation: file order is preserved; playback does not depend on
+-/// index order).
++/// cue indices must be positive integers (R7 still validates the number line)
++/// but the file's own number is NOT kept: cue.index is a 1-based running counter
++/// in file order, so no two cues of one track share an index (the identity
++/// (trackContentID, cueIndex) needs that) and a file numbered 5, 6, 7 or 7, 7
++/// parses as 1, 2, 3 or 1, 2. File order is preserved; playback does not depend
++/// on the file's numbering. A cue number line directly followed by a valid timing line inside
++/// cue text (blank separator missing) is refused as missingBlockSeparator. The same
++/// holds when that following line contains "-->" but its timing is INVALID (bad
++/// timestamp, dot milliseconds, end not after start, no spaces around the arrow):
++/// it is a broken header, not text. Cost: real cue text of the shape digits-only
++/// line + text line containing "-->" is refused too.
+ public enum SRTParser {
+ 
+     public enum ParseError: Error, Equatable {
+@@ -22,6 +30,9 @@
+         case badTimestamp(line: Int)
+         case endNotAfterStart(line: Int)
+         case missingText(line: Int)
++        /// A cue number line followed directly by a timing-shaped line ("-->") inside cue text: the blank
++        /// line between two blocks is missing. line = the number line (1-based).
++        case missingBlockSeparator(line: Int)
+     }
+ 
+     /// Parses whole-document SRT text into cues in file order.
+@@ -42,7 +53,7 @@
+             sawAnyBlock = true
+             let indexLine = i + 1 // 1-based for diagnostics
+             guard isPositiveInt(lines[i]) else { throw ParseError.badIndex(line: indexLine) }
+-            let index = Int(lines[i])!
++            let index = cues.count + 1 // running counter in file order; the number line was validated above and is not used as identity
+             i += 1
+             guard i < lines.count, !lines[i].isEmpty else { throw ParseError.badTimingLine(line: i + 1) }
+             let timingLine = i + 1
+@@ -50,6 +61,10 @@
+             i += 1
+             var textLines: [String] = []
+             while i < lines.count && !lines[i].trimmingCharacters(in: .whitespaces).isEmpty {
++                // A positive integer line directly followed by a timing-shaped line (one that contains "-->", valid or not) is the next block's header, not text: refuse instead of merging two cues.
++                if isPositiveInt(lines[i]), i + 1 < lines.count, lines[i + 1].contains("-->") {
++                    throw ParseError.missingBlockSeparator(line: i + 1)
++                }
+                 textLines.append(lines[i])
+                 i += 1
+             }
+diff -ruN '--exclude=SHA256S.txt' base/SubtitleController.swift stack/SubtitleController.swift
+--- base/SubtitleController.swift	2026-12-09 02:45:48.266038110 +0000
++++ stack/SubtitleController.swift	2026-12-09 02:46:00.103004885 +0000
+@@ -50,12 +50,15 @@
+         secondaryVisible = true
+     }
+ 
+-    public mutating func setDelay(_ seconds: Double, slot: Slot) {
+-        guard seconds.isFinite else { return }
++    /// in2-80 (in2-76 F7): returns false when the value is non-finite (nothing changes), true when applied.
++    @discardableResult
++    public mutating func setDelay(_ seconds: Double, slot: Slot) -> Bool {
++        guard seconds.isFinite else { return false }
+         switch slot {
+         case .primary: primaryDelay = seconds
+         case .secondary: secondaryDelay = seconds
+         }
++        return true
+     }
+ 
+     public mutating func setVisible(_ visible: Bool, slot: Slot) {
+diff -ruN '--exclude=SHA256S.txt' base/SubtitlePlan.swift stack/SubtitlePlan.swift
+--- base/SubtitlePlan.swift	2026-12-09 02:45:48.266274520 +0000
++++ stack/SubtitlePlan.swift	2026-12-09 02:46:00.102858325 +0000
+@@ -207,13 +207,16 @@
+     /// Effective render-reference metrics: raw PlayRes, else the DECLARED
+     /// default (Q5 - declared, not parsed; the presenter reports the
+     /// usedDefaultPlayRes receipt edge).
+-    public var effectivePlayResX: Int { track.playResX ?? SubtitlePlan.defaultPlayResX }
+-    public var effectivePlayResY: Int { track.playResY ?? SubtitlePlan.defaultPlayResY }
++    /// in2-80 (in2-76 F5): a raw PlayRes of 0 or less is treated as unset (per axis); the raw values above and the contentID are unchanged.
++    private var usablePlayResX: Int? { track.playResX.flatMap { $0 > 0 ? $0 : nil } }
++    private var usablePlayResY: Int? { track.playResY.flatMap { $0 > 0 ? $0 : nil } }
++    public var effectivePlayResX: Int { usablePlayResX ?? SubtitlePlan.defaultPlayResX }
++    public var effectivePlayResY: Int { usablePlayResY ?? SubtitlePlan.defaultPlayResY }
+     /// True when the effective metrics come from the declared default.
+     /// PER-AXIS fallback: if exactly one axis is absent, that axis uses the
+     /// declared default while the other keeps its raw value (mixed state),
+     /// and this flag is still true.
+-    public var usedDefaultPlayRes: Bool { track.playResX == nil || track.playResY == nil }
++    public var usedDefaultPlayRes: Bool { usablePlayResX == nil || usablePlayResY == nil }
+     /// Q2: the generation-only value the presenter seam echoes
+     /// (subtitlePlanRevision / compositedPlanRevision). contentID never
+     /// crosses the seam.
+@@ -293,6 +296,8 @@
+ 
+     /// Replace the track and issue a plan with the next generation.
+     public func updateTrack(_ newTrack: SubtitleTrack.Track) throws -> SubtitlePlan {
++        // in2-80 (in2-76 F4): refuse BEFORE replacing the held track, so a throwing call leaves the producer unchanged.
++        guard lastGeneration < UInt64.max else { throw RevisionError.generationExhausted }
+         track = newTrack
+         return try makePlan()
+     }
+diff -ruN '--exclude=SHA256S.txt' base/SubtitleSchedule.swift stack/SubtitleSchedule.swift
+--- base/SubtitleSchedule.swift	2026-12-09 02:45:48.266289140 +0000
++++ stack/SubtitleSchedule.swift	2026-12-09 02:46:00.104884870 +0000
+@@ -12,27 +12,94 @@
+     }
+ 
+     public let cues: [SubtitleCue]
++    /// Structural issues in the order the original loop produced them (per cue
++    /// in file order: outOfOrder first, then overlaps with earlier cues in file
++    /// order). Capped at `issueLimit`: when more exist, `issues` is exactly the
++    /// first `issueLimit` entries of the full list and `issuesTruncated` is true.
+     public let issues: [Issue]
++    public let issuesTruncated: Bool
+ 
+-    public init(cues: [SubtitleCue]) {
+-        var found: [Issue] = []
++    public static let defaultIssueLimit = 10_000
++
++    public init(cues: [SubtitleCue], issueLimit: Int = SubtitleSchedule.defaultIssueLimit) {
++        let n = cues.count
++        let limit = max(0, issueLimit)
++        // Out-of-order vs the running maximum start, not just the previous cue
++        // (unchanged rule, one linear pass).
++        var ooo = [Bool](repeating: false, count: n)
++        var oooPrefix = [Int](repeating: 0, count: n + 1)
+         var maxStart = -Double.infinity
+-        for i in 0..<cues.count {
+-            // Out-of-order vs the running maximum start, not just the previous
+-            // cue: an early cue after several later ones is still flagged.
+-            if cues[i].startSeconds < maxStart {
+-                found.append(.outOfOrder(index: cues[i].index))
+-            }
++        for i in 0..<n {
++            if cues[i].startSeconds < maxStart { ooo[i] = true }
+             maxStart = max(maxStart, cues[i].startSeconds)
+-            // Overlap against EVERY earlier cue, not only the adjacent one:
+-            // out-of-order input can hide non-adjacent interval intersections.
+-            for j in 0..<i where cues[j].startSeconds < cues[i].endSeconds
+-                    && cues[i].startSeconds < cues[j].endSeconds {
+-                found.append(.overlap(index: cues[i].index, previous: cues[j].index))
++            oooPrefix[i + 1] = oooPrefix[i] + (ooo[i] ? 1 : 0)
++        }
++        // Overlap against EVERY earlier cue (unchanged predicate), found by a
++        // sweep over cues sorted by start: for a cue a, only later-sorted cues
++        // that start before a ends can overlap it, so the inner scan breaks at
++        // the first one that starts at or after a's end. A cue with a NaN start
++        // or end never satisfies the predicate and is left out of the sweep.
++        let order = (0..<n).filter { !cues[$0].startSeconds.isNaN && !cues[$0].endSeconds.isNaN }
++            .sorted { (cues[$0].startSeconds, $0) < (cues[$1].startSeconds, $1) }
++        // Pairs (later file index, earlier file index) among cues with file index < m,
++        // stopping once `stopAt` pairs are found.
++        func pairs(prefix m: Int, stopAt: Int, store: Bool) -> (count: Int, found: [(Int, Int)]) {
++            let sub = m == n ? order : order.filter { $0 < m }
++            var count = 0
++            var found: [(Int, Int)] = []
++            var p = 0
++            while p < sub.count {
++                let a = sub[p]
++                let ea = cues[a].endSeconds
++                var q = p + 1
++                while q < sub.count, cues[sub[q]].startSeconds < ea {
++                    let b = sub[q]
++                    let (lo, hi) = a < b ? (a, b) : (b, a)
++                    if cues[lo].startSeconds < cues[hi].endSeconds && cues[hi].startSeconds < cues[lo].endSeconds {
++                        count += 1
++                        if store { found.append((hi, lo)) }
++                        if count >= stopAt { return (count, found) }
++                    }
++                    q += 1
++                }
++                p += 1
++            }
++            return (count, found)
++        }
++        // Does the issue list of the first m cues reach `target` entries?
++        func reaches(_ m: Int, _ target: Int) -> Bool {
++            let need = target - oooPrefix[m]
++            if need <= 0 { return true }
++            return pairs(prefix: m, stopAt: need, store: false).count >= need
++        }
++        let truncated = reaches(n, limit + 1)
++        var m = n
++        if truncated {
++            if limit == 0 { self.cues = cues; self.issues = []; self.issuesTruncated = true; return }
++            // The issue list of a prefix of the cues is a prefix of the full
++            // list, so the smallest prefix holding `limit` issues is enough.
++            var lo = 1, hi = n
++            while lo < hi {
++                let mid = (lo + hi) / 2
++                if reaches(mid, limit) { hi = mid } else { lo = mid + 1 }
++            }
++            m = lo
++        }
++        var found = pairs(prefix: m, stopAt: Int.max, store: true).found
++        found.sort { ($0.0, $0.1) < ($1.0, $1.1) }
++        var out: [Issue] = []
++        var ptr = 0
++        scan: for i in 0..<m {
++            if ooo[i] { if out.count == limit { break scan }; out.append(.outOfOrder(index: cues[i].index)) }
++            while ptr < found.count && found[ptr].0 == i {
++                if out.count == limit { break scan }
++                out.append(.overlap(index: cues[i].index, previous: cues[found[ptr].1].index))
++                ptr += 1
+             }
+         }
+         self.cues = cues
+-        self.issues = found
++        self.issues = out
++        self.issuesTruncated = truncated
+     }
+ 
+     /// The active cue with the LATEST start whose half-open interval holds t,

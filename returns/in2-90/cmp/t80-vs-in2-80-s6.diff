@@ -1,0 +1,7 @@
+15,18c15
+< PASS c1 finite delay returns true and applies
+< PASS c2 NaN, +inf, -inf return false and leave delay 2
+< PASS c3 discardable: call without using the result compiles and applies
+< PASS c4 zero is finite: true
+---
+> SKIP c1-c4 (before the patch setDelay returns Void: these checks do not compile; this is the old API, not a pass)

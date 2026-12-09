@@ -1,0 +1,20 @@
+p76-vs-in2-76-s6: 13 diff lines  (probes-swift6.txt vs stacked)
+p76-vs-in2-80after-s6: 5 diff lines  (probes76-after-swift6.txt vs stacked)
+p76-vs-in2-80before-s6: 13 diff lines  (probes76-before-swift6.txt vs stacked)
+p81-vs-in2-81-s6: 0 diff lines  (probes-swift6.txt vs stacked)
+p84-vs-in2-84-s6: 0 diff lines  (probes-swift6.txt vs stacked)
+p86-vs-in2-86after-s6: 35 diff lines  (probes-after-s6.txt vs stacked)
+t86-vs-in2-86-s6: 0 diff lines  (tests86-s6.txt vs stacked)
+t80-vs-in2-80-s6: 7 diff lines  (tests-after-swift6.txt vs stacked)
+p76-vs-in2-76-s5: 13 diff lines  (probes-swift5.txt vs stacked)
+p76-vs-in2-80after-s5: 5 diff lines  (probes76-after-swift5.txt vs stacked)
+p76-vs-in2-80before-s5: 13 diff lines  (probes76-before-swift5.txt vs stacked)
+p81-vs-in2-81-s5: 0 diff lines  (probes-swift5.txt vs stacked)
+p84-vs-in2-84-s5: 0 diff lines  (probes-swift5.txt vs stacked)
+p86-vs-in2-86after-s5: 35 diff lines  (probes-after-s5.txt vs stacked)
+t86-vs-in2-86-s5: 0 diff lines  (tests86-s5.txt vs stacked)
+t80-vs-in2-80-s5: 7 diff lines  (tests-after-swift5.txt vs stacked)
+p86AFTER-vs-in2-86after-s6: 0 diff lines
+t80SETDELAY-vs-in2-80-s6: 0 diff lines
+p86AFTER-vs-in2-86after-s5: 0 diff lines
+t80SETDELAY-vs-in2-80-s5: 0 diff lines
