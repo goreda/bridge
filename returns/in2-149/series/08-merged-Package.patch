@@ -1,0 +1,31 @@
+diff --git a/Package.swift b/Package.swift
+index 3b33b0d..ae88ead 100644
+--- a/Package.swift
++++ b/Package.swift
+@@ -57,10 +57,10 @@ let package = Package(
+         .executableTarget(name: "gorav-probe", dependencies: ["GorAVCore", "GorAVFFmpegAdapter"], path: "Sources/gorav-probe"),
+ 
+ 
+-        .target(name: "GorAVCore", dependencies: ["GorAVCAtomics"], path: "Sources/GorAVCore", sources: ["Boundary.swift", "AdmissionTable.swift", "OpenURLRouter.swift"]),
++        .target(name: "GorAVCore", dependencies: ["GorAVCAtomics"], path: "Sources/GorAVCore", sources: ["Boundary.swift", "AdmissionTable.swift", "OpenURLRouter.swift", "SeekTarget.swift", "GorAVLogLines.swift", "GorAVLogSink.swift", "DecodePathCounter.swift", "PresentSampler.swift"]),
+         // L5/L6 u7 wiring candidate (coordinator-owned landing): parser/model library +
+         // three SEPARATE @main consumer suites (one file each, never one merged target).
+-        .target(name: "GorAVSubtitles", path: "Sources/GorAVSubtitles", sources: ["ASSParser.swift", "SRTParser.swift", "VTTParser.swift", "SubtitleCue.swift", "SubtitlePlan.swift", "SubtitleSchedule.swift", "SubtitleTrack.swift", "SubtitleAutoLoad.swift", "SubtitleController.swift", "SubtitleCueOutput.swift", "SubtitleCueDelivery.swift", "SubtitleSidecarSession.swift", "SubtitleSidecarPlan.swift"]),
++        .target(name: "GorAVSubtitles", path: "Sources/GorAVSubtitles", sources: ["ASSParser.swift", "SRTParser.swift", "VTTParser.swift", "SubtitleCue.swift", "SubtitlePlan.swift", "SubtitleSchedule.swift", "SubtitleTrack.swift", "SubtitleAutoLoad.swift", "SubtitleController.swift", "SubtitleCueOutput.swift", "SubtitleCueDelivery.swift", "SubtitleSidecarSession.swift", "SubtitleSidecarPlan.swift", "EmbeddedCuePacket.swift"]),
+         .executableTarget(name: "vtt-parser-tests", dependencies: ["GorAVSubtitles"],
+                           path: "Sources/vtt-parser-tests"),
+         .executableTarget(name: "avsync-golden-tests", dependencies: ["GorAVPlaybackCore"], path: "Sources/avsync-golden-tests"),
+@@ -138,6 +138,13 @@ let package = Package(
+         .executableTarget(name: "seek-ring-reset-tests", dependencies: ["GorAVPlaybackCore"], path: "Sources/seek-ring-reset-tests"),
+         .target(name: "GorAVSeekComposition", dependencies: ["GorAVPlaybackCore", "GorAVFFmpegAdapter", "GorAVCore", "GorAVNativeProbeKit"], path: "Sources/GorAVSeekComposition"),
+         .executableTarget(name: "seek-pacing-tests", dependencies: ["GorAVPlaybackCore"], path: "Sources/seek-pacing-tests"),
++        .executableTarget(name: "gate-driver-tests", dependencies: ["GorAVPlaybackCore"], path: "Sources/gate-driver-tests"),
++        .executableTarget(name: "seek-target-tests", dependencies: ["GorAVCore"], path: "Sources/seek-target-tests"),
++        .executableTarget(name: "gorav-loglines-tests", dependencies: ["GorAVCore"], path: "Sources/gorav-loglines-tests"),
++        .executableTarget(name: "decode-path-counter-tests", dependencies: ["GorAVCore"], path: "Sources/decode-path-counter-tests"),
++        .executableTarget(name: "embedded-cue-tests", dependencies: ["GorAVSubtitles"], path: "Sources/embedded-cue-tests"),
++        .executableTarget(name: "ass-duplicate-format-tests", dependencies: ["GorAVSubtitles"], path: "Sources/ass-duplicate-format-tests"),
++        .executableTarget(name: "present-sampler-tests", dependencies: ["GorAVCore"], path: "Sources/present-sampler-tests"),
+         .executableTarget(name: "seek-composition-tests", dependencies: ["GorAVSeekComposition", "GorAVPlaybackCore", "GorAVFFmpegAdapter", "GorAVCore", "GorAVNativeProbeKit"], path: "Sources/seek-composition-tests"),
+         .executableTarget(name: "audio-seek-tests", dependencies: ["GorAVFFmpegAdapter", "GorAVCore", "GorAVNativeProbeKit"], path: "Sources/audio-seek-tests"),
+         .executableTarget(name: "demux-parity-tests", dependencies: ["BridgeDemux", "CFFmpeg"], path: "Sources/demux-parity-tests"),

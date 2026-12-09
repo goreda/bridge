@@ -1,0 +1,32 @@
+--- a/Wireframe.swift	2026-12-09 22:40:03.342140642 +0000
++++ b/Wireframe.swift	2026-12-09 22:41:07.626462570 +0000
+@@ -1259,6 +1259,9 @@
+             wireLatest[kind.rawValue].submit { [weak self] in self?.onWireframe?(kind, shapes) }
+         }
+         if f.delivery == "hand" {
++            // in2-148: the face hold's hand-overlap input reads the newest hand-worker box, whether or not the
++            // hand layer itself is drawn. The box is the joints' bounding box (FaceHoldWire.handBox).
++            if let box = FaceHoldWire.handBox(joints: f.hand?.joints) { faceHoldLastHandBox = (box, f.now) }
+             guard flags.hand else { return }
+             // Set camera-wire-multi: every hand the worker found, one shape each, capped (WireMulti.maxHands).
+             send(.hand, f.visionFailed ? [] : WireMulti.hands(of: f).compactMap { WireGeometry.hand(joints: $0.joints, aspect: aspect) })
+@@ -1275,7 +1278,18 @@
+                 let at: CFTimeInterval = CACurrentMediaTime()
+                 if at - faceCountsLoggedAt > 5 { faceCountsLoggedAt = at; print(WireGeometry.faceCountsLine(l)) }   // gor_direct.log
+             }
+-            send(.head, WireMulti.faces(f.landmarks, extra: f.extraLandmarks).compactMap { WireGeometry.face(landmarks: $0, aspect: aspect) })
++            // in2-148: face hold (FaceHoldMachine r2, in2-34). One step per landmark-carrying frame; while
++            // holding, the head layer draws the last good shape (FaceHoldWire.unflatten of the machine's held
++            // vector) and only the head pose channels keep updating, through the untouched pose send below.
++            // The machine's log line is printed on a reason change and on the leaving frame, not per frame.
++            let freshHandBox: [Double]? = faceHoldLastHandBox.flatMap { f.now - $0.at <= WireGeometry.maxFrameAge ? $0.box : nil }
++            let holdOut = faceHoldMachine.step(FaceHoldWire.input(now: f.now, landmarks: f.landmarks, handBox: freshHandBox), state: faceHoldState)
++            faceHoldState = holdOut.state
++            let holdKey = holdOut.badReason.map { "hold \($0.rawValue)" } ?? "track"
++            if holdKey != faceHoldLastLogKey || holdOut.left, let line = holdOut.log { print(line) }   // gor_direct.log
++            faceHoldLastLogKey = holdKey
++            let heldLandmarks: CameraHelperIPC.FaceLandmarks? = holdOut.shape.flatMap { FaceHoldWire.unflatten($0) } ?? f.landmarks
++            send(.head, WireMulti.faces(heldLandmarks, extra: f.extraLandmarks).compactMap { WireGeometry.face(landmarks: $0, aspect: aspect) })
+         }
+         // Set camera-wire-pose (owner 2026-12-06 11:49): the face box and the x/y/z axes are their own layer, fed by the
+         // rectangle pass; they no longer fill in for the head layer. One box per measured face (set camera-wire-multi).

@@ -1,0 +1,171 @@
+diff --git a/Sources/GorAVCore/PresentSampler.swift b/Sources/GorAVCore/PresentSampler.swift
+new file mode 100644
+index 0000000..987d8de
+--- /dev/null
++++ b/Sources/GorAVCore/PresentSampler.swift
+@@ -0,0 +1,38 @@
++// PresentSampler.swift (in2-56, backlog G-003, M1a counter 2). Pure, Foundation only.
++// One latency sample per accepted present, and the heartbeat line built from them.
++//
++// Rule: noteSubmit(issued:completed:) adds one sample to a P95Window with
++//   duration  = completed - issued   (seconds)
++//   timestamp = completed            (seconds; the moment the present finished)
++// so the 10 s window, the nearest-rank p95 and the exact-age-10 s expiry are the
++// formatter's own (GorAVLogLines.P95Window). A sample whose duration is negative or
++// not finite, or whose completed time is not finite, is not added and is counted in
++// droppedCount (P95Window does the dropping and counting).
++// heartbeatLine(now:) is GorAVLogLines.presentLine on that window: nil when no
++// sample is inside the window.
++// Memory: samples are kept until expire(now:) is called; the caller should call it
++// now and then (once per heartbeat is enough).
++import Foundation
++
++public struct PresentSampler {
++    public private(set) var window = GorAVLogLines.P95Window()
++
++    public init() {}
++
++    public var droppedCount: Int { window.droppedCount }
++
++    /// One sample per accepted present. Both times in seconds on one clock.
++    public mutating func noteSubmit(issued: Double, completed: Double) {
++        window.add(timestamp: completed, duration: completed - issued)
++    }
++
++    /// Frees samples that can never be in a window at `now` or later.
++    public mutating func expire(now: Double) {
++        window.expire(now: now)
++    }
++
++    /// "[gorav] present p95=<ms> over 10 s", or nil on an empty window.
++    public func heartbeatLine(now: Double) -> String? {
++        GorAVLogLines.presentLine(window: window, now: now)
++    }
++}
+diff --git a/Sources/GorAVMetalPresenter/core/MetalRenderer.swift b/Sources/GorAVMetalPresenter/core/MetalRenderer.swift
+index f1f8f28..d9021fb 100644
+--- a/Sources/GorAVMetalPresenter/core/MetalRenderer.swift
++++ b/Sources/GorAVMetalPresenter/core/MetalRenderer.swift
+@@ -39,6 +39,7 @@
+ #if canImport(AppKit) && canImport(Metal)
+ import AppKit
+ import CoreVideo
++import GorAVCore
+ import GorAVPlaybackCore
+ import Metal
+ import QuartzCore
+@@ -236,6 +237,25 @@ public final class MetalRenderer: @unchecked Sendable {
+     }
+ 
+     private let lock = NSLock() // synchronous sections only; never across await
++    // in2-146: present p95 (PresentSampler). Own lock: completion handlers run on Metal's thread.
++    private let presentStatsLock = NSLock()
++    private var presentSampler = PresentSampler()
++    private var presentLastHeartbeat = 0.0
++    /// "[gorav] present p95=... over 10 s" goes here, at most once per 10 s. nil (default) = no line, behaviour unchanged.
++    public var presentLogSink: GorAVLogSink?
++    private func notePresentCompleted(issued: Double) {
++        let now = ProcessInfo.processInfo.systemUptime
++        var line: String?
++        presentStatsLock.lock()
++        presentSampler.noteSubmit(issued: issued, completed: now)
++        presentSampler.expire(now: now)
++        if presentLogSink != nil, now - presentLastHeartbeat >= 10 {
++            presentLastHeartbeat = now
++            line = presentSampler.heartbeatLine(now: now)
++        }
++        presentStatsLock.unlock()
++        if let line { presentLogSink?(line) }
++    }
+     private var renderState: RenderState
+     private var slots: [Slot]
+     private var epoch: UInt64 = 0
+@@ -1494,6 +1514,7 @@ public final class MetalRenderer: @unchecked Sendable {
+         let d8EncodeEnd = D8Probes.now()
+         #endif
+         cb.present(drawable)
++        let presentIssuedAt = ProcessInfo.processInfo.systemUptime   // in2-146
+         #if GORAV_D8_PROBES
+         let d8PresentIssued = D8Probes.now()
+         #endif
+@@ -1541,6 +1562,7 @@ public final class MetalRenderer: @unchecked Sendable {
+             if finished.status == .completed {
+                 self.completePhoton(photonFrame.snapshot,leaseEpoch:leaseEpoch,identity:recID)
+                 self.countersAdd { $0.presentCallbacksOK += 1 }
++                self.notePresentCompleted(issued: presentIssuedAt)   // in2-146: only completed presents are sampled
+             } else {
+                 self.countersAdd { $0.presentErrors += 1 }
+             }
+diff --git a/Sources/present-sampler-tests/main.swift b/Sources/present-sampler-tests/main.swift
+new file mode 100644
+index 0000000..4ee95af
+--- /dev/null
++++ b/Sources/present-sampler-tests/main.swift
+@@ -0,0 +1,67 @@
++import Foundation
++import GorAVCore
++
++final class Counter: @unchecked Sendable { var passes = 0; var failures = 0 }
++let counter = Counter()
++func check(_ c: Bool, _ n: String, _ d: String = "") {
++    print("\(c ? "PASS" : "FAIL") \(n)\(d.isEmpty ? "" : " | " + d)")
++    if c { counter.passes += 1 } else { counter.failures += 1 }
++}
++
++// 1 one sample per accepted present
++var s = PresentSampler()
++check(s.window.samples.isEmpty && s.droppedCount == 0, "new sampler: no samples, no drops")
++s.noteSubmit(issued: 1.0, completed: 1.25)
++check(s.window.samples.count == 1 && s.window.samples[0].timestamp == 1.25 && s.window.samples[0].duration == 0.25, "one present: one sample, timestamp = completed, duration = completed - issued")
++s.noteSubmit(issued: 2.0, completed: 2.5)
++s.noteSubmit(issued: 3.0, completed: 3.125)
++check(s.window.samples.count == 3 && s.droppedCount == 0, "three accepted presents: three samples, none dropped")
++check(s.window.samples.map { $0.duration } == [0.25, 0.5, 0.125], "durations in order")
++s.noteSubmit(issued: 4.0, completed: 4.0)
++check(s.window.samples.count == 4 && s.window.samples[3].duration == 0 && s.droppedCount == 0, "zero duration is a valid sample")
++
++// 2 heartbeat nil on an empty window
++check(PresentSampler().heartbeatLine(now: 0) == nil, "heartbeat nil on an empty window")
++var gone = PresentSampler(); gone.noteSubmit(issued: 0.5, completed: 0.75)
++check(gone.heartbeatLine(now: 100) == nil, "heartbeat nil when every sample has aged out")
++
++// 3 line format equals the formatter output, p95 values
++var f = PresentSampler()
++f.noteSubmit(issued: 0.5, completed: 0.75)
++check(f.heartbeatLine(now: 1) == "[gorav] present p95=250.0 over 10 s", "one 0.25 s sample prints p95=250.0")
++check(f.heartbeatLine(now: 1) == GorAVLogLines.presentLine(window: f.window, now: 1), "line equals GorAVLogLines.presentLine on the same window")
++var n100 = PresentSampler()
++for i in (1...100).reversed() { n100.noteSubmit(issued: Double(i) / 100 - Double(i) / 1000, completed: Double(i) / 100) }
++let l100 = n100.heartbeatLine(now: 1)
++check(l100 == "[gorav] present p95=95.0 over 10 s", "100 samples of 1..100 ms: nearest-rank p95 = 95.0 (not 96)", "\(String(describing: l100))")
++check(l100 == GorAVLogLines.presentLine(window: n100.window, now: 1), "100-sample line equals the formatter output")
++var n10 = PresentSampler()
++for i in [7, 3, 10, 1, 9, 2, 8, 4, 6, 5] { n10.noteSubmit(issued: Double(i) - 0.5, completed: Double(i)) }
++check(n10.heartbeatLine(now: 10) == "[gorav] present p95=500.0 over 10 s", "10 equal 0.5 s samples: p95 = 500.0")
++
++// 4 window expiry at exactly 10 s
++var e = PresentSampler(); e.noteSubmit(issued: 0.5, completed: 0.75)
++check(e.heartbeatLine(now: 10.75) == nil, "sample of age exactly 10 s is excluded")
++check(e.heartbeatLine(now: 10.749) == "[gorav] present p95=250.0 over 10 s", "age 10 s minus 1 ms is still in")
++e.expire(now: 10.75)
++check(e.window.samples.isEmpty, "expire(now:) frees the age-10 s sample")
++var mix = PresentSampler(); mix.noteSubmit(issued: 0, completed: 0.5); mix.noteSubmit(issued: 5.9, completed: 6)
++check(mix.heartbeatLine(now: 10.5) == "[gorav] present p95=100.0 over 10 s", "at now=10.5 the t=0.5 sample (age exactly 10) expires, the t=6 sample alone remains")
++
++// 5 drops counted, exact count
++var d = PresentSampler()
++d.noteSubmit(issued: 1.0, completed: 0.9)                  // negative duration
++d.noteSubmit(issued: .nan, completed: 1.0)                 // NaN issued
++d.noteSubmit(issued: 1.0, completed: .nan)                 // NaN completed
++d.noteSubmit(issued: 1.0, completed: .infinity)            // inf completed
++d.noteSubmit(issued: -.infinity, completed: 1.0)           // -inf issued (duration +inf)
++d.noteSubmit(issued: .infinity, completed: .infinity)      // inf - inf = NaN
++check(d.droppedCount == 6 && d.window.samples.isEmpty, "negative, NaN and infinite samples: none added, exactly 6 dropped", "\(d.droppedCount)")
++check(d.heartbeatLine(now: 2) == nil, "dropped samples leave the window empty: no line")
++d.noteSubmit(issued: 1.0, completed: 1.007)
++check(d.droppedCount == 6 && d.window.samples.count == 1 && d.heartbeatLine(now: 2) == "[gorav] present p95=7.0 over 10 s", "a valid sample after drops counts normally, drop count unchanged (7.0 ms; 1.007-1.0 rounds to one decimal)")
++
++print("")
++print("TOTAL checks=\(counter.passes + counter.failures) passed=\(counter.passes) failed=\(counter.failures)")
++print(counter.failures == 0 ? "ALL PASS" : "FAILURES")
++exit(counter.failures == 0 ? 0 : 1)

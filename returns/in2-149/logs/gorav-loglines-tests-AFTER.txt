@@ -1,0 +1,38 @@
+Building for debugging...
+[0/5] Write sources
+[1/6] Write swift-version-411BFFA3241C6A41.txt
+[3/6] Emitting module gorav_loglines_tests
+[4/7] Compiling gorav_loglines_tests main.swift
+[5/8] Wrapping AST for gorav-loglines-tests for debugging
+[6/8] Write Objects.LinkFileList
+[7/8] Linking gorav-loglines-tests
+Build of product 'gorav-loglines-tests' complete! (0.98s)
+PASS sink receives exactly the three formatter strings, in order, unchanged
+PASS sink strings equal the formatter return values byte for byte
+PASS default sink writes each string plus one newline to stdout
+PASS open nil path: plain open line
+PASS open empty path: plain open line
+PASS open only-slashes path: plain open line
+PASS open path: basename printed
+PASS open bare name
+PASS decode yes, nil reason -> placeholder none
+PASS decode no, nil reason -> placeholder none
+PASS decode yes, token reason
+PASS decode no, token reason
+PASS decode nil reason, placeholder -
+PASS decode empty reason is passed through, not replaced
+PASS present: no line on an empty window
+PASS p95Milliseconds nil on an empty window
+PASS p95 n=1: that sample, 12.0 ms
+PASS p95 n=10 (1..10 ms shuffled): rank 10, 10.0 ms
+PASS p95 n=100 (1..100 ms reversed): rank 95, 95.0 ms
+PASS public samples, droppedCount and inWindow readable from the consumer module
+PASS sample of age exactly 10 s is excluded (no line)
+PASS inWindow at age exactly 10 s is empty
+PASS sample of age 9.999 s is still in
+PASS expire(now: 10) frees the age-10 sample
+PASS non-finite and negative samples dropped and counted
+PASS P95Window == is usable from the consumer module
+
+TOTAL checks=26 passed=26 failed=0
+ALL PASS

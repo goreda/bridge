@@ -1,0 +1,264 @@
+diff --git a/Sources/GorAVCore/GorAVLogLines.swift b/Sources/GorAVCore/GorAVLogLines.swift
+new file mode 100644
+index 0000000..a784360
+--- /dev/null
++++ b/Sources/GorAVCore/GorAVLogLines.swift
+@@ -0,0 +1,110 @@
++// GorAVLogLines.swift (in2-15, M1a; in2-19 r2: placeholder parameter and basename helper). Pure, Foundation only. No logger, no
++// AppKit, no gorav types. Three one-line formatters plus a rolling 10 s p95
++// window. Placement of the three lines: returns/1ns-6/M1A-PLACEMENT.md.
++//
++// Lines:
++//   [gorav] open [<basename>]
++//   [gorav] decode vt zero-copy=<yes|no> reason=<token|none>
++//   [gorav] present p95=<ms> over 10 s
++//
++// p95 rule: NEAREST-RANK on the samples inside the window. Sort ascending,
++// n samples, rank = ceil(0.95 * n) computed in integers as (95 * n + 99) / 100,
++// value = sorted[rank - 1]. n = 1 gives that sample; n = 10 gives the maximum;
++// n = 100 gives the 95th smallest. No interpolation.
++//
++// Window rule: a sample is in the window when  now - 10 < timestamp <= now
++// (seconds). A sample whose age is EXACTLY 10 s is expired (excluded); age
++// 9.999 s is still in. A sample stamped after `now` is not counted at that
++// query (and is not pruned, so a later query counts it).
++//
++// Units: timestamps and durations are seconds (Double). The line prints
++// milliseconds with one decimal.
++//
++// Dropped samples: non-finite timestamp, non-finite duration, and (my call,
++// the packet named only non-finite) a negative duration.
++import Foundation
++
++public enum GorAVLogLines {
++    static let windowSeconds: Double = 10
++
++    static func openLine() -> String { "[gorav] open" }
++
++    /// r2: open line with the file's last path component. No component
++    /// (nil, empty, only slashes) prints the plain open line.
++    public static func openLine(path: String?) -> String {
++        let name = path.map(basename) ?? ""
++        return name.isEmpty ? openLine() : "[gorav] open \(name)"
++    }
++
++    /// r2: last path component of a POSIX-style string, no Foundation path
++    /// APIs. "/a/b.mkv" -> "b.mkv"; "a/b/" -> "b" (trailing slashes ignored);
++    /// "b.mkv" -> "b.mkv"; "" -> ""; "/" or "///" -> "" (no component; POSIX
++    /// basename would give "/", the log has no use for it). Only "/" splits;
++    /// spaces, dots and backslashes are kept as they are.
++    static func basename(_ path: String) -> String {
++        var end = path.endIndex
++        while end > path.startIndex, path[path.index(before: end)] == "/" { end = path.index(before: end) }
++        var start = end
++        while start > path.startIndex, path[path.index(before: start)] != "/" { start = path.index(before: start) }
++        return String(path[start..<end])
++    }
++
++    /// `reason` is passed through unchanged (placement tokens such as
++    /// vt-unavailable-platform, vt-native-payload-refused). nil prints the
++    /// `placeholder` (default "none", the in2-15 choice; returns/1ns-12 uses
++    /// "-"; goreda picks): the ordinary software path, not a fallback. The
++    /// placeholder is printed as given, not trimmed. The caller supplies
++    /// single-line tokens; nothing is trimmed or escaped here.
++    public static func decodeLine(zeroCopy: Bool, reason: String?, placeholder: String = "none") -> String {
++        "[gorav] decode vt zero-copy=\(zeroCopy ? "yes" : "no") reason=\(reason ?? placeholder)"
++    }
++
++    /// nil when the window has no sample (no line is printed).
++    public static func presentLine(window: P95Window, now: Double) -> String? {
++        guard let ms = window.p95Milliseconds(now: now) else { return nil }
++        return "[gorav] present p95=\(String(format: "%.1f", ms)) over 10 s"
++    }
++
++    public struct P95Window: Equatable {
++        public private(set) var samples: [(timestamp: Double, duration: Double)] = []
++        public private(set) var droppedCount = 0
++
++        public static func == (l: P95Window, r: P95Window) -> Bool {
++            l.droppedCount == r.droppedCount && l.samples.count == r.samples.count
++                && zip(l.samples, r.samples).allSatisfy { $0.0 == $1.0 && $0.1 == $1.1 }
++        }
++
++        public init() {}
++
++        /// Returns false (and counts a drop) for a non-finite or negative sample.
++        @discardableResult
++        public mutating func add(timestamp: Double, duration: Double) -> Bool {
++            guard timestamp.isFinite, duration.isFinite, duration >= 0 else {
++                droppedCount += 1
++                return false
++            }
++            samples.append((timestamp, duration))
++            return true
++        }
++
++        /// Frees samples that can never be in a window at `now` or later.
++        public mutating func expire(now: Double) {
++            guard now.isFinite else { return }
++            samples.removeAll { now - $0.timestamp >= GorAVLogLines.windowSeconds }
++        }
++
++        public func inWindow(now: Double) -> [Double] {
++            guard now.isFinite else { return [] }
++            return samples.filter { now - $0.timestamp < GorAVLogLines.windowSeconds && $0.timestamp <= now }
++                          .map { $0.duration }
++        }
++
++        /// Nearest-rank p95 in milliseconds, nil for an empty window.
++        public func p95Milliseconds(now: Double) -> Double? {
++            let d = inWindow(now: now).sorted()
++            guard !d.isEmpty else { return nil }
++            let rank = (95 * d.count + 99) / 100          // ceil(0.95 n), integers only
++            return d[rank - 1] * 1000
++        }
++    }
++}
+diff --git a/Sources/GorAVCore/GorAVLogSink.swift b/Sources/GorAVCore/GorAVLogSink.swift
+new file mode 100644
+index 0000000..55eb6f0
+--- /dev/null
++++ b/Sources/GorAVCore/GorAVLogSink.swift
+@@ -0,0 +1,12 @@
++// GorAVLogSink.swift (in2-52, backlog G-001 M1a-1). Pure, Foundation only.
++// The seam between the log formatters (GorAVLogLines) and wherever the line
++// goes. A sink takes one finished line, with no trailing newline, and does
++// whatever the host wants with it (logger, file, test buffer).
++//
++// Default sink: prints the line to stdout with the newline `print` adds.
++// The name gorAVDefaultLogSink is the lab's choice, change it freely.
++import Foundation
++
++public typealias GorAVLogSink = @Sendable (String) -> Void
++
++public let gorAVDefaultLogSink: GorAVLogSink = { line in print(line) }
+diff --git a/Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift b/Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift
+index 040eb0c..ec62e7a 100644
+--- a/Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift
++++ b/Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift
+@@ -219,6 +219,9 @@ public struct EmbeddedSnapshot: Sendable, Equatable {
+ public final class GorAVEmbeddedSession {
+ 
+     public var onEvent: ((EmbeddedEvent) -> Void)?
++    /// in2-141: "[gorav] ..." log lines (GorAVLogLines). nil = no logging (default, behaviour unchanged).
++    /// To print to stdout set it to gorAVDefaultLogSink.
++    public var logSink: GorAVLogSink?
+ 
+     // MARK: Host + identity
+ 
+@@ -561,6 +564,7 @@ public final class GorAVEmbeddedSession {
+             startSubtitleObserver()
+             openedPath = path
+             onEvent?(.opened)
++            logSink?(GorAVLogLines.openLine(path: path))
+             if audioBinding == nil {
+                 // Honest degradation, NOT a success stub: audio plays
+                 // unbound (runPaced, trunk fallback); seek refuses typed.
+@@ -896,6 +900,7 @@ public final class GorAVEmbeddedSession {
+             startSubtitleObserver()
+             openedPath = id
+             onEvent?(.opened)
++            logSink?(GorAVLogLines.openLine(path: nil))   // remote id is not logged
+             if audioBinding == nil {
+                 onEvent?(.audioUnbound)
+             }
+diff --git a/Sources/gorav-loglines-tests/main.swift b/Sources/gorav-loglines-tests/main.swift
+new file mode 100644
+index 0000000..33e86a2
+--- /dev/null
++++ b/Sources/gorav-loglines-tests/main.swift
+@@ -0,0 +1,94 @@
++import Foundation
++import GorAVCore
++
++final class Counter: @unchecked Sendable { var passes = 0; var failures = 0 }
++let counter = Counter()
++func check(_ c: Bool, _ n: String) { print("\(c ? "PASS" : "FAIL") \(n)"); if c { counter.passes += 1 } else { counter.failures += 1 } }
++typealias L = GorAVLogLines
++
++final class Box: @unchecked Sendable {
++    private let lock = NSLock()
++    private var items: [String] = []
++    func add(_ s: String) { lock.lock(); items.append(s); lock.unlock() }
++    var all: [String] { lock.lock(); defer { lock.unlock() }; return items }
++}
++
++// 1 sink gets exactly the formatter string
++let box = Box()
++let sink: GorAVLogSink = { box.add($0) }
++let openS = L.openLine(path: "/a/b.mkv")
++sink(openS)
++let decS = L.decodeLine(zeroCopy: true, reason: nil)
++sink(decS)
++var wS = L.P95Window(); wS.add(timestamp: 1, duration: 0.012)
++let presS = L.presentLine(window: wS, now: 1) ?? "nil"
++sink(presS)
++check(box.all == ["[gorav] open b.mkv", "[gorav] decode vt zero-copy=yes reason=none", "[gorav] present p95=12.0 over 10 s"], "sink receives exactly the three formatter strings, in order, unchanged")
++check(box.all[0] == openS && box.all[1] == decS && box.all[2] == presS, "sink strings equal the formatter return values byte for byte")
++
++// 1b default sink prints the string and one newline to stdout (stdout redirected to a temp file)
++do {
++    let path = NSTemporaryDirectory() + "gorav-sink-\(getpid()).txt"
++    fflush(nil)
++    let saved = dup(1)
++    let fd = open(path, O_WRONLY | O_CREAT | O_TRUNC, 0o600)
++    dup2(fd, 1); close(fd)
++    gorAVDefaultLogSink("[gorav] open x.mkv")
++    gorAVDefaultLogSink(L.decodeLine(zeroCopy: false, reason: "vt-unavailable-platform"))
++    fflush(nil)
++    dup2(saved, 1); close(saved)
++    let got = (try? String(contentsOfFile: path, encoding: .utf8)) ?? "<unreadable>"
++    try? FileManager.default.removeItem(atPath: path)
++    check(got == "[gorav] open x.mkv\n[gorav] decode vt zero-copy=no reason=vt-unavailable-platform\n", "default sink writes each string plus one newline to stdout")
++}
++
++// 2 open line
++check(L.openLine(path: nil) == "[gorav] open", "open nil path: plain open line")
++check(L.openLine(path: "") == "[gorav] open", "open empty path: plain open line")
++check(L.openLine(path: "///") == "[gorav] open", "open only-slashes path: plain open line")
++check(L.openLine(path: "/movies/a b.mkv") == "[gorav] open a b.mkv", "open path: basename printed")
++check(L.openLine(path: "clip.mp4") == "[gorav] open clip.mp4", "open bare name")
++
++// 3 decode lines
++check(L.decodeLine(zeroCopy: true, reason: nil) == "[gorav] decode vt zero-copy=yes reason=none", "decode yes, nil reason -> placeholder none")
++check(L.decodeLine(zeroCopy: false, reason: nil) == "[gorav] decode vt zero-copy=no reason=none", "decode no, nil reason -> placeholder none")
++check(L.decodeLine(zeroCopy: true, reason: "vt-native-payload-refused") == "[gorav] decode vt zero-copy=yes reason=vt-native-payload-refused", "decode yes, token reason")
++check(L.decodeLine(zeroCopy: false, reason: "vt-unavailable-platform") == "[gorav] decode vt zero-copy=no reason=vt-unavailable-platform", "decode no, token reason")
++check(L.decodeLine(zeroCopy: false, reason: nil, placeholder: "-") == "[gorav] decode vt zero-copy=no reason=-", "decode nil reason, placeholder -")
++check(L.decodeLine(zeroCopy: true, reason: "", placeholder: "-") == "[gorav] decode vt zero-copy=yes reason=", "decode empty reason is passed through, not replaced")
++
++// 4 present line absent on empty window
++check(L.presentLine(window: L.P95Window(), now: 0) == nil, "present: no line on an empty window")
++check(L.P95Window().p95Milliseconds(now: 5) == nil, "p95Milliseconds nil on an empty window")
++
++// 5 nearest-rank p95
++var w1 = L.P95Window(); w1.add(timestamp: 5, duration: 0.012)
++check(L.presentLine(window: w1, now: 5) == "[gorav] present p95=12.0 over 10 s", "p95 n=1: that sample, 12.0 ms")
++var w10 = L.P95Window()
++for i in [7, 3, 10, 1, 9, 2, 8, 4, 6, 5] { w10.add(timestamp: Double(i) / 10, duration: Double(i) / 1000) }
++check(L.presentLine(window: w10, now: 1) == "[gorav] present p95=10.0 over 10 s", "p95 n=10 (1..10 ms shuffled): rank 10, 10.0 ms")
++var w100 = L.P95Window()
++for i in (1...100).reversed() { w100.add(timestamp: Double(i) / 100, duration: Double(i) / 1000) }
++check(L.presentLine(window: w100, now: 1) == "[gorav] present p95=95.0 over 10 s", "p95 n=100 (1..100 ms reversed): rank 95, 95.0 ms")
++check(w100.inWindow(now: 1).count == 100 && w100.samples.count == 100 && w100.droppedCount == 0, "public samples, droppedCount and inWindow readable from the consumer module")
++
++// 6 age exactly 10 s excluded
++var we = L.P95Window(); we.add(timestamp: 0, duration: 0.020)
++check(L.presentLine(window: we, now: 10) == nil, "sample of age exactly 10 s is excluded (no line)")
++check(we.inWindow(now: 10).isEmpty, "inWindow at age exactly 10 s is empty")
++check(L.presentLine(window: we, now: 9.999) == "[gorav] present p95=20.0 over 10 s", "sample of age 9.999 s is still in")
++we.expire(now: 10)
++check(we.samples.isEmpty, "expire(now: 10) frees the age-10 sample")
++
++// 7 drops and equality through the public API
++var wd = L.P95Window()
++let r = [wd.add(timestamp: .nan, duration: 0.01), wd.add(timestamp: 1, duration: .nan), wd.add(timestamp: 1, duration: -0.01)]
++check(r == [false, false, false] && wd.droppedCount == 3 && wd.samples.isEmpty, "non-finite and negative samples dropped and counted")
++var a = L.P95Window(), b = L.P95Window()
++a.add(timestamp: 1, duration: 0.01); b.add(timestamp: 1, duration: 0.01)
++check(a == b, "P95Window == is usable from the consumer module")
++
++print("")
++print("TOTAL checks=\(counter.passes + counter.failures) passed=\(counter.passes) failed=\(counter.failures)")
++print(counter.failures == 0 ? "ALL PASS" : "FAILURES")
++exit(counter.failures == 0 ? 0 : 1)

@@ -1,0 +1,44 @@
+Building for debugging...
+[0/5] Write sources
+[1/6] Write swift-version-411BFFA3241C6A41.txt
+[3/6] Emitting module seek_target_tests
+[4/7] Compiling seek_target_tests main.swift
+[5/8] Wrapping AST for seek-target-tests for debugging
+[6/8] Write Objects.LinkFileList
+[7/8] Linking seek-target-tests
+Build of product 'seek-target-tests' complete! (0.89s)
+PASS -20 at 5 s clamps to 0: got 0.0, want 0.0
+PASS +60 past the end gives duration: got 100.0, want 100.0
+PASS nil duration still clamps at 0: got 0.0, want 0.0
+PASS nil duration has no upper bound: got 65.0, want 65.0
+PASS NaN delta gives current: got 5.0, want 5.0
+PASS +inf delta gives current: got 5.0, want 5.0
+PASS -inf delta gives current: got 5.0, want 5.0
+PASS NaN current gives current (NaN): got nan, want nan
+PASS +inf current gives current (+inf): got inf, want inf
+PASS -inf current gives current (-inf): got -inf, want -inf
+PASS NaN duration gives current: got 5.0, want 5.0
+PASS +inf duration gives current: got 5.0, want 5.0
+PASS delta 0 inside the range gives current: got 5.0, want 5.0
+PASS current already past duration, delta 0: duration: got 100.0, want 100.0
+PASS current past duration, -10 still past: duration: got 100.0, want 100.0
+PASS current past duration, -80 lands inside: 70: got 70.0, want 70.0
+PASS current past duration, +10: duration: got 100.0, want 100.0
+PASS plain forward move: got 25.0, want 25.0
+PASS plain backward move: got 25.0, want 25.0
+PASS lands exactly on duration: got 100.0, want 100.0
+PASS lands exactly on 0: got 0.0, want 0.0
+PASS zero duration, zero delta: 0: got 0.0, want 0.0
+PASS zero duration, +5: 0: got 0.0, want 0.0
+PASS negative current, still below 0 after delta: 0: got 0.0, want 0.0
+PASS negative current, delta brings it inside: 15: got 15.0, want 15.0
+PASS nil duration from 0: got 5.0, want 5.0
+PASS negative duration: empty range, 0: got 0.0, want 0.0
+PASS sum overflows to inf: current: got 1e+308, want 1e+308
+PASS sum overflows to inf with duration: current: got 1e+308, want 1e+308
+PASS huge negative delta: 0: got 0.0, want 0.0
+PASS huge positive delta: duration: got 100.0, want 100.0
+PASS huge positive delta, nil duration: finite sum: got 1e+308, want 1e+308
+
+TOTAL checks=32 passed=32 failed=0
+ALL PASS

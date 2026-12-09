@@ -1,0 +1,50 @@
+--- a/Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift	2026-12-09 23:12:23.705142562 +0000
++++ b/Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift	2026-12-09 23:12:32.638731130 +0000
+@@ -302,6 +302,8 @@
+     private var timeTask: Task<Void, Never>?
+     private var subtitleTask: Task<Void, Never>?
+     private var subtitleSidecars: SubtitleSidecarSession?
++    /// in2-150: embedded subtitle session side (stream registration, selection, counters).
++    private var embeddedCueRouter: EmbeddedCueSession?
+     private var subtitleLoadTask: Task<Void, Never>?
+ 
+     /// Plaintext track input and sidecar selection share the source-bound owner.
+@@ -507,6 +509,7 @@
+             subtitleSidecars = SubtitleSidecarSession(session: issued.epoch) { [weak presenter] batch in
+                 presenter?.consumeSubtitleCues(batch)
+             }
++            wireEmbeddedSubtitles(decoder: decoder, issued: issued)   // in2-150
+             replaceSubtitleSource(path: path)
+             // P27 (arch-195g G3): ground ptsSeconds in the REAL descriptor
+             // streamTimebase (same rule as the prepared-replacement path
+@@ -854,6 +857,7 @@
+             subtitleSidecars = SubtitleSidecarSession(session: issued.epoch) { [weak presenter] batch in
+                 presenter?.consumeSubtitleCues(batch)
+             }
++            wireEmbeddedSubtitles(decoder: decoder, issued: issued)   // in2-150
+             // No replaceSubtitleSource: a remote source has no filesystem
+             // sidecars. External subtitle add-on remains its own command.
+             let source: ShellFrameSource
+@@ -1414,6 +1418,22 @@
+         publishTime(newGeneration: true)
+         emitFirstFrame()
+     }
++    /// in2-150: register the container's subtitle streams with an EmbeddedCueSession and tap the
++    /// demux drop (in2-144 subtitlePacketSink): each selected stream's packet decodes to .appeared
++    /// events routed into the sidecar session's own emit path. Defaults flagged in EmbeddedCueSession:
++    /// first registered stream selected, in2-57 cue identity (trackContentID 0, parser cueIndex).
++    private func wireEmbeddedSubtitles(decoder: FFmpegSoftwareDecoder, issued: SessionID) {
++        let router = EmbeddedCueSession()
++        for st in decoder.embeddedSubtitleStreams(session: issued) {
++            router.registerStream(index: st.index, avcodecName: st.codecName, header: st.extradata)
++        }
++        embeddedCueRouter = router
++        decoder.subtitlePacketSink = { [weak self] stream, payload, pts, duration in
++            guard let self, let router = self.embeddedCueRouter else { return }
++            let events = router.packet(streamIndex: stream, payload: payload, pts: pts, duration: duration)
++            if !events.isEmpty { self.subtitleSidecars?.routeEmbedded(events) }
++        }
++    }
+     private func publishTime(newGeneration: Bool = false) {
+         guard !tornDown, !fenced, plane.state == .playing || plane.state == .paused else { return }
+         let now = trackerClockNow()

@@ -1,0 +1,782 @@
+diff --git a/Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift b/Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift
+index fe2c317..434d9b1 100644
+--- a/Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift
++++ b/Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift
+@@ -987,6 +987,19 @@ public final class GorAVEmbeddedSession {
+ 
+     // MARK: - Seek (LANDED M4 orchestration; producer stop+join enforced)
+ 
++
++    /// in2-139: cumulative pump counters mapped to SeekTagAdapter.Counters. Mapping judgment calls:
++    /// shown = livePresentedCount; submitted = presented + fenced shows (the pump has no submitted counter);
++    /// nilSubmitIDs = fencedAdmitNil; refusalCount = fencedSinkFalse; stalePulls = 0 (no live counter).
++    static func gateCounters(_ pump: FramePump) async -> SeekTagAdapter.Counters {
++        let shown = await pump.livePresentedCount
++        let fencedShows = await pump.liveSeekLandingFencedShows
++        let nilIDs = await pump.liveSeekLandingFencedAdmitNil
++        let sinkFalse = await pump.liveSeekLandingFencedSinkFalse
++        return SeekTagAdapter.Counters(shown: shown, submitted: shown + fencedShows, nilSubmitIDs: nilIDs,
++                                       refusalCount: sinkFalse, stalePulls: 0)
++    }
++
+     public func seek(toSeconds seconds: Double) async throws {
+         guard !preparedOperation, preparedShot == nil else {
+             throw EmbeddedRefusal.seekUnavailable("prepared shot owns video timeline")
+@@ -1018,6 +1031,8 @@ public final class GorAVEmbeddedSession {
+         let landingBox = AudioLandingBox()
+         landingBoxes.append(landingBox)
+         let producerGeneration = audio.currentGeneration
++        // in2-139: cumulative pump counters at seek begin (before videoSeek resets presentation).
++        let gateBaseline = await Self.gateCounters(pump)
+         let audioOutcome = await SeekOrchestration.coordinateSeekAudio(
+             audioBinding: binding,
+             audioCorrelation: audioCorrelation,
+@@ -1050,6 +1065,29 @@ public final class GorAVEmbeddedSession {
+                 self.onEvent?(.failed("seekFrame0Timeout"))
+                 return nil
+             },
++            firstFrameGate: { [weak self] in
++                guard let self else { return (.cancelled, nil) }
++                let wall = ContinuousClock()
++                let started = wall.now
++                // 10 s window and `>=` compare stay inside SeekLandingStateMachine (gateWindowSeconds 10.0).
++                let result = await SeekGateDriver.run(
++                    seconds: seconds, baseline: gateBaseline,
++                    sample: { SeekGateSample(counters: await Self.gateCounters(pump),
++                                             tornDown: self.tornDown, cancelled: Task.isCancelled) },
++                    elapsed: { wall.now - started },
++                    sleep: { try? await Task.sleep(nanoseconds: 20_000_000) })
++                switch result {
++                case .presented:
++                    let anchor = await pump.currentPaceAnchor
++                    if let anchor { self.traceSeek("frame0Presented media=\(anchor.mediaSeconds)") }
++                    return (.presented, anchor)
++                case .failed(let reason):
++                    if reason == "frame0Timeout" { self.onEvent?(.failed("seekFrame0Timeout")) }
++                    return (result, nil)
++                default:
++                    return (result, nil)
++                }
++            },
+             decoder: adec, session: issued, sink: audio,
+             target: pos, targetSeconds: seconds, correlation: correlation,
+             parkedVideo: wasPausedAtSeek,
+diff --git a/Sources/GorAVPlaybackCore/ExactElapsed.swift b/Sources/GorAVPlaybackCore/ExactElapsed.swift
+new file mode 100644
+index 0000000..b0278f5
+--- /dev/null
++++ b/Sources/GorAVPlaybackCore/ExactElapsed.swift
+@@ -0,0 +1,38 @@
++// ExactElapsed.swift (in2-32). Pure, Foundation only. An elapsed time as an integer
++// (seconds, attoseconds) pair, so a strict deadline compare needs no Double. Same shape as
++// Swift's Duration.components for a non-negative duration.
++// Valid: seconds >= 0 and 0 <= attoseconds < 1_000_000_000_000_000_000. Anything else is
++// refused (nil): negative durations, a non-normalised pair, and for a Double input a negative,
++// non-finite or too-large (>= 2^63 s) value.
++import Foundation
++
++public struct ExactElapsed: Equatable, Comparable, Sendable {
++    public static let attosPerSecond: Int64 = 1_000_000_000_000_000_000
++    public let seconds: Int64
++    public let attoseconds: Int64
++
++    public init?(seconds: Int64, attoseconds: Int64) {
++        guard seconds >= 0, attoseconds >= 0, attoseconds < Self.attosPerSecond else { return nil }
++        self.seconds = seconds; self.attoseconds = attoseconds
++    }
++
++    public init?(_ d: Duration) {
++        let c = d.components
++        self.init(seconds: c.seconds, attoseconds: c.attoseconds)
++    }
++
++    /// Exact split of a Double: whole seconds by floor, attoseconds from the (exact) fraction, truncated.
++    /// 10.0 gives (10, 0); the next Double above 10.0 gives (10, 1776), so a strict compare sees it.
++    public init?(double d: Double) {
++        guard d.isFinite, d >= 0, d < 9.2e18 else { return nil }
++        let whole = d.rounded(.down)
++        var s = Int64(whole)
++        var a = Int64(((d - whole) * 1e18).rounded(.down))
++        if a >= Self.attosPerSecond { s += 1; a = 0 }          // fraction rounded up to a whole second
++        self.seconds = s; self.attoseconds = a
++    }
++
++    public static func < (l: ExactElapsed, r: ExactElapsed) -> Bool {
++        l.seconds != r.seconds ? l.seconds < r.seconds : l.attoseconds < r.attoseconds
++    }
++}
+diff --git a/Sources/GorAVPlaybackCore/SeekGateDriver.swift b/Sources/GorAVPlaybackCore/SeekGateDriver.swift
+new file mode 100644
+index 0000000..83a1291
+--- /dev/null
++++ b/Sources/GorAVPlaybackCore/SeekGateDriver.swift
+@@ -0,0 +1,56 @@
++// SeekGateDriver.swift (in2-139). Pure, Foundation only, Linux-buildable. Runs the frame0 gate loop of one seek
++// through SeekTagAdapter + SeekLandingStateMachine and reports one result. Clock, sleep and counter sampling are injected.
++// Gate window stays 10 s and the machine compare stays `>=` (in2-37).
++import Foundation
++
++public enum SeekGateResult: Equatable, Sendable {
++    case presented                  // a frame was shown: caller reads the pump anchor
++    case rearmNilAnchor             // RUN5: torn down with frames submitted and none refused: nil-anchor landing
++    case failed(reason: String)     // "frame0Timeout", "frame0UnavailableAtTeardown", ...
++    case cancelled
++}
++
++public struct SeekGateSample: Sendable {
++    public var counters: SeekTagAdapter.Counters   // cumulative, as the pump reports them
++    public var tornDown: Bool
++    public var cancelled: Bool
++    public init(counters: SeekTagAdapter.Counters, tornDown: Bool, cancelled: Bool) {
++        self.counters = counters; self.tornDown = tornDown; self.cancelled = cancelled
++    }
++}
++
++public enum SeekGateDriver {
++    /// `baseline`: cumulative counters read at seek begin, before the video seek.
++    public static func run(seconds: Double,
++                           baseline: SeekTagAdapter.Counters,
++                           gateWindowSeconds: Double = 10.0,
++                           sample: () async -> SeekGateSample,
++                           elapsed: () -> Duration,
++                           sleep: () async -> Void) async -> SeekGateResult {
++        var adapter = SeekTagAdapter()
++        var machine = SeekLandingStateMachine(gateWindowSeconds: gateWindowSeconds)
++        let begin = adapter.beginSeek(seconds: seconds, cumulative: baseline)
++        _ = machine.advance(begin.event)
++        if let f = adapter.late(.videoCommitted, capturedTag: begin.tag).feed {
++            _ = machine.advance(f.event, taggedGeneration: f.taggedGeneration)
++        }
++        while true {
++            let s = await sample()
++            let e = SeekTagAdapter.elapsedSeconds(elapsed())
++            let r: SeekTagAdapter.Result
++            if s.tornDown {
++                r = adapter.teardown(cumulative: s.counters, elapsedSeconds: e)
++            } else {
++                r = adapter.poll(cumulative: s.counters, cancelled: s.cancelled, elapsedSeconds: e, capturedTag: begin.tag)
++            }
++            if let f = r.feed { _ = machine.advance(f.event, taggedGeneration: f.taggedGeneration) }
++            switch machine.phase {
++            case .awaitingAudioLanding: return .presented
++            case .rearmedLanding: return .rearmNilAnchor
++            case .failed(let reason): return s.cancelled ? .cancelled : .failed(reason: reason)
++            default: break
++            }
++            await sleep()
++        }
++    }
++}
+diff --git a/Sources/GorAVPlaybackCore/SeekLandingStateMachine.swift b/Sources/GorAVPlaybackCore/SeekLandingStateMachine.swift
+new file mode 100644
+index 0000000..965ade2
+--- /dev/null
++++ b/Sources/GorAVPlaybackCore/SeekLandingStateMachine.swift
+@@ -0,0 +1,356 @@
++// SeekLandingStateMachine (lane in2-1, gorav M1b L2): ONE pure Swift state
++// machine for the seek leg: frame0 gate, audio first-frame landing,
++// mute/unmute, timeout policy. Foundation only, no AppKit, no concurrency
++// primitives beyond what the reducer needs (it is value-typed: callers own
++// scheduling). Tests ride inside the module (SeekLandingTests.run()).
++//
++// Grounding (src/gorav@4dbed5f4):
++// - 189k PERMANENT ENGINE RULE (ReadinessAnchorSession.swift header): the
++//   audio clock starts only after frame 0 of the generation is decoded AND
++//   presented; after every seek the queue is flushed, the first frame is
++//   presented, then the clock restarts. A clock start before the anchor is
++//   REFUSED, never silently permitted.
++// - SeekComposition.swift coordinateSeekAudio order: producer stopped+joined
++//   -> VIDEO commit -> ONLY on commit: frame0 gate -> ring reset -> audio
++//   provider seek -> resume producer. Refusals after commit CLOSE the audio
++//   leg (typed mute); a refused VIDEO seek mutates nothing (producer resumed,
++//   ring intact).
++// - SeekComposition.swift parkedVideo: while the render path is quiesced the
++//   frame0 gate is vacuous; the producer is resumed with a NIL shared anchor
++//   (the supported video-refused-resumed shape) and the pump's landing
++//   discipline re-arms the presentation anchor at the first accepted present
++//   after resume. This is the pre-existing supported nil-anchor shape.
++// - archive/STATUS.md:144: pumpDidFinish sets tornDown (EOF teardown) - a
++//   torn-down gate is a distinct gate outcome, not a timeout.
++// - Gate window: 10 s (STATUS.md:13 "10s frame0 catch-up guard restored";
++//   the unparked gate window is the grounded constant, STATUS.md:97).
++//
++// r2 (owner block dia-20261206-1810, architect review of H-0757; target blob
++// 11dfac51c6dd9844a23df576911a077fe5d66e64): four required changes.
++// 1. beginSeek accepted from EVERY phase: a new generation from
++//    landed/muted/failed, a supersede from seeking/gating/rearmedLanding/
++//    awaitingAudioLanding. Late events of a superseded generation are
++//    ignored by generation tag (advance(_:taggedGeneration:)).
++// r4 (in2-32): the strict landing deadline compares an integer (seconds, attoseconds) pair (ExactElapsed);
++//    .tick(elapsedSeconds:) is a wrapper over it and advanceExactTick takes the pair directly.
++// 2. Landing deadline: rearmedLanding/awaitingAudioLanding take
++//    tick(elapsedSeconds:); at the window (same grounded 10 s constant)
++//    -> typed failSeek("landingTimeout") with the unmuted audio state
++//    reported explicitly (audio was never muted on the landing path;
++//    muting exists only as closeAudioTypedMute). Never an endless wait.
++// 3. The machine OWNS the post-commit audio-leg ordering: beginSeek stores
++//    targetSeconds; ringResetDone itself emits
++//    [seekAudioProvider(target), resumeProducer(anchored: anchorPresented)].
++//    postCommitAudioChain() remains as a PURE READ of the same data.
++// r3 (desk H-0764 audit, block dia-20261207-1415): (1) untagged non-beginSeek
++// events are dropped; (2) landing deadline is strictly past the window (>);
++// (3) cancel is also honoured in seeking (see README).
++// 4. cancelRequested honoured in gating/rearmedLanding/awaitingAudioLanding
++//    (it already was in seeking).
++//
++// RUN witnesses (archive/STATUS.md:36,:45, cut verbatim into the fixtures
++// below):
++// - RUN4: gate stayed ALIVE, no frame ever became presentable
++//   (uploads=0/submits=0, refusals noPixels:4), window elapsed ->
++//   seekFrame0Timeout. A genuine timeout refusal: no landed frame exists.
++// - RUN5: gate returned NIL with tornDown=true cancelled=false (x3) while
++//   frames HAD entered the pipeline (uploads=2, submits=2, nilUploadIDs=0,
++//   refusals=[:]) but none was shown yet; the leg classified the teardown
++//   nil as a timeout and muted audio (audioSeek:firstFrameTimeoutMuted).
++//   The M1b defect: a TEARDOWN nil with presentable frames in flight is not
++//   a timeout. The machine re-arms through the supported nil-anchor shape
++//   and lands the first accepted present; the RUN5 replay ends in a landed
++//   frame.
++import Foundation
++
++// MARK: - Inputs (what the shell/presenter reports; values, not callbacks)
++
++/// One observation of the frame0 gate for the current seek generation.
++/// Mirrors the SEEKDIAG counter vocabulary so replay vectors are verbatim.
++public struct Frame0Poll: Equatable, Sendable {
++    public var tornDown: Bool          // pumpDidFinish/EOF teardown (STATUS:144)
++    public var cancelled: Bool
++    public var shown: Int              // frames PRESENTED since the seek
++    public var submitted: Int          // frames submitted to the presenter
++    public var nilSubmitIDs: Int
++    public var refusalCount: Int       // presenter refusals (e.g. noPixels)
++    public var stalePulls: Int
++    public init(tornDown: Bool, cancelled: Bool, shown: Int, submitted: Int,
++                nilSubmitIDs: Int, refusalCount: Int, stalePulls: Int) {
++        self.tornDown = tornDown; self.cancelled = cancelled; self.shown = shown
++        self.submitted = submitted; self.nilSubmitIDs = nilSubmitIDs
++        self.refusalCount = refusalCount; self.stalePulls = stalePulls
++    }
++}
++
++public enum SeekLegEvent: Equatable, Sendable {
++    case beginSeek(seconds: Double)                 // user/core seek request
++    case videoCommitted                             // video leg committed (pump in seek-landing)
++    case videoRefused                               // pre-mutation refusal: nothing mutated
++    case gatePoll(Frame0Poll, elapsedSeconds: Double)
++    case ringResetRefused                           // sink resetRingForSeek returned nil
++    case ringResetDone
++    case audioSeekRefused                           // provider refused the audio seek
++    case audioSeekReady                             // provider nativeReady
++    case resumeRefused                              // producer re-arm refused
++    case firstPresentedFrame                        // first accepted present after (re)arm
++    case firstAudioLanding                          // first admitted PCM after resume
++    case tick(elapsedSeconds: Double)               // landing-deadline clock (r2.2)
++    case cancelRequested
++}
++
++// MARK: - Effects (what the caller must perform; ordering is the machine's)
++
++public enum SeekLegEffect: Equatable, Sendable {
++    case stopAndJoinProducer
++    case resumeProducerIntact          // video refused pre-mutation: ring/fence intact
++    case awaitFrame0Gate               // arm the RULES.md:69 render-order gate
++    case resetRingForSeek
++    case seekAudioProvider(targetSeconds: Double)
++    case resumeProducer(anchored: Bool) // false = supported nil-anchor shape (re-arm at first present)
++    case closeAudioTypedMute(reason: String)
++    case unmuteAudio
++    case startClock                    // 189k: only ever emitted after a landed frame0
++    case failSeek(reason: String)      // terminal seek failure (no audio mutation implied)
++    case reportAudioState(unmuted: Bool) // explicit audio-state witness (r2.2 landingTimeout)
++}
++
++// MARK: - State
++
++public enum SeekLegPhase: Equatable, Sendable {
++    case idle
++    case seeking                       // producer stopped+joined, video commit in flight
++    case gating                        // video committed, frame0 gate armed (unparked)
++    case rearmedLanding                // nil-anchor resume issued; awaiting first accepted present
++    case awaitingAudioLanding          // frame0 landed, producer resumed anchored; awaiting first PCM
++    case landed                        // terminal success: frame0 landed AND audio landed, clock started
++    case muted(reason: String)         // terminal: audio leg closed, typed mute
++    case failed(reason: String)        // terminal: seek failed, no landed frame
++}
++
++public struct SeekLandingStateMachine: Equatable, Sendable {
++    /// Grounded gate window (STATUS:13,:97). Injected for tests.
++    public var gateWindowSeconds: Double
++    /// PARKED seek (video paused): the render-order gate is vacuous while the
++    /// render path is quiesced (SeekComposition parkedVideo). Set at beginSeek.
++    public var parkedVideo: Bool
++    public private(set) var phase: SeekLegPhase = .idle
++    public private(set) var generation: UInt64 = 0
++    /// 189k ordering state: the clock may start only after the generation's
++    /// anchor (frame0) is presented. The machine never emits startClock before
++    /// .landed; this flag is the witness.
++    public private(set) var anchorPresented = false
++    public private(set) var clockStarted = false
++    /// The active generation's seek target, stored at beginSeek so the
++    /// machine owns the post-commit ordering (r2.3).
++    public private(set) var targetSeconds: Double = 0
++
++    public init(gateWindowSeconds: Double = 10.0, parkedVideo: Bool = false) {
++        self.gateWindowSeconds = gateWindowSeconds
++        self.parkedVideo = parkedVideo
++    }
++
++    /// r4 (in2-32): result of the exact-time landing tick.
++    public struct ExactTickResult: Equatable, Sendable {
++        public let effects: [SeekLegEffect]
++        /// true when the elapsed value was refused (negative, not normalised, non-finite): no effect.
++        public let refused: Bool
++    }
++
++    /// r4: the window as an integer pair, from `gateWindowSeconds` (10.0 gives (10, 0)).
++    /// nil when the injected window is not a usable non-negative finite value.
++    var gateWindowExact: ExactElapsed? { ExactElapsed(double: gateWindowSeconds) }
++
++    /// r4: strict landing deadline on the integer pair. Past the window only when (s, a) > (ws, wa).
++    private mutating func landingDeadline(_ e: ExactElapsed) -> [SeekLegEffect] {
++        let past: Bool
++        if let w = gateWindowExact { past = w < e } else { past = false }   // unusable window: wait, never fail on a guess
++        if past {
++            phase = .failed(reason: "landingTimeout")
++            return [.failSeek(reason: "landingTimeout"), .reportAudioState(unmuted: true)]
++        }
++        return []
++    }
++
++    /// r4: landing tick with an exact elapsed time (e.g. from Duration.components). Same tag rule as
++    /// `advance`: a tick must carry the current generation. Acts only in rearmedLanding and
++    /// awaitingAudioLanding, like `.tick`; any other phase gives no effects.
++    @discardableResult
++    public mutating func advanceExactTick(seconds: Int64, attoseconds: Int64,
++                                          taggedGeneration: UInt64?) -> ExactTickResult {
++        guard let tag = taggedGeneration, tag == generation else { return ExactTickResult(effects: [], refused: false) }
++        switch phase {
++        case .rearmedLanding, .awaitingAudioLanding:
++            guard let e = ExactElapsed(seconds: seconds, attoseconds: attoseconds) else {
++                return ExactTickResult(effects: [], refused: true)
++            }
++            return ExactTickResult(effects: landingDeadline(e), refused: false)
++        default:
++            return ExactTickResult(effects: [], refused: false)
++        }
++    }
++
++    /// Pure reducer: one event in, new phase + ordered effects out.
++    /// Unknown/late events in a terminal or mismatched phase are ignored
++    /// (empty effects), never reclassified. Events captured under a previous
++    /// generation are ignored by generation tag (r2.1): pass the generation
++    /// the event was observed under; a mismatch is dropped. r3.1: every event
++    /// except beginSeek MUST carry its tag; an untagged non-beginSeek event is
++    /// dropped (empty effects), so an untagged late event cannot reach a new
++    /// seek. beginSeek is exempt: it creates the next generation.
++    @discardableResult
++    public mutating func advance(_ event: SeekLegEvent,
++                                 taggedGeneration: UInt64? = nil) -> [SeekLegEffect] {
++        if let tag = taggedGeneration {
++            if tag != generation { return [] }
++        } else if case .beginSeek = event {
++            // exempt: untagged beginSeek starts the next generation.
++        } else {
++            return []                                // r3.1: untagged event dropped
++        }
++        switch (phase, event) {
++        // r2.1: beginSeek from EVERY phase. From landed/muted/failed this
++        // starts a new generation; from seeking/gating/rearmedLanding/
++        // awaitingAudioLanding it supersedes the in-flight one.
++        case (_, .beginSeek(let seconds)):
++            generation &+= 1
++            anchorPresented = false
++            clockStarted = false
++            targetSeconds = seconds
++            phase = .seeking
++            return [.stopAndJoinProducer]
++
++        case (.seeking, .videoRefused):
++            // Pre-mutation refusal: truly nothing mutated (producer resumed
++            // with ring/fence intact, SeekComposition.videoRefusedResumed).
++            phase = .idle
++            return [.resumeProducerIntact]
++
++        case (.seeking, .videoCommitted):
++            if parkedVideo {
++                // Gate vacuous while quiesced: supported nil-anchor shape.
++                phase = .rearmedLanding
++                return [.resetRingForSeek]
++            }
++            phase = .gating
++            return [.awaitFrame0Gate]
++
++        // RUN4/RUN5 decision point: classify one gate poll.
++        case (.gating, .gatePoll(let poll, let elapsed)):
++            if poll.cancelled {
++                phase = .failed(reason: "cancelled")
++                return [.failSeek(reason: "cancelled")]
++            }
++            if poll.shown > 0 {
++                // frame0 of the new generation PRESENTED: the anchor exists.
++                anchorPresented = true
++                phase = .awaitingAudioLanding
++                return [.resetRingForSeek]
++            }
++            if poll.tornDown {
++                // STATUS:144 teardown (EOF/pump finish) while pending.
++                if poll.submitted > 0, poll.refusalCount == 0, poll.nilSubmitIDs == 0 {
++                    // Frames are in the pipeline with no refusals: the nil is
++                    // a TEARDOWN nil, not a timeout (the RUN5 defect). Take
++                    // the supported nil-anchor shape and land the first
++                    // accepted present instead of muting.
++                    phase = .rearmedLanding
++                    return [.resetRingForSeek]
++                }
++                // Torn down with NOTHING presentable (no submissions, or
++                // refusals): no landed frame can exist; typed failure.
++                phase = .failed(reason: "frame0UnavailableAtTeardown")
++                return [.failSeek(reason: "frame0UnavailableAtTeardown")]
++            }
++            if elapsed >= gateWindowSeconds {
++                // Gate ALIVE, window elapsed, nothing presentable: the RUN4
++                // class - a genuine timeout refusal.
++                phase = .failed(reason: "frame0Timeout")
++                return [.failSeek(reason: "frame0Timeout")]
++            }
++            return []                               // keep gating
++
++        case (.gating, .firstPresentedFrame):
++            anchorPresented = true
++            phase = .awaitingAudioLanding
++            return [.resetRingForSeek]
++
++        case (.rearmedLanding, .firstPresentedFrame):
++            anchorPresented = true
++            // Producer already resumed with the nil anchor; the clock still
++            // waits for the first audio landing (189k: clock starts after
++            // frame0 presented AND audio landing re-arms presentation).
++            phase = .awaitingAudioLanding
++            return []
++
++        case (.awaitingAudioLanding, .firstAudioLanding):
++            phase = .landed
++            clockStarted = true
++            return [.unmuteAudio, .startClock]
++
++        case (.rearmedLanding, .ringResetRefused),
++             (.awaitingAudioLanding, .ringResetRefused):
++            phase = .muted(reason: "ringResetRefusedMuted")
++            return [.closeAudioTypedMute(reason: "ringResetRefusedMuted")]
++
++        case (.rearmedLanding, .ringResetDone),
++             (.awaitingAudioLanding, .ringResetDone):
++            // r2.3: the machine owns the post-commit audio-leg ordering.
++            // anchored is the anchor witness: false in rearmedLanding (the
++            // supported nil-anchor shape), true in awaitingAudioLanding.
++            return [.seekAudioProvider(targetSeconds: targetSeconds),
++                    .resumeProducer(anchored: anchorPresented)]
++
++        case (.rearmedLanding, .audioSeekRefused),
++             (.awaitingAudioLanding, .audioSeekRefused):
++            phase = .muted(reason: "refusedMuted")
++            return [.closeAudioTypedMute(reason: "refusedMuted")]
++
++        case (.rearmedLanding, .audioSeekReady),
++             (.awaitingAudioLanding, .audioSeekReady):
++            return []                                // readiness noted; landing decides
++
++        case (.rearmedLanding, .resumeRefused),
++             (.awaitingAudioLanding, .resumeRefused):
++            phase = .muted(reason: "resumeRefusedMuted")
++            return [.closeAudioTypedMute(reason: "resumeRefusedMuted")]
++
++        // r2.2: landing deadline. Past the grounded window the seek fails
++        // typed; the audio state is reported as unmuted because the landing
++        // path never mutes (muting exists only as closeAudioTypedMute).
++        case (.rearmedLanding, .tick(let elapsed)),
++             (.awaitingAudioLanding, .tick(let elapsed)):
++            // r3.2: strictly PAST the window (packet wording): elapsed == window still waits.
++            // r4 (in2-32): the compare is on an integer (seconds, attoseconds) pair; this Double
++            // entry point is a wrapper that splits the Double exactly. A negative or non-finite
++            // elapsed is refused (no effect, the seek keeps waiting).
++            guard let e = ExactElapsed(double: elapsed) else { return [] }
++            return landingDeadline(e)
++
++        // r2.4: cancel honoured in every in-flight phase.
++        case (.seeking, .cancelRequested),
++             (.gating, .cancelRequested),
++             (.rearmedLanding, .cancelRequested),
++             (.awaitingAudioLanding, .cancelRequested):
++            phase = .failed(reason: "cancelled")
++            return [.failSeek(reason: "cancelled")]
++
++        default:
++            return []
++        }
++    }
++
++    /// r2.3: postCommitAudioChain is kept only as a PURE READ of the same
++    /// data the reducer emits at ringResetDone (stored targetSeconds + the
++    /// anchor witness). It performs nothing and exists for tests/wiring
++    /// inspection.
++    public func postCommitAudioChain() -> [SeekLegEffect] {
++        switch phase {
++        case .awaitingAudioLanding, .rearmedLanding:
++            return [.seekAudioProvider(targetSeconds: targetSeconds),
++                    .resumeProducer(anchored: anchorPresented)]
++        default:
++            return []
++        }
++    }
++}
+diff --git a/Sources/GorAVPlaybackCore/SeekTagAdapter.swift b/Sources/GorAVPlaybackCore/SeekTagAdapter.swift
+new file mode 100644
+index 0000000..c64ef06
+--- /dev/null
++++ b/Sources/GorAVPlaybackCore/SeekTagAdapter.swift
+@@ -0,0 +1,164 @@
++// SeekTagAdapter.swift (in2-13, M1b r4; in2-18 r2 adds video feeds and an exact elapsed helper). Pure, Foundation only, plain structs.
++// Sits between the shell and SeekLandingStateMachine (r3):
++//  - mints ONE tag per seek (the shell's seekCounter semantics: +1 at each
++//    seek that begins, never tracker.generation; TAG-SITES.md R1);
++//  - snapshots the cumulative pump counters at seek begin and turns later
++//    cumulative readings into per-seek deltas (Frame0Poll fields, R3);
++//  - turns a late closure event into advance(_, taggedGeneration:) input, or
++//    drops it with a reason (stale tag, counter went backwards, no seek).
++// No shell types. The adapter does not call the machine; it returns the
++// event plus the tag to pass, and the caller feeds the machine.
++//
++// Mapping assumption (tested against the real machine): the machine bumps its
++// own generation by exactly 1 on every beginSeek it is fed, starting at 0.
++// The adapter mirrors that count, so Tag.machineGeneration is what
++// advance(_:taggedGeneration:) must receive. Feed EVERY beginSeek the adapter
++// returns to the machine, in order, or the mirror drifts.
++import Foundation
++
++public struct SeekTagAdapter: Equatable {
++    /// Cumulative pump counters (they never reset per seek in the shell).
++    public struct Counters: Equatable {
++        public var shown = 0, submitted = 0, nilSubmitIDs = 0, refusalCount = 0, stalePulls = 0
++        public init(shown: Int = 0, submitted: Int = 0, nilSubmitIDs: Int = 0, refusalCount: Int = 0, stalePulls: Int = 0) {
++            self.shown = shown; self.submitted = submitted; self.nilSubmitIDs = nilSubmitIDs
++            self.refusalCount = refusalCount; self.stalePulls = stalePulls
++        }
++    }
++
++    /// What a closure captures at seek begin and hands back with its late event.
++    public struct Tag: Equatable {
++        public let seek: UInt64               // the seekCounter value of that seek
++        public let machineGeneration: UInt64  // what advance(_:taggedGeneration:) needs
++    }
++
++    /// What the shell's video seek closure reports (plain mirror of the
++    /// shell outcome, no shell types). r2 (in2-18).
++    public enum VideoOutcome: Equatable { case committedAndReset, noChange, other }
++
++    public struct Begin: Equatable {
++        public let tag: Tag
++        public let event: SeekLegEvent        // .beginSeek(seconds:), feed to the machine untagged-exempt
++    }
++
++    /// Input for SeekLandingStateMachine.advance(_:taggedGeneration:).
++    public struct Feed: Equatable {
++        public let event: SeekLegEvent
++        public let taggedGeneration: UInt64
++    }
++
++    public enum Drop: Equatable {
++        case noSeekInFlight                                  // nothing has begun yet
++        case outcomeHasNoMachineEvent(VideoOutcome)          // r2: the video outcome maps to no machine event
++        case staleTag(eventSeek: UInt64, currentSeek: UInt64)
++        case counterWentBackwards(field: String, was: Int, now: Int)
++    }
++
++    public enum Result: Equatable {
++        case accepted(Feed)
++        case dropped(Drop)
++        public var feed: Feed? { if case .accepted(let f) = self { return f }; return nil }
++        public var drop: Drop? { if case .dropped(let d) = self { return d }; return nil }
++    }
++
++    public private(set) var seekCounter: UInt64 = 0
++    public private(set) var machineGeneration: UInt64 = 0
++    public private(set) var baseline = Counters()
++    public private(set) var lastSeen = Counters()
++    /// Teardown (EOF / pumpDidFinish) is not generation scoped: once seen it
++    /// stays true and rides on every later poll, for every generation.
++    public private(set) var tornDown = false
++
++    public init() {}
++
++    public var currentTag: Tag? {
++        seekCounter == 0 ? nil : Tag(seek: seekCounter, machineGeneration: machineGeneration)
++    }
++
++    /// New seek: mint the tag, take the baseline from the cumulative counters.
++    public mutating func beginSeek(seconds: Double, cumulative: Counters) -> Begin {
++        seekCounter &+= 1
++        machineGeneration &+= 1
++        baseline = cumulative
++        lastSeen = cumulative
++        return Begin(tag: Tag(seek: seekCounter, machineGeneration: machineGeneration),
++                     event: .beginSeek(seconds: seconds))
++    }
++
++    /// A non-poll event from a closure that captured `tag` (videoCommitted,
++    /// firstPresentedFrame, firstAudioLanding, tick, cancelRequested, ...).
++    public func late(_ event: SeekLegEvent, capturedTag tag: Tag) -> Result {
++        guard seekCounter != 0 else { return .dropped(.noSeekInFlight) }
++        guard tag.seek == seekCounter else {
++            return .dropped(.staleTag(eventSeek: tag.seek, currentSeek: seekCounter))
++        }
++        return .accepted(Feed(event: event, taggedGeneration: tag.machineGeneration))
++    }
++
++    /// r2.1: the video leg result as a tagged machine event.
++    /// committedAndReset -> .videoCommitted; noChange (pre-mutation refusal,
++    /// nothing mutated) -> .videoRefused; other -> no event, dropped with a
++    /// reason (the caller keeps whatever it does today for that outcome).
++    public func videoFeed(_ outcome: VideoOutcome, capturedTag tag: Tag) -> Result {
++        switch outcome {
++        case .committedAndReset: return late(.videoCommitted, capturedTag: tag)
++        case .noChange:          return late(.videoRefused, capturedTag: tag)
++        case .other:
++            // Tag problems are reported first so a stale closure is never mistaken for an unmapped outcome.
++            if case .dropped(let d) = late(.videoRefused, capturedTag: tag) { return .dropped(d) }
++            return .dropped(.outcomeHasNoMachineEvent(.other))
++        }
++    }
++
++    /// r2.2: elapsed time from Swift Duration components (whole seconds plus
++    /// attoseconds) as a Double that keeps the sub-second part. Exact for any
++    /// clock with nanosecond resolution or coarser (10 s + 1 ns -> 10.000000001,
++    /// above 10.0). Below about 2 femtoseconds at 10 s a Double cannot tell
++    /// the sum from 10.0; no shipping clock resolves that.
++    /// Negative durations carry negative components and are returned negative.
++    public static func elapsedSeconds(seconds: Int64, attoseconds: Int64) -> Double {
++        Double(seconds) + Double(attoseconds) * 1e-18
++    }
++
++    public static func elapsedSeconds(_ d: Duration) -> Double {
++        let c = d.components
++        return elapsedSeconds(seconds: c.seconds, attoseconds: c.attoseconds)
++    }
++
++    /// A gate poll built from cumulative counters. Fields become deltas since
++    /// the seek began. A counter lower than the last reading means the
++    /// counters were reset: that poll is dropped with the reason, and the
++    /// baseline restarts at zero (later polls count since the reset).
++    public mutating func poll(cumulative c: Counters, cancelled: Bool, elapsedSeconds: Double,
++                       capturedTag tag: Tag) -> Result {
++        guard seekCounter != 0 else { return .dropped(.noSeekInFlight) }
++        guard tag.seek == seekCounter else {
++            return .dropped(.staleTag(eventSeek: tag.seek, currentSeek: seekCounter))
++        }
++        let pairs: [(String, Int, Int)] = [("shown", lastSeen.shown, c.shown), ("submitted", lastSeen.submitted, c.submitted),
++                                           ("nilSubmitIDs", lastSeen.nilSubmitIDs, c.nilSubmitIDs),
++                                           ("refusalCount", lastSeen.refusalCount, c.refusalCount),
++                                           ("stalePulls", lastSeen.stalePulls, c.stalePulls)]
++        if let bad = pairs.first(where: { $0.2 < $0.1 }) {
++            baseline = Counters()
++            lastSeen = c
++            return .dropped(.counterWentBackwards(field: bad.0, was: bad.1, now: bad.2))
++        }
++        lastSeen = c
++        let p = Frame0Poll(tornDown: tornDown, cancelled: cancelled,
++                           shown: c.shown - baseline.shown, submitted: c.submitted - baseline.submitted,
++                           nilSubmitIDs: c.nilSubmitIDs - baseline.nilSubmitIDs,
++                           refusalCount: c.refusalCount - baseline.refusalCount,
++                           stalePulls: c.stalePulls - baseline.stalePulls)
++        return .accepted(Feed(event: .gatePoll(p, elapsedSeconds: elapsedSeconds), taggedGeneration: tag.machineGeneration))
++    }
++
++    /// Teardown signal. Never dropped as stale: it applies to every generation.
++    /// Returns the poll for the CURRENT seek with tornDown set (nil before the
++    /// first seek; the flag is still remembered for later seeks).
++    public mutating func teardown(cumulative c: Counters, elapsedSeconds: Double) -> Result {
++        tornDown = true
++        guard let tag = currentTag else { return .dropped(.noSeekInFlight) }
++        return poll(cumulative: c, cancelled: false, elapsedSeconds: elapsedSeconds, capturedTag: tag)
++    }
++}
+diff --git a/Sources/GorAVSeekComposition/SeekComposition.swift b/Sources/GorAVSeekComposition/SeekComposition.swift
+index 64f2cfe..1dc05e5 100644
+--- a/Sources/GorAVSeekComposition/SeekComposition.swift
++++ b/Sources/GorAVSeekComposition/SeekComposition.swift
+@@ -234,6 +234,10 @@ public enum SeekOrchestration {
+         audioCorrelation: UInt64?,
+         videoSeek: () async -> Bool,                     // true = committed (pump in seek-landing)
+         firstFrameAnchor: () async -> MediaWallAnchor?,  // RULES.md:69 gate: first PRESENTED frame's anchor, nil on timeout
++        /// in2-139: when set, replaces `firstFrameAnchor`. Returns the SeekLandingStateMachine gate result
++        /// (SeekGateDriver) plus the anchor to hand on when `.presented`. `.rearmNilAnchor` (RUN5: torn down with
++        /// frames in flight) takes the nil-anchor path; `.failed` and `.cancelled` close audio, as a nil anchor did.
++        firstFrameGate: (() async -> (SeekGateResult, MediaWallAnchor?))? = nil,
+         decoder: FFmpegSoftwareAudioDecoder,
+         session: SessionID,
+         sink: any AudioSinkControlling,
+@@ -275,6 +279,15 @@ public enum SeekOrchestration {
+         let anchor: MediaWallAnchor?
+         if parkedVideo {
+             anchor = nil
++        } else if let gate = firstFrameGate {
++            let (result, a) = await gate()
++            switch result {
++            case .presented:       anchor = a
++            case .rearmNilAnchor:  anchor = nil
++            case .failed, .cancelled:
++                await closeAudio()
++                return .firstFrameTimeoutMuted
++            }
+         } else {
+             guard let a = await firstFrameAnchor() else {
+                 await closeAudio()
+diff --git a/Sources/gate-driver-tests/main.swift b/Sources/gate-driver-tests/main.swift
+new file mode 100644
+index 0000000..370e833
+--- /dev/null
++++ b/Sources/gate-driver-tests/main.swift
+@@ -0,0 +1,44 @@
++import Foundation
++import GorAVPlaybackCore
++typealias C = SeekTagAdapter.Counters
++var failures = 0
++func check(_ c: Bool, _ n: String, _ d: String = "") { print("\(c ? "PASS" : "FAIL") \(n)\(d.isEmpty ? "" : " | " + d)"); if !c { failures += 1 } }
++// Scripted sampler: step i returns script[min(i,last)]; virtual clock advances 20 ms per sleep.
++final class Rig: @unchecked Sendable {
++    var i = 0; var t: Duration = .zero; let script: [SeekGateSample]
++    init(_ s: [SeekGateSample]) { script = s }
++    func sample() -> SeekGateSample { let s = script[min(i, script.count - 1)]; i += 1; return s }
++}
++func run(_ script: [SeekGateSample], base: C = C(), window: Double = 10.0) async -> (SeekGateResult, Int) {
++    let r = Rig(script)
++    let res = await SeekGateDriver.run(seconds: 8, baseline: base, gateWindowSeconds: window,
++        sample: { r.sample() }, elapsed: { r.t }, sleep: { r.t += .milliseconds(20) })
++    return (res, r.i)
++}
++func S(_ c: C, torn: Bool = false, cancelled: Bool = false) -> SeekGateSample { SeekGateSample(counters: c, tornDown: torn, cancelled: cancelled) }
++let base = C(shown: 100, submitted: 120, nilSubmitIDs: 0, refusalCount: 3, stalePulls: 0)
++// 1 frame shown after 5 polls -> presented
++var sc = (0..<5).map { _ in S(base) } + [S(C(shown: 101, submitted: 121, refusalCount: 3))]
++var r = await run(sc, base: base)
++check(r.0 == .presented && r.1 == 6, "frame shown on 6th poll -> presented", "\(r)")
++// 2 RUN4 shape: alive, nothing presentable, deadline -> frame0Timeout at >= 10 s (500 polls of 20 ms = 10.0 s exactly)
++r = await run([S(base)], base: base)
++check(r.0 == .failed(reason: "frame0Timeout"), "RUN4: alive, nothing shown -> frame0Timeout", "\(r)")
++check(r.1 == 501, "timeout fires on the poll at elapsed == 10.0 s (>=, open)", "polls=\(r.1)")
++// 3 RUN5 shape: torn down, frames submitted, no refusal -> rearm nil anchor
++r = await run([S(base), S(C(shown: 100, submitted: 124, refusalCount: 3), torn: true)], base: base)
++check(r.0 == .rearmNilAnchor, "RUN5: teardown with 4 submitted, none refused -> rearmNilAnchor", "\(r)")
++// 4 teardown with nothing submitted -> failed
++r = await run([S(base, torn: true)], base: base)
++check(r.0 == .failed(reason: "frame0UnavailableAtTeardown"), "teardown, nothing submitted -> frame0UnavailableAtTeardown", "\(r)")
++// 5 teardown with a refusal -> failed
++r = await run([S(C(shown: 100, submitted: 124, refusalCount: 4), torn: true)], base: base)
++check(r.0 == .failed(reason: "frame0UnavailableAtTeardown"), "teardown with a refusal -> frame0UnavailableAtTeardown", "\(r)")
++// 6 cancelled
++r = await run([S(base), S(base, cancelled: true)], base: base)
++check(r.0 == .cancelled, "cancel -> cancelled", "\(r)")
++// 7 shown wins over teardown
++r = await run([S(C(shown: 101, submitted: 121, refusalCount: 3), torn: true)], base: base)
++check(r.0 == .presented, "shown > 0 beats teardown", "\(r)")
++print(failures == 0 ? "ALL PASS" : "FAILURES \(failures)")
++exit(failures == 0 ? 0 : 1)

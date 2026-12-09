@@ -1,0 +1,74 @@
+PASS good frame stays tracking, shape follows, no log
+PASS no pose: hold reason=fail | [face] hold reason=fail ms=0
+PASS hand overlap: hold reason=hand | [face] hold reason=hand ms=0
+PASS confidence 0.39: hold reason=conf | [face] hold reason=conf ms=0
+PASS confidence exactly 0.4 is good (strict <)
+PASS hand away from the face is good
+PASS overlap 0.2025 holds
+PASS overlap exactly 0.20 holds (>=, same epsilon as FaceHold)
+PASS overlap 0.19 does not hold
+PASS priority: fail beats hand and conf
+PASS priority: hand beats conf
+PASS enter: ms=0, shape is the last good one
+PASS reason change during the hold: hand, ms=33 since the hold start (rounded) | [face] hold reason=hand ms=33
+PASS while held: shape is the last good one, head pose updated
+PASS reason conf, ms=150, head pose still updating, shape unchanged | [face] hold reason=conf ms=150
+PASS good frame 1: still held (reason stays conf), ms=200 | [face] hold reason=conf ms=200
+PASS good frame 2: 2 good frames stay held
+PASS good frame 3: leaves hold, shape is the current one, no log
+PASS bad frame after 2 good clears the streak
+PASS then 2 good are still held
+PASS then the 3rd leaves
+PASS new hold starts at ms=0
+PASS NaN head pose: fail
+PASS infinite face box: fail
+PASS malformed face box: fail
+PASS NaN hand box counts as no hand
+PASS NaN confidence: conf
+PASS NaN head pose while held: head pose keeps the last finite value
+PASS NaN shape while tracking: keeps the last good shape, not held
+PASS non-finite clock: ms=0, no crash
+PASS clock earlier than the hold start: ms=0
+PASS bad first frame: no last good shape, shape nil
+PASS config: confThreshold is a parameter
+PASS config: goodFramesToLeave is a parameter (1)
+PASS 90 frames: bad 20..49 then 2 more held then released | 32 held frames, last [face] hold reason=fail ms=1023
+PASS r2 priority hand>fail>conf: no pose + hand + low conf reports hand
+PASS r2 priority hand>fail: no pose, no hand, low conf reports fail
+PASS r2 priority hand>fail: no pose + hand reports hand
+PASS r2 priority hand>fail: hand + low conf still hand
+PASS r2 priority hand>fail: low conf only reports conf
+PASS r2 priority hand>fail: unusable face box, overlap cannot be measured, so fail
+PASS r2 priority hand>fail: log text names hand | [face] hold reason=hand ms=0
+PASS r2 priority conf>hand>fail: all three apply, conf wins
+PASS r2 incomplete list [conf] is completed in default order | [t2.FaceHoldMachine.Reason.conf, t2.FaceHoldMachine.Reason.fail, t2.FaceHoldMachine.Reason.hand]
+PASS r2 duplicate list is deduplicated and completed | [t2.FaceHoldMachine.Reason.hand, t2.FaceHoldMachine.Reason.fail, t2.FaceHoldMachine.Reason.conf]
+PASS r2 empty list gives the default order
+PASS r2 default priority is fail, hand, conf
+PASS r2 hold entered with the configured reason
+PASS r2 leave count 1: leaves on the first good frame | Optional(1)
+PASS r2 leave count 3 (default): leaves on the third good frame | Optional(3)
+PASS r2 leave count 5: 4 good frames stay held, the 5th leaves | Optional(5)
+PASS r2 leave count 5: a bad frame after 3 good clears the streak
+PASS r2 leave count 0 acts as 1 (r1 behaviour kept)
+PASS r2 negative leave count acts as 1
+PASS r2 both parameters set together
+PASS r2 default Config output equals the in2-24 output on a 90-frame run (every output field and the state) | first diff frame -1, 56 held frames
+PASS the 90-frame equality run exercises hold, reason changes and leaving | 56 held frames
+PASS r2 explicitly spelled default Config equals the default Config on 90 frames
+PASS r2 a changed priority changes the log on the same 90 frames | 9 frames differ
+
+case                 mode                  log
+good frame           tracking              -
+no pose              holding(fail)         [face] hold reason=fail ms=0
+hand on face         holding(hand)         [face] hold reason=hand ms=0
+confidence 0.39      holding(conf)         [face] hold reason=conf ms=0
+t=100 fail enters    holding(fail)         [face] hold reason=fail ms=0
+t=133.4 reason hand  holding(hand)         [face] hold reason=hand ms=33
+t=250 reason conf    holding(conf)         [face] hold reason=conf ms=150
+good 1 of 3          holding(conf)         [face] hold reason=conf ms=200
+good 2 of 3          holding(conf)         [face] hold reason=conf ms=233
+good 3 of 3          tracking              -
+bad after 2 good     holding(conf)         [face] hold reason=conf ms=30
+hand>fail, no pose+h holding(hand)         [face] hold reason=hand ms=0
+ALL PASS
