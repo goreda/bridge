@@ -105,3 +105,10 @@ Every return gets re:W-id | ACCEPTED / REJECTED / PARTIAL | commit SHA | reason 
 Refresh scope: only the distinct complete target files needed by01-40 (01-20 at source83ad4e39f8df442fd10e638a5a3c3f67ea848692; 21-40 at 1a2ed9a3b614813de66a5ef9cf53aff5dd726883). Other snapshot files retain older per-file identity. See snapshots/LATEST/ISSUE-199ef.json; do not treat the whole snapshot as uniformly refreshed.
 Secret scan: clean.
 | team2-01 | map the in2-86 embedded-cue counter onto the product tree (team 2, private tree; cut 2026-12-09 on the parent request; block dia-20261209-0040) | packets/dia-20261207-1415/team2-01/TASK.md |
+| in2-124 D1-D4-D6-D7-DECISION-SHEET | in2 | yes (data: href 3,923 B sha256 df9f7ae7..., SHA256SUMS OK) | integrate as the decision sheet for D1 to D4, D6, D7, no pick | owner pick |
+| in2-125 LANDING-ORDER-SHEET | in2 | yes (data: href 3,442 B sha256 c602d012..., SHA256SUMS OK) | integrate as a landing order sheet, nothing applied | owner pick |
+| in2-126 MAC-BLOCKED-ITEMS | in2 | yes (data: href 2,294 B sha256 71a8e445..., SHA256SUMS OK) | integrate as the list of items that need a Mac | Mac run |
+| 1ns-157 SECOND-READER-IN2-121-122-123 | 1ns | yes (returns-1ns-157.tgz 2,500 B sha256 e6ec22ff... verified, G1151) | integrate as a review: no defect; three small notes (S1 R2 carried from O1, no three-region row, files column not recountable) | none |
+| in2-127 | in2 | read the module files for Darwin and Foundation differences | packets/dia-20261207-1415/in2-127/TASK.md |
+| in2-128 | in2 | second reader of the Mac run sheet 1ns-153 | packets/dia-20261207-1415/in2-128/TASK.md |
+| 1ns-158 | 1ns | second reader of in2-124, in2-125, in2-126 | packets/dia-20261207-1415/1ns-158/TASK.md |

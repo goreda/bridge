@@ -1,0 +1,5 @@
+1. sha256sum -c: in2-121 16/16, in2-122 51/51, in2-123 1/1 OK.
+2. Read in2-121 out/S1/run-p118.txt (all rows); in2-122 out/{C1,D1,D2,E3c}/run-p122.txt (all rows); t83 tail (differences=0) and t89 counts (42/0) in C1 and D1; cmp of run-{track,ctl,plan,srt,ass,vtt,cue,ids,p110}.txt vs in2-113 E3c (all equal).
+3. Twelve cells cross-read: in2-107 E1b/E1c run-ids and E2b run-e2bcheck; in2-110 E3a run-ids and E3b run-p110; in2-118 E3c; in2-116 R1L/R1V; in2-121 S1; in2-120 D1; in2-122 C1. Sect.3 greps: 48 SubtitleCue( sites (1ns-144 log), compute( sites at SubtitleController.swift:42,:49 + SubtitlePlan.swift:286 (3), E1a EQ lines.
+4. Searched returns for the throwaway module copies: not shipped (programs only), so the files column recount is NOT_RUN.
+No writes outside /tmp. No audio, no credentials, no private gorav tree.
