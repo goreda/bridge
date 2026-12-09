@@ -1,0 +1,33 @@
+--- a/VTTParser.swift
++++ b/VTTParser.swift
+@@ -174,10 +174,9 @@
+                 doc.skipped.append(SkippedBlock(kind: .style, line: startLine, lines: block))
+                 continue
+             }
+-            if head.hasPrefix("REGION") && head.dropFirst(6).allSatisfy({ $0 == " " || $0 == "\t" }) {
+-                if !doc.cues.isEmpty { throw VTTError.misplacedBlock(line: startLine) }
++            if head.hasPrefix("REGION") && head.dropFirst(6).allSatisfy({ $0 == " " || $0 == "\t" }) && (doc.cues.isEmpty || !block.contains(where: { $0.contains("-->") })) {
++                if !doc.cues.isEmpty { continue }   // spec 6.1: after a cue this is not a region block; no arrow, so ignored
+                 let r = try parseRegion(block, startLine: startLine)
+-                guard !regionIDs.contains(r.id) else { throw VTTError.badRegion(line: startLine) }
+                 regionIDs.insert(r.id)
+                 doc.regions.append(r)
+                 continue
+@@ -360,7 +359,7 @@
+                 st.align = a
+             default: // region
+                 let id = String(val)
+-                guard regions.contains(id) else { throw VTTError.unknownRegion(line: line) }
++                guard regions.contains(id) else { continue }   // spec 6.3: region stays null, cue kept
+                 st.region = id
+             }
+         }
+@@ -407,7 +406,7 @@
+                 }
+             }
+         }
+-        guard haveID, !r.id.isEmpty, !r.id.contains("-->") else { throw VTTError.badRegion(line: startLine) }
++        guard !r.id.contains("-->") else { throw VTTError.badRegion(line: startLine) }
+         return r
+     }
+ }

@@ -1,0 +1,40 @@
+G01.vtt | LOAD n=1 cid=c42fac170e6ceda0 regions=["r1":w40.0] cueRegion=[nil] skipped=[]
+G02.vtt | LOAD n=1 cid=c42fac170e6ceda0 regions=["r1":w-] cueRegion=[nil] skipped=[]
+G03.vtt | LOAD n=1 cid=c42fac170e6ceda0 regions=["r1":w-] cueRegion=[nil] skipped=[]
+G04.vtt | REFUSE badRegion(line: 4)
+G05.vtt | LOAD n=1 cid=c42fac170e6ceda0 regions=["r1":w40.0] cueRegion=[nil] skipped=[]
+G06.vtt | LOAD n=1 cid=c42fac170e6ceda0 regions=["r1":w40.0] cueRegion=[nil] skipped=[]
+G07.vtt | LOAD n=1 cid=c42fac170e6ceda0 regions=["r1":w-] cueRegion=[nil] skipped=[]
+G08.vtt | LOAD n=1 cid=c42fac170e6ceda0 regions=["r1":w40.0] cueRegion=[nil] skipped=[]
+G09.vtt | LOAD n=1 cid=c42fac170e6ceda0 regions=["r1":w100.0] cueRegion=[nil] skipped=[]
+G10.vtt | LOAD n=1 cid=c42fac170e6ceda0 regions=["r1":w-] cueRegion=[nil] skipped=[]
+G11.vtt | LOAD n=1 cid=c42fac170e6ceda0 regions=["ré:2":w-] cueRegion=[nil] skipped=[]
+G12.vtt | LOAD n=1 cid=c42fac170e6ceda0 regions=["r1":w40.0] cueRegion=["r1"] skipped=[]
+G14.vtt | REFUSE badRegion(line: 4)
+G15.vtt | REFUSE badRegion(line: 4)
+G16.vtt | REFUSE badRegion(line: 4)
+G17.vtt | REFUSE badRegion(line: 4)
+G18.vtt | REFUSE badRegion(line: 4)
+G19.vtt | REFUSE badRegion(line: 4)
+G20.vtt | REFUSE badRegion(line: 4)
+G21.vtt | REFUSE badRegion(line: 6)
+G22.vtt | REFUSE badRegion(line: 3)
+G23.vtt | REFUSE badRegion(line: 3)
+G24.vtt | REFUSE badRegion(line: 4)
+G25.vtt | REFUSE badRegion(line: 4)
+G26.vtt | REFUSE badRegion(line: 4)
+G27.vtt | REFUSE badRegion(line: 3)
+G28.vtt | REFUSE unknownRegion(line: 3)
+G29.vtt | LOAD n=2 cid=77ed3ff6c95b8d70 regions=[] cueRegion=[nil,nil] skipped=[]
+T01.vtt | LOAD n=1 cid=1fdbbb7841e5237d regions=[] cueRegion=[nil] skipped=[]
+T02.vtt | LOAD n=1 cid=960e65a288c0246a regions=[] cueRegion=[nil] skipped=[]
+T03.vtt | LOAD n=1 cid=8b92ad3b2262087b regions=[] cueRegion=[nil] skipped=[]
+T04.vtt | LOAD n=1 cid=7bbe282f2b54bf11 regions=[] cueRegion=[nil] skipped=[]
+T05.vtt | LOAD n=1 cid=24c3231fc2164acf regions=[] cueRegion=[nil] skipped=[]
+T06.vtt | LOAD n=1 cid=a4342fb793eff5c1 regions=[] cueRegion=[nil] skipped=[]
+T07.vtt | LOAD n=1 cid=61e252af6a6a6089 regions=[] cueRegion=[nil] skipped=[]
+T08.vtt | LOAD n=1 cid=191eb50e83d7ed1 regions=[] cueRegion=[nil] skipped=[]
+T09.vtt | LOAD n=1 cid=63eee51b5cccc045 regions=[] cueRegion=[nil] skipped=[]
+T10.vtt | REFUSE textContainsArrow(line: 5)
+T11.vtt | REFUSE lineTooLong(line: 4, limit: 65536)
+T12.vtt | LOAD n=1 cid=832c9a9f7e020a4f regions=[] cueRegion=[nil] skipped=[]

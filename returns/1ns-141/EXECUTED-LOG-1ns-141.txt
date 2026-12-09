@@ -1,0 +1,7 @@
+1ns-141 EXECUTED LOG (bridge main 3721d2bb, Ubuntu x86_64, ffmpeg 8.1.3-instinct at /opt/instinct/media/bin)
+1. which ffmpeg ffprobe -> /opt/instinct/media/bin/{ffmpeg,ffprobe}; ffmpeg -version -> 8.1.3-instinct, Lavf62.12.103, --enable-libmp3lame --enable-libopus.
+2. Ran the ten encode/remux commands of the REPORT in /tmp/g017 (sine 440 Hz, 44100 Hz, -ac 2, durations 3 and 6). All exits 0.
+3. Per file ran the five ffprobe reads of the REPORT; values as in the manifest table. Raw ac3 and ogg carry no encoder format tag (empty).
+4. Cross-check against 1ns-109 (a) expectations: init_pad 1105/0/256/0/312/312/0/1024 all match; negative first pts on every encoder-written mkv; 6 s pair differs only in duration.
+5. No file left the box: the return is REPORT + LOG text only. Build dir /tmp/g017 not attached, not uploaded.
+NOT_RUN: any decode, any seek, any product code, Swift, Darwin. No Cue dump (out of the card's field list).

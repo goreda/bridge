@@ -1,0 +1,17 @@
+--- a/VTTParser.swift
++++ b/VTTParser.swift
+@@ -10,11 +10,11 @@
+ /// - A blank line is an EMPTY line (WebVTT rule, unlike SRT): a whitespace-only
+ ///   line is cue text. Tolerates a UTF-8 BOM and CR/LF/CRLF endings.
+ /// - Blocks: header block, then NOTE (skipped, typed; keyword + space/tab/EOL),
+-///   STYLE and REGION (keyword ALONE on the line; "STYLE foo" is a cue identifier),
+-///   cue blocks. STYLE/REGION after the first cue refuse.
++///   STYLE and REGION (keyword alone, or followed only by space/tab; "STYLE foo" is a
++///   cue identifier), cue blocks. STYLE/REGION after the first cue refuse.
+ /// - Cue: optional identifier line (must not contain "-->"), timing line
+ ///   "start --> end [settings]" (separator: whitespace, "-->", whitespace),
+-///   one or more text lines (no "-->"), kept verbatim (inline tags untouched).
++///   zero or more text lines (no "-->"; none gives lines == []), kept verbatim (tags untouched).
+ /// - Timestamps: [hh:]mm:ss.ttt, hours >= 2 digits, mm/ss two digits < 60,
+ ///   milliseconds exactly three digits, "." only. end must be > start.
+ /// - Settings: vertical, line, position, size, align, region. Cue settings skip unknown names

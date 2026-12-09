@@ -252,3 +252,9 @@ No row is marked rejected. Superseded: in2-1 r1, in2-2 v1 (rejected in 1ns-1 as 
 | 1ns-136 SECOND-READER-IN2-98 | 1ns | yes (returns-1ns-136.tgz sha256 41ef134f... verified, G1132) | integrate as a review: presenter facts confirmed | none |
 | 1ns-137 SECOND-READER-IN2-100 | 1ns | yes (returns-1ns-137.tgz sha256 aa132983... verified, G1133) | integrate as a review: pack layout matches the test sources | none |
 | 1ns-138 SECOND-READER-IN2-101 | 1ns | yes (returns-1ns-138.tgz sha256 96f313f8... verified, G1134) | integrate as a review: diffs hold, two small count corrections | none |
+| in2-105 STALE-COMMENTS | in2 | yes (data: href 47,011 B sha256 6c5bb910..., SHA256SUMS OK, no archive sha on the page entry, H-0899) | integrate as a fix proposal: comment-only hunks, desk forward check equal | none |
+| in2-106 REGION-REF-OPTIONS | in2 | yes (data: href 24,423 B sha256 5ddcd6e1... equals page entry, SHA256SUMS OK, H-0900) | integrate as an options table, no pick (D3) | owner pick |
+| in2-107 CARRY-OR-DROP-OPTIONS | in2 | yes (data: href 15,007 B sha256 1f73e6c5..., SHA256SUMS OK, no archive sha on the page entry, H-0901) | integrate as an options table, no pick (D5) | owner pick |
+| 1ns-139 SECOND-READER-IN2-102 | 1ns | yes (returns-1ns-139.tgz sha256 3d0b55fb... verified, G1135) | integrate as a review: snippet names confirmed, archive vs gorav line numbers differ | none |
+| 1ns-140 SECOND-READER-IN2-103-104 | 1ns | yes (returns-1ns-140.tgz sha256 61c2d536... verified, G1136) | integrate as a review: patches and counts confirmed | none |
+| 1ns-141 G017-STEP0-MANIFEST | 1ns | yes (returns-1ns-141.tgz sha256 56d63793... verified, G1137) | integrate as a measurement: file-side premise only, no decoder fix | Mac and product decoder run |

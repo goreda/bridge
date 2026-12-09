@@ -1,0 +1,8 @@
+1ns-140 EXECUTED LOG (bridge main 3721d2bb, Ubuntu x86_64, Swift NOT_RUN)
+1. sha256sum -c in2-103 and in2-104 SHA256SUMS -> 0 non-OK each.
+2. in2-103: cmp orig/ vs snapshots/LATEST/gorav subtitle-tests -> both EQUAL. /tmp/p117/w103: ctl.diff and plan.diff fwd (patch -p1, subtitle-tests subdir) -> cmp edited/ EQUAL; rev -> cmp gorav original EQUAL. sed strip 'nonisolated(unsafe) ' -> cmp original EQUAL both.
+3. PASS counts: grep -c '^PASS' -> ctl 22 (s5 and s6_ed), plan 44 (both). cmp: ctl and plan M0==M1==M2 in modes 5 and 6_ed; s5 == s6_ed on M0.
+4. Six extra checks: diff in2-95 out vs in2-103 out -> ctl +3 B-AUTOLOAD-FILE rows, plan +3 SP-TRAP rows, nothing else.
+5. Build logs: grep error in build-ctl-M0-s6.txt -> :15:14 main actor-isolated var; build-plan-M0-s6.txt -> :18:16 not concurrency-safe. grep -l error over *-s6_ed and *-s5 -> none.
+6. in2-104: cmp VTTParser.before.swift == in2-94 stack2. /tmp/p117/w104: COMMENT-FIX.diff fwd -> cmp VTTParser.after.swift EQUAL; rev -> cmp stack2 EQUAL. wc -l 413/413. diff | grep -c non-'///' differing lines -> 0. Comments-stripped cmp EQUAL. New text checked against stack2 :328 (continue), :406 (default badRegion), :329/:363. Stale 13-14 sentence checked against :172/:177 (trailing space/tab heads).
+NOT_RUN: swiftc, builds, tests, Darwin.

@@ -1,0 +1,44 @@
+PASS H1 STYLE then space: file loads, 3 cues
+PASS H1 STYLE then space: style block kept as skipped .style
+PASS H1 STYLE then tab: file loads, 3 cues
+PASS H1 STYLE then tab: style block kept as skipped .style
+PASS H1 STYLE then mixed: file loads, 3 cues
+PASS H1 STYLE then mixed: style block kept as skipped .style
+PASS H1 REGION then space: file loads, 3 cues
+PASS H1 REGION then space: region fred defined and referenced
+PASS H1 REGION then tab: file loads, 3 cues
+PASS H1 REGION then tab: region fred defined and referenced
+PASS H1 STYLE then space after a cue is a misplaced block (refused)
+PASS H1 REGION then space after a cue is a misplaced block (refused)
+PASS H2 foo:bar loads, 3 cues
+PASS H2 foo:bar leaves settings empty
+PASS H2 unknown name next to known: known ones applied
+PASS H2 two unknown settings with the same name load
+PASS H2 Align:start (wrong case = unknown name) loads and is not applied
+PASS H2 :bar (colon first) loads, ignored
+PASS H3 empty first payload: 3 cues, indexes 1,2,3
+PASS H3 empty first payload: cue 1 has no lines, times 1..2
+PASS H3 empty first payload: other cues keep their text
+PASS H3 empty payload at end of file (single newline): 2 cues, last empty
+PASS H3 empty payload with CRLF
+PASS H3 identifier and settings kept on an empty cue
+PASS K plain 3-cue file loads
+PASS K STYLE exact still loads
+PASS K STYLEX is not a style block (refused)
+PASS K REGIONX is not a region block (refused)
+PASS K align:middle stays refused
+PASS K size:100 stays refused
+PASS K size:101% stays refused
+PASS K line:150% stays refused
+PASS K position:50 stays refused
+PASS K vertical:foo stays refused
+PASS K align: (empty value) stays refused
+PASS K foo (no colon) stays refused
+PASS K duplicate align stays refused
+PASS K region:nosuch stays refused (M43, undecided)
+PASS K text-only block (no timing) stays refused
+PASS K end equal to start stays refused
+PASS K arrow inside payload stays refused
+PASS K NOTE block still skipped
+SUMMARY H1 pass=12 fail=0 | H2 pass=6 fail=0 | H3 pass=6 fail=0 | K pass=18 fail=0
+exit 0

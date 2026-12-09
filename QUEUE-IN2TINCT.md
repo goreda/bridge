@@ -159,3 +159,7 @@ Issued 2026-12-06 20:35: in2-4 (was P4), in2-5, in2-6 (was P5), see the dia-2026
 | 40 | in2-105 | fix card stale comments in the stacked module (not counted by C9; block dia-20261209-0040) | packets/dia-20261207-1415/in2-105/TASK.md |
 | 41 | in2-106 | options table region references D3 (not counted by C9) | packets/dia-20261207-1415/in2-106/TASK.md |
 | 42 | in2-107 | options table carry or drop cue settings D5 (not counted by C9) | packets/dia-20261207-1415/in2-107/TASK.md |
+| returned H-0899, H-0900, H-0901 | in2-105, in2-106, in2-107 | see returns/DESK-DECISIONS-20261209-0900.md | |
+| 43 | in2-108 | check card dead error cases (not counted by C9; block dia-20261209-0040) | packets/dia-20261207-1415/in2-108/TASK.md |
+| 44 | in2-109 | fix card SubtitleCue header comment (not counted by C9) | packets/dia-20261207-1415/in2-109/TASK.md |
+| 45 | in2-110 | plan card option E3 build (not counted by C9) | packets/dia-20261207-1415/in2-110/TASK.md |
