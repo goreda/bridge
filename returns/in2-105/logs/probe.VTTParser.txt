@@ -1,0 +1,8 @@
+P1 STYLE+space block LOAD cues=1 lines0=[1] skipped=["style"] ids=["nil"]
+P2 STYLE+tab block LOAD cues=1 lines0=[1] skipped=["style"] ids=["nil"]
+P3 STYLE foo (id) LOAD cues=1 lines0=[1] skipped=[] ids=["STYLE foo"]
+P4 STYLE alone LOAD cues=1 lines0=[1] skipped=["style"] ids=["nil"]
+P5 REGION+space LOAD cues=1 lines0=[1] skipped=[] ids=["nil"]
+P6 REGION foo (id) LOAD cues=1 lines0=[1] skipped=[] ids=["REGION foo"]
+P7 cue no text LOAD cues=2 lines0=[0, 1] skipped=[] ids=["nil", "nil"]
+P8 cue no text last LOAD cues=1 lines0=[0] skipped=[] ids=["nil"]

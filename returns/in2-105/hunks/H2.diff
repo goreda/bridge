@@ -1,0 +1,11 @@
+--- a/VTTParser.swift
++++ b/VTTParser.swift
+@@ -14,7 +14,7 @@
+ ///   cue blocks. STYLE/REGION after the first cue refuse.
+ /// - Cue: optional identifier line (must not contain "-->"), timing line
+ ///   "start --> end [settings]" (separator: whitespace, "-->", whitespace),
+-///   one or more text lines (no "-->"), kept verbatim (inline tags untouched).
++///   zero or more text lines (no "-->"; none gives lines == []), kept verbatim (tags untouched).
+ /// - Timestamps: [hh:]mm:ss.ttt, hours >= 2 digits, mm/ss two digits < 60,
+ ///   milliseconds exactly three digits, "." only. end must be > start.
+ /// - Settings: vertical, line, position, size, align, region. Cue settings skip unknown names
