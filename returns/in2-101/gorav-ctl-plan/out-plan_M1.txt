@@ -1,0 +1,45 @@
+PASS: contentID deterministic
+PASS: contentID changes on text change
+PASS: contentID changes on timing change
+PASS: contentID changes on style association change
+PASS: contentID changes on style table change
+PASS: contentID changes on override findings
+PASS: contentID changes on skipped-style findings
+PASS: line-count boundary unambiguous (ab vs a|b)
+PASS: embedded NUL changes identity
+PASS: style field boundary unambiguous (ab+c vs a+bc)
+PASS: fontSize 1e-9 difference changes identity (no rounding collapse)
+PASS: PlayRes presence changes identity
+PASS: PlayRes value change changes identity
+PASS: PlayRes per-axis presence changes identity
+PASS: nil vs empty styleName are distinct identities
+PASS: A->B->A: contentID returns (identity, not freshness)
+PASS: A->B->A: generation advanced
+PASS: A->B->A: full revision pair never reused
+PASS: generation strictly monotonic
+PASS: generation reaches max
+PASS: exhaustion throws typed refusal
+PASS: no wrap: counter stays at max after refusal
+PASS: plan carries PlayRes
+PASS: srt plan has no PlayRes
+PASS: plan contentID matches compute
+PASS: gap -> empty with plan revision
+PASS: active cue with plan revision, no suppression
+PASS: end is exclusive at plan level
+PASS: HDR -> typed refusal with plan revision
+PASS: HDR refusal even in gaps (no misrender)
+PASS: three-way overlap: latest-starting wins, suppressed [1,2] sorted
+PASS: two-way overlap: suppressed [1]
+PASS: single coverage: no suppressed indices
+PASS: equal-start tie: first in track order wins
+PASS: pts == start inclusive (half-open [start,end))
+PASS: duplicate cue indices -> typed finding; shared-index suppression visibly ambiguous
+PASS: absent PlayRes -> declared default 384x288
+PASS: usedDefaultPlayRes true when absent
+PASS: raw PlayRes used when present, flag false
+PASS: presenter echo carries generation only
+PASS: echo changes across reissue (same content, new generation)
+PASS: SP-TRAP: non-finite/unrepresentable cue times hash distinctly, no trap
+PASS: SP-TRAP: distinct huge magnitudes keep distinct identities
+PASS: SP-TRAP: -0.0 and +0.0 keep the same millisecond identity
+ALL_CHECKS_PASS

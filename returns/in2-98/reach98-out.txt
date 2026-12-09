@@ -1,0 +1,9 @@
+R1 ASS text \N only: [["", ""]]
+R2 ASS text {\b1} only: REFUSE overrideOnlyText(line: 10)
+R3 ASS text {\b1}a\N\Nb: [["a", "", "b"]]
+R4 ASS text spaces only: REFUSE missingText(line: 10)
+R5 SRT line of spaces then text: REFUSE missingText(line: 3)
+R6 SRT empty payload: REFUSE missingText(line: 3)
+R7 VTT empty payload: [[], ["x"]]
+R8 VTT spaces-only payload line: [["   "], ["x"]]
+R9 VTT tab-only payload line: [["\t"]]

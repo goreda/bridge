@@ -1,0 +1,11 @@
+--- a/subtitle-tests/ASSTests.swift
++++ b/subtitle-tests/ASSTests.swift
+@@ -6,7 +6,7 @@
+ // refusals only. Convention: ALL_CHECKS_PASS on success, exit 0/1.
+ @main
+ struct ASSTests {
+-    static var failures = 0
++    nonisolated(unsafe) static var failures = 0
+     static func log(_ m: String) { FileHandle.standardError.write(Data((m + "\n").utf8)) }
+     static func expect(_ c: Bool, _ m: String) { if !c { failures += 1; log("FAIL \(m)") } }
+ 

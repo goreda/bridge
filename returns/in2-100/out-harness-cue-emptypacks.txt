@@ -1,0 +1,4 @@
+sidecar-fixture-rows: 0 PASS, 0 FAIL
+cue-batch-fixture-rows: 0 PASS, 0 FAIL
+cue-output-tests: 74 PASS, 0 FAIL
+exit=0

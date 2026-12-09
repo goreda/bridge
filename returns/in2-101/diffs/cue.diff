@@ -1,0 +1,75 @@
+--- a/cue-output-tests/main.swift
++++ b/cue-output-tests/main.swift
+@@ -5,7 +5,7 @@
+ // Witness for row 195b-56: emit-on-change, appear/disappear ordering, both
+ // slots, session fencing, non-finite clock skip, reset without leak, counters.
+ 
+-var passed = 0, failed = 0
++nonisolated(unsafe) var passed = 0, failed = 0
+ func check(_ label: String, _ ok: Bool) { if ok { passed += 1 } else { failed += 1; print("FAIL \(label)") } }
+ 
+ func track(_ id: UInt64 = 1) -> SubtitleTrack.Track {
+@@ -15,11 +15,11 @@
+         styles: [], unsupportedOverrides: [], skippedStyles: [], playResX: nil, playResY: nil)
+ }
+ 
+-var ctl = SubtitleController()
++nonisolated(unsafe) var ctl = SubtitleController()
+ ctl.selectPrimary(track())
+ 
+ // T1: first appearance emits appeared with the cue
+-var out = SubtitleCueOutput(session: 7)
++nonisolated(unsafe) var out = SubtitleCueOutput(session: 7)
+ let e1 = out.sample(session: 7, clock: 2.0, controller: ctl)
+ if case .appeared(let slot, let id, let cue)? = e1.first, e1.count == 1 {
+     check("T1-appeared", slot == .primary && id.cueIndex == 0 && cue.text == "first")
+@@ -55,8 +55,8 @@
+                SubtitleCue(index: 1, startSeconds: 2, endSeconds: 4, lines: ["b"])],
+         styles: [], unsupportedOverrides: [], skippedStyles: [], playResX: nil, playResY: nil)
+ }
+-var ctl2 = SubtitleController(); ctl2.selectPrimary(track2())
+-var out2 = SubtitleCueOutput(session: 7)
++nonisolated(unsafe) var ctl2 = SubtitleController(); ctl2.selectPrimary(track2())
++nonisolated(unsafe) var out2 = SubtitleCueOutput(session: 7)
+ _ = out2.sample(session: 7, clock: 1.0, controller: ctl2)
+ let e7 = out2.sample(session: 7, clock: 3.0, controller: ctl2)
+ check("T7-order", e7.count == 2)
+@@ -83,8 +83,8 @@
+ if case .appeared(_, let id, _)? = e10.first { check("T10-id", id.cueIndex == 1) } else { check("T10-id", false) }
+ 
+ // T11: secondary slot independent
+-var ctl3 = SubtitleController(); ctl3.selectPrimary(track()); ctl3.selectSecondary(track2())
+-var out3 = SubtitleCueOutput(session: 7)
++nonisolated(unsafe) var ctl3 = SubtitleController(); ctl3.selectPrimary(track()); ctl3.selectSecondary(track2())
++nonisolated(unsafe) var out3 = SubtitleCueOutput(session: 7)
+ let e11 = out3.sample(session: 7, clock: 1.5, controller: ctl3)
+ check("T11-both-slots", e11.count == 2)
+ check("T11-slots", e11.contains { if case .appeared(let s, _, _) = $0 { return s == .primary } else { return false } }
+@@ -97,11 +97,11 @@
+ 
+ // Session delivery uses the same PlayheadTracker as the real embedded observer,
+ // not a free-running wall timer or a fake cue timestamp.
+-var live = SubtitleCueProducer(session: 71)
+-var render = SubtitleCueConsumer(session: 71)
+-var controller = SubtitleController(); controller.selectPrimary(track()); controller.selectSecondary(track())
++nonisolated(unsafe) var live = SubtitleCueProducer(session: 71)
++nonisolated(unsafe) var render = SubtitleCueConsumer(session: 71)
++nonisolated(unsafe) var controller = SubtitleController(); controller.selectPrimary(track()); controller.selectSecondary(track())
+ controller.setDelay(0.5, slot: .secondary)
+-var clock = PlayheadTracker()
++nonisolated(unsafe) var clock = PlayheadTracker()
+ check("D1-no-anchor-no-time", clock.read(clockNow: 100, durationSeconds: nil) == nil)
+ _ = clock.firstFrame(anchor: 1.1, clockNow: 100, generation: clock.generation)
+ let firstBatch = live.sample(session: 71, generation: 0, filmTime: clock.read(clockNow: 100, durationSeconds: nil)!, controller: controller)!
+@@ -134,9 +134,9 @@
+ check("D16-close-clear-delivery", closed.closed && render.consume(closed) && render.primary == nil && render.secondary == nil)
+ check("D17-producer-sealed", live.sample(session: 71, generation: 2, filmTime: 2, controller: controller) == nil && live.advance() == nil && live.close() == nil)
+ check("D18-consumer-sealed", !render.consume(reselected) && !render.consume(closed))
+-var freshRender = SubtitleCueConsumer(session: 72)
++nonisolated(unsafe) var freshRender = SubtitleCueConsumer(session: 72)
+ check("D19-consumer-other-session", !freshRender.consume(firstBatch))
+-var fence = SubtitleCueConsumer(session: 71)
++nonisolated(unsafe) var fence = SubtitleCueConsumer(session: 71)
+ let unannounced = SubtitleCueBatch(session: 71, generation: 4, sequence: 99, reset: false, events: firstBatch.events)
+ check("D20-future-needs-reset", !fence.consume(unannounced))
+ let emptyReset = SubtitleCueBatch(session: 71, generation: 4, sequence: 100, reset: true, events: [])
