@@ -6,8 +6,8 @@ Every card carries: full run requested by architect block dia-20261207-1415, for
 
 | Rank | Row | What | Packet |
 | --- | --- | --- | --- |
-| 1 | 1ns-182 | test-first host for the WireDefaults wiring (in2 runs it against in2-157) | packets/dia-20261207-1415/1ns-182/TASK.md |
-| 2 | 1ns-183 | test-first host for the crop wiring (in2 runs it against in2-158) | packets/dia-20261207-1415/1ns-183/TASK.md |
+| 1 | 1ns-190 | standalone harness for LabVobSubDecoder | packets/dia-20261207-1415/1ns-190/TASK.md |
+| 2 | 1ns-191 | standalone harness for LabMarginOracle | packets/dia-20261207-1415/1ns-191/TASK.md |
 | 3 | 1ns-184 | lab-made fixtures for vtt-parser-tests (kits/vtt-fixtures) | packets/dia-20261207-1415/1ns-184/TASK.md |
 | 4 | 1ns-185 | lab-made fixtures for cue-output-tests (kits/sidecar-fixtures, kits/cue-batch-fixtures) | packets/dia-20261207-1415/1ns-185/TASK.md |
 | 5 | 1ns-186 | standalone harness for LabPTSDuration | packets/dia-20261207-1415/1ns-186/TASK.md |
@@ -177,3 +177,5 @@ Queue rule (desk, replaced by block dia-20261207-2335 item 9, 2026-12-07 23:35):
 | 1ns-156 | returned G1150; integrated, see returns/DESK-DECISIONS-20261209-1200.md | |
 | 1ns-157 | open (cut 2026-12-09 12:15, block dia-20261209-0040); 1ns-152 and 1ns-155 still open | packets/dia-20261207-1415/ |
 | 1ns-152, 1ns-155 | closed 2026-12-09 18:20 by the desk, no return (block dia-20261209-1800 B4) | |
+
+Withdrawn 2026-12-10 02:50: 1ns-182 and 1ns-183 (their in2 cards 157, 158 went to the gor lane under block dia-20261210-0100 B4).
