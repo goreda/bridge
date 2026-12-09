@@ -1,0 +1,13 @@
+PASS D1 noSidecars select(.auto, [])
+PASS D2 noSidecars select(.tag en, [])
+PASS D3 noSidecars selectPreferred([en], [])
+PASS D4 requestedTagAbsent select(.tag de, [en, tr])
+PASS D5 tag match is case-insensitive (control)
+PASS D6 requestedTagAbsent select(.tag en, [exact only])
+PASS D7 selectPreferred with no matching tag falls back to auto (control)
+PASS D8 duplicateTag select(.tag en, [en.srt, en.ass])
+PASS D9 duplicateTag before any selector, select(.auto, [en, EN])
+PASS D10 duplicateTag even when asked tag is not the duplicate
+PASS D11 duplicateTag selectPreferred([tr], [en, en])
+subtitle-sidecar-plan-tests: all pass
+exit 0

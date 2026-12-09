@@ -1,0 +1,26 @@
+--- a/after-in2-112-expect-rows.txt
++++ b/after-expect-rows.txt
+@@ -1,16 +1,16 @@
+-p-h1-style-space	in2-89 H1	err:badTimingLine@4
+-p-h1-style-tab	in2-89 H1	err:badTimingLine@4
+-p-h1-region-space	in2-89 H1	err:badTimingLine@4
++p-h1-style-space	in2-89 H1	ok:3
++p-h1-style-tab	in2-89 H1	ok:3
++p-h1-region-space	in2-89 H1	ok:3
+ p-h1-stylex-still-not-a-block	in2-89 H1 (K)	err:badTimingLine@4
+-p-h1-region-space-after-cue	in2-89 H1 (K)	err:badTimingLine@7
+-p-h2-unknown-cue-setting	in2-89 H2	err:badSetting@3
+-p-h2-empty-name	in2-89 H2	err:badSetting@3
++p-h1-region-space-after-cue	in2-89 H1 (K)	err:misplacedBlock@6
++p-h2-unknown-cue-setting	in2-89 H2	ok:3
++p-h2-empty-name	in2-89 H2	ok:3
+ p-h2-known-bad-value-still-refused	in2-89 H2 (K)	err:badSetting@3
+ p-h3-empty-payload-first	in2-89 H3	ok:3
+ p-h3-empty-payload-last-with-lf	in2-89 H3	ok:3
+ p-h3-empty-payload-last-no-newline	in2-89 H3	ok:3
+ p-h3-empty-payload-crlf	in2-89 H3	ok:2
+-p-92-region-lines-zero	in2-92	err:badRegion@4
++p-92-region-lines-zero	in2-92	ok:1
+ p-92-region-lines-3	in2-92 (K)	ok:1
+ p-92-region-lines-negative	in2-92 (K)	err:badRegion@4
+ p-92-region-lines-overflow	in2-92 / in2-97 (open)	err:badRegion@4

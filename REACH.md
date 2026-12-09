@@ -274,3 +274,8 @@ No row is marked rejected. Superseded: in2-1 r1, in2-2 v1 (rejected in 1ns-1 as 
 | 1ns-148 SECOND-READER-IN2-111 | 1ns | yes (returns-1ns-148.tgz sha256 99e1cdc2... verified, G1144) | integrate as a review: 20 rows not 19 | none |
 | 1ns-149 G017-STEPS-NEEDS | 1ns | yes (returns-1ns-149.tgz sha256 effae2da... verified, G1145) | integrate as a plan note: steps 2 to 9 need a Mac and the product decoder | Mac and product decoder run |
 | 1ns-150 G017-CUES-SECOND-PASS | 1ns | yes (returns-1ns-150.tgz sha256 fa03eae5... verified, G1146) | integrate as a measurement: second method agrees | none |
+| in2-115 STALE-ROWS-ALIGNED | in2 | yes (data: href 2,143 B sha256 ce235300..., SHA256SUMS OK, no archive sha on the page entry, H-0909) | integrate as a fix proposal: whole file equals observed, desk chain cmp equal | none |
+| in2-116 E3C-HASH-VARIANTS | in2 | yes (data: href 8,503 B sha256 ab6c3781..., SHA256SUMS OK, H-0910) | integrate as an options result, no pick (D5) | owner pick |
+| in2-117 SIDECAR-PLAN-TEST-FILE | in2 | yes (data: href 13,928 B sha256 7a220ac7..., SHA256SUMS OK, H-0911) | integrate as a check result: 11 rows, new target, desk Package diff forward cmp equal | none |
+| 1ns-151 SECOND-READER-IN2-112-113 | 1ns | yes (returns-1ns-151.tgz sha256 62104124... verified, G1147) | integrate as a review: no defect, gaps named | none |
+| 1ns-153 G017-MAC-RUN-SHEET | 1ns | yes (returns-1ns-153.tgz sha256 013a83a6... verified, G1148) | integrate as a plan: Mac run sheet for steps 2 to 9, nothing run | Mac and product decoder run |

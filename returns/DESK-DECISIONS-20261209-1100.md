@@ -1,0 +1,13 @@
+# Desk decision, in2-115 (H-0909), in2-116 (H-0910), in2-117 (H-0911), 1ns-151 (G1147), 1ns-153 (G1148). Decision only; goreda integrates.
+Mirror: returns/in2-115, in2-116, in2-117, 1ns-151, 1ns-153. 1ns bytes and sha256 equal the page text (1ns-151 1,877 B 62104124...; 1ns-153 2,148 B 013a83a6...). The in2 returns give no archive sha on the page entries (returns/in2-117/DESK-NOTE.txt); SHA256SUMS by the desk: all OK. 1ns-152 has not returned yet.
+
+| Row | Decision | Notes |
+| --- | --- | --- |
+| in2-115 (remaining stale rows) | INTEGRATE as a fix proposal | Seven more rows of the in2-100 expectation file aligned to the observed result; the whole file now equals observed-M2-today.txt (19 rows). Desk: in2-112.diff then in2-115.diff forward on the before file equals the after file and equals the observed file (cmp). Same judgment call as in2-112 (no expect.tsv in the pack; the out-shapes M0 file is taken as the expectation file), still unconfirmed. Rows for in2-97 (region unknown name, lines overflow) change if goreda picks an option. |
+| in2-116 (E3c hash variants) | INTEGRATE as an options result, no pick (D5) | Hashing the region line number makes ids move when a NOTE block is added before the REGION; hashing region values makes ids move when a value is edited even if no cue uses the region. SRT, ASS and no-region ids equal the base in all variants. Not re-run by the desk. |
+| in2-117 (sidecar plan test file and Package target) | INTEGRATE as a check result (tests only) | D1 to D11 as their own test file with no mutable global (builds in Swift 5 and 6 modes, 11 PASS), one new Package target; a negative control fails. Desk: Package.swift.diff forward on snapshots/LATEST/gorav/Package.swift equals the after file (cmp). Land this or the in2-114 controller rows, not both. |
+| 1ns-151 (second reader in2-112, in2-113) | INTEGRATE as a review | Diff, id table and byte-equalities all verify. Gaps named: no row shows id order sensitivity or line independence (card in2-118); R3 double finding is a design question (card in2-120). |
+| 1ns-153 (Mac run sheet, G-017 steps 2 to 9) | INTEGRATE as a plan | One sheet per step: what to capture, file names, what to send back; steps 2 to 9 need a Mac and the product decoder, step 1 is a product-tree read. Line numbers come from the lab's reading of the runbook; nothing run, not checked by the desk against product code. |
+
+Cards: in2-118 (check: E3c order and line independence), in2-119 (fix: Swift 5 expectation copy), in2-120 (plan: double finding options); 1ns-154 (second reader in2-115/116), 1ns-155 (second reader in2-117). 1ns-152 is still open. Open: in2 3 of 3, 1ns 3 of 3. Not counted by C9.
+Not run by the desk: Swift, macOS, PyAV, ffmpeg.

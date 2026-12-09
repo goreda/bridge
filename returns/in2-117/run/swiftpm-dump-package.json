@@ -1,0 +1,4475 @@
+{
+  "cLanguageStandard" : null,
+  "cxxLanguageStandard" : null,
+  "dependencies" : [
+
+  ],
+  "name" : "GorAVDecoderOnlyCandidate",
+  "packageKind" : {
+    "root" : [
+      "/tmp/pk"
+    ]
+  },
+  "pkgConfig" : null,
+  "platforms" : [
+    {
+      "options" : [
+
+      ],
+      "platformName" : "macos",
+      "version" : "13.0"
+    }
+  ],
+  "products" : [
+    {
+      "name" : "StereoLookNativeContract",
+      "targets" : [
+        "StereoLookNativeContract"
+      ],
+      "type" : {
+        "library" : [
+          "automatic"
+        ]
+      }
+    },
+    {
+      "name" : "frame-lease-tests",
+      "targets" : [
+        "frame-lease-tests"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "audio-interrupt-tests",
+      "targets" : [
+        "audio-interrupt-tests"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "audio-continuity-tests",
+      "targets" : [
+        "audio-continuity-tests"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "codec-decode-matrix-tests",
+      "targets" : [
+        "codec-decode-matrix-tests"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "cue-output-tests",
+      "targets" : [
+        "cue-output-tests"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "render-graph-tests",
+      "targets" : [
+        "render-graph-tests"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "hdr-presenter-tests",
+      "targets" : [
+        "hdr-presenter-tests"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "decoder-inventory-tests",
+      "targets" : [
+        "decoder-inventory-tests"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "color-stage-tests",
+      "targets" : [
+        "color-stage-tests"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "crop-tests",
+      "targets" : [
+        "crop-tests"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "frame-tap-tests",
+      "targets" : [
+        "frame-tap-tests"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "media-inventory-tests",
+      "targets" : [
+        "media-inventory-tests"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "remote-source-tests",
+      "targets" : [
+        "remote-source-tests"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "prepared-shot-tests",
+      "targets" : [
+        "prepared-shot-tests"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "hosttransform-tests",
+      "targets" : [
+        "hosttransform-tests"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "timepos-tests",
+      "targets" : [
+        "timepos-tests"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "timepos-vector-tests",
+      "targets" : [
+        "timepos-vector-tests"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "controlbus-tests",
+      "targets" : [
+        "controlbus-tests"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "gorav-probe",
+      "targets" : [
+        "gorav-probe"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "BridgeVTDecode",
+      "targets" : [
+        "BridgeVTDecode"
+      ],
+      "type" : {
+        "library" : [
+          "automatic"
+        ]
+      }
+    },
+    {
+      "name" : "AudioMasterScheduler",
+      "targets" : [
+        "AudioMasterScheduler"
+      ],
+      "type" : {
+        "library" : [
+          "automatic"
+        ]
+      }
+    },
+    {
+      "name" : "gorav-sink-check",
+      "targets" : [
+        "gorav-sink-check"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "gorav-first-frame",
+      "targets" : [
+        "gorav-first-frame"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "refusal-tests",
+      "targets" : [
+        "refusal-tests"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "playback-test",
+      "targets" : [
+        "playback-test"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "audio-test",
+      "targets" : [
+        "audio-test"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "seek-test",
+      "targets" : [
+        "seek-test"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "audio-refusal-tests",
+      "targets" : [
+        "audio-refusal-tests"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "video-refusal-tests",
+      "targets" : [
+        "video-refusal-tests"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "coexist-test",
+      "targets" : [
+        "coexist-test"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "isolation-test",
+      "targets" : [
+        "isolation-test"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "trace-dump",
+      "targets" : [
+        "trace-dump"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "core-seek-tests",
+      "targets" : [
+        "core-seek-tests"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "real-seek-tests",
+      "targets" : [
+        "real-seek-tests"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "seek-ring-reset-tests",
+      "targets" : [
+        "seek-ring-reset-tests"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "seek-pacing-tests",
+      "targets" : [
+        "seek-pacing-tests"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "seek-composition-tests",
+      "targets" : [
+        "seek-composition-tests"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "audio-seek-tests",
+      "targets" : [
+        "audio-seek-tests"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "audio-baseline-tests",
+      "targets" : [
+        "audio-baseline-tests"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "demux-parity-tests",
+      "targets" : [
+        "demux-parity-tests"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "seek-contract-tests",
+      "targets" : [
+        "seek-contract-tests"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "adversarial-seek-tests",
+      "targets" : [
+        "adversarial-seek-tests"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "shell-seek-bridge-tests",
+      "targets" : [
+        "shell-seek-bridge-tests"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "k9-adversarial",
+      "targets" : [
+        "k9-adversarial"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "shell-mac-test",
+      "targets" : [
+        "shell-mac-test"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "frame-dump",
+      "targets" : [
+        "frame-dump"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "gorav-play",
+      "targets" : [
+        "gorav-play"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "l4-hwdecode-tests",
+      "targets" : [
+        "l4-hwdecode-tests"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "timing-ledger-tests",
+      "targets" : [
+        "timing-ledger-tests"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "race-witness-tests",
+      "targets" : [
+        "race-witness-tests"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "gorav-metal-check",
+      "targets" : [
+        "gorav-metal-check"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "GorAVFFmpegAdapter",
+      "targets" : [
+        "GorAVFFmpegAdapter"
+      ],
+      "type" : {
+        "library" : [
+          "automatic"
+        ]
+      }
+    },
+    {
+      "name" : "GorAVAudioClockSwift",
+      "targets" : [
+        "GorAVAudioClockSwift"
+      ],
+      "type" : {
+        "library" : [
+          "automatic"
+        ]
+      }
+    },
+    {
+      "name" : "GorAVSubtitles",
+      "targets" : [
+        "GorAVSubtitles"
+      ],
+      "type" : {
+        "library" : [
+          "automatic"
+        ]
+      }
+    },
+    {
+      "name" : "subtitle-srt-tests",
+      "targets" : [
+        "subtitle-srt-tests"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "vtt-parser-tests",
+      "targets" : [
+        "vtt-parser-tests"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "l3-convert-matrix-tests",
+      "targets" : [
+        "l3-convert-matrix-tests"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "avsync-golden-tests",
+      "targets" : [
+        "avsync-golden-tests"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "transport-vector-tests",
+      "targets" : [
+        "transport-vector-tests"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "subtitle-ass-tests",
+      "targets" : [
+        "subtitle-ass-tests"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "subtitle-track-tests",
+      "targets" : [
+        "subtitle-track-tests"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "GorAVEmbeddedShell",
+      "targets" : [
+        "GorAVEmbeddedShell"
+      ],
+      "type" : {
+        "library" : [
+          "automatic"
+        ]
+      }
+    },
+    {
+      "name" : "admission-tests",
+      "targets" : [
+        "admission-tests"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "session-venue-tests",
+      "targets" : [
+        "session-venue-tests"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "b-gate-tests",
+      "targets" : [
+        "b-gate-tests"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "seek-restart-probe",
+      "targets" : [
+        "seek-restart-probe"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "e1-shapes-tests",
+      "targets" : [
+        "e1-shapes-tests"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "parity-pixel-tests",
+      "targets" : [
+        "parity-pixel-tests"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    },
+    {
+      "name" : "untagged-color-tests",
+      "targets" : [
+        "untagged-color-tests"
+      ],
+      "type" : {
+        "executable" : null
+      }
+    }
+  ],
+  "providers" : null,
+  "swiftLanguageVersions" : null,
+  "targets" : [
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVCore",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+        "run-portable.sh"
+      ],
+      "name" : "open-intent-dispatch-tests",
+      "packageAccess" : true,
+      "path" : "Tests/OpenIntentDispatch",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        },
+        {
+          "target" : [
+            "GorAVMetalPresenter",
+            {
+              "platformNames" : [
+                "macos"
+              ]
+            }
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "PhotonPresenterProducerTests",
+      "packageAccess" : true,
+      "path" : "Tests/PhotonPresenterProducerTests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "test"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVFFmpegAdapter",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "CFFmpeg",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+        "run-portable.sh"
+      ],
+      "name" : "vt-public-producer-tests",
+      "packageAccess" : true,
+      "path" : "Tests/VTPublicProducer",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "sources" : [
+        "ProducerTests.swift",
+        "NativeTests.swift"
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVMetalPresenter",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+        "run-portable.sh"
+      ],
+      "name" : "vt-producer-tests",
+      "packageAccess" : true,
+      "path" : "Tests/VTProducer",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "sources" : [
+        "VTProducerTests.swift",
+        "NativeTests.swift"
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVMetalPresenter",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVSubtitles",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "n6-native-tests",
+      "packageAccess" : true,
+      "path" : "Sources/n6-native-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "uniform-packing-tests",
+      "packageAccess" : true,
+      "path" : "Sources/uniform-packing-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVFFmpegAdapter",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVNativeProbeKit",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "CFFmpeg",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "active-transport-tests",
+      "packageAccess" : true,
+      "path" : "Sources/active-transport-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVNativeProbeKit",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVCore",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "frame-lease-tests",
+      "packageAccess" : true,
+      "path" : "Sources/frame-lease-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVFFmpegAdapter",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "audio-interrupt-tests",
+      "packageAccess" : true,
+      "path" : "Sources/audio-interrupt-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVFFmpegAdapter",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVNativeProbeKit",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "audio-continuity-tests",
+      "packageAccess" : true,
+      "path" : "Sources/audio-continuity-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVNativeProbeKit",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVFFmpegAdapter",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVSeekComposition",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "codec-decode-matrix-tests",
+      "packageAccess" : true,
+      "path" : "Sources/codec-decode-matrix-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVSubtitles",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "cue-output-tests",
+      "packageAccess" : true,
+      "path" : "Sources/cue-output-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVNativeProbeKit",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "render-graph-tests",
+      "packageAccess" : true,
+      "path" : "Sources/render-graph-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVMetalPresenter",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "photon-measurement-tests",
+      "packageAccess" : true,
+      "path" : "Sources/photon-measurement-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "photon-admission-tests",
+      "packageAccess" : true,
+      "path" : "Sources/photon-admission-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "chrome-state-tests",
+      "packageAccess" : true,
+      "path" : "Sources/chrome-state-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "hud-state-tests",
+      "packageAccess" : true,
+      "path" : "Sources/hud-state-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "live-control-tests",
+      "packageAccess" : true,
+      "path" : "Sources/live-control-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "photon-sharp-tests",
+      "packageAccess" : true,
+      "path" : "Sources/photon-sharp-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVMetalPresenter",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "hdr-presenter-tests",
+      "packageAccess" : true,
+      "path" : "Sources/hdr-presenter-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVFFmpegAdapter",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVCore",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "decoder-lifetime-tests",
+      "packageAccess" : true,
+      "path" : "Sources/decoder-lifetime-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "decoder-inventory-tests",
+      "packageAccess" : true,
+      "path" : "Sources/decoder-inventory-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "PreparedVideoSwapTests",
+      "packageAccess" : true,
+      "path" : "Tests/PreparedVideoSwapTests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "test"
+    },
+    {
+      "dependencies" : [
+        {
+          "target" : [
+            "GorAVEmbeddedShell",
+            {
+              "platformNames" : [
+                "macos"
+              ]
+            }
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVNativeProbeKit",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "EmbeddedPreparedShotTests",
+      "packageAccess" : true,
+      "path" : "Tests/EmbeddedPreparedShotTests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "test"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "color-stage-tests",
+      "packageAccess" : true,
+      "path" : "Sources/color-stage-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVNativeProbeKit",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "crop-tests",
+      "packageAccess" : true,
+      "path" : "Sources/crop-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVNativeProbeKit",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "frame-tap-tests",
+      "packageAccess" : true,
+      "path" : "Sources/frame-tap-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVFFmpegAdapter",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "active-media-inventory-tests",
+      "packageAccess" : true,
+      "path" : "Sources/active-media-inventory-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVFFmpegAdapter",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "media-inventory-tests",
+      "packageAccess" : true,
+      "path" : "Sources/media-inventory-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVFFmpegAdapter",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "video-remote-open-tests",
+      "packageAccess" : true,
+      "path" : "Sources/video-remote-open-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVFFmpegAdapter",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "remote-source-tests",
+      "packageAccess" : true,
+      "path" : "Sources/remote-source-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVSubtitles",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "subtitle-controller-tests",
+      "packageAccess" : true,
+      "path" : "Sources/subtitle-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "sources" : [
+        "SubtitleControllerTests.swift"
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "prepared-shot-tests",
+      "packageAccess" : true,
+      "path" : "Sources/prepared-shot-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "hosttransform-tests",
+      "packageAccess" : true,
+      "path" : "Sources/hosttransform-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "timepos-tests",
+      "packageAccess" : true,
+      "path" : "Sources/timepos-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "timepos-vector-tests",
+      "packageAccess" : true,
+      "path" : "Sources/timepos-vector-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "controlbus-tests",
+      "packageAccess" : true,
+      "path" : "Sources/controlbus-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "BridgeDemux",
+      "packageAccess" : true,
+      "path" : "Tests/labs/p-a1-r2/Sources/BridgeDemux",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "regular"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "BridgeDemux",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "BridgeVTDecode",
+      "packageAccess" : true,
+      "path" : "Sources/BridgeVTDecode",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "regular"
+    },
+    {
+      "dependencies" : [
+
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "AudioMasterScheduler",
+      "packageAccess" : true,
+      "path" : "Sources/AudioMasterScheduler",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "regular"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "BridgeVTDecode",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "BridgeDemux",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "AudioMasterScheduler",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "EngineContractTests",
+      "packageAccess" : true,
+      "path" : "Tests/EngineContractTests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "test"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "BridgeDemux",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "AudioMasterScheduler",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "CFFmpeg",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVFFmpegAdapter",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVMetalPresenter",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "e1-headless-tests",
+      "packageAccess" : true,
+      "path" : "Sources/e1-headless-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVFFmpegAdapter",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVMacShell",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVMetalPresenter",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "e1-vt-live-gate",
+      "packageAccess" : true,
+      "path" : "Sources/e1-vt-live-gate",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVFFmpegAdapter",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "gorav-probe",
+      "packageAccess" : true,
+      "path" : "Sources/gorav-probe",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVCAtomics",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "GorAVCore",
+      "packageAccess" : true,
+      "path" : "Sources/GorAVCore",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "sources" : [
+        "Boundary.swift",
+        "AdmissionTable.swift",
+        "OpenURLRouter.swift"
+      ],
+      "type" : "regular"
+    },
+    {
+      "dependencies" : [
+
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "GorAVSubtitles",
+      "packageAccess" : true,
+      "path" : "Sources/GorAVSubtitles",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "sources" : [
+        "ASSParser.swift",
+        "SRTParser.swift",
+        "VTTParser.swift",
+        "SubtitleCue.swift",
+        "SubtitlePlan.swift",
+        "SubtitleSchedule.swift",
+        "SubtitleTrack.swift",
+        "SubtitleAutoLoad.swift",
+        "SubtitleController.swift",
+        "SubtitleCueOutput.swift",
+        "SubtitleCueDelivery.swift",
+        "SubtitleSidecarSession.swift",
+        "SubtitleSidecarPlan.swift"
+      ],
+      "type" : "regular"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVSubtitles",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "vtt-parser-tests",
+      "packageAccess" : true,
+      "path" : "Sources/vtt-parser-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "avsync-golden-tests",
+      "packageAccess" : true,
+      "path" : "Sources/avsync-golden-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "transport-vector-tests",
+      "packageAccess" : true,
+      "path" : "Sources/transport-vector-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVFFmpegAdapter",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVNativeProbeKit",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "parity-pixel-tests",
+      "packageAccess" : true,
+      "path" : "Sources/parity-pixel-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "untagged-color-tests",
+      "packageAccess" : true,
+      "path" : "Sources/untagged-color-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVFFmpegAdapter",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "l3-convert-matrix-tests",
+      "packageAccess" : true,
+      "path" : "Sources/l3-convert-matrix-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+        {
+          "kind" : {
+            "define" : {
+              "_0" : "L3_PROVIDER"
+            }
+          },
+          "tool" : "swift"
+        }
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVSubtitles",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "subtitle-srt-tests",
+      "packageAccess" : true,
+      "path" : "Sources/subtitle-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "sources" : [
+        "SRTTests.swift"
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVSubtitles",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "subtitle-ass-tests",
+      "packageAccess" : true,
+      "path" : "Sources/subtitle-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "sources" : [
+        "ASSTests.swift"
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVSubtitles",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "subtitle-track-tests",
+      "packageAccess" : true,
+      "path" : "Sources/subtitle-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "sources" : [
+        "SubtitleTrackTests.swift"
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVSubtitles",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "subtitle-plan-tests",
+      "packageAccess" : true,
+      "path" : "Sources/subtitle-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "sources" : [
+        "SubtitlePlanTests.swift"
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVSubtitles",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "subtitle-sidecar-plan-tests",
+      "packageAccess" : true,
+      "path" : "Sources/subtitle-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "sources" : [
+        "SubtitleSidecarPlanTests.swift"
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVCore",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "GorAVNativeProbeKit",
+      "packageAccess" : true,
+      "path" : "Sources/GorAVNativeProbeKit",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "sources" : [
+        "GorAVSeekContract.swift",
+        "NativeProbe.swift",
+        "LeaseTable.swift",
+        "PacketFeedMachine.swift",
+        "DemuxerPolicy.swift"
+      ],
+      "type" : "regular"
+    },
+    {
+      "dependencies" : [
+
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "CFFmpeg",
+      "packageAccess" : false,
+      "path" : "Sources/CFFmpeg",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "system"
+    },
+    {
+      "dependencies" : [
+
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "GorAVDVRPU",
+      "packageAccess" : true,
+      "path" : "Sources/GorAVDVRPU",
+      "publicHeadersPath" : "include",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "sources" : [
+        "src"
+      ],
+      "type" : "regular"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVDVRPU",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "CFFmpeg",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVFFmpegAdapter",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "GorAVDolbyVision",
+      "packageAccess" : true,
+      "path" : "Sources/GorAVDolbyVision",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "regular"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVDVRPU",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+        "swift"
+      ],
+      "name" : "dovi-selftest",
+      "packageAccess" : true,
+      "path" : "Sources/dovi-selftest",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVDVRPU",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+        "gen_ref_fields.py"
+      ],
+      "name" : "dovi-hdrtest",
+      "packageAccess" : true,
+      "path" : "Sources/dovi-hdrtest",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVDVRPU",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "dovi-vectest",
+      "packageAccess" : true,
+      "path" : "Sources/dovi-vectest",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVDVRPU",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "dovi-fuzz",
+      "packageAccess" : true,
+      "path" : "Sources/dovi-fuzz",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "CFFmpeg",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVNativeProbeKit",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "GorAVFFmpegAdapter",
+      "packageAccess" : true,
+      "path" : "Sources/GorAVFFmpegAdapter",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "sources" : [
+        "VTHardwareFrameProducer.swift",
+        "FFmpegSoftwareDecoder.swift",
+        "SnapshotInput.swift",
+        "SnapshotAVIOOwner.swift",
+        "FrameObservation.swift",
+        "FFmpegSoftwareAudioDecoder.swift",
+        "LabSwrBackendBinding.swift",
+        "L3Admission.swift",
+        "L3SampleConvert.swift",
+        "L3PixelConvert.swift",
+        "L3HardwareDecode.swift",
+        "L3AVCoordinator.swift",
+        "SourceOpenOptions.swift",
+        "MediaInventory.swift",
+        "ActiveTransportSnapshot.swift"
+      ],
+      "type" : "regular"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVFFmpegAdapter",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "CFFmpeg",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "l4-hwdecode-tests",
+      "packageAccess" : true,
+      "path" : "Sources/l4-hwdecode-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "sources" : [
+        "L4HWDecodeTests.swift"
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVFFmpegAdapter",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVNativeProbeKit",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "gorav-first-frame",
+      "packageAccess" : true,
+      "path" : "Sources/gorav-first-frame",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "sources" : [
+        "FirstFrame.swift"
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVFFmpegAdapter",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVNativeProbeKit",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "refusal-tests",
+      "packageAccess" : true,
+      "path" : "Sources/refusal-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "sources" : [
+        "RefusalTests.swift"
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVFFmpegAdapter",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVNativeProbeKit",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "playback-test",
+      "packageAccess" : true,
+      "path" : "Sources/playback-test",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "sources" : [
+        "PlaybackTest.swift"
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVFFmpegAdapter",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVNativeProbeKit",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "audio-test",
+      "packageAccess" : true,
+      "path" : "Sources/audio-test",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "sources" : [
+        "AudioTest.swift"
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVFFmpegAdapter",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVNativeProbeKit",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "seek-test",
+      "packageAccess" : true,
+      "path" : "Sources/seek-test",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "sources" : [
+        "SeekTest.swift"
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "target" : [
+            "GorAVEmbeddedShell",
+            {
+              "platformNames" : [
+                "macos"
+              ]
+            }
+          ]
+        },
+        {
+          "target" : [
+            "GorAVMetalPresenter",
+            {
+              "platformNames" : [
+                "macos"
+              ]
+            }
+          ]
+        },
+        {
+          "target" : [
+            "GorAVPlaybackCore",
+            {
+              "platformNames" : [
+                "macos"
+              ]
+            }
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "e1-shapes-tests",
+      "packageAccess" : true,
+      "path" : "Sources/e1-shapes-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVFFmpegAdapter",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVNativeProbeKit",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "seek-restart-probe",
+      "packageAccess" : true,
+      "path" : "Sources/seek-restart-probe",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "sources" : [
+        "main.swift"
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVFFmpegAdapter",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVNativeProbeKit",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "audio-refusal-tests",
+      "packageAccess" : true,
+      "path" : "Sources/audio-refusal-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "sources" : [
+        "AudioRefusalTests.swift"
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVFFmpegAdapter",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVNativeProbeKit",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "video-refusal-tests",
+      "packageAccess" : true,
+      "path" : "Sources/video-refusal-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "sources" : [
+        "VideoRefusalTests.swift"
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVFFmpegAdapter",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVNativeProbeKit",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "coexist-test",
+      "packageAccess" : true,
+      "path" : "Sources/coexist-test",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "sources" : [
+        "CoexistTest.swift"
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVFFmpegAdapter",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVNativeProbeKit",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "isolation-test",
+      "packageAccess" : true,
+      "path" : "Sources/isolation-test",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "sources" : [
+        "IsolationTest.swift"
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVFFmpegAdapter",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVNativeProbeKit",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "trace-dump",
+      "packageAccess" : true,
+      "path" : "Sources/trace-dump",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "sources" : [
+        "TraceDump.swift"
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVNativeProbeKit",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "core-seek-tests",
+      "packageAccess" : true,
+      "path" : "Sources/core-seek-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVNativeProbeKit",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVFFmpegAdapter",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "real-seek-tests",
+      "packageAccess" : true,
+      "path" : "Sources/real-seek-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "seek-ring-reset-tests",
+      "packageAccess" : true,
+      "path" : "Sources/seek-ring-reset-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVFFmpegAdapter",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVNativeProbeKit",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "GorAVSeekComposition",
+      "packageAccess" : true,
+      "path" : "Sources/GorAVSeekComposition",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "regular"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "seek-pacing-tests",
+      "packageAccess" : true,
+      "path" : "Sources/seek-pacing-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVSeekComposition",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVFFmpegAdapter",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVNativeProbeKit",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "seek-composition-tests",
+      "packageAccess" : true,
+      "path" : "Sources/seek-composition-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVFFmpegAdapter",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVNativeProbeKit",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "audio-seek-tests",
+      "packageAccess" : true,
+      "path" : "Sources/audio-seek-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "BridgeDemux",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "CFFmpeg",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "demux-parity-tests",
+      "packageAccess" : true,
+      "path" : "Sources/demux-parity-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVFFmpegAdapter",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVNativeProbeKit",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "audio-baseline-tests",
+      "packageAccess" : true,
+      "path" : "Sources/audio-baseline-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVNativeProbeKit",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVFFmpegAdapter",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "seek-contract-tests",
+      "packageAccess" : true,
+      "path" : "Sources/seek-contract-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVNativeProbeKit",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVFFmpegAdapter",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "adversarial-seek-tests",
+      "packageAccess" : true,
+      "path" : "Sources/adversarial-seek-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVNativeProbeKit",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVFFmpegAdapter",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "shell-seek-bridge-tests",
+      "packageAccess" : true,
+      "path" : "Sources/shell-seek-bridge-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "k9-adversarial",
+      "packageAccess" : true,
+      "path" : "Sources/k9-adversarial",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "sources" : [
+        "K9Adversarial.swift"
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVMacShell",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "shell-mac-test",
+      "packageAccess" : true,
+      "path" : "Sources/shell-mac-test",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "sources" : [
+        "ShellMacTest.swift"
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVFFmpegAdapter",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVNativeProbeKit",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "frame-dump",
+      "packageAccess" : true,
+      "path" : "Sources/frame-dump",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "sources" : [
+        "FrameDump.swift",
+        "ConverterVariants.swift",
+        "RawPlaneDump.swift"
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "GorAVCAtomics",
+      "packageAccess" : true,
+      "path" : "Sources/GorAVCAtomics",
+      "publicHeadersPath" : ".",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "regular"
+    },
+    {
+      "dependencies" : [
+
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "GorAVAudioClock",
+      "packageAccess" : true,
+      "path" : "Sources/GorAVAudioClock",
+      "publicHeadersPath" : "include",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "sources" : [
+        "src"
+      ],
+      "type" : "regular"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVAudioClock",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVCAtomics",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "GorAVAudioClockSwift",
+      "packageAccess" : true,
+      "path" : "Sources/GorAVAudioClockSwift",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "regular"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVCAtomics",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVNativeProbeKit",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "StereoLookNativeContract",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "GorAVPlaybackCore",
+      "packageAccess" : true,
+      "path" : "Sources/GorAVPlaybackCore",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "regular"
+    },
+    {
+      "dependencies" : [
+
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "StereoLookNativeContract",
+      "packageAccess" : true,
+      "path" : "Sources/StereoLookNativeContract",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "regular"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        },
+        {
+          "target" : [
+            "GorAVEmbeddedShell",
+            {
+              "platformNames" : [
+                "macos"
+              ]
+            }
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "session-venue-tests",
+      "packageAccess" : true,
+      "path" : "Sources/session-venue-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        },
+        {
+          "target" : [
+            "GorAVEmbeddedShell",
+            {
+              "platformNames" : [
+                "macos"
+              ]
+            }
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "b-gate-tests",
+      "packageAccess" : true,
+      "path" : "Sources/b-gate-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVAudioClockSwift",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "GorAVAudioClockTests",
+      "packageAccess" : true,
+      "path" : "Tests/GorAVAudioClockTests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "test"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "ReadinessAnchorTests",
+      "packageAccess" : true,
+      "path" : "Tests/ReadinessAnchorTests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "test"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVAudioClockSwift",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "AudioPacingTests",
+      "packageAccess" : true,
+      "path" : "Tests/AudioPacingTests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "test"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVAudioClockSwift",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "J3AudioControlTests",
+      "packageAccess" : true,
+      "path" : "Tests/J3AudioControlTests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "test"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "DecodeHeartbeatTests",
+      "packageAccess" : true,
+      "path" : "Tests/DecodeHeartbeatTests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "test"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "PlayerControlPlaneTests",
+      "packageAccess" : true,
+      "path" : "Tests/PlayerControlPlaneTests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "test"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "pause-resume-tests",
+      "packageAccess" : true,
+      "path" : "Sources/pause-resume-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "race-witness-tests",
+      "packageAccess" : true,
+      "path" : "Sources/race-witness-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVNativeProbeKit",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVFFmpegAdapter",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "admission-tests",
+      "packageAccess" : true,
+      "path" : "Sources/admission-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVCore",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "open-url-tests",
+      "packageAccess" : true,
+      "path" : "Sources/open-url-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVAudioClockSwift",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "audio-delay-tests",
+      "packageAccess" : true,
+      "path" : "Sources/audio-delay-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "window-mode-tests",
+      "packageAccess" : true,
+      "path" : "Sources/window-mode-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "observation-tests",
+      "packageAccess" : true,
+      "path" : "Sources/observation-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "timing-ledger-tests",
+      "packageAccess" : true,
+      "path" : "Sources/timing-ledger-tests",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "sources" : [
+        "TimingLedgerTests.swift",
+        "SPSCTests.swift"
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVMacShell",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "gorav-sink-check",
+      "packageAccess" : true,
+      "path" : "Sources/gorav-sink-check",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "sources" : [
+        "SinkCheck.swift"
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVMacShell",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVMetalPresenter",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "gorav-play",
+      "packageAccess" : true,
+      "path" : "Sources/gorav-play",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "sources" : [
+        "GorAVPlay.swift"
+      ],
+      "type" : "executable"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVSubtitles",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVNativeProbeKit",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVMacShell",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVMetalPresenter",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVFFmpegAdapter",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVSeekComposition",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVAudioClockSwift",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "GorAVEmbeddedShell",
+      "packageAccess" : true,
+      "path" : "Sources/GorAVEmbeddedShell",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "sources" : [
+        "GorAVEmbeddedSession.swift"
+      ],
+      "type" : "regular"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVFFmpegAdapter",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVNativeProbeKit",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVSeekComposition",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVAudioClockSwift",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "GorAVMacShell",
+      "packageAccess" : true,
+      "path" : "Sources/GorAVMacShell",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "sources" : [
+        "ShellClock.swift",
+        "DisplaySink.swift",
+        "AudioUnitSink.swift",
+        "ShellFrameSource.swift",
+        "FrameTap.swift",
+        "TappedFrameLuma.swift",
+        "WindowModeController.swift"
+      ],
+      "type" : "regular"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVMacShell",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVFFmpegAdapter",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVCore",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVSubtitles",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "GorAVMetalPresenter",
+      "packageAccess" : true,
+      "path" : "Sources/GorAVMetalPresenter/core",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "sources" : [
+        "AspectFit.swift",
+        "HDRSurfaceState.swift",
+        "MetalPresenterTelemetry.swift",
+        "SurfaceContract.swift",
+        "MetalRenderer.swift",
+        "MetalPresenter.swift",
+        "GorAVMetalShellApp.swift",
+        "StagePass.swift",
+        "CVPixelBufferTap.swift",
+        "PhotonMeasurementShader.swift",
+        "PhotonSourceMeasurementStage.swift",
+        "PhotonP22ApplyShader.swift",
+        "PhotonP22UpdateConsumer.swift",
+        "PhotonMetalEffects.swift",
+        "PhotonWorkingGraph.swift"
+      ],
+      "type" : "regular"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "GorAVMetalPresenter",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVMacShell",
+            null
+          ]
+        },
+        {
+          "byName" : [
+            "GorAVPlaybackCore",
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "gorav-metal-check",
+      "packageAccess" : true,
+      "path" : "Sources/GorAVMetalPresenter/cli",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "sources" : [
+        "MetalCheck.swift"
+      ],
+      "type" : "executable"
+    }
+  ],
+  "toolsVersion" : {
+    "_version" : "5.9.0"
+  }
+}
