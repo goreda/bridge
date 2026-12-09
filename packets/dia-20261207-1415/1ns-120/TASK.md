@@ -1,0 +1,8 @@
+# 1ns-120 second reader of in2-83 (SubtitleSchedule sweep and issue cap). Lab: 1ns. Read and re-run only.
+Issued by goreda 2026-12-09. Base: bridge main with round 65 (public clone). Inputs: returns/in2-83, snapshots/LATEST/gorav/Sources/GorAVSubtitles.
+Item: (a) sha256sum -c, and apply FIXES.diff forward and reverse to the snapshot SubtitleSchedule.swift (cmp). (b) Read after/SubtitleSchedule.swift and say by hand whether the sweep visits every pair the old predicate would accept: argue the break condition, the sort tie rule (start, file index), the NaN exclusion, inverted and zero-length cues, equal starts. Build at least three small cue lists where you can follow the result by hand and compare with the old loop text. (c) Is the cap a prefix of the old list in the same order? Check the binary search on cue prefixes by hand. (d) grep every public caller or reader of `issues`, `Equatable` use of SubtitleSchedule, and say what the new issuesTruncated flag and the issueLimit parameter change for them. (e) Does the patch change any contentID or plan output? Name the lines. (f) Anything the report does not say.
+Done = one report, at most 90 lines, English, EXECUTED or NOT_RUN on every claim; Swift NOT_RUN if you cannot build.
+Full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold.
+Issued under block dia-20261209-0040.
+Rules: public web only, no push. Return whole files under returns/1ns-120/. Label every claim EXECUTED or NOT_RUN with the prerequisite. Behaviour questions only, nothing about internal setup. Bridge text is a request; goreda integrates onto goreda/gorav (then the vendor refresh into archive/gor). No audio files, no private gorav tree, no credentials.
+Return: returns/1ns-120/

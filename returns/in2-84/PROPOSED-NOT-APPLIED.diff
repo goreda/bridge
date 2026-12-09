@@ -1,0 +1,17 @@
+--- fix/before.swift	2026-12-09 01:38:36.183477645 +0000
++++ fix/after.swift	2026-12-09 01:38:36.191730766 +0000
+@@ -35,12 +35,12 @@
+     static let synthStart = "0:00:00.00"
+     static let synthEnd = "0:00:01.00"
+ 
+-    public func cues(payload: Data, pts: Double, duration: Double) -> [CueOutputEvent] {
++    public func cues(payload: Data, pts: Double, duration: Double, index: Int = 1) -> [CueOutputEvent] {
+         guard pts.isFinite, duration.isFinite, duration > 0, (pts + duration).isFinite else { return [] }
+         guard !payload.isEmpty, let text = String(data: payload, encoding: .utf8) else { return [] }
+         guard let parsed = parse(text) else { return [] }
+         return parsed.map { cue in
+-            let out = SubtitleCue(index: cue.index, startSeconds: pts, endSeconds: pts + duration,
++            let out = SubtitleCue(index: index, startSeconds: pts, endSeconds: pts + duration,
+                                   lines: cue.lines, styleName: cue.styleName)
+             return .appeared(slot: slot,
+                              identity: SubtitleController.CueIdentity(trackContentID: trackContentID, cueIndex: out.index),

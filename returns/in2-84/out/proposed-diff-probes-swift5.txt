@@ -1,0 +1,12 @@
+srt-06fix | A, B replaces A, late disappear for A | P=bravo | OK
+srt-09fix | same text after an end, old expiry arrives | P=alpha | OK
+srt-default | default index keeps the old identity | 1 (index 3 gives 3)
+srt-1000fix | 1000 packets with a counter: distinct ids | 1000 of 1000
+ass-06fix | A, B replaces A, late disappear for A | P=bravo | OK
+ass-09fix | same text after an end, old expiry arrives | P=alpha | OK
+ass-default | default index keeps the old identity | 1 (index 3 gives 3)
+ass-1000fix | 1000 packets with a counter: distinct ids | 1000 of 1000
+vtt-06fix | A, B replaces A, late disappear for A | P=bravo | OK
+vtt-09fix | same text after an end, old expiry arrives | P=alpha | OK
+vtt-default | default index keeps the old identity | 1 (index 3 gives 3)
+vtt-1000fix | 1000 packets with a counter: distinct ids | 1000 of 1000
