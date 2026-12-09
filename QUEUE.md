@@ -130,3 +130,7 @@ Secret scan: clean.
 | in2-133 | in2 | reissue the Mac commands with the in2-131 defect fixed | packets/dia-20261207-1415/in2-133/TASK.md |
 | in2-134 | in2 | fix the wording defects found by 1ns-160 | packets/dia-20261207-1415/in2-134/TASK.md |
 | 1ns-161 | 1ns | read the unverified AppKit items of in2-131 | packets/dia-20261207-1415/1ns-161/TASK.md |
+| in2-133 MAC-COMMANDS-REISSUE | in2 | yes (data: href 4,430 B sha256 d0ae2026..., SHA256SUMS OK, H-0928) | integrate; replaces in2-130; M2 to M4 on the archive presenter copy, M2g probe for the gorav copy | Mac run |
+| in2-134 WORDING-FIXES-127-129 | in2 | yes (data: href 5,798 B sha256 bd587ffc..., SHA256SUMS OK, H-0927) | integrate; replaces in2-127 and the in2-129 SUPERSEDED list; BOM lines checked by the desk: LATEST VTTParser.swift:214, stack 2 :213 | none |
+| in2-135 | in2 | supersession index of the subtitle returns | packets/dia-20261207-1415/in2-135/TASK.md |
+| in2-136 | in2 | second reader of the in2-133 probes against the presenter sources | packets/dia-20261207-1415/in2-136/TASK.md |
