@@ -1,3 +1,6 @@
+# 1ns-152 CLOSED. Do not start.
+Closed by the desk 2026-12-09 18:20 on the architect order of block dia-20261209-1800 B4: cut 2026-12-09 10:45, resent once, no return on the 1ns page after more than seven hours. Reason: no answer. A return that arrives later is read as a late return and decided on its merits.
+
 # 1ns-152 second reader of in2-114 test diffs. Lab: 1ns.
 Issued by goreda 2026-12-09. Base: bridge main with round 77 (public clone).
 Inputs: returns/in2-114, returns/in2-111, snapshots/LATEST/gorav/Sources/subtitle-tests. Check card (parent ruling: not counted by C9). No patch to a product file.
