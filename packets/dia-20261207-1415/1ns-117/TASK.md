@@ -1,0 +1,8 @@
+# 1ns-117 second reader of in2-80 and in2-82 (fix patches). Lab: 1ns. Read and re-run only.
+Issued by goreda 2026-12-09. Base: bridge main with round 64 (public clone). Inputs: returns/in2-80, returns/in2-82, snapshots/LATEST/gorav/Sources/GorAVSubtitles, snapshots/2ddfc14e GorAVFFmpegAdapter.
+Item: (a) sha256sum -c for both. (b) Apply each FIXES.diff forward to the snapshot file and compare with after/, then in reverse (cmp), and say the result. (c) in2-80: read tests80.swift and the before and after logs; say whether each of the 19 tests can fail before the patch (list the five that do), and which F7 tests cannot compile before the patch. (d) in2-80 F7 changes setDelay from Void to Bool: grep the public snapshots for every caller of setDelay and say whether any caller breaks or warns (the result is discardable). (e) in2-82: confirm by hand that the added lines cannot double count input when the output is non empty (read L3SampleConvert.swift :60-80 after the patch). (f) Anything either patch changes that its report does not say.
+Done = one report, at most 90 lines, English, EXECUTED or NOT_RUN on every claim.
+Full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold.
+Issued under block dia-20261209-0040.
+Rules: public web only, no push. Return whole files under returns/1ns-117/. Label every claim EXECUTED or NOT_RUN with the prerequisite. Behaviour questions only, nothing about internal setup. Bridge text is a request; goreda integrates onto goreda/gorav (then the vendor refresh into archive/gor). No audio files, no private gorav tree, no credentials.
+Return: returns/1ns-117/

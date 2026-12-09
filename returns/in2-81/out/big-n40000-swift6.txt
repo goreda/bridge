@@ -1,0 +1,3 @@
+T|B01 | VTTParser.parse n=40000 (1628898 bytes) | cues=40000 | 0.346s
+T|B02 | controller.selectPrimary n=40000 (builds SubtitleSchedule) | ok | 0.926s
+T|B03 | output.sample x1000 clock sweeping all cues n=40000 | events=1999 | 0.107s

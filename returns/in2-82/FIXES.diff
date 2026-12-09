@@ -1,0 +1,15 @@
+--- a/L3SampleConvert.swift	2026-12-08 23:45:02.309854638 +0000
++++ b/L3SampleConvert.swift	2026-12-08 23:45:02.322923530 +0000
+@@ -64,6 +64,12 @@
+             return nil
+         }
+         guard outSamples > 0, let data = outData else {
++            // in2-82: the resampler consumed this frame into its delay buffer; count the input so the duration witness stays exact.
++            let consumed = Int64(frame.pointee.nb_samples)
++            if consumed > 0 {
++                inputSamples += consumed
++                inputSamplesByRate[Int(frame.pointee.sample_rate), default: 0] += consumed
++            }
+             return ([], 0)
+         }
+         defer { gorav_l3_av_freep(&outData) }
