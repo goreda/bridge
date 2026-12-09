@@ -283,3 +283,7 @@ No row is marked rejected. Superseded: in2-1 r1, in2-2 v1 (rejected in 1ns-1 as 
 | in2-118 E3C-ORDER-LINE-ROWS | in2 | yes (data: href 2,990 B sha256 f73848ae..., SHA256SUMS OK, H-0913) | integrate as a check result: order moves the id, line does not (D5) | owner pick |
 | in2-120 REGION-NAMED-CUE-OPTIONS | in2 | yes (data: href 8,366 B sha256 27587811..., SHA256SUMS OK) | integrate as an options result, no pick (D5) | owner pick |
 | 1ns-154 SECOND-READER-IN2-115-116 | 1ns | yes (returns-1ns-154.tgz sha256 81febb79... verified, G1149) | integrate as a review: no defect, table omits R3 and R5 | none |
+| in2-121 E3C-SORTED-REGION-IDS | in2 | yes (data: href 7,006 B sha256 8a6b99f8..., SHA256SUMS OK, no archive sha on the page entry, H-0915) | integrate as an options result, no pick (D5) | owner pick |
+| in2-122 REGION-BLOCK-WHEN-UNNAMED | in2 | yes (data: href 8,483 B sha256 9e55f45b..., SHA256SUMS OK, H-0916) | integrate as an options result, no pick (D5) | owner pick |
+| in2-123 D5-DECISION-SHEET | in2 | yes (data: href 2,877 B sha256 87c5188c..., SHA256SUMS OK, H-0917) | integrate as the D5 decision sheet, no pick | owner pick |
+| 1ns-156 SECOND-READER-IN2-118-119-120 | 1ns | yes (returns-1ns-156.tgz sha256 e3b4cdf3... verified, G1150) | integrate as a review: no defect | none |
