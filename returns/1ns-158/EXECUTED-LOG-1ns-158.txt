@@ -1,0 +1,7 @@
+EXECUTED (Linux, read-only):
+- sha256sum -c returns/in2-124/SHA256SUMS, in2-125, in2-126: 1/1 OK each.
+- cat: REPORT-in2-124.md, REPORT-in2-125.md, REPORT-in2-126.md (full).
+- grep/sed reads: REPORT-in2-92.md, -96, -97, -98, -99, -101, -104, -106, -112, -114, -115, -117.
+- sed line reads: returns/in2-94/stack2/VTTParser.swift (:328, :388, :395, :406 areas); snapshots/LATEST/gorav/Sources/GorAVSubtitles/SubtitleAutoLoad.swift :11.
+- sha256sum returns/in2-65/EmbeddedCuePacket.swift.
+NOT_RUN (prerequisite): builds, runs, patches (card scope is reading); Swift on this box (no toolchain); Darwin (no Mac).
