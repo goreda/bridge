@@ -118,3 +118,9 @@ Secret scan: clean.
 | in2-129 | in2 | revise the D1 to D4, D6, D7 sheet and the Mac-blocked list | packets/dia-20261207-1415/in2-129/TASK.md |
 | in2-130 | in2 | Mac command list for M1 to M6 | packets/dia-20261207-1415/in2-130/TASK.md |
 | 1ns-159 | 1ns | revise the Mac run sheet 1ns-153 | packets/dia-20261207-1415/1ns-159/TASK.md |
+| in2-129 REISSUE-D1-D7-SHEET-AND-MAC-LIST | in2 | yes (data: href 8,084 B sha256 ce4b0a29..., SHA256SUMS OK, H-0923) | integrate as the corrected D1 to D4, D6, D7 sheet and Mac list; replaces in2-124 and in2-126 | owner pick |
+| in2-130 MAC-COMMANDS-M0-M6 | in2 | yes (data: href 3,610 B sha256 b9cab4ea..., SHA256SUMS OK, H-0924) | integrate as the Mac command list; M0 id check is the first Darwin test; M1 to M4 code never compiled | Mac run |
+| 1ns-159 RUNSHEET-REVISED | 1ns | yes (RUNSHEET-1ns-159.md 7,133 B sha256 80d1aad6... verified, G1153) | integrate as the revised G-017 Mac run sheet; replaces 1ns-153; still needs the product tree and decoder | Mac run |
+| in2-131 | in2 | check the M1 to M4 code of in2-130 against public AppKit documentation | packets/dia-20261207-1415/in2-131/TASK.md |
+| in2-132 | in2 | second reader of the revised Mac run sheet 1ns-159 | packets/dia-20261207-1415/in2-132/TASK.md |
+| 1ns-160 | 1ns | second reader of in2-127, in2-129, in2-130 | packets/dia-20261207-1415/1ns-160/TASK.md |
