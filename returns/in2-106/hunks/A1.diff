@@ -1,0 +1,11 @@
+--- a/VTTParser.swift
++++ b/VTTParser.swift
+@@ -360,7 +360,7 @@
+                 st.align = a
+             default: // region
+                 let id = String(val)
+-                guard regions.contains(id) else { throw VTTError.unknownRegion(line: line) }
++                guard regions.contains(id) else { continue }   // spec 6.3: region stays null, cue kept
+                 st.region = id
+             }
+         }

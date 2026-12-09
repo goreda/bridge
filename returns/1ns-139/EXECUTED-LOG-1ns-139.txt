@@ -1,0 +1,10 @@
+1ns-139 EXECUTED LOG (bridge main 3721d2bb, Ubuntu x86_64, Swift NOT_RUN)
+1. sha256sum -c returns/in2-102/SHA256SUMS -> 0 non-OK.
+2. Archive MetalPresenter.swift reads: :67 class, :69 subtitleVideoRect type (()->NSRect?)?, :71 private(set), :93 displayCues internal, :99/:105 inits, :116-127 cueFrames (safe inset :118, hidden skip :124, cell :125, measure :126, guard :127), :152-165 layoutCueLabels/setSubtitlePosition, :264 MetalPresenter class, :416-420 public @MainActor setSubtitlePosition -> view, :500-511 weak captures.
+3. Gorav copy reads: :48 wrappingLabelWithString, :53 font, :54 isSelectable, :72-79 fixed 90 layout.
+4. SubtitleCue.swift:17 init public, styleName defaulted.
+5. GorAVEmbeddedSession: archive :448-450 and :469 (subtitleSidecar print) read; cmp archive vs gorav -> differ from line 130; gorav print at :334 (1ns-134).
+6. OpenIntentClassification.swift:53, SubtitleAutoLoad.swift:11 re-verified.
+7. cmp returns/in2-93/PRESENTER-PROPOSED.diff returns/in2-98/PRESENTER-PROPOSED.diff -> EQUAL.
+8. Snippet review: no line found that cannot compile; frictions recorded in REPORT (b): optional-promotion closure, retain cycle, internal access covered by @testable.
+NOT_RUN: all checklist steps M1-M6, snippet compiles, Darwin.

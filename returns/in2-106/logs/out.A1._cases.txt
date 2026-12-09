@@ -1,0 +1,14 @@
+A1-undefined-ref.vtt | LOAD n=2 cid=3c06d188688acc2b regions=[] cueRegion=[nil,nil] skipped=[]
+A2-undefined-ref-with-other-region.vtt | LOAD n=2 cid=3c06d188688acc2b regions=["r1":w40.0] cueRegion=[nil,"r1"] skipped=[]
+A3-ref-before-define.vtt | REFUSE misplacedBlock(line: 6)
+B1-region-no-id.vtt | REFUSE badRegion(line: 3)
+B2-region-alone.vtt | REFUSE badRegion(line: 3)
+B3-two-regions-no-id.vtt | REFUSE badRegion(line: 3)
+C1-dup-id-same.vtt | REFUSE badRegion(line: 7)
+C2-dup-id-different.vtt | REFUSE badRegion(line: 7)
+D1-region-after-cue-no-arrow.vtt | REFUSE misplacedBlock(line: 6)
+D2-region-after-cue-with-arrow.vtt | REFUSE misplacedBlock(line: 6)
+D3-region-after-cue-then-ref.vtt | REFUSE misplacedBlock(line: 6)
+D4-style-after-cue.vtt | REFUSE misplacedBlock(line: 6)
+E1-cue-without-region-token.vtt | LOAD n=2 cid=3c06d188688acc2b regions=[] cueRegion=[nil,nil] skipped=[]
+R00-control-defined-ref.vtt | LOAD n=2 cid=3c06d188688acc2b regions=["r1":w40.0] cueRegion=["r1",nil] skipped=[]

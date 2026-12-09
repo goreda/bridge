@@ -1,0 +1,11 @@
+--- a/VTTParser.swift
++++ b/VTTParser.swift
+@@ -407,7 +407,7 @@
+                 }
+             }
+         }
+-        guard haveID, !r.id.isEmpty, !r.id.contains("-->") else { throw VTTError.badRegion(line: startLine) }
++        guard !r.id.contains("-->") else { throw VTTError.badRegion(line: startLine) }   // spec 6.1: no id line gives the empty identifier
+         return r
+     }
+ }

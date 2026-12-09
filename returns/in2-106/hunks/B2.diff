@@ -1,0 +1,19 @@
+--- a/VTTParser.swift
++++ b/VTTParser.swift
+@@ -177,6 +177,7 @@
+             if head.hasPrefix("REGION") && head.dropFirst(6).allSatisfy({ $0 == " " || $0 == "\t" }) {
+                 if !doc.cues.isEmpty { throw VTTError.misplacedBlock(line: startLine) }
+                 let r = try parseRegion(block, startLine: startLine)
++                if r.id.isEmpty { continue }   // id-less region: accepted, not recorded
+                 guard !regionIDs.contains(r.id) else { throw VTTError.badRegion(line: startLine) }
+                 regionIDs.insert(r.id)
+                 doc.regions.append(r)
+@@ -407,7 +408,7 @@
+                 }
+             }
+         }
+-        guard haveID, !r.id.isEmpty, !r.id.contains("-->") else { throw VTTError.badRegion(line: startLine) }
++        guard !r.id.contains("-->") else { throw VTTError.badRegion(line: startLine) }   // spec 6.1: no id line gives the empty identifier
+         return r
+     }
+ }

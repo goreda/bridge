@@ -1,0 +1,11 @@
+--- a/VTTParser.swift
++++ b/VTTParser.swift
+@@ -177,7 +177,7 @@
+             if head.hasPrefix("REGION") && head.dropFirst(6).allSatisfy({ $0 == " " || $0 == "\t" }) {
+                 if !doc.cues.isEmpty { throw VTTError.misplacedBlock(line: startLine) }
+                 let r = try parseRegion(block, startLine: startLine)
+-                guard !regionIDs.contains(r.id) else { throw VTTError.badRegion(line: startLine) }
++                if regionIDs.contains(r.id) { continue }   // keep the first definition
+                 regionIDs.insert(r.id)
+                 doc.regions.append(r)
+                 continue
