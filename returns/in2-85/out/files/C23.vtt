@@ -1,0 +1,18 @@
+WEBVTT
+
+STYLE
+::cue { color: red; }
+
+NOTE between style blocks
+
+STYLE
+::cue(b) { color: blue; }
+
+00:01.000 --> 00:02.000
+one
+
+00:03.000 --> 00:04.000
+two
+
+00:05.000 --> 00:06.000
+three

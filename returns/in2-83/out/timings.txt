@@ -1,0 +1,66 @@
+## before swift6
+T|B01 | SubtitleSchedule(cues:) n=20000 disjoint | issues=0 | 0.157s
+## before swift6
+T|B01 | SubtitleSchedule(cues:) n=40000 disjoint | issues=0 | 0.635s
+## before swift6
+T|B01 | SubtitleSchedule(cues:) n=100000 disjoint | issues=0 | 6.676s
+## before swift5
+T|B01 | SubtitleSchedule(cues:) n=20000 disjoint | issues=0 | 0.155s
+## before swift5
+T|B01 | SubtitleSchedule(cues:) n=40000 disjoint | issues=0 | 0.615s
+## before swift5
+T|B01 | SubtitleSchedule(cues:) n=100000 disjoint | issues=0 | 5.870s
+## after swift6
+T|B01 | SubtitleSchedule(cues:) n=20000 disjoint | issues=0 | 0.001s
+## after swift6
+T|B01 | SubtitleSchedule(cues:) n=40000 disjoint | issues=0 | 0.001s
+## after swift6
+T|B01 | SubtitleSchedule(cues:) n=100000 disjoint | issues=0 | 0.003s
+## after swift5
+T|B01 | SubtitleSchedule(cues:) n=20000 disjoint | issues=0 | 0.001s
+## after swift5
+T|B01 | SubtitleSchedule(cues:) n=40000 disjoint | issues=0 | 0.001s
+## after swift5
+T|B01 | SubtitleSchedule(cues:) n=100000 disjoint | issues=0 | 0.003s
+## before swift6, address space limit 1.8 GB (ulimit -v 1887436)
+T|B02 | SubtitleSchedule(cues:) n=8000 ALL overlapping | issues=31996000 | 0.819s
+
+[crash: Illegal instruction in swift_slowAlloc (allocation refused under the 1.8 GB limit); backtrace trimmed]
+
+ovl 12000: exit=132 (no result line)
+## before swift5, address space limit 1.8 GB (ulimit -v 1887436)
+T|B02 | SubtitleSchedule(cues:) n=8000 ALL overlapping | issues=31996000 | 0.767s
+
+[crash: Illegal instruction in swift_slowAlloc (allocation refused under the 1.8 GB limit); backtrace trimmed]
+
+ovl 12000: exit=132 (no result line)
+## after swift6, address space limit 1.8 GB (ulimit -v 1887436)
+T|B02 | SubtitleSchedule(cues:) n=8000 ALL overlapping | issues=10000 | 0.001s
+T|B02 | SubtitleSchedule(cues:) n=12000 ALL overlapping | issues=10000 | 0.001s
+## after swift5, address space limit 1.8 GB (ulimit -v 1887436)
+T|B02 | SubtitleSchedule(cues:) n=8000 ALL overlapping | issues=10000 | 0.001s
+T|B02 | SubtitleSchedule(cues:) n=12000 ALL overlapping | issues=10000 | 0.001s
+## after swift6 default cap, ovl-lim 8000
+T|B03 | after: n=8000 ALL overlapping, default cap | issues=10000 truncated=true first=overlap(index: 2, previous: 1) | 0.002s
+## after swift6 default cap, ovl-lim 12000
+T|B03 | after: n=12000 ALL overlapping, default cap | issues=10000 truncated=true first=overlap(index: 2, previous: 1) | 0.002s
+## after swift6 default cap, ovl-lim 100000
+T|B03 | after: n=100000 ALL overlapping, default cap | issues=10000 truncated=true first=overlap(index: 2, previous: 1) | 0.005s
+## after swift5 default cap, ovl-lim 8000
+T|B03 | after: n=8000 ALL overlapping, default cap | issues=10000 truncated=true first=overlap(index: 2, previous: 1) | 0.002s
+## after swift5 default cap, ovl-lim 12000
+T|B03 | after: n=12000 ALL overlapping, default cap | issues=10000 truncated=true first=overlap(index: 2, previous: 1) | 0.002s
+## after swift5 default cap, ovl-lim 100000
+T|B03 | after: n=100000 ALL overlapping, default cap | issues=10000 truncated=true first=overlap(index: 2, previous: 1) | 0.004s
+## before swift6 chain
+T|B04 | SubtitleSchedule(cues:) n=20000 chain (each cue overlaps its 2 neighbours before it) | issues=39997 | 0.146s
+T|B04 | SubtitleSchedule(cues:) n=100000 chain (each cue overlaps its 2 neighbours before it) | issues=199997 | 6.507s
+## before swift5 chain
+T|B04 | SubtitleSchedule(cues:) n=20000 chain (each cue overlaps its 2 neighbours before it) | issues=39997 | 0.146s
+T|B04 | SubtitleSchedule(cues:) n=100000 chain (each cue overlaps its 2 neighbours before it) | issues=199997 | 7.088s
+## after swift6 chain
+T|B04 | SubtitleSchedule(cues:) n=20000 chain (each cue overlaps its 2 neighbours before it) | issues=10000 | 0.002s
+T|B04 | SubtitleSchedule(cues:) n=100000 chain (each cue overlaps its 2 neighbours before it) | issues=10000 | 0.004s
+## after swift5 chain
+T|B04 | SubtitleSchedule(cues:) n=20000 chain (each cue overlaps its 2 neighbours before it) | issues=10000 | 0.002s
+T|B04 | SubtitleSchedule(cues:) n=100000 chain (each cue overlaps its 2 neighbours before it) | issues=10000 | 0.004s

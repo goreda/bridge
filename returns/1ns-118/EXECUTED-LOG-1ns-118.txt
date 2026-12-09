@@ -1,0 +1,8 @@
+1ns-118 EXECUTED LOG (bridge main 6be43592, Ubuntu x86_64, Swift NOT_RUN)
+1. sha256sum -c returns/in2-81/SHA256SUMS -> 0 non-OK; INPUT-SHA256S.txt hashes == sha256sum of the 11 src files.
+2. cmp each src file vs snapshots/LATEST/gorav/Sources/GorAVSubtitles + GorAVEmbeddedShell: 8 SAME, ASSParser + SRTParser DIFF; find snapshots -name EmbeddedCuePacket.swift -> none. Provenance cmp over earlier returns: ASSParser == returns/in2-70, SRTParser == returns/in2-74, EmbeddedCuePacket == returns/in2-67.
+3. sed/grep line checks: SubtitleSchedule.swift:29 (for j loop); EmbeddedCuePacket.swift:43/:46/:55; SubtitleCueDelivery.swift:31/:40/:44/:48/:69/:73; SubtitleCueOutput.swift:29-30/:51; VTTParser.swift:202; ASSParser.swift:143.
+4. F2 by hand: parseASS :73-102 read; one synthetic Dialogue row -> ASSParser index cues.count+1 = 1 -> same identity collision as srt/webvtt.
+5. F7: VTTParser.swift header lines 1-28 read; probes81.swift:156/:162/:167/:168/:178 (V04/V10/V15/V16/V26 definitions) and out/probes-swift6.txt error lines compared against the header bullets.
+6. contentID inputs read at SubtitlePlan.swift:286-290 for (f).
+NOT_RUN: swiftc, probe reruns, private tree, ASS probe (text read only).
