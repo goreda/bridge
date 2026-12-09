@@ -1,0 +1,61 @@
+--- a/Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift	2026-12-09 21:52:48.133983827 +0000
++++ b/Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift	2026-12-09 21:52:48.134573913 +0000
+@@ -987,6 +987,19 @@
+ 
+     // MARK: - Seek (LANDED M4 orchestration; producer stop+join enforced)
+ 
++
++    /// in2-139: cumulative pump counters mapped to SeekTagAdapter.Counters. Mapping judgment calls:
++    /// shown = livePresentedCount; submitted = presented + fenced shows (the pump has no submitted counter);
++    /// nilSubmitIDs = fencedAdmitNil; refusalCount = fencedSinkFalse; stalePulls = 0 (no live counter).
++    static func gateCounters(_ pump: FramePump) async -> SeekTagAdapter.Counters {
++        let shown = await pump.livePresentedCount
++        let fencedShows = await pump.liveSeekLandingFencedShows
++        let nilIDs = await pump.liveSeekLandingFencedAdmitNil
++        let sinkFalse = await pump.liveSeekLandingFencedSinkFalse
++        return SeekTagAdapter.Counters(shown: shown, submitted: shown + fencedShows, nilSubmitIDs: nilIDs,
++                                       refusalCount: sinkFalse, stalePulls: 0)
++    }
++
+     public func seek(toSeconds seconds: Double) async throws {
+         guard !preparedOperation, preparedShot == nil else {
+             throw EmbeddedRefusal.seekUnavailable("prepared shot owns video timeline")
+@@ -1018,6 +1031,8 @@
+         let landingBox = AudioLandingBox()
+         landingBoxes.append(landingBox)
+         let producerGeneration = audio.currentGeneration
++        // in2-139: cumulative pump counters at seek begin (before videoSeek resets presentation).
++        let gateBaseline = await Self.gateCounters(pump)
+         let audioOutcome = await SeekOrchestration.coordinateSeekAudio(
+             audioBinding: binding,
+             audioCorrelation: audioCorrelation,
+@@ -1050,6 +1065,29 @@
+                 self.onEvent?(.failed("seekFrame0Timeout"))
+                 return nil
+             },
++            firstFrameGate: { [weak self] in
++                guard let self else { return (.cancelled, nil) }
++                let wall = ContinuousClock()
++                let started = wall.now
++                // 10 s window and `>=` compare stay inside SeekLandingStateMachine (gateWindowSeconds 10.0).
++                let result = await SeekGateDriver.run(
++                    seconds: seconds, baseline: gateBaseline,
++                    sample: { SeekGateSample(counters: await Self.gateCounters(pump),
++                                             tornDown: self.tornDown, cancelled: Task.isCancelled) },
++                    elapsed: { wall.now - started },
++                    sleep: { try? await Task.sleep(nanoseconds: 20_000_000) })
++                switch result {
++                case .presented:
++                    let anchor = await pump.currentPaceAnchor
++                    if let anchor { self.traceSeek("frame0Presented media=\(anchor.mediaSeconds)") }
++                    return (.presented, anchor)
++                case .failed(let reason):
++                    if reason == "frame0Timeout" { self.onEvent?(.failed("seekFrame0Timeout")) }
++                    return (result, nil)
++                default:
++                    return (result, nil)
++                }
++            },
+             decoder: adec, session: issued, sink: audio,
+             target: pos, targetSeconds: seconds, correlation: correlation,
+             parkedVideo: wasPausedAtSeek,

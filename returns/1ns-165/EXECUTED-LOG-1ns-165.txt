@@ -1,0 +1,9 @@
+EXECUTED-LOG 1ns-165 (all work text-level; no Swift toolchain on this machine)
+EXECUTED: read card packets/dia-20261207-1415/1ns-165/TASK.md (bridge 03aae2ac).
+EXECUTED: read returns/in2-54 (SeekTarget.swift, main.swift, run-swift5.log, run-swift6.log); 32 checks enumerated.
+EXECUTED: read snapshots/LATEST/gorav Package.swift + Sources/seek-contract-tests/SeekContractTests.swift; target named; sources pin checked (none).
+EXECUTED: grep SeekTarget over seek-contract-tests/core-seek-tests/seek-composition-tests: product SeekTarget used unqualified at SeekContractTests.swift:136,182,318 only.
+EXECUTED: cp lab SeekTarget.swift verbatim (cmp against returns/in2-54: identical); wrote SeekTargetResolvePortChecks.swift (32 chkGot calls, one per original check).
+EXECUTED: sed qualifications at the 3 product SeekTarget sites + one added run() call; grep re-verified (this log's header lines).
+NOT_RUN: swift build / swift test of seek-contract-tests with the ported files (prerequisite: Swift toolchain).
+NOT_RUN: gorav main 81400b46 (private architect read, not on the bridge; prerequisite: a public snapshot of that tip).

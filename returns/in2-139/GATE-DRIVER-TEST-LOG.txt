@@ -1,0 +1,9 @@
+PASS frame shown on 6th poll -> presented | (GorAVPlaybackCore.SeekGateResult.presented, 6)
+PASS RUN4: alive, nothing shown -> frame0Timeout | (GorAVPlaybackCore.SeekGateResult.failed(reason: "frame0Timeout"), 501)
+PASS timeout fires on the poll at elapsed == 10.0 s (>=, open) | polls=501
+PASS RUN5: teardown with 4 submitted, none refused -> rearmNilAnchor | (GorAVPlaybackCore.SeekGateResult.rearmNilAnchor, 2)
+PASS teardown, nothing submitted -> frame0UnavailableAtTeardown | (GorAVPlaybackCore.SeekGateResult.failed(reason: "frame0UnavailableAtTeardown"), 1)
+PASS teardown with a refusal -> frame0UnavailableAtTeardown | (GorAVPlaybackCore.SeekGateResult.failed(reason: "frame0UnavailableAtTeardown"), 1)
+PASS cancel -> cancelled | (GorAVPlaybackCore.SeekGateResult.cancelled, 2)
+PASS shown > 0 beats teardown | (GorAVPlaybackCore.SeekGateResult.presented, 1)
+ALL PASS
