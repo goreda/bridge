@@ -139,3 +139,7 @@ Secret scan: clean.
 | in2-137 | in2 | reissue the Mac commands with the layout gap closed | packets/dia-20261207-1415/in2-137/TASK.md |
 | 1ns-161 AppKit-UNVERIFIED-ITEMS | 1ns | yes (REPORT-1ns-161.md 3,375 B sha256 a0676bae... verified, G1158) | integrate as a review: the seven unverified items of in2-131 are certain against public docs; compile still NOT_RUN | none |
 | 1ns-162 | 1ns | second reader of the Mac sheet reissue chain in2-133 to in2-137 | packets/dia-20261207-1415/1ns-162/TASK.md |
+| in2-137 MAC-COMMANDS-REISSUE-2 | in2 | yes (data: href 5,599 B sha256 db225642..., SHA256SUMS OK, H-0931) | integrate; replaces in2-133; probes print whether layout ran, optional window mode; all-zero frames mean no layout | Mac run |
+| 1ns-162 SECOND-READER-133-TO-137 | 1ns | yes (REPORT-1ns-162.md 5,545 B sha256 00ed4e91... verified, G1159) | integrate as a review: six supersession rows hold; omissions: in2-136 names a third gap it never lists, M5 has no build command, M3 note carries an inference (card in2-138) | none |
+| in2-138 | in2 | close the omissions found by 1ns-162 | packets/dia-20261207-1415/in2-138/TASK.md |
+| 1ns-163 | 1ns | second reader of the Mac sheet in2-137 | packets/dia-20261207-1415/1ns-163/TASK.md |
