@@ -2,15 +2,20 @@
 
 Every card carries: full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold. Issued under blocks dia-20261209-0040 and dia-20261210-0045. Capacity: 8 open cards per lab at all times; the desk refills every round. Allowed kinds: gorav slice with its call site, test port into an existing gorav test target, M1b and M1c pure modules with their gorav caller. Not allowed: plan cards, options tables, decision sheets, comment-only fix cards, check-of-a-check cards.
 
-## Open cards (2 of 8 at 2026-12-10 02:35: only the cards that can be made honestly)
+## Open cards (8 of 8, refilled 2026-12-10 02:45)
 
 | Rank | Row | What | Packet |
 | --- | --- | --- | --- |
 | 1 | 1ns-182 | test-first host for the WireDefaults wiring (in2 runs it against in2-157) | packets/dia-20261207-1415/1ns-182/TASK.md |
 | 2 | 1ns-183 | test-first host for the crop wiring (in2 runs it against in2-158) | packets/dia-20261207-1415/1ns-183/TASK.md |
+| 3 | 1ns-184 | lab-made fixtures for vtt-parser-tests (kits/vtt-fixtures) | packets/dia-20261207-1415/1ns-184/TASK.md |
+| 4 | 1ns-185 | lab-made fixtures for cue-output-tests (kits/sidecar-fixtures, kits/cue-batch-fixtures) | packets/dia-20261207-1415/1ns-185/TASK.md |
+| 5 | 1ns-186 | standalone harness for LabPTSDuration | packets/dia-20261207-1415/1ns-186/TASK.md |
+| 6 | 1ns-187 | standalone harness for LabHLSPlaylist | packets/dia-20261207-1415/1ns-187/TASK.md |
+| 7 | 1ns-188 | standalone harness for SubtitleSidecarSelector | packets/dia-20261207-1415/1ns-188/TASK.md |
+| 8 | 1ns-189 | standalone harness for LabCropEngine | packets/dia-20261207-1415/1ns-189/TASK.md |
 
-1ns-180 and 1ns-181 returned G1166, decided in returns/DESK-DECISIONS-20261210-0230.md. Parent ruling 02:00 (option c): read-and-spec cards that produce a concrete test file for in2 to run; no fake fill.
-
+Parent ruling 02:29: 1ns keeps test-first cards and also gets fixture cards (the kits fixtures go on the bridge, lab-made data only) and standalone harnesses for subsystems that wait on nothing. Every card is a concrete file set; checks are NOT_RUN until in2 runs them. Queued, no card yet: standalone harnesses for LabVobSubDecoder, LabMarginOracle, LabStereoResolver, LabMusicMode, PacketFeedMachine and LeaseTable, DVRPUL3Bridge (all with no test reference in the d323efd5 tree by grep).
 
 ## Rows 1 to 5 of the old list (needed a Mac run)
 

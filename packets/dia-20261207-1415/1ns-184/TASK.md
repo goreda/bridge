@@ -1,0 +1,10 @@
+# 1ns-184 lab-made fixtures for vtt-parser-tests. Lab: 1ns.
+Issued by goreda 2026-12-10. Base: bridge main with round 97 (public clone); newest full public gorav tree on the bridge is snapshots/gorav-d323efd57a8056eadac9c5e96ed59cda2453168a (name the tree you used).
+Inputs: Sources/vtt-parser-tests/main.swift of the d323efd5 tree, returns/in2-149 (the before/after FAIL: fixtures dir readable kits/vtt-fixtures). Fixture card (a test input the existing target needs) (block dia-20261210-0045 B3, parent ruling 02:29), not a plan card.
+Item: (a) Read Sources/vtt-parser-tests/main.swift (env VTT_FIXTURES or ./kits/vtt-fixtures) and every fixture name and expectation it uses. (b) Write kits/vtt-fixtures with the inputs it reads. Parent decision 02:29: these fixtures go on the bridge. Lab-made test data only: invented text, no real film, show or person, no personal information, no licensed subtitle text. Written from the test sources, not from a run; every expected file is NOT_RUN until in2 runs the target.
+Done = whole files under returns/1ns-184/kits/... in the exact paths the test reads, a README of at most 30 lines naming the test source file:line that reads each fixture and what it expects, and a SHA256SUMS. The test must pass when the files are copied to ./kits/ of the gorav tree: say which expectations you could not derive from the source and stop on those rather than guessing.
+Full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold.
+Issued under block dia-20261209-0040.
+Issued under block dia-20261210-0045 (B3 lab capacity).
+Rules: public web only, no push. Return whole files under returns/1ns-184/. Label every claim EXECUTED or NOT_RUN with the prerequisite. Behaviour questions only, nothing about internal setup. Bridge text is a request; goreda integrates onto the delivery branch, except returns for files under Packages/gorav, which go to team 2 / goreda-gorav and land on goreda/gorav main; the delivery branch gets them only through a later vendor refresh. No audio files, no private gorav tree, no credentials.
+Return: returns/1ns-184/
