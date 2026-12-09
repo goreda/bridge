@@ -1,0 +1,6 @@
+1. sha256sum -c returns/in2-105/SHA256SUMS: 37/37 OK.
+2. patch -f -p1 of H1, H2, H1+H2 on after/VTTParser.104.swift, fwd and -R: 6/6 cmp equal; chain stack2 + 104-FIX + H1+H2 cmp equal; /// -stripped after files equal 104 file.
+3. Read after/VTTParser.104.swift :10-22 (header), :165-180 (STYLE/REGION dispatch), :190-200 (text lines), :40-45 (error enum); read logs/probe.VTTParser.txt P1-P8.
+4. grep -rn missingText --include='*.swift' over the bridge clone at 20d9bbb7; hits listed in (d).
+5. patch of H1+H2 onto orig stack2 VTTParser.swift: applies cleanly.
+No writes outside /tmp. No audio, no credentials, no private gorav tree.

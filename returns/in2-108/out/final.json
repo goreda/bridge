@@ -1,0 +1,568 @@
+[
+ {
+  "enum": "ASSParser.ParseError",
+  "case": "missingEventsSection",
+  "module": [
+   "ASSParser.swift:153"
+  ],
+  "tests": [
+   "subtitle-tests/ASSTests.swift:102"
+  ]
+ },
+ {
+  "enum": "ASSParser.ParseError",
+  "case": "missingEventsFormat",
+  "module": [
+   "ASSParser.swift:134",
+   "ASSParser.swift:140",
+   "ASSParser.swift:142"
+  ],
+  "tests": []
+ },
+ {
+  "enum": "ASSParser.ParseError",
+  "case": "dialogueBeforeFormat",
+  "module": [
+   "ASSParser.swift:138"
+  ],
+  "tests": [
+   "subtitle-tests/ASSTests.swift:100"
+  ]
+ },
+ {
+  "enum": "ASSParser.ParseError",
+  "case": "badTimestamp",
+  "module": [
+   "ASSParser.swift:229",
+   "ASSParser.swift:230"
+  ],
+  "tests": [
+   "subtitle-tests/ASSTests.swift:104"
+  ]
+ },
+ {
+  "enum": "ASSParser.ParseError",
+  "case": "endNotAfterStart",
+  "module": [
+   "ASSParser.swift:231"
+  ],
+  "tests": [
+   "subtitle-tests/ASSTests.swift:106"
+  ]
+ },
+ {
+  "enum": "ASSParser.ParseError",
+  "case": "badDialogueFieldCount",
+  "module": [
+   "ASSParser.swift:227"
+  ],
+  "tests": [
+   "subtitle-tests/ASSTests.swift:108"
+  ]
+ },
+ {
+  "enum": "ASSParser.ParseError",
+  "case": "missingText",
+  "module": [
+   "ASSParser.swift:239"
+  ],
+  "tests": [
+   "subtitle-tests/ASSTests.swift:112"
+  ]
+ },
+ {
+  "enum": "ASSParser.ParseError",
+  "case": "overrideOnlyText",
+  "module": [
+   "ASSParser.swift:238"
+  ],
+  "tests": [
+   "subtitle-tests/ASSTests.swift:110"
+  ]
+ },
+ {
+  "enum": "SRTParser.ParseError",
+  "case": "emptyDocument",
+  "module": [
+   "SRTParser.swift:76"
+  ],
+  "tests": [
+   "subtitle-tests/SRTTests.swift:80"
+  ]
+ },
+ {
+  "enum": "SRTParser.ParseError",
+  "case": "badIndex",
+  "module": [
+   "SRTParser.swift:55"
+  ],
+  "tests": [
+   "subtitle-tests/SRTTests.swift:74"
+  ]
+ },
+ {
+  "enum": "SRTParser.ParseError",
+  "case": "badTimingLine",
+  "module": [
+   "SRTParser.swift:58",
+   "SRTParser.swift:87"
+  ],
+  "tests": [
+   "subtitle-tests/SRTTests.swift:68",
+   "subtitle-tests/SRTTests.swift:82"
+  ]
+ },
+ {
+  "enum": "SRTParser.ParseError",
+  "case": "badTimestamp",
+  "module": [
+   "SRTParser.swift:88",
+   "SRTParser.swift:91"
+  ],
+  "tests": [
+   "subtitle-tests/SRTTests.swift:72"
+  ]
+ },
+ {
+  "enum": "SRTParser.ParseError",
+  "case": "endNotAfterStart",
+  "module": [
+   "SRTParser.swift:92"
+  ],
+  "tests": [
+   "subtitle-tests/SRTTests.swift:70"
+  ]
+ },
+ {
+  "enum": "SRTParser.ParseError",
+  "case": "missingText",
+  "module": [
+   "SRTParser.swift:73"
+  ],
+  "tests": [
+   "subtitle-tests/SRTTests.swift:76",
+   "subtitle-tests/SRTTests.swift:78"
+  ]
+ },
+ {
+  "enum": "SRTParser.ParseError",
+  "case": "missingBlockSeparator",
+  "module": [
+   "SRTParser.swift:66"
+  ],
+  "tests": []
+ },
+ {
+  "enum": "SubtitlePlan.RevisionError",
+  "case": "generationExhausted",
+  "module": [
+   "SubtitlePlan.swift:286",
+   "SubtitlePlan.swift:300"
+  ],
+  "tests": [
+   "subtitle-tests/SubtitlePlanTests.swift:133"
+  ]
+ },
+ {
+  "enum": "SubtitleSidecarPlan.SubtitleSidecarPlanRefusal",
+  "case": "noSidecars",
+  "module": [
+   "SubtitleSidecarPlan.swift:68",
+   "SubtitleSidecarPlan.swift:82",
+   "SubtitleSidecarPlan.swift:122"
+  ],
+  "tests": []
+ },
+ {
+  "enum": "SubtitleSidecarPlan.SubtitleSidecarPlanRefusal",
+  "case": "noExactSidecar",
+  "module": [
+   "SubtitleSidecarPlan.swift:69",
+   "SubtitleSidecarPlan.swift:93",
+   "SubtitleSidecarSession.swift:72"
+  ],
+  "tests": [
+   "cue-output-tests/main.swift:197",
+   "cue-output-tests/main.swift:199"
+  ]
+ },
+ {
+  "enum": "SubtitleSidecarPlan.SubtitleSidecarPlanRefusal",
+  "case": "unsupportedASS",
+  "module": [
+   "SubtitleSidecarPlan.swift:70",
+   "SubtitleSidecarPlan.swift:91",
+   "SubtitleSidecarPlan.swift:98",
+   "SubtitleSidecarPlan.swift:105",
+   "SubtitleSidecarPlan.swift:127",
+   "SubtitleSidecarSession.swift:71",
+   "SubtitleSidecarSession.swift:77",
+   "SubtitleSidecarSession.swift:89"
+  ],
+  "tests": [
+   "cue-output-tests/main.swift:188",
+   "cue-output-tests/main.swift:274"
+  ]
+ },
+ {
+  "enum": "SubtitleSidecarPlan.SubtitleSidecarPlanRefusal",
+  "case": "notDiscovered",
+  "module": [
+   "SubtitleSidecarPlan.swift:71",
+   "SubtitleSidecarPlan.swift:96",
+   "SubtitleSidecarSession.swift:76"
+  ],
+  "tests": [
+   "cue-output-tests/main.swift:189"
+  ]
+ },
+ {
+  "enum": "SubtitleSidecarPlan.SubtitleSidecarPlanRefusal",
+  "case": "requestedTagAbsent",
+  "module": [
+   "SubtitleSidecarPlan.swift:72",
+   "SubtitleSidecarPlan.swift:103"
+  ],
+  "tests": []
+ },
+ {
+  "enum": "SubtitleSidecarPlan.SubtitleSidecarPlanRefusal",
+  "case": "duplicateTag",
+  "module": [
+   "SubtitleSidecarPlan.swift:73",
+   "SubtitleSidecarPlan.swift:84",
+   "SubtitleSidecarPlan.swift:123"
+  ],
+  "tests": []
+ },
+ {
+  "enum": "SubtitleSidecarSession.SubtitleSidecarRefusal",
+  "case": "closed",
+  "module": [
+   "SubtitleSidecarSession.swift:29",
+   "SubtitleSidecarSession.swift:46",
+   "SubtitleSidecarSession.swift:66",
+   "SubtitleSidecarSession.swift:75",
+   "SubtitleSidecarSession.swift:78",
+   "SubtitleSidecarSession.swift:97"
+  ],
+  "tests": [
+   "cue-output-tests/main.swift:134",
+   "cue-output-tests/main.swift:235",
+   "cue-output-tests/main.swift:261",
+   "cue-output-tests/main.swift:262"
+  ]
+ },
+ {
+  "enum": "SubtitleSidecarSession.SubtitleSidecarRefusal",
+  "case": "unsupportedSource",
+  "module": [
+   "SubtitleSidecarSession.swift:49"
+  ],
+  "tests": [
+   "cue-output-tests/main.swift:200"
+  ]
+ },
+ {
+  "enum": "SubtitleSidecarSession.SubtitleSidecarRefusal",
+  "case": "sourceUnavailable",
+  "module": [
+   "SubtitleSidecarSession.swift:52",
+   "SubtitleSidecarSession.swift:67"
+  ],
+  "tests": [
+   "cue-output-tests/main.swift:312"
+  ]
+ },
+ {
+  "enum": "SubtitleSidecarSession.SubtitleSidecarRefusal",
+  "case": "notDiscovered",
+  "module": [
+   "SubtitleSidecarSession.swift:76"
+  ],
+  "tests": [
+   "cue-output-tests/main.swift:189"
+  ]
+ },
+ {
+  "enum": "SubtitleSidecarSession.SubtitleSidecarRefusal",
+  "case": "unsupportedASS",
+  "module": [
+   "SubtitleSidecarSession.swift:71",
+   "SubtitleSidecarSession.swift:77",
+   "SubtitleSidecarSession.swift:89"
+  ],
+  "tests": [
+   "cue-output-tests/main.swift:188",
+   "cue-output-tests/main.swift:274"
+  ]
+ },
+ {
+  "enum": "SubtitleSidecarSession.SubtitleSidecarRefusal",
+  "case": "unreadable",
+  "module": [
+   "SubtitleSidecarSession.swift:84"
+  ],
+  "tests": [
+   "cue-output-tests/main.swift:270"
+  ]
+ },
+ {
+  "enum": "SubtitleSidecarSession.SubtitleSidecarRefusal",
+  "case": "malformed",
+  "module": [
+   "SubtitleSidecarSession.swift:85"
+  ],
+  "tests": [
+   "cue-output-tests/main.swift:268"
+  ]
+ },
+ {
+  "enum": "SubtitleSidecarSession.SubtitleSidecarRefusal",
+  "case": "staleCompletion",
+  "module": [
+   "SubtitleSidecarSession.swift:82",
+   "SubtitleSidecarSession.swift:83",
+   "SubtitleSidecarSession.swift:87"
+  ],
+  "tests": [
+   "cue-output-tests/main.swift:228",
+   "cue-output-tests/main.swift:235",
+   "cue-output-tests/main.swift:242",
+   "cue-output-tests/main.swift:249",
+   "cue-output-tests/main.swift:281",
+   "cue-output-tests/main.swift:300"
+  ]
+ },
+ {
+  "enum": "SubtitleSidecarSession.SubtitleSidecarRefusal",
+  "case": "invalidDelay",
+  "module": [
+   "SubtitleSidecarSession.swift:98"
+  ],
+  "tests": [
+   "cue-output-tests/main.swift:183"
+  ]
+ },
+ {
+  "enum": "SubtitleTrack.LoadError",
+  "case": "unknownFormat",
+  "module": [
+   "SubtitleTrack.swift:44"
+  ],
+  "tests": [
+   "subtitle-tests/SubtitleTrackTests.swift:66"
+  ]
+ },
+ {
+  "enum": "SubtitleTrack.LoadError",
+  "case": "unreadable",
+  "module": [
+   "SubtitleTrack.swift:46",
+   "SubtitleSidecarSession.swift:84"
+  ],
+  "tests": [
+   "subtitle-tests/SubtitleTrackTests.swift:72",
+   "cue-output-tests/main.swift:270"
+  ]
+ },
+ {
+  "enum": "VTTParser.VTTError",
+  "case": "emptyDocument",
+  "module": [
+   "VTTParser.swift:143",
+   "VTTParser.swift:145"
+  ],
+  "tests": [
+   "vtt-parser-tests/main.swift:16",
+   "vtt-parser-tests/main.swift:135"
+  ]
+ },
+ {
+  "enum": "VTTParser.VTTError",
+  "case": "inputTooLarge",
+  "module": [
+   "VTTParser.swift:139"
+  ],
+  "tests": [
+   "vtt-parser-tests/main.swift:17"
+  ]
+ },
+ {
+  "enum": "VTTParser.VTTError",
+  "case": "tooManyLines",
+  "module": [
+   "VTTParser.swift:221"
+  ],
+  "tests": [
+   "vtt-parser-tests/main.swift:18"
+  ]
+ },
+ {
+  "enum": "VTTParser.VTTError",
+  "case": "lineTooLong",
+  "module": [
+   "VTTParser.swift:232"
+  ],
+  "tests": [
+   "vtt-parser-tests/main.swift:19"
+  ]
+ },
+ {
+  "enum": "VTTParser.VTTError",
+  "case": "tooManyCues",
+  "module": [
+   "VTTParser.swift:200"
+  ],
+  "tests": [
+   "vtt-parser-tests/main.swift:20"
+  ]
+ },
+ {
+  "enum": "VTTParser.VTTError",
+  "case": "missingSignature",
+  "module": [
+   "VTTParser.swift:146"
+  ],
+  "tests": [
+   "vtt-parser-tests/main.swift:21"
+  ]
+ },
+ {
+  "enum": "VTTParser.VTTError",
+  "case": "badHeader",
+  "module": [
+   "VTTParser.swift:151"
+  ],
+  "tests": [
+   "vtt-parser-tests/main.swift:22"
+  ]
+ },
+ {
+  "enum": "VTTParser.VTTError",
+  "case": "badTimingLine",
+  "module": [
+   "VTTParser.swift:193",
+   "VTTParser.swift:273"
+  ],
+  "tests": [
+   "vtt-parser-tests/main.swift:23"
+  ]
+ },
+ {
+  "enum": "VTTParser.VTTError",
+  "case": "badTimestamp",
+  "module": [
+   "VTTParser.swift:275",
+   "VTTParser.swift:276"
+  ],
+  "tests": [
+   "vtt-parser-tests/main.swift:24"
+  ]
+ },
+ {
+  "enum": "VTTParser.VTTError",
+  "case": "endNotAfterStart",
+  "module": [
+   "VTTParser.swift:277"
+  ],
+  "tests": [
+   "vtt-parser-tests/main.swift:25"
+  ]
+ },
+ {
+  "enum": "VTTParser.VTTError",
+  "case": "missingText",
+  "module": [],
+  "tests": [
+   "vtt-parser-tests/main.swift:26"
+  ]
+ },
+ {
+  "enum": "VTTParser.VTTError",
+  "case": "textContainsArrow",
+  "module": [
+   "VTTParser.swift:198"
+  ],
+  "tests": [
+   "vtt-parser-tests/main.swift:27"
+  ]
+ },
+ {
+  "enum": "VTTParser.VTTError",
+  "case": "badSetting",
+  "module": [
+   "VTTParser.swift:326",
+   "VTTParser.swift:333",
+   "VTTParser.swift:341",
+   "VTTParser.swift:345",
+   "VTTParser.swift:349",
+   "VTTParser.swift:352",
+   "VTTParser.swift:356",
+   "VTTParser.swift:359"
+  ],
+  "tests": [
+   "vtt-parser-tests/main.swift:28"
+  ]
+ },
+ {
+  "enum": "VTTParser.VTTError",
+  "case": "duplicateSetting",
+  "module": [
+   "VTTParser.swift:329"
+  ],
+  "tests": [
+   "vtt-parser-tests/main.swift:29"
+  ]
+ },
+ {
+  "enum": "VTTParser.VTTError",
+  "case": "unknownRegion",
+  "module": [
+   "VTTParser.swift:363"
+  ],
+  "tests": [
+   "vtt-parser-tests/main.swift:30"
+  ]
+ },
+ {
+  "enum": "VTTParser.VTTError",
+  "case": "badRegion",
+  "module": [
+   "VTTParser.swift:180",
+   "VTTParser.swift:386",
+   "VTTParser.swift:388",
+   "VTTParser.swift:392",
+   "VTTParser.swift:395",
+   "VTTParser.swift:398",
+   "VTTParser.swift:401",
+   "VTTParser.swift:404",
+   "VTTParser.swift:406",
+   "VTTParser.swift:410"
+  ],
+  "tests": [
+   "vtt-parser-tests/main.swift:31"
+  ]
+ },
+ {
+  "enum": "VTTParser.VTTError",
+  "case": "misplacedBlock",
+  "module": [
+   "VTTParser.swift:173",
+   "VTTParser.swift:178"
+  ],
+  "tests": [
+   "vtt-parser-tests/main.swift:32"
+  ]
+ },
+ {
+  "enum": "VTTParser.VTTError",
+  "case": "noteContainsArrow",
+  "module": [
+   "VTTParser.swift:168"
+  ],
+  "tests": [
+   "vtt-parser-tests/main.swift:33"
+  ]
+ }
+]

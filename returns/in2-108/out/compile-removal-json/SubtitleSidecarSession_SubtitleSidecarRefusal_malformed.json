@@ -1,0 +1,1 @@
+{"file": "SubtitleSidecarSession.swift", "enum": "SubtitleSidecarRefusal", "case": "malformed", "decl": 5, "errors": [["SubtitleSidecarSession.swift", 85, "type 'SubtitleSidecarRefusal' has no member 'malformed'", "return .refused(.malformed)"]]}

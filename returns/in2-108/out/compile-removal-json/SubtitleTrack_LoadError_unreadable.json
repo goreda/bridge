@@ -1,0 +1,1 @@
+{"file": "SubtitleTrack.swift", "enum": "LoadError", "case": "unreadable", "decl": 11, "errors": [["SubtitleSidecarSession.swift", 84, "type 'SubtitleTrack.LoadError' has no member 'unreadable'", "if case SubtitleTrack.LoadError.unreadable = error { return .refused(.unreadable) }"]]}

@@ -1,0 +1,1 @@
+{"file": "SRTParser.swift", "enum": "ParseError", "case": "badIndex", "decl": 28, "errors": [["SRTParser.swift", 55, "type 'SRTParser.ParseError' has no member 'badIndex'", "guard isPositiveInt(lines[i]) else { throw ParseError.badIndex(line: indexLine) }"]]}

@@ -1,0 +1,1 @@
+{"file": "VTTParser.swift", "enum": "VTTError", "case": "tooManyLines", "decl": 35, "errors": [["VTTParser.swift", 221, "type 'VTTParser.VTTError' has no member 'tooManyLines'", "if out.count > limits.maxLines { throw VTTError.tooManyLines(limit: limits.maxLines) }"]]}

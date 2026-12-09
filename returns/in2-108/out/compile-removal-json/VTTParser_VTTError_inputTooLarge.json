@@ -1,0 +1,1 @@
+{"file": "VTTParser.swift", "enum": "VTTError", "case": "inputTooLarge", "decl": 34, "errors": [["VTTParser.swift", 139, "type 'VTTParser.VTTError' has no member 'inputTooLarge'", "guard content.utf8.count <= limits.maxBytes else { throw VTTError.inputTooLarge(limit: limits.maxBytes) }"]]}

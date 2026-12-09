@@ -1,0 +1,10 @@
+ID srt 96d62f488dc0fa25
+ID ass 1af071cd2b7b54de
+ID empty d7e4fcfa299d713d
+ID vtt-none 8a6235c9a3d8ed11
+ID vtt-align-start 8a6235c9a3d8ed11
+ID vtt-align-end 8a6235c9a3d8ed11
+ID vtt-line 8a6235c9a3d8ed11
+EQ none==align-start true
+EQ align-start==align-start true
+exit 0

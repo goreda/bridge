@@ -1,0 +1,1 @@
+{"file": "VTTParser.swift", "enum": "VTTError", "case": "unknownRegion", "decl": 47, "errors": [["VTTParser.swift", 363, "type 'VTTParser.VTTError' has no member 'unknownRegion'", "guard regions.contains(id) else { throw VTTError.unknownRegion(line: line) }"]]}

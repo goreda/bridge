@@ -1,0 +1,1 @@
+{"file": "SubtitleSidecarSession.swift", "enum": "SubtitleSidecarRefusal", "case": "invalidDelay", "decl": 5, "errors": [["SubtitleSidecarSession.swift", 98, "type 'SubtitleSidecarRefusal?' has no member 'invalidDelay'", "guard seconds.isFinite else { return .invalidDelay }"]]}

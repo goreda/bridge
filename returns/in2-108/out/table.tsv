@@ -1,0 +1,52 @@
+enum	case	module_reference_lines	test_reference_lines (LATEST/gorav tests searched)
+ASSParser.ParseError	missingEventsSection	ASSParser.swift:153	subtitle-tests/ASSTests.swift:102
+ASSParser.ParseError	missingEventsFormat	ASSParser.swift:134 ASSParser.swift:140 ASSParser.swift:142	
+ASSParser.ParseError	dialogueBeforeFormat	ASSParser.swift:138	subtitle-tests/ASSTests.swift:100
+ASSParser.ParseError	badTimestamp	ASSParser.swift:229 ASSParser.swift:230	subtitle-tests/ASSTests.swift:104
+ASSParser.ParseError	endNotAfterStart	ASSParser.swift:231	subtitle-tests/ASSTests.swift:106
+ASSParser.ParseError	badDialogueFieldCount	ASSParser.swift:227	subtitle-tests/ASSTests.swift:108
+ASSParser.ParseError	missingText	ASSParser.swift:239	subtitle-tests/ASSTests.swift:112
+ASSParser.ParseError	overrideOnlyText	ASSParser.swift:238	subtitle-tests/ASSTests.swift:110
+SRTParser.ParseError	emptyDocument	SRTParser.swift:76	subtitle-tests/SRTTests.swift:80
+SRTParser.ParseError	badIndex	SRTParser.swift:55	subtitle-tests/SRTTests.swift:74
+SRTParser.ParseError	badTimingLine	SRTParser.swift:58 SRTParser.swift:87	subtitle-tests/SRTTests.swift:68 subtitle-tests/SRTTests.swift:82
+SRTParser.ParseError	badTimestamp	SRTParser.swift:88 SRTParser.swift:91	subtitle-tests/SRTTests.swift:72
+SRTParser.ParseError	endNotAfterStart	SRTParser.swift:92	subtitle-tests/SRTTests.swift:70
+SRTParser.ParseError	missingText	SRTParser.swift:73	subtitle-tests/SRTTests.swift:76 subtitle-tests/SRTTests.swift:78
+SRTParser.ParseError	missingBlockSeparator	SRTParser.swift:66	
+SubtitlePlan.RevisionError	generationExhausted	SubtitlePlan.swift:286 SubtitlePlan.swift:300	subtitle-tests/SubtitlePlanTests.swift:133
+SubtitleSidecarPlan.SubtitleSidecarPlanRefusal	noSidecars	SubtitleSidecarPlan.swift:68 SubtitleSidecarPlan.swift:82 SubtitleSidecarPlan.swift:122	
+SubtitleSidecarPlan.SubtitleSidecarPlanRefusal	noExactSidecar	SubtitleSidecarPlan.swift:69 SubtitleSidecarPlan.swift:93 SubtitleSidecarSession.swift:72	cue-output-tests/main.swift:197 cue-output-tests/main.swift:199
+SubtitleSidecarPlan.SubtitleSidecarPlanRefusal	unsupportedASS	SubtitleSidecarPlan.swift:70 SubtitleSidecarPlan.swift:91 SubtitleSidecarPlan.swift:98 SubtitleSidecarPlan.swift:105 SubtitleSidecarPlan.swift:127 SubtitleSidecarSession.swift:71 SubtitleSidecarSession.swift:77 SubtitleSidecarSession.swift:89	cue-output-tests/main.swift:188 cue-output-tests/main.swift:274
+SubtitleSidecarPlan.SubtitleSidecarPlanRefusal	notDiscovered	SubtitleSidecarPlan.swift:71 SubtitleSidecarPlan.swift:96 SubtitleSidecarSession.swift:76	cue-output-tests/main.swift:189
+SubtitleSidecarPlan.SubtitleSidecarPlanRefusal	requestedTagAbsent	SubtitleSidecarPlan.swift:72 SubtitleSidecarPlan.swift:103	
+SubtitleSidecarPlan.SubtitleSidecarPlanRefusal	duplicateTag	SubtitleSidecarPlan.swift:73 SubtitleSidecarPlan.swift:84 SubtitleSidecarPlan.swift:123	
+SubtitleSidecarSession.SubtitleSidecarRefusal	closed	SubtitleSidecarSession.swift:29 SubtitleSidecarSession.swift:46 SubtitleSidecarSession.swift:66 SubtitleSidecarSession.swift:75 SubtitleSidecarSession.swift:78 SubtitleSidecarSession.swift:97	cue-output-tests/main.swift:134 cue-output-tests/main.swift:235 cue-output-tests/main.swift:261 cue-output-tests/main.swift:262
+SubtitleSidecarSession.SubtitleSidecarRefusal	unsupportedSource	SubtitleSidecarSession.swift:49	cue-output-tests/main.swift:200
+SubtitleSidecarSession.SubtitleSidecarRefusal	sourceUnavailable	SubtitleSidecarSession.swift:52 SubtitleSidecarSession.swift:67	cue-output-tests/main.swift:312
+SubtitleSidecarSession.SubtitleSidecarRefusal	notDiscovered	SubtitleSidecarSession.swift:76	cue-output-tests/main.swift:189
+SubtitleSidecarSession.SubtitleSidecarRefusal	unsupportedASS	SubtitleSidecarSession.swift:71 SubtitleSidecarSession.swift:77 SubtitleSidecarSession.swift:89	cue-output-tests/main.swift:188 cue-output-tests/main.swift:274
+SubtitleSidecarSession.SubtitleSidecarRefusal	unreadable	SubtitleSidecarSession.swift:84	cue-output-tests/main.swift:270
+SubtitleSidecarSession.SubtitleSidecarRefusal	malformed	SubtitleSidecarSession.swift:85	cue-output-tests/main.swift:268
+SubtitleSidecarSession.SubtitleSidecarRefusal	staleCompletion	SubtitleSidecarSession.swift:82 SubtitleSidecarSession.swift:83 SubtitleSidecarSession.swift:87	cue-output-tests/main.swift:228 cue-output-tests/main.swift:235 cue-output-tests/main.swift:242 cue-output-tests/main.swift:249 cue-output-tests/main.swift:281 cue-output-tests/main.swift:300
+SubtitleSidecarSession.SubtitleSidecarRefusal	invalidDelay	SubtitleSidecarSession.swift:98	cue-output-tests/main.swift:183
+SubtitleTrack.LoadError	unknownFormat	SubtitleTrack.swift:44	subtitle-tests/SubtitleTrackTests.swift:66
+SubtitleTrack.LoadError	unreadable	SubtitleTrack.swift:46 SubtitleSidecarSession.swift:84	subtitle-tests/SubtitleTrackTests.swift:72 cue-output-tests/main.swift:270
+VTTParser.VTTError	emptyDocument	VTTParser.swift:143 VTTParser.swift:145	vtt-parser-tests/main.swift:16 vtt-parser-tests/main.swift:135
+VTTParser.VTTError	inputTooLarge	VTTParser.swift:139	vtt-parser-tests/main.swift:17
+VTTParser.VTTError	tooManyLines	VTTParser.swift:221	vtt-parser-tests/main.swift:18
+VTTParser.VTTError	lineTooLong	VTTParser.swift:232	vtt-parser-tests/main.swift:19
+VTTParser.VTTError	tooManyCues	VTTParser.swift:200	vtt-parser-tests/main.swift:20
+VTTParser.VTTError	missingSignature	VTTParser.swift:146	vtt-parser-tests/main.swift:21
+VTTParser.VTTError	badHeader	VTTParser.swift:151	vtt-parser-tests/main.swift:22
+VTTParser.VTTError	badTimingLine	VTTParser.swift:193 VTTParser.swift:273	vtt-parser-tests/main.swift:23
+VTTParser.VTTError	badTimestamp	VTTParser.swift:275 VTTParser.swift:276	vtt-parser-tests/main.swift:24
+VTTParser.VTTError	endNotAfterStart	VTTParser.swift:277	vtt-parser-tests/main.swift:25
+VTTParser.VTTError	missingText		vtt-parser-tests/main.swift:26
+VTTParser.VTTError	textContainsArrow	VTTParser.swift:198	vtt-parser-tests/main.swift:27
+VTTParser.VTTError	badSetting	VTTParser.swift:326 VTTParser.swift:333 VTTParser.swift:341 VTTParser.swift:345 VTTParser.swift:349 VTTParser.swift:352 VTTParser.swift:356 VTTParser.swift:359	vtt-parser-tests/main.swift:28
+VTTParser.VTTError	duplicateSetting	VTTParser.swift:329	vtt-parser-tests/main.swift:29
+VTTParser.VTTError	unknownRegion	VTTParser.swift:363	vtt-parser-tests/main.swift:30
+VTTParser.VTTError	badRegion	VTTParser.swift:180 VTTParser.swift:386 VTTParser.swift:388 VTTParser.swift:392 VTTParser.swift:395 VTTParser.swift:398 VTTParser.swift:401 VTTParser.swift:404 VTTParser.swift:406 VTTParser.swift:410	vtt-parser-tests/main.swift:31
+VTTParser.VTTError	misplacedBlock	VTTParser.swift:173 VTTParser.swift:178	vtt-parser-tests/main.swift:32
+VTTParser.VTTError	noteContainsArrow	VTTParser.swift:168	vtt-parser-tests/main.swift:33
