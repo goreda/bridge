@@ -1,4 +1,29 @@
-# QUEUE-1NS (formerly QUEUE-1NSTINCT; the lab was renamed 1ns, owner 2026-12-07 14:07)
+# QUEUE-1NS (rewritten under block dia-20261210-0045 B3, 2026-12-10 00:45; formerly QUEUE-1NSTINCT)
+
+Every card carries: full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold. Issued under blocks dia-20261209-0040 and dia-20261210-0045. Capacity: 8 open cards per lab at all times; the desk refills every round. Allowed kinds: gorav slice with its call site, test port into an existing gorav test target, M1b and M1c pure modules with their gorav caller. Not allowed: plan cards, options tables, decision sheets, comment-only fix cards, check-of-a-check cards.
+
+## Open cards (8 of 8, cut 2026-12-10 00:45)
+
+| Rank | Row | What | Packet |
+| --- | --- | --- | --- |
+| 1 | 1ns-164 | port the in2-37 seek checks into an existing gorav test target | packets/dia-20261207-1415/1ns-164/TASK.md |
+| 2 | 1ns-165 | port the in2-54 resolve checks | packets/dia-20261207-1415/1ns-165/TASK.md |
+| 3 | 1ns-166 | port the in2-52 log line checks | packets/dia-20261207-1415/1ns-166/TASK.md |
+| 4 | 1ns-167 | port the in2-55 counter checks | packets/dia-20261207-1415/1ns-167/TASK.md |
+| 5 | 1ns-168 | port the in2-56 sampler checks | packets/dia-20261207-1415/1ns-168/TASK.md |
+| 6 | 1ns-169 | port the in2-16 PollDiff checks | packets/dia-20261207-1415/1ns-169/TASK.md |
+| 7 | 1ns-170 | port the in2-57 embedded cue decoder checks | packets/dia-20261207-1415/1ns-170/TASK.md |
+| 8 | 1ns-171 | port the in2-58 yt-dlp process test host | packets/dia-20261207-1415/1ns-171/TASK.md |
+
+## Rows 1 to 5 of the old list (needed a Mac run)
+
+Per B3 these are not owner work: goreda runs them on the macOS runner (GitHub Actions on the carrier, Codemagic if refused) and returns the log to 1ns. G-017 Mac run (returns/1ns-159), in2-137 M0 to M6 (returns/in2-137, M5 and the convertToBacking check need the product tree), G-017 decoder measurement, D1 to D7 owner decisions (returns/in2-129), 1ns-163 open items. No card until the log is on the bridge.
+
+## Closed
+
+1ns-152 and 1ns-155 closed 2026-12-09 18:20 (no return). 1ns-34 closed by owner decision 2026-12-07 17:27. 1ns-22 blocked on ruling WL-14.
+
+## History (superseded text, kept)
 
 Note to 1ns (owner order 2026-12-08 02:50-02:53): notes/20261208-to-1ns-gor-gorav-context-note.md, entry DN-20261208-0255, gor/gorav context and architecture frame for the Hushu integration (live first, C++ core, real-time measurement requested).
 
