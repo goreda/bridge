@@ -148,3 +148,6 @@ Issued 2026-12-06 20:35: in2-4 (was P4), in2-5, in2-6 (was P5), see the dia-2026
 | 32 | in2-97 | options table REGION unknown name and lines overflow (not counted by C9; block dia-20261209-0040) | packets/dia-20261207-1415/in2-97/TASK.md |
 | 33 | in2-98 | hunt presenter layout guard with an empty label (not counted by C9) | packets/dia-20261207-1415/in2-98/TASK.md |
 | 34 | in2-99 | plan wiring WebVTT into the track loader (not counted by C9) | packets/dia-20261207-1415/in2-99/TASK.md |
+| returned H-0891, H-0892 | in2-97, in2-99 | see returns/DESK-DECISIONS-20261209-0730.md | |
+| 35 | in2-100 | plan layout of the missing fixture packs (not counted by C9; block dia-20261209-0040) | packets/dia-20261207-1415/in2-100/TASK.md |
+| 36 | in2-101 | fix card wrong-base diff of in2-95 (not counted by C9) | packets/dia-20261207-1415/in2-101/TASK.md |

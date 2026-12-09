@@ -1,0 +1,7 @@
+1ns-131 EXECUTED LOG (bridge main adc2dd47, Ubuntu x86_64, Swift NOT_RUN)
+1. sha256sum -c returns/in2-95/SHA256SUMS -> 0 non-OK.
+2. /tmp/p117/w95: reverse-applied each diffs/*.diff to its edited/ file, cmp vs snapshots/LATEST: srt/ass/track == gorav/Sources/subtitle-tests; ctl/plan == archive/gor/Packages/gorav/Sources/subtitle-tests (gorav copies differ: ctl char 19 line 2, plan char 18075 line 234); cue fixture-row files == snapshot via 0-line diffs; vtt/main == snapshot; cue/main checked by direct diff vs snapshot cue-output-tests/main.swift: 13 hunks var -> nonisolated(unsafe) var only.
+3. Read diffs: srt/ass/track/plan = failures var only; ctl = failures + ctl var; vtt-main = pass/fail/bigDoc vars; cue-CueBatchFixtureRows.swift.diff and cue-SidecarFixtureRows.swift.diff are 0 lines; cue-main.swift.diff base is tests/vtt/main.swift (wrong base, 470 lines).
+4. out/ cmp all seven programs x {5, 6_ed}: M0 == M1 == M2 byte-identical each. Result tails: ALL_CHECKS_PASS exit 0 (srt/ass/track/plan), ctl all pass, vtt 13 PASS 1 FAIL exit 1, cue 74 PASS 2 FAIL exit 1. PASS-line counts: track 25, ctl 20, plan 42 (including trailers).
+5. Fixtures: ls /tmp/bridge70/kits -> b7-transport-flake, n03-negstart-mismatch only. Quoted vtt main.swift VTT_FIXTURES line and cue main.swift packPath lines; FAIL rows in vtt_M0_5.txt and cue_M0_5.txt as in the report.
+NOT_RUN: swiftc, builds, programs, Darwin.

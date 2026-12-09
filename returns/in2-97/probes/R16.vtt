@@ -1,0 +1,7 @@
+WEBVTT
+
+REGION
+id:r1 width:50% width:60% colour:red
+
+00:00.000 --> 00:01.000
+hello

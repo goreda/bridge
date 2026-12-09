@@ -1,0 +1,8 @@
+P1 load .vtt: unknownFormat(path: "/tmp/work/in2-99/in2-99/m/movie.vtt")
+P2 AutoLoad.extensions: ["ass", "srt", "ssa"]
+P3 discover next to movie.mkv: []
+P4 plan.select(.auto) with a vtt candidate: failure(noExactSidecar)
+P5 plan.select(.path) with a vtt candidate: failure(unsupportedASS)
+P6 plan.select(.tag) with tagged vtt: failure(unsupportedASS)
+P7 VTTParser cue text keeps tags: [["<v Bob>hi</v>"]]
+P8 controller takes a Track with format vtt: primary format = vtt

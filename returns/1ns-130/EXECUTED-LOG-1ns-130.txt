@@ -1,0 +1,7 @@
+1ns-130 EXECUTED LOG (bridge main adc2dd47, Ubuntu x86_64, Swift NOT_RUN)
+1. sha256sum -c returns/in2-94/SHA256SUMS -> 0 non-OK. diff -r base2 == returns/in2-90/stack.
+2. /tmp/p117/w94: fwd = base2 + STACK2.diff -p1 -> diff -r == stack2 (FWD_OK); rev = stack2 + patch -R -> diff -r == base2 (REV_OK).
+3. Re-apply in order on base2: in2-89/FIXES.diff, in2-91/FIXES.diff, in2-92/FIXES-92.diff -> all exit 0, no fuzz/offset/reject strings; final diff -r == stack2 (reapply==stack2).
+4. Swapped order: in2-92 first -> "Hunk #1 succeeded at 393 (offset 1 line)" exit 0; in2-89 after -> exit 0 clean; in2-91 after -> diff -r == stack2 (alt-order==stack2).
+5. Logs out/: tests89-s6/-s5 SUMMARY 12/6/6/18 pass 0 fail; probe92-s6 21 LOAD 19 REFUSE, G02 LOAD l=0; diff91-s6 extras line 0 differences all four checks; probes91-s6 "all count issueCount=1 exit=0". cmp/SUMMARY.txt read: all comparisons 0 diff lines; tests83/diff91 note 2 wrapper rc=0 lines in the in2-91 logs only.
+NOT_RUN: swiftc, builds, programs, Darwin.

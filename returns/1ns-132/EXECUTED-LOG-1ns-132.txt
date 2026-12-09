@@ -1,0 +1,8 @@
+1ns-132 EXECUTED LOG (bridge main adc2dd47, Ubuntu x86_64, Swift NOT_RUN)
+1. sha256sum -c returns/in2-96/SHA256SUMS -> 0 non-OK.
+2. cmp orig/GorAVSubtitles/* vs snapshots/LATEST/gorav/Sources/GorAVSubtitles -> both equal.
+3. /tmp/p117/w96: patch OPTION-B.diff fwd on orig -> diff -r vs new/ EQUAL; reverse -> EQUAL orig. OPTION-B-schedule.diff and OPTION-B-plan.diff each alone fwd (own file == new, other stays orig) and rev (== orig). Together fwd == new, rev == orig.
+4. optionC/OPTION-C-reverse-h3.diff: fwd on returns/in2-89/after/VTTParser.swift -> cmp vttC/VTTParser.swift EQUAL; rev on vttC -> cmp in2-89 after EQUAL. vttC vs in2-89 before differ at char 7855 line 172 (expected).
+5. Read both B hunks: schedule :44 adds && !cue.lines.isEmpty; plan :345 adds && !$0.lines.isEmpty. Read SubtitlePlan.swift:334-351 overlay (covering filter, max by start, suppressed from same covering) and SubtitleCueDelivery.swift:28-34 sample path.
+6. Read out/: probes93-opt{A,B,C}-s6.txt (E01..E15 rows as quoted in the report); cmp s5 == s6 for A, B, C. tests83-opt{A,B,C}-s6.txt identical tails (41000 runs 0 differences; 103388 capped runs 0 differences). tests89 SUMMARY lines: A/B H1 12 H2 6 H3 6 K 18; C H3 pass=0 fail=6.
+NOT_RUN: swiftc, builds, probes, tests, Darwin.

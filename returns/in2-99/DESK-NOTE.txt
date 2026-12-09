@@ -1,0 +1,1 @@
+in2-99 return: 4,309 B, sha256 7dc3e5aa741f4e153ac89b41ff9f46330db6d252a2ea42f0e8a61424c5291e90 (data: href read from the lab page; the page entry gives no archive sha). The desk checked SHA256SUMS: all OK, 6 files.
