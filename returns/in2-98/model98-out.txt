@@ -1,0 +1,50 @@
+== H0 empty string measures 0
+H0 base C1 primary lines []: nil (layout refused, no frame applied to either label)
+H0 hunk C1 primary lines []: - | -
+H0 base C2 primary [""]: nil (layout refused, no frame applied to either label)
+H0 hunk C2 primary [""]: nil (layout refused, no frame applied to either label)
+H0 base C3 primary ["   "] (blanks): h=26 y=24 | -
+H0 hunk C3 primary ["   "] (blanks): h=26 y=24 | -
+H0 base C4 primary ["a",""] (trailing empty line): h=52 y=24 | -
+H0 hunk C4 primary ["a",""] (trailing empty line): h=52 y=24 | -
+H0 base C5 primary ["","a"] (leading empty line): h=52 y=24 | -
+H0 hunk C5 primary ["","a"] (leading empty line): h=52 y=24 | -
+H0 base C6 primary ["",""]: h=52 y=24 | -
+H0 hunk C6 primary ["",""]: h=52 y=24 | -
+H0 base C7 primary text, secondary lines []: nil (layout refused, no frame applied to either label)
+H0 hunk C7 primary text, secondary lines []: h=26 y=24 | -
+H0 base C8 primary lines [], secondary text: nil (layout refused, no frame applied to either label)
+H0 hunk C8 primary lines [], secondary text: - | h=26 y=670
+H0 base C9 both lines []: nil (layout refused, no frame applied to either label)
+H0 hunk C9 both lines []: - | -
+H0 base C10 control: primary text only: h=26 y=24 | -
+H0 hunk C10 control: primary text only: h=26 y=24 | -
+H0 base C11 control: both text: h=26 y=24 | h=26 y=670
+H0 hunk C11 control: both text: h=26 y=24 | h=26 y=670
+H0 base C12 control: no cues: - | -
+H0 hunk C12 control: no cues: - | -
+== H1 empty string measures one line
+H1 base C1 primary lines []: h=26 y=24 | -
+H1 hunk C1 primary lines []: - | -
+H1 base C2 primary [""]: h=26 y=24 | -
+H1 hunk C2 primary [""]: h=26 y=24 | -
+H1 base C3 primary ["   "] (blanks): h=26 y=24 | -
+H1 hunk C3 primary ["   "] (blanks): h=26 y=24 | -
+H1 base C4 primary ["a",""] (trailing empty line): h=52 y=24 | -
+H1 hunk C4 primary ["a",""] (trailing empty line): h=52 y=24 | -
+H1 base C5 primary ["","a"] (leading empty line): h=52 y=24 | -
+H1 hunk C5 primary ["","a"] (leading empty line): h=52 y=24 | -
+H1 base C6 primary ["",""]: h=52 y=24 | -
+H1 hunk C6 primary ["",""]: h=52 y=24 | -
+H1 base C7 primary text, secondary lines []: h=26 y=24 | h=26 y=670
+H1 hunk C7 primary text, secondary lines []: h=26 y=24 | -
+H1 base C8 primary lines [], secondary text: h=26 y=24 | h=26 y=670
+H1 hunk C8 primary lines [], secondary text: - | h=26 y=670
+H1 base C9 both lines []: h=26 y=24 | h=26 y=670
+H1 hunk C9 both lines []: - | -
+H1 base C10 control: primary text only: h=26 y=24 | -
+H1 hunk C10 control: primary text only: h=26 y=24 | -
+H1 base C11 control: both text: h=26 y=24 | h=26 y=670
+H1 hunk C11 control: both text: h=26 y=24 | h=26 y=670
+H1 base C12 control: no cues: - | -
+H1 hunk C12 control: no cues: - | -

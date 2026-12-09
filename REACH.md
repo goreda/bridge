@@ -240,3 +240,9 @@ No row is marked rejected. Superseded: in2-1 r1, in2-2 v1 (rejected in 1ns-1 as 
 | 1ns-130 SECOND-READER-IN2-94 | 1ns | yes (returns-1ns-130.tgz sha256 cd0697b3... verified, G1126) | integrate as a review: stack 2 holds, order changes only the offset | none |
 | 1ns-131 SECOND-READER-IN2-95 | 1ns | yes (returns-1ns-131.tgz sha256 f7e080ff... verified, G1127) | integrate as a review: outputs identical; one shipped diff has the wrong base (in2-101) | none |
 | 1ns-132 SECOND-READER-IN2-96 | 1ns | yes (returns-1ns-132.tgz sha256 50e55be5... verified, G1128) | integrate as a review: option diffs and table hold | none |
+| in2-98 PRESENTER-GUARD | in2 | yes (in2-98-return.tar.gz sha256 8f1a5e03... verified, H-0893) | integrate as a finding: archive copy refuses the whole layout if an empty label measures 0 (Mac run needed); gorav copy draws a 90 pt empty box | presenter hunk (D4) |
+| in2-100 FIXTURE-PACK-LAYOUT | in2 | yes (data: href 5,840 B sha256 d8f6db69..., SHA256SUMS OK, no archive sha on the page entry, H-0895) | integrate as a plan: exact pack layout from the test sources, rows PROPOSED, nothing shipped | none |
+| in2-101 CUE-DIFF-FIX | in2 | yes (data: href 6,133 B sha256 fe35c006..., SHA256SUMS OK, no archive sha on the page entry, H-0894) | integrate as a fix of in2-95: cue diff re-made, desk checked forward and reverse | none |
+| 1ns-133 SECOND-READER-IN2-97 | 1ns | yes (returns-1ns-133.tgz sha256 8e6773ef... verified, G1129) | integrate as a review: hunks, compositions and contentID claim hold | none |
+| 1ns-134 SECOND-READER-IN2-99 | 1ns | yes (returns-1ns-134.tgz sha256 33ed4101... verified, G1130) | integrate as a review: 12 of 13 rows exact, one off by one | none |
+| 1ns-135 PARSER-LENIENCY-TABLE | 1ns | yes (returns-1ns-135.tgz sha256 d0724790... verified, G1131) | integrate as a table: five input kinds across ASS, SRT, VTT | none |

@@ -1,0 +1,23 @@
+# 1ns-135 leniency table: ASS vs SRT vs VTT (stacked patches)
+EXECUTED: file:line reads of snapshots/LATEST/gorav/Sources/GorAVSubtitles/ASSParser.swift and SRTParser.swift, and returns/in2-94/stack2/VTTParser.swift (= LATEST + in2-89 + in2-92; in2-97 options NOT applied, no pick). NOT_RUN: Swift, probes. No patch, no pick.
+Line refs: A: = ASSParser.swift (LATEST), S: = SRTParser.swift (LATEST), V: = VTTParser.swift (stack 2).
+
+| input kind | ASS | SRT | VTT (stacked) |
+|---|---|---|---|
+| unknown field / setting name | IGNORED: unknown section skipped (A:140-141); unknown line kinds in a known section fall through (A:112-139, no else); unknown Script Info keys unread (A:113-115); unknown Format field names never read (name lookups, A:169-172, A:196) | N/A, no fields. Closest: timing-line coordinate tail ignored (S:74-75) | SPLIT: cue setting unknown name SKIPPED (V:328 continue, in2-89 H2); REGION setting unknown name REFUSED badRegion (V:406 default); unknown block parsed as cue (identifier line), refuses badTimingLine if line 2 has no "-->" (V:189-193) |
+| bad value in a known field | SPLIT: bad Style value SKIPPED with typed reason, load continues (A:168 field count, A:172 missing field, A:173 bad fontsize, A:174 bad colour); bad Dialogue value REFUSES (A:195 field count, A:197-198 timestamp, A:199 order); bad PlayResX/Y value silently nil (A:114-115) | REFUSES: badTimestamp S:73/76, badTimingLine S:47/72, endNotAfterStart S:77 | REFUSES: badSetting (V:333 vertical, V:341 line digits, V:345/352 align lists, V:349/356 percent, V:359 align); badRegion for REGION values (V:392 width, V:395-396 lines); percent range 0..100 (V:306-311) |
+| duplicate field | LENIENT: duplicate name in one Format list: first wins (firstIndex, A:169-172/196); a repeated Format: line overwrites, no refusal (A:126-131); duplicate style names unchecked (A:121) | N/A for fields; duplicate cue indices ACCEPTED (monotonic not required, S:13-14) | STRICT: duplicate cue setting REFUSES duplicateSetting (V:329); duplicate REGION key REFUSES badRegion (V:388); duplicate region id REFUSES badRegion (V:180) |
+| empty text payload | REFUSES: missingText (A:207); override-only body refuses overrideOnlyText instead (A:206) | REFUSES: missingText (S:58) | LOADS: lines == [] (V:196-201, no missingText guard since in2-89 H3) |
+| missing optional header | [Script Info] and [V4+ Styles] optional; PlayResX/Y individually optional, absent = nil (A:99-100, 113-115). Required: [Events] (A:144) and its Format (A:128-129, A:133) | No header concept; UTF-8 BOM tolerated (S:29-30) | WEBVTT signature REQUIRED (V:144-146 missingSignature); optional comment after it (V:240-247); header block allowed until first blank line if no "-->" (V:149-153); STYLE/REGION/NOTE optional (V:167-184) |
+
+## Disagreements and whether a spec explains them
+1. Empty payload: VTT loads, ASS/SRT refuse. EXPLAINED: WebVTT 4.2.2 cue payload is "zero or more" lines (spec copy returns/in2-88/webvtt-index.bs), so VTT's leniency is the spec; SRT blocks are defined as index+timing+text, and ASS empty Dialogue text is conventionally dropped - both refusals are format-shaped choices, no spec contradiction.
+2. Unknown setting name: VTT is internally split (cue skip vs REGION refuse) and disagrees with ASS's ignore-all. PARTLY EXPLAINED: WebVTT 6.3 ignores unknown cue setting names (matches V:328); the 6.2 region algorithm also skips unknown names (in2-92 reading), so the REGION refusal at V:406 is STRICTER than the spec, a deliberate stance. ASS has no spec; ignoring unknown fields matches renderer convention.
+3. Duplicates: VTT refuses all three duplicate kinds, ASS tolerates all. PARTLY EXPLAINED: the WebVTT algorithms do not refuse duplicates (in2-92), so VTT's strictness is a chosen stance, documented in the parser header (V:21-22: "stricter than the spec, which ignores them; chosen to match SRTParser's no-guessing stance").
+4. Bad values: ASS styles skip-and-continue, everything else refuses. NOT spec-explained; ASS convention keeps a file playable with a broken style table.
+5. Required magic: VTT requires the WEBVTT signature; SRT/ASS have no signature. EXPLAINED by WebVTT 4.1 (signature is mandatory there).
+
+## Notes
+- VTT header comment V:21-22 is STALE for cue settings: it says unknown names refuse, but in2-89 H2 made them skip (V:328). It still describes REGION settings correctly.
+- Open owner decisions sit on top of rows 1-3: D2 (REGION unknown name / lines overflow, in2-97 options NB/OB/OC, no pick) and D1 (empty cue handling downstream, in2-96). The table is the current stack-2 state, not any option.
+- SRT rows 1 and 3 are N/A by construction: the format has no named fields. The coordinate tail is the only name-like syntax and it is ignored.
