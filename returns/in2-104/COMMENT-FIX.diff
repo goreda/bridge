@@ -1,0 +1,15 @@
+--- a/VTTParser.swift
++++ b/VTTParser.swift
+@@ -17,9 +17,9 @@
+ ///   one or more text lines (no "-->"), kept verbatim (inline tags untouched).
+ /// - Timestamps: [hh:]mm:ss.ttt, hours >= 2 digits, mm/ss two digits < 60,
+ ///   milliseconds exactly three digits, "." only. end must be > start.
+-/// - Settings: vertical, line, position, size, align, region. Unknown names,
+-///   bad values, duplicates and unknown region ids refuse (stricter than the
+-///   spec, which ignores them; chosen to match SRTParser's no-guessing stance).
++/// - Settings: vertical, line, position, size, align, region. Cue settings skip unknown names
++///   (in2-89 H2); bad values, duplicates and unknown region ids refuse; REGION settings refuse
++///   unknown names too (stricter than the spec, which ignores them; matches SRTParser's stance).
+ /// - Overlapping cues are accepted; file order is preserved. `SubtitleCue.index`
+ ///   is the 1-based position of the cue in file order. Identifiers and settings
+ ///   do not fit the pinned SubtitleCue type (unchanged), so they travel in the

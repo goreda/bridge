@@ -155,3 +155,7 @@ Issued 2026-12-06 20:35: in2-4 (was P4), in2-5, in2-6 (was P5), see the dia-2026
 | 37 | in2-102 | plan one Mac checklist (not counted by C9; block dia-20261209-0040) | packets/dia-20261207-1415/in2-102/TASK.md |
 | 38 | in2-103 | check LATEST/gorav controller and plan tests in Swift 6 (not counted by C9) | packets/dia-20261207-1415/in2-103/TASK.md |
 | 39 | in2-104 | fix card stale VTTParser header comment (not counted by C9) | packets/dia-20261207-1415/in2-104/TASK.md |
+| returned H-0896, H-0897, H-0898 | in2-104, in2-103, in2-102 | see returns/DESK-DECISIONS-20261209-0830.md | |
+| 40 | in2-105 | fix card stale comments in the stacked module (not counted by C9; block dia-20261209-0040) | packets/dia-20261207-1415/in2-105/TASK.md |
+| 41 | in2-106 | options table region references D3 (not counted by C9) | packets/dia-20261207-1415/in2-106/TASK.md |
+| 42 | in2-107 | options table carry or drop cue settings D5 (not counted by C9) | packets/dia-20261207-1415/in2-107/TASK.md |

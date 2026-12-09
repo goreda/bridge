@@ -1,0 +1,8 @@
+1ns-137 EXECUTED LOG (bridge main c321c06a, Ubuntu x86_64, Swift NOT_RUN)
+1. sha256sum -c returns/in2-100/SHA256SUMS -> 0 non-OK.
+2. cmp snapshots/2ddfc14e vs snapshots/LATEST/archive for vtt-parser-tests/main.swift and cue-output-tests/{main,CueBatchFixtureRows,SidecarFixtureRows}.swift -> all EQUAL.
+3. vtt-parser-tests/main.swift read :10-158: manifest rules :45-63, errTag list :14-35, outcome :36-41, ten fixture blocks :66-142, inline bounds :119-137, NEGCTL :144-155, trailer :157-158. All report claims mapped to lines (see REPORT b/c).
+4. CueBatchFixtureRows.swift read whole (175 lines): mandatory keys :109-112, cueFor :35-48, events :51-66, script rows :114-134, sample rows :136-160, pin in header comment. SidecarFixtureRows.swift read whole (112 lines): temp dir/files/rename, discovery rows, determinism row, replaceSourceCases (sequence skip, closeFirst SKIP), status uppercased.
+5. Outputs: out-harness-cue-emptypacks.txt (0/0 per pack, 74 PASS 0 FAIL, exit 0), out-harness-vtt-onefile.txt (44 PASS 0 FAIL, exit 0), out-shapes-M0/M2 (19 rows each; swift5 cmp == swift6; before/after pairs matched against table (b)).
+6. arch-196s H0595 citation verified at cue-output-tests/main.swift:313.
+NOT_RUN: swiftc, harnesses, Darwin.

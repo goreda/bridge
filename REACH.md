@@ -246,3 +246,9 @@ No row is marked rejected. Superseded: in2-1 r1, in2-2 v1 (rejected in 1ns-1 as 
 | 1ns-133 SECOND-READER-IN2-97 | 1ns | yes (returns-1ns-133.tgz sha256 8e6773ef... verified, G1129) | integrate as a review: hunks, compositions and contentID claim hold | none |
 | 1ns-134 SECOND-READER-IN2-99 | 1ns | yes (returns-1ns-134.tgz sha256 33ed4101... verified, G1130) | integrate as a review: 12 of 13 rows exact, one off by one | none |
 | 1ns-135 PARSER-LENIENCY-TABLE | 1ns | yes (returns-1ns-135.tgz sha256 d0724790... verified, G1131) | integrate as a table: five input kinds across ASS, SRT, VTT | none |
+| in2-102 MAC-CHECKLIST | in2 | yes (data: href 3,101 B sha256 835773ae..., SHA256SUMS OK, no archive sha on the page entry, H-0898) | integrate as a plan: six Mac steps, M1 decides the presenter hunk; nothing run | a Mac run |
+| in2-103 CTL-PLAN-TESTS-SWIFT6 | in2 | yes (data: href 15,423 B sha256 60411b82..., SHA256SUMS OK, no archive sha on the page entry, H-0897) | integrate as a check result: 12 runs 0 FAIL, outputs identical on three modules | none |
+| in2-104 HEADER-COMMENT-FIX | in2 | yes (data: href 6,701 B sha256 bdfc70aa..., SHA256SUMS OK, no archive sha on the page entry, H-0896) | integrate as a fix proposal: comment-only diff, desk forward check equal | none |
+| 1ns-136 SECOND-READER-IN2-98 | 1ns | yes (returns-1ns-136.tgz sha256 41ef134f... verified, G1132) | integrate as a review: presenter facts confirmed | none |
+| 1ns-137 SECOND-READER-IN2-100 | 1ns | yes (returns-1ns-137.tgz sha256 aa132983... verified, G1133) | integrate as a review: pack layout matches the test sources | none |
+| 1ns-138 SECOND-READER-IN2-101 | 1ns | yes (returns-1ns-138.tgz sha256 96f313f8... verified, G1134) | integrate as a review: diffs hold, two small count corrections | none |
