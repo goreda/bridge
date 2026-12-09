@@ -2,20 +2,21 @@
 
 Every card carries: full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold. Issued under blocks dia-20261209-0040 and dia-20261210-0045. Capacity: 8 open cards per lab at all times; the desk refills every round (B3 replaces the 3-card cap, the 5-returns-without-caller stop, the 12-09 16:16 no-cards order and C9 as a card stopper). Caller cards go first. Not allowed: plan cards, options tables, decision sheets, comment-only fix cards, check-of-a-check cards. Done-when of a caller card: Linux swift build of the target that holds the call site, its tests, and the call site file:line named. A return whose caller is macOS-only goes to team 2 as the call site file:line plus a patch file.
 
-## Open cards (8 of 8, refilled 2026-12-10 01:30)
+## Open cards (8 of 8, refilled 2026-12-10 02:00)
 
 | Rank | Row | What | Packet |
 | --- | --- | --- | --- |
-| 1 | in2-141 | wire GorAVLogLines + GorAVLogSink (in2-52) into the log call sites | packets/dia-20261207-1415/in2-141/TASK.md |
-| 2 | in2-142 | wire DecodePathCounter (in2-55) into the decode path | packets/dia-20261207-1415/in2-142/TASK.md |
-| 3 | in2-143 | wire PollDiff (in2-16) into the poll apply site | packets/dia-20261207-1415/in2-143/TASK.md |
-| 4 | in2-144 | wire the embedded cue decoder (in2-57 with in2-61..65, 70) | packets/dia-20261207-1415/in2-144/TASK.md |
-| 5 | in2-145 | wire GatePollComparison (in2-39) into the frame0 gate poll site | packets/dia-20261207-1415/in2-145/TASK.md |
-| 6 | in2-146 | wire PresentSampler (in2-56) into the presenter call site, or name the site | packets/dia-20261207-1415/in2-146/TASK.md |
-| 7 | in2-147 | wire HandInputChoice + EyeRectResolver (in2-26, in2-27) | packets/dia-20261207-1415/in2-147/TASK.md |
-| 8 | in2-148 | wire FaceHoldMachine r2 (in2-34) | packets/dia-20261207-1415/in2-148/TASK.md |
+| 1 | in2-148 | wire FaceHoldMachine r2 (in2-34) into its call site | packets/dia-20261207-1415/in2-148/TASK.md |
+| 2 | in2-149 | consolidate the in2-139..146 patches into one ordered series | packets/dia-20261207-1415/in2-149/TASK.md |
+| 3 | in2-150 | embedded subtitle session side (cue events from packets) | packets/dia-20261207-1415/in2-150/TASK.md |
+| 4 | in2-151 | pump-side submitted and refusal counters | packets/dia-20261207-1415/in2-151/TASK.md |
+| 5 | in2-152 | wire WireLogCollector (in2-30) at the gor wire log site | packets/dia-20261207-1415/in2-152/TASK.md |
+| 6 | in2-153 | wire StampQuads and WireGlyphRun (in2-31, in2-23) at the gor stamp site | packets/dia-20261207-1415/in2-153/TASK.md |
+| 7 | in2-154 | wire WireDrawList (in2-41) | packets/dia-20261207-1415/in2-154/TASK.md |
+| 8 | in2-155 | wire WireFrameFill r2 (in2-38) | packets/dia-20261207-1415/in2-155/TASK.md |
 
-Returned 2026-12-10 01:00 to 01:18 and decided in returns/DESK-DECISIONS-20261210-0130.md: in2-139 (H-0933), in2-140 (H-0934). Cut 2026-12-10 01:30: in2-147, in2-148 (open 8 of 8).
+Returned and decided in returns/DESK-DECISIONS-20261210-0200.md: in2-141 to in2-147. Queued after these (needs a free slot): in2-45 WireDefaults, in2-17 and in2-21 WireCropVariants and WireFrameStep r2 at the gor sites.
+
 
 ## Returns on the delivery branch without a caller, queued after the open cards
 

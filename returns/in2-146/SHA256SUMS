@@ -1,0 +1,8 @@
+03661093ff70634620cb1090f4568b99fee446987fdc417eda049446b56c6309  ./PRESENTSAMPLER-LOG.txt
+794326a96c340da6c85214a3ffcfabdc3063d8ac42e3cb1127b932bea9285dc5  ./REPORT.md
+9189f43fcfb070e59f0aeb0dafe1fb7c2ca8f6c8df0ed5776522387a2376b245  ./new-files/Sources/GorAVCore/GorAVLogLines.swift
+02b300edb5eb70b25311bf1a37f00af861c4fc07976cf239766b2809cfcefd2e  ./new-files/Sources/GorAVCore/GorAVLogSink.swift
+c32c8891660c01e3ea922935f812437abd8e9276379eaf292de906981068f7c9  ./new-files/Sources/GorAVCore/PresentSampler.swift
+bcb66b2b5a368a69df24477cf1059c63264809cbd861e0bdb1eeead80f4b86ce  ./new-files/Sources/present-sampler-tests/main.swift
+ed0f0a7156e7a007efd5d7fe499e84e945e73d8b0824e03d8a90aeb65c82ac6c  ./patches/MetalRenderer.diff
+f2619ea0b8f85b7265431db90b4c77b3a9dd05fdc9cc1db725a07e0816d25c58  ./patches/Package.diff

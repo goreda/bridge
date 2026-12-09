@@ -1,0 +1,8 @@
+8b8bb61b0c82d2af922f60e6f1be403d8f41c9af064f91ce41af9171801ef323  ./DECODEPATH-LOG.txt
+bbe9ffea5da63a0497aa1ace13ddf642512877e2bc302be0fe81e5e5fcabe595  ./REPORT.md
+568ac0678deafdc89fb3560900fcdfe5c078dd8ddcdafc86a932b9f44b3e40cf  ./new-files/Sources/GorAVCore/DecodePathCounter.swift
+9189f43fcfb070e59f0aeb0dafe1fb7c2ca8f6c8df0ed5776522387a2376b245  ./new-files/Sources/GorAVCore/GorAVLogLines.swift
+02b300edb5eb70b25311bf1a37f00af861c4fc07976cf239766b2809cfcefd2e  ./new-files/Sources/GorAVCore/GorAVLogSink.swift
+5db743308ae4fd1989d4130e836aa7805a3b1558d8a48cf6a580f700329c3084  ./new-files/Sources/decode-path-counter-tests/main.swift
+ee1695c88ebf644c6c718240121e4129bca4a5bb65f53dc7302b86116d125435  ./patches/FFmpegSoftwareDecoder.diff
+73229fd78c57c85e58dc9baf95b08dbc4e5882f83e03d62b0615c42fb313af35  ./patches/Package.diff

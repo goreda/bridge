@@ -1,0 +1,2 @@
+TOTAL checks=19 passed=19 failed=0
+ALL PASS
