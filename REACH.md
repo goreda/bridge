@@ -229,3 +229,9 @@ No row is marked rejected. Superseded: in2-1 r1, in2-2 v1 (rejected in 1ns-1 as 
 | 1ns-124 SECOND-READER-IN2-89 | 1ns | yes (returns-1ns-124.tgz sha256 c992d2b1... verified, G1120) | integrate as a review: hunks and recounts hold | none |
 | 1ns-125 SECOND-READER-IN2-91 | 1ns | yes (returns-1ns-125.tgz sha256 641212ac... verified, G1121) | integrate as a review: Fenwick read line by line, guard correct | none |
 | 1ns-126 G017-RUNBOOK | 1ns | yes (returns-1ns-126.tgz sha256 56dfb154... verified, G1122) | integrate as a plan for team 2: nine steps, rows mapped | none |
+| in2-94 STACK-2 | in2 | yes (data: href 104,484 B sha256 24332bcb..., SHA256SUMS OK, no archive sha on the page entry, H-0888) | integrate as a check result: in2-89, 91, 92 stack on in2-90 with 0 fuzz; STACK2.diff forward and reverse checked by the desk | none |
+| in2-95 SNAPSHOT-PKG-TESTS | in2 | yes (in2-95-return.tar.gz sha256 94e0d2d6... verified, H-0890) | integrate as a check result: outputs identical on baseline and both stacks; fixture checks NOT_RUN | none |
+| in2-96 EMPTY-CUE-OPTIONS | in2 | yes (in2-96-return.tar.gz sha256 0b46db24... verified, H-0889) | integrate as a decision table (A, B, C), no pick | goreda decides the empty cue policy |
+| 1ns-127 SECOND-READER-IN2-90 | 1ns | yes (returns-1ns-127.tgz sha256 21538786... verified, G1123) | integrate as a review: replay and conflict reproduced | none |
+| 1ns-128 SECOND-READER-IN2-92 | 1ns | yes (returns-1ns-128.tgz sha256 ebd8b94c... verified, G1124) | integrate as a review: 6.4 tail read, nothing refuses | none |
+| 1ns-129 SECOND-READER-IN2-93 | 1ns | yes (returns-1ns-129.tgz sha256 37d1c710... verified, G1125) | integrate as a review: reader table complete; presenter guard risk needs a Mac | none |

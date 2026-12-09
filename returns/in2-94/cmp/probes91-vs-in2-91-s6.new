@@ -1,0 +1,18 @@
+--- all imax
+imax issues=1 truncated=false
+exit=0
+--- all imax-1
+imax-1 issues=1 truncated=false
+exit=0
+--- all imax-empty
+imax on an empty list issues=0 truncated=false
+exit=0
+--- all neg
+limit -1: issues=0 truncated=true
+limit -1000: issues=0 truncated=true
+limit -9223372036854775808: issues=0 truncated=true
+limit 0: issues=0 truncated=true
+exit=0
+--- all count
+issueCount=1
+exit=0

@@ -1,0 +1,10 @@
+--- a/VTTParser.swift
++++ b/VTTParser.swift
+@@ -194,6 +194,7 @@
+             let timingLine = startLine + k
+             let (s, e, settings) = try parseTiming(block[k], line: timingLine, regions: regionIDs)
+             let textLines = Array(block[(k + 1)...])
++            guard !textLines.isEmpty else { throw VTTError.missingText(line: timingLine + 1) }
+             for (t, l) in textLines.enumerated() where l.contains("-->") {
+                 throw VTTError.textContainsArrow(line: timingLine + 1 + t)
+             }

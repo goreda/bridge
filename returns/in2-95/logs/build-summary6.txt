@@ -1,0 +1,21 @@
+BUILD_FAIL ass M0 s6: /tmp/work/in2-95/in2-95/tests/ASSTests.swift:9:16: error: static property 'failures' is not concurrency-safe because it is nonisolated global shared mutable state
+BUILD_FAIL ass M1 s6: /tmp/work/in2-95/in2-95/tests/ASSTests.swift:9:16: error: static property 'failures' is not concurrency-safe because it is nonisolated global shared mutable state
+BUILD_FAIL ass M2 s6: /tmp/work/in2-95/in2-95/tests/ASSTests.swift:9:16: error: static property 'failures' is not concurrency-safe because it is nonisolated global shared mutable state
+BUILD_FAIL ctl M0 s6: /tmp/work/in2-95/in2-95/tests/SubtitleControllerTests.swift:10:14: error: main actor-isolated var 'failures' can not be mutated from a nonisolated context
+BUILD_FAIL ctl M1 s6: /tmp/work/in2-95/in2-95/tests/SubtitleControllerTests.swift:10:14: error: main actor-isolated var 'failures' can not be mutated from a nonisolated context
+BUILD_FAIL ctl M2 s6: /tmp/work/in2-95/in2-95/tests/SubtitleControllerTests.swift:10:14: error: main actor-isolated var 'failures' can not be mutated from a nonisolated context
+BUILD_FAIL cue M0 s6: /tmp/work/in2-95/in2-95/tests/cue-output/main.swift:9:51: error: main actor-isolated var 'passed' can not be mutated from a nonisolated context
+BUILD_FAIL cue M1 s6: /tmp/work/in2-95/in2-95/tests/cue-output/main.swift:9:51: error: main actor-isolated var 'passed' can not be mutated from a nonisolated context
+BUILD_FAIL cue M2 s6: /tmp/work/in2-95/in2-95/tests/cue-output/main.swift:9:51: error: main actor-isolated var 'passed' can not be mutated from a nonisolated context
+BUILD_FAIL plan M0 s6: /tmp/work/in2-95/in2-95/tests/SubtitlePlanTests.swift:18:16: error: static property 'failures' is not concurrency-safe because it is nonisolated global shared mutable sta
+BUILD_FAIL plan M1 s6: /tmp/work/in2-95/in2-95/tests/SubtitlePlanTests.swift:18:16: error: static property 'failures' is not concurrency-safe because it is nonisolated global shared mutable sta
+BUILD_FAIL plan M2 s6: /tmp/work/in2-95/in2-95/tests/SubtitlePlanTests.swift:18:16: error: static property 'failures' is not concurrency-safe because it is nonisolated global shared mutable sta
+BUILD_FAIL srt M0 s6: /tmp/work/in2-95/in2-95/tests/SRTTests.swift:9:16: error: static property 'failures' is not concurrency-safe because it is nonisolated global shared mutable state
+BUILD_FAIL srt M1 s6: /tmp/work/in2-95/in2-95/tests/SRTTests.swift:9:16: error: static property 'failures' is not concurrency-safe because it is nonisolated global shared mutable state
+BUILD_FAIL srt M2 s6: /tmp/work/in2-95/in2-95/tests/SRTTests.swift:9:16: error: static property 'failures' is not concurrency-safe because it is nonisolated global shared mutable state
+BUILD_FAIL track M0 s6: /tmp/work/in2-95/in2-95/tests/SubtitleTrackTests.swift:13:16: error: static property 'failures' is not concurrency-safe because it is nonisolated global shared mutable st
+BUILD_FAIL track M1 s6: /tmp/work/in2-95/in2-95/tests/SubtitleTrackTests.swift:13:16: error: static property 'failures' is not concurrency-safe because it is nonisolated global shared mutable st
+BUILD_FAIL track M2 s6: /tmp/work/in2-95/in2-95/tests/SubtitleTrackTests.swift:13:16: error: static property 'failures' is not concurrency-safe because it is nonisolated global shared mutable st
+BUILD_FAIL vtt M0 s6: /tmp/work/in2-95/in2-95/tests/vtt/main.swift:10:13: error: main actor-isolated var 'pass' can not be mutated from a nonisolated context
+BUILD_FAIL vtt M1 s6: /tmp/work/in2-95/in2-95/tests/vtt/main.swift:10:13: error: main actor-isolated var 'pass' can not be mutated from a nonisolated context
+BUILD_FAIL vtt M2 s6: /tmp/work/in2-95/in2-95/tests/vtt/main.swift:10:13: error: main actor-isolated var 'pass' can not be mutated from a nonisolated context

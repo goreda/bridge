@@ -1,0 +1,21 @@
+/tmp/work/in2-95/in2-95/tests/cue-output/main.swift:9:51: error: main actor-isolated var 'passed' can not be mutated from a nonisolated context
+  6 | // slots, session fencing, non-finite clock skip, reset without leak, counters.
+  7 | 
+  8 | var passed = 0, failed = 0
+    |     `- note: mutation of this var is only permitted within the actor
+  9 | func check(_ label: String, _ ok: Bool) { if ok { passed += 1 } else { failed += 1; print("FAIL \(label)") } }
+    |      |                                            `- error: main actor-isolated var 'passed' can not be mutated from a nonisolated context
+    |      `- note: add '@MainActor' to make global function 'check' part of global actor 'MainActor'
+ 10 | 
+ 11 | func track(_ id: UInt64 = 1) -> SubtitleTrack.Track {
+
+/tmp/work/in2-95/in2-95/tests/cue-output/main.swift:9:72: error: main actor-isolated var 'failed' can not be mutated from a nonisolated context
+  6 | // slots, session fencing, non-finite clock skip, reset without leak, counters.
+  7 | 
+  8 | var passed = 0, failed = 0
+    |                 `- note: mutation of this var is only permitted within the actor
+  9 | func check(_ label: String, _ ok: Bool) { if ok { passed += 1 } else { failed += 1; print("FAIL \(label)") } }
+    |      |                                                                 `- error: main actor-isolated var 'failed' can not be mutated from a nonisolated context
+    |      `- note: add '@MainActor' to make global function 'check' part of global actor 'MainActor'
+ 10 | 
+ 11 | func track(_ id: UInt64 = 1) -> SubtitleTrack.Track {

@@ -1,0 +1,24 @@
+/tmp/work/in2-95/in2-95/tests/vtt/main.swift:10:13: error: main actor-isolated var 'pass' can not be mutated from a nonisolated context
+  5 | // Fixture dir: env VTT_FIXTURES or ./kits/vtt-fixtures. A missing fixture dir is a FAIL, never a skip.
+  6 | 
+  7 | var pass = 0
+    |     `- note: mutation of this var is only permitted within the actor
+  8 | var fail = 0
+  9 | func check(_ ok: Bool, _ name: String, _ detail: @autoclosure () -> String = "") {
+    |      `- note: add '@MainActor' to make global function 'check' part of global actor 'MainActor'
+ 10 |     if ok { pass += 1 } else { fail += 1; if !name.hasPrefix("NEGCTL-selftest") { print("FAIL \(name) \(detail())") } }
+    |             `- error: main actor-isolated var 'pass' can not be mutated from a nonisolated context
+ 11 | }
+ 12 | typealias E = VTTParser.VTTError
+
+/tmp/work/in2-95/in2-95/tests/vtt/main.swift:10:32: error: main actor-isolated var 'fail' can not be mutated from a nonisolated context
+  6 | 
+  7 | var pass = 0
+  8 | var fail = 0
+    |     `- note: mutation of this var is only permitted within the actor
+  9 | func check(_ ok: Bool, _ name: String, _ detail: @autoclosure () -> String = "") {
+    |      `- note: add '@MainActor' to make global function 'check' part of global actor 'MainActor'
+ 10 |     if ok { pass += 1 } else { fail += 1; if !name.hasPrefix("NEGCTL-selftest") { print("FAIL \(name) \(detail())") } }
+    |                                `- error: main actor-isolated var 'fail' can not be mutated from a nonisolated context
+ 11 | }
+ 12 | typealias E = VTTParser.VTTError

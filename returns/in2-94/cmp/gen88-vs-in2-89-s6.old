@@ -1,0 +1,56 @@
+id | G | spec parse | what | VTTParser
+M01 | S | applied | vertical:rl | LOADS
+M02 | S | applied | vertical:lr | LOADS
+M03 | N | ignored | vertical:foo (value not rl or lr) | REFUSED badSetting(line: 3)
+M04 | N | ignored | vertical:RL (case) | REFUSED badSetting(line: 3)
+M05 | S | applied | line:0 (line number) | LOADS
+M06 | S | applied | line:5 | LOADS
+M07 | S | applied | line:-1 (negative line number) | LOADS
+M08 | S | applied | line:50% (percentage, snap-to-lines false) | LOADS
+M09 | S | applied | line:100% (upper edge) | LOADS
+M10 | S | applied | line:50.5% (decimal percentage) | LOADS
+M11 | S | applied | line:1,start | LOADS
+M12 | S | applied | line:1,center | LOADS
+M13 | S | applied | line:1,end | LOADS
+M14 | S | applied | line:50%,end (percentage with alignment) | LOADS
+M15 | N | ignored | line:1,middle (bad alignment word) | REFUSED badSetting(line: 3)
+M16 | N | number applied | line:1.5 (decimal line number, no percent) | REFUSED badSetting(line: 3)
+M17 | N | ignored | line:150% (over 100) | REFUSED badSetting(line: 3)
+M18 | N | ignored | line:-5% (signed percentage) | REFUSED badSetting(line: 3)
+M19 | N | ignored | line:auto | REFUSED badSetting(line: 3)
+M20 | S | applied | position:0% | LOADS
+M21 | S | applied | position:50% | LOADS
+M22 | S | applied | position:100% | LOADS
+M23 | S | applied | position:50%,line-left | LOADS
+M24 | S | applied | position:50%,center | LOADS
+M25 | S | applied | position:50%,line-right | LOADS
+M26 | N | ignored | position:50 (no percent sign) | REFUSED badSetting(line: 3)
+M27 | N | ignored | position:50%,left (bad alignment word) | REFUSED badSetting(line: 3)
+M28 | N | ignored | position:101% | REFUSED badSetting(line: 3)
+M29 | N | ignored | position:auto | REFUSED badSetting(line: 3)
+M30 | S | applied | size:0% | LOADS
+M31 | S | applied | size:100% | LOADS
+M32 | S | applied | size:50.5% | LOADS
+M33 | N | ignored | size:100 (no percent sign) | REFUSED badSetting(line: 3)
+M34 | N | ignored | size:101% | REFUSED badSetting(line: 3)
+M35 | S | applied | align:start | LOADS
+M36 | S | applied | align:center | LOADS
+M37 | S | applied | align:end | LOADS
+M38 | S | applied | align:left | LOADS
+M39 | S | applied | align:right | LOADS
+M40 | N | ignored | align:middle | REFUSED badSetting(line: 3)
+M41 | N | ignored | align:Left (case) | REFUSED badSetting(line: 3)
+M42 | S | applied | region:fred with REGION fred defined | LOADS
+M43 | S? | region null | region:nosuch (no REGION defines it; no rule found that forbids it) | REFUSED unknownRegion(line: 3)
+M44 | S | applied | all six settings in one list | LOADS
+M45 | S | applied | settings separated by tabs and several spaces | LOADS
+M46 | S | ignored | unknown setting name foo:bar (name is any string) | LOADS
+M47 | N | last wins | duplicate setting align:start align:end | REFUSED duplicateSetting(line: 3)
+M48 | N | ignored | empty value align: | REFUSED badSetting(line: 3)
+M49 | N | ignored | token without a colon (foo) | REFUSED badSetting(line: 3)
+M50 | N | ignored | colon first (:bar) | LOADS
+M51 | S | n/a | spaces after the timing line and an empty settings list | LOADS
+FILES=51
+group S: LOADS=31
+group S?: REFUSED=1
+group N: LOADS=1 REFUSED=18

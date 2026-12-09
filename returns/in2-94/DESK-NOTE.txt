@@ -1,0 +1,1 @@
+in2-94 return: 104,484 B, sha256 24332bcbd3b940f3c9e1e375b447857021a142c66e5647e1581c683e71453eb3 (data: href read from the lab page; the page entry gives no archive sha). The desk checked SHA256SUMS: all OK, 124 files. STACK2.diff forward on returns/in2-90/stack equals stack2/ (diff -r empty), reverse equals the in2-90 stack.

@@ -1,0 +1,7 @@
+1ns-128 EXECUTED LOG (bridge main dbbdfd7c, Ubuntu x86_64, Swift NOT_RUN)
+1. sha256sum -c returns/in2-92/SHA256SUMS -> 0 non-OK. cmp before/VTTParser.swift == returns/in2-89/after/VTTParser.swift.
+2. /tmp/p117/w92: FIXES-92.diff forward -> cmp == after/ (FWD_OK); reverse -> cmp == before/ (REV_OK). Diff read: one line, :395 n > 0 -> n >= 0 in the lines branch of parseRegion.
+3. Line-by-line read of returns/in2-88/webvtt-index.bs 3790-4027 (6.4 tag-scanner states: start tag, class, annotation, charref-in-annotation, end tag, timestamp tag, loop tail): every path appends, transitions, or returns a tag; each abort follows a tag return; no fail/refuse step.
+4. Syntax reads: 4.3 region settings (:1890-1990): settings list "zero or more ... in any order" (:1894-1898), lines setting "One or more ASCII digits" (:1949-1952), id setting sentences (:1921-1924) quoted in the report. 6.2 (:2830-2880): split on spaces, colon checks, id branch (no validation), width branch, lines branch (:2858-2867, digits-only check then integer, no n>0). 6.1 region creation defaults identifier to empty string (:2756-2758).
+5. Logs: out-swift6.txt 20 LOAD / 20 REFUSE; cmp out-swift5 == out-swift6; spot rows G02, G04, G15, G22, T11, T12 as quoted; G12 row read (region bound, cueRegion=["r1"]); diff out-swift6 vs out-hunk-swift6 = G02 only; out-hunk modes identical; out-tests89 base and -H both SUMMARY 12/6/6/18 pass 0 fail, modes identical.
+NOT_RUN: swiftc, probes, tests, Darwin, any renderer.

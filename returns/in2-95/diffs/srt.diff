@@ -1,0 +1,11 @@
+--- tests/SRTTests.swift	2026-12-09 03:47:18.771556712 +0000
++++ edited/srt/SRTTests.swift	2026-12-09 03:50:07.265759652 +0000
+@@ -6,7 +6,7 @@
+ // Convention: ALL_CHECKS_PASS on success, exit 0/1 like the trunk test targets.
+ @main
+ struct SRTTests {
+-    static var failures = 0
++    nonisolated(unsafe) static var failures = 0
+     static func log(_ m: String) { FileHandle.standardError.write(Data((m + "\n").utf8)) }
+     static func expect(_ c: Bool, _ m: String) { if !c { failures += 1; log("FAIL \(m)") } }
+ 
