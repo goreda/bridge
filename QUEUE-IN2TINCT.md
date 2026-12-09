@@ -137,3 +137,6 @@ Issued 2026-12-06 20:35: in2-4 (was P4), in2-5, in2-6 (was P5), see the dia-2026
 | 24 | in2-89 | fix card VTTParser spec-valid refusals (not counted by C9; block dia-20261209-0040) | packets/dia-20261207-1415/in2-89/TASK.md |
 | 25 | in2-90 | stacking check of the returned fix patches | packets/dia-20261207-1415/in2-90/TASK.md |
 | 26 | in2-91 | fix card edge cases of the in2-83 sweep (not counted by C9) | packets/dia-20261207-1415/in2-91/TASK.md |
+| returned H-0883, H-0884 | in2-89, in2-91 | see returns/DESK-DECISIONS-20261209-0600.md | |
+| 27 | in2-92 | hunt card WebVTT 6.2 and 6.4 against VTTParser (not counted by C9; block dia-20261209-0040) | packets/dia-20261207-1415/in2-92/TASK.md |
+| 28 | in2-93 | hunt card readers of a cue with no lines (not counted by C9) | packets/dia-20261207-1415/in2-93/TASK.md |

@@ -1,0 +1,21 @@
+--- before/SubtitleSchedule.swift	2026-12-09 02:42:25.052498134 +0000
++++ hunks/SubtitleSchedule.h1.swift	2026-12-09 02:42:25.059701041 +0000
+@@ -21,6 +21,8 @@
+ 
+     public static let defaultIssueLimit = 10_000
+ 
++    /// `issueLimit` below 0 is treated as 0 (no issues listed, `issuesTruncated`
++    /// true when any exist); it is clamped, not an error. `Int.max` lists every issue.
+     public init(cues: [SubtitleCue], issueLimit: Int = SubtitleSchedule.defaultIssueLimit) {
+         let n = cues.count
+         let limit = max(0, issueLimit)
+@@ -72,7 +74,8 @@
+             if need <= 0 { return true }
+             return pairs(prefix: m, stopAt: need, store: false).count >= need
+         }
+-        let truncated = reaches(n, limit + 1)
++        // limit == Int.max can never be exceeded, and limit + 1 would overflow.
++        let truncated = limit < Int.max && reaches(n, limit + 1)
+         var m = n
+         if truncated {
+             if limit == 0 { self.cues = cues; self.issues = []; self.issuesTruncated = true; return }

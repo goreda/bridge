@@ -1,0 +1,21 @@
+--- before imax
+*** Signal 4: Backtracing from 0x56239f923266... done ***
+*** Program crashed: Illegal instruction at 0x000056239f923266 ***
+Thread 0 "prog_probes91" crashed:
+exit=132
+--- before imax-1
+imax-1 issues=1 truncated=false
+exit=0
+--- before imax-empty
+*** Signal 4: Backtracing from 0x56420371b266... done ***
+*** Program crashed: Illegal instruction at 0x000056420371b266 ***
+Thread 0 "prog_probes91" crashed:
+exit=132
+--- before neg
+limit -1: issues=0 truncated=true
+limit -1000: issues=0 truncated=true
+limit -9223372036854775808: issues=0 truncated=true
+exit=0
+--- before count
+no issueCount in this module (1 issues listed)
+exit=0

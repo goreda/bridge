@@ -1,0 +1,8 @@
+h1 imax: imax issues=1 truncated=false
+   exit=0
+h1 count: no issueCount in this module (1 issues listed)
+   exit=0
+h2 imax: *** Signal 4: Backtracing from 0x5584d9a7f276... done ***
+   exit=132
+h2 count: issueCount=1
+   exit=0
