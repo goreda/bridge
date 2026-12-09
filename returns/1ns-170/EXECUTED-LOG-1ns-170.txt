@@ -1,0 +1,16 @@
+EXECUTED-LOG 1ns-170 (text-level; no Swift toolchain on this machine)
+EXECUTED: read card + returns/in2-57, in2-60, in2-65 (in2-65 EmbeddedCuePacketTests.swift 271 lines, 144 checks per its logs; lineage 55 -> 101 -> 129 -> 144 re-read from the four READMEs).
+EXECUTED: target survey; cue-output-tests named (no sources pin; subtitle-ass-tests ruled out by its sources pin).
+EXECUTED: diff of the carried EmbeddedCuePacket.swift vs returns/in2-65 (below): exactly one added import line.
+EXECUTED: transform of EmbeddedCuePacketTests.swift into EmbeddedCuePortChecks.swift: enum wrap, local harness (class C, local check) removed so calls bind to the target's check(label, ok), TOTAL/exit tail removed; assertions confirm no exit( or c.pass/c.fail remains; 127 check( call sites (= 144 checks with loops).
+EXECUTED: 2-line insert into cue-output-tests-main.swift; diff vs bridge 03aae2ac below.
+NOT_RUN: swift build/test (prerequisite: Swift toolchain).
+NOT_RUN: gorav main 81400b46 (private architect read).
+
+--- diff EmbeddedCuePacket.swift vs returns/in2-65 ---
+1a2
+> import GorAVSubtitles  // 1ns-170: added for the port (target-source build); the only change from returns/in2-65
+--- diff cue-output-tests main vs bridge 03aae2ac ---
+313a314,315
+> // 1ns-170 port: embedded cue decoder checks (in2-57, current in2-65).
+> EmbeddedCuePortChecks.run()

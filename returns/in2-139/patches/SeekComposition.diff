@@ -1,0 +1,29 @@
+--- a/Sources/GorAVSeekComposition/SeekComposition.swift	2026-12-09 21:52:48.131459684 +0000
++++ b/Sources/GorAVSeekComposition/SeekComposition.swift	2026-12-09 21:52:48.132034913 +0000
+@@ -234,6 +234,10 @@
+         audioCorrelation: UInt64?,
+         videoSeek: () async -> Bool,                     // true = committed (pump in seek-landing)
+         firstFrameAnchor: () async -> MediaWallAnchor?,  // RULES.md:69 gate: first PRESENTED frame's anchor, nil on timeout
++        /// in2-139: when set, replaces `firstFrameAnchor`. Returns the SeekLandingStateMachine gate result
++        /// (SeekGateDriver) plus the anchor to hand on when `.presented`. `.rearmNilAnchor` (RUN5: torn down with
++        /// frames in flight) takes the nil-anchor path; `.failed` and `.cancelled` close audio, as a nil anchor did.
++        firstFrameGate: (() async -> (SeekGateResult, MediaWallAnchor?))? = nil,
+         decoder: FFmpegSoftwareAudioDecoder,
+         session: SessionID,
+         sink: any AudioSinkControlling,
+@@ -275,6 +279,15 @@
+         let anchor: MediaWallAnchor?
+         if parkedVideo {
+             anchor = nil
++        } else if let gate = firstFrameGate {
++            let (result, a) = await gate()
++            switch result {
++            case .presented:       anchor = a
++            case .rearmNilAnchor:  anchor = nil
++            case .failed, .cancelled:
++                await closeAudio()
++                return .firstFrameTimeoutMuted
++            }
+         } else {
+             guard let a = await firstFrameAnchor() else {
+                 await closeAudio()

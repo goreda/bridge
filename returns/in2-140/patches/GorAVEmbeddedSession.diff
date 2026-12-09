@@ -1,0 +1,22 @@
+--- a/Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift	2026-12-09 21:55:17.105640469 +0000
++++ b/Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift	2026-12-09 21:55:51.526347926 +0000
+@@ -987,6 +987,19 @@
+ 
+     // MARK: - Seek (LANDED M4 orchestration; producer stop+join enforced)
+ 
++    /// in2-140: relative user seek (skip back / forward). Resolves current + delta with SeekTarget.resolve
++    /// (clamp to [0, duration]; no duration clamps at 0 only), then goes through the unchanged absolute seek.
++    /// Typed refusals instead of guessing: non-finite delta, unknown playhead.
++    public func seek(bySeconds delta: Double) async throws {
++        guard delta.isFinite else { throw EmbeddedRefusal.seekUnavailable("invalidTarget") }
++        guard !tornDown, !fenced else { throw EmbeddedRefusal.illegalState("tornDownOrFenced") }
++        guard let current = tracker.read(clockNow: trackerClockNow(), durationSeconds: durationSeconds) else {
++            throw EmbeddedRefusal.seekUnavailable("positionUnknown")
++        }
++        let target = GorAVCore.SeekTarget.resolve(current: current, delta: delta, duration: durationSeconds)
++        try await seek(toSeconds: target)
++    }
++
+     public func seek(toSeconds seconds: Double) async throws {
+         guard !preparedOperation, preparedShot == nil else {
+             throw EmbeddedRefusal.seekUnavailable("prepared shot owns video timeline")

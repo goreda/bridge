@@ -1,0 +1,2 @@
+TOTAL checks=32 passed=32 failed=0
+ALL PASS

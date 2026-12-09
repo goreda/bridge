@@ -1,0 +1,8 @@
+EXECUTED-LOG 1ns-169 (text-level; no Swift toolchain on this machine)
+EXECUTED: read card + returns/in2-16 (PollDiff.swift r2, main.swift, TEST-LOG.txt: 34 PASS + ALL PASS).
+EXECUTED: grep PollApplyGate/SidebarUI over snapshots/LATEST/gorav: no hits; the gated code lives in the gor archive (Wireframe.swift/SidebarUI.swift), not gorav. Confirms no literal gorav home; nearest-by-mechanism target chosen.
+EXECUTED: cp PollDiff.swift verbatim (cmp against returns/in2-16: identical).
+EXECUTED: 4-line adapter inserted before the observation-tests summary; tail verified.
+NOT_RUN: swift build/test (prerequisite: Swift toolchain).
+NOT_RUN: gor integration against PollApplyGate (prerequisite: the gor app tree).
+NOT_RUN: gorav main 81400b46 (private architect read).

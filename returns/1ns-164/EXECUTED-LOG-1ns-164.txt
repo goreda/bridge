@@ -1,0 +1,12 @@
+EXECUTED-LOG 1ns-164 (text-level; no Swift toolchain on this machine)
+EXECUTED: read card + returns/in2-37 (main.swift 241 lines, 164 checks; TEST-LOG byte-identical claim spot-checked against README) + returns/in2-53 (Swift-6 follow-up).
+EXECUTED: target survey; seek-composition-tests named (no sources pin; M4 gating territory). Collision grep: no SeekLandingStateMachine/SeekTagAdapter/ExactElapsed/Frame0Poll/SeekLegEffect in the target; Counter only inside functions; "M4" only in a comment.
+EXECUTED: carried 4 module files byte-identical (cmp against returns/in2-37: all identical).
+EXECUTED: diff in2-37 vs in2-53 SeekLandingTests.swift: exactly one line (the nonisolated(unsafe) fix). Machine files differ by the r5 gatePollComparison addition; port stays on the in2-37 r4 set per the card.
+EXECUTED: transform of main.swift into SeekLandingPortChecks.swift (enum wrap, portFailures rename, expect() forwarding, exit removed); 87 check( call sites, loops cover the rest; assertions in the transform confirm no exit( or bare failures reference remains.
+EXECUTED: 2-line insert into SeekCompositionTests.swift before the vector replay; diff vs bridge 03aae2ac printed (2 added lines).
+NOT_RUN: swift build/test (prerequisite: Swift toolchain).
+NOT_RUN: gorav main 81400b46 (private architect read).
+536a537,538
+>         // 1ns-164 port: in2-37 seek-landing tag machine + adapter checks.
+>         SeekLandingPortChecks.run()

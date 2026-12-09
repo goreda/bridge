@@ -1,0 +1,12 @@
+EXECUTED-LOG 1ns-171 (text-level; no Swift toolchain on this machine)
+EXECUTED: read card + returns/in2-58 (main.swift 234 lines, 70 checks per README + logs).
+EXECUTED: verified YtdlpProcessSource.swift / LabYtdlpAdapter.swift exist at snapshots/LATEST with the exact sha256 in2-58 pinned (cf2f1c3c..., dc04b472...; SNAPSHOT-MANIFEST.json), so the import reaches the same code the host compiled.
+EXECUTED: transform: body wrapped in enum YtdlpProcessPortChecks.run(); local check() deleted (target's check(name, ok, info) used; two-arg calls bind via the default info parameter); TOTAL/exit tail removed (the target's main owns the summary and exit); #if os(Linux) structure preserved. 65 check( call sites = 70 checks with the 6-case classification loop, matching the source.
+EXECUTED: one-line insert into remote-source-tests-main.swift (before proc.terminate()); verified at line 114.
+EXECUTED: Package.swift one-line manifest edit (deps + GorAVPlaybackCore); diff printed (one line).
+NOT_RUN: swift build/test (prerequisite: Swift toolchain).
+NOT_RUN: gorav main 81400b46 (private architect read).
+42c42
+<         .executableTarget(name: "remote-source-tests", dependencies: ["GorAVCore", "GorAVFFmpegAdapter"], path: "Sources/remote-source-tests"),
+---
+>         .executableTarget(name: "remote-source-tests", dependencies: ["GorAVCore", "GorAVFFmpegAdapter", "GorAVPlaybackCore"], path: "Sources/remote-source-tests"),

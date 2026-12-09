@@ -1,0 +1,8 @@
+EXECUTED-LOG 1ns-166 (text-level; no Swift toolchain on this machine)
+EXECUTED: read card + returns/in2-52 (and in2-19 for lineage); 26 checks enumerated from main.swift.
+EXECUTED: target survey of Package.swift: GorAVCore-only targets = open-url-tests (no sources pin, main.swift host). grep for "[gorav]" in product Sources: no existing log-surface module (the in2-52 git mv is still pending).
+EXECUTED: cp GorAVLogLines.swift/GorAVLogSink.swift verbatim; sha256 9189f43f.../02b300ed... match the in2-55/56 pinned inputs.
+EXECUTED: wrote GorAVLogLinesPortChecks.swift (26 check() calls, one per original; labels prefixed loglines.).
+EXECUTED: one-line insert into open-url-tests-main.swift (LogLinesPortChecks.run() before the summary print); tail verified.
+NOT_RUN: swift build/test of open-url-tests with the port (prerequisite: Swift toolchain).
+NOT_RUN: gorav main 81400b46 (private architect read; prerequisite: a public snapshot of that tip).

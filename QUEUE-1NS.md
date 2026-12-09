@@ -2,18 +2,20 @@
 
 Every card carries: full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold. Issued under blocks dia-20261209-0040 and dia-20261210-0045. Capacity: 8 open cards per lab at all times; the desk refills every round. Allowed kinds: gorav slice with its call site, test port into an existing gorav test target, M1b and M1c pure modules with their gorav caller. Not allowed: plan cards, options tables, decision sheets, comment-only fix cards, check-of-a-check cards.
 
-## Open cards (8 of 8, cut 2026-12-10 00:45)
+## Open cards (8 of 8, refilled 2026-12-10 01:30)
 
 | Rank | Row | What | Packet |
 | --- | --- | --- | --- |
-| 1 | 1ns-164 | port the in2-37 seek checks into an existing gorav test target | packets/dia-20261207-1415/1ns-164/TASK.md |
-| 2 | 1ns-165 | port the in2-54 resolve checks | packets/dia-20261207-1415/1ns-165/TASK.md |
-| 3 | 1ns-166 | port the in2-52 log line checks | packets/dia-20261207-1415/1ns-166/TASK.md |
-| 4 | 1ns-167 | port the in2-55 counter checks | packets/dia-20261207-1415/1ns-167/TASK.md |
-| 5 | 1ns-168 | port the in2-56 sampler checks | packets/dia-20261207-1415/1ns-168/TASK.md |
-| 6 | 1ns-169 | port the in2-16 PollDiff checks | packets/dia-20261207-1415/1ns-169/TASK.md |
-| 7 | 1ns-170 | port the in2-57 embedded cue decoder checks | packets/dia-20261207-1415/1ns-170/TASK.md |
-| 8 | 1ns-171 | port the in2-58 yt-dlp process test host | packets/dia-20261207-1415/1ns-171/TASK.md |
+| 1 | 1ns-172 | port the in2-26 HandInputChoice checks into an existing gorav test target | packets/dia-20261207-1415/1ns-172/TASK.md |
+| 2 | 1ns-173 | port the in2-27 EyeRectResolver checks into an existing gorav test target | packets/dia-20261207-1415/1ns-173/TASK.md |
+| 3 | 1ns-174 | port the in2-30 WireLogCollector checks into an existing gorav test target | packets/dia-20261207-1415/1ns-174/TASK.md |
+| 4 | 1ns-175 | port the in2-34 FaceHoldMachine r2 checks into an existing gorav test target | packets/dia-20261207-1415/1ns-175/TASK.md |
+| 5 | 1ns-176 | port the in2-41 WireDrawList checks into an existing gorav test target | packets/dia-20261207-1415/1ns-176/TASK.md |
+| 6 | 1ns-177 | port the in2-38 WireFrameFill r2 checks into an existing gorav test target | packets/dia-20261207-1415/1ns-177/TASK.md |
+| 7 | 1ns-178 | port the in2-45 WireDefaults table checks into an existing gorav test target | packets/dia-20261207-1415/1ns-178/TASK.md |
+| 8 | 1ns-179 | port the in2-31 StampQuads and WireGlyphRun checks into an existing gorav test target | packets/dia-20261207-1415/1ns-179/TASK.md |
+
+Returned 2026-12-10 00:59 to 01:11 (G1162 to G1164) and decided in returns/DESK-DECISIONS-20261210-0130.md: 1ns-164 to 1ns-171. Cut 2026-12-10 01:30: 1ns-172 to 1ns-179 (open 8 of 8).
 
 ## Rows 1 to 5 of the old list (needed a Mac run)
 
