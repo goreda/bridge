@@ -1,0 +1,9 @@
+V0 no settings | cid=3c06d188688acc2b | dropped=[] | findings=[]
+V1 cue1 align:start | cid=73c3e3819f799fb8 | dropped=["#1:align"] | findings=[GorAVSubtitles.SubtitlePlan.PlanFinding.droppedCueSettings([GorAVSubtitles.VTTParser.DroppedSettingReport(cueIndex: 1, names: ["align"])])]
+V2 cue1 align:end | cid=73c3e3819f799fb8 | dropped=["#1:align"] | findings=[GorAVSubtitles.SubtitlePlan.PlanFinding.droppedCueSettings([GorAVSubtitles.VTTParser.DroppedSettingReport(cueIndex: 1, names: ["align"])])]
+V3 cue1 align:start line:2 size:50% region-none | cid=955c6736acfdbcf5 | dropped=["#1:line+size+align"] | findings=[GorAVSubtitles.SubtitlePlan.PlanFinding.droppedCueSettings([GorAVSubtitles.VTTParser.DroppedSettingReport(cueIndex: 1, names: ["line", "size", "align"])])]
+V4 both cues align:start | cid=f2d19daa2da9d8d0 | dropped=["#1:align", "#2:align"] | findings=[GorAVSubtitles.SubtitlePlan.PlanFinding.droppedCueSettings([GorAVSubtitles.VTTParser.DroppedSettingReport(cueIndex: 1, names: ["align"]), GorAVSubtitles.VTTParser.DroppedSettingReport(cueIndex: 2, names: ["align"])])]
+V5 cue2 only vertical:rl | cid=f73c6b8e97b2cfb | dropped=["#2:vertical"] | findings=[GorAVSubtitles.SubtitlePlan.PlanFinding.droppedCueSettings([GorAVSubtitles.VTTParser.DroppedSettingReport(cueIndex: 2, names: ["vertical"])])]
+SRT plan cid=fd7ba76017ddb8c7 findings=[]
+ASS plan cid=2f2766dbfbfafcaa findings=[]
+exit 0
