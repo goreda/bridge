@@ -1,0 +1,11 @@
+--- a/subtitle-tests/SubtitleControllerTests.swift
++++ b/subtitle-tests/SubtitleControllerTests.swift
+@@ -9,7 +9,7 @@
+ // R7 (arch-195b) witness: external subtitle auto-load discovery, primary/
+ // secondary selection, per-slot delay, cue identity across seeks, reset.
+ 
+-var failures = 0
++nonisolated(unsafe) var failures = 0
+ func check(_ name: String, _ ok: Bool) {
+     print((ok ? "PASS " : "FAIL ") + name)
+     if !ok { failures += 1 }
