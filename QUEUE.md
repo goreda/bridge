@@ -137,3 +137,5 @@ Secret scan: clean.
 | in2-135 SUPERSESSION-INDEX | in2 | yes (data: href 1,785 B sha256 139f96d2..., SHA256SUMS OK, H-0930) | integrate as the read-and-skip index; rows 7 to 11 rest on titles, not diffs | none |
 | in2-136 SECOND-READER-IN2-133-PROBES | in2 | yes (data: href 2,937 B sha256 94294c53..., SHA256SUMS OK, H-0929) | integrate as a review: all names exist; one real gap (all-zero frames mean no layout, not no refusal); revise in2-133 (card in2-137) | none |
 | in2-137 | in2 | reissue the Mac commands with the layout gap closed | packets/dia-20261207-1415/in2-137/TASK.md |
+| 1ns-161 AppKit-UNVERIFIED-ITEMS | 1ns | yes (REPORT-1ns-161.md 3,375 B sha256 a0676bae... verified, G1158) | integrate as a review: the seven unverified items of in2-131 are certain against public docs; compile still NOT_RUN | none |
+| 1ns-162 | 1ns | second reader of the Mac sheet reissue chain in2-133 to in2-137 | packets/dia-20261207-1415/1ns-162/TASK.md |
