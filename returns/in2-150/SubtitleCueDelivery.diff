@@ -1,0 +1,16 @@
+--- a/Sources/GorAVSubtitles/SubtitleCueDelivery.swift	2026-12-09 23:12:23.694134262 +0000
++++ b/Sources/GorAVSubtitles/SubtitleCueDelivery.swift	2026-12-09 23:12:25.547940728 +0000
+@@ -39,6 +39,13 @@
+         generation += 1
+         return batch(reset: true, events: output.reset())
+     }
++    /// in2-150: one batch for embedded-subtitle events routed from the demux tap (EmbeddedCueSession).
++    /// Fenced by this session and the current generation like a sampled batch; the sampled cue-output
++    /// state is untouched, so sidecar cues keep their own appear/disappear cycle.
++    public mutating func embedded(_ events: [CueOutputEvent]) -> SubtitleCueBatch? {
++        guard !closed, !events.isEmpty else { return nil }
++        return batch(reset: false, events: events)
++    }
+     public mutating func close() -> SubtitleCueBatch? {
+         guard !closed else { return nil }
+         let events = output.reset(); closed = true

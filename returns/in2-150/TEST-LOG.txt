@@ -1,0 +1,86 @@
+warning: 'bt': found 1 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-150/bt/Sources/seek-composition-tests/README-SEEKVECTORS.md
+warning: 'bt': found 1 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-150/bt/Sources/timing-ledger-tests/ClockScenarioReplay.swift
+warning: 'bt': found 4 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-150/bt/Sources/subtitle-tests/SubtitleControllerTests.swift
+    /tmp/work/in2-150/bt/Sources/subtitle-tests/SubtitleTrackTests.swift
+    /tmp/work/in2-150/bt/Sources/subtitle-tests/ASSTests.swift
+    /tmp/work/in2-150/bt/Sources/subtitle-tests/SubtitlePlanTests.swift
+warning: 'bt': found 4 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-150/bt/Sources/subtitle-tests/SubtitleControllerTests.swift
+    /tmp/work/in2-150/bt/Sources/subtitle-tests/SubtitleTrackTests.swift
+    /tmp/work/in2-150/bt/Sources/subtitle-tests/SubtitlePlanTests.swift
+    /tmp/work/in2-150/bt/Sources/subtitle-tests/SRTTests.swift
+warning: 'bt': found 4 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-150/bt/Sources/subtitle-tests/SubtitleControllerTests.swift
+    /tmp/work/in2-150/bt/Sources/subtitle-tests/ASSTests.swift
+    /tmp/work/in2-150/bt/Sources/subtitle-tests/SubtitlePlanTests.swift
+    /tmp/work/in2-150/bt/Sources/subtitle-tests/SRTTests.swift
+warning: 'bt': found 4 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-150/bt/Sources/subtitle-tests/SubtitleControllerTests.swift
+    /tmp/work/in2-150/bt/Sources/subtitle-tests/SubtitleTrackTests.swift
+    /tmp/work/in2-150/bt/Sources/subtitle-tests/ASSTests.swift
+    /tmp/work/in2-150/bt/Sources/subtitle-tests/SRTTests.swift
+warning: 'bt': found 4 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-150/bt/Sources/subtitle-tests/SubtitleTrackTests.swift
+    /tmp/work/in2-150/bt/Sources/subtitle-tests/ASSTests.swift
+    /tmp/work/in2-150/bt/Sources/subtitle-tests/SubtitlePlanTests.swift
+    /tmp/work/in2-150/bt/Sources/subtitle-tests/SRTTests.swift
+warning: 'bt': found 2 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-150/bt/Sources/photon-sharp-tests/fixtures/photon-sharp.glsl
+    /tmp/work/in2-150/bt/Sources/photon-sharp-tests/fixtures/photon-sharp-temporal.glsl
+warning: 'bt': found 7 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-150/bt/Sources/live-control-tests/lua-reference/run-live-control.lua
+    /tmp/work/in2-150/bt/Sources/live-control-tests/lua-reference/vendor/photon-live-control.lua
+    /tmp/work/in2-150/bt/Sources/live-control-tests/lua-reference/regenerate-reference.sh
+    /tmp/work/in2-150/bt/Sources/live-control-tests/lua-reference/README.md
+    /tmp/work/in2-150/bt/Sources/live-control-tests/lua-reference/live-control-lua-reference.json
+    /tmp/work/in2-150/bt/Sources/live-control-tests/live-control-vectors.json
+    /tmp/work/in2-150/bt/Sources/live-control-tests/generate-vectors.py
+warning: 'bt': found 2 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-150/bt/Sources/hud-state-tests/generate-vectors.py
+    /tmp/work/in2-150/bt/Sources/hud-state-tests/hud-vectors.json
+warning: 'bt': found 2 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-150/bt/Sources/chrome-state-tests/chrome-vectors.json
+    /tmp/work/in2-150/bt/Sources/chrome-state-tests/generate-vectors.py
+[0/1] Planning build
+Building for debugging...
+[0/6] Write swift-version-411BFFA3241C6A41.txt
+[0/6] Write sources
+[3/7] Emitting module embedded_cue_session_tests
+[4/8] Compiling embedded_cue_session_tests main.swift
+[5/9] Wrapping AST for GorAVSubtitles for debugging
+[6/9] Wrapping AST for embedded-cue-session-tests for debugging
+[7/9] Write Objects.LinkFileList
+[8/9] Linking embedded-cue-session-tests
+Build of product 'embedded-cue-session-tests' complete! (1.65s)
+PASS codec subrip -> srt
+PASS codec ass/ssa -> ass
+PASS codec webvtt -> webvtt
+PASS undecodable codecs refused
+PASS stream 2 registered
+PASS first registered stream selected (default)
+PASS stream 5 registered
+PASS selection stays on the first stream
+PASS refused codec counted, not registered
+PASS two registered streams
+PASS selected packet decodes to one appeared event
+PASS slot primary (in2-57 default)
+PASS identity trackContentID 0 cueIndex 1 (in2-57 defaults, flagged)
+PASS cue times are pts and pts+duration exactly
+PASS cue text
+PASS unselected stream packet dropped and counted
+PASS unknown stream packet dropped and counted
+PASS selected/cue counters
+PASS decoder stateless: same packet, same event (identity repeats across packets, flagged default)
+PASS routeEmbedded emits one batch
+PASS batch fenced by session and generation, not reset, not closed
+PASS batch carries the events unchanged
+PASS sequence advances across routed batches
+PASS empty events route nothing
+PASS close emits the terminal reset batch
+PASS nothing routed after close
+PASS reset clears counters, keeps selection
+TOTAL 27 fails 0
+ALL PASS

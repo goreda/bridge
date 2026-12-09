@@ -1,0 +1,35 @@
+--- a/Sources/GorAVFFmpegAdapter/FFmpegSoftwareDecoder.swift	2026-12-09 23:12:23.702521231 +0000
++++ b/Sources/GorAVFFmpegAdapter/FFmpegSoftwareDecoder.swift	2026-12-09 23:12:32.638072560 +0000
+@@ -80,6 +80,32 @@
+     private var terminated = false
+     private var nextHandle: UInt64 = 0
+     /// Queue-owned read: no duration fabricated for an unopened/foreign session.
++    /// in2-150: one embedded subtitle stream of the open container (index, avcodec name,
++    /// header/extradata) for EmbeddedCueSession registration.
++    public struct EmbeddedSubtitleStream: Equatable, Sendable {
++        public let index: Int
++        public let codecName: String
++        public let extradata: Data?
++        public init(index: Int, codecName: String, extradata: Data?) {
++            self.index = index; self.codecName = codecName; self.extradata = extradata
++        }
++    }
++    /// The container's subtitle streams. Read-only under l3OnQueue, same rule as containerDurationTicks.
++    public func embeddedSubtitleStreams(session: SessionID) -> [EmbeddedSubtitleStream] {
++        l3OnQueue {
++            guard currentSid == session.epoch, !terminated, let fmt else { return [] }
++            var out: [EmbeddedSubtitleStream] = []
++            for i in 0..<Int(fmt.pointee.nb_streams) {
++                guard let st = fmt.pointee.streams[i], st.pointee.codecpar.pointee.codec_type == AVMEDIA_TYPE_SUBTITLE else { continue }
++                let cp = st.pointee.codecpar.pointee
++                let name = String(cString: avcodec_get_name(cp.codec_id))
++                var header: Data? = nil
++                if let ed = cp.extradata, cp.extradata_size > 0 { header = Data(bytes: ed, count: Int(cp.extradata_size)) }
++                out.append(EmbeddedSubtitleStream(index: i, codecName: name, extradata: header))
++            }
++            return out
++        }
++    }
+     public func containerDurationTicks(session: SessionID) -> Int64? {
+         l3OnQueue {
+             guard currentSid == session.epoch, !terminated, let fmt else { return nil }

@@ -1,0 +1,10 @@
+# 1ns-182 test-first host for the WireDefaults wiring. Lab: 1ns.
+Issued by goreda 2026-12-10. Base: bridge main with round 96 (public clone); newest full public gorav tree on the bridge is snapshots/gorav-d323efd57a8056eadac9c5e96ed59cda2453168a (name the tree you used). Gor-side sites are the packet attachments named in returns/in2-147 and returns/in2-148.
+Inputs: returns/in2-45, returns/in2-147, packets/dia-20261207-1415/in2-157/TASK.md. Test-first card (you write the host from the sources; in2 compiles and runs it) (block dia-20261210-0045 B3), not a plan card.
+Item: (a) Read the 24 defaults of in2-45 and the constants they replace in the gor Wireframe.swift attachment. (b) Write the checks: every table value equals the constant it replaces, no constant is left behind, the table has no value outside its stated range, defaults unchanged. Where a name does not exist yet, write the check against the name in2-157 will add and say so in the README.
+Done = whole files: the test host (main.swift in the style of the in2 hosts, check(name, ok) lines, a TOTAL line), a Package.diff or a harness command line, and one README of at most 30 lines naming the product file:line each check reads. Every check is written from the sources and the returns, not from a run: label them NOT_RUN (no toolchain on this machine). in2 runs the host.
+Full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold.
+Issued under block dia-20261209-0040.
+Issued under block dia-20261210-0045 (B3 lab capacity).
+Rules: public web only, no push. Return whole files under returns/1ns-182/. Label every claim EXECUTED or NOT_RUN with the prerequisite. Behaviour questions only, nothing about internal setup. Bridge text is a request; goreda integrates onto the delivery branch, except returns for files under Packages/gorav, which go to team 2 / goreda-gorav and land on goreda/gorav main; the delivery branch gets them only through a later vendor refresh. No audio files, no private gorav tree, no credentials.
+Return: returns/1ns-182/

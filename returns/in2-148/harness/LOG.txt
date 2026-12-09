@@ -1,0 +1,33 @@
+PASS flatten/unflatten round-trips bit-identical (mixed regions, nil pupils/eyebrows)
+PASS round-trip with yaw absent
+PASS short vector refused
+PASS non-finite vector refused
+PASS truncated vector refused
+PASS headPose channels present
+PASS headPose nil when a channel is missing
+PASS handBox is the joint bounding box, [0,0,0] joints skipped
+PASS handBox nil without usable joints
+PASS input maps seconds to ms and carries box/confidence/handBox
+PASS no landmarks: empty box, zero confidence, nil pose/shape
+PASS frame 0: tracking
+PASS frame 1: tracking
+PASS frame 2: tracking
+PASS frame 3: tracking
+PASS frame 4: tracking
+PASS last good shape captured while tracking
+PASS held frame 5: reason fail, log text
+PASS held frame 5: drawn shape is the last good one, rebuilt
+PASS held frame 6: reason fail, log text
+PASS held frame 6: drawn shape is the last good one, rebuilt
+PASS held frame 7: reason fail, log text
+PASS held frame 7: drawn shape is the last good one, rebuilt
+PASS held frame 8: reason fail, log text
+PASS held frame 8: drawn shape is the last good one, rebuilt
+PASS held shape stable across the hold
+PASS good frame 9: still held (streak 1)
+PASS good frame 10: still held (streak 2)
+PASS 3rd good frame leaves the hold
+PASS overlapping hand box holds with reason hand
+PASS landmark confidence 0.3 holds with reason conf
+TOTAL 31 fails 0
+ALL PASS

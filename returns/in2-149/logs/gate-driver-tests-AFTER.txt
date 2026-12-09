@@ -1,0 +1,21 @@
+Building for debugging...
+[0/4] Write sources
+[1/9] Write swift-version-411BFFA3241C6A41.txt
+[3/6] Emitting module gate_driver_tests
+[4/7] Compiling gate_driver_tests main.swift
+[5/8] Wrapping AST for gate-driver-tests for debugging
+[6/8] Write Objects.LinkFileList
+[7/8] Linking gate-driver-tests
+Build of product 'gate-driver-tests' complete! (1.05s)
+PASS frame shown on 6th poll -> presented | (GorAVPlaybackCore.SeekGateResult.presented, 6)
+PASS RUN4: alive, nothing shown -> frame0Timeout | (GorAVPlaybackCore.SeekGateResult.failed(reason: "frame0Timeout"), 501)
+PASS timeout fires on the poll at elapsed == 10.0 s (>=, open) | polls=501
+PASS RUN5: teardown with 4 submitted, none refused -> rearmNilAnchor | (GorAVPlaybackCore.SeekGateResult.rearmNilAnchor, 2)
+PASS teardown, nothing submitted -> frame0UnavailableAtTeardown | (GorAVPlaybackCore.SeekGateResult.failed(reason: "frame0UnavailableAtTeardown"), 1)
+PASS teardown with a refusal -> frame0UnavailableAtTeardown | (GorAVPlaybackCore.SeekGateResult.failed(reason: "frame0UnavailableAtTeardown"), 1)
+PASS cancel -> cancelled | (GorAVPlaybackCore.SeekGateResult.cancelled, 2)
+PASS shown > 0 beats teardown | (GorAVPlaybackCore.SeekGateResult.presented, 1)
+PASS explicit .atLeast: fails at elapsed == 10.0 s | (GorAVPlaybackCore.SeekGateResult.failed(reason: "frame0Timeout"), 501)
+PASS greaterThan: waits at 10.0 s, fails on the next poll (10.02 s) | (GorAVPlaybackCore.SeekGateResult.failed(reason: "frame0Timeout"), 502)
+PASS greaterThan: a frame at exactly 10.0 s still counts as presented | (GorAVPlaybackCore.SeekGateResult.presented, 501)
+ALL PASS

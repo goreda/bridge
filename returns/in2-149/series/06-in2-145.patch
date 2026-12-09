@@ -1,0 +1,103 @@
+diff --git a/Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift b/Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift
+index ec62e7a..07f1c45 100644
+--- a/Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift
++++ b/Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift
+@@ -1088,6 +1088,7 @@ public final class GorAVEmbeddedSession {
+                 // 10 s window and `>=` compare stay inside SeekLandingStateMachine (gateWindowSeconds 10.0).
+                 let result = await SeekGateDriver.run(
+                     seconds: seconds, baseline: gateBaseline,
++                    comparison: .atLeast,   // in2-145: gate poll stays `>=`; .greaterThan is goreda's choice
+                     sample: { SeekGateSample(counters: await Self.gateCounters(pump),
+                                              tornDown: self.tornDown, cancelled: Task.isCancelled) },
+                     elapsed: { wall.now - started },
+diff --git a/Sources/GorAVPlaybackCore/SeekGateDriver.swift b/Sources/GorAVPlaybackCore/SeekGateDriver.swift
+index 83a1291..9eafbd7 100644
+--- a/Sources/GorAVPlaybackCore/SeekGateDriver.swift
++++ b/Sources/GorAVPlaybackCore/SeekGateDriver.swift
+@@ -24,11 +24,12 @@ public enum SeekGateDriver {
+     public static func run(seconds: Double,
+                            baseline: SeekTagAdapter.Counters,
+                            gateWindowSeconds: Double = 10.0,
++                           comparison: GatePollComparison = .atLeast,   // in2-145: .atLeast keeps `elapsed >= window`
+                            sample: () async -> SeekGateSample,
+                            elapsed: () -> Duration,
+                            sleep: () async -> Void) async -> SeekGateResult {
+         var adapter = SeekTagAdapter()
+-        var machine = SeekLandingStateMachine(gateWindowSeconds: gateWindowSeconds)
++        var machine = SeekLandingStateMachine(gateWindowSeconds: gateWindowSeconds, gatePollComparison: comparison)
+         let begin = adapter.beginSeek(seconds: seconds, cumulative: baseline)
+         _ = machine.advance(begin.event)
+         if let f = adapter.late(.videoCommitted, capturedTag: begin.tag).feed {
+diff --git a/Sources/GorAVPlaybackCore/SeekLandingStateMachine.swift b/Sources/GorAVPlaybackCore/SeekLandingStateMachine.swift
+index 965ade2..bbede6d 100644
+--- a/Sources/GorAVPlaybackCore/SeekLandingStateMachine.swift
++++ b/Sources/GorAVPlaybackCore/SeekLandingStateMachine.swift
+@@ -128,9 +128,17 @@ public enum SeekLegPhase: Equatable, Sendable {
+     case failed(reason: String)        // terminal: seek failed, no landed frame
+ }
+ 
++/// r5 (in2-39): how the frame0 gate poll compares the elapsed time with the window.
++/// .atLeast (default, the r3/r4 behaviour): elapsed >= window fails the gate.
++/// .greaterThan: only elapsed > window fails it (the same strictness the landing deadline has since r3.2).
++/// Which one the product needs is for goreda and the owner; the default is unchanged.
++public enum GatePollComparison: Equatable, Sendable { case atLeast, greaterThan }
++
+ public struct SeekLandingStateMachine: Equatable, Sendable {
+     /// Grounded gate window (STATUS:13,:97). Injected for tests.
+     public var gateWindowSeconds: Double
++    /// r5 (in2-39): strictness of the frame0 gate poll against the window. Default .atLeast (earlier behaviour).
++    public var gatePollComparison: GatePollComparison
+     /// PARKED seek (video paused): the render-order gate is vacuous while the
+     /// render path is quiesced (SeekComposition parkedVideo). Set at beginSeek.
+     public var parkedVideo: Bool
+@@ -145,8 +153,10 @@ public struct SeekLandingStateMachine: Equatable, Sendable {
+     /// machine owns the post-commit ordering (r2.3).
+     public private(set) var targetSeconds: Double = 0
+ 
+-    public init(gateWindowSeconds: Double = 10.0, parkedVideo: Bool = false) {
++    public init(gateWindowSeconds: Double = 10.0, parkedVideo: Bool = false,
++                gatePollComparison: GatePollComparison = .atLeast) {
+         self.gateWindowSeconds = gateWindowSeconds
++        self.gatePollComparison = gatePollComparison
+         self.parkedVideo = parkedVideo
+     }
+ 
+@@ -262,7 +272,8 @@ public struct SeekLandingStateMachine: Equatable, Sendable {
+                 phase = .failed(reason: "frame0UnavailableAtTeardown")
+                 return [.failSeek(reason: "frame0UnavailableAtTeardown")]
+             }
+-            if elapsed >= gateWindowSeconds {
++            let gateWindowElapsed = gatePollComparison == .atLeast ? (elapsed >= gateWindowSeconds) : (elapsed > gateWindowSeconds)
++            if gateWindowElapsed {
+                 // Gate ALIVE, window elapsed, nothing presentable: the RUN4
+                 // class - a genuine timeout refusal.
+                 phase = .failed(reason: "frame0Timeout")
+diff --git a/Sources/gate-driver-tests/main.swift b/Sources/gate-driver-tests/main.swift
+index 370e833..e08c9f6 100644
+--- a/Sources/gate-driver-tests/main.swift
++++ b/Sources/gate-driver-tests/main.swift
+@@ -9,9 +9,9 @@ final class Rig: @unchecked Sendable {
+     init(_ s: [SeekGateSample]) { script = s }
+     func sample() -> SeekGateSample { let s = script[min(i, script.count - 1)]; i += 1; return s }
+ }
+-func run(_ script: [SeekGateSample], base: C = C(), window: Double = 10.0) async -> (SeekGateResult, Int) {
++func run(_ script: [SeekGateSample], base: C = C(), window: Double = 10.0, comparison: GatePollComparison = .atLeast) async -> (SeekGateResult, Int) {
+     let r = Rig(script)
+-    let res = await SeekGateDriver.run(seconds: 8, baseline: base, gateWindowSeconds: window,
++    let res = await SeekGateDriver.run(seconds: 8, baseline: base, gateWindowSeconds: window, comparison: comparison,
+         sample: { r.sample() }, elapsed: { r.t }, sleep: { r.t += .milliseconds(20) })
+     return (res, r.i)
+ }
+@@ -40,5 +40,12 @@ check(r.0 == .cancelled, "cancel -> cancelled", "\(r)")
+ // 7 shown wins over teardown
+ r = await run([S(C(shown: 101, submitted: 121, refusalCount: 3), torn: true)], base: base)
+ check(r.0 == .presented, "shown > 0 beats teardown", "\(r)")
++// in2-145: comparison parameter
++r = await run([S(base)], base: base, comparison: .atLeast)
++check(r.0 == .failed(reason: "frame0Timeout") && r.1 == 501, "explicit .atLeast: fails at elapsed == 10.0 s", "\(r)")
++r = await run([S(base)], base: base, comparison: .greaterThan)
++check(r.0 == .failed(reason: "frame0Timeout") && r.1 == 502, "greaterThan: waits at 10.0 s, fails on the next poll (10.02 s)", "\(r)")
++r = await run([S(base), S(base)] + (0..<498).map { _ in S(base) } + [S(C(shown: 101, submitted: 121, refusalCount: 3))], base: base, comparison: .greaterThan)
++check(r.0 == .presented, "greaterThan: a frame at exactly 10.0 s still counts as presented", "\(r)")
+ print(failures == 0 ? "ALL PASS" : "FAILURES \(failures)")
+ exit(failures == 0 ? 0 : 1)

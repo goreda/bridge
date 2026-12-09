@@ -1,0 +1,144 @@
+diff --git a/Sources/GorAVCore/DecodePathCounter.swift b/Sources/GorAVCore/DecodePathCounter.swift
+new file mode 100644
+index 0000000..849c0ca
+--- /dev/null
++++ b/Sources/GorAVCore/DecodePathCounter.swift
+@@ -0,0 +1,34 @@
++// DecodePathCounter.swift (in2-55, backlog G-002, M1a counter 1). Pure, Foundation only.
++// Counts frames by decode path and says when the one-per-open decode line is due.
++//
++// Rule: the decode line is returned for the FIRST admitted frame after an open and
++// nil for every later frame. The line comes from GorAVLogLines.decodeLine; it says
++// zero-copy=yes only if that first frame took the zero-copy path. The caller passes
++// `reason` (a token, or nil for the ordinary software path); the counter never looks
++// it up and passes it through unchanged (nil prints the formatter default).
++// reset() is called on every open: it clears both counters and re-arms the line.
++import Foundation
++
++public struct DecodePathCounter {
++    public private(set) var zeroCopyFrames = 0
++    public private(set) var cpuFrames = 0
++    private var lineDone = false
++
++    public init() {}
++
++    /// Call once per admitted frame. Returns the decode line for the first frame
++    /// after an open (or after reset()), nil afterwards.
++    public mutating func note(zeroCopy: Bool, reason: String?) -> String? {
++        if zeroCopy { zeroCopyFrames += 1 } else { cpuFrames += 1 }
++        if lineDone { return nil }
++        lineDone = true
++        return GorAVLogLines.decodeLine(zeroCopy: zeroCopy, reason: reason)
++    }
++
++    /// Call on every open: counters back to zero, the next frame prints the line again.
++    public mutating func reset() {
++        zeroCopyFrames = 0
++        cpuFrames = 0
++        lineDone = false
++    }
++}
+diff --git a/Sources/GorAVFFmpegAdapter/FFmpegSoftwareDecoder.swift b/Sources/GorAVFFmpegAdapter/FFmpegSoftwareDecoder.swift
+index fab0405..7244403 100644
+--- a/Sources/GorAVFFmpegAdapter/FFmpegSoftwareDecoder.swift
++++ b/Sources/GorAVFFmpegAdapter/FFmpegSoftwareDecoder.swift
+@@ -620,6 +620,13 @@ public final class FFmpegSoftwareDecoder: LocalVideoDecoder, SeekProviding, Seek
+     /// reopen so a borrow pin from an older presentation typed-refuses.
+     private var l3PresentationEpoch: UInt64 = 0
+     private var l3DeliveredCount = 0
++    /// in2-142: zero-copy / cpu frame counts per open, and the one-per-open "[gorav] decode ..." line (in2-55).
++    /// Touched only under l3OnQueue, like l3DeliveredCount. No print here: the line goes to `decodeLogSink` if set.
++    private var l3DecodePath = DecodePathCounter()
++    public var decodeLogSink: GorAVLogSink?
++    public func decodePathCounts() -> (zeroCopy: Int, cpu: Int) {
++        l3OnQueue { (l3DecodePath.zeroCopyFrames, l3DecodePath.cpuFrames) }
++    }
+     private var l3SeekCount = 0
+     /// v4.3 (R2Y trunk seam): the admitted video stream's time_base,
+     /// captured at open and validated; surfaces on DecodeEvent.opened and
+@@ -985,6 +992,7 @@ public final class FFmpegSoftwareDecoder: LocalVideoDecoder, SeekProviding, Seek
+                     // are this session's facts, not an accumulation over
+                     // every session this instance has run.
+                     self.l3DeliveredCount = 0
++                    self.l3DecodePath.reset()   // in2-142: counts per open, line re-armed
+                     self.l3SeekCount = 0
+                     self.l3FallbackResumePTS = []
+                     self.l3BorrowStats = L3BorrowReceipt()
+@@ -1339,6 +1347,10 @@ public final class FFmpegSoftwareDecoder: LocalVideoDecoder, SeekProviding, Seek
+                                      isKeyFrame: (kept.pointee.flags & Int32(AV_FRAME_FLAG_KEY)) != 0)
+                 if nf.pts != nil { self.l3LastDeliveredPTS = nf.pts }
+                 self.l3DeliveredCount += 1
++                // in2-142: count the admitted frame by path; the first frame after an open yields the decode line.
++                if let line = self.l3DecodePath.note(zeroCopy: zeroCopyVT, reason: self.l3HW?.receipt.fallbackReason) {
++                    self.decodeLogSink?(line)
++                }
+                 return .frameDecoded(nf)
+             }
+             if recvRC == gorav_av_err_eof() {
+diff --git a/Sources/decode-path-counter-tests/main.swift b/Sources/decode-path-counter-tests/main.swift
+new file mode 100644
+index 0000000..88edd3f
+--- /dev/null
++++ b/Sources/decode-path-counter-tests/main.swift
+@@ -0,0 +1,61 @@
++import Foundation
++import GorAVCore
++
++final class Counter: @unchecked Sendable { var passes = 0; var failures = 0 }
++let counter = Counter()
++func check(_ c: Bool, _ n: String, _ d: String = "") {
++    print("\(c ? "PASS" : "FAIL") \(n)\(d.isEmpty ? "" : " | " + d)")
++    if c { counter.passes += 1 } else { counter.failures += 1 }
++}
++
++// 1 first frame zero-copy: line with yes
++var a = DecodePathCounter()
++check(a.zeroCopyFrames == 0 && a.cpuFrames == 0, "new counter is at zero")
++let l1 = a.note(zeroCopy: true, reason: nil)
++check(l1 == "[gorav] decode vt zero-copy=yes reason=none", "first frame yes: line with zero-copy=yes", "\(String(describing: l1))")
++check(l1 == GorAVLogLines.decodeLine(zeroCopy: true, reason: nil), "line equals the formatter output byte for byte")
++// 2 second frame nil
++check(a.note(zeroCopy: true, reason: nil) == nil, "second frame: nil")
++check(a.note(zeroCopy: false, reason: "vt-unavailable-platform") == nil, "third frame (cpu, with a reason): still nil, no second line")
++check(a.zeroCopyFrames == 2 && a.cpuFrames == 1, "counters exact after three frames (2 zero-copy, 1 cpu)")
++
++// 3 first frame no: line with the token reason
++var b = DecodePathCounter()
++let l2 = b.note(zeroCopy: false, reason: "vt-native-payload-refused")
++check(l2 == "[gorav] decode vt zero-copy=no reason=vt-native-payload-refused", "first frame no: line with zero-copy=no and the token reason", "\(String(describing: l2))")
++check(b.note(zeroCopy: true, reason: nil) == nil, "a later zero-copy frame does not print a second line")
++check(b.zeroCopyFrames == 1 && b.cpuFrames == 1, "counters exact (1, 1)")
++
++// 4 nil reason prints the default
++var c = DecodePathCounter()
++check(c.note(zeroCopy: false, reason: nil) == "[gorav] decode vt zero-copy=no reason=none", "first frame no with nil reason: default placeholder none")
++// the reason belongs to the first frame only: a first frame yes keeps yes even if a reason is given
++var c2 = DecodePathCounter()
++check(c2.note(zeroCopy: true, reason: "x-token") == "[gorav] decode vt zero-copy=yes reason=x-token", "reason is passed through unchanged, even with zero-copy yes")
++var c3 = DecodePathCounter()
++check(c3.note(zeroCopy: false, reason: "") == "[gorav] decode vt zero-copy=no reason=", "empty reason is passed through, not replaced")
++
++// 5 reset then first frame emits again, counters cleared
++a.reset()
++check(a.zeroCopyFrames == 0 && a.cpuFrames == 0, "reset clears both counters")
++let l3 = a.note(zeroCopy: false, reason: "vt-unavailable-platform")
++check(l3 == "[gorav] decode vt zero-copy=no reason=vt-unavailable-platform", "after reset the first frame emits a line again (this time no)", "\(String(describing: l3))")
++check(a.note(zeroCopy: false, reason: nil) == nil, "and only that first frame")
++a.reset(); a.reset()
++check(a.note(zeroCopy: true, reason: nil) != nil, "reset twice in a row is the same as once: next frame emits")
++
++// 6 counters exact after a mixed run
++var m = DecodePathCounter()
++var lines = 0
++let pattern: [Bool] = [false, true, true, false, false, true, true, true, false, true]
++for z in pattern { if m.note(zeroCopy: z, reason: z ? nil : "t") != nil { lines += 1 } }
++check(m.zeroCopyFrames == 6 && m.cpuFrames == 4 && lines == 1, "mixed run of 10 frames: 6 zero-copy, 4 cpu, exactly one line", "\(m.zeroCopyFrames),\(m.cpuFrames),\(lines)")
++var big = DecodePathCounter()
++var bigLines = 0
++for i in 0..<10_000 { if big.note(zeroCopy: i % 3 != 0, reason: nil) != nil { bigLines += 1 } }
++check(big.zeroCopyFrames + big.cpuFrames == 10_000 && big.cpuFrames == 3334 && bigLines == 1, "10000 frames: counts add up (6666 zero-copy, 3334 cpu), one line")
++
++print("")
++print("TOTAL checks=\(counter.passes + counter.failures) passed=\(counter.passes) failed=\(counter.failures)")
++print(counter.failures == 0 ? "ALL PASS" : "FAILURES")
++exit(counter.failures == 0 ? 0 : 1)

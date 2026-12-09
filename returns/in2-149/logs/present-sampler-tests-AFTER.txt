@@ -1,0 +1,31 @@
+Building for debugging...
+[0/5] Write sources
+[1/6] Write swift-version-411BFFA3241C6A41.txt
+[3/6] Emitting module present_sampler_tests
+[4/7] Compiling present_sampler_tests main.swift
+[5/8] Wrapping AST for present-sampler-tests for debugging
+[6/8] Write Objects.LinkFileList
+[7/8] Linking present-sampler-tests
+Build of product 'present-sampler-tests' complete! (0.97s)
+PASS new sampler: no samples, no drops
+PASS one present: one sample, timestamp = completed, duration = completed - issued
+PASS three accepted presents: three samples, none dropped
+PASS durations in order
+PASS zero duration is a valid sample
+PASS heartbeat nil on an empty window
+PASS heartbeat nil when every sample has aged out
+PASS one 0.25 s sample prints p95=250.0
+PASS line equals GorAVLogLines.presentLine on the same window
+PASS 100 samples of 1..100 ms: nearest-rank p95 = 95.0 (not 96) | Optional("[gorav] present p95=95.0 over 10 s")
+PASS 100-sample line equals the formatter output
+PASS 10 equal 0.5 s samples: p95 = 500.0
+PASS sample of age exactly 10 s is excluded
+PASS age 10 s minus 1 ms is still in
+PASS expire(now:) frees the age-10 s sample
+PASS at now=10.5 the t=0.5 sample (age exactly 10) expires, the t=6 sample alone remains
+PASS negative, NaN and infinite samples: none added, exactly 6 dropped | 6
+PASS dropped samples leave the window empty: no line
+PASS a valid sample after drops counts normally, drop count unchanged (7.0 ms; 1.007-1.0 rounds to one decimal)
+
+TOTAL checks=19 passed=19 failed=0
+ALL PASS

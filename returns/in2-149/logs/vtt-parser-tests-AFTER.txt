@@ -1,0 +1,27 @@
+Building for debugging...
+[0/7] Write swift-version-411BFFA3241C6A41.txt
+[0/7] Write sources
+[4/8] Emitting module GorAVSubtitles
+[5/22] Compiling GorAVSubtitles ASSParser.swift
+[6/22] Compiling GorAVSubtitles EmbeddedCuePacket.swift
+[7/22] Compiling GorAVSubtitles SRTParser.swift
+[8/22] Compiling GorAVSubtitles SubtitleAutoLoad.swift
+[9/22] Compiling GorAVSubtitles SubtitleController.swift
+[10/22] Compiling GorAVSubtitles SubtitleCue.swift
+[11/22] Compiling GorAVSubtitles SubtitleCueDelivery.swift
+[12/22] Compiling GorAVSubtitles SubtitleCueOutput.swift
+[13/22] Compiling GorAVSubtitles SubtitlePlan.swift
+[14/22] Compiling GorAVSubtitles SubtitleSchedule.swift
+[15/22] Compiling GorAVSubtitles SubtitleSidecarPlan.swift
+[16/22] Compiling GorAVSubtitles SubtitleSidecarSession.swift
+[17/22] Compiling GorAVSubtitles SubtitleTrack.swift
+[18/22] Compiling GorAVSubtitles VTTParser.swift
+[20/24] Emitting module vtt_parser_tests
+[21/25] Compiling vtt_parser_tests main.swift
+[22/26] Wrapping AST for GorAVSubtitles for debugging
+[23/26] Wrapping AST for vtt-parser-tests for debugging
+[24/26] Write Objects.LinkFileList
+[25/26] Linking vtt-parser-tests
+Build of product 'vtt-parser-tests' complete! (6.98s)
+FAIL fixtures dir readable kits/vtt-fixtures
+vtt-parser-tests: 13 PASS, 1 FAIL
