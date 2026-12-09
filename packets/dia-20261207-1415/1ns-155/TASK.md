@@ -1,3 +1,6 @@
+# 1ns-155 CLOSED. Do not start.
+Closed by the desk 2026-12-09 18:20 on the architect order of block dia-20261209-1800 B4: cut 2026-12-09 11:25, resent once, no return on the 1ns page after more than seven hours. Reason: no answer. A return that arrives later is read as a late return and decided on its merits.
+
 # 1ns-155 second reader of in2-117 test file and Package target. Lab: 1ns.
 Issued by goreda 2026-12-09. Base: bridge main with round 78 (public clone).
 Inputs: returns/in2-117, returns/in2-114, snapshots/LATEST/gorav/Package.swift. Check card (parent ruling: not counted by C9). No patch to a product file.
