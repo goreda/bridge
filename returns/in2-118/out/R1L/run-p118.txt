@@ -1,0 +1,13 @@
+O1 regions r1 then r2 (lines 3, 6) | cid=62f24ed00e75379b | findings=["regions[\"r1@3\", \"r2@6\"]"]
+O2 regions r2 then r1 (lines 3, 6) | cid=83dfa6666e7dd7bb | findings=["regions[\"r2@3\", \"r1@6\"]"]
+O3 r1 (width:40%) then r2 (width:80%) | cid=62f24dd00e7535e8 | findings=["regions[\"r1@3\", \"r2@7\"]"]
+O4 r2 (width:80%) then r1 (width:40%) | cid=83dfa5666e7dd608 | findings=["regions[\"r2@3\", \"r1@7\"]"]
+L1 region r1 at line 3 | cid=75b49d61db4233ce | findings=["regions[\"r1@3\"]"]
+L2 region r1 at line 5 (NOTE block before) | cid=75b49f61db423734 | findings=["regions[\"r1@5\"]"]
+L3 region r1 at line 7 (two NOTE blocks before) | cid=75b4a161db423a9a | findings=["regions[\"r1@7\"]"]
+L4 r1 at line 3, r2 at line 6 | cid=62f24ed00e75379b | findings=["regions[\"r1@3\", \"r2@6\"]"]
+L5 r1 at line 3, r2 at line 8 (NOTE between) | cid=62f24cd00e753435 | findings=["regions[\"r1@3\", \"r2@8\"]"]
+L6 r1 twice in one file (lines 3, 6) | REFUSED by parser
+SRT cid=fd7ba76017ddb8c7 findings=0
+ASS cid=2f2766dbfbfafcaa findings=0
+exit 0
