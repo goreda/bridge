@@ -143,3 +143,5 @@ Secret scan: clean.
 | 1ns-162 SECOND-READER-133-TO-137 | 1ns | yes (REPORT-1ns-162.md 5,545 B sha256 00ed4e91... verified, G1159) | integrate as a review: six supersession rows hold; omissions: in2-136 names a third gap it never lists, M5 has no build command, M3 note carries an inference (card in2-138) | none |
 | in2-138 | in2 | close the omissions found by 1ns-162 | packets/dia-20261207-1415/in2-138/TASK.md |
 | 1ns-163 | 1ns | second reader of the Mac sheet in2-137 | packets/dia-20261207-1415/1ns-163/TASK.md |
+| in2-138 NOTE-OMISSIONS-CLOSED | in2 | yes (data: href 1,703 B sha256 a2106728..., SHA256SUMS OK, H-0932) | integrate as a note read with in2-137: in2-136 has two gaps, not three; M5 needs the product tree; M3 wording marked as an inference | none |
+| 1ns-163 SECOND-READER-IN2-137 | 1ns | yes (REPORT-1ns-163.md 4,856 B sha256 1cc6b66e... verified, G1160) | integrate as a review: the reissue holds; open items are the declared NOT_RUN ones (convertToBacking without a window, M5 build) | Mac run |
