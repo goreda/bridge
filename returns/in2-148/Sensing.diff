@@ -1,0 +1,19 @@
+--- a/Sensing.swift	2026-12-09 22:40:11.369636764 +0000
++++ b/Sensing.swift	2026-12-09 22:41:07.625931051 +0000
+@@ -724,6 +724,16 @@
+     private var wireConsumerHeld = false   // main thread
+     /// One pending main-queue callback per layer (hand, head, blink, pose, mesh).
+     let wireLatest: [LatestMainFrame] = WireLayerKind.allCases.map { _ in LatestMainFrame() }
++    // in2-148: face hold (FaceHoldMachine r2, in2-34), stepped from publishWireframe on helperQueue. Default
++    // Config unchanged: priority [.fail, .hand, .conf], 3 consecutive good frames leave a hold. Internal, not
++    // private: the extension that steps it sits in Wireframe.swift.
++    let faceHoldMachine = FaceHoldMachine()
++    var faceHoldState = FaceHoldMachine.State()
++    /// Newest hand-worker box (FaceHoldWire.handBox of the last hand frame's joints) and its Frame.now;
++    /// older than WireGeometry.maxFrameAge it is passed as nil.
++    var faceHoldLastHandBox: (box: [Double], at: Double)? = nil
++    /// Last printed face-hold log key (reason or "track"): the line prints on a change or the leaving frame.
++    var faceHoldLastLogKey: String? = nil
+     /// Main queue. Set once by CameraWireframe.attach. The array is the frame's measured people (empty = no one found).
+     var onWireframe: ((WireLayerKind, [WireShape]) -> Void)?
+     var wireFlags: WireFlags { wireLock.lock(); defer { wireLock.unlock() }; return wireFlagsValue }

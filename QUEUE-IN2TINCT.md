@@ -2,20 +2,20 @@
 
 Every card carries: full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold. Issued under blocks dia-20261209-0040 and dia-20261210-0045. Capacity: 8 open cards per lab at all times; the desk refills every round (B3 replaces the 3-card cap, the 5-returns-without-caller stop, the 12-09 16:16 no-cards order and C9 as a card stopper). Caller cards go first. Not allowed: plan cards, options tables, decision sheets, comment-only fix cards, check-of-a-check cards. Done-when of a caller card: Linux swift build of the target that holds the call site, its tests, and the call site file:line named. A return whose caller is macOS-only goes to team 2 as the call site file:line plus a patch file.
 
-## Open cards (8 of 8, refilled 2026-12-10 02:00)
+## Open cards (8 of 8, refilled 2026-12-10 02:35)
 
 | Rank | Row | What | Packet |
 | --- | --- | --- | --- |
-| 1 | in2-148 | wire FaceHoldMachine r2 (in2-34) into its call site | packets/dia-20261207-1415/in2-148/TASK.md |
-| 2 | in2-149 | consolidate the in2-139..146 patches into one ordered series | packets/dia-20261207-1415/in2-149/TASK.md |
-| 3 | in2-150 | embedded subtitle session side (cue events from packets) | packets/dia-20261207-1415/in2-150/TASK.md |
-| 4 | in2-151 | pump-side submitted and refusal counters | packets/dia-20261207-1415/in2-151/TASK.md |
-| 5 | in2-152 | wire WireLogCollector (in2-30) at the gor wire log site | packets/dia-20261207-1415/in2-152/TASK.md |
-| 6 | in2-153 | wire StampQuads and WireGlyphRun (in2-31, in2-23) at the gor stamp site | packets/dia-20261207-1415/in2-153/TASK.md |
-| 7 | in2-154 | wire WireDrawList (in2-41) | packets/dia-20261207-1415/in2-154/TASK.md |
-| 8 | in2-155 | wire WireFrameFill r2 (in2-38) | packets/dia-20261207-1415/in2-155/TASK.md |
+| 1 | in2-151 | pump-side submitted and refusal counters (takes returns/1ns-180) | packets/dia-20261207-1415/in2-151/TASK.md |
+| 2 | in2-152 | wire WireLogCollector (in2-30) at the gor wire log site | packets/dia-20261207-1415/in2-152/TASK.md |
+| 3 | in2-153 | wire StampQuads and WireGlyphRun (in2-31, in2-23) | packets/dia-20261207-1415/in2-153/TASK.md |
+| 4 | in2-154 | wire WireDrawList (in2-41) | packets/dia-20261207-1415/in2-154/TASK.md |
+| 5 | in2-155 | wire WireFrameFill r2 (in2-38) | packets/dia-20261207-1415/in2-155/TASK.md |
+| 6 | in2-156 | run the 1ns-181 host against the in2-150 series | packets/dia-20261207-1415/in2-156/TASK.md |
+| 7 | in2-157 | wire WireDefaults (in2-45) | packets/dia-20261207-1415/in2-157/TASK.md |
+| 8 | in2-158 | wire WireCropVariants and WireFrameStep r2 (in2-17, in2-21) | packets/dia-20261207-1415/in2-158/TASK.md |
 
-Returned and decided in returns/DESK-DECISIONS-20261210-0200.md: in2-141 to in2-147. Queued after these (needs a free slot): in2-45 WireDefaults, in2-17 and in2-21 WireCropVariants and WireFrameStep r2 at the gor sites.
+Returned and decided: in2-148, in2-149, in2-150 (returns/DESK-DECISIONS-20261210-0230.md). The in2-149 ordered series replaces the per-card Package.diff files of in2-139..146.
 
 
 ## Returns on the delivery branch without a caller, queued after the open cards
