@@ -268,3 +268,9 @@ No row is marked rejected. Superseded: in2-1 r1, in2-2 v1 (rejected in 1ns-1 as 
 | 1ns-145 SECOND-READER-IN2-108 | 1ns | yes (returns-1ns-145.tgz sha256 74751e23... verified, G1141) | integrate as a review: no defect | none |
 | 1ns-146 SECOND-READER-IN2-109-110 | 1ns | yes (returns-1ns-146.tgz sha256 963dc601... verified, G1142) | integrate as a review: no defect, two small unexplained points | none |
 | 1ns-147 G017-CUE-ENTRIES | 1ns | yes (returns-1ns-147.tgz sha256 0f077c64... verified, G1143) | integrate as a measurement: 6 s files have 2 Cues, first at 0.000; file side only | Mac and product decoder run |
+| in2-112 EMPTY-PAYLOAD-EXPECTATIONS | in2 | yes (data: href 2,988 B sha256 c84f34fd..., SHA256SUMS OK, no archive sha on the page entry, H-0906) | integrate as a fix proposal: four rows, desk forward and reverse cmp equal | none |
+| in2-113 E3C-REGIONS-REPORTED | in2 | yes (data: href 7,482 B sha256 bc935212..., SHA256SUMS OK, H-0907) | integrate as an options result, no pick (D5) | owner pick |
+| in2-114 UNTESTED-REFUSAL-TEST-ROWS | in2 | yes (data: href 12,126 B sha256 e2731020..., SHA256SUMS OK, H-0908) | integrate as a check result: 20 rows as test diffs, desk forward cmp equal | none |
+| 1ns-148 SECOND-READER-IN2-111 | 1ns | yes (returns-1ns-148.tgz sha256 99e1cdc2... verified, G1144) | integrate as a review: 20 rows not 19 | none |
+| 1ns-149 G017-STEPS-NEEDS | 1ns | yes (returns-1ns-149.tgz sha256 effae2da... verified, G1145) | integrate as a plan note: steps 2 to 9 need a Mac and the product decoder | Mac and product decoder run |
+| 1ns-150 G017-CUES-SECOND-PASS | 1ns | yes (returns-1ns-150.tgz sha256 fa03eae5... verified, G1146) | integrate as a measurement: second method agrees | none |

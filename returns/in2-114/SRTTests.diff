@@ -1,0 +1,22 @@
+--- a/SRTTests.swift
++++ b/SRTTests.swift
+@@ -81,6 +81,19 @@
+         // n7: text where the timing line must be.
+         expectThrows("n7", .badTimingLine(line: 2), "1\ntext\n")
+ 
++        // in2-114 (in2-111 rows): a number line followed by a "-->" line inside cue text, no blank line.
++        // n9 (srt-a): both headers valid.
++        expectThrows("n9", .missingBlockSeparator(line: 4), "1\n00:00:01,000 --> 00:00:02,000\nhello\n2\n00:00:03,000 --> 00:00:04,000\nworld\n")
++        // n10 (srt-b): the next header's timing is not valid, still refused.
++        expectThrows("n10", .missingBlockSeparator(line: 4), "1\n00:00:01,000 --> 00:00:02,000\nhello\n2\nnot --> valid\n")
++        // p5 (srt-c): a number line followed by plain text (no "-->") is text of the same cue, no throw. Pins today's behaviour.
++        do {
++            let cues = try SRTParser.parse("1\n00:00:01,000 --> 00:00:02,000\nhello\n2\nworld\n")
++            expect(cues.count == 1 && cues[0].lines == ["hello", "2", "world"], "p5: number line inside text is text, got \(cues.map { $0.lines })")
++        } catch { expect(false, "p5: threw \(error)") }
++        // p6 (srt-ok): the blank line between blocks keeps two cues.
++        do { let cues = try SRTParser.parse("1\n00:00:01,000 --> 00:00:02,000\nhello\n\n2\n00:00:03,000 --> 00:00:04,000\nworld\n"); expect(cues.count == 2, "p6: cue count \(cues.count)") } catch { expect(false, "p6: threw \(error)") }
++
+         if failures == 0 { log("ALL_CHECKS_PASS") } else { log("FAILURES=\(failures)") }
+         exit(failures == 0 ? 0 : 1)
+     }
