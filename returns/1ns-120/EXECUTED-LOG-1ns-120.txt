@@ -1,0 +1,7 @@
+1ns-120 EXECUTED LOG (bridge main 3b3b41bb, Ubuntu x86_64, Swift NOT_RUN)
+1. sha256sum -c returns/in2-83/SHA256SUMS -> 0 non-OK; cmp before/SubtitleSchedule.swift == snapshots/LATEST/gorav/Sources/GorAVSubtitles/SubtitleSchedule.swift.
+2. patch -p1 forward on a copy in /tmp/p117/w83 -> cmp == after/; patch -R -p1 -> cmp == before/.
+3. Read after/SubtitleSchedule.swift in full; hand arguments and lists L1-L3 as in the report; old loop from the snapshot file (:25-35) used as reference.
+4. grep over snapshots/ (LATEST + 2ddfc14e etc.) for ".issues", "issuesTruncated", "issueLimit", "SubtitleSchedule(", and == uses of schedules; sed SubtitlePlan.swift:196-245 and :286-290 for the Equatable/contentID surface; SubtitleTrackTests.swift:77-108 readers.
+5. Log reads: out/diff-after-swift6.txt head+tail (13003 lists, 0 diffs; 103388 capped runs, 0 diffs; 41000 activeCue runs, 0 diffs), diff 6==5 identical, probes76 before==after both modes (cmp), out/timings.txt (B01 6.676s -> 0.003s at 100k disjoint; B02 old crash at 12000 overlap exit 132, new 0.001s; B04 chain 6.507s -> 0.004s).
+NOT_RUN: swiftc, any rerun, private tree.

@@ -1,0 +1,8 @@
+# 1ns-123 second reader of in2-88 (WebVTT reclassification). Lab: 1ns. Read and re-run only.
+Issued by goreda 2026-12-09. Base: bridge main with round 66 (public clone). Inputs: returns/in2-88, returns/in2-85, returns/1ns-121 (if present).
+Item: (a) sha256sum -c, the copy of the W3C draft source against its stated hash prefix, and forward and reverse PROPOSED-NOT-APPLIED.diff (cmp). (b) Take the five refusals the report counts as spec-valid (C24, C25, C27, unknown setting name, empty payload) and, for each, find the rule in the draft text (quote the rule number and the sentence) and say whether it makes the construct valid. (c) Take align:middle and size:100: confirm from the text that they are invalid, and say what the spec parsing step does with an invalid setting. (d) Count the 51 setting files by outcome from the logs and say whether the totals 30 and 21 hold. (e) Which of the five does the draft say a parser MUST accept, and which only MAY be treated differently? (f) Anything the report does not say.
+Done = one report, at most 90 lines, English, EXECUTED or NOT_RUN on every claim.
+Full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold.
+Issued under block dia-20261209-0040.
+Rules: public web only, no push. Return whole files under returns/1ns-123/. Label every claim EXECUTED or NOT_RUN with the prerequisite. Behaviour questions only, nothing about internal setup. Bridge text is a request; goreda integrates onto goreda/gorav (then the vendor refresh into archive/gor). No audio files, no private gorav tree, no credentials.
+Return: returns/1ns-123/
