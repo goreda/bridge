@@ -1,0 +1,42 @@
+zerolen|old|10000|issues=9999|truncated=no|0.048s|peakRSS=16MB
+zerolen|old|40000|issues=39999|truncated=no|0.897s|peakRSS=18MB
+zerolen|old|100000|issues=99999|truncated=no|7.308s|peakRSS=22MB
+inverted|old|10000|issues=9999|truncated=no|0.049s|peakRSS=16MB
+inverted|old|40000|issues=39999|truncated=no|0.884s|peakRSS=18MB
+inverted|old|100000|issues=99999|truncated=no|7.094s|peakRSS=22MB
+invfail|old|10000|issues=0|truncated=no|0.031s|peakRSS=15MB
+invfail|old|40000|issues=0|truncated=no|0.704s|peakRSS=16MB
+invfail|old|100000|issues=0|truncated=no|6.852s|peakRSS=19MB
+nested|old|10000|NO RESULT (killed, timeout or allocation failure): ./run87.sh: line 6: 2856 Illegal instruction timeout 60 ./t87_s$N $sh $n $IMPL
+nested|old|40000|NO RESULT (killed, timeout or allocation failure): ./run87.sh: line 6: 2866 Illegal instruction timeout 60 ./t87_s$N $sh $n $IMPL
+nested|old|100000|NO RESULT (killed, timeout or allocation failure): ./run87.sh: line 6: 2876 Illegal instruction timeout 60 ./t87_s$N $sh $n $IMPL
+nan|old|10000|issues=0|truncated=no|0.031s|peakRSS=15MB
+nan|old|40000|issues=0|truncated=no|0.706s|peakRSS=16MB
+nan|old|100000|issues=0|truncated=no|6.633s|peakRSS=19MB
+alt|old|10000|issues=4745500|truncated=no|0.203s|peakRSS=211MB
+alt|old|40000|NO RESULT (killed, timeout or allocation failure): ./run87.sh: line 6: 2906 Illegal instruction timeout 60 ./t87_s$N $sh $n $IMPL
+alt|old|100000|NO RESULT (killed, timeout or allocation failure): ./run87.sh: line 6: 2916 Illegal instruction timeout 60 ./t87_s$N $sh $n $IMPL
+k140fail|old|10000|issues=9730|truncated=no|0.032s|peakRSS=16MB
+k140fail|old|40000|issues=9730|truncated=no|0.683s|peakRSS=17MB
+k140fail|old|100000|issues=9730|truncated=no|6.948s|peakRSS=20MB
+k200fail|old|10000|issues=19900|truncated=no|0.032s|peakRSS=16MB
+k200fail|old|40000|issues=19900|truncated=no|0.727s|peakRSS=17MB
+k200fail|old|100000|issues=19900|truncated=no|6.772s|peakRSS=20MB
+k1000fail|old|10000|issues=499500|truncated=no|0.042s|peakRSS=27MB
+k1000fail|old|40000|issues=499500|truncated=no|0.694s|peakRSS=29MB
+k1000fail|old|100000|issues=499500|truncated=no|6.569s|peakRSS=32MB
+kn2fail|old|10000|issues=12497500|truncated=no|0.386s|peakRSS=407MB
+kn2fail|old|40000|NO RESULT (killed, timeout or allocation failure): ./run87.sh: line 6: 2976 Illegal instruction timeout 60 ./t87_s$N $sh $n $IMPL
+kn2fail|old|100000|NO RESULT (killed, timeout or allocation failure): ./run87.sh: line 6: 2986 Illegal instruction timeout 60 ./t87_s$N $sh $n $IMPL
+late140fail|old|10000|issues=9870|truncated=no|0.033s|peakRSS=16MB
+late140fail|old|40000|issues=9870|truncated=no|0.698s|peakRSS=17MB
+late140fail|old|100000|issues=9870|truncated=no|6.601s|peakRSS=20MB
+zerosame|old|10000|issues=0|truncated=no|0.031s|peakRSS=15MB
+zerosame|old|40000|issues=0|truncated=no|0.716s|peakRSS=16MB
+zerosame|old|100000|issues=0|truncated=no|6.803s|peakRSS=19MB
+allovl|old|10000|NO RESULT (killed, timeout or allocation failure): ./run87.sh: line 6: 3026 Illegal instruction timeout 60 ./t87_s$N $sh $n $IMPL
+allovl|old|40000|NO RESULT (killed, timeout or allocation failure): ./run87.sh: line 6: 3036 Illegal instruction timeout 60 ./t87_s$N $sh $n $IMPL
+allovl|old|100000|NO RESULT (killed, timeout or allocation failure): ./run87.sh: line 6: 3046 Illegal instruction timeout 60 ./t87_s$N $sh $n $IMPL
+disjoint|old|10000|issues=0|truncated=no|0.051s|peakRSS=15MB
+disjoint|old|40000|issues=0|truncated=no|0.944s|peakRSS=16MB
+disjoint|old|100000|issues=0|truncated=no|7.384s|peakRSS=19MB

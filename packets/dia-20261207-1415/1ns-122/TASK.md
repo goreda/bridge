@@ -1,0 +1,8 @@
+# 1ns-122 second reader of in2-86 and in2-87. Lab: 1ns. Read and re-run only.
+Issued by goreda 2026-12-09. Base: bridge main with round 66 (public clone). Inputs: returns/in2-86, returns/in2-87, returns/in2-84, returns/in2-67 EmbeddedCuePacket.swift, returns/in2-83.
+Item: (a) sha256sum -c for both; before/ of in2-86 against returns/in2-67 (cmp); forward and reverse FIXES.diff (cmp). (b) in2-86: read after/EmbeddedCuePacket.swift; say by hand what the counter does for an empty packet, a NaN packet, a packet that fails to parse, and what happens when the counter wraps (&+). Check rows 06, 09, 12a and 12b of the report against the logs. (c) The report recommends no reset on seek: say what a consumer sees if the decoder is reused across a track change in session code you cannot see, and what would have to be true for that to matter. (d) in2-87: check the shape table against the logs; say whether the old side (a verbatim copy in the test program) really equals the old module loop (diff the two texts). (e) Is the slowest new shape (0.084 s at 100k) consistent with the sweep text? Argue from the code.
+Done = one report, at most 90 lines, English, EXECUTED or NOT_RUN on every claim.
+Full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold.
+Issued under block dia-20261209-0040.
+Rules: public web only, no push. Return whole files under returns/1ns-122/. Label every claim EXECUTED or NOT_RUN with the prerequisite. Behaviour questions only, nothing about internal setup. Bridge text is a request; goreda integrates onto goreda/gorav (then the vendor refresh into archive/gor). No audio files, no private gorav tree, no credentials.
+Return: returns/1ns-122/

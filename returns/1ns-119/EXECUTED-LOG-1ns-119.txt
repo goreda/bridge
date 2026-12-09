@@ -1,0 +1,4 @@
+1ns-119 EXECUTED LOG (bridge main 6be43592; writing card, no code, no new measurement)
+Sources re-read for the table: returns/in2-71/REPORT (headline, (a), (b)), in2-73/REPORT (answer, (b), (c)), in2-75/REPORT ((c) table, rule table, (2),(3),(4)), 1ns-102/REPORT ((b),(c)), 1ns-107/REPORT ((a),(b),(c)), 1ns-109/TEAM2-CAPTURE-PLAN.md (P1-P7 + decision table), 1ns-112/113/115/116 (own returns this round), DESK-DECISIONS-20261209-0100 (in2-71 row), -0130 (in2-73, 1ns-107 rows), -0200 (in2-75 correction, 1ns-109 row), -0230 (in2-78, 1ns-112, 1ns-113 rows), -0330 (1ns-115 correction row, 1ns-116 row).
+FFmpeg line references reused from 1ns-115's verified reads (/tmp/n81 at tag n8.1); seek.c:163/:165-168 are the corrected values from 1ns-115 (d).
+No tool execution beyond reads of the files above; nothing compiled, nothing measured. NOT_RUN: product decoder, private tree, 1ns-80.

@@ -1,0 +1,44 @@
+--- before/EmbeddedCuePacket.swift	2026-12-09 01:59:49.006008224 +0000
++++ after/EmbeddedCuePacket.swift	2026-12-09 01:59:49.021295312 +0000
+@@ -35,12 +35,12 @@
+     static let synthStart = "0:00:00.00"
+     static let synthEnd = "0:00:01.00"
+ 
+-    public func cues(payload: Data, pts: Double, duration: Double) -> [CueOutputEvent] {
++    public func cues(payload: Data, pts: Double, duration: Double, index: Int = 1) -> [CueOutputEvent] {
+         guard pts.isFinite, duration.isFinite, duration > 0, (pts + duration).isFinite else { return [] }
+         guard !payload.isEmpty, let text = String(data: payload, encoding: .utf8) else { return [] }
+         guard let parsed = parse(text) else { return [] }
+         return parsed.map { cue in
+-            let out = SubtitleCue(index: cue.index, startSeconds: pts, endSeconds: pts + duration,
++            let out = SubtitleCue(index: index, startSeconds: pts, endSeconds: pts + duration,
+                                   lines: cue.lines, styleName: cue.styleName)
+             return .appeared(slot: slot,
+                              identity: SubtitleController.CueIdentity(trackContentID: trackContentID, cueIndex: out.index),
+@@ -48,6 +48,26 @@
+         }
+     }
+ 
++    /// Identity counter owned by this decoder instance (a new decoder, for a new
++    /// track or session, starts at 0). `decode` gives the next packet that yields
++    /// a cue the cueIndex `identityCounter + 1`, so two packets of one decoder never
++    /// share a CueIdentity. A packet that yields no cue does not use an index.
++    /// The counter is NOT reset by a seek unless the caller calls
++    /// `resetIdentityCounter()`: continuing keeps a stale event from before the
++    /// seek from matching a cue decoded after it.
++    public private(set) var identityCounter: Int = 0
++
++    /// Same decoding as `cues(payload:pts:duration:index:)`, with the index taken
++    /// from (and advancing) the instance counter. `cues(payload:pts:duration:)`
++    /// without `index` keeps its old behaviour (index 1).
++    public mutating func decode(payload: Data, pts: Double, duration: Double) -> [CueOutputEvent] {
++        let events = cues(payload: payload, pts: pts, duration: duration, index: identityCounter &+ 1)
++        if !events.isEmpty { identityCounter &+= 1 }
++        return events
++    }
++
++    public mutating func resetIdentityCounter() { identityCounter = 0 }
++
+     private func parse(_ text: String) -> [SubtitleCue]? {
+         switch codec {
+         case .srt:

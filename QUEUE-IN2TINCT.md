@@ -133,3 +133,7 @@ Issued 2026-12-06 20:35: in2-4 (was P4), in2-5, in2-6 (was P5), see the dia-2026
 | 21 | in2-86 | fix card embedded packet identity counter (not counted by C9; block dia-20261209-0040) | packets/dia-20261207-1415/in2-86/TASK.md |
 | 22 | in2-87 | measurement adversarial shapes and memory of the in2-83 sweep | packets/dia-20261207-1415/in2-87/TASK.md |
 | 23 | in2-88 | WebVTT settings rules, reclassify U rows | packets/dia-20261207-1415/in2-88/TASK.md |
+| returned H-0880, H-0881, H-0882 | in2-86, in2-87, in2-88 | see returns/DESK-DECISIONS-20261209-0530.md | |
+| 24 | in2-89 | fix card VTTParser spec-valid refusals (not counted by C9; block dia-20261209-0040) | packets/dia-20261207-1415/in2-89/TASK.md |
+| 25 | in2-90 | stacking check of the returned fix patches | packets/dia-20261207-1415/in2-90/TASK.md |
+| 26 | in2-91 | fix card edge cases of the in2-83 sweep (not counted by C9) | packets/dia-20261207-1415/in2-91/TASK.md |

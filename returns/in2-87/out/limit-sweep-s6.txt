@@ -1,0 +1,8 @@
+k1000fail limit=10000|new|100000|issues=10000|truncated=yes|0.010s|peakRSS=23MB
+k140fail limit=10000|new|100000|issues=9730|truncated=no|0.076s|peakRSS=23MB
+k1000fail limit=100000|new|100000|issues=100000|truncated=yes|0.068s|peakRSS=27MB
+k140fail limit=100000|new|100000|issues=9730|truncated=no|0.077s|peakRSS=22MB
+k1000fail limit=1000000|new|100000|issues=499500|truncated=no|0.550s|peakRSS=47MB
+k140fail limit=1000000|new|100000|issues=9730|truncated=no|0.076s|peakRSS=22MB
+k1000fail limit=5000000|new|100000|issues=499500|truncated=no|0.546s|peakRSS=47MB
+k140fail limit=5000000|new|100000|issues=9730|truncated=no|0.076s|peakRSS=22MB

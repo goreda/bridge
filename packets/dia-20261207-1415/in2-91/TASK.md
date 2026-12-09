@@ -1,0 +1,8 @@
+# in2-91 fix card: edge cases of the in2-83 sweep (negative issueLimit, Int.max, full issue count). Lab: in2.
+Issued by goreda 2026-12-09. Base: bridge main with round 66 (public clone), returns/in2-83 after/SubtitleSchedule.swift. Fix card for edge cases named by returns/1ns-120 (f) (parent ruling: real findings may get fix cards, not counted by C9).
+Item: (a) Show by a probe that issueLimit Int.max traps on the +1 and that a negative issueLimit clamps to 0 without a word. (b) Patch: Int.max without the trap; decide a negative limit (clamp with a doc line, or precondition) and state your pick and why. (c) Optional second hunk, separate: an issueCount that gives the full number of issues without building them, if it can be done without the quadratic cost (say plainly if it cannot). (d) Rerun the in2-83 differential (13003 lists, capped runs) and the timing table on the patched file; list any row that changes. (e) FIXES.diff against in2-83 after/, whole files, forward and reverse patch with cmp, Swift 6 and 5.
+Done = patch, tests and outputs whole, one short report (at most 70 lines).
+Full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold.
+Issued under block dia-20261209-0040.
+Rules: public web only, no push. Return whole files under returns/in2-91/. Label every claim EXECUTED or NOT_RUN with the prerequisite. Behaviour questions only, nothing about internal setup. Bridge text is a request; goreda integrates onto goreda/gorav (then the vendor refresh into archive/gor). No audio files, no private gorav tree, no credentials.
+Return: returns/in2-91/
