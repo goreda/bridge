@@ -1,0 +1,51 @@
+--- a/SubtitlePlan.swift	2026-12-08 23:46:07.441285737 +0000
++++ b/SubtitlePlan.swift	2026-12-08 23:46:07.452646495 +0000
+@@ -207,13 +207,16 @@
+     /// Effective render-reference metrics: raw PlayRes, else the DECLARED
+     /// default (Q5 - declared, not parsed; the presenter reports the
+     /// usedDefaultPlayRes receipt edge).
+-    public var effectivePlayResX: Int { track.playResX ?? SubtitlePlan.defaultPlayResX }
+-    public var effectivePlayResY: Int { track.playResY ?? SubtitlePlan.defaultPlayResY }
++    /// in2-80 (in2-76 F5): a raw PlayRes of 0 or less is treated as unset (per axis); the raw values above and the contentID are unchanged.
++    private var usablePlayResX: Int? { track.playResX.flatMap { $0 > 0 ? $0 : nil } }
++    private var usablePlayResY: Int? { track.playResY.flatMap { $0 > 0 ? $0 : nil } }
++    public var effectivePlayResX: Int { usablePlayResX ?? SubtitlePlan.defaultPlayResX }
++    public var effectivePlayResY: Int { usablePlayResY ?? SubtitlePlan.defaultPlayResY }
+     /// True when the effective metrics come from the declared default.
+     /// PER-AXIS fallback: if exactly one axis is absent, that axis uses the
+     /// declared default while the other keeps its raw value (mixed state),
+     /// and this flag is still true.
+-    public var usedDefaultPlayRes: Bool { track.playResX == nil || track.playResY == nil }
++    public var usedDefaultPlayRes: Bool { usablePlayResX == nil || usablePlayResY == nil }
+     /// Q2: the generation-only value the presenter seam echoes
+     /// (subtitlePlanRevision / compositedPlanRevision). contentID never
+     /// crosses the seam.
+@@ -293,6 +296,8 @@
+ 
+     /// Replace the track and issue a plan with the next generation.
+     public func updateTrack(_ newTrack: SubtitleTrack.Track) throws -> SubtitlePlan {
++        // in2-80 (in2-76 F4): refuse BEFORE replacing the held track, so a throwing call leaves the producer unchanged.
++        guard lastGeneration < UInt64.max else { throw RevisionError.generationExhausted }
+         track = newTrack
+         return try makePlan()
+     }
+--- a/SubtitleController.swift	2026-12-08 23:46:07.441352048 +0000
++++ b/SubtitleController.swift	2026-12-08 23:46:07.452753217 +0000
+@@ -50,12 +50,15 @@
+         secondaryVisible = true
+     }
+ 
+-    public mutating func setDelay(_ seconds: Double, slot: Slot) {
+-        guard seconds.isFinite else { return }
++    /// in2-80 (in2-76 F7): returns false when the value is non-finite (nothing changes), true when applied.
++    @discardableResult
++    public mutating func setDelay(_ seconds: Double, slot: Slot) -> Bool {
++        guard seconds.isFinite else { return false }
+         switch slot {
+         case .primary: primaryDelay = seconds
+         case .secondary: secondaryDelay = seconds
+         }
++        return true
+     }
+ 
+     public mutating func setVisible(_ visible: Bool, slot: Slot) {

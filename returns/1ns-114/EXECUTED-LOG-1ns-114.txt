@@ -1,0 +1,6 @@
+1ns-114 EXECUTED LOG (bridge main 13f7c65f, Ubuntu x86_64, Swift NOT_RUN)
+1. sha256sum -c returns/in2-76/SHA256SUMS -> 0 non-OK lines.
+2. which swiftc -> not found; Swift NOT_RUN declared.
+3. Per-finding line checks with grep -n / sed on snapshots/LATEST/gorav/Sources/GorAVSubtitles: SubtitleSchedule.swift:29/:31; SubtitlePlan.swift:143-150 (marker comment), :162, :171, :173-177, :210-211, :216, :238, :283, :296; SubtitleController.swift:41, :48, :54, :98; SubtitleTrack.swift:44, :45. All MATCH (details in the report).
+4. F3a hand derivation: feed order read from SubtitlePlan.swift:162-177; inputs A and B produce the same feed sequence (four feed(0) after the shared prefix) -> same FNV-1a id; collision real by construction. F3b P18 pair NOT recomputed by hand (NOT_RUN).
+NOT_RUN: every Swift compile/test/probe; the collision derivation is text + feed-order arithmetic.

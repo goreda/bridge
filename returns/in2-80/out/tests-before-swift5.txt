@@ -1,0 +1,23 @@
+PASS a1 updateTrack at exhaustion throws generationExhausted
+FAIL a2 updateTrack at exhaustion leaves the held track unchanged (cue index 1)
+PASS a3 lastGeneration unchanged after the refused update
+PASS a4 updateTrack with one generation left succeeds: generation max, new track held
+FAIL a5 the next update throws and keeps cue index 9
+PASS a6 normal update: generations 1 then 2, contentID differs
+FAIL b1 PlayRes 0x0: default 384x288, usedDefault true
+FAIL b2 PlayRes negative: default, usedDefault true
+FAIL b3 mixed 1920x0: X keeps 1920, Y default 288, usedDefault true
+PASS b4 valid 1920x1080 unchanged, usedDefault false
+PASS b5 nil PlayRes unchanged: 384x288 usedDefault true
+PASS b6 raw playResX/Y properties still report the raw values (0, -5)
+PASS b7 PlayRes 1x1 is valid (not default)
+PASS b8 contentID still distinguishes raw PlayRes 0 from nil (identity unchanged)
+SKIP c1-c4 (before the patch setDelay returns Void: these checks do not compile; this is the old API, not a pass)
+PASS c5 delay still shifts the cue timeline (cue 1-3 at t 2.5 with delay 1)
+CID 0 e4bc4fd9252be94f
+CID 1 1915e82730b934b4
+CID 2 fdb6f299256dd57c
+CID 3 a497b34dcc71fd07
+CID 4 adb0cba6507e0b10
+CID 5 ec97df9338bb7ce0
+TOTAL FAIL 5

@@ -1,0 +1,6 @@
+1ns-115 EXECUTED LOG (bridge main 13f7c65f, Ubuntu x86_64, Swift NOT_RUN)
+1. sha256sum -c returns/in2-78/SHA256SUMS and returns/in2-79/SHA256SUMS -> 0 non-OK each.
+2. in2-78: parsed log-measure-in2-78.txt (12 file blocks x 3 targets), log-extra-targets.txt (18 fine-step rows: orig cut -1/0, nocues cut 26/27), log-cues-in2-78.txt (cues=0 on nocues), make_variants.py (:24-33 Void patch with len assert :33, :36-40 CodecDelay same-width).
+3. in2-79: hand arithmetic gcd/lcm (gcd(10^7,44100)=100, lcm 4.41e9 > Int32.max 2147483647; gcd(10^7,48000)=16000, lcm 3.0e7); sed checks FAD :94-101, :144, :659, :700, :740-741, :750-752, :760-763, :629 and L3SC :29, :34-39, :66-79, :92-95, :110-113 - all MATCH.
+4. 1ns-112 cite check against /tmp/n81 (full downloads of the two n8.1 URLs from 1ns-112, fetched this session, sizes 4874 and 760 lines): matroskadec.c :2001-2002, :2014-2017, :4155, :4346, :4376-4379 MATCH exact; seek.c :160 MISMATCH (backward pick at :163, keyframe walk at :165-168, via grep -n 'AVSEEK_FLAG_BACKWARD) ? a : b').
+NOT_RUN: every Swift compile/test; all measurement claims are reads of shipped logs plus hand arithmetic.

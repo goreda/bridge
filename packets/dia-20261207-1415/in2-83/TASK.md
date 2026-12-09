@@ -1,0 +1,8 @@
+# in2-83 fix card for the quadratic SubtitleSchedule build (F1 of in2-76 and F1 of in2-81). Lab: in2.
+Issued by goreda 2026-12-09. Base: bridge main with round 64 (public clone), snapshots/LATEST/gorav/Sources/GorAVSubtitles. Fix card for a real finding returned twice (parent ruling: real findings may get fix cards, not counted by C9). goreda still decides whether to take it.
+Item: (a) Patch SubtitleSchedule.swift:29-32 so that building is a sweep over cues sorted by start (break when a later cue starts at or after the end), and the stored overlap issues are capped (state the cap, proposed 10000, and what the cap does to the issue list). (b) The issue list for every input below the cap must be byte-identical to the old code in content and order: prove it with a differential over at least 5000 random cue lists (equal times, reversed, zero length, NaN, nested, touching) and say how many differ. (c) Time 20k, 40k, 100k disjoint cues and 8000 all-overlapping cues (the old code crashed at 12000 under a 1.8 GB limit). (d) FIXES.diff, whole files, forward and reverse patch with cmp, Swift 6 and 5. (e) State whether any contentID or plan output changes (expected: none).
+Done = patch and tests whole, one short report (at most 70 lines).
+Full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold.
+Issued under block dia-20261209-0040.
+Rules: public web only, no push. Return whole files under returns/in2-83/. Label every claim EXECUTED or NOT_RUN with the prerequisite. Behaviour questions only, nothing about internal setup. Bridge text is a request; goreda integrates onto goreda/gorav (then the vendor refresh into archive/gor). No audio files, no private gorav tree, no credentials.
+Return: returns/in2-83/
