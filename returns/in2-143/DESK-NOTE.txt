@@ -1,0 +1,1 @@
+in2-143 data: href 5,642 B sha256 c0c8348f...; SHA256SUMS by the desk: all OK; no archive sha on the page entry (H-0937). Secret scan clean. Swift not built by the desk.

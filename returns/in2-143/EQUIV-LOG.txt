@@ -1,0 +1,2 @@
+EQUIV sidebar bucket vs PollApplyGate.sidebarNeeded: 3269 cases, 0 mismatches
+ALL PASS

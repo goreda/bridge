@@ -1,0 +1,35 @@
+--- a/Sources/GorAVFFmpegAdapter/FFmpegSoftwareDecoder.swift	2026-12-09 21:59:48.265945998 +0000
++++ b/Sources/GorAVFFmpegAdapter/FFmpegSoftwareDecoder.swift	2026-12-09 21:59:48.266606831 +0000
+@@ -620,6 +620,13 @@
+     /// reopen so a borrow pin from an older presentation typed-refuses.
+     private var l3PresentationEpoch: UInt64 = 0
+     private var l3DeliveredCount = 0
++    /// in2-142: zero-copy / cpu frame counts per open, and the one-per-open "[gorav] decode ..." line (in2-55).
++    /// Touched only under l3OnQueue, like l3DeliveredCount. No print here: the line goes to `decodeLogSink` if set.
++    private var l3DecodePath = DecodePathCounter()
++    public var decodeLogSink: GorAVLogSink?
++    public func decodePathCounts() -> (zeroCopy: Int, cpu: Int) {
++        l3OnQueue { (l3DecodePath.zeroCopyFrames, l3DecodePath.cpuFrames) }
++    }
+     private var l3SeekCount = 0
+     /// v4.3 (R2Y trunk seam): the admitted video stream's time_base,
+     /// captured at open and validated; surfaces on DecodeEvent.opened and
+@@ -985,6 +992,7 @@
+                     // are this session's facts, not an accumulation over
+                     // every session this instance has run.
+                     self.l3DeliveredCount = 0
++                    self.l3DecodePath.reset()   // in2-142: counts per open, line re-armed
+                     self.l3SeekCount = 0
+                     self.l3FallbackResumePTS = []
+                     self.l3BorrowStats = L3BorrowReceipt()
+@@ -1339,6 +1347,10 @@
+                                      isKeyFrame: (kept.pointee.flags & Int32(AV_FRAME_FLAG_KEY)) != 0)
+                 if nf.pts != nil { self.l3LastDeliveredPTS = nf.pts }
+                 self.l3DeliveredCount += 1
++                // in2-142: count the admitted frame by path; the first frame after an open yields the decode line.
++                if let line = self.l3DecodePath.note(zeroCopy: zeroCopyVT, reason: self.l3HW?.receipt.fallbackReason) {
++                    self.decodeLogSink?(line)
++                }
+                 return .frameDecoded(nf)
+             }
+             if recvRC == gorav_av_err_eof() {

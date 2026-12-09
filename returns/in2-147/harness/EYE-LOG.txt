@@ -1,0 +1,9 @@
+PASS published nil / empty / absent equals the original rects on 24 input combinations
+PASS resolver publishes both eyes
+PASS film frame: both rects exactly as published (bit-identical x), no drift
+PASS published differs from the old drift-based result
+PASS no film frame: published ignored
+PASS only L: not published, missing log
+PASS only L: cgRects has the left rect
+TOTAL 7 fails 0
+ALL PASS

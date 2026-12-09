@@ -1,0 +1,45 @@
+--- a/Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift	2026-12-09 21:57:53.371612686 +0000
++++ b/Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift	2026-12-09 21:57:53.372303730 +0000
+@@ -219,6 +219,10 @@
+ public final class GorAVEmbeddedSession {
+ 
+     public var onEvent: ((EmbeddedEvent) -> Void)?
++    /// in2-141: "[gorav] ..." log lines (GorAVLogLines). nil = no logging (default, behaviour unchanged).
++    /// To print to stdout set it to gorAVDefaultLogSink.
++    public var logSink: GorAVLogSink?
++    private var decodeLogged = false
+ 
+     // MARK: Host + identity
+ 
+@@ -561,6 +565,7 @@
+             startSubtitleObserver()
+             openedPath = path
+             onEvent?(.opened)
++            logSink?(GorAVLogLines.openLine(path: path))
+             if audioBinding == nil {
+                 // Honest degradation, NOT a success stub: audio plays
+                 // unbound (runPaced, trunk fallback); seek refuses typed.
+@@ -896,6 +901,7 @@
+             startSubtitleObserver()
+             openedPath = id
+             onEvent?(.opened)
++            logSink?(GorAVLogLines.openLine(path: nil))   // remote id is not logged
+             if audioBinding == nil {
+                 onEvent?(.audioUnbound)
+             }
+@@ -1358,6 +1364,15 @@
+               tracker.firstFrame(anchor: anchor, clockNow: trackerClockNow(), generation: generation) else { return }
+         publishTime(newGeneration: true)
+         emitFirstFrame()
++        logDecodePlacement()
++    }
++    /// in2-141: one "[gorav] decode vt zero-copy=... reason=..." line, after the first presented frame
++    /// (placement is only known then). Software file: zero-copy=no reason=none.
++    private func logDecodePlacement() {
++        guard let logSink, !decodeLogged, let decoder, let issued = session else { return }
++        decodeLogged = true
++        let hw = decoder.l3RunReport(session: issued)?.hardware
++        logSink(GorAVLogLines.decodeLine(zeroCopy: (hw?.vtFramesZeroCopy ?? 0) > 0, reason: hw?.fallbackReason))
+     }
+     private func publishTime(newGeneration: Bool = false) {
+         guard !tornDown, !fenced, plane.state == .playing || plane.state == .paused else { return }

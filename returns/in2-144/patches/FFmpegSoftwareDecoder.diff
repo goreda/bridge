@@ -1,0 +1,31 @@
+--- a/Sources/GorAVFFmpegAdapter/FFmpegSoftwareDecoder.swift	2026-12-09 22:03:25.545008544 +0000
++++ b/Sources/GorAVFFmpegAdapter/FFmpegSoftwareDecoder.swift	2026-12-09 22:03:25.545647835 +0000
+@@ -104,6 +104,9 @@
+     private var fmt: UnsafeMutablePointer<AVFormatContext>?
+     private var codecCtx: UnsafeMutablePointer<AVCodecContext>?
+     private var videoStreamIndex: Int32 = -1
++    /// in2-144: embedded subtitle packet tap (stream index, payload, pts seconds, duration seconds). nil = dropped as before.
++    /// Called on the decode queue; the receiver must be quick and thread-safe.
++    public var subtitlePacketSink: (@Sendable (Int, Data, Double, Double) -> Void)?
+     private var pipeline: Pipeline = .reading
+     private var pendingPacket: UnsafeMutablePointer<AVPacket>?
+     private var pendingPacketBytes: Int = 0
+@@ -1381,6 +1384,18 @@
+                     return markTerminal(.failed(code: Int(rc), summary: "av_read_frame failed"))
+                 }
+                 guard newPacket!.pointee.stream_index == videoStreamIndex else {
++                    // in2-144: embedded subtitle packets used to be dropped here. Hand a copy to the optional sink
++                    // (raw bytes + pts/duration in seconds); the packet is still freed and skipped as before.
++                    if let sink = subtitlePacketSink, let pkt = newPacket,
++                       let st = fmt.pointee.streams[Int(pkt.pointee.stream_index)],
++                       st.pointee.codecpar.pointee.codec_type == AVMEDIA_TYPE_SUBTITLE,
++                       pkt.pointee.data != nil, pkt.pointee.size > 0,
++                       pkt.pointee.pts != gorav_av_nopts_value(), st.pointee.time_base.den != 0 {
++                        let scale = Double(st.pointee.time_base.num) / Double(st.pointee.time_base.den)
++                        sink(Int(pkt.pointee.stream_index),
++                             Data(bytes: pkt.pointee.data, count: Int(pkt.pointee.size)),
++                             Double(pkt.pointee.pts) * scale, Double(pkt.pointee.duration) * scale)
++                    }
+                     av_packet_free(&newPacket)
+                     continue
+                 }

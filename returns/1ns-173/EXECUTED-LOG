@@ -1,0 +1,8 @@
+$ grep -rn '<each of 9 module names>' snapshots/gorav-d323efd57a8056eadac9c5e96ed59cda2453168a/{Sources,Tests}
+  -> 0 hits for: HandInputChoice, EyeRectResolver, WireLogCollector, FaceHoldMachine, WireDrawList, WireFrameFill, WireDefaults, StampQuads, WireGlyphRun
+$ grep -o 'Wire\|Hand\|Eye\|Face\|Stamp' SNAPSHOT-MANIFEST.json paths
+  -> 0 matching paths (only unrelated 'surface'/'timestamp-scale' hits)
+$ grep -n 'render-graph-tests' Package.swift  -> line 24: .executableTarget(name: "render-graph-tests", dependencies: ["GorAVPlaybackCore", "GorAVNativeProbeKit"])
+$ grep -n 'open-url-tests' Package.swift  -> line 200: .executableTarget(name: "open-url-tests", dependencies: ["GorAVCore"])
+$ find snapshots/LATEST/archive/gor snapshots/4f8ae6aa*/archive/gor -name '*Wire*' -o -name '*Eye*' -o -name '*Face*' -o -name '*Hand*'
+  -> no wireframe/eye/face/hand sources in the public gor archive (UI is private)
