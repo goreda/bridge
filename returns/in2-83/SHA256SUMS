@@ -1,0 +1,12 @@
+83145fd176447af9e931666179ace8f290c3a8ac2794c295ade90fa03f5d6411  ./FIXES.diff
+6b49c473a039a9979b58234a4c922c9253165fbd36506b670d476733df7d2fb5  ./REPORT-in2-83.md
+a1449defc1cc13b890f504585ca92c3e9effc5bbd4f9db51a878cdae3cdf2858  ./after/SubtitleSchedule.swift
+dd2afbc48525765a33777c758cb10df4b1629dfc85fd11e69fbbd896f12b2f22  ./before/SubtitleSchedule.swift
+9bb80e4299844b19f1f9c72b59ac44b797ec88e4ec1d0c10c5bd4ec63d06c0ec  ./out/diff-after-swift5.txt
+9bb80e4299844b19f1f9c72b59ac44b797ec88e4ec1d0c10c5bd4ec63d06c0ec  ./out/diff-after-swift6.txt
+85cd57a25ebc137d6d0998f41997cfa9c3b8a80dd89ddb5e7c35f88e49d8185e  ./out/probes76-after-swift5.txt
+85cd57a25ebc137d6d0998f41997cfa9c3b8a80dd89ddb5e7c35f88e49d8185e  ./out/probes76-after-swift6.txt
+85cd57a25ebc137d6d0998f41997cfa9c3b8a80dd89ddb5e7c35f88e49d8185e  ./out/probes76-before-swift5.txt
+85cd57a25ebc137d6d0998f41997cfa9c3b8a80dd89ddb5e7c35f88e49d8185e  ./out/probes76-before-swift6.txt
+3909b2ffabeda6c1e2b648ecdbfa8c433b8cb4a2bc251ac1b9b078af659d3305  ./out/timings.txt
+a13204b9039e4c46188de3abaffc69ff4a4316f06e200e707b95aba65cc82f12  ./tests83.swift

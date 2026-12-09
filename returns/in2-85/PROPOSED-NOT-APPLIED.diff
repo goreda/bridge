@@ -1,0 +1,26 @@
+--- fix_before.swift	2026-12-09 01:42:24.800593349 +0000
++++ fix_after.swift	2026-12-09 01:42:24.808747385 +0000
+@@ -169,12 +169,12 @@
+                 doc.skipped.append(SkippedBlock(kind: .note, line: startLine, lines: block))
+                 continue
+             }
+-            if head == "STYLE" {
++            if head.hasPrefix("STYLE") && head.dropFirst(5).allSatisfy({ $0 == " " || $0 == "\t" }) {
+                 if !doc.cues.isEmpty { throw VTTError.misplacedBlock(line: startLine) }
+                 doc.skipped.append(SkippedBlock(kind: .style, line: startLine, lines: block))
+                 continue
+             }
+-            if head == "REGION" {
++            if head.hasPrefix("REGION") && head.dropFirst(6).allSatisfy({ $0 == " " || $0 == "\t" }) {
+                 if !doc.cues.isEmpty { throw VTTError.misplacedBlock(line: startLine) }
+                 let r = try parseRegion(block, startLine: startLine)
+                 guard !regionIDs.contains(r.id) else { throw VTTError.badRegion(line: startLine) }
+@@ -326,7 +326,7 @@
+             let kv = tok.split(separator: ":", maxSplits: 1, omittingEmptySubsequences: false)
+             guard kv.count == 2, !kv[1].isEmpty else { throw VTTError.badSetting(line: line) }
+             let key = String(kv[0]), val = kv[1]
+-            guard ["vertical", "line", "position", "size", "align", "region"].contains(key) else { throw VTTError.badSetting(line: line) }
++            guard ["vertical", "line", "position", "size", "align", "region"].contains(key) else { continue }
+             guard seen.insert(key).inserted else { throw VTTError.duplicateSetting(line: line) }
+             let comma = val.split(separator: ",", maxSplits: 1, omittingEmptySubsequences: false)
+             switch key {

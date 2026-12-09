@@ -1,0 +1,8 @@
+# in2-88 reading and measurement: the WebVTT settings rules and the U rows of in2-85. Lab: in2.
+Issued by goreda 2026-12-09. Base: bridge main with round 65 (public clone), returns/in2-85. Measurement, findings only, nothing applied; not counted by C9. in2-85 read only the first 950 lines of the W3C text and left the setting-value rules and the cue-text syntax unread; its U rows (align:middle, size:100, empty payload, entities, timestamp tags, ruby tags) are unclassified.
+Item: (a) Read the cue settings section, the cue text syntax and the parsing rules of the public W3C WebVTT text (use the W3C TR page, or the spec source on GitHub if the page fetch is cut; give the URL and say which sections you read in full). (b) Reclassify every U row and the N rows as S or N with a quoted rule number; recount refused spec-valid constructs. (c) Add generated files for every setting value kind (vertical, line with percent and snap, position with alignment, size, align start, center, end, left, right, middle) and say which VTTParser refuses and at which line. (d) Update the ranking. (e) Proposed diffs, NOT applied. Swift 6 and 5.
+Done = one report (at most 100 lines), generator and outputs whole, EXECUTED or NOT_RUN on every claim.
+Full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold.
+Issued under block dia-20261209-0040.
+Rules: public web only, no push. Return whole files under returns/in2-88/. Label every claim EXECUTED or NOT_RUN with the prerequisite. Behaviour questions only, nothing about internal setup. Bridge text is a request; goreda integrates onto goreda/gorav (then the vendor refresh into archive/gor). No audio files, no private gorav tree, no credentials.
+Return: returns/in2-88/

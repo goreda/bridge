@@ -1,0 +1,9 @@
+1ns-117 EXECUTED LOG (bridge main 6be43592, Ubuntu x86_64, Swift NOT_RUN)
+1. sha256sum -c returns/in2-80/SHA256SUMS, returns/in2-82/SHA256SUMS -> 0 non-OK each.
+2. cmp: in2-80 before/SubtitlePlan.swift + before/SubtitleController.swift == snapshots/LATEST/gorav/Sources/GorAVSubtitles/ same names; in2-82 before/L3SampleConvert.swift == snapshots/2ddfc14e/archive/gor/Packages/gorav/Sources/GorAVFFmpegAdapter/L3SampleConvert.swift.
+3. patch -p1 forward on copies in /tmp/p117/w80 and /tmp/p117/w82, cmp vs after/ -> all equal; patch -R -p1, cmp vs snapshot copies -> all equal. (An early malformed `patch --dry-run` with file args + stdin printed "Only garbage"; that was the invocation, not the diff; the real runs above are the evidence.)
+4. in2-80 logs: out/tests-before-swift6.txt -> FAIL a2, a5, b1, b2, b3; SKIP c1-c4 line; TOTAL FAIL 5; diff before-swift6 vs before-swift5 and after-swift6 vs after-swift5 -> identical; after logs TOTAL FAIL 0. tests80.swift:32 #if SETDELAY_BOOL, c1-c4 bind the setDelay result; c5 outside the guard.
+5. grep -rn setDelay over snapshots/ (LATEST, 2ddfc14e, a8153e1a, c050ad2e, 4f8ae6aa, e789bae7, gorav-d323efd5): defs at SubtitleController.swift:53 (Void), SubtitleSidecarSession.swift:98 (-> SubtitleSidecarRefusal?), AudioPacing.swift:148 (-> Bool); receiver types at call sites read by sed (cue-output-tests/main.swift:102-103 controller=SubtitleController; :182-183 owner=SubtitleSidecarSession).
+6. Patched L3SampleConvert.swift :60-80 read (after/): two accounting blocks in mutually exclusive return paths.
+7. SubtitlePlan.swift:282-283 makePlan's sole throw = generationExhausted; FIXES.diff line counts: in2-80 51, in2-82 6 added.
+NOT_RUN: swiftc, tests rerun, private tree.

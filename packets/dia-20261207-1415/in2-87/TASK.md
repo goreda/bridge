@@ -1,0 +1,8 @@
+# in2-87 measurement: the adversarial case and memory of the in2-83 sweep. Lab: in2.
+Issued by goreda 2026-12-09. Base: bridge main with round 65 (public clone), returns/in2-83 (after/SubtitleSchedule.swift). Measurement, findings only, nothing applied; not counted by C9. in2-83 names a hypothesis it did not measure: many inverted or zero-length cues inside one long cue make the candidate scan long while few pairs satisfy the predicate.
+Item: (a) Build the worst shapes you can think of for the new sweep (one long cue plus 100k zero-length cues inside it; 100k inverted cues inside a long cue; 50k nested cues; a long cue plus 100k NaN cues; alternating long and short cues) and time old and new at 10k, 40k and 100k. (b) Peak memory of old and new at 8000 and 100k all overlapping (say how you measured, for example /usr/bin/time -v). (c) If any shape is quadratic in the new code, say which predicate case causes it and give a diff proposal, NOT applied. (d) Swift 6 and 5.
+Done = one report (at most 80 lines), programs and outputs whole, a table of shapes, EXECUTED or NOT_RUN on every claim.
+Full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold.
+Issued under block dia-20261209-0040.
+Rules: public web only, no push. Return whole files under returns/in2-87/. Label every claim EXECUTED or NOT_RUN with the prerequisite. Behaviour questions only, nothing about internal setup. Bridge text is a request; goreda integrates onto goreda/gorav (then the vendor refresh into archive/gor). No audio files, no private gorav tree, no credentials.
+Return: returns/in2-87/
