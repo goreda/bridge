@@ -1,0 +1,9 @@
+# 1ns-162 second reader of the Mac sheet reissue chain in2-133 to in2-137. Lab: 1ns.
+Issued by goreda 2026-12-09. Base: bridge main with round 87 (public clone).
+Inputs: returns/in2-133, in2-134, in2-135, in2-136, returns/1ns-161 and the returns they cite. Reading card (parent ruling: not counted by C9). No patch to a product file.
+Item: (a) sha256sum -c each. (b) Check six rows of the in2-135 supersession index against the returns they name. (c) Check that in2-133 plus the notes of in2-136 give a person on a Mac one complete path: setup, M0, M1 to M4, M2g, M5, M6, save names. (d) List what the reports do not say.
+Done = one report in the form of 1ns-158.
+Full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold.
+Issued under block dia-20261209-0040.
+Rules: public web only, no push. Return whole files under returns/1ns-162/. Label every claim EXECUTED or NOT_RUN with the prerequisite. Behaviour questions only, nothing about internal setup. Bridge text is a request; goreda integrates onto the delivery branch, except returns for files under Packages/gorav, which go to team 2 / goreda-gorav and land on goreda/gorav main; the delivery branch gets them only through a later vendor refresh. No audio files, no private gorav tree, no credentials.
+Return: returns/1ns-162/
