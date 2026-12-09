@@ -1,0 +1,1 @@
+{"file": "SubtitleSidecarSession.swift", "enum": "SubtitleSidecarRefusal", "case": "unsupportedSource", "decl": 4, "errors": [["SubtitleSidecarSession.swift", 49, "type 'SubtitleSidecarRefusal?' has no member 'unsupportedSource'", "guard path.hasPrefix(\"/\"), !path.contains(\"://\") else { return .unsupportedSource }"]]}

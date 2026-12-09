@@ -1,0 +1,1 @@
+{"file": "SRTParser.swift", "enum": "ParseError", "case": "emptyDocument", "decl": 27, "errors": [["SRTParser.swift", 76, "type 'SRTParser.ParseError' has no member 'emptyDocument'", "guard sawAnyBlock else { throw ParseError.emptyDocument }"]]}

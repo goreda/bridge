@@ -1,0 +1,1 @@
+{"file": "SubtitleSidecarSession.swift", "enum": "SubtitleSidecarRefusal", "case": "notDiscovered", "decl": 4, "errors": [["SubtitleSidecarSession.swift", 76, "type 'SubtitleSidecarRefusal' has no member 'notDiscovered'", "guard sourcePath != nil, let candidate = candidates.first(where: { $0.path == path }) else { return .refused(.notDiscovered) }"]]}

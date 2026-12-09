@@ -258,3 +258,9 @@ No row is marked rejected. Superseded: in2-1 r1, in2-2 v1 (rejected in 1ns-1 as 
 | 1ns-139 SECOND-READER-IN2-102 | 1ns | yes (returns-1ns-139.tgz sha256 3d0b55fb... verified, G1135) | integrate as a review: snippet names confirmed, archive vs gorav line numbers differ | none |
 | 1ns-140 SECOND-READER-IN2-103-104 | 1ns | yes (returns-1ns-140.tgz sha256 61c2d536... verified, G1136) | integrate as a review: patches and counts confirmed | none |
 | 1ns-141 G017-STEP0-MANIFEST | 1ns | yes (returns-1ns-141.tgz sha256 56d63793... verified, G1137) | integrate as a measurement: file-side premise only, no decoder fix | Mac and product decoder run |
+| in2-109 CUE-HEADER-COMMENT | in2 | yes (data: href 2,041 B sha256 356dc9bb..., SHA256SUMS OK, no archive sha on the page entry, H-0902) | integrate as a fix proposal: one comment line, desk forward cmp equal | none |
+| in2-108 DEAD-ERROR-CASES | in2 | yes (data: href 14,679 B sha256 71d544c5..., SHA256SUMS OK, H-0903) | integrate as a check result: only VTTError.missingText is dead | none |
+| in2-110 E3-DROP-AND-REPORT | in2 | yes (data: href 7,854 B sha256 25bf653a..., SHA256SUMS OK, H-0904) | integrate as an options result, no pick (D5) | owner pick |
+| 1ns-142 SECOND-READER-IN2-105 | 1ns | yes (returns-1ns-142.tgz sha256 c32955c2... verified, G1138) | integrate as a review: no defect | none |
+| 1ns-143 SECOND-READER-IN2-106 | 1ns | yes (returns-1ns-143.tgz sha256 5022ac8c... verified, G1139) | integrate as a review: no defect | none |
+| 1ns-144 SECOND-READER-IN2-107 | 1ns | yes (returns-1ns-144.tgz sha256 8680f1f5... verified, G1140) | integrate as a review: setSubtitlePosition wording defect | none |

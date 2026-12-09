@@ -1,0 +1,6 @@
+1. sha256sum -c returns/in2-107/SHA256SUMS: 127/127 OK.
+2. Read SubtitlePlan.swift:155-195 and :305-350, SubtitleSchedule.swift:42-48, SubtitleCueOutput.swift:13 in snapshots/LATEST/gorav/Sources/GorAVSubtitles.
+3. Read out/E0, E1b, E1c, E2b run-ids.txt; diff E0 vs E2b (identical); located E2b hexes in E2b/run-e2bcheck.txt; counted PASS lines: plan 44, ctl 22, track 24 in E0/E1b/E2b; t89 42/0 and t83 differences=0 in all three.
+4. Read webvtt-index.bs at 1386, 1393, 1407, 2051-2063, 2065-2075, 2114, 2145, 2159-2172, 2173-2182.
+5. grep setSubtitlePosition over snapshots/LATEST/gorav: zero hits. grep label alignment: MetalPresenter.swift:52 .center. grep SubtitleCue( over Sources: 48 sites. Track type: SubtitleTrack.Track (SubtitleTrack.swift:14).
+No writes outside /tmp. No audio, no credentials, no private gorav tree.
