@@ -1,0 +1,20 @@
+--- base/VTTParser.swift	2026-12-09 04:07:47.157343778 +0000
++++ after/OC/VTTParser.swift	2026-12-09 04:08:27.389941026 +0000
+@@ -46,6 +46,7 @@
+         case duplicateSetting(line: Int)
+         case unknownRegion(line: Int)
+         case badRegion(line: Int)
++        case regionLinesOverflow(line: Int)
+         case misplacedBlock(line: Int)
+         case noteContainsArrow(line: Int)
+     }
+@@ -392,7 +393,8 @@
+                     guard let p = parsePercent(val) else { throw VTTError.badRegion(line: ln) }
+                     r.width = p
+                 case "lines":
+-                    guard allDigits(val), let n = Int(String(val)), n >= 0 else { throw VTTError.badRegion(line: ln) }
++                    guard allDigits(val) else { throw VTTError.badRegion(line: ln) }
++                    guard let n = Int(String(val)) else { throw VTTError.regionLinesOverflow(line: ln) }
+                     r.lines = n
+                 case "regionanchor":
+                     guard let a = parseAnchor(val) else { throw VTTError.badRegion(line: ln) }
