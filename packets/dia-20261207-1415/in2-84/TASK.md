@@ -1,0 +1,8 @@
+# in2-84 measurement: identity of embedded cue packets for SRT and ASS payloads (F2 of in2-81). Lab: in2.
+Issued by goreda 2026-12-09. Base: bridge main with round 64 (public clone). Measurement, findings only, nothing applied; not counted by C9. in2-81 F2 showed two successive embedded packets both get identity (42, 1) for one payload kind and did not check the ASS packet path.
+Item: (a) For the SRT-style and the ASS-style embedded packet paths of EmbeddedCuePacket and the controller, list what CueIdentity each packet gets (probes with at least 40 rows: same text twice in a row, same text after an end, two packets with the same start, a disappear message for the first while the second is shown, ASS packets with and without a layer, repeated packet after seek). (b) Say for each row whether a consumer keyed on CueIdentity would show, hide or keep the wrong cue. (c) Say which of these rows an ordinary file reaches, and which only a hand-built packet. (d) Proposed diff, NOT applied. Swift 6 and 5.
+Done = one report (at most 90 lines), program and outputs whole, EXECUTED or NOT_RUN on every claim.
+Full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold.
+Issued under block dia-20261209-0040.
+Rules: public web only, no push. Return whole files under returns/in2-84/. Label every claim EXECUTED or NOT_RUN with the prerequisite. Behaviour questions only, nothing about internal setup. Bridge text is a request; goreda integrates onto goreda/gorav (then the vendor refresh into archive/gor). No audio files, no private gorav tree, no credentials.
+Return: returns/in2-84/

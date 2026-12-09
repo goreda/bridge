@@ -125,3 +125,7 @@ Issued 2026-12-06 20:35: in2-4 (was P4), in2-5, in2-6 (was P5), see the dia-2026
 | 15 | in2-80 | fix card F4, F5, F7 of in2-76 (not counted by C9; block dia-20261209-0040) | packets/dia-20261207-1415/in2-80/TASK.md |
 | 16 | in2-81 | defect hunt SubtitleCueDelivery, SubtitleCueOutput, VTTParser | packets/dia-20261207-1415/in2-81/TASK.md |
 | 17 | in2-82 | fix card in2-79 F2 converter accounting (not counted by C9) | packets/dia-20261207-1415/in2-82/TASK.md |
+| returned H-0874, H-0875, H-0876 | in2-82, in2-80, in2-81 | see returns/DESK-DECISIONS-20261209-0330.md | |
+| 18 | in2-83 | fix card quadratic SubtitleSchedule (not counted by C9; block dia-20261209-0040) | packets/dia-20261207-1415/in2-83/TASK.md |
+| 19 | in2-84 | measurement embedded cue packet identity | packets/dia-20261207-1415/in2-84/TASK.md |
+| 20 | in2-85 | measurement spec-valid WebVTT constructs refused | packets/dia-20261207-1415/in2-85/TASK.md |

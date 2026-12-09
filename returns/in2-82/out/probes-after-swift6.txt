@@ -1,0 +1,111 @@
+T44100a | trim: target == frameStart (rate 44100) | 0
+T44100b | trim: target before frameStart | 0
+T44100c | trim: target one sample after start | 1
+T44100d | trim: target 0.5 sample after start (ceil expected 1) | 1
+T44100e | trim: target 1 ms after start | 45
+T44100f | trim: target 1 us after start (below one sample at 44.1 kHz) | 1
+T48000a | trim: target == frameStart (rate 48000) | 0
+T48000b | trim: target before frameStart | 0
+T48000c | trim: target one sample after start | 1
+T48000d | trim: target 0.5 sample after start (ceil expected 1) | 1
+T48000e | trim: target 1 ms after start | 48
+T48000f | trim: target 1 us after start (below one sample at 44.1 kHz) | 1
+T96000a | trim: target == frameStart (rate 96000) | 0
+T96000b | trim: target before frameStart | 0
+T96000c | trim: target one sample after start | 1
+T96000d | trim: target 0.5 sample after start (ceil expected 1) | 1
+T96000e | trim: target 1 ms after start | 96
+T96000f | trim: target 1 us after start (below one sample at 44.1 kHz) | 1
+T01 | trim: rate 0 | THROWS invalidTimescale
+T02 | trim: rate negative | THROWS invalidTimescale
+T03 | trim: negative frameStart, positive target | 882
+T04 | trim: both negative, target later | 48
+T05 | trim: frame start Int64.min value | THROWS overflow
+T06 | trim: target Int64.max | THROWS overflow
+T07 | trim: target Int64.max / 44100 ticks | 9223372036854775807
+T08 | trim: delta exactly Int64.max samples at 44100 | 9223372036854775807
+T09 | trim: timescale 10_000_000 frame start (100 ns tick) | 22050
+T10 | trim: timescale 90000, target 1 s start 0.5 s | 22050
+T11 | trim: timescale 1001/30000 style start (30000), target 1 s | 46399
+T12 | trim: timescale Int32.max, target 1 | 44101
+T13 | trim: coprime large timescales 2147483647 and 2147483629 | THROWS overflow
+T14 | trim: zero delta numerator but different scales | 0
+K1000 | cursor: start 1/1000+1/1000 at timescale 1000, add 1024 samples at 44100 | 1090877/88200
+K90000 | cursor: start 1/90000+1/90000 at timescale 90000, add 1024 samples at 44100 | 141461/882000
+K48000 | cursor: start 1/48000+1/48000 at timescale 48000, add 1024 samples at 44100 | 395711/1411200
+K44100 | cursor: start 1/44100+1/44100 at timescale 44100, add 1024 samples at 44100 | 13369/44100
+K96000 | cursor: start 1/96000+1/96000 at timescale 96000, add 1024 samples at 44100 | 428479/2822400
+K1000000 | cursor: start 1/1000000+1/1000000 at timescale 1000000, add 1024 samples at 44100 | 3136829/88200000
+K10000000 | cursor: start 1/10000000+1/10000000 at timescale 10000000, add 1024 samples at 44100 | THROWS overflow
+K16000000 | cursor: start 1/16000000+1/16000000 at timescale 16000000, add 1024 samples at 44100 | THROWS overflow
+K90000000 | cursor: start 1/90000000+1/90000000 at timescale 90000000, add 1024 samples at 44100 | THROWS overflow
+K1000000000 | cursor: start 1/1000000000+1/1000000000 at timescale 1000000000, add 1024 samples at 44100 | THROWS overflow
+K2000000000 | cursor: start 1/2000000000+1/2000000000 at timescale 2000000000, add 1024 samples at 44100 | THROWS overflow
+K01 | cursor: add 1024 samples at 44100 from a start with den 10_000_000 and odd numerator then reduce | THROWS overflow
+K02 | cursor: 100000 chunk adds of 1024 samples from RT(1,48000) (drift, hang, den growth) | end=16384000147/7056000 exact=true
+K03 | cursor: 100000 chunk adds from RT(1,90000) (mpegts ladder) | end=10240000049/4410000
+K04 | cursor: subtract delay 48000-rate delay 32 from start 1/90000 | 1499/1500
+K05 | subtract: b.value Int64.min refused | THROWS overflow
+K06 | add: Int64.max + 1 at same scale | THROWS overflow
+K07 | add: Int64.min + (-1) | THROWS overflow
+K08 | add: den overflow (Int32.max timescales) | THROWS overflow
+K09 | timestamp(pts, timebase) overflow | THROWS overflow
+K10 | timestamp(pts negative) timebase 1/1000 | -1/200
+K11 | timestamp: timebase num 1001 den 30000 | 1001/10000
+U01 | continuityTick: audio rate 0 | THROWS invalidTimescale
+U02 | continuityTick: 90 kHz container vs 44.1 kHz audio | 1/44100
+U03 | continuityTick: 1 ms container vs 96 kHz audio | 1/1000
+U04 | continuityTick: equal 1/48000 | 1/48000
+U05 | continuityTick: negative audio rate | THROWS invalidTimescale
+E01 | emit: chunk entirely before target | dropped chunk (trim 44100 >= 1024)
+E02 | emit: target inside chunk, aligned sample 500 | trim=500 first=5/441 gap=0/1 kept=524
+E03 | emit: target 500.5 samples (between), expect trim 501 and gap +0.5 sample | trim=501 first=167/14700 gap=1/88200 kept=523
+E04 | emit: target exactly chunk end (trim == samples drops) | dropped chunk (trim 1024 >= 1024)
+E05 | emit: target one sample before chunk end | trim=1023 first=341/14700 gap=0/1 kept=1
+E06 | emit: zero-sample chunk with target equal start | dropped chunk (trim 0 >= 0)
+E07 | emit: zero-sample chunk with target after start (trim>=0 drops?) | dropped chunk (trim 441 >= 0)
+E08 | emit: chunk start with 10 MHz denominator, target 0.5 s | dropped chunk (trim 22049 >= 1024)
+E09 | emit: negative chunk start (pre-roll) -20 ms, target 0 | trim=882 first=0/1 gap=0/1 kept=618
+E10 | emit: Int32.max samples chunk, target 1 s | trim=44100 first=1/1 gap=0/1 kept=2147439547
+V01 | fresh: delay before first convert, drain, reinit | delay=0 drain=Optional(0) conv=0 fail=0 in=0 out=0 byRate=[] reinit=0 seek=0
+V02 | frame nb_samples 0 | outs=[0] conv=0 fail=0 in=0 out=0 byRate=[] reinit=0 seek=0
+V03 | frame nb_samples negative | outs=[0] conv=0 fail=0 in=0 out=0 byRate=[] reinit=0 seek=0
+V04 | sample_rate 0 | outs=[-1] conv=0 fail=1 in=0 out=0 byRate=[] reinit=0 seek=0
+V05 | first frame 10 samples 48 kHz (inside model delay: zero output), input accounting | outs=[0] conv=0 fail=0 in=10 out=0 byRate=[(key: 48000, value: 10)] reinit=0 seek=0
+V06 | 4 frames of 10 @48k + drain: duration witness | conv=1 fail=0 in=40 out=36 byRate=[(key: 48000, value: 40)] reinit=0 seek=0 | expected 36.8 out 36 diff -0.8
+V07 | 500 x 1024 @48k, no drain | conv=500 fail=0 in=512000 out=470370 byRate=[(key: 48000, value: 512000)] reinit=0 seek=0 | expected 470400.0 out 470370 diff -30.0
+V08 | 500 x 1024 @48k then drain | drain=30 conv=500 fail=0 in=512000 out=470400 byRate=[(key: 48000, value: 512000)] reinit=0 seek=0 | expected 470400.0 out 470400 diff 0.0
+V09-8000 | 200 x 1152 @8000 then drain (model) | drain=177 conv=200 fail=0 in=230400 out=1270080 byRate=[(key: 8000, value: 230400)] reinit=0 seek=0 | expected 1270080.0 out 1270080 diff 0.0
+V09-22050 | 200 x 1152 @22050 then drain (model) | drain=64 conv=200 fail=0 in=230400 out=460800 byRate=[(key: 22050, value: 230400)] reinit=0 seek=0 | expected 460800.0 out 460800 diff 0.0
+V09-44100 | 200 x 1152 @44100 then drain (model) | drain=32 conv=200 fail=0 in=230400 out=230400 byRate=[(key: 44100, value: 230400)] reinit=0 seek=0 | expected 230400.0 out 230400 diff 0.0
+V09-88200 | 200 x 1152 @88200 then drain (model) | drain=16 conv=200 fail=0 in=230400 out=115200 byRate=[(key: 88200, value: 230400)] reinit=0 seek=0 | expected 115200.0 out 115200 diff 0.0
+V09-96000 | 200 x 1152 @96000 then drain (model) | drain=15 conv=200 fail=0 in=230400 out=105840 byRate=[(key: 96000, value: 230400)] reinit=0 seek=0 | expected 105840.0 out 105840 diff 0.0
+V09-192000 | 200 x 1152 @192000 then drain (model) | drain=8 conv=200 fail=0 in=230400 out=52920 byRate=[(key: 192000, value: 230400)] reinit=0 seek=0 | expected 52920.0 out 52920 diff 0.0
+V10 | rate change 48k to 96k mid-stream (reinit, tail prepended) | conv=20 fail=0 in=20480 out=14097 byRate=[(key: 48000, value: 10240), (key: 96000, value: 10240)] reinit=1 seek=0 | expected 14112.0 out 14097 diff -15.0 delay=32
+V11 | reinitCount and seekCount across resetForSeek x3 | before=0 reinit=1 seek=1; reinit=1 seek=2; reinit=1 seek=3; conv=16 fail=0 in=16384 out=13521 byRate=[(key: 48000, value: 13312), (key: 96000, value: 3072)] reinit=1 seek=3
+V12 | resetForSeek: delay after reset, counters kept, drain after reset | ok=true delay=0 drain=Optional(0) conv=1 fail=0 in=1024 out=911 byRate=[(key: 48000, value: 1024)] reinit=0 seek=1
+V13 | maxFrameBytes 100 (output refused after the resampler consumed the input) | result=nil conv=2 fail=1 in=2048 out=1852 byRate=[(key: 48000, value: 2048)] reinit=0 seek=0 delayAfter=32
+V14 | 300000-sample frame at 44.1k exceeds 262144 cap (ENOSPC) | result=nil conv=0 fail=1 in=0 out=0 byRate=[] reinit=0 seek=0
+V15 | 262104-sample frame at 44.1k with maxFrameBytes = 1 MiB (exactly the cap) | result=Optional(262072) conv=1 fail=0 in=262104 out=262072 byRate=[(key: 44100, value: 262104)] reinit=0 seek=0
+V16 | 262144-sample frame at 44.1k (first call: need = n, cap = n) | result=Optional(262112) conv=1 fail=0 in=262144 out=262112 byRate=[(key: 44100, value: 262144)] reinit=0 seek=0
+V17 | Int32.max samples @8k (upsample x5.5 overflow of cap) | result=nil conv=0 fail=1 in=0 out=0 byRate=[] reinit=0 seek=0
+V18 | drain twice | first=29 second=0 conv=1 fail=0 in=2048 out=1881 byRate=[(key: 48000, value: 2048)] reinit=0 seek=0
+V19 | drain with maxFrameBytes smaller than the tail | result=nil conv=1 fail=1 in=2048 out=1852 byRate=[(key: 48000, value: 2048)] reinit=0 seek=0 (tail samples already taken from the resampler)
+V20 | currentInputDelay rate 0 / negative / other rate | r0=32 rneg=32 r44100=32 r48000=32
+V21 | 44.1k to 44.1k identity: out == in minus model delay | conv=1 fail=0 in=2048 out=2016 byRate=[(key: 44100, value: 2048)] reinit=0 seek=0 | expected 2048.0 out 2016 diff -32.0
+V22 | 100000 frames @48k timing (hang check, 5 s) | conv=100000 fail=0 in=102400000 out=94079970 byRate=[(key: 48000, value: 102400000)] reinit=0 seek=0
+V23 | sample format change only (same rate) reinit | conv=2 fail=0 in=2048 out=1851 byRate=[(key: 48000, value: 2048)] reinit=1 seek=0
+V24 | channel count change only reinit (6 ch, model passes channels through) | conv=2 fail=0 in=2048 out=1851 byRate=[(key: 48000, value: 2048)] reinit=1 seek=0
+V25 | 1000 resetForSeek calls with no convert in between | conv=4 fail=0 in=2048 out=1764 byRate=[(key: 48000, value: 2048)] reinit=0 seek=1000
+V26 | first post-seek frame output (delay restarts) | out=911 conv=2 fail=0 in=2048 out=1822 byRate=[(key: 48000, value: 2048)] reinit=0 seek=1
+V27 | maxFrameBytes 0 (every non-empty output refused) | conv=1 fail=1 in=1024 out=911 byRate=[(key: 48000, value: 1024)] reinit=0 seek=0
+V28 | maxFrameBytes negative | conv=0 fail=1 in=0 out=0 byRate=[] reinit=0 seek=0
+M1000-44100 | cursor adds, timebase 1/1000, pts 123457, input rate 44100 | out44100=ok in@44100=ok
+M1000-48000 | cursor adds, timebase 1/1000, pts 123457, input rate 48000 | out44100=ok in@48000=ok
+M90000-44100 | cursor adds, timebase 1/90000, pts 123457, input rate 44100 | out44100=ok in@44100=ok
+M90000-48000 | cursor adds, timebase 1/90000, pts 123457, input rate 48000 | out44100=ok in@48000=ok
+M1000000-44100 | cursor adds, timebase 1/1000000, pts 123457, input rate 44100 | out44100=ok in@44100=ok
+M1000000-48000 | cursor adds, timebase 1/1000000, pts 123457, input rate 48000 | out44100=ok in@48000=ok
+M10000000-44100 | cursor adds, timebase 1/10000000, pts 123457, input rate 44100 | out44100=OVERFLOW in@44100=OVERFLOW
+M10000000-48000 | cursor adds, timebase 1/10000000, pts 123457, input rate 48000 | out44100=OVERFLOW in@48000=ok
+M441 | cursor adds, timebase 1/10000000, pts multiple of 441 (reduces), input 44100 | out44100=OVERFLOW in@44100=OVERFLOW

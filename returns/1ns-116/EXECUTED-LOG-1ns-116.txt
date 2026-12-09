@@ -1,0 +1,7 @@
+1ns-116 EXECUTED LOG (bridge main 13f7c65f, Ubuntu x86_64, Swift NOT_RUN)
+1. Read packets/dia-20261207-1415/1ns-116/TASK.md at bridge HEAD 13f7c65f.
+2. Read returns/1ns-113/REPORT-1ns-113.md (target/floor facts, capture points P1-P7) and returns/in2-75/REPORT-in2-75.md (c) landing table + rule table + (b) Cue dumps incl. the 2 s threshold file (1 Cue).
+3. FAD reads (snapshots/2ddfc14e archive/gor/Packages/gorav/Sources/GorAVFFmpegAdapter/FFmpegSoftwareAudioDecoder.swift): sed windows 585-595 (videoRelativeTarget guard :585, common/ticks :592-593), 614-618 (av_seek_frame :616, flush :617), 635-640 (landingTarget = common :637), 660-672 (trim block :663-670, nil-out :665), 843-866 (read loop + floor drop :859-864 with comment :853-858); grep -A20 trimSamples (:129-139, delta<=0 guard :132).
+4. Arithmetic by hand: target ticks 0 all rows; trimSamples(0, frameStart) = 0 for frameStart in {27,1,14,0} ms (delta <= 0); floor 0 keeps pts >= 0, drops pts < 0; per-row first delivered frame start as tabled.
+5. Landing values taken from in2-75 (c) 6 s rows and in2-78 12-file table (6 s); 2 s rows inferred from in2-75's 2 s ac3 threshold file (1 Cue, lands pkt 1), 3 s rows, and the 4.9/5.1 s flip - labeled INFERENCE in the report.
+NOT_RUN: all Swift compile/test, all decoder measurement; no 2 s eac3/mp3/opus file exists in the returns.
