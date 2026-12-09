@@ -1,0 +1,21 @@
+Building for debugging...
+[0/3] Write swift-version-411BFFA3241C6A41.txt
+[1/3] Write sources
+[4/4] Emitting module GorAVSubtitles
+[5/17] Compiling GorAVSubtitles ASSParser.swift
+[6/17] Compiling GorAVSubtitles SRTParser.swift
+[7/17] Compiling GorAVSubtitles SubtitleAutoLoad.swift
+[8/17] Compiling GorAVSubtitles SubtitleController.swift
+[9/17] Compiling GorAVSubtitles SubtitleCue.swift
+[10/17] Compiling GorAVSubtitles SubtitleCueDelivery.swift
+[11/17] Compiling GorAVSubtitles SubtitleCueOutput.swift
+[12/17] Compiling GorAVSubtitles SubtitlePlan.swift
+[13/17] Compiling GorAVSubtitles SubtitleSchedule.swift
+[14/17] Compiling GorAVSubtitles SubtitleSidecarPlan.swift
+[15/17] Compiling GorAVSubtitles SubtitleSidecarSession.swift
+[16/17] Compiling GorAVSubtitles SubtitleTrack.swift
+[17/17] Compiling GorAVSubtitles VTTParser.swift
+[19/19] Emitting module subtitle_sidecar_plan_tests
+[20/20] Compiling subtitle_sidecar_plan_tests SubtitleSidecarPlanTests.swift
+Build of target: 'subtitle-sidecar-plan-tests' complete! (6.46s)
+exit 0

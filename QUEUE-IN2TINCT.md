@@ -173,3 +173,7 @@ Issued 2026-12-06 20:35: in2-4 (was P4), in2-5, in2-6 (was P5), see the dia-2026
 | 50 | in2-115 | fix card remaining stale rows of the in2-100 expectation file (not counted by C9; block dia-20261209-0040) | packets/dia-20261207-1415/in2-115/TASK.md |
 | 51 | in2-116 | plan card E3c hash variants (not counted by C9) | packets/dia-20261207-1415/in2-116/TASK.md |
 | 52 | in2-117 | check card sidecar plan test file and Package diff (tests only; not counted by C9) | packets/dia-20261207-1415/in2-117/TASK.md |
+| returned H-0909, H-0910, H-0911 | in2-115, in2-116, in2-117 | see returns/DESK-DECISIONS-20261209-1100.md | |
+| 53 | in2-118 | check card E3c order and line independence (not counted by C9; block dia-20261209-0040) | packets/dia-20261207-1415/in2-118/TASK.md |
+| 54 | in2-119 | fix card Swift 5 expectation copy (not counted by C9) | packets/dia-20261207-1415/in2-119/TASK.md |
+| 55 | in2-120 | plan card double finding options (not counted by C9) | packets/dia-20261207-1415/in2-120/TASK.md |
