@@ -1,0 +1,1 @@
+{"file": "SRTParser.swift", "enum": "ParseError", "case": "missingText", "decl": 32, "errors": [["SRTParser.swift", 73, "type 'SRTParser.ParseError' has no member 'missingText'", "guard !textLines.isEmpty else { throw ParseError.missingText(line: timingLine + 1) }"]]}

@@ -1,0 +1,1 @@
+{"file": "VTTParser.swift", "enum": "VTTError", "case": "badHeader", "decl": 39, "errors": [["VTTParser.swift", 151, "type 'VTTParser.VTTError' has no member 'badHeader'", "if lines[i].contains(\"-->\") { throw VTTError.badHeader(line: i + 1) }"]]}

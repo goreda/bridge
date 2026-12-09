@@ -1,0 +1,1 @@
+{"file": "ASSParser.swift", "enum": "ParseError", "case": "endNotAfterStart", "decl": 21, "errors": [["ASSParser.swift", 231, "type 'ASSParser.ParseError' has no member 'endNotAfterStart'", "guard end > start else { throw ParseError.endNotAfterStart(line: line) }"]]}

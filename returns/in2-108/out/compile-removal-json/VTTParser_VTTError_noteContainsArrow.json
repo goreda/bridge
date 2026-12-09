@@ -1,0 +1,1 @@
+{"file": "VTTParser.swift", "enum": "VTTError", "case": "noteContainsArrow", "decl": 50, "errors": [["VTTParser.swift", 168, "type 'VTTParser.VTTError' has no member 'noteContainsArrow'", "for (k, l) in block.enumerated() where l.contains(\"-->\") { throw VTTError.noteContainsArrow(line: startLine + k) }"]]}

@@ -1,0 +1,4 @@
+Desk note, round 76. Page entries H-0902 to H-0904 give no archive sha. Desk values (sha256 of the data: href payload, SHA256SUMS result):
+in2-108 14,679 B 71d544c54fbf4b80ea462bf37a26dea0e93d955063b23aa74120d030bfc60a13 SHA256SUMS OK
+in2-109 2,041 B 356dc9bb0cc9214502dea9bee7fc243da96eef3dce447d4e0fc6656f88a3d7f5 SHA256SUMS OK
+in2-110 7,854 B 25bf653a66b3c73e7e13e1732b62c698b8e066ffca7e41c80ca522cdcbca4002 SHA256SUMS OK

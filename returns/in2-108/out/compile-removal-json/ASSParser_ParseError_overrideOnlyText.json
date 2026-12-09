@@ -1,0 +1,1 @@
+{"file": "ASSParser.swift", "enum": "ParseError", "case": "overrideOnlyText", "decl": 27, "errors": [["ASSParser.swift", 238, "type 'ASSParser.ParseError' has no member 'overrideOnlyText'", "if rawText.contains(\"{\") { throw ParseError.overrideOnlyText(line: line) }"]]}

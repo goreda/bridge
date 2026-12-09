@@ -1,0 +1,1 @@
+{"file": "SRTParser.swift", "enum": "ParseError", "case": "missingBlockSeparator", "decl": 35, "errors": [["SRTParser.swift", 66, "type 'SRTParser.ParseError' has no member 'missingBlockSeparator'", "throw ParseError.missingBlockSeparator(line: i + 1)"]]}

@@ -1,0 +1,6 @@
+1. sha256sum -c returns/in2-106/SHA256SUMS: 75/75 OK.
+2. patch -f -p1 fwd and -R of A1 A2 B1 B2 C1 C2 D2 D3 ALLSPEC on stack2 VTTParser.swift: 18/18 cmp equal vs var/ files and base.
+3. sed reads of returns/in2-88/webvtt-index.bs at 3032-3033, 2756-2757, 2852 (with 2848-2851 context), 2554, 2746-2750: all five citations verbatim.
+4. A1+B1+C1+D2 in sequence vs var/VTTParser.ALLSPEC.swift: diff shows only line 409 trailing comment.
+5. Log reads: out.base._cases.txt (12 refuse, 2 load), out.B1._cases.txt (B3 refuses), LOAD-line diff out.A1.corp_g85 vs out.ALLSPEC.corp_g85 (identical), cid values in out.ALLSPEC._cases.txt.
+No writes outside /tmp. No audio, no credentials, no private gorav tree.

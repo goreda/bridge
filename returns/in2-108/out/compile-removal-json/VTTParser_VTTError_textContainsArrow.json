@@ -1,0 +1,1 @@
+{"file": "VTTParser.swift", "enum": "VTTError", "case": "textContainsArrow", "decl": 44, "errors": [["VTTParser.swift", 198, "type 'VTTParser.VTTError' has no member 'textContainsArrow'", "throw VTTError.textContainsArrow(line: timingLine + 1 + t)"]]}

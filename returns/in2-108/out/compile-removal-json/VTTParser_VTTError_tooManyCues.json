@@ -1,0 +1,1 @@
+{"file": "VTTParser.swift", "enum": "VTTError", "case": "tooManyCues", "decl": 37, "errors": [["VTTParser.swift", 200, "type 'VTTParser.VTTError' has no member 'tooManyCues'", "guard doc.cues.count < limits.maxCues else { throw VTTError.tooManyCues(limit: limits.maxCues) }"]]}

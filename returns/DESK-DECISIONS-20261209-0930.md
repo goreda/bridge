@@ -1,0 +1,14 @@
+# Desk decision, in2-109 (H-0902), in2-108 (H-0903), in2-110 (H-0904), 1ns-142 (G1138), 1ns-143 (G1139), 1ns-144 (G1140). Decision only; goreda integrates.
+Mirror: returns/in2-108, in2-109, in2-110, 1ns-142, 1ns-143, 1ns-144. 1ns bytes and sha256 equal the page text (2,294 B c32955c2...; 2,139 B 5022ac8c...; 2,562 B 8680f1f5...). The in2 returns give no archive sha on the page entries (returns/in2-110/DESK-NOTE.txt); SHA256SUMS by the desk: all OK.
+
+| Row | Decision | Notes |
+| --- | --- | --- |
+| in2-109 (SubtitleCue header comment) | INTEGRATE as a fix proposal | One comment line: the cue is also built by the VTT parser. Desk: forward on snapshots/LATEST/gorav SubtitleCue.swift equals the after file (cmp, -F0); orig equals the LATEST copy; only comment lines differ. |
+| in2-108 (dead error cases) | INTEGRATE as a check result | 7 enums, 51 cases; only VTTError.missingText is never thrown. Removing it also needs the case line in the vtt parser tests (exhaustive switch). Leaving it costs nothing; a comment is the cheaper change. Thrown-but-untested cases named (card in2-111). The in2-100 fixture rows still expect err:missingText@4 (card in2-112). Not re-run by the desk. |
+| in2-110 (option E3 measured) | INTEGRATE as an options result, no pick (D5) | E3b (hash only when the dropped list is non-empty) keeps SRT, ASS and no-settings VTT ids equal to the base; E3a changes every id. Names are hashed, not values, so align:start and align:end share an id. REGION blocks not covered (card in2-113). Not re-run by the desk. |
+| 1ns-142 (second reader in2-105) | INTEGRATE as a review | All six patch applications and the chain cmp equal; comments match the code. Scope note: the missingText grep is stack-scoped; one older fix-starter snapshot still throws it. |
+| 1ns-143 (second reader in2-106) | INTEGRATE as a review | 18 patch applications cmp equal, five spec citations exact, ALLSPEC differs from the sequence by one trailing comment. One claim (A3 loads under A1+D2) is a prediction, not a measurement. |
+| 1ns-144 (second reader in2-107) | INTEGRATE as a review | Hash lines, activeCue, 48 construction sites, E1b/E2b/E1c ids all confirmed. One wording defect: the loss table names setSubtitlePosition, which the public LATEST/gorav tree does not have (matches 1ns-136). Read as: the cue falls back to the viewer's one global position; no code anchor in the public snapshot. |
+
+Cards: in2-111 (check: tests for thrown-but-untested cases), in2-112 (fix: in2-100 expectation rows), in2-113 (plan: E3b with regions); 1ns-145 (second reader in2-108), 1ns-146 (second reader in2-109 and in2-110), 1ns-147 (measurement: Cue entries of the G-017 step 0 set, text only, no decoder fix). Open: in2 3 of 3, 1ns 3 of 3. Not counted by C9.
+Not run by the desk: Swift, macOS, PyAV, ffmpeg.

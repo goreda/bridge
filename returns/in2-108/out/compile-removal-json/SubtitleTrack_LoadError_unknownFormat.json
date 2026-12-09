@@ -1,0 +1,1 @@
+{"file": "SubtitleTrack.swift", "enum": "LoadError", "case": "unknownFormat", "decl": 10, "errors": [["SubtitleTrack.swift", 44, "type 'SubtitleTrack.LoadError' has no member 'unknownFormat'", "guard ext == \"srt\" || ext == \"ass\" || ext == \"ssa\" else { throw LoadError.unknownFormat(path: path) }"]]}

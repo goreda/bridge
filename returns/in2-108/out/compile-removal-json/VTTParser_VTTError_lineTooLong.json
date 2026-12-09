@@ -1,0 +1,1 @@
+{"file": "VTTParser.swift", "enum": "VTTError", "case": "lineTooLong", "decl": 36, "errors": [["VTTParser.swift", 232, "type 'VTTParser.VTTError' has no member 'lineTooLong'", "if curCount > limits.maxLineScalars { throw VTTError.lineTooLong(line: out.count + 1, limit: limits.maxLineScalars) }"]]}

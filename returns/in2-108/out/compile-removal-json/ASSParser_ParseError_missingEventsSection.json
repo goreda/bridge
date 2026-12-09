@@ -1,0 +1,1 @@
+{"file": "ASSParser.swift", "enum": "ParseError", "case": "missingEventsSection", "decl": 17, "errors": [["ASSParser.swift", 153, "type 'ASSParser.ParseError' has no member 'missingEventsSection'", "guard sawEvents else { throw ParseError.missingEventsSection }"]]}

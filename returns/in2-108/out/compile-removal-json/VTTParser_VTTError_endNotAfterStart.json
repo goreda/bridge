@@ -1,0 +1,1 @@
+{"file": "VTTParser.swift", "enum": "VTTError", "case": "endNotAfterStart", "decl": 42, "errors": [["VTTParser.swift", 277, "type 'VTTParser.VTTError' has no member 'endNotAfterStart'", "guard end > start else { throw VTTError.endNotAfterStart(line: number) }"]]}

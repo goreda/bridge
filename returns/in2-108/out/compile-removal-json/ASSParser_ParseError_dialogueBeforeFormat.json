@@ -1,0 +1,1 @@
+{"file": "ASSParser.swift", "enum": "ParseError", "case": "dialogueBeforeFormat", "decl": 19, "errors": [["ASSParser.swift", 138, "type 'ASSParser.ParseError' has no member 'dialogueBeforeFormat'", "guard haveEventFormat else { throw ParseError.dialogueBeforeFormat(line: lineNo) }"]]}

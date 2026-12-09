@@ -1,0 +1,1 @@
+{"file": "VTTParser.swift", "enum": "VTTError", "case": "missingSignature", "decl": 38, "errors": [["VTTParser.swift", 146, "type 'VTTParser.VTTError' has no member 'missingSignature'", "throw VTTError.missingSignature(line: 1)"]]}

@@ -1,0 +1,1 @@
+{"file": "VTTParser.swift", "enum": "VTTError", "case": "duplicateSetting", "decl": 46, "errors": [["VTTParser.swift", 329, "type 'VTTParser.VTTError' has no member 'duplicateSetting'", "guard seen.insert(key).inserted else { throw VTTError.duplicateSetting(line: line) }"]]}

@@ -1,0 +1,1 @@
+{"file": "SRTParser.swift", "enum": "ParseError", "case": "endNotAfterStart", "decl": 31, "errors": [["SRTParser.swift", 92, "type 'SRTParser.ParseError' has no member 'endNotAfterStart'", "guard end > start else { throw ParseError.endNotAfterStart(line: number) }"]]}

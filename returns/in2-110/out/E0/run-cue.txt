@@ -1,0 +1,4 @@
+ROW sidecar-fixtures/pack PINNED FAIL cannot list kits/sidecar-fixtures/expected
+ROW cue-batch-fixtures/pack FAIL cannot list kits/cue-batch-fixtures/expected
+cue-output-tests: 74 PASS, 2 FAIL
+exit 1

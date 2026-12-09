@@ -1,0 +1,1 @@
+{"file": "ASSParser.swift", "enum": "ParseError", "case": "badDialogueFieldCount", "decl": 22, "errors": [["ASSParser.swift", 227, "type 'ASSParser.ParseError' has no member 'badDialogueFieldCount'", "guard parts.count == fields.count else { throw ParseError.badDialogueFieldCount(line: line) }"]]}
