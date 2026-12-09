@@ -1,0 +1,5 @@
+1. sha256sum -c: in2-109 4/4 OK, in2-110 36/36 OK.
+2. patch -f -F0 -p1 of SubtitleCue-comment.diff on orig: fwd cmp equal to after, rev cmp equal to orig; //-stripped diff empty; orig cmp-equal to LATEST/gorav and stack2 copies; VTTParser.swift:201 constructs SubtitleCue.
+3. Log reads: E0/E3a/E3b run-ids.txt, E3a/E3b run-p110.txt; diff E0 vs E3b over run-ids, run-t83, run-plan, run-srt, run-ass, run-vtt (all identical); t89 42/0 in E3b.
+4. grep PlanFinding over snapshots/LATEST/gorav/Sources: only SubtitlePlan.swift; test reference SubtitlePlanTests.swift:217 is == compare, no switch.
+No writes outside /tmp. No audio, no credentials, no private gorav tree.
