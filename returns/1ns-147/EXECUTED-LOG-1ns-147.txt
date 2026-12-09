@@ -1,0 +1,6 @@
+1. which mkvinfo mkvmerge: neither present. Fell back to direct EBML parse, as the card allows ("ffprobe packet flags or mkvinfo if present"; packet flags shown not to discriminate, so the Cues element was parsed).
+2. Rebuilt the 10 files in /tmp/g017 with the 1ns-141 commands, all exits 0, 10 files.
+3. Parsed each mkv/mka: TimestampScale 1000000; Cues element at file end (first id occurrence is the SeekHead pointer); CuePoint/CueTime walked. Results in the table.
+4. Cross-check: ffprobe -show_entries packet=pts_time,flags on mp3-3s.mkv, mp3-6s.mkv, ac3-6s.mkv: all audio packets carry K, so packet flags cannot enumerate Cue entries; consistent with Cues being cluster-level (1 cluster for 3 s, 2 clusters for 6 s, second cluster at about 4.99 s).
+5. No file left the box; the return is REPORT + LOG text only.
+NOT_RUN: decode, seek, product code, Darwin.

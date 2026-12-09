@@ -167,3 +167,5 @@ Issued 2026-12-06 20:35: in2-4 (was P4), in2-5, in2-6 (was P5), see the dia-2026
 | 46 | in2-111 | check card tests for thrown-but-untested cases (not counted by C9; block dia-20261209-0040) | packets/dia-20261207-1415/in2-111/TASK.md |
 | 47 | in2-112 | fix card in2-100 expectation rows (not counted by C9) | packets/dia-20261207-1415/in2-112/TASK.md |
 | 48 | in2-113 | plan card E3b with regions (not counted by C9) | packets/dia-20261207-1415/in2-113/TASK.md |
+| returned H-0905 | in2-111 | see returns/DESK-DECISIONS-20261209-1000.md | |
+| 49 | in2-114 | check card test-copy diffs for the in2-111 rows (tests only; not counted by C9; block dia-20261209-0040) | packets/dia-20261207-1415/in2-114/TASK.md |

@@ -264,3 +264,7 @@ No row is marked rejected. Superseded: in2-1 r1, in2-2 v1 (rejected in 1ns-1 as 
 | 1ns-142 SECOND-READER-IN2-105 | 1ns | yes (returns-1ns-142.tgz sha256 c32955c2... verified, G1138) | integrate as a review: no defect | none |
 | 1ns-143 SECOND-READER-IN2-106 | 1ns | yes (returns-1ns-143.tgz sha256 5022ac8c... verified, G1139) | integrate as a review: no defect | none |
 | 1ns-144 SECOND-READER-IN2-107 | 1ns | yes (returns-1ns-144.tgz sha256 8680f1f5... verified, G1140) | integrate as a review: setSubtitlePosition wording defect | none |
+| in2-111 UNTESTED-REFUSAL-PROBES | in2 | yes (data: href 2,665 B sha256 366ae3d4..., SHA256SUMS OK, no archive sha on the page entry, H-0905) | integrate as a check result: 19 rows, duplicateTag before selector | none |
+| 1ns-145 SECOND-READER-IN2-108 | 1ns | yes (returns-1ns-145.tgz sha256 74751e23... verified, G1141) | integrate as a review: no defect | none |
+| 1ns-146 SECOND-READER-IN2-109-110 | 1ns | yes (returns-1ns-146.tgz sha256 963dc601... verified, G1142) | integrate as a review: no defect, two small unexplained points | none |
+| 1ns-147 G017-CUE-ENTRIES | 1ns | yes (returns-1ns-147.tgz sha256 0f077c64... verified, G1143) | integrate as a measurement: 6 s files have 2 Cues, first at 0.000; file side only | Mac and product decoder run |

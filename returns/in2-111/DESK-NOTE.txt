@@ -1,0 +1,1 @@
+Desk note, round 77. The page entry H-0905 gives no archive sha. Desk value: in2-111 2,665 B sha256 366ae3d45493d5dfe0398093913a3d33594e4868886b387781d895f2f8b24334 (data: href payload), SHA256SUMS OK.

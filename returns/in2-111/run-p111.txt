@@ -1,0 +1,20 @@
+ROW ass-a Format lacks Text | missingEventsFormat(line: 6)
+ROW ass-b Format lacks Start | missingEventsFormat(line: 6)
+ROW ass-c Text not last | missingEventsFormat(line: 7)
+ROW ass-d Text named twice | missingEventsFormat(line: 7)
+ROW ass-ok control | no throw, cues=1
+ROW srt-a number+timing line inside text | missingBlockSeparator(line: 4)
+ROW srt-b same with invalid timing in next header | missingBlockSeparator(line: 4)
+ROW srt-c number alone, no timing after | no throw, cues=1
+ROW srt-ok control blank line | no throw, cues=2
+ROW sc-noSidecars select(.auto, []) | refusal noSidecars
+ROW sc-noSidecars select(.tag(en), []) | refusal noSidecars
+ROW sc-noSidecars selectPreferred([en], []) | refusal noSidecars
+ROW sc-absent select(.tag(de), [en,tr]) | refusal requestedTagAbsent(de)
+ROW sc-absent select(.tag(EN), [en,tr]) control | success m.en.srt
+ROW sc-absent select(.tag(en), [exact only]) | refusal requestedTagAbsent(en)
+ROW sc-absent selectPreferred([de],[en]) control | refusal noExactSidecar
+ROW sc-dup select(.tag(en), [en.srt, en.ass]) | refusal duplicateTag(en)
+ROW sc-dup select(.auto, [en, EN]) | refusal duplicateTag(EN)
+ROW sc-dup select(.tag(tr), [en.srt, en.ass, tr]) | refusal duplicateTag(en)
+ROW sc-dup selectPreferred([tr],[en,en]) | refusal duplicateTag(en)
