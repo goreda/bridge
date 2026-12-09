@@ -12,8 +12,10 @@ Every card carries: full run requested by architect block dia-20261207-1415, for
 | 4 | in2-154 | wire WireDrawList (in2-41) | packets/dia-20261207-1415/in2-154/TASK.md |
 | 5 | in2-155 | wire WireFrameFill r2 (in2-38) | packets/dia-20261207-1415/in2-155/TASK.md |
 | 6 | in2-156 | run the 1ns-181 host against the in2-150 series | packets/dia-20261207-1415/in2-156/TASK.md |
-| 7 | in2-157 | wire WireDefaults (in2-45) | packets/dia-20261207-1415/in2-157/TASK.md |
-| 8 | in2-158 | wire WireCropVariants and WireFrameStep r2 (in2-17, in2-21) | packets/dia-20261207-1415/in2-158/TASK.md |
+| 7 | in2-159 | wire SeekTagAdapter r2 (in2-18) into its gorav call site (B4 first card) | packets/dia-20261207-1415/in2-159/TASK.md |
+| 8 | in2-160 | wire SeekLandingStateMachine (in2-37) into its gorav call site (B4 first card) | packets/dia-20261207-1415/in2-160/TASK.md |
+
+Withdrawn 2026-12-10 02:50 (block dia-20261210-0100 B4: gor-caller work goes to gor-lane): in2-157, in2-158. in2-152, 153, 155 stay open as issued; their returns are patches for the gor lane, not in2 slices. Ops list of the 17: gorav side in2-18 and in2-37 (cards above); in2-19 and in2-39 closure verification only; gor-lane in2-4, 6, 21, 22, 23, 25, 28, 30, 31, 34, 38; CI tools in2-20, in2-36.
 
 Returned and decided: in2-148, in2-149, in2-150 (returns/DESK-DECISIONS-20261210-0230.md). The in2-149 ordered series replaces the per-card Package.diff files of in2-139..146.
 
