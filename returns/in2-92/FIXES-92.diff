@@ -1,0 +1,11 @@
+--- a/VTTParser.swift	2026-12-09 03:07:12.481244171 +0000
++++ b/VTTParser.swift	2026-12-09 03:07:12.487631898 +0000
+@@ -392,7 +392,7 @@
+                     guard let p = parsePercent(val) else { throw VTTError.badRegion(line: ln) }
+                     r.width = p
+                 case "lines":
+-                    guard allDigits(val), let n = Int(String(val)), n > 0 else { throw VTTError.badRegion(line: ln) }
++                    guard allDigits(val), let n = Int(String(val)), n >= 0 else { throw VTTError.badRegion(line: ln) }
+                     r.lines = n
+                 case "regionanchor":
+                     guard let a = parseAnchor(val) else { throw VTTError.badRegion(line: ln) }

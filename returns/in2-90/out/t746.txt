@@ -1,0 +1,28 @@
+PASS in2-74 (s1) the S20 shape (valid timing) is still refused at the number line (4)
+PASS in2-74 (b1) bad timestamp (two-digit milliseconds) after a number line: refused at the number line (4), B is not absorbed
+PASS in2-74 (b2) dot milliseconds after a number line: refused at (4)
+PASS in2-74 (b3) end before start after a number line: refused at (4)
+PASS in2-74 (b4) no spaces around the arrow after a number line: refused at (4)
+PASS in2-74 (b5) minutes 60 (bad range) after a number line: refused at (4)
+PASS in2-74 (b6) the number line is the FIRST text line: refused at (3)
+PASS in2-74 (b7) CRLF file: refused at (4)
+PASS in2-74 (b8) CR-only file with BOM: refused at (4)
+PASS in2-74 (b9) a later block (third) with the broken header: refused at its number line (8)
+PASS in2-74 (u1) blank separator present, dot milliseconds: badTimestamp at the timing line (6), unchanged
+PASS in2-74 (u2) first block with a bad timing line: badTimestamp (2), unchanged
+PASS in2-74 (n1) normal file parses: three cues, indices [1, 2, 3]
+PASS in2-74 (n2) digits-only text followed by ordinary text stays one cue: [42, plain text]
+PASS in2-74 (n3) digits-only last text line, blank, next block: two cues
+PASS in2-74 (n4) digits-only text followed by a line with a single-dash arrow is text
+PASS in2-74 (n5) digits-only text followed by a time-like line without an arrow is text
+PASS in2-74 (n6) a text line containing --> that does not follow a digits-only line is text
+PASS in2-74 (n7) digits-only text followed by a blank line and then a text-shaped block is unaffected
+PASS in2-74 (f1) CHANGED: digits-only text followed by a text line that contains --> is now refused at the number line (3); before it parsed as one cue
+PASS in2-74 (f2) CHANGED: digits-only text followed by an arrow-shaped sentence (no spaces) is refused too
+PASS in2-74 (m1) the broken block is not absorbed: no parse result may hold two cues' worth of text in one cue
+PASS in2-74 (m2) the refusal is a typed error, no partial result
+PASS in2-74 (l1) sidecar load of the broken-header file is refused (no track), before: one cue with the broken block as text
+PASS in2-74 (l2) sidecar load of a normal file still gives 3 cues with running indices
+TOTAL PASS 25 FAIL 0
+ALL PASS
+exit=0

@@ -1,0 +1,33 @@
+--- a/SRTParser.swift (snapshot 07091c9c)
++++ b/SRTParser.swift
+@@ -12,7 +12,8 @@
+ /// the timing separator must be exactly " --> " (tabs or other spacing refuse);
+ /// cue indices must be positive integers but monotonic sequence is NOT required
+ /// (accepted deviation: file order is preserved; playback does not depend on
+-/// index order).
++/// index order). A cue number line directly followed by a valid timing line inside
++/// cue text (blank separator missing) is refused as missingBlockSeparator.
+ public enum SRTParser {
+ 
+     public enum ParseError: Error, Equatable {
+@@ -22,6 +23,9 @@
+         case badTimestamp(line: Int)
+         case endNotAfterStart(line: Int)
+         case missingText(line: Int)
++        /// A cue number line followed directly by a timing line inside cue text: the blank
++        /// line between two blocks is missing. line = the number line (1-based).
++        case missingBlockSeparator(line: Int)
+     }
+ 
+     /// Parses whole-document SRT text into cues in file order.
+@@ -50,6 +54,10 @@
+             i += 1
+             var textLines: [String] = []
+             while i < lines.count && !lines[i].trimmingCharacters(in: .whitespaces).isEmpty {
++                // A positive integer line directly followed by a valid timing line is the next block's header, not text: refuse instead of merging two cues.
++                if isPositiveInt(lines[i]), i + 1 < lines.count, (try? parseTiming(lines[i + 1], line: i + 2)) != nil {
++                    throw ParseError.missingBlockSeparator(line: i + 1)
++                }
+                 textLines.append(lines[i])
+                 i += 1
+             }

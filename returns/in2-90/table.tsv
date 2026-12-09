@@ -1,0 +1,16 @@
+program	source	Swift6 PASS/FAIL	Swift5 PASS/FAIL	built unedited
+EmbeddedCuePacketTests (in2-67)	in2-67	158/0	158/0	yes
+ASSParserEdgeTests	in2-67	28/0	28/0	yes
+ASSParserR2R5R6Tests	in2-68	74/0	74/0	yes
+ASSParserDuplicateFormatTests	in2-70	19/0	19/0	yes
+SRTRunningCounterTests	in2-72	20/0	20/0	yes
+SRTInvalidTimingTests	in2-74	25/0	25/0	yes
+SRTR7Tests in2-74 variant	in2-74	24/0	24/0	yes
+SRTR7Tests original	in2-69	22/2	22/2	yes (2 FAIL expected, see 4)
+SubtitleScheduleTests	in2-69	17/7	17/7	yes (7 FAIL = in2-83 cap, see 5)
+SubtitleScheduleTests, cap lifted in the test	in2-90 edit	24/0	24/0	test edited, see 5
+tests80 (-D SETDELAY_BOOL)	in2-80	15 PASS/0	15 PASS/0	yes (flag is the card's after mode)
+tests83 default, big, chain, ovl	in2-83	0 PASS lines, 0 FAIL, diffs=0	same	yes (-D AFTER)
+tests86	in2-86	54/0	54/0	yes
+in2-67 decoder tests, in2-86 copy	in2-86	158/0	158/0	yes
+probes76, 81, 84, 86 (-D AFTER)	own cards	no PASS/FAIL, output rows	same	yes

@@ -1,0 +1,13 @@
+--- a/MetalPresenter.swift	2026-12-09 03:04:52.051847278 +0000
++++ b/MetalPresenter.swift	2026-12-09 03:04:52.061290239 +0000
+@@ -93,7 +93,9 @@
+     func displayCues(primary: SubtitleCue?, secondary: SubtitleCue?) {
+         cueLabel.stringValue = primary?.text ?? ""
+         secondaryCueLabel.stringValue = secondary?.text ?? ""
+-        cueLabel.isHidden = primary == nil; secondaryCueLabel.isHidden = secondary == nil
++        // A cue with no text lines (WebVTT empty payload) shows nothing: hide the label instead of drawing an empty box.
++        cueLabel.isHidden = primary == nil || primary?.lines.isEmpty == true
++        secondaryCueLabel.isHidden = secondary == nil || secondary?.lines.isEmpty == true
+         needsLayout = true
+     }
+     public override init(frame frameRect: NSRect) {

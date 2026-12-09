@@ -1,0 +1,27 @@
+PASS in2-69 (s1) empty list: no issues
+PASS in2-69 (s2) one cue: no issues
+PASS in2-69 (s3) back-to-back cues (touching, half-open): no overlap
+PASS in2-69 (s4) two overlapping cues: one overlap, cue 2 over cue 1
+PASS in2-69 (s5) out of order and overlapping: outOfOrder first, then the overlap
+PASS in2-69 (s6) nested cue overlaps its container and the neighbour before, ascending
+PASS in2-69 (s7) equal starts overlap each other
+PASS in2-69 (s8) non-adjacent overlap is found
+PASS in2-69 (s9) a NaN time: no overlap reported, as before
+PASS in2-69 (s10) an infinite time takes the old loop: same issues
+PASS in2-69 (s11) activeCue is unchanged: latest start wins
+PASS in2-69 (s12) cues are kept in file order
+PASS in2-69 (g0) back-to-back sorted: 230 generated lists, issues equal the snapshot algorithm
+PASS in2-69 (g1) sorted with random overlaps: 230 generated lists, issues equal the snapshot algorithm
+PASS in2-69 (g2) shuffled random: 230 generated lists, issues equal the snapshot algorithm
+FAIL in2-69 (g3) equal starts: 230 generated lists, issues equal the snapshot algorithm
+FAIL in2-69 (g4) duplicate identical times: 230 generated lists, issues equal the snapshot algorithm
+FAIL in2-69 (g5) nested: 230 generated lists, issues equal the snapshot algorithm
+FAIL in2-69 (g6) zero-length (constructed): 230 generated lists, issues equal the snapshot algorithm
+PASS in2-69 (g7) negative times: 230 generated lists, issues equal the snapshot algorithm
+FAIL in2-69 (g8) integer grid (ties and touching): 230 generated lists, issues equal the snapshot algorithm
+FAIL in2-69 (g9) contains NaN: 230 generated lists, issues equal the snapshot algorithm
+FAIL in2-69 (g10) contains infinity: 230 generated lists, issues equal the snapshot algorithm
+PASS in2-69 (g-total) 2530 lists, 5671932 issues compared in total, at least 2000 lists
+TOTAL PASS 17 FAIL 7
+FAILURES
+exit=1

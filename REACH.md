@@ -223,3 +223,9 @@ No row is marked rejected. Superseded: in2-1 r1, in2-2 v1 (rejected in 1ns-1 as 
 | 1ns-122 SECOND-READER-IN2-86-87 | 1ns | yes (returns-1ns-122.tgz sha256 7ee175c8... verified, G1118) | integrate as a review: counter stays dense, wrap is safe; stale-cue-on-track-change risk sits in session code (not read) | none |
 | 1ns-123 SECOND-READER-IN2-88 | 1ns | yes (returns-1ns-123.tgz sha256 9557d91e... verified, G1119) | integrate as a review: all five refusals are MUST-accept; counts hold | none |
 | team2-01 IN2-86-PRODUCT-MAP | team 2 | yes (REPORT sha c7f4eaca... via main) | integrate as a finding: no embedded path in the product; counter is a G-060a requirement | none |
+| in2-90 STACK-CHECK | in2 | yes (data: href 124,093 B sha256 086a51a2..., SHA256SUMS OK, no archive sha on the page entry, H-0885) | integrate as a check result: nine patches stack with 0 fuzz; build and 17 programs green; in2-69 R8 vs in2-83 alternatives | none |
+| in2-92 VTT-6.2-6.4 | in2 | yes (in2-92-return.tar.gz sha256 d778bdcc... verified, H-0887) | integrate as a finding and one-line fix proposal (lines:0); REGION unknown-name inconsistency | goreda decides REGION leniency |
+| in2-93 EMPTY-CUE-READERS | in2 | yes (in2-93-return.tar.gz sha256 73998c9e... verified, H-0886) | integrate as a finding: no reader in the module misbehaves; presenter likely shows an empty label (NOT_RUN) | empty cue vs latest-start rule |
+| 1ns-124 SECOND-READER-IN2-89 | 1ns | yes (returns-1ns-124.tgz sha256 c992d2b1... verified, G1120) | integrate as a review: hunks and recounts hold | none |
+| 1ns-125 SECOND-READER-IN2-91 | 1ns | yes (returns-1ns-125.tgz sha256 641212ac... verified, G1121) | integrate as a review: Fenwick read line by line, guard correct | none |
+| 1ns-126 G017-RUNBOOK | 1ns | yes (returns-1ns-126.tgz sha256 56dfb154... verified, G1122) | integrate as a plan for team 2: nine steps, rows mapped | none |

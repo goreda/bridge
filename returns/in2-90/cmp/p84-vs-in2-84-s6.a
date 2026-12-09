@@ -1,0 +1,59 @@
+srt-01 | packet A 'alpha' at 1.0 (dur 2): identity and cue times | (42,1) 1.0-3.0 | -
+srt-02 | packet B 'bravo' at 3.0: identity equals A's? | (42,1) equal=true | SAME-IDENTITY
+srt-03 | same text twice in a row (A at 1, A at 3): identities | (42,1) (42,1) equal=true | SAME-IDENTITY
+srt-04 | consumer: A appears, B appears (replace) | P=bravo S=nil | OK
+srt-05 | consumer: A appears, A expires (disappear A), B appears | P=bravo S=nil | OK
+srt-06 | consumer: A, B replaces A, then late disappear for A | P=nil S=nil | WRONG-HIDES
+srt-07 | consumer: A, B replaces A, then disappear for B | P=nil S=nil | OK
+srt-08 | consumer: same text twice (A, A again) | P=alpha S=nil | OK
+srt-09 | same text after an end: A at 1, A at 5 shown, then the OLD expiry (for the 1.0 cue) arrives | P=nil S=nil | WRONG-HIDES
+srt-10 | two packets with the same start (1.0), same slot: identities (42,1) (42,1) | P=line-two S=nil (both lines were due) | WRONG-LOST
+srt-11 | seek: reset, A decoded again; a pre-seek (generation 0) disappear arrives late | accepted=false P=alpha S=nil | OK
+srt-12 | seek: A decoded again in generation 1, then an expiry for the pre-seek copy arrives tagged generation 1 | P=nil S=nil | WRONG-HIDES
+srt-13 | another track id (43): disappear for track 42 does not clear it | (43,1) P=other-track S=nil | OK
+srt-14 | slot split: A primary, S secondary (same ids), disappear for the secondary slot | (42,1) P=alpha S=nil (slot fence works: secondary clears, primary stays) | OK
+srt-15 | bad timing: pts NaN / duration 0 / duration inf / pts inf | 0 0 0 0 | OK
+srt-16 | empty payload and whitespace-only payload | 0 0 | OK
+ass-01 | packet A 'alpha' at 1.0 (dur 2): identity and cue times | (42,1) 1.0-3.0 | -
+ass-02 | packet B 'bravo' at 3.0: identity equals A's? | (42,1) equal=true | SAME-IDENTITY
+ass-03 | same text twice in a row (A at 1, A at 3): identities | (42,1) (42,1) equal=true | SAME-IDENTITY
+ass-04 | consumer: A appears, B appears (replace) | P=bravo S=nil | OK
+ass-05 | consumer: A appears, A expires (disappear A), B appears | P=bravo S=nil | OK
+ass-06 | consumer: A, B replaces A, then late disappear for A | P=nil S=nil | WRONG-HIDES
+ass-07 | consumer: A, B replaces A, then disappear for B | P=nil S=nil | OK
+ass-08 | consumer: same text twice (A, A again) | P=alpha S=nil | OK
+ass-09 | same text after an end: A at 1, A at 5 shown, then the OLD expiry (for the 1.0 cue) arrives | P=nil S=nil | WRONG-HIDES
+ass-10 | two packets with the same start (1.0), same slot: identities (42,1) (42,1) | P=line-two S=nil (both lines were due) | WRONG-LOST
+ass-11 | seek: reset, A decoded again; a pre-seek (generation 0) disappear arrives late | accepted=false P=alpha S=nil | OK
+ass-12 | seek: A decoded again in generation 1, then an expiry for the pre-seek copy arrives tagged generation 1 | P=nil S=nil | WRONG-HIDES
+ass-13 | another track id (43): disappear for track 42 does not clear it | (43,1) P=other-track S=nil | OK
+ass-14 | slot split: A primary, S secondary (same ids), disappear for the secondary slot | (42,1) P=alpha S=nil (slot fence works: secondary clears, primary stays) | OK
+ass-15 | bad timing: pts NaN / duration 0 / duration inf / pts inf | 0 0 0 0 | OK
+ass-16 | empty payload and whitespace-only payload | 0 0 | info
+vtt-01 | packet A 'alpha' at 1.0 (dur 2): identity and cue times | (42,1) 1.0-3.0 | -
+vtt-02 | packet B 'bravo' at 3.0: identity equals A's? | (42,1) equal=true | SAME-IDENTITY
+vtt-03 | same text twice in a row (A at 1, A at 3): identities | (42,1) (42,1) equal=true | SAME-IDENTITY
+vtt-04 | consumer: A appears, B appears (replace) | P=bravo S=nil | OK
+vtt-05 | consumer: A appears, A expires (disappear A), B appears | P=bravo S=nil | OK
+vtt-06 | consumer: A, B replaces A, then late disappear for A | P=nil S=nil | WRONG-HIDES
+vtt-07 | consumer: A, B replaces A, then disappear for B | P=nil S=nil | OK
+vtt-08 | consumer: same text twice (A, A again) | P=alpha S=nil | OK
+vtt-09 | same text after an end: A at 1, A at 5 shown, then the OLD expiry (for the 1.0 cue) arrives | P=nil S=nil | WRONG-HIDES
+vtt-10 | two packets with the same start (1.0), same slot: identities (42,1) (42,1) | P=line-two S=nil (both lines were due) | WRONG-LOST
+vtt-11 | seek: reset, A decoded again; a pre-seek (generation 0) disappear arrives late | accepted=false P=alpha S=nil | OK
+vtt-12 | seek: A decoded again in generation 1, then an expiry for the pre-seek copy arrives tagged generation 1 | P=nil S=nil | WRONG-HIDES
+vtt-13 | another track id (43): disappear for track 42 does not clear it | (43,1) P=other-track S=nil | OK
+vtt-14 | slot split: A primary, S secondary (same ids), disappear for the secondary slot | (42,1) P=alpha S=nil (slot fence works: secondary clears, primary stays) | OK
+vtt-15 | bad timing: pts NaN / duration 0 / duration inf / pts inf | 0 0 0 0 | OK
+vtt-16 | empty payload and whitespace-only payload | 0 0 | OK
+ass-17 | layer 0 vs layer 5, same text | id=(42,1) text="hi" style=Default || id=(42,1) text="hi" style=Default | SAME-IDENTITY
+ass-18 | ReadOrder 7 vs 8, same text (ReadOrder is the packet's only unique number) | id=(42,1) text="hi" style=Default || id=(42,1) text="hi" style=Default | SAME-IDENTITY
+ass-19 | different Style on two packets | id=(42,1) text="hi" style=Sign || id=(42,1) text="hi" style=Default | SAME-IDENTITY
+ass-20 | Text with commas | id=(42,1) text="a, b, c" style=Default | info
+ass-21 | two lines in one packet (one event per packet rule) | no event | info
+ass-22 | override tags in text | id=(42,1) text="top" style=Default | info
+ass-23 | too few fields | no event | info
+ass-24 | with a real stream header (Events Format present): two packets | (9,1) (9,1) | SAME-IDENTITY
+srt-25 | 1000 successive SRT packets: distinct identities | 1 of 1000 | SAME-IDENTITY
+file-26 | contrast, a parsed file through SubtitleCueOutput: ids | +(16324951432575277291,1) -(16324951432575277291,1) +(16324951432575277291,2) | OK
+ROWS=58

@@ -1,0 +1,13 @@
+6c6
+< P06 | producer.updateTrack when generation is exhausted: throws, but is the held track replaced anyway? (Mirror read of the private field) | generationExhausted heldCueIndexBefore=1 after=9 lastGeneration=18446744073709551615
+---
+> P06 | producer.updateTrack when generation is exhausted: throws, but is the held track replaced anyway? (Mirror read of the private field) | generationExhausted heldCueIndexBefore=1 after=1 lastGeneration=18446744073709551615
+35c35
+< P35 | PlayRes: 0 and negative | eff=0x-5 used=false
+---
+> P35 | PlayRes: 0 and negative | eff=384x288 used=true
+89a90,93
+> T|T01 | schedule n=3000 overlapping all | issues=10000 | 0.001s
+> T|T02 | plan overlay with 3000 covering cues x200 | supp=2999 | 0.019s
+> T|T03 | contentID of 1 cue with 10 MB line | 8e7440a48c33ecaf | 0.124s
+> T|T04 | Dictionary(grouping) duplicate check, 200000 distinct indices (plan init, schedule excluded impossible) | skipped: covered by B02 | 0.000s

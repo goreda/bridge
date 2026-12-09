@@ -1,0 +1,7 @@
+1ns-125 EXECUTED LOG (bridge main 4cc3acd6, Ubuntu x86_64, Swift NOT_RUN)
+1. sha256sum -c returns/in2-91/SHA256SUMS -> 0 non-OK. cmp before/SubtitleSchedule.swift == returns/in2-83/after/SubtitleSchedule.swift.
+2. /tmp/p117/w91: h1/h2 forward -> cmp == hunks/SubtitleSchedule.h{1,2}.swift; reverse -> cmp == before/. FIXES.diff fwd/rev cmp OK. h1+h2 sequence -> cmp == after/ (SEQ_OK).
+3. Code read: before/SubtitleSchedule.swift:70-80 (unguarded reaches(n, limit + 1) at :75); after/SubtitleSchedule.swift:26-105 (init: clamp :28, ooo pass :31-38, order filter :44, pairs predicate :60-62, guarded truncated :77-78, binary search :84-89), :108-139 (issueCount: ooo pass, valid filter, compression :120-123, countLE/rank :124-125, add/prefix :127-128, sweep :131-136, return :137). grep 'limit +' over both files: only before/:75 and after/:78.
+4. Hand counts: list (0,1),(1,2),(2,3) -> old 0, Fenwick ordered=3 selfPairs=3 -> 0. List (0,10),(1,2),(3,4) -> old 2, Fenwick ordered=7 selfPairs=3 -> 2. Inverted cue (5,2) vs (1,10) traced through both directions.
+5. Log checks out/: probes91-before-s6 (imax exit 132, imax-empty exit 132, imax-1 issues=1 truncated=false, -1/-1000/Int.min issues=0 truncated=true); diff91-all-s6 (13003 lists, 0 differences; extras line: Int.max 0, negative 0, Int.max-1 0, issueCount vs old.count 0 of 13003); cmp diff91-all-s5 == s6; cmp tests83-all-s5 == s6; count91-all.txt rows as quoted in the report; probes91-hunks-s6 (h1: no issueCount; h2: imax exit 132).
+NOT_RUN: swiftc, tests, timings, Darwin.

@@ -1,0 +1,23 @@
+pb/p765/main.swift:107:125: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+105 |         let p = plan(T(cs)); for q in 0..<12 { let t = Double(q)
+106 |             let cov = cs.filter { $0.contains(seconds: t) }
+107 |             if case .cue(let w, let sup, _) = p.overlay(at: t, surfaceIsHDR: false) { if sup != cov.map { $0.index }.filter { $0 != w.index }.sorted() { bad += 1 } } else if !cov.isEmpty { bad += 1 } } }
+    |                                                                                                                             `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+108 |     return "bad=\(bad)" }())
+109 | // ---------- SubtitleTrack.load ----------
+
+pb/p765/main.swift:107:105: warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+105 |         let p = plan(T(cs)); for q in 0..<12 { let t = Double(q)
+106 |             let cov = cs.filter { $0.contains(seconds: t) }
+107 |             if case .cue(let w, let sup, _) = p.overlay(at: t, surfaceIsHDR: false) { if sup != cov.map { $0.index }.filter { $0 != w.index }.sorted() { bad += 1 } } else if !cov.isEmpty { bad += 1 } } }
+    |                                                                                                         `- warning: trailing closure in this context is confusable with the body of the statement; pass as a parenthesized argument to silence this warning
+108 |     return "bad=\(bad)" }())
+109 | // ---------- SubtitleTrack.load ----------
+
+pb/p765/main.swift:112:88: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused
+110 | let dir = NSTemporaryDirectory() + "in2-76-\(getpid())/"
+111 | try? FileManager.default.createDirectory(atPath: dir, withIntermediateDirectories: true)
+112 | func wr(_ name: String, _ d: Data) -> String { let p = dir + name; FileManager.default.createFile(atPath: p, contents: d); return p }
+    |                                                                                        `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused
+113 | func ld(_ p: String) -> String { do { let t = try SubtitleTrack.load(path: p); return "OK fmt=\(t.format) cues=\(t.cues.count) idx=\(t.cues.prefix(4).map { $0.index}) styles=\(t.styles.count) res=\(String(describing: t.playResX))x\(String(describing: t.playResY))" } catch { return "ERR \(error)".replacingOccurrences(of: dir, with: "<tmp>/") } }
+114 | let srtOK = "1\n00:00:01,000 --> 00:00:02,000\nHi\n\n2\n00:00:03,000 --> 00:00:04,000\nBye\n"

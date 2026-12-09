@@ -1,0 +1,94 @@
+P01 | empty track plan | findings=[] eff=384x288 usedDefault=true ov=empty
+P02 | plan built twice from same track: id and equality | id==true planEq=true planEqNewGen=false echo=2
+P03 | producer: makePlan twice | gen 1,2 sameContent=true
+P04 | producer: seeded UInt64.max | generationExhausted last=18446744073709551615
+P05 | producer: seeded max-1 then 2 makePlan | 18446744073709551615 generationExhausted
+P06 | producer.updateTrack when generation is exhausted: throws, but is the held track replaced anyway? (Mirror read of the private field) | generationExhausted heldCueIndexBefore=1 after=1 lastGeneration=18446744073709551615
+P07 | A->B->A same contentID new generation | ids true false gens 1,2,3
+P08 | contentID: lines ["ab"] vs ["a","b"] | false
+P09 | contentID: lines [] vs [""] | false
+P10 | contentID: styleName nil vs "" | false
+P11 | contentID: format srt vs ass, same cues | true  (format is not hashed; plan equality of the two: false)
+P12 | contentID: cue time 0.0004 vs 0.0 (sub-ms) | true  (documented ms resolution)
+P13 | contentID: -0.0 vs 0.0 | true
+P14 | contentID: NaN vs inf vs -inf vs 1e300 start | distinct=5/5
+P15 | contentID: two different NaN payloads | false
+P16 | contentID: Int.max / Int.min index | distinct=4/4
+P17 | contentID collision: lines [] + 1 empty style vs 4 empty lines? (no count prefix on lines or styles) | equalIDs=true a=188d50139d14bee5 b=188d50139d14bee5
+P18 | contentID collision: feedMs marker+bits (start 1e16+ seconds) vs two representable-ms feeds (doc claims the pair can never coincide) | equalIDs=true a=ac4d8427f5444180 b=ac4d8427f5444180 cueA start=1e+16 end=0 lines=[] ; cueB start=-0.001 end=4846369599423283.0 lines=[""]
+P19 | contentID: PlayRes nil vs 0 vs Int.min | distinct=3/3
+P20 | contentID: style fontSize 0.0 vs -0.0 vs NaN | 0/-0 equal=false nan!=0=true
+P21 | plan findings: duplicate indices, three cues | [GorAVSubtitles.SubtitlePlan.PlanFinding.duplicateCueIndices([1, 2])]
+P22 | plan findings: Int.min/Int.max duplicate | [GorAVSubtitles.SubtitlePlan.PlanFinding.duplicateCueIndices([-9223372036854775808, 9223372036854775807])]
+P23 | overlay: duplicate index winner/non-winner share index | cue#1 2.0-6.0 supp=[] (documented: non-winner not listed)
+P24 | overlay: duplicate index, third cue distinct | cue#1 2.0-6.0 supp=[2]
+P25 | overlay: equal start tie, track order | cue#1 1.0-5.0 supp=[2]
+P26 | overlay: half-open edges 1.0 / 2.0 | cue#1 1.0-2.0 supp=[] | empty | cue#1 1.0-2.0 supp=[]
+P27 | overlay: reversed cue (start>end), zero-length | empty | empty
+P28 | overlay: query NaN / +inf / -inf | empty | empty | cue#1 -inf-inf supp=[]
+P29 | overlay: cue with NaN start or NaN end | empty
+P30 | overlay: HDR true with empty track | hdr
+P31 | overlay: -0.0 query on [0,1) | cue#1 0.0-1.0 supp=[]
+P32 | overlay: nested cues (outer 0-10, inner 3-4), at 3.5 and 5 | cue#2 3.0-4.0 supp=[1] | cue#1 0.0-10.0 supp=[]
+P33 | overlay: 50 cues all covering pts, suppressed list sorted | cue#1 49.0-100.0 supp=[2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 1
+P34 | PlayRes: one axis nil | eff=1920x288 used=true
+P35 | PlayRes: 0 and negative | eff=384x288 used=true
+S01 | schedule issues: reversed order | [GorAVSubtitles.SubtitleSchedule.Issue.outOfOrder(index: 2)]
+S02 | schedule issues: NaN times | []
+S03 | schedule issues: inverted cue overlapping | [GorAVSubtitles.SubtitleSchedule.Issue.overlap(index: 2, previous: 1)]
+S04 | schedule issues: infinite cue | [GorAVSubtitles.SubtitleSchedule.Issue.overlap(index: 2, previous: 1)]
+S05 | schedule.activeCue equal start tie | #1
+S06 | schedule.activeCue NaN query | nil
+A01 | differential: plan.overlay winner == schedule.activeCue, 3000 random sets, 20 queries each (unique indices) | mismatches=0/60000
+A02 | differential: suppressed list == covering minus winner (unique indices) | bad=0
+L01 | load: plain .srt | OK fmt=srt cues=2 idx=[1, 2] styles=0 res=nilxnil
+L02 | load: upper-case .SRT | OK fmt=srt cues=2 idx=[1, 2] styles=0 res=nilxnil
+L03 | load: .ssa normalizes to ass | OK fmt=ass cues=1 idx=[1] styles=0 res=nilxnil
+L04 | load: .vtt (VTTParser exists in module) | ERR unknownFormat(path: "<tmp>/d.vtt")
+L05 | load: no extension | ERR unknownFormat(path: "<tmp>/e")
+L06 | load: hidden file named .srt | ERR unknownFormat(path: "<tmp>/.srt")
+L07 | load: double extension a.srt.txt | ERR unknownFormat(path: "<tmp>/f.srt.txt")
+L08 | load: missing file | ERR unreadable(path: "<tmp>/nope.srt")
+L09 | load: directory named x.srt | ERR unreadable(path: "<tmp>/x.srt")
+L10 | load: empty .srt file | ERR emptyDocument
+L11 | load: empty .ass file | ERR missingEventsSection
+L12 | load: UTF-8 BOM .srt | OK fmt=srt cues=2 idx=[1, 2] styles=0 res=nilxnil
+L13 | load: UTF-16LE with BOM .srt (Windows Notepad Unicode) | ERR unreadable(path: "<tmp>/j.srt")
+L14 | load: Windows-1254 Turkish text (byte 0xFD) .srt | ERR unreadable(path: "<tmp>/k.srt")
+L15 | load: invalid UTF-8 lone 0xFF .srt | ERR unreadable(path: "<tmp>/l.srt")
+L16 | load: NUL bytes in srt text | OK fmt=srt cues=1 idx=[1] styles=0 res=nilxnil
+L17 | load: path with trailing slash a.srt/ | ERR unreadable(path: "<tmp>/a.srt/")
+L18 | load: empty path | ERR unknownFormat(path: "")
+L19 | load: path with NUL char | ERR unreadable(path: "<tmp>/a\0.srt")
+L20 | load: symlink to .srt | OK fmt=srt cues=2 idx=[1, 2] styles=0 res=nilxnil
+L21 | load: symlink loop | ERR unreadable(path: "<tmp>/loop.srt")
+L22 | load: srt with cue numbers 5,6 (counter renumber) | OK fmt=srt cues=2 idx=[1, 2] styles=0 res=nilxnil
+L23 | load: srt reversed time order, extreme hours | OK fmt=srt cues=1 idx=[1] styles=0 res=nilxnil
+L24 | load: .ass 3 Dialogue + duplicate times then plan findings | OK fmt=ass cues=3 idx=[1, 2, 3] styles=1 res=Optional(640)xOptional(480) findings=[] cue#3 2.0-4.0 supp=[1, 2]
+L25 | load twice: same file same contentID | true
+L26 | load: SRT and equivalent ASS give same contentID? | equal=true srtFmt=srt assFmt=ass
+C01 | controller: fresh, no tracks | nil nil
+C02 | controller: selectPrimary empty track | nil id=nil
+C03 | controller: switch A to B keeps delay, restores visibility | delay=1.0 vis=true at3.5=#1
+C04 | controller: identity changes on track switch, same cue index | 1==1 contentIDsDiffer=true
+C05 | controller: same track in both slots, equal identity | true
+C06 | controller: reset keeps primary, drops secondary, zeroes delay; primary id kept | prim=#1 sec=nil delays=0.0,0.0 secTrackNil=true idKept=true
+C07 | controller: setDelay NaN / inf silently ignored | delay=1.0 (no signal of refusal)
+C08 | controller: huge finite delay 1e308 and query -1e308 | #1 #1
+C09 | controller: delay 2, boundaries | t3=#1 t4=nil t2.99=nil
+C10 | controller: query NaN / inf | nil nil #1
+C11 | controller: duplicate indices give identical identity for two cues | true
+C12 | controller: hidden slot has no cue and no identity | nil nil
+C13 | controller: setVisible on an empty slot then select | vis=true cue=#1
+C14 | controller: Equatable after identical operations | true
+C15 | controller: Equatable after reset on one | true
+C16 | controller: 1000 track switches, identity of last | 1 id==cid(tB)=true
+C17 | controller: plan.overlay vs controller on same track (10 queries) | mismatch=0
+C18 | controller: contentID of controller equals plan contentID | true
+C19 | controller: parsed SRT with cue numbers 5,6 then identity indices (counter) | 1,2
+C20 | controller: cue text with NUL/long line, identity stable | true
+T|T01 | schedule n=3000 overlapping all | issues=10000 | 0.001s
+T|T02 | plan overlay with 3000 covering cues x200 | supp=2999 | 0.018s
+T|T03 | contentID of 1 cue with 10 MB line | 8e7440a48c33ecaf | 0.129s
+T|T04 | Dictionary(grouping) duplicate check, 200000 distinct indices (plan init, schedule excluded impossible) | skipped: covered by B02 | 0.000s
+exit=0

@@ -140,3 +140,7 @@ Issued 2026-12-06 20:35: in2-4 (was P4), in2-5, in2-6 (was P5), see the dia-2026
 | returned H-0883, H-0884 | in2-89, in2-91 | see returns/DESK-DECISIONS-20261209-0600.md | |
 | 27 | in2-92 | hunt card WebVTT 6.2 and 6.4 against VTTParser (not counted by C9; block dia-20261209-0040) | packets/dia-20261207-1415/in2-92/TASK.md |
 | 28 | in2-93 | hunt card readers of a cue with no lines (not counted by C9) | packets/dia-20261207-1415/in2-93/TASK.md |
+| returned H-0885, H-0886, H-0887 | in2-90, in2-93, in2-92 | see returns/DESK-DECISIONS-20261209-0630.md | |
+| 29 | in2-94 | check card stack 2 (not counted by C9; block dia-20261209-0040) | packets/dia-20261207-1415/in2-94/TASK.md |
+| 30 | in2-95 | check card snapshot package tests on the stack (not counted by C9) | packets/dia-20261207-1415/in2-95/TASK.md |
+| 31 | in2-96 | plan card options table, empty cue (not counted by C9) | packets/dia-20261207-1415/in2-96/TASK.md |
