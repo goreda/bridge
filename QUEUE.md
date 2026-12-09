@@ -112,3 +112,9 @@ Secret scan: clean.
 | in2-127 | in2 | read the module files for Darwin and Foundation differences | packets/dia-20261207-1415/in2-127/TASK.md |
 | in2-128 | in2 | second reader of the Mac run sheet 1ns-153 | packets/dia-20261207-1415/in2-128/TASK.md |
 | 1ns-158 | 1ns | second reader of in2-124, in2-125, in2-126 | packets/dia-20261207-1415/1ns-158/TASK.md |
+| in2-127 DARWIN-FOUNDATION-READ | in2 | yes (data: href 3,970 B sha256 2627a423..., SHA256SUMS OK, H-0922) | integrate as a reading table, nothing run; row 17 (content id equality) is the cheapest Mac check | Mac run |
+| in2-128 SECOND-READER-1NS-153 | in2 | yes (data: href 2,127 B sha256 8f2bffd0..., SHA256SUMS OK, H-0921) | integrate as a review: 3 mismatches and 6 unfollowable points in the 1ns-153 sheet; revise 1ns-153 (card 1ns-159) | none |
+| 1ns-158 SECOND-READER-IN2-124-125-126 | 1ns | yes (returns-1ns-158.tgz 2,429 B sha256 e164ae07... verified, G1152) | integrate as a review: one stale D3 cell in in2-124, one missing item in in2-126; revise both (card in2-129) | none |
+| in2-129 | in2 | revise the D1 to D4, D6, D7 sheet and the Mac-blocked list | packets/dia-20261207-1415/in2-129/TASK.md |
+| in2-130 | in2 | Mac command list for M1 to M6 | packets/dia-20261207-1415/in2-130/TASK.md |
+| 1ns-159 | 1ns | revise the Mac run sheet 1ns-153 | packets/dia-20261207-1415/1ns-159/TASK.md |
