@@ -1,0 +1,5 @@
+1. sha256sum -c returns/in2-111/SHA256SUMS: 3/3 OK.
+2. grep -c '^ROW' run-p111.txt: 20 (report header says 19).
+3. Read ASSParser.swift:128-145 (3 missingEventsFormat sites :134/:140/:142), SRTParser.swift:55-70 (missingBlockSeparator :66 with the --> condition), SubtitleSidecarPlan.swift:82-143 (noSidecars :82/:122, duplicateTag :84/:123 + helper :136-143, requestedTagAbsent :103, .auto noExactSidecar :93, selectPreferred fallthrough :131).
+4. Each of the 20 printed rows matched to its site; controls srt-c, tag(EN), selectPreferred(de) traced through the code paths.
+No writes outside /tmp. No audio, no credentials, no private gorav tree.

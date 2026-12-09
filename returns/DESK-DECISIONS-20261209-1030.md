@@ -1,0 +1,14 @@
+# Desk decision, in2-112 (H-0906), in2-113 (H-0907), in2-114 (H-0908), 1ns-148 (G1144), 1ns-149 (G1145), 1ns-150 (G1146). Decision only; goreda integrates.
+Mirror: returns/in2-112, in2-113, in2-114, 1ns-148, 1ns-149, 1ns-150. 1ns bytes and sha256 equal the page text (2,049 B 99e1cdc2...; 1,616 B effae2da...; 1,521 B fa03eae5...). The in2 returns give no archive sha on the page entries (returns/in2-114/DESK-NOTE.txt); SHA256SUMS by the desk: all OK.
+
+| Row | Decision | Notes |
+| --- | --- | --- |
+| in2-112 (in2-100 expectation rows) | INTEGRATE as a fix proposal | Four rows expecting err:missingText now load (ok:3, ok:3, ok:3, ok:2). Desk: in2-112.diff forward on before-expect-rows.txt equals the after file and reverse equals the before file (cmp). Judgment call by the lab: the pack has no expect.tsv, the out-shapes M0 file was taken as the expectation file. Seven more rows are still stale (card in2-115). |
+| in2-113 (E3c, regions reported) | INTEGRATE as an options result, no pick (D5) | Region ids hashed only when the list is non-empty; region values and line number not hashed. SRT, ASS and no-region ids equal the base. A cue that points at a region yields two findings (setting name and block). Not re-run by the desk. Card in2-116 prices the other hash choices. |
+| in2-114 (test rows for the five refusals) | INTEGRATE as a check result (tests only) | 20 rows (in2-111 said 19), turned into diffs on three LATEST test copies; controller 22 PASS before, 33 after; negative controls fail as they should. Desk: all three diffs forward on the LATEST test files equal the after files (cmp). Needs one nonisolated(unsafe) edit per file for Swift 6, not in the diffs. No LATEST test file drives the sidecar plan, so D1 to D11 sit at the end of the controller tests; card in2-117 makes a new file. |
+| 1ns-148 (second reader in2-111) | INTEGRATE as a review | Every row follows from its throw site. One count defect: 20 ROW lines, not 19 (15 throw rows, 5 controls), confirmed by in2-114. |
+| 1ns-149 (G-017 runbook: needs per step) | INTEGRATE as a plan note | Steps 2 to 9 need a Mac and the product decoder; step 1 is a product-tree read, and the public snapshot has no pinned FFmpeg version triple. No step is runnable on Linux beyond step 0. Nothing run. |
+| 1ns-150 (second pass on 1ns-147) | INTEGRATE as a measurement | A structural EBML walk and ffprobe index seeks agree with 1ns-147: counts 1,1,1,1,2,2; times 0.000 and 4.989 / 4.981. Desk did not re-run. |
+
+Cards: in2-115 (fix: align the other seven stale rows), in2-116 (plan: E3c hash variants), in2-117 (check, tests only: sidecar plan test file and Package diff); 1ns-151 (second reader in2-112/113), 1ns-152 (second reader in2-114), 1ns-153 (plan: Mac run sheet for G-017 steps 2 to 9). Open: in2 3 of 3, 1ns 3 of 3. Not counted by C9.
+Not run by the desk: Swift, macOS, PyAV, ffmpeg.

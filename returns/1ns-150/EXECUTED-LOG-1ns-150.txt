@@ -1,0 +1,5 @@
+1. Rebuilt the six mkv/mka files in /tmp/g017 with the 1ns-141 commands, all exits 0.
+2. Parser 2 (structural EBML walk, descend Segment->Info/Cues only, no byte search): counts 1/1/1/1/2/2, times 0.000, 0.000+4.989, 0.000+4.981; TimestampScale 1000000 via Info.
+3. Demuxer read: ffprobe -read_intervals "5%+#1" -show_entries packet=pts_time: mp3-6s 4.990, ac3-6s 5.010, mp3-3s 2.979 (past-end lands on last packet).
+4. Comparison: identical to 1ns-147 for all six files.
+No file left the box; return is REPORT + LOG text only.

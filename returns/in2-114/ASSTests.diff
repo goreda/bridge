@@ -1,0 +1,22 @@
+--- a/ASSTests.swift
++++ b/ASSTests.swift
+@@ -111,6 +111,19 @@
+         // n6: empty text field.
+         expectThrows("n6", .missingText(line: 3), "[Events]\nFormat: Layer, Start, End, Style, Text\nDialogue: 0,0:00:01.00,0:00:02.00,Default,\n")
+ 
++        // in2-114: Events Format refusals (missingEventsFormat has three throw sites; the row ids are in2-111 rows).
++        func a(_ events: String) -> String { "[Script Info]\nPlayResX: 640\nPlayResY: 480\n\n[Events]\n" + events }
++        // n9 (in2-111 ass-a): Format lacks Text.
++        expectThrows("n9", .missingEventsFormat(line: 6), a("Format: Start, End, Style\nDialogue: 0:00:01.00,0:00:02.00,Default\n"))
++        // n10 (ass-b): Format lacks Start.
++        expectThrows("n10", .missingEventsFormat(line: 6), a("Format: End, Style, Text\n"))
++        // n11 (ass-c): Text is not the last field, refused at the Dialogue line.
++        expectThrows("n11", .missingEventsFormat(line: 7), a("Format: Start, End, Text, Style\nDialogue: 0:00:01.00,0:00:02.00,hi,Default\n"))
++        // n12 (ass-d): Text named twice, refused at the Dialogue line.
++        expectThrows("n12", .missingEventsFormat(line: 7), a("Format: Start, End, Text, Text\nDialogue: 0:00:01.00,0:00:02.00,hi,there\n"))
++        // p-ctl (ass-ok): same shape with a valid Format still loads one cue.
++        do { let d = try ASSParser.parse(a("Format: Start, End, Style, Text\nDialogue: 0:00:01.00,0:00:02.00,Default,hi\n")); expect(d.cues.count == 1, "n13 control: cue count \(d.cues.count)") } catch { expect(false, "n13 control: threw \(error)") }
++
+         if failures == 0 { log("ALL_CHECKS_PASS") } else { log("FAILURES=\(failures)") }
+         exit(failures == 0 ? 0 : 1)
+     }

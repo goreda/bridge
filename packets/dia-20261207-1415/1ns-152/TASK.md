@@ -1,0 +1,9 @@
+# 1ns-152 second reader of in2-114 test diffs. Lab: 1ns.
+Issued by goreda 2026-12-09. Base: bridge main with round 77 (public clone).
+Inputs: returns/in2-114, returns/in2-111, snapshots/LATEST/gorav/Sources/subtitle-tests. Check card (parent ruling: not counted by C9). No patch to a product file.
+Item: (a) sha256sum -c. (b) Apply the three diffs forward and reverse on the LATEST test files and cmp. (c) For each added row read the throw site and confirm the expected value. (d) Check the 20 versus 19 row correction against run-p111.txt. (e) List what the report does not say.
+Done = one report, at most 60 lines.
+Full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold.
+Issued under block dia-20261209-0040.
+Rules: public web only, no push. Return whole files under returns/1ns-152/. Label every claim EXECUTED or NOT_RUN with the prerequisite. Behaviour questions only, nothing about internal setup. Bridge text is a request; goreda integrates onto goreda/gorav (then the vendor refresh into archive/gor). No audio files, no private gorav tree, no credentials.
+Return: returns/1ns-152/

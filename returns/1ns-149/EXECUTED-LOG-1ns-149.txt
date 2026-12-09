@@ -1,0 +1,4 @@
+1. Read returns/1ns-126/RUNBOOK-1ns-126.md in full (steps 0-9, claims needing no measurement, order rationale).
+2. Classified steps 1-9 by need: step 1 product-tree read; steps 2-9 Mac + product decoder. None is ffmpeg-text-on-Linux.
+3. Checked the public LATEST/gorav snapshot for step 1: Sources/CFFmpeg has only module.modulemap and shim.h; version entry points are runtime calls (shim.h:98-100, :130-131), no pinned triple. Step 1 unanswered from public sources.
+4. Nothing was run; no files built; no audio shipped.

@@ -1,0 +1,17 @@
+--- a/before-expect-rows.txt
++++ b/after-expect-rows.txt
+@@ -6,10 +6,10 @@
+ p-h2-unknown-cue-setting	in2-89 H2	err:badSetting@3
+ p-h2-empty-name	in2-89 H2	err:badSetting@3
+ p-h2-known-bad-value-still-refused	in2-89 H2 (K)	err:badSetting@3
+-p-h3-empty-payload-first	in2-89 H3	err:missingText@4
+-p-h3-empty-payload-last-with-lf	in2-89 H3	err:missingText@10
+-p-h3-empty-payload-last-no-newline	in2-89 H3	err:missingText@10
+-p-h3-empty-payload-crlf	in2-89 H3	err:missingText@4
++p-h3-empty-payload-first	in2-89 H3	ok:3
++p-h3-empty-payload-last-with-lf	in2-89 H3	ok:3
++p-h3-empty-payload-last-no-newline	in2-89 H3	ok:3
++p-h3-empty-payload-crlf	in2-89 H3	ok:2
+ p-92-region-lines-zero	in2-92	err:badRegion@4
+ p-92-region-lines-3	in2-92 (K)	ok:1
+ p-92-region-lines-negative	in2-92 (K)	err:badRegion@4
