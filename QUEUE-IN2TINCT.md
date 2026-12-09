@@ -1,4 +1,44 @@
-# QUEUE-IN2TINCT
+# QUEUE-IN2TINCT (rewritten under block dia-20261210-0045 B3, 2026-12-10 00:45)
+
+Every card carries: full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold. Issued under blocks dia-20261209-0040 and dia-20261210-0045. Capacity: 8 open cards per lab at all times; the desk refills every round (B3 replaces the 3-card cap, the 5-returns-without-caller stop, the 12-09 16:16 no-cards order and C9 as a card stopper). Caller cards go first. Not allowed: plan cards, options tables, decision sheets, comment-only fix cards, check-of-a-check cards. Done-when of a caller card: Linux swift build of the target that holds the call site, its tests, and the call site file:line named. A return whose caller is macOS-only goes to team 2 as the call site file:line plus a patch file.
+
+## Open cards (8 of 8, cut 2026-12-10 00:45)
+
+| Rank | Row | What | Packet |
+| --- | --- | --- | --- |
+| 1 | in2-139 | wire SeekLandingStateMachine + SeekTagAdapter (in2-37) into the seek call site (M1b) | packets/dia-20261207-1415/in2-139/TASK.md |
+| 2 | in2-140 | wire SeekTarget.resolve (in2-54) | packets/dia-20261207-1415/in2-140/TASK.md |
+| 3 | in2-141 | wire GorAVLogLines + GorAVLogSink (in2-52) into the log call sites (WL-12 M1a) | packets/dia-20261207-1415/in2-141/TASK.md |
+| 4 | in2-142 | wire DecodePathCounter (in2-55) into the decode path | packets/dia-20261207-1415/in2-142/TASK.md |
+| 5 | in2-143 | wire PollDiff (in2-16) into the poll apply site | packets/dia-20261207-1415/in2-143/TASK.md |
+| 6 | in2-144 | wire the embedded cue decoder (in2-57 with in2-61..65, 70) into the embedded subtitle path | packets/dia-20261207-1415/in2-144/TASK.md |
+| 7 | in2-145 | wire GatePollComparison (in2-39) into the frame0 gate poll site | packets/dia-20261207-1415/in2-145/TASK.md |
+| 8 | in2-146 | wire PresentSampler (in2-56) into the presenter call site, or name the site that already holds it | packets/dia-20261207-1415/in2-146/TASK.md |
+
+## Returns on the delivery branch without a caller, queued after the open cards
+
+The architect's count is 17 (19 returns, 2 wired); the exact list is not on the bridge, so the desk lists these candidates from REACH.md. The architect corrects the list; each card is cut when a slot frees, caller cards first.
+
+| Return | Module | Caller target |
+| --- | --- | --- |
+| in2-26 | HandInputChoice | gorav caller, to be found |
+| in2-27 | EyeRectResolver | gorav caller, to be found |
+| in2-30 | WireLogCollector | gorav caller, to be found |
+| in2-31 | StampQuads, WireGlyphRun | gorav caller, to be found |
+| in2-34 | FaceHoldMachine r2 | gorav caller, to be found |
+| in2-41 | WireDrawList | gorav caller, to be found |
+| in2-28, in2-38 | WireFrameFill r2 | gorav caller, to be found |
+| in2-45 | WireDefaults | gorav caller, to be found |
+| in2-22 | TriangleShade | gorav caller, to be found |
+| in2-17, in2-21 | WireCropVariants, WireFrameStep r2 | gorav caller, to be found |
+
+Also queued (allowed kinds): RUN5 seek landing pure state machine with its gorav caller (needs the architect's seek landing contract text on the bridge; the desk does not copy private tree paths here) and subtitle cue timing for M1c with its gorav caller.
+
+## Closed
+
+No plan, options or decision card is open (in2-138 returned, decided in returns/DESK-DECISIONS-20261209-1615.md).
+
+## History (superseded text, kept)
 
 Returned and decided 2026-12-08 16:45 (H-0850: in2-58 G-050f): see returns/DESK-DECISIONS-20261208-1645.md. No open in2 card (gate hold).
 
