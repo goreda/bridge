@@ -1,0 +1,7 @@
+93d18103b0c700820f7870b0c79b4ac184a56f4f8f044a61a313083d1356622e  ./GATE-DRIVER-TEST-LOG.txt
+6498be506bd2854e371099899ea024d2801e95079398b868027caa7d623d7484  ./MACHINE-174-LOG.txt
+41ec509ab4749f3d847eb98988260a2f29191af963fe551793fd4d3a73fdd7a0  ./REPORT.md
+e258bc89a3c11718c01a227c84bc595037d719f49b18eee31c89cc1768111f37  ./new-files/Sources/GorAVPlaybackCore/SeekGateDriver.swift
+4e991b5c83804811ef945155a9b83d3e3cbbbdcebbe308709209a075c666d920  ./new-files/Sources/GorAVPlaybackCore/SeekLandingStateMachine.swift
+d4f39f771b1c8c43f14b329b3d11bc003d1f1c4f871714b2b954821afecacfbf  ./new-files/Sources/gate-driver-tests/main.swift
+8c39be7a67d02fbbb4a2920d17823488e6d194a5d42fec0df501a2f790eaebf0  ./patches/GorAVEmbeddedSession.on-top-of-in2-139.diff

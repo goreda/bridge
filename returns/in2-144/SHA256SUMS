@@ -1,0 +1,8 @@
+b7ecf9732320c03b4a72aafe82abd0ee97804552ac7e2bc3def0a41dc892cce2  ./REPORT.md
+aa5056dac9e7f17afb68424bd2742d628648e73fe1738ecf9fd7724f31934422  ./TESTS-RUN.txt
+2f86b7e1a81e4eb8010b0efe84b6742e933338b93a4cd2b0d674e5f32569115f  ./new-files/Sources/GorAVSubtitles/ASSParser.swift
+11a30b20bb43e425689b0182f340f77769679afe99d75bf889d1768c5abb7195  ./new-files/Sources/GorAVSubtitles/EmbeddedCuePacket.swift
+8630bf13dee00219954f07e05e80e2b0399ad2b67704a6c4ffdd977c8a95581d  ./new-files/Sources/ass-duplicate-format-tests/main.swift
+73c4d3b2f095238a0457803e0d5eabcc4e555f9a9f71c5d90b048c60f658a520  ./new-files/Sources/embedded-cue-tests/main.swift
+a38cd84a24c7a4c7a6976c3a20a575fc4eba3ce3a21498dd51cf21ea1563eee3  ./patches/FFmpegSoftwareDecoder.diff
+53c8661516a3e76bf38e667031fc8882f6b3298e068a521eebe2bc3489d2db72  ./patches/Package.diff

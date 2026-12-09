@@ -1,0 +1,10 @@
+--- a/Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift	2026-12-09 22:04:46.987535571 +0000
++++ b/Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift	2026-12-09 22:04:46.988198332 +0000
+@@ -1072,6 +1072,7 @@
+                 // 10 s window and `>=` compare stay inside SeekLandingStateMachine (gateWindowSeconds 10.0).
+                 let result = await SeekGateDriver.run(
+                     seconds: seconds, baseline: gateBaseline,
++                    comparison: .atLeast,   // in2-145: gate poll stays `>=`; .greaterThan is goreda's choice
+                     sample: { SeekGateSample(counters: await Self.gateCounters(pump),
+                                              tornDown: self.tornDown, cancelled: Task.isCancelled) },
+                     elapsed: { wall.now - started },

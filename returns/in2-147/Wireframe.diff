@@ -1,0 +1,28 @@
+--- a/Wireframe.swift	2026-12-09 22:37:29.477278410 +0000
++++ b/Wireframe.swift	2026-12-09 22:37:29.501936564 +0000
+@@ -696,7 +696,12 @@
+     /// source). The eye band shows the picture cropped by that margin on each side, so the full picture spans the band widened by 1 / (1 - 2m)
+     /// and shifted left by m of that width; the layers are fitted into that rectangle and the sides the shader cuts fall outside the band.
+     /// 0 (2D, film frame, no crop published) keeps the old rectangles.
+-    static func rects(display: CGRect, chrome: CGRect, eyeShift: CGFloat, replicating: Bool, filmFrame: Bool, eyeMargin: CGFloat = 0) -> [CGRect] {
++    /// in2-147: `published` = the per-eye rects the shader published in the film-frame message (EyeRectResolver, in2-27), already
++    /// resolved to [L, R] or [L]. For a committed film frame they are used exactly as published: no drift calculation, no rounding.
++    /// nil or empty (no film frame, or nothing published) keeps every earlier rectangle unchanged.
++    static func rects(display: CGRect, chrome: CGRect, eyeShift: CGFloat, replicating: Bool, filmFrame: Bool, eyeMargin: CGFloat = 0,
++                      published: [CGRect]? = nil) -> [CGRect] {
++        if filmFrame, let published, !published.isEmpty { return published }
+         var left: CGRect = filmFrame || replicating ? chrome : display
+         if replicating, !filmFrame { left = croppedPicture(band: left, margin: eyeMargin) }
+         guard replicating, eyeShift != 0 else { return [left] }
+@@ -711,6 +716,11 @@
+ }
+ 
+ 
++extension EyeRectResolver.Output {
++    /// in2-147: the resolver's rects as CGRects, values copied bit for bit.
++    var cgRects: [CGRect] { rects.map { CGRect(x: $0.x, y: $0.y, width: $0.width, height: $0.height) } }
++}
++
+ /// dia-20261206-1830b C5: pure rule for "no wire path rebuild under 0.5 pt". Same count and every edge of every rectangle within the tolerance.
+ enum WireRectsDelta {
+     static let tolerance: CGFloat = 0.5

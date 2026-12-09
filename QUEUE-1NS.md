@@ -2,20 +2,10 @@
 
 Every card carries: full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold. Issued under blocks dia-20261209-0040 and dia-20261210-0045. Capacity: 8 open cards per lab at all times; the desk refills every round. Allowed kinds: gorav slice with its call site, test port into an existing gorav test target, M1b and M1c pure modules with their gorav caller. Not allowed: plan cards, options tables, decision sheets, comment-only fix cards, check-of-a-check cards.
 
-## Open cards (8 of 8, refilled 2026-12-10 01:30)
+## Open cards (0 of 8 at 2026-12-10 02:00)
 
-| Rank | Row | What | Packet |
-| --- | --- | --- | --- |
-| 1 | 1ns-172 | port the in2-26 HandInputChoice checks into an existing gorav test target | packets/dia-20261207-1415/1ns-172/TASK.md |
-| 2 | 1ns-173 | port the in2-27 EyeRectResolver checks into an existing gorav test target | packets/dia-20261207-1415/1ns-173/TASK.md |
-| 3 | 1ns-174 | port the in2-30 WireLogCollector checks into an existing gorav test target | packets/dia-20261207-1415/1ns-174/TASK.md |
-| 4 | 1ns-175 | port the in2-34 FaceHoldMachine r2 checks into an existing gorav test target | packets/dia-20261207-1415/1ns-175/TASK.md |
-| 5 | 1ns-176 | port the in2-41 WireDrawList checks into an existing gorav test target | packets/dia-20261207-1415/1ns-176/TASK.md |
-| 6 | 1ns-177 | port the in2-38 WireFrameFill r2 checks into an existing gorav test target | packets/dia-20261207-1415/1ns-177/TASK.md |
-| 7 | 1ns-178 | port the in2-45 WireDefaults table checks into an existing gorav test target | packets/dia-20261207-1415/1ns-178/TASK.md |
-| 8 | 1ns-179 | port the in2-31 StampQuads and WireGlyphRun checks into an existing gorav test target | packets/dia-20261207-1415/1ns-179/TASK.md |
+No card is open. 1ns-164 to 1ns-171 returned and decided (returns/DESK-DECISIONS-20261210-0130.md); 1ns-172 to 1ns-179 returned G1165, all eight on the stop rule (returns/DESK-DECISIONS-20261210-0200.md): none of the nine gor-side modules has a gorav test target as a home, and the 1ns machine has no Swift toolchain. The remaining allowed kinds need either one. No invented counted row; the shortfall and the proposed fix are in the desk report to the parent. If the architect provides gor-side test homes or a Swift toolchain for 1ns, cut test ports and the before/after runs first.
 
-Returned 2026-12-10 00:59 to 01:11 (G1162 to G1164) and decided in returns/DESK-DECISIONS-20261210-0130.md: 1ns-164 to 1ns-171. Cut 2026-12-10 01:30: 1ns-172 to 1ns-179 (open 8 of 8).
 
 ## Rows 1 to 5 of the old list (needed a Mac run)
 

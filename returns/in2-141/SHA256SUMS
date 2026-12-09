@@ -1,0 +1,7 @@
+c5cbf58a67092646c54a1dbd1234cd094edc3ed138f7613a3d8d69e1fdb6be5e  ./LOGLINES-LOG.txt
+24a6216a8bd542a6fc037df3dcd674ab076aed974ea638ce9b0c8df517088433  ./REPORT.md
+9189f43fcfb070e59f0aeb0dafe1fb7c2ca8f6c8df0ed5776522387a2376b245  ./new-files/Sources/GorAVCore/GorAVLogLines.swift
+02b300edb5eb70b25311bf1a37f00af861c4fc07976cf239766b2809cfcefd2e  ./new-files/Sources/GorAVCore/GorAVLogSink.swift
+dfec4bd9785bbca9b96212789b30d138d5ce0f70d080e227252bc62fb8162b7d  ./new-files/Sources/gorav-loglines-tests/main.swift
+ecfcbf6be34135e6226c483d795c8c6bd245854a9ba2028c336a1212048ff006  ./patches/GorAVEmbeddedSession.diff
+0ef091614f0f3c14ae7bb923743cbcb7232fe9febeb4192b724c6a2112fd6502  ./patches/Package.diff
