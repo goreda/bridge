@@ -1,0 +1,12 @@
+R1d region r1 (width:40%) after a NOTE block, no settings | cid=1492eb81ab0cb8f8 | findings=["regions[\"r1@5\"]"]
+R0 no region, no settings | cid=3c06d188688acc2b | findings=[]
+R1 region r1 (width:40%), no settings | cid=1492eb81ab0cb8f8 | findings=["regions[\"r1@3\"]"]
+R1b region r1 (width:80% lines:3), no settings | cid=8fde74472e9ccd98 | findings=["regions[\"r1@3\"]"]
+R1c region r2 (width:40%), no settings | cid=2f21797b031a6b01 | findings=["regions[\"r2@3\"]"]
+R2 regions r1 and r2 | cid=28af31a3e470e4ec | findings=["regions[\"r1@3\", \"r2@6\"]"]
+R3 region r1 used by cue 1 (region:r1) | cid=d70a23992c429178 | findings=["settings[\"#1:region\"]", "regions[\"r1@3\"]"]
+R4 no region, cue 1 align:start | cid=73c3e3819f799fb8 | findings=["settings[\"#1:align\"]"]
+R5 region r1 unused, cue 1 align:start | cid=c17ed1325e895b7a | findings=["settings[\"#1:align\"]", "regions[\"r1@3\"]"]
+SRT cid=fd7ba76017ddb8c7 findings=0
+ASS cid=2f2766dbfbfafcaa findings=0
+exit 0

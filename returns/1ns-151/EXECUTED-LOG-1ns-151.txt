@@ -1,0 +1,4 @@
+1. sha256sum -c: in2-112 6/6 OK, in2-113 16/16 OK.
+2. patch in2-112.diff on before-expect-rows.txt: fwd cmp equal to after-expect-rows.txt, -R cmp equal to before. cmp: before == in2-100/out-shapes-M0-swift6.txt; M0 swift5 == swift6; observed-M2-today == in2-100/out-shapes-M2-swift6.txt. grep -c missingText in before: 4.
+3. Read in2-113 out/E3c/run-p113.txt and run-ids.txt; diff of run-{ids,t83,t89,track,ctl,plan,srt,ass,vtt,cue,ids,p110}.txt against in2-110/out/E3b: all byte-equal; t89 42/0.
+No writes outside /tmp. No audio, no credentials, no private gorav tree.
