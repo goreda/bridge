@@ -1,0 +1,8 @@
+1ns-136 EXECUTED LOG (bridge main c321c06a, Ubuntu x86_64, Swift NOT_RUN)
+1. sha256sum -c returns/in2-98/SHA256SUMS -> 0 non-OK.
+2. cmp MetalPresenter-archive-LATEST.swift vs snapshots/LATEST/archive/gor/Packages/gorav/Sources/GorAVMetalPresenter/core/MetalPresenter.swift -> EQUAL (1461 lines). cmp gorav copy -> EQUAL (662 lines).
+3. /tmp/p117/w98: patch --dry-run PRESENTER-PROPOSED.diff on archive -> succeeds at :93 no offset; on gorav -> succeeds at :57 offset -36, 0 fuzz.
+4. Line reads: archive :71, :86-97, :108-112, :115-156 (incl. measure :126, guard :127, hidden-skip :124), :157-165; gorav :45-80 (fixed 90 at :77-78, no guard, displayCues :57-62). GorAVEmbeddedSession.swift (archive) :446-452, :630-636, :1018-1024.
+5. Greps: subtitleLayoutRefused tree-wide over snapshots/LATEST -> only MetalPresenter.swift :71 and :111. func setSubtitlePosition in gorav copy -> absent.
+6. Outputs: model98-out.txt read in full (wc 50 lines); rows C1, C2, C7, C10 checked against the case table and code. reach98-out.txt read (R1-R9); compactText read at stack2 EmbeddedCuePacket.swift:86-91. main.swift model guard mirrors :127 (line 22) and hunk keys on lines.isEmpty (line 46).
+NOT_RUN: swiftc, model build, AppKit, Darwin.

@@ -1,0 +1,9 @@
+1ns-138 EXECUTED LOG (bridge main c321c06a, Ubuntu x86_64, Swift NOT_RUN)
+1. sha256sum -c returns/in2-101/SHA256SUMS -> 0 non-OK.
+2. /tmp/p117/w101: for srt/ass/track/ctl/plan/vtt/cue, patch returns/in2-101/diffs/<n>.diff forward on the 2ddfc14e archive original -> cmp in2-95 edited/<n> EQUAL; reverse -> cmp original EQUAL.
+3. sed 's/nonisolated(unsafe) //g' on each edited file -> cmp original EQUAL for all seven. edited/cue/{CueBatchFixtureRows,SidecarFixtureRows}.swift cmp == originals (never edited).
+4. Hunk/added counts via grep '^@@' / '^+[^+]': srt 1/1, ass 1/1, track 1/1, ctl 2/2, plan 1/1, vtt 2/3 (table says 2/2), cue 6/13. Bodies (tail -n +3) of srt/ass/track/ctl/plan/vtt cmp == in2-95 shipped bodies.
+5. Own tree cmp: LATEST archive/gor vs LATEST/gorav over the nine files -> ctl and plan DIFFER, other seven identical; LATEST archive == 2ddfc14e for all nine.
+6. PASS counts: in2-101 gorav-ctl-plan out-ctl_M0 22 '^PASS', out-plan_M0 44 '^PASS'; cmp M0==M1==M2 both. in2-95 out ctl_M0_5 19, plan_M0_5 41.
+7. Old wrong-base diff measured: 470 lines, 290 added + 144 removed = 434 changed (report says 459).
+NOT_RUN: swiftc, builds, tests, Darwin.
