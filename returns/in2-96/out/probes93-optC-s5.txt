@@ -1,0 +1,3 @@
+E01 | VTT parse, empty payload | refused missingText(line: 4)
+E01b | same | refused missingText(line: 4)
+exit=0

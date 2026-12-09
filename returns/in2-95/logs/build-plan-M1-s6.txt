@@ -1,0 +1,10 @@
+/tmp/work/in2-95/in2-95/tests/SubtitlePlanTests.swift:18:16: error: static property 'failures' is not concurrency-safe because it is nonisolated global shared mutable state
+ 16 | @main
+ 17 | struct SubtitlePlanTests {
+ 18 |     static var failures = 0
+    |                |- error: static property 'failures' is not concurrency-safe because it is nonisolated global shared mutable state
+    |                |- note: convert 'failures' to a 'let' constant to make 'Sendable' shared state immutable
+    |                |- note: annotate 'failures' with '@MainActor' if property should only be accessed from the main actor
+    |                `- note: disable concurrency-safety checks if accesses are protected by an external synchronization mechanism
+ 19 |     static func check(_ cond: Bool, _ name: String) {
+ 20 |         if cond { print("PASS: \(name)") } else { print("FAIL: \(name)"); failures += 1 }

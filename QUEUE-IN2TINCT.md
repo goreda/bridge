@@ -144,3 +144,7 @@ Issued 2026-12-06 20:35: in2-4 (was P4), in2-5, in2-6 (was P5), see the dia-2026
 | 29 | in2-94 | check card stack 2 (not counted by C9; block dia-20261209-0040) | packets/dia-20261207-1415/in2-94/TASK.md |
 | 30 | in2-95 | check card snapshot package tests on the stack (not counted by C9) | packets/dia-20261207-1415/in2-95/TASK.md |
 | 31 | in2-96 | plan card options table, empty cue (not counted by C9) | packets/dia-20261207-1415/in2-96/TASK.md |
+| returned H-0888, H-0889, H-0890 | in2-94, in2-96, in2-95 | see returns/DESK-DECISIONS-20261209-0700.md | |
+| 32 | in2-97 | options table REGION unknown name and lines overflow (not counted by C9; block dia-20261209-0040) | packets/dia-20261207-1415/in2-97/TASK.md |
+| 33 | in2-98 | hunt presenter layout guard with an empty label (not counted by C9) | packets/dia-20261207-1415/in2-98/TASK.md |
+| 34 | in2-99 | plan wiring WebVTT into the track loader (not counted by C9) | packets/dia-20261207-1415/in2-99/TASK.md |

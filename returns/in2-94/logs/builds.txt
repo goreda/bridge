@@ -1,0 +1,22 @@
+BUILD_OK tests83 s6 -DAFTER
+BUILD_OK tests83 s5 -DAFTER
+BUILD_OK tests89 s6 
+BUILD_OK tests89 s5 
+BUILD_OK gen85 s6 
+BUILD_OK gen85 s5 
+BUILD_OK gen88 s6 
+BUILD_OK gen88 s5 
+BUILD_OK cid89 s6 
+BUILD_OK cid89 s5 
+BUILD_OK probes81 s6 
+BUILD_OK probes81 s5 
+BUILD_OK probes91 s6 -DCOUNT
+BUILD_OK probes91 s5 -DCOUNT
+BUILD_OK diff91 s6 
+BUILD_OK diff91 s5 
+BUILD_OK cnt91 s6 
+BUILD_OK cnt91 s5 
+BUILD_OK tests83_91copy s6 -DAFTER
+BUILD_OK tests83_91copy s5 -DAFTER
+BUILD_OK probe92 s6 
+BUILD_OK probe92 s5 

@@ -1,0 +1,3 @@
+FAIL fixtures dir readable /tmp/work/in2-95/in2-95/nofixtures
+vtt-parser-tests: 13 PASS, 1 FAIL
+exit=1

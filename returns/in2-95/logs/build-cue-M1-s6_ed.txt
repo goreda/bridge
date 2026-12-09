@@ -1,0 +1,15 @@
+/tmp/work/in2-95/in2-95/edited/cue/SidecarFixtureRows.swift:45:16: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused
+ 43 |             try? fm.removeItem(atPath: dir)
+ 44 |             try? fm.createDirectory(atPath: dir, withIntermediateDirectories: true)
+ 45 |             fm.createFile(atPath: (dir as NSString).appendingPathComponent(video),
+    |                `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused
+ 46 |                           contents: Data("placeholder\n".utf8))
+ 47 |             for name in files { // creation order is the table order; determinism row rescans
+
+/tmp/work/in2-95/in2-95/edited/cue/SidecarFixtureRows.swift:52:20: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused
+ 50 |                     ? "[Events]\nDialogue: 0,0:00:01.00,0:00:02.00,Default,,0,0,0,,fixture\n"
+ 51 |                     : "1\n00:00:01,000 --> 00:00:02,000\nfixture\n"
+ 52 |                 fm.createFile(atPath: (dir as NSString).appendingPathComponent(name), contents: Data(body.utf8))
+    |                    `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused
+ 53 |             }
+ 54 |             if let rn = table["rename"] as? [String: String], let from = rn["from"], let to = rn["to"] {

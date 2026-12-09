@@ -1,0 +1,11 @@
+--- tests/SubtitleTrackTests.swift	2026-12-09 03:47:18.771604387 +0000
++++ edited/track/SubtitleTrackTests.swift	2026-12-09 03:50:07.265967522 +0000
+@@ -10,7 +10,7 @@
+ 
+ @main
+ struct SubtitleTrackTests {
+-    static var failures = 0
++    nonisolated(unsafe) static var failures = 0
+     static func check(_ cond: Bool, _ name: String) {
+         if cond { print("PASS: \(name)") } else { print("FAIL: \(name)"); failures += 1 }
+     }

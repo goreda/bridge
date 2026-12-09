@@ -1,0 +1,12 @@
+== LATEST
+patching file SubtitleSchedule.swift
+patching file SubtitlePlan.swift
+u/SubtitleSchedule.swift:1
+u/SubtitlePlan.swift:1
+== stack2
+patching file SubtitleSchedule.swift
+Hunk #1 succeeded at 145 (offset 104 lines).
+patching file SubtitlePlan.swift
+Hunk #1 succeeded at 347 (offset 5 lines).
+u/SubtitleSchedule.swift:1
+u/SubtitlePlan.swift:1

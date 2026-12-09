@@ -1,0 +1,14 @@
+s6 disjoint|10000|disjoint|10000|issueCount=0 (expected 0)|0.003s
+s6 disjoint|100000|disjoint|100000|issueCount=0 (expected 0)|0.028s
+s6 chain|10000|chain|10000|issueCount=19997|0.003s
+s6 chain|100000|chain|100000|issueCount=199997|0.027s
+s6 allovl|10000|allovl|10000|issueCount=49995000 (n(n-1)/2 = 49995000)|0.002s
+s6 allovl|100000|allovl|100000|issueCount=4999950000 (n(n-1)/2 = 4999950000)|0.014s
+s6 nested|10000|nested|10000|issueCount=49995000 (n(n-1)/2 = 49995000)|0.003s
+s6 nested|100000|nested|100000|issueCount=4999950000 (n(n-1)/2 = 4999950000)|0.023s
+s6 nan|10000|nan|10000|issueCount=0 (expected 0)|0.000s
+s6 nan|100000|nan|100000|issueCount=0 (expected 0)|0.001s
+s6 invfail|10000|invfail|10000|issueCount=0 (expected 0)|0.002s
+s6 invfail|100000|invfail|100000|issueCount=0 (expected 0)|0.014s
+s6 zerolen|10000|zerolen|10000|issueCount=9999|0.003s
+s6 zerolen|100000|zerolen|100000|issueCount=99999|0.027s

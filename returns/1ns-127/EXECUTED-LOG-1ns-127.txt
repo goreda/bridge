@@ -1,0 +1,8 @@
+1ns-127 EXECUTED LOG (bridge main dbbdfd7c, Ubuntu x86_64, Swift NOT_RUN)
+1. sha256sum -c returns/in2-90/SHA256SUMS -> 0 non-OK. sha256sum in2-65 EmbeddedCuePacket prefix 11a30b20bb43 (matches report).
+2. /tmp/p117/w90: fwd = 13 base files + patch -p1 STACK.diff -> 14 files, diff -r == stack/ (FWD_CMP_OK); fwd/EmbeddedCuePacket.swift cmp == returns/in2-86/after/EmbeddedCuePacket.swift (NOT the in2-65 file). rev = stack/ + patch -R -p1 -> 13 files, each cmp == base/, EmbeddedCuePacket removed.
+3. Replay: 9 steps per stack90.sh on base + in2-65 file (in2-67, 68, sed -n 1,33p in2-69/FIXES.diff, 70, 72, 74, 80, 83, 86): all exit 0, no fuzz/offset/reject strings in output; final diff -r == stack/ (replay==stack).
+4. Conflict: base SubtitleSchedule.swift + in2-69 R8 hunks (sed -n 34,$p) exit 0; patch --dry-run in2-83/FIXES.diff -> "Hunk #1 FAILED at 12. 1 out of 1 hunk FAILED", exit 1; wording matches logs/in2-69-vs-in2-83-conflict.txt.
+5. Log reads out/: t866/t865 TOTAL PASS 54 FAIL 0; t69sched6/t69sched5 TOTAL PASS 17 FAIL 7 (g3,g4,g5,g6,g8,g9,g10); t69sched_nocap6 TOTAL PASS 24 FAIL 0; t69srt6 TOTAL PASS 22 FAIL 2 (a4b, a4c); t67dec6 158/0.
+6. cmp/: SUMMARY.txt read; p76-vs-in2-80after-s6.diff = 4 added rows T01..T04 only; t80-vs-in2-80-s6.diff = c1-c4 PASS->SKIP rows; p86AFTER and t80SETDELAY 0 diffs both modes.
+NOT_RUN: swiftc, builds, tests, Darwin; in2-82 converter patch (other package, CFFmpeg stub) not re-checked.

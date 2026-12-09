@@ -1,0 +1,11 @@
+--- a/SubtitleSchedule.swift	2026-12-09 03:43:48.707030964 +0000
++++ b/SubtitleSchedule.swift	2026-12-09 03:43:50.444911484 +0000
+@@ -41,7 +41,7 @@
+     /// not a model one).
+     public func activeCue(at t: Double) -> SubtitleCue? {
+         var best: SubtitleCue? = nil
+-        for cue in cues where cue.contains(seconds: t) {
++        for cue in cues where cue.contains(seconds: t) && !cue.lines.isEmpty {
+             if best == nil || cue.startSeconds > best!.startSeconds { best = cue }
+         }
+         return best

@@ -1,0 +1,18 @@
+E01 | VTT parse, timing line then end of file (empty payload) | load ok cues=1 lines=[] count=0
+E01b | empty payload cue followed by a blank line and a text cue | cues=2 lines=[[], ["hello"]]
+E02 | SubtitleCue.text for lines [] / [""] / ["a",""] | []->'' [""]->'' [a,""]->'a
+'
+E03 | contentID of one cue, lines [] vs [""] vs ["x"] vs ["",""] (reader: SubtitlePlan.swift:171) | all four distinct=true [] vs [""] equal=false
+E04 | contentID is stable for a track with an empty cue | stable=true
+E05 | SubtitlePlan init with one empty cue | findings=[] scheduleIssues=0 cues=1
+E06 | overlay at 0.5 | not .cue
+E07 | overlay at 5 (outside) | .empty
+E08 | overlay at 3: text cue 1 (0..10) and empty cue 2 (2..4) both cover | winner index=1 lines=["visible text"] suppressed=[] scheduleIssues=[GorAVSubtitles.SubtitleSchedule.Issue.overlap(index: 2, previous: 1)]
+E09 | overlay at 5 (empty cue over) | winner index=1 lines=["visible text"]
+E10 | SubtitleSchedule.activeCue at 3 and 5 for the same cues | at3=1 ["visible text"] at5=1 ["visible text"]
+E11 | controller activeCue / activeCueIdentity at 0.5 | cue.lines=nil identity=nil
+E12 | producer.sample at 0.5 then consumer.consume | no batch
+E13 | sample at 5 | no batch
+E14 | SubtitlePlanProducer.makePlan then updateTrack to the same cue with lines [""] | gen 1->2 contentIDChanged=true
+E15 | 20000 empty cues: contentID + schedule | issues=0 id=fbf6e13979d2dfcf elapsedUnder1s=true
+exit=0

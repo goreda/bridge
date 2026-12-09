@@ -1,0 +1,12 @@
+/tmp/work/in2-95/in2-95/tests/SubtitleControllerTests.swift:10:14: error: main actor-isolated var 'failures' can not be mutated from a nonisolated context
+ 5 | // secondary selection, per-slot delay, cue identity across seeks, reset.
+ 6 | 
+ 7 | var failures = 0
+   |     `- note: mutation of this var is only permitted within the actor
+ 8 | func check(_ name: String, _ ok: Bool) {
+   |      `- note: add '@MainActor' to make global function 'check' part of global actor 'MainActor'
+ 9 |     print((ok ? "PASS " : "FAIL ") + name)
+10 |     if !ok { failures += 1 }
+   |              `- error: main actor-isolated var 'failures' can not be mutated from a nonisolated context
+11 | }
+12 | 

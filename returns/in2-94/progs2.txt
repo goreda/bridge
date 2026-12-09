@@ -1,0 +1,11 @@
+tests83 /tmp/bridge-new/returns/in2-83/tests83.swift -DAFTER
+tests89 /tmp/bridge-new/returns/in2-89/tests89.swift
+gen85 /tmp/bridge-new/returns/in2-89/gen85.swift
+gen88 /tmp/bridge-new/returns/in2-89/gen88.swift
+cid89 /tmp/bridge-new/returns/in2-89/cid89.swift
+probes81 /tmp/bridge-new/returns/in2-89/probes81.swift
+probes91 /tmp/bridge-new/returns/in2-91/probes91.swift -DCOUNT
+diff91 /tmp/bridge-new/returns/in2-91/diff91.swift
+cnt91 /tmp/bridge-new/returns/in2-91/cnt91.swift
+tests83_91copy /tmp/bridge-new/returns/in2-91/tests83.swift -DAFTER
+probe92 /tmp/bridge-new/returns/in2-92/probe92.swift

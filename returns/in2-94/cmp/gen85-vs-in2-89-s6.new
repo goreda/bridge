@@ -1,0 +1,68 @@
+C01 | S | minimal: mm:ss.ttt timestamps, no hours | LOADS | spec: 4.1 timestamp (hours optional)
+C02 | S | hh:mm:ss.ttt timestamps, 2-digit hours | LOADS | spec: 4.1 timestamp
+C03 | S | 3-digit hours (two or more digits) | LOADS | spec: 4.1 timestamp
+C04 | S | UTF-8 BOM before WEBVTT | LOADS | spec: 4.1 file body item 1
+C05 | S | CRLF line terminators | LOADS | spec: 4.1 WebVTT line terminator
+C06 | S | CR-only line terminators | LOADS | spec: 4.1 WebVTT line terminator
+C07 | S | mixed CRLF, CR and LF (blank lines made of each) | LOADS | spec: 4.1 WebVTT line terminator
+C08 | S | text after WEBVTT separated by a space | LOADS | spec: 4.1 item 3
+C09 | S | text after WEBVTT separated by a tab | LOADS | spec: 4.1 item 3
+C10 | S | three line terminators after WEBVTT (two or more) | LOADS | spec: 4.1 item 4
+C11 | S | no line terminator after the last cue text | LOADS | spec: 4.1 items 7-8 (zero or more)
+C12 | S | several blank lines between cues | LOADS | spec: 4.1 item 7 (one or more terminators)
+C13 | S | cue identifiers (plain words) | LOADS | spec: 4.1 cue identifier; 1.4 example
+C14 | S | cue identifier with spaces and non-ASCII | LOADS | spec: 1.4 example 'credit de transcription'
+C15 | S | numeric cue identifiers | LOADS | spec: 1.4 example '123'
+C16 | S | cue identifier containing a colon | LOADS | spec: 4.1 cue identifier (any chars except -->)
+C17 | S | NOTE block between cues (one line) | LOADS | spec: 4.1 comment block; 1.5 example
+C18 | S | NOTE block, multi-line, before the first cue | LOADS | spec: 1.5 example
+C19 | S | NOTE alone on its line | LOADS | spec: 4.1 comment block
+C20 | S | NOTE at end of file | LOADS | spec: 1.5 example 'NOTE end of file'
+C21 | S | NOTE followed by a tab and text | LOADS | spec: 4.1 comment block
+C22 | S | STYLE block before the first cue | LOADS | spec: 4.1 style block; 1.3 example
+C23 | S | STYLE, NOTE, STYLE in a row before cues | LOADS | spec: 1.3 example
+C24 | S | 'STYLE ' (keyword followed by a space) | LOADS | spec: 4.1 style block item 2 (zero or more spaces/tabs)
+C25 | S | 'STYLE' then a tab | LOADS | spec: 4.1 style block item 2
+C26 | S | REGION blocks (two, spec example fred and bill) | LOADS | spec: 4.1 region block; 1.4 example
+C27 | S | 'REGION ' (keyword followed by a space) | LOADS | spec: 4.1 region block item 2
+C28 | S | REGION with only an id | LOADS | spec: 4.1 region settings list
+C29 | S | cue settings from the spec example (position, line-left, align, size) | LOADS | spec: 1.4 example
+C30 | S | vertical:rl and vertical:lr | LOADS | spec: 4.1 settings; 1.4
+C31 | S | line as a number and as a percentage | LOADS | spec: 4.1 settings
+C32 | S | line with alignment (line:50%,start) | LOADS | spec: 4.1 settings
+C33 | S | align values start, center, end, left, right | LOADS | spec: 4.1 settings; 1.4
+C34 | S | settings in any order, several spaces and tabs between | LOADS | spec: 4.1 settings list
+C35 | S | several spaces/tabs around --> | LOADS | spec: 4.1 cue timings items 2 and 4
+C36 | S | unknown cue setting name (syntax allows any name:value) | LOADS | spec: 4.1 cue setting name/value
+C37 | S | decimal percentage (size:33.5%) | LOADS | spec: 4.1 percentage
+C38 | S | multi-line cue payload | LOADS | spec: 1.2 example
+C39 | S | voice spans, classes, italic, lang (spec examples) | LOADS | spec: 1.4 examples
+C40 | S | bold tag in cue text | LOADS | spec: 1.3 example '<b>world</b>'
+C41 | S | overlapping cues | LOADS | spec: 4.1 'different cues can overlap'
+C42 | S | equal start times (>= previous start) | LOADS | spec: 4.1 cue timings item 1
+C43 | S | chapters: identifiers with spaces, plain text payload | LOADS | spec: 1.6 example
+C44 | S | metadata cue with a JSON payload | LOADS | spec: 1.7 example
+C45 | S | non-ASCII cue text (Turkish, emoji, em dash) | LOADS | spec: 4.1 (UTF-8)
+C46 | S | two NOTE blocks in a row before the first cue | LOADS | spec: 4.1 items 4-7
+C47 | S | millisecond values 000, 001, 999 | LOADS | spec: 4.1 timestamp
+C48 | S | CRLF with a BOM and a STYLE and a REGION block | LOADS | spec: 4.1 combined
+N01 | N | 1-digit hours (1:00:01.000) | REFUSED badTimestamp(line: 3) | spec: 4.1 timestamp requires two or more digits
+N02 | N | cue starts out of order (start earlier than the previous cue) | LOADS | spec: 4.1 cue timings item 1 (must be >=)
+N03 | N | header metadata line right after WEBVTT (Kind: captions) with no blank line before it | LOADS | spec: 4.1 item 4 wants two terminators
+N04 | N | trailing spaces after the timing line | LOADS | spec: 4.1 cue timings (no trailing space in grammar)
+N05 | N | no blank line between the WEBVTT line and the first cue | REFUSED badHeader(line: 2) | spec: 4.1 item 4
+N06 | N | no blank line between two cues | REFUSED textContainsArrow(line: 5) | spec: 4.1 cue block / item 7
+N07 | N | end time equal to start time | REFUSED endNotAfterStart(line: 3) | spec: 4.1 cue timings item 5 (must be >)
+N08 | N | STYLE block after the first cue | REFUSED misplacedBlock(line: 12) | spec: 4.1 file body order
+N09 | N | percentage over 100 (size:150%) | REFUSED badSetting(line: 3) | spec: 4.1 percentage range 0..100
+U06 | U | align:middle (a value outside the parser's list) | REFUSED badSetting(line: 3) | spec: settings values not retrievable
+U07 | U | size:100 (no percent sign) | REFUSED badSetting(line: 3) | spec: settings values not retrievable
+U01 | U | cue with an empty payload (timing line then blank line) | LOADS | spec: silent in the text read
+U02 | U | entity in cue text (&amp; &lt; &nbsp;) | LOADS | spec: cue-text syntax section not retrievable
+U03 | U | timestamp tag inside cue text (<00:01.500>) | LOADS | spec: cue-text syntax section not retrievable
+U04 | U | ruby tags in cue text | LOADS | spec: cue-text syntax section not retrievable
+U05 | U | cue text with leading and trailing spaces | LOADS | spec: silent in the text read
+FILES=64
+group S: LOADS=48
+group N: LOADS=3 REFUSED=6
+group U: LOADS=5 REFUSED=2

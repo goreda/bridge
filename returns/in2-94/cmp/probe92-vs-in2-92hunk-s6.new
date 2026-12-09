@@ -1,0 +1,40 @@
+G01 | LOAD | cues=1 regions=1{id=r1 w=40.0 l=3 ra=0.0,100.0 va=10.0,90.0 up=true} cueRegion=["-"] lines=[1]
+G02 | LOAD | cues=1 regions=1{id=r1 w=- l=0 ra=- va=- up=false} cueRegion=["-"] lines=[1]
+G03 | LOAD | cues=1 regions=1{id=r1 w=- l=3 ra=- va=- up=false} cueRegion=["-"] lines=[1]
+G04 | REFUSE | badRegion(line: 4)
+G05 | LOAD | cues=1 regions=1{id=r1 w=40.0 l=3 ra=- va=- up=false} cueRegion=["-"] lines=[1]
+G06 | LOAD | cues=1 regions=1{id=r1 w=40.0 l=3 ra=- va=- up=false} cueRegion=["-"] lines=[1]
+G07 | LOAD | cues=1 regions=1{id=r1 w=- l=- ra=- va=- up=false} cueRegion=["-"] lines=[1]
+G08 | LOAD | cues=1 regions=1{id=r1 w=40.0 l=- ra=- va=- up=false} cueRegion=["-"] lines=[1]
+G09 | LOAD | cues=1 regions=1{id=r1 w=100.0 l=- ra=0.0,0.5 va=100.0,40.0 up=false} cueRegion=["-"] lines=[1]
+G10 | LOAD | cues=1 regions=1{id=r1 w=- l=- ra=- va=- up=false} cueRegion=["-"] lines=[1]
+G11 | LOAD | cues=1 regions=1{id=ré:2 w=- l=- ra=- va=- up=false} cueRegion=["-"] lines=[1]
+G12 | LOAD | cues=1 regions=1{id=r1 w=40.0 l=- ra=- va=- up=false} cueRegion=["r1"] lines=[1]
+G14 | REFUSE | badRegion(line: 4)
+G15 | REFUSE | badRegion(line: 4)
+G16 | REFUSE | badRegion(line: 4)
+G17 | REFUSE | badRegion(line: 4)
+G18 | REFUSE | badRegion(line: 4)
+G19 | REFUSE | badRegion(line: 4)
+G20 | REFUSE | badRegion(line: 4)
+G21 | REFUSE | badRegion(line: 6)
+G22 | REFUSE | badRegion(line: 3)
+G23 | REFUSE | badRegion(line: 3)
+G24 | REFUSE | badRegion(line: 4)
+G25 | REFUSE | badRegion(line: 4)
+G26 | REFUSE | badRegion(line: 4)
+G27 | REFUSE | badRegion(line: 3)
+G28 | REFUSE | unknownRegion(line: 3)
+G29 | REFUSE | misplacedBlock(line: 6)
+T01 | LOAD | cues=1 regions=0 cueRegion=["-"] lines=[1]
+T02 | LOAD | cues=1 regions=0 cueRegion=["-"] lines=[1]
+T03 | LOAD | cues=1 regions=0 cueRegion=["-"] lines=[1]
+T04 | LOAD | cues=1 regions=0 cueRegion=["-"] lines=[1]
+T05 | LOAD | cues=1 regions=0 cueRegion=["-"] lines=[1]
+T06 | LOAD | cues=1 regions=0 cueRegion=["-"] lines=[1]
+T07 | LOAD | cues=1 regions=0 cueRegion=["-"] lines=[4]
+T08 | LOAD | cues=1 regions=0 cueRegion=["-"] lines=[3]
+T09 | LOAD | cues=1 regions=0 cueRegion=["-"] lines=[1]
+T10 | REFUSE | textContainsArrow(line: 5)
+T11 | REFUSE | lineTooLong(line: 4, limit: 65536)
+T12 | LOAD | cues=1 regions=0 cueRegion=["-"] lines=[1]

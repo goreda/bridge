@@ -1,0 +1,20 @@
+--- tests/SubtitleControllerTests.swift	2026-12-09 03:47:18.771570753 +0000
++++ edited/ctl/SubtitleControllerTests.swift	2026-12-09 03:50:07.516762206 +0000
+@@ -4,7 +4,7 @@
+ // R7 (arch-195b) witness: external subtitle auto-load discovery, primary/
+ // secondary selection, per-slot delay, cue identity across seeks, reset.
+ 
+-var failures = 0
++nonisolated(unsafe) var failures = 0
+ func check(_ name: String, _ ok: Bool) {
+     print((ok ? "PASS " : "FAIL ") + name)
+     if !ok { failures += 1 }
+@@ -40,7 +40,7 @@
+ check("A5 ssa normalizes to ass format", SubtitleAutoLoad.discover(forVideoPath: video).allSatisfy { $0.format != "ssa" })
+ 
+ // B-series: selection, delay, identity across seeks, reset
+-var ctl = SubtitleController()
++nonisolated(unsafe) var ctl = SubtitleController()
+ let track = try! SubtitleTrack.load(path: dir + "/movie.srt")
+ ctl.selectPrimary(track)
+ check("B1 primary cue at 2s", ctl.activeCue(at: 2.0, slot: .primary)?.text == "Hello")

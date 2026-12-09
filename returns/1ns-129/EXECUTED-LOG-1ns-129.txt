@@ -1,0 +1,8 @@
+1ns-129 EXECUTED LOG (bridge main dbbdfd7c, Ubuntu x86_64, Swift NOT_RUN)
+1. sha256sum -c returns/in2-93/SHA256SUMS -> 0 non-OK. cmp presenter/before/MetalPresenter.swift == snapshots/LATEST/archive/gor/Packages/gorav/Sources/GorAVMetalPresenter/core/MetalPresenter.swift (also == 2ddfc14e, a8153e1a archive copies).
+2. /tmp/p117/w93: PRESENTER-PROPOSED.diff forward -> cmp == presenter/after/ (FWD_OK); reverse -> cmp == before/ (REV_OK). Also applied to snapshots/LATEST/gorav/Sources/.../MetalPresenter.swift: clean (context :57-60 identical there).
+3. Grep over module-src-LATEST-plus-in2-89-VTT/*.swift: '\.lines' hits SubtitleCue:21, SubtitlePlan:171, VTTParser:93/396 (Region), comment :359; bare 'lines' in SubtitleCue.swift (:11,:17,:21,:26 text getter); '\.text' only VTTError name; 'SubtitlePlanContentID.compute' at SubtitlePlan:134,:286, SubtitleController:42,:49; sidecar files clean.
+4. Code reads: presenter/before :84-100 (configureCue, displayCues), :122-132 (layout guard, all-or-nothing return nil); SubtitlePlan.swift:330-350 (overlay + tie-rule comment); SubtitleSchedule.swift:141-152 (activeCue); SubtitleController.swift:80-99; SubtitleCue.swift:11-30.
+5. Probe rows: grep E06..E10 probes93-out-swift6.txt (quoted in report); cmp probes93-out-swift5 == swift6.
+6. Presenter duplication: wc -l 662 (LATEST/gorav) vs 1461 (archive); grep displayCues/background in the LATEST/gorav copy (:57-60, :51-52).
+NOT_RUN: swiftc, AppKit, macOS, on-screen checks.

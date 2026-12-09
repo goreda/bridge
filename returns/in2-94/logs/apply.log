@@ -1,0 +1,9 @@
+=== 1 in2-89 VTT 3 hunks (/tmp/bridge-new/returns/in2-89/FIXES.diff)
+patching file VTTParser.swift
+exit=0
+=== 2 in2-91 sweep edge cases (Int.max guard, issueCount) (/tmp/bridge-new/returns/in2-91/FIXES.diff)
+patching file SubtitleSchedule.swift
+exit=0
+=== 3 in2-92 lines:0 (/tmp/bridge-new/returns/in2-92/FIXES-92.diff)
+patching file VTTParser.swift
+exit=0
