@@ -1,0 +1,6 @@
+1ns-124 EXECUTED LOG (bridge main 4cc3acd6, Ubuntu x86_64, Swift NOT_RUN)
+1. sha256sum -c returns/in2-89/SHA256SUMS -> 0 non-OK. cmp before/VTTParser.swift == snapshots/LATEST/gorav/Sources/GorAVSubtitles/VTTParser.swift.
+2. /tmp/p117/w89: h1/h2/h3 forward -> cmp == hunks/VTTParser.h{1,2,3}.swift; reverse -> cmp == before/. h1+h2+h3 sequence -> cmp == after/ (SEQ_OK). FIXES.diff fwd/rev cmp OK.
+3. Code read after/VTTParser.swift: :155-203 (block loop, head = block[0], STYLE/REGION checks, textLines, cue append), :320-345 (parseSettings: kv guard, six-name continue, seen.insert order), :250-254 (isKeyword).
+4. Log recounts out/: diff gen85-before-s6 vs gen85-all-s6 (C24,C25,C27,C36,U01 only), gen88 (M46,M50 only), probes81 (V10,V28 only); wc -l 68/68, 56/56, 122/122. cmp s5 == s6 for gen85/gen88/probes81/in2-67/tests89/cid-g85/cid-g88, before and all. diff in2-67-before-s6 == in2-67-all-s6. tests89-all-s6: 42 PASS 0 FAIL, SUMMARY lines as quoted. cid diffs: gen85 5 rows, gen88 2 rows, ids as quoted.
+NOT_RUN: swiftc, tests, Darwin, downstream consumers of an empty cue.

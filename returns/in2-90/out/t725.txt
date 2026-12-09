@@ -1,0 +1,23 @@
+PASS in2-72 (c1) two blocks both numbered 7 parse as indices [1, 2]
+PASS in2-72 (c2) trace at 1.5: A appears as cue 1
+PASS in2-72 (c3) trace at 5.5: A leaves and B appears as cue 2 (before: nothing, B never appeared)
+PASS in2-72 (c4) trace at 7.0: B leaves
+PASS in2-72 (o1) numbered 3, 1, 2 in time order: indices [1, 2, 3]
+PASS in2-72 (o2) numbered 3, 1, 2: schedule reports no issue, three transitions pair up
+PASS in2-72 (o3) cues out of TIME order keep file order, indices [1, 2], schedule reports outOfOrder(2)
+PASS in2-72 (v1) overlapping blocks both numbered 7: indices [1, 2], one overlap issue (2 over 1)
+PASS in2-72 (v2) overlapping repeat: A at 1.5, B replaces A at 3.5 (later start wins), B leaves at 6.5
+PASS in2-72 (n1) normal file numbered 1..3: indices [1, 2, 3] (no change)
+PASS in2-72 (n2) normal file: times and lines unchanged
+PASS in2-72 (n3) CHANGED: file numbered 5, 6, 7: indices become [1, 2, 3]
+PASS in2-72 (n4) file numbered 5, 6, 7 gives the same cues as 1, 2, 3, so the same plan contentID (CHANGED: before the ids differed)
+PASS in2-72 (n5) a huge file number (up to Int.max) is accepted and replaced by the counter
+PASS in2-72 (n6) a non-numeric number line is still refused (badIndex)
+PASS in2-72 (n7) '0' is still refused (badIndex, the number must be positive)
+PASS in2-72 (n8) R7 still applies: number + timing inside text is refused
+PASS in2-72 (n9) the file's number is kept nowhere else: SubtitleCue has only index, start, end, lines, styleName
+PASS in2-72 (n10) CRLF and BOM files count the same way: [1, 2]
+PASS in2-72 (p1) a repeated file number gives no duplicateCueIndices finding in SubtitlePlan
+TOTAL PASS 20 FAIL 0
+ALL PASS
+exit=0

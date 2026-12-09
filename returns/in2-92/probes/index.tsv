@@ -1,0 +1,40 @@
+G01	V	region with all six settings
+G02	V	lines:0 (one or more ASCII digits, syntax-valid)
+G03	V	lines:00003 leading zeros
+G04	V	lines with 20 digits (fits no Int)
+G05	V	settings on separate lines of one block
+G06	V	settings separated by tabs
+G07	V	REGION header followed by spaces and a tab
+G08	V	region block with CRLF line ends
+G09	V	percentages 0%, 100%, 0.5%, 100.0%, 00040%
+G10	V	id only
+G11	V	id containing a colon, non-ASCII
+G12	V	cue uses the region by id
+G14	I	width:100.5% (out of range, algorithm ignores)
+G15	I	unknown region setting name (algorithm ignores)
+G16	I	duplicate region setting, last wins in the algorithm
+G17	I	region setting without a colon (algorithm skips)
+G18	I	empty value width: (colon last, algorithm skips)
+G19	I	scroll:down (algorithm ignores)
+G20	I	regionanchor with one percentage (algorithm ignores)
+G21	I	duplicate region id (later definition replaces in the algorithm)
+G22	I	region block without an id setting (empty identifier in the algorithm)
+G23	I	REGION header alone, no settings line
+G24	I	upper-case setting name ID:r1 (case-sensitive, unknown)
+G25	I	lines:+3 and lines:3.5 (not ASCII digits only, algorithm skips)
+G26	I	percentage .5% and 5.% (not WebVTT percentages)
+G27	I	id containing -->
+G28	I	cue refers to an undefined region id (6.3 tolerates)
+G29	I	REGION block after the first cue (not a region in the algorithm)
+T01	V	cue text with c, i, b, u, v, lang, ruby, rt tags
+T02	V	unknown tag, unclosed tags, stray end tags
+T03	V	timestamp tags, one valid, one invalid
+T04	V	character references and a lone ampersand and less-than
+T05	V	payload that is only tags
+T06	V	voice tag without annotation, class with empty names
+T07	V	payload line that starts with NOTE, STYLE, REGION, WEBVTT
+T08	V	whitespace-only payload line (not a blank line)
+T09	V	payload with U+0000, U+2028, U+00A0
+T10	I	payload line containing --> (algorithm: ends the cue)
+T11	P	payload line of 65537 scalars (parser limit maxLineScalars 65536)
+T12	V	payload line of exactly 65536 scalars

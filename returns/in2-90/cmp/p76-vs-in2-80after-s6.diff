@@ -1,0 +1,5 @@
+89a90,93
+> T|T01 | schedule n=3000 overlapping all | issues=10000 | 0.001s
+> T|T02 | plan overlay with 3000 covering cues x200 | supp=2999 | 0.018s
+> T|T03 | contentID of 1 cue with 10 MB line | 8e7440a48c33ecaf | 0.129s
+> T|T04 | Dictionary(grouping) duplicate check, 200000 distinct indices (plan init, schedule excluded impossible) | skipped: covered by B02 | 0.000s

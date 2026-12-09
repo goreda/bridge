@@ -1,0 +1,8 @@
+lists=13003 kinds=ascending:3000,duplicate-index-equal:1,empty:1,grid:6000,large:1000,nested:1500,reversed:1500,single:1
+lists with a NaN time=4554, lists with at least one issue=12367
+lists whose old issue list exceeds the default cap 10000: 107; lists at or below the cap: 12896, of which differ from old (content or order): 0
+default-cap differences vs old.prefix(10000) incl. truncated flag = 0
+capped runs=103388 (truncated outcomes seen=71313), differences from old.prefix(cap) = 0
+300 all-overlap: old issues=44850 new issues=10000 truncated=true equal-to-old.prefix(10000)=true
+activeCue vs brute force: runs=41000 differences=0
+exit=0
