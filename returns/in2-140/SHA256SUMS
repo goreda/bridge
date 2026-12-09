@@ -1,0 +1,6 @@
+fd44dec05e646e3460daed7f31299cdab89071f89c7e2fda79b0a2314bd68bc3  ./REPORT.md
+4255ff846e8da6b63d6ddebf569165932e2df9feb96a131d3bbe0bb50d1f4b9b  ./SEEKTARGET-LOG.txt
+8d9e190b4e9ad19986096dfd2167e16bb10ae97a2e6f58effa9f373a747c6139  ./new-files/Sources/GorAVCore/SeekTarget.swift
+52eef4fff7723f4b874fdfbeb5e4409a68c1557cd1dd6a1b31d6df3d8e271697  ./new-files/Sources/seek-target-tests/main.swift
+24eedee8eee4d194ab06044e34848fbba6aedd8d58c705cd897e1fdf43f24fab  ./patches/GorAVEmbeddedSession.diff
+0200d9de78e9ec6bca22d330d96e51f5a78e10ffce8261b8452644c7655e98ae  ./patches/Package.diff

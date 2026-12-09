@@ -1,0 +1,1 @@
+1ns-167 returns-1ns-167.tgz 6,774 B sha256 c4993263... equals the page entry (G1163); SHA256SUMS by the desk: all OK; secret scan clean. Swift not built by the desk.

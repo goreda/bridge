@@ -1,0 +1,8 @@
+EXECUTED-LOG 1ns-168 (text-level; no Swift toolchain on this machine)
+EXECUTED: read card + returns/in2-56 (PresentSampler.swift, main.swift, logs); 19 checks enumerated.
+EXECUTED: dependency check: PresentSampler.swift touches GorAVLogLines only (P95Window, presentLine).
+EXECUTED: cp PresentSampler.swift + GorAVLogLines.swift verbatim; GorAVLogLines sha256 9189f43f... matches the in2-56 pinned input.
+EXECUTED: wrote PresentSamplerPortChecks.swift (19 check() calls, one per original).
+EXECUTED: one-line insert into open-url-tests-main.swift; tail verified.
+NOT_RUN: swift build/test (prerequisite: Swift toolchain).
+NOT_RUN: gorav main 81400b46 (private architect read).
