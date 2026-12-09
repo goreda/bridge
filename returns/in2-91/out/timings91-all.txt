@@ -1,0 +1,12 @@
+s6 T|B01 | SubtitleSchedule(cues:) n=20000 disjoint | issues=0 | 0.000s
+s6 T|B01 | SubtitleSchedule(cues:) n=40000 disjoint | issues=0 | 0.001s
+s6 T|B01 | SubtitleSchedule(cues:) n=100000 disjoint | issues=0 | 0.002s
+s6 T|B04 | SubtitleSchedule(cues:) n=100000 chain (each cue overlaps its 2 neighbours before it) | issues=10000 | 0.002s
+s6 T|B03 | after: n=8000 ALL overlapping, default cap | issues=10000 truncated=true first=overlap(index: 2, previous: 1) | 0.001s
+s6 T|B03 | after: n=100000 ALL overlapping, default cap | issues=10000 truncated=true first=overlap(index: 2, previous: 1) | 0.003s
+s5 T|B01 | SubtitleSchedule(cues:) n=20000 disjoint | issues=0 | 0.000s
+s5 T|B01 | SubtitleSchedule(cues:) n=40000 disjoint | issues=0 | 0.001s
+s5 T|B01 | SubtitleSchedule(cues:) n=100000 disjoint | issues=0 | 0.002s
+s5 T|B04 | SubtitleSchedule(cues:) n=100000 chain (each cue overlaps its 2 neighbours before it) | issues=10000 | 0.002s
+s5 T|B03 | after: n=8000 ALL overlapping, default cap | issues=10000 truncated=true first=overlap(index: 2, previous: 1) | 0.001s
+s5 T|B03 | after: n=100000 ALL overlapping, default cap | issues=10000 truncated=true first=overlap(index: 2, previous: 1) | 0.003s

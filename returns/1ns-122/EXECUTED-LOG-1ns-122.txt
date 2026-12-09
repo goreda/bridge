@@ -1,0 +1,8 @@
+1ns-122 EXECUTED LOG (bridge main c9208456, Ubuntu x86_64, Swift NOT_RUN)
+1. sha256sum -c returns/in2-86/SHA256SUMS, returns/in2-87/SHA256SUMS -> 0 non-OK each. cmp in2-86/before/EmbeddedCuePacket.swift == returns/in2-67/EmbeddedCuePacket.swift.
+2. patch -p1 forward on a copy in /tmp/p117/w86 -> cmp == after/ (FWD_OK); patch -R -p1 -> cmp == before/ (REV_OK).
+3. Read after/EmbeddedCuePacket.swift:53-69 (decode, identityCounter, resetIdentityCounter) and the guards in cues() (:38-41) and parse() (:71-81) for the empty/NaN/failed-packet hand analysis.
+4. Row checks: grep 06/09/12a/12b in out/probes-before-s6.txt and out/probes-after-s6.txt (all three codecs; contents quoted in the report); tail of tests86-s6/s5 (54 PASS 0 FAIL each); sorted diff of in2-67-before-s6 vs in2-67-after-s6 -> empty.
+5. in2-87: out/table.txt vs the report table (cell-for-cell; CRASH renamed OOM); spot greps out/new-s6.txt (k140fail 9730/0.076s, late140fail 9870/0.084s), out/limit-sweep-s6.txt (k1000fail 0.010/0.068/0.550s; 499,500 uncapped), out/mem-allovl.txt (new 100k 23 MB).
+6. Old-side copy: t87.swift:5-15 read next to snapshots/LATEST/gorav/Sources/GorAVSubtitles/SubtitleSchedule.swift:20-36; semantic diff as reported.
+NOT_RUN: swiftc, any rerun, Darwin, session code.

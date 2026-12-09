@@ -1,0 +1,17 @@
+--- before/VTTParser.swift	2026-12-09 02:37:12.787229885 +0000
++++ hunks/VTTParser.h1.swift	2026-12-09 02:37:12.813168185 +0000
+@@ -169,12 +169,12 @@
+                 doc.skipped.append(SkippedBlock(kind: .note, line: startLine, lines: block))
+                 continue
+             }
+-            if head == "STYLE" {
++            if head.hasPrefix("STYLE") && head.dropFirst(5).allSatisfy({ $0 == " " || $0 == "\t" }) {
+                 if !doc.cues.isEmpty { throw VTTError.misplacedBlock(line: startLine) }
+                 doc.skipped.append(SkippedBlock(kind: .style, line: startLine, lines: block))
+                 continue
+             }
+-            if head == "REGION" {
++            if head.hasPrefix("REGION") && head.dropFirst(6).allSatisfy({ $0 == " " || $0 == "\t" }) {
+                 if !doc.cues.isEmpty { throw VTTError.misplacedBlock(line: startLine) }
+                 let r = try parseRegion(block, startLine: startLine)
+                 guard !regionIDs.contains(r.id) else { throw VTTError.badRegion(line: startLine) }

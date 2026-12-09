@@ -1,0 +1,7 @@
+1ns-121 EXECUTED LOG (bridge main 3b3b41bb, Ubuntu x86_64, Swift NOT_RUN)
+1. sha256sum -c returns/in2-84/SHA256SUMS and returns/in2-85/SHA256SUMS -> 0 non-OK each; all 11 src files per return match INPUT-SHA256S.txt pins; cmp in2-84 EmbeddedCuePacket.swift == returns/in2-67 copy; cmp in2-85 VTTParser.swift == snapshots/LATEST/gorav/Sources/GorAVSubtitles/VTTParser.swift.
+2. in2-84: EmbeddedCuePacket.swift :43/:46/:55/:58 grep-checked against the report; PROPOSED-NOT-APPLIED.diff applied with patch to a copy (/tmp/p117/w84): signature at :38 gains index: Int = 1, :43 uses it. Rows 06/09 hand-traced against the consumer stale fence (identity mismatch -> ignored).
+3. in2-85: VTTParser.swift:172/:177/:193/:329 grep-checked; out/results-swift6.txt rows C24/C25/C27/C36/U06/U07 read.
+4. W3C read: curl -sL https://www.w3.org/TR/webvtt1/ -> /tmp/webvtt.html (834,970 bytes, 2026-12-09). Sections extracted with python (tag strip + unescape): 4.1 style/region/cue block and cue-setting name/value and percentage definitions (html lines 2035-2160), 4.4 cue settings in full (2442-2779), 6.3 parse-the-cue-settings algorithm in full (3176-3560, incl. the size/align cases and the Next-setting default).
+5. Findings from the read: align values = start/center/end/left/right (no middle); percentage requires a literal % and range 0..100; unknown setting names are ignored by the algorithm (no error); style/region block grammar allows trailing spaces/tabs after the keyword.
+NOT_RUN: swiftc, probe reruns, private tree, other exporters.

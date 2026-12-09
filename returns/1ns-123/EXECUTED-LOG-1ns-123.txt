@@ -1,0 +1,7 @@
+1ns-123 EXECUTED LOG (bridge main c9208456, Ubuntu x86_64, Swift NOT_RUN)
+1. sha256sum -c returns/in2-88/SHA256SUMS -> 0 non-OK. sha256sum webvtt-index.bs -> prefix c1b23eaa5907909c (matches report), wc -l = 6317 (matches). cmp before/VTTParser.swift == returns/in2-85/src/VTTParser.swift.
+2. patch -p1 forward on a copy in /tmp/p117/w88 -> cmp == after/ (FWD_OK); patch -R -p1 -> cmp == before/ (REV_OK).
+3. Recount: awk last column of out/results88-swift6.txt -> 30 LOADS, 21 REFUSED (19 badSetting, 1 duplicateSetting, 1 unknownRegion), 51 M-rows total.
+4. Spec quotes (webvtt-index.bs line ranges read): 1500-1550 (REGION/STYLE block grammar + cue payload), 1624-1660 (settings list, setting name/value, percentage), 1698-1720 (caption/subtitle cue text, zero or more), 2160-2190 (align setting values), 2550-2700 (6.1 collect a WebVTT block: cue creation, cue text empty string), 2700-2790 (STYLE/REGION whitespace condition in parsing), 2790-2810 (block end: cue text = buffer, return cue), 3050-3078 (line branch), 3190-3334 (align branch, size branch, Next setting, timestamp).
+5. Code sites read in before/VTTParser.swift: :170-178 (STYLE/REGION head checks), :195-199 (missingText guard :197), :327-331 (six-name guard :329).
+NOT_RUN: swiftc, the proposed diff's effect runs (issuer's numbers taken as reported, logs not regenerated), 6.2, 6.4.

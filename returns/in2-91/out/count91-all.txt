@@ -1,0 +1,34 @@
+s6 disjoint|10000|issueCount=0 (expected 0)|0.002s
+s6 disjoint|100000|issueCount=0 (expected 0)|0.020s
+s6 chain|10000|issueCount=19997|0.003s
+s6 chain|100000|issueCount=199997|0.021s
+s6 allovl|10000|issueCount=49995000 (n(n-1)/2 = 49995000)|0.002s
+s6 allovl|100000|issueCount=4999950000 (n(n-1)/2 = 4999950000)|0.011s
+s6 nested|10000|issueCount=49995000 (n(n-1)/2 = 49995000)|0.002s
+s6 nested|100000|issueCount=4999950000 (n(n-1)/2 = 4999950000)|0.018s
+s6 nan|10000|issueCount=0 (expected 0)|0.000s
+s6 nan|100000|issueCount=0 (expected 0)|0.001s
+s6 invfail|10000|issueCount=0 (expected 0)|0.001s
+s6 invfail|100000|issueCount=0 (expected 0)|0.011s
+s6 zerolen|10000|issueCount=9999|0.002s
+s6 zerolen|100000|issueCount=99999|0.021s
+s6 chain|100000|issueLimit Int.max|issues=199997 truncated=false|0.005s
+s6 disjoint|100000|issueLimit Int.max|issues=0 truncated=false|0.001s
+s6 allovl|3000|issueLimit Int.max|issues=4498500 truncated=false|0.236s
+s5 disjoint|10000|issueCount=0 (expected 0)|0.002s
+s5 disjoint|100000|issueCount=0 (expected 0)|0.019s
+s5 chain|10000|issueCount=19997|0.002s
+s5 chain|100000|issueCount=199997|0.020s
+s5 allovl|10000|issueCount=49995000 (n(n-1)/2 = 49995000)|0.001s
+s5 allovl|100000|issueCount=4999950000 (n(n-1)/2 = 4999950000)|0.010s
+s5 nested|10000|issueCount=49995000 (n(n-1)/2 = 49995000)|0.002s
+s5 nested|100000|issueCount=4999950000 (n(n-1)/2 = 4999950000)|0.017s
+s5 nan|10000|issueCount=0 (expected 0)|0.000s
+s5 nan|100000|issueCount=0 (expected 0)|0.001s
+s5 invfail|10000|issueCount=0 (expected 0)|0.001s
+s5 invfail|100000|issueCount=0 (expected 0)|0.012s
+s5 zerolen|10000|issueCount=9999|0.002s
+s5 zerolen|100000|issueCount=99999|0.021s
+s5 chain|100000|issueLimit Int.max|issues=199997 truncated=false|0.005s
+s5 disjoint|100000|issueLimit Int.max|issues=0 truncated=false|0.001s
+s5 allovl|3000|issueLimit Int.max|issues=4498500 truncated=false|0.193s

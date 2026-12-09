@@ -1,0 +1,43 @@
+--- before/SubtitleSchedule.swift	2026-12-09 02:42:25.052498134 +0000
++++ hunks/SubtitleSchedule.h2.swift	2026-12-09 02:42:25.059728081 +0000
+@@ -102,6 +102,40 @@
+         self.issuesTruncated = truncated
+     }
+ 
++    /// Number of structural issues in the FULL list (the length `issues` has with
++    /// `issueLimit: Int.max`), counted without building it: out-of-order cues in
++    /// one pass, overlapping pairs by an offline Fenwick-tree count over the
++    /// same predicate (a.start < b.end && b.start < a.end), O(n log n) time and
++    /// O(n) memory whatever the number of pairs. Cues with a NaN time never overlap.
++    public var issueCount: Int {
++        var ooo = 0
++        var maxStart = -Double.infinity
++        for c in cues { if c.startSeconds < maxStart { ooo += 1 }; maxStart = max(maxStart, c.startSeconds) }
++        let valid = cues.filter { !$0.startSeconds.isNaN && !$0.endSeconds.isNaN }
++        if valid.isEmpty { return ooo }
++        // distinct sorted end values; rank = 1-based position
++        var vals = valid.map { $0.endSeconds }.sorted()
++        var w = 0
++        for v in vals where w == 0 || vals[w - 1] != v { vals[w] = v; w += 1 }
++        vals.removeLast(vals.count - w)
++        func countLE(_ x: Double) -> Int { var lo = 0, hi = vals.count; while lo < hi { let m = (lo + hi) / 2; if vals[m] <= x { lo = m + 1 } else { hi = m } }; return lo }
++        func rank(_ x: Double) -> Int { countLE(x) }          // x is one of vals, so this is its 1-based rank
++        var tree = [Int](repeating: 0, count: vals.count + 1)
++        func add(_ r: Int) { var i = r; while i <= vals.count { tree[i] += 1; i += i & -i } }
++        func prefix(_ r: Int) -> Int { var i = r, s = 0; while i > 0 { s += tree[i]; i -= i & -i }; return s }
++        let byStart = valid.sorted { $0.startSeconds < $1.startSeconds }
++        let byEnd = valid.sorted { $0.endSeconds < $1.endSeconds }
++        var p = 0, inserted = 0, ordered = 0, selfPairs = 0
++        for j in byEnd {
++            // insert every cue i with start_i < end_j
++            while p < byStart.count && byStart[p].startSeconds < j.endSeconds { add(rank(byStart[p].endSeconds)); inserted += 1; p += 1 }
++            // count inserted i with end_i > start_j
++            ordered += inserted - prefix(countLE(j.startSeconds))
++            if j.startSeconds < j.endSeconds { selfPairs += 1 }
++        }
++        return ooo + (ordered - selfPairs) / 2
++    }
++
+     /// The active cue with the LATEST start whose half-open interval holds t,
+     /// or nil. File order is irrelevant to the result (overlapping cues resolve
+     /// to the latest-starting one; stacked rendering is a presenter decision,
