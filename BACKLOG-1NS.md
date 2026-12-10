@@ -128,3 +128,31 @@ Three rules, standing, not notes.
 **3. A snapshot says whether it has been superseded, and silence is not currency.** `MAIN-SHA.txt` carries `supersedes` and `superseded by` lines. Do not read the absence of a `superseded by` line as proof a snapshot is current: the current one is the snapshot whose sha matches gorav main now, and that can be checked directly. Refreshes ride along with landings rather than getting their own commit, so a new directory name appears when main moves and the old one is superseded from that moment. **If the directory a round is cutting against is superseded mid-round, finish the round against the bytes it started with and say so in the round header** rather than switching bytes halfway.
 
 Snapshot in hand and verified 2026-12-11 01:50: `snapshots/main-bytes/gorav-0c01c0c7/`, gorav main `0c01c0c7036db3feaa9ea3bb3c93eb15f7806e71`, tar sha256 `26544e22433c455614907086d26df468ab557d29b015e84276340f33bf9691bb`, 184320 bytes, 17 files. Independently checked here: every file's bytes, sha256 and git blob sha1 in `FILES.tsv` recomputed from the snapshot's own files, 17 of 17 correct, and the file set and shas identical to the export list received by message. So rows 1 to 4 and 10 of the orders above can be cut from these bytes now; rows 5 to 9 still wait on the style/decoration model question, and the snapshot answers it too: the module at main carries no blur, gray, gauss, shadow or font-family field either.
+
+## Round 177 (2026-12-11 02:05): two cut, and the whole family accounted for row by row
+
+Cut from `snapshots/main-bytes/gorav-0c01c0c7/` (gorav main `0c01c0c7`), each header carrying the directory and the source file's blob sha256:
+
+- **rank 1 `CONF-global-sub-file-paths` cut as `1ns-237`** against `SubtitleAutoLoad.swift` sha256 `5a99db1d…`, not against `SubtitleSidecarPlan.swift` as the order said: that file is a selection policy whose own header states "no Foundation dependency, no file I/O, no discovery", it takes no configured path list and never sees a directory. The order's acceptance shape is unchanged, its file is corrected on the bytes.
+- **rank 2 `CONF-global-sub-auto` cut as `1ns-238`**, chained on 237 on the same file.
+
+Rank 3 `CONF-global-sub-fonts-dir` (`~~/fonts`) **is not a card and becomes a design order**. The order's own fallback applies: no file among the 17 carries `~~` expansion, a config dir, or a home-directory call, and the module's three file-touching seams (`SubtitleTrack.load`, `SubtitleSidecarSession`, `SubtitleAutoLoad.discover`) all take an already-built path and none takes a config root. Expanding `~~` is the config layer's job and the module should receive an absolute path; until someone owns that seam there is nothing to cut.
+
+Ranks 4 and 10 stay blocked, now with the reason read off the bytes rather than assumed. `CONF-global-sub-fix-timing` needs `CueTimingRefusal` and `SkippedCue`, and `PROP-sub` needs the three-case result with `.noActiveCue`; **none of those exist in main's `SubtitleCue.swift`** (sha256 `e17bdc50…`, 32 lines, a plain struct with `text` and `contains`). They exist only in 1ns-236's in-lab base `20add07a…` at :37 and :63. A card cut against main bytes would name symbols main does not have, so both are cut in the round 236 returns, not before.
+
+### The whole family, so nobody has to guess why the list is short
+
+Twenty-one `none` rows carry a `sub` id at LEDGER `defbb568`. Every one has a disposition:
+
+| Rows | Disposition |
+| --- | --- |
+| `sub-file-paths`, `sub-auto` | **cut this round** as 1ns-237 and 1ns-238 |
+| `sub-fix-timing`, `PROP-sub` | gated on 1ns-236's return (the refusal types do not exist at main) |
+| `sub-margin-x`, `sub-margin-y`, `sub-spacing` | gated on 1ns-233's typography chain: no margin or letter-spacing field exists in `SubtitleTypography.swift` at main |
+| `sub-border-size`, `sub-line-spacing` | not cards: implemented in the chained typography base `afe3a604` at :84 and :116, so the row moves to `source` when the chain lands |
+| `sub-blur`, `sub-gray`, `sub-gauss`, `sub-shadow-color`, `sub-shadow-offset`, `sub-font` | one design order, not six cards: the module carries no style/decoration model at main, so the question is whether the product has one and who owns it |
+| `sub-fonts-dir` | design order: no `~~` expansion seam in the module |
+| `subs-with-matching-audio` | not this lane: track selection, not the subtitle module |
+| `PROP-sub-pos`, `PROP-sub-scale`, `PROP-sub-start`, `PROP-sub-end` | already carried by cards 1ns-223/234/235; the LEDGER still says `none` because those are in the lab, not on main |
+
+So the subtitle module cannot supply ten cut-ready cards on its own at this moment, and it will not next round either: two rows are cut, two wait on 236, three wait on 233, and the rest are design orders, other lanes, or already implemented. **The next ten have to come from the playback/render lane** (`gorav-5d90e4a7-playback-render`: GorAVPlaybackCore 99 files, GorAVMetalPresenter 20), which needs the same treatment as the subtitle module just got: a main-bytes snapshot with `FILES.tsv`, then cards cut from it. That is an order for the next round, not a reason to idle: the desk reads that export and cuts from it.

@@ -538,7 +538,7 @@ Audit pass 3: 685 data rows, 9 columns, 0 duplicate ids, `receipt_scope` on 10 r
 
 Custody: audited for statement, not cleanliness. None of the nine records names the audio path, `PlaybackRegistry`, `AudioUnitSink` or any sink; `AudioUnitSink` drives `PlaybackRegistry.shared` at :166 with reserve :371, rollback to :417, register :424, tombstone :500/:1312, recovery :1468-:1473, teardown :1544/:1554. Every row is covered for the C-level decoder path only, and no passing harness run says anything about the audio lifetime path.
 
-Export verified rather than assumed: 17 files, 158369 bytes, every per-file sha256, byte size and line count matches the list, and tar and list agree in both directions. One discrepancy recorded rather than smoothed over: the list as received hashes to `3f494696…`, while the covering message gave `d44e151b…` for it; the content is consistent with the tarball, so the audit used the bytes it received.
+Export verified rather than assumed: 17 files, 158369 bytes, every per-file sha256, byte size and line count matches the list, and tar and list agree in both directions. One discrepancy recorded rather than smoothed over: the list as received hashes to `3f494696…`, while the covering message gave `d44e151b…` for it. Two identical contents cannot have two sha256 values, so one of the two hashes is wrong, and the way to settle it is to rebuild the content: the 17 files were re-derived from the tarball and every per-file sha256 matched, so the content checks out by re-derivation and the reported hash was wrong. That sentence would also have been true if the content had been wrong, which is the point of settling it that way rather than calling it moot.
 
 Bridge comparison, scoped to `Sources/GorAVSubtitles` paths (188 files): 8 identical, 7 older-only with copy counts, 2 absent; newest snapshot 13 files, 1 matches main, 4 main files missing from it. A basename-wide count gives 14/2/1, which answers a different question and is not wrong, just broader.
 
@@ -547,3 +547,20 @@ Rules written: base cited only as a pre-image file sha256 or the repo's main sha
 Snapshot on the bridge verified 01:50: `snapshots/main-bytes/gorav-0c01c0c7/` at gorav main `0c01c0c7`, tar sha256 `26544e22…91bb`, 184320 bytes, 17 files; every file's bytes, sha256 and git blob sha1 in `FILES.tsv` recomputed here, 17 of 17 correct, file set and shas identical to the export list received by message. The three ordered conditions are written into `BACKLOG-1NS.md` and `DESK-RULES.md` 15: a card is cut from a snapshot directory and its header names that directory plus the blob sha256 of its source file, the per-card archive is history and never a base, and a snapshot's `superseded by` line is evidence while its absence is not, with the mid-round rule that a round finishes on the bytes it started with and says so in the header. No card was cut in this round, so no supersession applies to it.
 
 **waiting on:** cutting rows 1-4 and 10 from the snapshot bytes; 1ns, six counted returns and parked 227 v2; in2, 185-190.
+
+## Round 177, 2026-12-11 02:05 +03: two cards cut from the snapshot bytes, three orders settled on evidence
+
+**Round header.** Base of this patch: **`4ab5ad3`, our origin/main** (rounds 175 and 176 landed there; this patch carries round 177 only). Cards cut against **`snapshots/main-bytes/gorav-0c01c0c7/`**, gorav main `0c01c0c7`. Deleted lines in this patch: **1**, and it is the sentence in the round-176 section that called the list-sha mismatch moot: it is rewritten to say the content checks out by re-derivation and the reported hash was wrong. Nothing else is removed.
+
+Cut, each header carrying the snapshot directory and the source file's blob sha256:
+
+- **1ns-237 = `CONF-global-sub-file-paths`**, against `SubtitleAutoLoad.swift` sha256 `5a99db1d…`, 10 checks, expected `ALL_CHECKS_PASS n=10`, base run red naming `searchDirectories`.
+- **1ns-238 = `CONF-global-sub-auto`**, same file, chained on 237, 12 checks, expected `n=12`, base run red naming `SubtitleAutoLoadMode`.
+
+One order corrected on the bytes: rank 1 said to cut against `SubtitleSidecarPlan.swift`, which is a selection policy over candidates with "no file I/O, no discovery" in its own header and no configured path list. The seam is discovery, so the card is cut against `SubtitleAutoLoad`. The order's acceptance shape is unchanged.
+
+Rank 3 `sub-fonts-dir` demoted to a design order on evidence: none of the 17 files expands `~~`, carries a config dir, or calls a home directory, and all three file-touching seams take an already-built path. Ranks 4 and 10 stay blocked with the reason read off main's bytes: `CueTimingRefusal`, `SkippedCue` and the three-case result with `.noActiveCue` do not exist in main's `SubtitleCue.swift` (32 lines, a plain struct); they exist only in 1ns-236's in-lab base at :37 and :63.
+
+The family is now accounted for row by row in `BACKLOG-1NS.md`: of 21 `none` rows with a `sub` id, 2 cut, 2 gated on 236, 3 gated on 233's typography chain, 2 already implemented in the chain, 6 one design order for the style model, 1 design order for `~~`, 1 another lane, 4 already carried by cards in the lab. The ten-card floor therefore cannot come from this module, and the next round reads the playback/render export for the next ten.
+
+**waiting on:** 1ns-236's return (two cards cut on it), 1ns-233's typography chain (three rows), 1ns six counted returns and parked 227 v2; in2 185-190 unread.
