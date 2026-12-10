@@ -71,3 +71,13 @@ The desk host has no Swift toolchain, so the desk cannot run the Linux suites it
 - **When two counts disagree, recount the file first.** Not a theory about why the methods differ. The desk published a tidy two-method explanation for B05 that turned out to be false: ops' 9 was its own miscount, and a line-by-line recount settled all five at B04 4, B05 8, B06 7, B07 6, B09 5 under one method.
 - **Supersession.** When two cards rewrite the same file and the later is the superset, the earlier card keeps its own number, closes on the chain tree, and says which tree in the slice column. An empty slice cell means the receipt reproduces from main. Containment is proved by a normalized line-multiset diff plus a runtime count, never by arithmetic on the two totals.
 - **A LEDGER cell gorav main fills is gorav's.** The desk never re-emits a value over it, and a regenerated row carries the existing slice sentence forward verbatim.
+
+## 11. The audited file's sha256 goes at the top of every round (goreda, 2026-12-11 01:43)
+
+A file under audit changes under the desk. Every round that reads the LEDGER states **the sha256 it audited at the top of the round**, not in a footnote, because a stale assumption about which version was read is where quiet damage starts. Round 172 remains a true statement about version `2702ed06`; it is not rewritten when a later version arrives, it is followed by a round that names its own version.
+
+## 12. Custody: the column covers the C-level decoder path only (goreda, 2026-12-11 01:43)
+
+The per-reference check on `PlaybackRegistry` closed with the bad answer. Of thirty references, 5 construct their own instance in the race harness, 16 use the shared instance and drive it, 6 name types or policy constants, 3 are comments; `AudioUnitSink` holds `PlaybackRegistry.shared` at :166 and drives it (reserve :371, rollback through :417, register :424, tombstone :500 and :1312, recovery :1468-:1473, teardown :1544 and :1554). A second lifetime mechanism is live on the macOS audio path and it is not a type dependency.
+
+So: none of the nine custody records names the audio path, `PlaybackRegistry`, `AudioUnitSink` or any sink. The column records the C-level decoder path and leaves the audio lifetime path unrecorded, and that gap is a fact about the record, not a clean state. **The desk audits only whether the gap is stated correctly and in the places a reader would be standing when they get it wrong, and treats every row as covered for the C-level decoder path only.** No passing harness run says anything about the audio lifetime path, and a reading that says otherwise is wrong.
