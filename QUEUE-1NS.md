@@ -189,3 +189,27 @@ Withdrawn 2026-12-10 02:50: 1ns-182 and 1ns-183 (their in2 cards 157, 158 went t
 Round 105 (2026-12-10 03:45): symbol table from main (gorav 32cac29) applied: 1ns-193 and 1ns-197 renamed to the real type names. Already returned, names as the lab used them: 1ns-186 (types LabPTS, LabRational, LabPTSError in LabPTSDuration.swift), 1ns-191 (type LabMargin, LabMarginOracle.swift:14).
 
 Closed 2026-12-10 04:12: 1ns-200 (superseded: the fix landed on gorav main in 8ff97f2 with its own test-first host, 27 PASS 0 FAIL). Id note: that was the first 1ns-200 (test-first host for in2-164); the id was reused in round 109 for the triage card, which returned as G1172 and closed 2026-12-10 10:50.
+
+## Cut 2026-12-10 12:55 (block dia-20261210-1245 B5). 7 cards, and why not 8
+
+Every card below is product behaviour in the gorav subtitle module: a property read path, a pure path rule, a parser, or a style resolution. No record, review or verification card is in the cut.
+
+| Rank | Card | Row | What the card makes the product do | Packet |
+| --- | --- | --- | --- | --- |
+| 1 | 1ns-209 | PROP-sub | the selected track id as a read path, -1 when empty | packets/dia-20261210-1245/1ns-209/TASK.md |
+| 2 | 1ns-210 | PROP-secondary-sid | the secondary id, and selectSecondary provably leaves primary untouched | packets/dia-20261210-1245/1ns-210/TASK.md |
+| 3 | 1ns-211 | PROP-sub-end | the end time of the active cue, delay-aware | packets/dia-20261210-1245/1ns-211/TASK.md |
+| 4 | 1ns-212 | CONF-global-sub-fonts-dir | fonts directory resolves, escaping path refused, pure | packets/dia-20261210-1245/1ns-212/TASK.md |
+| 5 | 1ns-213 | CONF-global-sub-font | configured family resolves against available families with a stated fallback | packets/dia-20261210-1245/1ns-213/TASK.md |
+| 6 | 1ns-214 | CONF-global-sub-color | the r/g/b/a colour parses into RGBA with typed refusals and a round trip to ASS ARGB | packets/dia-20261210-1245/1ns-214/TASK.md |
+| 7 | 1ns-215 | CONF-global-sub-border-color | the border colour, its source and its default | packets/dia-20261210-1245/1ns-215/TASK.md |
+
+The eighth card does not exist in the pool, and this line is the reason rather than a card that pretends to be one. The M1 none rows 1ns can reach are exhausted: the seven subtitle discovery and selection rows went into the 1150 cut, and the rows left are
+
+- PROP-ao-mute, PROP-audio, PROP-mute, LAUNCH-volume, LAUNCH-pause: their gor call sites are AppKit app files (MenuActions.swift, AppDelegate.swift, MPVCommand.swift), so they are macOS-only and belong to team 2, not to a Linux card.
+- CONF-global-sub-gauss: no separate behaviour from the blur gate on in2-177; cutting it here would be a duplicate card.
+- PROP-user-data-gor-test-vr-sub-dial: user-data is a session-level container and the gorav package has no session target these labs can build; the row needs a home decision before it can be a card.
+- ENGINE-E1-fallback, ENGINE-E1-heat: owner-capture and ops dependent, not a code card.
+- DEF-aac/mp3/opus/ac3/eac3-seek0-redecode: decoder-lane defects owned by the gdb gorav integrator, and they need that lane's W073v4 evidence before a card is honest.
+
+Routes to the eighth card, for the owner to pick: the five decoder-lane defects with their evidence released to these labs; or the five macOS rows handed to team 2 as file:line plus patch; or one LEDGER addition (additions stand at 0/3).

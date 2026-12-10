@@ -254,3 +254,21 @@ Returned and decided 2026-12-10 04:00: in2-161, 162, 163 (returns/DESK-DECISIONS
 Closed 2026-12-10 04:12: in2-164 (fixed on gorav main by commit 8ff97f2, seven sites to loadUnaligned, behaviour unchanged; the gorav team reproduced the trap on real Swift at LabPTSDuration.swift:110:47 and LabMarginOracle.swift:160:65 and its test-first host is 27 PASS 0 FAIL on the fix). The in2-162/163 finding came out of the desk flow.
 
 Returned and decided 2026-12-10 04:30: in2-165 (returns/DESK-DECISIONS-20261210-0430.md).
+
+## Cut 2026-12-10 12:55 (block dia-20261210-1245 B5). 7 cards, so in2 holds 8 open
+
+in2-170 stays open on its revise, and these seven make 8 open cards.
+
+| Rank | Card | Row | What the card makes the product do | Packet |
+| --- | --- | --- | --- | --- |
+| 1 | in2-175 | CONF-global-sub-border-size | the outline grows the block rect on every side and placement keeps it inside safe | packets/dia-20261210-1245/in2-175/TASK.md |
+| 2 | in2-176 | CONF-global-sub-shadow-offset | the shadow rect is displaced, not grown, and stays inside safe | packets/dia-20261210-1245/in2-176/TASK.md |
+| 3 | in2-177 | CONF-global-sub-blur | the blur radius with the gauss gate, effective value reported | packets/dia-20261210-1245/in2-177/TASK.md |
+| 4 | in2-178 | CONF-global-sub-gauss | a positive gauss with no blur changes nothing, same one rule | packets/dia-20261210-1245/in2-178/TASK.md |
+| 5 | in2-179 | CONF-global-sub-gray | the grayscale flag maps the colour to luma and keeps alpha | packets/dia-20261210-1245/in2-179/TASK.md |
+| 6 | in2-180 | CONF-global-sub-ass-override | force drops the cue's ASS overrides and the configured style wins | packets/dia-20261210-1245/in2-180/TASK.md |
+| 7 | in2-181 | CONF-global-sub-shadow-color | the shadow colour, its source and its default | packets/dia-20261210-1245/in2-181/TASK.md |
+
+Not cut, with the reason: CONF-global-sub-font-size, sub-margin-x, sub-margin-y, sub-line-spacing, sub-spacing, PROP-sub-scale, PROP-sub-pos, PROP-sub-start and the 1150 selection rows all returned in the 1150 round; PROP-user-data-gor-test-vr-sub-dial has no session target to build against; ENGINE-E1-fallback and ENGINE-E1-heat are ops and owner-capture work; the five DEF-seek0-redecode rows belong to the decoder lane.
+
+Known coupling the integration must keep: 1ns-214 and 1ns-215 introduce the one colour type in ASSParser.swift, and in2-179 and in2-181 work on four Doubles in SubtitleTypography.swift so the two lanes cannot both create a colour type. If a colour type does appear twice, the desk rejects the second copy at integration.
