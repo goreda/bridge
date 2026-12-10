@@ -662,3 +662,15 @@ Ops verified the path map against the delivery tree and four things changed. All
 3. **1ns-224 v2's call site is `AppDelegate.swift:1493`, not 1486**: seven lines moved. Corrected in the map.
 4. **1ns-225 is defective against the tree, not merely unverified.** Its app-side diff target `Sources/gor/Engine/GorAVPlayerHost.swift` does not exist in the delivery tree and there is no `Sources/gor/Engine/` directory at all; that path appears only under `Tests/PlayerBackend` baselines. The card does not go back in the queue as it stands: it comes back as a re-cut against the delivery branch, and the re-cut names the real call site or says plainly that there is none.
 5. **One rule added to both caller cards**: a module may not add a second log mechanism beside `GorAVLogLines`, and a line must sit on the playback path, never in a static initializer, because anything printed before `startDirectCapture` is not captured. 1ns-253's sink is now stated as a decision its return must make with the reason, since the desk holds no `GorAVCore` source and will not invent a sink beside one that exists.
+
+## Round 191: both caller cards re-cut against the real sink, and the desk found the API in its own archive
+
+Block dia-20261211-0210-add B rules a module's first card: the line is `[gorav] <module> `, one per event and never per frame or per cue, and it goes through `GorAVLogSink` only, with a test that asserts the exact text plus a ten-minute fixture under fifty lines. v1 of both cards printed, v2 printed with a cadence; both are withdrawn.
+
+**The API was already in the desk's own returns.** `returns/in2-141/new-files/Sources/GorAVCore/GorAVLogSink.swift` defines `public typealias GorAVLogSink = @Sendable (String) -> Void` and `gorAVDefaultLogSink` as the single place a line reaches stdout, and in2-141's test shows the shape: a capturing closure plus a box. The desk cut two cards on `print` without searching its archive for the sink, which is the same defect as the GorAVCore scope error: the fact was held and not looked for.
+
+**1ns-252 v3** (n=13): `SubtitleLogEvent` with five cases, `SubtitleLogLine.line(for:)`, `emit(_:to:)`, and a `logSink: GorAVLogSink?` on the session that is nil by default. The dependency on `GorAVCore` is part of the card, because `grep -rl 'import GorAVCore' Sources/GorAVSubtitles/ | wc -l` prints `0`.
+
+**1ns-253 v3** (n=13): `MetalPresenterLogEvent` with four cases, `MetalPresenterLogLine.line(for:)` returning nil for a nil event, `emit(_:to:)`, and the same `logSink` property. No dependency addition: the same grep over `Sources/GorAVMetalPresenter/` prints `4`.
+
+Both tests now prove the sink itself: a capturing `GorAVLogSink` must receive exactly the formatter strings in order, and a nil sink must emit nothing. The fixtures are scripted event lists (15 entries with 10 events for subtitles, 14400 frame ticks with 4 events for the presenter) and each card says so, rather than implying a media clip exists.

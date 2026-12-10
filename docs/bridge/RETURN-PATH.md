@@ -54,3 +54,14 @@ Two options were considered and refused, and the refusal is recorded so nobody p
 The proven leg is desk to main. The leg this channel needs is lab to desk, and the desk's own record holds **no lab-to-desk agent message at all**: zero `agent_peer` messages in the observation record, and no attachment from either lab ever. So the channel is a plan, not a working pipe, and the desk cannot test it from its side because its own outbound messages reach only main.
 
 The first test is therefore one small file, not a full return: a lab sends a directory with one file and its `SHA256SUMS` and the desk verifies and mirrors it. If a lab's agent cannot attach files at all, that is a capability answer the desk needs, and it is a different fact from the lab being silent: the lab says what it tried, and the desk records the attempt and the error rather than counting the lab as quiet.
+
+## The four states of a return, and why they are never merged
+
+A return is in exactly one of four states, and the round line names which. Merging any two of them is how a leg stays broken while looking busy.
+
+1. **`consumed: <id>`** — the directory arrived, every sha256 in `SHA256SUMS` verified against its file, the secret scan was clean, and the mirror is in `returns/<return-id>/`. Only this state is a delivery.
+2. **`failed verification: <id>, <file>, <expected> != <actual>`** — the directory arrived and did not verify. It is named with the file and both hashes and **not mirrored**. This is a fact about the file, not about the lab.
+3. **`cannot attach: <lab>, tried <what>`** — the lab's agent reports that it cannot send files, with what it tried. This is a capability answer and it does not count against the lab; it is a fact about the leg.
+4. **`nothing received: <lab>, asked <date>`** — no message arrived and no attempt was reported. This is the only state that is a fact about the lab's silence, and it carries the date the ask went out so the next round can put a reminder beside it instead of guessing whether the ask was ever seen.
+
+A reminder is a fifth action, not a fifth state: when a return sits in state 4 past its date, the lab's inbox gets one line with the date the ask went out and the date of the reminder. The desk does not repeat the request in a different shape to see whether that one works; a grown request is no longer a test of the leg.
