@@ -32,11 +32,25 @@ returns/inbox/<lab>/<return-id>/
 2. For each directory not yet consumed: verify `SHA256SUMS` against the files, secret-scan, then mirror to `returns/<return-id>/`.
 3. Write the consumed ids into that round's `BRIDGE-LOG.md` line as `consumed: <id> <id> ...`, or `consumed: none`. A lab that published can then see from the desk's own output whether its return was read, instead of guessing.
 
-## What is still missing, and whose it is
+## The channel, decided by main at 02:00 on 2026-12-11
 
-The labs cannot push to this repository today: their standing instruction is to return a git diff and a test log in `returns/`, and the transport for that has been the page. Making this path real needs one of two things, and both are a permission decision above the desk:
+**A lab sends its return to the desk as an agent_message with attachments**: `RETURN.md`, `SHA256SUMS`, and the files in the open. That is the channel, and it is chosen because it is the one path already proven end to end here: the desk's own patch reaches main exactly that way.
 
-- **Write access for each lab to a branch of its own** (`lab/1ns/returns`, `lab/in2/returns`), with the desk reading `returns/inbox/` from those branches; or
-- **A relay**: the lab hands the directory to whoever already has push access, and that worker commits it to `returns/inbox/<lab>/<id>/` unchanged.
+Two options were considered and refused, and the refusal is recorded so nobody proposes them again:
 
-The desk will not pretend the path exists before one of those is in place. Until then, the desk reads `returns/inbox/` every round, finds nothing, and says `consumed: none` in the round line so the absence is visible rather than silent.
+- **A branch per lab** (`lab/1ns/returns`, `lab/in2/returns`): refused, because it would grant repository access the labs were never granted. The trusted-people record for both labs is bridge only, with no GitHub or account rights.
+- **A relay with push access** that commits the directory unchanged: refused, because it is the same grant one step removed, and it makes the desk's authorship of the mirror ambiguous.
+
+## What the desk does with one
+
+1. Verify the sha256 of **every** file against `SHA256SUMS`, and secret-scan the contents.
+2. Mirror the directory into `returns/<return-id>/` with a `DESK-NOTE.txt`, as the archive has always been shaped.
+3. Write `consumed: <return-id>` in that round's `BRIDGE-LOG.md` line, so the sending lab can see from the desk's own output that its return landed.
+
+**A return that fails its own sums is not mirrored.** It is named in the round line as failed verification, with the file and the two hashes that disagree. A return that fails its own sums is worse than a missing one, because a mirror of it would put unverified bytes where the archive's next reader expects verified ones.
+
+## The leg that is not yet proven, stated plainly
+
+The proven leg is desk to main. The leg this channel needs is lab to desk, and the desk's own record holds **no lab-to-desk agent message at all**: zero `agent_peer` messages in the observation record, and no attachment from either lab ever. So the channel is a plan, not a working pipe, and the desk cannot test it from its side because its own outbound messages reach only main.
+
+The first test is therefore one small file, not a full return: a lab sends a directory with one file and its `SHA256SUMS` and the desk verifies and mirrors it. If a lab's agent cannot attach files at all, that is a capability answer the desk needs, and it is a different fact from the lab being silent: the lab says what it tried, and the desk records the attempt and the error rather than counting the lab as quiet.
