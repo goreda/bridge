@@ -1,0 +1,1 @@
+4d773f099d4737c7918a9362c50f56c3ac656d158254ea1b50e808c688e7ca70  Sources/GorAVSubtitles/SubtitleSidecarSession.swift  (gorav main tip 5cb5d9a, desk read 2026-12-10 14:19 +03)

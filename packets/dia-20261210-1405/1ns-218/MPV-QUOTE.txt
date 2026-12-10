@@ -1,0 +1,46 @@
+# mpv manual quote for 1ns-218, taken verbatim
+
+Target version: 0.41.0, per docs/architecture/MPV-INDEPENDENCE-PLAN.md:15, which says Homebrew libmpv is mpv 0.41.0_4, the same version as the vendored mpv (repeated at :17 and :29).
+Source: https://raw.githubusercontent.com/mpv-player/mpv/v0.41.0/DOCS/man/options.rst
+Tag: v0.41.0. The quote was first taken from v0.40.0 by mistake and is replaced here; a quote from the wrong tag is the same fault as an unsourced number.
+Fetched: 2026-12-10 14:06 +03. sha256 of the fetched file: 75b5c9ee515bd8f28a4224272fb1f9f1e65ecfe598f2cab10efd46539dca6aa1
+
+Caveat: the 0.41.0 line is the plan document's statement, not a reading of the shipped binary. Runtime confirmation is the vendored binary's version string, or mpv --version on the Mac. If the two disagree, the document is corrected; the measurement is not.
+
+## --sub-auto
+
+``--sub-auto=<no|exact|fuzzy|all>``
+    Load additional subtitle files matching the video filename. The parameter
+    specifies how external subtitle files are matched. ``exact`` is enabled by
+    default.
+
+    :no:    Don't automatically load external subtitle files.
+    :exact: Load the media filename with subtitle file extension and possibly
+            language suffixes (default).
+    :fuzzy: Load all subs containing the media filename.
+    :all:   Load all subs in the current and ``--sub-file-paths`` directories.
+
+
+## --sub-file-paths
+
+``--sub-file-paths=<path-list>``
+    Specify extra directories to search for subtitles matching the video.
+    Multiple directories can be separated by ":" (";" on Windows).
+    Paths can be relative or absolute. Relative paths are interpreted relative
+    to video file directory.
+    If the file is a URL, only absolute paths and ``sub`` configuration
+    subdirectory will be scanned.
+
+    .. admonition:: Example
+
+        Assuming that ``/path/to/video/video.avi`` is played and
+        ``--sub-file-paths=sub:subtitles`` is specified, mpv
+        searches for subtitle files in these directories:
+
+        - ``/path/to/video/``
+        - ``/path/to/video/sub/``
+        - ``/path/to/video/subtitles/``
+        -  the ``sub`` configuration subdirectory (usually ``~/.config/mpv/sub/``)
+
+    This is a path list option. See `List Options`_ for details.
+

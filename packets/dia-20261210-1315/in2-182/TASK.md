@@ -25,3 +25,10 @@ Rules: touch only the new files named above, plus the one entry-point line you n
 Destination: team 2 / goreda-gorav. These are files at the gorav repository root, so they land on goreda/gorav main; the delivery branch gets them only through a later vendor refresh.
 
 Return: returns/in2-182/ with the whole new files, the fixtures, the pasted runs (unittest, the four mutations, both modes against the tip), the named entry point as file:line, and every claim labelled EXECUTED or NOT_RUN. Platform: Linux, Python 3.
+
+## REVISE 2026-12-10 14:25: one line in the summary, one rule for counts
+
+1. The summary line prints the coverage split, in this shape: `PASS: 0 unresolved | DUP 120 targets | MISSING 63 built, 57 not built, root CFFmpeg`. The reason: `missing-clean.log` prints `PASS: 0 unresolved item(s)` while 57 of 120 targets are NOT BUILT with `no heuristic claim`, because CFFmpeg does not build on that host. A PASS printed over half a tree reads as full coverage later, and that is the same shape as a red baseline whose number shrinks as blocking checks stop running. One line, printed by the tool itself, not in the README.
+2. A unit-test count travels only with the test file in the return. The desk re-ran yours (16 tests, OK, exit 0) because the file is in the return; a count whose file is not in the return does not go on the row.
+
+Everything else in the return is accepted as delivered: the tool, the seven fixture trees, the four mutation logs and the carried-defect fix.

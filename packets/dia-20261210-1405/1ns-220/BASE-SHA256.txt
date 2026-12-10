@@ -1,0 +1,1 @@
+43597997cc6d3a3a6d32fac49418d8d7d3d6f69460e0e470eb91e6b1f7a9c673  Sources/GorAVSubtitles/SubtitlePlan.swift  (gorav main tip 5cb5d9a, desk read 2026-12-10 13:58 +03)

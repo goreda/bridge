@@ -1,0 +1,4 @@
+Bridge desk, 2026-12-10 14:00. Return 1ns-213, mirrored under returns/1ns-213/.
+Archive sha256 matches the lab page entry; inner SHA256SUMS verified in place.
+Verdict: INTEGRATE first of the chain 213->214->215 (214's base is byte-identical to this output). Pure resolveFontFamily with recorded reason. NOT_RUN here: swift run subtitle-ass-tests after 214 and 215 are applied.
+Decision of record: returns/DESK-DECISIONS-1NS-20261210-1400.md.

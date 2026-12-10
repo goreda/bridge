@@ -1,0 +1,110 @@
+# in2-177 run log - Linux Swift 6.0.3 (Swift version 6.0.3 (swift-6.0.3-RELEASE))
+# 2026-12-10 10:00 UTC tree: vendored gorav package (bridge snapshot e789bae7; SubtitleTypography.swift byte-identical to packet main tip, BASE-SHA256 OK) + packet main-tip SubtitleTrackTests.swift + this card change and cases
+$ swift build --scratch-path /tmp/work/typ177-scratch --target subtitle-track-tests
+warning: 'tree': Invalid Exclude '/tmp/work/in2-177/tree/Tests/VTPublicProducer/run-portable.sh': File not found.
+warning: 'tree': Invalid Exclude '/tmp/work/in2-177/tree/Tests/VTProducer/run-portable.sh': File not found.
+warning: 'tree': Invalid Exclude '/tmp/work/in2-177/tree/Sources/dovi-hdrtest/gen_ref_fields.py': File not found.
+Building for debugging...
+[0/3] Write swift-version-411BFFA3241C6A41.txt
+[0/3] Write sources
+[4/4] Emitting module GorAVSubtitles
+[5/17] Compiling GorAVSubtitles ASSParser.swift
+[6/17] Compiling GorAVSubtitles SRTParser.swift
+[7/17] Compiling GorAVSubtitles SubtitleAutoLoad.swift
+[8/17] Compiling GorAVSubtitles SubtitleController.swift
+[9/17] Compiling GorAVSubtitles SubtitleCue.swift
+[10/17] Compiling GorAVSubtitles SubtitleCueDelivery.swift
+[11/17] Compiling GorAVSubtitles SubtitleCueOutput.swift
+[12/17] Compiling GorAVSubtitles SubtitlePlan.swift
+[13/17] Compiling GorAVSubtitles SubtitleSchedule.swift
+[14/17] Compiling GorAVSubtitles SubtitleSidecarSession.swift
+[15/17] Compiling GorAVSubtitles SubtitleTrack.swift
+[16/17] Compiling GorAVSubtitles SubtitleTypography.swift
+[17/17] Compiling GorAVSubtitles VTTParser.swift
+[19/19] Emitting module subtitle_track_tests
+[20/20] Compiling subtitle_track_tests SubtitleTrackTests.swift
+Build of target: 'subtitle-track-tests' complete! (6.19s)
+BUILD_EXIT:0
+$ swift run --scratch-path /tmp/work/typ177-scratch subtitle-track-tests
+warning: 'tree': Invalid Exclude '/tmp/work/in2-177/tree/Tests/VTPublicProducer/run-portable.sh': File not found.
+warning: 'tree': Invalid Exclude '/tmp/work/in2-177/tree/Tests/VTProducer/run-portable.sh': File not found.
+warning: 'tree': Invalid Exclude '/tmp/work/in2-177/tree/Sources/dovi-hdrtest/gen_ref_fields.py': File not found.
+warning: 'tree': found 1 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-177/tree/Sources/timing-ledger-tests/ClockScenarioReplay.swift
+warning: 'tree': found 4 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-177/tree/Sources/subtitle-tests/SubtitleControllerTests.swift
+    /tmp/work/in2-177/tree/Sources/subtitle-tests/SubtitlePlanTests.swift
+    /tmp/work/in2-177/tree/Sources/subtitle-tests/ASSTests.swift
+    /tmp/work/in2-177/tree/Sources/subtitle-tests/SubtitleTrackTests.swift
+warning: 'tree': found 4 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-177/tree/Sources/subtitle-tests/SubtitleControllerTests.swift
+    /tmp/work/in2-177/tree/Sources/subtitle-tests/SubtitlePlanTests.swift
+    /tmp/work/in2-177/tree/Sources/subtitle-tests/SRTTests.swift
+    /tmp/work/in2-177/tree/Sources/subtitle-tests/SubtitleTrackTests.swift
+warning: 'tree': found 4 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-177/tree/Sources/subtitle-tests/SubtitleControllerTests.swift
+    /tmp/work/in2-177/tree/Sources/subtitle-tests/SubtitlePlanTests.swift
+    /tmp/work/in2-177/tree/Sources/subtitle-tests/ASSTests.swift
+    /tmp/work/in2-177/tree/Sources/subtitle-tests/SRTTests.swift
+warning: 'tree': found 4 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-177/tree/Sources/subtitle-tests/SubtitleControllerTests.swift
+    /tmp/work/in2-177/tree/Sources/subtitle-tests/ASSTests.swift
+    /tmp/work/in2-177/tree/Sources/subtitle-tests/SRTTests.swift
+    /tmp/work/in2-177/tree/Sources/subtitle-tests/SubtitleTrackTests.swift
+warning: 'tree': found 4 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-177/tree/Sources/subtitle-tests/SubtitlePlanTests.swift
+    /tmp/work/in2-177/tree/Sources/subtitle-tests/ASSTests.swift
+    /tmp/work/in2-177/tree/Sources/subtitle-tests/SRTTests.swift
+    /tmp/work/in2-177/tree/Sources/subtitle-tests/SubtitleTrackTests.swift
+warning: 'tree': found 2 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-177/tree/Sources/live-control-tests/lua-reference/run-live-control.lua
+    /tmp/work/in2-177/tree/Sources/live-control-tests/lua-reference/vendor/photon-live-control.lua
+warning: 'tree': found 1 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-177/tree/Sources/GorAVMetalPresenter/core/RenderGraph.swift
+[0/1] Planning build
+Building for debugging...
+[0/5] Write swift-version-411BFFA3241C6A41.txt
+[1/5] Wrapping AST for subtitle-track-tests for debugging
+[2/5] Wrapping AST for GorAVSubtitles for debugging
+[3/5] Write Objects.LinkFileList
+[4/5] Linking subtitle-track-tests
+Build of product 'subtitle-track-tests' complete! (0.88s)
+PASS: load .srt -> 2 cues
+PASS: srt load carries no PlayRes
+PASS: srt cue times
+PASS: load .ass -> 1 cue + 1 style
+PASS: ass load carries PlayRes through loader
+PASS: ass \N -> break
+PASS: ass override surfaced UNSUPPORTED
+FAIL: load .vtt -> 2 cues
+FAIL: vtt cue times
+FAIL: vtt load carries no ASS data
+PASS: bad vtt refused (typed VTTError, not silent)
+FAIL: autoload discovers .vtt sidecars
+PASS: unknown ext refused
+PASS: missing file refused
+PASS: clean schedule no issues
+PASS: before first cue -> nil
+PASS: inside first cue
+PASS: end is exclusive
+PASS: gap between cues -> nil
+PASS: inside second cue
+PASS: after last cue -> nil
+PASS: out-of-order flagged
+PASS: overlap flagged (non-adjacent earlier cue)
+PASS: overlap -> latest-starting cue wins
+PASS: unordered input: latest-starting wins
+PASS: non-adjacent overlap flagged
+PASS: adjacent overlap still flagged
+PASS: loader carries skippedStyles [GorAVSubtitles.ASSParser.SkippedStyle(line: 3, reason: "bad colour")]
+PASS: loader: bad style not adopted
+PASS: 177-configured-values-reported
+PASS: 177-blur-with-gauss-0-effective-0
+PASS: 177-blur-with-gauss-positive-effective-is-blur
+PASS: 177-blur-0-effective-0
+PASS: 177-refusal-negative-blur
+PASS: 177-refusal-negative-gauss
+PASS: 177-refusal-nan-blur
+PASS: 177-refusal-inf-gauss
+FAILURES=4
+RUN_EXIT:1

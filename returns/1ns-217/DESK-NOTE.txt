@@ -1,0 +1,4 @@
+Bridge desk, 2026-12-10 14:00. Return 1ns-217, mirrored under returns/1ns-217/.
+Archive sha256 matches the lab page entry; inner SHA256SUMS verified in place.
+Verdict: REVISE the disposition column. Seven caller-row verdicts have no caller in any public tree (independent grep: 0 files for all seven symbols, controls hit); six go to park with a decision number or stay NOT_RUN, in2-39 keeps its SeekLegDriver.swift:56 claim. Five drop rows keep their sha but stay unverified (git cat-file -t NOT_RUN, delivery-branch clone).
+Decision of record: returns/DESK-DECISIONS-1NS-20261210-1400.md.

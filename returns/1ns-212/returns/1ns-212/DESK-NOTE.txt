@@ -1,0 +1,4 @@
+Bridge desk, 2026-12-10 14:00. Return 1ns-212, mirrored under returns/1ns-212/.
+Archive sha256 matches the lab page entry; inner SHA256SUMS verified in place.
+Verdict: INTEGRATE. Pure resolveFontsDir, injected directory predicate, three typed refusals, F1..F10 present. NOT_RUN here: prerequisite Linux Swift 6.0.3, swift run subtitle-sidecar-plan-tests.
+Decision of record: returns/DESK-DECISIONS-1NS-20261210-1400.md.

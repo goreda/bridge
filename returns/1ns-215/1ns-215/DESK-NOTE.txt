@@ -1,0 +1,4 @@
+Bridge desk, 2026-12-10 14:00. Return 1ns-215, mirrored under returns/1ns-215/.
+Archive sha256 matches the lab page entry; inner SHA256SUMS verified in place.
+Verdict: INTEGRATE third of the chain, take this whole file or apply 213 then 214 first. Style.borderColour of the same colour type, default nil, style value wins. NOT_RUN here: swift run subtitle-ass-tests.
+Decision of record: returns/DESK-DECISIONS-1NS-20261210-1400.md.

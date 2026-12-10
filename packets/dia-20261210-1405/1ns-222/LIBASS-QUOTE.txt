@@ -1,0 +1,64 @@
+# libass quote for 1ns-222, taken verbatim from the source
+
+Target renderer: libass, the renderer the pipeline already links (docs/architecture/MPV-INDEPENDENCE-PLAN.md:15, dylib list).
+Recorded version: 0.17.5_1, from archive/custody/ops/20261030/photon158-run5-41056958650/dependency-versions.txt:60 (2026-10-30). A measurement of that run's machine, not a build pin; CI's version string confirms the current one and wins if they disagree.
+Source: https://raw.githubusercontent.com/libass/libass/0.17.5/libass/ass_render.c at tag 0.17.5.
+Fetched 2026-12-10 14:08 +03. sha256 20705ef4101c09080f4d27798bf6e04cce0fa40dbebd073c9c7480ca8ab36440.
+
+Caveat: same as above. The blur mapping is read from these lines, not recalled.
+
+--- ass_render.c lines 1049-1060 ---
+ 1049 
+ 1050     ASS_Vector layout_res = ass_layout_res(render_priv);
+ 1051     state->blur_scale_x = font_scr_w / layout_res.x;
+ 1052     state->blur_scale_y = font_scr_h / layout_res.y;
+ 1053     if (render_priv->track->ScaledBorderAndShadow) {
+ 1054         state->border_scale_x = state->screen_scale_x;
+ 1055         state->border_scale_y = state->screen_scale_y;
+ 1056     } else {
+ 1057         state->border_scale_x = state->blur_scale_x;
+ 1058         state->border_scale_y = state->blur_scale_y;
+ 1059     }
+ 1060 
+
+--- ass_render.c lines 1100-1106 ---
+ 1100     state->scale_x = style->ScaleX;
+ 1101     state->scale_y = style->ScaleY;
+ 1102     state->hspacing = style->Spacing;
+ 1103     state->be = 0;
+ 1104     state->blur = style->Blur;
+ 1105     state->shadow_x = style->Shadow;
+ 1106     state->shadow_y = style->Shadow;
+
+--- ass_render.c lines 2424-2444 ---
+ 2424     // 2^ord ~ dx ~ BLUR_PRECISION * r + POSITION_PRECISION.
+ 2425 
+ 2426     const double scale = 64 * BLUR_PRECISION / POSITION_PRECISION;
+ 2427     radius *= scale;
+ 2428 
+ 2429     int ord;
+ 2430     // ord = floor(log2(BLUR_PRECISION * r + POSITION_PRECISION))
+ 2431     //     = floor(log2(64 * radius * BLUR_PRECISION + POSITION_PRECISION))
+ 2432     //     = floor(log2((radius * scale + 1) * POSITION_PRECISION)),
+ 2433     // floor(log2(x)) = frexp(x) - 1 = frexp(x / 2).
+ 2434     frexp((1 + radius) * (POSITION_PRECISION / 2), &ord);
+ 2435     *shadow_mask = ((uint32_t) 1 << ord) - 1;
+ 2436     return ass_lrint(log1p(radius) / BLUR_PRECISION);
+ 2437 }
+ 2438 
+ 2439 static double restore_blur(int qblur)
+ 2440 {
+ 2441     const double scale = 64 * BLUR_PRECISION / POSITION_PRECISION;
+ 2442     double sigma = expm1(BLUR_PRECISION * qblur) / scale;
+ 2443     return sigma * sigma;
+ 2444 }
+
+--- ass_render.c lines 2511-2518 ---
+ 2511 
+ 2512                 int32_t shadow_mask_x, shadow_mask_y;
+ 2513                 double blur_radius_scale = 2 / sqrt(log(256));
+ 2514                 double blur_scale_x = state->blur_scale_x * blur_radius_scale;
+ 2515                 double blur_scale_y = state->blur_scale_y * blur_radius_scale;
+ 2516                 filter->blur_x = quantize_blur(info->blur * blur_scale_x, &shadow_mask_x);
+ 2517                 filter->blur_y = quantize_blur(info->blur * blur_scale_y, &shadow_mask_y);
+ 2518                 if (flags & FILTER_NONZERO_SHADOW) {

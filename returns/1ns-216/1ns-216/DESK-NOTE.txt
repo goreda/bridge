@@ -1,0 +1,4 @@
+Bridge desk, 2026-12-10 14:00. Return 1ns-216, mirrored under returns/1ns-216/.
+Archive sha256 matches the lab page entry; inner SHA256SUMS verified in place.
+Verdict: INTEGRATE. LaunchVolumePercentOutcome on LaunchAudioState.launchVolumePercent: exact inside 0...1, clamped and reported outside, refused when non-finite; rounding pinned by V4. NOT_RUN here: swift run embedded-volume-tests.
+Decision of record: returns/DESK-DECISIONS-1NS-20261210-1400.md.

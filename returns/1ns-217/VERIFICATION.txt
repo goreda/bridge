@@ -1,0 +1,83 @@
+== 1. row count and dispositions ==
+data rows: 17
+      7 caller-row
+      5 drop
+      5 park
+
+== 2. caller cell present in every row (file:line or none) ==
+in2-4 ok
+in2-6 ok
+in2-18 ok
+in2-19 ok
+in2-20 ok
+in2-21 ok
+in2-22 ok
+in2-23 ok
+in2-25 ok
+in2-28 ok
+in2-30 ok
+in2-31 ok
+in2-34 ok
+in2-36 ok
+in2-37 ok
+in2-38 ok
+in2-39 ok
+
+== 3. caller_grep commands, executed and pasted ==
+-- in2-4: $ grep -rIl 'HeadTrackingFilter' snapshots/gorav-d323efd57a8056eadac9c5e96ed59cda2453168a snapshots/LATEST/gorav 'src/gorav@4dbed5f4' | wc -l
+0
+-- in2-6: $ grep -rIl 'BlinkHarness' snapshots/gorav-d323efd57a8056eadac9c5e96ed59cda2453168a snapshots/LATEST/gorav 'src/gorav@4dbed5f4' | wc -l
+0
+-- in2-18: $ grep -cF 'SeekLegDriver.swift:80-89' docs/run5-seek-contract.md
+1
+-- in2-19: $ grep -rIl 'GorAVLogLines' snapshots/gorav-d323efd57a8056eadac9c5e96ed59cda2453168a snapshots/LATEST/gorav 'src/gorav@4dbed5f4' | wc -l
+0
+-- in2-20: $ grep -rIl -e 'layer_check' -e 'layer-check' snapshots/gorav-d323efd57a8056eadac9c5e96ed59cda2453168a snapshots/LATEST/gorav 'src/gorav@4dbed5f4' | wc -l
+0
+-- in2-21: $ grep -rIl 'WireFrameStep' snapshots/gorav-d323efd57a8056eadac9c5e96ed59cda2453168a snapshots/LATEST/gorav 'src/gorav@4dbed5f4' | wc -l
+0
+-- in2-22: $ grep -rIl 'TriangleShade' snapshots/gorav-d323efd57a8056eadac9c5e96ed59cda2453168a snapshots/LATEST/gorav 'src/gorav@4dbed5f4' | wc -l
+0
+-- in2-23: $ grep -rIl 'WireGlyphRun' snapshots/gorav-d323efd57a8056eadac9c5e96ed59cda2453168a snapshots/LATEST/gorav 'src/gorav@4dbed5f4' | wc -l
+0
+-- in2-25: $ grep -rIl 'WireFrameStep' snapshots/gorav-d323efd57a8056eadac9c5e96ed59cda2453168a snapshots/LATEST/gorav 'src/gorav@4dbed5f4' | wc -l
+0
+-- in2-28: $ grep -rIl -e 'WireFrameFill' -e 'WireFrameStep' snapshots/gorav-d323efd57a8056eadac9c5e96ed59cda2453168a snapshots/LATEST/gorav 'src/gorav@4dbed5f4' | wc -l
+0
+-- in2-30: $ grep -rIl 'WireLogCollector' snapshots/gorav-d323efd57a8056eadac9c5e96ed59cda2453168a snapshots/LATEST/gorav 'src/gorav@4dbed5f4' | wc -l
+0
+-- in2-31: $ grep -rIl 'StampQuads' snapshots/gorav-d323efd57a8056eadac9c5e96ed59cda2453168a snapshots/LATEST/gorav 'src/gorav@4dbed5f4' | wc -l
+0
+-- in2-34: $ grep -rIl 'FaceHoldMachine' snapshots/gorav-d323efd57a8056eadac9c5e96ed59cda2453168a snapshots/LATEST/gorav 'src/gorav@4dbed5f4' | wc -l
+0
+-- in2-36: $ grep -rIl -e 'layer_check' -e 'layer-check' snapshots/gorav-d323efd57a8056eadac9c5e96ed59cda2453168a snapshots/LATEST/gorav 'src/gorav@4dbed5f4' | wc -l
+0
+-- in2-37: $ grep -cF 'SeekLegDriver.swift:33-35' docs/run5-seek-contract.md
+1
+-- in2-38: $ grep -rIl 'WireFrameFill' snapshots/gorav-d323efd57a8056eadac9c5e96ed59cda2453168a snapshots/LATEST/gorav 'src/gorav@4dbed5f4' | wc -l
+0
+-- in2-39: $ grep -cF 'SeekLegDriver.swift:56' docs/run5-seek-contract.md ; grep -rIl 'CropConfig' snapshots/gorav-d323efd57a8056eadac9c5e96ed59cda2453168a snapshots/LATEST/gorav 'src/gorav@4dbed5f4' | wc -l
+1
+0
+
+== 4. park rows carry a decision number (D3/D6/D9 or named block/desk decision) ==
+in2-4: desk decision 20261207-1715 (in2-4 INTEGRATE as fixtures; verbatim-fixture claim against tip 199728af NOT_RUN, held file); T4
+in2-6: desk decision 20261207-1715 (in2-6 INTEGRATE as fixtures); T5
+in2-18: desk decision 20261210-0130 (in2-139 INTEGRATE: machine and adapter wired at the seek call site); T1; stale r3 machine copy in the bundle superseded by 2ed9fc623 then c65d4c88d (shas desk-recorded)
+in2-22: T6: library module consumed by WireFrameFill (in2-38) on the branch; its product caller rides on the in2-38 row, wiring card in2-155 cut at desk decision 20261210-0200
+in2-36: desk decisions 20261207-1815 (in2-36 INTEGRATE; exit 2 under --report-only is goreda's choice) and 20261207-1745 (1ns-5 r2 conditions F1, F2, F8, F9 go to in2-36); T2; CI tooling, wiring a workflow is goreda's recorded choice; r5 (in2-44) pending and parked with it
+
+== 5. drop rows: superseding sha checked with git cat-file -t ==
+$ git cat-file -t b3f064e20 -> fatal: Not a valid object name b3f064e20
+$ git cat-file -t 15b615528 -> fatal: Not a valid object name 15b615528
+$ git cat-file -t bc44e2035 -> fatal: Not a valid object name bc44e2035
+$ git cat-file -t 5d19167a5 -> fatal: Not a valid object name 5d19167a5
+$ git cat-file -t c65d4c88d -> fatal: Not a valid object name c65d4c88d
+All five shas are delivery-branch commits (branch not mirrored; goreda/gorav returns 404). Recorded from REACH rows; existence check NOT_RUN here, prerequisite: a clone of the delivery branch or goreda/gorav.
+
+== 6. secret scan and attribution guard on the tsv ==
+key/secret/token/password/private-key marker lines: 0
+attribution guard (grep -c 'Full run requested by architect'): 0
+
+== re-derivation of the 17 ==
+REACH.md rows with integrated sha on delivery branch mac-source-sync-20261103: 19 (in2-4 96039b33d, in2-6 887b58988, in2-18 7f48eb488, in2-19 783096c32, in2-20 05a624b6c, in2-21 5617fc75e, in2-22 ecb64da7c, in2-23 fcf6d31e0, in2-25 15b615528, in2-26 0893c175f, in2-27 b75d7a492, in2-28 bc44e2035, in2-30 ddb8168db, in2-31 f03231c2e, in2-34 d62f3d7aa, in2-36 b3f064e20, in2-37 2ed9fc623, in2-38 5d19167a5, in2-39 1ae3466d7+c65d4c88d). Minus the two wired per block dia-20261207-2335 (in2-26 f615fca, in2-27 7bfcd02): 17. List matches returns/1ns-200/TRIAGE-1ns-200.md exactly; no ids changed.

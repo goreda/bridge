@@ -1,0 +1,39 @@
+# libass quote for 1ns-221, taken verbatim from the source
+
+Target renderer: libass, the renderer the pipeline already links (docs/architecture/MPV-INDEPENDENCE-PLAN.md:15, dylib list).
+Recorded version: 0.17.5_1, from archive/custody/ops/20261030/photon158-run5-41056958650/dependency-versions.txt:60 (the 2026-10-30 dependency record). That is a measurement of that run's machine, not a build pin; the CI run's own version string confirms the current one and wins if the two disagree.
+Sources: https://raw.githubusercontent.com/libass/libass/0.17.5/libass/ass.c and https://raw.githubusercontent.com/libass/libass/0.17.5/libass/ass_render.c at tag 0.17.5.
+Fetched 2026-12-10 14:08 +03. sha256 ass.c c27270c7145c5d7ae0a369ed7e2a719cbaa0cf50121f6f5bb9fb8fd3c5172873; ass_render.c 20705ef4101c09080f4d27798bf6e04cce0fa40dbebd073c9c7480ca8ab36440.
+
+Caveat: the 0.17.5_1 line is a recorded measurement, not a pin. If CI prints a different version, this file is re-quoted from that tag and the card is corrected.
+
+--- ass.c lines 575-579 ---
+  575         else if (!ass_strcasecmp(*fs, "WrapStyle"))
+  576             track->WrapStyle = parse_int_header(token);
+  577         else if (!ass_strcasecmp(*fs, "ScaledBorderAndShadow"))
+  578             track->ScaledBorderAndShadow = parse_bool(token);
+  579         else if (!ass_strcasecmp(*fs, "Kerning"))
+
+--- ass.c lines 814-821 ---
+  814 {
+  815     if (!(track->parser_priv->header_flags & SINFO_SCALEDBORDER)
+  816         && !format_line_compare(fmt, std)) {
+  817         ass_msg(track->library, MSGL_INFO,
+  818                "Track has custom format line(s). "
+  819                 "'ScaledBorderAndShadow' will default to 'yes'.");
+  820         track->ScaledBorderAndShadow = 1;
+  821     }
+
+--- ass_render.c lines 1049-1060 ---
+ 1049 
+ 1050     ASS_Vector layout_res = ass_layout_res(render_priv);
+ 1051     state->blur_scale_x = font_scr_w / layout_res.x;
+ 1052     state->blur_scale_y = font_scr_h / layout_res.y;
+ 1053     if (render_priv->track->ScaledBorderAndShadow) {
+ 1054         state->border_scale_x = state->screen_scale_x;
+ 1055         state->border_scale_y = state->screen_scale_y;
+ 1056     } else {
+ 1057         state->border_scale_x = state->blur_scale_x;
+ 1058         state->border_scale_y = state->blur_scale_y;
+ 1059     }
+ 1060 

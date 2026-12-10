@@ -1,0 +1,52 @@
+# Desk rules
+
+In force from 2026-12-11 00:05. Sources: architect blocks dia-20261210-2355 (C, D, E, F, G), dia-20261210-2355-add (H, I, J, K) and dia-20261211-0005 (clock, trigger, service times, STATE line). The seat is named in `docs/SEATS.md`.
+
+## 1. Clock and trigger
+
+- A desk round every 30 minutes, day and night. Rounds do not wait for returns.
+- A lab REQUEST starts a round within 10 minutes, off the clock.
+- Every round is written in `docs/bridge/BRIDGE-LOG.md`, including a round that found nothing: `round N HH:MM: nothing new`.
+- Service times the labs were told: answer 30 min, mirror 60 min, Linux run 2 h, decision in the run's round, cards 60 min. A miss is one inbox line that names which service time was missed.
+
+## 2. Card size (2355 C)
+
+A card is one M1 gate row end to end, not one function:
+
+1. the pure module change and its tests, Linux-runnable;
+2. the gor call-site diff, written in the card and marked NOT_RUN on macOS when it touches AppKit;
+3. the LEDGER evidence line the return must fill.
+
+Target 2 to 4 lab hours per card. A card that cannot fill those three parts is not a card.
+
+Merge rule: single-function cards that belong to one row family are cut as one card at the next cut. The PROP-sub family (1ns-209, 210, 211) and the CONF-global-sub-* family are the named cases. No card is cut below one row.
+
+## 3. Backlog and self-pull (2355 D)
+
+- Each queue carries a ranked BACKLOG of at least 10 cut-ready cards beyond the open ones, with their files: `BACKLOG-1NS.md`, `BACKLOG-IN2TINCT.md`.
+- A lab that finishes a card takes the next backlog card without asking the desk, and the desk records the pull in the queue on the next round.
+- The desk refills any queue below 3 cut-ready cards in the same round.
+- The old cap rule is deleted: "at most 3 open 1ns packets and at most 3 open in2 packets" (was `QUEUE-1NS.md:123`, cited as `:936` in the block, line numbers having drifted; the same cap sat at `QUEUE-IN2TINCT.md:98`). Open cards are 9 per lab, a floor set by the owner on 2026-12-10 13:17. Three is the WIP limit, not the queue.
+
+## 4. Questions and defaults (2355 E)
+
+A lab question states its default. The lab proceeds on that default, marks the return "on default", and goes on. The desk answer can revise it. A question never stops a card, and the desk answers within 30 minutes anyway.
+
+## 5. Report format (2355 F)
+
+Every lab return ends with a `waiting on:` line: `<id> since <time>`, or `engel yok` when it is empty. A return without that line is answered by the desk with one line asking for it, not rejected.
+
+## 6. Daily numbers (2355 G, 2355-add H, I, K)
+
+- Each lab files a daily line: budget % measured, open cards, returns today, lines that reached gorav main or the delivery branch, and the `waiting on:` line. 1ns files it in `INBOX-1NS.md`, in2 in `INBOX-IN2TINCT.md`.
+- Target is at least 50% budget. Below 20% on two consecutive days is an inbox entry naming the cause and the fix.
+- A budget that cannot be measured is written `budget not measured` with the cause. It is never left out.
+- The desk records a missing daily report as an inbox line by 21:00 UTC and names the missed service time.
+- One `STATE.md` line each morning, from both reports: `labs: 1ns X% / in2 Y% budget, N returns, M lines in product`. A lab below 20% budget, or with a `waiting on` older than its service time, is a desk defect first, and the inbox entry says which service time was missed.
+
+## 7. Evidence discipline that does not change
+
+- The desk never says a run passed. A count comes from a log file, or from a desk re-run, and the record names which.
+- A symbol absent from a named tree is NOT_RUN with the tree named, never a finding.
+- Mirror means: archive sha256 compared with the page entry, inner SHA256SUMS verified, secret scan run, files under `returns/<id>/`, and a `DESK-NOTE.txt` that says what was checked.
+- The desk decides integrate, revise or reject. goreda integrates, and the desk records no integrated sha it has not seen.

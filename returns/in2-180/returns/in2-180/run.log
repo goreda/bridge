@@ -1,0 +1,127 @@
+# in2-180 run log - Linux Swift 6.0.3 (Swift version 6.0.3 (swift-6.0.3-RELEASE))
+# 2026-12-10 10:02 UTC tree: vendored gorav package (bridge snapshot e789bae7) with the packet main-tip SubtitlePlan.swift and SubtitlePlanTests.swift swapped in (BASE-SHA256 OK) + this card change and cases
+$ swift build --scratch-path /tmp/work/plan180-scratch --target subtitle-plan-tests
+warning: 'tree': Invalid Exclude '/tmp/work/in2-180/tree/Tests/VTPublicProducer/run-portable.sh': File not found.
+warning: 'tree': Invalid Exclude '/tmp/work/in2-180/tree/Tests/VTProducer/run-portable.sh': File not found.
+warning: 'tree': Invalid Exclude '/tmp/work/in2-180/tree/Sources/dovi-hdrtest/gen_ref_fields.py': File not found.
+Building for debugging...
+[0/3] Write swift-version-411BFFA3241C6A41.txt
+[1/3] Write sources
+[4/4] Emitting module GorAVSubtitles
+[5/17] Compiling GorAVSubtitles ASSParser.swift
+[6/17] Compiling GorAVSubtitles SRTParser.swift
+[7/17] Compiling GorAVSubtitles SubtitleAutoLoad.swift
+[8/17] Compiling GorAVSubtitles SubtitleController.swift
+[9/17] Compiling GorAVSubtitles SubtitleCue.swift
+[10/17] Compiling GorAVSubtitles SubtitleCueDelivery.swift
+[11/17] Compiling GorAVSubtitles SubtitleCueOutput.swift
+[12/17] Compiling GorAVSubtitles SubtitlePlan.swift
+[13/17] Compiling GorAVSubtitles SubtitleSchedule.swift
+[14/17] Compiling GorAVSubtitles SubtitleSidecarSession.swift
+[15/17] Compiling GorAVSubtitles SubtitleTrack.swift
+[16/17] Compiling GorAVSubtitles SubtitleTypography.swift
+[17/17] Compiling GorAVSubtitles VTTParser.swift
+[19/19] Emitting module subtitle_plan_tests
+[20/20] Compiling subtitle_plan_tests SubtitlePlanTests.swift
+Build of target: 'subtitle-plan-tests' complete! (5.74s)
+BUILD_EXIT:0
+$ swift run --scratch-path /tmp/work/plan180-scratch subtitle-plan-tests
+warning: 'tree': Invalid Exclude '/tmp/work/in2-180/tree/Tests/VTPublicProducer/run-portable.sh': File not found.
+warning: 'tree': Invalid Exclude '/tmp/work/in2-180/tree/Tests/VTProducer/run-portable.sh': File not found.
+warning: 'tree': Invalid Exclude '/tmp/work/in2-180/tree/Sources/dovi-hdrtest/gen_ref_fields.py': File not found.
+warning: 'tree': found 1 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-180/tree/Sources/timing-ledger-tests/ClockScenarioReplay.swift
+warning: 'tree': found 4 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-180/tree/Sources/subtitle-tests/SubtitleControllerTests.swift
+    /tmp/work/in2-180/tree/Sources/subtitle-tests/ASSTests.swift
+    /tmp/work/in2-180/tree/Sources/subtitle-tests/SubtitleTrackTests.swift
+    /tmp/work/in2-180/tree/Sources/subtitle-tests/SubtitlePlanTests.swift
+warning: 'tree': found 4 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-180/tree/Sources/subtitle-tests/SubtitleControllerTests.swift
+    /tmp/work/in2-180/tree/Sources/subtitle-tests/SRTTests.swift
+    /tmp/work/in2-180/tree/Sources/subtitle-tests/SubtitleTrackTests.swift
+    /tmp/work/in2-180/tree/Sources/subtitle-tests/SubtitlePlanTests.swift
+warning: 'tree': found 4 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-180/tree/Sources/subtitle-tests/SubtitleControllerTests.swift
+    /tmp/work/in2-180/tree/Sources/subtitle-tests/ASSTests.swift
+    /tmp/work/in2-180/tree/Sources/subtitle-tests/SRTTests.swift
+    /tmp/work/in2-180/tree/Sources/subtitle-tests/SubtitlePlanTests.swift
+warning: 'tree': found 4 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-180/tree/Sources/subtitle-tests/SubtitleControllerTests.swift
+    /tmp/work/in2-180/tree/Sources/subtitle-tests/ASSTests.swift
+    /tmp/work/in2-180/tree/Sources/subtitle-tests/SRTTests.swift
+    /tmp/work/in2-180/tree/Sources/subtitle-tests/SubtitleTrackTests.swift
+warning: 'tree': found 4 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-180/tree/Sources/subtitle-tests/ASSTests.swift
+    /tmp/work/in2-180/tree/Sources/subtitle-tests/SRTTests.swift
+    /tmp/work/in2-180/tree/Sources/subtitle-tests/SubtitleTrackTests.swift
+    /tmp/work/in2-180/tree/Sources/subtitle-tests/SubtitlePlanTests.swift
+warning: 'tree': found 2 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-180/tree/Sources/live-control-tests/lua-reference/run-live-control.lua
+    /tmp/work/in2-180/tree/Sources/live-control-tests/lua-reference/vendor/photon-live-control.lua
+warning: 'tree': found 1 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-180/tree/Sources/GorAVMetalPresenter/core/RenderGraph.swift
+[0/1] Planning build
+Building for debugging...
+[0/5] Write swift-version-411BFFA3241C6A41.txt
+[1/5] Wrapping AST for subtitle-plan-tests for debugging
+[2/5] Wrapping AST for GorAVSubtitles for debugging
+[3/5] Write Objects.LinkFileList
+[4/5] Linking subtitle-plan-tests
+Build of product 'subtitle-plan-tests' complete! (0.94s)
+PASS: contentID deterministic
+PASS: contentID changes on text change
+PASS: contentID changes on timing change
+PASS: contentID changes on style association change
+PASS: contentID changes on style table change
+PASS: contentID changes on override findings
+PASS: contentID changes on skipped-style findings
+PASS: line-count boundary unambiguous (ab vs a|b)
+PASS: embedded NUL changes identity
+PASS: style field boundary unambiguous (ab+c vs a+bc)
+PASS: fontSize 1e-9 difference changes identity (no rounding collapse)
+PASS: PlayRes presence changes identity
+PASS: PlayRes value change changes identity
+PASS: PlayRes per-axis presence changes identity
+PASS: nil vs empty styleName are distinct identities
+PASS: A->B->A: contentID returns (identity, not freshness)
+PASS: A->B->A: generation advanced
+PASS: A->B->A: full revision pair never reused
+PASS: generation strictly monotonic
+PASS: generation reaches max
+PASS: exhaustion throws typed refusal
+PASS: no wrap: counter stays at max after refusal
+PASS: plan carries PlayRes
+PASS: srt plan has no PlayRes
+PASS: plan contentID matches compute
+PASS: gap -> empty with plan revision
+PASS: active cue with plan revision, no suppression
+PASS: end is exclusive at plan level
+PASS: HDR -> typed refusal with plan revision
+PASS: HDR refusal even in gaps (no misrender)
+PASS: three-way overlap: latest-starting wins, suppressed [1,2] sorted
+PASS: two-way overlap: suppressed [1]
+PASS: single coverage: no suppressed indices
+PASS: equal-start tie: first in track order wins
+PASS: pts == start inclusive (half-open [start,end))
+PASS: duplicate cue indices -> typed finding; shared-index suppression visibly ambiguous
+PASS: absent PlayRes -> declared default 384x288
+PASS: usedDefaultPlayRes true when absent
+PASS: raw PlayRes used when present, flag false
+PASS: presenter echo carries generation only
+PASS: echo changes across reissue (same content, new generation)
+PASS: SP-TRAP: non-finite/unrepresentable cue times hash distinctly, no trap
+PASS: SP-TRAP: distinct huge magnitudes keep distinct identities
+PASS: SP-TRAP: -0.0 and +0.0 keep the same millisecond identity
+PASS: 180-force-vs-none-content-id-differs
+PASS: 180-content-id-stable-within-force
+PASS: 180-force-dropped-tags-reported-per-cue
+PASS: 180-force-cue-without-tags-reports-none
+PASS: 180-force-dropped-reports-whole-plan
+PASS: 180-force-tags-never-reach-resolution
+PASS: 180-no-policy-tags-reach-resolution
+PASS: 180-no-policy-nothing-dropped
+PASS: 180-resolved-style-is-configured-association
+PASS: 180-compute-policy-field-differs
+ALL_CHECKS_PASS
+RUN_EXIT:0

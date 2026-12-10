@@ -1,0 +1,1 @@
+8f387a6b0310e7fb9ddc821dcb6955fc5374ede59c06a65d17807e31709b7846  Sources/GorAVSubtitles/SubtitleSidecarPlan.swift  (gorav main tip 5cb5d9a, desk read 2026-12-10 14:19 +03)
