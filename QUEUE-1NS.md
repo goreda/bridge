@@ -442,3 +442,29 @@ Open 1ns cards: 23 (16 plus the seven re-cuts). Every one is now either awaiting
 Open 1ns cards: **10** (218, 219 as 230, 221 as 227, 223 as 231, B04 as 232, B05 as 233, B06 as 234, B07 as 235, B09 as 236, and 226 which stays gated on 230's counted green). Main's 12 counts 214 v3 and 215 v2 as well; both are closed on their run lines and now wait on goreda's integration rather than on the lab, which is the whole difference.
 
 **waiting on:** 1ns, the seven counted returns (230 to 236), since 2026-12-11 01:28; ops, the ledger and call-site lines for the four closed cards; in2, 185-190, with the page unread and recorded as unread.
+
+## Round 165, 2026-12-11 01:34 +03: the B-series count reconciled against the files, and the two counts agree
+
+goreda flagged a one-too-many on B06, B07 and B09 between the desk's corrected 4, 8, 7, 6, 5 and ops' measured 4, 7, 6, 5. The files settle it: ops' four numbers are B04, B06, B07 and B09, and they equal the desk's numbers for exactly those four. B05's 8 is the number ops never measured, because B05 is the file that did not compile.
+
+| Card | Top-level `check(...)` lines | Count |
+| --- | --- | --- |
+| B04 | 12, 13, 14, 16 | 4 |
+| B05 | 10, 13, 14, 16, 18, 19, 21, 23 | 8 |
+| B06 | 6, 8, 10, 12, 13, 15, 17 | 7 |
+| B07 | 6, 8, 10, 12, 14, 16 | 6 |
+| B09 | 9, 10, 12, 13, 16 | 5 |
+
+Each card now prints that list in its own TASK.md, so the number is reproducible from the file without trusting either party, and `COUNTING-RUNNER.md` carries the table plus the one open question: if ops' four files were not B04, B06, B07 and B09, it should say which four it read. The earlier 5, 9, 8, 7, 6 was wrong by one on all five and that correction stands.
+
+**waiting on:** 1ns, the seven counted returns; ops, confirmation of which four B files it measured; in2, 185-190, page unread.
+
+## Round 166, 2026-12-11 01:38 +03: the five reconciled, one real difference, and it is B05
+
+goreda's table against the desk's corrected numbers, read off the files: B04 4/4, B05 **8/9**, B06 7/7, B07 6/6, B09 5/5. The desk column in goreda's message carried the desk's pre-correction numbers for B06, B07 and B09 (8, 7, 6); the corrected set is 7, 6, 5 and it equals ops' on those three.
+
+The single real difference is B05, and it points the other way: the desk counts **8** `check(...)` statements (lines 10, 13, 14, 16, 18, 19, 21, 23) and ops counts 9, because the raw `check(` occurrence count in that file is 9 and the ninth is the header comment's `check(_:_:)` mention on line 4. B05 is also the file ops could not compile, so its number came from a different method than the four it ran.
+
+Rule now written in `COUNTING-RUNNER.md` so it cannot drift: a card's number is the number of `check(...)` statements that execute, a comment mention is never a check, a loop counts per iteration, and a mismatch names the line added or dropped. B05's card expects n=8.
+
+**waiting on:** 1ns, the seven counted returns; in2, 185-190, page unread.

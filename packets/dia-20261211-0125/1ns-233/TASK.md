@@ -14,6 +14,22 @@ The card's return came back with no counting marker: its runner reports failures
 3. The file shipped in `files/` is a **fragment** and does not compile on its own: no `import GorAVSubtitles`, no `@main`, no `check` helper, only 8 bare `check(...)` statements plus a header saying the block is to be appended to the typography target's test file. The returned file must be a **runnable file**: `import GorAVSubtitles`, a `@main` runner, a `check(_:_:)` helper that increments `passed` and logs failures, the 8 assertions unchanged byte for byte, `ALL_CHECKS_PASS n=8` and exit 0 on success, `FAILURES=n` and exit 1 on failure, and exit 1 when the count is zero. Block C asks for a card end to end, so a fragment that needs another tree to compile is not a return.
 4. Do not touch the product file. A product change makes this a different card.
 
+
+### Where n=8 comes from, line by line
+
+Read off `files/B05-tests.swift` on 2026-12-11 01:34; every one of these lines is a top-level `check(...)` and none sits in a loop, so each runs exactly once and the run must print n=8:
+
+   - line 10: M1 the row's pair carries against an ordinary extent
+   - line 13: M2 2x == width is the reported boundary
+   - line 14: M2b beyond the boundary also refuses
+   - line 16: M3 2y == height refuses on its own axis
+   - line 18: M4a non-finite x refused
+   - line 19: M4b non-finite extent refused
+   - line 21: M5 zero width refused as nonPositiveExtent
+   - line 23: M6 negatives carry
+
+The only other occurrence of the word in the file is the header comment's `check(_:_:) assumed.`, which is a comment and not a check. If your run prints a different number, the difference is in the file you built, not in this count, and the return must say which line was added or dropped.
+
 ## Done means
 
 - **Card run:** the rewritten test against the card's product file. Expect `ALL_CHECKS_PASS n=<count>`, exit 0, with the count matching your derivation.
