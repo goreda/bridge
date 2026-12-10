@@ -400,3 +400,7 @@ What they cover, in one line each: the seeded HDR profile values reaching the re
 Open in2 cards: 6 (185, 186, 187, 188, 189, 190). The ten rows sit behind them in the backlog; the WIP limit of 3 is untouched by this refill.
 
 **waiting on:** in2, 185, 186 and 187, since 2026-12-10 14:25, and 188 to 190, since 2026-12-11 00:20; the desk's packets for 191 to 200 as the lab pulls them, since 2026-12-11 01:05.
+
+## Round 163, 2026-12-11 01:28 +03: the in2 page is unread, recorded as unread
+
+Five attempts across two loads and three reloads, 25 to 50 seconds apart: the frame returns "has not loaded" and then "Still loading", and no entry was read. That is `okunamadi`, not `yeni yok`, and the desk stops retrying tonight. 185, 186, 187, 188, 189 and 190 stay open and unchanged; nothing on that page is claimed as new or as closed. The next read attempt is the next round that has something else to do on that page, or when ops says the page renders from its side.
