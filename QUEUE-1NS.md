@@ -7,11 +7,11 @@ Every card carries: full run requested by architect block dia-20261207-1415, for
 | Rank | Row | What | Packet |
 | --- | --- | --- | --- |
 | 1 | 1ns-192 | standalone harness for LabStereoResolver | packets/dia-20261207-1415/1ns-192/TASK.md |
-| 2 | 1ns-193 | standalone harness for LabMusicMode | packets/dia-20261207-1415/1ns-193/TASK.md |
+| 2 | 1ns-193 | standalone harness for LabMusicEngineMode, LabMusicModeReason, LabMusicBackground, LabMusicPresentation (LabMusicMode.swift) | packets/dia-20261207-1415/1ns-193/TASK.md |
 | 3 | 1ns-194 | standalone harness for PacketFeedMachine and LeaseTable | packets/dia-20261207-1415/1ns-194/TASK.md |
 | 4 | 1ns-195 | standalone harness for StereoLookProducer | packets/dia-20261207-1415/1ns-195/TASK.md |
 | 5 | 1ns-196 | standalone harness for PhotonGrainRuntime and PhotonGrainClock | packets/dia-20261207-1415/1ns-196/TASK.md |
-| 6 | 1ns-197 | standalone harness for StereoLookStageAdapter, StageSource and StageSubmission | packets/dia-20261207-1415/1ns-197/TASK.md |
+| 6 | 1ns-197 | standalone harness for StereoLookStageAdapter, StereoLookStageSource, StereoLookStageSubmission | packets/dia-20261207-1415/1ns-197/TASK.md |
 | 7 | 1ns-198 | standalone harness for PhotonSharpRuntime | packets/dia-20261207-1415/1ns-198/TASK.md |
 | 8 | 1ns-199 | standalone harness for NodeSourcePreparation | packets/dia-20261207-1415/1ns-199/TASK.md |
 
@@ -179,3 +179,5 @@ Queue rule (desk, replaced by block dia-20261207-2335 item 9, 2026-12-07 23:35):
 | 1ns-152, 1ns-155 | closed 2026-12-09 18:20 by the desk, no return (block dia-20261209-1800 B4) | |
 
 Withdrawn 2026-12-10 02:50: 1ns-182 and 1ns-183 (their in2 cards 157, 158 went to the gor lane under block dia-20261210-0100 B4).
+
+Round 105 (2026-12-10 03:45): symbol table from main (gorav 32cac29) applied: 1ns-193 and 1ns-197 renamed to the real type names. Already returned, names as the lab used them: 1ns-186 (types LabPTS, LabRational, LabPTSError in LabPTSDuration.swift), 1ns-191 (type LabMargin, LabMarginOracle.swift:14).

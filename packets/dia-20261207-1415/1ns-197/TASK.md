@@ -1,4 +1,4 @@
-# 1ns-197 standalone harness for StereoLookStageAdapter, StageSource and StageSubmission. Lab: 1ns.
+# 1ns-197 standalone harness for StereoLookStageAdapter, StereoLookStageSource and StereoLookStageSubmission (three files). Lab: 1ns.
 Issued by goreda 2026-12-10. Base: bridge main with round 101 (public clone); newest full public gorav tree on the bridge is snapshots/gorav-d323efd57a8056eadac9c5e96ed59cda2453168a (name the tree you used; the delivery tip is newer and its gorav files named below are on gorav main, not all in this snapshot).
 Inputs: Sources/GorAVPlaybackCore/StereoLookStageAdapter.swift, StereoLookStageSource.swift, StereoLookStageSubmission.swift of the d323efd5 tree. Standalone-harness card (a subsystem with no test in any target; it does not wait on in2) (block dia-20261210-0100 B3/B4), not a plan card.
 Item: (a) Read Sources/GorAVPlaybackCore/StereoLookStageAdapter.swift, StereoLookStageSource.swift, StereoLookStageSubmission.swift and its callers in the public tree. (b) Write the checks for: invalidation, consume refusals, frame outcomes. Every check names the product file:line it reads. Invented data only.
