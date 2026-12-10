@@ -1,0 +1,13 @@
+=== 1ns-208 cue-output-main.swift B1-B8 block, gorav main 8cd72d5a
+host: returns/1ns-208/cue-output-main.swift (imports GorAVSubtitles + GorAVPlaybackCore; the tree's SidecarFixtureRows/CueBatchFixtureRows/EmbeddedCuePortChecks are compiled alongside it, as the cue-output-tests target does)
+cmd: swift build --product ns-cue-208 && .build/debug/ns-cue-208
+build: Build of product 'ns-cue-208' complete! (3.87s)
+build_exit=0
+output tail:
+ROW t06/discovery.tags PINNED PASS
+ROW t06/discovery.formats PINNED PASS
+ROW t06/discovery.determinism PINNED PASS
+sidecar-fixture-rows: 26 PASS, 0 FAIL
+cue-batch-fixture-rows: 46 PASS, 0 FAIL
+cue-output-tests: 304 PASS, 0 FAIL
+run_exit=0
