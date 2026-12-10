@@ -42,10 +42,10 @@ Not run by the desk: Swift, the eight hosts, any compile of the changed product 
 | 1ns-201 | 16 PASS, ALL_CHECKS_PASS, run_exit=0 (lines 5-20, 21) | CLOSED, integrate via Wireframe201.diff onto gor tip 55985e88 |
 | 1ns-202 | 8 PASS, ALL_CHECKS_PASS, run_exit=0 (lines 31-38, 39) | CLOSED, integrate. The return README says 9 checks; the host prints 8 PASS. The run is the count of record. |
 | 1ns-203 | build_exit=1: SubtitleAutoLoad.swift:152:77 and :157:92 "extra argument in call" | REVISE (compile). Root cause below. |
-| 1ns-204 | 11 PASS, ALL_CHECKS_PASS, run_exit=0 (lines 8-18, 19) | CLOSED, integrate |
-| 1ns-205 | 8 PASS, ALL_CHECKS_PASS, run_exit=0 (lines 8-15, 16) | CLOSED, integrate after 1ns-204 |
+| 1ns-204 | 11 PASS, ALL_CHECKS_PASS, run_exit=0 (lines 8-18, 19) | CLOSED for the module, integrate. The G1177 test-target block SubtitleTrackTests.swift (9 checks) has NO RUN: test present, run absent. The card stays open on that block until the ops host runs it. |
+| 1ns-205 | 8 PASS, ALL_CHECKS_PASS, run_exit=0 (lines 8-15, 16) | CLOSED for the module, integrate after 1ns-204. The G1177 test-target block SubtitleTrackTests.swift (6 checks) has NO RUN: test present, run absent. The card stays open on that block. |
 | 1ns-206 | build_exit=1, the same two errors on the same file | REVISE (compile), same root cause as 1ns-203 |
-| 1ns-207 | 12 PASS, 1 FAIL: "non-finite cue passes through untouched", FAILURES=1, run_exit=1 | REVISE the host, module stands. The failing check is a test defect. |
+| 1ns-207 | RETIRED line: 12 PASS, 1 FAIL on the round-112 body, FAILURES=1, run_exit=1 | REVISE the host, module stands (the failing check is a test defect). The G1177 body is rewritten, so that run no longer describes the card: NEW BODY, RUN PENDING. The card waits for a run on the new body after the host fix, and its new SubtitleTrackTests.swift block (7 checks) has no run either. |
 | 1ns-208 | 11 PASS, ALL_CHECKS_PASS, run_exit=0 (lines 8-18, 19) | CLOSED, integrate |
 
 ## The 1ns-203 and 1ns-206 root cause (one defect, two cards)
@@ -70,3 +70,29 @@ packets/dia-20261210-1200-revise/1ns-203/TASK.md, /1ns-206/TASK.md, /1ns-207/TAS
 ## Not yet mirrored
 
 The 1ns page carries a later entry, G1177 (2026-12-10 11:58): seven rebased returns (returns-r2-1ns-202..208) on the gorav b2521a2 export, superseding G1174 and G1175. Page shas: 202 1a513cf7..., 203 18021f3a..., 204 35dd2b38..., 205 b6b1e44c..., 206 a8059588..., 207 dbd0f7d5..., 208 67bb01b5.... The desk has not mirrored them yet: the page's asset fetch needs a live content lease and the desk's route expired mid-fetch. They are recorded here so nothing is lost; the desk mirrors and cmp-checks them against the round-112 copies before any of the five PASS closures is read as covering them.
+
+## G1177 mirrored, 2026-12-10 12:17 (cmp against the round-112 bytes)
+
+Seven rebased returns downloaded, every archive sha256 equal to the page entry, every inner SHA256SUMS verified (0 FAIL). They are mirrored into returns/1ns-202..208 with the round-112 copy kept under round112-superseded/; each folder has DESK-NOTE-r2.txt.
+
+| Card | Product file vs round-112 | main.swift | Test-target block | What the ops run covers |
+| --- | --- | --- | --- | --- |
+| 1ns-202 | one line: `extensions` gains "vtt" (base change only) | identical | none | carries over: the card addition and the host are unchanged |
+| 1ns-203 | one line: the same "vtt" base line; the two failing joinedPath call sites are unchanged | identical | none | does not apply: the compile error is still there, the revise packet stands as written |
+| 1ns-204 | base only: vtt branch in load(), two comments; the slang addition unchanged | identical | new SubtitleTrackTests.swift (9 checks) | carries over for the module; the test-target block is not covered by any run |
+| 1ns-205 | base only: the vtt branch; the audio-language overload unchanged | identical | new SubtitleTrackTests.swift (6 checks) | carries over for the module; the test-target block is not covered |
+| 1ns-206 | one line: the same "vtt" base line; fontAttachments unchanged; the failing call sites unchanged | identical | none | does not apply: the compile error is still there |
+| 1ns-207 | base rewritten: Fenwick OverlapIndex, issueTotal, 64-witness bound; fixTiming byte-identical; init re-applied around the new scan | identical | new SubtitleTrackTests.swift (7 checks) | does not cover the new body: the card needs a fresh ops run after the host fix |
+| 1ns-208 | byte-identical | identical | new cue-output-main.swift (B1-B8) | carries over: nothing in the product file changed |
+
+So of the five PASS cards, 202, 204, 205 and 208 carry their run over to the mirrored bytes for the module; 207 does not (its body changed under the fix), and it was in revise anyway. 203 and 206 keep their compile error in the rebased files.
+
+An archive named returns-r2-1ns-201.tgz also sits on the page, but no entry the desk has read describes it (G1177 lists 202 to 208 only). 1ns-201 stays on the round-112 bytes that passed 16/16; the desk reads that entry at the next scan before treating the r2-201 file as a return.
+
+## Test-target blocks from G1177: present, not run
+
+1ns-204 SubtitleTrackTests.swift (9 checks), 1ns-205 SubtitleTrackTests.swift (6 checks), 1ns-207 SubtitleTrackTests.swift (7 checks) and 1ns-208 cue-output-main.swift (blend cases B1-B8) are test-target files the cards asked for and no run of any kind covers them. Written as test present, run absent. They close on an ops run, not on the desk's reading.
+
+## 1ns-201 and the r2 archive
+
+The page carries an archive named returns-r2-1ns-201.tgz, and no entry the desk has read describes it: G1177 lists 202 to 208 only. 1ns-201 therefore stays on the round-112 bytes that passed 16 of 16, and the desk reads the page entries at the next scan before treating the r2-201 file as a return. It is not excluded from the record; it is held with the reason stated here.

@@ -1,0 +1,11 @@
+1ns-204 round-2 return (G1177, 2026-12-10 11:58): archive sha256 35dd2b3829981ffc2089ae836313ab0909d76d49e5bed5104c976f62ee590894,
+equals the page entry. Inner SHA256SUMS verified by the desk, all files OK.
+Unpacked into returns/1ns-204/; the round-112 copy is kept under round112-superseded/.
+
+cmp against the round-112 copy:
+Same card change, new base. SubtitleTrack.swift differs in the base only: the load() guard and a new vtt branch (VTTParser.parseThrowing), plus two comments naming .vtt. The slang addition (slangDefault, LanguageHint, languageMatches, preferredTrackIndex) is unchanged. main.swift byte-identical; new file SubtitleTrackTests.swift carries the 9-check test-target block the card asked for.
+
+Coverage: the ops host log in this folder (HOST-RUN-20261210.log) was produced from the
+round-112 bytes, not from these. Where the product file and main.swift are unchanged the
+run carries over; where the product file changed (204, 205, 207 base) the run does not
+cover it and the card needs a fresh ops run before it closes.
