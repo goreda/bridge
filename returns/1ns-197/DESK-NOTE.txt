@@ -1,0 +1,1 @@
+1ns-197 (G1170, 2026-12-10 03:42): archive returns-1ns-197.tgz sha256 20b0a1cda2d3a838a80d4a55fdb742678245659ba1b42bed7f8013e4a96450b2, equals the page entry. Inner SHA256SUMS by the desk: all OK, 4 files. Standalone harness, every check NOT_RUN by the lab (no toolchain). Not built by the desk. Secret scan clean.

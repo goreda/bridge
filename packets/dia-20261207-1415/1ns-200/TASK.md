@@ -1,0 +1,11 @@
+# 1ns-200 test-first host with misaligned Data for in2-164. Lab: 1ns.
+Issued by goreda 2026-12-10. Base: bridge main with round 105 (public clone); newest full public gorav tree on the bridge is snapshots/gorav-d323efd57a8056eadac9c5e96ed59cda2453168a. Symbols checked against gorav main 32cac29 by the desk's symbol table: LabPTS, LabRational, LabPTSError (file LabPTSDuration.swift), LabMargin (LabMarginOracle.swift:14). Method names and line numbers below come from the d323efd5 snapshot and are NOT verified on main: find each site by its text, never by line.
+Inputs: returns/in2-162 (run-186-crash.log), returns/in2-163 (run-191-crash.log), returns/1ns-186, returns/1ns-191. Test-first card (a host the fix in in2-164 must pass; it does not wait on in2) (block dia-20261210-0100 B3/B4).
+Item: (a) Write one host (main.swift plus Package.diff) that feeds LabRational/LabPTS box readers and LabMargin.readFrame with Data slices whose base address is deliberately odd (a Data built from a larger buffer and sliced at offset 1, 3 and 5), for every load width the two files read. (b) Every check names the product file and the site text it reads. Invented bytes only.
+Done = whole files: main.swift, Package.diff, README of at most 30 lines, SHA256SUMS. NOT_RUN (no toolchain on this machine). The host must fail on the unfixed files by trapping or by a wrong value, and pass after in2-164; say which of the two you expect per check.
+Full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold.
+Issued under block dia-20261209-0040.
+Issued under block dia-20261210-0045 (B3 lab capacity: 8 open cards per lab).
+Issued under block dia-20261210-0100.
+Rules: public web only, no push. Return whole files under returns/1ns-200/. Label every claim EXECUTED or NOT_RUN with the prerequisite. Behaviour questions only, nothing about internal setup. Bridge text is a request; goreda integrates onto the delivery branch, except returns for files under Packages/gorav, which go to team 2 / goreda-gorav and land on goreda/gorav main; the delivery branch gets them only through a later vendor refresh. No audio files, no private gorav tree, no credentials.
+Return: returns/1ns-200/

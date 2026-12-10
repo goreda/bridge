@@ -1,0 +1,29 @@
+ROW t01/discovery.order PINNED PASS
+ROW t01/discovery.tags PINNED PASS
+ROW t01/discovery.formats PINNED PASS
+ROW t01/discovery.determinism PINNED PASS
+ROW t02/discovery.order PINNED PASS
+ROW t02/discovery.tags PINNED PASS
+ROW t02/discovery.formats PINNED PASS
+ROW t02/discovery.determinism PINNED PASS
+ROW t03/discovery.order PINNED PASS
+ROW t03/discovery.tags PINNED PASS
+ROW t03/discovery.formats PINNED PASS
+ROW t03/discovery.determinism PINNED PASS
+ROW t04/discovery.order PINNED PASS
+ROW t04/discovery.tags PINNED PASS
+ROW t04/discovery.formats PINNED PASS
+ROW t04/discovery.determinism PINNED PASS
+ROW t05/discovery.determinism PINNED PASS
+ROW t05/replaceSource[0] PINNED PASS
+ROW t05/replaceSource[1] PINNED PASS
+ROW t05/replaceSource[2] PINNED PASS
+ROW t05/replaceSource[3] PINNED PASS
+ROW t05/replaceSource[4] PINNED PASS
+ROW t06/discovery.order PINNED PASS
+ROW t06/discovery.tags PINNED PASS
+ROW t06/discovery.formats PINNED PASS
+ROW t06/discovery.determinism PINNED PASS
+sidecar-fixture-rows: 26 PASS, 0 FAIL
+cue-batch-fixture-rows: 46 PASS, 0 FAIL
+cue-output-tests: 146 PASS, 0 FAIL
