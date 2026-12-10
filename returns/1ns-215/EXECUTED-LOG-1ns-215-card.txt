@@ -1,0 +1,17 @@
+# EXECUTED-LOG 1ns-215, card run
+
+Command source: `packets/dia-20261211-0040/RUN-COMMAND.md` and `returns/1ns-215/MODULE-GLOB.md`.
+Base tree: goreda/gorav main `5d90e4a7` Sources/GorAVSubtitles, with the returned file replacing ASSParser.swift.
+Module glob product: ASSParser.swift 82549e21. Test file: card test 0b2d8ca7.
+Toolchain: Swift 6.0.3 RELEASE, Linux x86_64. `.build` created first (step 0).
+Runner shape: A (the test file declares @main), compiled with `-parse-as-library`.
+
+Module build: OK (rc=0)
+
+Test compile: OK (rc=0)
+
+Run output: `ALL_CHECKS_PASS`
+
+PASS lines: 0. The helper prints only failures, so a bare `ALL_CHECKS_PASS` with no count is not evidence under the current rule.
+
+Raw logs: `logs/run-card/` beside this file.

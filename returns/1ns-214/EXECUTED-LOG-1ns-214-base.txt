@@ -1,0 +1,28 @@
+# EXECUTED-LOG 1ns-214, base run
+
+Command source: `packets/dia-20261211-0040/RUN-COMMAND.md` and `returns/1ns-214/MODULE-GLOB.md`.
+Base tree: goreda/gorav main `5d90e4a7` Sources/GorAVSubtitles, with the returned file replacing ASSParser.swift.
+Module glob product: base-ASSParser.swift 855f9574. Test file: card test e2583c83.
+Toolchain: Swift 6.0.3 RELEASE, Linux x86_64. `.build` created first (step 0).
+Runner shape: A (the test file declares @main), compiled with `-parse-as-library`.
+
+Module build: OK (rc=0)
+
+Test compile: FAILED
+
+```
+/tmp/bridge/returns/1ns-214/1ns-214/ASSTests.swift:147:43: error: cannot find 'SubtitleColour' in scope
+    |                                           `- error: cannot find 'SubtitleColour' in scope
+/tmp/bridge/returns/1ns-214/1ns-214/ASSTests.swift:148:60: error: cannot find 'SubtitleColour' in scope
+    |                                                            `- error: cannot find 'SubtitleColour' in scope
+/tmp/bridge/returns/1ns-214/1ns-214/ASSTests.swift:149:60: error: cannot find 'SubtitleColour' in scope
+    |                                                            `- error: cannot find 'SubtitleColour' in scope
+/tmp/bridge/returns/1ns-214/1ns-214/ASSTests.swift:150:51: error: cannot find 'SubtitleColour' in scope
+    |                                                   `- error: cannot find 'SubtitleColour' in scope
+/tmp/bridge/returns/1ns-214/1ns-214/ASSTests.swift:151:50: error: cannot find 'SubtitleColour' in scope
+    |                                                  `- error: cannot find 'SubtitleColour' in scope
+```
+
+Red stated as what it is: the card test does not compile against this product file because the symbol is absent there.
+
+Raw logs: `logs/run-base/` beside this file.

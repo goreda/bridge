@@ -1,0 +1,28 @@
+# EXECUTED-LOG 1ns-215, base run
+
+Command source: `packets/dia-20261211-0040/RUN-COMMAND.md` and `returns/1ns-215/MODULE-GLOB.md`.
+Base tree: goreda/gorav main `5d90e4a7` Sources/GorAVSubtitles, with the returned file replacing ASSParser.swift.
+Module glob product: base-ASSParser.swift 094c5019. Test file: card test 0b2d8ca7.
+Toolchain: Swift 6.0.3 RELEASE, Linux x86_64. `.build` created first (step 0).
+Runner shape: A (the test file declares @main), compiled with `-parse-as-library`.
+
+Module build: OK (rc=0)
+
+Test compile: FAILED
+
+```
+/tmp/bridge/returns/1ns-215/1ns-215/ASSTests.swift:188:24: error: value of type 'ASSParser.Style' has no member 'borderColour'
+    |                        `- error: value of type 'ASSParser.Style' has no member 'borderColour'
+/tmp/bridge/returns/1ns-215/1ns-215/ASSTests.swift:189:29: error: value of type 'ASSParser.Style' has no member 'borderColour'
+    |                             `- error: value of type 'ASSParser.Style' has no member 'borderColour'
+/tmp/bridge/returns/1ns-215/1ns-215/ASSTests.swift:194:53: error: type 'ASSParser' has no member 'resolveBorderColour'
+    |                                                     `- error: type 'ASSParser' has no member 'resolveBorderColour'
+/tmp/bridge/returns/1ns-215/1ns-215/ASSTests.swift:195:68: error: value of type 'ASSParser.Style' has no member 'borderColour'
+    |                                                                    `- error: value of type 'ASSParser.Style' has no member 'borderColour'
+/tmp/bridge/returns/1ns-215/1ns-215/ASSTests.swift:195:34: error: cannot infer contextual base in reference to member 'styleProvided'
+    |                                  `- error: cannot infer contextual base in reference to member 'styleProvided'
+```
+
+Red stated as what it is: the card test does not compile against this product file because the symbol is absent there.
+
+Raw logs: `logs/run-base/` beside this file.
