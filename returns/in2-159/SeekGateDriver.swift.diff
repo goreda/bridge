@@ -1,0 +1,26 @@
+--- a/Sources/GorAVPlaybackCore/SeekGateDriver.swift	2026-12-09 23:47:32.512211131 +0000
++++ b/Sources/GorAVPlaybackCore/SeekGateDriver.swift	2026-12-09 23:52:53.400043244 +0000
+@@ -25,6 +25,7 @@
+                            baseline: SeekTagAdapter.Counters,
+                            gateWindowSeconds: Double = 10.0,
+                            comparison: GatePollComparison = .atLeast,   // in2-145: .atLeast keeps `elapsed >= window`
++                           videoOutcome: SeekTagAdapter.VideoOutcome = .committedAndReset,   // in2-159: default = the old fixed feed
+                            sample: () async -> SeekGateSample,
+                            elapsed: () -> Duration,
+                            sleep: () async -> Void) async -> SeekGateResult {
+@@ -32,9 +33,14 @@
+         var machine = SeekLandingStateMachine(gateWindowSeconds: gateWindowSeconds, gatePollComparison: comparison)
+         let begin = adapter.beginSeek(seconds: seconds, cumulative: baseline)
+         _ = machine.advance(begin.event)
+-        if let f = adapter.late(.videoCommitted, capturedTag: begin.tag).feed {
++        // in2-159: the video leg result enters through the adapter's tagged videoFeed (in2-18 r2.1);
++        // committedAndReset feeds .videoCommitted exactly as before, noChange feeds .videoRefused, other feeds nothing.
++        if let f = adapter.videoFeed(videoOutcome, capturedTag: begin.tag).feed {
+             _ = machine.advance(f.event, taggedGeneration: f.taggedGeneration)
+         }
++        if case .failed(let reason) = machine.phase { return .failed(reason: reason) }
++        // videoRefused: the machine went back to idle with the producer resumed intact, so there is no gate to run.
++        if case .idle = machine.phase { return .failed(reason: "videoRefused") }
+         while true {
+             let s = await sample()
+             let e = SeekTagAdapter.elapsedSeconds(elapsed())
