@@ -162,3 +162,69 @@ The three empty cells are correct, but they are correct **by rule, not by the fi
 ### One column this audit does not settle
 
 The custody column is not audited here. goreda reports that the `PlaybackRegistry` exclusion is impossible because its public types are referenced thirty times outside its own file, including by the macOS audio sink, so the sentence that gates 11 and 12 route only through `DecoderInventoryStore` is under a per-reference check. Until that check reports, no row's custody claim is treated as settled by this desk.
+
+## Pass 3, 2026-12-11 01:47 (round 176): the file after `0c01c0c7`, and the export that unblocks the queue
+
+**Audited file: `LEDGER-9col-defbb568-f73a78dc.tsv`, sha256 `defbb5684c447ee202db451b42f3a1b21dac289d4baab03d0096f482d8eb40ef`.** Base cited as **our main sha `0c01c0c7`** (the export below is `git archive` of that commit), not as a local commit sha: the desk's own shas are a different namespace from the repo's and a base nobody can resolve is worse than no base line at all.
+
+### Counts, read off the file
+
+- 686 lines = header + **685 data rows**, 9 columns, **0 ids appearing twice**
+- `receipt_scope` populated on **10 rows** (was 7): 618, 619, 620, 638, 639, 640, 683, 684, 685, 686
+- slice column unchanged: `M2` 302, `M3` 187, `M4` 64, `M1b` 5, `M1a` 4, `M1c` 1 = **563 milestone labels**, 122 empty
+- the three classes are unchanged: 7 rows with a count of checks, 3 bare greens, 34 rows whose number is not a check count, 641 with no number
+
+### The ten sentences, and the nuance this closes
+
+| LEDGER line | Row | `receipt_scope` now says | Verdict |
+| --- | --- | --- | --- |
+| 618 | `TEST-M2-VOBSUB-PARITY-01` | kit C suite sentence with 57 | unchanged, correct |
+| 619 | `TEST-M2-PGS-PARITY-01` | kit C suite sentence with 55 | unchanged, correct |
+| 620 | `TEST-M2-CROP-PARITY-01` | kit C suite sentence with 40 | unchanged, correct |
+| 638 | `TEST-M1-SUBTITLE-SRT-RERUN-01` | bare rc0 sentence | unchanged, correct |
+| 639 | `TEST-M1-SUBTITLE-ASS-RERUN-01` | bare rc0 sentence | unchanged, correct |
+| 640 | `TEST-M1-SUBTITLE-TRACK-RERUN-01` | bare rc0 sentence | unchanged, correct |
+| 685 | `CONF-global-sub-color` | chain-tree sentence, byte-identical to its earlier text | unchanged, correct |
+| 683 | `CONF-global-sub-font-size` | `reproduces from main` | new, and it closes the nuance the desk raised: the column is now self-describing rather than rule-dependent |
+| 684 | `CONF-global-sub-ass-override` | `reproduces from main` | new, same |
+| 686 | `CONF-global-sub-border-color` | `reproduces from main` | new, same |
+
+So the column now answers the reader's question in every one of the ten cells: seven say why the number cannot be reproduced from main, three say it can. No cell in the column requires the reader to know a rule.
+
+### Custody, audited for statement rather than for cleanliness
+
+The per-reference check closed with the bad answer, so the audit's question is narrow: **is the gap stated correctly, and in the places a reader would be standing when they get it wrong.**
+
+- The nine custody records name object classes that are all C-level decoder path work: BSF allocations, frame pool holders, the LCEVC path, the NULL contract, attempt-local callback storage, dictionary custody, overlay defaults, the release field, threading. **None names the audio path, `PlaybackRegistry`, `AudioUnitSink`, or any sink.**
+- `AudioUnitSink` holds `PlaybackRegistry.shared` at :166 and drives it: reserve :371, rollback through :417, register :424, tombstone :500 and :1312, recovery :1468-:1473, teardown :1544 and :1554. A second lifetime mechanism is live on the macOS audio path, and it is not a type dependency.
+- Every row is therefore covered **for the C-level decoder path only**. No passing harness run says anything about the audio lifetime path, and a reading that says otherwise is wrong regardless of which harness passed.
+
+The desk records the gap as a fact about the record, not as a defect in anybody's work: the column is honest about what it covers, and the failure mode it prevents is a reader concluding that a green run closes a lifetime question it never touched.
+
+## Round header convention (round 176 onward)
+
+Every round states, in its first lines: the audited file's sha256, the base cited as either a pre-image file sha256 or the repo's own main sha (never a local commit sha), and the patch's **deleted-line count**, with what is deleted and why if the count is not zero. A patch that only adds cannot take back a file someone else landed; a patch that deletes can, and that is the only case where a wrong base does real damage.
+
+## The export that unblocks the queue (round 176)
+
+`gorav-subtitles-0c01c0c7.tar.gz`, sha256 `9c87bf7eb059758c60b35d93815319dcacd23752af38501892742dc1d1faa2f1`, taken with `git archive` from gorav main `0c01c0c7`. Verified rather than assumed:
+
+- 19 tar entries = 17 `.swift` files plus two directory entries, **158369 bytes** total
+- every file's sha256, byte size and line count **matches the accompanying list exactly** (17 of 17, no mismatch), and the tar and the list agree in both directions: no file in the tar is missing from the list and none in the list is missing from the tar
+- one discrepancy to record rather than paper over: the list file **as received** hashes to `3f494696405058dbf75e6210008b9310ae6c9be094b968884420501037707db2`, while the covering message gave `d44e151bfec0dc5c3807224683c0b27bb0b5791a2bee9c0c34bae3c17853bdd1` for it. The content is internally consistent with the tarball, so the audit used the bytes it received; the sha in the message names some other copy, and that is worth one line to whoever wrote it.
+
+### Why the queue dried up, counted rather than relayed
+
+Scoped the way the comparison must be scoped, to files under a `Sources/GorAVSubtitles` path (188 such files on the bridge at `ef2b391`):
+
+| Result | Files |
+| --- | --- |
+| byte-identical copy exists on the bridge | **8**: `EmbeddedCuePacket`, `SubtitleAutoLoad`, `SubtitleCue`, `SubtitleCueDelivery`, `SubtitleSchedule`, `SubtitleSidecarPlan`, `SubtitleSidecarSession`, `SubtitleTrack` |
+| only older copies, none matching main | **7**: `ASSParser` (16 copies), `SRTParser` (11), `SubtitleController` (17), `SubtitleCueOutput` (13), `SubtitlePlan` (14), `SubtitleTypography` (17), `VTTParser` (11) |
+| no copy at all | **2**: `EmbeddedCueSession`, `SubtitlePacketSequencer` |
+
+The newest snapshot is sharper: `snapshots/LATEST/gorav/Sources/GorAVSubtitles` holds 13 `.swift` files, **1 matches main, 12 differ, and 4 of main's files are missing from it entirely** (`EmbeddedCuePacket`, `EmbeddedCueSession`, `SubtitlePacketSequencer`, `SubtitleTypography`).
+
+A comparison by basename anywhere in the repository gives a different and rosier answer, 14 identical, 2 older, 1 absent, because bare `packets/.../files/SubtitleCue.swift` copies also match. That number is not wrong, it is answering a different question, and the scoped one is the question that matters for a base.
+
+**This is not a mistake anyone made.** The bridge is an archive of per-card copies, so its subtitle files are historical by design. But it means the bridge cannot serve as a base for main bytes, and the queue will dry up again the moment the cards cuttable from main are gone. Standing condition now in `BACKLOG-1NS.md` and `DESK-RULES.md` 15: a card is cut from a snapshot directory `snapshots/main-bytes/gorav-<sha12>/` and its header names that directory plus the blob sha256 of the file it was cut from; the per-card archive is history and never a base. Snapshot `snapshots/main-bytes/gorav-0c01c0c7/` was verified here at 01:50 the same way as the tarball: 17 of 17 files with correct bytes, sha256 and git blob sha1.

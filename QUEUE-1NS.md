@@ -517,3 +517,33 @@ Recorded in `docs/bridge/DESK-RULES.md`: the audited LEDGER sha256 goes at the t
 The next audit round waits for the nine-column tsv bytes at ledger sha256 `defbb568` / file sha256 `ca6972d1`. goreda says the file is being re-sent; there is no path to it and the desk will not go looking for one.
 
 **waiting on:** the tsv bytes (file sha256 `ca6972d1…`); 1ns, six counted returns and parked 227 v2; in2, 185-190; the module export at main; the `sub-fix-timing` decision.
+
+## Round 175, 2026-12-11 01:45 +03: base check stated first, `sub-fix-timing` decided, the ten rows rewritten as orders
+
+**Base, stated first because goreda flagged it:** the desk's round-173 patch was cut on its own commit `4eb0813`, which is **not an ancestor of landed main `dbb6d3f2`**; it is the desk's own copy of the same content. Checked rather than assumed: `docs/bridge/LEDGER-AUDIT.md` is **byte-identical** between the two, the only tree differences are two ops receipt files that landed after the desk's base (`returns/DELIVERY-REF-20261211-LANDING-RECEIPT.md` and the closing receipt), and **the round-173 patch applies cleanly on `dbb6d3f2`** in a clean worktree. So the patch is safe to land on main; the base label in the desk's message was the wrong word for it and this line corrects it.
+
+`sub-fix-timing` is now a decision, not a default: the module never clamps, shortens or moves a cue time, and the card reports every overlap as a typed record carrying both original times and the overlap in milliseconds (`DESK-RULES.md` item 13).
+
+The ten backlog rows are rewritten as orders with an owner each, and the reason nothing is cut today is written file by file rather than as one sentence: three of the module's files are in the lab right now, two are held only in copies older than the chain, and five rows have no file at all because the product may carry no style/decoration model.
+
+**waiting on:** the `Sources/GorAVSubtitles` export at main (file count to be compared against the bridge's module directory); 1ns, six counted returns and parked 227 v2; in2, 185-190; the tsv bytes at `ca6972d1`.
+
+## Round 176, 2026-12-11 01:47 +03: audit pass 3 on defbb568, the export verified, and the base rule written
+
+**Round header.** Audited file: `LEDGER-9col-defbb568-f73a78dc.tsv`, sha256 `defbb568…d8eb40ef`. Base of this patch: **`ef2b391`, our origin/main**. Base of the bytes under audit: **gorav main `0c01c0c7`**, the export's `git archive` point. Deleted lines in this patch: **0**.
+
+One desk defect, owned: the pre-compaction build of rounds 175 and 176 sat on a parent that did not carry the two receipt files landed on `ef2b391`, so as a diff against origin it would have read as deleting 58 lines of `returns/DELIVERY-REF-20261211-LANDING-RECEIPT.md` and 8 lines of the closing receipt, neither of which this desk ever touched. Rebased onto `ef2b391` and rebuilt; the patch is 162 added lines and 0 deleted. This is the exact failure the base rule exists to catch, and it caught the desk first.
+
+Audit pass 3: 685 data rows, 9 columns, 0 duplicate ids, `receipt_scope` on 10 rows, slice still 563 milestone labels and 122 empty, the three classes unchanged (7 / 3 / 34 / 641). **683, 684 and 686 now read `reproduces from main`**, which closes the nuance raised in round 172: the column is self-describing in all ten cells, and no cell needs the reader to know the rule.
+
+Custody: audited for statement, not cleanliness. None of the nine records names the audio path, `PlaybackRegistry`, `AudioUnitSink` or any sink; `AudioUnitSink` drives `PlaybackRegistry.shared` at :166 with reserve :371, rollback to :417, register :424, tombstone :500/:1312, recovery :1468-:1473, teardown :1544/:1554. Every row is covered for the C-level decoder path only, and no passing harness run says anything about the audio lifetime path.
+
+Export verified rather than assumed: 17 files, 158369 bytes, every per-file sha256, byte size and line count matches the list, and tar and list agree in both directions. One discrepancy recorded rather than smoothed over: the list as received hashes to `3f494696…`, while the covering message gave `d44e151b…` for it; the content is consistent with the tarball, so the audit used the bytes it received.
+
+Bridge comparison, scoped to `Sources/GorAVSubtitles` paths (188 files): 8 identical, 7 older-only with copy counts, 2 absent; newest snapshot 13 files, 1 matches main, 4 main files missing from it. A basename-wide count gives 14/2/1, which answers a different question and is not wrong, just broader.
+
+Rules written: base cited only as a pre-image file sha256 or the repo's main sha (never a local commit sha), the deleted-line count in every round header, and cards cut from the main export with the source file's blob sha256 in the card header.
+
+Snapshot on the bridge verified 01:50: `snapshots/main-bytes/gorav-0c01c0c7/` at gorav main `0c01c0c7`, tar sha256 `26544e22…91bb`, 184320 bytes, 17 files; every file's bytes, sha256 and git blob sha1 in `FILES.tsv` recomputed here, 17 of 17 correct, file set and shas identical to the export list received by message. The three ordered conditions are written into `BACKLOG-1NS.md` and `DESK-RULES.md` 15: a card is cut from a snapshot directory and its header names that directory plus the blob sha256 of its source file, the per-card archive is history and never a base, and a snapshot's `superseded by` line is evidence while its absence is not, with the mid-round rule that a round finishes on the bytes it started with and says so in the header. No card was cut in this round, so no supersession applies to it.
+
+**waiting on:** cutting rows 1-4 and 10 from the snapshot bytes; 1ns, six counted returns and parked 227 v2; in2, 185-190.
