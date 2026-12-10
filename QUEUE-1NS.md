@@ -6,14 +6,14 @@ Every card carries: full run requested by architect block dia-20261207-1415, for
 
 | Rank | Row | What | Packet |
 | --- | --- | --- | --- |
-| 1 | 1ns-201 | Wireframe cover: follow the tracked crop instead of assuming a centre crop (not a LEDGER row; owner order 11:35). | packets/dia-20261210-0100/1ns-201/TASK.md |
-| 2 | 1ns-202 | SubtitleAutoLoad: sub-auto=all loads every sidecar beside the film (M1 row `CONF-global-sub-auto`). | packets/dia-20261210-1150/1ns-202/TASK.md |
-| 3 | 1ns-203 | SubtitleAutoLoad: sub-file-paths searches the six named folders (M1 row `CONF-global-sub-file-paths`). | packets/dia-20261210-1150/1ns-203/TASK.md |
-| 4 | 1ns-204 | SubtitleTrack: slang orders the automatic pick (M1 row `CONF-global-slang`). | packets/dia-20261210-1150/1ns-204/TASK.md |
-| 5 | 1ns-205 | SubtitleTrack: subs-with-matching-audio prefers a subtitle in the audio's language (M1 row `CONF-global-subs-with-matching-audio`). | packets/dia-20261210-1150/1ns-205/TASK.md |
-| 6 | 1ns-206 | SubtitleAutoLoad: embeddedfonts=no refuses the film's attached fonts (M1 row `CONF-global-embeddedfonts`). | packets/dia-20261210-1150/1ns-206/TASK.md |
-| 7 | 1ns-207 | SubtitleSchedule: sub-fix-timing closes the overlap between two cues (M1 row `CONF-global-sub-fix-timing`). | packets/dia-20261210-1150/1ns-207/TASK.md |
-| 8 | 1ns-208 | SubtitleCueOutput: blend-subtitles composes the secondary track under the primary (M1 row `CONF-global-blend-subtitles`). | packets/dia-20261210-1150/1ns-208/TASK.md |
+| 1 | 1ns-201 | Wireframe cover: follow the tracked crop instead of assuming a centre crop (not a LEDGER row; owner order 11:35). files: 1. | packets/dia-20261210-0100/1ns-201/TASK.md |
+| 2 | 1ns-202 | SubtitleAutoLoad: sub-auto=all loads every sidecar beside the film (M1 row `CONF-global-sub-auto`). files: 5. | packets/dia-20261210-1150/1ns-202/TASK.md |
+| 3 | 1ns-203 | SubtitleAutoLoad: sub-file-paths searches the six named folders (M1 row `CONF-global-sub-file-paths`). files: 4. | packets/dia-20261210-1150/1ns-203/TASK.md |
+| 4 | 1ns-204 | SubtitleTrack: slang orders the automatic pick (M1 row `CONF-global-slang`). files: 3. | packets/dia-20261210-1150/1ns-204/TASK.md |
+| 5 | 1ns-205 | SubtitleTrack: subs-with-matching-audio prefers a subtitle in the audio's language (M1 row `CONF-global-subs-with-matching-audio`). files: 3. | packets/dia-20261210-1150/1ns-205/TASK.md |
+| 6 | 1ns-206 | SubtitleAutoLoad: embeddedfonts=no refuses the film's attached fonts (M1 row `CONF-global-embeddedfonts`). files: 4. | packets/dia-20261210-1150/1ns-206/TASK.md |
+| 7 | 1ns-207 | SubtitleSchedule: sub-fix-timing closes the overlap between two cues (M1 row `CONF-global-sub-fix-timing`). files: 3. | packets/dia-20261210-1150/1ns-207/TASK.md |
+| 8 | 1ns-208 | SubtitleCueOutput: blend-subtitles composes the secondary track under the primary (M1 row `CONF-global-blend-subtitles`). files: 3. | packets/dia-20261210-1150/1ns-208/TASK.md |
 
 M1 gate set: 61 rows (39 none, 11 source, 10 darwin-compiled, 1 linux-run, 0 owner-verified); additions 0/3. 1ns holds 7 of the 39 none rows above, all in the subtitle discovery and selection module; macOS-only and darwin rows go to team 2.
 
