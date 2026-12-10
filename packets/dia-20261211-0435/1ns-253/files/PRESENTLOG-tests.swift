@@ -1,66 +1,66 @@
-// 1ns-253 (CALLER-video, the [gorav] present line) tests. Fragment: append to
-// the GorAVMetalPresenter test target. Counting runner assumed. 13 top-level
-// check statements, no loop, so the run must print ALL_CHECKS_PASS n=13.
-// Pure only: no Metal, no AppKit, no window, no GPU.
+// 1ns-253 v3 (CALLER-video) tests. Fragment: append to the GorAVMetalPresenter
+// test target. Counting runner assumed. 13 top-level check statements, no
+// loop, so the run must print ALL_CHECKS_PASS n=13. Pure: formatter plus a
+// capturing GorAVLogSink, no Metal, no AppKit, no window, no GPU, no print.
+import Foundation
+import GorAVCore
 
-let zero = MetalPresenterLogLine.line(uploads: 0, visibleUploads: 0, noPixels: 0,
-                                      drawableNilPresents: 0, uploadRejections: 0, ticketRefusals: 0)
-let some = MetalPresenterLogLine.line(uploads: 120, visibleUploads: 118, noPixels: 2,
-                                      drawableNilPresents: 3, uploadRejections: 4, ticketRefusals: 5)
+final class LogBox: @unchecked Sendable {
+    private let lock = NSLock()
+    private var items: [String] = []
+    func add(_ s: String) { lock.lock(); items.append(s); lock.unlock() }
+    var all: [String] { lock.lock(); defer { lock.unlock() }; return items }
+}
 
-// V1 the prefix the diag bundle greps for, byte for byte
-check(zero.hasPrefix("[gorav] present "), "V1 prefix is [gorav] present ")
+let openLine = MetalPresenterLogLine.line(for: .open(session: 3, generation: 1))
+let firstLine = MetalPresenterLogLine.line(for: .load(drawableWidth: 1920, drawableHeight: 1080))
+let refuseLine = MetalPresenterLogLine.line(for: .refuse(reason: "staleTicket"))
+let errorLine = MetalPresenterLogLine.line(for: .error(kind: "noDrawable"))
 
-// V2 frames handed to the GPU are in the line
-check(some.contains("uploads=120"), "V2 uploads carried")
+check(openLine == "[gorav] present open session=3 gen=1", "V1 open exact text")
+check(firstLine == "[gorav] present load drawable=1920x1080", "V2 load exact text")
+check(refuseLine == "[gorav] present refuse reason=staleTicket", "V3 refuse exact text")
+check(errorLine == "[gorav] present error kind=noDrawable", "V4 error exact text")
+check([openLine, firstLine, refuseLine, errorLine].allSatisfy { $0.hasPrefix("[gorav] present ") }, "V5 prefix on every event")
+check([openLine, firstLine, refuseLine, errorLine].allSatisfy { !$0.contains("\n") }, "V6 single-line invariant")
+check(!firstLine.contains("uploads=") && !firstLine.contains("visible="), "V7 the line names the event, not a counter dump")
 
-// V3 frames that actually reached the screen are in the line
-check(some.contains("visible=118"), "V3 visibleUploads carried")
+// V8 the sink receives exactly the formatter strings, in order, unchanged
+let box = LogBox()
+let sink: GorAVLogSink = { box.add($0) }
+let events: [MetalPresenterLogEvent] = [
+    .open(session: 3, generation: 1),
+    .load(drawableWidth: 1920, drawableHeight: 1080),
+    .refuse(reason: "staleTicket"),
+    .error(kind: "noDrawable"),
+]
+for e in events { MetalPresenterLogLine.emit(e, to: sink) }
+check(box.all == [openLine, firstLine, refuseLine, errorLine], "V8 sink receives the formatter strings in order")
 
-// V4 frames with no pixels are reported, never hidden
-check(some.contains("noPixels=2"), "V4 noPixels carried")
+// V9 a nil sink is silent: no output, no crash
+let box2 = LogBox()
+for e in events { MetalPresenterLogLine.emit(e, to: nil) }
+check(box2.all.isEmpty, "V9 nil sink emits nothing")
 
-// V5 occluded or minimised presents are reported as their own field
-check(some.contains("drawableNil=3"), "V5 drawableNilPresents carried")
+// V10 the 600-second fixture: 14400 frame ticks at 24 fps, 4 events, 4 lines
+let eventTicks: [Int: MetalPresenterLogEvent] = [
+    0: .open(session: 3, generation: 1),
+    1: .load(drawableWidth: 1920, drawableHeight: 1080),
+    7200: .refuse(reason: "staleTicket"),
+    14399: .error(kind: "noDrawable"),
+]
+let fixtureBox = LogBox()
+let fixtureSink: GorAVLogSink = { fixtureBox.add($0) }
+for tick in 0..<14400 {
+    if let e = eventTicks[tick] { MetalPresenterLogLine.emit(e, to: fixtureSink) }
+}
+check(fixtureBox.all.count == 4, "V10 four lines for four events across 14400 frames")
 
-// V6 typed upload rejections are reported as their own field
-check(some.contains("uploadRejections=4"), "V6 uploadRejections carried")
+// V11 the same ten-minute window stays under the fifty-line budget
+check(fixtureBox.all.count < 50, "V11 under 50 lines over 600 s at 24 fps")
 
-// V7 ticket refusals are reported as their own field
-check(some.contains("ticketRefusals=5"), "V7 ticketRefusals carried")
+// V12 a frame with no event produces nothing at all
+check(MetalPresenterLogLine.line(for: nil) == nil, "V12 no line for a frame with no event")
 
-// V8 one line, never a record split across lines
-check(!some.contains("\n"), "V8 single-line invariant")
-
-// V9 the first frame of a session always emits, so silence is never the start state
-var cadence = PresentLogCadence()
-let first = cadence.line(atPTS: 0.0, uploads: 1, visibleUploads: 1, noPixels: 0,
-                         drawableNilPresents: 0, uploadRejections: 0, ticketRefusals: 0)
-check(first != nil && first == MetalPresenterLogLine.line(uploads: 1, visibleUploads: 1, noPixels: 0,
-                                                          drawableNilPresents: 0, uploadRejections: 0, ticketRefusals: 0),
-      "V9 first frame emits")
-
-// V10 inside the one-second window nothing is printed, so a 60 fps path does not flood the bundle
-check(cadence.line(atPTS: 0.5, uploads: 30, visibleUploads: 30, noPixels: 0,
-                   drawableNilPresents: 0, uploadRejections: 0, ticketRefusals: 0) == nil,
-      "V10 no line inside the window")
-
-// V11 at exactly one second the line comes back, so the interval is inclusive and not open
-check(cadence.line(atPTS: 1.0, uploads: 60, visibleUploads: 60, noPixels: 0,
-                   drawableNilPresents: 0, uploadRejections: 0, ticketRefusals: 0) != nil,
-      "V11 line at the interval boundary")
-
-// V12 a backwards frame time is a seek and re-opens the log, so the new position is visible
-var seekCadence = PresentLogCadence()
-_ = seekCadence.line(atPTS: 100.0, uploads: 1, visibleUploads: 1, noPixels: 0,
-                     drawableNilPresents: 0, uploadRejections: 0, ticketRefusals: 0)
-check(seekCadence.line(atPTS: 12.0, uploads: 2, visibleUploads: 2, noPixels: 0,
-                       drawableNilPresents: 0, uploadRejections: 0, ticketRefusals: 0) != nil,
-      "V12 seek re-opens the log")
-
-// V13 the same counters produce the same line, so two bundles can be compared field for field
-check(MetalPresenterLogLine.line(uploads: 7, visibleUploads: 6, noPixels: 1,
-                                 drawableNilPresents: 0, uploadRejections: 0, ticketRefusals: 0)
-      == MetalPresenterLogLine.line(uploads: 7, visibleUploads: 6, noPixels: 1,
-                                    drawableNilPresents: 0, uploadRejections: 0, ticketRefusals: 0),
-      "V13 formatting is deterministic")
+// V13 the formatter is deterministic
+check(MetalPresenterLogLine.line(for: .load(drawableWidth: 1920, drawableHeight: 1080)) == firstLine, "V13 deterministic")

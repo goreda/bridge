@@ -146,3 +146,15 @@ From now on the round line carries the host's `date -u +%FT%TZ` taken at commit 
 A lab's daily report arrives as a message to the desk. The desk copies **only the numbers** into `STATE.md`: budget %, returns, lines in product, waiting on. The lab's prose stays in the lab's inbox or in `returns/` as the lab wrote it; the desk does not restate it as its own finding.
 
 Labs do not post on the bridge themselves. A line written into the bridge by a lab is not a report: it is a rule breach, and the desk says so in the lab's inbox rather than treating the line as a delivery.
+
+## 22. The four states of a return are named separately in the round line (goreda, 2026-12-11 02:10)
+
+`consumed: <id>` (verified and mirrored), `failed verification: <id>, <file>, <expected> != <actual>` (arrived, did not verify, not mirrored), `cannot attach: <lab>, tried <what>` (the lab reports it cannot send files) and `nothing received: <lab>, asked <date>` (no message and no attempt) are four different sentences about four different things: a delivery, a bad file, the leg, and the lab's silence. A round line that says "the lab did not send it" when the file arrived and failed its sums is wrong about the lab and hides a broken file.
+
+State 4 carries the date the ask went out, so a reminder can be written beside it rather than a second request invented. A reminder is one inbox line with both dates; it never takes the shape of a bigger ask, because a grown request stops testing the leg and starts being a card nobody can start.
+
+## 23. A "none", "no file" or "not reached" statement quotes its command and output in the same message (goreda, 2026-12-11 02:11)
+
+Block dia-20261211-0210-add D, and it is the rule that would have caught the desk's own wrong sentence: any claim that something is absent carries the command that looked for it and what it printed, in the same message. `grep -rl '\[gorav\]' Sources/ | wc -l` -> `0` is a claim. "there is no log line anywhere" is a recollection.
+
+Applied to the path map: every row that says none now carries its command and its output beside it, and a claim whose command cannot be run in the desk's own trees says so instead of borrowing the authority of one that can.

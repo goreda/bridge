@@ -1,4 +1,8 @@
-# 1ns-253 `CALLER-video`: the presenter's `[gorav]` line, printed by the presenter itself
+# 1ns-253 v3 `CALLER-video`: the presenter's `[gorav]` line, one per event, through `GorAVLogSink`
+
+**v3 supersedes v1 and v2, and it is cut against the real sink API**: `returns/in2-141/new-files/Sources/GorAVCore/GorAVLogSink.swift` in the desk's own archive defines `public typealias GorAVLogSink = @Sendable (String) -> Void`, with `gorAVDefaultLogSink` as the one place a line reaches stdout. v1 printed, v2 printed; the desk found the API in its own returns after cutting them.
+
+**v2 superseded v1** because v1 printed one line per second of frame time, which is per-frame work by another name, and block dia-20261211-0210-add B rules that out: the line is one per event, through `GorAVLogSink`, never per frame. v1's files are replaced rather than kept, because a card is one instruction and two versions in one directory is how a lab runs the wrong one.
 
 Full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold.
 Issued under architect block **dia-20261211-0205 B**, following 1ns-252 for the subtitle module.
@@ -19,49 +23,49 @@ So this card does not add a caller for the heartbeat; it gives the presenter a l
 
 ## What to build
 
+The three rules from block dia-20261211-0210-add B, which this card obeys in full:
+
+1. the prefix is `[gorav] present `;
+2. **one line per event** (`open`, `load`, `refuse`, `error`), never per frame;
+3. emitted **through `GorAVLogSink` only**, with no `print` and no `os_log` path added.
+
 In `MetalPresenterTelemetry.swift` (runnable, tested):
 
-1. `public enum MetalPresenterLogLine` with `public static let prefix = "[gorav] present"` and
+1. `public enum MetalPresenterLogEvent: Equatable, Sendable` with exactly four cases: `open(session: UInt64, generation: UInt64)`, `load(drawableWidth: Int, drawableHeight: Int)`, `refuse(reason: String)`, `error(kind: String)`.
 
-   `public static func line(uploads: Int, visibleUploads: Int, noPixels: Int, drawableNilPresents: Int, uploadRejections: Int, ticketRefusals: Int) -> String`
+2. `public enum MetalPresenterLogLine` with `public static let prefix = "[gorav] present"` and `public static func line(for event: MetalPresenterLogEvent?) -> String?`, producing exactly:
 
-   producing exactly one line, single spaces, keys in that order:
+   - `[gorav] present open session=<n> gen=<n>`
+   - `[gorav] present load drawable=<w>x<h>`
+   - `[gorav] present refuse reason=<refusal case>`
+   - `[gorav] present error kind=<error case>`
 
-   `[gorav] present uploads=<n> visible=<n> noPixels=<n> drawableNil=<n> uploadRejections=<n> ticketRefusals=<n>`
+   and **`nil` for a nil event**, which is how "never per frame" is enforced by the type rather than by discipline. No timestamp, no counters, no frame content: the line names the event, not a telemetry dump.
 
-   No timestamp, no frame content, no file path, no identity: the log names the delivery, not the owner's material.
+In `MetalPresenter.swift` (the wiring):
 
-2. `public struct PresentLogCadence: Equatable, Sendable` with `public static let minimumInterval: Double = 1.0`, `public private(set) var lastEmittedPTS: Double?`, and
+3. `public static func emit(_ event: MetalPresenterLogEvent, to sink: GorAVLogSink?)` that calls the sink with exactly `line(for:)` and does nothing when the sink is nil. The presenter holds `public var logSink: GorAVLogSink?` (nil by default, the in2-141 shape: nil is silent and the host sets `gorAVDefaultLogSink`), and emits at four sites where it already knows the event: presenter creation (`open`), the first successfully presented frame of a session (`load`, with the drawable size it landed on), a typed refusal (`refuse`), a presentation failure (`error`). No line for any other frame. Two `show(_:)` paths exist (`:1049` and `:1154`); the return says where each site sits. No print in this module: the only print in the chain is inside `gorAVDefaultLogSink` in `GorAVCore`.
 
-   `public mutating func line(atPTS pts: Double, uploads: Int, visibleUploads: Int, noPixels: Int, drawableNilPresents: Int, uploadRejections: Int, ticketRefusals: Int) -> String?`
+4. **No dependency addition is needed here**, and that is a checked statement rather than a guess: `grep -rl 'import GorAVCore' Sources/GorAVMetalPresenter/ | wc -l` prints `4`. If `GorAVLogSink` is not reachable from those imports, that is a REVISE with the reason, not a fallback to `print`.
 
-   which emits when there is no previous line, when `pts - last >= minimumInterval`, or when `pts < last` (a backwards frame time is a seek, and the new position must be visible in the bundle). A non-finite `pts` emits nothing and changes no state. It stores the emitted pts only when it emits.
-
-In `MetalPresenter.swift` (diff only, NOT_RUN on macOS):
-
-3. Hold one `presentLogCadence` as presenter state, and in **both** `show(_:)` functions (`:1049` and `:1154`) after the outcome and the counters are settled, call the cadence once and emit the line when it is non-nil. Two sites, both named, so a reader can check that no third present path exists. `showOverlay` (`:1314`) is not a frame present and gets no line.
-
-   **The sink is a decision this return must state, not one the card invents.** `GorAVCore` already carries `GorAVLogLines` and `GorAVLogSink`; the desk holds no `GorAVCore` source, so it cannot tell whether that API accepts a module-supplied line. Use it if it does. Use a plain `print` on stdout if it does not, because capture is a `dup2` of `STDOUT_FILENO` and `STDERR_FILENO` and a `print` is captured. **Never a second log type beside `GorAVLogLines`**, and never in a static initializer or anything else that can run before `startDirectCapture`. The README line must say which sink you used and why.
-
-4. State in the README which of the two sites you touched and confirm the counter order: the line is formatted **after** the counters are updated, so a line never reports the state before the frame it describes.
+5. **The line must sit on the playback path**, never in a static initializer: anything emitted before `startDirectCapture` (the `dup2` at `Controller/Session.swift:143-181`) is not captured.
 
 ## Tests
 
-`files/PRESENTLOG-tests.swift` is a fragment with **13 top-level `check(...)` statements**, no loop, so the run must print **`ALL_CHECKS_PASS n=13`**. It touches no Metal, no AppKit, no window and no GPU: only the two pure types above.
+`files/PRESENTLOG-tests.swift` is a fragment with **13 top-level `check(...)` statements**, no loop, so the run must print **`ALL_CHECKS_PASS n=13`**. It asserts the exact text of all four events, drives a capturing `GorAVLogSink` to prove the sink receives the formatter strings in order, proves a nil sink is silent, and drives the 14400-tick fixture through that sink.
 
-   - V1 prefix is `[gorav] present `
-   - V2 `uploads` carried
-   - V3 `visibleUploads` carried
-   - V4 `noPixels` carried
-   - V5 `drawableNilPresents` carried
-   - V6 `uploadRejections` carried
-   - V7 `ticketRefusals` carried
-   - V8 single-line invariant
-   - V9 first frame emits
-   - V10 no line inside the window
-   - V11 line at the interval boundary
-   - V12 seek re-opens the log
-   - V13 formatting is deterministic
+**The fixture and where it comes from:** a 600-second window at 24 fps, 14400 frame ticks with **4 events** among them, defined in the test file itself. There is no video fixture in the bridge for this module, and the card does not pretend one exists: the fixture proves the emission rule, that a ten-minute frame stream produces four lines and nothing for the 14396 frames without an event.
+
+   - V1 to V4 exact text for `open`, `load`, `refuse`, `error`
+   - V5 the prefix on every event
+   - V6 single-line invariant
+   - V7 the line names the event, not a counter dump
+   - V8 the sink receives the formatter strings in order, unchanged
+   - V9 a nil sink emits nothing
+   - V10 four lines for four events across 14400 frames
+   - V11 fewer than 50 lines over the 600-second window
+   - V12 no line for a frame with no event
+   - V13 deterministic formatting
 
 ## Shape of the return
 
@@ -70,8 +74,8 @@ In `MetalPresenter.swift` (diff only, NOT_RUN on macOS):
 ## Done means
 
 - **Card run:** `ALL_CHECKS_PASS n=13`, exit 0, module glob named file by file with each file's sha256.
-- **Base run:** the same test against `files/base-MetalPresenterTelemetry.swift`. Expected red: the base has no `MetalPresenterLogLine` and no `PresentLogCadence`, so the red names both.
-- The two `show` sites' diff, marked **NOT_RUN on macOS**, with the import line quoted as the reason.
+- **Base run:** the same test against `files/base-MetalPresenterTelemetry.swift`. Expected red: the base has no `MetalPresenterLogEvent` and no `MetalPresenterLogLine`, so the red names both.
+- The four event sites shown as a diff, with the `GorAVLogSink` call quoted exactly as it appears in `GorAVCore`, and a statement that no frame path emits a line and that no `print` was added.
 - One README line for `CALLER-video`: the row id, the product sha, the run's count, and the two present sites named.
 - The gor stdout question is **not** this card's: the gor lane's `gor_direct.log` already shows `print` output reaching the diag bundle, and ops is settling only whether the vendored shell runs in-process. No sink change and no REVISE here.
 

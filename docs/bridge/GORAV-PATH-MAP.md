@@ -32,3 +32,23 @@ Capture is established: `gor_direct.log` is a `dup2` of `STDOUT_FILENO` and `STD
 ## What follows for the desk's card flow
 
 Per block 0205 B a module with no reach gets its gor caller card before any further card on it, and per the correction above the subtler rule applies to the rest: **a module may not add a second log mechanism beside `GorAVLogLines`.** So the caller cards are 1ns-252 (`GorAVSubtitles`, cut, with the static-initializer condition added) and 1ns-253 (`GorAVMetalPresenter`, cut, with its sink stated as a decision the return must make rather than a print invented beside the existing channel). New product rows on `SubtitleTypography.swift`, `SubtitlePlan.swift`, `PlaybackCore.swift` and `SubtitleCueOutput.swift` wait for 1ns-252 to return; new video rows wait for 1ns-253. `1ns-225` is marked defective and comes back only as a re-cut against the delivery branch.
+
+## Every "none" in this map, with the command that produced it
+
+Rule 23: a claim of absence carries its command and its output. Run from the repository root; `S=snapshots/main-bytes/gorav-0c01c0c7`.
+
+| claim | command | output |
+| --- | --- | --- |
+| no `[gorav]` string anywhere in the snapshot | `grep -rl '\[gorav\]' $S/ \| wc -l` | `0` |
+| no `print`, `os_log` or `Logger` in the subtitle module | `grep -rlE 'print\(\|os_log\|Logger\(' $S/Sources/GorAVSubtitles/ \| wc -l` | `0` |
+| the subtitle module is 17 files | `ls $S/Sources/GorAVSubtitles/*.swift \| wc -l` | `17` |
+| the snapshot carries no `GorAVCore` | `ls -d $S/Sources/GorAVCore 2>/dev/null \| wc -l` | `0` |
+| the snapshot names neither `GorAVLogSink` nor `GorAVLogLines` | `grep -rn 'GorAVLogSink\|GorAVLogLines' $S/ \| wc -l` | `0` |
+| the presenter module does not import `GorAVCore` | `grep -rl 'import GorAVCore' $S/Sources/GorAVMetalPresenter/ \| wc -l` | `4` (it does import it, so the card needs no dependency addition) |
+| the subtitle module does not import `GorAVCore` | `grep -rl 'import GorAVCore' $S/Sources/GorAVSubtitles/ \| wc -l` | `0` (so 1ns-252 carries the dependency as part of the card) |
+| `presentHeartbeatLine` has one occurrence and no caller | `grep -rn 'presentHeartbeatLine' $S/Sources/ \| wc -l` | `1` (the declaration at `MetalPresenter.swift:1447`) |
+| 1ns-228's returned parser emits nothing | `grep -cE 'print\(\|os_log\|Logger\(' returns/1ns-228/1ns-228/ASSParser.swift` | `0` |
+| 1ns-229's returned parser emits nothing | `grep -cE 'print\(\|os_log\|Logger\(' returns/1ns-229/1ns-229/ASSParser.swift` | `0` |
+| `sub-font-size` appears only in the module's own comments, not as a gor argument | `grep -rn 'sub-font-size' $S/Sources/ \| wc -l` | `4`, all four in `SubtitleTypography.swift` comment lines `:34`, `:35`, `:37`, `:52`; the gor argument claim stays card-stated with ops's line `AppDelegate.swift:1493` |
+
+One claim in this map has **no** desk command behind it and is labelled that way: that `Sources/gor/Engine/GorAVPlayerHost.swift` does not exist in the delivery tree. The desk holds no gor tree, so that statement is ops's verification quoted, not a desk observation, and it is the only such row.
