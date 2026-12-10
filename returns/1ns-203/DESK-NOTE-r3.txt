@@ -1,0 +1,6 @@
+1ns-203 revision return (G1178, 2026-12-10 12:15): archive sha256 3b1b0bffa373c96238b8b9dbe4f6ec5b943980c2da984281882df75b68896e08, equals the page entry.
+Inner SHA256SUMS verified by the desk, all files OK. The G1177 copy is kept in round2-superseded/.
+
+G1178 revision. The two call sites that failed the ops build are fixed exactly as the revise packet asked: line 152 is now `isLoadableFile(joinedPath([dir, $0]))` and line 157 `isLoadableFile(joinedPath([dir, name, $0]))`, one array argument each. Nothing else moved: the six-folder order, the shadowing rule and the single-component guard are unchanged. main.swift byte-identical to the earlier copy. No run of this file yet.
+
+State: mirrored and read, NOT RUN. The card closes only on an ops run of these bytes.
