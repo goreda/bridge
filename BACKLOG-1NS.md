@@ -223,3 +223,9 @@ Remaining ranked cards after this round: 1ns-241 `PROP-secondary-sid`, 1ns-242 `
 - **`LAUNCH-sub-scale` is a design order, not a card**: `SubtitleSizePreference` does not exist in any of the 136 files (grep over the whole snapshot returns nothing), so the reference in the launch option is gor's own literal. Until someone names where the launch scale value lives, a card here would invent a type gor already has somewhere else.
 
 Remaining ranked and unblocked: `LAUNCH-sub-visibility` (`SubtitleController.swift` `435ebcf6...`), `LAUNCH-pause` (`ChromeStateModel.pauseTransition` :293), `CONF-global-slang` (ordered language preference over `AudioTrackPlan`'s matching), plus the M2 video set on `HostTransform.swift` (three cards cut), `FrameUniformABI.swift`, `AspectFit.swift` and `RendererTargetSize.swift`.
+
+## Round 185 04:20: caller cards come first, and what that blocks
+
+Block 0205 B makes the gor caller card a precondition. Measured against the path map, these ranked rows are now **blocked behind 1ns-252** rather than merely unstarted, because their module has no product caller and no log line: `PROP-sub-pos`, `PROP-sub-scale`, `PROP-sub-start`/`PROP-sub-end`, `CONF-global-sub-spacing`, `CONF-global-sub-margin-x`/`-y`, and the colour pair already merged as 1ns-228/229. The ranked list keeps its ten, and the honest count of rows a lab can start today is the list minus these, which is why the caller cards for `GorAVSubtitles` (cut as 1ns-252) and then the `ASSParser` colour pair come before any further subtitle row.
+
+What is still startable without a caller card: nothing in the subtitle family. The video family on `HostTransform`, `FrameUniformABI`, `AspectFit` and `RendererTargetSize` is a different module with a different reach question, and its caller card is not written yet either, so the desk owes that one next.

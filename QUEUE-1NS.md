@@ -632,3 +632,13 @@ Three cards cut, all on `HostTransform.swift` sha256 `7d9e3f3f...`, each header 
 **Item C is not the desk's to do.** The desk has no access to the Linux host the labs run on: its own boxes hold no Swift toolchain and no package network, so it cannot install 6.0.3 there and will not claim to have. Naming it here so the 12:00 TR line is not lost: whoever holds that host (ops, or the lab itself with the command in `RUN-COMMAND.md`) installs it and files the version and the command.
 
 **Item A** is applied: `STATE.md` carries the daily line with the intake failure named as the cause, so the flat return count is explained rather than unexplained.
+
+## Round 185, 2026-12-11 04:20 +03: 1ns-252 cut, the caller card that makes any subtitle row reachable
+
+**Rule now standing on this queue, from architect block 0205 B:** a module marked "not reached" in `docs/bridge/GORAV-PATH-MAP.md` gets its gor caller card before any further card on it. So no further product row will be cut on `SubtitleTypography.swift`, `SubtitlePlan.swift`, `PlaybackCore.swift` or `SubtitleCueOutput.swift` until the caller card exists.
+
+**1ns-252 `CALLER-subtitles`, milestone M1, packet `packets/dia-20261211-0420/1ns-252/`.** Cut from `SubtitleCueDelivery.swift` sha256 `8f8d3906f5affce5fbdff864be0ad8f6b54fc8de58e5d72363645b5687e2e779` and `SubtitleSidecarSession.swift` sha256 `4d773f099d4737c7918a9362c50f56c3ac656d158254ea1b50e808c688e7ca70`, both byte for byte in the packet with their sums in `files/BASE-SHA256.txt`. Expected count **n=14**. Base run red expected on the absent `SubtitleLogLine`.
+
+It is not a LEDGER row and it does not pretend to be one. It exists because the product definition's third condition is unreachable for every subtitle row until the module emits a line: 17 files, no `print`, no `os_log`, no `Logger`, and `[gorav]` in none of the 136 snapshot files. The card adds one pure formatter beside `SubtitleCueBatch`, one `deliver` funnel replacing the session's five `emit(batch)` sites, and it states the gor-side question it cannot answer: the line reaches the owner's diag bundle only if that bundle captures the process's stdout, and if it captures `os_log` only the card is a REVISE, not a blind patch. The desk carries that question to ops, whose confirmation against the delivery branch is already ordered.
+
+**Refill state:** the ranked backlog still holds its ten rows. The two that are now blocked behind this card are named in `BACKLOG-1NS.md` rather than quietly kept in the count.
