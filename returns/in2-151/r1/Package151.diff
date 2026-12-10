@@ -1,0 +1,10 @@
+--- a/Package.swift	2026-12-09 23:16:42.614965734 +0000
++++ b/Package.swift	2026-12-09 23:16:42.623121236 +0000
+@@ -139,6 +139,7 @@
+         .target(name: "GorAVSeekComposition", dependencies: ["GorAVPlaybackCore", "GorAVFFmpegAdapter", "GorAVCore", "GorAVNativeProbeKit"], path: "Sources/GorAVSeekComposition"),
+         .executableTarget(name: "seek-pacing-tests", dependencies: ["GorAVPlaybackCore"], path: "Sources/seek-pacing-tests"),
+         .executableTarget(name: "gate-driver-tests", dependencies: ["GorAVPlaybackCore"], path: "Sources/gate-driver-tests"),
++        .executableTarget(name: "pump-counter-tests", dependencies: ["GorAVPlaybackCore"], path: "Sources/pump-counter-tests"),
+         .executableTarget(name: "seek-target-tests", dependencies: ["GorAVCore"], path: "Sources/seek-target-tests"),
+         .executableTarget(name: "gorav-loglines-tests", dependencies: ["GorAVCore"], path: "Sources/gorav-loglines-tests"),
+         .executableTarget(name: "decode-path-counter-tests", dependencies: ["GorAVCore"], path: "Sources/decode-path-counter-tests"),

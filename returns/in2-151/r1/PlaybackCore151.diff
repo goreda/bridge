@@ -1,0 +1,71 @@
+--- a/Sources/GorAVPlaybackCore/PlaybackCore.swift	2026-12-09 23:16:22.400873401 +0000
++++ b/Sources/GorAVPlaybackCore/PlaybackCore.swift	2026-12-09 23:16:22.418224551 +0000
+@@ -631,6 +631,14 @@
+     public private(set) var liveSeekLandingFencedShows = 0
+     public private(set) var liveSeekLandingFencedAdmitNil = 0
+     public private(set) var liveSeekLandingFencedSinkFalse = 0
++    /// in2-151 (test-first 1ns-180): the live submitted/refusal counters the in2-139 gate-driver
++    /// mapping named missing. A show the sink ACCEPTS bumps liveSubmittedCount once; a refused show
++    /// (typed admission refusal or sink false) bumps liveShowRefusalCount once and never
++    /// liveSubmittedCount. Both reset on every successful resetPresentation (seek) and start at
++    /// zero on open; reads are plain actor reads and never wait on pump work. No behaviour change:
++    /// nothing else reads them.
++    public private(set) var liveSubmittedCount = 0
++    public private(set) var liveShowRefusalCount = 0
+     /// native100 instrumentation (ported): pts of the MOST RECENT decoded
+     /// frame that reached the pump while the landing was pending and the
+     /// anchor nil (unbounded - includes >=target arrivals that then
+@@ -938,6 +946,8 @@
+         lastDuration = 0.0
+         paceAnchorPts = nil   // the first presentable frame owns the origin
+         self.seekLandingTarget = seekLandingTarget   // nil = plain arrival anchoring
++        liveSubmittedCount = 0   // in2-151: submitted/refusal counters restart on every successful seek
++        liveShowRefusalCount = 0
+         ledger?.append(session: ledgerSession, generation: ledgerGeneration, segment: .pump,
+                        subsystem: .video, kind: .presentationReset)
+         releaseSeekWaiters()
+@@ -1240,7 +1250,7 @@
+                             // contents commit (ACK = no further commit).
+                             let accepted = await sink.show(frame, admission: ticket)
+                             if accepted {
+-                                stats.shown += 1; stats.digestsShown.append(frame.digest); livePresentedCount += 1
++                                stats.shown += 1; stats.digestsShown.append(frame.digest); livePresentedCount += 1; liveSubmittedCount += 1
+                                 if isLanding {
+                                     // Anchor publishes at ACCEPTED presentation.
+                                     let pw = clock.nowSeconds()
+@@ -1251,7 +1261,7 @@
+                                 ledger?.append(session: ledgerSession, generation: ledgerGeneration, segment: .pump,
+                                                subsystem: .video, kind: .frameShown, pts: frame.ptsSeconds)
+                             } else {
+-                                stats.fencedShows += 1
++                                stats.fencedShows += 1; liveShowRefusalCount += 1
+                                 if isLanding {   // native100 instrumentation (ported)
+                                     liveSeekLandingFencedShows += 1
+                                     liveSeekLandingFencedSinkFalse += 1
+@@ -1268,7 +1278,7 @@
+                             // Stale revision (an external seek raced us)
+                             // or a saturated admission count: TYPED fence,
+                             // not an admission, not an end.
+-                            stats.fencedShows += 1
++                            stats.fencedShows += 1 ; liveShowRefusalCount += 1
+                             if isLanding {   // native100 instrumentation (ported)
+                                 liveSeekLandingFencedShows += 1
+                                 liveSeekLandingFencedAdmitNil += 1
+@@ -1289,7 +1299,7 @@
+                     // show - a fenced upload (window closed) is not "shown".
+                     let accepted = await sink.show(frame)
+                     if accepted {
+-                        stats.shown += 1; stats.digestsShown.append(frame.digest); livePresentedCount += 1
++                        stats.shown += 1; stats.digestsShown.append(frame.digest); livePresentedCount += 1; liveSubmittedCount += 1
+                         if isLanding {
+                             let pw = clock.nowSeconds()
+                             guard pw.isFinite else { reason = .failed(-93); break pumpLoop }
+@@ -1299,7 +1309,7 @@
+                         ledger?.append(session: ledgerSession, generation: ledgerGeneration, segment: .pump,
+                                        subsystem: .video, kind: .frameShown, pts: frame.ptsSeconds)
+                     } else {
+-                        stats.fencedShows += 1
++                        stats.fencedShows += 1; liveShowRefusalCount += 1
+                         if isLanding {   // native100 instrumentation (ported)
+                             liveSeekLandingFencedShows += 1
+                             liveSeekLandingFencedSinkFalse += 1

@@ -1,0 +1,14 @@
+--- bt/Sources/GorAVSubtitles/EmbeddedCueSession.swift	2026-12-09 23:13:03.627149923 +0000
++++ bt2/Sources/GorAVSubtitles/EmbeddedCueSession.swift	2026-12-09 23:38:10.127538600 +0000
+@@ -57,3 +57,11 @@
+     /// selection stay; a new container gets a new EmbeddedCueSession from the open path (flagged).
+     public func reset() { counters = Counters() }
+ }
++
++/// in2-150 (name from test-first 1ns-181): stream pick for a demuxed subtitle stream. nil = not chosen.
++/// srt/subrip -> .srt, ass/ssa -> .ass with the extradata as header, webvtt -> .webvtt.
++public func embeddedStreamCodec(_ codecID: String, extradata: Data?) -> (EmbeddedCueDecoder.Codec, Data?)? {
++    let name = codecID == "srt" ? "subrip" : codecID
++    guard let c = EmbeddedCueSession.codec(avcodecName: name) else { return nil }
++    return (c, c == .ass ? extradata : nil)
++}

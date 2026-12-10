@@ -1,0 +1,2 @@
+FAIL E3-clear-from-clock-side
+TOTAL PASS 14 FAIL 1
