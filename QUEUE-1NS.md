@@ -120,7 +120,7 @@ Returned and decided 2026-12-07 16:50 (G1024): 1ns-23, 1ns-24, 1ns-25, 1ns-26, s
 
 Returned and decided 2026-12-07 ~15:00 (G1018): 1ns-1, 1ns-2, 1ns-3, 1ns-4, 1ns-6, see returns/DESK-DECISIONS-20261207-1500.md.
 
-Queue rule (desk, replaced by block dia-20261207-2335 item 9, 2026-12-07 23:35): at most 3 open 1ns packets and at most 3 open in2 packets. No new packet while more than 5 in2 returns sit on the delivery branch without a caller. A lab that finds fewer than 3 actionable rows posts "queue low 1ns" in INBOX-1NS.md.
+Queue rule (desk, 2026-12-11 00:05, block dia-20261210-2355 D): the cap of 3 open packets is DELETED. Both labs run 9 open cards, the owner floor set 2026-12-10 13:17; 3 is the WIP limit, not the queue. A lab that finishes a card pulls the next row from `BACKLOG-1NS.md` without asking the desk, and the desk refills any queue below 3 cut-ready cards in the same round. A lab that finds fewer than 3 actionable rows posts "queue low 1ns" in INBOX-1NS.md.
 
 ## History (the November queue, kept as one line per row; full text in git history of QUEUE-1NSTINCT.md)
 
@@ -227,3 +227,52 @@ Base note: the tip at 12:55 was 5cb5d9a; `Sources/GorAVSubtitles/SubtitleTypogra
 LIGHT: no product code, Linux only, no macOS run. The deliverable is the table; the architect cuts caller rows from it into the BACKLOG and lands them as separate cards.
 
 Open count with it: 9. Owner decision 2026-12-10 13:17: the 8 of 8 rule is a floor, not a ceiling; no real product card is parked to make a count, so 1ns runs 9 open cards.
+
+## Correction 2026-12-10 13:52: reset scope on 209, 210 and 211
+
+The lab's clarification of 13:15 was right and the cards were wrong. `SubtitleController.reset()` keeps the primary track loaded (its own comment cites mpv sub-reset semantics), so after a reset the primary read paths still report the track and its cue; only the secondary goes to -1 and nil. The three packets now carry that correction in a block above the item, and their Done lines are corrected. The B12/B13 checks that pin the primary surviving reset stay unchanged.
+
+## 2026-12-10 14:00: returns 212-217 processed
+
+All six archives downloaded from the lab page, sha256 compared with the page entry, inner SHA256SUMS verified in place. 212, 213, 214, 215, 216 = INTEGRATE, with 213 -> 214 -> 215 an ordered chain (byte-verified on the bridge). 217 = REVISE the disposition column: seven caller-row verdicts have no caller in any public tree, six of them go to park with a decision number or stay NOT_RUN. Decisions: returns/DESK-DECISIONS-1NS-20261210-1400.md. Rows: REACH.md.
+
+Open cards on this side after the round: 3 (209, 210, 211, all corrected on reset scope and waiting on the lab's returns). Refill owed to the owner floor of 9: six real product cards, cut next round from the gorav subtitle and playback reads, not from record work.
+
+## Cut 2026-12-10 14:10 (block dia-20261210-1405): six product cards, refill to the floor of 9
+
+Every card names its target tree on its first line. Each row says why it is product work, not record work.
+
+| Rank | Card | What | Target tree | Why this one |
+| --- | --- | --- | --- | --- |
+| 1 | 1ns-219 | codepage and BOM detection in SubtitleTrack instead of a hard UTF-8 decode | goreda/gorav | a Windows-1254 SRT fails today as "unreadable", which hides the cause; the decode seam is pure and Linux-testable |
+| 2 | 1ns-220 | canonical order inside SubtitlePlanContentID so a permutation is the same plan | goreda/gorav | unsorted identity invalidates the presenter for a change that never happened |
+| 3 | 1ns-218 | sub-auto modes (no/exact/fuzzy/all) and the Subs directory in SubtitleAutoLoad | goreda/gorav | today a fuzzy or Subs-sidecar name yields no subtitles and no explanation |
+| 4 | 1ns-223 | report zero and negative cue intervals instead of carrying them | goreda/gorav | such a cue is never visible yet still takes an index and feeds plan identity |
+| 5 | 1ns-221 | carry ScaledBorderAndShadow from [Script Info] | goreda/gorav | the flag decides whether border and shadow geometry is scaled at all, and the module cannot say which case it is in |
+| 6 | 1ns-222 | shadow offset and blur as one pure mapping | goreda/gorav | the typography module has no shadow or blur, so two mpv options have nowhere to land and an unvalidated value reaches the rasterizer |
+
+Open cards with this cut: 9 (209, 210, 211 plus these six). No record or verification card was cut to reach the floor.
+
+### Lane rule for these six (architect, 2026-12-10 14:05)
+
+All six are subtitle work, and D3 keeps subtitles off M1's daily path. That makes them their own lane: their gates are pure seams measurable on Linux, so they do not consume the delivery gate's daily-path capacity. The start order for today is 223, then 220, then 219. 221, 222 and 218 are held with the reason written in their packet; each names what unblocks it.
+
+### Two numbers, one rule (2026-12-10 14:05)
+
+Same time three, open nine. Three is the WIP limit: how many cards may be in flight at once, per lab. Nine is the queue, and the owner's 13:17 decision keeps it at nine as a floor, not a ceiling. The two numbers count different things and neither replaces the other.
+
+### 221 and 222 released from hold (2026-12-10 14:15)
+
+Both are writable now. Target renderer libass; recorded version 0.17.5_1 from archive/custody/ops/20261030/photon158-run5-41056958650/dependency-versions.txt:60, which is a recorded measurement and not a build pin, with the CI version string as the confirming reading. Every default and coefficient in the two cards comes from LIBASS-QUOTE.txt, quoted from the 0.17.5 source with file:line, and a quoted line beats the card's text if they disagree.
+
+## 2026-12-11 00:05 (round 151): G1179 answered, 212-217 re-verified, backlog opened
+
+**Answer to G1179, final.** Reset does not clear the primary slot. After `reset()` the primary read paths report the track and the cue that are still loaded; -1 and nil mean an empty slot, not a reset slot, and only the secondary goes to -1 and nil. Grounds: `SubtitleController.reset()` keeps the primary loaded and its comment cites mpv `sub-reset` semantics, and the B12/B13 checks pin the primary surviving reset. Record: `returns/DESK-ANSWER-1NS-G1179.md`. Cards 209, 210 and 211 are released to the lab against the corrected packets; no second answer is owed and no card waits on the desk.
+
+**Mirror re-verified, not assumed.** The six archives for 1ns-212 to 1ns-217 were fetched again from the page tonight: every sha256 equals the page entry (212 f4ac28ff, 213 39704efa, 214 f46dd7e8, 215 e6293739, 216 dbf559b5, 217 eca0f7a0), every inner SHA256SUMS is clean, and the extracted files are byte-identical to what sits under `returns/1ns-21x/`. The mirror that had only ever existed on a local branch is now carried in this round's patch.
+
+**Backlog.** `BACKLOG-1NS.md` holds ten ranked cut-ready cards with their base exports, drawn from LEDGER rows whose state is `none`. A finished card pulls the next row without asking (block dia-20261210-2355 D). The cap rule at the top of this file is deleted.
+
+**Open cards: 9** (209, 210, 211, 218 to 223). No record or verification card is in the queue.
+
+**waiting on:** 1ns, the returns for 209, 210 and 211, since 2026-12-11 00:05; 1ns, 218 to 223, since 2026-12-10 14:10.

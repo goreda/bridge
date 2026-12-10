@@ -1,0 +1,180 @@
+$ python3 scripts/check-decls.py --missing --root . --scratch /tmp/check-decls-scratch --state /tmp/check-decls-state.json (tree: public snapshot gorav-d323efd5, clean copy; state cache from the in2-166 runs on the same tree)
+MISSING-BUILD AudioMasterScheduler: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target AudioMasterScheduler"
+MISSING-BUILD AudioPacingTests: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target AudioPacingTests"
+MISSING-BUILD BridgeDemux: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target BridgeDemux"
+MISSING-BUILD BridgeVTDecode: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target BridgeVTDecode"
+MISSING-BUILD CFFmpeg: NOT BUILT (NOT APPLICABLE: systemLibrary target, no Swift module to build)
+MISSING-BUILD DecodeHeartbeatTests: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target DecodeHeartbeatTests"
+MISSING-BUILD EmbeddedPreparedShotTests: NOT BUILT (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description))
+MISSING-BUILD EngineContractTests: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target EngineContractTests"
+MISSING-BUILD GorAVAudioClock: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target GorAVAudioClock"
+MISSING-BUILD GorAVAudioClockSwift: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target GorAVAudioClockSwift"
+MISSING-BUILD GorAVAudioClockTests: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target GorAVAudioClockTests"
+MISSING-BUILD GorAVCAtomics: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target GorAVCAtomics"
+MISSING-BUILD GorAVCore: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target GorAVCore"
+MISSING-BUILD GorAVDVRPU: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target GorAVDVRPU"
+MISSING-BUILD GorAVDolbyVision: NOT BUILT (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description))
+MISSING-BUILD GorAVEmbeddedShell: NOT BUILT (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description))
+MISSING-BUILD GorAVFFmpegAdapter: NOT BUILT (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description))
+MISSING-BUILD GorAVMacShell: NOT BUILT (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING-BUILD GorAVMetalPresenter: NOT BUILT (dependency GorAVMacShell not built (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description))))
+MISSING-BUILD GorAVNativeProbeKit: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target GorAVNativeProbeKit"
+MISSING-BUILD GorAVPlaybackCore: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target GorAVPlaybackCore"
+MISSING-BUILD GorAVSeekComposition: NOT BUILT (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING-BUILD GorAVSubtitles: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target GorAVSubtitles"
+MISSING-BUILD J3AudioControlTests: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target J3AudioControlTests"
+MISSING-BUILD PhotonPresenterProducerTests: NOT BUILT (dependency GorAVMetalPresenter not built (dependency GorAVMacShell not built (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))))
+MISSING-BUILD PlayerControlPlaneTests: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target PlayerControlPlaneTests"
+MISSING-BUILD PreparedVideoSwapTests: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target PreparedVideoSwapTests"
+MISSING-BUILD ReadinessAnchorTests: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target ReadinessAnchorTests"
+MISSING-BUILD StereoLookNativeContract: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target StereoLookNativeContract"
+MISSING-BUILD active-media-inventory-tests: NOT BUILT (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING-BUILD active-transport-tests: NOT BUILT (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description))
+MISSING-BUILD admission-tests: NOT BUILT (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING-BUILD adversarial-seek-tests: NOT BUILT (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING-BUILD audio-baseline-tests: NOT BUILT (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING-BUILD audio-continuity-tests: NOT BUILT (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING-BUILD audio-delay-tests: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target audio-delay-tests"
+MISSING-BUILD audio-interrupt-tests: NOT BUILT (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING-BUILD audio-refusal-tests: NOT BUILT (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING-BUILD audio-seek-tests: NOT BUILT (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING-BUILD audio-test: NOT BUILT (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING-BUILD avsync-golden-tests: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target avsync-golden-tests"
+MISSING-BUILD b-gate-tests: NOT BUILT (dependency GorAVEmbeddedShell not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING-BUILD chrome-state-tests: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target chrome-state-tests"
+MISSING-BUILD codec-decode-matrix-tests: NOT BUILT (dependency GorAVSeekComposition not built (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description))))
+MISSING-BUILD coexist-test: NOT BUILT (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING-BUILD color-stage-tests: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target color-stage-tests"
+MISSING-BUILD controlbus-tests: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target controlbus-tests"
+MISSING-BUILD core-seek-tests: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target core-seek-tests"
+MISSING-BUILD crop-tests: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target crop-tests"
+MISSING-BUILD cue-output-tests: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target cue-output-tests"
+MISSING-BUILD decoder-inventory-tests: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target decoder-inventory-tests"
+MISSING-BUILD decoder-lifetime-tests: NOT BUILT (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING-BUILD demux-parity-tests: NOT BUILT (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description))
+MISSING-BUILD dovi-fuzz: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target dovi-fuzz"
+MISSING-BUILD dovi-hdrtest: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target dovi-hdrtest"
+MISSING-BUILD dovi-selftest: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target dovi-selftest"
+MISSING-BUILD dovi-vectest: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target dovi-vectest"
+MISSING-BUILD e1-headless-tests: NOT BUILT (dependency GorAVMetalPresenter not built (dependency GorAVMacShell not built (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))))
+MISSING-BUILD e1-shapes-tests: NOT BUILT (dependency GorAVEmbeddedShell not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING-BUILD e1-vt-live-gate: NOT BUILT (dependency GorAVMetalPresenter not built (dependency GorAVMacShell not built (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))))
+MISSING-BUILD frame-dump: NOT BUILT (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING-BUILD frame-lease-tests: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target frame-lease-tests"
+MISSING-BUILD frame-tap-tests: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target frame-tap-tests"
+MISSING-BUILD gorav-first-frame: NOT BUILT (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING-BUILD gorav-metal-check: NOT BUILT (dependency GorAVMacShell not built (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description))))
+MISSING-BUILD gorav-play: NOT BUILT (dependency GorAVMetalPresenter not built (dependency GorAVMacShell not built (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))))
+MISSING-BUILD gorav-probe: NOT BUILT (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING-BUILD gorav-sink-check: NOT BUILT (dependency GorAVMacShell not built (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description))))
+MISSING-BUILD hdr-presenter-tests: NOT BUILT (dependency GorAVMetalPresenter not built (dependency GorAVMacShell not built (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))))
+MISSING-BUILD hosttransform-tests: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target hosttransform-tests"
+MISSING-BUILD hud-state-tests: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target hud-state-tests"
+MISSING-BUILD isolation-test: NOT BUILT (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING-BUILD k9-adversarial: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target k9-adversarial"
+MISSING-BUILD l3-convert-matrix-tests: NOT BUILT (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING-BUILD l4-hwdecode-tests: NOT BUILT (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description))
+MISSING-BUILD live-control-tests: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target live-control-tests"
+MISSING-BUILD media-inventory-tests: NOT BUILT (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING-BUILD n6-native-tests: NOT BUILT (dependency GorAVMetalPresenter not built (dependency GorAVMacShell not built (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))))
+MISSING-BUILD observation-tests: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target observation-tests"
+MISSING-BUILD open-intent-dispatch-tests: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target open-intent-dispatch-tests"
+MISSING-BUILD open-url-tests: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target open-url-tests"
+MISSING-BUILD parity-pixel-tests: NOT BUILT (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING-BUILD pause-resume-tests: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target pause-resume-tests"
+MISSING-BUILD photon-admission-tests: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target photon-admission-tests"
+MISSING-BUILD photon-measurement-tests: NOT BUILT (dependency GorAVMetalPresenter not built (dependency GorAVMacShell not built (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))))
+MISSING-BUILD photon-sharp-tests: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target photon-sharp-tests"
+MISSING-BUILD playback-test: NOT BUILT (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING-BUILD prepared-shot-tests: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target prepared-shot-tests"
+MISSING-BUILD race-witness-tests: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target race-witness-tests"
+MISSING-BUILD real-seek-tests: NOT BUILT (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING-BUILD refusal-tests: NOT BUILT (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING-BUILD remote-source-tests: NOT BUILT (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING-BUILD render-graph-tests: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target render-graph-tests"
+MISSING-BUILD seek-composition-tests: NOT BUILT (dependency GorAVSeekComposition not built (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description))))
+MISSING-BUILD seek-contract-tests: NOT BUILT (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING-BUILD seek-pacing-tests: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target seek-pacing-tests"
+MISSING-BUILD seek-restart-probe: NOT BUILT (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING-BUILD seek-ring-reset-tests: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target seek-ring-reset-tests"
+MISSING-BUILD seek-test: NOT BUILT (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING-BUILD session-venue-tests: NOT BUILT (dependency GorAVEmbeddedShell not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING-BUILD shell-mac-test: NOT BUILT (dependency GorAVMacShell not built (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description))))
+MISSING-BUILD shell-seek-bridge-tests: NOT BUILT (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING-BUILD subtitle-ass-tests: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target subtitle-ass-tests"
+MISSING-BUILD subtitle-controller-tests: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target subtitle-controller-tests"
+MISSING-BUILD subtitle-plan-tests: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target subtitle-plan-tests"
+MISSING-BUILD subtitle-srt-tests: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target subtitle-srt-tests"
+MISSING-BUILD subtitle-track-tests: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target subtitle-track-tests"
+MISSING-BUILD timepos-tests: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target timepos-tests"
+MISSING-BUILD timepos-vector-tests: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target timepos-vector-tests"
+MISSING-BUILD timing-ledger-tests: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target timing-ledger-tests"
+MISSING-BUILD trace-dump: NOT BUILT (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING-BUILD transport-vector-tests: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target transport-vector-tests"
+MISSING-BUILD uniform-packing-tests: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target uniform-packing-tests"
+MISSING-BUILD untagged-color-tests: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target untagged-color-tests"
+MISSING-BUILD video-refusal-tests: NOT BUILT (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING-BUILD video-remote-open-tests: NOT BUILT (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING-BUILD vt-producer-tests: NOT BUILT (dependency GorAVMetalPresenter not built (dependency GorAVMacShell not built (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))))
+MISSING-BUILD vt-public-producer-tests: NOT BUILT (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description))
+MISSING-BUILD vtt-parser-tests: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target vtt-parser-tests"
+MISSING-BUILD window-mode-tests: OK | host=modal prefix=/tmp/check-decls-scratch/modules scratch=/tmp/check-decls-scratch cmd="swift build --scratch-path /tmp/check-decls-scratch --target window-mode-tests"
+MISSING EmbeddedPreparedShotTests: NOT BUILT, heuristic scan, 0 finding(s)
+MISSING GorAVEmbeddedShell: NOT BUILT, heuristic scan, 0 finding(s)
+MISSING GorAVMacShell: NOT BUILT, heuristic scan, 0 finding(s)
+MISSING GorAVMetalPresenter: NOT BUILT, heuristic scan, 0 finding(s)
+MISSING PhotonPresenterProducerTests: NOT BUILT, heuristic scan, 0 finding(s)
+MISSING b-gate-tests: NOT BUILT, heuristic scan, 0 finding(s)
+MISSING e1-headless-tests: NOT BUILT, heuristic scan, 0 finding(s)
+MISSING e1-shapes-tests: NOT BUILT, heuristic scan, 0 finding(s)
+MISSING e1-vt-live-gate: NOT BUILT, heuristic scan, 0 finding(s)
+MISSING gorav-metal-check: NOT BUILT, heuristic scan, 0 finding(s)
+MISSING gorav-play: NOT BUILT, heuristic scan, 0 finding(s)
+MISSING gorav-sink-check: NOT BUILT, heuristic scan, 0 finding(s)
+MISSING hdr-presenter-tests: NOT BUILT, heuristic scan, 0 finding(s)
+MISSING n6-native-tests: NOT BUILT, heuristic scan, 0 finding(s)
+MISSING photon-measurement-tests: NOT BUILT, heuristic scan, 0 finding(s)
+MISSING session-venue-tests: NOT BUILT, heuristic scan, 0 finding(s)
+MISSING shell-mac-test: NOT BUILT, heuristic scan, 0 finding(s)
+MISSING vt-producer-tests: NOT BUILT, heuristic scan, 0 finding(s)
+MISSING CFFmpeg: NOT BUILT, no heuristic claim (NOT APPLICABLE: systemLibrary target, no Swift module to build)
+MISSING GorAVDolbyVision: NOT BUILT, no heuristic claim (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description))
+MISSING GorAVFFmpegAdapter: NOT BUILT, no heuristic claim (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description))
+MISSING GorAVSeekComposition: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING active-media-inventory-tests: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING active-transport-tests: NOT BUILT, no heuristic claim (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description))
+MISSING admission-tests: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING adversarial-seek-tests: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING audio-baseline-tests: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING audio-continuity-tests: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING audio-interrupt-tests: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING audio-refusal-tests: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING audio-seek-tests: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING audio-test: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING codec-decode-matrix-tests: NOT BUILT, no heuristic claim (dependency GorAVSeekComposition not built (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description))))
+MISSING coexist-test: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING decoder-lifetime-tests: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING demux-parity-tests: NOT BUILT, no heuristic claim (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description))
+MISSING frame-dump: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING gorav-first-frame: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING gorav-probe: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING isolation-test: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING l3-convert-matrix-tests: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING l4-hwdecode-tests: NOT BUILT, no heuristic claim (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description))
+MISSING media-inventory-tests: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING parity-pixel-tests: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING playback-test: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING real-seek-tests: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING refusal-tests: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING remote-source-tests: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING seek-composition-tests: NOT BUILT, no heuristic claim (dependency GorAVSeekComposition not built (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description))))
+MISSING seek-contract-tests: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING seek-restart-probe: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING seek-test: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING shell-seek-bridge-tests: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING trace-dump: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING video-refusal-tests: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING video-remote-open-tests: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING vt-public-producer-tests: NOT BUILT, no heuristic claim (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description))
+PASS: 0 unresolved item(s)
+EXIT:0

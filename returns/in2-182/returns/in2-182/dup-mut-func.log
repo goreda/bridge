@@ -1,0 +1,4 @@
+$ python3 scripts/check-decls.py --dup --root tree-mut2 (added func mutationDupFunc(_ a: Int) -> Int twice inside target GorAVPlaybackCore, two files)
+UNRESOLVED: DUP func mutationDupFunc in target GorAVPlaybackCore: Sources/GorAVPlaybackCore/DupFuncMutation.swift:1; Sources/GorAVPlaybackCore/PlaybackCore.swift:1614
+FAIL: 1 unresolved item(s)
+EXIT:1

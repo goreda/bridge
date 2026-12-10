@@ -1,0 +1,4 @@
+Bridge desk, 2026-12-10 14:20. Return in2-178, mirrored under returns/in2-178/.
+Archive sha256 69bc5b69f26fed38011dc45e7cf11a36f7dcf54efbc4289a84574dff9fa600d3 equals the page entry; inner SHA256SUMS verified in place.
+Verdict: INTEGRATE. Vendored-tree run ALL_CHECKS_PASS, RUN_EXIT:0; the desk did not re-run Swift, the counts are read from the returned log.
+Decision of record: returns/DESK-DECISIONS-IN2-20261210-1420.md.

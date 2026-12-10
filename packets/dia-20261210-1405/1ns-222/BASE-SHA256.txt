@@ -1,0 +1,1 @@
+1712349e805c0c78ec0a95ba855e7e2a3785345f36f48b6d03ee182e74c117b7  Sources/GorAVSubtitles/SubtitleTypography.swift  (gorav main tip 5cb5d9a, desk read 2026-12-10 13:58 +03)
