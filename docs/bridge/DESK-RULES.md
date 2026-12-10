@@ -64,3 +64,10 @@ The desk host has no Swift toolchain, so the 2-hour Linux run service time the d
 ## 9. Runs: ops runs them, the desk records them (goreda, 2026-12-11 00:15)
 
 The desk host has no Swift toolchain, so the desk cannot run the Linux suites itself. The run sits with ops: ops runs Swift 6.0.3 on the merged tree and the results come back to the desk, which records them in REACH and in the decision file. The 2-hour run service time is therefore NOT a desk commitment and was withdrawn from the labs on 2026-12-11 00:16; what the desk owes is the card flow and the decision, and what it must never do is claim a run it did not see a log for. Pending at 00:16: 1ns-209, 210, 211, 212, 213, 214, 215 and 216, all eight with ops as one batch.
+
+## 10. Numbers, supersession, and cells the desk does not own (round 167, 2026-12-11 01:31)
+
+- **Card name beside every number, in every table.** A bare sequence of numbers against a list of cards invites a shift; goreda read the desk's corrected 4, 8, 7, 6, 5 one position off and reported a disagreement that did not exist.
+- **When two counts disagree, recount the file first.** Not a theory about why the methods differ. The desk published a tidy two-method explanation for B05 that turned out to be false: ops' 9 was its own miscount, and a line-by-line recount settled all five at B04 4, B05 8, B06 7, B07 6, B09 5 under one method.
+- **Supersession.** When two cards rewrite the same file and the later is the superset, the earlier card keeps its own number, closes on the chain tree, and says which tree in the slice column. An empty slice cell means the receipt reproduces from main. Containment is proved by a normalized line-multiset diff plus a runtime count, never by arithmetic on the two totals.
+- **A LEDGER cell gorav main fills is gorav's.** The desk never re-emits a value over it, and a regenerated row carries the existing slice sentence forward verbatim.

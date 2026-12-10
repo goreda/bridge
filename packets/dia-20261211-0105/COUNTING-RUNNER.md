@@ -75,8 +75,25 @@ goreda's full table, desk against ops: B04 4/4, B05 8/9, B06 8/7, B07 7/6, B09 6
 | B07 | 6 | 6 (lines 6, 8, 10, 12, 14, 16) | 1 (line 3, counted separately) | **6** |
 | B09 | 5 | 5 (lines 9, 10, 12, 13, 16) | 1 (line 4, counted separately) | **5** |
 
-So the corrected desk numbers are 4, 8, 7, 6, 5 and they equal the file's statement counts. Ops' 4, 7, 6 and 5 for B04, B06, B07 and B09 are those same statement counts. **The one real difference is B05: the desk counts 8 statements, ops counts 9, and the ninth is the header comment's `check(_:_:)` mention on line 4** — which is exactly the overcount the desk already made once and corrected. B05 is also the one file ops could not compile, so its number came from a different method than the four it ran, which is likely why the comment slipped in there and nowhere else.
+So the corrected desk numbers are 4, 8, 7, 6, 5 and they equal the file's statement counts. Ops' 4, 7, 6 and 5 for B04, B06, B07 and B09 are those same statement counts.
+
+**Correction, 2026-12-11 01:31 (round 167).** The paragraph that stood here explained ops' 9 on B05 as a raw `check(` occurrence count including the header comment, and called it a definition difference. That explanation was wrong and is recorded here rather than deleted, because a tidy theory is what stops a recount. Ops recounted the file line by line and its 9 was its own miscount. All five now agree at B04 4, B05 8, B06 7, B07 6, B09 5 under one method. **When two counts disagree, recount the file first.**
 
 **The rule, stated once so it cannot drift again:** a card's number is the number of `check(...)` **statements that execute**. A mention of the helper inside a comment is never a check. If a statement sits in a loop, the count is how many times it runs, and the card must say so. The runner prints that number; if the printed number differs from the card's, the return names the line that was added or dropped.
 
-B05's card expects **n=8**. If ops' run prints 9, the extra one is the comment line and the runner should be fixed, not the expectation.
+**Card name beside every number, in every table.** Five numbers against five cards is the shape where a shift is invisible: goreda read the desk's corrected 4, 8, 7, 6, 5 one position off and reported a disagreement on B06, B07 and B09 that did not exist. Redundant-looking, keep it anyway.
+
+B05's card expects **n=8**.
+
+## When two cards touch the same file and the later one supersedes the earlier
+
+A real case, not a caveat: 228 and 229 both rewrite `ASSParser.swift` and its test file, 229 is the superset, and main ends on 229's files. 228's test file no longer exists on main, so 228's n=42 reproduces only on the chain tree (228's product, then 229's product on top).
+
+Decided 2026-12-11 01:31 (round 167):
+
+1. **The earlier card's number is never renumbered to the later card's count.** 228 closes at n=42, chain-tree measured, not at 49 and not at "42 of 49".
+2. **The row says which tree its receipt came from.** The slice column carries a sentence naming the chain, e.g. `receipt is chain-tree measured (228 product 094c5019 then 229 product 82549e21) and carried forward; 228's test file does not exist on main after 229`.
+3. **An empty slice cell means "reproduces from main".** A number that reproduces only somewhere else must say so there, because a reader cannot tell an empty cell from a declaration of nothing to declare.
+4. **Supersession is recorded when the later card closes, not discovered later.** Whoever closes the later card writes the supersession into the earlier card's slice column in the same round.
+5. **Containment is proved by the files, never by arithmetic on the two totals.** The method used for 228 into 229: compare the two test files as normalized line multisets, normalizing only the control-flow label renames, then corroborate at runtime on the merged tree. Zero of 228's lines absent from 229, 24 lines present only in 229, 42 against 49 at runtime with a difference of exactly 7. If a diff shows a line missing, both test files stay on main under different names rather than the gap being accepted.
+6. **A LEDGER cell that gorav main fills is authoritative.** The desk's generator never re-emits a value over it; a regenerated row carries the existing slice sentence forward verbatim. If the generator would blank it, the generator gets fixed, not the row.

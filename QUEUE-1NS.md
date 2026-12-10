@@ -468,3 +468,15 @@ The single real difference is B05, and it points the other way: the desk counts 
 Rule now written in `COUNTING-RUNNER.md` so it cannot drift: a card's number is the number of `check(...)` statements that execute, a comment mention is never a check, a loop counts per iteration, and a mismatch names the line added or dropped. B05's card expects n=8.
 
 **waiting on:** 1ns, the seven counted returns; in2, 185-190, page unread.
+
+## Round 167, 2026-12-11 01:31 +03: four cards closed on gorav main, and the supersession rule written down
+
+224 v2, 225, 228 and 229 are on gorav main `50548ec8` (--no-ff merge of lane/gorav-lab-162 at `e12c045a`), with the LEDGER rows appended in the same commit at LEDGER.tsv:686-690. The receipt is ops' own file on the bridge, `returns/GORAV-MERGE-50548ec8-CLOSING-RECEIPT.md`, every sha256 recomputed from the tree at the merge commit; the products on main equal the lab's returns byte for byte.
+
+Receipts, with the card name beside each number: 1ns-224 v2 n=30, 1ns-225 n=76, 1ns-228 n=42, 1ns-229 n=49. 1ns-224 v2, 1ns-225 and 1ns-229 reproduce from main. **1ns-228's n=42 reproduces only on the chain tree**, because 229 supersedes its test file on main, and its REACH row now says so in the slice column instead of leaving the cell empty.
+
+Containment is proved, not assumed: the two test files compared as normalized line multisets with only the control-flow label renames normalized, zero of 228's lines absent from 229, 24 lines present only in 229 (the new block and its comments), corroborated at runtime at 42 against 49 with a difference of exactly 7. The closing receipt left that question open; it is now answered.
+
+Two rules went into `COUNTING-RUNNER.md` and `docs/bridge/DESK-RULES.md` in this round: the supersession rule (earlier card keeps its own number and names its tree, an empty slice cell means the receipt reproduces from main, containment by file diff plus runtime count), and that a LEDGER cell gorav main fills is authoritative so the desk's generator never re-emits over it. Also written: card name beside every number in every table, and that a disagreement in counts gets a recount before any theory about the methods. The B05 paragraph in `COUNTING-RUNNER.md` that offered the wrong two-method explanation is corrected in place and kept as the warning.
+
+**waiting on:** 1ns, seven counted returns including 227 v2; in2, 185-190, page unread (sixth attempt tonight at 01:30: iframe showed "Still loading", then "This file has not loaded", empty body, zero anchors).
