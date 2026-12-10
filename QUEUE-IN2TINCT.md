@@ -2,11 +2,20 @@
 
 Every card carries: full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold. Issued under blocks dia-20261209-0040 and dia-20261210-0045. Capacity: 8 open cards per lab at all times; the desk refills every round (B3 replaces the 3-card cap, the 5-returns-without-caller stop, the 12-09 16:16 no-cards order and C9 as a card stopper). Caller cards go first. Not allowed: plan cards, options tables, decision sheets, comment-only fix cards, check-of-a-check cards. Done-when of a caller card: Linux swift build of the target that holds the call site, its tests, and the call site file:line named. A return whose caller is macOS-only goes to team 2 as the call site file:line plus a patch file.
 
-## Open cards (1 of 8; block dia-20261210-0100 C5, cut 2026-12-10 11:40; round 111)
+## Open cards (8 of 8; block dia-20261210-1150 B4, cut 2026-12-10 11:45; round 112)
 
 | Rank | Row | What | Packet |
 | --- | --- | --- | --- |
-| 1 | in2-167 | HostTransform: the pixel rect must agree with the rendered quad for fill and crop. `effectiveVideoRect`/`effectiveVideoGeometry` in Sources/GorAVPlaybackCore/HostTransform.swift take fit mode and crop window (defaults fit, no crop) and derive the rect from the same geometry as FrameUniformABI.StageGeometry.quad; new cross-checks in the existing hosttransform-tests target, Linux build and run. | packets/dia-20261210-0100/in2-167/TASK.md |
+| 1 | in2-167 | HostTransform: the pixel rect must agree with the rendered quad for fill and crop (not a LEDGER row; owner order 11:35). | packets/dia-20261210-0100/in2-167/TASK.md |
+| 2 | in2-168 | SubtitleTypography: sub-scale drives the rendered cue size, clamped (M1 row `PROP-sub-scale`). | packets/dia-20261210-1150/in2-168/TASK.md |
+| 3 | in2-169 | SubtitleTypography: sub-pos places the cue block between the safe margins (M1 row `PROP-sub-pos`). | packets/dia-20261210-1150/in2-169/TASK.md |
+| 4 | in2-170 | SubtitleTypography: sub-start returns the active cue's start time (M1 row `PROP-sub-start`). | packets/dia-20261210-1150/in2-170/TASK.md |
+| 5 | in2-171 | SubtitleTypography: sub-font-size 30 is the base size the renderer draws (M1 row `CONF-global-sub-font-size`). | packets/dia-20261210-1150/in2-171/TASK.md |
+| 6 | in2-172 | SubtitleTypography: sub-margin-x and sub-margin-y move the safe rectangle (M1 row `CONF-global-sub-margin-x`). | packets/dia-20261210-1150/in2-172/TASK.md |
+| 7 | in2-173 | SubtitleTypography: sub-line-spacing and sub-spacing change the block metrics (M1 row `CONF-global-sub-line-spacing`). | packets/dia-20261210-1150/in2-173/TASK.md |
+| 8 | in2-174 | Launch sub-visibility: the session starts with subtitles hidden when the option says no (M1 row `LAUNCH-sub-visibility`). | packets/dia-20261210-1150/in2-174/TASK.md |
+
+M1 gate set: 61 rows (39 none, 11 source, 10 darwin-compiled, 1 linux-run, 0 owner-verified); additions 0/3. in2 holds 7 of the 39 none rows above; the macOS-only and darwin rows go to team 2.
 
 in2-166 returned as H-0956 and is decided in returns/DESK-DECISIONS-20261210-1050.md: integrate as a tool and as evidence, with the 122-vs-2 guarded-pair figure corrected and both modes still NOT_RUN on gorav main.
 
