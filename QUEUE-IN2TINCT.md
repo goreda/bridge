@@ -388,3 +388,15 @@ in2-183 also corrects a premise the desk's own card carried: at the 5cb5d9a base
 **Open in2 cards: 8** (183, 184 and 182-r2 close this round; 185, 186, 187 remain, plus the three cut this round: 188, 189, 190, and 182's tool follow-ups none). The WIP limit of 3 is respected: three cards are actually in the lab's hands.
 
 **waiting on:** in2, 185, 186 and 187, since 2026-12-10 14:25, and 188 to 190, since 2026-12-11 00:20; goreda, the wider export read for the next ten cards (delivered 00:41, read starts next round).
+
+## 2026-12-11 01:05 (round 160): the backlog refilled from the wider export, ten rows
+
+The export is on the bridge at the exact path the desk named (`packets/dia-20261211-0040/gorav-5d90e4a7-playback-render/`, 119 `.swift` files, MANIFEST with a sha256 per file, commit 9c3226e1), so the refill the desk owed is cut: **ten ranked rows, in2-191 to in2-200**, in `BACKLOG-IN2TINCT.md`. Every one was read before it was written, and every absence was checked by grep across the whole export, so none of them is the W2 shape that turned out to be already implemented.
+
+What they cover, in one line each: the seeded HDR profile values reaching the render graph's own tables (tone curve, gamut mode, saturation, peak compute), the target-colorspace hint reaching the surface intent, the first inbound cache observation the module has ever had, the observed HLS bitrate against the pinned budget, the decoder drop counters, the launch cache arguments built from the policy instead of literals in the app, and the aspect/keepaspect window plan.
+
+**Counting runner by construction**, from goreda's 00:58 ask: each of the ten requires a helper that increments `passed`, prints `ALL_CHECKS_PASS n=<count>` on success, and refuses to exit 0 when the count is zero. The class of defect that cost 221 its evidence cannot be produced by these cards.
+
+Open in2 cards: 6 (185, 186, 187, 188, 189, 190). The ten rows sit behind them in the backlog; the WIP limit of 3 is untouched by this refill.
+
+**waiting on:** in2, 185, 186 and 187, since 2026-12-10 14:25, and 188 to 190, since 2026-12-11 00:20; the desk's packets for 191 to 200 as the lab pulls them, since 2026-12-11 01:05.
