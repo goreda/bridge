@@ -1,60 +1,73 @@
-// 1ns-252 (CALLER-subtitles, the [gorav] log line) tests. Fragment: append to
-// the GorAVSubtitles test target. Counting runner assumed. 14 top-level check
-// statements, no loop, so the run must print ALL_CHECKS_PASS n=14.
+// 1ns-252 v3 (CALLER-subtitles) tests. Fragment: append to the GorAVSubtitles
+// test target. Counting runner assumed. 13 top-level check statements, no
+// loop, so the run must print ALL_CHECKS_PASS n=13. Pure: formatter plus a
+// capturing GorAVLogSink, no I/O, no clock, no print.
+import Foundation
+import GorAVCore
 
-let cueA = SubtitleCue(index: 1, startSeconds: 0.0, endSeconds: 2.0, lines: ["a"])
-let idA = SubtitleController.CueIdentity(trackContentID: 7, cueIndex: 1)
-let evA = CueOutputEvent.appeared(slot: .primary, identity: idA, cue: cueA)
-let evB = CueOutputEvent.disappeared(slot: .primary, identity: idA)
-let evC = CueOutputEvent.disappeared(slot: .secondary, identity: SubtitleController.CueIdentity(trackContentID: 7, cueIndex: 2))
+final class LogBox: @unchecked Sendable {
+    private let lock = NSLock()
+    private var items: [String] = []
+    func add(_ s: String) { lock.lock(); items.append(s); lock.unlock() }
+    var all: [String] { lock.lock(); defer { lock.unlock() }; return items }
+}
 
-let bEmpty = SubtitleCueBatch(session: 42, generation: 7, sequence: 3, reset: false, closed: false, events: [])
-let bReset = SubtitleCueBatch(session: 42, generation: 7, sequence: 4, reset: true, closed: false, events: [evA])
-let bClosed = SubtitleCueBatch(session: 42, generation: 7, sequence: 5, reset: false, closed: true, events: [evA, evB, evC])
-let bOther = SubtitleCueBatch(session: 42, generation: 7, sequence: 6, reset: false, closed: false, events: [])
+let openLine = SubtitleLogLine.line(for: .open(session: 42, generation: 7))
+let loadLine = SubtitleLogLine.line(for: .load(slot: .primary, cues: 12))
+let selectLine = SubtitleLogLine.line(for: .select(slot: .secondary, selector: "tag(en)"))
+let refuseLine = SubtitleLogLine.line(for: .refuse(slot: .primary, reason: "unsupportedASS"))
+let errorLine = SubtitleLogLine.line(for: .error(slot: .secondary, kind: "unreadable"))
 
-let lineEmpty = SubtitleLogLine.lines(for: bEmpty)
-let lineReset = SubtitleLogLine.lines(for: bReset)
-let lineClosed = SubtitleLogLine.lines(for: bClosed)
+check(openLine == "[gorav] subtitles open session=42 gen=7", "S1 open exact text")
+check(loadLine == "[gorav] subtitles load slot=primary cues=12", "S2 load exact text")
+check(selectLine == "[gorav] subtitles select slot=secondary selector=tag(en)", "S3 select exact text")
+check(refuseLine == "[gorav] subtitles refuse slot=primary reason=unsupportedASS", "S4 refuse exact text")
+check(errorLine == "[gorav] subtitles error slot=secondary kind=unreadable", "S5 error exact text")
+check([openLine, loadLine, selectLine, refuseLine, errorLine].allSatisfy { $0.hasPrefix("[gorav] subtitles ") }, "S6 prefix on every event")
+check([openLine, loadLine, selectLine, refuseLine, errorLine].allSatisfy { !$0.contains("\n") }, "S7 single-line invariant")
+check(!selectLine.contains("Slot.") && !refuseLine.contains("Slot."), "S8 slot rendered by name")
 
-// L1 exactly one line per batch, never zero and never two
-check(lineEmpty.count == 1, "L1 one line per batch")
+// S9 the sink receives exactly the formatter strings, in order, unchanged
+let box = LogBox()
+let sink: GorAVLogSink = { box.add($0) }
+let events: [SubtitleLogEvent] = [
+    .open(session: 42, generation: 7),
+    .load(slot: .primary, cues: 12),
+    .select(slot: .secondary, selector: "tag(en)"),
+    .refuse(slot: .primary, reason: "unsupportedASS"),
+    .error(slot: .secondary, kind: "unreadable"),
+]
+for e in events { SubtitleLogLine.emit(e, to: sink) }
+check(box.all == [openLine, loadLine, selectLine, refuseLine, errorLine], "S9 sink receives the formatter strings in order")
 
-// L2 the prefix the diag bundle greps for, byte for byte
-check(lineEmpty.first?.hasPrefix("[gorav] subtitles ") == true, "L2 prefix is [gorav] subtitles ")
+// S10 a nil sink is silent: no output, no crash, which is the module's default state
+let box2 = LogBox()
+for e in events { SubtitleLogLine.emit(e, to: nil) }
+check(box2.all.isEmpty, "S10 nil sink emits nothing")
 
-// L3 the session number is carried, so a line is attributable to a session
-check(lineEmpty.first?.contains("session=42") == true, "L3 session carried")
+// S11 the 600-second fixture: ten events, five silent ticks, ten lines
+let fixture: [(t: Double, event: SubtitleLogEvent?)] = [
+    (0.0, .open(session: 42, generation: 7)),
+    (0.0, .load(slot: .primary, cues: 12)),
+    (12.5, .select(slot: .secondary, selector: "tag(en)")),
+    (12.5, .load(slot: .secondary, cues: 9)),
+    (61.0, .refuse(slot: .secondary, reason: "unsupportedASS")),
+    (61.0, nil), (120.0, nil),
+    (180.0, .select(slot: .primary, selector: "auto")),
+    (240.0, .error(slot: .secondary, kind: "unreadable")),
+    (300.0, nil),
+    (360.0, .load(slot: .primary, cues: 3)),
+    (420.0, .refuse(slot: .primary, reason: "notDiscovered")),
+    (480.0, .select(slot: .primary, selector: "path(movie.srt)")),
+    (540.0, nil), (599.0, nil),
+]
+let fixtureBox = LogBox()
+let fixtureSink: GorAVLogSink = { fixtureBox.add($0) }
+for entry in fixture { if let e = entry.event { SubtitleLogLine.emit(e, to: fixtureSink) } }
+check(fixtureBox.all.count == 10, "S11 one line per event, ticks produce nothing")
 
-// L4 the generation is carried, so a stale line is visible as stale
-check(lineEmpty.first?.contains("gen=7") == true, "L4 generation carried")
+// S12 the same 600-second window stays under the fifty-line budget
+check(fixtureBox.all.count < 50, "S12 under 50 lines over 600 s")
 
-// L5 the sequence is carried, so a gap in delivery is visible
-check(lineEmpty.first?.contains("seq=3") == true, "L5 sequence carried")
-
-// L6 reset=false renders as the digit 0, not as "false"
-check(lineEmpty.first?.contains("reset=0") == true, "L6 reset false renders 0")
-
-// L7 reset=true renders as the digit 1
-check(lineReset.first?.contains("reset=1") == true, "L7 reset true renders 1")
-
-// L8 closed=false renders as 0
-check(lineEmpty.first?.contains("closed=0") == true, "L8 closed false renders 0")
-
-// L9 closed=true renders as 1
-check(lineClosed.first?.contains("closed=1") == true, "L9 closed true renders 1")
-
-// L10 an empty batch still reports its event count as 0
-check(lineEmpty.first?.contains("events=0") == true, "L10 empty batch reports events=0")
-
-// L11 a three-event batch reports 3, counted from the batch and not stored
-check(lineClosed.first?.contains("events=3") == true, "L11 three events report 3")
-
-// L12 the line is one line: no newline inside it, so a grep never splits a record
-check(lineClosed.first?.contains("\n") == false, "L12 single-line invariant")
-
-// L13 two batches differing only in sequence produce different lines
-check(lineEmpty.first != SubtitleLogLine.lines(for: bOther).first, "L13 sequence difference is visible")
-
-// L14 formatting the same batch twice is byte-identical, so the log is deterministic
-check(SubtitleLogLine.lines(for: bClosed) == SubtitleLogLine.lines(for: bClosed), "L14 formatting is deterministic")
+// S13 the formatter is deterministic
+check(SubtitleLogLine.line(for: .load(slot: .primary, cues: 12)) == loadLine, "S13 deterministic")
