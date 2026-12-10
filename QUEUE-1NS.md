@@ -225,3 +225,5 @@ Base note: the tip at 12:55 was 5cb5d9a; `Sources/GorAVSubtitles/SubtitleTypogra
 | 9 | 1ns-217 | `docs/gorav/callerless-triage.tsv`: the 17 callerless returns triaged, read-only, every caller_grep pasted, every park row with its decision number, every drop row with its superseding sha | packets/dia-20261210-1315/1ns-217/TASK.md |
 
 LIGHT: no product code, Linux only, no macOS run. The deliverable is the table; the architect cuts caller rows from it into the BACKLOG and lands them as separate cards.
+
+Open count with it: 9. Owner decision 2026-12-10 13:17: the 8 of 8 rule is a floor, not a ceiling; no real product card is parked to make a count, so 1ns runs 9 open cards.
