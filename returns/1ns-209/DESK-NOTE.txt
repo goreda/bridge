@@ -1,0 +1,5 @@
+Bridge desk, 2026-12-11 00:15, round 153. Return 1ns-209 (PROP-sub, sub id), mirrored under returns/1ns-209/.
+Archive returns-1ns-209-ondflt.tgz, sha256 916fce09554471af82ecf39aebd4b6354ad0b30cabb01abb35246f87c0232f44, equal to the page entry (G1190). Inner SHA256SUMS verified in place, 4 of 4. Secret scan: clean.
+Returned on the G1179 default, which the desk confirmed in returns/DESK-ANSWER-1NS-G1179.md: reset keeps the primary loaded, the primary id stays non-negative after reset, only an empty slot reports -1.
+Verdict: INTEGRATE, first of the chain 209 -> 210 -> 211. Chain identity checked on the bridge: 209's SubtitleController.swift is byte-identical to 210's base-SubtitleController.swift (36a40af4...), so the steps line up.
+Run status: NOT_RUN here. The desk host has no Swift toolchain, so the Linux run this return needs is owed to goreda or ops and is recorded as a desk service gap, not as a pass.

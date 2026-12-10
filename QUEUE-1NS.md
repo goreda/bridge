@@ -276,3 +276,13 @@ Both are writable now. Target renderer libass; recorded version 0.17.5_1 from ar
 **Open cards: 9** (209, 210, 211, 218 to 223). No record or verification card is in the queue.
 
 **waiting on:** 1ns, the returns for 209, 210 and 211, since 2026-12-11 00:05; 1ns, 218 to 223, since 2026-12-10 14:10.
+
+## 2026-12-11 00:15 (round 153): 1ns-209, 210, 211, 217-v2 and the in2 review mirrored and decided
+
+Five returns arrived between 23:59 and 00:06 and are all mirrored, sums verified, secret-scanned: 1ns-209, 1ns-210, 1ns-211 (the three cards released by the G1179 answer, all returned on that default), 1ns-217 revision 2 (the disposition column the desk asked to be revised: now 1 caller / 11 park / 5 drop) and the second-read review of in2-170 v3 and in2-174 (filed as evidence, no card). Decisions: `returns/DESK-DECISIONS-1NS-20261211-0015.md`.
+
+The chain 209 -> 210 -> 211 is byte-checked on the bridge and must be applied in that order; 210's step carries its change in the test file because its product file is identical to 209's output.
+
+**Open cards: 6** (218 to 223), because 209, 210 and 211 are now returns under decision rather than open cards. Three short of the owner floor of 9: three pulls from `BACKLOG-1NS.md` are cut next round, ranks 1, 2 and 3, unless a real row cannot fill a row-sized card, in which case the reason is written here.
+
+**waiting on:** goreda or ops, the Linux Swift 6.0.3 runs for 209, 210, 211, 212, 213, 214, 215 and 216, requested by the lab in G1188 at 2026-12-10 10:26 UTC; goreda, the integration of the three chain files and the 217 v2 table.
