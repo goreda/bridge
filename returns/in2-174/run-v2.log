@@ -1,0 +1,256 @@
+warning: 'tree': found 1 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-174/tree/Sources/seek-composition-tests/README-SEEKVECTORS.md
+warning: 'tree': found 1 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-174/tree/Sources/timing-ledger-tests/ClockScenarioReplay.swift
+warning: 'tree': found 4 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-174/tree/Sources/subtitle-tests/SubtitleTrackTests.swift
+    /tmp/work/in2-174/tree/Sources/subtitle-tests/SubtitlePlanTests.swift
+    /tmp/work/in2-174/tree/Sources/subtitle-tests/ASSTests.swift
+    /tmp/work/in2-174/tree/Sources/subtitle-tests/SubtitleControllerTests.swift
+warning: 'tree': found 4 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-174/tree/Sources/subtitle-tests/SubtitleTrackTests.swift
+    /tmp/work/in2-174/tree/Sources/subtitle-tests/SubtitlePlanTests.swift
+    /tmp/work/in2-174/tree/Sources/subtitle-tests/SRTTests.swift
+    /tmp/work/in2-174/tree/Sources/subtitle-tests/SubtitleControllerTests.swift
+warning: 'tree': found 4 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-174/tree/Sources/subtitle-tests/SubtitleControllerTests.swift
+    /tmp/work/in2-174/tree/Sources/subtitle-tests/SubtitlePlanTests.swift
+    /tmp/work/in2-174/tree/Sources/subtitle-tests/ASSTests.swift
+    /tmp/work/in2-174/tree/Sources/subtitle-tests/SRTTests.swift
+warning: 'tree': found 4 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-174/tree/Sources/subtitle-tests/SubtitleControllerTests.swift
+    /tmp/work/in2-174/tree/Sources/subtitle-tests/SubtitleTrackTests.swift
+    /tmp/work/in2-174/tree/Sources/subtitle-tests/ASSTests.swift
+    /tmp/work/in2-174/tree/Sources/subtitle-tests/SRTTests.swift
+warning: 'tree': found 4 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-174/tree/Sources/subtitle-tests/SubtitleTrackTests.swift
+    /tmp/work/in2-174/tree/Sources/subtitle-tests/SubtitlePlanTests.swift
+    /tmp/work/in2-174/tree/Sources/subtitle-tests/ASSTests.swift
+    /tmp/work/in2-174/tree/Sources/subtitle-tests/SRTTests.swift
+warning: 'tree': found 2 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-174/tree/Sources/photon-sharp-tests/fixtures/photon-sharp-temporal.glsl
+    /tmp/work/in2-174/tree/Sources/photon-sharp-tests/fixtures/photon-sharp.glsl
+warning: 'tree': found 7 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-174/tree/Sources/live-control-tests/live-control-vectors.json
+    /tmp/work/in2-174/tree/Sources/live-control-tests/lua-reference/run-live-control.lua
+    /tmp/work/in2-174/tree/Sources/live-control-tests/lua-reference/README.md
+    /tmp/work/in2-174/tree/Sources/live-control-tests/lua-reference/live-control-lua-reference.json
+    /tmp/work/in2-174/tree/Sources/live-control-tests/lua-reference/regenerate-reference.sh
+    /tmp/work/in2-174/tree/Sources/live-control-tests/lua-reference/vendor/photon-live-control.lua
+    /tmp/work/in2-174/tree/Sources/live-control-tests/generate-vectors.py
+warning: 'tree': found 2 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-174/tree/Sources/hud-state-tests/hud-vectors.json
+    /tmp/work/in2-174/tree/Sources/hud-state-tests/generate-vectors.py
+warning: 'tree': found 2 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-174/tree/Sources/chrome-state-tests/generate-vectors.py
+    /tmp/work/in2-174/tree/Sources/chrome-state-tests/chrome-vectors.json
+[0/1] Planning build
+Building for debugging...
+[0/1] Write swift-version-411BFFA3241C6A41.txt
+[1/2] Write sources
+error: emit-module command failed with exit code 1 (use -v to see invocation)
+[3/3] Emitting module GorAVPlaybackCore
+/tmp/work/in2-174/tree/Sources/GorAVPlaybackCore/NativeFrameOwnership.swift:6:24: error: cannot find type 'SourceSession' in scope
+ 4 | /// from the consumer's current generation after an await.
+ 5 | public struct NativeFrameProvenance: Equatable, Sendable {
+ 6 |     public let source: SourceSession
+   |                        `- error: cannot find type 'SourceSession' in scope
+ 7 |     public let ptsSeconds: Double
+ 8 |     public let durationSeconds: Double
+
+/tmp/work/in2-174/tree/Sources/GorAVPlaybackCore/NativeFrameOwnership.swift:9:25: error: cannot find type 'SourceSession' in scope
+ 7 |     public let ptsSeconds: Double
+ 8 |     public let durationSeconds: Double
+ 9 |     public init(source: SourceSession, ptsSeconds: Double, durationSeconds: Double) {
+   |                         `- error: cannot find type 'SourceSession' in scope
+10 |         self.source = source; self.ptsSeconds = ptsSeconds; self.durationSeconds = durationSeconds
+11 |     }
+
+/tmp/work/in2-174/tree/Sources/GorAVPlaybackCore/NativeFrameOwnership.swift:12:41: error: cannot find type 'SourceSession' in scope
+10 |         self.source = source; self.ptsSeconds = ptsSeconds; self.durationSeconds = durationSeconds
+11 |     }
+12 |     public func admits(source expected: SourceSession, ptsSeconds pts: Double, durationSeconds duration: Double) -> Bool {
+   |                                         `- error: cannot find type 'SourceSession' in scope
+13 |         source.session != 0 && source == expected && pts.isFinite && duration.isFinite && duration > 0
+14 |             && ptsSeconds.isFinite && durationSeconds.isFinite && durationSeconds > 0
+
+/tmp/work/in2-174/tree/Sources/GorAVPlaybackCore/NativeFrameOwnership.swift:5:15: error: type 'NativeFrameProvenance' does not conform to protocol 'Equatable'
+ 3 | /// Native frame origin is captured at producer admission, never reconstructed
+ 4 | /// from the consumer's current generation after an await.
+ 5 | public struct NativeFrameProvenance: Equatable, Sendable {
+   |               `- error: type 'NativeFrameProvenance' does not conform to protocol 'Equatable'
+ 6 |     public let source: SourceSession
+   |                `- note: stored property type '<<error type>>' does not conform to protocol 'Equatable', preventing synthesized conformance of 'NativeFrameProvenance' to 'Equatable'
+ 7 |     public let ptsSeconds: Double
+ 8 |     public let durationSeconds: Double
+
+Swift.==:1:24: note: candidate would match if 'NativeFrameProvenance' conformed to 'RawRepresentable'
+1 | @inlinable public func == <T>(lhs: T, rhs: T) -> Bool where T : RawRepresentable, T.RawValue : Equatable
+  |                        `- note: candidate would match if 'NativeFrameProvenance' conformed to 'RawRepresentable'
+
+Swift.FloatingPoint:2:24: note: candidate would match if 'NativeFrameProvenance' conformed to 'FloatingPoint'
+1 | extension FloatingPoint {
+2 |     public static func == (lhs: Self, rhs: Self) -> Bool
+  |                        `- note: candidate would match if 'NativeFrameProvenance' conformed to 'FloatingPoint'
+3 |     public static func < (lhs: Self, rhs: Self) -> Bool
+4 |     public static func <= (lhs: Self, rhs: Self) -> Bool
+
+Swift.BinaryInteger:2:24: note: candidate would match if 'NativeFrameProvenance' conformed to 'BinaryInteger'
+1 | extension BinaryInteger {
+2 |     public static func == <Other>(lhs: Self, rhs: Other) -> Bool where Other : BinaryInteger
+  |                        `- note: candidate would match if 'NativeFrameProvenance' conformed to 'BinaryInteger'
+3 |     public static func != <Other>(lhs: Self, rhs: Other) -> Bool where Other : BinaryInteger
+4 |     public static func < <Other>(lhs: Self, rhs: Other) -> Bool where Other : BinaryInteger
+
+Swift._Pointer:2:24: note: candidate would match if 'NativeFrameProvenance' conformed to '_Pointer'
+1 | extension _Pointer {
+2 |     public static func == (lhs: Self, rhs: Self) -> Bool
+  |                        `- note: candidate would match if 'NativeFrameProvenance' conformed to '_Pointer'
+3 |     @inlinable public static func == <Other>(lhs: Self, rhs: Other) -> Bool where Other : _Pointer
+  |                                   `- note: candidate would match if 'NativeFrameProvenance' conformed to '_Pointer'
+4 |     @inlinable public static func != <Other>(lhs: Self, rhs: Other) -> Bool where Other : _Pointer
+5 | }
+
+Swift.Strideable:3:35: note: candidate would match if 'NativeFrameProvenance' conformed to 'Strideable'
+1 | extension Strideable {
+2 |     @inlinable public static func < (x: Self, y: Self) -> Bool
+3 |     @inlinable public static func == (x: Self, y: Self) -> Bool
+  |                                   `- note: candidate would match if 'NativeFrameProvenance' conformed to 'Strideable'
+4 | }
+
+Swift.StringProtocol:2:35: note: candidate would match if 'NativeFrameProvenance' conformed to 'StringProtocol'
+1 | extension StringProtocol {
+2 |     @inlinable public static func == <RHS>(lhs: Self, rhs: RHS) -> Bool where RHS : StringProtocol
+  |                                   `- note: candidate would match if 'NativeFrameProvenance' conformed to 'StringProtocol'
+3 |     @inlinable public static func != <RHS>(lhs: Self, rhs: RHS) -> Bool where RHS : StringProtocol
+4 |     @inlinable public static func < <RHS>(lhs: Self, rhs: RHS) -> Bool where RHS : StringProtocol
+
+Swift.SIMD:4:24: note: candidate would match if 'NativeFrameProvenance' conformed to 'SIMD'
+ 2 |     public var indices: Range<Int> { get }
+ 3 |     public init(repeating value: Self.Scalar)
+ 4 |     public static func == (a: Self, b: Self) -> Bool
+   |                        `- note: candidate would match if 'NativeFrameProvenance' conformed to 'SIMD'
+ 5 |     @inlinable public func hash(into hasher: inout Hasher)
+ 6 |     public func encode(to encoder: any Encoder) throws
+
+Foundation.__BridgedNSError:2:24: note: candidate would match if 'NativeFrameProvenance' conformed to '__BridgedNSError'
+1 | extension __BridgedNSError where Self : RawRepresentable, Self.RawValue : FixedWidthInteger {
+2 |     public static func == (lhs: Self, rhs: Self) -> Bool
+  |                        `- note: candidate would match if 'NativeFrameProvenance' conformed to '__BridgedNSError'
+3 | }
+
+Foundation._BridgedStoredNSError:2:24: note: candidate would match if 'NativeFrameProvenance' conformed to '_BridgedStoredNSError'
+1 | extension _BridgedStoredNSError {
+2 |     public static func == (lhs: Self, rhs: Self) -> Bool
+  |                        `- note: candidate would match if 'NativeFrameProvenance' conformed to '_BridgedStoredNSError'
+3 | }
+
+FoundationEssentials.AttributedStringProtocol:3:24: note: candidate would match if 'NativeFrameProvenance' conformed to 'AttributedStringProtocol'
+1 | @available(macOS 12, iOS 15, tvOS 15, watchOS 8, *)
+2 | extension AttributedStringProtocol {
+3 |     public static func == <RHS>(lhs: Self, rhs: RHS) -> Bool where RHS : AttributedStringProtocol
+  |                        `- note: candidate would match if 'NativeFrameProvenance' conformed to 'AttributedStringProtocol'
+4 |     public func hash(into hasher: inout Hasher)
+5 | }
+
+Swift.Equatable:2:17: note: protocol requires function '==' with type '(NativeFrameProvenance, NativeFrameProvenance) -> Bool'
+1 | public protocol Equatable {
+2 |     static func == (lhs: Self, rhs: Self) -> Bool
+  |                 `- note: protocol requires function '==' with type '(NativeFrameProvenance, NativeFrameProvenance) -> Bool'
+3 | }
+
+/tmp/work/in2-174/tree/Sources/GorAVPlaybackCore/PlaybackCore.swift:107:16: error: cannot find type 'SourceFrame' in scope
+ 105 | }
+ 106 | public enum SourceEvent: Sendable {
+ 107 |     case frame(SourceFrame)
+     |                `- error: cannot find type 'SourceFrame' in scope
+ 108 |     case temporarilyUnavailable
+ 109 |     case ended(SourceEndReason)
+
+/tmp/work/in2-174/tree/Sources/GorAVPlaybackCore/PlaybackCore.swift:175:25: error: cannot find type 'SourceSession' in scope
+ 173 |     /// The binding this source runs under (observability; revision moves
+ 174 |     /// only via an explicit seek by the OWNER, who swaps the source).
+ 175 |     public let binding: SourceSession
+     |                         `- error: cannot find type 'SourceSession' in scope
+ 176 |     public init(_ inner: any FrameSource, binding: SourceSession) {
+ 177 |         self.inner = inner; self.binding = binding
+
+/tmp/work/in2-174/tree/Sources/GorAVPlaybackCore/PlaybackCore.swift:176:52: error: cannot find type 'SourceSession' in scope
+ 174 |     /// only via an explicit seek by the OWNER, who swaps the source).
+ 175 |     public let binding: SourceSession
+ 176 |     public init(_ inner: any FrameSource, binding: SourceSession) {
+     |                                                    `- error: cannot find type 'SourceSession' in scope
+ 177 |         self.inner = inner; self.binding = binding
+ 178 |     }
+
+/tmp/work/in2-174/tree/Sources/GorAVPlaybackCore/PlaybackCore.swift:208:43: error: cannot find type 'SourceFrame' in scope
+ 206 | /// retired Void variant cannot express a fenced upload.
+ 207 | public protocol FrameSink: Sendable {
+ 208 |     @discardableResult func show(_ frame: SourceFrame) async -> Bool
+     |                                           `- error: cannot find type 'SourceFrame' in scope
+ 209 |     /// Ticketed show (r3-rev2 S5, STRICT per verdict rev3): the pump
+ 210 |     /// hands the immutable per-frame admission ticket with the frame;
+
+/tmp/work/in2-174/tree/Sources/GorAVPlaybackCore/PlaybackCore.swift:217:43: error: cannot find type 'SourceFrame' in scope
+ 215 |     /// and a silent bypass is a contract violation (peer rev3: the
+ 216 |     /// default let unvalidated frames through).
+ 217 |     @discardableResult func show(_ frame: SourceFrame, admission: CancelCommit.AdmissionTicket) async -> Bool
+     |                                           `- error: cannot find type 'SourceFrame' in scope
+ 218 | }
+ 219 | 
+
+/tmp/work/in2-174/tree/Sources/GorAVPlaybackCore/PreparedVideoFrameSource.swift:7:24: error: cannot find type 'SourceFrame' in scope
+ 5 | public actor PreparedVideoFrameSource: FrameSource {
+ 6 |     private let source: FrameSource
+ 7 |     private var first: SourceFrame?
+   |                        `- error: cannot find type 'SourceFrame' in scope
+ 8 |     private let offset: Double
+ 9 |     public init(source: FrameSource, first: SourceFrame, sourceStart: Double, filmStart: Double) {
+
+/tmp/work/in2-174/tree/Sources/GorAVPlaybackCore/PreparedVideoFrameSource.swift:9:45: error: cannot find type 'SourceFrame' in scope
+ 7 |     private var first: SourceFrame?
+ 8 |     private let offset: Double
+ 9 |     public init(source: FrameSource, first: SourceFrame, sourceStart: Double, filmStart: Double) {
+   |                                             `- error: cannot find type 'SourceFrame' in scope
+10 |         self.source = source; self.first = first; self.offset = filmStart - sourceStart
+11 |     }
+[4/4] Compiling GorAVPlaybackCore PlaybackCore.swift
+/tmp/work/in2-174/tree/Sources/GorAVPlaybackCore/PlaybackCore.swift:107:16: error: cannot find type 'SourceFrame' in scope
+ 105 | }
+ 106 | public enum SourceEvent: Sendable {
+ 107 |     case frame(SourceFrame)
+     |                `- error: cannot find type 'SourceFrame' in scope
+ 108 |     case temporarilyUnavailable
+ 109 |     case ended(SourceEndReason)
+
+/tmp/work/in2-174/tree/Sources/GorAVPlaybackCore/PlaybackCore.swift:175:25: error: cannot find type 'SourceSession' in scope
+ 173 |     /// The binding this source runs under (observability; revision moves
+ 174 |     /// only via an explicit seek by the OWNER, who swaps the source).
+ 175 |     public let binding: SourceSession
+     |                         `- error: cannot find type 'SourceSession' in scope
+ 176 |     public init(_ inner: any FrameSource, binding: SourceSession) {
+ 177 |         self.inner = inner; self.binding = binding
+
+/tmp/work/in2-174/tree/Sources/GorAVPlaybackCore/PlaybackCore.swift:176:52: error: cannot find type 'SourceSession' in scope
+ 174 |     /// only via an explicit seek by the OWNER, who swaps the source).
+ 175 |     public let binding: SourceSession
+ 176 |     public init(_ inner: any FrameSource, binding: SourceSession) {
+     |                                                    `- error: cannot find type 'SourceSession' in scope
+ 177 |         self.inner = inner; self.binding = binding
+ 178 |     }
+
+/tmp/work/in2-174/tree/Sources/GorAVPlaybackCore/PlaybackCore.swift:208:43: error: cannot find type 'SourceFrame' in scope
+ 206 | /// retired Void variant cannot express a fenced upload.
+ 207 | public protocol FrameSink: Sendable {
+ 208 |     @discardableResult func show(_ frame: SourceFrame) async -> Bool
+     |                                           `- error: cannot find type 'SourceFrame' in scope
+ 209 |     /// Ticketed show (r3-rev2 S5, STRICT per verdict rev3): the pump
+ 210 |     /// hands the immutable per-frame admission ticket with the frame;
+
+/tmp/work/in2-174/tree/Sources/GorAVPlaybackCore/PlaybackCore.swift:217:43: error: cannot find type 'SourceFrame' in scope
+ 215 |     /// and a silent bypass is a contract violation (peer rev3: the
+ 216 |     /// default let unvalidated frames through).
+ 217 |     @discardableResult func show(_ frame: SourceFrame, admission: CancelCommit.AdmissionTicket) async -> Bool
+     |                                           `- error: cannot find type 'SourceFrame' in scope
+ 218 | }
+ 219 | 

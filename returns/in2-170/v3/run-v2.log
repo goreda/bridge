@@ -1,0 +1,178 @@
+warning: 'tree': found 1 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-170/tree/Sources/seek-composition-tests/README-SEEKVECTORS.md
+warning: 'tree': found 1 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-170/tree/Sources/timing-ledger-tests/ClockScenarioReplay.swift
+warning: 'tree': found 4 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-170/tree/Sources/subtitle-tests/SubtitleControllerTests.swift
+    /tmp/work/in2-170/tree/Sources/subtitle-tests/SubtitleTrackTests.swift
+    /tmp/work/in2-170/tree/Sources/subtitle-tests/ASSTests.swift
+    /tmp/work/in2-170/tree/Sources/subtitle-tests/SubtitlePlanTests.swift
+warning: 'tree': found 4 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-170/tree/Sources/subtitle-tests/SRTTests.swift
+    /tmp/work/in2-170/tree/Sources/subtitle-tests/SubtitleControllerTests.swift
+    /tmp/work/in2-170/tree/Sources/subtitle-tests/SubtitleTrackTests.swift
+    /tmp/work/in2-170/tree/Sources/subtitle-tests/SubtitlePlanTests.swift
+warning: 'tree': found 4 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-170/tree/Sources/subtitle-tests/SRTTests.swift
+    /tmp/work/in2-170/tree/Sources/subtitle-tests/SubtitleControllerTests.swift
+    /tmp/work/in2-170/tree/Sources/subtitle-tests/ASSTests.swift
+    /tmp/work/in2-170/tree/Sources/subtitle-tests/SubtitlePlanTests.swift
+warning: 'tree': found 4 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-170/tree/Sources/subtitle-tests/SRTTests.swift
+    /tmp/work/in2-170/tree/Sources/subtitle-tests/SubtitleControllerTests.swift
+    /tmp/work/in2-170/tree/Sources/subtitle-tests/SubtitleTrackTests.swift
+    /tmp/work/in2-170/tree/Sources/subtitle-tests/ASSTests.swift
+warning: 'tree': found 4 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-170/tree/Sources/subtitle-tests/SRTTests.swift
+    /tmp/work/in2-170/tree/Sources/subtitle-tests/SubtitleTrackTests.swift
+    /tmp/work/in2-170/tree/Sources/subtitle-tests/ASSTests.swift
+    /tmp/work/in2-170/tree/Sources/subtitle-tests/SubtitlePlanTests.swift
+warning: 'tree': found 2 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-170/tree/Sources/photon-sharp-tests/fixtures/photon-sharp-temporal.glsl
+    /tmp/work/in2-170/tree/Sources/photon-sharp-tests/fixtures/photon-sharp.glsl
+warning: 'tree': found 7 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-170/tree/Sources/live-control-tests/generate-vectors.py
+    /tmp/work/in2-170/tree/Sources/live-control-tests/live-control-vectors.json
+    /tmp/work/in2-170/tree/Sources/live-control-tests/lua-reference/README.md
+    /tmp/work/in2-170/tree/Sources/live-control-tests/lua-reference/regenerate-reference.sh
+    /tmp/work/in2-170/tree/Sources/live-control-tests/lua-reference/live-control-lua-reference.json
+    /tmp/work/in2-170/tree/Sources/live-control-tests/lua-reference/run-live-control.lua
+    /tmp/work/in2-170/tree/Sources/live-control-tests/lua-reference/vendor/photon-live-control.lua
+warning: 'tree': found 2 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-170/tree/Sources/hud-state-tests/generate-vectors.py
+    /tmp/work/in2-170/tree/Sources/hud-state-tests/hud-vectors.json
+warning: 'tree': found 2 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-170/tree/Sources/chrome-state-tests/chrome-vectors.json
+    /tmp/work/in2-170/tree/Sources/chrome-state-tests/generate-vectors.py
+[0/1] Planning build
+Building for debugging...
+[0/2] Write swift-version-411BFFA3241C6A41.txt
+error: emit-module command failed with exit code 1 (use -v to see invocation)
+[2/5] Emitting module cue_output_tests
+/tmp/work/in2-170/tree/Sources/cue-output-tests/main.swift:318:17: error: cannot find 'SubtitlePacketSequencer' in scope
+316 | // the sequenced behaviour: strictly increasing indices, distinct identities, a
+317 | // switch that emits, and a late disappeared that cannot clear the newer cue.
+318 | var packetSeq = SubtitlePacketSequencer()
+    |                 `- error: cannot find 'SubtitlePacketSequencer' in scope
+319 | let pktA = packetSeq.accept(startSeconds: 1, endSeconds: 3, lines: ["first packet"])
+320 | let pktB = packetSeq.accept(startSeconds: 4, endSeconds: 6, lines: ["second packet"])
+
+/tmp/work/in2-170/tree/Sources/cue-output-tests/main.swift:367:20: error: cannot find 'EmbeddedCueSession' in scope
+365 | 
+366 | // Session level: two packets through EmbeddedCueSession carry distinct identities.
+367 | let packetRouter = EmbeddedCueSession()
+    |                    `- error: cannot find 'EmbeddedCueSession' in scope
+368 | _ = packetRouter.registerStream(index: 3, avcodecName: "subrip", header: nil)
+369 | let sessionEvents = packetRouter.packet(streamIndex: 3, payload: Data("first packet".utf8), pts: 1, duration: 2)
+
+/tmp/work/in2-170/tree/Sources/cue-output-tests/main.swift:368:74: error: 'nil' requires a contextual type
+366 | // Session level: two packets through EmbeddedCueSession carry distinct identities.
+367 | let packetRouter = EmbeddedCueSession()
+368 | _ = packetRouter.registerStream(index: 3, avcodecName: "subrip", header: nil)
+    |                                                                          `- error: 'nil' requires a contextual type
+369 | let sessionEvents = packetRouter.packet(streamIndex: 3, payload: Data("first packet".utf8), pts: 1, duration: 2)
+370 |     + packetRouter.packet(streamIndex: 3, payload: Data("second packet".utf8), pts: 4, duration: 2)
+
+/tmp/work/in2-170/tree/Sources/cue-output-tests/main.swift:379:1: error: cannot find 'EmbeddedCuePortChecks' in scope
+377 | 
+378 | // arch-196s H0595 (W-gdb-005 + W-gdb-036): fixture row packs wired in by integrator (INTEGRATION.md).
+379 | EmbeddedCuePortChecks.run()
+    | `- error: cannot find 'EmbeddedCuePortChecks' in scope
+380 | let sidecarRows = SidecarFixtureRows.run(packPath: "kits/sidecar-fixtures/expected")
+381 | let cueRows = CueBatchFixtureRows.run(packPath: "kits/cue-batch-fixtures/expected")
+[3/7] Compiling cue_output_tests SidecarFixtureRows.swift
+/tmp/work/in2-170/tree/Sources/cue-output-tests/main.swift:318:17: error: cannot find 'SubtitlePacketSequencer' in scope
+316 | // the sequenced behaviour: strictly increasing indices, distinct identities, a
+317 | // switch that emits, and a late disappeared that cannot clear the newer cue.
+318 | var packetSeq = SubtitlePacketSequencer()
+    |                 `- error: cannot find 'SubtitlePacketSequencer' in scope
+319 | let pktA = packetSeq.accept(startSeconds: 1, endSeconds: 3, lines: ["first packet"])
+320 | let pktB = packetSeq.accept(startSeconds: 4, endSeconds: 6, lines: ["second packet"])
+
+/tmp/work/in2-170/tree/Sources/cue-output-tests/main.swift:367:20: error: cannot find 'EmbeddedCueSession' in scope
+365 | 
+366 | // Session level: two packets through EmbeddedCueSession carry distinct identities.
+367 | let packetRouter = EmbeddedCueSession()
+    |                    `- error: cannot find 'EmbeddedCueSession' in scope
+368 | _ = packetRouter.registerStream(index: 3, avcodecName: "subrip", header: nil)
+369 | let sessionEvents = packetRouter.packet(streamIndex: 3, payload: Data("first packet".utf8), pts: 1, duration: 2)
+
+/tmp/work/in2-170/tree/Sources/cue-output-tests/main.swift:368:74: error: 'nil' requires a contextual type
+366 | // Session level: two packets through EmbeddedCueSession carry distinct identities.
+367 | let packetRouter = EmbeddedCueSession()
+368 | _ = packetRouter.registerStream(index: 3, avcodecName: "subrip", header: nil)
+    |                                                                          `- error: 'nil' requires a contextual type
+369 | let sessionEvents = packetRouter.packet(streamIndex: 3, payload: Data("first packet".utf8), pts: 1, duration: 2)
+370 |     + packetRouter.packet(streamIndex: 3, payload: Data("second packet".utf8), pts: 4, duration: 2)
+
+/tmp/work/in2-170/tree/Sources/cue-output-tests/main.swift:379:1: error: cannot find 'EmbeddedCuePortChecks' in scope
+377 | 
+378 | // arch-196s H0595 (W-gdb-005 + W-gdb-036): fixture row packs wired in by integrator (INTEGRATION.md).
+379 | EmbeddedCuePortChecks.run()
+    | `- error: cannot find 'EmbeddedCuePortChecks' in scope
+380 | let sidecarRows = SidecarFixtureRows.run(packPath: "kits/sidecar-fixtures/expected")
+381 | let cueRows = CueBatchFixtureRows.run(packPath: "kits/cue-batch-fixtures/expected")
+
+/tmp/work/in2-170/tree/Sources/cue-output-tests/SidecarFixtureRows.swift:45:16: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused
+ 43 |             try? fm.removeItem(atPath: dir)
+ 44 |             try? fm.createDirectory(atPath: dir, withIntermediateDirectories: true)
+ 45 |             fm.createFile(atPath: (dir as NSString).appendingPathComponent(video),
+    |                `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused
+ 46 |                           contents: Data("placeholder\n".utf8))
+ 47 |             for name in files { // creation order is the table order; determinism row rescans
+
+/tmp/work/in2-170/tree/Sources/cue-output-tests/SidecarFixtureRows.swift:52:20: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused
+ 50 |                     ? "[Events]\nDialogue: 0,0:00:01.00,0:00:02.00,Default,,0,0,0,,fixture\n"
+ 51 |                     : "1\n00:00:01,000 --> 00:00:02,000\nfixture\n"
+ 52 |                 fm.createFile(atPath: (dir as NSString).appendingPathComponent(name), contents: Data(body.utf8))
+    |                    `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused
+ 53 |             }
+ 54 |             if let rn = table["rename"] as? [String: String], let from = rn["from"], let to = rn["to"] {
+[4/7] Compiling cue_output_tests main.swift
+/tmp/work/in2-170/tree/Sources/cue-output-tests/main.swift:318:17: error: cannot find 'SubtitlePacketSequencer' in scope
+316 | // the sequenced behaviour: strictly increasing indices, distinct identities, a
+317 | // switch that emits, and a late disappeared that cannot clear the newer cue.
+318 | var packetSeq = SubtitlePacketSequencer()
+    |                 `- error: cannot find 'SubtitlePacketSequencer' in scope
+319 | let pktA = packetSeq.accept(startSeconds: 1, endSeconds: 3, lines: ["first packet"])
+320 | let pktB = packetSeq.accept(startSeconds: 4, endSeconds: 6, lines: ["second packet"])
+
+/tmp/work/in2-170/tree/Sources/cue-output-tests/main.swift:367:20: error: cannot find 'EmbeddedCueSession' in scope
+365 | 
+366 | // Session level: two packets through EmbeddedCueSession carry distinct identities.
+367 | let packetRouter = EmbeddedCueSession()
+    |                    `- error: cannot find 'EmbeddedCueSession' in scope
+368 | _ = packetRouter.registerStream(index: 3, avcodecName: "subrip", header: nil)
+369 | let sessionEvents = packetRouter.packet(streamIndex: 3, payload: Data("first packet".utf8), pts: 1, duration: 2)
+
+/tmp/work/in2-170/tree/Sources/cue-output-tests/main.swift:368:74: error: 'nil' requires a contextual type
+366 | // Session level: two packets through EmbeddedCueSession carry distinct identities.
+367 | let packetRouter = EmbeddedCueSession()
+368 | _ = packetRouter.registerStream(index: 3, avcodecName: "subrip", header: nil)
+    |                                                                          `- error: 'nil' requires a contextual type
+369 | let sessionEvents = packetRouter.packet(streamIndex: 3, payload: Data("first packet".utf8), pts: 1, duration: 2)
+370 |     + packetRouter.packet(streamIndex: 3, payload: Data("second packet".utf8), pts: 4, duration: 2)
+
+/tmp/work/in2-170/tree/Sources/cue-output-tests/main.swift:379:1: error: cannot find 'EmbeddedCuePortChecks' in scope
+377 | 
+378 | // arch-196s H0595 (W-gdb-005 + W-gdb-036): fixture row packs wired in by integrator (INTEGRATION.md).
+379 | EmbeddedCuePortChecks.run()
+    | `- error: cannot find 'EmbeddedCuePortChecks' in scope
+380 | let sidecarRows = SidecarFixtureRows.run(packPath: "kits/sidecar-fixtures/expected")
+381 | let cueRows = CueBatchFixtureRows.run(packPath: "kits/cue-batch-fixtures/expected")
+
+/tmp/work/in2-170/tree/Sources/cue-output-tests/SidecarFixtureRows.swift:45:16: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused
+ 43 |             try? fm.removeItem(atPath: dir)
+ 44 |             try? fm.createDirectory(atPath: dir, withIntermediateDirectories: true)
+ 45 |             fm.createFile(atPath: (dir as NSString).appendingPathComponent(video),
+    |                `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused
+ 46 |                           contents: Data("placeholder\n".utf8))
+ 47 |             for name in files { // creation order is the table order; determinism row rescans
+
+/tmp/work/in2-170/tree/Sources/cue-output-tests/SidecarFixtureRows.swift:52:20: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused
+ 50 |                     ? "[Events]\nDialogue: 0,0:00:01.00,0:00:02.00,Default,,0,0,0,,fixture\n"
+ 51 |                     : "1\n00:00:01,000 --> 00:00:02,000\nfixture\n"
+ 52 |                 fm.createFile(atPath: (dir as NSString).appendingPathComponent(name), contents: Data(body.utf8))
+    |                    `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused
+ 53 |             }
+ 54 |             if let rn = table["rename"] as? [String: String], let from = rn["from"], let to = rn["to"] {

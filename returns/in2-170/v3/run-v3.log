@@ -1,0 +1,133 @@
+# in2-170 v3 run log - Linux Swift 6.0.3 (Swift version 6.0.3 (swift-6.0.3-RELEASE))
+# 2026-12-10 09:49 UTC host: linux x86_64, tree: hybrid - public snapshot gorav-d323efd5 with packet main-tip files swapped in (SubtitleCueOutput.swift + this card change, SubtitleCue.swift, SubtitleCueDelivery.swift) + bridge kits/
+# v3: main-only G-060c rows (R3a/R3b/R3d/R3e/R3g/R3s) and EmbeddedCuePortChecks carried as NOT_RUN lines (prerequisite named in each line)
+$ swift build --scratch-path /tmp/work/cue-scratch --target cue-output-tests
+warning: 'tree': found 1 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-170/tree/Sources/seek-composition-tests/README-SEEKVECTORS.md
+warning: 'tree': found 1 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-170/tree/Sources/timing-ledger-tests/ClockScenarioReplay.swift
+warning: 'tree': found 4 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-170/tree/Sources/subtitle-tests/SubtitleControllerTests.swift
+    /tmp/work/in2-170/tree/Sources/subtitle-tests/SubtitlePlanTests.swift
+    /tmp/work/in2-170/tree/Sources/subtitle-tests/SubtitleTrackTests.swift
+    /tmp/work/in2-170/tree/Sources/subtitle-tests/ASSTests.swift
+warning: 'tree': found 4 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-170/tree/Sources/subtitle-tests/SRTTests.swift
+    /tmp/work/in2-170/tree/Sources/subtitle-tests/SubtitleControllerTests.swift
+    /tmp/work/in2-170/tree/Sources/subtitle-tests/SubtitlePlanTests.swift
+    /tmp/work/in2-170/tree/Sources/subtitle-tests/SubtitleTrackTests.swift
+warning: 'tree': found 4 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-170/tree/Sources/subtitle-tests/SRTTests.swift
+    /tmp/work/in2-170/tree/Sources/subtitle-tests/SubtitleControllerTests.swift
+    /tmp/work/in2-170/tree/Sources/subtitle-tests/SubtitlePlanTests.swift
+    /tmp/work/in2-170/tree/Sources/subtitle-tests/ASSTests.swift
+warning: 'tree': found 4 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-170/tree/Sources/subtitle-tests/SRTTests.swift
+    /tmp/work/in2-170/tree/Sources/subtitle-tests/SubtitleControllerTests.swift
+    /tmp/work/in2-170/tree/Sources/subtitle-tests/SubtitleTrackTests.swift
+    /tmp/work/in2-170/tree/Sources/subtitle-tests/ASSTests.swift
+warning: 'tree': found 4 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-170/tree/Sources/subtitle-tests/SRTTests.swift
+    /tmp/work/in2-170/tree/Sources/subtitle-tests/SubtitlePlanTests.swift
+    /tmp/work/in2-170/tree/Sources/subtitle-tests/SubtitleTrackTests.swift
+    /tmp/work/in2-170/tree/Sources/subtitle-tests/ASSTests.swift
+warning: 'tree': found 2 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-170/tree/Sources/photon-sharp-tests/fixtures/photon-sharp-temporal.glsl
+    /tmp/work/in2-170/tree/Sources/photon-sharp-tests/fixtures/photon-sharp.glsl
+warning: 'tree': found 7 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-170/tree/Sources/live-control-tests/lua-reference/README.md
+    /tmp/work/in2-170/tree/Sources/live-control-tests/lua-reference/run-live-control.lua
+    /tmp/work/in2-170/tree/Sources/live-control-tests/live-control-vectors.json
+    /tmp/work/in2-170/tree/Sources/live-control-tests/lua-reference/regenerate-reference.sh
+    /tmp/work/in2-170/tree/Sources/live-control-tests/lua-reference/vendor/photon-live-control.lua
+    /tmp/work/in2-170/tree/Sources/live-control-tests/lua-reference/live-control-lua-reference.json
+    /tmp/work/in2-170/tree/Sources/live-control-tests/generate-vectors.py
+warning: 'tree': found 2 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-170/tree/Sources/hud-state-tests/hud-vectors.json
+    /tmp/work/in2-170/tree/Sources/hud-state-tests/generate-vectors.py
+warning: 'tree': found 2 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-170/tree/Sources/chrome-state-tests/generate-vectors.py
+    /tmp/work/in2-170/tree/Sources/chrome-state-tests/chrome-vectors.json
+[0/1] Planning build
+Building for debugging...
+[0/2] Write swift-version-411BFFA3241C6A41.txt
+[1/2] Write sources
+[3/3] Emitting module cue_output_tests
+[4/5] Compiling cue_output_tests SidecarFixtureRows.swift
+/tmp/work/in2-170/tree/Sources/cue-output-tests/SidecarFixtureRows.swift:45:16: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused
+ 43 |             try? fm.removeItem(atPath: dir)
+ 44 |             try? fm.createDirectory(atPath: dir, withIntermediateDirectories: true)
+ 45 |             fm.createFile(atPath: (dir as NSString).appendingPathComponent(video),
+    |                `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused
+ 46 |                           contents: Data("placeholder\n".utf8))
+ 47 |             for name in files { // creation order is the table order; determinism row rescans
+
+/tmp/work/in2-170/tree/Sources/cue-output-tests/SidecarFixtureRows.swift:52:20: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused
+ 50 |                     ? "[Events]\nDialogue: 0,0:00:01.00,0:00:02.00,Default,,0,0,0,,fixture\n"
+ 51 |                     : "1\n00:00:01,000 --> 00:00:02,000\nfixture\n"
+ 52 |                 fm.createFile(atPath: (dir as NSString).appendingPathComponent(name), contents: Data(body.utf8))
+    |                    `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused
+ 53 |             }
+ 54 |             if let rn = table["rename"] as? [String: String], let from = rn["from"], let to = rn["to"] {
+[5/5] Compiling cue_output_tests main.swift
+/tmp/work/in2-170/tree/Sources/cue-output-tests/SidecarFixtureRows.swift:45:16: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused
+ 43 |             try? fm.removeItem(atPath: dir)
+ 44 |             try? fm.createDirectory(atPath: dir, withIntermediateDirectories: true)
+ 45 |             fm.createFile(atPath: (dir as NSString).appendingPathComponent(video),
+    |                `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused
+ 46 |                           contents: Data("placeholder\n".utf8))
+ 47 |             for name in files { // creation order is the table order; determinism row rescans
+
+/tmp/work/in2-170/tree/Sources/cue-output-tests/SidecarFixtureRows.swift:52:20: warning: result of call to 'createFile(atPath:contents:attributes:)' is unused
+ 50 |                     ? "[Events]\nDialogue: 0,0:00:01.00,0:00:02.00,Default,,0,0,0,,fixture\n"
+ 51 |                     : "1\n00:00:01,000 --> 00:00:02,000\nfixture\n"
+ 52 |                 fm.createFile(atPath: (dir as NSString).appendingPathComponent(name), contents: Data(body.utf8))
+    |                    `- warning: result of call to 'createFile(atPath:contents:attributes:)' is unused
+ 53 |             }
+ 54 |             if let rn = table["rename"] as? [String: String], let from = rn["from"], let to = rn["to"] {
+Build of target: 'cue-output-tests' complete! (2.83s)
+BUILD_EXIT:0
+$ swift run --scratch-path /tmp/work/cue-scratch cue-output-tests
+Building for debugging...
+[0/2] Write swift-version-411BFFA3241C6A41.txt
+[1/4] Wrapping AST for cue-output-tests for debugging
+[2/4] Write Objects.LinkFileList
+[3/4] Linking cue-output-tests
+Build of product 'cue-output-tests' complete! (0.55s)
+NOT_RUN: R3a-unique-indices - prerequisite: SubtitlePacketSequencer source (gorav main only)
+NOT_RUN: R3b-distinct-identities - prerequisite: SubtitlePacketSequencer source (gorav main only)
+NOT_RUN: R3d-switch-emits - prerequisite: SubtitlePacketSequencer source (gorav main only)
+NOT_RUN: R3e-switch-order - prerequisite: SubtitlePacketSequencer source (gorav main only)
+NOT_RUN: R3g-late-disappear-does-not-clear - prerequisite: SubtitlePacketSequencer source (gorav main only)
+NOT_RUN: R3s-session-identities-distinct - prerequisite: EmbeddedCueSession source (gorav main only)
+NOT_RUN: EmbeddedCuePortChecks - prerequisite: EmbeddedCuePortChecks source (gorav main only)
+ROW t01/discovery.order PINNED PASS
+ROW t01/discovery.tags PINNED PASS
+ROW t01/discovery.formats PINNED PASS
+ROW t01/discovery.determinism PINNED PASS
+ROW t02/discovery.order PINNED PASS
+ROW t02/discovery.tags PINNED PASS
+ROW t02/discovery.formats PINNED PASS
+ROW t02/discovery.determinism PINNED PASS
+ROW t03/discovery.order PINNED PASS
+ROW t03/discovery.tags PINNED PASS
+ROW t03/discovery.formats PINNED PASS
+ROW t03/discovery.determinism PINNED PASS
+ROW t04/discovery.order PINNED PASS
+ROW t04/discovery.tags PINNED PASS
+ROW t04/discovery.formats PINNED PASS
+ROW t04/discovery.determinism PINNED PASS
+ROW t05/discovery.determinism PINNED PASS
+ROW t05/replaceSource[0] PINNED PASS
+ROW t05/replaceSource[1] PINNED PASS
+ROW t05/replaceSource[2] PINNED PASS
+ROW t05/replaceSource[3] PINNED PASS
+ROW t05/replaceSource[4] PINNED PASS
+ROW t06/discovery.order PINNED PASS
+ROW t06/discovery.tags PINNED PASS
+ROW t06/discovery.formats PINNED PASS
+ROW t06/discovery.determinism PINNED PASS
+sidecar-fixture-rows: 26 PASS, 0 FAIL
+cue-batch-fixture-rows: 46 PASS, 0 FAIL
+cue-output-tests: 157 PASS, 0 FAIL
+RUN_EXIT:0
