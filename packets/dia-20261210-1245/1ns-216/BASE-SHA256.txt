@@ -1,0 +1,5 @@
+Base: goreda/gorav main at 5cb5d9a, read by the desk 2026-12-10 12:55 +03 through the repository read.
+Every file under files/ is the whole file at that read; these are their digests.
+
+e95c97abbc107372c6ff5228a2398338c58bc7d2b5771b9815eaa69ea68a15a5  Sources/GorAVPlaybackCore/EmbeddedVolumeState.swift
+6f371868af26c6e11da501592c648a81da8c3b64eea72790c80f372cec31d7be  Sources/embedded-volume-tests/main.swift
