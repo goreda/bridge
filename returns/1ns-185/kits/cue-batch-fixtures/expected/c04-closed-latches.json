@@ -1,0 +1,75 @@
+{
+ "case": "c04",
+ "script": [
+  {
+   "batch": {
+    "events": [
+     {
+      "appeared": {
+       "identity": [
+        9,
+        1
+       ],
+       "slot": "primary"
+      }
+     }
+    ],
+    "generation": 0
+   },
+   "expectActive": {
+    "primary": [
+     9,
+     1
+    ],
+    "secondary": null
+   },
+   "expectConsume": true
+  },
+  {
+   "batch": {
+    "closed": true,
+    "events": [],
+    "generation": 0
+   },
+   "expectActive": {
+    "primary": null,
+    "secondary": null
+   },
+   "expectConsume": true
+  },
+  {
+   "batch": {
+    "events": [
+     {
+      "appeared": {
+       "identity": [
+        9,
+        1
+       ],
+       "slot": "primary"
+      }
+     }
+    ],
+    "generation": 0
+   },
+   "expectActive": {
+    "primary": null,
+    "secondary": null
+   },
+   "expectConsume": false
+  }
+ ],
+ "session": 9,
+ "tracks": {
+  "primary": [
+   {
+    "end": 2.0,
+    "index": 1,
+    "lines": [
+     "lab kapanis"
+    ],
+    "start": 0.0
+   }
+  ]
+ }
+}

@@ -1,0 +1,8 @@
+--- a/Package.swift
++++ b/Package.swift
+@@ -76,4 +76,5 @@
+         .executableTarget(name: "subtitle-ass-tests", dependencies: ["GorAVSubtitles"],
+                           path: "Sources/subtitle-tests", sources: ["ASSTests.swift"]),
++        .executableTarget(name: "sidecar-plan-tests", dependencies: ["GorAVSubtitles"], path: "Sources/sidecar-plan-tests"),
+         .executableTarget(name: "subtitle-track-tests", dependencies: ["GorAVSubtitles"],
+                           path: "Sources/subtitle-tests", sources: ["SubtitleTrackTests.swift"]),

@@ -1,0 +1,20 @@
+{
+ "discovery": {
+  "formats": [
+   "srt"
+  ],
+  "order": [
+   "film.en.srt"
+  ],
+  "status": "pinned",
+  "tags": [
+   "en"
+  ]
+ },
+ "files": [
+  "film.en.srt",
+  "film.zz.txt"
+ ],
+ "tree": "t03",
+ "video": "film.mp4"
+}

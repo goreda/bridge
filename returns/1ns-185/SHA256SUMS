@@ -1,0 +1,11 @@
+2fe7bec486b94fcbc865e496bea465cfe1061ed6d22e5f2dc6af6e5523a68e34  ./cue-batch-fixtures/expected/c01-basic-lifecycle.json
+53a33aec3f35d3aa03b8fb8c954c81c41699046a5d130d57d27fac22ba95f09d  ./cue-batch-fixtures/expected/c02-secondary-slot.json
+3b5caaecce254c48f88ffdf9d17d223263ae51c2915616ff8b9ad1687ff2f97b  ./cue-batch-fixtures/expected/c03-generation-fencing.json
+6197771e54a92bed081820e0e9a63f02c63b25a01323fedc1b6eed565640c3e8  ./cue-batch-fixtures/expected/c04-closed-latches.json
+aaffc78ebfa9dce8b6bdcb037c66720a7ff5d2e2605be5fc436b394d123bc02d  ./cue-batch-fixtures/expected/c05-sample-grid.json
+31531ca5840015934d614046183c2b6a64088bbad8f56d40da263bab195713a5  ./sidecar-fixtures/expected/t01-order-tags.json
+49275d9ee7c07105637955ad67c2a4855bf81031701db922f140d11c3f74feff  ./sidecar-fixtures/expected/t02-ssa-normalized.json
+9437e5ef0dff0e5c6fe787dda77f95a9db1e6e8ebd7a6452186c36f1ce186f62  ./sidecar-fixtures/expected/t03-unknown-ext-ignored.json
+0d4b70f6e143ee0bbc856b9e7d6a03b43671fe17fbf6500329e736875701ce4c  ./sidecar-fixtures/expected/t04-rename.json
+e7b5c83ad10b5f12f53a78d52806c05cb047468b4004549a11f6e7031fa0a713  ./sidecar-fixtures/expected/t05-replace-source.json
+d0295d7d7b34cb3e09dd90d521f1a569f637d1a4011d8ba27aa0acd28a6cf26d  ./sidecar-fixtures/expected/t06-determinism.json

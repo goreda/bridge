@@ -2,13 +2,16 @@
 
 Every card carries: full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold. Issued under blocks dia-20261209-0040 and dia-20261210-0045. Capacity: 8 open cards per lab at all times; the desk refills every round (B3 replaces the 3-card cap, the 5-returns-without-caller stop, the 12-09 16:16 no-cards order and C9 as a card stopper). Caller cards go first. Not allowed: plan cards, options tables, decision sheets, comment-only fix cards, check-of-a-check cards. Done-when of a caller card: Linux swift build of the target that holds the call site, its tests, and the call site file:line named. A return whose caller is macOS-only goes to team 2 as the call site file:line plus a patch file.
 
-## Open cards (3 of 8; empty slots stay empty until real gorav slices return, parent 02:37)
+## Open cards (6 of 8; empty slots stay empty until real gorav slices return, parent 02:37)
 
 | Rank | Row | What | Packet |
 | --- | --- | --- | --- |
-| 6 | in2-156 | run the 1ns-181 host against the in2-150 series | packets/dia-20261207-1415/in2-156/TASK.md |
-| 7 | in2-159 | wire SeekTagAdapter r2 (in2-18) into its gorav call site (B4 first card) | packets/dia-20261207-1415/in2-159/TASK.md |
-| 8 | in2-160 | wire SeekLandingStateMachine (in2-37) into its gorav call site (B4 first card) | packets/dia-20261207-1415/in2-160/TASK.md |
+| 1 | in2-156 | run the 1ns-181 host against the in2-150 series | packets/dia-20261207-1415/in2-156/TASK.md |
+| 2 | in2-159 | wire SeekTagAdapter r2 (in2-18) into its gorav call site (B4 first card) | packets/dia-20261207-1415/in2-159/TASK.md |
+| 3 | in2-160 | wire SeekLandingStateMachine (in2-37) into its gorav call site (B4 first card) | packets/dia-20261207-1415/in2-160/TASK.md |
+| 4 | in2-161 | run the 1ns-184/185 fixtures against vtt-parser-tests and cue-output-tests | packets/dia-20261207-1415/in2-161/TASK.md |
+| 5 | in2-162 | run the standalone harnesses 1ns-186..189 | packets/dia-20261207-1415/in2-162/TASK.md |
+| 6 | in2-163 | run the standalone harnesses 1ns-190, 191 | packets/dia-20261207-1415/in2-163/TASK.md |
 
 Withdrawn 2026-12-10 02:50 (block dia-20261210-0100 B4: gor-caller work goes to gor-lane): in2-157, in2-158. in2-152, 153, 155 stay open as issued; their returns are patches for the gor lane, not in2 slices. Ops list of the 17: gorav side in2-18 and in2-37 (cards above); in2-19 and in2-39 closure verification only; gor-lane in2-4, 6, 21, 22, 23, 25, 28, 30, 31, 34, 38; CI tools in2-20, in2-36.
 

@@ -1,0 +1,23 @@
+{
+ "discovery": {
+  "formats": [
+   "srt"
+  ],
+  "order": [
+   "film.de.srt"
+  ],
+  "status": "pinned",
+  "tags": [
+   "de"
+  ]
+ },
+ "files": [
+  "film.en.srt"
+ ],
+ "rename": {
+  "from": "film.en.srt",
+  "to": "film.de.srt"
+ },
+ "tree": "t04",
+ "video": "film.mp4"
+}

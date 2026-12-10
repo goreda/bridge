@@ -1,0 +1,42 @@
+{
+ "files": [
+  "film.srt"
+ ],
+ "replaceSourceCases": [
+  {
+   "expect": {},
+   "path": "__TREE__/film.mp4",
+   "status": "pinned"
+  },
+  {
+   "expect": {
+    "refused": "unsupportedSource"
+   },
+   "path": "https://lab.invalid/film.mp4",
+   "status": "pinned"
+  },
+  {
+   "expect": {
+    "refused": "unsupportedSource"
+   },
+   "path": "relative/film.mp4",
+   "status": "pinned"
+  },
+  {
+   "expect": {
+    "refused": "sourceUnavailable"
+   },
+   "path": "__TREE__/missing.mp4",
+   "status": "pinned"
+  },
+  {
+   "expect": {
+    "refused": "sourceUnavailable"
+   },
+   "path": "__TREE__",
+   "status": "pinned"
+  }
+ ],
+ "tree": "t05",
+ "video": "film.mp4"
+}

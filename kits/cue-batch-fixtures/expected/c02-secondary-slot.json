@@ -1,0 +1,87 @@
+{
+ "case": "c02",
+ "script": [
+  {
+   "batch": {
+    "events": [
+     {
+      "appeared": {
+       "identity": [
+        7,
+        5
+       ],
+       "slot": "secondary"
+      }
+     }
+    ],
+    "generation": 0
+   },
+   "expectActive": {
+    "primary": null,
+    "secondary": [
+     7,
+     5
+    ]
+   },
+   "expectConsume": true
+  },
+  {
+   "batch": {
+    "events": [
+     {
+      "disappeared": {
+       "identity": [
+        7,
+        9
+       ],
+       "slot": "secondary"
+      }
+     }
+    ],
+    "generation": 0
+   },
+   "expectActive": {
+    "primary": null,
+    "secondary": [
+     7,
+     5
+    ]
+   },
+   "expectConsume": true
+  },
+  {
+   "batch": {
+    "events": [
+     {
+      "disappeared": {
+       "identity": [
+        7,
+        5
+       ],
+       "slot": "secondary"
+      }
+     }
+    ],
+    "generation": 0
+   },
+   "expectActive": {
+    "primary": null,
+    "secondary": null
+   },
+   "expectConsume": true
+  }
+ ],
+ "session": 7,
+ "tracks": {
+  "secondary": [
+   {
+    "end": 3.0,
+    "index": 5,
+    "lines": [
+     "lab ikincil"
+    ],
+    "start": 0.0
+   }
+  ]
+ }
+}

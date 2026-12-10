@@ -1,0 +1,114 @@
+{
+ "case": "c05",
+ "samples": [
+  {
+   "active": {
+    "primary": null,
+    "secondary": null
+   },
+   "events": [],
+   "tMs": 0
+  },
+  {
+   "active": {
+    "primary": [
+     11,
+     1
+    ],
+    "secondary": null
+   },
+   "events": [
+    {
+     "appeared": {
+      "identity": [
+       11,
+       1
+      ],
+      "slot": "primary"
+     }
+    }
+   ],
+   "tMs": 100
+  },
+  {
+   "active": {
+    "primary": [
+     11,
+     2
+    ],
+    "secondary": null
+   },
+   "events": [
+    {
+     "disappeared": {
+      "identity": [
+       11,
+       1
+      ],
+      "slot": "primary"
+     }
+    },
+    {
+     "appeared": {
+      "identity": [
+       11,
+       2
+      ],
+      "slot": "primary"
+     }
+    }
+   ],
+   "tMs": 200
+  },
+  {
+   "active": {
+    "primary": [
+     11,
+     2
+    ],
+    "secondary": null
+   },
+   "events": [],
+   "tMs": 300
+  },
+  {
+   "active": {
+    "primary": null,
+    "secondary": null
+   },
+   "events": [
+    {
+     "disappeared": {
+      "identity": [
+       11,
+       2
+      ],
+      "slot": "primary"
+     }
+    }
+   ],
+   "tMs": 400
+  }
+ ],
+ "session": 11,
+ "tracks": {
+  "primary": [
+   {
+    "end": 0.2,
+    "index": 1,
+    "lines": [
+     "lab pencere bir"
+    ],
+    "start": 0.0
+   },
+   {
+    "end": 0.4,
+    "index": 2,
+    "lines": [
+     "lab pencere iki"
+    ],
+    "start": 0.2
+   }
+  ]
+ }
+}

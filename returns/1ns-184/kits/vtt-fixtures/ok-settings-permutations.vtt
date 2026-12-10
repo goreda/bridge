@@ -1,0 +1,20 @@
+WEBVTT
+
+REGION
+id:r1 width:40% lines:3 regionanchor:0%,100% viewportanchor:10%,20% scroll:up
+
+a
+00:00:01.000 --> 00:00:02.000 vertical:rl line:-1 position:10%,line-left size:50% align:start
+lab a
+
+b
+00:00:03.000 --> 00:00:04.000 align:end	line:0%,center
+lab b
+
+c
+00:00:05.000 --> 00:00:06.000 region:r1 position:50.5%,center align:left
+lab c
+
+d
+00:00:07.000 --> 00:00:08.000 vertical:lr line:3 size:100% align:right position:0%
+lab d

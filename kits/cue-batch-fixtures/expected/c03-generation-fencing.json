@@ -1,0 +1,127 @@
+{
+ "case": "c03",
+ "script": [
+  {
+   "batch": {
+    "events": [
+     {
+      "appeared": {
+       "identity": [
+        7,
+        1
+       ],
+       "slot": "primary"
+      }
+     }
+    ],
+    "generation": 0
+   },
+   "expectActive": {
+    "primary": [
+     7,
+     1
+    ],
+    "secondary": null
+   },
+   "expectConsume": true
+  },
+  {
+   "batch": {
+    "events": [
+     {
+      "appeared": {
+       "identity": [
+        7,
+        1
+       ],
+       "slot": "primary"
+      }
+     }
+    ],
+    "generation": 1,
+    "reset": false
+   },
+   "expectActive": {
+    "primary": [
+     7,
+     1
+    ],
+    "secondary": null
+   },
+   "expectConsume": false
+  },
+  {
+   "batch": {
+    "events": [],
+    "generation": 1,
+    "reset": true
+   },
+   "expectActive": {
+    "primary": null,
+    "secondary": null
+   },
+   "expectConsume": true
+  },
+  {
+   "batch": {
+    "events": [
+     {
+      "appeared": {
+       "identity": [
+        7,
+        1
+       ],
+       "slot": "primary"
+      }
+     }
+    ],
+    "generation": 1
+   },
+   "expectActive": {
+    "primary": [
+     7,
+     1
+    ],
+    "secondary": null
+   },
+   "expectConsume": true
+  },
+  {
+   "batch": {
+    "events": [
+     {
+      "disappeared": {
+       "identity": [
+        7,
+        1
+       ],
+       "slot": "primary"
+      }
+     }
+    ],
+    "generation": 0
+   },
+   "expectActive": {
+    "primary": [
+     7,
+     1
+    ],
+    "secondary": null
+   },
+   "expectConsume": false
+  }
+ ],
+ "session": 7,
+ "tracks": {
+  "primary": [
+   {
+    "end": 2.0,
+    "index": 1,
+    "lines": [
+     "lab bir"
+    ],
+    "start": 0.0
+   }
+  ]
+ }
+}

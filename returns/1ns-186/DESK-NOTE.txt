@@ -1,0 +1,1 @@
+1ns-186 (G1167, 2026-12-10 02:40..02:42): archive returns-1ns-186.tgz sha256 7fc1783e666ec673c5c8af205a509197d1ee5cab560afed5f269485c4c680030, equals the page entry. Inner SHA256SUMS by the desk: all OK. Lab-made test data / harness only; every check NOT_RUN by the lab (no toolchain). Not built by the desk. Secret scan clean; fixtures spot-read: invented text, no personal data.

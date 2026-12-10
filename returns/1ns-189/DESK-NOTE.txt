@@ -1,0 +1,1 @@
+1ns-189 (G1167, 2026-12-10 02:40..02:42): archive returns-1ns-189.tgz sha256 85c508f8b7d043e4788f8c7f392067d3cfb380b2ca3e5434ef9b5f002503a0bd, equals the page entry. Inner SHA256SUMS by the desk: all OK. Lab-made test data / harness only; every check NOT_RUN by the lab (no toolchain). Not built by the desk. Secret scan clean; fixtures spot-read: invented text, no personal data.
