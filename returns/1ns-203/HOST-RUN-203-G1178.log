@@ -1,0 +1,97 @@
+# 1ns-203 G1178 host run (revision bytes, joinedPath fixed)
+date: 2026-12-10 12:43 +03
+tree: gorav main 8cd72d5a worktree /tmp/1nspkg; product Sources/GorAVSubtitles/SubtitleAutoLoad.swift replaced by returns/1ns-203/SubtitleAutoLoad.swift
+host: returns/1ns-203/main.swift -> Sources/ns-hosts/203/main.swift
+cmd: swift build --product ns-host-203 && .build/debug/ns-host-203
+swift: Swift version 6.0.3 (swift-6.0.3-RELEASE)
+--- build ---
+warning: '1nspkg': found 1 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/1nspkg/Sources/seek-composition-tests/README-SEEKVECTORS.md
+warning: '1nspkg': found 1 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/1nspkg/Sources/timing-ledger-tests/ClockScenarioReplay.swift
+warning: '1nspkg': found 5 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/1nspkg/Sources/subtitle-tests/SubtitlePlanTests.swift
+    /tmp/1nspkg/Sources/subtitle-tests/SubtitleSidecarPlanTests.swift
+    /tmp/1nspkg/Sources/subtitle-tests/SubtitleTrackTests.swift
+    /tmp/1nspkg/Sources/subtitle-tests/ASSTests.swift
+    /tmp/1nspkg/Sources/subtitle-tests/SubtitleControllerTests.swift
+warning: '1nspkg': found 1 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/1nspkg/Sources/l3-convert-matrix-tests/run-standalone.sh
+warning: '1nspkg': found 5 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/1nspkg/Sources/subtitle-tests/SubtitleSidecarPlanTests.swift
+    /tmp/1nspkg/Sources/subtitle-tests/SubtitleTrackTests.swift
+    /tmp/1nspkg/Sources/subtitle-tests/SRTTests.swift
+    /tmp/1nspkg/Sources/subtitle-tests/SubtitleControllerTests.swift
+    /tmp/1nspkg/Sources/subtitle-tests/SubtitlePlanTests.swift
+warning: '1nspkg': found 5 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/1nspkg/Sources/subtitle-tests/SubtitlePlanTests.swift
+    /tmp/1nspkg/Sources/subtitle-tests/SubtitleSidecarPlanTests.swift
+    /tmp/1nspkg/Sources/subtitle-tests/SRTTests.swift
+    /tmp/1nspkg/Sources/subtitle-tests/ASSTests.swift
+    /tmp/1nspkg/Sources/subtitle-tests/SubtitleControllerTests.swift
+warning: '1nspkg': found 5 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/1nspkg/Sources/subtitle-tests/SubtitlePlanTests.swift
+    /tmp/1nspkg/Sources/subtitle-tests/SubtitleTrackTests.swift
+    /tmp/1nspkg/Sources/subtitle-tests/SRTTests.swift
+    /tmp/1nspkg/Sources/subtitle-tests/ASSTests.swift
+    /tmp/1nspkg/Sources/subtitle-tests/SubtitleControllerTests.swift
+warning: '1nspkg': found 5 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/1nspkg/Sources/subtitle-tests/SubtitleSidecarPlanTests.swift
+    /tmp/1nspkg/Sources/subtitle-tests/SubtitleTrackTests.swift
+    /tmp/1nspkg/Sources/subtitle-tests/SRTTests.swift
+    /tmp/1nspkg/Sources/subtitle-tests/ASSTests.swift
+    /tmp/1nspkg/Sources/subtitle-tests/SubtitleControllerTests.swift
+warning: '1nspkg': found 5 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/1nspkg/Sources/subtitle-tests/SubtitleSidecarPlanTests.swift
+    /tmp/1nspkg/Sources/subtitle-tests/SubtitleTrackTests.swift
+    /tmp/1nspkg/Sources/subtitle-tests/SRTTests.swift
+    /tmp/1nspkg/Sources/subtitle-tests/ASSTests.swift
+    /tmp/1nspkg/Sources/subtitle-tests/SubtitlePlanTests.swift
+warning: '1nspkg': found 2 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/1nspkg/Sources/photon-sharp-tests/fixtures/photon-sharp.glsl
+    /tmp/1nspkg/Sources/photon-sharp-tests/fixtures/photon-sharp-temporal.glsl
+warning: '1nspkg': found 7 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/1nspkg/Sources/live-control-tests/lua-reference/live-control-lua-reference.json
+    /tmp/1nspkg/Sources/live-control-tests/generate-vectors.py
+    /tmp/1nspkg/Sources/live-control-tests/lua-reference/regenerate-reference.sh
+    /tmp/1nspkg/Sources/live-control-tests/lua-reference/run-live-control.lua
+    /tmp/1nspkg/Sources/live-control-tests/lua-reference/README.md
+    /tmp/1nspkg/Sources/live-control-tests/live-control-vectors.json
+    /tmp/1nspkg/Sources/live-control-tests/lua-reference/vendor/photon-live-control.lua
+warning: '1nspkg': found 2 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/1nspkg/Sources/hud-state-tests/generate-vectors.py
+    /tmp/1nspkg/Sources/hud-state-tests/hud-vectors.json
+warning: '1nspkg': found 2 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/1nspkg/Sources/chrome-state-tests/chrome-vectors.json
+    /tmp/1nspkg/Sources/chrome-state-tests/generate-vectors.py
+[0/1] Planning build
+Building for debugging...
+[0/7] Write sources
+[2/7] Write swift-version--7F0694C3AE492DF0.txt
+[4/9] Emitting module GorAVSubtitles
+[5/10] Compiling GorAVSubtitles SubtitleAutoLoad.swift
+[6/11] Compiling GorAVSubtitles SubtitleSchedule.swift
+[7/13] Compiling GorAVSubtitles SubtitleSidecarSession.swift
+[8/15] Compiling GorAVSubtitles SubtitleController.swift
+[9/15] Compiling GorAVSubtitles SubtitleCueDelivery.swift
+[10/15] Compiling GorAVSubtitles SubtitleCueOutput.swift
+[11/15] Compiling GorAVSubtitles SubtitlePlan.swift
+[12/16] Wrapping AST for GorAVSubtitles for debugging
+[14/18] Compiling ns_host_203 main.swift
+[15/18] Emitting module ns_host_203
+[16/19] Wrapping AST for ns-host-203 for debugging
+[17/19] Write Objects.LinkFileList
+[18/19] Linking ns-host-203
+Build of product 'ns-host-203' complete! (2.61s)
+build_exit=0
+--- run ---
+PASS: default folders are sub;Sub;subs;Subs;subtitles;Subtitles in order
+PASS: first hit per name wins, folder order respected, within a folder exact then tagged by path
+PASS: non-subtitle and other-basename entries skipped
+PASS: every candidate path stays under the film's folder
+PASS: basename match is case-sensitive (MOVIE.srt skipped), extension is not (movie.SRT kept), case-differing names are not shadowed
+PASS: empty filmDir gives relative paths without a leading separator
+PASS: empty listings -> empty result
+PASS: ssa normalizes to ass in subfolders too
+ALL_CHECKS_PASS
+run_exit=0

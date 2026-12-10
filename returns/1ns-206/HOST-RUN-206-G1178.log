@@ -1,0 +1,89 @@
+# 1ns-206 G1178 host run (revision bytes, chained on the fixed 203 file)
+date: 2026-12-10 12:43 +03
+tree: gorav main 8cd72d5a worktree /tmp/1nspkg; product Sources/GorAVSubtitles/SubtitleAutoLoad.swift replaced by returns/1ns-206/SubtitleAutoLoad.swift
+host: returns/1ns-206/main.swift -> Sources/ns-hosts/206/main.swift
+cmd: swift build --product ns-host-206 && .build/debug/ns-host-206
+--- build ---
+warning: '1nspkg': found 1 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/1nspkg/Sources/seek-composition-tests/README-SEEKVECTORS.md
+warning: '1nspkg': found 1 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/1nspkg/Sources/timing-ledger-tests/ClockScenarioReplay.swift
+warning: '1nspkg': found 5 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/1nspkg/Sources/subtitle-tests/SubtitleSidecarPlanTests.swift
+    /tmp/1nspkg/Sources/subtitle-tests/SubtitleControllerTests.swift
+    /tmp/1nspkg/Sources/subtitle-tests/SubtitlePlanTests.swift
+    /tmp/1nspkg/Sources/subtitle-tests/SubtitleTrackTests.swift
+    /tmp/1nspkg/Sources/subtitle-tests/ASSTests.swift
+warning: '1nspkg': found 1 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/1nspkg/Sources/l3-convert-matrix-tests/run-standalone.sh
+warning: '1nspkg': found 5 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/1nspkg/Sources/subtitle-tests/SubtitleSidecarPlanTests.swift
+    /tmp/1nspkg/Sources/subtitle-tests/SubtitleControllerTests.swift
+    /tmp/1nspkg/Sources/subtitle-tests/SubtitlePlanTests.swift
+    /tmp/1nspkg/Sources/subtitle-tests/SubtitleTrackTests.swift
+    /tmp/1nspkg/Sources/subtitle-tests/SRTTests.swift
+warning: '1nspkg': found 5 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/1nspkg/Sources/subtitle-tests/SubtitleSidecarPlanTests.swift
+    /tmp/1nspkg/Sources/subtitle-tests/SubtitleControllerTests.swift
+    /tmp/1nspkg/Sources/subtitle-tests/SubtitlePlanTests.swift
+    /tmp/1nspkg/Sources/subtitle-tests/ASSTests.swift
+    /tmp/1nspkg/Sources/subtitle-tests/SRTTests.swift
+warning: '1nspkg': found 5 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/1nspkg/Sources/subtitle-tests/SubtitleControllerTests.swift
+    /tmp/1nspkg/Sources/subtitle-tests/SubtitlePlanTests.swift
+    /tmp/1nspkg/Sources/subtitle-tests/SubtitleTrackTests.swift
+    /tmp/1nspkg/Sources/subtitle-tests/ASSTests.swift
+    /tmp/1nspkg/Sources/subtitle-tests/SRTTests.swift
+warning: '1nspkg': found 5 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/1nspkg/Sources/subtitle-tests/SubtitleSidecarPlanTests.swift
+    /tmp/1nspkg/Sources/subtitle-tests/SubtitleControllerTests.swift
+    /tmp/1nspkg/Sources/subtitle-tests/SubtitleTrackTests.swift
+    /tmp/1nspkg/Sources/subtitle-tests/ASSTests.swift
+    /tmp/1nspkg/Sources/subtitle-tests/SRTTests.swift
+warning: '1nspkg': found 5 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/1nspkg/Sources/subtitle-tests/SubtitleSidecarPlanTests.swift
+    /tmp/1nspkg/Sources/subtitle-tests/SubtitleTrackTests.swift
+    /tmp/1nspkg/Sources/subtitle-tests/SubtitlePlanTests.swift
+    /tmp/1nspkg/Sources/subtitle-tests/ASSTests.swift
+    /tmp/1nspkg/Sources/subtitle-tests/SRTTests.swift
+warning: '1nspkg': found 2 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/1nspkg/Sources/photon-sharp-tests/fixtures/photon-sharp-temporal.glsl
+    /tmp/1nspkg/Sources/photon-sharp-tests/fixtures/photon-sharp.glsl
+warning: '1nspkg': found 7 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/1nspkg/Sources/live-control-tests/live-control-vectors.json
+    /tmp/1nspkg/Sources/live-control-tests/lua-reference/vendor/photon-live-control.lua
+    /tmp/1nspkg/Sources/live-control-tests/lua-reference/live-control-lua-reference.json
+    /tmp/1nspkg/Sources/live-control-tests/lua-reference/regenerate-reference.sh
+    /tmp/1nspkg/Sources/live-control-tests/lua-reference/README.md
+    /tmp/1nspkg/Sources/live-control-tests/generate-vectors.py
+    /tmp/1nspkg/Sources/live-control-tests/lua-reference/run-live-control.lua
+warning: '1nspkg': found 2 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/1nspkg/Sources/hud-state-tests/hud-vectors.json
+    /tmp/1nspkg/Sources/hud-state-tests/generate-vectors.py
+warning: '1nspkg': found 2 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/1nspkg/Sources/chrome-state-tests/generate-vectors.py
+    /tmp/1nspkg/Sources/chrome-state-tests/chrome-vectors.json
+[0/1] Planning build
+Building for debugging...
+[0/7] Write sources
+[2/7] Write swift-version--7F0694C3AE492DF0.txt
+[4/9] Compiling GorAVSubtitles SubtitleAutoLoad.swift
+[5/9] Emitting module GorAVSubtitles
+[6/10] Compiling GorAVSubtitles SubtitleSidecarSession.swift
+[7/11] Wrapping AST for GorAVSubtitles for debugging
+[9/13] Emitting module ns_host_206
+[10/13] Compiling ns_host_206 main.swift
+[11/14] Wrapping AST for ns-host-206 for debugging
+[12/14] Write Objects.LinkFileList
+[13/14] Linking ns-host-206
+Build of product 'ns-host-206' complete! (2.05s)
+build_exit=0
+--- run ---
+PASS: embeddedFonts YES: every attachment available
+PASS: embeddedFonts NO: every attachment refused with the typed reason
+PASS: NO yields no available case at all
+PASS: empty attachment list -> empty result
+PASS: names echoed verbatim, never resolved into paths
+PASS: input order preserved (no sorting)
+ALL_CHECKS_PASS
+run_exit=0

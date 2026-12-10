@@ -1,0 +1,10 @@
+Ops run note, 1ns-201 rebased pair (2026-12-10 12:44).
+
+HOST: returns/1ns-201/round2-rebased/main.swift, 16 checks, ALL_CHECKS_PASS, exit 0.
+Log: returns/1ns-201/HOST-RUN-201-REBASED.log (one run, one cmd, one exit).
+The product file Camera/Wireframe.swift does not build on Linux (AppKit, QuartzCore, CGPath), so the host carries
+CropWindow, cover, viewPoint and fit verbatim from the changed file, as the return's own README states.
+
+CASE: returns/1ns-201/round2-rebased/CameraWireframeChecks.swift NOT RUN, and not runnable here.
+It imports XCTest and does @testable import gor; there is no XCTest and no gor module on the Linux ops host,
+and the file's own header says it is compiled on the owner's Mac or Mac CI only. This case needs the macOS lane.
