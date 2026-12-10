@@ -1,0 +1,38 @@
+base: delivery 55985e88 (archive/gor tree as committed)
+
+CALL SITES - path:line then the call line itself
+--- external callers ---
+archive/gor/Sources/gor/Camera/CameraLive.swift:372:        default: return CameraWireframe.shared.menuState(action) ?? CameraPip.shared.menuState(action) ?? CameraEffects.shared.menuState(action)   // set camera-overlays, camera-pip, camera-effects
+archive/gor/Sources/gor/Camera/Pip.swift:408:        CameraWireframe.shared.retarget()   // the wire goes back to the player
+archive/gor/Sources/gor/Camera/PipLayer.swift:98:    let wire: WireframeView = WireframeView.forPip()
+archive/gor/Sources/gor/Camera/PipLayer.swift:132:        CameraWireframe.shared.retarget()
+archive/gor/Sources/gor/Camera/PipLayer.swift:179:        let wireState: String = CameraWireframe.shared.flags.any ? "pip" : "off"
+archive/gor/Sources/gor/Controller/PPController.swift:2897:        CameraWireframe.shared.attach(cameraWireView)
+--- menu wiring (AppDelegate-Menu.swift) ---
+archive/gor/Sources/gor/App/AppDelegate-Menu.swift:608:        cameraMenu.addItem(item("wireframe",action:#selector(menuCameraWireAll),key:"w",mods:[.shift]))
+archive/gor/Sources/gor/App/AppDelegate-Menu.swift:638:        func makeWireframeItem(shortcut: Bool) -> NSMenuItem {
+archive/gor/Sources/gor/App/AppDelegate-Menu.swift:642:            wireMenu.addItem(item("all on/off",action:#selector(menuCameraWireAll),key:""))   // point 4: Shift+W moved to the camera menu's "wireframe" item
+archive/gor/Sources/gor/App/AppDelegate-Menu.swift:644:            wireMenu.addItem(item("hand",action:#selector(menuCameraWireHand),key:""))
+archive/gor/Sources/gor/App/AppDelegate-Menu.swift:645:            wireMenu.addItem(item("head",action:#selector(menuCameraWireHead),key:""))
+archive/gor/Sources/gor/App/AppDelegate-Menu.swift:646:            wireMenu.addItem(item("blink",action:#selector(menuCameraWireBlink),key:""))
+archive/gor/Sources/gor/App/AppDelegate-Menu.swift:648:            wireMenu.addItem(item("pose",action:#selector(menuCameraWirePose),key:""))
+archive/gor/Sources/gor/App/AppDelegate-Menu.swift:650:            wireMenu.addItem(item("mesh",action:#selector(menuCameraWireMesh),key:""))
+archive/gor/Sources/gor/App/AppDelegate-Menu.swift:652:            wireMenu.addItem(item("show all",action:#selector(menuCameraWireShowAll),key:""))
+archive/gor/Sources/gor/App/AppDelegate-Menu.swift:654:            wireMenu.addItem(item("fill",action:#selector(menuCameraWireFill),key:""))
+archive/gor/Sources/gor/App/AppDelegate-Menu.swift:657:            wireMenu.addItem(item("size small",action:#selector(menuCameraWireSizeSmall),key:""))
+archive/gor/Sources/gor/App/AppDelegate-Menu.swift:658:            wireMenu.addItem(item("size medium",action:#selector(menuCameraWireSizeMedium),key:""))
+archive/gor/Sources/gor/App/AppDelegate-Menu.swift:659:            wireMenu.addItem(item("size large",action:#selector(menuCameraWireSizeLarge),key:""))
+archive/gor/Sources/gor/App/AppDelegate-Menu.swift:662:        cameraMenu.addItem(makeWireframeItem(shortcut: true))
+archive/gor/Sources/gor/App/AppDelegate-Menu.swift:664:        videoMenu.addItem(makeWireframeItem(shortcut: false))
+--- in-file @objc menu actions (Wireframe.swift) ---
+archive/gor/Sources/gor/Camera/Wireframe.swift:1475:    @objc func menuCameraWireHand() { CameraWireframe.shared.toggle(.hand) }
+archive/gor/Sources/gor/Camera/Wireframe.swift:1476:    @objc func menuCameraWireHead() { CameraWireframe.shared.toggle(.head) }
+archive/gor/Sources/gor/Camera/Wireframe.swift:1477:    @objc func menuCameraWireBlink() { CameraWireframe.shared.toggle(.blink) }
+archive/gor/Sources/gor/Camera/Wireframe.swift:1478:    @objc func menuCameraWirePose() { CameraWireframe.shared.toggle(.pose) }
+archive/gor/Sources/gor/Camera/Wireframe.swift:1479:    @objc func menuCameraWireMesh() { CameraWireframe.shared.toggle(.mesh) }
+archive/gor/Sources/gor/Camera/Wireframe.swift:1480:    @objc func menuCameraWireAll() { CameraWireframe.shared.toggleAll() }
+archive/gor/Sources/gor/Camera/Wireframe.swift:1481:    @objc func menuCameraWireShowAll() { CameraWireframe.shared.showAll() }
+archive/gor/Sources/gor/Camera/Wireframe.swift:1482:    @objc func menuCameraWireFill() { CameraWireframe.shared.toggleFill() }
+archive/gor/Sources/gor/Camera/Wireframe.swift:1483:    @objc func menuCameraWireSizeSmall() { CameraWireframe.shared.setSize(0) }
+archive/gor/Sources/gor/Camera/Wireframe.swift:1484:    @objc func menuCameraWireSizeMedium() { CameraWireframe.shared.setSize(1) }
+archive/gor/Sources/gor/Camera/Wireframe.swift:1485:    @objc func menuCameraWireSizeLarge() { CameraWireframe.shared.setSize(2) }
