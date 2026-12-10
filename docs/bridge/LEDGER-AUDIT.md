@@ -124,3 +124,41 @@ The rule is mechanical and can be re-run on any later copy of the file: a row is
 ## Next pass: the ninth column
 
 goreda's resolution of the slice-column defect is a new ninth column, `receipt_scope`: slice keeps the milestone tags untouched, `receipt_scope` carries the sentence where a receipt is not reproducible from main and stays empty where it is, and the gorav team is filling it for the seven counted rows and the three bare greens. When the next copy of the file arrives, the desk re-runs this classification and **checks the ten sentences against the rows they belong to** rather than re-deriving them, so the pass answers one question: does each sentence name the right row and the right reason.
+
+## Pass 2, 2026-12-11 01:41 (round 172): the nine-column file, checked against a stated expectation
+
+File: `LEDGER-receipt-scope-c060b272.tsv`, 337062 bytes, sha256 `2702ed06434e356febf7773f47c348cd7cea17584b9f69b7906863333b1c9f37`, 686 lines = header plus 685 data rows, **9 columns**, `receipt_scope` appended as the ninth. Received as an attachment; there is no path to it on the bridge and the file is not committed here for the same reason as before.
+
+### What changed between the two copies, checked by id rather than relayed
+
+Comparing the two copies row by row on id: the same 685 ids in both, none added, none removed, and **exactly one field differs across all 685 rows**: `CONF-global-sub-color`'s slice cell is now empty and its sentence sits in `receipt_scope`, byte-identical to the text that was in the slice cell. Every other field of every other row is unchanged, including milestone, state and evidence. The ninth column is additive, which is what a rule change should look like.
+
+### Counts, read off the file
+
+- 685 data rows, 597 capability rows, 88 `TEST-` rows, **0 ids appearing twice**
+- capability states: `none` 510, `source` 54, `darwin-compiled` 15, `closed` 5, `owner-delivered` 3, `darwin-run` 3, `linux-run` 2, `lane-partial-frozen` 2, `next-capture-native-not-run` 1, `lane-frozen` 1, `blocked-on-frame-path` 1
+- slice column: `M2` 302, `M3` 187, `M4` 64, `M1b` 5, `M1a` 4, `M1c` 1 = **563 milestone labels, untouched**, and **122 empty**
+- the three classes are unchanged by the new column: 7 rows with a count of checks, 3 bare greens, 34 rows whose number is not a check count, 641 with no number
+
+### The ten rows, checked against the expectation rather than re-derived
+
+| LEDGER line | Row | Expected | Found | Verdict |
+| --- | --- | --- | --- | --- |
+| 618 | `TEST-M2-VOBSUB-PARITY-01` | kit C suite sentence naming 57 | `57 checks is the kit C suite's own check count, not a count of Swift check(...) expressions…` | correct, and 57 matches the row's own `checks: 57` |
+| 619 | `TEST-M2-PGS-PARITY-01` | kit C suite sentence naming 55 | same sentence with 55 | correct, matches the row's `checks: 55` |
+| 620 | `TEST-M2-CROP-PARITY-01` | kit C suite sentence naming 40 | same sentence with 40 | correct, matches the row's `(40 checks)` |
+| 638 | `TEST-M1-SUBTITLE-SRT-RERUN-01` | bare rc0 sentence | `receipt is a bare ALL_CHECKS_PASS rc0 with no check count, so no number was recorded and none can be reproduced` | correct |
+| 639 | `TEST-M1-SUBTITLE-ASS-RERUN-01` | bare rc0 sentence | same | correct |
+| 640 | `TEST-M1-SUBTITLE-TRACK-RERUN-01` | bare rc0 sentence | same | correct |
+| 685 | `CONF-global-sub-color` | chain-tree sentence verbatim | identical to the text that stood in its slice cell | correct |
+| 683 | `CONF-global-sub-ass-override` | empty, reproduces from main | empty | correct by design |
+| 684 | `CONF-global-sub-font-size` | empty, reproduces from main | empty | correct by design |
+| 686 | `CONF-global-sub-border-color` | empty, reproduces from main | empty | correct by design |
+
+No sentence landed on a row it does not describe: the seven populated cells are exactly the seven rows the classification puts in the counted and bare-green classes, and the three counted rows that reproduce from main are exactly the three that stay empty.
+
+The three empty cells are correct, but they are correct **by rule, not by the file**: nothing in `receipt_scope` yet says "reproduces from main", so a reader still has to know the rule. The follow-up commit that writes that phrase into those three cells makes the column self-describing, and the desk will check it when it appears rather than assume it.
+
+### One column this audit does not settle
+
+The custody column is not audited here. goreda reports that the `PlaybackRegistry` exclusion is impossible because its public types are referenced thirty times outside its own file, including by the macOS audio sink, so the sentence that gates 11 and 12 route only through `DecoderInventoryStore` is under a per-reference check. Until that check reports, no row's custody claim is treated as settled by this desk.
