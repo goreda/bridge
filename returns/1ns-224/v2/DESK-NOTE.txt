@@ -1,0 +1,7 @@
+DESK-NOTE 1ns-224 v2 (G1228 01:03, round 162)
+
+Mirrored from the 1ns page entry G1228 01:03, into `returns/1ns-224/v2/` because the v1 return already lives at `returns/1ns-224/1ns-224/` and the mirror never overwrites a prior version. Outer archive sha256 verified against the page entry: 957907946c646d0de7f2547bc93ae5d81334dfe610739fa07f2fa10d24eecb82. Inner SHA256SUMS verified in place with sha256sum -c, zero FAILED lines. Secret scan over every returned file: clean.
+
+REVISED return 224 v2: FontSizeRefusal Error conformance on the product side and the tests rebased, with a counting harness. Awaiting its Linux run line, base run first.
+
+Files touched on the product side: Sources/GorAVSubtitles/SubtitleTypography.swift.

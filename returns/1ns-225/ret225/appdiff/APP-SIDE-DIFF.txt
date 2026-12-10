@@ -1,0 +1,47 @@
+App-side half of 1ns-225 (LEDGER row 35, CONF-global-sub-ass-override).
+Status: NOT_RUN on macOS (the lab has no macOS toolchain; the desk's LIGHT
+line: app-side line is NOT_RUN with the reason, never passed).
+
+Grounding, gor archive snapshot e789bae7be80d9510d8445b948d80d36aa661735
+(bridge copy; LEDGER pins gor@56181f76 for the call site, line numbers here
+are from the snapshot tree):
+
+- The seeded value: AppDelegate.swift:952ff seeds mpv.conf from the vendored
+  Resources/vendor/mpv/mpv.conf; the bridge copy's [global] section sets
+  sub-ass-override=force at line 77.
+- The app constructs the playback session at
+  Sources/gor/Engine/GorAVPlayerHost.swift:354
+  (let next = GorAVEmbeddedSession(hostView: ...)), bound to the host's
+  session property on the next line.
+
+The one-line diff at that point:
+
+@@ Sources/gor/Engine/GorAVPlayerHost.swift (snapshot e789bae7, after line 355)
+         session = next
++        // LEDGER row 35: hand the seeded [global] sub-ass-override value down.
++        // The parse and the policy live in the module (1ns-225).
++        _ = next.setTextSubtitles(SubtitleController(overridePolicy: SubtitleOverridePolicy(configuredValue: Self.seededMpvConfGlobalValue("sub-ass-override"))))
+
+Named gaps, app-owned, outside this card's two-file module scope:
+
+1. Self.seededMpvConfGlobalValue(_:) does not exist yet. It is the app-side
+   read the card assigns to the app: open the seeded mpv.conf, return the
+   raw [global] value string for the key, nil when absent. Not invented here.
+2. Timing caveat found while grounding: in this snapshot the embedded
+   session creates its SubtitleSidecarSession lazily
+   (GorAVEmbeddedSession.swift:634 and :1022), so setTextSubtitles at
+   session-construction time returns false (no sidecars yet). The policy
+   hand-down must instead land where the sidecar session is created, or the
+   session needs a stored policy it applies at sidecar creation.
+3. Persistence caveat: SubtitleSidecarSession.close() reconstructs
+   SubtitleController() with no policy (SubtitleSidecarSession.swift:136),
+   and the internal default at :23 has the same shape. Any integration that
+   routes through controller replacement must re-apply the policy after
+   close(), or the sidecar session must carry it.
+4. Where the finding surfaces: an unrecognized configured value reaches the
+   app as SubtitleOverridePolicy.ConfiguredParse.unrecognized via
+   parse(configuredValue:); the init? call shape above drops it to nil.
+   Logging that finding is app-owned.
+
+Where the mpv.conf read itself was NOT available: nothing further; the
+seeded file and the seeding code were both found in the bridge copy.
