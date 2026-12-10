@@ -1,0 +1,20 @@
+--- a/Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift	2026-12-09 23:47:32.770878620 +0000
++++ b/Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift	2026-12-09 23:53:48.038362101 +0000
+@@ -997,14 +997,15 @@
+     /// refusalCount now read the pump's own live counters (liveSubmittedCount / liveRefusalCount,
+     /// reset on each successful seek); the earlier presented+fenced approximation is gone.
+     /// Mapping judgment calls kept: shown = livePresentedCount; nilSubmitIDs = fencedAdmitNil;
+-    /// stalePulls = 0 (still no live counter).
++    /// in2-160: stalePulls = liveStalePullCount (the pump's four stale-fence sites).
+     static func gateCounters(_ pump: FramePump) async -> SeekTagAdapter.Counters {
+         let shown = await pump.livePresentedCount
+         let submitted = await pump.liveSubmittedCount
+         let refusals = await pump.liveRefusalCount
+         let nilIDs = await pump.liveSeekLandingFencedAdmitNil
++        let stale = await pump.liveStalePullCount   // in2-160
+         return SeekTagAdapter.Counters(shown: shown, submitted: submitted, nilSubmitIDs: nilIDs,
+-                                       refusalCount: refusals, stalePulls: 0)
++                                       refusalCount: refusals, stalePulls: stale)
+     /// in2-140: relative user seek (skip back / forward). Resolves current + delta with SeekTarget.resolve
+     /// (clamp to [0, duration]; no duration clamps at 0 only), then goes through the unchanged absolute seek.
+     /// Typed refusals instead of guessing: non-finite delta, unknown playhead.
