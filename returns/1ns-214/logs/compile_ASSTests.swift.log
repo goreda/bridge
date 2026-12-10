@@ -1,0 +1,95 @@
+/tmp/c214/ASSTests.swift:147:43: error: cannot find 'SubtitleColour' in scope
+145 |         // AARRGGBB; tolerance is half the 8-bit ASS channel step (1/510).
+146 |         c214b9: do {
+147 |             guard case .failure(.empty) = SubtitleColour.parseMpv("") else { expect(false, "C214-1a"); break c214b9 }
+    |                                           `- error: cannot find 'SubtitleColour' in scope
+148 |             guard case .failure(.wrongComponentCount(3)) = SubtitleColour.parseMpv("1/2/3") else { expect(false, "C214-1b"); break c214b9 }
+149 |             guard case .failure(.wrongComponentCount(5)) = SubtitleColour.parseMpv("0.1/0.2/0.3/0.4/0.5") else { expect(false, "C214-1c"); break c214b9 }
+
+/tmp/c214/ASSTests.swift:148:60: error: cannot find 'SubtitleColour' in scope
+146 |         c214b9: do {
+147 |             guard case .failure(.empty) = SubtitleColour.parseMpv("") else { expect(false, "C214-1a"); break c214b9 }
+148 |             guard case .failure(.wrongComponentCount(3)) = SubtitleColour.parseMpv("1/2/3") else { expect(false, "C214-1b"); break c214b9 }
+    |                                                            `- error: cannot find 'SubtitleColour' in scope
+149 |             guard case .failure(.wrongComponentCount(5)) = SubtitleColour.parseMpv("0.1/0.2/0.3/0.4/0.5") else { expect(false, "C214-1c"); break c214b9 }
+150 |             guard case .failure(.nonNumeric(2)) = SubtitleColour.parseMpv("0.5/x/0.5/1") else { expect(false, "C214-1d"); break c214b9 }
+
+/tmp/c214/ASSTests.swift:149:60: error: cannot find 'SubtitleColour' in scope
+147 |             guard case .failure(.empty) = SubtitleColour.parseMpv("") else { expect(false, "C214-1a"); break c214b9 }
+148 |             guard case .failure(.wrongComponentCount(3)) = SubtitleColour.parseMpv("1/2/3") else { expect(false, "C214-1b"); break c214b9 }
+149 |             guard case .failure(.wrongComponentCount(5)) = SubtitleColour.parseMpv("0.1/0.2/0.3/0.4/0.5") else { expect(false, "C214-1c"); break c214b9 }
+    |                                                            `- error: cannot find 'SubtitleColour' in scope
+150 |             guard case .failure(.nonNumeric(2)) = SubtitleColour.parseMpv("0.5/x/0.5/1") else { expect(false, "C214-1d"); break c214b9 }
+151 |             guard case .failure(.nonFinite(2)) = SubtitleColour.parseMpv("0.5/nan/0.5/1") else { expect(false, "C214-1e"); break c214b9 }
+
+/tmp/c214/ASSTests.swift:150:51: error: cannot find 'SubtitleColour' in scope
+148 |             guard case .failure(.wrongComponentCount(3)) = SubtitleColour.parseMpv("1/2/3") else { expect(false, "C214-1b"); break c214b9 }
+149 |             guard case .failure(.wrongComponentCount(5)) = SubtitleColour.parseMpv("0.1/0.2/0.3/0.4/0.5") else { expect(false, "C214-1c"); break c214b9 }
+150 |             guard case .failure(.nonNumeric(2)) = SubtitleColour.parseMpv("0.5/x/0.5/1") else { expect(false, "C214-1d"); break c214b9 }
+    |                                                   `- error: cannot find 'SubtitleColour' in scope
+151 |             guard case .failure(.nonFinite(2)) = SubtitleColour.parseMpv("0.5/nan/0.5/1") else { expect(false, "C214-1e"); break c214b9 }
+152 |             guard case .failure(.nonFinite(4)) = SubtitleColour.parseMpv("0.5/0.5/0.5/inf") else { expect(false, "C214-1f"); break c214b9 }
+
+/tmp/c214/ASSTests.swift:151:50: error: cannot find 'SubtitleColour' in scope
+149 |             guard case .failure(.wrongComponentCount(5)) = SubtitleColour.parseMpv("0.1/0.2/0.3/0.4/0.5") else { expect(false, "C214-1c"); break c214b9 }
+150 |             guard case .failure(.nonNumeric(2)) = SubtitleColour.parseMpv("0.5/x/0.5/1") else { expect(false, "C214-1d"); break c214b9 }
+151 |             guard case .failure(.nonFinite(2)) = SubtitleColour.parseMpv("0.5/nan/0.5/1") else { expect(false, "C214-1e"); break c214b9 }
+    |                                                  `- error: cannot find 'SubtitleColour' in scope
+152 |             guard case .failure(.nonFinite(4)) = SubtitleColour.parseMpv("0.5/0.5/0.5/inf") else { expect(false, "C214-1f"); break c214b9 }
+153 |             guard case .failure(.outOfRange(1)) = SubtitleColour.parseMpv("1.2/0/0/1") else { expect(false, "C214-1g"); break c214b9 }
+
+/tmp/c214/ASSTests.swift:152:50: error: cannot find 'SubtitleColour' in scope
+150 |             guard case .failure(.nonNumeric(2)) = SubtitleColour.parseMpv("0.5/x/0.5/1") else { expect(false, "C214-1d"); break c214b9 }
+151 |             guard case .failure(.nonFinite(2)) = SubtitleColour.parseMpv("0.5/nan/0.5/1") else { expect(false, "C214-1e"); break c214b9 }
+152 |             guard case .failure(.nonFinite(4)) = SubtitleColour.parseMpv("0.5/0.5/0.5/inf") else { expect(false, "C214-1f"); break c214b9 }
+    |                                                  `- error: cannot find 'SubtitleColour' in scope
+153 |             guard case .failure(.outOfRange(1)) = SubtitleColour.parseMpv("1.2/0/0/1") else { expect(false, "C214-1g"); break c214b9 }
+154 |             guard case .failure(.outOfRange(3)) = SubtitleColour.parseMpv("0/0/-0.1/1") else { expect(false, "C214-1h"); break c214b9 }
+
+/tmp/c214/ASSTests.swift:153:51: error: cannot find 'SubtitleColour' in scope
+151 |             guard case .failure(.nonFinite(2)) = SubtitleColour.parseMpv("0.5/nan/0.5/1") else { expect(false, "C214-1e"); break c214b9 }
+152 |             guard case .failure(.nonFinite(4)) = SubtitleColour.parseMpv("0.5/0.5/0.5/inf") else { expect(false, "C214-1f"); break c214b9 }
+153 |             guard case .failure(.outOfRange(1)) = SubtitleColour.parseMpv("1.2/0/0/1") else { expect(false, "C214-1g"); break c214b9 }
+    |                                                   `- error: cannot find 'SubtitleColour' in scope
+154 |             guard case .failure(.outOfRange(3)) = SubtitleColour.parseMpv("0/0/-0.1/1") else { expect(false, "C214-1h"); break c214b9 }
+155 |             expect(true, "C214-1 typed refusals")
+
+/tmp/c214/ASSTests.swift:154:51: error: cannot find 'SubtitleColour' in scope
+152 |             guard case .failure(.nonFinite(4)) = SubtitleColour.parseMpv("0.5/0.5/0.5/inf") else { expect(false, "C214-1f"); break c214b9 }
+153 |             guard case .failure(.outOfRange(1)) = SubtitleColour.parseMpv("1.2/0/0/1") else { expect(false, "C214-1g"); break c214b9 }
+154 |             guard case .failure(.outOfRange(3)) = SubtitleColour.parseMpv("0/0/-0.1/1") else { expect(false, "C214-1h"); break c214b9 }
+    |                                                   `- error: cannot find 'SubtitleColour' in scope
+155 |             expect(true, "C214-1 typed refusals")
+156 | 
+
+/tmp/c214/ASSTests.swift:157:50: error: cannot find 'SubtitleColour' in scope
+155 |             expect(true, "C214-1 typed refusals")
+156 | 
+157 |             guard case .success(let rowColour) = SubtitleColour.parseMpv("0.85/0.8/0.75/0.95") else { expect(false, "C214-2a"); break c214b9 }
+    |                                                  `- error: cannot find 'SubtitleColour' in scope
+158 |             expect(rowColour == SubtitleColour(r: 0.85, g: 0.8, b: 0.75, a: 0.95), "C214-2 the row's value parses to its four channels")
+159 |             expect(rowColour.a == 0.95, "C214-3 the alpha channel is parsed and preserved")
+
+/tmp/c214/ASSTests.swift:158:33: error: cannot find 'SubtitleColour' in scope
+156 | 
+157 |             guard case .success(let rowColour) = SubtitleColour.parseMpv("0.85/0.8/0.75/0.95") else { expect(false, "C214-2a"); break c214b9 }
+158 |             expect(rowColour == SubtitleColour(r: 0.85, g: 0.8, b: 0.75, a: 0.95), "C214-2 the row's value parses to its four channels")
+    |                                 `- error: cannot find 'SubtitleColour' in scope
+159 |             expect(rowColour.a == 0.95, "C214-3 the alpha channel is parsed and preserved")
+160 | 
+
+/tmp/c214/ASSTests.swift:165:24: error: cannot find 'SubtitleColour' in scope
+163 |             expect(rowColour.argb == 0x0DD9CCBF, "C214-4 conversion to ASS AARRGGBB")
+164 | 
+165 |             let back = SubtitleColour(argb: rowColour.argb)
+    |                        `- error: cannot find 'SubtitleColour' in scope
+166 |             let tol = 1.0 / 510.0
+167 |             expect(abs(back.r - rowColour.r) <= tol && abs(back.g - rowColour.g) <= tol
+
+/tmp/c214/ASSTests.swift:175:31: error: cannot find 'SubtitleColour' in scope
+173 |                 let doc = try ASSParser.parse("[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour\nStyle: Default,Font,16,&H0DBFCCD9\n[Events]\nFormat: Layer, Start, End, Text\nDialogue: 0,0:00:01.00,0:00:02.00,x\n")
+174 |                 expect(doc.styles.count == 1, "C214-6a style parsed")
+175 |                 let fromASS = SubtitleColour(argb: doc.styles[0].primaryColourARGB)
+    |                               `- error: cannot find 'SubtitleColour' in scope
+176 |                 expect(abs(fromASS.r - rowColour.r) <= tol && abs(fromASS.g - rowColour.g) <= tol
+177 |                     && abs(fromASS.b - rowColour.b) <= tol && abs(fromASS.a - rowColour.a) <= tol,

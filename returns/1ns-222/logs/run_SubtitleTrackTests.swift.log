@@ -1,0 +1,43 @@
+PASS: load .srt -> 2 cues
+PASS: srt load carries no PlayRes
+PASS: srt cue times
+PASS: load .ass -> 1 cue + 1 style
+PASS: ass load carries PlayRes through loader
+PASS: ass \N -> break
+PASS: ass override surfaced UNSUPPORTED
+PASS: load .vtt -> 2 cues
+PASS: vtt cue times
+PASS: vtt load carries no ASS data
+PASS: bad vtt refused (typed VTTError, not silent)
+PASS: autoload discovers .vtt sidecars
+PASS: unknown ext refused
+PASS: missing file refused
+PASS: clean schedule no issues
+PASS: before first cue -> nil
+PASS: inside first cue
+PASS: end is exclusive
+PASS: gap between cues -> nil
+PASS: inside second cue
+PASS: after last cue -> nil
+PASS: out-of-order flagged
+PASS: overlap flagged (non-adjacent earlier cue)
+PASS: overlap -> latest-starting cue wins
+PASS: unordered input: latest-starting wins
+PASS: non-adjacent overlap flagged
+PASS: adjacent overlap still flagged
+PASS: loader carries skippedStyles [GorAVSubtitles.ASSParser.SkippedStyle(line: 3, reason: "bad colour")]
+PASS: loader: bad style not adopted
+PASS: T1 zero shadow value
+PASS: T1 zero shadow: no cap
+PASS: T1 zero shadow: coverage is the layer box
+PASS: T2 offset scaled by the border scale
+PASS: T2 sigma = blur * blurRadiusScale
+PASS: T2 no cap
+PASS: T3 three-sigma kernel clip
+PASS: T4 sigma capped at half the smaller edge
+PASS: T4 cap firing is a typed outcome
+PASS: T4 coverage uses the capped sigma
+PASS: T5 nan blur refused
+PASS: T5 infinite offset refused
+PASS: T5 negative blur refused
+ALL_CHECKS_PASS
