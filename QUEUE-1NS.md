@@ -564,3 +564,13 @@ Rank 3 `sub-fonts-dir` demoted to a design order on evidence: none of the 17 fil
 The family is now accounted for row by row in `BACKLOG-1NS.md`: of 21 `none` rows with a `sub` id, 2 cut, 2 gated on 236, 3 gated on 233's typography chain, 2 already implemented in the chain, 6 one design order for the style model, 1 design order for `~~`, 1 another lane, 4 already carried by cards in the lab. The ten-card floor therefore cannot come from this module, and the next round reads the playback/render export for the next ten.
 
 **waiting on:** 1ns-236's return (two cards cut on it), 1ns-233's typography chain (three rows), 1ns six counted returns and parked 227 v2; in2 185-190 unread.
+
+## Round 178, 2026-12-11 02:20 +03: 237 and 238 made returnable, and the playback/render order written by path
+
+**Round header.** Base of this patch: **`46a520f`, our origin/main**, which carries rounds 175 to 177; this patch carries round 178 only. Deleted lines in this patch: **2**, and both are the `Card run` bullet in `1ns-237/TASK.md` and `1ns-238/TASK.md`, replaced by the runner-shape requirement; every other change in this patch is an addition. No card is cut in this round: the two cut in 177 are completed.
+
+Worked 237 and 238 rather than sitting on them. The failure that forced the re-cut of 232 to 236 was returns shaped as bare assertions with no import, no runner and no helper, so both cards now ship `files/RUNNER-TEMPLATE.swift`: the exact return shape, with a counting `check`, `ALL_CHECKS_PASS n=<passed>`, a zero-check green that exits 1, and exit codes that separate the two. The TASK says the return must be that one runnable file, and says plainly that the desk holds no Swift toolchain and will not claim to have compiled one. Counts are unchanged: n=10 and n=12, derived from the fragments before the run.
+
+The playback/render order is written into `BACKLOG-1NS.md` as main asked, by path rather than by hope: `Sources/GorAVPlaybackCore` (99 files) and `Sources/GorAVMetalPresenter` (20), with the seven files the desk would cut from first read out of the 5d90e4a7 export it holds (`HostTransform.swift`, `FrameUniformABI.swift`, `ObservationSurface.swift`, `AspectFit.swift`, `RendererTargetSize.swift`, `SurfaceContract.swift`, `HUDStateModel.swift`) and the LEDGER rows each one lands on. That export is older than `0c01c0c7`, so it is a map and not a base: what is needed is a sha-named snapshot of those two directories at current main, with `FILES.tsv` beside it.
+
+**waiting on:** a main-bytes snapshot of GorAVPlaybackCore and GorAVMetalPresenter at current main (the next ten depend on it); 1ns-236's return (two cards cut on it); 1ns-233's typography chain (three rows); in2 185-190 unread.
