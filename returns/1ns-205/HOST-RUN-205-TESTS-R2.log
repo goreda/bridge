@@ -1,0 +1,44 @@
+=== 205 ns-tt-205 on gorav main 8cd72d5a, round-2 (G1177) bytes
+module file: 1ns-205/SubtitleTrackTests.swift
+cmd: swift build --product ns-tt-205 && .build/debug/ns-tt-205
+Building for debugging...
+Build of product 'ns-tt-205' complete! (0.89s)
+build_exit=0
+PASS: load .srt -> 2 cues
+PASS: srt load carries no PlayRes
+PASS: srt cue times
+PASS: load .ass -> 1 cue + 1 style
+PASS: ass load carries PlayRes through loader
+PASS: ass \N -> break
+PASS: ass override surfaced UNSUPPORTED
+PASS: load .vtt -> 2 cues
+PASS: vtt cue times
+PASS: vtt load carries no ASS data
+PASS: bad vtt refused (typed VTTError, not silent)
+PASS: autoload discovers .vtt sidecars
+PASS: unknown ext refused
+PASS: missing file refused
+PASS: clean schedule no issues
+PASS: before first cue -> nil
+PASS: inside first cue
+PASS: end is exclusive
+PASS: gap between cues -> nil
+PASS: inside second cue
+PASS: after last cue -> nil
+PASS: out-of-order flagged
+PASS: overlap flagged (non-adjacent earlier cue)
+PASS: overlap -> latest-starting cue wins
+PASS: unordered input: latest-starting wins
+PASS: non-adjacent overlap flagged
+PASS: adjacent overlap still flagged
+PASS: loader carries skippedStyles [GorAVSubtitles.ASSParser.SkippedStyle(line: 3, reason: "bad colour")]
+PASS: loader: bad style not adopted
+PASS: 1ns-205: audio language match beats the slang order
+PASS: 1ns-205: audio match is case-insensitive
+PASS: 1ns-205: no audio match falls back to the slang order
+PASS: 1ns-205: nil audio language falls back to the slang order
+PASS: 1ns-205: key at no ignores the audio language
+PASS: 1ns-205: tie among audio matches keeps the earlier track
+ALL_CHECKS_PASS
+run_exit=0
+duration=1s
