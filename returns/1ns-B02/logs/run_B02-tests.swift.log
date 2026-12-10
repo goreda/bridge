@@ -1,0 +1,6 @@
+PASS G1 the row's 0.5 maps to a width
+PASS G2 zero is no border, a named case
+PASS G3 negative refused, never clamped
+PASS G4 non-finite refused
+PASS G5 none differs from a zero width
+ALL_CHECKS_PASS

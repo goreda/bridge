@@ -1,0 +1,13 @@
+# EXECUTED-LOG 1ns-B03
+
+What ran: card 1ns-B03, round 156 batch (B-series fragment)
+Base tree: goreda/gorav main `5d90e4a7fd7ecb1304e9a01eb54fb87866b693fe` (Sources/GorAVSubtitles copied into a scratch module).
+Toolchain: Swift 6.0.3 RELEASE, Linux x86_64. Module `GorAVSubtitles` built with `swiftc -emit-module -emit-library`; each test file compiled standalone with `-parse-as-library` against that module, then executed.
+Module build: MODULE_BUILD_OK
+
+## B03-tests.swift: COMPILED, ran
+
+exit line: `ALL_CHECKS_PASS`  (PASS lines 6, FAIL lines 0)
+
+Raw logs: `logs/` beside this file (build.log, compile_*.log, run_*.log as produced by the run).
+Nothing here is a claim about macOS: these are Linux Swift 6.0.3 runs only.

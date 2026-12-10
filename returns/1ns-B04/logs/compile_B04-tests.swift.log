@@ -1,0 +1,71 @@
+/tmp/run/1ns-B04/runner_B04-tests.swift:22:26: error: type 'SubtitleTypography' has no member 'letterSpacing'
+20 | //     still a valid value here; nothing in this seam refuses negatives).
+21 | 
+22 | check(SubtitleTypography.letterSpacing(configured: -0.25) == .success(-0.25), "K1 the row's -0.25 keeps its sign")
+   |                          `- error: type 'SubtitleTypography' has no member 'letterSpacing'
+23 | check(SubtitleTypography.letterSpacing(configured: 0.5) == .success(0.5), "K2 positive carries")
+24 | check(SubtitleTypography.letterSpacing(configured: .nan) == .failure(.nonFinite)
+
+/tmp/run/1ns-B04/runner_B04-tests.swift:23:26: error: type 'SubtitleTypography' has no member 'letterSpacing'
+21 | 
+22 | check(SubtitleTypography.letterSpacing(configured: -0.25) == .success(-0.25), "K1 the row's -0.25 keeps its sign")
+23 | check(SubtitleTypography.letterSpacing(configured: 0.5) == .success(0.5), "K2 positive carries")
+   |                          `- error: type 'SubtitleTypography' has no member 'letterSpacing'
+24 | check(SubtitleTypography.letterSpacing(configured: .nan) == .failure(.nonFinite)
+25 |       && SubtitleTypography.letterSpacing(configured: .infinity) == .failure(.nonFinite), "K3 non-finite refused")
+
+/tmp/run/1ns-B04/runner_B04-tests.swift:24:26: error: type 'SubtitleTypography' has no member 'letterSpacing'
+22 | check(SubtitleTypography.letterSpacing(configured: -0.25) == .success(-0.25), "K1 the row's -0.25 keeps its sign")
+23 | check(SubtitleTypography.letterSpacing(configured: 0.5) == .success(0.5), "K2 positive carries")
+24 | check(SubtitleTypography.letterSpacing(configured: .nan) == .failure(.nonFinite)
+   |                          `- error: type 'SubtitleTypography' has no member 'letterSpacing'
+25 |       && SubtitleTypography.letterSpacing(configured: .infinity) == .failure(.nonFinite), "K3 non-finite refused")
+26 | check(SubtitleTypography.letterSpacing(configured: -15) == .success(-15), "K4 negatives are valid in this seam (separate from line spacing)")
+
+/tmp/run/1ns-B04/runner_B04-tests.swift:24:53: error: cannot infer contextual base in reference to member 'nan'
+22 | check(SubtitleTypography.letterSpacing(configured: -0.25) == .success(-0.25), "K1 the row's -0.25 keeps its sign")
+23 | check(SubtitleTypography.letterSpacing(configured: 0.5) == .success(0.5), "K2 positive carries")
+24 | check(SubtitleTypography.letterSpacing(configured: .nan) == .failure(.nonFinite)
+   |                                                     `- error: cannot infer contextual base in reference to member 'nan'
+25 |       && SubtitleTypography.letterSpacing(configured: .infinity) == .failure(.nonFinite), "K3 non-finite refused")
+26 | check(SubtitleTypography.letterSpacing(configured: -15) == .success(-15), "K4 negatives are valid in this seam (separate from line spacing)")
+
+/tmp/run/1ns-B04/runner_B04-tests.swift:24:71: error: cannot infer contextual base in reference to member 'nonFinite'
+22 | check(SubtitleTypography.letterSpacing(configured: -0.25) == .success(-0.25), "K1 the row's -0.25 keeps its sign")
+23 | check(SubtitleTypography.letterSpacing(configured: 0.5) == .success(0.5), "K2 positive carries")
+24 | check(SubtitleTypography.letterSpacing(configured: .nan) == .failure(.nonFinite)
+   |                                                                       `- error: cannot infer contextual base in reference to member 'nonFinite'
+25 |       && SubtitleTypography.letterSpacing(configured: .infinity) == .failure(.nonFinite), "K3 non-finite refused")
+26 | check(SubtitleTypography.letterSpacing(configured: -15) == .success(-15), "K4 negatives are valid in this seam (separate from line spacing)")
+
+/tmp/run/1ns-B04/runner_B04-tests.swift:25:29: error: type 'SubtitleTypography' has no member 'letterSpacing'
+23 | check(SubtitleTypography.letterSpacing(configured: 0.5) == .success(0.5), "K2 positive carries")
+24 | check(SubtitleTypography.letterSpacing(configured: .nan) == .failure(.nonFinite)
+25 |       && SubtitleTypography.letterSpacing(configured: .infinity) == .failure(.nonFinite), "K3 non-finite refused")
+   |                             `- error: type 'SubtitleTypography' has no member 'letterSpacing'
+26 | check(SubtitleTypography.letterSpacing(configured: -15) == .success(-15), "K4 negatives are valid in this seam (separate from line spacing)")
+27 |         if failures == 0 { print("ALL_CHECKS_PASS") } else { print("FAILURES=\(failures)") }
+
+/tmp/run/1ns-B04/runner_B04-tests.swift:25:56: error: cannot infer contextual base in reference to member 'infinity'
+23 | check(SubtitleTypography.letterSpacing(configured: 0.5) == .success(0.5), "K2 positive carries")
+24 | check(SubtitleTypography.letterSpacing(configured: .nan) == .failure(.nonFinite)
+25 |       && SubtitleTypography.letterSpacing(configured: .infinity) == .failure(.nonFinite), "K3 non-finite refused")
+   |                                                        `- error: cannot infer contextual base in reference to member 'infinity'
+26 | check(SubtitleTypography.letterSpacing(configured: -15) == .success(-15), "K4 negatives are valid in this seam (separate from line spacing)")
+27 |         if failures == 0 { print("ALL_CHECKS_PASS") } else { print("FAILURES=\(failures)") }
+
+/tmp/run/1ns-B04/runner_B04-tests.swift:25:79: error: cannot infer contextual base in reference to member 'nonFinite'
+23 | check(SubtitleTypography.letterSpacing(configured: 0.5) == .success(0.5), "K2 positive carries")
+24 | check(SubtitleTypography.letterSpacing(configured: .nan) == .failure(.nonFinite)
+25 |       && SubtitleTypography.letterSpacing(configured: .infinity) == .failure(.nonFinite), "K3 non-finite refused")
+   |                                                                               `- error: cannot infer contextual base in reference to member 'nonFinite'
+26 | check(SubtitleTypography.letterSpacing(configured: -15) == .success(-15), "K4 negatives are valid in this seam (separate from line spacing)")
+27 |         if failures == 0 { print("ALL_CHECKS_PASS") } else { print("FAILURES=\(failures)") }
+
+/tmp/run/1ns-B04/runner_B04-tests.swift:26:26: error: type 'SubtitleTypography' has no member 'letterSpacing'
+24 | check(SubtitleTypography.letterSpacing(configured: .nan) == .failure(.nonFinite)
+25 |       && SubtitleTypography.letterSpacing(configured: .infinity) == .failure(.nonFinite), "K3 non-finite refused")
+26 | check(SubtitleTypography.letterSpacing(configured: -15) == .success(-15), "K4 negatives are valid in this seam (separate from line spacing)")
+   |                          `- error: type 'SubtitleTypography' has no member 'letterSpacing'
+27 |         if failures == 0 { print("ALL_CHECKS_PASS") } else { print("FAILURES=\(failures)") }
+28 |         exit(failures == 0 ? 0 : 1)

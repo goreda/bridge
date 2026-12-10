@@ -1,0 +1,9 @@
+PASS F1 mpv 30 is the fraction 30/55
+PASS F1b mpv 30 reaches the style as exactly 12.0
+PASS F2 the mpv default is scale 1.0
+PASS F2b the mpv default renders at the base size
+PASS F3 zero refused, never clamped
+PASS F4 negative refused, never clamped
+PASS F5 non-finite refused
+PASS F6 110 maps to 2.0x, unclamped
+ALL_CHECKS_PASS

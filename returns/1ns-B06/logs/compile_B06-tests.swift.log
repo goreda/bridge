@@ -1,0 +1,31 @@
+/tmp/run/1ns-B06/runner_B06-tests.swift:18:58: error: type 'SubtitleCue' has no member 'SubPosition'
+16 | check(SubtitleCue.readSubPos(raw: nil) == .unset, "P1 unset is named, not zero")
+17 | // P2: zero is a real position (top of screen), distinct from unset.
+18 | check(SubtitleCue.readSubPos(raw: 0) == .set(SubtitleCue.SubPosition(percentOfScreenHeight: 0)), "P2 zero carries as a position")
+   |                                                          `- error: type 'SubtitleCue' has no member 'SubPosition'
+19 | // P3: the original position 100 carries.
+20 | check(SubtitleCue.readSubPos(raw: 100) == .set(SubtitleCue.SubPosition(percentOfScreenHeight: 100)), "P3 100 carries")
+
+/tmp/run/1ns-B06/runner_B06-tests.swift:20:60: error: type 'SubtitleCue' has no member 'SubPosition'
+18 | check(SubtitleCue.readSubPos(raw: 0) == .set(SubtitleCue.SubPosition(percentOfScreenHeight: 0)), "P2 zero carries as a position")
+19 | // P3: the original position 100 carries.
+20 | check(SubtitleCue.readSubPos(raw: 100) == .set(SubtitleCue.SubPosition(percentOfScreenHeight: 100)), "P3 100 carries")
+   |                                                            `- error: type 'SubtitleCue' has no member 'SubPosition'
+21 | // P4: non-finite is reported, never coerced to unset or zero.
+22 | check(SubtitleCue.readSubPos(raw: .nan) == .nonFinite, "P4 NaN is .nonFinite")
+
+/tmp/run/1ns-B06/runner_B06-tests.swift:25:60: error: type 'SubtitleCue' has no member 'SubPosition'
+23 | check(SubtitleCue.readSubPos(raw: .infinity) == .nonFinite, "P4b infinity is .nonFinite")
+24 | // P5: declared-range edge 150 carries; the read path does not re-clamp.
+25 | check(SubtitleCue.readSubPos(raw: 150) == .set(SubtitleCue.SubPosition(percentOfScreenHeight: 150)), "P5 150 carries")
+   |                                                            `- error: type 'SubtitleCue' has no member 'SubPosition'
+26 | // P6: out-of-range carries (enforcement is the caller's property guard).
+27 | check(SubtitleCue.readSubPos(raw: -5) == .set(SubtitleCue.SubPosition(percentOfScreenHeight: -5)), "P6 out-of-range carries, not reinterpreted")
+
+/tmp/run/1ns-B06/runner_B06-tests.swift:27:59: error: type 'SubtitleCue' has no member 'SubPosition'
+25 | check(SubtitleCue.readSubPos(raw: 150) == .set(SubtitleCue.SubPosition(percentOfScreenHeight: 150)), "P5 150 carries")
+26 | // P6: out-of-range carries (enforcement is the caller's property guard).
+27 | check(SubtitleCue.readSubPos(raw: -5) == .set(SubtitleCue.SubPosition(percentOfScreenHeight: -5)), "P6 out-of-range carries, not reinterpreted")
+   |                                                           `- error: type 'SubtitleCue' has no member 'SubPosition'
+28 |         if failures == 0 { print("ALL_CHECKS_PASS") } else { print("FAILURES=\(failures)") }
+29 |         exit(failures == 0 ? 0 : 1)

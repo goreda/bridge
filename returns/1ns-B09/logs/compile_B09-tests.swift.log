@@ -1,0 +1,23 @@
+/tmp/run/1ns-B09/runner_B09-tests.swift:19:73: error: type 'SubtitleCue' has no member 'CueTimeRead'
+17 | 
+18 | // T1: both read paths report the SAME cue.
+19 | check(SubtitleCue.readSubStart(activeCue: b09cue) == .value(SubtitleCue.CueTimeRead(cueIndex: 7, seconds: 12.5)), "T1 sub-start reports the cue and its start")
+   |                                                                         `- error: type 'SubtitleCue' has no member 'CueTimeRead'
+20 | check(SubtitleCue.readSubEnd(activeCue: b09cue) == .value(SubtitleCue.CueTimeRead(cueIndex: 7, seconds: 14.25)), "T1b sub-end reports the SAME cue and its end")
+21 | // T2: no active cue refuses the SAME way on both ends (the family rule).
+
+/tmp/run/1ns-B09/runner_B09-tests.swift:20:71: error: type 'SubtitleCue' has no member 'CueTimeRead'
+18 | // T1: both read paths report the SAME cue.
+19 | check(SubtitleCue.readSubStart(activeCue: b09cue) == .value(SubtitleCue.CueTimeRead(cueIndex: 7, seconds: 12.5)), "T1 sub-start reports the cue and its start")
+20 | check(SubtitleCue.readSubEnd(activeCue: b09cue) == .value(SubtitleCue.CueTimeRead(cueIndex: 7, seconds: 14.25)), "T1b sub-end reports the SAME cue and its end")
+   |                                                                       `- error: type 'SubtitleCue' has no member 'CueTimeRead'
+21 | // T2: no active cue refuses the SAME way on both ends (the family rule).
+22 | check(SubtitleCue.readSubStart(activeCue: nil) == .noActiveCue, "T2 no active cue: sub-start refuses named")
+
+/tmp/run/1ns-B09/runner_B09-tests.swift:26:74: error: type 'SubtitleCue' has no member 'CueTimeRead'
+24 | // T3: a cue at time zero is a real value, not a refusal.
+25 | let b09zero = SubtitleCue(index: 1, startSeconds: 0, endSeconds: 2, lines: ["y"])
+26 | check(SubtitleCue.readSubStart(activeCue: b09zero) == .value(SubtitleCue.CueTimeRead(cueIndex: 1, seconds: 0)), "T3 zero is a real start time")
+   |                                                                          `- error: type 'SubtitleCue' has no member 'CueTimeRead'
+27 |         if failures == 0 { print("ALL_CHECKS_PASS") } else { print("FAILURES=\(failures)") }
+28 |         exit(failures == 0 ? 0 : 1)

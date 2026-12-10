@@ -1,0 +1,31 @@
+/tmp/run/1ns-B07/runner_B07-tests.swift:16:83: error: type 'SubtitleCue' has no member 'SubScale'
+14 | 
+15 | // Q1: a reported value carries with source .property.
+16 | check(SubtitleCue.readSubScale(raw: 1.5, launchFallback: 1) == .value(SubtitleCue.SubScale(factor: 1.5), source: .property), "Q1 reported value, source property")
+   |                                                                                   `- error: type 'SubtitleCue' has no member 'SubScale'
+17 | // Q2: an unset property falls back to the launch value, source reported.
+18 | check(SubtitleCue.readSubScale(raw: nil, launchFallback: 1) == .value(SubtitleCue.SubScale(factor: 1), source: .launchFallback), "Q2 unset falls back to launch default 1, source named")
+
+/tmp/run/1ns-B07/runner_B07-tests.swift:18:83: error: type 'SubtitleCue' has no member 'SubScale'
+16 | check(SubtitleCue.readSubScale(raw: 1.5, launchFallback: 1) == .value(SubtitleCue.SubScale(factor: 1.5), source: .property), "Q1 reported value, source property")
+17 | // Q2: an unset property falls back to the launch value, source reported.
+18 | check(SubtitleCue.readSubScale(raw: nil, launchFallback: 1) == .value(SubtitleCue.SubScale(factor: 1), source: .launchFallback), "Q2 unset falls back to launch default 1, source named")
+   |                                                                                   `- error: type 'SubtitleCue' has no member 'SubScale'
+19 | // Q2b: a restored launch preference carries as the fallback value.
+20 | check(SubtitleCue.readSubScale(raw: nil, launchFallback: 1.25) == .value(SubtitleCue.SubScale(factor: 1.25), source: .launchFallback), "Q2b restored preference carries as fallback")
+
+/tmp/run/1ns-B07/runner_B07-tests.swift:20:86: error: type 'SubtitleCue' has no member 'SubScale'
+18 | check(SubtitleCue.readSubScale(raw: nil, launchFallback: 1) == .value(SubtitleCue.SubScale(factor: 1), source: .launchFallback), "Q2 unset falls back to launch default 1, source named")
+19 | // Q2b: a restored launch preference carries as the fallback value.
+20 | check(SubtitleCue.readSubScale(raw: nil, launchFallback: 1.25) == .value(SubtitleCue.SubScale(factor: 1.25), source: .launchFallback), "Q2b restored preference carries as fallback")
+   |                                                                                      `- error: type 'SubtitleCue' has no member 'SubScale'
+21 | // Q3: a present but non-finite report is .nonFinite and does NOT fall back.
+22 | check(SubtitleCue.readSubScale(raw: .nan, launchFallback: 1) == .nonFinite, "Q3 NaN report refuses, no silent fallback")
+
+/tmp/run/1ns-B07/runner_B07-tests.swift:26:81: error: type 'SubtitleCue' has no member 'SubScale'
+24 | check(SubtitleCue.readSubScale(raw: nil, launchFallback: .infinity) == .nonFinite, "Q4 non-finite fallback refused")
+25 | // Q5: zero is a real reported value, not an unset stand-in.
+26 | check(SubtitleCue.readSubScale(raw: 0, launchFallback: 1) == .value(SubtitleCue.SubScale(factor: 0), source: .property), "Q5 zero carries with source property")
+   |                                                                                 `- error: type 'SubtitleCue' has no member 'SubScale'
+27 |         if failures == 0 { print("ALL_CHECKS_PASS") } else { print("FAILURES=\(failures)") }
+28 |         exit(failures == 0 ? 0 : 1)
