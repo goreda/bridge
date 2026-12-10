@@ -52,14 +52,26 @@ with the superset argument: n=42 chain-tree receipt, 229's `ASSTests` `29ff217a`
 checks unchanged plus 7 border-colour checks, so the merged run of `29ff217a` covers the row. The
 other three slices are still empty.
 
-That commit does not retire the older gap row for the same id. All four ids now appear twice in
-the file: once with state `none` ("No matching gorav implementation/run established for the
-complete capability") and once with state `source` and the counted run. At `a157ea65` each of the
-four appeared exactly once and no id in the file was duplicated, and `archive/LEDGER-VALIDATION.txt`
-records the validated schema as "unique stable IDs". `archive/docs/LEDGER-current-counts.json`
-still reports 685 rows with `none` 519 and `source` 51, so both state counts now describe the same
-four capabilities. This is recorded as the state of the tree, not as a correction: retiring the
-four `none` rows or carrying the duplication is the gorav team's call.
+**The four rows were briefly duplicated, and that is now fixed.** `0825974d` appended the four
+`state=source` rows without retiring the older `state=none` rows for the same ids, so for a short
+window `archive/docs/LEDGER.tsv` carried both states per capability: one row saying no gorav
+implementation existed and one carrying the counted run. At `a157ea65` no id in the file was
+duplicated, and `archive/LEDGER-VALIDATION.txt` records the validated schema as "unique stable
+IDs", which is why this was treated as a defect rather than a convention.
+
+`7bef2be3ecb5a2eabb07f850f78071b69cd308b8` is the dedupe: the four stale `state=none` rows are
+retired using the repository's existing retirement convention, and the file now reads 685 data
+rows with zero ids appearing twice and states `none` 510 / `source` 54. The copy ops extracted
+from that commit hashes to
+`1547a9ec1b84fd78494df4bd87f72915aab7a5c8d2ada0b1da94372a11289ea7` at 686 lines (one header
+plus 685 data rows).
+
+One thing the audit established about the slice column, recorded here because it changes how the
+empty cells in this file should be read: 563 of the 685 rows already use that column for milestone
+labels (M2 on 302, M3 on 187, M4 on 64, M1b on 5, M1a on 4, M1c on 1), 121 are empty and exactly
+one carries a sentence. So an empty slice cell cannot be read as "this row has no sentence"; a
+ninth column is being added for the sentence rather than rewriting 563 cells. The three empty
+slices named above are empty in that ordinary sense.
 
 ## Counted runs behind the closure
 
