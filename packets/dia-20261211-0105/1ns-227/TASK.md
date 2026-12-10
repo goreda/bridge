@@ -16,7 +16,8 @@ Issued under blocks dia-20261210-2355 C and dia-20261211-0105. This re-cuts 1ns-
 ## Done means
 
 - A card run that prints `ALL_CHECKS_PASS n=N` with N at least 6 (S1 to S6, counting each assertion you make), exit 0, with the command, the full output and the exit code pasted.
-- A base run first, on `files/base-ASSParser.swift` (`753c2779`), where `scaledBorderAndShadow` does not exist: state the red as what it is (the test file does not compile against the base, because the field is absent there), and do not claim a check-level red you did not see.
+- Two runs, and each names its files by sha. **Card run:** the card's rewritten `ASSTests.swift` against the product `files/ASSParser.swift` (`0b8f15e9`); expect a green with a count. **Base run:** the same card's rewritten `ASSTests.swift` against the base product `files/base-ASSParser.swift` (`753c2779`), where `scaledBorderAndShadow` does not exist; expect it not to compile, and state the red as exactly that: the card's test does not compile against the base product because the field is absent there.
+- `files/base-ASSTests.swift` (`c2d82f92`) ships **for reference only**. Do not run it: the base test against the base product compiles and passes, and a green there proves nothing about this card.
 - The count must be honest: a check that is skipped is not counted, and a loop that asserts three times counts three.
 
 LIGHT: no macOS run. LEDGER: no new row; 221's row stays where it is until this evidence lands.
