@@ -1,69 +1,118 @@
-# LEDGER audit: which old receipts can be reproduced, and which cannot
-Written by the bridge desk 2026-12-11 01:33 (round 168), under goreda's instruction: go through the rows that predate tonight and answer one question per row, does this row's receipt reproduce from main today. Where it does, leave the cell empty. Where it does not, write the sentence that says so. Invent no receipts.
+# LEDGER audit against gorav main 7bef2be3
+Written by the bridge desk 2026-12-11 01:36 (round 170). Run against `archive/docs/LEDGER.tsv` taken from gorav main `7bef2be3ecb5a2eabb07f850f78071b69cd308b8`, received as a file at 01:35.
 
-**This is not an audit of the file on main.** It is run against a seven-column copy taken from gorav `d323efd`, which has no slice column at all, so every sentence below that is shaped like a slice-cell entry is a proposal addressed to a different version of the file. A reader who assumes otherwise would be reading an audit of a file nobody here has opened.
+- file: `LEDGER-7bef2be3-d5acedfd.tsv`, 335442 bytes, sha256 `1547a9ec1b84fd78494df4bd87f72915aab7a5c8d2ada0b1da94372a11289ea7`, 686 lines = one header plus **685 data rows**
+- columns: 8, and the eighth is the slice column
+- the file itself is not committed here: it is gorav project data and this repository is public, so the sha256 above is what identifies the exact copy this audit was run against
+- this supersedes the earlier audit in this file, which was run against a seven-column copy from gorav `d323efd` and had no slice column at all
 
-## What this audit is run against, and what it is not
+## The file arrived deduped, and the audit says so rather than naming a defect that no longer exists
 
-The desk's only copy of the ledger is `snapshots/LATEST/gorav/docs/LEDGER.tsv`, 680 lines and seven columns, taken from gorav `d323efd` and **not** from main. Two consequences, stated so no reader takes this for a main audit:
+685 data rows, and **0 ids appear more than once**. The four capabilities that closed tonight carry one row each, all four at `state=source`. States across the file: `none` 510, `linux-run` 89, `source` 54, `darwin-compiled` 15, `closed` 6, `darwin-run` 3, `owner-delivered` 3, `lane-partial-frozen` 2, `next-capture-native-not-run` 1, `lane-frozen` 1, `blocked-on-frame-path` 1.
 
-- Main is `0825974d` and has an eighth column, the slice column this round introduced. The desk's copy has no slice column, so the sentences below are proposals for that column, not edits to a file the desk owns.
-- The desk holds a `Sources/` and `docs/` subset of the gorav tree. **Every receipt path these rows name (`plan/evidence/...`) is absent from the tree the desk can see**, so no receipt in this file can be opened by the desk at all. That is a fact about the record, not a defect in it, and it is the reason most verdicts below are about what a row *states* rather than what a re-run *shows*.
+The duplicate-id defect existed in the merge commit `50548ec8`, where each of the four carried both a `state=none` row and a `state=source` row. It was repaired in `7bef2be3` before this desk saw the file, so the audit reports the file it received.
 
-## What was checked per row
+## Scope limit, stated once
 
-1. Does the evidence cell name a number at all, and is it a count of check statements rather than a number of lines, scenarios or bytes.
-2. Does it name a receipt or log path, and is that path inside the tree the desk holds (no row passes this).
-3. Does it name the product file by sha256 and the base it was applied over (the shape every card cut since round 158 has).
+**50 rows name a receipt path** (`plan/evidence/...` or `docs/receipts/...`). None of those paths exists in any tree the desk holds, so the desk cannot open a single receipt. Every verdict below is therefore about what the row claims, never about what the desk could fetch. This limit applies to the whole audit and is not repeated per row.
 
-## The rows that carry a number
+## The slice column cannot carry the rule yet
 
-| LEDGER line | Row id | State | Verdict | Receipt path named |
+| Slice cell content | Rows |
+| --- | --- |
+| `M2` | 302 |
+| `M3` | 187 |
+| `<empty>` | 121 |
+| `M4` | 64 |
+| `M1b` | 5 |
+| `M1a` | 4 |
+| `M1c` | 1 |
+| `n=42 chain-tree receipt (228 test over 229 ASSParser); 229 ASSTests 29ff217a carries all 42 checks unchanged plus 7 border-colour checks, so the merged run of 29ff217a covers this row` | 1 |
+
+**563 of 685 rows hold a milestone tag in the slice column**, 121 are empty, and 1 row carries a real slice statement (line 685 `CONF-global-sub-color`).
+
+The rule says an empty slice cell means the receipt reproduces from main. That rule cannot be applied to this file while the column holds milestone labels, because a reader cannot tell an empty cell from a cell the generator filled with something else, and 564 cells hold something other than a slice declaration (563 milestone tags plus the one real sentence), so only 121 of 685 cells are empty and even those cannot yet be read as a claim. This is a finding for the gorav team, not something the desk works around: either the milestone tag belongs in its own column, or the slice column has to be cleared before any empty cell can mean anything.
+
+## Counts by class
+
+| Class | Rows | What it means |
+| --- | --- | --- |
+| a count of checks | 7 | the row names a number of checks |
+| green with no number | 3 | the row records a pass and no count anywhere |
+| a number that is not a check count | 34 | the row names a number that measures frames, lines, scenarios, codecs, ratios or bytes |
+| no number at all | 641 | nothing to reproduce |
+
+## The 7 rows that name a count of checks
+
+| LEDGER line | Row | The number it names | Where the number comes from | Reproduces from main today |
 | --- | --- | --- | --- | --- |
-| 73 | `CAP-source-http` | source | run state, no count | none |
-| 611 | `TEST-M2-ARCHIVE-PCM-01` | linux-run | numeric receipt | none |
-| 616 | `TEST-M2-TRANSFER-MAC-01` | linux-run | numeric receipt | `plan/evidence/2026-11-16-transfer-mac-boundary/` |
-| 618 | `TEST-M2-CONTINUITY-TICK-01` | linux-run | numeric receipt | `plan/evidence/2026-11-16-continuity-tick/` |
-| 619 | `TEST-M1-CODEC-MATRIX-D3-01` | linux-run | numeric receipt | `plan/evidence/2026-11-16-codec-matrix-d3/` |
-| 620 | `TEST-M2-HTTP-LIVE-01` | linux-run | numeric receipt | `plan/evidence/2026-11-16-http-loopback-live/` |
-| 622 | `TEST-M2-VOBSUB-PARITY-01` | linux-run | numeric receipt | `plan/evidence/2026-11-16-subtitle-lab-parity/` |
-| 624 | `TEST-M2-CROP-PARITY-01` | linux-run | numeric receipt | `plan/evidence/2026-11-16-crop-lab-parity/` |
-| 629 | `TEST-M2-MARGIN-PARITY-01` | linux-run | numeric receipt | `plan/evidence/2026-11-16-margin-ptsdur-parity/` |
-| 630 | `TEST-M1-PTSDUR-PARITY-01` | linux-run | run state, no count | `plan/evidence/2026-11-16-margin-ptsdur-parity/` |
-| 632 | `TEST-M4-MUSICMODE-PARITY-01` | linux-run | numeric receipt | `plan/evidence/2026-11-16-musicmode-lab-parity/` |
-| 635 | `TEST-M2-CURVE-PARITY-01` | linux-run | numeric receipt | `plan/evidence/2026-11-16-curve-lab-parity/` |
-| 642 | `TEST-M1-SUBTITLE-SRT-RERUN-01` | linux-run | green with no number | `plan/evidence/2026-11-16-model-target-reruns/` |
-| 643 | `TEST-M1-SUBTITLE-ASS-RERUN-01` | linux-run | green with no number | `plan/evidence/2026-11-16-model-target-reruns/` |
-| 644 | `TEST-M1-SUBTITLE-TRACK-RERUN-01` | linux-run | green with no number | `plan/evidence/2026-11-16-model-target-reruns/` |
-| 656 | `TEST-M1-SEEK-FAMILY-RERUN-01` | linux-run | green with no number | `plan/evidence/2026-11-16-seek-demux-reruns/` |
-| 657 | `TEST-M4-DEMUX-PARITY-01` | linux-run | numeric receipt | `plan/evidence/2026-11-16-seek-demux-reruns/` |
-| 658 | `TEST-M1-MISC-TARGET-RERUN-01` | linux-run | numeric receipt | `plan/evidence/2026-11-16-misc-target-reruns/` |
-| 659 | `TEST-M1-PARITY-PIXEL-RERUN-01` | linux-run | numeric receipt | `plan/evidence/2026-11-16-misc-target-reruns/` |
-| 664 | `CAP-dav1d-av1-decode` | darwin-run | numeric receipt | none |
-| 672 | `TEST-WT-SELECTION-SHIELD-01` | linux-run | numeric receipt | none |
-| 673 | `TEST-PHOTON-V7-REAL-EGL-01` | linux-run | numeric receipt | none |
-| 676 | `TEST-PHOTON-V4-PICTURE-01` | linux-run | numeric receipt | none |
+| 618 | `TEST-M2-VOBSUB-PARITY-01` | checks: 57 | kit C suite in the same cell | only from the named receipt, which the desk cannot open; the number is the kit C suite's own check count, not a count of Swift `check(...)` statements |
+| 619 | `TEST-M2-PGS-PARITY-01` | checks: 55 | kit C suite in the same cell | only from the named receipt, which the desk cannot open; the number is the kit C suite's own check count, not a count of Swift `check(...)` statements |
+| 620 | `TEST-M2-CROP-PARITY-01` | (40 checks) | kit C suite in the same cell | only from the named receipt, which the desk cannot open; the number is the kit C suite's own check count, not a count of Swift `check(...)` statements |
+| 683 | `CONF-global-sub-font-size` | ALL_CHECKS_PASS n=30 | the counted Swift run line in the same cell | yes: product `937c3bce` and test `97373ba3` are on main, run log at `returns/1ns-224/logs-v2/` |
+| 684 | `CONF-global-sub-ass-override` | ALL_CHECKS_PASS n=76 | the counted Swift run line in the same cell | yes: products `3842a558` and `435ebcf6` are on main, run log at `returns/1ns-225/logs-v2/` |
+| 685 | `CONF-global-sub-color` | ALL_CHECKS_PASS n=42 | the counted Swift run line in the same cell | **no, chain tree only**, and the slice column says so: 228's test `851c7d30` is not on main, 229's `29ff217a` carries all 42 checks plus 7 |
+| 686 | `CONF-global-sub-border-color` | ALL_CHECKS_PASS n=49 | the counted Swift run line in the same cell | yes: product `82549e21` and test `29ff217a` are on main, run log at `returns/1ns-229/logs-v2/` |
 
-## The finding that matters: three rows are green with no number
+## The 3 rows that are green with no number
 
-`TEST-M1-SUBTITLE-SRT-RERUN-01` (line 642), `TEST-M1-SUBTITLE-ASS-RERUN-01` (line 643) and `TEST-M1-SUBTITLE-TRACK-RERUN-01` (line 644) all read `ALL_CHECKS_PASS rc0` with **no count anywhere in the cell**. That is the same shape as tonight's three hollow greens (1ns-221, 214 v3, 215 v2): a run that exits zero and asserts something, with no number anyone can check. `TEST-M1-SEEK-FAMILY-RERUN-01` (line 656) carries the same bare `ring-reset ALL_CHECKS_PASS` inside an otherwise numbered cell.
+| LEDGER line | Row | What the cell says |
+| --- | --- | --- |
+| 638 | `TEST-M1-SUBTITLE-SRT-RERUN-01` | `product 4eeba4dd…; ALL_CHECKS_PASS rc0; logs+receipt plan/evidence/2026-11-16-model-target-reruns/` |
+| 639 | `TEST-M1-SUBTITLE-ASS-RERUN-01` | `product 4eeba4dd…; ALL_CHECKS_PASS rc0; logs+receipt plan/evidence/2026-11-16-model-target-reruns/` |
+| 640 | `TEST-M1-SUBTITLE-TRACK-RERUN-01` | `product 4eeba4dd…; ALL_CHECKS_PASS rc0; logs+receipt plan/evidence/2026-11-16-model-target-reruns/` |
 
-Proposed slice sentence for those four: `receipt is a bare ALL_CHECKS_PASS rc0 with no check count; no number was recorded, so none can be reproduced from main or anywhere else`.
+These are the same shape as tonight's three hollow greens (1ns-221, 214 v3, 215 v2): a run that exits zero and asserts something, with no number anyone can check. `TEST-M1-SEEK-FAMILY-RERUN-01` (line 652) carries the same bare `ring-reset ALL_CHECKS_PASS` inside an otherwise numbered cell, so it is one row with a hollow leg rather than a hollow row.
 
-## Rows whose receipt names a number but not the tree
+Proposed slice sentence for all four: `receipt is a bare ALL_CHECKS_PASS rc0 with no check count; no number was recorded, so none can be reproduced from main or anywhere else`.
 
-The remaining numeric rows state counts of scenarios, lines, codecs, frames or suite ratios rather than the number of `check(...)` statements that execute, and none of them names the base the product was applied over. Proposed sentence, one per row rather than one blanket: `receipt states <what it states>; the receipt path is not in the tree the desk holds and the row names no base, so the number is auditable only from that receipt`.
+Note the line numbers moved between the two copies the desk has seen: these three were lines 642, 643 and 644 in the seven-column copy, and are 638, 639 and 640 here.
 
-Naming the count per row is what makes this useful, so each row above keeps its own line rather than being grouped under one sentence.
+## The 34 rows whose number is not a check count
 
-## What the desk cannot answer, and will not guess
+Each row below names a number, but the number measures something other than executed check statements. The number is not wrong; it is answering a different question, so it cannot be the card's `n`.
 
-Whether any of these reproduces from main today needs two things the desk does not have: the main tree at `0825974d` and the `plan/evidence/` receipts those cells point at. When the fresh `LEDGER.tsv` arrives the desk will re-run this pass against it, check the duplicate-row defect goreda reported (the four ids carrying both a `state=none` and a `state=source` row), and say so in the audit rather than working around it.
+| LEDGER line | Row | The number it names |
+| --- | --- | --- |
+| 3 | `CAP-hevc10` | `300 frames` |
+| 6 | `CAP-untagged` | `300 frames` |
+| 10 | `PROP-duration` | `16 scenarios` |
+| 62 | `CAP-device-format` | `3 sample` |
+| 68 | `CAP-source-hls` | `65 lines` |
+| 69 | `CAP-source-http` | `6 tests` |
+| 575 | `DEF-aac-seek0-redecode` | `4 codec` |
+| 576 | `DEF-mp3-seek0-redecode` | `4 codec` |
+| 577 | `DEF-opus-seek0-redecode` | `4 codec` |
+| 578 | `DEF-ac3-seek0-redecode` | `4 codec` |
+| 579 | `DEF-eac3-seek0-redecode` | `4 codec` |
+| 584 | `TEST-W-gdb-d53` | `13 test` |
+| 607 | `TEST-M2-ARCHIVE-PCM-01` | `20/20` |
+| 612 | `TEST-M2-TRANSFER-MAC-01` | `0/131057` |
+| 614 | `TEST-M2-CONTINUITY-TICK-01` | `61/4410000` |
+| 615 | `TEST-M1-CODEC-MATRIX-D3-01` | `15 codecs` |
+| 616 | `TEST-M2-HTTP-LIVE-01` | `99/96078` |
+| 625 | `TEST-M2-MARGIN-PARITY-01` | `10 scenarios` |
+| 626 | `TEST-M1-PTSDUR-PARITY-01` | `16 scenarios` |
+| 628 | `TEST-M4-MUSICMODE-PARITY-01` | `12/80` |
+| 629 | `TEST-M2-HLS-PARITY-01` | `65 lines` |
+| 630 | `TEST-M2-YTDLP-PARITY-01` | `57 scenarios` |
+| 631 | `TEST-M2-CURVE-PARITY-01` | `1145 lines` |
+| 652 | `TEST-M1-SEEK-FAMILY-RERUN-01` | `16/0` |
+| 653 | `TEST-M4-DEMUX-PARITY-01` | `5/0` |
+| 654 | `TEST-M1-MISC-TARGET-RERUN-01` | `27/0` |
+| 655 | `TEST-M1-PARITY-PIXEL-RERUN-01` | `4/4` |
+| 658 | `CAP-vt-hevc-zero-copy` | `75 frames` |
+| 659 | `CAP-vt-hevc10-zero-copy` | `300 frames` |
+| 660 | `CAP-dav1d-av1-decode` | `0/191` |
+| 664 | `CAP-ytdlp-process-source` | `57scenarios` |
+| 668 | `TEST-WT-SELECTION-SHIELD-01` | `1766/0` |
+| 669 | `TEST-PHOTON-V7-REAL-EGL-01` | `1080/1440` |
+| 672 | `TEST-PHOTON-V4-PICTURE-01` | `183/7091` |
 
-## How many rows are left
+## What is left
 
-Of 679 data rows: 23 carry a number at all, 4 of those are green with no number, and **656 rows carry no number to audit**. Of those, 67 are `linux-run` with no count marker, 51 are `source`, 3 `darwin-run`, 15 `darwin-compiled`, 3 `owner-delivered`, and 519 are `none`. The desk proposes to audit the 23 now and to report the 656 as a count with their state breakdown, rather than turn a ledger audit into a project.
+641 rows carry no number to audit at all. The desk proposes to leave them alone and report them as a count rather than turn a ledger audit into a project, as instructed. Of the whole file, 641 have nothing numeric to reproduce and 44 carry a number of some kind, of which 7 are check counts.
 
-## Update, 2026-12-11 01:34 (round 169): the file this audit will be re-run against
+## How to reproduce this classification
 
-goreda reports the fresh file comes from main `7bef2be3`, not the `0825974d` this audit names, because the gorav team deleted the four stale `state=none` rows. So the duplicate-id defect the desk was asked to name by name is fixed before the audit reaches it. When the fresh file arrives the audit will state what it finds in the file it actually receives: if the file is deduped, the audit says it found 685 data rows, zero repeated ids, `none` 510 and `source` 54, rather than describing a defect that no longer exists. A defect named after it is fixed is the same error as a number nobody can reproduce.
+The rule is mechanical and can be re-run on any later copy of the file: a row is in the counted class when its evidence cell matches `checks: <n>`, `(<n> checks)` or `ALL_CHECKS_PASS n=<n>`; it is green-with-no-number when the cell contains `ALL_CHECKS_PASS` and no count marker of any kind; it is in the other-number class when it contains a number-with-unit (frames, lines, scenarios, codecs, vectors, samples, steps) or an `a/b` ratio; everything else carries no number. No row was classified by reading a receipt, because none could be opened.
