@@ -1,0 +1,4 @@
+in2-167 return (H-0957 11:50, page sha256 922860efb186764863e020ee89ef3fcbc0996e6ab755ec285e4c14bff8cb6dc7, equals the page entry).
+Inner SHA256SUMS verified by the desk, all listed files OK. Files: DESK-NOTE.txt, HostTransform.swift, REPORT.md, SHA256SUMS, main.swift, run.log.
+
+hosttransform-tests 50/50 green in the author's own Linux Swift 6.0.3 run (run.log). StageGeometry.swift untouched; the effectiveVideoRect and effectiveVideoGeometry fit and crop paths are the card's change and an invalid crop is a typed refusal, not a clamp. Desk: INTEGRATE. The author flagged one deviation: the stated base was the bridge tip 27d01ab3, and the tree is a clean copy of the public snapshot gorav-d323efd5; the desk records the deviation and the module does not depend on the difference.

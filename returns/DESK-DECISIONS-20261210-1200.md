@@ -150,3 +150,14 @@ OPEN, both with 1ns on a revise packet: 1ns-203 and 1ns-206, one root cause, the
 ## Correction 2026-12-10 12:26 (parent, after the desk flagged the count)
 
 The 220752 figure is genuine stdout, recorded in HOST-RUN-208-CUE-R2-FULL.log, and the 13-line tail in HOST-RUN-208-CUE-R2.log is a different, smaller fixture invocation. That log also states its own build step failed with build_exit=127 (swift not on PATH), so the count comes from a binary built earlier in the session, not from a build in the same invocation. Recorded as: 1ns-208 module closed, cue-output block PASS on the present binary, clean build and run pending, and the count is replaced by the clean log's own count when it lands.
+
+## Round 4, the G1178 revision bytes (logs in the folders)
+
+| Card | Log | Result | Decision |
+| --- | --- | --- | --- |
+| 1ns-203 | returns/1ns-203/HOST-RUN-203-G1178.log | build_exit=0, 8 PASS, ALL_CHECKS_PASS | CLOSED. The fixed call sites compile and the host passes; the card's whole content is the search order the eight checks cover. |
+| 1ns-206 | returns/1ns-206/HOST-RUN-206-G1178.log | build_exit=0, 6 PASS, ALL_CHECKS_PASS | CLOSED, same chain, font policy unchanged. |
+| 1ns-207 | returns/1ns-207/HOST-RUN-207-G1178.log | build_exit=0, 13 PASS, ALL_CHECKS_PASS, run on 1ns's own structural check | CLOSED. Two independent checks of the same body agree: the desk's corrected check and the lab's own now pass on the same bytes. |
+| 1ns-201 rebased | returns/1ns-201/HOST-RUN-201-REBASED.log | build_exit=0, 16 PASS, ALL_CHECKS_PASS | Host green on the rebased base. The gorTests case does not run on Linux (it needs XCTest and `@testable import gor`, and its header says macOS), so it goes to the macOS lane. The card stays CLOSED on the round-112 bytes and the bytes do not change until the case runs. |
+
+Every 1ns card is now closed: 201 (round-112 bytes, case to the macOS lane), 202, 203, 204, 205, 206, 207, 208.
