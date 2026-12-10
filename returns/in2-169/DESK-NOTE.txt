@@ -1,0 +1,4 @@
+in2-169 return (H-0959 12:07, page sha256 e1e8e41583fe2c4bd6882a0709016ca9c22801371483939c3fe62956ed773c83, equals the page entry).
+Inner SHA256SUMS verified by the desk, all listed files OK. Files: DESK-NOTE.txt, REPORT.md, SHA256SUMS, SubtitleTrackTests.swift, SubtitleTypography.swift, run-v2.log, run-vendored.log.
+
+Same shape as in2-168: 33 PASS, 4 FAIL, and the same four .vtt rows from main's block, on a tree without vtt. Desk: INTEGRATE; closure needs the ops run on gorav main.

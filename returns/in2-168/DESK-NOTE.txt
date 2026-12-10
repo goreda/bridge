@@ -1,0 +1,4 @@
+in2-168 return (H-0958 12:02, page sha256 56f3dbd54601e3e05f8a09ca82c97c92daa5129484c13ef817a62863a9380928, equals the page entry).
+Inner SHA256SUMS verified by the desk, all listed files OK. Files: DESK-NOTE.txt, REPORT.md, SHA256SUMS, SubtitleTrackTests.swift, SubtitleTypography.swift, run-v2.log, run-vendored.log.
+
+Card cases all pass; run-v2.log gives 36 PASS and 4 FAIL, and the four FAILs are main's own .vtt block (load .vtt -> 2 cues, vtt cue times, vtt load carries no ASS data, autoload discovers .vtt sidecars). The desk verified the lab's reason: the returned product file contains no vtt support at all (grep, 0 hits), so those four rows cannot pass on any bridge-readable tree; the earlier vendored run is ALL_CHECKS_PASS. Desk: INTEGRATE the card change; the four FAILs are a base gap, and the card closes on an ops run against the gorav main tree where vtt exists.

@@ -1,0 +1,4 @@
+in2-172 return (H-0962 12:19, page sha256 2253b4345387e516b91f28fffc26623441cbb98633a2de5bad66f2faa90aa56a, equals the page entry).
+Inner SHA256SUMS verified by the desk, all listed files OK. Files: DESK-NOTE.txt, REPORT.md, SHA256SUMS, SubtitleTrackTests.swift, SubtitleTypography.swift, run-v2.log, run-vendored.log.
+
+33 PASS, 4 FAIL, the same four .vtt rows. Desk: INTEGRATE; closure needs the ops run on gorav main. The margin unit (one scaled pixel = windowHeight/720) is the author's reading of the mpv manual and is stated on the card, not verified by the desk.

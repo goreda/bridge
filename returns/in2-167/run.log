@@ -1,0 +1,110 @@
+# in2-167 run log - Linux Swift 6.0.3 (Swift version 6.0.3 (swift-6.0.3-RELEASE))
+# 2026-12-10 08:45 UTC host: linux x86_64, tree: public bridge snapshot gorav-d323efd5 clean copy
+$ swift build --scratch-path /tmp/work/in2-167/scratch --target hosttransform-tests
+warning: 'tree': found 1 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-167/tree/Sources/seek-composition-tests/README-SEEKVECTORS.md
+warning: 'tree': found 1 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-167/tree/Sources/timing-ledger-tests/ClockScenarioReplay.swift
+warning: 'tree': found 4 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-167/tree/Sources/subtitle-tests/SubtitleControllerTests.swift
+    /tmp/work/in2-167/tree/Sources/subtitle-tests/SubtitlePlanTests.swift
+    /tmp/work/in2-167/tree/Sources/subtitle-tests/SubtitleTrackTests.swift
+    /tmp/work/in2-167/tree/Sources/subtitle-tests/ASSTests.swift
+warning: 'tree': found 4 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-167/tree/Sources/subtitle-tests/SubtitleControllerTests.swift
+    /tmp/work/in2-167/tree/Sources/subtitle-tests/SubtitlePlanTests.swift
+    /tmp/work/in2-167/tree/Sources/subtitle-tests/SubtitleTrackTests.swift
+    /tmp/work/in2-167/tree/Sources/subtitle-tests/SRTTests.swift
+warning: 'tree': found 4 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-167/tree/Sources/subtitle-tests/SubtitleControllerTests.swift
+    /tmp/work/in2-167/tree/Sources/subtitle-tests/SubtitlePlanTests.swift
+    /tmp/work/in2-167/tree/Sources/subtitle-tests/SRTTests.swift
+    /tmp/work/in2-167/tree/Sources/subtitle-tests/ASSTests.swift
+warning: 'tree': found 4 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-167/tree/Sources/subtitle-tests/SubtitleControllerTests.swift
+    /tmp/work/in2-167/tree/Sources/subtitle-tests/SubtitleTrackTests.swift
+    /tmp/work/in2-167/tree/Sources/subtitle-tests/SRTTests.swift
+    /tmp/work/in2-167/tree/Sources/subtitle-tests/ASSTests.swift
+warning: 'tree': found 4 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-167/tree/Sources/subtitle-tests/SubtitlePlanTests.swift
+    /tmp/work/in2-167/tree/Sources/subtitle-tests/SubtitleTrackTests.swift
+    /tmp/work/in2-167/tree/Sources/subtitle-tests/SRTTests.swift
+    /tmp/work/in2-167/tree/Sources/subtitle-tests/ASSTests.swift
+warning: 'tree': found 2 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-167/tree/Sources/photon-sharp-tests/fixtures/photon-sharp-temporal.glsl
+    /tmp/work/in2-167/tree/Sources/photon-sharp-tests/fixtures/photon-sharp.glsl
+warning: 'tree': found 7 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-167/tree/Sources/live-control-tests/generate-vectors.py
+    /tmp/work/in2-167/tree/Sources/live-control-tests/lua-reference/run-live-control.lua
+    /tmp/work/in2-167/tree/Sources/live-control-tests/lua-reference/live-control-lua-reference.json
+    /tmp/work/in2-167/tree/Sources/live-control-tests/lua-reference/README.md
+    /tmp/work/in2-167/tree/Sources/live-control-tests/lua-reference/vendor/photon-live-control.lua
+    /tmp/work/in2-167/tree/Sources/live-control-tests/lua-reference/regenerate-reference.sh
+    /tmp/work/in2-167/tree/Sources/live-control-tests/live-control-vectors.json
+warning: 'tree': found 2 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-167/tree/Sources/hud-state-tests/hud-vectors.json
+    /tmp/work/in2-167/tree/Sources/hud-state-tests/generate-vectors.py
+warning: 'tree': found 2 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-167/tree/Sources/chrome-state-tests/chrome-vectors.json
+    /tmp/work/in2-167/tree/Sources/chrome-state-tests/generate-vectors.py
+[0/1] Planning build
+Building for debugging...
+[0/1] Write swift-version-411BFFA3241C6A41.txt
+Build of target: 'hosttransform-tests' complete! (0.69s)
+build exit: 0
+$ swift run --scratch-path /tmp/work/in2-167/scratch hosttransform-tests
+Building for debugging...
+[0/2] Write swift-version-411BFFA3241C6A41.txt
+Build of product 'hosttransform-tests' complete! (0.22s)
+PASS H1 identity accepted
+PASS H2 NaN and inf refused
+PASS H3 out of range refused, not clamped
+PASS H4 range edges accepted
+PASS H5 zoom is 2^log2Zoom
+PASS Q1 identity transform reproduces the existing aspect-fit quad exactly
+PASS Q2 zoom +1 doubles the half extents about the center
+PASS Q3 pan +0.25 moves the quad right by 0.5 NDC
+PASS Q4 pan +0.25 in y moves the quad up by 0.5 NDC
+PASS Q5 pan is applied after zoom (not scaled by it)
+PASS Q6 uv layout untouched by any transform
+PASS Q7 zoom out shrinks, extreme values stay finite
+PASS R1 identity is the aspect-fit letterbox
+PASS R2 zoom 2x about the center, rect extends past the drawable
+PASS R3 pan +x right, +y up (y down in pixels)
+PASS R4 invalid sizes give nil
+PASS X1 quad and rect agree: identity
+PASS X2 quad and rect agree: zoom + pan
+PASS X3 quad and rect agree: zoom out + negative pan
+PASS G1 geometry carries frame size, drawable size and rect
+PASS G2 geometry nil without a frame
+PASS N6 fit matches original HostTransform oracle
+PASS N6 unset is fit, not stretch
+PASS N6 fill preserves source aspect, not stretch
+PASS N6 stretch only when explicit
+PASS N6 pan is screen-space post-zoom right/up
+PASS N6 pan zoom-out has same translation
+PASS N6 crop retains aspect and exact UV
+PASS N6 asymmetric crop changes fitted aspect
+PASS N6 bad drawable refuses
+PASS N6 unknown fit refuses
+PASS N6 off HDR plan not inferred as a down-map
+PASS N6 software request not ignored
+PASS N6 relative gamut not ignored
+PASS N6 mobius refuses invented knee
+PASS N6 P12 HDR policy is shipped profile
+PASS N6 P12 DV not generic HDR mobius
+PASS F1 fill rect agrees with the quad
+PASS F2 fill rect agrees with the quad under zoom and pan
+PASS S1 stretch rect agrees with the quad
+PASS S2 stretch rect agrees with the quad under zoom and pan
+PASS C1 centered half crop rect agrees with the quad
+PASS C2 asymmetric crop over fill agrees with the quad under zoom and pan
+PASS F3 fill covers the drawable and keeps the source aspect
+PASS S3 stretch fills the drawable exactly
+PASS C3 same-aspect crop keeps the fit rect
+PASS C4 aspect-changing crop re-fits the cropped region
+PASS U1 unset is fit, no new behaviour
+PASS I1 invalid crop refuses, never clamps
+PASS G3 geometry passes fit and crop through
+hosttransform-tests: all pass
+run exit: 0
