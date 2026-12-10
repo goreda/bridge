@@ -11,7 +11,7 @@ struct ASSTests {
     static func expect(_ c: Bool, _ m: String) { if !c { failures += 1; log("FAIL \(m)") } }
 
     static func expectThrows(_ m: String, _ want: ASSParser.ParseError, _ body: String) {
-        do {
+        c215b1: do {
             _ = try ASSParser.parse(body)
             expect(false, "\(m): malformed input accepted")
         } catch let e as ASSParser.ParseError {
@@ -40,7 +40,7 @@ struct ASSTests {
 
     static func main() {
         // p1: minimal document - style table, PlayRes, dialogue cues, comment skipped.
-        do {
+        c215b2: do {
             let doc = try ASSParser.parse(sample)
             expect(doc.playResX == 384 && doc.playResY == 288, "p1: PlayRes")
             expect(doc.styles.count == 1, "p1: style count \(doc.styles.count)")
@@ -63,13 +63,13 @@ struct ASSTests {
         } catch { expect(false, "p1: threw \(error)") }
 
         // p1b: asymmetric colour vector - a BGR/RGB swap bug cannot pass.
-        do {
+        c215b3: do {
             let d = try ASSParser.parse("[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour\nStyle: Asym,Arial,20,&H80112233\n[Events]\nFormat: Layer, Start, End, Text\nDialogue: 0,0:00:01.00,0:00:02.00,x\n")
             expect(d.styles.first?.primaryColourARGB == 0x80332211, "p1b: &H80112233 -> 80332211 got \(String(d.styles.first?.primaryColourARGB ?? 0, radix: 16))")
         } catch { expect(false, "p1b: threw \(error)") }
 
         // p1c: invalid colour length (5 hex digits) refuses - style skipped, no positional misdecode.
-        do {
+        c215b4: do {
             let d = try ASSParser.parse("[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour\nStyle: Bad,Arial,20,&H12345\n[Events]\nFormat: Layer, Start, End, Text\nDialogue: 0,0:00:01.00,0:00:02.00,x\n")
             expect(d.styles.isEmpty, "p1c: 5-hex colour refused (style skipped)")
             expect(d.skippedStyles == [ASSParser.SkippedStyle(line: 3, reason: "bad colour")],
@@ -77,20 +77,20 @@ struct ASSTests {
         } catch { expect(false, "p1c: threw \(error)") }
 
         // p1d: stray "}" outside any block is preserved as text.
-        do {
+        c215b5: do {
             let d = try ASSParser.parse("[Events]\nFormat: Layer, Start, End, Text\nDialogue: 0,0:00:01.00,0:00:02.00,a}b\n")
             expect(d.cues.first?.text == "a}b", "p1d: stray } preserved got [\(d.cues.first?.text ?? "")]")
         } catch { expect(false, "p1d: threw \(error)") }
 
         // p2: a document with no override blocks reports none.
-        do {
+        c215b6: do {
             let clean = try ASSParser.parse("[Events]\nFormat: Layer, Start, End, Text\nDialogue: 0,0:00:01.00,0:00:02.00,plain\n")
             expect(clean.unsupportedOverrides.isEmpty, "p2: no overrides -> empty report")
             expect(clean.cues.count == 1, "p2: plain cue parsed")
         } catch { expect(false, "p2: threw \(error)") }
 
         // p3: unterminated override block still reported UNSUPPORTED.
-        do {
+        c215b7: do {
             let d = try ASSParser.parse("[Events]\nFormat: Layer, Start, End, Text\nDialogue: 0,0:00:01.00,0:00:02.00,tail {\\pos(3,4)\n")
             expect(d.unsupportedOverrides == [ASSParser.OverrideReport(cueIndex: 1, tags: ["\\pos"])],
                    "p3: unterminated block reported \(d.unsupportedOverrides)")
@@ -127,7 +127,7 @@ struct ASSTests {
         // 1ns-213 (CONF-global-sub-font): the configured family resolves against the
         // renderer's families with a stated fallback. Test data: the row's own value
         // ("Ackerhof-Book", mpv.conf [global] sub-font) and a made-up name.
-        do {
+        c215b8: do {
             let available = ["Ackerhof-Book", "Helvetica"]
             let r1 = ASSParser.resolveFontFamily(configured: "Ackerhof-Book", available: available, default: "Helvetica")
             expect(r1 == ASSParser.FontFamilyResolution(family: "Ackerhof-Book", reason: .matched), "F213-1 exact match wins")
@@ -143,18 +143,18 @@ struct ASSTests {
         // 1ns-214 (CONF-global-sub-color): mpv's r/g/b/a colour syntax parses into the
         // module's ONE colour type with typed refusals; both conversions with ASS
         // AARRGGBB; tolerance is half the 8-bit ASS channel step (1/510).
-        do {
-            guard case .failure(.empty) = SubtitleColour.parseMpv("") else { expect(false, "C214-1a"); break }
-            guard case .failure(.wrongComponentCount(3)) = SubtitleColour.parseMpv("1/2/3") else { expect(false, "C214-1b"); break }
-            guard case .failure(.wrongComponentCount(5)) = SubtitleColour.parseMpv("0.1/0.2/0.3/0.4/0.5") else { expect(false, "C214-1c"); break }
-            guard case .failure(.nonNumeric(2)) = SubtitleColour.parseMpv("0.5/x/0.5/1") else { expect(false, "C214-1d"); break }
-            guard case .failure(.nonFinite(2)) = SubtitleColour.parseMpv("0.5/nan/0.5/1") else { expect(false, "C214-1e"); break }
-            guard case .failure(.nonFinite(4)) = SubtitleColour.parseMpv("0.5/0.5/0.5/inf") else { expect(false, "C214-1f"); break }
-            guard case .failure(.outOfRange(1)) = SubtitleColour.parseMpv("1.2/0/0/1") else { expect(false, "C214-1g"); break }
-            guard case .failure(.outOfRange(3)) = SubtitleColour.parseMpv("0/0/-0.1/1") else { expect(false, "C214-1h"); break }
+        c215b9: do {
+            guard case .failure(.empty) = SubtitleColour.parseMpv("") else { expect(false, "C214-1a"); break c215b9 }
+            guard case .failure(.wrongComponentCount(3)) = SubtitleColour.parseMpv("1/2/3") else { expect(false, "C214-1b"); break c215b9 }
+            guard case .failure(.wrongComponentCount(5)) = SubtitleColour.parseMpv("0.1/0.2/0.3/0.4/0.5") else { expect(false, "C214-1c"); break c215b9 }
+            guard case .failure(.nonNumeric(2)) = SubtitleColour.parseMpv("0.5/x/0.5/1") else { expect(false, "C214-1d"); break c215b9 }
+            guard case .failure(.nonFinite(2)) = SubtitleColour.parseMpv("0.5/nan/0.5/1") else { expect(false, "C214-1e"); break c215b9 }
+            guard case .failure(.nonFinite(4)) = SubtitleColour.parseMpv("0.5/0.5/0.5/inf") else { expect(false, "C214-1f"); break c215b9 }
+            guard case .failure(.outOfRange(1)) = SubtitleColour.parseMpv("1.2/0/0/1") else { expect(false, "C214-1g"); break c215b9 }
+            guard case .failure(.outOfRange(3)) = SubtitleColour.parseMpv("0/0/-0.1/1") else { expect(false, "C214-1h"); break c215b9 }
             expect(true, "C214-1 typed refusals")
 
-            guard case .success(let rowColour) = SubtitleColour.parseMpv("0.85/0.8/0.75/0.95") else { expect(false, "C214-2a"); break }
+            guard case .success(let rowColour) = SubtitleColour.parseMpv("0.85/0.8/0.75/0.95") else { expect(false, "C214-2a"); break c215b9 }
             expect(rowColour == SubtitleColour(r: 0.85, g: 0.8, b: 0.75, a: 0.95), "C214-2 the row's value parses to its four channels")
             expect(rowColour.a == 0.95, "C214-3 the alpha channel is parsed and preserved")
 
@@ -169,7 +169,7 @@ struct ASSTests {
                 "C214-5 round trip within half the 8-bit channel step")
 
             // Same colour in both encodings produces the same value.
-            do {
+            c215b10: do {
                 let doc = try ASSParser.parse("[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour\nStyle: Default,Font,16,&H0DBFCCD9\n[Events]\nFormat: Layer, Start, End, Text\nDialogue: 0,0:00:01.00,0:00:02.00,x\n")
                 expect(doc.styles.count == 1, "C214-6a style parsed")
                 let fromASS = SubtitleColour(argb: doc.styles[0].primaryColourARGB)
@@ -181,7 +181,7 @@ struct ASSTests {
 
         // 1ns-215 (CONF-global-sub-border-color): the style value type gains a border
         // colour in 214's ONE colour type; resolution reports the source.
-        do {
+        c215b11: do {
             let withBorder = try ASSParser.parse("[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, OutlineColour\nStyle: Default,Font,16,&H00FFFFFF,&H0DBFCCD9\n[Events]\nFormat: Layer, Start, End, Text\nDialogue: 0,0:00:01.00,0:00:02.00,x\n")
             expect(withBorder.styles.count == 1, "B215-1a")
             let stB = withBorder.styles[0]
@@ -191,17 +191,17 @@ struct ASSTests {
                 expect(abs(bc.r - 0.85) <= tol && abs(bc.g - 0.8) <= tol && abs(bc.b - 0.75) <= tol && abs(bc.a - 0.95) <= tol,
                     "B215-2 border colour decoded via 214's ASS conversion")
             }
-            guard case .success(let r1) = ASSParser.resolveBorderColour(style: stB, configured: "garbage") else { expect(false, "B215-3a"); break }
+            guard case .success(let r1) = ASSParser.resolveBorderColour(style: stB, configured: "garbage") else { expect(false, "B215-3a"); break c215b11 }
             expect(r1.source == .styleProvided && r1.colour == stB.borderColour, "B215-3 style-provided wins and the configured value is not even parsed")
 
             let noBorder = try ASSParser.parse("[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour\nStyle: Default,Font,16,&H00FFFFFF\n[Events]\nFormat: Layer, Start, End, Text\nDialogue: 0,0:00:01.00,0:00:02.00,x\n")
             let stN = noBorder.styles[0]
             expect(stN.borderColour == nil, "B215-4 style without OutlineColour carries no border colour")
-            guard case .success(let r2) = ASSParser.resolveBorderColour(style: stN, configured: "0.25/0.2/0.15/0.9") else { expect(false, "B215-5a"); break }
+            guard case .success(let r2) = ASSParser.resolveBorderColour(style: stN, configured: "0.25/0.2/0.15/0.9") else { expect(false, "B215-5a"); break c215b11 }
             expect(r2.source == .configuredDefault
                 && r2.colour == SubtitleColour(r: 0.25, g: 0.2, b: 0.15, a: 0.9),
                 "B215-5 the row default is used when the style carries none, source reported")
-            guard case .failure(.wrongComponentCount(2)) = ASSParser.resolveBorderColour(style: stN, configured: "0.1/0.2") else { expect(false, "B215-6a"); break }
+            guard case .failure(.wrongComponentCount(2)) = ASSParser.resolveBorderColour(style: stN, configured: "0.1/0.2") else { expect(false, "B215-6a"); break c215b11 }
             expect(true, "B215-6 refusals are the parser's own (MpvColourRefusal) and pass through")
         } catch { expect(false, "B215-0 threw \(error)") }
 

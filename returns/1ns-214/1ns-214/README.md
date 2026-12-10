@@ -30,3 +30,13 @@ Swift 6.0.3; goreda or in2 runs it.
 
 secret scan: clean (originals preserved at /tmp/secret-scan-1ns-214.txt).
 No private tree paths; module/symbol names only. Not pushed.
+
+REVISION (2026-12-11 00:18 desk run, round 155): card defect fixed. The
+ops run on goreda/gorav main 5d90e4a7 (Linux Swift 6.0.3) rejected this
+card's ASSTests.swift at compile time ("unlabeled 'break' is only allowed
+inside a loop or switch", first errors at :147, :148, :149, :200, :204).
+Every do-block in the test file now carries a label and every break names
+its block; the sed-roundtrip diff against the rejected file shows ONLY the
+labels added, no semantic change. Product code untouched, as the desk
+recorded. Run stays NOT_RUN here (no toolchain); the labelled file is the
+re-send for the ops batch route.

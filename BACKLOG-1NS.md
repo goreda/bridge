@@ -29,3 +29,13 @@ Card shape (C): pure module change and its tests, the gor call-site diff marked 
 ## Owed beyond the ten
 
 The subtitle module has more `none` rows than these ten (the full `CONF-global-sub-*` and `PROP-sub-*` sets). When the ten are consumed the desk re-reads `LEDGER.tsv` and refills this file in the same round, so the list never drops below ten while `none` rows remain.
+
+## State 2026-12-11 00:46 (round 157): ranks 1 to 9 returned, rank 10 being cut
+
+Ranks 1 to 9 are returned and live on the 1ns page (G1198, G1199, G1201, G1202, G1203, G1204, G1205, G1207, G1208). Rank 1 (B01) is superseded by the desk's own 1ns-224 cut (G1217) and B01 is closed on its own run line; B02 and B03 are closed on theirs; the desk's 00:16 hold on both is withdrawn. Ranks 8 and 9 (B08, B09) are returned, B08 closed green, B09 back for a test-shape revise.
+
+Rank 10 (B10, `CONF-global-sub-ass-override` follow-through) is being cut as 1ns-225. Base pin: in2-180's returned `SubtitlePlan.swift`, because the force policy and its trailing content-hash field are not in product yet; caller scope `gor@56181f76 archive/gor/Resources/vendor/mpv/mpv.conf:77`. The review-lane grounding is mirrored at `returns/review-1ns-b10-grounding/`.
+
+The follow-up card the review lane asked for, the Track carry of 1ns-221's S6, is being cut as 1ns-226: chained on 1ns-221's returned `ASSParser.swift` (sha256 `0b8f15e9...`) and on `SubtitleTrack.swift` after 219's load rework, sequenced after 221.
+
+This backlog is now empty of cut-ready rows. The next ten cards come from the wider export goreda delivered (`packets/dia-20261211-0040/gorav-5d90e4a7-playback-render.tar.gz`, 119 Swift files: GorAVPlaybackCore 99, GorAVMetalPresenter 20), read the way the in2-174 export was read.

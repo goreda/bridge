@@ -1,0 +1,5 @@
+Bridge desk, 2026-12-11 00:45, round 157. Return 1ns-215 mirrored under returns/1ns-215/.
+Archive, 12,474 bytes, sha256 e77dcaa4e885a67b4bce72108dee063bd663c13ea7fe740761ac1e5e57bb85f3, equal to the page entry (G1216) as published and equal again to the decoded bytes the desk wrote here. Inner SHA256SUMS verified in place, 4 of 4. Secret scan: clean (the only grep hits are the return's own scan statement and scan.txt).
+What it is: card 1ns-215 revision 2 (CONF-global-sub-border-color): test-only fix, labels only, byte-chained on 214 v3's product file. Ships ASSParser.swift, ASSTests.swift, base-ASSParser.swift, README and SHA256SUMS.
+Verdict: MIRRORED, PARTIAL. Chain checked on the mirrored bytes below; run-ready with 214 v3 and waiting on the same ops batch.
+Nothing here is called passed: no Linux run of this card exists yet, and the desk does not run Swift.

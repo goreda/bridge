@@ -1,0 +1,181 @@
+$ python3 scripts/check-decls.py --missing --root . --scratch /tmp/check-decls-scratch --state /tmp/check-decls-state.json (macOS-only target GorAVMacShell gained a use of UndefinedMutationType( which is never declared; the target is skipped from building on Linux, so the mac-only heuristic is the check)
+MISSING-BUILD AudioMasterScheduler: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target AudioMasterScheduler"
+MISSING-BUILD AudioPacingTests: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target AudioPacingTests"
+MISSING-BUILD BridgeDemux: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target BridgeDemux"
+MISSING-BUILD BridgeVTDecode: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target BridgeVTDecode"
+MISSING-BUILD CFFmpeg: NOT BUILT (NOT APPLICABLE: systemLibrary target, no Swift module to build)
+MISSING-BUILD DecodeHeartbeatTests: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target DecodeHeartbeatTests"
+MISSING-BUILD EmbeddedPreparedShotTests: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target EmbeddedPreparedShotTests"
+MISSING-BUILD EngineContractTests: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target EngineContractTests"
+MISSING-BUILD GorAVAudioClock: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target GorAVAudioClock"
+MISSING-BUILD GorAVAudioClockSwift: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target GorAVAudioClockSwift"
+MISSING-BUILD GorAVAudioClockTests: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target GorAVAudioClockTests"
+MISSING-BUILD GorAVCAtomics: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target GorAVCAtomics"
+MISSING-BUILD GorAVCore: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target GorAVCore"
+MISSING-BUILD GorAVDVRPU: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target GorAVDVRPU"
+MISSING-BUILD GorAVDolbyVision: NOT BUILT (missing FFmpeg headers on Linux)
+MISSING-BUILD GorAVEmbeddedShell: NOT BUILT (missing FFmpeg headers on Linux)
+MISSING-BUILD GorAVFFmpegAdapter: NOT BUILT (missing FFmpeg headers on Linux)
+MISSING-BUILD GorAVMacShell: NOT BUILT (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING-BUILD GorAVMetalPresenter: NOT BUILT (dependency GorAVMacShell not built (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux)))
+MISSING-BUILD GorAVNativeProbeKit: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target GorAVNativeProbeKit"
+MISSING-BUILD GorAVPlaybackCore: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target GorAVPlaybackCore"
+MISSING-BUILD GorAVSeekComposition: NOT BUILT (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING-BUILD GorAVSubtitles: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target GorAVSubtitles"
+MISSING-BUILD J3AudioControlTests: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target J3AudioControlTests"
+MISSING-BUILD PhotonPresenterProducerTests: NOT BUILT (dependency GorAVMetalPresenter not built (dependency GorAVMacShell not built (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))))
+MISSING-BUILD PlayerControlPlaneTests: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target PlayerControlPlaneTests"
+MISSING-BUILD PreparedVideoSwapTests: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target PreparedVideoSwapTests"
+MISSING-BUILD ReadinessAnchorTests: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target ReadinessAnchorTests"
+MISSING-BUILD StereoLookNativeContract: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target StereoLookNativeContract"
+MISSING-BUILD active-media-inventory-tests: NOT BUILT (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING-BUILD active-transport-tests: NOT BUILT (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING-BUILD admission-tests: NOT BUILT (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING-BUILD adversarial-seek-tests: NOT BUILT (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING-BUILD audio-baseline-tests: NOT BUILT (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING-BUILD audio-continuity-tests: NOT BUILT (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING-BUILD audio-delay-tests: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target audio-delay-tests"
+MISSING-BUILD audio-interrupt-tests: NOT BUILT (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING-BUILD audio-refusal-tests: NOT BUILT (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING-BUILD audio-seek-tests: NOT BUILT (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING-BUILD audio-test: NOT BUILT (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING-BUILD avsync-golden-tests: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target avsync-golden-tests"
+MISSING-BUILD b-gate-tests: NOT BUILT (dependency GorAVEmbeddedShell not built (missing FFmpeg headers on Linux))
+MISSING-BUILD chrome-state-tests: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target chrome-state-tests"
+MISSING-BUILD codec-decode-matrix-tests: NOT BUILT (dependency GorAVSeekComposition not built (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux)))
+MISSING-BUILD coexist-test: NOT BUILT (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING-BUILD color-stage-tests: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target color-stage-tests"
+MISSING-BUILD controlbus-tests: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target controlbus-tests"
+MISSING-BUILD core-seek-tests: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target core-seek-tests"
+MISSING-BUILD crop-tests: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target crop-tests"
+MISSING-BUILD cue-output-tests: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target cue-output-tests"
+MISSING-BUILD decoder-inventory-tests: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target decoder-inventory-tests"
+MISSING-BUILD decoder-lifetime-tests: NOT BUILT (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING-BUILD demux-parity-tests: NOT BUILT (missing FFmpeg headers on Linux)
+MISSING-BUILD dovi-fuzz: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target dovi-fuzz"
+MISSING-BUILD dovi-hdrtest: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target dovi-hdrtest"
+MISSING-BUILD dovi-selftest: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target dovi-selftest"
+MISSING-BUILD dovi-vectest: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target dovi-vectest"
+MISSING-BUILD e1-headless-tests: NOT BUILT (dependency GorAVMetalPresenter not built (dependency GorAVMacShell not built (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))))
+MISSING-BUILD e1-shapes-tests: NOT BUILT (dependency GorAVEmbeddedShell not built (missing FFmpeg headers on Linux))
+MISSING-BUILD e1-vt-live-gate: NOT BUILT (dependency GorAVMetalPresenter not built (dependency GorAVMacShell not built (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))))
+MISSING-BUILD frame-dump: NOT BUILT (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING-BUILD frame-lease-tests: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target frame-lease-tests"
+MISSING-BUILD frame-tap-tests: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target frame-tap-tests"
+MISSING-BUILD gorav-first-frame: NOT BUILT (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING-BUILD gorav-metal-check: NOT BUILT (dependency GorAVMacShell not built (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux)))
+MISSING-BUILD gorav-play: NOT BUILT (dependency GorAVMetalPresenter not built (dependency GorAVMacShell not built (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))))
+MISSING-BUILD gorav-probe: NOT BUILT (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING-BUILD gorav-sink-check: NOT BUILT (dependency GorAVMacShell not built (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux)))
+MISSING-BUILD hdr-presenter-tests: NOT BUILT (dependency GorAVMetalPresenter not built (dependency GorAVMacShell not built (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))))
+MISSING-BUILD hosttransform-tests: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target hosttransform-tests"
+MISSING-BUILD hud-state-tests: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target hud-state-tests"
+MISSING-BUILD isolation-test: NOT BUILT (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING-BUILD k9-adversarial: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target k9-adversarial"
+MISSING-BUILD l3-convert-matrix-tests: NOT BUILT (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING-BUILD l4-hwdecode-tests: NOT BUILT (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING-BUILD live-control-tests: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target live-control-tests"
+MISSING-BUILD media-inventory-tests: NOT BUILT (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING-BUILD n6-native-tests: NOT BUILT (dependency GorAVMetalPresenter not built (dependency GorAVMacShell not built (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))))
+MISSING-BUILD observation-tests: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target observation-tests"
+MISSING-BUILD open-intent-dispatch-tests: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target open-intent-dispatch-tests"
+MISSING-BUILD open-url-tests: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target open-url-tests"
+MISSING-BUILD parity-pixel-tests: NOT BUILT (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING-BUILD pause-resume-tests: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target pause-resume-tests"
+MISSING-BUILD photon-admission-tests: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target photon-admission-tests"
+MISSING-BUILD photon-measurement-tests: NOT BUILT (dependency GorAVMetalPresenter not built (dependency GorAVMacShell not built (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))))
+MISSING-BUILD photon-sharp-tests: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target photon-sharp-tests"
+MISSING-BUILD playback-test: NOT BUILT (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING-BUILD prepared-shot-tests: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target prepared-shot-tests"
+MISSING-BUILD race-witness-tests: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target race-witness-tests"
+MISSING-BUILD real-seek-tests: NOT BUILT (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING-BUILD refusal-tests: NOT BUILT (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING-BUILD remote-source-tests: NOT BUILT (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING-BUILD render-graph-tests: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target render-graph-tests"
+MISSING-BUILD seek-composition-tests: NOT BUILT (dependency GorAVSeekComposition not built (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux)))
+MISSING-BUILD seek-contract-tests: NOT BUILT (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING-BUILD seek-pacing-tests: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target seek-pacing-tests"
+MISSING-BUILD seek-restart-probe: NOT BUILT (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING-BUILD seek-ring-reset-tests: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target seek-ring-reset-tests"
+MISSING-BUILD seek-test: NOT BUILT (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING-BUILD session-venue-tests: NOT BUILT (dependency GorAVEmbeddedShell not built (missing FFmpeg headers on Linux))
+MISSING-BUILD shell-mac-test: NOT BUILT (dependency GorAVMacShell not built (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux)))
+MISSING-BUILD shell-seek-bridge-tests: NOT BUILT (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING-BUILD subtitle-ass-tests: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target subtitle-ass-tests"
+MISSING-BUILD subtitle-controller-tests: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target subtitle-controller-tests"
+MISSING-BUILD subtitle-plan-tests: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target subtitle-plan-tests"
+MISSING-BUILD subtitle-srt-tests: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target subtitle-srt-tests"
+MISSING-BUILD subtitle-track-tests: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target subtitle-track-tests"
+MISSING-BUILD timepos-tests: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target timepos-tests"
+MISSING-BUILD timepos-vector-tests: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target timepos-vector-tests"
+MISSING-BUILD timing-ledger-tests: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target timing-ledger-tests"
+MISSING-BUILD trace-dump: NOT BUILT (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING-BUILD transport-vector-tests: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target transport-vector-tests"
+MISSING-BUILD uniform-packing-tests: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target uniform-packing-tests"
+MISSING-BUILD untagged-color-tests: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target untagged-color-tests"
+MISSING-BUILD video-refusal-tests: NOT BUILT (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING-BUILD video-remote-open-tests: NOT BUILT (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING-BUILD vt-producer-tests: NOT BUILT (dependency GorAVMetalPresenter not built (dependency GorAVMacShell not built (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))))
+MISSING-BUILD vt-public-producer-tests: NOT BUILT (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING-BUILD vtt-parser-tests: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target vtt-parser-tests"
+MISSING-BUILD window-mode-tests: OK | host=modal prefix=/tmp/check-decls-scratch-mut4/modules scratch=/tmp/check-decls-scratch-mut4 cmd="swift build --scratch-path /tmp/check-decls-scratch-mut4 --target window-mode-tests"
+MISSING GorAVEmbeddedShell: NOT BUILT, heuristic scan, 0 finding(s)
+MISSING GorAVMacShell Sources/GorAVMacShell/AudioUnitSink.swift:1291: UndefinedMutationType used, never declared in tree (NOT BUILT, heuristic)
+MISSING GorAVMacShell: NOT BUILT, heuristic scan, 1 finding(s)
+MISSING GorAVMetalPresenter: NOT BUILT, heuristic scan, 0 finding(s)
+MISSING PhotonPresenterProducerTests: NOT BUILT, heuristic scan, 0 finding(s)
+MISSING b-gate-tests: NOT BUILT, heuristic scan, 0 finding(s)
+MISSING e1-headless-tests: NOT BUILT, heuristic scan, 0 finding(s)
+MISSING e1-shapes-tests: NOT BUILT, heuristic scan, 0 finding(s)
+MISSING e1-vt-live-gate: NOT BUILT, heuristic scan, 0 finding(s)
+MISSING gorav-metal-check: NOT BUILT, heuristic scan, 0 finding(s)
+MISSING gorav-play: NOT BUILT, heuristic scan, 0 finding(s)
+MISSING gorav-sink-check: NOT BUILT, heuristic scan, 0 finding(s)
+MISSING hdr-presenter-tests: NOT BUILT, heuristic scan, 0 finding(s)
+MISSING n6-native-tests: NOT BUILT, heuristic scan, 0 finding(s)
+MISSING photon-measurement-tests: NOT BUILT, heuristic scan, 0 finding(s)
+MISSING session-venue-tests: NOT BUILT, heuristic scan, 0 finding(s)
+MISSING shell-mac-test: NOT BUILT, heuristic scan, 0 finding(s)
+MISSING vt-producer-tests: NOT BUILT, heuristic scan, 0 finding(s)
+MISSING CFFmpeg: NOT BUILT, no heuristic claim (NOT APPLICABLE: systemLibrary target, no Swift module to build)
+MISSING GorAVDolbyVision: NOT BUILT, no heuristic claim (missing FFmpeg headers on Linux)
+MISSING GorAVFFmpegAdapter: NOT BUILT, no heuristic claim (missing FFmpeg headers on Linux)
+MISSING GorAVSeekComposition: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING active-media-inventory-tests: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING active-transport-tests: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING admission-tests: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING adversarial-seek-tests: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING audio-baseline-tests: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING audio-continuity-tests: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING audio-interrupt-tests: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING audio-refusal-tests: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING audio-seek-tests: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING audio-test: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING codec-decode-matrix-tests: NOT BUILT, no heuristic claim (dependency GorAVSeekComposition not built (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux)))
+MISSING coexist-test: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING decoder-lifetime-tests: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING demux-parity-tests: NOT BUILT, no heuristic claim (missing FFmpeg headers on Linux)
+MISSING frame-dump: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING gorav-first-frame: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING gorav-probe: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING isolation-test: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING l3-convert-matrix-tests: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING l4-hwdecode-tests: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING media-inventory-tests: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING parity-pixel-tests: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING playback-test: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING real-seek-tests: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING refusal-tests: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING remote-source-tests: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING seek-composition-tests: NOT BUILT, no heuristic claim (dependency GorAVSeekComposition not built (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux)))
+MISSING seek-contract-tests: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING seek-restart-probe: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING seek-test: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING shell-seek-bridge-tests: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING trace-dump: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING video-refusal-tests: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING video-remote-open-tests: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+MISSING vt-public-producer-tests: NOT BUILT, no heuristic claim (dependency GorAVFFmpegAdapter not built (missing FFmpeg headers on Linux))
+UNRESOLVED: MISSING GorAVMacShell Sources/GorAVMacShell/AudioUnitSink.swift:1291: UndefinedMutationType used, never declared in tree (NOT BUILT, heuristic)
+FAIL: 1 unresolved | MISSING 64 built, 56 not built, roots CFFmpeg, GorAVDolbyVision, GorAVEmbeddedShell +2 more
+EXIT=1

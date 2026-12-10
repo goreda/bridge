@@ -1,0 +1,7 @@
+fe001e770047e7130bd9b6b4bc14f35ff619dc28d42ebc6d9eff545fef407425  ./README.md
+aab242e93f2ad5657e6ab52d858d5089d2d9d2d59fd57948143622549268c987  ./SubtitleControllerTests.swift
+91ec58e2406668601880c4c5ce19de39e44ba426dcc5eb6234818726a71f0f96  ./SubtitleSidecarSession.swift
+4d773f099d4737c7918a9362c50f56c3ac656d158254ea1b50e808c688e7ca70  ./base-SubtitleSidecarSession.swift
+8eea4e32defcd98ef6e040efd7bdb308f1caaa6a8bbb34cb66664888d5dbd425  ./run-baseline.log
+06bfd9bcd619b7eb9ace20d39af42d6e53c73d4f28fb2694f2d7748b17e74b6c  ./run-card.log
+3b42b10ab5c2fc1c994ba1c1356cdf8c8bd768ea98e1179c4db3482a060c5ee4  ./secret-scan.log

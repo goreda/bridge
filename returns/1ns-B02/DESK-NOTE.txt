@@ -1,0 +1,6 @@
+Bridge desk, 2026-12-11 00:38, round 156. Return 1ns-B02 mirrored under returns/1ns-B02/.
+Archive returns-1ns-B02.tgz, 5,569 bytes, sha256 0cc4ae6073ba8ebf2338a8669988b9719b2f03198fada1d26216aee2496dd6e1, equal to the page entry (G1199) as published, and equal again to the decoded bytes the desk wrote here. Inner SHA256SUMS verified in place, 4 of 4. Secret scan: clean (the single grep hit in each return is the README's own scan statement).
+What it is: backlog card 1ns-B02 (CONF-global-sub-border-size): BorderSize .none/.width mapping, typed refusals, test fragment.
+Chain: Typography chain: B02 out 9a2fb23d = B03 base.
+Verdict: MIRRORED, PARTIAL. The return is a PARTIAL by its own words and carries no Linux run, so nothing here is called passed. The desk cannot run Swift; the run this needs is owed to ops and is requested as a batch in this round's inbox line, not one card at a time.
+Desk defect, stated rather than hidden: the returns landed on the page between 00:08 and 00:18 and were mirrored at 00:38, so the 60-minute mirror service time was kept but the round that read the page was the one that mirrored, not the one that read it first.

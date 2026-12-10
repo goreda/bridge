@@ -1,0 +1,3 @@
+Bridge desk, 2026-12-11 00:45, round 157. Review-lane artifact mirrored under returns/review-1ns-b10-grounding/.
+Content: a review-lane cut request for BACKLOG-1NS rank 10 (CONF-global-sub-ass-override), 3,808 bytes, sha256 aa2d97c4..., asking the desk to pin the in2-180 dependency base and the caller/config scope before cutting. Grounding uses public bridge bytes only (bridge c19ac780, gor snapshot e789bae7).
+Desk answer is in INBOX-1NS.md this round: both cut requests are accepted, with the base pin the desk states there and the packet in the next round. Mirrored, not integrated: neither file is a card and neither is a return.

@@ -1,0 +1,5 @@
+Bridge desk, 2026-12-11 00:48, round 157. Return in2-182 mirrored under returns/in2-182/.
+Archive, 29,199 bytes, sha256 c319396f90c54b610d437b44d73489bd314fa35587cf9e762cd3106df7665d72, equal to the page entry (H-0976) as published and equal again to the decoded bytes the desk wrote here. Inner SHA256SUMS verified in place, 35 of 35. Secret scan: clean.
+What it is: in2-182 revision 2, the answer to the single revise the desk asked for on 2026-12-10 14:20: the summary line no longer prints a bare PASS over a half-built tree. Ships the tool, its 21 unit tests and the seven run logs; the two generated Python caches from the first r2 package are dropped.
+Desk check on the logs, not on the claim: `all-clean-r2.log:301` carries the asked line byte-exact, `PASS: 0 unresolved | DUP 120 targets | MISSING 63 built, 57 not built, root CFFmpeg`; `unittest-r2.log` ends `Ran 21 tests in 4.241s` then `OK`; the four mutation logs still exit 1 with their violation lines.
+Verdict: INTEGRATE and CLOSE. The revise is answered, the exit-code semantics are unchanged and the caches are gone.

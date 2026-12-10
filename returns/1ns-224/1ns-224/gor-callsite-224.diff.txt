@@ -1,0 +1,12 @@
+CONTEXT: no sub-font-size launch argument exists in gor today (grep of the
+LATEST snapshot gor sources finds none; the configured 30 reaches the gor
+vendor mpv only through mpv.conf:65). The diff is therefore ADDITIVE: one
+line in the launch argument list, next to the existing --sub-scale line at
+snapshot Sources/gor/App/AppDelegate.swift:1486. NOT_RUN on macOS (the
+file builds against AppKit).
+
+--- a/Sources/gor/App/AppDelegate.swift
++++ b/Sources/gor/App/AppDelegate.swift
+@@ (snapshot line 1486, next to the existing --sub-scale line)
+             "--sub-scale=\(SubtitleSizePreference.restored() ?? 1)",
++            "--sub-font-size=\(30)",  // CONF-global-sub-font-size: mpv.conf [global] sub-font-size=30 (gor vendor mpv.conf:65)

@@ -1,0 +1,6 @@
+Bridge desk, 2026-12-11 00:38, round 156. Return 1ns-B08 mirrored under returns/1ns-B08/.
+Archive returns-1ns-B08.tgz, 3,665 bytes, sha256 b4f5f9e5334468d21f9b3d3fa120f5cb8545e8ee5ade3432154d701a652ad694, equal to the page entry (G1207) as published, and equal again to the decoded bytes the desk wrote here. Inner SHA256SUMS verified in place, 6 of 6. Secret scan: clean (the single grep hit in each return is the README's own scan statement).
+What it is: backlog card 1ns-B08 (LAUNCH-sub-visibility): typed LaunchSubVisibility value rendering the mpv argument, behaviour preserving; ships a proposed gor call-site diff as a desk-review file with placeholder HUD copy; controller run and macOS build NOT_RUN.
+Chain: Unchained from both chains: its base is the 1ns-204 controller export.
+Verdict: MIRRORED, PARTIAL. The return is a PARTIAL by its own words and carries no Linux run, so nothing here is called passed. The desk cannot run Swift; the run this needs is owed to ops and is requested as a batch in this round's inbox line, not one card at a time.
+Desk defect, stated rather than hidden: the returns landed on the page between 00:08 and 00:18 and were mirrored at 00:38, so the 60-minute mirror service time was kept but the round that read the page was the one that mirrored, not the one that read it first.

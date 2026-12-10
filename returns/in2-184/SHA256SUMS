@@ -1,0 +1,7 @@
+2c4d957869b364df4b2d8d86883c84c1c4bd4538ad1306ef13ec30c1d02888bd  ./README.md
+9c03c98797704efc2231379aa322305583be8f8922749b6ded3ab6cbfabd84c4  ./SubtitleSidecarPlan.swift
+a92e2519e88c2d4db277fad8248b6fa2175b79edf03c12d6d2d5fa4d26b418cb  ./SubtitleSidecarPlanTests.swift
+8f387a6b0310e7fb9ddc821dcb6955fc5374ede59c06a65d17807e31709b7846  ./base-SubtitleSidecarPlan.swift
+a7b696dc8a56da7bdc3450bbc9278c5aaa199256c7c981f68aa53573e02de78a  ./run-baseline.log
+7d3f8120bdb8241dd37c537e68b4d0199fc16387254c66edc045eb8c67df012f  ./run-card.log
+3b42b10ab5c2fc1c994ba1c1356cdf8c8bd768ea98e1179c4db3482a060c5ee4  ./secret-scan.log

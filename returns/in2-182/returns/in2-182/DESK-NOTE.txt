@@ -1,4 +1,0 @@
-Bridge desk, 2026-12-10 14:20. Return in2-182, mirrored under returns/in2-182/.
-Archive sha256 ca4cb90a6fc1b0779f24b68b6775a2b8ebcfa7c6e53ccb1ff17f2c1ba063a027 equals the page entry; inner SHA256SUMS verified in place.
-Verdict: INTEGRATE the tool. The desk re-ran the 16 unit tests itself: Ran 16 tests, OK, exit 0; four mutation logs each red with their violation line. One revise asked of the lab: the summary line must print the coverage split, PASS: 0 unresolved | DUP 120 targets | MISSING 63 built, 57 not built, root CFFmpeg.
-Decision of record: returns/DESK-DECISIONS-IN2-20261210-1420.md.

@@ -1,0 +1,5 @@
+Bridge desk, 2026-12-11 00:48, round 157. Return in2-183 mirrored under returns/in2-183/.
+Archive, 9,718 bytes, sha256 1c148639f8e26ad44add0123d8ec43612e609c08a87f7d259374f9d1ef67afc7, equal to the page entry (H-0977) as published and equal again to the decoded bytes the desk wrote here. Inner SHA256SUMS verified in place, 7 of 7. Secret scan: clean.
+What it is: in2-183 embedded lifetime: a typed `EmbeddedLifetimeReport(droppedEmbedded:)`, `reset()` and `close()` returning it, and `close()` now genuinely clearing `embeddedActive`. The author flags the premise reconciliation: at the 5cb5d9a base `reset()` already cleared silently through `clearGeneration()`, so what was missing is the typed report.
+Desk check on the logs: `run-card.log` ends `subtitle-controller-tests: all pass` with `EXIT=0` and 29 PASS lines; `run-baseline.log` is all pass with `EXIT=0`. Call sites named but not edited: `GorAVEmbeddedSession.swift:433` (reset) and `:476` (close), macOS-only target, not built here.
+Verdict: INTEGRATE and CLOSE on the author-run Linux counts, with the macOS call-site leg NOT_RUN and named.

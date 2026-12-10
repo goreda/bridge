@@ -1,0 +1,48 @@
+$ python3 -m unittest discover (revise r2; 16 original + 5 summary-line regression tests; swift on PATH)
+test_allowlist (test_check_decls.TestDeclParsing) ... ok
+test_parse_kinds_and_cases (test_check_decls.TestDeclParsing) ... ok
+test_split_cases (test_check_decls.TestDeclParsing) ... ok
+test_clean_fixture_passes (test_check_decls.TestDupMode) ... /tmp/work/in2-182/pkgroot/returns/in2-182/scripts/check-decls.py:319: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/work/in2-182/pkgroot/returns/in2-182/scripts/tests/fixtures/decls/clean/Package.swift' mode='r' encoding='utf-8'>
+  txt = open(p, encoding='utf-8', errors='replace').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_duplicate_dependency_line_in_package_swift (test_check_decls.TestDupMode) ... /tmp/work/in2-182/pkgroot/returns/in2-182/scripts/check-decls.py:319: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/work/in2-182/pkgroot/returns/in2-182/scripts/tests/fixtures/decls/dup-dependency/Package.swift' mode='r' encoding='utf-8'>
+  txt = open(p, encoding='utf-8', errors='replace').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_duplicate_func_signature_flagged (test_check_decls.TestDupMode) ... /tmp/work/in2-182/pkgroot/returns/in2-182/scripts/check-decls.py:319: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/work/in2-182/pkgroot/returns/in2-182/scripts/tests/fixtures/decls/dup-func/Package.swift' mode='r' encoding='utf-8'>
+  txt = open(p, encoding='utf-8', errors='replace').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_duplicate_struct_flagged_with_both_sites (test_check_decls.TestDupMode) ... /tmp/work/in2-182/pkgroot/returns/in2-182/scripts/check-decls.py:319: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/work/in2-182/pkgroot/returns/in2-182/scripts/tests/fixtures/decls/dup-struct/Package.swift' mode='r' encoding='utf-8'>
+  txt = open(p, encoding='utf-8', errors='replace').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_duplicate_target_name_in_package_swift (test_check_decls.TestDupMode) ... /tmp/work/in2-182/pkgroot/returns/in2-182/scripts/check-decls.py:319: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/work/in2-182/pkgroot/returns/in2-182/scripts/tests/fixtures/decls/dup-target/Package.swift' mode='r' encoding='utf-8'>
+  txt = open(p, encoding='utf-8', errors='replace').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_guarded_pair_is_not_a_duplicate (test_check_decls.TestDupMode) ... /tmp/work/in2-182/pkgroot/returns/in2-182/scripts/check-decls.py:319: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/work/in2-182/pkgroot/returns/in2-182/scripts/tests/fixtures/decls/guarded/Package.swift' mode='r' encoding='utf-8'>
+  txt = open(p, encoding='utf-8', errors='replace').read()
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_dup_flag_clean_exits_0 (test_check_decls.TestEndToEnd) ... ok
+test_dup_flag_dependency_violation (test_check_decls.TestEndToEnd) ... ok
+test_dup_flag_violation_exits_nonzero (test_check_decls.TestEndToEnd) ... ok
+test_guarded_fixture_exits_0 (test_check_decls.TestEndToEnd) ... ok
+test_classify_build_error (test_check_decls.TestMissingPieces) ... ok
+test_collect_all_type_names_includes_nested (test_check_decls.TestMissingPieces) ... /tmp/work/in2-182/pkgroot/returns/in2-182/scripts/check-decls.py:566: ResourceWarning: unclosed file <_io.TextIOWrapper name='/tmp/work/in2-182/pkgroot/returns/in2-182/scripts/tests/fixtures/decls/mac-missing/Sources/GorAVMetalPresenter/m.swift' mode='r' encoding='utf-8'>
+  for raw in open(f, encoding='utf-8', errors='replace'):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_mac_only_closure (test_check_decls.TestMissingPieces) ... ok
+test_all_mode_end_to_end_on_fixture (test_check_decls.TestSummaryLine) ... ok
+test_desk_line_clean_tree_shape (test_check_decls.TestSummaryLine) ... ok
+test_dup_only (test_check_decls.TestSummaryLine) ... ok
+test_missing_only_with_failures (test_check_decls.TestSummaryLine) ... ok
+test_multiple_roots_plural_and_cap (test_check_decls.TestSummaryLine) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 4.241s
+
+OK
