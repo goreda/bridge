@@ -127,3 +127,22 @@ The corrected check is written as returns/1ns-207/main-corrected.swift and the r
 ## Desk rule recorded 2026-12-10 12:21 (parent)
 
 A defect is not written against the product without evidence that the product produced it. And the host-versus-product call is written with the log line it rests on, never as "probably the host".
+
+## Round 2 and round 3 runs, cited by file
+
+The logs are in the folders now, so the relayed lines above are replaced by these citations.
+
+| Card | Log and result | Decision |
+| --- | --- | --- |
+| 1ns-204 | HOST-RUN-204-R2.log: 11 PASS, ALL_CHECKS_PASS, run_exit=0. HOST-RUN-204-TESTS-R2.log: 38 PASS, ALL_CHECKS_PASS, run_exit=0 | CLOSED, module and test block |
+| 1ns-205 | HOST-RUN-205-R2.log: 8 PASS, ALL_CHECKS_PASS, run_exit=0. HOST-RUN-205-TESTS-R2.log: 35 PASS, ALL_CHECKS_PASS, run_exit=0 | CLOSED, module and test block |
+| 1ns-207 | HOST-RUN-207-CORRECTED.log: build_exit=0, 13 PASS, ALL_CHECKS_PASS, run_exit=0, body = the rebased Fenwick OverlapIndex body, product file untouched by the correction | CLOSED. The desk's host reading is confirmed: with the check comparing index and field instead of NaN equality, the same bytes pass every check |
+| 1ns-208 | HOST-RUN-208-CUE-R2.log: build_exit=0, run_exit=0, no FAIL line; sidecar-fixture-rows 26 PASS, cue-batch-fixture-rows 46 PASS, cue-output-tests 304 PASS | CLOSED, module and block |
+
+One discrepancy kept on the record: the commit message for the 208 logs and the parent's relay say 220752 PASS, and that number appears in no log file in the tree (grep over returns/ finds nothing). The file itself is an output tail of 13 lines, so the desk cites the three counts it can read and treats the 220752 total as relayed, not as verified here.
+
+## Card state after the runs
+
+CLOSED: 1ns-201 (round-112 bytes, 16 of 16), 1ns-202 (8 of 8), 1ns-204 (11 of 11 and 38 test checks), 1ns-205 (8 of 8 and 35 test checks), 1ns-207 (13 of 13 on the rebased body), 1ns-208 (11 of 11 and the cue-output block).
+OPEN, both with 1ns on a revise packet: 1ns-203 and 1ns-206, one root cause, the two joinedPath call sites.
+1ns-201 stays closed on the round-112 bytes; the r2-201 archive's entry is still unread.
