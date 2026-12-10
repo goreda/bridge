@@ -1,0 +1,5 @@
+1ns-228, Linux Swift 6.0.3, RUN-COMMAND.md invocation
+BASE RUN: base-ASSParser.swift 855f9574, test ASSTests.swift 851c7d30, shape A
+  result: compile rc=1, RED, cannot find 'SubtitleColour' in scope at :148, :149, :150
+CARD RUN: ASSParser.swift 094c5019, same test
+  result: compile rc=0, run rc=0, ALL_CHECKS_PASS n=42  -> COUNTED, PASS, expected 42

@@ -1,0 +1,87 @@
+/tmp/bridge/returns/1ns-223/v2/1ns-223/SubtitleTrackTests.swift:126:27: error: type 'SubtitleCue' has no member 'timingRefusal'
+124 |         // track consumer's side. The Track.skippedCues visibility assertions need the
+125 |         // named SubtitleTrack edit and are NOT_RUN here; see README.
+126 |         check(SubtitleCue.timingRefusal(startSeconds: 4.0, endSeconds: 4.0) == .zeroLength,
+    |                           `- error: type 'SubtitleCue' has no member 'timingRefusal'
+127 |               "I1t zero-length refused as zero-length")
+128 |         check(SubtitleCue.timingRefusal(startSeconds: 6.0, endSeconds: 4.0) == .negativeLength,
+
+/tmp/bridge/returns/1ns-223/v2/1ns-223/SubtitleTrackTests.swift:128:27: error: type 'SubtitleCue' has no member 'timingRefusal'
+126 |         check(SubtitleCue.timingRefusal(startSeconds: 4.0, endSeconds: 4.0) == .zeroLength,
+127 |               "I1t zero-length refused as zero-length")
+128 |         check(SubtitleCue.timingRefusal(startSeconds: 6.0, endSeconds: 4.0) == .negativeLength,
+    |                           `- error: type 'SubtitleCue' has no member 'timingRefusal'
+129 |               "I2t negative-length refused as negative-length")
+130 |         check(SubtitleCue.timingRefusal(startSeconds: 4.0, endSeconds: 6.0) == nil,
+
+/tmp/bridge/returns/1ns-223/v2/1ns-223/SubtitleTrackTests.swift:130:27: error: type 'SubtitleCue' has no member 'timingRefusal'
+128 |         check(SubtitleCue.timingRefusal(startSeconds: 6.0, endSeconds: 4.0) == .negativeLength,
+129 |               "I2t negative-length refused as negative-length")
+130 |         check(SubtitleCue.timingRefusal(startSeconds: 4.0, endSeconds: 6.0) == nil,
+    |                           `- error: type 'SubtitleCue' has no member 'timingRefusal'
+131 |               "I3t normal timing accepted")
+132 |         check(SkippedCue(index: 7, reason: .zeroLength) == SkippedCue(index: 7, reason: .zeroLength)
+
+/tmp/bridge/returns/1ns-223/v2/1ns-223/SubtitleTrackTests.swift:132:15: error: cannot find 'SkippedCue' in scope
+130 |         check(SubtitleCue.timingRefusal(startSeconds: 4.0, endSeconds: 6.0) == nil,
+131 |               "I3t normal timing accepted")
+132 |         check(SkippedCue(index: 7, reason: .zeroLength) == SkippedCue(index: 7, reason: .zeroLength)
+    |               `- error: cannot find 'SkippedCue' in scope
+133 |               && SkippedCue(index: 7, reason: .zeroLength) != SkippedCue(index: 7, reason: .negativeLength),
+134 |               "I4t the load-path record keeps index and reason distinct")
+
+/tmp/bridge/returns/1ns-223/v2/1ns-223/SubtitleTrackTests.swift:132:60: error: cannot find 'SkippedCue' in scope
+130 |         check(SubtitleCue.timingRefusal(startSeconds: 4.0, endSeconds: 6.0) == nil,
+131 |               "I3t normal timing accepted")
+132 |         check(SkippedCue(index: 7, reason: .zeroLength) == SkippedCue(index: 7, reason: .zeroLength)
+    |                                                            `- error: cannot find 'SkippedCue' in scope
+133 |               && SkippedCue(index: 7, reason: .zeroLength) != SkippedCue(index: 7, reason: .negativeLength),
+134 |               "I4t the load-path record keeps index and reason distinct")
+
+/tmp/bridge/returns/1ns-223/v2/1ns-223/SubtitleTrackTests.swift:133:18: error: cannot find 'SkippedCue' in scope
+131 |               "I3t normal timing accepted")
+132 |         check(SkippedCue(index: 7, reason: .zeroLength) == SkippedCue(index: 7, reason: .zeroLength)
+133 |               && SkippedCue(index: 7, reason: .zeroLength) != SkippedCue(index: 7, reason: .negativeLength),
+    |                  `- error: cannot find 'SkippedCue' in scope
+134 |               "I4t the load-path record keeps index and reason distinct")
+135 | 
+
+/tmp/bridge/returns/1ns-223/v2/1ns-223/SubtitleTrackTests.swift:133:63: error: cannot find 'SkippedCue' in scope
+131 |               "I3t normal timing accepted")
+132 |         check(SkippedCue(index: 7, reason: .zeroLength) == SkippedCue(index: 7, reason: .zeroLength)
+133 |               && SkippedCue(index: 7, reason: .zeroLength) != SkippedCue(index: 7, reason: .negativeLength),
+    |                                                               `- error: cannot find 'SkippedCue' in scope
+134 |               "I4t the load-path record keeps index and reason distinct")
+135 | 
+
+/tmp/bridge/returns/1ns-223/v2/1ns-223/SubtitleTrackTests.swift:132:45: error: cannot infer contextual base in reference to member 'zeroLength'
+130 |         check(SubtitleCue.timingRefusal(startSeconds: 4.0, endSeconds: 6.0) == nil,
+131 |               "I3t normal timing accepted")
+132 |         check(SkippedCue(index: 7, reason: .zeroLength) == SkippedCue(index: 7, reason: .zeroLength)
+    |                                             `- error: cannot infer contextual base in reference to member 'zeroLength'
+133 |               && SkippedCue(index: 7, reason: .zeroLength) != SkippedCue(index: 7, reason: .negativeLength),
+134 |               "I4t the load-path record keeps index and reason distinct")
+
+/tmp/bridge/returns/1ns-223/v2/1ns-223/SubtitleTrackTests.swift:132:90: error: cannot infer contextual base in reference to member 'zeroLength'
+130 |         check(SubtitleCue.timingRefusal(startSeconds: 4.0, endSeconds: 6.0) == nil,
+131 |               "I3t normal timing accepted")
+132 |         check(SkippedCue(index: 7, reason: .zeroLength) == SkippedCue(index: 7, reason: .zeroLength)
+    |                                                                                          `- error: cannot infer contextual base in reference to member 'zeroLength'
+133 |               && SkippedCue(index: 7, reason: .zeroLength) != SkippedCue(index: 7, reason: .negativeLength),
+134 |               "I4t the load-path record keeps index and reason distinct")
+
+/tmp/bridge/returns/1ns-223/v2/1ns-223/SubtitleTrackTests.swift:133:48: error: cannot infer contextual base in reference to member 'zeroLength'
+131 |               "I3t normal timing accepted")
+132 |         check(SkippedCue(index: 7, reason: .zeroLength) == SkippedCue(index: 7, reason: .zeroLength)
+133 |               && SkippedCue(index: 7, reason: .zeroLength) != SkippedCue(index: 7, reason: .negativeLength),
+    |                                                `- error: cannot infer contextual base in reference to member 'zeroLength'
+134 |               "I4t the load-path record keeps index and reason distinct")
+135 | 
+
+/tmp/bridge/returns/1ns-223/v2/1ns-223/SubtitleTrackTests.swift:133:93: error: cannot infer contextual base in reference to member 'negativeLength'
+131 |               "I3t normal timing accepted")
+132 |         check(SkippedCue(index: 7, reason: .zeroLength) == SkippedCue(index: 7, reason: .zeroLength)
+133 |               && SkippedCue(index: 7, reason: .zeroLength) != SkippedCue(index: 7, reason: .negativeLength),
+    |                                                                                             `- error: cannot infer contextual base in reference to member 'negativeLength'
+134 |               "I4t the load-path record keeps index and reason distinct")
+135 | 

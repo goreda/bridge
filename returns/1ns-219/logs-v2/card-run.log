@@ -1,0 +1,40 @@
+PASS: load .srt -> 2 cues
+PASS: srt load carries no PlayRes
+PASS: srt cue times
+PASS: load .ass -> 1 cue + 1 style
+PASS: ass load carries PlayRes through loader
+PASS: ass \N -> break
+PASS: ass override surfaced UNSUPPORTED
+PASS: load .vtt -> 2 cues
+PASS: vtt cue times
+PASS: vtt load carries no ASS data
+PASS: bad vtt refused (typed VTTError, not silent)
+PASS: autoload discovers .vtt sidecars
+PASS: unknown ext refused
+PASS: missing file refused
+PASS: clean schedule no issues
+PASS: before first cue -> nil
+PASS: inside first cue
+PASS: end is exclusive
+PASS: gap between cues -> nil
+PASS: inside second cue
+PASS: after last cue -> nil
+PASS: out-of-order flagged
+PASS: overlap flagged (non-adjacent earlier cue)
+PASS: overlap -> latest-starting cue wins
+PASS: unordered input: latest-starting wins
+PASS: non-adjacent overlap flagged
+PASS: adjacent overlap still flagged
+PASS: loader carries skippedStyles [GorAVSubtitles.ASSParser.SkippedStyle(line: 3, reason: "bad colour")]
+PASS: loader: bad style not adopted
+PASS: D1 plain utf-8 decodes
+PASS: D2 utf-8 BOM honoured and stripped
+PASS: D3 utf-16le BOM wins over the codepage
+PASS: D4 utf-16be BOM wins over the codepage
+PASS: D5 windows-1254 Turkish decodes with the codepage
+PASS: D5b undefined windows-1254 byte refuses, naming the codepage
+PASS: D6 undecodable lists the encodings tried in order
+PASS: D6b BOM first, then the codepage, in order
+PASS: D7 missing path still unreadable
+PASS: D8 existing utf-8 fixture byte-identical through decode seam
+ALL_CHECKS_PASS

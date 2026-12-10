@@ -1,0 +1,5 @@
+1ns-219 v2, Linux Swift 6.0.3, RUN-COMMAND.md invocation
+BASE RUN: base-SubtitleTrack.swift, test SubtitleTrackTests.swift 064241c5, shape A
+  result: compile rc=1, RED, type 'SubtitleTrack' has no member 'decode' at :145, :149, :154
+CARD RUN: SubtitleTrack.swift, same test
+  result: compile rc=0, run rc=0, bare ALL_CHECKS_PASS with no n=, 39 PASS lines  -> NOT COUNTED, run passed
