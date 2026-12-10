@@ -607,3 +607,28 @@ Three cards cut, all on `HostTransform.swift` sha256 `7d9e3f3f...`, each header 
 `CONF-global-blend-subtitles` became a design order with the smallest seam named; `CONF-global-embeddedfonts` and the user-data dial left the backlog as gor-layer rows, not gorav ones.
 
 **waiting on:** 1ns-236's return (two subtitle cards), 1ns-233's typography chain (three rows), the lab's counted returns for 237 to 249, in2 185-190 unread.
+
+## Round 181, 2026-12-11 03:20 +03: two M1 cards cut, one row demoted on evidence
+
+**Round header.** Base of this patch: **`c73abf6`, our origin/main**, which carries round 180. Deleted lines: **1**, and it is the old `STATE.md` daily-line sentence, rewritten in place because a state file describes current state rather than carrying both versions; nothing else is removed. Cards cut against `snapshots/main-bytes/gorav-0c01c0c7/`, gorav main `0c01c0c7`.
+
+- **1ns-250 `PROP-secondary-sid`**, `SubtitleSidecarPlan.swift` sha256 `8f387a6b...`, M1, 7 checks, expected `n=7`, base red naming `selectForSlot`/`SubtitleSidecarSelection`. The card resolves through the existing `select(_:from:)` and adds no refusal cases, so the primary and secondary paths cannot disagree; an empty set and an ASS-only set refuse exactly as they do today rather than falling back to the primary.
+- **1ns-251 `LAUNCH-volume`**, `EmbeddedVolumeState.swift` sha256 `e95c97ab...`, M1, chained on 239, 7 checks, expected `n=7`, base red naming `launchReading`/`LaunchVolumeReading`. The launch reading reports what level is in force at start, refuses an out-of-range request with the value carried, and is documented as a launch-time value rather than the live sink state.
+
+`LAUNCH-sub-scale` demoted to a design order on evidence: `SubtitleSizePreference` appears in none of the 136 files, so the launch option's reference is gor's own literal and a card here would invent a type that already lives somewhere else.
+
+**waiting on:** 1ns-236 (two subtitle cards), 1ns-233's typography chain (three rows), the lab's counted returns for 237 to 251, in2 185-190 unread.
+
+## Round 182, 2026-12-11 03:30 +03: the return path written down, and the intake failure named
+
+**Round header.** Base of this patch: **`c73abf6`, our origin/main**. The patch carries **rounds 181 and 182** because 181 is not landed yet. Deleted lines: **0**.
+
+**Item B, the diagnosis, from the desk's own records rather than from asking the labs.** The intake was a cloud-browser session per lab page, and the mirror was manual: page entry, then the anchor to `./assets/<ID>.svg`, then the base64 payload inside that svg's `<metadata>`, then a directory under `returns/<id>/`. From 13:30 the iframes returned "has not loaded" frames needing repeated reloads, then `ERR_CONNECTION_CLOSED`. `returns/` stops at 1ns-229 and in2-184, which is exactly where the page reads stopped. So the returns were published to a page the desk could not render and the desk had no second path; for any single id the desk cannot now separate "never written" from "never rendered", because separating them needs the read that fails. That is named in `docs/bridge/RETURN-PATH.md` rather than rounded off.
+
+**The path, given to both labs**: `returns/inbox/<lab>/<return-id>/` with `RETURN.md`, `SHA256SUMS` and the files expanded, one directory per return, a revision as a new directory. The desk reads it from the fetched tree every round, verifies the sums, mirrors to `returns/<return-id>/`, and writes `consumed: <ids>` in that round's log line.
+
+**What blocks it, and whose decision it is**: the labs cannot push to this repository today. Either each lab gets a branch of its own (`lab/1ns/returns`, `lab/in2/returns`) that the desk reads, or a relay with push access commits the directory unchanged. Both are permission decisions above the desk, so the desk reads the path every round, finds nothing, and says `consumed: none` until one of them exists.
+
+**Item C is not the desk's to do.** The desk has no access to the Linux host the labs run on: its own boxes hold no Swift toolchain and no package network, so it cannot install 6.0.3 there and will not claim to have. Naming it here so the 12:00 TR line is not lost: whoever holds that host (ops, or the lab itself with the command in `RUN-COMMAND.md`) installs it and files the version and the command.
+
+**Item A** is applied: `STATE.md` carries the daily line with the intake failure named as the cause, so the flat return count is explained rather than unexplained.

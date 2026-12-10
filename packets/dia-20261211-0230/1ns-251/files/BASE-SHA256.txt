@@ -1,0 +1,2 @@
+e95c97abbc107372c6ff5228a2398338c58bc7d2b5771b9815eaa69ea68a15a5  base-EmbeddedVolumeState.swift
+0796d1f88d4c39e2a43a49157128d33294dfd9edc17fafb0bedd2be4d9236c0c  LAUNCHVOL-tests.swift
