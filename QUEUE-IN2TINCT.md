@@ -6,14 +6,14 @@ Every card carries: full run requested by architect block dia-20261207-1415, for
 
 | Rank | Row | What | Packet |
 | --- | --- | --- | --- |
-| 1 | in2-167 | HostTransform: the pixel rect must agree with the rendered quad for fill and crop (not a LEDGER row; owner order 11:35). | packets/dia-20261210-0100/in2-167/TASK.md |
-| 2 | in2-168 | SubtitleTypography: sub-scale drives the rendered cue size, clamped (M1 row `PROP-sub-scale`). | packets/dia-20261210-1150/in2-168/TASK.md |
-| 3 | in2-169 | SubtitleTypography: sub-pos places the cue block between the safe margins (M1 row `PROP-sub-pos`). | packets/dia-20261210-1150/in2-169/TASK.md |
-| 4 | in2-170 | SubtitleTypography: sub-start returns the active cue's start time (M1 row `PROP-sub-start`). | packets/dia-20261210-1150/in2-170/TASK.md |
-| 5 | in2-171 | SubtitleTypography: sub-font-size 30 is the base size the renderer draws (M1 row `CONF-global-sub-font-size`). | packets/dia-20261210-1150/in2-171/TASK.md |
-| 6 | in2-172 | SubtitleTypography: sub-margin-x and sub-margin-y move the safe rectangle (M1 row `CONF-global-sub-margin-x`). | packets/dia-20261210-1150/in2-172/TASK.md |
-| 7 | in2-173 | SubtitleTypography: sub-line-spacing and sub-spacing change the block metrics (M1 row `CONF-global-sub-line-spacing`). | packets/dia-20261210-1150/in2-173/TASK.md |
-| 8 | in2-174 | Launch sub-visibility: the session starts with subtitles hidden when the option says no (M1 row `LAUNCH-sub-visibility`). | packets/dia-20261210-1150/in2-174/TASK.md |
+| 1 | in2-167 | HostTransform: the pixel rect must agree with the rendered quad for fill and crop (not a LEDGER row; owner order 11:35). files: 5. | packets/dia-20261210-0100/in2-167/TASK.md |
+| 2 | in2-168 | SubtitleTypography: sub-scale drives the rendered cue size, clamped (M1 row `PROP-sub-scale`). files: 4. | packets/dia-20261210-1150/in2-168/TASK.md |
+| 3 | in2-169 | SubtitleTypography: sub-pos places the cue block between the safe margins (M1 row `PROP-sub-pos`). files: 3. | packets/dia-20261210-1150/in2-169/TASK.md |
+| 4 | in2-170 | SubtitleTypography: sub-start returns the active cue's start time (M1 row `PROP-sub-start`). files: 4. | packets/dia-20261210-1150/in2-170/TASK.md |
+| 5 | in2-171 | SubtitleTypography: sub-font-size 30 is the base size the renderer draws (M1 row `CONF-global-sub-font-size`). files: 3. | packets/dia-20261210-1150/in2-171/TASK.md |
+| 6 | in2-172 | SubtitleTypography: sub-margin-x and sub-margin-y move the safe rectangle (M1 row `CONF-global-sub-margin-x`). files: 3. | packets/dia-20261210-1150/in2-172/TASK.md |
+| 7 | in2-173 | SubtitleTypography: sub-line-spacing and sub-spacing change the block metrics (M1 row `CONF-global-sub-line-spacing`). files: 3. | packets/dia-20261210-1150/in2-173/TASK.md |
+| 8 | in2-174 | Launch sub-visibility: the session starts with subtitles hidden when the option says no (M1 row `LAUNCH-sub-visibility`). files: 3. | packets/dia-20261210-1150/in2-174/TASK.md |
 
 M1 gate set: 61 rows (39 none, 11 source, 10 darwin-compiled, 1 linux-run, 0 owner-verified); additions 0/3. in2 holds 7 of the 39 none rows above; the macOS-only and darwin rows go to team 2.
 
