@@ -496,3 +496,16 @@ Two rules went into `COUNTING-RUNNER.md` and `docs/bridge/DESK-RULES.md` in this
 Open 1ns therefore reads: 9 open in the lab plus 1 parked (227), and the parked card is counted separately so nobody reads a parked card as progress.
 
 **waiting on:** 1ns, six counted returns plus the parked 227 v2 through the bridge; in2, 185-190; taze `LEDGER.tsv` (main 7bef2be3, deduped).
+
+## Round 173, 2026-12-11 01:42 +03: the pull found an empty queue, and the refill found two rows already implemented
+
+Pull attempted per the standing rule (a finished card takes the next without asking): `BACKLOG-1NS.md` ranks 1 to 10 are all consumed, so **cut-ready cards were zero** at the pull. The refill pass is written into that file rather than left as a note.
+
+Two findings from the refill that matter more than the count:
+
+1. **`CONF-global-sub-border-size` and `CONF-global-sub-line-spacing` are implemented in the chained card tree** (`SubtitleTypography.swift` sha256 `afe3a604`, `borderSize(configured:)` at :84 and `lineSpacing(configured:lineHeight:)` at :116). They were held ranks 2 and 3 for "no seam". They are not cards; when the chain lands they move to `source` with those two lines as evidence.
+2. **Eight of the next ten cannot be cut from the files the desk holds**, and the reason is the same for most of them: the newest subtitle-module files on the bridge are card-tree bases, not main, and the remaining rows need a style/decoration model the module does not have.
+
+So the refill states one prerequisite and one decision: an export of `Sources/GorAVSubtitles` at main, and a ruling on `sub-fix-timing` (the module says it never clamps; mpv's option shortens overlapping cues). Desk default if nobody rules: report the overlap as a typed record, change no time.
+
+**waiting on:** the module export at main; the `sub-fix-timing` decision; 1ns, six counted returns and parked 227 v2; in2, 185-190.

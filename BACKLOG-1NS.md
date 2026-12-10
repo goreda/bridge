@@ -49,3 +49,40 @@ The refill this file owes is **not cuttable yet, and the reason is one missing f
 So the backlog stands at zero cut-ready rows with 15 open 1ns cards against a floor of 9. The 12:00 TR deadline for a ten-card backlog is met only if that export lands and the ten are read from it; if it does not, the desk reports the shortfall and names the rows it could not cut, one by one, rather than padding the count. That report is owed at 12:00 TR.
 
 waiting on: the expanded playback/render export under packets/dia-20261211-0040/gorav-5d90e4a7-playback-render/, since 2026-12-11 00:58.
+
+## Refill, round 173 (2026-12-11 01:42): the ten are consumed, and the refill stops at the seam
+
+**The queue is empty and this is the finding.** Every rank above is consumed: rank 1 became 1ns-224 (closed on gorav main), rank 10 became 1ns-225 (closed), ranks 4 to 9 became 1ns-232 to 1ns-236 and are in the lab, rank 2 and rank 3 were held and are now overtaken by the implementation (below). **Cut-ready cards in this file at 01:42: zero.**
+
+### Two held ranks are no longer cards: the seam exists now
+
+The held reasons for rank 2 and rank 3 were "no border-size seam" and "no spacing field" in the exported typography file. Read in the newest typography base the desk holds, `packets/dia-20261211-0125/1ns-233/files/SubtitleTypography.swift` sha256 `afe3a6046ba1e5495e4a7277381ff3c60ca811304dd026189dedeb5b2afbcddf`:
+
+- `CONF-global-sub-border-size` (0.5): `public static func borderSize(configured: Double) -> Result<BorderSize, BorderSizeRefusal>` at **:84**
+- `CONF-global-sub-line-spacing` (-15): `public static func lineSpacing(configured: Double, lineHeight: Double) -> Result<Double, LineSpacingRefusal>` at **:116**
+
+Both rows are implemented in the chained card tree. They are not cards and must not be cut as cards: when the chain lands on main they move to `source` in the LEDGER with these two lines as the evidence. Until then the honest state is "implemented in the chain, not yet on main", which is neither `none` nor `source`.
+
+### What the next ten would be, and what each one needs
+
+The desk read the module it holds before listing any of these, because a row already implemented is dropped on evidence rather than cut (the W2 lesson). Files read: the newest typography base `afe3a604`, the newest cue base `packets/dia-20261211-0125/1ns-236/files/SubtitleCue.swift` sha256 `20add07a608195b59cceff127859f3b111bc0ccd33e9715a10c9e6674fa8108e`, the newest track base `packets/dia-20261211-0125/1ns-230/files/SubtitleTrack.swift` sha256 `247f5b598a3ef561472ea3179ff921f0e978aa1da095add357e00d3fe0dbb8c8`, and the snapshot module `snapshots/LATEST/gorav/Sources/GorAVSubtitles/` for the files the cards have not touched.
+
+| Rank | Card | M1 row | Seam, read | Cut-ready today |
+| --- | --- | --- | --- | --- |
+| 1 | 1ns-B11 | `CONF-global-sub-file-paths` (sub;Sub;subs;…) | `SubtitleSidecarPlan` exists in the module but the only copies the desk holds predate the 224-236 chain (`8f387a6b…`) | no: needs the current copy of `SubtitleSidecarPlan.swift` at main |
+| 2 | 1ns-B12 | `CONF-global-sub-auto` (all) | `SubtitleAutoLoad` exists; copies held are `fd515bdd…` (subset tree) and `bdf2a96b…` (archive tree), both older than the chain | no: needs the current copy of `SubtitleAutoLoad.swift` at main |
+| 3 | 1ns-B13 | `CONF-global-sub-fonts-dir` (~~/fonts) | no path-expansion seam in any file the desk holds | no: needs the current copy of the path/config seam |
+| 4 | 1ns-B14 | `CONF-global-sub-fix-timing` (yes) | `CueTimingRefusal` (:37) and `SkippedCue` (:63) exist in the cue base, but the module states "nothing here repairs or clamps" | no: needs a decision, see below |
+| 5 | 1ns-B15 | `CONF-global-sub-blur` (0.2) | no blur field in the typography base | no: needs a style/decoration model |
+| 6 | 1ns-B16 | `CONF-global-sub-gray` (yes) | no gray field | no: same model |
+| 7 | 1ns-B17 | `CONF-global-sub-gauss` (0) | no gauss field | no: same model |
+| 8 | 1ns-B18 | `CONF-global-sub-shadow-color` + `CONF-global-sub-shadow-offset` | no shadow field; the two rows land in one shadow function, so they are one card when the model exists | no: same model |
+| 9 | 1ns-B19 | `CONF-global-sub-font` ("Ackerhof-Book") | no font-family field in the typography base | no: same model |
+| 10 | 1ns-B20 | `PROP-sub` | the read path is 1ns-236's, which is in the lab now | no: cut after 236 lands, as the text accessor on the same three-case result |
+
+Rows deliberately **not** on this list: `CONF-global-blend-subtitles` and `CONF-global-subs-with-matching-audio` are renderer and track-selection rows, not subtitle-module rows, and belong to those lanes. `PROP-current-tracks-sub-codec` and `-id` would need a track id the module does not carry, so cutting them would mean inventing where the id comes from.
+
+### The two things that unblock the rest
+
+1. **One export: `Sources/GorAVSubtitles` at main.** The newest subtitle-module files the desk holds are card-tree bases (`afe3a604`, `20add07a`, `247f5b59`), not main. Four of the ten above need nothing else; with that export they become cut-ready in one round.
+2. **One decision: `sub-fix-timing`.** mpv's `sub-fix-timing=yes` shortens overlapping cues. This module's stated rule is "nothing here repairs or clamps" (`SubtitleCue.swift`, the `timingRefusal` doc comment). A card cannot both clamp and refuse. The desk's default, if nobody decides otherwise, is: the card reports every overlap as a typed record and changes no time, because a report cannot corrupt a schedule and a clamp can.
