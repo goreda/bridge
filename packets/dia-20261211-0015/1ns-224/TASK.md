@@ -29,3 +29,7 @@ Destination: goreda integrates on the gorav lane.
 Secret scan: `grep -rniE '(api[_-]?key|secret|password|token|private key)' <returned files>` with its exit code pasted. No credentials, no user data, no licensed fonts, no private source, no private tree paths.
 
 Return the whole changed file, the whole test file, the base export you started from, and a README naming the run command and its output. Nothing else.
+
+## Run command
+
+See `packets/dia-20261211-0040/RUN-COMMAND.md`: module `GorAVSubtitles` built alone, the card's test file compiled with `-parse-as-library -I -L -lGorAVSubtitles` as a standalone `@main` runner, `ALL_CHECKS_PASS` and exit 0 on success, `FAILURES=n` and exit 1 otherwise. A base run on the untouched file comes first when the test is meant to catch a defect.
