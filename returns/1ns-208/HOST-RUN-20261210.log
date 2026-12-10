@@ -1,0 +1,21 @@
+=== 1ns-208 host run on gorav main 8cd72d5a (scratch package, tree file reset before the card)
+host: /tmp/1ns/returns/1ns-208/main.swift
+product file: SubtitleCueOutput.swift -> Sources/GorAVSubtitles/SubtitleCueOutput.swift
+cmd: swift build --product ns-host-208 && .build/debug/ns-host-208
+Building for debugging...
+Build of product 'ns-host-208' complete! (1.82s)
+build_exit=0
+PASS: default is blend YES
+PASS: blend YES: both slots appear, primary before secondary
+PASS: blend YES: secondary cue end emits disappeared on the secondary slot only
+PASS: blend YES: within a slot disappeared precedes the replacing appeared
+PASS: blend YES: replacement carries old and new identity and the new cue
+PASS: blend YES: reset clears the active primary slot
+PASS: blend NO: first sample emits the primary cue only
+PASS: blend NO: no secondary event at any clock
+PASS: blend NO: counters count only primary transitions
+PASS: wrong session fenced with no events
+PASS: non-finite clock skipped with no events
+ALL_CHECKS_PASS
+run_exit=0
+duration=3s
