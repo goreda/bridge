@@ -6,7 +6,7 @@ Every card carries: full run requested by architect block dia-20261207-1415, for
 
 | Rank | Row | What | Packet |
 | --- | --- | --- | --- |
-| 1 | 1ns-201 | Wireframe cover: follow the tracked crop instead of assuming a centre crop (not a LEDGER row; owner order 11:35). files: 1. | packets/dia-20261210-0100/1ns-201/TASK.md |
+| 1 | 1ns-201 | Wireframe cover: follow the tracked crop instead of assuming a centre crop (not a LEDGER row; owner order 11:35). files: 2. | packets/dia-20261210-0100/1ns-201/TASK.md |
 | 2 | 1ns-202 | SubtitleAutoLoad: sub-auto=all loads every sidecar beside the film (M1 row `CONF-global-sub-auto`). files: 5. | packets/dia-20261210-1150/1ns-202/TASK.md |
 | 3 | 1ns-203 | SubtitleAutoLoad: sub-file-paths searches the six named folders (M1 row `CONF-global-sub-file-paths`). files: 4. | packets/dia-20261210-1150/1ns-203/TASK.md |
 | 4 | 1ns-204 | SubtitleTrack: slang orders the automatic pick (M1 row `CONF-global-slang`). files: 3. | packets/dia-20261210-1150/1ns-204/TASK.md |

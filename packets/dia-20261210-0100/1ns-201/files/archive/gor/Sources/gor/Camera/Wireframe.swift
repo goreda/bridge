@@ -198,9 +198,11 @@ enum WireGeometry {
         return shape.isEmpty ? nil : shape
     }
 
-    /// Set camera-face: every Vision face landmark region as returned, nothing added. Closed loops: eyes, eyebrows, nose, outer
-    /// and inner lips; open lines: face contour, nose crest, median line. Each point is a dot, each pupil a dot. Points are
-    /// relative to the face box like VNFaceLandmarkRegion2D.normalizedPoints. nil below the landmark confidence.
+    /// Set camera-face: every Vision face landmark region as returned, nothing added, MINUS the eyes and pupils: those are
+    /// the blink layer's (owner 2026-12-08 03:25 tour item 1 - the eye contour came out of head AND blink on the same frame,
+    /// the owner's overlapping picture). Closed loops: eyebrows, nose, outer and inner lips; open lines: face contour, nose
+    /// crest, median line. Each point is a dot. Points are relative to the face box like VNFaceLandmarkRegion2D.normalizedPoints.
+    /// nil below the landmark confidence.
     static let faceDotRadius: CGFloat = dotRadius
     static func face(landmarks: CameraHelperIPC.FaceLandmarks, aspect: CGFloat) -> WireShape? {
         let box: [Double] = landmarks.box
@@ -213,7 +215,7 @@ enum WireGeometry {
         shape.aspect = aspect
         let regions: [(points: [[Double]]?, closed: Bool)] = [
             (landmarks.faceContour, false), (landmarks.leftEyebrow, true), (landmarks.rightEyebrow, true),
-            (landmarks.leftEye, true), (landmarks.rightEye, true), (landmarks.nose, true), (landmarks.noseCrest, false),
+            (landmarks.nose, true), (landmarks.noseCrest, false),
             (landmarks.medianLine, false), (landmarks.outerLips, true), (landmarks.innerLips, true),
         ]
         for region in regions {
@@ -222,9 +224,6 @@ enum WireGeometry {
             guard !points.isEmpty else { continue }
             if points.count > 1 { shape.lines.append(region.closed && points.count > 2 ? points + [points[0]] : points) }
             for p in points { shape.circles.append(WireCircle(center: p, radius: faceDotRadius)) }
-        }
-        for pupil in [landmarks.leftPupil, landmarks.rightPupil] {
-            for p in (pupil ?? []).compactMap(place) { shape.circles.append(WireCircle(center: p, radius: faceDotRadius)) }
         }
         return shape.isEmpty ? nil : shape
     }
@@ -298,42 +297,6 @@ enum WireGeometry {
         return combined
     }
 
-    /// Set camera-wire-mesh (owner 2026-12-06 13:43 item 7: a separate toggleable layer that meshes every face point).
-    /// Delaunay triangulation (Bowyer-Watson) over the given points, returned as undirected edge index pairs. Pure; O(n^2
-    /// triangles), trivial at the ~80 landmarks of one face. Collinear degenerate input yields fewer edges, never a crash.
-    static func delaunay(_ points: [CGPoint]) -> [(Int, Int)] {
-        struct Tri { var a: Int, b: Int, c: Int; var cx: Double, cy: Double, r2: Double }
-        let n = points.count
-        guard n >= 3, n < 4000 else { return [] }
-        var pts: [(x: Double, y: Double)] = points.map { (Double($0.x), Double($0.y)) }
-        pts.append((-16, -16)); pts.append((16, -16)); pts.append((0, 16))   // super triangle, indices n, n+1, n+2
-        func circum(_ a: Int, _ b: Int, _ c: Int) -> Tri {
-            let p = pts[a], q = pts[b], r = pts[c]
-            let d = 2 * (p.x * (q.y - r.y) + q.x * (r.y - p.y) + r.x * (p.y - q.y))
-            guard abs(d) > 1e-12 else { return Tri(a: a, b: b, c: c, cx: 0, cy: 0, r2: -1) }
-            let p2 = p.x * p.x + p.y * p.y, q2 = q.x * q.x + q.y * q.y, r2v = r.x * r.x + r.y * r.y
-            let ux = (p2 * (q.y - r.y) + q2 * (r.y - p.y) + r2v * (p.y - q.y)) / d
-            let uy = (p2 * (r.x - q.x) + q2 * (p.x - r.x) + r2v * (q.x - p.x)) / d
-            return Tri(a: a, b: b, c: c, cx: ux, cy: uy, r2: (p.x - ux) * (p.x - ux) + (p.y - uy) * (p.y - uy))
-        }
-        var tris: [Tri] = [circum(n, n + 1, n + 2)]
-        for i in 0..<n {
-            var good: [Tri] = [], hole: [Tri] = []
-            for t in tris {
-                if t.r2 >= 0 && (pts[i].x - t.cx) * (pts[i].x - t.cx) + (pts[i].y - t.cy) * (pts[i].y - t.cy) <= t.r2 { hole.append(t) } else { good.append(t) }
-            }
-            var edges: [Int: Int] = [:]
-            for t in hole { for (a, b) in [(t.a, t.b), (t.b, t.c), (t.c, t.a)] { edges[a < b ? a * 4096 + b : b * 4096 + a, default: 0] += 1 } }
-            tris = good
-            for (k, count) in edges where count == 1 { tris.append(circum(k / 4096, k % 4096, i)) }   // hole boundary only
-        }
-        var out: Set<Int> = []
-        for t in tris where t.a < n && t.b < n && t.c < n {
-            for (a, b) in [(t.a, t.b), (t.b, t.c), (t.c, t.a)] { out.insert(a < b ? a * 4096 + b : b * 4096 + a) }
-        }
-        return out.sorted().map { ($0 / 4096, $0 % 4096) }
-    }
-
     // Owner 2026-12-06 20:37 point 1, approved in renders 20:03-21:04 (v12 planes, v14 sparse outline; the owner's rules: symmetric, a
     // sparse deliberate outline, upper and lower lip lines with the same number of points so the mouth opens, no nose-to-mouth ties,
     // a diamond eye that closes, nose = tip + one wing each side, no nearest-neighbour ties). The mesh is a FIXED edge table by landmark
@@ -342,19 +305,24 @@ enum WireGeometry {
     // does not change the table. If a region has too few points the mesh is not drawn at all (never wrong lines).
     /// The contour points kept (of Vision's 17, scaled to the actual count): ear, temple, jaw, chin and the mirror.
     static let meshContourKeep: [Int] = [0, 3, 6, 8, 10, 13, 16]
+    /// The fixed edge table (69 -> 49 on 2026-12-08, fix-round review): 20 edges pruned because they drew another
+    /// layer's own geometry (owner 03:25 tour item 1: two layers never draw the same segment): the 6 brow-chain edges
+    /// (brows have exactly 4 points taken in x order, so the chain IS head's brow outline), the 6 lip-ring edges that
+    /// coincide with head's outer-lip polyline on Vision's 14-point layout (CR-OU3, OU2-OU1, OU0-CL, CL-OD0, OD1-OD2,
+    /// CR-OD3), and the 8 eye-diamond edges (the eyes are the blink layer's). The eyes stay anchored by the chord edges
+    /// (C1-LEl, LB1-LEt, NL-LEr, ...). Any residual data-dependent coincidence is what the live overlap= audit counts.
     static let meshEdgeNames: [(String, String)] = [
         ("C0", "C1"), ("C1", "C2"), ("C1", "LB0"), ("C1", "NL"), ("C1", "LEl"), ("C1", "LEb"),
         ("C2", "C3"), ("C2", "CL"), ("C2", "OD0"), ("C3", "C4"), ("C3", "OD1"), ("C3", "OD2"),
         ("C4", "C5"), ("C4", "CR"), ("C4", "OD3"), ("C5", "C6"), ("C5", "RB3"), ("C5", "NR"),
-        ("C5", "REr"), ("C5", "REb"), ("LB0", "LB1"), ("LB0", "LEl"), ("LB1", "LB2"), ("LB1", "LEt"),
-        ("LB2", "LB3"), ("LB3", "RB0"), ("LB3", "NT"), ("LB3", "LEr"), ("RB0", "RB1"), ("RB0", "NT"),
-        ("RB0", "REl"), ("RB1", "RB2"), ("RB2", "RB3"), ("RB2", "REt"), ("RB3", "REr"), ("NL", "NT"),
-        ("NL", "LEr"), ("NR", "NT"), ("NR", "REl"), ("CR", "OU3"), ("CR", "OD3"), ("CR", "IR"),
-        ("OU3", "OU2"), ("OU2", "OU1"), ("OU2", "IU1"), ("OU1", "OU0"), ("OU1", "IU0"), ("OU0", "CL"),
-        ("CL", "OD0"), ("CL", "IL"), ("OD0", "OD1"), ("OD1", "OD2"), ("OD1", "ID0"), ("OD2", "OD3"),
+        ("C5", "REr"), ("C5", "REb"), ("LB0", "LEl"), ("LB1", "LEt"),
+        ("LB3", "RB0"), ("LB3", "NT"), ("LB3", "LEr"), ("RB0", "NT"),
+        ("RB0", "REl"), ("RB2", "REt"), ("RB3", "REr"), ("NL", "NT"),
+        ("NL", "LEr"), ("NR", "NT"), ("NR", "REl"), ("CR", "IR"),
+        ("OU3", "OU2"), ("OU2", "IU1"), ("OU1", "OU0"), ("OU1", "IU0"),
+        ("CL", "IL"), ("OD0", "OD1"), ("OD1", "ID0"), ("OD2", "OD3"),
         ("OD2", "ID1"), ("IR", "IU1"), ("IR", "ID1"), ("IU1", "IU0"), ("IU0", "IL"), ("IL", "ID0"),
-        ("ID0", "ID1"), ("LEr", "LEt"), ("LEr", "LEb"), ("LEt", "LEl"), ("LEl", "LEb"), ("REr", "REt"),
-        ("REr", "REb"), ("REt", "REl"), ("REl", "REb"),
+        ("ID0", "ID1"),
     ]
 
     /// Pure: the named mesh points of one face, or nil when a region is missing or too small.
@@ -365,6 +333,19 @@ enum WireGeometry {
             (r ?? []).filter { $0.count >= 2 }.map { unit(box[0] + $0[0] * box[2], box[1] + $0[1] * box[3]) }
         }
         func even(_ a: [CGPoint], _ k: Int, of n: Int) -> CGPoint { a[Int((Double(k) * Double(a.count - 1) / Double(max(1, n - 1))).rounded())] }
+        // Plausibility gate (owner 2026-12-07 18:06: the mesh "moved upward, separated" over motionless control points and he
+        // calls it a code bug). The 17:48 session's "[wire] mesh roles" lines carry one frame with the lips fully ABOVE the
+        // nose in picture units (lips y 0.54-0.66, nose y 0.32-0.52) - no head pose does that; the pose worker's rectangles
+        // stayed put, so the face-landmarks worker fed one impossible frame. Drop the whole frame only on complete inversion
+        // (the nose's highest point below the lips' lowest), so a far-tilted head still draws; the view keeps the last
+        // plausible mesh until staleSeconds.
+        // Picture units are y-DOWN (unit() maps Vision's y-up box-relative points to y-down): "highest" is the SMALLEST y.
+        // 2026-12-08 fix-round: the condition below was inverted since 1f86d6093 - it dropped every normal face (nose's LOWEST
+        // above the lips' HIGHEST) and kept the impossible one, so no normal frame ever produced roles after 12-07 18:08.
+        let noseRegion = region(landmarks.nose), lipsRegion = region(landmarks.outerLips)
+        if !noseRegion.isEmpty, !lipsRegion.isEmpty,
+           let noseHighest = noseRegion.min(by: { $0.y < $1.y }), let lipsLowest = lipsRegion.max(by: { $0.y < $1.y }),
+           noseHighest.y > lipsLowest.y { return nil }
         var out: [String: CGPoint] = [:]
         let contour = region(landmarks.faceContour)
         guard contour.count >= 9 else { return nil }
@@ -437,21 +418,6 @@ enum WireGeometry {
         (b.x - a.x) * (p.y - a.y) - (b.y - a.y) * (p.x - a.x)
     }
 
-    /// Item 7, the classic mesh and the default (owner 2026-12-06 21:30: "the wireframe I see is simple and neat, acceptable; add what we
-    /// drew together as a separate version in the menu"): every landmark point of one face (all regions plus pupils) triangulated; lines
-    /// only, the head layer owns the dots. The planes version is `planesMesh`, chosen by the menu item "mesh planes".
-    static func mesh(landmarks: CameraHelperIPC.FaceLandmarks, aspect: CGFloat) -> WireShape? {
-        let box: [Double] = landmarks.box
-        guard box.count == 4, landmarks.landmarksConfidence >= landmarksConfidence else { return nil }
-        var points: [CGPoint] = []
-        for region in [landmarks.faceContour, landmarks.leftEyebrow, landmarks.rightEyebrow, landmarks.leftEye, landmarks.rightEye, landmarks.nose, landmarks.noseCrest, landmarks.medianLine, landmarks.outerLips, landmarks.innerLips, landmarks.leftPupil, landmarks.rightPupil] {
-            for p in (region ?? []) where p.count >= 2 { points.append(unit(box[0] + p[0] * box[2], box[1] + p[1] * box[3])) }
-        }
-        var shape = WireShape(); shape.aspect = aspect
-        for (a, b) in delaunay(points) { shape.lines.append([points[a], points[b]]) }
-        return shape.isEmpty ? nil : shape
-    }
-
     /// One line for the log, once per distinct result: whether the planes roles were found on a real Vision face, which are missing,
     /// and the raw point order of the regions the roles are read from (rounded, Vision's own order), so the next run shows the real ordering.
     static func meshRolesLine(_ l: CameraHelperIPC.FaceLandmarks) -> String {
@@ -464,8 +430,9 @@ enum WireGeometry {
             + [order("outerLips", l.outerLips), order("innerLips", l.innerLips), order("nose", l.nose), order("noseCrest", l.noseCrest), order("leftEye", l.leftEye)].joined(separator: " ")
     }
 
-    /// The "planes" mesh (menu: mesh planes): the fixed edge table drawn over the named points; lines only, the head layer owns the dots.
-    static func planesMesh(landmarks: CameraHelperIPC.FaceLandmarks, aspect: CGFloat) -> WireShape? {
+    /// Owner 2026-12-08 03:25 tour item 3: ONE simple mesh, the xyz clock's style (goreda/xyz face-data.js): the fixed edge table
+    /// over the named points. The Delaunay path and the "mesh planes" menu version are gone. Lines only, the head layer owns the dots.
+    static func mesh(landmarks: CameraHelperIPC.FaceLandmarks, aspect: CGFloat) -> WireShape? {
         guard let roles = meshRoles(landmarks: landmarks) else { return nil }
         var shape = WireShape(); shape.aspect = aspect
         for (a, b) in meshEdgeNames { if let p = roles[a], let q = roles[b] { shape.lines.append([p, q]) } }
@@ -502,7 +469,9 @@ enum WireWeight {
     /// The dot radius in points: `base` (the shared fraction of the fitted picture width) times the scale, never below the floor.
     static func dotRadius(base: CGFloat, weight: Double) -> CGFloat { max(minDotRadiusPt, base * dotScale(weight: weight)) }
     /// The line width that goes with a dot radius: the dot diameter over `dotToLine`.
-    static func lineWidth(dotRadius: CGFloat) -> CGFloat { 2 * dotRadius / dotToLine }
+    /// Block dia-20261207-1545 WL-6: the line is 0.7 of the width the dot ratio gives, never thinner than 1 point (the one tunable pair).
+    static let lineScale: CGFloat = 0.7, minLinePt: CGFloat = 1.0
+    static func lineWidth(dotRadius: CGFloat) -> CGFloat { max(minLinePt, lineScale * 2 * dotRadius / dotToLine) }
     static func quantized(_ weight: Double) -> Double { (min(1, max(0, weight)) * steps).rounded() / steps }
     /// Distance from a point to a rectangle, 0 inside.
     static func distance(from point: CGPoint, to rect: CGRect) -> CGFloat {
@@ -514,6 +483,19 @@ enum WireWeight {
     static func proximity(distance: CGFloat) -> Double {
         pow(Double(max(0, min(1, 1 - distance / reach))), power)
     }
+}
+
+/// Set camera-wire-size (owner 2026-12-08 03:25 tour item 5): the menu's three sizes scale the dynamic dot/line
+/// base (the session's moving dot scale 0.33-0.50, weight 1.17-1.38) together, so the dot:line ratio never moves.
+/// The point floor (WireWeight.minDotRadiusPt) stays absolute: a size never pushes a dot below visibility.
+enum WireSize {
+    static let storeKey: String = "cameraWireSize"
+    /// small / medium (= the current base) / one notch up. The one tunable pair.
+    static let factors: [Double] = [0.85, 1.0, 1.2]
+    static let labels: [String] = ["size small", "size medium", "size large"]
+    /// A stored index (nil = never stored, or out of range) clamps to medium.
+    static func index(stored: Int?) -> Int { min(max(stored ?? 1, 0), factors.count - 1) }
+    static func factor(stored: Int?) -> Double { factors[index(stored: stored)] }
 }
 
 // Set camera-tint (owner 2026-12-06 11:13: the wireframe takes its colour from the film behind it like the UI and the subtitles).
@@ -534,7 +516,6 @@ enum WireTint {
 enum WireSwitches {
     static let storeKeys: [String] = ["cameraWireHand", "cameraWireHead", "cameraWireBlink", "cameraWirePose", "cameraWireMesh"]
     static let fillKey: String = "cameraWireFill"
-    static let planesKey: String = "cameraWireMeshPlanes"
 
     /// A stored choice per layer (nil = never stored) -> the flags: unset layers are on.
     static func initial(stored: [Bool?]) -> [Bool] { (0..<storeKeys.count).map { $0 < stored.count ? (stored[$0] ?? true) : true } }
@@ -673,6 +654,28 @@ enum WireSmoothing {
 /// the switch goes through the VR controller's own path with remember=false (PPController.setWireframeHandGestures),
 /// so the stored 3D preference is never written and the user's own choice wins again once the wireframe or the
 /// camera mode ends. Pure, pinned by CameraWireframeChecks.
+/// Set camera-wire-overlap (owner 2026-12-08 03:25 tour item 1): two layers must never draw the same geometry in one
+/// frame (head and blink both drew the eye contour - the owner's overlapping picture). The "wire 1s" line counts draws
+/// per layer but never the same segment from two layers; this audit does. Pure, pinned by CameraWireframeChecks.
+enum WireOverlap {
+    /// A segment key in picture units, quantized (1/256) and direction-normalized so the same contour from two paths compares equal.
+    /// 1/256, not 1/4096 (fix-round review 2026-12-08): the audit runs on the merged tracks AFTER WireSmoothing.step, and the
+    /// layers are smoothed independently, so the same source segment lands a few 1/4096 cells apart across layers and a finer
+    /// key would miss the match it exists to catch.
+    static func key(_ a: CGPoint, _ b: CGPoint) -> String {
+        func q(_ v: CGFloat) -> Int { Int((Double(v) * 256).rounded()) }
+        let p = (q(a.x), q(a.y)), r = (q(b.x), q(b.y))
+        return p <= r ? "\(p.0),\(p.1)-\(r.0),\(r.1)" : "\(r.0),\(r.1)-\(p.0),\(p.1)"
+    }
+    static func segments(_ s: WireShape) -> Set<String> {
+        var out = Set<String>()
+        for line in s.lines where line.count > 1 { for i in 0..<(line.count - 1) { out.insert(key(line[i], line[i + 1])) } }
+        return out
+    }
+    /// The count of line segments the two shapes share; circles are per-layer dots by design.
+    static func sharedSegments(_ a: WireShape, _ b: WireShape) -> Int { segments(a).intersection(segments(b)).count }
+}
+
 enum WireGestureAuto {
     /// dia-20261206-1830b C2: any wire layer on = the gesture leg on, in every player state (film, empty, camera); cameraLive stays a
     /// parameter for the log only. The stored gesture preference is never written from here (remember=false in the VR controller path).
@@ -701,6 +704,31 @@ enum WireEyeLayout {
         if replicating, !filmFrame { left = croppedPicture(band: left, margin: eyeMargin) }
         guard replicating, eyeShift != 0 else { return [left] }
         return [left, left.offsetBy(dx: eyeShift, dy: 0)]
+    }
+    /// Block dia-20261207-1545 D2: the per-eye picture rectangles of the film-frame message (Y-up fractions of the window), as view rectangles
+    /// (Y down, points). nil when the message carries no eye rectangles. No shift or crop is computed from anything else.
+    static func published(frame: [String: Double], winW: CGFloat, winH: CGFloat) -> (left: CGRect, right: CGRect)? {
+        // Block dia-20261207-1820 B7 (iii): the validation and the both-eyes-or-nothing semantics are EyeRectResolver's (in2-27, D2);
+        // the resolver's rects are the published fractions unchanged, converted here to view points (Y down). nil unless both eyes are usable.
+        func rect(_ p: String) -> EyeRectResolver.Rect? {
+            guard let x = frame["eye\(p)x"], let y = frame["eye\(p)y"], let w = frame["eye\(p)w"], let h = frame["eye\(p)h"] else { return nil }
+            return EyeRectResolver.Rect(x: x, y: y, width: w, height: h)
+        }
+        let out = EyeRectResolver.resolve(left: rect("L"), right: rect("R"), frameWidth: Double(winW), frameHeight: Double(winH))
+        guard out.published, let l = out.left, let r = out.right else { return nil }
+        func view(_ e: EyeRectResolver.Rect) -> CGRect {
+            CGRect(x: CGFloat(e.x) * winW, y: (1 - CGFloat(e.y) - CGFloat(e.height)) * winH, width: CGFloat(e.width) * winW, height: CGFloat(e.height) * winH)
+        }
+        return (view(l), view(r))
+    }
+    private static var lastEyesLine: String = ""
+    /// "[wire] eyes L=<rect> R=<rect> src=shader", or "[wire] eye-rect missing" when only the left eye is drawn; nil while unchanged. Main thread.
+    static func eyesLine(rects: [CGRect], published: Bool) -> String? {
+        func r(_ x: CGRect) -> String { String(format: "%.1f,%.1f,%.1fx%.1f", x.minX, x.minY, x.width, x.height) }
+        let line: String = published && rects.count == 2 ? "[wire] eyes L=\(r(rects[0])) R=\(r(rects[1])) src=shader" : "[wire] eye-rect missing"
+        if line == lastEyesLine { return nil }
+        lastEyesLine = line
+        return line
     }
     /// The full picture's rectangle for an eye band that shows it cropped by `margin` per side (0 <= margin < 0.25).
     static func croppedPicture(band: CGRect, margin: CGFloat) -> CGRect {
@@ -771,6 +799,8 @@ final class WireframeView: NSView {
     /// Filled dots (default) or rings in the line width (the stage 2 look). Menu: wireframe > fill.
     private var dotColor: CGColor = NSColor.white.cgColor
     var filled: Bool = true { didSet { if oldValue != filled { rebuild() } } }
+    /// The menu's size factor (wireframe > size small/medium/large); the dot and line bases scale together.
+    var sizeFactor: Double = 1.0 { didSet { if oldValue != sizeFactor { rebuild() } } }
 
     /// The camera's mirror choice; a change redraws every layer at once.
     var mirrored: Bool = true { didSet { if oldValue != mirrored { rebuild() } } }
@@ -900,9 +930,21 @@ final class WireframeView: NSView {
 
     /// Main thread: one frame's measured people of a layer (empty = the detector ran and found no one). The tracker
     /// smooths each measured person against the drawn one and holds a missing person for WireSmoothing.holdSeconds.
+    /// Segments two layers shared in one delivery since the last drain (camera-wire-overlap). Each unordered layer pair
+    /// counts once per set call (the later kind counts against the earlier ones).
+    private(set) var overlapSegments: Int = 0
+    func drainOverlap() -> Int { defer { overlapSegments = 0 }; return overlapSegments }
+
     func set(_ kind: WireLayerKind, _ shapes: [WireShape]) {
         dispatchPrecondition(condition: .onQueue(.main))
         tracks[kind.rawValue] = WireSmoothing.step(old: tracks[kind.rawValue], new: shapes, now: CACurrentMediaTime())
+        let merged: WireShape = WireSmoothing.merge(tracks[kind.rawValue].map { $0.shape })
+        if !merged.isEmpty {
+            for other in WireLayerKind.allCases where other.rawValue < kind.rawValue {
+                let otherMerged: WireShape = WireSmoothing.merge(tracks[other.rawValue].map { $0.shape })
+                if !otherMerged.isEmpty { overlapSegments += WireOverlap.sharedSegments(merged, otherMerged) }
+            }
+        }
         rebuild(only: kind)   // heat: one detector frame rebuilds its own layer, not all five
         if tracks.contains(where: { !$0.isEmpty }), weightListener == nil {
             weightListener = VariationBroadcaster.shared.addListener(weakLifetime: self) { [weak self] in self?.updateWeight() }
@@ -990,7 +1032,7 @@ final class WireframeView: NSView {
             let shape: WireShape = WireSmoothing.merge(tracks[kind.rawValue].map { $0.shape })
             if let first = rects.first, !shape.isEmpty {
                 let fitted: CGRect = coverFill ? WireGeometry.cover(aspect: shape.aspect, in: first) : WireGeometry.fit(aspect: shape.aspect, in: first)
-                let radius: CGFloat = WireWeight.dotRadius(base: WireGeometry.dotRadius * fitted.width, weight: weight)
+                let radius: CGFloat = WireWeight.dotRadius(base: WireGeometry.dotRadius * fitted.width * sizeFactor, weight: weight)
                 stroke.lineWidth = WireWeight.lineWidth(dotRadius: radius)
                 if kind == .pose {
                     stroke.path = nil
@@ -1006,7 +1048,7 @@ final class WireframeView: NSView {
                 dots.fillColor = filled ? dotColor : nil
                 dots.strokeColor = filled ? nil : dotColor
                 dots.lineWidth = WireWeight.lineWidth(dotRadius: radius)
-                dots.path = WireGeometry.path(shape, in: rects, mirrored: mirrored, radiusScale: WireWeight.dotScale(weight: weight), minRadius: WireWeight.minDotRadiusPt, lines: false, dots: true, cover: coverFill)
+                dots.path = WireGeometry.path(shape, in: rects, mirrored: mirrored, radiusScale: WireWeight.dotScale(weight: weight) * sizeFactor, minRadius: WireWeight.minDotRadiusPt, lines: false, dots: true, cover: coverFill)
             } else {
                 stroke.path = nil
                 dots.path = nil
@@ -1057,6 +1099,8 @@ final class CameraWireframe {
     private var statCleared: [Int] = WireLayerKind.allCases.map { _ in 0 }
     private var kept: [Bool]?
     private(set) var fill: Bool = true
+    /// The menu's size choice (wireframe > size small/medium/large), persisted; medium at the first setup.
+    private(set) var sizeIndex: Int = 1
     /// Set camera-wire-anywhere: the user ever stored a layer choice (a fresh install has not; its all-on display
     /// alone never opens the camera).
     private var storedChoice: Bool = false
@@ -1074,10 +1118,17 @@ final class CameraWireframe {
         // camera-wire-anywhere: a stored choice opens the camera even with an empty player; a fresh install's all-on
         // display alone does not (the first toggle stores the choice).
         let saved = WireSwitches.load()
-        flags = HeadTracker.WireFlags(hand: saved.flags[0], head: saved.flags[1], blink: saved.flags[2], pose: saved.flags[3], mesh: saved.flags[4])
+        // Owner 2026-12-07 17:52 (item 5): the mesh layer is OFF at startup, whatever was stored last session.
+        // In-session toggles still work and store as before; the other layers keep their stored state. (Owner
+        // 2026-12-08 03:25 tour item 3: one mesh only, the "mesh planes" variant and its key are gone.)
+        var startupFlags = saved.flags
+        if startupFlags.count > 4 { startupFlags[4] = false }
+        flags = HeadTracker.WireFlags(hand: startupFlags[0], head: startupFlags[1], blink: startupFlags[2], pose: startupFlags[3], mesh: startupFlags[4])
         fill = saved.fill
         storedChoice = saved.storedChoice
         view.filled = fill
+        sizeIndex = WireSize.index(stored: UserDefaults.standard.object(forKey: WireSize.storeKey) as? Int)
+        view.sizeFactor = WireSize.factor(stored: sizeIndex)
         HeadTracker.shared.setWireframe(flags)
         evaluate()
         HeadTracker.shared.onWireframe = { [weak self] kind, shapes in self?.deliver(kind, shapes) }
@@ -1118,20 +1169,28 @@ final class CameraWireframe {
         persist()
     }
 
-    /// Owner 2026-12-06 21:30: the planes mesh (the v14 design) is a separate version of the mesh layer; off = the classic mesh. Persisted.
-    var meshPlanes: Bool { UserDefaults.standard.bool(forKey: WireSwitches.planesKey) }
-    func toggleMeshPlanes() {
+    /// Menu: wireframe > size small/medium/large. The factor scales the dot and line bases; the floor stays absolute.
+    func setSize(_ index: Int) {
         dispatchPrecondition(condition: .onQueue(.main))
-        UserDefaults.standard.set(!meshPlanes, forKey: WireSwitches.planesKey)
-        print("[wire] mesh planes \(meshPlanes ? "on" : "off")")
-        view?.set(.mesh, [])
+        let i = WireSize.index(stored: index)
+        guard i != sizeIndex else { return }
+        sizeIndex = i
+        UserDefaults.standard.set(i, forKey: WireSize.storeKey)
+        view?.sizeFactor = WireSize.factor(stored: i)
+        print("[wire] \(WireSize.labels[i]) factor \(WireSize.factor(stored: i))")
     }
     private var flagList: [Bool] { [flags.hand, flags.head, flags.blink, flags.pose, flags.mesh] }
     private func persist() { storedChoice = true; WireSwitches.save(flags: flagList, fill: fill) }
     private func apply(_ next: [Bool], why: String) {
         let before = flagList
         flags = HeadTracker.WireFlags(hand: next[0], head: next[1], blink: next[2], pose: next[3], mesh: next[4])
-        for kind in WireLayerKind.allCases where before[kind.rawValue] && !next[kind.rawValue] { view?.set(kind, []) }
+        for kind in WireLayerKind.allCases where before[kind.rawValue] && !next[kind.rawValue] {
+            // Set camera-wire-clear: the layer leaves the view it is actually drawn in (the pip's when the pip is on),
+            // and the clear is counted - a toggle used to be invisible to the "wire 1s" cleared numbers.
+            let target: WireframeView? = CameraPip.shared.isOn ? (CameraPip.shared.view?.wire ?? view) : view
+            target?.set(kind, [])
+            statCleared[kind.rawValue] += 1
+        }
         print("[wire] \(why) flags=\(flags) camera=\(CameraLive.shared.active)")
         HeadTracker.shared.setWireframe(flags)
         evaluate()
@@ -1218,7 +1277,7 @@ final class CameraWireframe {
         if !shapes.isEmpty { statDrawn[kind.rawValue] += 1 } else { statCleared[kind.rawValue] += 1 }
         let now: CFTimeInterval = CACurrentMediaTime()
         if now - statSince >= 1 {
-            print("[wire] 1s drawn hand=\(statDrawn[0]) head=\(statDrawn[1]) blink=\(statDrawn[2]) pose=\(statDrawn[3]) mesh=\(statDrawn[4]) cleared hand=\(statCleared[0]) head=\(statCleared[1]) blink=\(statCleared[2]) pose=\(statCleared[3]) mesh=\(statCleared[4]) mirrored=\(CameraLive.shared.mirrored)")
+            print("[wire] 1s drawn hand=\(statDrawn[0]) head=\(statDrawn[1]) blink=\(statDrawn[2]) pose=\(statDrawn[3]) mesh=\(statDrawn[4]) cleared hand=\(statCleared[0]) head=\(statCleared[1]) blink=\(statCleared[2]) pose=\(statCleared[3]) mesh=\(statCleared[4]) overlap=\((CameraPip.shared.isOn ? (CameraPip.shared.view?.wire ?? view) : view)?.drainOverlap() ?? 0) mirrored=\(CameraLive.shared.mirrored)")
             statSince = now
             statDrawn = WireLayerKind.allCases.map { _ in 0 }
             statCleared = WireLayerKind.allCases.map { _ in 0 }
@@ -1233,10 +1292,12 @@ final class CameraWireframe {
         case #selector(AppDelegate.menuCameraWireBlink): return (flags.blink, true)
         case #selector(AppDelegate.menuCameraWirePose): return (flags.pose, true)
         case #selector(AppDelegate.menuCameraWireMesh): return (flags.mesh, true)
-        case #selector(AppDelegate.menuCameraWireMeshPlanes): return (meshPlanes, true)
         case #selector(AppDelegate.menuCameraWireAll): return (flags.any, true)
         case #selector(AppDelegate.menuCameraWireShowAll): return (false, !(flags.hand && flags.head && flags.blink && flags.pose && flags.mesh))
         case #selector(AppDelegate.menuCameraWireFill): return (fill, true)
+        case #selector(AppDelegate.menuCameraWireSizeSmall): return (sizeIndex == 0, true)
+        case #selector(AppDelegate.menuCameraWireSizeMedium): return (sizeIndex == 1, true)
+        case #selector(AppDelegate.menuCameraWireSizeLarge): return (sizeIndex == 2, true)
         default: return nil
         }
     }
@@ -1245,6 +1306,46 @@ final class CameraWireframe {
 /// helperQueue only: when the real region counts were last written to the log.
 private var faceCountsLoggedAt: CFTimeInterval = 0
 private var meshRolesLogged: String = ""
+// in2-152: WireLogCollector (in2-30) state for the per-frame wire log in publishWireframe. Same
+// file-private pattern as the two log sentries above; the collector is pure, the state carries the dedupe memory.
+private var wireLogState = WireLogCollector.State()
+/// helperQueue only (block dia-20261207-1545 D1 a): hand frames dropped by the age rule, counted and written at most once a second.
+private var handAgeDrops = 0, handAgeLoggedAt: CFTimeInterval = 0
+/// helperQueue only (block dia-20261207-1545 D3): the last good face shapes and their box, the last hand boxes, and the hold state.
+/// Boxes are Vision normalized (bottom-left origin) like FaceLandmarks.box; joints of a hand are normalized the same way.
+private var faceLastGood: [WireShape] = [], faceLastBox: [Double]? = nil, faceGoodStreak = 0
+private var faceHoldReason: String? = nil, faceHoldStart: CFTimeInterval = 0, faceHoldLoggedAt: CFTimeInterval = 0
+private var handBoxes: [CGRect] = [], handBoxesAt: CFTimeInterval = 0
+enum WireFaceHold {
+    /// Good frames in a row that end a hold.
+    static let resumeAfterGood = 3
+    /// Landmark confidence below this holds the last good shape.
+    static let minConfidence = 0.4
+    /// A hand seen this recently still counts as in front of the face.
+    static let handFreshSeconds: CFTimeInterval = 0.5
+    /// Packet in2-7: a hold never runs longer than this; after it the raw frame goes through instead.
+    static let maxHandHoldSeconds: CFTimeInterval = 0.35
+    /// A failed camera measurement holds the last good face this long, then the layer clears (honest
+    /// "the camera cannot measure right now" instead of a frozen face, owner 2026-12-08 02:42 finding 2).
+    static let maxFailHoldSeconds: CFTimeInterval = 2.0
+    /// Pure: a hand holds the face only when it covers at least FaceHold().overlapThreshold (0.20) of the
+    /// face box area. Owner 2026-12-08 02:42 finding 1 ("el kadraja girince surat donuyor"): the old test
+    /// (any intersection, hand box grown 10%) fired while a hand was anywhere near the frame edge.
+    static func overlaps(face: [Double], hand: CGRect) -> Bool {
+        guard face.count == 4, face.allSatisfy({ $0.isFinite }) else { return false }
+        let faceArea = face[2] * face[3]
+        guard faceArea > 0 else { return false }
+        let area = FaceHold.intersectionArea(face, [Double(hand.minX), Double(hand.minY), Double(hand.width), Double(hand.height)])
+        return area / faceArea + 1e-9 >= FaceHold().overlapThreshold
+    }
+    /// Pure: the hold reason of one frame, or nil when the frame is good. Order: fail, then hand overlap, then confidence.
+    static func reason(ok: Bool, box: [Double]?, landmarksConfidence: Double?, handBoxes: [CGRect]) -> String? {
+        if !ok { return "fail" }
+        if let box, handBoxes.contains(where: { overlaps(face: box, hand: $0) }) { return "hand" }
+        if let c = landmarksConfidence, c < minConfidence { return "conf" }
+        return nil
+    }
+}
 
 extension HeadTracker {
     /// helperQueue only: turns one helper frame into the per-person shapes of the layers that are on and hands each to
@@ -1253,59 +1354,120 @@ extension HeadTracker {
     /// skipped; the view holds a missing person for WireSmoothing.holdSeconds and clears a layer that gets nothing for
     /// WireframeView.staleSeconds.
     func publishWireframe(_ f: CameraHelperIPC.Frame, flags: WireFlags) {
-        guard f.pixelWidth > 0, f.pixelHeight > 0, f.age <= WireGeometry.maxFrameAge else { return }
+        guard f.pixelWidth > 0, f.pixelHeight > 0, f.age <= WireGeometry.maxFrameAge else {
+            if f.delivery == "hand" {
+                handAgeDrops += 1
+                let at = CACurrentMediaTime()
+                if at - handAgeLoggedAt >= 1 { handAgeLoggedAt = at; print("[hand] dropped_by_age=\(handAgeDrops) last_age_ms=\(Int(f.age * 1000)) limit_ms=\(Int(WireGeometry.maxFrameAge * 1000))") }
+            }
+            return
+        }
         let aspect: CGFloat = CGFloat(f.pixelWidth) / CGFloat(f.pixelHeight)
         func send(_ kind: WireLayerKind, _ shapes: [WireShape]) {
             wireLatest[kind.rawValue].submit { [weak self] in self?.onWireframe?(kind, shapes) }
         }
+        // in2-152: this frame's log candidates, printed once per pass through WireLogCollector in the
+        // lab-proposed in-frame order (wire, hand, eye, face). hand is empty here: the hand worker's
+        // HandInputChoice is not on any bridge tree (named gap, returns/in2-147). eye is nil here: the
+        // EyeRectResolver log line is produced on the layout path (WireEyeLayout.rects caller), not in
+        // publishWireframe; when that call lands on the tree it feeds the same collector's eye slot.
+        var frameWireLines: [String] = []
+        var frameFaceLine: String? = nil
+        // One ordered pass per flush (wire, hand, eye, face); the per-site sentries below stay the producers
+        // (5s throttle, change-only, reason-change/1s), the collector owns cross-kind order and dedupe.
+        func flushFrameLog() {
+            let collected = WireLogCollector().collect(WireLogCollector.Frame(wire: frameWireLines, hand: [], eye: nil, face: frameFaceLine), state: wireLogState)
+            wireLogState = collected.state
+            frameWireLines = []
+            frameFaceLine = nil
+            for line in collected.lines { print(line) }   // gor_direct.log
+        }
         if f.delivery == "hand" {
-            // in2-148: the face hold's hand-overlap input reads the newest hand-worker box, whether or not the
-            // hand layer itself is drawn. The box is the joints' bounding box (FaceHoldWire.handBox).
-            if let box = FaceHoldWire.handBox(joints: f.hand?.joints) { faceHoldLastHandBox = (box, f.now) }
+            // D3: remember where the hands are (Vision normalized boxes of the joints) for the face hold.
+            handBoxes = f.visionFailed ? [] : WireMulti.hands(of: f).compactMap { hp -> CGRect? in
+                let pts = hp.joints.filter { $0.count >= 3 && $0[2] > 0.1 }
+                guard pts.count >= 3 else { return nil }
+                let xs = pts.map { $0[0] }, ys = pts.map { $0[1] }
+                return CGRect(x: xs.min()!, y: ys.min()!, width: xs.max()! - xs.min()!, height: ys.max()! - ys.min()!)
+            }
+            handBoxesAt = CACurrentMediaTime()
             guard flags.hand else { return }
             // Set camera-wire-multi: every hand the worker found, one shape each, capped (WireMulti.maxHands).
             send(.hand, f.visionFailed ? [] : WireMulti.hands(of: f).compactMap { WireGeometry.hand(joints: $0.joints, aspect: aspect) })
             return
         }
+        // Block dia-20261207-1545 D3: the head layer holds the last good face shape on a failed frame, a hand over the face or a landmark
+        // confidence under 0.4; only the head POSE layer (the rectangle pass below) keeps updating. The hold ends after 3 good frames in a row.
+        // Owner 2026-12-07 18:22 (landmark points of brow, eye, mouth, nose and outline do not move): a frame the detector did not process (a
+        // busy tick) is not a face failure and is not a good frame either; it is skipped here. Counting it as "fail" restarted the good streak
+        // every few frames, so the hold never ended (log 2026-12-07 18:20: "[face] hold reason=fail" for 111 s while a face with 87 landmarks, confidence 0.77,
+        // was in view) and the head layer kept redrawing the last good shape. Only a processed frame that failed in Vision counts as "fail".
+        if flags.head, f.delivery == "blink" || f.delivery == nil, f.processed || f.visionFailed {
+            let at: CFTimeInterval = CACurrentMediaTime()
+            let ok: Bool = f.processed && !f.visionFailed
+            let fresh: [CGRect] = at - handBoxesAt <= WireFaceHold.handFreshSeconds ? handBoxes : []
+            let shapes: [WireShape] = ok ? WireMulti.faces(f.landmarks, extra: f.extraLandmarks).compactMap { WireGeometry.face(landmarks: $0, aspect: aspect) } : []
+            // a frame with landmarks tests its own box; a processed frame with no face tests the last good box (the hand hid it)
+            let box: [Double]? = f.landmarks?.box ?? (shapes.isEmpty ? faceLastBox : nil)
+            let reason: String? = WireFaceHold.reason(ok: ok, box: box, landmarksConfidence: f.landmarks?.landmarksConfidence, handBoxes: fresh)
+            if ok, let l = f.landmarks, at - faceCountsLoggedAt > 5 { faceCountsLoggedAt = at; frameWireLines.append(WireGeometry.faceCountsLine(l)) }   // gor_direct.log, via WireLogCollector (in2-152)
+            // Packet in2-7 bound: a hold has a time cap (any-intersection + no cap is what froze the face for the
+            // owner, log 2026-12-08 02:37: "[face] hold reason=hand" chains of seconds). Past the cap a hand-occluded
+            // frame goes through with its own raw shapes and a failed frame clears the layer.
+            let holdCap: CFTimeInterval = reason == "fail" ? WireFaceHold.maxFailHoldSeconds : WireFaceHold.maxHandHoldSeconds
+            let holdExpired = faceHoldReason != nil && at - faceHoldStart >= holdCap
+            if reason != nil, !faceLastGood.isEmpty, !holdExpired {
+                faceGoodStreak = 0
+                if faceHoldReason == nil { faceHoldStart = at }
+                if faceHoldReason != reason || at - faceHoldLoggedAt >= 1 {
+                    faceHoldReason = reason; faceHoldLoggedAt = at
+                    frameFaceLine = "[face] hold reason=\(reason!) ms=\(Int((at - faceHoldStart) * 1000))"   // via WireLogCollector (in2-152)
+                }
+                send(.head, faceLastGood)
+            } else if reason != nil, holdExpired {
+                if at - faceHoldLoggedAt >= 1 { faceHoldLoggedAt = at; frameFaceLine = "[face] hold cap reached reason=\(reason!) ms=\(Int((at - faceHoldStart) * 1000))" }  // via WireLogCollector (in2-152) }
+                if ok, !shapes.isEmpty {
+                    faceHoldReason = nil; faceGoodStreak = 0
+                    faceLastGood = shapes; faceLastBox = f.landmarks?.box
+                    send(.head, shapes)
+                } else {
+                    faceLastGood = []; faceLastBox = nil
+                    send(.head, [])
+                }
+            } else if reason == nil, faceHoldReason != nil {
+                faceGoodStreak += 1
+                if faceGoodStreak >= WireFaceHold.resumeAfterGood {
+                    frameFaceLine = "[face] hold released ms=\(Int((at - faceHoldStart) * 1000))"   // via WireLogCollector (in2-152)
+                    faceHoldReason = nil; faceGoodStreak = 0
+                    faceLastGood = shapes.isEmpty ? [] : shapes; faceLastBox = f.landmarks?.box
+                    send(.head, shapes)
+                } else { send(.head, faceLastGood) }
+            } else if ok {
+                if !shapes.isEmpty { faceLastGood = shapes; faceLastBox = f.landmarks?.box } else { faceLastGood = []; faceLastBox = nil }
+                send(.head, shapes)
+            }
+        }
+        flushFrameLog()   // in2-152: failed frames return at the guard below; flush their candidates first
         guard f.processed, !f.visionFailed else { return }
         if flags.blink, f.delivery == "blink" || f.delivery == nil {
             send(.blink, WireMulti.faces(f.landmarks, extra: f.extraLandmarks).compactMap { WireGeometry.blink(landmarks: $0, aspect: aspect) })
         }
-        // Set camera-face: the head layer is the full set of Vision's face landmarks, one shape per measured face
-        // (the landmark pass runs for it; set camera-wire-multi).
-        if flags.head, f.delivery == "blink" || f.delivery == nil {
-            if let l = f.landmarks {
-                let at: CFTimeInterval = CACurrentMediaTime()
-                if at - faceCountsLoggedAt > 5 { faceCountsLoggedAt = at; print(WireGeometry.faceCountsLine(l)) }   // gor_direct.log
-            }
-            // in2-148: face hold (FaceHoldMachine r2, in2-34). One step per landmark-carrying frame; while
-            // holding, the head layer draws the last good shape (FaceHoldWire.unflatten of the machine's held
-            // vector) and only the head pose channels keep updating, through the untouched pose send below.
-            // The machine's log line is printed on a reason change and on the leaving frame, not per frame.
-            let freshHandBox: [Double]? = faceHoldLastHandBox.flatMap { f.now - $0.at <= WireGeometry.maxFrameAge ? $0.box : nil }
-            let holdOut = faceHoldMachine.step(FaceHoldWire.input(now: f.now, landmarks: f.landmarks, handBox: freshHandBox), state: faceHoldState)
-            faceHoldState = holdOut.state
-            let holdKey = holdOut.badReason.map { "hold \($0.rawValue)" } ?? "track"
-            if holdKey != faceHoldLastLogKey || holdOut.left, let line = holdOut.log { print(line) }   // gor_direct.log
-            faceHoldLastLogKey = holdKey
-            let heldLandmarks: CameraHelperIPC.FaceLandmarks? = holdOut.shape.flatMap { FaceHoldWire.unflatten($0) } ?? f.landmarks
-            send(.head, WireMulti.faces(heldLandmarks, extra: f.extraLandmarks).compactMap { WireGeometry.face(landmarks: $0, aspect: aspect) })
-        }
+        // Set camera-face: the head layer is sent by the hold step above (block dia-20261207-1545 D3).
         // Set camera-wire-pose (owner 2026-12-06 11:49): the face box and the x/y/z axes are their own layer, fed by the
         // rectangle pass; they no longer fill in for the head layer. One box per measured face (set camera-wire-multi).
         if flags.pose, f.delivery == "head" || f.delivery == nil {
             send(.pose, WireMulti.faces(f.rect, extra: f.extraRects).compactMap { WireGeometry.head(box: $0.box, yaw: $0.yaw, pitch: $0.pitch, roll: $0.roll, aspect: aspect) })
         }
-        // Set camera-wire-mesh (owner 2026-12-06 13:43 item 7): every face point triangulated, its own toggleable layer,
-        // fed by the landmark pass like head; one shape per measured face (set camera-wire-multi).
+        // Set camera-wire-mesh (owner 2026-12-06 13:43 item 7): the fixed edge table over the named points, its own toggleable
+        // layer, fed by the landmark pass like head; one shape per measured face (set camera-wire-multi). One mesh only (owner 2026-12-08 03:25 tour item 3).
         if flags.mesh, f.delivery == "blink" || f.delivery == nil {
-            let planes: Bool = UserDefaults.standard.bool(forKey: WireSwitches.planesKey)   // HeadTracker has no meshPlanes (the owner build 21:46 failed on that)
-            if planes, let l = f.landmarks {
+            if let l = f.landmarks {
                 let line: String = WireGeometry.meshRolesLine(l)
-                if line != meshRolesLogged { meshRolesLogged = line; print(String(line.prefix(1500))) }   // gor_direct.log, once per distinct result
+                if line != meshRolesLogged { meshRolesLogged = line; frameWireLines.append(String(line.prefix(1500))) }   // gor_direct.log, once per distinct result, via WireLogCollector (in2-152)
             }
-            send(.mesh, WireMulti.faces(f.landmarks, extra: f.extraLandmarks).compactMap { planes ? WireGeometry.planesMesh(landmarks: $0, aspect: aspect) : WireGeometry.mesh(landmarks: $0, aspect: aspect) })
+            send(.mesh, WireMulti.faces(f.landmarks, extra: f.extraLandmarks).compactMap { WireGeometry.mesh(landmarks: $0, aspect: aspect) })
         }
+        flushFrameLog()   // in2-152: end-of-frame pass (mesh candidates land here)
     }
 }
 
@@ -1315,10 +1477,103 @@ extension AppDelegate {
     @objc func menuCameraWireBlink() { CameraWireframe.shared.toggle(.blink) }
     @objc func menuCameraWirePose() { CameraWireframe.shared.toggle(.pose) }
     @objc func menuCameraWireMesh() { CameraWireframe.shared.toggle(.mesh) }
-    @objc func menuCameraWireMeshPlanes() { CameraWireframe.shared.toggleMeshPlanes() }
     @objc func menuCameraWireAll() { CameraWireframe.shared.toggleAll() }
     @objc func menuCameraWireShowAll() { CameraWireframe.shared.showAll() }
     @objc func menuCameraWireFill() { CameraWireframe.shared.toggleFill() }
+    @objc func menuCameraWireSizeSmall() { CameraWireframe.shared.setSize(0) }
+    @objc func menuCameraWireSizeMedium() { CameraWireframe.shared.setSize(1) }
+    @objc func menuCameraWireSizeLarge() { CameraWireframe.shared.setSize(2) }
 }
 
 
+// MARK: - EyeRectResolver.swift
+
+// EyeRectResolver.swift (in2-27, D2). Pure, Foundation only. vr180-look publishes a
+// per-eye picture rect in the film-frame message as lines 'eye=L x y w h' and 'eye=R x y w h'.
+// WireGeometry.rects must draw the PUBLISHED rects exactly: no drift calculation, no
+// rounding, no offset; the output rects are the parsed Doubles unchanged (tested for ==).
+// Parsing: tokens split on spaces and tabs; exactly 'eye=L' or 'eye=R' (upper case) plus four
+//   numbers x y w h. Rejected with a reason: other eye names, wrong token count, a number that
+//   does not parse, a non-finite number, a width or height <= 0 (negative or zero). x and y may
+//   be negative. A rejected line is ignored: it never replaces an earlier good line.
+// Duplicates: the LAST good line for an eye wins.
+// Resolve: both eyes published -> [L, R] in that order and
+//   '[wire] eyes L=<rect> R=<rect> src=shader'. Anything less -> only the left eye and
+//   '[wire] eye-rect missing'. The left eye then is the published L when present, else the whole
+//   frame (0, 0, frameW, frameH) (PROPOSAL: the frame is the neutral rect, it is not a drift
+//   calculation). A published R without a published L is not drawn (PROPOSAL: the pair is
+//   all or nothing). An unusable frame size (non-finite, <= 0) with no published L gives no
+//   rects and the missing line.
+// <rect> prints as "%.1f,%.1f,%.1fx%.1f" (x,y,wxh), the same as WireRectsLine; this only
+// formats the log, the rects stay exact.
+
+struct EyeRectResolver {
+    struct Rect: Equatable { let x: Double, y: Double, width: Double, height: Double }
+    enum Eye: String, Equatable { case L, R }
+
+    enum Parsed: Equatable {
+        case rect(Eye, Rect)
+        case rejected(String)
+    }
+
+    struct Output: Equatable {
+        let rects: [Rect]
+        let log: String
+        let published: Bool                 // both eyes were published and used
+        let rejectedLines: [String]         // reasons, in input order
+        let left: Rect?
+        let right: Rect?
+    }
+
+    static func parse(_ line: String) -> Parsed {
+        let t = line.split(whereSeparator: { $0 == " " || $0 == "\t" }).map(String.init)
+        guard t.count == 5 else { return .rejected("expected 'eye=L|R x y w h', got \(t.count) tokens") }
+        guard t[0] == "eye=L" || t[0] == "eye=R" else { return .rejected("unknown eye token") }
+        let eye: Eye = t[0] == "eye=L" ? .L : .R
+        var v: [Double] = []
+        for s in t[1...] {
+            guard let d = Double(s) else { return .rejected("eye=\(eye.rawValue): not a number") }
+            guard d.isFinite else { return .rejected("eye=\(eye.rawValue): non-finite number") }
+            v.append(d)
+        }
+        guard v[2] > 0, v[3] > 0 else { return .rejected("eye=\(eye.rawValue): width or height not positive") }
+        return .rect(eye, Rect(x: v[0], y: v[1], width: v[2], height: v[3]))
+    }
+
+    static func text(_ r: Rect) -> String { String(format: "%.1f,%.1f,%.1fx%.1f", r.x, r.y, r.width, r.height) }
+
+    static func valid(_ r: Rect) -> Bool { [r.x, r.y, r.width, r.height].allSatisfy { $0.isFinite } && r.width > 0 && r.height > 0 }
+
+    /// From message lines.
+    static func resolve(lines: [String], frameWidth: Double, frameHeight: Double) -> Output {
+        var l: Rect? = nil, r: Rect? = nil
+        var rejected: [String] = []
+        for line in lines {
+            guard line.contains("eye=") else { continue }     // not an eye line: other message content, ignored without a reason
+            switch parse(line) {
+            case .rect(.L, let x): l = x
+            case .rect(.R, let x): r = x
+            case .rejected(let why): rejected.append(why)
+            }
+        }
+        return resolve(left: l, right: r, frameWidth: frameWidth, frameHeight: frameHeight, rejected: rejected)
+    }
+
+    /// From already published rects (an invalid rect counts as absent, with a reason).
+    static func resolve(left: Rect?, right: Rect?, frameWidth: Double, frameHeight: Double, rejected: [String] = []) -> Output {
+        var why = rejected
+        var l = left, r = right
+        if let x = l, !valid(x) { why.append("eye=L: rect not usable"); l = nil }
+        if let x = r, !valid(x) { why.append("eye=R: rect not usable"); r = nil }
+        if let l = l, let r = r {
+            return Output(rects: [l, r], log: "[wire] eyes L=\(text(l)) R=\(text(r)) src=shader", published: true, rejectedLines: why, left: l, right: r)
+        }
+        let frameOK = frameWidth.isFinite && frameHeight.isFinite && frameWidth > 0 && frameHeight > 0
+        if let l = l { return Output(rects: [l], log: "[wire] eye-rect missing", published: false, rejectedLines: why, left: l, right: r) }
+        if frameOK {
+            return Output(rects: [Rect(x: 0, y: 0, width: frameWidth, height: frameHeight)], log: "[wire] eye-rect missing", published: false, rejectedLines: why, left: nil, right: r)
+        }
+        why.append("frame size not usable")
+        return Output(rects: [], log: "[wire] eye-rect missing", published: false, rejectedLines: why, left: nil, right: r)
+    }
+}

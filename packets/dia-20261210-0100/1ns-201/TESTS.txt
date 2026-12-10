@@ -1,0 +1,8 @@
+TEST TARGETS for wireframe geometry at 55985e88
+
+1. archive/gor/Tests/gorTests/CameraWireframeChecks.swift - INCLUDED.
+   gorTests unit target checks for CameraWireframe; a new geometry test belongs here.
+2. archive/gor/Tests/WireFrameStep/main.swift (9586 B) + R2/R3Reference.swift - NOT included.
+   Separate executable reference target, not a unit target.
+3. Tests/Structure/test_wireframe_w1.py, w3.py, w4.py - NOT included.
+   Python structure drills over source text, not geometry.
