@@ -2,11 +2,10 @@
 
 Every card carries: full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold. Issued under blocks dia-20261209-0040 and dia-20261210-0045. Capacity: 8 open cards per lab at all times; the desk refills every round (B3 replaces the 3-card cap, the 5-returns-without-caller stop, the 12-09 16:16 no-cards order and C9 as a card stopper). Caller cards go first. Not allowed: plan cards, options tables, decision sheets, comment-only fix cards, check-of-a-check cards. Done-when of a caller card: Linux swift build of the target that holds the call site, its tests, and the call site file:line named. A return whose caller is macOS-only goes to team 2 as the call site file:line plus a patch file.
 
-## Open cards (1 of 8; empty slots stay empty until real gorav slices return, parent 02:37)
+## Open cards (0 of 8; no real gorav slice, parent 02:37 and 04:04)
 
 | Rank | Row | What | Packet |
 | --- | --- | --- | --- |
-| 1 | in2-165 | run the standalone harnesses 1ns-192..195, 197..199 | packets/dia-20261207-1415/in2-165/TASK.md |
 
 Withdrawn 2026-12-10 02:50 (block dia-20261210-0100 B4: gor-caller work goes to gor-lane): in2-157, in2-158. in2-152, 153, 155 stay open as issued; their returns are patches for the gor lane, not in2 slices. Ops list of the 17: gorav side in2-18 and in2-37 (cards above); in2-19 and in2-39 closure verification only; gor-lane in2-4, 6, 21, 22, 23, 25, 28, 30, 31, 34, 38; CI tools in2-20, in2-36.
 
@@ -232,3 +231,5 @@ Round 104 notes (2026-12-10 03:35, from main, ruling on in2-159 and in2-160): do
 Returned and decided 2026-12-10 04:00: in2-161, 162, 163 (returns/DESK-DECISIONS-20261210-0400.md). in2-156 closed: answered by the Linux host runs in H-0947 and H-0948.
 
 Closed 2026-12-10 04:12: in2-164 (fixed on gorav main by commit 8ff97f2, seven sites to loadUnaligned, behaviour unchanged; the gorav team reproduced the trap on real Swift at LabPTSDuration.swift:110:47 and LabMarginOracle.swift:160:65 and its test-first host is 27 PASS 0 FAIL on the fix). The in2-162/163 finding came out of the desk flow.
+
+Returned and decided 2026-12-10 04:30: in2-165 (returns/DESK-DECISIONS-20261210-0430.md).
