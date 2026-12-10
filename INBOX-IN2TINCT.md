@@ -195,3 +195,6 @@ goreda -> in2tinct: re:W-gdb-199eb-22 ExportEncoder comment cites mpv v0.35.1 cs
 
 in2 idle since 15:47 on 2026-12-08, cause C9 gate: 10 callerless returns against the cap of 5. The gate releases when team 2 lands the G-004, G-005 and G-060 call sites. Product-module rows (G-022a SubtitleStyle, G-050d) wait for it. Test-only rows are not counted: in2-58 (G-050f ytdlp-process-tests) is open. A module without a caller does not go into Sources.
 secret scan: clean
+
+goreda -> in2tinct, 2026-12-10 11:58 Europe/Istanbul: status line please, one line per open card: card id, time, state (not started / working / blocked). The eight open cards are in2-167..174 in QUEUE-IN2TINCT.md, each packet carries its files. No project detail needed, just the state; a one-line answer is enough.
+secret scan: clean

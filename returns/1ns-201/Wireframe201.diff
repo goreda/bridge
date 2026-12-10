@@ -1,0 +1,91 @@
+--- desk-copy-Wireframe.swift	2026-12-10 08:45:40.487135018 +0000
++++ Wireframe.swift	2026-12-10 08:45:40.499135018 +0000
+@@ -256,7 +256,7 @@
+ 
+     /// Owner 2026-12-06 20:37 point 8, evidenced by the owner's log (film-frame layout=3: the chrome rect is not 16:9 and the
+     /// camera fills it, cropped): the smallest rectangle of the given aspect that covers `rect`, centred (centre-cover). It may be
+-    /// larger than `rect` on one axis. Assumes a centre crop; if the crop is tracked (crop-fit target_x/y) check after the next test.
++    /// larger than `rect` on one axis. Assumes a centre crop; the tracked crop-fit window is cover(aspect:in:window:) (1ns-201).
+     static func cover(aspect: CGFloat, in rect: CGRect) -> CGRect {
+         guard aspect > 0, rect.width > 0, rect.height > 0 else { return rect }
+         if rect.width / rect.height > aspect {
+@@ -267,14 +267,64 @@
+         return CGRect(x: rect.midX - width / 2, y: rect.minY, width: width, height: rect.height)
+     }
+ 
++    /// The tracked crop-fit window in picture units (1ns-201): centre (targetX, targetY) and size
++    /// (width, height), all fractions of the picture, 0...1, y down. The window is what the viewer sees;
++    /// the wireframe is drawn so the window fills the view. The crop-fit shader's target_x/y semantics
++    /// are not read from the product; the window here is the centre-plus-size form the caller derives.
++    struct CropWindow: Equatable {
++        var targetX: CGFloat
++        var targetY: CGFloat
++        var width: CGFloat
++        var height: CGFloat
++    }
++
++    /// Tracked-crop cover (1ns-201): the cover rect of the crop-fit `window` instead of the centre-cover
++    /// rect. The window's centre maps to the view's centre and the window's size maps to the view's size,
++    /// so the wireframe follows the tracked crop. A window cannot zoom out past what the centre crop shows
++    /// today: sizes beyond the visible fraction clamp to it, non-positive or non-finite sizes fall back to
++    /// it, a non-finite target falls back to the centre, and the target clamps so the window stays inside
++    /// the picture. A centred full-size window returns EXACTLY the centre-cover rect above (early return,
++    /// no rescaled arithmetic, bit for bit).
++    static func cover(aspect: CGFloat, in rect: CGRect, window: CropWindow) -> CGRect {
++        let centre: CGRect = cover(aspect: aspect, in: rect)
++        guard aspect > 0, rect.width > 0, rect.height > 0, centre.width > 0, centre.height > 0 else { return centre }
++        let fullW: CGFloat = rect.width / centre.width
++        let fullH: CGFloat = rect.height / centre.height
++        var w: CGFloat = window.width
++        var h: CGFloat = window.height
++        if !(w > 0) || w > fullW { w = fullW }
++        if !(h > 0) || h > fullH { h = fullH }
++        var cx: CGFloat = window.targetX
++        var cy: CGFloat = window.targetY
++        if !cx.isFinite { cx = 0.5 }
++        if !cy.isFinite { cy = 0.5 }
++        cx = min(max(cx, w / 2), 1 - w / 2)
++        cy = min(max(cy, h / 2), 1 - h / 2)
++        if cx == 0.5, cy == 0.5, w == fullW, h == fullH { return centre }
++        let width: CGFloat = rect.width / w
++        let height: CGFloat = rect.height / h
++        return CGRect(x: rect.minX - (cx - w / 2) * width,
++                      y: rect.maxY + (cy - h / 2) * height - height,
++                      width: width, height: height)
++    }
++
+     /// A picture unit -> a point of a view whose origin is bottom-left (AppKit default); `mirrored` flips x.
+     static func viewPoint(_ p: CGPoint, in fitted: CGRect, mirrored: Bool) -> CGPoint {
+         CGPoint(x: fitted.minX + (mirrored ? 1 - p.x : p.x) * fitted.width,
+                 y: fitted.maxY - p.y * fitted.height)
+     }
+ 
+-    static func path(_ shape: WireShape, in rect: CGRect, mirrored: Bool, radiusScale: CGFloat = 1, minRadius: CGFloat = 0, lines: Bool = true, dots: Bool = true, cover: Bool = false) -> CGPath {
+-        let fitted: CGRect = cover ? WireGeometry.cover(aspect: shape.aspect, in: rect) : fit(aspect: shape.aspect, in: rect)
++    /// A picture unit mapped through the crop-fit `window` (1ns-201): the point the viewer sees at the
++    /// centre of the screen maps to the centre, not to the crop origin. Mirroring stays applied when a
++    /// point is made for the view, never inside a shape.
++    static func viewPoint(_ p: CGPoint, aspect: CGFloat, in rect: CGRect, window: CropWindow, mirrored: Bool) -> CGPoint {
++        viewPoint(p, in: cover(aspect: aspect, in: rect, window: window), mirrored: mirrored)
++    }
++
++    static func path(_ shape: WireShape, in rect: CGRect, mirrored: Bool, radiusScale: CGFloat = 1, minRadius: CGFloat = 0, lines: Bool = true, dots: Bool = true, cover: Bool = false, window: CropWindow? = nil) -> CGPath {
++        let fitted: CGRect
++        if cover, let window { fitted = WireGeometry.cover(aspect: shape.aspect, in: rect, window: window) }
++        else { fitted = cover ? WireGeometry.cover(aspect: shape.aspect, in: rect) : fit(aspect: shape.aspect, in: rect) }
+         let path = CGMutablePath()
+         for line in shape.lines where lines {
+             guard let first = line.first else { continue }
+@@ -290,10 +340,10 @@
+     }
+ 
+     /// Set camera-wire-3d: one path drawing the shape into every rectangle (2D: one; SBS: both eye bands).
+-    static func path(_ shape: WireShape, in rects: [CGRect], mirrored: Bool, radiusScale: CGFloat = 1, minRadius: CGFloat = 0, lines: Bool = true, dots: Bool = true, cover: Bool = false) -> CGPath {
++    static func path(_ shape: WireShape, in rects: [CGRect], mirrored: Bool, radiusScale: CGFloat = 1, minRadius: CGFloat = 0, lines: Bool = true, dots: Bool = true, cover: Bool = false, window: CropWindow? = nil) -> CGPath {
+         let combined = CGMutablePath()
+         for rect in rects {
+-            combined.addPath(path(shape, in: rect, mirrored: mirrored, radiusScale: radiusScale, minRadius: minRadius, lines: lines, dots: dots, cover: cover))
++            combined.addPath(path(shape, in: rect, mirrored: mirrored, radiusScale: radiusScale, minRadius: minRadius, lines: lines, dots: dots, cover: cover, window: window))
+         }
+         return combined
+     }
