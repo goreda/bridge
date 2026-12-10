@@ -161,3 +161,8 @@ The 220752 figure is genuine stdout, recorded in HOST-RUN-208-CUE-R2-FULL.log, a
 | 1ns-201 rebased | returns/1ns-201/HOST-RUN-201-REBASED.log | build_exit=0, 16 PASS, ALL_CHECKS_PASS | Host green on the rebased base. The gorTests case does not run on Linux (it needs XCTest and `@testable import gor`, and its header says macOS), so it goes to the macOS lane. The card stays CLOSED on the round-112 bytes and the bytes do not change until the case runs. |
 
 Every 1ns card is now closed: 201 (round-112 bytes, case to the macOS lane), 202, 203, 204, 205, 206, 207, 208.
+
+## Desk rules recorded 2026-12-10 12:56
+
+- Colour type: one owner, one type. 1ns-214 and 1ns-215 introduce the RGBA colour type in `Sources/GorAVSubtitles/ASSParser.swift`; in2-179 and in2-181 work on four Doubles in `SubtitleTypography.swift` and must not create a colour type. Whichever card lands later, the desk rejects a second colour type at integration and asks for an adapter instead of merging two copies.
+- Host versus product, and the unit rule, already stand: a card that needs a unit the mpv manual does not state returns BLOCKED_INPUT naming the key rather than choosing one.

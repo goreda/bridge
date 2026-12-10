@@ -204,12 +204,16 @@ Every card below is product behaviour in the gorav subtitle module: a property r
 | 6 | 1ns-214 | CONF-global-sub-color | the r/g/b/a colour parses into RGBA with typed refusals and a round trip to ASS ARGB | packets/dia-20261210-1245/1ns-214/TASK.md |
 | 7 | 1ns-215 | CONF-global-sub-border-color | the border colour, its source and its default | packets/dia-20261210-1245/1ns-215/TASK.md |
 
-The eighth card does not exist in the pool, and this line is the reason rather than a card that pretends to be one. The M1 none rows 1ns can reach are exhausted: the seven subtitle discovery and selection rows went into the 1150 cut, and the rows left are
+The eighth card is 1ns-216, cut on the owner's decision of 12:55: the `LAUNCH-volume` row becomes a pure mapping from the stored default volume to the launch volume, tested on Linux, with the AppKit call site kept as one named line and labelled NOT_RUN (macOS). It is product work, not a record card, and it does not depend on a Mac.
 
-- PROP-ao-mute, PROP-audio, PROP-mute, LAUNCH-volume, LAUNCH-pause: their gor call sites are AppKit app files (MenuActions.swift, AppDelegate.swift, MPVCommand.swift), so they are macOS-only and belong to team 2, not to a Linux card.
+The rows left over are the reason there is no ninth card, and this line is that reason rather than a card that pretends to be one. The M1 none rows 1ns can reach are exhausted: the seven subtitle discovery and selection rows went into the 1150 cut, and the rows left are
+
+- PROP-ao-mute, PROP-audio, PROP-mute, LAUNCH-pause: their gor call sites are AppKit app files (MenuActions.swift, AppDelegate.swift, MPVCommand.swift) and they carry no pure rule to pull out, so they are macOS-only and belong to team 2, not to a Linux card. LAUNCH-volume is no longer in this list: it is 1ns-216.
 - CONF-global-sub-gauss: no separate behaviour from the blur gate on in2-177; cutting it here would be a duplicate card.
 - PROP-user-data-gor-test-vr-sub-dial: user-data is a session-level container and the gorav package has no session target these labs can build; the row needs a home decision before it can be a card.
 - ENGINE-E1-fallback, ENGINE-E1-heat: owner-capture and ops dependent, not a code card.
 - DEF-aac/mp3/opus/ac3/eac3-seek0-redecode: decoder-lane defects owned by the gdb gorav integrator, and they need that lane's W073v4 evidence before a card is honest.
 
-Routes to the eighth card, for the owner to pick: the five decoder-lane defects with their evidence released to these labs; or the five macOS rows handed to team 2 as file:line plus patch; or one LEDGER addition (additions stand at 0/3).
+Routes the owner closed at 12:55: the decoder-lane defects stay in the decoder lane with their own evidence (collision risk), and a LEDGER addition is not product work. The macOS rows go to team 2 as file:line plus patch if team 2 has capacity.
+
+Base note: the tip at 12:55 was 5cb5d9a; `Sources/GorAVSubtitles/SubtitleTypography.swift` at that tip differs from the 12:49 read used by the 14 packets only by a trailing newline, and each packet's BASE-SHA256.txt pins the bytes the lab starts from.
