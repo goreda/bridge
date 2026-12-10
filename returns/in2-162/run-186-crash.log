@@ -1,0 +1,53 @@
+Swift/UnsafeRawPointer.swift:440: Fatal error: load from misaligned raw pointer
+
+*** Signal 4: Backtracing from 0x7f246a35fd14... done ***
+
+*** Program crashed: Illegal instruction at 0x00007f246a35fd14 ***
+
+Thread 0 "lab-ptsduration" crashed:
+
+0              0x00007f246a35fd14 closure #1 in closure #1 in closure #1 in _assertionFailure(_:_:file:line:flags:) + 308 in libswiftCore.so
+1 [ra]         0x00007f246a35fac2 closure #1 in closure #1 in _assertionFailure(_:_:file:line:flags:) + 257 in libswiftCore.so
+2 [ra]         0x00007f246a35f97d closure #1 in _assertionFailure(_:_:file:line:flags:) + 380 in libswiftCore.so
+3 [ra]         0x00007f246a4e2e76 _assertionFailure(_:_:file:line:flags:) + 229 in libswiftCore.so
+4 [ra]         0x00007f246a4e30ce _fatalErrorMessage(_:_:file:line:flags:) + 45 in libswiftCore.so
+5 [ra]         0x00007f246a564d30 UnsafeRawBufferPointer.load<A>(fromByteOffset:as:) + 191 in libswiftCore.so
+6 [ra]         0x0000563fe8d7a142 closure #1 in static LabPTS.u32(_:_:) + 81 in lab-ptsduration-tests at /tmp/work/in2-161/tree/Sources/GorAVPlaybackCore/LabPTSDuration.swift:110:47
+7 [ra] [thunk] 0x0000563fe8d7bf10 partial apply for closure #1 in static LabPTS.u32(_:_:) + 15 in lab-ptsduration-tests at //<compiler-generated>
+8 [ra]         0x00007f246969669f partial apply for closure #1 in Data.InlineData.withUnsafeBytes<A>(_:) + 30 in libFoundationEssentials.so
+9 [ra]         0x00007f246970fd58 Data.InlineData.withUnsafeBytes<A>(_:) + 263 in libFoundationEssentials.so
+
+
+Registers:
+
+rax 0x0000000000000000  0
+rdx 0x0000000000000001  1
+rcx 0x0000000000000002  2
+rbx 0x0000563a8fa058e6  94809517742310
+rsi 0x0000000000000007  7
+rdi 0x0000563fec5a2010  03 00 04 00 02 00 01 00 03 00 02 00 01 00 01 00  ················
+rbp 0x00007ffff2b0a870  b0 a8 b0 f2 ff 7f 00 00 c2 fa 35 6a 24 7f 00 00  °¨°òÿ···Âú5j$···
+rsp 0x00007ffff2b0a860  20 00 00 00 00 00 00 00 b8 01 00 00 00 00 00 00   ·······¸·······
+ r8 0x0000563fec5d60a0  e6 58 a0 8f 3a 56 00 00 e6 c5 5c 96 c6 77 94 d2  æX ·:V··æÅ\·Æw·Ò
+ r9 0x00007ffff2b0a650  46 61 74 61 6c 20 65 72 72 6f 72 3a 20 6c 6f 61  Fatal error: loa
+r10 0x0000000000000000  0
+r11 0xd29477c6965cc5e6  15173884739327935974
+r12 0x0000000000000000  0
+r13 0x00007ffff2b0acc0  00 ad b0 f2 ff 7f 00 00 50 ce 79 6a 24 7f 00 00  ·­°òÿ···PÎyj$···
+r14 0x0000000000000001  1
+r15 0x0000000000000001  1
+rip 0x00007f246a35fd14  0f 0b 48 83 ec 08 48 8d 05 3f e0 46 00 48 8d 3d  ··H·ì·H··?àF·H·=
+
+rflags 0x0000000000010206  PF
+
+cs 0x0033  fs 0x0000  gs 0x0000
+
+
+Images (49 omitted):
+
+0x0000563fe8c2e000–0x0000563fe91e29f8 <no build ID>                            lab-ptsduration-tests      /tmp/work/in2-161/tree/.build/x86_64-unknown-linux-gnu/debug/lab-ptsduration-tests
+0x00007f2469400000–0x00007f246987e708 <no build ID>                            libFoundationEssentials.so /tmp/swift603/usr/lib/swift/linux/libFoundationEssentials.so
+0x00007f246a200000–0x00007f246a795930 b9f29f81b467904a40bdaaa0b0f84468865569b7 libswiftCore.so            /tmp/swift603/usr/lib/swift/linux/libswiftCore.so
+
+Backtrace took 0.17s
+

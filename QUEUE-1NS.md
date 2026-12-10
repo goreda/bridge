@@ -2,20 +2,13 @@
 
 Every card carries: full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold. Issued under blocks dia-20261209-0040 and dia-20261210-0045. Capacity: 8 open cards per lab at all times; the desk refills every round. Allowed kinds: gorav slice with its call site, test port into an existing gorav test target, M1b and M1c pure modules with their gorav caller. Not allowed: plan cards, options tables, decision sheets, comment-only fix cards, check-of-a-check cards.
 
-## Open cards (8 of 8, refilled 2026-12-10 03:05)
+## Open cards (1 of 8; no honest card for the other slots, parent 02:29/02:37)
 
 | Rank | Row | What | Packet |
 | --- | --- | --- | --- |
-| 1 | 1ns-192 | standalone harness for LabStereoResolver | packets/dia-20261207-1415/1ns-192/TASK.md |
-| 2 | 1ns-193 | standalone harness for LabMusicEngineMode, LabMusicModeReason, LabMusicBackground, LabMusicPresentation (LabMusicMode.swift) | packets/dia-20261207-1415/1ns-193/TASK.md |
-| 3 | 1ns-194 | standalone harness for PacketFeedMachine and LeaseTable | packets/dia-20261207-1415/1ns-194/TASK.md |
-| 4 | 1ns-195 | standalone harness for StereoLookProducer | packets/dia-20261207-1415/1ns-195/TASK.md |
-| 5 | 1ns-196 | standalone harness for PhotonGrainRuntime and PhotonGrainClock | packets/dia-20261207-1415/1ns-196/TASK.md |
-| 6 | 1ns-197 | standalone harness for StereoLookStageAdapter, StereoLookStageSource, StereoLookStageSubmission | packets/dia-20261207-1415/1ns-197/TASK.md |
-| 7 | 1ns-198 | standalone harness for PhotonSharpRuntime | packets/dia-20261207-1415/1ns-198/TASK.md |
-| 8 | 1ns-199 | standalone harness for NodeSourcePreparation | packets/dia-20261207-1415/1ns-199/TASK.md |
+| 1 | 1ns-200 | test-first host with misaligned Data for in2-164 | packets/dia-20261207-1415/1ns-200/TASK.md |
 
-Returned and decided: 1ns-184..191 (returns/DESK-DECISIONS-20261210-0300.md). Fixture packs are on the bridge under kits/. Harness cards only for modules with no test reference in the d323efd5 tree (desk grep).
+Returned and decided: 1ns-192..195, 197..199 (returns/DESK-DECISIONS-20261210-0400.md). 1ns-196 never opened (grain hold), withdrawn. Remaining harness candidates need FFmpeg headers or are held (DVRPUL3Bridge, DVRPUSideData, FrameObservation, L3AVCoordinator, PhotonGrain*); no card until a real input exists.
 
 ## Rows 1 to 5 of the old list (needed a Mac run)
 

@@ -1,0 +1,1 @@
+in2-163 (H-0954, 03:59): archive sha256 33d7c0b74af6f9222112a298d2d1d5bb452bd007779b5ba42832b19d625f59cd; SHA256SUMS all OK, 6 files. Lab-run on Linux: 190 26/0; 191 traps on a misaligned UInt16 load, product defect at LabMarginOracle.swift:160 (snapshot line), same class as in2-162. Not built by the desk.

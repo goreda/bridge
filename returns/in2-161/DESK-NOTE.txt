@@ -1,0 +1,1 @@
+in2-161 (H-0952, 03:45): archive sha256 a7a022866f72fe83c7a482e40ab2b852fed502c7ce76fa9f7147b5e904ac67f0, equals the page entry; SHA256SUMS all OK, 6 files. Fixture packs run on the clean d323efd5 copy: vtt-parser-tests 84/84, cue-output-tests 146/146 (lab counts; the desk saw the summary lines in the logs). Not built by the desk.

@@ -1,0 +1,50 @@
+Swift/UnsafeRawPointer.swift:440: Fatal error: load from misaligned raw pointer
+
+*** Signal 4: Backtracing from 0x7f2a07b5fd14... done ***
+
+*** Program crashed: Illegal instruction at 0x00007f2a07b5fd14 ***
+
+Thread 0 "lab-margin-orac" crashed:
+
+0              0x00007f2a07b5fd14 closure #1 in closure #1 in closure #1 in _assertionFailure(_:_:file:line:flags:) + 308 in libswiftCore.so
+1 [ra]         0x00007f2a07b5fac2 closure #1 in closure #1 in _assertionFailure(_:_:file:line:flags:) + 257 in libswiftCore.so
+2 [ra]         0x00007f2a07b5f97d closure #1 in _assertionFailure(_:_:file:line:flags:) + 380 in libswiftCore.so
+3 [ra]         0x00007f2a07ce2e76 _assertionFailure(_:_:file:line:flags:) + 229 in libswiftCore.so
+4 [ra]         0x00007f2a07ce30ce _fatalErrorMessage(_:_:file:line:flags:) + 45 in libswiftCore.so
+5 [ra]         0x00007f2a07d64d30 UnsafeRawBufferPointer.load<A>(fromByteOffset:as:) + 191 in libswiftCore.so
+6 [ra]         0x00005619811dff7c closure #1 in static LabMargin.readFrame(_:) + 491 in lab-margin-oracle-tests at /tmp/work/in2-161/tree/Sources/GorAVPlaybackCore/LabMarginOracle.swift:160:65
+7 [ra] [thunk] 0x00005619811dffe4 partial apply for closure #1 in static LabMargin.readFrame(_:) + 19 in lab-margin-oracle-tests at //<compiler-generated>
+
+
+Registers:
+
+rax 0x0000000000000000  0
+rdx 0x0000000000000001  1
+rcx 0x0000000000000002  2
+rbx 0x00000005619b2379  23112393593
+rsi 0x0000000000000007  7
+rdi 0x00005619b2344010  05 00 02 00 01 00 03 00 02 00 00 00 00 00 01 00  ················
+rbp 0x00007ffcaad2dd30  70 dd d2 aa fc 7f 00 00 c2 fa b5 07 2a 7f 00 00  pÝÒªü···Âúµ·*···
+rsp 0x00007ffcaad2dd20  20 00 00 00 00 00 00 00 b8 01 00 00 00 00 00 00   ·······¸·······
+ r8 0x00005619b2379690  79 23 9b 61 05 00 00 00 00 ed 35 28 7c 3f 19 7d  y#·a·····í5(|?·}
+ r9 0x00007ffcaad2db10  00 00 00 00 00 00 00 00 7c 00 00 00 77 00 00 00  ········|···w···
+r10 0x0000000000000000  0
+r11 0x7d193f7c2835ed00  9014305931641875712
+r12 0x0000000000000000  0
+r13 0x00007ffcaad2e010  00 00 00 00 00 00 00 00 06 00 00 00 00 00 00 00  ················
+r14 0x0000000000000001  1
+r15 0x0000000000000001  1
+rip 0x00007f2a07b5fd14  0f 0b 48 83 ec 08 48 8d 05 3f e0 46 00 48 8d 3d  ··H·ì·H··?àF·H·=
+
+rflags 0x0000000000010202  
+
+cs 0x0033  fs 0x0000  gs 0x0000
+
+
+Images (50 omitted):
+
+0x00005619810b4000–0x00005619816629e8 <no build ID>                            lab-margin-oracle-tests /tmp/work/in2-161/tree/.build/x86_64-unknown-linux-gnu/debug/lab-margin-oracle-tests
+0x00007f2a07a00000–0x00007f2a07f95930 b9f29f81b467904a40bdaaa0b0f84468865569b7 libswiftCore.so         /tmp/swift603/usr/lib/swift/linux/libswiftCore.so
+
+Backtrace took 0.14s
+
