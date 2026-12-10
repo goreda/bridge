@@ -1,0 +1,12 @@
+--- a/Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift	2026-12-09 23:47:32.704090504 +0000
++++ b/Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift	2026-12-09 23:47:32.770878620 +0000
+@@ -1091,6 +1091,9 @@
+                 let result = await SeekGateDriver.run(
+                     seconds: seconds, baseline: gateBaseline,
+                     comparison: .atLeast,   // in2-145: gate poll stays `>=`; .greaterThan is goreda's choice
++                    videoOutcome: { if case .committedAndReset = videoOutcome { return .committedAndReset }
++                                    if case .noChange = videoOutcome { return .noChange }
++                                    return .other }(),   // in2-159: the same video result the seek just produced
+                     sample: { SeekGateSample(counters: await Self.gateCounters(pump),
+                                              tornDown: self.tornDown, cancelled: Task.isCancelled) },
+                     elapsed: { wall.now - started },

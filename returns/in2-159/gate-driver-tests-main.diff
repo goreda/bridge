@@ -1,0 +1,24 @@
+--- a/Sources/gate-driver-tests/main.swift	2026-12-09 23:47:32.518779541 +0000
++++ b/Sources/gate-driver-tests/main.swift	2026-12-09 23:52:53.400172592 +0000
+@@ -47,5 +47,21 @@
+ check(r.0 == .failed(reason: "frame0Timeout") && r.1 == 502, "greaterThan: waits at 10.0 s, fails on the next poll (10.02 s)", "\(r)")
+ r = await run([S(base), S(base)] + (0..<498).map { _ in S(base) } + [S(C(shown: 101, submitted: 121, refusalCount: 3))], base: base, comparison: .greaterThan)
+ check(r.0 == .presented, "greaterThan: a frame at exactly 10.0 s still counts as presented", "\(r)")
++// in2-159: video leg outcome through SeekTagAdapter.videoFeed
++func runV(_ script: [SeekGateSample], base: C, outcome: SeekTagAdapter.VideoOutcome) async -> (SeekGateResult, Int) {
++    let r = Rig(script)
++    let res = await SeekGateDriver.run(seconds: 8, baseline: base, videoOutcome: outcome,
++        sample: { r.sample() }, elapsed: { r.t }, sleep: { r.t += .milliseconds(20) })
++    return (res, r.i)
++}
++r = await runV([S(C(shown: 101, submitted: 121, refusalCount: 3))], base: base, outcome: .committedAndReset)
++check(r.0 == .presented && r.1 == 1, "159 committedAndReset: same as the default feed", "\(r)")
++r = await runV([S(C(shown: 101, submitted: 121, refusalCount: 3))], base: base, outcome: .noChange)
++check(r.0 == .failed(reason: "videoRefused") && r.1 == 0, "159 noChange: videoRefused enters the machine (idle, producer resumed), no gate, pump never polled", "\(r)")
++// in2-151 interplay: the pump zeroes its counters at the seek, below the baseline taken before it
++r = await run([S(C()), S(C(shown: 1, submitted: 1))], base: base)
++check(r.0 == .presented, "159 counters reset by the seek (below baseline): poll dropped, baseline restarts, frame still presents", "\(r)")
++r = await run([S(C()), S(C(shown: 0, submitted: 3), torn: true)], base: base)
++check(r.0 == .rearmNilAnchor, "159 reset then RUN5 teardown with submitted frames and no refusal -> rearmNilAnchor", "\(r)")
+ print(failures == 0 ? "ALL PASS" : "FAILURES \(failures)")
+ exit(failures == 0 ? 0 : 1)

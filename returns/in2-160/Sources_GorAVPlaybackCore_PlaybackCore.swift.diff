@@ -1,0 +1,54 @@
+--- a/Sources/GorAVPlaybackCore/PlaybackCore.swift	2026-12-09 23:47:32.708462389 +0000
++++ b/Sources/GorAVPlaybackCore/PlaybackCore.swift	2026-12-09 23:53:48.036503104 +0000
+@@ -639,6 +639,9 @@
+     /// nothing else reads them.
+     public private(set) var liveSubmittedCount = 0
+     public private(set) var liveRefusalCount = 0
++    /// in2-160: live count of pulls/frames fenced as stale by a seek (barrier, revision move, pause, wait); the SeekLandingStateMachine gate poll's stalePulls input.
++    /// Same four sites as stats.seekStalePulls; restarts on every successful seek like the two above.
++    public private(set) var liveStalePullCount = 0
+     /// native100 instrumentation (ported): pts of the MOST RECENT decoded
+     /// frame that reached the pump while the landing was pending and the
+     /// anchor nil (unbounded - includes >=target arrivals that then
+@@ -948,6 +951,7 @@
+         self.seekLandingTarget = seekLandingTarget   // nil = plain arrival anchoring
+         liveSubmittedCount = 0   // in2-151: submitted/refusal counters restart on every successful seek
+         liveRefusalCount = 0
++        liveStalePullCount = 0
+         ledger?.append(session: ledgerSession, generation: ledgerGeneration, segment: .pump,
+                        subsystem: .video, kind: .presentationReset)
+         releaseSeekWaiters()
+@@ -1024,13 +1028,13 @@
+             // revision moved DURING the pull: fence typed and re-pull.
+             if seekBarrierInFlight {
+                 await waitForSeekBarrier()
+-                stats.seekStalePulls += 1
++                stats.seekStalePulls += 1; liveStalePullCount += 1
+                 ledger?.append(session: ledgerSession, generation: ledgerGeneration, segment: .pump,
+                                subsystem: .video, kind: .staleRevisionFenced, note: "barrierPullFence")
+                 continue
+             }
+             if pullRevision != (commit?.revision ?? presentationRevision) {
+-                stats.seekStalePulls += 1
++                stats.seekStalePulls += 1; liveStalePullCount += 1
+                 ledger?.append(session: ledgerSession, generation: ledgerGeneration, segment: .pump,
+                                subsystem: .video, kind: .staleRevisionFenced, note: "stalePullFence")
+                 continue
+@@ -1161,7 +1165,7 @@
+                 if paused && seekLandingTarget == nil {
+                     if await parkWhilePaused(stats: &stats, reason: &reason) { break pumpLoop }
+                     if pullRevision != (commit?.revision ?? presentationRevision) || seekBarrierInFlight {
+-                        stats.seekStalePulls += 1
++                        stats.seekStalePulls += 1; liveStalePullCount += 1
+                         ledger?.append(session: ledgerSession, generation: ledgerGeneration, segment: .pump,
+                                        subsystem: .video, kind: .staleRevisionFenced, pts: frame.ptsSeconds,
+                                        note: "stalePauseFence")
+@@ -1346,7 +1350,7 @@
+                     // barrier landing during the wait fences the frame
+                     // typed instead of re-admitting it under a new ticket.
+                     if pullRevision != (commit?.revision ?? presentationRevision) || seekBarrierInFlight {
+-                        stats.seekStalePulls += 1
++                        stats.seekStalePulls += 1; liveStalePullCount += 1
+                         ledger?.append(session: ledgerSession, generation: ledgerGeneration, segment: .pump,
+                                        subsystem: .video, kind: .staleRevisionFenced, pts: frame.ptsSeconds,
+                                        note: "staleWaitFence")

@@ -1,0 +1,7 @@
+279c90c0e8729268ad91c391db70468b8659d2d61b29010f23d2d92815cafd2a  ./GorAVEmbeddedSession.swift.diff
+68e8a266717d0776ccd7b7f251b4dcbc64370de504340e4f94fcfab025175d7e  ./REPORT.md
+13964f567904c6658dcb2b3cd7322b8f8d40855ac0ff915e084c8e1f0a99a114  ./SeekGateDriver.swift.diff
+d087ecd7116c6a5701b07b0d20406fdb7348b54a6d66806353fca45275676136  ./gate-driver-tests-main.diff
+0f5494c09d3b45c013cfc4832c4945ac505ce9c905dfd91e917b1c9260312e35  ./whole/GorAVEmbeddedSession.swift
+4555445467fd8c83dc68dfb50878e986febe8226e6ca96a9eb5edd5b23bd5842  ./whole/SeekGateDriver.swift
+d3f211a3916158cb2f6e931cf504a50bdd40d11f5667e318cf21b383d615c17d  ./whole/gate-driver-tests-main.swift

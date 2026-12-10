@@ -351,3 +351,5 @@ No row is marked rejected. Superseded: in2-1 r1, in2-2 v1 (rejected in 1ns-1 as 
 | 1ns-189 LABCROPENGINE-HARNESS | 1ns | yes (returns/1ns-189, sha verified) | integrate as test data or harness; every check NOT_RUN | none recorded | none (no owner round recorded) | in2 run (in2-162) |
 | 1ns-190 LABVOBSUBDECODER-HARNESS | 1ns | yes (returns/1ns-190, sha verified) | integrate as test data or harness; every check NOT_RUN | none recorded | none (no owner round recorded) | in2 run (in2-163) |
 | 1ns-191 LABMARGINORACLE-HARNESS | 1ns | yes (returns/1ns-191, sha verified) | integrate as test data or harness; every check NOT_RUN | none recorded | none (no owner round recorded) | in2 run (in2-163) |
+| in2-159 SEEKTAG-VIDEOFEED-WIRE | in2 | yes (returns/in2-159, sha verified) | integrate as patch set; team 2 reads against main | none recorded | none (no owner round recorded) | gorav SeekGateDriver; session edit macOS-only |
+| in2-160 STALE-PULL-COUNTER | in2 | yes (returns/in2-160, sha verified) | integrate as patch set; team 2 reads against main, overlap likely | none recorded | none (no owner round recorded) | gorav FramePump / gateCounters |
