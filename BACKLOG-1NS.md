@@ -156,3 +156,23 @@ Twenty-one `none` rows carry a `sub` id at LEDGER `defbb568`. Every one has a di
 | `PROP-sub-pos`, `PROP-sub-scale`, `PROP-sub-start`, `PROP-sub-end` | already carried by cards 1ns-223/234/235; the LEDGER still says `none` because those are in the lab, not on main |
 
 So the subtitle module cannot supply ten cut-ready cards on its own at this moment, and it will not next round either: two rows are cut, two wait on 236, three wait on 233, and the rest are design orders, other lanes, or already implemented. **The next ten have to come from the playback/render lane** (`gorav-5d90e4a7-playback-render`: GorAVPlaybackCore 99 files, GorAVMetalPresenter 20), which needs the same treatment as the subtitle module just got: a main-bytes snapshot with `FILES.tsv`, then cards cut from it. That is an order for the next round, not a reason to idle: the desk reads that export and cuts from it.
+
+## Order, round 178 (2026-12-11 02:20): what the next ten need from playback and render, by path
+
+The subtitle module is accounted for and cannot supply ten. The next ten come from the playback and render lane, and this is the shape they need, named rather than guessed: the desk holds the 5d90e4a7 export in `packets/dia-20261211-0040/gorav-5d90e4a7-playback-render/` (119 files: GorAVPlaybackCore 99, GorAVMetalPresenter 20), but that is a main tip older than `0c01c0c7`, so it cannot serve as a base for the same reason the per-card archive cannot.
+
+**Directories to snapshot**, both under `Sources/`, at the gorav main sha current when the snapshot is taken:
+
+1. `Sources/GorAVPlaybackCore` - 99 Swift files, the property and state lane: `PROP-hwdec`, `PROP-video-params*`, `PROP-video-out-params*`, `PROP-video-dec-params*`, `PROP-video-format`, `PROP-video-frame-info`, `PROP-video-osd`, `PROP-scale`, `PROP-cscale`, `PROP-current-tracks-video*`, `PROP-current-window-scale`, `PROP-osd-scale-by-window`, `PROP-playback-abort`, `PROP-sub-scale`, `LAUNCH-sub-scale`, `CONF-global-blend-subtitles`.
+2. `Sources/GorAVMetalPresenter` - 20 Swift files, the render lane, for the rows whose seam is a present-stage geometry or a surface contract.
+
+**Files the desk would cut from first**, read in the 5d90e4a7 tree this round so these are names and not guesses:
+
+- `GorAVPlaybackCore/HostTransform.swift` - `HostTransform`, `HostTransformOutcome`, `hostTransformQuad`, `VideoRect`, `EffectiveVideoGeometry`, `effectiveVideoRect`, `effectiveVideoGeometry`. This is the geometry seam the `video-params` and `video-out-params` rows land on.
+- `GorAVPlaybackCore/FrameUniformABI.swift` - `FrameUniformABI`, `FitID`, `Lane`, `valid(_:)`, `FrameUniformConsumerError`, `PresenterUniformConsumer.Block`. The typed-ABI seam for the frame uniform family.
+- `GorAVPlaybackCore/ObservationSurface.swift` - carries `hwdec`, so it is where `PROP-hwdec` starts.
+- `GorAVMetalPresenter/core/AspectFit.swift` - `PixelRect`, `AspectFit`, `fit(drawableW:drawableH:frameW:frameH:)`, `isLetterbox`. The letterbox seam for the render-side geometry rows.
+- `GorAVMetalPresenter/core/RendererTargetSize.swift` - the target-size seam, 622 bytes, small enough to be a first card.
+- `GorAVMetalPresenter/core/SurfaceContract.swift` and `GorAVPlaybackCore/HUDStateModel.swift` - both carry `gamma`, so they are where the colour and gamma rows start.
+
+**What the desk needs to make them cards**: the same treatment the subtitle module got - a sha-named snapshot directory `snapshots/main-bytes/gorav-<sha12>/` with `FILES.tsv` (path, bytes, sha256, git blob sha1), `MAIN-SHA.txt` and a tar, taken at current main. Two directories, or one snapshot containing both; the path matters less than the sha in it and the per-file list beside it. With that, each of the rows above becomes a card against identifiable bytes, and the file-count and seam reads above are the map of where each one lands.

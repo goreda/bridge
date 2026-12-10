@@ -39,9 +39,13 @@ No behaviour change when `sub-file-paths` is empty, which is the default state t
 
 Derived before the run from the file itself and not to be adjusted after it: 10 top-level `check(` statements, no loop. If your run prints another number, the difference is in the file you built and the return must say which line was added or dropped.
 
+## Shape of the return
+
+The desk ships the assertions as a fragment plus a runner template, because it holds no Swift toolchain and will not pretend to have compiled one. The return must be one runnable file: `files/RUNNER-TEMPLATE.swift` filled with these assertions, unchanged.
+
 ## Done means
 
-- **Card run:** the runnable test against the card's product file. `ALL_CHECKS_PASS n=10`, exit 0.
+- **Card run:** the runnable test against the card's product file. `files/RUNNER-TEMPLATE.swift` is the required shape: import, a `check` that counts, the assertions byte for byte, `ALL_CHECKS_PASS n=<passed>`, and exit codes that separate zero checks from a pass. A fragment with no import, no runner and no helper is not a return; that is the shape that had to be re-cut as 232 to 236. `ALL_CHECKS_PASS n=10`, exit 0.
 - **Base run:** the **rewritten** test against `files/base-SubtitleAutoLoad.swift`. Expected red: the base has no `searchDirectories` and no `entriesByDirectory` parameter, so the red names the absent symbol. Do not run a base test file against the base product; it proves nothing.
 - State the sha256 of every file in the module glob, in both runs, and paste both runs' full output and exit codes.
 - gor call-site diff: the controller's discovery call becomes `discover(forVideoPath:searchPaths:)`. Ship it as a diff, marked **NOT_RUN on macOS**.
