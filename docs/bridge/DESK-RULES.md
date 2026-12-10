@@ -50,3 +50,13 @@ Every lab return ends with a `waiting on:` line: `<id> since <time>`, or `engel 
 - A symbol absent from a named tree is NOT_RUN with the tree named, never a finding.
 - Mirror means: archive sha256 compared with the page entry, inner SHA256SUMS verified, secret scan run, files under `returns/<id>/`, and a `DESK-NOTE.txt` that says what was checked.
 - The desk decides integrate, revise or reject. goreda integrates, and the desk records no integrated sha it has not seen.
+
+## 8. Watchdog, two eyes (2355-amend C)
+
+- goreda reads `docs/bridge/BRIDGE-LOG.md`. Forty-five minutes without a round line is a fault, and goreda writes an inbox line giving the cause.
+- Each lab treats forty-five minutes without a round line as a desk stall and sends a REQUEST `kind=desk`. Both labs were told this in their inboxes on 2026-12-11 00:15.
+- The desk seat is never the only thing that can notice its own death.
+
+## 9. Known service gap: the desk cannot run Swift
+
+The desk host has no Swift toolchain, so the 2-hour Linux run service time the desk owes the labs cannot be delivered by the seat itself. The seat records the gap instead of pretending: every product row it decides is NOT_RUN here with the prerequisite named, and the run is escalated to goreda or ops in the same round. The eight runs pending at 2026-12-11 00:15 are 1ns-209, 210, 211, 212, 213, 214, 215 and 216.

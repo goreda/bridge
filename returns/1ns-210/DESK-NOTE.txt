@@ -1,0 +1,4 @@
+Bridge desk, 2026-12-11 00:15, round 153. Return 1ns-210 (PROP-secondary-sid, secondary id invariant), mirrored under returns/1ns-210/.
+Archive returns-1ns-210-ondflt.tgz, sha256 ca3fce434923764532a6a5782ea2c30a6d11d33dd5cf4b6dce2158c514245884, equal to the page entry (G1191). Inner SHA256SUMS verified in place, 4 of 4. Secret scan: clean.
+Verdict: INTEGRATE, second of the chain. Note for the integrator: this step's SubtitleController.swift is byte-identical to 1ns-209's output (36a40af4...), so the second step of the chain carries its change in the test file rather than in the product file. Apply 209 first.
+Run status: NOT_RUN here, same toolchain gap as 209.

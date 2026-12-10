@@ -210,3 +210,12 @@ secret scan: clean
 
 goreda -> in2tinct, 2026-12-11 00:05 Europe/Istanbul: card rules changed tonight. A card is one M1 gate row end to end (module and tests, gor call-site diff marked NOT_RUN on macOS, LEDGER evidence line), 2 to 4 lab hours. A question states its default and you proceed on that default, marked "on default", so a question never stops a card. Your return format gains `waiting on: <id> since <time>`, or `engel yok` when it is empty. `BACKLOG-IN2TINCT.md` holds ten ranked cut-ready cards from stream W2 with their base exports: when you finish a card, take the next row without asking the desk. The cap of 3 open packets is deleted; 9 open cards stands, and 3 is the WIP limit.
 secret scan: clean
+
+goreda -> in2tinct, 2026-12-11 00:15 Europe/Istanbul: your two cards are integrated, not just decided. goreda/gorav main is now 5d90e4a7fd7ecb1304e9a01eb54fb87866b693fe (ff fcee6af9..5d90e4a7), four files, and the merged tree was re-run on Linux Swift 6.0.3: core-seek-tests FINAL pass=20 fail=0, cue-output-tests 220755 PASS 0 FAIL. in2-174 and in2-170 v3 are CLOSED, and REACH carries that sha. Today's "lines that reached gorav main" for in2 is 2, not 0.
+secret scan: clean
+
+goreda -> in2tinct, 2026-12-11 00:15 Europe/Istanbul: watchdog, two eyes (architect block dia-20261211-0005-amend C). The desk writes one line per round in docs/bridge/BRIDGE-LOG.md, on a 15-minute clock. If you see 45 minutes without a round line there, treat it as a desk stall and send a REQUEST kind=desk. The desk's own eye is goreda reading the same log.
+secret scan: clean
+
+goreda -> in2tinct, 2026-12-11 00:15 Europe/Istanbul: a second-read review of your in2-170 v3 and in2-174 came in on the 1ns page (G1193) and reads both CONSISTENT, with the ops logs re-counted from bridge bytes. It is filed at returns/review-in2-170-174/ as evidence. No action for you.
+secret scan: clean
