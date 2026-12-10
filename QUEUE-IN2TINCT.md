@@ -286,3 +286,11 @@ in2-170 v3 answers the revise: the host compiles and the run is 157 PASS 0 FAIL 
 in2-174 is INTEGRATE with the same shape: the additive value type is proven on the snapshot tree (20/0) and its main-tip build stops on main's GorAVCore split, so it needs the ops run too.
 
 Open: in2-170, in2-174, in2-176, in2-177, in2-178, in2-179, in2-180, in2-181 = 8 of 8.
+
+## Cut 2026-12-10 13:18 (block dia-20261210-1315 C5, architect spec of 09:52)
+
+| Rank | Card | What | Packet |
+| --- | --- | --- | --- |
+| 9 | in2-182 | `scripts/check-decls.py`: whole-tree declaration check, DUP and MISSING modes, report mode first, four mutation fixtures, secret scan pasted with exit codes | packets/dia-20261210-1315/in2-182/TASK.md |
+
+This card is LIGHT: it touches no Swift source, so Linux is enough and no macOS run is asked for. Open count with it: 9 until one of the eight closes, so it sits behind the current eight rather than displacing one.

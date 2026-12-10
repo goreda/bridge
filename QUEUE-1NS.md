@@ -217,3 +217,11 @@ The rows left over are the reason there is no ninth card, and this line is that 
 Routes the owner closed at 12:55: the decoder-lane defects stay in the decoder lane with their own evidence (collision risk), and a LEDGER addition is not product work. The macOS rows go to team 2 as file:line plus patch if team 2 has capacity.
 
 Base note: the tip at 12:55 was 5cb5d9a; `Sources/GorAVSubtitles/SubtitleTypography.swift` at that tip differs from the 12:49 read used by the 14 packets only by a trailing newline, and each packet's BASE-SHA256.txt pins the bytes the lab starts from.
+
+## Cut 2026-12-10 13:18 (block dia-20261210-1315 B4, architect spec of 09:52)
+
+| Rank | Card | What | Packet |
+| --- | --- | --- | --- |
+| 9 | 1ns-217 | `docs/gorav/callerless-triage.tsv`: the 17 callerless returns triaged, read-only, every caller_grep pasted, every park row with its decision number, every drop row with its superseding sha | packets/dia-20261210-1315/1ns-217/TASK.md |
+
+LIGHT: no product code, Linux only, no macOS run. The deliverable is the table; the architect cuts caller rows from it into the BACKLOG and lands them as separate cards.
