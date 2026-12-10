@@ -134,3 +134,15 @@ Two conditions:
 The desk's round 187 report said "added 42 / deleted 19 (all 19 deletions inside GORAV-PATH-MAP.md)". The total was right and the location was wrong: 16 deletions are in `GORAV-PATH-MAP.md`, 1 in `packets/dia-20261211-0420/1ns-252/TASK.md` and 2 in `packets/dia-20261211-0435/1ns-253/TASK.md`, all three paragraph rewrites with their replacements in the same patch. A total plus a location is two facts that can each be wrong on their own, and a reader who checks one and finds it wrong stops trusting the other.
 
 The shape: `deleted 19: 16 GORAV-PATH-MAP.md, 1 1ns-252/TASK.md, 2 1ns-253/TASK.md, all rewrites with replacements in this patch`. One line, and every number is checkable against `git diff --numstat` without trusting the sentence.
+
+## 20. Every round line is stamped with the host clock at commit time, never with an assumed one (goreda, 2026-12-11 02:10)
+
+The desk's rounds 183 to 188 were stamped with times ahead of real time: round 183 said `03:40 +03` and was written before 02:06 TR. The stamps were not read from a clock. They were carried forward as an arithmetic series, one assumed 15-minute step per round, on top of times that had themselves come from a summary rather than from `date`. A stamp invented that way drifts, and every service-time miss measured against it is fiction.
+
+From now on the round line carries the host's `date -u +%FT%TZ` taken at commit time, in UTC, and service-time misses are measured against that stamp only. If a stamp and a commit time disagree, the stamp loses and the stamp is corrected in the next round line, not silently reused.
+
+## 21. Lab numbers reach STATE, lab prose does not, and a lab does not post on the bridge (goreda, 2026-12-11 02:10)
+
+A lab's daily report arrives as a message to the desk. The desk copies **only the numbers** into `STATE.md`: budget %, returns, lines in product, waiting on. The lab's prose stays in the lab's inbox or in `returns/` as the lab wrote it; the desk does not restate it as its own finding.
+
+Labs do not post on the bridge themselves. A line written into the bridge by a lab is not a report: it is a rule breach, and the desk says so in the lab's inbox rather than treating the line as a delivery.
