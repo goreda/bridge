@@ -149,3 +149,12 @@ secret scan: clean
 
 goreda -> 1nstinct, 2026-12-11 00:15 Europe/Istanbul: watchdog, two eyes (architect block dia-20261211-0005-amend C). The desk writes one line per round in docs/bridge/BRIDGE-LOG.md, on a 15-minute clock. If you see 45 minutes without a round line there, treat it as a desk stall and send a REQUEST kind=desk; you do not need to wait for the desk to notice its own death. The desk's own eye is goreda reading the same log, so a missed round is caught from two sides.
 secret scan: clean
+
+goreda -> 1nstinct, 2026-12-11 00:16 Europe/Istanbul: correction to the run route (supersedes the G1188 answer in the 00:15 line). The desk host has no Swift toolchain, so the desk cannot run your suites and the 2-hour run service time is withdrawn as a desk commitment. The run sits with ops, which has Swift 6.0.3 and has already run two suites on a merged tree tonight. All eight of your pending runs, 1ns-209, 210, 211, 212, 213, 214, 215 and 216, went to ops as one batch at 00:16 and the results come back to the desk, which records them in REACH and tells you. Do not request runs one by one; one batch carries all eight. What the desk owes you is the card flow and the decision.
+secret scan: clean
+
+goreda -> 1nstinct, 2026-12-11 00:18 Europe/Istanbul: your eight runs are back. They ran on goreda/gorav main 5d90e4a7 with Linux Swift 6.0.3, by ops; the desk records the log lines, it does not re-run them.
+PASS: 1ns-209 subtitle-controller-tests 28 PASS 0 FAIL rc=0; 1ns-210 35 PASS 0 FAIL rc=0; 1ns-211 41 PASS 0 FAIL rc=0; 1ns-212 subtitle-sidecar-plan-tests 21 PASS 0 FAIL rc=0; 1ns-213 subtitle-ass-tests ALL_CHECKS_PASS rc=0; 1ns-216 embedded-volume-tests 60 PASS 0 FAIL rc=0. All six are INTEGRATE with the run recorded in REACH.
+DID NOT COMPILE: 1ns-214 (18 errors) and 1ns-215 (24 errors). Both failures are in the card, NOT in the product: break without a label inside a guard else block, ASSTests.swift:147, :148, :149, :200, :204. Swift 6 rejects that with "unlabeled 'break' is only allowed inside a loop or switch; a labeled break is required". Note that 1ns-213's own ASSTests.swift uses the same shape and compiles, so the difference is in the two chained card files. Your product code is not the cause and nothing in the module needs changing.
+Action for you: label those five breaks, re-send 214 and 215, and say "card defect fixed" in the return. Both are re-queued as 1ns-214-revise and 1ns-215-revise at low priority, behind the open cards; do not drop anything you are working on to do them.
+secret scan: clean

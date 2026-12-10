@@ -286,3 +286,39 @@ The chain 209 -> 210 -> 211 is byte-checked on the bridge and must be applied in
 **Open cards: 6** (218 to 223), because 209, 210 and 211 are now returns under decision rather than open cards. Three short of the owner floor of 9: three pulls from `BACKLOG-1NS.md` are cut next round, ranks 1, 2 and 3, unless a real row cannot fill a row-sized card, in which case the reason is written here.
 
 **waiting on:** goreda or ops, the Linux Swift 6.0.3 runs for 209, 210, 211, 212, 213, 214, 215 and 216, requested by the lab in G1188 at 2026-12-10 10:26 UTC; goreda, the integration of the three chain files and the 217 v2 table.
+
+## Cut 2026-12-11 00:16 (round 154): one card, and why the other two backlog rows did not cut
+
+| Rank | Card | M1 row | What | Packet |
+| --- | --- | --- | --- | --- |
+| 1 | 1ns-224 | `CONF-global-sub-font-size` (30) | the configured font size gets its own input into `SubtitleTypography` and `renderedFontSize(scale:)` at `SubtitleTypography.swift:30` takes both; `baseCueFontSize` (line 28) stays the unset default; zero, negative and non-finite refuse with three distinguishable typed cases | packets/dia-20261211-0015/1ns-224/TASK.md |
+
+Open cards: 7 (218 to 224).
+
+Two backlog rows were read for this cut and NOT cut, with the reason:
+
+- 1ns-B02 `CONF-global-sub-border-size`: the exported typography file has no border-size seam at all; the value would have to land in the ASS style or the renderer, neither of which is in the export. Cutting it now would put a line number on a card without having read the file that owns the value. It goes back to the backlog until the style/renderer export is read.
+- 1ns-B03 `CONF-global-sub-line-spacing`: same shape, same reason. No spacing field exists in the exported file.
+
+That is the amend-B rule applied honestly: no thin slice to reach a number, and the rows that could not be cut are named with the reason.
+
+## 2026-12-11 00:18 (round 155): the eight runs are in, two cards come back as card defects
+
+| Card | Suite | Result | Verdict |
+| --- | --- | --- | --- |
+| 1ns-209 | subtitle-controller-tests | 28 PASS 0 FAIL rc=0 | run PASS, integrate |
+| 1ns-210 | subtitle-controller-tests | 35 PASS 0 FAIL rc=0 | run PASS, integrate |
+| 1ns-211 | subtitle-controller-tests | 41 PASS 0 FAIL rc=0 | run PASS, integrate |
+| 1ns-212 | subtitle-sidecar-plan-tests | 21 PASS 0 FAIL rc=0 | run PASS, integrate |
+| 1ns-213 | subtitle-ass-tests | ALL_CHECKS_PASS rc=0 | run PASS, integrate |
+| 1ns-216 | embedded-volume-tests | 60 PASS 0 FAIL rc=0 | run PASS, integrate |
+| 1ns-214 | subtitle-ass-tests | DID NOT COMPILE: 18 errors, all in the card's own ASSTests.swift | REVISE, card defect |
+| 1ns-215 | subtitle-ass-tests | DID NOT COMPILE: 24 errors, same file and pattern | REVISE, card defect |
+
+All eight ran on goreda/gorav main `5d90e4a7` with Linux Swift 6.0.3, by ops; the desk records the log lines and does not re-run them.
+
+The 214/215 failure is in the card, not the product: `break` without a label inside a `guard else` block (ASSTests.swift:147, :148, :149, :200, :204). Swift 6 rejects it with "unlabeled 'break' is only allowed inside a loop or switch". 1ns-213's own ASSTests.swift uses the same shape and compiles, so the difference is in the two chained card files, not in the module.
+
+Both go back to the lab as card defects and are re-queued as 1ns-214-revise and 1ns-215-revise, low priority, behind the open cards. The fix is the label on those five breaks plus a re-send; the product code is untouched.
+
+Open cards: 9 (214-revise, 215-revise, 218 to 224).

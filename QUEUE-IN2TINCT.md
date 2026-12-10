@@ -343,3 +343,14 @@ Both cards INTEGRATE and CLOSE on the ops run at gorav main `8f987295` (`returns
 **Open cards: 6** (182-revise, 183, 184, 185, 186, 187), three short of the owner floor of 9. The gap is filled by pulls from the backlog, not by record work.
 
 **waiting on:** in2, the revised 182 return with the split coverage line and its matching regression test, since 2026-12-10 19:38; in2, 183 to 187, since 2026-12-10 14:25; goreda, the integration of the 174 and 170 bytes, since 2026-12-11 00:05.
+
+## 2026-12-11 00:16 (round 154): the first two backlog pulls are dead on the shipped file
+
+Before cutting in2-B03 (W2-006, reject a seek before open) and in2-B04 (W2-007, reject a duplicate open) the desk read the anchor file, `GorAVEmbeddedSession.swift` (2789 lines, the in2-174 export). Both behaviours already exist in the product:
+
+- seek before open already throws `EmbeddedRefusal.notOpen` (`:1695`, and `:1194` for the other seek path);
+- duplicate open already throws `EmbeddedRefusal.alreadyOpen` at `:883`, `:905`, `:1315`, `:1332` and `:1366`.
+
+So the two W2 rows describe existing behaviour, and cutting them would be a check-of-a-check card, which the rules forbid. They are dropped from `BACKLOG-IN2TINCT.md` with this line as the reason.
+
+No in2 card was cut this round. The remaining candidates (W2-001, W2-002, W2-003, W2-005, W2-008 to W2-010) need the `EmbeddedEvent` emission paths read line by line before a card is cut, and that read is the next round's first job. Open in2 cards stay at 6, three short of the floor, and the shortfall is stated rather than filled with a record card.
