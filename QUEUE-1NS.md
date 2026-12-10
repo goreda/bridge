@@ -354,3 +354,31 @@ Every card now carries its run command in the packet or inbox line so the next b
 Open 1ns cards: 13 (218, 219-revise, 221, 222, 224, 214-v3 run, 215-v2 run, B04-revise, B05-revise, B06-revise, B07-revise, B09-revise, 223's SRTTests half). Floor of 9 met.
 
 **waiting on:** ops, run lines for 214 v3, 215 v2, 222 and 224 (222 and 224 baseline verification first), and the log artifact for this batch, since 2026-12-11 00:45; in2, the revised 182 return, since 2026-12-10 19:38.
+
+## Round 158, 2026-12-11 00:58 +03: two cards cut from the backlog's last rows
+
+**1ns-225** (B10, `CONF-global-sub-ass-override` follow-through) and **1ns-226** (the Track carry the review lane asked for) are cut, packets at `packets/dia-20261211-0055/`. Both were promised to the lab last round and are now cut-ready rather than described.
+
+1ns-225's base is in2-180's returned `SubtitlePlan.swift` (`f8d90a84`), not the main tip: the main-tip export at 5cb5d9a has zero occurrences of `SubtitleOverridePolicy`. The card carries a scope decision the desk makes here, because the grounding left it open: the parse becomes a pure `SubtitleOverridePolicy(configuredValue:)` in the module (so it is Linux-testable), and the read of the seeded `mpv.conf` stays in the app as a one-line diff marked NOT_RUN on macOS. Caller scope pinned: the two `SubtitlePlanContentID.compute` sites at `SubtitleController.swift:42` and `:49`, and `SubtitlePlanProducer` has no product call site at all.
+
+1ns-226's base is 219's returned `SubtitleTrack.swift` (`1ea63882`), and the card is gated: it does not start until 219's revision is green, because 219 is red on D5, D6b and D8 and a carry run on a red base proves nothing. The three hunks are additive in `SubtitleTrack.swift` (`:19-42`, `:33-42`, `:112-114`) and read `doc.scaledBorderAndShadow` from 221's return (`0b8f15e9`).
+
+Open 1ns cards: 15 (the previous 13 plus these two). Floor of 9 met; the backlog file is now empty of cut-ready rows and its refill is named below.
+
+**waiting on:** ops, run lines for 214 v3, 215 v2, 222 and 224, and the log artifact for the twelve-run batch, since 2026-12-11 00:45; the expanded playback/render export (119 `.swift` files under `packets/dia-20261211-0040/gorav-5d90e4a7-playback-render/`), since 2026-12-11 00:53; 1ns, the 219 revision, since 2026-12-11 00:46; in2, the next ten cards' material, blocked on that same export, since 2026-12-11 00:58.
+
+## Round 159, 2026-12-11 01:05 +03: the five 00:56 verdicts written down, one card re-cut
+
+**221 rejected as evidence and re-cut as 1ns-227** (`packets/dia-20261211-0105/1ns-227/`): the run came back rc=0 pass=0 fail=0. The file is not empty (S1 to S6 are there) but its helper logs only failures and success prints a bare `ALL_CHECKS_PASS`, so the count was zero and a green nobody can count is not a pass. 227 keeps the product file `0b8f15e9` and asks only for the counting runner plus the base red stated as a compile failure against `753c2779`.
+
+**222 accepted and closed**: 42 PASS 0 FAIL, rc=0, red on the untouched base because `ShadowRect` and `resolveShadow` do not exist there.
+
+**224 back as a revise with two defects, not one**: the product enum `FontSizeRefusal` at `SubtitleTypography.swift:58` lacks `Error` conformance so the `Result` cannot compile; and the base run was red for the runner's own reason, `-parse-as-library` on the top-level-code `SubtitleControllerTests.swift` (:33/:34). The desk's own `RUN-COMMAND.md` caused the second one and is rewritten this round.
+
+**214 v3 and 215 v2 are an invocation error, not a card defect**: the module was built from 213's `ASSParser.swift` (`855f9574`), which has no `SubtitleColour`, so the tests reported 12 and 13 out-of-scope references. Both returned files define the type (214 v3 `094c5019` at :95, 215 v2 `82549e21` at :101, with `MpvColourRefusal: Error` at :76 and :82), and 215 v2's base `094c5019` defines it too. They re-run against their own returned file; nothing in either card changes.
+
+`packets/dia-20261211-0040/RUN-COMMAND.md` is rewritten: two runner shapes (`@main` compiles with `-parse-as-library`, top-level code without it), the module glob must be the card's returned files and its sha256 stated, `ALL_CHECKS_PASS n=<count>` is required, and a base run that fails to compile is only a red when the reason is the card's new API being absent.
+
+Open 1ns cards: 14 (218, 219-revise, 227-recut of 221, 224-revise, 214-v3 re-run, 215-v2 re-run, B04, B05, B06, B07, B09, 223's SRTTests half, 225, 226). Floor of 9 met.
+
+**waiting on:** the expanded playback/render export (the only thing that refills the backlog), since 2026-12-11 00:53; the twelve-run batch's log artifact, since 00:45; 1ns's 219 revision, since 00:46; in2's 185-190.
