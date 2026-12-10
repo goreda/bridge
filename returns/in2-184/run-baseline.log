@@ -1,0 +1,48 @@
+$ swift run subtitle-sidecar-plan-tests (BASELINE: composed tree, in2-184 base file UNCHANGED, main-tip test file from the 1ns-212 packet)
+warning: 'tree': Invalid Exclude '/tmp/work/in2-184/tree/Tests/VTPublicProducer/run-portable.sh': File not found.
+warning: 'tree': Invalid Exclude '/tmp/work/in2-184/tree/Tests/VTProducer/run-portable.sh': File not found.
+warning: 'tree': Invalid Exclude '/tmp/work/in2-184/tree/Sources/dovi-hdrtest/gen_ref_fields.py': File not found.
+warning: 'tree': found 5 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-184/tree/Sources/subtitle-tests/SubtitleControllerTests.swift
+    /tmp/work/in2-184/tree/Sources/subtitle-tests/ASSTests.swift
+    /tmp/work/in2-184/tree/Sources/subtitle-tests/SRTTests.swift
+    /tmp/work/in2-184/tree/Sources/subtitle-tests/SubtitleTrackTests.swift
+    /tmp/work/in2-184/tree/Sources/subtitle-tests/SubtitlePlanTests.swift
+Building for debugging...
+[0/7] Write swift-version-411BFFA3241C6A41.txt
+[0/7] Write sources
+[4/8] Emitting module GorAVSubtitles
+[5/22] Compiling GorAVSubtitles ASSParser.swift
+[6/22] Compiling GorAVSubtitles SRTParser.swift
+[7/22] Compiling GorAVSubtitles SubtitleAutoLoad.swift
+[8/22] Compiling GorAVSubtitles SubtitleController.swift
+[9/22] Compiling GorAVSubtitles SubtitleCue.swift
+[10/22] Compiling GorAVSubtitles SubtitleCueDelivery.swift
+[11/22] Compiling GorAVSubtitles SubtitleCueOutput.swift
+[12/22] Compiling GorAVSubtitles SubtitlePlan.swift
+[13/22] Compiling GorAVSubtitles SubtitleSchedule.swift
+[14/22] Compiling GorAVSubtitles SubtitleSidecarPlan.swift
+[15/22] Compiling GorAVSubtitles SubtitleSidecarSession.swift
+[16/22] Compiling GorAVSubtitles SubtitleTrack.swift
+[17/22] Compiling GorAVSubtitles SubtitleTypography.swift
+[18/22] Compiling GorAVSubtitles VTTParser.swift
+[20/24] Emitting module subtitle_sidecar_plan_tests
+[21/25] Compiling subtitle_sidecar_plan_tests SubtitleSidecarPlanTests.swift
+[22/26] Wrapping AST for GorAVSubtitles for debugging
+[23/26] Wrapping AST for subtitle-sidecar-plan-tests for debugging
+[24/26] Write Objects.LinkFileList
+[25/26] Linking subtitle-sidecar-plan-tests
+Build of product 'subtitle-sidecar-plan-tests' complete! (8.47s)
+PASS D1 noSidecars select(.auto, [])
+PASS D2 noSidecars select(.tag en, [])
+PASS D3 noSidecars selectPreferred([en], [])
+PASS D4 requestedTagAbsent select(.tag de, [en, tr])
+PASS D5 tag match is case-insensitive (control)
+PASS D6 requestedTagAbsent select(.tag en, [exact only])
+PASS D7 selectPreferred with no matching tag falls back to auto (control)
+PASS D8 duplicateTag select(.tag en, [en.srt, en.ass])
+PASS D9 duplicateTag before any selector, select(.auto, [en, EN])
+PASS D10 duplicateTag even when asked tag is not the duplicate
+PASS D11 duplicateTag selectPreferred([tr], [en, en])
+subtitle-sidecar-plan-tests: all pass
+EXIT=0

@@ -1,0 +1,5 @@
+Bridge desk, 2026-12-11 00:45, round 157. Return 1ns-214 mirrored under returns/1ns-214/.
+Archive, 11,520 bytes, sha256 174bf581fe29a58a1141720ccbe77ea80315057fcc2cf9ac2bca4e5ff402aa99, equal to the page entry (G1215) as published and equal again to the decoded bytes the desk wrote here. Inner SHA256SUMS verified in place, 4 of 4. Secret scan: clean (the only grep hits are the return's own scan statement and scan.txt).
+What it is: card 1ns-214 revision 3 (CONF-global-sub-color): test-only fix of the round-155 compile defect, labels only, product untouched. Ships ASSParser.swift (base = 213's output), ASSTests.swift (full test file), base-ASSParser.swift, README and SHA256SUMS.
+Verdict: MIRRORED, PARTIAL. Run-ready on the lab's own note (G1219) and waiting on the next ops batch; the round-155 defect was in the card's test file and this revision is the fix the desk asked for.
+Nothing here is called passed: no Linux run of this card exists yet, and the desk does not run Swift.

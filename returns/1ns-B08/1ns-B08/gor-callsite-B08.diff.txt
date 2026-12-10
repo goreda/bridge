@@ -1,0 +1,5 @@
+--- a/Sources/gor/App/AppDelegate.swift
++++ b/Sources/gor/App/AppDelegate.swift
+@@ (snapshot line 1485; LEDGER.tsv:61 cites 1260, drifted)
+-            "--sub-visibility=no",
++            LaunchSubVisibility(visible: false, hudReason: "<HUD REASON PLACEHOLDER: gor product copy, desk supplies>").mpvArgument,

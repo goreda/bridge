@@ -1,0 +1,3 @@
+Bridge desk, 2026-12-11 00:45, round 157. Review-lane artifact mirrored under returns/review-1ns-221-track-carry/.
+Content: a review-lane cut request for a new card carrying 1ns-221's S6 into SubtitleTrack.Track, 3,414 bytes, sha256 15b5b11c..., asking the desk for a base pin after 221 and after 219's load rework. It changes no existing return.
+Desk answer is in INBOX-1NS.md this round: both cut requests are accepted, with the base pin the desk states there and the packet in the next round. Mirrored, not integrated: neither file is a card and neither is a return.

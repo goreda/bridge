@@ -1,0 +1,81 @@
+$ swift run subtitle-sidecar-plan-tests (in2-184 card delta + P-series; composed tree per README)
+warning: 'tree': Invalid Exclude '/tmp/work/in2-184/tree/Tests/VTPublicProducer/run-portable.sh': File not found.
+warning: 'tree': Invalid Exclude '/tmp/work/in2-184/tree/Tests/VTProducer/run-portable.sh': File not found.
+warning: 'tree': Invalid Exclude '/tmp/work/in2-184/tree/Sources/dovi-hdrtest/gen_ref_fields.py': File not found.
+warning: 'tree': found 1 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-184/tree/Sources/timing-ledger-tests/ClockScenarioReplay.swift
+warning: 'tree': found 5 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-184/tree/Sources/subtitle-tests/SubtitleControllerTests.swift
+    /tmp/work/in2-184/tree/Sources/subtitle-tests/SubtitlePlanTests.swift
+    /tmp/work/in2-184/tree/Sources/subtitle-tests/ASSTests.swift
+    /tmp/work/in2-184/tree/Sources/subtitle-tests/SubtitleTrackTests.swift
+    /tmp/work/in2-184/tree/Sources/subtitle-tests/SubtitleSidecarPlanTests.swift
+warning: 'tree': found 5 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-184/tree/Sources/subtitle-tests/SRTTests.swift
+    /tmp/work/in2-184/tree/Sources/subtitle-tests/SubtitleControllerTests.swift
+    /tmp/work/in2-184/tree/Sources/subtitle-tests/SubtitlePlanTests.swift
+    /tmp/work/in2-184/tree/Sources/subtitle-tests/SubtitleTrackTests.swift
+    /tmp/work/in2-184/tree/Sources/subtitle-tests/SubtitleSidecarPlanTests.swift
+warning: 'tree': found 5 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-184/tree/Sources/subtitle-tests/SRTTests.swift
+    /tmp/work/in2-184/tree/Sources/subtitle-tests/SubtitleControllerTests.swift
+    /tmp/work/in2-184/tree/Sources/subtitle-tests/SubtitlePlanTests.swift
+    /tmp/work/in2-184/tree/Sources/subtitle-tests/ASSTests.swift
+    /tmp/work/in2-184/tree/Sources/subtitle-tests/SubtitleSidecarPlanTests.swift
+warning: 'tree': found 5 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-184/tree/Sources/subtitle-tests/SRTTests.swift
+    /tmp/work/in2-184/tree/Sources/subtitle-tests/SubtitleControllerTests.swift
+    /tmp/work/in2-184/tree/Sources/subtitle-tests/SubtitlePlanTests.swift
+    /tmp/work/in2-184/tree/Sources/subtitle-tests/ASSTests.swift
+    /tmp/work/in2-184/tree/Sources/subtitle-tests/SubtitleTrackTests.swift
+warning: 'tree': found 5 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-184/tree/Sources/subtitle-tests/SRTTests.swift
+    /tmp/work/in2-184/tree/Sources/subtitle-tests/SubtitleControllerTests.swift
+    /tmp/work/in2-184/tree/Sources/subtitle-tests/ASSTests.swift
+    /tmp/work/in2-184/tree/Sources/subtitle-tests/SubtitleTrackTests.swift
+    /tmp/work/in2-184/tree/Sources/subtitle-tests/SubtitleSidecarPlanTests.swift
+warning: 'tree': found 5 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-184/tree/Sources/subtitle-tests/SRTTests.swift
+    /tmp/work/in2-184/tree/Sources/subtitle-tests/SubtitlePlanTests.swift
+    /tmp/work/in2-184/tree/Sources/subtitle-tests/ASSTests.swift
+    /tmp/work/in2-184/tree/Sources/subtitle-tests/SubtitleTrackTests.swift
+    /tmp/work/in2-184/tree/Sources/subtitle-tests/SubtitleSidecarPlanTests.swift
+warning: 'tree': found 2 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-184/tree/Sources/live-control-tests/lua-reference/vendor/photon-live-control.lua
+    /tmp/work/in2-184/tree/Sources/live-control-tests/lua-reference/run-live-control.lua
+warning: 'tree': found 1 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-184/tree/Sources/GorAVMetalPresenter/core/RenderGraph.swift
+[0/1] Planning build
+Building for debugging...
+[0/3] Write swift-version-411BFFA3241C6A41.txt
+[0/3] Write sources
+[3/4] Emitting module GorAVSubtitles
+[4/5] Compiling GorAVSubtitles SubtitleSidecarPlan.swift
+[5/6] Compiling GorAVSubtitles SubtitleSidecarSession.swift
+[6/8] Wrapping AST for GorAVSubtitles for debugging
+[7/11] Write sources
+[9/12] Emitting module subtitle_sidecar_plan_tests
+[10/13] Compiling subtitle_sidecar_plan_tests SubtitleSidecarPlanTests.swift
+[11/14] Wrapping AST for subtitle-sidecar-plan-tests for debugging
+[12/14] Write Objects.LinkFileList
+[13/14] Linking subtitle-sidecar-plan-tests
+Build of product 'subtitle-sidecar-plan-tests' complete! (2.80s)
+PASS D1 noSidecars select(.auto, [])
+PASS D2 noSidecars select(.tag en, [])
+PASS D3 noSidecars selectPreferred([en], [])
+PASS D4 requestedTagAbsent select(.tag de, [en, tr])
+PASS D5 tag match is case-insensitive (control)
+PASS D6 requestedTagAbsent select(.tag en, [exact only])
+PASS D7 selectPreferred with no matching tag falls back to auto (control)
+PASS D8 duplicateTag select(.tag en, [en.srt, en.ass])
+PASS D9 duplicateTag before any selector, select(.auto, [en, EN])
+PASS D10 duplicateTag even when asked tag is not the duplicate
+PASS D11 duplicateTag selectPreferred([tr], [en, en])
+PASS P1 exact wins over an earlier preference's region match
+PASS P2 en finds en-US by region fallback
+PASS P3 pt-BR finds pt by region fallback
+PASS P4 unrelated preference falls through and says defaulted
+PASS P5 duplicate tag still refused before any pass
+PASS P6 unsupported format of the matched candidate stays the same refusal
+subtitle-sidecar-plan-tests: all pass
+EXIT=0
