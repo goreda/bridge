@@ -1,0 +1,151 @@
+/tmp/r157/1ns-222/SubtitleTrackTests.swift:139:35: error: type 'SubtitleTypography' has no member 'resolveShadow'
+137 |         // CONF-global-sub-blur).
+138 |         // T1: zero shadow - no offset, no blur: identity coverage, no cap.
+139 |         switch SubtitleTypography.resolveShadow(offsetX: 0, offsetY: 0, blur: 0, borderScaleX: 1, borderScaleY: 1, blurScaleX: 1, blurScaleY: 1, layerWidth: 100, layerHeight: 50) {
+    |                                   `- error: type 'SubtitleTypography' has no member 'resolveShadow'
+140 |         case .success(let r):
+141 |             check(r.shadow == SubtitleTypography.SubtitleShadow(offsetX: 0, offsetY: 0, sigmaX: 0, sigmaY: 0), "T1 zero shadow value")
+
+/tmp/r157/1ns-222/SubtitleTrackTests.swift:141:50: error: type 'SubtitleTypography' has no member 'SubtitleShadow'
+139 |         switch SubtitleTypography.resolveShadow(offsetX: 0, offsetY: 0, blur: 0, borderScaleX: 1, borderScaleY: 1, blurScaleX: 1, blurScaleY: 1, layerWidth: 100, layerHeight: 50) {
+140 |         case .success(let r):
+141 |             check(r.shadow == SubtitleTypography.SubtitleShadow(offsetX: 0, offsetY: 0, sigmaX: 0, sigmaY: 0), "T1 zero shadow value")
+    |                                                  `- error: type 'SubtitleTypography' has no member 'SubtitleShadow'
+142 |             check(r.cap == .none, "T1 zero shadow: no cap")
+143 |             check(r.kernelBounds == SubtitleTypography.ShadowRect(minX: 0, minY: 0, width: 100, height: 50), "T1 zero shadow: coverage is the layer box")
+
+/tmp/r157/1ns-222/SubtitleTrackTests.swift:143:56: error: type 'SubtitleTypography' has no member 'ShadowRect'
+141 |             check(r.shadow == SubtitleTypography.SubtitleShadow(offsetX: 0, offsetY: 0, sigmaX: 0, sigmaY: 0), "T1 zero shadow value")
+142 |             check(r.cap == .none, "T1 zero shadow: no cap")
+143 |             check(r.kernelBounds == SubtitleTypography.ShadowRect(minX: 0, minY: 0, width: 100, height: 50), "T1 zero shadow: coverage is the layer box")
+    |                                                        `- error: type 'SubtitleTypography' has no member 'ShadowRect'
+144 |         case .failure(let e): check(false, "T1 refused \(e)")
+145 |         }
+
+/tmp/r157/1ns-222/SubtitleTrackTests.swift:148:35: error: type 'SubtitleTypography' has no member 'resolveShadow'
+146 |         // T2: a normal offset and sigma. sigma = blur * blurScale *
+147 |         // 2/sqrt(log(256)) (ass_render.c:2513-2517).
+148 |         switch SubtitleTypography.resolveShadow(offsetX: 2, offsetY: 3, blur: 1, borderScaleX: 1, borderScaleY: 1, blurScaleX: 1, blurScaleY: 1, layerWidth: 100, layerHeight: 50) {
+    |                                   `- error: type 'SubtitleTypography' has no member 'resolveShadow'
+149 |         case .success(let r):
+150 |             check(r.shadow.offsetX == 2 && r.shadow.offsetY == 3, "T2 offset scaled by the border scale")
+
+/tmp/r157/1ns-222/SubtitleTrackTests.swift:151:57: error: type 'SubtitleTypography' has no member 'blurRadiusScale'
+149 |         case .success(let r):
+150 |             check(r.shadow.offsetX == 2 && r.shadow.offsetY == 3, "T2 offset scaled by the border scale")
+151 |             check(r.shadow.sigmaX == SubtitleTypography.blurRadiusScale && r.shadow.sigmaY == SubtitleTypography.blurRadiusScale, "T2 sigma = blur * blurRadiusScale")
+    |                                                         `- error: type 'SubtitleTypography' has no member 'blurRadiusScale'
+152 |             check(r.cap == .none, "T2 no cap")
+153 |         case .failure(let e): check(false, "T2 refused \(e)")
+
+/tmp/r157/1ns-222/SubtitleTrackTests.swift:151:114: error: type 'SubtitleTypography' has no member 'blurRadiusScale'
+149 |         case .success(let r):
+150 |             check(r.shadow.offsetX == 2 && r.shadow.offsetY == 3, "T2 offset scaled by the border scale")
+151 |             check(r.shadow.sigmaX == SubtitleTypography.blurRadiusScale && r.shadow.sigmaY == SubtitleTypography.blurRadiusScale, "T2 sigma = blur * blurRadiusScale")
+    |                                                                                                                  `- error: type 'SubtitleTypography' has no member 'blurRadiusScale'
+152 |             check(r.cap == .none, "T2 no cap")
+153 |         case .failure(let e): check(false, "T2 refused \(e)")
+
+/tmp/r157/1ns-222/SubtitleTrackTests.swift:156:35: error: type 'SubtitleTypography' has no member 'resolveShadow'
+154 |         }
+155 |         // T3: the kernel coverage is the layer box expanded by three sigma.
+156 |         switch SubtitleTypography.resolveShadow(offsetX: 0, offsetY: 0, blur: 1, borderScaleX: 1, borderScaleY: 1, blurScaleX: 1, blurScaleY: 1, layerWidth: 100, layerHeight: 50) {
+    |                                   `- error: type 'SubtitleTypography' has no member 'resolveShadow'
+157 |         case .success(let r):
+158 |             let s = SubtitleTypography.blurRadiusScale
+
+/tmp/r157/1ns-222/SubtitleTrackTests.swift:158:40: error: type 'SubtitleTypography' has no member 'blurRadiusScale'
+156 |         switch SubtitleTypography.resolveShadow(offsetX: 0, offsetY: 0, blur: 1, borderScaleX: 1, borderScaleY: 1, blurScaleX: 1, blurScaleY: 1, layerWidth: 100, layerHeight: 50) {
+157 |         case .success(let r):
+158 |             let s = SubtitleTypography.blurRadiusScale
+    |                                        `- error: type 'SubtitleTypography' has no member 'blurRadiusScale'
+159 |             check(r.kernelBounds == SubtitleTypography.ShadowRect(minX: -3 * s, minY: -3 * s, width: 100 + 6 * s, height: 50 + 6 * s), "T3 three-sigma kernel clip")
+160 |         case .failure(let e): check(false, "T3 refused \(e)")
+
+/tmp/r157/1ns-222/SubtitleTrackTests.swift:159:13: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+157 |         case .success(let r):
+158 |             let s = SubtitleTypography.blurRadiusScale
+159 |             check(r.kernelBounds == SubtitleTypography.ShadowRect(minX: -3 * s, minY: -3 * s, width: 100 + 6 * s, height: 50 + 6 * s), "T3 three-sigma kernel clip")
+    |             `- error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+160 |         case .failure(let e): check(false, "T3 refused \(e)")
+161 |         }
+
+/tmp/r157/1ns-222/SubtitleTrackTests.swift:164:35: error: type 'SubtitleTypography' has no member 'resolveShadow'
+162 |         // T4: the half-edge cap fires and is REPORTED; the coverage uses the
+163 |         // capped sigma.
+164 |         switch SubtitleTypography.resolveShadow(offsetX: 0, offsetY: 0, blur: 10, borderScaleX: 1, borderScaleY: 1, blurScaleX: 1, blurScaleY: 1, layerWidth: 100, layerHeight: 2) {
+    |                                   `- error: type 'SubtitleTypography' has no member 'resolveShadow'
+165 |         case .success(let r):
+166 |             check(r.shadow.sigmaX == 1.0 && r.shadow.sigmaY == 1.0, "T4 sigma capped at half the smaller edge")
+
+/tmp/r157/1ns-222/SubtitleTrackTests.swift:167:77: error: type 'SubtitleTypography' has no member 'blurRadiusScale'
+165 |         case .success(let r):
+166 |             check(r.shadow.sigmaX == 1.0 && r.shadow.sigmaY == 1.0, "T4 sigma capped at half the smaller edge")
+167 |             check(r.cap == .capped(requestedSigmaX: 10 * SubtitleTypography.blurRadiusScale, requestedSigmaY: 10 * SubtitleTypography.blurRadiusScale, cap: 1.0), "T4 cap firing is a typed outcome")
+    |                                                                             `- error: type 'SubtitleTypography' has no member 'blurRadiusScale'
+168 |             check(r.kernelBounds == SubtitleTypography.ShadowRect(minX: -3, minY: -3, width: 106, height: 8), "T4 coverage uses the capped sigma")
+169 |         case .failure(let e): check(false, "T4 refused \(e)")
+
+/tmp/r157/1ns-222/SubtitleTrackTests.swift:167:135: error: type 'SubtitleTypography' has no member 'blurRadiusScale'
+165 |         case .success(let r):
+166 |             check(r.shadow.sigmaX == 1.0 && r.shadow.sigmaY == 1.0, "T4 sigma capped at half the smaller edge")
+167 |             check(r.cap == .capped(requestedSigmaX: 10 * SubtitleTypography.blurRadiusScale, requestedSigmaY: 10 * SubtitleTypography.blurRadiusScale, cap: 1.0), "T4 cap firing is a typed outcome")
+    |                                                                                                                                       `- error: type 'SubtitleTypography' has no member 'blurRadiusScale'
+168 |             check(r.kernelBounds == SubtitleTypography.ShadowRect(minX: -3, minY: -3, width: 106, height: 8), "T4 coverage uses the capped sigma")
+169 |         case .failure(let e): check(false, "T4 refused \(e)")
+
+/tmp/r157/1ns-222/SubtitleTrackTests.swift:167:29: error: cannot infer contextual base in reference to member 'capped'
+165 |         case .success(let r):
+166 |             check(r.shadow.sigmaX == 1.0 && r.shadow.sigmaY == 1.0, "T4 sigma capped at half the smaller edge")
+167 |             check(r.cap == .capped(requestedSigmaX: 10 * SubtitleTypography.blurRadiusScale, requestedSigmaY: 10 * SubtitleTypography.blurRadiusScale, cap: 1.0), "T4 cap firing is a typed outcome")
+    |                             `- error: cannot infer contextual base in reference to member 'capped'
+168 |             check(r.kernelBounds == SubtitleTypography.ShadowRect(minX: -3, minY: -3, width: 106, height: 8), "T4 coverage uses the capped sigma")
+169 |         case .failure(let e): check(false, "T4 refused \(e)")
+
+/tmp/r157/1ns-222/SubtitleTrackTests.swift:168:56: error: type 'SubtitleTypography' has no member 'ShadowRect'
+166 |             check(r.shadow.sigmaX == 1.0 && r.shadow.sigmaY == 1.0, "T4 sigma capped at half the smaller edge")
+167 |             check(r.cap == .capped(requestedSigmaX: 10 * SubtitleTypography.blurRadiusScale, requestedSigmaY: 10 * SubtitleTypography.blurRadiusScale, cap: 1.0), "T4 cap firing is a typed outcome")
+168 |             check(r.kernelBounds == SubtitleTypography.ShadowRect(minX: -3, minY: -3, width: 106, height: 8), "T4 coverage uses the capped sigma")
+    |                                                        `- error: type 'SubtitleTypography' has no member 'ShadowRect'
+169 |         case .failure(let e): check(false, "T4 refused \(e)")
+170 |         }
+
+/tmp/r157/1ns-222/SubtitleTrackTests.swift:172:64: error: type 'SubtitleTypography' has no member 'resolveShadow'
+170 |         }
+171 |         // T5: non-finite refused typed; a negative blur refused typed.
+172 |         if case .failure(.nonFiniteInput) = SubtitleTypography.resolveShadow(offsetX: 0, offsetY: 0, blur: .nan, borderScaleX: 1, borderScaleY: 1, blurScaleX: 1, blurScaleY: 1, layerWidth: 100, layerHeight: 50) {
+    |                                                                `- error: type 'SubtitleTypography' has no member 'resolveShadow'
+173 |             check(true, "T5 nan blur refused")
+174 |         } else { check(false, "T5 nan blur refused") }
+
+/tmp/r157/1ns-222/SubtitleTrackTests.swift:172:109: error: cannot infer contextual base in reference to member 'nan'
+170 |         }
+171 |         // T5: non-finite refused typed; a negative blur refused typed.
+172 |         if case .failure(.nonFiniteInput) = SubtitleTypography.resolveShadow(offsetX: 0, offsetY: 0, blur: .nan, borderScaleX: 1, borderScaleY: 1, blurScaleX: 1, blurScaleY: 1, layerWidth: 100, layerHeight: 50) {
+    |                                                                                                             `- error: cannot infer contextual base in reference to member 'nan'
+173 |             check(true, "T5 nan blur refused")
+174 |         } else { check(false, "T5 nan blur refused") }
+
+/tmp/r157/1ns-222/SubtitleTrackTests.swift:175:64: error: type 'SubtitleTypography' has no member 'resolveShadow'
+173 |             check(true, "T5 nan blur refused")
+174 |         } else { check(false, "T5 nan blur refused") }
+175 |         if case .failure(.nonFiniteInput) = SubtitleTypography.resolveShadow(offsetX: .infinity, offsetY: 0, blur: 1, borderScaleX: 1, borderScaleY: 1, blurScaleX: 1, blurScaleY: 1, layerWidth: 100, layerHeight: 50) {
+    |                                                                `- error: type 'SubtitleTypography' has no member 'resolveShadow'
+176 |             check(true, "T5 infinite offset refused")
+177 |         } else { check(false, "T5 infinite offset refused") }
+
+/tmp/r157/1ns-222/SubtitleTrackTests.swift:175:88: error: cannot infer contextual base in reference to member 'infinity'
+173 |             check(true, "T5 nan blur refused")
+174 |         } else { check(false, "T5 nan blur refused") }
+175 |         if case .failure(.nonFiniteInput) = SubtitleTypography.resolveShadow(offsetX: .infinity, offsetY: 0, blur: 1, borderScaleX: 1, borderScaleY: 1, blurScaleX: 1, blurScaleY: 1, layerWidth: 100, layerHeight: 50) {
+    |                                                                                        `- error: cannot infer contextual base in reference to member 'infinity'
+176 |             check(true, "T5 infinite offset refused")
+177 |         } else { check(false, "T5 infinite offset refused") }
+
+/tmp/r157/1ns-222/SubtitleTrackTests.swift:178:62: error: type 'SubtitleTypography' has no member 'resolveShadow'
+176 |             check(true, "T5 infinite offset refused")
+177 |         } else { check(false, "T5 infinite offset refused") }
+178 |         if case .failure(.negativeBlur) = SubtitleTypography.resolveShadow(offsetX: 0, offsetY: 0, blur: -1, borderScaleX: 1, borderScaleY: 1, blurScaleX: 1, blurScaleY: 1, layerWidth: 100, layerHeight: 50) {
+    |                                                              `- error: type 'SubtitleTypography' has no member 'resolveShadow'
+179 |             check(true, "T5 negative blur refused")
+180 |         } else { check(false, "T5 negative blur refused") }
