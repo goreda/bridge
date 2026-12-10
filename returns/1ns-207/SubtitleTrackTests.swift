@@ -157,7 +157,8 @@ struct SubtitleTrackTests {
                   "1ns-207: init(cues:) untouched, overlap still reported")
             let nanCue = tc(0, .nan, 5, "n")
             let r6 = SubtitleSchedule.fixTiming([nanCue, tc(1, 4, 6, "b")])
-            check(r6.kept.contains(nanCue) && r6.dropped.isEmpty && r6.kept[1] == tc(1, 4, 6, "b"),
+            check(r6.kept.count == 2 && r6.kept[0].index == 0 && r6.kept[0].startSeconds.isNaN && r6.kept[0].endSeconds == 5
+                  && r6.kept[0].lines == ["n"] && r6.dropped.isEmpty && r6.kept[1] == tc(1, 4, 6, "b"),
                   "1ns-207: non-finite cue untouched and never the trim reference")
         }
 

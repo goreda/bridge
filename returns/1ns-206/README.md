@@ -19,3 +19,11 @@ Pure (no I/O), 6 checks. Run status here: NOT_RUN - no Swift toolchain on this m
 
 EXECUTED here: base identity (rebased 1ns-203 file), rebase patch application, anchor uniqueness.
 NOT_RUN here: the host and any compile (no Swift toolchain).
+
+
+## Revision 2 (ops host-run fix, 2026-12-10)
+
+Ops ran the host on gorav main 8cd72d5a (log returns/1ns-206/HOST-RUN-20261210.log): the same build error as 1ns-203 at the same lines, inherited through the chain.
+ROOT CAUSE: the 1ns-203 joinedPath two-argument call sites (see the 1ns-203 revision note); 206 carries 203's file.
+FIX: this file was rebuilt by re-applying the unchanged 1ns-206 font-attachment change onto the FIXED 1ns-203 file (EXECUTED, patch applied cleanly). The font policy itself is untouched. base-SubtitleAutoLoad.swift is now the fixed 1ns-203 file.
+Run status of the fix here: NOT_RUN - no Swift toolchain on this machine; prerequisite: a Linux Swift toolchain (goreda or in2 runs it).

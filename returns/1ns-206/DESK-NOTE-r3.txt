@@ -1,0 +1,6 @@
+1ns-206 revision return (G1178, 2026-12-10 12:15): archive sha256 4f22a9dfb116be11ae7b5485ef7ac9bb1721117d026d9009eea8cf962dfb1b17, equals the page entry.
+Inner SHA256SUMS verified by the desk, all files OK. The G1177 copy is kept in round2-superseded/.
+
+G1178 revision, chained on the fixed 203 file: the same two call sites are fixed, and the font policy addition is unchanged. main.swift byte-identical. No run of this file yet.
+
+State: mirrored and read, NOT RUN. The card closes only on an ops run of these bytes.

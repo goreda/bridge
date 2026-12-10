@@ -45,7 +45,9 @@ check("zero-length cue dropped, following cue not trimmed by it",
 // 6: non-finite bounds -> untouched, never dropped, never the trim reference.
 let nanCue = cue(0, .nan, 5, "n")
 let r6 = SubtitleSchedule.fixTiming([nanCue, cue(1, 4, 6, "b")])
-check("non-finite cue passes through untouched", r6.kept.contains(nanCue) && r6.dropped.isEmpty)
+check("non-finite cue passes through untouched",
+      r6.kept.count == 2 && r6.kept[0].index == 0 && r6.kept[0].startSeconds.isNaN && r6.kept[0].endSeconds == 5
+      && r6.kept[0].lines == ["n"] && r6.kept[0].styleName == nil && r6.dropped.isEmpty)
 check("non-finite cue never becomes the trim reference", r6.kept[1] == cue(1, 4, 6, "b"))
 
 // 7: init(cues:fixTiming: true) applies the fix and reports dropped.

@@ -1,0 +1,9 @@
+1ns-201 rebased return (G1176, 2026-12-10 11:57): archive sha256 44f8fb0ebe490f7d4ba440aebf8f015e47e31c51a0ce5614b1d7595ef026a952,
+equals the page entry. Inner SHA256SUMS verified, 6 files OK. Files: Wireframe.swift, Wireframe201.diff, tip-Wireframe.swift,
+CameraWireframeChecks.swift (gorTests case added), main.swift, README.md, SHA256SUMS.
+
+Base is the gor tip 55985e88 itself, so the diff and the line numbers are tip numbers; the geometry is the same as the round-112
+return that passed 16 of 16, plus the gorTests case. Host and case are NOT_RUN per the lab.
+
+Desk: 1ns-201 stays CLOSED on the round-112 bytes that the ops host ran. This rebased pair is the better base for the tip and is
+mirrored under round2-rebased/, but it has no run of its own, so it replaces those bytes only after a host run on this base.

@@ -149,12 +149,12 @@ public enum SubtitleAutoLoad {
         let listDir = dir.isEmpty ? "." : dir
         var listings: [(folder: String, entries: [String])] = []
         let root = (try? FileManager.default.contentsOfDirectory(atPath: listDir)) ?? []
-        listings.append(("", root.filter { isLoadableFile(joinedPath([dir], $0)) }))
+        listings.append(("", root.filter { isLoadableFile(joinedPath([dir, $0])) }))
         for name in searchPaths {
             guard !name.isEmpty, name != ".", name != "..", !name.contains("/") else { continue }
             let folderPath = joinedPath([listDir, name])
             let entries = (try? FileManager.default.contentsOfDirectory(atPath: folderPath)) ?? []
-            listings.append((name, entries.filter { isLoadableFile(joinedPath([dir, name], $0)) }))
+            listings.append((name, entries.filter { isLoadableFile(joinedPath([dir, name, $0])) }))
         }
         return resolveSearchOrder(filmDir: dir, baseName: baseName, listings: listings)
     }

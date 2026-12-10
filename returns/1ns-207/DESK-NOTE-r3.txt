@@ -1,0 +1,6 @@
+1ns-207 revision return (G1178, 2026-12-10 12:15): archive sha256 41ae361ef9811553dd504c40b71b1013517623fb2a671468088cc756469a0646, equals the page entry.
+Inner SHA256SUMS verified by the desk, all files OK. The G1177 copy is kept in round2-superseded/.
+
+G1178 revision. The failing check now tests passthrough structurally: kept count 2, index 0, startSeconds.isNaN, endSeconds 5, lines and styleName, dropped empty (main.swift:48-50). The product file is unchanged from the G1177 body, which the desk's own corrected check already ran to 13 PASS (returns/1ns-207/HOST-RUN-207-CORRECTED.log). New SubtitleTrackTests.swift included, 7-check block, no run.
+
+State: mirrored and read, NOT RUN. The card closes only on an ops run of these bytes.

@@ -26,3 +26,11 @@ Pure (no I/O), 11 checks; expectations re-derived independently in Python. Run s
 
 EXECUTED here: base identity (packet export), rebase patch application plus manual re-application of the init change onto the new scan body, Python re-derivation.
 NOT_RUN here: the host, the test target and any compile (no Swift toolchain).
+
+
+## Revision 2 (ops host-run fix, 2026-12-10)
+
+Ops ran the host on gorav main 8cd72d5a (log returns/1ns-207/HOST-RUN-20261210.log): 13 pass, 1 FAIL, "non-finite cue passes through untouched".
+ROOT CAUSE: the check, not the module. It used Equatable contains on a cue whose startSeconds is NaN, and NaN != NaN, so the passthrough could never be observed that way. The module behaved correctly: the sibling check ("never becomes the trim reference", which compares the FOLLOWING cue) passed, proving the NaN cue was kept in place and dropped nothing. SubtitleSchedule.swift is UNCHANGED in this revision.
+FIX (correct expectation, same requirement): the check now verifies the passthrough structurally (kept count, the cue's index, startSeconds.isNaN, endSeconds, lines, styleName, and empty dropped), in both the host and the SubtitleTrackTests.swift block.
+Run status of the fix here: NOT_RUN - no Swift toolchain on this machine; prerequisite: a Linux Swift toolchain (goreda or in2 runs it).

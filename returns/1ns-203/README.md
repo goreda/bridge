@@ -19,3 +19,11 @@ Pure (no I/O), 8 checks; expectations re-derived independently in Python (the ca
 
 EXECUTED here: base identity (rebased 1ns-202 file), rebase patch application, anchor uniqueness, Python re-derivation.
 NOT_RUN here: the host and any compile (no Swift toolchain).
+
+
+## Revision 2 (ops host-run fix, 2026-12-10)
+
+Ops ran the host on gorav main 8cd72d5a (log returns/1ns-203/HOST-RUN-20261210.log): build error "extra argument in call" at SubtitleAutoLoad.swift:152:77 and :157:92.
+ROOT CAUSE: mine. The two new listings sites in discover(forVideoPath:searchPaths:) called the one-parameter helper joinedPath(_ parts: [String]) with TWO arguments (joinedPath([dir], $0) and joinedPath([dir, name], $0)). Every other call site passed a single array, which is why nothing else flagged. A local toolchain would have caught it; none here.
+FIX (general, not a test tweak): the two sites now pass one array, joinedPath([dir, $0]) and joinedPath([dir, name, $0]); the helper and everything else are unchanged. An empty film dir still yields the bare entry name, matching today's discover(forVideoPath:).
+Run status of the fix here: NOT_RUN - no Swift toolchain on this machine; prerequisite: a Linux Swift toolchain (goreda or in2 runs it).
