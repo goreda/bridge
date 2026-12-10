@@ -137,12 +137,16 @@ The logs are in the folders now, so the relayed lines above are replaced by thes
 | 1ns-204 | HOST-RUN-204-R2.log: 11 PASS, ALL_CHECKS_PASS, run_exit=0. HOST-RUN-204-TESTS-R2.log: 38 PASS, ALL_CHECKS_PASS, run_exit=0 | CLOSED, module and test block |
 | 1ns-205 | HOST-RUN-205-R2.log: 8 PASS, ALL_CHECKS_PASS, run_exit=0. HOST-RUN-205-TESTS-R2.log: 35 PASS, ALL_CHECKS_PASS, run_exit=0 | CLOSED, module and test block |
 | 1ns-207 | HOST-RUN-207-CORRECTED.log: build_exit=0, 13 PASS, ALL_CHECKS_PASS, run_exit=0, body = the rebased Fenwick OverlapIndex body, product file untouched by the correction | CLOSED. The desk's host reading is confirmed: with the check comparing index and field instead of NaN equality, the same bytes pass every check |
-| 1ns-208 | HOST-RUN-208-CUE-R2.log: build_exit=0, run_exit=0, no FAIL line; sidecar-fixture-rows 26 PASS, cue-batch-fixture-rows 46 PASS, cue-output-tests 304 PASS | CLOSED, module and block |
+| 1ns-208 | Two files. HOST-RUN-208-CUE-R2.log: build of target ns-cue-208 complete, build_exit=0, run_exit=0, a 13-line tail (sidecar 26, cue-batch 46, cue-output-tests 304 PASS). HOST-RUN-208-CUE-R2-FULL.log: full stdout, cue-output-tests 220752 PASS, cue-batch 220516 PASS, sidecar 4 PASS, 0 FAIL, run_exit=0, and its own note says build_exit=127 because the toolchain was not on PATH in that shell, so the stdout came from the binary built earlier in the session. | MODULE CLOSED. The cue-output block reads PRESENT BINARY PASS, CLEAN BUILD AND RUN PENDING: one invocation that builds and runs together, with its own build line and count, is still owed. |
 
 One discrepancy kept on the record: the commit message for the 208 logs and the parent's relay say 220752 PASS, and that number appears in no log file in the tree (grep over returns/ finds nothing). The file itself is an output tail of 13 lines, so the desk cites the three counts it can read and treats the 220752 total as relayed, not as verified here.
 
 ## Card state after the runs
 
-CLOSED: 1ns-201 (round-112 bytes, 16 of 16), 1ns-202 (8 of 8), 1ns-204 (11 of 11 and 38 test checks), 1ns-205 (8 of 8 and 35 test checks), 1ns-207 (13 of 13 on the rebased body), 1ns-208 (11 of 11 and the cue-output block).
+CLOSED: 1ns-201 (round-112 bytes, 16 of 16), 1ns-202 (8 of 8), 1ns-204 (11 of 11 and 38 test checks), 1ns-205 (8 of 8 and 35 test checks), 1ns-207 (13 of 13 on the rebased body), 1ns-208 (module 11 of 11; the cue-output block is PASS on the present binary with a clean build and run pending).
 OPEN, both with 1ns on a revise packet: 1ns-203 and 1ns-206, one root cause, the two joinedPath call sites.
 1ns-201 stays closed on the round-112 bytes; the r2-201 archive's entry is still unread.
+
+## Correction 2026-12-10 12:26 (parent, after the desk flagged the count)
+
+The 220752 figure is genuine stdout, recorded in HOST-RUN-208-CUE-R2-FULL.log, and the 13-line tail in HOST-RUN-208-CUE-R2.log is a different, smaller fixture invocation. That log also states its own build step failed with build_exit=127 (swift not on PATH), so the count comes from a binary built earlier in the session, not from a build in the same invocation. Recorded as: 1ns-208 module closed, cue-output block PASS on the present binary, clean build and run pending, and the count is replaced by the clean log's own count when it lands.
