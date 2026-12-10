@@ -1,0 +1,12 @@
+WEBVTT
+
+STYLE
+::cue { color: cyan }
+
+STYLE foo
+00:00:01.000 --> 00:00:02.000
+bir
+
+REGION x
+00:00:03.000 --> 00:00:04.000
+iki

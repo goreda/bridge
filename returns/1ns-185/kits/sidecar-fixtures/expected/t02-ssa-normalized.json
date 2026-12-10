@@ -1,0 +1,19 @@
+{
+ "discovery": {
+  "formats": [
+   "ass"
+  ],
+  "order": [
+   "film.ssa"
+  ],
+  "status": "pinned",
+  "tags": [
+   null
+  ]
+ },
+ "files": [
+  "film.ssa"
+ ],
+ "tree": "t02",
+ "video": "film.mp4"
+}
