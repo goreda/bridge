@@ -158,3 +158,9 @@ State 4 carries the date the ask went out, so a reminder can be written beside i
 Block dia-20261211-0210-add D, and it is the rule that would have caught the desk's own wrong sentence: any claim that something is absent carries the command that looked for it and what it printed, in the same message. `grep -rl '\[gorav\]' Sources/ | wc -l` -> `0` is a claim. "there is no log line anywhere" is a recollection.
 
 Applied to the path map: every row that says none now carries its command and its output beside it, and a claim whose command cannot be run in the desk's own trees says so instead of borrowing the authority of one that can.
+
+## 24. Before cutting a card on a module, search the archive for that module's existing API (goreda, 2026-12-11 02:11)
+
+Two cards were cut on `print` for a mechanism the product had already replaced, and the replacement was in the desk's own `returns/`: `grep -rl 'GorAVLogSink' returns/ | wc -l` -> `45`, with five of those files being `GorAVLogSink.swift` itself. The cost of skipping the search was two cards that had to be withdrawn and re-cut.
+
+So the search is part of cutting, not part of review. Before a card names a mechanism, the desk runs the archive search, and the card carries the command and what it found: `returns/`, `new-files/`, and prior cards' own files. A card that introduces a mechanism without that line is incomplete whatever else it says.
