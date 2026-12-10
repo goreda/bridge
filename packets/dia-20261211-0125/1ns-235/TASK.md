@@ -10,8 +10,8 @@ The card's return came back with no counting marker: its runner reports failures
 ## What to build
 
 1. Read the rule in `packets/dia-20261211-0105/COUNTING-RUNNER.md`; it is the same rule for every card on this list.
-2. **Expected count for this card: 7, from seven bare `check(...)` calls at top level.**
-3. The returned file is a **fragment**, not a runner: bare `check(...)` calls at top level. Turn it into a standalone `@main` runner that runs those same checks through a `check(_:_:)` helper which increments `passed`, and print `ALL_CHECKS_PASS n=<count>` on success. Do not change what any check asserts; the assertions come back byte-identical.
+2. **Expected count for this card: n=6.** Derivation, settled 2026-12-11 01:30 and not to be adjusted after the fact: the file has 6 top-level `check(...)` statements and no loop around any of them, so the runner must print exactly n=6. The desk's earlier figure of 7 was wrong because it counted the header comment's mention of `check(_:_:)` as a check; a comment is not a check, and the fragment count of 6 stands.
+3. The file shipped in `files/` is a **fragment** and does not compile on its own: no `import GorAVSubtitles`, no `@main`, no `check` helper, only 6 bare `check(...)` statements plus a header saying the block is to be appended to the typography target's test file. The returned file must be a **runnable file**: `import GorAVSubtitles`, a `@main` runner, a `check(_:_:)` helper that increments `passed` and logs failures, the 6 assertions unchanged byte for byte, `ALL_CHECKS_PASS n=6` and exit 0 on success, `FAILURES=n` and exit 1 on failure, and exit 1 when the count is zero. Block C asks for a card end to end, so a fragment that needs another tree to compile is not a return.
 4. Do not touch the product file. A product change makes this a different card.
 
 ## Done means

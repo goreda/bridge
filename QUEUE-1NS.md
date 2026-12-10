@@ -426,3 +426,19 @@ Four of the seven are fragments rather than runners (bare `check(...)` at top le
 Open 1ns cards: 23 (16 plus the seven re-cuts). Every one is now either awaiting a run line or awaiting its counted return.
 
 **waiting on:** ops, run lines for the eleven 01:19 returns, labelled counted or not counted, with 219 v2 first once its re-cut lands; the seven counted returns from 1ns; in2, 185-190, with the in2 page unread this round and recorded as unread rather than empty.
+
+## Round 164, 2026-12-11 01:32 +03: four close on counted lines, and the corrections that were owed
+
+**Closed on counted greens, each matching a number the desk derived before the run:** 1ns-224 v2 at **n=30**, 1ns-225 at **n=76** (with both returned files in the glob, plan `3842a558` and controller `435ebcf6`; one file alone is red, and the packet now says so), 1ns-228 at **n=42** against an expected 42, 1ns-229 at **n=49** against an expected 49 plus the chain run at **n=42** proving the 213 -> 214 -> 215 order leaves 228's tests intact. Four counted cards, four numbers stated before they were measured.
+
+**219 v2 and 223 v2 stay open**: both passed uncounted (39 and 28 PASS lines), and an uncounted green closes nothing. They are re-cut as 1ns-230 and 1ns-231.
+
+**Correction 1, the B-series counts.** The desk's 5, 9, 8, 7, 6 was one too high on all five: it counted the header comment's mention of `check(_:_:)` as a check. The count is the number of top-level `check(...)` statements and nothing else, settled at **4, 8, 7, 6, 5** for B04, B05, B06, B07, B09, written into each packet as a number not to be adjusted after the fact.
+
+**Correction 2, the B-series shape.** Those five returns are fragments: no `import GorAVSubtitles`, no `@main`, no `check` helper, so they cannot compile in the card's own tree. All five packets now require a **runnable** returned file, which is what block C asks for: import, `@main`, counting helper, the same assertions byte for byte, the count printed, the exit codes as ruled.
+
+**Correction 3, recorded because the desk shipped it wrong in round 163**: round 163 carried seven TASK.md packets, not seven returns. 230 to 236 are cards on their way to the lab, and none of them closes anything by landing.
+
+Open 1ns cards: **10** (218, 219 as 230, 221 as 227, 223 as 231, B04 as 232, B05 as 233, B06 as 234, B07 as 235, B09 as 236, and 226 which stays gated on 230's counted green). Main's 12 counts 214 v3 and 215 v2 as well; both are closed on their run lines and now wait on goreda's integration rather than on the lab, which is the whole difference.
+
+**waiting on:** 1ns, the seven counted returns (230 to 236), since 2026-12-11 01:28; ops, the ledger and call-site lines for the four closed cards; in2, 185-190, with the page unread and recorded as unread.
