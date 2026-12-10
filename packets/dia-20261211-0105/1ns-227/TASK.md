@@ -9,6 +9,8 @@ Issued under blocks dia-20261210-2355 C and dia-20261211-0105. This re-cuts 1ns-
 
 ## What to build
 
+The counting rule itself is written once for all three of these cards in `packets/dia-20261211-0105/COUNTING-RUNNER.md`: 227, 228 (214 v3) and 229 (215 v2) are the same revision applied to three returns.
+
 1. `ASSTests.swift` rewritten so every check increments a `passed` counter, and the success line is `ALL_CHECKS_PASS n=<count>` with the real count. `FAILURES=n` stays for the failing case, exit 1. Keep S1 to S6 exactly as they are, with their messages and their assertions; this card changes the reporting, not the contract.
 2. Keep the `@main` struct shape and the `check`/`expect` names the tree already uses. If you rename the helper to `check(_:_:)` to match the convention in `packets/dia-20261211-0040/RUN-COMMAND.md`, say so in the README.
 3. The product file is not edited. If you believe it needs an edit, say which line and why before touching it; an unrequested product change makes this a different card.

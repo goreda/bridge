@@ -382,3 +382,19 @@ Open 1ns cards: 15 (the previous 13 plus these two). Floor of 9 met; the backlog
 Open 1ns cards: 14 (218, 219-revise, 227-recut of 221, 224-revise, 214-v3 re-run, 215-v2 re-run, B04, B05, B06, B07, B09, 223's SRTTests half, 225, 226). Floor of 9 met.
 
 **waiting on:** the expanded playback/render export (the only thing that refills the backlog), since 2026-12-11 00:53; the twelve-run batch's log artifact, since 00:45; 1ns's 219 revision, since 00:46; in2's 185-190.
+
+## Round 161, 2026-12-11 01:03 +03: the same revision for three cards, cut once
+
+221, 214 v3 and 215 v2 came back with the same defect at three different times: a card run that is `rc=0` with a bare `ALL_CHECKS_PASS` and no count, because the helper logs only on failure. The rule is now written once in `packets/dia-20261211-0105/COUNTING-RUNNER.md` and applied to three separate cards, product files untouched and bases unchanged:
+
+- **1ns-227** (221): product `0b8f15e9`, base `753c2779`.
+- **1ns-228** (214 v3): product `094c5019`, base `855f9574`; base red is `cannot find 'SubtitleColour' in scope` at the test's `:148`, `:149`, `:150`, 64 calls uncounted.
+- **1ns-229** (215 v2): product `82549e21`, base `094c5019`; base red is `Style has no member 'borderColour'` at `:189` and `ASSParser has no member 'resolveBorderColour'` at `:194`, not SubtitleColour, 75 calls uncounted.
+
+229 also carries the chain run: 228's rewritten test against 229's product file, because 229's file is a superset and integration applies 213 → 214 → 215. That run is the last unknown between those two rows and INTEGRATE.
+
+**What still stands between 214 and 215 and INTEGRATE, asked and answered:** nothing on the product side and nothing macOS-only. Three items and only three: the counted green itself; the LEDGER evidence line per row (`CONF-global-sub-color`, `CONF-global-sub-border-color`) with the product sha the counted run used; and the call-site statement, which for these rows is "no product caller in the module yet, NOT_RUN" rather than a diff. The chain run closes the fourth.
+
+Open 1ns cards: 16 (218, 219-revise, 227, 228, 229, 224-revise, B04, B05, B06, B07, B09, 223's SRTTests half, 225, 226, plus 214 and 215 now tracked as 228 and 229).
+
+**waiting on:** the lab's returns for 227, 228, 229, 224-revise and the four fragment revisions; 1ns's 219 revision, since 2026-12-11 00:46; in2's 185-190, since 00:20.
