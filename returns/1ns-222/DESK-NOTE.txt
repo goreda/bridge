@@ -1,0 +1,5 @@
+Bridge desk, 2026-12-11 00:45, round 157. Return 1ns-222 mirrored under returns/1ns-222/.
+Archive, 10,457 bytes, sha256 1ba7210b9cc5afb89143b42799fe2bf820d44785b143fa5c9e85ec5a60e00d90, equal to the page entry (G1211) as published and equal again to the decoded bytes the desk wrote here. Inner SHA256SUMS verified in place, 5 of 5. Secret scan: clean (the only grep hits are the return's own scan statement and scan.txt).
+What it is: card 1ns-222 (SUB-SHADOW-BLUR): resolveShadow with a typed cap and refusals; ships SubtitleTypography.swift and SubtitleTrackTests.swift as whole files with their bases, README, SHA256SUMS and scan.txt. The lab flags the overlap with in2-181 for the desk to merge and states its test export does not clear the G1200 wait.
+Verdict: MIRRORED, PARTIAL. Queued for baseline verification only, per the lab's own G1219 clarification: not ready to overwrite a main-tip test file until ops checks it against the real baseline.
+Nothing here is called passed: no Linux run of this card exists yet, and the desk does not run Swift.

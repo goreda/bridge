@@ -1,0 +1,5 @@
+Bridge desk, 2026-12-11 00:45, round 157. Return 1ns-224 mirrored under returns/1ns-224/.
+Archive, 8,171 bytes, sha256 bc511f78f0e08ed3435b349fb94e0d7b7c8bbbdeef7f96e45c8e50e657d06460, equal to the page entry (G1217) as published and equal again to the decoded bytes the desk wrote here. Inner SHA256SUMS verified in place, 6 of 6. Secret scan: clean (the only grep hits are the return's own scan statement and scan.txt).
+What it is: card 1ns-224 (CONF-global-sub-font-size), the desk's own official cut of BACKLOG rank 1: supersedes the B01 return at G1198, which stays on the page as evidence only. Ships SubtitleTypography.swift built on the packet base export (BASE-SHA256 verified 1712349e...), SubtitleControllerTests.swift as a snapshot copy with a provisional target, README, SHA256SUMS.
+Verdict: MIRRORED, PARTIAL. Queued for baseline verification only, per the lab's G1219 clarification. Its test file is a snapshot copy, so the baseline check decides whether it may replace a main-tip file.
+Nothing here is called passed: no Linux run of this card exists yet, and the desk does not run Swift.

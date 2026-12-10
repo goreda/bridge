@@ -1,0 +1,5 @@
+Bridge desk, 2026-12-11 00:48, round 157. Return in2-184 mirrored under returns/in2-184/.
+Archive, 8,485 bytes, sha256 eb05b7f9192aec2034cf38b8eb3c9b118af4553b31f18786a16f93e7ab4090d0, equal to the page entry (H-0978) as published and equal again to the decoded bytes the desk wrote here. Inner SHA256SUMS verified in place, 7 of 7. Secret scan: clean.
+What it is: in2-184 sidecar language preference: `SubtitleSidecarMatchRule {exact, regionFallback, defaulted}` and `SubtitleSidecarPreferenceMatch{candidate, rule}`, with an exact pass, then a region-fallback pass on equal primary subtags, then the old auto policy reported as `.defaulted`.
+Desk check on the logs: `run-card.log` ends `subtitle-sidecar-plan-tests: all pass` with `EXIT=0`; `run-baseline.log` all pass `EXIT=0`. No `selectPreferred` caller exists in any bridge-readable tree outside the definition and its tests, so no caller was edited or built, and the composition edits are flagged as not in the return.
+Verdict: INTEGRATE and CLOSE on the author-run Linux counts, with the caller leg NOT_RUN because there is no caller to build.

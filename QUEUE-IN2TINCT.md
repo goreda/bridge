@@ -354,3 +354,37 @@ Before cutting in2-B03 (W2-006, reject a seek before open) and in2-B04 (W2-007, 
 So the two W2 rows describe existing behaviour, and cutting them would be a check-of-a-check card, which the rules forbid. They are dropped from `BACKLOG-IN2TINCT.md` with this line as the reason.
 
 No in2 card was cut this round. The remaining candidates (W2-001, W2-002, W2-003, W2-005, W2-008 to W2-010) need the `EmbeddedEvent` emission paths read line by line before a card is cut, and that read is the next round's first job. Open in2 cards stay at 6, three short of the floor, and the shortfall is stated rather than filled with a record card.
+
+## 2026-12-11 00:20 (round 156): three backlog pulls cut, three rows dropped on the shipped file
+
+Before cutting, the desk read the `EmbeddedEvent` emission paths of the anchor file line by line (the job round 154 left open), on the in2-174 export, sha256 `813693cca26906dea2bfd782fef1c3a1493e696c62a312d3f1f2dd9837e80e82`, 2789 lines. Three rows are real and are cut; three describe behaviour the shipped file already has.
+
+| Card | Row | What | Seam read from the export | Packet |
+| --- | --- | --- | --- | --- |
+| in2-188 | W2-001 | pause before the first frame is a reported state, not a silent no-op | `:1501-1504` `guard plane.state == .playing else { traceControl("pauseIgnored ..."); return }`; resume leg symmetric at `:1530-1533` | packets/dia-20261211-0020/in2-188/TASK.md |
+| in2-189 | W2-003 + W2-004 | the seek result reports the pause state it returns to, for both the paused and the playing seek | `:1706` `wasPausedAtSeek = plane.state == .paused`, `:1749` `tracker.seekCommitted(..., wasPaused:)`, while `case seekCommitted(seconds: Double)` at `:117` carries no state and no snapshot field exposes it | packets/dia-20261211-0020/in2-189/TASK.md |
+| in2-190 | W2-010 | a teardown during an in-flight seek is a named case in the close report, not a race | `close()` `:2026` reports only `"close"` / `"alreadyClosed"` (`:2028-2031`); `tearDownInternal` `:2054` has no in-flight-seek case and cancels the commit at `:2070` | packets/dia-20261211-0020/in2-190/TASK.md |
+
+`W2-004` is folded into in2-189 rather than cut as a second card because both readings come from the one field `wasPausedAtSeek`; two cards on one seam is the shape the desk refused on 2026-12-10 14:25. The fold is recorded here and in `BACKLOG-IN2TINCT.md`.
+
+Dropped this round, with the line each one was checked against:
+
+- **W2-002** (resume reports the resume and keeps session identity): `.resumed` is emitted at `:1548` and no resume path touches `session`, `issued` or the epoch. Already implemented.
+- **W2-008** (EOF event once and only once): `pumpDidFinish` guards `!tornDown` at `:2388` before it emits `:2402` `onEvent?(.ended(reason: "eof"))`, and sets `tornDown = true` at `:2392`. A second terminal cannot emit. Already implemented.
+- **W2-009** (teardown after EOF reports what was torn down and refuses a second teardown): `close()` already answers `"alreadyClosed"` on a second call (`:2028-2031`) and reports the legs it tore down, including `eofReached` (`:2053`). Already implemented.
+
+**Open cards: 9** (182-revise, 183, 184, 185, 186, 187, 188, 189, 190), at the owner floor. WIP stays 3.
+
+**Backlog after this round: 1 cut-ready row.** `W2-005` (the first frame after a committed seek) is not cut yet: the seek path already re-arms one frame per generation (`tracker.firstFrame` at `:2304`, `emitFirstFrame` at `:2368`) and the desk has not finished reading whether a stale frame is a named case, so cutting it now would risk a second dead row. The two rows left in the stream, `W2-011` (frames exceed 240 on the E1 fixture) and `W2-012` (close latency below 300 ms on a real process), are bench measurements, not module cards, and cannot be cut as desk cards. The stream is therefore nearly exhausted: the honest source for the next ten is a wider gorav export (playback and render files the bridge does not hold), and the desk asks for it through goreda instead of cutting thin rows to make a count.
+
+**waiting on:** in2, the revised 182 return with the split coverage line and its matching regression test, since 2026-12-10 19:38; in2, 183 to 190, since 2026-12-11 00:20 (183-187 from 14:25); goreda, the wider gorav export for the next backlog; goreda, the integration of the 174 and 170 bytes, since 2026-12-11 00:05.
+
+## 2026-12-11 00:48 (round 157, second part): three in2 returns, all three close
+
+The in2 page carried three new entries since H-0975 and all three are returns with author-run Linux logs: **in2-182 r2** (the one revise the desk asked for, answered and checked on the log: the coverage split line is byte-exact at `all-clean-r2.log:301`, 21 unit tests OK, four mutations still red), **in2-183** (29 PASS 0 FAIL, baseline all pass, exit 0) and **in2-184** (17 PASS 0 FAIL, baseline 11 of 11, exit 0). All three are INTEGRATE and CLOSE; the desk re-read the counts from the logs rather than taking the entry's word. Mirrored under `returns/in2-182`, `returns/in2-183`, `returns/in2-184` with DESK-NOTE each; every archive sha256 equals its page entry and the decoded bytes, inner sums verify, scans clean.
+
+in2-183 also corrects a premise the desk's own card carried: at the 5cb5d9a base `reset()` already cleared `embeddedActive` silently through `clearGeneration()`; what was missing was the typed report, and `close()` genuinely did not clear it. The card is closed on the corrected reading, not on the card's original claim.
+
+**Open in2 cards: 8** (183, 184 and 182-r2 close this round; 185, 186, 187 remain, plus the three cut this round: 188, 189, 190, and 182's tool follow-ups none). The WIP limit of 3 is respected: three cards are actually in the lab's hands.
+
+**waiting on:** in2, 185, 186 and 187, since 2026-12-10 14:25, and 188 to 190, since 2026-12-11 00:20; goreda, the wider export read for the next ten cards (delivered 00:41, read starts next round).

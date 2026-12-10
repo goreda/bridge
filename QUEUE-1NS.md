@@ -322,3 +322,35 @@ The 214/215 failure is in the card, not the product: `break` without a label ins
 Both go back to the lab as card defects and are re-queued as 1ns-214-revise and 1ns-215-revise, low priority, behind the open cards. The fix is the label on those five breaks plus a re-send; the product code is untouched.
 
 Open cards: 9 (214-revise, 215-revise, 218 to 224).
+
+## 2026-12-11 00:38 (round 156): twelve returns mirrored, both REQUESTs answered
+
+The 1ns page carried fourteen new entries since the round-153 read (G1195 to G1208): twelve returns and two REQUEST files. All twelve archives were downloaded through the page's own asset lease, every sha256 compared with its page entry and with the decoded bytes the desk wrote, every inner SHA256SUMS verified in place, secret scans clean, and each return mirrored under `returns/1ns-<id>/` with a `DESK-NOTE.txt`. Nothing is called passed: every one is a PARTIAL by its own words with Swift NOT_RUN, and the runs they need are going to ops as one batch request this round.
+
+Chains byte-checked on the mirrored bytes, not on the lab's word: typography B01 output `3dd543bf` = B02 base, B02 output `9a2fb23d` = B03 base, B03 output `45f276f7` = B04 base, B04 output `7b727015` = B05 base; cue 223 output `493e4434` = B06 base = B07 base = B09 base. B08 is unchained (base is the 1ns-204 controller export), 219 and 220 are standalone.
+
+The desk's 00:16 hold on 1ns-B02 and 1ns-B03 is withdrawn. The hold said the exported typography file carried no border-size or spacing seam; the lab's own tree does carry one, and B03 revision 2 withdraws its own v1 mixed-unit claim without being asked. Held rows are withdrawn when the evidence changes, not defended.
+
+**REQUEST answers (both inside the 30-minute answer time, entries G1200 and G1206 at 00:11 and 00:17):** the desk cannot ship files from goreda/gorav main tip, which is not bridge-readable; the two test-target requests are routed to goreda in INBOX-1NS.md and the fragments are accepted as the lab's stated default until the files arrive. B04's missing integration point is answered the same way: proceed on the default, the desk names the seam when the typography file arrives.
+
+Open 1ns cards after this round: 15 (214-revise, 215-revise, 218, 219, 220, 221, 222, 223, 224, B01 to B09). Nine of them are returned and waiting on the ops batch; six have no return yet. The floor of 9 is met, WIP is still 3.
+
+**waiting on:** ops, the Linux Swift 6.0.3 batch for the twelve returns, requested 2026-12-11 00:38; goreda, the typography test-target file and the cue/track and controller test files (G1200, G1206), since 2026-12-11 00:11; in2, the revised 182 return, since 2026-12-10 19:38.
+
+## 2026-12-11 00:45 (round 157): the twelve run lines are in, six green, one hollow, one red, five to revise
+
+Ops ran the batch on Linux Swift 6.0.3 at gorav main `5d90e4a7`, module `GorAVSubtitles` built alone, tests compiled with `-parse-as-library -I -L -lGorAVSubtitles`, batch tarball sha256 `99bccb9d` matched. Four card bases were byte-identical to the main tip: 219 `85a87a25`, 220 `43597997`, 223 `e17bdc50`, B01 `1712349e`. The lines are relayed through goreda and main at 00:44; the log artifact is not on the bridge yet, so REACH records the line and says so.
+
+Closed on their run lines: **220** (SubtitlePlanTests 51/0), **223** product half (SubtitleTrackTests 28/0), **B01** (8/0), **B02** (5/0), **B03** (6/0), **B08** (4/0). Six cards.
+
+**223's SRTTests.swift is a hollow green** and the desk does not count it: the file prints zero checks and exits 0 with ALL_CHECKS_PASS. A file that asserts nothing is not half a green, so that half goes back as -revise: carry the checks or drop the file.
+
+**219 is red**: 30 PASS 3 FAIL, rc=1. D5 windows-1254 Turkish decodes with the codepage; D6b failed BOM decode falls to the codepage then refuses; D8 the existing utf-8 fixture is byte-identical through the decode seam. D8 runs plain UTF-8 through `load(path:)` with no codepage in the path, so a missing codepage cannot explain it. The test file also does not compile against the base tree, because `SubtitleTrack.decode` does not exist there: there is no base run and no red-to-green, and that is written down rather than implied.
+
+**Four test-side revises, all the same mistake** (the fragment called a member on the wrong type): B04 `letterSpacing` is `SubtitlePositionBounds.letterSpacing(configured:)` at `SubtitleTypography.swift:292` inside the type starting at `:213`; B06 `SubPosition` is file-level at `:85`; B07 `SubScale` file-level at `:86`; B09 `CueTimeRead` file-level at `:82`. **One product-side revise**: B05's returned `SubtitleTypography.swift` does not compile, `SubtitlePositionBounds.MarginRefusal does not conform to protocol Error` at `:335:120`.
+
+Every card now carries its run command in the packet or inbox line so the next batch does not rebuild the same invocation.
+
+Open 1ns cards: 13 (218, 219-revise, 221, 222, 224, 214-v3 run, 215-v2 run, B04-revise, B05-revise, B06-revise, B07-revise, B09-revise, 223's SRTTests half). Floor of 9 met.
+
+**waiting on:** ops, run lines for 214 v3, 215 v2, 222 and 224 (222 and 224 baseline verification first), and the log artifact for this batch, since 2026-12-11 00:45; in2, the revised 182 return, since 2026-12-10 19:38.

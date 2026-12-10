@@ -1,0 +1,64 @@
+$ swift run subtitle-controller-tests (BASELINE: composed tree, in2-183 base file UNCHANGED; tree composition in README)
+warning: 'tree': Invalid Exclude '/tmp/work/in2-183/tree/Tests/VTPublicProducer/run-portable.sh': File not found.
+warning: 'tree': Invalid Exclude '/tmp/work/in2-183/tree/Tests/VTProducer/run-portable.sh': File not found.
+warning: 'tree': Invalid Exclude '/tmp/work/in2-183/tree/Sources/dovi-hdrtest/gen_ref_fields.py': File not found.
+warning: 'tree': found 1 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-183/tree/Sources/timing-ledger-tests/ClockScenarioReplay.swift
+warning: 'tree': found 4 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-183/tree/Sources/subtitle-tests/ASSTests.swift
+    /tmp/work/in2-183/tree/Sources/subtitle-tests/SubtitleControllerTests.swift
+    /tmp/work/in2-183/tree/Sources/subtitle-tests/SubtitleTrackTests.swift
+    /tmp/work/in2-183/tree/Sources/subtitle-tests/SubtitlePlanTests.swift
+warning: 'tree': found 4 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-183/tree/Sources/subtitle-tests/SubtitlePlanTests.swift
+    /tmp/work/in2-183/tree/Sources/subtitle-tests/SubtitleControllerTests.swift
+    /tmp/work/in2-183/tree/Sources/subtitle-tests/SubtitleTrackTests.swift
+    /tmp/work/in2-183/tree/Sources/subtitle-tests/SRTTests.swift
+warning: 'tree': found 4 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-183/tree/Sources/subtitle-tests/ASSTests.swift
+    /tmp/work/in2-183/tree/Sources/subtitle-tests/SubtitlePlanTests.swift
+    /tmp/work/in2-183/tree/Sources/subtitle-tests/SubtitleControllerTests.swift
+    /tmp/work/in2-183/tree/Sources/subtitle-tests/SRTTests.swift
+warning: 'tree': found 4 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-183/tree/Sources/subtitle-tests/ASSTests.swift
+    /tmp/work/in2-183/tree/Sources/subtitle-tests/SubtitleControllerTests.swift
+    /tmp/work/in2-183/tree/Sources/subtitle-tests/SubtitleTrackTests.swift
+    /tmp/work/in2-183/tree/Sources/subtitle-tests/SRTTests.swift
+warning: 'tree': found 4 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-183/tree/Sources/subtitle-tests/ASSTests.swift
+    /tmp/work/in2-183/tree/Sources/subtitle-tests/SubtitlePlanTests.swift
+    /tmp/work/in2-183/tree/Sources/subtitle-tests/SubtitleTrackTests.swift
+    /tmp/work/in2-183/tree/Sources/subtitle-tests/SRTTests.swift
+warning: 'tree': found 2 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-183/tree/Sources/live-control-tests/lua-reference/vendor/photon-live-control.lua
+    /tmp/work/in2-183/tree/Sources/live-control-tests/lua-reference/run-live-control.lua
+warning: 'tree': found 1 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-183/tree/Sources/GorAVMetalPresenter/core/RenderGraph.swift
+[0/1] Planning build
+Building for debugging...
+[0/2] Write swift-version-411BFFA3241C6A41.txt
+Build of product 'subtitle-controller-tests' complete! (0.83s)
+PASS A1 exact basename first
+PASS A2 tagged matches discovered, sorted
+PASS A3 non-matching and non-subtitle files excluded
+PASS A4 missing directory is empty, not an error
+PASS A5 ssa normalizes to ass format
+PASS B-AUTOLOAD-FILE excludes directories and dangling links
+PASS B-AUTOLOAD-FILE retains symlink candidate identity
+PASS B-AUTOLOAD-FILE refuses FIFO and symlink-to-FIFO
+PASS B1 primary cue at 2s
+PASS B2 secondary empty
+PASS B3 secondary cue at 2s
+PASS B4 cue identity stable across seeks
+PASS B5 identity carries content id and index
+PASS B6 positive delay shows cue later
+PASS B7 delay does not move other slot
+PASS B8 non-finite delay ignored
+PASS B9 hidden slot reports no cue
+PASS B10 re-shown slot reports again
+PASS B11 reset unloads secondary
+PASS B12 reset zeroes delay
+PASS B13 reset keeps primary loaded
+PASS C1 same index, different content id across tracks
+subtitle-controller-tests: all pass
+EXIT=0
