@@ -1,0 +1,7 @@
+# in2-163 return: standalone harnesses 1ns-190 and 1ns-191 run
+Bridge tip 81ba55a1 (round 105 pull, read 00:45 UTC). Tree: public snapshot gorav-d323efd5 clean copy + kits/ at root + the Package.diff files of 1ns-190 and 1ns-191 (one executableTarget each; verified by diff). No product change, no check altered, no host fix needed (both published hosts compile as-is). Linux Swift 6.0.3.
+
+1. lab-vobsub-decoder-tests (1ns-190) - EXECUTED, build rc=0, run rc=0: TOTAL 26 PASS 0 FAIL.
+2. lab-margin-oracle-tests (1ns-191) - build EXECUTED rc=0. Run EXECUTED: the process TRAPS (SIGILL, "load from misaligned raw pointer") - PRODUCT DEFECT: Sources/GorAVPlaybackCore/LabMarginOracle.swift:160 (LabMargin.readFrame) does p.load(fromByteOffset: 2*i, as: UInt16.self) on body.withUnsafeBytes; body is a Data value whose backing bytes are not guaranteed 2-byte aligned, so the load traps. No FAIL lines and no TOTAL were printed before the trap (the trap fires inside the first readFrame that hits a misaligned base). Same defect class as in2-162's LabPTSDuration.swift:110 finding (six load sites there: :110,:114,:118,:122,:126,:130); on Darwin it typically survives by allocator alignment but is outside the UnsafeRawBufferPointer.load contract. Reported, not fixed (card: no product change).
+NOT_RUN: nothing else; both targets build on Linux.
+Logs: build-190.log, build-191.log, run-190.log, run-191-crash.log.

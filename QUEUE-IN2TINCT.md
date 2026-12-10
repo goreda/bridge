@@ -2,14 +2,12 @@
 
 Every card carries: full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold. Issued under blocks dia-20261209-0040 and dia-20261210-0045. Capacity: 8 open cards per lab at all times; the desk refills every round (B3 replaces the 3-card cap, the 5-returns-without-caller stop, the 12-09 16:16 no-cards order and C9 as a card stopper). Caller cards go first. Not allowed: plan cards, options tables, decision sheets, comment-only fix cards, check-of-a-check cards. Done-when of a caller card: Linux swift build of the target that holds the call site, its tests, and the call site file:line named. A return whose caller is macOS-only goes to team 2 as the call site file:line plus a patch file.
 
-## Open cards (4 of 8; empty slots stay empty until real gorav slices return, parent 02:37)
+## Open cards (2 of 8; empty slots stay empty until real gorav slices return, parent 02:37)
 
 | Rank | Row | What | Packet |
 | --- | --- | --- | --- |
-| 1 | in2-156 | run the 1ns-181 host against the in2-150 series | packets/dia-20261207-1415/in2-156/TASK.md |
-| 2 | in2-161 | run the 1ns-184/185 fixtures against vtt-parser-tests and cue-output-tests | packets/dia-20261207-1415/in2-161/TASK.md |
-| 3 | in2-162 | run the standalone harnesses 1ns-186..189 | packets/dia-20261207-1415/in2-162/TASK.md |
-| 4 | in2-163 | run the standalone harnesses 1ns-190, 191 | packets/dia-20261207-1415/in2-163/TASK.md |
+| 1 | in2-164 | alignment-safe loads in LabPTSDuration.swift and LabMarginOracle.swift (found by in2-162/163) | packets/dia-20261207-1415/in2-164/TASK.md |
+| 2 | in2-165 | run the standalone harnesses 1ns-192..195, 197..199 | packets/dia-20261207-1415/in2-165/TASK.md |
 
 Withdrawn 2026-12-10 02:50 (block dia-20261210-0100 B4: gor-caller work goes to gor-lane): in2-157, in2-158. in2-152, 153, 155 stay open as issued; their returns are patches for the gor lane, not in2 slices. Ops list of the 17: gorav side in2-18 and in2-37 (cards above); in2-19 and in2-39 closure verification only; gor-lane in2-4, 6, 21, 22, 23, 25, 28, 30, 31, 34, 38; CI tools in2-20, in2-36.
 
@@ -231,3 +229,5 @@ Closed 2026-12-10 02:50: in2-151 (superseded: main already has landing-scoped li
 Returned and decided 2026-12-10 03:30: in2-159, in2-160 (returns/DESK-DECISIONS-20261210-0330.md).
 
 Round 104 notes (2026-12-10 03:35, from main, ruling on in2-159 and in2-160): docs/run5-seek-contract.md is the RUN5 landing contract; it sources the eight inputs the in2-160 return named (seek tag, pre-target drops out of scope, elapsed from the session ContinuousClock, first-frame, audio, ring, resume, tick events, file:line). in2-159 is closed as already on gorav main: the driver there is SeekLegDriver (not SeekGateDriver), the adapter and machine call sites are wired, and the .other outcome is dropped by design. in2-160: only its PlaybackCore diagnostic part is missing on main; the machine wiring does not change the landing decision. Card rule from now on: every symbol a card names must be checked on gorav main by name and file before the card is cut; unverifiable symbols stay off the card. The desk cannot read gorav main (not reachable from here, only the d323efd5 snapshot), so cards in2-161..163 and 1ns-192..199 name modules from the snapshot: main is asked to verify them.
+
+Returned and decided 2026-12-10 04:00: in2-161, 162, 163 (returns/DESK-DECISIONS-20261210-0400.md). in2-156 closed: answered by the Linux host runs in H-0947 and H-0948.
