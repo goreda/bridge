@@ -363,3 +363,5 @@ No row is marked rejected. Superseded: in2-1 r1, in2-2 v1 (rejected in 1ns-1 as 
 | 1ns-197 STEREO-LOOK-STAGE HARNESS | 1ns | yes (returns/1ns-197, sha verified) | integrate as a standalone harness; every check NOT_RUN | none recorded | none (no owner round recorded) | in2 run (in2-165) |
 | 1ns-198 PHOTON-SHARP HARNESS | 1ns | yes (returns/1ns-198, sha verified) | integrate as a standalone harness; every check NOT_RUN | none recorded | none (no owner round recorded) | in2 run (in2-165) |
 | 1ns-199 NODE-SOURCE HARNESS | 1ns | yes (returns/1ns-199, sha verified) | integrate as a standalone harness; every check NOT_RUN | none recorded | none (no owner round recorded) | in2 run (in2-165) |
+| in2-165 HARNESS-RUN-192-199 | in2 | yes (returns/in2-165, sha verified) | integrate as run evidence, fixed hosts used; 225 PASS 0 FAIL (lab counts) | none recorded | none (no owner round recorded) | test evidence |
+| 1ns-189 CROP-ENGINE-HARNESS corrected | 1ns | yes (returns/1ns-189/corrected, sha verified) | integrate; replaces main.swift of the first copy | none recorded | none (no owner round recorded) | in2 run |
