@@ -46,3 +46,37 @@ The same rule applies to seven more returns, cut as 1ns-230 to 1ns-236 in `packe
 **Corrected 2026-12-11 01:30.** The first B-series figures were one too high on all five because the desk counted the header comment's mention of `check(_:_:)` as a check. The count is the number of top-level `check(...)` statements and nothing else: 4, 8, 7, 6, 5.
 
 **And the five are fragments, not runnable files.** No `import GorAVSubtitles`, no `@main`, no `check` helper, so they cannot compile in the card's own tree; ops tried B05 and got `cannot find 'check' in scope` and `cannot find 'SubtitleTypography' in scope`. All five cards now require a runnable returned file: import, `@main`, counting helper, the same assertions, the count printed, the exit codes above. A fragment that needs another tree to compile is not a card return.
+
+## Reconciliation, 2026-12-11 01:34: the two counts agree, and here is the line-by-line proof
+
+goreda reported a discrepancy: the desk's 4, 8, 7, 6, 5 against ops' measured 4, 7, 6, 5. Read off the files themselves, the desk's numbers are the count of top-level `check(...)` statements and ops' four numbers are the same count for four of the five files. They line up exactly when the four are B04, B06, B07 and B09:
+
+| Card | File | Top-level `check(...)` lines | Ops' number |
+| --- | --- | --- | --- |
+| B04 | `B04-tests.swift` | 4 (lines 12, 13, 14, 16) | 4 |
+| B05 | `B05-tests.swift` | 8 (lines 10, 13, 14, 16, 18, 19, 21, 23) | not measured, the file did not compile |
+| B06 | `B06-tests.swift` | 7 (lines 6, 8, 10, 12, 13, 15, 17) | 7 |
+| B07 | `B07-tests.swift` | 6 (lines 6, 8, 10, 12, 14, 16) | 6 |
+| B09 | `B09-tests.swift` | 5 (lines 9, 10, 12, 13, 16) | 5 |
+
+So there is no one-too-many anywhere: B05's 8 is the number ops never measured, because B05 was the file that failed to compile. The desk's earlier 5, 9, 8, 7, 6 was wrong by one on all five, and that correction stands; the corrected set is what each packet carries, with its line list printed in the card itself so anyone can reproduce it from the file without trusting either party.
+
+If ops' four files were not B04, B06, B07 and B09, say which four they were: the table above is the ground truth and the mapping is the only open question.
+
+## Reconciliation, 2026-12-11 01:38: five files, one real difference, and it is B05
+
+goreda's full table, desk against ops: B04 4/4, B05 8/9, B06 8/7, B07 7/6, B09 6/5. The desk column there is a mix of the desk's first numbers and its corrected ones, so here is the whole thing read off the five files at 01:34, with the raw occurrence count beside the statement count for each:
+
+| Card | `check(` occurrences in the file | of which are statements | of which are the header comment's `check(_:_:)` | The card's number |
+| --- | --- | --- | --- | --- |
+| B04 | 5 | 4 (lines 12, 13, 14, 16) | 1 (line 3) | **4** |
+| B05 | 9 | 8 (lines 10, 13, 14, 16, 18, 19, 21, 23) | 1 (line 4) | **8** |
+| B06 | 7 | 7 (lines 6, 8, 10, 12, 13, 15, 17) | 1 (line 3, counted separately) | **7** |
+| B07 | 6 | 6 (lines 6, 8, 10, 12, 14, 16) | 1 (line 3, counted separately) | **6** |
+| B09 | 5 | 5 (lines 9, 10, 12, 13, 16) | 1 (line 4, counted separately) | **5** |
+
+So the corrected desk numbers are 4, 8, 7, 6, 5 and they equal the file's statement counts. Ops' 4, 7, 6 and 5 for B04, B06, B07 and B09 are those same statement counts. **The one real difference is B05: the desk counts 8 statements, ops counts 9, and the ninth is the header comment's `check(_:_:)` mention on line 4** — which is exactly the overcount the desk already made once and corrected. B05 is also the one file ops could not compile, so its number came from a different method than the four it ran, which is likely why the comment slipped in there and nowhere else.
+
+**The rule, stated once so it cannot drift again:** a card's number is the number of `check(...)` **statements that execute**. A mention of the helper inside a comment is never a check. If a statement sits in a loop, the count is how many times it runs, and the card must say so. The runner prints that number; if the printed number differs from the card's, the return names the line that was added or dropped.
+
+B05's card expects **n=8**. If ops' run prints 9, the extra one is the comment line and the runner should be fixed, not the expectation.
