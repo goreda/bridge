@@ -1,0 +1,23 @@
+=== 1ns-206 host run on gorav main 8cd72d5a (scratch package /tmp/1nspkg, tree file reset before each card)
+host: /tmp/1ns/returns/1ns-206/main.swift
+product file: SubtitleAutoLoad.swift -> Sources/GorAVSubtitles/SubtitleAutoLoad.swift
+cmd: swift build --target ns-host-206 && .build/debug/ns-host-206
+Building for debugging...
+/tmp/1nspkg/Sources/GorAVSubtitles/SubtitleAutoLoad.swift:152:77: error: extra argument in call
+150 |         var listings: [(folder: String, entries: [String])] = []
+151 |         let root = (try? FileManager.default.contentsOfDirectory(atPath: listDir)) ?? []
+152 |         listings.append(("", root.filter { isLoadableFile(joinedPath([dir], $0)) }))
+    |                                                                             `- error: extra argument in call
+153 |         for name in searchPaths {
+154 |             guard !name.isEmpty, name != ".", name != "..", !name.contains("/") else { continue }
+
+/tmp/1nspkg/Sources/GorAVSubtitles/SubtitleAutoLoad.swift:157:92: error: extra argument in call
+155 |             let folderPath = joinedPath([listDir, name])
+156 |             let entries = (try? FileManager.default.contentsOfDirectory(atPath: folderPath)) ?? []
+157 |             listings.append((name, entries.filter { isLoadableFile(joinedPath([dir, name], $0)) }))
+    |                                                                                            `- error: extra argument in call
+158 |         }
+159 |         return resolveSearchOrder(filmDir: dir, baseName: baseName, listings: listings)
+build_exit=1
+run_skipped=build_failed
+duration=1s
