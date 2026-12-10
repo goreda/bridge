@@ -2,3 +2,8 @@ Bridge desk, 2026-12-10 14:00. Return 1ns-217, mirrored under returns/1ns-217/.
 Archive sha256 matches the lab page entry; inner SHA256SUMS verified in place.
 Verdict: REVISE the disposition column. Seven caller-row verdicts have no caller in any public tree (independent grep: 0 files for all seven symbols, controls hit); six go to park with a decision number or stay NOT_RUN, in2-39 keeps its SeekLegDriver.swift:56 claim. Five drop rows keep their sha but stay unverified (git cat-file -t NOT_RUN, delivery-branch clone).
 Decision of record: returns/DESK-DECISIONS-1NS-20261210-1400.md.
+
+--- revision 2, added 2026-12-11 00:15 (round 153) ---
+Return 1ns-217 revision 2 (G1194), archive returns-1ns-217-v2.tgz, sha256 8cf60688e79c0a0075a36997c6183816658b608d8527191dc6688ac2e7c8bee5, equal to the page entry. Inner SHA256SUMS verified, 4 of 4. Secret scan: clean.
+Revision 2 supersedes the v1 disposition column: 1 caller-row, 11 park, 5 drop (v1 was 7 / 5 / 5). The v1 table is kept as callerless-triage.v1.tsv and v2's SHA256SUMS replaces the v1 sums file in this folder.
+Verdict: INTEGRATE the revised table. The desk's own REVISE of 2026-12-10 14:00 asked for exactly this, and the lab applied it: six former caller rows are parked until a caller is shown at file:line, in2-39 keeps its SeekLegDriver.swift:56 claim, the five drop rows stay NOT_RUN with their prerequisite named.
