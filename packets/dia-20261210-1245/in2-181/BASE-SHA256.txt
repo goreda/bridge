@@ -1,0 +1,5 @@
+Base: goreda/gorav main, read by the desk 2026-12-10 12:49 +03 through the repository read.
+Every file under files/ is the whole file at that read; these are their digests, so the lab can prove it started from the same bytes.
+
+1712349e805c0c78ec0a95ba855e7e2a3785345f36f48b6d03ee182e74c117b7  Sources/GorAVSubtitles/SubtitleTypography.swift
+69b292108c6c7c1cef1ea76eb8f67cbf2c2dce7fa3631512f9e3f0986762c045  Sources/subtitle-tests/SubtitleTrackTests.swift
