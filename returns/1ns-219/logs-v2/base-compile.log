@@ -1,0 +1,79 @@
+/tmp/bridge/returns/1ns-219/v2/1ns-219/SubtitleTrackTests.swift:145:53: error: type 'SubtitleTrack' has no member 'decode'
+143 |         do {
+144 |             // D1: plain UTF-8 bytes decode through the default codepage.
+145 |             if case .success(let t) = SubtitleTrack.decode(data: Data("merhaba".utf8)) {
+    |                                                     `- error: type 'SubtitleTrack' has no member 'decode'
+146 |                 check(t == "merhaba", "D1 plain utf-8 decodes")
+147 |             } else { check(false, "D1 plain utf-8 decodes") }
+
+/tmp/bridge/returns/1ns-219/v2/1ns-219/SubtitleTrackTests.swift:149:53: error: type 'SubtitleTrack' has no member 'decode'
+147 |             } else { check(false, "D1 plain utf-8 decodes") }
+148 |             // D2: UTF-8 BOM is honoured and stripped.
+149 |             if case .success(let t) = SubtitleTrack.decode(data: Data([0xEF, 0xBB, 0xBF]) + Data("selam".utf8)) {
+    |                                                     `- error: type 'SubtitleTrack' has no member 'decode'
+150 |                 check(t == "selam", "D2 utf-8 BOM honoured and stripped")
+151 |             } else { check(false, "D2 utf-8 BOM honoured and stripped") }
+
+/tmp/bridge/returns/1ns-219/v2/1ns-219/SubtitleTrackTests.swift:154:53: error: type 'SubtitleTrack' has no member 'decode'
+152 |             // D3/D4: UTF-16 BOMs win over the codepage default.
+153 |             let le = Data([0xFF, 0xFE]) + "selam".data(using: .utf16LittleEndian)!
+154 |             if case .success(let t) = SubtitleTrack.decode(data: le) {
+    |                                                     `- error: type 'SubtitleTrack' has no member 'decode'
+155 |                 check(t == "selam", "D3 utf-16le BOM wins over the codepage")
+156 |             } else { check(false, "D3 utf-16le BOM wins over the codepage") }
+
+/tmp/bridge/returns/1ns-219/v2/1ns-219/SubtitleTrackTests.swift:158:53: error: type 'SubtitleTrack' has no member 'decode'
+156 |             } else { check(false, "D3 utf-16le BOM wins over the codepage") }
+157 |             let be = Data([0xFE, 0xFF]) + "selam".data(using: .utf16BigEndian)!
+158 |             if case .success(let t) = SubtitleTrack.decode(data: be) {
+    |                                                     `- error: type 'SubtitleTrack' has no member 'decode'
+159 |                 check(t == "selam", "D4 utf-16be BOM wins over the codepage")
+160 |             } else { check(false, "D4 utf-16be BOM wins over the codepage") }
+
+/tmp/bridge/returns/1ns-219/v2/1ns-219/SubtitleTrackTests.swift:165:53: error: type 'SubtitleTrack' has no member 'decode'
+163 |             // encoding support is no longer in the path).
+164 |             let cp = Data([0x49, 0xFE, 0xFD, 0x6B, 0x6C, 0x61, 0x72])
+165 |             if case .success(let t) = SubtitleTrack.decode(data: cp, codepage: .windowsCP1254) {
+    |                                                     `- error: type 'SubtitleTrack' has no member 'decode'
+166 |                 check(t == "I\u{15F}\u{131}klar", "D5 windows-1254 Turkish decodes with the codepage")
+167 |             } else { check(false, "D5 windows-1254 Turkish decodes with the codepage") }
+
+/tmp/bridge/returns/1ns-219/v2/1ns-219/SubtitleTrackTests.swift:165:81: error: cannot infer contextual base in reference to member 'windowsCP1254'
+163 |             // encoding support is no longer in the path).
+164 |             let cp = Data([0x49, 0xFE, 0xFD, 0x6B, 0x6C, 0x61, 0x72])
+165 |             if case .success(let t) = SubtitleTrack.decode(data: cp, codepage: .windowsCP1254) {
+    |                                                                                 `- error: cannot infer contextual base in reference to member 'windowsCP1254'
+166 |                 check(t == "I\u{15F}\u{131}klar", "D5 windows-1254 Turkish decodes with the codepage")
+167 |             } else { check(false, "D5 windows-1254 Turkish decodes with the codepage") }
+
+/tmp/bridge/returns/1ns-219/v2/1ns-219/SubtitleTrackTests.swift:169:34: error: type 'SubtitleTrack' has no member 'decode'
+167 |             } else { check(false, "D5 windows-1254 Turkish decodes with the codepage") }
+168 |             // D5b: an undefined windows-1254 byte refuses, naming the codepage.
+169 |             switch SubtitleTrack.decode(data: Data([0x41, 0x81]), codepage: .windowsCP1254) {
+    |                                  `- error: type 'SubtitleTrack' has no member 'decode'
+170 |             case .failure(.undecodable(_, let attempted)):
+171 |                 check(attempted == ["windows-1254"], "D5b undefined windows-1254 byte refuses, naming the codepage")
+
+/tmp/bridge/returns/1ns-219/v2/1ns-219/SubtitleTrackTests.swift:169:78: error: cannot infer contextual base in reference to member 'windowsCP1254'
+167 |             } else { check(false, "D5 windows-1254 Turkish decodes with the codepage") }
+168 |             // D5b: an undefined windows-1254 byte refuses, naming the codepage.
+169 |             switch SubtitleTrack.decode(data: Data([0x41, 0x81]), codepage: .windowsCP1254) {
+    |                                                                              `- error: cannot infer contextual base in reference to member 'windowsCP1254'
+170 |             case .failure(.undecodable(_, let attempted)):
+171 |                 check(attempted == ["windows-1254"], "D5b undefined windows-1254 byte refuses, naming the codepage")
+
+/tmp/bridge/returns/1ns-219/v2/1ns-219/SubtitleTrackTests.swift:175:34: error: type 'SubtitleTrack' has no member 'decode'
+173 |             // D6: invalid bytes with the wrong codepage return undecodable,
+174 |             // never .unreadable, listing the encodings tried in order.
+175 |             switch SubtitleTrack.decode(data: Data([0x80, 0x81])) {
+    |                                  `- error: type 'SubtitleTrack' has no member 'decode'
+176 |             case .failure(.undecodable(_, let attempted)):
+177 |                 check(attempted == ["utf-8"], "D6 undecodable lists the encodings tried in order")
+
+/tmp/bridge/returns/1ns-219/v2/1ns-219/SubtitleTrackTests.swift:182:34: error: type 'SubtitleTrack' has no member 'decode'
+180 |             // refused by the card's own strictness check, then the codepage
+181 |             // is consulted and the refusal lists both, in order.
+182 |             switch SubtitleTrack.decode(data: Data([0xFF, 0xFE, 0x41])) {
+    |                                  `- error: type 'SubtitleTrack' has no member 'decode'
+183 |             case .failure(.undecodable(_, let attempted)):
+184 |                 check(attempted == ["utf-16le (BOM)", "utf-8"], "D6b BOM first, then the codepage, in order")

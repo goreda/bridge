@@ -1,0 +1,6 @@
+1ns-225, Linux Swift 6.0.3, module glob exactly as the return's README states
+BASE RUN: files/base-SubtitlePlan.swift f8d90a84 + files/base-SubtitleController.swift 7695cee4, test SubtitlePlanTests.swift 5ac1ec6f, shape A
+  result: compile rc=1, RED, type 'SubtitleOverridePolicy' has no member 'parse' at :292
+CARD RUN: SubtitlePlan.swift 3842a558 + SubtitleController.swift 435ebcf6, same test
+  result: compile rc=0, run rc=0, ALL_CHECKS_PASS n=76  -> COUNTED, PASS
+NOTE: with SubtitlePlan.swift alone in the glob the card run also fails to compile; both returned product files are required.

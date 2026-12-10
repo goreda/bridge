@@ -1,0 +1,143 @@
+/tmp/bridge/returns/1ns-225/ret225/SubtitlePlanTests.swift:292:38: error: type 'SubtitleOverridePolicy' has no member 'parse'
+290 |         // ===== 1ns-225: CONF-global-sub-ass-override follow-through =====
+291 |         // F225-1: force parses to .force (exact string; padded variant accepted)
+292 |         check(SubtitleOverridePolicy.parse(configuredValue: "force") == .policy(.force),
+    |                                      `- error: type 'SubtitleOverridePolicy' has no member 'parse'
+293 |               "F225-1 force parses to .force")
+294 |         check(SubtitleOverridePolicy.parse(configuredValue: "  force\t") == .policy(.force),
+
+/tmp/bridge/returns/1ns-225/ret225/SubtitlePlanTests.swift:292:82: error: cannot infer contextual base in reference to member 'force'
+290 |         // ===== 1ns-225: CONF-global-sub-ass-override follow-through =====
+291 |         // F225-1: force parses to .force (exact string; padded variant accepted)
+292 |         check(SubtitleOverridePolicy.parse(configuredValue: "force") == .policy(.force),
+    |                                                                                  `- error: cannot infer contextual base in reference to member 'force'
+293 |               "F225-1 force parses to .force")
+294 |         check(SubtitleOverridePolicy.parse(configuredValue: "  force\t") == .policy(.force),
+
+/tmp/bridge/returns/1ns-225/ret225/SubtitlePlanTests.swift:294:38: error: type 'SubtitleOverridePolicy' has no member 'parse'
+292 |         check(SubtitleOverridePolicy.parse(configuredValue: "force") == .policy(.force),
+293 |               "F225-1 force parses to .force")
+294 |         check(SubtitleOverridePolicy.parse(configuredValue: "  force\t") == .policy(.force),
+    |                                      `- error: type 'SubtitleOverridePolicy' has no member 'parse'
+295 |               "F225-1 whitespace-padded force parses to .force")
+296 |         check(SubtitleOverridePolicy(configuredValue: "force") == .force,
+
+/tmp/bridge/returns/1ns-225/ret225/SubtitlePlanTests.swift:294:86: error: cannot infer contextual base in reference to member 'force'
+292 |         check(SubtitleOverridePolicy.parse(configuredValue: "force") == .policy(.force),
+293 |               "F225-1 force parses to .force")
+294 |         check(SubtitleOverridePolicy.parse(configuredValue: "  force\t") == .policy(.force),
+    |                                                                                      `- error: cannot infer contextual base in reference to member 'force'
+295 |               "F225-1 whitespace-padded force parses to .force")
+296 |         check(SubtitleOverridePolicy(configuredValue: "force") == .force,
+
+/tmp/bridge/returns/1ns-225/ret225/SubtitlePlanTests.swift:296:37: error: incorrect argument label in call (have 'configuredValue:', expected 'rawValue:')
+294 |         check(SubtitleOverridePolicy.parse(configuredValue: "  force\t") == .policy(.force),
+295 |               "F225-1 whitespace-padded force parses to .force")
+296 |         check(SubtitleOverridePolicy(configuredValue: "force") == .force,
+    |                                     `- error: incorrect argument label in call (have 'configuredValue:', expected 'rawValue:')
+297 |               "F225-1 init shape parses force")
+298 |         // F225-2: absent parses to nil, no finding
+
+/tmp/bridge/returns/1ns-225/ret225/SubtitlePlanTests.swift:299:38: error: type 'SubtitleOverridePolicy' has no member 'parse'
+297 |               "F225-1 init shape parses force")
+298 |         // F225-2: absent parses to nil, no finding
+299 |         check(SubtitleOverridePolicy.parse(configuredValue: nil) == .absent,
+    |                                      `- error: type 'SubtitleOverridePolicy' has no member 'parse'
+300 |               "F225-2 absent parses to .absent")
+301 |         check(SubtitleOverridePolicy.parse(configuredValue: nil).policy == nil
+
+/tmp/bridge/returns/1ns-225/ret225/SubtitlePlanTests.swift:299:61: error: 'nil' requires a contextual type
+297 |               "F225-1 init shape parses force")
+298 |         // F225-2: absent parses to nil, no finding
+299 |         check(SubtitleOverridePolicy.parse(configuredValue: nil) == .absent,
+    |                                                             `- error: 'nil' requires a contextual type
+300 |               "F225-2 absent parses to .absent")
+301 |         check(SubtitleOverridePolicy.parse(configuredValue: nil).policy == nil
+
+/tmp/bridge/returns/1ns-225/ret225/SubtitlePlanTests.swift:301:38: error: type 'SubtitleOverridePolicy' has no member 'parse'
+299 |         check(SubtitleOverridePolicy.parse(configuredValue: nil) == .absent,
+300 |               "F225-2 absent parses to .absent")
+301 |         check(SubtitleOverridePolicy.parse(configuredValue: nil).policy == nil
+    |                                      `- error: type 'SubtitleOverridePolicy' has no member 'parse'
+302 |               && SubtitleOverridePolicy(configuredValue: nil) == nil,
+303 |               "F225-2 absent yields nil policy, no finding")
+
+/tmp/bridge/returns/1ns-225/ret225/SubtitlePlanTests.swift:301:61: error: 'nil' requires a contextual type
+299 |         check(SubtitleOverridePolicy.parse(configuredValue: nil) == .absent,
+300 |               "F225-2 absent parses to .absent")
+301 |         check(SubtitleOverridePolicy.parse(configuredValue: nil).policy == nil
+    |                                                             `- error: 'nil' requires a contextual type
+302 |               && SubtitleOverridePolicy(configuredValue: nil) == nil,
+303 |               "F225-2 absent yields nil policy, no finding")
+
+/tmp/bridge/returns/1ns-225/ret225/SubtitlePlanTests.swift:302:40: error: incorrect argument label in call (have 'configuredValue:', expected 'rawValue:')
+300 |               "F225-2 absent parses to .absent")
+301 |         check(SubtitleOverridePolicy.parse(configuredValue: nil).policy == nil
+302 |               && SubtitleOverridePolicy(configuredValue: nil) == nil,
+    |                                        `- error: incorrect argument label in call (have 'configuredValue:', expected 'rawValue:')
+303 |               "F225-2 absent yields nil policy, no finding")
+304 |         // F225-3: empty parses to nil, no finding
+
+/tmp/bridge/returns/1ns-225/ret225/SubtitlePlanTests.swift:302:58: error: 'nil' is not compatible with expected argument type 'String'
+300 |               "F225-2 absent parses to .absent")
+301 |         check(SubtitleOverridePolicy.parse(configuredValue: nil).policy == nil
+302 |               && SubtitleOverridePolicy(configuredValue: nil) == nil,
+    |                                                          `- error: 'nil' is not compatible with expected argument type 'String'
+303 |               "F225-2 absent yields nil policy, no finding")
+304 |         // F225-3: empty parses to nil, no finding
+
+/tmp/bridge/returns/1ns-225/ret225/SubtitlePlanTests.swift:305:38: error: type 'SubtitleOverridePolicy' has no member 'parse'
+303 |               "F225-2 absent yields nil policy, no finding")
+304 |         // F225-3: empty parses to nil, no finding
+305 |         check(SubtitleOverridePolicy.parse(configuredValue: "") == .absent,
+    |                                      `- error: type 'SubtitleOverridePolicy' has no member 'parse'
+306 |               "F225-3 empty parses to .absent")
+307 |         check(SubtitleOverridePolicy.parse(configuredValue: "   ") == .absent,
+
+/tmp/bridge/returns/1ns-225/ret225/SubtitlePlanTests.swift:307:38: error: type 'SubtitleOverridePolicy' has no member 'parse'
+305 |         check(SubtitleOverridePolicy.parse(configuredValue: "") == .absent,
+306 |               "F225-3 empty parses to .absent")
+307 |         check(SubtitleOverridePolicy.parse(configuredValue: "   ") == .absent,
+    |                                      `- error: type 'SubtitleOverridePolicy' has no member 'parse'
+308 |               "F225-3 whitespace-only parses to .absent")
+309 |         // F225-4: each unrecognized value parses to nil with its own reported finding
+
+/tmp/bridge/returns/1ns-225/ret225/SubtitlePlanTests.swift:311:49: error: type 'SubtitleOverridePolicy' has no member 'parse'
+309 |         // F225-4: each unrecognized value parses to nil with its own reported finding
+310 |         for v in ["yes", "no", "scale", "strip", "Force"] {
+311 |             let parsed = SubtitleOverridePolicy.parse(configuredValue: v)
+    |                                                 `- error: type 'SubtitleOverridePolicy' has no member 'parse'
+312 |             check(parsed.policy == nil && SubtitleOverridePolicy(configuredValue: v) == nil,
+313 |                   "F225-4 '\(v)' yields nil policy, never coerced")
+
+/tmp/bridge/returns/1ns-225/ret225/SubtitlePlanTests.swift:312:65: error: incorrect argument label in call (have 'configuredValue:', expected 'rawValue:')
+310 |         for v in ["yes", "no", "scale", "strip", "Force"] {
+311 |             let parsed = SubtitleOverridePolicy.parse(configuredValue: v)
+312 |             check(parsed.policy == nil && SubtitleOverridePolicy(configuredValue: v) == nil,
+    |                                                                 `- error: incorrect argument label in call (have 'configuredValue:', expected 'rawValue:')
+313 |                   "F225-4 '\(v)' yields nil policy, never coerced")
+314 |             check(parsed == .unrecognized(v) && parsed.unrecognizedValue == v,
+
+/tmp/bridge/returns/1ns-225/ret225/SubtitlePlanTests.swift:321:63: error: argument passed to call that takes no arguments
+319 |                                            unsupportedOverrides: [ASSParser.OverrideReport(cueIndex: 1, tags: ["\\b"])],
+320 |                                            skippedStyles: [], playResX: 640, playResY: 360)
+321 |         var ctlForce225 = SubtitleController(overridePolicy: .force)
+    |                                                               `- error: argument passed to call that takes no arguments
+322 |         ctlForce225.selectPrimary(track225)
+323 |         var ctlNil225 = SubtitleController()
+
+/tmp/bridge/returns/1ns-225/ret225/SubtitlePlanTests.swift:321:63: error: cannot infer contextual base in reference to member 'force'
+319 |                                            unsupportedOverrides: [ASSParser.OverrideReport(cueIndex: 1, tags: ["\\b"])],
+320 |                                            skippedStyles: [], playResX: 640, playResY: 360)
+321 |         var ctlForce225 = SubtitleController(overridePolicy: .force)
+    |                                                               `- error: cannot infer contextual base in reference to member 'force'
+322 |         ctlForce225.selectPrimary(track225)
+323 |         var ctlNil225 = SubtitleController()
+
+/tmp/bridge/returns/1ns-225/ret225/SubtitlePlanTests.swift:325:59: error: cannot infer contextual base in reference to member 'primary'
+323 |         var ctlNil225 = SubtitleController()
+324 |         ctlNil225.selectPrimary(track225)
+325 |         check(ctlForce225.activeCueIdentity(at: 2, slot: .primary)?.trackContentID
+    |                                                           `- error: cannot infer contextual base in reference to member 'primary'
+326 |               != ctlNil225.activeCueIdentity(at: 2, slot: .primary)?.trackContentID,
+327 |               "F225-5 force controller content ID differs from nil on same track")

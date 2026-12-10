@@ -1,0 +1,5 @@
+1ns-223 v2, Linux Swift 6.0.3, RUN-COMMAND.md invocation
+BASE RUN: base-SubtitleCue.swift, test SubtitleTrackTests.swift 00d95fec, shape A
+  result: compile rc=1, RED, type 'SubtitleCue' has no member 'timingRefusal' at :128, :130
+CARD RUN: SubtitleCue.swift, same test
+  result: compile rc=0, run rc=0, bare ALL_CHECKS_PASS with no n=, 28 PASS lines  -> NOT COUNTED, run passed

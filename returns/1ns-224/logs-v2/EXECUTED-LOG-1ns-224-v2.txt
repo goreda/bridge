@@ -1,0 +1,6 @@
+1ns-224 v2, Linux Swift 6.0.3, invocation per packets/dia-20261211-0040/RUN-COMMAND.md
+module glob both runs: GorAVSubtitles sources from gorav main tip + the card/base SubtitleTypography.swift
+BASE RUN: module from base-SubtitleTypography.swift 1712349e, test SubtitleControllerTests.swift 97373ba3, shape B (top-level code, no -parse-as-library)
+  result: test compile rc=1, RED, extra argument 'configured' in call at :113, :114
+CARD RUN: module from SubtitleTypography.swift 937c3bce, same test file
+  result: compile rc=0, run rc=0, ALL_CHECKS_PASS n=30, 30 PASS lines  -> COUNTED, PASS

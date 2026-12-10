@@ -1,0 +1,71 @@
+/tmp/bridge/returns/1ns-229/1ns-229/ASSTests.swift:188:24: error: value of type 'ASSParser.Style' has no member 'borderColour'
+186 |             expect(withBorder.styles.count == 1, "B215-1a")
+187 |             let stB = withBorder.styles[0]
+188 |             expect(stB.borderColour != nil, "B215-1 style carries its OutlineColour as a border colour")
+    |                        `- error: value of type 'ASSParser.Style' has no member 'borderColour'
+189 |             if let bc = stB.borderColour {
+190 |                 let tol = 1.0 / 510.0
+
+/tmp/bridge/returns/1ns-229/1ns-229/ASSTests.swift:189:29: error: value of type 'ASSParser.Style' has no member 'borderColour'
+187 |             let stB = withBorder.styles[0]
+188 |             expect(stB.borderColour != nil, "B215-1 style carries its OutlineColour as a border colour")
+189 |             if let bc = stB.borderColour {
+    |                             `- error: value of type 'ASSParser.Style' has no member 'borderColour'
+190 |                 let tol = 1.0 / 510.0
+191 |                 expect(abs(bc.r - 0.85) <= tol && abs(bc.g - 0.8) <= tol && abs(bc.b - 0.75) <= tol && abs(bc.a - 0.95) <= tol,
+
+/tmp/bridge/returns/1ns-229/1ns-229/ASSTests.swift:194:53: error: type 'ASSParser' has no member 'resolveBorderColour'
+192 |                     "B215-2 border colour decoded via 214's ASS conversion")
+193 |             }
+194 |             guard case .success(let r1) = ASSParser.resolveBorderColour(style: stB, configured: "garbage") else { expect(false, "B215-3a"); break c215b11 }
+    |                                                     `- error: type 'ASSParser' has no member 'resolveBorderColour'
+195 |             expect(r1.source == .styleProvided && r1.colour == stB.borderColour, "B215-3 style-provided wins and the configured value is not even parsed")
+196 | 
+
+/tmp/bridge/returns/1ns-229/1ns-229/ASSTests.swift:195:68: error: value of type 'ASSParser.Style' has no member 'borderColour'
+193 |             }
+194 |             guard case .success(let r1) = ASSParser.resolveBorderColour(style: stB, configured: "garbage") else { expect(false, "B215-3a"); break c215b11 }
+195 |             expect(r1.source == .styleProvided && r1.colour == stB.borderColour, "B215-3 style-provided wins and the configured value is not even parsed")
+    |                                                                    `- error: value of type 'ASSParser.Style' has no member 'borderColour'
+196 | 
+197 |             let noBorder = try ASSParser.parse("[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour\nStyle: Default,Font,16,&H00FFFFFF\n[Events]\nFormat: Layer, Start, End, Text\nDialogue: 0,0:00:01.00,0:00:02.00,x\n")
+
+/tmp/bridge/returns/1ns-229/1ns-229/ASSTests.swift:195:34: error: cannot infer contextual base in reference to member 'styleProvided'
+193 |             }
+194 |             guard case .success(let r1) = ASSParser.resolveBorderColour(style: stB, configured: "garbage") else { expect(false, "B215-3a"); break c215b11 }
+195 |             expect(r1.source == .styleProvided && r1.colour == stB.borderColour, "B215-3 style-provided wins and the configured value is not even parsed")
+    |                                  `- error: cannot infer contextual base in reference to member 'styleProvided'
+196 | 
+197 |             let noBorder = try ASSParser.parse("[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour\nStyle: Default,Font,16,&H00FFFFFF\n[Events]\nFormat: Layer, Start, End, Text\nDialogue: 0,0:00:01.00,0:00:02.00,x\n")
+
+/tmp/bridge/returns/1ns-229/1ns-229/ASSTests.swift:199:24: error: value of type 'ASSParser.Style' has no member 'borderColour'
+197 |             let noBorder = try ASSParser.parse("[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour\nStyle: Default,Font,16,&H00FFFFFF\n[Events]\nFormat: Layer, Start, End, Text\nDialogue: 0,0:00:01.00,0:00:02.00,x\n")
+198 |             let stN = noBorder.styles[0]
+199 |             expect(stN.borderColour == nil, "B215-4 style without OutlineColour carries no border colour")
+    |                        `- error: value of type 'ASSParser.Style' has no member 'borderColour'
+200 |             guard case .success(let r2) = ASSParser.resolveBorderColour(style: stN, configured: "0.25/0.2/0.15/0.9") else { expect(false, "B215-5a"); break c215b11 }
+201 |             expect(r2.source == .configuredDefault
+
+/tmp/bridge/returns/1ns-229/1ns-229/ASSTests.swift:200:53: error: type 'ASSParser' has no member 'resolveBorderColour'
+198 |             let stN = noBorder.styles[0]
+199 |             expect(stN.borderColour == nil, "B215-4 style without OutlineColour carries no border colour")
+200 |             guard case .success(let r2) = ASSParser.resolveBorderColour(style: stN, configured: "0.25/0.2/0.15/0.9") else { expect(false, "B215-5a"); break c215b11 }
+    |                                                     `- error: type 'ASSParser' has no member 'resolveBorderColour'
+201 |             expect(r2.source == .configuredDefault
+202 |                 && r2.colour == SubtitleColour(r: 0.25, g: 0.2, b: 0.15, a: 0.9),
+
+/tmp/bridge/returns/1ns-229/1ns-229/ASSTests.swift:201:34: error: cannot infer contextual base in reference to member 'configuredDefault'
+199 |             expect(stN.borderColour == nil, "B215-4 style without OutlineColour carries no border colour")
+200 |             guard case .success(let r2) = ASSParser.resolveBorderColour(style: stN, configured: "0.25/0.2/0.15/0.9") else { expect(false, "B215-5a"); break c215b11 }
+201 |             expect(r2.source == .configuredDefault
+    |                                  `- error: cannot infer contextual base in reference to member 'configuredDefault'
+202 |                 && r2.colour == SubtitleColour(r: 0.25, g: 0.2, b: 0.15, a: 0.9),
+203 |                 "B215-5 the row default is used when the style carries none, source reported")
+
+/tmp/bridge/returns/1ns-229/1ns-229/ASSTests.swift:204:70: error: type 'ASSParser' has no member 'resolveBorderColour'
+202 |                 && r2.colour == SubtitleColour(r: 0.25, g: 0.2, b: 0.15, a: 0.9),
+203 |                 "B215-5 the row default is used when the style carries none, source reported")
+204 |             guard case .failure(.wrongComponentCount(2)) = ASSParser.resolveBorderColour(style: stN, configured: "0.1/0.2") else { expect(false, "B215-6a"); break c215b11 }
+    |                                                                      `- error: type 'ASSParser' has no member 'resolveBorderColour'
+205 |             expect(true, "B215-6 refusals are the parser's own (MpvColourRefusal) and pass through")
+206 |         } catch { expect(false, "B215-0 threw \(error)") }
