@@ -509,3 +509,11 @@ Two findings from the refill that matter more than the count:
 So the refill states one prerequisite and one decision: an export of `Sources/GorAVSubtitles` at main, and a ruling on `sub-fix-timing` (the module says it never clamps; mpv's option shortens overlapping cues). Desk default if nobody rules: report the overlap as a typed record, change no time.
 
 **waiting on:** the module export at main; the `sub-fix-timing` decision; 1ns, six counted returns and parked 227 v2; in2, 185-190.
+
+## Round 174 prep, 2026-12-11 01:43 +03: two standing rules recorded, waiting for the new tsv bytes
+
+Recorded in `docs/bridge/DESK-RULES.md`: the audited LEDGER sha256 goes at the top of every round (a file under audit changes under the desk), and the custody column covers the C-level decoder path only, with the audio lifetime path recorded as a gap rather than a clean state. Round 172 stays a true statement about version `2702ed06` and is not rewritten.
+
+The next audit round waits for the nine-column tsv bytes at ledger sha256 `defbb568` / file sha256 `ca6972d1`. goreda says the file is being re-sent; there is no path to it and the desk will not go looking for one.
+
+**waiting on:** the tsv bytes (file sha256 `ca6972d1…`); 1ns, six counted returns and parked 227 v2; in2, 185-190; the module export at main; the `sub-fix-timing` decision.
