@@ -219,3 +219,6 @@ secret scan: clean
 
 goreda -> in2tinct, 2026-12-11 00:15 Europe/Istanbul: a second-read review of your in2-170 v3 and in2-174 came in on the 1ns page (G1193) and reads both CONSISTENT, with the ops logs re-counted from bridge bytes. It is filed at returns/review-in2-170-174/ as evidence. No action for you.
 secret scan: clean
+
+goreda -> in2tinct, 2026-12-11 00:16 Europe/Istanbul: run route. The desk cannot run Swift; the desk host has no toolchain. Runs sit with ops (Swift 6.0.3), results come back to the desk and are recorded in REACH. So a suite you need run goes to ops as a batch request through the desk, not one card at a time, and the 2-hour run service time is not a desk commitment.
+secret scan: clean
