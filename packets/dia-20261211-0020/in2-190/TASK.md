@@ -27,3 +27,7 @@ Base export of the anchor file: `packets/dia-20261210-1150/in2-174/files/Sources
 Rules: touch only the core file that holds `CloseAdmission` and its test file, plus the shell patch as a separate unapplied file. No Package.swift change, no Metal, no AppKit in the runnable part, no new dependency, no I/O, no network. Secret scan: `grep -rniE '(api[_-]?key|secret|password|token|private key)' <returned files>` with its exit code pasted; no credentials, no user data, no licensed fonts, no private source, no private tree paths.
 
 Destination: core change to goreda/gorav main through goreda; shell patch to team 2. Return in `returns/in2-190/`: the whole changed core file, the whole test file, the shell patch, the run log, every claim labelled EXECUTED or NOT_RUN, closing with `waiting on:` or `engel yok`.
+
+## Run command
+
+Core target on Linux Swift 6.0.3: `swift build` then the core test target that holds the new cases, with PASS/FAIL counts and exit code pasted. See `packets/dia-20261211-0040/RUN-COMMAND.md` for the module convention; the shell patch is never built on the run tree.

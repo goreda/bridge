@@ -36,3 +36,7 @@ A pause before the first frame (plane state `.ready`, or `.idle` before open) re
 Rules: touch only the core file that holds `PauseAdmission` and its test file, plus the shell patch as a separate file that is not applied on the run tree. No Package.swift change, no Metal, no AppKit in the runnable part, no new dependency, no I/O, no network. Secret scan: `grep -rniE '(api[_-]?key|secret|password|token|private key)' <returned files>` with its exit code pasted; no credentials, no user data, no licensed fonts, no private source, no private tree paths.
 
 Destination: the core change goes to goreda/gorav main through goreda; the shell patch goes to team 2 as call site file:line plus patch. Return in `returns/in2-188/`: the whole changed core file, the whole test file, the shell patch, the run log, and every claim labelled EXECUTED or NOT_RUN, closing with `waiting on:` or `engel yok`.
+
+## Run command
+
+Core target on Linux Swift 6.0.3: `swift build` then the core test target that holds the new cases, with PASS/FAIL counts and exit code pasted. See `packets/dia-20261211-0040/RUN-COMMAND.md` for the module convention the ops batch uses; this card's runnable half is the core type, and the shell patch is never built on the run tree.
