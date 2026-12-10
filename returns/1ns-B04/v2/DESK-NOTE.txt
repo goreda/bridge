@@ -1,0 +1,7 @@
+DESK-NOTE 1ns-B04 v2 (G1223 01:00, round 162)
+
+Mirrored from the 1ns page entry G1223 01:00, into `returns/1ns-B04/v2/` because the v1 return already lives at `returns/1ns-B04/1ns-B04/` and the mirror never overwrites a prior version. Outer archive sha256 verified against the page entry: 3058c7075940f04595b922a279c98ac0cb8f3a589a6aae9aade92168c2cb271f. Inner SHA256SUMS verified in place with sha256sum -c, zero FAILED lines. Secret scan over every returned file: clean.
+
+REVISED return B04 v2: test-fragment only, now calling SubtitlePositionBounds.letterSpacing(configured:), product byte-identical to the round-157 return. Awaiting its Linux run line.
+
+Files touched on the product side: Sources/GorAVSubtitles/SubtitleTypography.swift.

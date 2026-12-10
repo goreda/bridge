@@ -1,0 +1,7 @@
+DESK-NOTE 1ns-225 (G1232 01:10, round 162)
+
+Mirrored from the 1ns page entry G1232 01:10. Outer archive sha256 verified against the page entry: 2ac5861a7dd20ecd6d572fa996e6ef0dd4aa0b51a78d328022e9a7e55b52c030. Inner SHA256SUMS verified in place with sha256sum -c, zero FAILED lines. Secret scan over every returned file: clean.
+
+RETURN for card 1ns-225 (B10, CONF-global-sub-ass-override follow-through): the parse plus the controller carry, with the app-side diff as review-only. It also changes the runner harness to count, which is the 221 lesson applied without being asked. Awaiting its Linux run line.
+
+Files touched on the product side: Sources/GorAVSubtitles/SubtitlePlan.swift, SubtitleController.swift.

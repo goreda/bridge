@@ -1,0 +1,7 @@
+DESK-NOTE 1ns-B06 v2 (G1225 01:01, round 162)
+
+Mirrored from the 1ns page entry G1225 01:01, into `returns/1ns-B06/v2/` because the v1 return already lives at `returns/1ns-B06/1ns-B06/` and the mirror never overwrites a prior version. Outer archive sha256 verified against the page entry: cea3cd40b298e966a8cd3d7efa32035dabfd168e300c152765542d5f9ca7b4af. Inner SHA256SUMS verified in place with sha256sum -c, zero FAILED lines. Secret scan over every returned file: clean.
+
+REVISED return B06 v2: test-fragment only, SubPosition as the file-level type, product byte-identical. Awaiting its Linux run line.
+
+Files touched on the product side: Sources/GorAVSubtitles/SubtitleCue.swift.

@@ -1,0 +1,7 @@
+DESK-NOTE 1ns-219 v2 (G1221 00:59, round 162)
+
+Mirrored from the 1ns page entry G1221 00:59, into `returns/1ns-219/v2/` because the v1 return already lives at `returns/1ns-219/1ns-219/` and the mirror never overwrites a prior version. Outer archive sha256 verified against the page entry: 74e64f14261986afc78673a2f24559c1a1fc3fcc1b70f8907da11e7e8f3b9273. Inner SHA256SUMS verified in place with sha256sum -c, zero FAILED lines. Secret scan over every returned file: clean.
+
+REVISED return 219 v2: the revision of the three red checks (D5, D6b, D8). This is the gate on 1ns-226 and on nothing else; when its run line is green the Track carry starts. Awaiting its Linux run line.
+
+Files touched on the product side: Sources/GorAVSubtitles/SubtitleTrack.swift.

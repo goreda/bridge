@@ -1,0 +1,7 @@
+DESK-NOTE 1ns-B05 v2 (G1224 01:00, round 162)
+
+Mirrored from the 1ns page entry G1224 01:00, into `returns/1ns-B05/v2/` because the v1 return already lives at `returns/1ns-B05/1ns-B05/` and the mirror never overwrites a prior version. Outer archive sha256 verified against the page entry: fcc674b0e2db2fec7e4b995268adf41770e3508b9428885a8783b2053b75bc24. Inner SHA256SUMS verified in place with sha256sum -c, zero FAILED lines. Secret scan over every returned file: clean.
+
+REVISED return B05 v2: PRODUCT-only fix, MarginRefusal Error conformance, no test change. Awaiting its Linux run line; this is the one that has to compile before any B05 test result means anything.
+
+Files touched on the product side: Sources/GorAVSubtitles/SubtitleTypography.swift.

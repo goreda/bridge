@@ -1,0 +1,7 @@
+DESK-NOTE 1ns-228 (G1230 01:09, round 162)
+
+Mirrored from the 1ns page entry G1230 01:09. Outer archive sha256 verified against the page entry: 7279dfdc5b1225eebc403e40675d398b4819c605e1465b65a56dd654e0e2c8a5. Inner SHA256SUMS verified in place with sha256sum -c, zero FAILED lines. Secret scan over every returned file: clean.
+
+Counting-runner re-cut of 214 v3: product 094c5019 and base 855f9574 unchanged, expected ALL_CHECKS_PASS n=42 with the count derivation written out, zero-check green refused by construction. Awaiting its Linux run line.
+
+Files touched on the product side: Sources/GorAVSubtitles/ASSParser.swift.
