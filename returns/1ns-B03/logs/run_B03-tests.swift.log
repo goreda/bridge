@@ -1,0 +1,7 @@
+PASS L1 the row's -15 keeps its sign
+PASS L2 zero advance refused as overlap
+PASS L3 inverted advance refused as overlap
+PASS L4 non-finite refused
+PASS L5 non-positive line height refused
+PASS L6 zero spacing accepted
+ALL_CHECKS_PASS
