@@ -1,0 +1,10 @@
+--- bt/Package.swift	2026-12-09 23:13:40.185171444 +0000
++++ bt2/Package.swift	2026-12-09 23:38:10.127793920 +0000
+@@ -142,6 +142,7 @@
+         .executableTarget(name: "seek-target-tests", dependencies: ["GorAVCore"], path: "Sources/seek-target-tests"),
+         .executableTarget(name: "gorav-loglines-tests", dependencies: ["GorAVCore"], path: "Sources/gorav-loglines-tests"),
+         .executableTarget(name: "decode-path-counter-tests", dependencies: ["GorAVCore"], path: "Sources/decode-path-counter-tests"),
++        .executableTarget(name: "embedded-session-tests", dependencies: ["GorAVSubtitles"], path: "Sources/embedded-session-tests"),
+         .executableTarget(name: "embedded-cue-tests", dependencies: ["GorAVSubtitles"], path: "Sources/embedded-cue-tests"),
+         .executableTarget(name: "ass-duplicate-format-tests", dependencies: ["GorAVSubtitles"], path: "Sources/ass-duplicate-format-tests"),
+         .executableTarget(name: "embedded-cue-session-tests", dependencies: ["GorAVSubtitles"], path: "Sources/embedded-cue-session-tests"),

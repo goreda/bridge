@@ -1,0 +1,2 @@
+FAIL C5-reset-on-seek-zeroes | submitted=0 (pre-seek show must not survive the reset)
+TOTAL PASS 10 FAIL 1

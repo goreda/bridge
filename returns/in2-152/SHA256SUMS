@@ -1,0 +1,6 @@
+a43ead7d4457753d946fbe4e51ea6dac78a4f169fc25637cd499a68c252a2c6a  ./REPORT.md
+f64dc7a2279ee015e72b51fbf9f4476fdde069df3c1733af8fba95e71e09866e  ./WireLogCollector.swift
+5c61f4bdf4aa24e420eb1042a5dda494893b11e844bf3bb6f9ea0219f5d952d8  ./Wireframe.swift
+952bc2152faf4bf5b70969bb6498e5be85007bb54fcb0d8e58f44be782a8660a  ./Wireframe152.diff
+64350cb46a0042067bb745383ed3d60c952bfc9230d2eba4d53fb5ea88942c7f  ./harness/TEST-LOG.txt
+9d86569105f0e55d2be02b73932c3e806760d6cb79c77cb1beda4a53fa66086f  ./harness/main.swift

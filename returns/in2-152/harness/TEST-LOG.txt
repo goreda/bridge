@@ -1,0 +1,12 @@
+PASS frame 1: both wire lines, wire order kept (counts then mesh)
+PASS frame 2: quiet frame prints nothing
+PASS frame 3: face line on reason change
+PASS frame 4: in-frame order wire before face; face never deduped
+PASS frame 5: collector drops a wire line identical to the last printed one
+PASS frame 6: changed mesh line prints
+PASS frame 7: leaving frame prints the face line
+PASS hand lane: input line + first mode line print
+PASS hand lane: input once per worker ever, mode on change only
+PASS in-frame order is wire, hand, eye, face
+TOTAL 10 fails 0
+ALL PASS

@@ -1,0 +1,64 @@
+--- bt/Sources/GorAVSubtitles/SubtitleSidecarSession.swift	2026-12-09 23:13:03.624025798 +0000
++++ bt2/Sources/GorAVSubtitles/SubtitleSidecarSession.swift	2026-12-09 23:38:51.840041035 +0000
+@@ -28,6 +28,8 @@
+     private var loadLedger = SubtitleLoadLedger()
+     private var closed: Bool { loadLedger.closed }
+     private var filmTime: Double?
++    /// in2-150 r2: embedded cues currently shown, so the clock side can clear them at their end time.
++    private var embeddedActive: [SubtitleController.Slot: (identity: SubtitleController.CueIdentity, cue: SubtitleCue)] = [:]
+     private let emit: (SubtitleCueBatch) -> Void
+     private let loader: Loader
+ 
+@@ -119,10 +121,11 @@
+         invalidateLoads(); clearGeneration(); controller = value; sampleLastTime(); return true
+     }
+     public func sample(session: UInt64, generation: UInt64, filmTime: Double) {
+-        guard !closed, sourcePath != nil, session == self.session,
++        guard !closed, sourcePath != nil || !embeddedActive.isEmpty, session == self.session,
+               generation == producer.generation, filmTime.isFinite else { return }
+         self.filmTime = filmTime
+-        sampleLastTime()
++        expireEmbedded(at: filmTime)
++        if sourcePath != nil { sampleLastTime() }
+     }
+     public func seekBegan() {
+         guard !closed else { return }
+@@ -132,8 +135,29 @@
+     /// into this session's own emit path. Nothing is routed after close.
+     public func routeEmbedded(_ events: [CueOutputEvent]) {
+         guard let batch = producer.embedded(events) else { return }
++        for e in events {
++            switch e {
++            case .appeared(let slot, let identity, let cue): embeddedActive[slot] = (identity, cue)
++            case .disappeared(let slot, let identity):
++                if embeddedActive[slot]?.identity == identity { embeddedActive[slot] = nil }
++            }
++        }
+         emit(batch)
+     }
++    /// in2-150 r2: clock-side clear. A cue whose end time is at or before filmTime disappears; the packet
++    /// path never emits .disappeared itself.
++    private func expireEmbedded(at filmTime: Double) {
++        let due = embeddedActive.filter { $0.value.cue.endSeconds <= filmTime }
++        guard !due.isEmpty else { return }
++        let slots: [SubtitleController.Slot] = [.primary, .secondary]
++        let events: [CueOutputEvent] = slots.compactMap { s in
++            due[s].map { CueOutputEvent.disappeared(slot: s, identity: $0.identity) }
++        }
++        for k in due.keys { embeddedActive[k] = nil }
++        if let batch = producer.embedded(events) { emit(batch) }
++    }
++    /// Name from test-first 1ns-181; same entry as routeEmbedded.
++    public func applyEmbedded(_ events: [CueOutputEvent]) { routeEmbedded(events) }
+     public func close() {
+         guard !closed else { return }
+         loadLedger.close(); sourcePath = nil; candidates = []; filmTime = nil
+@@ -145,7 +169,7 @@
+                                                        filmTime: filmTime, controller: controller) else { return }
+         emit(batch)
+     }
+-    private func clearGeneration() { if let batch = producer.advance() { emit(batch) } }
++    private func clearGeneration() { embeddedActive.removeAll(); if let batch = producer.advance() { emit(batch) } }
+     private func invalidateLoads() { loadLedger.invalidateAll() }
+     private static func leaseSlot(_ slot: SubtitleController.Slot) -> SubtitleSidecarSlot {
+         slot == .primary ? .primary : .secondary

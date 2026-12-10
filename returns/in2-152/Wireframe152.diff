@@ -1,0 +1,61 @@
+--- base.swift	2026-12-09 23:31:18.022414429 +0000
++++ b.swift	2026-12-09 23:31:49.427641046 +0000
+@@ -1245,6 +1245,9 @@
+ /// helperQueue only: when the real region counts were last written to the log.
+ private var faceCountsLoggedAt: CFTimeInterval = 0
+ private var meshRolesLogged: String = ""
++// in2-152: WireLogCollector (in2-30) state for the per-frame wire log below. Same file-private
++// pattern as the two log sentries above; the collector is pure, the state carries the dedupe memory.
++private var wireLogState = WireLogCollector.State()
+ 
+ extension HeadTracker {
+     /// helperQueue only: turns one helper frame into the per-person shapes of the layers that are on and hands each to
+@@ -1268,6 +1271,13 @@
+             return
+         }
+         guard f.processed, !f.visionFailed else { return }
++        // in2-152: this frame's log candidates, printed once at the end through WireLogCollector in the
++        // lab-proposed in-frame order (wire, hand, eye, face). hand is empty here: the hand worker's
++        // HandInputChoice is not on any bridge tree (named gap, returns/in2-147). eye is nil here: the
++        // EyeRectResolver log line is produced on the layout path (WireEyeLayout.rects caller), not in
++        // publishWireframe; when that call lands on the tree it feeds the same collector's eye slot.
++        var frameWireLines: [String] = []
++        var frameFaceLine: String? = nil
+         if flags.blink, f.delivery == "blink" || f.delivery == nil {
+             send(.blink, WireMulti.faces(f.landmarks, extra: f.extraLandmarks).compactMap { WireGeometry.blink(landmarks: $0, aspect: aspect) })
+         }
+@@ -1276,7 +1286,7 @@
+         if flags.head, f.delivery == "blink" || f.delivery == nil {
+             if let l = f.landmarks {
+                 let at: CFTimeInterval = CACurrentMediaTime()
+-                if at - faceCountsLoggedAt > 5 { faceCountsLoggedAt = at; print(WireGeometry.faceCountsLine(l)) }   // gor_direct.log
++                if at - faceCountsLoggedAt > 5 { faceCountsLoggedAt = at; frameWireLines.append(WireGeometry.faceCountsLine(l)) }   // gor_direct.log, via WireLogCollector (in2-152)
+             }
+             // in2-148: face hold (FaceHoldMachine r2, in2-34). One step per landmark-carrying frame; while
+             // holding, the head layer draws the last good shape (FaceHoldWire.unflatten of the machine's held
+@@ -1286,7 +1296,7 @@
+             let holdOut = faceHoldMachine.step(FaceHoldWire.input(now: f.now, landmarks: f.landmarks, handBox: freshHandBox), state: faceHoldState)
+             faceHoldState = holdOut.state
+             let holdKey = holdOut.badReason.map { "hold \($0.rawValue)" } ?? "track"
+-            if holdKey != faceHoldLastLogKey || holdOut.left, let line = holdOut.log { print(line) }   // gor_direct.log
++            if holdKey != faceHoldLastLogKey || holdOut.left, let line = holdOut.log { frameFaceLine = line }   // gor_direct.log, via WireLogCollector (in2-152)
+             faceHoldLastLogKey = holdKey
+             let heldLandmarks: CameraHelperIPC.FaceLandmarks? = holdOut.shape.flatMap { FaceHoldWire.unflatten($0) } ?? f.landmarks
+             send(.head, WireMulti.faces(heldLandmarks, extra: f.extraLandmarks).compactMap { WireGeometry.face(landmarks: $0, aspect: aspect) })
+@@ -1302,10 +1312,15 @@
+             let planes: Bool = UserDefaults.standard.bool(forKey: WireSwitches.planesKey)   // HeadTracker has no meshPlanes (the owner build 21:46 failed on that)
+             if planes, let l = f.landmarks {
+                 let line: String = WireGeometry.meshRolesLine(l)
+-                if line != meshRolesLogged { meshRolesLogged = line; print(String(line.prefix(1500))) }   // gor_direct.log, once per distinct result
++                if line != meshRolesLogged { meshRolesLogged = line; frameWireLines.append(String(line.prefix(1500))) }   // gor_direct.log, once per distinct result, via WireLogCollector (in2-152)
+             }
+             send(.mesh, WireMulti.faces(f.landmarks, extra: f.extraLandmarks).compactMap { planes ? WireGeometry.planesMesh(landmarks: $0, aspect: aspect) : WireGeometry.mesh(landmarks: $0, aspect: aspect) })
+         }
++        // in2-152: one ordered pass per frame (wire, hand, eye, face); the existing per-site sentries above
++        // stay the producers (5s throttle, change-only, reason-change), the collector owns cross-kind order and dedupe.
++        let collected = WireLogCollector().collect(WireLogCollector.Frame(wire: frameWireLines, hand: [], eye: nil, face: frameFaceLine), state: wireLogState)
++        wireLogState = collected.state
++        for line in collected.lines { print(line) }   // gor_direct.log
+     }
+ }
+ 

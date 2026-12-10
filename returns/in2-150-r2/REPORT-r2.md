@@ -1,0 +1,9 @@
+# in2-150 r2: correction + 1ns-181 test-first run (bridge tip aba0abeb, read 23:38 UTC)
+CORRECTION: the r1 return (in2-150.tar.gz) implied embedded cues were delivered completely. They were not: r1 never cleared an embedded cue. routeEmbedded emitted the appear event and kept no state, and sample() returned early with no sidecar source open, so a cue stayed up after its end time. r1 had no check for it. The 1ns-181 host (E3) caught it.
+Base: in2-150 r1 tree (in2-149 series + 150 patches). The three diffs here are INCREMENTAL on top of r1 (apply after the r1 patches, patch -p1).
+Changes:
+- SubtitleSidecar150r2.diff: embeddedActive per slot; routeEmbedded records appeared/disappeared; sample() runs with no sidecar source while an embedded cue is active; expireEmbedded(at:) emits .disappeared when cue.endSeconds <= filmTime; packet path still never emits .disappeared; clearGeneration drops embedded state (seek/reset). Sidecar path unchanged.
+- EmbeddedCueSession150r2.diff: embeddedStreamCodec(_:extradata:) (name the host expects: srt/subrip->.srt, ass/ssa->.ass with header, webvtt->.webvtt, else nil) and in SubtitleSidecarSession applyEmbedded(_:) forwarding to routeEmbedded.
+- Package150r2.diff: embedded-session-tests target (the 1ns-181 main.swift used verbatim from returns/1ns-181, not altered).
+EXECUTED (Linux, Swift 6.0.3): 1ns-181 host before: PASS 14 FAIL 1 (E3-clear-from-clock-side); after: TOTAL PASS 15 FAIL 0 (E4 run with the patched FFmpegSoftwareDecoder.swift path as arg). Regressions: embedded-cue-session-tests 27/27, embedded-cue-tests 144/144, GorAVSubtitles builds rc=0, cue-output-tests 74P/2F = same two missing-fixture FAILs as before (kits/cue-batch-fixtures not on bridge).
+NOT_RUN: GorAVFFmpegAdapter / EmbeddedShell (FFmpeg headers, Mac). Judgment: end-time clear uses cue.endSeconds <= filmTime; same-slot replacement relies on the decoder's own identity (in2-57 defaults, goreda's open rule).
