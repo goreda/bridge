@@ -33,6 +33,10 @@ The duplicate-id defect existed in the merge commit `50548ec8`, where each of th
 
 The rule says an empty slice cell means the receipt reproduces from main. That rule cannot be applied to this file while the column holds milestone labels, because a reader cannot tell an empty cell from a cell the generator filled with something else, and 564 cells hold something other than a slice declaration (563 milestone tags plus the one real sentence), so only 121 of 685 cells are empty and even those cannot yet be read as a claim. This is a finding for the gorav team, not something the desk works around: either the milestone tag belongs in its own column, or the slice column has to be cleared before any empty cell can mean anything.
 
+## Why 89 `linux-run` rows do not contradict a capability count of 2
+
+Of the 89 `linux-run` rows, **87 are `TEST-` rows** and only two are capability rows: `CAP-subtitle-track-switch` and `CAP-redirect-credential-guard`. Capability counts exclude `TEST-` rows, so a counts file reporting two `linux-run` capabilities agrees with this ledger rather than contradicting it. Stated here once so the next reader does not read a contradiction into it.
+
 ## Counts by class
 
 | Class | Rows | What it means |
@@ -116,3 +120,7 @@ Each row below names a number, but the number measures something other than exec
 ## How to reproduce this classification
 
 The rule is mechanical and can be re-run on any later copy of the file: a row is in the counted class when its evidence cell matches `checks: <n>`, `(<n> checks)` or `ALL_CHECKS_PASS n=<n>`; it is green-with-no-number when the cell contains `ALL_CHECKS_PASS` and no count marker of any kind; it is in the other-number class when it contains a number-with-unit (frames, lines, scenarios, codecs, vectors, samples, steps) or an `a/b` ratio; everything else carries no number. No row was classified by reading a receipt, because none could be opened.
+
+## Next pass: the ninth column
+
+goreda's resolution of the slice-column defect is a new ninth column, `receipt_scope`: slice keeps the milestone tags untouched, `receipt_scope` carries the sentence where a receipt is not reproducible from main and stays empty where it is, and the gorav team is filling it for the seven counted rows and the three bare greens. When the next copy of the file arrives, the desk re-runs this classification and **checks the ten sentences against the rows they belong to** rather than re-deriving them, so the pass answers one question: does each sentence name the right row and the right reason.
