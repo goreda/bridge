@@ -1,0 +1,19 @@
+# in2 vtt four rows on gorav main (tree 8cd72d5a worktree /tmp/1nspkg)
+date: 2026-12-10 12:57 +03
+source rows: returns/in2-168/SubtitleTrackTests.swift lines 62-74 (identical block in 169/171/172/173)
+cmd: swift build --product ns-vtt && .build/debug/ns-vtt
+--- build ---
+[14/17] Compiling ns_vtt main.swift
+[15/18] Wrapping AST for ns-vtt for debugging
+[16/18] Write Objects.LinkFileList
+[17/18] Linking ns-vtt
+Build of product 'ns-vtt' complete! (2.28s)
+build_exit=0
+--- run ---
+PASS: load .vtt -> 2 cues
+PASS: vtt cue times
+PASS: vtt load carries no ASS data
+PASS: bad vtt refused (typed VTTError, not silent)
+PASS: autoload discovers .vtt sidecars
+ALL_CHECKS_PASS
+run_exit=0

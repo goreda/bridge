@@ -1,0 +1,18 @@
+Ops run, 2026-12-10 12:57, gorav main tree 8cd72d5a (Linux, Swift 6.0.3).
+
+The four .vtt rows that FAIL in the in2-168, 169, 171, 172 and 173 returns were run against gorav main,
+the tree that carries the vtt path. Result: all four PASS, plus "bad vtt refused", ALL_CHECKS_PASS, exit 0.
+
+  PASS: load .vtt -> 2 cues
+  PASS: vtt cue times
+  PASS: vtt load carries no ASS data
+  PASS: bad vtt refused (typed VTTError, not silent)
+  PASS: autoload discovers .vtt sidecars
+
+Reading: the four FAILs in the card returns are a BASE GAP, not a regression: those trees carry no vtt path at all,
+so the rows cannot pass there. On the tree that has it, the behaviour is present and correct.
+
+Source rows: returns/in2-168/SubtitleTrackTests.swift lines 62-74 (identical block in 169/171/172/173).
+Runner: only SubtitleTrack.load and SubtitleAutoLoad.extensions are used, both in gorav main; the card returns'
+own files also call SubtitleTypography APIs the cards add, which is why the block was extracted rather than the
+whole file compiled. One run, one cmd, one exit: returns/in2-168/HOST-RUN-VTT-ON-GORAV-MAIN.log.
