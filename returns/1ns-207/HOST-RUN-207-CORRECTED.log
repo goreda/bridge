@@ -1,0 +1,21 @@
+=== 1ns-207 corrected host run, gorav main 8cd72d5a
+host: returns/1ns-207/main-corrected.swift (same host; line 48 compares index and field instead of NaN equality)
+product file compiled: returns/1ns-207/SubtitleSchedule.swift (the rebased Fenwick OverlapIndex body; unchanged by this correction)
+cmd: swift build --product ns-host-207 && .build/debug/ns-host-207
+build_exit=0
+PASS: no overlap: cues kept untouched
+PASS: overlap: later cue start trimmed to previous kept end
+PASS: overlap: earlier cue untouched
+PASS: swallowed cue dropped and reported with original times
+PASS: chain: trim uses previous kept end, not the file-order neighbour
+PASS: zero-length cue dropped, following cue not trimmed by it
+PASS: non-finite cue passes through untouched
+PASS: non-finite cue never becomes the trim reference
+PASS: init fixTiming YES: schedule cues are the fixed cues
+PASS: init fixTiming YES: no overlap issue remains on fixed cues
+PASS: init(cues:) untouched times and empty droppedByTimingFix
+PASS: init(cues:) overlap still reported
+PASS: init fixTiming YES: dropped cues on droppedByTimingFix
+ALL_CHECKS_PASS
+run_exit=0
+duration=4s
