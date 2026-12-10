@@ -78,3 +78,13 @@ In `SubtitleSidecarSession.swift` (the wiring):
 - One README line for `CALLER-subtitles`: the row id, the product shas, the run's count, and the gor stdout question answered as "carried to the desk" rather than assumed.
 
 LIGHT: no macOS run. Secret scan per the standing line.
+
+## Why fifty lines, as arithmetic rather than taste
+
+`[gorav]` stdout lands in `gor_direct.log` at the root of the owner's diag bundle, through the `dup2` at `Controller/Session.swift:143-181` plus `build.sh:3248`. That file has a **10 MB cap**, and the collector keeps its head and tail with a `TRUNCATED` note instead of rotating. At the bundle's own rate a ten-minute window already lands at about 10.2 MB, so the file reaches its cap on a normal session.
+
+That is what the under-fifty assertion is for: it is not a style preference, it is what keeps this module's lines inside a file that may be cut in the middle. And it is also why the fixture is a scripted event list and not a clip: a scripted list is the only kind of ten-minute window whose line count can be asserted at all.
+
+## What the archive search found before this card was cut (rule 24)
+
+`grep -rl 'GorAVLogSink' returns/ | wc -l` -> `45`, five of them the sink file itself. The one that matters is `returns/in2-141/new-files/Sources/GorAVCore/GorAVLogSink.swift`: `public typealias GorAVLogSink = @Sendable (String) -> Void`, and `public let gorAVDefaultLogSink: GorAVLogSink = { line in print(line) }`. The session's `logSink` property is modelled on in2-141's own wiring (`public var logSink: GorAVLogSink?`, nil by default, host sets the default sink), and its test's capturing-closure shape is the one this card's tests use.

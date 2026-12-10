@@ -80,3 +80,13 @@ In `MetalPresenter.swift` (the wiring):
 - The gor stdout question is **not** this card's: the gor lane's `gor_direct.log` already shows `print` output reaching the diag bundle, and ops is settling only whether the vendored shell runs in-process. No sink change and no REVISE here.
 
 LIGHT: no macOS run. Secret scan per the standing line.
+
+## Why fifty lines, as arithmetic rather than taste
+
+`[gorav]` stdout lands in `gor_direct.log` at the root of the owner's diag bundle, through the `dup2` at `Controller/Session.swift:143-181` plus `build.sh:3248`. That file has a **10 MB cap**, and the collector keeps its head and tail with a `TRUNCATED` note instead of rotating. At the bundle's own rate a ten-minute window already lands at about 10.2 MB, so the file reaches its cap on a normal session.
+
+That is what the under-fifty assertion is for here too: a presenter is the module most likely to emit per frame, and this is the assertion that keeps its lines inside a file that may be cut in the middle. The 14400-tick fixture is scripted for the same reason.
+
+## What the archive search found before this card was cut (rule 24)
+
+`grep -rl 'GorAVLogSink' returns/ | wc -l` -> `45`, five of them the sink file itself, and `returns/in2-141/new-files/Sources/GorAVCore/GorAVLogSink.swift` defines `public typealias GorAVLogSink = @Sendable (String) -> Void` with `gorAVDefaultLogSink` as the single stdout path. This module already imports `GorAVCore` in four files, so the sink is reachable without a dependency change; the card's `logSink` property follows in2-141's wiring, nil by default with the host setting the default sink.
