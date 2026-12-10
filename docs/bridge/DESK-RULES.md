@@ -4,7 +4,7 @@ In force from 2026-12-11 00:05. Sources: architect blocks dia-20261210-2355 (C, 
 
 ## 1. Clock and trigger
 
-- A desk round every 30 minutes, day and night. Rounds do not wait for returns.
+- A desk round every 15 minutes, day and night. Rounds do not wait for returns. (goreda's correction, 2026-12-11 00:02: the round was 30 minutes and the answer service time is also 30 minutes, which left zero slack; a request arriving a minute after a round would have had its answer due at the 29th minute. The round is 15 minutes so the 30-minute answer time has real slack. The answer service time itself does not change.)
 - A lab REQUEST starts a round within 10 minutes, off the clock.
 - Every round is written in `docs/bridge/BRIDGE-LOG.md`, including a round that found nothing: `round N HH:MM: nothing new`.
 - Service times the labs were told: answer 30 min, mirror 60 min, Linux run 2 h, decision in the run's round, cards 60 min. A miss is one inbox line that names which service time was missed.
