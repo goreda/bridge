@@ -1,0 +1,28 @@
+--- a/Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift	2026-12-09 23:16:22.401622713 +0000
++++ b/Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift	2026-12-09 23:16:22.418397639 +0000
+@@ -993,16 +993,18 @@
+     // MARK: - Seek (LANDED M4 orchestration; producer stop+join enforced)
+ 
+ 
+-    /// in2-139: cumulative pump counters mapped to SeekTagAdapter.Counters. Mapping judgment calls:
+-    /// shown = livePresentedCount; submitted = presented + fenced shows (the pump has no submitted counter);
+-    /// nilSubmitIDs = fencedAdmitNil; refusalCount = fencedSinkFalse; stalePulls = 0 (no live counter).
++    /// in2-139: cumulative pump counters mapped to SeekTagAdapter.Counters. in2-151: submitted and
++    /// refusalCount now read the pump's own live counters (liveSubmittedCount / liveShowRefusalCount,
++    /// reset on each successful seek); the earlier presented+fenced approximation is gone.
++    /// Mapping judgment calls kept: shown = livePresentedCount; nilSubmitIDs = fencedAdmitNil;
++    /// stalePulls = 0 (still no live counter).
+     static func gateCounters(_ pump: FramePump) async -> SeekTagAdapter.Counters {
+         let shown = await pump.livePresentedCount
+-        let fencedShows = await pump.liveSeekLandingFencedShows
++        let submitted = await pump.liveSubmittedCount
++        let refusals = await pump.liveShowRefusalCount
+         let nilIDs = await pump.liveSeekLandingFencedAdmitNil
+-        let sinkFalse = await pump.liveSeekLandingFencedSinkFalse
+-        return SeekTagAdapter.Counters(shown: shown, submitted: shown + fencedShows, nilSubmitIDs: nilIDs,
+-                                       refusalCount: sinkFalse, stalePulls: 0)
++        return SeekTagAdapter.Counters(shown: shown, submitted: submitted, nilSubmitIDs: nilIDs,
++                                       refusalCount: refusals, stalePulls: 0)
+     /// in2-140: relative user seek (skip back / forward). Resolves current + delta with SeekTarget.resolve
+     /// (clamp to [0, duration]; no duration clamps at 0 only), then goes through the unchanged absolute seek.
+     /// Typed refusals instead of guessing: non-finite delta, unknown playhead.
