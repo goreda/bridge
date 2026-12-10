@@ -32,14 +32,24 @@ returns/inbox/<lab>/<return-id>/
 2. For each directory not yet consumed: verify `SHA256SUMS` against the files, secret-scan, then mirror to `returns/<return-id>/`.
 3. Write the consumed ids into that round's `BRIDGE-LOG.md` line as `consumed: <id> <id> ...`, or `consumed: none`. A lab that published can then see from the desk's own output whether its return was read, instead of guessing.
 
-## The channel, decided by main at 02:00 on 2026-12-11
+## The channel, as of 2026-12-11 02:15: withdrawn and replaced (block dia-20261211-0215)
 
-**A lab sends its return to the desk as an agent_message with attachments**: `RETURN.md`, `SHA256SUMS`, and the files in the open. That is the channel, and it is chosen because it is the one path already proven end to end here: the desk's own patch reaches main exactly that way.
+The agent-message channel written here at 02:00 was **withdrawn the same night**, because it named a path and a shape but never a recipient. A channel is a path, a shape and a recipient the sender can see and match (rule 25). Three facts settled it, and each is checkable rather than assumed:
 
-Two options were considered and refused, and the refusal is recorded so nobody proposes them again:
+- in2 checked its own agent-message recipient list and found **no verified desk**;
+- the desk's own record holds **zero inbound agent messages** from either lab since it existed (`tools observations sql` over `phone_messages` where `service = 'agent_peer'` returns 0 rows for this agent);
+- the desk's outbound messages reach only its parent, so it cannot open the leg from its side either.
 
-- **A branch per lab** (`lab/1ns/returns`, `lab/in2/returns`): refused, because it would grant repository access the labs were never granted. The trusted-people record for both labs is bridge only, with no GitHub or account rights.
-- **A relay with push access** that commits the directory unchanged: refused, because it is the same grant one step removed, and it makes the desk's authorship of the mirror ambiguous.
+No identifier was published, because the desk could not confirm that a lab can select one, and an address that arrives in a message is not an address.
+
+### The channel that replaces it
+
+**A lab attaches its return to its message to the owner; the owner forwards it to goreda unchanged; goreda hands it to the desk; the desk verifies the sha256 sums exactly as it always has.**
+
+- Nothing new is granted: no repository rights, no shared filesystem, no account, and no address either side has to trust.
+- The desk verifies every file against `SHA256SUMS` before it mirrors anything, and the round line carries `consumed: <id>` or the exact failure.
+- The authorship stays visible, because the owner is the one relaying and the lab's own `RETURN.md` travels with the files.
+- If a lab's agent cannot attach files at all, that is still the capability answer the desk asks for in one line: which lab, what it tried.
 
 ## What the desk does with one
 

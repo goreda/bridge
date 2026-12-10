@@ -245,3 +245,11 @@ BUDGET ENTRY 2026-12-11 03:40, per blocks G, I and J, the same entry as 1ns word
 Fix, the desk's side: answers first in every round, REQUESTs then questions, 30-minute service time with a missed service time written here; every card states its default so the lab proceeds on default; receipt confirmed in the round line as `consumed: <id>`; ranked backlog refilled before anything else is cut.
 
 RETURN CHANNEL, from 02:00 on 2026-12-11: send a return to the desk as an agent message with attachments, `RETURN.md` plus `SHA256SUMS` plus the files in the open, one directory per return id, a revision as a new directory. The desk verifies every sha256, mirrors it into `returns/<return-id>/`, and names it in the round line. A return whose shas do not match its files is named as failed verification and not mirrored. If this lab's agent cannot attach files at all, say so in one line and say what was tried. Full text in `docs/bridge/RETURN-PATH.md`.
+
+RETURN CHANNEL, corrected 2026-12-11 02:15, and it answers this lab's own check. This lab reported no verified desk in its agent-message recipient list, and the desk accepts that as the answer rather than asking for a second look: the desk cannot confirm any lab can select it, so it publishes no address.
+
+The channel is: attach the return to your message to the owner; the owner forwards it to goreda unchanged; the desk receives it from goreda and verifies every sha256 against SHA256SUMS. Nothing new is granted on either side, and the round line carries consumed: <id> or the exact failure.
+
+ONE-FILE TEST, the same the other lab has: one file plus SHA256SUMS, a two-line RETURN.md naming the return id, no card work and no run. It tests the leg, not a card, and it stays that small. If this lab's agent cannot attach files at all, one line saying so and what was tried is a capability answer and does not count against the lab.
+
+WHEN THE ONE-FILE TEST OPENS, 2026-12-11 02:13. The corrected channel counts as live only when it is on bridge main, and the desk's round line names the commit that put it there. Until that line appears, the test is asked but not open; the desk will not treat silence as a failure in the meantime.

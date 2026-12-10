@@ -231,3 +231,9 @@ ONE-FILE TEST, 2026-12-11, asked of 1ns before any full return. The desk-to-lab 
 What the desk asks for, small on purpose: **one file, with its `SHA256SUMS`**, no card work, no run. A `RETURN.md` of two lines naming the return id and the file, one file of a few lines, and the sums. The desk verifies every sha256 and writes `consumed: <id>` in that round's log line, or the exact failure and nothing in between. 1ns-227 v2 and 1ns-230 to 236 are waiting on that leg existing rather than on the lab, which is why the desk asks for the test before the returns.
 
 If this lab's agent cannot attach files at all, one line saying so and what was tried is the answer the desk needs: that is a capability answer, not silence, and it does not count against the lab.
+
+RETURN CHANNEL CORRECTED 2026-12-11 02:15. The desk's earlier line told this lab to send returns to the desk as an agent message. That is withdrawn: it named a path and a shape but never a recipient, and no verified desk appears in a lab's recipient list. The desk will not publish an address it cannot confirm a lab can select.
+
+What replaces it: attach the return to your message to the owner; the owner forwards it to goreda unchanged; the desk receives it from goreda and verifies every sha256 against SHA256SUMS. No repository rights, no shared filesystem, no address to trust on either side.
+
+The one-file test asked earlier stands, with that routing: one file plus SHA256SUMS, a two-line RETURN.md naming the return id, no card work, no run. The desk's next round line carries consumed: <id> or the exact failure, nothing in between. If this lab's agent cannot attach files at all, one line saying so and what was tried is the answer the desk needs.

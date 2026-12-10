@@ -164,3 +164,15 @@ Applied to the path map: every row that says none now carries its command and it
 Two cards were cut on `print` for a mechanism the product had already replaced, and the replacement was in the desk's own `returns/`: `grep -rl 'GorAVLogSink' returns/ | wc -l` -> `45`, with five of those files being `GorAVLogSink.swift` itself. The cost of skipping the search was two cards that had to be withdrawn and re-cut.
 
 So the search is part of cutting, not part of review. Before a card names a mechanism, the desk runs the archive search, and the card carries the command and what it found: `returns/`, `new-files/`, and prior cards' own files. A card that introduces a mechanism without that line is incomplete whatever else it says.
+
+## 25. A channel definition names its recipient, and a path without a recipient is not a path (goreda, 2026-12-11 02:15)
+
+The desk wrote a return channel into `RETURN-PATH.md` and told two labs to send returns to it, without ever naming who they send to or how they could verify the address. in2 checked its own recipient list and found no verified desk. A channel is not a path plus a shape; it is a path, a shape **and a recipient that the sender can see and match**.
+
+So: any channel definition the desk writes names the exact recipient as the sender's own tool shows it, and says how the sender verifies that identifier (for example, matching it against a named line in a named file on a named commit). An identifier the desk has not confirmed a sender can select is not published, and a channel built on one is withdrawn rather than softened.
+
+## 26. A total is summed from the per-file numbers printed beside it (goreda, 2026-12-11 02:13)
+
+Round 193's report printed its per-file numbers and then a total that disagreed with them: 38 additions and 6 deletions over files that add up to 39 and 7. The per-file lines were right and the total was carried over from memory of the change, so the one number a reader is most likely to check was the only wrong one. This is the third round in a row with a counting defect, and each time the file was correct and the summary was not.
+
+So: a round report prints the per-file `numstat` lines it is reporting and the totals summed from those same lines, in the same breath. A total that was not summed from the printed lines is not a total, and a round line that says "deletions by file below" carries that list in the same line rather than pointing at a list that does not exist.
