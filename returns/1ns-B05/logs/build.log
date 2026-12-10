@@ -1,0 +1,8 @@
+error: emit-module command failed with exit code 1 (use -v to see invocation)
+/tmp/run/1ns-B05/mod/SubtitleTypography.swift:335:120: error: type 'SubtitlePositionBounds.MarginRefusal' does not conform to protocol 'Error'
+333 |     /// .noUsableAreaY), reported, never silently clamped. Negative values
+334 |     /// carry: mpv accepts them and this module does not reinterpret.
+335 |     public static func margins(configuredX: Double, configuredY: Double, screenWidth: Double, screenHeight: Double) -> Result<SubtitleMargins, MarginRefusal> {
+    |                                                                                                                        `- error: type 'SubtitlePositionBounds.MarginRefusal' does not conform to protocol 'Error'
+336 |         guard configuredX.isFinite, configuredY.isFinite, screenWidth.isFinite, screenHeight.isFinite else { return .failure(.nonFinite) }
+337 |         guard screenWidth > 0, screenHeight > 0 else { return .failure(.nonPositiveExtent) }

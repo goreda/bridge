@@ -1,0 +1,5 @@
+PASS V1 hidden renders the exact current literal
+PASS V2 visible renders yes
+PASS V3 reason carried
+PASS V4 reason is part of the value
+ALL_CHECKS_PASS
