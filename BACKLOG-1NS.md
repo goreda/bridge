@@ -39,3 +39,13 @@ Rank 10 (B10, `CONF-global-sub-ass-override` follow-through) is being cut as 1ns
 The follow-up card the review lane asked for, the Track carry of 1ns-221's S6, is being cut as 1ns-226: chained on 1ns-221's returned `ASSParser.swift` (sha256 `0b8f15e9...`) and on `SubtitleTrack.swift` after 219's load rework, sequenced after 221.
 
 This backlog is now empty of cut-ready rows. The next ten cards come from the wider export goreda delivered (`packets/dia-20261211-0040/gorav-5d90e4a7-playback-render.tar.gz`, 119 Swift files: GorAVPlaybackCore 99, GorAVMetalPresenter 20), read the way the in2-174 export was read.
+
+## State 2026-12-11 00:58 (round 158): the ten are consumed, the refill is blocked on one file
+
+Ranks 1 to 10 are all cut or closed now. Rank 10 (B10) is cut as **1ns-225** with its base pin (in2-180's plan file, not the main tip) and its caller scope (the two compute sites); the Track carry the review lane asked for is cut as **1ns-226**, gated on 219's revision.
+
+The refill this file owes is **not cuttable yet, and the reason is one missing file**: the next ten cards come from the wider export goreda delivered (`gorav-5d90e4a7-playback-render`, 119 Swift files: GorAVPlaybackCore 99, GorAVMetalPresenter 20), which reached the desk as a tarball and was held by the inbound gate in round 157. It comes back expanded as `packets/dia-20261211-0040/gorav-5d90e4a7-playback-render/` with a MANIFEST line and a sha256 per file. The desk removed the held tarball from the tree this round rather than shipping an archive the gate refuses again.
+
+So the backlog stands at zero cut-ready rows with 15 open 1ns cards against a floor of 9. The 12:00 TR deadline for a ten-card backlog is met only if that export lands and the ten are read from it; if it does not, the desk reports the shortfall and names the rows it could not cut, one by one, rather than padding the count. That report is owed at 12:00 TR.
+
+waiting on: the expanded playback/render export under packets/dia-20261211-0040/gorav-5d90e4a7-playback-render/, since 2026-12-11 00:58.
