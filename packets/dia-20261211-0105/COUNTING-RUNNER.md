@@ -26,3 +26,19 @@ Never run the base test file against the base product: it compiles and passes, a
 ## The one extra run 229 carries
 
 Run 228's rewritten test file against **229's** product file (`82549e21`) as well, and paste it. 229's file is a superset of 228's, and integration applies them in order 213 → 214 → 215; that run is what shows the order does not break the earlier card's tests. If it fails, say so plainly: it is a chain fact the desk needs before integrating, not a defect in this card.
+
+## Second batch, 2026-12-11 01:28: the seven that came back without a count
+
+The same rule applies to seven more returns, cut as 1ns-230 to 1ns-236 in `packets/dia-20261211-0125/`. Four of the seven are fragments (bare `check(...)` at top level) and need a runner built around them; three are already runners and only need the counter.
+
+| Card | Row | Expected count | Base red names |
+| --- | --- | --- | --- |
+| 1ns-230 | SUB-CODEPAGE (219 v2) | 67 call sites; derive the exact count | the codepage seam: base has no `decode`, no `codepage` |
+| 1ns-231 | CUE-INTERVAL (223 v2) | 37 call sites; derive the exact count | `SubtitleCue` has no member `timingRefusal` |
+| 1ns-232 | CONF-global-sub-spacing (B04 v2) | 5 | `letterSpacing` absent from the base typography file |
+| 1ns-233 | CONF-global-sub-margin-x / -y (B05 v2) | 9 | `MarginRefusal` absent from the base |
+| 1ns-234 | PROP-sub-pos (B06 v2) | 8 | `SubPosition` absent from the base cue file |
+| 1ns-235 | PROP-sub-scale (B07 v2) | 7 | `SubScale` absent from the base cue file |
+| 1ns-236 | PROP-sub-start / sub-end (B09 v2) | 6 | `CueTimeRead` absent from the base cue file |
+
+219 is the gate on 1ns-226: Track carry does not start until 219's counted run is green, which is why it is first on this list.

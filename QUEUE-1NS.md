@@ -412,3 +412,17 @@ None of these eleven has a run line yet: they are construction returns, so every
 Open 1ns cards: 16, unchanged, because nothing closed this round. Every one of them is now waiting on a Linux run rather than on the lab.
 
 **waiting on:** ops, run lines for the eleven returns (224 v2 and B05 v2 need a base run first); 1ns, nothing at this moment; in2, 185-190, and the in2 page could not be read this round (see the log line).
+
+## Round 163, 2026-12-11 01:28 +03: seven cards re-cut for the count, 219 first
+
+The 01:19 batch carried eleven returns and only four of them (225, 228, 229, 224) had a counting marker. The other seven would have produced a pass or a fail with no number, and an uncounted green closes nothing. All seven are re-cut under the same rule in `packets/dia-20261211-0105/COUNTING-RUNNER.md`, packets in `packets/dia-20261211-0125/`:
+
+- **1ns-230** (219 v2, SUB-CODEPAGE): first, because it gates 1ns-226 and Track carry. Product `247f5b59`, base `85a87a25`. The gate could not produce the counted green it gates on, which is why it goes first.
+- **1ns-231** (223 v2, CUE-INTERVAL): product `493e4434`, base `e17bdc50`; base red is `SubtitleCue has no member 'timingRefusal'`.
+- **1ns-232 to 1ns-236** (B04, B05, B06, B07, B09 v2) in one pass: expected counts 5, 9, 8, 7 and 6, and each base red names the absent symbol (`letterSpacing`, `MarginRefusal`, `SubPosition`, `SubScale`, `CueTimeRead`).
+
+Four of the seven are fragments rather than runners (bare `check(...)` at top level), so those four also get the runner built around them; the assertions come back byte-identical.
+
+Open 1ns cards: 23 (16 plus the seven re-cuts). Every one is now either awaiting a run line or awaiting its counted return.
+
+**waiting on:** ops, run lines for the eleven 01:19 returns, labelled counted or not counted, with 219 v2 first once its re-cut lands; the seven counted returns from 1ns; in2, 185-190, with the in2 page unread this round and recorded as unread rather than empty.
