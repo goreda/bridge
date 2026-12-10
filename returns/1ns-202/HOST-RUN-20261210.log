@@ -1,0 +1,41 @@
+=== 1ns-202 host run on gorav main 8cd72d5a (scratch package /tmp/1nspkg, tree file reset before each card)
+host: /tmp/1ns/returns/1ns-202/main.swift
+product file: SubtitleAutoLoad.swift -> Sources/GorAVSubtitles/SubtitleAutoLoad.swift
+cmd: swift build --target ns-host-202 && .build/debug/ns-host-202
+warning: '1nspkg': found 5 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/1nspkg/Sources/subtitle-tests/SubtitleTrackTests.swift
+    /tmp/1nspkg/Sources/subtitle-tests/ASSTests.swift
+    /tmp/1nspkg/Sources/subtitle-tests/SubtitleSidecarPlanTests.swift
+    /tmp/1nspkg/Sources/subtitle-tests/SRTTests.swift
+    /tmp/1nspkg/Sources/subtitle-tests/SubtitlePlanTests.swift
+warning: '1nspkg': found 2 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/1nspkg/Sources/photon-sharp-tests/fixtures/photon-sharp.glsl
+    /tmp/1nspkg/Sources/photon-sharp-tests/fixtures/photon-sharp-temporal.glsl
+warning: '1nspkg': found 7 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/1nspkg/Sources/live-control-tests/lua-reference/regenerate-reference.sh
+    /tmp/1nspkg/Sources/live-control-tests/generate-vectors.py
+    /tmp/1nspkg/Sources/live-control-tests/live-control-vectors.json
+    /tmp/1nspkg/Sources/live-control-tests/lua-reference/vendor/photon-live-control.lua
+    /tmp/1nspkg/Sources/live-control-tests/lua-reference/README.md
+    /tmp/1nspkg/Sources/live-control-tests/lua-reference/run-live-control.lua
+    /tmp/1nspkg/Sources/live-control-tests/lua-reference/live-control-lua-reference.json
+warning: '1nspkg': found 2 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/1nspkg/Sources/hud-state-tests/generate-vectors.py
+    /tmp/1nspkg/Sources/hud-state-tests/hud-vectors.json
+warning: '1nspkg': found 2 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/1nspkg/Sources/chrome-state-tests/generate-vectors.py
+    /tmp/1nspkg/Sources/chrome-state-tests/chrome-vectors.json
+Building for debugging...
+Build of target: 'ns-host-202' complete! (2.18s)
+build_exit=0
+PASS: all sidecars kept, not only the first match
+PASS: preference order English/en(=english) then ara, unmatched after, untagged last
+PASS: english (index 1) beats en (index 2); case-insensitive tag match
+PASS: same preference rank ties by file name
+PASS: unmatched tags after matched, by file name
+PASS: untagged exact match ranks after matched tags
+PASS: empty preference is pure file-name order
+PASS: ordering is idempotent
+ALL_CHECKS_PASS
+run_exit=0
+duration=4s

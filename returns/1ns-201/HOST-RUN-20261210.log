@@ -1,0 +1,23 @@
+=== 1ns-201 host run (Foundation only, self-contained)
+host: /tmp/1ns/returns/1ns-201/main.swift
+cmd: swiftc -O main.swift -o ns-host-201.bin && ./ns-host-201.bin
+compile_exit=0
+PASS: centred full-size window equals the centre-cover rect bit for bit
+PASS: tall view centre-cover size
+PASS: centred full-size window equals the centre-cover rect bit for bit (oversized cover)
+PASS: degenerate view returns today's rect
+PASS: half window at centre: drawn rect (-500,-250,2000,1000)
+PASS: shifted half window: drawn rect (-1000,0,2000,1000)
+PASS: window shift (+0.25,+0.25) moves the wireframe by the same fraction of the drawn size
+PASS: window centre maps to the view centre
+PASS: crop origin maps to the view top-left
+PASS: mirrored shifted window: (1-targetX, targetY) maps to the view centre
+PASS: mirrored shifted window: crop origin maps to the view top-left
+PASS: oversize window clamps to full-size, bit for bit
+PASS: target past the right edge clamps to the edge
+PASS: target past the left edge clamps to the edge
+PASS: non-finite target falls back to the centre
+PASS: non-positive size falls back to full-size, bit for bit
+ALL_CHECKS_PASS
+run_exit=0
+duration=0s
