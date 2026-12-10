@@ -1,0 +1,4 @@
+Desk note, 2026-12-10 13:12. Archive sha256 b0c3bfc87d6ff22ba1618252cf13c0af6884e7c60254a47f1bbd89dac43c8b18 equals the page entry; inner SHA256SUMS verified by the desk, 0 FAIL.
+The product file is byte-identical to the v2 copy already mirrored at returns/in2-170/SubtitleCueOutput.swift: the revise was in the host only. Diff against the 1150 packet base shows the subStart read path and nothing else.
+Desk re-count from run-v3.log: cue-output-tests 157 PASS 0 FAIL, sidecar 26/0, cue-batch 46/0, RUN_EXIT:0; build exit 0. Seven NOT_RUN lines name their gorav-main prerequisite: R3a, R3b, R3d, R3e, R3g, R3s and EmbeddedCuePortChecks.
+Desk decision: the revise is answered (the host now compiles against the tree it ships with). INTEGRATE. The card stays OPEN until an ops run on gorav main covers those seven rows: they are the card's own subject, and no bridge-readable tree can run them.

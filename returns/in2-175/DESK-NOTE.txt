@@ -1,0 +1,4 @@
+Desk note, 2026-12-10 13:12. Archive sha256 6cd7249d8f9b86895e44b8d8f1edfc32b2b61586be77b5b965998bb5b73e89c8 equals the page entry; inner SHA256SUMS verified by the desk, 0 FAIL.
+Desk re-count from run.log: 34 PASS, FAILURES=4, RUN_EXIT:1, and the four FAIL lines are the vtt block (load .vtt -> 2 cues, vtt cue times, vtt load carries no ASS data, autoload discovers .vtt sidecars) - the base gap already closed by returns/in2-168/HOST-RUN-VTT-ON-GORAV-MAIN.log. run-vendored.log: ALL_CHECKS_PASS, RUN_EXIT:0, no vtt block.
+The nine 175- cases pass in run.log. The product change is additive on the packet base file: an OutlineRefusal enum, an extension on SubtitleBlockRect and proposeOutlined; the unit is cited from the mpv manual (--sub-outline-size, alias --sub-border-size: scaled pixels at window height 720) rather than chosen.
+Desk decision: INTEGRATE, and the card is CLOSED on the ops vtt log plus the nine cases.

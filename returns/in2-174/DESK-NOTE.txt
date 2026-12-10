@@ -1,0 +1,4 @@
+Desk note, 2026-12-10 13:12. Archive sha256 e8e1b8ceadba1b59007e2a9d2dea8166eb42c0d48dedfa0452797bed32ed9e17 equals the page entry; inner SHA256SUMS verified by the desk, 0 FAIL.
+The change is one additive pure value type, SubtitleVisibilityStart, on the main-tip PlaybackCore.swift copy; the desk diff against the 1150 packet base shows only added lines, no edit to existing declarations.
+Desk re-count from run-snapshot.log: FINAL pass=20 fail=0, run exit 0. run-v2.log stops at a build error, `cannot find type 'SourceFrame' in scope` at PlaybackCore.swift:217:43, which is main's GorAVCore split and not this card's code: a base gap, not a product defect.
+Desk decision: INTEGRATE. The start-state behaviour is proven on the snapshot tree by the author's run; the main-tip build is NOT_RUN and needs an ops run on gorav main before the card closes.
