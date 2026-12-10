@@ -354,15 +354,3 @@ Every card now carries its run command in the packet or inbox line so the next b
 Open 1ns cards: 13 (218, 219-revise, 221, 222, 224, 214-v3 run, 215-v2 run, B04-revise, B05-revise, B06-revise, B07-revise, B09-revise, 223's SRTTests half). Floor of 9 met.
 
 **waiting on:** ops, run lines for 214 v3, 215 v2, 222 and 224 (222 and 224 baseline verification first), and the log artifact for this batch, since 2026-12-11 00:45; in2, the revised 182 return, since 2026-12-10 19:38.
-
-## Round 158, 2026-12-11 00:58 +03: two cards cut from the backlog's last rows
-
-**1ns-225** (B10, `CONF-global-sub-ass-override` follow-through) and **1ns-226** (the Track carry the review lane asked for) are cut, packets at `packets/dia-20261211-0055/`. Both were promised to the lab last round and are now cut-ready rather than described.
-
-1ns-225's base is in2-180's returned `SubtitlePlan.swift` (`f8d90a84`), not the main tip: the main-tip export at 5cb5d9a has zero occurrences of `SubtitleOverridePolicy`. The card carries a scope decision the desk makes here, because the grounding left it open: the parse becomes a pure `SubtitleOverridePolicy(configuredValue:)` in the module (so it is Linux-testable), and the read of the seeded `mpv.conf` stays in the app as a one-line diff marked NOT_RUN on macOS. Caller scope pinned: the two `SubtitlePlanContentID.compute` sites at `SubtitleController.swift:42` and `:49`, and `SubtitlePlanProducer` has no product call site at all.
-
-1ns-226's base is 219's returned `SubtitleTrack.swift` (`1ea63882`), and the card is gated: it does not start until 219's revision is green, because 219 is red on D5, D6b and D8 and a carry run on a red base proves nothing. The three hunks are additive in `SubtitleTrack.swift` (`:19-42`, `:33-42`, `:112-114`) and read `doc.scaledBorderAndShadow` from 221's return (`0b8f15e9`).
-
-Open 1ns cards: 15 (the previous 13 plus these two). Floor of 9 met; the backlog file is now empty of cut-ready rows and its refill is named below.
-
-**waiting on:** ops, run lines for 214 v3, 215 v2, 222 and 224, and the log artifact for the twelve-run batch, since 2026-12-11 00:45; the expanded playback/render export (119 `.swift` files under `packets/dia-20261211-0040/gorav-5d90e4a7-playback-render/`), since 2026-12-11 00:53; 1ns, the 219 revision, since 2026-12-11 00:46; in2, the next ten cards' material, blocked on that same export, since 2026-12-11 00:58.
