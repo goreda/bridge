@@ -2,13 +2,11 @@
 
 Every card carries: full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold. Issued under blocks dia-20261209-0040 and dia-20261210-0045. Capacity: 8 open cards per lab at all times; the desk refills every round. Allowed kinds: gorav slice with its call site, test port into an existing gorav test target, M1b and M1c pure modules with their gorav caller. Not allowed: plan cards, options tables, decision sheets, comment-only fix cards, check-of-a-check cards.
 
-## Open cards (1 of 8; block dia-20261210-0100 B4, cut 2026-12-10 09:53)
+## Open cards (0 of 8; block dia-20261210-0100 B4, cut 2026-12-10 09:53; round 110 2026-12-10 10:50)
 
-| Rank | Row | What | Packet |
-| --- | --- | --- | --- |
-| 1 | 1ns-200 | Triage of the 17 caller-less in2 returns, read-only: one row per return with the module and its path on the delivery branch, whether gorav main has a caller today (file:line or `none`), the D3/D6/D9 daily-path status (subtitle text, hls, audio-only), and a proposed decision: `call site` (the file the architect names), `park` with a decision number and reason, or `dropped` with the commit that invalidated it. gor-caller rows go under a separate heading. No code, no patch. | packets/dia-20261210-0100/1ns-200/TASK.md |
+No open card. 1ns-200 (triage) returned as G1172 and is decided in returns/DESK-DECISIONS-20261210-1050.md. The slot stays empty: the remaining harness candidates need FFmpeg headers or are under the grain hold, and B3 forbids plan, options, decision and check-of-a-check cards, so there is no honest card to cut.
 
-Returned and decided: 1ns-192..195, 197..199 (returns/DESK-DECISIONS-20261210-0400.md). 1ns-196 never opened (grain hold), withdrawn. Remaining harness candidates need FFmpeg headers or are held (DVRPUL3Bridge, DVRPUSideData, FrameObservation, L3AVCoordinator, PhotonGrain*); no card until a real input exists.
+Returned and decided: 1ns-192..195, 197..199 (returns/DESK-DECISIONS-20261210-0400.md); 1ns-200 triage (returns/DESK-DECISIONS-20261210-1050.md). 1ns-196 never opened (grain hold), withdrawn. Remaining harness candidates need FFmpeg headers or are held (DVRPUL3Bridge, DVRPUSideData, FrameObservation, L3AVCoordinator, PhotonGrain*); no card until a real input exists.
 
 ## Rows 1 to 5 of the old list (needed a Mac run)
 
@@ -175,4 +173,4 @@ Withdrawn 2026-12-10 02:50: 1ns-182 and 1ns-183 (their in2 cards 157, 158 went t
 
 Round 105 (2026-12-10 03:45): symbol table from main (gorav 32cac29) applied: 1ns-193 and 1ns-197 renamed to the real type names. Already returned, names as the lab used them: 1ns-186 (types LabPTS, LabRational, LabPTSError in LabPTSDuration.swift), 1ns-191 (type LabMargin, LabMarginOracle.swift:14).
 
-Closed 2026-12-10 04:12: 1ns-200 (superseded: the fix landed on gorav main in 8ff97f2 with its own test-first host, 27 PASS 0 FAIL).
+Closed 2026-12-10 04:12: 1ns-200 (superseded: the fix landed on gorav main in 8ff97f2 with its own test-first host, 27 PASS 0 FAIL). Id note: that was the first 1ns-200 (test-first host for in2-164); the id was reused in round 109 for the triage card, which returned as G1172 and closed 2026-12-10 10:50.
