@@ -1,0 +1,7 @@
+1ns-229, Linux Swift 6.0.3, RUN-COMMAND.md invocation
+BASE RUN: base-ASSParser.swift 094c5019, test ASSTests.swift 29ff217a, shape A
+  result: compile rc=1, RED, value of type 'ASSParser.Style' has no member 'borderColour' at :189, type 'ASSParser' has no member 'resolveBorderColour' at :194
+CARD RUN: ASSParser.swift 82549e21, same test
+  result: compile rc=0, run rc=0, ALL_CHECKS_PASS n=49  -> COUNTED, PASS, expected 49
+CHAINED RUN (the extra one this card carries): ASSParser.swift 82549e21 with card-228-ASSTests.swift 851c7d30
+  result: compile rc=0, run rc=0, ALL_CHECKS_PASS n=42  -> the 213 -> 214 -> 215 order does not break 228's tests

@@ -1,0 +1,31 @@
+PASS A1 exact basename first
+PASS A2 tagged matches discovered, sorted
+PASS A3 non-matching and non-subtitle files excluded
+PASS A4 missing directory is empty, not an error
+PASS A5 ssa normalizes to ass format
+PASS B-AUTOLOAD-FILE excludes directories and dangling links
+PASS B-AUTOLOAD-FILE retains symlink candidate identity
+PASS B-AUTOLOAD-FILE refuses FIFO and symlink-to-FIFO
+PASS B1 primary cue at 2s
+PASS B2 secondary empty
+PASS B3 secondary cue at 2s
+PASS B4 cue identity stable across seeks
+PASS B5 identity carries content id and index
+PASS B6 positive delay shows cue later
+PASS B7 delay does not move other slot
+PASS B8 non-finite delay ignored
+PASS B9 hidden slot reports no cue
+PASS B10 re-shown slot reports again
+PASS B11 reset unloads secondary
+PASS B12 reset zeroes delay
+PASS B13 reset keeps primary loaded
+PASS C1 same index, different content id across tracks
+PASS F224-1 unset falls back to the 22.0 base
+PASS F224-2 scale-only result unchanged
+PASS F224-3 configured 30 maps to 12.0 by the stated rule
+PASS F224-4 zero refuses as .zero
+PASS F224-5 negative refuses as .negative
+PASS F224-6 non-finite refuses as .nonFinite
+PASS F224-7 configured 30 at scale 1.0 is 12.0
+PASS F224-8 configured 30 at scale 2.0 is 24.0
+ALL_CHECKS_PASS n=30
