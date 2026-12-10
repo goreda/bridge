@@ -86,3 +86,45 @@ Rows deliberately **not** on this list: `CONF-global-blend-subtitles` and `CONF-
 
 1. **One export: `Sources/GorAVSubtitles` at main.** The newest subtitle-module files the desk holds are card-tree bases (`afe3a604`, `20add07a`, `247f5b59`), not main. Four of the ten above need nothing else; with that export they become cut-ready in one round.
 2. **One decision: `sub-fix-timing`.** mpv's `sub-fix-timing=yes` shortens overlapping cues. This module's stated rule is "nothing here repairs or clamps" (`SubtitleCue.swift`, the `timingRefusal` doc comment). A card cannot both clamp and refuse. The desk's default, if nobody decides otherwise, is: the card reports every overlap as a typed record and changes no time, because a report cannot corrupt a schedule and a clamp can.
+
+## Orders, round 175 (2026-12-11 01:45): the same ten rows, written as orders rather than reasons
+
+A row below is an order with an owner, not an explanation. Nothing here is cut today, and the reason is stated once, per file, at the end of this section.
+
+| # | Card | M1 row | Order | Acceptance shape |
+| --- | --- | --- | --- | --- |
+| 1 | 1ns-B11 | `CONF-global-sub-file-paths` (sub;Sub;subs;Subs;subtitles;Subtitles;srt;Srt;SRT;ass;Ass;ASS;) | gorav: include `Sources/GorAVSubtitles/SubtitleSidecarPlan.swift` in the export. Desk: read the sidecar search seam and cut the card against that copy. | one pure function over a directory listing and the configured path list, returning candidates in the configured order, with a typed refusal for a path entry that is not a directory name, and the count derived from the file before the run |
+| 2 | 1ns-B12 | `CONF-global-sub-auto` (all) | gorav: include `SubtitleAutoLoad.swift`. Desk: cut against that copy. | the auto-load policy as a typed value (`all`, `exact`, `fuzzy`, `no`) with the mode carried and an unknown mode refused by name, not defaulted |
+| 3 | 1ns-B13 | `CONF-global-sub-fonts-dir` (~~/fonts) | gorav: include whichever file expands mpv's `~~/` prefix in the product tree; if none exists, say so and the row becomes a design order rather than a card | the prefix expansion as a pure function with `~~` resolving to the config dir passed in, never to the process's home directory behind the caller's back |
+| 4 | 1ns-B14 | `CONF-global-sub-fix-timing` (yes) | desk: the decision is made (`DESK-RULES.md` item 13: report, never repair). The card waits only on 1ns-236's returned `SubtitleCue.swift`, because 236 is in the lab on that same file | overlap records carrying both original times and the overlap in milliseconds, no cue time changed anywhere in the card |
+| 5 | 1ns-B15 | `CONF-global-sub-blur` (0.2) | gorav: decide whether the product carries a style/decoration model at all. If it does, export it; if it does not, this row and rows 6 to 9 are one design order, not four cards | a blur value carried as a typed style field with a refusal for a negative value, no rendering claim |
+| 6 | 1ns-B16 | `CONF-global-sub-gray` (yes) | same as row 5 | the flag carried as a typed value, with the "only when blur is off" rule stated if the product's model says so |
+| 7 | 1ns-B17 | `CONF-global-sub-gauss` (0) | same as row 5 | the radius carried as a typed field, zero meaning no gaussian pass and stated as such |
+| 8 | 1ns-B18 | `CONF-global-sub-shadow-color` + `-shadow-offset` | same as row 5, one card for both rows (they land in one shadow function) | colour as four components in 0..1 with a refusal outside the range, offset as a signed scaled value, both carried together |
+| 9 | 1ns-B19 | `CONF-global-sub-font` ("Ackerhof-Book") | same as row 5 | the family name carried as a typed value with the fallback named, and the empty name refused rather than treated as "use the default" |
+| 10 | 1ns-B20 | `PROP-sub` | desk: cut after 1ns-236 lands, as the text accessor on 236's three-case result | the active cue's text with the cue named, `.noActiveCue` shared with 236's refusals, no new result type |
+
+Not on the list, with the reason: `CONF-global-blend-subtitles` and `CONF-global-subs-with-matching-audio` are renderer and track-selection rows and belong to those lanes. `PROP-current-tracks-sub-codec` and `-id` need a track id the module does not carry, so the first order for them is a decision on where the id comes from, not an export.
+
+### Why nothing is cut today, file by file
+
+Not a reason to idle: it is the state of the desk's copies, and each line names the file that closes it.
+
+- `SubtitleCue.swift`, `SubtitleTypography.swift`, `SubtitleTrack.swift`: **in the lab right now** as 1ns-230 and 232 to 236. A card cut on any of them today would be cut on a base a return is about to replace.
+- `SubtitleSidecarPlan.swift`: the copies the desk holds are `8f387a6b…` (snapshot and returns) and `49783fb9…` (1ns-212's return), all older than the 224-236 chain. Cutting on an older base is how a card names a line that no longer exists.
+- `SubtitleAutoLoad.swift`: copies held are `fd515bdd…` (subset tree) and `bdf2a96b…` (archive tree), both older than the chain.
+- no file at all carries blur, gray, gauss, shadow or a font family, so rows 5 to 9 have no base to read until the model question is answered.
+
+When the `Sources/GorAVSubtitles` export at main arrives, the desk compares its file count against the bridge's own module directory and writes the difference as a line in the round, because a file count difference is the explanation for why the queue dried up and it will happen again otherwise.
+
+## Standing condition (round 176, 2026-12-11 01:50): the base is a main-bytes snapshot, the per-card archive is history
+
+Three rules, standing, not notes.
+
+**1. A card is cut from a snapshot directory, and the header names it.** The directory is `snapshots/main-bytes/gorav-<sha12>/`, whose name is the gorav main sha it was taken from. The card header cites **that directory plus the blob sha256 of the file the card is cut from**, read off `FILES.tsv` in that snapshot. A card whose header does not name both is **not cut-ready** and does not go in the queue.
+
+**2. The per-card archive on the bridge is history and never a base.** That is the measured finding: of main's 17 subtitle files only 8 have a byte-identical copy under a `Sources/GorAVSubtitles` path on the bridge, 7 exist only as older bases (ASSParser 16 copies none matching, SubtitleController 17, SubtitleTypography 17, SubtitlePlan 14, SubtitleCueOutput 13, SRTParser 11, VTTParser 11) and 2 have no same-named copy at all (EmbeddedCueSession, SubtitlePacketSequencer); the newest per-card subtitle tree holds 13 files, 1 matching main. A card cut there is cut against bytes nobody can identify. That is what an archive of per-card copies is, not a fault in it, and the count is not an accusation.
+
+**3. A snapshot says whether it has been superseded, and silence is not currency.** `MAIN-SHA.txt` carries `supersedes` and `superseded by` lines. Do not read the absence of a `superseded by` line as proof a snapshot is current: the current one is the snapshot whose sha matches gorav main now, and that can be checked directly. Refreshes ride along with landings rather than getting their own commit, so a new directory name appears when main moves and the old one is superseded from that moment. **If the directory a round is cutting against is superseded mid-round, finish the round against the bytes it started with and say so in the round header** rather than switching bytes halfway.
+
+Snapshot in hand and verified 2026-12-11 01:50: `snapshots/main-bytes/gorav-0c01c0c7/`, gorav main `0c01c0c7036db3feaa9ea3bb3c93eb15f7806e71`, tar sha256 `26544e22433c455614907086d26df468ab557d29b015e84276340f33bf9691bb`, 184320 bytes, 17 files. Independently checked here: every file's bytes, sha256 and git blob sha1 in `FILES.tsv` recomputed from the snapshot's own files, 17 of 17 correct, and the file set and shas identical to the export list received by message. So rows 1 to 4 and 10 of the orders above can be cut from these bytes now; rows 5 to 9 still wait on the style/decoration model question, and the snapshot answers it too: the module at main carries no blur, gray, gauss, shadow or font-family field either.

@@ -81,3 +81,33 @@ A file under audit changes under the desk. Every round that reads the LEDGER sta
 The per-reference check on `PlaybackRegistry` closed with the bad answer. Of thirty references, 5 construct their own instance in the race harness, 16 use the shared instance and drive it, 6 name types or policy constants, 3 are comments; `AudioUnitSink` holds `PlaybackRegistry.shared` at :166 and drives it (reserve :371, rollback through :417, register :424, tombstone :500 and :1312, recovery :1468-:1473, teardown :1544 and :1554). A second lifetime mechanism is live on the macOS audio path and it is not a type dependency.
 
 So: none of the nine custody records names the audio path, `PlaybackRegistry`, `AudioUnitSink` or any sink. The column records the C-level decoder path and leaves the audio lifetime path unrecorded, and that gap is a fact about the record, not a clean state. **The desk audits only whether the gap is stated correctly and in the places a reader would be standing when they get it wrong, and treats every row as covered for the C-level decoder path only.** No passing harness run says anything about the audio lifetime path, and a reading that says otherwise is wrong.
+
+## 13. Decision: `sub-fix-timing` reports, it never repairs (goreda, 2026-12-11 01:44, a decision and not a fallback)
+
+`CONF-global-sub-fix-timing=yes` in mpv shortens overlapping subtitle cues. This module does not: **no card here clamps, shortens or moves a cue time.** Timing belongs to mpv, and a subtitle module that silently moves a cue is the same class of error as an auto-crop that overrides a manual one.
+
+What the card builds instead is a report. Every overlap is a typed record, and the record carries:
+
+- the earlier cue's index and both of its original times (`startSeconds`, `endSeconds`),
+- the later cue's index and both of its original times,
+- the overlap amount in milliseconds, computed from those times and stored in the record.
+
+Both original times are in the record on purpose: a later repair can act on the record without recomputing what the overlap was, and a reader can see what was true before anything is changed. A record carrying only the overlap amount would force the next card to re-derive the times it needs.
+
+The module's existing rule stands unchanged and is quoted in the card: `nothing here repairs or clamps` (`SubtitleCue.swift`, the `timingRefusal` doc comment).
+
+## 14. Round header: the audited sha, the base, and the deletion count (goreda, 2026-12-11 01:47)
+
+Every round states three things in its first lines:
+
+1. **The audited file's sha256**, when the round audits a file. A file under audit changes under the desk.
+2. **The base, cited one of two ways and only these two**: the pre-image file's sha256, or the repo's own main sha. **Never a local commit sha.** The desk's shas and the repo's shas are different namespaces; a base nobody can resolve stops the landing and forces an investigation, which is worse than no base line at all. Say which of the two forms the round used.
+3. **The patch's deleted-line count.** A patch that only adds cannot take back a file someone else landed; a patch that deletes can. If the count is not zero, say what is deleted and why.
+
+## 15. Cards are cut from a main-bytes snapshot, never from the per-card archive (goreda, 2026-12-11 01:50)
+
+The base of a card is the directory `snapshots/main-bytes/gorav-<sha12>/`, whose name is the gorav main sha it was taken from. The card header cites **that directory and the blob sha256 of the file the card is cut from**; a header naming one but not the other is not cut-ready.
+
+The per-card archive is history and never a base: of main's 17 subtitle files, 8 have a byte-identical copy under a `Sources/GorAVSubtitles` path, 7 exist only as older bases and 2 do not exist there at all, and the newest per-card subtitle tree agrees with main in 1 file of 13. A card cut there is cut against bytes nobody can identify.
+
+A snapshot's `MAIN-SHA.txt` carries `supersedes` and `superseded by`. The absence of a `superseded by` line is not proof of currency: the current snapshot is the one whose sha matches gorav main, checked directly. Refreshes ride along with landings, so the old directory is superseded the moment a new one appears. If the directory a round is cutting against is superseded mid-round, **finish on the bytes the round started with and say so in the header**; never switch bytes halfway.
