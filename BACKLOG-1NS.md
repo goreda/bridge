@@ -229,3 +229,9 @@ Remaining ranked and unblocked: `LAUNCH-sub-visibility` (`SubtitleController.swi
 Block 0205 B makes the gor caller card a precondition. Measured against the path map, these ranked rows are now **blocked behind 1ns-252** rather than merely unstarted, because their module has no product caller and no log line: `PROP-sub-pos`, `PROP-sub-scale`, `PROP-sub-start`/`PROP-sub-end`, `CONF-global-sub-spacing`, `CONF-global-sub-margin-x`/`-y`, and the colour pair already merged as 1ns-228/229. The ranked list keeps its ten, and the honest count of rows a lab can start today is the list minus these, which is why the caller cards for `GorAVSubtitles` (cut as 1ns-252) and then the `ASSParser` colour pair come before any further subtitle row.
 
 What is still startable without a caller card: nothing in the subtitle family. The video family on `HostTransform`, `FrameUniformABI`, `AspectFit` and `RendererTargetSize` is a different module with a different reach question, and its caller card is not written yet either, so the desk owes that one next.
+
+## Round 186 04:35: the video caller card is issued, and the refill rule that follows
+
+`1ns-253 CALLER-video` is cut, so the video family has its caller card. New video rows on `HostTransform`, `FrameUniformABI`, `AspectFit` and `RendererTargetSize` resume **after 1ns-253 returns**, not before: an issued caller card that has not come back proves no reach, and treating it as reach would put the same "not reached" row back in the count with a card number beside it.
+
+Already cut and still startable: 1ns-247, 248 and 249 (HostTransform video parameters, M2), and the subtitle set 237 to 240, 250, 251, plus the two caller cards 252 and 253. So the queue is not empty tonight in either family, which is the first time that has been true since 13:30.
