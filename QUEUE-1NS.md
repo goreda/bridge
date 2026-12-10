@@ -488,3 +488,11 @@ Two rules went into `COUNTING-RUNNER.md` and `docs/bridge/DESK-RULES.md` in this
 **LEDGER denetimi** yazildi: `docs/bridge/LEDGER-AUDIT.md`. Elimdeki tek kopya `snapshots/LATEST/gorav/docs/LEDGER.tsv`, 680 satir, yedi kolon, gorav `d323efd`'den, main `0825974d` degil ve sekizinci (slice) kolonu yok; yani icindeki cumleler oneri, duzenleme degil. Denetim 23 sayi tasiyan satiri tek tek sinifladi, ve onemli bulgu su: **642 (SRT), 643 (ASS), 644 (TRACK) satirlari ciplak `ALL_CHECKS_PASS rc0` tasiyor, hicbir yerde sayi yok**, yani bu geceki uc bos yesilin (221, 214 v3, 215 v2) ayni sekli; 656'nin ring-reset bacagi da oyle. Kalan 656 satirda denetlenecek sayi yok (67 linux-run sayisiz, 51 source, 3 darwin-run, 15 darwin-compiled, 3 owner-delivered, 519 none). Her satirin adlandirdigi `plan/evidence/...` makbuz yolu desk'in gordugu agacta yok, yani hicbir makbuz desk tarafindan acilamiyor; bunu da denetim soyluyor. Taze `LEDGER.tsv` gelince ayni gecis yeniden kosulacak ve goreda'nin bildirdigi cift-satir kusuru (ayni id'de hem `state=none` hem `state=source`) denetimde adiyla anilacak.
 
 **waiting on:** 1ns, yedi sayili return (227 v2 dahil) ve G1233/G1234'un baska kanaldan gelmesi; in2, 185-190; taze `LEDGER.tsv` (main 0825974d).
+
+## Round 169, 2026-12-11 01:34 +03: 1ns-227 parked, not open and not closed
+
+1ns-227 v2 is parked. The desk will not read the return page again: six attempts, the file frame never loaded, zero anchors. The instruction now stands in `INBOX-1NS.md`: the lab returns 227 v2 through the bridge like every other card, and the desk mirrors, verifies and runs it in the round it lands. G1233 and G1234 stay recorded as unmirrored because the page never loaded, not because they do not exist. If the lab cannot deliver it that way, the card stays parked and visible rather than open and unprovable.
+
+Open 1ns therefore reads: 9 open in the lab plus 1 parked (227), and the parked card is counted separately so nobody reads a parked card as progress.
+
+**waiting on:** 1ns, six counted returns plus the parked 227 v2 through the bridge; in2, 185-190; taze `LEDGER.tsv` (main 7bef2be3, deduped).

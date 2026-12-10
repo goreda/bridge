@@ -1,6 +1,8 @@
 # LEDGER audit: which old receipts can be reproduced, and which cannot
 Written by the bridge desk 2026-12-11 01:33 (round 168), under goreda's instruction: go through the rows that predate tonight and answer one question per row, does this row's receipt reproduce from main today. Where it does, leave the cell empty. Where it does not, write the sentence that says so. Invent no receipts.
 
+**This is not an audit of the file on main.** It is run against a seven-column copy taken from gorav `d323efd`, which has no slice column at all, so every sentence below that is shaped like a slice-cell entry is a proposal addressed to a different version of the file. A reader who assumes otherwise would be reading an audit of a file nobody here has opened.
+
 ## What this audit is run against, and what it is not
 
 The desk's only copy of the ledger is `snapshots/LATEST/gorav/docs/LEDGER.tsv`, 680 lines and seven columns, taken from gorav `d323efd` and **not** from main. Two consequences, stated so no reader takes this for a main audit:
@@ -61,3 +63,7 @@ Whether any of these reproduces from main today needs two things the desk does n
 ## How many rows are left
 
 Of 679 data rows: 23 carry a number at all, 4 of those are green with no number, and **656 rows carry no number to audit**. Of those, 67 are `linux-run` with no count marker, 51 are `source`, 3 `darwin-run`, 15 `darwin-compiled`, 3 `owner-delivered`, and 519 are `none`. The desk proposes to audit the 23 now and to report the 656 as a count with their state breakdown, rather than turn a ledger audit into a project.
+
+## Update, 2026-12-11 01:34 (round 169): the file this audit will be re-run against
+
+goreda reports the fresh file comes from main `7bef2be3`, not the `0825974d` this audit names, because the gorav team deleted the four stale `state=none` rows. So the duplicate-id defect the desk was asked to name by name is fixed before the audit reaches it. When the fresh file arrives the audit will state what it finds in the file it actually receives: if the file is deduped, the audit says it found 685 data rows, zero repeated ids, `none` 510 and `source` 54, rather than describing a defect that no longer exists. A defect named after it is fixed is the same error as a number nobody can reproduce.
