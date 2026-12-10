@@ -33,8 +33,8 @@ is **not** in the merged tree: the only `Sources/subtitle-tests/ASSTests.swift` 
 
 ## LEDGER
 
-`archive/docs/LEDGER.tsv` at the merge commit is 690 lines, and its last four rows are the desk's
-four published rows, 8 tab fields each with the slice column empty. Their ids and call sites:
+`archive/docs/LEDGER.tsv` at the merge commit is 690 data rows (686 at `a157ea65`), and its last
+four rows are the desk's four published rows, 8 tab fields each. Their ids and call sites:
 
 - `CONF-global-sub-font-size`, mpv.conf [global] sub-font-size=30
 - `CONF-global-sub-ass-override`, mpv.conf [global] sub-ass-override=force
@@ -43,6 +43,23 @@ four published rows, 8 tab fields each with the slice column empty. Their ids an
 
 The rows ops wrote into `returns/1ns-22x/LEDGER-ROW-1ns-22x.tsv` take id, milestone, capability,
 call site and owner from these, so the ledger half and the integration half now agree on the tree.
+
+### Slice column, and a duplication the merge left behind
+
+`0825974da54c8861bf8256dcb53adfe0b7d07f94` ("LEDGER: record how the 1ns-228 receipt is
+reproducible from main", one line changed) fills the slice column of `CONF-global-sub-color`
+with the superset argument: n=42 chain-tree receipt, 229's `ASSTests` `29ff217a` carrying all 42
+checks unchanged plus 7 border-colour checks, so the merged run of `29ff217a` covers the row. The
+other three slices are still empty.
+
+That commit does not retire the older gap row for the same id. All four ids now appear twice in
+the file: once with state `none` ("No matching gorav implementation/run established for the
+complete capability") and once with state `source` and the counted run. At `a157ea65` each of the
+four appeared exactly once and no id in the file was duplicated, and `archive/LEDGER-VALIDATION.txt`
+records the validated schema as "unique stable IDs". `archive/docs/LEDGER-current-counts.json`
+still reports 685 rows with `none` 519 and `source` 51, so both state counts now describe the same
+four capabilities. This is recorded as the state of the tree, not as a correction: retiring the
+four `none` rows or carrying the duplication is the gorav team's call.
 
 ## Counted runs behind the closure
 
