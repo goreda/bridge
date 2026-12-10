@@ -1,0 +1,103 @@
+# in2-172 run log v2 (round 112c re-base) - Linux Swift 6.0.3
+# 2026-12-10 08:54 UTC tree: bridge-published vendored gorav package (Packages/gorav) with the card PRODUCT file changed and the TEST file rebased onto the gorav-main tip copy published in packets/dia-20261210-1150/in2-172/files/ at round 112c
+$ swift run --scratch-path /tmp/work/sub-scratch subtitle-track-tests
+warning: 'tree': Invalid Exclude '/tmp/work/in2-172/tree/Tests/VTPublicProducer/run-portable.sh': File not found.
+warning: 'tree': Invalid Exclude '/tmp/work/in2-172/tree/Tests/VTProducer/run-portable.sh': File not found.
+warning: 'tree': Invalid Exclude '/tmp/work/in2-172/tree/Sources/dovi-hdrtest/gen_ref_fields.py': File not found.
+warning: 'tree': found 1 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-172/tree/Sources/timing-ledger-tests/ClockScenarioReplay.swift
+warning: 'tree': found 4 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-172/tree/Sources/subtitle-tests/SubtitleTrackTests.swift
+    /tmp/work/in2-172/tree/Sources/subtitle-tests/SubtitlePlanTests.swift
+    /tmp/work/in2-172/tree/Sources/subtitle-tests/ASSTests.swift
+    /tmp/work/in2-172/tree/Sources/subtitle-tests/SubtitleControllerTests.swift
+warning: 'tree': found 4 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-172/tree/Sources/subtitle-tests/SubtitleTrackTests.swift
+    /tmp/work/in2-172/tree/Sources/subtitle-tests/SubtitlePlanTests.swift
+    /tmp/work/in2-172/tree/Sources/subtitle-tests/SRTTests.swift
+    /tmp/work/in2-172/tree/Sources/subtitle-tests/SubtitleControllerTests.swift
+warning: 'tree': found 4 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-172/tree/Sources/subtitle-tests/SubtitlePlanTests.swift
+    /tmp/work/in2-172/tree/Sources/subtitle-tests/SRTTests.swift
+    /tmp/work/in2-172/tree/Sources/subtitle-tests/ASSTests.swift
+    /tmp/work/in2-172/tree/Sources/subtitle-tests/SubtitleControllerTests.swift
+warning: 'tree': found 4 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-172/tree/Sources/subtitle-tests/SubtitleTrackTests.swift
+    /tmp/work/in2-172/tree/Sources/subtitle-tests/SRTTests.swift
+    /tmp/work/in2-172/tree/Sources/subtitle-tests/ASSTests.swift
+    /tmp/work/in2-172/tree/Sources/subtitle-tests/SubtitleControllerTests.swift
+warning: 'tree': found 4 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-172/tree/Sources/subtitle-tests/SubtitleTrackTests.swift
+    /tmp/work/in2-172/tree/Sources/subtitle-tests/SubtitlePlanTests.swift
+    /tmp/work/in2-172/tree/Sources/subtitle-tests/SRTTests.swift
+    /tmp/work/in2-172/tree/Sources/subtitle-tests/ASSTests.swift
+warning: 'tree': found 2 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-172/tree/Sources/live-control-tests/lua-reference/run-live-control.lua
+    /tmp/work/in2-172/tree/Sources/live-control-tests/lua-reference/vendor/photon-live-control.lua
+warning: 'tree': found 1 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-172/tree/Sources/GorAVMetalPresenter/core/RenderGraph.swift
+[0/1] Planning build
+Building for debugging...
+[0/3] Write swift-version-411BFFA3241C6A41.txt
+[0/3] Write sources
+[3/4] Emitting module GorAVSubtitles
+[4/17] Compiling GorAVSubtitles ASSParser.swift
+[5/17] Compiling GorAVSubtitles SRTParser.swift
+[6/17] Compiling GorAVSubtitles SubtitleAutoLoad.swift
+[7/17] Compiling GorAVSubtitles SubtitleController.swift
+[8/17] Compiling GorAVSubtitles SubtitleCue.swift
+[9/17] Compiling GorAVSubtitles SubtitleCueDelivery.swift
+[10/17] Compiling GorAVSubtitles SubtitleCueOutput.swift
+[11/17] Compiling GorAVSubtitles SubtitlePlan.swift
+[12/17] Compiling GorAVSubtitles SubtitleSchedule.swift
+[13/17] Compiling GorAVSubtitles SubtitleSidecarSession.swift
+[14/17] Compiling GorAVSubtitles SubtitleTrack.swift
+[15/17] Compiling GorAVSubtitles SubtitleTypography.swift
+[16/17] Compiling GorAVSubtitles VTTParser.swift
+[17/22] Write sources
+[19/23] Emitting module subtitle_track_tests
+[20/24] Compiling subtitle_track_tests SubtitleTrackTests.swift
+[21/25] Wrapping AST for GorAVSubtitles for debugging
+[22/25] Wrapping AST for subtitle-track-tests for debugging
+[23/25] Write Objects.LinkFileList
+[24/25] Linking subtitle-track-tests
+Build of product 'subtitle-track-tests' complete! (3.41s)
+PASS: load .srt -> 2 cues
+PASS: srt load carries no PlayRes
+PASS: srt cue times
+PASS: load .ass -> 1 cue + 1 style
+PASS: ass load carries PlayRes through loader
+PASS: ass \N -> break
+PASS: ass override surfaced UNSUPPORTED
+FAIL: load .vtt -> 2 cues
+FAIL: vtt cue times
+FAIL: vtt load carries no ASS data
+PASS: bad vtt refused (typed VTTError, not silent)
+FAIL: autoload discovers .vtt sidecars
+PASS: unknown ext refused
+PASS: missing file refused
+PASS: clean schedule no issues
+PASS: before first cue -> nil
+PASS: inside first cue
+PASS: end is exclusive
+PASS: gap between cues -> nil
+PASS: inside second cue
+PASS: after last cue -> nil
+PASS: out-of-order flagged
+PASS: overlap flagged (non-adjacent earlier cue)
+PASS: overlap -> latest-starting cue wins
+PASS: unordered input: latest-starting wins
+PASS: non-adjacent overlap flagged
+PASS: adjacent overlap still flagged
+PASS: loader carries skippedStyles [GorAVSubtitles.ASSParser.SkippedStyle(line: 3, reason: "bad colour")]
+PASS: loader: bad style not adopted
+PASS: 172 at 720 one scaled pixel is one pixel
+PASS: 172 at 1080 margins scale with window height (x1.5)
+PASS: 172 larger sub-margin-x shrinks the safe width only
+PASS: 172 larger sub-margin-y shrinks the safe height only
+PASS: 172 invalid window refused
+PASS: 172 negative or non-finite margin refused, not clamped
+PASS: 172 margins consuming the window refuse, never a zero safe area
+PASS: 172 block placed at position 1.0 lands at the moved safe bottom
+FAILURES=4
+run exit: 1

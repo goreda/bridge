@@ -1,0 +1,4 @@
+in2-170 return (H-0960 12:11, page sha256 13be357a7b77dc6e5171fdac64400bc416dc4f403fb12c7b1d8ed633212c5705, equals the page entry).
+Inner SHA256SUMS verified by the desk, all listed files OK. Files: DESK-NOTE.txt, REPORT.md, SHA256SUMS, SubtitleCueOutput.swift, main.swift, run-snapshot.log, run-v2.log.
+
+v2 does NOT compile: cue-output-tests/main.swift:318 cannot find SubtitlePacketSequencer, :367 cannot find EmbeddedCueSession, :379 cannot find EmbeddedCuePortChecks. The v1 snapshot run is 157/157 green. The lab labels it NOT RUN TO GREEN. Desk: REVISE. The host that ships with the archive must compile against the tree it ships with; a host naming symbols the tree does not have cannot evidence anything.
