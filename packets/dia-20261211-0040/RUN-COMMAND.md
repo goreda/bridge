@@ -41,6 +41,7 @@ LD_LIBRARY_PATH=.build ./.build/<card>-tests
 ## Two rules about the base run
 
 1. A card whose test is meant to catch a defect gets a base run first, on the untouched file, so the test is seen failing before the change. A test that is green on the base proves nothing. 222 and 224 run in separate trees because both change `SubtitleTypography.swift`.
-2. If the base run does not compile because the card's new API does not exist there, that is the red, and it is stated as exactly that: "base: does not compile, `<symbol>` absent from `<file>` sha256 `<sha>`". If the base run does not compile for any other reason (wrong file in the module glob, wrong runner shape), it proves nothing and the card is not finished.
+2. **The base run pairs the card's test with the base product. Never the base test with the base product.** The card's test file is the one that must be seen failing; the base test file ships for reference only, and a green on the base test proves nothing. Name both files with their sha256 in every run line, so no run can be read either way.
+3. If the base run does not compile because the card's new API does not exist there, that is the red, and it is stated as exactly that: "base: does not compile, `<symbol>` absent from `<file>` sha256 `<sha>`". If the base run does not compile for any other reason (wrong file in the module glob, wrong runner shape, the base test instead of the card's test), it proves nothing and the card is not finished.
 
 The desk does not run Swift and never claims it did; these lines exist so ops and the lab run the same command, and so the next batch does not rebuild the invocation from scratch.
