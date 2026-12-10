@@ -2,10 +2,11 @@
 
 Every card carries: full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold. Issued under blocks dia-20261209-0040 and dia-20261210-0045. Capacity: 8 open cards per lab at all times; the desk refills every round. Allowed kinds: gorav slice with its call site, test port into an existing gorav test target, M1b and M1c pure modules with their gorav caller. Not allowed: plan cards, options tables, decision sheets, comment-only fix cards, check-of-a-check cards.
 
-## Open cards (0 of 8; no honest card, parent 04:04)
+## Open cards (1 of 8; block dia-20261210-0100 B4, cut 2026-12-10 09:53)
 
 | Rank | Row | What | Packet |
 | --- | --- | --- | --- |
+| 1 | 1ns-200 | Triage of the 17 caller-less in2 returns, read-only: one row per return with the module and its path on the delivery branch, whether gorav main has a caller today (file:line or `none`), the D3/D6/D9 daily-path status (subtitle text, hls, audio-only), and a proposed decision: `call site` (the file the architect names), `park` with a decision number and reason, or `dropped` with the commit that invalidated it. gor-caller rows go under a separate heading. No code, no patch. | packets/dia-20261210-0100/1ns-200/TASK.md |
 
 Returned and decided: 1ns-192..195, 197..199 (returns/DESK-DECISIONS-20261210-0400.md). 1ns-196 never opened (grain hold), withdrawn. Remaining harness candidates need FFmpeg headers or are held (DVRPUL3Bridge, DVRPUSideData, FrameObservation, L3AVCoordinator, PhotonGrain*); no card until a real input exists.
 
