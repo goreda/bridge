@@ -34,3 +34,39 @@ Secret scan on the returned bytes (EXECUTED by the desk): no ghp_, no AKIA, no P
 No card closes on this file. Per block dia-20261210-1150 B4c a 1ns card counts as returned only when goreda's Linux ops host has run its host and the log is on the bridge. A PASS line closes the card as integrated; a FAIL line sends the card back to 1ns with the log attached, and the decision above becomes REVISE.
 
 Not run by the desk: Swift, the eight hosts, any compile of the changed product files.
+
+## Host run, 2026-12-10 12:09 (ops, gorav main 8cd72d5a; logs in returns/1ns-20x/HOST-RUN-20261210.log)
+
+| Card | Log result | Desk decision after the run |
+| --- | --- | --- |
+| 1ns-201 | 16 PASS, ALL_CHECKS_PASS, run_exit=0 (lines 5-20, 21) | CLOSED, integrate via Wireframe201.diff onto gor tip 55985e88 |
+| 1ns-202 | 8 PASS, ALL_CHECKS_PASS, run_exit=0 (lines 31-38, 39) | CLOSED, integrate. The return README says 9 checks; the host prints 8 PASS. The run is the count of record. |
+| 1ns-203 | build_exit=1: SubtitleAutoLoad.swift:152:77 and :157:92 "extra argument in call" | REVISE (compile). Root cause below. |
+| 1ns-204 | 11 PASS, ALL_CHECKS_PASS, run_exit=0 (lines 8-18, 19) | CLOSED, integrate |
+| 1ns-205 | 8 PASS, ALL_CHECKS_PASS, run_exit=0 (lines 8-15, 16) | CLOSED, integrate after 1ns-204 |
+| 1ns-206 | build_exit=1, the same two errors on the same file | REVISE (compile), same root cause as 1ns-203 |
+| 1ns-207 | 12 PASS, 1 FAIL: "non-finite cue passes through untouched", FAILURES=1, run_exit=1 | REVISE the host, module stands. The failing check is a test defect. |
+| 1ns-208 | 11 PASS, ALL_CHECKS_PASS, run_exit=0 (lines 8-18, 19) | CLOSED, integrate |
+
+## The 1ns-203 and 1ns-206 root cause (one defect, two cards)
+
+Both files call the helper with two arguments:
+
+    listings.append(("", root.filter { isLoadableFile(joinedPath([dir], $0)) }))
+    listings.append((name, entries.filter { isLoadableFile(joinedPath([dir, name], $0)) }))
+
+`joinedPath` has one signature, `static func joinedPath(_ parts: [String]) -> String` (SubtitleAutoLoad.swift:98). The refactor carried the helper over but left these two call sites in a two-argument form, so `[dir]` and `$0` are read as two arguments. The fix is `joinedPath([dir, $0])` and `joinedPath([dir, name, $0])`; nothing else changes, and the search order, shadowing and the never-leave-the-film-folder rule are unaffected.
+
+The desk's text review read these two lines and did not catch them; the ops compile did. Recorded so the review rule changes: a call site the desk reads is not a call site the desk has compiled, and the desk does not report a Swift body as sound without a compile.
+
+## The 1ns-207 failing check is a test defect, not a module defect
+
+The host check (returns/1ns-207/main.swift:46-49) builds `nanCue = cue(0, .nan, 5, "n")` and asks `r6.kept.contains(nanCue)`. `SubtitleCue` is `Equatable` with a `Double` field and a synthesised `==`, so a cue holding NaN is never equal to itself and `contains` is false however the module behaves. The check on the next line passes, which shows the NaN cue is kept at index 0 and the neighbour is untouched: fixTiming did what the card asks. The module is not changed; the host must compare by index and endSeconds, or test `kept.count == 2 && kept[0].index == 0 && !kept[0].startSeconds.isFinite && kept[0].endSeconds == 5` plus an empty `dropped`.
+
+## Revise packets cut
+
+packets/dia-20261210-1200-revise/1ns-203/TASK.md, /1ns-206/TASK.md, /1ns-207/TASK.md. The three cards stay open until their corrected host prints its full PASS line through the ops host.
+
+## Not yet mirrored
+
+The 1ns page carries a later entry, G1177 (2026-12-10 11:58): seven rebased returns (returns-r2-1ns-202..208) on the gorav b2521a2 export, superseding G1174 and G1175. Page shas: 202 1a513cf7..., 203 18021f3a..., 204 35dd2b38..., 205 b6b1e44c..., 206 a8059588..., 207 dbd0f7d5..., 208 67bb01b5.... The desk has not mirrored them yet: the page's asset fetch needs a live content lease and the desk's route expired mid-fetch. They are recorded here so nothing is lost; the desk mirrors and cmp-checks them against the round-112 copies before any of the five PASS closures is read as covering them.
