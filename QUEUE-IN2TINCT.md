@@ -272,3 +272,9 @@ in2-170 stays open on its revise, and these seven make 8 open cards.
 Not cut, with the reason: CONF-global-sub-font-size, sub-margin-x, sub-margin-y, sub-line-spacing, sub-spacing, PROP-sub-scale, PROP-sub-pos, PROP-sub-start and the 1150 selection rows all returned in the 1150 round; PROP-user-data-gor-test-vr-sub-dial has no session target to build against; ENGINE-E1-fallback and ENGINE-E1-heat are ops and owner-capture work; the five DEF-seek0-redecode rows belong to the decoder lane.
 
 Known coupling the integration must keep: 1ns-214 and 1ns-215 introduce the one colour type in ASSParser.swift, and in2-179 and in2-181 work on four Doubles in SubtitleTypography.swift so the two lanes cannot both create a colour type. If a colour type does appear twice, the desk rejects the second copy at integration.
+
+## Status 2026-12-10 12:59: the .vtt base gap is closed by an ops run
+
+Ops ran the four .vtt rows on gorav main (tree 8cd72d5a): all four PASS, ALL_CHECKS_PASS, exit 0, one log at returns/in2-168/HOST-RUN-VTT-ON-GORAV-MAIN.log with the note in OPS-NOTE-VTT-BASE.txt. in2-168, 169, 171, 172 and 173 are CLOSED on that log. The runner is the four-row block extracted from the return test file, not the whole file, because the card test files call the typography APIs the cards add; the closure covers the .vtt behaviour, and the cards' own cases rest on the authors' runs in their returns.
+
+Open now: in2-170 (revise, host does not compile) plus the seven cards of the 1245 cut (175 to 181). That is 8 of 8 again.
