@@ -18,3 +18,5 @@ Rules: geometry only. No AppKit in the new code, no change to the five layer swi
 Destination: goreda integrates onto the delivery branch, except returns for files under Packages/gorav, which go to team 2 / goreda-gorav and land on goreda/gorav main; the delivery branch gets them only through a later vendor refresh.
 
 Return: returns/1ns-201/ with the whole changed file, the diff, the host, and a note naming every line number as desk-copy or tip.
+
+Correction 2026-12-10 12:15 (desk, from the ops run): the host prints 16 PASS checks, not 15. Evidence: returns/1ns-201/HOST-RUN-20261210.log lines 5-20, ALL_CHECKS_PASS at line 21, run_exit=0.

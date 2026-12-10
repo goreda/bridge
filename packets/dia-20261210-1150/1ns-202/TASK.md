@@ -16,3 +16,5 @@ Rules: touch only `Sources/GorAVSubtitles/SubtitleAutoLoad.swift` and the host y
 Destination: goreda integrates onto the delivery branch, except returns for files under Packages/gorav, which go to team 2 / goreda-gorav and land on goreda/gorav main; the delivery branch gets them only through a later vendor refresh.
 
 Return: returns/1ns-202/ with the whole changed file, the test or host, the run log (or the NOT_RUN line with its prerequisite), and every claim labelled EXECUTED or NOT_RUN. Platform: Linux.
+
+Correction 2026-12-10 12:15 (desk, from the ops run): the host prints 8 PASS checks, not 9. The return README says 9; the run is the count of record. Evidence: returns/1ns-202/HOST-RUN-20261210.log lines 31-38, ALL_CHECKS_PASS at line 39, run_exit=0.
