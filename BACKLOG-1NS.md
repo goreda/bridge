@@ -197,3 +197,21 @@ The same snapshot does hold M1 work, in the audio and launch families. Ten M1 ro
 | 10 | `PROP-user-data-gor-test-vr-sub-dial` | design order | no user-data surface in the module; a test hook is not product work until someone decides where the dial lives | needs an owner decision |
 
 Rows deliberately outside this list, with the reason: the 57 `M2` video/render rows (`PROP-video-params*`, `-video-out-params*`, `-video-dec-params*`, `PROP-scale`, `PROP-cscale`, `PROP-hwdec`, `PROP-video-format`, `-frame-info`, `-video-osd`, `PROP-current-tracks-video*`, `PROP-current-window-scale`, `PROP-osd-scale-by-window`, `PROP-playback-abort`) are real work and the seams are real (`HostTransform.swift` `VideoRect`/`EffectiveVideoGeometry`/`effectiveVideoRect`, `FrameUniformABI.swift`, `AspectFit.swift`, `RendererTargetSize.swift`), but a card on them is an M2 card. That needs one decision from goreda: either block C's "one M1 gate row" widens to "one gate row, M1 or M2", or those rows wait until the M1 set runs out. The desk's default, if nobody says otherwise, is to leave them as M2 rows and not cut them, because the block's wording is specific and the desk does not widen its own mandate. `ENGINE-E1-fallback` and `ENGINE-E1-heat` are measurement programmes, not module cards. `CONF-global-blend-subtitles` needs a decision on whether the blend lands in `MetalRenderer.swift` (154 KB, too large for a 2-4 hour card) or in a new seam.
+
+## Round 180 (2026-12-11 03:00): M2 is open, three video cards cut, three rows leave the backlog
+
+goreda's four answers, applied.
+
+**M2 rows may be cards** (DESK-RULES 16), with two conditions: the header names the milestone beside the blob sha256, and a row whose meaning is still being argued stays out. M3 and M4 stay out entirely.
+
+Cut from `HostTransform.swift` sha256 `7d9e3f3f...`, all three chained on the same file and each header naming M2:
+
+- **1ns-247 `PROP-video-params-w` + `PROP-video-params-h`**: the presented frame size as a typed reading with `.nonPositiveDimension(field:value:)`, no clamp, no invented maximum. n=7.
+- **1ns-248 `PROP-video-params-aspect`**: the ratio with the dimensions it came from, a zero dimension refused rather than becoming `+inf`. n=6, chained on 247.
+- **1ns-249 `PROP-video-out-params-w` + `PROP-video-out-params-h`**: the drawable size, refusing with its own field names so a reader is not sent to the wrong parameter. n=6, chained on 247.
+
+**`CONF-global-blend-subtitles` is a design order** (DESK-RULES 17): it needs `MetalRenderer.swift`, 154 KB, which is not a card that is too big but a row with no seam. The smallest seam that could carry it: a blend-mode value and its refusal in the module's existing style surface, with the renderer consuming it, rather than a change inside the renderer. Nothing smaller suggests itself yet because the module carries no blend field at all, so the design order is to decide where that field lives.
+
+**`CONF-global-embeddedfonts` and `PROP-user-data-gor-test-vr-sub-dial` are off this backlog** (DESK-RULES 18): they are gor's UI and config layer, not gorav. Not parked as orders, removed, with the reason kept here so nobody re-adds them without reading it.
+
+Remaining ranked cards after this round: 1ns-241 `PROP-secondary-sid`, 1ns-242 `LAUNCH-sub-visibility`, 1ns-243 `LAUNCH-volume` (chained on 239), 1ns-244 `LAUNCH-pause`, 1ns-245 `CONF-global-slang`, 1ns-246 `LAUNCH-sub-scale`, plus the rest of the M2 video set that `HostTransform`, `FrameUniformABI`, `AspectFit` and `RendererTargetSize` can carry.

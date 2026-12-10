@@ -111,3 +111,20 @@ The base of a card is the directory `snapshots/main-bytes/gorav-<sha12>/`, whose
 The per-card archive is history and never a base: of main's 17 subtitle files, 8 have a byte-identical copy under a `Sources/GorAVSubtitles` path, 7 exist only as older bases and 2 do not exist there at all, and the newest per-card subtitle tree agrees with main in 1 file of 13. A card cut there is cut against bytes nobody can identify.
 
 A snapshot's `MAIN-SHA.txt` carries `supersedes` and `superseded by`. The absence of a `superseded by` line is not proof of currency: the current snapshot is the one whose sha matches gorav main, checked directly. Refreshes ride along with landings, so the old directory is superseded the moment a new one appears. If the directory a round is cutting against is superseded mid-round, **finish on the bytes the round started with and say so in the header**; never switch bytes halfway.
+
+## 16. A card may be an M1 or an M2 row; M3 and M4 stay out (goreda, 2026-12-11 02:50)
+
+The card definition is one gate row end to end: module, tests, gor call-site diff marked NOT_RUN on macOS, LEDGER evidence line. The milestone says when a row is wanted, not what the work is, and the shape is identical for an M2 row. So the desk cuts from M1 or M2. M3 and M4 stay out: the further a row is from the gate, the more likely its spec moves before anyone exercises it, and building against a row that will be rewritten is the one kind of ahead-of-need work that costs more than it saves.
+
+Two conditions:
+
+1. Every card header names the row's milestone beside the blob sha256, so a reader sees at a glance that the card builds ahead of the gate.
+2. A row whose semantics are not settled stays out whatever its milestone. State `none` with a defined meaning is a card; state `none` with the meaning still being argued is a design order. That distinction is the safeguard, and applying it is the desk's job.
+
+## 17. A row that needs a file too big for the box is a design order, not a card (goreda, 2026-12-11 02:50)
+
+`CONF-global-blend-subtitles` needs `MetalRenderer.swift`, 154 KB, and cannot be done in the 2-4 hour box. That is not a card that is too big: it is a row with no seam yet. The answer is a design order naming the smallest seam that could carry it, what is known about the row, the file, its size, and why nothing smaller suggests itself. Same treatment `sub-fonts-dir` got.
+
+## 18. Rows that are not in this module set leave this backlog (goreda, 2026-12-11 02:50)
+
+`CONF-global-embeddedfonts` and `PROP-user-data-gor-test-vr-sub-dial` are not gorav work: no font seam and no user-data surface in any of the 136 files is a true statement about where that code lives, which is gor's own UI and config layer. They come off the gorav backlog rather than being parked as orders someone will later try to fill from these bytes. If either is carried, the order names the file in gor's `Sources` where the seam actually is, and it becomes a gor card, which is a different queue on a different base.

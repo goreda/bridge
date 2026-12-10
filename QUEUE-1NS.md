@@ -591,3 +591,19 @@ The M1 work in the same snapshot is the audio and launch families, and two cards
 Eight more M1 rows are ranked in `BACKLOG-1NS.md` with their seam and status: four need nothing, one chains on 239, two need an owner decision, and one (`CONF-global-blend-subtitles`) needs a decision on where the blend lands.
 
 **waiting on:** goreda's decision on whether an M2 row may be a card (57 rows sit behind it); 1ns-236's return (two subtitle cards); 1ns-233's typography chain (three rows); in2 185-190 unread.
+
+## Round 180, 2026-12-11 03:00 +03: M2 opened, three video cards cut, three rows leave the backlog
+
+**Round header.** Base of this patch: **`f96a16e`, our origin/main**, which carries round 179; this patch carries round 180 only. Deleted lines: **0**, 511 additions over 17 files. Cards cut against `snapshots/main-bytes/gorav-0c01c0c7/`, gorav main `0c01c0c7`.
+
+goreda's four answers are in the record rather than in a message: M2 rows may be cards with the milestone named in the header and the semantics test applied (`DESK-RULES.md` 16), a row needing a file too big for the box is a design order naming the smallest seam (17), and rows that live in gor's own UI and config layer leave this backlog instead of being parked (18).
+
+Three cards cut, all on `HostTransform.swift` sha256 `7d9e3f3f...`, each header naming the row milestone M2 beside the blob sha256:
+
+- **1ns-247 `PROP-video-params-w` + `-h`**, n=7, base red naming `frameSize`/`FrameSize`/`VideoGeometryRefusal`.
+- **1ns-248 `PROP-video-params-aspect`**, n=6, chained on 247, base red naming `frameAspect`/`FrameAspect`.
+- **1ns-249 `PROP-video-out-params-w` + `-h`**, n=6, chained on 247, base red naming `drawableSize`/`DrawableSize`.
+
+`CONF-global-blend-subtitles` became a design order with the smallest seam named; `CONF-global-embeddedfonts` and the user-data dial left the backlog as gor-layer rows, not gorav ones.
+
+**waiting on:** 1ns-236's return (two subtitle cards), 1ns-233's typography chain (three rows), the lab's counted returns for 237 to 249, in2 185-190 unread.
