@@ -215,3 +215,11 @@ Cut from `HostTransform.swift` sha256 `7d9e3f3f...`, all three chained on the sa
 **`CONF-global-embeddedfonts` and `PROP-user-data-gor-test-vr-sub-dial` are off this backlog** (DESK-RULES 18): they are gor's UI and config layer, not gorav. Not parked as orders, removed, with the reason kept here so nobody re-adds them without reading it.
 
 Remaining ranked cards after this round: 1ns-241 `PROP-secondary-sid`, 1ns-242 `LAUNCH-sub-visibility`, 1ns-243 `LAUNCH-volume` (chained on 239), 1ns-244 `LAUNCH-pause`, 1ns-245 `CONF-global-slang`, 1ns-246 `LAUNCH-sub-scale`, plus the rest of the M2 video set that `HostTransform`, `FrameUniformABI`, `AspectFit` and `RendererTargetSize` can carry.
+
+## Round 181 (2026-12-11 03:20): two more cut, and LAUNCH-sub-scale demoted on evidence
+
+- **`PROP-secondary-sid` cut as 1ns-250** against `SubtitleSidecarPlan.swift` sha256 `8f387a6b...`, 207 lines, M1. The plan already had `SubtitleSidecarSlot.secondary` for the load ledger but `select` returns a bare candidate, so no reading could say which slot a pick belongs to; the card adds the selection record and resolves through `select` rather than beside it.
+- **`LAUNCH-volume` cut as 1ns-251** against `EmbeddedVolumeState.swift` sha256 `e95c97ab...`, M1, chained on 1ns-239. `LaunchAudioState` already types the request at :191 and validates through `isValidLevel`; the missing piece is the reading that says what level is in force at start, with an out-of-range request refused rather than clamped.
+- **`LAUNCH-sub-scale` is a design order, not a card**: `SubtitleSizePreference` does not exist in any of the 136 files (grep over the whole snapshot returns nothing), so the reference in the launch option is gor's own literal. Until someone names where the launch scale value lives, a card here would invent a type gor already has somewhere else.
+
+Remaining ranked and unblocked: `LAUNCH-sub-visibility` (`SubtitleController.swift` `435ebcf6...`), `LAUNCH-pause` (`ChromeStateModel.pauseTransition` :293), `CONF-global-slang` (ordered language preference over `AudioTrackPlan`'s matching), plus the M2 video set on `HostTransform.swift` (three cards cut), `FrameUniformABI.swift`, `AspectFit.swift` and `RendererTargetSize.swift`.

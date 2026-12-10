@@ -1,6 +1,6 @@
 # STATE
 
-labs: 1ns 2.3% / in2 not measured budget, 16 returns, 2 lines in product
+labs: 1ns 2.3% / in2 not measured budget, 16 returns, 2 lines in product. Intake is down: nine returns (1ns-227 v2, 1ns-230 to 236, in2-185 to 187 r2) are not in `returns/` because the desk's only reader was the lab pages and they stopped rendering at 13:30, so no new return has been counted since; the fix is the repository path in `docs/bridge/RETURN-PATH.md` and it needs a write-access decision above the desk
 
 2026-12-11 00:05, from both labs' channels and the desk's own records.
 
