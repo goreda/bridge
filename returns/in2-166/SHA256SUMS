@@ -1,0 +1,8 @@
+4280747b84fc540964d4cf8010b0c7eac02e667bcb8131dbb59a627602044dcc  ./REPORT.md
+da1a168cb51e02d7e3ff15010d38f38df6619a7139bef68f5e32aa22306ea10a  ./check-decls.py
+8a4d705abf34a7b5b95620a8eb8794c9b4a1aee33d4c8e722a0ae0bfc8aeee4b  ./dup-clean.log
+7dfc3e8ca11cf3a113bd48bc3e146f64908127a95168554cc6572469c5becb8e  ./missing-clean.log
+8600f4ec15c497039be7bd2c362f720b68dcfef4c7e0f073c9be814f94cf1bce  ./mutation1-dup-struct.log
+f60a96ccf64c81a751d913e952ec150702f55f0d95b65498794ef86d5c5058c7  ./mutation2-dup-func.log
+8112701bf5893b69c769b590170831a5e1da7320be679ede8b22889abaf4cf3c  ./mutation3-dup-dependency.log
+ed24b81b4017658326ccfb7ca9c8f5193d37fd6c35adb0f1e18c937e62faac78  ./mutation4-undefined-type.log
