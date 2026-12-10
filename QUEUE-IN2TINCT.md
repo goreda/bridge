@@ -2,6 +2,15 @@
 
 Every card carries: full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold. Issued under blocks dia-20261209-0040 and dia-20261210-0045. Capacity: 8 open cards per lab at all times; the desk refills every round (B3 replaces the 3-card cap, the 5-returns-without-caller stop, the 12-09 16:16 no-cards order and C9 as a card stopper). Caller cards go first. Not allowed: plan cards, options tables, decision sheets, comment-only fix cards, check-of-a-check cards. Done-when of a caller card: Linux swift build of the target that holds the call site, its tests, and the call site file:line named. A return whose caller is macOS-only goes to team 2 as the call site file:line plus a patch file.
 
+## Status 2026-12-10 12:45: the 1150 cut has returned
+
+All eight cards of the 1150 cut came back between 11:50 and 12:23 (H-0957 to H-0963; in2-174 has not landed yet). Decisions are in returns/DESK-DECISIONS-IN2-20261210-1245.md, mirrors in returns/in2-167..173.
+
+Decided INTEGRATE: in2-167 (hosttransform-tests 50/50), in2-168, in2-169, in2-171, in2-172, in2-173 (each with its card cases passing and the same four main-.vtt rows failing on a tree that has no vtt; those close on an ops run against gorav main).
+OPEN on a revise: in2-170, whose v2 host names SubtitlePacketSequencer, EmbeddedCueSession and EmbeddedCuePortChecks, none of which the shipped tree has, so it does not compile.
+
+So the lab has one open card and the 8 of 8 rule needs a fresh cut of seven. The next cut comes from the remaining M1 none rows (32 of 39 unused), then the 11 source rows, one row per card, macOS rows to team 2. Nothing is filled with a record or a review card to make the count.
+
 ## Open cards (8 of 8; block dia-20261210-1150 B4, cut 2026-12-10 11:45; round 112)
 
 | Rank | Row | What | Packet |
