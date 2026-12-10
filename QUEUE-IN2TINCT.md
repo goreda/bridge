@@ -95,7 +95,7 @@ Returned 16:31 to 17:38 (H-0816..H-0833: in2-25..40): decided, see returns/DESK-
 
 Returned 15:30..16:15 (H-0809..H-0815: in2-18..24): all decided INTEGRATE by the desk, see returns/DESK-DECISIONS-20261207-1630.md.
 
-Cap from block dia-20261207-2335 item 9: at most 3 open in2 packets; no new in2 packet while more than 5 in2 returns sit on the delivery branch without a caller. in2-4 (One Euro) and in2-5/in2-6 are issued earlier; their returns are handled by the desk, not re-queued here. Open 199eb cards 21..40 stay in QUEUE.md at lower rank.
+Cap DELETED 2026-12-11 00:05 (block dia-20261210-2355 D, applied to in2 by 2355-add J): the cap of 3 open in2 packets is gone. in2 runs 9 open cards, the owner floor of 2026-12-10 13:17; 3 is the WIP limit, not the queue. A finished card pulls the next row from `BACKLOG-IN2TINCT.md` without asking the desk. in2-4 (One Euro) and in2-5/in2-6 are issued earlier; their returns are handled by the desk, not re-queued here. Open 199eb cards 21..40 stay in QUEUE.md at lower rank.
 
 ## History from here down
 
@@ -294,3 +294,52 @@ Open: in2-170, in2-174, in2-176, in2-177, in2-178, in2-179, in2-180, in2-181 = 8
 | 9 | in2-182 | `scripts/check-decls.py`: whole-tree declaration check, DUP and MISSING modes, report mode first, four mutation fixtures, secret scan pasted with exit codes | packets/dia-20261210-1315/in2-182/TASK.md |
 
 This card is LIGHT: it touches no Swift source, so Linux is enough and no macOS run is asked for. Open count with it: 9. Owner decision 2026-12-10 13:17: the 8 of 8 rule is a floor, not a ceiling, and no real product card is parked to make a count. in2 runs 9 open cards.
+
+## 2026-12-10 14:20: returns 176-182 processed
+
+Seven archives downloaded from the page, every sha256 compared with its entry, inner sums verified. 176-181 INTEGRATE (product, vendored-tree runs ALL_CHECKS_PASS; 181's four FAILs are the vtt base gap). 182 INTEGRATE the tool with one revise: the summary line must print `PASS: 0 unresolved | DUP 120 targets | MISSING 63 built, 57 not built, root CFFmpeg`, because a PASS printed over half a tree reads as full coverage later.
+
+C5 closes with its coverage written down: DUP clean over 120 targets; MISSING clean over the 63 that built, 57 NOT_RUN with root CFFmpeg; four mutations red. The desk re-ran the 16 unit tests itself rather than repeating the count.
+
+Open cards on this side after the round: 3 (170, 174, 182-revise). Refill to the owner floor of 9 owed: six real product cards, cut next round from the gorav subtitle and playback reads.
+
+## Cut 2026-12-10 14:25 (block dia-20261210-1425): three of the six owed cards
+
+| Card | What | Why this one |
+| --- | --- | --- |
+| in2-183 | clear `embeddedActive` on reset and close, with a typed count | the map outlives the session that wrote it; neither `reset()` nor `close()` touches it |
+| in2-184 | language preference matching by region fallback, with the rule reported | `selectPreferred` compares tags for exact equality, so `en` misses `en-US` and the caller cannot tell that it fell through |
+| in2-185 | size and line-length guard before the whole file is decoded | the loader bounds everything except the one thing that can exhaust memory |
+
+Three more are still owed to reach the floor of 9; they are cut next round from the same reads, and no record or verification card will be used to fill the gap.
+
+## Cut 2026-12-10 14:25 (block dia-20261210-1425), continued: two more
+
+| Card | What | File:line |
+| --- | --- | --- |
+| in2-186 | SSA v4: parse `[V4 Styles]` or refuse it with a named case; no silent style loss | SubtitleTrack.swift:15, :44 (accepts `.ssa`, reports "ass") + ASSParser.swift:4 (only `[V4+ Styles]`) |
+| in2-187 | `SubtitleSchedule.activeCue(at:)` answered from a lookup index instead of a full scan per sample | SubtitleSchedule.swift:128-134 |
+
+in2-186 turns the backlog problem statement `packets/w-0265-ssa-v4-format/PROBLEM.md` into an executable decision; it was checked first so the card is not a second copy of that doc.
+
+## Debt after this round: 1 card short of 9
+
+Open on this side: 170, 174, 182-revise, 183, 184, 185, 186, 187 = 8. One card owed to reach the owner floor of 9.
+
+Candidates read this round and not cut, with the reason:
+
+- ASSParser `[Script Info]` fields other than PlayRes dropped (ASSParser.swift:4): overlaps 221 (script-info scaling) and would put two cards on one parse path.
+- `SubtitleSchedule.issues` witness cap of 64 without a flag in the payload (SubtitleSchedule.swift:103, :110): real but thin, one field, and it sits in the file 187 already owns.
+- `SubtitleSidecarSession.setController` returning false with no reason (SubtitleSidecarSession.swift:115-118): same shape as 183's typed reporting, same file, so it would be a second card on one seam.
+
+No record, verification or check-of-a-check card is used to fill the ninth. The remaining honest source is a wider gorav read (playback and render files not yet exported); asking ops for that read is cheaper than a thin card.
+
+## 2026-12-11 00:05 (round 151): in2-174 and in2-170 v3 closed on the ops run; backlog opened
+
+Both cards INTEGRATE and CLOSE on the ops run at gorav main `8f987295` (`returns/OPS-RUN-IN2-20261210-1640.md`): `core-seek-tests` printed `FINAL pass=20 fail=0` with 4 in2-174 rows inside it, exit 0; `cue-output-tests` printed `220755 PASS, 0 FAIL` with 18 in2-170 v3 card rows plus the 19 `T*` host rows, exit 0; both on Linux Swift 6.0.3. The desk read the counts from those logs and does not call them passed on its own. Nothing was committed in goreda/gorav, so the REACH integrated sha stays empty until goreda lands the bytes. No macOS run exists for either card and none is claimed. Decision of record: `returns/DESK-DECISIONS-IN2-20261211-0005.md`.
+
+**Backlog.** `BACKLOG-IN2TINCT.md` holds ten ranked cut-ready cards from stream W2 of `GORAV-BACKLOG.md`, each with its anchor file and the base export already on the bridge. A finished card pulls the next row without asking. Ranks 8 to 10 sit next to in2-174's seek surface and are cut only after the desk reads that return for overlap.
+
+**Open cards: 6** (182-revise, 183, 184, 185, 186, 187), three short of the owner floor of 9. The gap is filled by pulls from the backlog, not by record work.
+
+**waiting on:** in2, the revised 182 return with the split coverage line and its matching regression test, since 2026-12-10 19:38; in2, 183 to 187, since 2026-12-10 14:25; goreda, the integration of the 174 and 170 bytes, since 2026-12-11 00:05.

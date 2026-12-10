@@ -1,0 +1,6 @@
+$ python3 scripts/check-decls.py --missing --root . --scratch /tmp/check-decls-scratch --state /tmp/check-decls-state.json (macOS-only target GorAVMacShell gained a use of UndefinedMutationType( which is never declared; the target is skipped from building on Linux, so the mac-only heuristic is the check)
+MISSING-BUILD GorAVMacShell: NOT BUILT (dependency GorAVFFmpegAdapter not built (dependency CFFmpeg not built (error: No target named 'CFFmpeg-x86_64-unknown-linux-gnu-debug.module' in build description)))
+MISSING GorAVMacShell: NOT BUILT, heuristic scan, 1 finding(s)
+UNRESOLVED: MISSING GorAVMacShell Sources/GorAVMacShell/AudioUnitSink.swift:1291: UndefinedMutationType used, never declared in tree (NOT BUILT, heuristic)
+FAIL: 1 unresolved item(s)
+EXIT:1

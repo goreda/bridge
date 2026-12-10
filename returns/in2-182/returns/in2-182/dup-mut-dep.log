@@ -1,0 +1,4 @@
+$ python3 scripts/check-decls.py --dup --root tree-mut3 (duplicated "GorAVPlaybackCore" in the open-intent-dispatch-tests dependencies array of Package.swift)
+UNRESOLVED: duplicate dependency entry "GorAVPlaybackCore" in target open-intent-dispatch-tests
+FAIL: 1 unresolved item(s)
+EXIT:1

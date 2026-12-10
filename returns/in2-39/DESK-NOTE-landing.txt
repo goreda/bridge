@@ -1,0 +1,13 @@
+Bridge desk landing note for in2-39 (2026-12-10 14:20). This note is the card for the landing: in2-39 is a return, and no lab packet exists for it.
+
+VERDICT: the embedded block stays. `SeekLandingStateMachine.swift:369-378` keeps its `ExactElapsed` declaration (`public struct ExactElapsed` at :378). No separate `ExactElapsed.swift` is added by this landing.
+
+REASON: the type is already in the delivery tree cfb07f7f, sha-recorded, and inside build.sh scope. A separate file buys nothing and costs three things: a tsv row, a build-scope entry, and a duplicate definition in a single-directory module, because the harness compiles four files as one module.
+
+IF A SECOND TARGET GENUINELY NEEDS THE TYPE AS ITS OWN FILE: that is a separate refactor card. It is not a side effect of this return landing.
+
+DONE-WHEN, as a checker and not a note: exactly one `ExactElapsed` declaration exists in the harness. The landing runs
+
+  grep -rnE '^[[:space:]]*(public )?(final )?struct ExactElapsed\b' <harness dir> | wc -l
+
+and the result must be 1. A result of 2 or more is a red result, not a warning: the landing stops and reports the two file:line pairs. A note asking politely for one declaration is not a check; a grep that fails the landing is.

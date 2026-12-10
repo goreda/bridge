@@ -1,0 +1,4 @@
+$ python3 scripts/check-decls.py --dup --root tree-mut1 (added public struct MutationDupStruct twice inside target GorAVPlaybackCore, two files)
+UNRESOLVED: DUP struct MutationDupStruct in target GorAVPlaybackCore: Sources/GorAVPlaybackCore/DupStructMutation.swift:1; Sources/GorAVPlaybackCore/PlaybackCore.swift:1614
+FAIL: 1 unresolved item(s)
+EXIT:1

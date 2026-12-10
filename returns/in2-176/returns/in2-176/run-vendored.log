@@ -1,0 +1,92 @@
+# in2-176 vendored run log - Linux Swift 6.0.3
+# 2026-12-10 10:00 UTC tree: vendored gorav package with the VENDORED SubtitleTrackTests.swift (no main .vtt block) + this card change and cases
+$ swift build --scratch-path /tmp/work/typ176-scratch --target subtitle-track-tests
+warning: 'tree': Invalid Exclude '/tmp/work/in2-176/tree/Tests/VTPublicProducer/run-portable.sh': File not found.
+warning: 'tree': Invalid Exclude '/tmp/work/in2-176/tree/Tests/VTProducer/run-portable.sh': File not found.
+warning: 'tree': Invalid Exclude '/tmp/work/in2-176/tree/Sources/dovi-hdrtest/gen_ref_fields.py': File not found.
+warning: 'tree': found 1 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-176/tree/Sources/timing-ledger-tests/ClockScenarioReplay.swift
+warning: 'tree': found 4 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-176/tree/Sources/subtitle-tests/ASSTests.swift
+    /tmp/work/in2-176/tree/Sources/subtitle-tests/SubtitlePlanTests.swift
+    /tmp/work/in2-176/tree/Sources/subtitle-tests/SubtitleControllerTests.swift
+    /tmp/work/in2-176/tree/Sources/subtitle-tests/SubtitleTrackTests.swift
+warning: 'tree': found 4 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-176/tree/Sources/subtitle-tests/SubtitlePlanTests.swift
+    /tmp/work/in2-176/tree/Sources/subtitle-tests/SRTTests.swift
+    /tmp/work/in2-176/tree/Sources/subtitle-tests/SubtitleControllerTests.swift
+    /tmp/work/in2-176/tree/Sources/subtitle-tests/SubtitleTrackTests.swift
+warning: 'tree': found 4 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-176/tree/Sources/subtitle-tests/ASSTests.swift
+    /tmp/work/in2-176/tree/Sources/subtitle-tests/SRTTests.swift
+    /tmp/work/in2-176/tree/Sources/subtitle-tests/SubtitlePlanTests.swift
+    /tmp/work/in2-176/tree/Sources/subtitle-tests/SubtitleControllerTests.swift
+warning: 'tree': found 4 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-176/tree/Sources/subtitle-tests/ASSTests.swift
+    /tmp/work/in2-176/tree/Sources/subtitle-tests/SRTTests.swift
+    /tmp/work/in2-176/tree/Sources/subtitle-tests/SubtitleControllerTests.swift
+    /tmp/work/in2-176/tree/Sources/subtitle-tests/SubtitleTrackTests.swift
+warning: 'tree': found 4 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-176/tree/Sources/subtitle-tests/ASSTests.swift
+    /tmp/work/in2-176/tree/Sources/subtitle-tests/SRTTests.swift
+    /tmp/work/in2-176/tree/Sources/subtitle-tests/SubtitlePlanTests.swift
+    /tmp/work/in2-176/tree/Sources/subtitle-tests/SubtitleTrackTests.swift
+warning: 'tree': found 2 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-176/tree/Sources/live-control-tests/lua-reference/run-live-control.lua
+    /tmp/work/in2-176/tree/Sources/live-control-tests/lua-reference/vendor/photon-live-control.lua
+warning: 'tree': found 1 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-176/tree/Sources/GorAVMetalPresenter/core/RenderGraph.swift
+[0/1] Planning build
+Building for debugging...
+[0/2] Write swift-version-411BFFA3241C6A41.txt
+[0/2] Write sources
+[3/3] Emitting module subtitle_track_tests
+[4/4] Compiling subtitle_track_tests SubtitleTrackTests.swift
+Build of target: 'subtitle-track-tests' complete! (1.10s)
+BUILD_EXIT:0
+$ swift run --scratch-path /tmp/work/typ176-scratch subtitle-track-tests
+warning: 'tree': Invalid Exclude '/tmp/work/in2-176/tree/Tests/VTPublicProducer/run-portable.sh': File not found.
+warning: 'tree': Invalid Exclude '/tmp/work/in2-176/tree/Tests/VTProducer/run-portable.sh': File not found.
+warning: 'tree': Invalid Exclude '/tmp/work/in2-176/tree/Sources/dovi-hdrtest/gen_ref_fields.py': File not found.
+Building for debugging...
+[0/2] Write swift-version-411BFFA3241C6A41.txt
+[1/3] Write Objects.LinkFileList
+[2/3] Linking subtitle-track-tests
+Build of product 'subtitle-track-tests' complete! (0.43s)
+PASS: load .srt -> 2 cues
+PASS: srt load carries no PlayRes
+PASS: srt cue times
+PASS: load .ass -> 1 cue + 1 style
+PASS: ass load carries PlayRes through loader
+PASS: ass \N -> break
+PASS: ass override surfaced UNSUPPORTED
+PASS: unknown ext refused
+PASS: missing file refused
+PASS: clean schedule no issues
+PASS: before first cue -> nil
+PASS: inside first cue
+PASS: end is exclusive
+PASS: gap between cues -> nil
+PASS: inside second cue
+PASS: after last cue -> nil
+PASS: out-of-order flagged
+PASS: overlap flagged (non-adjacent earlier cue)
+PASS: overlap -> latest-starting cue wins
+PASS: unordered input: latest-starting wins
+PASS: non-adjacent overlap flagged
+PASS: adjacent overlap still flagged
+PASS: loader carries skippedStyles [GorAVSubtitles.ASSParser.SkippedStyle(line: 3, reason: "bad colour")]
+PASS: loader: bad style not adopted
+PASS: 176-displacement-x-keeps-width
+PASS: 176-displacement-y-keeps-height
+PASS: 176-zero-offset-is-identity
+PASS: 176-refusal-negative
+PASS: 176-refusal-nan
+PASS: 176-refusal-inf
+PASS: 176-placement-shadow-inside-safe-bottom
+PASS: 176-placement-shadow-bottom-at-safe-edge
+PASS: 176-placement-shadow-inside-safe-right
+PASS: 176-placement-refusal-negative
+PASS: 176-placement-refusal-nan
+ALL_CHECKS_PASS
+RUN_EXIT:0
