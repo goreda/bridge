@@ -25,6 +25,12 @@ So today the configured `force` is invisible to every plan the product builds.
 2. `SubtitleController.init(overridePolicy: SubtitleOverridePolicy? = nil)`, stored, and passed to both `SubtitlePlanContentID.compute` sites (`:42`, `:49`). Existing call sites must compile unchanged.
 3. The app side reads the seeded `mpv.conf` and hands the string down. Write that one-line diff at the point where the session/controller is constructed and mark it **NOT_RUN on macOS**. Do not invent the app path: name the file you found it in, or say the app read was not available to you.
 
+## The module glob takes two files, and the number to match is 76
+
+The card run needs **both** returned files in the glob: `SubtitlePlan.swift` sha256 `3842a55857391b1ae9b9604052fc7d317e77e2dc597a81432843e825ed4fa0af` and `SubtitleController.swift` sha256 `435ebcf6d1561fffb03aea5558f8538ea9358c772df417364869a37efeca4f16`. With only the plan file the card run is red, because the controller carry is the other half of the row.
+
+With both, the counted run printed **n=76**, and that is the number this card matches. The README's "base suite plus 24 new F225 checks" is a description of the work, not a derivation: the file has 70 top-level `check(...)` statements and the rest come from the loop sites, so the count is stated as measured rather than added up. Say both files and the 76 in the return.
+
 ## Done means
 
 - Tests F225-1..F225-8 in the plan test target: `force` parses to `.force`; absent and empty parse to `nil`; each unrecognized value parses to `nil` with its own reported finding; a controller built with `.force` computes a different content ID than one built with `nil` on the same track; the `.force` plan's `droppedOverrideReports` carry that track's tags while the `nil` plan's are empty; the `nil` content ID equals the pre-change value byte for byte (regression on the existing hash).

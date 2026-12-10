@@ -35,10 +35,14 @@ The same rule applies to seven more returns, cut as 1ns-230 to 1ns-236 in `packe
 | --- | --- | --- | --- |
 | 1ns-230 | SUB-CODEPAGE (219 v2) | 67 call sites; derive the exact count | the codepage seam: base has no `decode`, no `codepage` |
 | 1ns-231 | CUE-INTERVAL (223 v2) | 37 call sites; derive the exact count | `SubtitleCue` has no member `timingRefusal` |
-| 1ns-232 | CONF-global-sub-spacing (B04 v2) | 5 | `letterSpacing` absent from the base typography file |
-| 1ns-233 | CONF-global-sub-margin-x / -y (B05 v2) | 9 | `MarginRefusal` absent from the base |
-| 1ns-234 | PROP-sub-pos (B06 v2) | 8 | `SubPosition` absent from the base cue file |
-| 1ns-235 | PROP-sub-scale (B07 v2) | 7 | `SubScale` absent from the base cue file |
-| 1ns-236 | PROP-sub-start / sub-end (B09 v2) | 6 | `CueTimeRead` absent from the base cue file |
+| 1ns-232 | CONF-global-sub-spacing (B04 v2) | 4 | `letterSpacing` absent from the base typography file |
+| 1ns-233 | CONF-global-sub-margin-x / -y (B05 v2) | 8 | `MarginRefusal` absent from the base |
+| 1ns-234 | PROP-sub-pos (B06 v2) | 7 | `SubPosition` absent from the base cue file |
+| 1ns-235 | PROP-sub-scale (B07 v2) | 6 | `SubScale` absent from the base cue file |
+| 1ns-236 | PROP-sub-start / sub-end (B09 v2) | 5 | `CueTimeRead` absent from the base cue file |
 
 219 is the gate on 1ns-226: Track carry does not start until 219's counted run is green, which is why it is first on this list.
+
+**Corrected 2026-12-11 01:30.** The first B-series figures were one too high on all five because the desk counted the header comment's mention of `check(_:_:)` as a check. The count is the number of top-level `check(...)` statements and nothing else: 4, 8, 7, 6, 5.
+
+**And the five are fragments, not runnable files.** No `import GorAVSubtitles`, no `@main`, no `check` helper, so they cannot compile in the card's own tree; ops tried B05 and got `cannot find 'check' in scope` and `cannot find 'SubtitleTypography' in scope`. All five cards now require a runnable returned file: import, `@main`, counting helper, the same assertions, the count printed, the exit codes above. A fragment that needs another tree to compile is not a card return.
