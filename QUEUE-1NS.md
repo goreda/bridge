@@ -2,9 +2,13 @@
 
 Every card carries: full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold. Issued under blocks dia-20261209-0040 and dia-20261210-0045. Capacity: 8 open cards per lab at all times; the desk refills every round. Allowed kinds: gorav slice with its call site, test port into an existing gorav test target, M1b and M1c pure modules with their gorav caller. Not allowed: plan cards, options tables, decision sheets, comment-only fix cards, check-of-a-check cards.
 
-## Open cards (0 of 8; block dia-20261210-0100 B4, cut 2026-12-10 09:53; round 110 2026-12-10 10:50)
+## Open cards (1 of 8; block dia-20261210-0100 B4, cut 2026-12-10 11:40; round 111)
 
-No open card. 1ns-200 (triage) returned as G1172 and is decided in returns/DESK-DECISIONS-20261210-1050.md. The slot stays empty: the remaining harness candidates need FFmpeg headers or are under the grain hold, and B3 forbids plan, options, decision and check-of-a-check cards, so there is no honest card to cut.
+| Rank | Row | What | Packet |
+| --- | --- | --- | --- |
+| 1 | 1ns-201 | Wireframe cover: follow the tracked crop instead of assuming a centre crop. `WireGeometry.cover` and `viewPoint` in Camera/Wireframe.swift take the crop-fit window; centred full-size window reproduces today's rect; whole file + diff + a pure-geometry test-first host. | packets/dia-20261210-0100/1ns-201/TASK.md |
+
+1ns-200 (triage) returned as G1172 and is decided in returns/DESK-DECISIONS-20261210-1050.md.
 
 Returned and decided: 1ns-192..195, 197..199 (returns/DESK-DECISIONS-20261210-0400.md); 1ns-200 triage (returns/DESK-DECISIONS-20261210-1050.md). 1ns-196 never opened (grain hold), withdrawn. Remaining harness candidates need FFmpeg headers or are held (DVRPUL3Bridge, DVRPUSideData, FrameObservation, L3AVCoordinator, PhotonGrain*); no card until a real input exists.
 
