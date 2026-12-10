@@ -1,0 +1,82 @@
+# in2-174 run log - Linux Swift 6.0.3 (Swift version 6.0.3 (swift-6.0.3-RELEASE))
+# 2026-12-10 08:53 UTC host: linux x86_64, tree: public bridge snapshot gorav-d323efd5
+# baseline (unmodified tree) run: FINAL pass=16 fail=0, exit 0
+$ swift build --scratch-path /tmp/work/seek-scratch --target core-seek-tests
+warning: 'tree': found 1 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-174/tree/Sources/seek-composition-tests/README-SEEKVECTORS.md
+warning: 'tree': found 1 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-174/tree/Sources/timing-ledger-tests/ClockScenarioReplay.swift
+warning: 'tree': found 4 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-174/tree/Sources/subtitle-tests/ASSTests.swift
+    /tmp/work/in2-174/tree/Sources/subtitle-tests/SubtitleControllerTests.swift
+    /tmp/work/in2-174/tree/Sources/subtitle-tests/SubtitlePlanTests.swift
+    /tmp/work/in2-174/tree/Sources/subtitle-tests/SubtitleTrackTests.swift
+warning: 'tree': found 4 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-174/tree/Sources/subtitle-tests/SRTTests.swift
+    /tmp/work/in2-174/tree/Sources/subtitle-tests/SubtitleControllerTests.swift
+    /tmp/work/in2-174/tree/Sources/subtitle-tests/SubtitlePlanTests.swift
+    /tmp/work/in2-174/tree/Sources/subtitle-tests/SubtitleTrackTests.swift
+warning: 'tree': found 4 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-174/tree/Sources/subtitle-tests/ASSTests.swift
+    /tmp/work/in2-174/tree/Sources/subtitle-tests/SRTTests.swift
+    /tmp/work/in2-174/tree/Sources/subtitle-tests/SubtitleControllerTests.swift
+    /tmp/work/in2-174/tree/Sources/subtitle-tests/SubtitlePlanTests.swift
+warning: 'tree': found 4 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-174/tree/Sources/subtitle-tests/ASSTests.swift
+    /tmp/work/in2-174/tree/Sources/subtitle-tests/SRTTests.swift
+    /tmp/work/in2-174/tree/Sources/subtitle-tests/SubtitleControllerTests.swift
+    /tmp/work/in2-174/tree/Sources/subtitle-tests/SubtitleTrackTests.swift
+warning: 'tree': found 4 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-174/tree/Sources/subtitle-tests/ASSTests.swift
+    /tmp/work/in2-174/tree/Sources/subtitle-tests/SRTTests.swift
+    /tmp/work/in2-174/tree/Sources/subtitle-tests/SubtitlePlanTests.swift
+    /tmp/work/in2-174/tree/Sources/subtitle-tests/SubtitleTrackTests.swift
+warning: 'tree': found 2 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-174/tree/Sources/photon-sharp-tests/fixtures/photon-sharp-temporal.glsl
+    /tmp/work/in2-174/tree/Sources/photon-sharp-tests/fixtures/photon-sharp.glsl
+warning: 'tree': found 7 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-174/tree/Sources/live-control-tests/lua-reference/run-live-control.lua
+    /tmp/work/in2-174/tree/Sources/live-control-tests/lua-reference/README.md
+    /tmp/work/in2-174/tree/Sources/live-control-tests/generate-vectors.py
+    /tmp/work/in2-174/tree/Sources/live-control-tests/lua-reference/live-control-lua-reference.json
+    /tmp/work/in2-174/tree/Sources/live-control-tests/live-control-vectors.json
+    /tmp/work/in2-174/tree/Sources/live-control-tests/lua-reference/regenerate-reference.sh
+    /tmp/work/in2-174/tree/Sources/live-control-tests/lua-reference/vendor/photon-live-control.lua
+warning: 'tree': found 2 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-174/tree/Sources/hud-state-tests/hud-vectors.json
+    /tmp/work/in2-174/tree/Sources/hud-state-tests/generate-vectors.py
+warning: 'tree': found 2 file(s) which are unhandled; explicitly declare them as resources or exclude from the target
+    /tmp/work/in2-174/tree/Sources/chrome-state-tests/chrome-vectors.json
+    /tmp/work/in2-174/tree/Sources/chrome-state-tests/generate-vectors.py
+[0/1] Planning build
+Building for debugging...
+[0/1] Write swift-version-411BFFA3241C6A41.txt
+Build of target: 'core-seek-tests' complete! (0.65s)
+build exit: 0
+$ swift run --scratch-path /tmp/work/seek-scratch core-seek-tests
+Building for debugging...
+[0/2] Write swift-version-411BFFA3241C6A41.txt
+Build of product 'core-seek-tests' complete! (0.22s)
+PASS ready.committed
+PASS ready.ackOnce
+PASS ready.ackAdoptedRev2
+PASS held.noMutation
+PASS held.revUnchanged
+PASS held.noAck
+PASS inject.poison
+PASS inject.closeRequired
+PASS inject.revUnchanged
+PASS inject.noAck
+PASS stale.typed
+PASS stale.noAck
+PASS closed.drainTyped
+PASS closed.noAck
+PASS mint.exhausted
+PASS mint.noAckOnExhaust
+PASS 174.hidden-before-first-cue
+PASS 174.report-stable-before-cue
+PASS 174.session-carried
+PASS 174.default-open-shown
+DIGEST final pass=20 fail=0 fnv=cf61a18888f3756f
+FINAL pass=20 fail=0
+run exit: 0

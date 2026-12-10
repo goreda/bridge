@@ -278,3 +278,11 @@ Known coupling the integration must keep: 1ns-214 and 1ns-215 introduce the one 
 Ops ran the four .vtt rows on gorav main (tree 8cd72d5a): all four PASS, ALL_CHECKS_PASS, exit 0, one log at returns/in2-168/HOST-RUN-VTT-ON-GORAV-MAIN.log with the note in OPS-NOTE-VTT-BASE.txt. in2-168, 169, 171, 172 and 173 are CLOSED on that log. The runner is the four-row block extracted from the return test file, not the whole file, because the card test files call the typography APIs the cards add; the closure covers the .vtt behaviour, and the cards' own cases rest on the authors' runs in their returns.
 
 Open now: in2-170 (revise, host does not compile) plus the seven cards of the 1245 cut (175 to 181). That is 8 of 8 again.
+
+## Status 2026-12-10 13:14: three returns decided, in2-175 closed
+
+in2-175 (sub-border-size) is CLOSED: nine new cases pass, and its four FAILs are the vtt base gap already proven PASS on gorav main by the ops log of 12:57.
+in2-170 v3 answers the revise: the host compiles and the run is 157 PASS 0 FAIL with seven NOT_RUN rows that need gorav main. INTEGRATE, card OPEN until an ops run covers them.
+in2-174 is INTEGRATE with the same shape: the additive value type is proven on the snapshot tree (20/0) and its main-tip build stops on main's GorAVCore split, so it needs the ops run too.
+
+Open: in2-170, in2-174, in2-176, in2-177, in2-178, in2-179, in2-180, in2-181 = 8 of 8.
