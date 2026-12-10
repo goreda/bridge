@@ -1,0 +1,8 @@
+error: emit-module command failed with exit code 1 (use -v to see invocation)
+/tmp/run2/1ns-224/mod/SubtitleTypography.swift:58:79: error: type 'SubtitleTypography.FontSizeRefusal' does not conform to protocol 'Error'
+ 56 |     /// The scale-only entry point above is untouched and its result is
+ 57 |     /// unchanged when no configured size is present.
+ 58 |     public static func renderedFontSize(configured: Double, scale: Double) -> Result<Double, FontSizeRefusal> {
+    |                                                                               `- error: type 'SubtitleTypography.FontSizeRefusal' does not conform to protocol 'Error'
+ 59 |         guard configured.isFinite, scale.isFinite else { return .failure(.nonFinite) }
+ 60 |         guard configured != 0 else { return .failure(.zero) }

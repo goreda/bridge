@@ -1,0 +1,606 @@
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:30:1: error: expressions are not allowed at the top level
+ 28 | 
+ 29 | let dir = NSTemporaryDirectory() + "subctl-\(UUID().uuidString)"
+ 30 | try! FileManager.default.createDirectory(atPath: dir, withIntermediateDirectories: true)
+    | `- error: expressions are not allowed at the top level
+ 31 | let video = dir + "/movie.mp4"
+ 32 | try! Data().write(to: URL(fileURLWithPath: video))
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:32:1: error: expressions are not allowed at the top level
+ 30 | try! FileManager.default.createDirectory(atPath: dir, withIntermediateDirectories: true)
+ 31 | let video = dir + "/movie.mp4"
+ 32 | try! Data().write(to: URL(fileURLWithPath: video))
+    | `- error: expressions are not allowed at the top level
+ 33 | try! srt.write(toFile: dir + "/movie.srt", atomically: true, encoding: .utf8)
+ 34 | try! srt.write(toFile: dir + "/movie.en.srt", atomically: true, encoding: .utf8)
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:33:1: error: expressions are not allowed at the top level
+ 31 | let video = dir + "/movie.mp4"
+ 32 | try! Data().write(to: URL(fileURLWithPath: video))
+ 33 | try! srt.write(toFile: dir + "/movie.srt", atomically: true, encoding: .utf8)
+    | `- error: expressions are not allowed at the top level
+ 34 | try! srt.write(toFile: dir + "/movie.en.srt", atomically: true, encoding: .utf8)
+ 35 | try! srt.write(toFile: dir + "/movie.tr.ass", atomically: true, encoding: .utf8) // not valid ASS; discovery only
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:34:1: error: expressions are not allowed at the top level
+ 32 | try! Data().write(to: URL(fileURLWithPath: video))
+ 33 | try! srt.write(toFile: dir + "/movie.srt", atomically: true, encoding: .utf8)
+ 34 | try! srt.write(toFile: dir + "/movie.en.srt", atomically: true, encoding: .utf8)
+    | `- error: expressions are not allowed at the top level
+ 35 | try! srt.write(toFile: dir + "/movie.tr.ass", atomically: true, encoding: .utf8) // not valid ASS; discovery only
+ 36 | try! "junk".write(toFile: dir + "/movie.txt", atomically: true, encoding: .utf8)
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:35:1: error: expressions are not allowed at the top level
+ 33 | try! srt.write(toFile: dir + "/movie.srt", atomically: true, encoding: .utf8)
+ 34 | try! srt.write(toFile: dir + "/movie.en.srt", atomically: true, encoding: .utf8)
+ 35 | try! srt.write(toFile: dir + "/movie.tr.ass", atomically: true, encoding: .utf8) // not valid ASS; discovery only
+    | `- error: expressions are not allowed at the top level
+ 36 | try! "junk".write(toFile: dir + "/movie.txt", atomically: true, encoding: .utf8)
+ 37 | try! srt.write(toFile: dir + "/other.srt", atomically: true, encoding: .utf8)
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:36:1: error: expressions are not allowed at the top level
+ 34 | try! srt.write(toFile: dir + "/movie.en.srt", atomically: true, encoding: .utf8)
+ 35 | try! srt.write(toFile: dir + "/movie.tr.ass", atomically: true, encoding: .utf8) // not valid ASS; discovery only
+ 36 | try! "junk".write(toFile: dir + "/movie.txt", atomically: true, encoding: .utf8)
+    | `- error: expressions are not allowed at the top level
+ 37 | try! srt.write(toFile: dir + "/other.srt", atomically: true, encoding: .utf8)
+ 38 | 
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:37:1: error: expressions are not allowed at the top level
+ 35 | try! srt.write(toFile: dir + "/movie.tr.ass", atomically: true, encoding: .utf8) // not valid ASS; discovery only
+ 36 | try! "junk".write(toFile: dir + "/movie.txt", atomically: true, encoding: .utf8)
+ 37 | try! srt.write(toFile: dir + "/other.srt", atomically: true, encoding: .utf8)
+    | `- error: expressions are not allowed at the top level
+ 38 | 
+ 39 | // A-series: auto-load discovery
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:41:1: error: expressions are not allowed at the top level
+ 39 | // A-series: auto-load discovery
+ 40 | let found = SubtitleAutoLoad.discover(forVideoPath: video)
+ 41 | check("A1 exact basename first", found.first?.path == dir + "/movie.srt" && found.first?.tag == nil)
+    | `- error: expressions are not allowed at the top level
+ 42 | check("A2 tagged matches discovered, sorted", found.count == 3 && found[1].tag == "en" && found[2].tag == "tr")
+ 43 | check("A3 non-matching and non-subtitle files excluded", !found.contains { $0.path.contains("other") || $0.path.contains("txt") })
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:42:1: error: expressions are not allowed at the top level
+ 40 | let found = SubtitleAutoLoad.discover(forVideoPath: video)
+ 41 | check("A1 exact basename first", found.first?.path == dir + "/movie.srt" && found.first?.tag == nil)
+ 42 | check("A2 tagged matches discovered, sorted", found.count == 3 && found[1].tag == "en" && found[2].tag == "tr")
+    | `- error: expressions are not allowed at the top level
+ 43 | check("A3 non-matching and non-subtitle files excluded", !found.contains { $0.path.contains("other") || $0.path.contains("txt") })
+ 44 | check("A4 missing directory is empty, not an error", SubtitleAutoLoad.discover(forVideoPath: dir + "/nope/v.mp4").isEmpty)
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:43:1: error: expressions are not allowed at the top level
+ 41 | check("A1 exact basename first", found.first?.path == dir + "/movie.srt" && found.first?.tag == nil)
+ 42 | check("A2 tagged matches discovered, sorted", found.count == 3 && found[1].tag == "en" && found[2].tag == "tr")
+ 43 | check("A3 non-matching and non-subtitle files excluded", !found.contains { $0.path.contains("other") || $0.path.contains("txt") })
+    | `- error: expressions are not allowed at the top level
+ 44 | check("A4 missing directory is empty, not an error", SubtitleAutoLoad.discover(forVideoPath: dir + "/nope/v.mp4").isEmpty)
+ 45 | check("A5 ssa normalizes to ass format", SubtitleAutoLoad.discover(forVideoPath: video).allSatisfy { $0.format != "ssa" })
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:44:1: error: expressions are not allowed at the top level
+ 42 | check("A2 tagged matches discovered, sorted", found.count == 3 && found[1].tag == "en" && found[2].tag == "tr")
+ 43 | check("A3 non-matching and non-subtitle files excluded", !found.contains { $0.path.contains("other") || $0.path.contains("txt") })
+ 44 | check("A4 missing directory is empty, not an error", SubtitleAutoLoad.discover(forVideoPath: dir + "/nope/v.mp4").isEmpty)
+    | `- error: expressions are not allowed at the top level
+ 45 | check("A5 ssa normalizes to ass format", SubtitleAutoLoad.discover(forVideoPath: video).allSatisfy { $0.format != "ssa" })
+ 46 | 
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:45:1: error: expressions are not allowed at the top level
+ 43 | check("A3 non-matching and non-subtitle files excluded", !found.contains { $0.path.contains("other") || $0.path.contains("txt") })
+ 44 | check("A4 missing directory is empty, not an error", SubtitleAutoLoad.discover(forVideoPath: dir + "/nope/v.mp4").isEmpty)
+ 45 | check("A5 ssa normalizes to ass format", SubtitleAutoLoad.discover(forVideoPath: video).allSatisfy { $0.format != "ssa" })
+    | `- error: expressions are not allowed at the top level
+ 46 | 
+ 47 | // B-AUTOLOAD-FILE: discovery means regular files, not extension-shaped entries.
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:49:1: error: expressions are not allowed at the top level
+ 47 | // B-AUTOLOAD-FILE: discovery means regular files, not extension-shaped entries.
+ 48 | let kindDir = dir + "/entry-kinds"
+ 49 | try! FileManager.default.createDirectory(atPath: kindDir, withIntermediateDirectories: true)
+    | `- error: expressions are not allowed at the top level
+ 50 | try! FileManager.default.createDirectory(atPath: kindDir + "/film.srt", withIntermediateDirectories: false)
+ 51 | try! FileManager.default.createDirectory(atPath: kindDir + "/film.directory.ass", withIntermediateDirectories: false)
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:50:1: error: expressions are not allowed at the top level
+ 48 | let kindDir = dir + "/entry-kinds"
+ 49 | try! FileManager.default.createDirectory(atPath: kindDir, withIntermediateDirectories: true)
+ 50 | try! FileManager.default.createDirectory(atPath: kindDir + "/film.srt", withIntermediateDirectories: false)
+    | `- error: expressions are not allowed at the top level
+ 51 | try! FileManager.default.createDirectory(atPath: kindDir + "/film.directory.ass", withIntermediateDirectories: false)
+ 52 | try! srt.write(toFile: kindDir + "/film.en.srt", atomically: true, encoding: .utf8)
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:51:1: error: expressions are not allowed at the top level
+ 49 | try! FileManager.default.createDirectory(atPath: kindDir, withIntermediateDirectories: true)
+ 50 | try! FileManager.default.createDirectory(atPath: kindDir + "/film.srt", withIntermediateDirectories: false)
+ 51 | try! FileManager.default.createDirectory(atPath: kindDir + "/film.directory.ass", withIntermediateDirectories: false)
+    | `- error: expressions are not allowed at the top level
+ 52 | try! srt.write(toFile: kindDir + "/film.en.srt", atomically: true, encoding: .utf8)
+ 53 | try! FileManager.default.createSymbolicLink(atPath: kindDir + "/film.link.srt", withDestinationPath: "film.en.srt")
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:52:1: error: expressions are not allowed at the top level
+ 50 | try! FileManager.default.createDirectory(atPath: kindDir + "/film.srt", withIntermediateDirectories: false)
+ 51 | try! FileManager.default.createDirectory(atPath: kindDir + "/film.directory.ass", withIntermediateDirectories: false)
+ 52 | try! srt.write(toFile: kindDir + "/film.en.srt", atomically: true, encoding: .utf8)
+    | `- error: expressions are not allowed at the top level
+ 53 | try! FileManager.default.createSymbolicLink(atPath: kindDir + "/film.link.srt", withDestinationPath: "film.en.srt")
+ 54 | try! FileManager.default.createSymbolicLink(atPath: kindDir + "/film.broken.srt", withDestinationPath: "missing.srt")
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:53:1: error: expressions are not allowed at the top level
+ 51 | try! FileManager.default.createDirectory(atPath: kindDir + "/film.directory.ass", withIntermediateDirectories: false)
+ 52 | try! srt.write(toFile: kindDir + "/film.en.srt", atomically: true, encoding: .utf8)
+ 53 | try! FileManager.default.createSymbolicLink(atPath: kindDir + "/film.link.srt", withDestinationPath: "film.en.srt")
+    | `- error: expressions are not allowed at the top level
+ 54 | try! FileManager.default.createSymbolicLink(atPath: kindDir + "/film.broken.srt", withDestinationPath: "missing.srt")
+ 55 | try! FileManager.default.createSymbolicLink(atPath: kindDir + "/film.folder.srt", withDestinationPath: "film.srt")
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:54:1: error: expressions are not allowed at the top level
+ 52 | try! srt.write(toFile: kindDir + "/film.en.srt", atomically: true, encoding: .utf8)
+ 53 | try! FileManager.default.createSymbolicLink(atPath: kindDir + "/film.link.srt", withDestinationPath: "film.en.srt")
+ 54 | try! FileManager.default.createSymbolicLink(atPath: kindDir + "/film.broken.srt", withDestinationPath: "missing.srt")
+    | `- error: expressions are not allowed at the top level
+ 55 | try! FileManager.default.createSymbolicLink(atPath: kindDir + "/film.folder.srt", withDestinationPath: "film.srt")
+ 56 | mkfifo(kindDir + "/film.pipe.srt", 0o644)
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:55:1: error: expressions are not allowed at the top level
+ 53 | try! FileManager.default.createSymbolicLink(atPath: kindDir + "/film.link.srt", withDestinationPath: "film.en.srt")
+ 54 | try! FileManager.default.createSymbolicLink(atPath: kindDir + "/film.broken.srt", withDestinationPath: "missing.srt")
+ 55 | try! FileManager.default.createSymbolicLink(atPath: kindDir + "/film.folder.srt", withDestinationPath: "film.srt")
+    | `- error: expressions are not allowed at the top level
+ 56 | mkfifo(kindDir + "/film.pipe.srt", 0o644)
+ 57 | try! FileManager.default.createSymbolicLink(atPath: kindDir + "/film.pipelink.srt", withDestinationPath: "film.pipe.srt")
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:56:1: error: expressions are not allowed at the top level
+ 54 | try! FileManager.default.createSymbolicLink(atPath: kindDir + "/film.broken.srt", withDestinationPath: "missing.srt")
+ 55 | try! FileManager.default.createSymbolicLink(atPath: kindDir + "/film.folder.srt", withDestinationPath: "film.srt")
+ 56 | mkfifo(kindDir + "/film.pipe.srt", 0o644)
+    | `- error: expressions are not allowed at the top level
+ 57 | try! FileManager.default.createSymbolicLink(atPath: kindDir + "/film.pipelink.srt", withDestinationPath: "film.pipe.srt")
+ 58 | let kindCandidates = SubtitleAutoLoad.discover(forVideoPath: kindDir + "/film.mp4")
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:57:1: error: expressions are not allowed at the top level
+ 55 | try! FileManager.default.createSymbolicLink(atPath: kindDir + "/film.folder.srt", withDestinationPath: "film.srt")
+ 56 | mkfifo(kindDir + "/film.pipe.srt", 0o644)
+ 57 | try! FileManager.default.createSymbolicLink(atPath: kindDir + "/film.pipelink.srt", withDestinationPath: "film.pipe.srt")
+    | `- error: expressions are not allowed at the top level
+ 58 | let kindCandidates = SubtitleAutoLoad.discover(forVideoPath: kindDir + "/film.mp4")
+ 59 | check("B-AUTOLOAD-FILE excludes directories and dangling links", kindCandidates.map { URL(fileURLWithPath: $0.path).lastPathComponent } == ["film.en.srt", "film.link.srt"])
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:59:1: error: expressions are not allowed at the top level
+ 57 | try! FileManager.default.createSymbolicLink(atPath: kindDir + "/film.pipelink.srt", withDestinationPath: "film.pipe.srt")
+ 58 | let kindCandidates = SubtitleAutoLoad.discover(forVideoPath: kindDir + "/film.mp4")
+ 59 | check("B-AUTOLOAD-FILE excludes directories and dangling links", kindCandidates.map { URL(fileURLWithPath: $0.path).lastPathComponent } == ["film.en.srt", "film.link.srt"])
+    | `- error: expressions are not allowed at the top level
+ 60 | check("B-AUTOLOAD-FILE retains symlink candidate identity", kindCandidates.last?.path == kindDir + "/film.link.srt" && kindCandidates.last?.tag == "link")
+ 61 | check("B-AUTOLOAD-FILE refuses FIFO and symlink-to-FIFO", !kindCandidates.contains { $0.path.hasSuffix("film.pipe.srt") || $0.path.hasSuffix("film.pipelink.srt") })
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:60:1: error: expressions are not allowed at the top level
+ 58 | let kindCandidates = SubtitleAutoLoad.discover(forVideoPath: kindDir + "/film.mp4")
+ 59 | check("B-AUTOLOAD-FILE excludes directories and dangling links", kindCandidates.map { URL(fileURLWithPath: $0.path).lastPathComponent } == ["film.en.srt", "film.link.srt"])
+ 60 | check("B-AUTOLOAD-FILE retains symlink candidate identity", kindCandidates.last?.path == kindDir + "/film.link.srt" && kindCandidates.last?.tag == "link")
+    | `- error: expressions are not allowed at the top level
+ 61 | check("B-AUTOLOAD-FILE refuses FIFO and symlink-to-FIFO", !kindCandidates.contains { $0.path.hasSuffix("film.pipe.srt") || $0.path.hasSuffix("film.pipelink.srt") })
+ 62 | 
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:61:1: error: expressions are not allowed at the top level
+ 59 | check("B-AUTOLOAD-FILE excludes directories and dangling links", kindCandidates.map { URL(fileURLWithPath: $0.path).lastPathComponent } == ["film.en.srt", "film.link.srt"])
+ 60 | check("B-AUTOLOAD-FILE retains symlink candidate identity", kindCandidates.last?.path == kindDir + "/film.link.srt" && kindCandidates.last?.tag == "link")
+ 61 | check("B-AUTOLOAD-FILE refuses FIFO and symlink-to-FIFO", !kindCandidates.contains { $0.path.hasSuffix("film.pipe.srt") || $0.path.hasSuffix("film.pipelink.srt") })
+    | `- error: expressions are not allowed at the top level
+ 62 | 
+ 63 | // B-series: selection, delay, identity across seeks, reset
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:66:1: error: expressions are not allowed at the top level
+ 64 | var ctl = SubtitleController()
+ 65 | let track = try! SubtitleTrack.load(path: dir + "/movie.srt")
+ 66 | ctl.selectPrimary(track)
+    | `- error: expressions are not allowed at the top level
+ 67 | check("B1 primary cue at 2s", ctl.activeCue(at: 2.0, slot: .primary)?.text == "Hello")
+ 68 | check("B2 secondary empty", ctl.activeCue(at: 2.0, slot: .secondary) == nil)
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:67:1: error: expressions are not allowed at the top level
+ 65 | let track = try! SubtitleTrack.load(path: dir + "/movie.srt")
+ 66 | ctl.selectPrimary(track)
+ 67 | check("B1 primary cue at 2s", ctl.activeCue(at: 2.0, slot: .primary)?.text == "Hello")
+    | `- error: expressions are not allowed at the top level
+ 68 | check("B2 secondary empty", ctl.activeCue(at: 2.0, slot: .secondary) == nil)
+ 69 | ctl.selectSecondary(track)
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:68:1: error: expressions are not allowed at the top level
+ 66 | ctl.selectPrimary(track)
+ 67 | check("B1 primary cue at 2s", ctl.activeCue(at: 2.0, slot: .primary)?.text == "Hello")
+ 68 | check("B2 secondary empty", ctl.activeCue(at: 2.0, slot: .secondary) == nil)
+    | `- error: expressions are not allowed at the top level
+ 69 | ctl.selectSecondary(track)
+ 70 | check("B3 secondary cue at 2s", ctl.activeCue(at: 2.0, slot: .secondary)?.text == "Hello")
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:69:1: error: expressions are not allowed at the top level
+ 67 | check("B1 primary cue at 2s", ctl.activeCue(at: 2.0, slot: .primary)?.text == "Hello")
+ 68 | check("B2 secondary empty", ctl.activeCue(at: 2.0, slot: .secondary) == nil)
+ 69 | ctl.selectSecondary(track)
+    | `- error: expressions are not allowed at the top level
+ 70 | check("B3 secondary cue at 2s", ctl.activeCue(at: 2.0, slot: .secondary)?.text == "Hello")
+ 71 | 
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:70:1: error: expressions are not allowed at the top level
+ 68 | check("B2 secondary empty", ctl.activeCue(at: 2.0, slot: .secondary) == nil)
+ 69 | ctl.selectSecondary(track)
+ 70 | check("B3 secondary cue at 2s", ctl.activeCue(at: 2.0, slot: .secondary)?.text == "Hello")
+    | `- error: expressions are not allowed at the top level
+ 71 | 
+ 72 | let idBefore = ctl.activeCueIdentity(at: 2.0, slot: .primary)
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:74:1: error: expressions are not allowed at the top level
+ 72 | let idBefore = ctl.activeCueIdentity(at: 2.0, slot: .primary)
+ 73 | // Seek far forward and back: identity must be unchanged for the same time.
+ 74 | _ = ctl.activeCue(at: 500.0, slot: .primary)
+    | `- error: expressions are not allowed at the top level
+ 75 | _ = ctl.activeCue(at: 0.0, slot: .primary)
+ 76 | check("B4 cue identity stable across seeks", ctl.activeCueIdentity(at: 2.0, slot: .primary) == idBefore)
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:75:1: error: expressions are not allowed at the top level
+ 73 | // Seek far forward and back: identity must be unchanged for the same time.
+ 74 | _ = ctl.activeCue(at: 500.0, slot: .primary)
+ 75 | _ = ctl.activeCue(at: 0.0, slot: .primary)
+    | `- error: expressions are not allowed at the top level
+ 76 | check("B4 cue identity stable across seeks", ctl.activeCueIdentity(at: 2.0, slot: .primary) == idBefore)
+ 77 | check("B5 identity carries content id and index", idBefore?.cueIndex == 1 && idBefore != nil)
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:76:1: error: expressions are not allowed at the top level
+ 74 | _ = ctl.activeCue(at: 500.0, slot: .primary)
+ 75 | _ = ctl.activeCue(at: 0.0, slot: .primary)
+ 76 | check("B4 cue identity stable across seeks", ctl.activeCueIdentity(at: 2.0, slot: .primary) == idBefore)
+    | `- error: expressions are not allowed at the top level
+ 77 | check("B5 identity carries content id and index", idBefore?.cueIndex == 1 && idBefore != nil)
+ 78 | 
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:77:1: error: expressions are not allowed at the top level
+ 75 | _ = ctl.activeCue(at: 0.0, slot: .primary)
+ 76 | check("B4 cue identity stable across seeks", ctl.activeCueIdentity(at: 2.0, slot: .primary) == idBefore)
+ 77 | check("B5 identity carries content id and index", idBefore?.cueIndex == 1 && idBefore != nil)
+    | `- error: expressions are not allowed at the top level
+ 78 | 
+ 79 | ctl.setDelay(1.5, slot: .primary)
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:79:1: error: expressions are not allowed at the top level
+ 77 | check("B5 identity carries content id and index", idBefore?.cueIndex == 1 && idBefore != nil)
+ 78 | 
+ 79 | ctl.setDelay(1.5, slot: .primary)
+    | `- error: expressions are not allowed at the top level
+ 80 | check("B6 positive delay shows cue later", ctl.activeCue(at: 2.0, slot: .primary) == nil && ctl.activeCue(at: 3.0, slot: .primary)?.text == "Hello")
+ 81 | check("B7 delay does not move other slot", ctl.activeCue(at: 2.0, slot: .secondary)?.text == "Hello")
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:80:1: error: expressions are not allowed at the top level
+ 78 | 
+ 79 | ctl.setDelay(1.5, slot: .primary)
+ 80 | check("B6 positive delay shows cue later", ctl.activeCue(at: 2.0, slot: .primary) == nil && ctl.activeCue(at: 3.0, slot: .primary)?.text == "Hello")
+    | `- error: expressions are not allowed at the top level
+ 81 | check("B7 delay does not move other slot", ctl.activeCue(at: 2.0, slot: .secondary)?.text == "Hello")
+ 82 | ctl.setDelay(.nan, slot: .primary)
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:81:1: error: expressions are not allowed at the top level
+ 79 | ctl.setDelay(1.5, slot: .primary)
+ 80 | check("B6 positive delay shows cue later", ctl.activeCue(at: 2.0, slot: .primary) == nil && ctl.activeCue(at: 3.0, slot: .primary)?.text == "Hello")
+ 81 | check("B7 delay does not move other slot", ctl.activeCue(at: 2.0, slot: .secondary)?.text == "Hello")
+    | `- error: expressions are not allowed at the top level
+ 82 | ctl.setDelay(.nan, slot: .primary)
+ 83 | check("B8 non-finite delay ignored", ctl.activeCue(at: 3.0, slot: .primary)?.text == "Hello")
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:82:1: error: expressions are not allowed at the top level
+ 80 | check("B6 positive delay shows cue later", ctl.activeCue(at: 2.0, slot: .primary) == nil && ctl.activeCue(at: 3.0, slot: .primary)?.text == "Hello")
+ 81 | check("B7 delay does not move other slot", ctl.activeCue(at: 2.0, slot: .secondary)?.text == "Hello")
+ 82 | ctl.setDelay(.nan, slot: .primary)
+    | `- error: expressions are not allowed at the top level
+ 83 | check("B8 non-finite delay ignored", ctl.activeCue(at: 3.0, slot: .primary)?.text == "Hello")
+ 84 | 
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:83:1: error: expressions are not allowed at the top level
+ 81 | check("B7 delay does not move other slot", ctl.activeCue(at: 2.0, slot: .secondary)?.text == "Hello")
+ 82 | ctl.setDelay(.nan, slot: .primary)
+ 83 | check("B8 non-finite delay ignored", ctl.activeCue(at: 3.0, slot: .primary)?.text == "Hello")
+    | `- error: expressions are not allowed at the top level
+ 84 | 
+ 85 | ctl.setVisible(false, slot: .primary)
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:85:1: error: expressions are not allowed at the top level
+ 83 | check("B8 non-finite delay ignored", ctl.activeCue(at: 3.0, slot: .primary)?.text == "Hello")
+ 84 | 
+ 85 | ctl.setVisible(false, slot: .primary)
+    | `- error: expressions are not allowed at the top level
+ 86 | check("B9 hidden slot reports no cue", ctl.activeCue(at: 3.0, slot: .primary) == nil)
+ 87 | ctl.setVisible(true, slot: .primary)
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:86:1: error: expressions are not allowed at the top level
+ 84 | 
+ 85 | ctl.setVisible(false, slot: .primary)
+ 86 | check("B9 hidden slot reports no cue", ctl.activeCue(at: 3.0, slot: .primary) == nil)
+    | `- error: expressions are not allowed at the top level
+ 87 | ctl.setVisible(true, slot: .primary)
+ 88 | check("B10 re-shown slot reports again", ctl.activeCue(at: 3.0, slot: .primary)?.text == "Hello")
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:87:1: error: expressions are not allowed at the top level
+ 85 | ctl.setVisible(false, slot: .primary)
+ 86 | check("B9 hidden slot reports no cue", ctl.activeCue(at: 3.0, slot: .primary) == nil)
+ 87 | ctl.setVisible(true, slot: .primary)
+    | `- error: expressions are not allowed at the top level
+ 88 | check("B10 re-shown slot reports again", ctl.activeCue(at: 3.0, slot: .primary)?.text == "Hello")
+ 89 | 
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:88:1: error: expressions are not allowed at the top level
+ 86 | check("B9 hidden slot reports no cue", ctl.activeCue(at: 3.0, slot: .primary) == nil)
+ 87 | ctl.setVisible(true, slot: .primary)
+ 88 | check("B10 re-shown slot reports again", ctl.activeCue(at: 3.0, slot: .primary)?.text == "Hello")
+    | `- error: expressions are not allowed at the top level
+ 89 | 
+ 90 | ctl.reset()
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:90:1: error: expressions are not allowed at the top level
+ 88 | check("B10 re-shown slot reports again", ctl.activeCue(at: 3.0, slot: .primary)?.text == "Hello")
+ 89 | 
+ 90 | ctl.reset()
+    | `- error: expressions are not allowed at the top level
+ 91 | check("B11 reset unloads secondary", ctl.activeCue(at: 2.0, slot: .secondary) == nil)
+ 92 | check("B12 reset zeroes delay", ctl.activeCue(at: 2.0, slot: .primary)?.text == "Hello")
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:91:1: error: expressions are not allowed at the top level
+ 89 | 
+ 90 | ctl.reset()
+ 91 | check("B11 reset unloads secondary", ctl.activeCue(at: 2.0, slot: .secondary) == nil)
+    | `- error: expressions are not allowed at the top level
+ 92 | check("B12 reset zeroes delay", ctl.activeCue(at: 2.0, slot: .primary)?.text == "Hello")
+ 93 | check("B13 reset keeps primary loaded", ctl.primary != nil)
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:92:1: error: expressions are not allowed at the top level
+ 90 | ctl.reset()
+ 91 | check("B11 reset unloads secondary", ctl.activeCue(at: 2.0, slot: .secondary) == nil)
+ 92 | check("B12 reset zeroes delay", ctl.activeCue(at: 2.0, slot: .primary)?.text == "Hello")
+    | `- error: expressions are not allowed at the top level
+ 93 | check("B13 reset keeps primary loaded", ctl.primary != nil)
+ 94 | 
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:93:1: error: expressions are not allowed at the top level
+ 91 | check("B11 reset unloads secondary", ctl.activeCue(at: 2.0, slot: .secondary) == nil)
+ 92 | check("B12 reset zeroes delay", ctl.activeCue(at: 2.0, slot: .primary)?.text == "Hello")
+ 93 | check("B13 reset keeps primary loaded", ctl.primary != nil)
+    | `- error: expressions are not allowed at the top level
+ 94 | 
+ 95 | // C-series: content identity differs between tracks
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:97:1: error: expressions are not allowed at the top level
+ 95 | // C-series: content identity differs between tracks
+ 96 | let srt2 = srt.replacingOccurrences(of: "Hello", with: "Hallo")
+ 97 | try! srt2.write(toFile: dir + "/movie.de.srt", atomically: true, encoding: .utf8)
+    | `- error: expressions are not allowed at the top level
+ 98 | let track2 = try! SubtitleTrack.load(path: dir + "/movie.de.srt")
+ 99 | ctl.selectSecondary(track2)
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:99:1: error: expressions are not allowed at the top level
+ 97 | try! srt2.write(toFile: dir + "/movie.de.srt", atomically: true, encoding: .utf8)
+ 98 | let track2 = try! SubtitleTrack.load(path: dir + "/movie.de.srt")
+ 99 | ctl.selectSecondary(track2)
+    | `- error: expressions are not allowed at the top level
+100 | let idP = ctl.activeCueIdentity(at: 2.0, slot: .primary)
+101 | let idS = ctl.activeCueIdentity(at: 2.0, slot: .secondary)
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:102:1: error: expressions are not allowed at the top level
+100 | let idP = ctl.activeCueIdentity(at: 2.0, slot: .primary)
+101 | let idS = ctl.activeCueIdentity(at: 2.0, slot: .secondary)
+102 | check("C1 same index, different content id across tracks", idP?.cueIndex == idS?.cueIndex && idP?.trackContentID != idS?.trackContentID)
+    | `- error: expressions are not allowed at the top level
+103 | 
+104 | try? FileManager.default.removeItem(atPath: dir)
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:104:1: error: expressions are not allowed at the top level
+102 | check("C1 same index, different content id across tracks", idP?.cueIndex == idS?.cueIndex && idP?.trackContentID != idS?.trackContentID)
+103 | 
+104 | try? FileManager.default.removeItem(atPath: dir)
+    | `- error: expressions are not allowed at the top level
+105 | 
+106 | // 1ns-224 (CONF-global-sub-font-size): the configured mpv sub-font-size
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:109:1: error: expressions are not allowed at the top level
+107 | // reaches the rendered size as a fraction of the mpv default 55, applied to
+108 | // the 22.0 base, then scaled; invalid values refuse typed, never clamped.
+109 | check("F224-1 unset falls back to the 22.0 base", SubtitleTypography.renderedFontSize(scale: 1.0) == 22.0)
+    | `- error: expressions are not allowed at the top level
+110 | check("F224-2 scale-only result unchanged", SubtitleTypography.renderedFontSize(scale: 1.5) == 22.0 * 1.5)
+111 | check("F224-3 configured 30 maps to 12.0 by the stated rule", SubtitleTypography.renderedFontSize(configured: 30, scale: 1.0) == .success(12.0))
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:110:1: error: expressions are not allowed at the top level
+108 | // the 22.0 base, then scaled; invalid values refuse typed, never clamped.
+109 | check("F224-1 unset falls back to the 22.0 base", SubtitleTypography.renderedFontSize(scale: 1.0) == 22.0)
+110 | check("F224-2 scale-only result unchanged", SubtitleTypography.renderedFontSize(scale: 1.5) == 22.0 * 1.5)
+    | `- error: expressions are not allowed at the top level
+111 | check("F224-3 configured 30 maps to 12.0 by the stated rule", SubtitleTypography.renderedFontSize(configured: 30, scale: 1.0) == .success(12.0))
+112 | check("F224-4 zero refuses as .zero", SubtitleTypography.renderedFontSize(configured: 0, scale: 1.0) == .failure(.zero))
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:111:1: error: expressions are not allowed at the top level
+109 | check("F224-1 unset falls back to the 22.0 base", SubtitleTypography.renderedFontSize(scale: 1.0) == 22.0)
+110 | check("F224-2 scale-only result unchanged", SubtitleTypography.renderedFontSize(scale: 1.5) == 22.0 * 1.5)
+111 | check("F224-3 configured 30 maps to 12.0 by the stated rule", SubtitleTypography.renderedFontSize(configured: 30, scale: 1.0) == .success(12.0))
+    | `- error: expressions are not allowed at the top level
+112 | check("F224-4 zero refuses as .zero", SubtitleTypography.renderedFontSize(configured: 0, scale: 1.0) == .failure(.zero))
+113 | check("F224-5 negative refuses as .negative", SubtitleTypography.renderedFontSize(configured: -30, scale: 1.0) == .failure(.negative))
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:112:1: error: expressions are not allowed at the top level
+110 | check("F224-2 scale-only result unchanged", SubtitleTypography.renderedFontSize(scale: 1.5) == 22.0 * 1.5)
+111 | check("F224-3 configured 30 maps to 12.0 by the stated rule", SubtitleTypography.renderedFontSize(configured: 30, scale: 1.0) == .success(12.0))
+112 | check("F224-4 zero refuses as .zero", SubtitleTypography.renderedFontSize(configured: 0, scale: 1.0) == .failure(.zero))
+    | `- error: expressions are not allowed at the top level
+113 | check("F224-5 negative refuses as .negative", SubtitleTypography.renderedFontSize(configured: -30, scale: 1.0) == .failure(.negative))
+114 | check("F224-6 non-finite refuses as .nonFinite", SubtitleTypography.renderedFontSize(configured: .nan, scale: 1.0) == .failure(.nonFinite))
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:113:1: error: expressions are not allowed at the top level
+111 | check("F224-3 configured 30 maps to 12.0 by the stated rule", SubtitleTypography.renderedFontSize(configured: 30, scale: 1.0) == .success(12.0))
+112 | check("F224-4 zero refuses as .zero", SubtitleTypography.renderedFontSize(configured: 0, scale: 1.0) == .failure(.zero))
+113 | check("F224-5 negative refuses as .negative", SubtitleTypography.renderedFontSize(configured: -30, scale: 1.0) == .failure(.negative))
+    | `- error: expressions are not allowed at the top level
+114 | check("F224-6 non-finite refuses as .nonFinite", SubtitleTypography.renderedFontSize(configured: .nan, scale: 1.0) == .failure(.nonFinite))
+115 | check("F224-7 configured 30 at scale 1.0 is 12.0", SubtitleTypography.renderedFontSize(configured: 30, scale: 1.0) == .success(12.0))
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:114:1: error: expressions are not allowed at the top level
+112 | check("F224-4 zero refuses as .zero", SubtitleTypography.renderedFontSize(configured: 0, scale: 1.0) == .failure(.zero))
+113 | check("F224-5 negative refuses as .negative", SubtitleTypography.renderedFontSize(configured: -30, scale: 1.0) == .failure(.negative))
+114 | check("F224-6 non-finite refuses as .nonFinite", SubtitleTypography.renderedFontSize(configured: .nan, scale: 1.0) == .failure(.nonFinite))
+    | `- error: expressions are not allowed at the top level
+115 | check("F224-7 configured 30 at scale 1.0 is 12.0", SubtitleTypography.renderedFontSize(configured: 30, scale: 1.0) == .success(12.0))
+116 | check("F224-8 configured 30 at scale 2.0 is 24.0", SubtitleTypography.renderedFontSize(configured: 30, scale: 2.0) == .success(24.0))
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:115:1: error: expressions are not allowed at the top level
+113 | check("F224-5 negative refuses as .negative", SubtitleTypography.renderedFontSize(configured: -30, scale: 1.0) == .failure(.negative))
+114 | check("F224-6 non-finite refuses as .nonFinite", SubtitleTypography.renderedFontSize(configured: .nan, scale: 1.0) == .failure(.nonFinite))
+115 | check("F224-7 configured 30 at scale 1.0 is 12.0", SubtitleTypography.renderedFontSize(configured: 30, scale: 1.0) == .success(12.0))
+    | `- error: expressions are not allowed at the top level
+116 | check("F224-8 configured 30 at scale 2.0 is 24.0", SubtitleTypography.renderedFontSize(configured: 30, scale: 2.0) == .success(24.0))
+117 | 
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:116:1: error: expressions are not allowed at the top level
+114 | check("F224-6 non-finite refuses as .nonFinite", SubtitleTypography.renderedFontSize(configured: .nan, scale: 1.0) == .failure(.nonFinite))
+115 | check("F224-7 configured 30 at scale 1.0 is 12.0", SubtitleTypography.renderedFontSize(configured: 30, scale: 1.0) == .success(12.0))
+116 | check("F224-8 configured 30 at scale 2.0 is 24.0", SubtitleTypography.renderedFontSize(configured: 30, scale: 2.0) == .success(24.0))
+    | `- error: expressions are not allowed at the top level
+117 | 
+118 | print(failures == 0 ? "subtitle-controller-tests: all pass" : "subtitle-controller-tests: \(failures) FAIL")
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:118:1: error: expressions are not allowed at the top level
+116 | check("F224-8 configured 30 at scale 2.0 is 24.0", SubtitleTypography.renderedFontSize(configured: 30, scale: 2.0) == .success(24.0))
+117 | 
+118 | print(failures == 0 ? "subtitle-controller-tests: all pass" : "subtitle-controller-tests: \(failures) FAIL")
+    | `- error: expressions are not allowed at the top level
+119 | exit(failures == 0 ? 0 : 1)
+120 | 
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:119:1: error: expressions are not allowed at the top level
+117 | 
+118 | print(failures == 0 ? "subtitle-controller-tests: all pass" : "subtitle-controller-tests: \(failures) FAIL")
+119 | exit(failures == 0 ? 0 : 1)
+    | `- error: expressions are not allowed at the top level
+120 | 
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:111:111: error: extra argument 'configured' in call
+109 | check("F224-1 unset falls back to the 22.0 base", SubtitleTypography.renderedFontSize(scale: 1.0) == 22.0)
+110 | check("F224-2 scale-only result unchanged", SubtitleTypography.renderedFontSize(scale: 1.5) == 22.0 * 1.5)
+111 | check("F224-3 configured 30 maps to 12.0 by the stated rule", SubtitleTypography.renderedFontSize(configured: 30, scale: 1.0) == .success(12.0))
+    |                                                                                                               `- error: extra argument 'configured' in call
+112 | check("F224-4 zero refuses as .zero", SubtitleTypography.renderedFontSize(configured: 0, scale: 1.0) == .failure(.zero))
+113 | check("F224-5 negative refuses as .negative", SubtitleTypography.renderedFontSize(configured: -30, scale: 1.0) == .failure(.negative))
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:111:131: error: type 'Double' has no member 'success'
+109 | check("F224-1 unset falls back to the 22.0 base", SubtitleTypography.renderedFontSize(scale: 1.0) == 22.0)
+110 | check("F224-2 scale-only result unchanged", SubtitleTypography.renderedFontSize(scale: 1.5) == 22.0 * 1.5)
+111 | check("F224-3 configured 30 maps to 12.0 by the stated rule", SubtitleTypography.renderedFontSize(configured: 30, scale: 1.0) == .success(12.0))
+    |                                                                                                                                   `- error: type 'Double' has no member 'success'
+112 | check("F224-4 zero refuses as .zero", SubtitleTypography.renderedFontSize(configured: 0, scale: 1.0) == .failure(.zero))
+113 | check("F224-5 negative refuses as .negative", SubtitleTypography.renderedFontSize(configured: -30, scale: 1.0) == .failure(.negative))
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:112:87: error: extra argument 'configured' in call
+110 | check("F224-2 scale-only result unchanged", SubtitleTypography.renderedFontSize(scale: 1.5) == 22.0 * 1.5)
+111 | check("F224-3 configured 30 maps to 12.0 by the stated rule", SubtitleTypography.renderedFontSize(configured: 30, scale: 1.0) == .success(12.0))
+112 | check("F224-4 zero refuses as .zero", SubtitleTypography.renderedFontSize(configured: 0, scale: 1.0) == .failure(.zero))
+    |                                                                                       `- error: extra argument 'configured' in call
+113 | check("F224-5 negative refuses as .negative", SubtitleTypography.renderedFontSize(configured: -30, scale: 1.0) == .failure(.negative))
+114 | check("F224-6 non-finite refuses as .nonFinite", SubtitleTypography.renderedFontSize(configured: .nan, scale: 1.0) == .failure(.nonFinite))
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:112:106: error: type 'Double' has no member 'failure'
+110 | check("F224-2 scale-only result unchanged", SubtitleTypography.renderedFontSize(scale: 1.5) == 22.0 * 1.5)
+111 | check("F224-3 configured 30 maps to 12.0 by the stated rule", SubtitleTypography.renderedFontSize(configured: 30, scale: 1.0) == .success(12.0))
+112 | check("F224-4 zero refuses as .zero", SubtitleTypography.renderedFontSize(configured: 0, scale: 1.0) == .failure(.zero))
+    |                                                                                                          `- error: type 'Double' has no member 'failure'
+113 | check("F224-5 negative refuses as .negative", SubtitleTypography.renderedFontSize(configured: -30, scale: 1.0) == .failure(.negative))
+114 | check("F224-6 non-finite refuses as .nonFinite", SubtitleTypography.renderedFontSize(configured: .nan, scale: 1.0) == .failure(.nonFinite))
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:112:115: error: cannot infer contextual base in reference to member 'zero'
+110 | check("F224-2 scale-only result unchanged", SubtitleTypography.renderedFontSize(scale: 1.5) == 22.0 * 1.5)
+111 | check("F224-3 configured 30 maps to 12.0 by the stated rule", SubtitleTypography.renderedFontSize(configured: 30, scale: 1.0) == .success(12.0))
+112 | check("F224-4 zero refuses as .zero", SubtitleTypography.renderedFontSize(configured: 0, scale: 1.0) == .failure(.zero))
+    |                                                                                                                   `- error: cannot infer contextual base in reference to member 'zero'
+113 | check("F224-5 negative refuses as .negative", SubtitleTypography.renderedFontSize(configured: -30, scale: 1.0) == .failure(.negative))
+114 | check("F224-6 non-finite refuses as .nonFinite", SubtitleTypography.renderedFontSize(configured: .nan, scale: 1.0) == .failure(.nonFinite))
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:113:95: error: extra argument 'configured' in call
+111 | check("F224-3 configured 30 maps to 12.0 by the stated rule", SubtitleTypography.renderedFontSize(configured: 30, scale: 1.0) == .success(12.0))
+112 | check("F224-4 zero refuses as .zero", SubtitleTypography.renderedFontSize(configured: 0, scale: 1.0) == .failure(.zero))
+113 | check("F224-5 negative refuses as .negative", SubtitleTypography.renderedFontSize(configured: -30, scale: 1.0) == .failure(.negative))
+    |                                                                                               `- error: extra argument 'configured' in call
+114 | check("F224-6 non-finite refuses as .nonFinite", SubtitleTypography.renderedFontSize(configured: .nan, scale: 1.0) == .failure(.nonFinite))
+115 | check("F224-7 configured 30 at scale 1.0 is 12.0", SubtitleTypography.renderedFontSize(configured: 30, scale: 1.0) == .success(12.0))
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:113:116: error: type 'Double' has no member 'failure'
+111 | check("F224-3 configured 30 maps to 12.0 by the stated rule", SubtitleTypography.renderedFontSize(configured: 30, scale: 1.0) == .success(12.0))
+112 | check("F224-4 zero refuses as .zero", SubtitleTypography.renderedFontSize(configured: 0, scale: 1.0) == .failure(.zero))
+113 | check("F224-5 negative refuses as .negative", SubtitleTypography.renderedFontSize(configured: -30, scale: 1.0) == .failure(.negative))
+    |                                                                                                                    `- error: type 'Double' has no member 'failure'
+114 | check("F224-6 non-finite refuses as .nonFinite", SubtitleTypography.renderedFontSize(configured: .nan, scale: 1.0) == .failure(.nonFinite))
+115 | check("F224-7 configured 30 at scale 1.0 is 12.0", SubtitleTypography.renderedFontSize(configured: 30, scale: 1.0) == .success(12.0))
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:113:125: error: cannot infer contextual base in reference to member 'negative'
+111 | check("F224-3 configured 30 maps to 12.0 by the stated rule", SubtitleTypography.renderedFontSize(configured: 30, scale: 1.0) == .success(12.0))
+112 | check("F224-4 zero refuses as .zero", SubtitleTypography.renderedFontSize(configured: 0, scale: 1.0) == .failure(.zero))
+113 | check("F224-5 negative refuses as .negative", SubtitleTypography.renderedFontSize(configured: -30, scale: 1.0) == .failure(.negative))
+    |                                                                                                                             `- error: cannot infer contextual base in reference to member 'negative'
+114 | check("F224-6 non-finite refuses as .nonFinite", SubtitleTypography.renderedFontSize(configured: .nan, scale: 1.0) == .failure(.nonFinite))
+115 | check("F224-7 configured 30 at scale 1.0 is 12.0", SubtitleTypography.renderedFontSize(configured: 30, scale: 1.0) == .success(12.0))
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:114:99: error: extra argument 'configured' in call
+112 | check("F224-4 zero refuses as .zero", SubtitleTypography.renderedFontSize(configured: 0, scale: 1.0) == .failure(.zero))
+113 | check("F224-5 negative refuses as .negative", SubtitleTypography.renderedFontSize(configured: -30, scale: 1.0) == .failure(.negative))
+114 | check("F224-6 non-finite refuses as .nonFinite", SubtitleTypography.renderedFontSize(configured: .nan, scale: 1.0) == .failure(.nonFinite))
+    |                                                                                                   `- error: extra argument 'configured' in call
+115 | check("F224-7 configured 30 at scale 1.0 is 12.0", SubtitleTypography.renderedFontSize(configured: 30, scale: 1.0) == .success(12.0))
+116 | check("F224-8 configured 30 at scale 2.0 is 24.0", SubtitleTypography.renderedFontSize(configured: 30, scale: 2.0) == .success(24.0))
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:114:99: error: cannot infer contextual base in reference to member 'nan'
+112 | check("F224-4 zero refuses as .zero", SubtitleTypography.renderedFontSize(configured: 0, scale: 1.0) == .failure(.zero))
+113 | check("F224-5 negative refuses as .negative", SubtitleTypography.renderedFontSize(configured: -30, scale: 1.0) == .failure(.negative))
+114 | check("F224-6 non-finite refuses as .nonFinite", SubtitleTypography.renderedFontSize(configured: .nan, scale: 1.0) == .failure(.nonFinite))
+    |                                                                                                   `- error: cannot infer contextual base in reference to member 'nan'
+115 | check("F224-7 configured 30 at scale 1.0 is 12.0", SubtitleTypography.renderedFontSize(configured: 30, scale: 1.0) == .success(12.0))
+116 | check("F224-8 configured 30 at scale 2.0 is 24.0", SubtitleTypography.renderedFontSize(configured: 30, scale: 2.0) == .success(24.0))
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:114:120: error: type 'Double' has no member 'failure'
+112 | check("F224-4 zero refuses as .zero", SubtitleTypography.renderedFontSize(configured: 0, scale: 1.0) == .failure(.zero))
+113 | check("F224-5 negative refuses as .negative", SubtitleTypography.renderedFontSize(configured: -30, scale: 1.0) == .failure(.negative))
+114 | check("F224-6 non-finite refuses as .nonFinite", SubtitleTypography.renderedFontSize(configured: .nan, scale: 1.0) == .failure(.nonFinite))
+    |                                                                                                                        `- error: type 'Double' has no member 'failure'
+115 | check("F224-7 configured 30 at scale 1.0 is 12.0", SubtitleTypography.renderedFontSize(configured: 30, scale: 1.0) == .success(12.0))
+116 | check("F224-8 configured 30 at scale 2.0 is 24.0", SubtitleTypography.renderedFontSize(configured: 30, scale: 2.0) == .success(24.0))
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:114:129: error: cannot infer contextual base in reference to member 'nonFinite'
+112 | check("F224-4 zero refuses as .zero", SubtitleTypography.renderedFontSize(configured: 0, scale: 1.0) == .failure(.zero))
+113 | check("F224-5 negative refuses as .negative", SubtitleTypography.renderedFontSize(configured: -30, scale: 1.0) == .failure(.negative))
+114 | check("F224-6 non-finite refuses as .nonFinite", SubtitleTypography.renderedFontSize(configured: .nan, scale: 1.0) == .failure(.nonFinite))
+    |                                                                                                                                 `- error: cannot infer contextual base in reference to member 'nonFinite'
+115 | check("F224-7 configured 30 at scale 1.0 is 12.0", SubtitleTypography.renderedFontSize(configured: 30, scale: 1.0) == .success(12.0))
+116 | check("F224-8 configured 30 at scale 2.0 is 24.0", SubtitleTypography.renderedFontSize(configured: 30, scale: 2.0) == .success(24.0))
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:115:100: error: extra argument 'configured' in call
+113 | check("F224-5 negative refuses as .negative", SubtitleTypography.renderedFontSize(configured: -30, scale: 1.0) == .failure(.negative))
+114 | check("F224-6 non-finite refuses as .nonFinite", SubtitleTypography.renderedFontSize(configured: .nan, scale: 1.0) == .failure(.nonFinite))
+115 | check("F224-7 configured 30 at scale 1.0 is 12.0", SubtitleTypography.renderedFontSize(configured: 30, scale: 1.0) == .success(12.0))
+    |                                                                                                    `- error: extra argument 'configured' in call
+116 | check("F224-8 configured 30 at scale 2.0 is 24.0", SubtitleTypography.renderedFontSize(configured: 30, scale: 2.0) == .success(24.0))
+117 | 
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:115:120: error: type 'Double' has no member 'success'
+113 | check("F224-5 negative refuses as .negative", SubtitleTypography.renderedFontSize(configured: -30, scale: 1.0) == .failure(.negative))
+114 | check("F224-6 non-finite refuses as .nonFinite", SubtitleTypography.renderedFontSize(configured: .nan, scale: 1.0) == .failure(.nonFinite))
+115 | check("F224-7 configured 30 at scale 1.0 is 12.0", SubtitleTypography.renderedFontSize(configured: 30, scale: 1.0) == .success(12.0))
+    |                                                                                                                        `- error: type 'Double' has no member 'success'
+116 | check("F224-8 configured 30 at scale 2.0 is 24.0", SubtitleTypography.renderedFontSize(configured: 30, scale: 2.0) == .success(24.0))
+117 | 
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:116:100: error: extra argument 'configured' in call
+114 | check("F224-6 non-finite refuses as .nonFinite", SubtitleTypography.renderedFontSize(configured: .nan, scale: 1.0) == .failure(.nonFinite))
+115 | check("F224-7 configured 30 at scale 1.0 is 12.0", SubtitleTypography.renderedFontSize(configured: 30, scale: 1.0) == .success(12.0))
+116 | check("F224-8 configured 30 at scale 2.0 is 24.0", SubtitleTypography.renderedFontSize(configured: 30, scale: 2.0) == .success(24.0))
+    |                                                                                                    `- error: extra argument 'configured' in call
+117 | 
+118 | print(failures == 0 ? "subtitle-controller-tests: all pass" : "subtitle-controller-tests: \(failures) FAIL")
+
+/tmp/r157/1ns-224/1ns-224/SubtitleControllerTests.swift:116:120: error: type 'Double' has no member 'success'
+114 | check("F224-6 non-finite refuses as .nonFinite", SubtitleTypography.renderedFontSize(configured: .nan, scale: 1.0) == .failure(.nonFinite))
+115 | check("F224-7 configured 30 at scale 1.0 is 12.0", SubtitleTypography.renderedFontSize(configured: 30, scale: 1.0) == .success(12.0))
+116 | check("F224-8 configured 30 at scale 2.0 is 24.0", SubtitleTypography.renderedFontSize(configured: 30, scale: 2.0) == .success(24.0))
+    |                                                                                                                        `- error: type 'Double' has no member 'success'
+117 | 
+118 | print(failures == 0 ? "subtitle-controller-tests: all pass" : "subtitle-controller-tests: \(failures) FAIL")
