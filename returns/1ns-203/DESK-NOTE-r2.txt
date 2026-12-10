@@ -1,0 +1,11 @@
+1ns-203 round-2 return (G1177, 2026-12-10 11:58): archive sha256 18021f3a3c814cac830e90646c0db97c066d4cb3f66679acb2da00d11d0d1701,
+equals the page entry. Inner SHA256SUMS verified by the desk, all files OK.
+Unpacked into returns/1ns-203/; the round-112 copy is kept under round112-superseded/.
+
+cmp against the round-112 copy:
+Same card change, new base. One-line base difference (extensions carries "vtt"). The two call sites that failed the ops build are unchanged: line 152 `isLoadableFile(joinedPath([dir], $0))` and line 157 `isLoadableFile(joinedPath([dir, name], $0))`, so the revise packet applies to this file as written. main.swift byte-identical.
+
+Coverage: the ops host log in this folder (HOST-RUN-20261210.log) was produced from the
+round-112 bytes, not from these. Where the product file and main.swift are unchanged the
+run carries over; where the product file changed (204, 205, 207 base) the run does not
+cover it and the card needs a fresh ops run before it closes.

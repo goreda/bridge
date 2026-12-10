@@ -1,7 +1,7 @@
 import Foundation
 
 /// Sidecar subtitle track loader (lanes L5/L6, unit u2): picks the parser by
-/// file extension (.srt, .ass, .ssa) and returns cues plus the optional ASS
+/// file extension (.srt, .vtt, .ass, .ssa) and returns cues plus the optional ASS
 /// style table. Unknown extensions and unreadable files are typed refusals,
 /// never silent fallbacks. Pure loader; no playback or rendering here.
 public enum SubtitleTrack {
@@ -12,7 +12,7 @@ public enum SubtitleTrack {
     }
 
     public struct Track: Equatable, Sendable {
-        public let format: String // "srt" or "ass" (.ssa normalizes to "ass")
+        public let format: String // "srt", "vtt" or "ass" (.ssa normalizes to "ass")
         public let cues: [SubtitleCue]
         public let styles: [ASSParser.Style]
         /// ASS override blocks detected during load: UNSUPPORTED rendering
@@ -76,12 +76,16 @@ public enum SubtitleTrack {
 
     public static func load(path: String) throws -> Track {
         let ext = (path as NSString).pathExtension.lowercased()
-        guard ext == "srt" || ext == "ass" || ext == "ssa" else { throw LoadError.unknownFormat(path: path) }
+        guard ext == "srt" || ext == "vtt" || ext == "ass" || ext == "ssa" else { throw LoadError.unknownFormat(path: path) }
         guard let data = FileManager.default.contents(atPath: path), let text = String(data: data, encoding: .utf8) else {
             throw LoadError.unreadable(path: path)
         }
         if ext == "srt" {
             return Track(format: "srt", cues: try SRTParser.parse(text), styles: [],
+                         unsupportedOverrides: [], skippedStyles: [], playResX: nil, playResY: nil)
+        }
+        if ext == "vtt" {
+            return Track(format: "vtt", cues: try VTTParser.parseThrowing(text), styles: [],
                          unsupportedOverrides: [], skippedStyles: [], playResX: nil, playResY: nil)
         }
         let doc = try ASSParser.parse(text)

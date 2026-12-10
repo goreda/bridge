@@ -8,7 +8,7 @@ import Foundation
 /// typed refusals via SubtitleTrack.load). Discovery only; no parsing here.
 public enum SubtitleAutoLoad {
 
-    public static let extensions: Set<String> = ["srt", "ass", "ssa"]
+    public static let extensions: Set<String> = ["srt", "vtt", "ass", "ssa"]
 
     public struct Candidate: Equatable, Sendable {
         public let path: String
