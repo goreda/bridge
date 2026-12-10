@@ -1,0 +1,19 @@
+gorav main at capture: 0c01c0c7036db3feaa9ea3bb3c93eb15f7806e71
+short: 0c01c0c7
+subject: B path: per-reference audit of the registry, three reproduction sentences, and the audio hole named
+path in that repo: Sources/GorAVSubtitles (17 files)
+captured: 2026-12-10T22:42Z by ops, from the git object store, not from a working tree
+command: git archive --format=tar 0c01c0c7036db3feaa9ea3bb3c93eb15f7806e71 Sources/GorAVSubtitles
+archive: gorav-0c01c0c7-Sources-GorAVSubtitles.tar
+archive sha256: 26544e22433c455614907086d26df468ab557d29b015e84276340f33bf9691bb
+archive bytes: 184320
+per-file list: FILES.tsv (path, bytes, sha256, git blob sha1)
+byte check: every file here hashes to its git blob at that commit; 17 of 17 matched, 0 mismatched
+
+If the main sha above is not the tip you think is current, this snapshot is stale: take the path
+in it as the sha it names, not as "latest".
+
+supersedes: none (this is the first main-bytes snapshot of Sources/GorAVSubtitles)
+superseded by: none yet. When gorav main moves, a new snapshots/main-bytes/gorav-<sha12>/ appears
+and this line is where the newer directory's name goes, so a reader who lands here by bookmark is
+told where to go instead of listing the tree.
