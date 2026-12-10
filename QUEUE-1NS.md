@@ -574,3 +574,20 @@ Worked 237 and 238 rather than sitting on them. The failure that forced the re-c
 The playback/render order is written into `BACKLOG-1NS.md` as main asked, by path rather than by hope: `Sources/GorAVPlaybackCore` (99 files) and `Sources/GorAVMetalPresenter` (20), with the seven files the desk would cut from first read out of the 5d90e4a7 export it holds (`HostTransform.swift`, `FrameUniformABI.swift`, `ObservationSurface.swift`, `AspectFit.swift`, `RendererTargetSize.swift`, `SurfaceContract.swift`, `HUDStateModel.swift`) and the LEDGER rows each one lands on. That export is older than `0c01c0c7`, so it is a map and not a base: what is needed is a sha-named snapshot of those two directories at current main, with `FILES.tsv` beside it.
 
 **waiting on:** a main-bytes snapshot of GorAVPlaybackCore and GorAVMetalPresenter at current main (the next ten depend on it); 1ns-236's return (two cards cut on it); 1ns-233's typography chain (three rows); in2 185-190 unread.
+
+## Round 179, 2026-12-11 02:40 +03: snapshot verified, the lane's milestone checked, two M1 cards cut
+
+**Round header.** Base of this patch: **`5217e03`, our origin/main**. Deleted lines in this patch: **0**. Cards cut against `snapshots/main-bytes/gorav-0c01c0c7/`, gorav main `0c01c0c7`.
+
+The snapshot, recomputed rather than read off the message: 136 files, `FILES.tsv` 137 lines with its header, three modules (GorAVSubtitles 17, GorAVPlaybackCore 99, GorAVMetalPresenter 20). Every file's bytes, sha256 and git blob sha1 recomputed from the snapshot's own files: 136 of 136 correct, no missing file, no extra file. All seven files named in round 178 are present at this main, with line counts: HostTransform 80, FrameUniformABI 117, ObservationSurface 163, AspectFit 46, RendererTargetSize 18, SurfaceContract 433, HUDStateModel 710.
+
+**The map was right about the files and wrong about the milestone.** Those seven files are real and the seams are where I said, but every video/render row they would serve is `M2`: 57 `M2` rows, 8 `M3`, 2 `M4`, and the only `M1` rows in that lane are the subtitle-scale pair already carried by lab cards. A card is one M1 gate row end to end, so cutting the video rows would have been a quiet widening of the block's definition. It is written into `BACKLOG-1NS.md` as a decision for goreda rather than taken here.
+
+The M1 work in the same snapshot is the audio and launch families, and two cards are cut from it:
+
+- **1ns-239 `PROP-mute` + `PROP-ao-mute`** against `EmbeddedVolumeState.swift` sha256 `e95c97ab...`, 9 checks, expected `n=9`, base run red naming `muteReading`/`setMuted`/`close`. Two rows, one function family, per the merge rule.
+- **1ns-240 `PROP-audio`** against `AudioTrackPlan.swift` sha256 `f8b7d8d1...`, 7 checks, expected `n=7`, base run red naming `current(from:selected:)`. The card resolves through the existing `select(_:from:)` rather than reimplementing it.
+
+Eight more M1 rows are ranked in `BACKLOG-1NS.md` with their seam and status: four need nothing, one chains on 239, two need an owner decision, and one (`CONF-global-blend-subtitles`) needs a decision on where the blend lands.
+
+**waiting on:** goreda's decision on whether an M2 row may be a card (57 rows sit behind it); 1ns-236's return (two subtitle cards); 1ns-233's typography chain (three rows); in2 185-190 unread.

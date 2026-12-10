@@ -176,3 +176,24 @@ The subtitle module is accounted for and cannot supply ten. The next ten come fr
 - `GorAVMetalPresenter/core/SurfaceContract.swift` and `GorAVPlaybackCore/HUDStateModel.swift` - both carry `gamma`, so they are where the colour and gamma rows start.
 
 **What the desk needs to make them cards**: the same treatment the subtitle module got - a sha-named snapshot directory `snapshots/main-bytes/gorav-<sha12>/` with `FILES.tsv` (path, bytes, sha256, git blob sha1), `MAIN-SHA.txt` and a tar, taken at current main. Two directories, or one snapshot containing both; the path matters less than the sha in it and the per-file list beside it. With that, each of the rows above becomes a card against identifiable bytes, and the file-count and seam reads above are the map of where each one lands.
+
+## Order, round 179 (2026-12-11 02:40): the ten are M1 after all, and two are cut
+
+Round 178 asked for the playback/render lane and named the video-params seams. That order was wrong on the milestone, and the ledger says so: of the 57 `none` rows in the video/render families, every one is `M2`, and block C defines a card as one M1 gate row end to end. The two M1 rows in that lane are the subtitle-scale pair, already carried by lab cards.
+
+The same snapshot does hold M1 work, in the audio and launch families. Ten M1 rows, ranked, with the seam read at main:
+
+| Rank | Card | M1 row | Seam read at `0c01c0c7` | Status |
+| --- | --- | --- | --- | --- |
+| 1 | 1ns-239 | `PROP-mute` + `PROP-ao-mute` | `EmbeddedVolumeState.swift` sha256 `e95c97ab...`: `EmbeddedAudioState`, `EmbeddedVolumeOutcome`, `EmbeddedAOMuteSupport`, `isSealed`; no read path reporting mute beside the remembered level | cut |
+| 2 | 1ns-240 | `PROP-audio` | `AudioTrackPlan.swift` sha256 `f8b7d8d1...`: `select(_:from:)` and `AudioTrackRefusal` exist; no record of which selector produced the current track | cut |
+| 3 | 1ns-241 | `PROP-secondary-sid` | `SubtitleSidecarPlan.swift` sha256 `8f387a6b...`: `SubtitleSidecarSlot.secondary` exists, and `select` has no secondary read path | next, no blocker |
+| 4 | 1ns-242 | `LAUNCH-sub-visibility` | `SubtitleController.swift` sha256 `435ebcf6...` carries visibility; the launch decision is still a literal in the argument list | next, no blocker |
+| 5 | 1ns-243 | `LAUNCH-volume` | `EmbeddedVolumeState.swift:191` `LaunchAudioState` already types the launch volume; the card is the read path and its refusal, same file as 239, so it chains on it | after 239 |
+| 6 | 1ns-244 | `LAUNCH-pause` | `ChromeStateModel.swift` (sha in `FILES.tsv`), `pauseTransition(now:)` at :293; the launch flag is not typed | no blocker |
+| 7 | 1ns-245 | `CONF-global-slang` | `AudioTrackPlan` language matching exists; the ordered preference list (`English,english,en,eng`) does not, and it is the same shape as `SubtitleSidecarPlan.selectPreferred` | no blocker |
+| 8 | 1ns-246 | `LAUNCH-sub-scale` | `SubtitleSizePreference` is referenced by the launch option; the typed launch value with its restored fallback is the card | no blocker |
+| 9 | `CONF-global-embeddedfonts` | design order | no font-embedding seam in any of the 136 files: fonts are a libass/renderer concern and the module carries no font path at all | needs an owner decision |
+| 10 | `PROP-user-data-gor-test-vr-sub-dial` | design order | no user-data surface in the module; a test hook is not product work until someone decides where the dial lives | needs an owner decision |
+
+Rows deliberately outside this list, with the reason: the 57 `M2` video/render rows (`PROP-video-params*`, `-video-out-params*`, `-video-dec-params*`, `PROP-scale`, `PROP-cscale`, `PROP-hwdec`, `PROP-video-format`, `-frame-info`, `-video-osd`, `PROP-current-tracks-video*`, `PROP-current-window-scale`, `PROP-osd-scale-by-window`, `PROP-playback-abort`) are real work and the seams are real (`HostTransform.swift` `VideoRect`/`EffectiveVideoGeometry`/`effectiveVideoRect`, `FrameUniformABI.swift`, `AspectFit.swift`, `RendererTargetSize.swift`), but a card on them is an M2 card. That needs one decision from goreda: either block C's "one M1 gate row" widens to "one gate row, M1 or M2", or those rows wait until the M1 set runs out. The desk's default, if nobody says otherwise, is to leave them as M2 rows and not cut them, because the block's wording is specific and the desk does not widen its own mandate. `ENGINE-E1-fallback` and `ENGINE-E1-heat` are measurement programmes, not module cards. `CONF-global-blend-subtitles` needs a decision on whether the blend lands in `MetalRenderer.swift` (154 KB, too large for a 2-4 hour card) or in a new seam.
