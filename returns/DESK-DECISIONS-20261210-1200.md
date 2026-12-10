@@ -96,3 +96,26 @@ An archive named returns-r2-1ns-201.tgz also sits on the page, but no entry the 
 ## 1ns-201 and the r2 archive
 
 The page carries an archive named returns-r2-1ns-201.tgz, and no entry the desk has read describes it: G1177 lists 202 to 208 only. 1ns-201 therefore stays on the round-112 bytes that passed 16 of 16, and the desk reads the page entries at the next scan before treating the r2-201 file as a return. It is not excluded from the record; it is held with the reason stated here.
+
+## Ops round 2, relayed by the desk's parent 2026-12-10 12:20
+
+The logs of this round are not in the bridge folders yet; the lines below cite the relay, and each one is replaced by the file citation when the log lands.
+
+| Card | Result | Decision |
+| --- | --- | --- |
+| 1ns-204 | host 11 PASS, SubtitleTrackTests.swift 38 PASS, ALL_CHECKS_PASS, exit 0 | CLOSED, module and test block |
+| 1ns-205 | host 8 PASS, SubtitleTrackTests.swift 35 PASS, ALL_CHECKS_PASS, exit 0 | CLOSED, module and test block |
+| 1ns-207 | 12 PASS, 1 FAIL: "non-finite cue passes through untouched", FAILURES=1, exit 1 | OPEN, REVISE. The desk reads the failing check as the host's, evidence below. |
+| 1ns-208 | the B1-B8 block is queued at ops | OPEN on the block only; the module is closed |
+
+## 1ns-207: why the desk still reads the failing check as the host's
+
+The desk was asked to record this one as a product defect: that a non-finite cue is not preserved. The evidence in the run does not support that, and the desk does not write a product verdict it cannot show.
+
+1. The failing check is `r6.kept.contains(nanCue)` (main.swift:48) where `nanCue` carries `startSeconds = .nan`. `SubtitleCue` is `Equatable` with a `Double` field and a synthesised `==`, so a cue holding NaN is not equal to itself. That expression is false for every possible implementation.
+2. The next check in the same run passes: `r6.kept[1] == cue(1, 4, 6, "b")` (main.swift:49). Indexing `kept[1]` only works if two cues were kept, and the second being the untouched neighbour means the NaN cue sits at index 0. Had the module dropped the NaN cue, that line would have trapped and the remaining PASS lines would not exist. They do exist, in the log, in order.
+3. `SubtitleSchedule.fixTiming` is byte-identical between the round-112 body and the G1177 body (desk diff of the function bodies, EXECUTED), and its first guard sends a non-finite cue to `kept` untouched.
+
+What settles it in one run: the corrected check, comparing by index and fields instead of by equality (the fix already written in packets/dia-20261210-1200-revise/1ns-207/TASK.md). If that check fails on the same bytes, the desk is wrong and 1ns-207 becomes a product revise with the log as the evidence. If it passes, the module was right and the card closes on 13 PASS.
+
+A product change here would also have to change the card's own requirement: the card says a non-finite cue passes through untouched, never dropped and never the trim reference. Dropping or rewriting it to make the check pass would break that requirement, which is an architect decision, not the desk's.
