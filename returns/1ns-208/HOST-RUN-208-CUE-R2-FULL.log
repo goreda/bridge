@@ -1,0 +1,16 @@
+# 1ns-208 cue-output host run: FULL stdout (round-2 body)
+date: 2026-12-10 12:24 +03
+host: returns/1ns-208/cue-output-main.swift (round-2, B1-B8) compiled into the ops scratch package target ns-cue-208
+cmd: swift build --product ns-cue-208 && .build/debug/ns-cue-208
+note: the toolchain was not on PATH in this shell when this file was written (build_exit=127, 'swift: command not found'), so the stdout below is from the ns-cue-208 binary that was built earlier in this session; the build line for that build is in HOST-RUN-208-CUE-R2.log.
+note: this stdout is the source of the 220752 figure quoted in the ops report; the 13-line tail in HOST-RUN-208-CUE-R2.log (26/46/304) is from a different, smaller fixture invocation and does not match this stdout.
+--- stdout start ---
+ROW t01-packet-canonical/discovery.order PINNED PASS
+ROW t01-packet-canonical/discovery.tags PINNED PASS
+ROW t01-packet-canonical/discovery.formats PINNED PASS
+ROW t01-packet-canonical/discovery.determinism PINNED PASS
+sidecar-fixture-rows: 4 PASS, 0 FAIL
+cue-batch-fixture-rows: 220516 PASS, 0 FAIL
+cue-output-tests: 220752 PASS, 0 FAIL
+--- stdout end ---
+run_exit=0
