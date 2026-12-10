@@ -303,7 +303,8 @@ def target_map(pkg):
                 deps.append(dn)
             else:
                 deps.append(d)
-        out[name] = {'path': path, 'deps': [d for d in deps if isinstance(d, str)]}
+        out[name] = {'path': path, 'deps': [d for d in deps if isinstance(d, str)],
+                     'type': t.get('type')}
     return out
 
 def pkg_text_checks(root):
@@ -430,13 +431,16 @@ def all_pair_exclusive(lst):
 
 MAC_ONLY = {'GorAVEmbeddedShell', 'GorAVMetalPresenter', 'GorAVMacShell'}
 
-def mode_missing(root, scratch, state_path):
+def mode_missing(root, scratch, state_path, prefix=None):
     pkg, err = load_package(root)
     if pkg is None:
         print('MISSING: dump-package unavailable (%s)' % (err or '?'))
         return [], 1
     tmap = target_map(pkg)
     deps = {t: set(i['deps']) for t, i in tmap.items()}
+    # A systemLibrary target has no Swift module and SwiftPM emits no build task for it,
+    # so it can never be "built" per target and it must not poison its dependents.
+    sys_targets = {t for t, i in tmap.items() if i.get('type') == 'system'}
     # state cache: target -> (status, reason)
     state = {}
     if os.path.exists(state_path):
@@ -452,6 +456,8 @@ def mode_missing(root, scratch, state_path):
         while stack:
             x = stack.pop()
             for d in deps.get(x, ()):
+                if d in sys_targets:
+                    continue
                 if d in not_built:
                     return d
                 if d not in seen and d in deps:
@@ -459,9 +465,16 @@ def mode_missing(root, scratch, state_path):
                     stack.append(d)
         return None
     for t in order:
+        if t in sys_targets:
+            not_built.setdefault(t, 'NOT APPLICABLE: systemLibrary target, no Swift module to build')
+            state[t] = ('na', not_built[t])
+            continue
         if t in state:
             st, reason = state[t]
-            (built_ok.append(t) if st == 'ok' else not_built.setdefault(t, reason))
+            if st == 'ok':
+                built_ok.append(t)
+            else:
+                not_built.setdefault(t, reason)
             continue
         bad = dep_closure_bad(t)
         if bad:
@@ -470,6 +483,12 @@ def mode_missing(root, scratch, state_path):
             json.dump(state, open(state_path, 'w'))
             continue
         cmd = ['swift', 'build', '--scratch-path', scratch, '--target', t]
+        if prefix:
+            # CFFmpeg is a systemLibrary target: SwiftPM emits no build task for it, so a
+            # per-target build cannot reach its module map on its own. The FFmpeg prefix
+            # carries the headers and archives, so pass it straight through.
+            cmd += ['-Xcc', '-I' + os.path.join(prefix, 'include'),
+                    '-Xlinker', '-L' + os.path.join(prefix, 'lib')]
         try:
             r = subprocess.run(cmd, cwd=root, capture_output=True, text=True, timeout=600)
         except subprocess.TimeoutExpired:
@@ -491,8 +510,8 @@ def mode_missing(root, scratch, state_path):
     # report
     for t in order:
         if t in built_ok:
-            print('MISSING-BUILD %s: OK | host=%s prefix=%s scratch=%s cmd="swift build --scratch-path %s --target %s"' % (
-                t, host, os.path.join(scratch, 'modules'), scratch, scratch, t))
+            print('MISSING-BUILD %s: OK | host=%s prefix=%s scratch=%s cmd="%s"' % (
+                t, host, prefix or os.path.join(scratch, 'modules'), scratch, ' '.join(cmd)))
         else:
             print('MISSING-BUILD %s: NOT BUILT (%s)' % (t, not_built[t]))
     # heuristic on macOS-only targets (the three named shells and their dependents)
@@ -574,12 +593,14 @@ def main():
     ap.add_argument('--root', default='.')
     ap.add_argument('--scratch', default='/tmp/check-decls-scratch')
     ap.add_argument('--state', default='/tmp/check-decls-state.json')
+    ap.add_argument('--prefix', default=None,
+                    help='FFmpeg prefix passed through to every per-target build (include/, lib/)')
     a = ap.parse_args()
     root = os.path.abspath(a.root)
     if a.mode == 'dup':
         findings, _, _ = mode_dup(root)
     else:
-        findings, _ = mode_missing(root, a.scratch, a.state)
+        findings, _ = mode_missing(root, a.scratch, a.state, a.prefix)
     n = len(findings)
     for f in findings:
         print('UNRESOLVED: ' + f)
