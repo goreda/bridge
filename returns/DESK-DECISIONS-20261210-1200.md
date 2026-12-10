@@ -119,3 +119,11 @@ The desk was asked to record this one as a product defect: that a non-finite cue
 What settles it in one run: the corrected check, comparing by index and fields instead of by equality (the fix already written in packets/dia-20261210-1200-revise/1ns-207/TASK.md). If that check fails on the same bytes, the desk is wrong and 1ns-207 becomes a product revise with the log as the evidence. If it passes, the module was right and the card closes on 13 PASS.
 
 A product change here would also have to change the card's own requirement: the card says a non-finite cue passes through untouched, never dropped and never the trim reference. Dropping or rewriting it to make the check pass would break that requirement, which is an architect decision, not the desk's.
+
+## 1ns-207, what happens next
+
+The corrected check is written as returns/1ns-207/main-corrected.swift and the run is requested in returns/1ns-207/RUN-REQUEST.md. Nothing in the product changes. The card closes on 13 PASS and becomes a product revise on a repeated FAIL, with that log as the evidence. The parent accepted this on 2026-12-10 12:21.
+
+## Desk rule recorded 2026-12-10 12:21 (parent)
+
+A defect is not written against the product without evidence that the product produced it. And the host-versus-product call is written with the log line it rests on, never as "probably the host".
