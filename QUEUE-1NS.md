@@ -17,6 +17,8 @@ Every card carries: full run requested by architect block dia-20261207-1415, for
 
 M1 gate set: 61 rows (39 none, 11 source, 10 darwin-compiled, 1 linux-run, 0 owner-verified); additions 0/3. 1ns holds 7 of the 39 none rows above, all in the subtitle discovery and selection module; macOS-only and darwin rows go to team 2.
 
+All eight cards above returned as G1173 to G1175 and are mirrored under returns/1ns-201..208; desk decisions in returns/DESK-DECISIONS-20261210-1200.md. The cards stay open: per block dia-20261210-1150 B4c a 1ns card counts as returned only when the ops host log is on the bridge, so each card closes on its PASS line and goes back to 1ns on a FAIL line. Landing order is forced by the chains: 1ns-202 then 203 then 206 for SubtitleAutoLoad, 1ns-204 then 205 for SubtitleTrack, and 1ns-201 as a diff onto the gor tip 55985e88.
+
 1ns-200 (triage) returned as G1172 and is decided in returns/DESK-DECISIONS-20261210-1050.md.
 
 Returned and decided: 1ns-192..195, 197..199 (returns/DESK-DECISIONS-20261210-0400.md); 1ns-200 triage (returns/DESK-DECISIONS-20261210-1050.md). 1ns-196 never opened (grain hold), withdrawn. Remaining harness candidates need FFmpeg headers or are held (DVRPUL3Bridge, DVRPUSideData, FrameObservation, L3AVCoordinator, PhotonGrain*); no card until a real input exists.
