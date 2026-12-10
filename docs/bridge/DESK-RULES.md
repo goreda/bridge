@@ -128,3 +128,9 @@ Two conditions:
 ## 18. Rows that are not in this module set leave this backlog (goreda, 2026-12-11 02:50)
 
 `CONF-global-embeddedfonts` and `PROP-user-data-gor-test-vr-sub-dial` are not gorav work: no font seam and no user-data surface in any of the 136 files is a true statement about where that code lives, which is gor's own UI and config layer. They come off the gorav backlog rather than being parked as orders someone will later try to fill from these bytes. If either is carried, the order names the file in gor's `Sources` where the seam actually is, and it becomes a gor card, which is a different queue on a different base.
+
+## 19. Deletions are stated by file with their count, never as a total with a location (goreda, 2026-12-11 05:05)
+
+The desk's round 187 report said "added 42 / deleted 19 (all 19 deletions inside GORAV-PATH-MAP.md)". The total was right and the location was wrong: 16 deletions are in `GORAV-PATH-MAP.md`, 1 in `packets/dia-20261211-0420/1ns-252/TASK.md` and 2 in `packets/dia-20261211-0435/1ns-253/TASK.md`, all three paragraph rewrites with their replacements in the same patch. A total plus a location is two facts that can each be wrong on their own, and a reader who checks one and finds it wrong stops trusting the other.
+
+The shape: `deleted 19: 16 GORAV-PATH-MAP.md, 1 1ns-252/TASK.md, 2 1ns-253/TASK.md, all rewrites with replacements in this patch`. One line, and every number is checkable against `git diff --numstat` without trusting the sentence.
