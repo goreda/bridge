@@ -1,0 +1,31 @@
+{
+ "discovery": {
+  "formats": [
+   "ass",
+   "srt",
+   "srt",
+   "srt"
+  ],
+  "order": [
+   "film.ass",
+   "film.srt",
+   "film.en.srt",
+   "film.tr.srt"
+  ],
+  "status": "pinned",
+  "tags": [
+   null,
+   null,
+   "en",
+   "tr"
+  ]
+ },
+ "files": [
+  "film.srt",
+  "film.en.srt",
+  "film.tr.srt",
+  "film.ass"
+ ],
+ "tree": "t01",
+ "video": "film.mp4"
+}

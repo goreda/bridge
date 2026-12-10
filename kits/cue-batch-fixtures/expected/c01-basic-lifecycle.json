@@ -1,0 +1,116 @@
+{
+ "case": "c01",
+ "script": [
+  {
+   "batch": {
+    "events": [
+     {
+      "appeared": {
+       "identity": [
+        7,
+        1
+       ],
+       "slot": "primary"
+      }
+     }
+    ],
+    "generation": 0
+   },
+   "expectActive": {
+    "primary": [
+     7,
+     1
+    ],
+    "secondary": null
+   },
+   "expectConsume": true
+  },
+  {
+   "batch": {
+    "events": [
+     {
+      "appeared": {
+       "identity": [
+        7,
+        2
+       ],
+       "slot": "primary"
+      }
+     }
+    ],
+    "generation": 0
+   },
+   "expectActive": {
+    "primary": [
+     7,
+     2
+    ],
+    "secondary": null
+   },
+   "expectConsume": true
+  },
+  {
+   "batch": {
+    "events": [
+     {
+      "disappeared": {
+       "identity": [
+        7,
+        2
+       ],
+       "slot": "primary"
+      }
+     }
+    ],
+    "generation": 0
+   },
+   "expectActive": {
+    "primary": null,
+    "secondary": null
+   },
+   "expectConsume": true
+  },
+  {
+   "batch": {
+    "events": [
+     {
+      "disappeared": {
+       "identity": [
+        7,
+        9
+       ],
+       "slot": "primary"
+      }
+     }
+    ],
+    "generation": 0
+   },
+   "expectActive": {
+    "primary": null,
+    "secondary": null
+   },
+   "expectConsume": true
+  }
+ ],
+ "session": 7,
+ "tracks": {
+  "primary": [
+   {
+    "end": 2.0,
+    "index": 1,
+    "lines": [
+     "lab bir"
+    ],
+    "start": 0.0
+   },
+   {
+    "end": 4.0,
+    "index": 2,
+    "lines": [
+     "lab iki"
+    ],
+    "start": 2.0
+   }
+  ]
+ }
+}
