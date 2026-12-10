@@ -8,9 +8,9 @@ Card shape (C): pure module change and its tests, the gor call-site diff marked 
 
 | Rank | Card | M1 row | What | Base export (files) |
 | --- | --- | --- | --- | --- |
-| 1 | 1ns-B01 | `CONF-global-sub-font-size` (30) | the configured font size reaches the style as a scaled size, with the mpv 30 treated as a fraction of the default, and a typed refusal for a value that is zero or negative instead of a silent clamp | `packets/dia-20261210-1405/1ns-222/files/base-SubtitleTypography.swift` |
-| 2 | 1ns-B02 | `CONF-global-sub-border-size` (0.5) | border size as one pure mapping on the typography module, with the 0 case (no border) reported as a case and not as a zero width | same export |
-| 3 | 1ns-B03 | `CONF-global-sub-line-spacing` (-15) | line spacing applied to the style with the negative sign preserved and the unit stated; a refusal when the value would make lines overlap | same export |
+| 1 | 1ns-B01 CUT as 1ns-224 on 2026-12-11 00:16 | `CONF-global-sub-font-size` (30) | the configured font size reaches the style as a scaled size, with the mpv 30 treated as a fraction of the default, and a typed refusal for a value that is zero or negative instead of a silent clamp | `packets/dia-20261210-1405/1ns-222/files/base-SubtitleTypography.swift` |
+| 2 | 1ns-B02 HELD: no border-size seam in the exported typography file; needs the ASS style or renderer export before a cut | `CONF-global-sub-border-size` (0.5) | border size as one pure mapping on the typography module, with the 0 case (no border) reported as a case and not as a zero width | same export |
+| 3 | 1ns-B03 HELD: no spacing field in the exported typography file; same prerequisite | `CONF-global-sub-line-spacing` (-15) | line spacing applied to the style with the negative sign preserved and the unit stated; a refusal when the value would make lines overlap | same export |
 | 4 | 1ns-B04 | `CONF-global-sub-spacing` (-0.25) | letter spacing as a separate seam from line spacing, with the sign preserved | same export |
 | 5 | 1ns-B05 | `CONF-global-sub-margin-x` (100) and `CONF-global-sub-margin-y` (5) | one card for both margins, per the C merge rule: two rows that land in the same margin function are one card, with the x and y defaults carried and the boundary case reported | same export |
 | 6 | 1ns-B06 | `PROP-sub-pos` | the sub-pos property read path returns the position with its own type, and an unset property is a named case, not a zero | `packets/dia-20261210-1405/1ns-223/files/base-SubtitleCue.swift` |

@@ -60,3 +60,7 @@ Every lab return ends with a `waiting on:` line: `<id> since <time>`, or `engel 
 ## 9. Known service gap: the desk cannot run Swift
 
 The desk host has no Swift toolchain, so the 2-hour Linux run service time the desk owes the labs cannot be delivered by the seat itself. The seat records the gap instead of pretending: every product row it decides is NOT_RUN here with the prerequisite named, and the run is escalated to goreda or ops in the same round. The eight runs pending at 2026-12-11 00:15 are 1ns-209, 210, 211, 212, 213, 214, 215 and 216.
+
+## 9. Runs: ops runs them, the desk records them (goreda, 2026-12-11 00:15)
+
+The desk host has no Swift toolchain, so the desk cannot run the Linux suites itself. The run sits with ops: ops runs Swift 6.0.3 on the merged tree and the results come back to the desk, which records them in REACH and in the decision file. The 2-hour run service time is therefore NOT a desk commitment and was withdrawn from the labs on 2026-12-11 00:16; what the desk owes is the card flow and the decision, and what it must never do is claim a run it did not see a log for. Pending at 00:16: 1ns-209, 210, 211, 212, 213, 214, 215 and 216, all eight with ops as one batch.

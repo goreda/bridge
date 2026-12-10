@@ -10,8 +10,8 @@ Card shape (C): pure module change and its tests, the gor call-site diff marked 
 | --- | --- | --- | --- | --- |
 | 1 | in2-B01 | W2-001 | pause before frame 0 is a reported state, not a silent no-op | none |
 | 2 | in2-B02 | W2-002 | resume after pause keeps the same session identity and reports the resume | none |
-| 3 | in2-B03 | W2-006 | reject a seek before open with a typed reason and a count | none |
-| 4 | in2-B04 | W2-007 | reject a duplicate open with its own reason, distinct from the seek rejection | none |
+| 3 | in2-B03 DROPPED 2026-12-11 00:16 | W2-006 | already implemented: seek throws `EmbeddedRefusal.notOpen` at GorAVEmbeddedSession.swift:1695 and :1194 | read on the in2-174 export |
+| 4 | in2-B04 DROPPED 2026-12-11 00:16 | W2-007 | already implemented: `EmbeddedRefusal.alreadyOpen` at :883, :905, :1315, :1332, :1366 | read on the in2-174 export |
 | 5 | in2-B05 | W2-008 | the EOF event is delivered once and only once, with the second attempt reported | none |
 | 6 | in2-B06 | W2-009 | teardown after EOF reports what was torn down and refuses a second teardown | none |
 | 7 | in2-B07 | W2-010 | teardown during a seek is refused with a named case instead of racing | none |
