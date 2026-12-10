@@ -2,6 +2,14 @@
 
 Every card packet points here instead of repeating a guess. This is the invocation the batch of twelve used at gorav main `5d90e4a7`, Linux Swift 6.0.3, revised after the 00:56 verdicts.
 
+## 0. Make the output directory first
+
+```
+mkdir -p .build
+```
+
+Once, then reuse it for the whole batch. Do not delete it mid-batch: the module line writes the `.so` and the `.swiftmodule` into it and every test compile reads them back from there. On a clean checkout the later commands fail without this step, which is why it is step 0.
+
 ## 1. The module, alone: nothing else is linked in
 
 ```
