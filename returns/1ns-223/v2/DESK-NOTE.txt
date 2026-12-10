@@ -1,0 +1,7 @@
+DESK-NOTE 1ns-223 v2 (G1222 00:59, round 162)
+
+Mirrored from the 1ns page entry G1222 00:59, into `returns/1ns-223/v2/` because the v1 return already lives at `returns/1ns-223/1ns-223/` and the mirror never overwrites a prior version. Outer archive sha256 verified against the page entry: a5a875c74d32c4863f7870834f9fa686c81294803a23fc656a7ed786c7c755f3. Inner SHA256SUMS verified in place with sha256sum -c, zero FAILED lines. Secret scan over every returned file: clean.
+
+REVISED return 223 v2, SRT-tests half only: the hollow-green fix, every check now prints its line. Product half stays closed and the bundled product file is evidence, not a replacement. Awaiting its Linux run line.
+
+Files touched on the product side: Sources/GorAVSubtitles/SubtitleCue.swift, SubtitleTrack.swift.

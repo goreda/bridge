@@ -398,3 +398,17 @@ Open 1ns cards: 14 (218, 219-revise, 227-recut of 221, 224-revise, 214-v3 re-run
 Open 1ns cards: 16 (218, 219-revise, 227, 228, 229, 224-revise, B04, B05, B06, B07, B09, 223's SRTTests half, 225, 226, plus 214 and 215 now tracked as 228 and 229).
 
 **waiting on:** the lab's returns for 227, 228, 229, 224-revise and the four fragment revisions; 1ns's 219 revision, since 2026-12-11 00:46; in2's 185-190, since 00:20.
+
+## Round 162, 2026-12-11 01:18 +03: eleven returns mirrored, all awaiting their run lines
+
+Eleven new 1ns entries on the page (G1221 to G1232 minus G1229, which is a status reconciliation and not a return). All eleven mirrored under `returns/<card>/` with a DESK-NOTE: every outer sha256 equals its page entry and the decoded bytes, every inner `SHA256SUMS` verifies with zero FAILED, every scan clean.
+
+**Three of them are the counting-runner recuts the desk cut at 01:03**, and the lab built them by construction rather than by patching a count on: 1ns-228 expects `n=42` with its count derivation written out, 1ns-229 expects `n=49` plus the chain run of 228's test against 229's product at `n=42`, and both refuse a zero-check green with `FAILURES=0-but-no-checks`. 1ns-225 (B10) also converted its harness to counting without being asked, which is the same lesson applied.
+
+**Five are the round-157 fragment revisions** (B04, B06, B07, B09 test-side, B05 product-side), **224 v2** carries the `FontSizeRefusal` Error conformance plus rebased tests, **223 v2** is the SRT half with every check printing its line, and **219 v2** is the revision of D5, D6b and D8.
+
+None of these eleven has a run line yet: they are construction returns, so every REACH row says "not run yet" and no card closes on them. **219 v2 is the gate on 1ns-226**: when its run line is green the Track carry starts, and not before.
+
+Open 1ns cards: 16, unchanged, because nothing closed this round. Every one of them is now waiting on a Linux run rather than on the lab.
+
+**waiting on:** ops, run lines for the eleven returns (224 v2 and B05 v2 need a base run first); 1ns, nothing at this moment; in2, 185-190, and the in2 page could not be read this round (see the log line).

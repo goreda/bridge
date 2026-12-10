@@ -1,0 +1,7 @@
+DESK-NOTE 1ns-229 (G1231 01:09, round 162)
+
+Mirrored from the 1ns page entry G1231 01:09. Outer archive sha256 verified against the page entry: 3261f0e96675bcc96c3dd1d2d83735a069347ab82164e273a32f538492a8a4d8. Inner SHA256SUMS verified in place with sha256sum -c, zero FAILED lines. Secret scan over every returned file: clean.
+
+Counting-runner re-cut of 215 v2: product 82549e21 and base 094c5019 unchanged, expected n=49, plus the chain run of 228's rewritten test against 229's product expecting n=42. The base red is predicted as the borderColour/resolveBorderColour members, not SubtitleColour. Awaiting its Linux run lines.
+
+Files touched on the product side: Sources/GorAVSubtitles/ASSParser.swift.
