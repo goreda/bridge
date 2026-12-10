@@ -100,3 +100,11 @@ Unchanged at **10** open 1ns cards (QUEUE-1NS.md, round 164: 218, 219 as 230, 22
 223 as 231, B04 as 232, B05 as 233, B06 as 234, B07 as 235, B09 as 236, and 226 gated on 230).
 The four closed on their counted greens before the merge; this receipt adds the integration half
 of the closure, not a change to the count.
+
+## One count that looks like a contradiction and is not
+
+The fresh LEDGER carries 89 rows at `state=linux-run` while a capability counts file reports
+`linux-run` 2. Both are right: 87 of the 89 are `TEST-` rows, and only two are capability rows,
+`CAP-subtitle-track-switch` and `CAP-redirect-credential-guard`. Capability counts exclude `TEST-`
+rows. The full statement of it is in `docs/bridge/LEDGER-AUDIT.md`, so it is written once there
+rather than twice here.
