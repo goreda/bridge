@@ -293,4 +293,4 @@ Open: in2-170, in2-174, in2-176, in2-177, in2-178, in2-179, in2-180, in2-181 = 8
 | --- | --- | --- | --- |
 | 9 | in2-182 | `scripts/check-decls.py`: whole-tree declaration check, DUP and MISSING modes, report mode first, four mutation fixtures, secret scan pasted with exit codes | packets/dia-20261210-1315/in2-182/TASK.md |
 
-This card is LIGHT: it touches no Swift source, so Linux is enough and no macOS run is asked for. Open count with it: 9 until one of the eight closes, so it sits behind the current eight rather than displacing one.
+This card is LIGHT: it touches no Swift source, so Linux is enough and no macOS run is asked for. Open count with it: 9. Owner decision 2026-12-10 13:17: the 8 of 8 rule is a floor, not a ceiling, and no real product card is parked to make a count. in2 runs 9 open cards.
