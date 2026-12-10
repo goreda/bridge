@@ -1,0 +1,20 @@
+=== 204 ns-host-204 on gorav main 8cd72d5a, round-2 (G1177) bytes
+module file: 1ns-204/SubtitleTrack.swift
+cmd: swift build --product ns-host-204 && .build/debug/ns-host-204
+Building for debugging...
+Build of product 'ns-host-204' complete! (2.48s)
+build_exit=0
+PASS: slangDefault is English,english,en,eng,enm,ar,ara in order
+PASS: en (slang index 2) beats ara (slang index 6) although the ara track comes first
+PASS: code match is case-insensitive
+PASS: name match is case-insensitive
+PASS: name must EQUAL the entry, not contain it
+PASS: tie keeps the earlier track
+PASS: tie keeps the earlier of the matching pair, skipping non-matches
+PASS: one track can match several entries; the earliest entry decides
+PASS: no match returns nil
+PASS: empty track list returns nil
+PASS: a hint with neither code nor name never matches
+ALL_CHECKS_PASS
+run_exit=0
+duration=3s

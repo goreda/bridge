@@ -1,0 +1,17 @@
+=== 205 ns-host-205 on gorav main 8cd72d5a, round-2 (G1177) bytes
+module file: 1ns-205/SubtitleTrack.swift
+cmd: swift build --product ns-host-205 && .build/debug/ns-host-205
+Building for debugging...
+Build of product 'ns-host-205' complete! (1.49s)
+build_exit=0
+PASS: audio language match beats the slang order
+PASS: audio match is case-insensitive
+PASS: audio match on the track name
+PASS: no audio match falls back to the slang order
+PASS: nil audio language falls back to the slang order
+PASS: key at no ignores the audio language
+PASS: tie among audio matches keeps the earlier track
+PASS: slang fallback still keeps the earlier track on a tie
+ALL_CHECKS_PASS
+run_exit=0
+duration=3s
