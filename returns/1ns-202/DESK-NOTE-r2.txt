@@ -1,0 +1,11 @@
+1ns-202 round-2 return (G1177, 2026-12-10 11:58): archive sha256 1a513cf7f7af2af3bf44984a4d5f3d8a2bc28c20bcc9e9d5a3aa0573b10de20f,
+equals the page entry. Inner SHA256SUMS verified by the desk, all files OK.
+Unpacked into returns/1ns-202/; the round-112 copy is kept under round112-superseded/.
+
+cmp against the round-112 copy:
+Same card change, new base. SubtitleAutoLoad.swift differs from the round-112 copy in one line: `extensions` now carries "vtt" (b2521a2 base change, not this card). The sub-auto=all addition, orderedForSubAutoAll, preferenceRank and discover(forVideoPath:subAuto:languagePreference:) are unchanged. main.swift is byte-identical, so the 8-check host is the same host the ops run passed.
+
+Coverage: the ops host log in this folder (HOST-RUN-20261210.log) was produced from the
+round-112 bytes, not from these. Where the product file and main.swift are unchanged the
+run carries over; where the product file changed (204, 205, 207 base) the run does not
+cover it and the card needs a fresh ops run before it closes.

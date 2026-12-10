@@ -1,0 +1,11 @@
+1ns-208 round-2 return (G1177, 2026-12-10 11:58): archive sha256 67bb01b5de2ab1e9dc0b5b52ee5f244668c07467ae2a3ca1efd23a1cfe86abb6,
+equals the page entry. Inner SHA256SUMS verified by the desk, all files OK.
+Unpacked into returns/1ns-208/; the round-112 copy is kept under round112-superseded/.
+
+cmp against the round-112 copy:
+Product file byte-identical to the round-112 copy (the b2521a2 export of SubtitleCueOutput.swift equals public d323efd5 for this file, as the lab states; desk cmp against the round-112 copy confirms). main.swift byte-identical. The addition is the new cue-output-main.swift with blend cases B1-B8.
+
+Coverage: the ops host log in this folder (HOST-RUN-20261210.log) was produced from the
+round-112 bytes, not from these. Where the product file and main.swift are unchanged the
+run carries over; where the product file changed (204, 205, 207 base) the run does not
+cover it and the card needs a fresh ops run before it closes.

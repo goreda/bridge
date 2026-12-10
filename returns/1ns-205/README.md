@@ -1,22 +1,26 @@
-# 1ns-205 return - SubtitleTrack: subs-with-matching-audio prefers the audio's language
+# 1ns-205 return (rebased) - SubtitleTrack: subs-with-matching-audio prefers the audio's language
 
-Card: packets/dia-20261210-1150/1ns-205/TASK.md. LEDGER row CONF-global-subs-with-matching-audio, "mpv.conf [global] subs-with-matching-audio=yes".
-BASE FLAG: the card base is goreda/gorav main b2521a2, not publicly readable. The changed file CHAINS ON 1ns-204's changed file (apply 1ns-204 first, or take this whole file, which contains both). Base text: public gorav tree d323efd5 (identical to LATEST 07091c9c for this file, desk cmp). Find each site by its text.
+Card: packets/dia-20261210-1150/1ns-205/TASK.md at bridge bea4c9c7. Base: CHAINS ON the rebased 1ns-204 changed file (base-SubtitleTrack.swift here = that file; apply the rebased 1ns-204 first, or take this whole file). The chain from the round-112 return is kept.
+REBASE NOTE: same base change as 1ns-204 (.vtt loading at b2521a2); the card's change is IDENTICAL to the round-112 return, re-anchored. Call site per CALL-SITES.md: selectSecondary(_:) at SubtitleController.swift:46 untouched.
 
 ## Change (Sources/GorAVSubtitles/SubtitleTrack.swift, whole changed file returned)
 
-- New `preferredTrackIndex(hints:audioLanguage:subsWithMatchingAudio:slang:)`: with yes, the earliest track whose language matches the selected audio track's language (case-insensitive on code or name, 1ns-204's languageMatches) wins; only when none matches does the slang order decide. The precedence is stated in one comment line on the function, as the card asks. With no, a nil audio language, or no audio match, the result is 1ns-204's slang pick unchanged.
+- preferredTrackIndex(hints:audioLanguage:subsWithMatchingAudio:slang:) with the one-line precedence comment: with yes, the earliest track matching the audio language wins; only when none matches does the slang order decide. With no, a nil audio language, or no audio match, the result is 1ns-204's slang pick unchanged.
 
-## Host (main.swift)
+## Test target (SubtitleTrackTests.swift, whole file returned; named in CALL-SITES.md)
 
-Pure (no I/O), 8 checks: audio match beats the slang order; case-insensitive on code and on name; fallback on no match and on nil audio; key at no ignores the audio language; tie among audio matches keeps the earlier track; the slang fallback keeps its tie semantics.
-Run status here: NOT_RUN - no Swift toolchain on this machine; prerequisite: a Linux Swift toolchain (goreda or in2 runs it; build GorAVSubtitles per the subtitle-tests convention, then main.swift with -I/-L).
+New block marked 1ns-205 inside main(): audio beats slang, case-insensitivity, fallback on no match and nil audio, key at no, ties. Pure, no I/O.
+
+## Host (main.swift, unchanged from the round-112 return)
+
+Pure (no I/O), 8 checks. Run status here: NOT_RUN - no Swift toolchain on this machine; prerequisite: a Linux Swift toolchain (goreda or in2 runs it).
 
 ## Files
 
-- SubtitleTrack.swift: the whole changed file (1ns-204's file + the addition above).
-- base-SubtitleTrack.swift: the file this change started from (= 1ns-204's changed file).
+- SubtitleTrack.swift: the whole changed file (rebased 1ns-204 file + the change).
+- base-SubtitleTrack.swift: the rebased 1ns-204 changed file.
+- SubtitleTrackTests.swift: the packet's test file plus the 1ns-205 block.
 - main.swift: the host.
 
-EXECUTED here: base identity (1ns-204's file) and anchor uniqueness.
-NOT_RUN here: the host and any compile (no Swift toolchain); b2521a2 was not read.
+EXECUTED here: base identity (rebased 1ns-204 file), rebase patch application, anchor uniqueness.
+NOT_RUN here: the host, the test target and any compile (no Swift toolchain).
