@@ -5,7 +5,7 @@ Issued under architect block **dia-20261211-0205 B**, following 1ns-252 for the 
 
 ## Why this card, and why the presenter prints its own line
 
-The path map (`docs/bridge/GORAV-PATH-MAP.md`) records that no gorav code path emits a log line, so no video row can satisfy the product definition's third condition either. This module is one step further along than the subtitle module and the reason matters: `MetalPresenter.presentHeartbeatLine(now:)` at `MetalPresenter.swift:1447` already builds a heartbeat line, its own comment says "the shell heartbeat, which calls this once per beat", and **nothing in the 136 files calls it**. The producer exists and has no caller, which is exactly why the owner's diag bundle shows nothing from the video path.
+The path map (`docs/bridge/GORAV-PATH-MAP.md`) records the corrected finding: the `[gorav]` channel exists (`GorAVCore` carries `GorAVLogLines` and `GorAVLogSink` and prints `[gorav] open/decode/present`, gor links it, capture is a `dup2` of stdout and stderr at `Controller/Session.swift:143-181`), but **no module emits its own line**, so no video row can satisfy the product definition's third condition today. This module is one step further along than the subtitle module and the reason matters: `MetalPresenter.presentHeartbeatLine(now:)` at `MetalPresenter.swift:1447` already builds a heartbeat line, its own comment says "the shell heartbeat, which calls this once per beat", and **nothing in the 136 files calls it**. The producer exists and has no caller, which is exactly why the owner's diag bundle shows nothing from the video path.
 
 So this card does not add a caller for the heartbeat; it gives the presenter a line it prints itself, on a cadence derived from frame time it already receives. That way reach does not depend on a shell call that does not exist, and the line cannot flood a support bundle at 60 fps.
 
@@ -39,7 +39,9 @@ In `MetalPresenterTelemetry.swift` (runnable, tested):
 
 In `MetalPresenter.swift` (diff only, NOT_RUN on macOS):
 
-3. Hold one `presentLogCadence` as presenter state, and in **both** `show(_:)` functions (`:1049` and `:1154`) after the outcome and the counters are settled, call the cadence once and `print` the line when it is non-nil. Two sites, both named, so a reader can check that no third present path exists. `showOverlay` (`:1314`) is not a frame present and gets no line.
+3. Hold one `presentLogCadence` as presenter state, and in **both** `show(_:)` functions (`:1049` and `:1154`) after the outcome and the counters are settled, call the cadence once and emit the line when it is non-nil. Two sites, both named, so a reader can check that no third present path exists. `showOverlay` (`:1314`) is not a frame present and gets no line.
+
+   **The sink is a decision this return must state, not one the card invents.** `GorAVCore` already carries `GorAVLogLines` and `GorAVLogSink`; the desk holds no `GorAVCore` source, so it cannot tell whether that API accepts a module-supplied line. Use it if it does. Use a plain `print` on stdout if it does not, because capture is a `dup2` of `STDOUT_FILENO` and `STDERR_FILENO` and a `print` is captured. **Never a second log type beside `GorAVLogLines`**, and never in a static initializer or anything else that can run before `startDirectCapture`. The README line must say which sink you used and why.
 
 4. State in the README which of the two sites you touched and confirm the counter order: the line is formatted **after** the counters are updated, so a line never reports the state before the frame it describes.
 
