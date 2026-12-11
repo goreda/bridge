@@ -1,0 +1,26 @@
+Pre-cut check run by the desk on the pinned closure the desk holds at
+snapshots/main-bytes/gorav-1351be55-modules/ (143 .swift files under Sources/, gorav 1351be55).
+
+$ grep -rn --include="*.swift" -E "PauseReading|PauseFacts|readPause|PauseRefusal" . | wc -l
+2
+
+$ grep -rn --include="*.swift" -E "PauseReading|PauseFacts|readPause|PauseRefusal" .
+./Sources/GorAVPlaybackCore/ChromeStateModel.swift:354:public enum LaunchPauseRefusal: Error, Equatable, Sendable {
+./Sources/GorAVPlaybackCore/ChromeStateModel.swift:380:    public static func launchPause(configured value: String?) -> Result<LaunchPauseState, LaunchPauseRefusal> {
+
+Both hits are the **launch-argument** pause vocabulary (`LaunchPauseRefusal`, `launchPause`), matched only
+because the pattern ends in `PauseRefusal`. Nothing named `PauseReading`, `PauseFacts` or `readPause`
+exists, and no reading turns the pump's pause facts into a surface value. The card's names do not collide
+with the launch vocabulary: `PauseRefusal` is not `LaunchPauseRefusal`.
+
+$ grep -n "case pause" Sources/GorAVPlaybackCore/ObservationSurface.swift
+27:    case pause = "pause"
+
+$ grep -n "public var isPaused\|public var pauseCount\|public var pausedWallSecondsTotal" Sources/GorAVPlaybackCore/PlaybackCore.swift
+651:    public var isPaused: Bool { paused }
+652:    public var pauseCount: Int { pauseCountTotal }
+653:    public var pausedWallSecondsTotal: Double { pausedWallTotal }
+
+Three facts sit next to each other and the surface case is one boolean; nothing reads them.
+Reference file sha: PlaybackCore.swift bf5e709bcf79be5f02a0800c3f56589f18b04088788e88a9d6585f4140ef5c77 (1413 lines),
+cited by path and sha rather than carried, because the card uses none of its symbols.

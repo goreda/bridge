@@ -1,0 +1,19 @@
+Pre-cut check run by the desk on the pinned closure the desk holds at
+snapshots/main-bytes/gorav-1351be55-modules/ (143 .swift files under Sources/, gorav 1351be55).
+
+$ grep -rn --include="*.swift" -E "TimePosReading|readTimePos|TimePosRefusal" . | wc -l
+0
+
+$ grep -n "case timePos" Sources/GorAVPlaybackCore/ObservationSurface.swift
+25:    case timePos = "time-pos"
+
+$ grep -n "struct PlayheadTracker\|public private(set) var generation\|public mutating func read" Sources/GorAVPlaybackCore/PlayheadPosition.swift
+22:public struct PlayheadTracker: Sendable {
+23:    public private(set) var generation: Int = 0
+75:    public mutating func read(clockNow: Double, durationSeconds: Double?) -> Double? {
+
+The surface case exists, the tracker and its read exist, and nothing joins them: no reading type, no
+function that turns the read into an ObservationValue, and no refusal vocabulary. This card is that join.
+
+File shas as carried: PlayheadPosition.swift 0376f99fffa86c3433093a40ecadecea461d934782b787b2f546b76d8716bb15,
+ObservationSurface.swift 0c7a3becba9f56c8b05d5ce819f467d8bff753e8eec8d5e9a3a4e1d523cef1fc (the 20-case surface).
