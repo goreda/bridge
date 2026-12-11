@@ -555,3 +555,13 @@ waiting on: the desk's packets for B26-B32 plus ranks 11 and 12, 2026-12-11 19:3
 **One row written back (rank 15):** the **surface value's own shape** - `ObservationValue`'s six cases (`ObservationSurface.swift`) against the four readers this lane has now written, with the rule that **a reader may not invent a case the enum does not have and may not return `.string` where the product carries a number**. It is the join the lane keeps re-deriving per card.
 
 **Cut-ready after this cut: ten** - B27 `metadata`, B28 `media-title`, B31 `hwdec-current`, B32, rank 13 (refusal counters), rank 15 (value shape), and the rest of the round-307 refill. B24 `duration` stays held; `metadata`/`media-title` still have no carrier found.
+
+## Cut 2026-12-11 21:15 (round 316): rank 15 cut with its implementation
+
+**Rank 15 `surface value's own shape` is cut as 1ns-277** at `packets/dia-20261211-2113/` (`n=11`), implementation carried (`SurfaceValueReading.swift` `fa919111...`). Anchor: `ObservationValue` `ObservationSurface.swift:12` (`0c7a3bec`), exactly six cases, and `ObservationStore.read` `:103` returning `.none` for both "never published" and "published as none".
+
+**The rule it pins:** a numeric property is read as a number and a value of the wrong shape is a **named refusal, never a coercion** - `.string("3.5")` is refused rather than parsed, because the product carries a number in that slot and a string there is a producer bug worth naming. `.none` is **unavailable, not zero**. The kind vocabulary is **closed**: six cases and a `switch` with no `default`, so a seventh case in the enum breaks the reader at compile time instead of becoming a silently unreadable value.
+
+**One row written back (rank 16):** `ObservationStore.read` cannot distinguish **never published** from **published `.none`** - both come back as `.none`, and 277's own reader reports both as `unavailable`. The next row is a read that says which: `.absent` versus `.value(.none)`, with the rule that a caller who needs "the store never had this" must not have to guess it from a value that means "it has no value".
+
+**Cut-ready after this cut: ten** - B27 `metadata`, B28 `media-title`, B31 `hwdec-current`, B32, rank 13 (refusal counters), rank 16 (store absence), and the rest of the round-307 refill. B24 `duration` stays held; `metadata`/`media-title` still have no carrier found.
