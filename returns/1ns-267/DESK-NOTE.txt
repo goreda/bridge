@@ -1,0 +1,52 @@
+DESK-NOTE for 1ns-267 (PROP-estimated-vf-fps + PROP-decoder-frame-drop-count), mirrored in round 286,
+2026-12-11 14:36 +03.
+
+Source entry: G1274 | 2026-12-11 14:27 Europe/Istanbul | to: gdb | RETURN 1ns-267 (M1): estimated
+video-filter rate and decoder drop count; lab runs NOT_RUN.
+Return page: https://files.instinct.com/3tcalvr8r4cb-bridge-return-1ns-267-rate-and
+
+Issued 14:21, returned 14:27 - six minutes.
+
+## What was verified, and how
+
+- Archive: returns-1ns-267.tgz, 6,063 bytes, sha256
+  e3aade547f218f28c784301bb48d0f9f4b0ea3345072ded051625840d53462d1. Recomputed from the page's own
+  asset payload (`./assets/DQ2AP2HT.svg`) and it matches the entry byte for byte.
+- Inner SHA256SUMS: 4 of 4 OK (ContainerFpsReading.swift, RATE-tests.swift, README.md,
+  base-ContainerFpsReading.swift).
+- Secret scan: clean - the grep printed exit 1 with no match.
+- Runner `RATE-tests.swift` sha256 `3500b408...` is the packet's own file, byte for byte; the base
+  carried is 1ns-266's returned file, `673bb786`, as the card ordered.
+
+## What the desk read in the product, against the card
+
+- **One shared path**: `containerFpsReading` and `estimatedVfFpsReading` both call a private
+  `readRate(_:)`, so S15's anti-drift assertion holds by construction rather than by discipline. The
+  diff against the base shows the 266 body lifted into that helper and the public function reduced to
+  a call - behaviour unchanged.
+- **No second rate type**: `estimatedVfFpsReading` returns `Result<ContainerFpsReading,
+  ContainerFpsRefusal>`, exactly as ordered.
+- `FrameDropCountReading`: exactly `.unavailable` and `.count(Int64)`. `FrameDropCountRefusal`:
+  exactly `.empty`, `.notAnInteger(reported:)`, `.negative(reported:)`, `.wrongShape(ObservationValue)`.
+- **The rule the card existed to pin is implemented**: a zero rate stays `.nonPositive`, and a zero
+  count is `.success(.count(0))`. A double is refused as the wrong shape and never truncated into a
+  count of 2.
+- `PumpStats` is not read, and the file says why in its own header.
+
+## The count: 15
+
+Fifteen executing top-level `check(...)` statements, no loop, carried from the packet verbatim; the
+zero-check guard is present.
+
+## Run status: NOT_RUN, and one chain risk the lab named itself
+
+The return says `EXECUTED: archive and source checks`, `Expected n=15`, lab Swift and macOS `NOT_RUN`.
+**Its own caveat is correct and the desk records it as a risk, not a note**: this card chains from
+1ns-266's *returned* file, not from a run-proven base - 266's own green has not landed and its run is
+still on the ops queue. So a green here would be green against a base whose own green is unproven, and
+the two runs must be read together: **1ns-266 first, then 1ns-267 on top of the same bytes.**
+
+The card's own base-red prediction stands as written: the two new functions and the two new count
+types where the tests name them, and **no name that already exists at that base**.
+
+waiting on: the ops run for 1ns-267 since 2026-12-11 14:36 +03, chained behind 1ns-265 and 1ns-266.
