@@ -44,3 +44,38 @@ against the 146-file closure at 1351be55, and the manifest apply is owed on a la
 the push seat. Neither has happened at the time of this mirror, and this note claims neither:
 expected `ALL_CHECKS_PASS n=15`, expected base red naming `SubtitleLogEvent`, `SubtitleLogLine`
 and `defaultSink`, both predicted and not observed.
+
+## RUN-PROVEN on Linux Swift 6.0.3, and the count is 15
+
+Inherited from the seat that ran it, via main at 07:02 (rule 28). The desk compiled nothing.
+
+- **module build rc 0, both modules:** `GorAVCore` 1.6 s, `GorAVSubtitles` 3.7 s. Nineteen module
+  files, every one matching `module-glob.txt` by sha256.
+- **runner build rc 0, after adding `-parse-as-library`.** That flag is load-bearing and belongs
+  in the card: without it the single-file compile rejects the runner's own `@main` with
+  `runner.swift:136:1: error: 'main' attribute cannot be used in a module that contains top-level
+  code`. An invocation flag, not an archive defect.
+- **card run: exit 0, `ALL_CHECKS_PASS n=15`, nothing else printed.** n=15 agrees with the
+  README's own count line, so the number is derived from the file rather than chosen.
+- **base run, same glob, `SubtitleCueDelivery` `8f8d3906` and `SubtitleSidecarSession` `4d773f09`:**
+  module build rc 0 - the base pair compiles clean, it simply has no log API - then **runner build
+  rc 1, 30 error lines**, the first verbatim
+  `runner.swift:53:16: error: cannot find 'SubtitleLogLine' in scope`; the breakdown is 20 x
+  `SubtitleLogLine` and 4 x `SubtitleLogEvent`, the first `SubtitleLogEvent` at
+  `runner.swift:71:14`. `defaultSink` never gets its own line because it sits inside
+  `SubtitleLogLine.defaultSink` and fails as that symbol.
+- **There is no exit code for the base run and none is invented:** the runner never linked, so zero
+  checks executed. The red is compile-time at the runner boundary, not a failing check.
+
+## What this run does not establish, written down so nobody upgrades it later
+
+Only the two modules the glob names were built, from originals at `1351be55`. It does **not** show
+that the fifteen pass against the full 146-file closure, it does **not** compare against 1ns-259
+because that command is not in the archive, and it says **nothing** about macOS, where the module
+compiles inside SwiftPM. No `Package.swift` and no `CFFmpeg` were in the path, so the
+ffmpeg-headers question never arose.
+
+## Two gaps in the archive itself, for the next card that uses this recipe
+
+`README:74-75` names `RUN-COMMAND.md` shape A and that file is not in the archive. And
+`-parse-as-library` should be written into that file, so nobody has to rediscover it.

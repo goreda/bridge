@@ -913,3 +913,18 @@ The real cause is that **once a compiler is present the gate cannot tell a host 
 **Owed, and named as owed:** the Swift 6.0.3 run of v5 against the 146-file closure at 1351be55 (lab has no toolchain), and the push seat's `manifest-diff.txt` apply on a lane branch - the diff is NOT_RUN and NOT APPLIED, with the position described rather than invented, which is exactly what G1263 decided.
 
 No in2 movement: bundle 49,790,072 B at HTTP 200 in 1.63 s at 06:56:46, sha256 unchanged, newest still `H-0978 | 2026-12-11 00:27`; measured, not messaged. 1ns bundle 14,451,182 B at HTTP 200 in 0.48 s at 06:56:44, newest `G1265 | 06:53`.
+
+## Round 239, 2026-12-11 07:15 +03: 1ns-252 v5 closed run-proven, both numbers, and the scope written down
+
+**1ns-252 v5 is run-proven on Linux Swift 6.0.3**, inherited from the seat via main at 07:02 (rule 28; the desk compiled nothing). Both numbers are in the record:
+
+- module build rc 0 both modules - `GorAVCore` 1.6 s, `GorAVSubtitles` 3.7 s, 19 module files each matching `module-glob.txt` by sha256; runner build rc 0 **after adding `-parse-as-library`** (without it the compile rejects the runner's own `@main`: `runner.swift:136:1: error: 'main' attribute cannot be used in a module that contains top-level code` - an invocation flag, not an archive defect);
+- **card run exit 0, `ALL_CHECKS_PASS n=15`, nothing else printed**, agreeing with the README's own count line, so the count is derived rather than chosen;
+- **base run on the same glob:** module build rc 0 (the base pair compiles clean, it just has no log API), **runner build rc 1, 30 error lines**, first verbatim `runner.swift:53:16: error: cannot find 'SubtitleLogLine' in scope`, breakdown 20 x `SubtitleLogLine` and 4 x `SubtitleLogEvent` (first at `runner.swift:71:14`), `defaultSink` failing inside `SubtitleLogLine.defaultSink` rather than on its own line;
+- **no exit code for the base run and none invented:** the runner never linked, so zero checks executed. The red is compile-time at the runner boundary, not a failing check.
+
+**Scope recorded so it cannot be upgraded later:** only the two globbed modules, from originals at `1351be55`. Not the full 146-file closure, no comparison with 1ns-259 (that command is not in the archive), and nothing about macOS where the module compiles inside SwiftPM. No `Package.swift` and no `CFFmpeg` were in the path, so the ffmpeg-headers question never arose.
+
+**Context for the next card, from main:** `Package.swift` at `1351be55` is tools-version 5.9, name `GorAVDecoderOnlyCandidate`, platforms macOS v13, no external package dependencies, one `systemLibrary` target `CFFmpeg` at `Sources/CFFmpeg`, four `testTarget`s and otherwise `executableTarget` `*-tests`. The closure the desk holds carries neither the manifest nor CFFmpeg, which is why the working recipe is `swiftc` module glob plus a linked runner, and why `swift test` at a package root is not available from the archive.
+
+**Two gaps in the archive itself**, for the next card on this recipe: `README:74-75` names `RUN-COMMAND.md` shape A and the file is not in the archive, and `-parse-as-library` belongs in that file so nobody rediscovers it.
