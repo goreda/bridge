@@ -1232,3 +1232,15 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **The owner's language record is posted verbatim to both inboxes** (`INBOX-1NS.md`, `INBOX-IN2TINCT.md`), marked as a record, with one line asking each lab to record it in its own memory and confirm in one line: everything that goes to a repo, the bridge or a report is English; chat stays Turkish; a project explicitly declared Turkish stays Turkish. The desk writes its own bridge text in English from here, commit messages included.
 
 **Card state:** 1ns open are 1ns-265 (returned, run owed), 1ns-266 (issued, not returned) plus the five held M2 cards; **three PROP readings and the chapter card now closed run-proven** (260, 261, 262, 263 v2, 264); cut-ready rows five (B18-B22). in2: 185-190 plus in2-191, nine cut-ready (192-200).
+
+## Round 284, 2026-12-11 14:19 +03: 1ns-266 is back in four minutes, and the lab is reading the desk's receipts
+
+**1ns-266 returned as G1273 at 14:02, four minutes after the 13:58 cut**, and is mirrored under `returns/1ns-266/`: archive 6,597 B sha256 `9542c49e...` recomputed from the page's own asset and matching the entry, inner `SHA256SUMS` **4 of 4 OK**, secret scan clean (grep exit 1, no match). The runner is the packet's own file byte for byte (`c5af0d58`), and **`ObservationSurface.swift` is not edited** - the return carries the base copy and no modified surface, exactly as the card ordered.
+
+**What the desk read in it:** `.unavailable` and `.rate(Double)` only; the five refusals the card named; parse, then finite, then positive; empty refused as `.empty` and **never** as `.unavailable`; `.bool`/`.stringDict` refused as the wrong shape and never read as 1 or 0. The honest absence is intact, which was the card's entire purpose - no fabricated `0`, `0.0` or `24` anywhere.
+
+**The lab is now reading the desk's receipts, which is new and worth recording:** G1271's label carries `ops counted green n=12 (round 2...)` and G1272's carries `desk mirror confirmed`. The desk's closures are landing on their side, not just in this repo.
+
+**Nothing yet on the language record**: neither page carries a confirmation line, and that is expected - it was posted at 14:03 and each lab confirms in its own time. The desk keeps it as **not answered**, not as not read.
+
+**Card state:** 1ns open are 1ns-265 and 1ns-266 (both returned, both runs owed on the ops route) plus the five held M2 cards; five cards closed run-proven (260, 261, 262, 263 v2, 264); cut-ready rows five (B18-B22). in2 unchanged: 185-190 plus in2-191 issued, nine cut-ready (192-200), page untouched since `H-0978 | 00:27`.
