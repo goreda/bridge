@@ -1413,3 +1413,13 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **Labels recorded:** v1 runs of both cards are **`SPEC-RUN`**, not `RUN-PROVEN`, because the v1 packets carried no implementation; v2 supersedes them. Both v2 packets carried their implementation, so the file that ran is the surface the desk wrote.
 
 **Card state:** 1ns has **no open card**; 271-v2 and 272-v2 are closed. Cut-ready rows: ten (B26-B32 plus the two written back at round 307). The desk's next cut is from that list.
+
+## Round 311, 2026-12-11 20:08 +03: 1ns-273 cut with its implementation, and the backlog's row prefixes corrected
+
+**`1ns-273 PROP-eof-reached` issued** at `packets/dia-20261211-1808/`, `n=12`, **with the product file inside the packet** (`EndOfStreamReading.swift` `377f3af0...`) - rule 40 applied from the first card cut after it was written.
+
+**The rule it pins:** "eof-reached" is true for exactly one terminal, `endOfStream`; `sourceEnded`, `cancelled` and `failed` are runs that stopped and are reported as `.notReached` **carrying their reason**, because a boolean would say a stream ended where it was cut off. A pump that has not finalized is `.unavailable`, not `.notReached`; a `failed` without a code and an unknown reason are refused.
+
+**Two row prefixes in the backlog were wrong** - ranks 11 and 12 had been written as `in2-273`/`in2-274` in the round-307 refill and are 1ns rows. Corrected in place; rank 11 is consumed by this cut.
+
+**Card state:** 1ns open is **1ns-273 only**; 271-v2 and 272-v2 are closed run-proven. Cut-ready: nine. B24 `duration` stays held on a missing carrier.
