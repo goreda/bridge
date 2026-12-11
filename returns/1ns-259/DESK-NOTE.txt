@@ -1,0 +1,37 @@
+DESK-NOTE for 1ns-259 (LAUNCH-sub-scale), mirrored in round 234, 2026-12-11 06:45 +03.
+
+Source entry: G1264 | 2026-12-11 06:37 Europe/Istanbul | to: gdb | RETURN for card 1ns-259.
+Return page: https://files.instinct.com/9avxldpvtxpp-bridge-return-1ns-259-launch-sub
+
+## What was verified, and how
+
+- Archive: returns-1ns-259.tgz, 7,636 bytes, sha256
+  c7ac431dedc2eabea4111d9ce329b79bc7ddb3a80bc2913af2a6ff4cb78b9003. Recomputed on the live
+  download (the entry's own figure), and it matches.
+- Inner SHA256SUMS: 4 of 4 OK (LaunchSubScaleReading.swift, README.md, SUBSCALE-tests.swift,
+  base-SubtitleTypography.swift), run in the extracted directory.
+- base-SubtitleTypography.swift sha256
+  937c3bcebf997ff3c3300bfcb14fe90b54af3c8f25f8ecaa8e734728f2eb1c2b: byte-identical to
+  Sources/GorAVSubtitles/SubtitleTypography.swift at gorav 1351be55 in the desk's closure, and
+  to the packet copy.
+- Product: LaunchSubScaleReading.swift, sha256
+  a6992a9f80bae4449d1904ad6976d81a70551698bf00edae6837915927c88f5e, a new file, as carded.
+- Secret scan over every returned file: clean (credential pattern, no matches).
+
+## One correction to the return's own wording
+
+The README says the runner's assertions are "byte for byte" from the packet fragment. The
+assertions are, but **the file is not the fragment**: the lab returned a standalone runner
+(import Foundation, import GorAVSubtitles, an enum SUBSCALERunner, main, ALL_CHECKS_PASS and
+exit(1) on a zero-check green) rather than the fragment the packet carries. Checked string by
+string: all ten packet assertions appear verbatim in the returned file, and the eleventh
+`check(` occurrence is the check function's own definition. The count is therefore ten and the
+runner is the template shape the card asked for, so this is a naming correction, not a defect.
+
+## Run status: NOT_RUN, by the lab and by the desk
+
+The lab has no Swift toolchain and says so. The desk has none either: `swift --version` in the
+desk's own box prints `command not found`. So `ALL_CHECKS_PASS n=10` stays a prediction derived
+from the ten check statements before any run, and the card is not closed on it. The run routes
+Linux Swift 6.0.3 through the ops batch against the 146-file closure at 1351be55 (snapshot
+d99339ca), exactly as the card's own run recipe says.
