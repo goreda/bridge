@@ -359,3 +359,10 @@ Two rounds running, the desk reported a number it had not measured. Round 312 sa
 - **File count** is `git diff --name-only origin/main HEAD | wc -l`. **Archive members** are `tar -tzf <archive> | wc -l`. **Line totals** are `git diff --numstat origin/main HEAD | awk '{a+=$1;d+=$2} END{print "+"a" -"d}'`. All three are printed by the command that builds the artifacts, in the same call, and copied from that output.
 - **A count in a log line names what it counts.** `n=11` means the card's eleven top-level `check(...)` statements and nothing else; file and member counts appear as their own numbers with their own words, because two identical numbers side by side get read as one fact and then recorded as one fact.
 
+## 44. A patch adds no blank line at end of file, and `git diff --check` is run before every cut (desk, 2026-12-11 20:48)
+
+Round 313b's patch ended with `new blank line at EOF`, and it is not the first time. The content was right, so the push seat applied it untouched, which is exactly why it matters: **a change one line larger than the intent is the class of defect this desk has been chasing all week**, and it arrives through the desk's own append habits rather than through anyone's judgement.
+
+- **Before a cut:** `git diff --check origin/main HEAD` must print nothing. It prints `new blank line at EOF` for exactly this defect.
+- **Before committing:** strip trailing blank lines from every text file the round touched and leave exactly one trailing newline - `python3 - <<'EOF'` style one-liner over the touched paths - then re-run the check.
+- A heredoc append (`cat >> file <<'EOF'`) and a `python` write that appends `"\n"` to a file already ending in a newline both produce this; the strip step is what removes it, and the check is what proves it.
