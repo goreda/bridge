@@ -70,3 +70,14 @@ waiting on: the desk's packets, cut in rank order as the lab pulls them; the ten
 Rank 1, `in2-191 CONF-hdr-fix-tone-mapping`, is cut as **in2-191** at `packets/dia-20261211-1353/in2-191/TASK.md` (M1, `n=12`), with both anchors read in the export before the cut: `ToneMapCurve` `ColorStage.swift:17` (five cases, String rawValues), `RenderGraph.curveID(_:)` `RenderGraph.swift:49` (wire IDs 0-4, **no caller anywhere in the export**), and `StageGeometry.swift:73` as the source of the string `auto`. The type is named `ToneMappingSelection` because `ToneMapPlan` is taken at `ColorStage.swift:57`; both reference files are carried whole and neither is edited.
 
 **Cut-ready after this cut: nine (in2-192 to in2-200)**, cut in rank order as the lab pulls them. Nothing on this list was dropped or merged by this round.
+
+## State 2026-12-11 15:13 (round 291): ranks 2, 3 and 4 are cut
+
+**in2-192, in2-193 and in2-194 are cut** at `packets/dia-20261211-1513/`, in rank order, each with its anchors read in the export before the cut:
+- rank 2 `CONF-hdr-fix-gamut-mapping-mode` -> in2-192 (`n=10`), anchors `GamutMode` `ColorStage.swift:21` and `RenderGraph.gamutID` `:59` with its existing caller at `:155`;
+- rank 3 `CONF-hdr-fix-saturation` -> in2-193 (`n=11`), anchors `FrameUniforms.saturation` `RenderGraph.swift:44`/`:151` and the band `(0...2)` enforced at `FrameUniformABI.swift:59`;
+- rank 4 `CONF-global-target-colorspace-hint` -> in2-194 (`n=10`), anchors `HDRNegotiatedIntent` `HDRSurfaceState.swift:22-25` and `PresenterHDRFallbackReason` `:80-95`.
+
+**One placement decision worth recording:** in2-194's decision lives in `GorAVPlaybackCore`, not beside the presenter's enums, because `GorAVMetalPresenter` does not build on Linux - so the two vocabularies are mirrored in core with the relationship stated in the file header, and the presenter file is reference only. A card whose test cannot run proves nothing, and this keeps the test runnable.
+
+**Cut-ready after these three: six (195-200).**
