@@ -1268,3 +1268,17 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **Ops queue now holds three 1ns runs in a required order:** 1ns-265, then 1ns-266, then 1ns-267 (which needs 266's bytes underneath it).
 
 **Card state:** 1ns open are 1ns-265, 1ns-266 and 1ns-267, all returned, all three runs owed in that order; plus the five held M2 cards. Five closed run-proven. Cut-ready rows **three** (B20-B22). in2 unchanged: 185-190 plus in2-191, nine cut-ready, page untouched since `H-0978 | 00:27`.
+
+## Round 287, 2026-12-11 14:48 +03: 1ns-268 is cut on a pristine base, and B20 is held for a real decision
+
+**No new entry on either page**: 1ns 14,461,750 B sha256 `52984872` unchanged since the G1274 return, in2 49,790,072 B sha256 `b46166e0` unchanged since `H-0978 | 00:27`. The 1ns lab has nothing in hand - 265, 266 and 267 are all returned and their runs sit on the ops queue - so the round cuts the next card.
+
+**`1ns-268 audio-ring-drops` issued** at `packets/dia-20261211-1448/1ns-268/TASK.md`, M1, `n=12`, **on the pristine `1351be55`**: unlike 267 it does not chain on another card's unrun return, which matters while three runs are queued.
+
+**The cut found a real gap and the card carries the fix:** `PCMRingReceipt` has thirteen public stored properties and **no public initialiser** - the memberwise init is internal - so no test in a separate module can build a receipt, and no caller outside the module can either. The card adds the additive `public init`, with no behaviour change, and says why: without it its own tests could not exist.
+
+**The rule, from the other side than 267:** zero is a value. Four zeros is a clean ring and must never be `.unavailable`, which means only "no receipt for the current generation". Partial tails stay tails and are never added to frames; underruns stay beside the drops; the sticky `droppedAnything` latch is not a count. And one refusal the receipt's own definition forces: `droppedFrames * 4 > droppedBytes` is impossible, so it is refused carrying both numbers rather than reported as a reading.
+
+**B20 `seek-preroll-skipped` is held, and the hold is the decision it waits on.** `ObservationProperty` is documented at `ObservationSurface.swift:21-23` as carrying raw values equal to mpv's property names, and `seek-preroll-skipped` is product-native - the architect table says so itself. Adding it would put a name in that enum that mpv does not have, changing the enum's stated contract for every reader. That is a module-level decision and the desk states it rather than inventing an answer: **may `ObservationProperty` carry product-native names, or does a product-native reading live outside the enum?** The row also needs `GorAVEmbeddedSession.swift`, which is not in the export (`seekPrerollSkipped` is `Int?` at `:221` in the dia-20261210-1150 copy, one line off the table's `:222`).
+
+**Card state:** 1ns open are 265, 266, 267 (returned, three runs owed in that order) and 268 (issued) plus the five held M2 cards; five closed run-proven; cut-ready rows **two**, one of them held for the decision above. in2 unchanged: 185-190 plus in2-191, nine cut-ready.
