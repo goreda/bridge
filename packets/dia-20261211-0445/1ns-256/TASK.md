@@ -48,11 +48,25 @@ The run must print `ALL_CHECKS_PASS n=7`; a zero-check green is refused.
 ## Base
 
 `files/base-PlaybackCore.swift` is the file at pin `1351be55`, sha256
-`bf5e709bcf79be5f02a0800c3f56589f18b04088788e88a9d6585f4140ef5c77`. The base run is red because `AVSyncReading`, `AVSyncRefusal` and
-`avSyncReading` do not exist yet; the compiler must name all three.
+`bf5e709bcf79be5f02a0800c3f56589f18b04088788e88a9d6585f4140ef5c77`.
+
+**There is no base run for this module, and none is asked for.** `GorAVPlaybackCore` does
+not close off-macOS: `PlaybackCore.swift` alone stops at GorAVCore, that pulls 22 files,
+nine of the 99 stop at GorAVNativeProbeKit, and the rest still want FrameUniforms, which
+the capture does not hold. A base run on Linux is therefore impossible, not skipped, and
+this card does not request a receipt the environment cannot print.
+
+What stands in its place is the symbol-absence check, run by the desk before the cut and
+written out in `files/SYMBOL-ABSENCE.txt` with its command and its output: `AVSyncReading`,
+`AVSyncRefusal` and `avSyncReading` each occur in 0 of the 116 captured `.swift` files at
+`1351be55`. The returned fragment's compile must also stop naming exactly those three
+names. If a module build is possible on your side, say what compiled; do not call it green
+unless the counting runner printed it.
 
 ## Definition of done
 
 Return the changed file(s) whole, the test fragment, the run log with
-`ALL_CHECKS_PASS n=7`, and a LEDGER line. The gor call-site diff is NOT_RUN on macOS
-(the desk runs on macOS and cannot build gor); say so on the card, do not fake it.
+`ALL_CHECKS_PASS n=7`, and a LEDGER line. If your environment cannot close the module
+either, return the compile output and the symbol check instead and say so in those words -
+a green line that does not exist must not be invented. The gor call-site diff is NOT_RUN
+on macOS (the desk runs on macOS and cannot build gor); say so on the card, do not fake it.

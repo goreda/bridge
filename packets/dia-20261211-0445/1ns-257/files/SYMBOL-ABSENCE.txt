@@ -1,0 +1,32 @@
+1ns-256 / 1ns-257 - why there is no base run for this module, and what stands in its place
+
+Written by the desk, 2026-12-11, before the card was cut. This file exists so the next
+reader knows the missing green line was impossible, not skipped.
+
+The command, run at the desk against the full capture of gorav 1351be55:
+
+    cd snapshots/main-bytes/gorav-1351be55-modules
+    for s in AudioOutputParams AudioParamsRefusal AudioChannelLayout \
+             AVSyncReading AVSyncRefusal avSyncReading; do
+        printf '%-20s %s\n' "$s" "$(grep -rlw "$s" . --include='*.swift' | wc -l)"
+    done
+
+The output, all six zero, over 116 captured .swift files:
+
+    AudioOutputParams     0
+    AudioParamsRefusal    0
+    AudioChannelLayout    0
+    AVSyncReading         0
+    AVSyncRefusal         0
+    avSyncReading         0
+
+A module-faithful base run cannot be produced on Linux. `PlaybackCore.swift` alone stops
+at GorAVCore, that pulls 22 files, nine of the 99 stop at GorAVNativeProbeKit, and the
+rest still want FrameUniforms, which the capture does not hold. The captured module
+therefore does not close off-macOS, and a card that demanded a Linux base run would be
+asking the lab for a receipt the environment cannot print.
+
+What replaces it: the symbol-absence check above (zero occurrences of every name the card
+adds, across all 116 files at that commit), plus the returned fragment's compile stopping
+with the compiler naming exactly those names. That is the same evidence the compiler gave
+us on 1ns-250, obtained before the cut instead of after a failed run.
