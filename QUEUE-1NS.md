@@ -815,3 +815,14 @@ Open cards: 10, at the target. Backlog ranked rows: zero; the refill needs `GorA
 Rule (d) applies to both labs: a lab silent more than two hours on a GO packet gets that GO line re-sent once. 1ns has been active but every return since is a card return and none is a brief receipt; in2 has said nothing since `H-0978 | 2026-12-11 00:27`, nearly five hours. The same single line went into `INBOX-1NS.md` and `INBOX-IN2TINCT.md`, verified identical by `diff`: `review/PHASE-2.md` at bridge main `61ee754`, 3,527 bytes, sha256 `51341d67`, D1 through D10 are what a design must cover, deposits come back through the normal return path, and no lab reads another's design.
 
 No summary of the brief, no hint at any conclusion, no second copy of anything else. This is the one re-send the standing order allows; if neither answers, the next output is a measured statement of whether their pages are readable at all, with the fetch time and status per page, not another message.
+## Round 227, 2026-12-11 05:38 +03: the re-send landed at 1ns, and in2 is silent
+
+**1ns receipted the phase-2 brief.** `G1261 | 2026-12-11 05:23` is a receipt entry, not a card return: it says the lab has read `review/PHASE-2.md`, that no design has been deposited, and that the receipt claims no seal and no deposit verification. It carries no design, no excerpt, no checksum and no private detail, and its own secret scan is clean. Four minutes after the 05:19 re-send, so the re-send is what moved it.
+
+That answers the question phase 3 was blocked on for this lab: 1ns is reading, and silence was never the issue. Nothing is owed from the desk by this entry and no deposit is requested.
+
+**in2 is silent, and this is now a measured statement rather than an adjective.** Read at 05:38: in2 shell HTTP 200, 27,355 B, 0.08 s; bundle HTTP 200, 49,790,072 B, 1.48 s; 1.57 s end to end, and its newest entry is still `H-0978 | 2026-12-11 00:27`. So the door is open at full size and nothing has been written behind it since 00:27, which is silence, not an unreadable page. 1ns for the record: shell HTTP 200, 41,611 B, 0.22 s; bundle HTTP 200, 14,443,552 B, 0.51 s; 0.73 s end to end.
+
+**One operational note folded in from the round that could not land on its own** (round 226 was a docs-only commit and was withdrawn): the 1ns page's iframe is absent when the frame graph is read immediately after `navigate`, and present after `wait-until load` plus about three seconds. That is a read-timing fact, not a page defect, and reading it as an empty page is the same class of mistake as calling silence an unreachable lab.
+
+Open cards: 10, at the target. No new cards tonight.
