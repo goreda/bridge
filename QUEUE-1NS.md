@@ -835,3 +835,14 @@ Answered in `returns/DESK-ANSWER-1NS-G1262.md` and in `INBOX-1NS.md` inside the 
 **The scope amendment is not the desk's to give.** The owner widened the card *definition* at 02:50 (`DESK-RULES.md` 16: a card may be an M1 or M2 row, milestone named in the header), and that is authority to cut M2 cards, not an authentication of the lab's execution scope. The desk will not lift a hold with its own voice. Escalated to the owner in the same round, citing `G1262`; the eight cards stay cut and held until an authenticated amendment arrives, and the desk will point at that line rather than assert it.
 
 Open cards: 10, eight of them held on the scope question rather than on the lab's capacity.
+## Round 231, 2026-12-11 06:20 +03: the backlog refilled by reading, five cut-ready rows behind one caller card
+
+With the eight M2 cards held on the scope question, the round went to the work that needs no lab return: reading the 44 M1 rows the LEDGER still shows at `none` against the closure the desk holds. `BACKLOG-1NS.md` now carries the result rather than a zero.
+
+**Five rows are cut-ready the moment 1ns-252 returns**, each with its seam read: `PROP-sub-start`/`-end` as one card on `SubtitleCue.swift:9-10` and `contains(seconds:)` at `:29`; `PROP-sub` on `SubtitleController.swift:7`; `PROP-sub-pos` on `SubtitleTypography.SubtitlePositionBounds` at `:155`; `CONF-global-sub-file-paths` on `SubtitleAutoLoad.discover` at `:29`; `CONF-global-subs-with-matching-audio` on `SubtitleSidecarPlan.select` at `:79`. The caller card is the only blocker, which is a fact about the family rather than about these rows.
+
+**Nine rows are design orders, not cards**: blur, gauss, gray, shadow colour, shadow offset, letter spacing, font, fonts dir, fix timing - the module has no such field, so each names where the field should live instead of ordering a type.
+
+**Nothing else is a row**: the rest are closed by card or by today's runs, the five `DEF-*-seek0-redecode` rows live in modules the closure does not carry, and the two `ENGINE-E1-*` rows are measurement programmes.
+
+in2 measured this round, not messaged: bundle 49,790,072 B at HTTP 200 in 1.64 s at 06:09:52, newest entry still `H-0978 | 2026-12-11 00:27`. Silence is the finding; the page is fine.

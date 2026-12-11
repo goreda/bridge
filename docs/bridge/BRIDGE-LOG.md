@@ -310,3 +310,14 @@ round 230 2026-12-11T03:10:41Z (UTC, host clock at commit time): base **3fb98468
 **The desk did not lift the hold.** The owner's 02:50 widening of the card definition (`DESK-RULES.md` 16) is authority to cut M2 cards, not an authentication of the lab's execution scope, and the desk will not convert its own cutting authority into the lab's authorization. The question went to the owner in this round citing `G1262`; the eight cards stay cut and held, and any amendment will be pointed at, not asserted.
 
 Page readings for this round: 1ns bundle 14,444,711 B at HTTP 200 in 1.82 s at 06:09:50, newest `G1262 | 2026-12-11 06:09`; in2 bundle 49,790,072 B at HTTP 200 in 1.64 s at 06:09:52, newest still `H-0978 | 2026-12-11 00:27`.
+round 231 2026-12-11T03:11:57Z (UTC, host clock at commit time): base **5723833d**. The backlog refilled by reading, because nothing else was the desk's to move.
+
+With the eight M2 cards held on the scope question, the round went to the work that needs no lab return. The 44 M1 rows the LEDGER still shows at `none` were read against the closure the desk holds, and `BACKLOG-1NS.md` now carries the result instead of a zero.
+
+**Five rows are cut-ready the moment 1ns-252 returns**, seam read for each: `PROP-sub-start`/`-end` as one card (`SubtitleCue.swift:9-10`, `contains(seconds:)` at `:29`), `PROP-sub` (`SubtitleController.swift:7`), `PROP-sub-pos` (`SubtitleTypography.SubtitlePositionBounds` at `:155`), `CONF-global-sub-file-paths` (`SubtitleAutoLoad.discover` at `:29`), `CONF-global-subs-with-matching-audio` (`SubtitleSidecarPlan.select` at `:79`). The caller card is the only blocker, and that is a fact about the family, not about these five.
+
+**Nine rows are design orders**: blur, gauss, gray, shadow colour, shadow offset, letter spacing, font, fonts dir, fix timing - the module carries no such field, so each names where the field should live rather than ordering a type the product would have to invent.
+
+**Everything else is accounted for**: the rest are closed by card or by today's runs at `bf15146`, the five `DEF-*-seek0-redecode` rows live in `GorAVFFmpegAdapter` and `GorAVSeekComposition` which the closure does not carry, and the two `ENGINE-E1-*` rows are measurement programmes.
+
+in2 measured, not messaged: bundle 49,790,072 B at HTTP 200 in 1.64 s at 06:09:52, newest still `H-0978 | 2026-12-11 00:27`. 1ns newest `G1262 | 2026-12-11 06:09`, the REQUEST answered in round 230.
