@@ -39,6 +39,6 @@ Return the whole rewritten test file, the product file you built against (unchan
 
 ## Run command
 
-`packets/dia-20261211-0040/RUN-COMMAND.md`: step 0 `mkdir -p .build`, the module line with the card's returned file in the glob, and the runner shape that matches the file.
+`packets/dia-20261211-0040/RUN-COMMAND.md`: step 0 `mkdir -p .build`. The module is built from gorav's `Sources/GorAVSubtitles/*.swift` at the card's base tree with your returned file placed inside it, replacing the same-named file, **not** from your returned file alone: the module's siblings (`SubtitleCue.swift`, `ASSParser.swift` and the rest of the directory) are what make a single file compile, and a glob of one file fails with the siblings' types out of scope. That failure is a recipe defect, not a finding about the card. Then the runner shape that matches the file, and state the sha256 of every file you put in the glob.
 
 waiting on: nothing; cut-ready 2026-12-11 01:28 UTC.
