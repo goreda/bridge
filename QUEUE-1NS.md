@@ -1465,3 +1465,16 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **One row written back (rank 14):** the presented rect - `EffectiveVideoGeometry.rect` with `effectiveVideoRect` returning `nil` on a degenerate input - carrying the rule that **a degenerate input is a named refusal, not `nil`**. `metadata` and `media-title` are **flagged as having no carrier in the closure** rather than refilled with thin rows.
 
 **Card state:** 1ns open is **1ns-275 only**; 271-v2, 272-v2, 273 and 274 are closed run-proven. Cut-ready: ten.
+
+## Round 313b, 2026-12-11 20:47 +03: 1ns-275 run-proven, and two counting errors recorded as the desk's
+
+**`1ns-275` is RUN-PROVEN and closed.** The rule 42 recipe ran rc 0, three modules rc 0, test compile rc 0, run rc 0, `ALL_CHECKS_PASS n=11` with eleven top-level checks, and the anchor shas the packet pinned matched.
+
+**Two counting errors in the round-313 message, both the desk's, both recorded:**
+
+1. **The file count was 10, not 11.** The patch carries ten `diff --git` hunks, touches ten files, and the tarball has ten members; the desk wrote "11 dosya / 11 girdi".
+2. **`n=11` means the card's eleven top-level checks**, nothing else. Written next to a file count it read as the same number, which is how a wrong number enters the record. From this round a log line says what each count counts.
+
+**Mechanical fix:** the file count is `git diff --name-only origin/main HEAD | wc -l` and the archive member count is `tar -tzf <archive> | wc -l`, both printed by the command that builds the artifacts, so neither is typed by hand.
+
+**Card state:** 1ns has no open card - 271-v2, 272-v2, 273, 274 and 275 are all closed run-proven. Cut-ready: ten.

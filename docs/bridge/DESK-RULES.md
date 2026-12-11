@@ -352,3 +352,10 @@ A rule that is written and not executed is a sentence, and a stale sentence is m
 
 **And it is checked, with the limit stated rather than hidden.** The desk has **no Swift toolchain in either box**, so it cannot run the recipe itself; what it can do is copy the sequence the ops seat actually ran (1ns-273's run, reported through main 20:11) and check it structurally - three module builds in that order, the `-Xcc` flags on all three and on the test compile, and the three `-l` names. The first draft of this rule said the desk runs the recipe against the base before sending, which the desk cannot do; that sentence is replaced here rather than left standing as an assurance nobody performs. What would close the gap properly is a recipe the ops seat has executed once, quoted verbatim, which is what 1ns-274 carries.
 
+## 43. Every count in a report names what it counts, and file and member counts are printed, never typed (desk, 2026-12-11 20:47)
+
+Two rounds running, the desk reported a number it had not measured. Round 312 said `+233/-1` when the patch was `+234/-1`; round 313 said "11 files / 11 members" when both were **10**. The content and the artifacts were right in both cases and the numbers in the message were wrong, which is the worst shape: a reader checking the artifacts finds them correct and stops looking at the number.
+
+- **File count** is `git diff --name-only origin/main HEAD | wc -l`. **Archive members** are `tar -tzf <archive> | wc -l`. **Line totals** are `git diff --numstat origin/main HEAD | awk '{a+=$1;d+=$2} END{print "+"a" -"d}'`. All three are printed by the command that builds the artifacts, in the same call, and copied from that output.
+- **A count in a log line names what it counts.** `n=11` means the card's eleven top-level `check(...)` statements and nothing else; file and member counts appear as their own numbers with their own words, because two identical numbers side by side get read as one fact and then recorded as one fact.
+
