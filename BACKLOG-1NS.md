@@ -638,19 +638,6 @@ waiting on: the desk's packets for B26-B32 plus ranks 11 and 12, 2026-12-11 19:3
 
 **Cut-ready after this cut: ten** - B28 `metadata`, B29 `media-title`, B30 `width`, B31 `height`, rank 13 (refusal counters), rank 17 (volume), rank 21 (chrome panel), and the rest. B24 `duration` stays held; `metadata`/`media-title` still have no carrier found.
 
-
-## Cut 2026-12-11 23:15 (round 325): rank 21 cut, compile-checked before the cut
-
-**1ns-284 is cut** at `packets/dia-20261211-2313/` (`n=11`), the fourth card in the call-site family, and the first whose defect is a **name** rather than a number: the chrome panel printed `orange` for a `filter_idx` it never measured. Base = `1351be55` + 281 + 282 + 283 (`10098499…`).
-
-**The rule it pins:** the panel does not name what it was not told - a measured index inside the table gives its name, anything else gives `n/a`. `orange` is not a safe default for "unknown"; it is a claim about which filter is running, which is a stronger statement than a wrong number.
-
-**Compile-checked with `tools/check-card-compile.sh`:** `CARD_COMPILE_OK GorAVPlaybackCore ALL_CHECKS_PASS n=11`, no diagnostics, chain `d3328a0d -> 10098499 -> 0d921aa6`.
-
-**Row written back (rank 22):** the **negativ** section - the last of the four panels, same `fallback: 0` cells and same `n(...)` reads; it closes the HUD panel sweep and leaves the family done rather than half-done.
-
-**Cut-ready after this cut: ten** - B28 `metadata`, B29 `media-title`, B30 `width`, B31 `height`, rank 13 (refusal counters), rank 17 (volume), rank 22 (negativ panel), and the rest. B24 `duration` stays held; `metadata`/`media-title` still have no carrier found.
-
 ## Cut 2026-12-11 23:15 (round 325): rank 21 cut, compile-checked before the cut
 
 **1ns-284 is cut** at `packets/dia-20261211-2313/` (`n=11`), the fourth card in the call-site family, and the first whose defect is a **name** rather than a number: the chrome panel printed `orange` for a `filter_idx` it never measured. Base = `1351be55` + 281 + 282 + 283 (`10098499…`).
