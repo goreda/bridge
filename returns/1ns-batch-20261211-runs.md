@@ -465,3 +465,27 @@ coherent across the module graph (658 references, 244 files, 3 trees) and cohere
 the references, not agreement with the served release, so a token that is stale but internally
 consistent passes it silently. The lane adds a failure, not a warning, for a new prefix directory in the
 tree without a changed token.
+
+## A release manifest covers the prefix and says nothing about the rest of the tree
+
+middots `20261211-capture-chip-r1` was described as a one-clamp release because the diff between the
+20261210 and 20261211 prefixes is two files. That is a true statement about the release and not about the
+served tree. Measured against the tree at the release tip:
+
+- 529 paths change between the live commit and the tip, +128,040/-6. 261 are the new prefix, which the
+  manifest covers (261 entries, `c3940e5a…`, and `build-release.mjs` verifies exactly those bytes and
+  hashes before copying the prefix). 261 are the `dist/` mirror of the same prefix. 7 sit outside both:
+  `index.html`, `dist/index.html`, the root `admin-transcribe-surface.js`, `build-release.mjs`,
+  `docs/capture-chip-and-mailing-2026-12-11.md`, `test/capture-chip-viewport-browser.mjs` and the
+  manifest itself.
+- At the tip 21,332 tracked files are outside the prefix, so a manifest is not a coverage claim about the
+  tree and never was. The defect is in the describing, not in the manifest: any claim about what a deploy
+  changes has to be measured against the served tree.
+- Only one changed file outside the manifest decides what the page loads, and it is the entry pin
+  (`index.html` and its `dist/` twin, byte-identical to each other).
+- Two copies of the same file now differ by one line. The root `admin-transcribe-surface.js` goes
+  43,696 B `4b2e4523…` to 45,310 B `1c789ed6…`; the prefix copy is 45,019 B `b067f161…`. Both took the
+  same clamp (+1,614 B each), and the 6-line difference is the `silent_audio` line that the release
+  deliberately excludes, present in the root copy and absent from the prefix copy. The page loads the
+  prefix copy, which is the one the chip test ran on; whether the root copy is reachable at a URL the app
+  requests is a question for the served output, not for this tree.
