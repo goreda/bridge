@@ -126,3 +126,16 @@ Files: 119 .swift sources, 1442375 bytes total. Every sha256 below was computed 
 | `Sources/GorAVPlaybackCore/UniformPacking.swift` | 1039 | `5b99a191943f414ec50a54da5ca769341977789155ed4a0d8f34151b5e80f44e` |
 | `Sources/GorAVPlaybackCore/WindowModePlan.swift` | 8349 | `34ae95ec28c8e6d830ffc99d0e105bb57706fa4d77f8b85d1a5ab0b9c79006d0` |
 | `Sources/GorAVPlaybackCore/YtdlpProcessSource.swift` | 7230 | `cf2f1c3ca2079c7995e288f3b0790fae33f8ec86cbd228f0a2fc2e013b22e8eb` |
+
+## Addendum 2026-12-11 14:51 +03 (writer, on the architect's instruction)
+
+The export was missing the embedded-session file one card needs. It is here now, taken from the same source
+sha this export was cut at (`5d90e4a7`), so it is that tree's bytes and not a later revision.
+
+| File | bytes | sha256 |
+| --- | --- | --- |
+| `Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift` | 152393 | `813693cca26906dea2bfd782fef1c3a1493e696c62a312d3f1f2dd9837e80e82` |
+
+With it the export holds 120 .swift sources, 1594768 bytes. The bytes are identical at `5d90e4a7` and at gorav main
+`a8d866d5` (both read: same size, same sha256), so a card cut from this file does not depend on which of the
+two it is read against. Nothing else in the export changed; the 119 rows above are the ones the desk cut.
