@@ -1,0 +1,14 @@
+Pre-cut check run by the desk on the wider export at
+packets/dia-20261211-0040/gorav-5d90e4a7-playback-render/ (125 .swift files).
+
+$ grep -rn --include="*.swift" -E "windowScale|window-scale|current-window-scale" . | wc -l
+0
+
+$ grep -rn --include="*.swift" -E "ScaledWindowFrame" . | wc -l
+0
+
+The module owns the frame type this card orders: `WindowFrame` at WindowModePlan.swift:10 with
+its initialiser at :15, and `WindowMode` at :28. There is no scale anywhere in the export, so
+the reading is new and the frame type is reused rather than duplicated.
+
+`files/WindowModePlan.swift` is that file as the desk holds it, sha256 34ae95ec28c8e6d830ffc99d0e105bb57706fa4d77f8b85d1a5ab0b9c79006d0, 173 lines.
