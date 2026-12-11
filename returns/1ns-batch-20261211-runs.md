@@ -534,18 +534,22 @@ product does not compile, rc 1, 25 errors, first at `SUBSCALE-tests.swift:14:15`
 | host | steps | ok | FAIL | NOT_RUN | verdict |
 |------|-------|----|------|---------|---------|
 | no compiler on PATH | 14 | 6 | 0 | 8 | INCOMPLETE, exit 2 |
-| Swift 6.0.3 on PATH | 14 | 12 | 1 | 1 | FAIL, exit 1 |
+| Swift 6.0.3 on PATH | 14 | 13 | 0 | 1 | INCOMPLETE, exit 2 |
 
 Each step now declares the host it needs (`None`, `swiftc`, macOS frameworks) and the requirement
 decides the verdict before the step runs: requirement absent is NOT_RUN with the requirement named,
 requirement present is the step's own exit. So a missing host cannot turn into a red tree and a
 real failure cannot hide behind NOT_RUN. The one NOT_RUN on a compiler host is `camera_effects`
-(macOS frameworks: `AVCaptureReactionType`, `CFTimeInterval`). The one FAIL is `signal_test`'s tail:
-its Swift phases pass, and it then asserts a pp-split census pin that no longer matches the tree -
-the reconstruction hashes `e9fd1ba7…` where the manifest pins `5a1cb26b…`, last written at
-`a2cd4836` (2026-12-10 19:15) before the `Input.swift` edit and the `PPController` ->
-`PPController+Geometry` split. Named, not refreshed: adjusting a census hash to fit the tree is the
-owner's call.
+(macOS frameworks: `AVCaptureReactionType`, `CFTimeInterval`); with that step declared, nothing else
+is left, so a Linux run with a compiler reports 13 ok and INCOMPLETE. The FAIL that stood here was
+`signal_test`'s tail asserting a pp-split census pin that no longer matched the tree; it is refreshed
+on `lane/gor/gate-231` (`627a683c`) with its derivation recorded in the manifest's `pin_note`: the
+rebuild against this tree is `e9fd1ba7…`, the old `5a1cb26b…` was written at `a2cd4836`
+(2026-12-10 19:15), and substituting exactly one line back reproduces it - `ece604bd` added
+`MainThreadDiag.count("wake.vr")` inside the VR180Controller section at `ThreeD/VR.swift:568`, which
+is the whole delta. Every part is traced to served bytes. Still stale and untouched:
+`CONTROLLER_PINS['InputController.swift']`, which stopped matching the served Controller/Input.swift
+section after `93814cfd` and `07e9b495`.
 
 **Where the correction's numbers live.** Round 236 said AppKit and Metal are why the eight native
 steps stay NOT_RUN; round 237 replaced that sentence, and the measurement behind it is here: three
