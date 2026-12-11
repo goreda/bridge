@@ -13,3 +13,5 @@ Desk defects named by this line, per 2355-add K: 1ns sat under the 50 percent ta
 
 Vocabulary, restated 2026-12-11 04:15 under block 0205 A: the two lines earlier reported as "in product" (in2-174 and in2-170 v3) are **integrated** on gorav main, not product, because neither has been built green by the owner's `./build.sh --update` nor shown as a `[gorav]` log line in a diag bundle during real playback. No gorav module can be product today: no gorav file emits a `[gorav]` line at all (see `docs/bridge/GORAV-PATH-MAP.md`).
 
+Budget cell rule, 2026-12-11 02:20 (block `dia-20261211-0220` A, which withdraws the wording of `dia-20261211-0215` E): in2's cell reads `budget: reported to desk`, the same wording as 1ns's, and nothing else. No percentage, no figure, no unit, no inference, and the earlier "STATE entry awaiting owner" wording is withdrawn. The reason is not tidiness: `goreda/bridge` is public, and a lab's quota usage is account data that does not belong on the open internet. The figure goes to the owner, and the owner says where it may live.
+
