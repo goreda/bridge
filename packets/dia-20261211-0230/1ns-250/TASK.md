@@ -16,8 +16,8 @@ Row: `PROP-secondary-sid` (M1). The module already has `SubtitleSidecarSlot.seco
 
 In `SubtitleSidecarPlan.swift`:
 
-1. `public struct SubtitleSidecarSelection: Equatable, Sendable` with `slot: SubtitleSidecarSlot`, `candidate: SubtitleSidecarCandidate`, `selector: SubtitleSidecarSelector`.
-2. `public static func selectForSlot(_ slot: SubtitleSidecarSlot, _ selector: SubtitleSidecarSelector, from candidates: [SubtitleSidecarCandidate]) -> Result<SubtitleSidecarSelection, SubtitleSidecarPlanRefusal>`: resolves through the existing `select(_:from:)` so the two paths cannot disagree, and returns the pair. No new refusal cases: the existing set is the whole vocabulary.
+1. `public struct SubtitleSidecarSlotSelection: Equatable, Sendable` with `slot: SubtitleSidecarSlot`, `candidate: SubtitleSidecarCandidate`, `selector: SubtitleSidecarSelector`.
+2. `public static func selectForSlot(_ slot: SubtitleSidecarSlot, _ selector: SubtitleSidecarSelector, from candidates: [SubtitleSidecarCandidate]) -> Result<SubtitleSidecarSlotSelection, SubtitleSidecarPlanRefusal>`: resolves through the existing `select(_:from:)` so the two paths cannot disagree, and returns the pair. No new refusal cases: the existing set is the whole vocabulary.
 3. A secondary read must never fall back to the primary: an empty set refuses `.noSidecars` and an ASS-only set refuses `.unsupportedASS`, exactly as `select` already does for the primary.
 
 The file's own header says it is a selection policy with no file I/O and no discovery; this card keeps that true.
@@ -41,9 +41,24 @@ The file's own header says it is a selection policy with no file I/O and no disc
 ## Done means
 
 - **Card run:** `ALL_CHECKS_PASS n=7`, exit 0.
-- **Base run:** the rewritten test against `files/base-SubtitleSidecarPlan.swift`. Expected red: the base has no `selectForSlot` and no `SubtitleSidecarSelection`, so the red names them.
+- **Base run:** the rewritten test against `files/base-SubtitleSidecarPlan.swift`. Expected red: the base has no `selectForSlot` and no `SubtitleSidecarSlotSelection`, so the red names them.
 - State the sha256 of every file in the module glob in both runs, and paste both runs' full output and exit codes.
 - gor call-site diff for the property read, marked **NOT_RUN on macOS**.
 - One README line for `PROP-secondary-sid`: the row id, the product sha, the run's count.
 
 LIGHT: no macOS run. Secret scan per the standing line.
+
+## Name corrected in round 215: `SubtitleSidecarSlotSelection`, not `SubtitleSidecarSelection`
+
+The module already carries `public enum SubtitleSidecarSelection` at
+`Sources/GorAVSubtitles/SubtitleSidecarSession.swift:7` (`case selected(path:slot:)`, `noExactSidecar`,
+`refused(...)`), a session-level reading that is a different thing from this card's plan-level
+pair. The earlier wording of this card ordered the same name and the return followed the card, so
+the file could not compile inside its own module: ops's out-of-band batch
+(`returns/1ns-batch-20261211-runs.md`, commit `708c32f`) reports
+`invalid redeclaration of 'SubtitleSidecarSelection'` at `SubtitleSidecarPlan.swift:82` and
+`'SubtitleSidecarSelection' is ambiguous for type lookup` at `:139`. The desk's ruling is the
+smaller change: keep the module's existing enum untouched and give this card's struct its own
+name, `SubtitleSidecarSlotSelection`. Nothing else in the card changes: `selectForSlot` still
+resolves through `select(_:from:)`, the refusals are the same set, and the count stays n=7.
+The tests fragment needs no edit; it never spells the type name.

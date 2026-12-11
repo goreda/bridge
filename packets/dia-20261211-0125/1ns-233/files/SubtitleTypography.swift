@@ -148,6 +148,13 @@ public enum SubtitleTypography {
     public struct SubtitleMargins: Sendable, Equatable {
         public let x: Double
         public let y: Double
+
+        /// Round 215: the memberwise initializer is internal, so a caller outside
+        /// this module cannot construct the pair and the runner failed to build.
+        public init(x: Double, y: Double) {
+            self.x = x
+            self.y = y
+        }
     }
 
     /// Validate the configured margin pair against the caller-supplied screen

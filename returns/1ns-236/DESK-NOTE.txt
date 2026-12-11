@@ -7,3 +7,5 @@ Pins, recomputed here from the mirrored files and matching the README: product `
 Expected count, derived by the lab before any run: `ALL_CHECKS_PASS n=5`. Both runs are NOT_RUN: the lab holds no Swift toolchain and the ops batch route is pending G1188.
 What the desk has NOT done: no run, no compile, no call-site diff. The gor call site for this row is macOS-only.
 waiting on: 1ns-236 since 2026-12-10 22:32 UTC.
+
+RUN RESULT, inherited round 215: ops's out-of-band batch, `returns/1ns-batch-20261211-runs.md` at commit `708c32f`: Linux Swift 6.0.3, the module built from `snapshots/main-bytes/gorav-0c01c0c7/Sources/<module>/*.swift` with the return's product file swapped in, then the runner compiled with `-parse-as-library`. Inherited, not run by the desk. The card run printed `ALL_CHECKS_PASS n=5`, exit 0, and the base run went red naming `no member 'readSubStart'` and `cannot find 'CueTimeRead'` (runner :25).

@@ -10,7 +10,7 @@ The card's return came back with no counting marker: its runner reports failures
 ## What to build
 
 1. Read the rule in `packets/dia-20261211-0105/COUNTING-RUNNER.md`; it is the same rule for every card on this list.
-2. **Expected count for this card: 37 helper-call sites in `SRTTests.swift`; same rule, exact count and derivation.**
+2. **Expected count for this card: 36 helper-call sites in `SRTTests.swift`; same rule, exact count and derivation.** Corrected in round 215: the earlier figure of 37 was the raw `expect(` occurrence count, which includes the helper's own definition and the failure-only catch legs that never run on a green pass. A call site is a call that executes. The return derived 36 and ops's out-of-band run printed `ALL_CHECKS_PASS n=36`, exit 0, so 36 is the card's number and the 37 is withdrawn.
 3. The returned file is already a runner with `@main` and an `expect` helper that logs only on failure. Give it the counter: every check increments `passed`, success prints `ALL_CHECKS_PASS n=<count>`, and a zero count exits 1. Do not change what any check asserts.
 4. Do not touch the product file. A product change makes this a different card.
 
