@@ -1,0 +1,24 @@
+DESK-NOTE for 1ns-275 (PROP-width + PROP-height), RUN-PROVEN 2026-12-11 20:47 +03.
+
+Card: packets/dia-20261211-1843/1ns-275/, implementation carried by the packet.
+Product file: PresentedSizeReading.swift sha256 2452e736d6e5a10e501e25002cf72fbeae8d1698ebf3899ad43ce6d0a6494233.
+Test: SIZE-tests.swift sha256 2409beab6b6fbd0126e4030b834833df7afc88e39c849a6fcd828c79ed84290e, eleven top-level checks, no loop.
+
+Run executed by the ops seat and reported through main 2026-12-11 20:46; the desk compiled nothing.
+- The rule 42 recipe ran rc 0, three modules rc 0, test compile rc 0, run rc 0, `ALL_CHECKS_PASS n=11` - and the anchor shas the packet pinned matched.
+- Anchors as written: `EffectiveVideoGeometry` `HostTransform.swift:56-60` (`frameWidth`/`frameHeight` at `:57`), surface cases `ObservationSurface.swift:33-34`.
+
+Verdict: **RUN-PROVEN and CLOSED.**
+
+## Two counting errors in the desk's own round-313 message, recorded as the desk's
+
+Both are the same class as the round-312 count error, and both are corrected here rather than smoothed over.
+
+1. **The file count was wrong: 10, not 11.** The patch carries `10` `diff --git` hunks and touches ten files (`BACKLOG-1NS.md`, `INBOX-1NS.md`, `QUEUE-1NS.md`, and seven under `packets/dia-20261211-1843/1ns-275/`), and the tarball has **10** members. The desk wrote "11 dosya / 11 girdi" and the number went out as written.
+2. **`n=11` in the log line means the card's eleven top-level `check(...)` statements**, and nothing else. Written beside a file count it read as if it were the same number, which is exactly how a wrong number gets into the record. From this round a log line that carries a count says what it counts: `n=11` is checks; file and member counts are their own numbers.
+
+**The mechanical fix:** the file count is `git diff --name-only origin/main HEAD | wc -l` and the archive's member count is `tar -tzf <archive> | wc -l`, both printed by the same command that builds the artifacts, so neither is ever typed.
+
+## What this does not claim
+
+The reading is proven, not placed: no session registration exists, so nothing publishes these two surface cases yet.
