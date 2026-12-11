@@ -462,3 +462,11 @@ Rank 12 (`1ns-B22 registry-retained`, OBS-P03) is cut as **1ns-269** at `packets
 **The rule it pins is the first of its kind on this surface: no absence case.** The registry is process-wide and always exists, so the reading has no `.unavailable` and a fresh process is `.success` with five zeros. An `.unavailable` here would be a branch no caller can take, and would cost the reading its ability to say "the registry exists and everything is zero".
 
 **Cut-ready after this cut: one (B20, held on a file).**
+
+## State 2026-12-11 14:52 (round 289): B20 is cut against the ruling, and the anchor path was wrong in the message that carried it
+
+`1ns-B20 seek-preroll-skipped` is cut as **1ns-270** at `packets/dia-20261211-1452/1ns-270/TASK.md` (M1, `n=12`), implementing the architect's ruling literally: **`ObservationProperty` stays mpv-only**, and the product-native reading lives on its own surface (`ProductSurfaceProperty`, one case so far). The card's two real assertions are S8 (the two namespaces are disjoint) and S9 (the mpv surface stays at twenty cases) - they are what stops a later card from quietly putting a product name into the mpv enum.
+
+**A one-minute race on the anchor path, recorded rather than smoothed over.** At 14:51 the session file was not yet in the `0040` export - that export carried only `GorAVPlaybackCore` and `GorAVMetalPresenter` - and at 14:52 it was: it landed at `1d2a6579`, 2,789 lines, sha256 `813693cc...`, **byte-identical to the three `dia-20261210-1150` copies the desk had already read**. So the architect's figure and the desk's read agree, and the card pins `seekPrerollSkipped: Int?` at `:221` in both copies, one line off the table's `:222`. The session file is not part of the card's build: it is `GorAVEmbeddedShell`, outside the `GorAVPlaybackCore` closure, so it is referenced by path and sha rather than carried.
+
+**Cut-ready after this cut: none.** All ten 1ns backlog rows are now consumed or dropped, and the honest next source is the wider export, not a row invented to keep the count.

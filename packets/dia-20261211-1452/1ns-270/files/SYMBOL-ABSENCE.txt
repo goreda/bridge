@@ -1,0 +1,28 @@
+Pre-cut check run by the desk on the wider export at
+packets/dia-20261211-0040/gorav-5d90e4a7-playback-render/ (119 .swift files, gorav main 5d90e4a7).
+
+$ grep -rn --include="*.swift" -E "seekPrerollSkippedReading|SeekPrerollSkippedReading|ProductSurfaceProperty" . | wc -l
+0
+
+$ grep -n "case containerFps\|case sid" Sources/GorAVPlaybackCore/ObservationSurface.swift
+37:    case containerFps = "container-fps"
+44:    case sid = "sid"
+(20 cases in total, every one an mpv property name, per the enum's own header at :21-23)
+
+**Where the anchor file is, with the one-minute race stated rather than smoothed over.** At 14:51 the
+desk checked for
+packets/dia-20261211-0040/gorav-5d90e4a7-playback-render/Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift
+and it was **not there** - that export carried only Sources/GorAVPlaybackCore and Sources/GorAVMetalPresenter.
+The architect's message naming that path arrived while the commit that puts it there was still in flight:
+**it landed at `1d2a6579` ("export 5d90e4a7: the embedded-session file the export was missing")** and is on
+main now. Read from that commit, the file is 2,789 lines, sha256
+813693cca26906dea2bfd782fef1c3a1493e696c62a312d3f1f2dd9837e80e82 - **byte-identical to the three
+dia-20261210-1150 copies the desk had already read**, so the desk's read and the architect's figure agree.
+
+$ grep -n "seekPrerollSkipped" <the export copy at 1d2a6579>
+218:    /// (FFmpegSoftwareDecoder.seekPrerollSkipped) - source-side catch-up
+221:    public var seekPrerollSkipped: Int?
+2440:            s.seekPrerollSkipped = decoder?.seekPrerollSkipped
+
+The comment at :217-220 is the rule this card reads: "nil while no decoder exists - honest absence".
+The architect table names :222; the export the desk holds has :221, and the card pins the line it read.

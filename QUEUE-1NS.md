@@ -1294,3 +1294,15 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **The rule it pins is new on this surface: no absence case.** Every other reading has `.unavailable` because every other reads a property that may never have been published; the registry is process-wide and always exists, so a fresh process is `.success` with five zeros. An `.unavailable` would be a branch no caller can take and would cost the reading its only way to say "the registry exists and everything is zero". One refusal, deterministic: a negative count names the first offending field in declaration order.
 
 **Card state:** 1ns open are 265, 266, 267 (returned, three runs owed in that order), 268 and 269 (issued) plus the five held M2 cards; five closed run-proven; **cut-ready rows one, and it is held on a file** (B20). That is the first time this queue has been down to one, and it is stated rather than filled: the honest next source is the wider export the architect is assembling, not a row invented to make a count. in2 unchanged: 185-190 plus in2-191, nine cut-ready.
+
+## Round 289, 2026-12-11 14:52 +03: B20 is cut against the ruling, and the 1ns backlog is empty for the first time
+
+**No new entry on either page**: 1ns 14,461,750 B sha256 `52984872` unchanged since G1274, in2 49,790,072 B sha256 `b46166e0` unchanged since `H-0978 | 00:27`.
+
+**`1ns-270 seek-preroll-skipped` issued** at `packets/dia-20261211-1452/1ns-270/TASK.md`, M1, `n=12`, on the pristine `1351be55`. It implements the architect's ruling literally: `ObservationProperty` stays mpv-only, and the product-native reading gets its own surface (`ProductSurfaceProperty`, one case so far). **S8 and S9 are the card's real content** - the namespaces must stay disjoint and the mpv surface must stay at twenty cases - because those two assertions are what stop a later card from quietly putting a product name into the mpv enum, which is the failure the ruling exists to prevent.
+
+**One minute of race on the anchor path, recorded rather than smoothed over.** At 14:51 the session file was not yet in the `0040` export (only `GorAVPlaybackCore` and `GorAVMetalPresenter`); at 14:52 it was, landed at `1d2a6579`, 2,789 lines, `813693cc...` - byte-identical to the three `dia-20261210-1150` copies the desk had already read. The card pins `seekPrerollSkipped: Int?` at `:221` in both, one line off the table's `:222`, so the card does not rest on a path that appeared a minute later. The file is not part of the build (it is `GorAVEmbeddedShell`, outside the closure), so it is referenced by path and sha rather than carried, and no reader has to trust a path that was missing when the desk first looked.
+
+**Cut-ready after this cut: none.** All ten 1ns rows are consumed or dropped. That is stated rather than filled: the honest next source is the wider export the architect is assembling, not a row invented to keep a count.
+
+**Card state:** 1ns open are 265, 266, 267 (returned, three runs owed in that order), 268, 269 and 270 (issued) plus the five held M2 cards; five closed run-proven. in2 unchanged: 185-190 plus in2-191, nine cut-ready.
