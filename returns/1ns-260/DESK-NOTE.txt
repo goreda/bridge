@@ -30,16 +30,23 @@ Return page: https://files.instinct.com/743wd8yk9xw8-bridge-return-1ns-260-prop-
 - No `ObservationProperty` case was added, no registration, no shell code: the card excluded
   both legs and the return does not smuggle them in.
 
-## Run status: NOT_RUN in the lab, and the count is derived
+## Run status: RUN-PROVEN on Linux Swift 6.0.3, and the count is 9
 
-The runner carries nine executing top-level `check(...)` statements plus its own `check`
-helper, so the count is nine and the expected line is `ALL_CHECKS_PASS n=9`. The lab reports
-no Swift toolchain, so this is `NOT_RUN` with the count predicted and **not observed**. The
-zero-check guard is present: the runner prints `ALL_CHECKS_PASS n=0` and exits 1 when no
-check ran, so a hollow green cannot be produced.
+Inherited from the seat that ran it, via main at 12:19 (rule 28). The desk compiled nothing.
+Seat: ops, `x86_64-unknown-linux-gnu`, Swift 6.0.3, closure gorav `1351be55`, 146 files.
 
-**Owed: a Linux Swift 6.0.3 run of the runner against the 146-file closure at `1351be55`.**
-Until that run exists this card is mirrored and verified, not run-proven.
+- **card run: exit 0, `ALL_CHECKS_PASS n=9`, module build rc 0 and runner build rc 0.**
+- **base run: does not compile, rc 1**, first error verbatim
+  `SPEED-tests.swift:14:15: error: cannot find 'playbackSpeedReading' in scope`, the same error
+  18 times, and a second round of `cannot infer contextual base ... member 'value'` from the
+  same root; **no base binary was produced**.
+- The red landed at the check the card predicted, on the name the card predicted. The second
+  round of errors is the same missing symbol seen through `== .success(.value(...))` and is not
+  a second defect.
+- The count was derived before the run from nine executing `check(...)` statements plus the
+  runner's helper, and the run printed nine. Nothing was adjusted after the run.
+- The zero-check guard is still there and still refuses a hollow green: the runner prints
+  `ALL_CHECKS_PASS n=0` and exits 1 when no check ran.
 
 ## What this return does not deliver, in its own words
 
@@ -49,5 +56,5 @@ and the gor shell call site that hands mpv's `speed` to the reading, which is NO
 macOS. The return proposes a follow-up M1 row for both. The desk takes that as a proposal, not
 a card, and does not cut it this round.
 
-waiting on: a Linux Swift 6.0.3 run of `SPEED-tests.swift` over the 146-file closure at
-1351be55, since 2026-12-11 12:12 +03.
+waiting on: the registration leg and the gor shell call site, which this card excluded and this
+return does not claim; both are a follow-up row the desk has not cut.

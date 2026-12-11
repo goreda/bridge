@@ -1023,3 +1023,15 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **Issued in the same round** as `INBOX-1NS.md`, not held: M1 is the lab's ordinary scope. That is the round-264 lesson applied - a card cut and not issued sits in the desk's drawer while the lab waits.
 
 **Card state:** 1ns open are 1ns-261 plus the five held M2 cards; 1ns-260 is returned, mirrored, and waiting on its Linux run. Cut-ready rows behind them: eight (B13-B20). in2 unchanged: six open, ten cut-ready.
+
+## Round 266, 2026-12-11 12:19 +03: 1ns-260 closed run-proven on both numbers
+
+**The run came back from ops, inherited via main at 12:19 (rule 28; the desk compiled nothing).** Seat `x86_64-unknown-linux-gnu`, Swift 6.0.3, closure gorav `1351be55`, 146 files.
+
+- **card run: exit 0, `ALL_CHECKS_PASS n=9`, module build rc 0, runner build rc 0.** Nine was derived before the run from nine executing `check(...)` statements plus the runner's helper, and the run printed nine; nothing was adjusted afterwards.
+- **base run: does not compile, rc 1**, first error verbatim `SPEED-tests.swift:14:15: error: cannot find 'playbackSpeedReading' in scope`, the same error 18 times, plus a second round of `cannot infer contextual base ... member 'value'` from the same root; **no base binary was produced**. The red landed at the check the card predicted, on the name the card predicted, and the second round is the same missing symbol seen through `== .success(.value(...))` rather than a second defect.
+- The input the run used is the return itself: `SpeedReading.swift` `c06feabd` (65 lines) and `SPEED-tests.swift` `504ffb24` (55 lines), both the hashes in this return's LEDGER row.
+
+**The card is closed run-proven**, and the DESK-NOTE's run-status section was **rewritten in place** rather than appended under (rule 34): the old "NOT_RUN in the lab, and the count is derived" heading and its "Owed: a Linux run" paragraph are gone, replaced by the numbers above. The one `NOT_RUN` left in that file is the gor shell call site on macOS, which is a different fact and still true. LEDGER row and REACH fate cell rewritten the same way.
+
+**What is still open on this row, and it is not the run:** registration (an `ObservationProperty` case for speed wired into the surface) and the gor shell call site. The card excluded both, the return did not smuggle them in, and the desk has not cut the follow-up row - the lab proposed one and the desk reads it as a proposal.
