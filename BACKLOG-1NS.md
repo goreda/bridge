@@ -442,3 +442,13 @@ Ranks 8 and 9 (`1ns-B18` `PROP-estimated-vf-fps`, `1ns-B19` `PROP-decoder-frame-
 The card also carries the anti-drift assertion (S15: both rate readers agree on ten shapes) and the base rule from rule 39 stated in the form that matters here - **no name that already exists at the base may appear in the base red**, so `ContainerFpsReading`/`ContainerFpsRefusal` appearing missing means the base was built wrong.
 
 **Cut-ready after this cut: three (B20, B21, B22).**
+
+## State 2026-12-11 14:48 (round 287): B21 is cut, B20 is held for a decision, and the reason is written down
+
+Rank 11 (`1ns-B21 audio-ring-drops`, OBS-P02) is cut as **1ns-268** at `packets/dia-20261211-1448/1ns-268/TASK.md` (M1, `n=12`), with its anchors read in the export: `PCMRingReceipt` `SPSC.swift:142` (thirteen public fields, the `droppedBytes`/`partialTailDrops` comments at `:146-147` being the rules), `snapshotReceipt(generation:)` `:306`, `bytesPerFrame = 4` `:163`, and the absence seam `Lane0Contract.swift:97 stoppedReceipt: PCMRingReceipt?`.
+
+**The cut found a real gap and the card carries it:** `PCMRingReceipt` has thirteen public stored properties and **no public initialiser** - the memberwise init is internal - so no test in a separate module can build a receipt. The card adds the additive public init, with no behaviour change, because without it the card's own tests could not exist.
+
+**B20 `seek-preroll-skipped` is held, and this is the decision it waits on:** `ObservationProperty` is documented at `ObservationSurface.swift:21-23` as carrying "raw values equal to the mpv property names gor's scripts already observe", and `seek-preroll-skipped` is **product-native** - the architect table says so itself. Adding it would put a name in that enum that mpv does not have, which changes the enum's stated contract for every reader of it. That is a module-level decision, not a row to cut quietly, so the desk holds the row and states the question rather than inventing an answer: **may `ObservationProperty` carry product-native names, or does a product-native reading live outside that enum?** The row also needs `GorAVEmbeddedSession.swift`, which is not in the 119-file export (`seekPrerollSkipped` is `Int?` at `:221` in the dia-20261210-1150 copy the desk holds, one line off the table's `:222`).
+
+**Cut-ready after this cut: two (B20 held for the decision, B22 `registry-retained` ready).**
