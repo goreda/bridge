@@ -523,3 +523,11 @@ waiting on: the desk's packets for B26-B32 plus ranks 11 and 12, 2026-12-11 19:3
 **Two row prefixes were wrong and are corrected**: ranks 11 and 12 were written as `in2-273` and `in2-274` in the round-307 refill. They are 1ns rows and now read `1ns-273` and `1ns-274`. Rank 11 is consumed by this cut; rank 12 (the pace anchor, product-native) is still cut-ready.
 
 **Cut-ready after this cut: nine** - B27 `metadata`, B28 `media-title`, B29 `width`, B30 `height`, B31 `hwdec-current`, B32, plus rank 12 (pace anchor), and the two rows written back at round 307 counted in that set. One row is written back next round; B24 `duration` stays held on a carrier.
+
+## Cut 2026-12-11 20:26 (round 312): rank 12 cut with its implementation, one row written back
+
+**Rank 12 `pace anchor` is cut as 1ns-274** at `packets/dia-20261211-1826/` (`n=11`), implementation carried (`files/PaceAnchorReading.swift` `bbccecbbe157abe5ec02633ae93b0e748546de19bda66b74478543be5750e023`). Anchors: `MediaWallAnchor` `PlaybackCore.swift:24-29`, `currentPaceAnchor` `:645-648`, and **no surface case** - the closure's `ObservationProperty` has twenty cases and none is an anchor, so this is product-native on its own surface like 270.
+
+**One row written back (rank 13):** the pump's **two refusal counters** as one typed report - `PumpStats.fencedShows` (`PlaybackCore.swift:492`, shows refused by the sink at the close fence) and `PumpStats.seekStalePulls` (`:495`, pulls fenced by the post-await and after-wait provenance checks), with `starveWaits` (`:504`) named as the third. The rule the row carries: **a fenced show is not a dropped frame and a stale pull is not a starve** - three counters, three names, one report, and none of them may be summed into a single "failures" number.
+
+**Cut-ready after this cut: ten** - B27 `metadata`, B28 `media-title`, B29 `width`, B30 `height`, B31 `hwdec-current`, B32, rank 13 (refusal counters), and the rows counted from the round-307 refill. B24 `duration` stays held on a carrier that does not exist.

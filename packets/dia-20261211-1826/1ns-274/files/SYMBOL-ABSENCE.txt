@@ -1,0 +1,25 @@
+Pre-cut check run by the desk on the pinned closure the desk holds at
+snapshots/main-bytes/gorav-1351be55-modules/ (143 .swift files under Sources/, gorav 1351be55).
+
+$ grep -rn --include="*.swift" -E "PaceAnchorReading|readPaceAnchor|PaceAnchorRefusal" . | wc -l
+0
+
+$ grep -rn --include="*.swift" -E "\bPaceAnchor\b" . | wc -l
+0
+
+$ grep -n "public struct MediaWallAnchor" -A 5 Sources/GorAVPlaybackCore/PlaybackCore.swift
+24:public struct MediaWallAnchor: Sendable, Equatable {
+25-    public let mediaSeconds: Double
+26-    public let wallSeconds: Double
+27-    public init(mediaSeconds: Double, wallSeconds: Double) {
+
+$ grep -n "public var currentPaceAnchor" -A 3 Sources/GorAVPlaybackCore/PlaybackCore.swift
+645:    public var currentPaceAnchor: MediaWallAnchor? {
+646-        guard let m = paceAnchorPts else { return nil }
+647-        return MediaWallAnchor(mediaSeconds: m, wallSeconds: paceAnchorWall)
+
+The carrier exists (a pair of doubles, returned or nil) and nothing turns it into a reading; the name
+`PaceAnchor` is free. **No surface case exists for it** - `ObservationProperty` has twenty cases and none
+is an anchor - so this reading is product-native on its own surface, the same shape as 1ns-270's.
+
+Reference file sha: PlaybackCore.swift bf5e709bcf79be5f02a0800c3f56589f18b04088788e88a9d6585f4140ef5c77 (1413 lines).
