@@ -243,3 +243,11 @@ Round 239 added a RUN-PROVEN section to `returns/1ns-252-v5/DESK-NOTE.txt` and l
 So: **a correction rewrites the sentence it corrects, in place.** Appending the right answer under the wrong one is not a correction, it is a second wrong sentence with a right one beneath it. A later reader who stops at the first paragraph gets the old state with full confidence, and nothing in the file tells them to keep reading.
 
 The sweep is part of the fix, not the extra mile: after rewriting the sentence, read the whole file for the same claim in other words - "NOT_RUN", "owed", "claims neither", a status heading - and rewrite each one the new state supersedes. Log entries are the exception and stay as written, because a log is a record of what was believed at the time; a status note is not a record, it is the current state and must read as one.
+
+## 35. No push to a branch a Workers Build could target at `transcribe/engine` (goreda via main, 2026-12-11 07:16)
+
+`transcribe/engine/wrangler.toml:1` says the worker is "Deployed by Cloudflare Workers Builds (root transcribe/engine)". The engine README says the opposite at line 3: "Preparation only. Not deployed." The repository settles neither: there is no workflow, no build hook and no build command anywhere in the tree, while commit `2d491c7` (2026-10-13 18:19:18 +03) says in its own subject that the push it rode "triggers first Workers Build". A Workers Builds connection lives in the Cloudflare dashboard against a repository, a branch and a root directory, so no absence of files here can disprove one.
+
+Until someone reads the worker's build list on the Cloudflare side: **no push to any branch a Workers Build could target at root `transcribe/engine`, which in practice means middots `main`.** Lane branches are unaffected and are where the work goes.
+
+The constraint stands on a refusal, not on a measurement, and that is worth recording: a credentialed read of the worker's build list was offered on 2026-12-11 and declined, because there is no live grant for it on this side, so nobody has looked. It is not lifted by a later push going green, by a quiet week, or by the header comment being edited; it is lifted by the build list being read.
