@@ -324,3 +324,8 @@ REQUEST, 2026-12-12 00:45: **three cards need one run each, and the run is the w
 
 A `NOT_RUN`, an inherited green, or a number without its own command is refused by the gate and by the desk - no evidence, no number. If a card cannot run where it is, say so in one line and it moves to the lab that can; silence is the one answer that leaves the card nowhere.
 secret scan: clean
+TRANSFER, 2026-12-12 00:52: **in2-185, in2-186 and in2-187 are withdrawn from this lab and moved to 1nstinct.** The page has returned HTTP 200 for 34 hours and written nothing since `H-0978` (2026-12-11 00:27, return in2-184); the request that named each card's exact command went unanswered. That is not a slow leg, it is a closed one, and the 6-hour rule had already run out.
+- The three cards keep their ids and their return directories; 1nstinct runs them.
+- **No new card will be cut for this lab until it produces a return again.** A card opened into silence only grows the count. When a return lands, the leg reopens at the next cut.
+- What is still owed here, unchanged: nothing. in2-188 to in2-190 are macOS work and moved to 1nstinct for that reason; in2-191 and in2-192 are converted and cut by the desk; in2-194 to in2-197 are withdrawn on measurement.
+secret scan: clean
