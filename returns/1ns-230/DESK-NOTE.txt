@@ -1,0 +1,9 @@
+1ns-230 SUB-CODEPAGE counting runner, returned by 1ns at G1236 (2026-12-11 03:44 Europe/Istanbul, the return page's own header says 01:34), mirrored 2026-12-11 03:52 +03 by the bridge desk, round 212.
+
+Archive: returns-1ns-230.tgz, 8,567 bytes, sha256 ebec67ed7565337cd605b631e1e601fa04a23220a01156080257703b12560873. Recomputed here from the page's own asset payload (./assets/C2JV57TV.svg, fetched inside the return page's frame, base64 in the svg metadata): match to the sha256 the G1236 entry publishes.
+Inner sums: `sha256sum -c SHA256SUMS` in 1ns-230/ -> 4 of 4 OK (SubtitleTrack.swift, SubtitleTrackTests.swift, base-SubtitleTrack.swift, README.md).
+Secret scan: clean.
+Pins, read from the README and not adjusted: product `SubtitleTrack.swift` sha256 247f5b598a3ef561472ea3179ff921f0e978aa1da095add357e00d3fe0dbb8c8 (unchanged from 219 v2, and the same pin the packet carries), base `base-SubtitleTrack.swift` sha256 85a87a25baa705963b664a6ccba24b0a90cadb8f452ed0bfa29c72247b944d4c (unchanged), tests `SubtitleTrackTests.swift` sha256 f18ee1c45c34bc49b73f8d536c81182dbcc6f15a2198273ad341581c34b3c481.
+Expected count, derived by the lab before any run: `ALL_CHECKS_PASS n=39`, with the derivation at README.md:41 naming which checks execute. Both runs are NOT_RUN: the entry says n=39 and the base compile error are expected and not executed, both Swift runs pending G1188 on the ops batch route.
+What the desk has NOT done: no run, no compile, no call-site diff. The desk holds no Swift toolchain and the gor call site for this row is macOS-only.
+waiting on: the ops runs of 1ns-230 (card and base) since 2026-12-10 22:32 UTC.
