@@ -47,7 +47,12 @@ The return says `EXECUTED: archive and source checks`, `Expected n=12, not obser
 `NOT_RUN`. **The card run and the base run are owed on the ops route**, which is now also carrying
 1ns-263 v2 and 1ns-264. The desk compiled nothing.
 
-The base prediction carried on the card is unchanged: `currentChapter` on all twelve checks plus a
-`ChapterNavigationRefusal` has-no-member error on S8 and S9.
+**CORRECTION, 2026-12-11 16:36: the prediction above was wrong in shape and is replaced.** The measured base red carries **no `has no member` line at all**; the refusal members arrive as `cannot infer contextual base in reference to member` because the compiler never resolved the base. The half that was right: the card's own reading type appears in no error line, exactly as predicted. The standard is corrected in `docs/bridge/DESK-RULES.md` rule 39.
 
 waiting on: the ops run for 1ns-265 since 2026-12-11 14:03 +03.
+
+
+## Run status: RUN-PROVEN on Linux Swift 6.0.3, inherited from the ops seat via main 2026-12-11 16:34
+
+Environment: Ubuntu 22.04, Swift 6.0.3 release, x86_64 Linux, pristine `1351be55` closure of 129 files.
+CLOSED RUN-PROVEN 2026-12-11 16:36: card run `ALL_CHECKS_PASS n=12` exit 0, build exit 0; base compile rc=1 with 52 error lines and no binary, so no run exit code - a compile-time red, which is the expected shape. The desk compiled nothing.
