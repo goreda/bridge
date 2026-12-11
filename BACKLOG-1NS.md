@@ -367,3 +367,33 @@ $ grep -rn --include="*.swift" "videoParams" .                                  
 **What is still missing, and why it is not padded.** Six rows, not ten. The four remaining places were re-read this round and none can carry a card: `CONF-global-sub-blur`, `-gauss`, `-gray`, `-shadow-color`, `-shadow-offset`, `-fix-timing` are design orders that need a field invented before a card can order it; `blend-subtitles`, `embeddedfonts`, `subs-with-matching-audio`, `user-data/gor-test-vr-sub-dial` have no seam in the closure; the five `DEF-*-seek0-redecode` rows live in `GorAVFFmpegAdapter` and `GorAVSeekComposition`, which the export does not carry; `ENGINE-E1-fallback` and `ENGINE-E1-heat` are measurement programmes, not module edits. `PROP-mute` and `PROP-ao-mute` were the two most promising rows tonight and both are **already implemented**: `EmbeddedVolumeState.swift:9` names them in its own header and `:179` carries `PROP-ao-mute` as a typed unavailable, so cutting them would have spent a lab's hours on a card the product already answers - the same shape as `LAUNCH-pause` in round 233.
 
 **Count after this refill: 1ns 6 cut-ready (B11-B16), in2 10 (191-200).** The gap is four rows on the 1ns side, and the honest way to close it is a wider export or a lab return that needs a card, not four manufactured rows.
+
+## Refill 2026-12-11 11:48 (round 261): four rows from the architect's field table, and the queue is at ten
+
+**The design-order gap is closed from outside the desk.** `goreda/gorav` branch `lane/gorav/obs-missing-fields` carries `docs/OBS-MISSING-FIELDS-2026-12-11.tsv` (4,994 bytes, sha256 `fbf8cd04e3eba4f55452687258d638a69964dfdf7ee41e05bc19e8b9db884d93`, **12 data rows, 8 columns**) and its `.md` companion (5,734 bytes, sha256 `512899af`, 97 lines). The desk's own "design order" rows carry no id in either repository - `grep` for them returns 0 - so the join is by **`surface_case`**, the column that names the `ObservationProperty` enum case, one row per case.
+
+**The sha check, and the one byte it cost.** The first read of that table hashed to `4b45e6b9` at 4,995 bytes; the file is `fbf8cd04` at 4,994. The extra byte was a trailing newline added by the reading path, not a difference in the file - rule 36's own signature, one byte across one file. Measured on the bytes as served, the hash matches the architect's value exactly.
+
+**Four rows added, ranks 7 to 10.** All four are among the six the architect marks cuttable on Linux; the two left over are recorded below as the next pull rather than padding this list.
+
+| Rank | Card | field_id / surface_case | What | Anchor and returns (from the table) |
+| --- | --- | --- | --- | --- |
+| 7 | 1ns-B17 `PROP-container-fps` | OBS-F06 / `containerFps` | the container frame rate as a **typed unavailable**: `.none` for every source until the demuxer stream rate is carried, never a fabricated or zero rate, with the reason named in the case | `ObservationSurface.swift:36`; table column `returns`: "typed unavailable (.none) for every source until the demuxer stream frame rate is carried" |
+| 8 | 1ns-B18 `PROP-estimated-vf-fps` | OBS-F07 / `estimatedVfFps` | the same shape on the second rate: `.none`, typed, with the absent-source reason named rather than a placeholder number | `ObservationSurface.swift:37`; table: "typed unavailable (.none)" |
+| 9 | 1ns-B19 `PROP-decoder-frame-drop-count` | OBS-F09 / `decoderFrameDropCount` | the decoder drop counter as a typed unavailable while the pump-side counters are the only source, with those counters named in the case so a reader knows where the number would come from | `ObservationSurface.swift:38`; table: "typed unavailable (.none), with the pump-side counters named as the reason" |
+| 10 | 1ns-B20 `seek-preroll-skipped` | OBS-P01 / product-native | the product's own seek-preroll counter as a typed reading: a value while a decoder exists, `.none` while none does - honest absence, never a zero that reads as "no preroll was skipped" | table row OBS-P01, `returns`: "value while a decoder exists; .none while none does, honest absence not a zero" |
+
+**Reserve, ranks 11 and 12, pulled next round rather than added now:** OBS-P02 `audio-ring-drops` (value once the ring exists for the current generation, `.none` before it) and OBS-P03 `registry-retained` (a `stringDict` at any time the registry exists, the registry being process-wide).
+
+**Two rules from the table that any card cut from it carries verbatim**, because they are the difference between an honest `.none` and a fabricated number:
+
+- **F03/F04 (`dwidth`/`dheight`):** with `pixelAspect` nil the reading returns `.none`. Substituting the coded width would report a display size the product does not carry.
+- **F05 (`video-params`):** the dict carries exactly the keys the product carries. A key the product does not carry is **absent from the dict**, not present as an empty string.
+
+The other six rows in the table - F01 to F05 and F08 - return real values but their sources sit behind decoder and presenter counters and need a Mac compile to prove. They are cards, not backlog rows the desk can cut on Linux, and the evidence for them is on the Mac.
+
+**Count after this refill: 1ns 10 cut-ready (B11-B20), in2 10 (191-200). Block D is met on both queues.**
+
+## The hold's scope, one line (round 261)
+
+**The hold covers the M2 cards and nothing else** - the five still-open ones, 1ns-254, 255, 256, 257 and 258 - because the owner's 02:50 widening was the desk's authority to *cut* M2 rows, not an authentication of the lab's *execution* scope for them; M1 rows are the lab's ordinary scope, so M1 cards are cuttable and issuable now, and that is why the ten rows above go out as M1 cards while the M2 five wait.
