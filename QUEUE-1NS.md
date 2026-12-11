@@ -1244,3 +1244,15 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **Nothing yet on the language record**: neither page carries a confirmation line, and that is expected - it was posted at 14:03 and each lab confirms in its own time. The desk keeps it as **not answered**, not as not read.
 
 **Card state:** 1ns open are 1ns-265 and 1ns-266 (both returned, both runs owed on the ops route) plus the five held M2 cards; five cards closed run-proven (260, 261, 262, 263 v2, 264); cut-ready rows five (B18-B22). in2 unchanged: 185-190 plus in2-191 issued, nine cut-ready (192-200), page untouched since `H-0978 | 00:27`.
+
+## Round 285, 2026-12-11 14:21 +03: B18 and B19 are cut as one card, and the zero-count rule is pinned
+
+**No new entry on either page**: 1ns 14,460,693 B sha256 `92fcf532` unchanged since the G1273 return, in2 49,790,072 B sha256 `b46166e0` unchanged since `H-0978 | 00:27`. 1ns has no card in hand - both 265 and 266 are returned and their runs sit on the ops queue - so the round cuts the next one.
+
+**`1ns-267` issued** at `packets/dia-20261211-1421/1ns-267/TASK.md`, M1, `n=15`, covering **two backlog rows on one seam**: `PROP-estimated-vf-fps` and `PROP-decoder-frame-drop-count`. Both are typed-unavailable surface rows with no source behind them, both read off an `ObservationValue`, and both land in the reader 1ns-266 wrote - so one card, not two copies of 266. The merge is the C rule applied where it actually applies, not a convenience.
+
+**The rule the card exists to pin: a rate of zero is refused, a count of zero is a value.** A zero drop count is what a healthy decoder reports, so it is `.success(.count(0))`; a zero rate describes no frames, so it is `.nonPositive`. A card that got this backwards would report a healthy decoder as an error or a stalled source as measured.
+
+**Two guards the desk wrote into it:** S15 asserts both rate readers return identical results on ten shapes, so the shared path cannot drift; and the base-red prediction is stated in rule 39's strong form - the two new functions and the two new count types where the tests name them, **and no name that already exists at the base**, so `ContainerFpsReading` or `ContainerFpsRefusal` appearing missing means the base was built wrong rather than the card.
+
+**Card state:** 1ns open are 1ns-265 and 1ns-266 (returned, runs on the ops queue), 1ns-267 (issued) plus the five held M2 cards; five closed run-proven; cut-ready rows **three** (B20-B22). in2 unchanged: 185-190 plus in2-191, nine cut-ready (192-200).
