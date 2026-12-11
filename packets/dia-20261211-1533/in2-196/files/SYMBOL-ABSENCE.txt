@@ -1,0 +1,20 @@
+Pre-cut check run by the desk on the wider export at
+packets/dia-20261211-0040/gorav-5d90e4a7-playback-render/ (119 .swift files, gorav main 5d90e4a7).
+
+$ grep -rn --include="*.swift" -E "demuxer-cache-state|paused-for-cache|demuxerCacheState|pausedForCache" . | wc -l
+0
+
+$ grep -rn --include="*.swift" -E "CacheStateReport|readCacheState" . | wc -l
+0
+
+$ grep -n "struct CacheConsumption" -A 7 Sources/GorAVPlaybackCore/CacheParity/CachePolicyConsumption.swift
+59:public struct CacheConsumption: Equatable, Sendable {
+60-    public let kind: CacheSourceKind
+61-    public let capacityBytes: UInt64
+62-    public let cacheSecs: Double
+63-    public let readaheadSecs: Double
+64-    public let pauseInitial: Bool
+65-}
+
+The module's cache story is outbound only: five policy fields, no observed value, and no reader for
+either of the two properties this card types. This card is the inbound half.

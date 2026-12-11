@@ -81,3 +81,28 @@ Rank 1, `in2-191 CONF-hdr-fix-tone-mapping`, is cut as **in2-191** at `packets/d
 **One placement decision worth recording:** in2-194's decision lives in `GorAVPlaybackCore`, not beside the presenter's enums, because `GorAVMetalPresenter` does not build on Linux - so the two vocabularies are mirrored in core with the relationship stated in the file header, and the presenter file is reference only. A card whose test cannot run proves nothing, and this keeps the test runnable.
 
 **Cut-ready after these three: six (195-200).**
+
+## Refill 2026-12-11 15:33 (round 292): ranks 5, 6 and 7 cut, seven rows written back
+
+Ranks 5, 6 and 7 of the 01:05 list are cut as **in2-195**, **in2-196** and **in2-197** at `packets/dia-20261211-1533/`. Three rows (198, 199, 200) were left cut-ready, so this refill writes seven to hold the standing ten.
+
+Source: the architect's missing-fields table `docs/OBS-MISSING-FIELDS-2026-12-11.tsv` (4,994 B, sha256 `4b45e6b9...` on `lane/gorav/obs-missing-fields`, read through the connected GitHub account) plus the export's own surfaces. Every anchor below was opened in `packets/dia-20261211-0040/gorav-5d90e4a7-playback-render/` before the row was written, and **three rows are held on a file the export does not carry** - stated, not filled.
+
+| Rank | Card | M1 rows | What | Anchor read at cut | Cuttable now? |
+| --- | --- | --- | --- | --- | --- |
+| 8 | in2-201 | `OBS-F01`, `OBS-F02` | the presented frame size comes back typed: width and height of the frame as rendered, with an absent value before the first presented frame and for an audio-only source, instead of a number nobody published | `HostTransform.swift:56-60` (`EffectiveVideoGeometry.frameWidth`/`frameHeight` at `:57-58`); session exposure `GorAVEmbeddedSession.swift:175` `effectiveVideo` | yes |
+| 9 | in2-202 | `OBS-F01`, `OBS-F02` | a degenerate geometry input is a **named refusal**, not `nil`: the rect builder refuses four inputs today (`drawableW/drawableH/frameW/frameH`) and the caller cannot tell which one was zero | `HostTransform.swift:67-68` (`effectiveVideoRect` guard returns `nil`), `:77` (`effectiveVideoGeometry` propagates the same `nil`) | yes |
+| 10 | in2-203 | `OBS-F01`, `OBS-F02` | an admission that does not match says **which field** failed: `matches` today collapses session, source, generation, epoch, width and height into one `false` | `StereoLookStageSource.swift:101-105` (six-way conjunction ending in `uncroppedWidth > 0 && uncroppedHeight > 0`); `uncroppedWidth`/`Height` at `:81-82` | yes |
+| 11 | in2-204 | product-native (grain) | an out-of-band grain parameter is **refused by name** instead of silently skipped: the scene feed writes four keys only when each value passes a range test, so a bad value leaves the previous one in place as if nothing happened | `PhotonGrainRuntime.swift:112` (`if v.isFinite,v>=0,v<=1{p[key]=v}` over `GR_FRAME_PEAK`, `GR_SCENE_CONTRAST`, `GR_NOISE_LEVEL`, `GR_MOTION_LEVEL`); the error enum already exists at `:3` (`PhotonGrainRuntimeError`, three cases) and is thrown for time at `:100` | yes |
+| 12 | in2-205 | `OBS-F09` | the decoder-level drop count is an **honest absence with its reason**: the product has no decoder drop counter, and the pump-side counters are the nearest carried values - the card types the absence and names `outOfOrderDrops` and `nonFiniteDrops` as what it is not | `PlaybackCore.swift:489-500` (`PumpStats.dropped` at `:490`, `outOfOrderDrops` `:499`, `nonFiniteDrops` `:500`); session exposure `GorAVEmbeddedSession.swift:182` `dropped`, `:196` `seekLandingDrops`, `:222` `seekPrerollSkipped` | yes |
+| 13 | in2-206 | `OBS-F03`, `OBS-F04` | the display size (coded size times pixel aspect) with an absent value when the aspect is unknown - **never** the coded size substituted for it | HELD: the table's anchor is `MediaInventory.swift:230-232`, and **that file is not in the export** (`find` over 119 `.swift` files: no `MediaInventory.swift`; `grep -rn pixelAspect` returns 0). The nearest carried surface is `StereoLookStageSource.swift:81-82`, which has the coded size and no aspect | no - held on the file |
+| 14 | in2-207 | `OBS-F05` | `video-params` as a typed dict with exactly the keys the product carries (`pixfmt`, `w`, `h`, `par`, `colormatrix`) and absent keys absent rather than empty | HELD: the table's anchors are `FFmpegSoftwareDecoder.swift:2022`/`:2157` and `MediaInventory.swift:232`, and **neither file is in the export** (the export holds `GorAVPlaybackCore`, `GorAVMetalPresenter` and `GorAVEmbeddedSession.swift` only) | no - held on the files |
+
+Two table rows are named here as **not cuttable** rather than dropped silently:
+
+- `OBS-F06` container-fps: the value is not carried anywhere and the table itself says the card would be "a read of the demuxer stream frame rate" - the read lives in `FFmpegSoftwareDecoder.swift`, which the export does not carry. Held on the same file as rank 14, not counted as a row.
+- `OBS-F07` estimated-vf-fps: the table forbids deriving it from shown/duration, and no rate is measured anywhere (`PlaybackCore.swift:489-507` `PumpStats` counts shown, dropped, waits, starves and pauses and never a rate). A card would have to invent the measurement, so it is not a card.
+
+**The request this refill puts to the architect:** the export needs `MediaInventory.swift` and `FFmpegSoftwareDecoder.swift` for ranks 13 and 14 to become cuttable. That is the same shape as `GorAVEmbeddedSession.swift`, which was added at `1d2a6579` after the desk asked for it.
+
+waiting on: the desk's packets for 201 to 205 in rank order, and the two held rows on files the export does not carry, 2026-12-11 15:33.

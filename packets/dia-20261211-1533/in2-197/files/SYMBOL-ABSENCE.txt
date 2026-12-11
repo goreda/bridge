@@ -1,0 +1,16 @@
+Pre-cut check run by the desk on the wider export at
+packets/dia-20261211-0040/gorav-5d90e4a7-playback-render/ (119 .swift files, gorav main 5d90e4a7).
+
+$ grep -rn --include="*.swift" -E "\bbitrate\b" . | wc -l
+0
+
+$ grep -rn --include="*.swift" -E "HLSBitrateAssessment|assessHLSBitrate|hlsBitrate" . | wc -l
+0
+
+$ grep -n "goravPinned" Sources/GorAVPlaybackCore/CacheParity/HLSCacheBudget.swift
+48:    public static let goravPinned = HLSCacheBudget(
+
+The budget is pinned and immutable; the measured rate does not exist anywhere in the export, so the
+comparison this card builds has no other home. A bare `grep -i bitrate` returns four hits, all of
+them inside the word "arbitrates" (PlayerControlPlane.swift:4, CoreSeekDriver.swift:54,
+GorAVEmbeddedSession.swift:33 and :1493) - zero symbols.

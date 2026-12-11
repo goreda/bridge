@@ -424,3 +424,15 @@ Five attempts across two loads and three reloads, 25 to 50 seconds apart: the fr
 **One placement decision recorded:** in2-194's decision sits in core rather than beside the presenter's enums, because `GorAVMetalPresenter` does not build on Linux. A card whose test cannot run proves nothing, so the vocabularies are mirrored in core with the relationship stated, and the presenter file is reference only.
 
 **Card state:** in2 open are 185-190 plus 191, 192, 193 and 194; **six cut-ready rows remain (195-200)**, cut next.
+
+## Round 292, 2026-12-11 15:33 +03: in2-195, 196 and 197 cut, and the backlog written back to ten
+
+**Three cards issued at `packets/dia-20261211-1533/`**, ranks 5, 6 and 7 of the ten rows: **in2-195** peak compute (`n=12`), **in2-196** cache state report (`n=11`), **in2-197** HLS bitrate against the pinned budget (`n=10`).
+
+**The three rules, one line each:** the peak-compute switch is a typed decision derived from the configured value, `yes` (measured) is refused by name because this module has no measurement path, and `P12Profile.computeDynamicPeak` is asserted to agree with the seam for all three profiles so the literal and the decision can never disagree; the demuxer cache state and the paused-for-cache flag come back as **one report carrying its own generation**, with absent and malformed as named cases and unread keys ignored; the measured HLS bitrate is projected to segment bytes and judged against `HLSCacheBudget`, returning **which cap is at risk in a fixed order** rather than a bare number.
+
+**Backlog written back to ten.** Ranks 5-7 cut and 198-200 still cut-ready left three, so seven rows were written (201-207) from the architect's missing-fields table and the export's own surfaces. **Two of them are held on files the export does not carry** - `MediaInventory.swift` for dwidth/dheight and `FFmpegSoftwareDecoder.swift` for the `video-params` dict - and that is stated in `BACKLOG-IN2TINCT.md` with the request to add both files, rather than filled with a row cut against a file the desk does not hold. Two table rows are named as not cuttable (`OBS-F06` container-fps, held on the same missing file; `OBS-F07` estimated-vf-fps, which the table itself forbids deriving).
+
+**Page state this round:** 1ns 14,464,672 B at 15:29:14 (sha256 prefix `697d9184`, unchanged since the three returns), in2 49,790,072 B at 15:29:33 (sha256 prefix `b46166e0`, unchanged, newest `H-0978 | 00:27`). Nothing new on either page; nothing to mirror. The language record posted 14:03 still has no confirmation line from either lab - recorded as **not answered**, not as not read.
+
+waiting on: in2, 185, 186 and 187 since 2026-12-10 14:25, 188 to 190 since 2026-12-11 00:20, and 191 to 197 since 2026-12-11 15:33; the desk's packets for 198 to 205 as the lab pulls them, since 2026-12-11 15:33.

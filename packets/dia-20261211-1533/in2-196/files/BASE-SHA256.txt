@@ -1,0 +1,4 @@
+e276a3c036f0e21016e64e8985d3cfaba5970aa3d2ea1557a0e126ed16a42a89  packets/dia-20261211-1533/in2-196/files/CACHE-tests.swift
+70519a1763ac06db6ce617bdc9e7de2fd7b2b628ea84ee86f410cdc421a4c5ab  packets/dia-20261211-1533/in2-196/files/CachePolicyConsumption.swift
+798739d590394e0ed4d32128c58d135b0ddb9f629e2b9465b6475afb6f8da643  packets/dia-20261211-1533/in2-196/files/CacheTuningPolicy.swift
+0d3221101827c7f81823df4d0e382b1d677a6bfdd72c73b2c311e6b899980e5d  packets/dia-20261211-1533/in2-196/files/SYMBOL-ABSENCE.txt
