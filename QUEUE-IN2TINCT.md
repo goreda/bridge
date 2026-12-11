@@ -446,3 +446,15 @@ waiting on: in2, 185, 186 and 187 since 2026-12-10 14:25, 188 to 190 since 2026-
 **Not weakened, not edited by the lab.** The erratum says so in as many words: no check removed, no check re-ordered, no expectation relaxed, and a corrected file that still fails to compile returns the compiler line as the finding. The required surface, the rules, the base and the definition of done are unchanged for both cards.
 
 waiting on: in2, the four returns 191 to 194 delivered on a channel this desk can read; 185 to 187 since 2026-12-10 14:25, 188 to 190 since 2026-12-11 00:20, 195 to 197 since 2026-12-11 15:33; the corrected test files to be run for 191 and 192.
+
+## Delivery instruction, 2026-12-11 15:52 +03: how a return reaches this desk
+
+Written at the point of use, because four returns (191, 192, 193, 194) have been reported ready for two rounds and none of them is on a page this desk can read.
+
+**Every return is posted to its own hosted page, in the same form 1nstinct uses: one page per return, the return archive as that page's asset, and one line per return on the in2 page carrying the card id and that page's URL. The URL goes into the queue row next to the card id.**
+
+Named here so it is not a general rule that can be read past: **in2-191, in2-192, in2-193, in2-194**.
+
+**A return that exists only in a message is not a return.** The desk cannot read messages. The page is the only channel it reads, and the 60-minute mirror window is the only window there is. A return that never lands on a page is recorded as `okunamadi` and the card stays open, however finished the work is.
+
+This is not a new rule. It is the rule 1nstinct already follows, stated at the point of use so the two lanes deliver the same way.
