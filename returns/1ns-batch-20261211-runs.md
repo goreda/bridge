@@ -361,3 +361,26 @@ The distinction matters and is the reason for this section: a brief that has not
 that has been read and declined are different facts, and only the second is about the lab. What the
 record can state is that in2 has posted nothing since 00:27, so there is no evidence it read the brief
 and no evidence it declined it. Whether in2 has opened the file is not observable from here at all.
+
+## Round 223: the three runner-only returns carry the pairs that were run
+
+G1258, G1259 and G1260 arrived as runner-only mirrors. Each one was compared by `sha256sum` against the
+files in the run directories that produced the counts in this record, and against the packet it names,
+so the mirrors are not taken on trust:
+
+| Return | Runner | Same bytes as the run here | Product | Same bytes as the packet |
+|---|---|---|---|---|
+| 1ns-233 v2 runner (G1258) | `B05-tests.swift` `40e9c268…` | yes, `/tmp/runs/1ns-233v2/runner.swift` | `SubtitleTypography.swift` `55269280…` | yes, packet `dia-20261211-0125` |
+| 1ns-253 v5 runner (G1259) | `PRESENTLOG-tests.swift` `f58aabc5…` | yes, `/tmp/runs/253v5-card/runner.swift` | `MetalPresenterTelemetry.swift` `2f375220…` and `MetalPresenter.swift` `071135d1…` | yes, packet `dia-20261211-0435` |
+| 1ns-240 v2 runner (G1260) | `AUDIO-tests.swift` `32cd4cf7…` | yes, `/tmp/runs/1ns-240v2/runner.swift` | `AudioTrackPlan.swift` `59a3f0a9…`, base `f8b7d8d1…` | yes, packet `dia-20261211-0150` |
+
+The runners in these returns are the counting re-cuts, not the packet's own test files: the packet
+carries `f8cab8aa…` for 233 and `3dffc3bd…` for 253 and `8d504657…` for 240, while the counted runs were
+made with `40e9c268…`, `f58aabc5…` and `32cd4cf7…`. That is the counting-runner rule working as written,
+and it is the reason a reader who diffs the return's runner against the packet will see a difference
+that is not a defect.
+
+One label corrected at the desk, not here: G1259 came in marked unrun, while this record has carried
+253 v5 at exit 0 `ALL_CHECKS_PASS n=15` since `c4d0e7a5`, with the base red at runner `:53` on the
+missing `MetalPresenterLogLine`. The card is closed on a count that already existed; nothing was
+re-opened and no returned README was edited.
