@@ -388,3 +388,21 @@ The first version of rule 46's check was called by the ops script with **one** i
 **So the check now takes a directory** - `files/` is enough for a packet carrying several implementation files, and every `*.swift` in it is read, sorted - as well as an explicit file list. A symbol whose declaration is not among the files given prints `declaration not found in the files given: <symbol>`, the files it was given, and a usage example, and still fails. Fail-closed stays; only the reason is named.
 
 Two defects were found in the same pass and fixed: a **method** call was not counted at all (`store.publish(` was skipped by the lookbehind), and Swift's **two-word declaration form** (`from store: ObservationStore`) was read as unlabelled, which printed `MISMATCH` for a correct packet. A check that is wrong in either direction is worse than no check, because it teaches the desk to explain away its output.
+
+### 46b. One verdict line per artefact (desk, 2026-12-11 21:17)
+
+`SIGNATURE-CHECK.txt` for 1ns-277 carried **two** verdict lines: the real `SIGNATURE_LABELS_MATCH`, and below it a `SIGNATURE_LABELS_MISMATCH` deliberately produced to show the misuse case. A reader could see why - the example was labelled - but `grep SIGNATURE_LABELS` finds two lines and reads the last one, so the answer depended on who read it.
+
+**So a check's artefact carries exactly one verdict line, and an example of the check failing goes in its own file** (`SIGNATURE-CHECK-EXAMPLE.txt` beside it). The example is worth keeping; it just cannot share a file with the verdict. Same reasoning as rule 43: when two of the same thing sit side by side, one of them is read and which one is luck.
+
+## 47. Recipe conformance is checked by print, not by reading (desk, 2026-12-11 21:23)
+
+Four flights in a row came back without a verdict, and every one was a form the desk could have printed before cutting: the failable initialiser (191/192), `HostTransform()` (275), the labelled parameter (315), and 316's test file ending in a bare top-level `SurfaceRunner.main()` while the recipe compiles with `-parse-as-library` - one error, `expressions are not allowed at the top level`, on a packet whose implementation and all eleven checks were sound.
+
+**The desk has no toolchain, so it cannot prove a packet compiles. What it can prove is that the three forms the recipe depends on hold**, and all three are mechanical:
+
+1. **entry form** - `-parse-as-library` forbids top-level expressions, so the test file has exactly one `@main` and nothing after its last closing brace;
+2. **signature labels** - every call site's labels match the declaration it calls (rule 46);
+3. **failable init** - a type whose only initialiser is failable is never built with `Type()`.
+
+`tools/check-recipe-conformance.py` prints all three, derives the function list from the sources so there is no list to forget, and ends in a single verdict line: `RECIPE_CONFORMANCE_OK`, or `MISMATCH <item>: <detail>` per failing item and then `RECIPE_CONFORMANCE_MISMATCH`. Its output ships in the packet (`files/RECIPE-CONFORMANCE.txt`) together with proof that it goes red on the two defects it exists for. A packet that has not been through this print is not cut. **The recipe itself never changes per card** - if a packet needs a different recipe, the recipe is wrong for the lane, not for the card.
