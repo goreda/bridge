@@ -228,6 +228,11 @@ line each card predicts.
 
 ### 256 and 257 cannot get a module-faithful base run on this box
 
+Superseded by "The PlaybackCore closure closes, and the two cards can have a real base run" at the
+end of this file: the module does close off macOS, with four modules and 146 files, and the two
+cards' base runs are real. The text below is kept as it was written, because the belief and its
+correction are both part of the record.
+
 `base-PlaybackCore.swift` is `Sources/GorAVPlaybackCore/PlaybackCore.swift` at 1351be55 byte for
 byte. Built alone it stops at `no such module 'GorAVCore'`; with GorAVCore's log files it stops at
 `SourceFrame` and `SourceSession`, which are in GorAVCore, and then at `AtomicU64`, which is
