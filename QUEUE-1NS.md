@@ -1148,3 +1148,17 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **Card state:** 1ns open are 1ns-263 v2 (returned, run owed) plus the five held M2 cards; three PROP readings closed run-proven; cut-ready rows six (B15-B20). in2 unchanged: six open (185-190), ten cut-ready (191-200), nothing new on its page since `H-0978 | 00:27`.
 
 **Phase 3 landed on the bridge before this round opened:** `4c1a92af` carries all four score sheets under `review/scores/` (1ns 9,641 B, in2 8,529 B, architect 6,047 B, goreda 7,026 B) with the generated `SCORES-TABLE.md` 3,361 B, and `3137e4d6` carries the English translations of the two lab designs and the two lab sheets, each headed with the byte count and sha256 of the original held outside the repo. That is goreda's side's work, recorded here because the desk's line would otherwise say the sheets were still owed; the desk read no sheet before the seal broke and does not score. The desk's part in this round is the relay that the rule is English from here and that each lab may confirm its own translation.
+
+## Round 276, 2026-12-11 13:49 +03: 1ns-264 is cut, and the backlog's shortfall is named rather than padded
+
+**`1ns-264 PROP-secondary-sid` issued** at `packets/dia-20261211-1348/1ns-264/TASK.md`, M1, `n=12` - the next cut-ready row behind 1ns-263 v2, cut in the round after the v2 return so the lab is not idle while the ops run is owed. It is `1ns-B15`, rank 5 of the ten in `BACKLOG-1NS.md`.
+
+**What the card orders, against the base the desk holds:** `ObservationProperty` at `ObservationSurface.swift:24` carries twenty cases and `sid` `:44` is the last; `secondary-sid` is absent from the export at 0 hits over **119** files. The card adds one line to that enum (`case secondarySid = "secondary-sid"`, 21st case) and one new file with three reading cases and three refusals. The three absences are kept apart: unpublished, mpv's `no`, and not-a-track-at-all; zero or below refused, an empty string refused as `.notATrack` and never as `.unavailable`, `.double`/`.bool`/`.stringDict` refused as the wrong shape rather than coerced into an id.
+
+**The file count in the earlier refill text was wrong and is corrected here:** the wider export is **119** .swift files (GorAVPlaybackCore 99, GorAVMetalPresenter 20), not 125. 99 + 20 = 119 was printed in the same sentence that said 125; the measured count is 119 and the packet's `SYMBOL-ABSENCE.txt` says so.
+
+**Predicted base red, stated precisely:** `secondarySidReading` on S1-S11 and one `ObservationProperty` has-no-member error on S12, because S12 is the first check that names the enum. If the compiler also names `SecondarySidReading` or `SecondarySidRefusal`, the prediction is wrong and gets corrected next round.
+
+**Backlog: five cut-ready rows left (B16-B20), not ten.** B11-B14 became 260, 261, 262 and 263 v2; B15 is this card. The refill is owed and the honest next pull is the two reserves already named in the file (OBS-P02 `audio-ring-drops`, OBS-P03 `registry-retained`), which need their anchors read before they can be cut - so the shortfall is stated here rather than filled with four manufactured rows, the same way round 260 stated it.
+
+**Card state:** 1ns open are 1ns-263 v2 (returned, ops run owed) and 1ns-264 (just issued) plus the five held M2 cards; three PROP readings closed run-proven; cut-ready rows five (B16-B20). in2 unchanged: six open (185-190), ten cut-ready (191-200), nothing new on its page since `H-0978 | 00:27`.

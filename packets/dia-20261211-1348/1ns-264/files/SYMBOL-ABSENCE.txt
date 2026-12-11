@@ -1,0 +1,20 @@
+Pre-cut check run by the desk on the wider export at
+packets/dia-20261211-0040/gorav-5d90e4a7-playback-render/ (119 .swift files: GorAVPlaybackCore 99,
+GorAVMetalPresenter 20 - the 125 in the earlier refill text was wrong and 119 is the measured count).
+
+$ grep -rn --include="*.swift" -E "secondary-sid|secondarySid|SecondarySid" . | wc -l
+0
+
+$ sed -n '24,44p' Sources/GorAVPlaybackCore/ObservationSurface.swift | grep -c '^    case '
+20
+
+$ grep -rn --include="*.swift" 'ObservationProperty' . | wc -l
+11   (all inside ObservationSurface.swift, plus one comment mention in TrackSurface.swift:355)
+
+$ grep -rn --include="*.swift" -E 'switch .*(property|propert)' . | wc -l
+0    - no exhaustive switch over ObservationProperty exists anywhere in the export, so adding a
+     case cannot break a switch. TrackSurface.swift:355 calls the contract "17-case"; the surface
+     itself carries 20, and that comment is stale but is not this card's business.
+
+The surface is `ObservationProperty` at ObservationSurface.swift:24, twenty cases from `timePos`
+`:25` to `sid` `:44`, and `sid` is the last case. mpv's `secondary-sid` is absent from the export.
