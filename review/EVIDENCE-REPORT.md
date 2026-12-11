@@ -1,7 +1,7 @@
 # EVIDENCE REPORT - system review, phase 1
 
 Block: `dia-20261211-0300` (owner-directed) and its amend `dia-20261211-0300-amend`, phase 1 only.
-Written by goreda, 2026-12-11 03:05-03:35 +03. Every claim below carries a file:line at a named ref, or a commit.
+Written by goreda; the drafting window was 2026-12-11 03:05-03:35 +03 and the corrections below were added at 03:15. The time that counts is the commit time of the text: the corrections before the correction section are commit `90576f30`, dated `Fri, 11 Dec 2026 03:09:37 +0300` in its own record. Every claim below carries a file:line at a named ref, or a commit.
 
 ## 1. What was read, at which ref
 
@@ -57,7 +57,7 @@ Rows per day (`grep -cE '^-\s+2026'` per date, 165 rows total, 2026-11-28 to 202
 
 Rows that name owner evidence (a log, a test, a run, a build on the Mac), by era: S3/S3b 61, S4a (12-07) 1, S4b (12-08) 2, S4c (12-09/10) 3. **S4 has 6 owner-evidence rows in 4.5 days against 61 in the 9 S3 days.**
 
-Owner builds, red and green, as recorded: five consecutive build breaks on 12-07 (`docs/OWNER-LOG.md:24-28`, "first" through "fifth build break"), a red build at 11-29 01:22 (`:133`), a red build at 11-30 21:15 (`:97`), a red build at 12-05 23:40 (`:58`), a red Mac build at 12-06 02:45 (`:39`), a red build at 12-06 19:18 (`:168`), a green build at 12-08 03:20 ("update installed without errors, SELFTEST 3/3 PASS, 60 s watch clean", `:23`), a red owner run at 12-10 18:48 that "deleted 1803 files from the installed tree" (`:7`), and a red owner run at 12-11 02:17 on `6fefb63` (block `dia-20261211-0240` A: "compile/sign/install green in 133s, selftest 3/4, test gate failed on 250/593 installed vs 246/584 delivered"). Green owner builds in the whole record: the 12-08 03:20 row above, and the 12-06 19:05 build that crashed at launch and was fixed at 19:14 (`:164`). **Two, one of which crashed.**
+Owner builds, red and green, as recorded: five consecutive build breaks on 12-07 (`docs/OWNER-LOG.md:24-28`, "first" through "fifth build break"), a red build at 11-29 01:22 (`:133`), a red build at 11-30 21:15 (`:97`), a red build at 12-05 23:40 (`:58`), a red Mac build at 12-06 02:45 (`:39`), a red build at 12-06 19:18 (`:168`), a green build at 12-08 03:20 ("update installed without errors, SELFTEST 3/3 PASS, 60 s watch clean", `:23`), a red owner run at 12-10 18:48 that "deleted 1803 files from the installed tree" (`:7`), and a red owner run at 12-11 02:17 on `6fefb63` (block `dia-20261211-0240` A: "compile/sign/install green in 133s, selftest 3/4, test gate failed on 250/593 installed vs 246/584 delivered"). Green owner builds in the whole record: the 12-08 03:20 row above, and the 12-06 19:05 build that crashed at launch and was fixed at 19:14 (`:164`). **Two rows state a verdict in green words, one of which crashed; the builds that ran are evidenced by the 67 owner-evidence rows, not by that count (correction 03:15, item 4).**
 
 Time from a change being written to it running on the owner's Mac: the record's own latest verified tree is 2026-12-08 19:55 (`docs/REACH.md:3`, "owner build: tree a6f1154102b5 ... at 2026-12-08 19:55 ... provenance: by elimination + timestamps, NOT receipt-verified"). Between that tree and this report the delivery ref took 35 commits in the last 2h25m alone (R6/H1 below), and `docs/STATE.md:1` still reads "Owner build on record is still tree a6f11541 (12-08 19:55); no owner log since is held". Measured latencies that do exist in the record: delivery 05:53 -> owner run 18:48 is 12h55m (`docs/OWNER-LOG.md:14` then `:7`); gorav sync 04:13 -> delivery 05:53 is 1h40m (`:11`, `:14`).
 
@@ -124,7 +124,7 @@ One rule was retired by code, not text: the 150-line lower bound on new station 
 - S1 and S2 say it themselves (`archive/systems/README.md:8`, `:14`).
 - Bridge rounds 105 to 194 run from 2026-12-10 03:43 (`docs/OWNER-LOG.md:13`) to 2026-12-11 02:14 (`b1cbc113`, "bridge: desk round 194"): 90 rounds in 22h31m, and 40 of them landed between 00:19 and 02:14 on 12-11 (`git log` on the bridge).
 - The delivery ref took **35 commits between 12-11 00:36 and 03:01** (commits page at `mac-source-sync-20261103`). I read the changed-path set of every one of the 35 from its `.patch`: **17 of the 35 touch no file under `archive/gor/Sources`, `archive/gor/Resources`, `archive/gor/Tests` or `archive/gor/Package.swift`**; 18 touch code or tests (counts in section 9).
-- The architect's phrase "no change to what the app does" does not appear in either record: `grep -c "no change to what the app does" docs/OWNER-LOG.md` -> `0`, and the same grep over the bridge clone -> `0`. The substance is confirmed; the quoted log line is the architect's summary, not a line in the record.
+- The architect's phrase "no change to what the app does" does not appear in either record: `grep -c "no change to what the app does" docs/OWNER-LOG.md` -> `0`, and the same grep over the bridge clone -> `0`. The substance is confirmed; the quoted log line is the architect's summary, not a line in the record. **Correction 03:15, item 1: the phrase is in the delivery ref's `docs/OWNER-LOG.md` twelve times; this paragraph was wrong and the objection is withdrawn.**
 
 **H2 - distance to the owner's Mac decides speed. CONFIRMED.**
 - S3 was one step and "product moved every round" (`archive/systems/README.md:17-19`).
@@ -142,7 +142,7 @@ One rule was retired by code, not text: the 150-line lower bound on new station 
 
 **H4 - a single point stops everything. CONFIRMED.**
 - The architect's usage limit stopped S3 for 12 hours (`archive/systems/README.md:20`); A12 says the same as a fact ("nothing may wait for it", `AGENTS.md:16`).
-- One desk answer took 10h50m: the RETURN-PATH record dates the transport break at 2026-12-10 13:30 and the replacement channel at 2026-12-11 02:15 (`RETURN-PATH.md:7`, `:36`), which is 12h45m; the desk's own first line about it is round 183 at 02:01 (`440ee1fd`). Either way the order of magnitude is confirmed; the exact 10h50m is not in the record I read.
+- One desk answer took 10h50m: the RETURN-PATH record dates the transport break at 2026-12-10 13:30 and the replacement channel at 2026-12-11 02:15 (`RETURN-PATH.md:7`, `:36`), which is 12h45m; the desk's own first line about it is round 183 at 02:01 (`440ee1fd`). Either way the order of magnitude is confirmed; the exact 10h50m is not in the record I read. **Correction 03:15, item 2: the figure is in the record at bridge `440ee1f` (`INBOX-1NS.md:223`, `STATE.md:12`) and it measures the G1179 answer delay.**
 - Lab returns had no recipient: confirmed in the desk's own words ("zero inbound agent messages", `RETURN-PATH.md:40`; "the channel is a plan, not a working pipe", `:64`).
 
 **H5 - destructive operations run unattended. CONFIRMED.**
@@ -187,7 +187,7 @@ One rule was retired by code, not text: the 150-line lower bound on new station 
 
 **N2 - the block record is not durable.** `docs/blocks/` ends at `dia-20261210-1840`. The 12 blocks of 02:05-02:40, the 0155 and 0300 blocks, and this review's own block exist only in the owner's chat. `SYSTEM.md` makes the block the only channel from architect to writer (`:18-22`), and the only copy of 14 blocks from tonight is a phone transcript. Two consequences: the writer cannot re-read a block after a reset, and the review's own specification is not in the repository.
 
-**N3 - the desk wrote itself a code of conduct during the night.** 26 rules in `docs/bridge/DESK-RULES.md` between 00:05 and 02:13, most authored by the desk itself ("goreda, 2026-12-11 00:15", rules 10-26). The block `0300` amend freezes rule additions for the review; these 26 predate it. Whatever the review decides, this is the clearest instance of the record growing by rule rather than by measurement: 26 rules in 2h08m, and the same document records three counting defects in three consecutive rounds (rule 26).
+**N3 - the desk wrote itself a code of conduct during the night.** 26 rules in `docs/bridge/DESK-RULES.md` between 00:05 and 02:13, most authored by the desk itself ("goreda, 2026-12-11 00:15", rules 10-26). The block `0300` amend withdrew the freeze (`dia-20261211-0300-amend` B), so the review freezes no rule and these 26 predate it and are constrained by nothing in the review (correction 03:15, item 5). Whatever the review decides, this is the clearest instance of the record growing by rule rather than by measurement: 26 rules in 2h08m, and the same document records three counting defects in three consecutive rounds (rule 26).
 
 **N4 - the test gate is red by construction on any installed tree.** 0240 B: the gate compares `architecture/test-gate.tsv` against the tree, and the owner's installed tree keeps files no delivery carries "by design". A gate that fails on the designed state of the machine it measures will be read as noise and then ignored - which is what happened at 02:17, where the compile was green and the gate was red.
 
@@ -266,3 +266,81 @@ git log --since='2026-12-11 00:00' --oneline | wc -l -> 49
 ls docs/blocks -> 32 files, last dia-20261210-1840
 blocks in the owner's channel 12-11 02:05-02:40 -> 12 (+1 note, +1 pre-flight)
 ```
+
+## correction 03:15
+
+Block `dia-20261211-0315` items B, C and F, plus the FaceHold instance the ops answer produced and one limit on R4 that the same answer exposed. Six statements in this report were wrong, unsupported or understated as written. Each is corrected below with the command re-run, and where an objection is withdrawn it says so.
+
+### 1. "no change to what the app does" does exist, on the other ref (H1). Wrong as written.
+
+The report said the phrase "does not appear in either record". It appears twelve times in the delivery ref's `docs/OWNER-LOG.md` and zero times in `main`'s, and the report grepped `main@dc0e278` only.
+
+```
+tools github get-file-content --path docs/OWNER-LOG.md --ref main --json | jq -r .content | grep -c "no change to what the app does"
+-> 0            (main@dc0e278, 170 lines)
+tools github get-file-content --path docs/OWNER-LOG.md --ref mac-source-sync-20261103 --json | jq -r .content | grep -c "no change to what the app does"
+-> 12           (mac-source-sync-20261103@afce4dce, 191 lines)
+grep -rc "no change to what the app does" /downloads/bridge
+-> 0            (bridge main@b1cbc113, every file)
+```
+
+The delivery ref's own rows, quoted: 2026-12-11 01:49 "the Space gate's test now checks for the call itself rather than any name starting with it ... no change to what the app does; test tooling only"; 01:45, the same closing words; 01:40 "PPController.swift was 4074 lines against a 4000 ceiling, so its geometry half moved into PPController+Geometry.swift ... no change to what the app does; a file split, no code change".
+
+So the objection I raised against the architect is withdrawn. H1's substance stands and its evidence is stronger than I wrote: the writer's own log says, in the writer's own words, that these rows changed nothing the app does.
+
+### 2. "10 h 50 min" is in the record, and it measures a different thing (H4). Wrong as written.
+
+It is in the bridge at `440ee1fd9610836d89fcf09fbeeb74b4ef162a35` (committed 2026-12-11T02:01:48+03:00, "bridge: desk round 183"). `INBOX-1NS.md:223` at that commit reads "arrived at 00:05 against a 30-minute service time, 10 h 50 min late"; `STATE.md:12` at the same commit reads "the desk owed 1ns an answer for 10 h 50 min against a 30-minute service time".
+
+```
+git show 440ee1f:INBOX-1NS.md | sed -n '223p'          -> the sentence above
+git show 440ee1f:STATE.md     | grep -n "10 h 50 min"  -> 12: the sentence above
+```
+
+It measures the G1179 answer delay, not the 13:30-02:15 transport break. H4 is therefore confirmed with its own figure restored, and my note that the figure was unsourced is withdrawn. The transport break stays as measured (13:30 to 02:15, 12h45m), as a separate fact.
+
+### 3. The architect accepted both refuted objections without checking them.
+
+Recorded as block `0315` B states it: at 03:09 the architect accepted the two objections above before either ref was re-read, and both turned out to be wrong. It is the same class as H3 on the reviewer's side, and it is why the two corrections above are quoted with their commands.
+
+### 4. R2's "two green builds" counted green words, not builds.
+
+`grep -cE "PASS|green|installed without errors|SELFTEST"` over `docs/OWNER-LOG.md` returns 12 rows at `main` and 14 at the delivery ref, and several of those rows are not build verdicts at all (a policy row, a merge candidate, a shader probe). The log does not record a verdict per build, so "two green builds in the whole record, one of which crashed" counted the rows that use green language, not builds that ran.
+
+The figure that is actually in the record, and the one the rest of this report uses, is the owner-evidence count: 61 rows in S3/S3b and 6 in S4 name a log, a test, a run or a build, and a change the owner tested ran on a built app. Corrected sentence: **the log states a build verdict in green words twice (12-06 19:05, which crashed at launch, and 12-08 03:20); the builds that ran are evidenced by the 67 owner-evidence rows, not by that count.**
+
+### 5. N3: the amend withdrew the rule freeze.
+
+`dia-20261211-0300-amend` B withdraws PURPOSE line 2, the whole "DURING THE REVIEW" section and PRE-FLIGHT 3's freeze sentence, and A says the review changes nothing in the running system. The review therefore freezes no rule, and the desk's 26 rules are constrained by nothing in this review. N3's last sentence is corrected to: the amend withdrew the freeze, so N3 stands as an observation about the record growing by rule, not as a conflict with a freeze.
+
+### 6. Header time.
+
+The header time was the drafting window, not the commit. The text as first landed is commit `5bce668265b47a25440545d454af59fee85c0abc`; the corrections before this section are commit `90576f30793c88bd040926fb03ea354a6c9b7550`, whose own record reads `Date: Fri, 11 Dec 2026 03:09:37 +0300`. The header now carries the drafting window and names the commit time as the authority.
+
+### 7. The FaceHold instance (H3), and a sharper H6.
+
+- `archive/gor/Tests/gorTests/FaceHoldEyeRectChecks.swift` arrived in `2abaff4b58a703063e62812ce0e4beaaeb1d6850` (12-07, dia-1545) calling `FaceHold.reason` and `FaceHold.resumeAfterGood`, which existed then as `enum FaceHold` at `Wireframe.swift:1276` of that commit.
+- The camera fold `a9331fb92c5ce2117aa7c97ed018640ddee64b2d` (12-08 04:54, "Camera: fold FaceHold, EyeRectResolver, HandInputChoice, MaskSmoother") touched seven paths and not the test. By that commit the wire type is `enum WireFaceHold` at `Wireframe.swift:1316`, and `struct FaceHold` at `FaceHoldMachine.swift:154` has no `reason` and no `resumeAfterGood`. From that day the test could not compile.
+- The first compiler was a Codemagic build, `6b1b3726` on `ci/compile-audio-env`, red at 23:57Z on 12-10: ten `type 'FaceHold' has no member 'reason'` and two `type 'FaceHold' has no member 'resumeAfterGood'`. **The count's source is ops' report, not the log**: the Codemagic web UI renders empty to fetch (`docs/STATE.md:1`), so I did not read the log myself.
+- The repair `21d095abf6cb148d889044808def3b35b4d59ff7` (12-11 00:10:15 +03) changes exactly six lines, `FaceHold.` to `WireFaceHold.`, and no assertion: `diff` of the file at `2abaff4` against the file at `21d095ab` is those six lines.
+- **H3 instance:** code landed on the strength of a description rather than a compile. It reached the delivery ref and would have reached the owner's tree had the audio build not been the first to compile it.
+- **H6, sharper than the hypothesis:** the rule that names this shape is code (`tools/push_gate.py` B1, "Type.member where the type is declared in the tree and no declaration of that member exists"), and it fails twice. It is not invoked at the landing point, and it does not read the tree the failure was in: `push_gate.py:106` skips anything under `Tests/`, and the same skip repeats at `:197` and `:208`. A rule that is code but scoped away from the failure is a text rule with extra steps. The `Tests/` skip is quoted from ops' account of the file; item 8 says why I could not read the file itself.
+
+### 8. `tools/push_gate.py`: the file is not at either ref I can read, which limits R4.
+
+R4 lists `tools/push_gate.py (160/160)` as a code gate. The file is not at `main` (`tools/push_gate.py` returns HTTP 404) and the delivery ref has no `tools/` directory at its root (root listing read at `mac-source-sync-20261103`). Ops runs it from its own clone, which is the Mac push flow. So R4's entry for that gate rests on the record's own references and on ops' account of the file, not on a file I read, and the line numbers in item 7 are ops'.
+
+### 9. Absence claims, and the refs and files each one searched.
+
+Every "none / absent / not in the record" statement in this report, with what it covered. Unless the row says otherwise the claim was checked at `main@dc0e278`; where the delivery ref `mac-source-sync-20261103@afce4dce` carries the file it was checked there too, and where it does not, the row says so.
+
+| claim | refs and files searched | result |
+|---|---|---|
+| the phrase "no change to what the app does" is in neither record (H1) | `docs/OWNER-LOG.md` at both refs; bridge clone, every file | **wrong**: 12 at the delivery ref, 0 at main, 0 in the bridge (item 1) |
+| the 10 h 50 min figure is not in the record (H4) | bridge clone, every file, and at `440ee1f` | **wrong**: in two files at `440ee1f` (item 2) |
+| today's worker count per instinct is not recorded (R5) | `docs/SEATS.md` at main (`grep -i worker` returns three lines, none a count); `archive/systems/README.md` (25 per account, S2); `docs/architecture/AGENTS.md:9` (23 of 28 idle). `docs/SEATS.md` and `docs/architecture/AGENTS.md` return HTTP 404 at the delivery ref, so those two were checked at main only | stands |
+| the 60-worker figure appears nowhere (H8) | the same three files, same refs | stands |
+| `docs/blocks` ends at `dia-20261210-1840` (N2) | main: `docs/blocks` listing, 32 files; delivery ref: `docs/blocks/dia-20261210-1840.md` returns HTTP 404, and the delivery ref's root listing has no `docs/blocks` directory | stands |
+| no rule in `AGENTS.md` records a removal (R4) | `docs/architecture/AGENTS.md` at main, read in full; 404 at the delivery ref | stands, at main only |
+| `docs/FAILURE-PATTERNS.md` carries one rule (R4) | at main; 404 at the delivery ref | stands, at main only |
+| no credential for either private repository exists in this workspace | the workspace itself | stands |
