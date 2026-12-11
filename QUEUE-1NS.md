@@ -1423,3 +1423,13 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **Two row prefixes in the backlog were wrong** - ranks 11 and 12 had been written as `in2-273`/`in2-274` in the round-307 refill and are 1ns rows. Corrected in place; rank 11 is consumed by this cut.
 
 **Card state:** 1ns open is **1ns-273 only**; 271-v2 and 272-v2 are closed run-proven. Cut-ready: nine. B24 `duration` stays held on a missing carrier.
+
+## Round 311b, 2026-12-11 20:12 +03: 1ns-273 run-proven, and the run recipe corrected in the packet and in the rules
+
+**`1ns-273 PROP-eof-reached` is RUN-PROVEN and closed.** GorAVCore rc 0, GorAVNativeProbeKit rc 0, GorAVPlaybackCore rc 0, test compile rc 0, run rc 0, `ALL_CHECKS_PASS n=12` with twelve checks and no loop; base `1351be55` with the file absent gives module rc 0, test compile rc=1, **78 error lines** and **exactly four** missing symbols (`readEndOfStream` 18, `EndOfStreamFacts` 10, `EndOfStreamReading` 4, `EndOfStreamRefusal` 2), with **`no such module` 0 and `has no member` 0**. The anchors re-verified on the pin exactly as the packet wrote them.
+
+**This is the first card where rule 40 holds end to end: the ops seat changed no byte of the implementation** - the file that ran is `377f3af0`, the file the packet carried.
+
+**One packet defect, found by the run and fixed in the packet:** the `Run` recipe globbed a single module and failed with `no such module 'GorAVCore'`. The real order is `GorAVCore` -> `GorAVNativeProbeKit` -> `GorAVPlaybackCore`, each with `-Xcc -fmodule-map-file=Sources/GorAVCAtomics/module.modulemap -Xcc -ISources/GorAVCAtomics`, and the test compile needs the same `-Xcc` flags. The recipe in `packets/dia-20261211-1808/1ns-273/TASK.md` is replaced with the sequence the ops seat actually ran, and the standing recipe is **rule 42** in `docs/bridge/DESK-RULES.md`, with the check that a recipe is run once against the base before a packet is sent.
+
+**Card state:** 1ns has no open card; 271-v2, 272-v2 and 273 are closed run-proven. Cut-ready: nine.
