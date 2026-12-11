@@ -1,0 +1,11 @@
+# 1ns-253 v4 card-run module globs (path, sha256)
+# module GorAVCore (from returns/in2-141/new-files, the desk archive sink API)
+Sources/GorAVCore/GorAVLogSink.swift  02b300edb5eb70b25311bf1a37f00af861c4fc07976cf239766b2809cfcefd2e
+Sources/GorAVCore/GorAVLogLines.swift  9189f43fcfb070e59f0aeb0dafe1fb7c2ca8f6c8df0ed5776522387a2376b245
+# module GorAVPlaybackCore: only the file the telemetry type needs
+Sources/GorAVPlaybackCore/CaptureStats/CaptureStats.swift  5c3137980915d12e301e46b6897ea21a965e015187a282582354e53e65364ecc
+# module GorAVMetalPresenter: only the runnable half; the rest imports Metal/AppKit
+Sources/GorAVMetalPresenter/core/MetalPresenterTelemetry.swift  d38a879f09f388b46e0dde5e394e14f917f95256497d0b222dd3c54fc7b8746a  (this return)
+# base run: MetalPresenterTelemetry.swift = 8614772792fec5d4821eac17f72a9b03d1824c75afd75db1b4ed709437d6d644 (packet export)
+# wiring file, diff only, not in the lab compile:
+Sources/GorAVMetalPresenter/core/MetalPresenter.swift  base a2adba08d6a6be7604cda329e3f9853c7403158e712386a7ccfceb64902b9edc -> this return 071135d1e92e96fac81091bb3afb4932b9a9d7177b97bb69a80804f764120eea

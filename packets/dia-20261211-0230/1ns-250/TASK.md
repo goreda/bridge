@@ -62,3 +62,10 @@ smaller change: keep the module's existing enum untouched and give this card's s
 name, `SubtitleSidecarSlotSelection`. Nothing else in the card changes: `selectForSlot` still
 resolves through `select(_:from:)`, the refusals are the same set, and the count stays n=7.
 The tests fragment needs no edit; it never spells the type name.
+
+**The product file is in the packet, re-cut by the desk, round 216.** `files/SubtitleSidecarPlan.swift`
+sha256 `2f0d38e9c78874ca83ebefc4812bf0029deb54de61b4d2a0bce46d3fa14c1f5c` is the returned `b5487b9a…` file with one change and nothing else: the type is
+`SubtitleSidecarSlotSelection` throughout (three occurrences), so it no longer collides with the
+module's `public enum SubtitleSidecarSelection` at `SubtitleSidecarSession.swift:7`. `selectForSlot`,
+the refusal set and the count `n=7` are untouched. This is the card's product file: your v2 return is
+the counting runner against it, not a new product file, and you do not edit the product.
