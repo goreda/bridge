@@ -704,3 +704,18 @@ So the channel is complete and each half names where it came from: the module em
 **1ns-239's S8 fragment does not compile as written and the desk ruled it this round.** `flatMap`'s closure parameter is an immutable let, `setMuted` is mutating, and S2/S3 require it to stay mutating, so the fragment was wrong and the API was right. The desk ratifies the lab's one-line fix (`var s = $0; return s.setMuted(true)`) as the card's evidence runner, leaves the byte-for-byte `MUTE-tests.swift` unedited in the mirror, and carries the same fix into the packet so a re-cut cannot reproduce it. The lab flagged it before any run rather than changing the assertion quietly, which is the counting rule working.
 
 Every one of the eleven is `NOT_RUN` here: no Swift toolchain in the lab and the ops batch route is pending `G1188`. Nothing in this round claims a run.
+
+## Round 215, 2026-12-11 04:19 +03: the eleven returns come back from the compiler, nine green, two cards corrected
+
+Ops ran the eleven mirrored returns out of band (`returns/1ns-batch-20261211-runs.md`, commit `708c32f`, Linux Swift 6.0.3, module built from `snapshots/main-bytes/gorav-0c01c0c7` with each return's product file swapped in). The desk ran nothing and inherits these as ops's results.
+
+**Nine counted greens, every count exactly the number the return derived before the run:** 237 `n=10`, 238 `n=12`, 239 `n=9`, 240 `n=7`, 231 `n=36`, 232 `n=4`, 234 `n=7`, 235 `n=6`, 236 `n=5`, all exit 0. Every base run that could build went red on the absent symbol its return predicted, so the reds are the expected reds rather than module noise. Those nine are integrate-ready and close on this evidence.
+
+**Two do not compile, and both are the card's fault rather than the lab's:**
+
+- **1ns-233** — `SubtitleMargins` has public `let`s and no public initializer, so the runner cannot construct it outside the module (`B05-tests.swift:24` and `:37`, naming `SubtitleTypography.swift:148`). The packet's product file now carries `public init(x: Double, y: Double)`, sha256 `55269280…`, n=8 unchanged. The card says so in item 5 and a v2 return is needed.
+- **1ns-250** — the card ordered `SubtitleSidecarSelection`, and the module already has `public enum SubtitleSidecarSelection` at `SubtitleSidecarSession.swift:7`, so the file is an invalid redeclaration at `SubtitleSidecarPlan.swift:82` and ambiguous at `:139`. The card now orders `SubtitleSidecarSlotSelection` and leaves the module's enum alone; n=7 unchanged, and a v2 return is needed. The tests fragment never spells the type name, so it needed no edit.
+
+**1ns-231's count was the card's error:** the card said 37 helper-call sites, the return derived 36 and the run printed `n=36`. The 37 was the raw `expect(` occurrence count, which includes the helper's own definition and the failure-only legs that never run on a green pass. The card now says 36 and the 37 is withdrawn, so the next reader cannot mistake the mismatch for a failure.
+
+**Mirrored is not verified, and this round it became verified for nine of eleven.** The pile was eleven NOT_RUN cards; it is now nine green on ops's log and two reopened with corrected cards.

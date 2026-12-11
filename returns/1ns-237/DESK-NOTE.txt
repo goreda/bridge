@@ -6,3 +6,5 @@ Pins, recomputed here from the mirrored files and matching the README: product `
 Expected count, derived by the lab before any run: `ALL_CHECKS_PASS n=10`. Both runs are NOT_RUN: the lab holds no Swift toolchain and the ops batch route is pending G1188.
 What the desk has NOT done: no run, no compile, no call-site diff. The gor call site for this row is macOS-only.
 waiting on: 1ns-237 since 2026-12-10 22:36 UTC.
+
+RUN RESULT, inherited round 215: ops's out-of-band batch, `returns/1ns-batch-20261211-runs.md` at commit `708c32f`: Linux Swift 6.0.3, the module built from `snapshots/main-bytes/gorav-0c01c0c7/Sources/<module>/*.swift` with the return's product file swapped in, then the runner compiled with `-parse-as-library`. Inherited, not run by the desk. The card run printed `ALL_CHECKS_PASS n=10`, exit 0, and the base run went red naming `type 'SubtitleAutoLoad' has no member 'searchDirectories'` (runner :17, :20, :23).
