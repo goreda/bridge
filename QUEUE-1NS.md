@@ -674,3 +674,24 @@ Block dia-20261211-0210-add B rules a module's first card: the line is `[gorav] 
 **1ns-253 v3** (n=13): `MetalPresenterLogEvent` with four cases, `MetalPresenterLogLine.line(for:)` returning nil for a nil event, `emit(_:to:)`, and the same `logSink` property. No dependency addition: the same grep over `Sources/GorAVMetalPresenter/` prints `4`.
 
 Both tests now prove the sink itself: a capturing `GorAVLogSink` must receive exactly the formatter strings in order, and a nil sink must emit nothing. The fixtures are scripted event lists (15 entries with 10 events for subtitles, 14400 frame ticks with 4 events for the presenter) and each card says so, rather than implying a media clip exists.
+
+## Round 196, 2026-12-11 02:24 +03: both caller cards re-cut as v4, the sink prints by default
+
+**Why v4, in one sentence:** v3 gave the module a `logSink: GorAVLogSink?` that was nil by default and waited for the host to inject `gorAVDefaultLogSink`, and the host injects nothing, so a v3 card could be green with an empty channel in the owner's bundle.
+
+The two facts behind it, each with its command. The default sink is Swift `print`, so stdout and the shell's `dup2` carry it: `returns/in2-141/new-files/Sources/GorAVCore/GorAVLogSink.swift:12`, sha256 `02b300edb5eb70b25311bf1a37f00af861c4fc07976cf239766b2809cfcefd2e`, `public let gorAVDefaultLogSink: GorAVLogSink = { line in print(line) }`. And gor never fills a sink: ops's search of the gor application's `Sources/gor` for `GorAVLogSink`, `GorAVLogLines` or `logSink` returns `0`, with gor's own `[gorav]` prints at `Sources/gor/Playback/Gorav.swift:489` and `:497` outside the sink; the desk's own check is consistent and weaker, because `find snapshots -name Gorav.swift` prints nothing, so its snapshot does not hold the files ops counted.
+
+**1ns-252 v4** (n=15): unchanged formatter and five events, and the session now holds `public var logSink: GorAVLogSink = SubtitleLogLine.defaultSink`, with `SubtitleLogLine.defaultSink` bound to the `GorAVCore` default sink as the compiled tree declares it (two spellings exist in the archive and the return quotes the one used, with that file's sha256).
+
+**1ns-253 v4** (n=15): the same change for the presenter, `public var logSink: GorAVLogSink = MetalPresenterLogLine.defaultSink`.
+
+**The acceptance now has both halves, in the tests and not in prose.** S14 and V14 capture stdout through a `dup2` of a temp file, emit through the module's own default sink, and require the exact line in that file; S15 and V15 supply a sink that drops the line and require that same file to be empty. The first fails if the default is nil or unwired, the second fails if the emitter ignores its sink and prints on its own; v3's tests could fail on neither. S10 and V9 now also assert the captured file is empty for a nil sink.
+
+**Carried into both cards:** the bundle file must show no `TRUNCATED` marker, because a ten-minute window at the bundle's own rate reaches the 10 MB cap, and a run whose bundle was cut proves the line may exist rather than that it survived.
+
+## Round 198, 2026-12-11 02:26 +03: the gor half of both caller cards, answered by ops's own count
+
+Both cards' second fact is rewritten. Inherited from ops against the delivered tree at `50095c2c26`: `cd archive/gor && grep -rn 'GorAVLogSink\|GorAVLogLines\|logSink' Sources/gor | wc -l` returns `0` and `Sources/gor/Playback/Gorav.swift` is in that tree, so the zero means gor never touches the sink rather than that the file is missing. The three tokens appear `73` times across `archive/gor`, all outside `Sources/gor` (`Packages/gorav`, `Tests/GorAVLogLines`, `architecture/*.tsv`), and gor writes its own engine lines with `print()` at `Gorav.swift:480`, `:489`, `:497`, `:517`, `:908`, `:914`, `:1037`, `:1365`.
+
+So the channel is complete and each half names where it came from: the module emits through its own default sink, proven by S14/V14 and S15/V15; gor's own lines reach the same stdout by `print`, inherited from ops with the command and the tree sha. The desk's "consistent, not evidence" sentence stays where it was, because the desk's snapshot still holds no `Gorav.swift`.
+

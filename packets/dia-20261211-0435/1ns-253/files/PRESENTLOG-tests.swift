@@ -1,8 +1,15 @@
-// 1ns-253 v3 (CALLER-video) tests. Fragment: append to the GorAVMetalPresenter
-// test target. Counting runner assumed. 13 top-level check statements, no
-// loop, so the run must print ALL_CHECKS_PASS n=13. Pure: formatter plus a
-// capturing GorAVLogSink, no Metal, no AppKit, no window, no GPU, no print.
+// 1ns-253 v4 (CALLER-video) tests. Fragment: append to the GorAVMetalPresenter
+// test target. Counting runner assumed. 15 top-level check statements, no
+// loop, so the run must print ALL_CHECKS_PASS n=15. Formatter plus a capturing
+// GorAVLogSink plus two stdout-capture checks; no Metal, no AppKit, no window,
+// no GPU. The only print in the chain is inside GorAVCore's default sink,
+// which V14 exercises through a dup2.
 import Foundation
+#if canImport(Glibc)
+import Glibc
+#else
+import Darwin
+#endif
 import GorAVCore
 
 final class LogBox: @unchecked Sendable {
@@ -10,6 +17,25 @@ final class LogBox: @unchecked Sendable {
     private var items: [String] = []
     func add(_ s: String) { lock.lock(); items.append(s); lock.unlock() }
     var all: [String] { lock.lock(); defer { lock.unlock() }; return items }
+}
+
+// Runs `body` with fd 1 pointing at a fresh file, the same shape the shell uses
+// at Controller/Session.swift:143-181, and returns what landed in the file.
+func captureStdout(_ body: () -> Void) -> String {
+    let path = NSTemporaryDirectory() + "gorav-253-capture-\(UUID().uuidString).txt"
+    let fd = open(path, O_CREAT | O_TRUNC | O_WRONLY, 0o644)
+    if fd < 0 { return "<<capture failed to open>>" }
+    fflush(stdout)
+    let saved = dup(1)
+    dup2(fd, 1)
+    body()
+    fflush(stdout)
+    dup2(saved, 1)
+    close(saved)
+    close(fd)
+    let out = (try? String(contentsOfFile: path, encoding: .utf8)) ?? ""
+    try? FileManager.default.removeItem(atPath: path)
+    return out
 }
 
 let openLine = MetalPresenterLogLine.line(for: .open(session: 3, generation: 1))
@@ -37,10 +63,10 @@ let events: [MetalPresenterLogEvent] = [
 for e in events { MetalPresenterLogLine.emit(e, to: sink) }
 check(box.all == [openLine, firstLine, refuseLine, errorLine], "V8 sink receives the formatter strings in order")
 
-// V9 a nil sink is silent: no output, no crash
+// V9 a nil sink is silent: no output, no crash, nothing in the captured file
 let box2 = LogBox()
-for e in events { MetalPresenterLogLine.emit(e, to: nil) }
-check(box2.all.isEmpty, "V9 nil sink emits nothing")
+let nilOut = captureStdout { for e in events { MetalPresenterLogLine.emit(e, to: nil) } }
+check(box2.all.isEmpty && nilOut.isEmpty, "V9 nil sink emits nothing")
 
 // V10 the 600-second fixture: 14400 frame ticks at 24 fps, 4 events, 4 lines
 let eventTicks: [Int: MetalPresenterLogEvent] = [
@@ -64,3 +90,17 @@ check(MetalPresenterLogLine.line(for: nil) == nil, "V12 no line for a frame with
 
 // V13 the formatter is deterministic
 check(MetalPresenterLogLine.line(for: .load(drawableWidth: 1920, drawableHeight: 1080)) == firstLine, "V13 deterministic")
+
+// V14 half one: with nothing injected, the module's own default sink puts the
+// line in the file fd 1 points at. Fails if the default is nil or silent.
+let defaultOut = captureStdout {
+    MetalPresenterLogLine.emit(.load(drawableWidth: 1920, drawableHeight: 1080), to: MetalPresenterLogLine.defaultSink)
+}
+check(defaultOut == firstLine + "\n", "V14 the default sink reaches the file the shell's dup2 opens")
+
+// V15 half two: with a sink supplied that drops the line, that file stays
+// empty. Fails if the emitter ignores its sink and prints on its own.
+let swallowedOut = captureStdout {
+    MetalPresenterLogLine.emit(.load(drawableWidth: 1920, drawableHeight: 1080), to: { _ in })
+}
+check(swallowedOut.isEmpty, "V15 a supplied swallowing sink leaves that file empty")
