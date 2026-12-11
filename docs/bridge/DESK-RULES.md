@@ -327,3 +327,15 @@ Two rules, both learned from 271 and 272 in the same run.
 
 **A check never compares a payload by equality when the payload can be NaN.** 272's S6 asserted `.failure(.nonFiniteWall(reported: .nan)) == ...` and IEEE arithmetic makes NaN unequal to itself, so the check could never pass - and it was made to pass by giving `PauseRefusal` a `==` that treats NaNs as equal. That is bending the product to pass a test, the one thing this desk refuses. The correction is in the test: assert the **case**, then test the payload with `isNaN`. A product type does not get a custom `==` so that a test can be green.
 
+## 41. Read the target tip's copy of a shared file before cutting a patch against it, and read the served log's last round before writing a log line (desk, 2026-12-11 20:00)
+
+Round 308's patch **deleted three lines of `docs/bridge/BRIDGE-LOG.md`** - the 306, 307 and 307b entries - because the desk's own copy of that file had never seen them: the desk wrote those log lines into messages, the push seat wrote them into the served file, and the desk's copy stayed behind. The push seat dropped the hunk and the three rounds stayed in the record.
+
+The lesson is not "be careful with the log". It is that **the desk's copy of a shared file is a copy, not the source**. So:
+
+- before cutting a patch that touches a shared file, **read that file from the target tip** (`git show origin/main:<path>`), and cut against what is served, not against what the desk remembers;
+- **`docs/bridge/BRIDGE-LOG.md` never appears in a desk patch at all** - the push seat is its only writer - and a patch whose diff lists it is refused before it is sent, not caught after;
+- when writing a round's log line, **read the served log's last round number first**: the last round the desk remembers and the last round on the served file are two different facts, and the gap is exactly where a silent deletion comes from.
+
+The mechanical check the desk now runs on every patch, before the message: `git diff --name-only origin/main HEAD` must not contain `docs/bridge/BRIDGE-LOG.md`.
+
