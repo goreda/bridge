@@ -491,3 +491,12 @@ Rank 12 (`1ns-B22 registry-retained`, OBS-P03) is cut as **1ns-269** at `packets
 **Every row is the same 2-4 hour shape** the last five cards ran: one new file, one typed reading, one refusal set, a counting runner of ten to thirteen checks, base pristine `1351be55`, the gor call-site NOT_RUN on macOS. **No row needs a visibility change and no row needs a file outside the export** - the anchors are all in `ObservationSurface.swift`, which the desk holds at sha256 `0c7a3bec`.
 
 **Count after this refill: 1ns 10 cut-ready (B23-B32), in2 9 cut-ready (192-200).** Block D is met on the 1ns queue again, and the next five rows beyond these ten are the surface's remaining unread cases (`videoParams`, `dwidth`, `dheight`, `frameDropCount`, `volume`), so the list can be refilled a second time without leaving the export.
+
+## Verification 2026-12-11 18:33 (round 304): the ten rows still stand, checked rather than assumed
+
+Before a later round cuts B23-B32, the desk re-read the rows' premise against the snapshot it holds (`snapshots/LATEST/gorav`, `ObservationSurface.swift` sha256 `206cbc0e...`): **no `ObservationProperty` case is read anywhere outside `ObservationSurface.swift` and its own test.** The only references in the whole snapshot are `observation-tests/main.swift:66-74`, which checks `allCases.count == 17` and four raw values. So none of `timePos`, `duration`, `pause`, `eofReached`, `idleActive`, `metadata`, `mediaTitle`, `width`, `height` or `hwdecCurrent` has a typed reading behind it, and **no row is dropped as already implemented**.
+
+Two honest limits on that check:
+
+- The snapshot the desk holds carries **17** cases (`206cbc0e`), while the 1ns cards pin the **20-case** surface `0c7a3bec`. The count difference is the three cases added by 264 (`secondarySid`) and 270 (`seekPrerollSkipped`, product-native), which do not touch these ten. The finding is a lead about the pinned base, not proof of it: the row is cut from the export the card names, and the absence is re-checked there at cut time.
+- A zero is only evidence if the command finds something known present. Here it does: the same grep returns the four raw-value references in the surface's own test, so the search is reaching the file that carries them.
