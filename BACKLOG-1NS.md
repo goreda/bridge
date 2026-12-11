@@ -278,3 +278,39 @@ The ranked list was at zero. This refill does not invent rows: it reads the 44 M
 The five `DEF-*-seek0-redecode` rows sit in `GorAVFFmpegAdapter` and `GorAVSeekComposition`, which the `1351be55` closure does not carry, and a card needs a `file:line` the desk has read. `ENGINE-E1-fallback` and `ENGINE-E1-heat` are measurement programmes. `CONF-global-embeddedfonts`, `PROP-user-data-gor-test-vr-sub-dial` and `CONF-global-blend-subtitles` keep their earlier rulings.
 
 So the honest count: **five cut-ready rows behind one caller card, nine design orders, no row that can become a card tonight without 252**. The flow that does not need a lab return is this reading, and it is done.
+
+## Correction 2026-12-11 06:30 (round 232): the LEDGER's `none` is not a to-do list
+
+Round 231 wrote that five rows were cut-ready the moment 1ns-252 returns. That was wrong, and the file is corrected here rather than left standing.
+
+**Four of the five already have a returned card.** `PROP-sub-start` and `PROP-sub-end` are 1ns-236 (`ALL_CHECKS_PASS n=5`, exit 0, product `20add07a`), `PROP-sub-pos` is 1ns-234 (n=7), `CONF-global-sub-file-paths` is 1ns-237 (n=10), `PROP-sub` is 1ns-209. The fifth, `CONF-global-subs-with-matching-audio`, has no seam in the closure at all. Those five rows stand at `none` in the LEDGER because **goreda has not integrated them**, which is a fact about the owner's tree and not about the desk's queue. The same error put three returned rows in round 231's "nine design orders": letter spacing is 1ns-232, font is 1ns-213, fonts dir is 1ns-212.
+
+**The check that was missing:** a row at `none` is read against `REACH.md` before it is called cuttable. Round 231 read the LEDGER and the closure and skipped REACH, which is exactly the check the desk's own rule 9 names.
+
+**The audit, run this round.** The 44 M1 rows at `none` in `snapshots/LATEST/gorav/docs/LEDGER.tsv`, each matched by row id against the first column of `REACH.md`, counting a row as returned when its REACH row says `yes` in the Mirrored column:
+
+- **25 have at least one returned card.** 239 (mute, ao-mute), 240 (audio, and it carries `CONF-global-slang`), 210 and 250 (secondary-sid), 209 (sub), 211, B09 and 236 (sub-end, sub-start), B06 and 234 (sub-pos), B07 and 235 (sub-scale), 225 (ass-override), 238 (sub-auto), 215 and 229 (border-color), B02 (border-size), 214 and 228 (sub-color), 237 (file-paths), 213 (font), B01 and 224 (font-size), 212 (fonts-dir), B03 (line-spacing), B05 and 233 (margin-x, margin-y), B04 and 232 (sub-spacing), B08 (sub-visibility), 216 and 251 (volume).
+- **19 have no card at all**, classified below on evidence read this round.
+
+### The 19 rows with no card
+
+| Row | Verdict | Evidence |
+| --- | --- | --- |
+| `LAUNCH-pause` | **cuttable**, shape proven by a closed card | `PlaybackCore.swift:650-653` carries typed, idempotent pause state (`isPaused`, `pauseCount`, `pausedWallSecondsTotal`, `pause()` at `:658`), and the launch `--pause=` value has no typed reading. Same shape as 1ns-B08 `LaunchVisibility` (`SubtitleController.swift:83-108`) and 1ns-251 `LAUNCH-volume`, both returned and closed. Next cut is 1ns-259. |
+| `LAUNCH-sub-scale` | **cuttable**, same shape | `SubtitleTypography.renderedFontSize(scale:)` at `:30` and `mpvDefaultFontSize` at `:53` are the arithmetic; what is missing is the launch value as a typed reading with a refusal for a non-positive or non-finite scale. |
+| `CONF-global-sub-blur` | design order | no subtitle style field. `grep -rniE 'blur' --include=*.swift` hits 26 lines, all in `LookParameters.swift` and `PhotonSharpShaderGenerator.swift` (the render pipeline), none in `Sources/GorAVSubtitles`. |
+| `CONF-global-sub-gauss` | design order | `grep -rniE 'gauss' --include=*.swift` returns one line, Gaussian elimination in `GamutMap2020to709.swift:30`. |
+| `CONF-global-sub-gray` | design order | `grep -rniE 'gray\|grayscale' --include=*.swift` returns 0. |
+| `CONF-global-sub-shadow-color` | design order | `grep -rniE 'shadow' --include=*.swift` hits 11 lines, all HUD or look parameters; `SubtitlePlan.swift:459` says in so many words that outline and shadow are not parsed. |
+| `CONF-global-sub-shadow-offset` | design order | same grep, same 11 lines. |
+| `CONF-global-sub-fix-timing` | design order | `grep -rniE 'fixTiming\|fix-timing' --include=*.swift` returns 0. |
+| `CONF-global-blend-subtitles` | no seam in the closure | `grep -rniE 'blendSubtitles\|blend-subtitles' --include=*.swift` returns 0. An mpv.conf option with no module to read it; the seam would be the shell, and the desk holds no gor tree. |
+| `CONF-global-embeddedfonts` | no seam in the closure | `grep -rniE 'embeddedFonts\|embeddedfonts' --include=*.swift` returns 0, same reason. |
+| `CONF-global-subs-with-matching-audio` | no seam in the closure | `grep -rniE 'matchingAudio\|withMatchingAudio' --include=*.swift` returns 0, same reason. |
+| `PROP-user-data-gor-test-vr-sub-dial` | no seam in the closure | `grep -rniE 'userData\|user-data' --include=*.swift` returns 0. A test hook, not a product reading. |
+| `DEF-aac-seek0-redecode`, `DEF-mp3-seek0-redecode`, `DEF-opus-seek0-redecode`, `DEF-ac3-seek0-redecode`, `DEF-eac3-seek0-redecode` | out of the closure | the rows live in `GorAVFFmpegAdapter` and `GorAVSeekComposition`, which the 146-file closure does not carry. Unchanged from round 231. |
+| `ENGINE-E1-fallback`, `ENGINE-E1-heat` | not cards | measurement programmes against a running product, not a module edit. |
+
+### What this does to the ten-row premise
+
+The file was written to hold ten ranked cut-ready cards. **The LEDGER cannot supply ten.** Two rows are genuinely cuttable, six are design orders that need a field invented before a card can order it, and eleven are outside the closure or outside the card shape. A ten-row list here would be six rows of manufacture, so this file carries the two and the reasons for the rest instead. Refill now depends on new rows from the lab or ops, or on the eight held M2 cards moving.
