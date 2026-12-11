@@ -21,6 +21,8 @@ If the main sha above is not the tip you think is current, this snapshot is stal
 in it as the sha it names, not as "latest".
 
 supersedes: none (this is the first main-bytes snapshot of these modules)
-superseded by: none yet. When gorav main moves, a new snapshots/main-bytes/gorav-<sha12>/ appears
-and this line is where the newer directory's name goes, so a reader who lands here by bookmark is
-told where to go instead of listing the tree.
+superseded by: gorav-1351be55-modules, for GorAVSubtitles and GorAVPlaybackCore only. That
+directory holds those two modules at gorav main 1351be55 with 116 files verified against their
+blobs, and this one keeps the seam-scoped captures it already holds. GorAVMetalPresenter is not
+in the newer directory, so for that module this snapshot is still the one to read, and it is at
+the older ref.
