@@ -276,3 +276,13 @@ So every answer given to the architect is written twice: **as the round line in 
 This came from a real gap rather than a preference: five block answers and 0210 A were only in the bridge log until 08:27 today, when they were moved into the inbox at `goreda/instinct` main `8ee093e1`. Entries dated 2026-12-10 onward go at the end of that file, older ones at the top; the file says so itself and the desk follows the file.
 
 The desk does not push to `goreda/instinct`. It writes the entry, builds the patch against the inbox as read, and hands the patch to the push seat; until that patch lands, the round line says the answer is **prepared, not delivered**.
+
+## 38. A pending list is measured against the target's tip, never carried from memory (goreda via main, 2026-12-11 10:54)
+
+At 10:53 the desk reported exactly one pending item: the 0210 A correction patch for `goreda/instinct docs/ARCHITECT-INBOX.md`. It had already landed at 09:03:09 as `0fb90c03`. Read live afterwards, that file is 1,791 lines with the entry at line 1,777 and is **byte-for-byte the post-image of the desk's own patch**, so the push seat applied the desk's text exactly and the patch is now dead: its base `8ee093e1` predates the fix it describes.
+
+**What the desk read to build that pending list: nothing.** It carried "pending" forward from the act of sending the patch at 09:00 and never re-read the target. The stale source was the desk's own state, not a document, and that is the harder failure to notice because there is no wrong quote to catch.
+
+The check is cheap and now required: **before naming any item pending, read the target branch's tip and compare it to the base the work was cut against.** If the base is behind the tip, the work has landed - name the commit - or been superseded; it is not pending. A pending line without a read of its target is a recollection, and a recollection is not a state.
+
+A landed patch also stops being a patch. Write "landed at `<commit>`, patch superseded", not a file left on the shelf that will fail `apply --check` for the ordinary reason that its base is behind.
