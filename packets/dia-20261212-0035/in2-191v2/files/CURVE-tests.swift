@@ -59,12 +59,22 @@ enum CurveRunner {
         let plan = ColorStage.plan(source: source, target: target!, hardwareToneMapper: false)
         check(plan.curve == .hable && plan.receipts.contains("curve-override:hable"),
               "S10 the selected curve reaches the plan receipt")
-        // S11 a configured none is not overridden by the policy's default
-        let noneTarget = DisplayTarget(targetTRC: .bt709, peakNits: 100, curveOverride: .none)
+        // S11 a configured none is not overridden by the policy's default.
+        //
+        // The spelling is load-bearing and this check exists because of it: in an
+        // optional position `.none` is `Optional.none`, i.e. nil, NOT
+        // `ToneMapCurve.none`. A caller that writes `curveOverride: .none` gets
+        // policy-selection, which is the opposite of what it asked for. So the
+        // curve is spelled in full here, and the trap is pinned in the same check.
+        let noneTarget = DisplayTarget(targetTRC: .bt709, peakNits: 100,
+                                       curveOverride: ToneMapCurve.none)
         let hdrSource = SourceSignal(trc: .bt709, sourcePeakNits: 1000)
         let nonePlan = ColorStage.plan(source: hdrSource, target: noneTarget!, hardwareToneMapper: false)
-        check(nonePlan.curve == .none && nonePlan.receipts.contains("curve-override:none"),
-              "S11 a configured none stays none")
+        let shorthand = DisplayTarget(targetTRC: .bt709, peakNits: 100, curveOverride: .none)!
+        check(nonePlan.curve == .none
+                && nonePlan.receipts.contains("curve-override:none")
+                && shorthand.curveOverride == nil,
+              "S11 a configured none stays none, and the shorthand `.none` is nil")
 
         if passed + failed == 0 { print("ALL_CHECKS_PASS n=0"); exit(1) }
         if failed == 0 { print("ALL_CHECKS_PASS n=\(passed)"); exit(0) }
