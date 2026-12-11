@@ -292,3 +292,12 @@ in2 has written nothing since `H-0978 | 2026-12-11 00:27`. Measured at 05:38: in
 Folded in from round 226, which was a docs-only commit and was withdrawn rather than landed: the 1ns page's iframe is missing if the frame graph is read immediately after `navigate` and present after `wait-until load` plus about three seconds - a read-timing fact, not a page defect, and mistaking it for an empty page is the same error as calling silence unreachable.
 
 Open cards: 10, at the target.
+round 229 2026-12-11T03:02:16Z (UTC, host clock at commit time): base **bf15146**. One stale cell corrected, and a plain answer on the open cards.
+
+**1ns-251's REACH cell said "runs NOT_RUN", and that was the return's own declaration, not an absent run.** Round 216 ran it on the captured `1351be55` module tree: card `ALL_CHECKS_PASS n=7`, exit 0, base red at runner `:14` on `type 'EmbeddedVolumeState' has no member 'launchReading'`, which is the predicted red. The cell now carries that result and names the run-record section it comes from; nothing on 251 is left to run.
+
+**Seven gate rows closed by run today at `bf15146`** (font size, sub-visibility, slang, launch pause, colour, border colour among them) do not change the ranked list: the two this backlog carried were already dropped as implemented, and launch-pause is 1ns-244 in gorav's lane. Ranked cut-ready rows stay at zero.
+
+**No return exists for 1ns-247, 248, 249, 254, 255, 256, 257 or 258.** Read at 05:54:07, 1ns's bundle is 14,443,552 B at HTTP 200 in 0.62 s and its newest entry is still `G1261 | 2026-12-11 05:23`, the phase-2 receipt; at 05:54:09, in2's is 49,790,072 B at HTTP 200 in 1.66 s with `H-0978 | 2026-12-11 00:27` still newest. Sizes are quoted with the times they were taken, per the rule that a bare size reads as a fact about the page when it is only a fact about a moment.
+
+So the eight open cards wait on the lab, not on the desk, and nothing is coming tonight unless the lab writes it. Open cards: 10, at the target.
