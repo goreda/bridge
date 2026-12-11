@@ -458,3 +458,13 @@ Named here so it is not a general rule that can be read past: **in2-191, in2-192
 **A return that exists only in a message is not a return.** The desk cannot read messages. The page is the only channel it reads, and the 60-minute mirror window is the only window there is. A return that never lands on a page is recorded as `okunamadi` and the card stays open, however finished the work is.
 
 This is not a new rule. It is the rule 1nstinct already follows, stated at the point of use so the two lanes deliver the same way.
+
+## Round 301, 2026-12-11 17:39 +03: the in2 read was throttled, recorded as unread rather than as unchanged
+
+**The in2 page could not be read this round, and the reason is the host, not the page.** The shell fetch succeeded and the `main.js` fetch returned **HTTP 429 Too Many Requests** twice - at 17:36:29 and again at 17:39:09, 30 seconds after a navigate and 8 seconds after the frame settled, with the lease fresh both times. Two attempts, then the desk stopped rather than hammering a throttled host.
+
+**What that does and does not establish.** The last successful read is 17:18:57 (49,790,072 B, sha256 prefix `b46166e0`, newest `H-0978 | 00:27`, zero occurrences of 191-194). This round's failure is recorded as **`okunamadi` (429)**, not as "nothing new" and not as "nothing returned" - the desk cannot tell whether the page changed between 17:18 and 17:39.
+
+**Risk this exposes:** the 60-minute mirror window depends on this read. If the content host throttles the desk, a return can land unseen inside the window. The next round reads again; if 429 persists across two rounds, the desk reports the window as at risk rather than letting the gap look like quiet.
+
+**1ns was read normally this round:** 14,468,224 B at 17:38:10, sha256 prefix `d2bca6bc`, unchanged from round 300, newest entry still G1279.
