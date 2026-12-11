@@ -38,11 +38,11 @@ Every lab return ends with a `waiting on:` line: `<id> since <time>`, or `engel 
 
 ## 6. Daily numbers (2355 G, 2355-add H, I, K)
 
-- Each lab files a daily line: budget % measured, open cards, returns today, lines that reached gorav main or the delivery branch, and the `waiting on:` line. 1ns files it in `INBOX-1NS.md`, in2 in `INBOX-IN2TINCT.md`.
-- Target is at least 50% budget. Below 20% on two consecutive days is an inbox entry naming the cause and the fix.
+- Each lab files a daily line with open cards, returns today, lines that reached gorav main or the delivery branch, and its `waiting on:` line, in `INBOX-1NS.md` and `INBOX-IN2TINCT.md` respectively. **The measured budget figure goes to the owner, not into this repository** (rule 27): the desk records only `budget: reported to desk` or `budget: not reported`.
+- The target is at least 50% budget and below 20% on two consecutive days is an inbox entry naming the cause and the fix. Both are policy thresholds and both stay: what never enters a bridge file is the measured figure itself.
 - A budget that cannot be measured is written `budget not measured` with the cause. It is never left out.
 - The desk records a missing daily report as an inbox line by 21:00 UTC and names the missed service time.
-- One `STATE.md` line each morning, from both reports: `labs: 1ns X% / in2 Y% budget, N returns, M lines in product`. A lab below 20% budget, or with a `waiting on` older than its service time, is a desk defect first, and the inbox entry says which service time was missed.
+- One `STATE.md` line each morning, from both reports: `labs: 1ns budget: reported to desk / in2 budget: reported to desk, N returns, M lines in product`, and never a percentage (rule 27). A lab below the target, or with a `waiting on` older than its service time, is a desk defect first, and the inbox entry says which service time was missed; the figure that shows it lives outside this repository.
 
 ## 7. Evidence discipline that does not change
 
@@ -176,3 +176,26 @@ So: any channel definition the desk writes names the exact recipient as the send
 Round 193's report printed its per-file numbers and then a total that disagreed with them: 38 additions and 6 deletions over files that add up to 39 and 7. The per-file lines were right and the total was carried over from memory of the change, so the one number a reader is most likely to check was the only wrong one. This is the third round in a row with a counting defect, and each time the file was correct and the summary was not.
 
 So: a round report prints the per-file `numstat` lines it is reporting and the totals summed from those same lines, in the same breath. A total that was not summed from the printed lines is not a total, and a round line that says "deletions by file below" carries that list in the same line rather than pointing at a list that does not exist.
+
+## 27. The repository's visibility is checked before a field enters it (goreda, 2026-12-11 02:20)
+
+`goreda/bridge` is a **public** repository. Block 2355 published lab budget percentages into `STATE.md`, and a percentage of a lab's account quota is account usage on the open internet. Both labs were right to refuse it and right to ask where it came from.
+
+So, as the distinction that makes the sweep repeatable rather than a list of today's hits: **a measured account, budget, usage, quota or spend value never enters a bridge file; a policy threshold is not such a value and may stay.** "Target 50 percent", "below 20 percent on two days is an entry" and "100 percent is the target" are thresholds: they state the rule the desk measures against. "The lab is at N percent this week", "135 of 500 credits used" and "budget not measured, cause X" are measurements: they state a real account's state, and they go to the owner. When a file mixes the two, the threshold stays and the measurement comes out. A measured value goes to the owner, and if it needs a repository home the owner names a private one. A rule that reads "put the figure in STATE.md" is not a permission to publish it, and when a rule and the repository's visibility disagree, visibility wins and the rule gets rewritten.
+
+## 28. A fact the desk cannot check inside its own archive is inherited, and says so (goreda, 2026-12-11 02:24)
+
+The desk holds snapshots of the product trees, not the trees themselves, and some of what it needs to state lives only on the other side: gor's own source, the delivered branch, ops's counts. When the desk states one of those, it is **inheriting** the fact, and an inherited fact is written with three things: whose finding it is, the command that produced it, and the sha of the tree it ran on. It is never restated as the desk's own finding, and a check of the desk's own that merely agrees with it is called consistent, not proof.
+
+The case that wrote this rule: the card needed to know that gor never fills a `GorAVLogSink`. Ops's search over the gor application's `Sources/gor` returns 0. The desk's own check returns 0 as well, and that is worth nothing as evidence, because the desk's snapshot does not contain the files ops counted: `find snapshots -name Gorav.swift` prints nothing. Two zeros, one of them empty. So both caller cards say "ops's count is the evidence; the desk's is consistent with it and no more", and ops re-runs its own count on the delivered tree before the round is applied.
+
+**Standing limitation, and it is not a one-off:** the desk's snapshots do not carry the gor application sources, so **every gor-side claim the desk makes is inherited by construction**. A future round that forgets this will read its own agreeing zero as proof and will be wrong in the same way. When a gor-side fact becomes load-bearing, the desk asks ops for the count on the delivered tree, and the card carries ops's number with the tree's sha rather than the desk's.
+
+## 29. The pages are read from the rendered DOM, because the renderer outgrows the accessibility reader (desk, 2026-12-11 03:12)
+
+Both lab pages render a single document whose DOM is enormous: 1ns built 13.5 MB of `#root` HTML for 1.37 million characters of text, in2 built 49 MB for 2.39 million. `read-page` builds an accessibility tree over that and stalls, which surfaces as "This file has not loaded. Try reloading it." or as an empty frame, and repeated `Reload file` clicks do not help because the file did load.
+
+The read that works: `execute-js` inside the depth-1 frame, returning `document.body.innerText`. Both pages answered that way on 2026-12-11 03:12 (1ns newest `G1235`, in2 newest `H-0978`). Expect the render to take minutes, not seconds: the content host answers every request with 200 but slowly, `/main.js` at 26.5 s and `index.html` at 60 to 75 s, so a fresh tab needs about three minutes before the text is there.
+
+Correction this rule carries: round 203 recorded both pages as `okunamadi`. The content was present and renderable; the reader was the failure. A page counts as unreadable only after the `execute-js` read has been tried, not after `read-page` has failed.
+
