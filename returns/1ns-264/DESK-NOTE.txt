@@ -47,15 +47,21 @@ Twelve executing top-level `check(...)` statements (S1-S12), no loop, carried fr
 verbatim. The zero-check guard is present (`n=0` exits 1). The count is derived before any run and
 is not adjusted after.
 
-## Run status: NOT_RUN, and the desk does not upgrade it
+## Run status: RUN-PROVEN on Linux Swift 6.0.3, and the prediction held exactly
 
-The return says `EXECUTED: archive and source checks`, `Expected n=12, not observed`, lab Swift and
-macOS `NOT_RUN`. That is accurate and the desk repeats it rather than filling it: **the card run and
-the base run are owed on the ops route**, the same route that closed 1ns-260, 1ns-261 and 1ns-262 and
-that still owes 1ns-263 v2. The desk compiled nothing.
+Inherited from the ops seat via main at 14:02 (rule 28). The desk compiled nothing. Seat: ops,
+Swift 6.0.3, closure gorav `1351be55`, **a separate tree copy for this card's run**, which is the
+trap the desk's own run request named: 1ns-263 v2's base run needs the shipped surface and this
+card's run needs the one-line add, so mixing them would have given v2 a base that is not the base.
 
-The base prediction carried on the card is unchanged: `secondarySidReading` on S1-S11 and one
-`ObservationProperty` has-no-member error on S12.
+- **card run: module build rc 0, runner build rc 0, run exit 0, log `ALL_CHECKS_PASS n=12`.**
+- **base run: compile exit 1, no binary produced**, and exactly what the card predicted: 11 lines
+  naming `secondarySidReading` (S1-S11) and **one** `type 'ObservationProperty' has no member
+  'secondarySid'` at S12.
+
+The prediction was right here because the card stated it precisely - one member-access error naming
+the enum, not a claim that no type would appear - which is the shape rule 39 now requires of every
+card.
 
 ## What this return does not deliver, in its own words
 
@@ -63,5 +69,4 @@ Registration of the new property at the session publication point and the gor ca
 scope, and the return says so - including the honest flag that the surface now exposes a case nothing
 publishes yet. The desk does not count them as done.
 
-waiting on: the ops run for 1ns-264 since 2026-12-11 13:56 +03 (card run expected `ALL_CHECKS_PASS
-n=12` exit 0; base run expected rc 1 naming `secondarySidReading` and, at S12, `ObservationProperty`).
+CLOSED RUN-PROVEN 2026-12-11 14:02: card run `ALL_CHECKS_PASS n=12` exit 0; base compile exit 1 with 11 `secondarySidReading` lines and one `ObservationProperty` has-no-member error at S12, exactly as predicted. Open leg carried as the return flagged it: the new case publishes nothing until the session registration exists.
