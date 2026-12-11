@@ -35,7 +35,7 @@ S10 and S11 prove the value reaches that line: the plan's `curve` equals the sel
 
 ## Base
 
-`5d90e4a7` with `ToneMapSelectionRefusal` and `ToneMapCurve.select` absent. **Base red, measured by ops 2026-12-12 00:35:** one diagnostic, `CURVE-tests.swift:17:28: type 'ToneMapCurve' has no member 'select'`. `DisplayTarget`, `ToneMapCurve` and `ColorStage` exist at the base and did not appear as missing. **This card predicted two diagnostics and got one** - the second (`cannot find 'ToneMapSelectionRefusal' in scope`) never appeared, most likely because the compiler stops at the first member error in that expression. One diagnostic is enough to prove the base does not carry the reading; the packet now expects one, not two.
+`5d90e4a7` with `ToneMapSelectionRefusal` and `ToneMapCurve.select` absent. **Base red, measured by ops 2026-12-12 00:35 (this is the measurement, not a prediction):** one diagnostic, `CURVE-tests.swift:17:28: type 'ToneMapCurve' has no member 'select'`. `DisplayTarget`, `ToneMapCurve` and `ColorStage` exist at the base and did not appear as missing. **This card predicted two diagnostics and got one** - the second (`cannot find 'ToneMapSelectionRefusal' in scope`) never appeared, most likely because the compiler stops at the first member error in that expression. One diagnostic is enough to prove the base does not carry the reading; the packet now expects one, not two.
 
 ## Run
 

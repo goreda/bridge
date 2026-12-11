@@ -35,7 +35,7 @@ S10 proves the factor reaches the plan; S11 proves a refusal produces no factor 
 
 ## Base
 
-Base is 192's patched file. **Measured behaviour on this chain: one diagnostic.** For 191 the compiler printed `type 'ToneMapCurve' has no member 'select'` and for 192 `type 'GamutMode' has no member 'select'`; the second diagnostic the earlier packets predicted never appeared, because the compiler stops at the first member error. Here the expected single diagnostic is `cannot find 'SaturationSelection' in scope`. **Do not expect two.** `DisplayTarget`, `ColorStage`, `GamutMode` and `ToneMapCurve` exist at the base and must not appear as missing.
+Base is 192's patched file. **Diagnostic guidance for this chain, corrected 2026-12-12 01:15: no packet predicts the text, the run records it.** Measured so far: 191 printed `type 'ToneMapCurve' has no member 'select'`, 192 printed `type 'GamutMode' has no member 'select'`, and 193's first attempt printed `has no member 'select'` **and** `invalid redeclaration of 'SaturationSelection'` - the type already exists in the tree. So: **at least one diagnostic, and its text is whatever the run prints.** `DisplayTarget`, `ColorStage`, `GamutMode` and `ToneMapCurve` exist at the base and must not appear as missing.
 
 ## Run
 
