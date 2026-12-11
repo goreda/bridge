@@ -1,0 +1,22 @@
+Pre-cut check run by the desk on the wider export at
+packets/dia-20261211-0040/gorav-5d90e4a7-playback-render/ (119 .swift files, gorav main 5d90e4a7).
+
+$ grep -rn --include="*.swift" -E "selectToneCurve|ToneMappingSelection|ToneMappingRefusal|tone-mapping=" . | wc -l
+0
+
+$ grep -rn --include="*.swift" "ToneMapPlan" . | wc -l
+2   (ColorStage.swift:57 its own definition, and the policy that builds it - the name is taken, so
+     this card's selection type is ToneMappingSelection and never ToneMapPlan)
+
+$ grep -rn --include="*.swift" "curveID" . | wc -l
+2   (RenderGraph.swift:49 the table itself, and no other caller anywhere in the export - the wire ID
+     table exists and nothing reads it)
+
+$ grep -rn --include="*.swift" -E "auto" Sources/GorAVPlaybackCore/StageGeometry.swift | wc -l
+1   (StageGeometry.swift:73 `case .dolbyVision: return "auto"` - the product's own table produces the
+     string "auto", which is why this seam refuses it by name rather than as a typo)
+
+The vocabulary this card orders already exists and is not touched: `ToneMapCurve` at
+ColorStage.swift:17 with exactly five cases (none, clip, mobius, hable, reinhard), all String
+rawValues; `RenderGraph.curveID(_:)` at RenderGraph.swift:49 with the stable wire IDs 0-4 and the
+comment that they are independent of CaseIterable or declaration order.
