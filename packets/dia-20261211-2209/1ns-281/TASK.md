@@ -18,7 +18,7 @@ This card is the opposite shape: **the change is inside a product file that is a
 "hdr_peak": .num(num("photon.hdr_peak", s["hdr_peak_str"], 0, 100000, 0)!),
 ```
 
-so a sample that carries **no** `hdr_peak_str` produces the number `0`, and `renderState`'s HDR line (`:449`) prints it: **`peak: 0 nit`** for a peak that was never measured. A peak of zero and no peak at all are different facts, and the HUD currently states the first when it means the second.
+so a sample that carries **no** `hdr_peak_str` produces the number `0`, and `renderState`'s HDR line (`:449` in the base, `:454`/`:459` after the patch) prints it: **`peak: 0 nit`** for a peak that was never measured. A peak of zero and no peak at all are different facts, and the HUD currently states the first when it means the second.
 
 The model already has the right cell for "no number": `AnyValue.optNum(Double?)`, used one field away for `hint_value` (`:197`), and `on(_:_:)` (`:383`) already reads it.
 
@@ -28,7 +28,7 @@ The model already has the right cell for "no number": `AnyValue.optNum(Double?)`
 
 1. `:165` the peak cell becomes `.optNum(num("photon.hdr_peak", s["hdr_peak_str"], 0, 100000, nil))` - absent stays absent, a rejected value holds last good, and nothing is invented.
 2. A new `public static func peakText(_ cell: AnyValue?) -> String` renders the cell: the number when the model carries a measured one, `n/a` when it does not, and `n/a` for a `.num` cell too, because a plain `.num` in this slot means the producer never marked the value as a peak.
-3. `:449` the HDR line prints `peak: %@ nit` from `peakText`, so the line says **`peak: n/a nit`** instead of `peak: 0 nit` when nothing was measured.
+3. the HDR line (`:449` base, `:454`/`:459` patched) prints `peak: %@ nit` from `peakText(pst?["hdr_peak"])` - the optional chain is required, `pst` is `[String: AnyValue]?` outside the `if let` at `:430`, so the line says **`peak: n/a nit`** instead of `peak: 0 nit` when nothing was measured.
 
 **The rule it pins:** a number the model never measured is not zero, and the display must not print one. `n/a` is the honest rendering of an absent peak; `0 nit` is a measurement claim.
 
@@ -40,9 +40,9 @@ The model already has the right cell for "no number": `AnyValue.optNum(Double?)`
 
 ## Base and acceptance
 
-Base `1351be55` **plus the patch**, nothing else changed. **Predicted base red without the patch:** `peakText` as `cannot find ... in scope` and `%d` receiving a `String` argument at `:449`.
+Base `1351be55` **plus the patch**, nothing else changed. **Predicted base red without the patch:** `peakText` as `cannot find ... in scope` and `%d` receiving a `String` argument at the HDR line.
 
-**Acceptance is the call site, not the file:** the card is done when the patch is applied to the product file, `HUDStateModel.swift:165` produces an `.optNum` peak, `HUDStateModel.swift:449` renders it through `peakText`, and the eleven checks pass. The ledger line for this row carries **`call site: HUDStateModel.swift:165 (producer) and :449 (consumer)`**, not `NOT_RUN (macOS)`: this change is in the tree that runs, not beside it.
+**Acceptance is the call site, not the file:** the card is done when the patch is applied to the product file, `HUDStateModel.swift:165` produces an `.optNum` peak, `HUDStateModel.swift:454`/`:459` renders it through `peakText`, and the eleven checks pass. The ledger line for this row carries **`call site: HUDStateModel.swift:165 (producer) and :454/:459 (consumer)`**, not `NOT_RUN (macOS)`: this change is in the tree that runs, not beside it.
 
 ## Run
 

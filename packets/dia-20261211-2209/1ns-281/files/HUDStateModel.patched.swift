@@ -456,7 +456,7 @@ public struct HUDStateModel: Equatable {
                 + I + "contrast ∂: %.4f   cut@: %.4f\n"
                 + I + "scene: %@   ring: %.1f (lvl %.2f)",
                 photonStatus, b(pst, "is_live") ? "  live" : "",
-                HUDStateModel.peakText(pst["hdr_peak"]), n(pst, "hdr_vel"),
+                HUDStateModel.peakText(pst?["hdr_peak"]), n(pst, "hdr_vel"),
                 n(pst, "hdr_avg"), n(pst, "hdr_drive"), n(pst, "hdr_contrast"), n(pst, "hdr_cut_thr"),
                 zone, n(pst, "ring"), n(pst, "rlevel"))
             photonKnown = PHOTON_TOTAL

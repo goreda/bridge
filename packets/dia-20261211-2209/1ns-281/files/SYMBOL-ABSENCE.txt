@@ -21,9 +21,9 @@ calls them. This card is the first one whose change lands in a product line that
 
 $ grep -n 'hdr_peak' Sources/GorAVPlaybackCore/HUDStateModel.swift
 165:            "hdr_peak": .num(num("photon.hdr_peak", s["hdr_peak_str"], 0, 100000, 0)!),
-449:                Int(floor(n(pst, "hdr_peak"))), n(pst, "hdr_vel"),
+449:                Int(floor(n(pst, "hdr_peak"))), n(pst, "hdr_vel"),   <- base numbering; 454/459 after the patch adds 10 lines
 
-:165 is the **producer** (a sample without the field becomes the number 0) and :449 is the **consumer**
+:165 is the **producer** (a sample without the field becomes the number 0) and the HDR line is the **consumer** (base `:449`, `:454`/`:459` in the patched file)
 (the HDR line prints it as `peak: 0 nit`). One line each, both in the file that ships.
 
 $ grep -n 'optNum' Sources/GorAVPlaybackCore/HUDStateModel.swift

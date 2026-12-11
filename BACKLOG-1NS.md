@@ -607,3 +607,9 @@ waiting on: the desk's packets for B26-B32 plus ranks 11 and 12, 2026-12-11 19:3
 **Row written back (rank 19):** the rest of the photon section - every field in `applyPhoton` still passes `fallback: 0` and the display reads them through `n(...)` with a default of zero, so the whole panel reports measured zeros for unmeasured fields. One card, one field family, same pattern as 281.
 
 **Cut-ready after this cut: ten** - B28 `metadata`, B29 `media-title`, B30 `width`, B31 `height`, rank 13 (refusal counters), rank 17 (volume), rank 19 (the photon panel), and the rest. B24 `duration` stays held; `metadata`/`media-title` still have no carrier found.
+
+## Close 2026-12-11 22:17 (round 321b): 1ns-281 is RUN-PROVEN as a call site
+
+`1ns-281` closed green with `call site: HUDStateModel.swift:165 (producer) and :454/:459 (consumer)`: the HUD's photon peak now renders `n/a` when nothing measured it instead of `0 nit`. Ops compiled the patched product file before the round was cut (module rc 0, test compile rc 0, `ALL_CHECKS_PASS n=11`).
+
+**This is the shape the next cards take.** Rank 19 (the rest of the photon panel) is the top candidate because it is the same file, the same pattern and the same call site family; the rows that add a reader with no caller stay on the list but are not cut until a caller exists.
