@@ -337,5 +337,10 @@ The lesson is not "be careful with the log". It is that **the desk's copy of a s
 - **`docs/bridge/BRIDGE-LOG.md` never appears in a desk patch at all** - the push seat is its only writer - and a patch whose diff lists it is refused before it is sent, not caught after;
 - when writing a round's log line, **read the served log's last round number first**: the last round the desk remembers and the last round on the served file are two different facts, and the gap is exactly where a silent deletion comes from.
 
-The mechanical check the desk now runs on every patch, before the message: `git diff --name-only origin/main HEAD` must not contain `docs/bridge/BRIDGE-LOG.md`.
+**Two mechanical checks, not one, because one check does two jobs badly.** The desk wrote this rule and skipped half of it in the same round it was written: round 309b's log line said "round 309 is not landed yet", when 309 had landed as `1c0429df` before the line was written. The `BRIDGE-LOG.md`-in-the-patch check passed; the check nobody had written down as a step did not run.
+
+- **Check A, on every patch, before the message:** `git diff --name-only origin/main HEAD` must not contain `docs/bridge/BRIDGE-LOG.md`. Zero matches or the patch is not sent.
+- **Check B, on every log line, before it is written into a message:** read the served log's last round line - `git show origin/main:docs/bridge/BRIDGE-LOG.md | grep '^round ' | tail -1` - and **write that round's number, and whether the current round's predecessor landed, into the line itself**. The number goes in the line, not in the desk's head.
+
+A rule that is written and not executed is a sentence, and a stale sentence is most dangerous exactly when the desk is busy writing rules.
 
