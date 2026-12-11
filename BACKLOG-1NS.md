@@ -337,3 +337,33 @@ Two corrections to the round-232 audit above. Both are the desk's own, and both 
 Six verdicts stand, one did not, and the one that did not is the row the desk was about to spend a lab's hours on. Rule 32 is written into `DESK-RULES.md` for it.
 
 **Where the 19 stand after both corrections:** 1 cut this round (1ns-259 `LAUNCH-sub-scale`), 1 dropped as already implemented (`LAUNCH-pause`), 6 design orders, 4 with no seam the desk holds, 5 in modules outside the closure, 2 measurement programmes. **The cut-ready count behind 1ns-252 is zero**, as round 232 established, and it stays zero until the lab returns a row that needs a card or ops supplies one from outside this closure.
+
+## Refill 2026-12-11 11:41 (round 260): six rows from the observation surface, and the shortfall stated
+
+**Block D measured for both queues this round.** 1ns stood at **zero** cut-ready rows behind the five held M2 cards; in2 stands at **ten** (`in2-191` to `in2-200`, read from the wider export at 01:05, packets not yet cut). So in2 is full and 1ns is short. This section adds what 1ns can honestly carry and names what it cannot.
+
+**Source and family.** `Sources/GorAVPlaybackCore/ObservationSurface.swift` is the product's own observe_property surface: `ObservationProperty` at `:24` carries exactly twenty properties, from `time-pos` `:25` to `sid` `:44`, with `ObservationChange` at `:47` and `observe(_:)` at `:139`. The LEDGER names more mpv properties than that surface carries, and each missing one is a typed reading the product cannot report today. These rows come from that gap, not from invention: every one names the LEDGER row, the anchor line that is missing it, and the grep that shows the symbol absent from the whole export.
+
+Absence checks, run over the 125-file export at `packets/dia-20261211-0040/gorav-5d90e4a7-playback-render/`:
+
+```
+$ grep -rn --include="*.swift" -E "speed|Speed" .                                  -> 0 hits
+$ grep -rn --include="*.swift" -E "window-scale|windowScale" .                      -> 0 hits
+$ grep -rn --include="*.swift" -E "secondary-sid|secondarySid" .                    -> 0 hits
+$ grep -rn --include="*.swift" -E "volume-max|volumeMax" .                          -> 0 hits
+$ grep -rn --include="*.swift" -E "seeking\"|\"seeking" .                           -> 0 hits as a property (only SeekLandingStateMachine.swift:704 text)
+$ grep -rn --include="*.swift" "videoParams" .                                      -> ObservationSurface.swift:32 only
+```
+
+| Rank | Row | M1 row | What | Anchor read at cut |
+| --- | --- | --- | --- | --- |
+| 1 | 1ns-B11 `PROP-speed` | `PROP-speed` (none) | the playback rate as a typed reading on the surface: a rate of zero or below is refused carrying the value, an absent rate is `.none` and never `0.0`, and the change notification carries old and new | `ObservationSurface.swift:24-45` (no `speed` case) and the `speed` grep above |
+| 2 | 1ns-B12 `PROP-seeking` | `PROP-seeking` (none) | the seeking flag as a typed state, distinct from `PlayerControlPlane`'s internal phase, reporting the state the seek returns to | `PlayerControlPlane.swift:38` (the state a seek began from) and `:55` (`.beginSeek` transitions), with no observed property anywhere |
+| 3 | 1ns-B13 `PROP-volume-max` | `PROP-volume-max` (none) | the maximum volume as a typed reading beside `volume` `:42`: a max of zero or below is refused carrying the value, and a volume above the max is reported as clamped rather than silently accepted | `ObservationSurface.swift:42` (volume present, max absent) and the `volume-max` grep |
+| 4 | 1ns-B14 `PROP-current-window-scale` | `PROP-current-window-scale` (none) | the window scale as a typed reading: a non-positive or non-finite scale refused, the fitted frame carried beside it | `WindowModePlan.swift:10-42` (`WindowFrame`, `WindowMode`, refusals; no scale) and the `window-scale` grep |
+| 5 | 1ns-B15 `PROP-secondary-sid` | `PROP-secondary-sid` (none) | the secondary subtitle track id as a typed reading distinct from `sid` `:44`, with mpv's `no` refused as a typed case rather than read as a track | `ObservationSurface.swift:44` (sid present, secondary absent) and the `secondary-sid` grep |
+| 6 | 1ns-B16 `PROP-chapter` | `PROP-chapter` (none) | the current chapter index as a typed reading over `ChapterNavigation`'s own table, with an index outside the table refused rather than clamped | `ChapterNavigation.swift:17` (navigation and its refusals, no observed index) |
+
+**What is still missing, and why it is not padded.** Six rows, not ten. The four remaining places were re-read this round and none can carry a card: `CONF-global-sub-blur`, `-gauss`, `-gray`, `-shadow-color`, `-shadow-offset`, `-fix-timing` are design orders that need a field invented before a card can order it; `blend-subtitles`, `embeddedfonts`, `subs-with-matching-audio`, `user-data/gor-test-vr-sub-dial` have no seam in the closure; the five `DEF-*-seek0-redecode` rows live in `GorAVFFmpegAdapter` and `GorAVSeekComposition`, which the export does not carry; `ENGINE-E1-fallback` and `ENGINE-E1-heat` are measurement programmes, not module edits. `PROP-mute` and `PROP-ao-mute` were the two most promising rows tonight and both are **already implemented**: `EmbeddedVolumeState.swift:9` names them in its own header and `:179` carries `PROP-ao-mute` as a typed unavailable, so cutting them would have spent a lab's hours on a card the product already answers - the same shape as `LAUNCH-pause` in round 233.
+
+**Count after this refill: 1ns 6 cut-ready (B11-B16), in2 10 (191-200).** The gap is four rows on the 1ns side, and the honest way to close it is a wider export or a lab return that needs a card, not four manufactured rows.
