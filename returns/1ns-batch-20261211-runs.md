@@ -146,3 +146,40 @@ straight file swap.
   `b5487b9a…` and still declares the colliding name at line 82. There is nothing to compile for
   250 until the return is re-cut, and renaming it here would be patching the return, which is the
   desk's job and not mine.
+
+## Round 216 runs: 250 v2, 251, 253 v4
+
+Run against the captured 1351be55 module tree (`snapshots/main-bytes/gorav-1351be55-modules/`),
+same method as the batch.
+
+| Card | Product file (sha256) | Expected | Card run | Base run |
+|------|----------------------|----------|----------|----------|
+| 1ns-250 v2 | `packets/dia-20261211-0230/1ns-250/files/SubtitleSidecarPlan.swift` | n=7 | **`ALL_CHECKS_PASS n=7`, exit 0** | red, `no member 'selectForSlot'` |
+| 1ns-251 | `EmbeddedVolumeState.swift` `63f91fb0…` | n=7 | **`ALL_CHECKS_PASS n=7`, exit 0** | red, `type 'EmbeddedVolumeState' has no member 'launchReading'` (runner :14) |
+| 1ns-253 v4 | `MetalPresenterTelemetry.swift` `d38a879f…` | n=15 | **does not compile** | base module builds; runner red at `PRESENTLOG-tests.swift:53`, `cannot find 'MetalPresenterLogLine' in scope`, which is the predicted red |
+
+250 v2 is the corrected card with its product file finally in the packet: the struct is
+`SubtitleSidecarSlotSelection` and the module's existing enum is untouched, so it compiles and
+counts n=7.
+
+251's module glob matches its README (`EmbeddedVolumeState.swift` `63f91fb0…`), and its base run
+names the absent `launchReading`.
+
+### 1ns-253 v4 does not compile, and the fault is inside its own telemetry file
+
+The three-module shape from the return's README builds GorAVCore (2 files, `02b300ed…` and
+`9189f43f…`) and GorAVPlaybackCore (`CaptureStats.swift`, `5c313798…`) cleanly. The presenter
+module then stops:
+
+```
+MetalPresenterTelemetry.swift:169:16: error: ambiguous use of 'line(for:)'
+    |                `- error: ambiguous use of 'line(for:)'
+```
+
+Line 167 declares `public static func line(for event: MetalPresenterLogEvent?) -> String?` and
+its body, after `guard let event`, calls `line(for: event)`. Two overloads are in scope there:
+the non-optional one at `:152` and the optional one that contains the call, so the compiler
+cannot pick. A cast at the call site (`line(for: event as MetalPresenterLogEvent)`) or a
+different name for the optional wrapper closes it. Nothing else in the return fails, and the
+base run shows the runner's red on the absent `MetalPresenterLogLine`, so the module and the
+test fragment are otherwise sound.
