@@ -2,11 +2,24 @@ gorav main at capture: 1351be55f753feff8d48f8e2cdf342325b7bd616
 short: 1351be55
 subject: merge lane/gorav-aspectfit-refusal: AspectFit refuses a non-positive dimension
 commit time: 2026-12-11 03:39:22 +0300
-captured: 2026-12-11 04:20 +03 by ops
 ref check: git ls-remote origin refs/heads/main -> 1351be55f753feff8d48f8e2cdf342325b7bd616 at 2026-12-11T04:17:32+03:00
-command: git archive 1351be55 Sources/GorAVSubtitles Sources/GorAVPlaybackCore/AudioTrackPlan.swift | tar -x -C gorav-1351be55-modules
-modules held here, all at that commit: GorAVSubtitles (17 files) and GorAVPlaybackCore/AudioTrackPlan.swift (1 file)
-verification: every file's sha256 equals the sha256 of its blob at 1351be55, 18 of 18, 0 mismatches
-tar: gorav-1351be55-modules.tar covers Sources/ and FILES.tsv (MAIN-SHA.txt sits outside it), 194560 bytes, sha256 90e5612103c86282731b3c2fae2c3bdbd2b6e6b93254d057433f39951f61317c
-supersedes: gorav-0c01c0c7 for these two modules only (that directory keeps the seam-scoped captures it already holds)
-why: the 1ns cards pin 0c01c0c7, which is eight commits behind this ref, and 1ns-240 has to be re-cut against current AudioTrackPlan.swift
+
+modules held here, all at that commit:
+  Sources/GorAVSubtitles        17 files   (captured 2026-12-11 04:20 +03)
+  Sources/GorAVPlaybackCore     99 files   (1 file at 04:20, the other 98 at 04:28 +03)
+  Sources/GorAVMetalPresenter   not held here; snapshots/main-bytes/gorav-0c01c0c7 carries it at the older ref
+
+captured: 2026-12-11 04:20 +03 (GorAVSubtitles and GorAVPlaybackCore/AudioTrackPlan.swift) and
+          2026-12-11 04:28 +03 (the rest of GorAVPlaybackCore), by ops
+commands: git archive 1351be55 Sources/GorAVSubtitles | tar -x -C gorav-1351be55-modules
+          git archive 1351be55 Sources/GorAVPlaybackCore | tar -x -C gorav-1351be55-modules
+verification: every file's sha256 equals the sha256 of its blob at 1351be55, 116 of 116, 0 mismatches,
+              no sample and no exception; FILES.tsv carries path, bytes, sha256, git blob sha1 and ref
+              for each of the 116.
+tar: gorav-1351be55-modules.tar covers Sources/ and FILES.tsv (MAIN-SHA.txt sits outside it), 1259520 bytes,
+     sha256 c3f48a40e470b091122f02bb89f25f7b4172830a0b2fad411a7799c1cdf521ea
+supersedes: gorav-0c01c0c7 for GorAVSubtitles and GorAVPlaybackCore (that directory keeps the seam-scoped
+            captures it already holds and carries the matching superseded-by line)
+why: the 1ns cards pin 0c01c0c7, which is eight commits behind this ref; 1ns-240 had to be re-cut on
+     current AudioTrackPlan.swift, and the audio and sync cards cannot be cut at all against a module
+     we hold one file of
