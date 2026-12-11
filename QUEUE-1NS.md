@@ -1172,3 +1172,17 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **The table re-read is the second measurement of rule 36's one byte:** 4,994 B / `fbf8cd04` as the file is, 4,995 B / `4b45e6b9` as the reading path serves it, exactly as in round 261.
 
 **Card state:** 1ns open are 1ns-263 v2 (returned, ops run owed) and 1ns-264 (issued, not yet returned) plus the five held M2 cards; cut-ready rows now **seven** (B16-B22) against the ten the block asks for, with the three-row gap named and no rows invented. in2 unchanged: six open, ten cut-ready.
+
+## Round 278, 2026-12-11 13:52 +03: 1ns-265 is cut, so the lab has two cards in hand
+
+**`1ns-265 PROP-chapter` issued** at `packets/dia-20261211-1352/1ns-265/TASK.md`, M1, `n=12` - `1ns-B16`, rank 6 of the backlog, cut while 1ns-264 is in the lab. Two changes only: **one case added to the module's existing `ChapterNavigationRefusal`** and one new file. The case is added to the enum the module already has rather than to a second refusal type, because "inside the file but outside the range the table covers" is the one failure `unavailable`, `invalidInventory`, `unknownPosition` and `boundary` do not already name.
+
+**The API call the desk made, and why:** a position before the first chapter's start or past the last chapter's end is **refused, not clamped**. A clamped index reports a chapter the position is not in, which is the same class of error as a substituted `1.0` scale or a volume silently clamped by an absent ceiling - the three cards before this one each closed one instance of it. An empty table is `.unavailable` because the file having no chapters is a fact, and `nil`/non-finite/negative positions keep the module's own `.unknownPosition` rule rather than getting a new case.
+
+**The reading carries the module's own `ChapterNavigationEntry`** and adds no second chapter type, the same rule 1ns-263 v2 ran on.
+
+**Predicted base red, stated precisely:** `currentChapter` on all twelve checks plus a `ChapterNavigationRefusal` has-no-member error on S8 and S9 only.
+
+**No new entry on either page this round:** 1ns 14,457,384 B sha256 `0f160740` unchanged since G1270 at 13:36 (so 1ns-264 has not come back yet), in2 49,790,072 B sha256 `b46166e0` unchanged since `H-0978 | 00:27`.
+
+**Card state:** 1ns open are 1ns-263 v2 (returned, ops run owed), 1ns-264 (issued, not returned) and 1ns-265 (issued this round) plus the five held M2 cards; cut-ready rows **six** (B17-B22). in2 unchanged: six open, ten cut-ready.

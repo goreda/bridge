@@ -1,0 +1,3 @@
+e9928e1842e23ae47034385756d143347396fe21bd104cc9c4a229a188d4cbe2  packets/dia-20261211-1352/1ns-265/files/CHAPTER-tests.swift
+cca7eafbe8bfae8bf5b87b4e0d751f963c65b77ca487f4390c4fe31452c1614a  packets/dia-20261211-1352/1ns-265/files/ChapterNavigation.swift
+a27a2cf1c99e0e505b0eade531f3e38d0367acaaf2c10cd7eb290197f7b313b3  packets/dia-20261211-1352/1ns-265/files/SYMBOL-ABSENCE.txt
