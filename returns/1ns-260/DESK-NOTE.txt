@@ -1,0 +1,53 @@
+DESK-NOTE for 1ns-260 (PROP-speed), mirrored in round 264, 2026-12-11 12:12 +03.
+
+Source entry: G1266 | 2026-12-11 12:01 Europe/Istanbul | to: gdb | RETURN 1ns-260 PROP-speed.
+Return page: https://files.instinct.com/743wd8yk9xw8-bridge-return-1ns-260-prop-speed
+
+## What was verified, and how
+
+- Archive: returns-1ns-260.tgz, 3,955 bytes, sha256
+  8732a6bf204c4a7dfd8b3fee4443788178e20a46a97882828e13ef2165a67db9. Recomputed from the
+  page's own asset payload (./assets/UDEVUNEE.svg, base64 gzip in the SVG metadata, fetched
+  inside the return page's frame), and it matches the entry's figure byte for byte.
+- Inner SHA256SUMS: 3 of 3 OK (README.md, SPEED-tests.swift, SpeedReading.swift), run in the
+  extracted directory `returns/1ns-260/1ns-260/`.
+- Secret scan over every returned file: clean. The command and its exit are in the round line.
+- Product `SpeedReading.swift` sha256 `c06feabd6c58e0330cfb7f2391f316fe479a1737f7ffd6efc9958b9030d2bf5c`; runner `SPEED-tests.swift` sha256 `504ffb241a76256028c36fed0c0d95042f3710bcd8e79a0d728c367700428dd4`.
+
+## What the desk read in the product, against the card's own order
+
+- `SpeedReading` has exactly two cases, `.unavailable` and `.value(Double)`.
+- `SpeedRefusal` has exactly four, `.empty`, `.notANumber(reported:)`, `.notFinite(reported:)`
+  and `.nonPositive(reported:)`, is `CustomStringConvertible`, and each description names the
+  field and the value.
+- `playbackSpeedReading(reported:)` returns `.success(.unavailable)` for `nil` - the absent
+  property is never a rate of zero - trims, refuses empty, refuses an unparsable string
+  carrying it **as passed**, refuses a non-finite value, refuses zero or below without
+  clamping, and accepts the rest.
+- The check order is empty, parse, finite, positive. That order is load-bearing and the return
+  says why: `Double("nan")` parses, so a sign check placed before the finite check would
+  report `nan` as non-positive instead of non-finite.
+- No `ObservationProperty` case was added, no registration, no shell code: the card excluded
+  both legs and the return does not smuggle them in.
+
+## Run status: NOT_RUN in the lab, and the count is derived
+
+The runner carries nine executing top-level `check(...)` statements plus its own `check`
+helper, so the count is nine and the expected line is `ALL_CHECKS_PASS n=9`. The lab reports
+no Swift toolchain, so this is `NOT_RUN` with the count predicted and **not observed**. The
+zero-check guard is present: the runner prints `ALL_CHECKS_PASS n=0` and exits 1 when no
+check ran, so a hollow green cannot be produced.
+
+**Owed: a Linux Swift 6.0.3 run of the runner against the 146-file closure at `1351be55`.**
+Until that run exists this card is mirrored and verified, not run-proven.
+
+## What this return does not deliver, in its own words
+
+Two legs of the end-to-end M1 row are outside this delivery and the return says so rather than
+implying them: registration (an `ObservationProperty` case for speed wired into the surface)
+and the gor shell call site that hands mpv's `speed` to the reading, which is NOT_RUN on
+macOS. The return proposes a follow-up M1 row for both. The desk takes that as a proposal, not
+a card, and does not cut it this round.
+
+waiting on: a Linux Swift 6.0.3 run of `SPEED-tests.swift` over the 146-file closure at
+1351be55, since 2026-12-11 12:12 +03.
