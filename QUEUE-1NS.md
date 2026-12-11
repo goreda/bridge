@@ -1162,3 +1162,13 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **Backlog: five cut-ready rows left (B16-B20), not ten.** B11-B14 became 260, 261, 262 and 263 v2; B15 is this card. The refill is owed and the honest next pull is the two reserves already named in the file (OBS-P02 `audio-ring-drops`, OBS-P03 `registry-retained`), which need their anchors read before they can be cut - so the shortfall is stated here rather than filled with four manufactured rows, the same way round 260 stated it.
 
 **Card state:** 1ns open are 1ns-263 v2 (returned, ops run owed) and 1ns-264 (just issued) plus the five held M2 cards; three PROP readings closed run-proven; cut-ready rows five (B16-B20). in2 unchanged: six open (185-190), ten cut-ready (191-200), nothing new on its page since `H-0978 | 00:27`.
+
+## Round 277, 2026-12-11 13:51 +03: the two reserves are backlog rows, and the table's lines drifted
+
+**No new entry on either page this round:** 1ns 14,457,384 B sha256 `0f160740` unchanged since G1270 at 13:36, in2 49,790,072 B sha256 `b46166e0` unchanged since `H-0978 | 00:27`. So the round is the refill the last one owed, and it is done rather than described.
+
+**`OBS-P02` and `OBS-P03` are now ranks 11 and 12 in `BACKLOG-1NS.md` (`1ns-B21`, `1ns-B22`) with their anchors read out of the export**, not out of the table's prose: `SPSC.swift:142-155` with `snapshotReceipt(generation:)` at `:306` and the stopped-receipt seam at `Lane0Contract.swift:97`, and `LifetimeRegistry.swift:344-350` with `debugCounts()` at `:333`. **Two of the table's line numbers have drifted** - `debugCounts()` is `:333` not `:325`, and the receipt block is 14 lines not 15 - so the desk pins the line it read and says so.
+
+**The table re-read is the second measurement of rule 36's one byte:** 4,994 B / `fbf8cd04` as the file is, 4,995 B / `4b45e6b9` as the reading path serves it, exactly as in round 261.
+
+**Card state:** 1ns open are 1ns-263 v2 (returned, ops run owed) and 1ns-264 (issued, not yet returned) plus the five held M2 cards; cut-ready rows now **seven** (B16-B22) against the ten the block asks for, with the three-row gap named and no rows invented. in2 unchanged: six open, ten cut-ready.
