@@ -255,3 +255,35 @@ and `snapshots/main-bytes/gorav-1351be55-modules/Sources/GorAVPlaybackCore/HostT
 both `7d9e3f3f355689d6f1e558f1a14c5d096c931ba02ca3d5dbfa712f19bddd2d49`. The first is the six-file
 AspectFit seam capture and the second is the module capture. So the two video cards name a directory
 that does hold the file at the right bytes; it is just not the directory that holds the module.
+
+## The PlaybackCore closure closes, and the two cards can have a real base run
+
+Round 219 was cut on the premise that the PlaybackCore module does not close off macOS. That premise
+was true of the capture I held at the time and false of the module. The closure walk from
+`Sources/GorAVPlaybackCore` at 1351be55 ends at four modules, and all four build on Linux:
+
+| Module | Files | Build |
+|--------|-------|-------|
+| GorAVCAtomics (C) | 3 | `clang -c -fPIC` + `ar rcs libGorAVCAtomics.a`, clean |
+| GorAVCore | 22 | clean |
+| GorAVNativeProbeKit | 5 | clean |
+| GorAVPlaybackCore | 99 | clean, links in 22 s |
+
+Nothing in the closure needs Metal, AppKit or a Darwin-only import. The earlier stop was a capture
+that held one file of the module, not a platform wall, and `FrameUniforms` turned out to live in
+`Sources/GorAVPlaybackCore/RenderGraph.swift`, inside the module itself.
+
+With the closure built, the two base runs are real. Each fragment compiled with `import GorAVPlaybackCore`
+and a counting `check`, against the module as it stands at 1351be55:
+
+- **1ns-256:** red, and the only undefined names are `AVSyncReading` and `avSyncReading`, exactly the
+  card's predicted red.
+- **1ns-257:** red, and the only undefined names are `AudioOutputParams` and `audioOutputParams`.
+
+So 256 and 257 can keep their receipt clause. A return that compiles and counts `n=7` against this
+module is a card run like any other, and the symbol-absence file is a pre-cut check rather than a
+substitute for the run.
+
+Capture: `snapshots/main-bytes/gorav-1351be55-modules/`, 146 files (the closure plus the 17
+GorAVSubtitles files), 146 of 146 verified against their blobs, tar 1,536,000 bytes, sha256
+`eb8da765262d0e15ff4c1faa986b906f330431e1079bfa20ef2fde310519ca90`, commit `d99339ca`.
