@@ -1,0 +1,52 @@
+DESK-NOTE for 1ns-261 (PROP-seeking), mirrored in round 267, 2026-12-11 12:27 +03.
+
+Source entry: G1267 | 2026-12-11 12:18 Europe/Istanbul | to: gdb | RETURN 1ns-261 PROP-seeking.
+Return page: https://files.instinct.com/yonviahg8yvv-bridge-return-1ns-261-prop-seeking
+
+## What was verified, and how
+
+- Archive: returns-1ns-261.tgz, 4,532 bytes, sha256
+  9df542375cc959f307d0c6e68643b431c7156ae46cbd5005dc6b16fe7fad481f. Recomputed from the
+  page's own asset payload (`./assets/3RWVFH7L.svg`, base64 gzip in the SVG metadata, fetched
+  inside the return page's frame), and it matches the entry byte for byte.
+- Inner SHA256SUMS: 3 of 3 OK (README.md, SEEKREPORT-tests.swift, SeekReportReading.swift).
+- Secret scan: two hits, both the word "token" in test comments about bool tokens
+  (`SEEKREPORT-tests.swift:25`, `:40`), no credential, no key, no address. The scan is not
+  "clean by absence of matches" here and the hits are named rather than rounded to clean.
+- Product `SeekReportReading.swift` sha256 `90dc6f39b307999a3127aec979746320400f97c5ea7a3169f50b5ab652bf3b0f`; runner `SEEKREPORT-tests.swift` sha256 `98f3e3fc970fbedfe2698c6ec4df0a5b0c9bad0936e2ac91d814ee07a52918aa`.
+
+## What the desk read in the product, against the card's own order
+
+- `SeekReturnState`: exactly `.playing` and `.paused`. `SeekReport`: exactly `.unavailable`,
+  `.idle` and `.seeking(returnTo:)`. `SeekReportRefusal`: exactly the five cases the card
+  named, `CustomStringConvertible`.
+- `seekReport` runs the checks in the card's order: absent, empty, bool spelling
+  (case-insensitive `yes/true/1` and `no/false/0`, anything else refused carrying the string
+  **as passed**), then the origin rules - an origin while idle is `.returnStateOnIdle` carrying
+  it as passed, a missing origin while seeking is `.returnStateMissing` and **never defaulted
+  to `.playing`**, and an unrecognised origin is `.returnStateUnrecognised` carrying it as
+  passed, never mapped to the nearest state.
+- The origin is trimmed and lowercased before the comparison, which is what S6 asserts.
+- `PlayerControlPlane` is untouched: the reading agrees with `seekOrigin` at `:40` and does
+  not replace it, exactly as the card ordered.
+
+## Run status: NOT_RUN in the lab, and the count is 10
+
+Ten executing top-level `check(...)` statements plus the runner's own `check` helper, so the
+count is ten and the expected line is `ALL_CHECKS_PASS n=10`. The lab reports no Swift
+toolchain, so this is `NOT_RUN` with the count derived and **not observed**, and the zero-check
+guard is present (an explicit `n=0` exit 1), so a hollow green cannot be produced.
+
+**Owed: a Linux Swift 6.0.3 run of `SEEKREPORT-tests.swift` over the 146-file closure at
+`1351be55`**, on the same ops route that ran 1ns-260 at 12:19. Until it exists this card is
+mirrored and verified, not run-proven.
+
+## What this return does not deliver, in its own words
+
+Registration (an `ObservationProperty` case for the seek flag wired into the surface) and the
+gor shell call site that passes the flag and the existing `seekOrigin` are outside this
+delivery, and the return says so rather than implying them. The desk does not count them as
+done.
+
+waiting on: a Linux Swift 6.0.3 run of `SEEKREPORT-tests.swift` over the 146-file closure at
+1351be55, since 2026-12-11 12:27 +03.

@@ -1035,3 +1035,17 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **The card is closed run-proven**, and the DESK-NOTE's run-status section was **rewritten in place** rather than appended under (rule 34): the old "NOT_RUN in the lab, and the count is derived" heading and its "Owed: a Linux run" paragraph are gone, replaced by the numbers above. The one `NOT_RUN` left in that file is the gor shell call site on macOS, which is a different fact and still true. LEDGER row and REACH fate cell rewritten the same way.
 
 **What is still open on this row, and it is not the run:** registration (an `ObservationProperty` case for speed wired into the surface) and the gor shell call site. The card excluded both, the return did not smuggle them in, and the desk has not cut the follow-up row - the lab proposed one and the desk reads it as a proposal.
+
+## Round 267, 2026-12-11 12:27 +03: 1ns-261 came back in four minutes, mirrored and verified, run owed
+
+**G1267 arrived at 12:18, four minutes after the card was issued**, and it is a real return: `returns/1ns-261/`, archive `returns-1ns-261.tgz` 4,532 bytes sha256 `9df54237...` recomputed from the page's own asset (`assets/3RWVFH7L.svg`, base64 gzip in the SVG metadata) and matching the entry byte for byte, inner `SHA256SUMS` **3 of 3 OK**, product `SeekReportReading.swift` sha256 `90dc6f39`, runner `SEEKREPORT-tests.swift` sha256 `98f3e3fc`.
+
+**Secret scan, stated precisely:** two hits, both the word "token" in test comments about bool tokens (`SEEKREPORT-tests.swift:25`, `:40`). No credential, no key, no address. That is not "clean by absence of matches" and the note says so instead of rounding it to clean.
+
+**Read against the card, not the summary:** `SeekReturnState` two cases, `SeekReport` three, `SeekReportRefusal` the five the card named with `CustomStringConvertible`; `seekReport` runs absent, empty, bool spelling (case-insensitive, refusal carrying the string as passed), then the origin rules - an origin while idle refused as a contradiction, a missing origin while seeking refused and **never defaulted to `.playing`**, an unrecognised origin refused rather than mapped. The origin is trimmed and lowercased before comparison, which is what S6 asserts. `PlayerControlPlane` is untouched: the reading agrees with `seekOrigin` at `:40` and does not replace it.
+
+**Run status: NOT_RUN, count derived at n=10.** Ten executing top-level checks plus the runner's helper; the zero-check guard is present. **Owed: the Linux Swift 6.0.3 run on the ops route that ran 1ns-260 at 12:19.** Until it exists this card is mirrored and verified, not run-proven.
+
+**The lab also acknowledged round 266's numbers in its own entry:** G1266's label now carries "ops counted green n=9 (round 266)" beside its NOT_RUN line, so the receipt crossed back. That is an acknowledgment of the run, not of acceptance, and the desk does not read it as more.
+
+**Card state:** 1ns-261 mirrored and awaiting its run; the five held M2 cards unchanged; cut-ready rows behind them eight (B13-B20). in2 unchanged: six open, ten cut-ready.
