@@ -1,0 +1,19 @@
+Pre-cut check run by the desk on the wider export at
+packets/dia-20261211-0040/gorav-5d90e4a7-playback-render/ (125 .swift files).
+
+$ grep -rn --include="*.swift" -E "playbackSpeed|SpeedReading|SpeedRefusal" . | wc -l
+0
+
+$ grep -rn --include="*.swift" -E "speed|Speed" . | wc -l
+0
+
+$ grep -n "case timePos\|case volume\|case sid\|public enum ObservationProperty" Sources/GorAVPlaybackCore/ObservationSurface.swift
+25:    case timePos = "time-pos"
+42:    case volume = "volume"
+44:    case sid = "sid"
+24:public enum ObservationProperty: String, CaseIterable, Sendable {
+
+The surface carries twenty properties and `speed` is not one of them, so this card adds the
+reading rather than ordering an existing one. `files/ObservationSurface.swift` is that file as
+the desk holds it, sha256 0c7a3becba9f56c8b05d5ce819f467d8bff753e8eec8d5e9a3a4e1d523cef1fc,
+163 lines.
