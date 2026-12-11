@@ -1,0 +1,1 @@
+1ns-284	Sources/GorAVPlaybackCore/HUDStateModel.swift	0d921aa6044475291bde5da269ddd6653e40c43e9e63314dab09da1fa45a2731	product-patch	call site: HUDStateModel.swift applyChrome cells (producer) and the chrome line (consumer); CARD_COMPILE_OK GorAVPlaybackCore ALL_CHECKS_PASS n=11

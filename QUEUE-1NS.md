@@ -1604,3 +1604,32 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **Pages read at 22:51 (direct HTTP, both 200):** 1ns unchanged - newest `G1279` (17:04), sha256 `d2bca6bc...`; in2 unchanged - newest `H-0978` (00:27), sha256 `b46166e0...`, 191-194 zero. Nothing to mirror.
 
 **Card state:** 1ns open is **1ns-283 only**; 275 to 282 closed. Cut-ready: ten.
+
+
+## Round 325, 2026-12-11 23:15 +03: 1ns-284 cut, and the family closes with one panel left
+
+**`1ns-284` issued** at `packets/dia-20261211-2313/`, `n=11`, base = `1351be55` + 281 + 282 + 283 (`10098499…`): five `applyChrome` cells become `.optNum(..., nil)`, `chromeFilterName` names only a measured index, and the panel prints `n/a` where it used to print `orange`.
+
+**The defect was a name, not a number.** `filterName` defaulted to `"orange"` for a missing `filter_idx`, so the panel made a claim about which filter was running. The rule written into the card: the panel does not name what it was not told.
+
+**Compile check:** `CARD_COMPILE_OK GorAVPlaybackCore ALL_CHECKS_PASS n=11`, no diagnostics, run with `tools/check-card-compile.sh`, chain `d3328a0d -> 10098499 -> 0d921aa6`.
+
+**Delivery:** 283 and 284 are both queued behind the receipt in the delivery tree; the desk carries the rows in the packets and does not chase the tree - that is ops's lane.
+
+**Pages read at 23:12 (direct HTTP, both 200):** 1ns unchanged - newest `G1279` (17:04), sha256 `d2bca6bc...`; in2 unchanged - newest `H-0978` (00:27), sha256 `b46166e0...`, 191-194 zero. Nothing to mirror.
+
+**Card state:** 1ns open is **1ns-284 only**; 275 to 283 closed. Cut-ready: ten.
+
+## Round 325, 2026-12-11 23:15 +03: 1ns-284 cut, and the family closes with one panel left
+
+**`1ns-284` issued** at `packets/dia-20261211-2313/`, `n=11`, base = `1351be55` + 281 + 282 + 283 (`10098499…`): five `applyChrome` cells become `.optNum(..., nil)`, `chromeFilterName` names only a measured index, and the panel prints `n/a` where it used to print `orange`.
+
+**The defect was a name, not a number.** `filterName` defaulted to `"orange"` for a missing `filter_idx`, so the panel made a claim about which filter was running. The rule written into the card: the panel does not name what it was not told.
+
+**Compile check:** `CARD_COMPILE_OK GorAVPlaybackCore ALL_CHECKS_PASS n=11`, no diagnostics, run with `tools/check-card-compile.sh`, chain `d3328a0d -> 10098499 -> 0d921aa6`.
+
+**Delivery:** 283 and 284 are both queued behind the receipt in the delivery tree; the desk carries the rows in the packets and does not chase the tree - that is ops's lane.
+
+**Pages read at 23:12 (direct HTTP, both 200):** 1ns unchanged - newest `G1279` (17:04), sha256 `d2bca6bc...`; in2 unchanged - newest `H-0978` (00:27), sha256 `b46166e0...`, 191-194 zero. Nothing to mirror.
+
+**Card state:** 1ns open is **1ns-284 only**; 275 to 283 closed. Cut-ready: ten.
