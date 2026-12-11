@@ -296,7 +296,7 @@ Round 231 wrote that five rows were cut-ready the moment 1ns-252 returns. That w
 
 | Row | Verdict | Evidence |
 | --- | --- | --- |
-| `LAUNCH-pause` | **cuttable**, shape proven by a closed card | `PlaybackCore.swift:650-653` carries typed, idempotent pause state (`isPaused`, `pauseCount`, `pausedWallSecondsTotal`, `pause()` at `:658`), and the launch `--pause=` value has no typed reading. Same shape as 1ns-B08 `LaunchVisibility` (`SubtitleController.swift:83-108`) and 1ns-251 `LAUNCH-volume`, both returned and closed. Next cut is 1ns-259. |
+| `LAUNCH-pause` | **withdrawn, already implemented at main** - see the round-233 correction below | `PlaybackCore.swift:650-653` carries typed, idempotent pause state (`isPaused`, `pauseCount`, `pausedWallSecondsTotal`, `pause()` at `:658`), and the launch `--pause=` value has no typed reading. Same shape as 1ns-B08 `LaunchVisibility` (`SubtitleController.swift:83-108`) and 1ns-251 `LAUNCH-volume`, both returned and closed. Next cut is 1ns-259. |
 | `LAUNCH-sub-scale` | **cuttable**, same shape | `SubtitleTypography.renderedFontSize(scale:)` at `:30` and `mpvDefaultFontSize` at `:53` are the arithmetic; what is missing is the launch value as a typed reading with a refusal for a non-positive or non-finite scale. |
 | `CONF-global-sub-blur` | design order | no subtitle style field. `grep -rniE 'blur' --include=*.swift` hits 26 lines, all in `LookParameters.swift` and `PhotonSharpShaderGenerator.swift` (the render pipeline), none in `Sources/GorAVSubtitles`. |
 | `CONF-global-sub-gauss` | design order | `grep -rniE 'gauss' --include=*.swift` returns one line, Gaussian elimination in `GamutMap2020to709.swift:30`. |
@@ -314,3 +314,26 @@ Round 231 wrote that five rows were cut-ready the moment 1ns-252 returns. That w
 ### What this does to the ten-row premise
 
 The file was written to hold ten ranked cut-ready cards. **The LEDGER cannot supply ten.** Two rows are genuinely cuttable, six are design orders that need a field invented before a card can order it, and eleven are outside the closure or outside the card shape. A ten-row list here would be six rows of manufacture, so this file carries the two and the reasons for the rest instead. Refill now depends on new rows from the lab or ops, or on the eight held M2 cards moving.
+
+## Correction 2026-12-11 06:30 (round 233): `LAUNCH-pause` is not a card, and the greps behind the table were broken
+
+Two corrections to the round-232 audit above. Both are the desk's own, and both are named here rather than edited away.
+
+**1. `LAUNCH-pause` is already implemented at main.** The row was called cuttable on the strength of `PlaybackCore.swift:650-653` and the belief that no typed reading of the launch value existed. It does: `Sources/GorAVPlaybackCore/ChromeStateModel.swift:354-391` carries `LaunchPauseRefusal` (`:354`), `LaunchPauseState` (`:368`) and `launchPause(configured:)` (`:380`), which reads `--pause=`, refuses an empty value, refuses an unrecognised one carrying the raw string, and defaults the absent flag to "starts playing". That is the card, already written. The row is **dropped on the evidence** under rule 9, not cut, and the eight M2 cards are not affected.
+
+**2. Every `grep -rniE "a\|b"` in the table above was searching for a literal pipe.** Under `-E`, alternation is `|`; `\|` matches the pipe character. So the zeros recorded for `blend-subtitles`, `embeddedfonts`, `subs-with-matching-audio`, `user-data`, `sub-scale`, `gray`, `fix-timing` and `letter-spacing` were the command's zeros, not the closure's. Re-run with real alternation:
+
+| Pattern | Result | Verdict |
+| --- | --- | --- |
+| `blendSubtitles\|blend-subtitles\|BlendSubtitles` | 0 | no seam, stands |
+| `embeddedFonts\|embeddedfonts\|embedded_fonts` | 0 | no seam, stands |
+| `matchingAudio\|withMatchingAudio\|MatchingAudio` | 0 | no seam, stands |
+| `userData\|user-data\|user_data` | 2, both comments in `HUDStateModel.swift:6` and `:60` | no seam, stands |
+| `fixTiming\|fix-timing\|FixTiming` | 0 | design order, stands |
+| `gray\|grayscale\|grey\|Gray` | 9, all `LabCropEngine` pixel cases and `ColorMathTests` | design order, stands |
+| `launchSubScale\|LaunchSubScale` | 0 | cuttable, and cut below |
+| `subScale\|sub-scale\|SubScale` | 2, both comments (`SubtitleTypography.swift:4`, `MPVDefaultKeymap.swift:10`) | cuttable, and cut below |
+
+Six verdicts stand, one did not, and the one that did not is the row the desk was about to spend a lab's hours on. Rule 32 is written into `DESK-RULES.md` for it.
+
+**Where the 19 stand after both corrections:** 1 cut this round (1ns-259 `LAUNCH-sub-scale`), 1 dropped as already implemented (`LAUNCH-pause`), 6 design orders, 4 with no seam the desk holds, 5 in modules outside the closure, 2 measurement programmes. **The cut-ready count behind 1ns-252 is zero**, as round 232 established, and it stays zero until the lab returns a row that needs a card or ops supplies one from outside this closure.

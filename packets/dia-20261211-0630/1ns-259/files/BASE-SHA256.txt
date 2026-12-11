@@ -1,0 +1,6 @@
+absent  base (new file: Sources/GorAVSubtitles/LaunchSubScaleReading.swift)
+937c3bcebf997ff3c3300bfcb14fe90b54af3c8f25f8ecaa8e734728f2eb1c2b  base-SubtitleTypography.swift
+443fb19a1237985445436d2894005b2410cb321c61f532e6899b5924d627a7b3  SUBSCALE-tests.swift
+5e80edc9c17fba23e5f7ae790c1bd59d044d78513e24546ee5ef8076699153ce  SYMBOL-ABSENCE.txt
+# base-SubtitleTypography.swift is the module file the card orders, copied byte for byte from
+# gorav 1351be55, where it is Sources/GorAVSubtitles/SubtitleTypography.swift at the same sha256.
