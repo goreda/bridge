@@ -511,7 +511,15 @@ Two honest limits on that check:
 
 | Rank | Card | What | Anchor read at cut |
 | --- | --- | --- | --- |
-| 11 | in2-273 | `eof-reached` becomes a typed reading of the pump's **end reason**, not a bare boolean: `endOfStream` reads true, `cancelled`, `sourceEnded` and `failed` read false **with the reason carried**, and `.none` before finalization is unavailable rather than false | `PlaybackCore.swift:221-226` (`PumpEndReason`, five cases), `:516` (`PumpStats.endReason`), surface case `ObservationSurface.swift:28` |
-| 12 | in2-274 | the resume anchor becomes a typed product-native reading: `currentPaceAnchor`'s pair of media and wall seconds, refused unless both are finite, and never published as a position - the anchor is where a resume binds, not where the playhead is | `PlaybackCore.swift:24-29` (`MediaWallAnchor`), `:645-648` (`currentPaceAnchor`); no surface case exists, so it is product-native like 270 |
+| 11 | 1ns-273 | `eof-reached` becomes a typed reading of the pump's **end reason**, not a bare boolean: `endOfStream` reads true, `cancelled`, `sourceEnded` and `failed` read false **with the reason carried**, and `.none` before finalization is unavailable rather than false | `PlaybackCore.swift:221-226` (`PumpEndReason`, five cases), `:516` (`PumpStats.endReason`), surface case `ObservationSurface.swift:28` |
+| 12 | 1ns-274 | the resume anchor becomes a typed product-native reading: `currentPaceAnchor`'s pair of media and wall seconds, refused unless both are finite, and never published as a position - the anchor is where a resume binds, not where the playhead is | `PlaybackCore.swift:24-29` (`MediaWallAnchor`), `:645-648` (`currentPaceAnchor`); no surface case exists, so it is product-native like 270 |
 
 waiting on: the desk's packets for B26-B32 plus ranks 11 and 12, 2026-12-11 19:35. The family still has no carrier for `duration` (B24, held) and `metadata`/`media-title` are unchecked.
+
+## Cut 2026-12-11 20:08 (round 311): rank 11 cut, and the row prefixes corrected
+
+**Rank 11 `eof-reached` is cut as 1ns-273** at `packets/dia-20261211-1808/` (`n=12`), **with its implementation carried** per rule 40: `files/EndOfStreamReading.swift` `377f3af0...`. Anchors read in the pinned closure: `PumpEndReason` `PlaybackCore.swift:221-226`, `PumpStats.endReason` `:516`, surface case `ObservationSurface.swift:28`.
+
+**Two row prefixes were wrong and are corrected**: ranks 11 and 12 were written as `in2-273` and `in2-274` in the round-307 refill. They are 1ns rows and now read `1ns-273` and `1ns-274`. Rank 11 is consumed by this cut; rank 12 (the pace anchor, product-native) is still cut-ready.
+
+**Cut-ready after this cut: nine** - B27 `metadata`, B28 `media-title`, B29 `width`, B30 `height`, B31 `hwdec-current`, B32, plus rank 12 (pace anchor), and the two rows written back at round 307 counted in that set. One row is written back next round; B24 `duration` stays held on a carrier.

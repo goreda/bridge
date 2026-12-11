@@ -374,3 +374,7 @@ RUNS RETURNED, 2026-12-11 20:02: **271-v2 and 272-v2 are RUN-PROVEN and closed.*
 - v1 runs of both cards are recorded as **`SPEC-RUN`**, not `RUN-PROVEN`: those packets carried no implementation. v2 supersedes them and carries the product file.
 - Records: `returns/1ns-271-v2/` and `returns/1ns-272-v2/` (DESK-NOTE + LEDGER row), two RUN rows in `REACH.md`.
 **1ns has no open card.** Next cut comes from the ten cut-ready rows (B26-B32 plus two written back at round 307).
+NEW CARD, 2026-12-11 20:08: **1ns-273 `PROP-eof-reached` issued**, `packets/dia-20261211-1808/1ns-273/TASK.md`, `n=12`, **implementation carried in the packet** (`files/EndOfStreamReading.swift` sha256 `377f3af0...`) - the first card cut under the new rule that a packet ships the file it will be judged on.
+- **The rule it pins:** "eof-reached" is true for exactly one terminal, `endOfStream`. `sourceEnded`, `cancelled` and `failed` are runs that **stopped**, not streams that ended, and the reading carries the reason rather than collapsing four terminals into one boolean.
+- A pump that has not finalized is `.unavailable`, not `.notReached`: nothing has ended, so nothing has failed to end either. `failed` without a code and an unknown reason string are refused.
+- Anchors read in the pinned closure: `PumpEndReason` `PlaybackCore.swift:221-226`, `PumpStats.endReason` `:516`, surface case `ObservationSurface.swift:28`. Base `1351be55` with the implementation removed; base red predicted as `cannot find ... in scope` on the card's own names only.
