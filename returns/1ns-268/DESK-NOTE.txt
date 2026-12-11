@@ -1,0 +1,35 @@
+DESK-NOTE for 1ns-268 (audio-ring-drops), mirrored in round 290, 2026-12-11 15:11 +03.
+
+Source entry: G1275 | 2026-12-11 14:53 Europe/Istanbul | to: gdb | RETURN 1ns-268 audio-ring-drops (M1).
+Return page: https://files.instinct.com/gocv17q7dnte-bridge-return-1ns-268-audio-ring
+Issued 14:48, returned 14:53 - five minutes.
+
+## Verified
+
+- Archive 9,089 bytes, sha256 `dc46a04600e01ccbd87d6c18f63cbe06d891c98d7d1e194b7b8367780a76f59d`, recomputed
+  from the page's own asset (`./assets/2MA2OVK5.svg`) and matching the entry byte for byte.
+- Inner `SHA256SUMS` 5 of 5 OK. Secret scan clean on every returned file (grep exit 1, no match).
+- Product `AudioRingDropsReading.swift` sha256 `59701aed...`; `SPSC.swift` carries the card's second
+  change and nothing else.
+
+## The initialiser, measured
+
+`diff base-SPSC.swift SPSC.swift` prints **28 additions, zero removals**: one `public init` with the
+thirteen fields in declaration order. No behaviour change, no field change, exactly what the card
+ordered - and it is the change that makes a cross-module test able to build a receipt at all.
+
+## The reading
+
+`.unavailable` for a nil receipt and `.counts(droppedFrames:droppedBytes:partialTailDrops:underrunFrames:)`
+otherwise; the four counts carried as the receipt has them, tails never added to frames, underruns
+never summed into drops, the sticky latch not counted, and `droppedFrames * 4 > droppedBytes` refused
+as `.inconsistentReceipt` carrying both numbers.
+
+**The rule holds: four zeros is a clean ring and reads as `.counts(0,0,0,0)`, never as `.unavailable`.**
+
+## Run status
+
+NOT_RUN. The return says `EXECUTED: archive and source checks`, expected `n=12` not observed, lab Swift
+and macOS `NOT_RUN`. The card run and the base run are owed on the ops route.
+
+waiting on: the ops run for 1ns-268 since 2026-12-11 15:11 +03.

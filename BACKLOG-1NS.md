@@ -470,3 +470,24 @@ Rank 12 (`1ns-B22 registry-retained`, OBS-P03) is cut as **1ns-269** at `packets
 **A one-minute race on the anchor path, recorded rather than smoothed over.** At 14:51 the session file was not yet in the `0040` export - that export carried only `GorAVPlaybackCore` and `GorAVMetalPresenter` - and at 14:52 it was: it landed at `1d2a6579`, 2,789 lines, sha256 `813693cc...`, **byte-identical to the three `dia-20261210-1150` copies the desk had already read**. So the architect's figure and the desk's read agree, and the card pins `seekPrerollSkipped: Int?` at `:221` in both copies, one line off the table's `:222`. The session file is not part of the card's build: it is `GorAVEmbeddedShell`, outside the `GorAVPlaybackCore` closure, so it is referenced by path and sha rather than carried.
 
 **Cut-ready after this cut: none.** All ten 1ns backlog rows are now consumed or dropped, and the honest next source is the wider export, not a row invented to keep the count.
+
+## Refill 2026-12-11 15:11 (round 290): ten ranked rows, every one a reader the surface does not have
+
+**The queue is refilled to ten in the same round it was reported empty, and the rows are real: each one is an `ObservationProperty` case that exists at `ObservationSurface.swift:25-44` and that nothing reads.** The family is the one 1ns-266, 267, 268, 269 and 270 each took one member of; the export carries twenty cases and the readers cover five of them, so the gap is fifteen and this list takes ten.
+
+| Rank | Card | Case and line | The one behaviour it pins | File |
+| --- | --- | --- | --- | --- |
+| 1 | 1ns-B23 `PROP-time-pos` | `timePos` `:25` | a negative or non-finite position is refused and a never-published one is `.unavailable`; a position of exactly zero is a **value** (the file is at its start), never an absence | `ObservationSurface.swift` |
+| 2 | 1ns-B24 `PROP-duration` | `duration` `:26` | a duration of zero is a value (a zero-length stream), a negative or non-finite one is refused, and "not yet known" is `.unavailable` - the three are different answers | same |
+| 3 | 1ns-B25 `PROP-pause` | `pause` `:27` | a bool is the only accepted shape and `false` is a value, not an absence; a string, int or dict is refused as the wrong shape rather than coerced | same |
+| 4 | 1ns-B26 `PROP-eof-reached` | `eofReached` `:28` | the same bool rule on the end-of-file flag, with `false` distinguished from `.unavailable` so a reader cannot confuse "not at EOF" with "no answer" | same |
+| 5 | 1ns-B27 `PROP-idle-active` | `idleActive` `:29` | the same bool rule on the idle flag, and the case is named for the state it reports, not for the player's lifecycle | same |
+| 6 | 1ns-B28 `PROP-metadata` | `metadata` `:30` | a `stringDict` is carried key for key; **an absent key is absent, never an empty string**, and an empty dict is a value (no metadata), not an absence | same |
+| 7 | 1ns-B29 `PROP-media-title` | `mediaTitle` `:31` | an empty title is a value and not `.unavailable`, because a file can carry an empty title and that is a fact about the file | same |
+| 8 | 1ns-B30 `PROP-width` | `width` `:33` | a coded width of zero or below is refused rather than reported, and `.unavailable` means "no video stream yet", never "width unknown, assume zero" | same |
+| 9 | 1ns-B31 `PROP-height` | `height` `:34` | the same rule on the coded height, kept as its own card so the two cannot be collapsed into one reader that reports one and guesses the other | same |
+| 10 | 1ns-B32 `PROP-hwdec-current` | `hwdecCurrent` `:41` | mpv's `no` means hardware decoding is **off**, which is a fact and not an absence, and it must not be read as `.unavailable` or as a decoder name | same |
+
+**Every row is the same 2-4 hour shape** the last five cards ran: one new file, one typed reading, one refusal set, a counting runner of ten to thirteen checks, base pristine `1351be55`, the gor call-site NOT_RUN on macOS. **No row needs a visibility change and no row needs a file outside the export** - the anchors are all in `ObservationSurface.swift`, which the desk holds at sha256 `0c7a3bec`.
+
+**Count after this refill: 1ns 10 cut-ready (B23-B32), in2 9 cut-ready (192-200).** Block D is met on the 1ns queue again, and the next five rows beyond these ten are the surface's remaining unread cases (`videoParams`, `dwidth`, `dheight`, `frameDropCount`, `volume`), so the list can be refilled a second time without leaving the export.

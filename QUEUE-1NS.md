@@ -1306,3 +1306,15 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **Cut-ready after this cut: none.** All ten 1ns rows are consumed or dropped. That is stated rather than filled: the honest next source is the wider export the architect is assembling, not a row invented to keep a count.
 
 **Card state:** 1ns open are 265, 266, 267 (returned, three runs owed in that order), 268, 269 and 270 (issued) plus the five held M2 cards; five closed run-proven. in2 unchanged: 185-190 plus in2-191, nine cut-ready.
+
+## Round 290, 2026-12-11 15:11 +03: three returns mirrored, and the 1ns backlog is refilled to ten in the same round it was reported empty
+
+**Three returns arrived together and all three are mirrored**: **1ns-268** (G1275, 14:53), **1ns-269** (G1276, 14:57) and **1ns-270** (G1277, 14:57). Archives verified against the page's own assets - 9,089 B `dc46a046...`, 9,972 B `52d4cbfc...`, 4,859 B `a2980228...` - inner sums 5/5, 4/4, 4/4 OK, secret scan clean on every returned file.
+
+**What each one measured:** 268's public `PCMRingReceipt` init is **28 additions and zero removals by `diff`**, no behaviour change, and it is what lets a cross-module test build a receipt at all. 269's file contains **no absence case anywhere**, which was its rule, with one deterministic refusal. 270 implements the architect's ruling literally and keeps **S8 (namespaces disjoint) and S9 (mpv surface still twenty cases)**, the two guards the architect asked to stay.
+
+**One honest note on the scan:** in 269 the base file `base-LifetimeRegistry.swift` trips the desk's pattern on thirteen lines, every one of them the product's own `RegistrationToken` vocabulary. The returned files are clean, and the note says which way the scan went rather than only that it was clean.
+
+**The backlog is refilled to ten in this round** (`BACKLOG-1NS.md`, refill section): **B23-B32**, every row an `ObservationProperty` case that exists and nothing reads - `time-pos`, `duration`, `pause`, `eof-reached`, `idle-active`, `metadata`, `media-title`, `width`, `height`, `hwdec-current` - each with the file and the one behaviour it pins. The family is the one the last five cards each took a member of: the surface carries twenty cases and the readers cover five, so the gap is fifteen and the list takes ten, with the remaining five named as the next pull. **Every row is the same 2-4 hour shape, base pristine `1351be55`, no visibility change and no file outside the export.**
+
+**Card state:** 1ns open are 265, 266, 267, 268, 269 and 270 - **all six returned, six runs owed on the ops route in order** - plus the five held M2 cards; five closed run-proven; **cut-ready rows ten (B23-B32)**. in2 unchanged: 185-190 plus in2-191, nine cut-ready (192-200), and the desk cuts those next.

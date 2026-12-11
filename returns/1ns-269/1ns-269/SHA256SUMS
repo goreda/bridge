@@ -1,0 +1,4 @@
+1fccc2a0f9a4a8862dfd974068a38cc6889772f86973430ba61b2d91f2e8dfc6  ./README.md
+af63ae2ca421031a62cf3e0753d84564525b27e0279e4a041f4a05b2ccb98de6  ./REGISTRY-tests.swift
+6520f4b791c7cf1a2e7726df287dcb0fbf71eaa0ce89c95a0b87f971d07223df  ./RegistryRetainedCounts.swift
+e1845d11d671ff83daa627a499c3db6294c35bd7d2fbaca1cf0641ef4d5d575d  ./base-LifetimeRegistry.swift
