@@ -625,3 +625,15 @@ waiting on: the desk's packets for B26-B32 plus ranks 11 and 12, 2026-12-11 19:3
 **Row written back (rank 20):** the same pattern in the **grain** section (`applyGrain`), where `size_base`, `amount`, `fps`, `hue` and `source_h` still pass `fallback: 0` and the grain line prints `base size: 0.00` for a panel that measured nothing.
 
 **Cut-ready after this cut: ten** - B28 `metadata`, B29 `media-title`, B30 `width`, B31 `height`, rank 13 (refusal counters), rank 17 (volume), rank 20 (grain panel), and the rest. B24 `duration` stays held; `metadata`/`media-title` still have no carrier found.
+
+## Cut 2026-12-11 22:54 (round 324): rank 20 cut, compile-checked before the cut
+
+**1ns-283 is cut** at `packets/dia-20261211-2252/` (`n=11`), the third card in the call-site family: eight `applyGrain` cells stop fabricating zeros and the grain size line stops printing `base size: manual (0.00)` for a panel that measured nothing. Base = gorav `1351be55` with **281 and 282 applied** (`d3328a0d…`).
+
+**The rule it pins, in both directions:** a measured cell is empty when it was not measured, and **a default is not an absence** - `size_trim` keeps `.num(..., 1)` because `1` there is the model's neutral multiplier, a chosen default rather than a reading, and the test pins that difference (S10).
+
+**Compile-checked before the cut:** ops ran the recipe by hand and with `tools/check-card-compile.sh`, both printing `CARD_COMPILE_OK GorAVPlaybackCore ALL_CHECKS_PASS n=11`, zero diagnostics.
+
+**Row written back (rank 21):** the **chrome** section - `applyChrome` still builds its numbers with `fallback: 0`, and the same `n(...)`-with-default reads them, so the chrome panel reports measured zeros for an unmeasured subsystem.
+
+**Cut-ready after this cut: ten** - B28 `metadata`, B29 `media-title`, B30 `width`, B31 `height`, rank 13 (refusal counters), rank 17 (volume), rank 21 (chrome panel), and the rest. B24 `duration` stays held; `metadata`/`media-title` still have no carrier found.

@@ -1592,3 +1592,15 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **Pages read at 22:33 (direct HTTP, both 200):** 1ns unchanged - newest `G1279`, sha256 `d2bca6bc...`; in2 unchanged - newest `H-0978`, sha256 `b46166e0...`, 191-194 zero. Nothing to mirror.
 
 **Card state:** 1ns open is **1ns-282 only**; 275 to 281 closed RUN-PROVEN. Cut-ready: ten.
+
+## Round 324, 2026-12-11 22:54 +03: 1ns-283 cut, third card in the call-site family
+
+**`1ns-283` issued** at `packets/dia-20261211-2252/`, `n=11`, base = `1351be55` + 281 + 282 (`d3328a0d…`): eight `applyGrain` cells become `.optNum(..., nil)` and the grain size line prints `n/a` instead of `0.00`. **`size_trim` is deliberately untouched** - its `1` is a chosen default, not a reading, and the test pins that a default is not an absence.
+
+**Compile check:** ops ran it twice - by hand and with `tools/check-card-compile.sh` - both `CARD_COMPILE_OK GorAVPlaybackCore ALL_CHECKS_PASS n=11`, zero diagnostics. **From now on the compile check is run through the tool, not by hand**, because the `SWIFTC` variable is a trap in the hand-run form.
+
+**Delivery row:** `files/DELIVERY-ROW.tsv` for the lab's `delivery.tsv`.
+
+**Pages read at 22:51 (direct HTTP, both 200):** 1ns unchanged - newest `G1279` (17:04), sha256 `d2bca6bc...`; in2 unchanged - newest `H-0978` (00:27), sha256 `b46166e0...`, 191-194 zero. Nothing to mirror.
+
+**Card state:** 1ns open is **1ns-283 only**; 275 to 282 closed. Cut-ready: ten.

@@ -437,3 +437,7 @@ NEW CARD, 2026-12-11 22:38: **1ns-282 issued** (the HDR panel stops reporting nu
 - **The rule:** a number the model does not have is not zero, and a zone guessed from a missing number is not a zone. Ten `applyPhoton` cells become `.optNum(..., nil)`; `numText` renders `n/a`; `hdrZone` returns `unknown` unless the value and both thresholds are present; a **measured zero still renders `0.00`**.
 - **Compile-checked before the cut:** all three modules rc 0, test compile rc 0, `ALL_CHECKS_PASS n=11`, patched `d3328a0d…`.
 - **Delivery rows:** `files/DELIVERY-ROW.tsv` has the rows for 281 and 282 for your `delivery.tsv`.
+NEW CARD, 2026-12-11 22:54: **1ns-283 issued** (the grain panel stops reporting numbers it never measured), `packets/dia-20261211-2252/1ns-283/TASK.md`, `n=11`. **Base = `1351be55` with 1ns-281 and 1ns-282 applied** (`d3328a0d…`).
+- Eight `applyGrain` cells become `.optNum(..., nil)`; the grain size line renders through `numText`, so an unmeasured size reads `base size: manual (n/a)` instead of `(0.00)`.
+- **`size_trim` is not touched:** its `1` is the model's neutral multiplier, a default and not a reading, and the test pins that a default is not an absence.
+- Compile-checked before the cut: `CARD_COMPILE_OK GorAVPlaybackCore ALL_CHECKS_PASS n=11`. Delivery row in `files/DELIVERY-ROW.tsv`.

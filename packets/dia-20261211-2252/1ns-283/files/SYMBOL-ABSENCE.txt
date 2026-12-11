@@ -1,0 +1,22 @@
+Pre-cut check run by the desk on the pinned closure the desk holds at
+snapshots/main-bytes/gorav-1351be55-modules/ (143 .swift files under Sources/, gorav 1351be55).
+
+**Measured over:** those 143 files, and nothing else.
+**NOT measured:** `Sources/GorAVEmbeddedShell`, `Sources/GorAVMacShell`, the Metal presenter, the test targets,
+and every other file of the gorav tree the desk does not hold.
+
+## The call site, read at the 282 baseline
+
+$ grep -n '"amount": .num\|"fps": .num\|"size_base": .num\|"hue": .num\|"source_h": .num\|"output_h": .num\|"coefficient": .num\|"strength_base": .num' Sources/GorAVPlaybackCore/HUDStateModel.swift
+191-202: the eight measured cells, each `.num(num(..., fallback: 0)!)` at the baseline
+
+$ grep -n 'base size: manual' Sources/GorAVPlaybackCore/HUDStateModel.swift
+537:                sizeLine = String(format: "base size: manual (%.2f)", sizeBase)
+
+$ grep -n '"size_trim"' Sources/GorAVPlaybackCore/HUDStateModel.swift
+204:            "size_trim": .num(num("grain.size_trim", s["size_trim_str"], 0, 100, 1)!),
+
+`size_trim`'s fallback is `1`, not `0`: that is the model's neutral multiplier, a chosen default rather than a
+reading, and this card leaves it alone - the test pins that a default is not an absence.
+
+Reference file sha: HUDStateModel.swift at the 282 baseline d3328a0d7fe5f3e8cc1e88e32a7471e54d26c90548644e7ec52647c22b32eec7.

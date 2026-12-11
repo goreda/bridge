@@ -1,0 +1,1 @@
+1ns-283	Sources/GorAVPlaybackCore/HUDStateModel.swift	100984991f2f9804bcc427a58e689bbc0fc863adc8dfcb7ecff35f32854c7b7c	product-patch	call site: HUDStateModel.swift:191-202 (producer) and the grain size line (consumer); CARD_COMPILE_OK GorAVPlaybackCore ALL_CHECKS_PASS n=11
