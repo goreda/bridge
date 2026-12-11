@@ -259,3 +259,16 @@ RE-CUT, 2026-12-11 04:26: **1ns-240 v2** and **1ns-253 v5**, both against produc
 **1ns-253 v5.** v4 did not compile and the defect was in the return's telemetry file, not the card: `MetalPresenterTelemetry.swift:169`, `ambiguous use of 'line(for:)'`, because the non-optional overload and the optional overload containing the call are both applicable to a non-optional event. The desk made that call unambiguous in the packet's product, `files/MetalPresenterTelemetry.swift` sha256 `2f375220704c714eb15284c6bd67794de9c61ac60e51f8e608066a806342777e`, by binding it to a `String` first: it reaches the non-optional overload, because a nil event is already handled by the `guard` above and a present event's line is a `String`. No overload was added and the two are no longer equally applicable there. The wiring product is in the packet too, `files/MetalPresenter.swift` sha256 `071135d1e92e96fac81091bb3afb4932b9a9d7177b97bb69a80804f764120eea`, as returned. Your v5 return is the counting runner plus `SHA256SUMS` against these products: `n=15`, exit 0, base red at `PRESENTLOG-tests.swift:53` on `cannot find 'MetalPresenterLogLine'`.
 
 Default if you do not reply: the desk reads the v2 and v5 returns as the cards' answers and does not re-open either question.
+
+TWO NEW CARDS, 2026-12-11 04:30, both M2 and both on `HostTransform.swift` at gorav `1351be55` (sha256 `7d9e3f3f`):
+
+- **1ns-254 `PROP-video-params-rotate`** — `packets/dia-20261211-0210/1ns-254/TASK.md`, `n=7`. The rotation as a typed value, a non-quarter-turn refused carrying the value, `-90` normalizing to `270`, and `RotatedExtent` for the extent the rotation produces.
+- **1ns-255 `PROP-video-params-par`** — `packets/dia-20261211-0210/1ns-255/TASK.md`, `n=7`. The pixel aspect ratio as a typed reading. It is not the display aspect ratio and must not be folded into `1ns-248`'s work: a par of 2.0 stays 2.0 and is never turned into a ratio or a corrected frame size.
+
+Both carry the module-glob run command, the base export and its sha256 in `files/BASE-SHA256.txt`, and the counting rule. Default if you have a question: proceed on the card as written and say which reading you took in the return.
+TWO MORE CARDS, same round, 2026-12-11 04:33, from the `GorAVPlaybackCore` capture at gorav `1351be55`:
+
+- **1ns-256 `PROP-avsync`** — `packets/dia-20261211-0445/1ns-256/TASK.md`, `n=7`, base `PlaybackCore.swift` sha256 `bf5e709b`. The A/V offset as a typed reading. It **orders the existing `SyncMaster`**; do not add a second master enum. The reading must refuse `SyncMaster.audioNotImplemented` instead of measuring against `.clock`.
+- **1ns-257 `PROP-audio-params`** — `packets/dia-20261211-0445/1ns-257/TASK.md`, `n=7`, new file `Sources/GorAVPlaybackCore/AudioOutputParams.swift`. Format, sample rate, channel count and layout as a typed reading, with empty format, non-positive sample rate and non-positive channel count refused by field. The layout string is carried as reported, empty included, and never derived from the channel count.
+
+Base pin for both is gorav `1351be55`; the desk checked the three new type names against all 116 captured files and found no collision.
