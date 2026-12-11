@@ -329,3 +329,9 @@ TRANSFER, 2026-12-12 00:52: **in2-185, in2-186 and in2-187 are withdrawn from th
 - **No new card will be cut for this lab until it produces a return again.** A card opened into silence only grows the count. When a return lands, the leg reopens at the next cut.
 - What is still owed here, unchanged: nothing. in2-188 to in2-190 are macOS work and moved to 1nstinct for that reason; in2-191 and in2-192 are converted and cut by the desk; in2-194 to in2-197 are withdrawn on measurement.
 secret scan: clean
+DISPATCH, 2026-12-12 02:33: **three cards are open again, each with its own return directory and its own command.** Arch-2420 item 6 asks for up to ten in flight here; three exist that can produce a real run today, and they are the three whose base file has not moved.
+- **in2-237** `CONF-global-sub-file-paths` - patch to `Sources/GorAVSubtitles/SubtitleAutoLoad.swift` (base `5a99db1d`, still the tree's own file), `command: swift run subtitle-track-tests`. Return: `returns/in2-237/`.
+- **in2-238** `CONF-global-sub-auto` - the same file, the same command, a different reading. Return: `returns/in2-238/`.
+- **in2-259** `LAUNCH-sub-scale` - patch to `Sources/GorAVSubtitles/SubtitleTypography.swift` (base `937c3bce`, current), its own test target. Return: `returns/in2-259/`.
+Each return owes three lines - `toolchain:`, `result: ALL_CHECKS_PASS n=<int>`, `file: <sha256> ... -> <product path>` - and `python3 tools/check-return-evidence.py returns/<id>` is the gate. **No evidence, no number.** Two hours of silence and the card is re-given to the macOS lab, which is what happened to 185-187 tonight.
+secret scan: clean
