@@ -27,23 +27,29 @@ Return page: https://files.instinct.com/gagfn64mmzeb-bridge-return-1ns-262-volum
   `.clamped(to: maximum)` above it, carrying the value the player would actually use.
 - `EmbeddedVolumeState` is untouched, as the card ordered.
 
-## Run status: NOT_RUN in the lab, and the count is 11
+## Run status: RUN-PROVEN on Linux Swift 6.0.3, and the count is 11
 
-Eleven executing top-level `check(...)` statements plus the runner's own helper, so the count
-is eleven and the expected line is `ALL_CHECKS_PASS n=11`. The lab reports no Swift toolchain,
-so this is `NOT_RUN` with the count derived and **not observed**; the zero-check guard is
-present (an explicit `n=0` exit 1).
+Inherited from the seat that ran it, via main at 13:01 (rule 28). The desk compiled nothing.
+Seat: ops, Swift 6.0.3, closure gorav `1351be55`, four modules.
 
-**Owed: a Linux Swift 6.0.3 run of `VOLMAX-tests.swift` over the 146-file closure at
-`1351be55`**, on the ops route that ran 1ns-260 and 1ns-261. Until it exists this card is
-mirrored and verified, not run-proven. The base red is predicted on the two called symbols only
-(`volumeCeiling`, `volumeAgainstCeiling`), per the correction the desk carried into this card
-after 1ns-261.
+- **card run: exit 0, `ALL_CHECKS_PASS n=11`**, four modules rc 0, runner build rc 0.
+- **base run: four modules rc 0, runner build rc 1**, first error verbatim
+  `VOLMAX-tests.swift:17:15: error: cannot find 'volumeCeiling' in scope`; the only missing
+  names are `volumeCeiling` 16 times and `volumeAgainstCeiling` 6 times, no other name; **no
+  base binary produced**.
+- **The 1ns-261 correction held, measured rather than assumed:** zero error lines carry a type
+  name - `VolumeCeiling`, `VolumeCeilingRefusal` and `VolumeAgainstCeiling` appear in none of
+  them - which is what the card predicted after 1ns-261's four-name prediction was corrected.
+  The desk now has one card where the four-name shape was wrong and one where the two-name
+  shape was right.
+- Eleven was derived before the run from eleven executing `check(...)` statements plus the
+  runner's helper, and the run printed eleven; nothing was adjusted afterwards.
+- The zero-check guard is present and refuses a hollow green (explicit `n=0` exit 1).
 
 ## What this return does not deliver, in its own words
 
 Observation registration and the gor shell call site are outside this delivery and the return
 says so. The desk does not count them as done.
 
-waiting on: a Linux Swift 6.0.3 run of `VOLMAX-tests.swift` over the 146-file closure at
-1351be55, since 2026-12-11 12:58 +03.
+waiting on: the registration leg and the gor shell call site, which this card excluded and this
+return does not claim; both are a follow-up row the desk has not cut.
