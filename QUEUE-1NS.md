@@ -1100,3 +1100,13 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **What remains open on this row is not the run:** registration and the gor shell call site, excluded by the card and not claimed by the return.
 
 **Card state:** three PROP readings closed run-proven (260, 261, 262). 1ns open: the five held M2 cards; cut-ready rows behind them seven (B14-B20). in2 unchanged: six open, ten cut-ready.
+
+## Round 272, 2026-12-11 13:14 +03: B14 cut as 1ns-263 PROP-current-window-scale
+
+**Rank 10 of the refill is a packet now:** `packets/dia-20261211-1314/1ns-263/TASK.md`, M1, `n=10`. The window scale as a typed reading with the module's own `WindowFrame` (at `WindowModePlan.swift:10`, initialiser `:15`) carried beside it in `ScaledWindowFrame`, so the number a shell gets is a number it can act on. Absent scale is `.unavailable` and never zero; zero, negative and non-finite refused; a refused scale refuses the pair and never drops the frame silently. The export carries no scale at all (`grep` over 125 files returns 0), and the frame type is ordered rather than duplicated.
+
+**The prediction shape is the confirmed one:** called symbols only, with the reason stated in the card, per 1ns-262.
+
+**No new entry this round:** the 1ns bundle moved to 14,454,992 B (sha256 prefix `0ab70d96`) on one label edit - `G1268` now carries "ops counted green n=11 (round 271)". That is the lab recording the desk's receipt, not a return, and nothing was mirrored from it. in2 unchanged at 49,790,072 B, newest `H-0978 | 00:27`.
+
+**Card state:** 1ns open are 1ns-263 plus the five held M2 cards; three PROP readings closed run-proven; cut-ready rows behind them six (B15-B20). in2 unchanged: six open, ten cut-ready.
