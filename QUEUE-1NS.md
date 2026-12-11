@@ -1064,3 +1064,15 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **What remains open on this row is not the run:** registration and the gor shell call site, excluded by the card and not claimed by the return.
 
 **Card state:** both PROP readings (1ns-260, 1ns-261) are closed run-proven. 1ns open: the five held M2 cards; cut-ready rows behind them eight (B13-B20). in2 unchanged: six open, ten cut-ready.
+
+## Round 269, 2026-12-11 12:43 +03: B13 cut as 1ns-262 PROP-volume-max, with the 261 lesson carried into the card
+
+**Rank 9 of the refill is a packet now:** `packets/dia-20261211-1242/1ns-262/TASK.md`, M1, `n=11`. The volume ceiling as a typed reading beside `volume` at `ObservationSurface.swift:42`, which the surface carries alone, with `EmbeddedVolumeState` holding session volume and mute and no ceiling at all. Two refusals carry it: an absent ceiling is `.unavailable` and never a ceiling of zero (a zero ceiling clamps every volume to silence), and a volume above the ceiling is `.clamped(to:)` rather than silently accepted.
+
+**The 1ns-261 correction is inside the card, not only in this note:** the packet's predicted base red names the two called symbols (`volumeCeiling`, `volumeAgainstCeiling`) and says in terms why the type names will not appear - a test source comparing against `.success(...)` literals names no type. That is the round-268 lesson applied where it will be read: in the next card, by the lab.
+
+**Issued the same round** in `INBOX-1NS.md`.
+
+**Both lab pages read this round, and two label changes with no new entry:** the 1ns bundle moved to 14,453,864 B (sha256 prefix `af3134c7`) with **no new entry**; `G1267`'s label now carries "ops counted green n=10 (round 268)", the lab recording the desk's receipt, and an old entry `G0528` was retitled from "W0258 and W0260 separate blind freezes" to "W0258 supplementary blind rounding probes". The desk mirrors returns, not titles: neither label change is a return, nothing was mirrored from them, and the desk's own record of what it read stands as written. in2 unchanged at 49,790,072 B, newest `H-0978 | 00:27`.
+
+**Card state:** 1ns open are 1ns-262 plus the five held M2 cards; both PROP readings are closed run-proven; cut-ready rows behind them seven (B14-B20). in2 unchanged: six open, ten cut-ready.
