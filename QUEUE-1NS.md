@@ -1389,3 +1389,14 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **B24 `duration` is held, not cut**: the closure has a frame duration and an HLS prepare duration and no media duration, so the row is named as held instead of pinned to a carrier that does not exist. Two rows were written back (rank 11 `eof-reached` on `PumpEndReason`, rank 12 the pace anchor as a product-native reading), so the backlog is ten again.
 
 **Page state:** both pages returned **429** this round on direct HTTP and the DOM fallback returned empty frames, so neither was read; last good read is round 306 at 19:10.
+
+## Round 308, 2026-12-11 19:58 +03: 271 and 272 re-cut as v2 with their implementations, and the 272 test defect corrected
+
+**Two defects in the v1 packets, both the desk's, and both fixed in the packet rather than in the product.**
+
+1. **No implementation was carried.** 271 and 272 shipped a `Required surface` and the tests, and no product file; the ops seat wrote both files from the spec and the checks passed first try. That proves the spec is sharp and proves nothing about a product surface the desk never carried. Both are re-cut at `packets/dia-20261211-1800/` with the implementation inside: `1ns-271-v2/files/TimePosReading.swift` `6cdd360d...` and `1ns-272-v2/files/PauseReading.swift` `b86b3a1b...`. **The v1 runs are recorded as `SPEC-RUN`, not `RUN-PROVEN`** - the file that ran was written by the runner.
+2. **272's S6 could never pass, and was made to pass in the wrong place.** It compared `.failure(.nonFiniteWall(reported: .nan))` by **equality**; NaN is unequal to itself, so the check was impossible - and it went green because `PauseRefusal` was given a `==` that treats NaNs as equal. That is bending the product to pass a test. The corrected test asserts the **case** and then `reported.isNaN`, and the product carries no custom `==`. **The NaN-squashing `==` is to be removed.**
+
+**Both rules are now standing** in `docs/bridge/DESK-RULES.md` rule 40: a packet carries its implementation and a packet without one yields `SPEC-RUN`; and no check compares a NaN-carrying payload by equality.
+
+**What the v1 runs did establish, and it is kept:** the rules themselves held - an absent position reads `.none` and not `.double(0)`, a foreign generation is refused without touching the tracker, absent pause is `.unavailable` and not `.playing`, and `isPaused` with a zero count is refused rather than repaired.
