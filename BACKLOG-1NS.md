@@ -432,3 +432,13 @@ A card cut from this list carries the line read at cut, never the line the table
 **Also recorded, because it limits what the desk can claim:** the table's absence line for these rows rests on `FFmpegSoftwareDecoder.swift` (3115 lines) and `MediaInventory.swift` (245), and **neither file is in the 119-file export**. That the demuxer stream rate is not carried is therefore inherited from the architect table; the desk's own check is narrower and says so - no reader for the property exists in the export.
 
 **Cut-ready after this cut: five (B18-B22).**
+
+## State 2026-12-11 14:21 (round 285): B18 and B19 are cut as one card, and the count's zero is pinned as a value
+
+Ranks 8 and 9 (`1ns-B18` `PROP-estimated-vf-fps`, `1ns-B19` `PROP-decoder-frame-drop-count`) are cut as **one card, 1ns-267** at `packets/dia-20261211-1421/1ns-267/TASK.md` (M1, `n=15`). The merge is the C rule applied to rows that land in one reader: both are typed-unavailable surface rows with no source behind them, both read off an `ObservationValue`, and both extend the file 1ns-266 already wrote. Cutting them as two more copy-of-266 cards would have been padding.
+
+**The rule the card pins, and it is the reason the merge is honest rather than convenient:** a rate of zero is refused and a count of zero is a value. A zero drop count is what a healthy decoder reports; a zero rate describes no frames. Treating them alike would report a healthy decoder as an error or a stalled source as measured.
+
+The card also carries the anti-drift assertion (S15: both rate readers agree on ten shapes) and the base rule from rule 39 stated in the form that matters here - **no name that already exists at the base may appear in the base red**, so `ContainerFpsReading`/`ContainerFpsRefusal` appearing missing means the base was built wrong.
+
+**Cut-ready after this cut: three (B20, B21, B22).**

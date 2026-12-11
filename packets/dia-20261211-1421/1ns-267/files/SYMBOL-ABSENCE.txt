@@ -1,0 +1,26 @@
+Pre-cut check run by the desk on the wider export at
+packets/dia-20261211-0040/gorav-5d90e4a7-playback-render/ (119 .swift files, gorav main 5d90e4a7).
+
+$ grep -rn --include="*.swift" -E "estimatedVfFpsReading|EstimatedVfFpsReading|decoderFrameDropCountReading|FrameDropCountReading|FrameDropCountRefusal" . | wc -l
+0
+
+$ grep -n "estimatedVfFps\|decoderFrameDropCount\|frameDropCount" Sources/GorAVPlaybackCore/ObservationSurface.swift
+38:    case estimatedVfFps = "estimated-vf-fps"
+39:    case frameDropCount = "frame-drop-count"
+40:    case decoderFrameDropCount = "decoder-frame-drop-count"
+
+Both surface cases exist and nothing reads either. **The architect table's lines for these two rows are
+one and two lines short** - it names :37 for estimatedVfFps (that is `containerFps`) and :38 for
+decoderFrameDropCount (that is `estimatedVfFps`); the corrected lines are above, and the drift is
+recorded in BACKLOG-1NS.md since round 281.
+
+$ grep -rn --include="*.swift" -E "PumpStats|dropped" Sources/GorAVPlaybackCore/PlaybackCore.swift | wc -l
+several  - the pump counts shown, dropped and waits exist (PumpStats at :490 per the architect table),
+           and the table's own note for OBS-F08 says the pump count is NOT the decoder count. This card
+           does not read PumpStats: the decoder-level counter has no source in the export, so the
+           reading stays .unavailable until one exists.
+
+**What this export cannot check, stated rather than assumed:** that the demuxer carries no rate and that
+the decoder carries no drop counter are both INHERITED from the architect table (its absence line rests
+on FFmpegSoftwareDecoder.swift and MediaInventory.swift, neither of which is in this 119-file export).
+The desk's own check is narrower and says so: no reader exists for either property in this export.
