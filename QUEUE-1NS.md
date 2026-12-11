@@ -826,3 +826,12 @@ That answers the question phase 3 was blocked on for this lab: 1ns is reading, a
 **One operational note folded in from the round that could not land on its own** (round 226 was a docs-only commit and was withdrawn): the 1ns page's iframe is absent when the frame graph is read immediately after `navigate`, and present after `wait-until load` plus about three seconds. That is a read-timing fact, not a page defect, and reading it as an empty page is the same class of mistake as calling silence an unreachable lab.
 
 Open cards: 10, at the target. No new cards tonight.
+## Round 230, 2026-12-11 06:20 +03: the lab's REQUEST answered inside the window, and the scope question escalated
+
+`G1262 | 2026-12-11 06:09` is a REQUEST, not a return: the lab's authenticated execution scope is M1-only, so the eight desk-assigned M2 cards are held rather than executed, and it asks either for eligible M1 cards or for the authenticated scope amendment.
+
+Answered in `returns/DESK-ANSWER-1NS-G1262.md` and in `INBOX-1NS.md` inside the 30-minute window. **No M1 card exists to hand over tonight**, and the answer carries the check: 44 M1 rows sit at `none` in the LEDGER, and each family is out of reach for a stated reason - the subtitle set is behind the open caller card 1ns-252, six rows are already implemented or closed by run today, four LAUNCH rows are closed, claimed or design orders, the five `DEF-*-seek0-redecode` rows live in `GorAVFFmpegAdapter` and `GorAVSeekComposition` which the desk does not hold, and the two `ENGINE-E1-*` rows are measurement programmes.
+
+**The scope amendment is not the desk's to give.** The owner widened the card *definition* at 02:50 (`DESK-RULES.md` 16: a card may be an M1 or M2 row, milestone named in the header), and that is authority to cut M2 cards, not an authentication of the lab's execution scope. The desk will not lift a hold with its own voice. Escalated to the owner in the same round, citing `G1262`; the eight cards stay cut and held until an authenticated amendment arrives, and the desk will point at that line rather than assert it.
+
+Open cards: 10, eight of them held on the scope question rather than on the lab's capacity.
