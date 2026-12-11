@@ -1088,3 +1088,15 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **Run status: NOT_RUN, count derived at n=11.** **Owed: the Linux Swift 6.0.3 run on the ops route that ran 1ns-260 and 1ns-261.**
 
 **Card state:** 1ns open are 1ns-262 (awaiting its run) plus the five held M2 cards; three PROP readings closed or awaiting run; cut-ready rows behind them seven (B14-B20). in2 unchanged: six open, ten cut-ready.
+
+## Round 271, 2026-12-11 13:01 +03: 1ns-262 closed run-proven, and the 261 correction is confirmed by measurement
+
+**The run came back on the same ops route**, inherited via main at 13:01 (rule 28; the desk compiled nothing): four modules rc 0, runner build rc 0, **card run exit 0 with `ALL_CHECKS_PASS n=11`**; base run four modules rc 0, runner build rc 1, first error verbatim `VOLMAX-tests.swift:17:15: error: cannot find 'volumeCeiling' in scope`, **no base binary**.
+
+**The correction made after 1ns-261 is now measured, not assumed.** The only missing names in the base run are `volumeCeiling` (16 times) and `volumeAgainstCeiling` (6 times), no other name, and **zero error lines carry a type name** - `VolumeCeiling`, `VolumeCeilingRefusal` and `VolumeAgainstCeiling` appear in none. That is exactly what the card predicted once the four-name shape was dropped. The desk now holds one card where the four-name prediction was wrong (1ns-261) and one where the two-name prediction was right (1ns-262), which is what makes the correction a rule rather than an apology.
+
+**The DESK-NOTE's run-status section was rewritten in place** (rule 34), and the file carries zero `NOT_RUN` mentions. LEDGER row and REACH fate cell rewritten the same way.
+
+**What remains open on this row is not the run:** registration and the gor shell call site, excluded by the card and not claimed by the return.
+
+**Card state:** three PROP readings closed run-proven (260, 261, 262). 1ns open: the five held M2 cards; cut-ready rows behind them seven (B14-B20). in2 unchanged: six open, ten cut-ready.
