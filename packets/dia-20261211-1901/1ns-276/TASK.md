@@ -16,11 +16,11 @@ The rect itself is **not recomputed here**: a valid geometry delegates to the ex
 
 ## Required surface
 
-`files/PresentedRectReading.swift`, carried whole, sha256 `d835ade790f98784a28b976ebae3fd983de4354beb36ad9d582a16161ee66f43`, placed at `Sources/GorAVPlaybackCore/PresentedRectReading.swift`:
+`files/PresentedRectReading.swift`, carried whole, sha256 `06b03207ca026982c6c432d86f2513f1d896d86feedb46fef0e72fccb5033fe4`, placed at `Sources/GorAVPlaybackCore/PresentedRectReading.swift`:
 
 1. `public enum GeometryInput: String, Equatable, Sendable, CaseIterable` - exactly `drawableWidth`, `drawableHeight`, `frameWidth`, `frameHeight`.
 2. `public enum PresentedRectRefusal: Error, Equatable, Sendable, CustomStringConvertible` - exactly `.degenerate(inputs: [GeometryInput])`, whose `description` names every input.
-3. `public func readPresentedRect(drawableW: Int, drawableH: Int, frameW: Int, frameH: Int, transform: HostTransform) -> Result<VideoRect, PresentedRectRefusal>` - collects every non-positive input in declaration order and refuses with the list; otherwise returns `effectiveVideoRect`'s own result.
+3. `public func readPresentedRect(drawableW: Int, drawableH: Int, frameW: Int, frameH: Int, _ transform: HostTransform) -> Result<VideoRect, PresentedRectRefusal>` - the transform parameter is **unlabelled, the same shape as the `effectiveVideoRect` it delegates to** - collects every non-positive input in declaration order and refuses with the list; otherwise returns `effectiveVideoRect`'s own result.
 
 `HostTransform.swift` (`7d9e3f3f`) is reference only and is not edited.
 
@@ -29,6 +29,8 @@ The rect itself is **not recomputed here**: a valid geometry delegates to the ex
 `files/RECT-tests.swift`, **eleven** top-level `check(...)` statements, no loop: a valid geometry matching the base function; each of the four inputs named when it alone is bad; two bad inputs named in declaration order; three bad inputs keeping that order; a zoomed transform matching the base function; a portrait geometry; the description naming both inputs; a valid call not being a refusal. Run must print `ALL_CHECKS_PASS n=11`.
 
 **Two calling-convention facts pinned at cut, because both cost a compile:** `HostTransform` has a **failable** initialiser plus `static let identity` (so `HostTransform()` does not exist), and `effectiveVideoRect`'s transform parameter is **unlabelled** (`_ t: HostTransform`).
+
+**Correction in this version (315b).** Version 315 declared the new reader's transform parameter **labelled** (`transform:`) while the tests called it **positionally**, so the test compile failed with `missing argument label 'transform:' in call` at all ten call sites - two files in one packet disagreeing with each other. The implementation now declares `_ transform:`, matching both the test and the delegate. The check that should have caught it is `files/SIGNATURE-CHECK.txt`, produced by `tools/check-signature-labels.py` (rule 46): the declaration and every call site printed side by side with the labels compared position by position, 10 `readPresentedRect` call sites and 3 `effectiveVideoRect` call sites, `SIGNATURE_LABELS_MATCH`.
 
 ## Base
 
