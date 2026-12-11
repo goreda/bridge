@@ -46,3 +46,7 @@ paragraph records that as an inherited result (rule 28), not as the desk's own:
 
 Both numbers are the receipt: a pass alone proves the test can pass, and the base red proves it
 is this product that makes it pass.
+
+## Pin audit of `SHA256SUMS`, paths and hashes counted separately (rule 36)
+
+Measured on the mirrored archive's own extracted bytes, not on anything read back over HTTP: **4 data lines, 4 paths present, 0 absent, 4 hashes equal, 0 different.** Same method as the 1ns-252 v5 note: the bytes hashed are the extracted files, so a reading path cannot add a byte and fake a mismatch.

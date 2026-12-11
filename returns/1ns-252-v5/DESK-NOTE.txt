@@ -79,3 +79,7 @@ ffmpeg-headers question never arose.
 
 `README:74-75` names `RUN-COMMAND.md` shape A and that file is not in the archive. And
 `-parse-as-library` should be written into that file, so nobody has to rediscover it.
+
+## Pin audit of `SHA256SUMS`, paths and hashes counted separately (rule 36)
+
+Measured on the mirrored archive's own extracted bytes, not on anything read back over HTTP: **17 data lines, 17 paths present, 0 absent, 17 hashes equal, 0 different.** The bytes hashed are the files under `returns/1ns-252-v5/` as extracted from the verified archive, so a trailing newline added by a reading path cannot make a file look changed. Rule 36 asks for the two counts separately because a manifest whose paths all resolve is not yet evidence that its hashes describe the tree, and the reverse; here both counts are full and equal, which is the only shape that says the manifest describes this archive.
