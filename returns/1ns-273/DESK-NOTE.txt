@@ -1,0 +1,21 @@
+DESK-NOTE for 1ns-273 (PROP-eof-reached), RUN-PROVEN 2026-12-11 20:12 +03.
+
+Card: packets/dia-20261211-1808/1ns-273/, implementation carried by the packet and run byte-identically.
+Product file: EndOfStreamReading.swift sha256 377f3af0be4dcd8d45102e5ddf0047c44010ac1d8ef6c9244328b6bb6fe58c02.
+Test: EOF-tests.swift sha256 ef36721b4bf1dfb00c7b7cbc48143626bc552fdf5127c8bdbffdc38caa88a369, twelve top-level checks, no loop.
+
+Run executed by the ops seat and reported through main 2026-12-11 20:11; the desk compiled nothing.
+- GorAVCore rc 0, GorAVNativeProbeKit rc 0, GorAVPlaybackCore rc 0; test compile rc 0, run rc 0, `ALL_CHECKS_PASS n=12` with twelve checks S1-S12 and no loop.
+- **The ops seat changed no byte of the implementation**: the file that ran is `377f3af0`, the file the packet carried. That is what rule 40 exists to make checkable, and this is the first card where it holds end to end.
+- base `1351be55` with the file absent: module rc 0 (the file is self-sufficient), test compile rc=1, **78 error lines**, no binary. The missing symbols are exactly four - `readEndOfStream` 18, `EndOfStreamFacts` 10, `EndOfStreamReading` 4, `EndOfStreamRefusal` 2 - and the other 44 lines are their consequence. **`no such module` 0, `has no member` 0**: nothing that exists at the base appears missing.
+- Anchors re-verified on the pin: `ObservationSurface.swift:28` `eofReached = "eof-reached"`, `PlaybackCore.swift:221-226` the five `PumpEndReason` cases, `PlaybackCore` 1413 lines `bf5e709b`, `ObservationSurface` `0c7a3bec` - as the packet wrote them.
+
+Verdict: **RUN-PROVEN and CLOSED.**
+
+## The packet defect this run exposed, corrected here
+
+The card's `Run` recipe as written did not compile: it globbed one module and failed with `no such module 'GorAVCore'`. **The real order is three modules - `GorAVCore`, then `GorAVNativeProbeKit`, then `GorAVPlaybackCore` - each built with `-Xcc -fmodule-map-file=Sources/GorAVCAtomics/module.modulemap -Xcc -ISources/GorAVCAtomics`, and the test compile needs the same `-Xcc` flags.** The recipe in the packet is replaced, and the standing recipe is recorded as `docs/bridge/DESK-RULES.md` rule 42 so the next card does not repeat it.
+
+## What this does not claim
+
+No session registration exists, so nothing publishes; the reading's rules are proven, not its place in the product.

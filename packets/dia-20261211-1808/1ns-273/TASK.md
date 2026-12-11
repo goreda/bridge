@@ -35,14 +35,23 @@ Rank 11 of `BACKLOG-1NS.md`. The surface case `ObservationProperty.eofReached = 
 
 ## Run
 
+**Corrected 2026-12-11 20:12 after this card's run exposed the recipe below as broken.** The single-module glob failed with `no such module 'GorAVCore'`. The real order is three modules, each with the CAtomics module map, and the test compile needs the same `-Xcc` flags:
+
 ```
 mkdir -p .build
-swiftc -emit-module -emit-library -module-name GorAVPlaybackCore \
-       -o .build/libGorAVPlaybackCore.so Sources/GorAVPlaybackCore/*.swift
-swiftc -parse-as-library -I .build -L .build -lGorAVPlaybackCore \
+XCC="-Xcc -fmodule-map-file=Sources/GorAVCAtomics/module.modulemap -Xcc -ISources/GorAVCAtomics"
+swiftc -emit-module -emit-library -module-name GorAVCore -o .build/libGorAVCore.so \
+       $XCC Sources/GorAVCore/*.swift
+swiftc -emit-module -emit-library -module-name GorAVNativeProbeKit -o .build/libGorAVNativeProbeKit.so \
+       -I .build -L .build -lGorAVCore $XCC Sources/GorAVNativeProbeKit/*.swift
+swiftc -emit-module -emit-library -module-name GorAVPlaybackCore -o .build/libGorAVPlaybackCore.so \
+       -I .build -L .build -lGorAVCore -lGorAVNativeProbeKit $XCC Sources/GorAVPlaybackCore/*.swift
+swiftc -parse-as-library -I .build -L .build -lGorAVPlaybackCore -lGorAVNativeProbeKit -lGorAVCore $XCC \
        EOF-tests.swift -o .build/273-tests
 LD_LIBRARY_PATH=.build ./.build/273-tests
 ```
+
+This is the sequence the ops seat actually ran for this card (reported through main 20:11), not a reconstruction.
 
 ## Definition of done
 
