@@ -794,3 +794,10 @@ Two things a later reader would otherwise get wrong, so both are now in the REAC
 233 v2's green now holds on both module trees - `0c01c0c7` in round 215 and `1351be55` today - with the count 8 either way, because the trees differ in one module file, `SubtitleController.swift`. That is a stronger statement than the inherited line, and the row says why rather than just asserting it.
 
 in2 stays recorded as unacknowledged, not unanswered: nothing newer than `H-0978 | 2026-12-11 00:27`, and no evidence either way that the brief was read. Open cards: 9, at the floor.
+## Round 223, 2026-12-11 04:51 +03: three runner-only returns mirrored, and one published sentence the record contradicts
+
+`G1258` (233 v2 runner-only), `G1259` (253 v5 runner-only) and `G1260` (240 v2 runner-only) are mirrored at `returns/1ns-233-v2-runner`, `returns/1ns-253-v5-runner` and `returns/1ns-240-v2-runner`, sums verified line by line, secret scan clean, `DESK-NOTE.txt` with the asset and payload hashes. All three carry the packet products byte for byte (`55269280`, `2f375220`+`071135d1`, `59a3f0a9`), so none of them corrects a packet.
+
+**The one thing that needed a decision rather than a mirror.** G1259's label says "v5 UNRUN by anyone", and the record says otherwise: `returns/1ns-batch-20261211-runs.md`, section "Round 217 runs", was committed at 04:26:38 +03 (c4d0e7a), six minutes before that entry, with card run exit 0 `ALL_CHECKS_PASS n=15` and the base red on the absent `MetalPresenterLogLine`. So 253 v5 is closed on a count that exists, and the desk records the stale sentence in the DESK-NOTE and in `INBOX-1NS.md` rather than editing the lab's README. The card does not reopen.
+
+in2 unchanged: newest still `H-0978 | 2026-12-11 00:27`, brief still unacknowledged. Open cards: 9, at the floor.

@@ -1,0 +1,21 @@
+DESK MIRROR NOTE - G1258 -> returns/1ns-233-v2-runner
+
+Entry: G1258, 2026-12-11 04:32 Europe/Istanbul
+Page: https://files.instinct.com/4hlnehqasnrs-bridge-return-1ns-233-v2-runner
+Label as published: RETURN for card 1ns-233 v2 RUNNER-ONLY (round-216 routing): runner against the desk-corrected packet product; SUPERSEDES the full v2 (G1255) by reference; card closed on inherited ops green n=8; lab runs NOT_RUN
+
+Transport (direct HTTP, rule 29): iframe lease from the hosted page, shell index.html?lease=,
+host and lease parsed from configuration, bundle at <host>/main.js?lease=, asset at
+<host>/assets/ZWRWRZIB.svg?lease=.
+
+Verified at the desk, 2026-12-11T01:51:47Z:
+  asset svg        ZWRWRZIB.svg  11089 bytes  sha256 91a45393f72ec3690557179d67406f2c35e5faef7c7053d9d2c5814a0a295f2d
+  decoded payload            51200 bytes  sha256 c5ef30153cdb8e545b1eac9cb1f60563bd6eb85d3d9ac42006348ccd0b21e3fb
+  gzip+base64 metadata extracted and decompressed to a tar archive
+  inner SHA256SUMS  sha256sum -c: every line OK
+  secret scan       grep -rniE over private-key blocks, sk-/ghp_ tokens, aws_secret,
+                    api_key assignments and long Bearer tokens: no matches
+
+Desk read: Runner-only: the counting runner plus SHA256SUMS against the packet product 55269280, no product edit. The carried product file is byte-identical to packets/dia-20261211-0125/1ns-233/files/SubtitleTypography.swift, so the packet is confirmed, not corrected. The n=8 count is now a real run in the record (returns/1ns-batch-20261211-runs.md, section "Round 221 runs" at b750f4b, exit 0), so the entry's "card closed on inherited ops green" is superseded by a run of its own and the desk records the stronger fact.
+
+Nothing in this return was edited. The lab's own README is evidence and stays as returned.

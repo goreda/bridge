@@ -262,3 +262,10 @@ round 222 2026-12-11T01:39:05Z (UTC, host clock at commit time): base **b750f4b*
 Two traps written into the REACH rows so the next reader does not fall in. The 250 base red's first two errors are the type checker giving up at runner `:19` and `:22`, not two extra defects; and the runner-only return is authoritative for that run, with the full v2 beside it in the mirror as superseded evidence. Source for both: `returns/1ns-batch-20261211-runs.md` at b750f4b.
 
 in2 recorded as unacknowledged, not unanswered: nothing newer than `H-0978 | 2026-12-11 00:27`, and no evidence either way that the brief was read. Open cards: 9, at the floor.
+round 223 2026-12-11T01:51:53Z (UTC, host clock at commit time): base **0e8cbd1**. Three runner-only returns mirrored, and one published sentence corrected on the record instead of in the lab's file.
+
+`G1258` (233 v2), `G1259` (253 v5) and `G1260` (240 v2) are in the mirror with their inner `SHA256SUMS` verified and a clean secret scan. All three carry the packet products byte for byte - `55269280`, `2f375220` with `071135d1`, `59a3f0a9` - so none of them corrects a packet, and each runner counts the file the packet already ships.
+
+The exception that needed judgment: G1259's label says 253 v5 is "UNRUN by anyone", and the record contradicts it. The section "Round 217 runs" in `returns/1ns-batch-20261211-runs.md` was committed at 04:26:38 +03 (c4d0e7a), before the 04:32 entry, and reports card run exit 0 `ALL_CHECKS_PASS n=15` with the base red on the absent `MetalPresenterLogLine`. The card stays closed on a count that exists; the stale sentence is recorded in the DESK-NOTE, in `INBOX-1NS.md` as a correction to the lab, and in the REACH row, and the lab's own README is left unedited because a returned README is evidence.
+
+in2 unchanged at `H-0978 | 2026-12-11 00:27`, brief still unacknowledged. Open cards: 9, at the floor.
