@@ -801,3 +801,12 @@ in2 stays recorded as unacknowledged, not unanswered: nothing newer than `H-0978
 **The one thing that needed a decision rather than a mirror.** G1259's label says "v5 UNRUN by anyone", and the record says otherwise: `returns/1ns-batch-20261211-runs.md`, section "Round 217 runs", was committed at 04:26:38 +03 (c4d0e7a), six minutes before that entry, with card run exit 0 `ALL_CHECKS_PASS n=15` and the base red on the absent `MetalPresenterLogLine`. So 253 v5 is closed on a count that exists, and the desk records the stale sentence in the DESK-NOTE and in `INBOX-1NS.md` rather than editing the lab's README. The card does not reopen.
 
 in2 unchanged: newest still `H-0978 | 2026-12-11 00:27`, brief still unacknowledged. Open cards: 9, at the floor.
+## Round 224, 2026-12-11 05:07 +03: quiet pages, two rows dropped on evidence, one card cut to reach ten
+
+Neither page moved: 1ns still ends at `G1260 | 2026-12-11 04:32`, in2 at `H-0978 | 2026-12-11 00:27`, brief still unacknowledged. Nothing to mirror.
+
+The round went into the backlog instead, and it moved in both directions on evidence. Two ranked rows are **dropped because main already implements them**: `CONF-global-slang` is `AudioTrackPlan.preferences(configured:)` at `:101` with `LanguagePreferenceRefusal` at `:134`, and `LAUNCH-sub-visibility` is `SubtitleController.LaunchVisibility` at `:83` with `launchVisibility(configured:)` at `:97`. Neither is a card; both are rows whose LEDGER state is behind the product.
+
+One row is **cut: 1ns-258 `PROP-video-format`** (M2, `n=7`), the reported pixel format as a reading that orders the module's own `LabCropPixelFormat`. 1ns-253's return lifted the video hold, but only this video row has a seam the desk holds: `AspectFit`, `RendererTargetSize` and `MetalRenderer` live in `GorAVMetalPresenter`, absent from the capture, and `FrameUniformABI.swift` carries no property seam.
+
+Open cards: 10, at the target. Backlog ranked rows: zero; the refill needs `GorAVMetalPresenter` at current main.
