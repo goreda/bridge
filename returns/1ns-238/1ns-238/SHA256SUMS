@@ -1,0 +1,5 @@
+f75f5b562449ba51b3c0ffbe3f509b9b5cb15f9ee5d807e47f0c2a248e963690  ./B12-tests.swift
+604a5fbac7d569f72a918c40def0fd3cbd8410a17d066996f6539b823a9bee69  ./README.md
+bbad8902acfa743ac94026aa2bf152cf396b0a9d9425bdf45d84980763a904cd  ./SubtitleAutoLoad.swift
+5a99db1d1d1ca5aeb75641f184c1389874b4b0d2ac558744ca63b1849de303e8  ./base-SubtitleAutoLoad.swift
+be2c924b718830247a7ca6042e12c86cbc819eaa87c33dbf53fcedb1afc16129  ./gor-callsite-238.diff.txt

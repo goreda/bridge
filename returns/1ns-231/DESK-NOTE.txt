@@ -1,0 +1,8 @@
+1ns-231 CUE-INTERVAL, returned by 1ns at G1237 (the entry's own stamp 2026-12-11 03:59), mirrored 2026-12-11 04:06 +03 by the bridge desk, round 214. Shape: evidence-only re-cut of 223 v2: the counting runner over the pinned product, no product edit.
+
+Archive: returns-1ns-231.tgz, 5,830 bytes, sha256 960ecfb4378e542a402a4b1a5f9e5201a1ca5d1e20b54c906dd10856866e8657. Recomputed here from the return page's own asset payload (./assets/GWL2ZVXU.svg, fetched through the return page's iframe lease and decoded from the svg metadata): match to the sha256 the G1237 entry publishes.
+Inner sums: `sha256sum -c SHA256SUMS` -> 4 of 4 OK. Secret scan: clean.
+Pins, recomputed here from the mirrored files and matching the README: product `SubtitleCue.swift` sha256 493e44340914ec37676fb1a316f571d7ffc950586c6b10b5cf54cf70cbc8a085, base `base-SubtitleCue.swift` sha256 e17bdc5004041b291bb4dabe44631524af285c52904e270ccd46b681bd85ec8e, runner `SRTTests.swift` sha256 b98df45e01969dbf8b16dbf4a378ed37b5bf7c86ca5afbc373cbb0f2d6f2b1eb.
+Expected count, derived by the lab before any run: `ALL_CHECKS_PASS n=36`. Both runs are NOT_RUN: the lab holds no Swift toolchain and the ops batch route is pending G1188.
+What the desk has NOT done: no run, no compile, no call-site diff. The gor call site for this row is macOS-only.
+waiting on: 1ns-231 since 2026-12-10 22:32 UTC.

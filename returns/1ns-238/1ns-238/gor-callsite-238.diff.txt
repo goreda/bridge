@@ -1,0 +1,31 @@
+CONTEXT: builds on the 237 call-site diff (same file, same call). The mode
+reaches the controller's discovery call through the 238 API: parseMode never
+defaults, so an unset value is mapped to .fuzzy by the CALLER (today's
+behaviour) while a set-but-invalid value is refused by name and the session
+discovers nothing; surfacing the refusal is gor's call. NOT_RUN on macOS and
+not compiled here: this is a diff against the snapshot, not a built tree.
+
+--- a/Sources/GorAVSubtitles/SubtitleSidecarSession.swift
++++ b/Sources/GorAVSubtitles/SubtitleSidecarSession.swift
+@@ (beside configuredSubFilePaths from the 237 diff)
++    /// CONF-global-sub-auto: the configured auto-load mode string (mpv.conf
++    /// [global] sub-auto). nil means unset; discovery then runs .fuzzy,
++    /// today's default. A set value that is not one of no/exact/fuzzy/all is
++    /// refused by name through parseMode.
++    public var configuredSubAuto: String? = nil
+@@ (the discovery call from the 237 diff)
+-        let discovered: [SubtitleAutoLoad.Candidate]
+-        switch SubtitleAutoLoad.discover(forVideoPath: url.path, searchPaths: configuredSubFilePaths) {
+-        case .success(let found): discovered = found
+-        case .failure: discovered = [] // refused search-path entry; gor surfaces the refusal
+-        }
++        let discovered: [SubtitleAutoLoad.Candidate]
++        switch SubtitleAutoLoad.parseMode(configuredSubAuto ?? "fuzzy") {
++        case .failure:
++            discovered = [] // unknown sub-auto value, refused by name; gor surfaces the refusal
++        case .success(let mode):
++            switch SubtitleAutoLoad.candidates(mode: mode, forVideoPath: url.path, searchPaths: configuredSubFilePaths) {
++            case .success(let found): discovered = found
++            case .failure: discovered = [] // refused search-path entry; gor surfaces the refusal
++            }
++        }

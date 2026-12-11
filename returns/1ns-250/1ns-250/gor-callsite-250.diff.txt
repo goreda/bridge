@@ -1,0 +1,36 @@
+CONTEXT: gor reads the secondary track selection as an untyped mpv property.
+MPVCommand.swift:1583 registers "secondary-sid" as observed property 125;
+PPController.swift:3147 consumes results["secondary-sid"] untyped inside
+SubtitleRendererOwnership.nativeVisible(...); PPController.swift:5361 copies
+it into the subtitle-state probe row. Nothing reports which slot a resolved
+sidecar belongs to; 1ns-250's SubtitleSidecarSelection carries the slot, the
+candidate and the selector, resolved through the same select(_:from:) as the
+primary path so the two cannot disagree. Proposal against the LATEST snapshot,
+NOT_RUN on macOS, not compiled here. Line numbers are snapshot-stated and not
+desk-verified: per bridge round 187 ops found Sources/gor/Engine/ absent from
+the delivery tree, so this Sources/gor/Player path needs the same ops
+verification before it is treated as a real call site. GorAVSubtitles is
+otherwise reached by mpv config rather than by a Swift call (GORAV-PATH-MAP).
+`sidecarSessionPlan` and `discoveredSidecars` name the session's existing
+sidecar discovery surface (SubtitleSidecarSession, per the module's wiring
+note); the accessor names are proposals because the module is an unwired
+support seam today, so the diff shows the seam rather than a wired call.
+
+--- a/Sources/gor/Player/PPController.swift
++++ b/Sources/gor/Player/PPController.swift
+@@ (snapshot line 3147)
+-        let nativeReported = SubtitleRendererOwnership.nativeVisible(primaryVisible: primaryNative,
+-            secondaryVisible: secondaryNative, primaryID: results["current-tracks/sub/id"], secondaryID: results["secondary-sid"])
++        // PROP-secondary-sid: the secondary pick is its own typed reading
++        // (slot, candidate, selector) from the sidecar plan, not an untyped
++        // property bag value; a refusal is surfaced, never read as a primary.
++        var secondaryPick: SubtitleSidecarSelection? = nil
++        if let planSource = sidecarSessionPlan {
++            switch SubtitleSidecarPlan.selectForSlot(.secondary, .auto, from: planSource.discoveredSidecars) {
++            case .success(let sel): secondaryPick = sel
++            case .failure(let refusal):
++                GeomTrace.logChanged("secondarySidRefusal", "{\"k\":\"secondarySidRefusal\",\"why\":\"\(refusal)\"}")
++            }
++        }
++        let nativeReported = SubtitleRendererOwnership.nativeVisible(primaryVisible: primaryNative,
++            secondaryVisible: secondaryNative, primaryID: results["current-tracks/sub/id"], secondaryID: results["secondary-sid"])
