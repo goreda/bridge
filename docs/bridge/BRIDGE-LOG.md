@@ -231,3 +231,10 @@ round 218 2026-12-11T01:29:21Z (UTC, host clock at commit time): base **1fa1feae
 **Two rows refused on the record, not on taste.** `LAUNCH-sub-scale` is a design order, not a card: `SubtitleSizePreference` exists in none of the 136 files (round 181), so a card over it would make the lab invent a type the product then has to carry. `LAUNCH-pause` was already cut as 1ns-244 and is claimed by gorav's lane.
 
 Open cards: 9 (226, 247, 248, 249, 252, 254, 255, 256, 257), at the floor. `GorAVMetalPresenter` is not in the capture, so nothing that touches the Metal presenter is cut from it.
+round 219 2026-12-11T01:31:48Z (UTC, host clock at commit time): base **d61fc52**. Own defect corrected in the cards, not in the return.
+
+1ns-256 and 1ns-257 asked for a base run that cannot exist. `GorAVPlaybackCore` does not close off-macOS: `PlaybackCore.swift` alone stops at GorAVCore, that pulls 22 files, nine of the 99 stop at GorAVNativeProbeKit, and the rest still want FrameUniforms, which the capture does not hold. A card that asks for an impossible receipt teaches the lab to fake one, so the clause is out of both cards and the two `Definition of done` sections now say that a green line which does not exist must not be invented.
+
+In its place, and reproducible by the lab: `files/SYMBOL-ABSENCE.txt` in both packets carries the command and its output, and the desk re-ran it while writing it - `AudioOutputParams`, `AudioParamsRefusal`, `AudioChannelLayout`, `AVSyncReading`, `AVSyncRefusal` and `avSyncReading` each occur in 0 of the 116 captured `.swift` files at `1351be55`. The same evidence the compiler gave on 1ns-250, taken before the cut rather than after a failed run.
+
+1ns-254 and 1ns-255 are untouched; their base file compiles alone and their base runs stand as written. Open cards: 9, at the floor.
