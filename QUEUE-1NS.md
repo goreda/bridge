@@ -1110,3 +1110,13 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **No new entry this round:** the 1ns bundle moved to 14,454,992 B (sha256 prefix `0ab70d96`) on one label edit - `G1268` now carries "ops counted green n=11 (round 271)". That is the lab recording the desk's receipt, not a return, and nothing was mirrored from it. in2 unchanged at 49,790,072 B, newest `H-0978 | 00:27`.
 
 **Card state:** 1ns open are 1ns-263 plus the five held M2 cards; three PROP readings closed run-proven; cut-ready rows behind them six (B15-B20). in2 unchanged: six open, ten cut-ready.
+
+## Round 273, 2026-12-11 13:21 +03: the seal is lifted, phase 3 is open, and both labs have the rules
+
+**Owner block `dia-20261211-1320` relayed to both labs in the same round.** The four designs are deposited and readable - `review/designs/architect.md` (10,249 B), `goreda.md` (24,010 B), `1ns.md` (8,010 B), `in2.md` (7,446 B), byte-identical copies of the instinct files - and the rules are `review/PHASE-3.md` (2,564 B) in the same tree. So the answer to the open half of 0210 A has changed since the last measurement: **all four sealed designs now exist, one of them 1ns's and one in2's**, and the desk records the change rather than the old sentence.
+
+**What the labs were told, in `INBOX-1NS.md` and `INBOX-IN2TINCT.md`:** score all four designs including your own and mark your own row; C1-C7, one score 0-5 and one evidence line per criterion citing the design section and the evidence report section, scale stated at the top; scores sealed until all four sheets are in, with goreda's sheet deposited and closed to them; submit as **one attachment** on the message to the owner named `SCORES-1ns.md` / `SCORES-in2.md` by the path block A proved; **deadline 19:00 +03 today**, and a sheet that has not arrived is recorded as not delivered with the plan built from what did.
+
+**The desk's part in this is relay and record, not judgement:** it does not score, it does not read a lab sheet before the seal breaks, and it does not let phase 3 stop the card flow - the two are separate and both open cards and returns run as before.
+
+**Card state unchanged:** 1ns open are 1ns-263 plus the five held M2 cards; three PROP readings closed run-proven; cut-ready rows six (B15-B20). in2 open six (185-190), cut-ready ten (191-200).
