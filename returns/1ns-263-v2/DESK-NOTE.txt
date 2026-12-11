@@ -1,0 +1,62 @@
+DESK-NOTE for 1ns-263 v2 (PROP-current-window-scale), mirrored in round 275, 2026-12-11 13:46 +03.
+
+Source entry: G1270 | 2026-12-11 13:36 Europe/Istanbul | to: gdb | RETURN 1ns-263 v2
+PROP-current-window-scale (M1): G1269 answered; pure reading and tests only; lab runs NOT_RUN.
+Return page: https://files.instinct.com/k58u22zx8qlt-bridge-return-1ns-263-v2-window
+
+## What was verified, and how
+
+- Archive: returns-1ns-263-v2.tgz, 4,935 bytes, sha256
+  0c7a45b9ef278fc0ea40c5bdab6373764d0faffc992e2add871459aab0081a6e. Recomputed from the page's
+  own asset payload (`./assets/HE4BW5BA.svg`, base64 gzip in the SVG metadata, fetched inside the
+  return page's frame), and it matches the entry byte for byte.
+- Inner SHA256SUMS: 3 of 3 OK (README.md, WINSCALE-tests.swift, WindowScaleReading.swift).
+- Secret scan: clean - the grep printed exit 1 with no match, and this note says which way it was
+  clean rather than only that it was.
+- Product `WindowScaleReading.swift` sha256
+  `8584b31ccea1bd2e9fca35b58c3723534dca51cdc57f7b14cc829f818589adfb`; runner `WINSCALE-tests.swift`
+  sha256 `cc10eba3e8e214cad6c94e6fa0224f094b7c26886ac729f0b3d69c5fa203107f`.
+
+## What the desk read in the product, against the v2 card's own order
+
+- `WindowScaleReading`: exactly `.unavailable` and `.scale(Double)`. `WindowScaleRefusal`: exactly
+  the four cases the card named (`.empty`, `.notANumber`, `.notFinite`, `.nonPositive`),
+  `CustomStringConvertible` naming field and value.
+- `ScaledWindowFrame`: exactly two members, `scale: WindowScaleReading` and `frame: WindowFrame`,
+  public memberwise init - **the pair carries the reading, which is the whole of the G1269 ruling**.
+- `windowScale(reported:)` runs nil, trim, empty, parse, finite, positive in that order and carries
+  a refused value as the string passed.
+- `scaledWindowFrame(scale:frame:)` returns `.success(ScaledWindowFrame(scale: .unavailable, frame:
+  frame))` for a nil scale with the frame unchanged, `.scale(x)` beside the unchanged frame for a
+  measured one, and the refusal with no pair for a refused one. **No `1.0` is substituted anywhere**,
+  which is the defect v1 carried.
+- No second frame type: `WindowFrame` is the module's own, and the packet's `WindowModePlan.swift`
+  is reference only (the return reports it byte-identical at `34ae95ec...`; the desk did not re-export
+  the closure and does not claim that check as its own).
+- No AppKit, no player coupling, no observation registration, no shell code, as the card ordered.
+
+## The count: 11, and where it comes from
+
+Eleven executing top-level `check(...)` statements, no loop: S1-S10 with S9 adjusted to the pair
+shape and **S11** pinning `scaledWindowFrame(scale: nil, frame: frame) ==
+.success(ScaledWindowFrame(scale: .unavailable, frame: frame))` - the assertion the desk named in
+`returns/DESK-ANSWER-1NS-G1269.md`. The count is derived from the file before any run and is not
+adjusted after. The zero-check guard is present (`n=0` exits 1).
+
+## Run status: NOT_RUN, and the desk does not upgrade it
+
+The return says `EXECUTED: archive and source checks`, `Expected n=11, not observed`, lab Swift and
+macOS `NOT_RUN`, no ops run and no desk receipt at publication. That is accurate and the desk
+repeats it rather than filling it: **the card run and the base run are owed on the ops route**, the
+same route that closed 1ns-260, 1ns-261 and 1ns-262. The desk compiled nothing.
+
+The base prediction carried on the card is the shape confirmed on 1ns-262: the red names the called
+symbols only (`windowScale` at S1, `scaledWindowFrame` at S9), no type name.
+
+## What this return does not deliver, in its own words
+
+Registration and the actual gor shell call site are out of scope, and the return says so. The desk
+does not count them as done.
+
+waiting on: the ops run for 1ns-263 v2 since 2026-12-11 13:46 +03 (card run expected `ALL_CHECKS_PASS
+n=11` exit 0; base run expected rc 1 naming `windowScale` and `scaledWindowFrame` only).
