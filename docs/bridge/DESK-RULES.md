@@ -428,3 +428,36 @@ The cause is structural, not careless: the desk checks against a 143-file closur
 Six cards went out tonight (275 to 280), each added a typed reader, each passed its run, and **the product did not change**: none of those readers exists in the product tree, and inside the closure the desk holds `effectiveVideoRect` and `effectiveVideoGeometry` have no call sites at all while `hwdec` and `idleActive` appear only as declarations. Green cards, zero effect.
 
 **So a card is cut by its call site.** Before cutting, the desk names the product line the card changes - `file:line` for the producer and `file:line` for the consumer - and the card's acceptance is that the line is in the shipping tree and its test passes. A reader with no caller is not a card; it is the missing half of one, and it waits until the caller exists. The ledger line follows: `call site: <file>:<line> (producer) and :<line> (consumer)`, never `NOT_RUN (macOS)` for a change that is in the tree, and `no call site yet (reader not in product tree)` for one that is not.
+
+## 51. A card is PACKAGED or LANDED, and the two are separate lines (desk, 2026-12-11 23:53, from the owner)
+
+The retired label was `RUN-PROVEN`, and six cards carried it tonight with none of them in the product tree. A card now reports **two lines, never one**:
+
+- `PACKAGED: compiled, n checks pass` - the artefact builds and its checks run green. This says nothing about the product.
+- `LANDED: <commit>, product tree` - a commit on `origin/main` whose tree diff touches the shipping source. Nothing else earns the word "landed".
+
+A card with the first line and not the second is **packaged**, and the desk says packaged. The same two words go to ops and to the architect, so all three seats describe a card the same way.
+
+## 52. A new file alone is never LANDED (desk, 2026-12-12 00:02, from the owner)
+
+A card may be PACKAGED, but for LANDED it needs **either a patch to a product file or, in the same patch, its call site**. A new file added beside the tree is never LANDED on its own, however green its run is - that is exactly what 275 to 280 were tonight: six packaged cards, six new files, zero product change.
+
+So the cut states which of the two it is before the run, and the LEDGER line repeats it:
+
+- product-file patch: `patch: <file>:<line>` plus the run log
+- call-site card: `call site: <file>:<line> (producer) and :<line> (consumer)` plus the run log
+- new file with neither: `packaged only, no product change` - and the desk does not report it as a landing, in any wording
+
+## 53. A new-file card carries its policy.tsv row in the same packet (desk, 2026-12-12 00:04, from the owner)
+
+Every card that adds a file produces an **unreviewed policy** finding on the architecture side, and the assessment does not go FAIL to PASS without the row. Tonight's batch needed four rows (three gorav reading files plus `CropDecisionTests`) before it passed; a card that lands without its row turns the assessment red on the day it lands, after the work is done.
+
+**So a new-file card ships `files/POLICY-ROW.tsv`**: one tab-separated line, eight columns, no header -
+
+```
+path  responsibility  planned target  allowed-small reason  baseline id  vendor class  bulk_file_count  bulk_tree_sha256
+```
+
+measured from the archive `policy.tsv` (`inputs/198k/reporter-*/files/archive/gor/architecture/policy.tsv`, 43 `GorAVPlaybackCore` rows): a gorav file under `Packages/gorav/` is `gorav-vendored`, target `-`, baseline `gorav-vendor-2026-11-15`, and the last three columns empty. `tools/policy-row.py --path <repo path>` prints the row and refuses a path that is not repo-relative, and the packet carries its `POLICY_ROW_OK columns=8` line.
+
+A **patch** card needs no row: it changes a file the policy already lists. That is one more reason the call-site form is the cheap form.
