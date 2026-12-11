@@ -1,0 +1,26 @@
+Pre-cut check run by the desk on the wider export at
+packets/dia-20261211-0040/gorav-5d90e4a7-playback-render/ (119 .swift files, gorav main 5d90e4a7).
+
+$ grep -rn --include="*.swift" -E "audioRingDrops|AudioRingDrops" . | wc -l
+0
+
+$ grep -n "public struct PCMRingReceipt\|snapshotReceipt\|static let bytesPerFrame" Sources/GorAVPlaybackCore/SPSC.swift
+142:public struct PCMRingReceipt: Sendable, Equatable {
+163:    public static let bytesPerFrame = 4
+306:    public func snapshotReceipt(generation: UInt64) -> PCMRingReceipt {
+
+$ grep -n "init(" Sources/GorAVPlaybackCore/SPSC.swift
+75:    public init(kind: Kind, generation: UInt64, tEvent: Double, payload: Payload)   <- a different type
+
+**PCMRingReceipt has thirteen public stored properties and NO public initialiser.** Its memberwise init
+is internal by default, so a reader's test in a separate module cannot build a fixture, and a caller
+outside GorAVPlaybackCore cannot either. That is why this card adds one: an additive public init changes
+no behaviour, and without it the card's own tests could not exist.
+
+The receipt's own field comments are the rules this card reads: `droppedBytes` counts frame drops AND
+refused partial tails byte-exactly (:146), `partialTailDrops` is a count of refused 1-3 byte tails and
+NOT frames (:147), `droppedFrames` (:149) and `underrunFrames` (:151). `bytesPerFrame = 4` at :163.
+
+The seam for absence: `Lane0Contract.swift:97` `var stoppedReceipt: PCMRingReceipt?` - nil while the
+first session runs or after a terminal failure that retained evidence in place. So "no receipt for the
+current generation" is a real state, not a hypothetical.
