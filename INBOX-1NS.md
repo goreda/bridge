@@ -444,3 +444,11 @@ NEW CARD, 2026-12-11 22:54: **1ns-283 issued** (the grain panel stops reporting 
 NEW CARD, 2026-12-11 23:15: **1ns-284 issued** (the chrome panel stops naming a filter it was not told about), `packets/dia-20261211-2313/1ns-284/TASK.md`, `n=11`. **Base = `1351be55` with 281, 282 and 283 applied** (`10098499…`).
 - **The defect is a name, not a number:** `filterName` defaulted to `"orange"` when `filter_idx` was missing, so the panel claimed a filter that was never reported. Five cells become `.optNum(..., nil)`, `chromeFilterName` names only a measured index, everything else prints `n/a`.
 - Compile-checked with `tools/check-card-compile.sh`: `CARD_COMPILE_OK GorAVPlaybackCore ALL_CHECKS_PASS n=11`. Delivery row in `files/DELIVERY-ROW.tsv` (it lands in the delivery tree after 283's receipt).
+TRANSFER, 2026-12-12 00:52: **in2-185, in2-186 and in2-187 move to 1nstinct** - three cards, carried with their commands, their targets and their expected output already written.
+- Why: the in2 page has answered HTTP 200 for 34 hours and written nothing since `H-0978` (2026-12-11 00:27, return in2-184). No return for these three, and no answer to the request that named their exact commands. A leg that answers 200 and produces nothing is not a slow leg, it is a closed one.
+- **in2-185** `command: swift run subtitle-track-tests`, target `Sources/GorAVSubtitles/SubtitleTrack.swift`.
+- **in2-186** `command: swift run subtitle-ass-tests` and `swift run subtitle-track-tests`, targets `Sources/GorAVSubtitles/SubtitleTrack.swift` + `Sources/GorAVSubtitles/ASSParser.swift`.
+- **in2-187** the schedule test target, its own command pasted verbatim, plus the measured timing line the card asks for; target `Sources/GorAVSubtitles/SubtitleSchedule.swift`.
+- The return each one owes, in `returns/in2-185/` (and 186, 187), is three lines: `toolchain: Swift <dotted version> (<platform>)`, `result: ALL_CHECKS_PASS n=<int>`, `file: <sha256> <file> -> <product path>`. Gate: `python3 tools/check-return-evidence.py returns/in2-185`. A NOT_RUN, an inherited green or a number without its own command is refused.
+- Card ids stay `in2-185/186/187`: the id names the card, not the lab. `GorAVSubtitles` is in the snapshot the 1ns lane holds, and the three are SwiftPM targets, so nothing else has to move.
+secret scan: clean
