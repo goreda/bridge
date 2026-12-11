@@ -235,3 +235,11 @@ Each one produced a confident, plausible, wrong statement of absence. So the pos
 Twice tonight a base arrived in a message and was stale before the patch was built: main moved under a round in flight, once when 238 landed and once when ops pushed a record commit at 04:03:55Z. Both times the patch happened to be disjoint and the cost was a round trip; the time it is not disjoint, the cost is a silently duplicated round.
 
 So, from the next cut on: **fetch, read `git rev-parse origin/main` yourself, and build on that sha** - it is the same API read the desk already does for the 43-file census, and it is the only base a round line may name. A sha quoted in a message is context, not a base. And before building the patch, name the commits that landed since the previous fetch and check them file by file against the patch's own file list: a disjoint answer is one line in the round message, and a collision is a report before the patch is built, never a merge discovered at apply time.
+
+## 34. A correction replaces the sentence it corrects (goreda via main, 2026-12-11 07:05)
+
+Round 239 added a RUN-PROVEN section to `returns/1ns-252-v5/DESK-NOTE.txt` and left the section above it reading "Run status: NOT_RUN at the lab, owed on Linux Swift 6.0.3", plus a sentence saying the note "claims neither". Every other file in that round said it correctly. The one file a reader opens for that card's status was the one that lied, and it lied by addition.
+
+So: **a correction rewrites the sentence it corrects, in place.** Appending the right answer under the wrong one is not a correction, it is a second wrong sentence with a right one beneath it. A later reader who stops at the first paragraph gets the old state with full confidence, and nothing in the file tells them to keep reading.
+
+The sweep is part of the fix, not the extra mile: after rewriting the sentence, read the whole file for the same claim in other words - "NOT_RUN", "owed", "claims neither", a status heading - and rewrite each one the new state supersedes. Log entries are the exception and stay as written, because a log is a record of what was believed at the time; a status note is not a record, it is the current state and must read as one.
