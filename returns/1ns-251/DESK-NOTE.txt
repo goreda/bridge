@@ -1,0 +1,9 @@
+1ns-251 LAUNCH-volume, returned by 1ns at G1254 (the entry's own stamp 2026-12-11 04:15), mirrored 2026-12-11 04:20 +03 by the bridge desk, round 216.
+
+Archive: returns-1ns-251.tgz, 7,634 bytes, sha256 6708236a8822bbc925e8d1de1792c13c5aec799b77c70761878b0caa84253c1f. Recomputed here from the return page's own asset payload (./assets/JBEBDXL5.svg, fetched through the return page's iframe lease and decoded from the svg metadata): match to the sha256 the G1254 entry publishes.
+Inner sums: `sha256sum -c SHA256SUMS` -> 5 OK, 0 FAILED. Secret scan: clean.
+Pins, recomputed here from the mirrored files: `EmbeddedVolumeState.swift` sha256 63f91fb0d594eaaa1954e0d3b53fd1d934bbda0b5cffa07d3a26418620098923, base `base-EmbeddedVolumeState.swift` sha256 e95c97abbc107372c6ff5228a2398338c58bc7d2b5771b9815eaa69ea68a15a5, runner `LAUNCHVOL-tests.swift` sha256 3676997411ed9bb29a7beb4df70aa6a3e743dedb42f7c8090e9e82989a8bd416.
+Expected count, derived by the lab before any run: `ALL_CHECKS_PASS n=7`. Both runs are NOT_RUN: the lab holds no Swift toolchain and the ops batch route is pending G1188.
+What the desk has NOT done: no run, no compile, no call-site diff.
+waiting on: 1ns-251 since 2026-12-11 01:13 UTC.
+The card is chained on 1ns-239's verified baseline: the pinned 239 product `d01ef715` is what this file extends.

@@ -1,0 +1,129 @@
+diff --git a/tmp/wq117/bridge-git/snapshots/main-bytes/gorav-0c01c0c7/Sources/GorAVMetalPresenter/core/MetalPresenter.swift b/tmp/wq117/ret253v4/MetalPresenter.swift
+index 3477b7f5..bf179ecd 100644
+--- a/tmp/wq117/bridge-git/snapshots/main-bytes/gorav-0c01c0c7/Sources/GorAVMetalPresenter/core/MetalPresenter.swift
++++ b/tmp/wq117/ret253v4/MetalPresenter.swift
+@@ -278,6 +278,14 @@ public final class MetalPresenter: NSObject, FrameSink, NSWindowDelegate, @unche
+     private let cancelCommit: CancelCommit?
+     public private(set) var sessionID: String
+     public private(set) var sessionGeneration: UInt64
++    /// 1ns-253 v4: the module's own [gorav] present line, one per event,
++    /// through GorAVLogSink only. Defaults to the module's defaultSink, which
++    /// is GorAVCore's printing default sink, so the channel prints without
++    /// any host injection; a host that wants quiet or a test that wants to
++    /// capture replaces it.
++    @MainActor public var logSink: GorAVLogSink = MetalPresenterLogLine.defaultSink
++    /// One load line per session, on the first successfully presented frame.
++    @MainActor private var didLogFirstPresent = false
+     private var closed = false
+     /// r8: instance-level close intent (pump closeRequested/shouldStop fence),
+     /// set synchronously in windowShouldClose with the seal.
+@@ -501,6 +509,7 @@ public final class MetalPresenter: NSObject, FrameSink, NSWindowDelegate, @unche
+         self.cancelCommit = commit
+         super.init()
+         MetalPresenterTelemetry.beginSession()
++        logOpenLine()
+         installGeometryHandler(v)
+     }
+ 
+@@ -576,6 +585,7 @@ public final class MetalPresenter: NSObject, FrameSink, NSWindowDelegate, @unche
+         super.init()
+         // Session-scoped telemetry (r2 finding 1): a recreate starts clean.
+         MetalPresenterTelemetry.beginSession()
++        logOpenLine()
+         // ONE surface negotiation: device + format + colorspace + EDR flags
+         // + drawable bound, from the contract, in one place.
+         if let ml = v.metalLayer {
+@@ -1046,6 +1056,25 @@ public final class MetalPresenter: NSObject, FrameSink, NSWindowDelegate, @unche
+     /// when the frame was VALIDATED + ALLOCATED + texture-written. It is
+     /// NOT a GPU-completion, present or scanout claim - the renderer's
+     /// callback receipts carry those (offscreen/callback evidence only).
++    /// 1ns-253 v3: the four event sites. open fires at presenter creation
++    /// (session = the issued session generation, gen = track revision 0);
++    /// load on the first successfully presented frame of a session, with the
++    /// drawable size it landed on; refuse at a typed refusal; error at a
++    /// presentation failure. No frame without an event emits a line, and no
++    /// print is added: the only print in the chain is gorAVDefaultLogSink's.
++    @MainActor private func logRefusalLine(_ reason: String) {
++        MetalPresenterLogLine.emit(.refuse(reason: reason), to: logSink)
++    }
++    @MainActor private func logOpenLine() {
++        MetalPresenterLogLine.emit(.open(session: sessionGeneration, generation: trackRevision), to: logSink)
++    }
++    @MainActor private func logFirstPresentIfNeeded(drawableSize: CGSize) {
++        guard !didLogFirstPresent else { return }
++        didLogFirstPresent = true
++        MetalPresenterLogLine.emit(.load(drawableWidth: Int(drawableSize.width),
++                                         drawableHeight: Int(drawableSize.height)), to: logSink)
++    }
++
+     public func show(_ frame: SourceFrame) async -> Bool {
+         // Native ownership must be checked against an issuing session/ticket.
+         // The legacy unticketed API has no such authority.
+@@ -1079,6 +1108,7 @@ public final class MetalPresenter: NSObject, FrameSink, NSWindowDelegate, @unche
+                     lastIdentity = identity
+                 default:
+                     MetalPresenterTelemetry.uploadRejections += 1
++                    logRefusalLine("uploadRejected")
+                     return false
+                 }
+             } else if let px = frame.pixelPayload {
+@@ -1089,6 +1119,7 @@ public final class MetalPresenter: NSObject, FrameSink, NSWindowDelegate, @unche
+                     lastIdentity = identity
+                 default:
+                     MetalPresenterTelemetry.uploadRejections += 1
++                    logRefusalLine("uploadRejected")
+                     return false
+                 }
+             }
+@@ -1125,6 +1156,7 @@ public final class MetalPresenter: NSObject, FrameSink, NSWindowDelegate, @unche
+             }
+             switch renderer.renderAndPresent(on: ml, identity: identity, d8ProbeID: probe) {
+             case .submitted:
++                logFirstPresentIfNeeded(drawableSize: ml.drawableSize)
+                 // G-005: one sampler sample per accepted present (issued at
+                 // the renderer's cb.present, completed now).
+                 if let issued = renderer.lastPresentIssuedSeconds {
+@@ -1137,6 +1169,7 @@ public final class MetalPresenter: NSObject, FrameSink, NSWindowDelegate, @unche
+                 }
+             case .noDrawable:
+                 MetalPresenterTelemetry.drawableNilPresents += 1
++                MetalPresenterLogLine.emit(.error(kind: "noDrawable"), to: logSink)
+             default:
+                 break
+             }
+@@ -1153,7 +1186,10 @@ public final class MetalPresenter: NSObject, FrameSink, NSWindowDelegate, @unche
+     /// validated - refused typed, never default-accepted.
+     public func show(_ frame: SourceFrame, admission ticket: CancelCommit.AdmissionTicket) async -> Bool {
+         guard let commit = cancelCommit else {
+-            await MainActor.run { MetalPresenterTelemetry.ticketRefusals += 1 }
++            await MainActor.run {
++                MetalPresenterTelemetry.ticketRefusals += 1
++                self.logRefusalLine("noCommitAuthority")
++            }
+             return false
+         }
+         if let vt = frame.vtPayload {
+@@ -1242,6 +1278,7 @@ public final class MetalPresenter: NSObject, FrameSink, NSWindowDelegate, @unche
+                         case .registered, .revoked:
+                             switch self.renderer.renderAndPresent(on: ml, identity: identity, d8ProbeID: probe) {
+                             case .submitted:
++                                logFirstPresentIfNeeded(drawableSize: ml.drawableSize)
+                                 // G-005: one sampler sample per accepted
+                                 // present (same pair as the unticketed path).
+                                 if let issued = self.renderer.lastPresentIssuedSeconds {
+@@ -1252,6 +1289,7 @@ public final class MetalPresenter: NSObject, FrameSink, NSWindowDelegate, @unche
+                                 }
+                             case .noDrawable:
+                                 MetalPresenterTelemetry.drawableNilPresents += 1
++                                MetalPresenterLogLine.emit(.error(kind: "noDrawable"), to: logSink)
+                             default:
+                                 break
+                             }
+@@ -1261,6 +1299,7 @@ public final class MetalPresenter: NSObject, FrameSink, NSWindowDelegate, @unche
+                 })
+             guard committed else {
+                 MetalPresenterTelemetry.ticketRefusals += 1
++                logRefusalLine("staleTicket")
+                 return false
+             }
+             if assigned { MetalPresenterTelemetry.ticketedCommits += 1 }

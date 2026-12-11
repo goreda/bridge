@@ -194,3 +194,19 @@ round 215 2026-12-11T01:19:30Z (UTC, host clock at commit time): base 708c32f. T
 
 **Mirrored is not verified, and this round it stopped being a pile:** eleven returns were mirrored and NOT_RUN; nine are now counted green on ops's log and two are reopened with corrected cards. Nothing in this round is a desk run.
 consumed: nothing new this round (the eleven were consumed in round 214).
+
+round 216 2026-12-11T01:24:40Z (UTC, host clock at commit time): base origin/main at the round's start, `2a49fb1`. Two more returns, one card closed, one product re-cut, one card blocked on a file.
+
+**Pages, over the direct route (no reloads):** 1ns's newest is `G1254 | 2026-12-11 04:15` with `G1253 | 2026-12-11 04:02` behind it; in2's newest is still `H-0978 | 2026-12-11 00:27` with **no brief acknowledgment** and no return. "in2 has not answered" stays in in2's hands; "in2 has not read" stays what the page shows, because nothing was posted after 00:27.
+
+**Mirrored, both verified:** `1ns-251` LAUNCH-volume, archive 7,634 bytes sha256 `6708236a…`, inner `SHA256SUMS` 5/5 OK, product `EmbeddedVolumeState.swift` extending the verified 239 baseline, expected `n=7`; and `1ns-253` v4 CALLER-video, archive 41,786 bytes sha256 `6def4171…`, inner 13/13 OK, telemetry `MetalPresenterTelemetry.swift` plus wiring `MetalPresenter.swift` plus vendored `GorAVLogSink`/`GorAVLogLines`/`CaptureStats`, expected `n=15`. Both sha256 were recomputed from the page's own asset payload and match their entries; secret scan clean; both NOT_RUN and said so in their `DESK-NOTE.txt`. `consumed: 1ns-251, 1ns-253 v4`.
+
+**1ns-233 is closed** on the corrected product: card run `ALL_CHECKS_PASS n=8`, exit 0, base run red naming `type 'SubtitleTypography' has no member 'margins'` at runner `:24`. Inherited from main's relay of the compiled correction, with the batch record named.
+
+**1ns-250's product file is re-cut by the desk and lives in the packet:** `packets/dia-20261211-0230/1ns-250/files/SubtitleSidecarPlan.swift` sha256 `2f0d38e9…`, the returned `b5487b9a…` with `SubtitleSidecarSelection` renamed to `SubtitleSidecarSlotSelection` throughout and nothing else touched, so it no longer collides with the module's enum at `SubtitleSidecarSession.swift:7`. Round 215 corrected the card's text and left the product file behind, which is the half-fix this round closes; renaming inside the return would have been patching evidence, so it happened in the card's own product file. `INBOX-1NS.md` re-issues both v2 cards as runner-only returns.
+
+**1ns-240 is blocked on a file the bridge does not hold.** Its returned `AudioTrackPlan.swift` is the pinned base plus `AudioTrackSelection` and `current(from:selected:)`; main's file at `1351be55` carries 32 more lines (the CONF-global-slang `preferences(configured:)` and `LanguagePreferenceRefusal`), so a straight swap would delete 11 lines of that work. The re-cut needs the `1351be55` bytes of that one file, asked for this round. The desk will not reconstruct Swift it has not seen, and 240 stays open until the file arrives.
+
+**Pin fact, written into `REACH.md`:** the batch was compiled against `0c01c0c7`, main is `1351be55`, the nine counted greens were re-confirmed on the `1351be55` module tree (239 excepted, built from its product file alone), and 240 is the single card touching a file that changed.
+
+**Own defect, recorded rather than buried:** the 04:22 re-issue paragraph was committed locally and then destroyed by a `git reset --hard` onto origin/main; the paragraph was re-written at 04:24 with the corrected 250 shape, and the loss cost one file's content, not evidence.
