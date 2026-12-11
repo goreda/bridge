@@ -269,3 +269,12 @@ round 223 2026-12-11T01:51:53Z (UTC, host clock at commit time): base **0e8cbd1*
 The exception that needed judgment: G1259's label says 253 v5 is "UNRUN by anyone", and the record contradicts it. The section "Round 217 runs" in `returns/1ns-batch-20261211-runs.md` was committed at 04:26:38 +03 (c4d0e7a), before the 04:32 entry, and reports card run exit 0 `ALL_CHECKS_PASS n=15` with the base red on the absent `MetalPresenterLogLine`. The card stays closed on a count that exists; the stale sentence is recorded in the DESK-NOTE, in `INBOX-1NS.md` as a correction to the lab, and in the REACH row, and the lab's own README is left unedited because a returned README is evidence.
 
 in2 unchanged at `H-0978 | 2026-12-11 00:27`, brief still unacknowledged. Open cards: 9, at the floor.
+round 224 2026-12-11T02:07:36Z (UTC, host clock at commit time): base **3eed2c6**. No page movement, so the round went into the backlog and both directions of it are on evidence.
+
+Neither page moved: 1ns still ends at `G1260 | 2026-12-11 04:32`, in2 at `H-0978 | 2026-12-11 00:27`, and the brief is still unacknowledged there.
+
+**Two ranked rows dropped because main already implements them.** `CONF-global-slang` is `AudioTrackPlan.preferences(configured:)` at `:101` with `LanguagePreferenceRefusal` at `:134`; `LAUNCH-sub-visibility` is `SubtitleController.LaunchVisibility` at `:83` with `launchVisibility(configured:)` at `:97` and `applyLaunchVisibility(_:)` at `:112`. Cutting either would have ordered a type the module carries, which is the 1ns-250 defect with a different name.
+
+**One row cut: 1ns-258 `PROP-video-format`** (M2, `n=7`), the reported pixel format as a reading that orders the module's own `LabCropPixelFormat` and refuses empty and unknown without a nearest-case map. 1ns-253's return lifted the video hold, but this is the only video row whose seam the desk holds: `AspectFit.swift`, `RendererTargetSize.swift` and `MetalRenderer.swift` are in `GorAVMetalPresenter`, which the `1351be55` capture does not carry, and `FrameUniformABI.swift` holds the uniform ABI with no property seam.
+
+Open cards: 10, at the target. Backlog ranked rows: zero; the refill needs `GorAVMetalPresenter` at current main.
