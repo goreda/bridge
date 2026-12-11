@@ -45,6 +45,12 @@ swiftc -parse-as-library -I .build -L .build -lGorAVPlaybackCore -lGorAVNativePr
 LD_LIBRARY_PATH=.build ./.build/193-tests
 ```
 
+## Result, 2026-12-12 01:19 (ops)
+
+- **A base RED, measured:** `SATURATION-tests.swift:19:26` - `ColorStage` has no member `saturationFactor`. The test looks at a member the base does not have, which is what a base run is for.
+- **B patched GREEN:** `CARD_COMPILE_OK GorAVPlaybackCore ALL_CHECKS_PASS n=11`, no diagnostics.
+- **LANDED: delivery `7aadee28`.** `PACKAGED: compiled, 11 checks pass` and `LANDED: 7aadee28, product tree`.
+
 ## Definition of done
 
 `PACKAGED: compiled, 11 checks pass` with the log; `LANDED` only when the patched `ColorStage.swift` is in gorav main. LEDGER: `patch: ColorStage.swift:47`, `call site: ColorStage.swift:236`, selection `StageGeometry.swift:203`. No policy row (rule 53).
