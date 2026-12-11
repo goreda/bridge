@@ -183,3 +183,25 @@ cannot pick. A cast at the call site (`line(for: event as MetalPresenterLogEvent
 different name for the optional wrapper closes it. Nothing else in the return fails, and the
 base run shows the runner's red on the absent `MetalPresenterLogLine`, so the module and the
 test fragment are otherwise sound.
+
+## Round 217 runs: 240 v2, 253 v5
+
+| Card | Product file (sha256) | Expected | Card run | Base run |
+|------|----------------------|----------|----------|----------|
+| 1ns-240 v2 | `packets/dia-20261211-0150/1ns-240/files/AudioTrackPlan.swift` `59a3f0a9…` | n=7 | **`ALL_CHECKS_PASS n=7`, exit 0** | red, `type 'AudioTrackPlan' has no member 'current'` (runner :31) |
+| 1ns-253 v5 | `packets/dia-20261211-0435/1ns-253/files/MetalPresenterTelemetry.swift` `2f375220…` | n=15 | **`ALL_CHECKS_PASS n=15`, exit 0** | red, `cannot find 'MetalPresenterLogLine' in scope` (runner :53) |
+
+Neither count moved, which is what the cards promised.
+
+240 v2 is cut against the 1351be55 bytes the desk took from
+`snapshots/main-bytes/gorav-1351be55-modules/Sources/GorAVPlaybackCore/AudioTrackPlan.swift`
+(`e4ceeb19…`), so this run is on current bytes rather than on the 0c01c0c7 export. Its packet
+ships the assertions as a fragment, so the run used the runnable counting runner from
+`returns/1ns-240/ret240/AUDIO-tests.swift`, which carries the same 7 assertions; the product
+file and the base export are the packet's own.
+
+253 v5 closes the ambiguity: the presenter module now builds (it did not in v4), and the call at
+`MetalPresenterTelemetry.swift:169` binds to a String first rather than an overload being added.
+The packet's `PRESENTLOG-tests.swift` is a fragment, so the run used the runnable runner from
+`returns/1ns-253/ret253v4/PRESENTLOG-tests.swift` with the v5 telemetry, the v4 GorAVCore pair
+(`02b300ed…`, `9189f43f…`) and `CaptureStats.swift` (`5c313798…`).
