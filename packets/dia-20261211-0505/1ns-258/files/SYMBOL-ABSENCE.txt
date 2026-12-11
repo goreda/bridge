@@ -1,0 +1,24 @@
+Pre-cut symbol check for 1ns-258
+
+Provenance for the cut, not a substitute for the run. The card's receipt is the base run
+and the counting run against the dependency closure of GorAVPlaybackCore at 1351be55
+(146 files).
+
+The command, run at the desk before the card was written:
+
+    cd snapshots/main-bytes/gorav-1351be55-modules
+    for s in VideoFormatRefusal videoPixelFormat VideoPixelFormat VideoFormatReading; do
+        printf '%-22s %s\n' "$s" "$(grep -rlw "$s" . --include='*.swift' | wc -l)"
+    done
+
+The output, all four zero:
+
+    VideoFormatRefusal     0
+    videoPixelFormat       0
+    VideoPixelFormat       0
+    VideoFormatReading     0
+
+The type the card *orders* rather than invents is `LabCropPixelFormat`, which does exist:
+`Sources/GorAVPlaybackCore/LabCropEngine.swift:12`, six cases (gray8, yuv420p, nv12, rgb24,
+rgba, bgra). The card adds the reading, not a second layout enum - the check that would
+have caught 1ns-250 runs before the card, not after a failed return.

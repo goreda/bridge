@@ -235,3 +235,14 @@ What is still startable without a caller card: nothing in the subtitle family. T
 `1ns-253 CALLER-video` is cut, so the video family has its caller card. New video rows on `HostTransform`, `FrameUniformABI`, `AspectFit` and `RendererTargetSize` resume **after 1ns-253 returns**, not before: an issued caller card that has not come back proves no reach, and treating it as reach would put the same "not reached" row back in the count with a card number beside it.
 
 Already cut and still startable: 1ns-247, 248 and 249 (HostTransform video parameters, M2), and the subtitle set 237 to 240, 250, 251, plus the two caller cards 252 and 253. So the queue is not empty tonight in either family, which is the first time that has been true since 13:30.
+## Round 224 (2026-12-11 05:07): the last two ranked rows are dropped on evidence, and one video row is cut
+
+**`CONF-global-slang` is implemented at main, not a card.** Read in the closure at `1351be55`: `AudioTrackPlan.preferences(configured:)` at `AudioTrackPlan.swift:101`, returning `Result<[String], LanguagePreferenceRefusal>`, with `LanguagePreferenceRefusal` at `:134`. The ordered preference list this backlog described as missing is what that function is. Dropped on evidence, the way the W2 lesson requires, rather than cut as a card that would order a type the module already carries.
+
+**`LAUNCH-sub-visibility` is implemented at main, not a card.** Read in the same closure: `SubtitleController.LaunchVisibility` at `SubtitleController.swift:83`, `LaunchVisibilityRefusal` at `:78`, `launchVisibility(configured:)` at `:97` with the flag-absent and configured sources, and `applyLaunchVisibility(_:)` at `:112`. The launch decision is typed already.
+
+Both rows therefore move to "implemented in product, awaiting the LEDGER state change", not to `none` and not to a card. `LAUNCH-pause` remains 1ns-244, claimed by gorav's lane.
+
+**One row cut: 1ns-258 `PROP-video-format`**, on `LabCropEngine.swift`'s `LabCropPixelFormat` (`:12`), M2, `n=7`. 1ns-253's return lifted the video-family hold, and this row is the one video row whose seam the desk actually holds: `AspectFit.swift`, `RendererTargetSize.swift` and `MetalRenderer.swift` are in `GorAVMetalPresenter`, which the `1351be55` capture does not carry, and `FrameUniformABI.swift` (117 lines) holds the uniform ABI and no property seam. So the rest of the video set still waits on that module's bytes, and the desk will not cut a card against a file it cannot read.
+
+Open cards after this round: 10 (226, 247, 248, 249, 252, 254, 255, 256, 257, 258), at the target. Backlog ranked cut-ready rows: zero, and the refill needs `GorAVMetalPresenter` at current main.

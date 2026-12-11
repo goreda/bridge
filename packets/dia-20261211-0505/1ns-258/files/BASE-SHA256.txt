@@ -1,0 +1,3 @@
+absent  base (new file: Sources/GorAVPlaybackCore/VideoFormatReading.swift)
+9edf55692e2e17fbbf7d17777fa340e9ce165a15a63ee8e869120a3aa29c4683  VIDEOFMT-tests.swift
+3935e2d336e1debf183757125f01b4dfd3b7500d95bce046ee9b0b0c11ffe6f2  SYMBOL-ABSENCE.txt
