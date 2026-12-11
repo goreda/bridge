@@ -19,8 +19,13 @@ $ grep -n "idleActive" Sources/GorAVPlaybackCore/ObservationSurface.swift
 reader for it exists there.
 
 **What the desk cannot claim, and does not:** that nothing in the tree references the property. This check does
-not cover `GorAVEmbeddedShell` or the test targets, and a producer there would not appear above. If ops
-measures the full tree, that measurement is theirs and belongs in the return, not in this file.
+not cover `GorAVEmbeddedShell` or the test targets, and a producer there would not appear above.
+
+**Inherited, not measured by the desk** (rule 49) - ops, on the full gorav 1351be55 tree, found three
+`idleActive` references: the declaration at `ObservationSurface.swift:29`, a check at
+`observation-tests/main.swift:75`, and **a producer** at `GorAVEmbeddedShell/GorAVEmbeddedSession.swift:2344`,
+which publishes `.bool(false)`. So the sentence above holds inside its own boundary and the tree agrees with
+it: **a producer with no typed reader**, which is the gap this card closes.
 
 Signatures the tests depend on, read at cut and checked by print (rules 46, 47): `ObservationStore.publish`
 takes both arguments unlabelled and returns Bool, `ObservationStore.read` takes one unlabelled argument, and

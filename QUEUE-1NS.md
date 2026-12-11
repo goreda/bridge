@@ -1566,3 +1566,17 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **Also fixed in the conformance script:** an identifier that is both a method and an enum case (`num` in this file) cannot be told apart by name, so it is now **reported as skipped** rather than guessed at - the previous version printed a false MISMATCH on a correct packet.
 
 **Card state:** 1ns open is **1ns-281 only**; 275 to 280 closed RUN-PROVEN per the owner's relay. Cut-ready: ten.
+
+## Round 321b, 2026-12-11 22:17 +03: 1ns-281 corrected and closed - the first card compiled before it was cut
+
+**The compile check came before the cut, not after, and it earned its place.** 321 shipped `HUDStateModel.peakText(pst["hdr_peak"])` at the HDR line, where `pst` is `[String: AnyValue]?` outside the `if let` at `:430`: one diagnostic, `value of optional type '[String : HUDStateModel.AnyValue]?' must be unwrapped`. The line is now `pst?["hdr_peak"]`. **Nothing else changed** - `n(pst, ...)` takes an optional and needed nothing.
+
+**Line numbers in the ledger are the patched file's, not the base's.** The patch adds ten lines, so the consumer is `:454` (format) and `:459` (`peakText`); the producer stays `:165`. `TASK.md` and `SYMBOL-ABSENCE.txt` carry both numberings with the base/patch distinction written out.
+
+**Ops compiled it green at 22:13** - `GorAVCore` rc 0, `GorAVNativeProbeKit` rc 0, `GorAVPlaybackCore` rc 0 (5,542,832 B), test compile rc 0, run `ALL_CHECKS_PASS n=11`, base `56cab7c3…` and patched `3cf3fec2…` both confirmed. So 1ns-281 is **RUN-PROVEN** with `call site: HUDStateModel.swift:165 (producer) and :454/:459 (consumer)`.
+
+**Standing change in the flow:** a card that touches a product file goes to ops for a compile check **before** the round is cut. The desk's own prints (rules 46, 47) catch forms; only the compiler catches an optional that was not unwrapped.
+
+**Also folded in:** 280's `SYMBOL-ABSENCE.txt` now carries ops's full-tree measurement as inherited evidence - three `idleActive` references at 1351be55, including the producer at `GorAVEmbeddedSession.swift:2344` publishing `.bool(false)`. That correction was stashed in round 320 and is landing here.
+
+**Card state:** no open 1ns card. Cut-ready: ten, with rank 19 (the rest of the photon panel) at the top of the call-site candidates.
