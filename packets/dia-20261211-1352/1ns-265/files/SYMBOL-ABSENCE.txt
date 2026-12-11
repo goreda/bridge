@@ -1,0 +1,20 @@
+Pre-cut check run by the desk on the wider export at
+packets/dia-20261211-0040/gorav-5d90e4a7-playback-render/ (119 .swift files).
+
+$ grep -rn --include="*.swift" -E "currentChapter|ChapterReading|positionOutsideTable" . | wc -l
+0
+
+$ grep -rn --include="*.swift" "ChapterNavigationEntry" . | wc -l
+1   (ChapterNavigation.swift:4, its own definition - nothing else in the export carries it)
+
+$ grep -rn --include="*.swift" -E "ChapterNavigationRefusal" . | wc -l
+1   (ChapterNavigation.swift:12, its own definition)
+
+$ wc -l Sources/GorAVPlaybackCore/ChapterNavigation.swift
+46
+
+The module already owns the chapter vocabulary: `ChapterDirection` `:3`, `ChapterNavigationEntry` `:4`
+with its initialiser `:8`, `ChapterNavigationRefusal` `:12` with exactly four cases (`unavailable`,
+`invalidInventory`, `unknownPosition`, `boundary`), and `ChapterNavigation.target(entries:position:direction:)`
+`:16`. Nothing in the export reports WHICH chapter a position is in - `target` only answers a move
+from a position, and the keymap's `add chapter ±1` (`MPVDefaultKeymap.swift:32-33`) has no reader.
