@@ -447,3 +447,21 @@ outside the closure.
 Build directory: `/tmp/runs/gates/build`, modules `GorAVCore`, `GorAVNativeProbeKit`, `GorAVPlaybackCore`,
 `GorAVSubtitles`, `GorAVAudioClockSwift`, plus the C modules `GorAVCAtomics` and `GorAVAudioClock`. Linux
 Swift 6.0.3.
+
+## A release that changes the prefix but not the token is invisible to release-watch
+
+middots release `20261211-capture-chip-r1` moves the served prefix from `20261210-mailing-middots-r1`
+to `20261211-capture-chip-r1` and keeps the module token `v=20261210-mailing-middots-r1` everywhere: 42
+references inside `app.js` in both prefixes, same value. `release-watch.js` compares the token on its own
+module URL (`:10`) with the token it reads off the served `index.html` (`:31`) and reloads only when they
+differ (`:33`). It never compares the path. So a tab still running the previous release computes
+`live === OWN` and does not reload, and the release reaches only tabs somebody reloads by hand.
+
+It is not a cache risk: the path change already gives every module a distinct URL, so nothing stale can
+be served and no two module instances share a URL. The cost is one delayed self-reload on an open tab.
+
+The reason this needs writing down is the gate, not the token. `build-pages` checks that the token is
+coherent across the module graph (658 references, 244 files, 3 trees) and coherence is agreement among
+the references, not agreement with the served release, so a token that is stale but internally
+consistent passes it silently. The lane adds a failure, not a warning, for a new prefix directory in the
+tree without a changed token.
