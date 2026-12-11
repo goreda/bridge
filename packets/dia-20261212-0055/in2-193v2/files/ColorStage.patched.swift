@@ -22,45 +22,6 @@ public enum GamutMode: String, Equatable, Sendable {
     case perceptual, relativeColorimetric
 }
 
-/// Why a configured saturation percentage could not become the module's factor.
-public enum SaturationSelectionRefusal: Error, Equatable, Sendable, CustomStringConvertible {
-    case notANumber(String)
-    /// The percentage is a number, but the factor it implies falls outside the
-    /// band the ABI validates (`0...2`). Refused, never clamped: a clamp hands
-    /// the presenter a factor nobody asked for and reports it as the user's.
-    case outOfBand(Double)
-    public var description: String {
-        switch self {
-        case .notANumber(let t):
-            return "saturation value '\(t)' is not a number"
-        case .outOfBand(let p):
-            return "saturation \(p)% implies a factor outside 0...2"
-        }
-    }
-}
-
-/// The configured saturation, converted **once** into the band this module's
-/// uniforms carry.
-///
-/// mpv speaks percent (`-100` desaturated, `0` unchanged, `+100` doubled); the
-/// module speaks a factor `0...2` validated at `FrameUniformABI.swift:59` and
-/// again by `DisplayTarget`'s own guard. The conversion happens here so no
-/// caller re-derives it, and both edges are inside the band: `-100` is exactly
-/// `0.0` and `+100` exactly `2.0`. One step past either edge is refused by value.
-public enum SaturationSelection {
-    public static func select(configuredPercent value: String?) -> Result<Double?, SaturationSelectionRefusal> {
-        guard let raw = value else { return .success(nil) }
-        let token = raw.trimmingCharacters(in: .whitespaces)
-        if token.isEmpty { return .success(nil) }
-        guard let percent = Double(token), percent.isFinite else {
-            return .failure(.notANumber(token))
-        }
-        let factor = 1.0 + percent / 100.0
-        guard factor >= 0.0, factor <= 2.0 else { return .failure(.outOfBand(percent)) }
-        return .success(factor)
-    }
-}
-
 /// Why a configured gamut value could not become a `GamutMode`.
 public enum GamutSelectionRefusal: Error, Equatable, Sendable, CustomStringConvertible {
     /// `auto` is the player's own negotiation, not a mode this module can name:
@@ -235,5 +196,31 @@ public enum ColorStage {
                            targetPeakNits: target.peakNits,
                            saturation: target.saturation, gamut: target.gamut,
                            softwareFallback: software, receipts: receipts)
+    }
+}
+
+// MARK: - The configured saturation, bound to the module's own selection (in2-193 v2)
+
+public extension ColorStage {
+    /// The configured mpv saturation as the factor `DisplayTarget.saturation`
+    /// takes, **read through the module's own selection** (`selectSaturation`,
+    /// `StageGeometry.swift`) rather than re-derived here.
+    ///
+    /// The conversion and the band both live in that one function: `-100` is
+    /// `0.0`, `100` is `2.0`, `-101` and `101` are refused by value, never
+    /// clamped. This seam adds exactly one thing - the mapping the plan needs:
+    /// **no configured value (or a blank one) is `nil`**, which keeps the
+    /// caller's default of `1.0` and stays different from a refusal. A refusal
+    /// travels unchanged, so a caller can tell "nobody told me" from "what I was
+    /// told is outside the band".
+    static func saturationFactor(configured: String?) -> Result<Double?, SaturationRefusal> {
+        switch selectSaturation(configured: configured) {
+        case .success(let selection):
+            return .success(selection.factor)
+        case .failure(.empty):
+            return .success(nil)
+        case .failure(let refusal):
+            return .failure(refusal)
+        }
     }
 }
