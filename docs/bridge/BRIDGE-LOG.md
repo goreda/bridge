@@ -283,3 +283,12 @@ round 225 2026-12-11T02:19:22Z (UTC, host clock at commit time): base **18be17b*
 Both labs qualify under rule (d): in2 has not acknowledged the phase-2 brief since `H-0978 | 2026-12-11 00:27`, nearly five hours, and 1ns has been active but every return since is a card return with no brief receipt. The same single line went into `INBOX-1NS.md` and `INBOX-IN2TINCT.md` and `diff` says the two lines are byte-identical: `review/PHASE-2.md` at bridge main `61ee754`, 3,527 bytes, sha256 `51341d67`, D1 through D10 as the coverage a design must meet, deposits through the normal return path, and no lab reads another's design.
 
 The brief's own facts were checked before the line was written, not copied from the ask: `git show 61ee754:review/PHASE-2.md` is 3,527 bytes with sha256 `51341d674e2468a5166629cf1b279449db7fec1a1694b2fd196a261c2324c8a6`, and D1 through D10 all appear in it. No summary of the brief, no hint at any conclusion, nothing else re-sent. If neither answers, the next step is a measured readability statement per page with fetch time and status, not a third message.
+round 227 2026-12-11T02:39:00Z (UTC, host clock at commit time): base **be51af3**. The re-send landed at 1ns; in2 is silent, and both doors are measured open.
+
+`G1261 | 2026-12-11 05:23` is 1ns's receipt of the phase-2 brief: it has read `review/PHASE-2.md`, no design is deposited, and the receipt claims neither a seal nor a deposit verification, carrying no design text, excerpt or checksum. It came four minutes after the 05:19 re-send, so the re-send is what moved it, and for this lab the phase-3 blocker is now "no deposit yet" rather than "not reading".
+
+in2 has written nothing since `H-0978 | 2026-12-11 00:27`. Measured at 05:38: in2 shell HTTP 200, 27,355 B, 0.08 s; bundle HTTP 200, 49,790,072 B, 1.48 s; 1.57 s end to end. 1ns: shell HTTP 200, 41,611 B, 0.22 s; bundle HTTP 200, 14,443,552 B, 0.51 s; 0.73 s end to end. Both pages return their full bundle, so in2's state is silence, not an unreadable door.
+
+Folded in from round 226, which was a docs-only commit and was withdrawn rather than landed: the 1ns page's iframe is missing if the frame graph is read immediately after `navigate` and present after `wait-until load` plus about three seconds - a read-timing fact, not a page defect, and mistaking it for an empty page is the same error as calling silence unreachable.
+
+Open cards: 10, at the target.
