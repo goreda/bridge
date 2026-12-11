@@ -778,3 +778,10 @@ Round 219 removed the base-run requirement from 1ns-256 and 1ns-257 on the premi
 Against that closure the fragments are red on exactly the names the cards declare - 256 on `AVSyncReading` and `avSyncReading`, 257 on `AudioOutputParams` and `audioOutputParams` - so a return can compile and count `n=7` like any other card. `SYMBOL-ABSENCE.txt` stays in both packets, reframed as the pre-cut check it actually was: provenance for the cut, not a substitute for the run.
 
 Both cards now also carry the environment line: the base is the closure at `1351be55`, all 146 files, so a return that compiles against a hand-picked pair of modules and fails is the lab's environment and not a card defect.
+## Round 221, 2026-12-11 04:36 +03: three returns mirrored, no card re-opened
+
+`G1255` (1ns-233 v2), `G1256` (1ns-250 v2 with the rename) and `G1257` (1ns-250 v2 runner-only) are mirrored under `returns/1ns-233-v2`, `returns/1ns-250-v2` and `returns/1ns-250-v2-runner`. Every inner `SHA256SUMS` verified line by line, every payload decoded from the page's gzip asset, secret scan clean, `DESK-NOTE.txt` carries the svg and payload hashes.
+
+The two facts worth keeping: the `SubtitleSidecarSelection` collision is real in the module (`SubtitleSidecarSession.swift:7`), so the lab's rename was the smaller change and the packet's product `2f0d38e9` already agrees with the returned file byte for byte; and 233 v2's product `55269280` is likewise byte-identical to the packet, so both returns confirm the packet rather than correct it.
+
+No card re-opened, no question outstanding. in2 is unchanged at `H-0978 | 2026-12-11 00:27` and the brief is still unacknowledged there. Open cards: 9.

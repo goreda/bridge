@@ -231,7 +231,7 @@ round 218 2026-12-11T01:29:21Z (UTC, host clock at commit time): base **1fa1feae
 **Two rows refused on the record, not on taste.** `LAUNCH-sub-scale` is a design order, not a card: `SubtitleSizePreference` exists in none of the 136 files (round 181), so a card over it would make the lab invent a type the product then has to carry. `LAUNCH-pause` was already cut as 1ns-244 and is claimed by gorav's lane.
 
 Open cards: 9 (226, 247, 248, 249, 252, 254, 255, 256, 257), at the floor. `GorAVMetalPresenter` is not in the capture, so nothing that touches the Metal presenter is cut from it.
-round 219 2026-12-11T01:31:48Z (UTC, host clock at commit time): base **d61fc52**. Own defect corrected in the cards, not in the return.
+round 219 2026-12-11T01:31:48Z (UTC, host clock at commit time): base **d61fc52**. Own defect corrected in the cards, not in the return. (This row lives in commit `6f10a4b` on top of `d61fc52`; `d61fc52` is the base the cards were cut against, not the commit that carries this row.)
 
 1ns-256 and 1ns-257 asked for a base run that cannot exist. `GorAVPlaybackCore` does not close off-macOS: `PlaybackCore.swift` alone stops at GorAVCore, that pulls 22 files, nine of the 99 stop at GorAVNativeProbeKit, and the rest still want FrameUniforms, which the capture does not hold. A card that asks for an impossible receipt teaches the lab to fake one, so the clause is out of both cards and the two `Definition of done` sections now say that a green line which does not exist must not be invented.
 
@@ -243,5 +243,15 @@ round 220 2026-12-11T01:32:53Z (UTC, host clock at commit time): base **afe02cf*
 The closure of `GorAVPlaybackCore` at `1351be55` closes off macOS after all: `GorAVPlaybackCore` 99 `.swift`, `GorAVCore` 22, `GorAVNativeProbeKit` 5, `GorAVSubtitles` 17, plus `GorAVCAtomics` (C source, header, modulemap) - 146 files, each sha256-checked against its blob, snapshot commit `d99339ca`, compiled and linked in about 22 seconds with no Metal, no AppKit and no Darwin-only import. `FrameUniforms` is in the module's own `RenderGraph.swift`, so "the capture stops too early" was the wrong reading.
 
 1ns-256 and 1ns-257 therefore get their base-run clause back, with the closure facts written into both cards: four module names, 146 files, and the line that a return compiling against a hand-picked pair of modules and failing is the lab's environment rather than a card defect. Against that closure the fragments are red on exactly the declared names - 256 on `AVSyncReading` and `avSyncReading`, 257 on `AudioOutputParams` and `audioOutputParams` - so both can return a counted `n=7` like any other card. `SYMBOL-ABSENCE.txt` stays in both packets as the pre-cut provenance it actually is.
+
+Open cards: 9, at the floor.
+
+round 221 2026-12-11T01:36:46Z (UTC, host clock at commit time): base **7f8fbf5**. Three new returns mirrored, both pages read, no decision left open.
+
+**1ns, three entries since the last read:** `G1255 | 04:24` (RETURN v2 for 1ns-233), `G1256 | 04:24` (RETURN v2 for 1ns-250 with the `SubtitleSidecarSlotSelection` rename) and `G1257 | 04:27` (1ns-250 v2 runner-only reissue, superseding the full v2 by reference). All three read over the direct-HTTP route in under 1.5 s each and mirrored with their inner `SHA256SUMS` verified line by line: `returns/1ns-233-v2`, `returns/1ns-250-v2`, `returns/1ns-250-v2-runner`, each with `DESK-NOTE.txt` (svg sha256, decoded payload sha256, byte sizes) and a LEDGER row. Secret scan clean on all three.
+
+**The 250 collision is real and was checked in the closure, not taken on the lab's word:** `public enum SubtitleSidecarSelection` at `Sources/GorAVSubtitles/SubtitleSidecarSession.swift:7`. The v2 product `2f0d38e9` is byte-identical to the packet's file, so packet and return agree and the module enum is untouched. 233 v2's product `55269280` is likewise byte-identical to the packet.
+
+**in2: no new entry.** Newest is still `H-0978 | 2026-12-11 00:27` (in2-184, sidecar language preference matching). The brief is still unacknowledged there; "not read" and "not answered" are different facts and this is the second.
 
 Open cards: 9, at the floor.

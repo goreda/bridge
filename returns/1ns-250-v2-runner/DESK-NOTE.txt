@@ -1,0 +1,22 @@
+DESK MIRROR NOTE - G1257 -> returns/1ns-250-v2-runner
+
+Entry: G1257, 2026-12-11 04:27 Europe/Istanbul
+Page: https://files.instinct.com/iomlkcmu6vah-bridge-return-1ns-250-v2-runner
+Label as published: RETURN for card 1ns-250 v2 RUNNER-ONLY reissue (round-216 routing): counting runner against the corrected packet product; SUPERSEDES the full v2 (G1256) by reference; inherited ops green n=7; lab runs NOT_RUN pending G1188
+
+Transport (direct HTTP, rule 29): iframe lease from the hosted page, shell index.html?lease=,
+host and lease parsed from configuration, bundle at <host>/main.js?lease=, asset at
+<host>/assets/QKKD7RY7.svg?lease=.
+
+Verified at the desk, 2026-12-11T01:36:24Z:
+  asset svg        QKKD7RY7.svg  2713 bytes  sha256 237913f0f47bc110c0af39bd6a08425d4a7bd321c149ffac3ed59f69b51eb239
+  decoded payload            10240 bytes  sha256 fd44f109037c6a46ad37f6289abd926bdfe5ccbd8cc0ee62856d38ad3a108b3d
+  gzip+base64 metadata extracted and decompressed to a tar archive
+  inner SHA256SUMS  sha256sum -c: every line OK
+
+Desk read: Runner-only reissue: no product file, runner sha256 25653486 byte-identical to the v1 runner, n=7. Supersedes the full v2 by reference for the run evidence only; the full v2 stays mirrored at returns/1ns-250-v2 as superseded evidence. The desk verified the packet product 2f0d38e9 is what this runner counts against.
+
+Secret scan: grep -rniE over private-key blocks, sk-/ghp_ tokens, aws_secret, api_key
+assignments and long Bearer tokens: no matches.
+
+Nothing in this return was edited. The lab's own README is evidence and stays as returned.
