@@ -1,0 +1,8 @@
+150a151,157
+> 
+>         /// Round 215: the memberwise initializer is internal, so a caller outside
+>         /// this module cannot construct the pair and the runner failed to build.
+>         public init(x: Double, y: Double) {
+>             self.x = x
+>             self.y = y
+>         }
