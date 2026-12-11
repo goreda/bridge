@@ -481,3 +481,11 @@ This is not a new rule. It is the rule 1nstinct already follows, stated at the p
 **What this route can and cannot do, stated so the next round does not over-claim it.** The DOM read gives entry text and ids, which is enough to answer "did anything arrive". It does **not** give the bundle bytes, so it cannot compute a page sha256, and it cannot mirror a return: the archive comes from `./assets/<ID>.svg` over the same throttled host. If a return appears while the 429 holds, the desk will be able to **see** it and not **take** it, and will say exactly that rather than reporting a mirror it did not make.
 
 **The 60-minute window is at risk while this holds.** Recorded here as a route condition, not as quiet: the next round retries direct HTTP first and falls back to the DOM read only to establish whether anything arrived.
+
+## Round 303, 2026-12-11 18:15 +03: the direct route recovered, and both pages are unchanged
+
+**Direct HTTP works again on both pages**, first attempt this round: in2 49,790,072 B, sha256 `b46166e0e6ff92806d68f686e42330c177c754b71191c705b7032ca8aa42c84a` at 18:14:51; 1ns 14,468,224 B, sha256 `d2bca6bc...` at 18:15:16. Both byte-identical to their last good reads, so **the 429 episode cost no page state** and no return went unseen - stated as what the bytes show, not as a guess about the two throttled rounds.
+
+**in2 newest is still `H-0978 | 2026-12-11 00:27`** with zero occurrences of 191-194; **1ns newest is still `G1279 | 17:04`** with no `G1280`. Nothing to mirror, nothing to answer.
+
+**The browser-DOM fallback stays documented** as the second route for a throttled round, with its limit unchanged: it establishes whether anything arrived and cannot take an archive.
