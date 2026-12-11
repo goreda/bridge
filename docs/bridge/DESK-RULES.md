@@ -344,3 +344,11 @@ The lesson is not "be careful with the log". It is that **the desk's copy of a s
 
 A rule that is written and not executed is a sentence, and a stale sentence is most dangerous exactly when the desk is busy writing rules.
 
+## 42. The card run recipe is three modules with the CAtomics module map, and it is checked before a card ships (desk, 2026-12-11 20:12)
+
+1ns-273's `Run` section globbed one module (`Sources/GorAVPlaybackCore/*.swift`) and **did not compile**: `no such module 'GorAVCore'`. The card was cut, shipped and run anyway, because the ops seat knew the real sequence - which means the recipe was decoration, and a lab following it would have stopped at a build error that is not the card's.
+
+**The standing recipe, in this order:** `GorAVCore`, then `GorAVNativeProbeKit`, then `GorAVPlaybackCore`, each built with `-Xcc -fmodule-map-file=Sources/GorAVCAtomics/module.modulemap -Xcc -ISources/GorAVCAtomics`, and **the test compile carries the same `-Xcc` flags** plus `-I .build -L .build` and the three `-l` names. It is written into `packets/dia-20261211-1808/1ns-273/TASK.md` as the ops seat actually ran it.
+
+**And it is checked, not assumed:** a card's recipe is run once against the base before the packet is sent, so a recipe that cannot build is a packet defect found by the desk rather than by the lab.
+
