@@ -565,3 +565,13 @@ waiting on: the desk's packets for B26-B32 plus ranks 11 and 12, 2026-12-11 19:3
 **One row written back (rank 16):** `ObservationStore.read` cannot distinguish **never published** from **published `.none`** - both come back as `.none`, and 277's own reader reports both as `unavailable`. The next row is a read that says which: `.absent` versus `.value(.none)`, with the rule that a caller who needs "the store never had this" must not have to guess it from a value that means "it has no value".
 
 **Cut-ready after this cut: ten** - B27 `metadata`, B28 `media-title`, B31 `hwdec-current`, B32, rank 13 (refusal counters), rank 16 (store absence), and the rest of the round-307 refill. B24 `duration` stays held; `metadata`/`media-title` still have no carrier found.
+
+## Cut 2026-12-11 21:26 (round 318): rank 16 cut with its implementation
+
+**Rank 16 `store absence` is cut as 1ns-278** at `packets/dia-20261211-2124/` (`n=11`), implementation carried (`TrackedObservationStore.swift` `d7ecdf87...`). Anchor: `ObservationStore.read` `ObservationSurface.swift:103` returning `values[property] ?? .none`, and the storage itself `:88` being `private`.
+
+**The rule it pins:** absence is recorded **at publish time**, never inferred from a value - publishing `.none` is a publish, so the property is `.present(.none)` and never `.absent`; a dedup skip is still a publish for this purpose; and absence is not a value (`.absent != .present(.none)`). Because the store's storage is `private`, the distinction cannot be added from outside the type, so the card is a wrapper that records it where it exists.
+
+**One row written back (rank 17):** 1ns-277's `readNumber` reports both cases as `unavailable`; with 278 the distinction exists, so the next row is **the numeric reading that uses it** - a refusal `.notPublished(property:)` separate from `.unavailable(property:)`, with the rule that a caller must never get the same refusal for "never published" and "published unavailable", and that the two readers must agree rather than each inventing its own vocabulary.
+
+**Cut-ready after this cut: ten** - B27 `metadata`, B28 `media-title`, B31 `hwdec-current`, B32, rank 13 (refusal counters), rank 17 (numeric reading uses absence), and the rest of the round-307 refill. B24 `duration` stays held; `metadata`/`media-title` still have no carrier found.

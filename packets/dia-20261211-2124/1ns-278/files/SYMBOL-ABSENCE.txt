@@ -1,0 +1,25 @@
+Pre-cut check run by the desk on the pinned closure the desk holds at
+snapshots/main-bytes/gorav-1351be55-modules/ (143 .swift files under Sources/, gorav 1351be55).
+
+$ grep -rn --include="*.swift" -E "TrackedObservationStore|ObservationReadState|readState|publishedPropertyCount" . | wc -l
+0
+
+$ grep -n "public func read(_ property" -A 4 Sources/GorAVPlaybackCore/ObservationSurface.swift
+103:    public func read(_ property: ObservationProperty) -> ObservationValue {
+104:        lock.lock()
+105:        defer { lock.unlock() }
+106:        return values[property] ?? .none
+107:    }
+
+$ grep -n "private var values" Sources/GorAVPlaybackCore/ObservationSurface.swift
+88:    private var values: [ObservationProperty: ObservationValue] = [:]
+
+The store's storage is `private`, so the distinction between "never published" and "published as .none"
+cannot be added from outside the type. It exists only at the publish, so the wrapper records it there -
+which is why this card is a wrapper and not an extension of the store.
+
+Signatures the tests depend on, read at cut and checked by print (rules 46, 47): `ObservationStore.publish`
+takes both arguments unlabelled and returns Bool, `ObservationStore.read` takes one unlabelled argument, and
+the wrapper's own `readState` takes one unlabelled argument.
+
+Reference file sha: ObservationSurface.swift 0c7a3becba9f56c8b05d5ce819f467d8bff753e8eec8d5e9a3a4e1d523cef1fc.
