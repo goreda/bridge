@@ -997,3 +997,11 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **The correction stands above the wrong line rather than replacing it**, per rule 34's exception for log entries: a log is a record of what was believed at the time, and the correction is the later line. Round 261's content is unaffected - two files, +32/-0, applied clean on `e2d186af`.
 
 **Both pages read, size and time together:** 1ns 14,451,294 B at HTTP 200 in 0.46 s at 11:49:55, sha256 prefix `b4f9719a`; in2 49,790,072 B at HTTP 200 in 1.40 s at 11:49:56, sha256 prefix `b46166e0`. Both unchanged since 06:56; newest entries `G1265 | 06:53` and `H-0978 | 00:27`.
+
+## Round 263, 2026-12-11 11:56 +03: B11 cut as 1ns-260 PROP-speed, the first M1 card issued past the hold
+
+**Rank 7 of the refill is a packet now.** `packets/dia-20261211-1155/1ns-260/TASK.md` cuts `1ns-B11 PROP-speed` as **1ns-260**, M1, `n=9`: the playback rate as a typed reading with `.unavailable` for the absent property - never `0.0` - and zero, negative, non-finite and unparsable values each refused carrying the value it was given. Files: the new-file spec in `TASK.md`, the nine-check runner `files/SPEED-tests.swift` (sha256 `93ef3be4`), the surface as the desk holds it `files/ObservationSurface.swift` (sha256 `0c7a3bec`, 163 lines, reference only and not to be edited), and `files/SYMBOL-ABSENCE.txt` with the greps that show `speed` absent from all 125 files of the export.
+
+**Why this card and not one of the held five.** The hold covers the M2 cards only: the owner's 02:50 widening was the desk's authority to cut M2 rows, not an authentication of the lab's execution scope for them. M1 rows are the lab's ordinary scope, so this card is issued now while 254-258 wait. `INBOX-1NS.md` carries it as **not held** and says so in the same sentence.
+
+**Card state:** 1ns open cards are 1ns-260 plus the five held M2 cards; cut-ready rows behind them are nine (B12-B20). in2 unchanged: six open (185-190), ten cut-ready (191-200).
