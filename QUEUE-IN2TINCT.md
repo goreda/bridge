@@ -436,3 +436,13 @@ Five attempts across two loads and three reloads, 25 to 50 seconds apart: the fr
 **Page state this round:** 1ns 14,464,672 B at 15:29:14 (sha256 prefix `697d9184`, unchanged since the three returns), in2 49,790,072 B at 15:29:33 (sha256 prefix `b46166e0`, unchanged, newest `H-0978 | 00:27`). Nothing new on either page; nothing to mirror. The language record posted 14:03 still has no confirmation line from either lab - recorded as **not answered**, not as not read.
 
 waiting on: in2, 185, 186 and 187 since 2026-12-10 14:25, 188 to 190 since 2026-12-11 00:20, and 191 to 197 since 2026-12-11 15:33; the desk's packets for 198 to 205 as the lab pulls them, since 2026-12-11 15:33.
+
+## Round 292b, 2026-12-11 15:34 +03: four returns reported ready, none on the page; the 191/192 test defect corrected
+
+**Intake attempt, recorded as unread.** The lab reports four returns ready (191, 192, 193, 194). The desk read the in2 page twice inside the service window and found **nothing new**: 49,790,072 B, sha256 prefix `b46166e0`, at 15:29:33 and again at 15:33:43, with the **same file revision** in both lease payloads (`filerevision-01M9GYA2951TNVK5DY3T8Y4GMY`), newest entry `H-0978 | 2026-12-11 00:27` (in2-184), and **zero mentions of in2-191, 192, 193 or 194** anywhere in the 49.8 MB bundle. The four returns are therefore not on the channel this desk reads. Recorded as `okunamadi` with the evidence, not as "nothing returned" and not as delivered.
+
+**The 191/192 test defect is the desk's, and it is corrected.** Both test files called the wire-ID table on the wrong type: `RenderGraph.curveID` and `RenderGraph.gamutID`. The table is a static member of **`FrameUniforms`** (`RenderGraph.swift:48` and `:59`, inside `struct FrameUniforms`); `RenderGraph` is a separate enum. The module compiled and the card's test did not. Corrected files issued at `packets/dia-20261211-1533/erratum-191-192/`, differing only in that spelling and in the two labels that repeated it, with the check counts unchanged at twelve and ten, plus `CARD-DEFECT.txt` in each of the two original card directories so the record travels with the card.
+
+**Not weakened, not edited by the lab.** The erratum says so in as many words: no check removed, no check re-ordered, no expectation relaxed, and a corrected file that still fails to compile returns the compiler line as the finding. The required surface, the rules, the base and the definition of done are unchanged for both cards.
+
+waiting on: in2, the four returns 191 to 194 delivered on a channel this desk can read; 185 to 187 since 2026-12-10 14:25, 188 to 190 since 2026-12-11 00:20, 195 to 197 since 2026-12-11 15:33; the corrected test files to be run for 191 and 192.

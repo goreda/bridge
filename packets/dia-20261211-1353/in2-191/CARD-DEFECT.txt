@@ -1,0 +1,7 @@
+Card defect, recorded 2026-12-11 15:34 by the desk.
+
+The test file issued with this card, files/TONEMAP-tests.swift, called `RenderGraph.curveID(...)` at S12.
+That symbol does not exist: the wire-ID table is `FrameUniforms.curveID` (RenderGraph.swift:48, inside
+struct FrameUniforms). The module compiled; the card's test did not. The failure was the card's, and it
+is replaced by packets/dia-20261211-1533/erratum-191-192/TONEMAP-tests.swift, which differs only in that
+spelling. No check was removed, weakened or re-ordered.
