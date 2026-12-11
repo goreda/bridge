@@ -1580,3 +1580,15 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **Also folded in:** 280's `SYMBOL-ABSENCE.txt` now carries ops's full-tree measurement as inherited evidence - three `idleActive` references at 1351be55, including the producer at `GorAVEmbeddedSession.swift:2344` publishing `.bool(false)`. That correction was stashed in round 320 and is landing here.
 
 **Card state:** no open 1ns card. Cut-ready: ten, with rank 19 (the rest of the photon panel) at the top of the call-site candidates.
+
+## Round 323, 2026-12-11 22:38 +03: 1ns-282 cut after a green compile check, with a delivery row
+
+**`1ns-282` issued** at `packets/dia-20261211-2233/`, `n=11`, base = gorav `1351be55` **plus 1ns-281** (`3cf3fec2…`). Ten `applyPhoton` cells move from `.num(..., 0)!` to `.optNum(..., nil)`, `numText` and `hdrZone` are added, and the HDR line prints `n/a` and `unknown` instead of measured zeros and a guessed zone.
+
+**Ops compiled it before the cut** (all three modules rc 0, test compile rc 0, `ALL_CHECKS_PASS n=11`, patched `d3328a0d…`), which is the flow the owner set after five failed flights. Two defects were caught by checks rather than by a failed run this round: the doubled backslash in `String(format: "%.\(decimals)f")` (the desk, reading its own output) and a checker that treated a defaulted parameter as required (fixed: `decimals:?` is now optional at the call site).
+
+**Delivery rows supplied:** `files/DELIVERY-ROW.tsv` carries the tab-separated rows for **1ns-281** and **1ns-282** for the lab's `delivery.tsv`. The desk does not hold that file, so the rows are text to append where it lives - a row the desk cannot write is handed over, not assumed.
+
+**Pages read at 22:33 (direct HTTP, both 200):** 1ns unchanged - newest `G1279`, sha256 `d2bca6bc...`; in2 unchanged - newest `H-0978`, sha256 `b46166e0...`, 191-194 zero. Nothing to mirror.
+
+**Card state:** 1ns open is **1ns-282 only**; 275 to 281 closed RUN-PROVEN. Cut-ready: ten.

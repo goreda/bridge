@@ -1,0 +1,2 @@
+1ns-281	Sources/GorAVPlaybackCore/HUDStateModel.swift	3cf3fec2190120059f121091790b2b724994d0388561bb63e25962a98d1b31ae	product-patch	call site: HUDStateModel.swift:165 (producer) and :454/:459 (consumer); compile-checked, ALL_CHECKS_PASS n=11
+1ns-282	Sources/GorAVPlaybackCore/HUDStateModel.swift	d3328a0d7fe5f3e8cc1e88e32a7471e54d26c90548644e7ec52647c22b32eec7	product-patch	call site: HUDStateModel.swift:165 (producer, 281) and :480-483 (consumer); compile-checked, ALL_CHECKS_PASS n=11
