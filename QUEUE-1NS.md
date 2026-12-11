@@ -1015,3 +1015,11 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **Run status: NOT_RUN, count predicted at n=9.** Nine executing top-level `check(...)` statements plus the runner's own helper; the runner refuses a hollow green with an explicit `n=0` exit 1. **Owed: a Linux Swift 6.0.3 run against the 146-file closure at `1351be55`** - until it exists this card is mirrored and verified, not run-proven, and the QUEUE says so rather than rounding up.
 
 **Card state:** 1ns-260 is returned and awaiting its run; the five held M2 cards are unchanged; cut-ready rows behind them are nine (B12-B20).
+
+## Round 265, 2026-12-11 12:14 +03: B12 cut as 1ns-261 PROP-seeking, issued the same round
+
+**Rank 8 of the refill is a packet now:** `packets/dia-20261211-1215/1ns-261/TASK.md`, M1, `n=10`. The seek flag as a typed state - `.unavailable`, `.idle`, `.seeking(returnTo:)` - built to agree with the product's own `seekOrigin` at `PlayerControlPlane.swift:40` ("the state a seek began from (.playing or .paused); nil when not seeking"), not to duplicate it. Two refusals carry the card: a seek with no origin is refused rather than defaulted to `.playing`, and an origin while idle is refused as a contradiction. Files: the ten-check runner (`files/SEEKREPORT-tests.swift`, sha256 `8f8b9718`), the lifecycle file as the desk holds it (`files/PlayerControlPlane.swift`, sha256 `39b9a597`, 94 lines, reference only), and `files/SYMBOL-ABSENCE.txt` with the greps.
+
+**Issued in the same round** as `INBOX-1NS.md`, not held: M1 is the lab's ordinary scope. That is the round-264 lesson applied - a card cut and not issued sits in the desk's drawer while the lab waits.
+
+**Card state:** 1ns open are 1ns-261 plus the five held M2 cards; 1ns-260 is returned, mirrored, and waiting on its Linux run. Cut-ready rows behind them: eight (B13-B20). in2 unchanged: six open, ten cut-ready.
