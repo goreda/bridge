@@ -441,3 +441,10 @@ NEW CARD, 2026-12-11 22:54: **1ns-283 issued** (the grain panel stops reporting 
 - Eight `applyGrain` cells become `.optNum(..., nil)`; the grain size line renders through `numText`, so an unmeasured size reads `base size: manual (n/a)` instead of `(0.00)`.
 - **`size_trim` is not touched:** its `1` is the model's neutral multiplier, a default and not a reading, and the test pins that a default is not an absence.
 - Compile-checked before the cut: `CARD_COMPILE_OK GorAVPlaybackCore ALL_CHECKS_PASS n=11`. Delivery row in `files/DELIVERY-ROW.tsv`.
+
+NEW CARD, 2026-12-11 23:15: **1ns-284 issued** (the chrome panel stops naming a filter it was not told about), `packets/dia-20261211-2313/1ns-284/TASK.md`, `n=11`. **Base = `1351be55` with 281, 282 and 283 applied** (`10098499…`).
+- **The defect is a name, not a number:** `filterName` defaulted to `"orange"` when `filter_idx` was missing, so the panel claimed a filter that was never reported. Five cells become `.optNum(..., nil)`, `chromeFilterName` names only a measured index, everything else prints `n/a`.
+- Compile-checked with `tools/check-card-compile.sh`: `CARD_COMPILE_OK GorAVPlaybackCore ALL_CHECKS_PASS n=11`. Delivery row in `files/DELIVERY-ROW.tsv` (it lands in the delivery tree after 283's receipt).
+NEW CARD, 2026-12-11 23:15: **1ns-284 issued** (the chrome panel stops naming a filter it was not told about), `packets/dia-20261211-2313/1ns-284/TASK.md`, `n=11`. **Base = `1351be55` with 281, 282 and 283 applied** (`10098499…`).
+- **The defect is a name, not a number:** `filterName` defaulted to `"orange"` when `filter_idx` was missing, so the panel claimed a filter that was never reported. Five cells become `.optNum(..., nil)`, `chromeFilterName` names only a measured index, everything else prints `n/a`.
+- Compile-checked with `tools/check-card-compile.sh`: `CARD_COMPILE_OK GorAVPlaybackCore ALL_CHECKS_PASS n=11`. Delivery row in `files/DELIVERY-ROW.tsv` (it lands in the delivery tree after 283's receipt).

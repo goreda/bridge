@@ -1,0 +1,19 @@
+Pre-cut check run by the desk on the pinned closure the desk holds at
+snapshots/main-bytes/gorav-1351be55-modules/ (143 .swift files under Sources/, gorav 1351be55).
+
+**Measured over:** those 143 files, and nothing else.
+**NOT measured:** `Sources/GorAVEmbeddedShell`, `Sources/GorAVMacShell`, the Metal presenter, the test targets,
+and every other file of the gorav tree the desk does not hold.
+
+## The call site, read at the 283 baseline
+
+$ grep -n 'filterName = ' Sources/GorAVPlaybackCore/HUDStateModel.swift
+616:            let filterName = (cs != nil && fi >= 0 && fi < names.count) ? names[fi] : "orange"
+
+$ grep -n '"filter_idx"\|"filter_strength"\|"contrast_amount"\|"shadow_lift"\|"highlight_rolloff"' Sources/GorAVPlaybackCore/HUDStateModel.swift
+the five cells in `applyChrome`, each `.num(num(..., fallback: 0)!)` at the baseline
+
+The default `"orange"` is the defect this card names: a **name** printed for an index that was never measured.
+A number nobody measured is a wrong number; a name nobody measured is a claim about which filter is running.
+
+Reference file sha: HUDStateModel.swift at the 283 baseline 100984991f2f9804bcc427a58e689bbc0fc863adc8dfcb7ecff35f32854c7b7c.
