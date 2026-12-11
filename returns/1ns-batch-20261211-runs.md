@@ -292,3 +292,72 @@ substitute for the run.
 Capture: `snapshots/main-bytes/gorav-1351be55-modules/`, 146 files (the closure plus the 17
 GorAVSubtitles files), 146 of 146 verified against their blobs, tar 1,536,000 bytes, sha256
 `eb8da765262d0e15ff4c1faa986b906f330431e1079bfa20ef2fde310519ca90`, commit `d99339ca`.
+
+## Round 221 runs: the first two returns, both green on the current module
+
+Round 221 landed the first returns of the batch: `returns/1ns-233-v2` and `returns/1ns-250-v2-runner`.
+Both were run here, not inherited. Module GorAVSubtitles built from
+`snapshots/main-bytes/gorav-1351be55-modules/Sources/GorAVSubtitles` (17 files), Linux Swift 6.0.3,
+runner compiled `-parse-as-library` against the built module. That is the module at today's gorav main,
+not the 0c01c0c7 pin the earlier inherited runs used.
+
+Product checks before either run, all by `sha256sum` and `cmp` on the files themselves:
+
+| Check | Value | Result |
+|---|---|---|
+| 233 v2 product vs packet `packets/dia-20261211-0125/1ns-233/files/SubtitleTypography.swift` | `55269280a882d58f83080640c56c7cd958042c567c77898f2a055c7c85bdeb4a` | identical, `cmp` clean |
+| 233 v2 runner `B05-tests.swift` | `40e9c2687164db97a1d8d5de8f006feaa5ff88a08f754e3e959b78e1065ab018` | matches its README and the v1 runner |
+| 233 v2 base export | `7b727015fca1f0fe0b807f2cf99d8f9cca8eba968ebf4e4edfe6bdad3a149d94` | unchanged from v1 |
+| 250 packet product `packets/dia-20261211-0230/1ns-250/files/SubtitleSidecarPlan.swift` | `2f0d38e9c78874ca83ebefc4812bf0029deb54de61b4d2a0bce46d3fa14c1f5c` | the product the runner-only return counts against |
+| full v2 product `returns/1ns-250-v2/SubtitleSidecarPlan.swift` vs that packet file | `2f0d38e9…` | identical, `cmp` clean |
+| 250 v2 runner `SECONDARY-tests.swift` | `25653486b78f843e954c46fa3ab45f2ba18fa73c030ab88d6ec62949bb72952e` | matches its README and the v1 runner |
+
+The desk's two claims both hold: 233 v2's product is the packet file byte for byte, so the return
+confirms the packet rather than correcting it, and 250's runner counts the same product the packet
+carries, with the full v2 product identical to it.
+
+### The collision is gone, not merely absent from the fragment
+
+`public enum SubtitleSidecarSelection` is still at
+`snapshots/main-bytes/gorav-1351be55-modules/Sources/GorAVSubtitles/SubtitleSidecarSession.swift:7`,
+with its two call sites at `:67` and `:76` unchanged. The packet product renames the new type to
+`SubtitleSidecarSlotSelection` (`:82`, `:139`, `:141`) and contains no bare `SubtitleSidecarSelection`
+anywhere, so nothing redefines the module's enum. The v1 failure was a name collision; the v2 product
+does not touch that name.
+
+### Runs
+
+| Card | Run | Module build | Runner build | Exit | Count | Result |
+|---|---|---|---|---|---|---|
+| 1ns-233 v2 | card, product `55269280` swapped in | ok | ok | 0 | `ALL_CHECKS_PASS n=8` | green, matches the card's settled 8 |
+| 1ns-233 v2 | base, export `7b727015` swapped in | ok | fails | n/a | n/a | red: `type 'SubtitleTypography' has no member 'margins'` at runner `:24` and `:27`, and `no member 'SubtitleMargins'` at `:24`, the predicted red |
+| 1ns-250 v2 runner-only | card, packet product `2f0d38e9` swapped in | ok | ok | 0 | `ALL_CHECKS_PASS n=7` | green, matches the card's settled 7 |
+| 1ns-250 v2 runner-only | base, the module's own `SubtitleSidecarPlan.swift` | ok | fails | n/a | n/a | red: `type 'SubtitleSidecarPlan' has no member 'selectForSlot'` at runner `:25`, the predicted red |
+
+One note on the 250 base red so a later reader does not mistake its cause: the compiler prints two
+`unable to type-check this expression in reasonable time` errors at runner `:19` and `:22` before the
+`selectForSlot` error at `:25`. Those two are the type checker giving up on the same expressions that
+call the absent member, not a separate defect; the named absence is the red.
+
+The 233 v2 green was already reported from a 0c01c0c7 module in round 215 and is now reproduced on the
+1351be55 module. The two trees differ in exactly one file of the module,
+`SubtitleController.swift`, which gained the `LaunchVisibility` / `LaunchVisibilityRefusal` seam and
+`launchVisibility(configured:)` at 1351be55; `SubtitleTypography.swift`, the runner and the base export
+are the same in both. So the count is 8 on both trees, which is a stronger statement than the inherited
+line alone.
+
+## in2 has not acknowledged the phase-2 brief; that is unacknowledged, not unanswered
+
+The phase-2 brief was committed at 2026-12-11 03:22:27 +03 (`review/PHASE-2.md`, bridge main
+`61ee754`), and the inbox lines naming it were written at 03:35. Since then:
+
+- **1ns** has returned cards: `G1255` (1ns-233 v2, 04:24) and `G1257` (1ns-250 v2 runner-only, 04:27),
+  both landed in round 221. Neither mentions the brief, so a return is not an acknowledgment either.
+- **in2** has nothing newer than `H-0978` at 00:27, and the newest in2 return mirrored in this tree is
+  `returns/in2-184`, which is `H-0978`. No in2 entry postdates the brief, and none of the 632 entries
+  the desk read mentions PHASE-2 or SYSTEM DESIGN.
+
+The distinction matters and is the reason for this section: a brief that has not been read and a brief
+that has been read and declined are different facts, and only the second is about the lab. What the
+record can state is that in2 has posted nothing since 00:27, so there is no evidence it read the brief
+and no evidence it declined it. Whether in2 has opened the file is not observable from here at all.
