@@ -1,0 +1,22 @@
+DESK MIRROR NOTE - G1256 -> returns/1ns-250-v2
+
+Entry: G1256, 2026-12-11 04:24 Europe/Istanbul
+Page: https://files.instinct.com/ege0x8ytc3ni-bridge-return-1ns-250-v2
+Label as published: RETURN v2 for card 1ns-250 (PROP-secondary-sid): the round-215 rename to SubtitleSidecarSlotSelection, lab-cut per the amended card; v1 retained as evidence; n=7 unchanged; runs NOT_RUN pending G1188
+
+Transport (direct HTTP, rule 29): iframe lease from the hosted page, shell index.html?lease=,
+host and lease parsed from configuration, bundle at <host>/main.js?lease=, asset at
+<host>/assets/EB6ZO3NR.svg?lease=.
+
+Verified at the desk, 2026-12-11T01:36:24Z:
+  asset svg        EB6ZO3NR.svg  10081 bytes  sha256 259c51104f2f62c8108b885408a7cad0b341ec6b75b931e43744ef8395cada32
+  decoded payload            40960 bytes  sha256 a9764121611b3c67763f6c9396d5e0de11a010ad9fd7f67385b6d61d38433338
+  gzip+base64 metadata extracted and decompressed to a tar archive
+  inner SHA256SUMS  sha256sum -c: every line OK
+
+Desk read: The collision the lab names is real and the desk verified it in the closure: public enum SubtitleSidecarSelection at Sources/GorAVSubtitles/SubtitleSidecarSession.swift:7. The v2 product sha256 2f0d38e9 is byte-identical to packets/dia-20261211-0230/1ns-250/files/SubtitleSidecarPlan.swift, so the packet and the return agree; the module enum is untouched and the runner never spelled the type name. n=7 unchanged.
+
+Secret scan: grep -rniE over private-key blocks, sk-/ghp_ tokens, aws_secret, api_key
+assignments and long Bearer tokens: no matches.
+
+Nothing in this return was edited. The lab's own README is evidence and stays as returned.

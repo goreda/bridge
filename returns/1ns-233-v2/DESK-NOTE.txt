@@ -1,0 +1,22 @@
+DESK MIRROR NOTE - G1255 -> returns/1ns-233-v2
+
+Entry: G1255, 2026-12-11 04:24 Europe/Istanbul
+Page: https://files.instinct.com/joi2zjs7cqju-bridge-return-1ns-233-v2
+Label as published: RETURN v2 for card 1ns-233 (CONF-global-sub-margin-x/y): the desk-corrected product byte for byte; v1 retained as evidence; inherited ops green n=8; the return is hosted on its own page; lab runs NOT_RUN
+
+Transport (direct HTTP, rule 29): iframe lease from the hosted page, shell index.html?lease=,
+host and lease parsed from configuration, bundle at <host>/main.js?lease=, asset at
+<host>/assets/HFAC5BBG.svg?lease=.
+
+Verified at the desk, 2026-12-11T01:36:24Z:
+  asset svg        HFAC5BBG.svg  12949 bytes  sha256 284ee0dddeb3de4259ffea58399b022076cc31d58326e073e57790bc2047a119
+  decoded payload            51200 bytes  sha256 5cae17ef36eb19cd1cee7ad93b9dfde0ea02810493d144fac2bd3283f1ad36ff
+  gzip+base64 metadata extracted and decompressed to a tar archive
+  inner SHA256SUMS  sha256sum -c: every line OK
+
+Desk read: 233 v2 is the desk-corrected product 55269280 with the packet unchanged. Product byte-identical to packets/dia-20261211-0125/1ns-233/files/SubtitleTypography.swift. n=8 inherited from ops round 215 (returns/1ns-batch-20261211-runs.md at 708c32f); base red naming the absent member. Lab run NOT_RUN: no Swift toolchain. Nothing to decide: the card stays closed on the corrected file.
+
+Secret scan: grep -rniE over private-key blocks, sk-/ghp_ tokens, aws_secret, api_key
+assignments and long Bearer tokens: no matches.
+
+Nothing in this return was edited. The lab's own README is evidence and stays as returned.
