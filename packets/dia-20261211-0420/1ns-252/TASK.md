@@ -1,4 +1,6 @@
-# 1ns-252 v4 `CALLER-subtitles`: the module's `[gorav]` line, one per event, through `GorAVLogSink`, printing by default
+# 1ns-252 v5 `CALLER-subtitles`: the module's `[gorav]` line, one per event, through `GorAVLogSink`, printing by default
+
+**v5 supersedes v4 in this same packet, on the lab's REQUEST G1263 (2026-12-11 06:21) and the desk's answer of 06:45 in `returns/DESK-ANSWER-1NS-G1263.md`. Two changes, both desk-side decisions: (a) the root manifest edit is assigned to the owner build, so the lab ships no root `Package.swift` and returns the manifest diff as a NOT_RUN diff; (b) the `select` event's selector is a closed enum, never a `String`, so free text cannot reach the owner's bundle. Everything else in v4 stands.**
 
 **v4 supersedes v3 in this same packet, and the change is one line of behaviour: the sink now defaults to the printing default sink instead of to `nil`.** v3's shape was `public var logSink: GorAVLogSink?` with a nil default, waiting for the host to inject `gorAVDefaultLogSink`. The host does not inject anything: ops searched the gor application and found no reference to `GorAVLogSink`, `GorAVLogLines` or `logSink` in its source at all (block dia-20261211-0215-add A). So a v3-shaped card could go green, compile, pass every test, and put an empty channel in the owner's bundle: a number that is true and a conclusion that is false. v4 makes the module print whether or not anyone injects, and the tests now have to prove both halves.
 
@@ -39,7 +41,15 @@ The three rules from block dia-20261211-0210-add B, which this card obeys in ful
 
 In `SubtitleCueDelivery.swift` (runnable, tested):
 
-1. `public enum SubtitleLogEvent: Equatable, Sendable` with exactly five cases: `open(session: UInt64, generation: UInt64)`, `load(slot: SubtitleController.Slot, cues: Int)`, `select(slot: SubtitleController.Slot, selector: String)`, `refuse(slot: SubtitleController.Slot, reason: String)`, `error(slot: SubtitleController.Slot, kind: String)`.
+1. `public enum SubtitleLogEvent: Equatable, Sendable` with exactly five cases: `open(session: UInt64, generation: UInt64)`, `load(slot: SubtitleController.Slot, cues: Int)`, `select(slot: SubtitleController.Slot, selector: SubtitleLogSelector)`, `refuse(slot: SubtitleController.Slot, reason: String)`, `error(slot: SubtitleController.Slot, kind: String)`.
+
+   v5 adds the selector type, and it is a closed set, not a string:
+
+       public enum SubtitleLogSelector: String, Equatable, Sendable {
+           case embedded, sidecar, noExactSidecar, refused, unrecognised
+       }
+
+   The set is the module's own selection vocabulary minus everything that carries content. `SubtitleSidecarSelection` (`SubtitleSidecarSession.swift:7-11`) distinguishes `.selected(path:slot:)`, `.noExactSidecar` and `.refused(SubtitleSidecarRefusal)`, and `.selected` carries a **path**, so the mapping keeps the kind and drops the path: `.selected` renders `sidecar`, `.noExactSidecar` renders `noExactSidecar`, `.refused` renders `refused`. An embedded track renders `embedded`. A caller holding free text maps it to `.unrecognised`, and the emitter has no `String` selector parameter to receive it with.
 
 2. `public enum SubtitleLogLine` with `public static let prefix = "[gorav] subtitles"`, `public static func line(for event: SubtitleLogEvent) -> String`, and `public static let defaultSink: GorAVLogSink` set to the `GorAVCore` default sink **as the tree you compile against declares it**:
 
@@ -51,7 +61,7 @@ In `SubtitleCueDelivery.swift` (runnable, tested):
 
    - `[gorav] subtitles open session=<n> gen=<n>`
    - `[gorav] subtitles load slot=<primary|secondary> cues=<n>`
-   - `[gorav] subtitles select slot=<primary|secondary> selector=<selector>`
+   - `[gorav] subtitles select slot=<primary|secondary> selector=<token>`, where `<token>` is one of the five `SubtitleLogSelector` raw values and never a caller's string
    - `[gorav] subtitles refuse slot=<primary|secondary> reason=<refusal case>`
    - `[gorav] subtitles error slot=<primary|secondary> kind=<error case>`
 
@@ -63,7 +73,7 @@ In `SubtitleSidecarSession.swift` (the wiring):
 
    Emit at the five points where the session already knows the event happened: session open, a track load completing for a slot, a sidecar selection, a typed refusal, a load error. Not in `deliver`, not in `sampleLastTime`, not anywhere that runs per batch or per frame. No print in this module: the only print in the chain is inside the `GorAVCore` default sink.
 
-4. **The dependency is part of this card, not a note.** `grep -rl 'import GorAVCore' Sources/GorAVSubtitles/ | wc -l` prints `0` in the snapshot, so this module does not yet depend on `GorAVCore`. Add the dependency to the module's package manifest and the import in the file that emits, in this card. If the default sink's published API cannot be reached from the module even then, that is a REVISE with the reason, not a fallback to `print`.
+4. **The dependency is part of this card, but the root manifest is not the lab's to ship.** `grep -rl 'import GorAVCore' Sources/GorAVSubtitles/ | wc -l` prints `0` in the snapshot, so this module does not yet depend on `GorAVCore`. v5 splits the work: the lab adds the `import GorAVCore` line in the file that emits, and returns the exact root-manifest diff it would apply as a **diff marked NOT_RUN**, naming the file and where the dependency belongs. The manifest edit itself is assigned to the **owner build**, and the desk records that assignment on the card and in `REACH.md`. The lab ships no root `Package.swift`. If the default sink's published API cannot be reached from the module even with the import, that is a REVISE with the reason, not a fallback to `print`.
 
 5. **The line must sit on the playback path**, never in a static initializer: anything emitted before `startDirectCapture` (the `dup2` at `Controller/Session.swift:143-181`) is not captured, so a line that fires at type-load time would give a green test and an empty bundle.
 
@@ -71,7 +81,7 @@ In `SubtitleSidecarSession.swift` (the wiring):
 
 `files/LOGLINE-tests.swift` is a fragment with **15 top-level `check(...)` statements**, no loop, so the run must print **`ALL_CHECKS_PASS n=15`**. It asserts the exact text of all five events, drives a capturing `GorAVLogSink` to prove the sink receives exactly the formatter strings in order, drives the fixture through that sink, and then runs the two halves inside a `dup2` capture, the same mechanism the shell uses.
 
-   - S1 to S5 exact text for `open`, `load`, `select`, `refuse`, `error`
+   - S1 to S5 exact text for `open`, `load`, `select`, `refuse`, `error`; S5 drives a `SubtitleLogSelector` case and asserts its token, and the count stays fifteen
    - S6 the prefix on every event
    - S7 single-line invariant
    - S8 a slot renders by name, not as `Slot.primary`

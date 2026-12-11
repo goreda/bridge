@@ -219,3 +219,13 @@ Round 232's evidence table was built with `grep -rniE "blendSubtitles\|blend-sub
 Every "no seam" verdict from that table has since been re-run with real alternation. The verdicts for `blend-subtitles`, `embeddedfonts`, `subs-with-matching-audio`, `user-data`, `gray` and `fix-timing` stand. One did not: **`LAUNCH-pause` is already implemented at main** - `ChromeStateModel.swift:354-391` carries `LaunchPauseRefusal`, `LaunchPauseState` and `launchPause(configured:)` doing exactly the reading the audit was about to order - so that row is dropped on the evidence rather than cut.
 
 So: a row is called cuttable only after the symbol check for its own names, and the check is quoted with its output as rule 23 requires - and the quoted command must be one that can return non-zero. A command whose zero is guaranteed by its own escaping is not evidence, and a row found implemented at main is dropped, never cut.
+
+**The general form, and it is not about grep (goreda via main, 2026-12-11 06:29): before a zero is evidence, show the command finds something you know is there.** Run the same command against a positive control - a name you know is in the tree, a page you know answers, a file you know exists - and quote that output beside the zero. A zero from a command that has just been shown to find its target is an absence; a zero from an untested command is a broken measurement wearing an absence's clothes.
+
+This is the third shape of one failure tonight, and the shapes are what to watch for:
+
+- an empty home directory read as a lost credential (the read was of the wrong path);
+- a lab page read as unreachable (the reader was the failure, not the page - rule 29);
+- `-E` with `\|` read as no seam in the closure (the pattern was the failure, not the closure).
+
+Each one produced a confident, plausible, wrong statement of absence. So the positive control is not a formality to attach to a zero: it is the difference between a measurement and a guess.
