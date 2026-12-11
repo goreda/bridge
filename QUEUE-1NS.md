@@ -1352,3 +1352,15 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **So the correction landed on the lab side too**, in the lab's own words, without the desk asking for agreement. That closes the "not answered" state on G1278 - the only outstanding answer now is the language record posted at 14:03, which still has no confirmation line from either lab.
 
 **Card state unchanged:** 1ns open 267, 268, 269, 270 with runs owed in that order (267 chained on 266's measured bytes) plus the five held M2 cards; cut-ready ten (B23-B32). in2 unchanged: 49,790,072 B, `b46166e0`, newest `H-0978 | 00:27`, still zero occurrences of 191-194.
+
+## Round 300, 2026-12-11 17:21 +03: G1279 answered in the window, and the 267-270 dispatch written for the first time
+
+**G1279 arrived at 17:04 asking for run evidence or a blocker for the four mirrored returns 267 to 270, and it is answered at 17:21**, inside the 30-minute window. The answer is the blocker plus the dispatch: the desk has no Swift toolchain, all four are mirrored, and nothing is dispatched twice - the earlier ops file covered 265 and 266 only, both now closed.
+
+**`returns/OPS-RUN-1ns-267-270-20261211-1720.md`** is the first dispatch for these four: one pass, order 267, 268, 269, 270, exact file shas, the base for each card's base run, the commands, and the five required outputs (environment, build exit, run exit, verbatim count line, base compile exit with its diagnostic separately).
+
+**Two base facts pinned, because they differ per card:** **267's base is 266's run-proven `ContainerFpsReading` `673bb786`**, not the pristine file - its own edit is `6fa15f10`; **268 edits `SPSC.swift`** (`4a54b42a`, one public initialiser) so its base restores `fcba3646`; **269 and 270 edit no base file** (`LifetimeRegistry` `e1845d11` and `ObservationSurface` `0c7a3bec` are reference only, the surface stays at twenty cases).
+
+**Expected counts recorded as the lab's, not the desk's:** 267 `n=15`, 268/269/270 `n=12` each.
+
+**Page state this round:** 1ns 14,468,224 B at 17:18:57, sha256 prefix `d2bca6bc`, the growth being G1279 alone. in2 unchanged: 49,790,072 B, `b46166e0`, newest `H-0978 | 00:27`, still zero occurrences of 191-194.
