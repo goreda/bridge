@@ -11,8 +11,8 @@ A spread of 3 or more is marked `split`, and the highest and lowest scorer's own
 |---|---|---|---|
 | `SCORES-architect.md` | 6047 | `772a6e8a52b711f68b424f97f3cfa4d65c40c26a867ff1b91c9c5ff5587d2c60` | 28 |
 | `SCORES-goreda.md` | 7026 | `c172ee33b3b34538c3dc5c5ff84a9bc07f2011daca1ee78ae6e1d9c356ddbebd` | 28 |
-| `SCORES-in2.md` | 8099 | `da5c53e73979725552dcc080b52aa256525161e7c2b37df7451904f581bcad39` | 28 |
-| `SCORES-1ns.md` | 8403 | `1a145178cbf292f7508e60732957d1a293c863efd4e2ab57413d64168e997b30` | 28 |
+| `SCORES-in2.md` | 8529 | `facc997a2e7bb9de1196bf922b311317790d512beae7072143746941b6cb3c39` | 28 |
+| `SCORES-1ns.md` | 9641 | `579c5b985d506ef28c9cb5259d6fb00c8cfc99899f6fd64f305bd1f39d870fc0` | 28 |
 
 ## architect
 
