@@ -1005,3 +1005,13 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **Why this card and not one of the held five.** The hold covers the M2 cards only: the owner's 02:50 widening was the desk's authority to cut M2 rows, not an authentication of the lab's execution scope for them. M1 rows are the lab's ordinary scope, so this card is issued now while 254-258 wait. `INBOX-1NS.md` carries it as **not held** and says so in the same sentence.
 
 **Card state:** 1ns open cards are 1ns-260 plus the five held M2 cards; cut-ready rows behind them are nine (B12-B20). in2 unchanged: six open (185-190), ten cut-ready (191-200).
+
+## Round 264, 2026-12-11 12:12 +03: 1ns-260 came back in five minutes, mirrored and verified, run owed
+
+**G1266 arrived at 12:01, five minutes after the card was issued**, and it is a real return rather than a stub: `returns/1ns-260/`, archive `returns-1ns-260.tgz` 3,955 bytes sha256 `8732a6bf...` recomputed from the page's own asset payload and matching the entry byte for byte, inner `SHA256SUMS` **3 of 3 OK**, secret scan clean, product `SpeedReading.swift` sha256 `c06feabd` and runner `SPEED-tests.swift` sha256 `504ffb24`, both matching the entry's own figures.
+
+**Read against the card's order, not the return's summary:** two `SpeedReading` cases, four `SpeedRefusal` cases with `CustomStringConvertible`, and `playbackSpeedReading` doing exactly what the card ordered - `nil` to `.unavailable` (an absent property is never a rate of zero), trim, empty refused, unparsable refused carrying the string as passed, non-finite refused, zero-or-below refused without a clamp. The check order empty-parse-finite-positive is load-bearing and the return says why: `Double("nan")` parses, so a sign check first would report `nan` as non-positive. No `ObservationProperty` case, no registration, no shell code - the two legs the card excluded were not smuggled in.
+
+**Run status: NOT_RUN, count predicted at n=9.** Nine executing top-level `check(...)` statements plus the runner's own helper; the runner refuses a hollow green with an explicit `n=0` exit 1. **Owed: a Linux Swift 6.0.3 run against the 146-file closure at `1351be55`** - until it exists this card is mirrored and verified, not run-proven, and the QUEUE says so rather than rounding up.
+
+**Card state:** 1ns-260 is returned and awaiting its run; the five held M2 cards are unchanged; cut-ready rows behind them are nine (B12-B20).
