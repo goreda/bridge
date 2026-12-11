@@ -1433,3 +1433,13 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **One packet defect, found by the run and fixed in the packet:** the `Run` recipe globbed a single module and failed with `no such module 'GorAVCore'`. The real order is `GorAVCore` -> `GorAVNativeProbeKit` -> `GorAVPlaybackCore`, each with `-Xcc -fmodule-map-file=Sources/GorAVCAtomics/module.modulemap -Xcc -ISources/GorAVCAtomics`, and the test compile needs the same `-Xcc` flags. The recipe in `packets/dia-20261211-1808/1ns-273/TASK.md` is replaced with the sequence the ops seat actually ran, and the standing recipe is **rule 42** in `docs/bridge/DESK-RULES.md`, with the check that a recipe is run once against the base before a packet is sent.
 
 **Card state:** 1ns has no open card; 271-v2, 272-v2 and 273 are closed run-proven. Cut-ready: nine.
+
+## Round 312, 2026-12-11 20:26 +03: 1ns-274 cut with its implementation, and the standing recipe carried into it
+
+**`1ns-274` (product-native pace anchor) issued** at `packets/dia-20261211-1826/`, `n=11`, implementation carried (`PaceAnchorReading.swift` `bbcceb...`) and the **rule 42 recipe** in its `Run` section rather than the broken single-glob one.
+
+**The rule it pins:** the anchor is **a pair or nothing** - half a pair is refused rather than completed with a zero, because a completed zero is an anchor nobody took - and the anchor is **not the playhead**: it says where a resume binds, not where the position is. Non-finite values are refused (NaN payload tested with `isNaN`, per rule 40), negative media is refused, and **negative wall is allowed** because a wall clock is a monotonic counter with no zero requirement.
+
+**One row written back (rank 13):** the pump's two refusal counters (`fencedShows` `:492`, `seekStalePulls` `:495`, with `starveWaits` `:504`) as one typed report, carrying the rule that **a fenced show is not a dropped frame and a stale pull is not a starve**, and that the three may not be summed into one "failures" number.
+
+**Card state:** 1ns open is **1ns-274 only**; 271-v2, 272-v2 and 273 are closed run-proven. Cut-ready: ten. B24 `duration` remains held.
