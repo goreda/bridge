@@ -500,3 +500,18 @@ Two honest limits on that check:
 
 - The snapshot the desk holds carries **17** cases (`206cbc0e`), while the 1ns cards pin the **20-case** surface `0c7a3bec`. The count difference is the three cases added by 264 (`secondarySid`) and 270 (`seekPrerollSkipped`, product-native), which do not touch these ten. The finding is a lead about the pinned base, not proof of it: the row is cut from the export the card names, and the absence is re-checked there at cut time.
 - A zero is only evidence if the command finds something known present. Here it does: the same grep returns the four raw-value references in the surface's own test, so the search is reaching the file that carries them.
+
+## Refill 2026-12-11 19:35 (round 307): B23 and B25 cut, B24 held, two rows written back
+
+**B23 `time-pos` is cut as 1ns-271** and **B25 `pause` as 1ns-272** at `packets/dia-20261211-1735/`, each with its anchors read in the pinned closure the desk holds (`snapshots/main-bytes/gorav-1351be55-modules`, 143 `.swift` files): `PlayheadPosition.swift` `0376f99f` with `PlayheadTracker` `:22`, `generation` `:23`, `read` `:75`, and `PlaybackCore.swift` `bf5e709b` with `isPaused` `:651`, `pauseCount` `:652`, `pausedWallSecondsTotal` `:653`.
+
+**B24 `duration` is held, not cut.** The only durations in the closure are a **frame** duration (`PlaybackCore.swift:77` `SourceFrame.durationSeconds`) and the HLS prepare duration (`HLSVODSource.swift:15`); neither is the media duration the surface case means. Cutting it now would pin a card against a carrier that does not exist, so it is held and named rather than filled.
+
+**Two rows written back**, both anchored in the same closure:
+
+| Rank | Card | What | Anchor read at cut |
+| --- | --- | --- | --- |
+| 11 | in2-273 | `eof-reached` becomes a typed reading of the pump's **end reason**, not a bare boolean: `endOfStream` reads true, `cancelled`, `sourceEnded` and `failed` read false **with the reason carried**, and `.none` before finalization is unavailable rather than false | `PlaybackCore.swift:221-226` (`PumpEndReason`, five cases), `:516` (`PumpStats.endReason`), surface case `ObservationSurface.swift:28` |
+| 12 | in2-274 | the resume anchor becomes a typed product-native reading: `currentPaceAnchor`'s pair of media and wall seconds, refused unless both are finite, and never published as a position - the anchor is where a resume binds, not where the playhead is | `PlaybackCore.swift:24-29` (`MediaWallAnchor`), `:645-648` (`currentPaceAnchor`); no surface case exists, so it is product-native like 270 |
+
+waiting on: the desk's packets for B26-B32 plus ranks 11 and 12, 2026-12-11 19:35. The family still has no carrier for `duration` (B24, held) and `metadata`/`media-title` are unchecked.
