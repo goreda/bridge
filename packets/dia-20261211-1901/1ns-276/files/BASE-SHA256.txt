@@ -1,4 +1,5 @@
 7d9e3f3f355689d6f1e558f1a14c5d096c931ba02ca3d5dbfa712f19bddd2d49  packets/dia-20261211-1901/1ns-276/files/HostTransform.swift
-d835ade790f98784a28b976ebae3fd983de4354beb36ad9d582a16161ee66f43  packets/dia-20261211-1901/1ns-276/files/PresentedRectReading.swift
+06b03207ca026982c6c432d86f2513f1d896d86feedb46fef0e72fccb5033fe4  packets/dia-20261211-1901/1ns-276/files/PresentedRectReading.swift
 60fb08c08f0a2a0d4abf8d774b82b4898bc688551ae92647145feb771a5a96aa  packets/dia-20261211-1901/1ns-276/files/RECT-tests.swift
+07709bf269545c03667c68f821f9eb8df717464e702b788b18a0d4ada807a0bd  packets/dia-20261211-1901/1ns-276/files/SIGNATURE-CHECK.txt
 2d78d47789f2c572a9bbc7f121fc92f58cfe1c64558ba7be46209b3d30daee6e  packets/dia-20261211-1901/1ns-276/files/SYMBOL-ABSENCE.txt

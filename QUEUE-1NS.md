@@ -1490,3 +1490,11 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **One row written back (rank 15):** the surface value's own shape - `ObservationValue`'s six cases against the four readers this lane has written - carrying the rule that a reader may not invent a case the enum does not have and may not return `.string` where the product carries a number.
 
 **Card state:** 1ns open is **1ns-276 only**; 271-v2, 272-v2, 273, 274 and 275 are closed run-proven. Cut-ready: ten.
+
+## Round 315b, 2026-12-11 21:09 +03: 1ns-276 corrected - the desk's own two files disagreed
+
+**The defect was the desk's, not the lab's.** Version 315 declared `readPresentedRect`'s transform parameter **labelled** (`transform:`) while the tests called it positionally: the three modules built rc 0, the test compile came back rc 1 with twenty error lines, all one class - `missing argument label 'transform:' in call`, ten call sites. Two files in one packet disagreeing with each other.
+
+**Fix, one line:** the implementation now declares `_ transform:`, so the reader has the same shape as the `effectiveVideoRect` it delegates to, and the tests stay as written.
+
+**Rule 46, in this commit:** the check is a print, not a reading. `tools/check-signature-labels.py` prints the declaration and every call site with labels compared position by position, and its output ships in the packet as `files/SIGNATURE-CHECK.txt`. On this packet: 10 `readPresentedRect` call sites and 3 `effectiveVideoRect` call sites, all OK, `SIGNATURE_LABELS_MATCH`. 315 stays where it is; this is 315b on top.

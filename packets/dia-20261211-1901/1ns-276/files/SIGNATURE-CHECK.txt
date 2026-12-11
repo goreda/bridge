@@ -1,0 +1,32 @@
+Signature-label check for 1ns-276 (rule 46), run at cut 315b on 2026-12-11 21:08 +03.
+
+$ python3 tools/check-signature-labels.py \
+    packets/dia-20261211-1901/1ns-276/files/PresentedRectReading.swift,packets/dia-20261211-1901/1ns-276/files/HostTransform.swift \
+    packets/dia-20261211-1901/1ns-276/files/RECT-tests.swift \
+    readPresentedRect effectiveVideoRect
+
+readPresentedRect declaration in packets/dia-20261211-1901/1ns-276/files/PresentedRectReading.swift:
+    drawableW: | drawableH: | frameW: | frameH: | (unlabelled)
+readPresentedRect call sites in packets/dia-20261211-1901/1ns-276/files/RECT-tests.swift: 10
+    line 17   drawableW: | drawableH: | frameW: | frameH: | (unlabelled) | OK
+    line 21   drawableW: | drawableH: | frameW: | frameH: | (unlabelled) | OK
+    line 24   drawableW: | drawableH: | frameW: | frameH: | (unlabelled) | OK
+    line 27   drawableW: | drawableH: | frameW: | frameH: | (unlabelled) | OK
+    line 30   drawableW: | drawableH: | frameW: | frameH: | (unlabelled) | OK
+    line 33   drawableW: | drawableH: | frameW: | frameH: | (unlabelled) | OK
+    line 36   drawableW: | drawableH: | frameW: | frameH: | (unlabelled) | OK
+    line 41   drawableW: | drawableH: | frameW: | frameH: | (unlabelled) | OK
+    line 45   drawableW: | drawableH: | frameW: | frameH: | (unlabelled) | OK
+    line 52   drawableW: | drawableH: | frameW: | frameH: | (unlabelled) | OK
+
+effectiveVideoRect declaration in packets/dia-20261211-1901/1ns-276/files/HostTransform.swift:
+    drawableW: | drawableH: | frameW: | frameH: | (unlabelled)
+effectiveVideoRect call sites in packets/dia-20261211-1901/1ns-276/files/RECT-tests.swift: 3
+    line 18   drawableW: | drawableH: | frameW: | frameH: | (unlabelled) | OK
+    line 42   drawableW: | drawableH: | frameW: | frameH: | (unlabelled) | OK
+    line 46   drawableW: | drawableH: | frameW: | frameH: | (unlabelled) | OK
+
+SIGNATURE_LABELS_MATCH
+
+Implementation sha256 at this check: 06b03207ca026982c6c432d86f2513f1d896d86feedb46fef0e72fccb5033fe4
+Test file sha256 at this check: 60fb08c08f0a2a0d4abf8d774b82b4898bc688551ae92647145feb771a5a96aa

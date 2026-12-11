@@ -29,7 +29,7 @@ public enum PresentedRectRefusal: Error, Equatable, Sendable, CustomStringConver
 }
 
 public func readPresentedRect(drawableW: Int, drawableH: Int, frameW: Int, frameH: Int,
-                              transform: HostTransform) -> Result<VideoRect, PresentedRectRefusal> {
+                              _ transform: HostTransform) -> Result<VideoRect, PresentedRectRefusal> {
     var bad: [GeometryInput] = []
     if drawableW <= 0 { bad.append(.drawableWidth) }
     if drawableH <= 0 { bad.append(.drawableHeight) }

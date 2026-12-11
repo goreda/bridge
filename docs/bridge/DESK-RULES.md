@@ -372,3 +372,11 @@ Round 313b's patch ended with `new blank line at EOF`, and it is not the first t
 Round 314 was a single file: `docs/bridge/DESK-RULES.md`, `+7`. The rule inside it was right - rule 44's root cause (heredoc append and a `python` write that appends a newline) is the most useful thing written today - and the round was still wrong, because the owner's standing instruction forbids a docs-only commit and the desk shipped one to the served branch anyway.
 
 **So, from this round: a rule, a rule correction or any other documentation change rides inside the next work round's commit**, next to a card, a return, a LEDGER row or a file delivery. Before cutting, the desk asks one question: **what is in this commit besides a card or a return?** If the answer is "nothing", the round is not cut - the text is accumulated and shipped with the next real work.
+
+## 46. Before a cut, compare the tests' call sites against the implementation's declaration mechanically (desk, 2026-12-11 21:09)
+
+Three flights in a row went out with a packet that did not compile, and all three were the desk's own two files disagreeing with each other, not the lab's: the failable initialiser in 191/192, `HostTransform()` in 275, and in 315 a reader declared with a labelled `transform:` whose tests called it positionally - ten call sites, one error class, `missing argument label 'transform:' in call`. Reading the two files carefully is what failed each time.
+
+**So the check is a print, not a reading.** Before cutting, run `tools/check-signature-labels.py` over the packet's implementation files and its test file, naming every function the tests call. It prints the declaration and every call site on one screen with the labels compared position by position and ends in `SIGNATURE_LABELS_MATCH` or `SIGNATURE_LABELS_MISMATCH`; a missing declaration is a failure, not a skip. The output goes into the packet as `files/SIGNATURE-CHECK.txt` so the lab can see the desk checked rather than saying it did.
+
+A packet that has not been through this print is not cut. When the tests and the implementation disagree, **the implementation takes the shape of the function it delegates to** and the tests stay as written - here that meant `_ transform:`, matching `effectiveVideoRect`, rather than editing ten call sites.
