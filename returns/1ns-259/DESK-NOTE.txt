@@ -28,10 +28,23 @@ string: all ten packet assertions appear verbatim in the returned file, and the 
 `check(` occurrence is the check function's own definition. The count is therefore ten and the
 runner is the template shape the card asked for, so this is a naming correction, not a defect.
 
-## Run status: NOT_RUN, by the lab and by the desk
+## Run status: RUN-PROVEN on Linux Swift 6.0.3, and the count is 10
 
-The lab has no Swift toolchain and says so. The desk has none either: `swift --version` in the
-desk's own box prints `command not found`. So `ALL_CHECKS_PASS n=10` stays a prediction derived
-from the ten check statements before any run, and the card is not closed on it. The run routes
-Linux Swift 6.0.3 through the ops batch against the 146-file closure at 1351be55 (snapshot
-d99339ca), exactly as the card's own run recipe says.
+The lab returned the card NOT_RUN and has no toolchain of its own. The **seat** ran it, and this
+paragraph records that as an inherited result (rule 28), not as the desk's own:
+
+- toolchain: Linux Swift 6.0.3, fetched from swift.org's ubuntu22.04 6.0.3 build tonight (784 MB).
+  **Correction to the first version of this note:** it said there was no Swift toolchain here.
+  That was wrong. The toolchain exists and `swiftc` answers. What is missing is **AppKit and
+  Metal**, which is macOS-only, and that absence - not a missing compiler - is why the eight
+  native gate steps stay NOT_RUN. A card blocked on "no toolchain" would send the next reader
+  hunting for a download that is already solved.
+- module build: rc 0. Runner build: rc 0.
+- **card run: printed exactly one line, `ALL_CHECKS_PASS n=10`, exit 0**, and the count came back
+  10 with nothing adjusted after the run.
+- **base run: the same runner over the 17-file closure without the product does not compile,
+  rc 1, 25 errors, the first at `SUBSCALE-tests.swift:14:15`, `cannot find 'launchSubScale' in
+  scope`** - the red the card predicted, at the check the card predicted it at.
+
+Both numbers are the receipt: a pass alone proves the test can pass, and the base red proves it
+is this product that makes it pass.
