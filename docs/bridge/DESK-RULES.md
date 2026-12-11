@@ -312,3 +312,9 @@ A type the card introduces cannot make a red dishonest: it is the absence of the
 - the prediction is written per card from that card's own test file, and corrected in the next round when it is wrong - replaced, never re-explained.
 
 Both cards closed under this rule in the same round: v2 green `n=11` with its corrected red, 1ns-264 green `n=12` with its red exactly as predicted.
+
+**Second correction, 2026-12-11 16:36, from 1ns-265 and 1ns-266: the prediction must name the diagnostic, not only the names.** Both cards predicted a `has no member` error for their refusal members (`positionOutsideTable` on S8/S9 for 265, `empty`/`nonPositive`/`notANumber`/`notFinite`/`wrongShape` on S6-S13 for 266). The measured base reds carry **no `has no member` line at all**: the members come out as `cannot infer contextual base in reference to member`, eight times for `positionOutsideTable` rather than twice, because the compiler never resolved the base - the call's result type is inferred from an assignment or an equality, so the member is not looked up on a known type. Measured by the ops seat, inherited via main at 16:34.
+
+The red is correct and the prediction was wrong in shape. So: **a prediction states the diagnostic it expects, in the compiler's own words, and a red that arrives with a different diagnostic is corrected here rather than called a bad red.** The half of the prediction that was right is recorded too - `ChapterReading` and `ContainerFpsReading` appear in no error line, exactly as written, because the success comparisons are inferred from the call's own result type.
+
+A reader who took the old wording as the expected shape would have called a correct red wrong. That is the cost this clause removes.
