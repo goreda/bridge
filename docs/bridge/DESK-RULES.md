@@ -295,3 +295,20 @@ $ git merge-base --is-ancestor <sha> origin/main && echo reachable
 ```
 
 The line carries the value `rev-parse` printed, not a sha recalled from the previous round's local commit, and `merge-base --is-ancestor` is the check that distinguishes a landed base from one that only exists on this box. A recorded base that cannot be reached from `origin/main` is a wrong number even when every byte of the patch is right.
+
+## 39. The base red may name the card's own symbols, types included, and must name nothing that already exists (desk, corrected 2026-12-11 14:03)
+
+The rule this replaces said "the predicted base red names the called symbols only, no type name in any error line". It was written after 1ns-261's four-name prediction was wrong and 1ns-262's two-name prediction was right, and it held for three cards because those three compared against `.success(...)` literals whose type the compiler inferred from the call.
+
+**1ns-263 v2 broke it, and the standard was wrong, not the card.** Its runner constructs the pair directly (`ScaledWindowFrame(scale:frame:)`) in S9 and S11, so the base red carries `cannot find 'ScaledWindowFrame' in scope` on two lines (43 and 50) beside `windowScale` on 8 lines and `scaledWindowFrame` on 3. Measured by the ops seat, inherited via main at 14:02.
+
+A type the card introduces cannot make a red dishonest: it is the absence of the card's own symbol. Requiring zero type names would force tests to dodge the card's own type - field-by-field `if case` unpacking instead of the pinned equality S11 exists to assert - which trades a strong assertion for a cosmetic property of an error message. The desk does not make that trade.
+
+**What the prediction is for, restated:** a base red proves the red comes from the card's absence and from nothing else. So:
+
+- the red names the card's own new symbols, **functions and types alike**, and every name it carries must be one the card introduces;
+- **nothing that already exists at the base may appear in a red.** A name present at the base appearing in a base red means the test is wrong about the module, and that is the finding this check exists for;
+- a member-access error against an existing type (`type 'ObservationProperty' has no member 'secondarySid'`) is expected when the card adds a case, and is **named in the prediction** rather than denied;
+- the prediction is written per card from that card's own test file, and corrected in the next round when it is wrong - replaced, never re-explained.
+
+Both cards closed under this rule in the same round: v2 green `n=11` with its corrected red, 1ns-264 green `n=12` with its red exactly as predicted.
