@@ -1443,3 +1443,13 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **One row written back (rank 13):** the pump's two refusal counters (`fencedShows` `:492`, `seekStalePulls` `:495`, with `starveWaits` `:504`) as one typed report, carrying the rule that **a fenced show is not a dropped frame and a stale pull is not a starve**, and that the three may not be summed into one "failures" number.
 
 **Card state:** 1ns open is **1ns-274 only**; 271-v2, 272-v2 and 273 are closed run-proven. Cut-ready: ten. B24 `duration` remains held.
+
+## Round 312b, 2026-12-11 20:30 +03: 1ns-274 run-proven, and the desk's own count corrected
+
+**`1ns-274` is RUN-PROVEN and closed.** `bash recipe` rc 0 with zero error lines, three modules rc 0, test compile rc 0, run rc 0, `ALL_CHECKS_PASS n=11` with eleven checks and no loop; base `1351be55` with the file absent gives module rc 0, test compile rc=1, **62 error lines** and exactly four missing symbols (`readPaceAnchor` 18, `PaceAnchor` 8, `PaceAnchorRefusal` 2, `PaceAnchorReading` 2), with **`MediaWallAnchor` not missing**, `no such module` 0 and `has no member` 0. The implementation was not touched: `bbccecbb` ran as carried.
+
+**Rule 42's recipe is now confirmed by execution, not by structure** - the sequence copied from 273's run worked on the first attempt, with `swiftc` on PATH as its only environment assumption.
+
+**A counting error in the desk's own report, recorded rather than smoothed:** the round-312 message said `+233/-1`; the patch is **`+234/-1`**. Content and tarball were right, the number was typed instead of summed. The total is now taken from the `numstat` lines by the same command that prints them, so the number in the message is the number the patch carries.
+
+**Card state:** 1ns has no open card; 271-v2, 272-v2, 273 and 274 are closed run-proven. Cut-ready: ten.
