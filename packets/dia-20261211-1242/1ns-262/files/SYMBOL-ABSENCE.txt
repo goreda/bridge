@@ -1,0 +1,13 @@
+Pre-cut check run by the desk on the wider export at
+packets/dia-20261211-0040/gorav-5d90e4a7-playback-render/ (125 .swift files).
+
+$ grep -rn --include="*.swift" -E "volumeMax|volumeCeiling|VolumeCeiling|VolumeAgainstCeiling" . | wc -l
+0
+
+$ grep -n "case volume" Sources/GorAVPlaybackCore/ObservationSurface.swift
+42:    case volume = "volume"
+
+`volume` is on the surface at :42 and there is no maximum beside it. `EmbeddedVolumeState.swift`
+carries session volume and mute as a value type (`:81`), with the host application typed at
+`:62-76`; it has no ceiling and nothing reads mpv's `volume-max`. The two functions this card
+adds are new symbols, not a rewrite of that file.
