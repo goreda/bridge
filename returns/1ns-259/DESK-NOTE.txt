@@ -34,11 +34,9 @@ The lab returned the card NOT_RUN and has no toolchain of its own. The **seat** 
 paragraph records that as an inherited result (rule 28), not as the desk's own:
 
 - toolchain: Linux Swift 6.0.3, fetched from swift.org's ubuntu22.04 6.0.3 build tonight (784 MB).
-  **Correction to the first version of this note:** it said there was no Swift toolchain here.
-  That was wrong. The toolchain exists and `swiftc` answers. What is missing is **AppKit and
-  Metal**, which is macOS-only, and that absence - not a missing compiler - is why the eight
-  native gate steps stay NOT_RUN. A card blocked on "no toolchain" would send the next reader
-  hunting for a download that is already solved.
+  **Two corrections to the first versions of this note.** It first said there was no Swift
+  toolchain here; wrong, `swiftc` answers. It then said **AppKit and Metal** are what is missing
+  and that this is why the eight native gate steps stay NOT_RUN; wrong too, and **the gate's own measurement, and the cause it names:** with Swift 6.0.3 present on Linux the gate gives **14 steps, 9 ok, 5 FAIL, 0 NOT_RUN, exit 1**; without a compiler it gives **6 ok, 8 NOT_RUN, 0 FAIL, INCOMPLETE exit 2**. Three of those eight NOT_RUN steps were blocked by exactly the missing compiler and pass on Linux. Of the five that fail, only `camera_effects` names a Darwin framework; the rest fail on their own snippets - `signal_test` "declaration is only valid at file scope", `cache_fanout` "cannot find 'MainThreadDiag'", `session_logs` "cannot find 'URL'", `handle_helper_frame` "cannot find 'blinkIngestWindowStart'". AppKit and Metal appear in none of those diagnostics. So the cause is not a missing framework: **once a compiler is present the gate cannot tell a host gap from a broken tree.** The seat is adding a declared host requirement per step so the verdict is decided by the requirement rather than by whichever box ran it.
 - module build: rc 0. Runner build: rc 0.
 - **card run: printed exactly one line, `ALL_CHECKS_PASS n=10`, exit 0**, and the count came back
   10 with nothing adjusted after the run.
