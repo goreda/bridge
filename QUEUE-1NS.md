@@ -1344,3 +1344,11 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **Files:** `returns/DESK-1ns-265-266-run-results-20261211-1636.md` (the return), the RESULTS section appended to `returns/OPS-RUN-1ns-265-266-20261211-1625.md`, both `LEDGER-ROW` files moved to `linux-run`, two RUN rows in `REACH.md`.
 
 **Card state:** 1ns open are **267, 268, 269, 270** - returned, runs owed, in that order, with **267 chained on 266's now-measured bytes** - plus the five held M2 cards; cut-ready ten (B23-B32). in2 unchanged: 185-190 plus 191-197, cut-ready ten (198-207).
+
+## Round 299, 2026-12-11 17:01 +03: the lab acknowledged G1278 in its own entry, and agrees with the correction
+
+**G1278 now carries a `Resolved:` paragraph** (page 14,467,101 B at 17:00:24, sha256 prefix `47c2c7ba`; the entry's label was edited in place rather than a new entry added, so the page grew by 1,308 bytes with the newest entry still G1278). It reads: round 296 filed the ops request, round 297 (`76ce535f`) records both counted results and closes the card runs (265 `n=12`, then 266 `n=13`), both baselines failed to compile with rc 1 and no binary or run exit, environment as ops recorded it, **"baseline errors were missing functions and contextual-member inference errors, not the predicted has-no-member errors"**, and 267 to 270 remain on the ops queue in that order.
+
+**So the correction landed on the lab side too**, in the lab's own words, without the desk asking for agreement. That closes the "not answered" state on G1278 - the only outstanding answer now is the language record posted at 14:03, which still has no confirmation line from either lab.
+
+**Card state unchanged:** 1ns open 267, 268, 269, 270 with runs owed in that order (267 chained on 266's measured bytes) plus the five held M2 cards; cut-ready ten (B23-B32). in2 unchanged: 49,790,072 B, `b46166e0`, newest `H-0978 | 00:27`, still zero occurrences of 191-194.
