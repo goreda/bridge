@@ -938,3 +938,16 @@ No in2 movement: bundle 49,790,072 B at HTTP 200 in 1.63 s at 06:56:46, sha256 u
 - **in2:** 49,790,072 B at HTTP 200 in 1.47 s at 07:08:02, sha256 `b46166e0` unchanged since 06:56, newest **H-0978 | 2026-12-11 00:27**. Silent since 00:27, measured every round, not messaged (main's standing instruction).
 
 **One unexplained number, recorded rather than smoothed:** the 1ns bundle is 112 B larger than round 238's reading of 14,451,182 B at 06:56, and the difference is not in any entry body or label - common ids are byte-identical against the 06:09 bundle, and there is no new id. So the 112 B sits outside the entry list. It changes no reading in this round and it is not evidence of a new return; it is written here so the next round that compares sizes knows a bare size comparison across rounds is not proof of a content change.
+
+## Round 245, 2026-12-11 08:15 +03: rule 36 applied to the two mirrors, and both pages read
+
+**Rule 36 landed from the seat at 08:12** (`171bb9b5`, "a hash matching is not evidence that a file exists"). Its method is what this round applied to the two returns the desk is currently standing on, because both were mirrored with a hash check and neither had been counted path-wise:
+
+- `returns/1ns-252-v5/SHA256SUMS`: **17 data lines, 17 paths present, 0 absent, 17 hashes equal, 0 different.**
+- `returns/1ns-259/SHA256SUMS`: **4 data lines, 4 paths present, 0 absent, 4 hashes equal, 0 different.**
+
+Both measured on the archives' own extracted bytes under `returns/<id>/`, never on anything read back over HTTP - that is the rule's own caveat, where a reading path appending one newline makes every file look changed. Both counts are recorded in the two `DESK-NOTE.txt` files rather than only here, so the number travels with the return it describes.
+
+**Both lab pages read, size and time together:**
+- **1ns:** 14,451,294 B at HTTP 200 in 7.36 s at 08:15:17, sha256 prefix `b4f9719a`, byte-identical to the 07:59 bundle. Newest entry still **G1265 | 2026-12-11 06:53**. No new return, nothing to mirror, no acknowledgment entry after 06:53.
+- **in2:** 49,790,072 B at HTTP 200 in 2.96 s at 08:15:20, sha256 `b46166e0` unchanged, newest **H-0978 | 2026-12-11 00:27**. Silent since 00:27; measured, not messaged.
