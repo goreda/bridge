@@ -1198,3 +1198,15 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **Run status NOT_RUN and not upgraded.** The return's own line is `EXECUTED: archive and source checks`, expected `n=12` not observed, lab Swift and macOS `NOT_RUN`. Two runs are now owed on the ops route: **1ns-263 v2** and **1ns-264**. The return also flags, correctly, that the new case publishes nothing until the session registration exists - the desk records that as an open leg, not as delivered.
 
 **Card state:** 1ns open are 1ns-263 v2 (returned, ops run owed), 1ns-264 (returned this round, ops run owed) and 1ns-265 (issued, not returned) plus the five held M2 cards; cut-ready rows six (B17-B22). in2: 185-190 plus in2-191 issued, nine cut-ready (192-200).
+
+## Round 281, 2026-12-11 13:58 +03: 1ns-266 is cut, and the table's anchors for B17-B19 are corrected
+
+**No new entry on either page this round** - 1ns 14,458,325 B sha256 `abf8f623` unchanged since the G1271 return at 13:53, in2 49,790,072 B sha256 `b46166e0` unchanged since `H-0978 | 00:27` - so the round is the next cut, and 1ns-265 stays the lab's open card.
+
+**`1ns-266 PROP-container-fps` issued** at `packets/dia-20261211-1357/1ns-266/TASK.md`, M1, `n=13` - `1ns-B17`. The surface carries the case and nothing reads it, so the card is the reading: `.unavailable` while no demuxer rate is carried, `.rate(Double)` for a real value, and **no fabricated `0`, `0.0` or `24`** anywhere - which is the whole reason the row exists.
+
+**The correction this round is worth more than the card.** The architect table's anchors for the three typed-unavailable rows are wrong against the export: `containerFps` is `:37` not `:36`, `estimatedVfFps` is `:38` not `:37`, and `decoderFrameDropCount` is `:40` not `:38` (with `frameDropCount` at `:39` between them). The backlog now carries the corrected lines in a table, and every card cut from it pins the line the desk read.
+
+**And the limit on what the desk can claim, written where it belongs:** the table's absence line for these rows rests on `FFmpegSoftwareDecoder.swift` and `MediaInventory.swift`, **neither of which is in the 119-file export**. That the demuxer stream rate is not carried is inherited from the architect table, not re-checked here; the desk's own check is that no reader exists in the export, and the packet says exactly that.
+
+**Card state:** 1ns open are 1ns-263 v2 (ops run owed), 1ns-264 (ops run owed), 1ns-265 and 1ns-266 (both issued) plus the five held M2 cards; cut-ready rows **five** (B18-B22). in2: 185-190 plus in2-191, nine cut-ready (192-200).

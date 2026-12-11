@@ -1,0 +1,24 @@
+Pre-cut check run by the desk on the wider export at
+packets/dia-20261211-0040/gorav-5d90e4a7-playback-render/ (119 .swift files, gorav main 5d90e4a7).
+
+$ grep -rn --include="*.swift" -E "containerFpsReading|ContainerFpsReading|ContainerFpsRefusal" . | wc -l
+0
+
+$ grep -n "containerFps" Sources/GorAVPlaybackCore/ObservationSurface.swift
+37:    case containerFps = "container-fps"
+
+**The architect table's line is off by one and the desk pins the line it read.** The table
+(docs/OBS-MISSING-FIELDS-2026-12-11.tsv, OBS-F06) names `ObservationSurface.swift:36`; :36 is
+`case dheight = "dheight"` and `containerFps` is :37. The same drift runs through the sibling rows:
+`estimatedVfFps` is :38 (table :37) and `decoderFrameDropCount` is :40 (table :38), with
+`frameDropCount` sitting between them at :39.
+
+$ grep -cE "fps|frame_rate|frameRate" Sources/GorAVPlaybackCore/PlaybackCore.swift
+0   (1413 lines)
+
+**What this export cannot check, stated rather than assumed:** the table's F06 absence line rests on
+`FFmpegSoftwareDecoder.swift` (3115 lines) and `MediaInventory.swift` (245), and **neither file is in
+this 119-file export** - they live outside GorAVPlaybackCore's playback/render set. So the claim that
+the demuxer stream frame rate is not carried anywhere is INHERITED from the architect table, not
+re-checked here; what the desk did check is that no reader for the property exists in this export (0
+hits above) and that the surface case itself is real, at :37.

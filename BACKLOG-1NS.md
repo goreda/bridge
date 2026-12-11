@@ -416,3 +416,19 @@ Rank 5, `1ns-B15 PROP-secondary-sid`, is cut as **1ns-264** at `packets/dia-2026
 | 12 | 1ns-B22 `registry-retained` | OBS-P03 (none, product-native) | the lifetime registry's five counts as a typed reading - `active`, `pending`, `faults`, `tombstones`, `retainedObjects` - never `.unavailable`, because the registry is process-wide and always exists; the reading is a witness for the release path, not a diagnostic dump | `LifetimeRegistry.swift:344-350` `state` (the five counts, read straight off the packed word and the retained set), `:333` `debugCounts()` (the four-count variant, same numbers), `:39` `RegistryLiability` |
 
 **Count after this refill: 1ns 7 cut-ready (B16-B22), in2 10 (191-200).** Three rows short of ten, and the gap stays named: the table's remaining cuttable-on-Linux rows were already pulled in round 261, so the next honest source is a wider export or a lab return that needs a card. B21 and B22 are diagnostic readings and are Linux-testable, which is why they are rows at all; nothing here is record work or a check of a check.
+
+## Correction 2026-12-11 13:58 (round 281): the table's lines for B17-B19 are off, and the desk pins the ones it read
+
+The architect table's `ObservationSurface.swift` anchors for the three typed-unavailable rows drift by one and by two lines against the export the desk holds. Measured this round on `packets/dia-20261211-0040/gorav-5d90e4a7-playback-render/`:
+
+| Row | Table says | Export says | Line at that address |
+| --- | --- | --- | --- |
+| B17 `PROP-container-fps` | `:36` | **`:37`** | `case containerFps = "container-fps"` (`:36` is `case dheight = "dheight"`) |
+| B18 `PROP-estimated-vf-fps` | `:37` | **`:38`** | `case estimatedVfFps = "estimated-vf-fps"` |
+| B19 `PROP-decoder-frame-drop-count` | `:38` | **`:40`** | `case decoderFrameDropCount = "decoder-frame-drop-count"` (`:39` is `frameDropCount`) |
+
+A card cut from this list carries the line read at cut, never the line the table quotes. **B17 is cut as 1ns-266** at `packets/dia-20261211-1357/1ns-266/TASK.md` (M1, `n=13`), and its packet's `SYMBOL-ABSENCE.txt` records the drift and the corrected line.
+
+**Also recorded, because it limits what the desk can claim:** the table's absence line for these rows rests on `FFmpegSoftwareDecoder.swift` (3115 lines) and `MediaInventory.swift` (245), and **neither file is in the 119-file export**. That the demuxer stream rate is not carried is therefore inherited from the architect table; the desk's own check is narrower and says so - no reader for the property exists in the export.
+
+**Cut-ready after this cut: five (B18-B22).**
