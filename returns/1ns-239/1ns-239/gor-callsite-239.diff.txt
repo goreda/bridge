@@ -1,0 +1,38 @@
+CONTEXT: the mute property surface in gor is GorAVPlayerHost: "cycle mute"
+runs toggleMute() (LATEST snapshot Sources/gor/Engine/GorAVPlayerHost.swift:830)
+and "set_property mute" runs `muted = desired; applyVolume()` (:709-710), and
+applyVolume() sends `session.setVolume(muted ? 0 : volume)` (:835), which is
+mute as a zeroed level. The module's own contract forbids setVolume(0) as a
+mute proxy; the session applies the combined set(level:muted:) transaction
+through EmbeddedVolumeState (GorAVEmbeddedSession is Mac-side, outside the
+snapshot). After 1ns-239 the read path reports mute as a STATE beside the
+remembered level: the published values come from muteReading, and a sealed
+state surfaces .sealed instead of a cached bool. Proposal against the LATEST
+snapshot, NOT_RUN on macOS (AppKit/AVFoundation host), not compiled here.
+
+--- a/Sources/gor/Engine/GorAVPlayerHost.swift
++++ b/Sources/gor/Engine/GorAVPlayerHost.swift
+@@ (snapshot line 830)
+-    @objc private func toggleMute() { muted.toggle(); applyVolume() }
++    @objc private func toggleMute() {
++        // PROP-mute: the reading is the state beside the remembered level,
++        // never a zeroed level. The session's EmbeddedVolumeState applies the
++        // combined transaction; the host publishes the accepted reading.
++        guard volumeSessionReady, let session else { muted.toggle(); return }
++        switch session.volumeState.setMuted(!muted) {
++        case .success(let reading):
++            muted = reading.muted           // state, not a level
++            volume = reading.rememberedLevel // kept across mute, restored on unmute
++            applyVolume()
++        case .failure(let refusal):
++            fail(Refusal.unsupportedCapability("mute: \(refusal)"))
++        }
++    }
+@@ (snapshot line 709, "set_property" where string(1)=="mute")
+-            if command.count > 2, let desired = command[2] as? Bool { muted = desired; applyVolume() }
++            if command.count > 2, let desired = command[2] as? Bool, volumeSessionReady, let session {
++                switch session.volumeState.setMuted(desired) {
++                case .success(let reading): muted = reading.muted; volume = reading.rememberedLevel; applyVolume()
++                case .failure(let refusal): fail(Refusal.unsupportedCapability("mute: \(refusal)"))
++                }
++            }

@@ -27,7 +27,7 @@ check(EmbeddedVolumeState(level: -0.1, muted: false) == nil, "S6 negative level 
 check(EmbeddedVolumeState(level: .nan, muted: false) == nil, "S7 NaN level refused")
 
 // S8 a sealed state refuses the change with .sealed and does not move the level
-check(v.close().flatMap { $0.setMuted(true) } == .failure(.sealed), "S8 sealed state refuses with .sealed")
+check(v.close().flatMap { var s = $0; return s.setMuted(true) } == .failure(.sealed), "S8 sealed state refuses with .sealed")
 
 // S9 the reading carries the AO mute support case rather than a bool
 check(v.muteReading.map { $0.aoMuteSupport == v.aoMuteSupport } == .success(true), "S9 AO mute support carried as a case")
