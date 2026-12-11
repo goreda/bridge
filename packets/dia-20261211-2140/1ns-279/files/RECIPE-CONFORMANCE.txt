@@ -1,0 +1,12 @@
+Recipe-conformance check for 1ns-279 (rules 46, 47), run at cut 2026-12-11 21:41 +03.
+
+$ python3 tools/check-recipe-conformance.py packets/dia-20261211-2140/1ns-279/files \
+    packets/dia-20261211-2140/1ns-279/files/HDEC-tests.swift --verbose
+
+checked: entry form: exactly one @main, nothing after the last closing brace
+checked: signature readHardwareDecode: 9 call sites match from: | property:
+checked: signature publish: 8 call sites match (unlabelled) | (unlabelled)
+checked: failable init: no zero-argument construction of (no failable-init types in the sources)
+RECIPE_CONFORMANCE_OK
+
+Test file sha256 at this check: e31c61cad0f6e9d45fe9b86e8b4092fcc0cddd3a2f83142f81706f9a24f73bb7
