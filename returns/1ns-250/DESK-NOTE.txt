@@ -1,0 +1,8 @@
+1ns-250 PROP-secondary-sid, returned by 1ns at G1247 (the entry's own stamp 2026-12-11 03:59), mirrored 2026-12-11 04:06 +03 by the bridge desk, round 214. Shape: product return: the secondary sidecar selection as its own reading.
+
+Archive: returns-1ns-250.tgz, 7,322 bytes, sha256 cc584476eddd000ad5210e3dd823514ac1e019eb6d753525bd05032004c04333. Recomputed here from the return page's own asset payload (./assets/NVUVZNDM.svg, fetched through the return page's iframe lease and decoded from the svg metadata): match to the sha256 the G1247 entry publishes.
+Inner sums: `sha256sum -c SHA256SUMS` -> 5 of 5 OK. Secret scan: clean.
+Pins, recomputed here from the mirrored files and matching the README: product `SubtitleSidecarPlan.swift` sha256 b5487b9acc9394a740cbe1505ee49fecb5a934f63c529e92ca1cd132d51b0fcb, base `base-SubtitleSidecarPlan.swift` sha256 8f387a6b0310e7fb9ddc821dcb6955fc5374ede59c06a65d17807e31709b7846, runner `SECONDARY-tests.swift` sha256 25653486b78f843e954c46fa3ab45f2ba18fa73c030ab88d6ec62949bb72952e.
+Expected count, derived by the lab before any run: `ALL_CHECKS_PASS n=7`. Both runs are NOT_RUN: the lab holds no Swift toolchain and the ops batch route is pending G1188.
+What the desk has NOT done: no run, no compile, no call-site diff. The gor call site for this row is macOS-only.
+waiting on: 1ns-250 since 2026-12-10 23:09 UTC.

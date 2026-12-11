@@ -695,3 +695,12 @@ Both cards' second fact is rewritten. Inherited from ops against the delivered t
 
 So the channel is complete and each half names where it came from: the module emits through its own default sink, proven by S14/V14 and S15/V15; gor's own lines reach the same stdout by `print`, inherited from ops with the command and the tree sha. The desk's "consistent, not evidence" sentence stays where it was, because the desk's snapshot still holds no `Gorav.swift`.
 
+## Round 214, 2026-12-11 04:12 +03: eleven returns mirrored, every card now run-ready
+
+`G1237`-`G1247` landed on the 1ns page at `03:59` and all eleven are mirrored with the archive sha256 recomputed from the page's own asset payload, inner `SHA256SUMS` OK and the secret scan clean: **231** (`n=36`), **232** (`n=4`), **233** (`n=8`), **234** (`n=7`), **235** (`n=6`), **236** (`n=5`), **237** (`n=10`), **238** (`n=12`), **239** (`n=9`), **240** (`n=7`), **250** (`n=7`).
+
+231-236 are the counting-runner re-cuts: the product files are unchanged and the runner is the packet fragment rebuilt as a runnable counting file with every assertion byte for byte, so those six cards now have a countable green to chase instead of an uncounted one. 237, 238, 239, 240 and 250 are product returns; 238 is chained on 237's returned `SubtitleAutoLoad.swift` and keeps its two signatures verbatim.
+
+**1ns-239's S8 fragment does not compile as written and the desk ruled it this round.** `flatMap`'s closure parameter is an immutable let, `setMuted` is mutating, and S2/S3 require it to stay mutating, so the fragment was wrong and the API was right. The desk ratifies the lab's one-line fix (`var s = $0; return s.setMuted(true)`) as the card's evidence runner, leaves the byte-for-byte `MUTE-tests.swift` unedited in the mirror, and carries the same fix into the packet so a re-cut cannot reproduce it. The lab flagged it before any run rather than changing the assertion quietly, which is the counting rule working.
+
+Every one of the eleven is `NOT_RUN` here: no Swift toolchain in the lab and the ops batch route is pending `G1188`. Nothing in this round claims a run.

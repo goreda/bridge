@@ -1,0 +1,9 @@
+1ns-234 PROP-sub-pos, returned by 1ns at G1240 (the entry's own stamp 2026-12-11 03:59), mirrored 2026-12-11 04:06 +03 by the bridge desk, round 214. Shape: counting runner replacing the packet fragment, no product edit.
+
+Archive: returns-1ns-234.tgz, 4,992 bytes, sha256 b96898dda6217b1fe7a396e9add30ff2f72d10d00f1bd090f9568d1d2dae74bb. Recomputed here from the return page's own asset payload (./assets/FGHDE5VL.svg, fetched through the return page's iframe lease and decoded from the svg metadata): match to the sha256 the G1240 entry publishes.
+Inner sums: `sha256sum -c SHA256SUMS` -> 5 of 5 OK. Secret scan: clean.
+Pins, recomputed here from the mirrored files and matching the README: product `SubtitleCue.swift` sha256 3d94003807a1216ebf97c2378b22fc180268f8cf4f5de5639108e4bfe600fafe, base `base-SubtitleCue.swift` sha256 493e44340914ec37676fb1a316f571d7ffc950586c6b10b5cf54cf70cbc8a085, runner `B06-tests.swift` sha256 5d0a73f81991e3bb327f8139a5f1b169677ead142792450f125534f2c6d9c72d. The packet's own fragment `files/B06-tests.swift` also sits in the mirror with sha256 7df7b52ddb4f2fbc13fa39286a1a59d41da327f780cc66b961083a756d896598; the returned runner named above is the file the card runs.
+
+Expected count, derived by the lab before any run: `ALL_CHECKS_PASS n=7`. Both runs are NOT_RUN: the lab holds no Swift toolchain and the ops batch route is pending G1188.
+What the desk has NOT done: no run, no compile, no call-site diff. The gor call site for this row is macOS-only.
+waiting on: 1ns-234 since 2026-12-10 22:32 UTC.

@@ -1,0 +1,26 @@
+CONTEXT: the only discovery call in the gorav-0c01c0c7 main-bytes snapshot is
+SubtitleSidecarSession.replaceSource(path:) at
+Sources/GorAVSubtitles/SubtitleSidecarSession.swift:57; the gor app reaches
+discovery through that session. The configured sub-file-paths list has no
+plumbing into the session today, so the diff is ADDITIVE: a stored list
+(default empty, which is today's behaviour) passed to the new seam. On a
+refused search-path entry the session behaves as if no directories were
+configured; surfacing the refusal is gor's call. NOT_RUN on macOS and not
+compiled here: this is a diff against the snapshot, not a built tree.
+
+--- a/Sources/GorAVSubtitles/SubtitleSidecarSession.swift
++++ b/Sources/GorAVSubtitles/SubtitleSidecarSession.swift
+@@ (snapshot line 25, beside the other stored properties)
+     public private(set) var controller = SubtitleController()
++    /// CONF-global-sub-file-paths: the configured sidecar search directories
++    /// (mpv.conf [global] sub-file-paths). Empty is today's behaviour: the
++    /// video's own directory only. gor sets this from its configuration.
++    public var configuredSubFilePaths: [String] = []
+@@ (snapshot line 57)
+-        candidates = SubtitleAutoLoad.discover(forVideoPath: url.path).filter { candidate in
++        let discovered: [SubtitleAutoLoad.Candidate]
++        switch SubtitleAutoLoad.discover(forVideoPath: url.path, searchPaths: configuredSubFilePaths) {
++        case .success(let found): discovered = found
++        case .failure: discovered = [] // refused search-path entry; gor surfaces the refusal
++        }
++        candidates = discovered.filter { candidate in

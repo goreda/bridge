@@ -1,0 +1,41 @@
+1ns-240 gor call-site diff for the `audio` property read. NOT_RUN on macOS
+(no macOS toolchain in the lab; the card's LIGHT line).
+
+What the read path is today, grounded in the gor archive snapshot
+e789bae7be80d9510d8445b948d80d36aa661735:
+
+- The session stores the selector privately:
+  Packages/gorav/Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift:262
+  `private var audioTrackSelector: AudioTrackSelector = .auto`, written on
+  a successful switch at :839 and :916. There is NO public read that
+  reports the current audio track or its selector.
+- The app never issues an `audio` (aid) property READ. Its track menus read
+  mpv's track-list "selected" flag instead
+  (Sources/gor/UI/MenuActions.swift:1541-1551), and the one aid touch in
+  the UI is a WRITE (set_property aid, Sources/gor/UI/SpineUI.swift:1872-1878).
+
+So the diff lands where the read seam is, beside the write path, in
+GorAVEmbeddedSession.swift (snapshot e789bae7, after :839's assignment
+site, i.e. next to setAudioTrack). One small public endpoint over the new
+module API:
+
+@@ Packages/gorav/Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift
++    /// PROP-audio read path: the current audio track as a selection record
++    /// (track plus the selector that produced it), the answer an mpv
++    /// `audio` property read gives. The refusals are AudioTrackPlan's, the
++    /// same values the write path throws.
++    public func currentAudioTrack(from audioTracks: [AudioTrackInfo])
++        -> Result<AudioTrackSelection, AudioTrackRefusal> {
++        AudioTrackPlan.current(from: audioTracks, selected: audioTrackSelector)
++    }
+
+Caveats, named rather than smoothed:
+- The endpoint takes the inventory as a parameter because the session's
+  inventory fetch is async and decoder-bound (see setAudioTrack at
+  :807-833); wiring a live inventory into a synchronous-looking property
+  read is an app/session decision outside this card's product scope.
+- If the desk would rather the read live app-side (MenuActions' native
+  track snapshot), the same one call works there:
+  AudioTrackPlan.current(from: <AudioTrackInfo list>, selected: <selector>);
+  the app today has no stored selector to pass, which is why the session
+  is the honest seam.

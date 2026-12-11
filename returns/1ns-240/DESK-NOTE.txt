@@ -1,0 +1,9 @@
+1ns-240 PROP-audio, returned by 1ns at G1245 (the entry's own stamp 2026-12-11 03:59), mirrored 2026-12-11 04:06 +03 by the bridge desk, round 214. Shape: product return: the current audio track as a selection record.
+
+Archive: returns-1ns-240.tgz, 12,186 bytes, sha256 8a8ec9340f4d27679ed3cdbdd4644c80bc84fb40041e1fd5affa5365eb976ea9. Recomputed here from the return page's own asset payload (./assets/3EJ3HE5Y.svg, fetched through the return page's iframe lease and decoded from the svg metadata): match to the sha256 the G1245 entry publishes.
+Inner sums: `sha256sum -c SHA256SUMS` -> 7 of 7 OK. Secret scan: clean.
+Pins, recomputed here from the mirrored files and matching the README: product `AudioTrackPlan.swift` sha256 6f46e18fe9e26c9c399b73dccbf61ca51e97f976d3170cc7f66bf2d49ace61a3, base `base-AudioTrackPlan.swift` sha256 f8b7d8d18e3e81ffcb36245a2472f4f82bb8d765e98dc21c330339b1740bd380, runner `AUDIO-tests.swift` sha256 32cd4cf7c1b53bc6b48f6452ca4733222ee962454f2a612cbb83beea482bc9f2. The packet's own fragment `files/AUDIO-tests.swift` also sits in the mirror with sha256 8d50465781a2292f634d7a7a50ee5521d988e3b0d73dccbf34bf2ff8e0d72df4; the returned runner named above is the file the card runs.
+
+Expected count, derived by the lab before any run: `ALL_CHECKS_PASS n=7`. Both runs are NOT_RUN: the lab holds no Swift toolchain and the ops batch route is pending G1188.
+What the desk has NOT done: no run, no compile, no call-site diff. The gor call site for this row is macOS-only.
+waiting on: a Linux Swift 6.0.3 runner for the two invocations (G1188).

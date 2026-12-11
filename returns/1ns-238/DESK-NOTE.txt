@@ -1,0 +1,8 @@
+1ns-238 CONF-global-sub-auto, returned by 1ns at G1244 (the entry's own stamp 2026-12-11 03:59), mirrored 2026-12-11 04:06 +03 by the bridge desk, round 214. Shape: product return chained on 237: sub-auto as a typed value, an unknown mode refused by name.
+
+Archive: returns-1ns-238.tgz, 8,204 bytes, sha256 bb34eddeb7801a5001b004af0fd04a43a5cc297cac245724159c3de556a6510f. Recomputed here from the return page's own asset payload (./assets/IV7K5JUR.svg, fetched through the return page's iframe lease and decoded from the svg metadata): match to the sha256 the G1244 entry publishes.
+Inner sums: `sha256sum -c SHA256SUMS` -> 5 of 5 OK. Secret scan: clean.
+Pins, recomputed here from the mirrored files and matching the README: product `SubtitleAutoLoad.swift` sha256 bbad8902acfa743ac94026aa2bf152cf396b0a9d9425bdf45d84980763a904cd, base `base-SubtitleAutoLoad.swift` sha256 5a99db1d1d1ca5aeb75641f184c1389874b4b0d2ac558744ca63b1849de303e8, runner `B12-tests.swift` sha256 f75f5b562449ba51b3c0ffbe3f509b9b5cb15f9ee5d807e47f0c2a248e963690.
+Expected count, derived by the lab before any run: `ALL_CHECKS_PASS n=12`. Both runs are NOT_RUN: the lab holds no Swift toolchain and the ops batch route is pending G1188.
+What the desk has NOT done: no run, no compile, no call-site diff. The gor call site for this row is macOS-only.
+waiting on: 1ns-238 since 2026-12-10 22:50 UTC.
