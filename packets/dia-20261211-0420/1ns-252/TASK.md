@@ -81,7 +81,7 @@ In `SubtitleSidecarSession.swift` (the wiring):
 
 `files/LOGLINE-tests.swift` is a fragment with **15 top-level `check(...)` statements**, no loop, so the run must print **`ALL_CHECKS_PASS n=15`**. It asserts the exact text of all five events, drives a capturing `GorAVLogSink` to prove the sink receives exactly the formatter strings in order, drives the fixture through that sink, and then runs the two halves inside a `dup2` capture, the same mechanism the shell uses.
 
-   - S1 to S5 exact text for `open`, `load`, `select`, `refuse`, `error`; S5 drives a `SubtitleLogSelector` case and asserts its token, and the count stays fifteen
+   - S1 to S5 exact text for `open`, `load`, `select`, `refuse`, `error`; **S3 is the select check** and drives a `SubtitleLogSelector` case and asserts its token (v5's first wording said S5 here, which was the desk's mistake, flagged by the return G1265 and corrected in this line), and the count stays fifteen
    - S6 the prefix on every event
    - S7 single-line invariant
    - S8 a slot renders by name, not as `Slot.primary`

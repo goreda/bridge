@@ -1,0 +1,24 @@
+55c55
+< let selectLine = SubtitleLogLine.line(for: .select(slot: .secondary, selector: "tag(en)"))
+---
+> let selectLine = SubtitleLogLine.line(for: .select(slot: .secondary, selector: .sidecar))
+61c61
+< check(selectLine == "[gorav] subtitles select slot=secondary selector=tag(en)", "S3 select exact text")
+---
+> check(selectLine == "[gorav] subtitles select slot=secondary selector=sidecar", "S3 select exact text")
+74c74
+<     .select(slot: .secondary, selector: "tag(en)"),
+---
+>     .select(slot: .secondary, selector: .sidecar),
+90c90
+<     (12.5, .select(slot: .secondary, selector: "tag(en)")),
+---
+>     (12.5, .select(slot: .secondary, selector: .sidecar)),
+94c94
+<     (180.0, .select(slot: .primary, selector: "auto")),
+---
+>     (180.0, .select(slot: .primary, selector: .embedded)),
+99c99
+<     (480.0, .select(slot: .primary, selector: "path(movie.srt)")),
+---
+>     (480.0, .select(slot: .primary, selector: .sidecar)),

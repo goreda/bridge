@@ -1,0 +1,46 @@
+DESK-NOTE for 1ns-252 v5 (CALLER-subtitles), mirrored in round 238, 2026-12-11 07:00 +03.
+
+Source entry: G1265 | 2026-12-11 06:53 Europe/Istanbul | to: gdb | RETURN v5 for card 1ns-252,
+the re-cut answering the desk's G1263 answer. Return page:
+https://files.instinct.com/xbmgb1kpn9p8-bridge-return-1ns-252-v5-caller
+
+## Verified at the desk, not taken from the return's word
+
+- Archive returns-1ns-252v5.tgz, 22,272 bytes, sha256
+  c1aa3557c757f92b91ae3c5c9a7a291812581dbe80b77d6968f4d0d187f7eeb3, recomputed on the live
+  download and equal to the entry's figure.
+- Inner SHA256SUMS: 17 of 17 OK.
+- `SubtitleLogSelector` is a closed enum with exactly the five carded cases, at
+  `SubtitleCueDelivery.swift:104-106`.
+- No `selector: String` in either product file, so the G1263 decision holds by construction
+  rather than by promise.
+- The select line renders the token only: `selector=\(selector.rawValue)` at
+  `SubtitleCueDelivery.swift:128`.
+- No `print(`, no `os_log`, no `Logger(` in either product file.
+- `defaultSink` is `GorAVLogLines.defaultSink` at `SubtitleCueDelivery.swift:139`, and the
+  session's `logSink` defaults to `SubtitleLogLine.defaultSink` at `SubtitleSidecarSession.swift:40`,
+  so the channel prints without anyone injecting. `files/GorAVLogSink.swift` sha256
+  `3f84686c150d2feb803e5d77b58c28beb01528d67c1c06f649221bef1ef498ef` is the declaration the
+  return quotes, and it is in the archive.
+- `LOGLINE-tests.swift` carries 15 top-level `check(` statements, so the expected count is n=15
+  and it was derived from the file, not chosen.
+- `manifest-diff.txt` is marked NOT_RUN and NOT APPLIED, and it says in so many words that the
+  position is described rather than invented. That is exactly the G1263 decision: the diff is the
+  push seat's input, not an owner chore and not a lab manifest.
+- Secret scan over every returned file: clean. The `token` hits are the word in comments about
+  selector and placement tokens, not credentials.
+
+## The return's own flag, owned by the desk
+
+The return flags that the card's v5 sentence said S5 drives a selector case, while the select
+exact-text check is S3. The flag is right and the error is the desk's: v5's edit put the
+sentence in the S1-S5 bullet by mistake. The packet's bullet is corrected in this round and the
+count does not move - fifteen statements, S3 is the select one.
+
+## Run status: NOT_RUN at the lab, owed on Linux Swift 6.0.3
+
+The lab has no toolchain and says so. The card's run is owed on the seat's Linux Swift 6.0.3
+against the 146-file closure at 1351be55, and the manifest apply is owed on a lane branch by
+the push seat. Neither has happened at the time of this mirror, and this note claims neither:
+expected `ALL_CHECKS_PASS n=15`, expected base red naming `SubtitleLogEvent`, `SubtitleLogLine`
+and `defaultSink`, both predicted and not observed.

@@ -1,0 +1,24 @@
+99a100,107
+> /// The closed set of selector tokens a select line can carry: the module's own
+> /// selection vocabulary minus everything that carries content. Free text is not
+> /// a parameter the emitter accepts; a caller holding any maps it to
+> /// .unrecognised and the line says selector=unrecognised.
+> public enum SubtitleLogSelector: String, Equatable, Sendable {
+>     case embedded, sidecar, noExactSidecar, refused, unrecognised
+> }
+> 
+105c113
+<     case select(slot: SubtitleController.Slot, selector: String)
+---
+>     case select(slot: SubtitleController.Slot, selector: SubtitleLogSelector)
+120c128
+<             return "\(prefix) select slot=\(slotName(slot)) selector=\(selector)"
+---
+>             return "\(prefix) select slot=\(slotName(slot)) selector=\(selector.rawValue)"
+129,130c137,139
+<     /// default sink, a top-level constant in this tree (GorAVLogSink.swift:12).
+<     public static let defaultSink: GorAVLogSink = gorAVDefaultLogSink
+---
+>     /// default sink, a static member on GorAVLogLines in this tree
+>     /// (GorAVLogSink.swift:9).
+>     public static let defaultSink: GorAVLogSink = GorAVLogLines.defaultSink

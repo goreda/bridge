@@ -1,0 +1,57 @@
+1a2
+> import GorAVCore
+94a96,149
+>     }
+> }
+> 
+> /// 1ns-252 v3 (CALLER-subtitles): the module's `[gorav] subtitles` line, one
+> /// The closed set of selector tokens a select line can carry: the module's own
+> /// selection vocabulary minus everything that carries content. Free text is not
+> /// a parameter the emitter accepts; a caller holding any maps it to
+> /// .unrecognised and the line says selector=unrecognised.
+> public enum SubtitleLogSelector: String, Equatable, Sendable {
+>     case embedded, sidecar, noExactSidecar, refused, unrecognised
+> }
+> 
+> /// per event, through GorAVLogSink only. The line names the event: no
+> /// timestamp, no file path, no cue text, no cue identity.
+> public enum SubtitleLogEvent: Equatable, Sendable {
+>     case open(session: UInt64, generation: UInt64)
+>     case load(slot: SubtitleController.Slot, cues: Int)
+>     case select(slot: SubtitleController.Slot, selector: SubtitleLogSelector)
+>     case refuse(slot: SubtitleController.Slot, reason: String)
+>     case error(slot: SubtitleController.Slot, kind: String)
+> }
+> 
+> public enum SubtitleLogLine {
+>     public static let prefix = "[gorav] subtitles"
+> 
+>     public static func line(for event: SubtitleLogEvent) -> String {
+>         switch event {
+>         case .open(let session, let generation):
+>             return "\(prefix) open session=\(session) gen=\(generation)"
+>         case .load(let slot, let cues):
+>             return "\(prefix) load slot=\(slotName(slot)) cues=\(cues)"
+>         case .select(let slot, let selector):
+>             return "\(prefix) select slot=\(slotName(slot)) selector=\(selector.rawValue)"
+>         case .refuse(let slot, let reason):
+>             return "\(prefix) refuse slot=\(slotName(slot)) reason=\(reason)"
+>         case .error(let slot, let kind):
+>             return "\(prefix) error slot=\(slotName(slot)) kind=\(kind)"
+>         }
+>     }
+> 
+>     /// The sink that prints even when no host injects one: GorAVCore's
+>     /// default sink, a static member on GorAVLogLines in this tree
+>     /// (GorAVLogSink.swift:9).
+>     public static let defaultSink: GorAVLogSink = GorAVLogLines.defaultSink
+> 
+>     /// One line per event, through the sink only; a nil sink is silent.
+>     public static func emit(_ event: SubtitleLogEvent, to sink: GorAVLogSink?) {
+>         guard let sink else { return }
+>         sink(line(for: event))
+>     }
+> 
+>     /// A slot renders by name, never as Swift's `Slot.primary` description.
+>     private static func slotName(_ slot: SubtitleController.Slot) -> String {
+>         slot == .primary ? "primary" : "secondary"

@@ -1,0 +1,63 @@
+1a2
+> import GorAVCore
+33a35,40
+>     /// 1ns-252 v4: the module's own [gorav] subtitles line, one per event,
+>     /// through GorAVLogSink only. Defaults to the module's defaultSink, which
+>     /// is GorAVCore's printing default sink, so the channel prints without
+>     /// any host injection; a host that wants quiet or a test that wants to
+>     /// capture replaces it.
+>     public var logSink: GorAVLogSink = SubtitleLogLine.defaultSink
+41a49,50
+>         // Event: session open. Never per batch, never per cue.
+>         log(.open(session: session, generation: producer.generation))
+42a52,54
+> 
+>     /// The single seam every event line goes through; no print in this module.
+>     private func log(_ event: SubtitleLogEvent) { SubtitleLogLine.emit(event, to: logSink) }
+68,69c80,81
+<         guard !closed else { return .refused(.closed) }
+<         guard sourcePath != nil else { return .refused(.sourceUnavailable) }
+---
+>         guard !closed else { log(.refuse(slot: .primary, reason: "closed")); return .refused(.closed) }
+>         guard sourcePath != nil else { log(.refuse(slot: .primary, reason: "sourceUnavailable")); return .refused(.sourceUnavailable) }
+73c85
+<         if candidates.contains(where: { $0.tag == nil && $0.format == "ass" }) { return .refused(.unsupportedASS) }
+---
+>         if candidates.contains(where: { $0.tag == nil && $0.format == "ass" }) { log(.refuse(slot: .primary, reason: "unsupportedASS")); return .refused(.unsupportedASS) }
+77,80c89,92
+<         guard !closed else { return .refused(.closed) }
+<         guard sourcePath != nil, let candidate = candidates.first(where: { $0.path == path }) else { return .refused(.notDiscovered) }
+<         guard candidate.format == "srt" else { return .refused(.unsupportedASS) }
+<         guard let lease = loadLedger.issue(Self.leaseSlot(slot)) else { return .refused(.closed) }
+---
+>         guard !closed else { log(.refuse(slot: slot, reason: "closed")); return .refused(.closed) }
+>         guard sourcePath != nil, let candidate = candidates.first(where: { $0.path == path }) else { log(.refuse(slot: slot, reason: "notDiscovered")); return .refused(.notDiscovered) }
+>         guard candidate.format == "srt" else { log(.refuse(slot: slot, reason: "unsupportedASS")); return .refused(.unsupportedASS) }
+>         guard let lease = loadLedger.issue(Self.leaseSlot(slot)) else { log(.refuse(slot: slot, reason: "closed")); return .refused(.closed) }
+84,86c96,99
+<             guard loadLedger.honors(lease) else { return .refused(.staleCompletion) }
+<             if Task.isCancelled { return .refused(.staleCompletion) }
+<             if case SubtitleTrack.LoadError.unreadable = error { return .refused(.unreadable) }
+---
+>             guard loadLedger.honors(lease) else { log(.refuse(slot: slot, reason: "staleCompletion")); return .refused(.staleCompletion) }
+>             if Task.isCancelled { log(.refuse(slot: slot, reason: "staleCompletion")); return .refused(.staleCompletion) }
+>             if case SubtitleTrack.LoadError.unreadable = error { log(.error(slot: slot, kind: "unreadable")); return .refused(.unreadable) }
+>             log(.error(slot: slot, kind: "malformed"))
+89c102
+<         guard !Task.isCancelled, loadLedger.honors(lease) else { return .refused(.staleCompletion) }
+---
+>         guard !Task.isCancelled, loadLedger.honors(lease) else { log(.refuse(slot: slot, reason: "staleCompletion")); return .refused(.staleCompletion) }
+91c104
+<               track.skippedStyles.isEmpty else { return .refused(.unsupportedASS) }
+---
+>               track.skippedStyles.isEmpty else { log(.refuse(slot: slot, reason: "unsupportedASS")); return .refused(.unsupportedASS) }
+93a107,115
+>         // Events: the load completed for the slot, then the selection itself.
+>         // The selector is the closed SubtitleLogSelector token, never user
+>         // text: a tag is the raw filename substring after "<base>." and a
+>         // basename is arbitrary, so neither the tag value nor the file name
+>         // can reach the log. This path is a completed sidecar selection, so
+>         // the token is .sidecar; the formatter has no String selector
+>         // parameter to receive free text with (v5).
+>         log(.load(slot: slot, cues: track.cues.count))
+>         log(.select(slot: slot, selector: .sidecar))
