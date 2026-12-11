@@ -5,9 +5,17 @@ Reading the two files is not the check. The check prints the declaration and eac
 site side by side with the labels compared position by position, so a mismatch is a
 visible line, not something a reader has to notice.
 
-Usage: tools/check-signature-labels.py IMPL[,IMPL2,...] TEST.swift FUNC [FUNC ...]
+Usage: tools/check-signature-labels.py SRC[,SRC2,...] TEST.swift FUNC [FUNC ...]
+
+SRC is a .swift file or a directory; a directory expands to every *.swift file in it,
+sorted, so `files/` is enough for a packet that carries several implementation files.
+Give every file a declaration may live in: a symbol whose declaration is not among the
+files given fails the check and says which files it looked in, because "I did not pass
+that file" and "that symbol does not exist" must not look the same.
+
 Exit 0 when every call site matches, 1 otherwise.
 """
+import os
 import re
 import sys
 
@@ -66,9 +74,31 @@ def split_top(text):
     return [p.strip() for p in parts]
 
 
+def top_level_colon(text):
+    depth = 0
+    for i, ch in enumerate(text):
+        if ch in '([<{':
+            depth += 1
+        elif ch in ')]>}':
+            depth -= 1
+        elif ch == ':' and depth == 0:
+            return i
+    return -1
+
+
 def label_of(arg):
-    m = re.match(r'([A-Za-z_][A-Za-z0-9_]*)\s*:(?!:)', arg)
-    return m.group(1) + ':' if m else '(unlabelled)'
+    """The external label of one parameter or one argument.
+
+    Handles Swift's two-word form: `from store: ObservationStore` declares the label
+    `from`, and a leading `_` is the unlabelled form (`_ t: HostTransform`).
+    """
+    idx = top_level_colon(arg)
+    if idx < 0:
+        return '(unlabelled)'
+    words = arg[:idx].split()
+    if not words or words[0] == '_':
+        return '(unlabelled)'
+    return words[0] + ':'
 
 
 def declaration(src, func):
@@ -84,7 +114,7 @@ def declaration(src, func):
 
 def call_sites(src, func):
     sites = []
-    for m in re.finditer(r'(?<![A-Za-z0-9_.])' + re.escape(func) + r'\s*\(', src):
+    for m in re.finditer(r'(?<![A-Za-z0-9_])' + re.escape(func) + r'\s*\(', src):
         line = src.count('\n', 0, m.start()) + 1
         args, _ = paren_args(src, m.start())
         sites.append((line, [label_of(a) for a in split_top(args)]))
@@ -95,7 +125,13 @@ def main():
     if len(sys.argv) < 4:
         print(__doc__)
         return 2
-    impl_paths = sys.argv[1].split(',')
+    impl_paths = []
+    for given in sys.argv[1].split(','):
+        given = given.strip()
+        if os.path.isdir(given):
+            impl_paths.extend(sorted(os.path.join(given, f) for f in os.listdir(given) if f.endswith('.swift')))
+        else:
+            impl_paths.append(given)
     test_path, funcs = sys.argv[2], sys.argv[3:]
     impls = [(p, strip_noise(open(p).read())) for p in impl_paths]
     test = strip_noise(open(test_path).read())
@@ -108,8 +144,10 @@ def main():
                 impl_path = path
                 break
         if decl is None:
-            print('%s: DECLARATION NOT FOUND in %s -> cannot check, treated as a failure'
-                  % (func, ', '.join(impl_paths)))
+            print('declaration not found in the files given: %s' % func)
+            print('  files given: %s' % ', '.join(impl_paths))
+            print('  a symbol whose declaration is not among the files given cannot be checked, so this is a failure.')
+            print('  example: python3 tools/check-signature-labels.py packets/<block>/<card>/files %s readNumber' % test_path)
             ok_all = False
             continue
         print('%s declaration in %s:' % (func, impl_path))

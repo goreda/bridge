@@ -380,3 +380,11 @@ Three flights in a row went out with a packet that did not compile, and all thre
 **So the check is a print, not a reading.** Before cutting, run `tools/check-signature-labels.py` over the packet's implementation files and its test file, naming every function the tests call. It prints the declaration and every call site on one screen with the labels compared position by position and ends in `SIGNATURE_LABELS_MATCH` or `SIGNATURE_LABELS_MISMATCH`; a missing declaration is a failure, not a skip. The output goes into the packet as `files/SIGNATURE-CHECK.txt` so the lab can see the desk checked rather than saying it did.
 
 A packet that has not been through this print is not cut. When the tests and the implementation disagree, **the implementation takes the shape of the function it delegates to** and the tests stay as written - here that meant `_ transform:`, matching `effectiveVideoRect`, rather than editing ten call sites.
+
+### 46a. The signature check must be hard to misuse, and "not found" must say why (desk, 2026-12-11 21:15)
+
+The first version of rule 46's check was called by the ops script with **one** implementation file, and it answered `effectiveVideoRect: DECLARATION NOT FOUND -> failure`: a correct red, for the wrong reason. A control that goes red under correct use stops being read, and then it may as well not exist.
+
+**So the check now takes a directory** - `files/` is enough for a packet carrying several implementation files, and every `*.swift` in it is read, sorted - as well as an explicit file list. A symbol whose declaration is not among the files given prints `declaration not found in the files given: <symbol>`, the files it was given, and a usage example, and still fails. Fail-closed stays; only the reason is named.
+
+Two defects were found in the same pass and fixed: a **method** call was not counted at all (`store.publish(` was skipped by the lookbehind), and Swift's **two-word declaration form** (`from store: ObservationStore`) was read as unlabelled, which printed `MISMATCH` for a correct packet. A check that is wrong in either direction is worse than no check, because it teaches the desk to explain away its output.

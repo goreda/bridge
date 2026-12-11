@@ -1498,3 +1498,13 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **Fix, one line:** the implementation now declares `_ transform:`, so the reader has the same shape as the `effectiveVideoRect` it delegates to, and the tests stay as written.
 
 **Rule 46, in this commit:** the check is a print, not a reading. `tools/check-signature-labels.py` prints the declaration and every call site with labels compared position by position, and its output ships in the packet as `files/SIGNATURE-CHECK.txt`. On this packet: 10 `readPresentedRect` call sites and 3 `effectiveVideoRect` call sites, all OK, `SIGNATURE_LABELS_MATCH`. 315 stays where it is; this is 315b on top.
+
+## Round 316, 2026-12-11 21:15 +03: 1ns-277 cut, and the signature check made hard to misuse
+
+**`1ns-277` issued** at `packets/dia-20261211-2113/`, `n=11`, implementation carried (`SurfaceValueReading.swift` `fa919111...`).
+
+**The rule it pins:** a numeric property is read as a number and a wrong shape is a **named refusal, never a coercion** - `.string("3.5")` refused rather than parsed; `.none` is **unavailable, not zero**; the kind vocabulary is closed at six cases with a `switch` that has no `default`.
+
+**Rule 46's script fixed as the owner asked, because the check itself was misusable:** `tools/check-signature-labels.py` now takes **a directory** (expanding to every `*.swift` in it, sorted) as well as a file list, so `files/` is enough for a packet carrying several implementation files. When a symbol's declaration is not among the files given it now prints `declaration not found in the files given: <symbol>`, the files it was given, and a usage example, then still fails - fail-closed, with the reason named. Two further defects found while fixing it: a **method** call (`store.publish(`) was not counted at all, and Swift's two-word declaration form (`from store: ObservationStore`) was read as unlabelled, which made a correct packet print MISMATCH. Both are fixed, and 276's packet re-checks clean under the new script.
+
+**Card state:** 1ns open is **1ns-277 only**; 276 is run-proven. Cut-ready: ten.
