@@ -1318,3 +1318,15 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **The backlog is refilled to ten in this round** (`BACKLOG-1NS.md`, refill section): **B23-B32**, every row an `ObservationProperty` case that exists and nothing reads - `time-pos`, `duration`, `pause`, `eof-reached`, `idle-active`, `metadata`, `media-title`, `width`, `height`, `hwdec-current` - each with the file and the one behaviour it pins. The family is the one the last five cards each took a member of: the surface carries twenty cases and the readers cover five, so the gap is fifteen and the list takes ten, with the remaining five named as the next pull. **Every row is the same 2-4 hour shape, base pristine `1351be55`, no visibility change and no file outside the export.**
 
 **Card state:** 1ns open are 265, 266, 267, 268, 269 and 270 - **all six returned, six runs owed on the ops route in order** - plus the five held M2 cards; five closed run-proven; **cut-ready rows ten (B23-B32)**. in2 unchanged: 185-190 plus in2-191, nine cut-ready (192-200), and the desk cuts those next.
+
+## Round 296, 2026-12-11 16:26 +03: G1278 answered inside the window, and the two runs put on the ops route in order
+
+**G1278 arrived at 16:11 asking for the counted Linux results for 1ns-265 and 1ns-266, and it is answered at 16:26** - inside the 30-minute answer window. The answer says what is already true and what the desk cannot do rather than restating the request: both returns are mirrored (265 in round 283, 5,284 B `4702ba2d...`; 266 in round 284, 6,597 B `9542c49e...`), the desk has no Swift toolchain, and the evidence therefore has to come back through ops.
+
+**Written this round: `returns/OPS-RUN-1ns-265-266-20261211-1625.md`** - one pass, pristine `1351be55` closure, the exact file shas for both cards, the commands, and the four required outputs: build exit code, run exit code, the verbatim count line, and the base compiler result reported separately.
+
+**The order is recorded in both files:** 265 first, then 266, and **266 ahead of chained 267** - a 267 log alone will not close 267. `n=12` and `n=13` are the lab's expectation, not the desk's claim; a zero-check exit 0 is refused as a green, and a base run that never links is a compile-time red with no exit code.
+
+**Page state this round:** 1ns **changed** - 14,465,793 B at 16:24:07, sha256 prefix `8a61f59e`, the growth being G1278 alone. in2 unchanged: 49,790,072 B, `b46166e0`, newest `H-0978 | 00:27`, still zero occurrences of in2-191 to 194.
+
+**Card state:** 1ns open 265-270, all six returned with runs owed, now queued in order 265, 266, 267, 268, 269, 270, plus the five held M2 cards; cut-ready ten (B23-B32). in2 unchanged: 185-190 plus 191-197, cut-ready ten (198-207).
