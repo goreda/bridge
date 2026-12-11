@@ -1,0 +1,21 @@
+DESK MIRROR NOTE - G1260 -> returns/1ns-240-v2-runner
+
+Entry: G1260, 2026-12-11 04:32 Europe/Istanbul
+Page: https://files.instinct.com/dynlln2aoggx-bridge-return-1ns-240-v2-runner
+Label as published: RETURN for card 1ns-240 v2 RUNNER-ONLY (round-217 re-cut on gorav 1351be55): runner against the desk re-cut packet product; stale base-pin prose disclosed; v1 stays as evidence; runs NOT_RUN pending G1188
+
+Transport (direct HTTP, rule 29): iframe lease from the hosted page, shell index.html?lease=,
+host and lease parsed from configuration, bundle at <host>/main.js?lease=, asset at
+<host>/assets/V7DJX7FW.svg?lease=.
+
+Verified at the desk, 2026-12-11T01:51:47Z:
+  asset svg        V7DJX7FW.svg  7421 bytes  sha256 89f33354902c4fbf9b73fec14e85683e0e0efb9c236f4dc117c81e8a5b94096c
+  decoded payload            30720 bytes  sha256 782a9d48d8f51a8f4c3d48eeba78ce30bd4936eaa9b0938e3f34cb37c8711712
+  gzip+base64 metadata extracted and decompressed to a tar archive
+  inner SHA256SUMS  sha256sum -c: every line OK
+  secret scan       grep -rniE over private-key blocks, sk-/ghp_ tokens, aws_secret,
+                    api_key assignments and long Bearer tokens: no matches
+
+Desk read: Runner-only, product not edited: AudioTrackPlan.swift 59a3f0a9 is byte-identical to packets/dia-20261211-0150/1ns-240/files/AudioTrackPlan.swift, the 1351be55 bytes plus the card's 21 lines with nothing removed. The v2 run is in the record too (section "Round 217 runs" at c4d0e7a, card run ALL_CHECKS_PASS n=7 exit 0, base red on the absent `current`), so the count stands on a run rather than on an inherited line.
+
+Nothing in this return was edited. The lab's own README is evidence and stays as returned.

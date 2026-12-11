@@ -1,0 +1,5 @@
+f58aabc58ce0f03ed3d1f7db6089dce1e76c5f7ed9eabd8f6bebe1ed2118d094  ./PRESENTLOG-tests.swift
+f3b7b82ac4d432f56f734a50b0f7cceb42a589fd4cc336fdb89efc19d781138e  ./README.md
+071135d1e92e96fac81091bb3afb4932b9a9d7177b97bb69a80804f764120eea  ./files/MetalPresenter.swift
+2f375220704c714eb15284c6bd67794de9c61ac60e51f8e608066a806342777e  ./files/MetalPresenterTelemetry.swift
+8614772792fec5d4821eac17f72a9b03d1824c75afd75db1b4ed709437d6d644  ./files/base-MetalPresenterTelemetry.swift
