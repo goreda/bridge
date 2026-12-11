@@ -1,0 +1,3 @@
+af63ae2ca421031a62cf3e0753d84564525b27e0279e4a041f4a05b2ccb98de6  packets/dia-20261211-1450/1ns-269/files/REGISTRY-tests.swift
+e1845d11d671ff83daa627a499c3db6294c35bd7d2fbaca1cf0641ef4d5d575d  packets/dia-20261211-1450/1ns-269/files/LifetimeRegistry.swift
+43d7e05aaf3bf3b19350ec9fbbc55bbb897a3a3a4780635d984f4158fc8f06aa  packets/dia-20261211-1450/1ns-269/files/SYMBOL-ABSENCE.txt

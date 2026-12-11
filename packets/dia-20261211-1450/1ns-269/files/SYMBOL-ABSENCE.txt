@@ -1,0 +1,21 @@
+Pre-cut check run by the desk on the wider export at
+packets/dia-20261211-0040/gorav-5d90e4a7-playback-render/ (119 .swift files, gorav main 5d90e4a7).
+
+$ grep -rn --include="*.swift" -E "registryRetainedCounts|RegistryRetainedCounts|RegistryRetainedRefusal" . | wc -l
+0
+
+$ grep -n "public var state\|public func debugCounts\|public init(testSeedNextID" Sources/GorAVPlaybackCore/LifetimeRegistry.swift
+333:    public func debugCounts() -> (active: Int, faults: Int, tombstones: Int, pendingTerminal: Int)
+344:    public var state: (active: Int, pending: Int, faults: Int, tombstones: Int, retainedObjects: Int)
+144:    public init(testSeedNextID: UInt64)
+
+**The architect table's line for `debugCounts()` is :325 and the export has it at :333** - the drift is
+recorded in BACKLOG-1NS.md since round 277. `state` is :344-350, exactly as the table says.
+
+The class is `PlaybackRegistry` (file LifetimeRegistry.swift) with a public
+`init(testSeedNextID:)` at :144, so a test in a separate module CAN build a live registry - this card
+needs no visibility change, unlike 1ns-268.
+
+The five counts are read straight off a packed word (`state` at :344-350): active, pending, faults,
+tombstones from the bit fields, retainedObjects from the retained set's count. Nothing in the export
+reads them into a typed answer, and nothing gives them a refusal for a count that cannot exist.

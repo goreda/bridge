@@ -452,3 +452,13 @@ Rank 11 (`1ns-B21 audio-ring-drops`, OBS-P02) is cut as **1ns-268** at `packets/
 **B20 `seek-preroll-skipped` is held, and this is the decision it waits on:** `ObservationProperty` is documented at `ObservationSurface.swift:21-23` as carrying "raw values equal to the mpv property names gor's scripts already observe", and `seek-preroll-skipped` is **product-native** - the architect table says so itself. Adding it would put a name in that enum that mpv does not have, which changes the enum's stated contract for every reader of it. That is a module-level decision, not a row to cut quietly, so the desk holds the row and states the question rather than inventing an answer: **may `ObservationProperty` carry product-native names, or does a product-native reading live outside that enum?** The row also needs `GorAVEmbeddedSession.swift`, which is not in the 119-file export (`seekPrerollSkipped` is `Int?` at `:221` in the dia-20261210-1150 copy the desk holds, one line off the table's `:222`).
 
 **Cut-ready after this cut: two (B20 held for the decision, B22 `registry-retained` ready).**
+
+## State 2026-12-11 14:50 (round 288): B22 is cut, and B20's decision has come back
+
+**The B20 decision, from the architect through main:** `ObservationProperty` **stays mpv-only.** Its contract at `ObservationSurface.swift:21-23` tells every reader that the raw values are mpv property names, so a product-native name in that enum silently changes what the enum promises to all of its readers. **A product-native reading does not go in there; it gets its own typed surface outside the enum.** So `seek-preroll-skipped` is re-cut as a product-native reading on its own path - and it is **held until the export carries `GorAVEmbeddedSession.swift`**, which the architect has asked the push seat to add to the next export set. The row is not lost, it is waiting on a file, and the desk will not cut it against a session file it does not hold.
+
+Rank 12 (`1ns-B22 registry-retained`, OBS-P03) is cut as **1ns-269** at `packets/dia-20261211-1450/1ns-269/TASK.md` (M1, `n=12`), anchors read: `state` `LifetimeRegistry.swift:344-350`, `debugCounts()` `:333` (the table's `:325` is the drift recorded since round 277), and `init(testSeedNextID:)` `:144` - which is why this card needs no visibility change, unlike 268.
+
+**The rule it pins is the first of its kind on this surface: no absence case.** The registry is process-wide and always exists, so the reading has no `.unavailable` and a fresh process is `.success` with five zeros. An `.unavailable` here would be a branch no caller can take, and would cost the reading its ability to say "the registry exists and everything is zero".
+
+**Cut-ready after this cut: one (B20, held on a file).**
