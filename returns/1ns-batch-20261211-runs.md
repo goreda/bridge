@@ -212,3 +212,46 @@ file and the base export are the packet's own.
 The packet's `PRESENTLOG-tests.swift` is a fragment, so the run used the runnable runner from
 `returns/1ns-253/ret253v4/PRESENTLOG-tests.swift` with the v5 telemetry, the v4 GorAVCore pair
 (`02b300ed…`, `9189f43f…`) and `CaptureStats.swift` (`5c313798…`).
+
+## Round 218 cards: 254, 255, 256, 257, base runs only
+
+These four packets carry a card, a base export and a test fragment, and no product file: they are
+assignments, not returns. So there is no card run to make, and what can be checked now is the base
+line each card predicts.
+
+| Card | Module built from | Base run |
+|------|-------------------|----------|
+| 1ns-254 rotate | `files/base-HostTransform.swift` (`7d9e3f3f…`), builds clean | red, `cannot find 'frameRotation'`, `'FrameRotation'`, `'VideoRotationRefusal'`, `'RotatedExtent'` |
+| 1ns-255 par | same base file, builds clean | red, `cannot find 'pixelAspect'`, `'PixelAspect'`, `'PixelAspectRefusal'` |
+| 1ns-256 avsync | `files/base-PlaybackCore.swift` (`bf5e709b…`) | see below |
+| 1ns-257 audio-params | none: the card's file is new at this ref | red, `cannot find 'AudioOutputParams'`, `'AudioParamsRefusal'`, `'audioOutputParams'` |
+
+### 256 and 257 cannot get a module-faithful base run on this box
+
+`base-PlaybackCore.swift` is `Sources/GorAVPlaybackCore/PlaybackCore.swift` at 1351be55 byte for
+byte. Built alone it stops at `no such module 'GorAVCore'`; with GorAVCore's log files it stops at
+`SourceFrame` and `SourceSession`, which are in GorAVCore, and then at `AtomicU64`, which is
+`SPSC.swift` in the same module, and then at `TimingLedger`, which pulls `AudioStopOutcome`, and so
+on. GorAVCore itself does build in full on this box once the C module GorAVCAtomics is compiled
+(22 files, clean), but the PlaybackCore side does not close: of the 99 captured files, the 9 that
+import GorAVNativeProbeKit cannot build at all here, and the remaining 90 still need `FrameUniforms`,
+which is not in the capture.
+
+What is established without that build: every symbol the two cards add is absent from the module as
+captured. `AVSyncReading`, `AVSyncRefusal` and `avSyncReading` appear in 0 of the 116 captured files;
+`AudioOutputParams`, `AudioParamsRefusal`, `AudioChannelLayout` and `audioOutputParams` likewise in 0.
+And each fragment's compile stops naming exactly those symbols. That is the card's claim, measured;
+what is missing is a module build to make the red a compile of the module rather than a compile
+against a partial one.
+
+Consequence for the desk: the two PlaybackCore cards' base-run instruction assumes a module build
+the file set does not support on Linux. Now that the whole module is captured, the desk can name a
+glob that actually closes, or accept the symbol-absence evidence above.
+
+### Which directory holds HostTransform.swift at 1351be55
+
+Both, with identical bytes: `snapshots/main-bytes/gorav-1351be55/Sources/GorAVPlaybackCore/HostTransform.swift`
+and `snapshots/main-bytes/gorav-1351be55-modules/Sources/GorAVPlaybackCore/HostTransform.swift` are
+both `7d9e3f3f355689d6f1e558f1a14c5d096c931ba02ca3d5dbfa712f19bddd2d49`. The first is the six-file
+AspectFit seam capture and the second is the module capture. So the two video cards name a directory
+that does hold the file at the right bytes; it is just not the directory that holds the module.
