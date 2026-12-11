@@ -43,20 +43,26 @@ shape and **S11** pinning `scaledWindowFrame(scale: nil, frame: frame) ==
 `returns/DESK-ANSWER-1NS-G1269.md`. The count is derived from the file before any run and is not
 adjusted after. The zero-check guard is present (`n=0` exits 1).
 
-## Run status: NOT_RUN, and the desk does not upgrade it
+## Run status: RUN-PROVEN on Linux Swift 6.0.3, and the desk's own prediction was wrong in one line
 
-The return says `EXECUTED: archive and source checks`, `Expected n=11, not observed`, lab Swift and
-macOS `NOT_RUN`, no ops run and no desk receipt at publication. That is accurate and the desk
-repeats it rather than filling it: **the card run and the base run are owed on the ops route**, the
-same route that closed 1ns-260, 1ns-261 and 1ns-262. The desk compiled nothing.
+Inherited from the ops seat via main at 14:02 (rule 28). The desk compiled nothing. Seat: ops,
+Swift 6.0.3, closure gorav `1351be55`.
 
-The base prediction carried on the card is the shape confirmed on 1ns-262: the red names the called
-symbols only (`windowScale` at S1, `scaledWindowFrame` at S9), no type name.
+- **card run: module build rc 0, runner build rc 0, run exit 0, log `ALL_CHECKS_PASS n=11`** - the
+  count the card derived, observed.
+- **base run: compile exit 1, no binary produced**, 11 error lines.
+
+**The finding, and it is against the desk, not the lab:** the card predicted the base red would name
+`windowScale` and `scaledWindowFrame` and **no type name at all**. Measured: `windowScale` on 8
+lines, `scaledWindowFrame` on 3, and **2 lines (43 and 50) carry `cannot find 'ScaledWindowFrame' in
+scope`** - the runner names the pair type directly where S9 and S11 construct it. The prediction was
+wrong and the standard behind it was too strong; the ruling is `docs/bridge/DESK-RULES.md` rule 39,
+which replaces "no type name in any error line" with "the card's own new symbols, functions and types
+alike, and nothing that already exists at the base". The green is untouched by this: n=11 stands.
 
 ## What this return does not deliver, in its own words
 
 Registration and the actual gor shell call site are out of scope, and the return says so. The desk
 does not count them as done.
 
-waiting on: the ops run for 1ns-263 v2 since 2026-12-11 13:46 +03 (card run expected `ALL_CHECKS_PASS
-n=11` exit 0; base run expected rc 1 naming `windowScale` and `scaledWindowFrame` only).
+CLOSED RUN-PROVEN 2026-12-11 14:02: card run `ALL_CHECKS_PASS n=11` exit 0; base compile exit 1 with 11 error lines, `windowScale` 8 and `scaledWindowFrame` 3, plus 2 lines naming `ScaledWindowFrame` - the desk's prediction corrected in rule 39. No open leg on this card beyond registration and the shell call site, which the card excluded.
