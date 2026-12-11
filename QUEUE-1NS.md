@@ -1210,3 +1210,13 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **And the limit on what the desk can claim, written where it belongs:** the table's absence line for these rows rests on `FFmpegSoftwareDecoder.swift` and `MediaInventory.swift`, **neither of which is in the 119-file export**. That the demuxer stream rate is not carried is inherited from the architect table, not re-checked here; the desk's own check is that no reader exists in the export, and the packet says exactly that.
 
 **Card state:** 1ns open are 1ns-263 v2 (ops run owed), 1ns-264 (ops run owed), 1ns-265 and 1ns-266 (both issued) plus the five held M2 cards; cut-ready rows **five** (B18-B22). in2: 185-190 plus in2-191, nine cut-ready (192-200).
+
+## Round 282, 2026-12-11 13:59 +03: the two owed runs are written down as one request
+
+**No new entry on either page**: 1ns 14,458,325 B sha256 `abf8f623` unchanged since the G1271 return, in2 49,790,072 B sha256 `b46166e0` unchanged since `H-0978 | 00:27`. 1ns-265 has been in the lab since 13:52 and 1ns-266 since 13:58; neither has come back.
+
+**Two cards are returned and unrun - 1ns-263 v2 and 1ns-264 - and the desk has written them into one request** at `returns/OPS-RUN-1ns-263v2-264-20261211-1359.md`: the tree (`1351be55`, 146 files, snapshot `d99339ca`), the exact files with their sha256, the commands, and the four log lines the verdict has to carry (`ALL_CHECKS_PASS n=11` and `n=12` with their base reds). **It is a request and says so**: the desk compiled nothing and no line in it is an outcome.
+
+**One trap the request names explicitly:** the two cards need different `ObservationSurface.swift` states - v2's base run needs the shipped surface, 264's card run needs the one-line add - so the passes run in separate worktrees or the base is restored between them. Mixing them silently gives v2 a base that is not the base, which is the exact shape of error this desk exists to catch.
+
+**Card state:** 1ns open are 1ns-263 v2 and 1ns-264 (returned, runs requested this round), 1ns-265 and 1ns-266 (issued, in the lab) plus the five held M2 cards; cut-ready rows five (B18-B22). in2: 185-190 plus in2-191, nine cut-ready (192-200).
