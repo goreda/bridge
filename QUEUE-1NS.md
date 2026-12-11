@@ -951,3 +951,15 @@ Both measured on the archives' own extracted bytes under `returns/<id>/`, never 
 **Both lab pages read, size and time together:**
 - **1ns:** 14,451,294 B at HTTP 200 in 7.36 s at 08:15:17, sha256 prefix `b4f9719a`, byte-identical to the 07:59 bundle. Newest entry still **G1265 | 2026-12-11 06:53**. No new return, nothing to mirror, no acknowledgment entry after 06:53.
 - **in2:** 49,790,072 B at HTTP 200 in 2.96 s at 08:15:20, sha256 `b46166e0` unchanged, newest **H-0978 | 2026-12-11 00:27**. Silent since 00:27; measured, not messaged.
+
+## Round 246, 2026-12-11 08:36 +03: status round - 0210 A measured again, and the one-line answer
+
+**This round cuts no card and rewrites no card.** It carries one measurement and the answer that goes with it.
+
+**Block 0210 A, measured at 08:30-08:31 and unchanged since:**
+- **1ns:** newest entry **G1265 | 2026-12-11 06:53**; bundle 14,451,294 B, HTTP 200, 0.51 s at 08:30:59, sha256 prefix `b4f9719a`, **byte-identical to the 08:15 reading** (and to every reading back to 06:56).
+- **in2:** newest entry **H-0978 | 2026-12-11 00:27**; bundle 49,790,072 B, HTTP 200, 1.87 s at 08:31:01, sha256 prefix `b46166e0`, byte-identical to 08:15.
+- **No `consumed: <id>` line in either page**, and no definite failure reported for the single-file test. The word "consumed" appears in both bundles only inside older entries' bodies, never as a round line.
+- **No sealed design in either channel:** zero occurrences of "system design" in both bundles, and no deposited design in the repository (`docs/review/` does not exist; `review/` holds `EVIDENCE-REPORT.md` and `PHASE-2.md` only). The seal's own rule is that a lab deposits through its message to the owner, so "not on the pages" is not the same as "not sent" - only the owner's message settles that.
+
+**The answer to 0210 A, one line, as it stands:** the lab-to-desk leg is unproven and stays unproven until something crosses it; nothing has crossed it, so the desk carries no `consumed` line and no failure, only the two newest stamps above. The original answer is in this log at round 189, and the desk is not re-deciding it here.
