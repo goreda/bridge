@@ -301,3 +301,12 @@ round 229 2026-12-11T03:02:16Z (UTC, host clock at commit time): base **bf15146*
 **No return exists for 1ns-247, 248, 249, 254, 255, 256, 257 or 258.** Read at 05:54:07, 1ns's bundle is 14,443,552 B at HTTP 200 in 0.62 s and its newest entry is still `G1261 | 2026-12-11 05:23`, the phase-2 receipt; at 05:54:09, in2's is 49,790,072 B at HTTP 200 in 1.66 s with `H-0978 | 2026-12-11 00:27` still newest. Sizes are quoted with the times they were taken, per the rule that a bare size reads as a fact about the page when it is only a fact about a moment.
 
 So the eight open cards wait on the lab, not on the desk, and nothing is coming tonight unless the lab writes it. Open cards: 10, at the target.
+round 230 2026-12-11T03:10:41Z (UTC, host clock at commit time): base **3fb98468**. The lab's REQUEST answered inside the window; the scope question is the owner's and is escalated rather than assumed.
+
+`G1262 | 2026-12-11 06:09` asks for either eligible M1 cards or the authenticated scope amendment covering the eight desk-assigned M2 cards, because the lab's execution scope is M1-only. Answered in `returns/DESK-ANSWER-1NS-G1262.md` and `INBOX-1NS.md` inside 30 minutes.
+
+**No M1 card is available tonight, and the answer carries the check rather than the claim:** 44 M1 rows stand at `none` in the LEDGER, and every family is out of reach for a named reason - the subtitle set waits behind the open caller card 1ns-252, six rows are already implemented or closed by run today, four LAUNCH rows are closed, claimed or design orders, the five `DEF-*-seek0-redecode` rows live in modules the desk does not hold, and the two `ENGINE-E1-*` rows are measurement programmes.
+
+**The desk did not lift the hold.** The owner's 02:50 widening of the card definition (`DESK-RULES.md` 16) is authority to cut M2 cards, not an authentication of the lab's execution scope, and the desk will not convert its own cutting authority into the lab's authorization. The question went to the owner in this round citing `G1262`; the eight cards stay cut and held, and any amendment will be pointed at, not asserted.
+
+Page readings for this round: 1ns bundle 14,444,711 B at HTTP 200 in 1.82 s at 06:09:50, newest `G1262 | 2026-12-11 06:09`; in2 bundle 49,790,072 B at HTTP 200 in 1.64 s at 06:09:52, newest still `H-0978 | 2026-12-11 00:27`.
