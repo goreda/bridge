@@ -1,0 +1,28 @@
+Pre-cut check run by the desk on the pinned closure the desk holds at
+snapshots/main-bytes/gorav-1351be55-modules/ (143 .swift files under Sources/, gorav 1351be55).
+
+$ grep -rn --include="*.swift" -E "PresentedRectReading|readPresentedRect|PresentedRectRefusal|GeometryInput" . | wc -l
+0
+
+$ grep -n "public func effectiveVideoRect" -A 2 Sources/GorAVPlaybackCore/HostTransform.swift
+67:public func effectiveVideoRect(drawableW: Int, drawableH: Int, frameW: Int, frameH: Int, _ t: HostTransform) -> VideoRect? {
+68:    guard drawableW > 0, drawableH > 0, frameW > 0, frameH > 0 else { return nil }
+
+$ grep -n "public struct HostTransform" -A 3 Sources/GorAVPlaybackCore/HostTransform.swift
+17:public struct HostTransform: Equatable, Sendable {
+18:    public static let maxAbsPan = 16.0
+20:    public let panX: Double
+21:    public let panY: Double
+22:    public let log2Zoom: Double
+23:    /// nil when any value is non-finite or out of range (typed refusal at the call site, never clamped).
+24:    public init?(panX: Double, panY: Double, log2Zoom: Double) {
+
+The guard exists and returns nil for four inputs with no way to tell which; no reading, no refusal vocabulary
+and no `GeometryInput` exist. This card is that join.
+
+Two calling conventions the test depends on, both read at cut: `HostTransform` has a failable init and a
+`static let identity` (line 30), so `HostTransform()` does not exist; `effectiveVideoRect`'s transform
+parameter is unlabelled (`_ t: HostTransform`). The first draft of the test got both wrong and was fixed
+before the packet was sent.
+
+Reference file sha: HostTransform.swift 7d9e3f3f355689d6f1e558f1a14c5d096c931ba02ca3d5dbfa712f19bddd2d49.
