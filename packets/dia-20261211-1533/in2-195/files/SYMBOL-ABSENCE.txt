@@ -1,0 +1,30 @@
+Pre-cut check run by the desk on the wider export at
+packets/dia-20261211-0040/gorav-5d90e4a7-playback-render/ (119 .swift files, gorav main 5d90e4a7).
+
+$ grep -rn --include="*.swift" -E "PeakCompute|computePeak" . | wc -l
+0
+
+$ grep -n "computeDynamicPeak" Sources/GorAVPlaybackCore/StageGeometry.swift
+75:    public var computeDynamicPeak: Bool { false }
+
+$ grep -n "srcPeakNits\|dstPeakNits" Sources/GorAVPlaybackCore/RenderGraph.swift
+42:    public var srcPeakNits: Float = 100
+43:    public var dstPeakNits: Float = 100
+149:        u.srcPeakNits = Float(plan.sourcePeakNits)
+150:        u.dstPeakNits = Float(plan.targetPeakNits)
+211:               u.panX, u.panY, u.log2Zoom, u.srcPeakNits, u.dstPeakNits, u.saturation].allSatisfy({ $0.isFinite }) else { return nil }
+
+$ grep -n "sourcePeakNits\|targetPeakNits" Sources/GorAVPlaybackCore/ColorStage.swift
+29:    public let sourcePeakNits: Double?
+59:    public let sourcePeakNits: Double
+60:    public let targetPeakNits: Double
+84:        let srcPeak = source.sourcePeakNits ?? defaultPeak(source.trc)
+115:        return ToneMapPlan(curve: curve, sourcePeakNits: srcPeak,
+116:                           targetPeakNits: target.peakNits,
+
+The peaks exist as numbers, the plan carries them, the uniform receives them, and the switch that
+decides whether they are carried or measured is a literal `false` on P12Profile. Nothing joins a
+configured value to that switch. This card is that join.
+
+Line-number note: BACKLOG-IN2TINCT.md's refill table names RenderGraph.swift:41-42 for the two peak
+fields; the export reads 42-43. One off, the same drift already recorded for ObservationSurface.swift.
