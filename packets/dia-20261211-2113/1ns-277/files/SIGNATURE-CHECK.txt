@@ -27,17 +27,5 @@ publish call sites in packets/dia-20261211-2113/1ns-277/files/SURFACE-tests.swif
     line 53   (unlabelled) | (unlabelled) | OK
 
 SIGNATURE_LABELS_MATCH
-
-The same script called with one implementation file only, which is the mistake that made 315 look green:
-
-$ python3 tools/check-signature-labels.py packets/dia-20261211-1901/1ns-276/files/PresentedRectReading.swift \
-    packets/dia-20261211-1901/1ns-276/files/RECT-tests.swift effectiveVideoRect
-
-declaration not found in the files given: effectiveVideoRect
-  files given: packets/dia-20261211-1901/1ns-276/files/PresentedRectReading.swift
-  a symbol whose declaration is not among the files given cannot be checked, so this is a failure.
-  example: python3 tools/check-signature-labels.py packets/<block>/<card>/files packets/dia-20261211-1901/1ns-276/files/RECT-tests.swift readNumber
-SIGNATURE_LABELS_MISMATCH
-
 Implementation sha256 at this check: fa919111bedba85b74a444071ad9203991fa500b8e92aa7aeb0dd2ac94fb7b8f
 Test file sha256 at this check: a56c6afd829d8ab8d3fb3e9aefd85ee1fecc957d5ee75d336f612f3886abef9f

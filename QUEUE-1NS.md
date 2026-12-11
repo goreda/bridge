@@ -1508,3 +1508,15 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **Rule 46's script fixed as the owner asked, because the check itself was misusable:** `tools/check-signature-labels.py` now takes **a directory** (expanding to every `*.swift` in it, sorted) as well as a file list, so `files/` is enough for a packet carrying several implementation files. When a symbol's declaration is not among the files given it now prints `declaration not found in the files given: <symbol>`, the files it was given, and a usage example, then still fails - fail-closed, with the reason named. Two further defects found while fixing it: a **method** call (`store.publish(`) was not counted at all, and Swift's two-word declaration form (`from store: ObservationStore`) was read as unlabelled, which made a correct packet print MISMATCH. Both are fixed, and 276's packet re-checks clean under the new script.
 
 **Card state:** 1ns open is **1ns-277 only**; 276 is run-proven. Cut-ready: ten.
+
+## Round 317, 2026-12-11 21:23 +03: 1ns-277's entry form fixed, and the recipe's three forms now printed before a cut
+
+**1ns-277 came back without a verdict for one reason: the test file ended in a bare top-level `SurfaceRunner.main()`** while the recipe compiles with `-parse-as-library`, so the only error was `expressions are not allowed at the top level`. The implementation and all eleven checks were sound - compiled and run without `-parse-as-library` it printed `ALL_CHECKS_PASS n=11`. The file now ends `@main struct Main { static func main() { SurfaceRunner.main() } }`, exactly as 276 does. **The recipe was not touched**: it is shared, and a per-card recipe is how the drift came back.
+
+**Rule 47, and a new print:** `tools/check-recipe-conformance.py` checks the three forms the recipe depends on - entry form (exactly one `@main`, nothing after the last closing brace), signature labels (rule 46), and no zero-argument construction of a type whose only initialiser is failable - derives the function list from the sources so there is no list to forget, and ends in one verdict line. Output in the packet: `files/RECIPE-CONFORMANCE.txt`, `RECIPE_CONFORMANCE_OK`, with two negatives proving it goes red: the entry form 316 actually shipped, and `HostTransform()` in 276's tests.
+
+**The four-round lesson, now written down:** the desk cannot prove a packet compiles; it can prove the three forms hold. Every one of the last four failed flights was a form, not a design.
+
+**Rule 46b also folded in here** (from 316): the packet's `SIGNATURE-CHECK.txt` now carries exactly one verdict line, and the deliberate failure example lives in `SIGNATURE-CHECK-EXAMPLE.txt`.
+
+**Pages read at 21:22 (direct HTTP, both 200):** 1ns unchanged - newest `G1279`, 2026-12-11 17:04; in2 unchanged - newest `H-0978`, 2026-12-11 00:27, zero occurrences of 191-194. Nothing to mirror.

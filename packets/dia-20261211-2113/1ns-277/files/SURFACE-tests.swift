@@ -79,4 +79,5 @@ enum SurfaceRunner {
     }
 }
 
-SurfaceRunner.main()
+@main
+struct Main { static func main() { SurfaceRunner.main() } }
