@@ -251,3 +251,30 @@ Open cards after this round: 10 (226, 247, 248, 249, 252, 254, 255, 256, 257, 25
 Recorded at `bf15146`: seven gate rows closed by run - font size, sub-visibility, slang, launch pause, colour and border colour among them. Those are rows this backlog had already dropped as implemented (`CONF-global-slang`, `LAUNCH-sub-visibility`) or never carried (`LAUNCH-pause` is 1ns-244, claimed by gorav's lane), so the ranked list does not change: it stays at zero cut-ready rows, and the refill still needs `GorAVMetalPresenter` at current main for the video set.
 
 **One desk-side correction from the ops seat, applied here:** 1ns-251 `LAUNCH-volume` was run in round 216 - card `ALL_CHECKS_PASS n=7`, exit 0, base red at runner `:14` on the absent `launchReading` - so the "runs NOT_RUN" cell in its REACH row was quoting the return's own declaration rather than an absent run. The cell now carries the round-216 result and the run-record section it comes from. Nothing on that card is left to run.
+## Refill, round 231 (2026-12-11 06:20): the M1 rows read against the closure, five cut-ready seams and nine design orders
+
+The ranked list was at zero. This refill does not invent rows: it reads the 44 M1 rows the LEDGER still shows at `none` against the module the desk holds (`snapshots/main-bytes/gorav-1351be55-modules`, 146 files) and against what cards and runs have already closed, and it says per row which of four states it is in. **Every card below waits on the caller card 1ns-252** - the GorAVSubtitles family has no product caller yet, and round 185 made the caller card a precondition. That is the only thing standing between these five and a cut.
+
+### Cut-ready the moment 1ns-252 returns: five cards, seam read
+
+| Rank | Row(s) | Seam read at `1351be55` | Card |
+| --- | --- | --- | --- |
+| 1 | `PROP-sub-start` + `PROP-sub-end` | `SubtitleCue.startSeconds` / `endSeconds` at `SubtitleCue.swift:9-10`, `contains(seconds:)` at `:29`; `SubtitleController.CueIdentity` at `:13` | one card for the pair (family rule): the active cue's time pair, refusing when no cue is active, the refusal named rather than a zero |
+| 2 | `PROP-sub` | `SubtitleController` at `:7` carries `Slot`, `CueIdentity` and `overridePolicy`; no read path reports the current primary track | the current subtitle track as a typed reading, an empty slot a named case, not nil-shaped silence |
+| 3 | `PROP-sub-pos` | `SubtitleTypography.SubtitlePositionBounds` at `:155` and `propose(safe:block:)` at `:168` | the vertical position as a typed reading that orders the existing bounds type, out-of-range refused rather than clamped |
+| 4 | `CONF-global-sub-file-paths` | `SubtitleAutoLoad.discover(forVideoPath:)` at `:29`, `extensions` at `:11`; the configured directory list (`sub;Sub;subs;...`) is absent | `directories(configured:)` parsing the semicolon list, empty and blank refused, and the discovery path ordered rather than re-implemented |
+| 5 | `CONF-global-subs-with-matching-audio` | `SubtitleSidecarPlan.select(_ selector:)` at `:79` with `SubtitleSidecarCandidate.tag` at `:31` | the matching-audio rule as a selector case that reports the tag it matched on, and a refusal when no candidate matches |
+
+### Design orders, not cards: nine rows with no seam in the module
+
+`CONF-global-sub-blur` (0.2), `-gauss` (0), `-gray` (yes), `-shadow-color`, `-shadow-offset` (0.3), `-spacing` (-0.25), `-font`, `-fonts-dir`, `-fix-timing`: the module carries no blur, shadow, letter-spacing or font field at all. Each is a design order naming where the field should live, the same ruling `CONF-global-blend-subtitles` got in round 180, and none of them is cuttable as a card until that decision exists. `LAUNCH-sub-scale` stays a design order for the reason recorded in round 181.
+
+### Already closed or claimed, so not rows any more
+
+`PROP-mute` and `PROP-ao-mute` (1ns-239), `PROP-audio` (1ns-240), `PROP-secondary-sid` (1ns-250), `CONF-global-sub-ass-override` (1ns-225), `CONF-global-sub-auto` (1ns-202/238), `CONF-global-sub-margin-x`/`-y` (1ns-233), `CONF-global-sub-border-size` and `-line-spacing` (implemented in the chained typography tree), `CONF-global-sub-font-size`, `-color`, `-border-color`, `-slang`, `LAUNCH-sub-visibility`, `LAUNCH-pause`, `LAUNCH-volume` (closed by run today at `bf15146`).
+
+### Out of reach for a card at all
+
+The five `DEF-*-seek0-redecode` rows sit in `GorAVFFmpegAdapter` and `GorAVSeekComposition`, which the `1351be55` closure does not carry, and a card needs a `file:line` the desk has read. `ENGINE-E1-fallback` and `ENGINE-E1-heat` are measurement programmes. `CONF-global-embeddedfonts`, `PROP-user-data-gor-test-vr-sub-dial` and `CONF-global-blend-subtitles` keep their earlier rulings.
+
+So the honest count: **five cut-ready rows behind one caller card, nine design orders, no row that can become a card tonight without 252**. The flow that does not need a lab return is this reading, and it is done.
