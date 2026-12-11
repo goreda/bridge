@@ -50,23 +50,22 @@ The run must print `ALL_CHECKS_PASS n=7`; a zero-check green is refused.
 `files/base-PlaybackCore.swift` is the file at pin `1351be55`, sha256
 `bf5e709bcf79be5f02a0800c3f56589f18b04088788e88a9d6585f4140ef5c77`.
 
-**There is no base run for this module, and none is asked for.** `GorAVPlaybackCore` does
-not close off-macOS: `PlaybackCore.swift` alone stops at GorAVCore, that pulls 22 files,
-nine of the 99 stop at GorAVNativeProbeKit, and the rest still want FrameUniforms, which
-the capture does not hold. A base run on Linux is therefore impossible, not skipped, and
-this card does not request a receipt the environment cannot print.
+The base run is against the **dependency closure** of `GorAVPlaybackCore` at `1351be55`, not against the module alone: `GorAVPlaybackCore` 99 `.swift`, `GorAVCore` 22, `GorAVNativeProbeKit` 5, `GorAVSubtitles` 17, plus `GorAVCAtomics` (one C source, one header, one modulemap) - **146 files**, every one sha256-checked against its blob at that commit, snapshot commit `d99339ca`. That closure is what makes the module compile off macOS: no Metal, no AppKit, no Darwin-only import, and the four modules compile and link in about 22 seconds. `FrameUniforms` was never missing from it - it is in the module's own `RenderGraph.swift`.
 
-What stands in its place is the symbol-absence check, run by the desk before the cut and
-written out in `files/SYMBOL-ABSENCE.txt` with its command and its output: `AVSyncReading`,
-`AVSyncRefusal` and `avSyncReading` each occur in 0 of the 116 captured `.swift` files at
-`1351be55`. The returned fragment's compile must also stop naming exactly those three
-names. If a module build is possible on your side, say what compiled; do not call it green
-unless the counting runner printed it.
+Against that closure the fragment is red on exactly the names this card declares and nothing else. A return that compiles and counts `ALL_CHECKS_PASS n=7` is the receipt this card asks for, and a card that let the run be skipped would be handing the lab permission to return something unverified.
+
+If a return compiles against a hand-picked pair of modules and fails, that is the lab's environment, not a card defect: the base is the closure at `1351be55`, all 146 files.
+
+The base run is red because `AVSyncReading`, `AVSyncRefusal` and `avSyncReading` do not
+exist yet; the compiler must name them, and the returned fragment must still be red on
+exactly those names before the product is written.
+
+`files/SYMBOL-ABSENCE.txt` is the pre-cut check the desk ran before writing this card -
+zero occurrences of the six names across the captured files. It is provenance for the
+cut, not a substitute for the run.
 
 ## Definition of done
 
 Return the changed file(s) whole, the test fragment, the run log with
-`ALL_CHECKS_PASS n=7`, and a LEDGER line. If your environment cannot close the module
-either, return the compile output and the symbol check instead and say so in those words -
-a green line that does not exist must not be invented. The gor call-site diff is NOT_RUN
-on macOS (the desk runs on macOS and cannot build gor); say so on the card, do not fake it.
+`ALL_CHECKS_PASS n=7`, and a LEDGER line. The gor call-site diff is NOT_RUN on macOS
+(the desk runs on macOS and cannot build gor); say so on the card, do not fake it.
