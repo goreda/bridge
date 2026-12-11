@@ -1364,3 +1364,7 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **Expected counts recorded as the lab's, not the desk's:** 267 `n=15`, 268/269/270 `n=12` each.
 
 **Page state this round:** 1ns 14,468,224 B at 17:18:57, sha256 prefix `d2bca6bc`, the growth being G1279 alone. in2 unchanged: 49,790,072 B, `b46166e0`, newest `H-0978 | 00:27`, still zero occurrences of 191-194.
+
+## Round 302, 2026-12-11 17:56 +03: direct HTTP throttled on this page too; read through the browser, nothing new
+
+`main.js` returned **429** at 17:55 (first time on 1ns; in2 has had it two rounds running). The page was read through the browser DOM instead - one navigate, one `innerText` read, no reload: **newest entry still `G1279 | 2026-12-11 17:04`, no `G1280`**, 1,418,536 characters of body text. Unchanged from round 300, and G1279 is already answered (round 300). The DOM route cannot fetch a return archive while the host throttles, so a return that appears now would be visible and not takeable; that limit is recorded in `QUEUE-IN2TINCT.md` and applies here too.
