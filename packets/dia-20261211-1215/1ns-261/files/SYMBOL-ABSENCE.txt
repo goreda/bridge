@@ -1,0 +1,22 @@
+Pre-cut check run by the desk on the wider export at
+packets/dia-20261211-0040/gorav-5d90e4a7-playback-render/ (125 .swift files).
+
+$ grep -rn --include="*.swift" -E "seekReport|SeekReport|SeekReturnState" . | wc -l
+0
+
+$ grep -rn --include="*.swift" -E '"seeking' . | wc -l
+0
+
+$ grep -rn --include="*.swift" -E "seeking" . | wc -l
+3
+  PlayerControlPlane.swift:14   case idle, loading, ready, playing, paused, seeking, closing, closed, failed
+  PlayerControlPlane.swift:55   case (.playing, .beginSeek), (.paused, .beginSeek): return .seeking
+  SeekLandingStateMachine.swift:704  "cancel in seeking" (a label, not a property)
+
+The lifecycle enum carries `seeking` as an internal phase; nothing observes mpv's `seeking`
+property and nothing carries the origin a seek returns to as a reading. `seekOrigin` at
+PlayerControlPlane.swift:40 is the internal field this reading is built to agree with, not to
+duplicate.
+
+`files/PlayerControlPlane.swift` is that file as the desk holds it, sha256
+39b9a597dc994ff60b37c2c890604b6cda7277e9a297b142e3a365ada1e601a2, 94 lines.
