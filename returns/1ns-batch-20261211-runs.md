@@ -1,5 +1,12 @@
 # 1ns batch runs, 2026-12-11: 231-240 and 250
 
+**Which gorav main these numbers belong to.** `git ls-remote origin refs/heads/main` on
+`goreda/gorav`, run 2026-12-11T04:17:32+03:00, printed
+`1351be55f753feff8d48f8e2cdf342325b7bd616`. The cards pin their own base, and every run below
+is against that pin, `0c01c0c7` (snapshot `snapshots/main-bytes/gorav-0c01c0c7`), which is eight
+commits behind today's main. What changed in the two modules between the pin and 1351be55 is
+recorded in the section "Snapshot question" at the end.
+
 Out-of-band runs of the eleven returns mirrored in round 214. No Codemagic minutes.
 Linux Swift 6.0.3 (`/home/sandbox/swift-6.0.3`), no macOS step.
 
@@ -90,3 +97,52 @@ Nine of eleven return a counted green with the expected number (237, 238, 239, 2
 234, 235, 236). Two do not compile: 233 for a missing public initializer, 250 because the card
 names a type the module already has. Every base run that could build went red naming the absent
 symbol the return predicted, so the reds are the expected reds and not module noise.
+
+## Snapshot question: the pin is 0c01c0c7, main is 1351be55
+
+`git diff --name-status 0c01c0c7 1351be55 -- Sources/GorAVSubtitles Sources/GorAVPlaybackCore`
+names three files, and every one of the three changes is a pure addition (118 insertions, 0
+deletions):
+
+- `Sources/GorAVPlaybackCore/AudioTrackPlan.swift` (+32): the CONF-global-slang
+  `preferences(configured:)` and `LanguagePreferenceRefusal`. **This is 240's own product file.**
+- `Sources/GorAVSubtitles/SubtitleController.swift` (+41): a sibling of the seven GorAVSubtitles
+  cards.
+- `Sources/GorAVPlaybackCore/ChromeStateModel.swift` (+45): a sibling, irrelevant to 239 and 240
+  because both are built from their product file alone.
+
+So exactly one of the nine counted greens touches a file that changed: 240. Re-run results:
+
+| Card | Against the 1351be55 module tree | Note |
+|------|----------------------------------|------|
+| 1ns-237 | `n=10`, exit 0 | unchanged |
+| 1ns-238 | `n=12`, exit 0 | unchanged |
+| 1ns-231 | `n=36`, exit 0 | unchanged |
+| 1ns-232 | `n=4`, exit 0 | unchanged |
+| 1ns-234 | `n=7`, exit 0 | unchanged |
+| 1ns-235 | `n=6`, exit 0 | unchanged |
+| 1ns-236 | `n=5`, exit 0 | unchanged |
+| 1ns-239 | not re-run | built from its product file alone; no module sibling in play |
+| 1ns-240 | `n=7`, exit 0, standalone | see below |
+
+240 needs care on landing, not on running. Its returned `AudioTrackPlan.swift` is the pinned
+base plus `AudioTrackSelection` and `current(from:selected:)`; it carries no `preferences(configured:)`,
+because that function did not exist at the pin and main added it afterwards. Compiled on its own
+it still prints `n=7` and exits 0, and the runner against today's main file fails to build because
+`current` is not there yet. But replacing the file on today's main would delete the 11 lines of
+CONF-global-slang work that now live in it, so the card needs a re-cut on 1351be55 rather than a
+straight file swap.
+
+## Round 215 corrections, compiled
+
+- **1ns-233, corrected:** the packet's product file now declares `public init(x: Double, y: Double)`
+  on `SubtitleMargins` (`packets/dia-20261211-0125/1ns-233/files/SubtitleTypography.swift`, sha256
+  `55269280a882d58f83080640c56c7cd958042c567c77898f2a055c7c85bdeb4a`). Card run:
+  **`ALL_CHECKS_PASS n=8`, exit 0.** Base run: red, `type 'SubtitleTypography' has no member
+  'margins'` at runner :24, the predicted red.
+- **1ns-250, corrected card, no corrected product file:** round 215 fixes the card text
+  (`SubtitleSidecarSlotSelection`, `packets/dia-20261211-0230/1ns-250/TASK.md:19`) but ships no
+  new `SubtitleSidecarPlan.swift`; `returns/1ns-250/1ns-250/SubtitleSidecarPlan.swift` is still
+  `b5487b9a…` and still declares the colliding name at line 82. There is nothing to compile for
+  250 until the return is re-cut, and renaming it here would be patching the return, which is the
+  desk's job and not mine.
