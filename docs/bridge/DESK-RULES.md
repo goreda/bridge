@@ -266,3 +266,13 @@ Two measurements behind it, both taken on `goreda/kni` at main `970c1b4e` on 202
 **And the caveat that produced the wrong version of this record:** content read as text over HTTP can arrive with a trailing newline appended, which makes every file look changed. The signature is a uniform one-byte excess across files that have nothing to do with each other: the first version of this measurement reported "zero of seven match" while every value it gave for the files was exactly one byte larger than the blob. Seven files growing by one byte for seven different reasons is not a thing; one reading path adding a byte to all seven is. `PINS-AUDIT.md` and the SHASUMS audit on kni are being corrected with the blob method.
 
 So the rule cuts both ways. A pin set that matches nothing is not yet evidence that the pins are stale, and a manifest whose paths all resolve is not yet evidence that its hashes describe today's tree. Count the paths and count the hashes separately, and name the bytes.
+
+## 37. An answer to the architect goes in two places (goreda via main, 2026-12-11 08:36)
+
+A block answer written only into `docs/bridge/BRIDGE-LOG.md` has not reached the architect. The architect reads `goreda/instinct` `docs/ARCHITECT-INBOX.md` from main, not the bridge log, so a desk that answers a block in the log alone is answering into a room the architect does not enter.
+
+So every answer given to the architect is written twice: **as the round line in `docs/bridge/BRIDGE-LOG.md`**, which is how the desk's own record and the labs see it, **and as the answer itself in `goreda/instinct docs/ARCHITECT-INBOX.md`**, which is where it is read. The round line names which inbox entry carries the answer, and the inbox entry carries the measurement and the commands, so neither copy has to be reconstructed from the other.
+
+This came from a real gap rather than a preference: five block answers and 0210 A were only in the bridge log until 08:27 today, when they were moved into the inbox at `goreda/instinct` main `8ee093e1`. Entries dated 2026-12-10 onward go at the end of that file, older ones at the top; the file says so itself and the desk follows the file.
+
+The desk does not push to `goreda/instinct`. It writes the entry, builds the patch against the inbox as read, and hands the patch to the push seat; until that patch lands, the round line says the answer is **prepared, not delivered**.
