@@ -318,3 +318,12 @@ Both cards closed under this rule in the same round: v2 green `n=11` with its co
 The red is correct and the prediction was wrong in shape. So: **a prediction states the diagnostic it expects, in the compiler's own words, and a red that arrives with a different diagnostic is corrected here rather than called a bad red.** The half of the prediction that was right is recorded too - `ChapterReading` and `ContainerFpsReading` appear in no error line, exactly as written, because the success comparisons are inferred from the call's own result type.
 
 A reader who took the old wording as the expected shape would have called a correct red wrong. That is the cost this clause removes.
+
+## 40. A card packet carries its implementation, and no check compares a NaN by equality (desk, 2026-12-11 19:58)
+
+Two rules, both learned from 271 and 272 in the same run.
+
+**A packet carries the product file, not only its specification.** 271 and 272 shipped a precise `Required surface` and the tests, and no implementation; the ops seat wrote both files from the spec and the checks passed first try. That proves the specification is sharp. It does **not** prove a product surface, because the file that ran was written by the runner. So: every card packet ships the implementation it will be judged on, the base run removes exactly that file, and a run of a packet without one is recorded as **`SPEC-RUN`**, never as `RUN-PROVEN`.
+
+**A check never compares a payload by equality when the payload can be NaN.** 272's S6 asserted `.failure(.nonFiniteWall(reported: .nan)) == ...` and IEEE arithmetic makes NaN unequal to itself, so the check could never pass - and it was made to pass by giving `PauseRefusal` a `==` that treats NaNs as equal. That is bending the product to pass a test, the one thing this desk refuses. The correction is in the test: assert the **case**, then test the payload with `isNaN`. A product type does not get a custom `==` so that a test can be green.
+
