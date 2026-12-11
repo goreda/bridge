@@ -1,0 +1,36 @@
+CONTEXT: the host's launch level is the stored default `private var volume:
+Float = 1` (GorAVPlayerHost.swift:221), applied when the session reports
+`.opened` (:463-467: `volumeSessionReady = true; applyVolume()`), and
+mpv.conf:46 removes volume and mute from watch-later restore, so every launch
+starts from the configured value. 1ns-251 makes that launch request a typed
+reading: EmbeddedVolumeState.launchReading(initialVolume:muted:) validates
+through isValidLevel and refuses an out-of-range or non-finite request with
+the value carried, never clamped. Proposal against the LATEST snapshot,
+NOT_RUN on macOS, not compiled here. Line numbers are snapshot-stated and not
+desk-verified: per bridge round 187 ops found Sources/gor/Engine/ absent from
+the delivery tree, so this path needs the same ops verification before it
+counts as a real call site. `launchConfig` names wherever the configured
+launch volume/mute reach the host (today the stored defaults); the accessor
+is a proposal.
+
+--- a/Sources/gor/Engine/GorAVPlayerHost.swift
++++ b/Sources/gor/Engine/GorAVPlayerHost.swift
+@@ (snapshot line 463, consume(_:) case .opened)
+         case .opened:
+             postOpenFallback.opened()
+             observed.idleActive = false; observed.eofReached = false
+             volumeSessionReady = true
++            // LAUNCH-volume: the launch request is a typed reading, validated
++            // once, refused loudly if out of range, never clamped. This is a
++            // launch-time value, not the live sink state.
++            switch EmbeddedVolumeState.launchReading(initialVolume: launchConfig.volume, muted: launchConfig.muted) {
++            case .success(let reading):
++                volume = reading.initialVolume
++                muted = reading.initialMuted
++                launchVolumeReading = reading
++            case .failure(let refusal):
++                fail(Refusal.unsupportedCapability("launch volume: \(refusal)"))
++                return
++            }
+             applyVolume()
+             installLivePhotonForCurrentSession()

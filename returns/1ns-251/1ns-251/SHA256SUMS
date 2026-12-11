@@ -1,0 +1,5 @@
+63f91fb0d594eaaa1954e0d3b53fd1d934bbda0b5cffa07d3a26418620098923  ./EmbeddedVolumeState.swift
+3676997411ed9bb29a7beb4df70aa6a3e743dedb42f7c8090e9e82989a8bd416  ./LAUNCHVOL-tests.swift
+43ecbca660beb52e1eb5c89ba3b69be6063ecad7aed0da33dab6f6a86830754d  ./README.md
+e95c97abbc107372c6ff5228a2398338c58bc7d2b5771b9815eaa69ea68a15a5  ./base-EmbeddedVolumeState.swift
+28765d43df07a7d9d4898505b58957468e0575551a49e45415657cc8fcd331f7  ./gor-callsite-251.diff.txt

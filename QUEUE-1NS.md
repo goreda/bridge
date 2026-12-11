@@ -719,3 +719,15 @@ Ops ran the eleven mirrored returns out of band (`returns/1ns-batch-20261211-run
 **1ns-231's count was the card's error:** the card said 37 helper-call sites, the return derived 36 and the run printed `n=36`. The 37 was the raw `expect(` occurrence count, which includes the helper's own definition and the failure-only legs that never run on a green pass. The card now says 36 and the 37 is withdrawn, so the next reader cannot mistake the mismatch for a failure.
 
 **Mirrored is not verified, and this round it became verified for nine of eleven.** The pile was eleven NOT_RUN cards; it is now nine green on ops's log and two reopened with corrected cards.
+
+## Round 216, 2026-12-11 04:24 +03: two more returns in, 233 closed, 250's product re-cut, 240 waiting on a file
+
+`G1254` (`1ns-251` LAUNCH-volume, n=7) and `G1253` (`1ns-253` v4 CALLER-video, n=15) came back and are mirrored with archive sha256 recomputed from the page's own payload, inner `SHA256SUMS` OK and a clean secret scan; both are NOT_RUN on the ops route.
+
+**1ns-233 is closed** on the corrected product: card run `ALL_CHECKS_PASS n=8`, exit 0, base red naming `type 'SubtitleTypography' has no member 'margins'` at runner `:24`.
+
+**1ns-250's product file is now the desk's re-cut, in the packet**: `files/SubtitleSidecarPlan.swift` sha256 `2f0d38e9…`, the returned file with the type renamed to `SubtitleSidecarSlotSelection` and nothing else changed. Its v2 return is the counting runner only, and `INBOX-1NS.md` says so.
+
+**1ns-240 is the one card blocked on a file the bridge does not hold.** Its returned `AudioTrackPlan.swift` is the pinned base plus two additions; main's file at `1351be55` carries 32 lines more, and a straight swap would delete 11 lines of CONF-global-slang work. Re-cutting it needs the 1351be55 bytes of that file, which were asked for this round. The desk will not reconstruct Swift it has not seen.
+
+The pin fact and the 1351be55 re-run table are in `REACH.md` so the next reader does not rediscover them.

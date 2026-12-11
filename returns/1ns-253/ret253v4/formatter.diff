@@ -1,0 +1,60 @@
+diff --git a/tmp/wq117/bridge-git/packets/dia-20261211-0435/1ns-253/files/base-MetalPresenterTelemetry.swift b/tmp/wq117/ret253v4/MetalPresenterTelemetry.swift
+index fbe7c64e..240bd681 100644
+--- a/tmp/wq117/bridge-git/packets/dia-20261211-0435/1ns-253/files/base-MetalPresenterTelemetry.swift
++++ b/tmp/wq117/ret253v4/MetalPresenterTelemetry.swift
+@@ -9,6 +9,7 @@ import Foundation
+ #if canImport(GorAVPlaybackCore)
+ import GorAVPlaybackCore
+ #endif
++import GorAVCore
+ 
+ @MainActor public enum MetalPresenterTelemetry {
+     /// Same semantics as KitDisplayTelemetry.uploads: frames handed to the GPU.
+@@ -134,3 +135,47 @@ import GorAVPlaybackCore
+     }
+ 
+ }
++
++/// 1ns-253 v3 (CALLER-video): the presenter's `[gorav] present` line, one per
++/// event, through GorAVLogSink only. The line names the event, never a
++/// telemetry dump: no timestamp, no counters, no frame content.
++public enum MetalPresenterLogEvent: Equatable, Sendable {
++    case open(session: UInt64, generation: UInt64)
++    case load(drawableWidth: Int, drawableHeight: Int)
++    case refuse(reason: String)
++    case error(kind: String)
++}
++
++public enum MetalPresenterLogLine {
++    public static let prefix = "[gorav] present"
++
++    public static func line(for event: MetalPresenterLogEvent) -> String {
++        switch event {
++        case .open(let session, let generation):
++            return "\(prefix) open session=\(session) gen=\(generation)"
++        case .load(let drawableWidth, let drawableHeight):
++            return "\(prefix) load drawable=\(drawableWidth)x\(drawableHeight)"
++        case .refuse(let reason):
++            return "\(prefix) refuse reason=\(reason)"
++        case .error(let kind):
++            return "\(prefix) error kind=\(kind)"
++        }
++    }
++
++    /// A nil event is a frame with no event: no line. This is how
++    /// "never per frame" is enforced by the type rather than by discipline.
++    public static func line(for event: MetalPresenterLogEvent?) -> String? {
++        guard let event else { return nil }
++        return line(for: event)
++    }
++
++    /// The sink that prints even when no host injects one: GorAVCore's
++    /// default sink, a top-level constant in this tree (GorAVLogSink.swift:12).
++    public static let defaultSink: GorAVLogSink = gorAVDefaultLogSink
++
++    /// One line per event, through the sink only; a nil sink is silent.
++    public static func emit(_ event: MetalPresenterLogEvent, to sink: GorAVLogSink?) {
++        guard let sink else { return }
++        sink(line(for: event))
++    }
++}
