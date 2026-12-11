@@ -1,0 +1,20 @@
+Pre-cut check run by the desk on the pinned closure the desk holds at
+snapshots/main-bytes/gorav-1351be55-modules/ (143 .swift files under Sources/, gorav 1351be55).
+
+$ grep -rn --include="*.swift" -E "HardwareDecodeReading|readHardwareDecode|HardwareDecodeState|HardwareDecodeRefusal" . | wc -l
+0
+
+$ grep -n "hwdecCurrent" Sources/GorAVPlaybackCore/ObservationSurface.swift
+41:    case hwdecCurrent = "hwdec-current"
+
+$ grep -rn --include="*.swift" "hwdec" Sources/ | wc -l
+1
+
+The case is declared at :41 and nothing in the closure reads it: the single `hwdec` reference in the whole
+tree is the declaration itself. So the row is not already implemented.
+
+Signatures the tests depend on, read at cut and checked by print (rules 46, 47): `ObservationStore.publish`
+takes both arguments unlabelled and returns Bool, `ObservationStore.read` takes one unlabelled argument, and
+`readHardwareDecode` takes `from:` and `property:`.
+
+Reference file sha: ObservationSurface.swift 0c7a3becba9f56c8b05d5ce819f467d8bff753e8eec8d5e9a3a4e1d523cef1fc.

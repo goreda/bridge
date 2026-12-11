@@ -575,3 +575,13 @@ waiting on: the desk's packets for B26-B32 plus ranks 11 and 12, 2026-12-11 19:3
 **One row written back (rank 17):** 1ns-277's `readNumber` reports both cases as `unavailable`; with 278 the distinction exists, so the next row is **the numeric reading that uses it** - a refusal `.notPublished(property:)` separate from `.unavailable(property:)`, with the rule that a caller must never get the same refusal for "never published" and "published unavailable", and that the two readers must agree rather than each inventing its own vocabulary.
 
 **Cut-ready after this cut: ten** - B27 `metadata`, B28 `media-title`, B31 `hwdec-current`, B32, rank 13 (refusal counters), rank 17 (numeric reading uses absence), and the rest of the round-307 refill. B24 `duration` stays held; `metadata`/`media-title` still have no carrier found.
+
+## Cut 2026-12-11 21:41 (round 319): row B32 cut with its implementation
+
+**B32 `PROP-hwdec-current` is cut as 1ns-279** at `packets/dia-20261211-2140/` (`n=11`), implementation carried (`HardwareDecodeReading.swift` `77233afd...`). Anchor: `ObservationProperty.hwdecCurrent` `ObservationSurface.swift:41` (`0c7a3bec`), and the whole closure's only `hwdec` reference is that declaration, so the row was not already implemented.
+
+**The rule it pins:** **`no` is off, and off is a fact** - a successful reading, never a refusal and never an absence. "No value yet" is `.unavailable`, a different answer to a different question. The off token is exactly `no`, lower case, so any other non-empty string is a decoder name including `No`; an **empty string is neither** and is a named refusal. The reading carries **no shape vocabulary of its own** - it needs one thing from a value, whether it is a string, so its refusal says that and nothing more.
+
+**One row written back (rank 17):** `volume` (`ObservationSurface.swift:42`) - a volume of **zero is a value** (silence chosen), not an absence, and a volume outside mpv's 0 to 100 is **refused rather than clamped**, because a clamp hides a producer that is computing the wrong scale.
+
+**Cut-ready after this cut: ten** - B27 `idle-active`, B28 `metadata`, B29 `media-title`, B30 `width`, B31 `height`, rank 13 (refusal counters), rank 17 (volume), and the rest of the round-307 refill. B24 `duration` stays held; `metadata`/`media-title` still have no carrier found.

@@ -1,0 +1,6 @@
+e31c61cad0f6e9d45fe9b86e8b4092fcc0cddd3a2f83142f81706f9a24f73bb7  packets/dia-20261211-2140/1ns-279/files/HDEC-tests.swift
+77233afd4ea7d4c56c7952305aac111f28d57921b7d5a60a62a6a7886040ed26  packets/dia-20261211-2140/1ns-279/files/HardwareDecodeReading.swift
+0c7a3becba9f56c8b05d5ce819f467d8bff753e8eec8d5e9a3a4e1d523cef1fc  packets/dia-20261211-2140/1ns-279/files/ObservationSurface.swift
+43367d69c7db0070dd86c3ed09d9b98b766e30226c512c1161f95469596d92e4  packets/dia-20261211-2140/1ns-279/files/RECIPE-CONFORMANCE-NEGATIVES.txt
+21455deb95ffc3d41c0ee49a0dcb47a2c6c9d9dc2ccd5a759f21d736e6932f8b  packets/dia-20261211-2140/1ns-279/files/RECIPE-CONFORMANCE.txt
+79205726677339fcb6a343a5bbeb42b83112a69373e3293cda55c6c35c8856ee  packets/dia-20261211-2140/1ns-279/files/SYMBOL-ABSENCE.txt
