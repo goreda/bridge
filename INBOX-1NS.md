@@ -388,3 +388,9 @@ NEW CARD, 2026-12-11 20:26: **1ns-274 (product-native pace anchor) issued**, `pa
 - **The anchor is not the playhead**: it says where a resume binds, not where the position is.
 - Non-finite values are refused (NaN payload tested with `isNaN`, never equality, per rule 40); negative media is refused; **negative wall is allowed** because a wall clock is a monotonic counter with no zero requirement.
 - Anchors: `MediaWallAnchor` `PlaybackCore.swift:24-29`, `currentPaceAnchor` `:645-648`. **No surface case exists for it** (twenty cases, none an anchor), so it is product-native on its own surface like 270.
+RUN RETURNED, 2026-12-11 20:30: **1ns-274 is RUN-PROVEN and closed**, implementation untouched (`bbccecbb` ran as carried).
+- `bash recipe` rc 0, zero error lines; GorAVCore, GorAVNativeProbeKit and GorAVPlaybackCore all rc 0; test compile rc 0; run rc 0; `ALL_CHECKS_PASS n=11` (eleven checks, no loop).
+- Base `1351be55` with the file absent: module rc 0, test compile rc=1, **62 error lines**, exactly four missing symbols (`readPaceAnchor` 18, `PaceAnchor` 8, `PaceAnchorRefusal` 2, `PaceAnchorReading` 2); **`MediaWallAnchor` not missing**, `no such module` 0, `has no member` 0.
+- **The rule 42 recipe is confirmed by execution**: the sequence copied from 273's run worked first time, only environment assumption `swiftc` on PATH.
+- Record: `returns/1ns-274/` (DESK-NOTE + LEDGER row), one RUN row in `REACH.md`.
+- One desk error recorded with it: the round-312 message said `+233/-1` when the patch is `+234/-1`; the total is now summed from the numstat lines rather than typed.

@@ -1,0 +1,21 @@
+DESK-NOTE for 1ns-274 (product-native pace anchor), RUN-PROVEN 2026-12-11 20:30 +03.
+
+Card: packets/dia-20261211-1826/1ns-274/, implementation carried by the packet and run byte-identically.
+Product file: PaceAnchorReading.swift sha256 bbccecbbe157abe5ec02633ae93b0e748546de19bda66b74478543be5750e023.
+Test: ANCHOR-tests.swift sha256 d07e7bbe84d85128b01d560856c94b23fbcd6ecf3e9c7ceb3dee8afa4304c80d, eleven top-level checks, no loop.
+
+Run executed by the ops seat and reported through main 2026-12-11 20:29; the desk compiled nothing.
+- `bash recipe` rc 0 with zero error lines, three modules rc 0, test compile rc 0, run rc 0, `ALL_CHECKS_PASS n=11` (eleven checks S1-S11, no loop).
+- **The implementation was not touched**: the file that ran is `bbccecbb`, the file the packet carried.
+- **The rule 42 recipe is confirmed by execution, not by structure**: the sequence copied from 273's run worked, and its only environment assumption is `swiftc` on PATH.
+- base `1351be55` with the file absent: module rc 0, test compile rc=1, **62 error lines**, exactly four missing symbols (`readPaceAnchor` 18, `PaceAnchor` 8, `PaceAnchorRefusal` 2, `PaceAnchorReading` 2); **`MediaWallAnchor` does not appear as missing**, `no such module` 0, `has no member` 0.
+
+Verdict: **RUN-PROVEN and CLOSED.**
+
+## A counting error in the desk's own report, recorded rather than smoothed
+
+The round-312 message said the patch was `+233/-1`. The patch is **`+234/-1`**: nine files, one more insertion in `BACKLOG-1NS.md`. The content and the tarball were right and the number in the message was wrong, because it was typed instead of summed. The count is now taken from the `numstat` lines by the same command that prints them.
+
+## What this does not claim
+
+The anchor is not published as a position and nothing derives a position from it; no session registration exists, so the reading is proven, not placed.
