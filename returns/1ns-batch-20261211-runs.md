@@ -515,3 +515,46 @@ published `/capture-harness` page does load it, so the root file is live and doe
 Post-deploy read, on both hosts: the entry pin names `20261211-capture-chip-r1`; `/admin-transcribe-surface.js`
 is 45,310 B `1c789ed6…` with the `silent_audio` branch still present; and the diff against the baseline
 saved from this read is 26 clamp lines and nothing else.
+
+## Toolchain, and the gate's two readings (2026-12-11)
+
+**The Linux toolchain is a download, not a missing capability.** Swift 6.0.3 for ubuntu22.04 comes
+from swift.org (`swift-6.0.3-RELEASE-ubuntu22.04.tar.gz`, 784,207,421 B) and unpacks to
+`/tmp/swift-6.0.3-RELEASE-ubuntu22.04`, where `swiftc --version` answers `Swift version 6.0.3
+(swift-6.0.3-RELEASE)`. A host reset wipes `/tmp`, so any card that needs `swiftc` carries that
+784 MB download in its critical path and should say so instead of claiming no toolchain exists.
+
+**1ns-259, measured on that toolchain:** module build rc 0, runner build rc 0, card run printed
+exactly one line `ALL_CHECKS_PASS n=10`, exit 0; base run over the 17-file closure without the
+product does not compile, rc 1, 25 errors, first at `SUBSCALE-tests.swift:14:15`
+`cannot find 'launchSubScale' in scope`.
+
+**The delivery gate's ceiling is two readings, and the host decides which one you get:**
+
+| host | steps | ok | FAIL | NOT_RUN | verdict |
+|------|-------|----|------|---------|---------|
+| no compiler on PATH | 14 | 6 | 0 | 8 | INCOMPLETE, exit 2 |
+| Swift 6.0.3 on PATH | 14 | 12 | 1 | 1 | FAIL, exit 1 |
+
+Each step now declares the host it needs (`None`, `swiftc`, macOS frameworks) and the requirement
+decides the verdict before the step runs: requirement absent is NOT_RUN with the requirement named,
+requirement present is the step's own exit. So a missing host cannot turn into a red tree and a
+real failure cannot hide behind NOT_RUN. The one NOT_RUN on a compiler host is `camera_effects`
+(macOS frameworks: `AVCaptureReactionType`, `CFTimeInterval`). The one FAIL is `signal_test`'s tail:
+its Swift phases pass, and it then asserts a pp-split census pin that no longer matches the tree -
+the reconstruction hashes `e9fd1ba7…` where the manifest pins `5a1cb26b…`, last written at
+`a2cd4836` (2026-12-10 19:15) before the `Input.swift` edit and the `PPController` ->
+`PPController+Geometry` split. Named, not refreshed: adjusting a census hash to fit the tree is the
+owner's call.
+
+**Where the correction's numbers live.** Round 236 said AppKit and Metal are why the eight native
+steps stay NOT_RUN; round 237 replaced that sentence, and the measurement behind it is here: three
+of the eight were blocked by exactly the missing compiler and pass on Linux once it exists, four
+were failing on their own snippets and are repaired on `lane/gor/gate-231` (`74c6725e`), and one
+(`camera_effects`) is the only genuine framework gap.
+
+**Cost, measured rather than asserted:** one gate run is 39 s with a compiler present. The dominant
+step is `architecture_run` at 13.8 s, then `signal_test` 7.0 s, `subtitle_face_watchdog` 4.8 s,
+`vision_worker` 4.5 s; the other ten are under 3 s each. The gate's own drill runs the full gate
+once per case and defaults to five cases, so it now takes about 4.5 minutes; one case measured 54 s.
+That is the price of running every step instead of stopping at the first failure.
