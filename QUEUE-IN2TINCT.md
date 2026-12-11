@@ -489,3 +489,13 @@ This is not a new rule. It is the rule 1nstinct already follows, stated at the p
 **in2 newest is still `H-0978 | 2026-12-11 00:27`** with zero occurrences of 191-194; **1ns newest is still `G1279 | 17:04`** with no `G1280`. Nothing to mirror, nothing to answer.
 
 **The browser-DOM fallback stays documented** as the second route for a throttled round, with its limit unchanged: it establishes whether anything arrived and cannot take an archive.
+
+## Round 307, 2026-12-11 19:31 +03: both routes failed this round, and the DOM fallback is not a fallback when the host is throttling
+
+**Neither page could be read this round.** Direct HTTP returned **429** on `main.js` for both in2 and 1ns at 19:30, and the browser-DOM route returned an **empty frame body** (length 0) for both pages, so the fallback that carried round 302 did not carry this one.
+
+That corrects the standing of the fallback, and it is recorded here rather than discovered later: **the DOM read only works while the page frame actually loads.** When the host throttles the content as well as the bundle, the frame stays empty and the fallback establishes nothing - it does not even answer "did anything arrive".
+
+**Last good read: round 306 at 19:10** - 1ns 14,468,224 B sha256 prefix `d2bca6bc` (newest `G1279`), in2 49,790,072 B sha256 prefix `b46166e0` (newest `H-0978 | 00:27`, zero occurrences of 191-194). Whether either page changed between 19:10 and 19:31 is **unknown**, and is written as unknown.
+
+**The 60-minute mirror window is at risk while this holds.** Two rounds of unreadable pages now, three episodes of 429 today. The next round tries direct HTTP first; if the 429 holds, the desk reports the window as at risk to main rather than letting an unread round look like a quiet one.

@@ -29,3 +29,9 @@ existed to pin: the registry is process-wide, so a fresh process is `.success` w
 NOT_RUN. Expected `n=12`; the card run and the base run are owed on the ops route.
 
 waiting on: the ops run for 1ns-269 since 2026-12-11 15:11 +03.
+
+## Run status: RUN-PROVEN on Linux Swift 6.0.3, inherited from the ops seat via main 2026-12-11 19:17
+
+Environment: Ubuntu 22.04, Swift 6.0.3 release, x86_64 Linux, gorav `1351be55`, clean worktree.
+CLOSED RUN-PROVEN 2026-12-11 19:18: build rc=0, run rc=0, `ALL_CHECKS_PASS n=12`; base (the pristine base) test compile rc=1 with 46 error lines, first `cannot find 'registryRetainedCounts' in scope`, no binary so no run exit code - a compile-time red, which is the shape the card predicted. The desk compiled nothing.
+

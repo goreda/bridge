@@ -1368,3 +1368,24 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 ## Round 302, 2026-12-11 17:56 +03: direct HTTP throttled on this page too; read through the browser, nothing new
 
 `main.js` returned **429** at 17:55 (first time on 1ns; in2 has had it two rounds running). The page was read through the browser DOM instead - one navigate, one `innerText` read, no reload: **newest entry still `G1279 | 2026-12-11 17:04`, no `G1280`**, 1,418,536 characters of body text. Unchanged from round 300, and G1279 is already answered (round 300). The DOM route cannot fetch a return archive while the host throttles, so a return that appears now would be visible and not takeable; that limit is recorded in `QUEUE-IN2TINCT.md` and applies here too.
+
+## Round 306, 2026-12-11 19:18 +03: 267, 268, 269 and 270 run-proven and closed, and 1ns has no open card left
+
+**All four runs came back in one message and all four are closed.** Build rc 0 and run rc 0 on every card; the counts printed as derived - `n=15`, `n=12`, `n=12`, `n=12` - and every base failed to compile with no binary, so each base result is a compile-time red rather than a run with a missing number.
+
+**The predictions held, including the one that looked wrong.** 268's red is `'PCMRingReceipt' initializer is inaccessible due to 'internal' protection level` - a name that exists at the base appearing in a red, which rule 39 normally treats as a bad red. It is correct here and the card predicted it: the card's second change **is** that visibility, so the base red proves the change rather than contradicting it. 267, 269 and 270 each produced the exact first line their cards predicted. Rule 39 as amended today needed no further correction.
+
+**Two limits carried with the results:** a base that makes no binary has no run exit code, and these four lines prove the card's scope, not that the card measures the right thing.
+
+**Card state:** 1ns open is now **only the five held M2 cards** - 265 to 270 are all run-proven and closed. The desk's next cut is from the ten cut-ready rows (B23-B32), which round 304 re-verified as still standing. in2 unchanged: 185-190 plus 191-197 open, ten cut-ready (198-207).
+
+## Round 307, 2026-12-11 19:35 +03: the desk cuts again - 1ns-271 and 1ns-272 issued from B23 and B25
+
+**With 265-270 closed and no open card left, the desk cut two of the ten backlog rows**, each against the pinned closure the desk holds rather than against the LATEST snapshot: the closure's `PlayheadPosition.swift` is `0376f99f` and its `ObservationSurface.swift` is the 20-case `0c7a3bec`, while the LATEST snapshot carries `206cbc0e` - a difference found before cutting, which is why the anchors were re-read in `snapshots/main-bytes/gorav-1351be55-modules`.
+
+- **1ns-271 `PROP-time-pos`** (`n=12`): the tracker's read becomes a typed reading that **belongs to a generation** - a stale generation is refused and the tracker is left untouched by the refusal - and an absent position is `.none`, **never `.double(0)`**, because zero is the first frame's real position.
+- **1ns-272 `PROP-pause`** (`n=11`): the pump's three pause facts become one reading with three shapes, **`unavailable` is not `playing`** because a `false` claims the product knows it is playing, and a `paused` state with a zero pause count is a typed refusal rather than a repaired fact.
+
+**B24 `duration` is held, not cut**: the closure has a frame duration and an HLS prepare duration and no media duration, so the row is named as held instead of pinned to a carrier that does not exist. Two rows were written back (rank 11 `eof-reached` on `PumpEndReason`, rank 12 the pace anchor as a product-native reading), so the backlog is ten again.
+
+**Page state:** both pages returned **429** this round on direct HTTP and the DOM fallback returned empty frames, so neither was read; last good read is round 306 at 19:10.

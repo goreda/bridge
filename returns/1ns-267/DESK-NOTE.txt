@@ -50,3 +50,9 @@ The card's own base-red prediction stands as written: the two new functions and 
 types where the tests name them, and **no name that already exists at that base**.
 
 waiting on: the ops run for 1ns-267 since 2026-12-11 14:36 +03, chained behind 1ns-265 and 1ns-266.
+
+## Run status: RUN-PROVEN on Linux Swift 6.0.3, inherited from the ops seat via main 2026-12-11 19:17
+
+Environment: Ubuntu 22.04, Swift 6.0.3 release, x86_64 Linux, gorav `1351be55`, clean worktree.
+CLOSED RUN-PROVEN 2026-12-11 19:18: build rc=0, run rc=0, `ALL_CHECKS_PASS n=15`; base (673bb786) test compile rc=1 with 90 error lines, first `cannot find 'estimatedVfFpsReading' in scope`, no binary so no run exit code - a compile-time red, which is the shape the card predicted. The desk compiled nothing.
+
