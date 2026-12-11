@@ -5,8 +5,8 @@ Issued under blocks dia-20261210-2355 C/D and dia-20261211-0005. Rank 2 of the r
 
 ## Base pin
 
-- Snapshot directory: `snapshots/main-bytes/gorav-0c01c0c7/`, gorav main `0c01c0c7036db3feaa9ea3bb3c93eb15f7806e71`.
-- File cut from: `Sources/GorAVPlaybackCore/AudioTrackPlan.swift`, sha256 `f8b7d8d18e3e81ffcb36245a2472f4f82bb8d765e98dc21c330339b1740bd380`, git blob sha1 `c2514bbcd9a73221c913c03b9e37453e2e265ce2`, 5035 bytes, 111 lines.
+- Snapshot directory: `snapshots/main-bytes/gorav-1351be55-modules/`, gorav main `1351be55f753feff8d48f8e2cdf342325b7bd616` (re-cut in round 217; the earlier pin `0c01c0c7` is withdrawn).
+- File cut from: `Sources/GorAVPlaybackCore/AudioTrackPlan.swift` at `1351be55`, sha256 `e4ceeb19b533185ad63507bcc0b9d3bc58edddfeebbb54722f8cc87c63f22dc3`, 6,648 bytes, 143 lines.
 - `files/base-AudioTrackPlan.swift` is that file byte for byte.
 
 `AudioTrackPlan.select(_:from:)` already exists with typed refusals. The row is not a new selection policy: it is the read path that reports which track is current and which selector produced it, which is what an mpv `audio` property read has to answer.
@@ -43,3 +43,11 @@ In `AudioTrackPlan.swift`:
 - One README line for `PROP-audio`: row id, product sha, the run's count.
 
 LIGHT: no macOS run. Secret scan per the standing line.
+
+## Re-cut on 1351be55, round 217: the product file is in the packet
+
+The first cut was pinned at `0c01c0c7`, and main has since added 32 lines to this exact file (the CONF-global-slang `preferences(configured:)` and `LanguagePreferenceRefusal`). Swapping the returned file onto today's main would have deleted 11 lines of that work, so the card is re-cut rather than landed.
+
+`files/AudioTrackPlan.swift` sha256 `59a3f0a95268041c97f1d693c3471eaa5696d3c3475d88bc51a21a22ef61edba` (7,698 bytes, 164 lines) is the `1351be55` file with the return's two additions and nothing removed: `AudioTrackSelection` (the record carrying `track` and `selector`) and `current(from:selected:)`, which resolves through `select(_:from:)` so the read path and the write path cannot disagree. Verified here as a diff against the `1351be55` bytes: 21 lines added, 0 removed.
+
+The run for this card is the existing counting runner `returns/1ns-240/ret240/AUDIO-tests.swift` against this product file, `ALL_CHECKS_PASS n=7`, exit 0. The base run is against `files/base-AudioTrackPlan.swift` as before, red naming the absent `current`.
