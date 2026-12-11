@@ -1453,3 +1453,15 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **A counting error in the desk's own report, recorded rather than smoothed:** the round-312 message said `+233/-1`; the patch is **`+234/-1`**. Content and tarball were right, the number was typed instead of summed. The total is now taken from the `numstat` lines by the same command that prints them, so the number in the message is the number the patch carries.
 
 **Card state:** 1ns has no open card; 271-v2, 272-v2, 273 and 274 are closed run-proven. Cut-ready: ten.
+
+## Round 313, 2026-12-11 20:44 +03: 1ns-275 cut (presented size), and a compile defect caught before sending
+
+**`1ns-275` issued** at `packets/dia-20261211-1843/`, `n=11`, implementation carried (`PresentedSizeReading.swift` `2452e736...`), ranks 8 and 9 of the backlog merged because they are one seam.
+
+**The rule it pins:** the presented size is **not** the coded size and **not** the drawable size sitting beside it in the same struct; absent before the first presented frame is `.unavailable`; half a geometry is refused rather than half-published, and a zero or negative member is refused because a zero-sized frame is a frame nobody drew.
+
+**A card defect caught before the packet was sent:** the test fixture was written `HostTransform()`, and `HostTransform` has a **failable** initialiser and a `static let identity`. That would have been another 191/192-class defect; it was caught by reading the type, the test now uses `.identity`, and the packet's `SYMBOL-ABSENCE.txt` records the catch so the next card's author sees it.
+
+**One row written back (rank 14):** the presented rect - `EffectiveVideoGeometry.rect` with `effectiveVideoRect` returning `nil` on a degenerate input - carrying the rule that **a degenerate input is a named refusal, not `nil`**. `metadata` and `media-title` are **flagged as having no carrier in the closure** rather than refilled with thin rows.
+
+**Card state:** 1ns open is **1ns-275 only**; 271-v2, 272-v2, 273 and 274 are closed run-proven. Cut-ready: ten.

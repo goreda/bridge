@@ -394,3 +394,7 @@ RUN RETURNED, 2026-12-11 20:30: **1ns-274 is RUN-PROVEN and closed**, implementa
 - **The rule 42 recipe is confirmed by execution**: the sequence copied from 273's run worked first time, only environment assumption `swiftc` on PATH.
 - Record: `returns/1ns-274/` (DESK-NOTE + LEDGER row), one RUN row in `REACH.md`.
 - One desk error recorded with it: the round-312 message said `+233/-1` when the patch is `+234/-1`; the total is now summed from the numstat lines rather than typed.
+NEW CARD, 2026-12-11 20:44: **1ns-275 issued** (`PROP-width` + `PROP-height`, one seam), `packets/dia-20261211-1843/1ns-275/TASK.md`, `n=11`, implementation carried (`files/PresentedSizeReading.swift` sha256 `2452e736...`), recipe per rule 42.
+- **The rule it pins:** the presented size is **not** the coded size and **not** the drawable size beside it in the same struct. Absent before the first presented frame is `.unavailable`; half a geometry is refused rather than half-published; a zero or negative member is refused, because a zero-sized frame is a frame nobody drew.
+- Anchors: `EffectiveVideoGeometry` `HostTransform.swift:56-60` (`frameWidth`/`frameHeight` at `:57`), surface cases `ObservationSurface.swift:33-34`. Base `1351be55` with the implementation removed.
+- **A defect caught before sending, recorded in the packet:** the first draft of the test used `HostTransform()`, but that type has a **failable** initialiser and a `static let identity`, so it would not have compiled. The test now uses `.identity`.
