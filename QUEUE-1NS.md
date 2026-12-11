@@ -785,3 +785,12 @@ Both cards now also carry the environment line: the base is the closure at `1351
 The two facts worth keeping: the `SubtitleSidecarSelection` collision is real in the module (`SubtitleSidecarSession.swift:7`), so the lab's rename was the smaller change and the packet's product `2f0d38e9` already agrees with the returned file byte for byte; and 233 v2's product `55269280` is likewise byte-identical to the packet, so both returns confirm the packet rather than correct it.
 
 No card re-opened, no question outstanding. in2 is unchanged at `H-0978 | 2026-12-11 00:27` and the brief is still unacknowledged there. Open cards: 9.
+## Round 222, 2026-12-11 04:39 +03: both v2 cards closed on counted runs, with two reader traps written down
+
+1ns-233 v2 and 1ns-250 v2 (runner-only) are CLOSED on runs that exist in the record, not on inherited lines: `returns/1ns-batch-20261211-runs.md` at b750f4b, section "Round 221 runs" - 233 exit 0 `ALL_CHECKS_PASS n=8`, 250 runner-only exit 0 `ALL_CHECKS_PASS n=7`, both base runs red on the predicted absent member.
+
+Two things a later reader would otherwise get wrong, so both are now in the REACH rows. First, the 250 base red opens with two "unable to type-check this expression in reasonable time" errors at runner `:19` and `:22`; those are the checker quitting on the same expressions that call the absent member, not two extra defects, and the red that names `selectForSlot` at `:25` is the real one. Second, the runner-only return is the authoritative one for the run: the full v2 product sits beside it in `returns/1ns-250-v2` as superseded evidence, and counting it instead would be reading the wrong file.
+
+233 v2's green now holds on both module trees - `0c01c0c7` in round 215 and `1351be55` today - with the count 8 either way, because the trees differ in one module file, `SubtitleController.swift`. That is a stronger statement than the inherited line, and the row says why rather than just asserting it.
+
+in2 stays recorded as unacknowledged, not unanswered: nothing newer than `H-0978 | 2026-12-11 00:27`, and no evidence either way that the brief was read. Open cards: 9, at the floor.
