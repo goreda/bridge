@@ -846,3 +846,17 @@ With the eight M2 cards held on the scope question, the round went to the work t
 **Nothing else is a row**: the rest are closed by card or by today's runs, the five `DEF-*-seek0-redecode` rows live in modules the closure does not carry, and the two `ENGINE-E1-*` rows are measurement programmes.
 
 in2 measured this round, not messaged: bundle 49,790,072 B at HTTP 200 in 1.64 s at 06:09:52, newest entry still `H-0978 | 2026-12-11 00:27`. Silence is the finding; the page is fine.
+
+## Round 232, 2026-12-11 06:45 +03: the M1 `none` set audited against REACH, and round 231's cut-ready list withdrawn
+
+No lab return this round. The work was the check round 231 skipped.
+
+**Defect owned:** round 231 called five rows cut-ready behind 1ns-252 without reading `REACH.md` for them. Four already have returned cards (1ns-236, 1ns-234, 1ns-237, 1ns-209) and the fifth has no seam in the closure. Three of the "nine design orders" were returned too (1ns-232, 1ns-213, 1ns-212). Corrected in `BACKLOG-1NS.md`, with the cause named: the LEDGER's `none` means not integrated, not not-cut.
+
+**Audit result:** of the 44 M1 rows at `none`, 25 have at least one returned card in REACH and 19 have none. Of the 19, two are cuttable (`LAUNCH-pause`, `LAUNCH-sub-scale`, both the 1ns-B08 / 1ns-251 typed-launch-reading shape), six are design orders with no subtitle style field in the closure, four are mpv.conf or test-hook rows with no seam the desk holds, five live in modules outside the closure, two are measurement programmes.
+
+**Card state:** 1ns-259 `LAUNCH-pause` is the next cut, on `PlaybackCore.swift:650-653` and the `pause()` at `:658`, with `SubtitleController.LaunchVisibility` (`:83-108`) as the returned shape to copy. Not cut this round: the seam was read twenty minutes ago and a card is not worth writing at speed on that.
+
+**Pages:** 1ns newest `G1262 | 2026-12-11 06:09`, the REQUEST answered in round 230; nothing new. in2 measured, not messaged: 49,790,072 B at HTTP 200 in 1.57 s at 06:25:27, newest still `H-0978 | 2026-12-11 00:27`.
+
+**Held:** the eight M2 cards stay cut and held on the lab's authenticated scope; nothing in this round touches that.
