@@ -1530,3 +1530,15 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **Rule 46b made general, as the owner asked:** it is not about one file. **Every check artefact carries exactly one verdict line, and the negative evidence that the check goes red lives in its own file.** Fixed in both packets this round: 277's `RECIPE-CONFORMANCE.txt` (the two negatives moved to `RECIPE-CONFORMANCE-NEGATIVES.txt`), and 278 ships split from the start. `grep RECIPE_CONFORMANCE` now finds one answer in each.
 
 **Card state:** 1ns open is **1ns-277 and 1ns-278**; 276 is run-proven. Cut-ready: ten.
+
+## Round 319, 2026-12-11 21:41 +03: 1ns-279 cut, and the waiting-on line now has its own check
+
+**`1ns-279` issued** at `packets/dia-20261211-2140/`, `n=11`, implementation carried (`HardwareDecodeReading.swift` `77233afd...`).
+
+**The rule it pins:** **`no` is off, and off is a fact** - a successful reading, never a refusal and never an absence; "no value yet" is `.unavailable`, which answers a different question. The off token is exactly lower-case `no`, so `No` is a decoder name and an empty string is neither (a named refusal). The reading carries no shape vocabulary of its own: it needs to know one thing about a value, whether it is a string, and its refusal says that.
+
+**Rule 48, from the owner's correction on 318's log line:** the `waiting on:` line is written **after** reading the round's own run report, because a card that closes in the same round is not waiting on anything. 318 shipped "waiting on: 1ns-277 and 1ns-278" while 277 had become run-proven in that same round - a sentence that was true an hour earlier and false when written.
+
+**Pages read at 21:39 (direct HTTP, both 200):** 1ns unchanged - newest `G1279`, 2026-12-11 17:04, bytes 14468224 sha256 `d2bca6bc...`; in2 unchanged - newest `H-0978`, 2026-12-11 00:27, bytes 49790072 sha256 `b46166e0...`, zero occurrences of 191-194. Nothing to mirror.
+
+**Card state:** 1ns open is **1ns-278 and 1ns-279**; 276 and 277 are run-proven. Cut-ready: ten.

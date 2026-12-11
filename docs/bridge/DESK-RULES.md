@@ -406,3 +406,9 @@ Four flights in a row came back without a verdict, and every one was a form the 
 3. **failable init** - a type whose only initialiser is failable is never built with `Type()`.
 
 `tools/check-recipe-conformance.py` prints all three, derives the function list from the sources so there is no list to forget, and ends in a single verdict line: `RECIPE_CONFORMANCE_OK`, or `MISMATCH <item>: <detail>` per failing item and then `RECIPE_CONFORMANCE_MISMATCH`. Its output ships in the packet (`files/RECIPE-CONFORMANCE.txt`) together with proof that it goes red on the two defects it exists for. A packet that has not been through this print is not cut. **The recipe itself never changes per card** - if a packet needs a different recipe, the recipe is wrong for the lane, not for the card.
+
+## 48. The `waiting on:` line is written from the round's own run report (desk, 2026-12-11 21:41)
+
+Round 318's log line ended `waiting on: 1ns-277 and 1ns-278`. 277 had become **run-proven in that same round**, so the sentence was true an hour before it was written and false when it was sent. Nothing broke, but a line that describes the queue has to describe the queue as it is at the moment of writing, or the next reader - including the desk itself - plans against a card that is already closed.
+
+**So the `waiting on:` line is written after reading that round's own run report**, not from the previous round's state. The same discipline as rule 38 for a cut and rule 41 for a shared file: look at the target's current state before writing a sentence about it.
