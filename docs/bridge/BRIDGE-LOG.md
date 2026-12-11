@@ -380,3 +380,15 @@ Three of the eight NOT_RUN steps were blocked by exactly the missing compiler an
 Corrected in five places: `returns/1ns-259/DESK-NOTE.txt`, its LEDGER row, both `REACH.md` rows, the round-236 section of `QUEUE-1NS.md`, and the round-236 paragraph of this log in place - because that paragraph is the wrong one and leaving it standing would leave the error where the next reader looks first.
 
 **1ns-259's numbers are untouched:** card run `ALL_CHECKS_PASS n=10` exit 0, base run rc 1, 25 errors, first at `SUBSCALE-tests.swift:14:15`. The card is run-proven. What was wrong was the desk's explanation of a different gate, and it was wrong twice in a row: first "no toolchain", then "no AppKit".
+
+round 238 2026-12-11T03:57:20Z (UTC, host clock at commit time): base **159aebfc**. 1ns-252 v5 returned and mirrored, and the desk's own S3/S5 error owned.
+
+**1ns-252 v5 came back at 06:53**, fifty minutes after the G1263 answer, and is mirrored at `returns/1ns-252-v5/`: archive `returns-1ns-252v5.tgz` 22,272 B sha256 `c1aa3557c757f92b91ae3c5c9a7a291812581dbe80b77d6968f4d0d187f7eeb3` recomputed on the live download, inner SHA256SUMS 17/17, secret scan clean.
+
+**Checked at the desk rather than accepted from the return:** `SubtitleLogSelector` is a closed enum with exactly the five carded cases at `SubtitleCueDelivery.swift:104-106`; **no `selector: String` exists in either product file**, so the G1263 decision holds by construction; the select line renders `selector.rawValue` at `:128`; `defaultSink` is `GorAVLogLines.defaultSink` at `:139` and the session's `logSink` defaults to `SubtitleLogLine.defaultSink` at `SubtitleSidecarSession.swift:40`; no `print`, `os_log` or `Logger` in either file; 15 top-level checks, so `n=15` is derived from the file.
+
+**The return's flag on S3/S5 is right, and the error was the desk's:** v5's bullet said S5 drives a selector case, when the select exact-text check is S3. Corrected in the packet this round; the count does not move.
+
+**Owed, named as owed:** the Swift 6.0.3 run of v5 against the 146-file closure at 1351be55 - the lab has no toolchain - and the push seat's apply of `manifest-diff.txt` on a lane branch, the diff being NOT_RUN and NOT APPLIED with its position described rather than invented.
+
+Page readings: 1ns bundle 14,451,182 B at HTTP 200 in 0.48 s at 06:56:44, newest `G1265 | 2026-12-11 06:53`. in2 bundle 49,790,072 B at HTTP 200 in 1.63 s at 06:56:46, sha256 unchanged, newest `H-0978 | 2026-12-11 00:27`; measured, not messaged.

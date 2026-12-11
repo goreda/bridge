@@ -1,0 +1,18 @@
+108,109c108,109
+<         // The selector is a fixed, bounded token naming the match rule, never
+<         // user text: a tag is the raw filename substring after "<base>." and a
+---
+>         // The selector is the closed SubtitleLogSelector token, never user
+>         // text: a tag is the raw filename substring after "<base>." and a
+111,112c111,113
+<         // can reach the log. The formatter passes selector through unchanged
+<         // (pinned S3/S9/S13); the privacy guard lives here by construction.
+---
+>         // can reach the log. This path is a completed sidecar selection, so
+>         // the token is .sidecar; the formatter has no String selector
+>         // parameter to receive free text with (v5).
+114,115c115
+<         let selector = candidate.tag != nil ? "tagged" : "untagged"
+<         log(.select(slot: slot, selector: selector))
+---
+>         log(.select(slot: slot, selector: .sidecar))

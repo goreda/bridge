@@ -1,0 +1,30 @@
+MANIFEST DIFF - NOT_RUN, NOT APPLIED. Input for the push seat per v5 card point 4 and
+returns/DESK-ANSWER-1NS-G1263.md: the lab ships no root Package.swift; the push seat
+applies this on a lane branch, the owner runs the build afterwards.
+
+File: Package.swift (gorav repository root)
+Change: the GorAVSubtitles target gains a dependency on the GorAVCore target, so
+`import GorAVCore` in Sources/GorAVSubtitles/SubtitleCueDelivery.swift and
+Sources/GorAVSubtitles/SubtitleSidecarSession.swift resolves.
+
+The root manifest is not present in any public bytes (the 0c01c0c7 snapshot and the
+1351be55 closure both carry Sources only, no Package.swift), so the exact line position
+must be read against the push seat's own tree. The intended hunk, in unified-diff shape
+with the position described rather than invented:
+
+--- a/Package.swift
++++ b/Package.swift
+@@ in the .target(name: "GorAVSubtitles", ...) declaration, inside its dependencies: array @@
+         .target(
+             name: "GorAVSubtitles",
+             dependencies: [
++                .target(name: "GorAVCore"),
+                 ...
+             ],
+             ...
+         ),
+
+If the manifest declares dependencies per-target in a different spelling (product of a
+package, or a single-package target list), the equivalent one-line addition naming
+GorAVCore as a dependency of GorAVSubtitles is the whole change. No other target,
+product, or platform setting is touched.

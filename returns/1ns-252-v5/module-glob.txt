@@ -1,0 +1,28 @@
+# 1ns-252 v5 (desk re-cut) card-run module globs (path, sha256)
+# module GorAVCore (from snapshots/main-bytes/gorav-1351be55-modules, the desk canonical closure)
+Sources/GorAVCore/GorAVLogSink.swift  3f84686c150d2feb803e5d77b58c28beb01528d67c1c06f649221bef1ef498ef
+Sources/GorAVCore/GorAVLogLines.swift  e9aa9fa1f605a6ae4eff0a9fef94659b09c4bd76225d55ef6e329c6f1d6837a8
+# module GorAVSubtitles (snapshot main-bytes gorav-0c01c0c7, two files replaced by this return)
+Sources/GorAVSubtitles/ASSParser.swift  82549e219ef01fb69472b42d3b760a8ba5dd5f9eafc435daeb84485ac16d7d23
+Sources/GorAVSubtitles/EmbeddedCuePacket.swift  11a30b20bb43e425689b0182f340f77769679afe99d75bf889d1768c5abb7195
+Sources/GorAVSubtitles/EmbeddedCueSession.swift  6d314aaf3daaef67aced52b4c789f143a6095e8081a60ce45f9bbc38b5b533ae
+Sources/GorAVSubtitles/SRTParser.swift  56613088d5f8eebe1c64e4954c38c2300845627495dd60d16700c9434ea9f179
+Sources/GorAVSubtitles/SubtitleAutoLoad.swift  5a99db1d1d1ca5aeb75641f184c1389874b4b0d2ac558744ca63b1849de303e8
+Sources/GorAVSubtitles/SubtitleController.swift  435ebcf6d1561fffb03aea5558f8538ea9358c772df417364869a37efeca4f16
+Sources/GorAVSubtitles/SubtitleCue.swift  e17bdc5004041b291bb4dabe44631524af285c52904e270ccd46b681bd85ec8e
+Sources/GorAVSubtitles/SubtitleCueDelivery.swift  5bb57b0e0f894ea7ad0dff6d709cf3f9f8f55e3054100cdc367e0eb056e8b943  (this return)
+Sources/GorAVSubtitles/SubtitleCueOutput.swift  85240ba85c7cba7c763c0bd7b19fc2446fe4f60661971c041ff748e995133460
+Sources/GorAVSubtitles/SubtitlePacketSequencer.swift  1e5e9ec4f67b5313b38a3465cccf4888050e6da34062bdc895f0032de5288cfb
+Sources/GorAVSubtitles/SubtitlePlan.swift  3842a55857391b1ae9b9604052fc7d317e77e2dc597a81432843e825ed4fa0af
+Sources/GorAVSubtitles/SubtitleSchedule.swift  845bf18470daea7e7c71e5ab9e08cce9f83cff023971c35a4f6343ddfeb08995
+Sources/GorAVSubtitles/SubtitleSidecarPlan.swift  8f387a6b0310e7fb9ddc821dcb6955fc5374ede59c06a65d17807e31709b7846
+Sources/GorAVSubtitles/SubtitleSidecarSession.swift  357df6ad108efcf22ed0970d97ad94454217abb059a9385e2ce927e3b20b8644  (this return)
+Sources/GorAVSubtitles/SubtitleTrack.swift  85a87a25baa705963b664a6ccba24b0a90cadb8f452ed0bfa29c72247b944d4c
+Sources/GorAVSubtitles/SubtitleTypography.swift  937c3bcebf997ff3c3300bfcb14fe90b54af3c8f25f8ecaa8e734728f2eb1c2b
+Sources/GorAVSubtitles/VTTParser.swift  39bdbf314336dce84def0c1bf30cf6fe93fbe1a2f38f194ddcd2150bce4d0e1d
+# base run: same glob but SubtitleCueDelivery.swift = 8f8d3906f5affce5fbdff864be0ad8f6b54fc8de58e5d72363645b5687e2e779
+  and SubtitleSidecarSession.swift = 4d773f099d4737c7918a9362c50f56c3ac656d158254ea1b50e808c688e7ca70 (packet exports)
+# note: if the desk runs against the 1351be55 closure instead of the 0c01c0c7 pin, one
+# sibling differs: Sources/GorAVSubtitles/SubtitleController.swift is
+# 4b9a7486b8507856b292a50c19ed3f855394df9f1f866c1d71cb8eea6290d7b2 at the closure (see README); all other 16 module files and both base
+# exports are byte-identical across the two trees.
