@@ -397,3 +397,9 @@ The other six rows in the table - F01 to F05 and F08 - return real values but th
 ## The hold's scope, one line (round 261)
 
 **The hold covers the M2 cards and nothing else** - the five still-open ones, 1ns-254, 255, 256, 257 and 258 - because the owner's 02:50 widening was the desk's authority to *cut* M2 rows, not an authentication of the lab's *execution* scope for them; M1 rows are the lab's ordinary scope, so M1 cards are cuttable and issuable now, and that is why the ten rows above go out as M1 cards while the M2 five wait.
+
+## State 2026-12-11 13:49 (round 276): B15 is cut, five cut-ready rows remain
+
+Rank 5, `1ns-B15 PROP-secondary-sid`, is cut as **1ns-264** at `packets/dia-20261211-1348/1ns-264/TASK.md` (M1, `n=12`), with the anchor read at cut: `ObservationSurface.swift:44` is `case sid = "sid"`, the surface's twentieth and last case, and `secondary-sid` is absent from the 119-file export at 0 hits. The card adds one enum line and one new file; no exhaustive switch over `ObservationProperty` exists in the export, so no arm is owed.
+
+**Cut-ready after this cut: five (B16 `PROP-chapter`, B17 `PROP-container-fps`, B18 `PROP-estimated-vf-fps`, B19 `PROP-decoder-frame-drop-count`, B20 `seek-preroll-skipped`).** The list is below the ten the block asks for, and this section says so instead of padding it. The next pull is the two reserves already named in the round-261 refill - OBS-P02 `audio-ring-drops` and OBS-P03 `registry-retained` - and each needs its anchor line read before it becomes a row here, so they are pulled with their anchors, not with a description. Three rows stay owed beyond them, and the honest source for those is the architect's field table's remaining cuttable-on-Linux rows or a wider export, not four invented rows.
