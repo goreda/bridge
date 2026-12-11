@@ -407,8 +407,18 @@ Four flights in a row came back without a verdict, and every one was a form the 
 
 `tools/check-recipe-conformance.py` prints all three, derives the function list from the sources so there is no list to forget, and ends in a single verdict line: `RECIPE_CONFORMANCE_OK`, or `MISMATCH <item>: <detail>` per failing item and then `RECIPE_CONFORMANCE_MISMATCH`. Its output ships in the packet (`files/RECIPE-CONFORMANCE.txt`) together with proof that it goes red on the two defects it exists for. A packet that has not been through this print is not cut. **The recipe itself never changes per card** - if a packet needs a different recipe, the recipe is wrong for the lane, not for the card.
 
-## 48. The `waiting on:` line is written from the round's own run report (desk, 2026-12-11 21:41)
+## 48. The `waiting on:` line is written from the last relay read, and an unknown verdict is written as unknown (desk, 2026-12-11 21:41, source corrected 21:45)
 
-Round 318's log line ended `waiting on: 1ns-277 and 1ns-278`. 277 had become **run-proven in that same round**, so the sentence was true an hour before it was written and false when it was sent. Nothing broke, but a line that describes the queue has to describe the queue as it is at the moment of writing, or the next reader - including the desk itself - plans against a card that is already closed.
+Round 318's line ended `waiting on: 1ns-277 and 1ns-278`, and 277 closed in that same round. The first version of this rule said the line is written from "the round's own run report", which names a source the desk does not have: the desk does not run the cards, so a verdict exists for it only once the owner relays it.
 
-**So the `waiting on:` line is written after reading that round's own run report**, not from the previous round's state. The same discipline as rule 38 for a cut and rule 41 for a shared file: look at the target's current state before writing a sentence about it.
+**So the line is written from the last relay received.** A card that relay calls RUN-PROVEN does not appear in it, and a card whose state the relay does not settle is written as unknown - `waiting on: <card> (verdict not seen)` - because an unknown written as unknown is usable and a guess is not.
+
+A verdict that never reaches the desk is not a desk error: the desk cannot know what was not relayed. What it owes is that the line never claims more than the last relay supports, and that it says which card it is unsure about instead of choosing an answer.
+
+## 49. An absence claim states what it did not scan, and which absence it means (desk, 2026-12-11 21:46)
+
+1ns-279's `SYMBOL-ABSENCE.txt` said "the single `hwdec` reference in the whole tree is the declaration itself". Ops measured four references in the 1351be55 tree: a **producer** in `GorAVEmbeddedSession.swift:2345`, a reader in `e1-shapes-tests/main.swift:156`, a rawValue check in `observation-tests/main.swift:76`, and the declaration. The card's rule and its run were unaffected, but the sentence was false - and it is the sentence the row's "not already implemented" rests on.
+
+The cause is structural, not careless: the desk checks against a 143-file closure that contains neither `GorAVEmbeddedShell` nor the test targets, so a grep there is a zero **over the closure**, never over the tree.
+
+**So every absence claim names its boundary inside the file** - the files measured, and the targets NOT measured - **and states which absence it means**: "no reference at all" and "no typed reader" are different claims, and the second is usually the one the row needs. Evidence the desk did not gather itself is marked **inherited**, with whose finding it is, the command and the tree it ran on.

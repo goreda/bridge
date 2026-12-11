@@ -1,0 +1,29 @@
+Pre-cut check run by the desk on the pinned closure the desk holds at
+snapshots/main-bytes/gorav-1351be55-modules/ (143 .swift files under Sources/, gorav 1351be55).
+
+**Measured over:** those 143 files, and nothing else.
+**NOT measured:** `Sources/GorAVEmbeddedShell` (which carries `GorAVEmbeddedSession.swift`), the test targets
+(`e1-shapes-tests`, `observation-tests`), and every other file of the gorav tree the desk does not hold.
+A zero below is a zero **over the closure**, never over the tree.
+
+$ grep -rn --include="*.swift" -E "IdleReading|readIdle|IdleState|IdleRefusal" . | wc -l
+0
+
+$ grep -rn --include="*.swift" -i "idleActive" Sources/ | wc -l
+1
+
+$ grep -n "idleActive" Sources/GorAVPlaybackCore/ObservationSurface.swift
+29:    case idleActive = "idle-active"
+
+**What the desk can claim:** inside the closure the only `idleActive` reference is the declaration, and no typed
+reader for it exists there.
+
+**What the desk cannot claim, and does not:** that nothing in the tree references the property. This check does
+not cover `GorAVEmbeddedShell` or the test targets, and a producer there would not appear above. If ops
+measures the full tree, that measurement is theirs and belongs in the return, not in this file.
+
+Signatures the tests depend on, read at cut and checked by print (rules 46, 47): `ObservationStore.publish`
+takes both arguments unlabelled and returns Bool, `ObservationStore.read` takes one unlabelled argument, and
+`readIdle` takes `from:` and `property:`.
+
+Reference file sha: ObservationSurface.swift 0c7a3becba9f56c8b05d5ce819f467d8bff753e8eec8d5e9a3a4e1d523cef1fc.

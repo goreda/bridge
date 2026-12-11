@@ -1,0 +1,12 @@
+Recipe-conformance check for 1ns-280 (rules 46, 47), run at cut 2026-12-11 21:59 +03.
+
+$ python3 tools/check-recipe-conformance.py packets/dia-20261211-2158/1ns-280/files \
+    packets/dia-20261211-2158/1ns-280/files/IDLE-tests.swift --verbose
+
+checked: entry form: exactly one @main, nothing after the last closing brace
+checked: signature readIdle: 8 call sites match from: | property:
+checked: signature publish: 8 call sites match (unlabelled) | (unlabelled)
+checked: failable init: no zero-argument construction of (no failable-init types in the sources)
+RECIPE_CONFORMANCE_OK
+
+Test file sha256 at this check: 09237cc5a2fb47fa209af39ecc03dbdcb020d640625d289a4ac6914fc31cc1d5

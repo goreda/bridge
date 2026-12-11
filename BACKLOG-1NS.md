@@ -585,3 +585,13 @@ waiting on: the desk's packets for B26-B32 plus ranks 11 and 12, 2026-12-11 19:3
 **One row written back (rank 17):** `volume` (`ObservationSurface.swift:42`) - a volume of **zero is a value** (silence chosen), not an absence, and a volume outside mpv's 0 to 100 is **refused rather than clamped**, because a clamp hides a producer that is computing the wrong scale.
 
 **Cut-ready after this cut: ten** - B27 `idle-active`, B28 `metadata`, B29 `media-title`, B30 `width`, B31 `height`, rank 13 (refusal counters), rank 17 (volume), and the rest of the round-307 refill. B24 `duration` stays held; `metadata`/`media-title` still have no carrier found.
+
+## Cut 2026-12-11 21:59 (round 320): row B27 cut with its implementation
+
+**B27 `PROP-idle-active` is cut as 1ns-280** at `packets/dia-20261211-2158/` (`n=11`), implementation carried (`IdleReading.swift` `1e8ee787...`). Anchor: `ObservationProperty.idleActive` `ObservationSurface.swift:29` (`0c7a3bec`); inside the closure the only `idleActive` reference is the declaration and no typed reader exists there.
+
+**The rule it pins:** **the case is named for the state the flag reports.** `true` is `.idle`, `false` is `.loaded` - a value, not an absence - and an unpublished flag is `.unavailable`: three different answers, and the middle one must not be folded into either neighbour. It is **not** the claim "playing", because a paused file is loaded and not playing; a case named `playing` would assert something the flag never said. An int, a string or a double in that slot is refused rather than read as truthy.
+
+**Row written back (rank 18):** `width` (`ObservationSurface.swift:33`) - a coded width of **zero or below is refused rather than reported**, and `.unavailable` means "no video stream yet", never "width unknown, assume zero"; the card states why it is not merged with `height` (`:34`) rather than cutting them as one reader that reports one and guesses the other.
+
+**Cut-ready after this cut: ten** - B28 `metadata`, B29 `media-title`, B30 `width`, B31 `height`, rank 13 (refusal counters), rank 17 (volume), rank 18 (width, once B30 is cut), and the rest of the round-307 refill. B24 `duration` stays held; `metadata`/`media-title` still have no carrier found.
