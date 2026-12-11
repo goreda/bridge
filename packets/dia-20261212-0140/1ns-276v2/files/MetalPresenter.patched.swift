@@ -510,7 +510,7 @@ public final class MetalPresenter: NSObject, FrameSink, NSWindowDelegate, @unche
           MainActor.assumeIsolated {
             guard let self,let v,let f=self.renderer.lastFrameSize() else{return nil}
             let d=self.drawablePixelSize,crop=self.renderer.currentSourceCrop()
-            guard let r=effectiveVideoRect(drawableW:d.w,drawableH:d.h,frameW:Int((Double(f.width)*crop.width).rounded()),frameH:Int((Double(f.height)*crop.height).rounded()),self.renderer.currentHostTransform()),d.w>0,d.h>0 else{return nil}
+            guard case .success(let r)=readPresentedRect(drawableW:d.w,drawableH:d.h,frameW:Int((Double(f.width)*crop.width).rounded()),frameH:Int((Double(f.height)*crop.height).rounded()),self.renderer.currentHostTransform()) else{return nil}
             let sx=v.bounds.width/CGFloat(d.w),sy=v.bounds.height/CGFloat(d.h)
             return NSRect(x:v.bounds.minX+CGFloat(r.x)*sx,y:v.bounds.maxY-CGFloat(r.y+r.h)*sy,width:CGFloat(r.w)*sx,height:CGFloat(r.h)*sy)
           }
@@ -1479,8 +1479,13 @@ public final class MetalPresenter: NSObject, FrameSink, NSWindowDelegate, @unche
         guard !closed, let f = renderer.lastFrameSize() else { return nil }
         let d = drawablePixelSize
         let crop=renderer.currentSourceCrop()
-        return effectiveVideoGeometry(drawableW: d.w, drawableH: d.h, frameW: Int((Double(f.width)*crop.width).rounded()), frameH: Int((Double(f.height)*crop.height).rounded()),
-                                      renderer.currentHostTransform())
+        guard case .success(let rect) = readPresentedRect(drawableW: d.w, drawableH: d.h,
+                frameW: Int((Double(f.width)*crop.width).rounded()),
+                frameH: Int((Double(f.height)*crop.height).rounded()),
+                renderer.currentHostTransform()) else { return nil }
+        return EffectiveVideoGeometry(frameWidth: Int((Double(f.width)*crop.width).rounded()),
+                                      frameHeight: Int((Double(f.height)*crop.height).rounded()),
+                                      drawableWidth: d.w, drawableHeight: d.h, rect: rect)
     }
     @MainActor public func rendererCounters() -> RendererCounters { renderer.countersSnapshot() }
     @MainActor public func rendererRecords() -> [FrameRecord] { renderer.recordsSnapshot() }

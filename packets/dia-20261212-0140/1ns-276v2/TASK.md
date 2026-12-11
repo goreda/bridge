@@ -1,49 +1,50 @@
-# 1ns-276 v2 - a degenerate frame dimension is refused, not clamped to 1
+# 1ns-276 v3 - a degenerate geometry input is a named refusal, and the clamp that hid it goes
 
-Block dia-20261212-0140. Module: GorAVMetalPresenter (call sites) + GorAVPlaybackCore (the rule and its test). Size M1. Base pin: gorav `5d90e4a7` for the presenter, `1351be55` for the core.
+Block dia-20261212-0140. Modules: GorAVPlaybackCore (the reading) + GorAVMetalPresenter (the call sites). Size M1. Base pin: gorav `1adfb549` (the tree ops compiles); the desk's copy of `HostTransform.swift` is `7d9e3f3f` (1351be55, 80 lines) and the addition is **append-only**, so it applies whatever the current file's length.
 
-**Re-cut of 1ns-276.** The original added a new file (`PresentedRectReading.swift`) beside the tree and was never landed (rule 52). The owner's measurement then found the real defect, and it is a clamp in the product: `MetalPresenter.swift:513` and `:1482` both wrap the frame size in `max(1, ...)`, so a zero frame dimension never reaches `effectiveVideoRect`'s guard (`HostTransform.swift:68`: `guard drawableW > 0, drawableH > 0, frameW > 0, frameH > 0`). A degenerate frame is silently turned into a 1x1 rect - a size nobody measured - instead of being refused.
+## Why v3 exists
+
+**v2 was not packaged, and the owner's reason is the right one:** its core test passed on the base tree too (base `1351be55` green at `n=11`, current `1adfb549` green at `n=11`). A test that does not go red on the base proves nothing about the card - it is a decoy. The card's change lived only in the presenter, which Linux cannot compile, so nothing in the packet discriminated the change.
+
+v3 fixes the shape, not the wording: the rule moves **into the core** as a product-file addition (`HostTransform.swift`), the presenter calls it, and the test reads that addition - so the base is red by construction.
 
 ## The rule this card pins
 
-**A clamp is the silent form of a refusal.** The function the presenter calls already refuses a non-positive frame dimension; the two call sites make sure it never sees one. Removing the clamp is the whole change: a zero frame dimension now returns `nil` from the same guard that has always refused a zero drawable, and the presenter's geometry callback returns `nil` instead of a fabricated rect.
+**A degenerate geometry input is a named refusal, and the refusal lists every bad input in declaration order** - `drawableWidth`, `drawableHeight`, `frameWidth`, `frameHeight`. `effectiveVideoRect` answers `nil`, which says "no rect" and nothing else; a caller debugging a black frame needs to know which input was zero. **The rect is not recomputed**: a valid geometry delegates to `effectiveVideoRect`, so the reading cannot drift from the function the presenter has always used.
 
-S3 and S4 exist to keep the old behaviour visible: `max(1, 0)` produces a rect, and that rect has a size nobody measured. The test asserts both, so the defect is pinned rather than described.
+And the defect this card removes: `MetalPresenter.swift:513` and `:1482` wrap the frame size in `max(1, ...)`, so a zero frame dimension never reaches the guard at all. **A clamp is the silent form of a refusal.**
 
-## Required surface (product-file patch, two lines)
+## Required surface (two product-file patches, no new file)
 
-`files/MetalPresenter.patched.swift` replaces `Sources/GorAVMetalPresenter/core/MetalPresenter.swift` (base sha256 `a2adba08d6a6be7604cda329e3f9853c7403158e712386a7ccfceb64902b9edc`, 1522 lines; patched `9f84fe8cf0f8663d879e0ccca43d12e1b5c2969c68fa43e51dd72d48688616c5`). Two expressions change, nothing else:
-
-- `:513` `frameW:max(1,Int((Double(f.width)*crop.width).rounded())),frameH:max(1,...)` → the same expressions **without** `max(1, ...)`.
-- `:1482` the same two arguments in `effectiveVideo()`, same change.
+1. `files/HostTransform.patched.swift` replaces `Sources/GorAVPlaybackCore/HostTransform.swift` (base `files/HostTransform.base.swift`, sha256 `7d9e3f3f355689d6f1e558f1a14c5d096c931ba02ca3d5dbfa712f19bddd2d49`, 80 lines; patched `84e3d60a282d0007b52e5cd2ab4a87b9727c109c66896aa7b05466c2b983e47b`, 123 lines). It **appends** three declarations:
+   - `public enum GeometryInput: String, Equatable, Sendable, CaseIterable` - exactly the four inputs, in declaration order;
+   - `public enum PresentedRectRefusal: Error, Equatable, Sendable, CustomStringConvertible` - `.degenerate(inputs: [GeometryInput])`, described by name;
+   - `public func readPresentedRect(drawableW:drawableH:frameW:frameH:_:) -> Result<VideoRect, PresentedRectRefusal>` - collects every non-positive input in declaration order, refuses with the list, otherwise delegates to `effectiveVideoRect`.
+2. `files/MetalPresenter.patched.swift` replaces `Sources/GorAVMetalPresenter/core/MetalPresenter.swift` (base `a2adba08`, 1522 lines; patched `a294f7f0`). Two call sites: `:513` and `:1482` drop `max(1, ...)` and call `readPresentedRect`; on refusal they return `nil`, and the refusal now exists for whoever reports it.
 
 ## The consumer (rule 50/52)
 
-`call site: MetalPresenter.swift:513 (consumer: `effectiveVideoRect`'s guard) and MetalPresenter.swift:1482 (`effectiveVideoGeometry`'s guard)`; the rule itself is `HostTransform.swift:68`.
+`call site: MetalPresenter.swift:513 and :1482 (consumers: the presenter's geometry callback and effectiveVideo())`, `patch: HostTransform.swift:68 (the guard the reading delegates to)`.
 
 ## Tests
 
-`files/RECT-tests.swift` compiles against **GorAVPlaybackCore** (Linux), because the guard and the rect are there: **eleven** checks executed, no loop, `ALL_CHECKS_PASS n=11`. Zero frame width refused; zero frame height refused; the old clamp produced a rect; that rect has an unmeasured size; zero drawable refused; a valid frame still gets its rect; the unclamped expression equals the direct call; a zero frame size reaches the guard unclamped; a negative frame width refused; the geometry reading refuses the same input; geometry and rect agree on a valid frame.
+`files/RECT-tests.swift`, **eleven** checks executed, no loop, `ALL_CHECKS_PASS n=11`. It reads `readPresentedRect`, `GeometryInput` and `PresentedRectRefusal`, so **the base tree cannot compile it** - that is the point of v3.
 
 ## Base
 
-Base for the test is `1351be55`'s `HostTransform.swift`; **at least one diagnostic is expected and its text is whatever the run prints** (no packet in this chain predicts diagnostic text any more). `effectiveVideoRect`, `effectiveVideoGeometry`, `HostTransform` and `VideoRect` exist at the base and must not appear as missing.
-
-The presenter file cannot be compiled on Linux: it is Darwin-only (`AppKit`/Metal). **The presenter patch is type-checked by the Darwin recipe** (`GorAVMetalPresenter` is in it as of `c347d79d`), and the test proves the rule it now relies on.
+**Base red, by construction: at least one diagnostic** (`readPresentedRect` does not exist at the base). Its text is whatever the run prints; no packet in this chain predicts diagnostic text. `effectiveVideoRect`, `effectiveVideoGeometry`, `HostTransform`, `VideoRect` and `HostTransform.identity` exist at the base and must not appear as missing.
 
 ## Run
 
-Core test (Linux or Darwin), standing recipe:
-
 ```
+# core test (Linux or Darwin)
 swiftc -parse-as-library -I .build -L .build -lGorAVPlaybackCore -lGorAVNativeProbeKit -lGorAVCore $XCC RECT-tests.swift -o .build/276-tests
 LD_LIBRARY_PATH=.build ./.build/276-tests
+# presenter type check (Darwin only, recipe line c347d79d)
 ```
-
-Presenter type check (Darwin): build `GorAVMetalPresenter` with the recipe line added at `c347d79d`.
 
 ## Definition of done
 
-`PACKAGED: compiled, 11 checks pass` for the core test **and** a Darwin compile of `GorAVMetalPresenter` with the patched file, before the word packaged is used. `LANDED` only when both files are in gorav main. LEDGER: `patch: MetalPresenter.swift:513` and `:1482`, `call site: MetalPresenter.swift:513 (consumer) and HostTransform.swift:68 (the guard)`.
+Both runs before the word packaged: core test **red on base, `ALL_CHECKS_PASS n=11` patched**, and `GorAVMetalPresenter` **rc 0 on Darwin** with the patched file. `LANDED` only when both files are in gorav main. LEDGER: `patch: HostTransform.swift:68`, `call site: MetalPresenter.swift:513 (consumer) and :1482`.
 
 No policy row: both files are already in the policy (rule 53).
