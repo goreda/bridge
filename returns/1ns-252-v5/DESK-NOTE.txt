@@ -24,8 +24,9 @@ https://files.instinct.com/xbmgb1kpn9p8-bridge-return-1ns-252-v5-caller
   return quotes, and it is in the archive.
 - `LOGLINE-tests.swift` carries 15 top-level `check(` statements, so the expected count is n=15
   and it was derived from the file, not chosen.
-- `manifest-diff.txt` is marked NOT_RUN and NOT APPLIED, and it says in so many words that the
-  position is described rather than invented. That is exactly the G1263 decision: the diff is the
+- `manifest-diff.txt` is marked NOT_RUN and NOT APPLIED - that is the manifest diff, not the
+  card run, and it stays unapplied until the push seat takes it - and it says in so many words
+  that the position is described rather than invented. That is exactly the G1263 decision: the diff is the
   push seat's input, not an owner chore and not a lab manifest.
 - Secret scan over every returned file: clean. The `token` hits are the word in comments about
   selector and placement tokens, not credentials.
@@ -37,13 +38,14 @@ exact-text check is S3. The flag is right and the error is the desk's: v5's edit
 sentence in the S1-S5 bullet by mistake. The packet's bullet is corrected in this round and the
 count does not move - fifteen statements, S3 is the select one.
 
-## Run status: NOT_RUN at the lab, owed on Linux Swift 6.0.3
+## Run status: run-proven at 07:02, and the manifest apply still owed
 
-The lab has no toolchain and says so. The card's run is owed on the seat's Linux Swift 6.0.3
-against the 146-file closure at 1351be55, and the manifest apply is owed on a lane branch by
-the push seat. Neither has happened at the time of this mirror, and this note claims neither:
-expected `ALL_CHECKS_PASS n=15`, expected base red naming `SubtitleLogEvent`, `SubtitleLogLine`
-and `defaultSink`, both predicted and not observed.
+At the mirror (06:53-07:00) the lab had no toolchain, so the card's run was owed on the seat's
+Linux Swift 6.0.3 against the 146-file closure at 1351be55. It is no longer owed: it happened
+at 07:02 and it passed, and the section below is that run. The count and the base red were
+predicted here before the run and then observed, so they are no longer predictions. The one
+thing still owed is the manifest apply, on a lane branch, by the push seat - it is not the card
+run and it does not move the card.
 
 ## RUN-PROVEN on Linux Swift 6.0.3, and the count is 15
 
