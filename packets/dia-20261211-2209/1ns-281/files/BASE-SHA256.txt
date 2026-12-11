@@ -1,7 +1,7 @@
 aedadb81ac397ecf506bef283ebd5f4033bc36bfedc83d2229aad98b5d9d93c3  packets/dia-20261211-2209/1ns-281/files/HUD-tests.swift
-4f1ead6c142251efd911f0d1c6b21494cf740d7370928c5a169c73fd03abe208  packets/dia-20261211-2209/1ns-281/files/HUDStateModel.patch
-82fbe2f562e5b67d0c6b9424ecc9ca0edc016cd7a29ca344ac68fc523d23afd3  packets/dia-20261211-2209/1ns-281/files/HUDStateModel.patched.swift
+84bd0ba3322f8dc444e15d4036d3f5ff6dfa836f2bdba0ec185f3211a4a3709b  packets/dia-20261211-2209/1ns-281/files/HUDStateModel.patch
+3cf3fec2190120059f121091790b2b724994d0388561bb63e25962a98d1b31ae  packets/dia-20261211-2209/1ns-281/files/HUDStateModel.patched.swift
 56cab7c372f9077382f3f5440b3f63673274d21ae0cad1c47750b7e3214d8a04  packets/dia-20261211-2209/1ns-281/files/HUDStateModel.swift
 70320b5675b2a835747eca29e03590eaa3bd346f93345cc0d9c18ac21c265bf2  packets/dia-20261211-2209/1ns-281/files/RECIPE-CONFORMANCE-NEGATIVES.txt
 fe1c421c7c5b6c30c4734e4a937b20af8a83b5acffe86553954e09e4d45f639c  packets/dia-20261211-2209/1ns-281/files/RECIPE-CONFORMANCE.txt
-d787b67833f98f880fb0d27ebc440ec9ac583063f4633162c5f1ff4c93ac7d3a  packets/dia-20261211-2209/1ns-281/files/SYMBOL-ABSENCE.txt
+166124558f5cddc8e9deec07ac0be989d9da08b3d366a8c83ac667b16a2b4872  packets/dia-20261211-2209/1ns-281/files/SYMBOL-ABSENCE.txt
