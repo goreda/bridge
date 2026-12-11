@@ -1520,3 +1520,13 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **Rule 46b also folded in here** (from 316): the packet's `SIGNATURE-CHECK.txt` now carries exactly one verdict line, and the deliberate failure example lives in `SIGNATURE-CHECK-EXAMPLE.txt`.
 
 **Pages read at 21:22 (direct HTTP, both 200):** 1ns unchanged - newest `G1279`, 2026-12-11 17:04; in2 unchanged - newest `H-0978`, 2026-12-11 00:27, zero occurrences of 191-194. Nothing to mirror.
+
+## Round 318, 2026-12-11 21:26 +03: 1ns-278 cut, and rule 46b made general
+
+**`1ns-278` issued** at `packets/dia-20261211-2124/`, `n=11`, implementation carried (`TrackedObservationStore.swift` `d7ecdf87...`).
+
+**The rule it pins:** absence is a fact about the store recorded **at publish time**, never inferred from a value - publishing `.none` is a publish (`.present(.none)`, not `.absent`), a dedup skip is still a publish for this purpose, and absence is not a value. The store's storage is `private`, so the card is a wrapper that records the distinction where it exists rather than an extension that pretends to see inside.
+
+**Rule 46b made general, as the owner asked:** it is not about one file. **Every check artefact carries exactly one verdict line, and the negative evidence that the check goes red lives in its own file.** Fixed in both packets this round: 277's `RECIPE-CONFORMANCE.txt` (the two negatives moved to `RECIPE-CONFORMANCE-NEGATIVES.txt`), and 278 ships split from the start. `grep RECIPE_CONFORMANCE` now finds one answer in each.
+
+**Card state:** 1ns open is **1ns-277 and 1ns-278**; 276 is run-proven. Cut-ready: ten.

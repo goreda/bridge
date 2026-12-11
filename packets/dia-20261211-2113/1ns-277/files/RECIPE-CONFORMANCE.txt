@@ -8,19 +8,3 @@ checked: signature publish: 7 call sites match (unlabelled) | (unlabelled)
 checked: signature readNumber: 8 call sites match from: | property:
 checked: failable init: no zero-argument construction of (no failable-init types in the sources)
 RECIPE_CONFORMANCE_OK
-
-The check is only worth having if it goes red on the defects it exists for. Both negatives below were
-produced by feeding the script a deliberately broken copy; neither file is part of this packet.
-
-Negative 1 - the entry form 316 actually shipped (bare top-level call, no @main):
-MISMATCH entry form: @main count is 0, the recipe needs exactly 1
-MISMATCH entry form: top-level expression after the last closing brace (from line 80): 'SurfaceRunner.main()'
-RECIPE_CONFORMANCE_MISMATCH
-(rc=1)
-
-Negative 2 - a failable-init type built with (): HostTransform.identity replaced by HostTransform() in 276's tests:
-MISMATCH failable init: line 16 builds HostTransform() but its only initialiser is failable
-RECIPE_CONFORMANCE_MISMATCH
-(rc=1)
-
-Test file sha256 at this check: c19cfc930ad96f5d558dd0861039b4b8b1e72acd58762553dce7936ceebb0bf9

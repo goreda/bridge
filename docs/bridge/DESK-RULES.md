@@ -393,7 +393,7 @@ Two defects were found in the same pass and fixed: a **method** call was not cou
 
 `SIGNATURE-CHECK.txt` for 1ns-277 carried **two** verdict lines: the real `SIGNATURE_LABELS_MATCH`, and below it a `SIGNATURE_LABELS_MISMATCH` deliberately produced to show the misuse case. A reader could see why - the example was labelled - but `grep SIGNATURE_LABELS` finds two lines and reads the last one, so the answer depended on who read it.
 
-**So a check's artefact carries exactly one verdict line, and an example of the check failing goes in its own file** (`SIGNATURE-CHECK-EXAMPLE.txt` beside it). The example is worth keeping; it just cannot share a file with the verdict. Same reasoning as rule 43: when two of the same thing sit side by side, one of them is read and which one is luck.
+**So every check artefact carries exactly one verdict line, and the negative evidence that the check goes red lives in its own file beside it** (`SIGNATURE-CHECK-EXAMPLE.txt`, `RECIPE-CONFORMANCE-NEGATIVES.txt`). This holds for every check artefact, not for one file: the rule was written after `SIGNATURE-CHECK.txt` and broken the very next round by `RECIPE-CONFORMANCE.txt`, which carried the real `RECIPE_CONFORMANCE_OK` plus two deliberate `MISMATCH` runs. The negatives are worth keeping; they just cannot share a file with the verdict. Same reasoning as rule 43: when two of the same thing sit side by side, one of them is read and which one is luck.
 
 ## 47. Recipe conformance is checked by print, not by reading (desk, 2026-12-11 21:23)
 
