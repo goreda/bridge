@@ -401,3 +401,49 @@ MetalRenderer live in GorAVMetalPresenter, and the only occurrences of those nam
 146-file closure are doc comments in PlaybackCore and Core pointing at that file, not the types
 themselves. `FrameUniformABI.swift` is in the capture and was read: no property seam. So the refusal
 rests on the rule that no card is cut against a file nobody has read, and it holds.
+
+## Six gate rows closed by portable runs against the 146-file closure
+
+The gorav architect's source rows have harnesses in the tree, and seven gate rows close on runs rather
+than on a Mac build. Every target file was blob-checked against the closure at `d99339ca` before the run,
+and every harness came from gorav at the same ref:
+
+| Row | Harness | Target (blob) | Exit | Printed count |
+|---|---|---|---|---|
+| CONF-global-sub-font-size | `Sources/subtitle-tests/SubtitleControllerTests.swift` | `SubtitleTypography.swift` `d078258d` | 0 | `ALL_CHECKS_PASS n=37`, with F224-1 to F224-8 all PASS |
+| LAUNCH-sub-visibility | same file | `SubtitleController.swift` `4f1f0166`, `launchVisibility` :97 and `applyLaunchVisibility` :112 | 0 | the same `n=37`, with LV1 to LV7 all PASS |
+| CONF-global-slang | `Sources/audio-delay-tests/main.swift` | `AudioTrackPlan.swift` `82c0b51c`, `preferences(configured:)` :101, `LanguagePreferenceRefusal` :134 | 0 | `audio-delay-tests: 38 PASS, 0 FAIL`, S1 to S7 among the 38 |
+| LAUNCH-pause | `Sources/chrome-state-tests/main.swift` | `ChromeStateModel.swift` `4eebca8b`, `launchPause` | 0 | `FINAL pass=23 fail=0 (vectors 9, compared steps 200)`, all five launch-pause blocks passed |
+| CONF-global-sub-color and CONF-global-sub-border-color | `Sources/subtitle-tests/ASSTests.swift` | `ASSParser.swift` `4f50699b` | 0 | `ALL_CHECKS_PASS n=49`; both row ids name this one run |
+
+Counts are what the harness printed, not what was predicted. Two of them differ from the static counts in
+the brief and both differences are mechanical, not failures:
+
+- The subtitle controller harness has 37 checks in one executable, so `n=37` is the whole file. F224 is 8
+  of those and LV is 7, each counted from the printed `PASS` lines.
+- `ASSTests.swift` has 62 `expect(` occurrences: 1 is the helper's own definition, 3 sit inside the
+  `expectThrows` helper on its failure paths, and 58 are in `main()`. Nine of those 58 are
+  `guard ... else { expect(false, ...) }` failure branches that a passing guard never reaches, so the
+  run executed 49 and printed `n=49`. The static 62 is not an executed count.
+
+### What the run needed beyond the closure, stated plainly
+
+`GorAVSubtitles` builds from the closure's 17 files against `GorAVCore` and needs nothing else (16 of the
+17 import Foundation and nothing more). The two PlaybackCore harnesses are the exception:
+
+- Compiling anything against the closure's `GorAVPlaybackCore.swiftmodule` requires the `GorAVCAtomics`
+  module map, which is in the closure but was not in the built module directory; it was compiled from
+  `Sources/GorAVCAtomics` (`gorav_atomics.c` plus its module map) with clang.
+- `audio-delay-tests/main.swift` imports `GorAVAudioClockSwift` for `AudioPacingPolicy`, and that module
+  is not in the 146-file closure at all. It was built from `Sources/GorAVAudioClockSwift` at the same ref,
+  together with its C module `GorAVAudioClock` (`gorav_audio_clock.c`).
+
+So the harness code and the target files are the closure's bytes, but two modules those harnesses link
+against come from elsewhere in gorav at the same ref. The rows are not closed on a read and not closed on
+a partial build; they are closed on real compiles and runs, with that scope named here rather than left
+to be discovered. The `GorAVSubtitles` rows (font-size, visibility, colour, border colour) need nothing
+outside the closure.
+
+Build directory: `/tmp/runs/gates/build`, modules `GorAVCore`, `GorAVNativeProbeKit`, `GorAVPlaybackCore`,
+`GorAVSubtitles`, `GorAVAudioClockSwift`, plus the C modules `GorAVCAtomics` and `GorAVAudioClock`. Linux
+Swift 6.0.3.
