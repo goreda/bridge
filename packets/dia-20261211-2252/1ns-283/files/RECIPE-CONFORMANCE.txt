@@ -1,0 +1,14 @@
+Recipe-conformance check for 1ns-283 (rules 46, 47), run at cut 2026-12-11 22:54 +03.
+
+$ python3 tools/check-recipe-conformance.py \
+    packets/dia-20261211-2252/1ns-283/files/HUDStateModel.patched.swift,packets/dia-20261211-2252/1ns-283/files/HUDStateModel.282-baseline.swift \
+    packets/dia-20261211-2252/1ns-283/files/GRAIN-tests.swift --verbose
+
+checked: entry form: exactly one @main, nothing after the last closing brace
+checked: signature applyGrain: 4 call sites match (unlabelled)
+checked: signature numText: 2 call sites match (unlabelled) | decimals:?
+checked: failable init: no zero-argument construction of (no failable-init types in the sources)
+skipped: signature num: skipped, the name is also an enum case in the sources
+RECIPE_CONFORMANCE_OK
+
+Test file sha256 at this check: dde1279c06b25532ad53f62ec5a2ade53ed0785ae1fdd666c8ba106dce82eb1e
