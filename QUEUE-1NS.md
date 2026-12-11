@@ -1049,3 +1049,18 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **The lab also acknowledged round 266's numbers in its own entry:** G1266's label now carries "ops counted green n=9 (round 266)" beside its NOT_RUN line, so the receipt crossed back. That is an acknowledgment of the run, not of acceptance, and the desk does not read it as more.
 
 **Card state:** 1ns-261 mirrored and awaiting its run; the five held M2 cards unchanged; cut-ready rows behind them eight (B13-B20). in2 unchanged: six open, ten cut-ready.
+
+## Round 268, 2026-12-11 12:30 +03: 1ns-261 closed run-proven, and the card's prediction corrected on the record
+
+**The run came back on the same ops route as 1ns-260** (Swift 6.0.3, closure gorav `1351be55`, four modules: `GorAVCore` 22, `GorAVNativeProbeKit` 5, `GorAVSubtitles` 17, `GorAVPlaybackCore` 99), inherited via main at 12:29 (rule 28; the desk compiled nothing):
+
+- **card run: exit 0, `ALL_CHECKS_PASS n=10`**, four modules rc 0, runner build rc 0. Ten was derived before the run from ten executing checks plus the helper, and the run printed ten.
+- **base run: four modules rc 0, runner build rc 1**, first error verbatim `SEEKREPORT-tests.swift:17:15: error: cannot find 'seekReport' in scope`, **that error 20 times and no other missing symbol**; no base binary produced.
+
+**The card over-specified its prediction and this is the desk's error, written down rather than smoothed.** The packet predicted a red on four names - `SeekReport`, `SeekReturnState`, `SeekReportRefusal` and `seekReport`. The compiler named **one**: the lowercase function. The reason is in the test source: it never names a type, it compares against `.success(.unavailable)`-style literals inferred from the function's return type, so the type names cannot appear as separate missing symbols. The prediction was right about the check and wrong about the count of names, and the next card on this shape predicts the called symbol only.
+
+**The DESK-NOTE's run-status section was rewritten in place** (rule 34): the "NOT_RUN in the lab, count is 10" heading and its "Owed: a Linux run" paragraph are gone, and the file now carries zero `NOT_RUN` mentions. LEDGER row and REACH fate cell rewritten the same way.
+
+**What remains open on this row is not the run:** registration and the gor shell call site, excluded by the card and not claimed by the return.
+
+**Card state:** both PROP readings (1ns-260, 1ns-261) are closed run-proven. 1ns open: the five held M2 cards; cut-ready rows behind them eight (B13-B20). in2 unchanged: six open, ten cut-ready.
