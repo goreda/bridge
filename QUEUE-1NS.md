@@ -731,3 +731,13 @@ Ops ran the eleven mirrored returns out of band (`returns/1ns-batch-20261211-run
 **1ns-240 is the one card blocked on a file the bridge does not hold.** Its returned `AudioTrackPlan.swift` is the pinned base plus two additions; main's file at `1351be55` carries 32 lines more, and a straight swap would delete 11 lines of CONF-global-slang work. Re-cutting it needs the 1351be55 bytes of that file, which were asked for this round. The desk will not reconstruct Swift it has not seen.
 
 The pin fact and the 1351be55 re-run table are in `REACH.md` so the next reader does not rediscover them.
+
+## Round 217, 2026-12-11 04:26 +03: two more close, two re-cuts go out
+
+**Closed on the compiler's word:** 250 v2 (`n=7`, exit 0, base red because `selectForSlot` does not exist) and 251 (`n=7`, exit 0, base red on `has no member 'launchReading'` at runner `:14`). With 233 that is three of the four counted tonight.
+
+**1ns-253 v5 re-cut:** v4 does not compile and the defect is the return's own telemetry file, `ambiguous use of 'line(for:)'` at `MetalPresenterTelemetry.swift:169`, where both the non-optional overload and the optional overload containing the call are applicable to a non-optional event. The packet now carries the product with the call bound to a `String` first, which names the non-optional overload it is meant to reach; no overload was added and the two are no longer equally applicable there. `n=15` unchanged, and the wiring product is in the packet as returned.
+
+**1ns-240 v2 re-cut on `1351be55`:** the `1351be55` bytes were verified against ops's published sha256 (`e4ceeb19…`) before cutting, and the re-cut product is those bytes plus the return's `AudioTrackSelection` and `current(from:selected:)`, 21 lines added and 0 removed. The pinned cut would have deleted 11 lines of CONF-global-slang work on landing, which is why the card is re-cut rather than swapped.
+
+Both re-cuts put the product in the packet and leave the lab a runner-only return, the same shape as 250 and 233.
