@@ -1256,3 +1256,15 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **Two guards the desk wrote into it:** S15 asserts both rate readers return identical results on ten shapes, so the shared path cannot drift; and the base-red prediction is stated in rule 39's strong form - the two new functions and the two new count types where the tests name them, **and no name that already exists at the base**, so `ContainerFpsReading` or `ContainerFpsRefusal` appearing missing means the base was built wrong rather than the card.
 
 **Card state:** 1ns open are 1ns-265 and 1ns-266 (returned, runs on the ops queue), 1ns-267 (issued) plus the five held M2 cards; five closed run-proven; cut-ready rows **three** (B20-B22). in2 unchanged: 185-190 plus in2-191, nine cut-ready (192-200).
+
+## Round 286, 2026-12-11 14:36 +03: 1ns-267 is back in six minutes, and it chains from an unrun base
+
+**1ns-267 returned as G1274 at 14:27, six minutes after the 14:21 cut**, and is mirrored under `returns/1ns-267/`: archive 6,063 B sha256 `e3aade54...` recomputed from the page's own asset and matching the entry, inner `SHA256SUMS` **4 of 4 OK**, secret scan clean. The runner is the packet's own file byte for byte and the base carried is 1ns-266's returned file, as ordered.
+
+**What the desk read in it:** the two rate properties now share one private `readRate` path, so S15's anti-drift assertion holds **by construction** rather than by discipline, and the 266 body moved into that helper with its behaviour unchanged; `estimatedVfFpsReading` returns the same `ContainerFpsReading`/`ContainerFpsRefusal` types, so no second rate type exists; the count reader refuses a double as the wrong shape instead of truncating it; and **a zero rate stays `.nonPositive` while a zero count is `.count(0)`**, which is the rule the card existed to pin.
+
+**The lab named the one real risk itself, and the desk records it as a risk:** this card chains from 1ns-266's *returned* file, and 266's green has not landed - its run is still on the ops queue. So a green here would be green against a base whose own green is unproven. **The two runs are read together, 266 first, and 267 will not be closed on its own log alone.** That is the first chain on this bridge where a card's base is another card's unrun return, and it is worth naming before the ops seat runs them out of order.
+
+**Ops queue now holds three 1ns runs in a required order:** 1ns-265, then 1ns-266, then 1ns-267 (which needs 266's bytes underneath it).
+
+**Card state:** 1ns open are 1ns-265, 1ns-266 and 1ns-267, all returned, all three runs owed in that order; plus the five held M2 cards. Five closed run-proven. Cut-ready rows **three** (B20-B22). in2 unchanged: 185-190 plus in2-191, nine cut-ready, page untouched since `H-0978 | 00:27`.
