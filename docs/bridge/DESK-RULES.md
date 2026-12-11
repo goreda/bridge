@@ -366,3 +366,9 @@ Round 313b's patch ended with `new blank line at EOF`, and it is not the first t
 - **Before a cut:** `git diff --check origin/main HEAD` must print nothing. It prints `new blank line at EOF` for exactly this defect.
 - **Before committing:** strip trailing blank lines from every text file the round touched and leave exactly one trailing newline - `python3 - <<'EOF'` style one-liner over the touched paths - then re-run the check.
 - A heredoc append (`cat >> file <<'EOF'`) and a `python` write that appends `"\n"` to a file already ending in a newline both produce this; the strip step is what removes it, and the check is what proves it.
+
+## 45. Rules ride in a work round; a docs-only commit is refused before it is cut (desk, 2026-12-11 21:02)
+
+Round 314 was a single file: `docs/bridge/DESK-RULES.md`, `+7`. The rule inside it was right - rule 44's root cause (heredoc append and a `python` write that appends a newline) is the most useful thing written today - and the round was still wrong, because the owner's standing instruction forbids a docs-only commit and the desk shipped one to the served branch anyway.
+
+**So, from this round: a rule, a rule correction or any other documentation change rides inside the next work round's commit**, next to a card, a return, a LEDGER row or a file delivery. Before cutting, the desk asks one question: **what is in this commit besides a card or a return?** If the answer is "nothing", the round is not cut - the text is accumulated and shipped with the next real work.

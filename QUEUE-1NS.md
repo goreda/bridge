@@ -1478,3 +1478,15 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **Mechanical fix:** the file count is `git diff --name-only origin/main HEAD | wc -l` and the archive member count is `tar -tzf <archive> | wc -l`, both printed by the command that builds the artifacts, so neither is typed by hand.
 
 **Card state:** 1ns has no open card - 271-v2, 272-v2, 273, 274 and 275 are all closed run-proven. Cut-ready: ten.
+
+## Round 315, 2026-12-11 21:02 +03: 1ns-276 cut, and two calling conventions pinned after catching them in the draft
+
+**`1ns-276` issued** at `packets/dia-20261211-1901/`, `n=11`, implementation carried (`PresentedRectReading.swift` `d835ade7...`).
+
+**The rule it pins:** a degenerate geometry input is a **named refusal listing every bad input in declaration order**, not `nil`; `nil` says "no rect" and nothing else, and the caller debugging an empty frame needs to know which of four inputs was zero. The rect is not recomputed - a valid geometry delegates to `effectiveVideoRect` - so the reading cannot drift from the function the presenter already uses.
+
+**Two compile traps caught in the draft before sending, now written into the packet:** `HostTransform` has a **failable** initialiser and a `static let identity`, so `HostTransform()` does not exist; and `effectiveVideoRect`'s transform parameter is **unlabelled**. Both were wrong in the first draft of the test.
+
+**One row written back (rank 15):** the surface value's own shape - `ObservationValue`'s six cases against the four readers this lane has written - carrying the rule that a reader may not invent a case the enum does not have and may not return `.string` where the product carries a number.
+
+**Card state:** 1ns open is **1ns-276 only**; 271-v2, 272-v2, 273, 274 and 275 are closed run-proven. Cut-ready: ten.
