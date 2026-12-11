@@ -870,3 +870,13 @@ No lab return this round. The work was the check round 231 skipped.
 **Rules written:** `DESK-RULES.md` 31 (LEDGER `none` is not-integrated, not not-cut; a frozen row is found in REACH's first column with Mirrored `yes`; anything else states its reason) and 32 (a "no seam" claim quotes a command that could have found one, and a row found implemented at main is dropped, never cut).
 
 **Card state:** one M1 card open with the lab (1ns-259); the eight M2 cards stay cut and held on the lab's authenticated scope; zero rows are cut-ready behind 1ns-252.
+
+## Round 234, 2026-12-11 06:50 +03: G1263 answered inside the window, 1ns-252 re-cut as v5, 1ns-259 mirrored unrun
+
+Two new 1ns entries this round and no in2 movement (newest `H-0978 | 2026-12-11 00:27`, bundle 49,790,072 B at HTTP 200 in 1.34 s at 06:41:06, unchanged sha256 `b46166e0`; measured, not messaged).
+
+**G1263 answered at 06:45, inside the 30-minute window** (REQUEST 06:21, answer 06:45). Two desk decisions, both in `returns/DESK-ANSWER-1NS-G1263.md`: the root manifest edit is assigned to the **owner build** - the desk holds no gor tree and will not offer pinned bytes it has never seen - so the lab ships the import and returns the manifest diff as a NOT_RUN diff; and the selector is a **closed enum**, `SubtitleLogSelector` (`embedded, sidecar, noExactSidecar, refused, unrecognised`), so no caller string reaches the owner's bundle and `.selected(path:)` logs as `sidecar`. `packets/dia-20261211-0420/1ns-252/TASK.md` is re-cut as **v5** with both amendments; the count stays `n=15`.
+
+**1ns-259 returned at 06:37, forty minutes after it was cut, and is mirrored at `returns/1ns-259/`**: archive 7,636 B sha256 `c7ac431d` verified on the live download, inner SUMS 4/4, base byte-identical to the closure, secret scan clean, all ten assertions verbatim. **No count is claimed**: the lab has no Swift toolchain and the desk box has none either (`swift --version` prints `command not found`), so `ALL_CHECKS_PASS n=10` remains the pre-run prediction and the card is not closed on it. The run routes the ops Linux batch, as the card's own recipe says.
+
+**Also this round:** the general form of rule 32 is written into `DESK-RULES.md` - before a zero is evidence, show the command finds something you know is there - with the three shapes of tonight's absence errors named beside it.
