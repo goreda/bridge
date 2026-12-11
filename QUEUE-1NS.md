@@ -1330,3 +1330,17 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **Page state this round:** 1ns **changed** - 14,465,793 B at 16:24:07, sha256 prefix `8a61f59e`, the growth being G1278 alone. in2 unchanged: 49,790,072 B, `b46166e0`, newest `H-0978 | 00:27`, still zero occurrences of in2-191 to 194.
 
 **Card state:** 1ns open 265-270, all six returned with runs owed, now queued in order 265, 266, 267, 268, 269, 270, plus the five held M2 cards; cut-ready ten (B23-B32). in2 unchanged: 185-190 plus 191-197, cut-ready ten (198-207).
+
+## Round 297, 2026-12-11 16:37 +03: 265 and 266 run-proven and closed, and the base-red prediction corrected in the standard
+
+**Both cards closed run-proven on the ops results inherited through main at 16:34.** The desk compiled nothing and says so in every artifact.
+
+- **1ns-265**: build exit 0, run exit 0, `ALL_CHECKS_PASS n=12`; base compile rc=1, 52 error lines, first `cannot find 'currentChapter' in scope`, no binary - compile-time red.
+- **1ns-266**: build exit 0, run exit 0, `ALL_CHECKS_PASS n=13`; base compile rc=1, 82 error lines, first `cannot find 'containerFpsReading' in scope`, compile-time red.
+- Environment recorded with the results: Ubuntu 22.04, Swift 6.0.3 release, x86_64, pristine `1351be55` **129-file** closure.
+
+**The prediction was wrong in shape, and the standard moved rather than the red.** Both cards predicted a `has no member` error for their refusal members. Neither red carries one: the members arrive as **`cannot infer contextual base in reference to member`**, `positionOutsideTable` eight times rather than twice, because the compiler never resolved the base. The correct half is recorded too - the card's own reading type appears in no error line. Rule 39 in `docs/bridge/DESK-RULES.md` now says a prediction names **the diagnostic it expects, in the compiler's own words**, and a red that arrives with a different diagnostic is corrected there rather than called a bad red. The stale sentence is replaced, not left standing, in both cards' `DESK-NOTE.txt`.
+
+**Files:** `returns/DESK-1ns-265-266-run-results-20261211-1636.md` (the return), the RESULTS section appended to `returns/OPS-RUN-1ns-265-266-20261211-1625.md`, both `LEDGER-ROW` files moved to `linux-run`, two RUN rows in `REACH.md`.
+
+**Card state:** 1ns open are **267, 268, 269, 270** - returned, runs owed, in that order, with **267 chained on 266's now-measured bytes** - plus the five held M2 cards; cut-ready ten (B23-B32). in2 unchanged: 185-190 plus 191-197, cut-ready ten (198-207).
