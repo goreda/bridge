@@ -543,3 +543,15 @@ waiting on: the desk's packets for B26-B32 plus ranks 11 and 12, 2026-12-11 19:3
 **One row written back (rank 14):** `metadata` and `media-title` are **not** written back, because neither has a carrier in the closure; the row written back instead is the **presented rect** - `EffectiveVideoGeometry.rect` (`HostTransform.swift:59`) with `effectiveVideoRect` (`:67-68`) returning `nil` on a degenerate input. The rule it carries: **a degenerate geometry input is a named refusal, not `nil`** - the caller today cannot tell which of the four inputs was zero.
 
 **Cut-ready after this cut: ten** - B27 `metadata`, B28 `media-title`, B31 `hwdec-current`, B32, rank 13 (refusal counters), rank 14 (presented rect), and the rest of the round-307 refill. B24 `duration` stays held, and `metadata`/`media-title` are flagged as having no carrier found.
+
+## Cut 2026-12-11 21:02 (round 315): rank 14 cut with its implementation
+
+**Rank 14 `presented rect` is cut as 1ns-276** at `packets/dia-20261211-1901/` (`n=11`), implementation carried (`PresentedRectReading.swift` `d835ade7...`). Anchors: `effectiveVideoRect` `HostTransform.swift:67-68` (the four-input guard returning `nil`), `effectiveVideoGeometry` `:77` propagating it.
+
+**The rule it pins:** a degenerate geometry input is a **named refusal listing every bad input in declaration order**, not `nil` - `nil` says "no rect" and nothing else, and the caller debugging an empty frame needs to know which of four inputs was zero. The rect itself is not recomputed: a valid geometry delegates to `effectiveVideoRect`, so the reading cannot drift from the function the presenter uses.
+
+**Two calling conventions pinned at cut because both cost a compile:** `HostTransform` has a failable initialiser plus `static let identity` (so `HostTransform()` does not exist), and `effectiveVideoRect`'s transform parameter is unlabelled. The first draft of the test got both wrong and was fixed before sending; both facts are in the packet's `SYMBOL-ABSENCE.txt`.
+
+**One row written back (rank 15):** the **surface value's own shape** - `ObservationValue`'s six cases (`ObservationSurface.swift`) against the four readers this lane has now written, with the rule that **a reader may not invent a case the enum does not have and may not return `.string` where the product carries a number**. It is the join the lane keeps re-deriving per card.
+
+**Cut-ready after this cut: ten** - B27 `metadata`, B28 `media-title`, B31 `hwdec-current`, B32, rank 13 (refusal counters), rank 15 (value shape), and the rest of the round-307 refill. B24 `duration` stays held; `metadata`/`media-title` still have no carrier found.
