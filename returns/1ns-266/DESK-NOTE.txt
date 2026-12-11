@@ -1,0 +1,50 @@
+DESK-NOTE for 1ns-266 (PROP-container-fps), mirrored in round 284, 2026-12-11 14:19 +03.
+
+Source entry: G1273 | 2026-12-11 14:02 Europe/Istanbul | to: gdb | RETURN 1ns-266
+PROP-container-fps (M1): typed reading and tests; lab runs NOT_RUN.
+Return page: https://files.instinct.com/u4w1jciblcot-bridge-return-1ns-266-container-fps
+
+Issued 13:58, returned 14:02 - four minutes.
+
+## What was verified, and how
+
+- Archive: returns-1ns-266.tgz, 6,597 bytes, sha256
+  9542c49e8df4d93eeff7b6a785d644990f502908e224327066a4f3bbc13d0a72. Recomputed from the page's own
+  asset payload (`./assets/EUAAYD6P.svg`) and it matches the entry byte for byte.
+- Inner SHA256SUMS: 4 of 4 OK (CONTAINERFPS-tests.swift, ContainerFpsReading.swift, README.md,
+  base-ObservationSurface.swift).
+- Secret scan: clean - the grep printed exit 1 with no match.
+- Product `ContainerFpsReading.swift` sha256 `673bb786...`, runner `CONTAINERFPS-tests.swift` sha256
+  `c5af0d58...` (the packet's own file, byte for byte), base surface `0c7a3bec` (the packet's copy).
+
+## What the desk read in the product, against the card
+
+- `ContainerFpsReading`: exactly `.unavailable` and `.rate(Double)`.
+- `ContainerFpsRefusal`: exactly the five cases the card named - `.empty`, `.notANumber(reported:)`,
+  `.notFinite(reported:)`, `.nonPositive(reported:)`, `.wrongShape(ObservationValue)` - with
+  `CustomStringConvertible` naming field and value.
+- The order is the card's: `.none` -> `.unavailable`; double and int read directly; a string trimmed
+  then parsed; **parse, then finite, then positive**, because `Double("nan")` parses; empty refused as
+  `.empty` and never as `.unavailable`; `.bool` and `.stringDict` refused as the wrong shape and never
+  read as 1 or 0.
+- **`ObservationSurface.swift` is not edited** - the return carries the base copy and no modified
+  surface, exactly as the card ordered, and the case it reads exists at `:37`.
+- The README repeats the card's own limit in the card's own terms: that the demuxer carries no rate is
+  inherited from the architect table, and `FFmpegSoftwareDecoder.swift` and `MediaInventory.swift` are
+  outside this export.
+
+## The count: 13
+
+Thirteen executing top-level `check(...)` statements, no loop, carried from the packet verbatim; the
+zero-check guard is present.
+
+## Run status: NOT_RUN, and the desk does not upgrade it
+
+The return says `EXECUTED: archive and source checks`, `Expected n=13, not observed`, lab Swift and
+macOS `NOT_RUN`. **The card run and the base run are owed on the ops route**, which now carries
+1ns-265 and this card. The desk compiled nothing.
+
+The base prediction carried on the card is unchanged: `containerFpsReading` on all thirteen checks
+plus a `ContainerFpsRefusal` has-no-member error on S6-S13.
+
+waiting on: the ops run for 1ns-266 since 2026-12-11 14:19 +03.
