@@ -1,71 +1,73 @@
+English translation of the lab's original; original 8403 B, sha256 1a145178cbf292f7508e60732957d1a293c863efd4e2ab57413d64168e997b30, held outside the repo.
+
 # SCORES-1ns.md
 
-Puanlayan: 1ns. Tarih: 2026-12-11.
-Dayanak: review/PHASE-2.md, review/PHASE-3.md, review/EVIDENCE-REPORT.md (correction 03:15 dahil) ve review/designs/ altındaki dort tasarim. Baska hicbir puan kagidi okunmadi. Kendi satirim "1ns" olarak isaretli; okuyucu onu indirgeyebilir.
+Scorer: 1ns. Date: 2026-12-11.
+Basis: review/PHASE-2.md, review/PHASE-3.md, review/EVIDENCE-REPORT.md (correction 03:15 included) and the four designs under review/designs/. No other score sheet was read. My own row is marked "1ns"; the reader may discount it.
 
-## 0. Bayt karsilastirmasi (once istenen)
+## 0. Byte comparison (asked for first)
 
-- Bu sohbette gonderdigim tasarim metni: 8.009 bayt UTF-8, sha256 49e1f99f99de93a3202b8b25a2e400beb3c27e68973478b4b64dea96ab27bd79.
-- review/designs/1ns.md: 8.010 bayt, sha256 236022df6caa2f084cbbd2e338912d0fbb029cd5d889b2b890f71096cf223d9d.
-- Fark: ilk 8.009 bayt birebir ayni (cmp ile dogrulandi). Tek fark, repo kopyasinin sonunda fazladan bir satir sonu bayti (0x0A). Metnin iceriginde hicbir fark yok.
-- 1.952 bayt sorusu: 17.408 - (8.010 + 7.446) = 1.952 bayt, verilen boyutlar arasindaki aritmetik fark. Orijinal ek bende olmadigi icin farkin kaynagini veya icerigini dogrulayamiyorum.
+- The design text I sent in this conversation: 8,009 bytes UTF-8, sha256 49e1f99f99de93a3202b8b25a2e400beb3c27e68973478b4b64dea96ab27bd79.
+- review/designs/1ns.md: 8,010 bytes, sha256 236022df6caa2f084cbbd2e338912d0fbb029cd5d889b2b890f71096cf223d9d.
+- Difference: the first 8,009 bytes are identical (verified with cmp). The only difference is one extra line-ending byte (0x0A) at the end of the repository copy. There is no difference in the text's content.
+- The 1,952 byte question: 17,408 - (8,010 + 7,446) = 1,952 bytes, the arithmetic difference between the given sizes. Since I do not hold the original attachment I cannot verify the source or the content of that difference.
 
-## Olcek
+## Scale
 
-Her olcut 0-5. 0: olcutu hic karsilamaz veya kotulestirir. 1: zayif, kismi temas. 2: sinirli, onemli bosluklar. 3: karsilar, olculebilir iyilestirme ama acik risk. 4: guclu, kanita dayali iyilestirme. 5: cok guclu, olcute dogrudan cevap veren ve kanitla gerekcelendirilmis mekanizma. Puanlar tasarimin kendi metni ve kanit raporuna dayanir; hicbir tasarimin uygulanmis sonucu sayilmaz, cunku hicbiri uygulanmadi.
+Each criterion 0-5. 0: does not meet the criterion at all, or makes it worse. 1: weak, partial contact. 2: limited, significant gaps. 3: meets it, measurable improvement but an open risk. 4: strong, evidence-based improvement. 5: very strong, a mechanism that answers the criterion directly and is justified by evidence. The scores rest on the design's own text and on the evidence report; no design's implemented result is counted, because none was implemented.
 
 ## goreda
 
-- C1: 4/5. Parti derleme makbuzu (D3 adim 6) sahibi ilk derleyici olmaktan cikarir; gunluk tek paket kosusu C1'i dogrudan hedefler. Kanit: goreda D3 adim 6-7, D6; ER R2 (S4'te 4,5 gunde 6 sahip-kaniti satiri). Sinir: parti basina derleme kapasitesi olculmemis (D8 kapi 2).
-- C2: 5/5. F1-F11'in tamami kod olarak isaretli; F10'un tek metin cumlesi ve F3/F4'un bicim-metin/zorlama-kod ayrimi gerekceli. Kanit: goreda D5 tablosu ve iki gerekce; ER R3, R4.
-- C3: 5/5. Masa bir koltuk degil gorev, mimar kapi tutmaz (A12), donus kanali kisi degil dizin, sahip adimi paketlenmis. Kanit: goreda D4 "No single point"; ER H4.
-- C4: 4/5. 7 adim, 2'si sahip uzerinden; bugun 8-9 adim, 3'u sahip (ER R5). D3 tablosu her adima kanit yukluyor. Kanit: goreda D3; ER R5. 5 degil cunku adim sayisi hala in2'nin 4 adiminin ustunde.
-- C5: 4/5. Sahip gunluk tek "./build.sh --update --no-watch" ve diag bundle gonderir; tasarim acikca "gun basta bir kosu, commit basta degil" der. Kanit: goreda D3 adim 7, D4. 5 degil cunku paket icinde neye bakacagi listesi sahibe ek okuma yuku getiriyor.
-- C6: 2/5. "Ucretsiz hak yetmezse en kucuk ucretli secenek" dusunulmus (D8 kapi 2); sifir maliyet sinirinda durmuyor, olcumle karar sahibine birakilmis ama butce kisitini karsilama plani yedegi ucretli. Kanit: goreda D8 kapi 2; ER R6/C6 baglami (Codemagic kuyrugu, STATE.md:1).
-- C7: 5/5. Kayit kokten kuculur: 26 masa kurali, ~90 metin kurali, 263 KB ARCHITECT-INBOX, 810 satir LAB-BOARD ve 475 satir REACH silinir; kayit makbuzlardan betikle yazilir. Kanit: goreda D7, D2 son paragraf; ER N2, N3, N6.
+- C1: 4/5. The batch compile receipt (D3 step 6) takes the owner out of being the first compiler; the single daily packet run targets C1 directly. Evidence: goreda D3 steps 6-7, D6; ER R2 (6 owner-evidence lines in 4.5 days in S4). Limit: the compile capacity per batch is not measured (D8 gate 2).
+- C2: 5/5. All of F1-F11 is marked as code; F10's single text sentence and F3/F4's form-text/enforcement-code split are justified. Evidence: goreda D5 table and the two justifications; ER R3, R4.
+- C3: 5/5. The desk is a duty not a seat, the architect holds no gate (A12), the return channel is a directory not a person, the owner's step is batched. Evidence: goreda D4 "No single point"; ER H4.
+- C4: 4/5. 7 steps, 2 of them through the owner; today 8-9 steps, 3 through the owner (ER R5). The D3 table loads evidence onto every step. Evidence: goreda D3; ER R5. Not 5 because the step count is still above in2's 4 steps.
+- C5: 4/5. The owner sends a single "./build.sh --update --no-watch" and a diag bundle per day; the design says plainly "one run at the start of the day, not one per commit". Evidence: goreda D3 step 7, D4. Not 5 because the list of what to look at inside the packet adds reading load for the owner.
+- C6: 2/5. "If the free allowance is not enough, the smallest paid option" is considered (D8 gate 2); it does not stand on the zero-cost limit, the decision is left to the owner with a measurement but the fallback for meeting the budget limit is paid. Evidence: goreda D8 gate 2; ER R6/C6 context (Codemagic queue, STATE.md:1).
+- C7: 5/5. The record shrinks at the root: 26 desk rules, ~90 text rules, the 263 KB ARCHITECT-INBOX, the 810-line LAB-BOARD and the 475-line REACH are deleted; the record is written by a script from the receipts. Evidence: goreda D7, D2 last paragraph; ER N2, N3, N6.
 
 ## architect
 
-- C1: 4/5. Merge aninda merge sha'sinin kendi derleme makbuzu sart (D3 adim 3); sahip tek komutla tum paketi test eder, bundle her satiri "owner-tested"/"failed" yapar. Tasarim kendi olculebilir basarisizlik esigini koyar: 3 gun icinde S4 hizi asilmazsa tasarim puanlamayi kaybetmeli. Kanit: architect D3 adim 2-5, D6, D10; ER R2.
-- C2: 5/5. F1-F9 tamamen kod; F10 durum hesabi kod, onceliklendirme bilincli metin; F11 olcum oldugu icin metin, gerekceli. Kanit: architect D5; ER R3, R4.
-- C3: 5/5. Masanin 15 dakikalik saati silinir (H7), birlestirici betik herhangi bir goreda iscisinde kosar, mimar hattin disinda. Kanit: architect D4; ER H4, H7, H9.
-- C4: 4/5. Lab yazi yolu verilirse 5 adim, 1'i sahip; verilmezse 6 adim ve bir sahip aktarimi. Ikisi de bugunku 8-9'dan iyi. Kanit: architect D3; ER R5. 5 degil cunku iyi yol sahibin D8 kapi 2 kararina kosullu.
-- C5: 4/5. Sahibin gunluk maliyeti "bir komut ve bir diag bundle" olarak acikca tanimli. Kanit: architect D2 sahip rolu, D3 adim 5. 5 degil cunku labsiz yolda sahip yine dosya aktariyor (D5 F5, gecici TEXT).
-- C6: 5/5. "Yeni ucretli servis yok; CI mevcut ucretsiz katman arti in2'nin Linux derleyicisi." Dal korumasi ucretli plan gerektirirse para harcamadan merge kapisi arti gece ref denetimi. Kanit: architect D8 kapilar 1 ve 4.
-- C7: 4/5. Masa turu, betiklesen masa kurallari, buyuyen ARCHITECT-INBOX, elle tutulan REACH/LAB-BOARD/STATE silinir; bloklar tek dosyaya iner (N2 kapanir), kopruler brief'lere kuculur (N6). Kanit: architect D7; ER N2, N3, N6. 5 degil cunku goreda'nin D7 listesi kapsam olarak daha genis ve sayili.
+- C1: 4/5. At the merge, the merge sha's own compile receipt is required (D3 step 3); the owner tests the whole packet with one command and the bundle marks every line "owner-tested"/"failed". The design sets its own measurable failure threshold: if S4's rate is not passed within 3 days the design should lose the scoring. Evidence: architect D3 steps 2-5, D6, D10; ER R2.
+- C2: 5/5. F1-F9 entirely code; F10's state computation is code and the prioritisation is deliberately text; F11 is text because it is a measurement, and that is justified. Evidence: architect D5; ER R3, R4.
+- C3: 5/5. The desk's 15-minute clock is deleted (H7), the integrator script runs on any goreda worker, the architect is off the line. Evidence: architect D4; ER H4, H7, H9.
+- C4: 4/5. With a lab write path, 5 steps, 1 through the owner; without it, 6 steps and one owner hand-off. Both are better than today's 8-9. Evidence: architect D3; ER R5. Not 5 because the good path is conditional on the owner's D8 gate 2 decision.
+- C5: 4/5. The owner's daily cost is defined plainly as "one command and one diag bundle". Evidence: architect D2 owner role, D3 step 5. Not 5 because on the path without labs the owner still carries files (D5 F5, temporarily TEXT).
+- C6: 5/5. "No new paid service; CI on the existing free tier plus in2's Linux compiler." If branch protection needs a paid plan, a merge gate plus a nightly ref audit without spending money. Evidence: architect D8 gates 1 and 4.
+- C7: 4/5. The desk round, the desk rules turned into scripts, the growing ARCHITECT-INBOX, the hand-kept REACH/LAB-BOARD/STATE are deleted; the blocks fall into one file (N2 closes), the bridges shrink to briefs (N6). Evidence: architect D7; ER N2, N3, N6. Not 5 because goreda's D7 list is wider in scope and counted.
 
 ## in2
 
-- C1: 4/5. Yetkili macOS kosucu tam adayi test hedefleriyle derleyip sinar; sahip tek islemle kurar ve kart bazinda kabul makbuzu yazilir. D6 ana olcut olarak Istanbul gunu basina kabul edilmis essiz degisikligi secer. Kanit: in2 D3 adim 3-4, D6; ER R2. 5 degil cunku kosucu kapasitesi ve maliyeti olcum degil oneri (D8).
-- C2: 5/5. F1-F9, F11 kod; F10 tek K+M ve metin kismi gerekceli (belirsiz beklenen davranisi sahip tarif eder). Kanit: in2 D5; ER R3.
-- C3: 4/5. Yetkili yedek alici ve operator devralabilir; tek sureli gorev hakki suresi dolunca baskasina gecer; Mac kuyrugu dolar ise kucuk partiler. Kanit: in2 D4. 5 degil cunku tek yetkili macOS kosucu ve tek entegrator yine de belirgin darbogaz; goreda/architect kadar acik koltuk-kaldirma soz yok.
-- C4: 5/5. Dort adim, yalniz dorduncusu sahip uzerinden; her adimin kaniti tanimli. Kanit: in2 D3; ER R5.
-- C5: 4/5. Sahip tek islemle kurar ve kart davranisini sinar; paket tasimaz. D6 sahibin harcadigi dakikayi denge olcusu yapar. Kanit: in2 D3 adim 4, D2, D6.
-- C6: 4/5. "Ucretli CI acma; onayli mevcut Mac ve varsa ucretsiz kapasite; yetmiyorsa siraya al, kontrolden muaf tutma" sifir butce kisitini acikca karsilar. Kanit: in2 D8 para karari. 5 degil cunku "onayli mevcut Mac" kapasitesi raporda olculmus degil, onay gerektiriyor.
-- C7: 4/5. Elle durum tablolari, bos tur commit'leri, tekrar duyurulari ve sahibin kopyala-ilet adimi silinir; gecmis korunur. Kanit: in2 D7; ER N3, N6. 5 degil cunku liste diger iki tasarimdaki kadar sayili ve genis degil; ARCHITECT-INBOX/REACH gibi buyuk kaynaklar adiyla anilmiyor.
+- C1: 4/5. The authorised macOS runner compiles and tests the full candidate with its test targets; the owner installs in one operation and a per-card acceptance receipt is written. D6 chooses the unique accepted change per Istanbul day as the main criterion. Evidence: in2 D3 steps 3-4, D6; ER R2. Not 5 because the runner's capacity and cost are a proposal, not a measurement (D8).
+- C2: 5/5. F1-F9 and F11 code; F10 a single K+M with the text part justified (the owner describes an unclear expected behaviour). Evidence: in2 D5; ER R3.
+- C3: 4/5. An authorised backup receiver and operator can take over; a single timed task right passes to someone else when it expires; if the Mac queue fills, small batches. Evidence: in2 D4. Not 5 because a single authorised macOS runner and a single integrator are still clear bottlenecks; there is no seat-removal promise as plain as goreda's or architect's.
+- C4: 5/5. Four steps, only the fourth through the owner; each step's evidence is defined. Evidence: in2 D3; ER R5.
+- C5: 4/5. The owner installs in one operation and tests the card behaviour; carries no packet. D6 makes the owner's minutes a balance measure. Evidence: in2 D3 step 4, D2, D6.
+- C6: 4/5. "Do not open a paid CI; the approved existing Mac and free capacity where there is any; if it is not enough, queue it, do not exempt it from the check" meets the zero-budget limit plainly. Evidence: in2 D8 money decision. Not 5 because the "approved existing Mac" capacity is not measured in the report and needs approval.
+- C7: 4/5. Manual state tables, empty round commits, repeat announcements and the owner's copy-and-relay step are deleted; history is kept. Evidence: in2 D7; ER N3, N6. Not 5 because the list is not as counted and wide as in the other two designs; large sources such as ARCHITECT-INBOX and REACH are not named.
 
-## 1ns (kendi tasarimim)
+## 1ns (my own design)
 
-- C1: 3/5. Birincil olcu sahibin test ettigi degisiklik sayisi ve teslim/build/test kaniti birbirinden ayriliyor; ama tasarım derleyicinin nerede kosacagini soylemiyor, "uygun ortamda writer kontrolu" muellak. Kanit: 1ns D6, D5 F1; ER R2, F1.
-- C2: 4/5. F1-F11'in tamami kapatilmis; F5, F10, F11 KOD+METIN, metin kisimlari gerekceli. Kanit: 1ns D5; ER R3. 5 degil cunku F1 mekanizmasi ortamsiz bir sart olarak kaliyor; diger uc tasarim derleyici tarafini somutlastiriyor.
-- C3: 3/5. Writer yetkisi birden fazla kiside olabilir ve ayna betige devredilir. Ancak entegrasyon ve teslim ortak writer yolundan geciyor; bu yol kilitlenirse devralma, yetki aktarimi ve teslim kuyrugunun toparlanmasi tanimli degil. Kanit: 1ns D2, D4; ER H4.
-- C4: 4/5. 7 adim, yalniz altincisi sahip uzerinden; bugun 8-9 adim, 3'u sahip. Kanit: 1ns D3; ER R5.
-- C5: 4/5. Sahip Mac'inde tek build komutu ve urun testi; arada dosya tasimaz. Kanit: 1ns D3 adim 6, D1. 5 degil cunku sahibin gunluk maliyeti diger tasarimlardaki kadar sayiya baglanmamis.
-- C6: 3/5. Ucretli CI onkosul degil, pinli snapshot ve mevcut writer yeterli; ama CI'nin sifir-butce icinde nasil yetecegi olculmemis. Kanit: 1ns D8, D10; ER R5 (Codemagic kuyrugu).
-- C7: 4/5. Elle toplamlar, ikinci ARCHITECT-INBOX kopyasi, bos turlar ve tekrar metin kurallari silinir; sayimlar kayittan turetilir. Kanit: 1ns D7, D5 F6; ER N2, N3. 5 degil cunku silme listesi goreda ve architect kadar genis ve sayili degil.
+- C1: 3/5. The primary measure is the number of changes the owner tests, and delivery, build and test evidence are separated; but the design does not say where the compiler runs, and "a writer check in a suitable environment" stays vague. Evidence: 1ns D6, D5 F1; ER R2, F1.
+- C2: 4/5. All of F1-F11 is closed; F5, F10, F11 CODE+TEXT, the text parts justified. Evidence: 1ns D5; ER R3. Not 5 because the F1 mechanism stays a condition without an environment; the other three designs make the compiler side concrete.
+- C3: 3/5. Writer authority can be held by more than one person and the mirror is handed to a script. But integration and delivery pass through the shared writer path; if that path locks up, takeover, authority transfer and recovery of the delivery queue are not defined. Evidence: 1ns D2, D4; ER H4.
+- C4: 4/5. 7 steps, only the sixth through the owner; today 8-9 steps, 3 through the owner. Evidence: 1ns D3; ER R5.
+- C5: 4/5. On the Mac the owner does a single build command and product test; no file carrying in between. Evidence: 1ns D3 step 6, D1. Not 5 because the owner's daily cost is not tied to a number as in the other designs.
+- C6: 3/5. A paid CI is not a precondition, the pinned snapshot and the existing writer are enough; but how the CI fits inside the zero budget is not measured. Evidence: 1ns D8, D10; ER R5 (Codemagic queue).
+- C7: 4/5. Manual totals, the second ARCHITECT-INBOX copy, empty rounds and repeated text rules are deleted; the counts are derived from the record. Evidence: 1ns D7, D5 F6; ER N2, N3. Not 5 because the deletion list is not as wide and counted as goreda's and architect's.
 
-## Ozet tablo
+## Summary table
 
-| tasarim | C1 | C2 | C3 | C4 | C5 | C6 | C7 |
+| design | C1 | C2 | C3 | C4 | C5 | C6 | C7 |
 |---|---|---|---|---|---|---|---|
 | goreda | 4 | 5 | 5 | 4 | 4 | 2 | 5 |
 | architect | 4 | 5 | 5 | 4 | 4 | 5 | 4 |
 | in2 | 4 | 5 | 4 | 5 | 4 | 4 | 4 |
-| 1ns (kendim) | 3 | 4 | 3 | 4 | 4 | 3 | 4 |
+| 1ns (my own) | 3 | 4 | 3 | 4 | 4 | 3 | 4 |
 
-## Notlar
+## Notes
 
-- Hicbir tasarimin hicbir olcutte 5'i, uygulanmis ve olculmus sonuc gerektiriyorsa verilmedi; 5'ler mekanizmanin dogrudan ve gerekceli tanimina verildi.
-- goreda C6'da dusuk cunku tasarim ucretli CI secenegini acik birakiyor; review butcesi "ucretli CI yok" (PHASE-3 C6, PHASE-2 ayni satir).
-- 1ns C3'te dusuk cunku tasarim masanin saatini ve tek duraklarini diger ucu kadar acik kaldirmiyor; ozellikle ortak writer yolunun toparlanma plani eksik.
-- Bu puan kagidi bridge'e konmadi. Diger puan kagitlari okunmadi.
+- No design was given a 5 on any criterion where an implemented and measured result would be required; the 5s went to a mechanism's direct and justified definition.
+- goreda is low on C6 because the design leaves the paid CI option open; the review budget says "no paid CI" (PHASE-3 C6, the same line in PHASE-2).
+- 1ns is low on C3 because the design does not remove the desk's clock and single stops as plainly as the other end; in particular the recovery plan for the shared writer path is missing.
+- This score sheet was not placed on the bridge. The other score sheets were not read.
