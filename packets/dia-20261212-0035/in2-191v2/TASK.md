@@ -27,13 +27,15 @@ Nothing else in the file changes. 37 added lines.
 
 S10 and S11 prove the value reaches that line: the plan's `curve` equals the selected curve and its receipts carry `curve-override:hable` / `curve-override:none`.
 
+**S11 carries a spelling trap that cost this card one red run (v3, 2026-12-12 00:50).** In an optional position `.none` is `Optional.none`, not `ToneMapCurve.none`: `curveOverride: .none` means **nil**, which is policy-selection, the exact opposite of a configured `none`. The first version of this test wrote the shorthand and asserted the opposite of what it built, so the run failed at S11 while the product was correct. The test now spells `ToneMapCurve.none` and pins the trap in the same check by asserting that the shorthand is nil. **The product is unchanged** - a `ToneMapCurve?` field cannot stop a caller writing `.none`, so the card documents it instead of pretending it away.
+
 ## Tests
 
 `files/CURVE-tests.swift`, **eleven** checks executed (fourteen `check` call sites, two of them in `if`/`else` branches), no loop, run must print `ALL_CHECKS_PASS n=11`: absent → policy; empty → policy; `auto` → policy; `mobius`; `none` as a curve; every case round-trips; wrong case refused with its token; unknown token named in the refusal; whitespace trimmed; the selected curve reaches the plan receipt; a configured `none` stays `none`.
 
 ## Base
 
-`5d90e4a7` with `ToneMapSelectionRefusal` and `ToneMapCurve.select` absent. **Predicted base red, per rule 39, with the diagnostic named:** `cannot find 'ToneMapSelectionRefusal' in scope` and `type 'ToneMapCurve' has no member 'select'`. `DisplayTarget`, `ToneMapCurve`, `ColorStage` exist at the base and must not appear as missing.
+`5d90e4a7` with `ToneMapSelectionRefusal` and `ToneMapCurve.select` absent. **Base red, measured by ops 2026-12-12 00:35:** one diagnostic, `CURVE-tests.swift:17:28: type 'ToneMapCurve' has no member 'select'`. `DisplayTarget`, `ToneMapCurve` and `ColorStage` exist at the base and did not appear as missing. **This card predicted two diagnostics and got one** - the second (`cannot find 'ToneMapSelectionRefusal' in scope`) never appeared, most likely because the compiler stops at the first member error in that expression. One diagnostic is enough to prove the base does not carry the reading; the packet now expects one, not two.
 
 ## Run
 
@@ -48,6 +50,12 @@ swiftc -emit-module -emit-library -module-name GorAVPlaybackCore -o .build/libGo
 swiftc -parse-as-library -I .build -L .build -lGorAVPlaybackCore -lGorAVNativeProbeKit -lGorAVCore $XCC CURVE-tests.swift -o .build/191-tests
 LD_LIBRARY_PATH=.build ./.build/191-tests
 ```
+
+## Result, 2026-12-12 00:35 (ops)
+
+- base `daf6de8a`: **red**, one diagnostic as above.
+- patched `5f3628d8`: **`CARD_COMPILE_OK GorAVPlaybackCore ALL_CHECKS_PASS n=11`**, no diagnostics.
+- `PACKAGED: compiled, 11 checks pass`. Not `LANDED`: the patched file is not in gorav main yet.
 
 ## Definition of done
 
