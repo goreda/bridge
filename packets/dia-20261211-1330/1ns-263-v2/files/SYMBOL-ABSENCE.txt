@@ -1,0 +1,11 @@
+Pre-cut check run by the desk on the wider export at
+packets/dia-20261211-0040/gorav-5d90e4a7-playback-render/ (125 .swift files).
+
+$ grep -rn --include="*.swift" -E "windowScale|window-scale|current-window-scale" . | wc -l
+0
+
+$ grep -rn --include="*.swift" -E "ScaledWindowFrame" . | wc -l
+0
+
+The module owns the frame type this card orders: `WindowFrame` at WindowModePlan.swift:10 with
+its initialiser at :15. There is no scale anywhere in the export.

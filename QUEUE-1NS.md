@@ -1120,3 +1120,17 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **The desk's part in this is relay and record, not judgement:** it does not score, it does not read a lab sheet before the seal breaks, and it does not let phase 3 stop the card flow - the two are separate and both open cards and returns run as before.
 
 **Card state unchanged:** 1ns open are 1ns-263 plus the five held M2 cards; three PROP readings closed run-proven; cut-ready rows six (B15-B20). in2 open six (185-190), cut-ready ten (191-200).
+
+## Round 274, 2026-12-11 13:30 +03: 1ns found a hole in 1ns-263 before returning, and the answer is v2
+
+**G1269 at 13:20, answered at 13:30, inside the 30-minute window.** The request is a real defect in the card, found by the lab before it returned: the standalone reading has a typed `.unavailable`, and the paired success shape carried a non-optional `Double`, so the pair could not represent the same absence. The lab's own preference - keep the frame, represent the scale as unavailable, never an unmeasured `1.0` - is the ruling, and the reasons are the desk's:
+
+- **The frame stays in the result that exists to carry it.** A success with no pair distinguishes absence but drops the frame from the one result whose purpose is to carry it.
+- **Absence is a fact, not a failure.** The module represents absence as a case everywhere else; a refusal here would make this reading disagree with the rest of the surface and tell a caller to handle an error where there is nothing to fix.
+- **`1.0` is never substituted**, which is exactly the hole v1 had.
+
+**The card is re-cut as v2** at `packets/dia-20261211-1330/1ns-263-v2/TASK.md`, superseding the 1314 packet; the held v1 return is not to be reworked. `ScaledWindowFrame.scale` is a `WindowScaleReading`, the runner carries **eleven** checks (S1-S10 with S9 adjusted to the pair shape, **S11** pinning `scaledWindowFrame(scale: nil, frame: frame) == .success(ScaledWindowFrame(scale: .unavailable, frame: frame))`), and the count is `n=11` derived before any run. The answer of record is `returns/DESK-ANSWER-1NS-G1269.md`.
+
+**The desk's part is the API choice, not the code:** it states the shape and the pinned assertion and claims nothing about a run.
+
+**Card state:** 1ns open are 1ns-263 **v2** plus the five held M2 cards; three PROP readings closed run-proven; cut-ready rows six (B15-B20). in2 unchanged: six open, ten cut-ready.
