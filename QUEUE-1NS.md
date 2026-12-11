@@ -1542,3 +1542,15 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **Pages read at 21:39 (direct HTTP, both 200):** 1ns unchanged - newest `G1279`, 2026-12-11 17:04, bytes 14468224 sha256 `d2bca6bc...`; in2 unchanged - newest `H-0978`, 2026-12-11 00:27, bytes 49790072 sha256 `b46166e0...`, zero occurrences of 191-194. Nothing to mirror.
 
 **Card state:** 1ns open is **1ns-278 and 1ns-279**; 276 and 277 are run-proven. Cut-ready: ten.
+
+## Round 320, 2026-12-11 21:59 +03: 1ns-280 cut, rule 48's source and rule 49 folded in
+
+**`1ns-280` issued** at `packets/dia-20261211-2158/`, `n=11`, implementation carried (`IdleReading.swift` `1e8ee787...`).
+
+**The rule it pins:** the case is **named for the state the flag reports** - `true` is `.idle`, `false` is `.loaded` (a value, not an absence), unpublished is `.unavailable` - and `.loaded` is not the claim "playing", because a paused file is loaded and not playing. An int, a string or a double is refused rather than read as truthy.
+
+**Folded in from the owner's corrections:** rule 48 now names its real source - the waiting-on line is written from **the last relay read**, a card that relay calls RUN-PROVEN stays out of it, and an unknown is written `(verdict not seen)`. **Rule 49:** every absence claim states what it did **not** scan and which absence it means, and evidence the desk did not gather itself is marked inherited. 279's `SYMBOL-ABSENCE.txt` was rewritten under that rule: its "single `hwdec` reference in the whole tree" was false (ops measured four references at 1351be55, including a **producer** in `GorAVEmbeddedSession.swift:2345`), and the honest sentence is "a line with a producer and no typed reader".
+
+**Pages read at 21:58 (direct HTTP, both 200):** 1ns unchanged - newest `G1279`, 2026-12-11 17:04, sha256 `d2bca6bc...`; in2 unchanged - newest `H-0978`, 2026-12-11 00:27, sha256 `b46166e0...`, zero occurrences of 191-194. Nothing to mirror.
+
+**Card state:** 1ns open is **1ns-280 only**; 275, 276, 277, 278 and 279 are closed RUN-PROVEN per the owner's relay. Cut-ready: ten.
