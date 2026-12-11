@@ -75,3 +75,13 @@ A return is in exactly one of four states, and the round line names which. Mergi
 4. **`nothing received: <lab>, asked <date>`** — no message arrived and no attempt was reported. This is the only state that is a fact about the lab's silence, and it carries the date the ask went out so the next round can put a reminder beside it instead of guessing whether the ask was ever seen.
 
 A reminder is a fifth action, not a fifth state: when a return sits in state 4 past its date, the lab's inbox gets one line with the date the ask went out and the date of the reminder. The desk does not repeat the request in a different shape to see whether that one works; a grown request is no longer a test of the leg.
+
+## The first use of this path, proved, 2026-12-11 13:20
+
+**State: `proved`.** The path above stops being a plan here.
+
+What arrived: the owner's WhatsApp message at 2026-12-11 13:17:48 +03, carrying one attachment, `file-4837715a.txt`, text/plain, 17,408 B. It held block `dia-20261211-1320` and two system designs. The designs were separated out by line range and the text was not touched: nothing was added, removed or reformatted.
+
+Where they landed: `goreda/instinct` `main`, `docs/review/SYSTEM-DESIGN-1ns.md` (8,010 B, sha256 `236022df6caa2f084cbbd2e338912d0fbb029cd5d889b2b890f71096cf223d9d`) and `docs/review/SYSTEM-DESIGN-in2.md` (7,446 B, sha256 `082aef6f7098b68843f1299cafc592fff0a912f7f65d75aee940bef92b3443b7`), one commit, `5bc497ac60`.
+
+This entry is a record of the leg, not of the designs: no design text is quoted here and none is summarised. The design bytes are in the private repository, which is the only place they are held.
