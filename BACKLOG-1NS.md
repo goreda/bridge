@@ -171,7 +171,7 @@ The subtitle module is accounted for and cannot supply ten. The next ten come fr
 - `GorAVPlaybackCore/HostTransform.swift` - `HostTransform`, `HostTransformOutcome`, `hostTransformQuad`, `VideoRect`, `EffectiveVideoGeometry`, `effectiveVideoRect`, `effectiveVideoGeometry`. This is the geometry seam the `video-params` and `video-out-params` rows land on.
 - `GorAVPlaybackCore/FrameUniformABI.swift` - `FrameUniformABI`, `FitID`, `Lane`, `valid(_:)`, `FrameUniformConsumerError`, `PresenterUniformConsumer.Block`. The typed-ABI seam for the frame uniform family.
 - `GorAVPlaybackCore/ObservationSurface.swift` - carries `hwdec`, so it is where `PROP-hwdec` starts.
-- `GorAVMetalPresenter/core/AspectFit.swift` - `PixelRect`, `AspectFit`, `fit(drawableW:drawableH:frameW:frameH:)`, `isLetterbox`. The letterbox seam for the render-side geometry rows.
+- `GorAVMetalPresenter/core/AspectFit.swift` - `PixelRect`, `AspectFit`, `fit(drawableW:drawableH:frameW:frameH:)`, `isLetterbox`. The letterbox seam for the render-side geometry rows. **Cut only against `snapshots/main-bytes/gorav-1351be55/`, not `0c01c0c7`:** `fit` now returns `Result<AspectFit, AspectFitRefusal>` and the old shape does not compile. `MetalCheck.swift:371` is the only call site in the tree.
 - `GorAVMetalPresenter/core/RendererTargetSize.swift` - the target-size seam, 622 bytes, small enough to be a first card.
 - `GorAVMetalPresenter/core/SurfaceContract.swift` and `GorAVPlaybackCore/HUDStateModel.swift` - both carry `gamma`, so they are where the colour and gamma rows start.
 
