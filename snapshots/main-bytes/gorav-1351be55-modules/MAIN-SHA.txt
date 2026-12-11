@@ -4,22 +4,35 @@ subject: merge lane/gorav-aspectfit-refusal: AspectFit refuses a non-positive di
 commit time: 2026-12-11 03:39:22 +0300
 ref check: git ls-remote origin refs/heads/main -> 1351be55f753feff8d48f8e2cdf342325b7bd616 at 2026-12-11T04:17:32+03:00
 
-modules held here, all at that commit:
-  Sources/GorAVSubtitles        17 files   (captured 2026-12-11 04:20 +03)
-  Sources/GorAVPlaybackCore     99 files   (1 file at 04:20, the other 98 at 04:28 +03)
-  Sources/GorAVMetalPresenter   not held here; snapshots/main-bytes/gorav-0c01c0c7 carries it at the older ref
+This directory holds a dependency closure, not a fixed module list. It starts from
+Sources/GorAVPlaybackCore and walks its imports until nothing new appears, all at 1351be55:
 
-captured: 2026-12-11 04:20 +03 (GorAVSubtitles and GorAVPlaybackCore/AudioTrackPlan.swift) and
-          2026-12-11 04:28 +03 (the rest of GorAVPlaybackCore), by ops
-commands: git archive 1351be55 Sources/GorAVSubtitles | tar -x -C gorav-1351be55-modules
-          git archive 1351be55 Sources/GorAVPlaybackCore | tar -x -C gorav-1351be55-modules
-verification: every file's sha256 equals the sha256 of its blob at 1351be55, 116 of 116, 0 mismatches,
+  Sources/GorAVSubtitles        17 files  (separate capture, kept because the subtitle cards read it)
+  Sources/GorAVPlaybackCore     99 files
+  Sources/GorAVCore             22 files
+  Sources/GorAVNativeProbeKit    5 files
+  Sources/GorAVCAtomics          3 files  (gorav_atomics.c, gorav_atomics.h, module.modulemap)
+
+  146 files in total. GorAVMetalPresenter is not part of the closure and is not held here;
+  snapshots/main-bytes/gorav-0c01c0c7 carries it at the older ref.
+
+captured: 2026-12-11 04:20 +03 (GorAVSubtitles and GorAVPlaybackCore/AudioTrackPlan.swift),
+          04:28 +03 (the rest of GorAVPlaybackCore), 04:32 +03 (GorAVCore, GorAVNativeProbeKit,
+          GorAVCAtomics), by ops
+commands: git archive 1351be55 Sources/<module> | tar -x -C gorav-1351be55-modules, per module above
+verification: every file's sha256 equals the sha256 of its blob at 1351be55, 146 of 146, 0 mismatches,
               no sample and no exception; FILES.tsv carries path, bytes, sha256, git blob sha1 and ref
-              for each of the 116.
-tar: gorav-1351be55-modules.tar covers Sources/ and FILES.tsv (MAIN-SHA.txt sits outside it), 1259520 bytes,
-     sha256 c3f48a40e470b091122f02bb89f25f7b4172830a0b2fad411a7799c1cdf521ea
-supersedes: gorav-0c01c0c7 for GorAVSubtitles and GorAVPlaybackCore (that directory keeps the seam-scoped
-            captures it already holds and carries the matching superseded-by line)
-why: the 1ns cards pin 0c01c0c7, which is eight commits behind this ref; 1ns-240 had to be re-cut on
-     current AudioTrackPlan.swift, and the audio and sync cards cannot be cut at all against a module
-     we hold one file of
+              for each of the 146
+build check: the closure compiles on Linux with Swift 6.0.3, in this order, each step clean:
+              clang -c -fPIC gorav_atomics.c && ar rcs libGorAVCAtomics.a gorav_atomics.o
+              swiftc -emit-module -emit-library -module-name GorAVCore -I atomics -L atomics -lGorAVCAtomics
+              swiftc -emit-module -emit-library -module-name GorAVNativeProbeKit -I build ...
+              swiftc -emit-module -emit-library -module-name GorAVPlaybackCore -I build -I atomics ...
+              GorAVPlaybackCore links in 22 s. No platform gap: nothing in the closure needs Metal,
+              AppKit or a Darwin-only import, so the module does close off macOS for these cards.
+tar: gorav-1351be55-modules.tar covers Sources/ and FILES.tsv (MAIN-SHA.txt sits outside it), 1536000 bytes,
+     sha256 eb8da765262d0e15ff4c1faa986b906f330431e1079bfa20ef2fde310519ca90
+supersedes: gorav-0c01c0c7 for GorAVSubtitles and the GorAVPlaybackCore closure (that directory keeps the
+            seam-scoped captures it already holds and carries the matching superseded-by line)
+why: the cards pin 0c01c0c7, eight commits behind this ref; 1ns-240 needed current AudioTrackPlan.swift,
+     and the PlaybackCore cards need a module that closes rather than one file of it
