@@ -238,3 +238,10 @@ round 219 2026-12-11T01:31:48Z (UTC, host clock at commit time): base **d61fc52*
 In its place, and reproducible by the lab: `files/SYMBOL-ABSENCE.txt` in both packets carries the command and its output, and the desk re-ran it while writing it - `AudioOutputParams`, `AudioParamsRefusal`, `AudioChannelLayout`, `AVSyncReading`, `AVSyncRefusal` and `avSyncReading` each occur in 0 of the 116 captured `.swift` files at `1351be55`. The same evidence the compiler gave on 1ns-250, taken before the cut rather than after a failed run.
 
 1ns-254 and 1ns-255 are untouched; their base file compiles alone and their base runs stand as written. Open cards: 9, at the floor.
+round 220 2026-12-11T01:32:53Z (UTC, host clock at commit time): base **afe02cf**. Round 219's premise was wrong and the receipt goes back on both audio cards.
+
+The closure of `GorAVPlaybackCore` at `1351be55` closes off macOS after all: `GorAVPlaybackCore` 99 `.swift`, `GorAVCore` 22, `GorAVNativeProbeKit` 5, `GorAVSubtitles` 17, plus `GorAVCAtomics` (C source, header, modulemap) - 146 files, each sha256-checked against its blob, snapshot commit `d99339ca`, compiled and linked in about 22 seconds with no Metal, no AppKit and no Darwin-only import. `FrameUniforms` is in the module's own `RenderGraph.swift`, so "the capture stops too early" was the wrong reading.
+
+1ns-256 and 1ns-257 therefore get their base-run clause back, with the closure facts written into both cards: four module names, 146 files, and the line that a return compiling against a hand-picked pair of modules and failing is the lab's environment rather than a card defect. Against that closure the fragments are red on exactly the declared names - 256 on `AVSyncReading` and `avSyncReading`, 257 on `AudioOutputParams` and `audioOutputParams` - so both can return a counted `n=7` like any other card. `SYMBOL-ABSENCE.txt` stays in both packets as the pre-cut provenance it actually is.
+
+Open cards: 9, at the floor.
