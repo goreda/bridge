@@ -229,3 +229,9 @@ This is the third shape of one failure tonight, and the shapes are what to watch
 - `-E` with `\|` read as no seam in the closure (the pattern was the failure, not the closure).
 
 Each one produced a confident, plausible, wrong statement of absence. So the positive control is not a formality to attach to a zero: it is the difference between a measurement and a guess.
+
+## 33. The base is read at cut time, never taken from a message (goreda via main, 2026-12-11 07:04)
+
+Twice tonight a base arrived in a message and was stale before the patch was built: main moved under a round in flight, once when 238 landed and once when ops pushed a record commit at 04:03:55Z. Both times the patch happened to be disjoint and the cost was a round trip; the time it is not disjoint, the cost is a silently duplicated round.
+
+So, from the next cut on: **fetch, read `git rev-parse origin/main` yourself, and build on that sha** - it is the same API read the desk already does for the 43-file census, and it is the only base a round line may name. A sha quoted in a message is context, not a base. And before building the patch, name the commits that landed since the previous fetch and check them file by file against the patch's own file list: a disjoint answer is one line in the round message, and a collision is a report before the patch is built, never a merge discovered at apply time.
