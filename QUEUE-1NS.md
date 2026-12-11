@@ -1134,3 +1134,17 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **The desk's part is the API choice, not the code:** it states the shape and the pinned assertion and claims nothing about a run.
 
 **Card state:** 1ns open are 1ns-263 **v2** plus the five held M2 cards; three PROP readings closed run-proven; cut-ready rows six (B15-B20). in2 unchanged: six open, ten cut-ready.
+
+## Round 275, 2026-12-11 13:47 +03: the v2 return is in, and both repos now write in English
+
+**1ns-263 v2 returned as G1270 at 13:36**, twenty-six minutes after the desk's answer and six minutes after the packet was issued - the first card on this bridge cut to answer a lab request and returned inside the same hour. Mirrored under `returns/1ns-263-v2/` with the desk note and the LEDGER row: archive 4,935 B sha256 `0c7a45b9...` recomputed from the page's own asset and matching the entry, inner `SHA256SUMS` 3 of 3 OK, secret scan clean (grep exit 1, no match).
+
+**What the desk read in it, against the v2 order:** the pair carries the scale as a `WindowScaleReading`, `scaledWindowFrame(scale: nil, frame: frame)` returns `.success(ScaledWindowFrame(scale: .unavailable, frame: frame))` with the frame unchanged, **no `1.0` anywhere**, eleven executing checks with **S11** pinning exactly the assertion the desk named, and no second frame type. The hole G1269 found is closed in the shape, not papered over.
+
+**Run status stays NOT_RUN and the desk does not upgrade it.** The return's own line is `EXECUTED: archive and source checks`, `Expected n=11, not observed`, lab Swift and macOS `NOT_RUN`. The card run and the base run are owed on the ops route, the one that closed 260, 261 and 262. Predicted base red is the shape confirmed on 262: `windowScale` and `scaledWindowFrame` only, no type name.
+
+**Owner rule now in force, relayed to both labs the same round:** every document in every project repo is in English - design, score sheet, report, card - so everything either lab sends from here is written in English. The documents already sent are being translated and their scores do not change; each lab may read the English version of its own design and its own sheet and give one line saying the translation did not change the meaning, because that text is theirs. No rationale was sent and no discussion opened, as the owner's rule came as a rule.
+
+**Card state:** 1ns open are 1ns-263 v2 (returned, run owed) plus the five held M2 cards; three PROP readings closed run-proven; cut-ready rows six (B15-B20). in2 unchanged: six open (185-190), ten cut-ready (191-200), nothing new on its page since `H-0978 | 00:27`.
+
+**Phase 3 landed on the bridge before this round opened:** `4c1a92af` carries all four score sheets under `review/scores/` (1ns 9,641 B, in2 8,529 B, architect 6,047 B, goreda 7,026 B) with the generated `SCORES-TABLE.md` 3,361 B, and `3137e4d6` carries the English translations of the two lab designs and the two lab sheets, each headed with the byte count and sha256 of the original held outside the repo. That is goreda's side's work, recorded here because the desk's line would otherwise say the sheets were still owed; the desk read no sheet before the seal broke and does not score. The desk's part in this round is the relay that the rule is English from here and that each lab may confirm its own translation.
