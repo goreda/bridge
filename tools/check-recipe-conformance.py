@@ -97,7 +97,7 @@ def main(argv):
     src_paths, test_path = expand(args[0]), args[1]
     srcs = [(p, sig.strip_noise(open(p).read())) for p in src_paths]
     test = sig.strip_noise(open(test_path).read())
-    mismatches, checked = [], []
+    mismatches, checked, skipped = [], [], []
 
     problems = entry_form(test)
     if problems:
@@ -106,14 +106,27 @@ def main(argv):
     else:
         checked.append('entry form: exactly one @main, nothing after the last closing brace')
 
+    # An identifier that is both a function and an enum case with an associated value cannot be
+    # told apart by name, so it is reported and skipped rather than guessed at in either direction.
+    case_names = set()
+    for path, text in srcs:
+        for m in re.finditer(r'\bcase\s+([A-Za-z_][A-Za-z0-9_]*)\s*\(', text):
+            case_names.add(m.group(1))
+
     funcs = []
     for path, text in srcs:
         for m in re.finditer(r'\bfunc\s+([A-Za-z_][A-Za-z0-9_]*)\s*(?:<[^>]*>)?\s*\(', text):
             name = m.group(1)
             if name in ('main', 'check') or name in funcs:
                 continue
-            if sig.call_sites(test, name):
-                funcs.append(name)
+            if not sig.call_sites(test, name):
+                continue
+            if name in case_names:
+                line = ('signature %s: skipped, the name is also an enum case in the sources' % name)
+                if line not in skipped:
+                    skipped.append(line)
+                continue
+            funcs.append(name)
     for func in funcs:
         decl, where = None, None
         for path, text in srcs:
@@ -147,6 +160,8 @@ def main(argv):
     if verbose:
         for line in checked:
             print('checked: ' + line)
+        for line in skipped:
+            print('skipped: ' + line)
     for line in mismatches:
         print('MISMATCH ' + line)
     print('RECIPE_CONFORMANCE_MISMATCH' if mismatches else 'RECIPE_CONFORMANCE_OK')

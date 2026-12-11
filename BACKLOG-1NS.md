@@ -595,3 +595,15 @@ waiting on: the desk's packets for B26-B32 plus ranks 11 and 12, 2026-12-11 19:3
 **Row written back (rank 18):** `width` (`ObservationSurface.swift:33`) - a coded width of **zero or below is refused rather than reported**, and `.unavailable` means "no video stream yet", never "width unknown, assume zero"; the card states why it is not merged with `height` (`:34`) rather than cutting them as one reader that reports one and guesses the other.
 
 **Cut-ready after this cut: ten** - B28 `metadata`, B29 `media-title`, B30 `width`, B31 `height`, rank 13 (refusal counters), rank 17 (volume), rank 18 (width, once B30 is cut), and the rest of the round-307 refill. B24 `duration` stays held; `metadata`/`media-title` still have no carrier found.
+
+## Cut 2026-12-11 22:10 (round 321): the first call-site card, and the finding behind it
+
+**The finding, measured:** the six readers cut tonight (275 to 280) have **no call site anywhere in the closure**. `effectiveVideoRect`/`effectiveVideoGeometry` return zero hits outside their own file, and `hwdec`/`idleActive` appear only as declarations. Six green cards, zero product change: a reader that nothing calls is a file, not a fix.
+
+**So 1ns-281 is cut as a call site, not a reader** (`packets/dia-20261211-2209/`, `n=11`). It modifies the product file `Sources/GorAVPlaybackCore/HUDStateModel.swift` (base `56cab7c3...`): the peak cell at **:165** stops fabricating a zero for an unmeasured peak, and the HUD's HDR line at **:449** prints `peak: n/a nit` instead of `peak: 0 nit`. The model already carries the right cell (`.optNum`, used at :197 for `hint_value`), so nothing new is invented. Acceptance is the call site: `call site: HUDStateModel.swift:165 (producer) and :449 (consumer)`, not `NOT_RUN (macOS)`.
+
+**LEDGER wording changed from this round:** `NOT_RUN (macOS)` becomes **`no call site yet (reader not in product tree)`** for a reader with no caller, and a card that changes a product line carries `call site: <file>:<line> (producer) and :<line> (consumer)`. "Did not run" and "does not exist" are not the same sentence.
+
+**Row written back (rank 19):** the rest of the photon section - every field in `applyPhoton` still passes `fallback: 0` and the display reads them through `n(...)` with a default of zero, so the whole panel reports measured zeros for unmeasured fields. One card, one field family, same pattern as 281.
+
+**Cut-ready after this cut: ten** - B28 `metadata`, B29 `media-title`, B30 `width`, B31 `height`, rank 13 (refusal counters), rank 17 (volume), rank 19 (the photon panel), and the rest. B24 `duration` stays held; `metadata`/`media-title` still have no carrier found.

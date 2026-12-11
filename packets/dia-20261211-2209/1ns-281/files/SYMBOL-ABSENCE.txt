@@ -1,0 +1,37 @@
+Pre-cut check run by the desk on the pinned closure the desk holds at
+snapshots/main-bytes/gorav-1351be55-modules/ (143 .swift files under Sources/, gorav 1351be55).
+
+**Measured over:** those 143 files, and nothing else.
+**NOT measured:** `Sources/GorAVEmbeddedShell` (which carries `GorAVEmbeddedSession.swift`), the Metal
+presenter, the test targets, and every other file of the gorav tree the desk does not hold.
+
+## Why this card is a call site and not a reader
+
+$ grep -rn --include="*.swift" "effectiveVideoRect\|effectiveVideoGeometry" Sources/ | grep -v HostTransform.swift | wc -l
+0
+$ grep -rn --include="*.swift" -i "hwdec" Sources/ | wc -l
+1        (the declaration only)
+$ grep -rn --include="*.swift" "idleActive" Sources/ | wc -l
+1        (the declaration only)
+
+So 275, 276, 279 and 280 have **no call site** anywhere in the closure: their readers are real and nothing
+calls them. This card is the first one whose change lands in a product line that is already wired.
+
+## The call site this card changes, read at the pinned base
+
+$ grep -n 'hdr_peak' Sources/GorAVPlaybackCore/HUDStateModel.swift
+165:            "hdr_peak": .num(num("photon.hdr_peak", s["hdr_peak_str"], 0, 100000, 0)!),
+449:                Int(floor(n(pst, "hdr_peak"))), n(pst, "hdr_vel"),
+
+:165 is the **producer** (a sample without the field becomes the number 0) and :449 is the **consumer**
+(the HDR line prints it as `peak: 0 nit`). One line each, both in the file that ships.
+
+$ grep -n 'optNum' Sources/GorAVPlaybackCore/HUDStateModel.swift
+122:        case optNum(Double?)
+197:            "hint_value": .optNum(num("grain.hint_value", s["hint_value_str"], 0, 100, nil)),
+381:        guard case .optNum(let v)? = state?[key] else { return def }
+
+The model already has the cell for "no number" and already uses it one field away, so this card invents no
+vocabulary: it moves one field onto the pattern that is already there.
+
+Reference file sha: HUDStateModel.swift 56cab7c372f9077382f3f5440b3f63673274d21ae0cad1c47750b7e3214d8a04.

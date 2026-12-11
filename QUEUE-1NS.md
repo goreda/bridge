@@ -1554,3 +1554,15 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **Pages read at 21:58 (direct HTTP, both 200):** 1ns unchanged - newest `G1279`, 2026-12-11 17:04, sha256 `d2bca6bc...`; in2 unchanged - newest `H-0978`, 2026-12-11 00:27, sha256 `b46166e0...`, zero occurrences of 191-194. Nothing to mirror.
 
 **Card state:** 1ns open is **1ns-280 only**; 275, 276, 277, 278 and 279 are closed RUN-PROVEN per the owner's relay. Cut-ready: ten.
+
+## Round 321, 2026-12-11 22:10 +03: the first call-site card, and the finding that forced it
+
+**The owner's measurement stands and it is the finding of the night:** all six readers cut tonight (275 to 280) are absent from gorav main and from the delivery tree. The desk measured the same thing inside its own closure - `effectiveVideoRect` and `effectiveVideoGeometry` have **no call sites**, `hwdec` and `idleActive` exist only as declarations - so the cards were green and the product was unchanged. A reader nothing calls is a file, not a fix.
+
+**`1ns-281` is cut as a call site** at `packets/dia-20261211-2209/`, `n=11`: it patches the product file `Sources/GorAVPlaybackCore/HUDStateModel.swift` (base `56cab7c3...`) so the peak cell at **:165** stops turning an unmeasured peak into the number 0 and the HUD's HDR line at **:449** prints `peak: n/a nit` instead of `peak: 0 nit`. The model already has the `.optNum` cell for "no number" (:197 uses it for `hint_value`), so the change invents nothing. **Acceptance is the call site**, and the LEDGER line says `call site: HUDStateModel.swift:165 (producer) and :449 (consumer)`.
+
+**LEDGER wording, from this round:** `NOT_RUN (macOS)` becomes `no call site yet (reader not in product tree)` for a reader with no caller. "Did not run" and "does not exist" are different sentences.
+
+**Also fixed in the conformance script:** an identifier that is both a method and an enum case (`num` in this file) cannot be told apart by name, so it is now **reported as skipped** rather than guessed at - the previous version printed a false MISMATCH on a correct packet.
+
+**Card state:** 1ns open is **1ns-281 only**; 275 to 280 closed RUN-PROVEN per the owner's relay. Cut-ready: ten.

@@ -1,0 +1,14 @@
+Recipe-conformance check for 1ns-281 (rules 46, 47), run at cut 2026-12-11 22:10 +03.
+
+$ python3 tools/check-recipe-conformance.py \
+    packets/dia-20261211-2209/1ns-281/files/HUDStateModel.patched.swift,packets/dia-20261211-2209/1ns-281/files/HUDStateModel.swift \
+    packets/dia-20261211-2209/1ns-281/files/HUD-tests.swift --verbose
+
+checked: entry form: exactly one @main, nothing after the last closing brace
+checked: signature applyPhoton: 6 call sites match (unlabelled)
+checked: signature peakText: 6 call sites match (unlabelled)
+checked: failable init: no zero-argument construction of (no failable-init types in the sources)
+skipped: signature num: skipped, the name is also an enum case in the sources
+RECIPE_CONFORMANCE_OK
+
+Test file sha256 at this check: aedadb81ac397ecf506bef283ebd5f4033bc36bfedc83d2229aad98b5d9d93c3

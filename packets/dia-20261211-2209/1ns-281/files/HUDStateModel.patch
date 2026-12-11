@@ -1,0 +1,43 @@
+--- a/Sources/GorAVPlaybackCore/HUDStateModel.swift
++++ b/Sources/GorAVPlaybackCore/HUDStateModel.swift
+@@ -162,7 +162,7 @@
+             "scene_has_feed": .bool(s["scene_has_feed_str"] == "true"),
+             "is_hdr": .bool(s["is_hdr_str"] == "true"),
+             "is_live": .bool(s["is_live_str"] == "true"),
+-            "hdr_peak": .num(num("photon.hdr_peak", s["hdr_peak_str"], 0, 100000, 0)!),
++            "hdr_peak": .optNum(num("photon.hdr_peak", s["hdr_peak_str"], 0, 100000, nil)),
+             "hdr_vel": .num(num("photon.hdr_vel", s["hdr_vel_str"], -5000, 5000, 0)!),
+             "hdr_avg": .num(num("photon.hdr_avg", s["hdr_avg_str"], 0, 1, 0)!),
+             "hdr_drive": .num(num("photon.hdr_drive", s["hdr_drive_str"], 0, 1, 0)!),
+@@ -381,6 +381,16 @@
+         guard case .num(let v)? = state?[key] else { return def }
+         return v
+     }
++    /// The photon peak as the HUD shows it: the measured number, or `n/a` when the model has none.
++    ///
++    /// A peak that was never measured is not a peak of zero, so the absent cell renders `n/a`. A
++    /// `.num` cell in this slot means the producer did not mark the value as a peak at all, and it
++    /// renders `n/a` too rather than being read as one.
++    public static func peakText(_ cell: AnyValue?) -> String {
++        guard case .optNum(let v)? = cell, let v, v.isFinite else { return "n/a" }
++        return String(Int(floor(v)))
++    }
++
+     private func on(_ state: [String: AnyValue]?, _ key: String) -> Double? {
+         guard case .optNum(let v)? = state?[key] else { return nil }
+         return v
+@@ -441,12 +451,12 @@
+             let pq = n(pst, "hdr_pq")
+             let zone = pq < n(pst, "hdr_dark_thresh") ? "dark" : (pq > n(pst, "hdr_bright_thresh") ? "bright" : "mid")
+             photonInfo = String(format:
+-                "phot%@ hdr%@\n" + I + "peak: %d nit   vel: %+.1f nit/s\n"
++                "phot%@ hdr%@\n" + I + "peak: %@ nit   vel: %+.1f nit/s\n"
+                 + I + "avg-pq: %.4f   hybrid: %.4f\n"
+                 + I + "contrast ∂: %.4f   cut@: %.4f\n"
+                 + I + "scene: %@   ring: %.1f (lvl %.2f)",
+                 photonStatus, b(pst, "is_live") ? "  live" : "",
+-                Int(floor(n(pst, "hdr_peak"))), n(pst, "hdr_vel"),
++                HUDStateModel.peakText(pst["hdr_peak"]), n(pst, "hdr_vel"),
+                 n(pst, "hdr_avg"), n(pst, "hdr_drive"), n(pst, "hdr_contrast"), n(pst, "hdr_cut_thr"),
+                 zone, n(pst, "ring"), n(pst, "rlevel"))
+             photonKnown = PHOTON_TOTAL

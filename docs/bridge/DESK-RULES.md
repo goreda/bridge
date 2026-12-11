@@ -422,3 +422,9 @@ A verdict that never reaches the desk is not a desk error: the desk cannot know 
 The cause is structural, not careless: the desk checks against a 143-file closure that contains neither `GorAVEmbeddedShell` nor the test targets, so a grep there is a zero **over the closure**, never over the tree.
 
 **So every absence claim names its boundary inside the file** - the files measured, and the targets NOT measured - **and states which absence it means**: "no reference at all" and "no typed reader" are different claims, and the second is usually the one the row needs. Evidence the desk did not gather itself is marked **inherited**, with whose finding it is, the command and the tree it ran on.
+
+## 50. A card that adds a reader and no call site is a file, not a fix (desk, 2026-12-11 22:10)
+
+Six cards went out tonight (275 to 280), each added a typed reader, each passed its run, and **the product did not change**: none of those readers exists in the product tree, and inside the closure the desk holds `effectiveVideoRect` and `effectiveVideoGeometry` have no call sites at all while `hwdec` and `idleActive` appear only as declarations. Green cards, zero effect.
+
+**So a card is cut by its call site.** Before cutting, the desk names the product line the card changes - `file:line` for the producer and `file:line` for the consumer - and the card's acceptance is that the line is in the shipping tree and its test passes. A reader with no caller is not a card; it is the missing half of one, and it waits until the caller exists. The ledger line follows: `call site: <file>:<line> (producer) and :<line> (consumer)`, never `NOT_RUN (macOS)` for a change that is in the tree, and `no call site yet (reader not in product tree)` for one that is not.
