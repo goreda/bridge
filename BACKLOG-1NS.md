@@ -613,3 +613,15 @@ waiting on: the desk's packets for B26-B32 plus ranks 11 and 12, 2026-12-11 19:3
 `1ns-281` closed green with `call site: HUDStateModel.swift:165 (producer) and :454/:459 (consumer)`: the HUD's photon peak now renders `n/a` when nothing measured it instead of `0 nit`. Ops compiled the patched product file before the round was cut (module rc 0, test compile rc 0, `ALL_CHECKS_PASS n=11`).
 
 **This is the shape the next cards take.** Rank 19 (the rest of the photon panel) is the top candidate because it is the same file, the same pattern and the same call site family; the rows that add a reader with no caller stay on the list but are not cut until a caller exists.
+
+## Cut 2026-12-11 22:38 (round 323): rank 19 cut, compile-checked before the cut
+
+**1ns-282 is cut** at `packets/dia-20261211-2233/` (`n=11`), the same call-site family as 281: ten cells in `applyPhoton` stop fabricating zeros and the HDR zone stops being guessed from missing numbers. Base is gorav `1351be55` **with 1ns-281 applied** (`3cf3fec2…`), because 282 sits on top of it.
+
+**Ops compiled it green before the cut** - `GorAVCore` rc 0, `GorAVNativeProbeKit` rc 0, `GorAVPlaybackCore` rc 0, test compile rc 0, `ALL_CHECKS_PASS n=11`, patched `d3328a0d…` confirmed. That check earned its place twice tonight: it caught an optional that was not unwrapped in 321, and the desk caught a doubled backslash in a format string here before it ever shipped.
+
+**The rule it pins:** a number the model does not have is not zero, and a zone guessed from a missing number is not a zone - absent renders `n/a`, the zone is `unknown` unless the value and both thresholds are there, and a measured zero still renders `0.00`.
+
+**Row written back (rank 20):** the same pattern in the **grain** section (`applyGrain`), where `size_base`, `amount`, `fps`, `hue` and `source_h` still pass `fallback: 0` and the grain line prints `base size: 0.00` for a panel that measured nothing.
+
+**Cut-ready after this cut: ten** - B28 `metadata`, B29 `media-title`, B30 `width`, B31 `height`, rank 13 (refusal counters), rank 17 (volume), rank 20 (grain panel), and the rest. B24 `duration` stays held; `metadata`/`media-title` still have no carrier found.

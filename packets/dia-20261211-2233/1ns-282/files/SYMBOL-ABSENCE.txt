@@ -1,0 +1,26 @@
+Pre-cut check run by the desk on the pinned closure the desk holds at
+snapshots/main-bytes/gorav-1351be55-modules/ (143 .swift files under Sources/, gorav 1351be55).
+
+**Measured over:** those 143 files, and nothing else.
+**NOT measured:** `Sources/GorAVEmbeddedShell` (which carries `GorAVEmbeddedSession.swift`), the Metal
+presenter, the test targets, and every other file of the gorav tree the desk does not hold.
+
+## The call site, read at the 281 baseline
+
+$ grep -n 'hdr_vel\|hdr_avg\|hdr_drive\|hdr_contrast\|hdr_cut_thr\|hdr_pq\|hdr_dark_thresh\|hdr_bright_thresh\|"ring"\|"rlevel"' Sources/GorAVPlaybackCore/HUDStateModel.swift
+165-183: the ten cells, each `.num(num(..., fallback: 0)!)` at the baseline
+
+$ grep -n 'let zone = pq <' Sources/GorAVPlaybackCore/HUDStateModel.swift
+472:            let zone = pq < n(pst, "hdr_dark_thresh") ? "dark" : (pq > n(pst, "hdr_bright_thresh") ? "bright" : "mid")
+
+$ grep -n 'avg-pq' Sources/GorAVPlaybackCore/HUDStateModel.swift
+445:                + I + "avg-pq: %.4f   hybrid: %.4f\n"
+
+Producer and consumer are both in the shipping file: the cells at the `applyPhoton` table, the display at the
+HDR line. After the patch the consumer arguments sit at `:480-483`.
+
+Signatures the tests depend on, read at cut and checked by print (rules 46, 47): `applyPhoton` takes one
+unlabelled argument, `numText` takes `_ cell:` and a defaulted `decimals:`, `hdrZone` takes one unlabelled
+argument, and `HUDSubsystemSample(fields:)` is the public constructor.
+
+Reference file sha: HUDStateModel.swift at the 281 baseline 3cf3fec2190120059f121091790b2b724994d0388561bb63e25962a98d1b31ae.
