@@ -489,3 +489,29 @@ served tree. Measured against the tree at the release tip:
   deliberately excludes, present in the root copy and absent from the prefix copy. The page loads the
   prefix copy, which is the one the chip test ran on; whether the root copy is reachable at a URL the app
   requests is a question for the served output, not for this tree.
+
+## What the middots deploy actually serves, measured on the live host
+
+Before the deploy, read from the served bytes at 2026-12-11 05:20 rather than from the repo:
+
+- `middots.com` and `www.middots.com` both serve `/admin-transcribe-surface.js` as 43,696 B, sha256
+  `4b2e4523…`, which is the root file's bytes and not the committed `dist/` copy (`17817c86…`).
+- The entry pin today is `/20261210-mailing-middots-r1/app.js?v=20261210-mailing-middots-r1`.
+- `dist/index.html`, `test/check-gate.mjs`, `build-pages.sh` and `MERGE-NOTES.md` all return 404 on the
+  live host, although all four exist in the repo.
+
+So the published artefact is a build produced at deploy time from the root through the allowlist, and the
+committed `dist/` is not what a visitor gets: a committed dist that disagrees with the root is cosmetic,
+and any future claim about live bytes has to come from the served host.
+
+That makes the served change of release `343aa53d` three things, not one: the new prefix at 261 files,
+the `/index.html` entry pin, and `/admin-transcribe-surface.js` at the root path moving
+43,696 B `4b2e4523…` to 45,310 B `1c789ed6…`. The root move is the same clamp the prefix got (+1,614 B);
+the `silent_audio` line is already live at the root path from an earlier deploy and stays there, which is
+why the root diff is 26 clamp lines and nothing else. The page never requests that root path (the prefix
+`app.js` imports `transcribe-mount.js` relatively and that imports the surface relatively), but the
+published `/capture-harness` page does load it, so the root file is live and does change.
+
+Post-deploy read, on both hosts: the entry pin names `20261211-capture-chip-r1`; `/admin-transcribe-surface.js`
+is 45,310 B `1c789ed6…` with the `silent_audio` branch still present; and the diff against the baseline
+saved from this read is 26 clamp lines and nothing else.
