@@ -531,3 +531,15 @@ waiting on: the desk's packets for B26-B32 plus ranks 11 and 12, 2026-12-11 19:3
 **One row written back (rank 13):** the pump's **two refusal counters** as one typed report - `PumpStats.fencedShows` (`PlaybackCore.swift:492`, shows refused by the sink at the close fence) and `PumpStats.seekStalePulls` (`:495`, pulls fenced by the post-await and after-wait provenance checks), with `starveWaits` (`:504`) named as the third. The rule the row carries: **a fenced show is not a dropped frame and a stale pull is not a starve** - three counters, three names, one report, and none of them may be summed into a single "failures" number.
 
 **Cut-ready after this cut: ten** - B27 `metadata`, B28 `media-title`, B29 `width`, B30 `height`, B31 `hwdec-current`, B32, rank 13 (refusal counters), and the rows counted from the round-307 refill. B24 `duration` stays held on a carrier that does not exist.
+
+## Cut 2026-12-11 20:44 (round 313): ranks 8 and 9 merged and cut, one row written back
+
+**B29 `width` and B30 `height` are cut as 1ns-275** at `packets/dia-20261211-1843/` (`n=11`), merged because they are one seam: `EffectiveVideoGeometry` (`HostTransform.swift:56-60`) holds `frameWidth` and `frameHeight` side by side with the drawable size, and the surface cases are `ObservationSurface.swift:33-34`. Implementation carried (`PresentedSizeReading.swift` `2452e736...`).
+
+**The rule it pins:** the presented size is **not** the coded size and not the drawable size beside it; absent before the first presented frame is `.unavailable`; half a geometry is refused rather than half-published, and a non-positive member is refused because a zero-sized frame is a frame nobody drew.
+
+**A card defect caught before sending, recorded because it is the class we keep hitting:** the first draft of `SIZE-tests.swift` built its fixture with `HostTransform()`, and `HostTransform` has a **failable** initialiser plus `static let identity` - so the test would not have compiled. It was caught by reading the type before the packet was sent, and the test now uses `.identity`.
+
+**One row written back (rank 14):** `metadata` and `media-title` are **not** written back, because neither has a carrier in the closure; the row written back instead is the **presented rect** - `EffectiveVideoGeometry.rect` (`HostTransform.swift:59`) with `effectiveVideoRect` (`:67-68`) returning `nil` on a degenerate input. The rule it carries: **a degenerate geometry input is a named refusal, not `nil`** - the caller today cannot tell which of the four inputs was zero.
+
+**Cut-ready after this cut: ten** - B27 `metadata`, B28 `media-title`, B31 `hwdec-current`, B32, rank 13 (refusal counters), rank 14 (presented rect), and the rest of the round-307 refill. B24 `duration` stays held, and `metadata`/`media-title` are flagged as having no carrier found.
