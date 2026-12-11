@@ -108,8 +108,22 @@ def declaration(src, func):
     args, _ = paren_args(src, m.start())
     labels = []
     for a in split_top(args):
-        labels.append(label_of(a))
+        lab = label_of(a)
+        # a parameter with a default value may be omitted at the call site
+        if '=' in a[top_level_colon(a) + 1:]:
+            lab = lab + '?'
+        labels.append(lab)
     return labels
+
+
+def labels_match(decl, labels):
+    """True when the call passes the declaration's labels, omitting only trailing defaults."""
+    if len(labels) > len(decl):
+        return False
+    for want, got in zip(decl[:len(labels)], labels):
+        if want.rstrip('?') != got:
+            return False
+    return all(d.endswith('?') for d in decl[len(labels):])
 
 
 def call_sites(src, func):
@@ -155,7 +169,7 @@ def main():
         sites = call_sites(test, func)
         print('%s call sites in %s: %d' % (func, test_path, len(sites)))
         for line, labels in sites:
-            ok = labels == decl
+            ok = labels_match(decl, labels)
             ok_all = ok_all and ok
             print('    line %-4d %s | %s' % (line, ' | '.join(labels), 'OK' if ok else 'MISMATCH'))
         print('')

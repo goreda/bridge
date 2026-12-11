@@ -139,7 +139,7 @@ def main(argv):
                               % (func, ', '.join(src_paths)))
             continue
         sites = sig.call_sites(test, func)
-        bad = [(line, labels) for line, labels in sites if labels != decl]
+        bad = [(line, labels) for line, labels in sites if not sig.labels_match(decl, labels)]
         if bad:
             for line, labels in bad:
                 mismatches.append('signature %s: line %d passes %s, declared %s'
