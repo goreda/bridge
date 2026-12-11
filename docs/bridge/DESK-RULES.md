@@ -251,3 +251,18 @@ The sweep is part of the fix, not the extra mile: after rewriting the sentence, 
 Until someone reads the worker's build list on the Cloudflare side: **no push to any branch a Workers Build could target at root `transcribe/engine`, which in practice means middots `main`.** Lane branches are unaffected and are where the work goes.
 
 The constraint stands on a refusal, not on a measurement, and that is worth recording: a credentialed read of the worker's build list was offered on 2026-12-11 and declined, because there is no live grant for it on this side, so nobody has looked. It is not lifted by a later push going green, by a quiet week, or by the header comment being edited; it is lifted by the build list being read.
+
+## 36. A hash matching is not evidence that a file exists (goreda via main, 2026-12-11 08:12)
+
+A hash matching is not evidence that a file exists. Pin verification also measures path existence; where it does not, nothing is called verified.
+
+Two measurements behind it, both taken on `goreda/kni` at main `970c1b4e` on 2026-12-11 and both reproduced from blob bytes:
+
+- `docs/evidence/2026-10-13-engine-diff-run/PINS.md`: **6 of the 7 filed pins match the files they name exactly.** Matching: `build2.py` `d48db274`, `diff-changed-glyphs.tsv` `8aaa9877`, `diff-final-font-iou.tsv` `339a896d`, `diff-metrics.tsv` `b2d3d035`, `diff-summary.json` `e63ec200`, `run_diff.py` `de765a26`. The one real mismatch is `FINDINGS.md`, blob `51bf20559e63` at 3,331 bytes against the pinned `8434a1882eb5`.
+- `kni-kit/out8-runkit-v2/SHASUMS.txt`: **1,383 data lines, 1,381 paths present, 2 absent, 1,262 hashes equal, 119 different, 0 unmeasurable.** The two absent paths are `./engine/engine/engine-run-mode.patch` and `./engine/pipeline/src/rounding_reconcile.rs`, and neither exists anywhere in the repository by that name.
+
+**Method, because the rule is only worth what its repeatability is worth:** the clone is at the tip, every hash is computed from git blob bytes via `git cat-file`, and the repository carries no `.gitattributes`, so no eol filter sits between the bytes and the hash. Any later reading of these numbers has to say which bytes it hashed.
+
+**And the caveat that produced the wrong version of this record:** content read as text over HTTP can arrive with a trailing newline appended, which makes every file look changed. The signature is a uniform one-byte excess across files that have nothing to do with each other: the first version of this measurement reported "zero of seven match" while every value it gave for the files was exactly one byte larger than the blob. Seven files growing by one byte for seven different reasons is not a thing; one reading path adding a byte to all seven is. `PINS-AUDIT.md` and the SHASUMS audit on kni are being corrected with the blob method.
+
+So the rule cuts both ways. A pin set that matches nothing is not yet evidence that the pins are stale, and a manifest whose paths all resolve is not yet evidence that its hashes describe today's tree. Count the paths and count the hashes separately, and name the bytes.
