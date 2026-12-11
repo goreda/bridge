@@ -1,17 +1,33 @@
 Pre-cut check run by the desk on the pinned closure the desk holds at
 snapshots/main-bytes/gorav-1351be55-modules/ (143 .swift files under Sources/, gorav 1351be55).
 
+**Measured over:** those 143 files, and nothing else.
+**NOT measured:** `Sources/GorAVEmbeddedShell` (which carries `GorAVEmbeddedSession.swift`), the test targets
+(`e1-shapes-tests`, `observation-tests`), and every other file of the gorav tree the desk does not hold.
+A zero below is a zero **over the closure**, never over the tree.
+
 $ grep -rn --include="*.swift" -E "HardwareDecodeReading|readHardwareDecode|HardwareDecodeState|HardwareDecodeRefusal" . | wc -l
 0
-
-$ grep -n "hwdecCurrent" Sources/GorAVPlaybackCore/ObservationSurface.swift
-41:    case hwdecCurrent = "hwdec-current"
 
 $ grep -rn --include="*.swift" "hwdec" Sources/ | wc -l
 1
 
-The case is declared at :41 and nothing in the closure reads it: the single `hwdec` reference in the whole
-tree is the declaration itself. So the row is not already implemented.
+$ grep -n "hwdecCurrent" Sources/GorAVPlaybackCore/ObservationSurface.swift
+41:    case hwdecCurrent = "hwdec-current"
+
+**What the desk can claim:** no typed reader for this property exists in the closure - the only `hwdec`
+reference inside it is the declaration itself.
+
+**What the desk cannot claim, and does not:** that nothing in the tree references the property. Corrected in
+the round after the cut, after ops measured the full tree: **inherited, not measured by the desk** - at
+gorav 1351be55 ops found four `hwdec` references: `Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift:2345`
+(publishes `.hwdecCurrent`, so the product has a **producer** for it), `Sources/e1-shapes-tests/main.swift:156`
+(reads it), `Sources/observation-tests/main.swift:76` (a rawValue check), and the declaration at
+`ObservationSurface.swift:41`.
+
+So the row is not "a line nothing touches". It is **a line with a producer and no typed reader**, which is
+exactly the gap this card closes: the producer publishes a string, and nothing turns it into a state a caller
+can act on.
 
 Signatures the tests depend on, read at cut and checked by print (rules 46, 47): `ObservationStore.publish`
 takes both arguments unlabelled and returns Bool, `ObservationStore.read` takes one unlabelled argument, and
