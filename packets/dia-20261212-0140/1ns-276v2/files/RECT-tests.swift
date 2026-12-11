@@ -1,10 +1,10 @@
 import Foundation
 import GorAVPlaybackCore
 
-// 1ns-276 v2 (a degenerate frame dimension is a refusal, not a clamp to 1).
-// The rule lives in GorAVPlaybackCore's `effectiveVideoRect`, which the presenter
-// calls; the two call sites in MetalPresenter.swift are the product change and are
-// type-checked on Darwin. Eleven checks executed, no loop, ALL_CHECKS_PASS n=11.
+// 1ns-276 v2 (a degenerate geometry input is a named refusal, not a clamp to 1).
+// This test fails on the base tree on purpose: it reads readPresentedRect,
+// GeometryInput and PresentedRectRefusal, which the card adds. Eleven checks
+// executed, no loop, ALL_CHECKS_PASS n=11.
 
 enum RectRunner {
     static var passed = 0
@@ -15,56 +15,75 @@ enum RectRunner {
 
     static func main() {
         let t = HostTransform.identity
-        // S1 a zero frame width is refused by the function the presenter calls
-        check(effectiveVideoRect(drawableW: 100, drawableH: 100, frameW: 0, frameH: 50, t) == nil,
-              "S1 a zero frame width has no rect")
-        // S2 a zero frame height is refused too
-        check(effectiveVideoRect(drawableW: 100, drawableH: 100, frameW: 50, frameH: 0, t) == nil,
-              "S2 a zero frame height has no rect")
-        // S3 what the clamp used to do: 1x1 is a rect, and it is a fabricated one
-        let clamped = effectiveVideoRect(drawableW: 100, drawableH: 100,
-                                         frameW: max(1, 0), frameH: max(1, 50), t)
-        check(clamped != nil, "S3 the old clamp produced a rect from a zero width")
-        // S4 the clamp's rect is not the frame's rect: it invents an aspect
-        if let c = clamped {
-            check(c.w != 0 && c.h != 0, "S4 the clamped rect has a size nobody measured")
-        } else {
-            check(false, "S4 the clamped rect has a size nobody measured")
-        }
-        // S5 a zero drawable is refused as well, and it always was
-        check(effectiveVideoRect(drawableW: 0, drawableH: 100, frameW: 50, frameH: 50, t) == nil,
-              "S5 a zero drawable width has no rect")
-        // S6 a valid frame still gets its rect
-        check(effectiveVideoRect(drawableW: 100, drawableH: 100, frameW: 50, frameH: 50, t) != nil,
-              "S6 a valid frame still has a rect")
-        // S7 the unclamped call and the direct call agree for a valid frame
-        var agree = false
-        if let a = effectiveVideoRect(drawableW: 100, drawableH: 100,
-                                      frameW: Int((Double(50) * 1.0).rounded()),
-                                      frameH: Int((Double(50) * 1.0).rounded()), t),
+
+        // S1 a valid geometry delegates to the function the presenter already used
+        var matchesBase = false
+        if case .success(let r) = readPresentedRect(drawableW: 100, drawableH: 100,
+                                                    frameW: 50, frameH: 50, t),
            let b = effectiveVideoRect(drawableW: 100, drawableH: 100, frameW: 50, frameH: 50, t) {
-            agree = a == b
+            matchesBase = r == b
         }
-        check(agree, "S7 the unclamped expression equals the direct call")
-        // S8 the unclamped expression reaches the guard: zero stays zero
-        let unclampedZero = Int((Double(0) * 1.0).rounded())
-        check(unclampedZero == 0
-                && effectiveVideoRect(drawableW: 100, drawableH: 100,
-                                      frameW: unclampedZero, frameH: 50, t) == nil,
-              "S8 a zero frame size reaches the guard unclamped")
-        // S9 a negative frame size is refused, not folded
-        check(effectiveVideoRect(drawableW: 100, drawableH: 100, frameW: -5, frameH: 50, t) == nil,
-              "S9 a negative frame width has no rect")
-        // S10 the geometry reading refuses the same input
-        check(effectiveVideoGeometry(drawableW: 100, drawableH: 100, frameW: 0, frameH: 50, t) == nil,
-              "S10 the geometry reading refuses a zero frame width")
-        // S11 the geometry reading and the rect agree on a valid frame
-        var same = false
-        if let g = effectiveVideoGeometry(drawableW: 100, drawableH: 100, frameW: 50, frameH: 50, t),
-           let r = effectiveVideoRect(drawableW: 100, drawableH: 100, frameW: 50, frameH: 50, t) {
-            same = g.rect == r
+        check(matchesBase, "S1 a valid geometry matches the base function")
+
+        // S2 a zero frame width is refused, and the refusal names it
+        check(readPresentedRect(drawableW: 100, drawableH: 100, frameW: 0, frameH: 50, t)
+                == .failure(.degenerate(inputs: [.frameWidth])),
+              "S2 a zero frame width names frameWidth")
+
+        // S3 a zero frame height is refused by name
+        check(readPresentedRect(drawableW: 100, drawableH: 100, frameW: 50, frameH: 0, t)
+                == .failure(.degenerate(inputs: [.frameHeight])),
+              "S3 a zero frame height names frameHeight")
+
+        // S4 a zero drawable width is refused by name
+        check(readPresentedRect(drawableW: 0, drawableH: 100, frameW: 50, frameH: 50, t)
+                == .failure(.degenerate(inputs: [.drawableWidth])),
+              "S4 a zero drawable width names drawableWidth")
+
+        // S5 a zero drawable height is refused by name
+        check(readPresentedRect(drawableW: 100, drawableH: 0, frameW: 50, frameH: 50, t)
+                == .failure(.degenerate(inputs: [.drawableHeight])),
+              "S5 a zero drawable height names drawableHeight")
+
+        // S6 two bad inputs are listed in declaration order
+        check(readPresentedRect(drawableW: 0, drawableH: 100, frameW: 0, frameH: 50, t)
+                == .failure(.degenerate(inputs: [.drawableWidth, .frameWidth])),
+              "S6 two bad inputs keep declaration order")
+
+        // S7 three bad inputs keep that order
+        check(readPresentedRect(drawableW: 0, drawableH: 0, frameW: 0, frameH: 50, t)
+                == .failure(.degenerate(inputs: [.drawableWidth, .drawableHeight, .frameWidth])),
+              "S7 three bad inputs keep declaration order")
+
+        // S8 a negative input is degenerate too, not folded into zero
+        check(readPresentedRect(drawableW: 100, drawableH: 100, frameW: -5, frameH: 50, t)
+                == .failure(.degenerate(inputs: [.frameWidth])),
+              "S8 a negative frame width is degenerate")
+
+        // S9 the description names every bad input
+        let d = PresentedRectRefusal.degenerate(inputs: [.frameWidth, .frameHeight]).description
+        check(d.contains("frameWidth") && d.contains("frameHeight"),
+              "S9 the refusal describes its inputs")
+
+        // S10 the clamp this card removes: max(1, 0) still yields a rect, and the
+        // reading refuses the same input - so the two cannot be confused again
+        let clampedRect = effectiveVideoRect(drawableW: 100, drawableH: 100,
+                                             frameW: max(1, 0), frameH: max(1, 50), t)
+        var refused = false
+        if case .failure = readPresentedRect(drawableW: 100, drawableH: 100,
+                                             frameW: 0, frameH: 50, t) { refused = true }
+        check(clampedRect != nil && refused,
+              "S10 the clamp fabricates a rect where the reading refuses")
+
+        // S11 a zoomed transform still matches the base function
+        var zoomed = false
+        if let tz = HostTransform(panX: 0, panY: 0, log2Zoom: 1.0),
+           case .success(let r) = readPresentedRect(drawableW: 100, drawableH: 100,
+                                                    frameW: 50, frameH: 50, tz),
+           let b = effectiveVideoRect(drawableW: 100, drawableH: 100, frameW: 50, frameH: 50, tz) {
+            zoomed = r == b
         }
-        check(same, "S11 the geometry and the rect agree")
+        check(zoomed, "S11 a zoomed transform matches the base function")
 
         if passed + failed == 0 { print("ALL_CHECKS_PASS n=0"); exit(1) }
         if failed == 0 { print("ALL_CHECKS_PASS n=\(passed)"); exit(0) }
