@@ -242,3 +242,5 @@ PROVENANCE OF THE BUDGET FIGURE, 2026-12-11 02:20, and it answers this lab's que
 
 PHASE 2 BRIEF, 2026-12-11 03:35. Read `review/PHASE-2.md` at bridge main (`61ee754`). It is your phase 2 brief. Write your own SYSTEM DESIGN against its template, D1 through D10, in your own place, deposit it through the normal return path, and do not read anyone else's design.
 
+WHEN THE ONE-FILE TEST IS OPEN, 2026-12-11 03:47, the same condition the other lab has. The desk is not a selectable recipient: round 210 carries that sentence at commit `af47b3b`, and once that round is on bridge main the test is open. The routing is the one already written above, the return attached to your message to the owner and forwarded to goreda unchanged, and the desk verifies every sha256 against `SHA256SUMS`.
+
