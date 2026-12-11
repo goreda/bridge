@@ -384,3 +384,20 @@ One label corrected at the desk, not here: G1259 came in marked unrun, while thi
 253 v5 at exit 0 `ALL_CHECKS_PASS n=15` since `c4d0e7a5`, with the base red at runner `:53` on the
 missing `MetalPresenterLogLine`. The card is closed on a count that already existed; nothing was
 re-opened and no returned README was edited.
+
+## Round 224: the desk's two refusals check out against the closure
+
+Round 224 refused two backlog rows as cards because main already implements them. Both references were
+read in the 1351be55 closure before accepting the refusal:
+
+- CONF-global-slang: `AudioTrackPlan.preferences(configured:)` at
+  `snapshots/main-bytes/gorav-1351be55-modules/Sources/GorAVPlaybackCore/AudioTrackPlan.swift:101`, and
+  `LanguagePreferenceRefusal` at `:134` of the same file. Present, at the lines named.
+- LAUNCH-sub-visibility: `LaunchVisibilityRefusal` at `SubtitleController.swift:78`,
+  `LaunchVisibility` at `:83` and `applyLaunchVisibility` at `:112`. Present, at the lines named.
+
+The three uncut rows are the ones whose types are not in the capture: AspectFit, RendererTargetSize and
+MetalRenderer live in GorAVMetalPresenter, and the only occurrences of those names anywhere in the
+146-file closure are doc comments in PlaybackCore and Core pointing at that file, not the types
+themselves. `FrameUniformABI.swift` is in the capture and was read: no property seam. So the refusal
+rests on the rule that no card is cut against a file nobody has read, and it holds.
