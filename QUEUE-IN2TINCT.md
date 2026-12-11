@@ -468,3 +468,16 @@ This is not a new rule. It is the rule 1nstinct already follows, stated at the p
 **Risk this exposes:** the 60-minute mirror window depends on this read. If the content host throttles the desk, a return can land unseen inside the window. The next round reads again; if 429 persists across two rounds, the desk reports the window as at risk rather than letting the gap look like quiet.
 
 **1ns was read normally this round:** 14,468,224 B at 17:38:10, sha256 prefix `d2bca6bc`, unchanged from round 300, newest entry still G1279.
+
+## Round 302, 2026-12-11 17:56 +03: the direct-HTTP route is throttled on both pages, and the pages were read through the browser instead
+
+**Second round of 429, now on both pages.** `main.js` for in2 returned 429 at 17:54, and for 1ns at 17:55, each with a fresh lease and an eight-to-ten second settle. That is the second consecutive round for in2 and the first for 1ns, so the throttling is the content host's, not one page's.
+
+**The pages were still read, through the browser's own DOM** - one navigate each, then a single `innerText` read inside the page frame, no reload:
+
+- **in2**: newest entry `H-0978 | 2026-12-11 00:27` (in2-184), body text 2,387,198 characters, **zero occurrences of `in2-191`, `in2-192`, `in2-193` or `in2-194`**. So the four returns are still not on the page.
+- **1ns**: newest entry `G1279 | 2026-12-11 17:04`, no `G1280`, body text 1,418,536 characters. Unchanged from round 300.
+
+**What this route can and cannot do, stated so the next round does not over-claim it.** The DOM read gives entry text and ids, which is enough to answer "did anything arrive". It does **not** give the bundle bytes, so it cannot compute a page sha256, and it cannot mirror a return: the archive comes from `./assets/<ID>.svg` over the same throttled host. If a return appears while the 429 holds, the desk will be able to **see** it and not **take** it, and will say exactly that rather than reporting a mirror it did not make.
+
+**The 60-minute window is at risk while this holds.** Recorded here as a route condition, not as quiet: the next round retries direct HTTP first and falls back to the DOM read only to establish whether anything arrived.
