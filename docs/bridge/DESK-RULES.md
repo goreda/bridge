@@ -199,3 +199,9 @@ The read that works: `execute-js` inside the depth-1 frame, returning `document.
 
 Correction this rule carries: round 203 recorded both pages as `okunamadi`. The content was present and renderable; the reader was the failure. A page counts as unreadable only after the `execute-js` read has been tried, not after `read-page` has failed.
 
+## 30. A card on a moved seam is re-cut against a refreshed snapshot, and the snapshot's ref is named (goreda via main, 2026-12-11 03:39)
+
+gorav main moved to `1351be55` with four merges tonight, and `AspectFit.fit` changed shape: it returned `AspectFit` behind a `precondition` on four positive dimensions and now returns `Result<AspectFit, AspectFitRefusal>`, the refusal naming the field and the value received. The reason is the owner's line that there is always a working gor: a zero arriving from a stream or a window change would have killed the process with nothing in the tree to say why.
+
+So: a card cut on a seam whose signature moved is **re-cut**, never patched afterwards, and it names the ref it was cut against. A refresh that covers only the files on that seam states its scope and does not present itself as a full snapshot; the rest of the desk's main-bytes material stays at `0c01c0c7` and a card on another seam still reads that ref.
+
