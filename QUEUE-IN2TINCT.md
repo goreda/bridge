@@ -414,3 +414,13 @@ Five attempts across two loads and three reloads, 25 to 50 seconds apart: the fr
 **Two naming facts the desk pinned at cut:** the selection type is `ToneMappingSelection`, not `ToneMapPlan` (taken at `ColorStage.swift:57`), and the match uses `ToneMapCurve(rawValue:)` rather than a second table.
 
 **Card state:** in2 open are 185-190 plus **in2-191**; cut-ready rows **nine** (192-200). 1ns unchanged this round: open 1ns-263 v2 (ops run owed), 1ns-264 and 1ns-265 (both issued), plus the five held M2 cards; cut-ready six (B17-B22).
+
+## Round 291, 2026-12-11 15:13 +03: in2-192, 193 and 194 cut in rank order
+
+**Three cards issued at `packets/dia-20261211-1513/`**, the next ranks of the ten rows: **in2-192** gamut mode (`n=10`), **in2-193** saturation (`n=11`), **in2-194** target-colorspace-hint (`n=10`). Each carries its anchors read in the export, its own test file, and the rule it pins stated in one line.
+
+**The three rules, in one line each:** the gamut mode is joined to `GamutMode` with the wire ID taken from `RenderGraph.gamutID` rather than re-derived, and `auto` refused by name; the saturation percentage is converted once into the module's own `0...2` band and **refused outside it rather than clamped**, because a clamp hands the presenter a factor nobody asked for; and with the colourspace hint off, **no combination of inputs may claim a negotiated HDR intent**, asserted directly and swept over all eight combinations.
+
+**One placement decision recorded:** in2-194's decision sits in core rather than beside the presenter's enums, because `GorAVMetalPresenter` does not build on Linux. A card whose test cannot run proves nothing, so the vocabularies are mirrored in core with the relationship stated, and the presenter file is reference only.
+
+**Card state:** in2 open are 185-190 plus 191, 192, 193 and 194; **six cut-ready rows remain (195-200)**, cut next.

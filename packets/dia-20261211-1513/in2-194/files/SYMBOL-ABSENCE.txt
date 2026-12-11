@@ -1,0 +1,18 @@
+Pre-cut check run by the desk on the wider export at
+packets/dia-20261211-0040/gorav-5d90e4a7-playback-render/ (119 .swift files).
+
+$ grep -rn --include="*.swift" -E "surfaceIntent|SurfaceIntentDecision|SurfaceIntentReason" . | wc -l
+0
+
+$ grep -n "enum HDRNegotiatedIntent\|case nativeSDR\|case nativeHDR\|case tonemappedHDRtoSDR\|enum PresenterHDRFallbackReason\|case noExtendedDynamicRangeHeadroom\|case decoderNotHDR" Sources/GorAVMetalPresenter/core/HDRSurfaceState.swift
+22:public enum HDRNegotiatedIntent: String, Sendable, Equatable, CaseIterable {
+23:    case nativeSDR
+24:    case nativeHDR
+25:    case tonemappedHDRtoSDR
+80:public enum PresenterHDRFallbackReason: String, Sendable, Equatable {
+82:    case noExtendedDynamicRangeHeadroom
+88:    case decoderNotHDR
+
+The vocabulary exists - three negotiated intents and a named fallback-reason set - and nothing decides
+which intent a given configuration may claim. The card is that decision, and it is pure: three inputs,
+one intent plus a reason, no presenter state.

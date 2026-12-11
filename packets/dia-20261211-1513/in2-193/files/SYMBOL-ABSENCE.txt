@@ -1,0 +1,14 @@
+Pre-cut check run by the desk on the wider export at
+packets/dia-20261211-0040/gorav-5d90e4a7-playback-render/ (119 .swift files).
+
+$ grep -rn --include="*.swift" -E "saturationReading|SaturationSelection|SaturationRefusal" . | wc -l
+0
+
+$ grep -n "saturation" Sources/GorAVPlaybackCore/RenderGraph.swift Sources/GorAVPlaybackCore/FrameUniformABI.swift
+RenderGraph.swift:44:    public var saturation: Float = 1
+RenderGraph.swift:151:        u.saturation = Float(plan.saturation)
+FrameUniformABI.swift:59:              (0...2).contains(u.saturation), ...
+
+The band is the module's own: 0...2 with 1 meaning unchanged, enforced at FrameUniformABI.swift:59.
+mpv's configured value is a percentage around zero (`-10` in the seeded profile), so the join is
+1 + v/100 and the card exists to make that join explicit and band-checked rather than a literal.

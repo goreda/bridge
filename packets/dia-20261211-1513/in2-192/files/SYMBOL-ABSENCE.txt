@@ -1,0 +1,19 @@
+Pre-cut check run by the desk on the wider export at
+packets/dia-20261211-0040/gorav-5d90e4a7-playback-render/ (119 .swift files, gorav main 5d90e4a7).
+
+$ grep -rn --include="*.swift" -E "gamutMappingMode|GamutSelection|GamutRefusal" . | wc -l
+0
+
+$ grep -n "gamutID" Sources/GorAVPlaybackCore/RenderGraph.swift
+59:    public static func gamutID(_ g: GamutMode) -> UInt32 { g == .perceptual ? 0 : 1 }
+155:        if FrameUniforms.gamutID(plan.gamut) == 1 { u.flags |= 2 } else { u.flags &= ~2 }
+
+$ grep -n "enum GamutMode" Sources/GorAVPlaybackCore/ColorStage.swift
+21:public enum GamutMode: String, Equatable, Sendable {
+    case perceptual, relativeColorimetric
+
+$ grep -n "perceptualMap" Sources/GorAVPlaybackCore/GamutMap2020to709.swift
+106:    public static func perceptualMap(_ rgb: RGB) -> RGB {
+
+The mode vocabulary exists (two cases), the wire ID table exists and has a caller in the uniform builder,
+and nothing joins the configured string to either. This card is that join.
