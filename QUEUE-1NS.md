@@ -1400,3 +1400,16 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **Both rules are now standing** in `docs/bridge/DESK-RULES.md` rule 40: a packet carries its implementation and a packet without one yields `SPEC-RUN`; and no check compares a NaN-carrying payload by equality.
 
 **What the v1 runs did establish, and it is kept:** the rules themselves held - an absent position reads `.none` and not `.double(0)`, a foreign generation is refused without touching the tracker, absent pause is `.unavailable` and not `.playing`, and `isPaused` with a zero count is refused rather than repaired.
+
+## Round 309b, 2026-12-11 20:02 +03: 271-v2 and 272-v2 run-proven, and the NaN defect closed by measurement
+
+**Both v2 cards are RUN-PROVEN and closed**, on runs inherited through main at 20:01 with the desk compiling nothing.
+
+- **271-v2**: `TimePosReading.swift` `6cdd360d`, test `6b8cabdb`; build rc 0, run rc 0, `ALL_CHECKS_PASS n=12`; base with the implementation removed gives module rc 0, test compile rc=1, **90 error lines**, first `cannot find 'readTimePos' in scope`, no binary. `PlayheadTracker`, `ObservationProperty` and `ObservationValue` are **absent from the base error list**, exactly as the card required.
+- **272-v2**: `PauseReading.swift` `b86b3a1b`, test `df3467bc`; build rc 0, run rc 0, `ALL_CHECKS_PASS n=11`; base gives test compile rc=1, **64 error lines**, first `cannot find 'PauseFacts'`, no binary.
+
+**The 272 defect is closed by measurement, not by assurance.** The product file carries **no custom `==` (0 `static func ==`)** and S6 passes, so the corrected test - case asserted, payload checked with `isNaN` - goes green **without the product being bent**. Same card, same run setup, one difference: the test. That is what rule 40 asked for and it is now measured.
+
+**Labels recorded:** v1 runs of both cards are **`SPEC-RUN`**, not `RUN-PROVEN`, because the v1 packets carried no implementation; v2 supersedes them. Both v2 packets carried their implementation, so the file that ran is the surface the desk wrote.
+
+**Card state:** 1ns has **no open card**; 271-v2 and 272-v2 are closed. Cut-ready rows: ten (B26-B32 plus the two written back at round 307). The desk's next cut is from that list.

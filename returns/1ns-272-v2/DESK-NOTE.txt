@@ -1,0 +1,18 @@
+DESK-NOTE for 1ns-272-v2 (PROP-pause), RUN-PROVEN 2026-12-11 20:02 +03.
+
+Card: packets/dia-20261211-1800/1ns-272-v2/, superseding packets/dia-20261211-1735/1ns-272.
+Product file carried by the packet: PauseReading.swift sha256 b86b3a1b22c3f5833a9757362d1acdbf77a001bbce5ab7a2dee0b1a02e669a4d.
+Test: PAUSE-tests.swift sha256 df3467bcecc1f6f3d1d74d3e2229556f30659ea36eac6e7da5267e9fdef34fcd, eleven top-level checks.
+
+Run executed by the ops seat and reported through main 2026-12-11 20:01; the desk compiled nothing.
+- build rc 0, run rc 0, `ALL_CHECKS_PASS n=11`
+- base (the card's implementation removed): module rc 0, test compile rc=1, 64 error lines, first `cannot find 'PauseFacts'`, no binary - a compile-time red.
+- **The product file contains no custom `==` (0 `static func ==`) and S6 passes.** That is the measurement the desk asked for rather than an assurance: the corrected test - case asserted, payload checked with `isNaN` - goes green **without the product being bent**, so the v1 defect was in the test, exactly as diagnosed.
+
+Verdict: **RUN-PROVEN**. The packet carried the implementation, and the NaN-squashing `==` that the v1 run needed is gone from the product.
+
+## What this closes, and what it does not
+
+Closed: both v1 defects - the missing implementation and the impossible S6 comparison - with the standard recorded as `docs/bridge/DESK-RULES.md` rule 40. The v1 run is recorded as **`SPEC-RUN`** and is superseded.
+
+Not closed, and not claimed: the card proves the reading's shape and refusals, not that a pump should publish at this seam; nothing publishes yet.

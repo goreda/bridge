@@ -1,0 +1,18 @@
+DESK-NOTE for 1ns-271-v2 (PROP-time-pos), RUN-PROVEN 2026-12-11 20:02 +03.
+
+Card: packets/dia-20261211-1800/1ns-271-v2/, superseding packets/dia-20261211-1735/1ns-271.
+Product file carried by the packet: TimePosReading.swift sha256 6cdd360d167dbd9c268133373ec223f9749d80b12e2aa7bd3caa3e246c4380cf.
+Test: TIMEPOS-tests.swift sha256 6b8cabdb79a3b8797cb2d15437cca3a41ae22fb56f7ef2e60915de51a522f324, twelve top-level checks.
+
+Run executed by the ops seat and reported through main 2026-12-11 20:01; the desk compiled nothing.
+- build rc 0, run rc 0, `ALL_CHECKS_PASS n=12`
+- base (the card's implementation removed, nothing else changed): module rc 0, test compile rc=1, 90 error lines, first `cannot find 'readTimePos' in scope`, no binary, so no run exit code - a compile-time red.
+- `PlayheadTracker`, `ObservationProperty` and `ObservationValue` do not appear in the base error list, exactly as the card required.
+
+Verdict: **RUN-PROVEN**. The packet carried the implementation, so the file that ran is the product surface this desk wrote and not a runner's reading of a specification.
+
+## What this closes, and what it does not
+
+Closed: the v1 packet's defect (no implementation carried) and the rule that follows it (`docs/bridge/DESK-RULES.md` rule 40). The v1 run of this card is recorded as **`SPEC-RUN`** - mechanically identical, evidentially weaker - and is superseded by this one.
+
+Not closed, and not claimed: this proves the card's scope and its rules, not that the product should publish this reading at that seam; no session registration exists, so nothing publishes yet.
