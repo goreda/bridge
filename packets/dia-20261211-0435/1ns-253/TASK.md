@@ -114,3 +114,13 @@ Two consequences, and the second is new in v4:
 ## What the archive search found before this card was cut (rule 24)
 
 `grep -rl 'GorAVLogSink' returns/ | wc -l` -> `45`, five of them the sink file itself, and `returns/in2-141/new-files/Sources/GorAVCore/GorAVLogSink.swift` defines `public typealias GorAVLogSink = @Sendable (String) -> Void` with `gorAVDefaultLogSink` as the single stdout path. This module already imports `GorAVCore` in four files, so the sink is reachable without a dependency change. The presenter's `logSink` follows in2-141's wiring with one deliberate difference: in2-141 defaults it to nil and lets the host set the default sink, and v4 defaults it to the default sink because gor is not a host that sets it.
+
+## v5 re-cut, round 217: one ambiguous call, and the products are in the packet
+
+v4 did not compile, and the defect was in the return's own telemetry file rather than in the card or the environment: `MetalPresenterTelemetry.swift:169` reports `ambiguous use of 'line(for:)'`, because the non-optional overload and the optional overload that contains the call are both applicable to a non-optional event, the optional one by implicit promotion.
+
+`files/MetalPresenterTelemetry.swift` sha256 `2f375220704c714eb15284c6bd67794de9c61ac60e51f8e608066a806342777e` is that file with the call made unambiguous and nothing else changed: the call is bound to a `String` first, which names the overload it is meant to reach. **It reaches the non-optional `line(for:)`**, because a nil event is already handled by the `guard` above it and a present event's line is a `String`; the optional overload would only wrap that `String` in a second `Optional`. No overload is added, and the two are no longer equally applicable at that call.
+
+`files/MetalPresenter.swift` sha256 `071135d1e92e96fac81091bb3afb4932b9a9d7177b97bb69a80804f764120eea` is the wiring product as returned, unchanged.
+
+Your v5 return is the counting runner plus its `SHA256SUMS` against these two products: `ALL_CHECKS_PASS n=15`, exit 0, and the base run red at `PRESENTLOG-tests.swift:53` on `cannot find 'MetalPresenterLogLine'`.
