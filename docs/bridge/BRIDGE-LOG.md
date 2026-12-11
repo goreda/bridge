@@ -255,3 +255,10 @@ round 221 2026-12-11T01:36:46Z (UTC, host clock at commit time): base **7f8fbf5*
 **in2: no new entry.** Newest is still `H-0978 | 2026-12-11 00:27` (in2-184, sidecar language preference matching). The brief is still unacknowledged there; "not read" and "not answered" are different facts and this is the second.
 
 Open cards: 9, at the floor.
+round 222 2026-12-11T01:39:05Z (UTC, host clock at commit time): base **b750f4b**. Both v2 cards closed on runs that exist in the record, and the two reader traps named in the rows.
+
+1ns-233 v2: exit 0, `ALL_CHECKS_PASS n=8`, base red at runner `:24` and `:27` on the missing `margins` member. The green holds on both module trees - round 215's off `0c01c0c7`, this one off `1351be55` - and the count is 8 either way because the two trees differ in one module file, `SubtitleController.swift`. 1ns-250 v2 runner-only: exit 0, `ALL_CHECKS_PASS n=7`, base red at `:25` on `selectForSlot`, and the collision is gone at the name rather than absent from the fragment: the module's `SubtitleSidecarSelection` enum stays at `SubtitleSidecarSession.swift:7` with its call sites at `:67` and `:76`, while the product names `SubtitleSidecarSlotSelection` at `:82`, `:139` and `:141`.
+
+Two traps written into the REACH rows so the next reader does not fall in. The 250 base red's first two errors are the type checker giving up at runner `:19` and `:22`, not two extra defects; and the runner-only return is authoritative for that run, with the full v2 beside it in the mirror as superseded evidence. Source for both: `returns/1ns-batch-20261211-runs.md` at b750f4b.
+
+in2 recorded as unacknowledged, not unanswered: nothing newer than `H-0978 | 2026-12-11 00:27`, and no evidence either way that the brief was read. Open cards: 9, at the floor.
