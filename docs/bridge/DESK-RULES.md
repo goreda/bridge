@@ -286,3 +286,12 @@ At 10:53 the desk reported exactly one pending item: the 0210 A correction patch
 The check is cheap and now required: **before naming any item pending, read the target branch's tip and compare it to the base the work was cut against.** If the base is behind the tip, the work has landed - name the commit - or been superseded; it is not pending. A pending line without a read of its target is a recollection, and a recollection is not a state.
 
 A landed patch also stops being a patch. Write "landed at `<commit>`, patch superseded", not a file left on the shelf that will fail `apply --check` for the ordinary reason that its base is behind.
+
+**Rule 33, addendum (goreda via main, 2026-12-11 11:49).** A base sha is not verified by `git cat-file -e`. Round 261 recorded `a4b19906` and applied `e2d186af`; `a4b19906` is the desk's own round-260 commit, so it **exists in the desk's clone** and `cat-file -e` passes on it, while it is not reachable from `origin/main` and is not an object in the repository anyone else reads. Two checks, both cheap, both before the number is written:
+
+```
+$ git rev-parse origin/main                     # the value that goes in the line, printed at cut time
+$ git merge-base --is-ancestor <sha> origin/main && echo reachable
+```
+
+The line carries the value `rev-parse` printed, not a sha recalled from the previous round's local commit, and `merge-base --is-ancestor` is the check that distinguishes a landed base from one that only exists on this box. A recorded base that cannot be reached from `origin/main` is a wrong number even when every byte of the patch is right.

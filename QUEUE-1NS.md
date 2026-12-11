@@ -985,3 +985,15 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **Rule 38 (new, `DESK-RULES.md`):** before naming any item pending, read the target branch's tip and compare it to the base the work was cut against. Base behind tip means the work landed (name the commit) or was superseded - not pending. A pending line without a read of its target is a recollection, and a recollection is not a state. A landed patch is reported as "landed at `<commit>`, patch superseded" and stops being offered as a file to apply.
 
 **Both lab pages read, size and time together:** 1ns 14,451,294 B at HTTP 200 in 0.49 s at 10:52:27, sha256 prefix `b4f9719a`; in2 49,790,072 B at HTTP 200 in 1.25 s at 10:52:28, sha256 prefix `b46166e0`. Both unchanged since 06:56 - the fifteenth identical reading - newest entries `G1265 | 06:53` and `H-0978 | 00:27`. Labs silent, intake proven alive.
+
+## Round 262, 2026-12-11 11:50 +03: round 261's base number corrected, and rule 33 gains the check that would have caught it
+
+**The defect.** Round 261's log line recorded `base a4b19906 (read at cut time, rule 33)`. The base it was actually cut on and applied against was `e2d186af`. `a4b19906` is the desk's own round-260 commit, made locally and never landed, so it exists in the desk's clone and `git cat-file -e a4b19906` passes there, while `git merge-base --is-ancestor a4b19906 origin/main` fails. Main is not an object in the repository anyone else reads, which is what the architect saw.
+
+**Why the desk's own check would not have caught it.** It never ran one: the number was typed from the previous round's local commit rather than copied from the `git rev-parse` the same command block had just printed. That is the rule-38 shape again, one hour later and in the same file: a value carried from the desk's own state instead of read.
+
+**Rule 33 addendum, written:** the base is the value `git rev-parse origin/main` printed at cut time, and it is confirmed reachable from `origin/main` with `git merge-base --is-ancestor <sha> origin/main` before the line is written. `cat-file -e` is not the check - it passes for a local commit that never landed, which is exactly what was recorded.
+
+**The correction stands above the wrong line rather than replacing it**, per rule 34's exception for log entries: a log is a record of what was believed at the time, and the correction is the later line. Round 261's content is unaffected - two files, +32/-0, applied clean on `e2d186af`.
+
+**Both pages read, size and time together:** 1ns 14,451,294 B at HTTP 200 in 0.46 s at 11:49:55, sha256 prefix `b4f9719a`; in2 49,790,072 B at HTTP 200 in 1.40 s at 11:49:56, sha256 prefix `b46166e0`. Both unchanged since 06:56; newest entries `G1265 | 06:53` and `H-0978 | 00:27`.
