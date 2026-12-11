@@ -404,3 +404,13 @@ Open in2 cards: 6 (185, 186, 187, 188, 189, 190). The ten rows sit behind them i
 ## Round 163, 2026-12-11 01:28 +03: the in2 page is unread, recorded as unread
 
 Five attempts across two loads and three reloads, 25 to 50 seconds apart: the frame returns "has not loaded" and then "Still loading", and no entry was read. That is `okunamadi`, not `yeni yok`, and the desk stops retrying tonight. 185, 186, 187, 188, 189 and 190 stay open and unchanged; nothing on that page is claimed as new or as closed. The next read attempt is the next round that has something else to do on that page, or when ops says the page renders from its side.
+
+## Round 279, 2026-12-11 13:54 +03: in2-191 is cut from the ten rows, and it is the first packet since 01:05
+
+**`in2-191 CONF-hdr-fix-tone-mapping` issued** at `packets/dia-20261211-1353/in2-191/TASK.md`, M1, `n=12` - rank 1 of `BACKLOG-IN2TINCT.md`. in2 has carried six open cards since 00:27 with nothing new on its page, and the ten cut-ready rows behind them had no packets; this is the first of them cut.
+
+**What the card orders, and the join it closes:** `ToneMapCurve` (`ColorStage.swift:17`) and `RenderGraph.curveID(_:)` (`RenderGraph.swift:49`) both exist, and **`curveID` has no caller in the export** - the configured string and the curve were never joined. The card adds the selector with three named refusals: `.empty` (absent or blank, so the caller keeps `curveOverride` nil and the policy picks), `.policyDecides(reported:)` for `auto` (a real value the product's own table produces at `StageGeometry.swift:73`, not a typo), and `.unknownValue(reported:)` for every other mpv mode, carried as passed and never defaulted to `none` or `mobius`.
+
+**Two naming facts the desk pinned at cut:** the selection type is `ToneMappingSelection`, not `ToneMapPlan` (taken at `ColorStage.swift:57`), and the match uses `ToneMapCurve(rawValue:)` rather than a second table.
+
+**Card state:** in2 open are 185-190 plus **in2-191**; cut-ready rows **nine** (192-200). 1ns unchanged this round: open 1ns-263 v2 (ops run owed), 1ns-264 and 1ns-265 (both issued), plus the five held M2 cards; cut-ready six (B17-B22).

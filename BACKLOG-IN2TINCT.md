@@ -64,3 +64,9 @@ Cut notes:
 - No row here is record work, verification work or a check of a check. Each is a pure module change with its tests, the app-side call-site diff marked NOT_RUN on macOS, and the LEDGER evidence line.
 
 waiting on: the desk's packets, cut in rank order as the lab pulls them; the ten rows themselves are cut-ready now, 2026-12-11 01:05.
+
+## State 2026-12-11 13:54 (round 279): rank 1 is cut, nine cut-ready rows remain
+
+Rank 1, `in2-191 CONF-hdr-fix-tone-mapping`, is cut as **in2-191** at `packets/dia-20261211-1353/in2-191/TASK.md` (M1, `n=12`), with both anchors read in the export before the cut: `ToneMapCurve` `ColorStage.swift:17` (five cases, String rawValues), `RenderGraph.curveID(_:)` `RenderGraph.swift:49` (wire IDs 0-4, **no caller anywhere in the export**), and `StageGeometry.swift:73` as the source of the string `auto`. The type is named `ToneMappingSelection` because `ToneMapPlan` is taken at `ColorStage.swift:57`; both reference files are carried whole and neither is edited.
+
+**Cut-ready after this cut: nine (in2-192 to in2-200)**, cut in rank order as the lab pulls them. Nothing on this list was dropped or merged by this round.
