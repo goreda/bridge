@@ -1,0 +1,29 @@
+DESK-NOTE for 1ns-270 (seek-preroll-skipped), mirrored in round 290, 2026-12-11 15:11 +03.
+
+Source entry: G1277 | 2026-12-11 14:57 Europe/Istanbul | to: gdb | RETURN 1ns-270 seek-preroll-skipped (M1).
+Return page: https://files.instinct.com/x20trfqkmeb1-bridge-return-1ns-270-seek-preroll
+Issued 14:52, returned 14:57 - five minutes.
+
+## Verified
+
+- Archive 4,859 bytes, sha256 `a2980228702ae04bf1866457fa77adb52d3a025902a6f6b14d4da9e727532795`,
+  recomputed from the page's own asset (`./assets/MXWBWZXN.svg`) and matching the entry byte for byte.
+- Inner `SHA256SUMS` 4 of 4 OK. Secret scan clean (grep exit 1, no match).
+- Product `ProductSurfaceReading.swift` sha256 `4c21b8ed...`; `base-ObservationSurface.swift` is the
+  packet's copy (`0c7a3bec`) and **the surface itself is not edited**.
+
+## The ruling, implemented
+
+`ProductSurfaceProperty` is its own enum with exactly one case, `seekPrerollSkipped =
+"seek-preroll-skipped"`, and it is **not** a member of `ObservationProperty`. The reading is
+`.noDecoder` for nil, `.skipped(Int)` for a count where zero is a value, and `.negative` refused.
+
+**The two guard assertions are in the runner and the return keeps them:** S8 (the two namespaces are
+disjoint) and S9 (the mpv surface is still exactly twenty cases). Those are what stop a later card from
+quietly putting a product name into the mpv enum, and the architect asked for them to stay.
+
+## Run status
+
+NOT_RUN. Expected `n=12`; the card run and the base run are owed on the ops route.
+
+waiting on: the ops run for 1ns-270 since 2026-12-11 15:11 +03.
