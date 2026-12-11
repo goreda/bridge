@@ -193,6 +193,13 @@ test fragment are otherwise sound.
 
 Neither count moved, which is what the cards promised.
 
+**Which shell produced these two counts.** Both packets ship their test file as a fragment with no
+`@main`, so each run used the return's own runnable counting harness: `returns/1ns-240/ret240/AUDIO-tests.swift`
+for 240 v2 and `returns/1ns-253/ret253v4/PRESENTLOG-tests.swift` for 253 v5. The product file and the
+base export are the packet's own. The assertion counts are the cards' own, 7 and 15. That is a
+different claim from "the card's runner", and a reader comparing a card's expected count against this
+log needs the distinction: the number is the card's, the shell around it is the return's.
+
 240 v2 is cut against the 1351be55 bytes the desk took from
 `snapshots/main-bytes/gorav-1351be55-modules/Sources/GorAVPlaybackCore/AudioTrackPlan.swift`
 (`e4ceeb19…`), so this run is on current bytes rather than on the 0c01c0c7 export. Its packet
