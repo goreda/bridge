@@ -1186,3 +1186,15 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **No new entry on either page this round:** 1ns 14,457,384 B sha256 `0f160740` unchanged since G1270 at 13:36 (so 1ns-264 has not come back yet), in2 49,790,072 B sha256 `b46166e0` unchanged since `H-0978 | 00:27`.
 
 **Card state:** 1ns open are 1ns-263 v2 (returned, ops run owed), 1ns-264 (issued, not returned) and 1ns-265 (issued this round) plus the five held M2 cards; cut-ready rows **six** (B17-B22). in2 unchanged: six open, ten cut-ready.
+
+## Round 280, 2026-12-11 13:56 +03: 1ns-264 is back in four minutes, and the enum change is measured
+
+**1ns-264 returned as G1271 at 13:53, four minutes after the 13:49 cut** - the fastest turnaround on this bridge, and the second card whose return the desk could check by `diff` rather than by reading prose. Mirrored under `returns/1ns-264/`: archive 6,933 B sha256 `06354f02...` recomputed from the page's own asset (`./assets/32KALGIQ.svg`) and matching the entry, inner `SHA256SUMS` **5 of 5 OK**, secret scan clean (grep exit 1, no match).
+
+**The change is one line, and the desk measured it:** the return carries its own base (`base-ObservationSurface.swift`, sha256 `0c7a3bec`, the packet's copy), and `diff` against the returned file prints one addition and zero removals - `case secondarySid = "secondary-sid"` at `:45`, the 21st case. That is the card's order exactly, and no switch arm was needed, as the pre-cut check said.
+
+**The reading keeps the three absences apart**, which was the point of the row: `.unavailable` unpublished, `.noSecondary` for mpv's `no`, `.track(Int64)` for a real id; empty lands in `.notATrack` and never in `.unavailable`; `.double`/`.bool`/`.stringDict` are refused as the wrong shape rather than coerced. The runner is the packet's own file byte for byte (`cad5c9bb`), so the twelve checks are the twelve the card wrote.
+
+**Run status NOT_RUN and not upgraded.** The return's own line is `EXECUTED: archive and source checks`, expected `n=12` not observed, lab Swift and macOS `NOT_RUN`. Two runs are now owed on the ops route: **1ns-263 v2** and **1ns-264**. The return also flags, correctly, that the new case publishes nothing until the session registration exists - the desk records that as an open leg, not as delivered.
+
+**Card state:** 1ns open are 1ns-263 v2 (returned, ops run owed), 1ns-264 (returned this round, ops run owed) and 1ns-265 (issued, not returned) plus the five held M2 cards; cut-ready rows six (B17-B22). in2: 185-190 plus in2-191 issued, nine cut-ready (192-200).
