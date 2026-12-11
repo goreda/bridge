@@ -810,3 +810,8 @@ The round went into the backlog instead, and it moved in both directions on evid
 One row is **cut: 1ns-258 `PROP-video-format`** (M2, `n=7`), the reported pixel format as a reading that orders the module's own `LabCropPixelFormat`. 1ns-253's return lifted the video hold, but only this video row has a seam the desk holds: `AspectFit`, `RendererTargetSize` and `MetalRenderer` live in `GorAVMetalPresenter`, absent from the capture, and `FrameUniformABI.swift` carries no property seam.
 
 Open cards: 10, at the target. Backlog ranked rows: zero; the refill needs `GorAVMetalPresenter` at current main.
+## Round 225, 2026-12-11 05:19 +03: the one re-send goes to both labs, identical
+
+Rule (d) applies to both labs: a lab silent more than two hours on a GO packet gets that GO line re-sent once. 1ns has been active but every return since is a card return and none is a brief receipt; in2 has said nothing since `H-0978 | 2026-12-11 00:27`, nearly five hours. The same single line went into `INBOX-1NS.md` and `INBOX-IN2TINCT.md`, verified identical by `diff`: `review/PHASE-2.md` at bridge main `61ee754`, 3,527 bytes, sha256 `51341d67`, D1 through D10 are what a design must cover, deposits come back through the normal return path, and no lab reads another's design.
+
+No summary of the brief, no hint at any conclusion, no second copy of anything else. This is the one re-send the standing order allows; if neither answers, the next output is a measured statement of whether their pages are readable at all, with the fetch time and status per page, not another message.
