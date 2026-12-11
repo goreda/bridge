@@ -1,0 +1,31 @@
+DESK-NOTE for 1ns-269 (registry-retained), mirrored in round 290, 2026-12-11 15:11 +03.
+
+Source entry: G1276 | 2026-12-11 14:57 Europe/Istanbul | to: gdb | RETURN 1ns-269 registry-retained (M1).
+Return page: https://files.instinct.com/j8lt792x86k2-bridge-return-1ns-269-registry-counts
+Issued 14:50, returned 14:57 - seven minutes.
+
+## Verified
+
+- Archive 9,972 bytes, sha256 `52d4cbfc1f9024906830a6cdd627e4eab7aefa9cf3fe5a955c5e6091d0c475e6`,
+  recomputed from the page's own asset (`./assets/R5C74PQT.svg`) and matching the entry byte for byte.
+- Inner `SHA256SUMS` 4 of 4 OK.
+- **Secret scan: the returned files are clean** (`RegistryRetainedCounts.swift`, `REGISTRY-tests.swift`,
+  `README.md`: grep exit 1, no match). The base file `base-LifetimeRegistry.swift` trips the desk's
+  `token\s*[:=]` pattern on thirteen lines, and every one of them is the product's own `RegistrationToken`
+  vocabulary (`token:` parameter labels, `token.id`), not a credential. The desk says which way the
+  scan went rather than only that it was clean.
+- Product `RegistryRetainedCounts.swift` sha256 `6520f4b7...`.
+
+## The reading, against the card
+
+`RegistryRetainedCounts` carries exactly the five counts; `RegistryRetainedRefusal` has exactly
+`.negativeCount(field:count:)`; both `registryRetainedCounts(_:)` and `registryRetainedCounts(of:)` exist
+and go through one path. **There is no `.unavailable` anywhere in the file**, which is the rule this card
+existed to pin: the registry is process-wide, so a fresh process is `.success` with five zeros.
+`LifetimeRegistry.swift` is reference only, as ordered, and no visibility change was needed.
+
+## Run status
+
+NOT_RUN. Expected `n=12`; the card run and the base run are owed on the ops route.
+
+waiting on: the ops run for 1ns-269 since 2026-12-11 15:11 +03.
