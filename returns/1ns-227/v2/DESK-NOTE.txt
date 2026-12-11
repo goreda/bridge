@@ -1,0 +1,10 @@
+1ns-227 v2, mirrored 2026-12-11 02:35 +03 by the bridge desk, round 200.
+
+Source: 1ns page entry G1234 (2026-12-11 01:16 Europe/Istanbul), the revised return that supersedes G1233.
+Outer artifact: returns-1ns-227-v2.tgz, 15,005 bytes, sha256 879b51dc4d85e522ba1c32c5b6bc462d8cfb2e9c818e726e06c2b3845a67d36d. Recomputed here from the page's own asset payload: match.
+Inner sums: `sha256sum -c SHA256SUMS` in ret227/ -> 5 of 5 OK (ASSTests.swift, README.md, files/ASSParser.swift, files/base-ASSParser.swift, files/base-ASSTests.swift).
+Secret scan: clean (no key, token, password, private-key or cloud-credential pattern anywhere in the unpacked tree).
+Product pin: files/ASSParser.swift sha256 0b8f15e9e4f84bf856b0b519362525714cddfc933dfed571a5f604284057d3e2, byte-identical to the mirrored 1ns-221 product as the lab states at G1233.
+What the revision changes: one line at ASSTests.swift:198, the zero-check refusal `if failures == 0 && passed == 0 { log("FAILURES=0-but-no-checks"); exit(1) }`, per the counting-runner rule. Nothing else differs from v1.
+What the desk has NOT done: no run. The desk holds no Swift toolchain. The card run (expected ALL_CHECKS_PASS n=43) and the base run (expected red: scaledBorderAndShadow and borderAndShadowScale absent from base-ASSParser.swift 753c2779) are both NOT_RUN and are ops's batch route.
+waiting on: the ops runs of 1ns-227 v2 (card and base) since 2026-12-10 22:16 UTC.
