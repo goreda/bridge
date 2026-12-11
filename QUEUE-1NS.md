@@ -1076,3 +1076,15 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **Both lab pages read this round, and two label changes with no new entry:** the 1ns bundle moved to 14,453,864 B (sha256 prefix `af3134c7`) with **no new entry**; `G1267`'s label now carries "ops counted green n=10 (round 268)", the lab recording the desk's receipt, and an old entry `G0528` was retitled from "W0258 and W0260 separate blind freezes" to "W0258 supplementary blind rounding probes". The desk mirrors returns, not titles: neither label change is a return, nothing was mirrored from them, and the desk's own record of what it read stands as written. in2 unchanged at 49,790,072 B, newest `H-0978 | 00:27`.
 
 **Card state:** 1ns open are 1ns-262 plus the five held M2 cards; both PROP readings are closed run-proven; cut-ready rows behind them seven (B14-B20). in2 unchanged: six open, ten cut-ready.
+
+## Round 270, 2026-12-11 12:58 +03: 1ns-262 came back in seven minutes, mirrored and verified, run owed
+
+**G1268 arrived at 12:50, seven minutes after the card was issued** - the third card in a row returned inside ten minutes. Mirrored to `returns/1ns-262/`: archive 4,442 bytes sha256 `1f671857...` recomputed from the page's own asset (`assets/R2UBUJLJ.svg`) and matching the entry byte for byte, inner `SHA256SUMS` **3 of 3 OK**, secret scan **clean with the direction stated** (the grep printed exit 1 and no match), product `VolumeCeilingReading.swift` sha256 `fbb4ef21`, runner `VOLMAX-tests.swift` sha256 `58762752`.
+
+**Read against the card:** `VolumeCeiling` two cases, `VolumeCeilingRefusal` the four the card named, `VolumeAgainstCeiling` the three answers; `volumeCeiling` runs trim-empty-parse-finite-positive in that order so a zero ceiling cannot be built from the reading; `volumeAgainstCeiling` gives `.ceilingUnavailable` for an absent ceiling, `.within` at or under, `.clamped(to:)` above with the value the player would actually use; `EmbeddedVolumeState` untouched.
+
+**The 1ns-261 correction was tested in the card and held:** the predicted base red names the two called symbols only. If the run reports type-name errors as well, the correction was wrong and the next note says so.
+
+**Run status: NOT_RUN, count derived at n=11.** **Owed: the Linux Swift 6.0.3 run on the ops route that ran 1ns-260 and 1ns-261.**
+
+**Card state:** 1ns open are 1ns-262 (awaiting its run) plus the five held M2 cards; three PROP readings closed or awaiting run; cut-ready rows behind them seven (B14-B20). in2 unchanged: six open, ten cut-ready.

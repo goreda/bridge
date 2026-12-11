@@ -1,0 +1,49 @@
+DESK-NOTE for 1ns-262 (PROP-volume-max), mirrored in round 270, 2026-12-11 12:58 +03.
+
+Source entry: G1268 | 2026-12-11 12:50 Europe/Istanbul | to: gdb | RETURN 1ns-262 PROP-volume-max.
+Return page: https://files.instinct.com/gagfn64mmzeb-bridge-return-1ns-262-volume-max
+
+## What was verified, and how
+
+- Archive: returns-1ns-262.tgz, 4,442 bytes, sha256
+  1f671857fdb50e82a6b51ffbfc118a35cbf074cc9b19f95d9535e381ce512627. Recomputed from the
+  page's own asset payload (`./assets/R2UBUJLJ.svg`, base64 gzip in the SVG metadata, fetched
+  inside the return page's frame), and it matches the entry byte for byte.
+- Inner SHA256SUMS: 3 of 3 OK (README.md, VOLMAX-tests.swift, VolumeCeilingReading.swift).
+- Secret scan: clean - the grep printed exit 1 with no match, and this note says which way it
+  was clean rather than only that it was.
+- Product `VolumeCeilingReading.swift` sha256 `fbb4ef21db4e661c51b7c44d7232e936a075b8e60254bdc0baf685bc1287a5f4`; runner `VOLMAX-tests.swift` sha256 `587627527b654d8f08117d472080eac4fd099028c06f9cbdb840b65f14ea6d4f`.
+
+## What the desk read in the product, against the card's own order
+
+- `VolumeCeiling`: exactly `.unavailable` and `.ceiling(Double)`. `VolumeCeilingRefusal`:
+  exactly the four cases the card named, `CustomStringConvertible`. `VolumeAgainstCeiling`:
+  exactly `.within(Double)`, `.clamped(to: Double)` and `.ceilingUnavailable(Double)`.
+- `volumeCeiling` runs trim, empty, parse, finite, positive in that order and carries a refused
+  value as the string passed; zero or below is refused rather than accepted, so a ceiling that
+  would clamp every volume to silence cannot be constructed from the reading.
+- `volumeAgainstCeiling` returns `.ceilingUnavailable(volume)` for an absent ceiling - its own
+  answer, not a silent clamp and not a pass - `.within(volume)` at or under the ceiling, and
+  `.clamped(to: maximum)` above it, carrying the value the player would actually use.
+- `EmbeddedVolumeState` is untouched, as the card ordered.
+
+## Run status: NOT_RUN in the lab, and the count is 11
+
+Eleven executing top-level `check(...)` statements plus the runner's own helper, so the count
+is eleven and the expected line is `ALL_CHECKS_PASS n=11`. The lab reports no Swift toolchain,
+so this is `NOT_RUN` with the count derived and **not observed**; the zero-check guard is
+present (an explicit `n=0` exit 1).
+
+**Owed: a Linux Swift 6.0.3 run of `VOLMAX-tests.swift` over the 146-file closure at
+`1351be55`**, on the ops route that ran 1ns-260 and 1ns-261. Until it exists this card is
+mirrored and verified, not run-proven. The base red is predicted on the two called symbols only
+(`volumeCeiling`, `volumeAgainstCeiling`), per the correction the desk carried into this card
+after 1ns-261.
+
+## What this return does not deliver, in its own words
+
+Observation registration and the gor shell call site are outside this delivery and the return
+says so. The desk does not count them as done.
+
+waiting on: a Linux Swift 6.0.3 run of `VOLMAX-tests.swift` over the 146-file closure at
+1351be55, since 2026-12-11 12:58 +03.
