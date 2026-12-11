@@ -860,3 +860,13 @@ No lab return this round. The work was the check round 231 skipped.
 **Pages:** 1ns newest `G1262 | 2026-12-11 06:09`, the REQUEST answered in round 230; nothing new. in2 measured, not messaged: 49,790,072 B at HTTP 200 in 1.57 s at 06:25:27, newest still `H-0978 | 2026-12-11 00:27`.
 
 **Held:** the eight M2 cards stay cut and held on the lab's authenticated scope; nothing in this round touches that.
+
+## Round 233, 2026-12-11 06:35 +03: LAUNCH-pause dropped as already implemented, LAUNCH-sub-scale cut as 1ns-259
+
+**Two desk defects, both owned in `BACKLOG-1NS.md`.** One: round 232 called `LAUNCH-pause` cuttable, and `ChromeStateModel.swift:354-391` already carries `LaunchPauseRefusal`, `LaunchPauseState` and `launchPause(configured:)` doing exactly that reading. The row is dropped on the evidence. Two: the "no seam" greps in round 232 used `-E` with `\|`, which matches a literal pipe, so their zeros were the command's. All eight patterns re-run with real alternation: six verdicts stand, `LAUNCH-pause` did not, and `LAUNCH-sub-scale` came back with no seam and is the card below.
+
+**CARD CUT 1ns-259 LAUNCH-sub-scale**, M1, packet `packets/dia-20261211-0630/1ns-259/`, base pin gorav `1351be55`. It orders the module's own scale vocabulary - `SubtitleTypography.defaultScale :12`, `minScale :16`, `maxScale :17` - and adds only the launch string's typed reading, with four refusals and a stated check order (empty, not-a-number, non-finite, range, because `Double("nan")` parses). Ten top-level checks, expected `ALL_CHECKS_PASS n=10`. `adjustedScale` and its `Double?` contract are not touched. The gor call-site diff is NOT_RUN on macOS.
+
+**Rules written:** `DESK-RULES.md` 31 (LEDGER `none` is not-integrated, not not-cut; a frozen row is found in REACH's first column with Mirrored `yes`; anything else states its reason) and 32 (a "no seam" claim quotes a command that could have found one, and a row found implemented at main is dropped, never cut).
+
+**Card state:** one M1 card open with the lab (1ns-259); the eight M2 cards stay cut and held on the lab's authenticated scope; zero rows are cut-ready behind 1ns-252.

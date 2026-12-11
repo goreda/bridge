@@ -1,0 +1,38 @@
+Pre-cut symbol check for 1ns-259
+
+Provenance for the cut, not a substitute for the run. The card's receipt is the base run
+and the counting run against the dependency closure of GorAVSubtitles at 1351be55
+(146 files).
+
+The command, run at the desk before the card was written, with -E and real alternation
+(a `\|` under -E matches a literal pipe, which is the bug that made round 232's
+"no seam" table unproven - see DESK-RULES 32):
+
+    cd snapshots/main-bytes/gorav-1351be55-modules
+    for s in LaunchSubScaleReading LaunchSubScaleRefusal launchSubScale; do
+        printf '%-24s %s\n' "$s" "$(grep -rlw "$s" . --include='*.swift' | wc -l)"
+    done
+
+The output, all three zero:
+
+    LaunchSubScaleReading    0
+    LaunchSubScaleRefusal    0
+    launchSubScale           0
+
+And the wider alternation, which also comes back empty of a seam:
+
+    grep -rnE 'launchSubScale|LaunchSubScale' --include='*.swift' .   -> 0
+    grep -rnE 'subScale|sub-scale|SubScale' --include='*.swift' .     -> 2, both comments:
+        Sources/GorAVSubtitles/SubtitleTypography.swift:4   ("mirroring mpv sub-scale")
+        Sources/GorAVPlaybackCore/MPVDefaultKeymap.swift:10 (an input.conf note)
+
+The vocabulary the card *orders* rather than invents does exist, in the module it belongs
+to: SubtitleTypography.defaultScale (:12), minScale (:16), maxScale (:17),
+adjustedScale(current:delta:reset:) (:24) and renderedFontSize(scale:) (:30). The card adds
+the launch string's typed reading; it does not add a second scale type and does not change
+adjustedScale.
+
+Note for the reader: LAUNCH-pause was audited in the same round and is NOT a card. Its
+seam is already implemented at main - `ChromeStateModel.swift:354-391` carries
+LaunchPauseRefusal, LaunchPauseState and `launchPause(configured:)` doing exactly the
+reading this audit would have ordered. The row is dropped on that evidence.

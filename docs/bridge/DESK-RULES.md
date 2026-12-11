@@ -205,3 +205,17 @@ gorav main moved to `1351be55` with four merges tonight, and `AspectFit.fit` cha
 
 So: a card cut on a seam whose signature moved is **re-cut**, never patched afterwards, and it names the ref it was cut against. A refresh that covers only the files on that seam states its scope and does not present itself as a full snapshot; the rest of the desk's main-bytes material stays at `0c01c0c7` and a card on another seam still reads that ref.
 
+
+## 31. LEDGER `none` means not integrated, not not-cut (goreda via main, 2026-12-11 06:27)
+
+The LEDGER's state column says what goreda's tree holds. It says nothing about what the desk has cut. A row at `none` may have a returned, green card behind it, and calling that row "cut-ready" sends the lab to cut work that already exists.
+
+So: **to call a row frozen, find it in `REACH.md`'s first column with `yes` in the Mirrored column.** A row that is neither integrated nor frozen is not automatically a card either: it is a row whose reason has to be stated - a design order with no field in the module, a seam the desk does not hold, a module outside the closure, a measurement programme, or work already implemented at main. The backlog carries reasons, not manufacture. Two real cards and seventeen written reasons are worth more than ten cards with six invented ones, and a lab's hours are spent either way.
+
+## 32. A "no seam" claim quotes a command that could have found one (desk, 2026-12-11 06:30)
+
+Round 232's evidence table was built with `grep -rniE "blendSubtitles\|blend-subtitles"`. Under `-E`, alternation is `|`; `\|` matches a literal pipe character. Every one of those commands searched for a string containing a pipe and returned 0, and the zeros were the command's, not the closure's.
+
+Every "no seam" verdict from that table has since been re-run with real alternation. The verdicts for `blend-subtitles`, `embeddedfonts`, `subs-with-matching-audio`, `user-data`, `gray` and `fix-timing` stand. One did not: **`LAUNCH-pause` is already implemented at main** - `ChromeStateModel.swift:354-391` carries `LaunchPauseRefusal`, `LaunchPauseState` and `launchPause(configured:)` doing exactly the reading the audit was about to order - so that row is dropped on the evidence rather than cut.
+
+So: a row is called cuttable only after the symbol check for its own names, and the check is quoted with its output as rule 23 requires - and the quoted command must be one that can return non-zero. A command whose zero is guaranteed by its own escaping is not evidence, and a row found implemented at main is dropped, never cut.
