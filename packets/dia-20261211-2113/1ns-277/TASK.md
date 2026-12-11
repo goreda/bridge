@@ -29,7 +29,9 @@ And the shape vocabulary is **closed**: `ObservationValueKind` has exactly the e
 
 `files/SURFACE-tests.swift`, **eleven** top-level `check(...)` statements, no loop: a double reads; an int reads; a numeric-looking string is refused rather than parsed; an absent property is unavailable rather than zero; a bool is the wrong kind; a dictionary is the wrong kind; `2^53 + 1` is refused as inexact; `2^53` itself is accepted exactly; the kind table equals `ObservationValueKind.allCases` and counts six; a refusal's description names the property and both kinds; refusals for two different properties are not equal. Run must print `ALL_CHECKS_PASS n=11`.
 
-**Signature check (rule 46):** `files/SIGNATURE-CHECK.txt`, produced by `tools/check-signature-labels.py` over the whole `files/` directory - 8 `readNumber` call sites and 7 `publish` call sites, `SIGNATURE_LABELS_MATCH`. Two calling-convention facts pinned there: `readNumber`'s first label is `from` (Swift's two-word form, `from store:`), and `ObservationStore.publish` takes both arguments unlabelled.
+**Entry form (rule 47):** the file ends with `@main struct Main { static func main() { SurfaceRunner.main() } }` and has no top-level expression, because the recipe compiles it with `-parse-as-library`. Version 316 shipped it as a bare top-level `SurfaceRunner.main()` call, which is the one error the run hit: `expressions are not allowed at the top level`. Check: `files/RECIPE-CONFORMANCE.txt`.
+
+**Signature check (rule 46):** `files/SIGNATURE-CHECK.txt`, produced by `tools/check-signature-labels.py` over the whole `files/` directory - 8 `readNumber` call sites and 7 `publish` call sites, `SIGNATURE_LABELS_MATCH`. That file carries **exactly one verdict line**; the deliberate failure example lives beside it in `files/SIGNATURE-CHECK-EXAMPLE.txt` so a grep for the verdict cannot find two answers. Two calling-convention facts pinned there: `readNumber`'s first label is `from` (Swift's two-word form, `from store:`), and `ObservationStore.publish` takes both arguments unlabelled.
 
 ## Base
 

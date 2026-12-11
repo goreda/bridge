@@ -1,0 +1,12 @@
+Deliberate failure example for 1ns-277 (rule 46a), kept out of SIGNATURE-CHECK.txt so that the
+card's own artefact carries exactly one verdict line: a grep for SIGNATURE_LABELS finds one answer.
+The same script called with one implementation file only, which is the mistake that made 315 look green:
+
+$ python3 tools/check-signature-labels.py packets/dia-20261211-1901/1ns-276/files/PresentedRectReading.swift \
+    packets/dia-20261211-1901/1ns-276/files/RECT-tests.swift effectiveVideoRect
+
+declaration not found in the files given: effectiveVideoRect
+  files given: packets/dia-20261211-1901/1ns-276/files/PresentedRectReading.swift
+  a symbol whose declaration is not among the files given cannot be checked, so this is a failure.
+  example: python3 tools/check-signature-labels.py packets/<block>/<card>/files packets/dia-20261211-1901/1ns-276/files/RECT-tests.swift readNumber
+SIGNATURE_LABELS_MISMATCH
