@@ -820,3 +820,7 @@ Card 1ns-306 (`PlaybackCore.replaceVideoSource`, `n=10`) is cut in the same comm
 ## Round 380: a false verdict from the desk's own checker
 
 `check-signature-labels.py` could not read a parameter list with a closure type: `split_top` counted the `>` of `->` as a generic close, the list truncated at `permit: (() -> Bool)?`, and the recipe conformance check reported mismatches on calls that were correct. The arrow is now skipped and a fixture pins it, because a checker that fails a good card teaches the desk to ignore it.
+
+## Round 382: the packet writer stops adding a blank line at EOF
+
+1ns-307's `PlaybackCore.base.swift` and `.patched.swift` landed ending in `\n\n`, so `git apply` warned on every patch that touched them. The writer now emits `rstrip("\n") + "\n"` for every packet file, and rule 59 carries the sentence: the writer's output must not carry its own warning into the landed tip. A warning that shows up next to a real problem hides it.

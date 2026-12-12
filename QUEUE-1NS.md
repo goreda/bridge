@@ -1726,3 +1726,9 @@ Card 1ns-61, file it touches: `Sources/hud-state-tests/hud-vectors.json`.
 ## Desk rule 59 (2026-12-12 07:56): a blob sha or a size in card text is read in this session, from the landed tip
 
 Every blob sha and every byte size that enters card text is read **in this session, from the landed tip** - never carried from an earlier card, from the desk's own memory, or from another note. The reason is rule 57's reason one step further in: a carried number that is wrong once makes everything built on it wrong, and this one was wrong twice - `43de5659` was written into card 61's note as the blob of `hud-vectors.json` and never was that file's blob (`2af5fb68` at `1059de95`, `f41fc0a4` at current main). If the desk cannot read the source - no checkout of that repo - it does not write a blob sha at all; it cites who measured it and when.
+
+## Round 382 (2026-12-12 07:58): card 308, the persisted manual look names its refusal
+
+**Cut:** `1ns-308` at `packets/dia-20261212-0800/` (`n=12`): `PhotonAdmission.decodeLook` answers `nil` for eight conditions - another schema, a truncated write, an empty value line, extra lines, trailing characters (`1.5x` reads as `1.5` today), a non-finite number, and a value outside 0..<100. The card adds `LookDecodeRefusal` and `decodeLookOutcome` and keeps `decodeLook`'s signature. Every arm is constructible from a string.
+
+**Writer fix in the same commit:** packet bodies are normalised to exactly one trailing newline (`rstrip("\n") + "\n"`); 1ns-307's two landed `.swift` files carry a blank line after the last line and made `git apply` warn on every later patch. The landed copies are recorded, not rewritten.
