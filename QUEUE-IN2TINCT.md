@@ -652,3 +652,13 @@ Desk check, measured: the new file alone - module build exit 0, runner build exi
 **Card state:** in2 open is 188-194 plus 198-205; nothing cut-ready.
 
 waiting on: a new refill before the next card.
+
+## 2026-12-12 11:38 - cards 198-204 now name the shipped pin
+
+`5d90e4a7` was 94 commits behind gorav main `7e9446b5`. Every card cut before this round said "Base pin: gorav `5d90e4a7`". For 198-204 that was a **label** error, not a content error: each anchor file has the same git blob at both refs (measured: `CaptureStats` `0bd0b1eb`, `CacheTuningPolicy` `4037abd0`, `WindowModePlan` `2097cd5e`, `HostTransform` `c019ff4d`, `StereoLookStageSource` `92d3030f`, `PhotonGrainRuntime` `864ecb15`), so the line numbers the cards carry are the shipped line numbers. The cards now say so.
+
+**205 is the exception and keeps its own fix:** its anchor file really differs between the refs, and its correction is a separate commit.
+
+**A measurement rule learned the hard way this round:** a file's blob sha is read with `git rev-parse <ref>:<path>`, not by downloading the content and hashing it. Downloading and hashing mixes transport errors into the measurement - which is exactly what happened here: a trailing newline added by the print step looked like a 1-byte difference in nine files, and a defect was diagnosed and then withdrawn. The print-step detail is a footnote; the rule is the direct read.
+
+waiting on: the `7e9446b5:PlaybackCore.swift` blob from a direct repo read, before 205's carried copy is replaced.
