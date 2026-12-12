@@ -117,3 +117,10 @@ instinct**. `deleted_at` is written in the **same commit** as the deletion, neve
 whose bytes are not yet verified in instinct stays, whatever the card's state: the bridge copy is the
 only copy until then, and deleting it first would leave nothing to verify against.
 
+**The binding constraint, restated 2026-12-12 (no rule number).** The cap was framed as "stop cutting
+cards". Measured that day: 524 open cards across both labs and **0 accepted returns**, so cutting fewer
+cards changes nothing - the stock is 524 and the output is 0. **No new card is cut while
+`accepted returns = 0` and the return path is `unknown`; the work that gets prioritised is the one that
+measures the return path.** Dispatch stays `unknown` until the croupier records a per-card dispatch
+event, and that event is now a precondition for two rules, not one.
+
