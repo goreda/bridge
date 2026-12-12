@@ -1,4 +1,5 @@
 id	lab	cut	sent	returned	second-read	merged	in_owner_build
+gorav-kit-01	1ns	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)
 1ns-119	1ns	2026-12-09	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)
 1ns-121	1ns	2026-12-09	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)
 1ns-154	1ns	2026-12-09	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)

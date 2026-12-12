@@ -25,7 +25,7 @@ busy" cannot be measured here and is not written.
 import os, re, subprocess, sys
 
 QUEUES = [('in2', 'QUEUE-IN2TINCT.md'), ('1ns', 'QUEUE-1NS.md')]
-ROW = re.compile(r'^\|\s*`?((?:in2|1ns)-\d+)`?\s*\|')
+ROW = re.compile(r'^\|\s*`?((?:in2|1ns)-\d+|gorav-kit-\d+)`?\s*\|')
 
 def packets():
     out = set()
@@ -133,7 +133,11 @@ def main():
                 'not measured',
                 "unknown (CI cannot read the owner's home)",
             ])
-    rows.sort(key=lambda r: (r[1], int(r[0].split('-')[1])))
+    def _key(r):
+        # gorav-kit-<n> is a card id too; its numeric part is the last segment
+        num = r[0].rsplit('-', 1)[-1]
+        return (r[1], int(num) if num.isdigit() else 0, r[0])
+    rows.sort(key=_key)
     if '--workers' in sys.argv:
         workers(rows)
         return
