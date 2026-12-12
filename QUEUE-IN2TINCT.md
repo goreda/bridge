@@ -38,7 +38,7 @@ Read 2026-12-12 10:52 +03 from this file's own latest `Card state` line and the 
 | in2-206 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1130/in2-206/TASK.md`; no `returns/in2-206` | **`n=12`** desk run on the new file; **acceptance for the wiring = the lab's full `GorAVFFmpegAdapter` build, NOT a desk number** (desk_compilable NO); no macOS row | |
 | in2-207 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1130/in2-207/TASK.md`; no `returns/in2-207` | **`n=12`** desk run on the new file; **acceptance for the wiring = the lab's full `GorAVFFmpegAdapter` build, NOT a desk number** (desk_compilable NO); no macOS row | `missing` |
 | in2-208 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1145/in2-208/TASK.md`; no `returns/in2-208` | **`n=12`** desk run on the new file; **acceptance for the wiring = the lab's full `real-seek-tests` build, NOT a desk number** (desk_compilable NO); no macOS row | |
-| in2-209 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1152/in2-209/TASK.md`; no `returns/in2-209` | **`n=12`** desk run on the new file (Swift 6.0.3 reinstalled 11:50); **`NOT_RUN (macOS)`** for the call site - the sink is macOS-only and in no Linux target, so that row is **not accepted** | |
+| in2-209 | `withdrawn` | cut 2026-12-12, `packets/dia-20261212-1152/in2-209/TASK.md`; no `returns/in2-209` | **`n=12`** desk run on the new file (Swift 6.0.3 reinstalled 11:50); **`NOT_RUN (macOS)`** for the call site - the sink is macOS-only and in no Linux target, so that row is **not accepted** | |
 | in2-210 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1205/in2-210/TASK.md`; no `returns/in2-210` | **`n=12`** desk run on the new file; **`NOT_RUN (macOS)`** for the call site - a Linux pass must never be reported for the sink file, so that row is **not accepted** | |
 | in2-211 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1210/in2-211/TASK.md`; no `returns/in2-211` | **`n=12`** desk run on the new file; **`NOT_RUN (macOS)`** for the call site - Metal and AppKit, so that row is **not accepted** | |
 | in2-212 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1213/in2-212/TASK.md`; no `returns/in2-212` | **`n=12`** desk run on the new file (claims 1 and 2); **`NOT_RUN (macOS)`** covers **claim 3 only** - the replay's call site needs `GorAVAtomics`, so that one row is **not accepted** | |
@@ -51,7 +51,8 @@ Read 2026-12-12 10:52 +03 from this file's own latest `Card state` line and the 
 | in2-220 | `cut` | cut 2026-12-12, `packets/dia-20261212-1306/in2-220/TASK.md`; no `returns/in2-220` | **`n=14`** desk run (claims 1-3); **`NOT_RUN (desk)`** covers **claim 4 only** - `hosttransform-tests` needs `GorAVAtomics`; presence-first by the owner's 13:04 correction | |
 | in2-221 | `cut` | cut 2026-12-12, `packets/dia-20261212-1324/in2-221/TASK.md`; no `returns/in2-221` | **`FAILURES 3/4`** on the base (red first, four checks); **`NOT_RUN`** covers the product test target (`GorAVAtomics`) and macOS, nothing else | |
 | in2-222 | `cut` | cut 2026-12-12, `packets/dia-20261212-1329/in2-222/TASK.md`; no `returns/in2-222` | **`FAILURES 3/4`** on the base (red first, four checks); **`NOT_RUN`** covers `live-control-tests` (`GorAVAtomics`) and macOS, nothing else | |
-| in2-223 | `cut` | cut 2026-12-12, `packets/dia-20261212-1352/in2-223/TASK.md`; no `returns/in2-223` | **`FAILURES 2/4`** on the base (red first, four checks; the two greens are evidence); **`NOT_RUN`** covers the product target (`GorAVAtomics`), macOS, and Lua execution, nothing else | |
+| in2-223 | `withdrawn` | cut 2026-12-12, `packets/dia-20261212-1352/in2-223/TASK.md`; no `returns/in2-223` | **`FAILURES 2/4`** on the base (red first, four checks; the two greens are evidence); **`NOT_RUN`** covers the product target (`GorAVAtomics`), macOS, and Lua execution, nothing else | |
+| in2-224 | `cut` | cut 2026-12-12, `packets/dia-20261212-1417/in2-224/TASK.md`; replaces in2-209; no `returns/in2-224` | **`FAILURES 1/4`** on the base (text-level witness, no product symbol called); **`NOT_RUN`** covers the `GorAVPlaybackCore` target (`GorAVAtomics`) and macOS, nothing else | |
 
 **The last column is the only one that answers "is the fix in the product", and it is empty for most rows.**
 It asks one question: *is the file this card INTRODUCES in `goreda/gorav`?* Three cards introduce a new file,
@@ -1098,3 +1099,38 @@ landed-on-main=25 mislabelled=5 not-on-main=0 recorded=20 taken=0 recorded-but-u
 real backlog: the 20 are recorded-and-landed-in-the-bridge with **no `returns/` directory** (`recorded-but-
 unrun=20`, the Mac has been closed since 04:36Z), and the 5 are landed cards whose row still says `cut`.
 The gap was a counting artefact, not work waiting.
+
+## 2026-12-12 14:17 - the desk unblocks cards: two withdrawn, one re-cut, and the source stays out
+
+Owner direction, 2440, through main: **no new numbered desk rules, no new counters, no column changes** - the
+desk's job is to unblock cards. Nothing new was added to `DESK-RULES.md`; rules 74-77 and the counter stay as
+they are.
+
+**`in2-223` withdrawn.** It quoted `photon-grain.lua` source lines - `:207`
+`local GRAIN_SIZE_BASE_USER_DEFAULT = GRAIN_SIZE_BASE` and `:217` - and 2440 item 1 is that gor/gorav/middots
+source never enters the bridge in any form. Naming a symbol, a line number or a count is allowed; quoting the
+line is not. The measurement behind the card (Lua names a user default, Swift has nowhere to put one) is still
+true and can be re-cut without a single quoted line.
+
+**`in2-209` withdrawn, and the lab was right.** It asked for a new file
+`Sources/GorAVPlaybackCore/ProviderReleaseProof.swift` declaring `public struct ProviderReleaseProof`. The
+product already declares that type: `Sources/GorAVPlaybackCore/LifetimeRegistry.swift:48`
+`public struct ProviderReleaseProof: Sendable { internal init() {} }` (350 lines, git blob `f5776c49...`), with
+a live consumer at `:317` (`reclaim(_:proof:)`) and the file's own note at `:27` that *nothing can produce* it.
+A new file declaring the same public type in the same module is a redeclaration - the error the lab measured.
+
+**`in2-224` issued in its place**, same intent, correct shape: amend the existing declaration in
+`LifetimeRegistry.swift`, give it `proven(after:)`, keep the init non-public, and name every partial refusal.
+Text-level witness, `FAILURES 1/4` on the base (`missing: no proven(after:)`); the other three checks are
+evidence that must keep holding.
+
+**`in2-204` answered by decision:** the file does not enter the bridge; the card asks for a **report**, and the
+report cites no source.
+
+**`in2-221` answered:** the pipe runs whatever is stored; **no default is canonical by fiat.** No further work
+on that card.
+
+**`in2-200`, `in2-206`, `in2-222` go back to the lab** - the lab that found the defect fixes it.
+
+**`195b-publication-scope.md` corrected:** the phrase "sanitized product code" is gone; product source does not
+enter the bridge in any form.
