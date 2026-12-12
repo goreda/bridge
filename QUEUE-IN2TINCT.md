@@ -28,11 +28,12 @@ Read 2026-12-12 10:52 +03 from this file's own latest `Card state` line and the 
 | in2-193 | `open` | cut round 291, `packets/dia-20261211-1513/in2-193/TASK.md`; lab reports it returned (round 459), no `returns/in2-193` | - |
 | in2-194 | `open` | cut round 291, `packets/dia-20261211-1513/in2-194/TASK.md`; lab reports it returned (round 459), no `returns/in2-194` | - |
 | in2-198 | `open` | cut 2026-12-12, `packets/dia-20261212-1104/in2-198/TASK.md` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0) |
+| in2-200 | `open` | cut 2026-12-12, `packets/dia-20261212-1110/in2-200/TASK.md`; no `returns/in2-200` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0); Linux part only - the plan's **application** is `NOT_RUN (macOS)` |
 
-Every path in the `evidence` column was checked with `git cat-file -e` at 2026-12-12 10:55 +03: 12 of 12 present, and the five absence claims (`returns/1ns-278`, `returns/1ns-279`, `returns/in2-188`, `returns/in2-191`, `returns/in2-194`) confirmed absent. A path that is not in the tree would make this column worse than prose.
+Every path in the `evidence` column was checked with `git cat-file -e` at 2026-12-12 11:09 +03: 13 of 13 present, and the six absence claims (`returns/1ns-278`, `returns/1ns-279`, `returns/in2-188`, `returns/in2-191`, `returns/in2-194`, `returns/in2-200`) confirmed absent. A path that is not in the tree would make this column worse than prose.
 
 
-**Cut-ready behind these seven:** rows **195 to 200** (six), per round 279's `Card state` line; none of the seven open cards is a backlog row still waiting to be cut - every one already has a packet.
+**Cut-ready behind these seven:** row **199** only, per round 279's `Card state` line - 195, 196, 197 were cut on 12-11 and 198 and 200 are cut above; none of the seven open cards is a backlog row still waiting to be cut - every one already has a packet.
 
 **Why four of them read `open` while the lab says returned:** the lab reported 191, 192, 193 and 194 ready at 15:2x on 12-11, and two page reads inside the service window found zero occurrences of those ids in the 49.8 MB bundle (round 459). A return the desk cannot mirror is not evidence, so the state stays `open` and the claim is named in the evidence cell instead of being promoted to a state.
 
@@ -537,5 +538,21 @@ Next in the same order: **`in2-200`** (its app-side literal aspect is grep-verif
 `NOT_RUN (macOS)` means **not accepted**: a card carrying that line is accepted for its Linux part only, and its macOS row stays open until a Mac run exists.
 
 **Card state:** in2 open is 188-194 plus 198; cut-ready rows 199 and 200.
+
+waiting on: nothing - the Mac runner being down delays landing, not cutting.
+
+## 2026-12-12 11:10 - in2-200 issued: the aspect plan is cut, the app-side application is not accepted
+
+**`in2-200` issued** at `packets/dia-20261212-1110/in2-200/TASK.md`, M1, `n=12`. It covers three rows in one function - `PROP-video-params-aspect`, `PROP-keepaspect`, `PROP-keepaspect-window` - because they are one rule: one plan, and an impossible fit refused at the module's own `1e-3` rounding, which `PipSize.fit` already applies.
+
+Base measured at the export: `Sources/GorAVPlaybackCore/WindowModePlan.swift`, 8,349 B, 173 lines, blob `2097cd5e`, sha256 `34ae95ec28c8e6d8...`; grep across the whole export finds no `keepaspect`, no `video-params/aspect` and no `aspectRatio`, so the three rows have nowhere to land.
+
+Desk check, measured: module build exit 0, runner build exit 0, run exit 0, `ALL_CHECKS_PASS n=12` - against a one-file module built from the card's own file, which proves the card's files and not the module; the lab runs the full recipe.
+
+**This card carries one `NOT_RUN (macOS)` row.** The app-side **literal** aspect is grep-verifiable on Linux and is inside the Linux acceptance; applying the plan to the host window is AppKit work in `GorAVMacShell.WindowModeController` and is not. So the card is accepted for its Linux part only, and that line stays visible in the acceptance cell rather than being left for the lab's return to reveal.
+
+Next, last of the three: **`in2-199`**, whose app-side call site is `NOT_RUN (macOS)`.
+
+**Card state:** in2 open is 188-194 plus 198 and 200; cut-ready row 199 only.
 
 waiting on: nothing - the Mac runner being down delays landing, not cutting.
