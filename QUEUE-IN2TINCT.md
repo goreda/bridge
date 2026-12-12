@@ -29,11 +29,12 @@ Read 2026-12-12 10:52 +03 from this file's own latest `Card state` line and the 
 | in2-194 | `open` | cut round 291, `packets/dia-20261211-1513/in2-194/TASK.md`; lab reports it returned (round 459), no `returns/in2-194` | - |
 | in2-198 | `open` | cut 2026-12-12, `packets/dia-20261212-1104/in2-198/TASK.md` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0) |
 | in2-200 | `open` | cut 2026-12-12, `packets/dia-20261212-1110/in2-200/TASK.md`; no `returns/in2-200` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0); Linux part only - the plan's **application** is `NOT_RUN (macOS)` |
+| in2-199 | `open` | cut 2026-12-12, `packets/dia-20261212-1110/in2-199/TASK.md`; no `returns/in2-199` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0); Linux part only - the app-side launch array is `NOT_RUN (macOS)` |
 
-Every path in the `evidence` column was checked with `git cat-file -e` at 2026-12-12 11:09 +03: 13 of 13 present, and the six absence claims (`returns/1ns-278`, `returns/1ns-279`, `returns/in2-188`, `returns/in2-191`, `returns/in2-194`, `returns/in2-200`) confirmed absent. A path that is not in the tree would make this column worse than prose.
+Every path in the `evidence` column was checked with `git cat-file -e` at 2026-12-12 11:12 +03: 14 of 14 present, and the seven absence claims (`returns/1ns-278`, `returns/1ns-279`, `returns/in2-188`, `returns/in2-191`, `returns/in2-194`, `returns/in2-200`, `returns/in2-199`) confirmed absent. A path that is not in the tree would make this column worse than prose.
 
 
-**Cut-ready behind these seven:** row **199** only, per round 279's `Card state` line - 195, 196, 197 were cut on 12-11 and 198 and 200 are cut above; none of the seven open cards is a backlog row still waiting to be cut - every one already has a packet.
+**Cut-ready behind these seven:** none - 195, 196, 197 were cut on 12-11 and 198, 199 and 200 are cut above; the next cut comes from `BACKLOG-IN2TINCT.md`'s 15:33 refill (in2-201 to in2-207), not from the 01:05 list; none of the seven open cards is a backlog row still waiting to be cut - every one already has a packet.
 
 **Why four of them read `open` while the lab says returned:** the lab reported 191, 192, 193 and 194 ready at 15:2x on 12-11, and two page reads inside the service window found zero occurrences of those ids in the 49.8 MB bundle (round 459). A return the desk cannot mirror is not evidence, so the state stays `open` and the claim is named in the evidence cell instead of being promoted to a state.
 
@@ -554,5 +555,19 @@ Desk check, measured: module build exit 0, runner build exit 0, run exit 0, `ALL
 Next, last of the three: **`in2-199`**, whose app-side call site is `NOT_RUN (macOS)`.
 
 **Card state:** in2 open is 188-194 plus 198 and 200; cut-ready row 199 only.
+
+waiting on: nothing - the Mac runner being down delays landing, not cutting.
+
+## 2026-12-12 11:12 - in2-199 issued: the launch cache cluster now renders from the policy, and reads back fail-closed
+
+**`in2-199` issued** at `packets/dia-20261212-1110/in2-199/TASK.md`, M1, `n=12`, for `LAUNCH-cache`, `LAUNCH-cache-secs` and `LAUNCH-cache-pause-initial`. It is the inverse direction the module was missing: the policy table is inbound only, so the launch array is an app-side literal today.
+
+Base measured at the export: `Sources/GorAVPlaybackCore/CacheParity/CacheTuningPolicy.swift`, 17,202 B, 294 lines, blob `4037abd0`, sha256 `798739d5...`, with the three fields at `:72`, `:74`, `:76` and the pinned launch baseline at `:128-138`. The outbound direction is absent: no `"--cache` literal, no `launchArguments`, no `CacheLaunchArguments` anywhere in the export. `PlayArguments.swift` (1,966 B, 43 lines, blob `c60c0aeb`) is the positional `gorav-play` grammar and carries no `cache` mention, so it is not the builder - checked rather than assumed, because a file with that name would have been the obvious place to look and the wrong thing to cite.
+
+Desk check, measured: the new file **and** `CacheTuningPolicy.swift` compiled together - module build exit 0, runner build exit 0, run exit 0, `ALL_CHECKS_PASS n=12`. The policy file is in the module on purpose, so the builder is proven against the real type rather than a stub.
+
+**One `NOT_RUN (macOS)` row:** the app-side call site, the hand-written launch array in `AppDelegate`, is app work; the rendering is Linux-measured. Accepted for the Linux part only.
+
+**Card state:** in2 open is 188-194 plus 198, 199 and 200; **nothing from the 01:05 list is left cut-ready.**
 
 waiting on: nothing - the Mac runner being down delays landing, not cutting.
