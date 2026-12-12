@@ -49,6 +49,7 @@ Read 2026-12-12 10:52 +03 from this file's own latest `Card state` line and the 
 | in2-217 | `recorded` (effective; 206 superseded) | cut 2026-12-12, `packets/dia-20261212-1241/in2-217/TASK.md`; no `returns/in2-217` | **`n=17`** desk run, **all three claims measured on Linux** - the consumer (`effectiveVideoGeometry` overload) lives in the same module, so this card carries **no `NOT_RUN` row** | `missing` |
 | in2-219 | `cut` | cut 2026-12-12, `packets/dia-20261212-1300/in2-219/TASK.md`; no `returns/in2-219` | **`n=14`** desk run (claims 1-3); **`NOT_RUN (desk)`** covers **claim 4 only** - `GorAVMetalPresenter` is macOS; `precut-file-check.sh`: both names free | |
 | in2-220 | `cut` | cut 2026-12-12, `packets/dia-20261212-1306/in2-220/TASK.md`; no `returns/in2-220` | **`n=14`** desk run (claims 1-3); **`NOT_RUN (desk)`** covers **claim 4 only** - `hosttransform-tests` needs `GorAVAtomics`; presence-first by the owner's 13:04 correction | |
+| in2-221 | `cut` | cut 2026-12-12, `packets/dia-20261212-1324/in2-221/TASK.md`; no `returns/in2-221` | **`FAILURES 3/4`** on the base (red first, four checks); **`NOT_RUN`** covers the product test target (`GorAVAtomics`) and macOS, nothing else | 
 
 **The last column is the only one that answers "is the fix in the product", and it is empty for most rows.**
 It asks one question: *is the file this card INTRODUCES in `goreda/gorav`?* Three cards introduce a new file,
@@ -976,3 +977,24 @@ The desk first proposed a witness that calls `displaySize` in `hosttransform-tes
 **`in2-220`** at `packets/dia-20261212-1306/in2-220/TASK.md`, pin `7e9446b5`, `n=14`. `productFileState` answers present / missing / no-root, and the missing message names the file **and the card**: `missing: DisplaySize.swift (in2-217 not in product)`. The tree-side check prints that line and keeps going, so the target compiles whether or not the product has the file.
 
 **Name check:** `precut-file-check.sh ProductWitness.swift PRODUCTWITNESS-tests.swift` -> free, free (rule 71).
+
+## 2026-12-12 13:25 - in2-221 issued: the grain number that runs is not the number he set
+
+The owner reported it himself on 2026-12-08 22:10 - grain size pulled to odd values, too much grain,
+strength behaviour faulty - and it was open at the end of that day. The card does not re-describe the
+symptom. It names where the number he set stops being the number that runs:
+
+`PhotonGrainRuntime.swift:40` starts `bases` at `GRAIN_SIZE 0.8` / `BASE_STRENGTH 6` and **nothing
+outside writes it** (`init` takes two bounds and no value; every `bases` write is inside the runtime's own
+commands). `PhotonPresenterProducer.swift:73` builds the runtime with no arguments and never calls
+`command(...)`, so the shader receives the runtime's own `p`. `:126` `seek()` sets
+`p["BASE_STRENGTH"] = 6`, a constant, unless `manualStrength`. And `LookParameters.swift:141`/`:148`
+publish `"1.2"` / `"5.0"` on a second surface. His recorded baseline is `1.00` / `3.80`.
+
+**The fix direction is the pipe, not the number** (owner through main, 13:23): a stored value must reach
+the runtime, and a seek must not choose a strength. Setting `1.00`/`3.80` as constants is refused - those
+are his 2026-09-30 values, and a constant carries a guess that looks measured.
+
+**Desk run:** `FAILURES 3/4` on the base, four checks, Linux Swift 6.0.3, the four shipped files compiled
+standalone. The product test target is `NOT_RUN` (`GorAVPlaybackCore` needs `GorAVAtomics`), and macOS is
+`NOT_RUN`; nothing else is.
