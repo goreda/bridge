@@ -1,0 +1,114 @@
+DIGEST seq idx=0 pts=0 key=1 sha=e42e3daafa607ead
+DIGEST seq idx=1 pts=512 key=0 sha=5f29e3a93245b71d
+DIGEST seq idx=2 pts=1024 key=0 sha=64a98046185e514c
+DIGEST seq idx=3 pts=1536 key=0 sha=2da9b0842a9f9f42
+DIGEST seq idx=4 pts=2048 key=0 sha=782f61aa5c71649f
+DIGEST seq idx=5 pts=2560 key=0 sha=030666596907d187
+DIGEST seq idx=6 pts=3072 key=0 sha=1ee92af26b551b33
+DIGEST seq idx=7 pts=3584 key=0 sha=ae8244d3cab94da2
+DIGEST seq idx=8 pts=4096 key=0 sha=f675659d7163e96b
+DIGEST seq idx=9 pts=4608 key=0 sha=a61b78ec0bf0b976
+DIGEST seq idx=10 pts=5120 key=0 sha=c368712fd48e8660
+DIGEST seq idx=11 pts=5632 key=0 sha=53d47d103b36f346
+DIGEST seq idx=12 pts=6144 key=1 sha=4e7fcc6b082f7dad
+PASS seq.frames
+PASS real.opened
+PASS real.binding
+PASS real.caps
+PASS real.committed
+PASS real.nativeReady
+PASS real.ackOnce
+PASS real.ackRev2
+PASS real.factsReturn
+PASS real.factsFlush
+PASS real.factsReconciled
+PASS real.factsTicks
+PASS real.revAdvanced
+PASS real.bindingNowRev2
+DIGEST postseek wantIdx=30 sha=nil
+Swift/ContiguousArrayBuffer.swift:691: Fatal error: Index out of range
+
+*** Signal 4: Backtracing from 0x7fa2424e2e16... done ***
+
+*** Program crashed: Illegal instruction at 0x00007fa2424e2e16 ***
+
+Platform: x86_64 Linux (Ubuntu 22.04.5 LTS)
+
+Thread 0 "realseek":
+
+  0      0x00007fa24064280a <unknown> in libc.so.6
+  1 [ra] 0x00007fa24b8e8a49 _dispatch_sig_thread + 8 in libdispatch.so
+...
+
+Thread 1:
+
+  0  0x00007fa240691117 <unknown> in libc.so.6
+...
+
+Thread 2:
+
+  0      0x00007fa240725eae <unknown> in libc.so.6
+  1 [ra] 0x00007fa24b8e7e12 _dispatch_mgr_invoke + 129 in libdispatch.so
+  2 [ra] 0x00007fa24b8e7d7d _dispatch_mgr_thread + 108 in libdispatch.so
+  3 [ra] 0x00007fa24b8eaef5 _dispatch_worker_thread + 436 in libdispatch.so
+...
+
+Thread 3:
+
+  0  0x00007fa240691117 <unknown> in libc.so.6
+...
+
+Thread 4 crashed:
+
+  0                  0x00007fa2424e2e16 _assertionFailure(_:_:file:line:flags:) + 438 in libswiftCore.so
+  1 [ra]             0x00007fa24238148d Array.subscript.getter + 124 in libswiftCore.so
+  2 [ra]             0x000056177d5599d9 static RealSeekTests.main() + 3880 in realseek
+  3 [async] [system] 0x000056177d55ee90 static RealSeekTests.$main() in realseek
+  4 [async] [system] 0x000056177d55f1d0 async_MainTQ0_ in realseek
+  5 [async] [thunk]  0x000056177d55f270 thunk for @escaping @convention(thin) @async () -> () in realseek
+  6 [async] [thunk]  0x000056177d55f6e0 partial apply for thunk for @escaping @convention(thin) @async () -> () in realseek
+  7 [async] [system] 0x00007fa24b9885e0 completeTaskWithClosure(swift::AsyncContext*, swift::SwiftError*) in libswift_Concurrency.so
+...
+
+Thread 5:
+
+  0  0x00007fa240691117 <unknown> in libc.so.6
+...
+
+
+Registers:
+
+rax 0x0000000000000000  0
+rdx 0x0000000000000001  1
+rcx 0x0000000000000001  1
+rbx 0x00000007fa230005  34261368837
+rsi 0x0000000000000007  7
+rdi 0x00007fa2300008e0  01 00 01 00 03 00 02 00 02 00 01 00 02 00 00 00  ················
+rbp 0x00007fa2377fa6d0  10 a7 7f 37 a2 7f 00 00 8d 14 38 42 a2 7f 00 00  ·§·7¢·····8B¢···
+rsp 0x00007fa2377fa640  60 a6 7f 37 a2 7f 00 00 50 cb 64 42 a2 7f 00 00  `¦·7¢···PËdB¢···
+ r8 0x00007fa230005ba0  05 00 23 fa 07 00 00 00 20 ee 6f e8 c9 43 34 4d  ··#ú···· îoèÉC4M
+ r9 0x00007fa2377fa430  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  ················
+r10 0x0000000000000000  0
+r11 0x4d3443c9e86fee20  5563145974176542240
+r12 0x00007fa2377fa640  60 a6 7f 37 a2 7f 00 00 50 cb 64 42 a2 7f 00 00  `¦·7¢···PËdB¢···
+r13 0x00005617adc621f8  22 00 00 00 00 00 00 f0 c0 21 0f 38 a2 7f 00 00  "······ðÀ!·8¢···
+r14 0x0000000000000002  2
+r15 0x00007fa2377fa640  60 a6 7f 37 a2 7f 00 00 50 cb 64 42 a2 7f 00 00  `¦·7¢···PËdB¢···
+rip 0x00007fa2424e2e16  0f 0b 48 8d 35 a1 09 fb ff 48 8d 55 80 45 31 e4  ··H·5¡·ûÿH·U·E1ä
+
+rflags 0x0000000000010202  
+
+cs 0x0033  fs 0x0000  gs 0x0000
+
+
+Images (60 omitted):
+
+0x000056177d550000–0x000056177d5618d0 d4c1443bf4243f59761eaf9d3a33535fddadf5b2 realseek                /tmp/b1b/bin/realseek
+0x00007fa240600000–0x00007fa2407bc401 095c7ba148aeca81668091f718047078d57efddb libc.so.6               /usr/lib/x86_64-linux-gnu/libc.so.6
+0x00007fa242200000–0x00007fa2427b07e0 a4578d73fd5f05667918e56954bd1b9e26b27eb6 libswiftCore.so         /tmp/tc62/usr/lib/swift/linux/libswiftCore.so
+0x00007fa24b8b6000–0x00007fa24b8fe250 1705bc2e1dfbb8bd7772f2e7ec69716dca926cb5 libdispatch.so          /tmp/tc62/usr/lib/swift/linux/libdispatch.so
+0x00007fa24b915000–0x00007fa24b9a4f48 aa206d41e40b0283ae026805caeffe5536c115c0 libswift_Concurrency.so /tmp/tc62/usr/lib/swift/linux/libswift_Concurrency.so
+
+Backtrace took 0.01s
+
+timeout: the monitored command dumped core

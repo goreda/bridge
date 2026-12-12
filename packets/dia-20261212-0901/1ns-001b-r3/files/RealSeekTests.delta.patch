@@ -1,0 +1,31 @@
+diff --git a/Sources/real-seek-tests/RealSeekTests.swift b/Sources/real-seek-tests/RealSeekTests.swift
+index 88d1876..afc8cca 100644
+--- a/Sources/real-seek-tests/RealSeekTests.swift
++++ b/Sources/real-seek-tests/RealSeekTests.swift
+@@ -47,7 +47,14 @@ func chk(_ name: String, _ cond: Bool) {
+             }
+             _ = await d0.closeAndReport(session: SessionID(uncheckedEpoch: 100))
+         } catch { print("FAIL seq.open \(error)"); exit(1) }
+-        chk("seq.frames", frames.count > 12)
++        // The seek at :66 targets 1.2 s on this fixture's 25 fps: frame 30. The number is the
++        // fixture's, and it is the same 30 that targetTicks at :97 encodes.
++        let targetOffsetFrames = 30
++        chk("seq.frames", frames.count > targetOffsetFrames)
++        if frames.count <= targetOffsetFrames {
++            print("FINAL pass=\(pass) fail=\(fail)")
++            exit(1)                                                   // clean exit: nothing below may index
++        }
+         // contract path through the driver
+         do {
+             let dec = FFmpegSoftwareDecoder()
+@@ -95,8 +102,8 @@ func chk(_ name: String, _ cond: Bool) {
+             // seekLandingTarget discard is the backstop, not the mechanism.
+             let step = (frames[1].pts ?? 0) - (frames[0].pts ?? 0)
+             let targetTicks = (frames[0].pts ?? 0) + 30 * step
+-            let wantIdx = frames.firstIndex(where: { ($0.pts ?? Int64.min) >= targetTicks }) ?? 30
+-            print("DIGEST postseek wantIdx=\(wantIdx) sha=\(got ?? "nil")")
++            let wantIdx = targetOffsetFrames                              // at :98, no `?? 30`, no firstIndex
++            print("DIGEST postseek wantIdx=\(wantIdx) frames=\(frames.count) sha=\(got ?? "nil")")
+             chk("real.landingBackwardKf", got == frames[wantIdx].digest)
+             // second seek: correlation monotonicity + revision 3
+             let out2 = await driver.seek(on: dec, position: try! RationalTime(value: 1, timescale: 10)) { rev, _ in acks.add(rev) }

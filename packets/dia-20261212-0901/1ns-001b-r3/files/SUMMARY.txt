@@ -1,0 +1,17 @@
+card 1b r3, base 88d18760 / 1ec32b58 / 126 lines, 2026-12-12T09:00:52+03:00
+
+delta: 1 file, 2 hunks, +10/-3 -> 133 lines, content_sha256 b940734c9373aa803280bca835eed9ede052b50e7412f820b776afff0ef43df5, git_blob afc8ccad4983c7da1cbe1b1d6007ee9cb96ffa4b
+git apply --check: OK on a clean tree holding the declared base at Sources/real-seek-tests/RealSeekTests.swift
+
+BEFORE (same binary chain, unpatched test):
+  13 frames: exit 132 (128+4), Signal 4 SIGILL, Swift/ContiguousArrayBuffer.swift:691 Index out of range, 13 DIGEST seq, 14 PASS 0 FAIL, trap at :100
+  40 frames: exit 0, 40 DIGEST seq, 22 PASS 0 FAIL, wantIdx=30 sha=1f00d272dc2949d2
+
+AFTER (patched test):
+  13 frames: exit 1, 'FAIL seq.frames', 'FINAL pass=0 fail=1', no trap, no SIGILL
+  40 frames: exit 0, 22 PASS 0 FAIL, 'DIGEST postseek wantIdx=30 frames=40 sha=1f00d272dc2949d2'
+  the 40-frame DIGEST seq lines are byte-identical to the pre-fix run (diff empty)
+
+REF-EXACT PlaybackCore: snapshot gorav-4b651d8d-playbackcore (bridge 44a5f6b), 102 files, 102/102 content_sha256 verified, main's bytes (not the lane's).
+Rebuilt with that PlaybackCore and the patched test: identical results on both fixtures -> ref-tam, ayni sonuc.
+NOT_MEASURED: correctness class (landing compared against the same decoder's own sequential pass; VT path absent off Darwin, attach returns -2).
