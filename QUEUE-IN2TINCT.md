@@ -46,6 +46,7 @@ Read 2026-12-12 10:52 +03 from this file's own latest `Card state` line and the 
 | in2-214 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1226/in2-214/TASK.md`; no `returns/in2-214` | **`n=14`** desk run on the three files that carry the binding (claims 1 and 2); refill's `desk_compilable` = **NO (needs GorAVAtomics)**, so the full-module build stays the lab's measure; **`NOT_RUN (macOS)`** covers **claim 3 only** - the shell call site |
 | in2-215 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1232/in2-215/TASK.md`; no `returns/in2-215` | **`n=14`** desk run on the new file (claims 1 and 2); refill's `desk_compilable` = **NO (needs GorAVAtomics)**; **`NOT_RUN (macOS)`** covers **claim 3 only** - the `hud-state-tests` call site |
 | in2-216 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1237/in2-216/TASK.md`; no `returns/in2-216` | `files/rename-check.sh` **red on the base (exit 1), green after the rename (exit 0)** - claims 1 and 2 measured on the desk; **`NOT_RUN (desk)`** covers **claim 3 only** - the module build needs `GorAVAtomics`/`GorAVCore` |
+| in2-219 | `cut` | cut 2026-12-12, `packets/dia-20261212-1300/in2-219/TASK.md`; no `returns/in2-219` | **`n=14`** desk run (claims 1-3); **`NOT_RUN (desk)`** covers **claim 4 only** - `GorAVMetalPresenter` is macOS; `precut-file-check.sh`: both names free |
 | in2-217 | `landed` (effective; 206 superseded) | cut 2026-12-12, `packets/dia-20261212-1241/in2-217/TASK.md`; no `returns/in2-217` | **`n=17`** desk run, **all three claims measured on Linux** - the consumer (`effectiveVideoGeometry` overload) lives in the same module, so this card carries **no `NOT_RUN` row** |
 
 Every path in the `evidence` column was checked with `git cat-file -e` at 2026-12-12 11:26 +03: 19 of 19 present, and the twelve absence claims (`returns/1ns-278`, `returns/1ns-279`, `returns/in2-188`, `returns/in2-191`, `returns/in2-194`, `returns/in2-200`, `returns/in2-199`, `returns/in2-201`, `returns/in2-202`, `returns/in2-203`, `returns/in2-204`, `returns/in2-205`) confirmed absent. A path that is not in the tree would make this column worse than prose.
@@ -948,3 +949,23 @@ The word `landed` read as "the fix is in the product". It is not. Measured at 12
 **Why `in-product = 0` is the expected state today, and still worth a column:** the Mac has been closed since 04:36Z and `goreda/gorav` has had no runner, so nothing could carry a bridge card into the product. The danger is not the number, it is a column that hides it: "20 landed" reads as "20 fixes in the product", and tomorrow that sentence is a lie nobody wrote.
 
 **Rule 72 corrected in the same spirit:** the third state is **`in-product`**, not `landed`. A card closes when it is in the product; a card that is only recorded is waiting for the leg that carries it.
+
+## 2026-12-12 13:01 - in2-219 issued: the presenter can read the aspect, and today's framing does not move
+
+Owner decision at 12:58 was option (2), with a condition that decides whether it is a card at all: the presenter must **see** the aspect **and** `frameWidth` must **not** change. Either half alone is a no-op or a decision taken by nobody.
+
+**`in2-219`** at `packets/dia-20261212-1300/in2-219/TASK.md`, pin `7e9446b5`, `n=14`. `PresenterSourceFacts` carries the coded size, the nullable aspect and its origin; `presenterFrameSize` returns the coded size **for every aspect** (asserted across five, S14) so framing is provably unchanged; `presenterDisplaySize` is what a flip would pass; `presenterFlipWouldChangeFraming` names the sources whose framing would actually move.
+
+**The flip is one call**, and the card says what would make it wrongly cut: if option (1) is still a "which module carries it" question after this card, this card was cut wrong.
+
+**Name check before the cut:** `precut-file-check.sh PresenterSourceFacts.swift PRESENTERFACTS-tests.swift` -> `free`, `free`, exit 0. Rule 71 applied for the first time on a fresh card.
+
+**Two cards I am not cutting, with reasons:** `timing-ledger-tests`' unclaimed file is **ops's** (`scripts/check-target-sources.py` found it; lane `c20af40c` fixes it), so a desk card there would duplicate another seat. The `video-params` call site is next in line after this card.
+
+## 2026-12-12 13:02 - the `video-params` call site cannot be a desk card, and the next measurable card is a witness in `hosttransform-tests`
+
+**The call site is not measurable here.** `video-params`' call site is an extension on `FrameObservation` inside `Sources/GorAVFFmpegAdapter/FFmpegSoftwareDecoder.swift`; that target needs `CFFmpeg` and the FFmpeg build, so every claim such a card makes would be `NOT_RUN (desk)` - a card whose test cannot run proves nothing, which is the placement rule this queue already applied when it put `in2-194`'s decision in core rather than beside the presenter. Cutting it here would produce a packet with zero measured claims, so it stays with whoever can build the adapter.
+
+**What is measurable, and red first:** `Sources/hosttransform-tests/main.swift` is a Linux target that already calls `effectiveVideoGeometry` and `effectiveVideoRect`. On `goreda/gorav` main, `DisplaySize.swift` **does not exist** (probed 12:59: 404), so checks there that call `displaySize` are **red on the base by construction** - the symbol is missing - and go green when `in2-217`'s file reaches the product. That is a witness in the tree instead of only in a packet, and it is the honest shape for the next card: it depends on the in-product leg, and it says so.
+
+**Not cut yet, because it names a dependency the product does not have today** (`in-product = 0`). The card is written down here so the next cut is a decision, not a search.
