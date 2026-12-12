@@ -461,3 +461,9 @@ path  responsibility  planned target  allowed-small reason  baseline id  vendor 
 measured from the archive `policy.tsv` (`inputs/198k/reporter-*/files/archive/gor/architecture/policy.tsv`, 43 `GorAVPlaybackCore` rows): a gorav file under `Packages/gorav/` is `gorav-vendored`, target `-`, baseline `gorav-vendor-2026-11-15`, and the last three columns empty. `tools/policy-row.py --path <repo path>` prints the row and refuses a path that is not repo-relative, and the packet carries its `POLICY_ROW_OK columns=8` line.
 
 A **patch** card needs no row: it changes a file the policy already lists. That is one more reason the call-site form is the cheap form.
+
+## 55. A card in a module subdirectory says so in its Run block (desk, 2026-12-12 04:15, from the ops run)
+
+1ns-290's product file is `Sources/GorAVPlaybackCore/CaptureStats/HeatComparison.swift`, and the first ops pass built the module from `Sources/GorAVPlaybackCore/*.swift` alone: the file was not in the build, and the failure read `ProcessCPUReading` not found rather than naming the real cause. Copying the card's file to the module's top level is **not** the fix - the packet carries the file at its real path, and a card whose file moved for the build is a different card.
+
+**So a card whose file sits below the module root states the glob in its Run block** (`Sources/<Module>/*.swift Sources/<Module>/*/*.swift`), and the Run block is written from the path the card actually replaces, not from the path the previous card in the family used. Checked at cut for every open packet: 286, 287, 233v2, 234v2, 288 and 289 are all at a module root and need no change; 290 is the only nested one and its Run block now carries the glob.
