@@ -1,0 +1,3 @@
+lab	open_dispatched	open_queue	cap	seats_busy_reported	dispatched_ids	queue_ids
+in2	20	29	20	not reported	in2-4,in2-5,in2-6,in2-22,in2-30,in2-31,in2-41,in2-45,in2-183,in2-184,in2-185,in2-186,in2-187,in2-188,in2-189,in2-190,in2-191,in2-192,in2-193,in2-194	in2-1,in2-2,in2-3,in2-198,in2-199,in2-200,in2-201,in2-202,in2-203,in2-204,in2-205,in2-206,in2-207,in2-208,in2-209,in2-210,in2-211,in2-212,in2-213,in2-214,in2-215,in2-216,in2-217,in2-219,in2-220,in2-221,in2-222,in2-223,in2-224
+1ns	19	0	20	not reported	1ns-119,1ns-121,1ns-154,1ns-156,1ns-157,1ns-209,1ns-210,1ns-211,1ns-212,1ns-213,1ns-214,1ns-215,1ns-216,1ns-267,1ns-268,1ns-269,1ns-270,1ns-278,1ns-279	-

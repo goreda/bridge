@@ -101,6 +101,28 @@ def workers(rows):
     print('# the cap is %d per lab: anything past it is queue, listed by newest cut first.' % CAP)
     print("# seats_busy_reported is the lab's own line, labelled; it is never measured here.")
 
+def ceiling(rows):
+    """docs/review/DISPATCH-CEILING.tsv - the dispatch cap answered without touching a
+    FLOW column (2446: no column changes). One row per lab.
+    open_dispatched is measured: the card is open and a packet exists for it.
+    Past CAP the newest cuts are queue, not dispatch, and they are named here."""
+    out = ['lab\topen_dispatched\topen_queue\tcap\tseats_busy_reported\tdispatched_ids\tqueue_ids']
+    for lab in ('in2', '1ns'):
+        mine = [r for r in rows if r[1] == lab]
+        open_cards = [r for r in mine if r[4] != 'yes']
+        sent = [r for r in open_cards if r[3] == 'yes']
+        unsent = [r for r in open_cards if r[3] != 'yes']
+        over = max(0, len(sent) - CAP)
+        queue = unsent + (sent[-over:] if over else [])
+        dispatched = sent[:len(sent) - over] if over else sent
+        out.append('\t'.join([lab, str(len(dispatched)), str(len(queue)), str(CAP),
+                              seats_reported(lab),
+                              ','.join(r[0] for r in dispatched) or '-',
+                              ','.join(r[0] for r in queue) or '-']))
+    open('docs/review/DISPATCH-CEILING.tsv', 'w', encoding='utf-8').write('\n'.join(out) + '\n')
+    print('rows:', len(out) - 1)
+
+
 def main():
     have_packet = packets()
     rows = []
@@ -138,6 +160,9 @@ def main():
     rows.sort(key=lambda r: (r[1], int(r[0].split('-')[1])))
     if '--workers' in sys.argv:
         workers(rows)
+        return
+    if '--ceiling' in sys.argv:
+        ceiling(rows)
         return
     with open('docs/review/FLOW.tsv', 'w', encoding='utf-8') as f:
         f.write('id\tlab\tcut\tsent\treturned\tsecond-read\tmerged\tin_owner_build\n')
