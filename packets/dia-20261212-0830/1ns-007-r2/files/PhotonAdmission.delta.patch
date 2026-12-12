@@ -1,0 +1,179 @@
+--- a/Sources/GorAVPlaybackCore/PhotonAdmission.swift
++++ b/Sources/GorAVPlaybackCore/PhotonAdmission.swift
+@@ -339,25 +339,118 @@
+             return (c, nil)
+         }
+ 
++        /// Why a manual sample did not become a learned look. Nine conditions, each named once.
++        public enum LearningRefusal: Error, Sendable, Equatable {
++            /// The sender is not in the manual state: nothing to learn from.
++            case notManual
++            /// Manual state without a learner: the action's identity was never bound.
++            case noLearner
++            /// The value is not a number.
++            case valueNotFinite(Double)
++            /// The value is outside the look band.
++            case valueOutOfBand(Double)
++            /// No scene was supplied, so the sample cannot be placed.
++            case sceneMissing
++            /// The document moved under the action between samples.
++            case revisionMoved(expected: Int, got: Int)
++            /// A different scene from the ones already collected for this action.
++            case sceneChanged(from: Int, to: Int)
++            /// The store refused the learned value.
++            case saveFailed
++            /// The document is bound but the resume did not take.
++            case resumeFailed
++
++            /// Only the store can recover on its own; every other refusal is decided by the caller's own state.
++            public var retryable: Bool { if case .saveFailed = self { return true }; return false }
++        }
++
++        /// What one manual sample did. `collected` is progress, not a refusal: the learner needs more
++        /// samples and the caller must keep feeding them.
++        public enum SampleOutcome: Sendable, Equatable {
++            case collected(samples: Int, needed: Int)
++            case learned(look: Double)
++            case refused(LearningRefusal)
++        }
++
++        /// Why a receipt was not applied. Eleven cases for the ten conditions of the validity guard
++        /// plus the two above it; the document generation and name share `documentMismatch`.
++        public enum AckRefusal: Error, Sendable, Equatable {
++            case noPending
++            case rejected(reason: String)
++            case commandIdMismatch(expected: Int, got: Int?)
++            case documentMismatch
++            case negativeRevision(Int)
++            case negativeSerial(Int)
++            case serialBelowFloor(floor: Int, got: Int)
++            case foreignOrigin(String?)
++            case baseMismatch
++            case strengthMismatch(expected: Double, got: Double?)
++            case revisionSequenceViolation(status: Status, revision: Int, expected: Int)
++
++            /// A receipt is the document's own word; a second receipt will not make a mismatched one fit.
++            public var retryable: Bool { false }
++        }
++
++        /// What one receipt did.
++        public enum AckOutcome: Sendable, Equatable {
++            case applied(revision: Int, serial: Int)
++            case noop(revision: Int)
++            case refused(AckRefusal)
++        }
++
++        /// The named form of `ack`: the same state machine, the same holds, the same log line, and a
++        /// refusal that says which of the ten conditions failed instead of one `invalid-ack`.
+         @discardableResult
+-        public func ack(_ a: Receipt) -> Bool {
+-            guard let p = pending else { log("ACK_IGNORED"); return false }
++        public func ackOutcome(_ a: Receipt) -> AckOutcome {
++            guard let p = pending else { log("ACK_IGNORED"); return .refused(.noPending) }
+             let c = p.command
+             if a.commandId == c.id, a.docGen == doc?.gen, a.docName == doc?.name, a.status == .rejected {
+                 // Rejection is not application. Keep explicit HOLD until separately
+                 // source-bound reconciliation; never retry over a new manual action.
+-                rejected = a; hold(reason: "rejected:" + (a.reason ?? "")); return false
++                rejected = a; hold(reason: "rejected:" + (a.reason ?? ""))
++                return .refused(.rejected(reason: a.reason ?? ""))
++            }
++            guard a.commandId == c.id else {
++                hold(reason: "invalid-ack"); return .refused(.commandIdMismatch(expected: c.id, got: a.commandId))
++            }
++            guard a.docGen == doc?.gen, a.docName == doc?.name else {
++                hold(reason: "invalid-ack"); return .refused(.documentMismatch)
++            }
++            guard a.revision >= 0 else {
++                hold(reason: "invalid-ack"); return .refused(.negativeRevision(a.revision))
++            }
++            guard a.serial >= 0 else {
++                hold(reason: "invalid-ack"); return .refused(.negativeSerial(a.serial))
++            }
++            guard a.serial >= c.serialFloor else {
++                hold(reason: "invalid-ack"); return .refused(.serialBelowFloor(floor: c.serialFloor, got: a.serial))
++            }
++            guard a.origin == "AUTO_COMMAND" else {
++                hold(reason: "invalid-ack"); return .refused(.foreignOrigin(a.origin))
++            }
++            guard a.base == base else {
++                hold(reason: "invalid-ack"); return .refused(.baseMismatch)
++            }
++            guard a.acceptedStrength == c.expectedStrength else {
++                hold(reason: "invalid-ack"); return .refused(.strengthMismatch(expected: c.expectedStrength, got: a.acceptedStrength))
++            }
++            guard (a.status == .applied && a.revision == c.revision + 1) || (a.status == .noop && a.revision == c.revision) else {
++                hold(reason: "invalid-ack")
++                return .refused(.revisionSequenceViolation(status: a.status, revision: a.revision,
++                                                           expected: a.status == .applied ? c.revision + 1 : c.revision))
+             }
+-            guard a.commandId == c.id, a.docGen == doc?.gen, a.docName == doc?.name,
+-                  a.revision >= 0, a.serial >= 0, a.serial >= c.serialFloor,
+-                  a.origin == "AUTO_COMMAND", a.base == base,
+-                  a.acceptedStrength == c.expectedStrength,
+-                  (a.status == .applied && a.revision == c.revision + 1) || (a.status == .noop && a.revision == c.revision)
+-            else { hold(reason: "invalid-ack"); return false }
+             revision = a.revision; serial = a.serial
+             pending = nil; state = .ready; reason = nil
+             log("ACK_RECEIVE", ["command_id": String(a.commandId ?? -1), "revision": String(a.revision),
+                                 "latency": String(clock() - p.sentAt)])
++            if a.status == .noop { return .noop(revision: a.revision) }
++            return .applied(revision: a.revision, serial: a.serial)
++        }
++
++        /// The boolean answer stays exactly what it was: true only when the receipt was applied or noop.
++        @discardableResult
++        public func ack(_ a: Receipt) -> Bool {
++            if case .refused = ackOutcome(a) { return false }
+             return true
+         }
+ 
+@@ -389,21 +482,39 @@
+             return true
+         }
+ 
++        /// The named form of `sample`. One refusal per condition, and the third sample of a run is
++        /// `collected`, not a refusal: the learner needs more, nothing failed.
+         @discardableResult
+-        public func sample(_ value: Double, scene: Int?, revisionAfter: Int) -> Bool {
+-            guard state == .manual, var l = learner, PhotonAdmission.finite(value),
+-                  value > Limits.lookMin, value < Limits.lookMax,
+-                  let scene, revisionAfter == l.action.revision else { hold(reason: "learning-fence"); return false }
+-            if let s = l.scene, s != scene { hold(reason: "scene-change"); return false }
++        public func sampleOutcome(_ value: Double, scene: Int?, revisionAfter: Int) -> SampleOutcome {
++            guard state == .manual else { hold(reason: "learning-fence"); return .refused(.notManual) }
++            guard var l = learner else { hold(reason: "learning-fence"); return .refused(.noLearner) }
++            guard PhotonAdmission.finite(value) else { hold(reason: "learning-fence"); return .refused(.valueNotFinite(value)) }
++            guard value > Limits.lookMin, value < Limits.lookMax else { hold(reason: "learning-fence"); return .refused(.valueOutOfBand(value)) }
++            guard let scene else { hold(reason: "learning-fence"); return .refused(.sceneMissing) }
++            guard revisionAfter == l.action.revision else {
++                hold(reason: "learning-fence")
++                return .refused(.revisionMoved(expected: l.action.revision, got: revisionAfter))
++            }
++            if let s = l.scene, s != scene { hold(reason: "scene-change"); return .refused(.sceneChanged(from: s, to: scene)) }
+             l.scene = scene; l.values.append(value); learner = l
+-            guard l.values.count >= Limits.learningSamples else { return false } // Preserved existing count.
++            guard l.values.count >= Limits.learningSamples else {
++                // Preserved existing count: the sample was accepted, the learner needs more.
++                return .collected(samples: l.values.count, needed: Limits.learningSamples)
++            }
+             let learned = l.values.sorted()[1] // median of 3 (source index 2, 1-based)
+-            guard save?(learned, l.action) == true else { hold(reason: "save-failed"); return false }
+-            guard resumeFn?(l.action.doc, l.action.actionId, l.action.revision) == true else { hold(reason: "resume-failed"); return false }
++            guard save?(learned, l.action) == true else { hold(reason: "save-failed"); return .refused(.saveFailed) }
++            guard resumeFn?(l.action.doc, l.action.actionId, l.action.revision) == true else { hold(reason: "resume-failed"); return .refused(.resumeFailed) }
+             lookR = learned; learner = nil; state = .ready; reason = nil
+             receiverSuppressionUnresolved = false
+             log("LOOK_LEARNED", ["action_id": String(l.action.actionId)])
+-            return true
++            return .learned(look: learned)
++        }
++
++        /// The boolean answer stays exactly what it was: true only when a look was learned.
++        @discardableResult
++        public func sample(_ value: Double, scene: Int?, revisionAfter: Int) -> Bool {
++            if case .learned = sampleOutcome(value, scene: scene, revisionAfter: revisionAfter) { return true }
++            return false
+         }
+     }
+ 
