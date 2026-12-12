@@ -1,0 +1,21 @@
+1ns-310 - desk evidence, NOT a lab return
+
+This directory holds the four files the desk's measurement was made from and with, so the merge queue's
+manifest can name them by digest instead of trusting a number in prose.
+
+Counting rule used here, stated so it can be checked: lines = newlines + (1 if the file does not end with a
+newline). The bare newline count is not the line count.
+
+  HUDStateModel.swift Sources/GorAVPlaybackCore/HUDStateModel.swift          40630 B   766 newlines  ends-with-newline: yes  ->  766 lines
+  main.swift         Sources/hud-state-tests/main.swift                      7039 B   150 newlines  ends-with-newline: yes  ->  150 lines
+  hud-vectors.json   Sources/hud-state-tests/hud-vectors.json               53333 B  1230 newlines  ends-with-newline: no  ->  1231 lines
+
+The three inputs were read through the API, whose extractor appends one newline; that byte is removed here, so
+these are the repository's bytes. The desk's first numbers (767 / 151 / 1,234) were the extractor's, not the
+files'.
+
+HUD-RED-19.log is the unedited run output of the shipped runner against the shipped module, Linux Swift
+6.0.3: module build rc=0, runner build rc=0, run rc=1, `FINAL pass=11 fail=8 (vectors 8, compared draws 21)`.
+
+**The card has not gone to a lab.** No lab bytes are in this directory and none are claimed; the run above is
+the desk's own. This is not a `returned` state and must not be read as one.
