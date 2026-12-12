@@ -46,6 +46,7 @@ Read 2026-12-12 10:52 +03 from this file's own latest `Card state` line and the 
 | in2-214 | `open` | cut 2026-12-12, `packets/dia-20261212-1226/in2-214/TASK.md`; no `returns/in2-214` | **`n=14`** desk run on the three files that carry the binding (claims 1 and 2); refill's `desk_compilable` = **NO (needs GorAVAtomics)**, so the full-module build stays the lab's measure; **`NOT_RUN (macOS)`** covers **claim 3 only** - the shell call site |
 | in2-215 | `open` | cut 2026-12-12, `packets/dia-20261212-1232/in2-215/TASK.md`; no `returns/in2-215` | **`n=14`** desk run on the new file (claims 1 and 2); refill's `desk_compilable` = **NO (needs GorAVAtomics)**; **`NOT_RUN (macOS)`** covers **claim 3 only** - the `hud-state-tests` call site |
 | in2-216 | `open` | cut 2026-12-12, `packets/dia-20261212-1237/in2-216/TASK.md`; no `returns/in2-216` | `files/rename-check.sh` **red on the base (exit 1), green after the rename (exit 0)** - claims 1 and 2 measured on the desk; **`NOT_RUN (desk)`** covers **claim 3 only** - the module build needs `GorAVAtomics`/`GorAVCore` |
+| in2-217 | `open` | cut 2026-12-12, `packets/dia-20261212-1241/in2-217/TASK.md`; no `returns/in2-217` | **`n=17`** desk run, **all three claims measured on Linux** - the consumer (`effectiveVideoGeometry` overload) lives in the same module, so this card carries **no `NOT_RUN` row** |
 
 Every path in the `evidence` column was checked with `git cat-file -e` at 2026-12-12 11:26 +03: 19 of 19 present, and the twelve absence claims (`returns/1ns-278`, `returns/1ns-279`, `returns/in2-188`, `returns/in2-191`, `returns/in2-194`, `returns/in2-200`, `returns/in2-199`, `returns/in2-201`, `returns/in2-202`, `returns/in2-203`, `returns/in2-204`, `returns/in2-205`) confirmed absent. A path that is not in the tree would make this column worse than prose.
 
@@ -854,5 +855,17 @@ Measured: `Sources/GorAVPlaybackCore/IdleReading.swift` **2,275 B / 58 lines / b
 **Build neutrality measured, not assumed:** `Package.swift:180` names only `path: "Sources/GorAVPlaybackCore"` with **no `sources:` list**, so the directory is the input and the rename needs no manifest edit. The card says so, and says which targets would have needed one.
 
 **Red first, on the desk:** `files/rename-check.sh` exits **1** on the base copy (the old name is still there) and prints `RENAME_CHECK_PASS 1e8ee787...` with exit **0** after the rename; it also pins the content sha256, so a rename that edits the file fails the card. Claim 3 (the module build) is `NOT_RUN (desk)` - `GorAVAtomics` and `GorAVCore` are not on the desk box - and covers that claim only.
+
+waiting on: nothing.
+
+## 2026-12-12 12:42 - in2-217 issued: the display size is measured once, and an unknown aspect is an absence
+
+**`in2-217` issued** at `packets/dia-20261212-1241/in2-217/TASK.md` for backlog rank 13 (`OBS-F03`, `OBS-F04`), pin `7e9446b5`.
+
+**The backlog's two held rows are unheld.** Rank 13 was held on 2026-12-11 because the export did not carry `MediaInventory.swift`; the file is readable at the pin now (**12,090 B / 245 lines / blob `d5970f53`**), so the row is cuttable without a new export request. Rank 14 (`OBS-F05`) needs `FFmpegSoftwareDecoder.swift`, which is also readable at the pin, and is the next row.
+
+Measured: `MediaInventory.swift:230-233` carries the coded size and a **nullable** `pixelAspect` with its origin; `HostTransform.swift:57` calls `frameWidth` "presented frame pixels (**display size as rendered**)" while `:77-79` fills it from the caller's number; a code search for `displaySize` returns **0 hits** and `pixelAspect` has no consumer that turns it into a size. An anamorphic source is therefore reported and framed at its coded width.
+
+**The consumer is in the module, which is why this card has no `NOT_RUN` row:** the additive `effectiveVideoGeometry` overload computes the display size and delegates to the existing builder, so all three claims are measured on Linux (`n=17`), including that an aspect of 1 reproduces today's geometry exactly (S17). The gor-side wiring stays a separate call-site decision, because passing the inventory's aspect changes what a presented frame reports.
 
 waiting on: nothing.
