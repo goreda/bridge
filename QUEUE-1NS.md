@@ -8,8 +8,8 @@ Read 2026-12-12 10:52 +03 from this file's own latest `Card state` line and the 
 
 | Row | state | evidence |
 | --- | --- | --- |
-| 1ns-278 | `open` | cut in round 318 (`packets/dia-20261211-2124/`); no mirror in `returns/1ns-278` |
-| 1ns-279 | `open` | cut in round 319 (`packets/dia-20261211-2140/`); no mirror in `returns/1ns-279` |
+| 1ns-278 | `open` | cut round 318, `packets/dia-20261211-2124/1ns-278/TASK.md`; no `returns/1ns-278` |
+| 1ns-279 | `open` | cut round 319, `packets/dia-20261211-2140/1ns-279/TASK.md`; no `returns/1ns-279` |
 
 ## Open cards (8 of 8; block dia-20261210-1150 B4, cut 2026-12-10 11:45; round 112)
 
