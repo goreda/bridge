@@ -589,3 +589,24 @@ So every hash in a card, a report or a state cell carries its kind: `blob sha1` 
 And a file's blob is **read**, not reconstructed: `git rev-parse <ref>:<path>` gives it directly, while downloading the content and hashing it mixes the transport into the measurement. This round produced exactly that failure: a print step appended a newline, nine files looked one byte short of shipped, a defect was diagnosed and then withdrawn - and for an hour the desk believed the export pipeline was corrupting files. The `jq -r` detail is a footnote; the rule is the direct read.
 
 Source: main, 2026-12-12 11:40 +03; the case is this desk's own, the correction came from ops through main.
+
+## 70. A lost toolchain is reinstalled by one recorded command, not by an hour of research (desk, 2026-12-12 11:50, from the owner through main)
+
+The workspace box was reset at 11:47 and took the Swift toolchain, the repo clone, the page payloads and `/downloads` with it. Nothing local is permanent, so the thing that has to be permanent is the **instruction to rebuild it**.
+
+The desk's toolchain, measured on Ubuntu 22.04 x86_64:
+
+```
+curl -sSL -o /tmp/swift603.tar.gz \
+  https://download.swift.org/swift-6.0.3-release/ubuntu2204/swift-6.0.3-RELEASE/swift-6.0.3-RELEASE-ubuntu22.04.tar.gz
+echo "09d0a53fbddf2878673dd12c1504e7143c788f195caec9f2329740946eba525c  /tmp/swift603.tar.gz" | sha256sum -c -
+mkdir -p /tmp/swift && tar -xzf /tmp/swift603.tar.gz -C /tmp/swift
+export PATH=/tmp/swift/swift-6.0.3-RELEASE-ubuntu22.04/usr/bin:$PATH
+swiftc --version   # Swift version 6.0.3 (swift-6.0.3-RELEASE)
+```
+
+Size 784,207,421 B; the download took 15 s on this host. `/opt` is not writable for this user, so the toolchain lives under `/tmp` and is expected to vanish with the box - which is exactly why this rule exists.
+
+The same lesson covers the rest of the desk's local state: the page fetcher (`/tmp/pages/fetch.py`, 29 lines, the direct-HTTP route through the frame URL's `configuration`), the page timestamp file, and the repo clone. Each is one command to rebuild, and a round that rebuilds them is cheaper than a round that rediscovers them.
+
+Source: this desk's own reset, 2026-12-12 11:47; the owner's direction, 11:49.
