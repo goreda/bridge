@@ -687,3 +687,13 @@ waiting on: the desk's packets for B26-B32 plus ranks 11 and 12, 2026-12-11 19:3
 **Row written back (rank 25):** `CaptureHUDFeed.init` stores an interval refusal as `IntervalState.refused(CaptureStatsError)` - the error, not the named faults - so the HUD still cannot print which rule refused the interval. That is the reporter half of this family and it is the next cut.
 
 **Cut-ready after this cut: ten** - B28 `metadata`, B29 `media-title`, B30 `width`, B31 `height`, rank 13 (refusal counters), rank 17 (volume), rank 25 (the HUD's refusal carries no fault), and the rest of the round-307 refill.
+
+## Re-cut 2026-12-12 04:48 (round 356b): 292 v2, because v1's own S7 could not be true
+
+Ops ran 292 v1: base red as predicted (`type 'CaptureStatsInterval' has no member 'faults'`), patched compiled, run red on **one** check - `FAIL S7 an infinite rate names its counter`.
+
+**Measured cause, and it is the check:** v1's S7 built the pair at `10` and `10 + 1e-320` seconds. In double precision `10 + 1e-320` **is** `10.0` (1e-320 is fifteen orders of magnitude below 10's ulp of `1.78e-15`), so the elapsed was exactly zero, the reading returned `.nonIncreasingElapsed(0)`, and that is what the base predicate does with the same pair. The product mapping was never wrong. v2's S7 uses `0` to `1e-300` with `uploads` `0` to `UInt64.max`, whose rate is `1.8e19 / 1e-300 = inf`.
+
+**The lesson written into the card:** a check can look like it exercises a rule and not, because the arithmetic under it cannot represent the difference. The card now carries the failed run, the measured reason and the corrected pair above its Base section, so the next reader sees why the check changed and that the mapping did not.
+
+**Cut-ready stays ten:** the v2 cut consumes the same row; rank 25 (the HUD's refusal carries no fault) is still the next one.

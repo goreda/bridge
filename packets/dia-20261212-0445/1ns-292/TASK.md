@@ -29,7 +29,15 @@ This is a **product-file patch**, not a new file: the initialiser that decides a
 
 ## Tests
 
-`files/INTERVAL-tests.swift` (sha256 `c8ae5080c083263ab2160b53df6ef579be3ded4e4d79e2edcc3a18b9a058a100`), **eleven** checks executed, `ALL_CHECKS_PASS n=11`: a good pair reports nothing and its rates are the deltas over the elapsed time; the same source on both sides is not a fault; a different session is its own fault; a zero elapsed is non-increasing with the value carried; a negative elapsed carries the negative value; a regressed counter names itself; an infinite rate names its counter; a counter at only one endpoint is not a fault; three faults are listed once each in the interval's order; the initialiser still throws the same error for each fault and still builds a good pair; the fault's own text names what it is about.
+`files/INTERVAL-tests.swift` (sha256 `92c295b11b9fd0ee83bdd06b8b40de94356d46f82450c57c6cf0f5841a85c681`), **eleven** checks executed, `ALL_CHECKS_PASS n=11`: a good pair reports nothing and its rates are the deltas over the elapsed time; the same source on both sides is not a fault; a different session is its own fault; a zero elapsed is non-increasing with the value carried; a negative elapsed carries the negative value; a regressed counter names itself; an infinite rate names its counter; a counter at only one endpoint is not a fault; three faults are listed once each in the interval's order; the initialiser still throws the same error for each fault and still builds a good pair; the fault's own text names what it is about.
+
+## The first run failed, and the failure was in this card's own check
+
+Ops ran v1 of this packet: **A** module rc 0, test compile rc 1, no binary, diagnostic `INTERVAL-tests.swift:30:41 type 'CaptureStatsInterval' has no member 'faults'` - the expected base red. **B** module rc 0, test compile rc 0, run rc 1: `FAIL S7 an infinite rate names its counter`, `FAILURES=1`.
+
+**The cause is measured, and it is the check, not the mapping:** v1's S7 built the pair with `monotonicSeconds` `10` and `10 + 1e-320`. In double precision `10 + 1e-320` **is** `10.0` - 1e-320 sits fifteen orders of magnitude below 10's ulp of `1.78e-15` - so the elapsed was exactly `0`, the reading returned `[.nonIncreasingElapsed(0)]`, and it was right to: the base predicate refuses that pair with `nonIncreasingTime` too. S7 now uses a **representable** elapsed, `0` to `1e-300`, with `uploads` `0` to `UInt64.max`, whose rate is `1.8e19 / 1e-300 = inf`. The mapping in the product file is unchanged from v1.
+
+This is the same class of mistake the night has been about, one level down: a value that looks like it tests the rule and does not, because the arithmetic below it cannot represent the difference. Recorded here rather than fixed silently.
 
 ## Base
 

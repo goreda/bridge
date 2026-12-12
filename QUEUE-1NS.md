@@ -1623,6 +1623,8 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 
 **Landed on the bridge:** 288 (FrameUniformABI named fields), 289 (HostTransform's six-fault nil), 290 (HeatComparison's ten-fault `invalidWorkload`, `PACKAGED: A red on `type 'HeatWorkload' has no member 'faults'` / B `ALL_CHECKS_PASS n=11``), 291 (CaptureHeatReport's submission faults, cut this hour), and the four subtitle cards 286/287/233v2/234v2 are green on ops at `03a18455` with 233v2's `.negative` arm threaded through its `switch self`.
 
+**1ns-291 is LANDED** (accepted and landed by the push seat this hour): `PACKAGED: A red on the absent types, B ALL_CHECKS_PASS n=11` and `LANDED: product tree, accepted`. 288, 289, 290 and 292 are packaged; 292 is re-cut as v2 after its own S7 check failed.
+
 **Cut in this round:** `1ns-292` at `packets/dia-20261212-0445/` (`n=11`): `CaptureStatsInterval` refuses a pair with `nonIncreasingTime` for two different rules and with `invalidTimestamp` for a division, and its five guards become one `switch` over a named reading. Awaiting ops A/B.
 
 **Every card in this lane states two lines, never one:** `PACKAGED: compiled, n checks pass` and `LANDED: <commit>, product tree`. None of 288 to 292 has the second line yet; they are packaged and the desk says packaged.
