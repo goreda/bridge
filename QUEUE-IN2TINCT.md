@@ -38,6 +38,7 @@ Read 2026-12-12 10:52 +03 from this file's own latest `Card state` line and the 
 | in2-206 | `open` | cut 2026-12-12, `packets/dia-20261212-1130/in2-206/TASK.md`; no `returns/in2-206` | **`n=12`** desk run on the new file; **acceptance for the wiring = the lab's full `GorAVFFmpegAdapter` build, NOT a desk number** (desk_compilable NO); no macOS row |
 | in2-207 | `open` | cut 2026-12-12, `packets/dia-20261212-1130/in2-207/TASK.md`; no `returns/in2-207` | **`n=12`** desk run on the new file; **acceptance for the wiring = the lab's full `GorAVFFmpegAdapter` build, NOT a desk number** (desk_compilable NO); no macOS row |
 | in2-208 | `open` | cut 2026-12-12, `packets/dia-20261212-1145/in2-208/TASK.md`; no `returns/in2-208` | **`n=12`** desk run on the new file; **acceptance for the wiring = the lab's full `real-seek-tests` build, NOT a desk number** (desk_compilable NO); no macOS row |
+| in2-209 | `open` | cut 2026-12-12, `packets/dia-20261212-1152/in2-209/TASK.md`; no `returns/in2-209` | **`n=12`** desk run on the new file (Swift 6.0.3 reinstalled 11:50); **`NOT_RUN (macOS)`** for the call site - the sink is macOS-only and in no Linux target, so that row is **not accepted** |
 
 Every path in the `evidence` column was checked with `git cat-file -e` at 2026-12-12 11:26 +03: 19 of 19 present, and the twelve absence claims (`returns/1ns-278`, `returns/1ns-279`, `returns/in2-188`, `returns/in2-191`, `returns/in2-194`, `returns/in2-200`, `returns/in2-199`, `returns/in2-201`, `returns/in2-202`, `returns/in2-203`, `returns/in2-204`, `returns/in2-205`) confirmed absent. A path that is not in the tree would make this column worse than prose.
 
@@ -712,5 +713,17 @@ The landed card said that when `warnings-zero` lands, `PumpStats` moves from `:7
 The card now carries the measured shift table instead of a constant, and says plainly that the earlier number was wrong and withdrawn. **A file's growth is not an anchor's shift** - that sentence is the rule, and the `:879` was the cost of not having it.
 
 The lane measured first-changed lines for 25 files; the earliest are the dangerous ones, because nearly every anchor in those files sits below them: `PacketFeedMachine :14`, `Package.swift :28`, `LeaseTable :33`, `SeekComposition :70`, then `LabVobSubDecoder :113`, `MetalRenderer :206`, `PhotonAdmission :341`, `StereoLookProducer :384`, `MetalPresenterTelemetry :42`, `MetalPresenter :453`, `PlaybackCore :466`, `AudioUnitSink :913`.
+
+waiting on: nothing.
+
+## 2026-12-12 11:53 - in2-209 issued: the release proof the shipped sink never mints
+
+**`in2-209` issued** at `packets/dia-20261212-1152/in2-209/TASK.md` for `SINK-DOC-COPY` (rank 2 of refill r1), pin `7e9446b5`.
+
+Both copies were read whole at the pin: the product sink `Sources/GorAVMacShell/AudioUnitSink.swift` 94,024 B / 1,588 lines / blob `c99229f0`, the docs copy `docs/aul12/AudioUnitSink.swift` 94,689 B / 1,603 lines / blob `b88b34c8`. The product detaches at `:1317` and writes `disposeStatus=0 readersDrained=1` - no release. The copy mints `ProviderReleaseProof.proven(after:)` from four facts and reclaims only with that proof. **The copy is evidence, the product file is the fix site**, which is what the row's own note demands.
+
+The card types the conjunction and refuses a partial one by name, in a fixed order (dispose, readers, witness, receipt), with the proof bound to its registration and generation and no public initialiser. Over the 16-case matrix exactly one combination mints - pinned by S10, not asserted in prose.
+
+**Acceptance:** desk run measured (`ALL_CHECKS_PASS n=12`, zero `^FAIL`) on the toolchain reinstalled after the reset, and **one `NOT_RUN (macOS)` row for the call site** - the sink is AppKit/CoreAudio and sits in no Linux target, so that row is not accepted and the card is accepted for its Linux part only.
 
 waiting on: nothing.
