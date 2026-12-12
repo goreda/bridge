@@ -37,12 +37,25 @@ At the base the second call cannot be written: no geometry parameter exists, and
 rect-carrying entry point returns nothing. The lab's base log shows the test naming the geometry input
 failing to compile, and reports nothing that exists at the base as missing.
 
-## What this card does not touch
+## The floor exists and the cut still happens - so the cut does not pass through the floor
 
-The sample floor is already in the tree and is **not** this card: `minDecisionSamples = 12` at **:1102** and
-`mayDecide` at **:1104** refuse any decision below 12 valid samples, with the 2/3 quorum at **:1107**. If
-the owner's build still cuts on four samples, that build does not carry this floor - a vendor-refresh
-question, not a card. Do not change the floor here.
+`minDecisionSamples = 12` (**:1102**) and `mayDecide` (**:1104**) refuse any decision below 12 valid
+samples, with the 2/3 quorum at **:1107**. **That floor is in the tree and it is in the owner's build**: the
+same `CropDetector.swift` - sha256 `797a4eb1...`, blob `78e2a28a...`, 1,538 lines - is in his build at
+`8a861e1f` and at the branch tip `fc5a69f0`.
+
+So "his build lacks the floor" is not available as an explanation, and this card does not offer it. The
+question the card asks instead: **the floor is there and a four-sample cut still happens, so the cut does not
+pass through this floor.** One of these is true, and naming which is part of the work:
+
+- the decision is made outside `CropDetector` (the consumer at `Controller/PPController-Crop.swift` has the
+  last word on the rect the picture is cut to);
+- the `interim` path reaches a decision without the floor - note that the interim closure at **:260** passes
+  `mayDecide(interim: true, ...)`, which returns false, so this path would have to be bypassed elsewhere;
+- a second decision path exists that this file does not gate.
+
+**Measurement:** with the floor in place, a four-sample input must produce **no crop change**. If it does
+produce one, the run names the path that produced it - by file and line - and that path is the defect.
 
 ## NOT_RUN
 
