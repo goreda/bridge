@@ -1,0 +1,236 @@
+--- a/Sources/GorAVMetalPresenter/core/MetalPresenter.swift
++++ b/Sources/GorAVMetalPresenter/core/MetalPresenter.swift
+@@ -1045,22 +1045,69 @@
+                              originalPtsDen: lastOriginalPtsDen, producerSource: producerSource)
+     }
+ 
++    /// Why a show did not draw anything. Every path that used to answer a bare `false` names its cause.
++    public enum ShowRefusal: Error, Sendable, Equatable {
++        /// A VT payload needs the admission ticket; the unticketed API has no authority to validate it.
++        case vtPayloadRequiresTicket
++        /// Neither a pixel payload nor a VT payload: nothing to show.
++        case noPayload
++        /// The presenter is closed; work after the seal is a typed drop.
++        case closed
++        /// The identity space is exhausted for this run.
++        case identityExhausted
++        /// The renderer refused the upload (format, budget, allocation).
++        case uploadRejected
++        /// The stereo projection authority refused this frame; the reason is the renderer's own.
++        case stereoBindingRefused(reason: String)
++        /// The ticketed overload has no commit authority bound.
++        case ticketUnavailable
++        /// The VT provenance does not admit this frame for the ticket's session.
++        case provenanceRefused
++        /// The commit authority refused the frame, with card 3's refusal and its two fields.
++        case commitRefused(CancelCommit.FrameCommitRefusal)
++
++        /// Would the same call, made again, have a chance? A closed presenter never reopens, a policy
++        /// refusal never changes its mind, and a commit refusal answers with card 3's own table.
++        public var retryable: Bool {
++            switch self {
++            case .commitRefused(let refusal): return refusal.retryable
++            case .vtPayloadRequiresTicket, .noPayload, .closed, .identityExhausted, .uploadRejected,
++                 .stereoBindingRefused, .ticketUnavailable, .provenanceRefused:
++                return false
++            }
++        }
++    }
++
++    /// What one show did. `accepted` keeps the documented meaning of the old `true`: validated, allocated
++    /// and texture-written, with nothing presented (no layer, no drawable, or the present did not submit).
++    public enum ShowOutcome: Sendable, Equatable {
++        /// A present was submitted.
++        case shown(identity: UInt64)
++        /// Validated and uploaded, not presented.
++        case accepted(identity: UInt64)
++        /// Ticketed overload only: the ticket was consumed and the assignment bailed. The ticket is dead.
++        case committedNothingAssigned
++        /// Nothing was uploaded.
++        case refused(ShowRefusal)
++    }
++
+     /// L1 v2 admission seam (cross-lane compile finding): returns true only
+     /// when the frame was VALIDATED + ALLOCATED + texture-written. It is
+     /// NOT a GPU-completion, present or scanout claim - the renderer's
+     /// callback receipts carry those (offscreen/callback evidence only).
+-    public func show(_ frame: SourceFrame) async -> Bool {
++    /// The named form says which of the two it was.
++    public func showOutcome(_ frame: SourceFrame) async -> ShowOutcome {
+         // Native ownership must be checked against an issuing session/ticket.
+         // The legacy unticketed API has no such authority.
+-        guard frame.vtPayload == nil else { return false }
++        guard frame.vtPayload == nil else { return .refused(.vtPayloadRequiresTicket) }
+         guard frame.pixelPayload != nil || frame.vtPayload != nil else {
+             await MainActor.run { MetalPresenterTelemetry.noPixels += 1 }
+-            return false
++            return .refused(.noPayload)
+         }
+         return await MainActor.run {
+             // Fence check BEFORE any GPU touch: after windowShouldClose this
+             // is already sealed, however the show was queued (r2 findings 1/8).
+-            guard !closed else { MetalPresenterTelemetry.staleWorkAfterClose += 1; return false }
++            guard !closed else { MetalPresenterTelemetry.staleWorkAfterClose += 1; return .refused(.closed) }
+             // PTS regress = seek/track change: bump the source-track fence.
+             if frame.ptsSeconds < lastPtsSeconds - 0.0005 {
+                 trackRevision &+= 1
+@@ -1071,7 +1118,7 @@
+             lastOriginalPtsNum = frame.originalPtsNum; lastOriginalPtsDen = frame.originalPtsDen
+             guard let identity = nextIdentity() else {
+                 MetalPresenterTelemetry.sequenceExhausted += 1
+-                return false
++                return .refused(.identityExhausted)
+             }
+             // P30/W2 (arch-197b): a VT payload uploads GPU-resident via
+             // CVMetalTextureCache; the RGBA path is byte-identical to before.
+@@ -1082,7 +1129,7 @@
+                     lastIdentity = identity
+                 default:
+                     MetalPresenterTelemetry.uploadRejections += 1
+-                    return false
++                    return .refused(.uploadRejected)
+                 }
+             } else if let px = frame.pixelPayload {
+                 switch renderer.upload(rgba: px.bytes, width: px.width, height: px.height, identity: identity) {
+@@ -1092,7 +1139,7 @@
+                     lastIdentity = identity
+                 default:
+                     MetalPresenterTelemetry.uploadRejections += 1
+-                    return false
++                    return .refused(.uploadRejected)
+                 }
+             }
+             #if GORAV_D8_PROBES
+@@ -1106,7 +1153,9 @@
+             // an accepted upload above (identity is freshly minted, so an
+             // older success can never alias it).
+             if lastIdentity == identity { driveStereoStage(admitted: identity) }
+-            guard let ml = view.metalLayer else { return true }
++            // No surface to draw on: the frame was validated and uploaded, so
++            // this is `accepted`, never `shown`.
++            guard let ml = view.metalLayer else { return .accepted(identity: identity) }
+             // P31 render-seam authority: register THIS admitted frame's
+             // staged block (immutable bytes + identity + revision + stage
+             // epoch) as the projection pass input, or ACTIVELY revoke
+@@ -1122,7 +1171,7 @@
+                 MetalPresenterTelemetry.stereoBindingRefusals += 1
+                 emitStereoProjectionRefusal(reason, identity: identity,
+                                             stageEpoch: stereoStage?.installedEpoch)
+-                return true
++                return .refused(.stereoBindingRefused(reason: reason))
+             case .registered, .revoked:
+                 break
+             }
+@@ -1138,12 +1187,21 @@
+                 if (window?.isVisible ?? (view.window != nil)) && (window?.windowNumber ?? (view.window?.windowNumber ?? 0)) > 0 {
+                     MetalPresenterTelemetry.visibleUploads += 1
+                 }
++                return .shown(identity: identity)
+             case .noDrawable:
+                 MetalPresenterTelemetry.drawableNilPresents += 1
++                return .accepted(identity: identity)
+             default:
+-                break
++                return .accepted(identity: identity)
+             }
+-            return true
++        }
++    }
++
++    /// The boolean answer stays exactly what it was: true for validated-and-uploaded work, present or not.
++    public func show(_ frame: SourceFrame) async -> Bool {
++        switch await showOutcome(frame) {
++        case .shown, .accepted: return true
++        case .refused, .committedNothingAssigned: return false
+         }
+     }
+ 
+@@ -1154,28 +1212,30 @@
+     /// fence is evaluated inside the section via `permit`; a fenced frame
+     /// never burns its ticket. With NO authority bound the ticket cannot be
+     /// validated - refused typed, never default-accepted.
+-    public func show(_ frame: SourceFrame, admission ticket: CancelCommit.AdmissionTicket) async -> Bool {
++    /// The named form separates "the ticket was consumed and nothing was
++    /// assigned" from every refusal, because those two need different moves.
++    public func showOutcome(_ frame: SourceFrame, admission ticket: CancelCommit.AdmissionTicket) async -> ShowOutcome {
+         guard let commit = cancelCommit else {
+             await MainActor.run { MetalPresenterTelemetry.ticketRefusals += 1 }
+-            return false
++            return .refused(.ticketUnavailable)
+         }
+         if let vt = frame.vtPayload {
+             guard let provenance = vt.provenance,
+                   provenance.admits(source: SourceSession(session: commit.sessionEpoch, revision: ticket.revision),
+                                     ptsSeconds: frame.ptsSeconds, durationSeconds: frame.durationSeconds) else {
+                 await MainActor.run { MetalPresenterTelemetry.ticketRefusals += 1 }
+-                return false
++                return .refused(.provenanceRefused)
+             }
+         }
+         guard frame.pixelPayload != nil || frame.vtPayload != nil else {
+             await MainActor.run { MetalPresenterTelemetry.noPixels += 1 }
+-            return false
++            return .refused(.noPayload)
+         }
+         return await MainActor.run {
+             guard !closed else {
+                 MetalPresenterTelemetry.staleWorkAfterClose += 1
+                 MetalPresenterTelemetry.ticketRefusals += 1
+-                return false
++                return .refused(.closed)
+             }
+             if frame.ptsSeconds < lastPtsSeconds - 0.0005 {
+                 trackRevision &+= 1
+@@ -1188,7 +1248,9 @@
+             // the contents assignment, so a cancel/seek ACK can never
+             // interleave between the check and the GPU assignment.
+             var assigned = false
+-            let committed = commit.commitFrame(ticket,
++            var presented = false
++            var assignedIdentity: UInt64?
++            let committed = commit.commitFrameOutcome(ticket,
+                 framePTS: frame.ptsSeconds, frameDigest: frame.digest,
+                 permit: { UploadFence.mayUpload(closeIntent: self.closedByUser) },
+                 assign: {
+@@ -1230,6 +1292,7 @@
+                     if self.lastIdentity == identity {
+                         self.driveStereoStage(admitted: identity)
+                     }
++                    assignedIdentity = identity
+                     if let ml = self.view.metalLayer {
+                         // P31 render-seam authority (inside the commit
+                         // section): register THIS admitted frame's staged
+@@ -1253,6 +1316,7 @@
+                                 if (self.window?.isVisible ?? (self.view.window != nil)) && (self.window?.windowNumber ?? (self.view.window?.windowNumber ?? 0)) > 0 {
+                                     MetalPresenterTelemetry.visibleUploads += 1
+                                 }
++                                presented = true
+                             case .noDrawable:
+                                 MetalPresenterTelemetry.drawableNilPresents += 1
+                             default:
+@@ -1262,12 +1326,22 @@
+                     }
+                     assigned = true
+                 })
+-            guard committed else {
++            if case .failure(let refusal) = committed {
+                 MetalPresenterTelemetry.ticketRefusals += 1
+-                return false
++                return .refused(.commitRefused(refusal))
+             }
+             if assigned { MetalPresenterTelemetry.ticketedCommits += 1 }
+-            return assigned
++            // The ticket was consumed and the assignment bailed: the caller must not retry with it.
++            guard assigned, let identity = assignedIdentity else { return .committedNothingAssigned }
++            return presented ? .shown(identity: identity) : .accepted(identity: identity)
++        }
++    }
++
++    /// The boolean answer stays exactly what it was, and never reports the consumed-ticket case as success.
++    public func show(_ frame: SourceFrame, admission ticket: CancelCommit.AdmissionTicket) async -> Bool {
++        switch await showOutcome(frame, admission: ticket) {
++        case .shown, .accepted: return true
++        case .refused, .committedNothingAssigned: return false
+         }
+     }
+ 
