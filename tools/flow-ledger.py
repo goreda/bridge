@@ -9,9 +9,10 @@ Columns, and where each one comes from - none of them is typed by hand:
   returned        returns/<id>/ exists AND tools/check-return-evidence.py exits 0
   second-read     not measured - the bridge holds no second-read record
   merged          not measured - the bridge cannot see the product tree
-  in_owner_build  source missing - .gor-install-state.tsv is produced on the Mac and is
-                  not in any repository, so this column stays empty until runner-grep.yml
-                  prints the installed sha
+  in_owner_build  unknown (CI cannot read the owner's home) - .gor-install-state.tsv lives in the
+                  owner's own macOS home and the gorci runner cannot read it. Measured, not assumed:
+                  run 48970632488 printed `no .gor-install-state.tsv found under /Users/gorci`. The
+                  only source is the owner's own --update receipt
 
 A column that cannot be measured is written as `not measured` or `source missing`, never
 guessed. Run from the repository root: python3 tools/flow-ledger.py
@@ -130,7 +131,7 @@ def main():
                 returned(cid),
                 'not measured',
                 'not measured',
-                'source missing',
+                "unknown (CI cannot read the owner's home)",
             ])
     rows.sort(key=lambda r: (r[1], int(r[0].split('-')[1])))
     if '--workers' in sys.argv:
