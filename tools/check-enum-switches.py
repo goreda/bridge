@@ -23,7 +23,15 @@ import sys
 ENUM = re.compile(r"^\s*(?:public\s+)?enum\s+(\w+)[^\{]*\{", re.M)
 CASE = re.compile(r"^\s*case\s+(\w+)(?:\s*\(|\s*$|\s*=)", re.M)
 SWITCH = re.compile(r"switch\s+[^\{]+\{", re.M)
-ARM = re.compile(r"^\s*case\s+\.(\w+)", re.M)
+# A `case` line may name several patterns at once (`.a, .b(let x):`); every one of them
+# is an arm. Reading only the first was a false FAIL, not a card defect (2026-12-12, 291).
+CASE_LINE = re.compile(r"^\s*case\s+([^:\n]+):", re.M)
+PATTERN = re.compile(r"\.(\w+)")
+def arms_of(body):
+    found = set()
+    for line in CASE_LINE.findall(body):
+        found.update(PATTERN.findall(line))
+    return found
 
 
 def block(text, start):
@@ -61,7 +69,7 @@ def main(argv):
             offset = src.index(body)
             for s in SWITCH.finditer(body):
                 sbody = block(body, body.index("{", s.start()))
-                arms = set(ARM.findall(sbody))
+                arms = arms_of(sbody)
                 missing = cases - arms
                 if missing:
                     line = src[:offset + s.start()].count("\n") + 1
