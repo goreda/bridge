@@ -17,16 +17,21 @@ Read 2026-12-12 10:52 +03 from this file's own latest `Card state` line and the 
 
 | Row | state | evidence |
 | --- | --- | --- |
-| in2-185 | `returned` | mirror `returns/in2-185` |
-| in2-186 | `returned` | mirror `returns/in2-186` |
-| in2-187 | `returned` | mirror `returns/in2-187` |
-| in2-188 | `open` | no mirror in `returns/in2-188` |
-| in2-189 | `open` | no mirror in `returns/in2-189` |
-| in2-190 | `open` | no mirror in `returns/in2-190` |
-| in2-191 | `open` | no mirror in `returns/in2-191` |
-| in2-192 | `open` | no mirror in `returns/in2-192` |
-| in2-193 | `open` | no mirror in `returns/in2-193` |
-| in2-194 | `open` | no mirror in `returns/in2-194` |
+| in2-185 | `returned` | `returns/in2-185/EVIDENCE.md` |
+| in2-186 | `returned` | `returns/in2-186/EVIDENCE.md` |
+| in2-187 | `returned` | `returns/in2-187/EVIDENCE.md` |
+| in2-188 | `open` | cut round 278, `packets/dia-20261211-0020/in2-188/TASK.md`; no `returns/in2-188` |
+| in2-189 | `open` | cut round 278, `packets/dia-20261211-0020/in2-189/TASK.md`; no `returns/in2-189` |
+| in2-190 | `open` | cut round 278, `packets/dia-20261211-0020/in2-190/TASK.md`; no `returns/in2-190` |
+| in2-191 | `open` | cut round 279, `packets/dia-20261211-1353/in2-191/TASK.md`; lab reports it returned (round 459) but no `returns/in2-191` exists |
+| in2-192 | `open` | cut round 291, `packets/dia-20261211-1513/in2-192/TASK.md`; lab reports it returned (round 459), no `returns/in2-192` |
+| in2-193 | `open` | cut round 291, `packets/dia-20261211-1513/in2-193/TASK.md`; lab reports it returned (round 459), no `returns/in2-193` |
+| in2-194 | `open` | cut round 291, `packets/dia-20261211-1513/in2-194/TASK.md`; lab reports it returned (round 459), no `returns/in2-194` |
+
+**Cut-ready behind these seven:** rows **195 to 200** (six), per round 279's `Card state` line; none of the seven open cards is a backlog row still waiting to be cut - every one already has a packet.
+
+**Why four of them read `open` while the lab says returned:** the lab reported 191, 192, 193 and 194 ready at 15:2x on 12-11, and two page reads inside the service window found zero occurrences of those ids in the 49.8 MB bundle (round 459). A return the desk cannot mirror is not evidence, so the state stays `open` and the claim is named in the evidence cell instead of being promoted to a state.
+
 
 ## Open cards (8 of 8; block dia-20261210-1150 B4, cut 2026-12-10 11:45; round 112)
 
