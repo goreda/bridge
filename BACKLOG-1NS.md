@@ -794,3 +794,7 @@ The cut-ready list is nine and six of those rows are blocked on a consumer, so t
 ## Measured, round 369: a counter that cannot see its own fault
 
 `SubtitleCueOutput.counters.skippedNonFiniteClock` and `.fencedSamples` are declared for two faults the only caller cannot deliver to them: `SubtitleCueProducer.sample` refuses a non-finite clock and a foreign session above its call to `output.sample`, and the producer is the output's only caller in the 146-file closure. So the two counters read zero on every path a session can take. This is the same class as the row above, one layer down: a diagnostic that looks like coverage and is not. It is a candidate row, not a card yet - the consequence to name is what should read those counters (a HUD or a session report), and that reader does not exist in the closure.
+
+## Closed, round 370: the empty counter row became card 301
+
+The row recorded one round earlier - two counters declared for two faults they can never see - is now `1ns-301`: the producer counts every sample by outcome and the session exposes the count. It is not a "wire the counter" card: nothing in the output's reporting changes, and the producer is where the fault is known. `PacketFeedMachine.consume` (rank 31) leaves the cut-ready list with it: measured again, `PacketFeedMachine` has no consumer in the 146-file closure, so it is the same wall as the multi-return rows, not a card.

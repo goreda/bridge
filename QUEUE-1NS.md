@@ -1650,3 +1650,13 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **Card state:** 288-296 LANDED, 297 LANDED as `2942f290` (366), 298 LANDED as `2ad1bb08` (367), 299 PACKAGED (patch 368, with main), 300 cut this round.
 
 **Cut-ready: eight** - the six blocked multi-return rows, rank 29 (the pump's counters are not surfaced), rank 31 (`PacketFeedMachine.consume` silently returns on 4).
+
+## Round 370 (2026-12-12 06:53): card 301, the empty counter becomes a count
+
+**Cut:** `1ns-301` at `packets/dia-20261212-0655/` (`n=12`): `SubtitleCueOutput.counters.skippedNonFiniteClock` and `.fencedSamples` cannot fire on any path a session takes, because the producer refuses both faults above its call to `output.sample` and is the output's only caller. The card counts every sample by outcome on the producer (`CueSampleCounters`: delivered, steady, and the five refusals) and exposes it from the session as `cueSampleCounters`. No batch answer, guard order or output counter changes.
+
+**Chains on 300:** the delivery file's base is 1ns-300 landed (`3ca9a70b`), so 300 (patch 369) must land first. The session file's base is `1351be55` unchanged.
+
+**Card state:** 288-296 LANDED, 297 LANDED as `2942f290` (366), 298 LANDED as `2ad1bb08` (367), 299 LANDED as `5ed7d418` (368), 300 with ops (369), 301 cut this round.
+
+**Cut-ready: seven** - the six blocked multi-return rows and rank 29 (the pump's counters are not surfaced).
