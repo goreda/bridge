@@ -1690,3 +1690,9 @@ Why the delta rule does not cover it: a delta patch only has to be consistent in
 **Cut:** `1ns-305` at `packets/dia-20261212-0725/` (`n=12`): `sample` guarded on "something is loaded" **before** it remembered the clock, so a session with no sidecar loaded yet never remembered a film time - and `select()` renders through `sampleLastTime()`, which needs one. Pick a subtitle while the clock is not advancing and no cue appears until playback advances. The card moves the clock out of that guard: a closed session, another session's clock, a non-finite clock and a stale generation are still dropped and still not remembered, and a session with nothing loaded still samples nothing - it just remembers the time it was given. Acceptance: with nothing loaded, one sample at t, then a selection whose cue covers t renders in that selection.
 
 **Order:** this is the behaviour card and it lands before the naming card (1ns-304, `sample` returning a named answer), because both rewrite the same function and only one ordering can land. 304 is re-cut against 305's patched file after this one.
+
+## Round 376 (2026-12-12 07:13): the naming card, re-cut on the behaviour card
+
+**Cut:** `1ns-304v2` at `packets/dia-20261212-0730/` (`n=12`): `sample` returns `SubtitleSidecarSampleAnswer` - `.delivered`, `.steady`, or a named refusal (`.closed`, `.nothingLoaded`, `.foreignSession`, `.staleGeneration`, `.nonFiniteFilmTime`, `.sequenceExhausted`). Base is 1ns-305's patched file (`36be3092`), because both cards rewrite `sample` and 305 lands first; `.nothingLoaded` says nothing was sampled while the clock was still remembered.
+
+The earlier `packets/dia-20261212-0720/1ns-304` cut was never sent and is superseded by this one.
