@@ -1,0 +1,39 @@
+gorav main at capture: 4b651d8d8ff6ae24b576a7ca4522f1fafb867bce
+short: 4b651d8d
+subject: workflows: the gor full-test receipt lives here too, so it can be dispatched
+commit time: 2026-12-12 07:27:22 +0300
+ref check: gh api repos/goreda/gorav/git/ref/heads/main -> 4b651d8d8ff6ae24b576a7ca4522f1fafb867bce
+           read at 2026-12-12T07:04:20Z (04:04 +03)
+
+This directory holds a dependency closure, not a fixed module list. It starts from
+Sources/GorAVPlaybackCore and walks its imports at 4b651d8d: Foundation, FoundationNetworking,
+GorAVCAtomics, GorAVCore, GorAVNativeProbeKit (Darwin and Glibc are platform, not packages).
+
+  Sources/GorAVPlaybackCore     102 files
+  Sources/GorAVCore              22 files
+  Sources/GorAVNativeProbeKit     5 files
+  Sources/GorAVCAtomics           3 files  (gorav_atomics.c, gorav_atomics.h, module.modulemap)
+  Sources/GorAVSubtitles         17 files  (separate capture, kept because the subtitle cards read it)
+
+  149 files in total.
+
+captured: 2026-12-12 08:05 +03 by ops
+command: git archive 4b651d8d Sources/<module> | tar -x -C gorav-4b651d8d-modules
+verification: every file's sha256 equals the sha256 of its blob at 4b651d8d, 149 of 149, 0 mismatches,
+              no sample and no exception; FILES.tsv carries path, bytes, sha256, git blob sha1 and ref
+              for each of the 149
+supersedes: gorav-1351be55-modules for this closure; that directory keeps its own record and is not
+            rewritten
+
+what this ref answers, measured here and not recalled:
+  Sources/GorAVPlaybackCore/PlaybackCore.swift  blob f257ee4d22651979548e199d3081aa14f2695edd,
+                                                91,489 B, 1,690 lines
+  named outcome/refusal types in that file: 6
+    SeekBarrierOutcome 116, SeekRefusal 357, EndOfStreamRefusal 541, PauseRefusal 618,
+    PaceAnchorRefusal 681, PushOutcome 1573
+  replaceVideoSource at 823 returns a bare Bool; commitFrame at 468 returns a bare Bool
+  commitFrameOutcome: absent. LookDecodeRefusal: absent.
+  decodeLook at PhotonAdmission.swift:417 returns Double?
+
+why: the cards pin an older ref, and a base is main's tip at the moment of capture, not the ref an
+     earlier export was cut from. This capture is the current tip.
