@@ -1,0 +1,29 @@
+--- a/Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift
++++ b/Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift
+@@ -494,6 +494,11 @@
+     /// identity alone is not generation (ABA: A->B->A reuses the path).
+     private var trackSurfaceSourceRevision: UInt64 = 0
+     public private(set) var trackSurface: TrackSurfaceSnapshot?
++    /// Lab music-mode classification for the surface above, derived from the same snapshot through
++    /// `labMusicPresentation(for:)`. Published, not consumed: no shipped reader reads it yet, so no
++    /// screen or decision changes by its presence. Wiring it into a background choice would be a
++    /// behaviour change and needs its own decision.
++    public private(set) var musicModePresentation: LabMusicPresentation?
+ 
+     /// Rebuild + publish from CURRENT facts. Change-only: an unchanged
+     /// snapshot publishes nothing; a nil publish means unavailable,
+@@ -553,12 +558,14 @@
+         case .success(let snap):
+             if TrackSurfaceEmission.shouldEmit(previous: trackSurface, next: snap) {
+                 trackSurface = snap; onEvent?(.trackSurfaceChanged(snap))
++                musicModePresentation = labMusicPresentation(for: snap)
+             }
+         case .failure:
+             // Ambiguous inventory: unavailable, never a partial list.
+             if TrackSurfaceEmission.shouldEmit(previous: trackSurface, next: nil) {
+                 trackSurface = nil; onEvent?(.trackSurfaceChanged(nil))
+             }
++            musicModePresentation = nil
+         }
+     }
+ 
