@@ -763,3 +763,30 @@ Ops ran 292 v1: base red as predicted (`type 'CaptureStatsInterval' has no membe
 **Why the card also refactors 297's tail:** the pump needs the reason and the suggestion from **one** analysis, so `detect`'s tail became an internal `suggestion(_:_:config:)` and `detect` delegates. Signature and behaviour unchanged.
 
 **Cut-ready: nine** - B28 `metadata`, B29 `media-title`, B30 `width`, B31 `height`, rank 13 (refusal counters), rank 17 (volume), rank 29 (the pump's counters are not surfaced anywhere), and the round-307 refill.
+
+## Refill 2026-12-12 06:34 (round 363): what the closure actually offers, measured
+
+The cut-ready list is nine and six of those rows are blocked on a consumer, so the desk measured the whole export again rather than inventing a tenth row. Scan: every function in the 143-file closure whose body carries at least two `return false`, three `return nil` or six boolean operators - **32 functions** - then, for each, whether the function itself is called anywhere.
+
+| callers | file:line | function | verdict |
+| --- | --- | --- | --- |
+| 2 in-file, 3 external | `CaptureStats/HeatComparison.swift:51` | `valid` | consumed by card 290 |
+| 3 in-file, 1 external | `PlaybackCore.swift:874` | `run` | the pump loop; not a refusal surface |
+| 0 in-file, 4 external | `PhotonAdmission.swift:393` | `sample` | **no consumer**: the external hits are other types' `sample` |
+| 3 in-file | `LabYtdlpAdapter.swift:145` | `has` | consumed by card 293 |
+| 1 in-file, 2 external | `PhotonSourceMeasurement.swift:16` | `valid` | consumed by card 295 |
+| 0 in-file, 3 external | `GorAVCore/OpenURLRouter.swift:64` | `route` | **already names its refusals** - `.unparseable`, `.magnetMissingBtih`, `.magnetBadInfoHash`, `.schemeNotAdmitted`, `.emptyHost` - so it is not a defect, and the desk records it as measured-good rather than cutting it |
+
+**What that leaves:** the remaining 26 candidates have no caller at all, and the four that do are either consumed already or already correct. So the honest state is **nine cut-ready rows, six blocked on a consumer**, and the desk does not manufacture a tenth: a row with no caller is a file, not a fix (rule 50).
+
+**The way out, named rather than assumed:** the blocked rows need one of (a) a gor-side call site, which the desk does not hold, (b) a reporter in the same file, which is how 288, 289, 291, 292, 293, 295, 296, 297 and 298 were cut, or (c) a fresh export with new seams. Every card cut tonight came from (b).
+
+## Cut 2026-12-12 06:35 (round 363): the first card from the new class - an error that became a plausible default
+
+**The class, named by main:** paths where a failure, a missing value or an unreadable state turns into a successful-looking one - a default, an empty set, a silent nil, a zero. These sites all have callers by construction, so the "no consumer" wall that stopped the multi-return class does not apply.
+
+**Measured first, as the rule says:** the closure holds **107** such sites - 50 silent `guard ... else { return }`, 34 `?? 0/[]/false/""`, 21 `try?`, 2 `catch` blocks that return a default - and **71 of them sit in a function with a caller** (31 with a caller outside the file). So the vein is deep and reachable.
+
+**1ns-299 is cut** at `packets/dia-20261212-0635/` (`n=11`): `EmbeddedCueDecoder.cues` answers `[]` for ten different failures and `[]` is also the answer for a packet with no cue, so `EmbeddedCueSession.swift:79` cannot tell a broken subtitle stream from an empty one. The card adds `EmbeddedCueRefusal` and `cueOutcome`, keeps `cues` returning `[]` exactly when the outcome fails, and replaces the two `try?` calls so the parser's own error is carried instead of dropped.
+
+**Cut-ready: nine** - the six blocked multi-return rows, rank 29 (the pump's counters are not surfaced), rank 30 (`SubtitleSchedule.insert` silently returns on 12 external call sites), and rank 31 (`PacketFeedMachine.consume` silently returns on 4).
