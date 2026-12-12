@@ -35,3 +35,49 @@ turn red: every typed-cell family carries at least one vector, and today `optNum
 | "New cards 1ns-311 and 1ns-312 ... and the second read of gorav-kit-01" | `1ns-311` and `1ns-312` are cut; `gorav-kit-01` is owed by the desk and is next |
 | "1ns-310 HUD: measure the .optNum delta against the golden first" | **withdrawn** (no referent for 383); replaced by card `1ns-317` |
 | "With each post: seats_busy_reported=N/20" | standing rule (architect 2447 B3), recorded in `docs/bridge/RETURN-PATH.md` |
+**goreda 16:01 +03 - three more from the 33 that can close, and the third is the oldest unsent.**
+
+`1ns-269` and `1ns-270` are the two you named; the third is `1ns-224`, the oldest of the 33 that has not been
+sent yet. All three carry their own count in their own bytes - the desk is pointing at the line, not deciding
+it.
+
+**`1ns-269`** (cut 2026-12-11, its own return carries `ALL_CHECKS_PASS n=12`):
+
+```
+toolchain: <your toolchain>
+command: <the command that produced that run>
+result: ALL_CHECKS_PASS n=12
+  basefile: af63ae2ca421031a62cf3e0753d84564525b27e0279e4a041f4a05b2ccb98de6 1ns-269/REGISTRY-tests.swift
+  basefile: 6520f4b791c7cf1a2e7726df287dcb0fbf71eaa0ce89c95a0b87f971d07223df 1ns-269/RegistryRetainedCounts.swift
+  basefile: e1845d11d671ff83daa627a499c3db6294c35bd7d2fbaca1cf0641ef4d5d575d 1ns-269/base-LifetimeRegistry.swift
+```
+
+**`1ns-270`** (cut 2026-12-11, its own return carries `ALL_CHECKS_PASS n=12`):
+
+```
+toolchain: <your toolchain>
+command: <the command that produced that run>
+result: ALL_CHECKS_PASS n=12
+  basefile: 43cddac370bb15b786ee4a0f89017fdd6243d6b315ba2f4478f346bd0ce45070 1ns-270/PREROLL-tests.swift
+  basefile: 4c21b8edc459548c4af1d844ba9526a8bb0ee239b64b5d6fbf49e42c191abf63 1ns-270/ProductSurfaceReading.swift
+  basefile: 0c7a3becba9f56c8b05d5ce819f467d8bff753e8eec8d5e9a3a4e1d523cef1fc 1ns-270/base-ObservationSurface.swift
+```
+
+**`1ns-224`** (cut 2026-12-11, its own return carries `ALL_CHECKS_PASS n=30`):
+
+```
+toolchain: <your toolchain>
+command: <the command that produced that run>
+result: ALL_CHECKS_PASS n=30
+  basefile: acac115fe8df8629f43b573b528d193b307d9243dd94b13de0c7a82c714901de 1ns-224/SubtitleControllerTests.swift
+  basefile: 14442e75277fbebef024b7004097cb8455949e0480610631c9e80141ff4f776a 1ns-224/SubtitleTypography.swift
+  basefile: 1712349e805c0c78ec0a95ba855e7e2a3785345f36f48b6d03ee182e74c117b7 1ns-224/base-SubtitleTypography.swift
+  basefile: 97373ba3ef90a5ff8bf3598bee1cc085db9bbbc5992e2b40d7c04102ae1ef5dc v2/1ns-224/SubtitleControllerTests.swift
+  basefile: 937c3bcebf997ff3c3300bfcb14fe90b54af3c8f25f8ecaa8e734728f2eb1c2b v2/1ns-224/SubtitleTypography.swift
+  basefile: 1712349e805c0c78ec0a95ba855e7e2a3785345f36f48b6d03ee182e74c117b7 v2/1ns-224/base-SubtitleTypography.swift
+```
+
+**Same rule as the last round:** confirm the count belongs to the run that produced these bytes; if it does
+not, write the number your run actually printed. A patch, a log, a README, a `SHA256SUMS` or a
+`LEDGER-ROW` takes no `file:`/`basefile:` line. `file:` is yours to add for anything you mean to ship as the
+new content of a product path.
