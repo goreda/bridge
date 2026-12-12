@@ -1,0 +1,65 @@
+--- a/Sources/GorAVNativeProbeKit/PacketFeedMachine.swift
++++ b/Sources/GorAVNativeProbeKit/PacketFeedMachine.swift
+@@ -12,6 +12,10 @@
+         case budgetExhausted
+         case fedAfterEOF
+         case closed
++        /// A negative size: a caller contract violation, never drainable.
++        case negativeBytes(Int)
++        /// The queued-byte total cannot represent the sum; draining cannot make room for it.
++        case byteOverflow(queued: Int, added: Int)
+     }
+     public enum State: Equatable, Sendable {
+         case feeding
+@@ -45,26 +49,42 @@
+     public var budgetBytes: Int { lock.lock(); defer { lock.unlock() }; return budget.maxBytes }
+     public init(budget: Budget) { self.budget = budget }
+ 
+-    /// Admit one demuxed packet. Returns false (caller must suspend reading) when the
+-    /// budget is full; the feed then reads as .saturated.
+-    @discardableResult public func feed(bytes: Int) -> Bool {
++    /// Why a feed was not admitted, with the state it left behind. Saturation is a state, not a failure:
++    /// `.budgetExhausted` is the one the caller drains and retries, and the others never become drainable.
++    public enum FeedAdmission: Sendable, Equatable {
++        case admitted(queuedPackets: Int, queuedBytes: Int)
++        case saturated(FeedError)
++    }
++
++    /// Admit one demuxed packet, and name the condition when it is not admitted.
++    @discardableResult public func feedOutcome(bytes: Int) -> FeedAdmission {
+         lock.lock(); defer { lock.unlock() }
+         // r4 D15: no packet is admitted once EOF is queued, whatever capacity says.
+-        guard !eofQueued else { return false }
+-        guard state == .feeding || state == .saturated else { return false }
++        guard !eofQueued else { return .saturated(.fedAfterEOF) }
++        guard state == .feeding || state == .saturated else { return .saturated(.closed) }
+         // r4 D16: negative sizes are a caller contract violation, rejected not absorbed.
+-        guard bytes >= 0 else { return false }
++        guard bytes >= 0 else { return .saturated(.negativeBytes(bytes)) }
+         let (sum, overflow) = queuedBytes.addingReportingOverflow(bytes)
+-        guard !overflow else { state = .saturated; return false }
++        guard !overflow else {
++            state = .saturated
++            return .saturated(.byteOverflow(queued: queuedBytes, added: bytes))
++        }
+         if queuedPackets >= budget.maxPackets || sum > budget.maxBytes {
+             state = .saturated
+-            return false
++            return .saturated(.budgetExhausted)
+         }
+         queuedPackets += 1; queuedBytes = sum
+         highWaterPacketsStore = max(highWaterPacketsStore, queuedPackets)
+         highWaterBytesStore = max(highWaterBytesStore, queuedBytes)
+         state = .feeding
+-        return true
++        return .admitted(queuedPackets: queuedPackets, queuedBytes: queuedBytes)
++    }
++
++    /// Admit one demuxed packet. Returns false (caller must suspend reading) when the
++    /// budget is full; the feed then reads as .saturated.
++    @discardableResult public func feed(bytes: Int) -> Bool {
++        if case .admitted = feedOutcome(bytes: bytes) { return true }
++        return false
+     }
+ 
+     /// Queue the end-of-stream marker exactly once.
