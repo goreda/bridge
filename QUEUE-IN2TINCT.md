@@ -914,3 +914,15 @@ Nothing in this bucket. Every card this desk cut after 11:04 is on `origin/main`
 ### The rule this corrects
 
 The 00:52 rule read "no new card will be cut for this lab until it produces a return again". That rule was **incomplete, not wrong**: it assumed a card's value depends on the lab running it. `in2-217` refutes the assumption - the lab never took it and the defect it fixes is on `main` at `ca0ab33d`. The corrected rule, recorded in `docs/bridge/DESK-RULES.md` as rule 72: **a card may be cut; it is not closed until it is landed.** Cut, taken and landed are three states, and a queue that reports one number for all three is reporting none of them.
+
+## 2026-12-12 12:58 - why the next card is not a small call-site card: the aspect is not where the geometry is built
+
+`in2-217` shipped the display-size rule and an additive geometry overload. The obvious next card is "pass the inventory's pixel aspect into the geometry call". Measured before cutting it, because the answer decides whether it is a card at all:
+
+- the geometry is built in **`Sources/GorAVMetalPresenter/core/MetalPresenter.swift`** at **`:513`** and **`:1482`**, both as `frameW: max(1,Int((Double(f.width)*crop.width).rounded()))` - the **frame's own** size, with no aspect term in the call;
+- `GorAVEmbeddedSession.swift` does **not** build it; it only carries the result (`public var effectiveVideo: EffectiveVideoGeometry?` at `:175`), so the session cannot supply the aspect to that call;
+- the aspect lives in the **FFmpeg adapter's** inventory (`MediaInventory.swift:232`, `pixelAspect: Double?`), and the presenter's call site has no inventory in hand.
+
+So "pass the aspect" is not a call-site edit: it is a **data-flow decision** - which module carries the aspect to the presenter, and whether the presenter's `frameWidth` changes meaning for every source. That is the owner's call, not a card the desk can cut on its own, and cutting it as if it were small would produce exactly the kind of card this queue has refused all night: one that looks like a fix and changes nothing, or changes behaviour with nobody having decided.
+
+**What is on the record instead:** the measurement above, with its line numbers, so the decision can be made in one step when it is made.
