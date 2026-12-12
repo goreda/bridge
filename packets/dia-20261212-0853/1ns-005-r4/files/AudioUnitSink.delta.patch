@@ -1,0 +1,146 @@
+--- a/Sources/GorAVMacShell/AudioUnitSink.swift
++++ b/Sources/GorAVMacShell/AudioUnitSink.swift
+@@ -910,42 +910,93 @@
+     /// use-after-free. No RT deadlock: the RT render callback never takes
+     /// stateLock (contract comment at the admission path); the producer's
+     /// pushIfUnpaused section is non-RT and merely blocks briefly.
+-    public func setVolume(_ value: Float) -> Bool {
++    /// Why a volume set was refused. Only a HAL refusal that names a retryable status is worth repeating.
++    public enum VolumeRefusal: Sendable, Equatable {
++        case valueOutOfRange(Float, maximum: Float)
++        case deviceUnavailable
++        case boostUnsupported(Float)
++        case halRefused(OSStatus)
++
++        public var retryable: Bool {
++            if case .halRefused(let s) = self { return s == kAudioUnitErr_CannotDoInCurrentContext }
++            return false
++        }
++    }
++
++    /// What one volume set did.
++    public enum VolumeSetOutcome: Sendable, Equatable {
++        case applied(boost: Float)
++        case refused(VolumeRefusal)
++    }
++
++    /// The named form of `setVolume`: the same locks, the same order, the same HAL call.
++    public func setVolumeOutcome(_ value: Float) -> VolumeSetOutcome {
+         deviceOperationLock.lock(); defer { deviceOperationLock.unlock() }
+-        guard value.isFinite, value >= 0, value <= PCMOutputBoost.maximum else { return false }
++        guard value.isFinite, value >= 0, value <= PCMOutputBoost.maximum else {
++            return .refused(.valueOutOfRange(value, maximum: PCMOutputBoost.maximum))
++        }
+         stateLock.lock()
+         defer { stateLock.unlock() }
+-        guard !deviceTerminal, case .active = lifecycle.current, let unit = self.unit else { return false }
++        guard !deviceTerminal, case .active = lifecycle.current, let unit = self.unit else {
++            return .refused(.deviceUnavailable)
++        }
+         let boostCell = self.outputBoostRT
+-        guard value <= 1 || boostCell != nil else { return false }
++        guard value <= 1 || boostCell != nil else { return .refused(.boostUnsupported(value)) }
+         // HAL output volume is an AudioUnit parameter, not a property.
+         // The HAL attenuator only ever receives [0,1]: above unity the HAL
+         // is held at unity and the remainder is PCM gain in the render path.
+         let st = AudioUnitSetParameter(unit, kHALOutputParam_Volume, kAudioUnitScope_Global, 0,
+                                        Swift.min(1, value), 0)
+-        guard st == noErr else { return false }
++        guard st == noErr else { return .refused(.halRefused(st)) }
+         // Atomic gain publish AFTER successful HAL only. value <= 1
+         // republishes unity (clears any prior boost). Non-RT write under
+         // stateLock; the RT render path reads it lock-free.
+-        boostCell?.store(UInt64((value > 1 ? value : Float(1)).bitPattern))
+-        return true
++        let published = value > 1 ? value : Float(1)
++        boostCell?.store(UInt64(published.bitPattern))
++        return .applied(boost: published)
+     }
+ 
+-    public func resetRingForSeek() -> UInt64? {
++    /// The boolean answer stays exactly what it was: true only when the set was applied.
++    public func setVolume(_ value: Float) -> Bool {
++        if case .applied = setVolumeOutcome(value) { return true }
++        return false
++    }
++
++    /// Why a ring reset was refused before anything moved.
++    public enum RingResetRefusal: Sendable, Equatable {
++        case deviceUnavailable
++        case deviceTerminal
++        case stopFailed(OSStatus)
++        case sessionStopping
++
++        public var retryable: Bool {
++            switch self { case .deviceUnavailable, .sessionStopping: return true; default: return false }
++        }
++    }
++
++    /// What one ring reset did. `resetButStopped` is a refusal plus a changed world: the fence advanced and the
++    /// ring and events were reset, and the unit is left stopped. The caller learns that from the outcome alone.
++    public enum RingResetOutcome: Sendable, Equatable {
++        case reset(generation: UInt64)
++        case resetButStopped(generation: UInt64, status: OSStatus)
++        case refused(RingResetRefusal)
++    }
++
++    public func resetRingForSeekOutcome() -> RingResetOutcome {
+         deviceOperationLock.lock(); defer { deviceOperationLock.unlock() }
+         stateLock.lock()
+         guard case .active = lifecycle.current, let unit = self.unit,
+               let ctx = self.registration, let ring = ringStorage, let events = rtEventsStorage else {
+-            stateLock.unlock(); return nil
++            stateLock.unlock(); return .refused(.deviceUnavailable)
+         }
+-        guard !deviceTerminal else {stateLock.unlock();return nil}
++        guard !deviceTerminal else {stateLock.unlock(); return .refused(.deviceTerminal)}
+         let oldG = fence.active
+         stateLock.unlock()
+         let stStop = AudioOutputUnitStop(unit)
+         guard stStop == noErr else {
+             ledger?.append(session: ledgerSession, generation: oldG, segment: .pump, subsystem: .audio,
+                            kind: .audioStopAttempt, bytes: 0, note: "seekResetStopFailed:\(stStop)")
+-            return nil
++            return .refused(.stopFailed(stStop))
+         }
+         let newG = oldG &+ 1
+         // 20:17 atomicity: the fence advance + ring/event reset run under
+@@ -968,7 +1019,7 @@
+             stateLock.unlock()
+             ledger?.append(session: ledgerSession, generation: oldG, segment: .pump, subsystem: .audio,
+                            kind: .presentationReset, bytes: 0, note: "seekRingReset aborted: session stopping")
+-            return nil
++            return .refused(.sessionStopping)
+         }
+         fence.setActive(newG)
+         ring.resetForNewGeneration()
+@@ -983,7 +1034,8 @@
+             // ledger-recorded; the teardown stop() path handles a stopped unit.
+             ledger?.append(session: ledgerSession, generation: newG, segment: .pump, subsystem: .audio,
+                            kind: .audioStopAttempt, bytes: 0, note: "seekResetRestartFailed:\(stStart)")
+-            return nil
++            // The fence advanced and the ring and events were reset; the unit is stopped. Both facts travel.
++            return .resetButStopped(generation: newG, status: stStart)
+         }
+         // M1: seek is a new clock generation (8.5); the value stays
+         // continuous/monotonic across the reset (the pump re-anchors pts).
+@@ -1001,8 +1053,18 @@
+             if case .active = lifecycle.current { _ = p.seekReset(atHost: hostSeconds()) }
+             stateLock.unlock()
+         }
+-        return newG
++        return .reset(generation: newG)
++    }
++
++    /// The optional answer keeps its shape; a reset that left the unit stopped still reports its generation.
++    public func resetRingForSeek() -> UInt64? {
++        switch resetRingForSeekOutcome() {
++        case .reset(let generation): return generation
++        case .resetButStopped(let generation, _): return generation
++        case .refused: return nil
++        }
+     }
++
+     public func drainBounded(maxSeconds: Double) async -> (remaining: Int, cancelled: Bool) {
+         let t0 = CACurrentMediaTime()
+         while available > 0 && CACurrentMediaTime() - t0 < maxSeconds {
