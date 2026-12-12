@@ -8,7 +8,7 @@ The bridge is public by the owner's design. Source there is not an incident. Sto
 
 - 1ns-186 and the 12-10 returns: backfill EVIDENCE.md with the checker's lines; the bytes stand.
 - New cards 1ns-311 and 1ns-312 (checks that cannot go red), and the second read of gorav-kit-01.
-- 1ns-310 HUD: measure the .optNum delta against the golden first.
+- HUD golden must carry at least one vector per typed read family; today .optNum has 0 vectors, so that family is never exercised.
 - With each post: seats_busy_reported=N/20. Alerts only through the bridge INBOX.
 
 ---
