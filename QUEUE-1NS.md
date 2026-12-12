@@ -1716,3 +1716,9 @@ Card 1ns-61, file it touches: `Sources/hud-state-tests/hud-vectors.json`.
 **Where the golden is.** `Sources/hud-state-tests/hud-vectors.json` (goreda/gorav), 61183 B, blob `43de5659`, present at main `1059de95`. The delivery tree's `archive/gor/Packages/gorav/` mirror is partial (562 / 3.085 files), so its absence there is not evidence about gorav. The witness resolves the path from the package root at run time.
 
 **Product or test.** The Photon lane measured it: the old golden agrees with the revision it names in 34/35 vectors (photon-hud.lua v2.2.17, sha `0902f3b0`, 820 lines), and with today in 0/35. The product moved after v2.2.17: a closed section prints a single heading line and has no n/a sub-lines (photon-hud.lua:780, the same pattern in six sections). The old golden froze the owner's present as the expected output in 6/8 vectors (grain_state never set). The new golden was produced by running the authoritative Lua at `0017` (2752d3b0); 7/8 vectors set grain_state, and V8 is deliberately nil.
+
+## Round 380 (2026-12-12 07:54): card 307, the frame commit names its refusal and says if retrying helps
+
+**Cut:** `1ns-307` at `packets/dia-20261212-0755/` (`n=12`): `CancelCommit.commitFrame` collapses nine conditions into one `false`; the card adds `FrameCommitRefusal` with `retryable` (four permanent: foreign ticket, consumed ticket, wrong pts, wrong digest; five transient), `commitFrameOutcome`, and keeps `commitFrame`'s signature as a one-line delegation. Chains on 306 (377).
+
+**Tool fix riding it:** `tools/check-signature-labels.py` treated the `>` of `->` as a generic close, so a parameter list with a closure type was truncated and the conformance check gave a false mismatch on both functions. Fixed, with a fixture under `tools/tests/signature-labels/` (three call sites; the third omits a non-trailing default and must still mismatch).
