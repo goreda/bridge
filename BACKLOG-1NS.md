@@ -810,3 +810,9 @@ New row, measured: **the session still reports the wrong refusal.** `SubtitleAut
 A card's base is the last **landed** patched form of the files it touches, read from the landed tip, not from a worktree that predates another card's landing. 1ns-303 broke that: it was cut from the `1351be55` session file and its patched form dropped 1ns-301's `cueSampleCounters` accessor, while its own diff and `git apply --check` stayed clean. `diff base patched | grep '^<'` must name only lines the card itself rewrites - that is the check that would have caught it.
 
 303v2 supersedes it, cut against `6243bae1` after ops reverted 372: base `fa3a8f7e` (301 landed), patched `9f8c6dde`, accessor present, same twelve checks.
+
+## Round 377: rule 58, and what it changes about the "consumerless" verdicts
+
+A public entry point is a seam, not dead code; only a wiring note saying "not wired" makes a row dead. The six multi-return rows I had closed as consumerless are re-opened as **wiring unknown** (six) plus **unwired** (one, `HUDStateModel`), and the unknown bucket is measured next by reading each file's note and call chain.
+
+Card 1ns-306 (`PlaybackCore.replaceVideoSource`, `n=10`) is cut in the same commit: eleven named refusals behind seven guards that today all answer `false`.
