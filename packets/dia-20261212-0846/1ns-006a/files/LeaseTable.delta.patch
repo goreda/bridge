@@ -1,0 +1,55 @@
+--- a/Sources/GorAVNativeProbeKit/LeaseTable.swift
++++ b/Sources/GorAVNativeProbeKit/LeaseTable.swift
+@@ -30,18 +30,46 @@
+     public var maxOutstandingBytes: Int { lock.lock(); defer { lock.unlock() }; return maxOutstandingBytesStore }
+     public init() {}
+ 
+-    /// Records a freshly allocated native buffer. Returns false on duplicate handle.
+-    @discardableResult public func acquire(handle: UInt64, bytes: Int, owner: Owner) -> Bool {
++    /// Why an acquire was refused. All three are permanent: none of them gets better by asking again.
++    public enum LeaseRefusal: Error, Sendable, Equatable {
++        /// The caller passed a negative size: a contract violation, not a state.
++        case negativeBytes(Int)
++        /// The handle is already leased. That is the leak signal this type exists to record.
++        case duplicateHandle(UInt64)
++        /// The outstanding-byte total cannot represent the sum; the entry was rolled back.
++        case byteOverflow(outstanding: Int, added: Int)
++
++        public var retryable: Bool { false }
++    }
++
++    /// What one acquire did.
++    public enum LeaseOutcome: Sendable, Equatable {
++        case leased(Entry)
++        case refused(LeaseRefusal)
++    }
++
++    /// Records a freshly allocated native buffer, and says which of the three conditions refused it.
++    @discardableResult public func acquireOutcome(handle: UInt64, bytes: Int, owner: Owner) -> LeaseOutcome {
+         lock.lock(); defer { lock.unlock() }
+         // r4 D16: negative byte counts are a caller contract violation.
+-        guard bytes >= 0 else { return false }
+-        guard entries[handle] == nil else { return false }
++        guard bytes >= 0 else { return .refused(.negativeBytes(bytes)) }
++        guard entries[handle] == nil else { return .refused(.duplicateHandle(handle)) }
+         entries[handle] = Entry(handle: handle, bytes: bytes, owner: owner)
+         let (sum, overflow) = outstandingBytes.addingReportingOverflow(bytes)
+-        if overflow { entries.removeValue(forKey: handle); return false }
++        if overflow {
++            let outstanding = outstandingBytes
++            entries.removeValue(forKey: handle)
++            return .refused(.byteOverflow(outstanding: outstanding, added: bytes))
++        }
+         outstandingBytes = sum
+         maxOutstandingBytesStore = max(maxOutstandingBytesStore, outstandingBytes)
+-        return true
++        return .leased(entries[handle]!)
++    }
++
++    /// The boolean answer stays exactly what it was; the diagnosis rides on the named form.
++    @discardableResult public func acquire(handle: UInt64, bytes: Int, owner: Owner) -> Bool {
++        if case .leased = acquireOutcome(handle: handle, bytes: bytes, owner: owner) { return true }
++        return false
+     }
+ 
+     /// Transfers ownership (decoder -> presenter). Unknown handle is a no-op returning false.
