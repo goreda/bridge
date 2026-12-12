@@ -25,24 +25,30 @@ for id in $(grep '| `recorded`' QUEUE-IN2TINCT.md | grep -o '^| in2-[0-9a-zA-Z-]
         echo "silent $id"
     fi
 done
-# A row's state word is written at cut time and is never revised when the card lands. So the queue text
-# alone cannot tell "delivered" from "landed": on 2026-12-12 it said four cards were `cut` while three of
-# them were already on `origin/main`. The measurement therefore asks MAIN, not the row -
+# A row's state word is written at cut time and is never revised when the card lands, so the queue text
+# cannot tell "delivered" from "landed". Every count below is therefore derived from MAIN, not from the word:
 #   git cat-file -e origin/main:<the packet TASK.md the row names>
-# - and a row whose word disagrees with main is reported as `mislabelled`, so the row gets fixed instead
-# of the number getting explained. A number measured against the desk's own base lags a turn and then gets
-# written into the queue as fact.
+# `mislabelled` is a diagnostic, not a separate bucket - a row whose word disagrees with main is still
+# counted, because a counter that SEES the mistake and does not COUNT the card is only half a counter
+# (2026-12-12: it printed `landed-on-main=5` while 25 packets were on main, because all 20 `recorded` rows
+# fell out of the count).
 LANDED_ON_MAIN=0
+MISLABELLED=0
 NOT_LANDED=0
-for id in $(grep '| `cut`' QUEUE-IN2TINCT.md | grep -o '^| in2-[0-9a-zA-Z-]*' | sed 's/^| //'); do
-    pkt=$(grep "^| $id |" QUEUE-IN2TINCT.md | grep -o 'packets/[^`]*TASK.md' | head -1)
+for id in $(grep -E '^\| in2-[0-9]+ \| `(recorded|cut)`' QUEUE-IN2TINCT.md | grep -o '^| in2-[0-9]*' | sed 's/^| //'); do
+    row=$(grep "^| $id |" QUEUE-IN2TINCT.md | head -1)
+    pkt=$(printf '%s\n' "$row" | grep -o 'packets/[^`]*TASK.md' | head -1)
+    case "$row" in *'`cut`'*) word=cut ;; *) word=recorded ;; esac
     if [ -n "$pkt" ] && git cat-file -e "origin/main:$pkt" 2>/dev/null; then
         LANDED_ON_MAIN=$((LANDED_ON_MAIN + 1))
-        echo "mislabelled  $id  row says cut, origin/main has $pkt"
+        if [ "$word" = "cut" ]; then
+            MISLABELLED=$((MISLABELLED + 1))
+            echo "mislabelled  $id  row says cut, origin/main has $pkt (counted)"
+        fi
     else
         NOT_LANDED=$((NOT_LANDED + 1))
-        echo "delivered    $id  not on origin/main"
+        echo "not-on-main  $id  row says $word, origin/main has no $pkt"
     fi
 done
 STALE=$(grep -c '| `stale`' QUEUE-IN2TINCT.md || true)
-echo "recorded=$CUT taken=$TAKEN recorded-but-unrun=$OPEN_SILENT landed-on-main=$LANDED_ON_MAIN delivered-not-landed=$NOT_LANDED stale=$STALE"
+echo "landed-on-main=$LANDED_ON_MAIN mislabelled=$MISLABELLED not-on-main=$NOT_LANDED recorded=$CUT taken=$TAKEN recorded-but-unrun=$OPEN_SILENT stale=$STALE"
