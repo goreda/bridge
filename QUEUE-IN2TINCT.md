@@ -33,11 +33,12 @@ Read 2026-12-12 10:52 +03 from this file's own latest `Card state` line and the 
 | in2-201 | `open` | cut 2026-12-12, `packets/dia-20261212-1110/in2-201/TASK.md`; no `returns/in2-201` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0); no macOS row |
 | in2-202 | `open` | cut 2026-12-12, `packets/dia-20261212-1110/in2-202/TASK.md`; no `returns/in2-202` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0); no macOS row |
 | in2-203 | `open` | cut 2026-12-12, `packets/dia-20261212-1110/in2-203/TASK.md`; no `returns/in2-203` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0); verdict file only - the admission wiring is not desk-measured, stated in the card |
+| in2-204 | `open` | cut 2026-12-12, `packets/dia-20261212-1110/in2-204/TASK.md`; no `returns/in2-204` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0); no macOS row |
 
-Every path in the `evidence` column was checked with `git cat-file -e` at 2026-12-12 11:22 +03: 17 of 17 present, and the ten absence claims (`returns/1ns-278`, `returns/1ns-279`, `returns/in2-188`, `returns/in2-191`, `returns/in2-194`, `returns/in2-200`, `returns/in2-199`, `returns/in2-201`, `returns/in2-202`, `returns/in2-203`) confirmed absent. A path that is not in the tree would make this column worse than prose.
+Every path in the `evidence` column was checked with `git cat-file -e` at 2026-12-12 11:24 +03: 18 of 18 present, and the eleven absence claims (`returns/1ns-278`, `returns/1ns-279`, `returns/in2-188`, `returns/in2-191`, `returns/in2-194`, `returns/in2-200`, `returns/in2-199`, `returns/in2-201`, `returns/in2-202`, `returns/in2-203`, `returns/in2-204`) confirmed absent. A path that is not in the tree would make this column worse than prose.
 
 
-**Cut-ready behind these seven:** the 01:05 list is exhausted (195-200 all cut); from the 15:33 refill, in2-204 and in2-205 are cuttable and in2-206 and in2-207 are held on files the export does not carry; none of the seven open cards is a backlog row still waiting to be cut - every one already has a packet.
+**Cut-ready behind these seven:** the 01:05 list is exhausted (195-200 all cut); from the 15:33 refill, in2-205 is cuttable and in2-206 and in2-207 are held on files the export does not carry; none of the seven open cards is a backlog row still waiting to be cut - every one already has a packet.
 
 **Why four of them read `open` while the lab says returned:** the lab reported 191, 192, 193 and 194 ready at 15:2x on 12-11, and two page reads inside the service window found zero occurrences of those ids in the 49.8 MB bundle (round 459). A return the desk cannot mirror is not evidence, so the state stays `open` and the claim is named in the evidence cell instead of being promoted to a state.
 
@@ -620,5 +621,19 @@ Base measured at the export: `StereoLookStageSource.swift`, 14,605 B, 276 lines,
 Desk check, measured: `StereoAdmissionVerdict.swift` alone - module build exit 0, runner build exit 0, run exit 0, `ALL_CHECKS_PASS n=12`.
 
 **Card state:** in2 open is 188-194 plus 198-203; cuttable next: 204, 205.
+
+waiting on: nothing.
+
+## 2026-12-12 11:24 - in2-204 issued: the grain scene feed stops swallowing out-of-band values
+
+**`in2-204` issued** at `packets/dia-20261212-1110/in2-204/TASK.md`, M1, `n=12`, the product-native grain row of the 15:33 refill.
+
+Base measured at the export: `PhotonGrainRuntime.swift`, 14,895 B, 194 lines, blob `864ecb15`, sha256 `37ee77bd...`. The four scene channels are written by one loop at `:112` and a value outside `0...1` is dropped without a word: the previous value stays in `p` and the frame renders as if the feed had said nothing. The runtime already throws typed errors for time at `:100` and `:111`, so these four channels are the only inputs that fail silently - which is what makes this a card and not a style note.
+
+The verdict applies the shipped guard to the same four values in the same order, carries an accepted value through untouched, and refuses one ulp outside the band, so the report cannot grow a tolerance the runtime does not have.
+
+Desk check, measured: the new file alone - module build exit 0, runner build exit 0, run exit 0, `ALL_CHECKS_PASS n=12`. The runtime file is not in the desk module; the card says so rather than implying the pair was built.
+
+**Card state:** in2 open is 188-194 plus 198-204; cuttable next: 205 only.
 
 waiting on: nothing.
