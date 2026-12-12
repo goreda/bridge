@@ -649,3 +649,17 @@ waiting on: the desk's packets for B26-B32 plus ranks 11 and 12, 2026-12-11 19:3
 **Row written back (rank 22):** the **negativ** section - the last of the four panels, same `fallback: 0` cells and same `n(...)` reads; it closes the HUD panel sweep and leaves the family done rather than half-done.
 
 **Cut-ready after this cut: ten** - B28 `metadata`, B29 `media-title`, B30 `width`, B31 `height`, rank 13 (refusal counters), rank 17 (volume), rank 22 (negativ panel), and the rest. B24 `duration` stays held; `metadata`/`media-title` still have no carrier found.
+
+## Cut 2026-12-12 04:15 (round 353): the HUD panel family closed by 285, and the next family cut in the capture lane
+
+**Rank 22 is consumed and was consumed before this round**: 1ns-285 (v2, landed) is the fourth HUD panel card and it already carries the negativ cells as `.optNum` (`returns/1ns-285-v2/HUDStateModel.patched.swift:238-240`, `stock_idx`/`mask_gain`/`gamma`), so 281 to 285 close the HUD panel sweep and the backlog line that still named rank 22 was stale. The line is corrected here rather than cut again.
+
+**The render lane's remaining named members are absent from the held export, measured not assumed**: the video family named at round 185 is `HostTransform`, `FrameUniformABI`, `AspectFit`, `RendererTargetSize`. `HostTransform` is 1ns-289 and `FrameUniformABI` is 1ns-288, both cut. `AspectFit.swift` and `RendererTargetSize.swift` do not exist in `snapshots/main-bytes/gorav-1351be55-modules` (143 `.swift` files): `rg -l "AspectFit|RendererTargetSize" Sources/` returns only `HostTransform.swift` and `GorAVSubtitles/SubtitlePlan.swift`, which use the words and are not the files. So those two rows cannot be cut from this export and are named as absent here, not queued.
+
+**1ns-290 is cut** at `packets/dia-20261212-0415/` (`n=11`): the capture lane's `HeatComparison.init(gorav:mpv:)` answers one `invalidWorkload` for ten distinct workload faults through a private nested `valid(_:)`. The card adds `HeatWorkloadField`, `HeatWorkloadFault` and `HeatWorkload.faults(in:)`, removes the private copy, and leaves `HeatComparisonError` untouched - the module keeps one definition of "a comparable workload" instead of a private one, and the guard that decides a refused comparison now calls it.
+
+**The rule it pins:** **each workload fault keeps its own name, in the predicate's own order** - hashes, start, end, frame, rate - so a value that breaks two rules is reported by the rule that rejects it first and a rule a value breaks once appears once. The error type is not widened: a refused comparison still throws the same `invalidWorkload`, so no consumer of that error changes behaviour.
+
+**One row written back (rank 23):** `CaptureHeatReport.init` in the same directory throws `invalidSubmissionTime` from **two** different guards - a begin time outside the presenter's monotonic clock (`:48-51`) and a commit end that does not advance it (`:56-59`) - so a report that refuses a sample cannot say which end was wrong. Same shape, same family, next cut.
+
+**Cut-ready after this cut: ten** - B28 `metadata`, B29 `media-title`, B30 `width`, B31 `height`, rank 13 (refusal counters), rank 17 (volume), rank 23 (submission-time faults), and the rest of the round-307 refill. B24 `duration` stays held; `metadata`/`media-title` still have no carrier found.
