@@ -609,6 +609,20 @@ Size 784,207,421 B; the download took 15 s on this host. `/opt` is not writable 
 
 The same lesson covers the rest of the desk's local state: the page fetcher (`/tmp/pages/fetch.py`, 29 lines, the direct-HTTP route through the frame URL's `configuration`), the page timestamp file, and the repo clone. Each is one command to rebuild, and a round that rebuilds them is cheaper than a round that rediscovers them.
 
+**The toolchain is also what makes a manifest checkable here, and that limit was declared without being tested.** A `Package.swift` edit asks two separate questions and they have two separate tools:
+
+```
+swift package dump-package > /tmp/dump.json; echo rc=$?      # structure: is it valid, how many targets, which names
+python3 -c "import json;print([t['name'] for t in json.load(open('/tmp/dump.json'))['targets']])"
+```
+
+- **structure** - `dump-package` evaluates the manifest, here, with no Mac. Exit 0 plus the expected target list is the gate.
+- **compile** - whether the types hold, only on the Mac.
+
+Measured both ways on 2026-12-12: on the pre-fix manifest `dump-package` exits 1 and prints `Package.swift:252:10: error: static member 'executableTarget' cannot be used on instance of type 'Target'` - byte-identical to what the Mac's compile printed - and on the fixed manifest it exits 0 and lists all eight `deltas-*` targets. A bracket count is not this gate: `()` was 275/275 and `[]` 336/336 while the manifest was wrong, because **a count imitates structure**.
+
+So every `Package.swift` edit is parsed here first (rc 0 and the expected target count) and only then sent to the Mac, and the Mac round is for the compile, not to learn whether the manifest is valid. And the wider lesson is the one this rule cost: **before declaring a limit, look for the tool that crosses it.** "A manifest change is only verifiable on the Mac" was written five minutes before `dump-package` disproved it - the tool was already installed.
+
 Source: this desk's own reset, 2026-12-12 11:47; the owner's direction, 11:49.
 
 ## 71. A file name is a resource: check it before you cut, not after
