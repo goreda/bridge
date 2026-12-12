@@ -1077,3 +1077,24 @@ The field name comes from the sharper card: **`user` / `factory`** (223), not 22
 from". 221's text is not rewritten - it landed - but an **errata** line was added under its numbers: `1.00` /
 `3.80` are the owner's 2026-09-30 record quoted as evidence, not a target, and which number wins is his
 decision.
+
+## 2026-12-12 14:02 - the counter saw the mistake and did not count the card
+
+`landed-on-main=5` was wrong, and the shape of the wrongness is worth keeping: the counter found five rows
+whose word disagreed with main, printed each as `mislabelled`, and then **left them out of the count** - so it
+reported 5 while **25** packets were on `origin/main`. **A counter that sees the mistake and does not count
+the card is half a counter.**
+
+Fixed: every count now derives from `git cat-file -e origin/main:<the packet TASK.md the row names>` over all
+`recorded` and `cut` rows, and `mislabelled` is a diagnostic that **feeds** the total rather than sitting
+beside it:
+
+```
+landed-on-main=25 mislabelled=5 not-on-main=0 recorded=20 taken=0 recorded-but-unrun=20 stale=7
+```
+
+**And the 15-card gap does not exist.** Measured row by row: **25 rows** carry a state word (`20 recorded` +
+`5 cut`), and **all 25 packets are on `origin/main`** - `not-on-main=0`. So none of the "missing" cards is a
+real backlog: the 20 are recorded-and-landed-in-the-bridge with **no `returns/` directory** (`recorded-but-
+unrun=20`, the Mac has been closed since 04:36Z), and the 5 are landed cards whose row still says `cut`.
+The gap was a counting artefact, not work waiting.
