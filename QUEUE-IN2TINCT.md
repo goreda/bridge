@@ -42,6 +42,7 @@ Read 2026-12-12 10:52 +03 from this file's own latest `Card state` line and the 
 | in2-210 | `open` | cut 2026-12-12, `packets/dia-20261212-1205/in2-210/TASK.md`; no `returns/in2-210` | **`n=12`** desk run on the new file; **`NOT_RUN (macOS)`** for the call site - a Linux pass must never be reported for the sink file, so that row is **not accepted** |
 | in2-211 | `open` | cut 2026-12-12, `packets/dia-20261212-1210/in2-211/TASK.md`; no `returns/in2-211` | **`n=12`** desk run on the new file; **`NOT_RUN (macOS)`** for the call site - Metal and AppKit, so that row is **not accepted** |
 | in2-212 | `open` | cut 2026-12-12, `packets/dia-20261212-1213/in2-212/TASK.md`; no `returns/in2-212` | **`n=12`** desk run on the new file (claims 1 and 2); **`NOT_RUN (macOS)`** covers **claim 3 only** - the replay's call site needs `GorAVAtomics`, so that one row is **not accepted** |
+| in2-213 | `open` | cut 2026-12-12, `packets/dia-20261212-1219/in2-213/TASK.md`; no `returns/in2-213` | **`n=14`** desk run on the new file (claims 1 and 2); **`NOT_RUN (macOS)`** covers **claim 3 only** - the `avsync-golden-tests` entry point needs `GorAVPlaybackCore`, whose `PlaybackCore.swift:11` needs `GorAVCore`, so that one row is **not accepted** |
 
 Every path in the `evidence` column was checked with `git cat-file -e` at 2026-12-12 11:26 +03: 19 of 19 present, and the twelve absence claims (`returns/1ns-278`, `returns/1ns-279`, `returns/in2-188`, `returns/in2-191`, `returns/in2-194`, `returns/in2-200`, `returns/in2-199`, `returns/in2-201`, `returns/in2-202`, `returns/in2-203`, `returns/in2-204`, `returns/in2-205`) confirmed absent. A path that is not in the tree would make this column worse than prose.
 
@@ -762,5 +763,21 @@ waiting on: nothing.
 Measured at the pin on `Sources/seek-pacing-tests/ClockScenarioReplay.swift` (2,930 B / 56 lines / blob `d264b537`): line **4** claims `kits/clock-scenarios/scenarios.json`; `kits/` has five directories and no `clock-scenarios`; the fixture is at `archive/kits/clock-scenarios/scenarios.json`.
 
 **The card carries the split the owner asked for:** three claims, two proven on Linux (the path rule, and the stale-header predicate that answers `true` on the shipped tree), one not (the replay's call site, because that target needs `GorAVAtomics`). The `NOT_RUN (macOS)` row now says **which** claim it covers instead of standing as a general warning.
+
+waiting on: nothing.
+
+## 2026-12-12 12:20 - in2-213 issued: the avsync goldens get one home, and an unreadable fixture stops being a verdict
+
+**`in2-213` issued** at `packets/dia-20261212-1219/in2-213/TASK.md` for `AVSYNC-FIXTURE-ARG` (rank 6 of refill r1), pin `7e9446b5`.
+
+Measured at the pin on `Sources/avsync-golden-tests/AVSyncGoldenChecker.swift` (**3,446 B / 60 lines / blob `9c9805f0`**): the argument gate is `:51-54` and the path is a bare `CommandLine.arguments[1]` at `:55`; the only place the fixture is named is the usage comment at `:45-50`, which names the argument, not a path; and an unloadable path prints `FAIL cannot load` at `:25` and exits 1 - a missing fixture scored as a product FAIL row.
+
+The documented home `kits/avsync-goldens/goldens.json` **returns 404 at the pin**; the fixture is `archive/kits/avsync-goldens/goldens.json`, **14,744 B / 667 lines / blob `e0c0f14a`**.
+
+**A number is corrected here rather than carried.** Before this card I had the checker down as `3,447 B / 61 lines` with the same blob. That was the desk's own transport artefact - the JSON read of a file appends one newline, and I hashed the appended byte. The true shipped bytes are **3,446 B / 60 lines**, which is what `9c9805f0` and the 1ns card's base table both say. `3,447 / 61` is withdrawn; the rule is rule 69, applied to the right edge this time.
+
+**Conflict, named before cutting:** the 1ns lane's `1ns-001a-hiza` edits the **same file on the same base blob `9c9805f0`**, at the summary-print region (tip-numbered `@@ -72,7 +72,9 @@`, main's `:59-60`). This card's hunk is above it at `:51-55`, so its anchors survive that landing; whoever lands second re-runs the build. The card states this in its own words.
+
+**The split, again:** three claims, two proven on Linux (the path rule, and the documented-home predicate that answers `false` on the shipped tree), one not (the entry point itself, because that target needs `GorAVPlaybackCore` -> `GorAVCore`, absent on the desk). The `NOT_RUN (macOS)` row names **claim 3 only**.
 
 waiting on: nothing.
