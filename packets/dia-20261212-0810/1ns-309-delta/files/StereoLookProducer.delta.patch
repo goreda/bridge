@@ -1,0 +1,90 @@
+--- a/Sources/GorAVPlaybackCore/StereoLookProducer.swift
++++ b/Sources/GorAVPlaybackCore/StereoLookProducer.swift
+@@ -381,18 +381,57 @@
+     /// (nonpositive size, stride smaller than one row, buffer shorter
+     /// than the strided frame). All arithmetic is overflow-checked via
+     /// Int64 before any indexing.
+-    public static func darkFraction(_ pixels: [UInt8],
+-                                    width: Int, height: Int,
+-                                    bytesPerRow: Int,
+-                                    order: ComponentOrder) -> Float? {
++    /// Why a dark-fraction measurement was refused. Eight conditions answered one `nil`, so a frame
++    /// the adaptive look could not measure fell back with nothing said - and "cannot measure" is not
++    /// "not dark".
++    public enum DarkFractionRefusal: Equatable, Sendable, CustomStringConvertible {
++        case nonPositiveWidth(Int)
++        case nonPositiveHeight(Int)
++        case nonPositiveStride(Int)
++        case widthOverflow(width: Int)
++        case strideTooSmall(bytesPerRow: Int, rowBytes: Int)
++        case offsetOverflow(height: Int, bytesPerRow: Int)
++        case sizeOverflow(height: Int, bytesPerRow: Int)
++        case bufferTooShort(required: Int, available: Int)
++        public var description: String {
++            switch self {
++            case .nonPositiveWidth(let w): return "nonPositiveWidth(\(w))"
++            case .nonPositiveHeight(let h): return "nonPositiveHeight(\(h))"
++            case .nonPositiveStride(let s): return "nonPositiveStride(\(s))"
++            case .widthOverflow(let w): return "widthOverflow(\(w))"
++            case .strideTooSmall(let b, let r): return "strideTooSmall(bytesPerRow: \(b), rowBytes: \(r))"
++            case .offsetOverflow(let h, let b): return "offsetOverflow(height: \(h), bytesPerRow: \(b))"
++            case .sizeOverflow(let h, let b): return "sizeOverflow(height: \(h), bytesPerRow: \(b))"
++            case .bufferTooShort(let r, let a): return "bufferTooShort(required: \(r), available: \(a))"
++            }
++        }
++    }
++
++    /// The named form: the same checks in the same order, the same sampling loop, the same answer.
++    public static func darkFractionOutcome(_ pixels: [UInt8],
++                                           width: Int, height: Int,
++                                           bytesPerRow: Int,
++                                           order: ComponentOrder) -> Result<Float, DarkFractionRefusal> {
+         let w = Int64(width), h = Int64(height), stride = Int64(bytesPerRow)
+-        guard w > 0, h > 0, stride > 0 else { return nil }
++        guard w > 0 else { return .failure(.nonPositiveWidth(width)) }
++        guard h > 0 else { return .failure(.nonPositiveHeight(height)) }
++        guard stride > 0 else { return .failure(.nonPositiveStride(bytesPerRow)) }
+         let (rowBytes, rowOverflow) = w.multipliedReportingOverflow(by: 4)
+-        guard !rowOverflow, stride >= rowBytes else { return nil }
++        guard !rowOverflow else { return .failure(.widthOverflow(width: width)) }
++        guard stride >= rowBytes else {
++            return .failure(.strideTooSmall(bytesPerRow: bytesPerRow, rowBytes: Int(rowBytes)))
++        }
+         let (rowOffset, offsetOverflow) = (h - 1).multipliedReportingOverflow(by: stride)
+-        guard !offsetOverflow else { return nil }
++        guard !offsetOverflow else {
++            return .failure(.offsetOverflow(height: height, bytesPerRow: bytesPerRow))
++        }
+         let (required, sizeOverflow) = rowOffset.addingReportingOverflow(rowBytes)
+-        guard !sizeOverflow, required <= Int64(pixels.count) else { return nil }
++        guard !sizeOverflow else {
++            return .failure(.sizeOverflow(height: height, bytesPerRow: bytesPerRow))
++        }
++        guard required <= Int64(pixels.count) else {
++            return .failure(.bufferTooShort(required: Int(required), available: pixels.count))
++        }
+         let rOff: Int64, gOff: Int64, bOff: Int64
+         switch order {
+         case .rgba: rOff = 0; gOff = 1; bOff = 2
+@@ -412,6 +451,18 @@
+                 if luma < 0.08 && chroma < 0.06 { dark += 1.0 / 25.0 }
+             }
+         }
+-        return Float(dark)
+-    }
+-}
++        return .success(Float(dark))
++    }
++
++    /// The optional answer stays exactly as it was: a value only when the named form succeeds.
++    public static func darkFraction(_ pixels: [UInt8],
++                                    width: Int, height: Int,
++                                    bytesPerRow: Int,
++                                    order: ComponentOrder) -> Float? {
++        if case .success(let value) = darkFractionOutcome(pixels, width: width, height: height,
++                                                         bytesPerRow: bytesPerRow, order: order) {
++            return value
++        }
++        return nil
++    }
++}
