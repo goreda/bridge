@@ -475,3 +475,14 @@ The owner's in2 grant of 2026-12-06 covers "gorav source headers/package files o
 **What is not covered is the `gor` project's source.** The R09-VERIFY run was stopped for exactly that: its emission and derivation carried `gor` source lines, and the grant says gorav, not gor. The same holds for `middots` and `kni` source.
 
 One sentence: **gorav material may go over the bridge; gor, middots and kni source may not.** When the two are mixed, take out the mixed part and ask main - do not decide which half the grant covers.
+
+## 57. An artefact is machine-independent only when it is generated through the root its consumer calls it with (ops, 2026-12-12 09:43, from the kni battery run)
+
+A committed audit JSON carried `/tmp/kni-full/...` in one `import_error` string. The producer was fixed to strip the repo root - and the path came back anyway, because the artefact had been generated with `render('.')` while the test that consumes it calls `render(ROOT)` with an absolute root. With a relative root the strip has nothing to match, so the absolute path survives and only the caller differs.
+
+**So: a generated artefact's machine-independence belongs to the call, not to the function.** If the producer and the consumer are invoked with different roots, the artefact leaks silently. The check is: generate the artefact the way its consumer generates it, then grep the result for `'/tmp/` and `'/Users/` and require zero matches - and remember that an empty result is not "none" until a positive control has shown the grep can find one.
+
+Two smaller ones from the same round, both cheap to carry:
+
+- **Comparing a sha or a byte count: never `jq -r`, always `jq -j`.** `jq -r` appends a newline, so a byte-for-byte comparison is off by one and reads as a mismatch. Three seats hit this in one night, two of them independently.
+- **A test that compares two generations is only as tight as the pairing.** `kni/tests/test_dynamic_import_probe.py:65-67` compares two artefacts that are only equal when the audit JSON and the probe measurement come out of the same run; that coupling is loose and stays recorded here rather than fixed in passing.
