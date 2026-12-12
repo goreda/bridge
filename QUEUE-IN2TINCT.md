@@ -11,6 +11,23 @@ OPEN on a revise: in2-170, whose v2 host names SubtitlePacketSequencer, Embedded
 
 So the lab has one open card and the 8 of 8 rule needs a fresh cut of seven. The next cut comes from the remaining M1 none rows (32 of 39 unused), then the 11 source rows, one row per card, macOS rows to team 2. Nothing is filled with a record or a review card to make the count.
 
+## Card state, current (state column; canon: open / returned / integrated / closed / parked)
+
+Read 2026-12-12 10:52 +03 from this file's own latest `Card state` line and the `returns/` mirrors. The `## Open cards` table below is the round-112 cut this one replaces.
+
+| Row | state | evidence |
+| --- | --- | --- |
+| in2-185 | `returned` | mirror `returns/in2-185` |
+| in2-186 | `returned` | mirror `returns/in2-186` |
+| in2-187 | `returned` | mirror `returns/in2-187` |
+| in2-188 | `open` | no mirror in `returns/in2-188` |
+| in2-189 | `open` | no mirror in `returns/in2-189` |
+| in2-190 | `open` | no mirror in `returns/in2-190` |
+| in2-191 | `open` | no mirror in `returns/in2-191` |
+| in2-192 | `open` | no mirror in `returns/in2-192` |
+| in2-193 | `open` | no mirror in `returns/in2-193` |
+| in2-194 | `open` | no mirror in `returns/in2-194` |
+
 ## Open cards (8 of 8; block dia-20261210-1150 B4, cut 2026-12-10 11:45; round 112)
 
 | Rank | Row | What | Packet |

@@ -2,6 +2,15 @@
 
 Every card carries: full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold. Issued under blocks dia-20261209-0040 and dia-20261210-0045. Capacity: 8 open cards per lab at all times; the desk refills every round. Allowed kinds: gorav slice with its call site, test port into an existing gorav test target, M1b and M1c pure modules with their gorav caller. Not allowed: plan cards, options tables, decision sheets, comment-only fix cards, check-of-a-check cards.
 
+## Card state, current (state column; canon: open / returned / integrated / closed / parked)
+
+Read 2026-12-12 10:52 +03 from this file's own latest `Card state` line and the `returns/` mirrors. The round-112 `## Open cards` table below is the cut this one replaced; its eight rows closed on their own ops logs.
+
+| Row | state | evidence |
+| --- | --- | --- |
+| 1ns-278 | `open` | cut in round 318 (`packets/dia-20261211-2124/`); no mirror in `returns/1ns-278` |
+| 1ns-279 | `open` | cut in round 319 (`packets/dia-20261211-2140/`); no mirror in `returns/1ns-279` |
+
 ## Open cards (8 of 8; block dia-20261210-1150 B4, cut 2026-12-10 11:45; round 112)
 
 | Rank | Row | What | Packet |
