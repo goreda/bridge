@@ -1732,3 +1732,15 @@ Every blob sha and every byte size that enters card text is read **in this sessi
 **Cut:** `1ns-308` at `packets/dia-20261212-0800/` (`n=12`): `PhotonAdmission.decodeLook` answers `nil` for eight conditions - another schema, a truncated write, an empty value line, extra lines, trailing characters (`1.5x` reads as `1.5` today), a non-finite number, and a value outside 0..<100. The card adds `LookDecodeRefusal` and `decodeLookOutcome` and keeps `decodeLook`'s signature. Every arm is constructible from a string.
 
 **Writer fix in the same commit:** packet bodies are normalised to exactly one trailing newline (`rstrip("\n") + "\n"`); 1ns-307's two landed `.swift` files carry a blank line after the last line and made `git apply` warn on every later patch. The landed copies are recorded, not rewritten.
+
+## Desk rule 61 (2026-12-12 08:07): a card is a delta, not a whole file
+
+A card carries the lines it changes, against the file as main has it now. Whole-file copies may sit in the packet as a record of the bytes the delta was cut against, but what gets installed is the diff. The reason is measured, not theoretical: 1ns-306/307 shipped a 1482-line copy of a 1690-line `PlaybackCore.swift` - 208 lines of drift - and 1ns-308's copy differed from main by **one line**, `var end` where main has `let end`, which a whole-file install would have reverted. One line is enough; the size of the drift is not the point.
+
+## Desk rule 62 (2026-12-12 08:07): a base is the tip now, and it states its line count
+
+A base is read from the landed tip of the product repo, never from an export whose ref has moved, and every card states `base=<blob> lines=<n>`. If the line count does not match the tip, the card is not cut. Having to write the number forces the read: `1351be55` was taken as "the tip" for a whole evening with nothing that would have contradicted it, and `4b651d8d` is where the tip actually was.
+
+## Round 384 (2026-12-12 08:07): 306, 307 and 308 re-cut as deltas
+
+All three are re-cut against `snapshots/main-bytes/gorav-4b651d8d-modules/` (bridge `c2629c5d`): `PlaybackCore.swift` `base=f257ee4d lines=1690`, `PhotonAdmission.swift` `base=ad4d4137 lines=434`. Each delta is one hunk, every removed line is a line of the base, and `patch -p1 --dry-run` is clean on a tree holding that base. The whole-file cuts stay as record; the deltas are what installs.
