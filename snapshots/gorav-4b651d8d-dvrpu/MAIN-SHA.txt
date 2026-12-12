@@ -1,0 +1,23 @@
+gorav main at capture: 4b651d8d8ff6ae24b576a7ca4522f1fafb867bce
+short: 4b651d8d
+ref check: gh api repos/goreda/gorav/git/ref/heads/main -> 4b651d8d8ff6ae24b576a7ca4522f1fafb867bce
+           read at 2026-12-12T08:50:00Z (05:50 +03)
+
+GorAVDVRPU is a plain C target: Package.swift:87 declares it with sources: ["src"] and
+publicHeadersPath: "include". It holds TWO files, both here:
+
+  Sources/GorAVDVRPU/include/DVRPUAnnexB.h   git_blob ea2405dd, 11,322 B, 198 lines
+  Sources/GorAVDVRPU/src/DVRPUAnnexB.c       git_blob d18e33b5, 15,358 B, 315 lines
+
+There is no module.modulemap inside Sources/GorAVDVRPU - SwiftPM synthesises one from
+publicHeadersPath. The tree does carry one written for out-of-SwiftPM builds, and it is included
+here as the third file rather than left to be guessed:
+
+  Sources/dovi-selftest/swift/goravdvrpu.modulemap.testonly
+     module GorAVDVRPU { header "../../GorAVDVRPU/include/DVRPUAnnexB.h" export * }
+
+It sits two directories below Sources/, so a reader building the module by hand needs to know that
+or the header path will not resolve. Every row of FILES.tsv is from this one ref.
+
+captured: 2026-12-12 08:50 +03 by ops
+verification: every file's content_sha256 equals the sha256 of its blob at 4b651d8d, 3 of 3
