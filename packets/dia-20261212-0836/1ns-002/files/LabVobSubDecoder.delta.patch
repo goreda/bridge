@@ -1,0 +1,118 @@
+--- a/Sources/GorAVPlaybackCore/LabVobSubDecoder.swift
++++ b/Sources/GorAVPlaybackCore/LabVobSubDecoder.swift
+@@ -111,11 +111,44 @@
+         return any ? (v, s[i...]) : nil
+     }
+ 
++    /// What one `.idx` load skipped, and how many entries it kept. A load that refuses the file
++    /// still carries the report: the caller needs to know what was wrong before the refusal.
++    public struct IdxLoadReport: Sendable, Equatable {
++        public let entries: Int
++        public let refused: [IdxRefusal]
++        public init(entries: Int, refused: [IdxRefusal]) { self.entries = entries; self.refused = refused }
++    }
++
++    /// One line the loader could not use, with the line's number and its text.
++    public enum IdxRefusal: Sendable, Equatable {
++        case timestamp(line: Int, text: String)
++        case filepos(line: Int, text: String)
++        case size(line: Int, text: String)
++        case palette(index: Int, text: String)
++    }
++
++    /// The named form of a load: the entries it kept, or the refusal plus what was skipped first.
++    public enum IdxLoadOutcome: Sendable, Equatable {
++        case loaded(IdxLoadReport)
++        case refused(LabVobSubError, IdxLoadReport)
++    }
++
++    /// A file is refused when more than this share of its timestamp lines could not be used.
++    public static let refusedTimestampShareLimit = 0.5
++
++    /// The named form: the same reader, the same acceptance, and a report of every line it could not use.
++    /// A refusal leaves no state - no entries, and no dimensions.
+     @discardableResult
+-    public func loadIdx(_ text: String, streamIndex: Int = 0) -> LabVobSubError? {
++    public func loadIdxReporting(_ text: String, streamIndex: Int = 0) -> IdxLoadOutcome {
+         let streamIndex = max(0, streamIndex)
+         entries = []
++        var refused: [IdxRefusal] = []
++        var timestampLines = 0
++        var refusedTimestampLines = 0
++        var sizeRefused = false
++        var lineNumber = 0
+         for lineSub in text.split(whereSeparator: \.isNewline) {
++            lineNumber += 1
+             let line = lineSub.drop(while: { $0 == " " || $0 == "\t" })
+             if line.hasPrefix("size:") {
+                 let rest = line.dropFirst(5)
+@@ -125,6 +158,9 @@
+                    let h = Int(parts[1].drop(while: { $0 == " " || $0 == "\t" })),
+                    w > 0, h > 0, w <= LabVobSubDecoder.maxDim, h <= LabVobSubDecoder.maxDim {
+                     frameW = w; frameH = h
++                } else {
++                    sizeRefused = true
++                    refused.append(.size(line: lineNumber, text: String(line)))
+                 }
+             } else if line.hasPrefix("palette:") {
+                 var q = line.dropFirst(8)
+@@ -136,18 +172,54 @@
+                     q = rest.drop(while: { $0 == " " || $0 == "\t" })
+                     if q.first == "," { q = q.dropFirst() }
+                 }
++                if !q.isEmpty, i < 16 {
++                    refused.append(.palette(index: i, text: String(line)))
++                }
+             } else if line.hasPrefix("timestamp:") {
+-                guard let comma = line.firstIndex(of: ",") else { continue }
+-                guard let ms = LabVobSubDecoder.parseTs(line[line.index(line.startIndex, offsetBy: 10)...].drop(while: { $0 == " " || $0 == "\t" })) else { continue }
++                timestampLines += 1
++                guard let comma = line.firstIndex(of: ",") else {
++                    refusedTimestampLines += 1
++                    refused.append(.timestamp(line: lineNumber, text: String(line)))
++                    continue
++                }
++                guard let ms = LabVobSubDecoder.parseTs(line[line.index(line.startIndex, offsetBy: 10)...].drop(while: { $0 == " " || $0 == "\t" })) else {
++                    refusedTimestampLines += 1
++                    refused.append(.timestamp(line: lineNumber, text: String(line)))
++                    continue
++                }
+                 let tail = line[comma...]
+-                guard let fpStart = LabVobSubDecoder.find("filepos:", in: tail) else { continue }
+-                let pos = LabVobSubDecoder.hexPrefix(tail[fpStart...].dropFirst(8).drop(while: { $0 == " " || $0 == "\t" }))?.0 ?? 0
++                guard let fpStart = LabVobSubDecoder.find("filepos:", in: tail) else {
++                    refusedTimestampLines += 1
++                    refused.append(.filepos(line: lineNumber, text: String(line)))
++                    continue
++                }
++                // An unparsable offset is refused, never defaulted to 0: 0 points at the start of
++                // the .sub file, which renders the entry in the wrong place and looks plausible.
++                guard let pos = LabVobSubDecoder.hexPrefix(tail[fpStart...].dropFirst(8).drop(while: { $0 == " " || $0 == "\t" }))?.0 else {
++                    refusedTimestampLines += 1
++                    refused.append(.filepos(line: lineNumber, text: String(line)))
++                    continue
++                }
+                 if entries.count < LabVobSubDecoder.maxEntries {
+                     entries.append(Entry(ptsMs: ms, filepos: pos, stream: UInt8(0x20 + streamIndex)))
+                 }
+             }
+         }
+-        guard frameW > 0, frameH > 0, !entries.isEmpty else { return .idx }
++        let refusedShare = timestampLines > 0 ? Double(refusedTimestampLines) / Double(timestampLines) : 0
++        guard !sizeRefused, frameW > 0, frameH > 0, !entries.isEmpty,
++              refusedShare <= LabVobSubDecoder.refusedTimestampShareLimit else {
++            entries = []
++            frameW = 0; frameH = 0
++            // The report of a refused load carries no entries: the refusal left none.
++            return .refused(.idx, IdxLoadReport(entries: entries.count, refused: refused))
++        }
++        return .loaded(IdxLoadReport(entries: entries.count, refused: refused))
++    }
++
++    /// The boolean-and-error answer stays exactly what it was; the diagnosis rides on the named form.
++    @discardableResult
++    public func loadIdx(_ text: String, streamIndex: Int = 0) -> LabVobSubError? {
++        if case .refused(let error, _) = loadIdxReporting(text, streamIndex: streamIndex) { return error }
+         return nil
+     }
+ 
