@@ -1844,3 +1844,30 @@ G1279 is answered. macOS NOT_RUN; no native, integration or acceptance claim.
 **Card state:** 1ns open is **1ns-278 and 1ns-279** (round 319). Neither has a mirrored return in `returns/` - the 27x mirrors are 273, 274 and 275 - so no card is waiting on a desk run in this round. Cut-ready: ten.
 
 waiting on: nothing.
+
+## 2026-12-12 14:44 - 1ns-201's rebased return is ACCEPTED on geometry; the gorTests case stays NOT_RUN
+
+The owner's crop branch (a) - "the rect follows the geometry, so our rule is wrong" - is this card. Its
+rebased return was sitting with a host run nobody had read. Read and measured now:
+
+- **Base is the exported tip, byte for byte.** `returns/1ns-201/round2-rebased/tip-Wireframe.swift` is
+  identical to the packet's `files/archive/gor/Sources/gor/Camera/Wireframe.swift` - both sha256
+  `87931625...` - so the return is measured on the file the card names, not on a desk copy.
+- **The diff applies cleanly.** `git apply --check Wireframe201.diff` passes against that file: 55
+  insertions, 5 deletions, one file, no rejects. This replaces the 2026-12-10 desk note's `patch --dry-run`
+  with offset -1 against a copy.
+- **The host ran, and it is 16 of 16.** `returns/1ns-201/HOST-RUN-201-REBASED.log`: 16 `^PASS:` lines, 0
+  `^FAIL`, `ALL_CHECKS_PASS`, `run_exit=0`. The checks pin the three cases the card asked for - a centred
+  full-size window reproduces the current rect bit for bit, a shifted window moves the wireframe by the same
+  fraction, a mirrored shifted window still maps correctly - plus the clamps, the non-finite fallback and the
+  non-positive size fallback.
+- **`CameraWireframeChecks.swift` (the gorTests case) is NOT_RUN and not runnable here**: it imports XCTest
+  and does `@testable import gor`, and the Linux host has neither. That NOT_RUN covers **the case only**, not
+  the geometry.
+
+**Accepted:** the cover path follows the tracked crop window on the tip file, measured. **Not accepted:** the
+XCTest case in the owner's test target - that is the macOS lane's to run, and until it runs the card carries
+one `NOT_RUN (macOS)` row naming the case.
+
+**What this does not decide:** whether the owner's build carries this change. The return is a diff against the
+delivery tip; how it reaches his build is the vendor refresh, and that is not this desk's line.
