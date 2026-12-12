@@ -45,6 +45,7 @@ Read 2026-12-12 10:52 +03 from this file's own latest `Card state` line and the 
 | in2-213 | `open` | cut 2026-12-12, `packets/dia-20261212-1219/in2-213/TASK.md`; no `returns/in2-213` | **`n=14`** desk run on the new file (claims 1 and 2); **`NOT_RUN (macOS)`** covers **claim 3 only** - the `avsync-golden-tests` entry point needs `GorAVPlaybackCore`, whose `PlaybackCore.swift:11` needs `GorAVCore`, so that one row is **not accepted** |
 | in2-214 | `open` | cut 2026-12-12, `packets/dia-20261212-1226/in2-214/TASK.md`; no `returns/in2-214` | **`n=14`** desk run on the three files that carry the binding (claims 1 and 2); refill's `desk_compilable` = **NO (needs GorAVAtomics)**, so the full-module build stays the lab's measure; **`NOT_RUN (macOS)`** covers **claim 3 only** - the shell call site |
 | in2-215 | `open` | cut 2026-12-12, `packets/dia-20261212-1232/in2-215/TASK.md`; no `returns/in2-215` | **`n=14`** desk run on the new file (claims 1 and 2); refill's `desk_compilable` = **NO (needs GorAVAtomics)**; **`NOT_RUN (macOS)`** covers **claim 3 only** - the `hud-state-tests` call site |
+| in2-216 | `open` | cut 2026-12-12, `packets/dia-20261212-1237/in2-216/TASK.md`; no `returns/in2-216` | `files/rename-check.sh` **red on the base (exit 1), green after the rename (exit 0)** - claims 1 and 2 measured on the desk; **`NOT_RUN (desk)`** covers **claim 3 only** - the module build needs `GorAVAtomics`/`GorAVCore` |
 
 Every path in the `evidence` column was checked with `git cat-file -e` at 2026-12-12 11:26 +03: 19 of 19 present, and the twelve absence claims (`returns/1ns-278`, `returns/1ns-279`, `returns/in2-188`, `returns/in2-191`, `returns/in2-194`, `returns/in2-200`, `returns/in2-199`, `returns/in2-201`, `returns/in2-202`, `returns/in2-203`, `returns/in2-204`, `returns/in2-205`) confirmed absent. A path that is not in the tree would make this column worse than prose.
 
@@ -833,5 +834,25 @@ waiting on: nothing.
 **Measured at the pin for card 10 to use (`Package.swift`, 35,942 B / 251 lines / blob `2e3a9a98`):** `:215-216` declares `timing-ledger-tests` with `sources: ["TimingLedgerTests.swift", "SPSCTests.swift"]`; the directory holds **three** swift files; the unnamed one is **`Sources/timing-ledger-tests/ClockScenarioReplay.swift`**.
 
 **That last fact closes a loop from tonight.** `in2-212`'s `NOT_RUN (macOS)` row said the replay's call site cannot be measured because the target needs `GorAVAtomics`. It is worse and simpler than that: the file is named by **no target at all**, so nothing compiles it anywhere. The 212 row stands as written (it claimed only that the desk cannot measure it), but the reason has a second half, and card 10 is the card that owns it.
+
+waiting on: nothing.
+
+## 2026-12-12 12:38 - `E1-HEADLESS-MACOS` closed without a card, and in2-216 issued for the last row
+
+**`E1-HEADLESS-MACOS` (rank 11): `closed-no-card`.** No card cut.
+
+**Why, in one line:** the row's note says **card 1c anchors the walker** and this row is the target's platform claim; and the only real fix - making the dependency conditional - **changes the build graph** (a macOS-only test would be attempted on Linux CI), which is a CI behaviour decision, not something the desk takes inside a claim card.
+
+**Measured at the pin for card 1c (`Package.swift`, 35,942 B / 251 lines / blob `2e3a9a98`):** `:54` gives `e1-headless-tests` the dependency list `["BridgeDemux", "AudioMasterScheduler", "CFFmpeg", "GorAVCore", "GorAVPlaybackCore", "GorAVFFmpegAdapter", "GorAVMetalPresenter"]` - **`GorAVMetalPresenter` with no platform condition**. The same file shows the conditional form twice (`:13`, `:130`: `.target(name:"GorAVMetalPresenter", condition:.when(platforms:[.macOS]))`), so the manifest already knows how to say it and this target does not say it.
+
+## 2026-12-12 12:38 - in2-216 issued: the file that declares `IdleState` gets that name
+
+**`in2-216` issued** at `packets/dia-20261212-1237/in2-216/TASK.md` for `IDLEREADING-NAME` (rank 12, the last row of refill r1), pin `7e9446b5`.
+
+Measured: `Sources/GorAVPlaybackCore/IdleReading.swift` **2,275 B / 58 lines / blob `811f41b0`** declares `IdleState` (`:11`), `IdleRefusal` (`:28`) and `readIdle` (`:48`); the string **`IdleReading` appears 0 times repo-wide**, including its own header. The type is consumed by `PlaybackStateReading.swift`, so the contents are fine and the file name is the only thing that lies.
+
+**Build neutrality measured, not assumed:** `Package.swift:180` names only `path: "Sources/GorAVPlaybackCore"` with **no `sources:` list**, so the directory is the input and the rename needs no manifest edit. The card says so, and says which targets would have needed one.
+
+**Red first, on the desk:** `files/rename-check.sh` exits **1** on the base copy (the old name is still there) and prints `RENAME_CHECK_PASS 1e8ee787...` with exit **0** after the rename; it also pins the content sha256, so a rename that edits the file fails the card. Claim 3 (the module build) is `NOT_RUN (desk)` - `GorAVAtomics` and `GorAVCore` are not on the desk box - and covers that claim only.
 
 waiting on: nothing.
