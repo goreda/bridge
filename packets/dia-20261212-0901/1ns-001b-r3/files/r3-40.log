@@ -1,0 +1,64 @@
+DIGEST seq idx=0 pts=0 key=1 sha=e42e3daafa607ead
+DIGEST seq idx=1 pts=512 key=0 sha=5f29e3a93245b71d
+DIGEST seq idx=2 pts=1024 key=0 sha=64a98046185e514c
+DIGEST seq idx=3 pts=1536 key=0 sha=2da9b0842a9f9f42
+DIGEST seq idx=4 pts=2048 key=0 sha=782f61aa5c71649f
+DIGEST seq idx=5 pts=2560 key=0 sha=b67c94b76b04862f
+DIGEST seq idx=6 pts=3072 key=0 sha=0fe9b5c9ac10f684
+DIGEST seq idx=7 pts=3584 key=0 sha=91297ba6b0492755
+DIGEST seq idx=8 pts=4096 key=0 sha=f676457174eea148
+DIGEST seq idx=9 pts=4608 key=0 sha=808ce12f66766648
+DIGEST seq idx=10 pts=5120 key=0 sha=7360b7acff033070
+DIGEST seq idx=11 pts=5632 key=0 sha=406b82ae5838e08a
+DIGEST seq idx=12 pts=6144 key=1 sha=361d4072907a4f1c
+DIGEST seq idx=13 pts=6656 key=0 sha=4a8c6852153418a8
+DIGEST seq idx=14 pts=7168 key=0 sha=20ea6199ebdbcbe9
+DIGEST seq idx=15 pts=7680 key=0 sha=99e61070705c5e9c
+DIGEST seq idx=16 pts=8192 key=0 sha=25f9c375fefc506c
+DIGEST seq idx=17 pts=8704 key=0 sha=e76b2aaeb577b671
+DIGEST seq idx=18 pts=9216 key=0 sha=32b3e86274774c71
+DIGEST seq idx=19 pts=9728 key=0 sha=b5a0214f86a6330c
+DIGEST seq idx=20 pts=10240 key=0 sha=abf6747fb5a36ce7
+DIGEST seq idx=21 pts=10752 key=0 sha=ae318a6e6233ef26
+DIGEST seq idx=22 pts=11264 key=0 sha=dc0164cba25a44d7
+DIGEST seq idx=23 pts=11776 key=0 sha=27c193f3de9bed33
+DIGEST seq idx=24 pts=12288 key=1 sha=a6aef460020eac7d
+DIGEST seq idx=25 pts=12800 key=0 sha=9d0e22456c4b739c
+DIGEST seq idx=26 pts=13312 key=0 sha=3a28ad707c497624
+DIGEST seq idx=27 pts=13824 key=0 sha=ea4a06b575d11b52
+DIGEST seq idx=28 pts=14336 key=0 sha=a4b425221d518a4a
+DIGEST seq idx=29 pts=14848 key=0 sha=f3349e70d03318ee
+DIGEST seq idx=30 pts=15360 key=0 sha=1f00d272dc2949d2
+DIGEST seq idx=31 pts=15872 key=0 sha=fdfb06d3468e285b
+DIGEST seq idx=32 pts=16384 key=0 sha=b56099655c19448e
+DIGEST seq idx=33 pts=16896 key=0 sha=b7728bd0a079f8ff
+DIGEST seq idx=34 pts=17408 key=0 sha=5b6192d127642ed5
+DIGEST seq idx=35 pts=17920 key=0 sha=d5a44ea31be1ae37
+DIGEST seq idx=36 pts=18432 key=1 sha=ca034456f8bed121
+DIGEST seq idx=37 pts=18944 key=0 sha=745fb3562adf11ad
+DIGEST seq idx=38 pts=19456 key=0 sha=08e24d4b5bf0ec66
+DIGEST seq idx=39 pts=19968 key=0 sha=be4e69bfa006a828
+PASS seq.frames
+PASS real.opened
+PASS real.binding
+PASS real.caps
+PASS real.committed
+PASS real.nativeReady
+PASS real.ackOnce
+PASS real.ackRev2
+PASS real.factsReturn
+PASS real.factsFlush
+PASS real.factsReconciled
+PASS real.factsTicks
+PASS real.revAdvanced
+PASS real.bindingNowRev2
+DIGEST postseek wantIdx=30 frames=40 sha=1f00d272dc2949d2
+PASS real.landingBackwardKf
+PASS real.secondCommitted
+PASS real.secondAckRev3
+PASS real.corrMonotonic
+PASS real.closedDrain.typed
+PASS real.closedDrain.typed
+PASS real.closedDrain.typed
+PASS real.closedDrain.noAck
+FINAL pass=22 fail=0
