@@ -663,3 +663,15 @@ waiting on: the desk's packets for B26-B32 plus ranks 11 and 12, 2026-12-11 19:3
 **One row written back (rank 23):** `CaptureHeatReport.init` in the same directory throws `invalidSubmissionTime` from **two** different guards - a begin time outside the presenter's monotonic clock (`:48-51`) and a commit end that does not advance it (`:56-59`) - so a report that refuses a sample cannot say which end was wrong. Same shape, same family, next cut.
 
 **Cut-ready after this cut: ten** - B28 `metadata`, B29 `media-title`, B30 `width`, B31 `height`, rank 13 (refusal counters), rank 17 (volume), rank 23 (submission-time faults), and the rest of the round-307 refill. B24 `duration` stays held; `metadata`/`media-title` still have no carrier found.
+
+## Cut 2026-12-12 04:30 (round 355): rank 23 cut, and the checker's own false FAIL corrected first
+
+**1ns-291 is cut** at `packets/dia-20261212-0430/` (`n=11`): `CaptureHeatReport.init` answers `invalidSubmissionTime` from four places - a begin time not finite, negative or past the presenter's clock; a commit end not finite, before the begin or past the clock; a non-finite duration; a non-finite mean - and the begin and end rules are written out twice, once per guard. The card adds `CaptureSubmissionField`, `CaptureSubmissionFault` and `CaptureSubmissionSample.faults(clock:)`, and both guards now call it, so the module keeps one definition of a readable submission time instead of two copies.
+
+**The rule it pins:** **each fault names its field, in the report's own order**, and **an incomplete sample is not a refused one** - no commit end means no end faults, and the report keeps counting it. `CaptureHeatReportError` is untouched, so no consumer of that error changes behaviour.
+
+**The print that caught this card's own first draft:** `tools/check-enum-switches.py` printed `ENUM_SWITCH_FAIL ... missing beginBeyondClock` against the patched file, and the defect was in **the print, not the card**: the `field` switch uses a combined pattern (`case .negativeBegin, .beginBeyondClock:`) and the checker read only the first name in a `case` line. The checker now collects every pattern on a case line, its red proof still fires when one of the two is deleted, and 233v2's pair still prints `ENUM_SWITCH_OK`. Recorded because a false FAIL from the desk's own instrument is worse than no instrument: it invites a card to be changed to satisfy the tool.
+
+**Row written back (rank 24):** `CaptureStatsInterval.init(from:to:)` in the same directory throws `CaptureStatsError` for a different source, a different session and a non-increasing time; whether it also collapses two of those into one name is unread, and the row is written back rather than claimed.
+
+**Cut-ready after this cut: ten** - B28 `metadata`, B29 `media-title`, B30 `width`, B31 `height`, rank 13 (refusal counters), rank 17 (volume), rank 24 (interval refusals), and the rest of the round-307 refill. B24 `duration` stays held; `metadata`/`media-title` still have no carrier found.
