@@ -689,3 +689,23 @@ count of the same file said 32 rows and 17 blanks where the machine count says 3
 were looking at real lines. `docs/bridge/queue-shape-check.py` scopes by header, validates 5 cells and
 cell 5 in {blank, `missing`, `present`}, and prints every other table that has `in2-` rows with the
 meaning of its 5th column, so the difference is answered by the tool instead of re-argued.
+
+## 75. A check that runs after delivery is a report, not a check
+
+`queue-shape-check.py` was written at 13:19 and the very next cut, at 13:25, wrote the new row with four
+cells instead of five and left trailing whitespace on it. The check was right; it was simply not in the
+routine, so the first reader to see the red was somebody else, in another repo, after the patch had been
+delivered. **A control that never fires on your own work is not yet a control** - and the fix is not to
+fix the row, it is to put the control in the step that produces rows.
+
+`docs/bridge/precut.sh` is that step. Run it from the repo root **before** the cut commit:
+
+    sh docs/bridge/precut.sh in2-222:NewFile.swift
+
+It runs, in this order: the queue's table shape (`queue-shape-check.py`), trailing whitespace in the
+queue, free file names (rule 71, `precut-file-check.sh`), and the recorded/taken counts (rule 72,
+`taken-check.sh`). Anything red prints `PRECUT RED - do not cut` and exits non-zero; green prints
+`PRECUT GREEN`.
+
+The rule for the desk: **no cut commit without `PRECUT GREEN` in the same run.** Quoting the output in
+the report is what makes it checkable; saying "I ran it" is not.

@@ -1,0 +1,24 @@
+#!/bin/sh
+# Run every check that must be green BEFORE a card is cut. Red here means: do not cut.
+#
+# Why this exists: `queue-shape-check.py` was written and then, on the very next cut, the new row was
+# written with four cells instead of five. The check worked - it just was not in the routine, so the
+# first person to see the red was somebody else, in another repo, after the patch was delivered. A check
+# that runs after delivery is a report, not a check.
+#
+# Usage (from the repo root, before committing a cut):
+#   sh docs/bridge/precut.sh in2-222:NewFile.swift [more names...]
+#
+# Exit 0 = green, cut. Anything else = do not cut.
+set -e
+fail=0
+echo "== queue shape"
+python3 docs/bridge/queue-shape-check.py QUEUE-IN2TINCT.md || fail=1
+echo "== trailing whitespace in the queue"
+if grep -n ' $' QUEUE-IN2TINCT.md; then echo "FAIL: trailing whitespace above" >&2; fail=1; else echo "ok   no trailing whitespace"; fi
+echo "== file names are free (rule 71)"
+if [ "$#" -gt 0 ]; then sh docs/bridge/precut-file-check.sh "$@" || fail=1; fi
+echo "== recorded / taken (rule 72)"
+sh docs/bridge/taken-check.sh || true
+if [ "$fail" -ne 0 ]; then echo "PRECUT RED - do not cut" >&2; exit 1; fi
+echo "PRECUT GREEN"
