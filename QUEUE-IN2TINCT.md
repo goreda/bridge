@@ -48,6 +48,7 @@ Read 2026-12-12 10:52 +03 from this file's own latest `Card state` line and the 
 | in2-216 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1237/in2-216/TASK.md`; no `returns/in2-216` | `files/rename-check.sh` **red on the base (exit 1), green after the rename (exit 0)** - claims 1 and 2 measured on the desk; **`NOT_RUN (desk)`** covers **claim 3 only** - the module build needs `GorAVAtomics`/`GorAVCore` |
 | in2-217 | `recorded` (effective; 206 superseded) | cut 2026-12-12, `packets/dia-20261212-1241/in2-217/TASK.md`; no `returns/in2-217` | **`n=17`** desk run, **all three claims measured on Linux** - the consumer (`effectiveVideoGeometry` overload) lives in the same module, so this card carries **no `NOT_RUN` row** |
 | in2-219 | `cut` | cut 2026-12-12, `packets/dia-20261212-1300/in2-219/TASK.md`; no `returns/in2-219` | **`n=14`** desk run (claims 1-3); **`NOT_RUN (desk)`** covers **claim 4 only** - `GorAVMetalPresenter` is macOS; `precut-file-check.sh`: both names free |
+| in2-220 | `cut` | cut 2026-12-12, `packets/dia-20261212-1306/in2-220/TASK.md`; no `returns/in2-220` | **`n=14`** desk run (claims 1-3); **`NOT_RUN (desk)`** covers **claim 4 only** - `hosttransform-tests` needs `GorAVAtomics`; presence-first by the owner's 13:04 correction |
 
 Every path in the `evidence` column was checked with `git cat-file -e` at 2026-12-12 11:26 +03: 19 of 19 present, and the twelve absence claims (`returns/1ns-278`, `returns/1ns-279`, `returns/in2-188`, `returns/in2-191`, `returns/in2-194`, `returns/in2-200`, `returns/in2-199`, `returns/in2-201`, `returns/in2-202`, `returns/in2-203`, `returns/in2-204`, `returns/in2-205`) confirmed absent. A path that is not in the tree would make this column worse than prose.
 
@@ -959,3 +960,11 @@ The word `landed` read as "the fix is in the product". Measured at 12:59 by prob
 - **`taken = 0`** - the lab wrote a return. `H-0978`, 2026-12-11 00:27.
 
 **And every commit this queue names now says where it lives** (rule 73): `landed: <sha>` when it is verifiable on a main, `delivered, not landed` when it was sent and is on no main, `unverifiable` when its location is not known. This record was written after `c7d0b6a4` - a commit that carried the same column an hour earlier - turned out to exist nowhere: the box that cut it was reset and the sha went with it. **A delivery is an event; a landing is a fact.**
+
+## 2026-12-12 13:09 - in2-220 issued: the witness measures presence first, so it can be red without blinding the target
+
+The desk first proposed a witness that calls `displaySize` in `hosttransform-tests`. The owner corrected it and the correction is the card: a check that calls a symbol the product lacks **does not go red, it stops the target compiling**, and every other check in that target goes silent with it. A blind target is worse than a red one.
+
+**`in2-220`** at `packets/dia-20261212-1306/in2-220/TASK.md`, pin `7e9446b5`, `n=14`. `productFileState` answers present / missing / no-root, and the missing message names the file **and the card**: `missing: DisplaySize.swift (in2-217 not in product)`. The tree-side check prints that line and keeps going, so the target compiles whether or not the product has the file.
+
+**Name check:** `precut-file-check.sh ProductWitness.swift PRODUCTWITNESS-tests.swift` -> free, free (rule 71).
