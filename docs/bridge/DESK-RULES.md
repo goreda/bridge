@@ -590,6 +590,8 @@ And a file's blob is **read**, not reconstructed: `git rev-parse <ref>:<path>` g
 
 Source: main, 2026-12-12 11:40 +03; the case is this desk's own, the correction came from ops through main.
 
+**A hash is never written without its function: `blob <sha1>` or `sha256 <hex>`, never bare "sha".** `git blob sha1` is what GitHub and `git hash-object` show - `sha1("blob <len>\0" + content)`. `content sha256` is what a plain `sha256sum` of the file gives. They are different numbers for the same bytes, and writing one under the other's name cost three separate investigations on 2026-12-12: the source pin, `index.html` at root versus the version directory, and the transcribe landing sheet. That sheet carried one column labelled "base blob" and filled it with content sha256, so every base looked wrong against `git hash-object` and all eleven patches were refused - and the refusal read as "the patches are wrong" when the column was. Measured both ways before the rule was written: the same five files give blob sha1 `84f9b9f1`, `4423490a`, `ca5ea3fd`, `76fd1682`, `b78d356c` and content sha256 `b2c897ac`, `9ddb50f1`, `4bc295ee`, `d74c4ec5`, `c834c3f1`. Both sets are right; only their names were wrong.
+
 ## 70. A lost toolchain is reinstalled by one recorded command, not by an hour of research (desk, 2026-12-12 11:50, from the owner through main)
 
 The workspace box was reset at 11:47 and took the Swift toolchain, the repo clone, the page payloads and `/downloads` with it. Nothing local is permanent, so the thing that has to be permanent is the **instruction to rebuild it**.
