@@ -721,3 +721,13 @@ Ops ran 292 v1: base red as predicted (`type 'CaptureStatsInterval' has no membe
 **Row written back (rank 26):** `LiveControlActuator.observe` and `tick` record the reason but `diagnostics()` returns it as a bare `String?`; a typed reason would let a HUD print it without parsing. That is the reporter half and the next cut in this family.
 
 **Cut-ready: nine** - B28 `metadata`, B29 `media-title`, B30 `width`, B31 `height`, rank 13 (refusal counters), rank 17 (volume), rank 26 (the typed hold reason), and the round-307 refill.
+
+## Cut 2026-12-12 05:45 (round 360): the rect reading, and the print's third blind spot closed by it
+
+**1ns-295 is cut** at `packets/dia-20261212-0545/` (`n=11`): `PhotonPictureRect.valid` answers one `Bool` for seven rules and its only consumer, `measure`, throws `decoded luma` for the rect, the frame dimensions and the luma buffer alike - so a rect that does not fit the frame reads exactly like a buffer of the wrong size, and the 7-pixel minimum appears in no message. The card adds `PhotonRectFault` and `faults(width:height:)`, makes `valid` ask it, and has `measure` name the rect fault while a bad luma buffer keeps its own message.
+
+**The print found its third blind spot on this card, and the fixture suite was extended in the same round.** `check-enum-switches.py` printed `enums=0 cases=0` for a file that declares a three-case enum, because `case negativeOrigin(x: Int, y: Int)` carries colons **inside its payload** and the case scanner stopped at the first colon. The scanner now finds the colon at depth 0 and distinguishes a declaration from a switch arm, and `tools/tests/enum-switches/labelled-payload.swift` pins it: `ENUM_SWITCH_TESTS_OK n=7`, and dropping one arm from that fixture still prints `ENUM_SWITCH_FAIL ... missing size`.
+
+**The suite earned its keep in the same round it was written:** rewriting the scanner broke the single-line `switch self { case .one: ... }` form and two fixtures went red immediately (`nested`, `single-case`), which is exactly what the test exists for. Both are green again and the whole packet set re-reads `ENUM_SWITCH_OK`.
+
+**Cut-ready: nine** - B28 `metadata`, B29 `media-title`, B30 `width`, B31 `height`, rank 13 (refusal counters), rank 17 (volume), rank 26 (the typed hold reason), and the round-307 refill.
