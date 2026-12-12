@@ -1660,3 +1660,13 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **Card state:** 288-296 LANDED, 297 LANDED as `2942f290` (366), 298 LANDED as `2ad1bb08` (367), 299 LANDED as `5ed7d418` (368), 300 with ops (369), 301 cut this round.
 
 **Cut-ready: seven** - the six blocked multi-return rows and rank 29 (the pump's counters are not surfaced).
+
+## Round 371 (2026-12-12 07:06): card 302, discovery that could not read the folder stops saying "no sidecars"
+
+**Cut:** `1ns-302` at `packets/dia-20261212-0705/` (`n=12`): `SubtitleAutoLoad.discover` answers `[]` for an unlistable directory, for a video path with no basename, and for every entry whose attributes could not be read - and `[]` is also the fact "no sidecars here". Its caller `SubtitleSidecarSession.replaceSource:57` turns that into an empty candidate list, and `loadExactPrimary()` reports `.notDiscovered` although the vocabulary has `.unreadable`. The card adds `Discovery`/`DiscoveryRefusal`/`SkippedEntry` and keeps `discover` answering the same list.
+
+**Correction, measured this round:** the row called rank 29 ("the pump's counters are not surfaced") is wrong and leaves the list. `PlaybackCore.run()` returns `PumpStats` (`PlaybackCore.swift:874`), so the counters are surfaced; the row as written was a guess from the scan, not a reading.
+
+**Card state:** 288-297 LANDED, 298 `2ad1bb08`, 299 `5ed7d418`, 300 `71f73a64`, 301 `e3e476fd`, 302 cut this round.
+
+**Cut-ready: six** - the six blocked multi-return rows, each with no consumer in the closure.
