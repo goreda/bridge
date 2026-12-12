@@ -1,0 +1,9 @@
+card 6 r5 desk delivery, base 86e2d4d7 / 3d78f9c5 / 137 lines (tree 5e35bcb1), 2026-12-12T08:59:05+03:00
+
+delta: 1 file, 2 hunks, +12/-8
+patched: 141 lines, content_sha256 7b1764476bcf30ac04fb7afd6a6793f6fb8e9cae3afb31c5d7cdae9af3549fc0, git_blob 9b338d6051f576e0ab4793a247b4fd893305058d
+git apply --check: OK on a clean tree holding the declared base at Sources/GorAVNativeProbeKit/PacketFeedMachine.swift
+FeedError.drainable: .budgetExhausted true, fedAfterEOF/closed/negativeBytes/byteOverflow false (asserted per case)
+FeedAdmission.saturated removed; State.saturated untouched (state = .saturated at the overflow and budget sites)
+consumers of FeedAdmission outside PacketFeedMachine.swift in the 4b651d8d closure: 0 (grep over all 49 files)
+Linux run of the refreshed fixture against the patched module: ALL_CHECKS_PASS n=15, exit 0
