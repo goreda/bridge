@@ -1,0 +1,12 @@
+--- a/Sources/GorAVMetalPresenter/core/MetalPresenterTelemetry.swift
++++ b/Sources/GorAVMetalPresenter/core/MetalPresenterTelemetry.swift
+@@ -40,6 +40,9 @@
+     /// admitted frames still uncommitted - surfaced, never hidden.
+     public static var sealResidualEvents = 0
+     public static var sealResidualPending = 0
++    /// Drain-phase residual observed by `windowShouldClose`: the number `close()` used to return and this
++    /// path discarded. Reported, never hidden.
++    public static var closeResidualPending = 0
+     /// Typed geometry-change rejections (r6 finding 2).
+     public static var geometryRejections = 0
+     /// Window-mode-only controls invoked in embed mode (typed no-ops).

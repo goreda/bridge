@@ -1,0 +1,50 @@
+--- a/Sources/GorAVMetalPresenter/core/MetalRenderer.swift
++++ b/Sources/GorAVMetalPresenter/core/MetalRenderer.swift
+@@ -204,6 +204,9 @@
+     public var renegotiations = 0
+     public var tempBudgetRejections = 0
+     public var sealResidualEvents = 0
++    /// Drain-phase residuals: close() returned with readers still in flight. The seal phase has had a
++    /// counter since r6 finding 1; the drain phase's residual was returned and dropped.
++    public var drainResidualEvents = 0
+     public var geometryChangesOK = 0
+     public var geometryRejections = 0
+     /// Export readback binding (2026-11-26): qualified rgba16Unorm export accounting. teardownPending is a GAUGE
+@@ -2271,15 +2274,34 @@
+     /// small share (commits take microseconds); the drain gets the rest.
+     /// Seconds validated: NaN/negative/Inf fall back to the default, never
+     /// trap a UInt64 conversion.
++    /// What one close measured, both phases named. `sealPending` is what `seal` already reported; the
++    /// drain phase's count is the number this call used to return and its only production caller dropped.
++    public struct CloseResidual: Sendable, Equatable {
++        public let sealPending: Int
++        public let drainPending: Int
++        public init(sealPending: Int, drainPending: Int) {
++            self.sealPending = sealPending; self.drainPending = drainPending
++        }
++        /// The number the old `Int` return carried. `MetalPresenter.close()` derives its `Int` from this.
++        public var pendingCount: Int { drainPending }
++        public var quiesced: Bool { sealPending == 0 && drainPending == 0 }
++    }
++
+     @discardableResult
+-    public func close(maxWaitSeconds: Double = 2.0) async -> Int {
++    public func close(maxWaitSeconds: Double = 2.0) async -> CloseResidual {
+         let budget = (maxWaitSeconds.isFinite && maxWaitSeconds > 0) ? min(maxWaitSeconds, 60) : 2.0
+         let start = DispatchTime.now().uptimeNanoseconds
+-        _ = seal(maxBarrierSeconds: min(0.25, budget))
++        var sealPending = 0
++        if case .residual(let pending) = seal(maxBarrierSeconds: min(0.25, budget)) { sealPending = pending }
+         let elapsed = DispatchTime.now().uptimeNanoseconds &- start
+         let budgetNs = UInt64(budget * 1e9)
+         let remaining = budgetNs > elapsed ? budgetNs - elapsed : 0
+-        return await drainInFlight(maxWaitSeconds: Double(remaining) / 1e9)
++        let drainPending = await drainInFlight(maxWaitSeconds: Double(remaining) / 1e9)
++        // The drain phase's residual was returned and dropped; the seal phase already counts its own.
++        if drainPending > 0 {
++            lock.lock(); counters.drainResidualEvents += 1; lock.unlock()
++        }
++        return CloseResidual(sealPending: sealPending, drainPending: drainPending)
+     }
+ 
+     private func drainInFlight(maxWaitSeconds: Double) async -> Int {
