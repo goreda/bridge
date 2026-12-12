@@ -816,3 +816,7 @@ A card's base is the last **landed** patched form of the files it touches, read 
 A public entry point is a seam, not dead code; only a wiring note saying "not wired" makes a row dead. The six multi-return rows I had closed as consumerless are re-opened as **wiring unknown** (six) plus **unwired** (one, `HUDStateModel`), and the unknown bucket is measured next by reading each file's note and call chain.
 
 Card 1ns-306 (`PlaybackCore.replaceVideoSource`, `n=10`) is cut in the same commit: eleven named refusals behind seven guards that today all answer `false`.
+
+## Round 380: a false verdict from the desk's own checker
+
+`check-signature-labels.py` could not read a parameter list with a closure type: `split_top` counted the `>` of `->` as a generic close, the list truncated at `permit: (() -> Bool)?`, and the recipe conformance check reported mismatches on calls that were correct. The arrow is now skipped and a fixture pins it, because a checker that fails a good card teaches the desk to ignore it.

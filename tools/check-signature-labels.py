@@ -59,9 +59,12 @@ def paren_args(src, start):
 
 def split_top(text):
     parts, depth, cur = [], 0, ''
+    prev = ''
     for ch in text:
         if ch in '([<':
             depth += 1
+        elif ch == '>' and prev == '-':
+            pass                      # the arrow of a closure type is not a generic close
         elif ch in ')]>':
             depth -= 1
         if ch == ',' and depth == 0:
@@ -69,6 +72,7 @@ def split_top(text):
             cur = ''
         else:
             cur += ch
+        prev = ch
     if cur.strip():
         parts.append(cur)
     return [p.strip() for p in parts]
