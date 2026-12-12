@@ -1,0 +1,13 @@
+--- a/Sources/avsync-golden-tests/AVSyncGoldenChecker.swift
++++ b/Sources/avsync-golden-tests/AVSyncGoldenChecker.swift
+@@ -72,7 +72,9 @@
+ let avsyncPlus = runAVSyncGoldens(path: avsyncGoldensPath, flipMs: AVSYNC_TOLERANCE_MS)
+ let avsyncMinus = runAVSyncGoldens(path: avsyncGoldensPath, flipMs: -AVSYNC_TOLERANCE_MS)
+ let instrumentTotal = avsyncBase.instrument + avsyncPlus.instrument + avsyncMinus.instrument
+-print("avsync-golden-tests: base \(avsyncBase.pass) PASS \(avsyncBase.fail) FAIL; +1ms flips \(avsyncPlus.fail); -1ms flips \(avsyncMinus.fail); instrument-errors \(instrumentTotal)")
++let avsyncVerdict = (avsyncBase.fail == 0 && avsyncPlus.fail > 0 && avsyncMinus.fail > 0) ? "green" : "red"
++// The summary names the class it measured: a run is "green, N instrument errors", never plain green with N > 0.
++print("avsync-golden-tests: \(avsyncVerdict), \(instrumentTotal) instrument errors; base \(avsyncBase.pass) PASS \(avsyncBase.fail) FAIL; +1ms flips \(avsyncPlus.fail); -1ms flips \(avsyncMinus.fail)")
+ // An instrument error is not a pass and not a fail, and it breaks the green: "green, N instrument errors".
+ guard avsyncBase.fail == 0, avsyncBase.pass > 0, avsyncPlus.fail > 0, avsyncMinus.fail > 0 else { exit(1) }
+ guard instrumentTotal == 0 else { exit(3) }
