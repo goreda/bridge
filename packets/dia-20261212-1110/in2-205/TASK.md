@@ -1,6 +1,6 @@
 # in2-205 - OBS-F09: the decoder-level drop count is an honest absence with its reason
 
-Block dia-20261212-1110. Module: GorAVPlaybackCore. Size M1. Base pin: gorav `5d90e4a7`.
+Block dia-20261212-1110. Module: GorAVPlaybackCore. Size M1. Base pin: gorav `7e9446b5` (shipped main).
 
 Provenance: full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold.
 
@@ -8,8 +8,8 @@ Provenance: full run requested by architect block dia-20261207-1415, forwarded b
 
 Rank 12 of `BACKLOG-IN2TINCT.md`'s 15:33 refill. Measured at the base:
 
-- `Sources/GorAVPlaybackCore/PlaybackCore.swift`, 78,668 B, 1,413 lines, blob `dd7ae6d5`, sha256 `bf5e709bcf79be5f...`
-- `PumpStats` `:489-500` carries `shown`/`dropped`/`waits` `:490`, `fencedShows` `:492`, `outOfOrderDrops` `:499`, `nonFiniteDrops` `:500`
+- `Sources/GorAVPlaybackCore/PlaybackCore.swift`, **91,489 B, 1,690 lines**, git blob sha1 `f257ee4d`, content sha256 `e96d93b8...` (measured at `7e9446b5`)
+- `PumpStats` **`:722-733`** carries `shown`/`dropped`/`waits` **`:723`**, `fencedShows` **`:725`**, `outOfOrderDrops` **`:732`**, `nonFiniteDrops` **`:733`**
 - grep across the whole export: **no** `decoderDrop`, **no** `dropCount` - the product has no decoder-level drop counter at this pin
 
 **Consumer, and what a user sees wrong:** the stats surface answers "how many frames did the decoder drop". There is no such number, and the two nearest counters are not it: an out-of-order or non-finite drop is a pump-side rejection of a frame that *arrived*, not a frame the decoder failed to produce. The failure this card prevents is a **zero** - a report that answers the decoder question with `0`, or with `outOfOrderDrops` standing in, reads as "the decoder dropped nothing", which nobody measured. The viewer sees a clean-playback claim in the stats while frames are missing.
@@ -19,6 +19,18 @@ Rank 12 of `BACKLOG-IN2TINCT.md`'s 15:33 refill. Measured at the base:
 **A named absence, not a zero, and not a neighbour.** The answer for the decoder scope is `.absent(.notCarried)` and can never be counters; the answer for the pump scope is the four counters it was given, even when all four are zero. A zero therefore only ever means a pump counter that was really zero, and the absence's own description names `dropped`, `outOfOrderDrops` and `nonFiniteDrops` as pump-side counters, not decoder drops. The four pump fields keep `PumpStats`' own names, so a report reads straight back against the runtime.
 
 `PlaybackCore.swift` is carried as the reference and is **not edited**.
+
+## The copy this card carries, and where it diverges
+
+The first version of this card carried the anchor file as a `5d90e4a7` snapshot (78,668 B, 1,413 lines, blob `dd7ae6d5`), which is **not** the shipped file: at shipped main `7e9446b5` the same file is 91,489 B / 1,690 lines. The two diverge at **line 489**, where shipped inserts the `TYPED READINGS OF THE PUMP'S OWN FACTS` block (1ns-273 eof-reached, 1ns-272 pause, 1ns-274 pace anchor) - 278 lines that push `PumpStats` from `:489` to `:722`. The copy carried below is now the shipped file itself, so the anchors above and the copy agree.
+
+A reader who finds an old snapshot in a packet is not looking at a stale card: the card was cut against an export that was 94 commits behind, and the copy has since been replaced with the shipped bytes.
+
+## Anchor expiry - these numbers are a snapshot, not a constant
+
+The anchors above are true **as of `7e9446b5`**. They move when the file moves, and it is already queued to move: the `warnings-zero` lane carries `PlaybackCore.swift` at blob `2308a38c` (content sha256 `8d6836e7...`, 100,532 B, 1,847 lines), which is **+157 lines on top of this**, so `PumpStats` would sit at `:879` rather than `:722`. **Do not use these line numbers on a tree that has landed `warnings-zero`** - re-read `PumpStats` there instead.
+
+Hash labels matter here and were the source of a false alarm in this round: `f257ee4d` is a **git blob sha1** and `e96d93b8` is a **content sha256** for the same 91,489 bytes. A hash written without its kind can look like a contradiction when it is the same file.
 
 ## Required surface
 
