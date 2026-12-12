@@ -1684,3 +1684,9 @@ Why the delta rule does not cover it: a delta patch only has to be consistent in
 **Re-cut:** `1ns-303v2` at `packets/dia-20261212-0715/`, cut against `6243bae1` (which carries 301 and 302). Base `fa3a8f7e` (301's landed patched file, blob `be57e6d3`, 181 lines), patched `9f8c6dde` (194 lines). `diff base patched` names only the two lines this card rewrites, and the accessor is present. The test file is unchanged (`c8c742bd`).
 
 **The queue is consumer-first and empty of cut-ready rows:** the six multi-return rows are recorded as measured and consumerless, rank 29 was withdrawn as wrong, and 303v2 closes the discovery row. The next round measures rows that have a call site inside the closure before cutting any of them.
+
+## Round 375 (2026-12-12 07:12): card 305, the remembered clock (behaviour, lands before the naming card)
+
+**Cut:** `1ns-305` at `packets/dia-20261212-0725/` (`n=12`): `sample` guarded on "something is loaded" **before** it remembered the clock, so a session with no sidecar loaded yet never remembered a film time - and `select()` renders through `sampleLastTime()`, which needs one. Pick a subtitle while the clock is not advancing and no cue appears until playback advances. The card moves the clock out of that guard: a closed session, another session's clock, a non-finite clock and a stale generation are still dropped and still not remembered, and a session with nothing loaded still samples nothing - it just remembers the time it was given. Acceptance: with nothing loaded, one sample at t, then a selection whose cue covers t renders in that selection.
+
+**Order:** this is the behaviour card and it lands before the naming card (1ns-304, `sample` returning a named answer), because both rewrite the same function and only one ordering can land. 304 is re-cut against 305's patched file after this one.
