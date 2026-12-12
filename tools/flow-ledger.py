@@ -15,6 +15,11 @@ Columns, and where each one comes from - none of them is typed by hand:
 
 A column that cannot be measured is written as `not measured` or `source missing`, never
 guessed. Run from the repository root: python3 tools/flow-ledger.py
+
+WORKERS view (python3 tools/flow-ledger.py --workers): per lab, the cards still open and
+how many of them carry a return the checker accepts. It is NOT a count of busy workers:
+a lab's seat occupancy is published nowhere this repository can read, so "17 of 20 workers
+busy" cannot be measured here and is not written.
 """
 import os, re, subprocess, sys
 
@@ -39,6 +44,16 @@ def returned(cid):
         return 'yes' if r.returncode == 0 else 'evidence fails'
     except Exception:
         return 'checker unavailable'
+
+def workers(rows):
+    print('lab\topen cards\taccepted returns\tcard ids')
+    for lab in ('in2', '1ns'):
+        mine = [r for r in rows if r[1] == lab]
+        open_cards = [r for r in mine if r[4] != 'yes']
+        ok = [r for r in mine if r[4] == 'yes']
+        print('%s\t%d\t%d\t%s' % (lab, len(open_cards), len(ok),
+                                    ', '.join(r[0] for r in open_cards)))
+    print('# seat occupancy per lab: not measurable from this repository')
 
 def main():
     have_packet = packets()
@@ -75,6 +90,9 @@ def main():
                 'source missing',
             ])
     rows.sort(key=lambda r: (r[1], int(r[0].split('-')[1])))
+    if '--workers' in sys.argv:
+        workers(rows)
+        return
     with open('docs/review/FLOW.tsv', 'w', encoding='utf-8') as f:
         f.write('id\tlab\tcut\tsent\treturned\tsecond-read\tmerged\tin_owner_build\n')
         for r in rows:
