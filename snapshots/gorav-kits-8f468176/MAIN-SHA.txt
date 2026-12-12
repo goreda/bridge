@@ -1,0 +1,15 @@
+gorav lane at capture: 8f468176185044c6aa8f9ae9a08ef85e31391866
+short: 8f468176
+branch: lane/gorav/1ns-deltas-307-308-309-r1
+
+Two kit files card 10 needs, from this one ref. Both are byte-identical to gorav main 4b651d8d's
+copies (blob c7156d10 and e0c0f14a), so nothing about them depends on the lane.
+
+  archive/kits/clock-scenarios/scenarios.json   c7156d10, 49,755 B, 2,199 lines
+  archive/kits/avsync-goldens/goldens.json      e0c0f14a, 14,744 B,   667 lines
+
+The lane snapshot (snapshots/gorav-lane-7e90ed89) carried Sources/ and Tests/ only, which is why
+archive/ was missing.
+
+captured: 2026-12-12 09:06 +03 by ops
+verification: each file's content_sha256 equals the sha256 of its blob at this ref, 2 of 2
