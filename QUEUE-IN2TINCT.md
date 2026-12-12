@@ -15,40 +15,48 @@ So the lab has one open card and the 8 of 8 rule needs a fresh cut of seven. The
 
 Read 2026-12-12 10:52 +03 from this file's own latest `Card state` line and the `returns/` mirrors. The `## Open cards` table below is the round-112 cut this one replaces.
 
-| Row | state | evidence | acceptance |
-| --- | --- | --- | --- |
-| in2-185 | `returned` | `returns/in2-185/EVIDENCE.md` | - |
-| in2-186 | `returned` | `returns/in2-186/EVIDENCE.md` | - |
-| in2-187 | `returned` | `returns/in2-187/EVIDENCE.md` | - |
-| in2-188 | `stale` | cut round 278, `packets/dia-20261211-0020/in2-188/TASK.md`; no `returns/in2-188` | - |
-| in2-189 | `stale` | cut round 278, `packets/dia-20261211-0020/in2-189/TASK.md`; no `returns/in2-189` | - |
-| in2-190 | `stale` | cut round 278, `packets/dia-20261211-0020/in2-190/TASK.md`; no `returns/in2-190` | - |
-| in2-191 | `stale` | cut round 279, `packets/dia-20261211-1353/in2-191/TASK.md`; lab reports it returned (round 459) but no `returns/in2-191` exists | - |
-| in2-192 | `stale` | cut round 291, `packets/dia-20261211-1513/in2-192/TASK.md`; lab reports it returned (round 459), no `returns/in2-192` | - |
-| in2-193 | `stale` | cut round 291, `packets/dia-20261211-1513/in2-193/TASK.md`; lab reports it returned (round 459), no `returns/in2-193` | - |
-| in2-194 | `stale` | cut round 291, `packets/dia-20261211-1513/in2-194/TASK.md`; lab reports it returned (round 459), no `returns/in2-194` | - |
-| in2-198 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1104/in2-198/TASK.md` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0) |
-| in2-200 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1110/in2-200/TASK.md`; no `returns/in2-200` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0); Linux part only - the plan's **application** is `NOT_RUN (macOS)` |
-| in2-199 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1110/in2-199/TASK.md`; no `returns/in2-199` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0); Linux part only - the app-side launch array is `NOT_RUN (macOS)` |
-| in2-201 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1110/in2-201/TASK.md`; no `returns/in2-201` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0); no macOS row |
-| in2-202 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1110/in2-202/TASK.md`; no `returns/in2-202` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0); no macOS row |
-| in2-203 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1110/in2-203/TASK.md`; no `returns/in2-203` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0); verdict file only - the admission wiring is not desk-measured, stated in the card |
-| in2-204 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1110/in2-204/TASK.md`; no `returns/in2-204` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0); no macOS row |
-| in2-205 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1110/in2-205/TASK.md`; no `returns/in2-205` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0); no macOS row; **anchors corrected to shipped `7e9446b5` `:722-733`** |
-| in2-206 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1130/in2-206/TASK.md`; no `returns/in2-206` | **`n=12`** desk run on the new file; **acceptance for the wiring = the lab's full `GorAVFFmpegAdapter` build, NOT a desk number** (desk_compilable NO); no macOS row |
-| in2-207 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1130/in2-207/TASK.md`; no `returns/in2-207` | **`n=12`** desk run on the new file; **acceptance for the wiring = the lab's full `GorAVFFmpegAdapter` build, NOT a desk number** (desk_compilable NO); no macOS row |
-| in2-208 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1145/in2-208/TASK.md`; no `returns/in2-208` | **`n=12`** desk run on the new file; **acceptance for the wiring = the lab's full `real-seek-tests` build, NOT a desk number** (desk_compilable NO); no macOS row |
-| in2-209 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1152/in2-209/TASK.md`; no `returns/in2-209` | **`n=12`** desk run on the new file (Swift 6.0.3 reinstalled 11:50); **`NOT_RUN (macOS)`** for the call site - the sink is macOS-only and in no Linux target, so that row is **not accepted** |
-| in2-210 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1205/in2-210/TASK.md`; no `returns/in2-210` | **`n=12`** desk run on the new file; **`NOT_RUN (macOS)`** for the call site - a Linux pass must never be reported for the sink file, so that row is **not accepted** |
-| in2-211 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1210/in2-211/TASK.md`; no `returns/in2-211` | **`n=12`** desk run on the new file; **`NOT_RUN (macOS)`** for the call site - Metal and AppKit, so that row is **not accepted** |
-| in2-212 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1213/in2-212/TASK.md`; no `returns/in2-212` | **`n=12`** desk run on the new file (claims 1 and 2); **`NOT_RUN (macOS)`** covers **claim 3 only** - the replay's call site needs `GorAVAtomics`, so that one row is **not accepted** |
-| in2-213 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1219/in2-213/TASK.md`; no `returns/in2-213` | **`n=14`** desk run on the new file (claims 1 and 2); **`NOT_RUN (macOS)`** covers **claim 3 only** - the `avsync-golden-tests` entry point needs `GorAVPlaybackCore`, whose `PlaybackCore.swift:11` needs `GorAVCore`, so that one row is **not accepted** |
-| in2-214 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1226/in2-214/TASK.md`; no `returns/in2-214` | **`n=14`** desk run on the three files that carry the binding (claims 1 and 2); refill's `desk_compilable` = **NO (needs GorAVAtomics)**, so the full-module build stays the lab's measure; **`NOT_RUN (macOS)`** covers **claim 3 only** - the shell call site |
-| in2-215 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1232/in2-215/TASK.md`; no `returns/in2-215` | **`n=14`** desk run on the new file (claims 1 and 2); refill's `desk_compilable` = **NO (needs GorAVAtomics)**; **`NOT_RUN (macOS)`** covers **claim 3 only** - the `hud-state-tests` call site |
-| in2-216 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1237/in2-216/TASK.md`; no `returns/in2-216` | `files/rename-check.sh` **red on the base (exit 1), green after the rename (exit 0)** - claims 1 and 2 measured on the desk; **`NOT_RUN (desk)`** covers **claim 3 only** - the module build needs `GorAVAtomics`/`GorAVCore` |
-| in2-217 | `recorded` (effective; 206 superseded) | cut 2026-12-12, `packets/dia-20261212-1241/in2-217/TASK.md`; no `returns/in2-217` | **`n=17`** desk run, **all three claims measured on Linux** - the consumer (`effectiveVideoGeometry` overload) lives in the same module, so this card carries **no `NOT_RUN` row** |
-| in2-219 | `cut` | cut 2026-12-12, `packets/dia-20261212-1300/in2-219/TASK.md`; no `returns/in2-219` | **`n=14`** desk run (claims 1-3); **`NOT_RUN (desk)`** covers **claim 4 only** - `GorAVMetalPresenter` is macOS; `precut-file-check.sh`: both names free |
-| in2-220 | `cut` | cut 2026-12-12, `packets/dia-20261212-1306/in2-220/TASK.md`; no `returns/in2-220` | **`n=14`** desk run (claims 1-3); **`NOT_RUN (desk)`** covers **claim 4 only** - `hosttransform-tests` needs `GorAVAtomics`; presence-first by the owner's 13:04 correction |
+| Row | state | evidence | acceptance | in-product (the file the card introduces) |
+| --- | --- | --- | --- | --- |
+| in2-185 | `returned` | `returns/in2-185/EVIDENCE.md` | - | |
+| in2-186 | `returned` | `returns/in2-186/EVIDENCE.md` | - | |
+| in2-187 | `returned` | `returns/in2-187/EVIDENCE.md` | - | |
+| in2-188 | `stale` | cut round 278, `packets/dia-20261211-0020/in2-188/TASK.md`; no `returns/in2-188` | - | |
+| in2-189 | `stale` | cut round 278, `packets/dia-20261211-0020/in2-189/TASK.md`; no `returns/in2-189` | - | |
+| in2-190 | `stale` | cut round 278, `packets/dia-20261211-0020/in2-190/TASK.md`; no `returns/in2-190` | - | |
+| in2-191 | `stale` | cut round 279, `packets/dia-20261211-1353/in2-191/TASK.md`; lab reports it returned (round 459) but no `returns/in2-191` exists | - | |
+| in2-192 | `stale` | cut round 291, `packets/dia-20261211-1513/in2-192/TASK.md`; lab reports it returned (round 459), no `returns/in2-192` | - | |
+| in2-193 | `stale` | cut round 291, `packets/dia-20261211-1513/in2-193/TASK.md`; lab reports it returned (round 459), no `returns/in2-193` | - | |
+| in2-194 | `stale` | cut round 291, `packets/dia-20261211-1513/in2-194/TASK.md`; lab reports it returned (round 459), no `returns/in2-194` | - | |
+| in2-198 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1104/in2-198/TASK.md` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0) | |
+| in2-200 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1110/in2-200/TASK.md`; no `returns/in2-200` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0); Linux part only - the plan's **application** is `NOT_RUN (macOS)` | |
+| in2-199 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1110/in2-199/TASK.md`; no `returns/in2-199` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0); Linux part only - the app-side launch array is `NOT_RUN (macOS)` | |
+| in2-201 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1110/in2-201/TASK.md`; no `returns/in2-201` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0); no macOS row | |
+| in2-202 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1110/in2-202/TASK.md`; no `returns/in2-202` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0); no macOS row | |
+| in2-203 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1110/in2-203/TASK.md`; no `returns/in2-203` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0); verdict file only - the admission wiring is not desk-measured, stated in the card | |
+| in2-204 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1110/in2-204/TASK.md`; no `returns/in2-204` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0); no macOS row | |
+| in2-205 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1110/in2-205/TASK.md`; no `returns/in2-205` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0); no macOS row; **anchors corrected to shipped `7e9446b5` `:722-733`** | |
+| in2-206 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1130/in2-206/TASK.md`; no `returns/in2-206` | **`n=12`** desk run on the new file; **acceptance for the wiring = the lab's full `GorAVFFmpegAdapter` build, NOT a desk number** (desk_compilable NO); no macOS row | |
+| in2-207 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1130/in2-207/TASK.md`; no `returns/in2-207` | **`n=12`** desk run on the new file; **acceptance for the wiring = the lab's full `GorAVFFmpegAdapter` build, NOT a desk number** (desk_compilable NO); no macOS row | `missing` |
+| in2-208 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1145/in2-208/TASK.md`; no `returns/in2-208` | **`n=12`** desk run on the new file; **acceptance for the wiring = the lab's full `real-seek-tests` build, NOT a desk number** (desk_compilable NO); no macOS row | |
+| in2-209 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1152/in2-209/TASK.md`; no `returns/in2-209` | **`n=12`** desk run on the new file (Swift 6.0.3 reinstalled 11:50); **`NOT_RUN (macOS)`** for the call site - the sink is macOS-only and in no Linux target, so that row is **not accepted** | |
+| in2-210 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1205/in2-210/TASK.md`; no `returns/in2-210` | **`n=12`** desk run on the new file; **`NOT_RUN (macOS)`** for the call site - a Linux pass must never be reported for the sink file, so that row is **not accepted** | |
+| in2-211 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1210/in2-211/TASK.md`; no `returns/in2-211` | **`n=12`** desk run on the new file; **`NOT_RUN (macOS)`** for the call site - Metal and AppKit, so that row is **not accepted** | |
+| in2-212 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1213/in2-212/TASK.md`; no `returns/in2-212` | **`n=12`** desk run on the new file (claims 1 and 2); **`NOT_RUN (macOS)`** covers **claim 3 only** - the replay's call site needs `GorAVAtomics`, so that one row is **not accepted** | |
+| in2-213 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1219/in2-213/TASK.md`; no `returns/in2-213` | **`n=14`** desk run on the new file (claims 1 and 2); **`NOT_RUN (macOS)`** covers **claim 3 only** - the `avsync-golden-tests` entry point needs `GorAVPlaybackCore`, whose `PlaybackCore.swift:11` needs `GorAVCore`, so that one row is **not accepted** | |
+| in2-214 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1226/in2-214/TASK.md`; no `returns/in2-214` | **`n=14`** desk run on the three files that carry the binding (claims 1 and 2); refill's `desk_compilable` = **NO (needs GorAVAtomics)**, so the full-module build stays the lab's measure; **`NOT_RUN (macOS)`** covers **claim 3 only** - the shell call site | `missing` |
+| in2-215 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1232/in2-215/TASK.md`; no `returns/in2-215` | **`n=14`** desk run on the new file (claims 1 and 2); refill's `desk_compilable` = **NO (needs GorAVAtomics)**; **`NOT_RUN (macOS)`** covers **claim 3 only** - the `hud-state-tests` call site | |
+| in2-216 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1237/in2-216/TASK.md`; no `returns/in2-216` | `files/rename-check.sh` **red on the base (exit 1), green after the rename (exit 0)** - claims 1 and 2 measured on the desk; **`NOT_RUN (desk)`** covers **claim 3 only** - the module build needs `GorAVAtomics`/`GorAVCore` | |
+| in2-217 | `recorded` (effective; 206 superseded) | cut 2026-12-12, `packets/dia-20261212-1241/in2-217/TASK.md`; no `returns/in2-217` | **`n=17`** desk run, **all three claims measured on Linux** - the consumer (`effectiveVideoGeometry` overload) lives in the same module, so this card carries **no `NOT_RUN` row** | `missing` |
+| in2-219 | `cut` | cut 2026-12-12, `packets/dia-20261212-1300/in2-219/TASK.md`; no `returns/in2-219` | **`n=14`** desk run (claims 1-3); **`NOT_RUN (desk)`** covers **claim 4 only** - `GorAVMetalPresenter` is macOS; `precut-file-check.sh`: both names free | |
+| in2-220 | `cut` | cut 2026-12-12, `packets/dia-20261212-1306/in2-220/TASK.md`; no `returns/in2-220` | **`n=14`** desk run (claims 1-3); **`NOT_RUN (desk)`** covers **claim 4 only** - `hosttransform-tests` needs `GorAVAtomics`; presence-first by the owner's 13:04 correction | |
+
+**The last column is the only one that answers "is the fix in the product", and it is empty for most rows.**
+It asks one question: *is the file this card INTRODUCES in `goreda/gorav`?* Three cards introduce a new file,
+and all three were measured at 13:13 with `docs/bridge/in-product-check.sh` (control probe first):
+`in2-207:VideoParams.swift`, `in2-214:LabMusicModeBinding.swift`, `in2-217:DisplaySize.swift` - all `missing`.
+Every other row is **blank, not zero**: those cards edit a shipped file, so presence in the product proves
+nothing (rule 74). A blank says "this row cannot answer this question"; a zero would say "I measured and
+there is none".
 
 Every path in the `evidence` column was checked with `git cat-file -e` at 2026-12-12 11:26 +03: 19 of 19 present, and the twelve absence claims (`returns/1ns-278`, `returns/1ns-279`, `returns/in2-188`, `returns/in2-191`, `returns/in2-194`, `returns/in2-200`, `returns/in2-199`, `returns/in2-201`, `returns/in2-202`, `returns/in2-203`, `returns/in2-204`, `returns/in2-205`) confirmed absent. A path that is not in the tree would make this column worse than prose.
 
