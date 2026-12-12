@@ -1,5 +1,11 @@
 # Architect resume
 
+**Canonical location: this file, in the bridge.** The architect's block named `goreda/instinct
+docs/resume/ARCHITECT-RESUME.md` as canonical; that path does not exist in instinct today. It was
+not created there: two copies would be two truths, which is the defect this round closed in the r1
+release copy, the archive copy and the two KNI families. If the architect wants it in instinct, it
+**moves**; it is never copied. (Owner decision, 2026-12-12 14:46.)
+
 Every architect block is kept in full, with its date and the shas it read. This file is
 the record of what was decided and what was measured, so a returning architect does not
 have to reconstruct it from chat.
