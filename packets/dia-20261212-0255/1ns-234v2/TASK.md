@@ -27,7 +27,9 @@ S9 proves the converted value is one `propose` accepts; S11 proves both edges ar
 
 ## Tests
 
-`files/POSITION-tests.swift`, **eleven** checks executed, no loop, `ALL_CHECKS_PASS n=11`: absent keeps the default; blank keeps it; `0`% is `0.0`; `100`% is `1.0`; `50`% is `0.5`; `-1`% refused; `101`% refused; a non-number refused and named; the converted value is one `propose` accepts; a refused value yields no position; both edges are positions `propose` accepts.
+The test file is `files/POSITION-tests.swift`, sha256 `8227be5c9120f85d9499a9fefa0e91ad33d72ac93cd91bce7aeee4b60ce21a51`.
+
+`files/POSITION-tests.swift` (sha256 ``), **eleven** checks executed, no loop, `ALL_CHECKS_PASS n=11`: absent keeps the default; blank keeps it; `0`% is `0.0`; `100`% is `1.0`; `50`% is `0.5`; `-1`% refused; `101`% refused; a non-number refused and named; the converted value is one `propose` accepts; a refused value yields no position; both edges are positions `propose` accepts.
 
 ## Base
 
