@@ -576,4 +576,6 @@ So: before any sentence names a base, run `git fetch` and `git rev-parse origin/
 
 A base claim without its timestamp is a hypothesis and is labelled as one.
 
+And the measurement expires the moment the tip moves: if main advances between the measurement and the push, the branch is rebased onto the new tip and the base line is written as **the instant it was read**, never as the current state. Measured twice in one hour on 2026-12-12: `7bf845d4` read at 10:52, `ab6de9f9` at 10:55 - both readings correct, and the second one arrived while a commit was being prepared against the first.
+
 Source: main, 2026-12-12 10:51 +03; the three cases are from the same night.
