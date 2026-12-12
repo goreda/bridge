@@ -632,10 +632,22 @@ Source: ops's read-back of the 217 landing, 12:48; the owner's direction, 12:49.
 
 A card is **cut** when its packet exists, **recorded** when its commit is on the bridge's `origin/main`, **in-product** when the fix is in `goreda/gorav` (or `goreda/middots`) main, and **taken** when its return directory carries the lab's own `toolchain:` line (the same line `tools/check-return-evidence.py` gates on). The queue reports all four, never one number for the set.
 
-The word to avoid is "landed": it reads as "in the product" and it only ever meant "recorded in the bridge". On 2026-12-12 12:59 the three numbers were `recorded=20, in-product=0, taken=0` - and a queue that said "20 landed" would have been read as "20 fixes shipped".
+Avoid the word "landed": it reads as "in the product" and it only ever meant "recorded in the bridge". On 2026-12-12 13:07 the three numbers were `recorded=20, in-product=0, taken=0`, and a queue that said "20 landed" would have been read as "20 fixes shipped".
 
 The rule this replaces said "no new card will be cut for this lab until it produces a return again". That rule was incomplete rather than wrong: it assumed a card's value depends on the lab running it. `in2-217` refutes the assumption - the lab never took it, and the defect it fixes is on `main` at `ca0ab33d`. So the desk cuts, and the value chain is **card -> measurement -> main**; the lab is a bonus leg, not a required one.
 
 What the rule still forbids: calling a cut card progress. `docs/bridge/taken-check.sh` prints `cut=N taken=M open-into-silence=K`, and a round that reports cards without that line is reporting the queue's length, not its work.
 
 Source: the owner's direction, 2026-12-12 12:54; the measurement `cut=27 taken=0` at 12:52.
+
+## 73. Every commit a record names says where it lives
+
+A sha in a queue row, a report or a message carries one of three states, and the record says which:
+
+- **`landed: <sha>`** - it is on a main that can be read back, and the read-back was done.
+- **`delivered, not landed`** - it was sent to the seat that lands it and is on no main yet.
+- **`unverifiable`** - its location is not known.
+
+The rule exists because the desk wrote `c7d0b6a4` into a report as if it were a commit one could fetch, and it existed nowhere: the box that cut it was reset and the sha went with it. Four times tonight a record claimed a delivery and the thing was not on any main (`d89e1369`, the logbook's edition 2, `RECEIPT-TEMPLATE.md`, `c7d0b6a4`). **A delivery is an event; a landing is a fact**, and a record that only knows the event must say so in those words.
+
+Source: the owner's direction, 2026-12-12 13:06.

@@ -46,8 +46,8 @@ Read 2026-12-12 10:52 +03 from this file's own latest `Card state` line and the 
 | in2-214 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1226/in2-214/TASK.md`; no `returns/in2-214` | **`n=14`** desk run on the three files that carry the binding (claims 1 and 2); refill's `desk_compilable` = **NO (needs GorAVAtomics)**, so the full-module build stays the lab's measure; **`NOT_RUN (macOS)`** covers **claim 3 only** - the shell call site |
 | in2-215 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1232/in2-215/TASK.md`; no `returns/in2-215` | **`n=14`** desk run on the new file (claims 1 and 2); refill's `desk_compilable` = **NO (needs GorAVAtomics)**; **`NOT_RUN (macOS)`** covers **claim 3 only** - the `hud-state-tests` call site |
 | in2-216 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1237/in2-216/TASK.md`; no `returns/in2-216` | `files/rename-check.sh` **red on the base (exit 1), green after the rename (exit 0)** - claims 1 and 2 measured on the desk; **`NOT_RUN (desk)`** covers **claim 3 only** - the module build needs `GorAVAtomics`/`GorAVCore` |
-| in2-219 | `cut` | cut 2026-12-12, `packets/dia-20261212-1300/in2-219/TASK.md`; no `returns/in2-219` | **`n=14`** desk run (claims 1-3); **`NOT_RUN (desk)`** covers **claim 4 only** - `GorAVMetalPresenter` is macOS; `precut-file-check.sh`: both names free |
 | in2-217 | `recorded` (effective; 206 superseded) | cut 2026-12-12, `packets/dia-20261212-1241/in2-217/TASK.md`; no `returns/in2-217` | **`n=17`** desk run, **all three claims measured on Linux** - the consumer (`effectiveVideoGeometry` overload) lives in the same module, so this card carries **no `NOT_RUN` row** |
+| in2-219 | `cut` | cut 2026-12-12, `packets/dia-20261212-1300/in2-219/TASK.md`; no `returns/in2-219` | **`n=14`** desk run (claims 1-3); **`NOT_RUN (desk)`** covers **claim 4 only** - `GorAVMetalPresenter` is macOS; `precut-file-check.sh`: both names free |
 
 Every path in the `evidence` column was checked with `git cat-file -e` at 2026-12-12 11:26 +03: 19 of 19 present, and the twelve absence claims (`returns/1ns-278`, `returns/1ns-279`, `returns/in2-188`, `returns/in2-191`, `returns/in2-194`, `returns/in2-200`, `returns/in2-199`, `returns/in2-201`, `returns/in2-202`, `returns/in2-203`, `returns/in2-204`, `returns/in2-205`) confirmed absent. A path that is not in the tree would make this column worse than prose.
 
@@ -928,28 +928,6 @@ So "pass the aspect" is not a call-site edit: it is a **data-flow decision** - w
 
 **What is on the record instead:** the measurement above, with its line numbers, so the decision can be made in one step when it is made.
 
-## 2026-12-12 12:59 - `landed` was the wrong word: recorded, in-product and taken are three different numbers
-
-The word `landed` read as "the fix is in the product". It is not. Measured at 12:59 by probing `goreda/gorav`'s default branch for the files the recent cards introduce:
-
-- `Sources/GorAVPlaybackCore/DisplaySize.swift` - **404**
-- `Sources/GorAVPlaybackCore/VideoParams.swift` - **404**
-- `Sources/GorAVPlaybackCore/LabMusicModeBinding.swift` - **404**
-- `Sources/GorAVPlaybackCore/AVSyncGoldensLocation.swift` - **404**
-- `Sources/GorAVPlaybackCore/ClockScenarioLocation.swift` - **404**
-- `Sources/GorAVPlaybackCore/HUDGoldenProvenance.swift` - **404**
-- `Sources/GorAVPlaybackCore/IdleState.swift` - **404**, while `IdleReading.swift` still exists (the `in2-216` rename has not reached the product either)
-
-**The three numbers, each answering a different question:**
-
-- **`recorded = 20`** - the card's commit is on `goreda/bridge` main. That is what the queue's state column now says; the word `landed` is gone from it.
-- **`in-product = 0`** - the fix is in `goreda/gorav` (or `goreda/middots`) main. Measured above: zero of the probed files are there.
-- **`taken = 0`** - the lab wrote a return. `H-0978`, 2026-12-11 00:27.
-
-**Why `in-product = 0` is the expected state today, and still worth a column:** the Mac has been closed since 04:36Z and `goreda/gorav` has had no runner, so nothing could carry a bridge card into the product. The danger is not the number, it is a column that hides it: "20 landed" reads as "20 fixes in the product", and tomorrow that sentence is a lie nobody wrote.
-
-**Rule 72 corrected in the same spirit:** the third state is **`in-product`**, not `landed`. A card closes when it is in the product; a card that is only recorded is waiting for the leg that carries it.
-
 ## 2026-12-12 13:01 - in2-219 issued: the presenter can read the aspect, and today's framing does not move
 
 Owner decision at 12:58 was option (2), with a condition that decides whether it is a card at all: the presenter must **see** the aspect **and** `frameWidth` must **not** change. Either half alone is a no-op or a decision taken by nobody.
@@ -969,3 +947,15 @@ Owner decision at 12:58 was option (2), with a condition that decides whether it
 **What is measurable, and red first:** `Sources/hosttransform-tests/main.swift` is a Linux target that already calls `effectiveVideoGeometry` and `effectiveVideoRect`. On `goreda/gorav` main, `DisplaySize.swift` **does not exist** (probed 12:59: 404), so checks there that call `displaySize` are **red on the base by construction** - the symbol is missing - and go green when `in2-217`'s file reaches the product. That is a witness in the tree instead of only in a packet, and it is the honest shape for the next card: it depends on the in-product leg, and it says so.
 
 **Not cut yet, because it names a dependency the product does not have today** (`in-product = 0`). The card is written down here so the next cut is a decision, not a search.
+
+## 2026-12-12 13:07 - recorded, in-product and taken are three numbers, and a sha says where it lives
+
+The word `landed` read as "the fix is in the product". Measured at 12:59 by probing `goreda/gorav`'s default branch for the files the recent cards introduce: `DisplaySize.swift`, `VideoParams.swift`, `LabMusicModeBinding.swift`, `AVSyncGoldensLocation.swift`, `ClockScenarioLocation.swift`, `HUDGoldenProvenance.swift`, `IdleState.swift` - **all 404**, and `IdleReading.swift` is still there, so `in2-216`'s rename has not reached the product either.
+
+**Three numbers, three questions:**
+
+- **`recorded = 20`** - the card's commit is on the bridge's `origin/main`. That is what the state column now says; the word `landed` is gone from it.
+- **`in-product = 0`** - the fix is in `goreda/gorav` (or `goreda/middots`) main. Zero of the probed files are there, which is the expected state today: the Mac has been closed since 04:36Z and `goreda/gorav` has had no runner.
+- **`taken = 0`** - the lab wrote a return. `H-0978`, 2026-12-11 00:27.
+
+**And every commit this queue names now says where it lives** (rule 73): `landed: <sha>` when it is verifiable on a main, `delivered, not landed` when it was sent and is on no main, `unverifiable` when its location is not known. This record was written after `c7d0b6a4` - a commit that carried the same column an hour earlier - turned out to exist nowhere: the box that cut it was reset and the sha went with it. **A delivery is an event; a landing is a fact.**
