@@ -19,17 +19,30 @@ follow.
 So the entry side cannot be following the tracked rect: nothing carries it in. The detector answers "what
 does the picture look like", never "what does the viewport look like".
 
-## The measurement that turns red to green
+## The acceptance, and it has two branches
 
-Same frame set, two geometries, two answers:
+Read the rect the detector produces on a recording whose bar geometry is known - a letterbox whose bar height
+is a measured fraction of the frame, not a guess. Then one of two things is true, and the card accepts
+whichever the measurement shows:
 
-1. Drive the decision path with a fixture frame set (the fixture is the card's own).
-2. Call it twice on the same frames with two geometries - a `384x384` region and a tracked wireframe rect.
-3. **Today both calls return the same crop**, because geometry is not an input. That is the red.
-4. **After the fix the two calls return different crops**, each equal to what its own geometry implies.
+- **the rect follows the geometry** -> the rule that decides the cover is wrong, and the fix is in the
+  decision;
+- **the rect stays at 384x384** -> the input side is broken: the detector never sees the geometry, and the fix
+  is the wiring.
 
-Acceptance is that difference, measured. A change that adds a parameter and still returns the same crop for
-both geometries does not pass.
+**These are two different jobs in two different places, and this card is the one that tells them apart.** A
+return that says "crop is broken" without saying which branch it landed in is not accepted.
+
+Measured today, and this is why the second branch is the live one: `CropDetector.detect` (**:253**) takes no
+rect at all, so nothing can make the decision follow a geometry that never reaches it. The card's red is that
+signature, and its green is the rect moving with a known bar geometry.
+
+## Where this is measured, and by whom
+
+**The acceptance is a lab run, not a `NOT_RUN` row.** `CropDetector` is bound to AppKit and `CGImage` and does
+not compile on the Linux desk box, so the desk cannot measure the rect; that is a statement about the desk,
+not about the card. The lab runs the two-arm measurement above on a host that can build the file, and the
+card is accepted on that run - never on a desk reading of the source.
 
 ## Red first, on the base
 
@@ -59,5 +72,6 @@ produce one, the run names the path that produced it - by file and line - and th
 
 ## NOT_RUN
 
-- **macOS: not claimed and not needed for the acceptance.** If the lab's seam turns out to need the mpv
-  screenshot path (`screenshotVideo` **:818**), that part is `NOT_RUN (macOS)` and covers only that part.
+- **The desk did not run the measurement, and does not claim to**: the file needs AppKit and `CGImage`, which
+  the Linux desk box does not have. The acceptance above is a lab run.
+- **`photon-hud.lua` and the HUD golden are not part of this card** and were not opened for it.
