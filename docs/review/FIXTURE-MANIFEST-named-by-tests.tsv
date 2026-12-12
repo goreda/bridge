@@ -1,0 +1,35 @@
+# Fixtures named by test sources, pinned tree 1adfb5499068cf87719d287b969920b11d89beb8.
+# path in the gorav tree, bytes, sha256 of the bytes, git blob sha1, the name the source uses.
+# Paths are named in test sources (65 files, 64 distinct names); 29 resolve in this tree. The other 35
+# name archive/gor/... which lives in goreda/instinct, not here - a separate item, not this set.
+# NO BYTES HERE ON PURPOSE: the bridge is public and these are the owner's private fixtures.
+path	bytes	sha256	blob	named_as
+Sources/photon-sharp-tests/fixtures/photon-sharp-temporal.glsl	21755	e12441759cce0e7e271f663ac3aa2999a25ef6bc307016c01fade9a3643083bc	33bc45feb48884c3bc805ffb2b9983e8dcae2800	fixtures/photon-sharp-temporal.glsl
+Sources/photon-sharp-tests/fixtures/photon-sharp.glsl	19638	bd88d888d9fb8cfd84c909e27438e00a8796ab965362c94975382eeda0f90761	27f5eb44ce108d71ce9e00a6a220f636e4330601	fixtures/photon-sharp.glsl
+archive/STATUS.md	92470	8d32fc95c79f750e44392561cc979cbd8caf81b1628f7439bb2dc49de540a591	5457c1de78af786dffca880835c27c11013849af	archive/STATUS.md
+archive/fixtures/clip-bbb-10s-audio-offset100ms.mov	2961897	49b647736ee883fff825b7a79f6a6ebefa74ae3c510b322ed985da9d923d77f4	b07041d5800192b6659482fd888d9a6e938c0732	fixtures/clip-bbb-10s-audio-offset100ms.mov
+archive/fixtures/clip-bbb-10s.mov	2962036	397930c3283da04fed563ecfdf0d49a0a89ffac9b5fe00704b78ff8f16094f8e	cd9d17f04d1a1a0efd3ebb4f067a37bf5be0ed2c	fixtures/clip-bbb-10s.mov
+archive/fixtures/dovi81-decode-order.mp4	117108	1bf2773c0a8f48107060247eeb362aea3be30b5f87a9f72c7dc6595258513c75	176df0f57013008ebb81b415bdd4540169bc6385	fixtures/dovi81-decode-order.mp4
+archive/fixtures/dv81.hevc	115513	508e01109b86d1e6b1dfa41677e80a7662fc88a5d083a32dd96c4f55af5a348f	03e3a6fdf22660d2fc49260daacf5457e6e8f52c	fixtures/dv81.hevc
+archive/fixtures/e1-h264-aac-10s.mp4	3084804	7ada96a7a373f0a5db08fdf369cdfedde9ad9fed7a5b10dc9617668489e0c82c	604146ab02269bf3e47c27da73e4f74cdb4b1176	fixtures/e1-h264-aac-10s.mp4
+archive/fixtures/e1-h264-aac44k1-10s.mp4	3095264	f636c755e9f4fe80f7d87db7c6c751baf4e0be6ebdb3062113b63cba2e7ff088	a1de3f07da3ab5e670b38061769396fdf8bce02f	fixtures/e1-h264-aac44k1-10s.mp4
+archive/fixtures/m1/synthetic-h264-aac.mp4	147749	1a3cbf982d6d2f85a5c6b7fcfb5a1084381a2bbc3e900ac1392e30b87b7eb323	a50fbe17fcddf1a6d76df3064f1af25b95fd2e02	fixtures/m1/synthetic-h264-aac.mp4
+archive/fixtures/seekcheck-src.mp4	67344	8fdf584348b1b1e14c2da0760c60e28b3d7ec6ffe5da5ea25bcb9e6c7bbe0f52	9365c004f49db17f8fa7bdba9a569f304dc39ce4	fixtures/seekcheck-src.mp4
+archive/fixtures/sub-tap-e1-h264-aac-10s.mkv	3082111	7366a1ea6965f21a5fd880000f135cc34996c3161fb92bf12ebbb65257e5f5df	243c11fc374db0b2d191e290693dab8ea2118fc1	fixtures/sub-tap-e1-h264-aac-10s.mkv
+archive/fixtures/tone-48k.wav	192044	8e8b2d404928267316819964b8ba4fd3443def388e333aaaf036b91b0b947392	a257df9522bab127ae328908eb0e12327667f05e	fixtures/tone-48k.wav
+archive/kits/b1-pgs/pgs.c	18266	0e5b10fbc20282a4945d75c9f1ee3cd583ebde223a44380e8b1bfbb6c849c015	777cabf091cc25af56605011904da0c3df7ad150	kits/b1-pgs/pgs.c
+archive/kits/b10-musicmode/src/music_mode.c	4453	03497c346c8b23b7087737c9ce551cbc5a9fa99fe55a8badafb846fcc96f9f3e	138d80b2e6e3f1e000e19fa50cab8ac5f41c72ac	kits/b10-musicmode/src/music_mode.c
+archive/kits/b2-vobsub/vobsub.c	20157	185b8b3cf478b216316332b069ab35429d309e8cfadfadc94d884379284c87bb	f470538d93c6fd39f3fdfc4f8e64c138542333a9	kits/b2-vobsub/vobsub.c
+archive/kits/b4-stereometa/spmeta.h	8482	3102ed03d38b34176f5897249b0bd14232593e45f08b8577426af01068d7b4df	ffc7221514aa6a9bea2efee1be72dac334e16165	kits/b4-stereometa/spmeta.h
+archive/kits/b5-hlsplay/hlslive.py	9886	72c0912ab5a890c2fe88bef13aee52ccefeac3688de51bfc644f06035adb6f2f	2fce72d756d2de4d6e7faf8e3dff80958d09e9c8	kits/b5-hlsplay/hlslive.py
+archive/kits/b6-ytdlp/ytdlp_adapter.py	8899	bebf9d1b033ba2f72f041847f258d88befe2282a2d0b091345b2a1c8c0b11619	6be841199f566201cd43774891348b9539885e7c	kits/b6-ytdlp/ytdlp_adapter.py
+archive/kits/bounds-table/bounds.json	1326	966962966999077f2bf6b88987721e2bb53e24ab839a2c15f07030fd9fc56c00	f128507cc97de890f1d97166e5c4d337ed54b0ab	kits/bounds-table/bounds.json
+archive/kits/clock-scenarios/scenarios.json	49755	a0d96ab9c521a2cd394c4522b8bcc0465c195ec03f90b9f7e8dd3b7eb93f46b9	c7156d1027dfcd46ef4246ed1813ad629acbbaa8	kits/clock-scenarios/scenarios.json
+archive/kits/l3-matrix/matrix.json	266615	de5ce4d14cd52c4dde422f9b5cf3505f8c2128397b75b46acda4f3eb8c6bfefa	c31ddf29363247b4fd86e85104d17fde36c603d3	kits/l3-matrix/matrix.json
+archive/kits/n2-margin/oracle.py	15565	ed12f26166812209dd28ab1fa1302fa12792135ae71e835b7d94505ae05b378e	5c8895b3d958807070b7a8122e3d5e99a00895fe	kits/n2-margin/oracle.py
+archive/kits/n4-ptsdur/src/oracle.py	6836	cf54c61278971ba1c4bddcf6cf9daf3158c61258b761347cf0aaf8dbe4787241	c8435dd5d2ca43afdaaa17279f842e162537ac12	kits/n4-ptsdur/src/oracle.py
+archive/kits/n7-color/gen/spec_shared.h	7458	1a5343279fb1113266bb4c058a17e876d117601444f17cda6c2f03f4eae1661e	9ff3f56afe997c5b5d5cd61adc6bd6f994876094	kits/n7-color/gen/spec_shared.h
+archive/kits/n9-swr/v3/swc.c	6316	6f4b1072e67457c98f9459bff99636f0da5b7936a37d6207dd31eae2a6139cd0	eac4ce25d14b2405f92b809d81953b57abea8aa4	kits/n9-swr/v3/swc.c
+archive/kits/seek-vectors/generate.py	12470	5dc4b6f6964f5aa82f4688b24fd4a1de3b3bb60c9d512003257b08753d6d5751	3fd7702c1ef9056d1446fc07da3da73b3f7c8956	kits/seek-vectors/generate.py
+archive/kits/seek-vectors/seek-vectors.json	23087	d21aa2d051d7bbcc6f1a87aff585a61ff609770a1dcd2a18ff1bcdeaea1da1a4	d8746ff9cd087946f7675b9853acff04b550acde	kits/seek-vectors/seek-vectors.json
+kits/timepos-vectors/vectors.json	8746	83bf45ff76f4cfabc231d5f5992083e207c2b5f3bc9ef2c67919374567ca3964	a3b049df9c61008cd482527313c3ea36c6bc6e8b	kits/timepos-vectors/vectors.json
