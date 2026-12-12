@@ -1748,3 +1748,41 @@ All three are re-cut against `snapshots/main-bytes/gorav-4b651d8d-modules/` (bri
 ## Round 385 (2026-12-12 08:09): card 309 delta, the dark-fraction measurement names its refusal
 
 **Cut:** `1ns-309-delta` (`n=10`): `StereoLookProducer.darkFraction` answers `nil` for eight conditions - zero width/height/stride, an overflowing row size, a stride smaller than one row, an overflowing offset or frame size, and a short buffer - and "cannot measure" is not "not dark". Delta against `base=bba6e10d lines=417`: 2 hunks, 11 removed (all base lines), 62 added, applies to the base to a byte-identical result.
+
+## 2026-12-12 08:27 — desk verification round (rule 64)
+
+**Rule 64, new.** A delta is typechecked in the desk's own box **before** it enters the lane. A delta that does
+not typecheck does not enter. Tonight four cards (306, 307, 308, 309) reached the lane without ever being
+compiled; the desk found it afterwards, not the runner.
+
+**What the desk measured** (Swift 6.2.1 and 6.0.3, ubuntu 22.04, `GorAVPlaybackCore` = 102 files +
+`CaptureStats/`):
+
+| build | typecheck |
+|---|---|
+| export `4b651d8d`, no deltas | 0 errors |
+| `4b651d8d` + 306 + 307 + 308 + 309 | **4 errors**, all `does not conform to protocol 'Error'` |
+| the same four enums with `Error` added | 0 errors, three modules link |
+
+The four sites: `PlaybackCore.swift:472 FrameCommitRefusal` (used `:518`), `PlaybackCore.swift:895
+VideoReplacementRefusal` (used `:939`), `PhotonAdmission.swift:419 LookDecodeRefusal` (used `:449`),
+`StereoLookProducer.swift:387 DarkFractionRefusal` (used `:410`). Every other refusal enum in the tree declares
+`Error` (`HardwareDecodeRefusal: Error, Equatable, Sendable, CustomStringConvertible`), so this was an omission
+in the card template, not a style. Lane `41d94775` carries the conformance fix.
+
+**Three fixes delivered in `packets/dia-20261212-0826/`:**
+
+- `1ns-307-r3/` — card 3 remainder: `ticketDead`, `cancelled` and `permitRefused` become `retryable == false`.
+  Measured: typecheck 0, `ALL_CHECKS_PASS n=13`, patched sha256 `8d6836e7…`, 1,847 lines. One hunk, not three:
+  the declaration and the `retryable` table are adjacent, and the test is a card file, not a product patch.
+- `1ns-308-tailfix/` — `decodeLookOutcome` read `end.pointee`/`tail.pointee` after `withCString` returned, so the
+  tail pointed into a freed buffer and `trailingGarbage` carried an empty string. D6 caught it. Measured: 0
+  errors, `ALL_CHECKS_PASS n=12`, patched sha256 `0dde498f…`, 479 lines.
+- `1ns-306-tests-fix/`, `1ns-309-tests-fix/` — the tests named types that do not exist: `PlaybackCore` (the pump
+  is `public actor FramePump`, `:828`) and `StereoLookProducer.darkFractionOutcome` (it is on
+  `StereoTitleStat`, `:411`). Bound to the real types, plus `await` on the actor's `pause()` and
+  `import GorAVCore` in `STUBS.swift` for `SourceFrame`. Measured: `n=10` each. No assertion was weakened.
+
+**Correction to an earlier note.** I wrote that 307's `Result<Void, E> ==` failure was a Swift 6.0.3 limit. It is
+not: 6.2.1 says the same, because `Void` is not `Equatable`. The r1 test file does not compile on any toolchain;
+the r3 test replaces those comparisons with `isFailure(_:)`, which asserts the same equality.
