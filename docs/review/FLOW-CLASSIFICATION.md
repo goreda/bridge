@@ -21,33 +21,40 @@ guess. The 527 rows split 249 + 141 + 33 + 100 + 3 + 1, which is the split the t
 
 ## Phase 1 - the 249 `lab-pass-no-count`
 
-Six classes, because the three the task named do not partition the data:
+**The three buckets did not partition the data. 21 rows record no pass at all; 58 are reviews whose counts belong to what they read; 4 claim a pass with no count. Only 166 of 249 carry a count that measures the card's own work.**
+
+Six classes:
 
 | class | what it is | cards |
 | --- | --- | --- |
 | A | a surviving machine output file in the return carries a readable count | 141 |
-| A2 | no output file, but the return text states the count for checks the card ran itself | 25 |
+| A2 | no output file, but the return text states the count for checks the card ran itself | 24 |
 | R | read-only review, audit or plan: the pass is a judgement; counts inside it belong to the return it reads | 58 |
-| M | the return records NOT_RUN for its own checks and no pass at all | 21 |
-| B | a pass is claimed, with no count and no surviving output | 3 |
-| E | a run output file exists but is empty | 1 |
+| no-pass-recorded | the return records NOT_RUN for its own checks and no pass at all | 21 |
+| B | a pass is claimed, with no count and no surviving output | 4 |
+| lab-fail-measured | the return records a measured FAIL | 1 |
 
-Mapped to the task's three buckets: **(a) = A + A2 = 166**, **(b) = B + E = 4**, **(c) = R = 58**, and 21 rows
-(**M**) fit none of them because the return records no pass to bucket.
+Mapped to the task's three buckets: **(a) = A + A2 = 165**, **(b) = B = 4**, **(c) = R = 58**. The 21
+`no-pass-recorded` rows fit none of the three, because the return records no pass to bucket; the one
+`lab-fail-measured` row is a failure, not a pass.
 
-The M rows are the ones to look at first: `1ns-180`, `181`, `186`-`199`, `209`-`212`, `216` say in their own
+The `no-pass-recorded` rows are the ones to look at first: `1ns-180`, `181`, `186`-`199`, `209`-`212`, `216` say in their own
 README "Every check NOT_RUN (no toolchain on this machine)" or "Run status here: NOT_RUN". `1ns-9` ships two
 check hosts whose own header says the checks "have not run". A `lab-pass-no-count` label on a return that
 records no pass is not a count problem; it is a label that the return does not support.
 
-Two more rows worth a decision rather than a bucket:
+Two rows are a finding rather than a bucket:
 
-- `in2-151`: its `TEST-LOG-1ns-180.txt` ends `TOTAL PASS 10 FAIL 1`, and the failing line is
-  `FAIL C5-reset-on-seek-zeroes`. That is a recorded FAIL inside a card the desk reads as a pass.
-- `1ns-58`: `run.log` and `run_fine.log` are both 0 bytes. The measurements in its report are real; the run
-  output that would show them is not there.
+- **`in2-151` - `lab-fail-measured`.** `returns/in2-151/TEST-LOG-1ns-180.txt:1` is
+  `FAIL C5-reset-on-seek-zeroes | submitted=0 (pre-seek show must not survive the reset)` and `:2` is
+  `TOTAL PASS 10 FAIL 1`. A measured, recorded failure has been sitting inside a card the desk reads as a pass.
+  This is the only measured product failure this read found in the 249, and it is one line in a log that was
+  never counted.
+- **`1ns-58` - class B.** `run.log` and `run_fine.log` are both 0 bytes. The measurements in its report are
+  real; the run output that would show them is not there. A measurement without its output is not evidence of
+  the measurement.
 
-By lab: A 112 in2 / 29 1ns; A2 23 / 2; R 2 / 56; M 0 / 21; B 1 / 2; E 0 / 1.
+By lab: A 112 in2 / 29 1ns; A2 23 / 1; R 2 / 56; no-pass-recorded 0 / 21; B 1 / 3; lab-fail-measured 1 / 0.
 
 ## Phase 2 - the 141 `lab-not-run`
 
@@ -73,8 +80,8 @@ The blockers, as the returns name them:
 
 ## Phase 3 - the (a) bucket counts
 
-`LAB-COUNTS.tsv` holds 166 rows: the 141 A cards with the count read out of the log (file:line given) and the
-25 A2 cards with the count as the return states it. Two cells are deliberately weak and marked so:
+`LAB-COUNTS.tsv` holds 165 rows: the 141 A cards with the count read out of the log (file:line given) and the
+24 A2 cards with the count as the return states it. Two cells are deliberately weak and marked so:
 
 - **command** is empty where neither the return nor the log names a command line in a form this read could
   quote. Filling it would have meant writing a command the evidence does not contain.
