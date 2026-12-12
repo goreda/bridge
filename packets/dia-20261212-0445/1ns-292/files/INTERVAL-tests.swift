@@ -58,9 +58,14 @@ enum IntervalRunner {
             check(CaptureStatsInterval.faults(from: a, to: g) == [.counterRegressed(.uploads)],
                   "S6 a regressed counter names itself")
         } else { check(false, "S6 setup") }
-        // S7 a rate that does not divide into a finite number names the counter
-        if let h = snap(nil, nil, 10 + 1e-320, [.uploads: 200]) {
-            check(CaptureStatsInterval.faults(from: a, to: h) == [.rateNotFinite(.uploads)],
+        // S7 a rate that does not divide into a finite number names the counter.
+        // The elapsed must be representable next to the timestamps: 10 + 1e-320 IS 10.0,
+        // because 1e-320 is fifteen orders of magnitude below 10's ulp (1.78e-15), so that
+        // pair is a zero elapsed, not an infinite rate. 1e-300 is representable and gives
+        // UInt64.max / 1e-300 = inf.
+        if let h0 = snap(nil, nil, 0, [.uploads: 0]),
+           let h = snap(nil, nil, 1e-300, [.uploads: UInt64.max]) {
+            check(CaptureStatsInterval.faults(from: h0, to: h) == [.rateNotFinite(.uploads)],
                   "S7 an infinite rate names its counter")
         } else { check(false, "S7 setup") }
         // S8 a counter at only one endpoint is not a fault, it is simply not rated
