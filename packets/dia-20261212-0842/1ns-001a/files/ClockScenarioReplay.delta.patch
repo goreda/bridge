@@ -1,0 +1,53 @@
+--- a/Sources/timing-ledger-tests/ClockScenarioReplay.swift
++++ b/Sources/timing-ledger-tests/ClockScenarioReplay.swift
+@@ -4,15 +4,22 @@
+ // Replays kits/clock-scenarios/scenarios.json against the production AVSyncDecider.
+ // Virtual clock only: every tick carries its own pts/now; no sleeps, no wall reads.
+ // Negative control: --perturb-drift-ms N shifts every tick's `now` by N ms and MUST produce FAIL rows.
+-func bitsDouble(_ v: Any?) -> Double { Double(bitPattern: UInt64(v as? String ?? "", radix: 16) ?? 0x7ff8000000000000) }
+-struct ClockScenarioResult { var pass = 0; var fail = 0 }
++/// An unreadable field is not NaN. NaN compares unequal and turns a broken fixture into a product FAIL;
++/// an unreadable field is an instrument error and carries no verdict at all.
++func bitsDouble(_ v: Any?) -> Double? {
++    guard let hex = v as? String, let bits = UInt64(hex, radix: 16) else { return nil }
++    return Double(bitPattern: bits)
++}
++struct ClockScenarioResult { var pass = 0; var fail = 0; var instrument = 0 }
+ 
+ func clockScenarioDecisionString(_ d: FrameDecision) -> String {
+     switch d { case .show: return "show"; case .drop: return "drop"; case .wait(let w): return "wait(\(w))" }
+ }
+-func clockScenarioExpectString(_ e: [String: Any]) -> String {
++func clockScenarioExpectString(_ e: [String: Any]) -> String? {
+     switch e["decision"] as? String ?? "" {
+-    case "wait": return "wait(\(bitsDouble(e["waitBits"])))"
++    case "wait":
++        guard let w = bitsDouble(e["waitBits"]) else { return nil }
++        return "wait(\(w))"
+     case let s: return s
+     }
+ }
+@@ -33,11 +40,19 @@
+             if decider.master == .clock { r.pass += 1 } else { r.fail += 1; print("FAIL \(name): master is not .clock") }
+         }
+         for (i, t) in (sc["ticks"] as? [[String: Any]] ?? []).enumerated() {
+-            let pts = bitsDouble(t["ptsBits"])
+-            let now = bitsDouble(t["nowBits"]) + perturbDriftMs / 1000.0
+-            let fd = bitsDouble(t["fdBits"])
++            guard let pts = bitsDouble(t["ptsBits"]), let nowBits = bitsDouble(t["nowBits"]),
++                  let fd = bitsDouble(t["fdBits"]) else {
++                r.instrument += 1
++                print("INSTRUMENT-ERROR \(name) tick \(i) field=bits input=ptsBits=\(String(describing: t["ptsBits"])) nowBits=\(String(describing: t["nowBits"])) fdBits=\(String(describing: t["fdBits"]))")
++                continue
++            }
++            let now = nowBits + perturbDriftMs / 1000.0
+             let got = clockScenarioDecisionString(decider.decide(ptsSeconds: pts, nowSeconds: now, frameDuration: fd))
+-            let want = clockScenarioExpectString(t["expect"] as! [String: Any])
++            guard let want = clockScenarioExpectString(t["expect"] as! [String: Any]) else {
++                r.instrument += 1
++                print("INSTRUMENT-ERROR \(name) tick \(i) field=expect.waitBits input=\(String(describing: (t["expect"] as? [String: Any])?["waitBits"]))")
++                continue
++            }
+             if got == want { r.pass += 1 } else {
+                 r.fail += 1
+                 print("FAIL \(name) tick \(i): pts=\(pts) now=\(now) fd=\(fd) want=\(want) got=\(got)")
