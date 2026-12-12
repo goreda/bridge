@@ -1,11 +1,9 @@
 # QUEUE-1NS (rewritten under block dia-20261210-0045 B3, 2026-12-10 00:45; formerly QUEUE-1NSTINCT)
 
 **Terfi yolu (olculdu, 2026-12-12 15:26):** kart -> `goreda/gorav` main (merge queue) -> vendor refresh -> sahibin
-build'i. **Masa push edemiyor:** `goreda/gorav` private ve `git clone` `could not read Username ... terminal
-prompts disabled` donuyor - commit edecek checkout yok, push edecek kimlik yok; merge queue masa nin yuzeyi
-disinda bir runner (bir karta run atandigini gorur, baslatamaz/okuyamaz). Bugun **59 acik kartin hicbirinin
+build'i. **Masa push EDEBILIYOR - olculdu, 2026-12-12 15:27:** bu satir once "masa push edemiyor" diyordu, cunku `git clone` kimliksiz denendi ve `could not read Username ... terminal prompts disabled` dondu. Bu bir repo izni siniri degil, bir klon siniriydi: kimlik verilince klon ve push calisiyor - `goreda/gorav` main `02e84741` -> `690b9ef7` (1ns-297) ve lane `lane/gorav/warnings-zero` `b868d5c2`. Kalan gercek sinir su: masa merge queue'yu **baslatamaz** ve lane'lerin GREEN dosyalarini okuyan credential'i (`GORAV_LANES_PAT`) duzeltemez; kuyruk `MERGE_QUEUE_FAIL branches:0` veriyor. Bugun **59 acik kartin hicbirinin
 degisikligi gorav main'de gosterilemiyor** - dort durum ve her satirin kaniti:
-`docs/review/GORAV-MERGE-SET.tsv`. Tek kartin uctan uca kaydi ve push'u elinde tutan icin hazir artefakt:
+`docs/review/GORAV-MERGE-SET.tsv` - **ama o dosya bugun 59 satir degil, urunde olan kartlarin defteri: 1 satir** (1ns-297, gorav `690b9ef7`). 59 kartin hangisinin neden inemedigini olcen dosya bu bridge'e hic gelmedi; onun yerine olcu aleti geldi: `docs/bridge/promotable.py` her packet icin base'in gorav main'in bugunku baytiyla ayni olup olmadigina bakar ve **15 kart / 11 ayri dosya** terfi edebilir diyor; geri kalan ~43 yeniden kesim bekliyor. Tek kartin uctan uca kaydi ve push'u elinde tutan icin hazir artefakt:
 `docs/review/PROMOTION-1ns-297.md` + `promotion/1ns-297.patch`.
 
 
