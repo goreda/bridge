@@ -141,7 +141,6 @@ in2-147	in2	text		REPORT.md:13 Harness (harness/): the verbatim WireEyeLayout en
 in2-148	in2	text		REPORT.md:21 - harness/adapter-main.swift: 31/31 PASS (LOG.txt). Bit-identical flatten/unflatten round-trips (mixed present and absent regions, absent yaw), mal	REPORT.md:21
 in2-149	in2	log		19 per-check lines	logs/ass-duplicate-format-tests-AFTER.txt
 in2-150	in2	log		27 per-check lines	TEST-LOG.txt
-in2-151	in2	text			
 in2-152	in2	log		10 per-check lines	harness/TEST-LOG.txt
 in2-159	in2	text			
 in2-160	in2	text		REPORT.md:13 - stale-pull-tests: TOTAL 7 fails 0 ALL PASS: zero on open; a source that seeks during its own pull is fenced (live == terminal seekStalePulls == 1	REPORT.md:13
