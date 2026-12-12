@@ -781,3 +781,15 @@ The documented home `kits/avsync-goldens/goldens.json` **returns 404 at the pin*
 **The split, again:** three claims, two proven on Linux (the path rule, and the documented-home predicate that answers `false` on the shipped tree), one not (the entry point itself, because that target needs `GorAVPlaybackCore` -> `GorAVCore`, absent on the desk). The `NOT_RUN (macOS)` row names **claim 3 only**.
 
 waiting on: nothing.
+
+## 2026-12-12 12:22 - `SURFACE-VENDOR-53` closed without a card, by the desk's own default, named here so it does not close silently
+
+**`SURFACE-VENDOR-53` (rank 10): `closed-no-card`.** No card cut.
+
+**Why, in one line:** the row is a document, not a shipped behaviour - the thing it points at is a surface table whose rows name archive paths, and there is no runtime consumer to fix. A card for it could only be a docs-only commit, which the standing rule forbids, so a card would break a rule to change nothing that runs.
+
+**What that does not mean:** it is not a judgement that the drift is fine. The row stays in the refill with its numbers as the refill measured them - I did not re-measure them here, so they are quoted from the row and not claimed by the desk.
+
+**If it ever needs to move,** the trigger is concrete: a vendor refresh that makes those archive paths live again, at which point the row becomes a code change with a consumer and gets a card like any other.
+
+waiting on: nothing.
