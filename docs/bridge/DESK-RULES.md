@@ -567,3 +567,13 @@ The case that produced this rule, measured: `transport-vector-tests` printed 37 
 So the marker is part of the evidence, not decoration: a log whose sections are not named cannot be counted, and a count quoted without its section is not a count.
 
 Source: main, 2026-12-12 09:57 +03, from the `transport-vector-tests` run of the same night.
+
+## 68. A base claim is a measurement, not a memory: fetch first, then cite the timestamp (desk, 2026-12-12 10:51, from the owner through main)
+
+A sentence that names a base - `origin/main` is X, the tip is Y, the lane is Z - measures a moving ref, and it is true only at the moment it was read. Written from memory it is a guess wearing a hash.
+
+So: before any sentence names a base, run `git fetch` and `git rev-parse origin/main`, and carry that command's output time next to the claim. Tonight the same mistake happened three times in three seats: a rules file read before a fetch (56 rules quoted when 60 had landed), a branch measured against `9133cfd9` when the tip was `7bf845d4` (a `0 1` that would have read `2 1`), and a lane tip quoted from an earlier round. Each one was corrected by somebody else's measurement, never by the writer's care.
+
+A base claim without its timestamp is a hypothesis and is labelled as one.
+
+Source: main, 2026-12-12 10:51 +03; the three cases are from the same night.
