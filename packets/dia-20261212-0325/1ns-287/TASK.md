@@ -39,12 +39,21 @@ S5 and S6 compare **ranges**, not literal sums, so binary rounding of `0.2 - 0.5
 
 ## Run
 
+**The recipe is settled (gorav architect, 2026-12-12 03:57): four archives, and `GorAVSubtitles` is the fourth.** `Package.swift` declares it with 17 sources, no file under `Sources/GorAVSubtitles` imports `GorAVCore`, and it is already inside `GorAVPlaybackCore`'s dependency closure (146 files, 17 of them `GorAVSubtitles`).
+
 ```
-swiftc -parse-as-library -I .build -L .build -lGorAVSubtitles $XCC SCALE-tests.swift -o .build/287-tests
+mkdir -p .build
+XCC="-Xcc -fmodule-map-file=Sources/GorAVCAtomics/module.modulemap -Xcc -ISources/GorAVCAtomics"
+swiftc -emit-module -emit-library -module-name GorAVCore -o .build/libGorAVCore.so $XCC Sources/GorAVCore/*.swift
+swiftc -emit-module -emit-library -module-name GorAVNativeProbeKit -o .build/libGorAVNativeProbeKit.so -I .build -L .build -lGorAVCore $XCC Sources/GorAVNativeProbeKit/*.swift
+swiftc -emit-module -emit-library -module-name GorAVSubtitles -o .build/libGorAVSubtitles.so -I .build -L .build -lGorAVCore $XCC Sources/GorAVSubtitles/*.swift
+swiftc -emit-module -emit-library -module-name GorAVPlaybackCore -o .build/libGorAVPlaybackCore.so -I .build -L .build -lGorAVCore -lGorAVNativeProbeKit -lGorAVSubtitles $XCC Sources/GorAVPlaybackCore/*.swift
+
+swiftc -parse-as-library -I .build -L .build -lGorAVPlaybackCore -lGorAVSubtitles -lGorAVNativeProbeKit -lGorAVCore $XCC SCALE-tests.swift -o .build/287-tests
 LD_LIBRARY_PATH=.build ./.build/287-tests
 ```
 
-`GorAVSubtitles` needs its own recipe line; add `-lGorAVCore` if it depends on it.
+The minimal form `-lGorAVSubtitles` alone is already proven on this line (`QUEUE-1NS.md:342`); the four-archive form above is what the architect settled on.
 
 ## Definition of done
 
