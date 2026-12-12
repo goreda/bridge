@@ -17,9 +17,9 @@ Read 2026-12-12 10:52 +03 from this file's own latest `Card state` line and the 
 
 | Row | state | evidence | acceptance | in-product (the file the card introduces) |
 | --- | --- | --- | --- | --- |
-| in2-185 | `returned` | `returns/in2-185/EVIDENCE.md` | - | |
-| in2-186 | `returned` | `returns/in2-186/EVIDENCE.md` | - | |
-| in2-187 | `returned` | `returns/in2-187/EVIDENCE.md` | - | |
+| in2-185 | `open` | `returns/in2-185/EVIDENCE.md` | - | |
+| in2-186 | `open` | `returns/in2-186/EVIDENCE.md` | - | |
+| in2-187 | `open` | `returns/in2-187/EVIDENCE.md` | - | |
 | in2-188 | `stale` | cut round 278, `packets/dia-20261211-0020/in2-188/TASK.md`; no `returns/in2-188` | - | |
 | in2-189 | `stale` | cut round 278, `packets/dia-20261211-0020/in2-189/TASK.md`; no `returns/in2-189` | - | |
 | in2-190 | `stale` | cut round 278, `packets/dia-20261211-0020/in2-190/TASK.md`; no `returns/in2-190` | - | |
