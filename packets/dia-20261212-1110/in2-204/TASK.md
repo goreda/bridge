@@ -1,6 +1,6 @@
 # in2-204 - OBS-F01, OBS-F02: an out-of-band grain scene value is refused by name, not silently skipped
 
-Block dia-20261212-1110. Module: GorAVPlaybackCore. Size M1. Base pin: gorav `5d90e4a7`.
+Block dia-20261212-1110. Module: GorAVPlaybackCore. Size M1. Base pin: gorav `7e9446b5` (shipped main). The anchor file `PhotonGrainRuntime.swift` has blob `864ecb15` at that ref, the same blob it has in the `5d90e4a7` export the anchors were read from - measured at both refs, not assumed.
 
 Provenance: full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold.
 

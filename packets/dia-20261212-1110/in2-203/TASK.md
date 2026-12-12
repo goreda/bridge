@@ -1,6 +1,6 @@
 # in2-203 - OBS-F01, OBS-F02: a stereo admission that does not match says which field failed
 
-Block dia-20261212-1110. Module: GorAVPlaybackCore. Size M1. Base pin: gorav `5d90e4a7`.
+Block dia-20261212-1110. Module: GorAVPlaybackCore. Size M1. Base pin: gorav `7e9446b5` (shipped main). The anchor file `StereoLookStageSource.swift` has blob `92d3030f` at that ref, the same blob it has in the `5d90e4a7` export the anchors were read from - measured at both refs, not assumed.
 
 Provenance: full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold.
 
