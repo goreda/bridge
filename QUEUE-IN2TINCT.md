@@ -31,11 +31,12 @@ Read 2026-12-12 10:52 +03 from this file's own latest `Card state` line and the 
 | in2-200 | `open` | cut 2026-12-12, `packets/dia-20261212-1110/in2-200/TASK.md`; no `returns/in2-200` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0); Linux part only - the plan's **application** is `NOT_RUN (macOS)` |
 | in2-199 | `open` | cut 2026-12-12, `packets/dia-20261212-1110/in2-199/TASK.md`; no `returns/in2-199` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0); Linux part only - the app-side launch array is `NOT_RUN (macOS)` |
 | in2-201 | `open` | cut 2026-12-12, `packets/dia-20261212-1110/in2-201/TASK.md`; no `returns/in2-201` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0); no macOS row |
+| in2-202 | `open` | cut 2026-12-12, `packets/dia-20261212-1110/in2-202/TASK.md`; no `returns/in2-202` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0); no macOS row |
 
-Every path in the `evidence` column was checked with `git cat-file -e` at 2026-12-12 11:15 +03: 15 of 15 present, and the eight absence claims (`returns/1ns-278`, `returns/1ns-279`, `returns/in2-188`, `returns/in2-191`, `returns/in2-194`, `returns/in2-200`, `returns/in2-199`, `returns/in2-201`) confirmed absent. A path that is not in the tree would make this column worse than prose.
+Every path in the `evidence` column was checked with `git cat-file -e` at 2026-12-12 11:17 +03: 16 of 16 present, and the nine absence claims (`returns/1ns-278`, `returns/1ns-279`, `returns/in2-188`, `returns/in2-191`, `returns/in2-194`, `returns/in2-200`, `returns/in2-199`, `returns/in2-201`, `returns/in2-202`) confirmed absent. A path that is not in the tree would make this column worse than prose.
 
 
-**Cut-ready behind these seven:** the 01:05 list is exhausted (195-200 all cut); the 15:33 refill's in2-202, in2-203, in2-204 and in2-205 are cuttable, and in2-206 and in2-207 are held on files the export does not carry; none of the seven open cards is a backlog row still waiting to be cut - every one already has a packet.
+**Cut-ready behind these seven:** the 01:05 list is exhausted (195-200 all cut); from the 15:33 refill, in2-203, in2-204 and in2-205 are cuttable and in2-206 and in2-207 are held on files the export does not carry; none of the seven open cards is a backlog row still waiting to be cut - every one already has a packet.
 
 **Why four of them read `open` while the lab says returned:** the lab reported 191, 192, 193 and 194 ready at 15:2x on 12-11, and two page reads inside the service window found zero occurrences of those ids in the 49.8 MB bundle (round 459). A return the desk cannot mirror is not evidence, so the state stays `open` and the claim is named in the evidence cell instead of being promoted to a state.
 
@@ -588,5 +589,21 @@ Desk check, measured: the new file **and** `HostTransform.swift` compiled togeth
 **No `NOT_RUN (macOS)` row on this card:** the surface is pure arithmetic on values.
 
 **Card state:** in2 open is 188-194 plus 198, 199, 200 and 201; cuttable next: 202, 203, 204, 205.
+
+waiting on: nothing.
+
+## 2026-12-12 11:17 - in2-202 issued: the geometry refusal names its field
+
+**`in2-202` issued** at `packets/dia-20261212-1110/in2-202/TASK.md`, M1, `n=12`, for `OBS-F01` and `OBS-F02` (rank 9 of the 15:33 refill).
+
+Base measured at the export: `HostTransform.swift`, 4,427 B, 80 lines, blob `c019ff4d`, sha256 `7d9e3f3f...`; the four-way guard is one line, `:68`, and `effectiveVideoGeometry` `:78` propagates the same `nil`. So the caller learns that something was wrong and never which of the four.
+
+The card's checked path judges the four inputs in declaration order and then calls the module's own rect builder, so the returned rect is bit-identical to the plain path - pinned by two checks, one of them under a pan/zoom transform. **One branch is unreachable by construction** (after four positive inputs the plain builder cannot return nil); the card says so and no check claims to cover it, rather than pretending the branch is measured.
+
+Desk check, measured: the new file **and** `HostTransform.swift` compiled together - module build exit 0, runner build exit 0, run exit 0, `ALL_CHECKS_PASS n=12`.
+
+**No `NOT_RUN (macOS)` row on this card.**
+
+**Card state:** in2 open is 188-194 plus 198-202; cuttable next: 203, 204, 205.
 
 waiting on: nothing.
