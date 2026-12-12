@@ -2,7 +2,11 @@
 """Generate docs/review/FLOW.tsv from the bridge itself.
 
 Columns, and where each one comes from - none of them is typed by hand:
-  id              a card id in QUEUE-IN2TINCT.md or QUEUE-1NS.md
+  id              a card: every packets/*/TASK.md, plus every row in QUEUE-IN2TINCT.md or
+                  QUEUE-1NS.md. The two are different facts and are never added or substituted:
+                  `cards cut` counts the packets, `queued` counts the rows. Measured 2026-12-12:
+                  cut=566, queued=69 - so a queue row is a dispatch record, not the card's existence.
+  queued          yes when the card has a row in a queue file, no when it exists only as a packet
   lab             which queue file the card is in (in2 / 1ns)
   cut             the date in the row's own cut text
   sent            a packet directory exists for the card (packets/*/<id>/TASK.md)
@@ -29,6 +33,19 @@ import os, re, subprocess, sys
 LANDED = {}
 QUEUES = [('in2', 'QUEUE-IN2TINCT.md'), ('1ns', 'QUEUE-1NS.md')]
 ROW = re.compile(r'^\|\s*`?((?:in2|1ns)-\d+|gorav-kit-\d+)`?\s*\|')
+
+def packet_dates():
+    """packet dir -> the date in its name (dia-YYYYMMDD-...), no git call per card."""
+    out = {}
+    for root, _, files in os.walk('packets'):
+        if 'TASK.md' in files:
+            d = os.path.basename(root)
+            parent = os.path.basename(os.path.dirname(root))
+            m = re.search(r'(\d{4})(\d{2})(\d{2})', parent)
+            if m:
+                out[d] = '%s-%s-%s' % m.groups()
+    return out
+
 
 def packets():
     out = set()
@@ -110,29 +127,28 @@ def seats_reported(lab):
     return '%s/20 (lab report)' % best if best else 'not reported'
 
 def workers(rows):
-    """No dispatch column is derived here. `pulled_at` in docs/CROUPIER.tsv is one bulk
-    pull - 429 TASK.md rows share 2026-12-12T14:34:12+03:00 - so it cannot separate
-    "handed to a lab" from "swept in by the migration". Dispatch is therefore unknown
-    until the croupier records a per-card dispatch event; the cap of 20 cannot be
-    computed, and a number that looks like it was computed would be an assumption."""
-    print('lab\topen cards\topen with packet\tdispatch\taccepted returns\tseats_busy_reported')
+    """Two sets, never one in place of the other. `queued` counts queue rows (a dispatch record);
+    `cards` counts packets (the card's existence). Dispatch itself is still unknown: `pulled_at`
+    in docs/CROUPIER.tsv is one bulk pull, so it cannot separate "handed to a lab" from "swept in"."""
+    print('lab\tqueued open\tcards open\taccepted returns\tseats_busy_reported')
     for lab in ('in2', '1ns'):
         mine = [r for r in rows if r[1] == lab]
-        open_cards = [r for r in mine if r[4] != 'yes']
+        q = [r for r in mine if r[8] == 'yes']
+        p = [r for r in mine if r[3] == 'yes']
         ok = [r for r in mine if r[4] == 'yes']
-        with_packet = [r for r in open_cards if r[3] == 'yes']
-        print('%s\t%d\t%d\tunknown (no dispatch event)\t%d\t%s'
-              % (lab, len(open_cards), len(with_packet), len(ok), seats_reported(lab)))
-    print('# open with packet is measured: a TASK.md exists for the card. It is not dispatch.')
-    print('# dispatch and the 20-seat cap need a per-card dispatch event from the croupier.')
+        print('%s\t%d\t%d\t%d\t%s' % (lab, len(q), len(p), len(ok), seats_reported(lab)))
+    print('# queued open = open cards that have a row in a queue file (a dispatch record).')
+    print('# cards open = open cards that have a packet (the card exists).')
+    print('# dispatch and the 20-seat cap need a per-card dispatch event; neither set supplies it.')
     print("# seats_busy_reported is the lab's own line, labelled; never measured here.")
+
 
 def main():
     have_packet = packets()
+    pdate = packet_dates()
     global LANDED
     LANDED = landings()
-    rows = []
-    seen = set()
+    queued = {}
     for lab, path in QUEUES:
         if not os.path.exists(path):
             continue
@@ -141,28 +157,27 @@ def main():
             if not m:
                 continue
             cid = m.group(1)
-            if cid in seen:
+            if cid in queued:
                 continue
-            seen.add(cid)
             cut = re.search(r'cut (\d{4}-\d{2}-\d{2})', line)
-            if not cut:
-                # the row carries no cut date: read it from the commit that added the card's packet
-                try:
-                    r = subprocess.run(['git', 'log', '-1', '--format=%ad', '--date=short',
-                                        '--', 'packets/*/%s/TASK.md' % cid],
-                                       capture_output=True, text=True, timeout=30)
-                    got = r.stdout.strip()
-                except Exception:
-                    got = ''
-            rows.append([
-                cid, lab,
-                cut.group(1) if cut else (got or 'source missing'),
-                'yes' if cid in have_packet else 'no',
-                returned(cid),
-                'not measured',
-                LANDED.get(cid, 'not measured'),
-                "unknown (CI cannot read the owner's home)",
-            ])
+            queued[cid] = (lab, cut.group(1) if cut else '')
+    rows = []
+    # the card set is the packets plus the queue rows: a packet is the card's existence, a queue
+    # row is a dispatch record. Neither replaces the other and they are never added together.
+    for cid in sorted(set(have_packet) | set(queued)):
+        if not re.match(r'^(?:in2|1ns)-\d+$|^gorav-kit-\d+$', cid):
+            continue
+        lab, cut = queued.get(cid, ('1ns' if cid.startswith('1ns') else 'in2', ''))
+        rows.append([
+            cid, lab,
+            cut or pdate.get(cid, 'source missing'),
+            'yes' if cid in have_packet else 'no',
+            returned(cid),
+            'not measured',
+            LANDED.get(cid, 'not measured'),
+            "unknown (CI cannot read the owner's home)",
+            'yes' if cid in queued else 'no',
+        ])
     def _key(r):
         # gorav-kit-<n> is a card id too; its numeric part is the last segment
         num = r[0].rsplit('-', 1)[-1]
@@ -172,7 +187,8 @@ def main():
         workers(rows)
         return
     with open('docs/review/FLOW.tsv', 'w', encoding='utf-8') as f:
-        f.write('id\tlab\tcut\tsent\treturned\tsecond-read\tmerged\tin_owner_build\n')
+        f.write('# cards cut=%d queued=%d\n' % (len(have_packet), len(queued)))
+        f.write('id\tlab\tcut\tsent\treturned\tsecond-read\tmerged\tin_owner_build\tqueued\n')
         for r in rows:
             f.write('\t'.join(r) + '\n')
     print('rows:', len(rows))
