@@ -1,0 +1,147 @@
+# Phase 2 of the 141 lab-not-run rows of docs/review/FLOW.tsv (bridge 01c82a1c).
+# Every one of the 141 has a non-empty return (smallest total 2,4 KB), so none is an unopened or empty return.
+# class: BLOCKED = the return names a blocker for the part that did not run (named in "why", cited at "evidence");
+# SUPERSEDED = the return names the card or return that replaced it; DELIVERED-DOC = the card delivered the
+# document or measurement it was cut for, and the NOT_RUN parts are outside its scope.
+id	lab	cut	class	why	evidence	return_bytes
+1ns-2	1ns	2026-12-07	DELIVERED-DOC	the card delivered its document/measurement; the NOT_RUN parts are outside its scope	STALE.md	6686
+1ns-3	1ns	2026-12-07	DELIVERED-DOC	the card delivered its document/measurement; the NOT_RUN parts are outside its scope	RECITE.md	7967
+1ns-4	1ns	2026-12-07	DELIVERED-DOC	the card delivered its document/measurement; the NOT_RUN parts are outside its scope	LEDGER-CHECK.md	11920
+1ns-6	1ns	2026-12-07	DELIVERED-DOC	the card delivered its document/measurement; the NOT_RUN parts are outside its scope	M1A-PLACEMENT.md	7698
+1ns-7	1ns	2026-12-07	BLOCKED	no macOS host: both labs run Linux	RETARGET.md:3	10956
+1ns-10	1ns	2026-12-07	BLOCKED	no macOS host: both labs run Linux	TAG-SITES.md:82	15715
+1ns-11	1ns	2026-12-07	BLOCKED	no macOS host: both labs run Linux	RECHECK.md:3	8466
+1ns-14	1ns	2026-12-07	BLOCKED	the product tree or decoder it needs is not public on the bridge	RECITE-21-40.md:30	11291
+1ns-16	1ns	2026-12-07	BLOCKED	no macOS host: both labs run Linux	RECHECK-21-40.md:3	11000
+1ns-17	1ns	2026-12-07	BLOCKED	the product tree or decoder it needs is not public on the bridge	M1A-REVIEW.md:7	7338
+1ns-18	1ns	2026-12-07	BLOCKED	the product tree or decoder it needs is not public on the bridge	CARDS-STATUS.md:6	13618
+1ns-26	1ns	2026-12-07	BLOCKED	the product tree or decoder it needs is not public on the bridge	REACH-AUDIT.md:24	9952
+1ns-30	1ns	2026-12-07	DELIVERED-DOC	the card delivered its document/measurement; the NOT_RUN parts are outside its scope	PUBLIC-SCAN.md	8930
+1ns-36	1ns	2026-12-07	SUPERSEDED	| A18 | in2-24 / in2-34 FaceHoldMachine: Mac compile; priority (fail>hand>conf) and leave count are goreda's choice; r2 supersedes the in2-2	OPEN-BY-ACTOR.md:30	14401
+1ns-39	1ns	2026-12-07	SUPERSEDED	| WireFrameStep.swift | in2-40 9327a5d7 (in2-28) | in2-39/wire/WireFrameStep.swift 2b6705a616c539f6dd6270af83de35888624eecc6846f25521534771d	FILELIST-CHECK.md:41	7927
+1ns-45	1ns	2026-12-07	SUPERSEDED	| in2-24 FaceHoldMachine | Integrated cell says pending, but a newer row replaces it | row in2-34 "supersedes the in2-24 machine file", sha 	REACH-AUDIT-3.md:25	4767
+1ns-46	1ns	2026-12-07	BLOCKED	no macOS host: both labs run Linux	COMPILE-RISK.md:31	7255
+1ns-48	1ns	2026-12-07	DELIVERED-DOC	the card delivered its document/measurement; the NOT_RUN parts are outside its scope	CAM1-CHECK.md	12105
+1ns-50	1ns	2026-12-07	SUPERSEDED	# B4-REVIEW-R2 (row 1ns-50). Lab: 1ns. Read-only. Revises 1ns-47.	B4-REVIEW-R2.md:1	4412
+1ns-51	1ns	2026-12-07	SUPERSEDED	| 25 | CHANGELOG "supersedes the name v7.1" | text only | OK (no content check possible) |	PACKAGE-CHECK.md:57	19896
+1ns-53	1ns	2026-12-07	DELIVERED-DOC	the card delivered its document/measurement; the NOT_RUN parts are outside its scope	RT-RULE-REVIEW.md	11347
+1ns-55	1ns	2026-12-07	DELIVERED-DOC	the card delivered its document/measurement; the NOT_RUN parts are outside its scope	hushu-v8-edited/README.md	26200
+1ns-57	1ns	2026-12-07	DELIVERED-DOC	the card delivered its document/measurement; the NOT_RUN parts are outside its scope	REPORT.md	36728
+1ns-59	1ns	2026-12-07	DELIVERED-DOC	the card delivered its document/measurement; the NOT_RUN parts are outside its scope	REPORT-1ns-59.md	105690
+1ns-61	1ns	2026-12-07	SUPERSEDED	The code DISAGREES with 632, by one sample: 0.035*44100 = 1543.5 and the C++ cast truncates to 1543, so the true bound at 44.1 kHz is 633 sa	REPORT-1ns-61.md:26	39280
+1ns-62	1ns	2026-12-07	BLOCKED	no macOS host: both labs run Linux	REPORT-1ns-62.md:5	202012
+1ns-63	1ns	2026-12-07	BLOCKED	no macOS host: both labs run Linux	REPORT-1ns-63.md:4	89123
+1ns-64	1ns	2026-12-07	BLOCKED	no macOS host: both labs run Linux	REPORT-1ns-64.md:4	131628
+1ns-66	1ns	2026-12-07	DELIVERED-DOC	the card delivered its document/measurement; the NOT_RUN parts are outside its scope	REPORT-1ns-66.md	467920
+1ns-71	1ns	2026-12-07	DELIVERED-DOC	the card delivered its document/measurement; the NOT_RUN parts are outside its scope	files/README.md	321650
+1ns-72	1ns	2026-12-07	DELIVERED-DOC	the card delivered its document/measurement; the NOT_RUN parts are outside its scope	README.md	13628
+1ns-73	1ns	2026-12-07	SUPERSEDED	(a) Archive before reset: the five 1ns-68 files were copied whole to archive-1ns-68/tree/ (kept, not deleted; also at /home/sandbox/hushu/ar	REPORT-1ns-73.md:6	33148
+1ns-74	1ns	2026-12-07	BLOCKED	no macOS host: both labs run Linux	REPORT-1ns-74.md:4	9802
+1ns-77	1ns	2026-12-07	BLOCKED	no macOS host: both labs run Linux	REPORT-1ns-77.md:5	3545
+1ns-78	1ns	2026-12-07	BLOCKED	no macOS host: both labs run Linux	REPORT-1ns-78.md:5	3493
+1ns-79	1ns	2026-12-07	BLOCKED	no macOS host: both labs run Linux	REPORT-1ns-79.md:6	3299
+1ns-80	1ns	2026-12-07	BLOCKED	the product tree or decoder it needs is not public on the bridge	REPORT-1ns-80.md:6	6837
+1ns-82	1ns	2026-12-07	BLOCKED	the product tree or decoder it needs is not public on the bridge	REPORT-1ns-82.md:6	5902
+1ns-83	1ns	2026-12-07	DELIVERED-DOC	the card delivered its document/measurement; the NOT_RUN parts are outside its scope	REPORT-1ns-83.md	5255
+1ns-86	1ns	2026-12-07	BLOCKED	the product tree or decoder it needs is not public on the bridge	REPORT-1ns-86.md:2	6499
+1ns-88	1ns	2026-12-07	BLOCKED	the product tree or decoder it needs is not public on the bridge	REPORT-1ns-88.md:2	9468
+1ns-89	1ns	2026-12-07	BLOCKED	the product tree or decoder it needs is not public on the bridge	REPORT-1ns-89.md:2	5413
+1ns-91	1ns	2026-12-07	BLOCKED	the product tree or decoder it needs is not public on the bridge	REPORT-1ns-91.md:9	10355
+1ns-93	1ns	2026-12-07	BLOCKED	the product tree or decoder it needs is not public on the bridge	REPORT-1ns-93.md:36	9386
+1ns-95	1ns	2026-12-07	BLOCKED	the product tree or decoder it needs is not public on the bridge	REPORT-1ns-95.md:27	7794
+1ns-96	1ns	2026-12-07	BLOCKED	no macOS host: both labs run Linux	REPORT-1ns-96.md:29	8776
+1ns-97	1ns	2026-12-07	BLOCKED	no macOS host: both labs run Linux	REPORT-1ns-97.md:29	8248
+1ns-98	1ns	2026-12-07	BLOCKED	the product tree or decoder it needs is not public on the bridge	REPORT-1ns-98.md:15	6640
+1ns-100	1ns	2026-12-07	DELIVERED-DOC	the card delivered its document/measurement; the NOT_RUN parts are outside its scope	REPORT-1ns-100.md	5639
+1ns-101	1ns	2026-12-07	DELIVERED-DOC	the card delivered its document/measurement; the NOT_RUN parts are outside its scope	REPORT-1ns-101.md	5148
+1ns-102	1ns	2026-12-07	DELIVERED-DOC	the card delivered its document/measurement; the NOT_RUN parts are outside its scope	REPORT-1ns-102.md	15513
+1ns-104	1ns	2026-12-07	BLOCKED	the product tree or decoder it needs is not public on the bridge	REPORT-1ns-104.md:30	7226
+1ns-105	1ns	2026-12-07	BLOCKED	no macOS host: both labs run Linux	REPORT-1ns-105.md:27	7197
+1ns-106	1ns	2026-12-07	BLOCKED	no macOS host: both labs run Linux	REPORT-1ns-106.md:36	5429
+1ns-107	1ns	2026-12-07	BLOCKED	no macOS host: both labs run Linux	REPORT-1ns-107.md:36	7642
+1ns-109	1ns	2026-12-07	BLOCKED	no Swift toolchain on the lab machine	TEAM2-CAPTURE-PLAN.md:1	7811
+1ns-110	1ns	2026-12-07	BLOCKED	the product tree or decoder it needs is not public on the bridge	SIDECAR-CHANGE-LEDGER.md:10	9431
+1ns-111	1ns	2026-12-07	BLOCKED	no Swift toolchain on the lab machine	REPORT-1ns-111.md:1	6710
+1ns-112	1ns	2026-12-07	BLOCKED	the product tree or decoder it needs is not public on the bridge	REPORT-1ns-112.md:25	6457
+1ns-113	1ns	2026-12-07	BLOCKED	the product tree or decoder it needs is not public on the bridge	REPORT-1ns-113.md:13	6682
+1ns-114	1ns	2026-12-07	BLOCKED	no Swift toolchain on the lab machine	REPORT-1ns-114.md:17	6366
+1ns-115	1ns	2026-12-07	BLOCKED	no Swift toolchain on the lab machine	REPORT-1ns-115.md:1	6398
+1ns-116	1ns	2026-12-07	BLOCKED	no Swift toolchain on the lab machine	REPORT-1ns-116.md:1	6437
+1ns-118	1ns	2026-12-07	BLOCKED	no Swift toolchain on the lab machine	REPORT-1ns-118.md:1	6906
+1ns-119	1ns	2026-12-07	SUPERSEDED	| # | Claim | Source | Status | Superseded by | If wrong, 1ns-80 shows |	REPORT-1ns-119.md:3	8814
+1ns-120	1ns	2026-12-07	BLOCKED	no Swift toolchain on the lab machine	REPORT-1ns-120.md:1	7554
+1ns-121	1ns	2026-12-07	BLOCKED	no Swift toolchain on the lab machine	REPORT-1ns-121.md:1	6872
+1ns-123	1ns	2026-12-07	SUPERSEDED	3. Empty payload (U01). 4.2.2: "WebVTT caption or subtitle cue text is cue payload that consists of zero or more WebVTT caption or subtitle 	REPORT-1ns-123.md:10	6163
+1ns-125	1ns	2026-12-07	BLOCKED	no Swift toolchain on the lab machine	REPORT-1ns-125.md:33	7452
+1ns-126	1ns	2026-12-07	DELIVERED-DOC	the card delivered its document/measurement; the NOT_RUN parts are outside its scope	RUNBOOK-1ns-126.md	8199
+1ns-129	1ns	2026-12-07	BLOCKED	no Swift toolchain on the lab machine	REPORT-1ns-129.md:29	6288
+1ns-133	1ns	2026-12-07	BLOCKED	no Swift toolchain on the lab machine	REPORT-1ns-133.md:25	5831
+1ns-134	1ns	2026-12-07	BLOCKED	no Swift toolchain on the lab machine	REPORT-1ns-134.md:46	7236
+1ns-135	1ns	2026-12-07	DELIVERED-DOC	the card delivered its document/measurement; the NOT_RUN parts are outside its scope	REPORT-1ns-135.md	6483
+1ns-136	1ns	2026-12-07	BLOCKED	no Swift toolchain on the lab machine	REPORT-1ns-136.md:30	5695
+1ns-139	1ns	2026-12-07	BLOCKED	no macOS host: both labs run Linux	REPORT-1ns-139.md:2	6450
+1ns-141	1ns	2026-12-07	DELIVERED-DOC	the card delivered its document/measurement; the NOT_RUN parts are outside its scope	REPORT-1ns-141.md	4801
+1ns-142	1ns	2026-12-07	BLOCKED	no Swift toolchain on the lab machine	REPORT-1ns-142.md:2	4567
+1ns-143	1ns	2026-12-07	BLOCKED	no Swift toolchain on the lab machine	REPORT-1ns-143.md:2	3993
+1ns-145	1ns	2026-12-07	BLOCKED	no Swift toolchain on the lab machine	REPORT-1ns-145.md:2	4337
+1ns-147	1ns	2026-12-07	DELIVERED-DOC	the card delivered its document/measurement; the NOT_RUN parts are outside its scope	REPORT-1ns-147.md	3232
+1ns-148	1ns	2026-12-07	BLOCKED	no Swift toolchain on the lab machine	REPORT-1ns-148.md:2	3833
+1ns-149	1ns	2026-12-07	BLOCKED	the product tree or decoder it needs is not public on the bridge	REPORT-1ns-149.md:23	3042
+1ns-150	1ns	2026-12-07	DELIVERED-DOC	the card delivered its document/measurement; the NOT_RUN parts are outside its scope	REPORT-1ns-150.md	2891
+1ns-153	1ns	2026-12-07	BLOCKED	no macOS host: both labs run Linux	RUNSHEET-1ns-153.md:2	4467
+1ns-156	1ns	2026-12-09	BLOCKED	no Swift toolchain on the lab machine	REPORT-1ns-156.md:2	3897
+1ns-157	1ns	2026-12-09	BLOCKED	no Swift toolchain on the lab machine	REPORT-1ns-157.md:2	4725
+1ns-159	1ns	2026-12-07	BLOCKED	no macOS host: both labs run Linux	RUNSHEET-1ns-159.md:2	7321
+1ns-161	1ns	2026-12-07	BLOCKED	no macOS host: both labs run Linux	REPORT-1ns-161.md:2	3576
+1ns-162	1ns	2026-12-07	SUPERSEDED	| in2-134 | 2 (REPORT-in2-127-reissue.md, SUPERSEDED-in2-129-reissue.md) | OK, OK |	REPORT-1ns-162.md:7	5711
+1ns-163	1ns	2026-12-07	DELIVERED-DOC	the card delivered its document/measurement; the NOT_RUN parts are outside its scope	REPORT-1ns-163.md	5022
+1ns-172	1ns	2026-12-07	BLOCKED	no Swift toolchain on the lab machine	REPORT.md:13	2729
+1ns-173	1ns	2026-12-07	BLOCKED	no Swift toolchain on the lab machine	REPORT.md:13	2749
+1ns-174	1ns	2026-12-07	BLOCKED	no Swift toolchain on the lab machine	REPORT.md:13	2739
+1ns-175	1ns	2026-12-07	BLOCKED	no Swift toolchain on the lab machine	REPORT.md:13	2725
+1ns-176	1ns	2026-12-07	BLOCKED	no Swift toolchain on the lab machine	REPORT.md:13	2711
+1ns-177	1ns	2026-12-07	BLOCKED	no Swift toolchain on the lab machine	REPORT.md:13	2747
+1ns-178	1ns	2026-12-07	BLOCKED	no Swift toolchain on the lab machine	REPORT.md:13	2742
+1ns-179	1ns	2026-12-07	BLOCKED	no Swift toolchain on the lab machine	REPORT.md:13	2732
+1ns-184	1ns	2026-12-07	DELIVERED-DOC	the card delivered its document/measurement; the NOT_RUN parts are outside its scope	README.md	9727
+1ns-185	1ns	2026-12-07	BLOCKED	no Swift toolchain on the lab machine	README.md:6	12062
+1ns-200	1ns	2026-12-07	SUPERSEDED	REACH.md rows with an integrated sha on the delivery branch (mac-source-sync-20261103, gor lane): 19 returns. Minus the two wired per block 	TRIAGE-1ns-200.md:7	13012
+1ns-213	1ns	2026-12-10	BLOCKED	the product tree or decoder it needs is not public on the bridge	1ns-213/README.md:31	49047
+1ns-217	1ns	2026-12-10	DELIVERED-DOC	the card delivered its document/measurement; the NOT_RUN parts are outside its scope	RETURN-1ns-217-v2.md	37143
+in2-29	in2	2026-12-07	DELIVERED-DOC	the card delivered its document/measurement; the NOT_RUN parts are outside its scope	README.md	35156
+in2-40	in2	2026-12-07	SUPERSEDED	1. Leave-out choices follow the desk's supersession notes (in2-34 supersedes the machine; in2-28 differs from in2-25 only by the fill; r4 su	README.md:15	117412
+in2-43	in2	2026-12-07	DELIVERED-DOC	the card delivered its document/measurement; the NOT_RUN parts are outside its scope	README.md	111737
+in2-50	in2	2026-12-07	DELIVERED-DOC	the card delivered its document/measurement; the NOT_RUN parts are outside its scope	README.md	41760
+in2-71	in2	2026-12-07	BLOCKED	the product tree or decoder it needs is not public on the bridge	REPORT-in2-71.md:2	52097
+in2-73	in2	2026-12-07	BLOCKED	the product tree or decoder it needs is not public on the bridge	REPORT-in2-73.md:1	132348
+in2-75	in2	2026-12-07	BLOCKED	the product tree or decoder it needs is not public on the bridge	REPORT-in2-75.md:1	38163
+in2-76	in2	2026-12-07	BLOCKED	no macOS host: both labs run Linux	REPORT-in2-76.md:2	68936
+in2-77	in2	2026-12-07	BLOCKED	no macOS host: both labs run Linux	REPORT-in2-77.md:2	766699
+in2-78	in2	2026-12-07	BLOCKED	no macOS host: both labs run Linux	REPORT-in2-78.md:2	28513
+in2-79	in2	2026-12-07	BLOCKED	no macOS host: both labs run Linux	REPORT-in2-79.md:2	131218
+in2-81	in2	2026-12-07	DELIVERED-DOC	the card delivered its document/measurement; the NOT_RUN parts are outside its scope	REPORT-in2-81.md	150434
+in2-82	in2	2026-12-07	BLOCKED	no macOS host: both labs run Linux	REPORT-in2-82.md:2	178476
+in2-83	in2	2026-12-07	DELIVERED-DOC	the card delivered its document/measurement; the NOT_RUN parts are outside its scope	REPORT-in2-83.md	61383
+in2-84	in2	2026-12-07	DELIVERED-DOC	the card delivered its document/measurement; the NOT_RUN parts are outside its scope	REPORT-in2-84.md	130856
+in2-85	in2	2026-12-07	DELIVERED-DOC	the card delivered its document/measurement; the NOT_RUN parts are outside its scope	REPORT-in2-85.md	168266
+in2-87	in2	2026-12-07	DELIVERED-DOC	the card delivered its document/measurement; the NOT_RUN parts are outside its scope	REPORT-in2-87.md	25737
+in2-88	in2	2026-12-07	DELIVERED-DOC	the card delivered its document/measurement; the NOT_RUN parts are outside its scope	REPORT-in2-88.md	381630
+in2-91	in2	2026-12-07	DELIVERED-DOC	the card delivered its document/measurement; the NOT_RUN parts are outside its scope	REPORT-in2-91.md	69038
+in2-93	in2	2026-12-07	BLOCKED	no macOS host: both labs run Linux	REPORT-in2-93.md:25	286581
+in2-98	in2	2026-12-07	BLOCKED	no macOS host: both labs run Linux	REPORT-in2-98.md:16	142576
+in2-99	in2	2026-12-07	BLOCKED	no macOS host: both labs run Linux	REPORT-in2-99.md:33	9198
+in2-105	in2	2026-12-07	SUPERSEDED	| H1.diff | 13-14: "keyword alone, or followed only by space/tab; "STYLE foo" is a cue identifier" | 2 replaced by 2 | equal | equal |	REPORT-in2-105.md:21	261410
+in2-106	in2	2026-12-07	DELIVERED-DOC	the card delivered its document/measurement; the NOT_RUN parts are outside its scope	REPORT-in2-106.md	341140
+in2-108	in2	2026-12-07	DELIVERED-DOC	the card delivered its document/measurement; the NOT_RUN parts are outside its scope	REPORT-in2-108.md	59363
+in2-109	in2	2026-12-07	SUPERSEDED	One line replaced by one, line 4:	REPORT-in2-109.md:6	5313
+in2-111	in2	2026-12-07	DELIVERED-DOC	the card delivered its document/measurement; the NOT_RUN parts are outside its scope	REPORT-in2-111.md	7421
+in2-112	in2	2026-12-07	DELIVERED-DOC	the card delivered its document/measurement; the NOT_RUN parts are outside its scope	REPORT-in2-112.md	9786
+in2-115	in2	2026-12-07	DELIVERED-DOC	the card delivered its document/measurement; the NOT_RUN parts are outside its scope	REPORT-in2-115.md	8322
+in2-119	in2	2026-12-07	DELIVERED-DOC	the card delivered its document/measurement; the NOT_RUN parts are outside its scope	REPORT-in2-119.md	7854
+in2-127	in2	2026-12-07	BLOCKED	no macOS host: both labs run Linux	REPORT-in2-127.md:2	7933
+in2-128	in2	2026-12-07	BLOCKED	no macOS host: both labs run Linux	REPORT-in2-128.md:2	3993
+in2-131	in2	2026-12-07	BLOCKED	no macOS host: both labs run Linux	REPORT-in2-131.md:2	5369
+in2-132	in2	2026-12-07	BLOCKED	no macOS host: both labs run Linux	REPORT-in2-132.md:2	3909
+in2-135	in2	2026-12-07	SUPERSEDED	Read only, nothing run (NOT_RUN: no code executed). Sources: the first line of each REPORT, in2-129/SUPERSEDED-in2-129.md, in2-134/SUPERSEDE	REPORT-in2-135.md:2	3474
+in2-136	in2	2026-12-07	BLOCKED	no macOS host: both labs run Linux	REPORT-in2-136.md:2	6030
+in2-138	in2	2026-12-07	DELIVERED-DOC	the card delivered its document/measurement; the NOT_RUN parts are outside its scope	NOTE-in2-138.md	2979
