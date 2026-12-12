@@ -34,7 +34,7 @@ Read 2026-12-12 10:52 +03 from this file's own latest `Card state` line and the 
 | in2-202 | `open` | cut 2026-12-12, `packets/dia-20261212-1110/in2-202/TASK.md`; no `returns/in2-202` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0); no macOS row |
 | in2-203 | `open` | cut 2026-12-12, `packets/dia-20261212-1110/in2-203/TASK.md`; no `returns/in2-203` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0); verdict file only - the admission wiring is not desk-measured, stated in the card |
 | in2-204 | `open` | cut 2026-12-12, `packets/dia-20261212-1110/in2-204/TASK.md`; no `returns/in2-204` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0); no macOS row |
-| in2-205 | `open` | cut 2026-12-12, `packets/dia-20261212-1110/in2-205/TASK.md`; no `returns/in2-205` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0); no macOS row |
+| in2-205 | `open` | cut 2026-12-12, `packets/dia-20261212-1110/in2-205/TASK.md`; no `returns/in2-205` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0); no macOS row; **anchors corrected to shipped `7e9446b5` `:722-733`** |
 | in2-206 | `open` | cut 2026-12-12, `packets/dia-20261212-1130/in2-206/TASK.md`; no `returns/in2-206` | **`n=12`** desk run on the new file; **acceptance for the wiring = the lab's full `GorAVFFmpegAdapter` build, NOT a desk number** (desk_compilable NO); no macOS row |
 | in2-207 | `open` | cut 2026-12-12, `packets/dia-20261212-1130/in2-207/TASK.md`; no `returns/in2-207` | **`n=12`** desk run on the new file; **acceptance for the wiring = the lab's full `GorAVFFmpegAdapter` build, NOT a desk number** (desk_compilable NO); no macOS row |
 
@@ -684,3 +684,13 @@ Measured at `7e9446b5` from the ops export: `FFmpegSoftwareDecoder.swift` blob `
 **Both cards carry no `NOT_RUN (macOS)` line** - the surfaces are pure values on Linux.
 
 waiting on: the `7e9446b5:PlaybackCore.swift` blob before 205's copy is replaced.
+
+## 2026-12-12 11:40 - in2-205 corrected to the shipped file, and its anchors given an expiry
+
+`in2-205` was cut against a `5d90e4a7` snapshot of `PlaybackCore.swift` (78,668 B / 1,413 lines, blob `dd7ae6d5`), 94 commits behind shipped main. The card now carries the **shipped file itself** - 91,489 B / 1,690 lines, blob sha1 `f257ee4d`, content sha256 `e96d93b8` - and its anchors are the shipped ones: `PumpStats :722-733`, `dropped :723`, `fencedShows :725`, `outOfOrderDrops :732`, `nonFiniteDrops :733`. The divergence point is written into the card: shipped inserts `TYPED READINGS OF THE PUMP'S OWN FACTS` at line 489, which is the 278 lines that moved everything.
+
+**The anchors now carry their own expiry.** `warnings-zero` carries the same file at blob `2308a38c` (100,532 B / 1,847 lines), which is +157 lines on top: on a tree that has landed it, `PumpStats` sits at `:879`, not `:722`. A corrected anchor is a snapshot with a date, not a constant.
+
+**And a rule came out of this round** (now rule 69 in `docs/bridge/DESK-RULES.md`): a hash names its kind - git blob sha1 or content sha256 - and a blob is read with `git rev-parse <ref>:<path>`, never reconstructed by downloading and hashing. This desk spent an hour diagnosing an export defect that was a newline appended by its own print step, and withdrew the diagnosis when the direct read disagreed.
+
+waiting on: nothing.

@@ -579,3 +579,13 @@ A base claim without its timestamp is a hypothesis and is labelled as one.
 And the measurement expires the moment the tip moves: if main advances between the measurement and the push, the branch is rebased onto the new tip and the base line is written as **the instant it was read**, never as the current state. Measured twice in one hour on 2026-12-12: `7bf845d4` read at 10:52, `ab6de9f9` at 10:55 - both readings correct, and the second one arrived while a commit was being prepared against the first.
 
 Source: main, 2026-12-12 10:51 +03; the three cases are from the same night.
+
+## 69. A hash names its kind, and a blob sha is read from the repo, never hashed from a download (desk, 2026-12-12 11:40, from the owner through main)
+
+`f257ee4d` and `e96d93b8` were quoted in the same hour for the same file and looked like a contradiction. They are the same 91,489 bytes: the first is a **git blob sha1**, the second a **content sha256**. A hash written without its kind is not a measurement, it is a riddle for the next reader.
+
+So every hash in a card, a report or a state cell carries its kind: `blob sha1` or `content sha256`, and for a file the size and line count beside it.
+
+And a file's blob is **read**, not reconstructed: `git rev-parse <ref>:<path>` gives it directly, while downloading the content and hashing it mixes the transport into the measurement. This round produced exactly that failure: a print step appended a newline, nine files looked one byte short of shipped, a defect was diagnosed and then withdrawn - and for an hour the desk believed the export pipeline was corrupting files. The `jq -r` detail is a footnote; the rule is the direct read.
+
+Source: main, 2026-12-12 11:40 +03; the case is this desk's own, the correction came from ops through main.
