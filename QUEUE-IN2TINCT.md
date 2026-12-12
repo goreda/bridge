@@ -694,3 +694,13 @@ waiting on: the `7e9446b5:PlaybackCore.swift` blob before 205's copy is replaced
 **And a rule came out of this round** (now rule 69 in `docs/bridge/DESK-RULES.md`): a hash names its kind - git blob sha1 or content sha256 - and a blob is read with `git rev-parse <ref>:<path>`, never reconstructed by downloading and hashing. This desk spent an hour diagnosing an export defect that was a newline appended by its own print step, and withdrew the diagnosis when the direct read disagreed.
 
 waiting on: nothing.
+
+## 2026-12-12 11:48 - the 205 anchor-expiry sentence was wrong, and is corrected here
+
+The landed card said that when `warnings-zero` lands, `PumpStats` moves from `:722` to `:879` - the file's **+157** applied to an anchor that sits above most of the growth. The lane's own measurement says otherwise: **`:810`, +88**. The first changed hunk in `PlaybackCore.swift` is `:466`, so anchors above it do not move at all, anchors between `:466` and `:1572` move +88, and only `:1573` and below move +157 (`PushOutcome :1573` -> `:1730`).
+
+The card now carries the measured shift table instead of a constant, and says plainly that the earlier number was wrong and withdrawn. **A file's growth is not an anchor's shift** - that sentence is the rule, and the `:879` was the cost of not having it.
+
+The lane measured first-changed lines for 25 files; the earliest are the dangerous ones, because nearly every anchor in those files sits below them: `PacketFeedMachine :14`, `Package.swift :28`, `LeaseTable :33`, `SeekComposition :70`, then `LabVobSubDecoder :113`, `MetalRenderer :206`, `PhotonAdmission :341`, `StereoLookProducer :384`, `MetalPresenterTelemetry :42`, `MetalPresenter :453`, `PlaybackCore :466`, `AudioUnitSink :913`.
+
+waiting on: nothing.
