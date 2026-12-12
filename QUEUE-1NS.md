@@ -1901,3 +1901,17 @@ delivery tip; how it reaches his build is the vendor refresh, and that is not th
 
 **waiting on:** nothing from the labs; `docs/review/FLOW.tsv`, `DESK-RUNS` and this card land with the push the desk cannot make.
 
+
+## Round 387 (2026-12-13 02:32): card 319 cut - the same surface, the other half of the question
+
+**Cut: `1ns-319`** (`BACKLOG-1NS` rank 6, `PROP-sub-pos`), packet `packets/dia-20261213-0230/` - a delta of 26 added lines to the same `Sources/GorAVPlaybackCore/ObservationSurface.swift`, base sha256 `6f09dc5255f34143...`, 164 lines, one hunk at `@@ -43,6 +43,32 @@`. **Run before the cut** (rule 64): `ALL_CHECKS_PASS n=11`, rc 0; base red with `value of type 'ObservationStore' has no member 'subPosition'`.
+
+**Why this row and not rank 4 or 5:** ranks 2, 3 and 4 all hang on the typography export `packets/dia-20261210-1405/1ns-222/files/base-SubtitleTypography.swift` (sha256 `1712349e805c0c78...`, 188 lines) and that file carries scale and position bounds only - no border-size, no line-spacing, no letter-spacing field. Rank 4 would be held for the same reason as ranks 2 and 3, so it is not cut; the reason is written here rather than a card being cut to make a count.
+
+**318 and 319 do not collide, measured:** applying 318's delta and then 319's to the same base is clean and the combined file typechecks (215 lines). The two readers land in different regions (`:162` and `:43`).
+
+**in2 needs no cut this round:** the lane is cut to `in2-224`, with six cards `cut` and not yet returned (219-224) and three `open` (185-187) - nine against the eight-per-lab rule. `BACKLOG-IN2TINCT`'s ten ranked rows are consumed. Two ids were tried and dropped for this reason before anything was written: `in2-192` (packet plus `in2-192v2`) and `in2-200` (`packets/dia-20261212-1110/`) were already cut; both drafts were deleted, not committed.
+
+**Page:** 1ns `G1279` (10 open REQUEST) and in2 `H-0978` (0 open REQUEST), unchanged through the night; the in2 page failed to load on three separate 5-minute rounds and came back unchanged each time, and the direct-HTTP payload route is dead (401 on a fresh lease), so reads are measured in the browser DOM.
+
+**waiting on:** the push the desk cannot make - `1ns-318` and `1ns-319` are patches on `desk/flow-549`, not on `origin/main`.
