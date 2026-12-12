@@ -709,3 +709,15 @@ Ops ran 292 v1: base red as predicted (`type 'CaptureStatsInterval' has no membe
 **Row written back (rank 26):** `CaptureHUDFeed`'s refusal carries the error and no faults, and nothing consumes the feed - the row is recorded as **blocked on a consumer**, not queued.
 
 **Cut-ready: nine after this cut** - B28 `metadata`, B29 `media-title`, B30 `width`, B31 `height`, rank 13 (refusal counters), rank 17 (volume), and the round-307 refill. The desk refills from the next export; it does not invent a tenth row.
+
+## Cut 2026-12-12 05:15 (round 358): the live-control fence, and the first card whose consumer is a hold
+
+**1ns-294 is cut** at `packets/dia-20261212-0515/` (`n=11`): `LiveControlActuator.qualified()` answers one `Bool` for eleven rules and both of its call sites record the same word, `hold("unqualified")` - so a config with a retention of 1.0 reads exactly like one the caller marked unqualified. The card adds `LiveControlConfigField`, `LiveControlConfigFault` and `configFaults(_:)`, `qualified()` becomes `configFaults(config).isEmpty`, and the two hold sites record the fault list.
+
+**One behaviour change is stated in the card rather than hidden:** the reason string becomes `"unqualified: <fault>; <fault>"`. The state, the decisions and every other reason string are unchanged. This is the first card tonight that changes a string a caller can read, and the card says so in its own section instead of leaving it to the diff.
+
+**Why this row and not B28 to B31:** the four ObservationSurface rows are readers with **no consumer anywhere in the closure** (measured at round 304 and re-measured since), and rule 50 forbids cutting them as fixes. `qualified()` has two consumers in its own file that record what it decides, which is the shape that produced 288, 289, 291, 292 and 293.
+
+**Row written back (rank 26):** `LiveControlActuator.observe` and `tick` record the reason but `diagnostics()` returns it as a bare `String?`; a typed reason would let a HUD print it without parsing. That is the reporter half and the next cut in this family.
+
+**Cut-ready: nine** - B28 `metadata`, B29 `media-title`, B30 `width`, B31 `height`, rank 13 (refusal counters), rank 17 (volume), rank 26 (the typed hold reason), and the round-307 refill.
