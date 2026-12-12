@@ -34,26 +34,72 @@ def packets():
                 out.add(os.path.basename(root))
     return out
 
+EVIDENCE_KEYS = re.compile(r'^\s*(toolchain|result|file):')
+
 def returned(cid):
+    """Returned states, and what separates them:
+       no        - returns/<id>/ does not exist
+       template  - the desk made a directory, wrote EVIDENCE.md, and the lab sent no bytes at all.
+                   An empty template is not a return; it is the desk's own form.
+       lab-fail  - the lab's bytes are there but the checker refuses the evidence format
+                   (e.g. 1ns-186 carries main.swift, Package.diff and SHA256SUMS and still fails
+                   on a missing `toolchain:` line). The bytes stand; the form does not.
+       yes       - the checker exits 0.
+    """
     d = os.path.join('returns', cid)
     if not os.path.isdir(d):
         return 'no'
+    payload = [f for f in os.listdir(d) if f != 'EVIDENCE.md']
+    ev = os.path.join(d, 'EVIDENCE.md')
+    if not os.path.exists(ev):
+        return 'lab-fail' if payload else 'no'
+    try:
+        txt = open(ev, encoding='utf-8', errors='replace').read()
+    except Exception:
+        txt = ''
+    has_keys = any(EVIDENCE_KEYS.match(line) for line in txt.splitlines())
+    if not has_keys and not payload:
+        return 'template'
     try:
         r = subprocess.run([sys.executable, 'tools/check-return-evidence.py', d],
                            capture_output=True, timeout=60)
-        return 'yes' if r.returncode == 0 else 'evidence fails'
+        return 'yes' if r.returncode == 0 else 'lab-fail'
     except Exception:
         return 'checker unavailable'
 
+CAP = 20  # dispatch cap = seat count per lab (2447 B2c)
+
+def seats_reported(lab):
+    """The lab's own `seats_busy_reported=N/20` line, latest one, with its date.
+    A lab report, labelled as one; never measured here."""
+    best = None
+    for path in ('INBOX-%s.md' % ('IN2TINCT' if lab == 'in2' else '1NS'),):
+        if not os.path.exists(path):
+            continue
+        for line in open(path, encoding='utf-8', errors='replace'):
+            m = re.search(r'seats_busy_reported=(\d+)\s*/\s*20', line)
+            if m:
+                best = m.group(1)
+    return '%s/20 (lab report)' % best if best else 'not reported'
+
 def workers(rows):
-    print('lab\topen cards\taccepted returns\tcard ids')
+    print('lab\topen_dispatched\topen_queue\taccepted returns\tseats_busy_reported')
     for lab in ('in2', '1ns'):
         mine = [r for r in rows if r[1] == lab]
         open_cards = [r for r in mine if r[4] != 'yes']
         ok = [r for r in mine if r[4] == 'yes']
-        print('%s\t%d\t%d\t%s' % (lab, len(open_cards), len(ok),
-                                    ', '.join(r[0] for r in open_cards)))
-    print('# seat occupancy per lab: not measurable from this repository')
+        sent = [r for r in open_cards if r[3] == 'yes']
+        unsent = [r for r in open_cards if r[3] != 'yes']
+        over = max(0, len(sent) - CAP)
+        # over the cap, the newest cuts are queue, not dispatch
+        queue = unsent + (sent[-over:] if over else [])
+        dispatched = sent[:len(sent) - over] if over else sent
+        print('%s\t%d\t%d\t%d\t%s' % (lab, len(dispatched), len(queue), len(ok), seats_reported(lab)))
+        print('   dispatched: %s' % (', '.join(r[0] for r in dispatched) or '-'))
+        print('   queue:      %s' % (', '.join(r[0] for r in queue) or '-'))
+    print('# open_dispatched is measured (a packet exists and the card is open).')
+    print('# the cap is %d per lab: anything past it is queue, listed by newest cut first.' % CAP)
+    print("# seats_busy_reported is the lab's own line, labelled; it is never measured here.")
 
 def main():
     have_packet = packets()

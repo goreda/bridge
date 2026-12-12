@@ -85,3 +85,28 @@ What arrived: the owner's WhatsApp message at 2026-12-11 13:17:48 +03, carrying 
 Where they landed: `goreda/instinct` `main`, `docs/review/SYSTEM-DESIGN-1ns.md` (8,010 B, sha256 `236022df6caa2f084cbbd2e338912d0fbb029cd5d889b2b890f71096cf223d9d`) and `docs/review/SYSTEM-DESIGN-in2.md` (7,446 B, sha256 `082aef6f7098b68843f1299cafc592fff0a912f7f65d75aee940bef92b3443b7`), one commit, `5bc497ac60`.
 
 This entry is a record of the leg, not of the designs: no design text is quoted here and none is summarised. The design bytes are in the private repository, which is the only place they are held.
+
+## 2026-12-12 14:46 - architect 2447 B2/B3: three rules for the return line, and the numbers behind them
+
+**(a) No seat opens `returns/<id>/` before the lab's bytes arrive.** An empty template is not a return and is
+not a placeholder for one. The case that produced the rule: `bcfa0815` (dispatch 331, 2026-12-12 00:32) wrote
+`returns/in2-185|186|187/EVIDENCE.md` - 11-line templates - with the message "three returns with evidence",
+and the repository's own checker answers `RETURN_EVIDENCE_FAIL in2-185 no toolchain line`, rc=1, for all
+three. It belongs in `FAILURE-PATTERNS` as the next R case.
+
+**(b) The 33 "evidence fails" rows in `docs/review/FLOW.tsv` are two different things, and are now split by
+measurement.** Each row's `returns/<id>/` was read: **3 are `template`** (in2-185, in2-186, in2-187 - a
+directory holding one empty `EVIDENCE.md` and nothing else) and **30 are `lab-fail`** (the lab's files are
+there - 2 to 17 files per card, REPORTs, logs, sources - but no `EVIDENCE.md` carrying the three lines). No
+row was deleted and no column was added. For a `lab-fail` card the lab gets the checker's own three lines
+back verbatim (`toolchain:`, `result:`, `file:`) so it can fill them in retroactively.
+
+**(c) Dispatch ceiling: at most 20 open dispatched cards per lab.** The desk can count *placed* and *pulled*
+from `docs/CROUPIER.tsv` today: **in2 239 placed / 188 pulled / 51 not pulled**, **1ns 344 placed / 266
+pulled / 78 not pulled**. Those are lifetime counts, not the open set: the open set lives in the queue files,
+and joining the two is the next step rather than a number this line invents. A card with no return **24
+hours** after its cut gets one status line in the lab's INBOX: `running`, `blocked:<reason>` or
+`not-started`.
+
+**(B3) Seats.** Every lab sends `seats_busy_reported=N/20` with each return or status line. It is a lab
+report, not a desk measurement, and is labelled as such wherever it is recorded.
