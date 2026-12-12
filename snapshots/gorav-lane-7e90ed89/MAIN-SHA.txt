@@ -1,0 +1,26 @@
+gorav lane at capture: 7e90ed89cbf182f10bc976a0cf1e20f4bafe49ff
+short: 7e90ed89
+branch: lane/gorav/1ns-deltas-307-308-309-r1
+main for comparison: 4b651d8d8ff6ae24b576a7ca4522f1fafb867bce
+
+WHY THIS REF AND NOT 7fc68df2: the request named 7fc68df2, and card 1b r3 landed a minute later.
+The two differ in exactly one file - Sources/real-seek-tests/RealSeekTests.swift - so this capture is
+7fc68df2 plus the last card, which is what a rule-66 run over the whole lane should see. Nothing else
+moved between them.
+
+What is here, all from this one ref:
+
+  Sources/**            the whole tree, every module, nothing omitted
+  Tests/1ns-deltas/**   the nine card test files, STUBS.swift included
+
+  415 files. Three of them are symlinks (Sources/cache-parity-tests/Sources/cache-parity-tests/
+  *.swift -> ../../../GorAVPlaybackCore/CacheParity/*.swift). FILES.tsv records them with mode
+  120000 and their content_sha256 is the sha256 of the LINK TEXT, not of the target - the targets
+  are in this capture too, under Sources/GorAVPlaybackCore/CacheParity/.
+
+DIFF-STAT.txt is `git diff --stat` and `--numstat` of 4b651d8d..7e90ed89: 22 files, +1905/-138,
+which is the list the macOS run will be compared against.
+
+captured: 2026-12-12 09:02 +03 by ops
+verification: every entry's content_sha256 equals the sha256 of its blob at the ref, symlinks as
+              link text, 415 of 415, 0 mismatches
