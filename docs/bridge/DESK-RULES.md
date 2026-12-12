@@ -816,3 +816,41 @@ Measured today at `goreda/gorav` @ `7e9446b5`, four fields each: `MetalPresenter
 sha256 `a2adba08...` / blob `3477b7f5...`; `PhotonGrainRuntime.swift` 194 / `37ee77bd...` / `864ecb15...`;
 `LiveControlActuator.swift` 264 / `aeb444e8...` / `34d645a7...`; `LookParameters.swift` 355 / `466f5f0f...` /
 `7dc5ab3c...`; `PhotonPresenterProducer.swift` 151 / `aba35db3...` / `535bad14...`.
+
+## 79. A count is never taken from a truncated output
+
+A `head`, a `tail`, a `LIMIT`, a pager or a terminal cut is a window, not a total. A window that ends
+mid-list still prints a number of lines, and that number looks exactly like a count. Two counts written
+on 2026-12-12 came out of that window and both were wrong: "14 returns carry `RUN-PROVEN`" was a
+`grep -rl ... | head -20` whose truncation was reported as a total (the measured number is 18 card
+directories), and "none of the 29 never-run rows carries `RUN-PROVEN`" was a scan that never looked at
+`DESK-NOTE.txt` (nine of them did).
+
+1. **A truncated command is never the source of a number.** Count with `wc -l`, `grep -c`, a script that
+   prints `len(...)`, or not at all. If a listing is truncated, the count is `unknown`, and that word goes
+   in the sentence.
+2. **Say how the number was produced.** "18, `grep -rl 'RUN-PROVEN' returns/ | wc -l`" can be re-run and
+   checked. "18" cannot.
+3. **A count that decides a label is re-derived from the whole set, not from the sample that fit on the
+   screen.** The label and the count fall together; when the count is a window, the label is a guess.
+4. **The same rule applies to a search, not only to a listing.** A scan that misses one file type
+   (`DESK-NOTE.txt` here) is a window too, and it fails the same way: it returns a confident zero.
+
+## 80. Aliveness is measured at the file the thing writes to
+
+"Is it still running" is not answered by looking at one file, a todo, or a counter you remember. A
+working process that stopped writing where you are looking is indistinguishable from a dead one, and
+the two need opposite responses. On 2026-12-12 the desk read as silent for five hours because the todo
+carried no update; the work was in the repository the whole time.
+
+1. **Name the file before you judge the liveness.** The queue's round header, the bridge log, the
+   inbox, the ledger - a thing is alive at the file it writes, and quiet elsewhere proves nothing.
+2. **A counter that exists in two places is two counters.** `QUEUE-1NS.md`'s `## Round N` and the
+   `bridge log N` in commit subjects are not one series: on 2026-12-12 the queue was at 385 and the
+   bridge-log label at 329, and only four commits carried a bridge-log number at all. Pick the one
+   that is a record (dated, one per round, stable id) and say which one it is.
+3. **Read the format, not the format you expected.** Thirteen of `QUEUE-1NS.md`'s round headers are
+   written `## Round N (date):` and a hundred and one `## Round N, date +03:`. A pattern that matches
+   one of the two reports the other as absent - and reports a maximum that is not the maximum.
+4. **Say which clock.** A commit timestamp is wall clock at commit time; a process's elapsed time is
+   not. "Nothing for five hours" needs the clock named beside it.
