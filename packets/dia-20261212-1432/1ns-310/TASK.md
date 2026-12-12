@@ -2,8 +2,8 @@
 
 Block dia-20261212-1432. Module: `GorAVPlaybackCore` (`HUDStateModel.swift`) and the `hud-state-tests`
 runner. Size M1. Base pin: `goreda/gorav` main as read 2026-12-12 14:31 +03 - `Sources/GorAVPlaybackCore/HUDStateModel.swift`
-**767 lines**, `Sources/hud-state-tests/main.swift` **151 lines**, `Sources/hud-state-tests/hud-vectors.json`
-**53,334 B** (the extractor that produced the desk's copies appends one newline, so no blob or file digest
+**766 lines** (40,630 B; 766 newlines, ends with one - lines = newlines + 0), `Sources/hud-state-tests/main.swift` **150 lines** (7,039 B; 150 newlines, ends with one), `Sources/hud-state-tests/hud-vectors.json`
+**53,333 B** (1,230 newlines, no trailing newline - 1,231 lines by the same rule) (the extractor that produced the desk's copies appends one newline, so no blob or file digest
 is claimed here; the line counts and sizes are the desk's measurement).
 
 Provenance: architect block 2446 B5 - "HUD reference tests, 8 of 19 red before and after in2-215: one card
