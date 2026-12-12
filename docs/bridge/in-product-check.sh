@@ -15,7 +15,10 @@
 # Example:
 #   sh docs/bridge/in-product-check.sh in2-217:Sources/GorAVPlaybackCore/DisplaySize.swift:new
 #
-# Exit 0 when every new-file row is present, 1 when any is missing, 2 when the probe cannot answer.
+# Exit 0 when every new-file row is present, 1 when any is missing, 2 when the probe cannot answer,
+# 3 when the CALLER left out the kind. 2 and 3 are different classes and must not share a code:
+# 2 is the state of the world (no CLI, no network), 3 is a mistake in the invocation. A caller that
+# cannot tell them apart retries the wrong one.
 set -e
 # A probe that cannot reach the product repo must not print MISSING: "I could not ask" and "it is not
 # there" are different answers, and the whole point of this column is that they stop being confused.
@@ -35,7 +38,7 @@ for spec in "$@"; do
     path=${rest%:*}
     case "$kind" in
         new|edit) ;;
-        *) echo "UNSPECIFIED  $card  $path  - say :new or :edit; the column cannot be answered without it" >&2; exit 2 ;;
+        *) echo "UNSPECIFIED  $card  $path  - say :new or :edit; the column cannot be answered without it" >&2; exit 3 ;;
     esac
     if tools github get-file-content --owner goreda --repo gorav --path "$path" --json >/dev/null 2>&1; then
         if [ "$kind" = "edit" ]; then

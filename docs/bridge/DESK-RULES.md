@@ -680,3 +680,12 @@ control (`goreda/gorav` `Package.swift`) first, so a probe that cannot reach the
 
 Measured today, three new-file cards, all `missing`: `in2-217:DisplaySize.swift`,
 `in2-207:VideoParams.swift`, `in2-214:LabMusicModeBinding.swift`. That is what `in-product = 0` means.
+
+**A row name does not identify a table.** `QUEUE-IN2TINCT.md` holds six tables whose rows begin
+`| in2-... |`, and the one at line 417 has a `Packet` column where a path in cell 5 is correct. Counting
+"rows with a path in cell 5" across the file therefore mixes two meanings: a reader did exactly that on
+2026-12-12 and reported three malformed rows that were the other table's packet paths, while a hand
+count of the same file said 32 rows and 17 blanks where the machine count says 32 and 29. Both readers
+were looking at real lines. `docs/bridge/queue-shape-check.py` scopes by header, validates 5 cells and
+cell 5 in {blank, `missing`, `present`}, and prints every other table that has `in2-` rows with the
+meaning of its 5th column, so the difference is answered by the tool instead of re-argued.
