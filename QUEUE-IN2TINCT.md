@@ -28,6 +28,9 @@ Read 2026-12-12 10:52 +03 from this file's own latest `Card state` line and the 
 | in2-193 | `open` | cut round 291, `packets/dia-20261211-1513/in2-193/TASK.md`; lab reports it returned (round 459), no `returns/in2-193` |
 | in2-194 | `open` | cut round 291, `packets/dia-20261211-1513/in2-194/TASK.md`; lab reports it returned (round 459), no `returns/in2-194` |
 
+Every path in the `evidence` column was checked with `git cat-file -e` at 2026-12-12 10:55 +03: 12 of 12 present, and the five absence claims (`returns/1ns-278`, `returns/1ns-279`, `returns/in2-188`, `returns/in2-191`, `returns/in2-194`) confirmed absent. A path that is not in the tree would make this column worse than prose.
+
+
 **Cut-ready behind these seven:** rows **195 to 200** (six), per round 279's `Card state` line; none of the seven open cards is a backlog row still waiting to be cut - every one already has a packet.
 
 **Why four of them read `open` while the lab says returned:** the lab reported 191, 192, 193 and 194 ready at 15:2x on 12-11, and two page reads inside the service window found zero occurrences of those ids in the 49.8 MB bundle (round 459). A return the desk cannot mirror is not evidence, so the state stays `open` and the claim is named in the evidence cell instead of being promoted to a state.
