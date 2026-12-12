@@ -2,15 +2,16 @@
 # Read from returns/<id>/ only; nothing was re-run. Class: A = count in a surviving machine output file;
 # A2 = count stated in the return text for checks the card ran itself, no output file shipped;
 # R = read-only review/audit/plan (the pass is a judgement; counts inside belong to the return it reads);
-# M = the return records NOT_RUN for its own checks and no pass (label not supported by the return);
-# B = pass claimed, no count, no surviving output; E = run output file present but empty.
+# no-pass-recorded = the return records NOT_RUN for its own checks and no pass at all (label not supported);
+# lab-fail-measured = the return records a measured FAIL; B = pass claimed, no count, no surviving output
+# (an empty 0-byte run log counts here: the measurement may be real, its output is not).
 # bucket: a = count recoverable, b = pass with no count and no output, c = judgement, - = no pass recorded.
 # count/claim is quoted from the source; an empty cell is a cell this read could not fill.
 id	lab	cut	class	bucket	source	count_or_claim	command	note
 1ns-1	1ns	2026-12-07	R	c	AUDIT.md:1			
 1ns-5	1ns	2026-12-07	R	c	REVIEW.md:1			
 1ns-8	1ns	2026-12-07	R	c	README.md:1			LEDGER evidence patch document; read-only, no code run
-1ns-9	1ns	2026-12-07	M	-				two check hosts shipped; file says the checks have not run
+1ns-9	1ns	2026-12-07	no-pass-recorded	-				two check hosts shipped; file says the checks have not run
 1ns-12	1ns	2026-12-07	B	b	README.md:1			patch -p1 --dry-run applies cleanly; no count, no output file
 1ns-13	1ns	2026-12-07	R	c	M1B-WIRING.md:1			
 1ns-15	1ns	2026-12-07	R	c	PORT-REVIEW.md:1			
@@ -39,7 +40,7 @@ id	lab	cut	class	bucket	source	count_or_claim	command	note
 1ns-52	1ns	2026-12-07	B	b	files/v7.1/README.md:1			corrected packages, hashes verified; "no measured number changed"
 1ns-54	1ns	2026-12-07	A	a	logs/ctest.log:13	100% tests passed, 0 tests failed out of 6		
 1ns-56	1ns	2026-12-07	A	a	logs/ctest.log:11	100% tests passed, 0 tests failed out of 7		
-1ns-58	1ns	2026-12-07	E	b	run.log,run_fine.log			run.log and run_fine.log exist but are 0 bytes
+1ns-58	1ns	2026-12-07	B	b	REPORT-1ns-58.md:1			run.log and run_fine.log exist but are 0 bytes: the measurement is real, the output that would show it is not there
 1ns-60	1ns	2026-12-07	R	c	REPORT-1ns-60.md:1			second-reader review; counts inside belong to the return it reads
 1ns-65	1ns	2026-12-07	A	a	EXECUTED-LOG.txt:5	CTEST rev8: 11/11 PASS (ctest_rev8.log; incl. new test_nonfinite: NaN/+Inf/-Inf x first/middle/last block x live/offline)		
 1ns-67	1ns	2026-12-07	A	a	EXECUTED-LOG.txt:3	BUILD+CTEST rev9: 12/12 PASS (incl. test_noalloc 1ns-54 counting test, test_block_carry). Fresh-extract package verify: SHA256SUMS OK, rebuild, 12/12.		
@@ -83,21 +84,21 @@ id	lab	cut	class	bucket	source	count_or_claim	command	note
 1ns-169	1ns	2026-12-07	A	a	EXECUTED-LOG-1ns-169.txt:2	EXECUTED: read card + returns/in2-16 (PollDiff.swift r2, main.swift, TEST-LOG.txt: 34 PASS + ALL PASS).		
 1ns-170	1ns	2026-12-07	A	a	EXECUTED-LOG-1ns-170.txt			
 1ns-171	1ns	2026-12-07	A	a	EXECUTED-LOG-1ns-171.txt			
-1ns-180	1ns	2026-12-07	M	-	README.md:1			
-1ns-181	1ns	2026-12-07	M	-	README.md:1			
-1ns-186	1ns	2026-12-07	M	-	README.md:1			
-1ns-187	1ns	2026-12-07	M	-	README.md:1			
-1ns-188	1ns	2026-12-07	M	-	README.md:1			
-1ns-189	1ns	2026-12-07	M	-	README.md:1			
-1ns-190	1ns	2026-12-07	M	-	README.md:1			
-1ns-191	1ns	2026-12-07	M	-	README.md:1			
-1ns-192	1ns	2026-12-07	M	-	README.md:1			
-1ns-193	1ns	2026-12-07	M	-	README.md:1			
-1ns-194	1ns	2026-12-07	M	-	README.md:1			
-1ns-195	1ns	2026-12-07	M	-	README.md:1			
-1ns-197	1ns	2026-12-07	M	-	README.md:1			
-1ns-198	1ns	2026-12-07	M	-	README.md:1			
-1ns-199	1ns	2026-12-07	M	-	README.md:1			
+1ns-180	1ns	2026-12-07	no-pass-recorded	-	README.md:1			the return records NOT_RUN for its own checks and no pass; the label is not supported by the return
+1ns-181	1ns	2026-12-07	no-pass-recorded	-	README.md:1			the return records NOT_RUN for its own checks and no pass; the label is not supported by the return
+1ns-186	1ns	2026-12-07	no-pass-recorded	-	README.md:1			the return records NOT_RUN for its own checks and no pass; the label is not supported by the return
+1ns-187	1ns	2026-12-07	no-pass-recorded	-	README.md:1			the return records NOT_RUN for its own checks and no pass; the label is not supported by the return
+1ns-188	1ns	2026-12-07	no-pass-recorded	-	README.md:1			the return records NOT_RUN for its own checks and no pass; the label is not supported by the return
+1ns-189	1ns	2026-12-07	no-pass-recorded	-	README.md:1			the return records NOT_RUN for its own checks and no pass; the label is not supported by the return
+1ns-190	1ns	2026-12-07	no-pass-recorded	-	README.md:1			the return records NOT_RUN for its own checks and no pass; the label is not supported by the return
+1ns-191	1ns	2026-12-07	no-pass-recorded	-	README.md:1			the return records NOT_RUN for its own checks and no pass; the label is not supported by the return
+1ns-192	1ns	2026-12-07	no-pass-recorded	-	README.md:1			the return records NOT_RUN for its own checks and no pass; the label is not supported by the return
+1ns-193	1ns	2026-12-07	no-pass-recorded	-	README.md:1			the return records NOT_RUN for its own checks and no pass; the label is not supported by the return
+1ns-194	1ns	2026-12-07	no-pass-recorded	-	README.md:1			the return records NOT_RUN for its own checks and no pass; the label is not supported by the return
+1ns-195	1ns	2026-12-07	no-pass-recorded	-	README.md:1			the return records NOT_RUN for its own checks and no pass; the label is not supported by the return
+1ns-197	1ns	2026-12-07	no-pass-recorded	-	README.md:1			the return records NOT_RUN for its own checks and no pass; the label is not supported by the return
+1ns-198	1ns	2026-12-07	no-pass-recorded	-	README.md:1			the return records NOT_RUN for its own checks and no pass; the label is not supported by the return
+1ns-199	1ns	2026-12-07	no-pass-recorded	-	README.md:1			the return records NOT_RUN for its own checks and no pass; the label is not supported by the return
 1ns-201	1ns	2026-12-10	A	a	HOST-RUN-201-REBASED.log:94	ALL_CHECKS_PASS		
 1ns-202	1ns	2026-12-10	A	a	HOST-RUN-20261210.log:39	ALL_CHECKS_PASS		
 1ns-203	1ns	2026-12-10	A	a	HOST-RUN-203-G1178.log:96	ALL_CHECKS_PASS		
@@ -106,13 +107,13 @@ id	lab	cut	class	bucket	source	count_or_claim	command	note
 1ns-206	1ns	2026-12-10	A	a	HOST-RUN-206-G1178.log:88	ALL_CHECKS_PASS		
 1ns-207	1ns	2026-12-10	A	a	HOST-RUN-20261210.log	12 per-check lines		
 1ns-208	1ns	2026-12-10	A	a	HOST-RUN-20261210.log:19	ALL_CHECKS_PASS		
-1ns-209	1ns	2026-12-10	M	-	1ns-209/README.md:1			
-1ns-210	1ns	2026-12-10	M	-	1ns-210/README.md:1			
-1ns-211	1ns	2026-12-10	M	-	1ns-211/README.md:1			
-1ns-212	1ns	2026-12-10	M	-	returns/1ns-212/README.md:1			
+1ns-209	1ns	2026-12-10	no-pass-recorded	-	1ns-209/README.md:1			the return records NOT_RUN for its own checks and no pass; the label is not supported by the return
+1ns-210	1ns	2026-12-10	no-pass-recorded	-	1ns-210/README.md:1			the return records NOT_RUN for its own checks and no pass; the label is not supported by the return
+1ns-211	1ns	2026-12-10	no-pass-recorded	-	1ns-211/README.md:1			the return records NOT_RUN for its own checks and no pass; the label is not supported by the return
+1ns-212	1ns	2026-12-10	no-pass-recorded	-	returns/1ns-212/README.md:1			the return records NOT_RUN for its own checks and no pass; the label is not supported by the return
 1ns-214	1ns	2026-12-10	A	a	EXECUTED-LOG-1ns-214-base.txt			
 1ns-215	1ns	2026-12-10	A	a	EXECUTED-LOG-1ns-215-base.txt			
-1ns-216	1ns	2026-12-10	M	-	1ns-216/README.md:1			construction only; run stays NOT_RUN (macOS)
+1ns-216	1ns	2026-12-10	no-pass-recorded	-	1ns-216/README.md:1			construction only; run stays NOT_RUN (macOS)
 1ns-219	1ns	2026-12-10	A	a	logs-v2/EXECUTED-LOG-1ns-219-v2.txt:5	result: compile rc=0, run rc=0, bare ALL_CHECKS_PASS with no n=, 39 PASS lines -> NOT COUNTED, run passed		
 1ns-220	1ns	2026-12-10	A	a	EXECUTED-LOG-1ns-220.txt:10	exit line: `ALL_CHECKS_PASS` (PASS lines 51, FAIL lines 0)		
 1ns-221	1ns	2026-12-10	A	a	EXECUTED-LOG-1ns-221.txt:10	exit line: `ALL_CHECKS_PASS` (PASS lines 0, FAIL lines 0)		
@@ -229,7 +230,7 @@ in2-147	in2	2026-12-07	A2	a	REPORT.md:13	REPORT.md:13 Harness (harness/): the ve
 in2-148	in2	2026-12-07	A2	a	REPORT.md:21	REPORT.md:21 - harness/adapter-main.swift: 31/31 PASS (LOG.txt). Bit-identical flatten/unflatten round-trips (mixed present and absent regions, absent yaw), mal		
 in2-149	in2	2026-12-07	A	a	logs/ass-duplicate-format-tests-AFTER.txt	19 per-check lines		
 in2-150	in2	2026-12-07	A	a	TEST-LOG.txt	27 per-check lines		
-in2-151	in2	2026-12-07	A2	a				TEST-LOG-1ns-180.txt carries TOTAL PASS 10 FAIL 1 (a FAIL line, not a clean pass)
+in2-151	in2	2026-12-07	lab-fail-measured	-	REPORT-r2.md:1			measured FAIL: TEST-LOG-1ns-180.txt:1 FAIL C5-reset-on-seek-zeroes, :2 TOTAL PASS 10 FAIL 1 - a recorded failure inside a card the desk reads as a pass
 in2-152	in2	2026-12-07	A	a	harness/TEST-LOG.txt	10 per-check lines		
 in2-159	in2	2026-12-07	A2	a				REPORT states the 4 new checks and the EXECUTED results
 in2-160	in2	2026-12-07	A2	a	REPORT.md:13	REPORT.md:13 - stale-pull-tests: TOTAL 7 fails 0 ALL PASS: zero on open; a source that seeks during its own pull is fenced (live == terminal seekStalePulls == 1		
