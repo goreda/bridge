@@ -753,3 +753,13 @@ Ops ran 292 v1: base red as predicted (`type 'CaptureStatsInterval' has no membe
 **A near-miss worth recording:** the first draft of `analyze` ran the bar scan before checking `isValid`. The base guards the config first for a reason - an invalid config may carry `sampleStride` below 1 and the scan must not run on it - so the guard was moved back to the top and the card's S2 proves it with `sampleStride: 0`.
 
 **Cut-ready: nine** - B28 `metadata`, B29 `media-title`, B30 `width`, B31 `height`, rank 13 (refusal counters), rank 17 (volume), rank 28 (the pump acts on the refusal), and the round-307 refill.
+
+## Cut 2026-12-12 06:22 (round 362b): the pump abstains, and uncertainty never becomes a full frame
+
+**1ns-298 is cut** at `packets/dia-20261212-0622/` (`n=11`), chained on 297. The pump counted every refused frame as one clear vote; this card makes a frame refused for any reason other than `.noBars` **abstain**: a visible `abstained` counter, no detection, no clear vote, and no disturbance to a pending run - exactly how a missing frame already behaves.
+
+**The second rule is the one that keeps the first from opening a hole.** Making a refused frame stop voting would let the vote pool dry out, and the desk does not answer that with a full frame: the pump **keeps the crop it already emitted**, and the card's S6 proves it by running ten dark frames after a stable crop and showing `emittedClears == 0` and no `.full`. Main's line, from the owner's own rules: uncertainty is not a full frame, it is standing still.
+
+**Why the card also refactors 297's tail:** the pump needs the reason and the suggestion from **one** analysis, so `detect`'s tail became an internal `suggestion(_:_:config:)` and `detect` delegates. Signature and behaviour unchanged.
+
+**Cut-ready: nine** - B28 `metadata`, B29 `media-title`, B30 `width`, B31 `height`, rank 13 (refusal counters), rank 17 (volume), rank 29 (the pump's counters are not surfaced anywhere), and the round-307 refill.
