@@ -1,0 +1,31 @@
+--- a/Sources/avsync-golden-tests/AVSyncGoldenChecker.swift
++++ b/Sources/avsync-golden-tests/AVSyncGoldenChecker.swift
+@@ -48,11 +48,25 @@
+ // Contract: flip=0 must be all-pass; shifting every `now` by +/- the named
+ // tolerance (1ms) is the negative control and must flip at least one
+ // boundary row each way.
+-guard CommandLine.arguments.count == 2 else {
+-    FileHandle.standardError.write("usage: avsync-golden-tests <goldens.json>\n".data(using: .utf8)!)
++// The fixture has one home and the resolver names it; an argument still wins when given.
++let avsyncGoldensPath: String
++if CommandLine.arguments.count > 1 {
++    avsyncGoldensPath = CommandLine.arguments[1]
++} else {
++    switch resolveAVSyncGoldens(repoRoot: FileManager.default.currentDirectoryPath) {
++    case .success(let resolution):
++        avsyncGoldensPath = resolution.path
++    case .failure(let refusal):
++        FileHandle.standardError.write("avsync-golden-tests: \(refusal)\n".data(using: .utf8)!)
++        exit(2)
++    }
++}
++// A fixture that cannot be read is an instrument error, not a verdict: refuse before any check runs,
++// so a wrong path can never print a product FAIL row.
++guard FileManager.default.isReadableFile(atPath: avsyncGoldensPath) else {
++    FileHandle.standardError.write("avsync-golden-tests: cannot read goldens at \(avsyncGoldensPath)\n".data(using: .utf8)!)
+     exit(2)
+ }
+-let avsyncGoldensPath = CommandLine.arguments[1]
+ let avsyncBase = runAVSyncGoldens(path: avsyncGoldensPath, flipMs: 0)
+ let avsyncPlus = runAVSyncGoldens(path: avsyncGoldensPath, flipMs: AVSYNC_TOLERANCE_MS)
+ let avsyncMinus = runAVSyncGoldens(path: avsyncGoldensPath, flipMs: -AVSYNC_TOLERANCE_MS)
