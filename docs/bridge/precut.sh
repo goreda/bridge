@@ -19,6 +19,8 @@ if grep -n ' $' QUEUE-IN2TINCT.md; then echo "FAIL: trailing whitespace above" >
 echo "== file names are free (rule 71)"
 if [ "$#" -gt 0 ]; then sh docs/bridge/precut-file-check.sh "$@" || fail=1; fi
 echo "== recorded / taken (rule 72)"
-sh docs/bridge/taken-check.sh || true
+# This one is a GATE, not a report: if the counter itself cannot run, the cut does not happen. It used to
+# end in `|| true`, which made the fourth gate a comment - the same mistake rule 75 names, one line down.
+sh docs/bridge/taken-check.sh || fail=1
 if [ "$fail" -ne 0 ]; then echo "PRECUT RED - do not cut" >&2; exit 1; fi
 echo "PRECUT GREEN"

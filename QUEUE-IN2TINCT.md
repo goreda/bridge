@@ -50,6 +50,7 @@ Read 2026-12-12 10:52 +03 from this file's own latest `Card state` line and the 
 | in2-219 | `cut` | cut 2026-12-12, `packets/dia-20261212-1300/in2-219/TASK.md`; no `returns/in2-219` | **`n=14`** desk run (claims 1-3); **`NOT_RUN (desk)`** covers **claim 4 only** - `GorAVMetalPresenter` is macOS; `precut-file-check.sh`: both names free | |
 | in2-220 | `cut` | cut 2026-12-12, `packets/dia-20261212-1306/in2-220/TASK.md`; no `returns/in2-220` | **`n=14`** desk run (claims 1-3); **`NOT_RUN (desk)`** covers **claim 4 only** - `hosttransform-tests` needs `GorAVAtomics`; presence-first by the owner's 13:04 correction | |
 | in2-221 | `cut` | cut 2026-12-12, `packets/dia-20261212-1324/in2-221/TASK.md`; no `returns/in2-221` | **`FAILURES 3/4`** on the base (red first, four checks); **`NOT_RUN`** covers the product test target (`GorAVAtomics`) and macOS, nothing else | |
+| in2-222 | `cut` | cut 2026-12-12, `packets/dia-20261212-1329/in2-222/TASK.md`; no `returns/in2-222` | **`FAILURES 3/4`** on the base (red first, four checks); **`NOT_RUN`** covers `live-control-tests` (`GorAVAtomics`) and macOS, nothing else | |
 
 **The last column is the only one that answers "is the fix in the product", and it is empty for most rows.**
 It asks one question: *is the file this card INTRODUCES in `goreda/gorav`?* Three cards introduce a new file,
@@ -998,3 +999,19 @@ are his 2026-09-30 values, and a constant carries a guess that looks measured.
 **Desk run:** `FAILURES 3/4` on the base, four checks, Linux Swift 6.0.3, the four shipped files compiled
 standalone. The product test target is `NOT_RUN` (`GorAVPlaybackCore` needs `GorAVAtomics`), and macOS is
 `NOT_RUN`; nothing else is.
+
+## 2026-12-12 13:30 - in2-222 issued: zero and nil are two different answers
+
+`LiveControlActuator.swift` answers `returned: 0` on all four hold paths (`:150`, `:162`, `:171`, `:213`)
+and `returned: nil` on every tick hold (`:225`-`:253`). The caller writes `returned` as the gamma, so an
+unqualified stream is told **"gamma is zero"** when the model means **"no proposal this call"** - which is
+what the owner saw as gamma stuck at 0 on an archive.org stream (2026-12-08).
+
+Measured today: **both** fixtures already say `null` and neither says `0` - the Lua reference (`16,459 B`,
+`null` x13, `0` x0) and the model vectors (`24,339 B`, `null` x13, `0` x0). So the twin disagrees with its
+authoritative source on the four sites, and `close(nil, 0)` in `live-control-tests/main.swift:56-63` is
+`false`, so nothing there hides it. Whether the replay already fails on these sites is `NOT_RUN` on the
+desk (`GorAVAtomics`).
+
+**Desk run:** `FAILURES 3/4`, compiled from the shipped actuator alone. Fixtures are not to be touched -
+they already say `null`, and a fixture edited to say `0` is a test weakened to match a defect.
