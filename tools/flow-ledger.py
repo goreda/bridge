@@ -67,10 +67,8 @@ def returned(cid):
     except Exception:
         return 'checker unavailable'
 
-CAP = 20  # dispatch cap = seat count per lab (2447 B2c)
-
 def seats_reported(lab):
-    """The lab's own `seats_busy_reported=N/20` line, latest one, with its date.
+    """The lab's own `seats_busy_reported=N/20` line, latest one.
     A lab report, labelled as one; never measured here."""
     best = None
     for path in ('INBOX-%s.md' % ('IN2TINCT' if lab == 'in2' else '1NS'),):
@@ -83,45 +81,22 @@ def seats_reported(lab):
     return '%s/20 (lab report)' % best if best else 'not reported'
 
 def workers(rows):
-    print('lab\topen_dispatched\topen_queue\taccepted returns\tseats_busy_reported')
+    """No dispatch column is derived here. `pulled_at` in docs/CROUPIER.tsv is one bulk
+    pull - 429 TASK.md rows share 2026-12-12T14:34:12+03:00 - so it cannot separate
+    "handed to a lab" from "swept in by the migration". Dispatch is therefore unknown
+    until the croupier records a per-card dispatch event; the cap of 20 cannot be
+    computed, and a number that looks like it was computed would be an assumption."""
+    print('lab\topen cards\topen with packet\tdispatch\taccepted returns\tseats_busy_reported')
     for lab in ('in2', '1ns'):
         mine = [r for r in rows if r[1] == lab]
         open_cards = [r for r in mine if r[4] != 'yes']
         ok = [r for r in mine if r[4] == 'yes']
-        sent = [r for r in open_cards if r[3] == 'yes']
-        unsent = [r for r in open_cards if r[3] != 'yes']
-        over = max(0, len(sent) - CAP)
-        # over the cap, the newest cuts are queue, not dispatch
-        queue = unsent + (sent[-over:] if over else [])
-        dispatched = sent[:len(sent) - over] if over else sent
-        print('%s\t%d\t%d\t%d\t%s' % (lab, len(dispatched), len(queue), len(ok), seats_reported(lab)))
-        print('   dispatched: %s' % (', '.join(r[0] for r in dispatched) or '-'))
-        print('   queue:      %s' % (', '.join(r[0] for r in queue) or '-'))
-    print('# open_dispatched is measured (a packet exists and the card is open).')
-    print('# the cap is %d per lab: anything past it is queue, listed by newest cut first.' % CAP)
-    print("# seats_busy_reported is the lab's own line, labelled; it is never measured here.")
-
-def ceiling(rows):
-    """docs/review/DISPATCH-CEILING.tsv - the dispatch cap answered without touching a
-    FLOW column (2446: no column changes). One row per lab.
-    open_dispatched is measured: the card is open and a packet exists for it.
-    Past CAP the newest cuts are queue, not dispatch, and they are named here."""
-    out = ['lab\topen_dispatched\topen_queue\tcap\tseats_busy_reported\tdispatched_ids\tqueue_ids']
-    for lab in ('in2', '1ns'):
-        mine = [r for r in rows if r[1] == lab]
-        open_cards = [r for r in mine if r[4] != 'yes']
-        sent = [r for r in open_cards if r[3] == 'yes']
-        unsent = [r for r in open_cards if r[3] != 'yes']
-        over = max(0, len(sent) - CAP)
-        queue = unsent + (sent[-over:] if over else [])
-        dispatched = sent[:len(sent) - over] if over else sent
-        out.append('\t'.join([lab, str(len(dispatched)), str(len(queue)), str(CAP),
-                              seats_reported(lab),
-                              ','.join(r[0] for r in dispatched) or '-',
-                              ','.join(r[0] for r in queue) or '-']))
-    open('docs/review/DISPATCH-CEILING.tsv', 'w', encoding='utf-8').write('\n'.join(out) + '\n')
-    print('rows:', len(out) - 1)
-
+        with_packet = [r for r in open_cards if r[3] == 'yes']
+        print('%s\t%d\t%d\tunknown (no dispatch event)\t%d\t%s'
+              % (lab, len(open_cards), len(with_packet), len(ok), seats_reported(lab)))
+    print('# open with packet is measured: a TASK.md exists for the card. It is not dispatch.')
+    print('# dispatch and the 20-seat cap need a per-card dispatch event from the croupier.')
+    print("# seats_busy_reported is the lab's own line, labelled; never measured here.")
 
 def main():
     have_packet = packets()
@@ -160,9 +135,6 @@ def main():
     rows.sort(key=lambda r: (r[1], int(r[0].split('-')[1])))
     if '--workers' in sys.argv:
         workers(rows)
-        return
-    if '--ceiling' in sys.argv:
-        ceiling(rows)
         return
     with open('docs/review/FLOW.tsv', 'w', encoding='utf-8') as f:
         f.write('id\tlab\tcut\tsent\treturned\tsecond-read\tmerged\tin_owner_build\n')
