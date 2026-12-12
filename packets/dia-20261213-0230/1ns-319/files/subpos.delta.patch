@@ -1,0 +1,37 @@
+diff --git a/Sources/GorAVPlaybackCore/ObservationSurface.swift b/Sources/GorAVPlaybackCore/ObservationSurface.swift
+index 9cd5426..ca7229a 100644
+--- a/Sources/GorAVPlaybackCore/ObservationSurface.swift
++++ b/Sources/GorAVPlaybackCore/ObservationSurface.swift
+@@ -43,6 +43,32 @@ public enum ObservationProperty: String, CaseIterable, Sendable {
+     case mute = "mute"
+     case sid = "sid"
+     case secondarySid = "secondary-sid"
++    /// mpv sub-pos: the cue position as a percentage of the screen height.
++    case subPos = "sub-pos"
++}
++
++/// sub-pos (PROP-sub-pos): the cue position as its own reading, so a caller
++/// can tell "the property has no value" from "the position is zero" - the two
++/// answers a bare `ObservationValue` forces every caller to re-decide.
++public enum SubPositionReading: Equatable, Sendable {
++    /// A published position, in mpv's percent-of-screen-height units.
++    case value(Double)
++    /// The property was never published (or was published as `.none`).
++    case unavailable
++    /// The property was published as something other than a double; the
++    /// wrong-typed value is carried, never converted and never read as zero.
++    case notADouble(ObservationValue)
++}
++
++extension ObservationStore {
++    /// Read `sub-pos` as a typed position. Pure: one store read, no default.
++    public func subPosition() -> SubPositionReading {
++        switch read(.subPos) {
++        case .none: return .unavailable
++        case .double(let position): return .value(position)
++        case .int, .bool, .string, .stringDict: return .notADouble(read(.subPos))
++        }
++    }
+ }
+ 
+ public struct ObservationChange: Equatable, Sendable {
