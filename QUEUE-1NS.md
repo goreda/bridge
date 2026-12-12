@@ -1744,3 +1744,7 @@ A base is read from the landed tip of the product repo, never from an export who
 ## Round 384 (2026-12-12 08:07): 306, 307 and 308 re-cut as deltas
 
 All three are re-cut against `snapshots/main-bytes/gorav-4b651d8d-modules/` (bridge `c2629c5d`): `PlaybackCore.swift` `base=f257ee4d lines=1690`, `PhotonAdmission.swift` `base=ad4d4137 lines=434`. Each delta is one hunk, every removed line is a line of the base, and `patch -p1 --dry-run` is clean on a tree holding that base. The whole-file cuts stay as record; the deltas are what installs.
+
+## Round 385 (2026-12-12 08:09): card 309 delta, the dark-fraction measurement names its refusal
+
+**Cut:** `1ns-309-delta` (`n=10`): `StereoLookProducer.darkFraction` answers `nil` for eight conditions - zero width/height/stride, an overflowing row size, a stride smaller than one row, an overflowing offset or frame size, and a short buffer - and "cannot measure" is not "not dark". Delta against `base=bba6e10d lines=417`: 2 hunks, 11 removed (all base lines), 62 added, applies to the base to a byte-identical result.
