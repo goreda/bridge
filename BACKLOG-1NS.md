@@ -697,3 +697,15 @@ Ops ran 292 v1: base red as predicted (`type 'CaptureStatsInterval' has no membe
 **The lesson written into the card:** a check can look like it exercises a rule and not, because the arithmetic under it cannot represent the difference. The card now carries the failed run, the measured reason and the corrected pair above its Base section, so the next reader sees why the check changed and that the mapping did not.
 
 **Cut-ready stays ten:** the v2 cut consumes the same row; rank 25 (the HUD's refusal carries no fault) is still the next one.
+
+## Cut 2026-12-12 05:00 (round 357): the yt-dlp presence reading, and the enum print's blind spot found by it
+
+**Rank 25 was not cut as written.** `CaptureHUDFeed` has **no consumer outside its own file** (`rg` over the 143-file closure returns no other reference), so a card that taught it to carry `CaptureIntervalFault` would have been a reader with no caller - rule 50 - and the row is dropped from the cut-ready list instead of being cut as a file. The measured note is the point: a refusal the desk already knows how to name is worthless until something prints it, and nothing in this export prints the HUD feed.
+
+**1ns-293 is cut** at `packets/dia-20261212-0500/` (`n=11`): `LabYtdlp.has` answers `false` for four different reasons and its four in-file consumers (`video`, `auds`, `muxed`, `vonly`) are the format selection itself. The card adds `LabYtdlpPresence` and `presence(_:_:)`, and `has` becomes the boolean that asks the reading, so the selection behaves identically and the reason is now nameable.
+
+**The print caught its own second blind spot, and this time it was a green that meant nothing.** `check-enum-switches.py` printed `ENUM_SWITCH_OK` for 293's patched file - with `enums=1`, although the file has three enums - because `case missing, null, emptyString, noneToken, present` is a **multi-case line** and the case regex read none of it. The red proof (delete one arm) passed for the same reason. The print now parses every name on a case line, splits payloads only at depth 0 so `case kind(String, String)` is one case, and excludes nested types from an outer enum's scope. **Its counts changed with the fix** - 233v2 reads base `2/8` and patched `3/10` where the old print said `3/11` and `4/14`, because the old numbers included a phantom enum built from a nested type's case lines. Verdicts are unchanged, the red proof fires, and the numbers ops was given for 233v2 are the old print's, not the product's.
+
+**Row written back (rank 26):** `CaptureHUDFeed`'s refusal carries the error and no faults, and nothing consumes the feed - the row is recorded as **blocked on a consumer**, not queued.
+
+**Cut-ready: nine after this cut** - B28 `metadata`, B29 `media-title`, B30 `width`, B31 `height`, rank 13 (refusal counters), rank 17 (volume), and the round-307 refill. The desk refills from the next export; it does not invent a tenth row.

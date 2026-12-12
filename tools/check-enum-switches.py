@@ -21,16 +21,45 @@ import re
 import sys
 
 ENUM = re.compile(r"^\s*(?:public\s+)?enum\s+(\w+)[^\{]*\{", re.M)
-CASE = re.compile(r"^\s*case\s+(\w+)(?:\s*\(|\s*$|\s*=)", re.M)
 SWITCH = re.compile(r"switch\s+[^\{]+\{", re.M)
-# A `case` line may name several patterns at once (`.a, .b(let x):`); every one of them
-# is an arm. Reading only the first was a false FAIL, not a card defect (2026-12-12, 291).
-CASE_LINE = re.compile(r"^\s*case\s+([^:\n]+):", re.M)
-PATTERN = re.compile(r"\.(\w+)")
-def arms_of(body):
+# A `case` line may name several cases at once, and a payload may itself contain a comma
+# (`case kind(String, String)`), so the line is split only at depth 0. Reading just the
+# first name was a false FAIL (291); reading none of them on a multi-case line was a
+# silent skip (293).
+CASE_LINE = re.compile(r"^\s*case\s+([^:\n=]+?)(?:\s*=.*)?$", re.M)
+ARM_PATTERN = re.compile(r"\.(\w+)")
+
+
+def split_top(line):
+    parts, depth, cur = [], 0, ""
+    for ch in line:
+        if ch in "([<":
+            depth += 1
+        elif ch in ")]>":
+            depth -= 1
+        if ch == "," and depth == 0:
+            parts.append(cur)
+            cur = ""
+        else:
+            cur += ch
+    parts.append(cur)
+    return parts
+
+
+def cases_of(body):
     found = set()
     for line in CASE_LINE.findall(body):
-        found.update(PATTERN.findall(line))
+        for part in split_top(line):
+            m = re.match(r"\s*(\w+)", part)
+            if m:
+                found.add(m.group(1))
+    return found
+
+
+def arms_of(body):
+    found = set()
+    for line in re.findall(r"(?:^|[{;])\s*case\s+([^:\n]+):", body, re.M):
+        found.update(ARM_PATTERN.findall(line))
     return found
 
 
@@ -42,37 +71,44 @@ def block(text, start):
         elif text[i] == "}":
             depth -= 1
             if depth == 0:
-                return text[start:i + 1]
-    return text[start:]
+                return text[start:i + 1], i
+    return text[start:], len(text)
+
+
+NESTED = re.compile(r"\b(?:enum|struct|class|actor|protocol|extension)\s+\w+[^\{]*\{")
+
+
+def nested_ranges(body):
+    ranges = []
+    for m in NESTED.finditer(body):
+        _, end = block(body, body.index("{", m.start()))
+        ranges.append((m.start(), end))
+    return ranges
 
 
 def main(argv):
     bad = 0
     for path in argv:
         src = open(path, encoding="utf-8", errors="replace").read()
-        lines = src.splitlines()
         enums = 0
         total_cases = 0
         fails = []
         for m in ENUM.finditer(src):
             name = m.group(1)
-            body = block(src, src.index("{", m.start()))
-            cases = set(CASE.findall(body))
+            body, _ = block(src, src.index("{", m.start()))
+            nested = nested_ranges(body)
+            outer = "".join(ch if not any(a <= i <= b for a, b in nested) else " "
+                            for i, ch in enumerate(body))
+            cases = cases_of(outer)
             if not cases:
                 continue
             enums += 1
             total_cases += len(cases)
-            # Only switches INSIDE the enum's own body count: those are the
-            # `switch self` sites (description, custom comparators) where the case
-            # set is known to be this enum's. A switch elsewhere over a value of
-            # this type is out of this print's scope, and the doc says so.
-            offset = src.index(body)
-            for s in SWITCH.finditer(body):
-                sbody = block(body, body.index("{", s.start()))
-                arms = arms_of(sbody)
-                missing = cases - arms
+            for s in SWITCH.finditer(outer):
+                sbody, _ = block(outer, outer.index("{", s.start()))
+                missing = cases - arms_of(sbody)
                 if missing:
-                    line = src[:offset + s.start()].count("\n") + 1
+                    line = src[:m.start()].count("\n") + outer[:s.start()].count("\n") + 1
                     for c in sorted(missing):
                         fails.append(f"{name} missing {c} in a switch at line {line}")
         if fails:
