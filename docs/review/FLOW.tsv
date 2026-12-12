@@ -306,6 +306,7 @@ gorav-kit-01	1ns	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot 
 1ns-313	1ns	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no	2026-12-12T14:34:35+03:00
 1ns-314	1ns	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no	2026-12-12T14:34:35+03:00
 1ns-317	1ns	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no	2026-12-12T14:55:39+03:00
+1ns-318	1ns	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no	not dispatched
 in2-1	in2	source missing	no	lab-pass-no-count	not measured	goreda/gorav 34caf4db2e35 2026-12-06	unknown (CI cannot read the owner's home)	yes	not dispatched
 in2-2	in2	source missing	no	lab-pass-no-count	not measured	goreda/gorav 48ebddcd16cf 2026-12-06	unknown (CI cannot read the owner's home)	yes	not dispatched
 in2-3	in2	source missing	no	lab-pass-no-count	not measured	goreda/gorav f6b7647d7c45 2026-12-06	unknown (CI cannot read the owner's home)	yes	not dispatched

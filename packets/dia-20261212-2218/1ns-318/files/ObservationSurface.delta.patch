@@ -1,0 +1,31 @@
+--- a/Sources/GorAVPlaybackCore/ObservationSurface.swift
++++ b/Sources/GorAVPlaybackCore/ObservationSurface.swift
+@@ -162,3 +162,28 @@
+         return observers.count
+     }
+ }
++
++/// A bool property read as a typed reading, so "no answer" and "no" cannot be
++/// confused: `.unavailable` is a property nobody published, `.value(false)` is
++/// a real false, and a property published as some other type is refused by name
++/// instead of collapsing to `.none`.
++public enum BoolReading: Equatable, Sendable {
++    case value(Bool)
++    case unavailable
++    case notABool(ObservationValue)
++}
++
++public extension ObservationStore {
++    /// Read a bool property with its type preserved.
++    func boolReading(_ property: ObservationProperty) -> BoolReading {
++        switch read(property) {
++        case .none: return .unavailable
++        case .bool(let flag): return .value(flag)
++        case let other: return .notABool(other)
++        }
++    }
++
++    /// `eof-reached` as a typed reading: false means "not at the end", which is
++    /// a different answer from "the property has no value".
++    func eofReached() -> BoolReading { boolReading(.eofReached) }
++}
