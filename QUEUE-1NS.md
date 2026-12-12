@@ -1,5 +1,14 @@
 # QUEUE-1NS (rewritten under block dia-20261210-0045 B3, 2026-12-10 00:45; formerly QUEUE-1NSTINCT)
 
+**Terfi yolu (olculdu, 2026-12-12 15:26):** kart -> `goreda/gorav` main (merge queue) -> vendor refresh -> sahibin
+build'i. **Masa push edemiyor:** `goreda/gorav` private ve `git clone` `could not read Username ... terminal
+prompts disabled` donuyor - commit edecek checkout yok, push edecek kimlik yok; merge queue masa nin yuzeyi
+disinda bir runner (bir karta run atandigini gorur, baslatamaz/okuyamaz). Bugun **59 acik kartin hicbirinin
+degisikligi gorav main'de gosterilemiyor** - dort durum ve her satirin kaniti:
+`docs/review/GORAV-MERGE-SET.tsv`. Tek kartin uctan uca kaydi ve push'u elinde tutan icin hazir artefakt:
+`docs/review/PROMOTION-1ns-297.md` + `promotion/1ns-297.patch`.
+
+
 Every card carries: full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold. Issued under blocks dia-20261209-0040 and dia-20261210-0045. Capacity: 8 open cards per lab at all times; the desk refills every round. Allowed kinds: gorav slice with its call site, test port into an existing gorav test target, M1b and M1c pure modules with their gorav caller. Not allowed: plan cards, options tables, decision sheets, comment-only fix cards, check-of-a-check cards.
 
 ## Card state, current (state column; canon: open / returned / integrated / closed / parked)
