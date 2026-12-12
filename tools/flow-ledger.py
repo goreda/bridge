@@ -60,6 +60,9 @@ def returned(cid):
        no        - returns/<id>/ does not exist
        template  - the desk made a directory, wrote EVIDENCE.md, and the lab sent no bytes at all.
                    An empty template is not a return; it is the desk's own form.
+       desk-evidence - the directory says in its own DESK-NOTE.txt that it is the desk's measurement
+                   and not a lab return (1ns-310). It is evidence, not a return, and it is not
+                   counted as one.
        lab-fail  - the lab's bytes are there but the checker refuses the evidence format
                    (e.g. 1ns-186 carries main.swift, Package.diff and SHA256SUMS and still fails
                    on a missing `toolchain:` line). The bytes stand; the form does not.
@@ -68,6 +71,13 @@ def returned(cid):
     d = os.path.join('returns', cid)
     if not os.path.isdir(d):
         return 'no'
+    note = os.path.join(d, 'DESK-NOTE.txt')
+    if os.path.exists(note):
+        try:
+            if 'NOT a lab return' in open(note, encoding='utf-8', errors='replace').read():
+                return 'desk-evidence'
+        except Exception:
+            pass
     payload = [f for f in os.listdir(d) if f != 'EVIDENCE.md']
     ev = os.path.join(d, 'EVIDENCE.md')
     if not os.path.exists(ev):
