@@ -1,0 +1,137 @@
+diff --git a/Sources/GorAVPlaybackCore/TapCropDetector.swift b/Sources/GorAVPlaybackCore/TapCropDetector.swift
+index cb1eaa9..60f7d4c 100644
+--- a/Sources/GorAVPlaybackCore/TapCropDetector.swift
++++ b/Sources/GorAVPlaybackCore/TapCropDetector.swift
+@@ -83,9 +83,48 @@ public enum TapCropDetector {
+     /// Detect letterbox/pillarbox bars. nil = no crop suggestion (no bars,
+     /// dark frame, or a degenerate/over-aggressive result). Deterministic:
+     /// same plane and config always give the same answer.
+-    public static func detect(_ p: LumaPlane, config: BorderScanConfig = BorderScanConfig())
+-        -> CropSuggestion? {
+-        guard config.isValid else { return nil }
++    /// One named reason this frame yields no suggestion, in the order the detector has
++    /// always applied the rules. `nil` from `detect` means exactly one of these, and the
++    /// poller that treats every `nil` as "no bars" can now ask which.
++    public enum CropDetectionRefusal: Equatable, Sendable, CustomStringConvertible {
++        case invalidConfig
++        case noBars
++        case barShareTooLarge(topBottom: Bool)
++        case degenerateInner(width: Int, height: Int)
++        case innerTooSmall(width: Int, height: Int)
++        case darkFrame(meanLuma: Int)
++        case unrepresentableRect
++        public var description: String {
++            switch self {
++            case .invalidConfig: return "the border scan config is invalid"
++            case .noBars: return "no bar row or column met the thresholds"
++            case .barShareTooLarge(let topBottom):
++                return topBottom ? "the top and bottom bars cover too much of the frame"
++                                : "the left and right bars cover too much of the frame"
++            case .degenerateInner(let w, let h): return "the inner region \(w)x\(h) is degenerate"
++            case .innerTooSmall(let w, let h): return "the inner region \(w)x\(h) is below the remain share"
++            case .darkFrame(let mean): return "the inner region is bar-dark (mean \(mean))"
++            case .unrepresentableRect: return "the inner region is not a representable rect"
++            }
++        }
++    }
++
++    struct Analysis {
++        let top: Int, bottom: Int, left: Int, right: Int
++        let innerW: Int, innerH: Int
++        let refusal: CropDetectionRefusal?
++    }
++
++    /// The whole detector, once: the bar scan, every guard in its own order, and the
++    /// reason if any guard refused. `detect` and `refusal` both read this, so the
++    /// suggestion and the named reason cannot disagree.
++    static func analyze(_ p: LumaPlane, config: BorderScanConfig) -> Analysis {
++        // The config guard comes first, exactly as the detector had it: an invalid config
++        // may carry a stride below 1, and the scan must not run on it.
++        if !config.isValid {
++            return Analysis(top: 0, bottom: 0, left: 0, right: 0,
++                            innerW: p.width, innerH: p.height, refusal: .invalidConfig)
++        }
+         let step = config.sampleStride
+         func isBarRow(_ y: Int) -> Bool {
+             let s = scan(p, horizontal: true, index: y, step: step)
+@@ -107,17 +146,25 @@ public enum TapCropDetector {
+         if bottom < config.minBarPx { bottom = 0 }
+         if left < config.minBarPx { left = 0 }
+         if right < config.minBarPx { right = 0 }
+-        guard top + bottom + left + right > 0 else { return nil }
+-        // Fraction guards: refuse to read a dark scene as bars, and refuse
+-        // to leave a degenerate sliver.
+-        if Double(top + bottom) > config.maxBarFraction * Double(p.height) { return nil }
+-        if Double(left + right) > config.maxBarFraction * Double(p.width) { return nil }
+         let innerW = p.width - left - right, innerH = p.height - top - bottom
+-        guard innerW >= 1, innerH >= 1 else { return nil }
+-        if Double(innerW) < config.minRemainFraction * Double(p.width) { return nil }
+-        if Double(innerH) < config.minRemainFraction * Double(p.height) { return nil }
+-        // Dark-frame guard: an inner region that is itself bar-dark is a dark
+-        // frame, not a crop.
++        func made(_ r: CropDetectionRefusal) -> Analysis {
++            Analysis(top: top, bottom: bottom, left: left, right: right,
++                     innerW: innerW, innerH: innerH, refusal: r)
++        }
++        if top + bottom + left + right <= 0 { return made(.noBars) }
++        if Double(top + bottom) > config.maxBarFraction * Double(p.height) {
++            return made(.barShareTooLarge(topBottom: true))
++        }
++        if Double(left + right) > config.maxBarFraction * Double(p.width) {
++            return made(.barShareTooLarge(topBottom: false))
++        }
++        if innerW < 1 || innerH < 1 { return made(.degenerateInner(width: innerW, height: innerH)) }
++        if Double(innerW) < config.minRemainFraction * Double(p.width) {
++            return made(.innerTooSmall(width: innerW, height: innerH))
++        }
++        if Double(innerH) < config.minRemainFraction * Double(p.height) {
++            return made(.innerTooSmall(width: innerW, height: innerH))
++        }
+         var sum = 0, n = 0
+         var y = top
+         while y < top + innerH {
+@@ -125,16 +172,37 @@ public enum TapCropDetector {
+             sum += s.mean; n += 1
+             y += max(1, innerH / 16)
+         }
+-        if n > 0, sum / n <= config.barMaxLuma { return nil }
+-        guard let rect = NormalizedRect(x: Double(left) / Double(p.width),
+-                                        y: Double(top) / Double(p.height),
+-                                        w: Double(innerW) / Double(p.width),
+-                                        h: Double(innerH) / Double(p.height)) else { return nil }
++        if n > 0, sum / n <= config.barMaxLuma { return made(.darkFrame(meanLuma: sum / n)) }
++        guard NormalizedRect(x: Double(left) / Double(p.width),
++                             y: Double(top) / Double(p.height),
++                             w: Double(innerW) / Double(p.width),
++                             h: Double(innerH) / Double(p.height)) != nil else {
++            return made(.unrepresentableRect)
++        }
++        return Analysis(top: top, bottom: bottom, left: left, right: right,
++                        innerW: innerW, innerH: innerH, refusal: nil)
++    }
++
++    /// Every reason this frame yields no suggestion, or `nil` when it yields one.
++    public static func refusal(_ p: LumaPlane, config: BorderScanConfig = BorderScanConfig())
++        -> CropDetectionRefusal? {
++        analyze(p, config: config).refusal
++    }
++
++    public static func detect(_ p: LumaPlane, config: BorderScanConfig = BorderScanConfig())
++        -> CropSuggestion? {
++        let a = analyze(p, config: config)
++        guard a.refusal == nil else { return nil }
++        let step = config.sampleStride
++        guard let rect = NormalizedRect(x: Double(a.left) / Double(p.width),
++                                        y: Double(a.top) / Double(p.height),
++                                        w: Double(a.innerW) / Double(p.width),
++                                        h: Double(a.innerH) / Double(p.height)) else { return nil }
+         // Confidence from bar cleanliness: cleaner bars (lower peak) score
+         // higher, floored so a noisy-but-real bar still crosses a 0.5 gate.
+         var worstPeak = 0
+-        if top > 0 { worstPeak = max(worstPeak, scan(p, horizontal: true, index: top - 1, step: step).peak) }
+-        if left > 0 { worstPeak = max(worstPeak, scan(p, horizontal: false, index: left - 1, step: step).peak) }
++        if a.top > 0 { worstPeak = max(worstPeak, scan(p, horizontal: true, index: a.top - 1, step: step).peak) }
++        if a.left > 0 { worstPeak = max(worstPeak, scan(p, horizontal: false, index: a.left - 1, step: step).peak) }
+         let confidence = min(1.0, max(0.5, 1.0 - Double(worstPeak) / 510.0))
+         return CropSuggestion(rect: rect, confidence: confidence)
+     }
