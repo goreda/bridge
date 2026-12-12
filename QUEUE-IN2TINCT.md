@@ -34,11 +34,12 @@ Read 2026-12-12 10:52 +03 from this file's own latest `Card state` line and the 
 | in2-202 | `open` | cut 2026-12-12, `packets/dia-20261212-1110/in2-202/TASK.md`; no `returns/in2-202` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0); no macOS row |
 | in2-203 | `open` | cut 2026-12-12, `packets/dia-20261212-1110/in2-203/TASK.md`; no `returns/in2-203` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0); verdict file only - the admission wiring is not desk-measured, stated in the card |
 | in2-204 | `open` | cut 2026-12-12, `packets/dia-20261212-1110/in2-204/TASK.md`; no `returns/in2-204` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0); no macOS row |
+| in2-205 | `open` | cut 2026-12-12, `packets/dia-20261212-1110/in2-205/TASK.md`; no `returns/in2-205` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0); no macOS row |
 
-Every path in the `evidence` column was checked with `git cat-file -e` at 2026-12-12 11:24 +03: 18 of 18 present, and the eleven absence claims (`returns/1ns-278`, `returns/1ns-279`, `returns/in2-188`, `returns/in2-191`, `returns/in2-194`, `returns/in2-200`, `returns/in2-199`, `returns/in2-201`, `returns/in2-202`, `returns/in2-203`, `returns/in2-204`) confirmed absent. A path that is not in the tree would make this column worse than prose.
+Every path in the `evidence` column was checked with `git cat-file -e` at 2026-12-12 11:26 +03: 19 of 19 present, and the twelve absence claims (`returns/1ns-278`, `returns/1ns-279`, `returns/in2-188`, `returns/in2-191`, `returns/in2-194`, `returns/in2-200`, `returns/in2-199`, `returns/in2-201`, `returns/in2-202`, `returns/in2-203`, `returns/in2-204`, `returns/in2-205`) confirmed absent. A path that is not in the tree would make this column worse than prose.
 
 
-**Cut-ready behind these seven:** the 01:05 list is exhausted (195-200 all cut); from the 15:33 refill, in2-205 is cuttable and in2-206 and in2-207 are held on files the export does not carry; none of the seven open cards is a backlog row still waiting to be cut - every one already has a packet.
+**Cut-ready behind these seven:** both lists are exhausted - 195-200 cut on 12-11 and 12-12, and 201-205 cut on 12-12; in2-206 and in2-207 are held on files the export does not carry, so the next cut needs a new refill, not a re-reading of this list; none of the seven open cards is a backlog row still waiting to be cut - every one already has a packet.
 
 **Why four of them read `open` while the lab says returned:** the lab reported 191, 192, 193 and 194 ready at 15:2x on 12-11, and two page reads inside the service window found zero occurrences of those ids in the 49.8 MB bundle (round 459). A return the desk cannot mirror is not evidence, so the state stays `open` and the claim is named in the evidence cell instead of being promoted to a state.
 
@@ -637,3 +638,17 @@ Desk check, measured: the new file alone - module build exit 0, runner build exi
 **Card state:** in2 open is 188-194 plus 198-204; cuttable next: 205 only.
 
 waiting on: nothing.
+
+## 2026-12-12 11:26 - in2-205 issued: the decoder drop count is an absence, and the last cuttable row is spent
+
+**`in2-205` issued** at `packets/dia-20261212-1110/in2-205/TASK.md`, M1, `n=12`, for `OBS-F09`.
+
+Base measured at the export: `PlaybackCore.swift`, 78,668 B, 1,413 lines, blob `dd7ae6d5`, sha256 `bf5e709b...`; `PumpStats` `:489-500` carries `dropped` `:490`, `fencedShows` `:492`, `outOfOrderDrops` `:499`, `nonFiniteDrops` `:500` - and grep across the export finds no `decoderDrop` and no `dropCount`. The card types the absence rather than letting a stats surface answer a decoder question with 0 or with a pump counter standing in, which is the one wrong answer that reads as good news.
+
+Desk check, measured: the new file alone - module build exit 0, runner build exit 0, run exit 0, `ALL_CHECKS_PASS n=12`.
+
+**This spends the list.** 195-200 were cut on 12-11 and 12-12; 201-205 are cut now. in2-206 and in2-207 stay held because their anchors (`MediaInventory.swift`, the FFmpeg decoder sites) are not in the export - a card cannot be cut against a file nobody can open. The next cut therefore needs a **new refill** from the backlog, not another pass over these two lists.
+
+**Card state:** in2 open is 188-194 plus 198-205; nothing cut-ready.
+
+waiting on: a new refill before the next card.
