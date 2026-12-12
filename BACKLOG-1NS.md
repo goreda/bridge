@@ -790,3 +790,7 @@ The cut-ready list is nine and six of those rows are blocked on a consumer, so t
 **1ns-299 is cut** at `packets/dia-20261212-0635/` (`n=11`): `EmbeddedCueDecoder.cues` answers `[]` for ten different failures and `[]` is also the answer for a packet with no cue, so `EmbeddedCueSession.swift:79` cannot tell a broken subtitle stream from an empty one. The card adds `EmbeddedCueRefusal` and `cueOutcome`, keeps `cues` returning `[]` exactly when the outcome fails, and replaces the two `try?` calls so the parser's own error is carried instead of dropped.
 
 **Cut-ready: nine** - the six blocked multi-return rows, rank 29 (the pump's counters are not surfaced), rank 30 (`SubtitleSchedule.insert` silently returns on 12 external call sites), and rank 31 (`PacketFeedMachine.consume` silently returns on 4).
+
+## Measured, round 369: a counter that cannot see its own fault
+
+`SubtitleCueOutput.counters.skippedNonFiniteClock` and `.fencedSamples` are declared for two faults the only caller cannot deliver to them: `SubtitleCueProducer.sample` refuses a non-finite clock and a foreign session above its call to `output.sample`, and the producer is the output's only caller in the 146-file closure. So the two counters read zero on every path a session can take. This is the same class as the row above, one layer down: a diagnostic that looks like coverage and is not. It is a candidate row, not a card yet - the consequence to name is what should read those counters (a HUD or a session report), and that reader does not exist in the closure.

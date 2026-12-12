@@ -1640,3 +1640,13 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **Not cut, blocked on a consumer:** B28 `metadata`, B29 `media-title`, B30 `width`, B31 `height`, rank 13 (refusal counters), rank 17 (volume), rank 25 (the HUD feed carries the interval faults). Each is a reader with no caller in the 143-file closure, measured twice.
 
 **Pages, round 362:** read over direct HTTP at 06:17, both unchanged - 1ns `d2bca6bc...` newest `G1279` (17:04), in2 `b46166e0...` newest `H-0978` (00:27), zero in2 REQUESTs.
+
+## Round 369 (2026-12-12 06:52): card 300, the sample that delivers nothing
+
+**Cut:** `1ns-300` at `packets/dia-20261212-0650/` (`n=12`): `SubtitleCueProducer.sample` answers `nil` for five conditions - closed, another session's clock, a stale seek generation, a non-finite film clock, an exhausted batch sequence - and `nil` is also the answer for a quiet frame. Its only caller is `SubtitleSidecarSession.sampleLastTime` (`:168`), so a frozen film clock and a steady frame are the same event to the session, the presenter and the screen. The card adds `CueSampleRefusal`/`CueSampleOutcome` and keeps `sample` answering a batch exactly when the outcome delivers one.
+
+**Found while cutting, not changed:** `SubtitleCueOutput.counters.skippedNonFiniteClock` and `.fencedSamples` cannot fire on the real path - the producer refuses both conditions above the call to `output.sample` (`SubtitleCueDelivery.swift:30`) and is the output's only caller. Two counters exist for exactly the two faults they can never see. The card names the refusals; wiring the counters would change what the output reports, so it is a row of its own.
+
+**Card state:** 288-296 LANDED, 297 LANDED as `2942f290` (366), 298 LANDED as `2ad1bb08` (367), 299 PACKAGED (patch 368, with main), 300 cut this round.
+
+**Cut-ready: eight** - the six blocked multi-return rows, rank 29 (the pump's counters are not surfaced), rank 31 (`PacketFeedMachine.consume` silently returns on 4).
