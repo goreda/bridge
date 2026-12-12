@@ -37,6 +37,7 @@ Read 2026-12-12 10:52 +03 from this file's own latest `Card state` line and the 
 | in2-205 | `open` | cut 2026-12-12, `packets/dia-20261212-1110/in2-205/TASK.md`; no `returns/in2-205` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0); no macOS row; **anchors corrected to shipped `7e9446b5` `:722-733`** |
 | in2-206 | `open` | cut 2026-12-12, `packets/dia-20261212-1130/in2-206/TASK.md`; no `returns/in2-206` | **`n=12`** desk run on the new file; **acceptance for the wiring = the lab's full `GorAVFFmpegAdapter` build, NOT a desk number** (desk_compilable NO); no macOS row |
 | in2-207 | `open` | cut 2026-12-12, `packets/dia-20261212-1130/in2-207/TASK.md`; no `returns/in2-207` | **`n=12`** desk run on the new file; **acceptance for the wiring = the lab's full `GorAVFFmpegAdapter` build, NOT a desk number** (desk_compilable NO); no macOS row |
+| in2-208 | `open` | cut 2026-12-12, `packets/dia-20261212-1145/in2-208/TASK.md`; no `returns/in2-208` | **`n=12`** desk run on the new file; **acceptance for the wiring = the lab's full `real-seek-tests` build, NOT a desk number** (desk_compilable NO); no macOS row |
 
 Every path in the `evidence` column was checked with `git cat-file -e` at 2026-12-12 11:26 +03: 19 of 19 present, and the twelve absence claims (`returns/1ns-278`, `returns/1ns-279`, `returns/in2-188`, `returns/in2-191`, `returns/in2-194`, `returns/in2-200`, `returns/in2-199`, `returns/in2-201`, `returns/in2-202`, `returns/in2-203`, `returns/in2-204`, `returns/in2-205`) confirmed absent. A path that is not in the tree would make this column worse than prose.
 
@@ -692,5 +693,17 @@ waiting on: the `7e9446b5:PlaybackCore.swift` blob before 205's copy is replaced
 **The anchors now carry their own expiry.** `warnings-zero` carries the same file at blob `2308a38c` (100,532 B / 1,847 lines), which is +157 lines on top: on a tree that has landed it, `PumpStats` sits at `:879`, not `:722`. A corrected anchor is a snapshot with a date, not a constant.
 
 **And a rule came out of this round** (now rule 69 in `docs/bridge/DESK-RULES.md`): a hash names its kind - git blob sha1 or content sha256 - and a blob is read with `git rev-parse <ref>:<path>`, never reconstructed by downloading and hashing. This desk spent an hour diagnosing an export defect that was a newline appended by its own print step, and withdrew the diagnosis when the direct read disagreed.
+
+waiting on: nothing.
+
+## 2026-12-12 11:45 - in2-208 issued: the first card from refill r1, and the fixture it cannot create
+
+**`in2-208` issued** at `packets/dia-20261212-1145/in2-208/TASK.md` for `SEEK-FIXTURE` (rank 1 of `IN2-REFILL-r1-2026-12-12.tsv`, 12 rows, every cell filled). Base pin `7e9446b5`.
+
+Measured at the pin: `Sources/real-seek-tests/RealSeekTests.swift`, 7,801 B, 126 lines, git blob sha1 `88d18760`; `:21` resolves the kit root as `GORAV_KIT` or the current directory, `:22` builds `"\(KIT)/fixtures/seekcheck-src.mp4"`, `:23-26` prints `NOT_RUN missing_fixture=... qualification=unproven` and exits 2.
+
+**The card is honest about what it cannot do:** the fixture is a video file that nobody on the desk can create, so the card does not pretend to fix the missing artefact. It types the search - environment path first, kit candidate second, then a refusal that lists every path tried - so a clean checkout gets a reproducible verdict instead of an exit code with a string. The refill's absence proof is quoted as the refill's own measurement, not re-derived.
+
+Desk check, measured: the new file alone - module build exit 0, runner build exit 0, run exit 0, `ALL_CHECKS_PASS n=12`, zero `^FAIL`. The row is `desk_compilable NO`, so the call site's acceptance is the lab's full-target build and the card says so.
 
 waiting on: nothing.
