@@ -627,3 +627,13 @@ The reason is not tidiness. Two packets carrying one file name with different by
 This rule exists because the desk did it twice in one hour on 2026-12-12: `in2-206`/`in2-217` for `OBS-F03`/`OBS-F04` and `in2-207`/`in2-218` for `OBS-F05`. The cause was reading `BACKLOG-IN2TINCT.md`'s "held" line instead of the queue: a backlog says what was cut-ready the day it was written, and only the queue says what is cut now.
 
 Source: ops's read-back of the 217 landing, 12:48; the owner's direction, 12:49.
+
+## 72. Cut, taken and landed are three states, and a card closes only when it is landed
+
+A card is **cut** when its packet exists, **taken** when its return directory carries the lab's own `toolchain:` line (the same line `tools/check-return-evidence.py` gates on), and **landed** when its commit is on `origin/main`. The queue reports all three, never one number for the set.
+
+The rule this replaces said "no new card will be cut for this lab until it produces a return again". That rule was incomplete rather than wrong: it assumed a card's value depends on the lab running it. `in2-217` refutes the assumption - the lab never took it, and the defect it fixes is on `main` at `ca0ab33d`. So the desk cuts, and the value chain is **card -> measurement -> main**; the lab is a bonus leg, not a required one.
+
+What the rule still forbids: calling a cut card progress. `docs/bridge/taken-check.sh` prints `cut=N taken=M open-into-silence=K`, and a round that reports cards without that line is reporting the queue's length, not its work.
+
+Source: the owner's direction, 2026-12-12 12:54; the measurement `cut=27 taken=0` at 12:52.
