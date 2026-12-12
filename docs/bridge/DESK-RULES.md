@@ -628,9 +628,11 @@ This rule exists because the desk did it twice in one hour on 2026-12-12: `in2-2
 
 Source: ops's read-back of the 217 landing, 12:48; the owner's direction, 12:49.
 
-## 72. Cut, taken and landed are three states, and a card closes only when it is landed
+## 72. Cut, recorded, in-product and taken are four states, and a card closes only when it is in the product
 
-A card is **cut** when its packet exists, **taken** when its return directory carries the lab's own `toolchain:` line (the same line `tools/check-return-evidence.py` gates on), and **landed** when its commit is on `origin/main`. The queue reports all three, never one number for the set.
+A card is **cut** when its packet exists, **recorded** when its commit is on the bridge's `origin/main`, **in-product** when the fix is in `goreda/gorav` (or `goreda/middots`) main, and **taken** when its return directory carries the lab's own `toolchain:` line (the same line `tools/check-return-evidence.py` gates on). The queue reports all four, never one number for the set.
+
+The word to avoid is "landed": it reads as "in the product" and it only ever meant "recorded in the bridge". On 2026-12-12 12:59 the three numbers were `recorded=20, in-product=0, taken=0` - and a queue that said "20 landed" would have been read as "20 fixes shipped".
 
 The rule this replaces said "no new card will be cut for this lab until it produces a return again". That rule was incomplete rather than wrong: it assumed a card's value depends on the lab running it. `in2-217` refutes the assumption - the lab never took it, and the defect it fixes is on `main` at `ca0ab33d`. So the desk cuts, and the value chain is **card -> measurement -> main**; the lab is a bonus leg, not a required one.
 

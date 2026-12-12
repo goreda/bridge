@@ -13,7 +13,7 @@ RETURNS=${1:-returns}
 CUT=0
 TAKEN=0
 OPEN_SILENT=0
-for id in $(grep '| `landed`' QUEUE-IN2TINCT.md | grep -o '^| in2-[0-9a-zA-Z-]*' | sed 's/^| //'); do
+for id in $(grep '| `recorded`' QUEUE-IN2TINCT.md | grep -o '^| in2-[0-9a-zA-Z-]*' | sed 's/^| //'); do
     CUT=$((CUT + 1))
     if [ -d "$RETURNS/$id" ] && grep -qs '^toolchain:' "$RETURNS/$id"/* 2>/dev/null; then
         TAKEN=$((TAKEN + 1))
@@ -24,4 +24,5 @@ for id in $(grep '| `landed`' QUEUE-IN2TINCT.md | grep -o '^| in2-[0-9a-zA-Z-]*'
     fi
 done
 STALE=$(grep -c '| `stale`' QUEUE-IN2TINCT.md || true)
-echo "landed=$CUT taken=$TAKEN landed-but-unrun=$OPEN_SILENT stale=$STALE"
+echo "recorded=$CUT taken=$TAKEN recorded-but-unrun=$OPEN_SILENT stale=$STALE"
+echo "in-product: not measurable from this repo - probe goreda/gorav (last probe 2026-12-12 12:59: 0 of 7 new files present)"

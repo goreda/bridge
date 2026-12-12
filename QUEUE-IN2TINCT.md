@@ -27,25 +27,26 @@ Read 2026-12-12 10:52 +03 from this file's own latest `Card state` line and the 
 | in2-192 | `stale` | cut round 291, `packets/dia-20261211-1513/in2-192/TASK.md`; lab reports it returned (round 459), no `returns/in2-192` | - |
 | in2-193 | `stale` | cut round 291, `packets/dia-20261211-1513/in2-193/TASK.md`; lab reports it returned (round 459), no `returns/in2-193` | - |
 | in2-194 | `stale` | cut round 291, `packets/dia-20261211-1513/in2-194/TASK.md`; lab reports it returned (round 459), no `returns/in2-194` | - |
-| in2-198 | `landed` | cut 2026-12-12, `packets/dia-20261212-1104/in2-198/TASK.md` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0) |
-| in2-200 | `landed` | cut 2026-12-12, `packets/dia-20261212-1110/in2-200/TASK.md`; no `returns/in2-200` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0); Linux part only - the plan's **application** is `NOT_RUN (macOS)` |
-| in2-199 | `landed` | cut 2026-12-12, `packets/dia-20261212-1110/in2-199/TASK.md`; no `returns/in2-199` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0); Linux part only - the app-side launch array is `NOT_RUN (macOS)` |
-| in2-201 | `landed` | cut 2026-12-12, `packets/dia-20261212-1110/in2-201/TASK.md`; no `returns/in2-201` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0); no macOS row |
-| in2-202 | `landed` | cut 2026-12-12, `packets/dia-20261212-1110/in2-202/TASK.md`; no `returns/in2-202` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0); no macOS row |
-| in2-203 | `landed` | cut 2026-12-12, `packets/dia-20261212-1110/in2-203/TASK.md`; no `returns/in2-203` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0); verdict file only - the admission wiring is not desk-measured, stated in the card |
-| in2-204 | `landed` | cut 2026-12-12, `packets/dia-20261212-1110/in2-204/TASK.md`; no `returns/in2-204` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0); no macOS row |
-| in2-205 | `landed` | cut 2026-12-12, `packets/dia-20261212-1110/in2-205/TASK.md`; no `returns/in2-205` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0); no macOS row; **anchors corrected to shipped `7e9446b5` `:722-733`** |
-| in2-206 | `landed` | cut 2026-12-12, `packets/dia-20261212-1130/in2-206/TASK.md`; no `returns/in2-206` | **`n=12`** desk run on the new file; **acceptance for the wiring = the lab's full `GorAVFFmpegAdapter` build, NOT a desk number** (desk_compilable NO); no macOS row |
-| in2-207 | `landed` | cut 2026-12-12, `packets/dia-20261212-1130/in2-207/TASK.md`; no `returns/in2-207` | **`n=12`** desk run on the new file; **acceptance for the wiring = the lab's full `GorAVFFmpegAdapter` build, NOT a desk number** (desk_compilable NO); no macOS row |
-| in2-208 | `landed` | cut 2026-12-12, `packets/dia-20261212-1145/in2-208/TASK.md`; no `returns/in2-208` | **`n=12`** desk run on the new file; **acceptance for the wiring = the lab's full `real-seek-tests` build, NOT a desk number** (desk_compilable NO); no macOS row |
-| in2-209 | `landed` | cut 2026-12-12, `packets/dia-20261212-1152/in2-209/TASK.md`; no `returns/in2-209` | **`n=12`** desk run on the new file (Swift 6.0.3 reinstalled 11:50); **`NOT_RUN (macOS)`** for the call site - the sink is macOS-only and in no Linux target, so that row is **not accepted** |
-| in2-210 | `landed` | cut 2026-12-12, `packets/dia-20261212-1205/in2-210/TASK.md`; no `returns/in2-210` | **`n=12`** desk run on the new file; **`NOT_RUN (macOS)`** for the call site - a Linux pass must never be reported for the sink file, so that row is **not accepted** |
-| in2-211 | `landed` | cut 2026-12-12, `packets/dia-20261212-1210/in2-211/TASK.md`; no `returns/in2-211` | **`n=12`** desk run on the new file; **`NOT_RUN (macOS)`** for the call site - Metal and AppKit, so that row is **not accepted** |
-| in2-212 | `landed` | cut 2026-12-12, `packets/dia-20261212-1213/in2-212/TASK.md`; no `returns/in2-212` | **`n=12`** desk run on the new file (claims 1 and 2); **`NOT_RUN (macOS)`** covers **claim 3 only** - the replay's call site needs `GorAVAtomics`, so that one row is **not accepted** |
-| in2-213 | `landed` | cut 2026-12-12, `packets/dia-20261212-1219/in2-213/TASK.md`; no `returns/in2-213` | **`n=14`** desk run on the new file (claims 1 and 2); **`NOT_RUN (macOS)`** covers **claim 3 only** - the `avsync-golden-tests` entry point needs `GorAVPlaybackCore`, whose `PlaybackCore.swift:11` needs `GorAVCore`, so that one row is **not accepted** |
-| in2-214 | `landed` | cut 2026-12-12, `packets/dia-20261212-1226/in2-214/TASK.md`; no `returns/in2-214` | **`n=14`** desk run on the three files that carry the binding (claims 1 and 2); refill's `desk_compilable` = **NO (needs GorAVAtomics)**, so the full-module build stays the lab's measure; **`NOT_RUN (macOS)`** covers **claim 3 only** - the shell call site |
-| in2-215 | `landed` | cut 2026-12-12, `packets/dia-20261212-1232/in2-215/TASK.md`; no `returns/in2-215` | **`n=14`** desk run on the new file (claims 1 and 2); refill's `desk_compilable` = **NO (needs GorAVAtomics)**; **`NOT_RUN (macOS)`** covers **claim 3 only** - the `hud-state-tests` call site |
-| in2-216 | `landed` | cut 2026-12-12, `packets/dia-20261212-1237/in2-216/TASK.md`; no `returns/in2-216` | `files/rename-check.sh` **red on the base (exit 1), green after the rename (exit 0)** - claims 1 and 2 measured on the desk; **`NOT_RUN (desk)`** covers **claim 3 only** - the module build needs `GorAVAtomics`/`GorAVCore` |
+| in2-198 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1104/in2-198/TASK.md` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0) |
+| in2-200 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1110/in2-200/TASK.md`; no `returns/in2-200` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0); Linux part only - the plan's **application** is `NOT_RUN (macOS)` |
+| in2-199 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1110/in2-199/TASK.md`; no `returns/in2-199` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0); Linux part only - the app-side launch array is `NOT_RUN (macOS)` |
+| in2-201 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1110/in2-201/TASK.md`; no `returns/in2-201` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0); no macOS row |
+| in2-202 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1110/in2-202/TASK.md`; no `returns/in2-202` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0); no macOS row |
+| in2-203 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1110/in2-203/TASK.md`; no `returns/in2-203` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0); verdict file only - the admission wiring is not desk-measured, stated in the card |
+| in2-204 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1110/in2-204/TASK.md`; no `returns/in2-204` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0); no macOS row |
+| in2-205 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1110/in2-205/TASK.md`; no `returns/in2-205` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0); no macOS row; **anchors corrected to shipped `7e9446b5` `:722-733`** |
+| in2-206 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1130/in2-206/TASK.md`; no `returns/in2-206` | **`n=12`** desk run on the new file; **acceptance for the wiring = the lab's full `GorAVFFmpegAdapter` build, NOT a desk number** (desk_compilable NO); no macOS row |
+| in2-207 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1130/in2-207/TASK.md`; no `returns/in2-207` | **`n=12`** desk run on the new file; **acceptance for the wiring = the lab's full `GorAVFFmpegAdapter` build, NOT a desk number** (desk_compilable NO); no macOS row |
+| in2-208 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1145/in2-208/TASK.md`; no `returns/in2-208` | **`n=12`** desk run on the new file; **acceptance for the wiring = the lab's full `real-seek-tests` build, NOT a desk number** (desk_compilable NO); no macOS row |
+| in2-209 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1152/in2-209/TASK.md`; no `returns/in2-209` | **`n=12`** desk run on the new file (Swift 6.0.3 reinstalled 11:50); **`NOT_RUN (macOS)`** for the call site - the sink is macOS-only and in no Linux target, so that row is **not accepted** |
+| in2-210 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1205/in2-210/TASK.md`; no `returns/in2-210` | **`n=12`** desk run on the new file; **`NOT_RUN (macOS)`** for the call site - a Linux pass must never be reported for the sink file, so that row is **not accepted** |
+| in2-211 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1210/in2-211/TASK.md`; no `returns/in2-211` | **`n=12`** desk run on the new file; **`NOT_RUN (macOS)`** for the call site - Metal and AppKit, so that row is **not accepted** |
+| in2-212 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1213/in2-212/TASK.md`; no `returns/in2-212` | **`n=12`** desk run on the new file (claims 1 and 2); **`NOT_RUN (macOS)`** covers **claim 3 only** - the replay's call site needs `GorAVAtomics`, so that one row is **not accepted** |
+| in2-213 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1219/in2-213/TASK.md`; no `returns/in2-213` | **`n=14`** desk run on the new file (claims 1 and 2); **`NOT_RUN (macOS)`** covers **claim 3 only** - the `avsync-golden-tests` entry point needs `GorAVPlaybackCore`, whose `PlaybackCore.swift:11` needs `GorAVCore`, so that one row is **not accepted** |
+| in2-214 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1226/in2-214/TASK.md`; no `returns/in2-214` | **`n=14`** desk run on the three files that carry the binding (claims 1 and 2); refill's `desk_compilable` = **NO (needs GorAVAtomics)**, so the full-module build stays the lab's measure; **`NOT_RUN (macOS)`** covers **claim 3 only** - the shell call site |
+| in2-215 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1232/in2-215/TASK.md`; no `returns/in2-215` | **`n=14`** desk run on the new file (claims 1 and 2); refill's `desk_compilable` = **NO (needs GorAVAtomics)**; **`NOT_RUN (macOS)`** covers **claim 3 only** - the `hud-state-tests` call site |
+| in2-216 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1237/in2-216/TASK.md`; no `returns/in2-216` | `files/rename-check.sh` **red on the base (exit 1), green after the rename (exit 0)** - claims 1 and 2 measured on the desk; **`NOT_RUN (desk)`** covers **claim 3 only** - the module build needs `GorAVAtomics`/`GorAVCore` |
+| in2-219 | `cut` | cut 2026-12-12, `packets/dia-20261212-1300/in2-219/TASK.md`; no `returns/in2-219` | **`n=14`** desk run (claims 1-3); **`NOT_RUN (desk)`** covers **claim 4 only** - `GorAVMetalPresenter` is macOS; `precut-file-check.sh`: both names free |
 | in2-217 | `landed` (effective; 206 superseded) | cut 2026-12-12, `packets/dia-20261212-1241/in2-217/TASK.md`; no `returns/in2-217` | **`n=17`** desk run, **all three claims measured on Linux** - the consumer (`effectiveVideoGeometry` overload) lives in the same module, so this card carries **no `NOT_RUN` row** |
 
 Every path in the `evidence` column was checked with `git cat-file -e` at 2026-12-12 11:26 +03: 19 of 19 present, and the twelve absence claims (`returns/1ns-278`, `returns/1ns-279`, `returns/in2-188`, `returns/in2-191`, `returns/in2-194`, `returns/in2-200`, `returns/in2-199`, `returns/in2-201`, `returns/in2-202`, `returns/in2-203`, `returns/in2-204`, `returns/in2-205`) confirmed absent. A path that is not in the tree would make this column worse than prose.
@@ -889,9 +890,9 @@ waiting on: the owner's word that 218 is withdrawn and 217 supersedes 206.
 
 ## State 2026-12-12 12:56 - the 27 open rows sorted into three buckets, because "27 open" said nothing
 
-Every row that carried `open` is now in exactly one bucket, measured: a commit on `origin/main` for **landed**, a return directory with the lab's own `toolchain:` line for **taken**, and a written reason for **stale**. `docs/bridge/taken-check.sh` reproduces the taken column; the landed column is `git log --oneline origin/main` read per id.
+Every row that carried `open` is now in exactly one bucket, measured: a commit on `origin/main` for **recorded**, a return directory with the lab's own `toolchain:` line for **taken**, and a written reason for **stale**. `docs/bridge/taken-check.sh` reproduces the taken column; the landed column is `git log --oneline origin/main` read per id.
 
-### Bucket 1 - landed (20 rows)
+### Bucket 1 - recorded in the bridge (20 rows)
 
 `in2-198` `ea1946ef` | `in2-199` `886858fc` | `in2-200` `033266f0` | `in2-201` `4ceb99a6` | `in2-202` `cfc3f542` | `in2-203` `52e1673a` | `in2-204` `02035bed` | `in2-205` `68dfea2d` | `in2-206` `d0e0a006` (**superseded-by `in2-217`**) | `in2-207` `3162c4a4` | `in2-208` `30ff1140` | `in2-209` `18038998` | `in2-210` `e378eb00` | `in2-211` `ccb8af2f` | `in2-212` `a82fb859` | `in2-213` `4ad25984` | `in2-214` `b96675c7` | `in2-215` `d7c273ed` | `in2-216` `5637f13d` | `in2-217` `ca0ab33d`
 
@@ -926,3 +927,37 @@ The 00:52 rule read "no new card will be cut for this lab until it produces a re
 So "pass the aspect" is not a call-site edit: it is a **data-flow decision** - which module carries the aspect to the presenter, and whether the presenter's `frameWidth` changes meaning for every source. That is the owner's call, not a card the desk can cut on its own, and cutting it as if it were small would produce exactly the kind of card this queue has refused all night: one that looks like a fix and changes nothing, or changes behaviour with nobody having decided.
 
 **What is on the record instead:** the measurement above, with its line numbers, so the decision can be made in one step when it is made.
+
+## 2026-12-12 12:59 - `landed` was the wrong word: recorded, in-product and taken are three different numbers
+
+The word `landed` read as "the fix is in the product". It is not. Measured at 12:59 by probing `goreda/gorav`'s default branch for the files the recent cards introduce:
+
+- `Sources/GorAVPlaybackCore/DisplaySize.swift` - **404**
+- `Sources/GorAVPlaybackCore/VideoParams.swift` - **404**
+- `Sources/GorAVPlaybackCore/LabMusicModeBinding.swift` - **404**
+- `Sources/GorAVPlaybackCore/AVSyncGoldensLocation.swift` - **404**
+- `Sources/GorAVPlaybackCore/ClockScenarioLocation.swift` - **404**
+- `Sources/GorAVPlaybackCore/HUDGoldenProvenance.swift` - **404**
+- `Sources/GorAVPlaybackCore/IdleState.swift` - **404**, while `IdleReading.swift` still exists (the `in2-216` rename has not reached the product either)
+
+**The three numbers, each answering a different question:**
+
+- **`recorded = 20`** - the card's commit is on `goreda/bridge` main. That is what the queue's state column now says; the word `landed` is gone from it.
+- **`in-product = 0`** - the fix is in `goreda/gorav` (or `goreda/middots`) main. Measured above: zero of the probed files are there.
+- **`taken = 0`** - the lab wrote a return. `H-0978`, 2026-12-11 00:27.
+
+**Why `in-product = 0` is the expected state today, and still worth a column:** the Mac has been closed since 04:36Z and `goreda/gorav` has had no runner, so nothing could carry a bridge card into the product. The danger is not the number, it is a column that hides it: "20 landed" reads as "20 fixes in the product", and tomorrow that sentence is a lie nobody wrote.
+
+**Rule 72 corrected in the same spirit:** the third state is **`in-product`**, not `landed`. A card closes when it is in the product; a card that is only recorded is waiting for the leg that carries it.
+
+## 2026-12-12 13:01 - in2-219 issued: the presenter can read the aspect, and today's framing does not move
+
+Owner decision at 12:58 was option (2), with a condition that decides whether it is a card at all: the presenter must **see** the aspect **and** `frameWidth` must **not** change. Either half alone is a no-op or a decision taken by nobody.
+
+**`in2-219`** at `packets/dia-20261212-1300/in2-219/TASK.md`, pin `7e9446b5`, `n=14`. `PresenterSourceFacts` carries the coded size, the nullable aspect and its origin; `presenterFrameSize` returns the coded size **for every aspect** (asserted across five, S14) so framing is provably unchanged; `presenterDisplaySize` is what a flip would pass; `presenterFlipWouldChangeFraming` names the sources whose framing would actually move.
+
+**The flip is one call**, and the card says what would make it wrongly cut: if option (1) is still a "which module carries it" question after this card, this card was cut wrong.
+
+**Name check before the cut:** `precut-file-check.sh PresenterSourceFacts.swift PRESENTERFACTS-tests.swift` -> `free`, `free`, exit 0. Rule 71 applied for the first time on a fresh card.
+
+**Two cards I am not cutting, with reasons:** `timing-ledger-tests`' unclaimed file is **ops's** (`scripts/check-target-sources.py` found it; lane `c20af40c` fixes it), so a desk card there would duplicate another seat. The `video-params` call site is next in line after this card.
