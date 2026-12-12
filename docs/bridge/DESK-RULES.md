@@ -557,3 +557,13 @@ Counting, so the next reader counts the same way: a check is a line beginning `P
 This does not contradict rule 60: 60 says no artefact of that name exists in the gorav lane tree; this rule names the command, tree and log that produce the count.
 
 Source: main, 2026-12-12 08:37 +03; run record 2026-12-12 09:13 +03.
+
+## 67. Counting a `FAIL` counter means splitting the log first (main, 2026-12-12 09:57)
+
+A `FAIL` count in a log depends on which section of the log it came from. Deliberate negative controls (`FLIP`, mutant runs, expected drops) can print with the same line prefix as real failures. Before counting, split the log at its markers and count each section inside itself. An unsplit `FAIL` counter produces both a false red and a false green.
+
+The case that produced this rule, measured: `transport-vector-tests` printed 37 lines beginning `FAIL` and exited 0. Read as one section that is a contradiction - "the exit code lies" - and it was reported that way. The file is a mutation harness: before the `--- reference candidate ---` marker it runs seven mutants, and every one of them is supposed to fall, so those 37 lines are the negative control biting. After the marker: 0 `FAIL`, 19 `PASS`, rc 0.
+
+So the marker is part of the evidence, not decoration: a log whose sections are not named cannot be counted, and a count quoted without its section is not a count.
+
+Source: main, 2026-12-12 09:57 +03, from the `transport-vector-tests` run of the same night.
