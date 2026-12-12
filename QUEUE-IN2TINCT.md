@@ -43,6 +43,7 @@ Read 2026-12-12 10:52 +03 from this file's own latest `Card state` line and the 
 | in2-211 | `open` | cut 2026-12-12, `packets/dia-20261212-1210/in2-211/TASK.md`; no `returns/in2-211` | **`n=12`** desk run on the new file; **`NOT_RUN (macOS)`** for the call site - Metal and AppKit, so that row is **not accepted** |
 | in2-212 | `open` | cut 2026-12-12, `packets/dia-20261212-1213/in2-212/TASK.md`; no `returns/in2-212` | **`n=12`** desk run on the new file (claims 1 and 2); **`NOT_RUN (macOS)`** covers **claim 3 only** - the replay's call site needs `GorAVAtomics`, so that one row is **not accepted** |
 | in2-213 | `open` | cut 2026-12-12, `packets/dia-20261212-1219/in2-213/TASK.md`; no `returns/in2-213` | **`n=14`** desk run on the new file (claims 1 and 2); **`NOT_RUN (macOS)`** covers **claim 3 only** - the `avsync-golden-tests` entry point needs `GorAVPlaybackCore`, whose `PlaybackCore.swift:11` needs `GorAVCore`, so that one row is **not accepted** |
+| in2-214 | `open` | cut 2026-12-12, `packets/dia-20261212-1226/in2-214/TASK.md`; no `returns/in2-214` | **`n=14`** desk run on the three files that carry the binding (claims 1 and 2); refill's `desk_compilable` = **NO (needs GorAVAtomics)**, so the full-module build stays the lab's measure; **`NOT_RUN (macOS)`** covers **claim 3 only** - the shell call site |
 
 Every path in the `evidence` column was checked with `git cat-file -e` at 2026-12-12 11:26 +03: 19 of 19 present, and the twelve absence claims (`returns/1ns-278`, `returns/1ns-279`, `returns/in2-188`, `returns/in2-191`, `returns/in2-194`, `returns/in2-200`, `returns/in2-199`, `returns/in2-201`, `returns/in2-202`, `returns/in2-203`, `returns/in2-204`, `returns/in2-205`) confirmed absent. A path that is not in the tree would make this column worse than prose.
 
@@ -791,5 +792,19 @@ waiting on: nothing.
 **What that does not mean:** it is not a judgement that the drift is fine. The row stays in the refill with its numbers as the refill measured them - I did not re-measure them here, so they are quoted from the row and not claimed by the desk.
 
 **If it ever needs to move,** the trigger is concrete: a vendor refresh that makes those archive paths live again, at which point the row becomes a code change with a consumer and gets a card like any other.
+
+waiting on: nothing.
+
+## 2026-12-12 12:29 - in2-214 issued: the music-mode classifier reads the surface the shell already publishes
+
+**`in2-214` issued** at `packets/dia-20261212-1226/in2-214/TASK.md` for `MUSICMODE-NO-CONSUMER` (rank 7 of refill r1), pin `7e9446b5`.
+
+Measured at the pin: `Sources/GorAVPlaybackCore/LabMusicMode.swift` **4,299 B / 93 lines / blob `59550de2`**; `LabMusicModeSession` appears in exactly two files (its own and the archived parity harness), `LabMusicPresentation` in one. The consumer already exists in everything but name: `GorAVEmbeddedSession.swift` (**152,506 B / 2,790 lines / blob `33de451f`**) builds `TrackSurfaceContainerTrack` at `:525-528` and publishes `.trackSurfaceChanged` at `:138`, and `TrackSurfaceSnapshot` (**30,240 B / 580 lines / blob `6af1b638`**) carries the `type` and `isAlbumArt` facts the rule needs.
+
+**Owner's decision, and the reversal behind it:** the desk first recommended a lab-instrument label (no consumer, so no card that invents one); the owner then chose the binding, on the distinction that connecting an already-published event is not the same as manufacturing a consumer. The card records that distinction, and it records the boundary: the call site **publishes** the presentation and no shipped reader reads it (`musicModePresentation` had zero references before this card, measured), so no product behaviour changes; wiring it into a background choice would be a behaviour change and needs its own decision.
+
+**The refill's compilable column is carried, not glossed:** the row says `NO (needs GorAVAtomics)`. Measured here: the three files that carry the binding (`LabMusicModeBinding`, `LabMusicMode`, `TrackSurface`) build as the module on Linux with exit 0, so the desk's `n=14` is real - but the module as a whole still needs `GorAVAtomics`, so the **full-module build stays the lab's acceptance measure**.
+
+**Split, per claim:** claims 1 and 2 (the inventory rule, the classifier's precedence through the binding) measured on Linux; claim 3 (the shell call site) `NOT_RUN (macOS)`, covering that claim only.
 
 waiting on: nothing.
