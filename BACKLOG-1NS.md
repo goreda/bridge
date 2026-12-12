@@ -798,3 +798,9 @@ The cut-ready list is nine and six of those rows are blocked on a consumer, so t
 ## Closed, round 370: the empty counter row became card 301
 
 The row recorded one round earlier - two counters declared for two faults they can never see - is now `1ns-301`: the producer counts every sample by outcome and the session exposes the count. It is not a "wire the counter" card: nothing in the output's reporting changes, and the producer is where the fault is known. `PacketFeedMachine.consume` (rank 31) leaves the cut-ready list with it: measured again, `PacketFeedMachine` has no consumer in the 146-file closure, so it is the same wall as the multi-return rows, not a card.
+
+## Correction and one new row, round 371
+
+Rank 29 was wrong: `PlaybackCore.run()` returns `PumpStats` (`PlaybackCore.swift:874`), so the pump's counters are surfaced and there is nothing to cut. The row came from a scan line, not from reading the return type, and it is withdrawn.
+
+New row, measured: **the session still reports the wrong refusal.** `SubtitleAutoLoad.discoverOutcome` now distinguishes an unreadable directory from an empty one (1ns-302), but `SubtitleSidecarSession.replaceSource:57` still calls `discover` and `loadExactPrimary()` still answers `.notDiscovered`, so a folder that could not be read is still reported as "no sidecar". The wiring is a card of its own because it changes what the session reports: `replaceSource` would answer `.unreadable` when discovery refuses, and `candidates` would stay empty either way.
