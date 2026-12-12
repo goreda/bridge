@@ -823,3 +823,15 @@ Measured at the pin: `Sources/hud-state-tests/hud-vectors.json` **1,230 lines / 
 **Split, per claim:** claims 1 and 2 (the parse and its refusals; the declared probe order and the harness predicate) measured on Linux with `n=14`; claim 3 (the witness call site) `NOT_RUN (macOS)` because the target needs `GorAVAtomics`, covering that claim only.
 
 waiting on: nothing.
+
+## 2026-12-12 12:35 - `PACKAGE-SOURCES-DRIFT` closed without a card: the decision is card 10's, and the row's count is measured here for it
+
+**`PACKAGE-SOURCES-DRIFT` (rank 9): `closed-no-card`.** No card cut.
+
+**Why, in one line:** the row's own note says **card 10 owns the decision** and this row carries the systemic count; cutting a second card here would give one manifest decision two owners, which is how a fix ends up applied twice or not at all.
+
+**Measured at the pin for card 10 to use (`Package.swift`, 35,942 B / 251 lines / blob `2e3a9a98`):** `:215-216` declares `timing-ledger-tests` with `sources: ["TimingLedgerTests.swift", "SPSCTests.swift"]`; the directory holds **three** swift files; the unnamed one is **`Sources/timing-ledger-tests/ClockScenarioReplay.swift`**.
+
+**That last fact closes a loop from tonight.** `in2-212`'s `NOT_RUN (macOS)` row said the replay's call site cannot be measured because the target needs `GorAVAtomics`. It is worse and simpler than that: the file is named by **no target at all**, so nothing compiles it anywhere. The 212 row stands as written (it claimed only that the desk cannot measure it), but the reason has a second half, and card 10 is the card that owns it.
+
+waiting on: nothing.
