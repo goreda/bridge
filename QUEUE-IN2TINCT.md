@@ -44,6 +44,7 @@ Read 2026-12-12 10:52 +03 from this file's own latest `Card state` line and the 
 | in2-212 | `open` | cut 2026-12-12, `packets/dia-20261212-1213/in2-212/TASK.md`; no `returns/in2-212` | **`n=12`** desk run on the new file (claims 1 and 2); **`NOT_RUN (macOS)`** covers **claim 3 only** - the replay's call site needs `GorAVAtomics`, so that one row is **not accepted** |
 | in2-213 | `open` | cut 2026-12-12, `packets/dia-20261212-1219/in2-213/TASK.md`; no `returns/in2-213` | **`n=14`** desk run on the new file (claims 1 and 2); **`NOT_RUN (macOS)`** covers **claim 3 only** - the `avsync-golden-tests` entry point needs `GorAVPlaybackCore`, whose `PlaybackCore.swift:11` needs `GorAVCore`, so that one row is **not accepted** |
 | in2-214 | `open` | cut 2026-12-12, `packets/dia-20261212-1226/in2-214/TASK.md`; no `returns/in2-214` | **`n=14`** desk run on the three files that carry the binding (claims 1 and 2); refill's `desk_compilable` = **NO (needs GorAVAtomics)**, so the full-module build stays the lab's measure; **`NOT_RUN (macOS)`** covers **claim 3 only** - the shell call site |
+| in2-215 | `open` | cut 2026-12-12, `packets/dia-20261212-1232/in2-215/TASK.md`; no `returns/in2-215` | **`n=14`** desk run on the new file (claims 1 and 2); refill's `desk_compilable` = **NO (needs GorAVAtomics)**; **`NOT_RUN (macOS)`** covers **claim 3 only** - the `hud-state-tests` call site |
 
 Every path in the `evidence` column was checked with `git cat-file -e` at 2026-12-12 11:26 +03: 19 of 19 present, and the twelve absence claims (`returns/1ns-278`, `returns/1ns-279`, `returns/in2-188`, `returns/in2-191`, `returns/in2-194`, `returns/in2-200`, `returns/in2-199`, `returns/in2-201`, `returns/in2-202`, `returns/in2-203`, `returns/in2-204`, `returns/in2-205`) confirmed absent. A path that is not in the tree would make this column worse than prose.
 
@@ -806,5 +807,19 @@ Measured at the pin: `Sources/GorAVPlaybackCore/LabMusicMode.swift` **4,299 B / 
 **The refill's compilable column is carried, not glossed:** the row says `NO (needs GorAVAtomics)`. Measured here: the three files that carry the binding (`LabMusicModeBinding`, `LabMusicMode`, `TrackSurface`) build as the module on Linux with exit 0, so the desk's `n=14` is real - but the module as a whole still needs `GorAVAtomics`, so the **full-module build stays the lab's acceptance measure**.
 
 **Split, per claim:** claims 1 and 2 (the inventory rule, the classifier's precedence through the binding) measured on Linux; claim 3 (the shell call site) `NOT_RUN (macOS)`, covering that claim only.
+
+waiting on: nothing.
+
+## 2026-12-12 12:34 - in2-215 issued: the HUD golden's derivation is parsed, and the script it names is not in the tree
+
+**`in2-215` issued** at `packets/dia-20261212-1232/in2-215/TASK.md` for `HUD-GOLDEN-SOURCE` (rank 8 of refill r1), pin `7e9446b5`.
+
+Measured at the pin: `Sources/hud-state-tests/hud-vectors.json` **1,230 lines / blob `f41fc0a4`** declares on **line 2** `photon-hud.lua SHA256 2752d3b0...6418 (905 lines)`, and **line 3** names the derivation (luajittex + `lua-harness.lua`). A filename search for `photon-hud.lua` returns **0 hits**, five probes 404, and the digest `2752d3b0` appears **once** in the tree - in that declaration. The harness, by contrast, **is** carried at `Sources/hud-state-tests/lua-harness.lua`: the runner is present and its input is not, which is why the witness cannot be regenerated from the tree.
+
+**This packet carries no whole-file copies.** From here on the base is named by `blob` + `path` + line range and read from the repo at the pin, per `docs/bridge/DESK-RULES.md:513` ("a whole-file copy **may** stay in the packet as a record, but what gets applied is the diff") and the owner's decision of 12:31. The measured cost of carrying them was 3,463 lines in in2-214 and the four whitespace warnings that came with them - a transport artefact that reads like a real warning in `git apply` output.
+
+**Behaviour boundary:** the call site adds one provenance fact to the `FINAL` line (`; photon-hud.lua 2752d3b0 905 lines, source NOT carried`). No check changes, `pass`/`fail` and the exit code are computed exactly as before.
+
+**Split, per claim:** claims 1 and 2 (the parse and its refusals; the declared probe order and the harness predicate) measured on Linux with `n=14`; claim 3 (the witness call site) `NOT_RUN (macOS)` because the target needs `GorAVAtomics`, covering that claim only.
 
 waiting on: nothing.
