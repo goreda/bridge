@@ -1,0 +1,24 @@
+--- a/Sources/GorAVMetalPresenter/core/MetalPresenter.swift
++++ b/Sources/GorAVMetalPresenter/core/MetalPresenter.swift
+@@ -450,7 +450,10 @@
+             MetalPresenterTelemetry.closedByUser = true
+         }
+         let r = renderer
+-        Task { _ = await r.close() } // async quiescence follows the fence
++        Task { // async quiescence follows the fence; the residual is recorded, never discarded
++            let residual = await r.close()
++            await MainActor.run { MetalPresenterTelemetry.closeResidualPending = residual.pendingCount }
++        }
+         return true
+     }
+     public func windowDidEnterFullScreen(_ notification: Notification) {
+@@ -1290,7 +1293,8 @@
+             // explicitly (never a convention assumption).
+             await MainActor.run { view.removeFromSuperview() }
+         }
+-        return residual
++        // The Int contract is unchanged: the same number, now carried by a typed residual.
++        return residual.pendingCount
+     }
+ 
+     /// E1 embed lifecycle (facade contract): explicit detach of the
