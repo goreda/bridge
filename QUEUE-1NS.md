@@ -1670,3 +1670,11 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **Card state:** 288-297 LANDED, 298 `2ad1bb08`, 299 `5ed7d418`, 300 `71f73a64`, 301 `e3e476fd`, 302 cut this round.
 
 **Cut-ready: six** - the six blocked multi-return rows, each with no consumer in the closure.
+
+## Round 372 (2026-12-12 07:07): card 303, the session stops calling an unreadable folder "no sidecar"
+
+**Cut:** `1ns-303` at `packets/dia-20261212-0710/` (`n=12`): `replaceSource` now keeps the whole discovery answer on the session, and `loadExactPrimary()` / `select(path:slot:)` answer `.refused(.unreadable)` exactly when that answer is `.refused(.directoryUnreadable)`. A readable folder with no sidecar still answers `.noExactSidecar`; the video is still accepted when only its sidecar folder cannot be read. Chains on 302.
+
+**The six multi-return rows are recorded, not cut:** measured twice, each is a reader with no caller in the 146-file closure. Naming a refusal nobody can reach is invisible work, so they stay in the backlog as `measured, consumerless, not cut` rather than as cut-ready rows.
+
+**Cut-ready: one** (303 itself, now packaged). The queue turns to rows with a consumer in the closure: the next round measures the 111 functions that do have a caller, filtered to the subtitle, playback and capture surfaces, and names the user-visible consequence for each before cutting.

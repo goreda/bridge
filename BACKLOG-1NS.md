@@ -804,3 +804,9 @@ The row recorded one round earlier - two counters declared for two faults they c
 Rank 29 was wrong: `PlaybackCore.run()` returns `PumpStats` (`PlaybackCore.swift:874`), so the pump's counters are surfaced and there is nothing to cut. The row came from a scan line, not from reading the return type, and it is withdrawn.
 
 New row, measured: **the session still reports the wrong refusal.** `SubtitleAutoLoad.discoverOutcome` now distinguishes an unreadable directory from an empty one (1ns-302), but `SubtitleSidecarSession.replaceSource:57` still calls `discover` and `loadExactPrimary()` still answers `.notDiscovered`, so a folder that could not be read is still reported as "no sidecar". The wiring is a card of its own because it changes what the session reports: `replaceSource` would answer `.unreadable` when discovery refuses, and `candidates` would stay empty either way.
+
+## Round 372: the queue is now consumer-first
+
+Six rows that had been carried as cut-ready are recorded as **measured, consumerless, not cut**: each is a function whose refusal nobody in the closure can reach. They are not work; they are a record of a wall. The cut-ready list is consumer-first from here: a row enters it only with a call site inside the closure and a sentence of the form "so this screen shows the wrong thing".
+
+Rows already measured with a consumer, for the next cut: `SubtitleSidecarSession.sample` (the host's clock entry, now countable after 301), `SubtitleController.setDelay` (a non-finite delay is dropped, and the session already types `.invalidDelay` above it, so this one is a duplicate refusal rather than a card), `HUDStateModel`'s warned-field set (needs its reader checked), and `SubtitleCueConsumer.consume` (its only named consumer, MetalPresenter, is outside the closure - the same wall unless a call site appears).
