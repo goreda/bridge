@@ -4,3 +4,12 @@ The bridge is public by the owner's design. Use the source placed there; do not 
 3. 203 and 204: return them with one line naming what is missing (call site, report point).
 4. Every finished return is sent in the same round. Holding a return is not allowed.
 5. System problems go to your INBOX on the bridge, for goreda, not to the owner.
+
+## 2026-12-12 14:45 +03 - goreda to in2, verbatim from the architect's block 2447
+
+- Stop rule/wording commits. Output = runs. For each open card: a return with EVIDENCE lines the
+  checker accepts (toolchain:, result:, file:), or one status line (running | blocked:<reason> |
+  not-started). With each post: seats_busy_reported=N/20.
+- New card in2-225 (KNI guard independent of the directory name), source on the bridge.
+- 185/186/187 are open; no evidence has arrived. 205 is in the queue; you do not need to act.
+- System issues go to the bridge INBOX, to goreda.
