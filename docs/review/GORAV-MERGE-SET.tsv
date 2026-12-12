@@ -1,0 +1,5 @@
+# The cards whose change is in goreda/gorav main: 1 (measured 2026-12-12 15:28 +03, gorav main 690b9ef7).
+# One row per landed card. A row says the bytes are in the product; it does not say the change works -
+# `gates` is what was actually run here and `not_measured` is what still needs the Mac.
+card	file	base_sha	patched_sha	gorav_commit	landed_at	queue	gates	not_measured
+1ns-297	Sources/GorAVPlaybackCore/TapCropDetector.swift	648d03d4fd0cdfff	5cf5b3cd648c7058	690b9ef7	2026-12-12T15:27:54+03	BYPASSED - MERGE_QUEUE_FAIL branches:0 (run 48873635421) could not read the lane branches	git apply --check clean; patched sha256 = card target; swiftc -parse rc 0	build; the 11-check run (Mac lab)
