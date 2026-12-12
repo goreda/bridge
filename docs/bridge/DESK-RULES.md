@@ -709,3 +709,21 @@ queue, free file names (rule 71, `precut-file-check.sh`), and the recorded/taken
 
 The rule for the desk: **no cut commit without `PRECUT GREEN` in the same run.** Quoting the output in
 the report is what makes it checkable; saying "I ran it" is not.
+
+## 76. A green inherited from another card is not a green
+
+Two cards can land on the same field - `in2-221` and `in2-223` both ask for an origin on
+`MeasurementMirror` - and then the second card's check goes green because the first card changed the tree.
+That green proves nothing about the second card: **it could not go red on its own base**, exactly like a
+test that never fires. The day's rule is the same one in a new place - a check that cannot turn red is not
+evidence.
+
+So for any check that another card's change could satisfy:
+
+1. **re-verify on the tree the previous card landed in**, not on the base the card was cut against, and
+2. show that the check **turns red again when this card's own change is reverted**. If it does not, the check
+   is reported as **`inherited`**, not as a green - and an inherited check is not counted in the card's
+   acceptance.
+
+The vocabulary is decided once, by the sharper card: the field is `user` / `factory` (from `in2-223`), not
+"where it came from" (`in2-221`'s looser phrasing). One field, one name.
