@@ -1,6 +1,6 @@
 # 1ns-303v2 - a sidecar folder that could not be read stops answering "no sidecar"
 
-Block dia-20261212-0715. Module: GorAVSubtitles. Size M1. **Supersedes 1ns-303**, whose patched file was cut from the pre-301 bytes and silently dropped the `cueSampleCounters` accessor 1ns-301 had landed.
+Block dia-20261212-0715. Module: GorAVSubtitles. Size M1. **Supersedes 1ns-303**, whose patched file was cut from the pre-301 bytes and silently dropped the `cueSampleCounters` accessor 1ns-301 had landed. 1ns-303 landed as `d3ff1a1b` and ops reverted it as `6243bae1`; this card is cut against the reverted tip, which carries 1ns-301 and 1ns-302.
 
 Base pin: `Sources/GorAVSubtitles/SubtitleSidecarSession.swift` **as 1ns-301 left it**, sha256 `fa3a8f7e85f4c956b8fbc0ee721e2b463bc3bd439e6743128b422327c22aa89d` (181 lines, blob `be57e6d3`), read from the landed tip. Chains on 1ns-301 and 1ns-302.
 

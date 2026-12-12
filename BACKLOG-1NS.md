@@ -804,3 +804,9 @@ The row recorded one round earlier - two counters declared for two faults they c
 Rank 29 was wrong: `PlaybackCore.run()` returns `PumpStats` (`PlaybackCore.swift:874`), so the pump's counters are surfaced and there is nothing to cut. The row came from a scan line, not from reading the return type, and it is withdrawn.
 
 New row, measured: **the session still reports the wrong refusal.** `SubtitleAutoLoad.discoverOutcome` now distinguishes an unreadable directory from an empty one (1ns-302), but `SubtitleSidecarSession.replaceSource:57` still calls `discover` and `loadExactPrimary()` still answers `.notDiscovered`, so a folder that could not be read is still reported as "no sidecar". The wiring is a card of its own because it changes what the session reports: `replaceSource` would answer `.unreadable` when discovery refuses, and `candidates` would stay empty either way.
+
+## Rule 57 and the 303 re-cut, round 373
+
+A card's base is the last **landed** patched form of the files it touches, read from the landed tip, not from a worktree that predates another card's landing. 1ns-303 broke that: it was cut from the `1351be55` session file and its patched form dropped 1ns-301's `cueSampleCounters` accessor, while its own diff and `git apply --check` stayed clean. `diff base patched | grep '^<'` must name only lines the card itself rewrites - that is the check that would have caught it.
+
+303v2 supersedes it, cut against `6243bae1` after ops reverted 372: base `fa3a8f7e` (301 landed), patched `9f8c6dde`, accessor present, same twelve checks.
