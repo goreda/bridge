@@ -1,0 +1,70 @@
+--- a/Sources/GorAVPlaybackCore/PhotonAdmission.swift
++++ b/Sources/GorAVPlaybackCore/PhotonAdmission.swift
+@@ -414,17 +414,61 @@
+     public static let namespace = "~~state/gor_look_manual_v2.txt"
+     public static let schema = "manual-action-v2"
+ 
+-    public static func decodeLook(_ text: String) -> Double? {
++    /// Why a persisted manual look was refused. Eight conditions answered one `nil`, so a look the
++    /// user set and the app could not read back fell to the default with nothing said.
++    public enum LookDecodeRefusal: Equatable, Sendable, CustomStringConvertible {
++        /// The file does not start with this schema's name: another format, or an older one.
++        case wrongSchema(expected: String)
++        /// The file does not end with a newline: a truncated write.
++        case notTerminated
++        /// The value line is empty.
++        case emptyBody
++        /// The value line carries more than one line.
++        case extraLines
++        /// The number is not followed by the end of the line: trailing characters were ignored by
++        /// `strtod`, which would silently accept "1.5x".
++        case trailingGarbage(String)
++        /// The number is NaN or infinite.
++        case nonFinite(Double)
++        /// The number is outside the accepted range.
++        case outOfRange(Double)
++        public var description: String {
++            switch self {
++            case .wrongSchema(let e): return "wrongSchema(\(e))"
++            case .notTerminated: return "notTerminated"
++            case .emptyBody: return "emptyBody"
++            case .extraLines: return "extraLines"
++            case .trailingGarbage(let s): return "trailingGarbage(\(s))"
++            case .nonFinite(let v): return "nonFinite(\(v))"
++            case .outOfRange(let v): return "outOfRange(\(v))"
++            }
++        }
++    }
++
++    /// The named form: the same checks, the same order, the same acceptance.
++    public static func decodeLookOutcome(_ text: String) -> Result<Double, LookDecodeRefusal> {
+         let prefix = schema + "\n"
+-        guard text.hasPrefix(prefix), text.hasSuffix("\n") else { return nil }
++        guard text.hasPrefix(prefix) else { return .failure(.wrongSchema(expected: schema)) }
++        guard text.hasSuffix("\n") else { return .failure(.notTerminated) }
+         let body = text.dropFirst(prefix.count).dropLast()
+-        guard !body.isEmpty, !body.contains("\n") else { return nil }
++        guard !body.isEmpty else { return .failure(.emptyBody) }
++        guard !body.contains("\n") else { return .failure(.extraLines) }
+         let end = UnsafeMutablePointer<UnsafeMutablePointer<CChar>?>.allocate(capacity: 1)
+         defer { end.deallocate() }
+         let value = String(body).withCString { strtod($0, end) }
+-        guard end.pointee != nil && end.pointee!.pointee == 0 else { return nil }
+-        guard finite(value), value > Limits.lookMin, value < Limits.lookMax else { return nil }
+-        return value
++        if let tail = end.pointee, tail.pointee != 0 {
++            return .failure(.trailingGarbage(String(cString: tail)))
++        }
++        guard end.pointee != nil else { return .failure(.trailingGarbage(String(body))) }
++        guard finite(value) else { return .failure(.nonFinite(value)) }
++        guard value > Limits.lookMin, value < Limits.lookMax else { return .failure(.outOfRange(value)) }
++        return .success(value)
++    }
++
++    /// The optional answer stays exactly as it was: a value only when the named form succeeds.
++    public static func decodeLook(_ text: String) -> Double? {
++        if case .success(let value) = decodeLookOutcome(text) { return value }
++        return nil
+     }
+ 
+     public static func encodeLook(_ value: Double) -> String? {

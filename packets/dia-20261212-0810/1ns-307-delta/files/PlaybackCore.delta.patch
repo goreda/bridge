@@ -1,0 +1,107 @@
+--- a/Sources/GorAVPlaybackCore/PlaybackCore.swift
++++ b/Sources/GorAVPlaybackCore/PlaybackCore.swift
+@@ -464,25 +464,94 @@
+     /// every check passes and the assignment runs - a refused commit
+     /// never burns its ticket, and a consumed ticket always carried its
+     /// assignment.
++    /// Why a frame commit was refused. The one `false` this API answers used to cover nine
++    /// conditions. Four of them are permanent - a ticket from another cell, a ticket already
++    /// consumed, and a frame whose pts or digest is not the admitted one - and retrying those can
++    /// only ever fail again; the other five are transient. A caller that cannot tell them apart
++    /// retries a permanent refusal, which is a frozen picture in a loop.
++    public enum FrameCommitRefusal: Equatable, Sendable, CustomStringConvertible {
++        /// The commit cell is gone (torn down).
++        case cellUnavailable
++        /// The commit was attempted from inside the commit section.
++        case reentrant
++        /// The cell carries the cancel bit: a cancel or seek ACKed before this commit.
++        case cancelled
++        /// The ticket was admitted under an older presentation revision.
++        case revisionMoved(expected: UInt64, actual: UInt64)
++        /// The ticket was issued by a different commit cell.
++        case foreignTicket
++        /// The ticket was already consumed by an earlier commit.
++        case ticketAlreadyConsumed
++        /// The ticket was admitted for a different frame time.
++        case wrongFramePTS(expected: Double, actual: Double)
++        /// The ticket was admitted for a different frame digest.
++        case wrongFrameDigest(expected: String, actual: String)
++        /// The caller's own permit refused inside the section.
++        case permitRefused
++        /// False for the four permanent refusals: repeating the call cannot change the answer.
++        public var retryable: Bool {
++            switch self {
++            case .cellUnavailable, .reentrant, .cancelled, .revisionMoved, .permitRefused: return true
++            case .foreignTicket, .ticketAlreadyConsumed, .wrongFramePTS, .wrongFrameDigest: return false
++            }
++        }
++        public var description: String {
++            switch self {
++            case .cellUnavailable: return "cellUnavailable"
++            case .reentrant: return "reentrant"
++            case .cancelled: return "cancelled"
++            case .revisionMoved(let e, let a): return "revisionMoved(expected: \(e), actual: \(a))"
++            case .foreignTicket: return "foreignTicket"
++            case .ticketAlreadyConsumed: return "ticketAlreadyConsumed"
++            case .wrongFramePTS(let e, let a): return "wrongFramePTS(expected: \(e), actual: \(a))"
++            case .wrongFrameDigest(let e, let a): return "wrongFrameDigest(expected: \(e), actual: \(a))"
++            case .permitRefused: return "permitRefused"
++            }
++        }
++    }
++
++    /// The named form of the commit: same section, same checks, same order, same mutations, and a
++    /// refused commit still never burns its ticket.
+     @discardableResult
+-    public func commitFrame(_ ticket: AdmissionTicket, framePTS: Double, frameDigest: String,
+-                            permit: (() -> Bool)? = nil, assign: () -> Void) -> Bool {
+-        guard let cell else { return false }
+-        if isReentrantCall() { return false }
++    public func commitFrameOutcome(_ ticket: AdmissionTicket, framePTS: Double, frameDigest: String,
++                                   permit: (() -> Bool)? = nil,
++                                   assign: () -> Void) -> Result<Void, FrameCommitRefusal> {
++        guard let cell else { return .failure(.cellUnavailable) }
++        if isReentrantCall() { return .failure(.reentrant) }
+         commitLock.lock()
+         sectionOwner = ObjectIdentifier(Thread.current)
+         defer { sectionOwner = nil; commitLock.unlock() }
+         _testBeforeConsume?()
+         let v = cell.load()
+-        guard v & Self.cancelBit == 0,
+-              ticket.revision == (v >> Self.revShift) & Self.revMask,
+-              ticket.issued(by: self), !ticket.consumed,
+-              ticket.framePTS == framePTS, ticket.frameDigest == frameDigest,
+-              permit?() ?? true else { return false }
++        let liveRevision = (v >> Self.revShift) & Self.revMask
++        guard v & Self.cancelBit == 0 else { return .failure(.cancelled) }
++        guard ticket.revision == liveRevision else {
++            return .failure(.revisionMoved(expected: ticket.revision, actual: liveRevision))
++        }
++        guard ticket.issued(by: self) else { return .failure(.foreignTicket) }
++        guard !ticket.consumed else { return .failure(.ticketAlreadyConsumed) }
++        guard ticket.framePTS == framePTS else {
++            return .failure(.wrongFramePTS(expected: ticket.framePTS, actual: framePTS))
++        }
++        guard ticket.frameDigest == frameDigest else {
++            return .failure(.wrongFrameDigest(expected: ticket.frameDigest, actual: frameDigest))
++        }
++        guard permit?() ?? true else { return .failure(.permitRefused) }
+         ticket.consumed = true
+         _testAfterConsumeBeforeAssign?()
+         assign()
+-        return true
++        return .success(())
++    }
++
++    /// The boolean answer stays exactly as it was: true only when the named form succeeds.
++    @discardableResult
++    public func commitFrame(_ ticket: AdmissionTicket, framePTS: Double, frameDigest: String,
++                            permit: (() -> Bool)? = nil, assign: () -> Void) -> Bool {
++        if case .success = commitFrameOutcome(ticket, framePTS: framePTS, frameDigest: frameDigest,
++                                             permit: permit, assign: assign) {
++            return true
++        }
++        return false
+     }
+ }
+ 
