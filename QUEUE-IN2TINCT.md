@@ -956,7 +956,7 @@ The word `landed` read as "the fix is in the product". Measured at 12:59 by prob
 **Three numbers, three questions:**
 
 - **`recorded = 20`** - the card's commit is on the bridge's `origin/main`. That is what the state column now says; the word `landed` is gone from it.
-- **`in-product = 0`** - the fix is in `goreda/gorav` (or `goreda/middots`) main. Zero of the probed files are there, which is the expected state today: the Mac has been closed since 04:36Z and `goreda/gorav` has had no runner.
+- **`in-product = 0`** - the fix is in `goreda/gorav` (or `goreda/middots`) main. The column asks **is the file the card introduces in the product**, and the three new-file cards probed at 13:13 (`in2-217:DisplaySize.swift`, `in2-207:VideoParams.swift`, `in2-214:LabMusicModeBinding.swift`) are all `missing` - measured with `docs/bridge/in-product-check.sh`, not by hand. A card that **edits** a shipped file leaves this cell **empty, not zero**: zero would claim a measurement of something that was always there (rule 74). The Mac has been closed since 04:36Z and `goreda/gorav` has had no runner, which is the expected state today.
 - **`taken = 0`** - the lab wrote a return. `H-0978`, 2026-12-11 00:27.
 
 **And every commit this queue names now says where it lives** (rule 73): `landed: <sha>` when it is verifiable on a main, `delivered, not landed` when it was sent and is on no main, `unverifiable` when its location is not known. This record was written after `c7d0b6a4` - a commit that carried the same column an hour earlier - turned out to exist nowhere: the box that cut it was reset and the sha went with it. **A delivery is an event; a landing is a fact.**
