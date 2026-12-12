@@ -1,0 +1,40 @@
+gorav main at capture: 4b651d8d8ff6ae24b576a7ca4522f1fafb867bce
+short: 4b651d8d
+subject: workflows: the gor full-test receipt lives here too, so it can be dispatched
+commit time: 2026-12-12 07:27:22 +0300
+ref check: gh api repos/goreda/gorav/git/ref/heads/main -> 4b651d8d8ff6ae24b576a7ca4522f1fafb867bce
+           read at 2026-12-12T08:12:00Z (05:12 +03)
+
+This capture holds two things the first capture could not serve, because the first
+one walked module imports and these are executable targets and a shell module:
+
+  Sources/GorAVEmbeddedShell      2 files
+  Sources/GorAVMacShell           8 files  (card 5's AudioUnitSink.swift lives HERE, not in EmbeddedShell)
+  Sources/real-seek-tests         1 file
+  Sources/timing-ledger-tests     3 files
+  Sources/avsync-golden-tests     1 file
+  Sources/e1-headless-tests       5 files
+
+  20 files in total.
+
+captured: 2026-12-12 08:12 +03 by ops
+command: git archive 4b651d8d Sources/<dir> | tar -x -C gorav-4b651d8d-extra
+verification: every file's sha256 equals the sha256 of its blob at 4b651d8d, 20 of 20, 0 mismatches;
+              FILES.tsv carries path, bytes, sha256, git blob sha1 and ref for each of the 20
+supersedes: nothing; the modules capture keeps its own record and is not rewritten
+
+what this ref answers, measured here and not recalled:
+  Sources/GorAVMacShell/AudioUnitSink.swift       blob c99229f09613ee5702c9ea54197d2a9b3b54a7c2, 94024 B, 1588 lines
+  Sources/real-seek-tests/RealSeekTests.swift     blob 88d1876038cd5466400a75ec95eacbb068dabc66, 7801 B, 126 lines
+  Sources/timing-ledger-tests/ClockScenarioReplay.swift  blob d264b537692a1b066592574b47c13fe6a28bd406, 2930 B, 56 lines
+  Sources/avsync-golden-tests/AVSyncGoldenChecker.swift  blob 9c9805f0a5f72d3e141bf7ad124745d976182bb9, 3446 B, 60 lines
+  Sources/e1-headless-tests/main.swift           blob 0cc206b101fea6d4f16ffb32f8bc12db437da1a1, 46555 B, 855 lines
+
+  Sources/GorAVEmbeddedShell holds exactly two files and AudioUnitSink.swift is not
+  one of them: GorAVEmbeddedSession.swift and StereoLookNativeBridge.swift.
+  A second copy of AudioUnitSink.swift sits at docs/aul12/AudioUnitSink.swift
+  (blob b88b34c862ce2d20abd0362acd6e1951a2f12896, 94689 B, 1603 lines) and is NOT in this capture.
+
+why: card 1's four files are executable-target sources under Sources/*-tests, and card 5's
+     AudioUnitSink.swift is under Sources/GorAVMacShell. The first capture walked module
+     imports from GorAVPlaybackCore and could not reach either.
