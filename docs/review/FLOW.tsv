@@ -1,70 +1,529 @@
-id	lab	cut	sent	returned	second-read	merged	in_owner_build
-gorav-kit-01	1ns	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)
-1ns-119	1ns	2026-12-09	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)
-1ns-121	1ns	2026-12-09	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)
-1ns-154	1ns	2026-12-09	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)
-1ns-156	1ns	2026-12-09	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)
-1ns-157	1ns	2026-12-09	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)
-1ns-209	1ns	2026-12-11	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)
-1ns-210	1ns	2026-12-11	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)
-1ns-211	1ns	2026-12-11	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)
-1ns-212	1ns	2026-12-10	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)
-1ns-213	1ns	2026-12-10	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)
-1ns-214	1ns	2026-12-10	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)
-1ns-215	1ns	2026-12-10	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)
-1ns-216	1ns	2026-12-10	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)
-1ns-267	1ns	2026-12-11	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)
-1ns-268	1ns	2026-12-11	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)
-1ns-269	1ns	2026-12-11	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)
-1ns-270	1ns	2026-12-11	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)
-1ns-278	1ns	2026-12-11	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)
-1ns-279	1ns	2026-12-11	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)
-in2-1	in2	source missing	no	lab-fail	not measured	goreda/gorav 34caf4db2e35 2026-12-06	unknown (CI cannot read the owner's home)
-in2-2	in2	source missing	no	lab-fail	not measured	goreda/gorav 48ebddcd16cf 2026-12-06	unknown (CI cannot read the owner's home)
-in2-3	in2	source missing	no	lab-fail	not measured	goreda/gorav f6b7647d7c45 2026-12-06	unknown (CI cannot read the owner's home)
-in2-4	in2	2026-12-06	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)
-in2-5	in2	2026-12-06	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)
-in2-6	in2	2026-12-06	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)
-in2-22	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)
-in2-30	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)
-in2-31	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)
-in2-41	in2	2026-12-07	yes	lab-fail	not measured	goreda/instinct 2a6c37260288 2026-12-10	unknown (CI cannot read the owner's home)
-in2-45	in2	2026-12-07	yes	lab-fail	not measured	goreda/instinct 2a6c37260288 2026-12-10	unknown (CI cannot read the owner's home)
-in2-183	in2	2026-12-11	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)
-in2-184	in2	2026-12-11	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)
-in2-185	in2	2026-12-11	yes	template	not measured	not measured	unknown (CI cannot read the owner's home)
-in2-186	in2	2026-12-11	yes	template	not measured	not measured	unknown (CI cannot read the owner's home)
-in2-187	in2	2026-12-11	yes	template	not measured	not measured	unknown (CI cannot read the owner's home)
-in2-188	in2	2026-12-11	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)
-in2-189	in2	2026-12-11	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)
-in2-190	in2	2026-12-11	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)
-in2-191	in2	2026-12-11	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)
-in2-192	in2	2026-12-11	yes	no	not measured	goreda/gorav 20bc9c9c4653 2026-12-11	unknown (CI cannot read the owner's home)
-in2-193	in2	2026-12-11	yes	no	not measured	goreda/gorav 1adfb5499068 2026-12-11	unknown (CI cannot read the owner's home)
-in2-194	in2	2026-12-11	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)
-in2-198	in2	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)
-in2-199	in2	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)
-in2-200	in2	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)
-in2-201	in2	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)
-in2-202	in2	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)
-in2-203	in2	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)
-in2-204	in2	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)
-in2-205	in2	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)
-in2-206	in2	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)
-in2-207	in2	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)
-in2-208	in2	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)
-in2-209	in2	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)
-in2-210	in2	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)
-in2-211	in2	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)
-in2-212	in2	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)
-in2-213	in2	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)
-in2-214	in2	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)
-in2-215	in2	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)
-in2-216	in2	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)
-in2-217	in2	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)
-in2-219	in2	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)
-in2-220	in2	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)
-in2-221	in2	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)
-in2-222	in2	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)
-in2-223	in2	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)
-in2-224	in2	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)
+# cards cut=566 queued=69
+id	lab	cut	sent	returned	second-read	merged	in_owner_build	queued
+1ns-1	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+gorav-kit-01	1ns	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+1ns-002	1ns	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-2	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-3	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-4	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-5	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-6	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-7	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-8	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-9	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-10	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-11	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-12	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-13	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-14	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-15	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-16	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-17	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-18	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-19	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-20	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-21	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-22	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-23	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-24	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-25	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-26	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-27	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-28	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-29	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-30	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-31	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-32	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-33	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-34	1ns	2026-12-07	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-35	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-36	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-37	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-38	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-39	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-40	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-41	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-42	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-43	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-44	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-45	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-46	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-47	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-48	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-50	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-51	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-52	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-53	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-54	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-55	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-56	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-57	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-58	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-59	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-60	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-61	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-62	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-63	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-64	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-65	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-66	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-67	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-68	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-69	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-70	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-71	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-72	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-73	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-74	1ns	2026-12-07	yes	lab-fail	not measured	goreda/gorav c674775c353f 2026-12-08	unknown (CI cannot read the owner's home)	no
+1ns-75	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-76	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-77	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-78	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-79	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-80	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-81	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-82	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-83	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-84	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-85	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-86	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-87	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-88	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-89	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-90	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-91	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-92	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-93	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-94	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-95	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-96	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-97	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-98	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-99	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-100	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-101	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-102	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-103	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-104	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-105	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-106	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-107	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-108	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-109	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-110	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-111	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-112	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-113	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-114	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-115	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-116	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-117	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-118	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-119	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+1ns-120	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-121	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+1ns-122	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-123	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-124	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-125	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-126	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-127	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-128	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-129	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-130	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-131	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-132	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-133	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-134	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-135	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-136	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-137	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-138	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-139	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-140	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-141	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-142	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-143	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-144	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-145	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-146	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-147	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-148	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-149	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-150	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-151	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-152	1ns	2026-12-07	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-153	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-154	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+1ns-155	1ns	2026-12-07	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-156	1ns	2026-12-09	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+1ns-157	1ns	2026-12-09	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+1ns-158	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-159	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-160	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-161	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-162	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-163	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-164	1ns	2026-12-07	yes	lab-fail	not measured	goreda/gorav 85c9874ba586 2026-12-09	unknown (CI cannot read the owner's home)	no
+1ns-165	1ns	2026-12-07	yes	lab-fail	not measured	goreda/gorav 547c74aee045 2026-12-09	unknown (CI cannot read the owner's home)	no
+1ns-166	1ns	2026-12-07	yes	lab-fail	not measured	goreda/gorav f80341bcfead 2026-12-09	unknown (CI cannot read the owner's home)	no
+1ns-167	1ns	2026-12-07	yes	lab-fail	not measured	goreda/gorav f80341bcfead 2026-12-09	unknown (CI cannot read the owner's home)	no
+1ns-168	1ns	2026-12-07	yes	lab-fail	not measured	goreda/gorav f80341bcfead 2026-12-09	unknown (CI cannot read the owner's home)	no
+1ns-169	1ns	2026-12-07	yes	lab-fail	not measured	goreda/gorav b657f077e70c 2026-12-09	unknown (CI cannot read the owner's home)	no
+1ns-170	1ns	2026-12-07	yes	lab-fail	not measured	goreda/gorav 7363e15e47df 2026-12-09	unknown (CI cannot read the owner's home)	no
+1ns-171	1ns	2026-12-07	yes	lab-fail	not measured	goreda/gorav 7363e15e47df 2026-12-09	unknown (CI cannot read the owner's home)	no
+1ns-172	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-173	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-174	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-175	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-176	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-177	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-178	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-179	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-180	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-181	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-182	1ns	2026-12-07	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-183	1ns	2026-12-07	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-184	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-185	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-186	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-187	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-188	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-189	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-190	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-191	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-192	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-193	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-194	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-195	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-196	1ns	2026-12-07	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-197	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-198	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-199	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-200	1ns	2026-12-07	yes	lab-fail	not measured	goreda/instinct 8e46a0b2ae95 2026-12-10	unknown (CI cannot read the owner's home)	no
+1ns-201	1ns	2026-12-10	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-202	1ns	2026-12-10	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-203	1ns	2026-12-10	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-204	1ns	2026-12-10	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-205	1ns	2026-12-10	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-206	1ns	2026-12-10	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-207	1ns	2026-12-10	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-208	1ns	2026-12-10	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-209	1ns	2026-12-10	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+1ns-210	1ns	2026-12-10	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+1ns-211	1ns	2026-12-10	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+1ns-212	1ns	2026-12-10	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+1ns-213	1ns	2026-12-10	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+1ns-214	1ns	2026-12-10	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+1ns-215	1ns	2026-12-10	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+1ns-216	1ns	2026-12-10	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+1ns-217	1ns	2026-12-10	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-218	1ns	2026-12-10	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-219	1ns	2026-12-10	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-220	1ns	2026-12-10	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-221	1ns	2026-12-10	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-222	1ns	2026-12-10	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-223	1ns	2026-12-10	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-224	1ns	2026-12-11	yes	lab-fail	not measured	goreda/gorav 50548ec8f4b7 2026-12-10	unknown (CI cannot read the owner's home)	no
+1ns-225	1ns	2026-12-11	yes	lab-fail	not measured	goreda/gorav 50548ec8f4b7 2026-12-10	unknown (CI cannot read the owner's home)	no
+1ns-226	1ns	2026-12-11	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-227	1ns	2026-12-11	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-228	1ns	2026-12-11	yes	lab-fail	not measured	goreda/gorav 0825974da54c 2026-12-10	unknown (CI cannot read the owner's home)	no
+1ns-229	1ns	2026-12-11	yes	lab-fail	not measured	goreda/gorav 50548ec8f4b7 2026-12-10	unknown (CI cannot read the owner's home)	no
+1ns-230	1ns	2026-12-11	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-231	1ns	2026-12-11	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-232	1ns	2026-12-11	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-233	1ns	2026-12-11	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-234	1ns	2026-12-11	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-235	1ns	2026-12-11	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-236	1ns	2026-12-11	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-237	1ns	2026-12-11	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-238	1ns	2026-12-11	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-239	1ns	2026-12-11	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-240	1ns	2026-12-11	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-247	1ns	2026-12-11	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-248	1ns	2026-12-11	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-249	1ns	2026-12-11	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-250	1ns	2026-12-11	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-251	1ns	2026-12-11	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-252	1ns	2026-12-11	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-253	1ns	2026-12-11	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-254	1ns	2026-12-11	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-255	1ns	2026-12-11	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-256	1ns	2026-12-11	yes	no	not measured	goreda/instinct 1bca2e98a59d 2026-12-11	unknown (CI cannot read the owner's home)	no
+1ns-257	1ns	2026-12-11	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-258	1ns	2026-12-11	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-259	1ns	2026-12-11	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-260	1ns	2026-12-11	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-261	1ns	2026-12-11	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-262	1ns	2026-12-11	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-263	1ns	2026-12-11	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-264	1ns	2026-12-11	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-265	1ns	2026-12-11	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-266	1ns	2026-12-11	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-267	1ns	2026-12-11	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+1ns-268	1ns	2026-12-11	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+1ns-269	1ns	2026-12-11	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+1ns-270	1ns	2026-12-11	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+1ns-271	1ns	2026-12-11	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-272	1ns	2026-12-11	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-273	1ns	2026-12-11	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-274	1ns	2026-12-11	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-275	1ns	2026-12-11	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-276	1ns	2026-12-11	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-277	1ns	2026-12-11	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-278	1ns	2026-12-11	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+1ns-279	1ns	2026-12-11	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+1ns-280	1ns	2026-12-11	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-281	1ns	2026-12-11	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-282	1ns	2026-12-11	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-283	1ns	2026-12-11	yes	no	not measured	goreda/gorav 2a064b2cd4b1 2026-12-11	unknown (CI cannot read the owner's home)	no
+1ns-284	1ns	2026-12-11	yes	no	not measured	goreda/gorav 3045c76f4b0c 2026-12-11	unknown (CI cannot read the owner's home)	no
+1ns-286	1ns	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-287	1ns	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-288	1ns	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-289	1ns	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-290	1ns	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-291	1ns	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-292	1ns	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-293	1ns	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-294	1ns	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-295	1ns	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-296	1ns	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-297	1ns	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-298	1ns	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-299	1ns	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-300	1ns	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-301	1ns	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-302	1ns	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-305	1ns	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-306	1ns	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-307	1ns	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-308	1ns	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-310	1ns	2026-12-12	yes	desk-evidence	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-311	1ns	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-312	1ns	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-313	1ns	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-314	1ns	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+1ns-317	1ns	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-1	in2	source missing	no	lab-fail	not measured	goreda/gorav 34caf4db2e35 2026-12-06	unknown (CI cannot read the owner's home)	yes
+in2-2	in2	source missing	no	lab-fail	not measured	goreda/gorav 48ebddcd16cf 2026-12-06	unknown (CI cannot read the owner's home)	yes
+in2-3	in2	source missing	no	lab-fail	not measured	goreda/gorav f6b7647d7c45 2026-12-06	unknown (CI cannot read the owner's home)	yes
+in2-4	in2	2026-12-06	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+in2-5	in2	2026-12-06	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+in2-6	in2	2026-12-06	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+in2-7	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-8	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-9	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-10	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-11	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-12	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-13	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-14	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-15	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-16	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-17	in2	2026-12-07	yes	lab-fail	not measured	goreda/instinct 2a6c37260288 2026-12-10	unknown (CI cannot read the owner's home)	no
+in2-18	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-19	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-20	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-21	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-22	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+in2-23	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-24	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-25	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-26	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-27	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-28	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-29	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-30	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+in2-31	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+in2-32	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-33	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-34	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-36	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-37	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-38	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-39	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-40	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-41	in2	2026-12-07	yes	lab-fail	not measured	goreda/instinct 2a6c37260288 2026-12-10	unknown (CI cannot read the owner's home)	yes
+in2-42	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-43	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-44	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-45	in2	2026-12-07	yes	lab-fail	not measured	goreda/instinct 2a6c37260288 2026-12-10	unknown (CI cannot read the owner's home)	yes
+in2-46	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-47	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-48	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-49	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-50	in2	2026-12-07	yes	lab-fail	not measured	goreda/gorav 9fb8a7216ffd 2026-12-08	unknown (CI cannot read the owner's home)	no
+in2-52	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-53	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-54	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-55	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-56	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-57	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-58	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-59	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-60	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-61	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-62	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-63	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-64	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-65	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-66	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-67	in2	2026-12-07	yes	lab-fail	not measured	goreda/gorav 23ffc5c1c903 2026-12-09	unknown (CI cannot read the owner's home)	no
+in2-68	in2	2026-12-07	yes	lab-fail	not measured	goreda/gorav 132988d3cef8 2026-12-09	unknown (CI cannot read the owner's home)	no
+in2-69	in2	2026-12-07	yes	lab-fail	not measured	goreda/gorav 529336d7a420 2026-12-09	unknown (CI cannot read the owner's home)	no
+in2-70	in2	2026-12-07	yes	lab-fail	not measured	goreda/gorav 22c6185c133c 2026-12-09	unknown (CI cannot read the owner's home)	no
+in2-71	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-72	in2	2026-12-07	yes	lab-fail	not measured	goreda/gorav a9bc341d0fda 2026-12-09	unknown (CI cannot read the owner's home)	no
+in2-73	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-74	in2	2026-12-07	yes	lab-fail	not measured	goreda/gorav 529336d7a420 2026-12-09	unknown (CI cannot read the owner's home)	no
+in2-75	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-76	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-77	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-78	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-79	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-80	in2	2026-12-07	yes	lab-fail	not measured	goreda/gorav 4c02afbfd538 2026-12-09	unknown (CI cannot read the owner's home)	no
+in2-81	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-82	in2	2026-12-07	yes	lab-fail	not measured	goreda/gorav aed169bd1d83 2026-12-09	unknown (CI cannot read the owner's home)	no
+in2-83	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-84	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-85	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-86	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-87	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-88	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-89	in2	2026-12-07	yes	lab-fail	not measured	goreda/gorav 5eb4274ea555 2026-12-09	unknown (CI cannot read the owner's home)	no
+in2-90	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-91	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-92	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-93	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-94	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-95	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-96	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-97	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-98	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-99	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-100	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-101	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-102	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-103	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-104	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-105	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-106	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-107	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-108	in2	2026-12-07	yes	lab-fail	not measured	goreda/gorav a70044ef0276 2026-12-09	unknown (CI cannot read the owner's home)	no
+in2-109	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-110	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-111	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-112	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-113	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-114	in2	2026-12-07	yes	lab-fail	not measured	goreda/gorav 0e8fd75becbd 2026-12-09	unknown (CI cannot read the owner's home)	no
+in2-115	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-116	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-117	in2	2026-12-07	yes	lab-fail	not measured	goreda/gorav ee8b37f7717b 2026-12-09	unknown (CI cannot read the owner's home)	no
+in2-118	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-119	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-120	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-121	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-122	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-123	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-124	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-125	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-126	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-127	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-128	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-129	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-130	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-131	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-132	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-133	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-134	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-135	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-136	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-137	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-138	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-139	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-140	in2	2026-12-07	yes	lab-fail	not measured	goreda/gorav 90bc4f180ec7 2026-12-09	unknown (CI cannot read the owner's home)	no
+in2-141	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-142	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-143	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-144	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-145	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-146	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-147	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-148	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-149	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-150	in2	2026-12-07	yes	lab-fail	not measured	goreda/instinct 4d36ff2c2cd0 2026-12-10	unknown (CI cannot read the owner's home)	no
+in2-151	in2	2026-12-07	yes	lab-fail	not measured	goreda/instinct b54b75ad9813 2026-12-09	unknown (CI cannot read the owner's home)	no
+in2-152	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-153	in2	2026-12-07	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-154	in2	2026-12-07	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-155	in2	2026-12-07	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-156	in2	2026-12-07	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-157	in2	2026-12-07	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-158	in2	2026-12-07	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-159	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-160	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-161	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-162	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-163	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-164	in2	2026-12-07	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-165	in2	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-166	in2	2026-12-10	yes	lab-fail	not measured	goreda/instinct 8e46a0b2ae95 2026-12-10	unknown (CI cannot read the owner's home)	no
+in2-167	in2	2026-12-10	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-168	in2	2026-12-10	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-169	in2	2026-12-10	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-170	in2	2026-12-10	yes	lab-fail	not measured	goreda/gorav 5d90e4a7fd7e 2026-12-10	unknown (CI cannot read the owner's home)	no
+in2-171	in2	2026-12-10	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-172	in2	2026-12-10	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-173	in2	2026-12-10	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-174	in2	2026-12-10	yes	lab-fail	not measured	goreda/gorav 5d90e4a7fd7e 2026-12-10	unknown (CI cannot read the owner's home)	no
+in2-175	in2	2026-12-10	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-176	in2	2026-12-10	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-177	in2	2026-12-10	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-178	in2	2026-12-10	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-179	in2	2026-12-10	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-180	in2	2026-12-10	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-181	in2	2026-12-10	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-182	in2	2026-12-10	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-183	in2	2026-12-10	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+in2-184	in2	2026-12-10	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+in2-185	in2	2026-12-10	yes	template	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+in2-186	in2	2026-12-10	yes	template	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+in2-187	in2	2026-12-10	yes	template	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+in2-188	in2	2026-12-11	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+in2-189	in2	2026-12-11	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+in2-190	in2	2026-12-11	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+in2-191	in2	2026-12-11	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+in2-192	in2	2026-12-11	yes	no	not measured	goreda/gorav 20bc9c9c4653 2026-12-11	unknown (CI cannot read the owner's home)	yes
+in2-193	in2	2026-12-11	yes	no	not measured	goreda/gorav 1adfb5499068 2026-12-11	unknown (CI cannot read the owner's home)	yes
+in2-194	in2	2026-12-11	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+in2-195	in2	2026-12-11	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-196	in2	2026-12-11	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-197	in2	2026-12-11	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no
+in2-198	in2	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+in2-199	in2	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+in2-200	in2	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+in2-201	in2	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+in2-202	in2	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+in2-203	in2	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+in2-204	in2	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+in2-205	in2	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+in2-206	in2	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+in2-207	in2	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+in2-208	in2	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+in2-209	in2	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+in2-210	in2	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+in2-211	in2	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+in2-212	in2	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+in2-213	in2	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+in2-214	in2	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+in2-215	in2	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+in2-216	in2	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+in2-217	in2	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+in2-219	in2	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+in2-220	in2	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+in2-221	in2	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+in2-222	in2	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+in2-223	in2	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	yes
+in2-224	in2	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	yes
