@@ -1708,3 +1708,11 @@ Measured at 07:16, with that in mind: of 262 functions carrying an error-to-defa
 **Cut:** `1ns-306` at `packets/dia-20261212-0720b/` (`n=10`): `PlaybackCore.replaceVideoSource` answers `false` for eleven conditions behind seven guards; the card adds `VideoReplacementRefusal` and `replaceVideoSourceOutcome` and keeps the `Bool` signature, `true` only on success. Wiring bucket for this entry: **unknown** (no note in the file, no caller in the closure, gor's swap is the intended caller).
 
 **Six multi-return rows, re-bucketed by rule 58:** unwired 1 (`HUDStateModel`), unknown 6 (B28 `metadata`, B29 `media-title`, B30 `width`, B31 `height`, rank 13 refusal counters, rank 25 `CaptureStatsInterval` rate rule). Shrinking the unknown bucket is the next measurement, before any of those is cut.
+
+## Card 1ns-61 note (2026-12-12): where the golden is, and product versus test
+
+Card 1ns-61, file it touches: `Sources/hud-state-tests/hud-vectors.json`.
+
+**Where the golden is.** `Sources/hud-state-tests/hud-vectors.json` (goreda/gorav), 61183 B, blob `43de5659`, present at main `1059de95`. The delivery tree's `archive/gor/Packages/gorav/` mirror is partial (562 / 3.085 files), so its absence there is not evidence about gorav. The witness resolves the path from the package root at run time.
+
+**Product or test.** The Photon lane measured it: the old golden agrees with the revision it names in 34/35 vectors (photon-hud.lua v2.2.17, sha `0902f3b0`, 820 lines), and with today in 0/35. The product moved after v2.2.17: a closed section prints a single heading line and has no n/a sub-lines (photon-hud.lua:780, the same pattern in six sections). The old golden froze the owner's present as the expected output in 6/8 vectors (grain_state never set). The new golden was produced by running the authoritative Lua at `0017` (2752d3b0); 7/8 vectors set grain_state, and V8 is deliberately nil.
