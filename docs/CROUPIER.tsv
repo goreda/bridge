@@ -8402,11 +8402,11 @@ returns/team2-01/DESK-NOTE.txt	goreda/bridge@4cc3acd6d3b626a97fff382a3a57d774550
 returns/team2-01/NOTE-20261210-gor-package-linux-gate.md	goreda/bridge@d9dd3934dfd2eeddd4bb9a817989e933dbe96b2a	no card	2026-12-10T11:04:25+03:00	2026-12-12T14:34:12+03:00	
 returns/team2-01/REPORT-team2-01.md	goreda/bridge@4cc3acd6d3b626a97fff382a3a57d774550225c6	no card	2026-12-09T06:01:30+03:00	2026-12-12T14:34:12+03:00	
 packets/dia-20261212-1454/1ns-317/TASK.md	goreda/bridge@fc820db0f2bb90aaad2ed6b859bf5b73c8fd8570	1ns-317	2026-12-12T14:55:39+03:00		
-packets/dia-20261212-1452/gorav-kit-01/TASK.md	goreda/bridge@8d430fa7ee0728b2040479dfc32912e08fefb819	gorav-kit-01	2026-12-12T14:52:37+03:00		
+packets/dia-20261212-1452/gorav-kit-01/TASK.md	goreda/bridge@0731d25ec647dbaaa8ffca7db1ca79c5d3b41513	gorav-kit-01	2026-12-12T15:02:32+03:00		
 returns/1ns-310/hud-vectors.json	goreda/bridge@fc820db0f2bb90aaad2ed6b859bf5b73c8fd8570	1ns-310	2026-12-12T14:55:39+03:00	2026-12-12T14:56:16+03:00	
 returns/1ns-310/DESK-NOTE.txt	goreda/bridge@fc820db0f2bb90aaad2ed6b859bf5b73c8fd8570	1ns-310	2026-12-12T14:55:39+03:00	2026-12-12T14:56:16+03:00	
 returns/1ns-310/main.swift	goreda/bridge@fc820db0f2bb90aaad2ed6b859bf5b73c8fd8570	1ns-310	2026-12-12T14:55:39+03:00	2026-12-12T14:56:16+03:00	
 returns/1ns-310/HUDStateModel.swift	goreda/bridge@fc820db0f2bb90aaad2ed6b859bf5b73c8fd8570	1ns-310	2026-12-12T14:55:39+03:00	2026-12-12T14:56:16+03:00	
 returns/1ns-310/HUD-RED-19.log	goreda/bridge@fc820db0f2bb90aaad2ed6b859bf5b73c8fd8570	1ns-310	2026-12-12T14:55:39+03:00	2026-12-12T14:56:16+03:00	
 returns/1ns-310/SHA256SUMS	goreda/bridge@fc820db0f2bb90aaad2ed6b859bf5b73c8fd8570	1ns-310	2026-12-12T14:55:39+03:00	2026-12-12T14:56:16+03:00	
-packets/dia-20261212-1501/gorav-kit-01/TASK.md	goreda/bridge@7905b9922f4448a5c660bcb7892b207994e0c425	gorav-kit-01	2026-12-12T15:01:00+03:00		
+packets/dia-20261212-1501/gorav-kit-01/TASK.md	goreda/bridge@2ea653152dd04f41be191bf11f91f1fe8f58d35c	gorav-kit-01	2026-12-12T15:02:13+03:00		
