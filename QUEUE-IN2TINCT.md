@@ -15,18 +15,19 @@ So the lab has one open card and the 8 of 8 rule needs a fresh cut of seven. The
 
 Read 2026-12-12 10:52 +03 from this file's own latest `Card state` line and the `returns/` mirrors. The `## Open cards` table below is the round-112 cut this one replaces.
 
-| Row | state | evidence |
-| --- | --- | --- |
-| in2-185 | `returned` | `returns/in2-185/EVIDENCE.md` |
-| in2-186 | `returned` | `returns/in2-186/EVIDENCE.md` |
-| in2-187 | `returned` | `returns/in2-187/EVIDENCE.md` |
-| in2-188 | `open` | cut round 278, `packets/dia-20261211-0020/in2-188/TASK.md`; no `returns/in2-188` |
-| in2-189 | `open` | cut round 278, `packets/dia-20261211-0020/in2-189/TASK.md`; no `returns/in2-189` |
-| in2-190 | `open` | cut round 278, `packets/dia-20261211-0020/in2-190/TASK.md`; no `returns/in2-190` |
-| in2-191 | `open` | cut round 279, `packets/dia-20261211-1353/in2-191/TASK.md`; lab reports it returned (round 459) but no `returns/in2-191` exists |
-| in2-192 | `open` | cut round 291, `packets/dia-20261211-1513/in2-192/TASK.md`; lab reports it returned (round 459), no `returns/in2-192` |
-| in2-193 | `open` | cut round 291, `packets/dia-20261211-1513/in2-193/TASK.md`; lab reports it returned (round 459), no `returns/in2-193` |
-| in2-194 | `open` | cut round 291, `packets/dia-20261211-1513/in2-194/TASK.md`; lab reports it returned (round 459), no `returns/in2-194` |
+| Row | state | evidence | acceptance |
+| --- | --- | --- | --- |
+| in2-185 | `returned` | `returns/in2-185/EVIDENCE.md` | - |
+| in2-186 | `returned` | `returns/in2-186/EVIDENCE.md` | - |
+| in2-187 | `returned` | `returns/in2-187/EVIDENCE.md` | - |
+| in2-188 | `open` | cut round 278, `packets/dia-20261211-0020/in2-188/TASK.md`; no `returns/in2-188` | - |
+| in2-189 | `open` | cut round 278, `packets/dia-20261211-0020/in2-189/TASK.md`; no `returns/in2-189` | - |
+| in2-190 | `open` | cut round 278, `packets/dia-20261211-0020/in2-190/TASK.md`; no `returns/in2-190` | - |
+| in2-191 | `open` | cut round 279, `packets/dia-20261211-1353/in2-191/TASK.md`; lab reports it returned (round 459) but no `returns/in2-191` exists | - |
+| in2-192 | `open` | cut round 291, `packets/dia-20261211-1513/in2-192/TASK.md`; lab reports it returned (round 459), no `returns/in2-192` | - |
+| in2-193 | `open` | cut round 291, `packets/dia-20261211-1513/in2-193/TASK.md`; lab reports it returned (round 459), no `returns/in2-193` | - |
+| in2-194 | `open` | cut round 291, `packets/dia-20261211-1513/in2-194/TASK.md`; lab reports it returned (round 459), no `returns/in2-194` | - |
+| in2-198 | `open` | cut 2026-12-12, `packets/dia-20261212-1104/in2-198/TASK.md` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0) |
 
 Every path in the `evidence` column was checked with `git cat-file -e` at 2026-12-12 10:55 +03: 12 of 12 present, and the five absence claims (`returns/1ns-278`, `returns/1ns-279`, `returns/in2-188`, `returns/in2-191`, `returns/in2-194`) confirmed absent. A path that is not in the tree would make this column worse than prose.
 
@@ -524,3 +525,17 @@ That corrects the standing of the fallback, and it is recorded here rather than 
 **Last good read: round 306 at 19:10** - 1ns 14,468,224 B sha256 prefix `d2bca6bc` (newest `G1279`), in2 49,790,072 B sha256 prefix `b46166e0` (newest `H-0978 | 00:27`, zero occurrences of 191-194). Whether either page changed between 19:10 and 19:31 is **unknown**, and is written as unknown.
 
 **The 60-minute mirror window is at risk while this holds.** Two rounds of unreadable pages now, three episodes of 429 today. The next round tries direct HTTP first; if the 429 holds, the desk reports the window as at risk to main rather than letting an unread round look like a quiet one.
+
+## 2026-12-12 11:05 - in2-198 cut first, because it is the only one of the three left whose acceptance is entirely Linux
+
+Three rows were left cut-ready on 12-11 (`BACKLOG-IN2TINCT.md:87`): **198, 199 and 200**. They are cut in measurability order rather than rank order, because the macOS runner is down: a card whose acceptance is entirely measurable on Linux is the one that lands the moment a Mac returns, while a card that needs a Mac only piles up.
+
+**`in2-198` issued** at `packets/dia-20261212-1104/in2-198/TASK.md`, M1, `n=12`. It has **no app-side row**, so every acceptance line is measured on Linux and the card carries no `NOT_RUN (macOS)` line at all. Desk check, measured: module build exit 0, runner build exit 0, run exit 0, `ALL_CHECKS_PASS n=12` - against a one-file module built from the card's own file, which proves the card's files and not the module; the lab runs the full recipe.
+
+Next in the same order: **`in2-200`** (its app-side literal aspect is grep-verifiable on Linux), then **`in2-199`** (its app-side call is `NOT_RUN (macOS)`).
+
+`NOT_RUN (macOS)` means **not accepted**: a card carrying that line is accepted for its Linux part only, and its macOS row stays open until a Mac run exists.
+
+**Card state:** in2 open is 188-194 plus 198; cut-ready rows 199 and 200.
+
+waiting on: nothing - the Mac runner being down delays landing, not cutting.
