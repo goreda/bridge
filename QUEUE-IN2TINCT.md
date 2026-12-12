@@ -51,6 +51,7 @@ Read 2026-12-12 10:52 +03 from this file's own latest `Card state` line and the 
 | in2-220 | `cut` | cut 2026-12-12, `packets/dia-20261212-1306/in2-220/TASK.md`; no `returns/in2-220` | **`n=14`** desk run (claims 1-3); **`NOT_RUN (desk)`** covers **claim 4 only** - `hosttransform-tests` needs `GorAVAtomics`; presence-first by the owner's 13:04 correction | |
 | in2-221 | `cut` | cut 2026-12-12, `packets/dia-20261212-1324/in2-221/TASK.md`; no `returns/in2-221` | **`FAILURES 3/4`** on the base (red first, four checks); **`NOT_RUN`** covers the product test target (`GorAVAtomics`) and macOS, nothing else | |
 | in2-222 | `cut` | cut 2026-12-12, `packets/dia-20261212-1329/in2-222/TASK.md`; no `returns/in2-222` | **`FAILURES 3/4`** on the base (red first, four checks); **`NOT_RUN`** covers `live-control-tests` (`GorAVAtomics`) and macOS, nothing else | |
+| in2-223 | `cut` | cut 2026-12-12, `packets/dia-20261212-1352/in2-223/TASK.md`; no `returns/in2-223` | **`FAILURES 2/4`** on the base (red first, four checks; the two greens are evidence); **`NOT_RUN`** covers the product target (`GorAVAtomics`), macOS, and Lua execution, nothing else | |
 
 **The last column is the only one that answers "is the fix in the product", and it is empty for most rows.**
 It asks one question: *is the file this card INTRODUCES in `goreda/gorav`?* Three cards introduce a new file,
@@ -1046,3 +1047,17 @@ base. What remains for cards 26/27 is acceptance on a delivered build, not a des
 **And the magnet root source is absent from the delivery tree itself:** `grep -i magnetbrowser
 architecture/delivery.tsv` returns **0 rows**. The panel exists only as delivery snapshots
 (`archive/gor/deliveries/*/extracted/gor/Sources/gor/`), which is a structural finding, not a card target.
+
+## 2026-12-12 13:52 - in2-223 issued: the Lua names a user default, the Swift twin has nowhere to put one
+
+221 said a stored value cannot reach `PhotonGrainRuntime.bases`. This card says the sharper thing: the two
+sides do not agree that a stored value **exists**. Lua names it - `:207` `GRAIN_SIZE_BASE_USER_DEFAULT`,
+`:217` `GRAIN_STRENGTH_USER_DEFAULT` - and adaptation multiplies against it (`:423`) with a replay path
+(`:456`). Swift publishes 29 parameters with **no** `USER`/`DEFAULT` key and a `MeasurementMirror` whose 16
+fields never say whether the running size or strength is the user's or the factory's.
+
+Both sides ship the same default today (`0.80` / `6.00` vs `0.8` / `6`), which is exactly why this is not a
+number card. **Do not pick a value**: `1.00`/`3.80` are the owner's 2026-09-30 numbers and may have moved.
+
+**Desk run:** `FAILURES 2/4`, four shipped runtime files compiled standalone. The two greens (Lua names the
+concept; both sides ship the same default) are evidence and must keep holding.
