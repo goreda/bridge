@@ -651,3 +651,32 @@ A sha in a queue row, a report or a message carries one of three states, and the
 The rule exists because the desk wrote `c7d0b6a4` into a report as if it were a commit one could fetch, and it existed nowhere: the box that cut it was reset and the sha went with it. Four times tonight a record claimed a delivery and the thing was not on any main (`d89e1369`, the logbook's edition 2, `RECEIPT-TEMPLATE.md`, `c7d0b6a4`). **A delivery is an event; a landing is a fact**, and a record that only knows the event must say so in those words.
 
 Source: the owner's direction, 2026-12-12 13:06.
+
+## 74. The column header carries the question; an edit card's cell is empty, not zero
+
+`in-product` asks one thing: **is the file this card INTRODUCES in the product repo?** The probe answers
+a wider question - "does this path exist in `goreda/gorav`" - and for a card that *modifies* a shipped
+file those two questions are not the same. Measured 2026-12-12 13:13: `in2-192:IdleReading.swift` and
+`in2-202:HostTransform.swift` both probed `in-product`, and both files were shipped before those cards.
+Presence there proves nothing, because the file was always there.
+
+So the header, not a footnote, carries the question:
+
+    | in-product (the file the card introduces) |
+
+and the two cells mean different things:
+
+- **`missing`** - measured: the introduced file is not in the product.
+- **empty** - not applicable: the card edits a shipped file, so this column has no answer for it.
+
+**An empty cell is not a zero.** `0` says "I measured and there is none"; a blank says "this row cannot
+answer this question". Writing `0` over a set of edit cards is a number that looks measured and is not.
+
+`docs/bridge/in-product-check.sh` enforces the split: `<card>:<path>:new` and `<card>:<path>:edit` are
+different rows, an edit row never counts as in-product, and a missing kind is refused with rc 2 rather
+than defaulted - a default would silently reintroduce the confusion this rule removes. It also probes a
+control (`goreda/gorav` `Package.swift`) first, so a probe that cannot reach the product prints
+`UNMEASURABLE` instead of a false `MISSING`.
+
+Measured today, three new-file cards, all `missing`: `in2-217:DisplaySize.swift`,
+`in2-207:VideoParams.swift`, `in2-214:LabMusicModeBinding.swift`. That is what `in-product = 0` means.
