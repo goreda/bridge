@@ -213,7 +213,8 @@ def main():
         workers(rows)
         return
     with open('docs/review/FLOW.tsv', 'w', encoding='utf-8') as f:
-        f.write('# cards cut=%d queued=%d\n' % (len(have_packet), len(queued)))
+        f.write('# cards cut=%d queued=%d  accepted returns (returns/ path only)=%d\n'
+                % (len(have_packet), len(queued), sum(1 for r in rows if r[4] == 'yes')))
         f.write('id\tlab\tcut\tsent\treturned\tsecond-read\tmerged\tin_owner_build\tqueued\tdispatched\n')
         for r in rows:
             f.write('\t'.join(r) + '\n')

@@ -1,4 +1,4 @@
-# cards cut=566 queued=69
+# cards cut=566 queued=69  accepted returns (returns/ path only)=0
 id	lab	cut	sent	returned	second-read	merged	in_owner_build	queued	dispatched
 1ns-1	1ns	2026-12-07	yes	lab-fail	not measured	not measured	unknown (CI cannot read the owner's home)	no	2026-12-07T14:18:27+03:00
 gorav-kit-01	1ns	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	yes	2026-12-12T14:52:37+03:00
