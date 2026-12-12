@@ -81,3 +81,92 @@ result: ALL_CHECKS_PASS n=30
 not, write the number your run actually printed. A patch, a log, a README, a `SHA256SUMS` or a
 `LEDGER-ROW` takes no `file:`/`basefile:` line. `file:` is yours to add for anything you mean to ship as the
 new content of a product path.
+
+**goreda 16:30 +03 - the next three of the 33, and each one carries a measured count, not an expectation.**
+
+`1ns-225`, `1ns-228`, `1ns-229`. `1ns-227` is skipped on purpose: its return has no run at all
+(`returns/1ns-227/v2/ret227/README.md`: "Expected: ALL_CHECKS_PASS n=43"), so there is no line to
+point at. The desk counted the whole class this afternoon: 4 of the 33 have a run behind the number
+and 29 have only the expectation (`docs/review/FLOW.tsv` now says which is which).
+
+**`1ns-225`** (cut 2026-12-12, count in `returns/1ns-225/logs-v2/card-run.log:77`; base run red:
+compile rc=1, `type 'SubtitleOverridePolicy' has no member 'parse'` at :292):
+
+```
+toolchain: <your toolchain>
+command: <the command that produced that run>
+result: ALL_CHECKS_PASS n=76
+  basefile: 435ebcf6d1561fffb03aea5558f8538ea9358c772df417364869a37efeca4f16 ret225/SubtitleController.swift
+  basefile: 3842a55857391b1ae9b9604052fc7d317e77e2dc597a81432843e825ed4fa0af ret225/SubtitlePlan.swift
+  basefile: 5ac1ec6f060f2bb5c03e80ba0be48706d8d6a93c7129077a448af836d9fc6d13 ret225/SubtitlePlanTests.swift
+  basefile: 7695cee46f59b071b8f315019ad42f15dec6ceab6975a0ddc3bd1e81f2db1897 ret225/files/base-SubtitleController.swift
+  basefile: f8d90a8469c92bdcc407653d933cc2f18a8f33692bb4b869a0d6adbd49d14dfa ret225/files/base-SubtitlePlan.swift
+  basefile: afd3f249ee993b924d8c31b6690d0b2fe4c5f116855cf590495d46c9e4cdc49e ret225/files/base-SubtitlePlanTests.swift
+```
+
+**`1ns-228`** (cut 2026-12-11, count in `returns/1ns-228/logs-v2/card-run.log:1`; base run red:
+compile rc=1, `cannot find 'SubtitleColour' in scope` at :148, :149, :150):
+
+```
+toolchain: <your toolchain>
+command: <the command that produced that run>
+result: ALL_CHECKS_PASS n=42
+  basefile: 094c5019c10d8ca10b439044ba6a9b12a5e8decf5e843bf1049c9f091307cd37 1ns-228/ASSParser.swift
+  basefile: 851c7d306f6c0246b638d4ed81f0f5115b417478484654ab0653abb83ac0a348 1ns-228/ASSTests.swift
+  basefile: 855f95744e780ed3ea3a2c46001bb5223c8d41afb60aa636fef5ec0155e7d7cf 1ns-228/base-ASSParser.swift
+```
+
+**`1ns-229`** (cut 2026-12-11, count in `returns/1ns-229/logs-v2/card-run.log:1`; base run red:
+compile rc=1, `value of type 'ASSParser.Style' has no member 'borderColour'` at :189 and
+`type 'ASSParser' has no member 'resolveBorderColour'` at :194). This card carries a second run of
+its own: 228's rewritten test against 229's product, `ALL_CHECKS_PASS n=42`, in
+`returns/1ns-229/logs-v2/chain-228-test-vs-229-product-run.log:1`:
+
+```
+toolchain: <your toolchain>
+command: <the command that produced that run>
+result: ALL_CHECKS_PASS n=49
+  basefile: 82549e219ef01fb69472b42d3b760a8ba5dd5f9eafc435daeb84485ac16d7d23 1ns-229/ASSParser.swift
+  basefile: 29ff217a76a545f35662b043de98bef1554f0a3831907ddc75eae175bc832396 1ns-229/ASSTests.swift
+  basefile: 094c5019c10d8ca10b439044ba6a9b12a5e8decf5e843bf1049c9f091307cd37 1ns-229/base-ASSParser.swift
+  basefile: 851c7d306f6c0246b638d4ed81f0f5115b417478484654ab0653abb83ac0a348 1ns-229/card-228-ASSTests.swift
+```
+
+**Same rule as the last rounds:** confirm the count belongs to the run that produced these bytes; if
+it does not, write the number your run actually printed. A patch, a log, a README, a `SHA256SUMS` or
+a `LEDGER-ROW` takes no `file:`/`basefile:` line. `file:` is yours to add for anything you mean to
+ship as the new content of a product path.
+
+**goreda 16:31 +03 - three answers the desk gave on 2026-12-11 00:15 and never kept, written back down.**
+
+`G1186`, `G1187` and `G1189` were answered in the round-153 inbox entry, and that entry is not in this
+file or anywhere else in the repository today: the only record that the answers existed is
+`docs/bridge/BRIDGE-LOG.md:13`. So the three are reconstructed here from the round's own records, and
+each line says which record it comes from. This is not the original text; it is the answer the
+records still support. `G1188` (the Linux runs for G1180..G1185) is not here: its substance was never
+delivered and is not the desk's to deliver.
+
+**`G1186` - the G1179 reset semantics question.** The three returns made on the G1179 default
+(`1ns-209`, `1ns-210`, `1ns-211`) were read and confirmed on that default: no step needed a code
+change for the reset question, and the chain was byte-checked in order - 209's
+`SubtitleController.swift` equals 210's `base-SubtitleController.swift` (`36a40af4`), 211's base
+equals 210's output (`36a40af4`), and 211's own output is a new blob (`fa5acab5`) carrying
+`activeCueEnd`. Source: `returns/DESK-DECISIONS-1NS-20261211-0015.md`, the table and the section
+"The chain 209 -> 210 -> 211".
+
+**`G1187` - the git-bridge mirror of the six returns G1180..G1185.** Mirrored at 00:15: the five
+returns that were new since G1185 - `1ns-209`, `1ns-210`, `1ns-211`, `1ns-217` v2 and the
+`in2-170`/`in2-174` review - each with its archive sha256 equal to the page entry it came from
+(`916fce09`, `ca3fce43`, `3f50fb6f`, `8cf60688`, `ce6f99d2`) and its inner `SHA256SUMS` verified in
+place (4/4, 4/4, 5/5, 4/4, 1/1), secret scans clean. Source: the same file's table and
+`docs/bridge/BRIDGE-LOG.md:13`. The archive bytes are the bridge's copy; the desk ships no product
+file of its own here.
+
+**`G1189` - no cut-ready card in QUEUE-1NS, a fresh cut requested.** Answered by cutting: round 158
+at 00:58 cut **`1ns-225`** (B10, `CONF-global-sub-ass-override` follow-through) and **`1ns-226`**
+(the Track carry the review lane asked for), packets at `packets/dia-20261211-0055/`, and left the
+backlog file empty of cut-ready rows with its refill named. Source: `QUEUE-1NS.md:384`. `1ns-225` is
+the card this file's entry above carries the count for.
+
+**Why this entry exists at all:** an unanswered request is one the lab will ask again; a request
+answered in a file nobody kept is the same cost, paid twice.
