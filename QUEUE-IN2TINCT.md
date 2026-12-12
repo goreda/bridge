@@ -911,7 +911,7 @@ Nothing in this bucket. Every card this desk cut after 11:04 is on `origin/main`
 
 **A number corrected in place:** this section first said "8 rows" in bucket 3. The bucket holds **7** (`in2-188` to `in2-194`), which is what the table now says. The count was wrong, not the list; the wrong number is recorded here rather than quietly replaced.
 
-**What the three buckets say together:** 20 landed, 0 taken, 7 stale - and `in2-217` is counted in bucket 1. The number that matters for the leg is **taken = 0**, and it is now a column instead of a feeling.
+**What the three buckets say together:** `recorded = 20`, `in-product = 0`, `taken = 0`, `stale = 7` - and `in2-217` is counted in bucket 1. The number that matters for the leg is **`taken = 0`**, and it is now a column instead of a feeling. This line used to say "20 landed": that is the same mistake the state column was fixed to stop making, and the fix is the same one - the summary of a column has to use the column's word.
 
 ### The rule this corrects
 
