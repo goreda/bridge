@@ -1670,3 +1670,17 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **Card state:** 288-297 LANDED, 298 `2ad1bb08`, 299 `5ed7d418`, 300 `71f73a64`, 301 `e3e476fd`, 302 cut this round.
 
 **Cut-ready: six** - the six blocked multi-return rows, each with no consumer in the closure.
+
+## Desk rule 57 (2026-12-12 07:10): a card's base is the last landed patched form of the files it touches
+
+A card's base file is that product file **as the most recently landed card left it**, not the version at the moment the card was first cut. Before cutting, read the file from the landed tip - `git show origin/main:packets/<block>/<card>/files/<File>.patched.swift` - never from a worktree that predates another card's landing, and never from a sha carried in memory. Then check the new patched file removes nothing another card added: `diff base patched | grep '^<'` must name only the lines this card itself rewrites.
+
+Why the delta rule does not cover it: a delta patch only has to be consistent inside its own diff, so `git apply --check` passes while the patch quietly deletes a line an earlier card landed. 1ns-303 was cut that way and dropped 1ns-301's `cueSampleCounters` accessor from the same file.
+
+## Round 373 (2026-12-12 07:10): 303 re-cut as 303v2 against `6243bae1`
+
+**Landed, then reverted:** 1ns-303 (372, `d3ff1a1b`) shipped a `SubtitleSidecarSession.patched.swift` cut from the `1351be55` bytes, so it did not contain 1ns-301's `cueSampleCounters` accessor (`25,28d28` against 301's patched file). The card's own diff was clean and `git apply --check` passed; the loss was only visible against the landed tip. Ops reverted it as `6243bae1`.
+
+**Re-cut:** `1ns-303v2` at `packets/dia-20261212-0715/`, cut against `6243bae1` (which carries 301 and 302). Base `fa3a8f7e` (301's landed patched file, blob `be57e6d3`, 181 lines), patched `9f8c6dde` (194 lines). `diff base patched` names only the two lines this card rewrites, and the accessor is present. The test file is unchanged (`c8c742bd`).
+
+**The queue is consumer-first and empty of cut-ready rows:** the six multi-return rows are recorded as measured and consumerless, rank 29 was withdrawn as wrong, and 303v2 closes the discovery row. The next round measures rows that have a call site inside the closure before cutting any of them.
