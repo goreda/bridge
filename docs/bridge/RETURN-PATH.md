@@ -110,3 +110,10 @@ hours** after its cut gets one status line in the lab's INBOX: `running`, `block
 
 **(B3) Seats.** Every lab sends `seats_busy_reported=N/20` with each return or status line. It is a lab
 report, not a desk measurement, and is labelled as such wherever it is recorded.
+
+**(B7) Deletion rule for the croupier's bridge copy.** A row in `docs/CROUPIER.tsv` is deleted only when
+both hold: the card is **closed** (merged or withdrawn), and **the pulled bytes are verified in
+instinct**. `deleted_at` is written in the **same commit** as the deletion, never in a later one. A row
+whose bytes are not yet verified in instinct stays, whatever the card's state: the bridge copy is the
+only copy until then, and deleting it first would leave nothing to verify against.
+
