@@ -39,6 +39,7 @@ Read 2026-12-12 10:52 +03 from this file's own latest `Card state` line and the 
 | in2-207 | `open` | cut 2026-12-12, `packets/dia-20261212-1130/in2-207/TASK.md`; no `returns/in2-207` | **`n=12`** desk run on the new file; **acceptance for the wiring = the lab's full `GorAVFFmpegAdapter` build, NOT a desk number** (desk_compilable NO); no macOS row |
 | in2-208 | `open` | cut 2026-12-12, `packets/dia-20261212-1145/in2-208/TASK.md`; no `returns/in2-208` | **`n=12`** desk run on the new file; **acceptance for the wiring = the lab's full `real-seek-tests` build, NOT a desk number** (desk_compilable NO); no macOS row |
 | in2-209 | `open` | cut 2026-12-12, `packets/dia-20261212-1152/in2-209/TASK.md`; no `returns/in2-209` | **`n=12`** desk run on the new file (Swift 6.0.3 reinstalled 11:50); **`NOT_RUN (macOS)`** for the call site - the sink is macOS-only and in no Linux target, so that row is **not accepted** |
+| in2-210 | `open` | cut 2026-12-12, `packets/dia-20261212-1205/in2-210/TASK.md`; no `returns/in2-210` | **`n=12`** desk run on the new file; **`NOT_RUN (macOS)`** for the call site - a Linux pass must never be reported for the sink file, so that row is **not accepted** |
 
 Every path in the `evidence` column was checked with `git cat-file -e` at 2026-12-12 11:26 +03: 19 of 19 present, and the twelve absence claims (`returns/1ns-278`, `returns/1ns-279`, `returns/in2-188`, `returns/in2-191`, `returns/in2-194`, `returns/in2-200`, `returns/in2-199`, `returns/in2-201`, `returns/in2-202`, `returns/in2-203`, `returns/in2-204`, `returns/in2-205`) confirmed absent. A path that is not in the tree would make this column worse than prose.
 
@@ -725,5 +726,17 @@ Both copies were read whole at the pin: the product sink `Sources/GorAVMacShell/
 The card types the conjunction and refuses a partial one by name, in a fixed order (dispose, readers, witness, receipt), with the proof bound to its registration and generation and no public initialiser. Over the 16-case matrix exactly one combination mints - pinned by S10, not asserted in prose.
 
 **Acceptance:** desk run measured (`ALL_CHECKS_PASS n=12`, zero `^FAIL`) on the toolchain reinstalled after the reset, and **one `NOT_RUN (macOS)` row for the call site** - the sink is AppKit/CoreAudio and sits in no Linux target, so that row is not accepted and the card is accepted for its Linux part only.
+
+waiting on: nothing.
+
+## 2026-12-12 12:06 - in2-210 issued: the sink's Linux green is a green on an empty file
+
+**`in2-210` issued** at `packets/dia-20261212-1205/in2-210/TASK.md` for `SINK-VACUOUS-LINUX` (rank 3 of refill r1), pin `7e9446b5`.
+
+Measured at the pin on `Sources/GorAVMacShell/AudioUnitSink.swift` (94,024 B / 1,588 lines / blob `c99229f0`): line **1** is `#if canImport(AppKit) && canImport(CoreAudio)`, line **1587** is its `#endif`, and `canImport` appears exactly once in the file. The whole body is inside the guard, so a Linux build of that file compiles nothing - and the sweep's row 132 for `gorav-sink-check` is PASS with that body excluded.
+
+The card makes the distinction enforceable rather than a note in a table: `.pass` needs a compiled body **and** zero failures, an excluded body is `.notRun(.bodyExcluded(platform:guardText:))` naming both, and failures measured against uncompiled code are not reported as failures. Over the matrix exactly three cases are green, pinned by S4.
+
+**Acceptance:** desk run measured (`ALL_CHECKS_PASS n=12`, zero `^FAIL`) on the new file, and one `NOT_RUN (macOS)` row for the call site - the sink is in no Linux target, so a Linux pass is exactly what this card forbids claiming.
 
 waiting on: nothing.
