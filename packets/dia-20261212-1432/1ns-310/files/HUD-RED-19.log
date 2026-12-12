@@ -1,0 +1,1179 @@
+FAIL V1-all-sections-hdr.step7.osd
+  line 14:
+    got  sharp	      adaptive: on   src/out: 1080/2160   m: 0.85
+    want sharp	      adaptive: on   src/out: 1080/2160   m: 0.85 
+  line 15:
+    got  sharp	      (open-loop, source-height only, attenuation only,
+    want grain	photon grain
+  line 16:
+    got  sharp	      synthetic basis, not noise-adaptive) 
+    want grain	      amount: unavailable   fps: 24.00  feed: live
+  line 17:
+    got  grain	photon grain
+    want grain	      size: unavailable (legacy scale)   hue: 42°
+  line 18:
+    got  grain	      amount: 0.00   fps: 0.00  feed: live
+    want grain	      strength: 0.62
+  line 19:
+    got  grain	      base size: not measured yet (neutral 1.0)  trim x1.04   hue: 0°
+    want grain	      scene → peak: 0.72   contrast: 0.31
+  line 20:
+    got  grain	      strength: 0.00  auto, source noise measured (x0.580)
+    want grain	      noise: 0.12   motion: 0.05
+  line 21:
+    got  grain	      scene → peak: 0.72   contrast: 0.31
+    want grain	      resolution scale: auto 1.12x 
+  line 22:
+    got  grain	      noise: 0.12   motion: 0.05
+    want chrome	photon chrome 
+  line 23:
+    got  grain	      resolution scale: on, video size not known yet
+    want negativ	photon negativ — mask
+  line 24:
+    got  grain	      density: 0.50 neutral, strength from sampled frames 
+    want <absent>
+  line 25:
+    got  chrome	photon chrome 
+    want <absent>
+  line 26:
+    got  negativ	photon negativ — mask
+    want <absent>
+FAIL V1-all-sections-hdr.replay
+FAIL V2-guard-corrupt-hold.step3.osd
+  line 5:
+    got  bright	photoff bright
+    want bright	photoff bright 
+  line 6:
+    got  bright	      backlight: n/a   inertia: n/a   cut: no   feed: no feed
+    want sharp	photoff sharp 
+  line 7:
+    got  bright	      ambient: n/a 
+    want grain	photon grain
+  line 8:
+    got  sharp	photoff sharp
+    want grain	      amount: unavailable   fps: 24.00  feed: live
+  line 9:
+    got  sharp	      global: 0.00   halo: 0.00   texture: 0.00
+    want grain	      size: unavailable (legacy scale)   hue: 42°
+  line 10:
+    got  sharp	      peak: 0.72   contrast: 0.31   noise: 0.12
+    want grain	      strength: 0.62
+  line 11:
+    got  sharp	      motion: 0.05   amount: 0.00   fine-mix: 0.00
+    want grain	      scene → peak: 0.72   contrast: 0.31
+  line 12:
+    got  sharp	      algo: Hybrid  bands  F: 0.00  M: 0.00  C: 0.00
+    want grain	      noise: 0.12   motion: 0.05
+  line 13:
+    got  sharp	      content-adapt: off   temporal: Phase1(EMA) 
+    want grain	      resolution scale: auto 1.12x 
+  line 14:
+    got  grain	photon grain
+    want chrome	photoff chrome 
+  line 15:
+    got  grain	      amount: 0.00   fps: 0.00  feed: live
+    want negativ	photoff negativ
+  line 16:
+    got  grain	      base size: not measured yet (neutral 1.0)  trim x1.04   hue: 0°
+    want <absent>
+  line 17:
+    got  grain	      strength: 0.00  auto, source noise measured (x0.580)
+    want <absent>
+  line 18:
+    got  grain	      scene → peak: 0.72   contrast: 0.31
+    want <absent>
+  line 19:
+    got  grain	      noise: 0.12   motion: 0.05
+    want <absent>
+  line 20:
+    got  grain	      resolution scale: on, video size not known yet
+    want <absent>
+  line 21:
+    got  grain	      density: 0.50 neutral, strength from sampled frames 
+    want <absent>
+  line 22:
+    got  chrome	photoff chrome 
+    want <absent>
+  line 23:
+    got  negativ	photoff negativ
+    want <absent>
+FAIL V2-guard-corrupt-hold.step5.osd
+  line 5:
+    got  bright	photoff bright
+    want bright	photoff bright 
+  line 6:
+    got  bright	      backlight: n/a   inertia: n/a   cut: no   feed: no feed
+    want sharp	photoff sharp 
+  line 7:
+    got  bright	      ambient: n/a 
+    want grain	photon grain
+  line 8:
+    got  sharp	photoff sharp
+    want grain	      amount: unavailable   fps: 24.00  feed: live
+  line 9:
+    got  sharp	      global: 0.00   halo: 0.00   texture: 0.00
+    want grain	      size: unavailable (legacy scale)   hue: 42°
+  line 10:
+    got  sharp	      peak: 0.00   contrast: 0.31   noise: 0.12
+    want grain	      strength: 0.62
+  line 11:
+    got  sharp	      motion: 0.05   amount: 0.00   fine-mix: 0.00
+    want grain	      scene → peak: 0.00   contrast: 0.31
+  line 12:
+    got  sharp	      algo: Hybrid  bands  F: 0.00  M: 0.00  C: 0.00
+    want grain	      noise: 0.12   motion: 0.05
+  line 13:
+    got  sharp	      content-adapt: off   temporal: Phase1(EMA) 
+    want grain	      resolution scale: auto 1.12x 
+  line 14:
+    got  grain	photon grain
+    want chrome	photoff chrome 
+  line 15:
+    got  grain	      amount: 0.00   fps: 0.00  feed: live
+    want negativ	photoff negativ
+  line 16:
+    got  grain	      base size: not measured yet (neutral 1.0)  trim x1.04   hue: 0°
+    want <absent>
+  line 17:
+    got  grain	      strength: 0.00  auto, source noise measured (x0.580)
+    want <absent>
+  line 18:
+    got  grain	      scene → peak: 0.00   contrast: 0.31
+    want <absent>
+  line 19:
+    got  grain	      noise: 0.12   motion: 0.05
+    want <absent>
+  line 20:
+    got  grain	      resolution scale: on, video size not known yet
+    want <absent>
+  line 21:
+    got  grain	      density: 0.50 neutral, strength from sampled frames 
+    want <absent>
+  line 22:
+    got  chrome	photoff chrome 
+    want <absent>
+  line 23:
+    got  negativ	photoff negativ
+    want <absent>
+FAIL V2-guard-corrupt-hold.replay
+FAIL V3-fold-toggle-trajectory.step4.osd
+  line 4:
+    got  photon	      scene: mid   ring: 0.0 (lvl 0.00) 
+    want photon	      scene: mid   ring: 12.3 (lvl 0.44) 
+  line 5:
+    got  bright	photoff bright
+    want bright	photoff bright 
+  line 6:
+    got  bright	      backlight: n/a   inertia: n/a   cut: no   feed: no feed
+    want sharp	photoff sharp 
+  line 7:
+    got  bright	      ambient: n/a 
+    want grain	photon grain
+  line 8:
+    got  sharp	photoff sharp
+    want grain	      amount: unavailable   fps: 24.00  feed: live
+  line 9:
+    got  sharp	      global: 0.00   halo: 0.00   texture: 0.00
+    want grain	      size: unavailable (legacy scale)   hue: 42°
+  line 10:
+    got  sharp	      peak: 0.72   contrast: 0.31   noise: 0.12
+    want grain	      strength: 0.62
+  line 11:
+    got  sharp	      motion: 0.05   amount: 0.00   fine-mix: 0.00
+    want grain	      scene → peak: 0.72   contrast: 0.31
+  line 12:
+    got  sharp	      algo: Hybrid  bands  F: 0.00  M: 0.00  C: 0.00
+    want grain	      noise: 0.12   motion: 0.05
+  line 13:
+    got  sharp	      content-adapt: off   temporal: Phase1(EMA) 
+    want grain	      resolution scale: auto 1.12x 
+  line 14:
+    got  grain	photon grain
+    want chrome	photon chrome 
+  line 15:
+    got  grain	      amount: 0.00   fps: 0.00  feed: live
+    want negativ	photoff negativ
+  line 16:
+    got  grain	      base size: not measured yet (neutral 1.0)  trim x1.04   hue: 0°
+    want <absent>
+  line 17:
+    got  grain	      strength: 0.00  auto, source noise measured (x0.580)
+    want <absent>
+  line 18:
+    got  grain	      scene → peak: 0.72   contrast: 0.31
+    want <absent>
+  line 19:
+    got  grain	      noise: 0.12   motion: 0.05
+    want <absent>
+  line 20:
+    got  grain	      resolution scale: on, video size not known yet
+    want <absent>
+  line 21:
+    got  grain	      density: 0.50 neutral, strength from sampled frames 
+    want <absent>
+  line 22:
+    got  chrome	photon chrome 
+    want <absent>
+  line 23:
+    got  negativ	photoff negativ
+    want <absent>
+FAIL V3-fold-toggle-trajectory.replay
+FAIL V4-sync-fold-to-enabled.step4.osd
+  line 4:
+    got  photon	      scene: mid   ring: 0.0 (lvl 0.00) 
+    want photon	      scene: mid   ring: 12.3 (lvl 0.44) 
+  line 5:
+    got  bright	photoff bright
+    want bright	photoff bright 
+  line 6:
+    got  bright	      backlight: n/a   inertia: n/a   cut: no   feed: no feed
+    want sharp	photoff sharp 
+  line 7:
+    got  bright	      ambient: n/a 
+    want grain	photon grain
+  line 8:
+    got  sharp	photoff sharp
+    want grain	      amount: unavailable   fps: 24.00  feed: live
+  line 9:
+    got  sharp	      global: 0.00   halo: 0.00   texture: 0.00
+    want grain	      size: unavailable (legacy scale)   hue: 42°
+  line 10:
+    got  sharp	      peak: 0.72   contrast: 0.31   noise: 0.12
+    want grain	      strength: 0.62
+  line 11:
+    got  sharp	      motion: 0.05   amount: 0.00   fine-mix: 0.00
+    want grain	      scene → peak: 0.72   contrast: 0.31
+  line 12:
+    got  sharp	      algo: Hybrid  bands  F: 0.00  M: 0.00  C: 0.00
+    want grain	      noise: 0.12   motion: 0.05
+  line 13:
+    got  sharp	      content-adapt: off   temporal: Phase1(EMA) 
+    want grain	      resolution scale: auto 1.12x 
+  line 14:
+    got  grain	photon grain
+    want chrome	photon chrome 
+  line 15:
+    got  grain	      amount: 0.00   fps: 0.00  feed: live
+    want negativ	photoff negativ
+  line 16:
+    got  grain	      base size: not measured yet (neutral 1.0)  trim x1.04   hue: 0°
+    want <absent>
+  line 17:
+    got  grain	      strength: 0.00  auto, source noise measured (x0.580)
+    want <absent>
+  line 18:
+    got  grain	      scene → peak: 0.72   contrast: 0.31
+    want <absent>
+  line 19:
+    got  grain	      noise: 0.12   motion: 0.05
+    want <absent>
+  line 20:
+    got  grain	      resolution scale: on, video size not known yet
+    want <absent>
+  line 21:
+    got  grain	      density: 0.50 neutral, strength from sampled frames 
+    want <absent>
+  line 22:
+    got  chrome	photon chrome 
+    want <absent>
+  line 23:
+    got  negativ	photoff negativ
+    want <absent>
+FAIL V4-sync-fold-to-enabled.step6.osd
+  line 4:
+    got  photon	      scene: mid   ring: 0.0 (lvl 0.00) 
+    want photon	      scene: mid   ring: 12.3 (lvl 0.44) 
+  line 5:
+    got  bright	photoff bright
+    want bright	photoff bright 
+  line 6:
+    got  bright	      backlight: n/a   inertia: n/a   cut: no   feed: no feed
+    want sharp	photoff sharp 
+  line 7:
+    got  bright	      ambient: n/a 
+    want grain	photon grain
+  line 8:
+    got  sharp	photoff sharp
+    want grain	      amount: unavailable   fps: 24.00  feed: live
+  line 9:
+    got  sharp	      global: 0.00   halo: 0.00   texture: 0.00
+    want grain	      size: unavailable (legacy scale)   hue: 42°
+  line 10:
+    got  sharp	      peak: 0.72   contrast: 0.31   noise: 0.12
+    want grain	      strength: 0.62
+  line 11:
+    got  sharp	      motion: 0.05   amount: 0.00   fine-mix: 0.00
+    want grain	      scene → peak: 0.72   contrast: 0.31
+  line 12:
+    got  sharp	      algo: Hybrid  bands  F: 0.00  M: 0.00  C: 0.00
+    want grain	      noise: 0.12   motion: 0.05
+  line 13:
+    got  sharp	      content-adapt: off   temporal: Phase1(EMA) 
+    want grain	      resolution scale: auto 1.12x 
+  line 14:
+    got  grain	photon grain
+    want chrome	photoff chrome 
+  line 15:
+    got  grain	      amount: 0.00   fps: 0.00  feed: live
+    want negativ	photoff negativ
+  line 16:
+    got  grain	      base size: not measured yet (neutral 1.0)  trim x1.04   hue: 0°
+    want <absent>
+  line 17:
+    got  grain	      strength: 0.00  auto, source noise measured (x0.580)
+    want <absent>
+  line 18:
+    got  grain	      scene → peak: 0.72   contrast: 0.31
+    want <absent>
+  line 19:
+    got  grain	      noise: 0.12   motion: 0.05
+    want <absent>
+  line 20:
+    got  grain	      resolution scale: on, video size not known yet
+    want <absent>
+  line 21:
+    got  grain	      density: 0.50 neutral, strength from sampled frames 
+    want <absent>
+  line 22:
+    got  chrome	photoff chrome 
+    want <absent>
+  line 23:
+    got  negativ	photoff negativ
+    want <absent>
+FAIL V4-sync-fold-to-enabled.step13.osd
+  line 4:
+    got  photon	      scene: mid   ring: 0.0 (lvl 0.00) 
+    want photon	      scene: mid   ring: 12.3 (lvl 0.44) 
+  line 5:
+    got  bright	photoff bright
+    want bright	photoff bright 
+  line 6:
+    got  bright	      backlight: n/a   inertia: n/a   cut: no   feed: no feed
+    want sharp	photoff sharp 
+  line 7:
+    got  bright	      ambient: n/a 
+    want grain	photon grain
+  line 8:
+    got  sharp	photoff sharp
+    want grain	      amount: unavailable   fps: 24.00  feed: live
+  line 9:
+    got  sharp	      global: 0.00   halo: 0.00   texture: 0.00
+    want grain	      size: unavailable (legacy scale)   hue: 42°
+  line 10:
+    got  sharp	      peak: 0.72   contrast: 0.31   noise: 0.12
+    want grain	      strength: 0.62
+  line 11:
+    got  sharp	      motion: 0.05   amount: 0.00   fine-mix: 0.00
+    want grain	      scene → peak: 0.72   contrast: 0.31
+  line 12:
+    got  sharp	      algo: Hybrid  bands  F: 0.00  M: 0.00  C: 0.00
+    want grain	      noise: 0.12   motion: 0.05
+  line 13:
+    got  sharp	      content-adapt: off   temporal: Phase1(EMA) 
+    want grain	      resolution scale: auto 1.12x 
+  line 14:
+    got  grain	photon grain
+    want chrome	photon chrome
+  line 15:
+    got  grain	      amount: 0.00   fps: 0.00  feed: live
+    want chrome	      filter: orange   strength: 0.68  feed: live
+  line 16:
+    got  grain	      base size: not measured yet (neutral 1.0)  trim x1.04   hue: 0°
+    want chrome	      contrast: 0.12   shadow: 0.05   highlight: 0.90
+  line 17:
+    got  grain	      strength: 0.00  auto, source noise measured (x0.580)
+    want chrome	      hue-driven: on   hue: 29.9 deg   mono-grain: off 
+  line 18:
+    got  grain	      scene → peak: 0.72   contrast: 0.31
+    want negativ	photoff negativ
+  line 19:
+    got  grain	      noise: 0.12   motion: 0.05
+    want <absent>
+  line 20:
+    got  grain	      resolution scale: on, video size not known yet
+    want <absent>
+  line 21:
+    got  grain	      density: 0.50 neutral, strength from sampled frames 
+    want <absent>
+  line 22:
+    got  chrome	photon chrome
+    want <absent>
+  line 23:
+    got  chrome	      filter: orange   strength: 0.68  feed: live 
+    want <absent>
+  line 24:
+    got  negativ	photoff negativ
+    want <absent>
+FAIL V4-sync-fold-to-enabled.replay
+FAIL V5-grain-measure-expiry.step3.osd
+  line 4:
+    got  photon	      scene: mid   ring: 0.0 (lvl 0.00) 
+    want photon	      scene: mid   ring: 12.3 (lvl 0.44) 
+  line 5:
+    got  bright	photoff bright
+    want bright	photoff bright 
+  line 6:
+    got  bright	      backlight: n/a   inertia: n/a   cut: no   feed: no feed
+    want sharp	photoff sharp 
+  line 7:
+    got  bright	      ambient: n/a 
+    want grain	photon grain
+  line 8:
+    got  sharp	photoff sharp
+    want grain	      amount: unavailable   fps: 24.00  feed: live
+  line 9:
+    got  sharp	      global: 0.00   halo: 0.00   texture: 0.00
+    want grain	      size: unavailable (legacy scale)   hue: 42°
+  line 10:
+    got  sharp	      peak: 0.72   contrast: 0.31   noise: 0.12
+    want grain	      strength: 0.62
+  line 11:
+    got  sharp	      motion: 0.05   amount: 0.00   fine-mix: 0.00
+    want grain	      scene → peak: 0.72   contrast: 0.31
+  line 12:
+    got  sharp	      algo: Hybrid  bands  F: 0.00  M: 0.00  C: 0.00
+    want grain	      noise: 0.12   motion: 0.05
+  line 13:
+    got  sharp	      content-adapt: off   temporal: Phase1(EMA) 
+    want grain	      resolution scale: auto 1.12x 
+  line 14:
+    got  grain	photon grain
+    want chrome	photoff chrome 
+  line 15:
+    got  grain	      amount: 0.00   fps: 0.00  feed: live
+    want negativ	photoff negativ
+  line 16:
+    got  grain	      base size: not measured yet (neutral 1.0)  trim x1.04   hue: 0°
+    want <absent>
+  line 17:
+    got  grain	      strength: 0.00  auto, source noise measured (x0.580)
+    want <absent>
+  line 18:
+    got  grain	      scene → peak: 0.72   contrast: 0.31
+    want <absent>
+  line 19:
+    got  grain	      noise: 0.12   motion: 0.05
+    want <absent>
+  line 20:
+    got  grain	      resolution scale: on, video size not known yet
+    want <absent>
+  line 21:
+    got  grain	      density: 0.50 neutral, strength from sampled frames 
+    want <absent>
+  line 22:
+    got  chrome	photoff chrome 
+    want <absent>
+  line 23:
+    got  negativ	photoff negativ
+    want <absent>
+FAIL V5-grain-measure-expiry.step5.osd
+  line 4:
+    got  photon	      scene: mid   ring: 0.0 (lvl 0.00) 
+    want photon	      scene: mid   ring: 12.3 (lvl 0.44) 
+  line 5:
+    got  bright	photoff bright
+    want bright	photoff bright 
+  line 6:
+    got  bright	      backlight: n/a   inertia: n/a   cut: no   feed: no feed
+    want sharp	photoff sharp 
+  line 7:
+    got  bright	      ambient: n/a 
+    want grain	photon grain
+  line 8:
+    got  sharp	photoff sharp
+    want grain	      amount: unavailable   fps: 24.00  feed: live
+  line 9:
+    got  sharp	      global: 0.00   halo: 0.00   texture: 0.00
+    want grain	      size: unavailable (legacy scale)   hue: 42°
+  line 10:
+    got  sharp	      peak: 0.72   contrast: 0.31   noise: 0.12
+    want grain	      strength: 0.62
+  line 11:
+    got  sharp	      motion: 0.05   amount: 0.00   fine-mix: 0.00
+    want grain	      scene → peak: 0.72   contrast: 0.31
+  line 12:
+    got  sharp	      algo: Hybrid  bands  F: 0.00  M: 0.00  C: 0.00
+    want grain	      noise: 0.12   motion: 0.05
+  line 13:
+    got  sharp	      content-adapt: off   temporal: Phase1(EMA) 
+    want grain	      resolution scale: auto 1.12x 
+  line 14:
+    got  grain	photon grain
+    want chrome	photoff chrome 
+  line 15:
+    got  grain	      amount: 0.00   fps: 0.00  feed: live
+    want negativ	photoff negativ
+  line 16:
+    got  grain	      not measured: too few blocks  trim x1.04   hue: 0°
+    want <absent>
+  line 17:
+    got  grain	      strength: 0.00  auto, source noise measured (x0.580)
+    want <absent>
+  line 18:
+    got  grain	      scene → peak: 0.72   contrast: 0.31
+    want <absent>
+  line 19:
+    got  grain	      noise: 0.12   motion: 0.05
+    want <absent>
+  line 20:
+    got  grain	      resolution scale: on, video size not known yet
+    want <absent>
+  line 21:
+    got  grain	      density: 0.50 neutral, strength from sampled frames 
+    want <absent>
+  line 22:
+    got  chrome	photoff chrome 
+    want <absent>
+  line 23:
+    got  negativ	photoff negativ
+    want <absent>
+FAIL V5-grain-measure-expiry.step7.osd
+  line 4:
+    got  photon	      scene: mid   ring: 0.0 (lvl 0.00) 
+    want photon	      scene: mid   ring: 12.3 (lvl 0.44) 
+  line 5:
+    got  bright	photoff bright
+    want bright	photoff bright 
+  line 6:
+    got  bright	      backlight: n/a   inertia: n/a   cut: no   feed: no feed
+    want sharp	photoff sharp 
+  line 7:
+    got  bright	      ambient: n/a 
+    want grain	photon grain
+  line 8:
+    got  sharp	photoff sharp
+    want grain	      amount: unavailable   fps: 24.00  feed: live
+  line 9:
+    got  sharp	      global: 0.00   halo: 0.00   texture: 0.00
+    want grain	      size: unavailable (legacy scale)   hue: 42°
+  line 10:
+    got  sharp	      peak: 0.72   contrast: 0.31   noise: 0.12
+    want grain	      strength: 0.62
+  line 11:
+    got  sharp	      motion: 0.05   amount: 0.00   fine-mix: 0.00
+    want grain	      scene → peak: 0.72   contrast: 0.31
+  line 12:
+    got  sharp	      algo: Hybrid  bands  F: 0.00  M: 0.00  C: 0.00
+    want grain	      noise: 0.12   motion: 0.05
+  line 13:
+    got  sharp	      content-adapt: off   temporal: Phase1(EMA) 
+    want grain	      resolution scale: auto 1.12x 
+  line 14:
+    got  grain	photon grain
+    want chrome	photoff chrome 
+  line 15:
+    got  grain	      amount: 0.00   fps: 0.00  feed: live
+    want negativ	photoff negativ
+  line 16:
+    got  grain	      base size: not measured yet (neutral 1.0)  trim x1.04   hue: 0°
+    want <absent>
+  line 17:
+    got  grain	      strength: 0.00  auto, source noise measured (x0.580)
+    want <absent>
+  line 18:
+    got  grain	      scene → peak: 0.72   contrast: 0.31
+    want <absent>
+  line 19:
+    got  grain	      noise: 0.12   motion: 0.05
+    want <absent>
+  line 20:
+    got  grain	      resolution scale: on, video size not known yet
+    want <absent>
+  line 21:
+    got  grain	      density: 0.50 neutral, strength from sampled frames 
+    want <absent>
+  line 22:
+    got  chrome	photoff chrome 
+    want <absent>
+  line 23:
+    got  negativ	photoff negativ
+    want <absent>
+FAIL V5-grain-measure-expiry.step9.osd
+  line 4:
+    got  photon	      scene: mid   ring: 0.0 (lvl 0.00) 
+    want photon	      scene: mid   ring: 12.3 (lvl 0.44) 
+  line 5:
+    got  bright	photoff bright
+    want bright	photoff bright 
+  line 6:
+    got  bright	      backlight: n/a   inertia: n/a   cut: no   feed: no feed
+    want sharp	photoff sharp 
+  line 7:
+    got  bright	      ambient: n/a 
+    want grain	photon grain
+  line 8:
+    got  sharp	photoff sharp
+    want grain	      amount: unavailable   fps: 24.00  feed: live
+  line 9:
+    got  sharp	      global: 0.00   halo: 0.00   texture: 0.00
+    want grain	      size: unavailable (legacy scale)   hue: 42°
+  line 10:
+    got  sharp	      peak: 0.72   contrast: 0.31   noise: 0.12
+    want grain	      strength: 0.62
+  line 11:
+    got  sharp	      motion: 0.05   amount: 0.00   fine-mix: 0.00
+    want grain	      scene → peak: 0.72   contrast: 0.31
+  line 12:
+    got  sharp	      algo: Hybrid  bands  F: 0.00  M: 0.00  C: 0.00
+    want grain	      noise: 0.12   motion: 0.05
+  line 13:
+    got  sharp	      content-adapt: off   temporal: Phase1(EMA) 
+    want grain	      resolution scale: auto 1.12x 
+  line 14:
+    got  grain	photon grain
+    want chrome	photoff chrome 
+  line 15:
+    got  grain	      amount: 0.00   fps: 0.00  feed: live
+    want negativ	photoff negativ
+  line 16:
+    got  grain	      base size: not measured yet (neutral 1.0)  trim x1.04   hue: 0°
+    want <absent>
+  line 17:
+    got  grain	      strength: 0.00  auto, source noise measured (x0.580)
+    want <absent>
+  line 18:
+    got  grain	      scene → peak: 0.72   contrast: 0.31
+    want <absent>
+  line 19:
+    got  grain	      noise: 0.12   motion: 0.05
+    want <absent>
+  line 20:
+    got  grain	      resolution scale: on, video size not known yet
+    want <absent>
+  line 21:
+    got  grain	      density: 0.50 neutral, strength from sampled frames 
+    want <absent>
+  line 22:
+    got  chrome	photoff chrome 
+    want <absent>
+  line 23:
+    got  negativ	photoff negativ
+    want <absent>
+FAIL V5-grain-measure-expiry.replay
+FAIL V6-photon-sdr-modes.step3.osd
+  line 4:
+    got  photon	      scene: mid   ring: 0.0 (lvl 0.00) 
+    want photon	      scene: mid   ring: 12.3 (lvl 0.44) 
+  line 5:
+    got  bright	photoff bright
+    want bright	photoff bright 
+  line 6:
+    got  bright	      backlight: n/a   inertia: n/a   cut: no   feed: no feed
+    want sharp	photoff sharp 
+  line 7:
+    got  bright	      ambient: n/a 
+    want grain	photon grain
+  line 8:
+    got  sharp	photoff sharp
+    want grain	      amount: unavailable   fps: 24.00  feed: live
+  line 9:
+    got  sharp	      global: 0.00   halo: 0.00   texture: 0.00
+    want grain	      size: unavailable (legacy scale)   hue: 42°
+  line 10:
+    got  sharp	      peak: 0.72   contrast: 0.31   noise: 0.12
+    want grain	      strength: 0.62
+  line 11:
+    got  sharp	      motion: 0.05   amount: 0.00   fine-mix: 0.00
+    want grain	      scene → peak: 0.72   contrast: 0.31
+  line 12:
+    got  sharp	      algo: Hybrid  bands  F: 0.00  M: 0.00  C: 0.00
+    want grain	      noise: 0.12   motion: 0.05
+  line 13:
+    got  sharp	      content-adapt: off   temporal: Phase1(EMA) 
+    want grain	      resolution scale: auto 1.12x 
+  line 14:
+    got  grain	photon grain
+    want chrome	photoff chrome 
+  line 15:
+    got  grain	      amount: 0.00   fps: 0.00  feed: live
+    want negativ	photoff negativ
+  line 16:
+    got  grain	      base size: not measured yet (neutral 1.0)  trim x1.04   hue: 0°
+    want <absent>
+  line 17:
+    got  grain	      strength: 0.00  auto, source noise measured (x0.580)
+    want <absent>
+  line 18:
+    got  grain	      scene → peak: 0.72   contrast: 0.31
+    want <absent>
+  line 19:
+    got  grain	      noise: 0.12   motion: 0.05
+    want <absent>
+  line 20:
+    got  grain	      resolution scale: on, video size not known yet
+    want <absent>
+  line 21:
+    got  grain	      density: 0.50 neutral, strength from sampled frames 
+    want <absent>
+  line 22:
+    got  chrome	photoff chrome 
+    want <absent>
+  line 23:
+    got  negativ	photoff negativ
+    want <absent>
+FAIL V6-photon-sdr-modes.step5.osd
+  line 4:
+    got  photon	      scene: mid   ring: 0.0 (lvl 0.00) 
+    want photon	      scene: mid   ring: 12.3 (lvl 0.44) 
+  line 5:
+    got  bright	photoff bright
+    want bright	photoff bright 
+  line 6:
+    got  bright	      backlight: n/a   inertia: n/a   cut: no   feed: no feed
+    want sharp	photoff sharp 
+  line 7:
+    got  bright	      ambient: n/a 
+    want grain	photon grain
+  line 8:
+    got  sharp	photoff sharp
+    want grain	      amount: unavailable   fps: 24.00  feed: live
+  line 9:
+    got  sharp	      global: 0.00   halo: 0.00   texture: 0.00
+    want grain	      size: unavailable (legacy scale)   hue: 42°
+  line 10:
+    got  sharp	      peak: 0.72   contrast: 0.31   noise: 0.12
+    want grain	      strength: 0.62
+  line 11:
+    got  sharp	      motion: 0.05   amount: 0.00   fine-mix: 0.00
+    want grain	      scene → peak: 0.72   contrast: 0.31
+  line 12:
+    got  sharp	      algo: Hybrid  bands  F: 0.00  M: 0.00  C: 0.00
+    want grain	      noise: 0.12   motion: 0.05
+  line 13:
+    got  sharp	      content-adapt: off   temporal: Phase1(EMA) 
+    want grain	      resolution scale: auto 1.12x 
+  line 14:
+    got  grain	photon grain
+    want chrome	photoff chrome 
+  line 15:
+    got  grain	      amount: 0.00   fps: 0.00  feed: live
+    want negativ	photoff negativ
+  line 16:
+    got  grain	      base size: not measured yet (neutral 1.0)  trim x1.04   hue: 0°
+    want <absent>
+  line 17:
+    got  grain	      strength: 0.00  auto, source noise measured (x0.580)
+    want <absent>
+  line 18:
+    got  grain	      scene → peak: 0.72   contrast: 0.31
+    want <absent>
+  line 19:
+    got  grain	      noise: 0.12   motion: 0.05
+    want <absent>
+  line 20:
+    got  grain	      resolution scale: on, video size not known yet
+    want <absent>
+  line 21:
+    got  grain	      density: 0.50 neutral, strength from sampled frames 
+    want <absent>
+  line 22:
+    got  chrome	photoff chrome 
+    want <absent>
+  line 23:
+    got  negativ	photoff negativ
+    want <absent>
+FAIL V6-photon-sdr-modes.step7.osd
+  line 4:
+    got  photon	      scene: mid   ring: 0.0 (lvl 0.00) 
+    want photon	      scene: mid   ring: 12.3 (lvl 0.44) 
+  line 5:
+    got  bright	photoff bright
+    want bright	photoff bright 
+  line 6:
+    got  bright	      backlight: n/a   inertia: n/a   cut: no   feed: no feed
+    want sharp	photoff sharp 
+  line 7:
+    got  bright	      ambient: n/a 
+    want grain	photon grain
+  line 8:
+    got  sharp	photoff sharp
+    want grain	      amount: unavailable   fps: 24.00  feed: live
+  line 9:
+    got  sharp	      global: 0.00   halo: 0.00   texture: 0.00
+    want grain	      size: unavailable (legacy scale)   hue: 42°
+  line 10:
+    got  sharp	      peak: 0.72   contrast: 0.31   noise: 0.12
+    want grain	      strength: 0.62
+  line 11:
+    got  sharp	      motion: 0.05   amount: 0.00   fine-mix: 0.00
+    want grain	      scene → peak: 0.72   contrast: 0.31
+  line 12:
+    got  sharp	      algo: Hybrid  bands  F: 0.00  M: 0.00  C: 0.00
+    want grain	      noise: 0.12   motion: 0.05
+  line 13:
+    got  sharp	      content-adapt: off   temporal: Phase1(EMA) 
+    want grain	      resolution scale: auto 1.12x 
+  line 14:
+    got  grain	photon grain
+    want chrome	photoff chrome 
+  line 15:
+    got  grain	      amount: 0.00   fps: 0.00  feed: live
+    want negativ	photoff negativ
+  line 16:
+    got  grain	      base size: not measured yet (neutral 1.0)  trim x1.04   hue: 0°
+    want <absent>
+  line 17:
+    got  grain	      strength: 0.00  auto, source noise measured (x0.580)
+    want <absent>
+  line 18:
+    got  grain	      scene → peak: 0.72   contrast: 0.31
+    want <absent>
+  line 19:
+    got  grain	      noise: 0.12   motion: 0.05
+    want <absent>
+  line 20:
+    got  grain	      resolution scale: on, video size not known yet
+    want <absent>
+  line 21:
+    got  grain	      density: 0.50 neutral, strength from sampled frames 
+    want <absent>
+  line 22:
+    got  chrome	photoff chrome 
+    want <absent>
+  line 23:
+    got  negativ	photoff negativ
+    want <absent>
+FAIL V6-photon-sdr-modes.step9.osd
+  line 4:
+    got  photon	      scene: mid   ring: 0.0 (lvl 0.00) 
+    want photon	      scene: mid   ring: 12.3 (lvl 0.44) 
+  line 5:
+    got  bright	photoff bright
+    want bright	photoff bright 
+  line 6:
+    got  bright	      backlight: n/a   inertia: n/a   cut: no   feed: no feed
+    want sharp	photoff sharp 
+  line 7:
+    got  bright	      ambient: n/a 
+    want grain	photon grain
+  line 8:
+    got  sharp	photoff sharp
+    want grain	      amount: unavailable   fps: 24.00  feed: live
+  line 9:
+    got  sharp	      global: 0.00   halo: 0.00   texture: 0.00
+    want grain	      size: unavailable (legacy scale)   hue: 42°
+  line 10:
+    got  sharp	      peak: 0.72   contrast: 0.31   noise: 0.12
+    want grain	      strength: 0.62
+  line 11:
+    got  sharp	      motion: 0.05   amount: 0.00   fine-mix: 0.00
+    want grain	      scene → peak: 0.72   contrast: 0.31
+  line 12:
+    got  sharp	      algo: Hybrid  bands  F: 0.00  M: 0.00  C: 0.00
+    want grain	      noise: 0.12   motion: 0.05
+  line 13:
+    got  sharp	      content-adapt: off   temporal: Phase1(EMA) 
+    want grain	      resolution scale: auto 1.12x 
+  line 14:
+    got  grain	photon grain
+    want chrome	photoff chrome 
+  line 15:
+    got  grain	      amount: 0.00   fps: 0.00  feed: live
+    want negativ	photoff negativ
+  line 16:
+    got  grain	      base size: not measured yet (neutral 1.0)  trim x1.04   hue: 0°
+    want <absent>
+  line 17:
+    got  grain	      strength: 0.00  auto, source noise measured (x0.580)
+    want <absent>
+  line 18:
+    got  grain	      scene → peak: 0.72   contrast: 0.31
+    want <absent>
+  line 19:
+    got  grain	      noise: 0.12   motion: 0.05
+    want <absent>
+  line 20:
+    got  grain	      resolution scale: on, video size not known yet
+    want <absent>
+  line 21:
+    got  grain	      density: 0.50 neutral, strength from sampled frames 
+    want <absent>
+  line 22:
+    got  chrome	photoff chrome 
+    want <absent>
+  line 23:
+    got  negativ	photoff negativ
+    want <absent>
+FAIL V6-photon-sdr-modes.step11.osd
+  line 4:
+    got  photon	      scene: mid   ring: 0.0 (lvl 0.00) 
+    want photon	      scene: mid   ring: 12.3 (lvl 0.44) 
+  line 5:
+    got  bright	photoff bright
+    want bright	photoff bright 
+  line 6:
+    got  bright	      backlight: n/a   inertia: n/a   cut: no   feed: no feed
+    want sharp	photoff sharp 
+  line 7:
+    got  bright	      ambient: n/a 
+    want grain	photon grain
+  line 8:
+    got  sharp	photoff sharp
+    want grain	      amount: unavailable   fps: 24.00  feed: live
+  line 9:
+    got  sharp	      global: 0.00   halo: 0.00   texture: 0.00
+    want grain	      size: unavailable (legacy scale)   hue: 42°
+  line 10:
+    got  sharp	      peak: 0.72   contrast: 0.31   noise: 0.12
+    want grain	      strength: 0.62
+  line 11:
+    got  sharp	      motion: 0.05   amount: 0.00   fine-mix: 0.00
+    want grain	      scene → peak: 0.72   contrast: 0.31
+  line 12:
+    got  sharp	      algo: Hybrid  bands  F: 0.00  M: 0.00  C: 0.00
+    want grain	      noise: 0.12   motion: 0.05
+  line 13:
+    got  sharp	      content-adapt: off   temporal: Phase1(EMA) 
+    want grain	      resolution scale: auto 1.12x 
+  line 14:
+    got  grain	photon grain
+    want chrome	photoff chrome 
+  line 15:
+    got  grain	      amount: 0.00   fps: 0.00  feed: live
+    want negativ	photoff negativ
+  line 16:
+    got  grain	      base size: not measured yet (neutral 1.0)  trim x1.04   hue: 0°
+    want <absent>
+  line 17:
+    got  grain	      strength: 0.00  auto, source noise measured (x0.580)
+    want <absent>
+  line 18:
+    got  grain	      scene → peak: 0.72   contrast: 0.31
+    want <absent>
+  line 19:
+    got  grain	      noise: 0.12   motion: 0.05
+    want <absent>
+  line 20:
+    got  grain	      resolution scale: on, video size not known yet
+    want <absent>
+  line 21:
+    got  grain	      density: 0.50 neutral, strength from sampled frames 
+    want <absent>
+  line 22:
+    got  chrome	photoff chrome 
+    want <absent>
+  line 23:
+    got  negativ	photoff negativ
+    want <absent>
+FAIL V6-photon-sdr-modes.replay
+FAIL V7-bright-variants.step4.osd
+  line 4:
+    got  photon	      scene: mid   ring: 0.0 (lvl 0.00) 
+    want photon	      scene: mid   ring: 12.3 (lvl 0.44) 
+  line 8:
+    got  sharp	photoff sharp
+    want sharp	photoff sharp 
+  line 9:
+    got  sharp	      global: 0.00   halo: 0.00   texture: 0.00
+    want grain	photon grain
+  line 10:
+    got  sharp	      peak: 0.72   contrast: 0.31   noise: 0.12
+    want grain	      amount: unavailable   fps: 24.00  feed: live
+  line 11:
+    got  sharp	      motion: 0.05   amount: 0.00   fine-mix: 0.00
+    want grain	      size: unavailable (legacy scale)   hue: 42°
+  line 12:
+    got  sharp	      algo: Hybrid  bands  F: 0.00  M: 0.00  C: 0.00
+    want grain	      strength: 0.62
+  line 13:
+    got  sharp	      content-adapt: off   temporal: Phase1(EMA) 
+    want grain	      scene → peak: 0.72   contrast: 0.31
+  line 14:
+    got  grain	photon grain
+    want grain	      noise: 0.12   motion: 0.05
+  line 15:
+    got  grain	      amount: 0.00   fps: 0.00  feed: live
+    want grain	      resolution scale: auto 1.12x 
+  line 16:
+    got  grain	      base size: not measured yet (neutral 1.0)  trim x1.04   hue: 0°
+    want chrome	photoff chrome 
+  line 17:
+    got  grain	      strength: 0.00  auto, source noise measured (x0.580)
+    want negativ	photoff negativ
+  line 18:
+    got  grain	      scene → peak: 0.72   contrast: 0.31
+    want <absent>
+  line 19:
+    got  grain	      noise: 0.12   motion: 0.05
+    want <absent>
+  line 20:
+    got  grain	      resolution scale: on, video size not known yet
+    want <absent>
+  line 21:
+    got  grain	      density: 0.50 neutral, strength from sampled frames 
+    want <absent>
+  line 22:
+    got  chrome	photoff chrome 
+    want <absent>
+  line 23:
+    got  negativ	photoff negativ
+    want <absent>
+FAIL V7-bright-variants.step6.osd
+  line 4:
+    got  photon	      scene: mid   ring: 0.0 (lvl 0.00) 
+    want photon	      scene: mid   ring: 12.3 (lvl 0.44) 
+  line 8:
+    got  sharp	photoff sharp
+    want sharp	photoff sharp 
+  line 9:
+    got  sharp	      global: 0.00   halo: 0.00   texture: 0.00
+    want grain	photon grain
+  line 10:
+    got  sharp	      peak: 0.72   contrast: 0.31   noise: 0.12
+    want grain	      amount: unavailable   fps: 24.00  feed: live
+  line 11:
+    got  sharp	      motion: 0.05   amount: 0.00   fine-mix: 0.00
+    want grain	      size: unavailable (legacy scale)   hue: 42°
+  line 12:
+    got  sharp	      algo: Hybrid  bands  F: 0.00  M: 0.00  C: 0.00
+    want grain	      strength: 0.62
+  line 13:
+    got  sharp	      content-adapt: off   temporal: Phase1(EMA) 
+    want grain	      scene → peak: 0.72   contrast: 0.31
+  line 14:
+    got  grain	photon grain
+    want grain	      noise: 0.12   motion: 0.05
+  line 15:
+    got  grain	      amount: 0.00   fps: 0.00  feed: live
+    want grain	      resolution scale: auto 1.12x 
+  line 16:
+    got  grain	      base size: not measured yet (neutral 1.0)  trim x1.04   hue: 0°
+    want chrome	photoff chrome 
+  line 17:
+    got  grain	      strength: 0.00  auto, source noise measured (x0.580)
+    want negativ	photoff negativ
+  line 18:
+    got  grain	      scene → peak: 0.72   contrast: 0.31
+    want <absent>
+  line 19:
+    got  grain	      noise: 0.12   motion: 0.05
+    want <absent>
+  line 20:
+    got  grain	      resolution scale: on, video size not known yet
+    want <absent>
+  line 21:
+    got  grain	      density: 0.50 neutral, strength from sampled frames 
+    want <absent>
+  line 22:
+    got  chrome	photoff chrome 
+    want <absent>
+  line 23:
+    got  negativ	photoff negativ
+    want <absent>
+FAIL V7-bright-variants.step8.osd
+  line 4:
+    got  photon	      scene: mid   ring: 0.0 (lvl 0.00) 
+    want photon	      scene: mid   ring: 12.3 (lvl 0.44) 
+  line 5:
+    got  bright	photoff bright
+    want bright	photoff bright 
+  line 6:
+    got  bright	      backlight: n/a   inertia: n/a   cut: no   feed: no feed 
+    want sharp	photoff sharp 
+  line 7:
+    got  sharp	photoff sharp
+    want grain	photon grain
+  line 8:
+    got  sharp	      global: 0.00   halo: 0.00   texture: 0.00
+    want grain	      amount: unavailable   fps: 24.00  feed: live
+  line 9:
+    got  sharp	      peak: 0.72   contrast: 0.31   noise: 0.12
+    want grain	      size: unavailable (legacy scale)   hue: 42°
+  line 10:
+    got  sharp	      motion: 0.05   amount: 0.00   fine-mix: 0.00
+    want grain	      strength: 0.62
+  line 11:
+    got  sharp	      algo: Hybrid  bands  F: 0.00  M: 0.00  C: 0.00
+    want grain	      scene → peak: 0.72   contrast: 0.31
+  line 12:
+    got  sharp	      content-adapt: off   temporal: Phase1(EMA) 
+    want grain	      noise: 0.12   motion: 0.05
+  line 13:
+    got  grain	photon grain
+    want grain	      resolution scale: auto 1.12x 
+  line 14:
+    got  grain	      amount: 0.00   fps: 0.00  feed: live
+    want chrome	photoff chrome 
+  line 15:
+    got  grain	      base size: not measured yet (neutral 1.0)  trim x1.04   hue: 0°
+    want negativ	photoff negativ
+  line 16:
+    got  grain	      strength: 0.00  auto, source noise measured (x0.580)
+    want <absent>
+  line 17:
+    got  grain	      scene → peak: 0.72   contrast: 0.31
+    want <absent>
+  line 18:
+    got  grain	      noise: 0.12   motion: 0.05
+    want <absent>
+  line 19:
+    got  grain	      resolution scale: on, video size not known yet
+    want <absent>
+  line 20:
+    got  grain	      density: 0.50 neutral, strength from sampled frames 
+    want <absent>
+  line 21:
+    got  chrome	photoff chrome 
+    want <absent>
+  line 22:
+    got  negativ	photoff negativ
+    want <absent>
+FAIL V7-bright-variants.replay
+FAIL V8-waiting-and-disabled.step0.osd
+  line 0:
+    got  <nil>
+    want 
+FAIL V8-waiting-and-disabled.step2.osd
+  line 2:
+    got  bright	photoff bright
+    want bright	photoff bright 
+  line 3:
+    got  bright	      backlight: n/a   inertia: n/a   cut: no   feed: no feed
+    want sharp	photoff sharp 
+  line 4:
+    got  bright	      ambient: n/a 
+    want grain	photoff grain 
+  line 5:
+    got  sharp	photoff sharp
+    want chrome	photoff chrome 
+  line 6:
+    got  sharp	      global: 0.00   halo: 0.00   texture: 0.00
+    want negativ	photoff negativ
+  line 7:
+    got  sharp	      peak: 0.00   contrast: 0.00   noise: 0.00
+    want <absent>
+  line 8:
+    got  sharp	      motion: 0.00   amount: 0.00   fine-mix: 0.00
+    want <absent>
+  line 9:
+    got  sharp	      algo: Hybrid  bands  F: 0.00  M: 0.00  C: 0.00
+    want <absent>
+  line 10:
+    got  sharp	      content-adapt: off   temporal: Phase1(EMA) 
+    want <absent>
+  line 11:
+    got  grain	photoff grain
+    want <absent>
+  line 12:
+    got  grain	      amount: 0.00   fps: 0.00  feed: no feed
+    want <absent>
+  line 13:
+    got  grain	      base size: not measured yet (neutral 1.0)   hue: off (no data)
+    want <absent>
+  line 14:
+    got  grain	      strength: 0.00  default (not measured)
+    want <absent>
+  line 15:
+    got  grain	      scene → peak: 0.00   contrast: 0.00
+    want <absent>
+  line 16:
+    got  grain	      noise: 0.00   motion: 0.00 
+    want <absent>
+  line 17:
+    got  chrome	photoff chrome 
+    want <absent>
+  line 18:
+    got  negativ	photoff negativ
+    want <absent>
+FAIL V8-waiting-and-disabled.replay
+FINAL pass=11 fail=8 (vectors 8, compared draws 21)
