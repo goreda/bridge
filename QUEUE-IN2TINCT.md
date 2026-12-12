@@ -46,7 +46,7 @@ Read 2026-12-12 10:52 +03 from this file's own latest `Card state` line and the 
 | in2-214 | `open` | cut 2026-12-12, `packets/dia-20261212-1226/in2-214/TASK.md`; no `returns/in2-214` | **`n=14`** desk run on the three files that carry the binding (claims 1 and 2); refill's `desk_compilable` = **NO (needs GorAVAtomics)**, so the full-module build stays the lab's measure; **`NOT_RUN (macOS)`** covers **claim 3 only** - the shell call site |
 | in2-215 | `open` | cut 2026-12-12, `packets/dia-20261212-1232/in2-215/TASK.md`; no `returns/in2-215` | **`n=14`** desk run on the new file (claims 1 and 2); refill's `desk_compilable` = **NO (needs GorAVAtomics)**; **`NOT_RUN (macOS)`** covers **claim 3 only** - the `hud-state-tests` call site |
 | in2-216 | `open` | cut 2026-12-12, `packets/dia-20261212-1237/in2-216/TASK.md`; no `returns/in2-216` | `files/rename-check.sh` **red on the base (exit 1), green after the rename (exit 0)** - claims 1 and 2 measured on the desk; **`NOT_RUN (desk)`** covers **claim 3 only** - the module build needs `GorAVAtomics`/`GorAVCore` |
-| in2-217 | `open` | cut 2026-12-12, `packets/dia-20261212-1241/in2-217/TASK.md`; no `returns/in2-217` | **`n=17`** desk run, **all three claims measured on Linux** - the consumer (`effectiveVideoGeometry` overload) lives in the same module, so this card carries **no `NOT_RUN` row** |
+| in2-217 | `open` (effective; 206 superseded) | cut 2026-12-12, `packets/dia-20261212-1241/in2-217/TASK.md`; no `returns/in2-217` | **`n=17`** desk run, **all three claims measured on Linux** - the consumer (`effectiveVideoGeometry` overload) lives in the same module, so this card carries **no `NOT_RUN` row** |
 
 Every path in the `evidence` column was checked with `git cat-file -e` at 2026-12-12 11:26 +03: 19 of 19 present, and the twelve absence claims (`returns/1ns-278`, `returns/1ns-279`, `returns/in2-188`, `returns/in2-191`, `returns/in2-194`, `returns/in2-200`, `returns/in2-199`, `returns/in2-201`, `returns/in2-202`, `returns/in2-203`, `returns/in2-204`, `returns/in2-205`) confirmed absent. A path that is not in the tree would make this column worse than prose.
 
@@ -869,3 +869,20 @@ Measured: `MediaInventory.swift:230-233` carries the coded size and a **nullable
 **The consumer is in the module, which is why this card has no `NOT_RUN` row:** the additive `effectiveVideoGeometry` overload computes the display size and delegates to the existing builder, so all three claims are measured on Linux (`n=17`), including that an aspect of 1 reproduces today's geometry exactly (S17). The gor-side wiring stays a separate call-site decision, because passing the inventory's aspect changes what a presented frame reports.
 
 waiting on: nothing.
+
+## 2026-12-12 12:51 - the double-write, answered: 217 stands over 206, 218 is withdrawn, and the check that would have caught both
+
+**Two rows were cut twice, by the same desk, an hour apart.** `in2-206` (`d0e0a006`, `OBS-F03`/`OBS-F04`, `n=12`) and `in2-207` (`3162c4a4`, `OBS-F05`, `n=12`) were cut at 11:39 and landed. At 12:41 and 12:46 I cut `in2-217` and `in2-218` for **the same two rows**, because `BACKLOG-IN2TINCT.md` still carried ranks 13 and 14 as "held on files the export does not carry", and I read the backlog instead of the queue.
+
+**Measured collision, by name:** `DisplaySize.swift` (206 `ab24b862` / 217 `58d160d0`), `DISPLAYSIZE-tests.swift` (206 `278142e5` / 217 `48fd0172`), `DisplaySizeGeometry.swift` (217 only), `VideoParams.swift` (207 `08faf68c` / 218 `5f607b90`), `VIDEOPARAMS-tests.swift` (207 `8b2fb0a8` / 218 copy).
+
+**Resolution, one line each:**
+
+- **`in2-217` stands; `in2-206` is `superseded-by: 217`.** 217 is what main carries after `ca0ab33d`, it covers the row's claims (unknown aspect is an absence, anamorphic scales width only, a broken aspect is refused, the coded size is never substituted) and it adds the geometry consumer. 206's twelve checks are the same claims under different case names, so nothing 206 proved is lost; its only extra was a reference copy of `MediaInventory.swift`, which is not a claim.
+- **`in2-218` is withdrawn and must not land.** It duplicates `in2-207`, which landed as `3162c4a4`, and adds only a call-site property. If that property is wanted it is a separate call-site card against 207's types. Because it never lands, this record does not add a queue row for it: a row for a card that does not exist would be its own trap.
+
+**The check, added and proven:** `docs/bridge/precut-file-check.sh` lists every packet that already carries a given file name and exits 1 when any is taken. Run on the real case it prints `TAKEN DisplaySize.swift` with both packet paths, and `TAKEN VideoParams.swift` with 207's and 218's. Rule 71 makes it a cut step, not a memory.
+
+**My error, named:** I trusted a backlog state line over the queue. A backlog says what was cut-ready on the day it was written; only the queue says what is cut now.
+
+waiting on: the owner's word that 218 is withdrawn and 217 supersedes 206.

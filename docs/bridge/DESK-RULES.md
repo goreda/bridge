@@ -610,3 +610,20 @@ Size 784,207,421 B; the download took 15 s on this host. `/opt` is not writable 
 The same lesson covers the rest of the desk's local state: the page fetcher (`/tmp/pages/fetch.py`, 29 lines, the direct-HTTP route through the frame URL's `configuration`), the page timestamp file, and the repo clone. Each is one command to rebuild, and a round that rebuilds them is cheaper than a round that rediscovers them.
 
 Source: this desk's own reset, 2026-12-12 11:47; the owner's direction, 11:49.
+
+## 71. A file name is a resource: check it before you cut, not after
+
+Before a card is cut, every file name it introduces is run through `docs/bridge/precut-file-check.sh`. The script lists every packet that already carries that name and exits 1 when any does.
+
+```
+sh docs/bridge/precut-file-check.sh DisplaySize.swift VideoParams.swift
+# TAKEN DisplaySize.swift
+#   packets/dia-20261212-1130/in2-206/files
+#   packets/dia-20261212-1241/in2-217/files
+```
+
+The reason is not tidiness. Two packets carrying one file name with different bytes means the later card silently overwrites the earlier one, and the earlier card's acceptance number (`n=12`) then describes a file that is no longer on main. The number stays in the record and stops being true - the worst shape a receipt can take.
+
+This rule exists because the desk did it twice in one hour on 2026-12-12: `in2-206`/`in2-217` for `OBS-F03`/`OBS-F04` and `in2-207`/`in2-218` for `OBS-F05`. The cause was reading `BACKLOG-IN2TINCT.md`'s "held" line instead of the queue: a backlog says what was cut-ready the day it was written, and only the queue says what is cut now.
+
+Source: ops's read-back of the 217 landing, 12:48; the owner's direction, 12:49.
