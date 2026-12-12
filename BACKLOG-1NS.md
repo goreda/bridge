@@ -741,3 +741,15 @@ Ops ran 292 v1: base red as predicted (`type 'CaptureStatsInterval' has no membe
 **Rule 56 rides in this commit, not on its own** (desk rule 24: no docs-only commit): gorav material may go over the bridge under the owner's 12-06 in2 grant; `gor`, `middots` and `kni` source may not. The R09 run was stopped for exactly that distinction.
 
 **Cut-ready: nine** - B28 `metadata`, B29 `media-title`, B30 `width`, B31 `height`, rank 13 (refusal counters), rank 17 (volume), rank 27 (the actuator's `reason` sentence as the only key left), and the round-307 refill.
+
+## Cut 2026-12-12 06:20 (round 362): the crop detector's eight refusals, with the pump left alone
+
+**1ns-297 is cut** at `packets/dia-20261212-0620/` (`n=11`): `TapCropDetector.detect` answers `nil` from eight places and `CropDetectionPump.poll` at `:200` counts every one of them as "no bars: one clear vote", so after enough votes a frame refused for a **broken config** drives the crop back to full frame and nothing says so.
+
+**What the card does and does not do.** It names the refusals and makes `detect` return `nil` exactly when one is present - one `analyze`, so the suggestion and the reason cannot disagree. **It does not touch the pump**: its test pins the pump's current behaviour (a refused frame still counts as a clear vote) so the next card starts from a measured baseline. Main's line was that the distinction belongs in the card and the pump fix is not the desk's to make here; that is what this cut follows.
+
+**Two boundaries stated rather than claimed:** `.degenerateInner` is kept because the detector checks it, but with the default thresholds the bar-share guard fires first, so it is not reachable through the public configuration and the test does not claim it; `.unrepresentableRect` covers `NormalizedRect`'s own refusal, which the detector had folded into the same `nil`.
+
+**A near-miss worth recording:** the first draft of `analyze` ran the bar scan before checking `isValid`. The base guards the config first for a reason - an invalid config may carry `sampleStride` below 1 and the scan must not run on it - so the guard was moved back to the top and the card's S2 proves it with `sampleStride: 0`.
+
+**Cut-ready: nine** - B28 `metadata`, B29 `media-title`, B30 `width`, B31 `height`, rank 13 (refusal counters), rank 17 (volume), rank 28 (the pump acts on the refusal), and the round-307 refill.

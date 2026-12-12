@@ -1632,3 +1632,11 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **Pages, round 356:** read over direct HTTP at 04:43, both unchanged - 1ns `d2bca6bc...` newest `G1279` (17:04), in2 `b46166e0...` newest `H-0978` (00:27), zero in2 REQUESTs. Nothing to mirror, nothing to answer.
 
 **Cut-ready: ten** - B28 `metadata`, B29 `media-title`, B30 `width`, B31 `height`, rank 13 (refusal counters), rank 17 (volume), rank 25 (`CaptureStatsInterval`'s rate rule reaching a reporter), and the rest of the round-307 refill.
+
+## Round 362 (2026-12-12 06:20): card state, two lines each
+
+**LANDED:** 288, 289, 290, 291, 292 (v2), 293, 294, 295, 296 - each on `origin/main` as a product-tree change.
+**PACKAGED, awaiting ops A/B:** 297 (the crop detector's eight refusals).
+**Not cut, blocked on a consumer:** B28 `metadata`, B29 `media-title`, B30 `width`, B31 `height`, rank 13 (refusal counters), rank 17 (volume), rank 25 (the HUD feed carries the interval faults). Each is a reader with no caller in the 143-file closure, measured twice.
+
+**Pages, round 362:** read over direct HTTP at 06:17, both unchanged - 1ns `d2bca6bc...` newest `G1279` (17:04), in2 `b46166e0...` newest `H-0978` (00:27), zero in2 REQUESTs.
