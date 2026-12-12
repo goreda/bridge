@@ -26,7 +26,10 @@ SWITCH = re.compile(r"switch\s+[^\{]+\{", re.M)
 # (`case kind(String, String)`), so the line is split only at depth 0. Reading just the
 # first name was a false FAIL (291); reading none of them on a multi-case line was a
 # silent skip (293).
-CASE_LINE = re.compile(r"^\s*case\s+([^:\n=]+?)(?:\s*=.*)?$", re.M)
+# A case line is read by scanning for the colon at depth 0, because a payload may itself
+# carry colons: `case foo(x: Int, y: Int)` is ONE case, and `case .foo(let x, let y):` is
+# one arm. Regexes that stopped at the first colon read neither - the third blind spot in
+# two nights (2026-12-12, card 295).
 ARM_PATTERN = re.compile(r"\.(\w+)")
 
 
@@ -46,10 +49,40 @@ def split_top(line):
     return parts
 
 
+def case_body(line):
+    """The text between `case ` and the colon at depth 0, or the whole line when the line
+    declares cases and has no such colon. None when the line is not a case line."""
+    s = line.strip()
+    if not s.startswith("case "):
+        return None, False
+    depth, end = 0, None
+    for i, ch in enumerate(s):
+        if ch in "([<":
+            depth += 1
+        elif ch in ")]>":
+            depth -= 1
+        elif ch == ":" and depth == 0:
+            end = i
+            break
+    if end is None:
+        return s[5:], False          # a declaration line, no terminating colon
+    return s[5:end], True            # a switch arm
+
+
+def split_cases(body):
+    """One case line per element: a case that follows `{` or `;` starts its own segment,
+    which is how a single-line `switch self { case .one: ... }` is read."""
+    body = re.sub(r"([{;])\s*case\s+", r"\1\ncase ", body)
+    return body.split("\n")
+
+
 def cases_of(body):
     found = set()
-    for line in CASE_LINE.findall(body):
-        for part in split_top(line):
+    for line in split_cases(body):
+        text, is_arm = case_body(line)
+        if text is None or is_arm:
+            continue
+        for part in split_top(text):
             m = re.match(r"\s*(\w+)", part)
             if m:
                 found.add(m.group(1))
@@ -58,8 +91,11 @@ def cases_of(body):
 
 def arms_of(body):
     found = set()
-    for line in re.findall(r"(?:^|[{;])\s*case\s+([^:\n]+):", body, re.M):
-        found.update(ARM_PATTERN.findall(line))
+    for line in split_cases(body):
+        text, is_arm = case_body(line)
+        if text is None or not is_arm:
+            continue
+        found.update(ARM_PATTERN.findall(text))
     return found
 
 
