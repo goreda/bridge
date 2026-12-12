@@ -1,3 +1,4 @@
+Numbering note: rule 54 is absent and rule 9 appears twice in the sequence below. Neither is renumbered here; renumbering a landed rule would orphan references to it (rule 58).
 # Desk rules
 
 In force from 2026-12-11 00:05. Sources: architect blocks dia-20261210-2355 (C, D, E, F, G), dia-20261210-2355-add (H, I, J, K) and dia-20261211-0005 (clock, trigger, service times, STATE line). The seat is named in `docs/SEATS.md`.
@@ -506,3 +507,53 @@ So: **a path under the tree is derived from the root (`os.path.relpath`, separat
 A return cited "534 controls, `^FAIL` 0". A search of all 3,107 files at the gorav lane tip for `rule.?66`, `control.?set` and `kontrol`, by name and by content, returns no match. What exists is `Tests/1ns-deltas/` (nine files: COMMIT, DARK, FEED, LEASE, LOAD, LOOK, REPLACE, SAMPLE, STUBS) and `scripts/check-audit-call-receivers.py`, `scripts/check-package-arg-order.py`, `scripts/gate1-receipt.sh`, `ci/run-l8.py`.
 
 **So a number like 534 is a count from someone's run, not an artefact anyone can open.** A return that cites it must name the command and the tree it ran on, or the number is unverifiable by the next reader - and unverifiable numbers are what this page exists for.
+
+## 61. A card is a delta, and its base is main's file at that moment (main, 2026-12-12 08:04)
+
+A card is not a whole file. The base is main's copy of the file at the moment of the cut, and the patch carries only the changed lines. A whole-file copy may stay in the packet as a record, but what gets applied is the diff: when the base moves, a whole-file card carries a silent regression, because it re-states lines nobody re-read.
+
+The rationale is measured and belongs in the rule: the `var end` -> `let end` finding on `PlaybackCore.swift` was one line of change, not the 208 lines a whole-file card would have carried (main, 2026-12-12 08:06).
+
+Source: main's round message, 2026-12-12 08:04 +03; measured rationale, same lane, 08:06.
+
+## 62. The base line is `base=<blob> lines=<n>`, read from origin at the cut (main, 2026-12-12 08:04, continuation 08:32)
+
+The base is always what `git ls-remote origin refs/heads/main` answers at that moment, and the card's base line writes `base=<blob> lines=<n>`. If the line count does not match, the card is not cut: writing the number forces you to read the number.
+
+Continuation, same night: before a card is applied, the base blob it declares is compared with the blob of that file in the lane. If the two differ, the card is re-cut. The acceptance value is never lowered to whatever the tree produced - that is fitting the test to the code.
+
+Source: main, 2026-12-12 08:04 and 08:32 +03.
+
+## 63. A delta's correctness is the applied file's sha256, not its numstat (main, 2026-12-12 08:13)
+
+The proof that a delta is right is the applied file's sha256 equalling the value the card declared. Numstat is a secondary indicator and it misleads in both directions: card 309 declared 11 removed / 62 added and measured 60 removed / 9 added with the right sha, and card 306 drifted by +2/+2. The map is still written, but the number that decides is the sha.
+
+The counts themselves come from the applied file: compute `removed/added` from the file on disk, or do not write them. A wrong secondary number misleads a reader even beside a correct primary one (main, 08:29).
+
+Source: main, 2026-12-12 08:13 and 08:29 +03.
+
+## 64. A delta is typechecked in the desk's box before it enters the lane (desk, 2026-12-12 08:27, from main's direction)
+
+A delta that does not typecheck does not enter. Four cards (306, 307, 308, 309) reached the lane that night without ever being compiled, and the desk found it afterwards, not the runner: with all four applied, `GorAVPlaybackCore` failed with 4 errors, all `does not conform to protocol 'Error'`.
+
+Where the target cannot be typechecked in the desk's box - `GorAVMetalPresenter` is Metal and AppKit at file scope - the card states that boundary in its own text and carries no "compiled" claim (main, 08:37). Hiding the boundary is what lets a later reader believe the desk verified it.
+
+First written into `QUEUE-1NS.md` (2026-12-12 08:27); recorded here so the rule list is one place.
+
+## 65. The application-time base check refuses the card; it never re-bases it (main, 2026-12-12 08:35)
+
+At application the push seat compares the base blob the card declares with the blob in the lane. A mismatch returns the card, and the card is re-cut against the blob the lane actually holds. Cutting blind and then changing the base afterwards empties the rule: the check exists to stop a patch landing on a file nobody measured.
+
+It passed without a re-cut for the first time on card 2 - declared base blob matched, result sha matched, `?? 0` in source 0 (main, 08:37).
+
+Source: main, 2026-12-12 08:35 and 08:37 +03.
+
+## 66. For every new type the whole lane is compiled, not the card (main, 2026-12-12 08:37)
+
+Cards compiled one at a time prove nothing together: if two cards touch one file, or define one type differently, the result is something no single card saw. Every time a card adds a type, the lane at that moment is compiled in one pass and the errors are counted.
+
+Counting, so the next reader counts the same way: a check is a line beginning `PASS `, or the harness's own `ALL_CHECKS_PASS n=<count>`; a failure is a line beginning `FAIL`, anchored at the start, which is why expected negative-control rows print as `FLIP` instead. The first run of this rule, on lane `8f468176`, counted 534 checks - 112 from the nine `Tests/1ns-deltas` harnesses (COMMIT 13, DARK 10, LOAD 16, LOOK 12, SAMPLE 29, LEASE 7, FEED 15, REPLACE 10), 268 `PASS` lines from `race-witness-tests`, 154 from `timing-ledger-tests` - with `FAIL` 0 everywhere; the logs and `SUMMARY.txt` are in `bridge-rule66-8f468176.tar.gz`, delivered 2026-12-12 09:13.
+
+This does not contradict rule 60: 60 says no artefact of that name exists in the gorav lane tree; this rule names the command, tree and log that produce the count.
+
+Source: main, 2026-12-12 08:37 +03; run record 2026-12-12 09:13 +03.
