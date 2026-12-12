@@ -5,7 +5,7 @@
 **This card is a delta, not a whole file.** `files/PlaybackCore.delta.patch` applies to `Sources/GorAVPlaybackCore/PlaybackCore.swift` at gorav main `4b651d8d` - `base=f257ee4d lines=1690`. The base copy beside it is a record of the exact bytes the delta was cut against, not something to install.
 
 ```
-hunks=1 removed=15 added=90 outside_region=0
+hunks=2 removed=14 added=83 outside_region=0
 ```
 Every removed line is a line of `replaceVideoSource` in the base file; the delta touches no other region. `patch -p1 --dry-run` on a tree holding that base: OK.
 
