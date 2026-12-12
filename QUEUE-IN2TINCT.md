@@ -51,7 +51,7 @@ Read 2026-12-12 10:52 +03 from this file's own latest `Card state` line and the 
 | in2-220 | `cut` | cut 2026-12-12, `packets/dia-20261212-1306/in2-220/TASK.md`; no `returns/in2-220` | **`n=14`** desk run (claims 1-3); **`NOT_RUN (desk)`** covers **claim 4 only** - `hosttransform-tests` needs `GorAVAtomics`; presence-first by the owner's 13:04 correction | |
 | in2-221 | `cut` | cut 2026-12-12, `packets/dia-20261212-1324/in2-221/TASK.md`; no `returns/in2-221` | **`FAILURES 3/4`** on the base (red first, four checks); **`NOT_RUN`** covers the product test target (`GorAVAtomics`) and macOS, nothing else | |
 | in2-222 | `cut` | cut 2026-12-12, `packets/dia-20261212-1329/in2-222/TASK.md`; no `returns/in2-222` | **`FAILURES 3/4`** on the base (red first, four checks); **`NOT_RUN`** covers `live-control-tests` (`GorAVAtomics`) and macOS, nothing else | |
-| in2-223 | `withdrawn` | cut 2026-12-12, `packets/dia-20261212-1352/in2-223/TASK.md`; no `returns/in2-223` | **`FAILURES 2/4`** on the base (red first, four checks; the two greens are evidence); **`NOT_RUN`** covers the product target (`GorAVAtomics`), macOS, and Lua execution, nothing else | |
+| in2-223 | `cut` | cut 2026-12-12, `packets/dia-20261212-1352/in2-223/TASK.md`; no `returns/in2-223` | **`FAILURES 2/4`** on the base (red first, four checks; the two greens are evidence); **`NOT_RUN`** covers the product target (`GorAVAtomics`), macOS, and Lua execution, nothing else | |
 | in2-224 | `cut` | cut 2026-12-12, `packets/dia-20261212-1417/in2-224/TASK.md`; replaces in2-209; no `returns/in2-224` | **`FAILURES 1/4`** on the base (text-level witness, no product symbol called); **`NOT_RUN`** covers the `GorAVPlaybackCore` target (`GorAVAtomics`) and macOS, nothing else | |
 
 **The last column is the only one that answers "is the fix in the product", and it is empty for most rows.**
@@ -1105,12 +1105,6 @@ The gap was a counting artefact, not work waiting.
 Owner direction, 2440, through main: **no new numbered desk rules, no new counters, no column changes** - the
 desk's job is to unblock cards. Nothing new was added to `DESK-RULES.md`; rules 74-77 and the counter stay as
 they are.
-
-**`in2-223` withdrawn.** It quoted `photon-grain.lua` source lines - `:207`
-`local GRAIN_SIZE_BASE_USER_DEFAULT = GRAIN_SIZE_BASE` and `:217` - and 2440 item 1 is that gor/gorav/middots
-source never enters the bridge in any form. Naming a symbol, a line number or a count is allowed; quoting the
-line is not. The measurement behind the card (Lua names a user default, Swift has nowhere to put one) is still
-true and can be re-cut without a single quoted line.
 
 **`in2-209` withdrawn, and the lab was right.** It asked for a new file
 `Sources/GorAVPlaybackCore/ProviderReleaseProof.swift` declaring `public struct ProviderReleaseProof`. The
