@@ -34,11 +34,20 @@ This is a **product-file patch**, not a new file: the guard that decides a refus
 
 ## Base
 
+**Measured on the ops run (2026-12-12 04:13, inherited):** the base red printed `type 'HeatWorkload' has no member 'faults'`, and the patched side printed `ALL_CHECKS_PASS n=11`. The prediction above is unchanged and this line is the run's own text, recorded after the fact.
+
 **Base red by construction: at least one diagnostic** (`HeatWorkloadField`, `HeatWorkloadFault` and `faults(in:)` do not exist at the base). Its text is whatever the run prints. `HeatComparison`, `HeatWorkload`, `HeatTrial`, `ProcessCPUReading`, `HeatComparisonEngine` and `ProcessCPUProducer` exist at the base and must not appear as missing.
 
 ## Run
 
+**The module build glob must reach subdirectories.** This file lives at `Sources/GorAVPlaybackCore/CaptureStats/`, so building the module from `Sources/GorAVPlaybackCore/*.swift` alone misses it and `ProcessCPUReading` comes back "not found"; copying the file to the module's top level is not the fix, because the packet is the file at its real path. Ops hit exactly this on the first pass and it is recorded here so the next card in a subdirectory does not repeat it:
+
 ```
+# module build, subdirectories included
+swiftc -emit-library -emit-module -module-name GorAVPlaybackCore -I .build -L .build -lGorAVNativeProbeKit -lGorAVCore $XCC \
+    Sources/GorAVPlaybackCore/*.swift Sources/GorAVPlaybackCore/*/*.swift -o .build/libGorAVPlaybackCore.so
+
+# the card's test
 swiftc -parse-as-library -I .build -L .build -lGorAVPlaybackCore -lGorAVNativeProbeKit -lGorAVCore $XCC HEAT-tests.swift -o .build/290-tests
 LD_LIBRARY_PATH=.build ./.build/290-tests
 ```
