@@ -8410,3 +8410,11 @@ returns/1ns-310/HUDStateModel.swift	goreda/bridge@fc820db0f2bb90aaad2ed6b859bf5b
 returns/1ns-310/HUD-RED-19.log	goreda/bridge@fc820db0f2bb90aaad2ed6b859bf5b73c8fd8570	1ns-310	2026-12-12T14:55:39+03:00	2026-12-12T14:56:16+03:00	
 returns/1ns-310/SHA256SUMS	goreda/bridge@fc820db0f2bb90aaad2ed6b859bf5b73c8fd8570	1ns-310	2026-12-12T14:55:39+03:00	2026-12-12T14:56:16+03:00	
 packets/dia-20261212-1501/gorav-kit-01/TASK.md	goreda/bridge@2ea653152dd04f41be191bf11f91f1fe8f58d35c	gorav-kit-01	2026-12-12T15:02:13+03:00		
+packets/dia-20261212-2218/1ns-318/TASK.md	goreda/bridge@85422053fb549406038a8af2db6bb4c093268606	1ns-318	2026-12-13T02:31:13+03:00		
+packets/dia-20261212-2218/1ns-318/files/ObservationSurface.delta.patch	goreda/bridge@85422053fb549406038a8af2db6bb4c093268606	1ns-318	2026-12-13T02:31:13+03:00		
+packets/dia-20261212-2218/1ns-318/files/ObservationSurface.patched.swift	goreda/bridge@85422053fb549406038a8af2db6bb4c093268606	1ns-318	2026-12-13T02:31:13+03:00		
+packets/dia-20261212-2218/1ns-318/files/eof-tests-main.swift	goreda/bridge@85422053fb549406038a8af2db6bb4c093268606	1ns-318	2026-12-13T02:31:13+03:00		
+packets/dia-20261213-0230/1ns-319/TASK.md	goreda/bridge@c0c8738edb765caeb38dc620f7d06bc2c075b48d	1ns-319	2026-12-13T02:33:10+03:00		
+packets/dia-20261213-0230/1ns-319/files/ObservationSurface.patched.swift	goreda/bridge@c0c8738edb765caeb38dc620f7d06bc2c075b48d	1ns-319	2026-12-13T02:33:10+03:00		
+packets/dia-20261213-0230/1ns-319/files/subpos-tests-main.swift	goreda/bridge@c0c8738edb765caeb38dc620f7d06bc2c075b48d	1ns-319	2026-12-13T02:33:10+03:00		
+packets/dia-20261213-0230/1ns-319/files/subpos.delta.patch	goreda/bridge@c0c8738edb765caeb38dc620f7d06bc2c075b48d	1ns-319	2026-12-13T02:33:10+03:00		
