@@ -7,6 +7,10 @@ Columns, and where each one comes from - none of them is typed by hand:
                   `cards cut` counts the packets, `queued` counts the rows. Measured 2026-12-12:
                   cut=566, queued=69 - so a queue row is a dispatch record, not the card's existence.
   queued          yes when the card has a row in a queue file, no when it exists only as a packet
+  dispatched      three states, never two: the date from docs/DISPATCH.tsv (derived from the packet
+                  commit); `lab unknown (pre-series)` when the card id predates the 1ns/in2 series, so
+                  no lab was ever recorded - a period in which the event was not recorded, not an
+                  unmeasured event; `not dispatched` for a series card with no dispatch row
   lab             which queue file the card is in (in2 / 1ns)
   cut             the date in the row's own cut text
   sent            a packet directory exists for the card (packets/*/<id>/TASK.md)
@@ -69,6 +73,21 @@ def landings():
         parts = line.rstrip('\n').split('\t')
         if len(parts) >= 4 and parts[0] not in out:
             out[parts[0]] = '%s %s %s' % (parts[1], parts[2], parts[3])
+    return out
+
+
+SERIES = re.compile(r'^(?:in2|1ns)-\d+$|^gorav-kit-\d+$')
+
+
+def dispatches():
+    out = {}
+    path = 'docs/DISPATCH.tsv'
+    if not os.path.exists(path):
+        return out
+    for line in open(path, encoding='utf-8'):
+        parts = line.rstrip('\n').split('\t')
+        if len(parts) >= 3 and parts[0] != 'card':
+            out.setdefault(parts[0], parts[2])
     return out
 
 
@@ -148,6 +167,7 @@ def main():
     pdate = packet_dates()
     global LANDED
     LANDED = landings()
+    disp = dispatches()
     queued = {}
     for lab, path in QUEUES:
         if not os.path.exists(path):
@@ -167,7 +187,12 @@ def main():
     for cid in sorted(set(have_packet) | set(queued)):
         if not re.match(r'^(?:in2|1ns)-\d+$|^gorav-kit-\d+$', cid):
             continue
-        lab, cut = queued.get(cid, ('1ns' if cid.startswith('1ns') else 'in2', ''))
+        if cid in queued:
+            lab, cut = queued[cid]
+        elif SERIES.match(cid):
+            lab, cut = ('1ns' if cid.startswith('1ns') else 'in2', '')
+        else:
+            lab, cut = ('unknown (pre-series)', '')
         rows.append([
             cid, lab,
             cut or pdate.get(cid, 'source missing'),
@@ -177,6 +202,7 @@ def main():
             LANDED.get(cid, 'not measured'),
             "unknown (CI cannot read the owner's home)",
             'yes' if cid in queued else 'no',
+            disp.get(cid) or ('lab unknown (pre-series)' if not SERIES.match(cid) else 'not dispatched'),
         ])
     def _key(r):
         # gorav-kit-<n> is a card id too; its numeric part is the last segment
@@ -188,7 +214,7 @@ def main():
         return
     with open('docs/review/FLOW.tsv', 'w', encoding='utf-8') as f:
         f.write('# cards cut=%d queued=%d\n' % (len(have_packet), len(queued)))
-        f.write('id\tlab\tcut\tsent\treturned\tsecond-read\tmerged\tin_owner_build\tqueued\n')
+        f.write('id\tlab\tcut\tsent\treturned\tsecond-read\tmerged\tin_owner_build\tqueued\tdispatched\n')
         for r in rows:
             f.write('\t'.join(r) + '\n')
     print('rows:', len(rows))
