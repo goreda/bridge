@@ -1,0 +1,130 @@
+--- a/Sources/GorAVPlaybackCore/PlaybackCore.swift
++++ b/Sources/GorAVPlaybackCore/PlaybackCore.swift
+@@ -819,37 +819,112 @@
+     /// Waiting is mutation-free. The revision publish and source switch below have
+     /// no suspension point; old in-flight pulls and uploads retain stale tickets.
+     /// The admission closure must only inspect thread-safe live binding state.
++    /// Why a video-source replacement was refused. The seven guards of
++    /// `replaceVideoSource` carried eleven conditions and answered all of them with one `false`, so a
++    /// host that swapped the video could not tell "busy" from "the clock never reached the target"
++    /// from "a seek raced me" from "my own validation refused".
++    public enum VideoReplacementRefusal: Equatable, Sendable, CustomStringConvertible {
++        /// A replacement is already in flight.
++        case busyReplacement
++        /// A queued-source seek barrier is in flight.
++        case seekBarrierInFlight
++        /// The target film time was NaN or infinite.
++        case invalidTarget(Double)
++        /// The pump is paused, so the target time cannot be reached.
++        case paused
++        /// There is no current film time to wait from.
++        case noFilmTime
++        /// The clock is already past the requested target.
++        case targetBehindClock(current: Double, target: Double)
++        /// The task or the commit cell was cancelled.
++        case cancelled
++        /// The presentation revision moved under the wait: a seek raced the replacement.
++        case revisionMoved(expected: UInt64, actual: UInt64)
++        /// The caller's own admission closure said no.
++        case validationRefused
++        /// The seek counter is exhausted; the revision bump refused.
++        case seekExhausted
++        /// The revision is at its ceiling and there is no commit cell to bump.
++        case revisionExhausted
++        public var description: String {
++            switch self {
++            case .busyReplacement: return "busyReplacement"
++            case .seekBarrierInFlight: return "seekBarrierInFlight"
++            case .invalidTarget(let t): return "invalidTarget(\(t))"
++            case .paused: return "paused"
++            case .noFilmTime: return "noFilmTime"
++            case .targetBehindClock(let c, let t): return "targetBehindClock(current: \(c), target: \(t))"
++            case .cancelled: return "cancelled"
++            case .revisionMoved(let e, let a): return "revisionMoved(expected: \(e), actual: \(a))"
++            case .validationRefused: return "validationRefused"
++            case .seekExhausted: return "seekExhausted"
++            case .revisionExhausted: return "revisionExhausted"
++            }
++        }
++    }
++
++    /// The named form. Same guards, same order, same mutations; every refusal is named.
+     @discardableResult
+-    public func replaceVideoSource(_ replacement: FrameSource,
+-                                   atFilmTime time: Double? = nil,
+-                                   validating: @Sendable () -> Bool = { true }) async -> Bool {
+-        guard !videoReplacementPending, !seekBarrierInFlight else { return false }
++    public func replaceVideoSourceOutcome(_ replacement: FrameSource,
++                                          atFilmTime time: Double? = nil,
++                                          validating: @Sendable () -> Bool = { true }) async -> Result<Void, VideoReplacementRefusal> {
++        guard !videoReplacementPending else { return .failure(.busyReplacement) }
++        guard !seekBarrierInFlight else { return .failure(.seekBarrierInFlight) }
+         videoReplacementPending = true
+         videoReplacementTime = time
+         defer { videoReplacementPending = false; videoReplacementTime = nil }
+         let revision = commit?.revision ?? presentationRevision
+         if let time {
+-            guard time.isFinite, !paused, let current = currentFilmTime, current <= time else { return false }
++            guard time.isFinite else { return .failure(.invalidTarget(time)) }
++            guard !paused else { return .failure(.paused) }
++            guard let current = currentFilmTime else { return .failure(.noFilmTime) }
++            guard current <= time else { return .failure(.targetBehindClock(current: current, target: time)) }
+             while true {
+-                guard !Task.isCancelled, !paused, !(commit?.isCancelled ?? false),
+-                      revision == (commit?.revision ?? presentationRevision),
+-                      let now = currentFilmTime else { return false }
++                guard !Task.isCancelled, !(commit?.isCancelled ?? false) else { return .failure(.cancelled) }
++                guard !paused else { return .failure(.paused) }
++                let liveRevision = commit?.revision ?? presentationRevision
++                guard revision == liveRevision else {
++                    return .failure(.revisionMoved(expected: revision, actual: liveRevision))
++                }
++                guard let now = currentFilmTime else { return .failure(.noFilmTime) }
+                 let remaining = time - now
+                 if remaining <= 0 { break }
+                 do { try await Task.sleep(nanoseconds: UInt64(min(remaining, 0.005) * 1e9)) }
+-                catch { return false }
+-            }
+-        }
+-        guard !Task.isCancelled, !seekBarrierInFlight,
+-              revision == (commit?.revision ?? presentationRevision), validating() else { return false }
++                catch { return .failure(.cancelled) }
++            }
++        }
++        guard !Task.isCancelled else { return .failure(.cancelled) }
++        guard !seekBarrierInFlight else { return .failure(.seekBarrierInFlight) }
++        let liveRevision = commit?.revision ?? presentationRevision
++        guard revision == liveRevision else {
++            return .failure(.revisionMoved(expected: revision, actual: liveRevision))
++        }
++        guard validating() else { return .failure(.validationRefused) }
+         if let commit {
+             do { presentationRevision = try commit.bumpRevision() }
+-            catch { return false }
++            catch { return .failure(.seekExhausted) }
+         } else {
+-            guard presentationRevision < UInt64.max else { return false }
++            guard presentationRevision < UInt64.max else { return .failure(.revisionExhausted) }
+             presentationRevision += 1
+         }
+         source = replacement
++        // Video order is new; the film/audio clock and pause state are NOT.
++        lastPts = -Double.infinity
++        lastDuration = 0
++        seekLandingTarget = nil
++        return .success(())
++    }
++
++    /// The boolean answer stays exactly as it was: true only when the named form succeeds.
++    @discardableResult
++    public func replaceVideoSource(_ replacement: FrameSource,
++                                   atFilmTime time: Double? = nil,
++                                   validating: @Sendable () -> Bool = { true }) async -> Bool {
++        if case .success = await replaceVideoSourceOutcome(replacement, atFilmTime: time, validating: validating) {
++            return true
++        }
++        return false
++    }
+         // Video order is new; the film/audio clock and pause state are NOT.
+         lastPts = -Double.infinity
+         lastDuration = 0
