@@ -41,6 +41,7 @@ Read 2026-12-12 10:52 +03 from this file's own latest `Card state` line and the 
 | in2-209 | `open` | cut 2026-12-12, `packets/dia-20261212-1152/in2-209/TASK.md`; no `returns/in2-209` | **`n=12`** desk run on the new file (Swift 6.0.3 reinstalled 11:50); **`NOT_RUN (macOS)`** for the call site - the sink is macOS-only and in no Linux target, so that row is **not accepted** |
 | in2-210 | `open` | cut 2026-12-12, `packets/dia-20261212-1205/in2-210/TASK.md`; no `returns/in2-210` | **`n=12`** desk run on the new file; **`NOT_RUN (macOS)`** for the call site - a Linux pass must never be reported for the sink file, so that row is **not accepted** |
 | in2-211 | `open` | cut 2026-12-12, `packets/dia-20261212-1210/in2-211/TASK.md`; no `returns/in2-211` | **`n=12`** desk run on the new file; **`NOT_RUN (macOS)`** for the call site - Metal and AppKit, so that row is **not accepted** |
+| in2-212 | `open` | cut 2026-12-12, `packets/dia-20261212-1213/in2-212/TASK.md`; no `returns/in2-212` | **`n=12`** desk run on the new file (claims 1 and 2); **`NOT_RUN (macOS)`** covers **claim 3 only** - the replay's call site needs `GorAVAtomics`, so that one row is **not accepted** |
 
 Every path in the `evidence` column was checked with `git cat-file -e` at 2026-12-12 11:26 +03: 19 of 19 present, and the twelve absence claims (`returns/1ns-278`, `returns/1ns-279`, `returns/in2-188`, `returns/in2-191`, `returns/in2-194`, `returns/in2-200`, `returns/in2-199`, `returns/in2-201`, `returns/in2-202`, `returns/in2-203`, `returns/in2-204`, `returns/in2-205`) confirmed absent. A path that is not in the tree would make this column worse than prose.
 
@@ -751,5 +752,15 @@ Measured at the pin on `Sources/GorAVMetalPresenter/core/MetalPresenter.swift` (
 The card types both facts: the refusal order the presenter already has, and a reachability answer computed from declared call sites - **`[.cliCheck]` gives `false`**, which is the row's defect as a value instead of a paragraph, and one `.product` caller flips it.
 
 **A count in 210 is withdrawn.** The card said `canImport` appears "exactly once" in the sink. It appears **twice, both on line 1**; "once" was a `grep -c` **line** count read as an occurrence count. The conclusion stands - the whole body is inside that one guard - but the sentence is corrected and the wrong number is recorded as withdrawn, not deleted. A number is a claim, and a claim gets measured.
+
+waiting on: nothing.
+
+## 2026-12-12 12:13 - in2-212 issued: the clock-scenario path gets one home, and the NOT_RUN row is split by claim
+
+**`in2-212` issued** at `packets/dia-20261212-1213/in2-212/TASK.md` for `CLOCK-PATH-STALE` (rank 5 of refill r1), pin `7e9446b5`.
+
+Measured at the pin on `Sources/seek-pacing-tests/ClockScenarioReplay.swift` (2,930 B / 56 lines / blob `d264b537`): line **4** claims `kits/clock-scenarios/scenarios.json`; `kits/` has five directories and no `clock-scenarios`; the fixture is at `archive/kits/clock-scenarios/scenarios.json`.
+
+**The card carries the split the owner asked for:** three claims, two proven on Linux (the path rule, and the stale-header predicate that answers `true` on the shipped tree), one not (the replay's call site, because that target needs `GorAVAtomics`). The `NOT_RUN (macOS)` row now says **which** claim it covers instead of standing as a general warning.
 
 waiting on: nothing.
