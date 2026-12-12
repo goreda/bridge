@@ -1,0 +1,24 @@
+base: 7e90ed89cbf182f10bc976a0cf1e20f4bafe49ff
+tip:  8f468176185044c6aa8f9ae9a08ef85e31391866
+commits in range: 9
+branch: lane/gorav/1ns-deltas-307-308-309-r1
+
+What this range carries, and why it matters that it is a range and not a list of files:
+
+  12 modified files, full content in this directory (FILES.tsv has each one's blob and sha256)
+   1 deleted file, named in DELETED.txt
+
+A delta that ships only the added and modified files quietly keeps an old file alive. The deletion is
+the part a reader cannot infer:
+
+  Sources/seek-pacing-tests/ClockScenarioReplay.swift   (0/56 - the dead instrument)
+
+After this range the tree holds ONE ClockScenarioReplay.swift, under timing-ledger-tests, and
+TimingLedgerTests.swift calls replayClockScenarios. A tree that keeps both copies will read two
+harnesses where the product line has one, which is exactly how card 10 would be cut wrong.
+
+Nine commits: the eight harness commits from lane/cleanliness-20261211 plus a946f772 (the two
+Mac-only warning sites: MetalRenderer's keepalive capture read, SeekComposition's waitNanos literal).
+
+captured: 2026-12-12 09:07 +03 by ops
+verification: each file's content_sha256 equals the sha256 of its blob at the tip, 12 of 12
