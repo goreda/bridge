@@ -1015,3 +1015,34 @@ desk (`GorAVAtomics`).
 
 **Desk run:** `FAILURES 3/4`, compiled from the shipped actuator alone. Fixtures are not to be touched -
 they already say `null`, and a fixture edited to say `0` is a test weakened to match a defect.
+
+## 2026-12-12 13:48 - the delivery tree, verified by digest: the crop rules are in it, and the magnet root source is not
+
+**Tree:** `goreda/instinct`, ref **`mac-source-sync-20261103`**, prefix `archive/gor/`. The inventory is
+`archive/gor/architecture/delivery.tsv` (2,654 lines, `path sha256 mode`).
+
+**The read is verified, not assumed.** `archive/gor/Sources/gor/Viewport/CropDetector.swift` (1,538 lines)
+hashes to `797a4eb1f76f59cb4b12b17257a160dccc2cf2e0cc7e027f87c8e15cf026c3b4`, which is **exactly** the
+sha256 in the tsv row for `Sources/gor/Viewport/CropDetector.swift`. So the file measured below is the file
+the delivery tree declares.
+
+**The owner's three crop rules are in this tree, at these lines:**
+
+- **an early result cannot cut the frame** - `CropDetector.mayDecide` (`:1104-1107`) opens with
+  `guard !interim`, and the interim callback at `:260` passes `interim: true, winningVotes: 0,
+  validSamples: 0`, so it can only ever return `false`. `PPController.swift:1705` is the consumer side:
+  `guard decisive else { ... crop state unchanged ... }`.
+- **a decision needs a quorum of samples** - `minDecisionSamples = 12` (`:1102`), and `mayDecide` requires
+  `validSamples >= 12` **and** `winningVotes / validSamples >= 2/3` (`:1106`). The WT window path uses its
+  own smaller quorum: `wtMinValidSamples = 4` (`:167`), `wtBrightSampleCeiling = 32` (`:166`),
+  `wtSampleInterval = 4.0` (`:169`).
+- **a dark opening cannot vote** - `darkFrameCenterLumThreshold = 15.0` (`:162`); `:462` skips the frame
+  when `result.centerLum < 15.0 || !result.eligible`, with the comment that bars and picture are both black
+  so the frame can vote neither way.
+
+So crop is **not** an open desk defect in this tree: a card asserting these three rules would be green on the
+base. What remains for cards 26/27 is acceptance on a delivered build, not a desk measurement.
+
+**And the magnet root source is absent from the delivery tree itself:** `grep -i magnetbrowser
+architecture/delivery.tsv` returns **0 rows**. The panel exists only as delivery snapshots
+(`archive/gor/deliveries/*/extracted/gor/Sources/gor/`), which is a structural finding, not a card target.
