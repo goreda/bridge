@@ -10,7 +10,7 @@ Measured at the pin, `Sources/GorAVMacShell/AudioUnitSink.swift` - **94,024 B, 1
 
 - line **1** is `#if canImport(AppKit) && canImport(CoreAudio)`
 - line **1587** is its `#endif`
-- `canImport` appears exactly **once** in the file, at line 1
+- line 1 carries **two** `canImport` conditions (`AppKit` and `CoreAudio`) inside that one guard. An earlier version of this card said `canImport` appears "exactly once": that was a **line** count read as an occurrence count, and it is withdrawn here rather than left standing. The conclusion does not change - the whole body is inside the single guard, and on Linux the file compiles nothing
 
 So the entire body sits inside one platform guard, and on Linux the file compiles to nothing. The 2026-12-11 sweep row 132 for `gorav-sink-check` is **PASS with that body excluded** (the refill's absence proof, quoted as its measurement).
 
