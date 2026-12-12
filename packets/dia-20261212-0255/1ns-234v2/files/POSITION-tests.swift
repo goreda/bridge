@@ -49,10 +49,16 @@ enum PositionRunner {
                 != .failure(.invalidPosition)
         }
         check(accepted, "S9 the converted position is one propose accepts")
-        // S10 a refused value produces no position at all
+        // S10 a refused value produces no position at all: the refusal is named,
+        // and the sentinel is untouched because the success branch never runs
         var produced: Double? = -1
-        if case .success(let v) = SubtitlePositionBounds.normalized(configuredPercent: "101") { produced = v }
-        check(produced == nil, "S10 a refused value yields no position")
+        var refusedByValue = false
+        switch SubtitlePositionBounds.normalized(configuredPercent: "101") {
+        case .success(let v): produced = v
+        case .failure(.outOfRange(101)): refusedByValue = true
+        case .failure: break
+        }
+        check(produced == -1 && refusedByValue, "S10 a refused value yields no position")
         // S11 the edges agree with propose's own band: 0 and 1 are both accepted
         var edges = false
         if let safe = SafeRectangle(minX: 0, minY: 0, width: 100, height: 100),
