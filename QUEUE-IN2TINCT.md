@@ -1128,3 +1128,14 @@ on that card.
 
 **`195b-publication-scope.md` corrected:** the phrase "sanitized product code" is gone; product source does not
 enter the bridge in any form.
+
+## 2026-12-12 14:34 - "arama sifir dondu" yokluk kaniti degil, aramanin kapsaminin kaniti
+
+Bugun uc kez ayni hata yapildi. `kni ocr` bulunamadi cunku dizin adinda bosluk vardi; `magnetbrowser`
+olu bir dosyaydi ama canli panel `Sources/gor/Media/Torrent.swift` icinde; `wt_server` hic aranmadi
+cunku arama yanlis agactaydi - teslim edilen agac `Resources/vendor/wt_server/wt_server.mjs` dosyasini
+tasiyor (5.431 satir, 273.974 B, sha256 `5ed005ac...`) ve bunu `architecture/delivery.tsv` soyluyor.
+
+**Kural:** bir dosyayi "yok" diye raporlamadan once `architecture/delivery.tsv` okunur; o dosya neyin
+teslim edildigini soyler. Ve bir log degeri (`4675`) kod token'i degilse kaynakta aranmaz - kart onun
+yerine olculen yolu adlandirir. Uc kez de dogru cevap ayni yerdeydi: once envanter, sonra dosya.
