@@ -1,0 +1,30 @@
+gorav lane at capture: 9da4d2f2e67400d059ab04e3955910939d062a2c
+short: 9da4d2f2
+branch: lane/gorav/1ns-deltas-307-308-309-r1
+ref check: gh api repos/goreda/gorav/git/ref/heads/lane/gorav/1ns-deltas-307-308-309-r1 -> 9da4d2f2e67400d059ab04e3955910939d062a2c
+           read at 2026-12-12T08:41:00Z (05:41 +03)
+
+Two files, read from the served ref, for card 9's base:
+
+  Sources/GorAVMetalPresenter/core/MetalRenderer.swift   blob 100d0ddf52599c2c7bef108acc89d05566f574d7, 155205 B, 2777 lines
+  Sources/GorAVMetalPresenter/cli/MetalCheck.swift       blob b9b10e863eb9eb0e41d081711449e445929feb7a, 33768 B, 547 lines
+
+Where these blobs actually live, measured and not recalled:
+
+  100d0ddf (MetalRenderer, 2,777 lines) is gorav main 4b651d8d's blob for this path, and it is
+  unchanged at lane 72f37f48 and at lane 9da4d2f2e67400d059ab04e3955910939d062a2c. It is NOT only a lane artefact: commit a946f772
+  (2026-12-12 04:43, "seek+presenter: the last two Mac-only warning sites") is on
+  origin/lane/cleanliness-20261211 and is not an ancestor of 4b651d8d, but the blob it carries is
+  the one main already has. The architect's 100d0ddf/2777 is therefore correct and is main's tip.
+  b9b10e86 (MetalCheck, 547 lines) is gorav main 4b651d8d's blob for this path too.
+
+  The desk's snapshot (bf638352/2767 and 829334a2/544) is 10 lines and 3 lines behind this ref.
+  f1f8f280/1934 is an older MetalRenderer still present in the object store; 144e8cb7 is not an
+  object in this clone at all.
+
+paths, as the tree has them - note the module is GorAVMetalPresenter, not GorAVMetalRenderer, and
+cli/ sits under it:
+  Sources/GorAVMetalPresenter/core/MetalRenderer.swift
+  Sources/GorAVMetalPresenter/cli/MetalCheck.swift
+
+why: card 9 is cut against these two, and a base is main's tip at the moment of capture.
