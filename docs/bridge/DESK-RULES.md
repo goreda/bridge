@@ -755,3 +755,48 @@ The rule:
 4. **A path in a record is a promise about where something lives.** If the thing lives on a lane that has not
    landed, say so in the same line - "on `lane/gorav/target-sources-gate`, not yet on `main`" - because the
    next reader will look in `main` and find nothing.
+
+## 78. A file is named by (ref, sha256, git blob, lines) - four fields, each labelled
+
+Two people measured the same two Lua files at the same ref on 2026-12-12 and reported **different hashes with
+identical line counts**. Nothing had diverged. They were reporting **different hash functions of the same
+bytes**:
+
+| file (`goreda/instinct`, `archive/gor/Resources/vendor/mpv/scripts/`) | ref | lines | sha256 | git blob |
+| --- | --- | --- | --- | --- |
+| `photon-grain.lua` | `mac-source-sync-20261103` | 2,518 | `77b9709d678f4ebed700f566f7c82107f9e9f03e775a112298c87e491a012a91` | `99f15cc05bf31ad940f186be576df23525cdb117` |
+| `photon-grain.lua` | `8a861e1f` | 2,510 | `f8682a6c1cb3c8db83064bb773e5e1494ff0678ac8e091148494ae0547b625c1` | `a07a2da5fa954c6b28ce117699a65a9a5175a015` |
+| `photon-hud.lua` | `mac-source-sync-20261103` | 905 | `2752d3b0d4df51c0a8d916631f85fd4f176574f7365c49a24c1bd1731b0e6418` | `0d4972687aa0bad2f7d389296cc0eb923431ef72` |
+| `photon-hud.lua` | `8a861e1f` | 896 | `25944da8bfe311a2e2aed772d1e3e02c0d585c4981a9101fde1043362c4145af` | `175b27cbb4c438c86d29e743376dc31de3c1c235` |
+
+The rule:
+
+1. **Write all four, each labelled**: the **ref** it was read at, the **sha256**, the **git blob**, and the
+   **line count**. The four together identify a file; any one alone is partial, and a line count alone is not
+   an identity at all.
+2. **sha256 and git blob are two hashes of one file.** Neither substitutes for the other, and **they are
+   never compared to each other**. `77b9709d` and `99f15cc0` are the same bytes; so are `2752d3b0` and
+   `0d497268`. A "divergence" between two measurements is not a finding until both sides name the same hash
+   function.
+3. **Say which hash it is.** A hash without its kind cannot be checked against anything (rule 69).
+4. **Reading it back**: `jq -r '.content'` appends a newline, so the bytes that hash to the blob are the
+   content with that newline removed - trim, then `git hash-object --stdin`. Hashing the raw jq output
+   produces the hash of a file that does not exist.
+
+**And this was the day's most expensive single confusion.** The whole class - "repo sha" vs "content sha256" -
+is one mistake wearing different clothes, and every instance today was that same mistake:
+
+- `Viewport/CropDetector.swift`: sha256 `797a4eb1...` and git blob `78e2a28a...` are the same file. One round
+  of the day treated the tsv's sha256 column and a blob as two different states of the tree.
+- `Controller/PPController-Crop.swift` @ `mac-source-sync-20261103`: sha256 `badfd3be...`, git blob
+  `06ee4483...`, 2,889 lines. Again one file, two hashes.
+- The two Lua files above, where it looked like the merge target and the product tree had drifted with no
+  line changing.
+
+So the naming rule is not bookkeeping: **a hash without its function is the reason three separate "findings"
+turned out to be arithmetic.**
+
+Measured today at `goreda/gorav` @ `7e9446b5`, four fields each: `MetalPresenter.swift` 1,522 lines /
+sha256 `a2adba08...` / blob `3477b7f5...`; `PhotonGrainRuntime.swift` 194 / `37ee77bd...` / `864ecb15...`;
+`LiveControlActuator.swift` 264 / `aeb444e8...` / `34d645a7...`; `LookParameters.swift` 355 / `466f5f0f...` /
+`7dc5ab3c...`; `PhotonPresenterProducer.swift` 151 / `aba35db3...` / `535bad14...`.
