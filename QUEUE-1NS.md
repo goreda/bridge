@@ -1696,3 +1696,15 @@ Why the delta rule does not cover it: a delta patch only has to be consistent in
 **Cut:** `1ns-304v2` at `packets/dia-20261212-0730/` (`n=12`): `sample` returns `SubtitleSidecarSampleAnswer` - `.delivered`, `.steady`, or a named refusal (`.closed`, `.nothingLoaded`, `.foreignSession`, `.staleGeneration`, `.nonFiniteFilmTime`, `.sequenceExhausted`). Base is 1ns-305's patched file (`36be3092`), because both cards rewrite `sample` and 305 lands first; `.nothingLoaded` says nothing was sampled while the clock was still remembered.
 
 The earlier `packets/dia-20261212-0720/1ns-304` cut was never sent and is superseded by this one.
+
+## Desk rule 58 (2026-12-12 07:21): a public entry point is not dead because the closure does not call it
+
+The 146-file closure is a library. A `public` entry point whose only caller is the app is a seam, not dead code. The only evidence that something is dead is its own wiring note saying it is not wired yet (`HUDStateModel`: "INERT until the gor lane's LuaJIT witness passes"). With no note, the bucket is **wiring unknown** - never "dead". Three buckets, written per row: wired (the note says so), unwired (the note says so), unknown (no note).
+
+Measured at 07:16, with that in mind: of 262 functions carrying an error-to-default site (289 sites in 185 functions have a caller, 115 sites in 77 functions have none), **all 77 callerless functions are public** - so call-site counting inside the closure cannot separate a host seam from dead code, and the note is the only evidence. Name-based counting also misses calls through closures and protocol witnesses (`map(commitFrame)`), so those counts point a direction, never decide.
+
+## Round 377 (2026-12-12 07:21): card 306, the refused video swap names its reason
+
+**Cut:** `1ns-306` at `packets/dia-20261212-0720b/` (`n=10`): `PlaybackCore.replaceVideoSource` answers `false` for eleven conditions behind seven guards; the card adds `VideoReplacementRefusal` and `replaceVideoSourceOutcome` and keeps the `Bool` signature, `true` only on success. Wiring bucket for this entry: **unknown** (no note in the file, no caller in the closure, gor's swap is the intended caller).
+
+**Six multi-return rows, re-bucketed by rule 58:** unwired 1 (`HUDStateModel`), unknown 6 (B28 `metadata`, B29 `media-title`, B30 `width`, B31 `height`, rank 13 refusal counters, rank 25 `CaptureStatsInterval` rate rule). Shrinking the unknown bucket is the next measurement, before any of those is cut.
