@@ -1,0 +1,26 @@
+# The same 22 entries with full paths, plus the numstat they came from.
+# DIFF-STAT.txt keeps git's abbreviated middle segments (.../core/X.swift); a reader matching
+# paths literally against FILES.tsv gets 17 of 22 and concludes five files are missing. They are not.
+
+76	14	Sources/GorAVMacShell/AudioUnitSink.swift
+100	22	Sources/GorAVMetalPresenter/core/MetalPresenter.swift
+3	0	Sources/GorAVMetalPresenter/core/MetalPresenterTelemetry.swift
+25	3	Sources/GorAVMetalPresenter/core/MetalRenderer.swift
+34	6	Sources/GorAVNativeProbeKit/LeaseTable.swift
+33	9	Sources/GorAVNativeProbeKit/PacketFeedMachine.swift
+78	6	Sources/GorAVPlaybackCore/LabVobSubDecoder.swift
+188	27	Sources/GorAVPlaybackCore/PhotonAdmission.swift
+181	24	Sources/GorAVPlaybackCore/PlaybackCore.swift
+60	9	Sources/GorAVPlaybackCore/StereoLookProducer.swift
+32	12	Sources/avsync-golden-tests/AVSyncGoldenChecker.swift
+31	3	Sources/e1-headless-tests/main.swift
+10	3	Sources/real-seek-tests/RealSeekTests.swift
+148	0	Tests/1ns-deltas/COMMIT-tests.swift
+89	0	Tests/1ns-deltas/DARK-tests.swift
+105	0	Tests/1ns-deltas/FEED-tests.swift
+75	0	Tests/1ns-deltas/LEASE-tests.swift
+176	0	Tests/1ns-deltas/LOAD-tests.swift
+93	0	Tests/1ns-deltas/LOOK-tests.swift
+110	0	Tests/1ns-deltas/REPLACE-tests.swift
+238	0	Tests/1ns-deltas/SAMPLE-tests.swift
+20	0	Tests/1ns-deltas/STUBS.swift
