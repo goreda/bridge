@@ -1,0 +1,29 @@
+--- a/Sources/hud-state-tests/main.swift
++++ b/Sources/hud-state-tests/main.swift
+@@ -20,6 +20,12 @@
+     print("FAIL vectors-unreadable"); exit(1)
+ }
+ 
++// What this golden was derived from, parsed rather than trusted to prose. A declaration that does not
++// parse is reported as unparsed, never defaulted, and the witness's verdict is untouched: this adds a
++// provenance fact to the run, it does not change what the vectors assert.
++let hudSourceDeclaration = (root["source"] as? String) ?? ""
++let hudSource = try? parseHUDGoldenSource(hudSourceDeclaration).get()
++
+ func sample(_ step: [String: Any]) -> HUDSubsystemSample {
+     var fields: [String: String] = [:]
+     for (k, v) in (step["fields"] as? [String: Any]) ?? [:] {
+@@ -146,5 +152,12 @@
+     check("bright.nilIsWaiting", (m.drawHUD() ?? "").contains("feed: waiting"))
+ }
+ 
+-print("FINAL pass=\(pass) fail=\(fail) (vectors \(vectorCount), compared draws \(comparedDraws))")
++let hudProvenance: String
++if let hudSource {
++    let carried = (try? hudGoldenSourcePath(hudSource, repoRoot: FileManager.default.currentDirectoryPath).get()) != nil
++    hudProvenance = "\(hudSource.fileName) \(String(hudSource.sha256.prefix(8))) \(hudSource.lineCount) lines, source \(carried ? "carried" : "NOT carried")"
++} else {
++    hudProvenance = "source declaration unparsed"
++}
++print("FINAL pass=\(pass) fail=\(fail) (vectors \(vectorCount), compared draws \(comparedDraws); \(hudProvenance))")
+ exit(fail == 0 ? 0 : 1)
