@@ -28,7 +28,22 @@ A reader who finds an old snapshot in a packet is not looking at a stale card: t
 
 ## Anchor expiry - these numbers are a snapshot, not a constant
 
-The anchors above are true **as of `7e9446b5`**. They move when the file moves, and it is already queued to move: the `warnings-zero` lane carries `PlaybackCore.swift` at blob `2308a38c` (content sha256 `8d6836e7...`, 100,532 B, 1,847 lines), which is **+157 lines on top of this**, so `PumpStats` would sit at `:879` rather than `:722`. **Do not use these line numbers on a tree that has landed `warnings-zero`** - re-read `PumpStats` there instead.
+The anchors above are true **as of `7e9446b5`**. They move when the file moves, and it is already queued to move: the `warnings-zero` lane carries `PlaybackCore.swift` at blob `2308a38c` (content sha256 `8d6836e7...`, 100,532 B, 1,847 lines).
+
+**An anchor moves by the hunk it sits above, not by the file's growth.** The file grows 157 lines, but only from the first changed hunk onward, and that hunk is `:466`. So when `warnings-zero` lands: `PumpStats :722` becomes **`:810`** (+88), while `PushOutcome :1573` becomes **`:1730`** (+157). Measured on the lane, not derived:
+
+| anchor | `7e9446b5` | `warnings-zero` | shift |
+| --- | --- | --- | --- |
+| `PumpEndReason` | 221 | 221 | +0 |
+| `EndOfStreamFacts` | 510 | 598 | +88 |
+| `PauseFacts` | 600 | 688 | +88 |
+| `PaceAnchor` | 666 | 754 | +88 |
+| `PumpStats` | 722 | 810 | +88 |
+| `PushOutcome` | 1573 | 1730 | +157 |
+
+A first version of this section said `:879`, which applied the file's 157-line growth to an anchor sitting above most of it. That number was wrong and is withdrawn here rather than left in a landed card. **On a tree that has landed `warnings-zero`, re-read the anchors; do not add a constant.**
+
+The same rule applies to every file that lane touches: a card whose anchor sits **below** that file's first changed line moves, and one above it does not. The earliest first-changed lines are the dangerous ones - `PacketFeedMachine :14`, `Package.swift :28`, `LeaseTable :33`, `SeekComposition :70` - because almost every anchor in those files sits below them.
 
 Hash labels matter here and were the source of a false alarm in this round: `f257ee4d` is a **git blob sha1** and `e96d93b8` is a **content sha256** for the same 91,489 bytes. A hash written without its kind can look like a contradiction when it is the same file.
 
