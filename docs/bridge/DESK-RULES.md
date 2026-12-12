@@ -486,3 +486,9 @@ Two smaller ones from the same round, both cheap to carry:
 
 - **Comparing a sha or a byte count: never `jq -r`, always `jq -j`.** `jq -r` appends a newline, so a byte-for-byte comparison is off by one and reads as a mismatch. Three seats hit this in one night, two of them independently.
 - **A test that compares two generations is only as tight as the pairing.** `kni/tests/test_dynamic_import_probe.py:65-67` compares two artefacts that are only equal when the audit JSON and the probe measurement come out of the same run; that coupling is loose and stays recorded here rather than fixed in passing.
+
+## 58. A commit id is cited by artefacts, so amending it orphans them (goreda via main, 2026-12-12 09:46)
+
+A commit id is cited by artifacts. Amending a commit rewrites that id and orphans every document that names it. A correction that changes a commit id obliges the same correction in every artifact that cites it - or the amend must wait until no artifact cites the old id.
+
+Seen the same night: `0e5131d` was amended to `f3b40f3` to fix a wrong count in its own message, and the OCR report edition 4 landed minutes earlier names `0e5131d` as the green ref. The tree is identical, so every blob and byte figure in that report still resolves; the commit identity does not. Edition 5 carries the new id.
