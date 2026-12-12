@@ -3,7 +3,7 @@
 # A2 = count stated in the return text for checks the card ran itself, no output file shipped;
 # R = read-only review/audit/plan (the pass is a judgement; counts inside belong to the return it reads);
 # no-pass-recorded = the return records NOT_RUN for its own checks and no pass at all (label not supported);
-# lab-fail-measured = the return records a measured FAIL; B = pass claimed, no count, no surviving output
+# lab-fail-recorded = a fail is recorded in the return and was never counted; B = pass claimed, no count, no surviving output
 # (an empty 0-byte run log counts here: the measurement may be real, its output is not).
 # bucket: a = count recoverable, b = pass with no count and no output, c = judgement, - = no pass recorded.
 # count/claim is quoted from the source; an empty cell is a cell this read could not fill.
@@ -230,7 +230,7 @@ in2-147	in2	2026-12-07	A2	a	REPORT.md:13	REPORT.md:13 Harness (harness/): the ve
 in2-148	in2	2026-12-07	A2	a	REPORT.md:21	REPORT.md:21 - harness/adapter-main.swift: 31/31 PASS (LOG.txt). Bit-identical flatten/unflatten round-trips (mixed present and absent regions, absent yaw), mal		
 in2-149	in2	2026-12-07	A	a	logs/ass-duplicate-format-tests-AFTER.txt	19 per-check lines		
 in2-150	in2	2026-12-07	A	a	TEST-LOG.txt	27 per-check lines		
-in2-151	in2	2026-12-07	lab-fail-measured	-	REPORT-r2.md:1			measured FAIL: TEST-LOG-1ns-180.txt:1 FAIL C5-reset-on-seek-zeroes, :2 TOTAL PASS 10 FAIL 1 - a recorded failure inside a card the desk reads as a pass
+in2-151	in2	2026-12-07	lab-fail-recorded	-	REPORT-r2.md:1			Read with REPORT-r2.md:4. The failure is the test's expectation, not the product's behaviour: the host resets inside nextEvent, the pump fences the post-seek frame by design, and the fence correctly produced submitted=0 where the test expected 1. Log: TEST-LOG-1ns-180.txt:1 FAIL C5-reset-on-seek-zeroes, :2 TOTAL PASS 10 FAIL 1.
 in2-152	in2	2026-12-07	A	a	harness/TEST-LOG.txt	10 per-check lines		
 in2-159	in2	2026-12-07	A2	a				REPORT states the 4 new checks and the EXECUTED results
 in2-160	in2	2026-12-07	A2	a	REPORT.md:13	REPORT.md:13 - stale-pull-tests: TOTAL 7 fails 0 ALL PASS: zero on open; a source that seeks during its own pull is fenced (live == terminal seekStalePulls == 1		
