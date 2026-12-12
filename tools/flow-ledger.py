@@ -56,9 +56,18 @@ def main():
                 continue
             seen.add(cid)
             cut = re.search(r'cut (\d{4}-\d{2}-\d{2})', line)
+            if not cut:
+                # the row carries no cut date: read it from the commit that added the card's packet
+                try:
+                    r = subprocess.run(['git', 'log', '-1', '--format=%ad', '--date=short',
+                                        '--', 'packets/*/%s/TASK.md' % cid],
+                                       capture_output=True, text=True, timeout=30)
+                    got = r.stdout.strip()
+                except Exception:
+                    got = ''
             rows.append([
                 cid, lab,
-                cut.group(1) if cut else 'not measured',
+                cut.group(1) if cut else (got or 'source missing'),
                 'yes' if cid in have_packet else 'no',
                 returned(cid),
                 'not measured',
