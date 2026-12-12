@@ -1886,3 +1886,18 @@ one `NOT_RUN (macOS)` row naming the case.
 **What this does not decide:** whether the owner's build carries this change. The return is a diff against the
 delivery tip; how it reaches his build is the vendor refresh, and that is not this desk's line.
 | gorav-kit-01 | 2447 B5 | the live sidecar kit carries t01 alone, so "sidecar green" stands on 1 of 11 tables; t02-t11 sit in `archive/kits/sidecar-fixtures/expected/` | `kits/sidecar-fixtures/expected/` = t01 only (measured); archive copy carries t02-t04 at least |
+
+## Round 386 (2026-12-12 22:20): the desk's own toolchain, two rules, and card 318 cut and measured
+
+**The toolchain was not missing, it was not installed.** Swift 6.0.3 (x86_64-unknown-linux-gnu) in the desk's own box: the 79 cards whose returns say a run is blocked for want of a toolchain were measured one at a time - 16 module builds succeeded from the returns' own files, 45 stopped on a sibling type the return does not ship, and **11 built a runner and ran; 10 printed a count and all 10 matched the count the lab derived before any run**. `1ns-212` ran rc=0 and printed no count, so it is `ran-no-count`. Detail: `returns/DESK-RUNS-20261212.md`.
+
+**The 33 was two things, then three.** 13 carry a count in a run record, 10 carried it only as an expectation, 10 were measured by the desk today. `docs/review/FLOW.tsv` now carries an `evidence` column naming the file:line each state rests on, and the classifier reads the line rather than the file name - a `RUN-PROVEN` line in a `DESK-NOTE.txt` is a run record, and reading names instead of lines had mislabelled nine cards.
+
+**Rules 79 and 80** (`DESK-RULES.md`): a count is never taken from a truncated output; aliveness is measured at the file the thing writes to.
+
+**Cut: `1ns-318`** (backlog rank 4, `PROP-eof-reached`), packet `packets/dia-20261212-2218/` - a delta of 25 added lines to `Sources/GorAVPlaybackCore/ObservationSurface.swift`, base sha256 `6f09dc5255f34143...`, 164 lines. **Typechecked and run in the desk's box before the cut** (rule 64): `ALL_CHECKS_PASS n=10`, rc 0, and the base run is red with `value of type 'ObservationStore' has no member 'eofReached'`.
+
+**Page:** 1ns `G1279` (2026-12-11 17:04) and in2 `H-0978` (2026-12-11 00:27), unchanged at 18:39, 19:44 and 21:13; the in2 payload read at 17:31 hit a 429 and was not retried.
+
+**waiting on:** nothing from the labs; `docs/review/FLOW.tsv`, `DESK-RUNS` and this card land with the push the desk cannot make.
+
