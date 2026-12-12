@@ -1,0 +1,18 @@
+# R09-VERIFY reader emission r1 - derived by the bridge desk, 2026-12-12
+# edition used (NOT the pinned bytes: the pinned raw on-disk copies were lost 2026-12-11,
+# and the files supplied are the later PROJECT_EDITION_CHANGED copies per MANIFEST.tsv):
+#   bce-MenuActions-57982d24.swift 48855 B sha256 84baba0675110955780e7366111d8f238013537a0a0075dd96e483e561ea09fd
+#   bce-TorrentManager-a13e39f4.swift 26721 B sha256 8e73f221cdcec9bd89e50e360b74cfb5a8e0c65a1fbdf5ad1fff367b3e418180
+# ordering applied by the reader: class (a) rows first (TorrentManager STREAM block, source order),
+# then class (b) rows (MenuActions playMedia, source order); the criterion does not pin order.
+param_key	source_file	line	ownership	skip_rule	verbatim_quote
+cache	TorrentManager.swift	354	PARAMS body (STREAM block, baseline 353 first)	skip intent; never override or re-apply	ipcCommand(#"{"command":["set","cache","yes"]}"#)
+cache-secs	TorrentManager.swift	355	PARAMS body (STREAM block, baseline 353 first)	skip intent; never override or re-apply	ipcCommand(#"{"command":["set","cache-secs","\#(cacheSecs)"]}"#)
+cache-pause-initial	TorrentManager.swift	356	PARAMS body (STREAM block, baseline 353 first)	skip intent; never override or re-apply	ipcCommand(#"{"command":["set","cache-pause-initial","yes"]}"#)
+demuxer-readahead-secs	TorrentManager.swift	357	PARAMS body (STREAM block, baseline 353 first)	skip intent; never override or re-apply	ipcCommand(#"{"command":["set","demuxer-readahead-secs","\#(cacheSecs)"]}"#)
+demuxer-max-bytes	TorrentManager.swift	358	PARAMS body (STREAM block, baseline 353 first)	skip intent; never override or re-apply	ipcCommand(#"{"command":["set","demuxer-max-bytes","\#(demuxerMaxBytes / 1_000_000)M"]}"#)
+hwdec	TorrentManager.swift	362	PARAMS body (STREAM block, baseline 353 first)	skip intent; never override or re-apply	ipcCommand(#"{"command":["set","hwdec","auto-safe"]}"#)
+cache-pause	TorrentManager.swift	363	PARAMS body (STREAM block, baseline 353 first)	skip intent; never override or re-apply	ipcCommand(#"{"command":["set","cache-pause","no"]}"#)
+vd-lavc-skiploopfilter	TorrentManager.swift	364	PARAMS body (STREAM block, baseline 353 first)	skip intent; never override or re-apply	ipcCommand(#"{"command":["set","vd-lavc-skiploopfilter","all"]}"#)
+network-timeout	MenuActions.swift	868	torrent-branch-owned (playMedia isTorrent), NOT PARAMS body	skip intent; never override or re-apply	cmds.append(#"{"command":["set_property","network-timeout","240"]}"#)
+pause	MenuActions.swift	898	torrent-branch-owned (playMedia isTorrent, post-loadfile), NOT PARAMS body	skip intent; never override or re-apply	if isTorrent { cmds.append(#"{"command":["set_property","pause","no"]}"#) }
