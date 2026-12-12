@@ -467,3 +467,11 @@ A **patch** card needs no row: it changes a file the policy already lists. That 
 1ns-290's product file is `Sources/GorAVPlaybackCore/CaptureStats/HeatComparison.swift`, and the first ops pass built the module from `Sources/GorAVPlaybackCore/*.swift` alone: the file was not in the build, and the failure read `ProcessCPUReading` not found rather than naming the real cause. Copying the card's file to the module's top level is **not** the fix - the packet carries the file at its real path, and a card whose file moved for the build is a different card.
 
 **So a card whose file sits below the module root states the glob in its Run block** (`Sources/<Module>/*.swift Sources/<Module>/*/*.swift`), and the Run block is written from the path the card actually replaces, not from the path the previous card in the family used. Checked at cut for every open packet: 286, 287, 233v2, 234v2, 288 and 289 are all at a module root and need no change; 290 is the only nested one and its Run block now carries the glob.
+
+## 56. gorav material goes over the bridge; gor, middots and kni source does not (desk, 2026-12-12 05:48, from the owner through main)
+
+The owner's in2 grant of 2026-12-06 covers "gorav source headers/package files over the bridge", given with the owner knowing the bridge is public. So `packets/` and `returns/` carrying gorav source copies, tests and package files is inside the grant and stays as it is.
+
+**What is not covered is the `gor` project's source.** The R09-VERIFY run was stopped for exactly that: its emission and derivation carried `gor` source lines, and the grant says gorav, not gor. The same holds for `middots` and `kni` source.
+
+One sentence: **gorav material may go over the bridge; gor, middots and kni source may not.** When the two are mixed, take out the mixed part and ask main - do not decide which half the grant covers.
