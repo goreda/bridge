@@ -1813,3 +1813,22 @@ cases and the second had not. The run's count is computed from `passed`, so a gr
 It was not corrected here: the acceptance measure is the sha, and editing the file to match would be the test
 following the text. It goes back as t2, one line, test-only. Recorded because the instrument that was wrong was
 a comment, not an assertion - the same class as every other pair of conditions this night could not tell apart.
+
+## 2026-12-12 10:45 - the ops run for 267 to 270 was never executed; it ran now, four cards, four counts
+
+`returns/OPS-RUN-1ns-267-270-20261211-1720.md` was written at 17:20 on 12-11 in answer to **G1279** and then never ran: `returns/` held no result file for it, and the page has carried no entry since G1279 at 17:04. The step between writing the request and running it belonged to nobody, and that is why the lab waited 17.5 hours. It ran in this round; the record is `returns/OPS-RESULT-1ns-267-270-20261212.md`.
+
+| card | run exit | count line | base |
+| --- | --- | --- | --- |
+| 1ns-267 | 0 | `ALL_CHECKS_PASS n=15` | 266's run-proven file `673bb786`, own worktree; base produced no binary |
+| 1ns-268 | 0 | `ALL_CHECKS_PASS n=12` | pristine `SPSC.swift`; base runner fails on `PCMRingReceipt`'s internal initialiser |
+| 1ns-269 | 0 | `ALL_CHECKS_PASS n=12` | pristine; base runner cannot find `registryRetainedCounts` |
+| 1ns-270 | 0 | `ALL_CHECKS_PASS n=12` | pristine `ObservationSurface.swift`; base runner cannot find `seekPrerollSkippedReading` |
+
+Environment: Ubuntu 22.04.5 x86_64, Swift 6.0.3 release, pristine closure `1351be55` (146 files, FILES.tsv 146/146), build order atomics -> GorAVCore -> GorAVNativeProbeKit -> GorAVPlaybackCore. `FAIL` lines 0/0/0/0. Base runs reported separately: all four compiled the module, none produced a binary, so **none of the four has a run exit**; error counts 90/52/46/40, first diagnostics in the result file. Warnings: four per run, all in the pristine closure (`CoreSeekDriver.swift:85`, `PhotonAdmission.swift:422`); none from a card file, none from a runner.
+
+G1279 is answered. macOS NOT_RUN; no native, integration or acceptance claim.
+
+**Card state:** 1ns open is **1ns-278 and 1ns-279** (round 319). Neither has a mirrored return in `returns/` - the 27x mirrors are 273, 274 and 275 - so no card is waiting on a desk run in this round. Cut-ready: ten.
+
+waiting on: nothing.
