@@ -486,6 +486,239 @@ public final class CancelCommit: @unchecked Sendable {
     }
 }
 
+// ---------------------------------------------------------------------------
+// TYPED READINGS OF THE PUMP'S OWN FACTS
+// 1ns-273 eof-reached, 1ns-272 pause, 1ns-274 pace anchor.
+//
+// Each surface below existed as loose parts - the end reason rendered into a
+// ledger note, the pause triple, the pace anchor pair - so every consumer had
+// to re-derive the same answer from them. One typed reading per surface
+// replaces that: a decided value, plus typed refusals for the shapes the pump
+// cannot produce.
+//
+// Rules the three share:
+//  - absent is `.unavailable`, never a zero or a `false`: before the fact
+//    exists nothing knows it, and a default would claim knowledge;
+//  - a reading NEVER repairs a fact it was handed - an impossible or
+//    self-contradicting value is a typed refusal, never a corrected value;
+//  - a non-finite payload is refused, and a test compares it with `isNaN`,
+//    never by equality (NaN is not equal to itself).
+// ---------------------------------------------------------------------------
+
+/// What stopped a run when it was not an end of stream: the surface word, and
+/// for a failure the code the decoder/provider carried.
+public struct EndOfStreamFacts: Equatable, Sendable {
+    public let reason: String
+    public let failureCode: Int32?
+
+    public init(reason: String, failureCode: Int32?) {
+        self.reason = reason
+        self.failureCode = failureCode
+    }
+}
+
+/// The pump's end reason as the `eof-reached` surface fact.
+///
+/// `reached` is true for exactly ONE terminal: `.endOfStream`. `.sourceEnded`,
+/// `.cancelled` and `.failed` are runs that STOPPED; reporting any of them as
+/// an end of stream would say a stream ended where it was cut off. So the
+/// reading carries the reason instead of collapsing four terminals into one
+/// boolean, and a pump that has not finalized is `.unavailable` - nothing has
+/// ended, so nothing has failed to end either.
+public enum EndOfStreamReading: Equatable, Sendable {
+    case unavailable
+    case reached
+    case notReached(EndOfStreamFacts)
+
+    /// The surface question answered: true only for the one EOS terminal.
+    /// Named `isReached`, not `reached`: the case owns that base name.
+    public var isReached: Bool {
+        if case .reached = self { return true }
+        return false
+    }
+}
+
+public enum EndOfStreamRefusal: Error, Equatable, Sendable, CustomStringConvertible {
+    case failureWithoutCode
+    case unknownReason(reported: String)
+
+    public var description: String {
+        switch self {
+        case .failureWithoutCode:
+            return "eof-reached: reason 'failed' without a failure code"
+        case .unknownReason(let reported):
+            return "eof-reached: unknown end reason (\(reported))"
+        }
+    }
+}
+
+extension PumpEndReason {
+    /// The PRODUCT path: the terminal decides, nothing is stringified first.
+    /// `.none` is `.unavailable` because a run that has not finalized has no
+    /// terminal (this file: `.none` is impossible after run() returns).
+    public var eofReading: EndOfStreamReading {
+        switch self {
+        case .none: return .unavailable
+        case .endOfStream: return .reached
+        case .sourceEnded:
+            return .notReached(EndOfStreamFacts(reason: "sourceEnded", failureCode: nil))
+        case .cancelled:
+            return .notReached(EndOfStreamFacts(reason: "cancelled", failureCode: nil))
+        case .failed(let code):
+            return .notReached(EndOfStreamFacts(reason: "failed", failureCode: code))
+        }
+    }
+}
+
+/// The TEXT boundary: decodes a reason a property surface or a receipt carries
+/// as text back into the typed reading, and refuses a reason it does not know
+/// instead of guessing a terminal for it.
+///
+/// The product path does not need this - `PumpEndReason.eofReading` is already
+/// typed. Note the asymmetry it leaves: `PumpEndReason.rawValue` renders
+/// `.failed` as "failed:<code>", which is NOT the canonical "failed" + code
+/// pair decoded here, so a consumer holding the typed reason must read
+/// `eofReading` and never re-parse the rendered text.
+public func readEndOfStream(endReason: String?, failureCode: Int32?)
+    -> Result<EndOfStreamReading, EndOfStreamRefusal> {
+    guard let reason = endReason, reason != "none" else { return .success(.unavailable) }
+    switch reason {
+    case "endOfStream":
+        return .success(.reached)
+    case "sourceEnded", "cancelled":
+        return .success(.notReached(EndOfStreamFacts(reason: reason, failureCode: nil)))
+    case "failed":
+        guard let code = failureCode else { return .failure(.failureWithoutCode) }
+        return .success(.notReached(EndOfStreamFacts(reason: reason, failureCode: code)))
+    default:
+        return .failure(.unknownReason(reported: reason))
+    }
+}
+
+/// The pump's three pause facts. They are only meaningful TOGETHER: a pause
+/// flag without a count, or a wall time without either, is not a pause state.
+public struct PauseFacts: Equatable, Sendable {
+    public let isPaused: Bool
+    public let pauseCount: Int
+    public let pausedWallSeconds: Double
+
+    public init(isPaused: Bool, pauseCount: Int, pausedWallSeconds: Double) {
+        self.isPaused = isPaused
+        self.pauseCount = pauseCount
+        self.pausedWallSeconds = pausedWallSeconds
+    }
+}
+
+public enum PauseReading: Equatable, Sendable {
+    case unavailable
+    case paused(PauseFacts)
+    case playing(PauseFacts)
+}
+
+public enum PauseRefusal: Error, Equatable, Sendable, CustomStringConvertible {
+    case negativeCount(reported: Int)
+    case countContradictsState
+    case nonFiniteWall(reported: Double)
+    case negativeWall(reported: Double)
+
+    public var description: String {
+        switch self {
+        case .negativeCount(let reported):
+            return "pause: negative pauseCount (\(reported))"
+        case .countContradictsState:
+            return "pause: isPaused with pauseCount 0 contradicts itself"
+        case .nonFiniteWall(let reported):
+            return "pause: non-finite pausedWallSeconds (\(reported))"
+        case .negativeWall(let reported):
+            return "pause: negative pausedWallSeconds (\(reported))"
+        }
+    }
+}
+
+/// Pure reader: no pump, no clock. `nil` facts are `.unavailable`; the four
+/// impossible shapes are refused in this order - negative count, a count that
+/// contradicts the flag, a non-finite wall, a negative wall - and otherwise
+/// the facts are carried unchanged.
+public func readPause(facts: PauseFacts?) -> Result<PauseReading, PauseRefusal> {
+    guard let f = facts else { return .success(.unavailable) }
+    guard f.pauseCount >= 0 else { return .failure(.negativeCount(reported: f.pauseCount)) }
+    if f.isPaused && f.pauseCount == 0 { return .failure(.countContradictsState) }
+    guard f.pausedWallSeconds.isFinite else {
+        return .failure(.nonFiniteWall(reported: f.pausedWallSeconds))
+    }
+    guard f.pausedWallSeconds >= 0 else {
+        return .failure(.negativeWall(reported: f.pausedWallSeconds))
+    }
+    return .success(f.isPaused ? .paused(f) : .playing(f))
+}
+
+/// The resume anchor as a READING. Deliberately its own type rather than the
+/// scheduling authority `MediaWallAnchor`: the anchor that maps media pts to
+/// wall time for the frame scheduler is not the same object as the reported
+/// reading, and only the pump converts one into the other.
+///
+/// The anchor is a PAIR or it is nothing. A media time without the wall time it
+/// was bound at is not an anchor, and a wall time without a media time is not
+/// one either; half a pair is refused rather than completed with a zero,
+/// because a completed zero is an anchor nobody took. And this is NOT the
+/// playhead: it says where a resume binds, not where the position is, and
+/// nothing here derives a position from it.
+public struct PaceAnchor: Equatable, Sendable {
+    public let mediaSeconds: Double
+    public let wallSeconds: Double
+
+    public init(mediaSeconds: Double, wallSeconds: Double) {
+        self.mediaSeconds = mediaSeconds
+        self.wallSeconds = wallSeconds
+    }
+}
+
+public enum PaceAnchorReading: Equatable, Sendable {
+    case unavailable
+    case bound(PaceAnchor)
+}
+
+public enum PaceAnchorRefusal: Error, Equatable, Sendable, CustomStringConvertible {
+    case incompletePair(reported: String)
+    case nonFiniteMedia(reported: Double)
+    case nonFiniteWall(reported: Double)
+    case negativeMedia(reported: Double)
+
+    public var description: String {
+        switch self {
+        case .incompletePair(let reported):
+            return "pace-anchor: incomplete pair (\(reported))"
+        case .nonFiniteMedia(let reported):
+            return "pace-anchor: non-finite mediaSeconds (\(reported))"
+        case .nonFiniteWall(let reported):
+            return "pace-anchor: non-finite wallSeconds (\(reported))"
+        case .negativeMedia(let reported):
+            return "pace-anchor: negative mediaSeconds (\(reported))"
+        }
+    }
+}
+
+/// Pure reader: both absent is `.unavailable`; exactly one absent is an
+/// incomplete pair; a non-finite media, a non-finite wall and a negative media
+/// are refused in that order; a negative WALL is allowed, because a wall clock
+/// is a monotonic counter and nothing requires it to start at zero.
+public func readPaceAnchor(mediaSeconds: Double?, wallSeconds: Double?)
+    -> Result<PaceAnchorReading, PaceAnchorRefusal> {
+    switch (mediaSeconds, wallSeconds) {
+    case (nil, nil):
+        return .success(.unavailable)
+    case (nil, .some):
+        return .failure(.incompletePair(reported: "mediaSeconds absent, wallSeconds present"))
+    case (.some, nil):
+        return .failure(.incompletePair(reported: "wallSeconds absent, mediaSeconds present"))
+    case (.some(let m), .some(let w)):
+        guard m.isFinite else { return .failure(.nonFiniteMedia(reported: m)) }
+        guard w.isFinite else { return .failure(.nonFiniteWall(reported: w)) }
+        guard m >= 0 else { return .failure(.negativeMedia(reported: m)) }
+        return .success(.bound(PaceAnchor(mediaSeconds: m, wallSeconds: w)))
+    }
+}
+
 public struct PumpStats: Equatable, Sendable {
     public var shown = 0, dropped = 0, waits = 0
     /// Shows refused by the sink (close fence) - NOT counted as shown (finding 4).
@@ -514,6 +747,10 @@ public struct PumpStats: Equatable, Sendable {
     /// set exactly once at the single finalization; .none is impossible
     /// after run() returns.
     public var endReason: PumpEndReason = .none
+    /// The run's typed end-of-stream reading (1ns-273): the surface fact a
+    /// consumer asks for, taken from the TYPED end reason. `.unavailable`
+    /// until the run finalizes.
+    public var eofReading: EndOfStreamReading { endReason.eofReading }
 }
 
 /// Typed boundary refusals (K6 review r2 items 1/4): provider data faults
@@ -646,11 +883,31 @@ public actor FramePump {
         guard let m = paceAnchorPts else { return nil }
         return MediaWallAnchor(mediaSeconds: m, wallSeconds: paceAnchorWall)
     }
+    /// The same anchor as a typed reading (1ns-274): the pair or nothing. A
+    /// non-finite anchor is a typed REFUSAL, never a published anchor, and
+    /// nothing here turns the anchor into a position - `currentFilmTime` stays
+    /// the playhead and a separate surface.
+    public var paceAnchorReading: Result<PaceAnchorReading, PaceAnchorRefusal> {
+        guard let anchor = currentPaceAnchor else { return .success(.unavailable) }
+        return readPaceAnchor(mediaSeconds: anchor.mediaSeconds, wallSeconds: anchor.wallSeconds)
+    }
 
     /// M1 pause state (observability for shells/receipts).
     public var isPaused: Bool { paused }
     public var pauseCount: Int { pauseCountTotal }
     public var pausedWallSecondsTotal: Double { pausedWallTotal }
+    /// The same three facts as a typed reading (1ns-272): `.unavailable` until
+    /// the pump has any pause evidence, because a `false` there would claim the
+    /// pump knows it is playing. `isPaused` with a zero count is refused.
+    /// `pausedWallSeconds` includes a pause STILL IN PROGRESS, exactly as the
+    /// finalization publishes it; `pausedWallSecondsTotal` above advances only
+    /// on resume, so the two differ by the live segment while paused.
+    public var pauseReading: Result<PauseReading, PauseRefusal> {
+        guard hasPauseEvidence else { return .success(.unavailable) }
+        return readPause(facts: PauseFacts(isPaused: paused,
+                                          pauseCount: pauseCountTotal,
+                                          pausedWallSeconds: pausedWallSecondsNow))
+    }
     /// M1 pause (typed, idempotent): takes effect at the pump's next
     /// control point (top of loop / before a frame decision). A frame
     /// already pulled is HELD un-admitted and re-decided on resume; no
@@ -752,6 +1009,19 @@ public actor FramePump {
     /// Total pause entries, independent of successful resume count.
     private var pauseCountTotal = 0
     private var pausedWallTotal = 0.0
+    /// 1ns-272: whether a run has begun. Before one, the pause surface has no
+    /// evidence at all and the reading is `.unavailable`, not `.playing`.
+    private var runStarted = false
+    /// 1ns-272: pause evidence exists once a run started or a pause was
+    /// entered - pause() is callable before the first run().
+    private var hasPauseEvidence: Bool { runStarted || pauseCountTotal > 0 }
+    /// Wall seconds paused so far INCLUDING a pause still in progress: the
+    /// same accounting the finalization publishes, so the typed reading and
+    /// `PumpStats.pausedWallSeconds` can never disagree.
+    private var pausedWallSecondsNow: Double {
+        pausedWallTotal
+            + (pauseBeganWall.map { Swift.max(0, ProcessInfo.processInfo.systemUptime - $0) } ?? 0)
+    }
     /// M1 window-close observer (additive, default nil = no behavior
     /// change): polled at loop control points; true = the user closed the
     /// window - the run ends as a typed cancel-family terminal with the
@@ -873,6 +1143,7 @@ public actor FramePump {
 
     public func run() async -> PumpStats {
         var stats = PumpStats()
+        runStarted = true
         ledger?.append(session: ledgerSession, generation: ledgerGeneration, segment: .pump,
                        subsystem: .video, kind: .videoPumpStart)
         // S3 SINGLE FINALIZATION: every exit lands here exactly ONCE with
@@ -1279,11 +1550,17 @@ public actor FramePump {
         // THE single finalization: one end reason, one pumpEnd, no
         // after-end events from this pump.
         stats.pauses = pauseCountTotal
-        stats.pausedWallSeconds = pausedWallSecondsTotal + (pauseBeganWall.map { Swift.max(0, ProcessInfo.processInfo.systemUptime - $0) } ?? 0)
+        stats.pausedWallSeconds = pausedWallSecondsNow
         stats.endReason = reason
+        // 1ns-273: the end reason stays TYPED to the last line. This ledger
+        // note is the ONLY place it becomes text (the note field is a bounded
+        // String), and the eof-reached fact below is read from the typed
+        // reading, never re-derived from that text.
+        let eof = stats.eofReading
         ledger?.append(session: ledgerSession, generation: ledgerGeneration, segment: .pump,
                        subsystem: .video, kind: .videoPumpEnd,
-                       bytes: stats.shown, note: "shown=\(stats.shown) dropped=\(stats.dropped) endReason=\(reason.rawValue)")
+                       bytes: stats.shown,
+                       note: "shown=\(stats.shown) dropped=\(stats.dropped) endReason=\(reason.rawValue) eofReached=\(eof.isReached ? 1 : 0)")
         return stats
     }
 }
