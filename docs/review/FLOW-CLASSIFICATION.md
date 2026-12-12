@@ -21,7 +21,7 @@ guess. The 527 rows split 249 + 141 + 33 + 100 + 3 + 1, which is the split the t
 
 ## Phase 1 - the 249 `lab-pass-no-count`
 
-**The three buckets did not partition the data. 21 rows record no pass at all; 58 are reviews whose counts belong to what they read; 4 claim a pass with no count. Only 166 of 249 carry a count that measures the card's own work.**
+**Only 165 of the 249 carry a count that measures the card's own work: 141 in a surviving log, 24 stated for checks the return ran itself. 58 are reviews whose counts belong to what they read, 21 record no pass at all, 4 claim a pass with no count, and 1 records a fail.**
 
 Six classes:
 
@@ -32,7 +32,8 @@ Six classes:
 | R | read-only review, audit or plan: the pass is a judgement; counts inside it belong to the return it reads | 58 |
 | no-pass-recorded | the return records NOT_RUN for its own checks and no pass at all | 21 |
 | B | a pass is claimed, with no count and no surviving output | 4 |
-| lab-fail-measured | the return records a measured FAIL | 1 |
+| lab-fail-recorded | a fail is recorded in the return and was never counted | 1 |
+| **total** | | **249** |
 
 Mapped to the task's three buckets: **(a) = A + A2 = 165**, **(b) = B = 4**, **(c) = R = 58**. The 21
 `no-pass-recorded` rows fit none of the three, because the return records no pass to bucket; the one
@@ -45,16 +46,23 @@ records no pass is not a count problem; it is a label that the return does not s
 
 Two rows are a finding rather than a bucket:
 
-- **`in2-151` - `lab-fail-measured`.** `returns/in2-151/TEST-LOG-1ns-180.txt:1` is
+- **`in2-151` - `lab-fail-recorded`.** `returns/in2-151/TEST-LOG-1ns-180.txt:1` is
   `FAIL C5-reset-on-seek-zeroes | submitted=0 (pre-seek show must not survive the reset)` and `:2` is
-  `TOTAL PASS 10 FAIL 1`. A measured, recorded failure has been sitting inside a card the desk reads as a pass.
-  This is the only measured product failure this read found in the 249, and it is one line in a log that was
-  never counted.
+  `TOTAL PASS 10 FAIL 1`. A recorded failure has been sitting inside a card the desk reads as a pass, and it is
+  one line in a log nobody counted. **Read with the return, it is not a product failure.**
+  `returns/in2-151/REPORT-r2.md:4` reads it itself: the host calls `resetPresentation` inside `nextEvent`, so the
+  revision moves during the pull and the pump fences the returned post-seek frame as a stale pull by design; the
+  counters did reset (0/0) and the post frame was never shown. The failing expectation is the test's
+  (`submitted` expected 1), and the lab says so and did not turn it green. So the measured fail is in a test
+  expectation, not in the product; the log line alone reads like a product defect and is not one.
+  Row note: **Read with REPORT-r2.md:4. The failure is the test's expectation, not the product's behaviour: the
+  host resets inside nextEvent, the pump fences the post-seek frame by design, and the fence correctly produced
+  submitted=0 where the test expected 1.**
 - **`1ns-58` - class B.** `run.log` and `run_fine.log` are both 0 bytes. The measurements in its report are
   real; the run output that would show them is not there. A measurement without its output is not evidence of
   the measurement.
 
-By lab: A 112 in2 / 29 1ns; A2 23 / 1; R 2 / 56; no-pass-recorded 0 / 21; B 1 / 3; lab-fail-measured 1 / 0.
+By lab: A 112 in2 / 29 1ns; A2 23 / 1; R 2 / 56; no-pass-recorded 0 / 21; B 1 / 3; lab-fail-recorded 1 / 0.
 
 ## Phase 2 - the 141 `lab-not-run`
 
