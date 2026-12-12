@@ -727,3 +727,31 @@ So for any check that another card's change could satisfy:
 
 The vocabulary is decided once, by the sharper card: the field is `user` / `factory` (from `in2-223`), not
 "where it came from" (`in2-221`'s looser phrasing). One field, one name.
+
+## 77. Before you say "it does not exist", write down which ref you looked in
+
+A search that returns nothing answers a narrower question than the one being asked, and the narrow answer
+gets written down as the wide one. On 2026-12-12 this happened three times in one afternoon, in both
+directions:
+
+- `MagnetBrowser.swift` was called absent from `goreda/gorav` after a default-branch search. True for that
+  branch; the app tree is `goreda/instinct` @ `mac-source-sync-20261103`, `archive/gor/`.
+- `PPController-Crop.swift` was called a file that does not exist, because the default branch's `archive/gor/`
+  has the crop mechanism inside `PPController.swift`. The delivery branch has the file, 2,889 lines.
+- `scripts/check-target-sources.py` was called invented, then a scratch artifact, then "not at that path". It
+  is real and lives on `lane/gorav/target-sources-gate` (8,664 B, 216 lines, sha256 `d2a6ee3a`); it is simply
+  not on `main` yet.
+
+The rule:
+
+1. **Name the ref before the search.** A branch, a tag or a sha - not "the repo". A default-branch code
+   search covers one ref, and `get-file-content --ref` covers exactly the ref you pass.
+2. **The sentence carries its scope.** "Not in `<repo>` @ `<ref>`" is a measurement. "Does not exist" is a
+   claim about every ref in every repo, and no search here establishes that. If you did not check the other
+   refs, the sentence says which one you checked.
+3. **A zero from a tool is a zero for that tool's scope.** Code search covers repositories; it does not cover
+   scratch files, delivery snapshots or lanes. Reading a repo-wide zero as a universal zero is how a real
+   tool got called invented.
+4. **A path in a record is a promise about where something lives.** If the thing lives on a lane that has not
+   landed, say so in the same line - "on `lane/gorav/target-sources-gate`, not yet on `main`" - because the
+   next reader will look in `main` and find nothing.
