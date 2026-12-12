@@ -1,0 +1,16 @@
+gorav main at capture: 4b651d8d8ff6ae24b576a7ca4522f1fafb867bce
+short: 4b651d8d
+ref check: gh api repos/goreda/gorav/git/ref/heads/main -> 4b651d8d8ff6ae24b576a7ca4522f1fafb867bce
+           read at 2026-12-12T08:57:00Z (05:57 +03)
+
+Sources/GorAVPlaybackCore, all of it, from main - NOT from the lane.
+
+The lane (lane/gorav/1ns-deltas-307-308-309-r1) has this module at 181/24 against main because
+cards 306, 307, 308, 309 and 2 touched it. Card 1b measures a test defect on main, so this capture
+is main's bytes: PlaybackCore.swift here is blob f257ee4d / 1,690 lines / sha256 e96d93b8, which is
+what a fresh check of 4b651d8d gives, not the lane's 8d6836e7 / 1,847.
+
+  102 files under Sources/GorAVPlaybackCore, no subdirectory omitted.
+
+captured: 2026-12-12 08:57 +03 by ops
+verification: every file's content_sha256 equals the sha256 of its blob at 4b651d8d, all of them
