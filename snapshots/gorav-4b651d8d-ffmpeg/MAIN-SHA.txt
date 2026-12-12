@@ -1,0 +1,29 @@
+gorav main at capture: 4b651d8d8ff6ae24b576a7ca4522f1fafb867bce
+short: 4b651d8d
+ref check: gh api repos/goreda/gorav/git/ref/heads/main -> 4b651d8d8ff6ae24b576a7ca4522f1fafb867bce
+           read at 2026-12-12T08:48:00Z (05:48 +03)
+
+One tree, one ref. Every file below is from 4b651d8d - not mixed with any earlier snapshot.
+The mixture is what produced the false VTHardwareFrameProducer.swift:63 "cannot find type
+'SourceSession'" error: SourceSession.swift does not exist in c050ad2e's tree and does exist in
+4b651d8d's, so an adapter from one snapshot cannot be compiled against modules from the other.
+
+  Sources/GorAVFFmpegAdapter     15 files (all of them, .swift, no subdirectories)
+  Sources/real-seek-tests         1 file  (RealSeekTests.swift)
+  Sources/CFFmpeg                 2 files (shim.h, module.modulemap)
+
+  18 files in total.
+
+FILES.tsv carries path, git blob sha1, line count, sha256, bytes and the ref for each of the 18,
+so a reader can check every line back to this one commit.
+
+captured: 2026-12-12 08:49 +03 by ops
+command: git archive 4b651d8d Sources/GorAVFFmpegAdapter Sources/real-seek-tests Sources/CFFmpeg | tar -x -C gorav-4b651d8d-ffmpeg
+verification: every file's sha256 equals the sha256 of its blob at 4b651d8d, 18 of 18, 0 mismatches
+
+measured here, for the C side the desk just opened:
+  Sources/CFFmpeg/shim.h              blob a7eabc3f, 35,891 B, 740 lines
+  Sources/CFFmpeg/module.modulemap    blob e9b9d102, 1,034 B, 21 lines
+  Sources/GorAVFFmpegAdapter/FFmpegSoftwareDecoder.swift   blob e1294361, 187,470 B, 3,115 lines
+  Sources/GorAVFFmpegAdapter/FFmpegSoftwareAudioDecoder.swift  blob 272009c5, 61,190 B, 983 lines
+  Sources/real-seek-tests/RealSeekTests.swift  blob 88d18760, 7,801 B, 126 lines
