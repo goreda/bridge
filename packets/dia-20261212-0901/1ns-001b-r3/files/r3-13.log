@@ -1,0 +1,15 @@
+DIGEST seq idx=0 pts=0 key=1 sha=e42e3daafa607ead
+DIGEST seq idx=1 pts=512 key=0 sha=5f29e3a93245b71d
+DIGEST seq idx=2 pts=1024 key=0 sha=64a98046185e514c
+DIGEST seq idx=3 pts=1536 key=0 sha=2da9b0842a9f9f42
+DIGEST seq idx=4 pts=2048 key=0 sha=782f61aa5c71649f
+DIGEST seq idx=5 pts=2560 key=0 sha=030666596907d187
+DIGEST seq idx=6 pts=3072 key=0 sha=1ee92af26b551b33
+DIGEST seq idx=7 pts=3584 key=0 sha=ae8244d3cab94da2
+DIGEST seq idx=8 pts=4096 key=0 sha=f675659d7163e96b
+DIGEST seq idx=9 pts=4608 key=0 sha=a61b78ec0bf0b976
+DIGEST seq idx=10 pts=5120 key=0 sha=c368712fd48e8660
+DIGEST seq idx=11 pts=5632 key=0 sha=53d47d103b36f346
+DIGEST seq idx=12 pts=6144 key=1 sha=4e7fcc6b082f7dad
+FAIL seq.frames
+FINAL pass=0 fail=1
