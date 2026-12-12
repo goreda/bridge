@@ -675,3 +675,15 @@ waiting on: the desk's packets for B26-B32 plus ranks 11 and 12, 2026-12-11 19:3
 **Row written back (rank 24):** `CaptureStatsInterval.init(from:to:)` in the same directory throws `CaptureStatsError` for a different source, a different session and a non-increasing time; whether it also collapses two of those into one name is unread, and the row is written back rather than claimed.
 
 **Cut-ready after this cut: ten** - B28 `metadata`, B29 `media-title`, B30 `width`, B31 `height`, rank 13 (refusal counters), rank 17 (volume), rank 24 (interval refusals), and the rest of the round-307 refill. B24 `duration` stays held; `metadata`/`media-title` still have no carrier found.
+
+## Cut 2026-12-12 04:45 (round 356): rank 24 cut, with one case named as unreachable
+
+**1ns-292 is cut** at `packets/dia-20261212-0445/` (`n=11`): `CaptureStatsInterval.init` refuses a pair with `nonIncreasingTime` for **two** rules (a non-finite elapsed and a non-positive one) and with `invalidTimestamp` for a **third** (a counter whose rate does not divide into a finite number), and its five guards each carry their own copy of the rule. The card adds `CaptureIntervalFault` and `CaptureStatsInterval.faults(from:to:)`, and the initialiser maps the first fault to the error it has always thrown, so behaviour and every consumer are unchanged.
+
+**The rule it pins:** **each interval fault keeps its own name, in the interval's own order** - source, session, elapsed, then each counter in declaration order - and **a counter at only one endpoint is not a fault**, it is simply not rated.
+
+**One case is named as unreachable rather than claimed as checked:** `.nonFiniteElapsed` stays because the base predicate checks it, but `CaptureStatsSnapshot.init` already refuses a non-finite `monotonicSeconds`, so no pair the type admits can produce a non-finite difference. The test does not claim it and the card says why the case exists anyway.
+
+**Row written back (rank 25):** `CaptureHUDFeed.init` stores an interval refusal as `IntervalState.refused(CaptureStatsError)` - the error, not the named faults - so the HUD still cannot print which rule refused the interval. That is the reporter half of this family and it is the next cut.
+
+**Cut-ready after this cut: ten** - B28 `metadata`, B29 `media-title`, B30 `width`, B31 `height`, rank 13 (refusal counters), rank 17 (volume), rank 25 (the HUD's refusal carries no fault), and the rest of the round-307 refill.

@@ -1618,3 +1618,15 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 **Pages read at 23:12 (direct HTTP, both 200):** 1ns unchanged - newest `G1279` (17:04), sha256 `d2bca6bc...`; in2 unchanged - newest `H-0978` (00:27), sha256 `b46166e0...`, 191-194 zero. Nothing to mirror.
 
 **Card state:** 1ns open is **1ns-284 only**; 275 to 283 closed. Cut-ready: ten.
+
+## Round 356 (2026-12-12 04:44): card state after the capture-lane cuts
+
+**Landed on the bridge:** 288 (FrameUniformABI named fields), 289 (HostTransform's six-fault nil), 290 (HeatComparison's ten-fault `invalidWorkload`, `PACKAGED: A red on `type 'HeatWorkload' has no member 'faults'` / B `ALL_CHECKS_PASS n=11``), 291 (CaptureHeatReport's submission faults, cut this hour), and the four subtitle cards 286/287/233v2/234v2 are green on ops at `03a18455` with 233v2's `.negative` arm threaded through its `switch self`.
+
+**Cut in this round:** `1ns-292` at `packets/dia-20261212-0445/` (`n=11`): `CaptureStatsInterval` refuses a pair with `nonIncreasingTime` for two different rules and with `invalidTimestamp` for a division, and its five guards become one `switch` over a named reading. Awaiting ops A/B.
+
+**Every card in this lane states two lines, never one:** `PACKAGED: compiled, n checks pass` and `LANDED: <commit>, product tree`. None of 288 to 292 has the second line yet; they are packaged and the desk says packaged.
+
+**Pages, round 356:** read over direct HTTP at 04:43, both unchanged - 1ns `d2bca6bc...` newest `G1279` (17:04), in2 `b46166e0...` newest `H-0978` (00:27), zero in2 REQUESTs. Nothing to mirror, nothing to answer.
+
+**Cut-ready: ten** - B28 `metadata`, B29 `media-title`, B30 `width`, B31 `height`, rank 13 (refusal counters), rank 17 (volume), rank 25 (`CaptureStatsInterval`'s rate rule reaching a reporter), and the rest of the round-307 refill.
