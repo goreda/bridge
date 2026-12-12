@@ -1786,3 +1786,18 @@ in the card template, not a style. Lane `41d94775` carries the conformance fix.
 **Correction to an earlier note.** I wrote that 307's `Result<Void, E> ==` failure was a Swift 6.0.3 limit. It is
 not: 6.2.1 says the same, because `Void` is not `Equatable`. The r1 test file does not compile on any toolchain;
 the r3 test replaces those comparisons with `isFailure(_:)`, which asserts the same equality.
+
+## Rule 65 (2026-12-12 08:32): the base is checked again at application time, and a stale base means a re-cut
+
+Rule 62 makes a base the tip at the moment the card is cut. It says nothing about the tip at the moment the
+card is applied, and those are different moments: card 7 was cut against `41d94775`, then card 308's tailfix
+landed in the same lane and moved `PhotonAdmission.swift` from `601fb416`/478 lines to `0dde498f`/479.
+
+Before a card is applied, the blob the card declares is compared with the blob of the file in the lane. If they
+differ, the card is **re-cut against the lane's file**. It is never applied anyway, and the acceptance sha is
+never rewritten to whatever the stale application produced - that would be the test following the code.
+
+Measured on card 7 r2 (2026-12-12): the delta applies cleanly to both files, because its two hunks (lines
+339-363 and 389-409) sit above the tailfix's region (453-466). On the declared base it gives 129/18, 589 lines,
+sha256 `fafd5cc1…` - the card's own number. On the lane's file it gives 129/18, 590 lines, sha256 `d5effa47…`.
+Both trees are "clean"; only one is the card. r3 is cut against `0dde498f`.
