@@ -1801,3 +1801,15 @@ Measured on card 7 r2 (2026-12-12): the delta applies cleanly to both files, bec
 339-363 and 389-409) sit above the tailfix's region (453-466). On the declared base it gives 129/18, 589 lines,
 sha256 `fafd5cc1…` - the card's own number. On the lane's file it gives 129/18, 590 lines, sha256 `d5effa47…`.
 Both trees are "clean"; only one is the card. r3 is cut against `0dde498f`.
+
+## 2026-12-12 08:40 — caught at application: a test header that miscounted itself
+
+Card 2 t1 (`Tests/1ns-deltas/LOAD-tests.swift`, sha256 `54b7292f…`) passed every check the card declared - base
+`34a439bf`, 9,242 B, sixteen checks in the body, no source byte touched - and its own fifth line still read
+"// Sixteen checks executed, no loop, ALL_CHECKS_PASS n=14." The first number had been updated with the two new
+cases and the second had not. The run's count is computed from `passed`, so a green run would have printed
+`n=16` under a sentence saying 14.
+
+It was not corrected here: the acceptance measure is the sha, and editing the file to match would be the test
+following the text. It goes back as t2, one line, test-only. Recorded because the instrument that was wrong was
+a comment, not an assertion - the same class as every other pair of conditions this night could not tell apart.
