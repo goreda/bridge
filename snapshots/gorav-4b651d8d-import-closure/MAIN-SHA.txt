@@ -1,0 +1,27 @@
+gorav main at capture: 4b651d8d8ff6ae24b576a7ca4522f1fafb867bce
+short: 4b651d8d
+ref check: gh api repos/goreda/gorav/git/ref/heads/main -> 4b651d8d8ff6ae24b576a7ca4522f1fafb867bce
+           read at 2026-12-12T08:52:00Z (05:52 +03)
+
+The transitive local-module closure of GorAVFFmpegAdapter, computed from the Swift `import` lines at
+this one ref, CFFmpeg and the system modules excluded (Foundation, Dispatch, CoreVideo).
+
+  GorAVFFmpegAdapter   15 files   imports: CFFmpeg, CoreVideo, Dispatch, Foundation, GorAVCore,
+                                            GorAVDVRPU, GorAVE1CopyAudit, GorAVNativeProbeKit
+  GorAVE1CopyAudit      2 files   C target: include/gorav_e1_copy_audit.h, src/gorav_e1_copy_audit.c
+  GorAVNativeProbeKit   5 files   imports: Foundation, GorAVCore
+  GorAVDVRPU            2 files   C target: include/DVRPUAnnexB.h, src/DVRPUAnnexB.c
+  GorAVCore            22 files   imports: CoreVideo, Foundation, GorAVCAtomics
+  GorAVCAtomics         3 files   C target: gorav_atomics.c, gorav_atomics.h, module.modulemap
+
+  49 files in total, 6 modules. The closure stops there: GorAVCAtomics is C, and nothing in the set
+  imports a seventh local module.
+
+C targets carry no Swift imports, so their headers are the interface; `sources:`/`exclude:` from
+Package.swift are honoured (GorAVE1CopyAudit's tests/ is excluded there and is not here).
+
+IMPORTS.tsv lists each module's imports as measured, so the chain can be re-checked without
+re-deriving it. FILES.tsv carries path, module, git_blob, content_sha256, lines, bytes and ref.
+
+captured: 2026-12-12 08:52 +03 by ops
+verification: every file's content_sha256 equals the sha256 of its blob at 4b651d8d, 49 of 49

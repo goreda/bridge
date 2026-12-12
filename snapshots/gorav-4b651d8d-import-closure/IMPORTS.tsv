@@ -1,0 +1,7 @@
+module	files	imports
+GorAVFFmpegAdapter	15	CFFmpeg, CoreVideo, Dispatch, Foundation, GorAVCore, GorAVDVRPU, GorAVE1CopyAudit, GorAVNativeProbeKit
+GorAVE1CopyAudit	2	(none - C target)
+GorAVNativeProbeKit	5	Foundation, GorAVCore
+GorAVDVRPU	2	(none - C target)
+GorAVCore	22	CoreVideo, Foundation, GorAVCAtomics
+GorAVCAtomics	3	(none - C target)
