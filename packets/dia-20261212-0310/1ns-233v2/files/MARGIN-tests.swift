@@ -46,9 +46,12 @@ enum MarginRunner {
         check(screen.insetBy(marginX: nil, marginY: "30")
                 == .failure(.noSafeArea(axis: "height", available: -10)),
               "S6 crossing margins are refused with the remainder")
-        // S7 a negative margin is not a margin
-        check(screen.insetBy(marginX: "-5", marginY: nil) == .failure(.negative("-5")),
-              "S7 a negative margin is refused")
+        // S7 a negative margin is not a margin, and its refusal has its own text
+        var negativeNamed = false
+        if case .failure(let r) = screen.insetBy(marginX: "-5", marginY: nil) {
+            negativeNamed = r == .negative("-5") && r.description.contains("negative")
+        }
+        check(negativeNamed, "S7 a negative margin is refused with its own text")
         // S8 a non-number is refused and named
         var names = false
         if case .failure(let r) = screen.insetBy(marginX: "wide", marginY: nil) {

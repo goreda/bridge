@@ -12,7 +12,7 @@ mpv's `sub-margin-x` / `sub-margin-y` are distances from the screen edges; the m
 
 ## Required surface (product-file patch, no new file)
 
-`files/SubtitleTypography.patched.swift` replaces `Sources/GorAVSubtitles/SubtitleTypography.swift` (base `files/SubtitleTypography.base.swift`, `937c3bce`, 219 lines; patched `b18778687b63f5fa27be02203723ea3bc1b01fe0da5fd1ffb461090243462f0e`, 270 lines). It adds:
+`files/SubtitleTypography.patched.swift` replaces `Sources/GorAVSubtitles/SubtitleTypography.swift` (base `files/SubtitleTypography.base.swift`, `937c3bce`, 219 lines; patched `844d7dc22fabda64a59c7831d64e3f79905842ea16564d60053b25d88f77230c`, 272 lines). It adds:
 
 1. `public enum MarginRefusal: Error, Equatable, Sendable, CustomStringConvertible` with `.notANumber(String)`, `.negative(String)`, `.noSafeArea(axis: String, available: Double)`, each described in words a caller can act on.
 2. `public func insetBy(marginX: String?, marginY: String?) -> Result<SafeRectangle, MarginRefusal>` on `SafeRectangle` - parses each margin (blank/nil = 0), refuses a non-number or a negative, subtracts twice on each axis, and refuses when an axis has nothing left before building the rectangle.
@@ -27,7 +27,15 @@ S10 proves the inset is a safe rectangle `propose` accepts; S11 proves a refusal
 
 ## Tests
 
-`files/MARGIN-tests.swift` (sha256 `324f41433f51d83b0dd7b733796cf8e7dcf2c879130ef2916c356c935a408445`), **eleven** checks executed, no loop, `ALL_CHECKS_PASS n=11`: no margins leaves the screen alone; marginX removed from both sides; marginY from top and bottom; both applied once; meeting margins refused with `available: 0`; crossing margins refused with the negative remainder; a negative margin refused; a non-number refused and named; a blank margin is no margin; the inset is a rectangle `propose` accepts; a refusal yields no rectangle.
+`files/MARGIN-tests.swift` (sha256 `1c7270300baa0565e624e9c7fee738e91f941122f97169f20f1db93fd853d14c`), **eleven** checks executed, no loop, `ALL_CHECKS_PASS n=11`: no margins leaves the screen alone; marginX removed from both sides; marginY from top and bottom; both applied once; meeting margins refused with `available: 0`; crossing margins refused with the negative remainder; a negative margin refused; a non-number refused and named; a blank margin is no margin; the inset is a rectangle `propose` accepts; a refusal yields no rectangle.
+
+## The exhaustiveness defect this version fixes (and the note it earns)
+
+The first cut added `case negative(String)` to `MarginRefusal` and **did not thread it through the `description` switch**, so the patched side failed to compile: `switch must be exhaustive, missing case '.negative(_)'`. The card is the only thing that was wrong.
+
+**The note, because this is the compile-time form of tonight's defect:** an enum case that is added and not threaded through every `switch self` is the same silent-signal failure as a `nil` that means six things - the signal exists and the reader cannot see it. So this packet now carries `tools/check-enum-switches.py`, which prints `ENUM_SWITCH_OK <file> enums=<n> cases=<n>` or `ENUM_SWITCH_FAIL <file> <enum> missing <case> in a switch at line <n>`, scoped to the `switch self` sites inside each enum's own body. Its red proof ships beside the green one: with the `.negative` arm deleted it prints `ENUM_SWITCH_FAIL ... MarginRefusal missing negative in a switch at line 101`.
+
+S7 now asserts the arm's **text** as well as the case, so the description cannot go missing silently again.
 
 ## Base
 

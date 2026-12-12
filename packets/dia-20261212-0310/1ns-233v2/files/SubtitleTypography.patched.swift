@@ -101,6 +101,8 @@ public enum MarginRefusal: Error, Equatable, Sendable, CustomStringConvertible {
         switch self {
         case .notANumber(let t):
             return "margin value '\(t)' is not a number"
+        case .negative(let t):
+            return "margin value '\(t)' is negative; a margin is a distance from the edge"
         case .noSafeArea(let axis, let available):
             return "margins leave no safe \(axis): \(available) available"
         }
