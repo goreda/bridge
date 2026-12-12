@@ -1,0 +1,258 @@
+# Phase 1 of the 249 lab-pass-no-count rows of docs/review/FLOW.tsv (bridge 01c82a1c).
+# Read from returns/<id>/ only; nothing was re-run. Class: A = count in a surviving machine output file;
+# A2 = count stated in the return text for checks the card ran itself, no output file shipped;
+# R = read-only review/audit/plan (the pass is a judgement; counts inside belong to the return it reads);
+# M = the return records NOT_RUN for its own checks and no pass (label not supported by the return);
+# B = pass claimed, no count, no surviving output; E = run output file present but empty.
+# bucket: a = count recoverable, b = pass with no count and no output, c = judgement, - = no pass recorded.
+# count/claim is quoted from the source; an empty cell is a cell this read could not fill.
+id	lab	cut	class	bucket	source	count_or_claim	command	note
+1ns-1	1ns	2026-12-07	R	c	AUDIT.md:1			
+1ns-5	1ns	2026-12-07	R	c	REVIEW.md:1			
+1ns-8	1ns	2026-12-07	R	c	README.md:1			LEDGER evidence patch document; read-only, no code run
+1ns-9	1ns	2026-12-07	M	-				two check hosts shipped; file says the checks have not run
+1ns-12	1ns	2026-12-07	B	b	README.md:1			patch -p1 --dry-run applies cleanly; no count, no output file
+1ns-13	1ns	2026-12-07	R	c	M1B-WIRING.md:1			
+1ns-15	1ns	2026-12-07	R	c	PORT-REVIEW.md:1			
+1ns-19	1ns	2026-12-07	R	c				apply.py only; no report, no run recorded
+1ns-20	1ns	2026-12-07	A2	a				check.py EXECUTED; BEFORE-CHECK.md states matched 5 of 7
+1ns-21	1ns	2026-12-07	R	c	STALE-BATCH.md:1			
+1ns-22	1ns	2026-12-07	R	c	VENDOR-REVIEW.md:1			
+1ns-23	1ns	2026-12-07	R	c	M1B-WIRING.md:1			
+1ns-24	1ns	2026-12-07	R	c	VENDOR-RECHECK.md:1			
+1ns-25	1ns	2026-12-07	R	c	NEEDS-FILE.md:1			
+1ns-27	1ns	2026-12-07	R	c	IN2-REVIEW.md:1			
+1ns-28	1ns	2026-12-07	R	c	COMPOSE-REVIEW.md:1			
+1ns-29	1ns	2026-12-07	R	c	PARKED-POINTS.md:1			
+1ns-31	1ns	2026-12-07	R	c	IN2-REVIEW-2.md:1			
+1ns-32	1ns	2026-12-07	R	c	MACHINE-DIFF.md:1			read-only review/audit/plan; counts inside belong to the return it reads
+1ns-33	1ns	2026-12-07	R	c	TREE-INVENTORY.md:1			
+1ns-35	1ns	2026-12-07	R	c	REACH-AUDIT-2.md:1			
+1ns-37	1ns	2026-12-07	R	c	IN2-REVIEW-3.md:1			
+1ns-38	1ns	2026-12-07	R	c	IN2-39-DIFF.md:1			
+1ns-40	1ns	2026-12-07	R	c	A1-STATUS.md:1			
+1ns-41	1ns	2026-12-07	R	c	LAYERCHECK-R4.md:1			
+1ns-42	1ns	2026-12-07	R	c	IN2-REVIEW-4.md:1			
+1ns-43	1ns	2026-12-07	R	c	R5-DIFF.md:1			
+1ns-44	1ns	2026-12-07	R	c	DEFAULTS-CHECK.md:1			
+1ns-47	1ns	2026-12-07	R	c	B4-REVIEW.md:1			
+1ns-52	1ns	2026-12-07	B	b	files/v7.1/README.md:1			corrected packages, hashes verified; "no measured number changed"
+1ns-54	1ns	2026-12-07	A	a	logs/ctest.log:13	100% tests passed, 0 tests failed out of 6		
+1ns-56	1ns	2026-12-07	A	a	logs/ctest.log:11	100% tests passed, 0 tests failed out of 7		
+1ns-58	1ns	2026-12-07	E	b	run.log,run_fine.log			run.log and run_fine.log exist but are 0 bytes
+1ns-60	1ns	2026-12-07	R	c	REPORT-1ns-60.md:1			second-reader review; counts inside belong to the return it reads
+1ns-65	1ns	2026-12-07	A	a	EXECUTED-LOG.txt:5	CTEST rev8: 11/11 PASS (ctest_rev8.log; incl. new test_nonfinite: NaN/+Inf/-Inf x first/middle/last block x live/offline)		
+1ns-67	1ns	2026-12-07	A	a	EXECUTED-LOG.txt:3	BUILD+CTEST rev9: 12/12 PASS (incl. test_noalloc 1ns-54 counting test, test_block_carry). Fresh-extract package verify: SHA256SUMS OK, rebuild, 12/12.		
+1ns-68	1ns	2026-12-07	A2	a	REPORT-1ns-68.md:16	REPORT-1ns-68.md:16 ctest 13/13 PASS (test_minblock new; test_noalloc and test_block_carry re-pass on the edited tree). Differential at blocks 128+ vs rev8: the	ctest 13/13 PASS (test_minblock new; test_noalloc and test_block_carry re-pass on the edited tree). Differenti	
+1ns-69	1ns	2026-12-07	A	a	EXECUTED-LOG.txt			
+1ns-70	1ns	2026-12-07	R	c	REPORT-1ns-70.md:1			header-contract audit table with probe results; no pass count
+1ns-75	1ns	2026-12-07	R	c	REPORT-1ns-75.md:1			read-only classification of three layer_check WARN lines; decision table
+1ns-76	1ns	2026-12-07	R	c	REPORT-1ns-76.md:1			read-only review/audit/plan; counts inside belong to the return it reads
+1ns-81	1ns	2026-12-07	A	a	EXECUTED-LOG.txt			
+1ns-84	1ns	2026-12-07	R	c	REPORT-1ns-84.md:1			second-reader review; counts inside belong to the return it reads
+1ns-85	1ns	2026-12-07	R	c	REPORT-1ns-85.md:1			second-reader review; counts inside belong to the return it reads
+1ns-87	1ns	2026-12-07	R	c	REPORT-1ns-87.md:1			second-reader review; counts inside belong to the return it reads
+1ns-90	1ns	2026-12-07	R	c	REPORT-1ns-90.md:1			second-reader review; counts inside belong to the return it reads
+1ns-92	1ns	2026-12-07	R	c	REPORT-1ns-92.md:1			second-reader review; counts inside belong to the return it reads
+1ns-94	1ns	2026-12-07	R	c	REPORT-1ns-94.md:1			second-reader review; counts inside belong to the return it reads
+1ns-99	1ns	2026-12-07	R	c	REPORT-1ns-99.md:1			second-reader review; counts inside belong to the return it reads
+1ns-103	1ns	2026-12-07	R	c	REPORT-1ns-103.md:1			second-reader review; counts inside belong to the return it reads
+1ns-108	1ns	2026-12-07	R	c	REPORT-1ns-108.md:1			second-reader review; counts inside belong to the return it reads
+1ns-117	1ns	2026-12-07	R	c	REPORT-1ns-117.md:1			second-reader review; counts inside belong to the return it reads
+1ns-122	1ns	2026-12-07	R	c	REPORT-1ns-122.md:1		sha256sum -c: in2-86 0 non-OK, in2-87 0 non-OK. in2-86 before/EmbeddedCuePacket.swift cmp-equal to returns/in2	second-reader review; counts inside belong to the return it reads
+1ns-124	1ns	2026-12-07	R	c	REPORT-1ns-124.md:1		sha256sum -c: 0 non-OK. before/VTTParser.swift cmp == snapshots/LATEST/gorav/Sources/GorAVSubtitles/VTTParser.	second-reader review; counts inside belong to the return it reads
+1ns-127	1ns	2026-12-07	R	c	REPORT-1ns-127.md:1		sha256sum -c: 0 non-OK. Forward: the 13 base files + patch -p1 STACK.diff gives a 14-file tree, diff -r == sta	second-reader review; counts inside belong to the return it reads
+1ns-128	1ns	2026-12-07	R	c	REPORT-1ns-128.md:1		sha256sum -c: 0 non-OK. before/VTTParser.swift cmp == returns/in2-89/after/VTTParser.swift. FIXES-92.diff (one	second-reader review; counts inside belong to the return it reads
+1ns-130	1ns	2026-12-07	R	c	REPORT-1ns-130.md:1		sha256sum -c: 0 non-OK. base2/ diff -r == returns/in2-90/stack/ (14 files). Forward: base2 + patch -p1 STACK2.	second-reader review; counts inside belong to the return it reads
+1ns-131	1ns	2026-12-07	R	c	REPORT-1ns-131.md:1		sha256sum -c: 0 non-OK. Reverse-applied each shipped diff to its edited file and cmp against the snapshot: srt	second-reader review; counts inside belong to the return it reads
+1ns-132	1ns	2026-12-07	R	c	REPORT-1ns-132.md:1		sha256sum -c: 0 non-OK. orig/GorAVSubtitles/{SubtitlePlan,SubtitleSchedule}.swift cmp-match snapshots/LATEST/g	second-reader review; counts inside belong to the return it reads
+1ns-137	1ns	2026-12-07	R	c	REPORT-1ns-137.md:1			second-reader review; counts inside belong to the return it reads
+1ns-138	1ns	2026-12-07	R	c	REPORT-1ns-138.md:1		sha256sum -c: 0 non-OK. Bases = snapshots/2ddfc14e/archive/gor/Packages/gorav/Sources (cmp-verified identical 	second-reader review; counts inside belong to the return it reads
+1ns-140	1ns	2026-12-07	R	c	REPORT-1ns-140.md:1			second-reader review; counts inside belong to the return it reads
+1ns-144	1ns	2026-12-07	R	c	REPORT-1ns-144.md:1			second-reader review; counts inside belong to the return it reads
+1ns-146	1ns	2026-12-07	R	c	REPORT-1ns-146.md:1			second-reader review; counts inside belong to the return it reads
+1ns-151	1ns	2026-12-07	R	c	REPORT-1ns-151.md:1			second-reader review; counts inside belong to the return it reads
+1ns-154	1ns	2026-12-07	R	c	REPORT-1ns-154.md:1			second-reader review; counts inside belong to the return it reads
+1ns-158	1ns	2026-12-07	R	c	REPORT-1ns-158.md:1			second-reader review; counts inside belong to the return it reads
+1ns-160	1ns	2026-12-07	R	c	REPORT-1ns-160.md:1			second-reader review; counts inside belong to the return it reads
+1ns-164	1ns	2026-12-07	A	a	EXECUTED-LOG-1ns-164.txt			
+1ns-165	1ns	2026-12-07	A	a	EXECUTED-LOG-1ns-165.txt		swift test / swiftc build of the target with the ported files: NOT_RUN (prerequisite: a Swift toolchain; none 	
+1ns-166	1ns	2026-12-07	A	a	EXECUTED-LOG-1ns-166.txt			
+1ns-167	1ns	2026-12-07	A	a	EXECUTED-LOG-1ns-167.txt			
+1ns-168	1ns	2026-12-07	A	a	EXECUTED-LOG-1ns-168.txt			
+1ns-169	1ns	2026-12-07	A	a	EXECUTED-LOG-1ns-169.txt:2	EXECUTED: read card + returns/in2-16 (PollDiff.swift r2, main.swift, TEST-LOG.txt: 34 PASS + ALL PASS).		
+1ns-170	1ns	2026-12-07	A	a	EXECUTED-LOG-1ns-170.txt			
+1ns-171	1ns	2026-12-07	A	a	EXECUTED-LOG-1ns-171.txt			
+1ns-180	1ns	2026-12-07	M	-	README.md:1			
+1ns-181	1ns	2026-12-07	M	-	README.md:1			
+1ns-186	1ns	2026-12-07	M	-	README.md:1			
+1ns-187	1ns	2026-12-07	M	-	README.md:1			
+1ns-188	1ns	2026-12-07	M	-	README.md:1			
+1ns-189	1ns	2026-12-07	M	-	README.md:1			
+1ns-190	1ns	2026-12-07	M	-	README.md:1			
+1ns-191	1ns	2026-12-07	M	-	README.md:1			
+1ns-192	1ns	2026-12-07	M	-	README.md:1			
+1ns-193	1ns	2026-12-07	M	-	README.md:1			
+1ns-194	1ns	2026-12-07	M	-	README.md:1			
+1ns-195	1ns	2026-12-07	M	-	README.md:1			
+1ns-197	1ns	2026-12-07	M	-	README.md:1			
+1ns-198	1ns	2026-12-07	M	-	README.md:1			
+1ns-199	1ns	2026-12-07	M	-	README.md:1			
+1ns-201	1ns	2026-12-10	A	a	HOST-RUN-201-REBASED.log:94	ALL_CHECKS_PASS		
+1ns-202	1ns	2026-12-10	A	a	HOST-RUN-20261210.log:39	ALL_CHECKS_PASS		
+1ns-203	1ns	2026-12-10	A	a	HOST-RUN-203-G1178.log:96	ALL_CHECKS_PASS		
+1ns-204	1ns	2026-12-10	A	a	HOST-RUN-20261210.log:19	ALL_CHECKS_PASS		
+1ns-205	1ns	2026-12-10	A	a	HOST-RUN-20261210.log:16	ALL_CHECKS_PASS		
+1ns-206	1ns	2026-12-10	A	a	HOST-RUN-206-G1178.log:88	ALL_CHECKS_PASS		
+1ns-207	1ns	2026-12-10	A	a	HOST-RUN-20261210.log	12 per-check lines		
+1ns-208	1ns	2026-12-10	A	a	HOST-RUN-20261210.log:19	ALL_CHECKS_PASS		
+1ns-209	1ns	2026-12-10	M	-	1ns-209/README.md:1			
+1ns-210	1ns	2026-12-10	M	-	1ns-210/README.md:1			
+1ns-211	1ns	2026-12-10	M	-	1ns-211/README.md:1			
+1ns-212	1ns	2026-12-10	M	-	returns/1ns-212/README.md:1			
+1ns-214	1ns	2026-12-10	A	a	EXECUTED-LOG-1ns-214-base.txt			
+1ns-215	1ns	2026-12-10	A	a	EXECUTED-LOG-1ns-215-base.txt			
+1ns-216	1ns	2026-12-10	M	-	1ns-216/README.md:1			construction only; run stays NOT_RUN (macOS)
+1ns-219	1ns	2026-12-10	A	a	logs-v2/EXECUTED-LOG-1ns-219-v2.txt:5	result: compile rc=0, run rc=0, bare ALL_CHECKS_PASS with no n=, 39 PASS lines -> NOT COUNTED, run passed		
+1ns-220	1ns	2026-12-10	A	a	EXECUTED-LOG-1ns-220.txt:10	exit line: `ALL_CHECKS_PASS` (PASS lines 51, FAIL lines 0)		
+1ns-221	1ns	2026-12-10	A	a	EXECUTED-LOG-1ns-221.txt:10	exit line: `ALL_CHECKS_PASS` (PASS lines 0, FAIL lines 0)		
+1ns-222	1ns	2026-12-10	A	a	EXECUTED-LOG-1ns-222.txt:10	exit line: `ALL_CHECKS_PASS` (PASS lines 42, FAIL lines 0)		
+1ns-223	1ns	2026-12-10	A	a	EXECUTED-LOG-1ns-223.txt:10	exit line: `ALL_CHECKS_PASS` (PASS lines 0, FAIL lines 0)		
+in2-1	in2	source missing	A	a	test.log	40 per-check lines		
+in2-2	in2	source missing	A	a	test.log	24 per-check lines		
+in2-3	in2	source missing	A	a	test.log	152 per-check lines		
+in2-4	in2	2026-12-06	A	a	test.log	15 per-check lines		
+in2-5	in2	2026-12-06	A	a				fixture-run.log survives (exit 1 is the expected tool result)
+in2-6	in2	2026-12-06	A	a	test.log	22 per-check lines		
+in2-7	in2	2026-12-07	A	a	TEST-LOG.txt	13 per-check lines		
+in2-8	in2	2026-12-07	A	a	TEST-LOG.txt	8 per-check lines		
+in2-9	in2	2026-12-07	A	a	TEST-LOG.txt	7 per-check lines		
+in2-10	in2	2026-12-07	A	a	TEST-LOG.txt	16 per-check lines		
+in2-11	in2	2026-12-07	A	a	TEST-LOG.txt	22 per-check lines		
+in2-12	in2	2026-12-07	A	a	TEST-LOG.txt	12 per-check lines		
+in2-13	in2	2026-12-07	A	a	TEST-LOG.txt	97 per-check lines		
+in2-14	in2	2026-12-07	A	a	fixture-run.log	17 per-check lines		
+in2-15	in2	2026-12-07	A	a	TEST-LOG.txt	26 per-check lines		
+in2-16	in2	2026-12-07	A	a	TEST-LOG.txt	34 per-check lines		
+in2-17	in2	2026-12-07	A	a	TEST-LOG.txt	45 per-check lines		
+in2-18	in2	2026-12-07	A	a	TEST-LOG.txt	123 per-check lines		
+in2-19	in2	2026-12-07	A	a	TEST-LOG.txt	52 per-check lines		
+in2-20	in2	2026-12-07	A	a	TEST-LOG-fixtures.txt	17 per-check lines		
+in2-21	in2	2026-12-07	A	a	TEST-LOG.txt	29 per-check lines		
+in2-22	in2	2026-12-07	A	a	TEST-LOG.txt	30 per-check lines		
+in2-23	in2	2026-12-07	A	a	TEST-LOG.txt	27 per-check lines		
+in2-24	in2	2026-12-07	A	a	TEST-LOG.txt	35 per-check lines		
+in2-25	in2	2026-12-07	A	a	TEST-LOG.txt	53 per-check lines		
+in2-26	in2	2026-12-07	A	a	TEST-LOG.txt	27 per-check lines		
+in2-27	in2	2026-12-07	A	a	TEST-LOG.txt	29 per-check lines		
+in2-28	in2	2026-12-07	A	a	TEST-LOG.txt	20 per-check lines		
+in2-30	in2	2026-12-07	A	a	TEST-LOG.txt	17 per-check lines		
+in2-31	in2	2026-12-07	A	a	TEST-LOG.txt	30 per-check lines		
+in2-32	in2	2026-12-07	A	a	TEST-LOG.txt	164 per-check lines		
+in2-33	in2	2026-12-07	A	a	TEST-LOG.txt	9 per-check lines		
+in2-34	in2	2026-12-07	A	a	TEST-LOG.txt	59 per-check lines		
+in2-36	in2	2026-12-07	A	a	TEST-LOG-fixtures.txt	25 per-check lines		
+in2-37	in2	2026-12-07	A	a	TEST-LOG.txt	164 per-check lines		
+in2-38	in2	2026-12-07	A	a	TEST-LOG.txt	35 per-check lines		
+in2-39	in2	2026-12-07	A	a	seek/TEST-LOG.txt	174 per-check lines		
+in2-41	in2	2026-12-07	A	a	test.log	18 per-check lines		
+in2-42	in2	2026-12-07	A	a	earlier-checks-in2-34.log	59 per-check lines		
+in2-44	in2	2026-12-07	A	a	TEST-LOG-fixtures.txt	30 per-check lines		
+in2-45	in2	2026-12-07	A	a	mutation.log	17 per-check lines		
+in2-46	in2	2026-12-07	A	a	mutation.log	6 per-check lines		
+in2-47	in2	2026-12-07	A	a	in2-33-TEST-LOG.txt	9 per-check lines		
+in2-48	in2	2026-12-07	A	a	test45.log	18 per-check lines		
+in2-49	in2	2026-12-07	A	a	test.log	174 per-check lines		
+in2-52	in2	2026-12-07	A	a	regression-in2-19-main.log	52 per-check lines		
+in2-53	in2	2026-12-07	A	a	run-before-swift5.log	174 per-check lines	`swiftc [-swift-version N] -module-name SeekHost -o h ExactElapsed.swift SeekLandingStateMachine.swift SeekTag	
+in2-54	in2	2026-12-07	A	a	run-swift5.log:34	TOTAL checks=32 passed=32 failed=0		
+in2-55	in2	2026-12-07	A	a	run-swift5.log:20	TOTAL checks=18 passed=18 failed=0		
+in2-56	in2	2026-12-07	A	a	run-swift5.log:21	TOTAL checks=19 passed=19 failed=0		
+in2-57	in2	2026-12-07	A	a	log-swift5.txt	55 per-check lines		
+in2-58	in2	2026-12-07	A	a	log-swift5.txt	70 per-check lines	`swiftc -swift-version N YtdlpProcessSource.swift LabYtdlpAdapter.swift main.swift`, N = 6 and 5.	
+in2-59	in2	2026-12-07	A	a	log-swift5.txt	58 per-check lines	`swiftc -swift-version N ThermalDiag.swift main.swift -o tool` and `swiftc -swift-version N ThermalDiag.swift 	
+in2-60	in2	2026-12-07	A	a	log-swift5.txt	72 per-check lines		
+in2-61	in2	2026-12-07	A	a	log-swift5.txt	76 per-check lines		
+in2-62	in2	2026-12-07	A	a	log-swift5.txt	83 per-check lines		
+in2-63	in2	2026-12-07	A	a	log-swift5.txt	101 per-check lines		
+in2-64	in2	2026-12-07	A	a	log-swift5.txt	129 per-check lines		
+in2-65	in2	2026-12-07	A	a	log-swift5.txt	144 per-check lines		
+in2-66	in2	2026-12-07	A	a				fix-variant-tests-swift5/6.txt carry per-check lines
+in2-67	in2	2026-12-07	A	a	log-asstext-swift5.txt	28 per-check lines		
+in2-68	in2	2026-12-07	A	a	log-asstests-swift5.txt	74 per-check lines		
+in2-69	in2	2026-12-07	A	a	log-schedule-swift5.txt	24 per-check lines		
+in2-70	in2	2026-12-07	A	a	log-new-product-dec-swift5.txt	158 per-check lines		
+in2-72	in2	2026-12-07	A	a	log-fixed-product-RunningCounterTests-swift5.txt	20 per-check lines		
+in2-74	in2	2026-12-07	A	a	logs/n5-d65.txt	144 per-check lines		
+in2-80	in2	2026-12-07	A	a	out/probes76-after-swift5.txt			
+in2-86	in2	2026-12-07	A	a	out/in2-67-after-s5.txt	158 per-check lines		
+in2-89	in2	2026-12-07	A	a	out/in2-67-all-s5.txt	158 per-check lines		
+in2-90	in2	2026-12-07	A	a	out/p765.txt			
+in2-92	in2	2026-12-07	A2	a	REPORT-in2-92.md:22	REPORT-in2-92.md:22 n > 0 becomes n >= 0 so "lines:0" loads (l=0). Forward and reverse cmp equal (EXECUTED). With the hunk: probes differ from before only in G0		
+in2-94	in2	2026-12-07	A	a	out/tests89-s5.txt:43	SUMMARY H1 pass=12 fail=0 | H2 pass=6 fail=0 | H3 pass=6 fail=0 | K pass=18 fail=0		
+in2-95	in2	2026-12-07	A	a	logs/build-cue-M0-s6.txt			
+in2-96	in2	2026-12-07	A	a	out/tests89-optA-s5.txt:43	SUMMARY H1 pass=12 fail=0 | H2 pass=6 fail=0 | H3 pass=6 fail=0 | K pass=18 fail=0		
+in2-97	in2	2026-12-07	A	a	out/tests89-A-swift5.txt:43	SUMMARY H1 pass=12 fail=0 | H2 pass=6 fail=0 | H3 pass=6 fail=0 | K pass=18 fail=0		
+in2-100	in2	2026-12-07	A2	a	REPORT-in2-100.md:35	REPORT-in2-100.md:35 Harness limits (EXECUTED, out-harness-*.txt): with the two cue dirs present but EMPTY, cue-output-tests prints 0 PASS, 0 FAIL for each pack		
+in2-101	in2	2026-12-07	A2	a	REPORT-in2-101.md:29	REPORT-in2-101.md:29 The originals I used are the archive/gor copies. LATEST/gorav has newer ctl and plan tests (22 and 44 PASS lines against 19 and 41). My in2		
+in2-102	in2	2026-12-07	R	c	CHECKLIST-in2-102.md:1			plan only: one Mac checklist; nothing run
+in2-103	in2	2026-12-07	A	a	out/ctl_M0_5.txt	22 per-check lines		
+in2-104	in2	2026-12-07	A2	a				REPORT (c) states each verification and its result
+in2-107	in2	2026-12-07	A	a	out/E0/run-ass.txt:1	ALL_CHECKS_PASS		
+in2-110	in2	2026-12-07	A	a	out/E0/run-ass.txt:1	ALL_CHECKS_PASS		
+in2-113	in2	2026-12-07	A	a	out/E3c/run-ass.txt:1	ALL_CHECKS_PASS		
+in2-114	in2	2026-12-07	A	a	run/aft-ASSTests.out:1	ALL_CHECKS_PASS		
+in2-116	in2	2026-12-07	A	a	out/E3c/run-ass.txt:1	ALL_CHECKS_PASS		
+in2-117	in2	2026-12-07	A	a	run/negative-control.out	10 per-check lines		
+in2-118	in2	2026-12-07	A2	a	REPORT-in2-118.md:2	REPORT-in2-118.md:2 No pick, no diff shipped. EXECUTED on Linux, Swift 6.0.3, throwaway E3c copy of in2-113 (region ids hashed in file order, only when non-empt		
+in2-120	in2	2026-12-07	A	a	out/D1/run-ass.txt:1	ALL_CHECKS_PASS		
+in2-121	in2	2026-12-07	A	a	out/S1/run-ass.txt:1	ALL_CHECKS_PASS		
+in2-122	in2	2026-12-07	A	a	out/C1/run-ass.txt:1	ALL_CHECKS_PASS		
+in2-123	in2	2026-12-07	A2	a	REPORT-in2-123.md:16	REPORT-in2-123.md:16 Tests (EXECUTED): every option builds all programs; in2-83 0 differences; in2-89 42 PASS 0 fail; track 24, ctl 22, plan 44, srt and ass pas		
+in2-124	in2	2026-12-07	A2	a	REPORT-in2-124.md:11	REPORT-in2-124.md:11 | C refuse at load | reverse of in2-89 H3: restore the guard (optionC/OPTION-C-reverse-h3.diff) | VTTParser.swift :197 (1 hunk) | a file wi		
+in2-125	in2	2026-12-07	A2	a	REPORT-in2-125.md:20	REPORT-in2-125.md:20 | 12 | ALT to row 10: new SubtitleSidecarPlanTests.swift plus one executableTarget in Package.swift | /dev/null; Package.swift (LATEST) | r		
+in2-126	in2	2026-12-07	A2	a	REPORT-in2-126.md:17	REPORT-in2-126.md:17 | 12 | Fixture packs: kits/vtt-fixtures and the two cue packs (vtt-parser-tests 13 PASS 1 FAIL, cue-output 74 PASS 2 FAIL are missing-fixtu		
+in2-129	in2	2026-12-07	A2	a	REPORT-in2-124-reissue.md:12	REPORT-in2-124-reissue.md:12 | C refuse at load | reverse of in2-89 H3: restore the guard (optionC/OPTION-C-reverse-h3.diff) | VTTParser.swift :197 (1 hunk) | a		
+in2-130	in2	2026-12-07	A2	a			swift run m1 > $OUT/M1-cellsize.txt 2>&1	
+in2-133	in2	2026-12-07	A2	a			swift run m1 > $OUT/M1-cellsize.txt 2>&1	
+in2-134	in2	2026-12-07	R	c	REPORT-in2-127-reissue.md:1			supersession list reissue; document
+in2-137	in2	2026-12-07	A2	a			swift run m1 > $OUT/M1-cellsize.txt 2>&1	
+in2-139	in2	2026-12-07	A	a	GATE-DRIVER-TEST-LOG.txt	8 per-check lines		
+in2-140	in2	2026-12-07	A2	a	REPORT.md:26	REPORT.md:26 - `swift run seek-target-tests`: TOTAL checks=32 passed=32 failed=0, ALL PASS (SEEKTARGET-LOG.txt).		
+in2-141	in2	2026-12-07	A2	a	REPORT.md:31	REPORT.md:31 - `swift run gorav-loglines-tests`: TOTAL checks=26 passed=26 failed=0 (LOGLINES-LOG.txt).		
+in2-142	in2	2026-12-07	A2	a	REPORT.md:28	REPORT.md:28 - `swift run decode-path-counter-tests`: TOTAL checks=18 passed=18 failed=0 (DECODEPATH-LOG.txt; in2-55 main.swift unchanged).		
+in2-143	in2	2026-12-07	B	b	REPORT.md:1			EQUIV-LOG.txt: 3269 cases, 0 mismatches, ALL PASS; count is of cases, no per-check output
+in2-144	in2	2026-12-07	A2	a	REPORT.md:24	REPORT.md:24 - embedded-cue-tests: TOTAL PASS 144 FAIL 0 (same count as in2-65's log). ass-duplicate-format-tests: 19 PASS 0 FAIL. Fixtures are INVENTED (as in 		
+in2-145	in2	2026-12-07	A	a	GATE-DRIVER-TEST-LOG.txt	11 per-check lines		
+in2-146	in2	2026-12-07	A2	a	REPORT.md:32	REPORT.md:32 - `swift run present-sampler-tests`: TOTAL checks=19 passed=19 failed=0 (PRESENTSAMPLER-LOG.txt; in2-56 main.swift unchanged).		
+in2-147	in2	2026-12-07	A2	a	REPORT.md:13	REPORT.md:13 Harness (harness/): the verbatim WireEyeLayout enum extracted from the original and the patched attachment, plus the verbatim in2-27 EyeRectResolve		
+in2-148	in2	2026-12-07	A2	a	REPORT.md:21	REPORT.md:21 - harness/adapter-main.swift: 31/31 PASS (LOG.txt). Bit-identical flatten/unflatten round-trips (mixed present and absent regions, absent yaw), mal		
+in2-149	in2	2026-12-07	A	a	logs/ass-duplicate-format-tests-AFTER.txt	19 per-check lines		
+in2-150	in2	2026-12-07	A	a	TEST-LOG.txt	27 per-check lines		
+in2-151	in2	2026-12-07	A2	a				TEST-LOG-1ns-180.txt carries TOTAL PASS 10 FAIL 1 (a FAIL line, not a clean pass)
+in2-152	in2	2026-12-07	A	a	harness/TEST-LOG.txt	10 per-check lines		
+in2-159	in2	2026-12-07	A2	a				REPORT states the 4 new checks and the EXECUTED results
+in2-160	in2	2026-12-07	A2	a	REPORT.md:13	REPORT.md:13 - stale-pull-tests: TOTAL 7 fails 0 ALL PASS: zero on open; a source that seeks during its own pull is fenced (live == terminal seekStalePulls == 1		
+in2-161	in2	2026-12-07	A	a	cue-build.log			
+in2-162	in2	2026-12-07	A	a	build-187.log			
+in2-163	in2	2026-12-07	A	a	build-190.log			
+in2-165	in2	2026-12-07	A	a	build-192.log			
+in2-166	in2	2026-12-10	A	a	dup-clean.log			
+in2-167	in2	2026-12-10	A	a	run.log	50 per-check lines		
+in2-168	in2	2026-12-10	A	a	HOST-RUN-VTT-ON-GORAV-MAIN.log:18	ALL_CHECKS_PASS		
+in2-169	in2	2026-12-10	A	a	run-v2.log	33 per-check lines		
+in2-170	in2	2026-12-10	A	a	run-snapshot.log:3	# baseline (unmodified tree) run: 146 PASS, 0 FAIL, exit 0		
+in2-171	in2	2026-12-10	A	a	run-v2.log	32 per-check lines		
+in2-172	in2	2026-12-10	A	a	run-v2.log	33 per-check lines		
+in2-173	in2	2026-12-10	A	a	run-v2.log	33 per-check lines		
+in2-174	in2	2026-12-10	A	a	run-ops-20261210-linux.log:90	DIGEST final pass=20 fail=0 fnv=cf61a18888f3756f		
+in2-175	in2	2026-12-10	A	a	run-vendored.log:89	ALL_CHECKS_PASS		
+in2-176	in2	2026-12-10	A	a	returns/in2-176/run-vendored.log:91	ALL_CHECKS_PASS		
+in2-177	in2	2026-12-10	A	a	returns/in2-177/run-vendored.log:98	ALL_CHECKS_PASS		
+in2-178	in2	2026-12-10	A	a	returns/in2-178/run-vendored.log:85	ALL_CHECKS_PASS		
+in2-179	in2	2026-12-10	A	a	returns/in2-179/run-vendored.log:89	ALL_CHECKS_PASS		
+in2-180	in2	2026-12-10	A	a	returns/in2-180/run.log:126	ALL_CHECKS_PASS		
+in2-181	in2	2026-12-10	A	a	returns/in2-181/run-vendored.log:88	ALL_CHECKS_PASS		
+in2-182	in2	2026-12-10	A	a	all-clean-r2.log		python3 scripts/check-decls.py --dup || true	
+in2-183	in2	2026-12-10	A	a	run-baseline.log	22 per-check lines		
+in2-184	in2	2026-12-10	A	a	run-baseline.log	11 per-check lines		
