@@ -36,6 +36,7 @@ Read 2026-12-12 10:52 +03 from this file's own latest `Card state` line and the 
 | in2-204 | `open` | cut 2026-12-12, `packets/dia-20261212-1110/in2-204/TASK.md`; no `returns/in2-204` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0); no macOS row |
 | in2-205 | `open` | cut 2026-12-12, `packets/dia-20261212-1110/in2-205/TASK.md`; no `returns/in2-205` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0); no macOS row |
 | in2-206 | `open` | cut 2026-12-12, `packets/dia-20261212-1130/in2-206/TASK.md`; no `returns/in2-206` | **`n=12`** desk run on the new file; **acceptance for the wiring = the lab's full `GorAVFFmpegAdapter` build, NOT a desk number** (desk_compilable NO); no macOS row |
+| in2-207 | `open` | cut 2026-12-12, `packets/dia-20261212-1130/in2-207/TASK.md`; no `returns/in2-207` | **`n=12`** desk run on the new file; **acceptance for the wiring = the lab's full `GorAVFFmpegAdapter` build, NOT a desk number** (desk_compilable NO); no macOS row |
 
 Every path in the `evidence` column was checked with `git cat-file -e` at 2026-12-12 11:26 +03: 19 of 19 present, and the twelve absence claims (`returns/1ns-278`, `returns/1ns-279`, `returns/in2-188`, `returns/in2-191`, `returns/in2-194`, `returns/in2-200`, `returns/in2-199`, `returns/in2-201`, `returns/in2-202`, `returns/in2-203`, `returns/in2-204`, `returns/in2-205`) confirmed absent. A path that is not in the tree would make this column worse than prose.
 
@@ -669,5 +670,17 @@ waiting on: the `7e9446b5:PlaybackCore.swift` blob from a direct repo read, befo
 **`in2-206` issued** at `packets/dia-20261212-1130/in2-206/TASK.md` for `OBS-F03`, `OBS-F04`, from `IN2-REFILL-r1-2026-12-12.tsv` (5,931 B, sha256 `90995c88...`, 12 rows, 12 columns, every cell filled). Base pin `7e9446b5`, and the anchor file `MediaInventory.swift` was supplied at that ref by ops (`gorav-ffmpeg-export-206-207.tar.gz`, sha256 `e91c517b...`) with blob `d5970f53` - the same blob a direct read at the pin gives.
 
 **Acceptance, written the way the compilable column says it:** the new file was compiled and run on the desk (`ALL_CHECKS_PASS n=12`, zero `^FAIL`), but the refill marks this row `desk_compilable NO` (`GorAVFFmpegAdapter`), and the reference file is not in the desk module. So the card's acceptance for the wiring is **the lab's full-target build**, not a desk number, and the card says so in its own desk-check paragraph.
+
+waiting on: the `7e9446b5:PlaybackCore.swift` blob before 205's copy is replaced.
+
+## 2026-12-12 11:39 - in2-207 issued: video-params is five typed keys, and absence is absence
+
+**`in2-207` issued** at `packets/dia-20261212-1130/in2-207/TASK.md` for `OBS-F05`, same refill and same pin as 206.
+
+Measured at `7e9446b5` from the ops export: `FFmpegSoftwareDecoder.swift` blob `e1294361`, 187,470 B / 3,115 lines - the video adapter, its own header naming it; `MediaInventory.swift` blob `d5970f53`. The pixel format is named at `:2025`, the frame size at `:2026`, and the colour facts are NAMED strings with `"unspecified"` at `:2154-2167`. **The card keeps `"unspecified"` a value and makes an absent key absent** - the two are different facts and the current code has no way to say which one a caller is looking at.
+
+**Acceptance:** desk run on the new file (`ALL_CHECKS_PASS n=12`, zero `^FAIL`), but the refill marks the row `desk_compilable NO` and neither reference file is in the desk module, so the wiring's acceptance is **the lab's full-target build**.
+
+**Both cards carry no `NOT_RUN (macOS)` line** - the surfaces are pure values on Linux.
 
 waiting on: the `7e9446b5:PlaybackCore.swift` blob before 205's copy is replaced.
