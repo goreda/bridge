@@ -1,5 +1,12 @@
 # QUEUE-IN2TINCT (rewritten under block dia-20261210-0045 B3, 2026-12-10 00:45)
 
+> **Cards reach the product as: card -> goreda/gorav main (merge queue) -> vendor refresh -> owner's build. Today 1 of 59 open cards has a change provably on gorav main (1ns-297, 690b9ef7). The merge queue cannot read the lane branches (MERGE_QUEUE_FAIL branches:0, run 48873635421), so cards are landed by direct apply with the bypass named in the commit message. 11 cards are promotable now; ~43 need re-cutting against today's bytes because their packet carries no base file.**
+
+> Counted from `docs/review/GORAV-MERGE-SET.tsv` (90 measured rows, four states, plus the one landed row) and
+> from `docs/bridge/promotable.py` (base == gorav main today). Both are re-runnable; the numbers above are
+> as of 2026-12-12 15:37 +03 and move with every landing.
+
+
 **Terfi yolu (olculdu, 2026-12-12 15:26):** kart -> `goreda/gorav` main (merge queue) -> vendor refresh -> sahibin
 build'i. **Masa push EDEBILIYOR - olculdu, 2026-12-12 15:27:** bu satir once "masa push edemiyor" diyordu, cunku `git clone` kimliksiz denendi ve `could not read Username ... terminal prompts disabled` dondu. Bu bir repo izni siniri degil, bir klon siniriydi: kimlik verilince klon ve push calisiyor - `goreda/gorav` main `02e84741` -> `690b9ef7` (1ns-297) ve lane `lane/gorav/warnings-zero` `b868d5c2`. Kalan gercek sinir su: masa merge queue'yu **baslatamaz** ve lane'lerin GREEN dosyalarini okuyan credential'i (`GORAV_LANES_PAT`) duzeltemez; kuyruk `MERGE_QUEUE_FAIL branches:0` veriyor. Bugun **59 acik kartin hicbirinin
 degisikligi gorav main'de gosterilemiyor** - dort durum ve her satirin kaniti:

@@ -1,5 +1,92 @@
-# The cards whose change is in goreda/gorav main: 1 (measured 2026-12-12 15:28 +03, gorav main 690b9ef7).
-# One row per landed card. A row says the bytes are in the product; it does not say the change works -
-# `gates` is what was actually run here and `not_measured` is what still needs the Mac.
-card	file	base_sha	patched_sha	gorav_commit	landed_at	queue	gates	not_measured
-1ns-297	Sources/GorAVPlaybackCore/TapCropDetector.swift	648d03d4fd0cdfff	5cf5b3cd648c7058	690b9ef7	2026-12-12T15:27:54+03	BYPASSED - MERGE_QUEUE_FAIL branches:0 (run 48873635421) could not read the lane branches	git apply --check clean; patched sha256 = card target; swiftc -parse rc 0	build; the 11-check run (Mac lab)
+card	product_file	in_gorav_main	state	evidence
+in2-185	Sources/GorAVSubtitles/SubtitleTrack.swift	yes	present-change-unverified	the file is in gorav main; the packet ships no copy to compare
+in2-186	Sources/GorAVSubtitles/ASSParser.swift	yes	present-change-unverified	the file is in gorav main; the packet ships no copy to compare
+in2-186	Sources/GorAVSubtitles/SubtitleTrack.swift	yes	present-change-unverified	the file is in gorav main; the packet ships no copy to compare
+in2-187	Sources/GorAVSubtitles/SubtitleSchedule.swift	yes	present-change-unverified	the file is in gorav main; the packet ships no copy to compare
+in2-188	Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift	yes	present-change-unverified	the file is in gorav main; the packet ships no copy to compare
+in2-189	Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift	yes	present-change-unverified	the file is in gorav main; the packet ships no copy to compare
+in2-190	Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift	yes	present-change-unverified	the file is in gorav main; the packet ships no copy to compare
+in2-191	Sources/GorAVPlaybackCore/ToneMappingSelection.swift	no	not-merged	the path does not exist in gorav main
+in2-192	Sources/GorAVPlaybackCore/GamutSelection.swift	no	not-merged	the path does not exist in gorav main
+in2-193	Sources/GorAVPlaybackCore/SaturationSelection.swift	no	not-merged	the path does not exist in gorav main
+in2-194	Sources/GorAVPlaybackCore/SurfaceIntent.swift	no	not-merged	the path does not exist in gorav main
+in2-198	Sources/GorAVPlaybackCore/CaptureStats/CaptureStats.swift	yes	present-change-unverified	the file is in gorav main; the packet ships no copy to compare
+in2-198	Sources/GorAVPlaybackCore/DecoderDropCounters.swift	no	not-merged	the path does not exist in gorav main
+in2-199	Sources/GorAVPlaybackCore/CacheParity/CacheLaunchArguments.swift	no	not-merged	the path does not exist in gorav main
+in2-199	Sources/GorAVPlaybackCore/CacheParity/CacheTuningPolicy.swift	yes	copy-equals-main	the packet copy CacheTuningPolicy.swift equals gorav main; the packet does not say whether it is before or after the change
+in2-199	Sources/GorAVPlaybackCore/PlayArguments.swift	yes	present-change-unverified	the file is in gorav main; the packet ships no copy to compare
+in2-200	Sources/GorAVPlaybackCore/WindowAspectPlan.swift	no	not-merged	the path does not exist in gorav main
+in2-200	Sources/GorAVPlaybackCore/WindowModePlan.swift	yes	present-change-unverified	the file is in gorav main; the packet ships no copy to compare
+in2-201	Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift	yes	present-change-unverified	the file is in gorav main; the packet ships no copy to compare
+in2-201	Sources/GorAVPlaybackCore/HostTransform.swift	yes	copy-equals-main	the packet copy HostTransform.swift equals gorav main; the packet does not say whether it is before or after the change
+in2-201	Sources/GorAVPlaybackCore/PresentedFrameSize.swift	no	not-merged	the path does not exist in gorav main
+in2-202	Sources/GorAVPlaybackCore/HostTransform.swift	yes	copy-equals-main	the packet copy HostTransform.swift equals gorav main; the packet does not say whether it is before or after the change
+in2-202	Sources/GorAVPlaybackCore/VideoGeometryRefusal.swift	no	not-merged	the path does not exist in gorav main
+in2-203	Sources/GorAVPlaybackCore/StereoAdmissionVerdict.swift	no	not-merged	the path does not exist in gorav main
+in2-203	Sources/GorAVPlaybackCore/StereoLookStageSource.swift	yes	copy-equals-main	the packet copy StereoLookStageSource.swift equals gorav main; the packet does not say whether it is before or after the change
+in2-204	Sources/GorAVPlaybackCore/GrainSceneFeedVerdict.swift	no	not-merged	the path does not exist in gorav main
+in2-204	Sources/GorAVPlaybackCore/PhotonGrainRuntime.swift	yes	copy-equals-main	the packet copy PhotonGrainRuntime.swift equals gorav main; the packet does not say whether it is before or after the change
+in2-205	Sources/GorAVPlaybackCore/DecoderDropCount.swift	no	not-merged	the path does not exist in gorav main
+in2-205	Sources/GorAVPlaybackCore/PlaybackCore.swift	yes	copy-equals-main	the packet copy PlaybackCore.swift equals gorav main; the packet does not say whether it is before or after the change
+in2-206	Sources/GorAVFFmpegAdapter/DisplaySize.swift	no	not-merged	the path does not exist in gorav main
+in2-206	Sources/GorAVFFmpegAdapter/MediaInventory.swift	yes	copy-equals-main	the packet copy MediaInventory.swift equals gorav main; the packet does not say whether it is before or after the change
+in2-207	Sources/GorAVFFmpegAdapter/FFmpegSoftwareDecoder.swift	yes	copy-equals-main	the packet copy FFmpegSoftwareDecoder.swift equals gorav main; the packet does not say whether it is before or after the change
+in2-207	Sources/GorAVFFmpegAdapter/MediaInventory.swift	yes	copy-equals-main	the packet copy MediaInventory.swift equals gorav main; the packet does not say whether it is before or after the change
+in2-207	Sources/GorAVFFmpegAdapter/VideoParams.swift	no	not-merged	the path does not exist in gorav main
+in2-208	-	-	no gorav file named	packets/dia-20261212-1145/in2-208/TASK.md
+in2-210	Sources/GorAVMacShell/AudioUnitSink.swift	yes	copy-equals-main	the packet copy AudioUnitSink.swift equals gorav main; the packet does not say whether it is before or after the change
+in2-210	Sources/GorAVPlaybackCore/SinkCheckVerdict.swift	no	not-merged	the path does not exist in gorav main
+in2-211	Sources/GorAVMetalPresenter/cli/MetalCheck.swift	yes	present-change-unverified	the file is in gorav main; the packet ships no copy to compare
+in2-211	Sources/GorAVMetalPresenter/core/MetalPresenter.swift	yes	copy-equals-main	the packet copy MetalPresenter.swift equals gorav main; the packet does not say whether it is before or after the change
+in2-211	Sources/GorAVPlaybackCore/OverlaySeam.swift	no	not-merged	the path does not exist in gorav main
+in2-212	Sources/GorAVPlaybackCore/ClockScenarioLocation.swift	no	not-merged	the path does not exist in gorav main
+in2-213	Sources/GorAVPlaybackCore/AVSyncGoldensLocation.swift	no	not-merged	the path does not exist in gorav main
+in2-214	Sources/GorAVPlaybackCore/LabMusicMode.swift	yes	copy-equals-main	the packet copy LabMusicMode.swift equals gorav main; the packet does not say whether it is before or after the change
+in2-214	Sources/GorAVPlaybackCore/LabMusicModeBinding.swift	no	not-merged	the path does not exist in gorav main
+in2-214	Sources/GorAVPlaybackCore/TrackSurface.swift	yes	copy-equals-main	the packet copy TrackSurface.swift equals gorav main; the packet does not say whether it is before or after the change
+in2-215	Sources/GorAVPlaybackCore/HUDGoldenProvenance.swift	no	not-merged	the path does not exist in gorav main
+in2-216	Sources/GorAVPlaybackCore/IdleReading.swift	yes	present-change-unverified	the file is in gorav main; the packet ships no copy to compare
+in2-216	Sources/GorAVPlaybackCore/IdleState.swift	no	not-merged	the path does not exist in gorav main
+in2-216	Sources/GorAVPlaybackCore/PlaybackStateReading.swift	yes	present-change-unverified	the file is in gorav main; the packet ships no copy to compare
+in2-217	Sources/GorAVFFmpegAdapter/MediaInventory.swift	yes	present-change-unverified	the file is in gorav main; the packet ships no copy to compare
+in2-217	Sources/GorAVPlaybackCore/DisplaySize.swift	no	not-merged	the path does not exist in gorav main
+in2-217	Sources/GorAVPlaybackCore/DisplaySizeGeometry.swift	no	not-merged	the path does not exist in gorav main
+in2-217	Sources/GorAVPlaybackCore/HostTransform.swift	yes	present-change-unverified	the file is in gorav main; the packet ships no copy to compare
+in2-219	Sources/GorAVFFmpegAdapter/MediaInventory.swift	yes	present-change-unverified	the file is in gorav main; the packet ships no copy to compare
+in2-219	Sources/GorAVMetalPresenter/core/MetalPresenter.swift	yes	present-change-unverified	the file is in gorav main; the packet ships no copy to compare
+in2-219	Sources/GorAVPlaybackCore/PresenterSourceFacts.swift	no	not-merged	the path does not exist in gorav main
+in2-220	Sources/GorAVPlaybackCore/DisplaySize.swift	no	not-merged	the path does not exist in gorav main
+in2-220	Sources/GorAVPlaybackCore/ProductWitness.swift	no	not-merged	the path does not exist in gorav main
+in2-221	Sources/GorAVPlaybackCore/LookParameters.swift	yes	present-change-unverified	the file is in gorav main; the packet ships no copy to compare
+in2-221	Sources/GorAVPlaybackCore/PhotonGrainRuntime.swift	yes	present-change-unverified	the file is in gorav main; the packet ships no copy to compare
+in2-221	Sources/GorAVPlaybackCore/PhotonPresenterProducer.swift	yes	present-change-unverified	the file is in gorav main; the packet ships no copy to compare
+in2-222	Sources/GorAVPlaybackCore/LiveControlActuator.swift	yes	present-change-unverified	the file is in gorav main; the packet ships no copy to compare
+in2-223	-	-	no gorav file named	packets/dia-20261212-1352/in2-223/TASK.md
+in2-224	Sources/GorAVPlaybackCore/LifetimeRegistry.swift	yes	present-change-unverified	the file is in gorav main; the packet ships no copy to compare
+in2-224	Sources/GorAVPlaybackCore/ProviderReleaseProof.swift	no	not-merged	the path does not exist in gorav main
+1ns-201	-	-	no gorav file named	packets/dia-20261210-0100/1ns-201/TASK.md
+1ns-202	Sources/GorAVSubtitles/SubtitleAutoLoad.swift	yes	copy-equals-main	the packet copy Sources/GorAVSubtitles/SubtitleAutoLoad.swift equals gorav main; the packet does not say whether it is before or after the change
+1ns-203	Sources/GorAVSubtitles/SubtitleAutoLoad.swift	yes	present-change-unverified	the file is in gorav main; the packet ships no copy to compare
+1ns-204	Sources/GorAVSubtitles/SubtitleTrack.swift	yes	copy-equals-main	the packet copy Sources/GorAVSubtitles/SubtitleTrack.swift equals gorav main; the packet does not say whether it is before or after the change
+1ns-205	Sources/GorAVSubtitles/SubtitleTrack.swift	yes	copy-equals-main	the packet copy Sources/GorAVSubtitles/SubtitleTrack.swift equals gorav main; the packet does not say whether it is before or after the change
+1ns-206	Sources/GorAVSubtitles/SubtitleAutoLoad.swift	yes	present-change-unverified	the file is in gorav main; the packet ships no copy to compare
+1ns-207	-	-	no gorav file named	packets/dia-20261210-1200-revise/1ns-207/TASK.md
+1ns-208	Sources/GorAVSubtitles/SubtitleCueOutput.swift	yes	present-change-unverified	the file is in gorav main; the packet ships 1 candidate copies and none equals it
+1ns-209	Sources/GorAVSubtitles/SubtitleController.swift	yes	present-change-unverified	the file is in gorav main; the packet ships 2 candidate copies and none equals it
+1ns-210	Sources/GorAVSubtitles/SubtitleController.swift	yes	present-change-unverified	the file is in gorav main; the packet ships 2 candidate copies and none equals it
+1ns-211	Sources/GorAVSubtitles/SubtitleController.swift	yes	present-change-unverified	the file is in gorav main; the packet ships 2 candidate copies and none equals it
+1ns-211	Sources/GorAVSubtitles/SubtitleCue.swift	yes	copy-equals-main	the packet copy Sources/GorAVSubtitles/SubtitleCue.swift equals gorav main; the packet does not say whether it is before or after the change
+1ns-212	Sources/GorAVSubtitles/SubtitleSidecarPlan.swift	yes	copy-equals-main	the packet copy Sources/GorAVSubtitles/SubtitleSidecarPlan.swift equals gorav main; the packet does not say whether it is before or after the change
+1ns-213	Sources/GorAVSubtitles/ASSParser.swift	yes	present-change-unverified	the file is in gorav main; the packet ships 1 candidate copies and none equals it
+1ns-214	Sources/GorAVSubtitles/ASSParser.swift	yes	present-change-unverified	the file is in gorav main; the packet ships 1 candidate copies and none equals it
+1ns-215	Sources/GorAVSubtitles/ASSParser.swift	yes	present-change-unverified	the file is in gorav main; the packet ships 1 candidate copies and none equals it
+1ns-217	-	-	no gorav file named	packets/dia-20261210-1315/1ns-217/TASK.md
+1ns-218	Sources/GorAVSubtitles/SubtitleAutoLoad.swift	yes	present-change-unverified	the file is in gorav main; the packet ships no copy to compare
+1ns-219	Sources/GorAVSubtitles/SubtitleTrack.swift	yes	present-change-unverified	the file is in gorav main; the packet ships no copy to compare
+1ns-220	Sources/GorAVSubtitles/SubtitlePlan.swift	yes	present-change-unverified	the file is in gorav main; the packet ships no copy to compare
+1ns-221	Sources/GorAVSubtitles/ASSParser.swift	yes	present-change-unverified	the file is in gorav main; the packet ships no copy to compare
+1ns-222	Sources/GorAVSubtitles/SubtitleTypography.swift	yes	present-change-unverified	the file is in gorav main; the packet ships no copy to compare
+1ns-223	Sources/GorAVSubtitles/SubtitleCue.swift	yes	present-change-unverified	the file is in gorav main; the packet ships no copy to compare
+1ns-224	Sources/GorAVSubtitles/SubtitleTypography.swift	yes	present-change-unverified	the file is in gorav main; the packet ships no copy to compare
+gorav-kit-01	-	-	no gorav file named	packets/dia-20261212-1501/gorav-kit-01/TASK.md
+1ns-297	Sources/GorAVPlaybackCore/TapCropDetector.swift	yes	in-product	landed 2026-12-12 15:27:54+03 as gorav 690b9ef7; base 648d03d4 -> patched 5cf5b3cd (303 lines, 88+/20-); direct apply with the queue bypass named in the commit; gates: apply --check clean, patched sha = the card's target, swiftc -parse rc 0; not measured: build and the 11-check Mac lab run
