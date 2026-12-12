@@ -731,3 +731,13 @@ Ops ran 292 v1: base red as predicted (`type 'CaptureStatsInterval' has no membe
 **The suite earned its keep in the same round it was written:** rewriting the scanner broke the single-line `switch self { case .one: ... }` form and two fixtures went red immediately (`nested`, `single-case`), which is exactly what the test exists for. Both are green again and the whole packet set re-reads `ENUM_SWITCH_OK`.
 
 **Cut-ready: nine** - B28 `metadata`, B29 `media-title`, B30 `width`, B31 `height`, rank 13 (refusal counters), rank 17 (volume), rank 26 (the typed hold reason), and the round-307 refill.
+
+## Cut 2026-12-12 06:00 (round 361): the hold becomes a kind, and rule 56 rides with it
+
+**1ns-296 is cut** at `packets/dia-20261212-0600/` (`n=11`): the actuator records a hold as a sentence from eleven sites plus one assignment that skips `hold` entirely, and after 294 the unqualified sentence carries a fault list, so the sentence is no longer a stable key. The card adds `LiveControlHold`, sets `reason` and `holdKind` together, and returns both in the decision; the kind is cleared wherever the reason is.
+
+**A property of the existing code is pinned rather than fixed:** a document change holds and then reaches `.ready` in the same call, so that hold is transient. The card's test says so instead of asserting that the kind survives.
+
+**Rule 56 rides in this commit, not on its own** (desk rule 24: no docs-only commit): gorav material may go over the bridge under the owner's 12-06 in2 grant; `gor`, `middots` and `kni` source may not. The R09 run was stopped for exactly that distinction.
+
+**Cut-ready: nine** - B28 `metadata`, B29 `media-title`, B30 `width`, B31 `height`, rank 13 (refusal counters), rank 17 (volume), rank 27 (the actuator's `reason` sentence as the only key left), and the round-307 refill.
