@@ -25,6 +25,24 @@ for id in $(grep '| `recorded`' QUEUE-IN2TINCT.md | grep -o '^| in2-[0-9a-zA-Z-]
         echo "silent $id"
     fi
 done
-DELIVERED=$(grep -c '| `cut`' QUEUE-IN2TINCT.md || true)
+# A row's state word is written at cut time and is never revised when the card lands. So the queue text
+# alone cannot tell "delivered" from "landed": on 2026-12-12 it said four cards were `cut` while three of
+# them were already on `origin/main`. The measurement therefore asks MAIN, not the row -
+#   git cat-file -e origin/main:<the packet TASK.md the row names>
+# - and a row whose word disagrees with main is reported as `mislabelled`, so the row gets fixed instead
+# of the number getting explained. A number measured against the desk's own base lags a turn and then gets
+# written into the queue as fact.
+LANDED_ON_MAIN=0
+NOT_LANDED=0
+for id in $(grep '| `cut`' QUEUE-IN2TINCT.md | grep -o '^| in2-[0-9a-zA-Z-]*' | sed 's/^| //'); do
+    pkt=$(grep "^| $id |" QUEUE-IN2TINCT.md | grep -o 'packets/[^`]*TASK.md' | head -1)
+    if [ -n "$pkt" ] && git cat-file -e "origin/main:$pkt" 2>/dev/null; then
+        LANDED_ON_MAIN=$((LANDED_ON_MAIN + 1))
+        echo "mislabelled  $id  row says cut, origin/main has $pkt"
+    else
+        NOT_LANDED=$((NOT_LANDED + 1))
+        echo "delivered    $id  not on origin/main"
+    fi
+done
 STALE=$(grep -c '| `stale`' QUEUE-IN2TINCT.md || true)
-echo "recorded=$CUT taken=$TAKEN recorded-but-unrun=$OPEN_SILENT delivered-not-landed=$DELIVERED stale=$STALE"
+echo "recorded=$CUT taken=$TAKEN recorded-but-unrun=$OPEN_SILENT landed-on-main=$LANDED_ON_MAIN delivered-not-landed=$NOT_LANDED stale=$STALE"

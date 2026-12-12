@@ -31,6 +31,11 @@ neither: his recorded baseline is `GRAIN_SIZE 1.00`, `BASE_STRENGTH 3.80` (decis
 2. **`seek()` must not choose a strength.** When a value exists for the strength, a seek keeps it; the
    constant `6` is not a decision a seek is allowed to make.
 
+> **Errata (2026-12-12 13:54, after the card landed):** the numbers `1.00` / `3.80` above are the
+> owner's record of 2026-09-30, quoted as **evidence of what he set**, not as a target. They are not
+> a goal, not an acceptance value, and not a default to install. Which number wins is his decision;
+> this card is satisfied when whatever is stored is what runs.
+
 **Do not set `1.00` / `3.80` as constants anywhere.** Those are what he wrote down on 2026-09-30; his
 stored setting may have moved since. A pipe carries whatever is stored; a constant carries a guess that
 looks measured.

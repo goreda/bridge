@@ -1061,3 +1061,19 @@ number card. **Do not pick a value**: `1.00`/`3.80` are the owner's 2026-09-30 n
 
 **Desk run:** `FAILURES 2/4`, four shipped runtime files compiled standalone. The two greens (Lua names the
 concept; both sides ship the same default) are evidence and must keep holding.
+
+## 2026-12-12 14:00 - two cards, one field: the green that arrives from the other card
+
+Measured: `in2-221` and `in2-223` both land on `PhotonGrainRuntime` (`bases` / `parameters`) **and**
+`MeasurementMirror`, and one check each asks for the same thing - 221's 4th ("the mirror says where
+`GRAIN_SIZE` came from") and 223's 3rd ("...the user or the factory"). Landing either makes the other's check
+green without the second card doing anything.
+
+**Not a contradiction, a double count.** So: the second card's witness is re-verified on the tree the first
+card landed in, and it must also show the check **turning red when its own change is reverted**. A check that
+stays green is reported as `inherited`, not as a green, and does not count toward acceptance (rule 76).
+
+The field name comes from the sharper card: **`user` / `factory`** (223), not 221's looser "where it came
+from". 221's text is not rewritten - it landed - but an **errata** line was added under its numbers: `1.00` /
+`3.80` are the owner's 2026-09-30 record quoted as evidence, not a target, and which number wins is his
+decision.
