@@ -1,0 +1,22 @@
+middots lane at capture: 6db97946cd9b8c7259b32967a625376397b3632c
+short: 6db9794
+branch: lane/middots/auth-detach-notice
+base: middots main 39e0dd758732c989c41f8f712ee1f4e159b3da1b
+
+The eight files this lane changes against main, read from this one ref. These are the bytes the 16
+checks (session 12/12, route 4/4, rc=0) have to run on - the lane as pushed, not a working copy.
+
+Three blobs to compare against, measured here:
+  account.js                       4e26e159ba70a724178302f70e4cfd362926d6cb   (main: 2353d969)
+  app.js                           acc818c4f77206723561def6bab9fdf883cd1a7e
+  service/src/magic-link-routes.mjs 0e4f58265da9b2f7ad8ab14688fa9f1eafb3df6d
+
+Reached three ways for app.js and identical in all three: the clone's ls-tree, the API's contents
+endpoint at this ref, and git hash-object of the bytes the API served. git ls-remote reports the same
+tip. Any 93e90363 for app.js is not an object in this repository.
+
+The lane carries main's two account.js commits (the DiagRows alignment and the errorWord link) and
+adds only `wipeRecovery.unknown(r)` twice, which is this lane's own change from commit 55e132e.
+
+captured: 2026-12-12 09:03 +03 by ops
+verification: every file's content_sha256 equals the sha256 of its blob at 6db9794, 8 of 8
