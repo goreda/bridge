@@ -1,0 +1,53 @@
+diff --git a/Sources/GorAVNativeProbeKit/PacketFeedMachine.swift b/Sources/GorAVNativeProbeKit/PacketFeedMachine.swift
+index 86e2d4d7..9b338d60 100644
+--- a/Sources/GorAVNativeProbeKit/PacketFeedMachine.swift
++++ b/Sources/GorAVNativeProbeKit/PacketFeedMachine.swift
+@@ -16,6 +16,9 @@ public final class PacketFeedMachine: @unchecked Sendable {
+         case negativeBytes(Int)
+         /// The queued-byte total cannot represent the sum; draining cannot make room for it.
+         case byteOverflow(queued: Int, added: Int)
++        /// Items 1 and 13: retryability lives on the cause, not on a word that means "try again".
++        /// Only the budget cause is drainable; the other four are permanent, and a drain cannot clear them.
++        public var drainable: Bool { if case .budgetExhausted = self { return true }; return false }
+     }
+     public enum State: Equatable, Sendable {
+         case feeding
+@@ -49,29 +52,30 @@ public final class PacketFeedMachine: @unchecked Sendable {
+     public var budgetBytes: Int { lock.lock(); defer { lock.unlock() }; return budget.maxBytes }
+     public init(budget: Budget) { self.budget = budget }
+ 
+-    /// Why a feed was not admitted, with the state it left behind. Saturation is a state, not a failure:
+-    /// `.budgetExhausted` is the one the caller drains and retries, and the others never become drainable.
++    /// Why a feed was not admitted, with the state it left behind. Saturation is a state
++    /// (`State.saturated`), not a case: a refusal carries its cause, and `FeedError.drainable`
++    /// says whether a drain can clear it. A permanent cause can never ride a "try again" word.
+     public enum FeedAdmission: Sendable, Equatable {
+         case admitted(queuedPackets: Int, queuedBytes: Int)
+-        case saturated(FeedError)
++        case refused(FeedError)
+     }
+ 
+     /// Admit one demuxed packet, and name the condition when it is not admitted.
+     @discardableResult public func feedOutcome(bytes: Int) -> FeedAdmission {
+         lock.lock(); defer { lock.unlock() }
+         // r4 D15: no packet is admitted once EOF is queued, whatever capacity says.
+-        guard !eofQueued else { return .saturated(.fedAfterEOF) }
+-        guard state == .feeding || state == .saturated else { return .saturated(.closed) }
++        guard !eofQueued else { return .refused(.fedAfterEOF) }
++        guard state == .feeding || state == .saturated else { return .refused(.closed) }
+         // r4 D16: negative sizes are a caller contract violation, rejected not absorbed.
+-        guard bytes >= 0 else { return .saturated(.negativeBytes(bytes)) }
++        guard bytes >= 0 else { return .refused(.negativeBytes(bytes)) }
+         let (sum, overflow) = queuedBytes.addingReportingOverflow(bytes)
+         guard !overflow else {
+             state = .saturated
+-            return .saturated(.byteOverflow(queued: queuedBytes, added: bytes))
++            return .refused(.byteOverflow(queued: queuedBytes, added: bytes))
+         }
+         if queuedPackets >= budget.maxPackets || sum > budget.maxBytes {
+             state = .saturated
+-            return .saturated(.budgetExhausted)
++            return .refused(.budgetExhausted)
+         }
+         queuedPackets += 1; queuedBytes = sum
+         highWaterPacketsStore = max(highWaterPacketsStore, queuedPackets)
