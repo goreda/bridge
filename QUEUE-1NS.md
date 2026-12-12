@@ -1871,3 +1871,4 @@ one `NOT_RUN (macOS)` row naming the case.
 
 **What this does not decide:** whether the owner's build carries this change. The return is a diff against the
 delivery tip; how it reaches his build is the vendor refresh, and that is not this desk's line.
+| gorav-kit-01 | 2447 B5 | the live sidecar kit carries t01 alone, so "sidecar green" stands on 1 of 11 tables; t02-t11 sit in `archive/kits/sidecar-fixtures/expected/` | `kits/sidecar-fixtures/expected/` = t01 only (measured); archive copy carries t02-t04 at least |
