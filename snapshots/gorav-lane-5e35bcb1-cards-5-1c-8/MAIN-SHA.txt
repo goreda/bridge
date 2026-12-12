@@ -1,0 +1,20 @@
+gorav lane at capture: 5e35bcb1640e94c6a3671835a21c342d0455d0ff
+short: 5e35bcb1
+branch: lane/gorav/1ns-deltas-307-308-309-r1
+gorav main for comparison: 4b651d8d8ff6ae24b576a7ca4522f1fafb867bce
+
+Four bases, one ref, and each row of FILES.tsv says whether that file is also main's bytes.
+
+  Sources/GorAVMacShell/AudioUnitSink.swift            card 5's base    c99229f0 / 1,588 lines   identical to main
+  Sources/e1-headless-tests/main.swift                 card 1c's base   0cc206b1 /   855 lines   identical to main
+  Sources/GorAVMetalPresenter/core/MetalPresenter.swift card 8's base   5603de2f / 1,526 lines   differs from main (card 9)
+  Sources/GorAVMetalPresenter/core/MetalRenderer.swift  card 8's second  bd41283c / 2,799 lines   differs from main (card 9)
+
+TWO KINDS OF SHA, named in the columns and never as a bare "sha":
+  git_blob        the Git object id (sha1, 40 hex)
+  content_sha256  sha256 of the file's bytes
+Cards in this queue have quoted both and they are not interchangeable: 100d0ddf is a git_blob and
+bf638352 is a content_sha256, and the night's base confusion came from the missing distinction.
+
+captured: 2026-12-12 08:50 +03 by ops
+verification: every file's content_sha256 equals the sha256 of its blob at 5e35bcb1, 4 of 4
