@@ -8,7 +8,9 @@ Columns, and where each one comes from - none of them is typed by hand:
   sent            a packet directory exists for the card (packets/*/<id>/TASK.md)
   returned        returns/<id>/ exists AND tools/check-return-evidence.py exits 0
   second-read     not measured - the bridge holds no second-read record
-  merged          not measured - the bridge cannot see the product tree
+  merged          derived from docs/review/CARD-LANDINGS.tsv: a landing commit whose subject names
+                  the card id. Not typed, not remembered (2446a). `not measured` only when no
+                  landing commit names the card within the scanned window
   in_owner_build  unknown (CI cannot read the owner's home) - .gor-install-state.tsv lives in the
                   owner's own macOS home and the gorci runner cannot read it. Measured, not assumed:
                   run 48970632488 printed `no .gor-install-state.tsv found under /Users/gorci`. The
@@ -24,6 +26,7 @@ busy" cannot be measured here and is not written.
 """
 import os, re, subprocess, sys
 
+LANDED = {}
 QUEUES = [('in2', 'QUEUE-IN2TINCT.md'), ('1ns', 'QUEUE-1NS.md')]
 ROW = re.compile(r'^\|\s*`?((?:in2|1ns)-\d+|gorav-kit-\d+)`?\s*\|')
 
@@ -36,6 +39,21 @@ def packets():
     return out
 
 EVIDENCE_KEYS = re.compile(r'^\s*(toolchain|result|file):')
+
+def landings():
+    """card id -> first landing commit seen, from docs/review/CARD-LANDINGS.tsv."""
+    out = {}
+    path = 'docs/review/CARD-LANDINGS.tsv'
+    if not os.path.exists(path):
+        return out
+    for line in open(path, encoding='utf-8'):
+        if line.startswith('#') or line.startswith('card\t'):
+            continue
+        parts = line.rstrip('\n').split('\t')
+        if len(parts) >= 4 and parts[0] not in out:
+            out[parts[0]] = '%s %s %s' % (parts[1], parts[2], parts[3])
+    return out
+
 
 def returned(cid):
     """Returned states, and what separates them:
@@ -101,6 +119,8 @@ def workers(rows):
 
 def main():
     have_packet = packets()
+    global LANDED
+    LANDED = landings()
     rows = []
     seen = set()
     for lab, path in QUEUES:
@@ -130,7 +150,7 @@ def main():
                 'yes' if cid in have_packet else 'no',
                 returned(cid),
                 'not measured',
-                'not measured',
+                LANDED.get(cid, 'not measured'),
                 "unknown (CI cannot read the owner's home)",
             ])
     def _key(r):

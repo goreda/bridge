@@ -1,0 +1,151 @@
+# Generated 2026-12-12 14:55 +03 by the desk from the GitHub commits API: the last 300 commits of
+# each of goreda/gorav, goreda/instinct, goreda/middots, goreda/kni, goreda/bridge, message subject only.
+# A card id in a landing commit's subject is the derivation of 'merged' (2446a: every landing names its card).
+card	repo	sha	date	subject
+in2-193	goreda/gorav	1adfb5499068	2026-12-11	in2-193 in the product: the saturation reading binds to the display target
+in2-192	goreda/gorav	20bc9c9c4653	2026-12-11	in2-192: ColorStage.swift
+1ns-285	goreda/gorav	f0105838adc3	2026-12-11	HUD peak cells: card 1ns-285 v2, the stock table follows the producer's 1-based guard
+1ns-284	goreda/gorav	3045c76f4b0c	2026-12-11	HUD peak cells: card 1ns-284, the chrome panel stops naming a filter it never measured
+1ns-283	goreda/gorav	2a064b2cd4b1	2026-12-11	HUD peak cells: card 1ns-283, the grain size line prints base size: manual (n/a)
+1ns-228	goreda/gorav	0825974da54c	2026-12-10	LEDGER: record how the 1ns-228 receipt is reproducible from main
+1ns-224	goreda/gorav	50548ec8f4b7	2026-12-10	Merge lane/gorav-lab-162 @ e12c045aee9508a1bb8f2ed683c01113ca49d8eb: four counted round-16
+1ns-225	goreda/gorav	50548ec8f4b7	2026-12-10	Merge lane/gorav-lab-162 @ e12c045aee9508a1bb8f2ed683c01113ca49d8eb: four counted round-16
+1ns-228	goreda/gorav	50548ec8f4b7	2026-12-10	Merge lane/gorav-lab-162 @ e12c045aee9508a1bb8f2ed683c01113ca49d8eb: four counted round-16
+1ns-229	goreda/gorav	50548ec8f4b7	2026-12-10	Merge lane/gorav-lab-162 @ e12c045aee9508a1bb8f2ed683c01113ca49d8eb: four counted round-16
+in2-174	goreda/gorav	5d90e4a7fd7e	2026-12-10	in2-174 and in2-170 v3: subtitle visibility start state and the sub-start read path
+in2-170	goreda/gorav	5d90e4a7fd7e	2026-12-10	in2-174 and in2-170 v3: subtitle visibility start state and the sub-start read path
+in2-140	goreda/gorav	90bc4f180ec7	2026-12-09	in2-140: SeekTarget.resolve in GorAVCore, GorAVEmbeddedSession.seek(bySeconds:), seek-targ
+1ns-164	goreda/gorav	85c9874ba586	2026-12-09	seek-composition-tests: seek landing tag machine and adapter checks (1ns-164)
+1ns-165	goreda/gorav	547c74aee045	2026-12-09	seek-contract-tests: SeekTarget.resolve checks (1ns-165)
+1ns-170	goreda/gorav	7363e15e47df	2026-12-09	cue-output-tests and remote-source-tests: embedded cue decoder checks and yt-dlp process c
+1ns-171	goreda/gorav	7363e15e47df	2026-12-09	cue-output-tests and remote-source-tests: embedded cue decoder checks and yt-dlp process c
+1ns-169	goreda/gorav	b657f077e70c	2026-12-09	observation-tests: PollDiff checks (1ns-169)
+1ns-166	goreda/gorav	f80341bcfead	2026-12-09	open-url-tests: log line, decode path counter and present sampler checks (1ns-166, 1ns-167
+1ns-167	goreda/gorav	f80341bcfead	2026-12-09	open-url-tests: log line, decode path counter and present sampler checks (1ns-166, 1ns-167
+1ns-168	goreda/gorav	f80341bcfead	2026-12-09	open-url-tests: log line, decode path counter and present sampler checks (1ns-166, 1ns-167
+in2-117	goreda/gorav	ee8b37f7717b	2026-12-09	in2-117: add subtitle-sidecar-plan-tests target (D1-D11 refusal rows)
+in2-80	goreda/gorav	4c02afbfd538	2026-12-09	in2-80: SubtitlePlan refuse-before-replace; PlayRes <= 0 treated as unset
+in2-89	goreda/gorav	5eb4274ea555	2026-12-09	in2-89 H1: tolerate trailing space/tab on VTT STYLE and REGION block heads
+in2-114	goreda/gorav	0e8fd75becbd	2026-12-09	in2-114: pin ASS and SRT format-refusal rows
+in2-70	goreda/gorav	22c6185c133c	2026-12-09	in2-70: require Text exactly once in the ASS Events Format line
+in2-68	goreda/gorav	132988d3cef8	2026-12-09	in2-68: strict ASS PlayRes and fontsize parsing; Text must be the last Format field
+in2-67	goreda/gorav	23ffc5c1c903	2026-12-09	in2-67 R1: trim only space and tab after ASS override-tag stripping
+in2-69	goreda/gorav	529336d7a420	2026-12-09	in2-69 + in2-74: refuse an SRT number line directly followed by a timing-shaped line
+in2-74	goreda/gorav	529336d7a420	2026-12-09	in2-69 + in2-74: refuse an SRT number line directly followed by a timing-shaped line
+in2-72	goreda/gorav	a9bc341d0fda	2026-12-09	in2-72: make SRT cue.index a running counter in file order
+in2-82	goreda/gorav	aed169bd1d83	2026-12-09	in2-82: count resampler-consumed frames as input samples in L3SampleConvert
+in2-108	goreda/gorav	a70044ef0276	2026-12-09	in2-108: mark subtitle test failure counters nonisolated(unsafe)
+1ns-74	goreda/gorav	c674775c353f	2026-12-08	docs/BACKLOG-G070.tsv: 1ns-74 evidence was on FFmpeg 8.x not pinned 7.1; G-017d (repro on 
+in2-50	goreda/gorav	9fb8a7216ffd	2026-12-08	docs/BACKLOG-G040.tsv: 5 rows (in2-50 layer_check findings: FAIL=2 upper edge, WARN=3)
+in2-2	goreda/gorav	48ebddcd16cf	2026-12-06	gorav track 3 (dia-20261206-1850): H-0763 in2-2 v2 shader twin (P23, GLSL + MSL) integrate
+in2-3	goreda/gorav	f6b7647d7c45	2026-12-06	gorav track 2 (dia-20261206-1850): H-0758 in2-3 colour math (P11/P12) integrated; seek-lan
+in2-1	goreda/gorav	34caf4db2e35	2026-12-06	gorav track 1 (dia-20261206-1850): H-0764 in2-1 r2 SeekLandingStateMachine integrated
+in2-225	goreda/instinct	d1706a0924cd	2026-12-12	inbox: the workflow scope measured, runner-grep cannot see the install, in2-225 corrected
+1ns-256	goreda/instinct	1bca2e98a59d	2026-12-11	records: live state rewrite after rounds 214-220, the ffprobe step on the delivery tip, th
+in2-41	goreda/instinct	2a6c37260288	2026-12-10	Inbox: bridge round 110 desk note (in2-41, in2-45, in2-17 not on the delivery branch)
+in2-45	goreda/instinct	2a6c37260288	2026-12-10	Inbox: bridge round 110 desk note (in2-41, in2-45, in2-17 not on the delivery branch)
+in2-17	goreda/instinct	2a6c37260288	2026-12-10	Inbox: bridge round 110 desk note (in2-41, in2-45, in2-17 not on the delivery branch)
+in2-166	goreda/instinct	8e46a0b2ae95	2026-12-10	STATE: cards line, in2-166 and 1ns-200 open on the bridge (round 109)
+1ns-200	goreda/instinct	8e46a0b2ae95	2026-12-10	STATE: cards line, in2-166 and 1ns-200 open on the bridge (round 109)
+in2-150	goreda/instinct	4d36ff2c2cd0	2026-12-10	B2 receipt: Codemagic #47 green for gorav 32cac29 (in2-150 r2 embedded subtitles, clock-si
+in2-151	goreda/instinct	b54b75ad9813	2026-12-09	inbox: in2-151 r2 closure detail at 90bc4f18 (landing counters already fill the r2 fields,
+in2-151	goreda/instinct	51b7db4be981	2026-12-09	inbox: in2-151 r2 superseded, nothing lands (team 2 read at gorav 90bc4f18; card closed; H
+in2-140	goreda/instinct	761777e65a8e	2026-12-09	B2 receipt: Codemagic #44 green for gorav 90bc4f18 (in2-140 seek(bySeconds:))
+gorav-kit-01	goreda/bridge	8d430fa7ee07	2026-12-12	gorav-kit-01: t02-t11 into the live kit, second read, then run all eleven
+1ns-201	goreda/bridge	f5e13ca190cc	2026-12-12	1ns-201 accepted: the cover path follows the tracked crop window, host 16/16
+1ns-311	goreda/bridge	a7bff1cd7cf4	2026-12-12	1ns-311-314: croupier rows for the four cards cut today
+1ns-311	goreda/bridge	28fa4a5e28a6	2026-12-12	1ns-311: errata - the floor is in the owner's build, so the cut does not pass through it
+1ns-314	goreda/bridge	ca1fc559d2df	2026-12-12	1ns-314: with the HUD open, the photon toggle does nothing
+1ns-313	goreda/bridge	e79b2a9d049b	2026-12-12	1ns-313: the pinned queue next to piece 4675 never receives its request
+1ns-312	goreda/bridge	1b60f9139ddd	2026-12-12	1ns-312: the magnet window's three defects, each with its own measurement
+1ns-311	goreda/bridge	6dc32f7f5d61	2026-12-12	1ns-311: the crop decision has no geometry input, so no rect can change it
+1ns-310	goreda/bridge	16cda323a938	2026-12-12	1ns-310: the HUD reference suite's eight red checks, with the four defects named and order
+in2-223	goreda/bridge	36fcb7ce4e9b	2026-12-12	2445r: 2440 item 1 is withdrawn - the publication line is back and in2-223 stands
+in2-223	goreda/bridge	4af073d446cf	2026-12-12	d8ed7f6f in2 desk: card in2-223 (a user default exists in the lua, not in the runtime)
+in2-222	goreda/bridge	d70699ae29b1	2026-12-12	2de2c25a in2 desk: card in2-222 (zero and nil are two different answers), and the fourth g
+in2-221	goreda/bridge	73321d9846ce	2026-12-12	3df8edff in2 desk: card in2-221 (the grain pipe, not the grain number)
+in2-220	goreda/bridge	d067357ed50a	2026-12-12	in2 desk: adopt the recut's third commit (in2-220, the witness card)
+in2-219	goreda/bridge	724aa3c3c068	2026-12-12	in2 desk: card in2-219 (the presenter can read the pixel aspect, framing unchanged), NOT_R
+in2-217	goreda/bridge	ca0ab33dc243	2026-12-12	in2 desk: card in2-217 (display size from the pixel aspect, unknown aspect is an absence),
+in2-216	goreda/bridge	5637f13db5e9	2026-12-12	in2 desk: card in2-216 (the file that declares IdleState carries that name), red-first ren
+in2-215	goreda/bridge	d7c273edba35	2026-12-12	in2 desk: card in2-215 (hud golden derivation parsed, source not carried is an answer), NO
+in2-214	goreda/bridge	b96675c7701f	2026-12-12	in2 desk: card in2-214 (music-mode reads the published track surface; publishes, does not 
+in2-213	goreda/bridge	4ad25984e587	2026-12-12	in2 desk: card in2-213 (avsync goldens get one home, an unreadable fixture is a refusal no
+in2-212	goreda/bridge	a82fb859f8cb	2026-12-12	in2 desk: card in2-212 (clock-scenario path has one home, stale header is a predicate), NO
+in2-211	goreda/bridge	ccb8af2fb5ac	2026-12-12	in2 desk: card in2-211 (overlay seam decision plus its reachability), and in2-210's canImp
+in2-210	goreda/bridge	ccb8af2fb5ac	2026-12-12	in2 desk: card in2-211 (overlay seam decision plus its reachability), and in2-210's canImp
+in2-210	goreda/bridge	e378eb00a612	2026-12-12	in2 desk: card in2-210 (a sink check is green only when its body compiled), Linux verdict 
+in2-209	goreda/bridge	18038998539d	2026-12-12	in2 desk: card in2-209 (release proof minted only from the full conjunction), plus rule 70
+in2-205	goreda/bridge	ca52a5bc7fce	2026-12-12	in2 desk: in2-205's anchor expiry is the hunk shift, not the file's growth (:810, not :879
+in2-208	goreda/bridge	30ff1140d64e	2026-12-12	in2 desk: card in2-208 (typed seek-fixture resolution, a clean checkout gets a named refus
+in2-205	goreda/bridge	68dfea2d5f1a	2026-12-12	in2 desk: in2-205 carries the shipped PlaybackCore and its shipped anchors, with the ancho
+in2-207	goreda/bridge	3162c4a4198f	2026-12-12	in2 desk: card in2-207 (video-params as five typed keys, absent keys absent, unspecified s
+in2-206	goreda/bridge	d0e0a006db8e	2026-12-12	in2 desk: card in2-206 (display size from coded size and pixel aspect, unknown aspect an a
+in2-205	goreda/bridge	0ef0a8a1ac3e	2026-12-12	in2 desk: card in2-205 (decoder drop count is a named absence, pump counters stay distinct
+in2-204	goreda/bridge	02035bed182d	2026-12-12	in2 desk: card in2-204 (out-of-band grain scene values refused by name), Linux only, no ma
+in2-203	goreda/bridge	52e1673aa9e6	2026-12-12	in2 desk: card in2-203 (a stereo admission non-match names its field), verdict desk-measur
+in2-202	goreda/bridge	cfc3f542b98e	2026-12-12	in2 desk: card in2-202 (a refused video-geometry input names its field), Linux only, no ma
+in2-201	goreda/bridge	4ceb99a69b9d	2026-12-12	in2 desk: card in2-201 (presented frame size with a named absence for its three situations
+in2-199	goreda/bridge	886858fc2d94	2026-12-12	in2 desk: card in2-199 (launch cache cluster rendered from the policy, read back fail-clos
+in2-200	goreda/bridge	033266f02e10	2026-12-12	in2 desk: card in2-200 (one aspect plan for three rows, impossible fit refused), Linux par
+in2-198	goreda/bridge	ea1946efdf60	2026-12-12	in2 desk: card in2-198 (three drop rows, one typed monotonic reading), with its acceptance
+1ns-267	goreda/bridge	ddc3751e50d7	2026-12-12	1ns desk: ops result for 1ns-267 to 1ns-270 (four cards, four counts, all as expected) and
+1ns-270	goreda/bridge	ddc3751e50d7	2026-12-12	1ns desk: ops result for 1ns-267 to 1ns-270 (four cards, four counts, all as expected) and
+1ns-306	goreda/bridge	99f861f93d8f	2026-12-12	bridge 377: 1ns-306 the playback core's replace path, with stubs and tests
+1ns-305	goreda/bridge	ae49739fe06b	2026-12-12	bridge 375: 1ns-305 the remembered answer survives a reload
+1ns-303	goreda/bridge	d3ff1a1be128	2026-12-12	bridge 372: 1ns-303 the discovery answer is kept and used
+1ns-302	goreda/bridge	8d3a8d8696d5	2026-12-12	bridge 371: 1ns-302 no sidecar and an unreadable directory are not the same fact
+1ns-301	goreda/bridge	e3e476fdb11f	2026-12-12	bridge 370: 1ns-301 counters that could never fire move to the producer
+1ns-300	goreda/bridge	71f73a6451cd	2026-12-12	bridge 369: 1ns-300 five nil returns and a calm frame share one answer
+1ns-299	goreda/bridge	5ed7d418c5c7	2026-12-12	bridge 368: 1ns-299 empty cues and a broken stream are not the same answer
+1ns-298	goreda/bridge	2ad1bb081e96	2026-12-12	bridge 367: 1ns-298 abstain no longer votes, uncertainty is not squared
+1ns-297	goreda/bridge	2942f290144f	2026-12-12	bridge 366: 1ns-297 card (crop detector nil + poller "no bar") + queue/backlog status
+1ns-296	goreda/bridge	531242254c8b	2026-12-12	365: 1ns-296, the live-control hold becomes a turn rather than a sentence
+1ns-295	goreda/bridge	66e5c52ef1ab	2026-12-12	364: 1ns-295, the picture rect reports its seven rules apart, and the enum scanner reads l
+1ns-294	goreda/bridge	47aedc3ccd3a	2026-12-12	362: the 1ns-294 packet, and the R09-VERIFY emission with its derivation
+1ns-293	goreda/bridge	30507954449f	2026-12-12	359: 1ns-293 card and packet, and the enum print reads every name on a combined case line
+1ns-292	goreda/bridge	01dd03838564	2026-12-12	357: 1ns-292 card and packet, the interval's unreachable case recorded as unreachable
+1ns-291	goreda/bridge	341caca0b768	2026-12-12	356: 1ns-291 card and packet, and the enum checker reads every name on a combined case lin
+1ns-290	goreda/bridge	b05a89ae30ea	2026-12-12	353: 1ns-290, HeatComparison's single invalidWorkload becomes ten named workload faults
+1ns-289	goreda/bridge	5cfd2bc4db5b	2026-12-12	350: 1ns-289, the host transform's six-fault nil becomes three named refusals
+1ns-288	goreda/bridge	fb2c93834b47	2026-12-12	349: 1ns-288, the rejection names the fields that fell
+1ns-287	goreda/bridge	372c54791c14	2026-12-12	348: 1ns-287, three named scale refusals instead of one nil
+1ns-233	goreda/bridge	6fdb38c37fb1	2026-12-12	347: the 1ns-233 v2 cut, and 234v2's S10 correction
+1ns-234	goreda/bridge	30fae4e1c67d	2026-12-11	345: the 1ns-234 v2 packet, the subtitle position and its refusal
+1ns-286	goreda/bridge	41fe277fe56c	2026-12-11	344: the 1ns-286 packet, the cue window and its refusal
+in2-13	goreda/bridge	2ba33e64e678	2026-12-11	Dispatch 330: the in2-13 triage
+1ns-284	goreda/bridge	d31a6a7311b6	2026-12-11	round 325: card 1ns-284 (chrome panel names only a measured filter), rebased onto round 32
+1ns-283	goreda/bridge	94a685d81a69	2026-12-11	round 324: card 1ns-283 (grain cells), plus the 283 delivery row
+1ns-282	goreda/bridge	d1d437765b66	2026-12-11	round 323: card 1ns-282 (HUD peak cells), plus the 281/282 delivery rows
+1ns-281	goreda/bridge	3800a886b99f	2026-12-11	round 321b: 1ns-281 corrected and closed, the first card whose acceptance is a product cal
+1ns-281	goreda/bridge	bf5982b9ff70	2026-12-11	round 321: 1ns-281 the first call-site card, HUD peak prints n/a instead of 0, rule 50
+1ns-280	goreda/bridge	af4aff1a5024	2026-12-11	round 320: 1ns-280 idle-active cut with its implementation, 279's symbol absence corrected
+1ns-279	goreda/bridge	609f9b37e82c	2026-12-11	round 319: 1ns-279 hardware decode current cut with its implementation, rule 48
+1ns-278	goreda/bridge	13ec3f2de00e	2026-12-11	round 318: 1ns-278 absence cut with its implementation, and rule 46b applied to every chec
+1ns-277	goreda/bridge	3ec65313bfd8	2026-12-11	round 317: 1ns-277 entry form fixed to @main, rule 47 with the recipe conformance check, r
+1ns-277	goreda/bridge	2b258d84a83b	2026-12-11	round 316: 1ns-277 surface value shape cut with its implementation, and rule 46's checker 
+1ns-276	goreda/bridge	b5dd459fc19e	2026-12-11	round 315b: 1ns-276 reader transform parameter unlabelled to match effectiveVideoRect, rul
+1ns-276	goreda/bridge	c1cd49261d2f	2026-12-11	round 315: 1ns-276 presented rect cut with its implementation, rule 45, rank 14 consumed
+1ns-275	goreda/bridge	44f238fcd54b	2026-12-11	round 313b: 1ns-275 closed run-proven, the desk's two counts recorded and rule 43 added
+1ns-275	goreda/bridge	dedfff87372f	2026-12-11	round 313: 1ns-275 presented size cut with its implementation, ranks 8 and 9 merged as one
+1ns-274	goreda/bridge	a0e3557a13e8	2026-12-11	round 312b: 1ns-274 closed run-proven, and the desk's own count corrected in the record
+1ns-274	goreda/bridge	c86d70968da6	2026-12-11	round 312: 1ns-274 pace anchor cut with its implementation, and rule 42 corrected to what 
+1ns-273	goreda/bridge	9bfd46e8d85c	2026-12-11	round 311b: 1ns-273 closed run-proven, the run recipe corrected in the packet, and rule 42
+1ns-273	goreda/bridge	6268b7c68d85	2026-12-11	round 311: 1ns-273 PROP-eof-reached cut with its implementation carried
+1ns-263	goreda/bridge	dac24cc0ef60	2026-12-11	round 275: the 1ns-263-v2 window-scale return with its desk note and ledger row, and the i
+1ns-263	goreda/bridge	429d4cdb40db	2026-12-11	bridge round 274: 1ns-263 v2 cut as the G1269 answer, with the desk's answer recorded besi
+1ns-263	goreda/bridge	3d027a008ce4	2026-12-11	bridge round 272: 1ns-263 cut with its packet, plan file, runner and absence checks
+1ns-262	goreda/bridge	5f240d100d78	2026-12-11	bridge round 271: the 1ns-262 run result recorded on the return, and the desk note rewritt
+1ns-262	goreda/bridge	f872a037c428	2026-12-11	bridge round 270: the 1ns-262 return mirrored with its ledger row
+1ns-262	goreda/bridge	ca4af692a215	2026-12-11	bridge round 269: 1ns-262 cut with its packet, runner and absence checks
+1ns-261	goreda/bridge	ac691b71ae43	2026-12-11	bridge round 268: the 1ns-261 run result recorded on the return, and the desk note rewritt
+1ns-261	goreda/bridge	15cfd39da231	2026-12-11	bridge round 267: the 1ns-261 return mirrored with its ledger row, four minutes after the 
+1ns-260	goreda/bridge	a0c04080c219	2026-12-11	bridge round 266: the 1ns-260 run result recorded on the return, and the desk note rewritt
+1ns-261	goreda/bridge	f73c83ab77e0	2026-12-11	bridge round 265: 1ns-261 PROP-seeking cut and issued the same round, applied on top of ro
+1ns-260	goreda/bridge	b6ac23a9c2e2	2026-12-11	bridge round 264: the 1ns-260 return landed as files with its ledger row, and the mirror r
+1ns-260	goreda/bridge	8e80f03a62a6	2026-12-11	bridge round 263: the first cut M1 card, 1ns-260 PROP-speed, with its packet, pinned sourc
+1ns-252	goreda/bridge	4b00aa20c080	2026-12-11	desk round 239: 1ns-252 v5 closed run-proven, both numbers and the scope beside them
+1ns-252	goreda/bridge	73a99ceaac1e	2026-12-11	desk round 238: 1ns-252 v5 landed, and the select check is S3 not S5
+1ns-259	goreda/bridge	f39d1ac65e14	2026-12-11	desk round 236: the manifest correction re-cut on f3290b0, and 1ns-259 closed run-proven
+1ns-259	goreda/bridge	f3290b0bad4d	2026-12-11	desk round 234: 1ns-259 returned and mirrored, and the G1263 answer
+1ns-259	goreda/bridge	1f8c31c26cca	2026-12-11	desk round 233: LAUNCH-pause dropped by evidence, and 1ns-259 cut
