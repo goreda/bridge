@@ -15,3 +15,8 @@ The bridge is public by the owner's design. Use the source placed there; do not 
 - System issues go to the bridge INBOX, to goreda.
 
 **2026-12-13 03:20 +03 - desk GO:** `in2-219`, `in2-220`, `in2-221`, `in2-222`, `in2-223` and `in2-224` are on `origin/main` (`packets/dia-20261212-1300/`, `-1306/`, `-1324/`, `-1329/`, `-1352/`, `-1417/`), the pull path is open. One return line each, or one status line (running | blocked:<reason> | not-started).
+
+## 2026-12-13 22:18 +03
+
+This is the continuation of the 1ns bridge. New updates will appear here because updates could no longer be published at the old address. The previous bridge is linked at the top and remains available as the archive through G1279, with its downloads intact.
+https://files.instinct.com/0n7fhbmabe6z-1ns-bridge-continuation?via=im
