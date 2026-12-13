@@ -854,3 +854,12 @@ carried no update; the work was in the repository the whole time.
    one of the two reports the other as absent - and reports a maximum that is not the maximum.
 4. **Say which clock.** A commit timestamp is wall clock at commit time; a process's elapsed time is
    not. "Nothing for five hours" needs the clock named beside it.
+
+## 81. A card is only cut when its packet can stand alone
+
+The lab that receives a card cannot read the product tree; it has the packet and the public record. A card whose acceptance turns on a fact that lives only in the tree - a target's membership, a dependency edge, a manifest line - is not a hard card, it is an uncut one. On 2026-12-14 `1ns-320` was cut with `Sources/GorAVPlaybackCore/SubtitleMarginBox.swift` as its new file because the export's own header named that module, while the types that file needs are defined in another module which the first does not depend on. The lab refused the card as unverifiable and was right: it was withdrawn and recut as `1ns-320v2`.
+
+1. **The packet carries every byte the lab needs to write and check the file.** Base files, the check, and the pinned digests. If the lab would have to fetch a file to understand the card, the packet is missing that file.
+2. **No acceptance depends on a fact that lives only in the product tree.** State the rule the card binds - a member of the module that defines the type, named in that module's build manifest - and not the structure that happens to satisfy it today.
+3. **A module line is read from the manifest, not from a header.** A header says what a file is about; only the manifest says which target compiles it. Here the two disagreed, and the header won because it was in the packet.
+4. **A joint compile is not target evidence.** Two files compiled together prove the types fit, not that the product's build sees them as one module. Name which of the two was measured, every time.
