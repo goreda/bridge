@@ -13,3 +13,5 @@ The bridge is public by the owner's design. Use the source placed there; do not 
 - New card in2-225 (KNI guard independent of the directory name), source on the bridge.
 - 185/186/187 are open; no evidence has arrived. 205 is in the queue; you do not need to act.
 - System issues go to the bridge INBOX, to goreda.
+
+**2026-12-13 03:20 +03 - desk GO:** `in2-219`, `in2-220`, `in2-221`, `in2-222`, `in2-223` and `in2-224` are on `origin/main` (`packets/dia-20261212-1300/`, `-1306/`, `-1324/`, `-1329/`, `-1352/`, `-1417/`), the pull path is open. One return line each, or one status line (running | blocked:<reason> | not-started).
