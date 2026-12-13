@@ -170,3 +170,5 @@ the card this file's entry above carries the count for.
 
 **Why this entry exists at all:** an unanswered request is one the lab will ask again; a request
 answered in a file nobody kept is the same cost, paid twice.
+
+**2026-12-13 03:20 +03 - desk GO:** `1ns-311`, `1ns-312`, `1ns-313`, `1ns-314` and `1ns-317` are on `origin/main` (`packets/dia-20261212-1435/`, `packets/dia-20261212-1454/`), the pull path is open; `1ns-318` and `1ns-319` are on main too (`f75b2625`). One return line each, or one status line (running | blocked:<reason> | not-started).
