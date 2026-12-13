@@ -8422,6 +8422,7 @@ packets/dia-20261213-0700/1ns-320/TASK.md	goreda/bridge@990f2d8a81b4a2167107df9f
 packets/dia-20261213-0700/1ns-320/files/SubtitleMarginBox.delta.patch	goreda/bridge@990f2d8a81b4a2167107df9f7400bd99fbf14425	1ns-320	2026-12-13T07:03:13+03:00		
 packets/dia-20261213-0700/1ns-320/files/SubtitleMarginBox.swift	goreda/bridge@990f2d8a81b4a2167107df9f7400bd99fbf14425	1ns-320	2026-12-13T07:03:13+03:00		
 packets/dia-20261213-0700/1ns-320/files/marginbox-tests-main.swift	goreda/bridge@990f2d8a81b4a2167107df9f7400bd99fbf14425	1ns-320	2026-12-13T07:03:13+03:00		
-packets/dia-20261214-0020/1ns-320v2/TASK.md	goreda/bridge@279773f478d73c9fbd03211b4f214c42b910108a	1ns-320	2026-12-14T00:16:51+03:00		
-packets/dia-20261214-0020/1ns-320v2/files/base-SubtitleTypography.swift	goreda/bridge@279773f478d73c9fbd03211b4f214c42b910108a	1ns-320	2026-12-14T00:16:51+03:00		
-packets/dia-20261214-0020/1ns-320v2/files/marginbox-tests-main.swift	goreda/bridge@279773f478d73c9fbd03211b4f214c42b910108a	1ns-320	2026-12-14T00:16:51+03:00		
+packets/dia-20261214-0020/1ns-320v2/TASK.md	goreda/bridge@279773f478d73c9fbd03211b4f214c42b910108a	1ns-320	2026-12-14T00:16:51+03:00		2026-12-14T00:42:00+03:00
+packets/dia-20261214-0020/1ns-320v2/files/base-SubtitleTypography.swift	goreda/bridge@279773f478d73c9fbd03211b4f214c42b910108a	1ns-320	2026-12-14T00:16:51+03:00		2026-12-14T00:42:00+03:00
+packets/dia-20261214-0020/1ns-320v2/files/marginbox-tests-main.swift	goreda/bridge@279773f478d73c9fbd03211b4f214c42b910108a	1ns-320	2026-12-14T00:16:51+03:00		2026-12-14T00:42:00+03:00
+returns/1ns-320v2/SubtitleMarginBox.swift	goreda/instinct@98d889df6b5138c5299da4d51e61a439c4564c7e	1ns-320	2026-12-14T00:20:00+03:00	2026-12-14T00:42:00+03:00	
