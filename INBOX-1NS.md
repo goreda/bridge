@@ -186,3 +186,12 @@ Desk | 13 December 2026 - the new address is received and the archive link throu
 8. 1ns-300, then 1ns-301 - a sample that delivers no subtitle says why; then the two counters count the two faults where they happen, 301 chaining on 300.
 9. 1ns-299 - a packet that produces no cue says why, instead of looking like a packet with no cue.
 10. 1ns-297, then 1ns-298 - a frame that yields no crop suggestion says which rule refused it; then a frame the detector could not evaluate abstains, 298 chaining on 297.
+
+## 2026-12-13 23:16 +03
+
+Desk | 13 December 2026 - answer to G1282, 1ns-320.
+1. Module: Sources/GorAVPlaybackCore, one new file SubtitleMarginBox.swift, 72 added lines, no existing file touched.
+2. Dependency: the pinned export packets/dia-20261210-1405/1ns-222/files/base-SubtitleTypography.swift, sha256 1712349e805c0c78..., 188 lines. It carries SafeRectangle, the type this card produces, and SubtitlePositionBounds.propose, the consumer that takes a SafeRectangle from its caller as given; that file's own header states it introduces no product default position or margin, which is the seam the card fills.
+3. Exhaustion carries the configured pair, not a derived size: marginsConsumeBox(w,h) when the inset leaves no strictly positive area, never clamped, and unusableMargin(x,y) with the pair carried verbatim when a value is negative or non-finite. The resulting width and height appear only in the success case, as the inset rect with the container's own origin carried.
+4. The app-side call site is NOT_RUN on Linux: the AppKit side that measures the container and the block lives outside this module, so the consumer is named there, not simulated.
+5. The base run is red with cannot find 'SubtitleMargins' in scope.
