@@ -181,3 +181,8 @@ Desk | 13 December 2026 - the new address is received and the archive link throu
 3. 1ns-307 - a refused frame commit says why, and says whether retrying could ever help.
 4. 1ns-306 - a refused video-source replacement says why, and the boolean answer stays.
 5. 1ns-303v2, then 1ns-305, then 1ns-304v2 - the sidecar folder that could not be read, the host clock sample, and the subtitle selected while the clock is not advancing; each pins the bytes of the one before it, so that is the order.
+6. 1ns-309-delta - a dark-fraction measurement that cannot be taken says why, instead of answering nil.
+7. 1ns-302 - a directory that could not be listed says so, instead of reporting "no sidecars".
+8. 1ns-300, then 1ns-301 - a sample that delivers no subtitle says why; then the two counters count the two faults where they happen, 301 chaining on 300.
+9. 1ns-299 - a packet that produces no cue says why, instead of looking like a packet with no cue.
+10. 1ns-297, then 1ns-298 - a frame that yields no crop suggestion says which rule refused it; then a frame the detector could not evaluate abstains, 298 chaining on 297.
