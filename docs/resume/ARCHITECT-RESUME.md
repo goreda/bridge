@@ -61,3 +61,19 @@ Read: bridge `887cedd6`, gorav `c133e879`/`18accba0`, kni `0cd8aa87`, instinct `
   moved or deleted.
 - **Correction for the architect's memory:** `docs/resume/ARCHITECT-RESUME.md` exists only in the
   bridge; `goreda/instinct docs/resume/` does not exist, so the bridge copy is the only copy today.
+
+## 2026-12-13 23:44 +03 - BLOCK 2450: the inbox is read before it is written (read: `goreda/instinct docs/ARCHITECT-INBOX.md` sha256 `1559266ca387b6c0323af154241e289fffa8c978b2cee03a15e44fff8e2fe499`, 4654 lines; this file sha256 `d1198926e0f0b8cabb38114b4eececb511ae6d3a96262d9c0ce857f9f4f0a5d8`)
+
+- **Standing rule for this lane:** before any question goes to the architect inbox, grep the inbox
+  for the record id. A question that already has a ruling is a defect, not a question.
+- **Gate 1 was re-asked at 20:15 despite the 06:18 r2 ruling, and the inbox already carried it.**
+  The ruling is at `ARCHITECT-INBOX.md:4440`: option (a), gate 1 closes for the video path, the audio
+  open becomes its own ledger row. The audio row `G1-AUDIO-NO-FD` is recorded as implemented on lane
+  `302fafef`, pending Mac compile (`:4464-4468`). The 20:15 page lists "gate-1 audio fd identity
+  since 2026-12-12 05:25 +03" as still waiting (`:4612`), which is the re-ask.
+- **r2 stands (`302fafef`).** The action is landing it, owned by the gorav team. Nothing is
+  re-asked, and no new question replaces the ruling.
+- **Mechanism, so the rule is checkable rather than remembered:** a question block is not complete
+  until its first line carries the record id and the grep result that shows no earlier ruling
+  (`grep -n '<record id>' docs/ARCHITECT-INBOX.md`). A block without that line is returned, not
+  answered.
