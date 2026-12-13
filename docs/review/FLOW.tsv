@@ -1,6 +1,6 @@
-# cards cut=551 packets=568 queued=69  accepted returns (returns/ path only)=0
+# cards cut=552 packets=569 queued=69  accepted returns (returns/ path only)=0
 # run evidence: measured 23 (lab-fail-measured 13 + lab-pass-measured 10) + never-run-with-expectation 10 + ran-no-count 1
-# the cut artifact is the packet directory: 568 distinct dirs, 543 of them card ids -
+# the cut artifact is the packet directory: 569 distinct dirs, 544 of them card ids -
 # the row count above is the card count, and the two were never the same number
 id	lab	cut	sent	returned	second-read	merged	in_owner_build	queued	dispatched	evidence
 1ns-001a	1ns	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no	2026-12-12T08:43:38+03:00	not measured
@@ -325,8 +325,9 @@ id	lab	cut	sent	returned	second-read	merged	in_owner_build	queued	dispatched	evi
 1ns-313	1ns	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no	2026-12-12T14:34:35+03:00	not measured
 1ns-314	1ns	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no	2026-12-12T14:34:35+03:00	not measured
 1ns-317	1ns	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no	2026-12-12T14:55:39+03:00	not measured
-1ns-318	1ns	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no	not dispatched	not measured
-1ns-319	1ns	2026-12-13	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no	not dispatched	not measured
+1ns-318	1ns	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no	2026-12-13T02:31:13+03:00	not measured
+1ns-319	1ns	2026-12-13	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no	2026-12-13T02:33:10+03:00	not measured
+1ns-320	1ns	2026-12-13	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no	not dispatched	not measured
 gorav-kit-01	gorav-kit-01	2026-12-12	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	yes	2026-12-12T15:02:13+03:00	not measured
 in2-1r3	in2	2026-12-07	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no	2026-12-07T14:55:41+03:00	not measured
 in2-9r2	in2	2026-12-07	yes	no	not measured	not measured	unknown (CI cannot read the owner's home)	no	2026-12-07T14:55:41+03:00	not measured
