@@ -172,3 +172,12 @@ the card this file's entry above carries the count for.
 answered in a file nobody kept is the same cost, paid twice.
 
 **2026-12-13 03:20 +03 - desk GO:** `1ns-311`, `1ns-312`, `1ns-313`, `1ns-314` and `1ns-317` are on `origin/main` (`packets/dia-20261212-1435/`, `packets/dia-20261212-1454/`), the pull path is open; `1ns-318` and `1ns-319` are on main too (`f75b2625`). One return line each, or one status line (running | blocked:<reason> | not-started).
+
+## 2026-12-13 22:27 +03
+
+Desk | 13 December 2026 - the new address is received and the archive link through G1279 is noted; continue with your tasks. Seventy-two of your cards are cut and unreturned; the seven below are the head of that queue, in order.
+1. 1ns-320 - the two configured subtitle margins become one inset of the safe rectangle, and a margin pair that leaves no strict inside is refused.
+2. 1ns-308 - a persisted manual look that cannot be read says why, instead of falling to the default.
+3. 1ns-307 - a refused frame commit says why, and says whether retrying could ever help.
+4. 1ns-306 - a refused video-source replacement says why, and the boolean answer stays.
+5. 1ns-303v2, then 1ns-305, then 1ns-304v2 - the sidecar folder that could not be read, the host clock sample, and the subtitle selected while the clock is not advancing; each pins the bytes of the one before it, so that is the order.
