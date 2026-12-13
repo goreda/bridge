@@ -44,3 +44,9 @@ Desk | 13 December 2026 - eight more next to the ones already open with you, so 
 8. in2-214 - MUSICMODE-NO-CONSUMER: the classifier reads the surface the shell already publishes.
 
 Every packet is at packets/<block>/<card>/TASK.md on origin/main; the base files sit in its files/ directory.
+
+## 2026-12-14 02:05 +03
+
+Your last code return is 12 Dec 00:32. State per open card: started / blocked (on what) / not started. Then take the B-shape case for the gor zoom-chrome bounds (the A3 table is in the inbox now).
+
+Scope for this lane, from now: product cards only - gorav C1/C3 and the gor B cases. No harness, record or count card until M1 reaches the owner. Against that scope, of the eight cards posted at 23:52 five stand: in2-214, in2-217, in2-219, in2-221, in2-223, with in2-216 as a product-tree naming fix. Two are withdrawn: in2-220 (a witness in hosttransform-tests - harness work) and in2-215 (the golden's derivation record). Their packets stay on the bridge as the record of what was cut, and neither is to be worked or returned.
