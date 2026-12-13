@@ -1915,3 +1915,15 @@ delivery tip; how it reaches his build is the vendor refresh, and that is not th
 **Page:** 1ns `G1279` (10 open REQUEST) and in2 `H-0978` (0 open REQUEST), unchanged through the night; the in2 page failed to load on three separate 5-minute rounds and came back unchanged each time, and the direct-HTTP payload route is dead (401 on a fresh lease), so reads are measured in the browser DOM.
 
 **waiting on:** the push the desk cannot make - `1ns-318` and `1ns-319` are patches on `desk/flow-549`, not on `origin/main`.
+
+## Round 388 (2026-12-13 07:02): card 320 cut - the configured margin gets a seam, and the ranks that are held are named
+
+**Cut: `1ns-320`** (`BACKLOG-1NS` rank 5, `CONF-global-sub-margin-x` 100 + `CONF-global-sub-margin-y` 5, one card because the two rows land in one margin function), packet `packets/dia-20261213-0700/` - a new file `Sources/GorAVPlaybackCore/SubtitleMarginBox.swift`, 72 added lines, base `packets/dia-20261210-1405/1ns-222/files/base-SubtitleTypography.swift` sha256 `1712349e805c0c78...`, 188 lines. **Run before the cut** (rule 64): `ALL_CHECKS_PASS n=14`, rc 0; base red with `cannot find 'SubtitleMargins' in scope`.
+
+**Why rank 5 and not rank 4:** rank 4 (`CONF-global-sub-spacing`) hangs on the same typography export and that file has no letter-spacing field, so it is held for the same reason as ranks 2 and 3. The margin rows do not need a new style field: the safe rectangle is already the consumer, so the margin has a seam to land on.
+
+**319 landed before this cut:** `origin/main` is `f75b2625` and carries `1ns-318` (`85422053`) and `1ns-319` (`c0c8738e`); this round's base is that tree, not the desk's branch.
+
+**in2 still needs no cut:** the lane is cut to `in2-224`, six of those `cut` and unreturned, three `open`.
+
+**waiting on:** the push. `1ns-320` is a patch on `desk/round388`, not on `origin/main`.
