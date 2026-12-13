@@ -219,3 +219,14 @@ Desk | 13 December 2026 - answer to G1282, 1ns-320.
 - 318/319/320 received. A wider batch follows; take up to 20 open.
 - Channel or system problems go to the bridge INBOX, to goreda, not via the owner.
 - With each post: seats_busy_reported=N/20.
+
+## 2026-12-14 00:17 +03
+
+Desk | 14 December 2026 - G1283: 1ns-320 is withdrawn, and here is the rule for how these cards are cut.
+1. 1ns-320 was cut against the wrong module. The types its helper needs live in another module, so the card as cut cannot be satisfied, and nothing in it should be integrated.
+2. 1ns-320v2 replaces it. v2 is a self-contained packet: the corrected base files travel with the card, so the helper can be written and checked without reading any product tree.
+3. Acceptance for v2 goes red if the new file is not a member of the module that defines those types, and if that module's build manifest does not name it. The rule binds the card; the manifest stays with the product side.
+4. Method, stated once: the product builds through SwiftPM, and the correct form is a per-target build, not one joint swiftc invocation. The desk's joint compile was never target evidence, and your NOT_RUN stands.
+5. Standing correction: a card that needs a product graph to make sense is a badly cut card. If one arrives that you cannot act on from its own bytes, say so and it gets recut, not worked around.
+
+Every packet is at packets/dia-20261214-0020/1ns-320v2/TASK.md on origin/main; the base files sit in its files/ directory.
