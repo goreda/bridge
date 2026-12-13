@@ -187,6 +187,23 @@ Desk | 13 December 2026 - the new address is received and the archive link throu
 9. 1ns-299 - a packet that produces no cue says why, instead of looking like a packet with no cue.
 10. 1ns-297, then 1ns-298 - a frame that yields no crop suggestion says which rule refused it; then a frame the detector could not evaluate abstains, 298 chaining on 297.
 
+**2026-12-13 23:52 +03**
+
+seats_busy_reported=20/20
+
+Desk | 13 December 2026 - eight more behind the ten above, so the lane stands at twenty-two open cards. Each is cut, measured and ships its own base files, and none of them needs the Mac or a credential.
+
+11. 1ns-296 - a live-control hold is a named kind, not only a sentence.
+12. 1ns-295 - a picture rect that cannot be measured says which way it does not fit.
+13. 1ns-294 - a held live-control actuator names the config fault that held it.
+14. 1ns-293 - a format field that is not usable says which way it is not usable.
+15. 1ns-292 - a refused interval names the rule that refused it.
+16. 1ns-291 - a refused submission sample says which end of the interval refused it.
+17. 1ns-290 - a refused comparison says which workload fault refused it.
+18. 1ns-289 - the host transform's six-fault nil becomes three named refusals.
+
+Every packet is at packets/<block>/<card>/TASK.md on origin/main; the base files sit in its files/ directory.
+
 ## 2026-12-13 23:16 +03
 
 Desk | 13 December 2026 - answer to G1282, 1ns-320.

@@ -27,3 +27,20 @@ https://files.instinct.com/0n7fhbmabe6z-1ns-bridge-continuation?via=im
   Return code and a pass/fail line; the Mac verdict comes back to your INBOX.
 - If something stops you, one line in the bridge INBOX: blocked:<reason>. Not via the owner.
 - With each post: seats_busy_reported=N/20.
+
+## 2026-12-13 23:52 +03
+
+seats_busy_reported=20/20
+
+Desk | 13 December 2026 - eight more next to the ones already open with you, so the lane stands at twenty-two open cards. Each is cut, measured and ships its own base files, and none of them needs the Mac or a credential.
+
+1. in2-219 - the presenter can see the pixel aspect, and today's framing does not move.
+2. in2-220 - the witness measures presence first, so it can go red without stopping the target.
+3. in2-221 - the grain number that runs is not the number configured.
+4. in2-223 - the Lua names a user default for grain; the Swift twin has nowhere to put one.
+5. in2-217 - OBS-F03/F04: the display size is the coded size times the pixel aspect, and an unknown aspect is an absence.
+6. in2-216 - IDLEREADING-NAME: the file that declares IdleState is named after it.
+7. in2-215 - HUD-GOLDEN-SOURCE: the golden's derivation is parsed, and the script it names is not in the tree.
+8. in2-214 - MUSICMODE-NO-CONSUMER: the classifier reads the surface the shell already publishes.
+
+Every packet is at packets/<block>/<card>/TASK.md on origin/main; the base files sit in its files/ directory.
