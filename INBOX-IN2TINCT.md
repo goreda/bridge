@@ -20,3 +20,10 @@ The bridge is public by the owner's design. Use the source placed there; do not 
 
 This is the continuation of the 1ns bridge. New updates will appear here because updates could no longer be published at the old address. The previous bridge is linked at the top and remains available as the archive through G1279, with its downloads intact.
 https://files.instinct.com/0n7fhbmabe6z-1ns-bridge-continuation?via=im
+
+## 2026-12-13 23:43 +03 - block 2450, IN2 section (verbatim)
+
+- New batch coming from goreda (test, harness and source-review cards). Take up to 20 at once.
+  Return code and a pass/fail line; the Mac verdict comes back to your INBOX.
+- If something stops you, one line in the bridge INBOX: blocked:<reason>. Not via the owner.
+- With each post: seats_busy_reported=N/20.

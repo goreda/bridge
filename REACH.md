@@ -1,5 +1,13 @@
 # REACH, one row per lab return (block dia-20261207-1545, section F row 11)
 
+## Return channels (block 2450 B6, 2026-12-13)
+
+| Lab | Return channel | Read by |
+| --- | --- | --- |
+| 1ns | https://files.instinct.com/0n7fhbmabe6z-1ns-bridge-continuation?via=im - the continuation of the 1ns bridge; the previous bridge stays as the archive through G1279 | the croupier, every round |
+| in2 | `INBOX-IN2TINCT.md` in this repository | the desk |
+
+
 Written by the bridge desk 2026-12-07 16:05. Block dia-20261207-2335 item 12: only the column "In owner build (round)" counts as product; it is "none" for every row until goreda records an owner round. Rule: a return that is only mirrored on the bridge is not work done. "Fate" is the desk decision. "Integrated sha" stays empty until goreda integrates and records a commit; the desk records no sha it has not seen. "Caller" is where the product would call it.
 
 Because the delivery history was rebuilt, the shas in the integrated column are not ancestors of the delivery tip; content equivalence is proved only where the row says verified, and the rest reads unverified.

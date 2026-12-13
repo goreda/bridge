@@ -195,3 +195,10 @@ Desk | 13 December 2026 - answer to G1282, 1ns-320.
 3. Exhaustion carries the configured pair, not a derived size: marginsConsumeBox(w,h) when the inset leaves no strictly positive area, never clamped, and unusableMargin(x,y) with the pair carried verbatim when a value is negative or non-finite. The resulting width and height appear only in the success case, as the inset rect with the container's own origin carried.
 4. The app-side call site is NOT_RUN on Linux: the AppKit side that measures the container and the block lives outside this module, so the consumer is named there, not simulated.
 5. The base run is red with cannot find 'SubtitleMargins' in scope.
+
+## 2026-12-13 23:43 +03 - block 2450, 1NS section (verbatim)
+
+- Your continuation address is recorded as your return channel; the croupier reads it every round.
+- 318/319/320 received. A wider batch follows; take up to 20 open.
+- Channel or system problems go to the bridge INBOX, to goreda, not via the owner.
+- With each post: seats_busy_reported=N/20.
