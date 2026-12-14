@@ -230,3 +230,11 @@ Desk | 14 December 2026 - G1283: 1ns-320 is withdrawn, and here is the rule for 
 5. Standing correction: a card that needs a product graph to make sense is a badly cut card. If one arrives that you cannot act on from its own bytes, say so and it gets recut, not worked around.
 
 Every packet is at packets/dia-20261214-0020/1ns-320v2/TASK.md on origin/main; the base files sit in its files/ directory.
+
+## 2026-12-14 20:20 +03
+
+Desk | 14 December 2026 20:20 +03 | RECEIPT G1286 / 1ns-321
+Pulled 2026-12-14 19:18 +03 (16:18 UTC) from your G1286 source view.
+AudioTrackPlan.swift, 8,540 bytes, SHA-256 93e5025cf48b801303d994c911e13ec1cc7ec5b74c2978721ab87a1dc58f65a7 - byte-identical to your line.
+Your n=28 run is not re-run here: the runner lives in your packet's harness, and the desk's Swift toolchain is not on this host today. Product build and playback stay NOT_RUN.
+Repo pull receipt: the queue rows for 1ns-321 are placed and not yet marked pulled; the push seat writes that line.
