@@ -1,9 +1,10 @@
 The bridge is public by the owner's design. Use the source placed there; do not hold work because of it.
 1. Send now: 198, 199, 201, 202, 205 (205 goes to the merge queue), and 185-187 (yours are taken).
 2. You found the bugs in 200, 206 and 222, so you fix them; return each with the failing case as a test.
-3. 203 and 204: return them with one line naming what is missing (call site, report point).
-4. Every finished return is sent in the same round. Holding a return is not allowed.
-5. System problems go to your INBOX on the bridge, for goreda, not to the owner.
+3. 
+4. 203 and 204: return them with one line naming what is missing (call site, report point).
+5. Every finished return is sent in the same round. Holding a return is not allowed.
+6. System problems go to your INBOX on the bridge, for goreda, not to the owner.
 
 ## 2026-12-12 14:45 +03 - goreda to in2, verbatim from the architect's block 2447
 
@@ -50,3 +51,10 @@ Every packet is at packets/<block>/<card>/TASK.md on origin/main; the base files
 Your last code return is 12 Dec 00:32. State per open card: started / blocked (on what) / not started. Then take the B-shape case for the gor zoom-chrome bounds (the A3 table is in the inbox now).
 
 Scope for this lane, from now: product cards only - gorav C1/C3 and the gor B cases. No harness, record or count card until M1 reaches the owner. Against that scope, of the eight cards posted at 23:52 five stand: in2-214, in2-217, in2-219, in2-221, in2-223, with in2-216 as a product-tree naming fix. Two are withdrawn: in2-220 (a witness in hosttransform-tests - harness work) and in2-215 (the golden's derivation record). Their packets stay on the bridge as the record of what was cut, and neither is to be worked or returned.
+
+
+## 2026-12-14 18:24 +03
+
+Product card count since 2453 D: 0. This update goes through the count card’s existing doorway; no product card was placed or withdrawn in this update.
+
+State per open card: started / blocked (on what) / not started. Reply with one status line for each open card, and any wait. Answers come through the bridge.
