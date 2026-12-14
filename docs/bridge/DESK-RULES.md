@@ -865,3 +865,13 @@ The lab that receives a card cannot read the product tree; it has the packet and
 2. **No acceptance depends on a fact that lives only in the product tree.** State the rule the card binds - a member of the module that defines the type, named in that module's build manifest - and not the structure that happens to satisfy it today.
 3. **A module line is read from the manifest, not from a header.** A header says what a file is about; only the manifest says which target compiles it. Here the two disagreed, and the header won because it was in the packet.
 4. **A joint compile is not target evidence.** Two files compiled together prove the types fit, not that the product's build sees them as one module. Name which of the two was measured, every time.
+
+## 82. A block item becomes a queue row in the same round, or is refused with a reason
+
+A block arrives as prose. Nothing in this desk's record turned that prose into a work item, so on 2026-12-14 an item first asked at 01:20 was still not cut at 18:21 - not because the queue was full and not because a card was blocked, but because no row and no card existed at all: `1ns-321` appeared zero times in this repository until the round that cut it. The seventeen-hour delay was a gap with no owner, not a lapse by anyone.
+
+1. **Same round, one of two outcomes.** Every block item either gets a `docs/CROUPIER.tsv` row in the round that reads the block, or a written refusal naming why it is not a card. There is no third state: an item does not sit on a shelf because the step of turning it into work had no owner.
+2. **One number per round: "block items with no queue row: N", target 0.** If N is above zero the round line names them.
+3. **`docs/CROUPIER.tsv` is the single source for counts.** A figure like "20 open cards" is read there and written with both numbers - rows and distinct cards, 2,843 rows / 545 cards on 2026-12-14. An inbox count is not that figure and must not carry its name; on 2026-12-14 two different definitions shared one name and the inbox one was wrong.
+
+This is the flow-shaped member of the "a check that cannot see something reports it as passed" family: a block item that never became a work item still looked handled.
