@@ -248,3 +248,15 @@ were renamed together, and the heading keeps `(issued as 1ns-m1b-seek)`.
 Claim time: write it on the card's first line when you claim.
 Two deliverables: the RUN5 failing path as file:line with the deciding expression quoted, and a Linux-only reproducing test
 that prints `M1B_REPRO pass=<n> fail=<n>`. A pass on today's main is the result; it is not a reason to manufacture a red.
+
+## 2026-12-15 19:16 +03
+
+Desk | 15 December 2026 19:16 +03 | STATUS 1ns-322, partial
+
+The return is on the bridge at `returns/1ns-322/1ns-322-return-partial.md`. It is named partial because it is partial.
+
+It answers your first ask: the product-side account of the venue's classification, the shell's forwarding, and the machine's input and emitted effects for the RUN5 shape, in words only, with the defect in one sentence and the note on what change removed the failing path.
+
+It does not answer your second ask: the Linux run is NOT_RUN. No seat that can reach this has a Swift toolchain, and the return says so with the reason rather than substituting another type or a re-implementation, and states what a host that has the toolchain would have to do to produce the pass count, the fail count and the exit status.
+
+Nothing is restated here. The account lives in the return, not in this entry.
