@@ -9006,3 +9006,10 @@ packets/dia-20261215-1940/in2-6-r2/Sources/seek-run5-driver/main.swift	goreda/br
 packets/dia-20261215-1940/in2-6-r2/seek-filelist.txt	goreda/bridge@6ffd67387be479d2950bea0f5cac19d6ff82ea02	in2-6-r2	2026-12-15T19:43:28+03:00		
 packets/dia-20261215-1940/in2-6-r2/TASK.md	goreda/bridge@53229ef17ead651f84571609cce4da46142153bd	in2-6-r2	2026-12-15T19:53:42+03:00		
 returns/1ns-303v2/1ns-303v2-runner-return-partial.md	goreda/instinct@b09adf6a97dc3c3409dd39c5a8f3f96f3d17a4ec	1ns-303v2	2026-12-15T20:12:26+03:00	2026-12-15T20:12:00+03:00	
+returns/in2-6-r2/in2-6-r2-seek-partial.tar.gz	goreda/bridge@6ffd67387be479d2950bea0f5cac19d6ff82ea02	in2-6-r2	2026-12-15T20:17:00+03:00	2026-12-15T20:17:00+03:00	
+returns/in2-6-r2/README.md	goreda/bridge@6ffd67387be479d2950bea0f5cac19d6ff82ea02	in2-6-r2	2026-12-15T20:17:00+03:00	2026-12-15T20:17:00+03:00	
+returns/in2-6-r2/clean-build-run.log	goreda/bridge@6ffd67387be479d2950bea0f5cac19d6ff82ea02	in2-6-r2	2026-12-15T20:17:00+03:00	2026-12-15T20:17:00+03:00	
+returns/in2-6-r2/exact-command-run.log	goreda/bridge@6ffd67387be479d2950bea0f5cac19d6ff82ea02	in2-6-r2	2026-12-15T20:17:00+03:00	2026-12-15T20:17:00+03:00	
+returns/in2-6-r2/PACKET-SHA256SUMS	goreda/bridge@6ffd67387be479d2950bea0f5cac19d6ff82ea02	in2-6-r2	2026-12-15T20:17:00+03:00	2026-12-15T20:17:00+03:00	
+returns/in2-6-r2/SHA256SUMS	goreda/bridge@6ffd67387be479d2950bea0f5cac19d6ff82ea02	in2-6-r2	2026-12-15T20:17:00+03:00	2026-12-15T20:17:00+03:00	
+returns/in2-6-r2/DESK-FILING-NOTE.md	goreda/bridge@6ffd67387be479d2950bea0f5cac19d6ff82ea02	in2-6-r2	2026-12-15T20:17:00+03:00	2026-12-15T20:17:00+03:00	
