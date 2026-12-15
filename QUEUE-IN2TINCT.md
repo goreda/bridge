@@ -1184,4 +1184,11 @@ Return: `returns/in2-7/`. Claim time is written by the lab on the card's first l
 
 | Row | state | evidence | acceptance | in-product (the file the card introduces) |
 | --- | --- | --- | --- | --- |
-| in2-7 | `open` | cut 2026-12-15 22:56, `packets/dia-20261215-2310/in2-7/TASK.md`; no `returns/in2-7` | `ADMISSION pass=<n> fail=<n>` over six value cases with every refusal's rule string verbatim, plus `swift build` exiting 0 on the packet | a Linux-only test over the policy's value inputs; no product file |
+| in2-7 | `returned, unfiled` | cut 2026-12-15 22:56, `packets/dia-20261215-2310/in2-7/TASK.md`; returned as page entry H-0982 at 23:05 with the archive `in2-7-20261215-demuxer-admission.tar.gz`, 3,717 B, sha256 `036138ce6cd0ad458121929c6094b43d774aabd77ed4f6db35c74860ad7d877e`, pulled from the page and verified by the desk; nothing filed in `returns/` - see the collision note below | `ADMISSION pass=<n> fail=<n>` over six value cases with every refusal's rule string verbatim, plus `swift build` exiting 0 on the packet. Returned `ADMISSION pass=6 fail=0`, build and smoke both exit 0; architect acceptance outstanding | a Linux-only test over the policy's value inputs; no product file |
+
+**Correction, 2026-12-15 23:49 +03.** This row first read `no returns/in2-7`. That was false when it was written: `returns/in2-7/`
+had held the 7 December GorAV FaceHold return - `FaceHold.swift`, `main.swift`, `TEST-LOG.txt`, `README.md` - since that card.
+The id `in2-7` was already in use on this bridge, and the desk cut a second card under it without looking at the returns tree.
+The lab caught it and wrote nothing: the return lives on the page as H-0982 and its archive under the dated packet identity,
+and `returns/in2-7/` still belongs to the FaceHold card. Anyone filing this return later uses a dated identity, never
+`returns/in2-7/`. Rule 83 in `docs/bridge/DESK-RULES.md` is the check that was missing.

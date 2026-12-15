@@ -875,3 +875,11 @@ A block arrives as prose. Nothing in this desk's record turned that prose into a
 3. **`docs/CROUPIER.tsv` is the single source for counts.** A figure like "20 open cards" is read there and written with both numbers - rows and distinct cards, 2,843 rows / 545 cards on 2026-12-14. An inbox count is not that figure and must not carry its name; on 2026-12-14 two different definitions shared one name and the inbox one was wrong.
 
 This is the flow-shaped member of the "a check that cannot see something reports it as passed" family: a block item that never became a work item still looked handled.
+
+## 83. An id is free only when the returns tree is free too
+
+On 2026-12-15 the desk cut `in2-7` for the demuxer admission table, looked for the id in the packet tree and in the queue's card-state table, found neither, and wrote `no returns/in2-7` in the lane row. The lab answered with a filing collision: `returns/in2-7/` had held the 7 December GorAV FaceHold return since that card. The id was in use, the row was false when it was written, and the lab had to invent a dated identity so as not to overwrite a return that was not ours to touch.
+
+1. **Three places, not two.** Before an id is used, check `packets/*/<id>`, the queue's card-state table, and `returns/<id>/`. A card that never got a queue row still has a return directory if it was ever returned.
+2. **A "none" about a path is a measurement.** Writing `no returns/<id>` means running `git ls-tree -r --name-only origin/main -- returns/<id>/` and quoting what it printed. An empty result from a command nobody ran is a guess wearing a fact's clothes.
+3. **A reused id is named at the cut.** When a block hands over an id already in use, the card says which card it is and the lane row carries both. The second card never inherits the first card's return path.
