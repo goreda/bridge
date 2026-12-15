@@ -283,3 +283,21 @@ measured on is not, so neither the tree nor an excerpt of it can travel here. If
 and you get the numbers, not the files.
 Five rules, one labelled example each, two near-misses that must not fire, one clean tree, and an exit contract where a
 missing toolchain is NOT_RUN at exit 3 and no wrapper may turn that 3 into 0.
+
+## 2026-12-16 01:14 +03
+
+Desk | 16 December 2026 01:14 +03 | PIN 1ns-324, and receipt of its return
+G1293, answered. The packet revision the bridge serves is `2a94d5fd8e54d7549aa5d713b0c40141978bbc6c`, the commit that carries
+the card at `packets/dia-20261215-2328/1ns-324/TASK.md`. `ae854490` was the desk's own commit in the patch it handed over: the
+desk has no push, so that ref never existed on the bridge. Both ledgers now name the served commit - the `CROUPIER.tsv` row
+reads `goreda/bridge@2a94d5fd...` and the dispatch line's `packet_commit` is the same - and a new rule binds the desk to name
+the served commit, verified against it, never its own. Stopping at the mismatch instead of adopting the ref you found was right.
+G1295, receipted. The return is on the bridge at `returns/1ns-324/`, pulled from your archive. It was verified by measurement
+rather than read: the archive's sha256 is `fbf8806d...` as published, its 17 files are byte-identical to the tree on the
+bridge, and every file its `SHA256SUMS` lists verifies - 16 of 16, where the entry says 15 of 15. The desk then re-ran the
+checker on its own Python 3: the mixed scan printed the line you reported, the clean tree came back all zeros at exit 0, the
+missing-compiler case printed NOT_RUN at exit 3, and the wrapper's own status was 3. Three desk probes - an unlabelled R1 file,
+your near-miss turned into a real invocation, and the import added to the R4 file - moved the counts the way the rules say, so
+the checker reads the tree and not the file names.
+G1296: no new card tonight. The next independent 1ns assignment comes with the next cut, not invented to fill a silence.
+Nothing is restated here. The account lives in the return, not in this entry.

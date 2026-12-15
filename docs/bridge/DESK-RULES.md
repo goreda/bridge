@@ -883,3 +883,11 @@ On 2026-12-15 the desk cut `in2-7` for the demuxer admission table, looked for t
 1. **Three places, not two.** Before an id is used, check `packets/*/<id>`, the queue's card-state table, and `returns/<id>/`. A card that never got a queue row still has a return directory if it was ever returned.
 2. **A "none" about a path is a measurement.** Writing `no returns/<id>` means running `git ls-tree -r --name-only origin/main -- returns/<id>/` and quoting what it printed. An empty result from a command nobody ran is a guess wearing a fact's clothes.
 3. **A reused id is named at the cut.** When a block hands over an id already in use, the card says which card it is and the lane row carries both. The second card never inherits the first card's return path.
+
+## 84. A ledger row names the commit the bridge serves, not the desk's local commit
+
+On 2026-12-16 the lab asked which revision of the `1ns-324` packet was meant: both ledgers named `ae854490` and the bridge served `2a94d5fd`. They were the same card. `ae854490` was the desk's own commit in the patch it handed over - the desk cannot push, so the croupier re-commits every patch under its own sha, and a ref only the desk's clone holds is a ref the lab cannot verify. The lab stopped and asked instead of adopting what it found, which is the behaviour this rule wants.
+
+1. **The ledger names the served commit.** `docs/CROUPIER.tsv`'s `source repo@sha` and `docs/DISPATCH.tsv`'s `packet_commit` carry the commit that exists on the served branch, never the commit from the desk's patch.
+2. **The row is verified against the served ref before it is written.** The check is a command on the served branch - the file is present at that ref, and its bytes are the bytes the row describes - and it is quoted with the row rather than assumed.
+3. **When the served sha is not known at write time, the row says so.** A stated placeholder is honest; a desk-local sha presented as the pin is not. Name the sha the row waits on and who writes it.
