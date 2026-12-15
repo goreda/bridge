@@ -1165,3 +1165,23 @@ the card's first line; the desk does not claim for the lab.
 | Row | state | evidence | acceptance | in-product (the file the card introduces) |
 | --- | --- | --- | --- | --- |
 | in2-5-r2 | `open` | cut 2026-12-15 18:45, `packets/dia-20261215-1845/in2-5-r2/TASK.md`; no `returns/in2-5-r2` | the LAYER_CHECK summary line on `935c5c1a`, plus a fixture run that exits 1 | the layer-check script and its fixture; no product file |
+
+## Cut 2026-12-15 22:56 +03 (19:56 UTC) - in2-7, the demuxer admission table on Linux
+
+Asked for by the gorav architect in block 2487 (22:50 +03) and cut once its closure packet was in hand and measured. The card
+pins the admission decision as a table: six value cases over the policy's inputs, each asserting admit or refuse, and every
+refusal reported with its rule string verbatim. No libav, no ffmpeg, no media file, no network. The packet's own manifest
+must also build on the runner, so the compile check and the table are separate claims.
+
+Base: goreda/gorav main `dc5a15bbb5b478111b0c6559f69282be7a0a0d38`, read at 22:53. The packet's sources were cut at
+`935c5c1a`; that comparison shows only STATE.md moved, so the bytes are the same at both. The desk measured the packet before
+issuing it - 8 files besides the packet README, 34,710 B, every sha256 matching the shipper's list, all of it in
+`packets/dia-20261215-2310/in2-7/DESK-CHECK.md`. Two of the card's first six vectors were wrong against the source (an
+audio-less file is admitted, and a non-subtitle other stream refuses) and were corrected before issue; that file says which
+lines decided each.
+
+Return: `returns/in2-7/`. Claim time is written by the lab on the card's first line; the desk does not claim for the lab.
+
+| Row | state | evidence | acceptance | in-product (the file the card introduces) |
+| --- | --- | --- | --- | --- |
+| in2-7 | `open` | cut 2026-12-15 22:56, `packets/dia-20261215-2310/in2-7/TASK.md`; no `returns/in2-7` | `ADMISSION pass=<n> fail=<n>` over six value cases with every refusal's rule string verbatim, plus `swift build` exiting 0 on the packet | a Linux-only test over the policy's value inputs; no product file |
