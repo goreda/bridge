@@ -8431,7 +8431,7 @@ packets/dia-20261214-1825/1ns-321/files/base-AudioTrackPlan.swift	goreda/bridge@
 packets/dia-20261214-1825/1ns-321/files/base-gorav-audio-track-fixture.sh	goreda/bridge@67d0e18f18f19b62f4e55631c80e01762262f2c2	1ns-321	2026-12-14T18:38:23+03:00	2026-12-14T19:18:00+03:00	2026-12-14T20:21:00+03:00
 returns/1ns-321/AudioTrackPlan.swift	goreda/instinct@3ee492eea2f8148979bf36299ffe259124483643	1ns-321	2026-12-14T18:42:00+03:00	2026-12-14T19:18:00+03:00	
 packets/dia-20261215-1845/in2-5-r2/TASK.md	goreda/bridge@b1c8bea04cd87a7a71c8721f3669a6835f79d9dd	in2-5-r2	2026-12-15T18:56:41+03:00		
-packets/dia-20261215-1845/1ns-322/TASK.md	goreda/bridge@33d6ecfac0424227aa5c698419a5c481a08cd5e6	1ns-322	2026-12-15T18:50:28+03:00		
+packets/dia-20261215-1845/1ns-322/TASK.md	goreda/bridge@33d6ecfac0424227aa5c698419a5c481a08cd5e6	1ns-322	2026-12-15T18:50:28+03:00		2026-12-15T22:52:00+03:00
 packets/dia-20261215-1845/in2-5-r2/LAYER-MAP.md	goreda/bridge@2ed3c221861f86a11fa99d518f2ce706ea5cd3c6	in2-5-r2	2026-12-15T18:55:40+03:00		
 packets/dia-20261215-1845/in2-5-r2/README-in2-5-r2-packet.md	goreda/bridge@ff3eef48360a86bdf8773b8ac22c9c8682b73095	in2-5-r2	2026-12-15T18:58:08+03:00		
 packets/dia-20261215-1845/in2-5-r2/gorav-headers-935c5c1a/Package.swift	goreda/bridge@2ed3c221861f86a11fa99d518f2ce706ea5cd3c6	in2-5-r2	2026-12-15T18:55:40+03:00		
@@ -8842,7 +8842,7 @@ packets/dia-20261215-1845/in2-5-r2/gorav-headers-935c5c1a/Tests/labs/p-a1-r2/Sou
 packets/dia-20261215-1845/in2-5-r2/gorav-headers-935c5c1a/Tests/labs/p-a1-r2/Sources/BridgeDemux/Types.swift	goreda/bridge@2ed3c221861f86a11fa99d518f2ce706ea5cd3c6	in2-5-r2	2026-12-15T18:55:40+03:00		
 packets/dia-20261215-1845/in2-5-r2/gorav-headers-935c5c1a/Tests/parity/ClockParity.swift	goreda/bridge@2ed3c221861f86a11fa99d518f2ce706ea5cd3c6	in2-5-r2	2026-12-15T18:55:40+03:00		
 packets/dia-20261215-1845/in2-5-r2/gorav-headers-935c5c1a/Tests/presenter/EmbeddingGeometryTests.swift	goreda/bridge@2ed3c221861f86a11fa99d518f2ce706ea5cd3c6	in2-5-r2	2026-12-15T18:55:40+03:00		
-returns/1ns-322/1ns-322-return-partial.md	goreda/instinct@6cf3ff4e008be1a3848b77fb9127d6f952cde9cb	1ns-322	2026-12-15T18:58:37+03:00	2026-12-15T18:58:00+03:00	
+returns/1ns-322/1ns-322-return-partial.md	goreda/instinct@6cf3ff4e008be1a3848b77fb9127d6f952cde9cb	1ns-322	2026-12-15T18:58:37+03:00	2026-12-15T18:58:00+03:00	2026-12-15T22:52:00+03:00
 packets/dia-20261215-1940/in2-6-r2/Package.swift	goreda/bridge@6ffd67387be479d2950bea0f5cac19d6ff82ea02	in2-6-r2	2026-12-15T19:43:28+03:00		
 packets/dia-20261215-1940/in2-6-r2/README.md	goreda/bridge@6ffd67387be479d2950bea0f5cac19d6ff82ea02	in2-6-r2	2026-12-15T19:43:28+03:00		
 packets/dia-20261215-1940/in2-6-r2/Sources/GorAVCAtomics/gorav_atomics.c	goreda/bridge@6ffd67387be479d2950bea0f5cac19d6ff82ea02	in2-6-r2	2026-12-15T19:43:28+03:00		
