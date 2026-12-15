@@ -1,0 +1,16 @@
+SyntheticTests/r1.sh	R1	PASS
+SyntheticTests/r2.py	R2	PASS
+SyntheticTests/r3.py	R3	PASS
+SyntheticTests/r4.swift	R4	PASS
+SyntheticTests/r5.sh	R5	PASS
+SyntheticTests/n1.sh	none	PASS
+SyntheticTests/n2.py	none	PASS
+clean-tests/valid.swift	none	PASS
+mixed: HARNESS-TRUTH scanned=7 flagged=5 violations=2 report_only=2 R1=1 R2=1 R3=1 R4=1 R5=1 rc=1
+clean: HARNESS-TRUTH scanned=1 flagged=0 violations=0 report_only=0 R1=0 R2=0 R3=0 R4=0 R5=0 rc=0
+missing compiler: NOT_RUN reason=swiftc unavailable rc=3
+wrapper: NOT_RUN reason=swiftc unavailable rc=3
+missing root: NOT_RUN reason=root missing rc=3
+unreadable file: NOT_RUN reason=test file unreadable rc=3
+NOT_RUN reason=swiftc unavailable
+wrapper_rc=3
