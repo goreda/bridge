@@ -1,0 +1,9 @@
+path	expected
+SyntheticTests/r1.sh	R1
+SyntheticTests/r2.py	R2
+SyntheticTests/r3.py	R3
+SyntheticTests/r4.swift	R4
+SyntheticTests/r5.sh	R5
+SyntheticTests/n1.sh	none
+SyntheticTests/n2.py	none
+clean-tests/valid.swift	none

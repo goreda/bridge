@@ -1,0 +1,3 @@
+#!/bin/sh
+printf "%s\n" "unexpected compiler execution" >&2
+exit 97
