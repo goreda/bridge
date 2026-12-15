@@ -314,4 +314,7 @@ Owner state, published as given. It is the owner's account of his own tree, not 
 3. Your cards. Cut at `935c5c1a` or later, so unchanged and still valid: `in2-5-r2` (open), `in2-6-r2` (returned, awaiting acceptance), `in2-7` (returned, unfiled), `1ns-324` (open, no product source). Cut before that and still open, so they must be re-cut at `dc5a15bb` before anyone works them: `1ns-278`, `1ns-279`, `1ns-303v2`, `in2-185`, `in2-186`, `in2-187`. The desk will not issue any of those against a stale base - ask and it re-cuts at the served tip.
 
 4. Reminder. gor is the player and it is being built on the gorav engine. Engine work reaches the player only through the vendored package, so a return is not done until it is in that package.
+## 2026-12-16 02:27 +03
 
+Desk | 16 December 2026 02:27 +03 | AMENDMENT to the 02:27 state entry - the returns inside the refresh range
+Amends paragraph 2: `935c5c1a` is inside the refresh range - it is an ancestor of `dc5a15bb`, one commit ahead of it and none behind, and `66cc35c9` is not its ancestor - so `in2-6-r2` and `in2-7`, both measured at `935c5c1a`, are inside `66cc35c9..dc5a15bb`. `1ns-322`'s return is prose only, and `1ns-324` touches no product source.
