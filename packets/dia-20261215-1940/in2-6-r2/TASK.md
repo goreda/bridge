@@ -12,11 +12,14 @@ belongs here. Nothing about the module or the question changes; only the lane do
 
 ## The shape to drive, in words
 
-Inside one seek generation:
+**The shipped driver is canonical.** This paragraph described a different sequence in the first issue of this card, before
+the driver existed; it is corrected here to what the driver actually does, and the driver is not recut to match the earlier
+wording. Inside one seek generation:
 
-1. a frame-0 gate poll that reports the gate torn down while presentable frames are in flight - frames shown is greater
-   than zero, no landing has happened yet;
-2. then the tick that used to time out: the landing deadline passes.
+1. a frame-0 gate poll that reports the gate torn down with two submissions and nothing shown - `shown: 0`,
+   `submitted: 2`, no missing submit identifiers, no refusals, one stale pull;
+2. the landing deadline passing on that same poll: elapsed 13.04 s is carried on the poll itself, with **no separate tick**
+   before the first accepted present.
 
 ## What the machine must emit for that shape
 
