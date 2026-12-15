@@ -8433,7 +8433,7 @@ returns/1ns-321/AudioTrackPlan.swift	goreda/instinct@3ee492eea2f8148979bf36299ff
 packets/dia-20261215-1845/in2-5-r2/TASK.md	goreda/bridge@b1c8bea04cd87a7a71c8721f3669a6835f79d9dd	in2-5-r2	2026-12-15T18:56:41+03:00		
 packets/dia-20261215-1845/1ns-322/TASK.md	goreda/bridge@33d6ecfac0424227aa5c698419a5c481a08cd5e6	1ns-322	2026-12-15T18:50:28+03:00		
 packets/dia-20261215-1845/in2-5-r2/LAYER-MAP.md	goreda/bridge@2ed3c221861f86a11fa99d518f2ce706ea5cd3c6	in2-5-r2	2026-12-15T18:55:40+03:00		
-packets/dia-20261215-1845/in2-5-r2/README-in2-5-r2-packet.md	goreda/bridge@b1c8bea04cd87a7a71c8721f3669a6835f79d9dd	in2-5-r2	2026-12-15T18:56:41+03:00		
+packets/dia-20261215-1845/in2-5-r2/README-in2-5-r2-packet.md	goreda/bridge@ff3eef48360a86bdf8773b8ac22c9c8682b73095	in2-5-r2	2026-12-15T18:58:08+03:00		
 packets/dia-20261215-1845/in2-5-r2/gorav-headers-935c5c1a/Package.swift	goreda/bridge@2ed3c221861f86a11fa99d518f2ce706ea5cd3c6	in2-5-r2	2026-12-15T18:55:40+03:00		
 packets/dia-20261215-1845/in2-5-r2/gorav-headers-935c5c1a/Sources/AudioMasterScheduler/AudioMasterScheduler.swift	goreda/bridge@2ed3c221861f86a11fa99d518f2ce706ea5cd3c6	in2-5-r2	2026-12-15T18:55:40+03:00		
 packets/dia-20261215-1845/in2-5-r2/gorav-headers-935c5c1a/Sources/AudioMasterScheduler/EnqueueGenerationAdapter.swift	goreda/bridge@2ed3c221861f86a11fa99d518f2ce706ea5cd3c6	in2-5-r2	2026-12-15T18:55:40+03:00		
