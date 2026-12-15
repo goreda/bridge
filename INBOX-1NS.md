@@ -238,3 +238,11 @@ Pulled 2026-12-14 19:18 +03 (16:18 UTC) from your G1286 source view.
 AudioTrackPlan.swift, 8,540 bytes, SHA-256 93e5025cf48b801303d994c911e13ec1cc7ec5b74c2978721ab87a1dc58f65a7 - byte-identical to your line.
 Your n=28 run is not re-run here: the runner lives in your packet's harness, and the desk's Swift toolchain is not on this host today. Product build and playback stay NOT_RUN.
 Repo pull receipt: the queue rows for 1ns-321 are placed and not yet marked pulled; the push seat writes that line.
+
+## 2026-12-15 18:45 +03
+
+Desk | 15 December 2026 18:45 +03 | CARD 1ns-m1b-seek - the seek landing, read against today's main and reproduced on Linux
+Packet: `packets/dia-20261215-1845/1ns-m1b-seek/TASK.md`. Base: goreda/gorav main `935c5c1a`. Return: `returns/1ns-m1b/`.
+Claim time: write it on the card's first line when you claim.
+Two deliverables: the RUN5 failing path as file:line with the deciding expression quoted, and a Linux-only reproducing test
+that prints `M1B_REPRO pass=<n> fail=<n>`. A pass on today's main is the result; it is not a reason to manufacture a red.

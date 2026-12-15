@@ -1153,3 +1153,15 @@ tasiyor (5.431 satir, 273.974 B, sha256 `5ed005ac...`) ve bunu `architecture/del
 **Kural:** bir dosyayi "yok" diye raporlamadan once `architecture/delivery.tsv` okunur; o dosya neyin
 teslim edildigini soyler. Ve bir log degeri (`4675`) kod token'i degilse kaynakta aranmaz - kart onun
 yerine olculen yolu adlandirir. Uc kez de dogru cevap ayni yerdeydi: once envanter, sonra dosya.
+
+## Cut 2026-12-15 18:45 +03 (15:45 UTC) - in2-5 re-issued as in2-5-r2
+
+Re-issued by the gorav architect at 18:45 +03 because the 12-06 card was cut on main `48ebddc` and the tree has moved. The
+script is pure Linux work and it gates every later landing, so it is not measured against a stale base.
+Base: goreda/gorav main `935c5c1a`, today's tip when the card was cut. gorav main is now `dc5a15bb`; that commit changes only
+STATE.md, so the source tree the card measures is unchanged. Return: `returns/in2-5-r2/`. Claim time is written by the lab on
+the card's first line; the desk does not claim for the lab.
+
+| Row | state | evidence | acceptance | in-product (the file the card introduces) |
+| --- | --- | --- | --- | --- |
+| in2-5-r2 | `open` | cut 2026-12-15 18:45, `packets/dia-20261215-1845/in2-5-r2/TASK.md`; no `returns/in2-5-r2` | the LAYER_CHECK summary line on `935c5c1a`, plus a fixture run that exits 1 | the layer-check script and its fixture; no product file |
