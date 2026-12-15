@@ -1949,3 +1949,22 @@ it with a paraphrase would each be a disclosure the lane is not permitted to rec
 
 The work is not lost: the harness review runs in-house under the gor lane's BB2a rule (block 2487), and this card produced
 no packet on the bridge. It has no `CROUPIER.tsv` rows and no dispatch row, so nothing has to be withdrawn from the queue.
+
+## 2026-12-15 23:28 +03 - 1ns-324, the harness-truth detector
+
+Answers the request in G1292, ruled at 23:27 +03. The card is a detector for a test tree that claims to check a product it
+never runs: five rules - two violations (a compiler invoked on a product source file; a `.swift` file under the test tree
+that does not import the product target), two report-only shapes (product source read and sliced; product logic
+re-implemented in another language and asserted on the product's text), and a product build inside the test tree counted on
+its own - with a synthetic corpus the lab builds itself, an exit contract of 0 / 1 / 3 where a missing toolchain is NOT_RUN,
+and a wrapper rule that 3 may not become 0.
+
+**Base: none.** The card names no product source and no product path, which is the whole reason 1ns-323 was cancelled rather
+than recut: the rules are publishable, the tree they were measured on is not. A real-world run stays in-house and the lab gets
+the numbers, not the files.
+
+Return: `returns/1ns-324/`. Claim time is written by the lab on the card's first line.
+
+| Row | state | evidence |
+| --- | --- | --- |
+| 1ns-324 | `open` | cut 2026-12-15 23:28, `packets/dia-20261215-2328/1ns-324/TASK.md`; no `returns/1ns-324` |
