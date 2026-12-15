@@ -1,0 +1,25 @@
+[0/1] Planning build
+Building for debugging...
+[0/2] Write swift-version-411BFFA3241C6A41.txt
+[2/3] Emitting module GorAVCore
+[4/5] Emitting module GorAVNativeProbeKit
+[6/7] Emitting module GorAVSubtitles
+[8/9] Emitting module GorAVPlaybackCore
+[10/11] Emitting module seek_run5_driver
+Build of product 'seek-run5-driver' complete! (2.95s)
+RUN5 PASS beginSeek stops and joins the producer
+RUN5 PASS beginSeek opens exactly one generation
+RUN5 PASS video commit arms the frame0 gate
+RUN5 PASS teardown nil with frames in flight re-arms
+RUN5 PASS no typed mute on the landing path
+RUN5 PASS phase is rearmedLanding, not failed
+RUN5 PASS first accepted present lands the anchor
+RUN5 PASS phase is awaitingAudioLanding
+RUN5 PASS audio landing unmutes and starts the clock
+RUN5 PASS terminal phase is landed
+RUN5 PASS clock started after a landed frame
+RUN5 PASS RUN4 shape still times out
+RUN5 PASS the timeout carries no mute
+RUN5 PASS teardown with nothing presentable fails by name
+RUN5 PASS an older generation's event is dropped
+RUN5 SUMMARY checks=15 fails=0

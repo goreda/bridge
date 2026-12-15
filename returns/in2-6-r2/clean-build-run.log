@@ -1,0 +1,186 @@
+Building for debugging...
+[0/14] Write sources
+[5/14] Compiling GorAVCAtomics gorav_atomics.c
+[6/14] Write swift-version-411BFFA3241C6A41.txt
+[8/28] Emitting module GorAVCore
+[9/40] Compiling GorAVCore PhotonExportReadbackCore.swift
+[10/40] Compiling GorAVCore PresentSampler.swift
+[11/40] Compiling GorAVCore SeekTarget.swift
+[12/40] Compiling GorAVCore SourceFrame.swift
+[13/40] Compiling GorAVCore SourceSession.swift
+[14/40] Compiling GorAVCore SpmetaFieldObs.swift
+[15/40] Compiling GorAVCore GorAVLogSink.swift
+[16/40] Compiling GorAVCore LabSwrConverter.swift
+[17/40] Compiling GorAVCore NativeFrameOwnership.swift
+[18/40] Compiling GorAVCore OffscreenExportPolicy.swift
+[19/40] Compiling GorAVCore OpenURLRouter.swift
+[20/40] Compiling GorAVCore PhotonExportReadback.swift
+[21/40] Compiling GorAVCore StereoSideDataMap.swift
+[22/40] Compiling GorAVCore StereoStreamMetadataBridge.swift
+[23/40] Compiling GorAVCore StereoStreamMetadataTransport.swift
+[24/40] Compiling GorAVCore TransferITShareResolver.swift
+[25/40] Compiling GorAVCore VTFramePayload.swift
+[26/40] Compiling GorAVCore YUV420Converter.swift
+[27/40] Compiling GorAVCore AdmissionTable.swift
+[28/40] Compiling GorAVCore Boundary.swift
+[29/40] Compiling GorAVCore DecodePathCounter.swift
+[30/40] Compiling GorAVCore DecoderInventory.swift
+[31/40] Compiling GorAVCore GorAVDecodeLine.swift
+[32/40] Compiling GorAVCore GorAVFirstFrameLine.swift
+[33/40] Compiling GorAVCore GorAVLogLines.swift
+[34/41] Wrapping AST for GorAVCore for debugging
+[36/45] Emitting module GorAVSubtitles
+[37/55] Compiling GorAVNativeProbeKit LeaseTable.swift
+[38/61] Compiling GorAVNativeProbeKit PacketFeedMachine.swift
+[39/61] Compiling GorAVNativeProbeKit NativeProbe.swift
+[40/65] Compiling GorAVSubtitles SubtitleController.swift
+[41/65] Compiling GorAVSubtitles SubtitleCue.swift
+[42/65] Compiling GorAVSubtitles SubtitleCueDelivery.swift
+[43/65] Compiling GorAVSubtitles SubtitleCueOutput.swift
+[44/65] Emitting module GorAVNativeProbeKit
+[45/65] Compiling GorAVSubtitles ASSParser.swift
+[46/65] Compiling GorAVSubtitles EmbeddedCuePacket.swift
+[47/66] Wrapping AST for GorAVNativeProbeKit for debugging
+[49/66] Compiling GorAVSubtitles SubtitlePacketSequencer.swift
+[50/66] Compiling GorAVSubtitles SubtitlePlan.swift
+[51/66] Compiling GorAVSubtitles SubtitleSchedule.swift
+[52/66] Compiling GorAVSubtitles SubtitleSidecarPlan.swift
+[55/66] Compiling GorAVSubtitles EmbeddedCueSession.swift
+[56/66] Compiling GorAVSubtitles SRTParser.swift
+[57/66] Compiling GorAVSubtitles SubtitleAutoLoad.swift
+[58/66] Compiling GorAVSubtitles SubtitleSidecarSession.swift
+[59/66] Compiling GorAVSubtitles SubtitleTrack.swift
+[60/66] Compiling GorAVSubtitles SubtitleTypography.swift
+[61/66] Compiling GorAVSubtitles VTTParser.swift
+[62/67] Wrapping AST for GorAVSubtitles for debugging
+[64/133] Emitting module GorAVPlaybackCore
+[65/154] Compiling GorAVPlaybackCore ArchiveItemSource.swift
+[66/154] Compiling GorAVPlaybackCore AudioOutputDeviceTransaction.swift
+[67/154] Compiling GorAVPlaybackCore AudioTrackPlan.swift
+[68/154] Compiling GorAVPlaybackCore CacheAccounting.swift
+[69/154] Compiling GorAVPlaybackCore CachePolicyConsumption.swift
+[70/154] Compiling GorAVPlaybackCore CacheTuningPolicy.swift
+[71/154] Compiling GorAVPlaybackCore HLSCacheBudget.swift
+[72/154] Compiling GorAVPlaybackCore CaptureHUDFeed.swift
+[73/154] Compiling GorAVPlaybackCore CaptureHeatReport.swift
+[74/154] Compiling GorAVPlaybackCore CaptureStats.swift
+[75/154] Compiling GorAVPlaybackCore HeatComparison.swift
+[76/154] Compiling GorAVPlaybackCore HeatProducer.swift
+[77/154] Compiling GorAVPlaybackCore HeatTrialCapture.swift
+[78/154] Compiling GorAVPlaybackCore PlatformHeatSources.swift
+[79/154] Compiling GorAVPlaybackCore ChapterMenuStep.swift
+[80/154] Compiling GorAVPlaybackCore ChapterNavigation.swift
+[81/154] Compiling GorAVPlaybackCore ChromeStateModel.swift
+[82/154] Compiling GorAVPlaybackCore ColorMathTests.swift
+[83/154] Compiling GorAVPlaybackCore ColorStage.swift
+[84/154] Compiling GorAVPlaybackCore ControlBus.swift
+[85/154] Compiling GorAVPlaybackCore CoreSeekDriver.swift
+[86/154] Compiling GorAVPlaybackCore CropEvidenceGate.swift
+[87/175] Compiling GorAVPlaybackCore CropFrameEvidence.swift
+[88/175] Compiling GorAVPlaybackCore CropStage.swift
+[89/175] Compiling GorAVPlaybackCore DecodeHeartbeat.swift
+[90/175] Compiling GorAVPlaybackCore DecodedFrameLeaseBridge.swift
+[91/175] Compiling GorAVPlaybackCore DecodedFrameTap.swift
+[92/175] Compiling GorAVPlaybackCore DeltaEITP.swift
+[93/175] Compiling GorAVPlaybackCore EmbeddedVolumeState.swift
+[94/175] Compiling GorAVPlaybackCore ExactElapsed.swift
+[95/175] Compiling GorAVPlaybackCore FrameLeaseStore.swift
+[96/175] Compiling GorAVPlaybackCore FrameUniformABI.swift
+[97/175] Compiling GorAVPlaybackCore GamutMap2020to709.swift
+[98/175] Compiling GorAVPlaybackCore HLSVODSource.swift
+[99/175] Compiling GorAVPlaybackCore HUDStateModel.swift
+[100/175] Compiling GorAVPlaybackCore HardwareDecodeReading.swift
+[101/175] Compiling GorAVPlaybackCore HostGeometryPolicy.swift
+[102/175] Compiling GorAVPlaybackCore HostTransform.swift
+[103/175] Compiling GorAVPlaybackCore IdleReading.swift
+[104/175] Compiling GorAVPlaybackCore LabColorCurves.swift
+[105/175] Compiling GorAVPlaybackCore LabCropEngine.swift
+[106/175] Compiling GorAVPlaybackCore LabHLSPlaylist.swift
+[107/175] Compiling GorAVPlaybackCore LabMarginOracle.swift
+[108/175] Compiling GorAVPlaybackCore LabMusicMode.swift
+[109/175] Compiling GorAVPlaybackCore PhotonGrainClock.swift
+[110/175] Compiling GorAVPlaybackCore PhotonGrainRuntime.swift
+[111/175] Compiling GorAVPlaybackCore PhotonMeasurementP22.swift
+[112/175] Compiling GorAVPlaybackCore PhotonParameterPublisher.swift
+[113/175] Compiling GorAVPlaybackCore PhotonPresenterProducer.swift
+[114/175] Compiling GorAVPlaybackCore PhotonSceneFeed.swift
+[115/175] Compiling GorAVPlaybackCore PhotonSharpRuntime.swift
+[116/175] Compiling GorAVPlaybackCore PhotonSharpShaderGenerator.swift
+[117/175] Compiling GorAVPlaybackCore PhotonSourceMeasurement.swift
+[118/175] Compiling GorAVPlaybackCore PhotonV4Model.swift
+[119/175] Compiling GorAVPlaybackCore PlayArguments.swift
+[120/175] Compiling GorAVPlaybackCore PlaybackCore.swift
+[121/175] Compiling GorAVPlaybackCore PlaybackPosition.swift
+[122/175] Compiling GorAVPlaybackCore PlaybackStateReading.swift
+[123/175] Compiling GorAVPlaybackCore PlayerControlPlane.swift
+[124/175] Compiling GorAVPlaybackCore PlayheadObservers.swift
+[125/175] Compiling GorAVPlaybackCore PlayheadPosition.swift
+[126/175] Compiling GorAVPlaybackCore PreparedAdoption.swift
+[127/175] Compiling GorAVPlaybackCore PreparedShotSession.swift
+[128/175] Compiling GorAVPlaybackCore PreparedVideoFrameSource.swift
+[129/175] Compiling GorAVPlaybackCore ReadinessAnchorSession.swift
+[130/175] Compiling GorAVPlaybackCore LabPGSDecoder.swift
+[131/175] Compiling GorAVPlaybackCore LabPTSDuration.swift
+[132/175] Compiling GorAVPlaybackCore LabStereoMetaFeed.swift
+[133/175] Compiling GorAVPlaybackCore LabStereoResolver.swift
+[134/175] Compiling GorAVPlaybackCore LabVobSubDecoder.swift
+[135/175] Compiling GorAVPlaybackCore LabYtdlpAdapter.swift
+[136/175] Compiling GorAVPlaybackCore Lane0Contract.swift
+[137/175] Compiling GorAVPlaybackCore LifetimeRegistry.swift
+[138/175] Compiling GorAVPlaybackCore LiveControlActuator.swift
+[139/175] Compiling GorAVPlaybackCore LookParameters.swift
+[140/175] Compiling GorAVPlaybackCore MPVDefaultKeymap.swift
+[141/175] Compiling GorAVPlaybackCore MenuCapabilityPolicy.swift
+[142/175] Compiling GorAVPlaybackCore MinimizeRoutePlanner.swift
+[143/175] Compiling GorAVPlaybackCore MobiusToneCurve.swift
+[144/175] Compiling GorAVPlaybackCore NodeSourcePreparation.swift
+[145/175] Compiling GorAVPlaybackCore ObservationSurface.swift
+[146/175] Compiling GorAVPlaybackCore OpenIntentClassification.swift
+[147/175] Compiling GorAVPlaybackCore OpenIntentDispatch.swift
+[148/175] Compiling GorAVPlaybackCore PCMOutputBoost.swift
+[149/175] Compiling GorAVPlaybackCore PhotonAdmission.swift
+[150/175] Compiling GorAVPlaybackCore PhotonAdmissionP22Binding.swift
+[151/175] Compiling GorAVPlaybackCore RenderGraph.swift
+[152/175] Compiling GorAVPlaybackCore SPSC.swift
+[153/175] Compiling GorAVPlaybackCore SeekLandingStateMachine.swift
+[154/175] Compiling GorAVPlaybackCore SeekLegDriver.swift
+[155/175] Compiling GorAVPlaybackCore SeekTagAdapter.swift
+[156/175] Compiling GorAVPlaybackCore ShellSeekBridge.swift
+[157/175] Compiling GorAVPlaybackCore StageGeometry.swift
+[158/175] Compiling GorAVPlaybackCore StereoLookDistanceTrace.swift
+[159/175] Compiling GorAVPlaybackCore StereoLookFramePayload.swift
+[160/175] Compiling GorAVPlaybackCore StereoLookProducer.swift
+[161/175] Compiling GorAVPlaybackCore StereoLookStageAdapter.swift
+[162/175] Compiling GorAVPlaybackCore StereoLookStageSource.swift
+[163/175] Compiling GorAVPlaybackCore StereoLookStageSubmission.swift
+[164/175] Compiling GorAVPlaybackCore SubtitleRecord.swift
+[165/175] Compiling GorAVPlaybackCore TapCropDetector.swift
+[166/175] Compiling GorAVPlaybackCore TimingLedger.swift
+[167/175] Compiling GorAVPlaybackCore TrackSurface.swift
+[168/175] Compiling GorAVPlaybackCore TransferFunctions.swift
+[169/175] Compiling GorAVPlaybackCore UniformPacking.swift
+[170/175] Compiling GorAVPlaybackCore WindowModePlan.swift
+[171/175] Compiling GorAVPlaybackCore YtdlpProcessSource.swift
+[172/176] Wrapping AST for GorAVPlaybackCore for debugging
+[174/178] Emitting module seek_run5_driver
+[175/178] Compiling seek_run5_driver main.swift
+[176/179] Wrapping AST for seek-run5-driver for debugging
+[177/179] Write Objects.LinkFileList
+[178/179] Linking seek-run5-driver
+Build of product 'seek-run5-driver' complete! (36.97s)
+RUN5 PASS beginSeek stops and joins the producer
+RUN5 PASS beginSeek opens exactly one generation
+RUN5 PASS video commit arms the frame0 gate
+RUN5 PASS teardown nil with frames in flight re-arms
+RUN5 PASS no typed mute on the landing path
+RUN5 PASS phase is rearmedLanding, not failed
+RUN5 PASS first accepted present lands the anchor
+RUN5 PASS phase is awaitingAudioLanding
+RUN5 PASS audio landing unmutes and starts the clock
+RUN5 PASS terminal phase is landed
+RUN5 PASS clock started after a landed frame
+RUN5 PASS RUN4 shape still times out
+RUN5 PASS the timeout carries no mute
+RUN5 PASS teardown with nothing presentable fails by name
+RUN5 PASS an older generation's event is dropped
+RUN5 SUMMARY checks=15 fails=0
