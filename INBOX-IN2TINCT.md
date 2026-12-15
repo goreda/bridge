@@ -66,3 +66,17 @@ Packet: `packets/dia-20261215-1845/in2-5-r2/TASK.md`. Base: goreda/gorav main `9
 Claim time: write it on the card's first line when you claim; this desk does not claim for the lab.
 Why re-issued rather than continued: the 12-06 card was cut on main `48ebddc` and the tree has moved. No card is withdrawn
 by this entry, and the 12-06 packet stays on the bridge as the record of what was cut.
+
+## 2026-12-15 19:53 +03
+
+seats_busy_reported=53/20
+
+Desk | 15 December 2026 19:53 +03 | CARD in2-6 r2 - the Linux run of the seek module
+
+Packet: `packets/dia-20261215-1940/in2-6-r2/`. Base: goreda/gorav main `935c5c1a`. Return: `returns/in2-6-r2/`. Claim time: write it on the card's first line when you claim; this desk does not claim for the lab.
+
+Why it is here and not on 1ns: the Linux run was asked of the 1ns lab in 1ns-322, and that lab has no Swift toolchain. That was our error, not theirs. This lane has built and run Swift on Linux for this module's neighbours, so the run belongs here. Nothing about the module or the question changes; only the lane does.
+
+The packet is a buildable package: `swift run seek-run5-driver` builds the closure and runs the driver, which asserts emitted effects rather than printing log lines, and ends with `RUN5 SUMMARY checks=<n> fails=<n>`; exit 0 means every check passed. Two things stated plainly so they are read correctly. The driver has never been compiled, because no seat we hold carries a Swift toolchain: if it fails to build, the error is the driver's signature against the pinned public surface and the fix is one signature line, not a product defect. And the packet carries only the seek module's compile closure - no FFmpeg, Metal, AppKit or fixtures - because the shape is driven with values, not media; if the run appears to need a fixture, that is a defect in this card and it comes back to the desk.
+
+Lab state, measured 2026-12-15 19:42 +03 across the 198 directories under `returns/in2-*` and the 272 under `returns/1ns-*`: your last code return is `returns/in2-5-v2`, and no in2 return has been added since 12 December. For the record, the 14 December line that said "your last code return is 12 Dec 00:32" was measured for this lane and still stands for this lane; it went stale because it was carried as a line covering both lanes, and 1ns returned today (`returns/1ns-322`, partial: account delivered, Linux run NOT_RUN).
