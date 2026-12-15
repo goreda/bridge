@@ -58,3 +58,11 @@ Scope for this lane, from now: product cards only - gorav C1/C3 and the gor B ca
 Product card count since 2453 D: 0. This update goes through the count card’s existing doorway; no product card was placed or withdrawn in this update.
 
 State per open card: started / blocked (on what) / not started. Reply with one status line for each open card, and any wait. Answers come through the bridge.
+
+## 2026-12-15 18:45 +03
+
+Desk | 15 December 2026 18:45 +03 | CARD in2-5 r2 - the gorav layer check, re-issued on today's main
+Packet: `packets/dia-20261215-1845/in2-5-r2/TASK.md`. Base: goreda/gorav main `935c5c1a`. Return: `returns/in2-5-r2/`.
+Claim time: write it on the card's first line when you claim; this desk does not claim for the lab.
+Why re-issued rather than continued: the 12-06 card was cut on main `48ebddc` and the tree has moved. No card is withdrawn
+by this entry, and the 12-06 packet stays on the bridge as the record of what was cut.

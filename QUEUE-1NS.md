@@ -1927,3 +1927,14 @@ delivery tip; how it reaches his build is the vendor refresh, and that is not th
 **in2 still needs no cut:** the lane is cut to `in2-224`, six of those `cut` and unreturned, three `open`.
 
 **waiting on:** the push. `1ns-320` is a patch on `desk/round388`, not on `origin/main`.
+
+## Cut 2026-12-15 18:45 +03 (15:45 UTC) - 1ns-m1b-seek, the seek landing against today's main
+
+Issued by the gorav architect at 18:45 +03. Base: goreda/gorav main `935c5c1a` (gorav main is now `dc5a15bb`; that commit
+changes only STATE.md, so the source tree is unchanged). Return: `returns/1ns-m1b/`. Claim time is written by the lab on the
+card's first line. The card carries no number from the desk: the bridge's newest numbered 1ns card is 1ns-321, and the desk
+does not hand out a number the architect did not use.
+
+| Row | state | evidence |
+| --- | --- | --- |
+| 1ns-m1b-seek | `open` | cut 2026-12-15 18:45, `packets/dia-20261215-1845/1ns-m1b-seek/TASK.md`; no `returns/1ns-m1b` |
