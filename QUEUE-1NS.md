@@ -1939,3 +1939,13 @@ index row were renamed in one commit. The heading keeps `(issued as 1ns-m1b-seek
 | Row | state | evidence |
 | --- | --- | --- |
 | 1ns-322 | `open` | cut 2026-12-15 18:45, `packets/dia-20261215-1845/1ns-322/TASK.md`; no `returns/1ns-322` |
+
+## 2026-12-15 22:53 +03 - 1ns-323 cancelled, never issued
+
+`1ns-323` (harness review: every test in `Tests/` that judges product behaviour without running the product target) was cut
+and then cancelled before any issue. Reason: the card cannot be answered without the `Tests/` tree, and 1ns holds no grant
+for gor source - the product-development grant covers in2tinct only. Posting the tree, pasting excerpts of it, or replacing
+it with a paraphrase would each be a disclosure the lane is not permitted to receive.
+
+The work is not lost: the harness review runs in-house under the gor lane's BB2a rule (block 2487), and this card produced
+no packet on the bridge. It has no `CROUPIER.tsv` rows and no dispatch row, so nothing has to be withdrawn from the queue.
