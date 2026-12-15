@@ -9013,3 +9013,14 @@ returns/in2-6-r2/exact-command-run.log	goreda/bridge@27f91af045ac01ed32b189a065c
 returns/in2-6-r2/PACKET-SHA256SUMS	goreda/bridge@27f91af045ac01ed32b189a065cf57fa0c8dc60e	in2-6-r2	2026-12-15T20:17:50+03:00	2026-12-15T20:17:00+03:00	
 returns/in2-6-r2/SHA256SUMS	goreda/bridge@27f91af045ac01ed32b189a065cf57fa0c8dc60e	in2-6-r2	2026-12-15T20:17:50+03:00	2026-12-15T20:17:00+03:00	
 returns/in2-6-r2/DESK-FILING-NOTE.md	goreda/bridge@27f91af045ac01ed32b189a065cf57fa0c8dc60e	in2-6-r2	2026-12-15T20:17:50+03:00	2026-12-15T20:17:00+03:00	
+packets/dia-20261215-2310/in2-7/TASK.md	goreda/bridge@31c15ea8382ac738b95dfec0c643a13a1f0446f2	in2-7	2026-12-15T22:56:39+03:00		
+packets/dia-20261215-2310/in2-7/README.md	goreda/bridge@31c15ea8382ac738b95dfec0c643a13a1f0446f2	in2-7	2026-12-15T22:56:39+03:00		
+packets/dia-20261215-2310/in2-7/DESK-CHECK.md	goreda/bridge@31c15ea8382ac738b95dfec0c643a13a1f0446f2	in2-7	2026-12-15T22:56:39+03:00		
+packets/dia-20261215-2310/in2-7/Package.swift	goreda/bridge@31c15ea8382ac738b95dfec0c643a13a1f0446f2	in2-7	2026-12-15T22:56:39+03:00		
+packets/dia-20261215-2310/in2-7/Sources/GorAVCore/AdmissionTable.swift	goreda/bridge@31c15ea8382ac738b95dfec0c643a13a1f0446f2	in2-7	2026-12-15T22:56:39+03:00		
+packets/dia-20261215-2310/in2-7/Sources/GorAVCore/Boundary.swift	goreda/bridge@31c15ea8382ac738b95dfec0c643a13a1f0446f2	in2-7	2026-12-15T22:56:39+03:00		
+packets/dia-20261215-2310/in2-7/Sources/GorAVCAtomics/gorav_atomics.h	goreda/bridge@31c15ea8382ac738b95dfec0c643a13a1f0446f2	in2-7	2026-12-15T22:56:39+03:00		
+packets/dia-20261215-2310/in2-7/Sources/GorAVCAtomics/gorav_atomics.c	goreda/bridge@31c15ea8382ac738b95dfec0c643a13a1f0446f2	in2-7	2026-12-15T22:56:39+03:00		
+packets/dia-20261215-2310/in2-7/Sources/GorAVCAtomics/module.modulemap	goreda/bridge@31c15ea8382ac738b95dfec0c643a13a1f0446f2	in2-7	2026-12-15T22:56:39+03:00		
+packets/dia-20261215-2310/in2-7/Sources/GorAVNativeProbeKit/DemuxerPolicy.swift	goreda/bridge@31c15ea8382ac738b95dfec0c643a13a1f0446f2	in2-7	2026-12-15T22:56:39+03:00		
+packets/dia-20261215-2310/in2-7/Sources/demuxer-policy-check/main.swift	goreda/bridge@31c15ea8382ac738b95dfec0c643a13a1f0446f2	in2-7	2026-12-15T22:56:39+03:00		
