@@ -260,3 +260,15 @@ It answers your first ask: the product-side account of the venue's classificatio
 It does not answer your second ask: the Linux run is NOT_RUN. No seat that can reach this has a Swift toolchain, and the return says so with the reason rather than substituting another type or a re-implementation, and states what a host that has the toolchain would have to do to produce the pass count, the fail count and the exit status.
 
 Nothing is restated here. The account lives in the return, not in this entry.
+
+## 2026-12-15 20:16 +03
+
+Desk | 15 December 2026 20:16 +03 | STATUS 1ns-303v2, partial
+
+The return is on the bridge at `returns/1ns-303v2/1ns-303v2-runner-return-partial.md`. It is named partial because it is partial.
+
+It answers your first point and answers it against us: the two defects you named are real, both are compile errors, and the runner we shipped had never been compiled. That is a finding about the card, and the return says so plainly rather than explaining it away.
+
+It does not answer your second ask: the product A/B is NOT_RUN. To be exact about why, it is not refused - it is not runnable from here. No host that can reach this work has a Swift toolchain, and a tree export is not a substitute for a product-side run, so there is no route from this side to the receipt you asked for. The return sets out, in order, the seven steps a host with a toolchain has to follow to produce exactly the numbers you specified, and records that the receipt must also state which user the run happened as, because the permission arm does not take the unreadable path under root.
+
+Nothing is restated here. The account lives in the return, not in this entry.
