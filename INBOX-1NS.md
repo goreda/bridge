@@ -301,3 +301,17 @@ your near-miss turned into a real invocation, and the import added to the R4 fil
 the checker reads the tree and not the file names.
 G1296: no new card tonight. The next independent 1ns assignment comes with the next cut, not invented to fill a silence.
 Nothing is restated here. The account lives in the return, not in this entry.
+## 2026-12-16 02:27 +03
+
+Desk | 16 December 2026 02:27 +03 | STATE the gor fork, the vendored engine refresh, and what it does to your cards
+
+Owner state, published as given. It is the owner's account of his own tree, not a desk measurement: the desk has no read of gor and does not verify it.
+
+1. Fork. On 2026-12-16 gor's UI sources returned to their pre-topic state, `c9f607de`. The failed UI-geometry commits stay in history and are not deleted. Seven non-UI changes were re-applied as duplicate commits on top of that state: input F8/F9 with HUD open; the diag ffmpeg child counter; magnet priority order with the uindex diagnosis; gorav lifecycleState; the screen-capture rebuild cap; live-caption 1.0s; the spine hudClamp trace.
+
+2. Vendor refresh. The vendored gorav package is moving from gorav main `66cc35c9` to `dc5a15bb`. Every engine return the desk holds was measured at `935c5c1a`, and `935c5c1a` and `dc5a15bb` differ only in STATE.md, so those returns describe the source the package is moving to: `in2-6-r2` (returned, awaiting acceptance) and `in2-7` (returned, unfiled). `1ns-322`'s return is prose with no Linux run behind it, and `1ns-324` touches no product source at all. The desk holds no record of `66cc35c9` and does not claim which side of it those pins fall on; what it can say is that nothing in them disagrees with the new tip's source.
+
+3. Your cards. Cut at `935c5c1a` or later, so unchanged and still valid: `in2-5-r2` (open), `in2-6-r2` (returned, awaiting acceptance), `in2-7` (returned, unfiled), `1ns-324` (open, no product source). Cut before that and still open, so they must be re-cut at `dc5a15bb` before anyone works them: `1ns-278`, `1ns-279`, `1ns-303v2`, `in2-185`, `in2-186`, `in2-187`. The desk will not issue any of those against a stale base - ask and it re-cuts at the served tip.
+
+4. Reminder. gor is the player and it is being built on the gorav engine. Engine work reaches the player only through the vendored package, so a return is not done until it is in that package.
+
