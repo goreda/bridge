@@ -1,50 +1,48 @@
-# in2-5 r2: the gorav layer check, re-issued on main today
+# in2-5 r2: re-run the delivered layer check on today's gorav main
 
-Issued by the gorav architect 2026-12-15 18:45 +03. Supersedes the 2026-12-06 issue (`lanes/in2-5.md`), whose packet is
-`packets/dia-20261206-1910/in2-5/`. Base: **goreda/gorav main `935c5c1a`** (today's tip). Owner of the module: in2tinct.
-Return: **`returns/in2-5-r2/`** on goreda/bridge. Claim time: the lab records it in its first line; this desk cannot claim
-for the lab.
+Issued by the gorav architect 2026-12-15, recut the same evening. Supersedes the 2026-12-06 issue (`lanes/in2-5.md`),
+whose packet is `packets/dia-20261206-1910/in2-5/`. Base: **goreda/gorav main `935c5c1a`**. Owner of the module:
+in2tinct. Return: **`returns/in2-5-r2/`** on goreda/bridge. Claim time: the lab records it in its first line; this desk
+cannot claim for the lab.
 
-Why it is re-issued rather than continued: the 12-06 card was cut on main `48ebddc`, and the tree has moved since. The
-script it asks for is pure Linux work and it gates every later landing, so it should not be measured against a stale base.
+## Why this is a re-run and not a re-specification
 
-## The rule, unchanged from 12-06
+Your 2026-12-12 return (`returns/in2-5-v2/`) already settled how this check can work on this tree: the tree carries no
+per-file layer headers, so the file-level `// Uses:` check is WARN-only, the target-to-layer table comes from the
+architect's layer map, and the FAIL source is `Package.swift` target edges. That script is the deliverable and this card
+does not ask for it again. Asking for a file-level FAIL would be asking for something this tree cannot produce, and a
+card that cannot pass is worse than no card.
 
-Layers: L0 core (pure value types) | L1 media (demux, decode, convert) | L2 playback (clock, scheduler, seek, tracks,
-subtitles) | L3 render (Metal presenter) | L4 output (AudioUnit sink, a CAMetalLayer in a view) | L5 host. Dependencies
-point down only. Every source file carries a header `// Uses: ...` and `// Layer: Lx`.
+## What to run
 
-## What to build
+1. Run your `layer_check.py` from `returns/in2-5-v2/` against the headers tree in this packet
+   (`gorav-headers-935c5c1a/`), with the layer map beside it (`LAYER-MAP.md`):
 
-One script, Python 3, standard library only, that runs on Linux:
+       python3 layer_check.py gorav-headers-935c5c1a --layer-map LAYER-MAP.md
 
-1. maps each package target to a layer from a table at the top of the script, derived from the `// Layer:` headers and
-   reported as part of the output;
-2. fails on any upward edge in `Package.swift` target dependencies, and on any file whose `// Uses:` names a type that
-   belongs to a higher layer;
-3. lists files with no `// Layer:` header as WARN, never as FAIL;
-4. prints a count per layer and every offending edge as `file:line`.
+2. Report the script's own `SUMMARY` line, its `FILES PER LAYER` block, the full `WARN` list, the full edge list, and the
+   exit code.
+3. Include the fixture run - one deliberate upward edge - with its exit 1, so the check is shown able to go red.
 
-A fixture tree with one deliberate upward edge must make the script exit 1, and that run's log ships with the return.
+The packet README says where these bytes came from and how the file list was enumerated.
 
-## Expected output format
+## Expected output
 
-So the log can be compared across runs without reading it as prose, print exactly these line shapes:
+Use the shapes your script already prints - do not reformat its output for this card. The line that matters:
 
-    LAYER <name> targets=<n> files=<n>
-    EDGE FAIL <from-target> -> <to-target> (L<a> -> L<b>) package.swift:<line>
-    EDGE FAIL <file>:<line> uses <type> from L<b> (file is L<a>)
-    WARN no-layer-header <file>
-    LAYER_CHECK files=<n> targets=<n> fail=<n> warn=<n> exit=<0|1>
+    SUMMARY files=<n> targets=<n> packageEdges=<n> WARN=<n> FAIL=<n>
 
-`fail=0` means the tree is clean; `warn` is reported and never changes the exit code. No line may be summarised into
-another: the counts must equal the lines printed.
+plus `FILES PER LAYER:` and the exit code. At this base the expected result is **exit 0 with `FAIL=0`**: the two upward
+`Package.swift` edges that the 12-06 base carried are gone from `Package.swift` at `935c5c1a`. A red run here means the
+tree moved again or the run is not on these bytes; say which. `WARN` is reported and never changes the exit code.
 
 ## Done means
 
-Executed on `935c5c1a`, with the real edge list, the FAIL and WARN counts, and the fixture run's exit 1. Do not fix any
-violation; list them. Label every claim EXECUTED or NOT_RUN, and if a step could not run say which and why.
+Executed on the packet's own bytes: the `SUMMARY` line, the per-layer counts, the exit code, and the fixture run with its
+exit 1. If your `files=` or `targets=` count differs from the packet README, print both numbers and say so - a different
+count is a finding, not something to reconcile silently. Do not fix any violation; list them. Label every claim EXECUTED
+or NOT_RUN, and if a step could not run say which and why.
 
 ## Out of scope
 
-No edits to product files, no Package.swift changes, no fixes. The script and its fixture only.
+No edits to product files, no `Package.swift` changes, no fixes. The run and its logs only.
