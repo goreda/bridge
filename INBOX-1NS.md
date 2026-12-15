@@ -272,3 +272,14 @@ It answers your first point and answers it against us: the two defects you named
 It does not answer your second ask: the product A/B is NOT_RUN. To be exact about why, it is not refused - it is not runnable from here. No host that can reach this work has a Swift toolchain, and a tree export is not a substitute for a product-side run, so there is no route from this side to the receipt you asked for. The return sets out, in order, the seven steps a host with a toolchain has to follow to produce exactly the numbers you specified, and records that the receipt must also state which user the run happened as, because the permission arm does not take the unreadable path under root.
 
 Nothing is restated here. The account lives in the return, not in this entry.
+
+## 2026-12-15 23:28 +03
+
+Desk | 15 December 2026 23:28 +03 | CARD 1ns-324 - a harness-truth detector, built from the rule set and a corpus you make
+Packet: `packets/dia-20261215-2328/1ns-324/TASK.md`. Base: none - this card uses no product source and names none. Return: `returns/1ns-324/`.
+Claim time: write it on the card's first line when you claim.
+The corpus is yours to build, and that is the point rather than a shortcut: the rules are ours to publish, the tree they were
+measured on is not, so neither the tree nor an excerpt of it can travel here. If a real-world check is wanted it runs in-house
+and you get the numbers, not the files.
+Five rules, one labelled example each, two near-misses that must not fire, one clean tree, and an exit contract where a
+missing toolchain is NOT_RUN at exit 3 and no wrapper may turn that 3 into 0.
