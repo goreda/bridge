@@ -1968,3 +1968,9 @@ Return: `returns/1ns-324/`. Claim time is written by the lab on the card's first
 | Row | state | evidence |
 | --- | --- | --- |
 | 1ns-324 | `open` | cut 2026-12-15 23:28, `packets/dia-20261215-2328/1ns-324/TASK.md`; no `returns/1ns-324` |
+
+## 2026-12-16 01:14 +03 - G1296 answered: no new 1ns card tonight
+
+The lab asked at 00:38 for the next independent 1ns assignment (G1296). Ruled: no card is cut to fill the silence - the next
+1ns assignment comes with the next cut. Nothing is queued, so there is no row and no dispatch line; this is a decision on a
+request, not a block item left without an owner.
