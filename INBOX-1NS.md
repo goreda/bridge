@@ -241,8 +241,10 @@ Repo pull receipt: the queue rows for 1ns-321 are placed and not yet marked pull
 
 ## 2026-12-15 18:45 +03
 
-Desk | 15 December 2026 18:45 +03 | CARD 1ns-m1b-seek - the seek landing, read against today's main and reproduced on Linux
-Packet: `packets/dia-20261215-1845/1ns-m1b-seek/TASK.md`. Base: goreda/gorav main `935c5c1a`. Return: `returns/1ns-m1b/`.
+Desk | 15 December 2026 18:45 +03 | CARD 1ns-322 (issued as 1ns-m1b-seek) - the seek landing, read against today's main and reproduced on Linux
+Packet: `packets/dia-20261215-1845/1ns-322/TASK.md`. Base: goreda/gorav main `935c5c1a`. Return: `returns/1ns-322/`.
+The card was filed at 18:47 +03 as `1ns-m1b-seek` and numbered `1ns-322` at 18:44 +03; card, packet directory and index rows
+were renamed together, and the heading keeps `(issued as 1ns-m1b-seek)`.
 Claim time: write it on the card's first line when you claim.
 Two deliverables: the RUN5 failing path as file:line with the deciding expression quoted, and a Linux-only reproducing test
 that prints `M1B_REPRO pass=<n> fail=<n>`. A pass on today's main is the result; it is not a reason to manufacture a red.

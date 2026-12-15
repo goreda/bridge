@@ -1,6 +1,6 @@
-# 1ns M1b: the seek landing, read against main today and reproduced on Linux
+# 1ns-322 (issued as 1ns-m1b-seek): the seek landing, read against main today and reproduced on Linux
 
-Issued by the gorav architect 2026-12-15 18:45 +03. Base: **goreda/gorav main `935c5c1a`**. Return: **`returns/1ns-m1b/`**
+Issued by the gorav architect 2026-12-15 18:45 +03. Base: **goreda/gorav main `935c5c1a`**. Return: **`returns/1ns-322/`**
 on goreda/bridge. Claim time: recorded by the lab in its first line.
 
 ## What is already known, so the card does not ask you to re-derive it
@@ -32,7 +32,7 @@ The machine is not the suspect; the seam around it is. Two deliverables:
 
 ## Done means
 
-`returns/1ns-m1b/` holds the path document, the test source, the command that runs it, and the executed output at
+`returns/1ns-322/` holds the path document, the test source, the command that runs it, and the executed output at
 `935c5c1a`. If the test passes on today's main, that is the result and it means the seam defect is already closed in code;
 say so plainly rather than manufacturing a red. If it fails, the failing assertion is the finding.
 
