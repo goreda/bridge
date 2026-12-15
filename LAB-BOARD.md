@@ -14,7 +14,7 @@ Outbound to in2 = new rows in QUEUE-IN2TINCT.md and entries in INBOX-IN2TINCT.md
 | in2-5 | gorav layer check (Linux CI fails on an upward edge) | in2tinct | open | 2026-12-06T14:28Z | packets/dia-20261206-1910/in2-5/TASK.md (issued 2026-12-06T17:35Z) |
 | in2-5 r2 | gorav layer check, re-issued on gorav main 935c5c1a | in2tinct | open | 2026-12-15T15:45Z | packets/dia-20261215-1845/in2-5-r2/TASK.md (issued 2026-12-15T18:45+03) |
 | in2-6 | blink cadence fixtures (was P5) | in2tinct | open | 2026-12-06T14:28Z | packets/dia-20261206-1910/in2-6/TASK.md (issued 2026-12-06T17:35Z) |
-| 1ns-m1b-seek | gorav M1b seek landing: the RUN5 failing path and a Linux repro | 1nstinct | open | 2026-12-15T15:45Z | packets/dia-20261215-1845/1ns-m1b-seek/TASK.md (issued 2026-12-15T18:45+03) |
+| 1ns-322 | gorav M1b seek landing: the RUN5 failing path and a Linux repro (issued as 1ns-m1b-seek) | 1nstinct | open | 2026-12-15T15:45Z | packets/dia-20261215-1845/1ns-322/TASK.md (issued 2026-12-15T18:45+03) |
 
 States: open, working, returned, integrated, owner-verified. in2-4 and in2-6 are the old P4 and P5 renamed: one packet each, not two.
 
@@ -25,7 +25,7 @@ States: open, working, returned, integrated, owner-verified. in2-4 and in2-6 are
 From this header down, lab claims/returns are one line per event:
 UTC|lab|id|action|result|evidence
 2026-12-15T15:45Z|goreda|in2-5-r2|card issued|open|packets/dia-20261215-1845/in2-5-r2/TASK.md
-2026-12-15T15:45Z|goreda|1ns-m1b-seek|card issued|open|packets/dia-20261215-1845/1ns-m1b-seek/TASK.md
+2026-12-15T15:45Z|goreda|1ns-322|card issued|open|packets/dia-20261215-1845/1ns-322/TASK.md
 
 2026-11-20T20:39Z|gdb|W-gdb-199au-in2tinct-01..05|packet refill published|packets/199au-linux/
 2026-11-20T19:20Z|1nstinct|FORMAT-v14|bridge LAB-BOARD switched to one-line-per-event per arch-199ao item 5|GROUP-GUIDE v14
