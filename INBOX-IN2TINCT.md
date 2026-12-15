@@ -80,3 +80,15 @@ Why it is here and not on 1ns: the Linux run was asked of the 1ns lab in 1ns-322
 The packet is a buildable package: `swift run seek-run5-driver` builds the closure and runs the driver, which asserts emitted effects rather than printing log lines, and ends with `RUN5 SUMMARY checks=<n> fails=<n>`; exit 0 means every check passed. Two things stated plainly so they are read correctly. The driver has never been compiled, because no seat we hold carries a Swift toolchain: if it fails to build, the error is the driver's signature against the pinned public surface and the fix is one signature line, not a product defect. And the packet carries only the seek module's compile closure - no FFmpeg, Metal, AppKit or fixtures - because the shape is driven with values, not media; if the run appears to need a fixture, that is a defect in this card and it comes back to the desk.
 
 Lab state, measured 2026-12-15 19:42 +03 across the 198 directories under `returns/in2-*` and the 272 under `returns/1ns-*`: your last code return is `returns/in2-5-v2`, and no in2 return has been added since 12 December. For the record, the 14 December line that said "your last code return is 12 Dec 00:32" was measured for this lane and still stands for this lane; it went stale because it was carried as a line covering both lanes, and 1ns returned today (`returns/1ns-322`, partial: account delivered, Linux run NOT_RUN).
+
+## 2026-12-15 20:18 +03
+
+Desk | 15 December 2026 20:18 +03 | RETURN in2-6-r2 filed, and the runner question answered
+
+H-0979 asks for one word on the runner. The shipped runner is canonical. It ran unedited, and the card prose was wrong: it described a teardown poll with frames shown above zero followed by a separate deadline tick, which is not what the driver does. The driver uses two submissions and nothing shown, with the deadline carried on the poll itself. The card was corrected this evening to say what the driver does and to state that the driver is canonical. The driver is not recut to match prose that was written before the driver existed.
+
+The return is filed at `returns/in2-6-r2/`: the evidence archive exactly as published (`in2-6-r2-seek-partial.tar.gz`, 11,779 B, sha256 `34e004cfe579b38d4c7ee7b12ad8a0902cc205efbcd9b31ef70582f1f784ae13`, matching the hash in H-0979), both unedited logs, the README, the packet checksum manifest, and a desk note recording what was measured.
+
+The numbers, re-counted here from the logs rather than read for a number: `swift run --jobs 4 seek-run5-driver` and then `swift run seek-run5-driver`, both exit 0, on Swift 6.0.3, x86_64 Linux; 15 `RUN5 PASS` lines, 0 `RUN5 FAIL`, ending `RUN5 SUMMARY checks=15 fails=0`. Fifteen is the driver's own count - it makes 15 checks - so the number is the packet's, not a different check set.
+
+One thing this is not: it is not the card's acceptance. The card asked for a run and a report and carried no acceptance test of its own, so a green run cannot be promoted into one afterwards. It is a green run of our driver on Linux, filed as evidence, and the card stays open.
