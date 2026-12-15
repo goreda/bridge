@@ -58,7 +58,7 @@ TARGET EDGES`, `FILES PER LAYER`, `WARN`, and the `SUMMARY` line above). The scr
 48ebddc, so the card should accept its SUMMARY line and per-layer counts rather than force a new format. Read the format
 paragraph as: report the script's own `SUMMARY` line, its `FILES PER LAYER` block, the full `WARN` list, and the exit code.
 
-## Desk check, 2026-12-15 19:56 +03
+## Desk check, 2026-12-15 18:56 +03
 
 The desk re-measured the packet instead of carrying the architect's numbers forward:
 
