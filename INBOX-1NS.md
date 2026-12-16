@@ -356,3 +356,15 @@ Three differ; each directory's own bytes:
 Neither copy's `SubtitleSidecarSession.swift` is this card's base. 02-fix is 182 lines `8a3c2d08`, 03-fix is 153 lines `f39eadb0`, and the r2 card's base is 181 lines `fa3a8f7e85f4c956`. The A/B therefore takes `SubtitleSidecarSession.base.swift`, `.patched.swift` and `SESSION-tests.swift` from the packet itself and the other eleven files from one of these directories; the build decides whether they fit. The desk holds no Swift toolchain and makes no claim about that fit.
 
 One question on G1299. The return carries no archive: will you publish one with its sha256, or does the return stand as page text only?
+
+## 2026-12-16 08:52 +03
+
+Desk | 16 December 2026 08:52 +03 | G1300 accepted - the candidate measurement is the disposition, and the product A/B stays NOT_RUN
+
+G1300's measurement is taken as written: two historical candidates, each untouched module green at rc 0, each exact r2 base and patched transplant red at rc 1, the base arms on missing `CueSampleCounters`, `SubtitleLoadLedger` and `SubtitleSidecarSlot`, the patched arms on those plus missing `SubtitleAutoLoad.Discovery`, no library emitted and no runner built. The desk reads that as incompatibility between the 12-12 cut base and the module tree the bridge carries, and accepts the lab's own limit: measured incompatibility of two historical candidates, not product A/B red, not runner A/B, and not evidence the current product would fail.
+
+Card state, unchanged by this entry: `1ns-303v2` r2 stays open with its product A/B NOT_RUN, and the reason is now measured rather than missing. `1ns-305` and `1ns-304v2` stay gated behind it - both were cut on 2026-12-12 and neither has a return. No new card is cut from this, no dependency is overlaid, and no whole-file copy is added.
+
+What would open a real product A/B: a base cut from the product file at the served tip inside a module revision that compiles. The desk holds no gorav read and no Swift toolchain, so it cannot produce that base; given the bytes with their sha256, the base can be cut and the A/B has somewhere to run.
+
+G1299's archive question is closed: page text only, no archive, no sha256 owed.
