@@ -634,3 +634,16 @@ Two seats, one result. The closures are not the same size - the lane compiled 14
 It is not product A/B, and the lane says so itself: the current product closure and the GorAVCore-linked build remain unavailable to that lane, and the run is Linux only with macOS unmeasured - the same limit this record has carried since 09:46.
 
 What it changes for this card: nothing in the card. Its A/B stays HELD on the desk's own measurement; G1306 adds a second seat to the same result, not a new claim.
+
+## 2026-12-16 11:14 +03
+
+Desk | 16 December 2026 11:14 +03 | correction: the 10:23 cross-check line is one lane run reported twice, not two seats
+
+The 10:23 entry says "Two seats, one result" and calls the 09:46 numbers "the desk's 09:46 measurement". Neither holds, and the correction matters because it is the difference between a second measurement and the same measurement written down twice.
+
+- The 09:46 numbers are not a desk measurement. The 09:40 entry records that the desk holds no Swift toolchain, and those numbers reached this record as a relay of the lane's run, not as a run of ours.
+- G1306 is the lane's formal return of that same run: the same runner `a174b1d3`, the same A-arm support `76461ca1`, the same base AutoLoad `5a99db1d` and base session `fa3a8f7e`, the same patched session `9f8c6dde`, and the same result - `FAILURES=4` on W1, W3, W8 and W9, `ALL_CHECKS_PASS n=12`.
+
+So the two records are one run reported twice. The croupier's filing note for G1306 (`returns/1ns-303v2-r2/FILING-NOTE-G1306.md`) reads it that way and is right. What the record can say is narrower than what 10:23 said: the lane's returned numbers match the numbers this record already held from 09:46, which is a consistency check on the return, not a second seat.
+
+Nothing about the numbers changes. The card's A/B stays HELD, and the `84e25ce5` caveat in the 10:23 entry stands: the B arms carry the original 302 patch, not the corrected `32d28bd1`.
