@@ -524,3 +524,13 @@ The chain, measured on the bridge by bytes and not by the queue's sentence:
 - `1ns-305` patched `36be3092` is `1ns-304v2`'s base (199 lines); `1ns-304v2` patched is `162e20a3` (265 lines), and its own runner is `files/SAMPLE-tests.swift`, `1f8f22f6`, 7,427 B, 156 lines.
 
 Each card names the previous one by name and sha and carries its own test, so the order 302, 303v2, 305, 304v2 is a chain of bytes, not an arrangement of labels.
+
+## 2026-12-16 10:00 +03
+
+Desk | 16 December 2026 10:00 +03 | 304v2 carries the compile-blocked line, and its B arm is recorded as unseparated
+
+`1ns-304v2`'s support file was attempted and cannot be built: with `SubtitleCueSampleRefusal`, `SubtitleSidecarSampleAnswer` and an answer-returning `sample(...)` in support code, the module builds rc 0 and the test does not - 28 errors, the first `ambiguous use of 'sample(session:generation:filmTime:)'`, because the base `sample` returns `Void` and the support copy adds a second function with the same signature. The A arm therefore cannot be made to build without a product-file change, and the card now carries this at the top: **"A/B carried only by the patched run; the base arm is compile-blocked."** The Base section and the run block say the same and ask only for the patched run.
+
+`1ns-304v2`'s patched arm measured 6 of 12, failing S2, S3, S4, S5, S6 and S10. That result is recorded as **unseparated**: this card sits on `1ns-305`'s patched file, and nothing has yet measured whether those six failures come from that base or from this card. It is not written as this card's defect, and it is not written as the base's fault either.
+
+Chain by bytes, unchanged: 303v2 patched `9f8c6dde` is 305's base; 305 patched `36be3092` is 304v2's base; 304v2 patched `162e20a3`; runners `0926a42e` (305) and `1f8f22f6` (304v2).
