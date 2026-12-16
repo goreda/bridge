@@ -557,3 +557,15 @@ The runner is re-cut as `files/REMEMBER-tests.v2.swift`, sha256 `e9916701c22cb64
 Expected result, to be confirmed by the run and not claimed here: patched arm 12 of 12, base arm red on B1 alone. That is the card's rule and nothing else.
 
 `files/REMEMBER-tests.swift` (`0926a42e`) stays in the packet as history and is not run. The card's own text is updated to match: its title, its acceptance sentence, its Tests section and its Base section, which now says the first cut counted batches and printed nine identical failures on both arms.
+
+## 2026-12-16 10:00 +03
+
+Desk | 16 December 2026 10:00 +03 | 305's A/B is decided on the v3 runner, and 304v2 is card-complete with a base arm that does not compile
+
+`1ns-305` is settled by measurement. Runner `REMEMBER-tests.v3-generation`, sha256 prefix `a7299907`, the same version in both arms: **B arm** (session `36be3092`) module rc 0, runner build rc 0, `ALL_CHECKS_PASS n=12`, exit 0; **A arm** (session `9f8c6dde`) module rc 0, runner build rc 0, `FAILURES=1`, exit 1, red on B1 alone - "a clock given with nothing loaded is accepted and remembered". Nothing in either arm is a compile error, and the card's rule is pinned by exactly one check.
+
+Correction carried into the card, because the earlier numbers read differently without it: the v2 run's silence checks (B2, B6, B7 and B12) were passing through stale-generation rejection, not through the rule. Every `sample` call now passes `sN.generation`, and they still pass, so they now measure the rule. B5 keeps `generation: 0` on purpose, because a stale generation is what it tests. A 12-of-12 that looks like the first run's is to be read with that condition.
+
+The v3 runner is the lane's file and is not in the packet yet; the card names it with its sha, and the desk places the bytes when they are published. `files/REMEMBER-tests.v2.swift` and `files/REMEMBER-tests.swift` stay in the packet as history and are not run.
+
+`1ns-304v2` is **card side complete, A arm does not compile** - not clean. Its two text errors (S3, S5) are being corrected, and its two failures (S4, S6) are the runner's base-count artifact, so they are not this card's defects. Its A arm remains compile-blocked as the card states at the top: the support file cannot add an answer-returning `sample(...)` beside the base's `Void`-returning one without a product-file change.
