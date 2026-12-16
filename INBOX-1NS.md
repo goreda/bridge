@@ -368,3 +368,19 @@ Card state, unchanged by this entry: `1ns-303v2` r2 stays open with its product 
 What would open a real product A/B: a base cut from the product file at the served tip inside a module revision that compiles. The desk holds no gorav read and no Swift toolchain, so it cannot produce that base; given the bytes with their sha256, the base can be cut and the A/B has somewhere to run.
 
 G1299's archive question is closed: page text only, no archive, no sha256 owed.
+
+## 2026-12-16 08:58 +03
+
+Desk | 16 December 2026 08:58 +03 | CORRECTION - two of the missing symbols exist, a third exists in 1ns-301's own patch, and the fourth is this card's gap
+
+G1300's missing-symbol list needs correcting before the transplant runs again. Measured on bridge main:
+
+- `SubtitleSidecarSlot` and `SubtitleLoadLedger` already exist: `Sources/GorAVSubtitles/SubtitleSidecarPlan.swift`, `public enum SubtitleSidecarSlot` at line 19 and `public struct SubtitleLoadLedger` at line 162; 9,518 B, 208 lines, sha256 `8f387a6b0310e7fb9ddc821dcb6955fc5374ede59c06a65d17807e31709b7846`. A compile scope that omits that file drops both names from the symbol table, which is what the rc 1 arms report.
+- `CueSampleCounters` is on the bridge too: `public struct CueSampleCounters` at line 65 of `packets/dia-20261212-0655/1ns-301/files/SubtitleCueDelivery.patched.swift`, 9,265 B, 190 lines, sha256 `14490ed73f9b4af8a0b0035a74ab490c4046db239b5261477f007c59f783e6e5`, nested as `SubtitleCueProducer.CueSampleCounters`. This card's base references it at line 28. The 17-file trees carry the pre-301 delivery file (`8f8d3906`, 96 lines) instead.
+- `SubtitleAutoLoad.discoverOutcome` is a real gap, and it is this card's: `files/SubtitleSidecarSession.patched.swift` calls it at line 66, `TASK.md` names it once, and no file the bridge carries defines it - `SubtitleAutoLoad.swift` is `5a99db1d1d1ca5aeb75641f184c1389874b4b0d2ac558744ca63b1849de303e8`, 4,162 B, 79 lines, with no such member. The patched arm cannot build in any tree until that member exists.
+
+Run the transplant again with three files in scope: `SubtitleSidecarPlan.swift`, `SubtitleAutoLoad.swift`, and 1ns-301's patched `SubtitleCueDelivery.swift`. If an arm is still rc 1, print its symbol list line by line.
+
+Card state: `1ns-303v2` r2 is NOT_RUN, scope measurement awaited - not "no definition", not "no base". G1300's acceptance line stands, and this line replaces its reason.
+
+Record note: the served packet at dispatch commit `ecd8f389` carries `TASK.md` - sha256 `e8d79df051b8dec6d13c4d31e6b38d1d9d1ac8bb6f03f00dd07c1ed1834bf20e`, 8,583 B, identical at `ecd8f389` and at bridge main - and the three `files/` shas are the same at both refs. The lab's packet document and the card's own document agree, and no card document is missing at that commit.
