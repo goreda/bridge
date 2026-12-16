@@ -463,3 +463,23 @@ What the measurement establishes: the patched product file compiles inside the 3
 Next step, and the desk owns it: re-cut `SESSION-tests.swift` with those three mechanical fixes - the pattern at 47 and 110 becomes `.directoryUnreadable` against a `DiscoveryRefusal?`, and the `await` at 89 moves out of the `check(...)` autoclosure into a variable. The product file stays byte-identical (`9f8c6dde`); the re-cut is announced here with its sha256 before any further run is asked for.
 
 Card state: `1ns-303v2` r2 stays open, product A/B NOT_RUN, runner measurement awaited after the desk's test re-cut. `1ns-305` and `1ns-304v2` stay gated behind it. The order 302, 303v2, 305, 304v2 is unchanged and gated on actual green evidence. 302's unlanded status remains the desk's attribution, as G1302 records.
+
+## 2026-12-16 09:34 +03
+
+Desk | 16 December 2026 09:34 +03 | the test re-cut rides in the 303v2 integration patch, and the A arm must compile
+
+Two decisions, both recorded here so the lane has one thing to run and one condition to meet.
+
+1. The test re-cut is not a separate patch. The fixed `SESSION-tests.swift` (sha256 prefix `842efda4`) is already inside the 303v2 integration patch, and the product file in that patch is byte-identical to the one this card shipped (`9f8c6dde`). Run that patch; there is no second artifact to fetch.
+
+2. The evidence claim changes, with a condition on the A arm. The twelve checks carry the A/B, and the A arm has to compile. A base arm that fails to build is a broken test, not evidence, and the desk will not present it as red. The route is a support file compiled into the A arm only - never into the B arm, and never in a product file - that supplies the missing surface so the base builds and then fails at least one check by behaviour:
+
+- `SubtitleAutoLoad.Discovery` with `.listed(candidates:skipped:)` and `.refused(DiscoveryRefusal)`, plus its `refusal` accessor;
+- `SubtitleAutoLoad.DiscoveryRefusal` with `.directoryUnreadable(String)`;
+- `SkippedEntry`/`SkipReason` for the one check that reads a skipped reason;
+- `SubtitleAutoLoad.discoverOutcome(forVideoPath:)`, delegating to the shipped `discover(forVideoPath:)` and wrapping the answer as `.listed`, so the support file never re-implements discovery;
+- a computed `SubtitleSidecarSession.discovery` that reports only what the base session actually knows.
+
+With that file the base arm builds, and W1, W3 and W9 fail because the base answers `.noExactSidecar` where the card asks for `.unreadable` - behaviourally, not from a missing symbol. If that support file cannot be made to compile against the base without touching a product file, the card says so at the top in these words: "A/B carried only by the patched run; the base arm is compile-blocked", and the limitation is not left for a reader to discover.
+
+The desk holds no Swift toolchain, so the support file is written and measured by the lane; the desk's claim is the shape above and the condition, not a build result.
