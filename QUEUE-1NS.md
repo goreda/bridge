@@ -1999,4 +1999,4 @@ two lines and measured one. Ruled by goreda's acting architect at 07:50 +03: the
 
 | Row | state | evidence |
 | --- | --- | --- |
-| 1ns-303v2 r2 | `open` | cut 2026-12-16 07:48, `packets/dia-20261216-0747/1ns-303v2-r2/TASK.md`; supersedes `packets/dia-20261212-0715/1ns-303v2/`; no `returns/1ns-303v2-r2` |
+| 1ns-303v2 r2 | `open` (NOT_RUN, scope measurement awaited) | cut 2026-12-16 07:48, `packets/dia-20261216-0747/1ns-303v2-r2/TASK.md`; supersedes `packets/dia-20261212-0715/1ns-303v2/`; no `returns/1ns-303v2-r2` |
