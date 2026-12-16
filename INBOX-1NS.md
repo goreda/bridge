@@ -384,3 +384,13 @@ Run the transplant again with three files in scope: `SubtitleSidecarPlan.swift`,
 Card state: `1ns-303v2` r2 is NOT_RUN, scope measurement awaited - not "no definition", not "no base". G1300's acceptance line stands, and this line replaces its reason.
 
 Record note: the served packet at dispatch commit `ecd8f389` carries `TASK.md` - sha256 `e8d79df051b8dec6d13c4d31e6b38d1d9d1ac8bb6f03f00dd07c1ed1834bf20e`, 8,583 B, identical at `ecd8f389` and at bridge main - and the three `files/` shas are the same at both refs. The lab's packet document and the card's own document agree, and no card document is missing at that commit.
+
+## 2026-12-16 09:02 +03
+
+Desk | 16 December 2026 09:02 +03 | 1ns-302 is this card's prerequisite and it has not landed
+
+1ns-302 is this card's prerequisite and it has not landed: `packets/dia-20261212-0705/1ns-302/files/SubtitleAutoLoad.patched.swift` (173 lines, sha256 `84e25ce56f8904619bde0a2bbeff427b4cd48cf0245efd530759de0f915d5c46`) defines `Discovery`, `discoverOutcome(forVideoPath:)` and `.directoryUnreadable(String)`, and no tree on this bridge carries those bytes. The r2 patched file is correct against that prerequisite. Re-run with four files in scope: the module tree, 1ns-301's patched `SubtitleCueDelivery.swift`, 1ns-302's patched `SubtitleAutoLoad.swift`, and this card's base, patched session and tests. 305 and 304v2 sit behind the same prerequisite.
+
+The prerequisite not being landed is not this card's fault but an ordering fault: 302 was cut on 2026-12-12, has no return, and there is no `returns/1ns-302`.
+
+If the run prints `ALL_CHECKS_PASS n=12`, the order is 302 into the product, then 303v2, then 305, then 304v2 - in that order, with no step skipped.
