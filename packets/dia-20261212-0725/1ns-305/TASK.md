@@ -32,7 +32,7 @@ Acceptance: with nothing loaded, one `sample` at t is accepted and the session h
 
 ## Tests
 
-`files/REMEMBER-tests.v3-generation.swift` (sha256 prefix `a7299907`, the same version in both arms), **twelve** checks executed: **B arm `ALL_CHECKS_PASS n=12`, exit 0; A arm `FAILURES=1`, exit 1, red on B1 alone.** The counts are appearance counts, not batch counts, because `replaceSource` and `close` each deliver one reset batch. `files/REMEMBER-tests.v2.swift` (`e9916701`) and `files/REMEMBER-tests.swift` (`0926a42e`) stay in the packet as history and are not run.
+`files/REMEMBER-tests.v3-generation.swift` (sha256 `a7299907534f9c6b1dc8876de9cab6987cc9e5cad28c5a6b06bdf79df5773ff9`, 8,883 B, 179 lines, the same version in both arms), **twelve** checks executed: **B arm `ALL_CHECKS_PASS n=12`, exit 0; A arm `FAILURES=1`, exit 1, red on B1 alone.** The counts are appearance counts, not batch counts, because `replaceSource` and `close` each deliver one reset batch. `files/REMEMBER-tests.v2.swift` (`e9916701`) and `files/REMEMBER-tests.swift` (`0926a42e`) stay in the packet as history and are not run.
 
 The test builds its own temporary directories and passes a stub loader, so it needs no fixtures.
 
