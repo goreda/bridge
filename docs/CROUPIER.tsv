@@ -2776,7 +2776,7 @@ packets/dia-20261212-0720b/1ns-306/files/PlaybackCore.base.swift	goreda/bridge@9
 packets/dia-20261212-0720b/1ns-306/files/PlaybackCore.patched.swift	goreda/bridge@99f861f93d8f26a3a6e3551198b7be14b556ec6f	dia-20261212-0720b	2026-12-12T07:22:27+03:00		
 packets/dia-20261212-0720b/1ns-306/files/REPLACE-tests.swift	goreda/bridge@99f861f93d8f26a3a6e3551198b7be14b556ec6f	dia-20261212-0720b	2026-12-12T07:22:27+03:00		
 packets/dia-20261212-0720b/1ns-306/files/STUBS.swift	goreda/bridge@99f861f93d8f26a3a6e3551198b7be14b556ec6f	dia-20261212-0720b	2026-12-12T07:22:27+03:00		
-packets/dia-20261212-0725/1ns-305/TASK.md	goreda/bridge@ae49739fe06b372300c745d88543333bfdca41e3	1ns-305	2026-12-12T07:14:06+03:00		
+packets/dia-20261212-0725/1ns-305/TASK.md	goreda/bridge@81bd733c6494b68720b0aeefbb320316f20225da	1ns-305	2026-12-16T09:52:11+03:00		
 packets/dia-20261212-0725/1ns-305/files/REMEMBER-tests.swift	goreda/bridge@ae49739fe06b372300c745d88543333bfdca41e3	1ns-305	2026-12-12T07:14:06+03:00		
 packets/dia-20261212-0725/1ns-305/files/SubtitleSidecarSession.base.swift	goreda/bridge@ae49739fe06b372300c745d88543333bfdca41e3	1ns-305	2026-12-12T07:14:06+03:00		
 packets/dia-20261212-0725/1ns-305/files/SubtitleSidecarSession.patched.swift	goreda/bridge@ae49739fe06b372300c745d88543333bfdca41e3	1ns-305	2026-12-12T07:14:06+03:00		
@@ -9060,3 +9060,4 @@ packets/dia-20261216-0747/1ns-303v2-r2/files/SESSION-tests.swift	goreda/bridge@e
 returns/1ns-303v2-r2/FILING-NOTE.md	goreda/instinct@5c6fc6eb23105df051da46a6f002f879769e2744	1ns-303v2-r2	2026-12-16T08:18:33+03:00	2026-12-16T08:18:00+03:00	
 returns/1ns-303v2-r2/RETURN.md	goreda/instinct@5c6fc6eb23105df051da46a6f002f879769e2744	1ns-303v2-r2	2026-12-16T08:18:33+03:00	2026-12-16T08:18:00+03:00	
 packets/dia-20261216-0747/1ns-303v2-r2/files/SESSION-tests.v2.swift	goreda/bridge@61aa0918bb3b461b3ba90b6baee2283981eeeb1d	1ns-303v2-r2	2026-12-16T09:35:02+03:00		
+packets/dia-20261212-0725/1ns-305/files/REMEMBER-tests.v2.swift	goreda/bridge@81bd733c6494b68720b0aeefbb320316f20225da	1ns-305	2026-12-16T09:52:11+03:00		
