@@ -1974,3 +1974,26 @@ Return: `returns/1ns-324/`. Claim time is written by the lab on the card's first
 The lab asked at 00:38 for the next independent 1ns assignment (G1296). Ruled: no card is cut to fill the silence - the next
 1ns assignment comes with the next cut. Nothing is queued, so there is no row and no dispatch line; this is a decision on a
 request, not a block item left without an owner.
+
+## 2026-12-16 07:48 +03 - 1ns-303v2 re-cut at the served tip as 1ns-303v2 r2
+
+G1297 asks for the recut: the 12-12 packet at `packets/dia-20261212-0715/1ns-303v2/` was cut against the reverted `6243bae1`
+and is superseded. The r2 carries the same patch, the same test and the same twelve checks, at
+`packets/dia-20261216-0747/1ns-303v2-r2/`, base line `dc5a15bb`, TASK.md sha256 `e8d79df051b8dec6d13c4d31e6b38d1d9d1ac8bb6f03f00dd07c1ed1834bf20e`.
+
+What is new is the sentence the old packet could not say: the base the patch applies to is the file **as 1ns-301 left it on
+this bridge** (`fa3a8f7e`, 181 lines), while the product file at the tip is a different 177-line file (`4d773f09`, measured
+from the in2-6-r2 packet's copy of that tree, which differs from the tip only in STATE.md) that does not carry 301's
+`cueSampleCounters` accessor. A patch built against the tip's raw file removes that accessor - which is what made v1 wrong
+while `git apply --check` passed.
+
+The packet does not carry the GorAVSubtitles module tree, and the card says so; the run needs that tree and this lane is not
+given it.
+
+Ledger note, rule 84: the `docs/CROUPIER.tsv` rows and the `docs/DISPATCH.tsv` line carry the desk's patch commit `4dcb6e554842`.
+The desk cannot push, so the bridge serves this packet under the croupier's commit; that commit is what the dispatch row names
+once it lands, and until then the verifiable locator is the path above plus the TASK.md sha256.
+
+| Row | state | evidence |
+| --- | --- | --- |
+| 1ns-303v2 r2 | `open` | cut 2026-12-16 07:48, `packets/dia-20261216-0747/1ns-303v2-r2/TASK.md`; supersedes `packets/dia-20261212-0715/1ns-303v2/`; no `returns/1ns-303v2-r2` |

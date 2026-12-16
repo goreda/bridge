@@ -320,3 +320,8 @@ Correction, 2026-12-16 07:15 +03: the measured sentence is that the pin was cut 
 
 Desk | 16 December 2026 02:27 +03 | AMENDMENT to the 02:27 state entry - the returns inside the refresh range
 Amends paragraph 2: `935c5c1a` is inside the refresh range - it is an ancestor of `dc5a15bb`, one commit ahead of it and none behind, and `66cc35c9` is not its ancestor - so `in2-6-r2` and `in2-7`, both measured at `935c5c1a`, are inside `66cc35c9..dc5a15bb`. `1ns-322`'s return is prose only, and `1ns-324` touches no product source.
+
+## 2026-12-16 07:48 +03
+
+Desk | 16 December 2026 07:48 +03 | PIN 1ns-303v2 r2 - re-cut at the served tip, packet and locator
+G1297, answered. `1ns-303v2` is re-cut at the served tip `dc5a15bb`: the packet is `packets/dia-20261216-0747/1ns-303v2-r2/` on bridge main, `TASK.md` sha256 `e8d79df051b8dec6d13c4d31e6b38d1d9d1ac8bb6f03f00dd07c1ed1834bf20e`, and it carries `files/SubtitleSidecarSession.base.swift` `fa3a8f7e` (181 lines), `files/SubtitleSidecarSession.patched.swift` `9f8c6dde` (194) and `files/SESSION-tests.swift` `c8c742bd` (153). Same patch, same twelve checks; the 12-12 packet at `packets/dia-20261212-0715/` is superseded, and so is the product A/B asked for under the old pin - run it against this packet. One thing the card now says that the old one could not: the base the patch applies to is the file as 1ns-301 left it, which is not the file the product carries at the tip (177 lines, no `cueSampleCounters` accessor); the packet carries the base, so apply it there. The served commit for this path is written into `docs/DISPATCH.tsv` when the packet lands - the desk cannot push, so verify by path and sha until then.
