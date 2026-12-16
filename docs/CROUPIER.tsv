@@ -9053,7 +9053,7 @@ packets/dia-20261216-0635/in2-7-demuxer-policy-closure-r2/Sources/GorAVCore/Boun
 packets/dia-20261216-0635/in2-7-demuxer-policy-closure-r2/Sources/GorAVNativeProbeKit/DemuxerPolicy.swift	goreda/bridge@4264c9dcfa682cbf5576b0547518fb47cc37283c	in2-7	2026-12-16T06:36:09+03:00		
 packets/dia-20261216-0635/in2-7-demuxer-policy-closure-r2/Sources/demuxer-policy-check/main.swift	goreda/bridge@4264c9dcfa682cbf5576b0547518fb47cc37283c	in2-7	2026-12-16T06:36:09+03:00		
 packets/dia-20261216-0635/in2-7-demuxer-policy-closure-r2/in2-7-demuxer-policy-closure-dc5a15bb-r2.tar.gz	goreda/bridge@4264c9dcfa682cbf5576b0547518fb47cc37283c	in2-7	2026-12-16T06:36:09+03:00		
-packets/dia-20261216-0747/1ns-303v2-r2/TASK.md	goreda/bridge@ed26b9edb9ec75cfad8cee7ba7a0574530e12ce6	1ns-303v2-r2	2026-12-16T10:05:29+03:00		
+packets/dia-20261216-0747/1ns-303v2-r2/TASK.md	goreda/bridge@929b96ee8adf66e6cce6632e8f0e5b658ae3942a	1ns-303v2-r2	2026-12-16T10:08:09+03:00		
 packets/dia-20261216-0747/1ns-303v2-r2/files/SubtitleSidecarSession.base.swift	goreda/bridge@ecd8f389c3f3d167bfc48e615787047016a0d186	1ns-303v2-r2	2026-12-16T07:49:08+03:00		
 packets/dia-20261216-0747/1ns-303v2-r2/files/SubtitleSidecarSession.patched.swift	goreda/bridge@ecd8f389c3f3d167bfc48e615787047016a0d186	1ns-303v2-r2	2026-12-16T07:49:08+03:00		
 packets/dia-20261216-0747/1ns-303v2-r2/files/SESSION-tests.swift	goreda/bridge@ecd8f389c3f3d167bfc48e615787047016a0d186	1ns-303v2-r2	2026-12-16T07:49:08+03:00		
@@ -9063,3 +9063,4 @@ packets/dia-20261216-0747/1ns-303v2-r2/files/SESSION-tests.v2.swift	goreda/bridg
 packets/dia-20261212-0725/1ns-305/files/REMEMBER-tests.v2.swift	goreda/bridge@81bd733c6494b68720b0aeefbb320316f20225da	1ns-305	2026-12-16T09:52:11+03:00		
 packets/dia-20261212-0725/1ns-305/files/REMEMBER-tests.v3-generation.swift	goreda/bridge@50fc3acbf0d53795c612e9eaf2d5bdd696e96887	1ns-305	2026-12-16T10:05:28+03:00		
 packets/dia-20261212-0730/1ns-304v2/files/SAMPLE-tests.v3.swift	goreda/bridge@50fc3acbf0d53795c612e9eaf2d5bdd696e96887	1ns-304v2	2026-12-16T10:05:28+03:00		
+packets/dia-20261216-0747/1ns-303v2-r2/files/a-arm-support-303v2.swift	goreda/bridge@929b96ee8adf66e6cce6632e8f0e5b658ae3942a	1ns-303v2-r2	2026-12-16T10:08:09+03:00		
