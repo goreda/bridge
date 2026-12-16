@@ -12,9 +12,9 @@ guard !closed, sourcePath != nil || !embeddedActive.isEmpty, session == self.ses
 self.filmTime = filmTime
 ```
 
-So a session with no sidecar loaded yet never remembered a film time at all. `select()` renders by calling `sampleLastTime()`, which needs `filmTime`; with `filmTime == nil` it does nothing. The result: pick a subtitle while the clock is not advancing - a paused film, or the frames between two ticks - and no cue appears until playback advances and a later sample is accepted. The viewer sees a subtitle choice that does nothing, and nothing anywhere says why.
+So a session with no sidecar loaded yet never remembered a film time at all. `select()` renders by calling `sampleLastTime()`, which needs `filmTime`, and with `filmTime == nil` it does nothing. What this patch changes is the acceptance itself: the session holds its own clock from the first sample, before any source is loaded. It does not change what a selection renders - a source arrives only through `replaceSource`, which clears the clock by design (B11), so a selection after a source change still waits for a new sample, and this card claims nothing there.
 
-The second half is the same fault seen from the other side: a host whose clock is broken keeps calling `sample` and gets nothing back, so the last rendered cue stays on screen. The remembered clock is the only thing that lets the next selection or the next accepted sample render at a real time.
+The second half is the same fault seen from the other side: a host whose clock is broken keeps calling `sample` and gets nothing back, so the last rendered cue stays on screen. The remembered clock is what lets the next accepted sample inside the same source render at a real time; this card pins the recording of that clock, not a change to the render path.
 
 ## The rule this card pins
 
