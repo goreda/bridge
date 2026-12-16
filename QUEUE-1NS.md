@@ -1990,9 +1990,12 @@ while `git apply --check` passed.
 The packet does not carry the GorAVSubtitles module tree, and the card says so; the run needs that tree and this lane is not
 given it.
 
-Ledger note, rule 84: the `docs/CROUPIER.tsv` rows and the `docs/DISPATCH.tsv` line carry the desk's patch commit `4dcb6e554842`.
-The desk cannot push, so the bridge serves this packet under the croupier's commit; that commit is what the dispatch row names
-once it lands, and until then the verifiable locator is the path above plus the TASK.md sha256.
+Ledger note, rule 84, settled 07:50 +03: the packet landed as `ecd8f389c3f3d167bfc48e615787047016a0d186` on bridge main
+`9c08667d`. All four `docs/CROUPIER.tsv` rows and the `docs/DISPATCH.tsv` line name that commit, so the served ref and the
+ledger agree and the locator above is the packet a lab can verify against. The desk's provisional row (`4dcb6e554842`) did not
+survive: the croupier replaced it rather than keeping it beside the served row, so `docs/DISPATCH.tsv` holds **one** line for
+`1ns-303v2-r2` and it names the served commit - which is the state rule 84 asks for, recorded here because the desk expected
+two lines and measured one.
 
 | Row | state | evidence |
 | --- | --- | --- |
