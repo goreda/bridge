@@ -107,7 +107,7 @@ fixtures.
 The base arm compiles: a support file compiled into that arm only - `a-arm-support-303v2.swift`, sha256 prefix `76461ca1`,
 2,914 B, never a product file and never compiled into the patched arm - supplies the missing surface (`Discovery`,
 `DiscoveryRefusal`, the skipped-entry pair, `discoverOutcome` delegating to the shipped `discover`, and a computed
-`SubtitleSidecarSession.discovery` that reports only what the base knows). That support file is not carried on this bridge: the later evidence does not need it, and a card that needs one carries its own. Measured by the desk with this runner: B arm (17 files) module rc 0,
+`SubtitleSidecarSession.discovery` that reports only what the base knows). The support file is carried here as `files/a-arm-support-303v2.swift` (sha256 `76461ca187456ef2d501430beb7ca873ba410bb418221973e0f2d5ec0d437ad1`, 2,914 B, 74 lines) and is compiled into the A arm only, so both arms of this card can be built from this packet. Measured by the desk with this runner: B arm (17 files) module rc 0,
 runner build rc 0, `ALL_CHECKS_PASS n=12`, exit 0; A arm (18 files, the support file compiled here only) module rc 0, runner
 build rc 0, `FAILURES=4`, exit 1, falling on W1, W3, W8 and W9 by behaviour while W2, W4, W5, W6, W7, W10, W11 and W12 pass on
 both arms. No failure is a compile error, and a base arm that does not build is a broken test, not red evidence. The permission

@@ -606,3 +606,11 @@ Three corrections to `1ns-303v2`'s card, all of them the kind that makes a reade
 `1ns-304v2`'s Run block already asks only for the patched run and states the A arm is compile-blocked, so the two cards no longer carry the same Run text: each carries its own measurement.
 
 Support file: `a-arm-support-303v2.swift` (`76461ca1`) is not carried on this bridge. The later evidence does not need it - 305's A arm builds without a support file and goes red on B1, and 304v2 does not accept one - so a card that needs one carries its own. The card says that where it names the file, so a reader knows why it is not in the packet.
+
+## 2026-12-16 10:07 +03
+
+Desk | 16 December 2026 10:07 +03 | 303v2's A-arm support file is in the packet, so both arms build from it
+
+`packets/dia-20261216-0747/1ns-303v2-r2/files/a-arm-support-303v2.swift` - sha256 `76461ca187456ef2d501430beb7ca873ba410bb418221973e0f2d5ec0d437ad1`, 2,914 B, 74 lines. It is compiled into the A arm only, never into the B arm and never as a product file, and the card now says both arms can be built from this packet instead of saying the file is not carried.
+
+The rule is unchanged where it belongs: `1ns-305` and `1ns-304v2` carry no support file. 305's A arm builds without one and goes red on B1, and 304v2 does not accept one, so neither needs it.
