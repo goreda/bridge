@@ -423,3 +423,14 @@ So the series 302 then 303v2 is green, and the 302 + 303v2 integration goes to t
 Correction to the 09:06 entry, carried here so the record is right: `AUTOLOAD-tests.swift` is 120 lines, not 121 - the file ends with a newline, sha256 `d4ce436f4d8c0d3ec89d9dae03369863ae0693099e363b5bdf7186698dc79f31`, 6,290 B. That file is cited by its sha256 from here on, not by a line count.
 
 Record: `docs/DISPATCH.tsv:245` carries 302's row - `1ns-302`, `1ns`, `2026-12-12T07:06:33+03:00`, `8d3a8d8696d56e9dd7fc3d9496a6df11b8abe052` - under the header `card, lab, dispatched_at, packet_commit, superseded_packet_commit`, so the bridge packet commit is documented there. A gorav-side dispatch commit is not a field in that file and the bridge carries none. Base pin `1351be55` is verified: `SubtitleAutoLoad.swift` there is sha256 `5a99db1d1d1ca5ae`, 4,162 B, 78 newlines.
+
+## 2026-12-16 09:18 +03
+
+Desk | 16 December 2026 09:18 +03 | byte correction to the 09:14 entry - the two re-cut shas
+
+The closing sentence of the 09:14 entry names two shas that are not the bytes that reached the tree. Corrected here, and the old values are named so a reader who goes looking for them finds this line instead of a mystery.
+
+- 302's fixed `SubtitleAutoLoad.swift` is sha256 prefix `32d28bd1`, 8,639 B. The `5da9db4b` / 8,640 B reported earlier carries one extra line ending and is superseded.
+- 303v2's fixed `SESSION-tests.swift` is sha256 prefix `842efda4`, 7,336 B. The `ed605079` / 7,337 B reported earlier carries the same extra line ending and is superseded.
+
+The packet's own recorded shas are unchanged and still hold: the patched session `9f8c6dde` and `AUTOLOAD-tests.swift` `d4ce436f`. A re-cut must land on `32d28bd1` and `842efda4`; a different cut says "supersede" and names what it replaces.
