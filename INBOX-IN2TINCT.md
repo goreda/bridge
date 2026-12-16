@@ -96,7 +96,7 @@ One thing this is not: it is not the card's acceptance. The card asked for a run
 
 Desk | 16 December 2026 02:27 +03 | STATE the gor fork, the vendored engine refresh, and what it does to your cards
 
-Owner state, published as given. It is the owner's account of his own tree, not a desk measurement: the desk has no read of gor and does not verify it.
+goreda's acting architect's account, relayed for the labs. It is not a desk measurement: the desk has no read of gor and does not verify it.
 
 1. Fork. On 2026-12-16 gor's UI sources returned to their pre-topic state, `c9f607de`. The failed UI-geometry commits stay in history and are not deleted. Seven non-UI changes were re-applied as duplicate commits on top of that state: input F8/F9 with HUD open; the diag ffmpeg child counter; magnet priority order with the uindex diagnosis; gorav lifecycleState; the screen-capture rebuild cap; live-caption 1.0s; the spine hudClamp trace.
 
