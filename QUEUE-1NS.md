@@ -1995,7 +1995,7 @@ Ledger note, rule 84, settled 07:50 +03: the packet landed as `ecd8f389c3f3d167b
 ledger agree and the locator above is the packet a lab can verify against. The desk's provisional row (`4dcb6e554842`) did not
 survive: the croupier replaced it rather than keeping it beside the served row, so `docs/DISPATCH.tsv` holds **one** line for
 `1ns-303v2-r2` and it names the served commit - which is the state rule 84 asks for, recorded here because the desk expected
-two lines and measured one.
+two lines and measured one. Ruled by the owner at 07:50 +03: the provisional row is not restored - one line, naming the served commit, and a ledger never keeps a sha the bridge did not serve.
 
 | Row | state | evidence |
 | --- | --- | --- |
