@@ -394,3 +394,17 @@ Desk | 16 December 2026 09:02 +03 | 1ns-302 is this card's prerequisite and it h
 The prerequisite not being landed is not this card's fault but an ordering fault: 302 was cut on 2026-12-12, has no return, and there is no `returns/1ns-302`.
 
 If the run prints `ALL_CHECKS_PASS n=12`, the order is 302 into the product, then 303v2, then 305, then 304v2 - in that order, with no step skipped.
+
+## 2026-12-16 09:06 +03
+
+Desk | 16 December 2026 09:06 +03 | 302's code and its test disagree in the symlink branch, and both cases fall into one arm
+
+Measured with 302's patched `SubtitleAutoLoad.swift` in the module tree: the module compiles (17 sources, rc 0, 0 errors 0 warnings), and `AUTOLOAD-tests.swift` (sha256 `d4ce436f4d8c0d3ec89d9dae03369863ae0693099e363b5bdf7186698dc79f31`, 121 lines) runs 11 of 12 - A7 fails, `FAILURES=1`, exit 1.
+
+The cause is in the code, not the environment. In `discoverOutcome` the symlink walk reads attributes at each hop and writes `.attributesUnreadable` when that read fails (`SubtitleAutoLoad.patched.swift:136-140`), while `.symlinkUnresolved` is written only when `destinationOfSymbolicLink` itself throws (`:147-150`). A dangling link resolves its destination string successfully, so the walk steps onto a missing target, the next attribute read fails, and the entry is skipped as `.attributesUnreadable`. A7 expects `.symlinkUnresolved` (`AUTOLOAD-tests.swift:68-74`).
+
+Proposed split, one branch: after `destinationOfSymbolicLink` resolves the target, a target that is missing answers `.symlinkUnresolved`; a target that is present but whose attributes cannot be read answers `.attributesUnreadable`. Then the code and A7 agree.
+
+Two ways to close it, and the return says which was taken and shows `ALL_CHECKS_PASS n=12`: the code is re-cut with that split, or the test's expectation is corrected to the current reason. The A arm stays red either way - the base file has no `discoverOutcome` (26 errors, all "type 'SubtitleAutoLoad' has no member 'discoverOutcome'").
+
+This does not hold the series: the four-file 303v2 run goes ahead with the same fix in a temporary copy. 302's dispatch commit is `8d3a8d8696d56e9dd7fc3d9496a6df11b8abe052` (`docs/DISPATCH.tsv:245`, 2026-12-12T07:06:33+03:00), and `docs/CROUPIER.tsv:2768` attributes the base file to `goreda/gorav@7e9446b5` while `TASK.md:3` declares the base pin as gorav `1351be55`.
