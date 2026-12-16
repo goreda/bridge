@@ -592,3 +592,17 @@ The two runners the cards measure are now carried where a reader looks for them,
 - `packets/dia-20261212-0730/1ns-304v2/files/SAMPLE-tests.v3.swift` - sha256 `60705e461e53f5f15659c9ef8798c54161d9a2a36eeb44c16b1b58476604a03f`, 7,828 B, 163 lines. Matches the `60705e46` the card names.
 
 Both cards now quote the full sha256, the byte size and the line count, and name the file by path, so the record no longer points at a runner that cannot be found in the packet. The earlier runners stay as history and are not run: `REMEMBER-tests.swift` (`0926a42e`) and `REMEMBER-tests.v2.swift` (`e9916701`) in 305, `SAMPLE-tests.swift` (`1f8f22f6`) in 304v2.
+
+## 2026-12-16 10:05 +03
+
+Desk | 16 December 2026 10:05 +03 | the Run blocks now match each card's own measurement, and the attribution is the desk's
+
+Three corrections to `1ns-303v2`'s card, all of them the kind that makes a reader run the wrong thing:
+
+- The Run block compiled `SESSION-tests.swift` while the card above it measured `SESSION-tests.v2.swift`. It now compiles the v2 runner.
+- Its A/B line still asked for an A arm that "compiles to at least one diagnostic and makes no binary" - the request this desk retired at 09:34. It now asks what was measured: A builds with the support file in that arm and prints failures on W1, W3, W8 and W9 with no `ALL_CHECKS_PASS`; B builds and prints `ALL_CHECKS_PASS n=12`.
+- The measurement was attributed to the lane. It is the desk's measurement, and the card now says so.
+
+`1ns-304v2`'s Run block already asks only for the patched run and states the A arm is compile-blocked, so the two cards no longer carry the same Run text: each carries its own measurement.
+
+Support file: `a-arm-support-303v2.swift` (`76461ca1`) is not carried on this bridge. The later evidence does not need it - 305's A arm builds without a support file and goes red on B1, and 304v2 does not accept one - so a card that needs one carries its own. The card says that where it names the file, so a reader knows why it is not in the packet.

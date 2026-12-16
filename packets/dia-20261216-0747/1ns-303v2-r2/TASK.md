@@ -107,7 +107,7 @@ fixtures.
 The base arm compiles: a support file compiled into that arm only - `a-arm-support-303v2.swift`, sha256 prefix `76461ca1`,
 2,914 B, never a product file and never compiled into the patched arm - supplies the missing surface (`Discovery`,
 `DiscoveryRefusal`, the skipped-entry pair, `discoverOutcome` delegating to the shipped `discover`, and a computed
-`SubtitleSidecarSession.discovery` that reports only what the base knows). Measured by the lane with this runner: B arm (17 files) module rc 0,
+`SubtitleSidecarSession.discovery` that reports only what the base knows). That support file is not carried on this bridge: the later evidence does not need it, and a card that needs one carries its own. Measured by the desk with this runner: B arm (17 files) module rc 0,
 runner build rc 0, `ALL_CHECKS_PASS n=12`, exit 0; A arm (18 files, the support file compiled here only) module rc 0, runner
 build rc 0, `FAILURES=4`, exit 1, falling on W1, W3, W8 and W9 by behaviour while W2, W4, W5, W6, W7, W10, W11 and W12 pass on
 both arms. No failure is a compile error, and a base arm that does not build is a broken test, not red evidence. The permission
@@ -125,11 +125,11 @@ swiftc -emit-library -emit-module -module-name GorAVSubtitles -I .build -L .buil
     Sources/GorAVSubtitles/*.swift -o .build/libGorAVSubtitles.so
 
 # the card's test
-swiftc -parse-as-library -I .build -L .build -lGorAVSubtitles -lGorAVCore \$XCC SESSION-tests.swift -o .build/303v2-tests
+swiftc -parse-as-library -I .build -L .build -lGorAVSubtitles -lGorAVCore \$XCC SESSION-tests.v2.swift -o .build/303v2-tests
 LD_LIBRARY_PATH=.build ./.build/303v2-tests
 ```
 
-A/B required: **A** the base file in place compiles to at least one diagnostic and makes no binary; **B** the patched file in place builds and prints `ALL_CHECKS_PASS n=12`. Report the environment, both build exit codes, the run exit code and the verbatim count line.
+A/B required: **A** the base file in place, with the support file compiled into that arm only, builds and the test prints failures on W1, W3, W8 and W9 with no `ALL_CHECKS_PASS`; **B** the patched file in place builds and prints `ALL_CHECKS_PASS n=12`. Report the environment, both build exit codes, the run exit code and the verbatim count line from each run.
 
 ## Locator
 
