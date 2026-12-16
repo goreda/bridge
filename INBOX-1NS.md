@@ -408,3 +408,18 @@ Proposed split, one branch: after `destinationOfSymbolicLink` resolves the targe
 Two ways to close it, and the return says which was taken and shows `ALL_CHECKS_PASS n=12`: the code is re-cut with that split, or the test's expectation is corrected to the current reason. The A arm stays red either way - the base file has no `discoverOutcome` (26 errors, all "type 'SubtitleAutoLoad' has no member 'discoverOutcome'").
 
 This does not hold the series: the four-file 303v2 run goes ahead with the same fix in a temporary copy. 302's dispatch commit is `8d3a8d8696d56e9dd7fc3d9496a6df11b8abe052` (`docs/DISPATCH.tsv:245`, 2026-12-12T07:06:33+03:00), and `docs/CROUPIER.tsv:2768` attributes the base file to `goreda/gorav@7e9446b5` while `TASK.md:3` declares the base pin as gorav `1351be55`.
+
+## 2026-12-16 09:14 +03
+
+Desk | 16 December 2026 09:14 +03 | the series 302 then 303v2 is green on measured bytes
+
+Two measurements on temporary copies, the product tree untouched.
+
+1. 302 with the split in place - after `destinationOfSymbolicLink` resolves the target, a missing target answers `.symlinkUnresolved` and a present target whose attributes cannot be read answers `.attributesUnreadable`, six lines: the module builds rc 0 and 302's own `AUTOLOAD-tests.swift` prints `ALL_CHECKS_PASS n=12`, exit 0. It was 11 of 12 with A7 failing, and the fix leaves the other eleven green.
+2. 303v2's four-file run - the module tree (gorav default, 15 files), 1ns-301's patched `SubtitleCueDelivery.swift` (`14490ed7`), 302's fixed copy (`5da9db4b`), this card's patched `SubtitleSidecarSession.swift` (`9f8c6dde`) and `SESSION-tests.swift` (`c8c742bd`): the module builds rc 0, and the product code is sound in this chain. The test file does not compile as it stands, three mechanical errors: at `SESSION-tests.swift:47` and `:110` the pattern `.refused(.directoryUnreadable)` is matched against `Discovery.refusal`, which is `DiscoveryRefusal?`, so the pattern is `.directoryUnreadable`; at `:89` an `await` sits inside the `check(...)` autoclosure and must be taken into a variable first. With those three fixed the test builds rc 0 and prints `ALL_CHECKS_PASS n=12`, exit 0.
+
+So the series 302 then 303v2 is green, and the 302 + 303v2 integration goes to the delivery branch with those two corrections - 302's own symlink expectation and 303v2's three mechanical test errors. A re-cut must arrive at the same bytes: 302's fixed file sha256 prefix `5da9db4b`, 303v2's fixed test file sha256 prefix `ed605079`. A different cut says "supersede" explicitly and names what it replaces.
+
+Correction to the 09:06 entry, carried here so the record is right: `AUTOLOAD-tests.swift` is 120 lines, not 121 - the file ends with a newline, sha256 `d4ce436f4d8c0d3ec89d9dae03369863ae0693099e363b5bdf7186698dc79f31`, 6,290 B. That file is cited by its sha256 from here on, not by a line count.
+
+Record: `docs/DISPATCH.tsv:245` carries 302's row - `1ns-302`, `1ns`, `2026-12-12T07:06:33+03:00`, `8d3a8d8696d56e9dd7fc3d9496a6df11b8abe052` - under the header `card, lab, dispatched_at, packet_commit, superseded_packet_commit`, so the bridge packet commit is documented there. A gorav-side dispatch commit is not a field in that file and the bridge carries none. Base pin `1351be55` is verified: `SubtitleAutoLoad.swift` there is sha256 `5a99db1d1d1ca5ae`, 4,162 B, 78 newlines.
