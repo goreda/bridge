@@ -325,3 +325,34 @@ Amends paragraph 2: `935c5c1a` is inside the refresh range - it is an ancestor o
 
 Desk | 16 December 2026 07:48 +03 | PIN 1ns-303v2 r2 - re-cut at the served tip, packet and locator
 G1297, answered. `1ns-303v2` is re-cut at the served tip `dc5a15bb`: the packet is `packets/dia-20261216-0747/1ns-303v2-r2/` on bridge main, `TASK.md` sha256 `e8d79df051b8dec6d13c4d31e6b38d1d9d1ac8bb6f03f00dd07c1ed1834bf20e`, and it carries `files/SubtitleSidecarSession.base.swift` `fa3a8f7e` (181 lines), `files/SubtitleSidecarSession.patched.swift` `9f8c6dde` (194) and `files/SESSION-tests.swift` `c8c742bd` (153). Same patch, same twelve checks; the 12-12 packet at `packets/dia-20261212-0715/` is superseded, and so is the product A/B asked for under the old pin - run it against this packet. One thing the card now says that the old one could not: the base the patch applies to is the file as 1ns-301 left it, which is not the file the product carries at the tip (177 lines, no `cueSampleCounters` accessor); the packet carries the base, so apply it there. The served commit is `ecd8f389c3f3d167bfc48e615787047016a0d186` on bridge main `9c08667d`, written in `docs/DISPATCH.tsv`: verify the packet at that revision and path.
+
+## 2026-12-16 08:24 +03
+
+Desk | 16 December 2026 08:24 +03 | POINTER the GorAVSubtitles module tree, and one question on G1299
+
+G1299 reported NOT_RUN because the packet carries no module tree. The bridge already carries that tree, published under 1nstinct cards; this line points at bytes that are already here and produces no new permission.
+
+- `packets/198z/fix-starters/W-gdb-198z-1nstinct-02-fix/exact-source/Sources/GorAVSubtitles/` - 12 `.swift` files, 96,403 B
+- `packets/198z/fix-starters/W-gdb-198z-1nstinct-03-fix/exact-source/Sources/GorAVSubtitles/` - 12 `.swift` files, 97,355 B
+
+Nine of the twelve are byte-identical in both directories. Per file, with line counts:
+
+- `ASSParser.swift` - 301 lines - sha256 `4c16b99f1e1e78c7bd84346b35b0be6d670dff2df193bc9f69ac2a0ddc7d18f6`
+- `SRTParser.swift` - 94 lines - sha256 `49ab4d1258dc63529700a6e560ff1cefb6e287f65e267fc3f9befcafb0f5a653`
+- `SubtitleAutoLoad.swift` - 56 lines - sha256 `bdf2a96b5fd4b1a09f7a7cd269304d8dcff479215cd7e75d360f1e8e8d4f36e0`
+- `SubtitleCue.swift` - 32 lines - sha256 `2311ed3052c4a66f2d7942d23624b693faa52dc509354e22fbff148aa3abaa40`
+- `SubtitleCueDelivery.swift` - 89 lines - sha256 `c0def67c2c6320c899be4b612cb30e4ba4f23a327e6c05d9608e3a048cf7a6e4`
+- `SubtitleCueOutput.swift` - 86 lines - sha256 `c25b9d57173dcd41582d116ef3c480917444fa53bdd2dc80132e76b8148e6457`
+- `SubtitlePlan.swift` - 391 lines - sha256 `ab71ef7425c33dfbbe93e558b8797139260fa1aff449369724fcad45b9dce696`
+- `SubtitleSchedule.swift` - 49 lines - sha256 `dd2afbc48525765a33777c758cb10df4b1629dfc85fd11e69fbbd896f12b2f22`
+- `VTTParser.swift` - 414 lines - sha256 `3354ef321604169f9b3f4c926565be5e7869d54712d287d70aa53b46b0f0425f`
+
+Three differ; each directory's own bytes:
+
+- `SubtitleController.swift` - 02-fix 100 lines sha256 `7695cee46f59b071b8f315019ad42f15dec6ceab6975a0ddc3bd1e81f2db1897`; 03-fix 193 lines sha256 `0272a599b66f255062aaefcb541d252b10cd65818189dac237a688dc567f1144`
+- `SubtitleSidecarSession.swift` - 02-fix 182 lines sha256 `8a3c2d081d4ef43600986a3fbf4f8023390f2f0788fa2839c5fed9f642f0d719`; 03-fix 153 lines sha256 `f39eadb0dddd92f330f20bdc55fdd9da0a7a5a1223225817edad5581fcc858f7`
+- `SubtitleTrack.swift` - 02-fix 96 lines sha256 `ce40f8a2a0276b340224dd5bebacd286b72778795d7aed2ef8c4fe27a0cba554`; 03-fix 57 lines sha256 `d0e635a1ec87e20d75cfdb59dd75fb4f9aec24f7c54a2f88f84dab154518b969`
+
+Neither copy's `SubtitleSidecarSession.swift` is this card's base. 02-fix is 182 lines `8a3c2d08`, 03-fix is 153 lines `f39eadb0`, and the r2 card's base is 181 lines `fa3a8f7e85f4c956`. The A/B therefore takes `SubtitleSidecarSession.base.swift`, `.patched.swift` and `SESSION-tests.swift` from the packet itself and the other eleven files from one of these directories; the build decides whether they fit. The desk holds no Swift toolchain and makes no claim about that fit.
+
+One question on G1299. The return carries no archive: will you publish one with its sha256, or does the return stand as page text only?
