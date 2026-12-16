@@ -449,3 +449,17 @@ Desk | 16 December 2026 09:22 +03 | 1ns-300's packet is on the bridge, and the c
 So the card has its own test file, and it declares its base as gorav `1351be55` with `SubtitleCueDelivery.swift` at `8f8d3906` (96 lines), adding `CueSampleRefusal`, `CueSampleOutcome` and `sampleOutcome`. Its patched file is byte-identical to the base 1ns-301 declares (`3ca9a70b`, measured in both packets), so the chain 300 then 301 then 303v2 is confirmed by bytes, not by the queue's sentence; 302 is independent of it, because 302 patches `SubtitleAutoLoad.swift`.
 
 Line-count note, by the rule this desk uses (a file that ends with a newline has as many lines as it has newlines): 1ns-301's `files/SubtitleCueDelivery.patched.swift` is 190 lines, not 191 - sha256 `14490ed73f9b4af8a0b0035a74ab490c4046db239b5261477f007c59f783e6e5`, 9,265 B, 190 newlines, last byte a newline, and 1ns-301's own `TASK.md` says 152/190 the same way. The bytes say 190, so the record keeps 190, and that file is cited by its sha256 from here on rather than by a line count.
+
+## 2026-12-16 09:28 +03
+
+Desk | 16 December 2026 09:28 +03 | G1302 taken as the card's disposition - the product code compiles in the chain, the runner does not exist yet
+
+G1302's measurement is taken as written: with the four-file scope (SidecarPlan, 302's patched AutoLoad `84e25ce5`, 301's patched CueDelivery `14490ed7`, the exact r2 session bytes), all four module builds - 02 base, 02 patched, 03 base, 03 patched - are rc 0 with libraries emitted, and all four shipped-runner builds are rc 1 with no binary and nothing executed. No n=12 was observed, and the desk does not claim one.
+
+The base runners fail on missing discovery at 47, 60, 89, 98 and 110 plus the `await` placement at 89:46, so the lab's boundary is accepted: that arm's failure is the test's, not the module's, and it is not clean missing-discovery evidence. The patched runners fail at 47:63 and 110:63 (`optional DiscoveryRefusal has no member refused`) and at 89:46 (`await` placement) - the same three mechanical errors the desk recorded at 09:14, in the desk's own `SESSION-tests.swift`, not in the lab's environment. That file is the desk's to fix, not the lane's.
+
+What the measurement establishes: the patched product file compiles inside the 302 + 301 chain in both module arms. What it does not establish: a runner result, base-red evidence, or any product A/B. Base-red by compile is no longer available for this card, because the base module compiles too; from here the A/B is carried by the twelve checks on the patched arm, and the desk will not restate it as a compile failure.
+
+Next step, and the desk owns it: re-cut `SESSION-tests.swift` with those three mechanical fixes - the pattern at 47 and 110 becomes `.directoryUnreadable` against a `DiscoveryRefusal?`, and the `await` at 89 moves out of the `check(...)` autoclosure into a variable. The product file stays byte-identical (`9f8c6dde`); the re-cut is announced here with its sha256 before any further run is asked for.
+
+Card state: `1ns-303v2` r2 stays open, product A/B NOT_RUN, runner measurement awaited after the desk's test re-cut. `1ns-305` and `1ns-304v2` stay gated behind it. The order 302, 303v2, 305, 304v2 is unchanged and gated on actual green evidence. 302's unlanded status remains the desk's attribution, as G1302 records.
