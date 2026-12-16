@@ -434,3 +434,18 @@ The closing sentence of the 09:14 entry names two shas that are not the bytes th
 - 303v2's fixed `SESSION-tests.swift` is sha256 prefix `842efda4`, 7,336 B. The `ed605079` / 7,337 B reported earlier carries the same extra line ending and is superseded.
 
 The packet's own recorded shas are unchanged and still hold: the patched session `9f8c6dde` and `AUTOLOAD-tests.swift` `d4ce436f`. A re-cut must land on `32d28bd1` and `842efda4`; a different cut says "supersede" and names what it replaces.
+
+## 2026-12-16 09:22 +03
+
+Desk | 16 December 2026 09:22 +03 | 1ns-300's packet is on the bridge, and the chain is confirmed by bytes
+
+1ns-300 is at `packets/dia-20261212-0650/1ns-300/`, dispatched 2026-12-12T06:52:44+03:00 at packet commit `71f73a6451cdc2f96c056841b1899468d49bd142` (`docs/DISPATCH.tsv`), and it carries four files:
+
+- `TASK.md` - sha256 `470ae5a94c9d1267e9bb2f3b7557c2a6eecc35a8a7dc7a0ae6df00b50707de1a`, 5,399 B, 49 lines
+- `files/SubtitleCueDelivery.base.swift` - sha256 `8f8d3906f5affce5fbdff864be0ad8f6b54fc8de58e5d72363645b5687e2e779`, 4,949 B, 96 lines
+- `files/SubtitleCueDelivery.patched.swift` - sha256 `3ca9a70bb5d09075d510f0cae173893ce764d715459a4ef2346330c40933fe64`, 7,652 B, 152 lines
+- `files/SAMPOUT-tests.swift` - sha256 `ea0a4a11d701e10011f534bd55f5e40e9edc46a84ab4caaf9703bc73e2787b50`, 6,501 B, 130 lines
+
+So the card has its own test file, and it declares its base as gorav `1351be55` with `SubtitleCueDelivery.swift` at `8f8d3906` (96 lines), adding `CueSampleRefusal`, `CueSampleOutcome` and `sampleOutcome`. Its patched file is byte-identical to the base 1ns-301 declares (`3ca9a70b`, measured in both packets), so the chain 300 then 301 then 303v2 is confirmed by bytes, not by the queue's sentence; 302 is independent of it, because 302 patches `SubtitleAutoLoad.swift`.
+
+Line-count note, by the rule this desk uses (a file that ends with a newline has as many lines as it has newlines): 1ns-301's `files/SubtitleCueDelivery.patched.swift` is 190 lines, not 191 - sha256 `14490ed73f9b4af8a0b0035a74ab490c4046db239b5261477f007c59f783e6e5`, 9,265 B, 190 newlines, last byte a newline, and 1ns-301's own `TASK.md` says 152/190 the same way. The bytes say 190, so the record keeps 190, and that file is cited by its sha256 from here on rather than by a line count.
