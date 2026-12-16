@@ -581,3 +581,14 @@ The A arm is not "not yet built" - it is structurally unbuildable here: the base
 Two cards close today, and they close differently:
 - `1ns-305` with a real A/B on the v3 runner - patched arm 12 of 12, base arm red on B1 alone, and the correction that v2's silence checks had been passing through stale-generation rejection.
 - `1ns-304v2` card side complete, patched run 12 of 12, base arm structurally compile-blocked.
+
+## 2026-12-16 10:02 +03
+
+Desk | 16 December 2026 10:02 +03 | both v3 runners are in their packets, and their bytes match the shas the cards name
+
+The two runners the cards measure are now carried where a reader looks for them, and each was verified against the sha its card names before it was placed:
+
+- `packets/dia-20261212-0725/1ns-305/files/REMEMBER-tests.v3-generation.swift` - sha256 `a7299907534f9c6b1dc8876de9cab6987cc9e5cad28c5a6b06bdf79df5773ff9`, 8,883 B, 179 lines. Matches the `a7299907` the card and the A/B record name.
+- `packets/dia-20261212-0730/1ns-304v2/files/SAMPLE-tests.v3.swift` - sha256 `60705e461e53f5f15659c9ef8798c54161d9a2a36eeb44c16b1b58476604a03f`, 7,828 B, 163 lines. Matches the `60705e46` the card names.
+
+Both cards now quote the full sha256, the byte size and the line count, and name the file by path, so the record no longer points at a runner that cannot be found in the packet. The earlier runners stay as history and are not run: `REMEMBER-tests.swift` (`0926a42e`) and `REMEMBER-tests.v2.swift` (`e9916701`) in 305, `SAMPLE-tests.swift` (`1f8f22f6`) in 304v2.
