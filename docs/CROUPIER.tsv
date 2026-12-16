@@ -2776,7 +2776,7 @@ packets/dia-20261212-0720b/1ns-306/files/PlaybackCore.base.swift	goreda/bridge@9
 packets/dia-20261212-0720b/1ns-306/files/PlaybackCore.patched.swift	goreda/bridge@99f861f93d8f26a3a6e3551198b7be14b556ec6f	dia-20261212-0720b	2026-12-12T07:22:27+03:00		
 packets/dia-20261212-0720b/1ns-306/files/REPLACE-tests.swift	goreda/bridge@99f861f93d8f26a3a6e3551198b7be14b556ec6f	dia-20261212-0720b	2026-12-12T07:22:27+03:00		
 packets/dia-20261212-0720b/1ns-306/files/STUBS.swift	goreda/bridge@99f861f93d8f26a3a6e3551198b7be14b556ec6f	dia-20261212-0720b	2026-12-12T07:22:27+03:00		
-packets/dia-20261212-0725/1ns-305/TASK.md	goreda/bridge@50fc3acbf0d53795c612e9eaf2d5bdd696e96887	1ns-305	2026-12-16T10:05:28+03:00		
+packets/dia-20261212-0725/1ns-305/TASK.md	goreda/bridge@0de6bb4a49559e18be695d67b12f862d601b3837	1ns-305	2026-12-16T10:10:24+03:00		
 packets/dia-20261212-0725/1ns-305/files/REMEMBER-tests.swift	goreda/bridge@ae49739fe06b372300c745d88543333bfdca41e3	1ns-305	2026-12-12T07:14:06+03:00		
 packets/dia-20261212-0725/1ns-305/files/SubtitleSidecarSession.base.swift	goreda/bridge@ae49739fe06b372300c745d88543333bfdca41e3	1ns-305	2026-12-12T07:14:06+03:00		
 packets/dia-20261212-0725/1ns-305/files/SubtitleSidecarSession.patched.swift	goreda/bridge@ae49739fe06b372300c745d88543333bfdca41e3	1ns-305	2026-12-12T07:14:06+03:00		
