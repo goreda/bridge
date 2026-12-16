@@ -34,7 +34,7 @@ The test builds its own temporary directories and passes a stub loader, so it ne
 
 ## Base
 
-**Base red by construction: at least one diagnostic** (`SubtitleSidecarSampleAnswer` and `SubtitleCueSampleRefusal` do not exist at the base). Its text is whatever the run prints. `SubtitleSidecarSession`, `SubtitleSidecarSelection`, `SubtitleSidecarRefusal`, `SubtitleCueBatch` and `SubtitleTrack` exist at the base and must not appear as missing.
+**Base red by behaviour, not by a broken build.** The base compiles, so the red is the test's. The two names this card adds - `SubtitleSidecarSampleAnswer` and `SubtitleCueSampleRefusal` - are supplied to the A arm by a support file compiled into that arm only, `a-arm-support-304v2.swift`, which is never a product file and is never compiled into the B arm; the base then fails at least one check by behaviour. If that support file cannot be made to compile against the base without touching a product file, the card carries this sentence at the top instead: "A/B carried only by the patched run; the base arm is compile-blocked", and the limitation is not left for a reader to discover. `SubtitleSidecarSession`, `SubtitleSidecarSelection`, `SubtitleSidecarRefusal`, `SubtitleCueBatch` and `SubtitleTrack` exist at the base and must not appear as missing.
 
 ## Run
 
@@ -48,4 +48,4 @@ swiftc -parse-as-library -I .build -L .build -lGorAVSubtitles -lGorAVCore \$XCC 
 LD_LIBRARY_PATH=.build ./.build/304v2-tests
 ```
 
-A/B required: **A** the base file in place compiles to at least one diagnostic and makes no binary; **B** the patched file in place builds and prints `ALL_CHECKS_PASS n=12`. Report the environment, both build exit codes, the run exit code and the verbatim count line.
+A/B required: **A** the base file in place, with the A-arm support file compiled into that arm only, builds and the test prints a failure with no `ALL_CHECKS_PASS`; **B** the patched file in place builds and prints `ALL_CHECKS_PASS n=12`. Report the environment, both build exit codes, the run exit code and the verbatim count line from each run.
