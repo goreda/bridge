@@ -534,3 +534,26 @@ Desk | 16 December 2026 10:00 +03 | 304v2 carries the compile-blocked line, and 
 `1ns-304v2`'s patched arm measured 6 of 12, failing S2, S3, S4, S5, S6 and S10. That result is recorded as **unseparated**: this card sits on `1ns-305`'s patched file, and nothing has yet measured whether those six failures come from that base or from this card. It is not written as this card's defect, and it is not written as the base's fault either.
 
 Chain by bytes, unchanged: 303v2 patched `9f8c6dde` is 305's base; 305 patched `36be3092` is 304v2's base; 304v2 patched `162e20a3`; runners `0926a42e` (305) and `1f8f22f6` (304v2).
+
+## 2026-12-16 09:51 +03
+
+Desk | 16 December 2026 09:51 +03 | the nine failures are eight harness and one card, and the runner is re-cut on appearance counts
+
+Both arms printed the same nine FAIL lines, so the run was measuring the harness, not the card. The mechanism is in the product and is not a defect: `SubtitleSidecarSession.replaceSource` calls `clearGeneration()`, which calls `producer.advance()`, and `advance()` returns `batch(reset: true, events: output.reset())` - a batch even when there is nothing to reset - which `emit` then delivers. `close()` delivers a batch the same way. So every session that sets a source emits one reset batch, and every check written as `box.count == 0` counted that batch.
+
+Line by line:
+
+- B2, B3, B4, B5, B6, B7 and B12 assert `box.count == 0` and each sees the one reset batch from `replaceSource` or `close`. Harness, not the card.
+- B8 asserts `box.count == 1` and saw two, the reset batch plus the appeared batch. Harness.
+- B1 is the card's own contradiction: it sampled with nothing loaded, then called `replaceSource`, which clears the clock, so nothing could render. That is the one real failure, and it is the one this desk caused by writing B1 against the flow B11 forbids.
+- B9, B10 and B11 passed, and B11 passed only because its `||` let it ignore the reset batch.
+
+The runner is re-cut as `files/REMEMBER-tests.v2.swift`, sha256 `e9916701c22cb6499aabe94581d501d31f57e0567ae1a29d116e8a2fc6f01da0`, 179 lines:
+
+- every count is an appearance count (`appearedCount`), so the reset batches from `replaceSource` and `close` no longer count as behaviour;
+- B1 is rewritten to the acceptance criterion and does not use the render path: with nothing loaded, one `sample` at 1.5 must be accepted and remembered. The base refuses it at its guard and leaves the clock nil; the patched `sample` writes it. The stored clock is read through `Mirror`, because the session exposes no accessor for it - a test-only read, no product file touched;
+- B11 keeps `replaceSource` clearing the clock, unchanged in substance, and no longer relies on a `||`.
+
+Expected result, to be confirmed by the run and not claimed here: patched arm 12 of 12, base arm red on B1 alone. That is the card's rule and nothing else.
+
+`files/REMEMBER-tests.swift` (`0926a42e`) stays in the packet as history and is not run. The card's own text is updated to match: its title, its acceptance sentence, its Tests section and its Base section, which now says the first cut counted batches and printed nine identical failures on both arms.
