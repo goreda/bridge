@@ -32,13 +32,13 @@ Acceptance: with nothing loaded, one `sample` at t is accepted and the session h
 
 ## Tests
 
-`files/REMEMBER-tests.v2.swift` (sha256 `e9916701c22cb6499aabe94581d501d31f57e0567ae1a29d116e8a2fc6f01da0`, 179 lines), **twelve** checks executed, `ALL_CHECKS_PASS n=12`. The counts are appearance counts, not batch counts: `replaceSource` and `close` each deliver one reset batch, so a batch count measures the harness's own clear rather than the card. `files/REMEMBER-tests.swift` (`0926a42e`) stays in the packet as history and is not run.
+`files/REMEMBER-tests.v3-generation.swift` (sha256 prefix `a7299907`, the same version in both arms), **twelve** checks executed: **B arm `ALL_CHECKS_PASS n=12`, exit 0; A arm `FAILURES=1`, exit 1, red on B1 alone.** The counts are appearance counts, not batch counts, because `replaceSource` and `close` each deliver one reset batch. `files/REMEMBER-tests.v2.swift` (`e9916701`) and `files/REMEMBER-tests.swift` (`0926a42e`) stay in the packet as history and are not run.
 
 The test builds its own temporary directories and passes a stub loader, so it needs no fixtures.
 
 ## Base
 
-**The base compiles; the red is one check.** The base fails B1 - its `sample` refuses a clock given with nothing loaded, so the stored clock stays nil - and passes the other eleven. A first cut of this runner counted batches instead of appearances and printed the same nine failures on both arms; that was the harness measuring `replaceSource`'s and `close`'s own reset batches, not the card. No failure is a compile error.
+**The base compiles; the red is one check.** Measured with the v3 runner: patched arm 12 of 12, base arm red on B1 alone - `a clock given with nothing loaded is accepted and remembered` - because the base's `sample` refuses that clock and leaves the stored value nil. No failure in either arm is a compile error. Two earlier runners are recorded here so the numbers are read correctly: the first cut counted batches instead of appearances and printed nine identical failures on both arms, and v2 passed the silence checks (B2, B6, B7, B12) through stale-generation rejection - every `sample` call now passes `sN.generation`, so those checks pass because the rule holds, not because the generation was stale. B5 keeps `generation: 0` on purpose, since a stale generation is the thing it tests.
 
 ## Run
 
@@ -48,7 +48,7 @@ swiftc -emit-library -emit-module -module-name GorAVSubtitles -I .build -L .buil
     Sources/GorAVSubtitles/*.swift -o .build/libGorAVSubtitles.so
 
 # the card's test
-swiftc -parse-as-library -I .build -L .build -lGorAVSubtitles -lGorAVCore \$XCC REMEMBER-tests.v2.swift -o .build/305-tests
+swiftc -parse-as-library -I .build -L .build -lGorAVSubtitles -lGorAVCore \$XCC REMEMBER-tests.v3-generation.swift -o .build/305-tests
 LD_LIBRARY_PATH=.build ./.build/305-tests
 ```
 
