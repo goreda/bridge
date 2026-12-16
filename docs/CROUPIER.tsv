@@ -9053,3 +9053,7 @@ packets/dia-20261216-0635/in2-7-demuxer-policy-closure-r2/Sources/GorAVCore/Boun
 packets/dia-20261216-0635/in2-7-demuxer-policy-closure-r2/Sources/GorAVNativeProbeKit/DemuxerPolicy.swift	goreda/bridge@4264c9dcfa682cbf5576b0547518fb47cc37283c	in2-7	2026-12-16T06:36:09+03:00		
 packets/dia-20261216-0635/in2-7-demuxer-policy-closure-r2/Sources/demuxer-policy-check/main.swift	goreda/bridge@4264c9dcfa682cbf5576b0547518fb47cc37283c	in2-7	2026-12-16T06:36:09+03:00		
 packets/dia-20261216-0635/in2-7-demuxer-policy-closure-r2/in2-7-demuxer-policy-closure-dc5a15bb-r2.tar.gz	goreda/bridge@4264c9dcfa682cbf5576b0547518fb47cc37283c	in2-7	2026-12-16T06:36:09+03:00		
+packets/dia-20261216-0747/1ns-303v2-r2/TASK.md	goreda/bridge@ecd8f389c3f3d167bfc48e615787047016a0d186	1ns-303v2-r2	2026-12-16T07:49:08+03:00		
+packets/dia-20261216-0747/1ns-303v2-r2/files/SubtitleSidecarSession.base.swift	goreda/bridge@ecd8f389c3f3d167bfc48e615787047016a0d186	1ns-303v2-r2	2026-12-16T07:49:08+03:00		
+packets/dia-20261216-0747/1ns-303v2-r2/files/SubtitleSidecarSession.patched.swift	goreda/bridge@ecd8f389c3f3d167bfc48e615787047016a0d186	1ns-303v2-r2	2026-12-16T07:49:08+03:00		
+packets/dia-20261216-0747/1ns-303v2-r2/files/SESSION-tests.swift	goreda/bridge@ecd8f389c3f3d167bfc48e615787047016a0d186	1ns-303v2-r2	2026-12-16T07:49:08+03:00		
