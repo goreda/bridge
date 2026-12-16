@@ -614,3 +614,9 @@ Desk | 16 December 2026 10:07 +03 | 303v2's A-arm support file is in the packet,
 `packets/dia-20261216-0747/1ns-303v2-r2/files/a-arm-support-303v2.swift` - sha256 `76461ca187456ef2d501430beb7ca873ba410bb418221973e0f2d5ec0d437ad1`, 2,914 B, 74 lines. It is compiled into the A arm only, never into the B arm and never as a product file, and the card now says both arms can be built from this packet instead of saying the file is not carried.
 
 The rule is unchanged where it belongs: `1ns-305` and `1ns-304v2` carry no support file. 305's A arm builds without one and goes red on B1, and 304v2 does not accept one, so neither needs it.
+
+## 2026-12-16 10:09 +03
+
+Desk | 16 December 2026 10:09 +03 | 305's rationale no longer claims a render change the patch does not make
+
+`1ns-305`'s "Why this row" still said that a selection made while the clock is not advancing renders at the remembered clock, and that the remembered clock is what lets the next selection render at a real time. The card's own acceptance sentence and B11 say otherwise - a source arrives only through `replaceSource`, which clears the clock by design - and the measurement shows the base renders at a remembered clock too once a source is set. The paragraph now states what the patch actually changes: the clock is accepted and recorded before any source is loaded, and the render path is not part of this card's claim.
