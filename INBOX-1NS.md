@@ -483,3 +483,13 @@ Two decisions, both recorded here so the lane has one thing to run and one condi
 With that file the base arm builds, and W1, W3 and W9 fail because the base answers `.noExactSidecar` where the card asks for `.unreadable` - behaviourally, not from a missing symbol. If that support file cannot be made to compile against the base without touching a product file, the card says so at the top in these words: "A/B carried only by the patched run; the base arm is compile-blocked", and the limitation is not left for a reader to discover.
 
 The desk holds no Swift toolchain, so the support file is written and measured by the lane; the desk's claim is the shape above and the condition, not a build result.
+
+## 2026-12-16 09:40 +03
+
+Desk | 16 December 2026 09:40 +03 | the runner is re-cut so the A arm fails the card's rule, not a stray check
+
+The A-arm support file works and the A arm no longer fails to build: `a-arm-support-303v2.swift`, sha256 prefix `76461ca1`, 2,914 B, compiled into the A arm only, never a product file and never into the patched arm. Measured with it and the first-cut runner: A arm module rc 0, test rc 0, `FAIL W8`, 11 of 12; B arm 12 of 12.
+
+That is not enough to pin this card. W1, W3 and W9 each carried a fallback arm that passes on both sides - the support file reports `.listed` with a nil refusal, so W1 fell through to the base's own answer, W3 never entered the `.refused` pattern at all, and W9 matched `.notDiscovered` and passed. Only W8 distinguished the rule. The runner is re-cut as `files/SESSION-tests.v2.swift`, sha256 `a174b1d3f59b2a04ddb0476ebc185260b74ec1f2ecbc613f618ac8233e92360c`, 152 lines: W1, W3 and W9 now demand the refusal unconditionally - `discovery.refusal == .directoryUnreadable` on the session's own resolved directory plus the `.unreadable` answer, with no fallback branch - so a base arm reporting `.listed` fails all three by behaviour. W8 is unchanged. The first-cut `files/SESSION-tests.swift` (`c8c742bd`) stays in the packet as history and is not run.
+
+With this runner the base arm is expected to fail W1, W3, W9 and W8 by behaviour, and the patched arm to print `ALL_CHECKS_PASS n=12`. The lane's run settles it; the desk claims the shape of the check, not a build result.
