@@ -107,9 +107,12 @@ fixtures.
 The base arm compiles: a support file compiled into that arm only - `a-arm-support-303v2.swift`, sha256 prefix `76461ca1`,
 2,914 B, never a product file and never compiled into the patched arm - supplies the missing surface (`Discovery`,
 `DiscoveryRefusal`, the skipped-entry pair, `discoverOutcome` delegating to the shipped `discover`, and a computed
-`SubtitleSidecarSession.discovery` that reports only what the base knows). Measured by the lane with the first-cut runner: base
-arm module rc 0 and test rc 0 with `FAIL W8`, 11 of 12; patched arm 12 of 12. With this runner the base arm is expected to fail
-W1, W3, W9 and W8 by behaviour - a base arm that does not build is a broken test, not red evidence, and is not accepted here.
+`SubtitleSidecarSession.discovery` that reports only what the base knows). Measured by the lane with this runner: B arm (17 files) module rc 0,
+runner build rc 0, `ALL_CHECKS_PASS n=12`, exit 0; A arm (18 files, the support file compiled here only) module rc 0, runner
+build rc 0, `FAILURES=4`, exit 1, falling on W1, W3, W8 and W9 by behaviour while W2, W4, W5, W6, W7, W10, W11 and W12 pass on
+both arms. No failure is a compile error, and a base arm that does not build is a broken test, not red evidence. The permission
+scenario is measured on Linux only, where a `0o111` directory cannot be listed by a non-root user; macOS was not measured and
+this card claims nothing there.
 
 `SubtitleSidecarSession`, `SubtitleSidecarSelection`, `SubtitleSidecarRefusal`, `SubtitleAutoLoad`, `SubtitleCueProducer` and
 `SubtitleTrack` exist at the base and must not appear as missing.

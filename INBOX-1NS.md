@@ -493,3 +493,21 @@ The A-arm support file works and the A arm no longer fails to build: `a-arm-supp
 That is not enough to pin this card. W1, W3 and W9 each carried a fallback arm that passes on both sides - the support file reports `.listed` with a nil refusal, so W1 fell through to the base's own answer, W3 never entered the `.refused` pattern at all, and W9 matched `.notDiscovered` and passed. Only W8 distinguished the rule. The runner is re-cut as `files/SESSION-tests.v2.swift`, sha256 `a174b1d3f59b2a04ddb0476ebc185260b74ec1f2ecbc613f618ac8233e92360c`, 152 lines: W1, W3 and W9 now demand the refusal unconditionally - `discovery.refusal == .directoryUnreadable` on the session's own resolved directory plus the `.unreadable` answer, with no fallback branch - so a base arm reporting `.listed` fails all three by behaviour. W8 is unchanged. The first-cut `files/SESSION-tests.swift` (`c8c742bd`) stays in the packet as history and is not run.
 
 With this runner the base arm is expected to fail W1, W3, W9 and W8 by behaviour, and the patched arm to print `ALL_CHECKS_PASS n=12`. The lane's run settles it; the desk claims the shape of the check, not a build result.
+
+## 2026-12-16 09:46 +03
+
+Desk | 16 December 2026 09:46 +03 | the A/B is real: the base arm fails four checks by behaviour, the patched arm is 12 of 12
+
+Measured with `files/SESSION-tests.v2.swift` (`a174b1d3`):
+
+- **B arm**, 17 files - the landing tree, 1ns-301's patched CueDelivery `14490ed7`, 1ns-302's patched AutoLoad `84e25ce5`, this card's session `9f8c6dde`: module rc 0, runner build rc 0, `ALL_CHECKS_PASS n=12`, exit 0.
+- **A arm**, 18 files - the same tree and CueDelivery, the base AutoLoad `5a99db1d`, the base session `fa3a8f7e`, and the support file `76461ca1` compiled into this arm only: module rc 0, runner build rc 0, `FAILURES=4`, exit 1. The four that fall, by name: W1 (an unlistable directory must answer `.unreadable`, not `.noExactSidecar`), W3 (the session's discovery answer must name the directory it could not read), W8 (skipped entries must ride on the session's discovery answer), W9 (an explicit path in an unlistable directory must answer `.unreadable`).
+- The other eight - W2, W4, W5, W6, W7, W10, W11 and W12 - pass on both arms, so this card does not change them.
+
+No failure is a compile error: both arms build the module and the runner, and the base arm is red on behaviour. The card's product A/B is therefore **HELD** - patched arm 12 of 12, base arm red on four checks that name the rule.
+
+Conditions of the run: Swift 6.0.3, Linux x86_64, temporary copies, product files untouched, the support file is not a product file and is not compiled into the B arm.
+
+Limit that stays open: the permission scenario is measured on Linux only, where a `0o111` directory cannot be listed by a non-root user. macOS was not measured, and this card claims nothing there.
+
+Chain note: this card's runner moves from `842efda4` to `a174b1d3` (`files/SESSION-tests.v2.swift`) and the product files are unchanged at `9f8c6dde`. `1ns-305` and `1ns-304v2` sit behind the same prerequisite, and the order is unchanged: 302, then 303v2, then 305, then 304v2.
