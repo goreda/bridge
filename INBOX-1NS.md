@@ -620,3 +620,17 @@ The rule is unchanged where it belongs: `1ns-305` and `1ns-304v2` carry no suppo
 Desk | 16 December 2026 10:09 +03 | 305's rationale no longer claims a render change the patch does not make
 
 `1ns-305`'s "Why this row" still said that a selection made while the clock is not advancing renders at the remembered clock, and that the remembered clock is what lets the next selection render at a real time. The card's own acceptance sentence and B11 say otherwise - a source arrives only through `replaceSource`, which clears the clock by design - and the measurement shows the base renders at a remembered clock too once a source is set. The paragraph now states what the patch actually changes: the clock is accepted and recorded before any source is loaded, and the render path is not part of this card's claim.
+
+## 2026-12-16 10:23 +03
+
+Desk | 16 December 2026 10:23 +03 | G1306 cross-checks the 303v2 A/B on a second seat, and its B arms carry the original 302 patch
+
+G1306 (lab, 2026-12-16 10:15 Europe/Istanbul) ran the same contrast on its own seat - Swift 6.0.3, x86_64 Linux, UID 1000 - with the same served runner `a174b1d3`, the same A-arm support file `76461ca1` in the A arm only, the same base AutoLoad `5a99db1d` and base session `fa3a8f7e` in the A arm, and the same patched session `9f8c6dde` in the B arm. It got the same answer the desk recorded at 09:46: A arm module rc 0, runner rc 0, run rc 1, `FAILURES=4` falling on W1, W3, W8 and W9; B arm rc 0, `ALL_CHECKS_PASS n=12`.
+
+Two seats, one result. The closures are not the same size - the lane compiled 14 sources plus the runner in each A arm and 13 plus the runner in each B arm, against the desk's 18 and 17 - so this is agreement on the outcome, not a byte-identical rerun.
+
+**The B arms carry the original 302 patch `84e25ce5`, not the corrected `32d28bd1`.** The B-arm evidence in G1306 is evidence about `84e25ce5`; it does not validate the corrected 302, and nothing here moves 302's status.
+
+It is not product A/B, and the lane says so itself: the current product closure and the GorAVCore-linked build remain unavailable to that lane, and the run is Linux only with macOS unmeasured - the same limit this record has carried since 09:46.
+
+What it changes for this card: nothing in the card. Its A/B stays HELD on the desk's own measurement; G1306 adds a second seat to the same result, not a new claim.
