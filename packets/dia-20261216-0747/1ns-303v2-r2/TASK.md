@@ -28,8 +28,10 @@ because it is built on them, and that chain is not this lane's to run.
 ## What this packet carries, and what it does not
 
 It carries this card, `files/SubtitleSidecarSession.base.swift`, `files/SubtitleSidecarSession.patched.swift` (sha256
-`9f8c6ddec9eae3dc4e6d5e311f53441b4e4fbb7fc052af9dec756d6f44c37696`, 194 lines) and `files/SESSION-tests.swift` (sha256
-`c8c742bd6b3d796f1e687f5568a618d790af9aaf2242dad0ce6375183a132569`, 153 lines).
+`9f8c6ddec9eae3dc4e6d5e311f53441b4e4fbb7fc052af9dec756d6f44c37696`, 194 lines), `files/SESSION-tests.v2.swift` (sha256
+`a174b1d3f59b2a04ddb0476ebc185260b74ec1f2ecbc613f618ac8233e92360c`, 152 lines - the runner this card is measured with) and
+`files/SESSION-tests.swift` (sha256 `c8c742bd6b3d796f1e687f5568a618d790af9aaf2242dad0ce6375183a132569`, 153 lines - the
+first cut, kept as history; do not run it).
 
 It does **not** carry the GorAVSubtitles module tree. The run below builds that module, and this lane is not given it; the
 desk cannot say whether the module at the tip compiles this patch. If your seat has the tree, run the A/B against it and
@@ -86,23 +88,31 @@ host's explicit pick)`. This is a **product-file patch**, not a new file.
 
 ## Tests
 
-`files/SESSION-tests.swift` (sha256 `c8c742bd6b3d796f1e687f5568a618d790af9aaf2242dad0ce6375183a132569`, unchanged from v1),
-**twelve** checks executed, `ALL_CHECKS_PASS n=12`: the session's answer follows its discovery fact; the video is still
-accepted when the folder cannot be read; the session carries the discovery answer; candidates stay empty when discovery is
-refused; a readable folder with no sidecars stays `.noExactSidecar`; a readable folder with an exact srt still selects it; a
-new source resets the discovery answer; skipped entries ride on the session's answer; an explicit path follows the same fact; a
-non-absolute path is still `.unsupportedSource`; a directory as the source is still `.sourceUnavailable`; and an exact ass is
-`.unsupportedASS` while a closed session is `.closed`.
+`files/SESSION-tests.v2.swift` (sha256 `a174b1d3f59b2a04ddb0476ebc185260b74ec1f2ecbc613f618ac8233e92360c`, 152 lines),
+**twelve** checks executed, `ALL_CHECKS_PASS n=12`: an unlistable directory answers `.unreadable`, not `.noExactSidecar`; the
+video is still accepted when the folder cannot be read; the session's discovery answer names the directory it could not read;
+candidates stay empty when discovery is refused; a readable folder with no sidecars stays `.noExactSidecar`; a readable folder
+with an exact srt still selects it; a new source resets the discovery answer; skipped entries ride on the session's answer; an
+explicit path in an unlistable directory answers `.unreadable`; a non-absolute path is still `.unsupportedSource`; a directory
+as the source is still `.sourceUnavailable`; and an exact ass is `.unsupportedASS` while a closed session is `.closed`.
 
-The unreadable-directory arm is made with `chmod 0o111` (traverse but no list). A runner that can still list such a directory
-(root) exercises the other arm of the same rule: the check pins that the answer follows discovery, not which arm the
-environment reaches. The test builds its own temporary directories and passes a stub loader, so it needs no fixtures.
+Three checks - W1, W3 and W9 - demand the refusal with no fallback arm: they assert `discovery.refusal == .directoryUnreadable`
+on the session's own resolved directory and the `.unreadable` answer, so a runner that cannot make a directory unlistable
+(root) fails them rather than silently checking something else. W8 is unchanged. The unreadable-directory arm is made with
+`chmod 0o111` (traverse but no list). The test builds its own temporary directories and passes a stub loader, so it needs no
+fixtures.
 
-## Base red by construction
+## Base red by behaviour, not by a broken build
 
-At least one diagnostic (`discovery` does not exist at the base; 301 and 302 must be landed first). Its text is whatever the
-run prints. `SubtitleSidecarSession`, `SubtitleSidecarSelection`, `SubtitleSidecarRefusal`, `SubtitleAutoLoad`,
-`SubtitleCueProducer` and `SubtitleTrack` exist at the base and must not appear as missing.
+The base arm compiles: a support file compiled into that arm only - `a-arm-support-303v2.swift`, sha256 prefix `76461ca1`,
+2,914 B, never a product file and never compiled into the patched arm - supplies the missing surface (`Discovery`,
+`DiscoveryRefusal`, the skipped-entry pair, `discoverOutcome` delegating to the shipped `discover`, and a computed
+`SubtitleSidecarSession.discovery` that reports only what the base knows). Measured by the lane with the first-cut runner: base
+arm module rc 0 and test rc 0 with `FAIL W8`, 11 of 12; patched arm 12 of 12. With this runner the base arm is expected to fail
+W1, W3, W9 and W8 by behaviour - a base arm that does not build is a broken test, not red evidence, and is not accepted here.
+
+`SubtitleSidecarSession`, `SubtitleSidecarSelection`, `SubtitleSidecarRefusal`, `SubtitleAutoLoad`, `SubtitleCueProducer` and
+`SubtitleTrack` exist at the base and must not appear as missing.
 
 ## Run
 
