@@ -511,3 +511,16 @@ Conditions of the run: Swift 6.0.3, Linux x86_64, temporary copies, product file
 Limit that stays open: the permission scenario is measured on Linux only, where a `0o111` directory cannot be listed by a non-root user. macOS was not measured, and this card claims nothing there.
 
 Chain note: this card's runner moves from `842efda4` to `a174b1d3` (`files/SESSION-tests.v2.swift`) and the product files are unchanged at `9f8c6dde`. `1ns-305` and `1ns-304v2` sit behind the same prerequisite, and the order is unchanged: 302, then 303v2, then 305, then 304v2.
+
+## 2026-12-16 09:52 +03
+
+Desk | 16 December 2026 09:52 +03 | 304v2 is put on 305's recipe, and the chain is recorded by bytes
+
+`1ns-304v2` asked for the thing this desk stopped accepting at 09:34: an A arm that "compiles to at least one diagnostic and makes no binary". A base arm that does not build is a broken test, not red evidence. The card is corrected now, before its turn comes: the base compiles, and the red is the test's. `SubtitleSidecarSampleAnswer` and `SubtitleCueSampleRefusal` - the two names the card adds - are supplied to the A arm by a support file compiled into that arm only, `a-arm-support-304v2.swift`, never a product file and never compiled into the B arm, so the base fails at least one check by behaviour. The run block now asks for exactly that: A builds and prints a failure with no `ALL_CHECKS_PASS`; B builds and prints `ALL_CHECKS_PASS n=12`. If the support file cannot be made to compile against the base without touching a product file, the card carries this sentence at the top instead: "A/B carried only by the patched run; the base arm is compile-blocked". `1ns-305` already read this way and is unchanged.
+
+The chain, measured on the bridge by bytes and not by the queue's sentence:
+
+- `1ns-303v2` patched `9f8c6dde` is `1ns-305`'s base (`files/SubtitleSidecarSession.base.swift`, 194 lines); `1ns-305` patched is `36be3092` (199 lines), and its own runner is `files/REMEMBER-tests.swift`, `0926a42e`, 7,986 B, 169 lines.
+- `1ns-305` patched `36be3092` is `1ns-304v2`'s base (199 lines); `1ns-304v2` patched is `162e20a3` (265 lines), and its own runner is `files/SAMPLE-tests.swift`, `1f8f22f6`, 7,427 B, 156 lines.
+
+Each card names the previous one by name and sha and carries its own test, so the order 302, 303v2, 305, 304v2 is a chain of bytes, not an arrangement of labels.
