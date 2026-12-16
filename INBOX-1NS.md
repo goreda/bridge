@@ -569,3 +569,15 @@ Correction carried into the card, because the earlier numbers read differently w
 The v3 runner is the lane's file and is not in the packet yet; the card names it with its sha, and the desk places the bytes when they are published. `files/REMEMBER-tests.v2.swift` and `files/REMEMBER-tests.swift` stay in the packet as history and are not run.
 
 `1ns-304v2` is **card side complete, A arm does not compile** - not clean. Its two text errors (S3, S5) are being corrected, and its two failures (S4, S6) are the runner's base-count artifact, so they are not this card's defects. Its A arm remains compile-blocked as the card states at the top: the support file cannot add an answer-returning `sample(...)` beside the base's `Void`-returning one without a product-file change.
+
+## 2026-12-16 10:01 +03
+
+Desk | 16 December 2026 10:01 +03 | 304v2 is card-complete with a structurally blocked base arm, and both cards close today
+
+`1ns-304v2`, measured: runner `SAMPLE-tests.v3` (sha256 prefix `60705e46`), session `162e20a3` - module rc 0, runner build rc 0, `ALL_CHECKS_PASS n=12`, exit 0. Two expectations were corrected in that runner and both were errors in this card's own text, not in the product: S3's silent frame inside the cue at 1.6, and S5's expected generation after `seekBegan`.
+
+The A arm is not "not yet built" - it is structurally unbuildable here: the base `sample` returns `Void` and the API this card adds does not exist in it, so no support file can supply the answer-returning surface without a product-file change. The record therefore reads **the evidence is the patched run only**: not clean, and not this card at fault. That is the sentence a later reader needs, and the card carries it at the top.
+
+Two cards close today, and they close differently:
+- `1ns-305` with a real A/B on the v3 runner - patched arm 12 of 12, base arm red on B1 alone, and the correction that v2's silence checks had been passing through stale-generation rejection.
+- `1ns-304v2` card side complete, patched run 12 of 12, base arm structurally compile-blocked.
