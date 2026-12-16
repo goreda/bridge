@@ -1,4 +1,4 @@
-# 1ns-305 - a subtitle selected while the clock is not advancing renders at the clock already given
+# 1ns-305 - a clock given before anything is loaded is accepted and remembered
 
 Block dia-20261212-0725. Module: GorAVSubtitles. Size M1. Base pin: `Sources/GorAVSubtitles/SubtitleSidecarSession.swift` as 1ns-303v2 left it, sha256 `9f8c6ddec9eae3dc4e6d5e311f53441b4e4fbb7fc052af9dec756d6f44c37696` (194 lines). **Chains on 1ns-303v2 landing first** (patch 373), which chains on 1ns-301 and 1ns-302.
 
@@ -20,7 +20,7 @@ The second half is the same fault seen from the other side: a host whose clock i
 
 **The clock is remembered as soon as it is this session's own finite clock at the current generation.** `sample` keeps every refusal it had - a closed session, another session's clock, a non-finite clock and a stale generation are all still dropped, and none of them is remembered - but the "nothing loaded" condition no longer stops the clock from being remembered. A session with nothing loaded still samples nothing and still emits nothing; it simply remembers the time it was given.
 
-Acceptance: with nothing loaded, one `sample` at t, then `replaceSource` and a selection whose cue covers t, the cue appears in that same selection, with no further sample.
+Acceptance: with nothing loaded, one `sample` at t is accepted and the session holds t as its clock. Rendering at t is not the acceptance criterion here: a source arrives only through `replaceSource`, which clears the clock by design (B11), so what this card pins is the acceptance itself.
 
 ## Required surface (product-file patch, no new file)
 
@@ -32,13 +32,13 @@ Acceptance: with nothing loaded, one `sample` at t, then `replaceSource` and a s
 
 ## Tests
 
-`files/REMEMBER-tests.swift` (sha256 `0926a42e8bb308227545c0610a8b0cc09ae991ef079efe303c541f617984c2c4`), **twelve** checks executed, `ALL_CHECKS_PASS n=12`: a subtitle selected at a remembered clock renders at once (the acceptance criterion); without a clock given first the same flow emits nothing, so the check measures the change; another session's clock is not remembered; a non-finite clock is not remembered; a stale generation's clock is not remembered; a remembered clock outside the cue renders nothing; `seekBegan` clears the remembered clock; a sample inside the cue with a loaded source still emits exactly once; an embedded-only session still expires its cue at the clock; the remembering sample itself emits nothing; `replaceSource` clears the remembered clock; and a closed session remembers nothing.
+`files/REMEMBER-tests.v2.swift` (sha256 `e9916701c22cb6499aabe94581d501d31f57e0567ae1a29d116e8a2fc6f01da0`, 179 lines), **twelve** checks executed, `ALL_CHECKS_PASS n=12`. The counts are appearance counts, not batch counts: `replaceSource` and `close` each deliver one reset batch, so a batch count measures the harness's own clear rather than the card. `files/REMEMBER-tests.swift` (`0926a42e`) stays in the packet as history and is not run.
 
 The test builds its own temporary directories and passes a stub loader, so it needs no fixtures.
 
 ## Base
 
-**Base red by construction: at least one diagnostic.** The base compiles, so the red is the test's: B1 and B2 assert the acceptance criterion and the base fails B1 (nothing renders after selection). Its text is whatever the run prints. `SubtitleSidecarSession`, `SubtitleCueBatch`, `SubtitleCueOutput`, `SubtitleController` and `SubtitleTrack` exist at the base and must not appear as missing.
+**The base compiles; the red is one check.** The base fails B1 - its `sample` refuses a clock given with nothing loaded, so the stored clock stays nil - and passes the other eleven. A first cut of this runner counted batches instead of appearances and printed the same nine failures on both arms; that was the harness measuring `replaceSource`'s and `close`'s own reset batches, not the card. No failure is a compile error.
 
 ## Run
 
@@ -48,7 +48,7 @@ swiftc -emit-library -emit-module -module-name GorAVSubtitles -I .build -L .buil
     Sources/GorAVSubtitles/*.swift -o .build/libGorAVSubtitles.so
 
 # the card's test
-swiftc -parse-as-library -I .build -L .build -lGorAVSubtitles -lGorAVCore \$XCC REMEMBER-tests.swift -o .build/305-tests
+swiftc -parse-as-library -I .build -L .build -lGorAVSubtitles -lGorAVCore \$XCC REMEMBER-tests.v2.swift -o .build/305-tests
 LD_LIBRARY_PATH=.build ./.build/305-tests
 ```
 
