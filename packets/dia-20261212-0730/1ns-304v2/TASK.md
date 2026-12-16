@@ -1,5 +1,7 @@
 # 1ns-304v2 - a host clock sample answers instead of returning nothing
 
+**A/B carried only by the patched run; the base arm is compile-blocked.** The A-arm support file this card asked for cannot be built: with `SubtitleCueSampleRefusal`, `SubtitleSidecarSampleAnswer` and an answer-returning `sample(...)` added in support code, the module builds rc 0 but the test does not compile - 28 errors, the first `ambiguous use of 'sample(session:generation:filmTime:)'`, because the base `sample` returns `Void` and the support copy adds a second function with the same signature. So the base arm cannot be made to build without touching a product file, and this card's A/B is the patched run only.
+
 Block dia-20261212-0730. Module: GorAVSubtitles. Size M1. Base pin: `Sources/GorAVSubtitles/SubtitleSidecarSession.swift` as 1ns-305 left it, sha256 `36be30926f7dd8c031ce04b4ea9816b26b06b10f17914e1c62a185d8d98a6a7a` (199 lines). **Chains on 1ns-305 landing first** (patch 375), which chains on 1ns-303v2 (373), 1ns-302 (371) and 1ns-301 (370).
 
 (The naming card was first cut against the 303v2 base as `packets/dia-20261212-0720/1ns-304`; that cut was never sent, and it is superseded by this one, which is cut against the behaviour card it must land after - both rewrite `sample`, so only one ordering can land.)
@@ -34,7 +36,7 @@ The test builds its own temporary directories and passes a stub loader, so it ne
 
 ## Base
 
-**Base red by behaviour, not by a broken build.** The base compiles, so the red is the test's. The two names this card adds - `SubtitleSidecarSampleAnswer` and `SubtitleCueSampleRefusal` - are supplied to the A arm by a support file compiled into that arm only, `a-arm-support-304v2.swift`, which is never a product file and is never compiled into the B arm; the base then fails at least one check by behaviour. If that support file cannot be made to compile against the base without touching a product file, the card carries this sentence at the top instead: "A/B carried only by the patched run; the base arm is compile-blocked", and the limitation is not left for a reader to discover. `SubtitleSidecarSession`, `SubtitleSidecarSelection`, `SubtitleSidecarRefusal`, `SubtitleCueBatch` and `SubtitleTrack` exist at the base and must not appear as missing.
+**The base arm is compile-blocked, and that is stated at the top of this card.** The support file was attempted and cannot be built: `SubtitleCueSampleRefusal` and `SubtitleSidecarSampleAnswer` compile, but an answer-returning `sample(...)` beside the base's `Void`-returning one makes the call ambiguous, 28 errors, so the base arm cannot build without a product-file change. This card therefore does not claim a red base arm at all; its evidence is the patched run. `SubtitleSidecarSession`, `SubtitleSidecarSelection`, `SubtitleSidecarRefusal`, `SubtitleCueBatch` and `SubtitleTrack` exist at the base and must not appear as missing.
 
 ## Run
 
@@ -48,4 +50,4 @@ swiftc -parse-as-library -I .build -L .build -lGorAVSubtitles -lGorAVCore \$XCC 
 LD_LIBRARY_PATH=.build ./.build/304v2-tests
 ```
 
-A/B required: **A** the base file in place, with the A-arm support file compiled into that arm only, builds and the test prints a failure with no `ALL_CHECKS_PASS`; **B** the patched file in place builds and prints `ALL_CHECKS_PASS n=12`. Report the environment, both build exit codes, the run exit code and the verbatim count line from each run.
+A/B required: **B** the patched file in place builds and prints `ALL_CHECKS_PASS n=12`. The A arm is compile-blocked as stated at the top; do not substitute a product-file change to make it build. Report the environment, the build exit code, the run exit code and the verbatim count line.
