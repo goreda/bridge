@@ -891,3 +891,11 @@ On 2026-12-16 the lab asked which revision of the `1ns-324` packet was meant: bo
 1. **The ledger names the served commit.** `docs/CROUPIER.tsv`'s `source repo@sha` and `docs/DISPATCH.tsv`'s `packet_commit` carry the commit that exists on the served branch, never the commit from the desk's patch.
 2. **The row is verified against the served ref before it is written.** The check is a command on the served branch - the file is present at that ref, and its bytes are the bytes the row describes - and it is quoted with the row rather than assumed.
 3. **When the served sha is not known at write time, the row says so.** A stated placeholder is honest; a desk-local sha presented as the pin is not. Name the sha the row waits on and who writes it.
+
+## 85. A decision line names who decided, and "owner" needs the owner's own record
+
+On 2026-12-16 the desk wrote "Ruled by the owner at 07:50 +03" against a ruling the acting architect had made, at an hour the owner was asleep. The ruling was real and the row it governed was right; the attribution was not. A decision written in the owner's voice is permanent, and it teaches whoever reads it later that the owner decided something he never saw.
+
+1. **"Owner" only with the owner's record.** The word appears in a decision line only when a record from the owner's own channel carries the decision - his message, his block, his note. Absent that record, the line names whoever decided.
+2. **The acting architect is named as such.** A ruling made on the owner's behalf reads "goreda's acting architect", never "the owner" and never a bare "main".
+3. **A time is the time of the decision, not of the writing.** If the ruling arrived at 07:50 and the line was typed at 09:10, the line carries 07:50 and says whose clock it is.
