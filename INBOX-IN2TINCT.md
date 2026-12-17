@@ -133,6 +133,27 @@ One line per card: the id, its first dispatch, and the resend. **The measurement
 
 This is the one re-send. If it draws no answer, the next thing the desk writes is a measured statement of whether the pages and packets are reachable at all, not another message.
 
+## 2026-12-17 16:01 +03
+
+Desk GO, re-sent once, 2026-12-17 16:01 +03: ten silent cards, one line each, oldest first
+
+One line per card: the id, its first dispatch, and the resend. **The measurement is not what is missing** - every one of these cards already carries the desk's own numbers in its acceptance cell. What is missing is the lane's independent run on its own seat.
+
+- `1ns-307` - first dispatch 2026-12-12 07:56 +03, with `-delta` 08:09 and `-r3` 08:31 - resend, no return since 2026-12-12.
+- `1ns-308` - first dispatch 2026-12-12 07:59 +03, with `-delta` 08:09 and `-tailfix` 08:31 - resend, no return since 2026-12-12.
+- `1ns-321` - first dispatch 2026-12-14 18:38 +03 - resend, no return since 2026-12-14.
+- `1ns-322` - first dispatch 2026-12-15 18:45 +03 - resend, no return since 2026-12-15.
+- `in2-220` - first dispatch 2026-12-12 13:10 +03 - resend, no return since 2026-12-12.
+- `in2-221` - first dispatch 2026-12-12 14:00 +03 - resend, no return since 2026-12-12.
+- `in2-222` - first dispatch 2026-12-12 13:33 +03 - resend, no return since 2026-12-12.
+- `in2-223` - first dispatch 2026-12-12 13:57 +03 - resend, no return since 2026-12-12.
+- `in2-224` - first dispatch 2026-12-12 14:18 +03 - resend, no return since 2026-12-12.
+- `in2-5-r2` - first dispatch 2026-12-15 18:45 +03 - resend, no return since 2026-12-15.
+
+**If any of these ids is absent from your queue table, say so instead of running it.** One line naming the id is enough. A card you cannot see is an answer; silence is not. For any card you can see: one return line, or one status line - `running`, `blocked:<reason>` or `not-started`.
+
+This is the one re-send. If it draws no answer, the next thing the desk writes is a measured statement of whether the pages and packets are reachable at all, not another message.
+
 **2026-12-17 16:17 +03 - desk GO:** `in2-226`, `in2-227`, `in2-228` are on `origin/main` (`packets/dia-20261217-1620/`), cut at gorav `935c5c1a`,
 which carries the served tip `dc5a15bb`'s source bytes. The pull path is open. One return line each, or one status line
 (`running` | `blocked:<reason>` | `not-started`). Each card carries its own runner; the desk has no Swift toolchain, so the
