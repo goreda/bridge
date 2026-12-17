@@ -158,8 +158,3 @@ This is the one re-send. If it draws no answer, the next thing the desk writes i
 which carries the served tip `dc5a15bb`'s source bytes. The pull path is open. One return line each, or one status line
 (`running` | `blocked:<reason>` | `not-started`). Each card carries its own runner; the desk has no Swift toolchain, so the
 desk's cells read NOT_RUN and your run is the number.
-
-**2026-12-17 16:17 +03 - desk GO:** `in2-226`, `in2-227`, `in2-228` are on `origin/main` (`packets/dia-20261217-1620/`), cut at gorav `935c5c1a`,
-which carries the served tip `dc5a15bb`'s source bytes. The pull path is open. One return line each, or one status line
-(`running` | `blocked:<reason>` | `not-started`). Each card carries its own runner; the desk has no Swift toolchain, so the
-desk's cells read NOT_RUN and your run is the number.
