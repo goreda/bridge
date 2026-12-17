@@ -1222,3 +1222,12 @@ diagnostic, not user behaviour), `StereoLookProducer.darkFraction` (four geometr
 
 The id `in2-225` is left unused: the 2026-12-12 14:45 inbox entry announces it as a KNI-guard card, this queue has no row for
 it, and no packet exists under that id.
+
+## 2026-12-17 16:33 +03 - in2-6-r2 accepted; in2-185, in2-186 and in2-187 still have no return
+
+`in2-6-r2`: the architect's ruling, relayed 2026-12-17 16:33, is accepted - fifteen checks, zero failures.
+
+`in2-185`, `in2-186` and `in2-187`: measured on `origin/main` this round, `returns/in2-185/EVIDENCE.md` (540 B),
+`returns/in2-186/EVIDENCE.md` (614 B) and `returns/in2-187/EVIDENCE.md` (557 B) are still the 11-line templates - no
+`toolchain:`, `result:` or `file:` line and no measured number. Under this record's rule a return with no run of its own is
+not a return, so these three cards have no return: they leave the desk when the three lines arrive filled, not before.
