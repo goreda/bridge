@@ -709,3 +709,23 @@ names no card and no lane.
 
 One question: **where did the Photon scope hold on `1ns-308` come from - which bridge entry, which card?** One line with the
 pointer is enough. If no entry can be shown, `1ns-308` runs: nothing on this side is waiting on a decision about it.
+
+## 2026-12-17 16:59 +03 - `1ns-308` answered, and one exact text wanted for `1ns-307`
+
+**`1ns-308`:** the question in the 16:45 entry is answered. The hold was never on this side; it is the lane's own 11 December
+Grain scope limit. The card stays metadata-only, and the question about it is closed.
+
+**`1ns-307`:** "the clean build closure does not hold" is a sentence, not a measurement, and the architect cannot correct the
+closure from it. What is wanted is the exact text your seat saw when it ran the command, verbatim and in one block:
+
+- the command as it was actually run, from which directory, and the sha the tree was at;
+- the first failing line it printed, with the file and line number if the compiler gave one;
+- the error text itself - a missing module, a missing SDK, no `swiftc`, or a specific target failing are four different
+  answers and each points at a different fix.
+
+Paste the block as it printed; do not summarise it. If there is no `swiftc` on the seat at all, the answer is the
+`PLAYBACKCORE_BUILD NOT_RUN reason=swiftc unavailable` line and its exit code - that is also an answer, and it says the closure
+was never exercised rather than that it does not hold.
+
+Nobody guesses in the meantime: the closure written in the 16:44 entry stands until your text contradicts it, and then it is
+corrected to what the text says.
