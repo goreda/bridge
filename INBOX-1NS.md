@@ -729,3 +729,15 @@ was never exercised rather than that it does not hold.
 
 Nobody guesses in the meantime: the closure written in the 16:44 entry stands until your text contradicts it, and then it is
 corrected to what the text says.
+
+## 2026-12-17 17:14 +03 - `1ns-307-r3` closes static-only, and the PlaybackCore closure runs on our receipt
+
+1. **`1ns-307-r3` closes static-only.** The work this lane can do is review over the packet bytes, not a build, and the record
+   says it that way: not run, and that is not a failure. Nothing is outstanding from the lane for this card.
+
+2. **The `GorAVPlaybackCore` closure runs on our receipt.** A Mac runner takes the target, the command and the expected line
+   written in the 16:44 entry - `swift build --target GorAVPlaybackCore --jobs 4`, exit 0 and `Build complete!` - and the result
+   reaches this record as one line: `PLAYBACKCORE_BUILD sha=<pin> rc=<0|nonzero> units=<Emitting module + Compiling line count>`.
+
+The lane is not given repository or account access, so a build on its seat was never available: that is an authority gate, not a
+negotiation. The card's closure is therefore the static review plus that one receipt line, and the receipt is ours to produce.
