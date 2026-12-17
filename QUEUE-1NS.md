@@ -2000,3 +2000,16 @@ two lines and measured one. Ruled by goreda's acting architect at 07:50 +03: the
 | Row | state | evidence |
 | --- | --- | --- |
 | 1ns-303v2 r2 | `open` (NOT_RUN, scope measurement awaited) | cut 2026-12-16 07:48, `packets/dia-20261216-0747/1ns-303v2-r2/TASK.md`; supersedes `packets/dia-20261212-0715/1ns-303v2/`; no `returns/1ns-303v2-r2` |
+
+## 2026-12-17 16:17 +03 - 1ns-303v2-r2 closed; the 12-12 packet is the one that lands
+
+`packets/dia-20261216-0747/1ns-303v2-r2/` is closed and must not be run. The r2 packet existed for one reason: the served tip
+had lost 1ns-301, so the tip's `SubtitleSidecarSession.swift` (`4d773f09`, 177 L) was 301's base rather than its post-image
+(`fa3a8f7e`, 181 L), and a patch built on the tip's raw file would have deleted 301's `cueSampleCounters` accessor. The landing
+order now settled is 300 -> 301 -> 302 -> 303v2 (the 12-12 packet at `packets/dia-20261212-0715/`, whose base is exactly
+`fa3a8f7e`) -> 305 -> 304v2, with the post-image sha checked at every step. Once 301 lands, the 12-12 packet applies to the
+product file unchanged, and r2 has nothing left to say.
+
+Measured for the record, on `packets/dia-20261215-1940/in2-6-r2/` (gorav `935c5c1a`, the tip's source bytes): the chain is
+serial and every link is absent from the product - 300's `SubtitleCueDelivery.swift` at the tip is its base (4,949 B,
+`8f8d3906`), 301's session file is its base (`4d773f09`), 302's `SubtitleAutoLoad.swift` is its base (`5a99db1d`).
