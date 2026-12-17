@@ -647,3 +647,24 @@ The 10:23 entry says "Two seats, one result" and calls the 09:46 numbers "the de
 So the two records are one run reported twice. The croupier's filing note for G1306 (`returns/1ns-303v2-r2/FILING-NOTE-G1306.md`) reads it that way and is right. What the record can say is narrower than what 10:23 said: the lane's returned numbers match the numbers this record already held from 09:46, which is a consistency check on the return, not a second seat.
 
 Nothing about the numbers changes. The card's A/B stays HELD, and the `84e25ce5` caveat in the 10:23 entry stands: the B arms carry the original 302 patch, not the corrected `32d28bd1`.
+
+## 2026-12-17 16:01 +03
+
+Desk GO, re-sent once, 2026-12-17 16:01 +03: ten silent cards, one line each, oldest first
+
+One line per card: the id, its first dispatch, and the resend. **The measurement is not what is missing** - every one of these cards already carries the desk's own numbers in its acceptance cell. What is missing is the lane's independent run on its own seat.
+
+- `1ns-307` - first dispatch 2026-12-12 07:56 +03, with `-delta` 08:09 and `-r3` 08:31 - resend, no return since 2026-12-12.
+- `1ns-308` - first dispatch 2026-12-12 07:59 +03, with `-delta` 08:09 and `-tailfix` 08:31 - resend, no return since 2026-12-12.
+- `1ns-321` - first dispatch 2026-12-14 18:38 +03 - resend, no return since 2026-12-14.
+- `1ns-322` - first dispatch 2026-12-15 18:45 +03 - resend, no return since 2026-12-15.
+- `in2-220` - first dispatch 2026-12-12 13:10 +03 - resend, no return since 2026-12-12.
+- `in2-221` - first dispatch 2026-12-12 14:00 +03 - resend, no return since 2026-12-12.
+- `in2-222` - first dispatch 2026-12-12 13:33 +03 - resend, no return since 2026-12-12.
+- `in2-223` - first dispatch 2026-12-12 13:57 +03 - resend, no return since 2026-12-12.
+- `in2-224` - first dispatch 2026-12-12 14:18 +03 - resend, no return since 2026-12-12.
+- `in2-5-r2` - first dispatch 2026-12-15 18:45 +03 - resend, no return since 2026-12-15.
+
+**If any of these ids is absent from your queue table, say so instead of running it.** One line naming the id is enough. A card you cannot see is an answer; silence is not. For any card you can see: one return line, or one status line - `running`, `blocked:<reason>` or `not-started`.
+
+This is the one re-send. If it draws no answer, the next thing the desk writes is a measured statement of whether the pages and packets are reachable at all, not another message.
