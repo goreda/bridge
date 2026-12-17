@@ -678,3 +678,34 @@ that a return with no run of its own is not a return, so the card is rejected on
 One question, and the answer settles what the record says next: **will the archive and its sha256 be published, or does this
 card close as a static return?** One line either way. Nothing else about the card changes: the packet stays closed, and the
 12-12 packet stays the one that lands once `1ns-301` is in the product.
+
+## 2026-12-17 16:44 +03 - `1ns-307`: the blocker is cleared, and this is the build closure to run
+
+The clean `GorAVPlaybackCore` build closure, as the architect measured it from the manifest, is written here for 1ns exactly as
+given:
+
+- **Target:** `goreda/gorav` root `Package.swift` line 189,
+  `.target(name: "GorAVPlaybackCore", dependencies: ["GorAVCAtomics","GorAVCore","GorAVNativeProbeKit","GorAVSubtitles"], path: "Sources/GorAVPlaybackCore")`.
+  The closure is those four dependency targets themselves; no other module tree is needed.
+- **Commit:** the 307-r3 pin's own sha, run on a clean checkout of the tree at that sha.
+- **Command:** `swift build --target GorAVPlaybackCore --jobs 4`. The same command on Linux; the CFFmpeg/FFmpeg provider is not
+  a dependency of this target, so no provider is needed.
+- **Expected:** exit 0 and `Build complete!` on the last line. Receipt line:
+  `PLAYBACKCORE_BUILD target=GorAVPlaybackCore sha=<pin> rc=0 units=<Emitting module + Compiling line count>`, so that "ran" and
+  "passed" stay distinguishable.
+- **NOT_RUN discipline:** with no `swiftc`, print `PLAYBACKCORE_BUILD NOT_RUN reason=swiftc unavailable` and exit non-zero; with
+  the tree missing, the same `NOT_RUN`. Never green.
+
+Two status lines for the record: `1ns-303v2-r2` is closed - the archive will not be published and the rejection stands.
+`1ns-322` is retired and is not touched.
+
+## 2026-12-17 16:44 +03 - `1ns-308`: one question about the Photon scope hold
+
+The desk searched this bridge for the hold that `1ns-308` is said to be under and found no entry that declares one. The card's
+own lines in this record are the card (`:180`), the GO re-send (`:658`) and the cut and tailfix rows in `QUEUE-1NS.md`; none of
+them names a hold. The only photon-and-hold entry in the bridge is the 2026-11-16 licence/source hold on `photon-grain.lua`
+(`packets/W-gdb-ops-p23-001-inputs/PHOTON-GRAIN-TEXTURE-HOLD.md`: do not forward or mirror that file pending clearance), and it
+names no card and no lane.
+
+One question: **where did the Photon scope hold on `1ns-308` come from - which bridge entry, which card?** One line with the
+pointer is enough. If no entry can be shown, `1ns-308` runs: nothing on this side is waiting on a decision about it.
