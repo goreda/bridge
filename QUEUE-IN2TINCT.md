@@ -1186,6 +1186,9 @@ Return: `returns/in2-7/`. Claim time is written by the lab on the card's first l
 | --- | --- | --- | --- | --- |
 | in2-7 | `re-issued (r2)` | cut 2026-12-15 22:56, `packets/dia-20261215-2310/in2-7/TASK.md`; returned as page entry H-0982 at 23:05 with the archive `in2-7-20261215-demuxer-admission.tar.gz`, 3,717 B, sha256 `036138ce6cd0ad458121929c6094b43d774aabd77ed4f6db35c74860ad7d877e`, pulled from the page and verified by the desk; nothing filed in `returns/` - see the collision note below. Re-issued 2026-12-16 06:35 as the r2 packet at `packets/dia-20261216-0635/in2-7-demuxer-policy-closure-r2/`, bridge `4264c9dcfa682cbf5576b0547518fb47cc37283c`, eight source files byte-identical to the 2310 packet with the README the only change; the dispatch line names that commit | `ADMISSION pass=<n> fail=<n>` over six value cases with every refusal's rule string verbatim, plus `swift build` exiting 0 on the packet. H-0982 says, verbatim: "unchanged packet build and smoke run both exited 0. A separate scratch runner passed six card vectors covering eight policy evaluations, exit 0; refusal strings were checked verbatim." It prints no `ADMISSION pass=<n> fail=<n>` line. This row's earlier reading of it as `ADMISSION pass=6 fail=0` was the desk's inference, not the lab's words - corrected 2026-12-17 15:35. Four items the card's Done-means names are absent from the return (a line per vector, the ADMISSION trailer, each refusal's rule string printed, `swift --version`); they are re-asked in `in2-7-r3`. Architect acceptance outstanding | a Linux-only test over the policy's value inputs; no product file |
 | in2-7-r3 | `cut` | cut 2026-12-17 15:35, `packets/dia-20261217-1535/in2-7-r3/TASK.md`; report-only re-ask against the same bytes - eight source files and `Package.swift` byte-identical to the r2 packet, verified by sha256 at cut, shas in that packet's README. No new vectors, no code, no policy change | the four items H-0982 left out: one line per vector, the `ADMISSION pass=<n> fail=<n>` trailer, every refusal case's rule string printed verbatim, and `swift --version` output with the `swift build` exit status as a number. Acceptance is not given without them | none - report only |
+| in2-226 | `cut` | cut 2026-12-17 16:17, `packets/dia-20261217-1620/in2-226/TASK.md`; no `returns/in2-226` | **NOT_RUN (desk: no Swift toolchain in this environment)** - the seat's own run is the only number; 18 checks in `files/SHARPCMD-tests.swift` | |
+| in2-227 | `cut` | cut 2026-12-17 16:17, `packets/dia-20261217-1620/in2-227/TASK.md`; no `returns/in2-227` | **NOT_RUN (desk: no Swift toolchain in this environment)** - 12 checks in `files/HUDGRAIN-tests.swift` | |
+| in2-228 | `cut` | cut 2026-12-17 16:17, `packets/dia-20261217-1620/in2-228/TASK.md`; no `returns/in2-228` | **NOT_RUN (desk: no Swift toolchain in this environment)** - 12 checks in `files/FEEDREFUSAL-tests.swift` | |
 
 **Correction, 2026-12-15 23:49 +03.** This row first read `no returns/in2-7`. That was false when it was written: `returns/in2-7/`
 had held the 7 December GorAV FaceHold return - `FaceHold.swift`, `main.swift`, `TEST-LOG.txt`, `README.md` - since that card.
@@ -1193,3 +1196,29 @@ The id `in2-7` was already in use on this bridge, and the desk cut a second card
 The lab caught it and wrote nothing: the return lives on the page as H-0982 and its archive under the dated packet identity,
 and `returns/in2-7/` still belongs to the FaceHold card. Anyone filing this return later uses a dated identity, never
 `returns/in2-7/`. Rule 83 in `docs/bridge/DESK-RULES.md` is the check that was missing.
+
+## 2026-12-17 16:17 +03 - three cards cut at the tip's own bytes (in2-226, in2-227, in2-228)
+
+Base for all three: gorav `935c5c1a`, whose source bytes are the served tip `dc5a15bb`'s (the tip's only delta is `STATE.md`),
+read from the full-body tree in `packets/dia-20261215-1940/in2-6-r2/` (156 `.swift`: GorAVPlaybackCore 107, GorAVCore 25,
+GorAVSubtitles 17, GorAVNativeProbeKit 5, driver 1, plus the C atomics and the manifest). Packet: `packets/dia-20261217-1620/`.
+
+- `in2-226` - `Sources/GorAVPlaybackCore/PhotonSharpRuntime.swift`, base `0cd42dc1` (9,259 B, 142 L) -> post-image `e21071e8` (9,994 B, 144 L).
+- `in2-227` - `Sources/GorAVPlaybackCore/HUDStateModel.swift`, base `64b50b19` (39,732 B, 754 L) -> post-image `98e6116a` (40,251 B, 762 L).
+- `in2-228` - `Sources/GorAVNativeProbeKit/PacketFeedMachine.swift`, base `8537f0f8` (5,366 B, 117 L) -> post-image `0a1e1d4b` (7,062 B, 151 L).
+
+Why not the backlogs: both are stale records (BACKLOG-1NS's last written state is round 382, 2026-12-12; BACKLOG-IN2TINCT's is
+2026-12-11 15:33), and the row this desk had proposed out of them - rank 30, `SubtitleSchedule.insert` silently returning on
+12 external call sites - did not survive measurement on the tip's bytes: `insert` is a private method of `OverlapIndex` with
+exactly one caller in the whole closure, `SubtitleSchedule.swift:117`, in the same file. A card cut from that row would have
+described a call graph that does not exist.
+
+**Desk status: NOT_RUN.** There is no Swift toolchain in the desk's environment, so the three runners are unrun and each card
+says so in its own text. No `n=` number is claimed in any acceptance cell here; the seat's run is the number.
+
+Rows measured and left as rows, not cards: `PhotonGrainRuntime.command` (15 no-op answers to one `true`; the subject belongs
+to in2-221 and must be named before it is cut), `PhotonExportReadbackCore.confirm` (five reasons to one `false`; the loss is
+diagnostic, not user behaviour), `StereoLookProducer.darkFraction` (four geometry refusals to one `nil`, same class as in2-202).
+
+The id `in2-225` is left unused: the 2026-12-12 14:45 inbox entry announces it as a KNI-guard card, this queue has no row for
+it, and no packet exists under that id.
