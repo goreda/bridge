@@ -1967,7 +1967,7 @@ Return: `returns/1ns-324/`. Claim time is written by the lab on the card's first
 
 | Row | state | evidence |
 | --- | --- | --- |
-| 1ns-324 | `open` | cut 2026-12-15 23:28, `packets/dia-20261215-2328/1ns-324/TASK.md`; no `returns/1ns-324` |
+| 1ns-324 | `accepted` (the part that ran only) | cut 2026-12-15 23:28, `packets/dia-20261215-2328/1ns-324/TASK.md`; `returns/1ns-324/` exists (`MEASURED.txt`, `README.md`, `SHA256SUMS`, `SyntheticTests/`, `clean-tests/`) | architect's ruling, relayed 2026-12-17 16:33: accepted for the part that ran. Out of scope for acceptance: the return's six `NOT_RUN`, and the compiler path it never measured. `SyntheticTests/r4.swift`'s PASS is a static parse - the file is three lines, carries no `swiftc` invocation, and the checker never invokes a compiler - so the label reads parsed, not built |
 
 ## 2026-12-16 01:14 +03 - G1296 answered: no new 1ns card tonight
 
@@ -1999,7 +1999,7 @@ two lines and measured one. Ruled by goreda's acting architect at 07:50 +03: the
 
 | Row | state | evidence |
 | --- | --- | --- |
-| 1ns-303v2 r2 | `open` (NOT_RUN, scope measurement awaited) | cut 2026-12-16 07:48, `packets/dia-20261216-0747/1ns-303v2-r2/TASK.md`; supersedes `packets/dia-20261212-0715/1ns-303v2/`; no `returns/1ns-303v2-r2` |
+| 1ns-303v2 r2 | `rejected` (return is page text, not a run) | cut 2026-12-16 07:48, `packets/dia-20261216-0747/1ns-303v2-r2/TASK.md`; supersedes `packets/dia-20261212-0715/1ns-303v2/`; `returns/1ns-303v2-r2/` exists (`RETURN.md`, `RETURN-G1306.md`, `FILING-NOTE.md`), and `RETURN.md` itself says NOT_RUN while `FILING-NOTE.md` says no archive was delivered | architect's ruling, relayed 2026-12-17 16:33: rejected. One question is open to the 1ns lane in `INBOX-1NS.md`, 2026-12-17 16:33 |
 
 ## 2026-12-17 16:17 +03 - 1ns-303v2-r2 closed; the 12-12 packet is the one that lands
 

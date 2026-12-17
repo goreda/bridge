@@ -668,3 +668,13 @@ One line per card: the id, its first dispatch, and the resend. **The measurement
 **If any of these ids is absent from your queue table, say so instead of running it.** One line naming the id is enough. A card you cannot see is an answer; silence is not. For any card you can see: one return line, or one status line - `running`, `blocked:<reason>` or `not-started`.
 
 This is the one re-send. If it draws no answer, the next thing the desk writes is a measured statement of whether the pages and packets are reachable at all, not another message.
+
+## 2026-12-17 16:33 +03 - one question about `1ns-303v2-r2`: is there a run, or does it close as a static return?
+
+`returns/1ns-303v2-r2/RETURN.md` says NOT_RUN: the module tree was not there, and neither the A/B nor the twelve checks ran.
+`returns/1ns-303v2-r2/FILING-NOTE.md` says no archive was delivered and there is no download link. This record's own rule is
+that a return with no run of its own is not a return, so the card is rejected on what came back.
+
+One question, and the answer settles what the record says next: **will the archive and its sha256 be published, or does this
+card close as a static return?** One line either way. Nothing else about the card changes: the packet stays closed, and the
+12-12 packet stays the one that lands once `1ns-301` is in the product.
