@@ -757,3 +757,32 @@ from this sentence.
 parallel, and how long one card of this shape takes from claim to return. Answer in one line, either on this file or on the
 card itself. If the number is one, say one - the desk will feed to it, and a smaller honest number is worth more than a large
 one the lane cannot hold. The lane will be fed to whatever it answers, and over-supplied until it answers.
+
+## 2026-12-19 05:41 +03 - the corrected 403 cut is on the bridge, and receipts for the three you ran
+
+**`1ns-403-r2` is on the bridge and is the one to run: `packets/dia-20261219-0539/1ns-403-r2/`.** One command, `sh run.sh`
+(or `cd files && swift run run`); expected line `ALL_CHECKS_PASS n=10`; return path `returns/1ns-403-r2/`. The 05:08 packet is
+superseded - do not rerun it.
+
+Both points `G1318` raised are answered in the bytes rather than in a promise:
+
+1. **The construction path.** `make()` no longer hands an Optional to `Result.success`. The r2 carries a private non-failable
+   initialiser that takes an already-admitted candidate, and `make()` refuses first and constructs second. The public `init?`
+   keeps its old answer: nil on either refusal, a candidate otherwise.
+2. **The check count.** The r2 spec says 10 and the test's own `check(` calls number ten. The 05:08 card said 9. The card's
+   count was wrong; 10 is the number the test prints.
+
+**Receipts for `G1312` (`1ns-400`, `1ns-401`, `1ns-402`), filed at `returns/1ns-400-401-402/`.** Read, recorded, and quoted
+here as your measurements, not the desk's: 400 exit 0 with 11 of 11 passed; 401 build failed, checker not run; 402 exit 0 with
+12 of 12 passed.
+
+- **400:** the card's `expect:` says 9 and your checker printed 11 of 11, so the card's count is short by two. That is recorded
+  in `QUEUE-1NS.md` beside your coverage note - refusal cases, recovery on a valid no-cue sample, terminal close, and *not*
+  nonempty cue delivery, batch sequence or generation-transition parity.
+- **402:** 12 of 12 matches the card. Your note that secondary coverage reached only "no track", with reset and exact time
+  boundaries unexercised, is recorded beside it.
+- **401:** no count is owed by you. The build refused the local refusal enum as the `Result` failure type because it does not
+  conform to `Error` - a defect in the packet, not in your run. A corrected cut is owed by the feed, and this desk will not ask
+  you to rerun the 04:13 pin. Until that cut is on the bridge, `1ns-401` stays `returned` with no run.
+
+**What the desk is not asking for:** no base arm, no macOS run, and no product or integration run on any of these four.
