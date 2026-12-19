@@ -11884,3 +11884,14 @@ packets/dia-20261219-1758/in2-5-r4/files/gorav-tree/docs/aul12/AudioUnitSink.swi
 packets/dia-20261219-1758/in2-5-r4/files/gorav-tree/docs/aul12/LifetimeRegistry.swift	goreda/bridge@bd4e0df7eafb236c557d7375ad9020537a08dbe8	in2-5-r4	2026-12-19T17:58:55+03:00		
 packets/dia-20261219-1758/in2-5-r4/files/gorav-tree/docs/aul12/race-witness-main.swift	goreda/bridge@bd4e0df7eafb236c557d7375ad9020537a08dbe8	in2-5-r4	2026-12-19T17:58:55+03:00		
 packets/dia-20261219-1758/in2-5-r4/run.sh	goreda/bridge@bd4e0df7eafb236c557d7375ad9020537a08dbe8	in2-5-r4	2026-12-19T17:58:55+03:00		
+packets/dia-20261219-1810/in2-7-r2/DESK-CHECK.md	goreda/bridge@6779ad00e9a35a72e6029f6881b75c439142e698	in2-7-r2	2026-12-19T18:08:28+03:00		
+packets/dia-20261219-1810/in2-7-r2/MANIFEST.tsv	goreda/bridge@6779ad00e9a35a72e6029f6881b75c439142e698	in2-7-r2	2026-12-19T18:08:28+03:00		
+packets/dia-20261219-1810/in2-7-r2/Package.swift	goreda/bridge@6779ad00e9a35a72e6029f6881b75c439142e698	in2-7-r2	2026-12-19T18:08:28+03:00		
+packets/dia-20261219-1810/in2-7-r2/Sources/GorAVCAtomics/gorav_atomics.c	goreda/bridge@6779ad00e9a35a72e6029f6881b75c439142e698	in2-7-r2	2026-12-19T18:08:28+03:00		
+packets/dia-20261219-1810/in2-7-r2/Sources/GorAVCAtomics/gorav_atomics.h	goreda/bridge@6779ad00e9a35a72e6029f6881b75c439142e698	in2-7-r2	2026-12-19T18:08:28+03:00		
+packets/dia-20261219-1810/in2-7-r2/Sources/GorAVCAtomics/module.modulemap	goreda/bridge@6779ad00e9a35a72e6029f6881b75c439142e698	in2-7-r2	2026-12-19T18:08:28+03:00		
+packets/dia-20261219-1810/in2-7-r2/Sources/GorAVCore/AdmissionTable.swift	goreda/bridge@6779ad00e9a35a72e6029f6881b75c439142e698	in2-7-r2	2026-12-19T18:08:28+03:00		
+packets/dia-20261219-1810/in2-7-r2/Sources/GorAVCore/Boundary.swift	goreda/bridge@6779ad00e9a35a72e6029f6881b75c439142e698	in2-7-r2	2026-12-19T18:08:28+03:00		
+packets/dia-20261219-1810/in2-7-r2/Sources/GorAVNativeProbeKit/DemuxerPolicy.swift	goreda/bridge@6779ad00e9a35a72e6029f6881b75c439142e698	in2-7-r2	2026-12-19T18:08:28+03:00		
+packets/dia-20261219-1810/in2-7-r2/Sources/demuxer-policy-check/main.swift	goreda/bridge@6779ad00e9a35a72e6029f6881b75c439142e698	in2-7-r2	2026-12-19T18:08:28+03:00		
+packets/dia-20261219-1810/in2-7-r2/TASK.md	goreda/bridge@6779ad00e9a35a72e6029f6881b75c439142e698	in2-7-r2	2026-12-19T18:08:28+03:00		
