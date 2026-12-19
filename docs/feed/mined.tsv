@@ -15,7 +15,7 @@ Sources/GorAVSubtitles/EmbeddedCuePacket.swift	f65e1daee8c0f7f3e8bcd271430183754
 Sources/GorAVSubtitles/EmbeddedCueSession.swift	d71c8cbe52baef2f549095a4e14959d2fd428d50	68	cand-1ns-003	candidate	refusal-no-reason
 Sources/GorAVSubtitles/SRTParser.swift	ca0baf5541fb74467fce72648fbe2c43319e83a0	81	cand-1ns-004	rejected	SRTParser.isPositiveInt: private helper with no caller outside its file, and a false answer there is a parse refusal the parser already throws
 Sources/GorAVSubtitles/SubtitleAutoLoad.swift	cd15af2362702fdb0d83b29bfdf3423ae4687e67	34	cand-1ns-005	candidate	empty-for-failure
-Sources/GorAVSubtitles/SubtitleController.swift	865577d8f2f39cb80a9dfbe1001c224618b4dfed	135	cand-1ns-006	candidate	nil-for-failure
+Sources/GorAVSubtitles/SubtitleController.swift	865577d8f2f39cb80a9dfbe1001c224618b4dfed	135	cand-1ns-006	rejected	covered by 1ns-402: the same activeCue refusal, cut under the feed's id
 Sources/GorAVSubtitles/SubtitleCueDelivery.swift	a603390620c01e992b58acb9e6dfea71904e9b46	30	cand-1ns-007	candidate	nil-for-failure
 Sources/GorAVSubtitles/SubtitleCueOutput.swift	ac1302bfa8ec3c6538449b1aa89e14ef44cd025a	96	cand-1ns-008	candidate	nil-for-failure
 Sources/GorAVSubtitles/SubtitlePlan.swift	6926b23c31c32d687e075fb6fa38bb75114db68c	267	cand-1ns-009	candidate	nil-for-failure
@@ -38,7 +38,7 @@ Sources/GorAVSubtitles/SubtitleAutoLoad.swift	6a1839696d25346089bf04a29237b933c3
 Sources/GorAVSubtitles/SubtitleController.swift	564a825efa7776b4f76fe2afaa89ccb9875a6ca5	138	cand-1ns-017	candidate	nil-for-failure
 Sources/GorAVSubtitles/SubtitleCueDelivery.swift	3de1ca30daba727b17bd84c4188af4fa7d16cd04	32	cand-1ns-018	candidate	nil-for-failure
 Sources/GorAVSubtitles/SubtitlePlan.swift	12362b350f2078721a59a0f71eb2c701c49e731d	516	cand-1ns-019	candidate	nullable-default
-Sources/GorAVSubtitles/SubtitleSidecarPlan.swift	d0e58b93043e0674bbe0167a02456693ccee6a0b	173	cand-1ns-020	candidate	nil-for-failure
+Sources/GorAVSubtitles/SubtitleSidecarPlan.swift	d0e58b93043e0674bbe0167a02456693ccee6a0b	173	cand-1ns-020	rejected	SubtitleLoadLedger.issue: nil is documented as a closed session and its only caller (SubtitleSidecarSession:80) already translates it to .refused(.closed)
 Sources/GorAVCore/AdmissionTable.swift	74c2b00786ca54c1f270a906732264ea05957374	67	cand-in2-239	candidate	refusal-no-reason
 Sources/GorAVCore/Boundary.swift	bb68842eb9993610512c4494f81458181b87eb0b	49	cand-in2-240	candidate	empty-for-failure
 Sources/GorAVCore/DecoderInventory.swift	62a5e08bd36b723cd49ccc3b427c96b59933d41a	112	cand-in2-241	candidate	empty-for-failure

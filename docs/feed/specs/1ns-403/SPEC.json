@@ -1,0 +1,27 @@
+{
+  "card": "1ns-403",
+  "lab": "1ns",
+  "title": "a dropped sidecar candidate says whether its path or its format was empty",
+  "files": [
+    "Sources/GorAVSubtitles/SubtitleSidecarPlan.swift"
+  ],
+  "tests": [
+    "CANDIDATE-tests.swift"
+  ],
+  "include_modules": [
+    "GorAVSubtitles"
+  ],
+  "module": "GorAVSubtitles",
+  "acceptance": [
+    "make names two refusals: emptyPath and emptyFormat",
+    "the failable initialiser keeps its old answer (nil on either refusal, a candidate otherwise)",
+    "a valid candidate carries its path, tag and format unchanged",
+    "an empty path wins over an empty format when both are empty, and the reason says so",
+    "no other member of the plan, the selector or the ledger changes"
+  ],
+  "expect": "the test prints ALL_CHECKS_PASS n=9",
+  "gap": "SubtitleSidecarCandidate.init? answers nil for two different reasons: an empty path and an empty format",
+  "base_ref": "snapshot:gorav-4b651d8d-modules@4b651d8d",
+  "base_sha256": "8f387a6b0310e7fb9ddc821dcb6955fc5374ede59c06a65d17807e31709b7846",
+  "consumer_call_sites": "104"
+}
