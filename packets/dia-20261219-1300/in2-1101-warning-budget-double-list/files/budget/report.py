@@ -104,15 +104,19 @@ def main(argv):
              {"same_list": 1, "printed": 0, "phantom": 0, "real": 0, "verdict": "PASS"}),
         ]
         failed = []
+        checked = 0
         for name, text, want in cases:
             got = decide(text)
             for key, value in want.items():
+                checked += 1
                 if got.get(key) != value:
                     failed.append("%s: %s got=%r want=%r" % (name, key, got.get(key), value))
         if failed:
             print("SELFTEST_FAILED %s" % "; ".join(failed))
             return 1
-        print("SELFTEST_OK n=%d" % (len(cases) * 2))
+        # Two numbers, because they are two things: how many comparisons ran, and how many
+        # fixtures they ran over. A single count that is neither would claim more than it did.
+        print("SELFTEST_OK checks=%d cases=%d" % (checked, len(cases)))
         return 0
 
     budget_sha = sha256(os.path.join(HERE, SCRIPT))
