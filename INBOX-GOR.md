@@ -41,3 +41,14 @@ as the live packet and the 22:25 one as superseded.
 text, and the encoder entry point with them, so a speed receipt names the line each number came from and the call
 that produced it. The 22:25 packet stays; the DISPATCH row names the 22:30 re-cut as live and the 22:25 one as
 superseded.
+
+## 2026-12-19 22:40 +03 - three pinned gor cards, and the four synthetic cards withdrawn
+
+`gor-sdr-gamma-smoothness-01`, `gor-bright-fade-01` and `gor-aul12-retention-proof-01` are cut at
+`packets/dia-20261219-2240/`, each with the line's own text as its anchor and `check_pins.py --tree` to refuse a
+pin that is not on its line.
+
+`syn-4k-frame-cost-01`, `syn-grain-proxy-calib-01`, `syn-grain-bar-detector-01` and `syn-aul12-release-proof-01`
+are withdrawn the same day they were cut: they measured the harness's own cost, not the product path, and a
+synthetic card now exists only where it opens the way for a product card. Their packets stay on the bridge as a
+record and their DISPATCH rows read `withdrawn`.
