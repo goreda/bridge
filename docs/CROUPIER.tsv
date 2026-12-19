@@ -12072,3 +12072,16 @@ packets/dia-20261219-2141/1ns-kni-span-census-02/files/glyphs-rewritten.json	gor
 packets/dia-20261219-2141/1ns-kni-span-census-02/files/glyphs.json	goreda/bridge@cb89617e1f54ad839d5da1801d0b8bb805ff24a8	1ns-kni-span-census-02	2026-12-19T21:42:30+03:00		
 packets/dia-20261219-2141/1ns-kni-span-census-02/files/harness.py	goreda/bridge@cb89617e1f54ad839d5da1801d0b8bb805ff24a8	1ns-kni-span-census-02	2026-12-19T21:42:30+03:00		
 packets/dia-20261219-2141/1ns-kni-span-census-02/run.sh	goreda/bridge@cb89617e1f54ad839d5da1801d0b8bb805ff24a8	1ns-kni-span-census-02	2026-12-19T21:42:30+03:00		
+packets/dia-20261219-2151/1ns-kni-fitdump-order-01/MANIFEST.tsv	goreda/bridge@3cac459acc2eef937628d7861aa9c349a7959b98	1ns-kni-fitdump-order-01	2026-12-19T22:03:01+03:00		
+packets/dia-20261219-2151/1ns-kni-fitdump-order-01/TASK.md	goreda/bridge@3cac459acc2eef937628d7861aa9c349a7959b98	1ns-kni-fitdump-order-01	2026-12-19T22:03:01+03:00		
+packets/dia-20261219-2151/1ns-kni-fitdump-order-01/files/harness.py	goreda/bridge@3cac459acc2eef937628d7861aa9c349a7959b98	1ns-kni-fitdump-order-01	2026-12-19T22:03:01+03:00		
+packets/dia-20261219-2151/1ns-kni-fitdump-order-01/files/spans-gap.json	goreda/bridge@3cac459acc2eef937628d7861aa9c349a7959b98	1ns-kni-fitdump-order-01	2026-12-19T22:03:01+03:00		
+packets/dia-20261219-2151/1ns-kni-fitdump-order-01/files/spans-shuffled.json	goreda/bridge@3cac459acc2eef937628d7861aa9c349a7959b98	1ns-kni-fitdump-order-01	2026-12-19T22:03:01+03:00		
+packets/dia-20261219-2151/1ns-kni-fitdump-order-01/files/spans.json	goreda/bridge@3cac459acc2eef937628d7861aa9c349a7959b98	1ns-kni-fitdump-order-01	2026-12-19T22:03:01+03:00		
+packets/dia-20261219-2151/1ns-kni-fitdump-order-01/run.sh	goreda/bridge@3cac459acc2eef937628d7861aa9c349a7959b98	1ns-kni-fitdump-order-01	2026-12-19T22:03:01+03:00		
+packets/dia-20261219-2151/in2-receipt-videotoolbox-01/MANIFEST.tsv	goreda/bridge@3cac459acc2eef937628d7861aa9c349a7959b98	in2-receipt-videotoolbox-01	2026-12-19T22:03:01+03:00		
+packets/dia-20261219-2151/in2-receipt-videotoolbox-01/TASK.md	goreda/bridge@3cac459acc2eef937628d7861aa9c349a7959b98	in2-receipt-videotoolbox-01	2026-12-19T22:03:01+03:00		
+packets/dia-20261219-2151/in2-receipt-videotoolbox-01/files/check.py	goreda/bridge@3cac459acc2eef937628d7861aa9c349a7959b98	in2-receipt-videotoolbox-01	2026-12-19T22:03:01+03:00		
+packets/dia-20261219-2151/in2-receipt-videotoolbox-01/files/receipt-arm.log	goreda/bridge@3cac459acc2eef937628d7861aa9c349a7959b98	in2-receipt-videotoolbox-01	2026-12-19T22:03:01+03:00		
+packets/dia-20261219-2151/in2-receipt-videotoolbox-01/files/receipt.log	goreda/bridge@3cac459acc2eef937628d7861aa9c349a7959b98	in2-receipt-videotoolbox-01	2026-12-19T22:03:01+03:00		
+packets/dia-20261219-2151/in2-receipt-videotoolbox-01/run.sh	goreda/bridge@3cac459acc2eef937628d7861aa9c349a7959b98	in2-receipt-videotoolbox-01	2026-12-19T22:03:01+03:00		
