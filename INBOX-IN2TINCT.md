@@ -245,3 +245,10 @@ caller named. The rig side already exists and is not part of the card: `rig/lib/
 `in2-render-cost-01` (`packets/dia-20261219-2130/`) is the second half of the render-cost pair. `in2-readback-cost-01`
 takes the 16.6 ms readback; this one takes the 47.0 ms render stage and the 63.6 ms the two make together, on the
 same recorded line, and it adds the missing `export.render.total` scenario beside `export.render.readback`.
+
+## 2026-12-19 21:32 +03 - two more cards: the render raster and the vendored x265 noasm
+
+`in2-render-raster-01` takes the recorded plan line where the plan expects 1920x1040 and the render comes back
+817x443. `in2-x265-noasm-01` takes the receipt line where the vendored x265 names itself `[noasm]`; that card
+states plainly that the build script is not on the bridge, so the architect pins the build entry point in the
+return.

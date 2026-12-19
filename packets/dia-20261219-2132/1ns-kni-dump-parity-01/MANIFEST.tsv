@@ -1,0 +1,5 @@
+path	bytes	sha256	role
+harness.py	572	3da67065a6e3c1ffd857f84f9d20cf8beac2ecfcb75abbc3f42b8cfb5f8361ab	payload
+spans-arm.json	289	82739374ec65db580fd724e1e51070e56fc014956437400a1e1a26e9c92efc84	payload
+spans-b.json	410	2a954a3dbd847053e59dabb2ed0c5a562b06743f94d8647cbe71fed14ce9d628	payload
+spans.json	195	17f8137b10db64f20451335dc74cd3d8c8c0fa44fda7842e81504a6f07733124	payload
