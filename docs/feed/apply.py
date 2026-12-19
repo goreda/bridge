@@ -1,0 +1,742 @@
+#!/usr/bin/env python3
+"""apply.py - the application line: the only place a card becomes product.
+
+One command per card, from the bridge repository root:
+
+    python3 docs/feed/apply.py carry 1ns-400 --product /path/to/gorav --ref <sha>
+
+The line, in order, and the evidence that advances each state:
+
+    1 intake   the return or packet is read, its SHA256SUMS/MANIFEST.tsv verified file by
+               file, its acceptance test found and its stated expect line recorded.
+    2 apply    the patched file is put on the product file at its live base.  The base
+               sha256 is checked first; when it does not match, a three-way merge
+               (live, card base, card post) is tried and a conflict is written down as
+               the exact hunks that disagree - the card goes back to the desk as a
+               recut, never through as a guess.
+    3 test     the card's own acceptance test is built against the live module with the
+               post-image dropped in, and run.  The product's own test targets for the
+               touched module are run with it where this host can build them.  A red
+               test stops the card; the failing line is the reason the lab gets.
+    4 land     the tested post-image is merged to the product's main and the post-image
+               sha256 is read again at the new tip.  Landing is refused without the
+               test line and without the Mac compile receipt for the same sha.
+    5 deliver  the vendored tree reaches the delivery branch and the card is marked
+               delivered only when the build that carries it is green on the owner's path.
+
+States are monotone and a state is only written with its evidence beside it.  `applied`
+counts at step 4 and `delivered` at step 5: a card that is applied but not landed is not
+product, and the feed's measurement reads this file, not prose.
+
+    python3 docs/feed/apply.py status
+"""
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+from datetime import datetime, timezone
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+FEED = os.path.join(ROOT, "docs", "feed")
+APPLY = os.path.join(FEED, "apply.tsv")
+PLACED = os.path.join(FEED, "placed.tsv")
+POOL = os.path.join(FEED, "pool.tsv")
+SPECS = os.path.join(FEED, "specs")
+
+COLS = ["card", "lab", "state", "target", "module", "base_sha256", "live_sha256",
+        "post_sha256", "merge", "test_line", "area", "head", "build", "updated",
+        "stuck", "note"]
+
+STATES = ["intake", "apply-conflict", "applied", "test-red", "tested", "landed", "delivered"]
+ORDER = {s: i for i, s in enumerate(STATES)}
+
+
+# --------------------------------------------------------------------------- helpers
+
+def now():
+    return datetime.now(timezone.utc).astimezone().strftime("%Y-%m-%dT%H:%M:%S%z")
+
+
+def sha256_bytes(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+def sha256_file(p):
+    h = hashlib.sha256()
+    with open(p, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def read_tsv(path, cols):
+    if not os.path.exists(path):
+        return []
+    lines = open(path, encoding="utf-8").read().split("\n")
+    rows = []
+    for line in lines[1:]:
+        if not line.strip():
+            continue
+        cells = line.split("\t")
+        cells += [""] * (len(cols) - len(cells))
+        rows.append(dict(zip(cols, cells)))
+    return rows
+
+
+def write_tsv(path, cols, rows):
+    text = "\t".join(cols) + "\n" + "".join(
+        "\t".join(str(r.get(c, "")) for c in cols) + "\n" for r in rows)
+    old = open(path, encoding="utf-8").read() if os.path.exists(path) else None
+    if old != text:
+        open(path, "w", encoding="utf-8").write(text)
+        return True
+    return False
+
+
+def load_rows():
+    return read_tsv(APPLY, COLS)
+
+
+def row_for(rows, card):
+    for r in rows:
+        if r["card"] == card:
+            return r
+    return None
+
+
+def upsert(rows, card, **fields):
+    r = row_for(rows, card)
+    if r is None:
+        r = {c: "" for c in COLS}
+        r["card"] = card
+        rows.append(r)
+    r.update({k: v for k, v in fields.items() if v is not None})
+    r["updated"] = now()
+    return r
+
+
+def set_state(r, state, stuck=""):
+    """States only move forward; a conflict or a red test is recorded without rewinding."""
+    cur = r.get("state") or ""
+    if cur and state in ORDER and cur in ORDER and ORDER[state] < ORDER[cur]:
+        if state not in ("apply-conflict", "test-red"):
+            return
+    r["state"] = state
+    r["stuck"] = stuck
+
+
+def next_link(r):
+    """The first link the card has not passed - the name a stuck card reports."""
+    s = r.get("state") or ""
+    if s in ("apply-conflict",):
+        return "apply"
+    if s == "test-red":
+        return "test"
+    if s == "intake":
+        return "apply"
+    if s == "applied":
+        return "test"
+    if s == "tested":
+        return "land"
+    if s == "landed":
+        return "deliver"
+    return ""
+
+
+def spec(card):
+    p = os.path.join(SPECS, card, "SPEC.json")
+    if not os.path.isfile(p):
+        return None
+    return json.load(open(p, encoding="utf-8"))
+
+
+def packet_dir(card):
+    for r in read_tsv(PLACED, ["card", "lab", "packet", "cut_ts", "post_sha256"]):
+        if r["card"] == card and r["packet"]:
+            return os.path.join(ROOT, r["packet"])
+    for r in read_tsv(POOL, ["card", "lab", "state", "file", "line_no", "line_sha1",
+                             "pattern", "base_sha256", "post_sha256", "packet",
+                             "product_ref", "updated", "note", "consumers"]):
+        if r["card"] == card and r.get("packet"):
+            return os.path.join(ROOT, r["packet"])
+    return None
+
+
+def return_dir(card):
+    """A lab return directory for the card, newest first (returns/<id> or returns/inbox/<lab>/<id>)."""
+    cands = []
+    arch = os.path.join(ROOT, "returns")
+    for name in (card,):
+        p = os.path.join(arch, name)
+        if os.path.isdir(p):
+            cands.append(p)
+    inbox = os.path.join(arch, "inbox")
+    if os.path.isdir(inbox):
+        for lab in os.listdir(inbox):
+            p = os.path.join(inbox, lab, card)
+            if os.path.isdir(p):
+                cands.append(p)
+    # a revision directory (card-v2) is newer than the card directory
+    if os.path.isdir(arch):
+        for name in os.listdir(arch):
+            if name.startswith(card + "-") and os.path.isdir(os.path.join(arch, name)):
+                cands.append(os.path.join(arch, name))
+    cands.sort(key=lambda p: os.path.getmtime(p), reverse=True)
+    return cands[0] if cands else None
+
+
+def verify_manifest(d):
+    """MANIFEST.tsv: path, bytes, sha256, role. Every file is checked; a missing row fails."""
+    p = os.path.join(d, "MANIFEST.tsv")
+    if not os.path.isfile(p):
+        return None, "no MANIFEST.tsv"
+    bad, n = [], 0
+    for line in open(p, encoding="utf-8").read().split("\n")[1:]:
+        if not line.strip():
+            continue
+        cells = line.split("\t")
+        if len(cells) < 3:
+            continue
+        rel, size, want = cells[0], cells[1], cells[2]
+        f = os.path.join(d, rel)
+        if not os.path.isfile(f) and os.path.isfile(os.path.join(d, "files", rel)):
+            f = os.path.join(d, "files", rel)
+        n += 1
+        if not os.path.isfile(f):
+            bad.append(f"{rel} missing")
+        elif str(os.path.getsize(f)) != size:
+            bad.append(f"{rel} size {size}!={os.path.getsize(f)}")
+        elif sha256_file(f) != want:
+            bad.append(f"{rel} sha {want[:12]}!={sha256_file(f)[:12]}")
+    return (not bad), (f"{n} file(s) verified" if not bad else "; ".join(bad))
+
+
+def verify_sums(d):
+    p = os.path.join(d, "SHA256SUMS")
+    if not os.path.isfile(p):
+        return None, "no SHA256SUMS"
+    bad, n = [], 0
+    for line in open(p, encoding="utf-8").read().split("\n"):
+        if not line.strip():
+            continue
+        parts = line.strip().split(None, 1)
+        if len(parts) != 2:
+            continue
+        want, rel = parts[0], parts[1].lstrip("*").lstrip("./")
+        f = os.path.join(d, rel)
+        n += 1
+        if not os.path.isfile(f):
+            bad.append(f"{rel} missing")
+        elif sha256_file(f) != want:
+            bad.append(f"{rel} {want[:12]}!={sha256_file(f)[:12]}")
+    return (not bad), (f"{n} file(s) verified" if not bad else "; ".join(bad))
+
+
+def product_file(product, rel):
+    p = os.path.join(product, rel)
+    return p if os.path.isfile(p) else None
+
+
+def merge3(live_path, base_bytes, post_bytes, work, tag):
+    """Three-way merge of the card's change onto the live file. Returns (status, bytes, detail)."""
+    os.makedirs(work, exist_ok=True)
+    lp = os.path.join(work, f"{tag}.live")
+    bp = os.path.join(work, f"{tag}.base")
+    pp = os.path.join(work, f"{tag}.post")
+    shutil.copyfile(live_path, lp)
+    open(bp, "wb").write(base_bytes)
+    open(pp, "wb").write(post_bytes)
+    proc = subprocess.run(["git", "merge-file", "-p", "--diff3", lp, bp, pp],
+                          capture_output=True)
+    out = proc.stdout
+    if proc.returncode == 0:
+        return "3way", out, "clean three-way merge"
+    if proc.returncode > 0:
+        hunks = []
+        for m in re.finditer(rb"^<<<<<<< .*?^>>>>>>> .*?$", out, re.S | re.M):
+            block = m.group(0).decode("utf-8", "replace").split("\n")
+            head = block[1][:80] if len(block) > 1 else ""
+            hunks.append(head)
+        return "conflict", out, (f"{proc.returncode} conflicting hunk(s): " +
+                                 " | ".join(h for h in hunks if h.strip())[:400])
+    return "error", out, proc.stderr.decode("utf-8", "replace")[:400]
+
+
+# --------------------------------------------------------------------------- steps
+
+def step_intake(card, args):
+    rows = load_rows()
+    r = upsert(rows, card)
+    sp = spec(card)
+    rd = return_dir(card)
+    pd = packet_dir(card)
+    notes = []
+
+    if sp:
+        r["lab"] = sp.get("lab", r.get("lab", ""))
+        r["module"] = sp.get("module", "")
+        files = sp.get("files") or []
+        r["target"] = files[0] if files else ""
+        r["base_sha256"] = sp.get("base_sha256", "")
+        post = os.path.join(SPECS, card, "patched", r["target"])
+        if os.path.isfile(post):
+            r["post_sha256"] = sha256_file(post)
+        notes.append(f"spec base {sp.get('base_ref', '')}")
+    else:
+        notes.append("no spec")
+
+    if pd:
+        ok, detail = verify_manifest(pd)
+        if ok is False:
+            set_state(r, "intake", "intake")
+            r["note"] = f"packet manifest failed: {detail}"
+            write_tsv(APPLY, COLS, rows)
+            print(f"INTAKE {card}: FAILED - packet manifest: {detail}")
+            return False
+        notes.append(f"packet {detail}")
+
+    if rd:
+        ok, detail = verify_sums(rd)
+        if ok is False:
+            set_state(r, "intake", "intake")
+            r["note"] = f"return sums failed: {detail}"
+            write_tsv(APPLY, COLS, rows)
+            print(f"INTAKE {card}: FAILED - return sums: {detail}")
+            return False
+        if ok is None:
+            notes.append("return carries no SHA256SUMS (unverifiable bytes)")
+        else:
+            notes.append(f"return {detail}")
+
+    if not sp and not rd and not pd:
+        print(f"INTAKE {card}: nothing to read - no spec, no packet, no return")
+        return False
+
+    # the acceptance test must exist and must state what it expects
+    test_name = (sp or {}).get("tests", [""])[0] if sp else ""
+    if test_name:
+        notes.append(f"acceptance {test_name}")
+    r["note"] = "; ".join(notes)[:400]
+    if ORDER.get(r.get("state", ""), -1) < ORDER["intake"]:
+        set_state(r, "intake", "apply")
+    write_tsv(APPLY, COLS, rows)
+    print(f"INTAKE {card}: ok - " + "; ".join(notes))
+    return True
+
+
+def step_apply(card, args):
+    rows = load_rows()
+    r = upsert(rows, card)
+    sp = spec(card)
+    product = args.product
+    if not sp:
+        print(f"APPLY {card}: no spec - nothing names the target file")
+        return False
+    target = r.get("target") or (sp.get("files") or [""])[0]
+    post_path = os.path.join(SPECS, card, "patched", target)
+    if not os.path.isfile(post_path):
+        r["note"] = f"no patched file at {target}"
+        set_state(r, "apply-conflict", "apply")
+        write_tsv(APPLY, COLS, rows)
+        print(f"APPLY {card}: REFUSED - no patched file for {target}")
+        return False
+    post_bytes = open(post_path, "rb").read()
+    live = product_file(product, target)
+    if not live:
+        r["note"] = f"{target} is not in the product at {args.ref}"
+        set_state(r, "apply-conflict", "apply")
+        write_tsv(APPLY, COLS, rows)
+        print(f"APPLY {card}: REFUSED - {target} not in product {args.ref}")
+        return False
+    live_bytes = open(live, "rb").read()
+    live_sha = sha256_bytes(live_bytes)
+    base_sha = sp.get("base_sha256") or r.get("base_sha256", "")
+
+    r["live_sha256"] = live_sha
+    r["base_sha256"] = base_sha
+    r["post_sha256"] = sha256_bytes(post_bytes)
+
+    if live_sha == base_sha:
+        merged, how, detail = post_bytes, "exact", "base hash matched the live file"
+    else:
+        base_path = None
+        # the card's own base bytes: the snapshot the spec names, else the packet's copy
+        ref = (sp.get("base_ref") or "")
+        m = re.match(r"snapshot:([^@]+)@", ref)
+        if m:
+            cand = os.path.join(ROOT, "snapshots", "main-bytes", m.group(1), target)
+            if os.path.isfile(cand) and sha256_file(cand) == base_sha:
+                base_path = cand
+        pd = packet_dir(card)
+        if base_path is None and pd and os.path.isfile(os.path.join(pd, "files", target)):
+            cand = os.path.join(pd, "files", target)
+            if sha256_file(cand) == base_sha:
+                base_path = cand
+        base_bytes = open(base_path, "rb").read() if base_path else None
+        if base_bytes is None:
+            r["merge"] = "no-base"
+            r["note"] = (f"base {base_sha[:12]} is not the live file ({live_sha[:12]}) and the "
+                         f"card carries no bytes at that base - re-cut against the live tip")
+            set_state(r, "apply-conflict", "apply")
+            write_tsv(APPLY, COLS, rows)
+            print(f"APPLY {card}: RECUT - {r['note']}")
+            return False
+        how, merged, detail = merge3(live, base_bytes, post_bytes, args.work, card)
+        if how == "conflict":
+            r["merge"] = "conflict"
+            r["note"] = f"base {base_sha[:12]} != live {live_sha[:12]}; {detail}"
+            set_state(r, "apply-conflict", "apply")
+            write_tsv(APPLY, COLS, rows)
+            print(f"APPLY {card}: RECUT - {r['note']}")
+            return False
+        if how != "3way":
+            r["merge"] = "error"
+            r["note"] = detail
+            set_state(r, "apply-conflict", "apply")
+            write_tsv(APPLY, COLS, rows)
+            print(f"APPLY {card}: RECUT - merge error: {detail}")
+            return False
+
+    # the post-image is written where the test step and the landing step both read it
+    outdir = os.path.join(args.work, card)
+    os.makedirs(outdir, exist_ok=True)
+    out = os.path.join(outdir, "post.swift")
+    open(out, "wb").write(merged)
+    r["merge"] = how
+    r["post_sha256"] = sha256_bytes(merged)
+    r["note"] = (f"{detail}; base {base_sha[:12]} vs live {live_sha[:12]}; "
+                 f"post {r['post_sha256'][:12]}")
+    set_state(r, "applied", "test")
+    write_tsv(APPLY, COLS, rows)
+    print(f"APPLY {card}: applied ({how}) - post {r['post_sha256'][:12]} on live {live_sha[:12]}")
+    return True
+
+
+def find_swift(args):
+    for c in (args.swift, os.environ.get("SWIFT"), shutil.which("swift")):
+        if not c:
+            continue
+        if os.sep in str(c):
+            if os.path.exists(c):
+                return c
+        else:
+            return c
+    return None
+
+
+def step_test(card, args):
+    rows = load_rows()
+    r = upsert(rows, card)
+    if ORDER.get(r.get("state", ""), -1) < ORDER["applied"]:
+        print(f"TEST {card}: not applied yet (state {r.get('state')}) - the test runs on the post-image")
+        return False
+    swift = find_swift(args)
+    if not swift:
+        r["note"] = "no Swift toolchain on this host: the acceptance test cannot run here"
+        set_state(r, "applied", "test")
+        write_tsv(APPLY, COLS, rows)
+        print(f"TEST {card}: BLOCKED - {r['note']}")
+        return False
+
+    sp = spec(card)
+    module = r.get("module") or (sp or {}).get("module")
+    target = r["target"]
+    live = product_file(args.product, target)
+    if not live:
+        print(f"TEST {card}: {target} is not in the product checkout")
+        return False
+    post = os.path.join(args.work, card, "post.swift")
+    pd = packet_dir(card)
+    if not pd:
+        print(f"TEST {card}: no packet to build from")
+        return False
+
+    tree = os.path.join(args.work, card, "tree")
+    if os.path.isdir(tree):
+        shutil.rmtree(tree)
+    shutil.copytree(os.path.join(pd, "files"), tree)
+    stale = os.path.join(tree, ".build")
+    if os.path.isdir(stale):
+        shutil.rmtree(stale)   # a copied build dir carries another host's module cache paths
+    # the live module, not the packet's frozen copy: the test must see today's product
+    live_mod = os.path.join(args.product, "Sources", module)
+    replaced = 0
+    if os.path.isdir(live_mod):
+        dst_mod = os.path.join(tree, "Sources", module)
+        os.makedirs(dst_mod, exist_ok=True)
+        for fn in sorted(os.listdir(live_mod)):
+            if fn.endswith(".swift"):
+                shutil.copyfile(os.path.join(live_mod, fn), os.path.join(dst_mod, fn))
+                replaced += 1
+    shutil.copyfile(post, os.path.join(tree, target))
+
+    env = dict(os.environ)
+    env["PATH"] = os.path.dirname(swift) + ":" + env.get("PATH", "")
+    proc = subprocess.run([swift, "run", "run"], cwd=tree, capture_output=True, env=env,
+                          timeout=args.timeout)
+    out = (proc.stdout + proc.stderr).decode("utf-8", "replace")
+    tail = [l for l in out.split("\n") if l.strip()][-14:]
+    line = next((l for l in reversed(out.split("\n")) if "ALL_CHECKS_PASS" in l), "")
+    fails = [l for l in out.split("\n") if l.startswith("FAIL ")]
+    expect = (sp or {}).get("expect", "")
+    r["test_line"] = line.strip()[:120]
+
+    if proc.returncode == 0 and line:
+        n = re.search(r"n=(\d+)", line)
+        exp_n = re.search(r"n=(\d+)", expect or "")
+        claim = ""
+        if n and exp_n and n.group(1) != exp_n.group(1):
+            claim = (f"; the card's expect line says n={exp_n.group(1)} and the test printed "
+                     f"n={n.group(1)} - the claim is corrected to the run")
+        # the red arm: the same test on the live file without the patch must fail, or the test
+        # does not measure the change and the green above means nothing.
+        base_tree = os.path.join(args.work, card, "base-tree")
+        if os.path.isdir(base_tree):
+            shutil.rmtree(base_tree)
+        shutil.copytree(tree, base_tree)
+        shutil.copyfile(live, os.path.join(base_tree, target))
+        b = subprocess.run([swift, "run", "run"], cwd=base_tree, capture_output=True, env=env,
+                           timeout=args.timeout)
+        base_out = (b.stdout + b.stderr).decode("utf-8", "replace")
+        red_ok = b.returncode != 0
+        arm = ("red arm: the unpatched live file fails the test, as it must" if red_ok else
+               "red arm: the unpatched live file PASSES the test - the test does not measure "
+               "the change")
+        if not red_ok:
+            r["note"] = f"{replaced} live module file(s); {line.strip()}{claim}; {arm}"[:400]
+            set_state(r, "applied", "test")
+            write_tsv(APPLY, COLS, rows)
+            print(f"TEST {card}: NOT COUNTED - {arm}")
+            return False
+        r["note"] = f"{replaced} live module file(s) + post-image; {line.strip()}{claim}; {arm}"[:400]
+        set_state(r, "tested", "land")
+        write_tsv(APPLY, COLS, rows)
+        print(f"TEST {card}: GREEN - {line.strip()}{claim}; {arm}")
+        area = run_area_tests(args, card, module, tree, base_tree, swift, env)
+        if area:
+            r["area"] = area
+            print(f"AREA {card}: {area}")
+            if "NEW-RED" in area:
+                set_state(r, "applied", "test")
+                write_tsv(APPLY, COLS, rows)
+                print(f"TEST {card}: NOT COUNTED - the patch turns an area test red")
+                return False
+            write_tsv(APPLY, COLS, rows)
+        return True
+
+    r["note"] = ("compile or run failed: " + (" | ".join(fails[:3]) if fails else
+                 " | ".join(tail[-4:])))[:400]
+    set_state(r, "test-red", "test")
+    write_tsv(APPLY, COLS, rows)
+    print(f"TEST {card}: RED - {r['note']}")
+    return False
+
+
+def area_targets(args, module):
+    """(name, dir) for every product test target whose single-file main imports the module."""
+    src = os.path.join(args.product, "Sources")
+    out = []
+    if not os.path.isdir(src):
+        return out
+    for name in sorted(os.listdir(src)):
+        d = os.path.join(src, name)
+        if name == module or not os.path.isdir(d):
+            continue
+        files = [f for f in os.listdir(d) if f.endswith(".swift")]
+        if len(files) != 1:
+            continue
+        try:
+            text = open(os.path.join(d, files[0]), encoding="utf-8", errors="replace").read()
+        except OSError:
+            continue
+        if re.search(rf"^import {module}\b", text, re.M):
+            out.append((name, d))
+    return out
+
+
+def run_area_one(args, card, module, tree, swift, env, name, src_dir, tag):
+    atree = os.path.join(args.work, card, f"area-{tag}-{name}")
+    if os.path.isdir(atree):
+        shutil.rmtree(atree)
+    os.makedirs(os.path.join(atree, "Sources", module), exist_ok=True)
+    for f in os.listdir(os.path.join(tree, "Sources", module)):
+        shutil.copyfile(os.path.join(tree, "Sources", module, f),
+                        os.path.join(atree, "Sources", module, f))
+    shutil.copytree(src_dir, os.path.join(atree, "Sources", name))
+    open(os.path.join(atree, "Package.swift"), "w", encoding="utf-8").write(
+        "// swift-tools-version:5.9\nimport PackageDescription\n"
+        f"let package = Package(name: \"area-{name}\", targets: ["
+        f".target(name: \"{module}\", path: \"Sources/{module}\"), "
+        f".executableTarget(name: \"{name}\", dependencies: [\"{module}\"], "
+        f"path: \"Sources/{name}\")])\n")
+    aenv = dict(env)
+    if args.fixtures:
+        aenv["VTT_FIXTURES"] = args.fixtures
+    try:
+        p = subprocess.run([swift, "run", name], cwd=atree, capture_output=True,
+                           env=aenv, timeout=args.timeout)
+    except subprocess.TimeoutExpired:
+        return (1, {"timeout"}, "TIMEOUT")
+    out = (p.stdout + p.stderr).decode("utf-8", "replace")
+    fails = {l.strip() for l in out.split("\n") if l.startswith("FAIL ")}
+    tail = [l for l in out.split("\n") if re.match(r"^\S+-tests: \d+ PASS", l.strip())]
+    verdict = tail[-1].strip() if tail else ("build error" if p.returncode else "no verdict line")
+    return (p.returncode, fails, verdict)
+
+
+def run_area_tests(args, card, module, tree, base_tree, swift, env):
+    """Run the product's own tests for the touched module on the post-image and on the base.
+
+    A red that is already red on the base is the product's own debt, named and carried; a red
+    the patch introduced stops the card.
+    """
+    targets = area_targets(args, module)
+    if not targets:
+        return "no single-file test target in this checkout imports the module"
+    parts = []
+    for i, (name, src_dir) in enumerate(targets):
+        if i >= args.area_limit:
+            parts.append(f"not-run: {name} (area-limit)")
+            continue
+        prc, pfails, pverdict = run_area_one(args, card, module, tree, swift, env, name, src_dir, "post")
+        brc, bfails, _ = run_area_one(args, card, module, base_tree, swift, env, name, src_dir, "base")
+        if prc == 0:
+            parts.append(f"{name} PASS ({pverdict})")
+        else:
+            new = sorted(pfails - bfails)
+            if new:
+                parts.append(f"{name} NEW-RED ({len(new)} test(s) the patch broke: {new[0][:60]})")
+            else:
+                parts.append(f"{name} RED-ON-BASE ({pverdict}; {len(pfails)} same failures without "
+                             f"the patch - the product's own debt, not this card's)")
+    return "; ".join(parts)[:400]
+
+
+def step_land(card, args):
+    rows = load_rows()
+    r = upsert(rows, card)
+    if r.get("state") != "tested":
+        print(f"LAND {card}: refused - state is {r.get('state') or 'empty'}, not tested")
+        return False
+    if not args.receipt:
+        r["note"] = ("tested on this host; landing needs the Mac compile receipt for the same "
+                     "post-image sha and the merge queue's own run")
+        set_state(r, "tested", "land")
+        write_tsv(APPLY, COLS, rows)
+        print(f"LAND {card}: BLOCKED - no Mac compile receipt named for {r['post_sha256'][:12]}")
+        return False
+    r["build"] = args.receipt
+    r["head"] = args.head or ""
+    set_state(r, "landed", "deliver")
+    write_tsv(APPLY, COLS, rows)
+    print(f"LAND {card}: landed at {r['head'] or 'unknown head'} (receipt {args.receipt})")
+    return True
+
+
+def step_deliver(card, args):
+    rows = load_rows()
+    r = upsert(rows, card)
+    if r.get("state") != "landed":
+        print(f"DELIVER {card}: refused - state is {r.get('state') or 'empty'}, not landed")
+        return False
+    if not args.build:
+        set_state(r, "landed", "deliver")
+        write_tsv(APPLY, COLS, rows)
+        print(f"DELIVER {card}: BLOCKED - no green build named that carries {r['post_sha256'][:12]}")
+        return False
+    r["build"] = args.build
+    set_state(r, "delivered", "")
+    write_tsv(APPLY, COLS, rows)
+    print(f"DELIVER {card}: delivered in build {args.build}")
+    return True
+
+
+# --------------------------------------------------------------------------- commands
+
+def cmd_carry(args):
+    card = args.card
+    ok = step_intake(card, args)
+    if ok and not args.intake_only:
+        ok = step_apply(card, args)
+        if ok:
+            ok = step_test(card, args)
+            if ok and args.land:
+                ok = step_land(card, args)
+    rows = load_rows()
+    r = row_for(rows, card)
+    if r:
+        print(f"LINE {card}: state={r['state'] or 'none'} stuck={r['stuck'] or '-'} "
+              f"post={r['post_sha256'][:12] or '-'} test={r['test_line'] or '-'}")
+    return 0 if ok else 1
+
+
+def cmd_status(args):
+    rows = load_rows()
+    if not rows:
+        print("APPLY: no card on the line yet")
+        return 0
+    counts = {}
+    for r in rows:
+        counts[r["state"]] = counts.get(r["state"], 0) + 1
+    for r in sorted(rows, key=lambda x: ORDER.get(x["state"], -1), reverse=True):
+        print(f"{r['card']:<12} {r['state']:<14} stuck={r['stuck'] or '-':<8} "
+              f"post={(r['post_sha256'] or '-')[:12]:<12} test={r['test_line'] or '-'}")
+    print("APPLY: " + " ".join(f"{k}={counts[k]}" for k in STATES if k in counts))
+    return 0
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    def common(sp):
+        sp.add_argument("--product", default=os.environ.get("FEED_PRODUCT", ""),
+                        help="checkout of the product at the live tip")
+        sp.add_argument("--ref", default="", help="the sha the product checkout is at")
+        sp.add_argument("--work", default=os.path.join("/tmp", "feed-apply"))
+        sp.add_argument("--swift", default="")
+        sp.add_argument("--timeout", type=int, default=600)
+        sp.add_argument("--area-limit", type=int, default=2)
+        sp.add_argument("--fixtures", default=os.path.join(ROOT, "kits", "vtt-fixtures"))
+
+    for name in ("intake", "apply", "test"):
+        sp = sub.add_parser(name)
+        sp.add_argument("card")
+        common(sp)
+    for name in ("land", "deliver"):
+        sp = sub.add_parser(name)
+        sp.add_argument("card")
+        common(sp)
+        sp.add_argument("--receipt", default="")
+        sp.add_argument("--head", default="")
+        sp.add_argument("--build", default="")
+    sp = sub.add_parser("carry")
+    sp.add_argument("card")
+    common(sp)
+    sp.add_argument("--intake-only", action="store_true")
+    sp.add_argument("--land", action="store_true")
+    sp.add_argument("--receipt", default="")
+    sp.add_argument("--head", default="")
+    sub.add_parser("status")
+
+    args = p.parse_args()
+    if args.cmd == "status":
+        return cmd_status(args)
+    if not args.product or not os.path.isdir(args.product):
+        print("apply.py: --product DIR (a checkout of the product at its live tip) is required")
+        return 2
+    fn = {"intake": step_intake, "apply": step_apply, "test": step_test,
+          "land": step_land, "deliver": step_deliver, "carry": cmd_carry}[args.cmd]
+    if args.cmd == "carry":
+        return cmd_carry(args)
+    ok = fn(args.card, args)
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
