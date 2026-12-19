@@ -9464,3 +9464,10 @@ packets/dia-20261219-0616/in2-323/files/Package.swift	goreda/bridge@39ba294efea6
 packets/dia-20261219-0616/in2-323/files/Sources/GorAVPlaybackCore/AudioTrackPlan.swift	goreda/bridge@39ba294efea6776a1571dd25a01adbbd797134a8	in2-323	2026-12-19T06:17:04+03:00		
 packets/dia-20261219-0616/in2-323/files/Sources/run/TRACKINDEXREFUSAL-tests.swift	goreda/bridge@39ba294efea6776a1571dd25a01adbbd797134a8	in2-323	2026-12-19T06:17:04+03:00		
 packets/dia-20261219-0616/in2-323/run.sh	goreda/bridge@39ba294efea6776a1571dd25a01adbbd797134a8	in2-323	2026-12-19T06:17:04+03:00		
+packets/dia-20261219-0617/in2-324/MANIFEST.tsv	goreda/bridge@fac3d1a044911db3be80fce970c431ec53928d3d	in2-324	2026-12-19T06:18:06+03:00		
+packets/dia-20261219-0617/in2-324/TASK.md	goreda/bridge@fac3d1a044911db3be80fce970c431ec53928d3d	in2-324	2026-12-19T06:18:06+03:00		
+packets/dia-20261219-0617/in2-324/files/Package.swift	goreda/bridge@fac3d1a044911db3be80fce970c431ec53928d3d	in2-324	2026-12-19T06:18:06+03:00		
+packets/dia-20261219-0617/in2-324/files/Sources/GorAVCore/GorAVLogLines.swift	goreda/bridge@fac3d1a044911db3be80fce970c431ec53928d3d	in2-324	2026-12-19T06:18:06+03:00		
+packets/dia-20261219-0617/in2-324/files/Sources/GorAVCore/PresentSampler.swift	goreda/bridge@fac3d1a044911db3be80fce970c431ec53928d3d	in2-324	2026-12-19T06:18:06+03:00		
+packets/dia-20261219-0617/in2-324/files/Sources/run/HEARTBEATSILENCE-tests.swift	goreda/bridge@fac3d1a044911db3be80fce970c431ec53928d3d	in2-324	2026-12-19T06:18:06+03:00		
+packets/dia-20261219-0617/in2-324/run.sh	goreda/bridge@fac3d1a044911db3be80fce970c431ec53928d3d	in2-324	2026-12-19T06:18:06+03:00		
