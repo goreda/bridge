@@ -9622,3 +9622,13 @@ packets/dia-20261219-1031/in2-seam-toggle-01/files/seam/ADR-0002-player-backend.
 packets/dia-20261219-1031/in2-seam-toggle-01/files/seam/model.py	goreda/bridge@65b7324ca19a582cbc72ec21b7f61f2984ed4ff5	in2-seam-toggle-01	2026-12-19T10:32:49+03:00		
 packets/dia-20261219-1031/in2-seam-toggle-01/files/seam/run_corpus.py	goreda/bridge@65b7324ca19a582cbc72ec21b7f61f2984ed4ff5	in2-seam-toggle-01	2026-12-19T10:32:49+03:00		
 packets/dia-20261219-1031/in2-seam-toggle-01/run.sh	goreda/bridge@65b7324ca19a582cbc72ec21b7f61f2984ed4ff5	in2-seam-toggle-01	2026-12-19T10:32:49+03:00		
+packets/dia-20261219-1034/1ns-harness-05-r2/MANIFEST.tsv	goreda/bridge@8bc50c954f3aadd57856c7876048b9e13e509a11	1ns-harness-05-r2	2026-12-19T10:34:50+03:00		
+packets/dia-20261219-1034/1ns-harness-05-r2/TASK.md	goreda/bridge@8bc50c954f3aadd57856c7876048b9e13e509a11	1ns-harness-05-r2	2026-12-19T10:34:50+03:00		
+packets/dia-20261219-1034/1ns-harness-05-r2/files/harness/cases.tsv	goreda/bridge@8bc50c954f3aadd57856c7876048b9e13e509a11	1ns-harness-05-r2	2026-12-19T10:34:50+03:00		
+packets/dia-20261219-1034/1ns-harness-05-r2/files/harness/check.py	goreda/bridge@8bc50c954f3aadd57856c7876048b9e13e509a11	1ns-harness-05-r2	2026-12-19T10:34:50+03:00		
+packets/dia-20261219-1034/1ns-harness-05-r2/files/harness/rules.py	goreda/bridge@8bc50c954f3aadd57856c7876048b9e13e509a11	1ns-harness-05-r2	2026-12-19T10:34:50+03:00		
+packets/dia-20261219-1034/1ns-harness-05-r2/files/harness/run_corpus.py	goreda/bridge@8bc50c954f3aadd57856c7876048b9e13e509a11	1ns-harness-05-r2	2026-12-19T10:34:50+03:00		
+packets/dia-20261219-1034/1ns-harness-05-r2/files/harness/timelines/backward.srt	goreda/bridge@8bc50c954f3aadd57856c7876048b9e13e509a11	1ns-harness-05-r2	2026-12-19T10:34:50+03:00		
+packets/dia-20261219-1034/1ns-harness-05-r2/files/harness/timelines/overlap.srt	goreda/bridge@8bc50c954f3aadd57856c7876048b9e13e509a11	1ns-harness-05-r2	2026-12-19T10:34:50+03:00		
+packets/dia-20261219-1034/1ns-harness-05-r2/files/harness/timelines/plain.srt	goreda/bridge@8bc50c954f3aadd57856c7876048b9e13e509a11	1ns-harness-05-r2	2026-12-19T10:34:50+03:00		
+packets/dia-20261219-1034/1ns-harness-05-r2/run.sh	goreda/bridge@8bc50c954f3aadd57856c7876048b9e13e509a11	1ns-harness-05-r2	2026-12-19T10:34:50+03:00		
