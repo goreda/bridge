@@ -1,0 +1,4 @@
+pin	file	line	anchor	role	note
+q1	mpv/scripts/photon.lua	1271	g_quant	target	the set
+q2	mpv/scripts/photon.lua	1272	application	target	the application
+q3	mpv/scripts/photon.lua	1141	function SDR_STATE.write_gamma	caller	the writer that reaches them

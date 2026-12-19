@@ -1,0 +1,9 @@
+pin	file	line	anchor	role	note
+c1	mpv/scripts/photon.lua	5620	HDR_STATE.cut_note	measurement	the existing note
+c2	mpv/scripts/photon.lua	5659	cut_emit	target	the emitter
+c3	mpv/scripts/photon.lua	5679	HDR_STATE.apply	target	the apply
+c4	mpv/scripts/photon.lua	5723	HDR settle_ramp	caller	the HDR ramp path
+c5	mpv/scripts/photon.lua	5903	HDR_STATE.apply caller	caller	caller 1
+c6	mpv/scripts/photon.lua	5959	HDR_STATE.apply caller	caller	caller 2
+c7	mpv/scripts/photon.lua	1141	function SDR_STATE.write_gamma	target	the SDR side
+c8	mpv/scripts/photon.lua	1230	settle_ramp	caller	the SDR ramp path

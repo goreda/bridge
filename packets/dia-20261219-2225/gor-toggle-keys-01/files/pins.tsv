@@ -1,0 +1,7 @@
+pin	file	line	anchor	role	note
+t1	Sources/gor/Controller/Input.swift	822	enum PhotonKeyClaim	target	the claim
+t2	Sources/gor/Controller/Input.swift	839	route(keyCode:modifiers:iptvActive:)	target	the decision
+t3	Sources/gor/Controller/Input.swift	831	isToggleKey	target	the gate
+t4	Sources/gor/Controller/Input.swift	567	mpvKeyName(_:)	caller	the bridge to lua
+t5	mpv/scripts/photon.lua	7483	photon_toggle_body	caller	F9 body
+t6	mpv/scripts/photon-hud.lua	873	F8	caller	F8 body
