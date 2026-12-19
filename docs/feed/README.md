@@ -170,3 +170,15 @@ and `stalls` prints one line per held card naming that link.
 
 A state is never written without its evidence. A step that cannot run says so and leaves the card where it
 was; nothing here claims a run it did not see.
+
+### Two rules the desk set on 2026-12-19
+
+1. **A card is cut at the live tip.** A spec whose `base_ref` is a snapshot the product has moved past
+   is refused at intake with both shas named: the cutter read a tree main has left, and that is the
+   cutter's defect, not something a merge has to absorb. `apply.py recut <card>` re-cuts it onto the
+   live bytes by three-way merge and writes the result as `<card>-r2` with its provenance in
+   `SPEC.json`; a conflict is refused, never guessed.
+2. **Product debt is not inherited.** An area test that is already red on the base is recorded in
+   `area-debt.tsv` (target, the failing test, the sha it was first seen at, `open`). A card whose own
+   file is the subject of an open debt is held at intake with the debt named, so the debt is fixed
+   first and the card is not blamed for it.
