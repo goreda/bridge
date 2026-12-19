@@ -34,3 +34,10 @@ each number came from and the call that produced it.
 `check_pins.py --tree` refuses a pin whose text is not on the line (`ANCHOR_NOT_ON_LINE`), so a receipt that says a
 pin moved has the refusal to show for it. The 22:25 packets stay where they are; the DISPATCH row names the re-cut
 as the live packet and the 22:25 one as superseded.
+
+## 2026-12-19 22:30 +03 - `gor-export-speed-01` re-cut: both cost lines pinned verbatim
+
+`gor-export-speed-01` is re-cut at `packets/dia-20261219-2230/`. Both render-cost lines are pinned as their own
+text, and the encoder entry point with them, so a speed receipt names the line each number came from and the call
+that produced it. The 22:25 packet stays; the DISPATCH row names the 22:30 re-cut as live and the 22:25 one as
+superseded.
