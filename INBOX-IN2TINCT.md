@@ -232,3 +232,10 @@ and no seat is left empty.
 
 2026-12-19 21:20 +03 · in2-export-plan-encoder-01 · packets/dia-20261219-2150/in2-export-plan-encoder-01 · commit 24a4930d · post_sha256 38cc11ba
 2026-12-19 21:20 +03 · in2-export-speed-scenarios-01 · packets/dia-20261219-2205/in2-export-speed-scenarios-01 · commit 9d7a04d7 · post_sha256 f09d66ad
+
+## 2026-12-19 21:26 +03 - one card cut: the export readback cost against its ceiling
+
+`in2-readback-cost-01` (`packets/dia-20261219-2126/`) asks for the change that takes the export render loop's per-frame
+readback from 16.6 ms to at or under the rig's 2 ms ceiling, on the same recorded line, with the product file and
+caller named. The rig side already exists and is not part of the card: `rig/lib/diag_parse.py:276-284` reads
+`readback=` into `export.render.readback`, and `rig/scenarios/export.json:14-19` sets `max: 2`.
