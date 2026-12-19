@@ -1084,3 +1084,5 @@ owner's Mac test. Return in this private i2i thread.
 
 1ns-2502e re-placed at fa46c4ee; pins re-read from delivered tree 778901834, pinned run 13/13 fails=0; 155b5a87
 withdrawn.
+
+1ns-2502e re-placed at ae37f4a7 (p132: header only, pins unchanged, 13/13 fails=0)
