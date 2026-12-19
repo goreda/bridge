@@ -1,7 +1,7 @@
 {
   "card": "cand-in2-003",
   "lab": "in2",
-  "title": "TODO: one line, what the product does wrong at Sources/GorAVCore/DecodePathCounter.swift:20",
+  "title": "a decode path that changes mid-session is nameable instead of invisible",
   "files": [
     "Sources/GorAVCore/DecodePathCounter.swift"
   ],
@@ -11,12 +11,18 @@
   "include_modules": [],
   "module": "GorAVCore",
   "acceptance": [
-    "TODO: the refusal or answer this card makes explicit",
-    "TODO: the behaviour that must not change"
+    "a first admitted frame emits the decode line exactly as before, and is not counted as a change",
+    "a later frame on the same path emits nothing and still increments its counter",
+    "a frame on the other path records a change (currentPath, pathChanges) and does not change what note returns",
+    "pathChangeLine names the new path and how many changes it summarises, and is nil when nothing changed",
+    "reset clears the counters, the path and the changes, and the first frame after reset is not a change",
+    "the decode line's shape is unchanged: the gate's parse does not move"
   ],
-  "expect": "the test prints ALL_CHECKS_PASS n=<count> with count > 0",
-  "gap": "absence is indistinguishable from failure: guard !lineEmitted else { return nil }",
+  "expect": "the test prints ALL_CHECKS_PASS n=10",
+  "gap": "the decode line is emitted once per open, so a session that starts zero-copy and falls back to the CPU path logs zero-copy=yes for the rest of its life: the counters know, the log does not",
   "base_ref": "snapshot:gorav-4b651d8d-modules@4b651d8d",
   "base_sha256": "dd6210a065aaf2addfb66be16c55015c43b3d9d79cdf6329d4b73ebf61c5853e",
-  "consumer_call_sites": "38"
+  "consumer_call_sites": "38",
+  "build": "cd files && swift run run  (or sh run.sh)",
+  "patched_sha256": "90dd836b63f0a0ae8581b6b34536239b724dafa96ea54fb3bb893b264eeb6ee6"
 }
