@@ -44,6 +44,11 @@ def main():
            {r[1] for r in rows} <= set(rules.RULES), str({r[1] for r in rows} - set(rules.RULES)))
     record("every case names a timeline the packet carries",
            {r[2] for r in rows} <= set(os.listdir(TIMELINES)), str({r[2] for r in rows} - set(os.listdir(TIMELINES))))
+    probe_text = open(os.path.join(TIMELINES, "overlap.tsv"), encoding="utf-8").read()
+    record("the seek claim is an ordering claim, not an existence claim",
+           rules.region_ok("seek", probe_text, "seek:5.0,read", False)
+           and not rules.region_ok("seek", probe_text, "read,seek:5.0", False),
+           "SEEK_CLAIM_NOT_ORDERED")
     record("every case was answered and every name carried a region",
            answered == len(rows) and named == len(rows),
            "answered %d named %d of %d" % (answered, named, len(rows)))

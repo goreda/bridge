@@ -24,7 +24,8 @@ is actually in that region before it trusts the case. The vocabulary:
 - `gap` - no cue covers the probe, and there is a cue before it and a cue after it;
 - `zeropoint` - a zero-length cue sits exactly at the probe;
 - `pastend` - the probe is at or beyond the last cue's end;
-- `seek` - the case's ops seek before the read;
+- `seek` - the case's ops seek **before** the read. This is an ordering claim, not an existence claim: a
+  case that reads first and seeks afterwards fails, because a read before the seek measures no seek;
 - `same` - the last two read points are the same point;
 - `moved` - the last two read points differ.
 
@@ -58,21 +59,23 @@ Two expectations written down rather than left to the name:
   start at 5.0), and the two losers are named in track order, `base` on track 0 before `mid` on
   track 1. The case asserts that exact string.
 
-    sh run.sh        # -> ALL_CHECKS_PASS n=56
+    sh run.sh        # -> ALL_CHECKS_PASS n=57
 
 ## What the count means
 
-`n=56` is 16 answer comparisons, 16 name-region claims, 21 region checks and 3 structural checks over
+`n=57` is 16 answer comparisons, 16 name-region claims, 21 region checks and 4 structural checks over
 this packet's own files. It is a count of synthetic comparisons against the model in `rules.py`.
 
 **No product behaviour is measured in this packet**, and the desk's negative cases are not measured
 here either. A green run means the model matches these synthetic expectations and every case name
 matches its probe. It does not mean the product was exercised, and it should not be read as one.
 
-Two red arms, both measured before the cut:
+Three red arms, all measured before the cut:
 
 - a case named `gap` whose probe sits inside a cue prints `CHECKS_FAILED n=1` with `NAME_MISMATCH_gap`,
   which is exactly the defect this revision fixes;
+- a case named `seek` whose ops read first and seek afterwards prints `CHECKS_FAILED n=1` with
+  `NAME_MISMATCH_seek`, which is the ordering hole this revision closes;
 - a seek that keeps the previous answer (the model carries the drawn cue forward instead of reading at
   the new point) prints `CHECKS_FAILED n=4`, because all four moved cases stop moving.
 
