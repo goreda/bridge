@@ -2013,3 +2013,22 @@ product file unchanged, and r2 has nothing left to say.
 Measured for the record, on `packets/dia-20261215-1940/in2-6-r2/` (gorav `935c5c1a`, the tip's source bytes): the chain is
 serial and every link is absent from the product - 300's `SubtitleCueDelivery.swift` at the tip is its base (4,949 B,
 `8f8d3906`), 301's session file is its base (`4d773f09`), 302's `SubtitleAutoLoad.swift` is its base (`5a99db1d`).
+
+## 2026-12-19 05:35 +03 - the feed's 1ns cards: three rows with their ids still open
+
+The feed cut three 1ns cards tonight and issued them `1ns-325`, `1ns-326` and `1ns-327` - the same numbers this desk had
+already used, for different cards, which landed at `packets/dia-20261219-0415/`, `-0445/` and `-0500/`. The owner's ruling is
+that the desk keeps the 3xx/2xx block and the feed moves to 4xx, so **no row is opened under a 3xx id for the feed's cards**;
+these rows carry the subject and wait for the feed's own 4xx number. The packet path is written the round the feed cuts it.
+
+| Card | State | Subject | Packet | Return |
+| --- | --- | --- | --- | --- |
+| 1ns-400 | `not-cut` | `SubtitleCueProducer.sample` | the feed writes it; the desk fills this cell the round it exists | `returns/1ns-400/` |
+| 1ns-401 | `not-cut` | `EmbeddedCueDecoder` refusals | the feed writes it; the desk fills this cell the round it exists | `returns/1ns-401/` |
+| 1ns-402 | `not-cut` | `SubtitleController.activeCue` | the feed writes it; the desk fills this cell the round it exists | `returns/1ns-402/` |
+
+The numbers are the owner's: the feed moves to 1ns-4xx, and `1ns-400`, `1ns-401`, `1ns-402` are those three cards. The desk
+does not cut them and does not renumber them; it records them here so a lab reading this file sees one card per number.
+
+The desk's `1ns-325` (`FrameLeaseLedger` transitions), `1ns-326` (`RendererTargetSize` refusals) and `1ns-327` (the cadence
+window) are the cards those numbers now mean on the bridge, and each is at its packet above.

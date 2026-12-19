@@ -182,3 +182,12 @@ a pass. Return paths: `returns/in2-226-r3/`, `-227-r3/`, `-228-r3/`. One return 
 - `in2-228-r3`: packet ready (file + module + tests + manifest) · test ready (`FEEDREFUSAL-tests.swift`, 12 checks) · yes
 - `in2-5-r2`, `in2-7-r3`, `in2-185`, `in2-186`, `in2-187`: unchanged from their cut packets; if any of them is not ready in
   your hands, name the missing file in one line and the desk re-cuts it this round.
+
+**2026-12-19 05:25 +03 - how many cards are open for this lane right now, and one number back:** on the bridge at this
+moment the r2 and r3 packets are superseded and the **r4** set (`in2-226-r4`, `-227-r4`, `-228-r4` at
+`packets/dia-20261219-0430/`) is cut and with the croupier for landing; `in2-6-r2` is claimed, accepted as running, and has
+produced no return. So the live count for this lane right now is **3 about to land and 1 claimed without a return**.
+
+**One number back, please, and it will be the number this desk feeds to:** the maximum number of cards this lane can run in
+parallel, and how long one card of this shape takes from claim to return. One line, on this file or on a card. If it is one,
+say one - the desk will feed to it. The lane will be over-supplied until it answers, and fed to whatever it answers.
