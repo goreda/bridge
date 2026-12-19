@@ -1242,3 +1242,13 @@ missing file is re-cut in the same round.
 | in2-226-r2 | `cut` | re-cut 2026-12-19 04:06, `packets/dia-20261219-0406/in2-226-r2/TASK.md`; adds `files/PhotonSharpRuntime.swift`, sha256 `0cd42dc18175eed329b2f4d1ee66e8ae9a20a136f8b15e18eba04f3949385e82` (absent from the 12-17 packet); no `returns/in2-226-r2` | 18 checks in `files/SHARPCMD-tests.swift`; the seat's run is the number | `Sources/GorAVPlaybackCore/PhotonSharpRuntime.swift` |
 | in2-227-r2 | `cut` | re-cut 2026-12-19 04:06, `packets/dia-20261219-0406/in2-227-r2/TASK.md`; adds `files/HUDStateModel.swift`, sha256 `64b50b1964797cb81f05c3ac3fe93d6db57e0980e2803e614708c23c99a97b8e` (absent from the 12-17 packet); no `returns/in2-227-r2` | 12 checks in `files/HUDGRAIN-tests.swift`; the seat's run is the number | `Sources/GorAVPlaybackCore/HUDStateModel.swift` |
 | in2-228-r2 | `cut` | re-cut 2026-12-19 04:06, `packets/dia-20261219-0406/in2-228-r2/TASK.md`; adds `files/PacketFeedMachine.swift`, sha256 `8537f0f8e7bc77aa3b6c6b1400f2ed503fb59ca61cca9a63808a90c02e006245` (absent from the 12-17 packet); no `returns/in2-228-r2` | 12 checks in `files/FEEDREFUSAL-tests.swift`; the seat's run is the number | `Sources/GorAVNativeProbeKit/PacketFeedMachine.swift` |
+
+## Second re-cut 2026-12-19 04:20 +03: 226, 227 and 228 are now self-contained
+
+The 04:06 r2 carried the target file but not the module the tests import, so it still could not compile. The r3 packets
+provide the module themselves: `files/Package.swift` declares the module target with the card's file and an executable
+target with the card's tests; `cd files && swift run run` is the whole build path, no private repository needed.
+
+| in2-226-r3 | `cut` | re-cut 2026-12-19 04:20, `packets/dia-20261219-0420/in2-226-r3/TASK.md`; adds `files/Package.swift` + module target; no `returns/in2-226-r3` | `cd files && swift run run` prints `ALL_CHECKS_PASS n=<count>`, count > 0 | `Sources/GorAVPlaybackCore/PhotonSharpRuntime.swift` |
+| in2-227-r3 | `cut` | re-cut 2026-12-19 04:20, `packets/dia-20261219-0420/in2-227-r3/TASK.md`; adds `files/Package.swift` + module target; no `returns/in2-227-r3` | `cd files && swift run run` prints `ALL_CHECKS_PASS n=<count>`, count > 0 | `Sources/GorAVPlaybackCore/HUDStateModel.swift` |
+| in2-228-r3 | `cut` | re-cut 2026-12-19 04:20, `packets/dia-20261219-0420/in2-228-r3/TASK.md`; adds `files/Package.swift` + module target; no `returns/in2-228-r3` | `cd files && swift run run` prints `ALL_CHECKS_PASS n=<count>`, count > 0 | `Sources/GorAVNativeProbeKit/PacketFeedMachine.swift` |
