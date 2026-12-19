@@ -2276,10 +2276,28 @@ Two things this changes in this file:
 **The rule this puts on every later row:** a run's line names whose run it is. A receipt carries no author name, so an unnamed
 "the lane" is an attribution nobody made.
 
-## Product queue, opened 2026-12-19 22:39 +03 (owner instruction relayed by main)
+## Product queue, opened 2026-12-19 22:39 +03 (owner instruction, quoted, 2026-12-19 22:39 and 22:42 (WhatsApp))
+
+The authority for this section is the owner's, in his own words. Both messages are quoted with their ids so a later
+reader can trace them without this file.
+
+> 2026-12-19 22:39, WhatsApp, `[removed]`
+>
+> "[removed]
+> [removed]
+>
+> ("[removed]
+> [removed]
+
+> 2026-12-19 22:42, WhatsApp, `[removed]`
+>
+> "[removed]"
+>
+> ("[removed]
 
 The labs now get work that enters the product pipeline, and each lab keeps a queue of it. This section is that queue
-for 1ns. A synthetic card appears here only where it opens the way for a row below; it is never a row of its own.
+for 1ns. No synthetic card appears here or anywhere: rule 105 forbids it outright, and a row that cannot be pinned
+stays `NEEDS-PIN` with the missing pin reported to main.
 
 `State` is `CUT <date>` (the card exists on the bridge at that id), `READY` (the pins are in hand, the card can be cut
 in the next round) or `NEEDS-PIN` (worth asking, but the desk holds no literal line text, so it is not a row yet).
@@ -2294,10 +2312,10 @@ place of an anchor.
 | 4 | `gor-toggle-keys-01` | do F9 and F8 reach their own bodies, and does the claim enum decide it? | Input.swift:822, :831, :839, :567; photon.lua:7483, :7484; photon-hud.lua:873 | CUT 2026-12-19 22:45 |
 | 5 | `gor-cut-gamma-nit-01` | does a cut measurement carry the gamma and the NIT it was measured under? | photon.lua:5620, :5659, :5679, :5723, :5903, :5959, :1141, :1230 | CUT 2026-12-19 22:45 |
 | 6 | `gor-q-clamp-01` | is the quantiser clamped where it is set, and is the boundary visible? | photon.lua:1271, :1141 | CUT 2026-12-19 22:45 |
-| 7 | `gor-deadband-step-01` | does the quantiser deadband swallow a step smaller than its floor, and is that the step criterion? | photon.lua:1271, :1230 | READY |
-| 8 | `gor-writer-order-01` | when two callers write in one frame, which write lands, and does the loser leave a trace? | photon.lua:1316, :6254, :6413, :7342 | READY |
-| 9 | `gor-cut-line-fields-01` | does the emitted cut line carry enough to be re-derived, or is a field missing? | photon.lua:5620, :5659 | READY |
-| 10 | `gor-hud-answer-latency-01` | does the HUD request answer within the frame that asked, or a frame later? | photon-hud.lua:313, :325; photon-grain.lua:1736, :1545 | READY |
+| 7 | `gor-deadband-step-01` | does the quantiser deadband swallow a step smaller than its floor, and is that the step criterion? | photon.lua:1271, :1230 | CUT 2026-12-19 23:00 |
+| 8 | `gor-writer-order-01` | when two callers write in one frame, which write lands, and does the loser leave a trace? | photon.lua:1316, :6254, :6413, :7342 | CUT 2026-12-19 23:00 |
+| 9 | `gor-cut-line-fields-01` | does the emitted cut line carry enough to be re-derived, or is a field missing? | photon.lua:5620, :5659 | CUT 2026-12-19 23:00 |
+| 10 | `gor-hud-answer-latency-01` | does the HUD request answer within the frame that asked, or a frame later? | photon-hud.lua:313, :325; photon-grain.lua:1736, :1545 | CUT 2026-12-19 23:00 |
 | 11 | `gor-hdr-ramp-callers-01` | do the two HDR apply callers emit the same note for the same input? | photon.lua:5679, :5903, :5959 | NEEDS-PIN: the HDR note's fields are not literal text in hand |
 
-Counted at 2026-12-19 22:39 +03: **10 pinned product rows, 6 cut, 4 ready to cut**, plus one needing a pin.
+Counted at 2026-12-19 22:51 +03: **10 pinned product rows, 10 cut, 0 ready to cut**, plus one needing a pin.
