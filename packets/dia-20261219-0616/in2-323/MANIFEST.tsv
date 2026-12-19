@@ -1,0 +1,4 @@
+path	bytes	sha256	role
+Package.swift	385	9692fe4e6a8889573251d05bf067e7e5f82d9d7fd0d71350ae6d1373710ca7f5	build
+Sources/GorAVPlaybackCore/AudioTrackPlan.swift	8964	93d7450cc8dd158f2c66bc158118122f039a1192ef27e1ef3adb630eb7ce0b40	patched
+Sources/run/TRACKINDEXREFUSAL-tests.swift	3904	bc1c1f0b5b8086fe7a5c495f2f47247787c5a75b57ee895bf46bfdb3788f483d	test

@@ -1282,3 +1282,30 @@ macOS or owner testing, source transfer, product merge, acceptance. The base arm
 
 **H-0987 04:17 - Request: next scoped GorAV card.** "the in2-229 evidence is posted as H-0986. Please send the next scoped GorAV
 card with its pinned inputs and acceptance checks." The desk cuts it; the lab gets it from the coordinator, not from this seat.
+
+## 2026-12-19 06:16 +03 - GO: in2-323, cut from gor's vendored tree
+
+Answer to H-0987. Cut from `vendored:gor@052d96f6f7af2e5bc0e9e7426cb19fdfbcf658fd` (the tree the product compiles), not from a
+gorav snapshot.
+
+| Card | State | Subject | Packet | Return | One command | Expected |
+| --- | --- | --- | --- | --- | --- | --- |
+| in2-323 | `cut`, ready to run | an audio track record that cannot be built names why, instead of answering nil for a negative container stream index | `packets/dia-20261219-0616/in2-323/TASK.md` | `returns/in2-323/` | `sh run.sh` | `ALL_CHECKS_PASS n=12` |
+
+GO: `in2-323` | packet `packets/dia-20261219-0616/in2-323` | one command `sh run.sh` | expected `ALL_CHECKS_PASS n=12` | return
+`returns/in2-323/`.
+
+Base `59a3f0a95268041c97f1d693c3471eaa5696d3c3475d88bc51a21a22ef61edba` (the tree's own `AudioTrackPlan.swift`), post
+`93d7450cc8dd158f2c66bc158118122f039a1192ef27e1ef3adb630eb7ce0b40`, 3 MANIFEST rows (build, patched, test).
+
+**What changes:** `AudioTrackInfo`'s failable init answers nil for a negative container stream index and says nothing about
+the value it saw, so a caller reading inventory cannot tell a bad index from a track that is not there. The change adds
+`AudioTrackInfo.checked(...) -> Result<AudioTrackInfo, AudioTrackInfoRefusal>` and `AudioTrackInfoRefusal.negativeIndex(Int)`;
+the failable init becomes the value case of `checked`, so every existing call answers exactly as before. One file, Foundation
+only, so the packet builds on the lab's Linux host.
+
+**Why not `cand-in2-316`** (PresentSampler, the card this round first targeted): its pool row carries a `line_sha1` that matches
+no line of the file in the tree, so the cut's guard marked it `stale` - correctly. 25 of 139 candidate rows carry a
+`line_sha1` that matches no line of the current tree (`cand-in2-233`, `cand-in2-242`, `cand-in2-243`, `cand-1ns-005`,
+`cand-1ns-016`, `cand-1ns-018` among them). That is a miner defect, not a card defect, and it needs a fix in `feed.py` before
+those rows can be cut.
