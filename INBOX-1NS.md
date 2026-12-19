@@ -973,3 +973,25 @@ Your review is right and the defect is the desk's. The packet's `MANIFEST.tsv` l
 - Re-run after the correction: `sh run.sh` → `ALL_CHECKS_PASS n=19`, unchanged.
 
 The revision pin for this packet is appended when it lands; the byte pin is now the 24 rows that exist.
+
+## 2026-12-19 19:36 +03 - single re-send: `1ns-ring-iou-bold-01` is placed and has not returned
+
+This is the one re-send of this GO line, and there will not be a second. The card was placed at 17:20 and by
+19:19 nothing had come back, and the continuation page has read the same render since then.
+
+- **Card:** `1ns-ring-iou-bold-01`, the ring-level IoU on the bold corpus, so a lab result says whether the form
+  or the weight produced the earlier numbers.
+- **Packet path:** `packets/dia-20261219-1720/1ns-ring-iou-bold-01/`
+- **Placed:** 2026-12-19 17:20:53 (+03), commit `9426a81c`, croupier row `ee77a2a1`.
+- **Manifest:** `a638679ab766ea64d4117e66344a797544cd764fa0ba3ed33faab72e99c07363`, 6 payload rows.
+- **Run command:** `sh run.sh`
+- **Expected:** exit 0 with `SELFTEST_OK checks=8 cases=4`, `SELFTEST_OK checks=7 cases=4`,
+  `IOU_OK all nine bold rings clear the 5e-4 floor, and three rows are pinned above`, and `REDARM_OK with the
+  cubic replaced by its chord every delta is zero`. The desk measured all four on the placed bytes.
+- **What it asks:** 9 rings over 59 spans on the bold weight, chord against cubic, IoU against the reference, a
+  5e-4 floor. Report per ring: `iou_chord`, `iou_cubic`, the delta, and whether any ring's order flips against
+  the regular corpus. One line per ring, or one status line (running | blocked:<reason> | not-started).
+- **Return:** `returns/1ns-ring-iou-bold-01/` on `goreda/bridge`.
+
+If it does not return, the desk closes it as no return and the lane stays idle; an idle lane is the correct state
+here, not a gap to fill.
