@@ -12115,27 +12115,27 @@ packets/dia-20261219-2225/gor-export-speed-01/TASK.md	goreda/bridge@73346f148163
 packets/dia-20261219-2225/gor-export-speed-01/files/check_pins.py	goreda/bridge@73346f148163a434d03eeeb0d6d7658219888bd9	gor-export-speed-01	2026-12-19T22:25:25+03:00		
 packets/dia-20261219-2225/gor-export-speed-01/files/pins.tsv	goreda/bridge@73346f148163a434d03eeeb0d6d7658219888bd9	gor-export-speed-01	2026-12-19T22:25:25+03:00		
 packets/dia-20261219-2225/gor-export-speed-01/run.sh	goreda/bridge@73346f148163a434d03eeeb0d6d7658219888bd9	gor-export-speed-01	2026-12-19T22:25:25+03:00		
-packets/dia-20261219-2240/syn-4k-frame-cost-01/MANIFEST.tsv	goreda/bridge@f573e40ca5f908b72bdde185c3b31095dfc99def	syn-4k-frame-cost-01	2026-12-19T22:29:08+03:00		
-packets/dia-20261219-2240/syn-4k-frame-cost-01/TASK.md	goreda/bridge@9bb4d9269633244a4e8eab8e96cc6bbf410f46f5	syn-4k-frame-cost-01	2026-12-19T22:39:22+03:00		
-packets/dia-20261219-2240/syn-4k-frame-cost-01/files/check_cost_table.py	goreda/bridge@f573e40ca5f908b72bdde185c3b31095dfc99def	syn-4k-frame-cost-01	2026-12-19T22:29:08+03:00		
-packets/dia-20261219-2240/syn-4k-frame-cost-01/files/gen_frames.py	goreda/bridge@f573e40ca5f908b72bdde185c3b31095dfc99def	syn-4k-frame-cost-01	2026-12-19T22:29:08+03:00		
-packets/dia-20261219-2240/syn-4k-frame-cost-01/run.sh	goreda/bridge@f573e40ca5f908b72bdde185c3b31095dfc99def	syn-4k-frame-cost-01	2026-12-19T22:29:08+03:00		
-packets/dia-20261219-2240/syn-grain-proxy-calib-01/MANIFEST.tsv	goreda/bridge@f573e40ca5f908b72bdde185c3b31095dfc99def	syn-grain-proxy-calib-01	2026-12-19T22:29:08+03:00		
-packets/dia-20261219-2240/syn-grain-proxy-calib-01/TASK.md	goreda/bridge@9bb4d9269633244a4e8eab8e96cc6bbf410f46f5	syn-grain-proxy-calib-01	2026-12-19T22:39:22+03:00		
-packets/dia-20261219-2240/syn-grain-proxy-calib-01/files/check_sigma_table.py	goreda/bridge@f573e40ca5f908b72bdde185c3b31095dfc99def	syn-grain-proxy-calib-01	2026-12-19T22:29:08+03:00		
-packets/dia-20261219-2240/syn-grain-proxy-calib-01/files/gen_grain.py	goreda/bridge@f573e40ca5f908b72bdde185c3b31095dfc99def	syn-grain-proxy-calib-01	2026-12-19T22:29:08+03:00		
-packets/dia-20261219-2240/syn-grain-proxy-calib-01/run.sh	goreda/bridge@f573e40ca5f908b72bdde185c3b31095dfc99def	syn-grain-proxy-calib-01	2026-12-19T22:29:08+03:00		
-packets/dia-20261219-2240/syn-grain-bar-detector-01/MANIFEST.tsv	goreda/bridge@f573e40ca5f908b72bdde185c3b31095dfc99def	syn-grain-bar-detector-01	2026-12-19T22:29:08+03:00		
-packets/dia-20261219-2240/syn-grain-bar-detector-01/TASK.md	goreda/bridge@9bb4d9269633244a4e8eab8e96cc6bbf410f46f5	syn-grain-bar-detector-01	2026-12-19T22:39:22+03:00		
-packets/dia-20261219-2240/syn-grain-bar-detector-01/files/check_regions.py	goreda/bridge@f573e40ca5f908b72bdde185c3b31095dfc99def	syn-grain-bar-detector-01	2026-12-19T22:29:08+03:00		
-packets/dia-20261219-2240/syn-grain-bar-detector-01/files/gen_bars.py	goreda/bridge@f573e40ca5f908b72bdde185c3b31095dfc99def	syn-grain-bar-detector-01	2026-12-19T22:29:08+03:00		
-packets/dia-20261219-2240/syn-grain-bar-detector-01/run.sh	goreda/bridge@f573e40ca5f908b72bdde185c3b31095dfc99def	syn-grain-bar-detector-01	2026-12-19T22:29:08+03:00		
-packets/dia-20261219-2240/syn-aul12-release-proof-01/MANIFEST.tsv	goreda/bridge@f573e40ca5f908b72bdde185c3b31095dfc99def	syn-aul12-release-proof-01	2026-12-19T22:29:08+03:00		
-packets/dia-20261219-2240/syn-aul12-release-proof-01/TASK.md	goreda/bridge@9bb4d9269633244a4e8eab8e96cc6bbf410f46f5	syn-aul12-release-proof-01	2026-12-19T22:39:22+03:00		
-packets/dia-20261219-2240/syn-aul12-release-proof-01/files/ledger-clean.json	goreda/bridge@f573e40ca5f908b72bdde185c3b31095dfc99def	syn-aul12-release-proof-01	2026-12-19T22:29:08+03:00		
-packets/dia-20261219-2240/syn-aul12-release-proof-01/files/ledger-unsafe.json	goreda/bridge@f573e40ca5f908b72bdde185c3b31095dfc99def	syn-aul12-release-proof-01	2026-12-19T22:29:08+03:00		
-packets/dia-20261219-2240/syn-aul12-release-proof-01/files/ledger.py	goreda/bridge@f573e40ca5f908b72bdde185c3b31095dfc99def	syn-aul12-release-proof-01	2026-12-19T22:29:08+03:00		
-packets/dia-20261219-2240/syn-aul12-release-proof-01/run.sh	goreda/bridge@f573e40ca5f908b72bdde185c3b31095dfc99def	syn-aul12-release-proof-01	2026-12-19T22:29:08+03:00		
+packets/dia-20261219-2240/syn-4k-frame-cost-01/MANIFEST.tsv	goreda/bridge@f573e40ca5f908b72bdde185c3b31095dfc99def	syn-4k-frame-cost-01	2026-12-19T22:29:08+03:00		2026-12-19T22:44:24+03:00
+packets/dia-20261219-2240/syn-4k-frame-cost-01/TASK.md	goreda/bridge@9bb4d9269633244a4e8eab8e96cc6bbf410f46f5	syn-4k-frame-cost-01	2026-12-19T22:39:22+03:00		2026-12-19T22:44:24+03:00
+packets/dia-20261219-2240/syn-4k-frame-cost-01/files/check_cost_table.py	goreda/bridge@f573e40ca5f908b72bdde185c3b31095dfc99def	syn-4k-frame-cost-01	2026-12-19T22:29:08+03:00		2026-12-19T22:44:24+03:00
+packets/dia-20261219-2240/syn-4k-frame-cost-01/files/gen_frames.py	goreda/bridge@f573e40ca5f908b72bdde185c3b31095dfc99def	syn-4k-frame-cost-01	2026-12-19T22:29:08+03:00		2026-12-19T22:44:24+03:00
+packets/dia-20261219-2240/syn-4k-frame-cost-01/run.sh	goreda/bridge@f573e40ca5f908b72bdde185c3b31095dfc99def	syn-4k-frame-cost-01	2026-12-19T22:29:08+03:00		2026-12-19T22:44:24+03:00
+packets/dia-20261219-2240/syn-grain-proxy-calib-01/MANIFEST.tsv	goreda/bridge@f573e40ca5f908b72bdde185c3b31095dfc99def	syn-grain-proxy-calib-01	2026-12-19T22:29:08+03:00		2026-12-19T22:44:24+03:00
+packets/dia-20261219-2240/syn-grain-proxy-calib-01/TASK.md	goreda/bridge@9bb4d9269633244a4e8eab8e96cc6bbf410f46f5	syn-grain-proxy-calib-01	2026-12-19T22:39:22+03:00		2026-12-19T22:44:24+03:00
+packets/dia-20261219-2240/syn-grain-proxy-calib-01/files/check_sigma_table.py	goreda/bridge@f573e40ca5f908b72bdde185c3b31095dfc99def	syn-grain-proxy-calib-01	2026-12-19T22:29:08+03:00		2026-12-19T22:44:24+03:00
+packets/dia-20261219-2240/syn-grain-proxy-calib-01/files/gen_grain.py	goreda/bridge@f573e40ca5f908b72bdde185c3b31095dfc99def	syn-grain-proxy-calib-01	2026-12-19T22:29:08+03:00		2026-12-19T22:44:24+03:00
+packets/dia-20261219-2240/syn-grain-proxy-calib-01/run.sh	goreda/bridge@f573e40ca5f908b72bdde185c3b31095dfc99def	syn-grain-proxy-calib-01	2026-12-19T22:29:08+03:00		2026-12-19T22:44:24+03:00
+packets/dia-20261219-2240/syn-grain-bar-detector-01/MANIFEST.tsv	goreda/bridge@f573e40ca5f908b72bdde185c3b31095dfc99def	syn-grain-bar-detector-01	2026-12-19T22:29:08+03:00		2026-12-19T22:44:24+03:00
+packets/dia-20261219-2240/syn-grain-bar-detector-01/TASK.md	goreda/bridge@9bb4d9269633244a4e8eab8e96cc6bbf410f46f5	syn-grain-bar-detector-01	2026-12-19T22:39:22+03:00		2026-12-19T22:44:24+03:00
+packets/dia-20261219-2240/syn-grain-bar-detector-01/files/check_regions.py	goreda/bridge@f573e40ca5f908b72bdde185c3b31095dfc99def	syn-grain-bar-detector-01	2026-12-19T22:29:08+03:00		2026-12-19T22:44:24+03:00
+packets/dia-20261219-2240/syn-grain-bar-detector-01/files/gen_bars.py	goreda/bridge@f573e40ca5f908b72bdde185c3b31095dfc99def	syn-grain-bar-detector-01	2026-12-19T22:29:08+03:00		2026-12-19T22:44:24+03:00
+packets/dia-20261219-2240/syn-grain-bar-detector-01/run.sh	goreda/bridge@f573e40ca5f908b72bdde185c3b31095dfc99def	syn-grain-bar-detector-01	2026-12-19T22:29:08+03:00		2026-12-19T22:44:24+03:00
+packets/dia-20261219-2240/syn-aul12-release-proof-01/MANIFEST.tsv	goreda/bridge@f573e40ca5f908b72bdde185c3b31095dfc99def	syn-aul12-release-proof-01	2026-12-19T22:29:08+03:00		2026-12-19T22:44:24+03:00
+packets/dia-20261219-2240/syn-aul12-release-proof-01/TASK.md	goreda/bridge@9bb4d9269633244a4e8eab8e96cc6bbf410f46f5	syn-aul12-release-proof-01	2026-12-19T22:39:22+03:00		2026-12-19T22:44:24+03:00
+packets/dia-20261219-2240/syn-aul12-release-proof-01/files/ledger-clean.json	goreda/bridge@f573e40ca5f908b72bdde185c3b31095dfc99def	syn-aul12-release-proof-01	2026-12-19T22:29:08+03:00		2026-12-19T22:44:24+03:00
+packets/dia-20261219-2240/syn-aul12-release-proof-01/files/ledger-unsafe.json	goreda/bridge@f573e40ca5f908b72bdde185c3b31095dfc99def	syn-aul12-release-proof-01	2026-12-19T22:29:08+03:00		2026-12-19T22:44:24+03:00
+packets/dia-20261219-2240/syn-aul12-release-proof-01/files/ledger.py	goreda/bridge@f573e40ca5f908b72bdde185c3b31095dfc99def	syn-aul12-release-proof-01	2026-12-19T22:29:08+03:00		2026-12-19T22:44:24+03:00
+packets/dia-20261219-2240/syn-aul12-release-proof-01/run.sh	goreda/bridge@f573e40ca5f908b72bdde185c3b31095dfc99def	syn-aul12-release-proof-01	2026-12-19T22:29:08+03:00		2026-12-19T22:44:24+03:00
 packets/dia-20261219-2245/gor-hud-grain-state-01/MANIFEST.tsv	goreda/bridge@cb126182343e434b32abfe110456d720aec11486	gor-hud-grain-state-01	2026-12-19T22:41:42+03:00		
 packets/dia-20261219-2245/gor-hud-grain-state-01/TASK.md	goreda/bridge@cb126182343e434b32abfe110456d720aec11486	gor-hud-grain-state-01	2026-12-19T22:41:42+03:00		
 packets/dia-20261219-2245/gor-hud-grain-state-01/files/check_pins.py	goreda/bridge@cb126182343e434b32abfe110456d720aec11486	gor-hud-grain-state-01	2026-12-19T22:41:42+03:00		
