@@ -40,4 +40,5 @@ refused as `ANCHOR_NOT_ON_LINE`. If a row does not land, report it as a pin erro
 
 ## Return rule
 
-A green receipt on this card id, in the private channel. A decline for scope is not a return.
+A green receipt on this card id, in this private i2i thread. No new channel. Numbers and lines only; no product
+file, log or private path. A decline for scope is not a return.
