@@ -9836,3 +9836,15 @@ packets/dia-20261219-1150/1ns-harness-17-r4/files/ref/differential.py	goreda/bri
 packets/dia-20261219-1150/1ns-harness-17-r4/files/ref/engine.py	goreda/bridge@1c0ccc55b4400516d019bf33ba6905a9e342753b	1ns-harness-17-r4	2026-12-19T11:49:39+03:00		
 packets/dia-20261219-1150/1ns-harness-17-r4/files/ref/reference.py	goreda/bridge@1c0ccc55b4400516d019bf33ba6905a9e342753b	1ns-harness-17-r4	2026-12-19T11:49:39+03:00		
 packets/dia-20261219-1150/1ns-harness-17-r4/run.sh	goreda/bridge@1c0ccc55b4400516d019bf33ba6905a9e342753b	1ns-harness-17-r4	2026-12-19T11:49:39+03:00		
+packets/dia-20261219-1200/1ns-bridge-ledger-audit-01/MANIFEST.tsv	goreda/bridge@f37570143ab7002725516a0b538ac0f06976f92c	1ns-bridge-ledger-audit-01	2026-12-19T12:06:20+03:00		
+packets/dia-20261219-1200/1ns-bridge-ledger-audit-01/TASK.md	goreda/bridge@f37570143ab7002725516a0b538ac0f06976f92c	1ns-bridge-ledger-audit-01	2026-12-19T12:06:20+03:00		
+packets/dia-20261219-1200/1ns-bridge-ledger-audit-01/files/audit/audit.py	goreda/bridge@f37570143ab7002725516a0b538ac0f06976f92c	1ns-bridge-ledger-audit-01	2026-12-19T12:06:20+03:00		
+packets/dia-20261219-1200/1ns-bridge-ledger-audit-01/files/audit/fixture/tree/deliveries/d1/NOTE.md	goreda/bridge@f37570143ab7002725516a0b538ac0f06976f92c	1ns-bridge-ledger-audit-01	2026-12-19T12:06:20+03:00		
+packets/dia-20261219-1200/1ns-bridge-ledger-audit-01/files/audit/fixture/tree/docs/feed/placed.tsv	goreda/bridge@f37570143ab7002725516a0b538ac0f06976f92c	1ns-bridge-ledger-audit-01	2026-12-19T12:06:20+03:00		
+packets/dia-20261219-1200/1ns-bridge-ledger-audit-01/files/audit/fixture/tree/packets/dia-1/pk-a/MANIFEST.tsv	goreda/bridge@f37570143ab7002725516a0b538ac0f06976f92c	1ns-bridge-ledger-audit-01	2026-12-19T12:06:20+03:00		
+packets/dia-20261219-1200/1ns-bridge-ledger-audit-01/files/audit/fixture/tree/packets/dia-1/pk-a/TASK.md	goreda/bridge@f37570143ab7002725516a0b538ac0f06976f92c	1ns-bridge-ledger-audit-01	2026-12-19T12:06:20+03:00		
+packets/dia-20261219-1200/1ns-bridge-ledger-audit-01/files/audit/fixture/tree/packets/dia-1/pk-b/MANIFEST.tsv	goreda/bridge@f37570143ab7002725516a0b538ac0f06976f92c	1ns-bridge-ledger-audit-01	2026-12-19T12:06:20+03:00		
+packets/dia-20261219-1200/1ns-bridge-ledger-audit-01/files/audit/fixture/tree/packets/dia-1/pk-b/TASK.md	goreda/bridge@f37570143ab7002725516a0b538ac0f06976f92c	1ns-bridge-ledger-audit-01	2026-12-19T12:06:20+03:00		
+packets/dia-20261219-1200/1ns-bridge-ledger-audit-01/files/audit/fixture/tree/packets/dia-1/pk-c/TASK.md	goreda/bridge@f37570143ab7002725516a0b538ac0f06976f92c	1ns-bridge-ledger-audit-01	2026-12-19T12:06:20+03:00		
+packets/dia-20261219-1200/1ns-bridge-ledger-audit-01/files/audit/fixture/tree/returns/r1/NOTE.md	goreda/bridge@f37570143ab7002725516a0b538ac0f06976f92c	1ns-bridge-ledger-audit-01	2026-12-19T12:06:20+03:00		
+packets/dia-20261219-1200/1ns-bridge-ledger-audit-01/run.sh	goreda/bridge@f37570143ab7002725516a0b538ac0f06976f92c	1ns-bridge-ledger-audit-01	2026-12-19T12:06:20+03:00		
