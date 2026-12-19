@@ -1,0 +1,3 @@
+log	plan_codec	opened_codec	receipt_encoders	verdict
+base.log	x265	x265	x264+x265	GREEN
+mismatch.log	hevc_videotoolbox	x265	x264+x265	RED
