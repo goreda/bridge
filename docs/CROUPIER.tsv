@@ -9877,3 +9877,7 @@ packets/dia-20261219-1300/in2-1101-warning-budget-double-list/files/budget/tools
 packets/dia-20261219-1300/in2-1101-warning-budget-double-list/files/budget/tools/gorav-warning-baseline.txt	goreda/bridge@c141f7aba3f94aef66e97e81cde415d3b5b7f031	in2-1101-warning-budget-double-list	2026-12-19T12:54:52+03:00		
 packets/dia-20261219-1300/in2-1101-warning-budget-double-list/files/budget/tools/gorav-warning-budget.sh	goreda/bridge@c141f7aba3f94aef66e97e81cde415d3b5b7f031	in2-1101-warning-budget-double-list	2026-12-19T12:54:52+03:00		
 packets/dia-20261219-1300/in2-1101-warning-budget-double-list/run.sh	goreda/bridge@c141f7aba3f94aef66e97e81cde415d3b5b7f031	in2-1101-warning-budget-double-list	2026-12-19T12:54:52+03:00		
+packets/dia-20261219-1340/1ns-ring-area-blindspot-01/MANIFEST.tsv	goreda/bridge@2df45c008943e4a1894a3021957272919b400227	1ns-ring-area-blindspot-01	2026-12-19T13:37:24+03:00		
+packets/dia-20261219-1340/1ns-ring-area-blindspot-01/TASK.md	goreda/bridge@2df45c008943e4a1894a3021957272919b400227	1ns-ring-area-blindspot-01	2026-12-19T13:37:24+03:00		
+packets/dia-20261219-1340/1ns-ring-area-blindspot-01/files/ring/area.py	goreda/bridge@2df45c008943e4a1894a3021957272919b400227	1ns-ring-area-blindspot-01	2026-12-19T13:37:24+03:00		
+packets/dia-20261219-1340/1ns-ring-area-blindspot-01/run.sh	goreda/bridge@2df45c008943e4a1894a3021957272919b400227	1ns-ring-area-blindspot-01	2026-12-19T13:37:24+03:00		
