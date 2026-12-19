@@ -9283,3 +9283,5 @@ packets/dia-20261219-0545/1ns-332/files/FrameCadence.base.swift	goreda/bridge@e3
 packets/dia-20261219-0545/1ns-332/files/Package.swift	goreda/bridge@e3a2d63c05f24afefebb10fcd51d1a32b69224aa	1ns-332	2026-12-19T04:29:13+03:00		
 packets/dia-20261219-0545/1ns-332/files/Sources/GorAVMetalPresenter/FrameCadence.swift	goreda/bridge@e3a2d63c05f24afefebb10fcd51d1a32b69224aa	1ns-332	2026-12-19T04:29:13+03:00		
 packets/dia-20261219-0545/1ns-332/files/Sources/run/CADENCE-tests.swift	goreda/bridge@e3a2d63c05f24afefebb10fcd51d1a32b69224aa	1ns-332	2026-12-19T04:29:13+03:00		
+returns/1ns-330-331-332/FILING-NOTE.md	goreda/bridge@1ac0eb1673264e7dfe91b3cff426258c562d45e1	1ns-330,1ns-331,1ns-332	2026-12-19T04:24:00+03:00	2026-12-19T04:24:00+03:00	
+returns/1ns-330-331-332/RETURN.md	goreda/bridge@1ac0eb1673264e7dfe91b3cff426258c562d45e1	1ns-330,1ns-331,1ns-332	2026-12-19T04:24:00+03:00	2026-12-19T04:24:00+03:00	
