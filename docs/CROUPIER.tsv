@@ -11919,3 +11919,19 @@ swift-check/README.md	goreda/bridge@92cab13fff14d760b270d55bb47cf5c46d428fb4	no 
 swift-check/cards/lab-card-template.md	goreda/bridge@92cab13fff14d760b270d55bb47cf5c46d428fb4	no card (tool)	2026-12-19T21:03:44+03:00		
 swift-check/run.sh	goreda/bridge@92cab13fff14d760b270d55bb47cf5c46d428fb4	no card (tool)	2026-12-19T21:03:44+03:00		
 swift-check/stubs/README.md	goreda/bridge@92cab13fff14d760b270d55bb47cf5c46d428fb4	no card (tool)	2026-12-19T21:03:44+03:00		
+packets/dia-20261219-2150/in2-export-plan-encoder-01/MANIFEST.tsv	goreda/bridge@24a4930d190e32c41fd5d577454dccc46b8581b1	in2-export-plan-encoder-01	2026-12-19T21:20:01+03:00		
+packets/dia-20261219-2150/in2-export-plan-encoder-01/TASK.md	goreda/bridge@24a4930d190e32c41fd5d577454dccc46b8581b1	in2-export-plan-encoder-01	2026-12-19T21:20:01+03:00		
+packets/dia-20261219-2150/in2-export-plan-encoder-01/files/corpus/base.log	goreda/bridge@24a4930d190e32c41fd5d577454dccc46b8581b1	in2-export-plan-encoder-01	2026-12-19T21:20:01+03:00		
+packets/dia-20261219-2150/in2-export-plan-encoder-01/files/corpus/mismatch.log	goreda/bridge@24a4930d190e32c41fd5d577454dccc46b8581b1	in2-export-plan-encoder-01	2026-12-19T21:20:01+03:00		
+packets/dia-20261219-2150/in2-export-plan-encoder-01/files/expected/verdicts.tsv	goreda/bridge@24a4930d190e32c41fd5d577454dccc46b8581b1	in2-export-plan-encoder-01	2026-12-19T21:20:01+03:00		
+packets/dia-20261219-2150/in2-export-plan-encoder-01/files/validate.py	goreda/bridge@24a4930d190e32c41fd5d577454dccc46b8581b1	in2-export-plan-encoder-01	2026-12-19T21:20:01+03:00		
+packets/dia-20261219-2150/in2-export-plan-encoder-01/run.sh	goreda/bridge@24a4930d190e32c41fd5d577454dccc46b8581b1	in2-export-plan-encoder-01	2026-12-19T21:20:01+03:00		
+packets/dia-20261219-2205/in2-export-speed-scenarios-01/MANIFEST.tsv	goreda/bridge@9d7a04d766ef8aff5fb2519d4568f6a374e0daf9	in2-export-speed-scenarios-01	2026-12-19T21:20:01+03:00		
+packets/dia-20261219-2205/in2-export-speed-scenarios-01/TASK.md	goreda/bridge@9d7a04d766ef8aff5fb2519d4568f6a374e0daf9	in2-export-speed-scenarios-01	2026-12-19T21:20:01+03:00		
+packets/dia-20261219-2205/in2-export-speed-scenarios-01/files/check.py	goreda/bridge@9d7a04d766ef8aff5fb2519d4568f6a374e0daf9	in2-export-speed-scenarios-01	2026-12-19T21:20:01+03:00		
+packets/dia-20261219-2205/in2-export-speed-scenarios-01/files/expected/verdicts.tsv	goreda/bridge@9d7a04d766ef8aff5fb2519d4568f6a374e0daf9	in2-export-speed-scenarios-01	2026-12-19T21:20:01+03:00		
+packets/dia-20261219-2205/in2-export-speed-scenarios-01/files/fixtures/encoder-cost.log	goreda/bridge@9d7a04d766ef8aff5fb2519d4568f6a374e0daf9	in2-export-speed-scenarios-01	2026-12-19T21:20:01+03:00		
+packets/dia-20261219-2205/in2-export-speed-scenarios-01/files/fixtures/receipt.log	goreda/bridge@9d7a04d766ef8aff5fb2519d4568f6a374e0daf9	in2-export-speed-scenarios-01	2026-12-19T21:20:01+03:00		
+packets/dia-20261219-2205/in2-export-speed-scenarios-01/files/fixtures/render-cost.log	goreda/bridge@9d7a04d766ef8aff5fb2519d4568f6a374e0daf9	in2-export-speed-scenarios-01	2026-12-19T21:20:01+03:00		
+packets/dia-20261219-2205/in2-export-speed-scenarios-01/files/scenarios/export-speed.json	goreda/bridge@9d7a04d766ef8aff5fb2519d4568f6a374e0daf9	in2-export-speed-scenarios-01	2026-12-19T21:20:01+03:00		
+packets/dia-20261219-2205/in2-export-speed-scenarios-01/run.sh	goreda/bridge@9d7a04d766ef8aff5fb2519d4568f6a374e0daf9	in2-export-speed-scenarios-01	2026-12-19T21:20:01+03:00		
