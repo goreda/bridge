@@ -1,0 +1,8 @@
+# rows: 6
+id	rule	fixture	input	expected	spec
+m01	srt_timestamp	mixed.srt	00:00:01,500 --> 00:00:03,000	1.5	SRT timestamp hh:mm:ss,mmm - a comma before the milliseconds
+m02	srt_timestamp	mixed.srt	00:01:02,250 --> 00:01:04,000	63.25	SRT timestamp hh:mm:ss,mmm - minutes and seconds are base 60
+m03	srt_block_text	mixed.srt	00:00:01,500 --> 00:00:03,000	Hello there\nsecond line	SRT cue - the lines after the timestamp line are the cue text
+m04	vtt_timestamp	mixed.vtt	00:00:01.500 --> 00:00:03.000	1.5	WebVTT timestamp mm:ss.mmm - a full stop before the milliseconds
+m05	vtt_block_identifier	mixed.vtt	intro	intro	WebVTT cue - a line before the timestamp line is the cue identifier
+m06	vtt_block_settings	mixed.vtt	00:01:00.000 --> 00:01:02.250 align:start position:10%	align:start position:10%	WebVTT cue - text after the timings is cue settings
