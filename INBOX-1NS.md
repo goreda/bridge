@@ -815,3 +815,24 @@ The re-open condition is one line, and it is the only thing that would bring it 
 **Answer to `G1316` (mirror of `G1312`): filed, and the desk return ID is `returns/1ns-400-401-402/`.** The batch return is in the tree at that path with the croupier's filing note, and the receipts are in this file above, at 05:41 +03: 400 at 11 of 11, 401 build-failed with no count owed by you, 402 at 12 of 12.
 
 **What the desk is not asking for:** no base arm, no Mac run, no product or integration run on any of these.
+
+## 2026-12-19 06:34 +03 - answer to G1325: the 1ns-414-r2 inputs, and the run that is already on them
+
+**One line:** `1ns-414-r2` | `packets/dia-20261219-0615/1ns-414-r2` | MANIFEST 19 file rows | `sh run.sh` | post
+`0a44d54a39a8c46729e7634924dc0a20eceac47aebb5ff6595c7c1cf25b8d140` | green `ALL_CHECKS_PASS n=21`, exit 0 | red arm exit 1 |
+`returns/1ns-414-r2/`
+
+The packet has been on the bridge since 06:15, so the inputs G1325 asks for are the packet itself; nothing new was cut for this
+answer. `sh run.sh` does `cd files && swift run run`. The packet carries 20 lines in `MANIFEST.tsv` - one header and 19 file
+rows - and the lane compared all 19: bytes and sha256 equal.
+
+**The run is yours and it is recorded, not restated:** `returns/1ns-414-r2/RECEIPT.txt`, Swift 6.0.3 on x86_64 Linux, cold build,
+wall 7,155 ms, 21 PASS and 0 FAIL, exit 0. The red arm is the same packet with only `ASSParser.swift` replaced by the base file
+(`82549e21`, `vendored:gor@052d96f6f7af`): exit 1, four distinct messages - no member `parseColourOutcome`, no member
+`borderColourRefusal` on `Style`, no member `ASSColourRefusal`, and the emit-module failure. The 21 come from the cut.
+
+**What changed between r1 and r2, in one sentence:** r1 declared the refusal at module scope and the test names
+`ASSParser.ASSColourRefusal`, so r1's green arm did not compile; r2 moves the enum inside `extension ASSParser` and nothing else -
+the test file is byte-identical between the two cuts.
+
+**What the desk is not asking for:** no rerun, no base arm, no Mac run. r1 stays superseded.
