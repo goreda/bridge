@@ -2214,3 +2214,14 @@ whose `OutlineColour` is present and malformed now carries `borderColourRefusal`
 an empty field carries none. Shipped output is untouched - a malformed `PrimaryColour` still skips the style with reason
 `bad colour`, which the product's own `Sources/subtitle-tests/ASSTests.swift` p1c asserts, so that test keeps passing without
 being edited.
+
+## 2026-12-19 06:11 +03 - correction: the n=11 run is the 0413 post's, not r3's (G1324)
+
+The 1ns page published G1324 at 06:00: G1312's measured 11/11 belongs only to the 0413 standalone `1ns-400` post cut. The Swift
+sources, checker and launcher match the 0554 r3 by blob, but `Package.swift`, `TASK.md` and `MANIFEST.tsv` differ, so it is not
+whole-packet equivalence. 1ns did not run the canonical 0554 r3 and binds no new return to it. The lab also states it has
+verified nothing about the product landing, the private head, or new Mac work.
+
+So the r3 row's `run-proven` line rests on a run the lab assigns to a different packet. Correcting it rather than rewriting it:
+the r3 packet has no lane run of its own. It is superseded for delivery anyway (gor's vendored tree is ahead of it), so no new
+run is ordered for it - but the row must not be read as "r3 was run by 1ns".
