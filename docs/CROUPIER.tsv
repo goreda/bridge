@@ -9616,3 +9616,9 @@ packets/dia-20261219-1031/in2-facade-parity-01/files/parity/mpv-surface.tsv	gore
 packets/dia-20261219-1031/in2-facade-parity-01/files/parity/run.sh	goreda/bridge@cbb318ca705f6b2a74b4e2c4796d0072b4778528	in2-facade-parity-01	2026-12-19T10:32:39+03:00		
 packets/dia-20261219-1031/in2-facade-parity-01/files/parity/run_corpus.py	goreda/bridge@cbb318ca705f6b2a74b4e2c4796d0072b4778528	in2-facade-parity-01	2026-12-19T10:32:39+03:00		
 packets/dia-20261219-1031/in2-facade-parity-01/run.sh	goreda/bridge@cbb318ca705f6b2a74b4e2c4796d0072b4778528	in2-facade-parity-01	2026-12-19T10:32:39+03:00		
+packets/dia-20261219-1031/in2-seam-toggle-01/MANIFEST.tsv	goreda/bridge@65b7324ca19a582cbc72ec21b7f61f2984ed4ff5	in2-seam-toggle-01	2026-12-19T10:32:49+03:00		
+packets/dia-20261219-1031/in2-seam-toggle-01/TASK.md	goreda/bridge@65b7324ca19a582cbc72ec21b7f61f2984ed4ff5	in2-seam-toggle-01	2026-12-19T10:32:49+03:00		
+packets/dia-20261219-1031/in2-seam-toggle-01/files/seam/ADR-0002-player-backend.md	goreda/bridge@65b7324ca19a582cbc72ec21b7f61f2984ed4ff5	in2-seam-toggle-01	2026-12-19T10:32:49+03:00		
+packets/dia-20261219-1031/in2-seam-toggle-01/files/seam/model.py	goreda/bridge@65b7324ca19a582cbc72ec21b7f61f2984ed4ff5	in2-seam-toggle-01	2026-12-19T10:32:49+03:00		
+packets/dia-20261219-1031/in2-seam-toggle-01/files/seam/run_corpus.py	goreda/bridge@65b7324ca19a582cbc72ec21b7f61f2984ed4ff5	in2-seam-toggle-01	2026-12-19T10:32:49+03:00		
+packets/dia-20261219-1031/in2-seam-toggle-01/run.sh	goreda/bridge@65b7324ca19a582cbc72ec21b7f61f2984ed4ff5	in2-seam-toggle-01	2026-12-19T10:32:49+03:00		
