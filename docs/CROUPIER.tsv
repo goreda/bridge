@@ -9529,3 +9529,10 @@ returns/1ns-403-r2-0637/green.log	goreda/bridge@0716f338b9ef1ab5afe0575825fad9c4
 returns/1ns-403-r2-0637/red.log	goreda/bridge@0716f338b9ef1ab5afe0575825fad9c41c04751d	1ns-403-r2-0637	2026-12-19T06:40:58+03:00	2026-12-19T06:39:00+03:00	
 returns/1ns-414/CLARIFICATION-G1326.md	goreda/bridge@e471c19d2901f9ccb95e8ab93046f2db2331aad4	1ns-414	2026-12-19T06:49:23+03:00	2026-12-19T06:35:00+03:00	
 returns/1ns-414-r2/CLARIFICATION-G1326.md	goreda/bridge@e471c19d2901f9ccb95e8ab93046f2db2331aad4	1ns-414-r2	2026-12-19T06:49:23+03:00	2026-12-19T06:35:00+03:00	
+packets/dia-20261219-0811/in2-324-r2/MANIFEST.tsv	goreda/bridge@4cbd7231e5ede922ab96b7c974b77e06aa12540f	in2-324-r2	2026-12-19T08:18:57+03:00		
+packets/dia-20261219-0811/in2-324-r2/TASK.md	goreda/bridge@4cbd7231e5ede922ab96b7c974b77e06aa12540f	in2-324-r2	2026-12-19T08:18:57+03:00		
+packets/dia-20261219-0811/in2-324-r2/files/Package.swift	goreda/bridge@4cbd7231e5ede922ab96b7c974b77e06aa12540f	in2-324-r2	2026-12-19T08:18:57+03:00		
+packets/dia-20261219-0811/in2-324-r2/files/Sources/GorAVCore/GorAVLogLines.swift	goreda/bridge@4cbd7231e5ede922ab96b7c974b77e06aa12540f	in2-324-r2	2026-12-19T08:18:57+03:00		
+packets/dia-20261219-0811/in2-324-r2/files/Sources/GorAVCore/PresentSampler.swift	goreda/bridge@4cbd7231e5ede922ab96b7c974b77e06aa12540f	in2-324-r2	2026-12-19T08:18:57+03:00		
+packets/dia-20261219-0811/in2-324-r2/files/Sources/run/HEARTBEATSILENCE-tests.swift	goreda/bridge@4cbd7231e5ede922ab96b7c974b77e06aa12540f	in2-324-r2	2026-12-19T08:18:57+03:00		
+packets/dia-20261219-0811/in2-324-r2/run.sh	goreda/bridge@4cbd7231e5ede922ab96b7c974b77e06aa12540f	in2-324-r2	2026-12-19T08:18:57+03:00		
