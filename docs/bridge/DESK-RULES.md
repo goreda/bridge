@@ -1118,3 +1118,21 @@ work. A card is work, not a warrant.
 3. **`tools/check-card-headers.py` refuses both.** It prints one line per finding (`OWNER_FIELD`,
    `AUTHORITY_CLAIM`) and exits non-zero, and `tools/test-check-card-headers.py` proves the refusal on three
    fixtures. Cards already on the bridge keep their text: history is not rewritten in place.
+
+## 100. A card takes numbers from a recorded line, never the line itself
+
+On 2026-12-19 two cards were placed with the owner's real plan line inside them: a media file name, a `/Users/`
+capture path and a session id, on a bridge that is public. The cards were withdrawn the same evening. The numbers
+in them were the point; the line was not.
+
+1. **A card may quote a number, never a line.** `readback=16.6` is a number. The detail string it came from is the
+   owner's machine, the owner's media and the owner's session.
+2. **A plan line in a card is synthetic, with the same fields.** Same field names, same shapes, invented values,
+   and the card says the values are synthetic. Where a real figure is needed, the number travels and the line
+   stays home.
+3. **No home path, no media name, no session id.** `/Users/`, a release tag, a file extension in a media name, or
+   a `YYYYMMDD-HHMMSS` session id in a card stops the cut.
+4. **`tools/check-card-privacy.py` runs before every cut.** It refuses `HOME_PATH`, `SESSION_ID`, `SESSION_FIELD`,
+   `MEDIA_TAG` and `MEDIA_FILE` with one line per finding, and `tools/test-check-card-privacy.py` proves the
+   refusal on four fixtures. Cards already on the bridge keep their text; the ones that carried a line were
+   withdrawn, not rewritten.
