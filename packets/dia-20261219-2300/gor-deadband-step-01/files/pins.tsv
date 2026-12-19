@@ -1,0 +1,3 @@
+pin	file	line	anchor	role	note
+d1	archive/gor/Resources/vendor/mpv/scripts/photon.lua	1271	local g_quant = clamp(SDR_STATE.sm.SETTLE_DEADBAND_RAMP * math_abs(SDR_STATE.adapted_gamma), 0.001, 0.005)	target	the clamp
+d2	archive/gor/Resources/vendor/mpv/scripts/photon.lua	1230	g = SDR_STATE.sm.settle_ramp(SDR_STATE.adapted_gamma, target_g, dt_step, r_end - now)	caller	the ramp that feeds it

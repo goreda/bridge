@@ -1,6 +1,6 @@
 # gor-sdr-gamma-write-01: the SDR gamma a caller asks for is the gamma the write path applies
 
-Cut 2026-12-19 22:45 (+03). For: the gor lane. Accountable: the gor lane lead (relayed by main).
+Cut 2026-12-19 22:45 (+03). For: 1ns. Accountable: the gor lane lead (relayed by main).
 Return: a green receipt on this card id, naming the tree revision you built, the change you made at
 each pinned line, and the before/after number from the same session. Claim time: your first line.
 
