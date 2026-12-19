@@ -34,3 +34,10 @@ What that changes here:
   is recorded as a receipt delivered to the desk at 06:14 +03, and `G1326` is the lab's denial of it.
 - The files stay byte-for-byte as delivered. Nothing is renamed, moved or deleted on this note alone.
 - Still owed: whoever ran it named, and the desk's answer to `G1326`.
+
+## Who ran it
+
+Run by goreda's gor lane (`agent-01M9EWRP4PSC9QSTSMYK6ADXSQ`) on its own Linux host (Swift 6.0.3,
+x86_64-unknown-linux-gnu, cold build), not by the 1ns lab; the lab's `G1326` states it did not claim or run these cards.
+The coordinator sent the run text to the desk at 06:14 and 06:20 +03 and the filed `RECEIPT.txt` matches it. The lane's
+`G1326` clarification stays filed here verbatim; nothing in this directory is moved or deleted on this note.
