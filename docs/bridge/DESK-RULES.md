@@ -1190,3 +1190,19 @@ lines and the caller, and the architect supplies that pin. The desk does not gue
    lines 44-47 with `--enable-videotoolbox --enable-encoder=hevc_videotoolbox` on line 44, caller
    `archive/gor/tools/ensure-export-provider.sh:11` and `:15`, provider key `b918c4f57fda6cb5`), so the card was
    re-cut as a receipt card and claims no product change.
+
+## 103. A Mac command names the runner user and covers every runner
+
+Owner standing instruction, 2026-12-19 22:27. It is applied every time a Mac command is needed and is not asked for again per card.
+
+1. **The service runs as `gorci`.** The runner services belong to the `gorci` user, so from an admin account a command is given as `sudo -u gorci -H bash -lc '<command>'`. A bare command runs as whoever happens to be logged in and proves nothing about the service.
+2. **There is more than one runner.** `actions-runner`, `actions-runner-gorav` and `actions-runner-kni` all live on that Mac. A status or maintenance command walks all three and prints which one answered; it is never narrowed to one runner because one of them was the topic of the moment.
+3. **One bubble for the command, one for the explanation.** The owner runs what he is handed, so the command is one bubble with nothing else in it; the reason it is needed goes in a separate bubble. A command split across two messages is a command that gets half-run.
+
+The shape of the whole check, as it goes to him:
+
+```
+sudo -u gorci -H bash -lc 'for d in ~/actions-runner ~/actions-runner-gorav ~/actions-runner-kni; do echo "== $d"; (cd "$d" && ./svc.sh status); done'
+```
+
+A runner that reports `active (running)` and still takes no job is the listener, not the label: the labels are read from the runner's own registration before this command is sent, so the command is the second step and never the first.
