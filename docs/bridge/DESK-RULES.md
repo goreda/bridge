@@ -1181,8 +1181,9 @@ lines and the caller, and the architect supplies that pin. The desk does not gue
    file and line. A card missing any of them is not a product card.
 2. **The pin carries the bytes.** The card states the file's line count, byte size and sha256 as landed, so a lab
    can check that it read the bytes the architect read.
-3. **No pin, no product claim.** A card the architect cannot pin goes out as a synthetic card: it may ask for a
-   measurement or a receipt, and its own text says it claims no product change.
+3. **No pin, no card.** A card the architect cannot pin is not cut and does not go out in any other shape: it is
+   reported back as a missing pin, with the file and the question the pin was needed for. Rule 105 forbids the
+   synthetic card this item used to allow.
 4. **A waiting card is not a placed card.** "The entry point is not in the packet; the architect pins it" means the
    card waits. The pin arrives in the same cut or the card does not go.
 5. **Worked example, 2026-12-19.** in2-receipt-videotoolbox-01 asked for a build change. The pin showed the change
@@ -1210,3 +1211,12 @@ A runner that reports `active (running)` and still takes no job is the listener,
 ## 104. "It landed" carries evidence read from origin
 
 Owner instruction, 2026-12-19 22:31. A sentence that says something landed - "it is in", "it is written", "it is on main" - reaches the owner only with evidence read from origin: the tip from `git ls-remote` for the ref, and the file's blob sha256 and line count read from that same ref on origin (`git show origin/<ref>:<path> | sha256sum`, `| wc -l`). A sentence built from the working tree, from a local commit nobody pushed, or from an agent's own report does not go to him, however certain it sounds. The working tree is what we did; origin is what everyone else has.
+
+## 105. No synthetic card. No exception
+
+Owner's absolute rule, 2026-12-19 22:42, in his words: a synthetic card is never to be written - "katiyyen yasak, zinhar, ASLAAA" (absolutely forbidden, under no circumstances, never).
+
+1. **No synthetic card exists.** The exception in rule 102 item 3 is deleted: a card without a pin is not re-cut as a synthetic card, and there is no shape in which one goes out. The wording that allowed it is replaced, not left standing beside this rule.
+2. **Every card asks a product question and carries a real pin.** A card that reaches a lab asks a real product behaviour question and is pinned to a real line - file, line range, and the caller, as rule 102 says.
+3. **No pin, no card.** If the pin cannot be extracted, the card is not cut. The desk reports a missing pin instead, naming the file and the question, and that report is the round's output for that item.
+4. **No tool produces one.** No card producer, name pattern, template or dispatch tag may emit a synthetic card. Where one exists it is removed rather than left unused, because an unused producer is one command away from being used.
