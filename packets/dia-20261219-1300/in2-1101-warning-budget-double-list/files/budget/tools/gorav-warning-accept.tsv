@@ -1,0 +1,10 @@
+# Warning acceptance is scoped by PATH, never by class alone (acting architect, 2026-12-18): a class-wide
+# acceptance hides a real Swift warning of the same class anywhere in our own sources.
+# Columns: path-glob <TAB> class-glob <TAB> ceiling <TAB> rationale
+# The glob matches the path the compiler printed (fnmatch, so * crosses directories). The ceiling is the
+# number of distinct (path, class) rows this scope may hold; more than that is unaccepted growth.
+*vendor/*	*	92	vendor payload (ffmpeg and friends) vendored into the tree; its warnings are not ours to fix and are not product debt
+*libavformat/*	*	6	vendor ffmpeg source: the whole libavformat directory, not a hand-picked file. Measured 2026-12-18: 2 (path, class) rows (img2dec.c unused-function 39 sites, rawdec.c unused-function 1); the ceiling is pairs, so growth stays visible
+*libavcodec/*	*	18	vendor ffmpeg source: the whole libavcodec directory. Measured 2026-12-18: 11 (path, class) rows over pcm/aacdec/ac3dec_float/decode/vorbisdec/dcadec/flacdec/h263dec/mpegaudiodec_fixed/mpegaudiodec_float; one row per file, not one per class, so a new file is counted
+*libswscale/*	*	4	vendor ffmpeg source: libswscale, same reason
+*archive/gor/Sources/gor/Export/LibmpvSource.swift	*deprecated*	23	our file, deprecation class only: the libmpv C surface is deprecated upstream and the call sites are the adapter's

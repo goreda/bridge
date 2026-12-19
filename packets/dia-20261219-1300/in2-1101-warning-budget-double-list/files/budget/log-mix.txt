@@ -1,0 +1,2 @@
+third_party/vendor/ffmpeg/libavcodec/foo.c:10:1: warning: unused variable 'x' [-Wunused-variable]
+archive/gor/Sources/gor/OTHER.swift:10:1: warning: variable 'badA' was never mutated; consider changing to 'let' constant
