@@ -229,8 +229,19 @@ def product_tree(explicit=None):
                 snaps.append((os.path.getmtime(p), p, name))
     if not snaps:
         return None, "no product tree", "unknown"
-    snaps.sort()
-    _, path, name = snaps[-1]
+    # A snapshot can be a partial capture for one module (the desk refreshes those for single
+    # cards). Mining one of those would silently shrink the pool to one lane, so prefer a full
+    # capture: the newest snapshot that carries at least 100 Swift files, else the largest.
+    scored = []
+    for mtime, path, name in snaps:
+        count = sum(1 for _dp, _dn, fns in os.walk(os.path.join(path, "Sources"))
+                    for fn in fns if fn.endswith(".swift"))
+        scored.append((count, mtime, path, name))
+    full = [x for x in scored if x[0] >= 100]
+    if full:
+        scored = full
+    scored.sort(key=lambda x: (x[0], x[1]))
+    count, _, path, name = scored[-1]
     sha = name.split("-")[1] if "-" in name else "unknown"
     return path, f"snapshot:{name}", sha
 
