@@ -1765,9 +1765,39 @@ def round_(args):
     line = " | ".join(fmt_lab(lab, stats[lab]) for lab in LABS)
     if found:
         print(f"ROUND {round_no} NOT CLEAN: {len(found)} stall(s). {line}")
+        print_local_state()
         return 1
     print(f"ROUND {round_no} clean. {line}")
+    print_local_state()
     return 0
+
+
+def print_local_state():
+    """Say out loud when this round's own files are not on the bridge yet.
+
+    Twice now a report called a card's bytes "on the bridge" while they sat in this clone: the
+    post-image in /tmp/feed-apply, then the artifacts and rows here. A round that cannot say
+    where its files are is a round whose numbers are local, so it says it every time.
+    """
+    try:
+        out = subprocess.run(["git", "-C", ROOT, "diff", "--name-only", "origin/main", "--",
+                              "docs/feed"], capture_output=True, text=True, timeout=20)
+    except (OSError, subprocess.SubprocessError) as exc:
+        print(f"LOCAL: cannot compare with origin/main ({exc}) - treat this round as local only")
+        return
+    if out.returncode != 0:
+        print("LOCAL: no origin/main to compare against - treat this round as local only")
+        return
+    # The round writes these itself every time; they are not evidence of unlanded work.
+    generated = {"docs/feed/STALLS.md", "docs/feed/rounds.tsv", "docs/feed/capacity.tsv",
+                 "docs/feed/returns.tsv", "docs/feed/mined.tsv", "docs/feed/pool.tsv"}
+    files = [f for f in out.stdout.split() if f and f not in generated]
+    if not files:
+        print("LOCAL: clean - docs/feed matches origin/main")
+        return
+    print(f"LOCAL: {len(files)} file(s) under docs/feed differ from origin/main and are NOT on "
+          f"the bridge until pushed: {', '.join(files[:6])}"
+          + (" ..." if len(files) > 6 else ""))
 
 
 def status(args):
