@@ -54,6 +54,26 @@ def main():
         if TREE is not None:
             host = next((TREE / c / f for c in ("", "archive/gor", "archive/gor/Resources/vendor")
                          if (TREE / c / f).is_file()), None)
+            if host is None and "/" not in f:
+                # A bare name is a claim about a file, not about a directory: the three prefixes above
+                # cover the tree root, the gor package and the vendor root, but the mpv scripts and the
+                # app's Swift files sit deeper. Search the tree by name; one match is the file, more than
+                # one is a card that has to say which.
+                SKIP = ("/work/", "/.build/", "/node_modules/", "/.git/")
+                hits = sorted(q for q in TREE.rglob(f)
+                              if q.is_file() and not any(s in "/" + str(q.relative_to(TREE)) for s in SKIP))
+                # The product's own copies win over baselines and custody snapshots that live in the same
+                # tree; a card names the product file, not a copy of it.
+                preferred = [h for h in hits if "/archive/gor/Sources/" in str(h) or "/archive/gor/Resources/" in str(h)]
+                if len(preferred) == 1:
+                    hits = preferred
+                if len(hits) == 1:
+                    host = hits[0]
+                elif len(hits) > 1:
+                    print("REFUSED FILE_AMBIGUOUS %s %s (%d matches: %s)"
+                          % (pin, f, len(hits), ", ".join(str(h.relative_to(TREE)) for h in hits[:3])))
+                    fails += 1
+                    continue
             if host is None:
                 print("REFUSED FILE_NOT_IN_TREE %s %s" % (pin, f)); fails += 1
             else:
