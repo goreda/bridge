@@ -1,0 +1,1080 @@
+kind	name	call site file:line	decision	reason
+command	ab-loop	archive/gor/Sources/gor/UI/MenuActions.swift:252	unsupported	name is not in routed-names.tsv
+command	add	archive/gor/Resources/vendor/mpv/input.conf:2	unsupported	name is not in routed-names.tsv
+command	add	archive/gor/Resources/vendor/mpv/input.conf:3	unsupported	name is not in routed-names.tsv
+command	add	archive/gor/Resources/vendor/mpv/input.conf:31	unsupported	name is not in routed-names.tsv
+command	add	archive/gor/Resources/vendor/mpv/input.conf:32	unsupported	name is not in routed-names.tsv
+command	add	archive/gor/Sources/gor/UI/MenuActions.swift:1927	unsupported	name is not in routed-names.tsv
+command	add	archive/gor/Sources/gor/UI/MenuActions.swift:1932	unsupported	name is not in routed-names.tsv
+command	add	archive/gor/Sources/gor/UI/MenuActions.swift:242	unsupported	name is not in routed-names.tsv
+command	add	archive/gor/Sources/gor/UI/MenuActions.swift:243	unsupported	name is not in routed-names.tsv
+command	add	archive/gor/Sources/gor/UI/MenuActions.swift:285	unsupported	name is not in routed-names.tsv
+command	add	archive/gor/Sources/gor/UI/MenuActions.swift:286	unsupported	name is not in routed-names.tsv
+command	add	archive/gor/Sources/gor/UI/MenuActions.swift:443	unsupported	name is not in routed-names.tsv
+command	add	archive/gor/Sources/gor/UI/MenuActions.swift:444	unsupported	name is not in routed-names.tsv
+command	add	archive/gor/Sources/gor/UI/MenuActions.swift:445	unsupported	name is not in routed-names.tsv
+command	add	archive/gor/Sources/gor/UI/MenuActions.swift:446	unsupported	name is not in routed-names.tsv
+command	add	archive/gor/Sources/gor/UI/MenuActions.swift:447	unsupported	name is not in routed-names.tsv
+command	add	archive/gor/Sources/gor/UI/MenuActions.swift:448	unsupported	name is not in routed-names.tsv
+command	add	archive/gor/Sources/gor/UI/MenuActions.swift:449	unsupported	name is not in routed-names.tsv
+command	add	archive/gor/Sources/gor/UI/MenuActions.swift:450	unsupported	name is not in routed-names.tsv
+command	add	archive/gor/Sources/gor/UI/MenuActions.swift:470	unsupported	name is not in routed-names.tsv
+command	add	archive/gor/Sources/gor/UI/MenuActions.swift:471	unsupported	name is not in routed-names.tsv
+command	add	archive/gor/Sources/gor/Player/PPController.swift:3526	unsupported	name is not in routed-names.tsv
+command	af	archive/gor/Sources/gor/UI/MenuActions.swift:1964	unsupported	name is not in routed-names.tsv
+command	af	archive/gor/Sources/gor/UI/MenuActions.swift:1969	unsupported	name is not in routed-names.tsv
+command	af	archive/gor/Sources/gor/UI/MenuActions.swift:1977	unsupported	name is not in routed-names.tsv
+command	af	archive/gor/Sources/gor/UI/MenuActions.swift:1979	unsupported	name is not in routed-names.tsv
+command	audio-reload	archive/gor/Sources/gor/App/AppDelegate.swift:1615	unsupported	name is not in routed-names.tsv
+command	audio-reload	archive/gor/Sources/gor/App/AppDelegate.swift:1800	unsupported	name is not in routed-names.tsv
+command	change-list	archive/gor/Resources/vendor/mpv/scripts/photon-common.lua:226	unsupported	name is not in routed-names.tsv
+command	change-list	archive/gor/Resources/vendor/mpv/scripts/photon-grain.lua:1107	unsupported	name is not in routed-names.tsv
+command	change-list	archive/gor/Resources/vendor/mpv/scripts/photon-grain.lua:1308	unsupported	name is not in routed-names.tsv
+command	change-list	archive/gor/Resources/vendor/mpv/scripts/photon-grain.lua:1310	unsupported	name is not in routed-names.tsv
+command	change-list	archive/gor/Resources/vendor/mpv/scripts/photon-grain.lua:1311	unsupported	name is not in routed-names.tsv
+command	change-list	archive/gor/Resources/vendor/mpv/scripts/photon-grain.lua:1348	unsupported	name is not in routed-names.tsv
+command	change-list	archive/gor/Resources/vendor/mpv/scripts/photon-shader-recovery.lua:53	unsupported	name is not in routed-names.tsv
+command	change-list	archive/gor/Resources/vendor/mpv/scripts/photon-shader-recovery.lua:55	unsupported	name is not in routed-names.tsv
+command	change-list	archive/gor/Resources/vendor/mpv/scripts/photon-shader-recovery.lua:56	unsupported	name is not in routed-names.tsv
+command	change-list	archive/gor/Resources/vendor/mpv/scripts/photon-sharp.lua:966	unsupported	name is not in routed-names.tsv
+command	change-list	archive/gor/Resources/vendor/mpv/scripts/photon-sharp.lua:968	unsupported	name is not in routed-names.tsv
+command	change-list	archive/gor/Resources/vendor/mpv/scripts/photon-sharp.lua:969	unsupported	name is not in routed-names.tsv
+command	change-list	archive/gor/Resources/vendor/mpv/scripts/photon-sharp.lua:996	unsupported	name is not in routed-names.tsv
+command	change-list	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:682	unsupported	name is not in routed-names.tsv
+command	cycle	archive/gor/Sources/gor/Media/FileBrowser.swift:1195	unsupported	name is not in routed-names.tsv
+command	cycle	archive/gor/Sources/gor/UI/MenuActions.swift:236	unsupported	name is not in routed-names.tsv
+command	cycle	archive/gor/Sources/gor/UI/MenuActions.swift:258	unsupported	name is not in routed-names.tsv
+command	cycle	archive/gor/Sources/gor/UI/MenuActions.swift:259	unsupported	name is not in routed-names.tsv
+command	cycle	archive/gor/Sources/gor/UI/MenuActions.swift:440	unsupported	name is not in routed-names.tsv
+command	cycle	archive/gor/Sources/gor/UI/MenuActions.swift:441	unsupported	name is not in routed-names.tsv
+command	cycle	archive/gor/Sources/gor/UI/MenuActions.swift:472	unsupported	name is not in routed-names.tsv
+command	cycle	archive/gor/Sources/gor/UI/MenuActions.swift:473	unsupported	name is not in routed-names.tsv
+command	cycle	archive/gor/Sources/gor/UI/MenuActions.swift:474	unsupported	name is not in routed-names.tsv
+command	cycle	archive/gor/Sources/gor/UI/MenuActions.swift:481	unsupported	name is not in routed-names.tsv
+command	cycle	archive/gor/Sources/gor/UI/MenuActions.swift:482	unsupported	name is not in routed-names.tsv
+command	cycle	archive/gor/Sources/gor/UI/MenuActions.swift:483	unsupported	name is not in routed-names.tsv
+command	cycle	archive/gor/Sources/gor/Camera/BlinkCommandRoute.swift:20	unsupported	name is not in routed-names.tsv
+command	cycle	archive/gor/Sources/gor/gor/InputController.swift:381	unsupported	name is not in routed-names.tsv
+command	cycle	archive/gor/Sources/gor/Player/PPController.swift:3851	unsupported	name is not in routed-names.tsv
+command	cycle	archive/gor/Sources/gor/Player/PPController.swift:4031	unsupported	name is not in routed-names.tsv
+command	cycle	archive/gor/Sources/gor/Player/PlayerViewStub.swift:38	unsupported	name is not in routed-names.tsv
+command	cycle-values	archive/gor/Sources/gor/UI/MenuActions.swift:251	unsupported	name is not in routed-names.tsv
+command	cycle-values	archive/gor/Sources/gor/UI/MenuActions.swift:295	unsupported	name is not in routed-names.tsv
+command	cycle-values	archive/gor/Sources/gor/UI/MenuActions.swift:296	unsupported	name is not in routed-names.tsv
+command	cycle-values	archive/gor/Sources/gor/UI/MenuActions.swift:442	unsupported	name is not in routed-names.tsv
+command	escape-ass	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:163	unsupported	name is not in routed-names.tsv
+command	expand-path	archive/gor/Resources/vendor/mpv/scripts/photon-grain.lua:193	unsupported	name is not in routed-names.tsv
+command	expand-path	archive/gor/Resources/vendor/mpv/scripts/photon-grain.lua:206	unsupported	name is not in routed-names.tsv
+command	expand-path	archive/gor/Resources/vendor/mpv/scripts/photon-shader-recovery.lua:12	unsupported	name is not in routed-names.tsv
+command	expand-path	archive/gor/Resources/vendor/mpv/scripts/photon.lua:1109	unsupported	name is not in routed-names.tsv
+command	expand-path	archive/gor/Resources/vendor/mpv/scripts/photon.lua:1113	unsupported	name is not in routed-names.tsv
+command	expand-path	archive/gor/Resources/vendor/mpv/scripts/photon.lua:3130	unsupported	name is not in routed-names.tsv
+command	expand-path	archive/gor/Resources/vendor/mpv/scripts/photon.lua:3172	unsupported	name is not in routed-names.tsv
+command	flush-status-line	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:1811	unsupported	name is not in routed-names.tsv
+command	frame-back-step	archive/gor/Sources/gor/UI/MenuActions.swift:245	unsupported	name is not in routed-names.tsv
+command	frame-step	archive/gor/Sources/gor/UI/MenuActions.swift:244	unsupported	name is not in routed-names.tsv
+command	get_property	archive/gor/Sources/gor/App/AppDelegate.swift:2548	unsupported	name is not in routed-names.tsv
+command	get_property	archive/gor/Sources/gor/Engine/MPVCommand.swift:174	unsupported	name is not in routed-names.tsv
+command	get_property	archive/gor/Sources/gor/Engine/MPVCommand.swift:673	unsupported	name is not in routed-names.tsv
+command	get_property	archive/gor/Sources/gor/Player/PPControllerMenuQueries.swift:19	unsupported	name is not in routed-names.tsv
+command	get_property	archive/gor/Sources/gor/Player/PPControllerMenuQueries.swift:31	unsupported	name is not in routed-names.tsv
+command	get_property	archive/gor/Sources/gor/Player/PPControllerMenuQueries.swift:32	unsupported	name is not in routed-names.tsv
+command	get_property	archive/gor/Sources/gor/Player/PPControllerMenuQueries.swift:72	unsupported	name is not in routed-names.tsv
+command	get_property	archive/gor/Sources/gor/Stereo/Source.swift:1678	unsupported	name is not in routed-names.tsv
+command	get_property	archive/gor/Sources/gor/Picture/CropDetector.swift:1009	unsupported	name is not in routed-names.tsv
+command	get_property	archive/gor/Sources/gor/Picture/CropDetector.swift:194	unsupported	name is not in routed-names.tsv
+command	get_property	archive/gor/Sources/gor/Picture/CropDetector.swift:209	unsupported	name is not in routed-names.tsv
+command	get_property	archive/gor/Sources/gor/Picture/CropDetector.swift:372	unsupported	name is not in routed-names.tsv
+command	get_property	archive/gor/Sources/gor/Picture/CropDetector.swift:374	unsupported	name is not in routed-names.tsv
+command	get_property	archive/gor/Sources/gor/Picture/CropDetector.swift:376	unsupported	name is not in routed-names.tsv
+command	get_property	archive/gor/Sources/gor/Picture/CropDetector.swift:406	unsupported	name is not in routed-names.tsv
+command	get_property	archive/gor/Sources/gor/Picture/CropDetector.swift:559	unsupported	name is not in routed-names.tsv
+command	get_property	archive/gor/Sources/gor/Picture/CropDetector.swift:592	unsupported	name is not in routed-names.tsv
+command	get_property	archive/gor/Sources/gor/Picture/CropDetector.swift:919	unsupported	name is not in routed-names.tsv
+command	get_property	archive/gor/Sources/gor/Picture/Viewport.swift:561	unsupported	name is not in routed-names.tsv
+command	get_property	archive/gor/Sources/gor/Picture/Viewport.swift:565	unsupported	name is not in routed-names.tsv
+command	get_property	archive/gor/Sources/gor/Picture/Viewport.swift:568	unsupported	name is not in routed-names.tsv
+command	get_property	archive/gor/Sources/gor/Picture/Viewport.swift:609	unsupported	name is not in routed-names.tsv
+command	get_property	archive/gor/Sources/gor/Player/PPController.swift:1494	unsupported	name is not in routed-names.tsv
+command	get_property	archive/gor/Sources/gor/Player/PPController.swift:1682	unsupported	name is not in routed-names.tsv
+command	get_property	archive/gor/Sources/gor/Player/PPController.swift:1862	unsupported	name is not in routed-names.tsv
+command	get_property	archive/gor/Sources/gor/Player/PPController.swift:3527	unsupported	name is not in routed-names.tsv
+command	get_property	archive/gor/Sources/gor/Player/PPController.swift:3608	unsupported	name is not in routed-names.tsv
+command	get_property	archive/gor/Sources/gor/Player/PPController.swift:3613	unsupported	name is not in routed-names.tsv
+command	get_property	archive/gor/Sources/gor/Player/PPController.swift:3614	unsupported	name is not in routed-names.tsv
+command	get_property	archive/gor/Sources/gor/Player/PPController.swift:3615	unsupported	name is not in routed-names.tsv
+command	get_property	archive/gor/Sources/gor/Player/PPController.swift:3626	unsupported	name is not in routed-names.tsv
+command	get_property	archive/gor/Sources/gor/Player/PPController.swift:3704	unsupported	name is not in routed-names.tsv
+command	get_property	archive/gor/Sources/gor/Player/PPController.swift:385	unsupported	name is not in routed-names.tsv
+command	get_property	archive/gor/Sources/gor/Player/PPController.swift:3935	unsupported	name is not in routed-names.tsv
+command	get_property	archive/gor/Sources/gor/Player/PPController.swift:403	unsupported	name is not in routed-names.tsv
+command	get_property	archive/gor/Sources/gor/Player/PPController.swift:4249	unsupported	name is not in routed-names.tsv
+command	get_property	archive/gor/Sources/gor/Player/PPController.swift:4282	unsupported	name is not in routed-names.tsv
+command	get_property	archive/gor/Sources/gor/Player/PPController.swift:767	unsupported	name is not in routed-names.tsv
+command	keybind	archive/gor/Sources/gor/App/AppDelegate.swift:1576	unsupported	name is not in routed-names.tsv
+command	keypress	archive/gor/Sources/gor/UI/MenuActions.swift:501	unsupported	name is not in routed-names.tsv
+command	keypress	archive/gor/Sources/gor/gor/InputController.swift:117	unsupported	name is not in routed-names.tsv
+command	keypress	archive/gor/Sources/gor/gor/InputController.swift:389	unsupported	name is not in routed-names.tsv
+command	loadfile	archive/gor/Resources/vendor/mpv/scripts/autoload.lua:191	unsupported	name is not in routed-names.tsv
+command	loadfile	archive/gor/Resources/vendor/mpv/scripts/autoload.lua:399	unsupported	name is not in routed-names.tsv
+command	loadfile	archive/gor/Resources/vendor/mpv/scripts/autoload.lua:408	unsupported	name is not in routed-names.tsv
+command	loadfile	archive/gor/Sources/gor/UI/MenuActions.swift:922	unsupported	name is not in routed-names.tsv
+command	loadfile	archive/gor/Sources/gor/Modes/MusicPanel.swift:168	unsupported	name is not in routed-names.tsv
+command	loadfile	archive/gor/Sources/gor/gor/DragDropHandler.swift:113	unsupported	name is not in routed-names.tsv
+command	loadfile	archive/gor/Sources/gor/Modes/IPTVModeController.swift:130	unsupported	name is not in routed-names.tsv
+command	loadfile	archive/gor/Sources/gor/Modes/IPTVModeController.swift:146	unsupported	name is not in routed-names.tsv
+command	loadfile	archive/gor/Sources/gor/Player/PPController.swift:3845	unsupported	name is not in routed-names.tsv
+command	multiply	archive/gor/Sources/gor/UI/MenuActions.swift:246	unsupported	name is not in routed-names.tsv
+command	multiply	archive/gor/Sources/gor/UI/MenuActions.swift:247	unsupported	name is not in routed-names.tsv
+command	multiply	archive/gor/Sources/gor/UI/MenuActions.swift:248	unsupported	name is not in routed-names.tsv
+command	multiply	archive/gor/Sources/gor/UI/MenuActions.swift:249	unsupported	name is not in routed-names.tsv
+command	observe_property	archive/gor/Sources/gor/Engine/MPVCommand.swift:680	unsupported	name is not in routed-names.tsv
+command	playlist-move	archive/gor/Resources/vendor/mpv/scripts/autoload.lua:192	unsupported	name is not in routed-names.tsv
+command	playlist-move	archive/gor/Resources/vendor/mpv/scripts/autoload.lua:410	unsupported	name is not in routed-names.tsv
+command	playlist-next	archive/gor/Sources/gor/UI/MenuActions.swift:253	unsupported	name is not in routed-names.tsv
+command	playlist-play-index	archive/gor/Sources/gor/UI/MenuActions.swift:222	unsupported	name is not in routed-names.tsv
+command	playlist-prev	archive/gor/Sources/gor/UI/MenuActions.swift:254	unsupported	name is not in routed-names.tsv
+command	quit	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:1812	unsupported	name is not in routed-names.tsv
+command	quit	archive/gor/Sources/gor/Engine/MPVCommand.swift:220	unsupported	name is not in routed-names.tsv
+command	quit-watch-later	archive/gor/Sources/gor/UI/MenuActions.swift:224	unsupported	name is not in routed-names.tsv
+command	screenshot	archive/gor/Sources/gor/UI/MenuActions.swift:437	unsupported	name is not in routed-names.tsv
+command	screenshot	archive/gor/Sources/gor/UI/MenuActions.swift:438	unsupported	name is not in routed-names.tsv
+command	screenshot	archive/gor/Sources/gor/UI/MenuActions.swift:439	unsupported	name is not in routed-names.tsv
+command	screenshot-raw	archive/gor/Resources/vendor/mpv/scripts/photon.lua:230	unsupported	name is not in routed-names.tsv
+command	screenshot-raw	archive/gor/Resources/vendor/mpv/scripts/photon.lua:309	unsupported	name is not in routed-names.tsv
+command	screenshot-raw	archive/gor/Resources/vendor/mpv/scripts/photon.lua:335	unsupported	name is not in routed-names.tsv
+command	screenshot-to-file	archive/gor/Sources/gor/Engine/MPVCommand.swift:144	unsupported	name is not in routed-names.tsv
+command	screenshot-to-file	archive/gor/Sources/gor/Stereo/Control.swift:914	unsupported	name is not in routed-names.tsv
+command	screenshot-to-file	archive/gor/Sources/gor/Picture/CropDetector.swift:388	unsupported	name is not in routed-names.tsv
+command	screenshot-to-file	archive/gor/Sources/gor/Picture/CropDetector.swift:793	unsupported	name is not in routed-names.tsv
+command	screenshot-to-file	archive/gor/Sources/gor/Picture/CropDetector.swift:942	unsupported	name is not in routed-names.tsv
+command	script-binding	archive/gor/Resources/vendor/mpv/input.conf:44	unsupported	name is not in routed-names.tsv
+command	script-binding	archive/gor/Sources/gor/UI/MenuActions.swift:508	unsupported	name is not in routed-names.tsv
+command	script-binding	archive/gor/Sources/gor/UI/MenuActions.swift:532	unsupported	name is not in routed-names.tsv
+command	script-binding	archive/gor/Sources/gor/UI/MenuActions.swift:533	unsupported	name is not in routed-names.tsv
+command	script-binding	archive/gor/Sources/gor/UI/MenuActions.swift:534	unsupported	name is not in routed-names.tsv
+command	script-binding	archive/gor/Sources/gor/UI/MenuActions.swift:535	unsupported	name is not in routed-names.tsv
+command	script-binding	archive/gor/Sources/gor/UI/MenuActions.swift:536	unsupported	name is not in routed-names.tsv
+command	script-binding	archive/gor/Sources/gor/UI/MenuActions.swift:537	unsupported	name is not in routed-names.tsv
+command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon-chrome.lua:459	unsupported	name is not in routed-names.tsv
+command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon-chrome.lua:466	unsupported	name is not in routed-names.tsv
+command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon-chrome.lua:496	unsupported	name is not in routed-names.tsv
+command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon-chrome.lua:691	unsupported	name is not in routed-names.tsv
+command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon-chrome.lua:698	unsupported	name is not in routed-names.tsv
+command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon-grain.lua:1014	unsupported	name is not in routed-names.tsv
+command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon-grain.lua:1367	unsupported	name is not in routed-names.tsv
+command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon-grain.lua:1897	unsupported	name is not in routed-names.tsv
+command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon-negativ.lua:1068	unsupported	name is not in routed-names.tsv
+command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon-sharp.lua:1126	unsupported	name is not in routed-names.tsv
+command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua:1274	unsupported	name is not in routed-names.tsv
+command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua:1282	unsupported	name is not in routed-names.tsv
+command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua:1453	unsupported	name is not in routed-names.tsv
+command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua:3199	unsupported	name is not in routed-names.tsv
+command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua:3233	unsupported	name is not in routed-names.tsv
+command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua:3239	unsupported	name is not in routed-names.tsv
+command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua:3293	unsupported	name is not in routed-names.tsv
+command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua:3384	unsupported	name is not in routed-names.tsv
+command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua:3985	unsupported	name is not in routed-names.tsv
+command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua:4054	unsupported	name is not in routed-names.tsv
+command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua:4959	unsupported	name is not in routed-names.tsv
+command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua:5017	unsupported	name is not in routed-names.tsv
+command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua:5021	unsupported	name is not in routed-names.tsv
+command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua:5024	unsupported	name is not in routed-names.tsv
+command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua:5026	unsupported	name is not in routed-names.tsv
+command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua:5300	unsupported	name is not in routed-names.tsv
+command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua:5301	unsupported	name is not in routed-names.tsv
+command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua:5319	unsupported	name is not in routed-names.tsv
+command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua:5320	unsupported	name is not in routed-names.tsv
+command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua:5455	unsupported	name is not in routed-names.tsv
+command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua:5475	unsupported	name is not in routed-names.tsv
+command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua:5476	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Resources/vendor/mpv/input.conf:10	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Resources/vendor/mpv/input.conf:12	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Resources/vendor/mpv/input.conf:13	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Resources/vendor/mpv/input.conf:15	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Resources/vendor/mpv/input.conf:19	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Resources/vendor/mpv/input.conf:20	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Resources/vendor/mpv/input.conf:25	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Resources/vendor/mpv/input.conf:26	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Resources/vendor/mpv/input.conf:27	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Resources/vendor/mpv/input.conf:28	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Resources/vendor/mpv/input.conf:29	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Resources/vendor/mpv/input.conf:34	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Resources/vendor/mpv/input.conf:35	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Resources/vendor/mpv/input.conf:36	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Resources/vendor/mpv/input.conf:37	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Resources/vendor/mpv/input.conf:38	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Resources/vendor/mpv/input.conf:39	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Resources/vendor/mpv/input.conf:41	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Resources/vendor/mpv/input.conf:42	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Resources/vendor/mpv/input.conf:7	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Resources/vendor/mpv/input.conf:9	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua:359	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Resources/vendor/mpv/scripts/photon.lua:5355	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Resources/vendor/mpv/scripts/photon.lua:5375	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/App/AppDelegate.swift:3860	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/Stereo/LookToolsRoute.swift:123	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/Stereo/LookToolsRoute.swift:48	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/Stereo/LookToolsRoute.swift:54	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/Stereo/LookToolsRoute.swift:55	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/Stereo/LookToolsRoute.swift:56	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/Stereo/LookToolsRoute.swift:59	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/Stereo/LookToolsRoute.swift:66	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/Engine/MPVCommand.swift:134	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/Engine/MPVCommand.swift:135	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/Engine/MPVCommand.swift:140	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/Media/TorrentManager.swift:492	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/Media/TorrentManager.swift:675	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/UI/MenuActions.swift:261	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/UI/MenuActions.swift:262	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/UI/MenuActions.swift:270	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/UI/MenuActions.swift:281	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/UI/MenuActions.swift:282	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/UI/MenuActions.swift:283	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/UI/MenuActions.swift:284	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/UI/MenuActions.swift:500	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/UI/MenuActions.swift:502	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/UI/MenuActions.swift:503	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/UI/MenuActions.swift:504	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/UI/MenuActions.swift:505	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/UI/MenuActions.swift:506	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/UI/MenuActions.swift:507	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/UI/MenuActions.swift:862	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/Stereo/Control.swift:1892	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/Camera/BlinkCommandRoute.swift:14	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/Camera/BlinkCommandRoute.swift:23	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/Modes/IPTVModeController.swift:128	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/Modes/IPTVModeController.swift:129	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/Modes/IPTVModeController.swift:144	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/Modes/IPTVModeController.swift:145	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/gor/InputController.swift:242	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/Player/PPController.swift:1024	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/Player/PPController.swift:1025	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/Player/PPController.swift:1087	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/Player/PPController.swift:1517	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/Player/PPController.swift:1519	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/Player/PPController.swift:2114	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/Player/PPController.swift:2447	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/Player/PPController.swift:2489	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/Player/PPController.swift:2518	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/Player/PPController.swift:2542	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/Player/PPController.swift:3669	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/Player/PPController.swift:3677	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/Player/PPController.swift:3750	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/Player/PPController.swift:3841	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/Player/PPController.swift:401	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/Player/PPController.swift:966	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/Player/PPController.swift:967	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/Stereo/VR180Controller.swift:312	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/Stereo/VR180Controller.swift:324	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/Stereo/VR180Controller.swift:328	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/Stereo/VR180Controller.swift:330	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/Stereo/VR180Controller.swift:336	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/Stereo/VR180Controller.swift:343	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/Stereo/VR180Controller.swift:385	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/Stereo/VR180Controller.swift:390	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/Stereo/VR180Controller.swift:466	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/Stereo/VR180Controller.swift:469	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/Stereo/VR180Controller.swift:478	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/Stereo/VR180Controller.swift:512	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/Stereo/VR180Controller.swift:766	unsupported	name is not in routed-names.tsv
+command	script-message-to	archive/gor/Sources/gor/Stereo/VR180Controller.swift:796	unsupported	name is not in routed-names.tsv
+command	seek	archive/gor/Resources/vendor/mpv/input.conf:4	unsupported	name is not in routed-names.tsv
+command	seek	archive/gor/Resources/vendor/mpv/input.conf:5	unsupported	name is not in routed-names.tsv
+command	seek	archive/gor/Sources/gor/Media/FileBrowser.swift:770	unsupported	name is not in routed-names.tsv
+command	seek	archive/gor/Sources/gor/UI/MenuActions.swift:237	unsupported	name is not in routed-names.tsv
+command	seek	archive/gor/Sources/gor/UI/MenuActions.swift:238	unsupported	name is not in routed-names.tsv
+command	seek	archive/gor/Sources/gor/UI/MenuActions.swift:239	unsupported	name is not in routed-names.tsv
+command	seek	archive/gor/Sources/gor/UI/MenuActions.swift:240	unsupported	name is not in routed-names.tsv
+command	seek	archive/gor/Sources/gor/UI/MenuActions.swift:241	unsupported	name is not in routed-names.tsv
+command	seek	archive/gor/Sources/gor/Picture/CropDetector.swift:788	unsupported	name is not in routed-names.tsv
+command	seek	archive/gor/Sources/gor/Camera/BlinkCommandRoute.swift:18	unsupported	name is not in routed-names.tsv
+command	seek	archive/gor/Sources/gor/Player/PPController.swift:3853	unsupported	name is not in routed-names.tsv
+command	seek	archive/gor/Sources/gor/Player/PPController.swift:3857	unsupported	name is not in routed-names.tsv
+command	set	archive/gor/Sources/gor/App/AppDelegate.swift:1799	unsupported	name is not in routed-names.tsv
+command	set	archive/gor/Sources/gor/App/AppDelegate.swift:1804	unsupported	name is not in routed-names.tsv
+command	set	archive/gor/Sources/gor/App/AppDelegate.swift:3833	unsupported	name is not in routed-names.tsv
+command	set	archive/gor/Sources/gor/App/AppDelegate.swift:3834	unsupported	name is not in routed-names.tsv
+command	set	archive/gor/Sources/gor/App/AppDelegate.swift:3835	unsupported	name is not in routed-names.tsv
+command	set	archive/gor/Sources/gor/App/AppDelegate.swift:3836	unsupported	name is not in routed-names.tsv
+command	set	archive/gor/Sources/gor/App/AppDelegate.swift:3837	unsupported	name is not in routed-names.tsv
+command	set	archive/gor/Sources/gor/App/AppDelegate.swift:3838	unsupported	name is not in routed-names.tsv
+command	set	archive/gor/Sources/gor/App/AppDelegate.swift:3839	unsupported	name is not in routed-names.tsv
+command	set	archive/gor/Sources/gor/App/AppDelegate.swift:3840	unsupported	name is not in routed-names.tsv
+command	set	archive/gor/Sources/gor/App/AppDelegate.swift:3841	unsupported	name is not in routed-names.tsv
+command	set	archive/gor/Sources/gor/App/AppDelegate.swift:3842	unsupported	name is not in routed-names.tsv
+command	set	archive/gor/Sources/gor/App/AppDelegate.swift:3843	unsupported	name is not in routed-names.tsv
+command	set	archive/gor/Sources/gor/App/AppDelegate.swift:3844	unsupported	name is not in routed-names.tsv
+command	set	archive/gor/Sources/gor/App/AppDelegate.swift:3861	unsupported	name is not in routed-names.tsv
+command	set	archive/gor/Sources/gor/App/AppDelegate.swift:3862	unsupported	name is not in routed-names.tsv
+command	set	archive/gor/Sources/gor/App/AppDelegate.swift:3863	unsupported	name is not in routed-names.tsv
+command	set	archive/gor/Sources/gor/App/AppDelegate.swift:3864	unsupported	name is not in routed-names.tsv
+command	set	archive/gor/Sources/gor/App/AppDelegate.swift:3865	unsupported	name is not in routed-names.tsv
+command	set	archive/gor/Sources/gor/App/AppDelegate.swift:3866	unsupported	name is not in routed-names.tsv
+command	set	archive/gor/Sources/gor/App/AppDelegate.swift:3867	unsupported	name is not in routed-names.tsv
+command	set	archive/gor/Sources/gor/App/AppDelegate.swift:3868	unsupported	name is not in routed-names.tsv
+command	set	archive/gor/Sources/gor/App/AppDelegate.swift:3869	unsupported	name is not in routed-names.tsv
+command	set	archive/gor/Sources/gor/App/AppDelegate.swift:3870	unsupported	name is not in routed-names.tsv
+command	set	archive/gor/Sources/gor/App/AppDelegate.swift:3871	unsupported	name is not in routed-names.tsv
+command	set	archive/gor/Sources/gor/App/AppDelegate.swift:3872	unsupported	name is not in routed-names.tsv
+command	set	archive/gor/Sources/gor/App/AppDelegate.swift:3873	unsupported	name is not in routed-names.tsv
+command	set	archive/gor/Sources/gor/App/AppDelegate.swift:3874	unsupported	name is not in routed-names.tsv
+command	set	archive/gor/Sources/gor/App/AppDelegate.swift:3875	unsupported	name is not in routed-names.tsv
+command	set	archive/gor/Sources/gor/App/AppDelegate.swift:3876	unsupported	name is not in routed-names.tsv
+command	set	archive/gor/Sources/gor/App/AppDelegate.swift:3877	unsupported	name is not in routed-names.tsv
+command	set	archive/gor/Sources/gor/Media/FileBrowser.swift:1004	unsupported	name is not in routed-names.tsv
+command	set	archive/gor/Sources/gor/Media/TorrentManager.swift:499	unsupported	name is not in routed-names.tsv
+command	set	archive/gor/Sources/gor/Media/TorrentManager.swift:500	unsupported	name is not in routed-names.tsv
+command	set	archive/gor/Sources/gor/Media/TorrentManager.swift:501	unsupported	name is not in routed-names.tsv
+command	set	archive/gor/Sources/gor/Media/TorrentManager.swift:502	unsupported	name is not in routed-names.tsv
+command	set	archive/gor/Sources/gor/Media/TorrentManager.swift:503	unsupported	name is not in routed-names.tsv
+command	set	archive/gor/Sources/gor/Media/TorrentManager.swift:507	unsupported	name is not in routed-names.tsv
+command	set	archive/gor/Sources/gor/Media/TorrentManager.swift:508	unsupported	name is not in routed-names.tsv
+command	set	archive/gor/Sources/gor/Media/TorrentManager.swift:509	unsupported	name is not in routed-names.tsv
+command	set	archive/gor/Sources/gor/Media/TorrentManager.swift:676	unsupported	name is not in routed-names.tsv
+command	set	archive/gor/Sources/gor/UI/MenuActions.swift:250	unsupported	name is not in routed-names.tsv
+command	set	archive/gor/Sources/gor/UI/MenuActions.swift:331	unsupported	name is not in routed-names.tsv
+command	set	archive/gor/Sources/gor/Modes/MusicModeController.swift:135	unsupported	name is not in routed-names.tsv
+command	set	archive/gor/Sources/gor/Modes/MusicModeController.swift:137	unsupported	name is not in routed-names.tsv
+command	set	archive/gor/Sources/gor/Modes/MusicModeController.swift:138	unsupported	name is not in routed-names.tsv
+command	set	archive/gor/Sources/gor/Modes/MusicModeController.swift:154	unsupported	name is not in routed-names.tsv
+command	set	archive/gor/Sources/gor/Modes/MusicModeController.swift:155	unsupported	name is not in routed-names.tsv
+command	set	archive/gor/Sources/gor/Modes/MusicModeController.swift:156	unsupported	name is not in routed-names.tsv
+command	set	archive/gor/Sources/gor/Player/PPController.swift:147	unsupported	name is not in routed-names.tsv
+command	set	archive/gor/Sources/gor/Player/PPController.swift:203	unsupported	name is not in routed-names.tsv
+command	set	archive/gor/Sources/gor/Player/PPController.swift:2446	unsupported	name is not in routed-names.tsv
+command	set	archive/gor/Sources/gor/Stereo/VR180Controller.swift:480	unsupported	name is not in routed-names.tsv
+command	set	archive/gor/Sources/gor/Stereo/VR180Controller.swift:485	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/App/AppDelegate.swift:1765	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/App/AppDelegate.swift:2177	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/App/AppDelegate.swift:2371	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/App/AppDelegate.swift:2400	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/App/AppDelegate.swift:2567	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/App/AppDelegate.swift:2583	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/App/AppDelegate.swift:2998	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/App/AppDelegate.swift:3010	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/App/AppDelegate.swift:3011	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/App/AppDelegate.swift:3014	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/App/AppDelegate.swift:3486	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/App/AppDelegate.swift:3499	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/App/AppDelegate.swift:3514	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/App/AppDelegate.swift:97	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/Stereo/LookToolsRoute.swift:116	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/Media/TransferTicketContext.swift:42	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift:1261	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift:1263	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift:1267	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift:1284	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift:1289	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift:1290	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift:1291	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift:1292	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift:1293	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift:1294	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift:1295	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift:1296	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift:1297	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift:1298	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift:1299	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift:1301	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift:1302	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift:1303	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift:1377	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift:1602	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift:1605	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift:1606	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift:1926	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift:1937	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift:1938	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift:1946	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift:1957	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift:272	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift:273	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift:274	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift:275	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift:297	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift:454	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift:455	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift:456	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift:457	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/Player/PPControllerMenuQueries.swift:19	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/UI/SpineUI.swift:1279	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/UI/SpineUI.swift:1493	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/UI/SpineUI.swift:1876	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/UI/SpineUI.swift:1880	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/UI/SpineUI.swift:1881	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/Player/PPController.swift:1092	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/Player/PPController.swift:1097	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/Player/PPController.swift:1379	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/Player/PPController.swift:1380	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/Player/PPController.swift:1381	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/Player/PPController.swift:1382	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/Player/PPController.swift:1383	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/Player/PPController.swift:1384	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/Player/PPController.swift:1385	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/Player/PPController.swift:1386	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/Player/PPController.swift:1391	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/Player/PPController.swift:2103	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/Player/PPController.swift:2290	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/Player/PPController.swift:2291	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/Player/PPController.swift:2350	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/Player/PPController.swift:2519	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/Player/PPController.swift:2575	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/Player/PPController.swift:2580	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/Player/PPController.swift:2584	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/Player/PPController.swift:3526	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/Player/PPController.swift:3671	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/Player/PPController.swift:3690	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/Player/PPController.swift:3711	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/Player/PPController.swift:3801	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/Player/PPController.swift:3844	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/Player/PPController.swift:3989	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/Player/PPController.swift:905	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/Player/PPController.swift:965	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/Player/PPController.swift:973	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/Player/PPController.swift:983	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/Player/PPController.swift:994	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/Stereo/VR180Controller.swift:281	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/Stereo/VR180Controller.swift:282	unsupported	name is not in routed-names.tsv
+command	set_property	archive/gor/Sources/gor/Stereo/VR180Controller.swift:362	unsupported	name is not in routed-names.tsv
+command	show-text	archive/gor/Sources/gor/UI/MenuActions.swift:2140	unsupported	name is not in routed-names.tsv
+command	show-text	archive/gor/Sources/gor/Stereo/Control.swift:1928	unsupported	name is not in routed-names.tsv
+command	show-text	archive/gor/Sources/gor/Stereo/Control.swift:769	unsupported	name is not in routed-names.tsv
+command	show-text	archive/gor/Sources/gor/Stereo/Control.swift:776	unsupported	name is not in routed-names.tsv
+command	show-text	archive/gor/Sources/gor/Stereo/Render.swift:404	unsupported	name is not in routed-names.tsv
+command	show-text	archive/gor/Sources/gor/Player/PPController.swift:2968	unsupported	name is not in routed-names.tsv
+command	show-text	archive/gor/Sources/gor/Stereo/VR180Controller.swift:528	unsupported	name is not in routed-names.tsv
+command	stop	archive/gor/Resources/vendor/mpv/scripts/block_fonts.lua:21	unsupported	name is not in routed-names.tsv
+command	stop	archive/gor/Sources/gor/UI/MenuActions.swift:223	unsupported	name is not in routed-names.tsv
+command	stop	archive/gor/Sources/gor/Modes/MusicModeController.swift:134	unsupported	name is not in routed-names.tsv
+command	stop	archive/gor/Sources/gor/Modes/MusicModeController.swift:153	unsupported	name is not in routed-names.tsv
+command	stop	archive/gor/Sources/gor/Player/PPController.swift:3977	unsupported	name is not in routed-names.tsv
+command	sub-add	archive/gor/Sources/gor/UI/MenuActions.swift:1029	unsupported	name is not in routed-names.tsv
+command	sub-add	archive/gor/Sources/gor/Modes/MusicPanel.swift:161	unsupported	name is not in routed-names.tsv
+command	sub-add	archive/gor/Sources/gor/gor/DragDropHandler.swift:94	unsupported	name is not in routed-names.tsv
+command	sub-add	archive/gor/Sources/gor/Player/PPController.swift:4036	unsupported	name is not in routed-names.tsv
+command	subprocess	archive/gor/Resources/vendor/mpv/scripts/clip.lua:1044	unsupported	name is not in routed-names.tsv
+command	subprocess	archive/gor/Resources/vendor/mpv/scripts/clip.lua:1046	unsupported	name is not in routed-names.tsv
+command	subprocess	archive/gor/Resources/vendor/mpv/scripts/clip.lua:1129	unsupported	name is not in routed-names.tsv
+command	subprocess	archive/gor/Resources/vendor/mpv/scripts/clip.lua:1416	unsupported	name is not in routed-names.tsv
+command	subprocess	archive/gor/Resources/vendor/mpv/scripts/clip.lua:1417	unsupported	name is not in routed-names.tsv
+command	subprocess	archive/gor/Resources/vendor/mpv/scripts/clip.lua:1505	unsupported	name is not in routed-names.tsv
+command	subprocess	archive/gor/Resources/vendor/mpv/scripts/clip.lua:1507	unsupported	name is not in routed-names.tsv
+command	subprocess	archive/gor/Resources/vendor/mpv/scripts/clip.lua:1509	unsupported	name is not in routed-names.tsv
+command	subprocess	archive/gor/Resources/vendor/mpv/scripts/clip.lua:278	unsupported	name is not in routed-names.tsv
+command	subprocess	archive/gor/Resources/vendor/mpv/scripts/clip.lua:282	unsupported	name is not in routed-names.tsv
+command	subprocess	archive/gor/Resources/vendor/mpv/scripts/clip.lua:421	unsupported	name is not in routed-names.tsv
+command	subprocess	archive/gor/Resources/vendor/mpv/scripts/clip.lua:423	unsupported	name is not in routed-names.tsv
+command	subprocess	archive/gor/Resources/vendor/mpv/scripts/clip.lua:757	unsupported	name is not in routed-names.tsv
+command	subprocess	archive/gor/Resources/vendor/mpv/scripts/clip.lua:979	unsupported	name is not in routed-names.tsv
+command	subprocess	archive/gor/Resources/vendor/mpv/scripts/clip.lua:984	unsupported	name is not in routed-names.tsv
+command	subprocess	archive/gor/Resources/vendor/mpv/scripts/photon-shader-recovery.lua:14	unsupported	name is not in routed-names.tsv
+command	subprocess	archive/gor/Resources/vendor/mpv/scripts/photon-shader-recovery.lua:27	unsupported	name is not in routed-names.tsv
+command	subprocess	archive/gor/Resources/vendor/mpv/scripts/photon.lua:1337	unsupported	name is not in routed-names.tsv
+command	subprocess	archive/gor/Resources/vendor/mpv/scripts/photon.lua:1366	unsupported	name is not in routed-names.tsv
+command	subprocess	archive/gor/Resources/vendor/mpv/scripts/photon.lua:3132	unsupported	name is not in routed-names.tsv
+command	subprocess	archive/gor/Resources/vendor/mpv/scripts/photon.lua:3810	unsupported	name is not in routed-names.tsv
+command	subprocess	archive/gor/Resources/vendor/mpv/scripts/photon.lua:4664	unsupported	name is not in routed-names.tsv
+command	subprocess	archive/gor/Resources/vendor/mpv/scripts/photon.lua:4772	unsupported	name is not in routed-names.tsv
+command	subprocess	archive/gor/Resources/vendor/mpv/scripts/photon.lua:5503	unsupported	name is not in routed-names.tsv
+command	subprocess	archive/gor/Resources/vendor/mpv/scripts/photon.lua:5560	unsupported	name is not in routed-names.tsv
+command	subprocess	archive/gor/Resources/vendor/mpv/scripts/photon.lua:5607	unsupported	name is not in routed-names.tsv
+command	subprocess	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:2434	unsupported	name is not in routed-names.tsv
+command	vf	archive/gor/Resources/vendor/mpv/scripts/photon.lua:4426	unsupported	name is not in routed-names.tsv
+command	vf	archive/gor/Sources/gor/Picture/Viewport.swift:555	unsupported	name is not in routed-names.tsv
+command	vf	archive/gor/Sources/gor/Picture/Viewport.swift:558	unsupported	name is not in routed-names.tsv
+command-dynamic	local filters_res = mp.command_native({	archive/gor/Resources/vendor/mpv/scripts/clip.lua:756	unsupported	name is not in routed-names.tsv
+command-dynamic	mp.command_native({	archive/gor/Resources/vendor/mpv/scripts/clip.lua:978	unsupported	name is not in routed-names.tsv
+command-dynamic	mp.command_native({	archive/gor/Resources/vendor/mpv/scripts/clip.lua:983	unsupported	name is not in routed-names.tsv
+command-dynamic	mp.command_native_async({	archive/gor/Resources/vendor/mpv/scripts/clip.lua:277	unsupported	name is not in routed-names.tsv
+command-dynamic	mp.command_native_async({	archive/gor/Resources/vendor/mpv/scripts/clip.lua:281	unsupported	name is not in routed-names.tsv
+command-dynamic	mp.command_native_async({	archive/gor/Resources/vendor/mpv/scripts/photon.lua:1365	unsupported	name is not in routed-names.tsv
+command-dynamic	mp.command_native_async({	archive/gor/Resources/vendor/mpv/scripts/photon.lua:3809	unsupported	name is not in routed-names.tsv
+command-dynamic	mp.command_native_async({	archive/gor/Resources/vendor/mpv/scripts/photon.lua:4663	unsupported	name is not in routed-names.tsv
+command-dynamic	mp.command_native_async({	archive/gor/Resources/vendor/mpv/scripts/photon.lua:4771	unsupported	name is not in routed-names.tsv
+command-dynamic	mp.command_native_async({	archive/gor/Resources/vendor/mpv/scripts/photon.lua:5502	unsupported	name is not in routed-names.tsv
+command-dynamic	mp.command_native_async({	archive/gor/Resources/vendor/mpv/scripts/photon.lua:5559	unsupported	name is not in routed-names.tsv
+command-dynamic	mp.command_native_async({	archive/gor/Resources/vendor/mpv/scripts/photon.lua:5606	unsupported	name is not in routed-names.tsv
+property-get	ao-mute	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:1099	unsupported	name is not in routed-names.tsv
+property-get	audio-delay	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:1103	unsupported	name is not in routed-names.tsv
+property-get	audio-device	archive/gor/Sources/gor/Player/PPControllerMenuQueries.swift:31	covered	name is in routed-names.tsv
+property-get	audio-device-list	archive/gor/Sources/gor/Player/PPControllerMenuQueries.swift:32	covered	name is in routed-names.tsv
+property-get	audio-out-params	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:1073	unsupported	name is not in routed-names.tsv
+property-get	audio-params	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:1071	unsupported	name is not in routed-names.tsv
+property-get	auto-window-resize	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua:174	unsupported	name is not in routed-names.tsv
+property-get	chapter	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:713	covered	name is in routed-names.tsv
+property-get	config-dir	archive/gor/Resources/vendor/mpv/scripts/photon-common.lua:164	unsupported	name is not in routed-names.tsv
+property-get	config-dir	archive/gor/Resources/vendor/mpv/scripts/photon.lua:744	unsupported	name is not in routed-names.tsv
+property-get	config-dir	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:178	unsupported	name is not in routed-names.tsv
+property-get	config-dir	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:434	unsupported	name is not in routed-names.tsv
+property-get	container-fps	archive/gor/Resources/vendor/mpv/scripts/photon.lua:4024	covered	name is in routed-names.tsv
+property-get	container-fps	archive/gor/Sources/gor/Player/PPController.swift:1494	covered	name is in routed-names.tsv
+property-get	cscale	archive/gor/Resources/vendor/mpv/scripts/photon.lua:263	unsupported	name is not in routed-names.tsv
+property-get	current-edition	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:703	unsupported	name is not in routed-names.tsv
+property-get	current-gpu-context	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:955	unsupported	name is not in routed-names.tsv
+property-get	current-tracks/audio	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:1086	unsupported	name is not in routed-names.tsv
+property-get	current-tracks/video	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:1009	unsupported	name is not in routed-names.tsv
+property-get	current-tracks/video/image	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:1060	unsupported	name is not in routed-names.tsv
+property-get	current-vo	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:945	unsupported	name is not in routed-names.tsv
+property-get	deinterlace-active	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:966	unsupported	name is not in routed-names.tsv
+property-get	demuxer-cache-duration	archive/gor/Resources/vendor/mpv/scripts/clip.lua:386	unsupported	name is not in routed-names.tsv
+property-get	demuxer-cache-duration	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:737	unsupported	name is not in routed-names.tsv
+property-get	demuxer-cache-duration	archive/gor/Resources/vendor/mpv/scripts/photon.lua:450	unsupported	name is not in routed-names.tsv
+property-get	demuxer-cache-idle	archive/gor/Resources/vendor/mpv/scripts/clip.lua:387	unsupported	name is not in routed-names.tsv
+property-get	demuxer-cache-state	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:1370	unsupported	name is not in routed-names.tsv
+property-get	demuxer-cache-state	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:1457	unsupported	name is not in routed-names.tsv
+property-get	demuxer-cache-state	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:731	unsupported	name is not in routed-names.tsv
+property-get	dheight	archive/gor/Sources/gor/Player/PPControllerMenuQueries.swift:72	unsupported	name is not in routed-names.tsv
+property-get	dheight	archive/gor/Sources/gor/Picture/Viewport.swift:802	unsupported	name is not in routed-names.tsv
+property-get	directory-mode	archive/gor/Resources/vendor/mpv/scripts/autoload.lua:351	unsupported	name is not in routed-names.tsv
+property-get	display-sync-active	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:591	unsupported	name is not in routed-names.tsv
+property-get	display-tags	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:690	unsupported	name is not in routed-names.tsv
+property-get	duration	archive/gor/Resources/vendor/mpv/scripts/photon.lua:1464	unsupported	name is not in routed-names.tsv
+property-get	duration	archive/gor/Resources/vendor/mpv/scripts/photon.lua:3842	unsupported	name is not in routed-names.tsv
+property-get	duration	archive/gor/Resources/vendor/mpv/scripts/photon.lua:4870	unsupported	name is not in routed-names.tsv
+property-get	duration	archive/gor/Sources/gor/Picture/CropDetector.swift:194	unsupported	name is not in routed-names.tsv
+property-get	duration	archive/gor/Sources/gor/Picture/CropDetector.swift:559	unsupported	name is not in routed-names.tsv
+property-get	duration	archive/gor/Sources/gor/Picture/CropDetector.swift:592	unsupported	name is not in routed-names.tsv
+property-get	dwidth	archive/gor/Sources/gor/Player/PPControllerMenuQueries.swift:72	unsupported	name is not in routed-names.tsv
+property-get	dwidth	archive/gor/Sources/gor/Picture/Viewport.swift:798	unsupported	name is not in routed-names.tsv
+property-get	editions	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:702	unsupported	name is not in routed-names.tsv
+property-get	eof-reached	archive/gor/Resources/vendor/mpv/scripts/clip.lua:300	unsupported	name is not in routed-names.tsv
+property-get	estimated-frame-number	archive/gor/Resources/vendor/mpv/scripts/photon-grain.lua:1227	unsupported	name is not in routed-names.tsv
+property-get	estimated-frame-number	archive/gor/Resources/vendor/mpv/scripts/photon-grain.lua:1247	unsupported	name is not in routed-names.tsv
+property-get	estimated-frame-number	archive/gor/Resources/vendor/mpv/scripts/photon-grain.lua:1264	unsupported	name is not in routed-names.tsv
+property-get	estimated-frame-number	archive/gor/Resources/vendor/mpv/scripts/photon-grain.lua:1275	unsupported	name is not in routed-names.tsv
+property-get	estimated-frame-number	archive/gor/Resources/vendor/mpv/scripts/photon-grain.lua:1277	unsupported	name is not in routed-names.tsv
+property-get	estimated-frame-number	archive/gor/Resources/vendor/mpv/scripts/photon-grain.lua:2116	unsupported	name is not in routed-names.tsv
+property-get	estimated-vf-fps	archive/gor/Resources/vendor/mpv/scripts/photon.lua:4025	unsupported	name is not in routed-names.tsv
+property-get	filename	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:684	covered	name is in routed-names.tsv
+property-get	filename	archive/gor/Sources/gor/Player/PPController.swift:4249	covered	name is in routed-names.tsv
+property-get	fps	archive/gor/Resources/vendor/mpv/scripts/photon.lua:4026	unsupported	name is not in routed-names.tsv
+property-get	fullscreen	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua:117	covered	name is in routed-names.tsv
+property-get	fullscreen	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua:179	covered	name is in routed-names.tsv
+property-get	fullscreen	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua:204	covered	name is in routed-names.tsv
+property-get	fullscreen	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua:218	covered	name is in routed-names.tsv
+property-get	fullscreen	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua:253	covered	name is in routed-names.tsv
+property-get	fullscreen	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:971	covered	name is in routed-names.tsv
+property-get	glsl-shader-opts	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:2451	unsupported	name is not in routed-names.tsv
+property-get	glsl-shader-opts	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:931	unsupported	name is not in routed-names.tsv
+property-get	glsl-shader-opts	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:985	unsupported	name is not in routed-names.tsv
+property-get	glsl-shaders	archive/gor/Resources/vendor/mpv/scripts/photon-chrome.lua:423	unsupported	name is not in routed-names.tsv
+property-get	glsl-shaders	archive/gor/Resources/vendor/mpv/scripts/photon-chrome.lua:435	unsupported	name is not in routed-names.tsv
+property-get	glsl-shaders	archive/gor/Resources/vendor/mpv/scripts/photon-chrome.lua:532	unsupported	name is not in routed-names.tsv
+property-get	glsl-shaders	archive/gor/Resources/vendor/mpv/scripts/photon-grain.lua:1299	unsupported	name is not in routed-names.tsv
+property-get	glsl-shaders	archive/gor/Resources/vendor/mpv/scripts/photon-grain.lua:1304	unsupported	name is not in routed-names.tsv
+property-get	glsl-shaders	archive/gor/Resources/vendor/mpv/scripts/photon-grain.lua:1328	unsupported	name is not in routed-names.tsv
+property-get	glsl-shaders	archive/gor/Resources/vendor/mpv/scripts/photon-grain.lua:1338	unsupported	name is not in routed-names.tsv
+property-get	glsl-shaders	archive/gor/Resources/vendor/mpv/scripts/photon-negativ.lua:1011	unsupported	name is not in routed-names.tsv
+property-get	glsl-shaders	archive/gor/Resources/vendor/mpv/scripts/photon-negativ.lua:428	unsupported	name is not in routed-names.tsv
+property-get	glsl-shaders	archive/gor/Resources/vendor/mpv/scripts/photon-negativ.lua:447	unsupported	name is not in routed-names.tsv
+property-get	glsl-shaders	archive/gor/Resources/vendor/mpv/scripts/photon-negativ.lua:459	unsupported	name is not in routed-names.tsv
+property-get	glsl-shaders	archive/gor/Resources/vendor/mpv/scripts/photon-negativ.lua:719	unsupported	name is not in routed-names.tsv
+property-get	glsl-shaders	archive/gor/Resources/vendor/mpv/scripts/photon-negativ.lua:738	unsupported	name is not in routed-names.tsv
+property-get	glsl-shaders	archive/gor/Resources/vendor/mpv/scripts/photon-negativ.lua:750	unsupported	name is not in routed-names.tsv
+property-get	glsl-shaders	archive/gor/Resources/vendor/mpv/scripts/photon-negativ.lua:980	unsupported	name is not in routed-names.tsv
+property-get	glsl-shaders	archive/gor/Resources/vendor/mpv/scripts/photon-negativ.lua:999	unsupported	name is not in routed-names.tsv
+property-get	glsl-shaders	archive/gor/Resources/vendor/mpv/scripts/photon-shader-recovery.lua:52	unsupported	name is not in routed-names.tsv
+property-get	glsl-shaders	archive/gor/Resources/vendor/mpv/scripts/photon-shader-recovery.lua:57	unsupported	name is not in routed-names.tsv
+property-get	glsl-shaders	archive/gor/Resources/vendor/mpv/scripts/photon-shader-recovery.lua:78	unsupported	name is not in routed-names.tsv
+property-get	glsl-shaders	archive/gor/Resources/vendor/mpv/scripts/photon-sharp.lua:957	unsupported	name is not in routed-names.tsv
+property-get	glsl-shaders	archive/gor/Resources/vendor/mpv/scripts/photon-sharp.lua:962	unsupported	name is not in routed-names.tsv
+property-get	glsl-shaders	archive/gor/Resources/vendor/mpv/scripts/photon-sharp.lua:976	unsupported	name is not in routed-names.tsv
+property-get	glsl-shaders	archive/gor/Resources/vendor/mpv/scripts/photon-sharp.lua:986	unsupported	name is not in routed-names.tsv
+property-get	glsl-shaders	archive/gor/Resources/vendor/mpv/scripts/photon.lua:5709	unsupported	name is not in routed-names.tsv
+property-get	glsl-shaders	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:2416	unsupported	name is not in routed-names.tsv
+property-get	glsl-shaders	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:2442	unsupported	name is not in routed-names.tsv
+property-get	glsl-shaders	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:272	unsupported	name is not in routed-names.tsv
+property-get	glsl-shaders	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:288	unsupported	name is not in routed-names.tsv
+property-get	glsl-shaders	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:302	unsupported	name is not in routed-names.tsv
+property-get	glsl-shaders	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:991	unsupported	name is not in routed-names.tsv
+property-get	http-header-fields	archive/gor/Resources/vendor/mpv/scripts/clip.lua:122	unsupported	name is not in routed-names.tsv
+property-get	hwdec-current	archive/gor/Resources/vendor/mpv/scripts/photon.lua:4484	unsupported	name is not in routed-names.tsv
+property-get	hwdec-current	archive/gor/Resources/vendor/mpv/scripts/photon.lua:5708	unsupported	name is not in routed-names.tsv
+property-get	input-bindings	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:490	unsupported	name is not in routed-names.tsv
+property-get	keepaspect	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:955	covered	name is in routed-names.tsv
+property-get	keepaspect-window	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua:102	unsupported	name is not in routed-names.tsv
+property-get	media-title	archive/gor/Resources/vendor/mpv/scripts/clip.lua:1031	unsupported	name is not in routed-names.tsv
+property-get	media-title	archive/gor/Resources/vendor/mpv/scripts/clip.lua:398	unsupported	name is not in routed-names.tsv
+property-get	mpv-version	archive/gor/Resources/vendor/mpv/scripts/photon-common.lua:78	unsupported	name is not in routed-names.tsv
+property-get	mpv-version	archive/gor/Resources/vendor/mpv/scripts/photon-common.lua:89	unsupported	name is not in routed-names.tsv
+property-get	ontop	archive/gor/Sources/gor/Player/PPController.swift:3608	covered	name is in routed-names.tsv
+property-get	options/script-opts	archive/gor/Resources/vendor/mpv/scripts/photon-grain.lua:176	unsupported	name is not in routed-names.tsv
+property-get	options/script-opts	archive/gor/Resources/vendor/mpv/scripts/photon.lua:29	unsupported	name is not in routed-names.tsv
+property-get	osd-ass-cc/0	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:127	unsupported	name is not in routed-names.tsv
+property-get	osd-ass-cc/1	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:128	unsupported	name is not in routed-names.tsv
+property-get	osd-dimensions	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua:160	unsupported	name is not in routed-names.tsv
+property-get	osd-dimensions	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:975	unsupported	name is not in routed-names.tsv
+property-get	osd-height	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:1539	unsupported	name is not in routed-names.tsv
+property-get	osd-height	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:521	unsupported	name is not in routed-names.tsv
+property-get	osd-height	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:793	unsupported	name is not in routed-names.tsv
+property-get	osd-scale-by-window	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:1531	unsupported	name is not in routed-names.tsv
+property-get	osd-width	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:358	unsupported	name is not in routed-names.tsv
+property-get	osd-width	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:367	unsupported	name is not in routed-names.tsv
+property-get	osd-width	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:520	unsupported	name is not in routed-names.tsv
+property-get	osd-width	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:792	unsupported	name is not in routed-names.tsv
+property-get	path	archive/gor/Resources/vendor/mpv/scripts/autoload.lua:304	covered	name is in routed-names.tsv
+property-get	path	archive/gor/Resources/vendor/mpv/scripts/block_fonts.lua:17	covered	name is in routed-names.tsv
+property-get	path	archive/gor/Resources/vendor/mpv/scripts/clip.lua:1453	covered	name is in routed-names.tsv
+property-get	path	archive/gor/Resources/vendor/mpv/scripts/clip.lua:1500	covered	name is in routed-names.tsv
+property-get	path	archive/gor/Resources/vendor/mpv/scripts/clip.lua:379	covered	name is in routed-names.tsv
+property-get	path	archive/gor/Resources/vendor/mpv/scripts/photon.lua:1124	covered	name is in routed-names.tsv
+property-get	path	archive/gor/Resources/vendor/mpv/scripts/photon.lua:1463	covered	name is in routed-names.tsv
+property-get	path	archive/gor/Resources/vendor/mpv/scripts/photon.lua:3229	covered	name is in routed-names.tsv
+property-get	path	archive/gor/Resources/vendor/mpv/scripts/photon.lua:3780	covered	name is in routed-names.tsv
+property-get	path	archive/gor/Resources/vendor/mpv/scripts/photon.lua:447	covered	name is in routed-names.tsv
+property-get	path	archive/gor/Resources/vendor/mpv/scripts/photon.lua:4630	covered	name is in routed-names.tsv
+property-get	path	archive/gor/Resources/vendor/mpv/scripts/photon.lua:4869	covered	name is in routed-names.tsv
+property-get	path	archive/gor/Resources/vendor/mpv/scripts/photon.lua:5047	covered	name is in routed-names.tsv
+property-get	path	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:469	covered	name is in routed-names.tsv
+property-get	path	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:511	covered	name is in routed-names.tsv
+property-get	path	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:514	covered	name is in routed-names.tsv
+property-get	path	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:709	covered	name is in routed-names.tsv
+property-get	path	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:879	covered	name is in routed-names.tsv
+property-get	path	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:896	covered	name is in routed-names.tsv
+property-get	path	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:941	covered	name is in routed-names.tsv
+property-get	path	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:949	covered	name is in routed-names.tsv
+property-get	path	archive/gor/Sources/gor/Picture/CropDetector.swift:374	covered	name is in routed-names.tsv
+property-get	path	archive/gor/Sources/gor/Picture/CropDetector.swift:406	covered	name is in routed-names.tsv
+property-get	path	archive/gor/Sources/gor/Player/PPController.swift:3613	covered	name is in routed-names.tsv
+property-get	path	archive/gor/Sources/gor/Player/PPController.swift:3615	covered	name is in routed-names.tsv
+property-get	path	archive/gor/Sources/gor/Player/PPController.swift:385	covered	name is in routed-names.tsv
+property-get	path	archive/gor/Sources/gor/Player/PPController.swift:3935	covered	name is in routed-names.tsv
+property-get	pause	archive/gor/Resources/vendor/mpv/scripts/photon-grain.lua:1221	covered	name is in routed-names.tsv
+property-get	pause	archive/gor/Resources/vendor/mpv/scripts/photon-grain.lua:1226	covered	name is in routed-names.tsv
+property-get	pause	archive/gor/Resources/vendor/mpv/scripts/photon-grain.lua:1263	covered	name is in routed-names.tsv
+property-get	pause	archive/gor/Resources/vendor/mpv/scripts/photon-grain.lua:1274	covered	name is in routed-names.tsv
+property-get	pause	archive/gor/Resources/vendor/mpv/scripts/photon.lua:223	covered	name is in routed-names.tsv
+property-get	pause	archive/gor/Resources/vendor/mpv/scripts/photon.lua:291	covered	name is in routed-names.tsv
+property-get	pause	archive/gor/Resources/vendor/mpv/scripts/photon.lua:5707	covered	name is in routed-names.tsv
+property-get	pause	archive/gor/Resources/vendor/mpv/scripts/photon.lua:5717	covered	name is in routed-names.tsv
+property-get	pause	archive/gor/Sources/gor/Picture/CropDetector.swift:1009	covered	name is in routed-names.tsv
+property-get	pause	archive/gor/Sources/gor/Picture/CropDetector.swift:372	covered	name is in routed-names.tsv
+property-get	paused-for-cache	archive/gor/Resources/vendor/mpv/scripts/clip.lua:388	unsupported	name is not in routed-names.tsv
+property-get	paused-for-cache	archive/gor/Resources/vendor/mpv/scripts/photon-grain.lua:1169	unsupported	name is not in routed-names.tsv
+property-get	paused-for-cache	archive/gor/Resources/vendor/mpv/scripts/photon-grain.lua:1220	unsupported	name is not in routed-names.tsv
+property-get	paused-for-cache	archive/gor/Resources/vendor/mpv/scripts/photon-grain.lua:1257	unsupported	name is not in routed-names.tsv
+property-get	paused-for-cache	archive/gor/Resources/vendor/mpv/scripts/photon-grain.lua:2114	unsupported	name is not in routed-names.tsv
+property-get	paused-for-cache	archive/gor/Resources/vendor/mpv/scripts/photon-grain.lua:2127	unsupported	name is not in routed-names.tsv
+property-get	paused-for-cache	archive/gor/Resources/vendor/mpv/scripts/photon.lua:451	unsupported	name is not in routed-names.tsv
+property-get	paused-for-cache	archive/gor/Resources/vendor/mpv/scripts/photon.lua:657	unsupported	name is not in routed-names.tsv
+property-get	perf-info	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:575	unsupported	name is not in routed-names.tsv
+property-get	pid	archive/gor/Resources/vendor/mpv/scripts/photon.lua:5603	unsupported	name is not in routed-names.tsv
+property-get	platform	archive/gor/Resources/vendor/mpv/scripts/autoload.lua:352	unsupported	name is not in routed-names.tsv
+property-get	playback-abort	archive/gor/Resources/vendor/mpv/scripts/autoload.lua:298	unsupported	name is not in routed-names.tsv
+property-get	playlist	archive/gor/Resources/vendor/mpv/scripts/autoload.lua:344	unsupported	name is not in routed-names.tsv
+property-get	playlist-count	archive/gor/Resources/vendor/mpv/scripts/autoload.lua:189	covered	name is in routed-names.tsv
+property-get	playlist-count	archive/gor/Resources/vendor/mpv/scripts/autoload.lua:315	covered	name is in routed-names.tsv
+property-get	playlist-count	archive/gor/Sources/gor/Player/PPController.swift:3704	covered	name is in routed-names.tsv
+property-get	playlist-pos-1	archive/gor/Resources/vendor/mpv/scripts/autoload.lua:345	unsupported	name is not in routed-names.tsv
+property-get	screenshot-format	archive/gor/Sources/gor/Picture/CropDetector.swift:919	unsupported	name is not in routed-names.tsv
+property-get	seeking	archive/gor/Sources/gor/Picture/CropDetector.swift:209	unsupported	name is not in routed-names.tsv
+property-get	sub-pos	archive/gor/Sources/gor/Player/PPControllerMenuQueries.swift:19	unsupported	name is not in routed-names.tsv
+property-get	term-clip-cc	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:1173	unsupported	name is not in routed-names.tsv
+property-get	term-size/h	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:1158	unsupported	name is not in routed-names.tsv
+property-get	time-pos	archive/gor/Resources/vendor/mpv/scripts/clip.lua:1476	unsupported	name is not in routed-names.tsv
+property-get	time-pos	archive/gor/Resources/vendor/mpv/scripts/clip.lua:202	unsupported	name is not in routed-names.tsv
+property-get	time-pos	archive/gor/Resources/vendor/mpv/scripts/clip.lua:309	unsupported	name is not in routed-names.tsv
+property-get	time-pos	archive/gor/Resources/vendor/mpv/scripts/clip.lua:362	unsupported	name is not in routed-names.tsv
+property-get	time-pos	archive/gor/Resources/vendor/mpv/scripts/photon-grain.lua:1280	unsupported	name is not in routed-names.tsv
+property-get	time-pos	archive/gor/Resources/vendor/mpv/scripts/photon-grain.lua:2106	unsupported	name is not in routed-names.tsv
+property-get	time-pos	archive/gor/Resources/vendor/mpv/scripts/photon-grain.lua:2112	unsupported	name is not in routed-names.tsv
+property-get	time-pos	archive/gor/Resources/vendor/mpv/scripts/photon.lua:1120	unsupported	name is not in routed-names.tsv
+property-get	time-pos	archive/gor/Resources/vendor/mpv/scripts/photon.lua:1128	unsupported	name is not in routed-names.tsv
+property-get	time-pos	archive/gor/Resources/vendor/mpv/scripts/photon.lua:2767	unsupported	name is not in routed-names.tsv
+property-get	time-pos	archive/gor/Resources/vendor/mpv/scripts/photon.lua:3317	unsupported	name is not in routed-names.tsv
+property-get	time-pos	archive/gor/Resources/vendor/mpv/scripts/photon.lua:3841	unsupported	name is not in routed-names.tsv
+property-get	time-pos	archive/gor/Resources/vendor/mpv/scripts/photon.lua:4305	unsupported	name is not in routed-names.tsv
+property-get	time-pos	archive/gor/Resources/vendor/mpv/scripts/photon.lua:4631	unsupported	name is not in routed-names.tsv
+property-get	time-pos	archive/gor/Resources/vendor/mpv/scripts/photon.lua:5090	unsupported	name is not in routed-names.tsv
+property-get	time-pos	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:444	unsupported	name is not in routed-names.tsv
+property-get	time-pos	archive/gor/Sources/gor/Picture/CropDetector.swift:376	unsupported	name is not in routed-names.tsv
+property-get	tone-mapping-visualize	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:1727	unsupported	name is not in routed-names.tsv
+property-get	track-list	archive/gor/Resources/vendor/mpv/scripts/clip.lua:241	covered	name is in routed-names.tsv
+property-get	track-list	archive/gor/Resources/vendor/mpv/scripts/clip.lua:260	covered	name is in routed-names.tsv
+property-get	track-list	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua:73	covered	name is in routed-names.tsv
+property-get	track-list	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:1336	covered	name is in routed-names.tsv
+property-get	track-list	archive/gor/Sources/gor/Player/PPController.swift:3614	covered	name is in routed-names.tsv
+property-get	track-list	archive/gor/Sources/gor/Player/PPController.swift:3626	covered	name is in routed-names.tsv
+property-get	user-agent	archive/gor/Resources/vendor/mpv/scripts/clip.lua:123	covered	name is in routed-names.tsv
+property-get	user-data/%@	archive/gor/Sources/gor/Player/PPController.swift:1682	unsupported	name is not in routed-names.tsv
+property-get	user-data/adaptive-brightness-active	archive/gor/Resources/vendor/mpv/scripts/photon-hud.lua:730	unsupported	name is not in routed-names.tsv
+property-get	user-data/adaptive-brightness-ambient-face	archive/gor/Resources/vendor/mpv/scripts/photon-hud.lua:758	unsupported	name is not in routed-names.tsv
+property-get	user-data/adaptive-brightness-ambient-level	archive/gor/Resources/vendor/mpv/scripts/photon-hud.lua:746	unsupported	name is not in routed-names.tsv
+property-get	user-data/adaptive-brightness-ambient-lux	archive/gor/Resources/vendor/mpv/scripts/photon-hud.lua:757	unsupported	name is not in routed-names.tsv
+property-get	user-data/adaptive-brightness-ambient-room	archive/gor/Resources/vendor/mpv/scripts/photon-hud.lua:759	unsupported	name is not in routed-names.tsv
+property-get	user-data/adaptive-brightness-ambient-source	archive/gor/Resources/vendor/mpv/scripts/photon-hud.lua:756	unsupported	name is not in routed-names.tsv
+property-get	user-data/adaptive-brightness-ambient-window-open	archive/gor/Resources/vendor/mpv/scripts/photon-hud.lua:747	unsupported	name is not in routed-names.tsv
+property-get	user-data/adaptive-brightness-backlight	archive/gor/Resources/vendor/mpv/scripts/photon-hud.lua:742	unsupported	name is not in routed-names.tsv
+property-get	user-data/adaptive-brightness-enabled	archive/gor/Resources/vendor/mpv/scripts/photon.lua:5362	unsupported	name is not in routed-names.tsv
+property-get	user-data/adaptive-brightness-enabled	archive/gor/Resources/vendor/mpv/scripts/photon.lua:548	unsupported	name is not in routed-names.tsv
+property-get	user-data/adaptive-brightness-inertia-mode	archive/gor/Resources/vendor/mpv/scripts/photon-hud.lua:744	unsupported	name is not in routed-names.tsv
+property-get	user-data/adaptive-brightness-is-cut	archive/gor/Resources/vendor/mpv/scripts/photon-hud.lua:745	unsupported	name is not in routed-names.tsv
+property-get	user-data/gor-transfer-source	archive/gor/Resources/vendor/mpv/scripts/photon.lua:1328	unsupported	name is not in routed-names.tsv
+property-get	user-data/gor-transfer-source	archive/gor/Resources/vendor/mpv/scripts/photon.lua:448	unsupported	name is not in routed-names.tsv
+property-get	user-data/gor/3d-internal	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:450	unsupported	name is not in routed-names.tsv
+property-get	user-data/gor/fit	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua:69	unsupported	name is not in routed-names.tsv
+property-get	user-data/gor/media-transition	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua:116	unsupported	name is not in routed-names.tsv
+property-get	user-data/gor/media-transition	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua:142	unsupported	name is not in routed-names.tsv
+property-get	user-data/gor/media-transition	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua:235	unsupported	name is not in routed-names.tsv
+property-get	user-data/gor/pip-window-owned	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua:238	unsupported	name is not in routed-names.tsv
+property-get	user-data/gor/stereo-window-owned	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua:239	unsupported	name is not in routed-names.tsv
+property-get	user-data/gor/stereo-window-owned	archive/gor/Resources/vendor/mpv/scripts/photon.lua:190	unsupported	name is not in routed-names.tsv
+property-get	user-data/gor/vr-cheap-chroma	archive/gor/Resources/vendor/mpv/scripts/photon.lua:259	unsupported	name is not in routed-names.tsv
+property-get	user-data/gor/window-transition	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua:219	unsupported	name is not in routed-names.tsv
+property-get	user-data/gor/window-transition	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua:237	unsupported	name is not in routed-names.tsv
+property-get	user-data/vr180-look/enabled	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua:358	unsupported	name is not in routed-names.tsv
+property-get	user-data/vr180-look/film-frame	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:468	unsupported	name is not in routed-names.tsv
+property-get	user-data/vr180-look/film-frame	archive/gor/Sources/gor/Player/PPController.swift:403	unsupported	name is not in routed-names.tsv
+property-get	user-data/vr180-look/physical-gap-frac	archive/gor/Sources/gor/Player/PPController.swift:767	unsupported	name is not in routed-names.tsv
+property-get	vf	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua:250	unsupported	name is not in routed-names.tsv
+property-get	vf	archive/gor/Resources/vendor/mpv/scripts/photon.lua:4419	unsupported	name is not in routed-names.tsv
+property-get	vf	archive/gor/Resources/vendor/mpv/scripts/photon.lua:5710	unsupported	name is not in routed-names.tsv
+property-get	vf	archive/gor/Sources/gor/Picture/Viewport.swift:561	unsupported	name is not in routed-names.tsv
+property-get	video-aspect-override	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:2390	covered	name is in routed-names.tsv
+property-get	video-aspect-override	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:642	covered	name is in routed-names.tsv
+property-get	video-codec	archive/gor/Resources/vendor/mpv/scripts/photon.lua:3140	unsupported	name is not in routed-names.tsv
+property-get	video-codec	archive/gor/Resources/vendor/mpv/scripts/photon.lua:3207	unsupported	name is not in routed-names.tsv
+property-get	video-crop	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua:247	unsupported	name is not in routed-names.tsv
+property-get	video-crop	archive/gor/Sources/gor/Player/PPControllerMenuQueries.swift:72	unsupported	name is not in routed-names.tsv
+property-get	video-dec-params	archive/gor/Resources/vendor/mpv/scripts/photon.lua:3136	unsupported	name is not in routed-names.tsv
+property-get	video-dec-params	archive/gor/Resources/vendor/mpv/scripts/photon.lua:3206	unsupported	name is not in routed-names.tsv
+property-get	video-format	archive/gor/Resources/vendor/mpv/scripts/photon.lua:3208	unsupported	name is not in routed-names.tsv
+property-get	video-frame-info	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:1030	unsupported	name is not in routed-names.tsv
+property-get	video-out-params	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:1000	unsupported	name is not in routed-names.tsv
+property-get	video-out-params	archive/gor/Resources/vendor/mpv/scripts/photon.lua:3973	unsupported	name is not in routed-names.tsv
+property-get	video-out-params	archive/gor/Resources/vendor/mpv/scripts/photon.lua:4166	unsupported	name is not in routed-names.tsv
+property-get	video-out-params	archive/gor/Resources/vendor/mpv/scripts/photon.lua:4180	unsupported	name is not in routed-names.tsv
+property-get	video-out-params	archive/gor/Sources/gor/Picture/Viewport.swift:568	unsupported	name is not in routed-names.tsv
+property-get	video-params	archive/gor/Resources/vendor/mpv/scripts/clip.lua:725	unsupported	name is not in routed-names.tsv
+property-get	video-params	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua:208	unsupported	name is not in routed-names.tsv
+property-get	video-params	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua:240	unsupported	name is not in routed-names.tsv
+property-get	video-params	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:999	unsupported	name is not in routed-names.tsv
+property-get	video-params	archive/gor/Resources/vendor/mpv/scripts/photon.lua:4816	unsupported	name is not in routed-names.tsv
+property-get	video-params	archive/gor/Sources/gor/Picture/Viewport.swift:609	unsupported	name is not in routed-names.tsv
+property-get	video-params/aspect	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:478	unsupported	name is not in routed-names.tsv
+property-get	video-params/dw	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:480	unsupported	name is not in routed-names.tsv
+property-get	video-params/h	archive/gor/Resources/vendor/mpv/scripts/photon-grain.lua:182	unsupported	name is not in routed-names.tsv
+property-get	video-params/h	archive/gor/Resources/vendor/mpv/scripts/photon.lua:5703	unsupported	name is not in routed-names.tsv
+property-get	video-params/par	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:485	unsupported	name is not in routed-names.tsv
+property-get	video-params/w	archive/gor/Resources/vendor/mpv/scripts/photon.lua:5702	unsupported	name is not in routed-names.tsv
+property-get	video-params/w	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:484	unsupported	name is not in routed-names.tsv
+property-get	video-target-params	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:976	unsupported	name is not in routed-names.tsv
+property-get	video-zoom	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua:450	covered	name is in routed-names.tsv
+property-get	vo-configured	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:217	unsupported	name is not in routed-names.tsv
+property-get	vo-passes	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:345	unsupported	name is not in routed-names.tsv
+property-get	vo-passes	archive/gor/Resources/vendor/mpv/scripts/photon.lua:5637	unsupported	name is not in routed-names.tsv
+property-get	vsync-jitter	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:1500	unsupported	name is not in routed-names.tsv
+property-get	vsync-ratio	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:1509	unsupported	name is not in routed-names.tsv
+property-get-dynamic	"""metadata/by-key/"" .. tag"	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:693	unsupported	name is not in routed-names.tsv
+property-get-dynamic	PROP_DURATION	archive/gor/Resources/vendor/mpv/scripts/photon.lua:4870	unsupported	name is not in routed-names.tsv
+property-get-dynamic	PROP_PATH	archive/gor/Resources/vendor/mpv/scripts/photon.lua:4869	unsupported	name is not in routed-names.tsv
+property-get-dynamic	\(key)	archive/gor/Sources/gor/Player/PPController.swift:1862	unsupported	name is not in routed-names.tsv
+property-get-dynamic	\(name)	archive/gor/Sources/gor/Engine/MPVCommand.swift:673	unsupported	name is not in routed-names.tsv
+property-get-dynamic	\(name)	archive/gor/Sources/gor/Picture/Viewport.swift:565	unsupported	name is not in routed-names.tsv
+property-get-dynamic	\(property)	archive/gor/Sources/gor/App/AppDelegate.swift:2548	unsupported	name is not in routed-names.tsv
+property-get-dynamic	"domain..""h"""	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:505	unsupported	name is not in routed-names.tsv
+property-get-dynamic	"domain..""par"""	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:506	unsupported	name is not in routed-names.tsv
+property-get-dynamic	"domain..""w"""	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:504	unsupported	name is not in routed-names.tsv
+property-get-dynamic	eprop	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:922	unsupported	name is not in routed-names.tsv
+property-get-dynamic	key	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:1154	unsupported	name is not in routed-names.tsv
+property-get-dynamic	key	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:936	unsupported	name is not in routed-names.tsv
+property-get-dynamic	key	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:990	unsupported	name is not in routed-names.tsv
+property-get-dynamic	name	archive/gor/Resources/vendor/mpv/scripts/photon-common.lua:40	unsupported	name is not in routed-names.tsv
+property-get-dynamic	name	archive/gor/Resources/vendor/mpv/scripts/photon.lua:5658	unsupported	name is not in routed-names.tsv
+property-get-dynamic	name	archive/gor/Resources/vendor/mpv/scripts/photon.lua:5704	unsupported	name is not in routed-names.tsv
+property-get-dynamic	p	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua:297	unsupported	name is not in routed-names.tsv
+property-get-dynamic	p	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua:319	unsupported	name is not in routed-names.tsv
+property-get-dynamic	p	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua:400	unsupported	name is not in routed-names.tsv
+property-get-dynamic	p	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua:428	unsupported	name is not in routed-names.tsv
+property-get-dynamic	prop	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:314	unsupported	name is not in routed-names.tsv
+property-get-dynamic	prop	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:639	unsupported	name is not in routed-names.tsv
+property-get-dynamic	prop	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:921	unsupported	name is not in routed-names.tsv
+property-mutate	audio	archive/gor/Sources/gor/UI/MenuActions.swift:473	covered	name is in routed-names.tsv
+property-mutate	audio	archive/gor/Sources/gor/UI/MenuActions.swift:474	covered	name is in routed-names.tsv
+property-mutate	brightness	archive/gor/Sources/gor/UI/MenuActions.swift:445	covered	name is in routed-names.tsv
+property-mutate	brightness	archive/gor/Sources/gor/UI/MenuActions.swift:446	covered	name is in routed-names.tsv
+property-mutate	chapter	archive/gor/Sources/gor/UI/MenuActions.swift:242	covered	name is in routed-names.tsv
+property-mutate	chapter	archive/gor/Sources/gor/UI/MenuActions.swift:243	covered	name is in routed-names.tsv
+property-mutate	contrast	archive/gor/Sources/gor/UI/MenuActions.swift:443	covered	name is in routed-names.tsv
+property-mutate	contrast	archive/gor/Sources/gor/UI/MenuActions.swift:444	covered	name is in routed-names.tsv
+property-mutate	deband	archive/gor/Sources/gor/UI/MenuActions.swift:440	covered	name is in routed-names.tsv
+property-mutate	deinterlace	archive/gor/Sources/gor/UI/MenuActions.swift:441	covered	name is in routed-names.tsv
+property-mutate	fullscreen	archive/gor/Sources/gor/Media/FileBrowser.swift:1195	covered	name is in routed-names.tsv
+property-mutate	fullscreen	archive/gor/Sources/gor/UI/MenuActions.swift:258	covered	name is in routed-names.tsv
+property-mutate	fullscreen	archive/gor/Sources/gor/Player/PlayerViewStub.swift:38	covered	name is in routed-names.tsv
+property-mutate	gamma	archive/gor/Sources/gor/UI/MenuActions.swift:447	covered	name is in routed-names.tsv
+property-mutate	gamma	archive/gor/Sources/gor/UI/MenuActions.swift:448	covered	name is in routed-names.tsv
+property-mutate	hwdec	archive/gor/Sources/gor/UI/MenuActions.swift:442	covered	name is in routed-names.tsv
+property-mutate	loop-file	archive/gor/Sources/gor/UI/MenuActions.swift:251	covered	name is in routed-names.tsv
+property-mutate	mute	archive/gor/Sources/gor/UI/MenuActions.swift:472	covered	name is in routed-names.tsv
+property-mutate	ontop	archive/gor/Sources/gor/UI/MenuActions.swift:259	covered	name is in routed-names.tsv
+property-mutate	panscan	archive/gor/Sources/gor/UI/MenuActions.swift:285	covered	name is in routed-names.tsv
+property-mutate	panscan	archive/gor/Sources/gor/UI/MenuActions.swift:286	covered	name is in routed-names.tsv
+property-mutate	pause	archive/gor/Sources/gor/UI/MenuActions.swift:236	covered	name is in routed-names.tsv
+property-mutate	pause	archive/gor/Sources/gor/Camera/BlinkCommandRoute.swift:20	covered	name is in routed-names.tsv
+property-mutate	pause	archive/gor/Sources/gor/gor/InputController.swift:381	covered	name is in routed-names.tsv
+property-mutate	pause	archive/gor/Sources/gor/Player/PPController.swift:3851	covered	name is in routed-names.tsv
+property-mutate	saturation	archive/gor/Sources/gor/UI/MenuActions.swift:449	covered	name is in routed-names.tsv
+property-mutate	saturation	archive/gor/Sources/gor/UI/MenuActions.swift:450	covered	name is in routed-names.tsv
+property-mutate	speed	archive/gor/Sources/gor/UI/MenuActions.swift:246	covered	name is in routed-names.tsv
+property-mutate	speed	archive/gor/Sources/gor/UI/MenuActions.swift:247	covered	name is in routed-names.tsv
+property-mutate	speed	archive/gor/Sources/gor/UI/MenuActions.swift:248	covered	name is in routed-names.tsv
+property-mutate	speed	archive/gor/Sources/gor/UI/MenuActions.swift:249	covered	name is in routed-names.tsv
+property-mutate	sub	archive/gor/Sources/gor/UI/MenuActions.swift:482	covered	name is in routed-names.tsv
+property-mutate	sub	archive/gor/Sources/gor/UI/MenuActions.swift:483	covered	name is in routed-names.tsv
+property-mutate	sub	archive/gor/Sources/gor/Player/PPController.swift:4031	covered	name is in routed-names.tsv
+property-mutate	sub-scale	archive/gor/Resources/vendor/mpv/input.conf:31	unsupported	name is not in routed-names.tsv
+property-mutate	sub-scale	archive/gor/Resources/vendor/mpv/input.conf:32	unsupported	name is not in routed-names.tsv
+property-mutate	sub-visibility	archive/gor/Sources/gor/UI/MenuActions.swift:481	covered	name is in routed-names.tsv
+property-mutate	video-rotate	archive/gor/Sources/gor/UI/MenuActions.swift:295	covered	name is in routed-names.tsv
+property-mutate	video-rotate	archive/gor/Sources/gor/UI/MenuActions.swift:296	covered	name is in routed-names.tsv
+property-mutate	volume	archive/gor/Resources/vendor/mpv/input.conf:2	covered	name is in routed-names.tsv
+property-mutate	volume	archive/gor/Resources/vendor/mpv/input.conf:3	covered	name is in routed-names.tsv
+property-mutate	volume	archive/gor/Sources/gor/UI/MenuActions.swift:1927	covered	name is in routed-names.tsv
+property-mutate	volume	archive/gor/Sources/gor/UI/MenuActions.swift:1932	covered	name is in routed-names.tsv
+property-mutate	volume	archive/gor/Sources/gor/UI/MenuActions.swift:470	covered	name is in routed-names.tsv
+property-mutate	volume	archive/gor/Sources/gor/UI/MenuActions.swift:471	covered	name is in routed-names.tsv
+property-observe	current-window-scale	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:1824	unsupported	name is not in routed-names.tsv
+property-observe	display-names	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:1825	unsupported	name is not in routed-names.tsv
+property-observe	fullscreen	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua:268	covered	name is in routed-names.tsv
+property-observe	glsl-shaders	archive/gor/Resources/vendor/mpv/scripts/photon-shader-recovery.lua:87	unsupported	name is not in routed-names.tsv
+property-observe	hwdec-current	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:1826	unsupported	name is not in routed-names.tsv
+property-observe	osd-height	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:1817	unsupported	name is not in routed-names.tsv
+property-observe	osd-height	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:1196	unsupported	name is not in routed-names.tsv
+property-observe	osd-scale-by-window	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:1818	unsupported	name is not in routed-names.tsv
+property-observe	osd-width	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:1195	unsupported	name is not in routed-names.tsv
+property-observe	pause	archive/gor/Resources/vendor/mpv/scripts/photon-chrome.lua:745	covered	name is in routed-names.tsv
+property-observe	pause	archive/gor/Resources/vendor/mpv/scripts/photon-grain.lua:1285	covered	name is in routed-names.tsv
+property-observe	pause	archive/gor/Resources/vendor/mpv/scripts/photon.lua:4883	covered	name is in routed-names.tsv
+property-observe	paused-for-cache	archive/gor/Resources/vendor/mpv/scripts/photon-grain.lua:1286	unsupported	name is not in routed-names.tsv
+property-observe	time-pos	archive/gor/Resources/vendor/mpv/scripts/photon-grain.lua:1250	unsupported	name is not in routed-names.tsv
+property-observe	time-pos	archive/gor/Resources/vendor/mpv/scripts/photon.lua:5079	unsupported	name is not in routed-names.tsv
+property-observe	user-data/adaptive-brightness-active	archive/gor/Resources/vendor/mpv/scripts/photon-hud.lua:109	unsupported	name is not in routed-names.tsv
+property-observe	user-data/gor/media-transition	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua:510	unsupported	name is not in routed-names.tsv
+property-observe	user-data/gor/window-transition	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua:271	unsupported	name is not in routed-names.tsv
+property-observe	user-data/photon-sharp-recovery	archive/gor/Resources/vendor/mpv/scripts/photon-hud.lua:392	unsupported	name is not in routed-names.tsv
+property-observe	video-aspect-override	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:1194	covered	name is in routed-names.tsv
+property-observe	video-out-params	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua:276	unsupported	name is not in routed-names.tsv
+property-observe	video-out-params	archive/gor/Resources/vendor/mpv/scripts/photon.lua:3974	unsupported	name is not in routed-names.tsv
+property-observe	video-params	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua:275	unsupported	name is not in routed-names.tsv
+property-observe	video-params/gamma	archive/gor/Resources/vendor/mpv/scripts/photon.lua:5116	unsupported	name is not in routed-names.tsv
+property-observe	video-rotate	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua:274	covered	name is in routed-names.tsv
+property-observe	video-zoom	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua:467	covered	name is in routed-names.tsv
+property-observe	vsync-jitter	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:1724	unsupported	name is not in routed-names.tsv
+property-observe-dynamic	\(name)	archive/gor/Sources/gor/Engine/MPVCommand.swift:680	unsupported	name is not in routed-names.tsv
+property-observe-dynamic	property	archive/gor/Resources/vendor/mpv/scripts/photon-grain.lua:1434	unsupported	name is not in routed-names.tsv
+property-observe-dynamic	property	archive/gor/Resources/vendor/mpv/scripts/photon-sharp.lua:1159	unsupported	name is not in routed-names.tsv
+property-set	audio-buffer	archive/gor/Sources/gor/App/AppDelegate.swift:3840	covered	name is in routed-names.tsv
+property-set	audio-buffer	archive/gor/Sources/gor/App/AppDelegate.swift:3872	covered	name is in routed-names.tsv
+property-set	audio-channels	archive/gor/Sources/gor/UI/MenuActions.swift:1957	unsupported	name is not in routed-names.tsv
+property-set	audio-device	archive/gor/Sources/gor/UI/MenuActions.swift:1946	covered	name is in routed-names.tsv
+property-set	auto-window-resize	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua:175	unsupported	name is not in routed-names.tsv
+property-set	auto-window-resize	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua:189	unsupported	name is not in routed-names.tsv
+property-set	brightness	archive/gor/Sources/gor/App/AppDelegate.swift:3514	covered	name is in routed-names.tsv
+property-set	brightness	archive/gor/Sources/gor/UI/MenuActions.swift:455	covered	name is in routed-names.tsv
+property-set	cache	archive/gor/Sources/gor/App/AppDelegate.swift:3861	covered	name is in routed-names.tsv
+property-set	cache	archive/gor/Sources/gor/Media/TorrentManager.swift:499	covered	name is in routed-names.tsv
+property-set	cache	archive/gor/Sources/gor/UI/MenuActions.swift:1289	covered	name is in routed-names.tsv
+property-set	cache-on-disk	archive/gor/Sources/gor/App/AppDelegate.swift:3866	covered	name is in routed-names.tsv
+property-set	cache-on-disk	archive/gor/Sources/gor/UI/MenuActions.swift:1293	covered	name is in routed-names.tsv
+property-set	cache-pause	archive/gor/Sources/gor/App/AppDelegate.swift:3838	covered	name is in routed-names.tsv
+property-set	cache-pause	archive/gor/Sources/gor/App/AppDelegate.swift:3864	covered	name is in routed-names.tsv
+property-set	cache-pause	archive/gor/Sources/gor/Media/TorrentManager.swift:508	covered	name is in routed-names.tsv
+property-set	cache-pause-initial	archive/gor/Sources/gor/App/AppDelegate.swift:3837	covered	name is in routed-names.tsv
+property-set	cache-pause-initial	archive/gor/Sources/gor/App/AppDelegate.swift:3863	covered	name is in routed-names.tsv
+property-set	cache-pause-initial	archive/gor/Sources/gor/Media/TorrentManager.swift:501	covered	name is in routed-names.tsv
+property-set	cache-pause-initial	archive/gor/Sources/gor/UI/MenuActions.swift:1291	covered	name is in routed-names.tsv
+property-set	cache-pause-wait	archive/gor/Sources/gor/App/AppDelegate.swift:3865	covered	name is in routed-names.tsv
+property-set	cache-pause-wait	archive/gor/Sources/gor/UI/MenuActions.swift:1292	covered	name is in routed-names.tsv
+property-set	cache-secs	archive/gor/Sources/gor/App/AppDelegate.swift:3839	covered	name is in routed-names.tsv
+property-set	cache-secs	archive/gor/Sources/gor/App/AppDelegate.swift:3862	covered	name is in routed-names.tsv
+property-set	cache-secs	archive/gor/Sources/gor/Media/TorrentManager.swift:500	covered	name is in routed-names.tsv
+property-set	cache-secs	archive/gor/Sources/gor/UI/MenuActions.swift:1290	covered	name is in routed-names.tsv
+property-set	cache-secs	archive/gor/Sources/gor/UI/MenuActions.swift:1301	covered	name is in routed-names.tsv
+property-set	contrast	archive/gor/Sources/gor/UI/MenuActions.swift:454	covered	name is in routed-names.tsv
+property-set	cscale	archive/gor/Resources/vendor/mpv/scripts/photon.lua:264	unsupported	name is not in routed-names.tsv
+property-set	cscale	archive/gor/Resources/vendor/mpv/scripts/photon.lua:266	unsupported	name is not in routed-names.tsv
+property-set	demuxer-max-back-bytes	archive/gor/Sources/gor/App/AppDelegate.swift:3835	covered	name is in routed-names.tsv
+property-set	demuxer-max-back-bytes	archive/gor/Sources/gor/App/AppDelegate.swift:3869	covered	name is in routed-names.tsv
+property-set	demuxer-max-back-bytes	archive/gor/Sources/gor/UI/MenuActions.swift:1295	covered	name is in routed-names.tsv
+property-set	demuxer-max-bytes	archive/gor/Sources/gor/App/AppDelegate.swift:3834	covered	name is in routed-names.tsv
+property-set	demuxer-max-bytes	archive/gor/Sources/gor/App/AppDelegate.swift:3868	covered	name is in routed-names.tsv
+property-set	demuxer-max-bytes	archive/gor/Sources/gor/Media/TorrentManager.swift:503	covered	name is in routed-names.tsv
+property-set	demuxer-max-bytes	archive/gor/Sources/gor/UI/MenuActions.swift:1294	covered	name is in routed-names.tsv
+property-set	demuxer-max-bytes	archive/gor/Sources/gor/UI/MenuActions.swift:1302	covered	name is in routed-names.tsv
+property-set	demuxer-readahead-secs	archive/gor/Sources/gor/App/AppDelegate.swift:3833	covered	name is in routed-names.tsv
+property-set	demuxer-readahead-secs	archive/gor/Sources/gor/App/AppDelegate.swift:3867	covered	name is in routed-names.tsv
+property-set	demuxer-readahead-secs	archive/gor/Sources/gor/Media/TorrentManager.swift:502	covered	name is in routed-names.tsv
+property-set	demuxer-readahead-secs	archive/gor/Sources/gor/UI/MenuActions.swift:1296	covered	name is in routed-names.tsv
+property-set	demuxer-readahead-secs	archive/gor/Sources/gor/UI/MenuActions.swift:1303	covered	name is in routed-names.tsv
+property-set	demuxer-seekable-cache	archive/gor/Sources/gor/App/AppDelegate.swift:3870	covered	name is in routed-names.tsv
+property-set	demuxer-seekable-cache	archive/gor/Sources/gor/UI/MenuActions.swift:1297	covered	name is in routed-names.tsv
+property-set	force-media-title	archive/gor/Sources/gor/Player/PPController.swift:3844	unsupported	name is not in routed-names.tsv
+property-set	fullscreen	archive/gor/Sources/gor/App/AppDelegate.swift:2567	covered	name is in routed-names.tsv
+property-set	fullscreen	archive/gor/Sources/gor/Stereo/VR180Controller.swift:480	covered	name is in routed-names.tsv
+property-set	fullscreen	archive/gor/Sources/gor/Stereo/VR180Controller.swift:485	covered	name is in routed-names.tsv
+property-set	gamma	archive/gor/Resources/vendor/mpv/scripts/photon.lua:4372	covered	name is in routed-names.tsv
+property-set	gamma	archive/gor/Resources/vendor/mpv/scripts/photon.lua:4519	covered	name is in routed-names.tsv
+property-set	gamma	archive/gor/Resources/vendor/mpv/scripts/photon.lua:5064	covered	name is in routed-names.tsv
+property-set	gamma	archive/gor/Resources/vendor/mpv/scripts/photon.lua:5167	covered	name is in routed-names.tsv
+property-set	gamma	archive/gor/Resources/vendor/mpv/scripts/photon.lua:5309	covered	name is in routed-names.tsv
+property-set	gamma	archive/gor/Sources/gor/UI/MenuActions.swift:456	covered	name is in routed-names.tsv
+property-set	geometry	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua:112	covered	name is in routed-names.tsv
+property-set	geometry	archive/gor/Sources/gor/Media/FileBrowser.swift:1004	covered	name is in routed-names.tsv
+property-set	geometry	archive/gor/Sources/gor/Modes/MusicModeController.swift:137	covered	name is in routed-names.tsv
+property-set	geometry	archive/gor/Sources/gor/Modes/MusicModeController.swift:155	covered	name is in routed-names.tsv
+property-set	geometry	archive/gor/Sources/gor/Player/PPController.swift:2519	covered	name is in routed-names.tsv
+property-set	geometry	archive/gor/Sources/gor/Player/PPController.swift:3671	covered	name is in routed-names.tsv
+property-set	geometry	archive/gor/Sources/gor/Player/PPController.swift:905	covered	name is in routed-names.tsv
+property-set	glsl-shader-opts	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:988	unsupported	name is not in routed-names.tsv
+property-set	glsl-shaders	archive/gor/Resources/vendor/mpv/scripts/photon-chrome.lua:429	unsupported	name is not in routed-names.tsv
+property-set	glsl-shaders	archive/gor/Resources/vendor/mpv/scripts/photon-chrome.lua:538	unsupported	name is not in routed-names.tsv
+property-set	glsl-shaders	archive/gor/Resources/vendor/mpv/scripts/photon-negativ.lua:1005	unsupported	name is not in routed-names.tsv
+property-set	glsl-shaders	archive/gor/Resources/vendor/mpv/scripts/photon-negativ.lua:442	unsupported	name is not in routed-names.tsv
+property-set	glsl-shaders	archive/gor/Resources/vendor/mpv/scripts/photon-negativ.lua:453	unsupported	name is not in routed-names.tsv
+property-set	glsl-shaders	archive/gor/Resources/vendor/mpv/scripts/photon-negativ.lua:733	unsupported	name is not in routed-names.tsv
+property-set	glsl-shaders	archive/gor/Resources/vendor/mpv/scripts/photon-negativ.lua:744	unsupported	name is not in routed-names.tsv
+property-set	glsl-shaders	archive/gor/Resources/vendor/mpv/scripts/photon-negativ.lua:994	unsupported	name is not in routed-names.tsv
+property-set	glsl-shaders	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:294	unsupported	name is not in routed-names.tsv
+property-set	glsl-shaders	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:308	unsupported	name is not in routed-names.tsv
+property-set	glsl-shaders	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:686	unsupported	name is not in routed-names.tsv
+property-set	hls-bitrate	archive/gor/Sources/gor/App/AppDelegate.swift:3842	covered	name is in routed-names.tsv
+property-set	hls-bitrate	archive/gor/Sources/gor/App/AppDelegate.swift:3875	covered	name is in routed-names.tsv
+property-set	http-header-fields	archive/gor/Sources/gor/UI/MenuActions.swift:1263	unsupported	name is not in routed-names.tsv
+property-set	http-header-fields	archive/gor/Sources/gor/UI/MenuActions.swift:1267	unsupported	name is not in routed-names.tsv
+property-set	hwdec	archive/gor/Sources/gor/App/AppDelegate.swift:3841	covered	name is in routed-names.tsv
+property-set	hwdec	archive/gor/Sources/gor/App/AppDelegate.swift:3873	covered	name is in routed-names.tsv
+property-set	hwdec	archive/gor/Sources/gor/Media/TorrentManager.swift:507	covered	name is in routed-names.tsv
+property-set	hwdec	archive/gor/Sources/gor/Media/TorrentManager.swift:676	covered	name is in routed-names.tsv
+property-set	keepaspect	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:956	covered	name is in routed-names.tsv
+property-set	keepaspect	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:958	covered	name is in routed-names.tsv
+property-set	keepaspect	archive/gor/Sources/gor/Modes/MusicModeController.swift:138	covered	name is in routed-names.tsv
+property-set	keepaspect	archive/gor/Sources/gor/Modes/MusicModeController.swift:156	covered	name is in routed-names.tsv
+property-set	keepaspect-window	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua:104	unsupported	name is not in routed-names.tsv
+property-set	keepaspect-window	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua:105	unsupported	name is not in routed-names.tsv
+property-set	msg-level	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:1796	unsupported	name is not in routed-names.tsv
+property-set	msg-module	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:1798	unsupported	name is not in routed-names.tsv
+property-set	msg-time	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:1799	unsupported	name is not in routed-names.tsv
+property-set	network-timeout	archive/gor/Sources/gor/App/AppDelegate.swift:3843	covered	name is in routed-names.tsv
+property-set	network-timeout	archive/gor/Sources/gor/App/AppDelegate.swift:3876	covered	name is in routed-names.tsv
+property-set	network-timeout	archive/gor/Sources/gor/UI/MenuActions.swift:1284	covered	name is in routed-names.tsv
+property-set	network-timeout	archive/gor/Sources/gor/UI/MenuActions.swift:1299	covered	name is in routed-names.tsv
+property-set	ontop	archive/gor/Sources/gor/App/AppDelegate.swift:2998	covered	name is in routed-names.tsv
+property-set	ontop	archive/gor/Sources/gor/App/AppDelegate.swift:3011	covered	name is in routed-names.tsv
+property-set	panscan	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:1142	covered	name is in routed-names.tsv
+property-set	panscan	archive/gor/Sources/gor/UI/MenuActions.swift:275	covered	name is in routed-names.tsv
+property-set	pause	archive/gor/Sources/gor/App/AppDelegate.swift:1765	covered	name is in routed-names.tsv
+property-set	pause	archive/gor/Sources/gor/App/AppDelegate.swift:1799	covered	name is in routed-names.tsv
+property-set	pause	archive/gor/Sources/gor/App/AppDelegate.swift:1804	covered	name is in routed-names.tsv
+property-set	pause	archive/gor/Sources/gor/App/AppDelegate.swift:3844	covered	name is in routed-names.tsv
+property-set	pause	archive/gor/Sources/gor/UI/MenuActions.swift:1377	covered	name is in routed-names.tsv
+property-set	pause	archive/gor/Sources/gor/Player/PPController.swift:2350	covered	name is in routed-names.tsv
+property-set	playlist-pos	archive/gor/Sources/gor/Player/PPController.swift:3711	covered	name is in routed-names.tsv
+property-set	prefetch-playlist	archive/gor/Sources/gor/App/AppDelegate.swift:3836	covered	name is in routed-names.tsv
+property-set	prefetch-playlist	archive/gor/Sources/gor/App/AppDelegate.swift:3871	covered	name is in routed-names.tsv
+property-set	prefetch-playlist	archive/gor/Sources/gor/UI/MenuActions.swift:1298	covered	name is in routed-names.tsv
+property-set	saturation	archive/gor/Sources/gor/App/AppDelegate.swift:3486	covered	name is in routed-names.tsv
+property-set	saturation	archive/gor/Sources/gor/UI/MenuActions.swift:457	covered	name is in routed-names.tsv
+property-set	secondary-sub-visibility	archive/gor/Sources/gor/UI/MenuActions.swift:1606	covered	name is in routed-names.tsv
+property-set	secondary-sub-visibility	archive/gor/Sources/gor/UI/SpineUI.swift:1881	covered	name is in routed-names.tsv
+property-set	secondary-sub-visibility	archive/gor/Sources/gor/Player/PPController.swift:2291	covered	name is in routed-names.tsv
+property-set	sid	archive/gor/Sources/gor/Player/PPController.swift:2103	covered	name is in routed-names.tsv
+property-set	speed	archive/gor/Sources/gor/UI/MenuActions.swift:250	covered	name is in routed-names.tsv
+property-set	stream-buffer-size	archive/gor/Sources/gor/App/AppDelegate.swift:3877	covered	name is in routed-names.tsv
+property-set	sub-pos	archive/gor/Sources/gor/Player/PPControllerMenuQueries.swift:19	unsupported	name is not in routed-names.tsv
+property-set	sub-pos	archive/gor/Sources/gor/Player/PPController.swift:1097	unsupported	name is not in routed-names.tsv
+property-set	sub-scale	archive/gor/Sources/gor/Player/PPController.swift:1092	unsupported	name is not in routed-names.tsv
+property-set	sub-visibility	archive/gor/Sources/gor/UI/MenuActions.swift:1605	covered	name is in routed-names.tsv
+property-set	sub-visibility	archive/gor/Sources/gor/UI/SpineUI.swift:1880	covered	name is in routed-names.tsv
+property-set	sub-visibility	archive/gor/Sources/gor/Player/PPController.swift:2290	covered	name is in routed-names.tsv
+property-set	target-peak	archive/gor/Resources/vendor/mpv/scripts/photon.lua:4241	unsupported	name is not in routed-names.tsv
+property-set	target-peak	archive/gor/Resources/vendor/mpv/scripts/photon.lua:5305	unsupported	name is not in routed-names.tsv
+property-set	term-osd	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:1797	unsupported	name is not in routed-names.tsv
+property-set	tone-mapping-visualize	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:1706	unsupported	name is not in routed-names.tsv
+property-set	tone-mapping-visualize	archive/gor/Resources/vendor/mpv/scripts/gor_stats.lua:1728	unsupported	name is not in routed-names.tsv
+property-set	user-agent	archive/gor/Sources/gor/UI/MenuActions.swift:1261	covered	name is in routed-names.tsv
+property-set	user-data/adaptive-brightness-active	archive/gor/Resources/vendor/mpv/scripts/photon.lua:5368	unsupported	name is not in routed-names.tsv
+property-set	user-data/adaptive-brightness-active	archive/gor/Resources/vendor/mpv/scripts/photon.lua:557	unsupported	name is not in routed-names.tsv
+property-set	user-data/adaptive-brightness-ambient-face	archive/gor/Sources/gor/Player/PPController.swift:1384	unsupported	name is not in routed-names.tsv
+property-set	user-data/adaptive-brightness-ambient-level	archive/gor/Sources/gor/Player/PPController.swift:1382	unsupported	name is not in routed-names.tsv
+property-set	user-data/adaptive-brightness-ambient-lux	archive/gor/Sources/gor/Player/PPController.swift:1386	unsupported	name is not in routed-names.tsv
+property-set	user-data/adaptive-brightness-ambient-room	archive/gor/Sources/gor/Player/PPController.swift:1385	unsupported	name is not in routed-names.tsv
+property-set	user-data/adaptive-brightness-ambient-source	archive/gor/Sources/gor/Player/PPController.swift:1383	unsupported	name is not in routed-names.tsv
+property-set	user-data/adaptive-brightness-ambient-window-open	archive/gor/Sources/gor/Player/PPController.swift:1391	unsupported	name is not in routed-names.tsv
+property-set	user-data/adaptive-brightness-backlight	archive/gor/Sources/gor/Player/PPController.swift:1379	unsupported	name is not in routed-names.tsv
+property-set	user-data/adaptive-brightness-enabled	archive/gor/Resources/vendor/mpv/scripts/photon.lua:5364	unsupported	name is not in routed-names.tsv
+property-set	user-data/adaptive-brightness-enabled	archive/gor/Resources/vendor/mpv/scripts/photon.lua:554	unsupported	name is not in routed-names.tsv
+property-set	user-data/adaptive-brightness-inertia-mode	archive/gor/Sources/gor/Player/PPController.swift:1380	unsupported	name is not in routed-names.tsv
+property-set	user-data/adaptive-brightness-is-cut	archive/gor/Sources/gor/Player/PPController.swift:1381	unsupported	name is not in routed-names.tsv
+property-set	user-data/gor-test-vr-mode	archive/gor/Sources/gor/Stereo/LookToolsRoute.swift:116	unsupported	name is not in routed-names.tsv
+property-set	user-data/gor-transfer-source	archive/gor/Sources/gor/Media/TransferTicketContext.swift:42	unsupported	name is not in routed-names.tsv
+property-set	user-data/gor/3d-applied-state	archive/gor/Sources/gor/Stereo/VR180Controller.swift:362	unsupported	name is not in routed-names.tsv
+property-set	user-data/gor/3d-internal	archive/gor/Sources/gor/Stereo/VR180Controller.swift:281	unsupported	name is not in routed-names.tsv
+property-set	user-data/gor/3d-parent-film-id	archive/gor/Sources/gor/Stereo/VR180Controller.swift:282	unsupported	name is not in routed-names.tsv
+property-set	user-data/gor/chrome	archive/gor/Resources/vendor/mpv/scripts/photon-chrome.lua:687	unsupported	name is not in routed-names.tsv
+property-set	user-data/gor/chrome	archive/gor/Resources/vendor/mpv/scripts/photon-chrome.lua:694	unsupported	name is not in routed-names.tsv
+property-set	user-data/gor/fit	archive/gor/Sources/gor/Player/PPController.swift:3690	unsupported	name is not in routed-names.tsv
+property-set	user-data/gor/fit	archive/gor/Sources/gor/Player/PPController.swift:3801	unsupported	name is not in routed-names.tsv
+property-set	user-data/gor/media-transition	archive/gor/Sources/gor/Player/PPController.swift:965	unsupported	name is not in routed-names.tsv
+property-set	user-data/gor/media-transition	archive/gor/Sources/gor/Player/PPController.swift:973	unsupported	name is not in routed-names.tsv
+property-set	user-data/gor/negativ	archive/gor/Resources/vendor/mpv/scripts/photon-negativ.lua:1231	unsupported	name is not in routed-names.tsv
+property-set	user-data/gor/negativ	archive/gor/Resources/vendor/mpv/scripts/photon-negativ.lua:1239	unsupported	name is not in routed-names.tsv
+property-set	user-data/gor/negativ	archive/gor/Resources/vendor/mpv/scripts/photon-negativ.lua:1258	unsupported	name is not in routed-names.tsv
+property-set	user-data/gor/negativ	archive/gor/Resources/vendor/mpv/scripts/photon-negativ.lua:1280	unsupported	name is not in routed-names.tsv
+property-set	user-data/gor/pip-window-owned	archive/gor/Sources/gor/App/AppDelegate.swift:3010	unsupported	name is not in routed-names.tsv
+property-set	user-data/gor/pip-window-owned	archive/gor/Sources/gor/App/AppDelegate.swift:3014	unsupported	name is not in routed-names.tsv
+property-set	user-data/gor/pip-window-owned	archive/gor/Sources/gor/App/AppDelegate.swift:97	unsupported	name is not in routed-names.tsv
+property-set	user-data/gor/stereo-window-owned	archive/gor/Sources/gor/Player/PPController.swift:983	unsupported	name is not in routed-names.tsv
+property-set	user-data/gor/stereo-window-owned	archive/gor/Sources/gor/Player/PPController.swift:994	unsupported	name is not in routed-names.tsv
+property-set	user-data/gor/window-transition	archive/gor/Sources/gor/App/AppDelegate.swift:2177	unsupported	name is not in routed-names.tsv
+property-set	user-data/gor/window-transition	archive/gor/Sources/gor/App/AppDelegate.swift:2371	unsupported	name is not in routed-names.tsv
+property-set	user-data/gor/window-transition	archive/gor/Sources/gor/App/AppDelegate.swift:2400	unsupported	name is not in routed-names.tsv
+property-set	user-data/vr180-look/applied-state	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:864	unsupported	name is not in routed-names.tsv
+property-set	user-data/vr180-look/distance-trace	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:680	unsupported	name is not in routed-names.tsv
+property-set	user-data/vr180-look/enabled	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:1009	unsupported	name is not in routed-names.tsv
+property-set	user-data/vr180-look/enabled	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:1015	unsupported	name is not in routed-names.tsv
+property-set	user-data/vr180-look/enabled	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:994	unsupported	name is not in routed-names.tsv
+property-set	user-data/vr180-look/film-frame	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:470	unsupported	name is not in routed-names.tsv
+property-set	user-data/vr180-look/film-frame	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:632	unsupported	name is not in routed-names.tsv
+property-set	user-data/vr180-look/film-frame	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:710	unsupported	name is not in routed-names.tsv
+property-set	user-data/vr180-look/film-frame	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:711	unsupported	name is not in routed-names.tsv
+property-set	user-data/vr180-look/installed-shader	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:203	unsupported	name is not in routed-names.tsv
+property-set	user-data/vr180-look/installed-shader	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:2466	unsupported	name is not in routed-names.tsv
+property-set	user-data/vr180-look/off-properties	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:993	unsupported	name is not in routed-names.tsv
+property-set	user-data/vr180-look/physical-gap-frac	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:231	unsupported	name is not in routed-names.tsv
+property-set	vd-lavc-skiploopfilter	archive/gor/Sources/gor/App/AppDelegate.swift:3874	covered	name is in routed-names.tsv
+property-set	vd-lavc-skiploopfilter	archive/gor/Sources/gor/Media/TorrentManager.swift:509	covered	name is in routed-names.tsv
+property-set	vid	archive/gor/Sources/gor/Modes/MusicModeController.swift:135	covered	name is in routed-names.tsv
+property-set	vid	archive/gor/Sources/gor/Modes/MusicModeController.swift:154	covered	name is in routed-names.tsv
+property-set	video-aspect-override	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:1140	covered	name is in routed-names.tsv
+property-set	video-aspect-override	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:1155	covered	name is in routed-names.tsv
+property-set	video-aspect-override	archive/gor/Sources/gor/UI/MenuActions.swift:331	covered	name is in routed-names.tsv
+property-set	video-aspect-override	archive/gor/Sources/gor/Player/PPController.swift:147	covered	name is in routed-names.tsv
+property-set	video-aspect-override	archive/gor/Sources/gor/Player/PPController.swift:203	covered	name is in routed-names.tsv
+property-set	video-aspect-override	archive/gor/Sources/gor/Player/PPController.swift:2446	covered	name is in routed-names.tsv
+property-set	video-crop	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:977	unsupported	name is not in routed-names.tsv
+property-set	video-crop	archive/gor/Sources/gor/Player/PPController.swift:2575	unsupported	name is not in routed-names.tsv
+property-set	video-crop	archive/gor/Sources/gor/Player/PPController.swift:2580	unsupported	name is not in routed-names.tsv
+property-set	video-crop	archive/gor/Sources/gor/Player/PPController.swift:2584	unsupported	name is not in routed-names.tsv
+property-set	video-pan-x	archive/gor/Sources/gor/UI/MenuActions.swift:273	covered	name is in routed-names.tsv
+property-set	video-pan-y	archive/gor/Sources/gor/UI/MenuActions.swift:274	covered	name is in routed-names.tsv
+property-set	video-rotate	archive/gor/Sources/gor/UI/MenuActions.swift:297	covered	name is in routed-names.tsv
+property-set	video-zoom	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua:445	covered	name is in routed-names.tsv
+property-set	video-zoom	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:1141	covered	name is in routed-names.tsv
+property-set	video-zoom	archive/gor/Sources/gor/UI/MenuActions.swift:272	covered	name is in routed-names.tsv
+property-set	volume	archive/gor/Sources/gor/App/AppDelegate.swift:3499	covered	name is in routed-names.tsv
+property-set	volume	archive/gor/Sources/gor/UI/MenuActions.swift:1937	covered	name is in routed-names.tsv
+property-set	volume	archive/gor/Sources/gor/UI/SpineUI.swift:1279	covered	name is in routed-names.tsv
+property-set	volume	archive/gor/Sources/gor/UI/SpineUI.swift:1493	covered	name is in routed-names.tsv
+property-set	volume	archive/gor/Sources/gor/Player/PPController.swift:3989	covered	name is in routed-names.tsv
+property-set	volume-max	archive/gor/Sources/gor/UI/MenuActions.swift:1926	covered	name is in routed-names.tsv
+property-set	volume-max	archive/gor/Sources/gor/UI/MenuActions.swift:1938	covered	name is in routed-names.tsv
+property-set	window-minimized	archive/gor/Sources/gor/App/AppDelegate.swift:2583	covered	name is in routed-names.tsv
+property-set-dynamic	'user-data/'..opts.prefix..'-recovery'	archive/gor/Resources/vendor/mpv/scripts/photon-shader-recovery.lua:32	unsupported	name is not in routed-names.tsv
+property-set-dynamic	'user-data/'..opts.prefix..'-recovery'	archive/gor/Resources/vendor/mpv/scripts/photon-shader-recovery.lua:68	unsupported	name is not in routed-names.tsv
+property-set-dynamic	\(prop)	archive/gor/Sources/gor/UI/SpineUI.swift:1876	unsupported	name is not in routed-names.tsv
+property-set-dynamic	key	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:1165	unsupported	name is not in routed-names.tsv
+property-set-dynamic	key	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua:983	unsupported	name is not in routed-names.tsv
+property-set-dynamic	p	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua:333	unsupported	name is not in routed-names.tsv
+property-set-dynamic	p	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua:410	unsupported	name is not in routed-names.tsv
