@@ -1,16 +1,17 @@
 case	rule	timeline	arg	expected	spec
-partition-overlap-3.5	partition	overlap.tsv	3.5	OK	Two covering cues: drawn plus suppressed is exactly the covering set
-partition-three-6.0	partition	three.tsv	6.0	OK	Three covering cues: one drawn, two suppressed, nothing else
-partition-gap-3.0	partition	gap.tsv	3.0	OK	No cue covers the gap: nothing drawn, nothing suppressed
-partition-gap-5.5	partition	gap.tsv	5.5	OK	A cue that ended before the point is in neither list
-partition-equal-3.0	partition	equal.tsv	3.0	OK	Equal starts: one drawn, one suppressed, the partition holds
-partition-zero-2.0	partition	zero.tsv	2.0	OK	A zero-length cue covers nothing and names nothing
-partition-overlap-2.0	partition	overlap.tsv	2.0	OK	One covering cue: drawn only, the suppressed list is empty
-carried-three-back	carried	three.tsv	seek:6.0,read,seek:1.5,read	CHANGED	A backward seek selects at the new point, not the one before it
-carried-overlap-back	carried	overlap.tsv	seek:3.5,read,seek:2.0,read	CHANGED	A backward seek out of the overlap selects the earlier cue
-carried-gap-same	carried	gap.tsv	seek:5.5,read,seek:5.5,read	SAME	Reading the same point twice answers the same
-carried-three-forward	carried	three.tsv	seek:1.5,read,seek:6.0,read	CHANGED	A forward seek selects at the new point
-after-seek-back-answers-base	after	three.tsv	seek:6.0,read,seek:1.5,read	base	After seeking back to 1.5 the answer is the cue at 1.5
-after-seek-gap-answers-second	after	gap.tsv	seek:5.5,read	second	At 5.5 only the second cue covers the point
-after-seek-past-end	after	gap.tsv	seek:6.5,read	NONE	Past every cue the answer is nothing
-after-seek-suppressed-names-two	after_suppressed	three.tsv	seek:1.5,read,seek:6.0,read	base|mid	After seeking to 6.0 the suppressed list is the two losers in track order
+partition-covered-overlap-3.5	partition	overlap.tsv	3.5	OK	Two covering cues: drawn plus suppressed is exactly the covering set
+partition-covered-three-6.0	partition	three.tsv	6.0	OK	Three covering cues: one drawn, two suppressed, nothing else
+partition-gap-3.0	partition	gap.tsv	3.0	OK	Inside the gap no cue covers the point: nothing drawn, nothing suppressed
+partition-covered-after-earlier-5.5	partition	gap.tsv	5.5	OK	A cue that ended before the point is in neither list
+partition-covered-equal-3.0	partition	equal.tsv	3.0	OK	Equal starts: one drawn, one suppressed, the partition holds
+active-covered-equal-3.0	active	equal.tsv	3.0	track0	Equal starts: the first in track order is the one drawn, not the second
+partition-zeropoint-2.0	partition	zero.tsv	2.0	OK	A zero-length cue covers nothing and names nothing
+partition-covered-overlap-2.0	partition	overlap.tsv	2.0	OK	One covering cue: drawn only, the suppressed list is empty
+carried-moved-three-back	carried	three.tsv	seek:6.0,read,seek:1.5,read	CHANGED	A backward seek selects at the new point, not the one before it
+carried-moved-overlap-back	carried	overlap.tsv	seek:3.5,read,seek:2.0,read	CHANGED	A backward seek out of the overlap selects the earlier cue
+carried-same-covered-5.5	carried	gap.tsv	seek:5.5,read,seek:5.5,read	SAME	Reading the same point twice answers the same
+carried-moved-three-forward	carried	three.tsv	seek:1.5,read,seek:6.0,read	CHANGED	A forward seek selects at the new point
+after-seek-moved-answers-base	after	three.tsv	seek:6.0,read,seek:1.5,read	base	After seeking back to 1.5 the answer is the cue at 1.5
+after-seek-covered-answers-second	after	gap.tsv	seek:5.5,read	second	At 5.5 only the second cue covers the point
+after-seek-pastend-answers-none	after	gap.tsv	seek:6.5,read	NONE	Past every cue the answer is nothing
+after-seek-covered-suppressed-names-two	after_suppressed	three.tsv	seek:1.5,read,seek:6.0,read	base|mid	After seeking to 6.0 the suppressed list is the two losers in track order
