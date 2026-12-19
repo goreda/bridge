@@ -76,6 +76,31 @@ Each directory now holds a one-line `NOTE.md`, so the tree that arrives is the t
 expects. The rule this restores: a card is cut only when its own `run.sh` is green. Measuring a red arm
 requires a green run first.
 
+## Two counts that were silently passing, now pinned and counted
+
+1ns found two holes in the first run of this audit, both real:
+
+- **`UNROWED` did not affect the exit code.** The situation the card exists for could not turn it red.
+  It is now pinned to a declared baseline of **770**: at or below the baseline is normal, because most
+  packets legitimately have no placed row; above it the run exits 1 with `UNROWED_OVER_BASELINE`. Raising
+  the baseline means editing the constant, and that edit is the record of the decision.
+- **A missing manifest made the sha comparison skip silently.** A packet with no manifest was counted as
+  passing. `manifest_absent` is now its own counted category with a baseline of **745**, shown on the
+  `DISCREPANCY` line, part of the exit decision, and a packet that has a placed row and no manifest is
+  always an error whatever the baseline (`MANIFEST_ABSENT_ON_ROWED`).
+
+## Scope of what this card proves
+
+1ns ran this tool's self-check and reviewed the code, and did **not** run the whole-tree audit and will
+not: that tree is not scanned until mixed material is cleared. So this card closes as a validation of its
+own self-check, not as an independent verification of the bridge ledger.
+
+Everything this packet states about the served tree stays labelled as **our measurement**: the packet
+counts, the file counts, the twelve historical sha rows. One of those twelve has since been verified
+independently (the `1ns-harness-03` row: its legacy value equals `MANIFEST.tsv` at revision `4a8e3e84`
+and no payload digest in either manifest), and the other eleven remain our measurement, not a proven
+fact. The two are not the same claim and this document does not merge them.
+
 ## Fixture hygiene, checked rather than assumed
 
 A stray `.pyc` or `__pycache__` under the fixture tree would move a `FILES` count without anyone editing
