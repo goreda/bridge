@@ -1,0 +1,50 @@
+Building for debugging...
+[0/7] Write swift-version--28DAB2B2C22CD5AC.txt
+[0/7] Write sources
+[4/8] Emitting module GorAVSubtitles
+[5/25] Compiling GorAVSubtitles ASSParser.swift
+[6/25] Compiling GorAVSubtitles EmbeddedCuePacket.swift
+[7/25] Compiling GorAVSubtitles EmbeddedCueSession.swift
+[8/25] Compiling GorAVSubtitles SRTParser.swift
+[9/25] Compiling GorAVSubtitles SubtitleAutoLoad.swift
+[10/25] Compiling GorAVSubtitles SubtitleController.swift
+[11/25] Compiling GorAVSubtitles SubtitleCue.swift
+[12/25] Compiling GorAVSubtitles SubtitleCueDelivery.swift
+[13/25] Compiling GorAVSubtitles SubtitleCueOutput.swift
+[14/25] Compiling GorAVSubtitles SubtitlePacketSequencer.swift
+[15/25] Compiling GorAVSubtitles SubtitlePlan.swift
+[16/25] Compiling GorAVSubtitles SubtitleSchedule.swift
+[17/25] Compiling GorAVSubtitles SubtitleSidecarPlan.swift
+[18/25] Compiling GorAVSubtitles SubtitleSidecarSession.swift
+[19/25] Compiling GorAVSubtitles SubtitleTrack.swift
+[20/25] Compiling GorAVSubtitles SubtitleTypography.swift
+[21/25] Compiling GorAVSubtitles VTTParser.swift
+[23/27] Emitting module run
+[24/28] Compiling run ASSCOLOURREFUSAL-tests.swift
+[25/29] Wrapping AST for GorAVSubtitles for debugging
+[26/29] Wrapping AST for run for debugging
+[27/29] Write Objects.LinkFileList
+[28/29] Linking run
+Build of product 'run' complete! (5.50s)
+PASS 8-digit &H00FFFFFF decodes to 0x00FFFFFF
+PASS 8-digit &H80112233 decodes to 0x80332211
+PASS 6-digit &H123456 decodes with alpha 0
+PASS a lowercase &h prefix is accepted
+PASS surrounding whitespace is trimmed
+PASS an empty field is named .empty
+PASS a whitespace-only field is named .empty
+PASS a field without &H is named .missingPrefix
+PASS 5 hex digits are named .wrongLength(5)
+PASS 7 hex digits are named .wrongLength(7)
+PASS non-hex digits are named .nonHex
+PASS the refusal reads as a sentence
+PASS a malformed OutlineColour leaves borderColour nil
+PASS a malformed OutlineColour is recorded on the style
+PASS an empty OutlineColour leaves borderColour nil
+PASS an empty OutlineColour is not a refusal
+PASS a good OutlineColour still decodes
+PASS a good OutlineColour is not a refusal
+PASS a malformed PrimaryColour still skips the style
+PASS the skip reason is still "bad colour"
+PASS a good PrimaryColour still decodes to 0x80332211
+ALL_CHECKS_PASS n=21

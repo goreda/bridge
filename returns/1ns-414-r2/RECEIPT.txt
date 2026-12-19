@@ -1,0 +1,78 @@
+# returns/1ns-414-r2 - lane run receipt
+
+No G number here: the page assigns it.
+
+card: 1ns-414-r2
+packet: packets/dia-20261219-0615/1ns-414-r2
+target: Sources/GorAVSubtitles/ASSParser.swift
+host: Swift 6.0.3 (swift-6.0.3-RELEASE), x86_64-unknown-linux-gnu
+
+## Packet integrity
+
+19 of 19 files fetched from the bridge and compared with MANIFEST.tsv: bytes and sha256 equal for every row.
+Patched file: Sources/GorAVSubtitles/ASSParser.swift 27529 B, 531 lines,
+sha256 0a44d54a39a8c46729e7634924dc0a20eceac47aebb5ff6595c7c1cf25b8d140
+Base file (vendored:gor@052d96f6f7af2e5bc0e9e7426cb19fdfbcf658fd): 24727 B,
+sha256 82549e219ef01fb69472b42d3b760a8ba5dd5f9eafc435daeb84485ac16d7d23
+
+## The one change, read from the packet's bytes
+
+The refusal is now nested in the type: `extension ASSParser {` at ASSParser.swift:101,
+`public enum ASSColourRefusal: Error, Equatable, Sendable, CustomStringConvertible {` at :105,
+indented inside it. That is exactly the reference r1 failed on.
+
+## Green arm: PASS
+
+command: sh run.sh          (run.sh does: cd files && swift run run)
+cold build: no .build present before the run
+wall: 7155 ms
+build line: Build of product 'run' complete! (5.50s)
+exit: 0
+PASS lines: 21, FAIL lines: 0
+ALL_CHECKS_PASS n=21
+
+The 21:
+PASS 8-digit &H00FFFFFF decodes to 0x00FFFFFF
+PASS 8-digit &H80112233 decodes to 0x80332211
+PASS 6-digit &H123456 decodes with alpha 0
+PASS a lowercase &h prefix is accepted
+PASS surrounding whitespace is trimmed
+PASS an empty field is named .empty
+PASS a whitespace-only field is named .empty
+PASS a field without &H is named .missingPrefix
+PASS 5 hex digits are named .wrongLength(5)
+PASS 7 hex digits are named .wrongLength(7)
+PASS non-hex digits are named .nonHex
+PASS the refusal reads as a sentence
+PASS a malformed OutlineColour leaves borderColour nil
+PASS a malformed OutlineColour is recorded on the style
+PASS an empty OutlineColour leaves borderColour nil
+PASS an empty OutlineColour is not a refusal
+PASS a good OutlineColour still decodes
+PASS a good OutlineColour is not a refusal
+PASS a malformed PrimaryColour still skips the style
+PASS the skip reason is still "bad colour"
+PASS a good PrimaryColour still decodes to 0x80332211
+
+Expected n=21, measured 21: the card's count is right.
+
+## Red arm: red, for the right reason
+
+Separate copy of the packet with only Sources/GorAVSubtitles/ASSParser.swift replaced by the base
+file above (sha256 82549e21...). The packet's own bytes are unchanged.
+command: swift run run, from the copy
+cold build
+wall: 7022 ms
+exit: 1
+18 unique error lines, 4 distinct messages:
+  type 'ASSParser' has no member 'parseColourOutcome'
+  value of type 'ASSParser.Style' has no member 'borderColourRefusal'
+  type 'ASSParser' has no member 'ASSColourRefusal'
+  emit-module command failed with exit code 1
+
+So the green arm's 21 come from the cut, not from the base.
+
+## Files beside this receipt
+
+green.log  - full stdout+stderr of the green run
+red.log    - full stdout+stderr of the red arm
