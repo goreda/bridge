@@ -10023,3 +10023,12 @@ packets/dia-20261219-1529/in2-demux-policy-audit-02/files/audit/mutations/drop-b
 packets/dia-20261219-1529/in2-demux-policy-audit-02/files/audit/mutations/drop-interpolation.swift	goreda/bridge@bfd7470873e8ac192c1217a630649f9d3694213f	in2-demux-policy-audit-02	2026-12-19T15:28:43+03:00		
 packets/dia-20261219-1529/in2-demux-policy-audit-02/files/audit/mutations/swap-queue-guards.swift	goreda/bridge@bfd7470873e8ac192c1217a630649f9d3694213f	in2-demux-policy-audit-02	2026-12-19T15:28:43+03:00		
 packets/dia-20261219-1529/in2-demux-policy-audit-02/run.sh	goreda/bridge@bfd7470873e8ac192c1217a630649f9d3694213f	in2-demux-policy-audit-02	2026-12-19T15:28:43+03:00		
+packets/dia-20261219-1554/1ns-line-threshold-01/MANIFEST.tsv	goreda/bridge@63bd588efedf4dda697283a1d6c7f0a38c4b5036	1ns-line-threshold-01	2026-12-19T15:55:52+03:00		
+packets/dia-20261219-1554/1ns-line-threshold-01/TASK.md	goreda/bridge@63bd588efedf4dda697283a1d6c7f0a38c4b5036	1ns-line-threshold-01	2026-12-19T15:55:52+03:00		
+packets/dia-20261219-1554/1ns-line-threshold-01/files/line/line_rule.py	goreda/bridge@63bd588efedf4dda697283a1d6c7f0a38c4b5036	1ns-line-threshold-01	2026-12-19T15:55:52+03:00		
+packets/dia-20261219-1554/1ns-line-threshold-01/files/line/record/SOURCE-LICENSE.txt	goreda/bridge@63bd588efedf4dda697283a1d6c7f0a38c4b5036	1ns-line-threshold-01	2026-12-19T15:55:52+03:00		
+packets/dia-20261219-1554/1ns-line-threshold-01/files/line/record/SOURCE.tsv	goreda/bridge@63bd588efedf4dda697283a1d6c7f0a38c4b5036	1ns-line-threshold-01	2026-12-19T15:55:52+03:00		
+packets/dia-20261219-1554/1ns-line-threshold-01/files/line/record/cap-64-span-pairs.tsv	goreda/bridge@63bd588efedf4dda697283a1d6c7f0a38c4b5036	1ns-line-threshold-01	2026-12-19T15:55:52+03:00		
+packets/dia-20261219-1554/1ns-line-threshold-01/files/line/record/liberation-sans-2.1.5-contours.tsv	goreda/bridge@63bd588efedf4dda697283a1d6c7f0a38c4b5036	1ns-line-threshold-01	2026-12-19T15:55:52+03:00		
+packets/dia-20261219-1554/1ns-line-threshold-01/files/line/record/liberation-sans-2.1.5-span-pairs.tsv	goreda/bridge@63bd588efedf4dda697283a1d6c7f0a38c4b5036	1ns-line-threshold-01	2026-12-19T15:55:52+03:00		
+packets/dia-20261219-1554/1ns-line-threshold-01/run.sh	goreda/bridge@63bd588efedf4dda697283a1d6c7f0a38c4b5036	1ns-line-threshold-01	2026-12-19T15:55:52+03:00		
