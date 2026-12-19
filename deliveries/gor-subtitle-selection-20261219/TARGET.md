@@ -1,7 +1,7 @@
 # Delivery: subtitle selection test for gor's own gate
 
-**Target path in the gor tree:** `Tests/SubtitleSelection/selection-rule-test.py`
-**Runs with:** `python3 Tests/SubtitleSelection/selection-rule-test.py` (standard library only, no swiftc)
+**Target path in the gor tree:** `Tests/SubtitleSelection/selection_rule_test.py`
+**Runs with:** `python3 Tests/SubtitleSelection/selection_rule_test.py` (standard library only, no swiftc)
 **Exit:** 0 on `ALL_CHECKS_PASS n=22`, 1 on `CHECKS_FAILED n=<count>`
 
 What it pins, from the two functions that decide it - `SubtitleSchedule.activeCue(at:)` and
