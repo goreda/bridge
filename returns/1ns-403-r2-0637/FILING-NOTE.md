@@ -9,4 +9,6 @@ byte-for-byte as they arrived; this file is commentary.
   10933 B `567dbb44...`, every other module row zero difference against `vendored:gor@052d96f6f7af`; green cold build
   6991 ms, exit 0, **10 of 10**; red on the base `8f387a6b...` exit 1, 6 messages. The receipt itself says the earlier
   10-of-10 was a different packet and does not carry over.
-- `pulled_at` basis: the delivery time, 06:39 +03. No G number is bound yet: the page's newest entry at 06:40 is `G1325`.
+- `pulled_at` basis: the delivery time, 06:39 +03. **No G number is bound, and none will be:** this is our gor lane's
+  run on its own Linux host, not a 1ns lab return, so a 1ns entry would attribute it to the wrong lab. If it needs a
+  label later, the label says "our gor lane", not a G number.

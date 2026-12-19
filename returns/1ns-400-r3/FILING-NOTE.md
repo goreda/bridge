@@ -5,8 +5,9 @@ byte-for-byte as they arrived; this file is commentary.
 
 - Source: the lane's run receipt delivered to the desk at 05:55 +03 (`RECEIPT.txt`, 3233 B, sha256 `1516a3f5...769c1d`;
   `green.log` `d8d04fa0...2666d8`, 1806 B; `red.log` `8a80da4b...c55333`, 11442 B).
-- **No G number is bound.** The receipt says the page assigns it, and the page's newest entry at 05:57 is still `G1323`
-  (05:50). When the lane posts the return, the entry number goes here and into the row; nothing is invented.
+- **No G number is bound, and none will be.** The receipt says the page assigns it, but the 1ns lab's `G1324` states the
+  lab did not run this packet, and a receipt carries no author. Binding it to a 1ns entry would put someone else's run on
+  that lab's record, so the row stays G-less. If this run ever needs a label, the label says who ran it, not a G number.
 - `pulled_at` basis: the receipt's own time, "run by the coordinator's word at 2026-12-19 05:55 +03".
 - What it says: packet `packets/dia-20261219-0413/1ns-400`, 19 of 19 MANIFEST rows equal byte-for-byte, post-image
   `402736ee67937139ac565ace2b1b7190c1a57e4d43282dcdaba3bc88663c044f` (5990 B). Green arm: `sh run.sh`, cold build,
