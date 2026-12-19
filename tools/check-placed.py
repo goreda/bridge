@@ -17,12 +17,17 @@ Usage:
     python3 tools/check-placed.py --ref <sha>
     python3 tools/check-placed.py --prune            # drop rows with no packet, then re-check
 
+A row whose card is marked `withdrawn` in `docs/DISPATCH.tsv` is not a placement any more, so it is
+not looked up: the packet was removed on purpose, and demanding one would either keep a dead row alive
+or hide a real missing packet behind a familiar number. Withdrawn rows are counted and printed apart.
+
 Prints one line per row that fails:
 
     PLACED_NO_PACKET <card> <packet path> (no TASK.md at <ref>)
+    PLACED_WITHDRAWN <n> row(s) skipped, withdrawn in docs/DISPATCH.tsv
     PLACED_OK <n> row(s), <bad> without a packet (ref <ref>)
 
-Exit 0 only when every row has its packet.
+Exit 0 only when every row that is not withdrawn has its packet.
 """
 import argparse
 import os
@@ -31,6 +36,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PLACED = os.path.join(ROOT, "docs", "feed", "placed.tsv")
+DISPATCH = os.path.join(ROOT, "docs", "DISPATCH.tsv")
 COLS = ["card", "lab", "packet", "cut_ts", "post_sha256"]
 
 
@@ -53,6 +59,27 @@ def write_tsv(path, cols, rows):
     out = ["\t".join(cols)]
     out += ["\t".join(r.get(c, "") for c in cols) for r in rows]
     open(path, "w", encoding="utf-8").write("\n".join(out) + "\n")
+
+
+def withdrawn_cards():
+    """Cards marked withdrawn in the dispatch table: their packet is gone on purpose."""
+    if not os.path.isfile(DISPATCH):
+        return set()
+    lines = open(DISPATCH, encoding="utf-8").read().splitlines()
+    if not lines:
+        return set()
+    head = lines[0].split("\t")
+    if "status" not in head:
+        return set()
+    status_i = head.index("status")
+    out = set()
+    for ln in lines[1:]:
+        if not ln.strip():
+            continue
+        cells = ln.split("\t")
+        if len(cells) > status_i and cells[status_i].strip() == "withdrawn":
+            out.add(cells[0].strip())
+    return out
 
 
 def has_packet(ref, packet):
@@ -80,16 +107,21 @@ def main(argv):
     if not rows:
         print(f"PLACED_OK 0 row(s), 0 without a packet (ref {a.ref})")
         return 0
-    bad = [r for r in rows if not has_packet(a.ref, r["packet"])]
+    gone = withdrawn_cards()
+    kept = [r for r in rows if r["card"] not in gone]
+    skipped = len(rows) - len(kept)
+    if skipped:
+        print(f"PLACED_WITHDRAWN {skipped} row(s) skipped, withdrawn in docs/DISPATCH.tsv")
+    bad = [r for r in kept if not has_packet(a.ref, r["packet"])]
     for r in bad:
         print(f"PLACED_NO_PACKET {r['card']} {r['packet'] or '(no path)'} "
               f"(no TASK.md at {a.ref})")
     if a.prune and bad:
-        keep = [r for r in rows if has_packet(a.ref, r["packet"])]
+        keep = [r for r in kept if has_packet(a.ref, r["packet"])]
         write_tsv(PLACED, COLS, keep)
         print(f"PLACED_PRUNED {len(rows) - len(keep)} row(s); {len(keep)} kept")
-        rows, bad = keep, []
-    print(f"PLACED_OK {len(rows)} row(s), {len(bad)} without a packet (ref {a.ref})")
+        rows, kept, bad = keep, keep, []
+    print(f"PLACED_OK {len(kept)} row(s), {len(bad)} without a packet (ref {a.ref})")
     return 1 if bad else 0
 
 
