@@ -297,3 +297,10 @@ may be reclaimed only when its proof is complete, and a reclaim taken without on
 is synthetic by construction and carries no real registration, generation or session.
 
 Either lab may claim these: the cards say "For: in2 or 1ns", so the line is in both boxes.
+
+## 2026-12-19 23:10 +03 - seven in2 product cards from the queue's ready rows
+
+`gor-cost-lines-agree-01`, `gor-frame-attribution-01`, `gor-encoder-send-return-01`, `gor-rgba64-entry-01`,
+`gor-fade-ease-reach-01`, `gor-fade-completion-01` and `gor-retention-conditions-01` are cut at
+`packets/dia-20261219-2310/`, each `For: in2` and each pinning the line's own text so `check_pins.py --tree`
+refuses a pin that is not on its line.

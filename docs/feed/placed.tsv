@@ -97,3 +97,10 @@ gor-deadband-step-01	1ns	packets/dia-20261219-2300/gor-deadband-step-01	2026-12-
 gor-writer-order-01	1ns	packets/dia-20261219-2300/gor-writer-order-01	2026-12-19T23:00:00+0300	d31d9a2e9f12046310d75055d5fd9c06c1347cf41e9cd0986ec96e28886429e7		
 gor-cut-line-fields-01	1ns	packets/dia-20261219-2300/gor-cut-line-fields-01	2026-12-19T23:00:00+0300	1fd2ee9f8c127e21c7c5ea9e7176286cf1a8019c43a134e84636f62a2de39988		
 gor-hud-answer-latency-01	1ns	packets/dia-20261219-2300/gor-hud-answer-latency-01	2026-12-19T23:00:00+0300	529e13f0c6bdacbbf9ebbe2ef6fbdd7727b549b282276b6b4558da28c770e283		
+gor-cost-lines-agree-01	in2	packets/dia-20261219-2310/gor-cost-lines-agree-01	2026-12-19T23:10:00+0300	9ab818dbbf21feb8a594a36299b08698841af2b64eedd0f4dd33af6302b91811		
+gor-frame-attribution-01	in2	packets/dia-20261219-2310/gor-frame-attribution-01	2026-12-19T23:10:00+0300	9236039149865d63bf44c47450fc00234d4a6ad525755d32170e066042eef650		
+gor-encoder-send-return-01	in2	packets/dia-20261219-2310/gor-encoder-send-return-01	2026-12-19T23:10:00+0300	151d8917857da193b67a0b30990fcecf7dad2d193cad09eb47ab25268fb3d5c8		
+gor-rgba64-entry-01	in2	packets/dia-20261219-2310/gor-rgba64-entry-01	2026-12-19T23:10:00+0300	4e227d06812f583a1bde6b5677dc724a5359116057fde91b73b0858fa07e86d0		
+gor-fade-ease-reach-01	in2	packets/dia-20261219-2310/gor-fade-ease-reach-01	2026-12-19T23:10:00+0300	d6f620ca78c62a774e4b8c181d25d5ce0d37f65dc60e131feb9f759e867a509b		
+gor-fade-completion-01	in2	packets/dia-20261219-2310/gor-fade-completion-01	2026-12-19T23:10:00+0300	19e510764ee0f4d3fb0ccd541f8c8ea7d7f4e060a4d95b334ccdfc823b8ba2e3		
+gor-retention-conditions-01	in2	packets/dia-20261219-2310/gor-retention-conditions-01	2026-12-19T23:10:00+0300	d796368d6ae4f0e97de221e1828db192b5a708c8323c5967687048ea82a4a8e7		
