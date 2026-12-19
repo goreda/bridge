@@ -9815,3 +9815,10 @@ packets/dia-20261219-1139/1ns-harness-17/files/ref/differential.py	goreda/bridge
 packets/dia-20261219-1139/1ns-harness-17/files/ref/engine.py	goreda/bridge@3554a539a618126615eaa7b9b0406f43f61b3492	1ns-harness-17	2026-12-19T11:39:16+03:00		
 packets/dia-20261219-1139/1ns-harness-17/files/ref/reference.py	goreda/bridge@3554a539a618126615eaa7b9b0406f43f61b3492	1ns-harness-17	2026-12-19T11:39:16+03:00		
 packets/dia-20261219-1139/1ns-harness-17/run.sh	goreda/bridge@3554a539a618126615eaa7b9b0406f43f61b3492	1ns-harness-17	2026-12-19T11:39:16+03:00		
+packets/dia-20261219-1142/1ns-harness-17-r2/MANIFEST.tsv	goreda/bridge@ffc269955ae3ed125c2f929c03d2b057133cd6bf	1ns-harness-17-r2	2026-12-19T11:43:06+03:00		
+packets/dia-20261219-1142/1ns-harness-17-r2/TASK.md	goreda/bridge@ffc269955ae3ed125c2f929c03d2b057133cd6bf	1ns-harness-17-r2	2026-12-19T11:43:06+03:00		
+packets/dia-20261219-1142/1ns-harness-17-r2/files/ref/corpus.py	goreda/bridge@ffc269955ae3ed125c2f929c03d2b057133cd6bf	1ns-harness-17-r2	2026-12-19T11:43:06+03:00		
+packets/dia-20261219-1142/1ns-harness-17-r2/files/ref/differential.py	goreda/bridge@ffc269955ae3ed125c2f929c03d2b057133cd6bf	1ns-harness-17-r2	2026-12-19T11:43:06+03:00		
+packets/dia-20261219-1142/1ns-harness-17-r2/files/ref/engine.py	goreda/bridge@ffc269955ae3ed125c2f929c03d2b057133cd6bf	1ns-harness-17-r2	2026-12-19T11:43:06+03:00		
+packets/dia-20261219-1142/1ns-harness-17-r2/files/ref/reference.py	goreda/bridge@ffc269955ae3ed125c2f929c03d2b057133cd6bf	1ns-harness-17-r2	2026-12-19T11:43:06+03:00		
+packets/dia-20261219-1142/1ns-harness-17-r2/run.sh	goreda/bridge@ffc269955ae3ed125c2f929c03d2b057133cd6bf	1ns-harness-17-r2	2026-12-19T11:43:06+03:00		
