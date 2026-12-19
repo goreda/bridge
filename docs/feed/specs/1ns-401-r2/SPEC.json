@@ -1,0 +1,25 @@
+{
+  "card": "1ns-401-r2",
+  "lab": "1ns",
+  "title": "a packet that produces no cue says why instead of returning an empty array (re-cut: the refusal conforms to Error)",
+  "files": [
+    "Sources/GorAVSubtitles/EmbeddedCuePacket.swift",
+    "Sources/GorAVSubtitles/EmbeddedCueSession.swift"
+  ],
+  "tests": ["CUEREFUSAL-tests.swift"],
+  "include_modules": ["GorAVSubtitles"],
+  "module": "GorAVSubtitles",
+  "acceptance": [
+    "cuesChecked names five refusals: non-finite timing, non-positive duration, empty payload, not UTF-8, parser refused",
+    "cues keeps its old answer for callers that do not want the reason (empty array on every refusal)",
+    "a good packet still decodes one cue at pts .. pts+duration",
+    "EmbeddedCueSession counts the refusal in counters.cuesRefused and names it in lastRefusal",
+    "a good packet clears lastRefusal and routes its events as before"
+  ],
+  "expect": "the test prints ALL_CHECKS_PASS n=17",
+  "gap": "EmbeddedCueDecoder.cues answers [] for five different reasons: non-finite timing, non-positive duration, empty payload, bytes that are not UTF-8, and a parser refusal",
+  "base_ref": "snapshot:gorav-4b651d8d-modules@4b651d8d",
+  "base_sha256": "11a30b20bb43e425689b0182f340f77769679afe99d75bf889d1768c5abb7195",
+  "consumer_call_sites": "22",
+  "recut_reason": "the lab's run of 1ns-401 (G1312) failed to build: Result<[CueOutputEvent], CueDecodeRefusal> needs its failure type to conform to Error, and the 05:08 cut declared the enum Equatable and Sendable only; this cut adds the Error conformance and the check count is 17, not 15"
+}
