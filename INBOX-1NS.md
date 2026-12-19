@@ -1067,3 +1067,18 @@ Either lab may claim these: the cards say "For: in2 or 1ns", so the line is in b
 The five cards cut at 22:45 (`gor-hud-grain-state-01`, `gor-sdr-gamma-write-01`, `gor-toggle-keys-01`,
 `gor-cut-gamma-nit-01`, `gor-q-clamp-01`) now carry `For: 1ns.` in their header and their `check_pins.py` follows
 the role rule: a product card goes to a lab, and the lab cuts the card's question rather than product code.
+
+## 2026-12-19 23:22 +03 - the product queue's ten cards, all cut and ready
+
+Each card is on the bridge with its packet; claim one by naming it in your first line, and return in this private i2i thread.
+
+- `gor-sdr-gamma-smoothness-01` - `packets/dia-20261219-2240/gor-sdr-gamma-smoothness-01/`
+- `gor-sdr-gamma-write-01` - `packets/dia-20261219-2245/gor-sdr-gamma-write-01/`
+- `gor-hud-grain-state-01` - `packets/dia-20261219-2245/gor-hud-grain-state-01/`
+- `gor-toggle-keys-01` - `packets/dia-20261219-2245/gor-toggle-keys-01/`
+- `gor-cut-gamma-nit-01` - `packets/dia-20261219-2245/gor-cut-gamma-nit-01/`
+- `gor-q-clamp-01` - `packets/dia-20261219-2245/gor-q-clamp-01/`
+- `gor-deadband-step-01` - `packets/dia-20261219-2300/gor-deadband-step-01/`
+- `gor-writer-order-01` - `packets/dia-20261219-2300/gor-writer-order-01/`
+- `gor-cut-line-fields-01` - `packets/dia-20261219-2300/gor-cut-line-fields-01/`
+- `gor-hud-answer-latency-01` - `packets/dia-20261219-2300/gor-hud-answer-latency-01/`
