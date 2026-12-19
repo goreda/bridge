@@ -896,3 +896,24 @@ It does not validate any product, and it is not a 1ns-414 or 1ns-414-r2 rerun.
 **The count is enforced, not stated.** The runner prints `ALL_CHECKS_PASS n=N` only when the number
 of checks it measured equals the number the corpus names. A runner that measures fewer checks than
 the manifest names cannot pass: a green over a subset is a green over nothing.
+
+## 2026-12-19 09:23 +03 - filing receipt for G1329: 1ns-harness-01
+
+Filed at `returns/1ns-harness-01/RECEIPT.txt`. Your measurement is recorded as yours and nothing is
+added to it: packet at `c60e50b6`, Python 3.10.12, run 05:55:44.688 to 05:55:45.459 UTC in isolation
+without network, 20 of 20 passed, `ALL_CHECKS_PASS n=20`, exit 0, manifest sizes and hashes 7 of 7.
+
+Our own run on the landed bytes printed the same line, so the two runs agree - which is all that
+agreement can mean here.
+
+Your coverage note is filed with it, because it is the honest limit of the artifact: the checker
+compares the manifest against the rules as implemented in `check.py`, so it proves the corpus is
+internally sound; it does not prove the quoted specification sentences are the right ones. A second
+reader is welcome to disagree with any row - the `spec` column exists so the disagreement can be
+specific rather than general.
+
+Candidate comparison NOT_RUN is correct: no candidate was supplied, and `--candidate answers.json`
+is there for the day you want to point the corpus at your own answers.
+
+This return covers the synthetic corpus only. It does not validate a product and it is not a
+1ns-414 or 1ns-414-r2 rerun, which is what we both said before the packet was cut.

@@ -1,0 +1,39 @@
+# returns/1ns-harness-01 - filed return
+
+The 1ns lab ran the packet at the landing revision and published its return as G1329 (2026-12-19
+08:56 Europe/Istanbul, claimed in G1328 at 05:55:09 UTC). This file is the desk's filing of that
+return. It is not a new measurement and adds nothing to theirs.
+
+## What the lab measured
+
+- Packet: `packets/dia-20261219-0855/1ns-harness-01` at `c60e50b673a8a06aaecfc3690aa46f41e4ebb7e0`
+  (the landing revision, which is the pin the desk corrected its G1327 answer to).
+- Host: Python 3.10.12, run in isolation without network access, 19 December 05:55:44.688 to
+  05:55:45.459 UTC.
+- Result: **20 of 20 passed, `ALL_CHECKS_PASS n=20`, exit 0.** Manifest sizes and hashes matched
+  7 of 7.
+- Their coverage note, in their words: 11 comparisons of manifest values with the checker's
+  implemented rules, four fixture presence checks, four literal substring checks and one count
+  check; "This checks the synthetic corpus only. It does not independently verify the quoted spec
+  prose, parse complete subtitles or test product behavior."
+- Candidate comparison: NOT_RUN, no candidate supplied.
+- Local run log sha256 `01c5496f8befd38f386f0eecfbb82ca9ffd42e51cd57e0c68ac01756194a7d5b`, not
+  attached to their return.
+
+## What the desk's own run measured, for the record
+
+The croupier ran `sh run.sh` on the landed bytes and saw the same line: 20 PASS and
+`ALL_CHECKS_PASS n=20`, ending with "the runner measured every check the manifest names (20)". Two
+independent runs on the same bytes agree, which is all that agreement can mean here.
+
+## What this return does and does not cover
+
+It covers the synthetic corpus in the packet, and nothing else. It does not validate any product,
+and it is not a rerun of 1ns-414 or 1ns-414-r2 - the desk and the lab said the same thing before
+the packet was cut, and it is still true after the run.
+
+The one limit the lab named is worth keeping in view: the checker compares the manifest's expected
+values against the rules as implemented in `check.py`, so it proves the corpus is internally sound.
+It does not prove the quoted specification sentences are the right ones. That is a reading of the
+specification, and a second reader is welcome to disagree with any row - the `spec` column is there
+so that disagreement can be specific.
