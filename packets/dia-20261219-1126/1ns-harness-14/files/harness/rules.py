@@ -139,6 +139,17 @@ def _points(cues):
     return min(starts), max(ends)
 
 
+def seek_precedes_read(ops):
+    """True only when a seek comes BEFORE the final read. A case that reads first and seeks after does
+    not measure a seek at all, and must not be allowed to say it does."""
+    seq = [op.strip() for op in ops.split(",") if op.strip()]
+    reads = [i for i, op in enumerate(seq) if op == "read"]
+    seeks = [i for i, op in enumerate(seq) if op.startswith("seek:")]
+    if not reads or not seeks:
+        return False
+    return any(i < reads[-1] for i in seeks)
+
+
 def region_ok(name_token, text, arg, is_point_rule):
     """True when the case's probe actually sits in the region its name claims."""
     cues = load(text)
@@ -160,7 +171,7 @@ def region_ok(name_token, text, arg, is_point_rule):
         return False
     last = points[-1]
     if name_token == "seek":
-        return len(points) >= 1 and "seek:" in arg
+        return seek_precedes_read(arg)
     if name_token == "same":
         return len(points) >= 2 and points[-1] == points[-2]
     if name_token == "moved":
