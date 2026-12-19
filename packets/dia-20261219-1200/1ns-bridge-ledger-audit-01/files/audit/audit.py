@@ -117,7 +117,16 @@ def main(argv):
                 if got.get(key) != want[key]:
                     print("  %s got=%r want=%r" % (key, got.get(key), want[key]))
             return 1
+        stray = []
+        for walk_root, _dirs, filenames in os.walk(root):
+            for name in filenames:
+                if name.endswith(".pyc") or "__pycache__" in walk_root:
+                    stray.append(os.path.join(walk_root, name))
+        if stray:
+            print("SELFTEST_FAILED fixture carries bytecode or cache files: %s" % stray[:3])
+            return 1
         print("SELFTEST_OK audit %s" % {k: got[k] for k in ("packets", "files", "with_manifest", "manifest_rows", "placed_rows", "deliveries", "returns")})
+        print("SELFTEST_OK fixture carries no bytecode or cache file")
         return 0
 
     got = audit(a.root)
