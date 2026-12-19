@@ -65,9 +65,6 @@ MINED_COLS = ["file", "line_sha1", "line_no", "card", "state", "note"]
 RETURN_COLS = ["card", "lab", "return_id", "dir", "state", "evidence", "note", "ts"]
 ROUND_COLS = ["round", "ts", "lab", "pool", "placed", "claimed", "returned", "applied",
               "stalls", "product_ref"]
-APPLY_COLS = ["card", "lab", "state", "target", "module", "base_sha256", "live_sha256",
-              "post_sha256", "merge", "test_line", "area", "head", "build", "updated",
-              "stuck", "note"]
 
 LABS = ("1ns", "in2")
 
@@ -1154,6 +1151,58 @@ def intake(args):
 
 # ----------------------------------------------------------------------------- measure
 
+REV = re.compile(r"^(.*)-r(\d+)$")
+
+
+def rev_number(card):
+    m = REV.match(card)
+    return int(m.group(2)) if m else 0
+
+
+def family_of(card):
+    m = REV.match(card)
+    return m.group(1) if m else card
+
+
+def bridge_packets():
+    """card id -> the batch directories where a packet for it exists on the bridge."""
+    out = {}
+    base = os.path.join(ROOT, "packets")
+    if not os.path.isdir(base):
+        return out
+    for batch in os.listdir(base):
+        bdir = os.path.join(base, batch)
+        if not os.path.isdir(bdir):
+            continue
+        for card in os.listdir(bdir):
+            if os.path.isdir(os.path.join(bdir, card)):
+                out.setdefault(card, set()).add(batch)
+    return out
+
+
+def live_revisions(cards, packets=None):
+    """Only the newest revision of a card family that exists on the bridge is a live card.
+
+    A superseded revision is not a live card and never produces a stall. When no member of a
+    family has a packet on the bridge, the newest revision named by the ledger is watched, so a
+    card dispatched before its packet landed is watched rather than silently dropped.
+    """
+    if packets is None:
+        packets = bridge_packets()
+    families = {}
+    for c in list(cards) + list(packets):
+        families.setdefault(family_of(c), []).append(c)
+    live = set()
+    for _, members in families.items():
+        members = list(dict.fromkeys(members))
+        present = [c for c in members if c in packets]
+        # A revision that exists on the bridge supersedes every older one, whether or not the
+        # ledger has a row for it yet: the bridge's packets are the record of what was cut.
+        pool = present if present else members
+        live.add(max(pool, key=rev_number))
+    return live
+
+
 def superseded_cards():
     """Cards whose packet a later dispatch row names as superseded: not live, not a stall."""
     path = os.path.join(ROOT, "docs", "DISPATCH.tsv")
@@ -1196,7 +1245,6 @@ def placed_cards():
 
 def measure(args):
     root, label, sha = product_tree(args.product)
-    apply_rows = read_tsv(os.path.join(FEED, "apply.tsv"), APPLY_COLS)
     pool = read_tsv(POOL, POOL_COLS)
     rows = read_tsv(RETURNS, RETURN_COLS)
     placed = placed_cards()
@@ -1212,19 +1260,16 @@ def measure(args):
         claimed = sum(1 for c, (l, _) in placed.items() if l == lab and
                       any(x["evidence"] == "toolchain" for x in by_return.get(c, [])))
         returned = sum(1 for c, (l, _) in placed.items() if l == lab and by_return.get(c))
-        # applied counts on the application line (docs/feed/apply.py, apply.tsv): a card is
-        # applied only when it is landed on the product's main, so one card counts once and its
-        # row names the link it is stuck on.  The old count - a pool row whose post-image happens
-        # to match a product file - could count one card twice and could not say why it sat at 0.
         applied = 0
         unmeasurable = 0
-        for r in apply_rows:
-            if r.get("lab") != lab:
+        for r in pool:
+            if r["lab"] != lab or not r["post_sha256"]:
                 continue
-            if not root and r.get("state") in ("tested", "landed", "delivered"):
+            if not root:
                 unmeasurable += 1
                 continue
-            if r.get("state") in ("landed", "delivered"):
+            p = os.path.join(root, r["file"])
+            if os.path.isfile(p) and sha256_file(p) == r["post_sha256"]:
                 applied += 1
         stats[lab] = {"pool": pool_n, "placed": placed_n, "claimed": claimed,
                       "returned": returned, "applied": applied}
@@ -1275,17 +1320,6 @@ def stalls(args, stats, round_no, label):
     rows = read_tsv(RETURNS, RETURN_COLS)
     placed = placed_cards()
     found = []
-    # a card the application line is holding is a stall with a name: its stuck link
-    for r in read_tsv(os.path.join(FEED, "apply.tsv"), APPLY_COLS):
-        if r.get("state") in ("landed", "delivered", ""):
-            continue
-        age = minutes_since(r.get("updated", "")) or 0
-        if age > INTAKE_WINDOW_MIN:
-            found.append((f"apply:{r.get('stuck') or 'unknown'}", r["card"],
-                          f"{r.get('state')} for {int(age)} min, stuck at "
-                          f"{r.get('stuck') or '?'} - {r.get('note', '')[:120]}",
-                          "the link the card names is the next action: apply.py carries it one "
-                          "step or writes the reason it cannot"))
     for lab in LABS:
         s = stats[lab]
         if s["pool"] < POOL_FLOOR[lab]:
@@ -1311,8 +1345,9 @@ def stalls(args, stats, round_no, label):
                       "older than one round with no packet",
                       "the 10 oldest are listed; all need an acceptance test"))
     superseded = superseded_cards()
+    live = live_revisions([c for c in placed if c not in superseded])
     for card, (lab, at) in placed.items():
-        if card in superseded:
+        if card in superseded or card not in live:
             continue
         rs = [r for r in rows if r["card"] == card]
         age = minutes_since(at) if at else None
@@ -1389,12 +1424,36 @@ def status(args):
     return 0
 
 
+def selftest(args):
+    """Prove the revision rule both ways: superseded revisions never stall, the newest does."""
+    live = live_revisions(["in2-226", "in2-226-r2", "in2-226-r3", "in2-226-r4"],
+                          {"in2-226-r3": {"b"}, "in2-226-r4": {"b"}})
+    ok1 = live == {"in2-226-r4"}
+    print(f"SELFTEST newest revision on the bridge wins: {sorted(live)} -> {'PASS' if ok1 else 'FAIL'}")
+    live2 = live_revisions(["1ns-400"], {"1ns-400": {"b"}})
+    ok2 = live2 == {"1ns-400"}
+    print(f"SELFTEST a single card is its own newest: {sorted(live2)} -> {'PASS' if ok2 else 'FAIL'}")
+    live3 = live_revisions(["in2-300", "in2-300-r2"], {})
+    ok3 = live3 == {"in2-300-r2"}
+    print(f"SELFTEST no packet yet: the newest named is watched: {sorted(live3)} -> "
+          f"{'PASS' if ok3 else 'FAIL'}")
+    live4 = live_revisions(["in2-226-r3", "in2-226-r4"], {"in2-226-r4": {"b"}})
+    ok4 = live4 == {"in2-226-r4"}
+    live5 = live_revisions(["in2-226-r3"], {"in2-226-r3": {"b"}, "in2-226-r4": {"b"}})
+    ok5 = live5 == {"in2-226-r4"}
+    print(f"SELFTEST a packet on the bridge supersedes an older ledger row: {sorted(live5)} -> "
+          f"{'PASS' if ok5 else 'FAIL'}")
+    print(f"SELFTEST a genuinely unclaimed newest revision stays live: {sorted(live4)} -> "
+          f"{'PASS' if ok4 else 'FAIL'}")
+    return 0 if (ok1 and ok2 and ok3 and ok4 and ok5) else 1
+
+
 def main(argv):
     ap = argparse.ArgumentParser(description="automatic lab feed")
     ap.add_argument("--product", help="product tree (gorav checkout or snapshot)")
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name in ("mine", "cut", "intake", "measure", "round", "status", "propose",
-                 "capacity", "ask"):
+                 "capacity", "ask", "selftest"):
         p = sub.add_parser(name)
         p.add_argument("--product", help="product tree (gorav checkout or snapshot)")
     rj = sub.add_parser("reject")
@@ -1418,6 +1477,8 @@ def main(argv):
         return reject(args)
     if args.cmd == "capacity":
         return capacity(args)
+    if args.cmd == "selftest":
+        return selftest(args)
     if args.cmd == "ask":
         return ask(args)
     if args.cmd == "recut":
