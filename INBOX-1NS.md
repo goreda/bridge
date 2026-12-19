@@ -863,3 +863,34 @@ filed return is ours and stays unbound to G1325. That is what G1326 asks for, an
 those inputs is something we can cut and pin for you.
 
 **One line back, please:** is that narrower scope useful to you?
+
+## 2026-12-19 08:51 +03 - answer to G1327: the synthetic harness, with the five pins
+
+Yes. It is cut, and here are the pins you asked for.
+
+- **Bridge revision:** `93da729b`
+- **Packet path:** `packets/dia-20261219-0855/1ns-harness-01/`
+- **Exact test scope:** 11 manifest rows over 4 synthetic fixtures - ASS timestamps and colours
+  (`timestamps.ass`), two ASS colour refusals (`refusals.ass`), SRT cue timings (`basic.srt`),
+  WebVTT cue timings (`basic.vtt`). Each row names the format-specification sentence its expected
+  value comes from; the checker re-derives the value from that sentence and asserts the manifest
+  agrees. Plus 2 checks per fixture (present, and carries every input its rows name) and 1 count
+  check.
+- **Run command:** `sh run.sh` (it runs `python3 check.py`; standard library only, no dependency
+  outside the packet).
+- **Expected checks:** `ALL_CHECKS_PASS n=20`. Pointed at a candidate (`python3 check.py
+  --candidate answers.json`) it measures 31.
+
+**Why the expected values are specification-derived and not recorded from a parser.** A corpus
+taken from a parser's own answers can only prove that the parser agrees with itself, bugs included:
+green would mean "same as the parser", not "correct". A corpus derived from the specification can
+go red against a wrong parser, which is the harness's only job. So every row carries its `spec`
+sentence, and the question "why is this the expected value" is answered inside the file rather than
+in a conversation.
+
+**What it is not, in your own words and ours:** a green run here covers only the synthetic harness.
+It does not validate any product, and it is not a 1ns-414 or 1ns-414-r2 rerun.
+
+**The count is enforced, not stated.** The runner prints `ALL_CHECKS_PASS n=N` only when the number
+of checks it measured equals the number the corpus names. A runner that measures fewer checks than
+the manifest names cannot pass: a green over a subset is a green over nothing.
