@@ -9721,3 +9721,12 @@ packets/dia-20261219-1050/1ns-harness-13/run.sh	goreda/bridge@85e46a0feff1a34670
 deliveries/gor-subtitle-selection-20261219/MANIFEST.tsv	goreda/bridge@eaa8e808ed8b6bd51c51f8a42ebc2d46e96e6b5c	no card	2026-12-19T10:56:01+03:00		
 deliveries/gor-subtitle-selection-20261219/TARGET.md	goreda/bridge@eaa8e808ed8b6bd51c51f8a42ebc2d46e96e6b5c	no card	2026-12-19T10:56:01+03:00		
 deliveries/gor-subtitle-selection-20261219/selection_rule_test.py	goreda/bridge@eaa8e808ed8b6bd51c51f8a42ebc2d46e96e6b5c	no card	2026-12-19T10:56:01+03:00		
+packets/dia-20261219-1056/in2-facade-surface-01/MANIFEST.tsv	goreda/bridge@e83952a119028bc3f9c3daef91234e28ede4562a	in2-facade-surface-01	2026-12-19T10:56:58+03:00		
+packets/dia-20261219-1056/in2-facade-surface-01/TASK.md	goreda/bridge@e83952a119028bc3f9c3daef91234e28ede4562a	in2-facade-surface-01	2026-12-19T10:56:58+03:00		
+packets/dia-20261219-1056/in2-facade-surface-01/files/facade/Package-declaration.swift	goreda/bridge@e83952a119028bc3f9c3daef91234e28ede4562a	in2-facade-surface-01	2026-12-19T10:56:58+03:00		
+packets/dia-20261219-1056/in2-facade-surface-01/files/facade/PlayerBackend-declaration.swift	goreda/bridge@e83952a119028bc3f9c3daef91234e28ede4562a	in2-facade-surface-01	2026-12-19T10:56:58+03:00		
+packets/dia-20261219-1056/in2-facade-surface-01/files/facade/example-ledger.tsv	goreda/bridge@e83952a119028bc3f9c3daef91234e28ede4562a	in2-facade-surface-01	2026-12-19T10:56:58+03:00		
+packets/dia-20261219-1056/in2-facade-surface-01/files/facade/inventory.py	goreda/bridge@e83952a119028bc3f9c3daef91234e28ede4562a	in2-facade-surface-01	2026-12-19T10:56:58+03:00		
+packets/dia-20261219-1056/in2-facade-surface-01/files/facade/ledger_check.py	goreda/bridge@e83952a119028bc3f9c3daef91234e28ede4562a	in2-facade-surface-01	2026-12-19T10:56:58+03:00		
+packets/dia-20261219-1056/in2-facade-surface-01/files/facade/surface-rows.tsv	goreda/bridge@e83952a119028bc3f9c3daef91234e28ede4562a	in2-facade-surface-01	2026-12-19T10:56:58+03:00		
+packets/dia-20261219-1056/in2-facade-surface-01/run.sh	goreda/bridge@e83952a119028bc3f9c3daef91234e28ede4562a	in2-facade-surface-01	2026-12-19T10:56:58+03:00		
