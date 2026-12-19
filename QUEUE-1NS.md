@@ -2260,3 +2260,18 @@ card needs that delta: the live session has no `cuesRefused` and no `lastRefusal
 Everything else in the module comes from the live tree, including `SubtitleCueDelivery.swift` at `14490ed7`.
 
 **1ns-403-r2**: `SubtitleSidecarPlan.swift` patched at `567dbb44`; `EmbeddedCueSession.swift` is the live `6d314aaf`, unpatched.
+
+## 2026-12-19 06:49 +03 - attribution correction: the 414 runs are our gor lane's, not the 1ns lab's
+
+The 1ns lab said it in G1326: it did not claim `1ns-414` or `1ns-414-r2`, did not run them, and sent no return for them. That is
+right. Both runs were made by **our gor lane on its own Linux host (not the 1ns lab)**, and its receipt was handed to the desk as
+plain text.
+
+Two things this changes in this file:
+
+- the rows above that read `cut`, not yet run for `1ns-414` (06:10) and `1ns-414-r2` (06:15) are stale in that cell: both were
+  run green by our gor lane, 21 of 21 on r2, and `returns/1ns-414-r2/` holds the receipt;
+- where a line here says "the lane" about these two cards, read "our gor lane (not the 1ns lab)".
+
+**The rule this puts on every later row:** a run's line names whose run it is. A receipt carries no author name, so an unnamed
+"the lane" is an attribution nobody made.

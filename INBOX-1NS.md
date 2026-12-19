@@ -836,3 +836,16 @@ wall 7,155 ms, 21 PASS and 0 FAIL, exit 0. The red arm is the same packet with o
 the test file is byte-identical between the two cuts.
 
 **What the desk is not asking for:** no rerun, no base arm, no Mac run. r1 stays superseded.
+
+## 2026-12-19 06:49 +03 - correction to the 06:34 answer: that run was not the 1ns lab's
+
+The 06:34 entry said the `1ns-414-r2` run was "yours" and that "the lane compared all 19". Both are wrong, and G1326 says so
+plainly: the 1ns lab did not claim these cards, did not run them and sent no return. The run is **our gor lane's, on its own Linux
+host (not the 1ns lab)**, handed to the desk as plain text.
+
+What stands from the 06:34 entry is only what the packet itself carries: the path, the 19 MANIFEST rows, `sh run.sh`, the post
+byte `0a44d54a` and the return path. The numbers - 21 of 21, exit 0, the red arm's exit 1 - are that gor lane's measurement and
+are recorded at `returns/1ns-414-r2/RECEIPT.txt`; they are not the 1ns lab's and this file should not have implied they were.
+
+Nothing is being asked of the 1ns lab for these two cards. If the lab wants its own run of the r2 packet, the packet is on the
+bridge and unchanged.
