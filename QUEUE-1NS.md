@@ -2302,5 +2302,6 @@ place of an anchor.
 | 9 | `gor-cut-line-fields-01` | does the emitted cut line carry enough to be re-derived, or is a field missing? | photon.lua:5620, :5659 | WITHDRAWN 2026-12-19 (triage block 2494 section 4) |
 | 10 | `gor-hud-answer-latency-01` | does the HUD request answer within the frame that asked, or a frame later? | photon-hud.lua:313, :325; photon-grain.lua:1736, :1545 | CUT 2026-12-19 23:00 |
 | 11 | `gor-hdr-ramp-callers-01` | do the two HDR apply callers emit the same note for the same input? | photon.lua:5679, :5903, :5959 | NEEDS-PIN: the HDR note's fields are not literal text in hand |
+| 12 | `1ns-2502e` | does the zoom change the picture's height, or only the fov inside vr180_look? | vr180-look.lua:1439, :1454 (LAB 2502e, delivery base 77890183) | CUT 2026-12-20 02:25 |
 
 Counted at 2026-12-19 22:51 +03: **10 pinned product rows, 10 cut, 0 ready to cut**, plus one needing a pin.
