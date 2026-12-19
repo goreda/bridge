@@ -9,6 +9,10 @@ The rule this models, as written against the product:
     equal starts the first in track order wins. A seek moves the read point; it does not change which
     cue that point selects, and a cue that does not cover the point is named in neither list.
 
+This module also owns the vocabulary that binds a case NAME to what its probe actually measures. A
+case named for a region must have its probe inside that region, and the runner checks it: a name that
+claims something the probe does not measure is a red case, not a label.
+
 No product source is carried in this packet: the references are citations, and the model below is
 written from the rule, not copied from the code.
 """
@@ -68,6 +72,19 @@ def partition(text, pts):
     return "OK"
 
 
+def read_points(ops):
+    """Every read point in a seek/read sequence, in order."""
+    pts = 0.0
+    out = []
+    for op in ops.split(","):
+        op = op.strip()
+        if op.startswith("seek:"):
+            pts = float(op.split(":", 1)[1])
+        elif op == "read":
+            out.append(pts)
+    return out
+
+
 def _ops(text, ops):
     """Run a seek/read sequence; return the answer at every read, in order."""
     pts = 0.0
@@ -114,3 +131,47 @@ RULES = {
     "carried": carried,
 }
 POINT_RULES = {"active", "suppressed", "partition"}
+
+
+def _points(cues):
+    starts = [c[1] for c in cues]
+    ends = [c[2] for c in cues]
+    return min(starts), max(ends)
+
+
+def region_ok(name_token, text, arg, is_point_rule):
+    """True when the case's probe actually sits in the region its name claims."""
+    cues = load(text)
+    lo, hi = _points(cues)
+    if is_point_rule:
+        pts = float(arg)
+        cov = covering(cues, pts)
+        if name_token == "covered":
+            return bool(cov)
+        if name_token == "gap":
+            return (not cov) and any(c[2] <= pts for c in cues) and any(c[1] >= pts for c in cues)
+        if name_token == "zeropoint":
+            return any(c[1] == c[2] == pts for c in cues)
+        if name_token == "pastend":
+            return pts >= hi
+        return False
+    points = read_points(arg)
+    if not points:
+        return False
+    last = points[-1]
+    if name_token == "seek":
+        return len(points) >= 1 and "seek:" in arg
+    if name_token == "same":
+        return len(points) >= 2 and points[-1] == points[-2]
+    if name_token == "moved":
+        return len(points) >= 2 and points[-1] != points[-2]
+    if name_token == "covered":
+        return bool(covering(cues, last))
+    if name_token == "gap":
+        return (not covering(cues, last)) and any(c[2] <= last for c in cues) and any(c[1] >= last for c in cues)
+    if name_token == "pastend":
+        return last >= hi
+    return False
+
+
+REGIONS = ("covered", "gap", "zeropoint", "pastend", "seek", "same", "moved")

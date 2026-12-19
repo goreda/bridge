@@ -1,4 +1,5 @@
-"""Every case must land on its expected answer. Codes only, never printed prose."""
+"""Every case must land on its expected answer, and every case name must be a claim its probe meets.
+Codes only, never printed prose."""
 import os
 import sys
 
@@ -9,6 +10,8 @@ TIMELINES = os.path.join(HERE, "timelines")
 
 passed = 0
 failed = 0
+answered = 0
+named = 0
 
 
 def record(name, ok, detail=""):
@@ -22,18 +25,28 @@ def record(name, ok, detail=""):
 
 
 def main():
+    global answered, named
     rows = [ln.split("\t") for ln in open(os.path.join(HERE, "cases.tsv"), encoding="utf-8").read().split("\n")
             if ln.strip() and not ln.startswith("case\t")]
     for case, rule, timeline, arg, expected, spec in rows:
         text = open(os.path.join(TIMELINES, timeline), encoding="utf-8").read()
-        got = rules.RULES[rule](text, float(arg)) if rule in rules.POINT_RULES else rules.RULES[rule](text, arg)
+        is_point = rule in rules.POINT_RULES
+        got = rules.RULES[rule](text, float(arg)) if is_point else rules.RULES[rule](text, arg)
         record("case %s answers %s" % (case, expected), str(got) == expected, "got %r" % (got,))
+        answered += 1
+        claimed = [t for t in case.split("-") if t in rules.REGIONS]
+        record("case %s name carries a region" % case, bool(claimed), "no region token in the name")
+        named += 1 if claimed else 0
+        for token in claimed:
+            record("case %s probe sits in %s" % (case, token),
+                   rules.region_ok(token, text, arg, is_point), "NAME_MISMATCH_%s" % token)
     record("every case names a rule the harness implements",
            {r[1] for r in rows} <= set(rules.RULES), str({r[1] for r in rows} - set(rules.RULES)))
     record("every case names a timeline the packet carries",
            {r[2] for r in rows} <= set(os.listdir(TIMELINES)), str({r[2] for r in rows} - set(os.listdir(TIMELINES))))
-    record("the runner measured every case", passed + failed == len(rows) + 2,
-           "measured %d, named %d" % (passed + failed, len(rows) + 2))
+    record("every case was answered and every name carried a region",
+           answered == len(rows) and named == len(rows),
+           "answered %d named %d of %d" % (answered, named, len(rows)))
     if failed:
         print("CHECKS_FAILED n=%d" % failed)
         return 1
