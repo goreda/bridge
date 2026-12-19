@@ -1,0 +1,9 @@
+pin	file	line	anchor	role	note
+c1	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5620	function HDR_STATE.cut_note(A, target, written_delta, now_pos, is_cut)	measurement	the existing note
+c2	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5659	function HDR_STATE.cut_emit(cl, now_pos)	target	the emitter
+c3	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5679	HDR_STATE.apply = function(raw_target)	target	the apply
+c4	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5723	HDR_STATE.adapted_peak = SDR_STATE.sm.settle_ramp(HDR_STATE.adapted_peak, raw_target,	caller	the HDR ramp path
+c5	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5903	HDR_STATE.apply(raw_target)	caller	caller 1
+c6	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5959	HDR_STATE.apply(HDR_STATE.target_nit)	caller	caller 2
+c7	archive/gor/Resources/vendor/mpv/scripts/photon.lua	1141	function SDR_STATE.write_gamma(now)	target	the SDR side
+c8	archive/gor/Resources/vendor/mpv/scripts/photon.lua	1230	g = SDR_STATE.sm.settle_ramp(SDR_STATE.adapted_gamma, target_g, dt_step, r_end - now)	caller	the SDR ramp path
