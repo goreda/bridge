@@ -265,3 +265,10 @@ are not the same card.
 `in2-frame-wall-01` (`packets/dia-20261219-2134/`) takes the wall figure from your own H-1024 return (471.86 s over 1,168
 frames, 404.0 ms per frame) and asks for a real `export.frame.wall_ms` scenario with a 120 ms ceiling, a change in
 the export loop, and a whole-run re-measurement. It states that `frame-step` plus `encode` is not the wall.
+
+## 2026-12-19 21:39 +03 - three cards re-cut: the two withdrawn plan-line cards and the wall card
+
+`in2-render-raster-01-r2`, `in2-grain-scale-01-r2` and `in2-frame-wall-01-r2` (`packets/dia-20261219-2139/`) replace the
+three that carried the owner's real plan line or a session id. The field names are the product's, the values are
+synthetic and the line says so in its own note; the recorded numbers travel as numbers only (1920x1040, 817x443,
+1040/443/1080, 471.86 s over 1,168 frames).
