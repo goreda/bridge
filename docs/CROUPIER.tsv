@@ -9607,3 +9607,12 @@ packets/dia-20261219-1031/1ns-harness-05/TASK.md	goreda/bridge@6a6c8ae4e6518f346
 packets/dia-20261219-1031/1ns-harness-05/files/harness/cases.tsv	goreda/bridge@6a6c8ae4e6518f34630719b96d5839a2d0c6381b	1ns-harness-05	2026-12-19T10:32:19+03:00		
 packets/dia-20261219-1031/1ns-harness-05/files/harness/run_corpus.py	goreda/bridge@6a6c8ae4e6518f34630719b96d5839a2d0c6381b	1ns-harness-05	2026-12-19T10:32:19+03:00		
 packets/dia-20261219-1031/1ns-harness-05/run.sh	goreda/bridge@6a6c8ae4e6518f34630719b96d5839a2d0c6381b	1ns-harness-05	2026-12-19T10:32:19+03:00		
+packets/dia-20261219-1031/in2-facade-parity-01/MANIFEST.tsv	goreda/bridge@cbb318ca705f6b2a74b4e2c4796d0072b4778528	in2-facade-parity-01	2026-12-19T10:32:39+03:00		
+packets/dia-20261219-1031/in2-facade-parity-01/TASK.md	goreda/bridge@cbb318ca705f6b2a74b4e2c4796d0072b4778528	in2-facade-parity-01	2026-12-19T10:32:39+03:00		
+packets/dia-20261219-1031/in2-facade-parity-01/files/parity/inventory.py	goreda/bridge@cbb318ca705f6b2a74b4e2c4796d0072b4778528	in2-facade-parity-01	2026-12-19T10:32:39+03:00		
+packets/dia-20261219-1031/in2-facade-parity-01/files/parity/ledger_check.py	goreda/bridge@cbb318ca705f6b2a74b4e2c4796d0072b4778528	in2-facade-parity-01	2026-12-19T10:32:39+03:00		
+packets/dia-20261219-1031/in2-facade-parity-01/files/parity/mpv-surface-notes.md	goreda/bridge@cbb318ca705f6b2a74b4e2c4796d0072b4778528	in2-facade-parity-01	2026-12-19T10:32:39+03:00		
+packets/dia-20261219-1031/in2-facade-parity-01/files/parity/mpv-surface.tsv	goreda/bridge@cbb318ca705f6b2a74b4e2c4796d0072b4778528	in2-facade-parity-01	2026-12-19T10:32:39+03:00		
+packets/dia-20261219-1031/in2-facade-parity-01/files/parity/run.sh	goreda/bridge@cbb318ca705f6b2a74b4e2c4796d0072b4778528	in2-facade-parity-01	2026-12-19T10:32:39+03:00		
+packets/dia-20261219-1031/in2-facade-parity-01/files/parity/run_corpus.py	goreda/bridge@cbb318ca705f6b2a74b4e2c4796d0072b4778528	in2-facade-parity-01	2026-12-19T10:32:39+03:00		
+packets/dia-20261219-1031/in2-facade-parity-01/run.sh	goreda/bridge@cbb318ca705f6b2a74b4e2c4796d0072b4778528	in2-facade-parity-01	2026-12-19T10:32:39+03:00		
