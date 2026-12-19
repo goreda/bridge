@@ -88,6 +88,16 @@ def main():
     GOR = find_clone("gorav", args.gor_repo, "GOR_REPO")
     INS = find_clone("instinct", args.instinct_repo, "INSTINCT_REPO")
 
+    shallow = False
+    try:
+        shallow = git(BR, "rev-parse", "--is-shallow-repository").strip() == "true"
+    except RuntimeError:
+        pass
+    if shallow:
+        print("SHALLOW clone: history is truncated, so a row's named commit may simply be absent. "
+              "Run `git fetch --unshallow` (or clone without --depth) before trusting the sha counts; "
+              "rows whose commit is missing are counted as unverified, not wrong.")
+
     rows = read_tsv(os.path.join(BR, "docs", "CROUPIER.tsv"))
 
     head = {}
@@ -175,6 +185,9 @@ def main():
             unverified[short] += 1
             continue
         want = res[short].get(spec)
+        if want is None and shallow:
+            unverified[short] += 1
+            continue
         if want is None:
             wrong[short] += 1
             detail.append((path, src, "path not in named commit"))
@@ -212,13 +225,18 @@ def main():
         dspecs.append((card, cand[0], pc))
     dout = batch_check(BR, [f"{pc}:{p}" for _, p, pc in dspecs])
     dwrong = []
+    dunverified = 0
     for card, p, pc in dspecs:
         oid = dout.get(f"{pc}:{p}")
+        if oid is None and shallow:
+            dunverified += 1
+            continue
         if oid is None:
             dwrong.append((card, p, pc, "commit does not carry the path"))
         elif oid != head[p]:
             dwrong.append((card, p, pc, "packet_commit is stale"))
-    print(f"dispatch rows {len(disp)} checked {len(dspecs)} skipped {dskip} wrong {len(dwrong)}")
+    print(f"dispatch rows {len(disp)} checked {len(dspecs)} skipped {dskip} wrong {len(dwrong)}"
+          + (f" unverified {dunverified}" if dunverified else ""))
     for d in dwrong[:20]:
         print("DISPATCH-STALE", *d)
 
