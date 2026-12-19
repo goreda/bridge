@@ -11,23 +11,6 @@ Added by the croupier, 2026-12-19 05:55 +03. `RETURN.md` is the lab's text, file
   and the lane measured 10, so the count needs no reconciliation.
 - Owed by the desk: the `G1321` return receipt for this card.
 
-## Second run, 2026-12-19 06:39 +03: the 0637 packet, filed beside the G1321 return
+## The 0637 run lives in its own directory
 
-This directory now carries two runs of the same card, and they are different packets:
-
-- `RETURN.md` - `G1321` (05:47 +03), the `packets/dia-20261219-0539/1ns-403-r2` cut at `d09aa17d`, 10/10.
-- `RECEIPT.txt`, `green.log`, `red.log` - the run delivered at 06:39 +03 of
-  `packets/dia-20261219-0637/1ns-403-r2` (`RECEIPT.txt` 2171 B `2ea91ee1...`, `green.log` `093aebdb...`,
-  `red.log` `eb9d19f3...`). No G number yet: the page's newest entry at 06:40 is `G1325`, a request.
-
-The 0637 run, in its own numbers: 19 of 19 MANIFEST rows equal byte-for-byte; the patched row is
-`SubtitleSidecarPlan.swift` 10933 B `567dbb44...`; every other module row matches `vendored:gor@052d96f6f7af` with zero
-differences. Green: cold build, 6991 ms, exit 0, 10 PASS, 0 FAIL, `ALL_CHECKS_PASS n=10`. Red on the base `8f387a6b...`:
-exit 1, 11 unique error lines, 6 messages. The receipt itself says the 05:47 10-of-10 was a different packet and does not
-carry over.
-
-Cross-check done here: the 0637 packet's `SubtitleSidecarPlan.swift` hashes to `567dbb44...` at 10933 bytes and its
-MANIFEST has 19 data rows - both agree with the receipt.
-
-Both runs measure the same card and both are filed verbatim. If the desk wants one run per directory, this run's three
-files move to a variant directory on its word; nothing is deleted or renamed here without that word.
+The run delivered at 06:39 +03 measures `packets/dia-20261219-0637/1ns-403-r2` and is filed at `returns/1ns-403-r2-0637/` - `RECEIPT.txt`, `green.log`, `red.log` there, byte for byte. This directory keeps only the earlier return (`RETURN.md`) with its own packet and its own G number, so a count read here belongs to that packet and not to the 0637 cut.
