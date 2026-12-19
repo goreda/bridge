@@ -1,0 +1,4 @@
+{"records": [
+ {"registrationID": 41, "generation": 3, "disposeStatus": 0, "readersDrained": 1, "producerWitnessed": 1, "receiptGeneration": 3, "reclaimed": true},
+ {"registrationID": 42, "generation": 5, "disposeStatus": 0, "readersDrained": 1, "producerWitnessed": 1, "receiptGeneration": 5, "reclaimed": true}
+]}
