@@ -25,32 +25,9 @@ public struct SubtitleCueProducer: Sendable {
     private var sequence: UInt64 = 0
     private var closed = false
     public init(session: UInt64) { self.session = session; output = SubtitleCueOutput(session: session) }
-
-    /// Why the last `sample` was refused. `sample` answers nil for four different reasons and a
-    /// caller cannot tell them apart: a closed producer, a batch from another session, a stale
-    /// generation and a non-finite film time all read the same. `nil` here after a nil batch means
-    /// no cue was due at that time, which is not a refusal.
-    public enum SampleRefusal: Equatable, Sendable {
-        case closed
-        case foreignSession(expected: UInt64, received: UInt64)
-        case staleGeneration(expected: UInt64, received: UInt64)
-        case nonFiniteFilmTime
-    }
-    public private(set) var lastRefusal: SampleRefusal?
-
     public mutating func sample(session: UInt64, generation: UInt64, filmTime: Double,
                                 controller: SubtitleController) -> SubtitleCueBatch? {
-        if closed { lastRefusal = .closed; return nil }
-        guard session == self.session else {
-            lastRefusal = .foreignSession(expected: self.session, received: session)
-            return nil
-        }
-        guard generation == self.generation else {
-            lastRefusal = .staleGeneration(expected: self.generation, received: generation)
-            return nil
-        }
-        guard filmTime.isFinite else { lastRefusal = .nonFiniteFilmTime; return nil }
-        lastRefusal = nil
+        guard !closed, session == self.session, generation == self.generation, filmTime.isFinite else { return nil }
         let events = output.sample(session: session, clock: filmTime, controller: controller)
         guard !events.isEmpty else { return nil }
         return batch(reset: false, events: events)
