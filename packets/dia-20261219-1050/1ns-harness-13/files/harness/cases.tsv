@@ -1,0 +1,13 @@
+case	rule	timeline	pts	expected	spec
+later-start-wins	active	overlap.tsv	3.5	late	Two overlapping cues: the later start is the one on screen
+earlier-is-suppressed	suppressed	overlap.tsv	3.5	early	The earlier cue is named in the suppressed list and nothing else is
+before-the-overlap	active	overlap.tsv	2.0	early	Before the second cue starts, the first one is on screen
+before-the-overlap-no-suppression	suppressed	overlap.tsv	2.0	NONE	With one cue covering the point, nothing is suppressed
+equal-starts-track-order	active	equal.tsv	3.0	track0	Equal starts: the first in track order wins
+equal-starts-suppressed	suppressed	equal.tsv	3.0	track1	Equal starts: the other track's cue is the one suppressed
+three-way-latest-wins	active	three.tsv	6.0	top	Three cues covering one point: the latest start wins
+three-way-suppressed-names-two	suppressed	three.tsv	6.0	base|mid	The suppressed list names exactly the two losers, in track order
+no-cue-at-point	active	overlap.tsv	9.0	NONE	Past every cue, nothing is on screen
+zero-length-not-covering	active	zero.tsv	2.0	NONE	A zero-length cue never covers the read point, even at its own instant
+zero-length-does-not-suppress	suppressed	zero.tsv	2.0	NONE	A zero-length cue suppresses nothing
+never-stacks	stacks	three.tsv	6.0	SINGLE	The answer is one cue, never a merge of the covering ones
