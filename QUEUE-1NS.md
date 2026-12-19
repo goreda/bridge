@@ -2139,3 +2139,29 @@ measured 10, so the count needs no reconciliation on this one - unlike r1, where
 **What is still open on the chain:** `1ns-401-r2` is on the bridge (`packets/dia-20261219-0544/1ns-401-r2`, `ALL_CHECKS_PASS
 n=17`) and the lane had not claimed it at 05:47 - its `G1320` claim covers 403-r2 and 404 only. It is the next card for that
 lane, and the inbox line above tells it so.
+
+## 2026-12-19 05:56 +03 - 1ns-400-r3: cut at main's own byte, and the lane's run on those bytes
+
+The r2 row was unverifiable because its post-image came from a base no clone holds. The live byte is now measured and on the
+bridge: `snapshots/main-bytes/gorav-7a3532387-extra/Sources/GorAVSubtitles/SubtitleCueDelivery.swift`, 4,949 B, sha256
+`8f8d3906`, blob `0ac2e7908`, at gorav `7a3532387` - and that is **r1's own base**, so the change sits on main's bytes with no
+merge at all. The earlier `live_sha256 c6eb6c2b` in `apply.tsv` was wrong about the live file; this row records the measurement.
+
+| Card | State | Subject | Packet | Return | One command | Expected |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1ns-400-r3 | `run-proven`, lane host | cue-sample refusals named: closed, foreign session, stale generation, non-finite film time | `packets/dia-20261219-0554/1ns-400-r3/TASK.md` (bytes identical to `packets/dia-20261219-0413/1ns-400`) | `returns/1ns-400-r3/` | `sh run.sh` (or `cd files && swift run run`) | `ALL_CHECKS_PASS n=11` |
+
+**The run, as the lane measured it on its own host (Swift 6.0.3):** 19 of 19 files arrived and matched `MANIFEST.tsv` by
+sha256; `sh run.sh` compiled in 5.42 s, printed 11 PASS and `ALL_CHECKS_PASS n=11`, exit 0.
+
+**The red arm is red for the right reason:** the same test against the base file (`8f8d3906`) exits 1 with
+`no member 'lastRefusal'` three times and `cannot infer contextual base ... 'closed'`. The green therefore comes from the
+change and not from a checker that cannot fail.
+
+**What the pair is, in shas:** base `8f8d3906` (main's own file, on the bridge), post `402736ee` (the packet's own bytes,
+MANIFEST 19 rows, 0 mismatches). Both ends are on the bridge, so the pair is reproducible without any work directory. The
+card's stated `9` was wrong; the checker prints 11.
+
+**What is still owed on this row, named rather than implied:** the area test targets and the Mac compile. The run above is the
+card's own acceptance test on the lane's Linux host; `landed` still needs the Mac compile receipt for `402736ee` at the gorav
+main head that carries it.

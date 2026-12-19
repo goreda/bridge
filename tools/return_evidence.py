@@ -62,8 +62,13 @@ PROSE_PASS = re.compile(r"ALL_CHECKS_PASS\s+n=(\d+)")
 PROSE_FAILED = re.compile(r"(?:ALL_)?CHECKS_FAILED\s+n=(\d+)")
 PROSE_CLOCK = re.compile(r"\b\d{2}:\d{2}(?::\d{2})?\b")
 PROSE_COMMAND = re.compile(
-    r"\b(run\.sh|swift\s+run|swift\s+build|swift\s+test|swiftc|xcodebuild|launcher|runner)\b", re.I)
+    r"\b(run\.sh|swift\s+run|swift\s+build|swift\s+test|swiftc|xcodebuild)\b", re.I)
 PROSE_INHERITED = re.compile(r"\binherited\b", re.I)
+PROSE_EXPECTED = re.compile(r"\bexpected\b|the test prints|the card says", re.I)
+# A line that reports the desk's own run is not the lab's run: `1ns-219`'s README carries
+# "REVISION 2 (desk run 2026-12-11 00:45, 30 PASS 3 FAIL rc=1)" and counting it would claim a card
+# on the desk's measurement. Same rule the gate already applies to `inherited`.
+PROSE_DESK_RUN = re.compile(r"\bdesk run\b|\bdesk-measured\b|\bthe desk measured\b|desk's run", re.I)
 PROSE_BACKTICK = re.compile(r"`([^`]{1,140})`")
 
 DESK_FILES = re.compile(r"^(DESK-|FILING-NOTE|ANSWER-)")
@@ -155,7 +160,13 @@ def line_names(line, card):
 
 
 def prose_lines(d):
-    """(file, line) for every line a lab wrote, desk commentary excluded."""
+    """(file, line, the file's toolchain) for every line a lab wrote, desk commentary excluded.
+
+    The toolchain is read from the whole file, not from the same line: the 1ns lane states it once
+    in a return's preamble ("Both exact standalone post cuts EXECUTED ... on Swift 6.0.3, Linux
+    x86_64") and then one result line per card. Requiring both on one line missed those returns -
+    1ns-403-r2 and 1ns-404 read `-` while carrying their own exit codes.
+    """
     for dirpath, _, files in os.walk(d):
         for fn in sorted(files):
             if not fn.endswith(PROSE_SUFFIXES) or DESK_FILES.match(fn):
@@ -164,8 +175,10 @@ def prose_lines(d):
                 text = open(os.path.join(dirpath, fn), encoding="utf-8", errors="replace").read()
             except OSError:
                 continue
+            t = PROSE_TOOLCHAIN.search(text)
+            toolchain = f"{t.group(1)} {t.group(2)}" if t else None
             for line in text.splitlines():
-                yield fn, line
+                yield fn, line, toolchain
 
 
 def read_plain(d, card=None):
@@ -175,18 +188,24 @@ def read_plain(d, card=None):
     belongs to the card whose line carries it, not to the directory.
     """
     rec = _empty()
-    for fn, line in prose_lines(d):
-        if PROSE_INHERITED.search(line):
+    for fn, line, file_toolchain in prose_lines(d):
+        if (PROSE_INHERITED.search(line) or PROSE_EXPECTED.search(line)
+                or PROSE_DESK_RUN.search(line)):
             continue
         if card is not None and not line_names(line, card):
             continue
         t = PROSE_TOOLCHAIN.search(line)
-        if not t:
+        toolchain = f"{t.group(1)} {t.group(2)}" if t else file_toolchain
+        if not toolchain:
             continue
         p, f = PROSE_PASS.search(line), PROSE_FAILED.search(line)
         e = PROSE_EXIT.search(line) or PROSE_RC.search(line)
         if not (p or f or e):
             continue
+        # A run names what was run or when: a real command (swift build/run/test, swiftc,
+        # xcodebuild, run.sh) or a clock. The bare words "runner" and "launcher" are not enough on
+        # their own - "a zero-check green exits 1 by the runner's own guard" is a rule about the
+        # runner, and counting it would claim a card on a sentence.
         if not (PROSE_CLOCK.search(line) or PROSE_COMMAND.search(line)):
             continue
         if p:
@@ -199,7 +218,7 @@ def read_plain(d, card=None):
             bt = PROSE_BACKTICK.search(line)
             tok = PROSE_COMMAND.search(line)
             rec["form"], rec["source"] = "plain-text", fn
-            rec["toolchain"] = f"{t.group(1)} {t.group(2)}"
+            rec["toolchain"] = toolchain
             rec["command"] = (bt.group(1).strip() if bt
                               else tok.group(0).strip() if tok else None)
             rec["line"] = line.strip()[:300]
