@@ -1,0 +1,4 @@
+# two spans on the synthetic square: one along an edge, one cutting the (0,0) corner
+# columns: glyph	contour_index	x1	y1	x2	y2
+edge	0	0.0	0.0	40.0	0.0
+corner	0	0.0	10.0	10.0	0.0
