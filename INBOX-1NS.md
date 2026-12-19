@@ -1015,3 +1015,10 @@ Packets: `packets/dia-20261219-2128/`.
 `1ns-kni-span-census-01` counts the spans in the 62 glyph set (460 in total, 4 to 12 per glyph, all curves) and
 `1ns-kni-dump-parity-01` compares two fit dumps of the same glyph line for line, including the case where a span
 is missing. Both are synthetic, both ship their own harness, both run their own red arm first.
+
+## 2026-12-19 21:33 +03 - two more measurement cards: the ring tolerance sweep and the census order check
+
+`1ns-kni-ring-tolerance-01` sweeps the two-scale comparison at 0.0001, 0.001, 0.1 and 0.5 px on the shipped ring
+and on a ring with one point moved 1 px, and asks you for the boundary you would set. `1ns-kni-census-order-01`
+runs the span census on the 62 glyph set and on the same set shuffled, and asks whether the counts move with the
+order. Both synthetic, both with their own harness and red arm.
