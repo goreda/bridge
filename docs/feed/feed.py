@@ -1540,6 +1540,26 @@ def minutes_since(ts_text):
     return None
 
 
+def manifest_names_sha(card, sha):
+    """True when a packet on the bridge carries a file whose sha256 is `sha`.
+
+    A card cut as a packet and run by the lane keeps its bytes on the bridge in the packet, not
+    in docs/feed/artifacts/: that dir is for cards whose post-image was merged here. Either way
+    the claim is checkable, which is what the land link needs.
+    """
+    if not sha:
+        return False
+    for batch in bridge_packets().get(card, set()):
+        man = os.path.join(ROOT, "packets", batch, card, "MANIFEST.tsv")
+        if not os.path.isfile(man):
+            continue
+        for line in open(man, encoding="utf-8").read().split("\n")[1:]:
+            parts = line.split("\t")
+            if len(parts) >= 3 and parts[2] == sha:
+                return True
+    return False
+
+
 def stalls(args, stats, round_no, label):
     pool = read_tsv(POOL, POOL_COLS)
     rows = read_tsv(RETURNS, RETURN_COLS)
@@ -1556,6 +1576,28 @@ def stalls(args, stats, round_no, label):
                           f"{r.get('stuck') or '?'} - {r.get('note', '')[:120]}",
                           "the link the card names is the next action: apply.py carries it one "
                           "step or writes the reason it cannot"))
+    # A tested row whose bytes are nowhere on the bridge is a stall at `land`, not a card
+    # waiting: 1ns-400-r2 claimed e0b01053 from a work dir under /tmp and no reader could
+    # reproduce it, so the Mac receipt had nothing to compile. The artifact is part of the claim.
+    for r in read_tsv(os.path.join(FEED, "apply.tsv"), APPLY_COLS):
+        if r.get("state") not in ("tested", "landed", "delivered"):
+            continue
+        post_sha = r.get("post_sha256") or ""
+        d = os.path.join(FEED, "artifacts", r["card"])
+        post = os.path.join(d, "post.swift")
+        if os.path.isfile(post):
+            if sha256_file(post) != post_sha:
+                found.append(("land", r["card"],
+                              f"artifact post.swift does not hash to the row's {post_sha[:12]}",
+                              "apply.py verify <card> names the byte that moved; re-apply the card"))
+            continue
+        if manifest_names_sha(r["card"], post_sha):
+            continue
+        found.append(("land", r["card"],
+                      f"state {r['state']} but {post_sha[:12]} is neither under "
+                      f"docs/feed/artifacts/{r['card']}/ nor named by a packet on the bridge",
+                      "re-cut the card so its bytes land in the packet or the artifact dir; "
+                      "the old row is a run, not an artifact"))
     for lab in LABS:
         s = stats[lab]
         if s["pool"] < POOL_FLOOR[lab]:
