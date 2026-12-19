@@ -54,7 +54,7 @@ It prints the self-check line, the TSV, the summary block and the control line. 
 SELFTEST_OK checks=8 cases=1
 SUMMARY shapes=4 arcs=27 arcs_ge4=15 degenerate_chord0=2
 SUMMARY quantiles p50=0.1667 p90=101.6651 p99=103.6720 max=103.9415
-SUMMARY above_1px=3 above_2px=3 above_2px_and_chord_gt_8=3
+SUMMARY above_tolerance_0p25px=7 above_1px=3 above_2px=3 above_2px_and_chord_gt_8=3
 CONTROL_OK disc arcs=2 bow=101.14 r=102.40
 ```
 
@@ -72,6 +72,18 @@ zero has no perpendicular direction, so their bow is printed `n/a` and they are 
 than given a substitute number. That is the card's third acceptance clause, applied.
 
 These are the desk's numbers and they are claims to check, not a threshold. If yours differ, print yours.
+
+## Two additions, 2026-12-19 14:50 +03, from the lab's return
+
+Both are the desk's, both are add-only, and `CARD.md` is untouched.
+
+1. **The summary now counts the arcs above the capture tolerance.** The card asks how much of the bow
+   sits above the capture tolerance, and the first cut of this packet counted only 1.0 and 2.0 px. The
+   line now reads `above_tolerance_0p25px=7` beside them. On the shipped bytes the lab measured the same
+   seven, so the number is in the packet and not only in its return.
+2. **The red arm asserts the reason, not just a failure.** It used to accept any non-zero exit from the
+   mutated run, which does not tell a caught control from a crash. `run.sh` now requires the line
+   `CONTROL_FAILED disc arcs=` from that run, and fails if the mutation failed for any other reason.
 
 ## The red arm
 
