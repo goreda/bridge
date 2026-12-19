@@ -9967,3 +9967,15 @@ packets/dia-20261219-1514/1ns-span-deviation-audit-01/files/dev/record/liberatio
 packets/dia-20261219-1514/1ns-span-deviation-audit-01/files/dev/record/liberation-sans-2.1.5-span-pairs.tsv	goreda/bridge@886a2b514d73927b457e831db064b3c11ee1eb0c	1ns-span-deviation-audit-01	2026-12-19T15:14:59+03:00		
 packets/dia-20261219-1514/1ns-span-deviation-audit-01/files/dev/record/superseded-unsampled-contours.tsv	goreda/bridge@886a2b514d73927b457e831db064b3c11ee1eb0c	1ns-span-deviation-audit-01	2026-12-19T15:14:59+03:00		
 packets/dia-20261219-1514/1ns-span-deviation-audit-01/run.sh	goreda/bridge@886a2b514d73927b457e831db064b3c11ee1eb0c	1ns-span-deviation-audit-01	2026-12-19T15:14:59+03:00		
+packets/dia-20261219-1515/in2-span-deviation-02/MANIFEST.tsv	goreda/bridge@a211525518155c667dc0ce09c080548bbec59a61	in2-span-deviation-02	2026-12-19T15:15:50+03:00		
+packets/dia-20261219-1515/in2-span-deviation-02/TASK.md	goreda/bridge@a211525518155c667dc0ce09c080548bbec59a61	in2-span-deviation-02	2026-12-19T15:15:50+03:00		
+packets/dia-20261219-1515/in2-span-deviation-02/files/dev/deviation.py	goreda/bridge@a211525518155c667dc0ce09c080548bbec59a61	in2-span-deviation-02	2026-12-19T15:15:50+03:00		
+packets/dia-20261219-1515/in2-span-deviation-02/files/dev/fixtures/circle-contour.tsv	goreda/bridge@a211525518155c667dc0ce09c080548bbec59a61	in2-span-deviation-02	2026-12-19T15:15:50+03:00		
+packets/dia-20261219-1515/in2-span-deviation-02/files/dev/fixtures/square-contour.tsv	goreda/bridge@a211525518155c667dc0ce09c080548bbec59a61	in2-span-deviation-02	2026-12-19T15:15:50+03:00		
+packets/dia-20261219-1515/in2-span-deviation-02/files/dev/fixtures/square-spans.tsv	goreda/bridge@a211525518155c667dc0ce09c080548bbec59a61	in2-span-deviation-02	2026-12-19T15:15:50+03:00		
+packets/dia-20261219-1515/in2-span-deviation-02/files/dev/record/SOURCE-LICENSE.txt	goreda/bridge@a211525518155c667dc0ce09c080548bbec59a61	in2-span-deviation-02	2026-12-19T15:15:50+03:00		
+packets/dia-20261219-1515/in2-span-deviation-02/files/dev/record/SOURCE.tsv	goreda/bridge@a211525518155c667dc0ce09c080548bbec59a61	in2-span-deviation-02	2026-12-19T15:15:50+03:00		
+packets/dia-20261219-1515/in2-span-deviation-02/files/dev/record/liberation-sans-bold-2.1.5-contours.tsv	goreda/bridge@a211525518155c667dc0ce09c080548bbec59a61	in2-span-deviation-02	2026-12-19T15:15:50+03:00		
+packets/dia-20261219-1515/in2-span-deviation-02/files/dev/record/liberation-sans-bold-2.1.5-span-pairs.tsv	goreda/bridge@a211525518155c667dc0ce09c080548bbec59a61	in2-span-deviation-02	2026-12-19T15:15:50+03:00		
+packets/dia-20261219-1515/in2-span-deviation-02/files/dev/record/superseded-unsampled-contours.tsv	goreda/bridge@a211525518155c667dc0ce09c080548bbec59a61	in2-span-deviation-02	2026-12-19T15:15:50+03:00		
+packets/dia-20261219-1515/in2-span-deviation-02/run.sh	goreda/bridge@a211525518155c667dc0ce09c080548bbec59a61	in2-span-deviation-02	2026-12-19T15:15:50+03:00		
