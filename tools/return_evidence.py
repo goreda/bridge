@@ -67,6 +67,7 @@ PROSE_INHERITED = re.compile(r"\binherited\b", re.I)
 PROSE_BACKTICK = re.compile(r"`([^`]{1,140})`")
 
 DESK_FILES = re.compile(r"^(DESK-|FILING-NOTE|ANSWER-)")
+COMBINED = re.compile(r"^(1ns|in2)-(\d+(?:-\d+)+)$")
 PROSE_SUFFIXES = (".md", ".txt", ".log")
 
 
@@ -130,6 +131,29 @@ def read_key_lines(d):
     return rec
 
 
+def member_cards(rid):
+    """`1ns-330-331-332` is three cards' return filed under one directory name.
+
+    A return that covers several cards names each one at the start of its own line, so the
+    members are read from the id and each member's evidence from the line that names it.
+    """
+    m = COMBINED.match(rid or "")
+    if not m:
+        return []
+    series = m.group(1)
+    nums = [n for n in m.group(2).split("-") if n]
+    if len(nums) < 2:
+        return []
+    return [f"{series}-{n}" for n in nums]
+
+
+def line_names(line, card):
+    s = line.lstrip()
+    if not s.startswith(card):
+        return False
+    return len(s) == len(card) or not s[len(card)].isdigit()
+
+
 def prose_lines(d):
     """(file, line) for every line a lab wrote, desk commentary excluded."""
     for dirpath, _, files in os.walk(d):
@@ -144,11 +168,17 @@ def prose_lines(d):
                 yield fn, line
 
 
-def read_plain(d):
-    """A run record in prose: toolchain, command and result on one line."""
+def read_plain(d, card=None):
+    """A run record in prose: toolchain, command and result on one line.
+
+    With `card`, only the lines that name that card are read: a combined return's evidence
+    belongs to the card whose line carries it, not to the directory.
+    """
     rec = _empty()
     for fn, line in prose_lines(d):
         if PROSE_INHERITED.search(line):
+            continue
+        if card is not None and not line_names(line, card):
             continue
         t = PROSE_TOOLCHAIN.search(line)
         if not t:
@@ -186,6 +216,20 @@ def read(d):
     if rec is not None:
         return rec
     return read_plain(d)
+
+
+def read_card(d, card):
+    """One card's record inside a combined return directory."""
+    if not os.path.isdir(d):
+        rec = _empty()
+        rec["why"] = "no return directory"
+        return rec
+    if (Path(d) / "EVIDENCE.md").is_file():
+        rec = _empty()
+        rec["why"] = ("combined return carries one EVIDENCE.md for the whole directory; "
+                      "it cannot be attributed to one card")
+        return rec
+    return read_plain(d, card=card)
 
 
 def check_files(d, rec):
