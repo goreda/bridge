@@ -13,8 +13,9 @@ basis, named.
 
 `files/plan.json`, the `stage=plan` line from the rig's sample fixture, carrying:
 
-    grain: Optional(gor.PhotonLookRaster.Grain(sourceH: Optional(1040.0), outputH: Optional(443.0),
-    effectiveH: Optional(1080.0), serial: Optional(82.0), docGen: Optional(1.0)))
+    {"kind":"export-lifecycle","stage":"plan"}
+    {"detail":"grain: Optional(gor.PhotonLookRaster.Grain(sourceH: Optional(1040.0), outputH: Optional(443.0),
+    effectiveH: Optional(1080.0)))"}
 
 ## How this differs from `in2-render-raster-01`
 
