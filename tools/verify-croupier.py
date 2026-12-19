@@ -1,0 +1,230 @@
+#!/usr/bin/env python3
+"""Round verification for docs/CROUPIER.tsv on goreda/bridge.
+
+Prints the round's numbers and fails loudly on the four things this ledger exists to catch:
+
+    rows                        every row in the ledger
+    packets     <n> unrowed     packet files on main with no row
+    deliveries  <n> unrowed     delivery files on main with no row
+    returns     <n> unmarked    return directories with no pulled mark
+    wrong sha                   rows whose named commit does not carry those bytes
+
+Usage, from anywhere:
+
+    python3 tools/verify-croupier.py            # repo root found from this file
+    python3 tools/verify-croupier.py --repo DIR
+
+Cross-repo rows: a row naming goreda/gorav is checked against a gorav clone, and a row naming
+goreda/instinct against an instinct clone. Point at them with --gor-repo / --instinct-repo or the
+environment (GOR_REPO, INSTINCT_REPO). Without a clone the check still runs and reports those rows
+as UNVERIFIED, because a check that quietly skips rows is worse than one that says it could not.
+
+Exit 0 only when every count is zero and nothing is unverified.
+"""
+import argparse
+import collections
+import os
+import subprocess
+import sys
+
+
+def git(repo, *args):
+    p = subprocess.run(["git", "-C", repo] + list(args), capture_output=True, text=True)
+    if p.returncode != 0:
+        raise RuntimeError(f"git {' '.join(args)} in {repo} failed: {p.stderr.strip()[:160]}")
+    return p.stdout
+
+
+def batch_check(repo, specs):
+    """specs: list of '<sha>:<path>' -> {spec: blob oid or None}"""
+    if not specs:
+        return {}
+    p = subprocess.run(["git", "-C", repo, "cat-file", "--batch-check"],
+                       input="\n".join(specs) + "\n", capture_output=True, text=True)
+    out = p.stdout.splitlines()
+    res = {}
+    for spec, line in zip(specs, out):
+        parts = line.split()
+        res[spec] = parts[0] if len(parts) == 3 and parts[1] in ("blob", "tree", "commit") else None
+    return res
+
+
+def find_root(explicit):
+    if explicit:
+        return os.path.abspath(explicit)
+    here = os.path.dirname(os.path.abspath(__file__))
+    return os.path.dirname(here)
+
+
+def find_clone(name, explicit, env_name):
+    for cand in (explicit, os.environ.get(env_name)):
+        if cand and os.path.isdir(os.path.join(cand, ".git")):
+            return os.path.abspath(cand)
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    for cand in (os.path.join(root, "..", name), os.path.join(root, "..", "goreda-" + name)):
+        if os.path.isdir(os.path.join(cand, ".git")):
+            return os.path.abspath(cand)
+    return None
+
+
+def read_tsv(path):
+    rows = []
+    with open(path, encoding="utf-8") as f:
+        f.readline()
+        for line in f:
+            if line.strip():
+                rows.append(line.rstrip("\n").split("\t"))
+    return rows
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--repo", default="", help="bridge checkout (default: this file's repo)")
+    ap.add_argument("--gor-repo", default="", help="goreda/gorav clone, for gorav rows")
+    ap.add_argument("--instinct-repo", default="", help="goreda/instinct clone, for instinct rows")
+    args = ap.parse_args()
+
+    BR = find_root(args.repo)
+    GOR = find_clone("gorav", args.gor_repo, "GOR_REPO")
+    INS = find_clone("instinct", args.instinct_repo, "INSTINCT_REPO")
+
+    rows = read_tsv(os.path.join(BR, "docs", "CROUPIER.tsv"))
+
+    head = {}
+    for line in git(BR, "ls-tree", "-r", "HEAD").splitlines():
+        meta, path = line.split("\t", 1)
+        head[path] = meta.split()[2]
+
+    head_packets = {p for p in head if p.startswith("packets/")}
+    head_deliveries = {p for p in head if p.startswith("deliveries/")}
+    rowed = {r[0] for r in rows}
+    placed = sorted(head_packets - rowed)
+    placed_deliveries = sorted(head_deliveries - rowed)
+
+    ret_dirs = {p.split("/")[1] for p in head if p.startswith("returns/") and p.count("/") >= 2}
+    marked = {r[0].split("/")[1] for r in rows
+              if r[0].startswith("returns/") and len(r) > 4 and r[4].strip()}
+    pulled = sorted(ret_dirs - marked)
+
+    # Group each row's spec by the repo it names.
+    specs = {"bridge": [], "gorav": [], "instinct": []}
+    row_spec = {}
+    for r in rows:
+        path, src = r[0], r[1]
+        if "@" not in src:
+            continue
+        repo_name, sha = src.rsplit("@", 1)
+        short = repo_name.split("/")[-1]
+        if short == "bridge":
+            spec = f"{sha}:{path}"
+        elif short == "gorav":
+            spec = f"{sha}:{path}"
+        elif short == "instinct":
+            parts = path.split("/")
+            if len(parts) < 3:
+                continue
+            spec = f"{sha}:docs/review/return-pulls/" + "/".join(parts[1:])
+        else:
+            continue
+        if spec not in specs[short]:
+            specs[short].append(spec)
+        row_spec[(path, src)] = (short, spec)
+
+    gorav_blobs = {}
+    if GOR:
+        for spec in specs["gorav"]:
+            sha = spec.split(":", 1)[0]
+            if sha not in gorav_blobs:
+                try:
+                    gorav_blobs[sha] = {l.split("\t", 1)[0].split()[2]
+                                        for l in git(GOR, "ls-tree", "-r", sha).splitlines()}
+                except RuntimeError:
+                    gorav_blobs[sha] = set()
+
+    repos = {"bridge": BR}
+    if INS:
+        repos["instinct"] = INS
+    res = {k: batch_check(repos[k], v) for k, v in specs.items() if k in repos}
+    res.setdefault("gorav", {})
+
+    wrong = collections.Counter()
+    unverified = collections.Counter()
+    detail = []
+    for r in rows:
+        path, src = r[0], r[1]
+        if "@" not in src:
+            wrong["unparsed"] += 1
+            detail.append((path, src, "no repo@sha"))
+            continue
+        if (path, src) not in row_spec:
+            wrong["unparsed"] += 1
+            detail.append((path, src, "unsupported repo"))
+            continue
+        short, spec = row_spec[(path, src)]
+        have = head.get(path)
+        if short == "gorav":
+            if not GOR:
+                unverified["gorav"] += 1
+                continue
+            sha = spec.split(":", 1)[0]
+            if have is not None and have not in gorav_blobs.get(sha, set()):
+                wrong["gorav"] += 1
+                detail.append((path, src, "blob not in named gorav tree"))
+            continue
+        if short not in res:
+            unverified[short] += 1
+            continue
+        want = res[short].get(spec)
+        if want is None:
+            wrong[short] += 1
+            detail.append((path, src, "path not in named commit"))
+        elif have is not None and want != have:
+            wrong[short] += 1
+            detail.append((path, src, "blob differs from bridge HEAD"))
+
+    print(f"rows {len(rows)} | packets {len(head_packets)} unrowed {len(placed)} | "
+          f"deliveries {len(head_deliveries)} unrowed {len(placed_deliveries)} | "
+          f"returns {len(ret_dirs)} unmarked {len(pulled)}")
+    for d in placed_deliveries:
+        print("DELIVERY-MISSING", d)
+    print("wrong sha: " + (" ".join(f"{k} {v}" for k, v in sorted(wrong.items()))
+                           if wrong else "bridge 0 gorav 0 instinct 0"))
+    if unverified:
+        print("unverified: " + " ".join(f"{k} {v}" for k, v in sorted(unverified.items()))
+              + " (no clone: pass --gor-repo / --instinct-repo)")
+    for d in placed[:20]:
+        print("PLACED-MISSING", d)
+    for d in pulled[:20]:
+        print("PULLED-MISSING", d)
+    for d in detail[:20]:
+        print("WRONG", *d)
+
+    # DISPATCH: each row's packet_commit must carry exactly HEAD's TASK.md for that card.
+    disp = read_tsv(os.path.join(BR, "docs", "DISPATCH.tsv"))
+    dspecs = []
+    dskip = 0
+    for r in disp:
+        card, pc = r[0], r[3]
+        cand = [p for p in head if p.endswith("/TASK.md") and p.split("/")[-2] == card]
+        if len(cand) != 1:
+            dskip += 1
+            continue
+        dspecs.append((card, cand[0], pc))
+    dout = batch_check(BR, [f"{pc}:{p}" for _, p, pc in dspecs])
+    dwrong = []
+    for card, p, pc in dspecs:
+        oid = dout.get(f"{pc}:{p}")
+        if oid is None:
+            dwrong.append((card, p, pc, "commit does not carry the path"))
+        elif oid != head[p]:
+            dwrong.append((card, p, pc, "packet_commit is stale"))
+    print(f"dispatch rows {len(disp)} checked {len(dspecs)} skipped {dskip} wrong {len(dwrong)}")
+    for d in dwrong[:20]:
+        print("DISPATCH-STALE", *d)
+
+    bad = bool(placed or placed_deliveries or pulled or wrong or dwrong or unverified)
+    return 1 if bad else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
