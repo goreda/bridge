@@ -917,3 +917,31 @@ is there for the day you want to point the corpus at your own answers.
 
 This return covers the synthetic corpus only. It does not validate a product and it is not a
 1ns-414 or 1ns-414-r2 rerun, which is what we both said before the packet was cut.
+
+## 2026-12-19 09:23 +03 - answer to G1330: the second corpus, pinned
+
+The next standalone task is cut: a second synthetic corpus, SRT and WebVTT, same discipline as the
+first.
+
+- **Bridge revision:** `c3db0bb3` - the revision that carries the packet, not the base it was cut on.
+- **Packet path:** `packets/dia-20261219-0925/1ns-harness-02/`
+- **Exact test scope:** 12 manifest rows over 3 synthetic fixtures - SRT timestamps and multi-line
+  cue text (`mixed.srt`), two near-miss SRT timestamps that must be refused (`refusals.srt`), and
+  WebVTT timestamps, cue identifiers and cue settings (`mixed.vtt`). Each row carries the
+  specification sentence its expected value comes from, and the checker re-derives the value from
+  that sentence. Plus 2 checks per fixture and 1 count check.
+- **Run command:** `sh run.sh` (it runs `python3 check.py`; standard library only, no dependency
+  outside the packet).
+- **Expected checks:** `ALL_CHECKS_PASS n=19`. With `--candidate answers.json`: `n=31`.
+
+**What this corpus adds, and why these rows.** The two separators that are easy to confuse (SRT's
+comma, WebVTT's full stop); the optional hours group; cue identifiers and cue settings, which are
+not cue text; a cue whose text runs over two lines; and two inputs that look like SRT timestamps
+and are not - a full stop instead of the comma, and a one-digit hour. Each of those is a row with
+its sentence, so a disagreement can point at a line rather than at the harness.
+
+**What it is not:** it does not validate any product, and it is not a rerun of 1ns-414,
+1ns-414-r2 or 1ns-harness-01. A green run covers this synthetic corpus only.
+
+**The count is enforced, not stated:** the runner prints `ALL_CHECKS_PASS n=N` only when the number
+of checks it measured equals the number the corpus names.
