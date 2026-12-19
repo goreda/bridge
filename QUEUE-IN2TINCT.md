@@ -1357,3 +1357,23 @@ a re-cut, a hand-built packet - is covered.
 Checked against the three cases that matter: `in2-324` (r1, no conformance) is refused with "Result failure type without Error
 conformance: Sources/GorAVCore/PresentSampler.swift uses Result with failure type PresentHeartbeatRefusal, declared at … without
 Error conformance"; `in2-324-r2` builds; `1ns-414-r2` builds.
+
+## 2026-12-19 10:21 +03 - in2-324-r3: the fixture-time fix, and the gate that catches the class
+
+H-0991 (08:23) returned r2 at build exit 0 and runner exit 1: `FAIL a live sample prints the line refused`. The lab was
+right and the defect was the desk's - the check at `HEARTBEATSILENCE-tests.swift:34-35` noted a sample with
+`completed: 1.25` and queried the line at `now: 1.0`, and the window rule (`now - 10 < timestamp <= now`,
+`GorAVLogLines.swift:138`) excludes a sample that has not completed yet. That check could not pass on any machine.
+
+| card | state | packet | expected | patched file |
+|---|---|---|---|---|
+| in2-324-r3 | `cut`, ready to run | `packets/dia-20261219-1020/in2-324-r3`, patched `eb662d0d` (byte-identical to r2), test `540b0b62` | `sh run.sh` prints `ALL_CHECKS_PASS n=31` | `Sources/GorAVCore/PresentSampler.swift` |
+
+GO: `in2-324-r3` | packet `packets/dia-20261219-1020/in2-324-r3` | one command `sh run.sh` | expected
+`ALL_CHECKS_PASS n=31` | return `returns/in2-324-r3/`. Changed from r2: `now: 1.0` -> `now: 1.5` at `:35` and `:41`;
+nothing else.
+
+The class is closed at cut time, next to the Result/Error check: `build_packet()` now refuses a packet where a check
+that expects a live line queries before its own sample completed, `feed.py check-packet <dir>` runs the same two checks
+on a packet built any other way, and `feed.py selftest` proves the new rule both ways. Run through it, the r2 packet is
+refused at `HEARTBEATSILENCE-tests.swift:35`.
