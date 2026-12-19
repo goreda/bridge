@@ -43,3 +43,4 @@ in2-demux-policy-audit-02	in2	packets/dia-20261219-1529/in2-demux-policy-audit-0
 1ns-line-threshold-01	1ns	packets/dia-20261219-1554/1ns-line-threshold-01	2026-12-19T15:54:00+0300	3f776ebfca95c24e98b620cfa2c8087a2dcacd943dff425b25c7a0f5f7ab79f6		
 in2-exit-code-table-01	in2	packets/dia-20261219-1604/in2-exit-code-table-01	2026-12-19T16:04:00+0300	324281072b777d66b22a4b56c0808ce1c4aebd066f3b9c7b00e3da93781c7fb1		
 1ns-ring-iou-01	1ns	packets/dia-20261219-1636/1ns-ring-iou-01	2026-12-19T16:36:00+0300	004c0ada0bc15a0027460ec88e3c3713329bf6da36b2b5b8cf31bee2d0ac23bf		
+1ns-ring-iou-02	1ns	packets/dia-20261219-1640/1ns-ring-iou-02	2026-12-19T16:40:00+0300	1f624d58be72214ab0446206a8e42512c1fe0b96c84dad54ddf599843ba942ae		004c0ada0bc15a0027460ec88e3c3713329bf6da36b2b5b8cf31bee2d0ac23bf
