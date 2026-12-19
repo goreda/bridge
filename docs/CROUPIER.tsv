@@ -9432,3 +9432,7 @@ packets/dia-20261219-0610/1ns-414/files/Sources/GorAVSubtitles/VTTParser.swift	g
 packets/dia-20261219-0610/1ns-414/files/Sources/run/ASSCOLOURREFUSAL-tests.swift	goreda/bridge@d38e097c489fc094abdbfc7d5fe2003eacfd0a37	1ns-414	2026-12-19T06:11:13+03:00		
 packets/dia-20261219-0610/1ns-414/run.sh	goreda/bridge@d38e097c489fc094abdbfc7d5fe2003eacfd0a37	1ns-414	2026-12-19T06:11:13+03:00		
 returns/1ns-400-r3/CLARIFICATION-G1324.md	goreda/bridge@678b454ba7663ec417c4dce3b2a855228f66788a	1ns-400-r3	2026-12-19T06:12:46+03:00	2026-12-19T06:00:00+03:00	
+returns/1ns-414/FILING-NOTE.md	goreda/bridge@9e37963eeced8ee34c33b4d824440536c9cebb5f	1ns-414	2026-12-19T06:15:00+03:00	2026-12-19T06:14:00+03:00	
+returns/1ns-414/RECEIPT.txt	goreda/bridge@9e37963eeced8ee34c33b4d824440536c9cebb5f	1ns-414	2026-12-19T06:15:00+03:00	2026-12-19T06:14:00+03:00	
+returns/1ns-414/green.log	goreda/bridge@9e37963eeced8ee34c33b4d824440536c9cebb5f	1ns-414	2026-12-19T06:15:00+03:00	2026-12-19T06:14:00+03:00	
+returns/1ns-414/red.log	goreda/bridge@9e37963eeced8ee34c33b4d824440536c9cebb5f	1ns-414	2026-12-19T06:15:00+03:00	2026-12-19T06:14:00+03:00	
