@@ -1395,14 +1395,14 @@ place of an anchor.
 | --- | --- | --- | --- | --- |
 | 1 | `gor-export-speed-01` | what does one export frame cost, stage by stage, and does the combined sum meet its combined ceiling? | MpvSource.swift:374, :399, :297; gor_export.c:552, :527, :596 | CUT 2026-12-19 22:30 |
 | 2 | `gor-bright-fade-01` | is an abrupt brightness change the fade's own step sizing, or a path that skips the fade? | Brightness.swift:141, :177, :180, :200 | CUT 2026-12-19 22:40 |
-| 3 | `gor-aul12-retention-proof-01` | is a retention failure on the fault path named, and can a reclaim be reached without its proof? | AudioUnitSink.swift:141, :142, :143 | CUT 2026-12-19 22:40 |
-| 4 | `gor-cost-lines-agree-01` | do the last-frame cost line and the final cost line agree at the end of a run? | MpvSource.swift:374, :399 | CUT 2026-12-19 23:10 |
-| 5 | `gor-frame-attribution-01` | does the frame loop attribute each stage's time to the stage that spent it? | MpvSource.swift:297, :374 | CUT 2026-12-19 23:10 |
+| 3 | `gor-aul12-retention-proof-01` | is a retention failure on the fault path named, and can a reclaim be reached without its proof? | AudioUnitSink.swift:141, :142, :143 | WITHDRAWN 2026-12-19 (triage block 2494 section 4) |
+| 4 | `gor-cost-lines-agree-01` | do the last-frame cost line and the final cost line agree at the end of a run? | MpvSource.swift:374, :399 | WITHDRAWN 2026-12-19 (triage block 2494 section 4) |
+| 5 | `gor-frame-attribution-01` | does the frame loop attribute each stage's time to the stage that spent it? | MpvSource.swift:297, :374 | WITHDRAWN 2026-12-19 (triage block 2494 section 4) |
 | 6 | `gor-encoder-send-return-01` | is a failed encoder send reported with its code, and is a partial send retried or named? | gor_export.c:552, :527 | CUT 2026-12-19 23:10 |
 | 7 | `gor-rgba64-entry-01` | does the sized rgba64 entry check its stride and width before sending? | gor_export.c:596, :527 | CUT 2026-12-19 23:10 |
 | 8 | `gor-fade-ease-reach-01` | does the eased step reach the target exactly, or stop short by a rounding step? | Brightness.swift:180, :200 | CUT 2026-12-19 23:10 |
 | 9 | `gor-fade-completion-01` | is the completion called on every path that ends a fade, including the terminal one? | Brightness.swift:177, :180, :200 | CUT 2026-12-19 23:10 |
-| 10 | `gor-retention-conditions-01` | in the emitted failure line, are the three retention conditions distinguishable? | AudioUnitSink.swift:141, :142, :143 | CUT 2026-12-19 23:10 |
+| 10 | `gor-retention-conditions-01` | in the emitted failure line, are the three retention conditions distinguishable? | AudioUnitSink.swift:141, :142, :143 | WITHDRAWN 2026-12-19 (triage block 2494 section 4) |
 | 11 | `gor-reclaim-gate-01` | is the reclaim in the registry reachable without a complete proof? | PlaybackRegistry (site not yet pinned) | NEEDS-PIN: the reclaim's literal lines were not supplied |
 
 Counted at 2026-12-19 22:51 +03: **10 pinned product rows, 10 cut, 0 ready to cut**, plus one needing a pin.

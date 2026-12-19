@@ -2291,15 +2291,15 @@ place of an anchor.
 
 | # | card | question | pins | state |
 | --- | --- | --- | --- | --- |
-| 1 | `gor-sdr-gamma-smoothness-01` | a gamma transition: is the violation a step criterion or a total duration? | photon.lua:1141, :1230, :1271, :1316, :6254, :6413, :7342 | CUT 2026-12-19 22:40 |
+| 1 | `gor-sdr-gamma-smoothness-01` | a gamma transition: is the violation a step criterion or a total duration? | photon.lua:1141, :1230, :1271, :1316, :6254, :6413, :7342 | WITHDRAWN 2026-12-19 (triage block 2494 section 4) |
 | 2 | `gor-sdr-gamma-write-01` | is the gamma a caller asks for the gamma the write path applies? | photon.lua:1141, :1230, :1271, :1316, :6254, :6413, :7342 | CUT 2026-12-19 22:45 |
 | 3 | `gor-hud-grain-state-01` | does the HUD grain state request answer with the state in effect? | photon-hud.lua:313, :325, :873; photon-grain.lua:1545, :1736 | CUT 2026-12-19 22:45 |
 | 4 | `gor-toggle-keys-01` | do F9 and F8 reach their own bodies, and does the claim enum decide it? | Input.swift:822, :831, :839, :567; photon.lua:7483, :7484; photon-hud.lua:873 | CUT 2026-12-19 22:45 |
-| 5 | `gor-cut-gamma-nit-01` | does a cut measurement carry the gamma and the NIT it was measured under? | photon.lua:5620, :5659, :5679, :5723, :5903, :5959, :1141, :1230 | CUT 2026-12-19 22:45 |
+| 5 | `gor-cut-gamma-nit-01` | does a cut measurement carry the gamma and the NIT it was measured under? | photon.lua:5620, :5659, :5679, :5723, :5903, :5959, :1141, :1230 | WITHDRAWN 2026-12-19 (triage block 2494 section 4) |
 | 6 | `gor-q-clamp-01` | is the quantiser clamped where it is set, and is the boundary visible? | photon.lua:1271, :1141 | CUT 2026-12-19 22:45 |
 | 7 | `gor-deadband-step-01` | does the quantiser deadband swallow a step smaller than its floor, and is that the step criterion? | photon.lua:1271, :1230 | CUT 2026-12-19 23:00 |
 | 8 | `gor-writer-order-01` | when two callers write in one frame, which write lands, and does the loser leave a trace? | photon.lua:1316, :6254, :6413, :7342 | CUT 2026-12-19 23:00 |
-| 9 | `gor-cut-line-fields-01` | does the emitted cut line carry enough to be re-derived, or is a field missing? | photon.lua:5620, :5659 | CUT 2026-12-19 23:00 |
+| 9 | `gor-cut-line-fields-01` | does the emitted cut line carry enough to be re-derived, or is a field missing? | photon.lua:5620, :5659 | WITHDRAWN 2026-12-19 (triage block 2494 section 4) |
 | 10 | `gor-hud-answer-latency-01` | does the HUD request answer within the frame that asked, or a frame later? | photon-hud.lua:313, :325; photon-grain.lua:1736, :1545 | CUT 2026-12-19 23:00 |
 | 11 | `gor-hdr-ramp-callers-01` | do the two HDR apply callers emit the same note for the same input? | photon.lua:5679, :5903, :5959 | NEEDS-PIN: the HDR note's fields are not literal text in hand |
 
