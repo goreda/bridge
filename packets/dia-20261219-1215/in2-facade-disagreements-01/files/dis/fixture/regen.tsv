@@ -1,0 +1,3 @@
+kind	name	call site file:line	value type
+property-set	a	archive/gor/Sources/x.swift:10	string
+property-get	b	archive/gor/Sources/x.swift:20	string
