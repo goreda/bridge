@@ -9558,3 +9558,37 @@ packets/dia-20261219-0925/1ns-harness-02/run.sh	goreda/bridge@67471eb584b504b3b0
 returns/1ns-harness-01/RECEIPT.txt	goreda/bridge@8b73f525229c50fb39057c564926e8be9cb7d626	1ns-harness-01	2026-12-19T09:24:17+03:00	2026-12-19T08:56:00+03:00	
 returns/1ns-harness-02/FILING-NOTE.md	goreda/bridge@ebfbaf14ec5f3f5b90968b826eafe5706e324699	1ns-harness-02	2026-12-19T10:05:32+03:00	2026-12-19T09:27:00+03:00	
 returns/1ns-harness-02/RETURN.md	goreda/bridge@ebfbaf14ec5f3f5b90968b826eafe5706e324699	1ns-harness-02	2026-12-19T10:05:32+03:00	2026-12-19T09:27:00+03:00	
+packets/dia-20261219-1020/in2-324-r3/MANIFEST.tsv	goreda/bridge@788269447d9a142a7665b3268e2a79aa82be8c88	in2-324-r3	2026-12-19T10:27:49+03:00		
+packets/dia-20261219-1020/in2-324-r3/TASK.md	goreda/bridge@788269447d9a142a7665b3268e2a79aa82be8c88	in2-324-r3	2026-12-19T10:27:49+03:00		
+packets/dia-20261219-1020/in2-324-r3/files/Package.swift	goreda/bridge@788269447d9a142a7665b3268e2a79aa82be8c88	in2-324-r3	2026-12-19T10:27:49+03:00		
+packets/dia-20261219-1020/in2-324-r3/files/Sources/GorAVCore/GorAVLogLines.swift	goreda/bridge@788269447d9a142a7665b3268e2a79aa82be8c88	in2-324-r3	2026-12-19T10:27:49+03:00		
+packets/dia-20261219-1020/in2-324-r3/files/Sources/GorAVCore/PresentSampler.swift	goreda/bridge@788269447d9a142a7665b3268e2a79aa82be8c88	in2-324-r3	2026-12-19T10:27:49+03:00		
+packets/dia-20261219-1020/in2-324-r3/files/Sources/run/HEARTBEATSILENCE-tests.swift	goreda/bridge@788269447d9a142a7665b3268e2a79aa82be8c88	in2-324-r3	2026-12-19T10:27:49+03:00		
+packets/dia-20261219-1020/in2-324-r3/run.sh	goreda/bridge@788269447d9a142a7665b3268e2a79aa82be8c88	in2-324-r3	2026-12-19T10:27:49+03:00		
+packets/dia-20261219-1022/1ns-harness-03/MANIFEST.tsv	goreda/bridge@d3dc7b1b592c9b263d87cfa6491105e00d790805	1ns-harness-03	2026-12-19T10:27:49+03:00		
+packets/dia-20261219-1022/1ns-harness-03/TASK.md	goreda/bridge@d3dc7b1b592c9b263d87cfa6491105e00d790805	1ns-harness-03	2026-12-19T10:27:49+03:00		
+packets/dia-20261219-1022/1ns-harness-03/files/harness/README.md	goreda/bridge@d3dc7b1b592c9b263d87cfa6491105e00d790805	1ns-harness-03	2026-12-19T10:27:49+03:00		
+packets/dia-20261219-1022/1ns-harness-03/files/harness/cases/cases.tsv	goreda/bridge@d3dc7b1b592c9b263d87cfa6491105e00d790805	1ns-harness-03	2026-12-19T10:27:49+03:00		
+packets/dia-20261219-1022/1ns-harness-03/files/harness/cases/duplicate-id.tsv	goreda/bridge@d3dc7b1b592c9b263d87cfa6491105e00d790805	1ns-harness-03	2026-12-19T10:27:49+03:00		
+packets/dia-20261219-1022/1ns-harness-03/files/harness/cases/extra-valid-row.tsv	goreda/bridge@d3dc7b1b592c9b263d87cfa6491105e00d790805	1ns-harness-03	2026-12-19T10:27:49+03:00		
+packets/dia-20261219-1022/1ns-harness-03/files/harness/cases/fixture-missing.tsv	goreda/bridge@d3dc7b1b592c9b263d87cfa6491105e00d790805	1ns-harness-03	2026-12-19T10:27:49+03:00		
+packets/dia-20261219-1022/1ns-harness-03/files/harness/cases/good.tsv	goreda/bridge@d3dc7b1b592c9b263d87cfa6491105e00d790805	1ns-harness-03	2026-12-19T10:27:49+03:00		
+packets/dia-20261219-1022/1ns-harness-03/files/harness/cases/input-not-in-fixture.tsv	goreda/bridge@d3dc7b1b592c9b263d87cfa6491105e00d790805	1ns-harness-03	2026-12-19T10:27:49+03:00		
+packets/dia-20261219-1022/1ns-harness-03/files/harness/cases/missing-column.tsv	goreda/bridge@d3dc7b1b592c9b263d87cfa6491105e00d790805	1ns-harness-03	2026-12-19T10:27:49+03:00		
+packets/dia-20261219-1022/1ns-harness-03/files/harness/cases/no-spec.tsv	goreda/bridge@d3dc7b1b592c9b263d87cfa6491105e00d790805	1ns-harness-03	2026-12-19T10:27:49+03:00		
+packets/dia-20261219-1022/1ns-harness-03/files/harness/cases/refusal-expected-but-value.tsv	goreda/bridge@d3dc7b1b592c9b263d87cfa6491105e00d790805	1ns-harness-03	2026-12-19T10:27:49+03:00		
+packets/dia-20261219-1022/1ns-harness-03/files/harness/cases/refusal-is-a-value.tsv	goreda/bridge@d3dc7b1b592c9b263d87cfa6491105e00d790805	1ns-harness-03	2026-12-19T10:27:49+03:00		
+packets/dia-20261219-1022/1ns-harness-03/files/harness/cases/row-count.tsv	goreda/bridge@d3dc7b1b592c9b263d87cfa6491105e00d790805	1ns-harness-03	2026-12-19T10:27:49+03:00		
+packets/dia-20261219-1022/1ns-harness-03/files/harness/cases/unknown-rule.tsv	goreda/bridge@d3dc7b1b592c9b263d87cfa6491105e00d790805	1ns-harness-03	2026-12-19T10:27:49+03:00		
+packets/dia-20261219-1022/1ns-harness-03/files/harness/cases/value-expected-but-refused.tsv	goreda/bridge@d3dc7b1b592c9b263d87cfa6491105e00d790805	1ns-harness-03	2026-12-19T10:27:49+03:00		
+packets/dia-20261219-1022/1ns-harness-03/files/harness/cases/wrong-identifier.tsv	goreda/bridge@d3dc7b1b592c9b263d87cfa6491105e00d790805	1ns-harness-03	2026-12-19T10:27:49+03:00		
+packets/dia-20261219-1022/1ns-harness-03/files/harness/cases/wrong-number.tsv	goreda/bridge@d3dc7b1b592c9b263d87cfa6491105e00d790805	1ns-harness-03	2026-12-19T10:27:49+03:00		
+packets/dia-20261219-1022/1ns-harness-03/files/harness/cases/wrong-settings.tsv	goreda/bridge@d3dc7b1b592c9b263d87cfa6491105e00d790805	1ns-harness-03	2026-12-19T10:27:49+03:00		
+packets/dia-20261219-1022/1ns-harness-03/files/harness/cases/wrong-text.tsv	goreda/bridge@d3dc7b1b592c9b263d87cfa6491105e00d790805	1ns-harness-03	2026-12-19T10:27:49+03:00		
+packets/dia-20261219-1022/1ns-harness-03/files/harness/check.py	goreda/bridge@d3dc7b1b592c9b263d87cfa6491105e00d790805	1ns-harness-03	2026-12-19T10:27:49+03:00		
+packets/dia-20261219-1022/1ns-harness-03/files/harness/fixtures.sha256	goreda/bridge@d3dc7b1b592c9b263d87cfa6491105e00d790805	1ns-harness-03	2026-12-19T10:27:49+03:00		
+packets/dia-20261219-1022/1ns-harness-03/files/harness/fixtures/mixed.srt	goreda/bridge@d3dc7b1b592c9b263d87cfa6491105e00d790805	1ns-harness-03	2026-12-19T10:27:49+03:00		
+packets/dia-20261219-1022/1ns-harness-03/files/harness/fixtures/mixed.vtt	goreda/bridge@d3dc7b1b592c9b263d87cfa6491105e00d790805	1ns-harness-03	2026-12-19T10:27:49+03:00		
+packets/dia-20261219-1022/1ns-harness-03/files/harness/rules.py	goreda/bridge@d3dc7b1b592c9b263d87cfa6491105e00d790805	1ns-harness-03	2026-12-19T10:27:49+03:00		
+packets/dia-20261219-1022/1ns-harness-03/files/harness/run_corpus.py	goreda/bridge@d3dc7b1b592c9b263d87cfa6491105e00d790805	1ns-harness-03	2026-12-19T10:27:49+03:00		
+packets/dia-20261219-1022/1ns-harness-03/run.sh	goreda/bridge@d3dc7b1b592c9b263d87cfa6491105e00d790805	1ns-harness-03	2026-12-19T10:27:49+03:00		
