@@ -9409,3 +9409,25 @@ returns/1ns-400-r3/FILING-NOTE.md	goreda/bridge@d1c68b6094646cd4b0b22f52316f2cb6
 returns/1ns-400-r3/RECEIPT.txt	goreda/bridge@d1c68b6094646cd4b0b22f52316f2cb6e4926a20	1ns-400-r3	2026-12-19T05:58:11+03:00	2026-12-19T05:55:00+03:00	
 returns/1ns-400-r3/green.log	goreda/bridge@d1c68b6094646cd4b0b22f52316f2cb6e4926a20	1ns-400-r3	2026-12-19T05:58:11+03:00	2026-12-19T05:55:00+03:00	
 returns/1ns-400-r3/red.log	goreda/bridge@d1c68b6094646cd4b0b22f52316f2cb6e4926a20	1ns-400-r3	2026-12-19T05:58:11+03:00	2026-12-19T05:55:00+03:00	
+packets/dia-20261219-0610/1ns-414/MANIFEST.tsv	goreda/bridge@d38e097c489fc094abdbfc7d5fe2003eacfd0a37	1ns-414	2026-12-19T06:11:13+03:00		
+packets/dia-20261219-0610/1ns-414/TASK.md	goreda/bridge@d38e097c489fc094abdbfc7d5fe2003eacfd0a37	1ns-414	2026-12-19T06:11:13+03:00		
+packets/dia-20261219-0610/1ns-414/files/Package.swift	goreda/bridge@d38e097c489fc094abdbfc7d5fe2003eacfd0a37	1ns-414	2026-12-19T06:11:13+03:00		
+packets/dia-20261219-0610/1ns-414/files/Sources/GorAVSubtitles/ASSParser.swift	goreda/bridge@d38e097c489fc094abdbfc7d5fe2003eacfd0a37	1ns-414	2026-12-19T06:11:13+03:00		
+packets/dia-20261219-0610/1ns-414/files/Sources/GorAVSubtitles/EmbeddedCuePacket.swift	goreda/bridge@d38e097c489fc094abdbfc7d5fe2003eacfd0a37	1ns-414	2026-12-19T06:11:13+03:00		
+packets/dia-20261219-0610/1ns-414/files/Sources/GorAVSubtitles/EmbeddedCueSession.swift	goreda/bridge@d38e097c489fc094abdbfc7d5fe2003eacfd0a37	1ns-414	2026-12-19T06:11:13+03:00		
+packets/dia-20261219-0610/1ns-414/files/Sources/GorAVSubtitles/SRTParser.swift	goreda/bridge@d38e097c489fc094abdbfc7d5fe2003eacfd0a37	1ns-414	2026-12-19T06:11:13+03:00		
+packets/dia-20261219-0610/1ns-414/files/Sources/GorAVSubtitles/SubtitleAutoLoad.swift	goreda/bridge@d38e097c489fc094abdbfc7d5fe2003eacfd0a37	1ns-414	2026-12-19T06:11:13+03:00		
+packets/dia-20261219-0610/1ns-414/files/Sources/GorAVSubtitles/SubtitleController.swift	goreda/bridge@d38e097c489fc094abdbfc7d5fe2003eacfd0a37	1ns-414	2026-12-19T06:11:13+03:00		
+packets/dia-20261219-0610/1ns-414/files/Sources/GorAVSubtitles/SubtitleCue.swift	goreda/bridge@d38e097c489fc094abdbfc7d5fe2003eacfd0a37	1ns-414	2026-12-19T06:11:13+03:00		
+packets/dia-20261219-0610/1ns-414/files/Sources/GorAVSubtitles/SubtitleCueDelivery.swift	goreda/bridge@d38e097c489fc094abdbfc7d5fe2003eacfd0a37	1ns-414	2026-12-19T06:11:13+03:00		
+packets/dia-20261219-0610/1ns-414/files/Sources/GorAVSubtitles/SubtitleCueOutput.swift	goreda/bridge@d38e097c489fc094abdbfc7d5fe2003eacfd0a37	1ns-414	2026-12-19T06:11:13+03:00		
+packets/dia-20261219-0610/1ns-414/files/Sources/GorAVSubtitles/SubtitlePacketSequencer.swift	goreda/bridge@d38e097c489fc094abdbfc7d5fe2003eacfd0a37	1ns-414	2026-12-19T06:11:13+03:00		
+packets/dia-20261219-0610/1ns-414/files/Sources/GorAVSubtitles/SubtitlePlan.swift	goreda/bridge@d38e097c489fc094abdbfc7d5fe2003eacfd0a37	1ns-414	2026-12-19T06:11:13+03:00		
+packets/dia-20261219-0610/1ns-414/files/Sources/GorAVSubtitles/SubtitleSchedule.swift	goreda/bridge@d38e097c489fc094abdbfc7d5fe2003eacfd0a37	1ns-414	2026-12-19T06:11:13+03:00		
+packets/dia-20261219-0610/1ns-414/files/Sources/GorAVSubtitles/SubtitleSidecarPlan.swift	goreda/bridge@d38e097c489fc094abdbfc7d5fe2003eacfd0a37	1ns-414	2026-12-19T06:11:13+03:00		
+packets/dia-20261219-0610/1ns-414/files/Sources/GorAVSubtitles/SubtitleSidecarSession.swift	goreda/bridge@d38e097c489fc094abdbfc7d5fe2003eacfd0a37	1ns-414	2026-12-19T06:11:13+03:00		
+packets/dia-20261219-0610/1ns-414/files/Sources/GorAVSubtitles/SubtitleTrack.swift	goreda/bridge@d38e097c489fc094abdbfc7d5fe2003eacfd0a37	1ns-414	2026-12-19T06:11:13+03:00		
+packets/dia-20261219-0610/1ns-414/files/Sources/GorAVSubtitles/SubtitleTypography.swift	goreda/bridge@d38e097c489fc094abdbfc7d5fe2003eacfd0a37	1ns-414	2026-12-19T06:11:13+03:00		
+packets/dia-20261219-0610/1ns-414/files/Sources/GorAVSubtitles/VTTParser.swift	goreda/bridge@d38e097c489fc094abdbfc7d5fe2003eacfd0a37	1ns-414	2026-12-19T06:11:13+03:00		
+packets/dia-20261219-0610/1ns-414/files/Sources/run/ASSCOLOURREFUSAL-tests.swift	goreda/bridge@d38e097c489fc094abdbfc7d5fe2003eacfd0a37	1ns-414	2026-12-19T06:11:13+03:00		
+packets/dia-20261219-0610/1ns-414/run.sh	goreda/bridge@d38e097c489fc094abdbfc7d5fe2003eacfd0a37	1ns-414	2026-12-19T06:11:13+03:00		
