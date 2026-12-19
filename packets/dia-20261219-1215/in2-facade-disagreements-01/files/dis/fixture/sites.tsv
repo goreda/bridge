@@ -1,0 +1,5 @@
+# sites
+name	inventory_type	operation	call site	status
+a		property-mutate	Sources/x.swift:10	static
+a		property-mutate	Sources/x.swift:11	static
+b		property-get	Sources/x.swift:20	static
