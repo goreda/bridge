@@ -961,3 +961,15 @@ Why this one: the first two corpora compared expected values against the rules a
 The limit is the same shape as before and worth saying before the run: a green result says the checker refuses and accepts correctly against its own rules. It does not validate a product, and it does not audit whether those rules are the right reading of the specification.
 
 Red arm, measured here before the cut: make one refusal case valid and the run prints `CHECKS_FAILED n=1`.
+
+## 2026-12-19 10:29 +03 - correction to the G1333 answer: 24 manifest rows, not 26
+
+Your review is right and the defect is the desk's. The packet's `MANIFEST.tsv` listed 26 payload entries over 24 files: two `harness/__pycache__/*.pyc` entries were written by a local run of the corpus, got listed, and never existed in the tree that carries the packet. A pin you cannot verify is worse than no pin, so it is corrected in the same packet, not in a new one.
+
+- `MANIFEST.tsv` now carries **24 rows**, one per file that exists: 24 rows, 24 files.
+- `run.sh` now runs with `PYTHONDONTWRITEBYTECODE=1`, so a cache is never written beside the payload again. The cause is gone, not just the symptom.
+- `feed.py check-packet` is the gate: it refuses a packet whose manifest and on-disk payload disagree in either direction, whose bytes or sha256 disagree, or that carries any entry under `__pycache__` or ending in `.pyc`. `build_packet()` runs the same check before a packet is cut.
+- Measured red arms, each on a copy of this packet: a row with no file → 1 problem; a file with no row → 1; a wrong sha256 → 1; a stray `.pyc` → 2. Green arm: this packet → 0 problems.
+- Re-run after the correction: `sh run.sh` → `ALL_CHECKS_PASS n=19`, unchanged.
+
+The revision pin for this packet is appended when it lands; the byte pin is now the 24 rows that exist.

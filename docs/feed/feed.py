@@ -702,6 +702,56 @@ def result_failure_problems(files_dir):
     return sorted(set(problems))
 
 
+def manifest_parity_problems(packet_dir):
+    """MANIFEST.tsv and the payload on disk must name the same files, byte for byte.
+
+    The harness-03 packet shipped 26 manifest rows over 24 files: two `__pycache__/*.pyc` entries
+    were written by a local run, got listed, and could not land. A manifest that describes files
+    the packet does not carry is a pin the lab cannot verify, and a cache artifact is never a
+    payload. Both directions are refused, so a row with no file and a file with no row are both
+    red, and so is any entry under `__pycache__` or ending in `.pyc`.
+    """
+    man = os.path.join(packet_dir, "MANIFEST.tsv")
+    files_dir = os.path.join(packet_dir, "files")
+    if not os.path.isfile(man):
+        return [f"{packet_dir}: no MANIFEST.tsv"]
+    problems = []
+    rows = {}
+    for ln in open(man, encoding="utf-8").read().split("\n"):
+        if not ln.strip():
+            continue
+        cells = ln.split("\t")
+        if cells[0] == "path" and len(cells) > 1 and cells[1] == "bytes":
+            continue          # the header, wherever it sits
+        rows[cells[0]] = (cells[1] if len(cells) > 1 else "",
+                          cells[2] if len(cells) > 2 else "")
+    on_disk = {}
+    for dirpath, _, filenames in os.walk(files_dir):
+        for fn in filenames:
+            p = os.path.join(dirpath, fn)
+            on_disk[os.path.relpath(p, files_dir)] = p
+    for rel in sorted(rows):
+        if rel not in on_disk:
+            problems.append(f"{rel}: named in MANIFEST.tsv, not in the packet")
+    for rel in sorted(on_disk):
+        if rel not in rows:
+            problems.append(f"{rel}: in the packet, not named in MANIFEST.tsv")
+    for rel in sorted(set(rows) | set(on_disk)):
+        parts = rel.replace("\\", "/").split("/")
+        if "__pycache__" in parts or rel.endswith(".pyc"):
+            problems.append(f"{rel}: a cache artifact is not a payload")
+    for rel, (size, sha) in sorted(rows.items()):
+        p = on_disk.get(rel)
+        if not p:
+            continue
+        actual = os.path.getsize(p)
+        if size and str(actual) != size:
+            problems.append(f"{rel}: MANIFEST.tsv says {size} bytes, the packet has {actual}")
+        elif sha and sha256_file(p) != sha:
+            problems.append(f"{rel}: sha256 does not match MANIFEST.tsv")
+    return problems
+
+
 def live_line_problems(files_dir):
     """A check that expects a live line must query at or after its own sample's completion.
 
@@ -878,6 +928,9 @@ def build_packet(card, lab, spec, root, packet_dir, test_paths, patched_paths):
                      '#!/bin/sh\n# One command: build the packet and run its acceptance test.\n'
                      'set -e\ncd "$(dirname "$0")/files"\nexec swift run run\n')
     os.chmod(os.path.join(packet_dir, "run.sh"), 0o755)
+    parity = manifest_parity_problems(packet_dir)
+    if parity:
+        return False, "MANIFEST.tsv and the packet's files disagree: " + "; ".join(parity), rows, platform
     return True, "packet built: modules " + ", ".join(sorted(declared)), rows, platform
 
 
@@ -1925,7 +1978,8 @@ def check_packet(args):
     """
     base = args.dir if os.path.isabs(args.dir) else os.path.join(ROOT, args.dir)
     files_dir = os.path.join(base, "files")
-    probs = result_failure_problems(files_dir) + live_line_problems(files_dir)
+    probs = (result_failure_problems(files_dir) + live_line_problems(files_dir)
+             + manifest_parity_problems(base))
     for p in probs:
         print("PACKET_CHECK " + p)
     print(f"PACKET_CHECK {'FAIL' if probs else 'OK'} {len(probs)} problem(s) in {args.dir}")
@@ -1955,7 +2009,6 @@ def selftest(args):
           f"{'PASS' if ok4 else 'FAIL'}")
     ok6, ok7 = selftest_live_line()
     return 0 if (ok1 and ok2 and ok3 and ok4 and ok5 and ok6 and ok7) else 1
-
 
 def selftest_live_line():
     """Prove the fixture-time rule both ways: a query before its sample is refused, at it is not."""
@@ -1995,7 +2048,37 @@ def selftest_live_line():
         ok8 = quiet == []
         print(f"SELFTEST a check that expects a refusal at an early now is left alone: "
               f"{len(quiet)} problem(s) -> {'PASS' if ok8 else 'FAIL'}")
-    return ok6, (ok7 and ok8)
+        ok9, ok10 = selftest_manifest_parity(td)
+    return ok6, (ok7 and ok8 and ok9 and ok10)
+
+
+def selftest_manifest_parity(td):
+    """Prove the parity gate both ways: a matching manifest passes, a broken one is refused."""
+    def make(name, manifest_rows, disk_files):
+        packet = os.path.join(td, name)
+        for rel, text in disk_files.items():
+            p = os.path.join(packet, "files", rel)
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            open(p, "w", encoding="utf-8").write(text)
+        lines = ["path\tbytes\tsha256\trole"]
+        for rel, text in manifest_rows.items():
+            lines.append(f"{rel}\t{len(text)}\t{sha256_file(os.path.join(packet, 'files', rel)) if rel in disk_files else '0'*64}\tpayload")
+        open(os.path.join(packet, "MANIFEST.tsv"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
+        return packet
+    good = make("parity-ok", {"a.py": "one\n", "b/c.txt": "two\n"},
+                {"a.py": "one\n", "b/c.txt": "two\n"})
+    ok9 = manifest_parity_problems(good) == []
+    print(f"SELFTEST a manifest that names exactly the files on disk passes: "
+          f"{len(manifest_parity_problems(good))} problem(s) -> {'PASS' if ok9 else 'FAIL'}")
+    broken = make("parity-broken", {"a.py": "one\n", "gone.pyc": "x"},
+                  {"a.py": "one\n", "__pycache__/a.cpython-310.pyc": "x"})
+    bad = manifest_parity_problems(broken)
+    ok10 = len(bad) >= 3
+    print(f"SELFTEST a manifest with a missing row, an unrowed file and a cache entry is refused: "
+          f"{len(bad)} problem(s) -> {'PASS' if ok10 else 'FAIL'}")
+    for p in bad:
+        print("    " + p)
+    return ok9, ok10
 
 
 def main(argv):

@@ -1,6 +1,5 @@
+path	bytes	sha256	role
 harness/README.md	603	4f0361a96b9527924f8473e4d8f40342e6a1e64b077632da5db26c58bf3e85a1	payload
-harness/__pycache__/check.cpython-310.pyc	3405	a27b7519f1f9ed5ce47fec27458813f7f50fd17118ab0e4c62141f150bcc7280	payload
-harness/__pycache__/rules.cpython-310.pyc	2882	26dba52b69839a63fe1a520d5b48f36cba5b15f9dbbf4192194e824f5aa34035	payload
 harness/cases/cases.tsv	934	0614c47362eb9401cd84f306a3e9274ccb99836ba20f88de0a53ccbed5f83328	payload
 harness/cases/duplicate-id.tsv	847	3367c6930d3822f071f4962431a2b477dc6d66f54c9fe67c8983ba92aea13346	payload
 harness/cases/extra-valid-row.tsv	971	679281d64ba6daed9b40bb24a5949d0808cf4f150351c61cabe29b233a473c8f	payload
@@ -24,4 +23,3 @@ harness/fixtures/mixed.srt	100	03382fdfe64a5a9c5afd4a5bfd1793a46c4c7ca588e49955e
 harness/fixtures/mixed.vtt	113	08cfec60bd949e216ea2d08e03146f3e0ccb66a04649a93d6d413b1859513a02	payload
 harness/rules.py	2707	54cdf15f9fa0617455c7fda8f38dded2072033df2787376b39093a75dbf9430f	payload
 harness/run_corpus.py	2134	8cfb4cbc2df1f801e8c8266e3b0ce4c1d7178df05c515f8e07a7218a824ab73c	payload
-path	bytes	sha256	role
