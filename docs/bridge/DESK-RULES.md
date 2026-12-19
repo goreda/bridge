@@ -946,3 +946,24 @@ happens to sit under cannot either.
    card waits for the owner of the line to say which is valid, and the report names both shas, both sizes and the
    body difference. Picking the newer one, the larger one or the one under `LATEST` is a guess wearing a rule's
    clothes.
+
+## 88. A threshold constant carries the space it was chosen in
+
+On 2026-12-19 our own sweep compared a font-unit area against a px squared constant: it measured in font units
+(chord 57.01, area 81) and tested the area against 160, a number chosen in source px squared. The same 59 spans
+read 3 above the threshold in px squared and 50 in font-unit squared, because one px is 32 font units and one
+px squared is 1024 font-unit squared. Nobody could see it afterwards, because nothing in the code said which
+space 160 lived in.
+
+1. **A threshold constant carries its unit.** `160` is not a threshold; `160 px2, at a 64 px em` is. A
+   constant whose unit is not written down is not a constant yet.
+2. **A threshold constant is written in the space it was chosen in, and applied only in that space.** Both
+   sides of the comparison are normalised to it before it is applied: an area measured in font-unit squared is
+   divided by 1024 before it meets a px squared threshold, and a threshold stated in px squared is multiplied by
+   1024 before it meets a font-unit area.
+3. **The evidence travels with the rule.** The same 59 spans, measured both ways: 3 above the threshold in px
+   squared, 50 above it in font-unit squared. A rule about units that carries no such line is a rule nobody can
+   check.
+4. **A negative result is a result.** The same card closed with the proxy not separating IoU gain from loss at
+   either derivation cap, so 160 fell as a rule and stayed only as a comparison value. A measurement that kills
+   its own threshold is worth more than one that confirms it.
