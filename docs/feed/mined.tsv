@@ -59,7 +59,7 @@ Sources/GorAVNativeProbeKit/NativeProbe.swift	671e6f5cf3056539217db0e189ce1d4f55
 Sources/GorAVNativeProbeKit/PacketFeedMachine.swift	ed57bc47b485315de115e9db66fddd9053c9a60d	53	cand-in2-253	candidate	refusal-no-reason
 Sources/GorAVPlaybackCore/ArchiveItemSource.swift	eecf0d9e644e7e13e69f2adbb4df45755ac1534e	34	cand-in2-254	candidate	discarded-throw
 Sources/GorAVPlaybackCore/AudioOutputDeviceTransaction.swift	4714bb1a82843ef980369631691876323a7d6015	97	cand-in2-255	candidate	silent-catch
-Sources/GorAVPlaybackCore/AudioTrackPlan.swift	7e4ff004dc6e19b988c45c0f9677a478b64eeb1c	18	cand-in2-256	candidate	nil-for-failure
+Sources/GorAVPlaybackCore/AudioTrackPlan.swift	7e4ff004dc6e19b988c45c0f9677a478b64eeb1c	18	in2-323	cut	nil-for-failure
 Sources/GorAVPlaybackCore/CacheAccounting.swift	77a1eea23d2259794356774cb53666d0552be5cb	59	cand-in2-257	candidate	nil-for-failure
 Sources/GorAVPlaybackCore/CacheParity/CacheTuningPolicy.swift	97f25c6fff1102097e18e9120aa45ead2663bd75	112	cand-in2-258	candidate	nil-for-failure
 Sources/GorAVPlaybackCore/CaptureStats/CaptureHUDFeed.swift	f4c8e5014ae6b2a5756cc9e709d73f2823f484f1	28	cand-in2-259	candidate	silent-catch
@@ -143,7 +143,7 @@ Sources/GorAVSubtitles/SubtitleCueDelivery.swift	d0e58b93043e0674bbe0167a0245669
 Sources/GorAVSubtitles/SubtitleSidecarSession.swift	6aad284bccb9f5393138dc91f949ffc5e9f21d0c	119	cand-1ns-407	candidate	refusal-no-reason
 Sources/GorAVSubtitles/SubtitleTypography.swift	5cc3b568dd30487f96a4f95922e62e9edd8097e9	101	cand-1ns-408	candidate	nil-for-failure
 Sources/GorAVSubtitles/VTTParser.swift	2c82ae2b1a29da337a67daff616d4a4297b688ec	250	cand-1ns-409	candidate	nil-for-failure
-Sources/GorAVSubtitles/ASSParser.swift	484719429db1ebe73a93ca91c3db4366e74d7738	359	1ns-414	cut	nil-for-failure
+Sources/GorAVSubtitles/ASSParser.swift	484719429db1ebe73a93ca91c3db4366e74d7738	359	1ns-414-r2	cut	nil-for-failure
 Sources/GorAVSubtitles/EmbeddedCuePacket.swift	399c47292c504939c68495146d5fce50c567d766	84	cand-1ns-415	candidate	nil-for-failure
 Sources/BridgeDemux/MKVDemuxer.swift	74067f0cf4de1c28b616166252c4e293d0c19dbd	160		rejected	documented refusal readSize: a caller surfaces it at Sources/BridgeDemux/MKVDemuxer.swift:66
 Sources/BridgeDemux/Types.swift	a4003039c289462354f76cb81a07e059742c3290	47		rejected	documented refusal next: a caller surfaces it at Sources/BridgeDemux/Demuxer.swift:30
@@ -263,3 +263,68 @@ Sources/GorAVSubtitles/SubtitleCueOutput.swift	e7d6e0585c7aae39aa57c3fdac9a8208c
 Sources/GorAVSubtitles/SubtitleSchedule.swift	20fedde487c88516cc70905366229325d0f1fc5f	128		rejected	documented refusal activeCue: a caller surfaces it at Sources/GorAVPlaybackCore/SubtitleRecord.swift:22
 Sources/GorAVSubtitles/SubtitleSidecarPlan.swift	0d0520368da4429a6cc16af86cacec3322233873	172		rejected	documented refusal issue: a caller surfaces it at Sources/GorAVCore/Boundary.swift:33
 Sources/GorAVSubtitles/SubtitleTypography.swift	228f78b1059b869bae77df2d6650f2d4742bde70	20		rejected	documented refusal adjustedScale: a caller surfaces it at Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift:748
+Sources/BridgeDemux/MKVDemuxer.swift	c0c62ccf5ee40cc00fbdae8fb1689a908026f35f	160		rejected	documented refusal readSize: a caller surfaces it at Sources/BridgeDemux/MKVDemuxer.swift:66
+Sources/BridgeDemux/Types.swift	dbb7a6bd02783cbf4b8442dd058e92f18727501f	47		rejected	documented refusal next: a caller surfaces it at Sources/BridgeDemux/Demuxer.swift:30
+Sources/GorAVAudioClockSwift/AudioClock.swift	2cc219b74b07c599905ae52899c9bc769769fb9a	115		rejected	documented refusal classifyFrame: no call site at all
+Sources/GorAVAudioClockSwift/AudioPacing.swift	9aceb3f38e15c69112485d2828efbf853992defd	141		rejected	documented refusal wallEpochValue: a caller surfaces it at Sources/GorAVAudioClockSwift/AudioPacing.swift:346
+Sources/GorAVAudioClockSwift/AudioPacing.swift	bf9ac0e8316b926164a5b3f6d0a9361ee2db060f	381		rejected	documented refusal refusal: a caller surfaces it at Sources/GorAVMacShell/AudioUnitSink.swift:831
+Sources/GorAVCore/AdmissionTable.swift	c2e80856642d454c87dd519d56a9c8866eaeeefa	57		rejected	documented refusal remoteScheme: a caller surfaces it at Sources/GorAVCore/AdmissionTable.swift:67
+Sources/GorAVCore/Boundary.swift	ddf4ec8bb46e0c5f64bc731b2b01632bbf35095e	33		rejected	documented refusal issue: a caller surfaces it at Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift:946
+Sources/GorAVCore/Boundary.swift	eaccae8f095c6b5ccb34c0cbc17aba9489163332	108		rejected	documented refusal arm: a caller surfaces it at Sources/decoder-lifetime-tests/main.swift:26
+Sources/GorAVCore/Boundary.swift	ffed22d5262e73c71d453caa935ce86f03697012	204		rejected	documented refusal currentIdentity: a caller surfaces it at Sources/GorAVFFmpegAdapter/FFmpegSoftwareDecoder.swift:766
+Sources/GorAVCore/Boundary.swift	4679ddd6374d3100770c0e0356997984b4ca29e6	220		rejected	documented refusal seek: a caller surfaces it at Sources/AudioMasterScheduler/AudioMasterScheduler.swift:35
+Sources/GorAVCore/DecoderInventory.swift	4615508ca480b962302dc15b8a063cd8422fc2ad	105		rejected	documented refusal snapshot: a caller surfaces it at Sources/GorAVCore/DecoderInventory.swift:149
+Sources/GorAVCore/GorAVFirstFrameLine.swift	9f424ed0d26a5479fbb26bc83fd9fcdfab40be0d	45		rejected	documented refusal line: a caller surfaces it at Sources/GorAVCore/PresentSampler.swift:96
+Sources/GorAVCore/GorAVLogLines.swift	0b35d23b6e570e37a66f2212182f145c21ce921b	85		rejected	documented refusal positionLine: a caller surfaces it at Sources/playback-position-tests/main.swift:149
+Sources/GorAVCore/GorAVLogLines.swift	b16e97eb875779ea1e515311d2b526128dba0bc1	103		rejected	documented refusal presentLine: a caller surfaces it at Sources/GorAVCore/PresentSampler.swift:98
+Sources/GorAVCore/GorAVLogLines.swift	7ba0354402de0fd41fe5cb3dd9d2ffae3875455b	143		rejected	documented refusal p95Milliseconds: a caller surfaces it at Sources/GorAVCore/GorAVLogLines.swift:104
+Sources/GorAVCore/LabSwrConverter.swift	dca4b3cb4f637f88667a01647cae9741aeb65d81	65		rejected	documented refusal make: a caller surfaces it at Sources/GorAVCore/LabSwrConverter.swift:101
+Sources/GorAVCore/OpenURLRouter.swift	1842d918131b7118ef1fb3c0451d13f27a9019a7	41		rejected	documented refusal host: a caller surfaces it at Sources/GorAVCore/OpenURLRouter.swift:96
+Sources/GorAVCore/OpenURLRouter.swift	5de014a81f1c21ed660c99ba678e62ac963e347e	56		rejected	documented refusal normalizeInfoHash: a caller surfaces it at Sources/GorAVCore/OpenURLRouter.swift:85
+Sources/GorAVCore/PhotonExportReadback.swift	36d88b9338df7dfc4a67b77b9224eeee7939be3b	120		rejected	documented refusal qualify: a caller surfaces it at Sources/GorAVCore/PhotonExportReadback.swift:485
+Sources/GorAVCore/PhotonExportReadback.swift	b423bd631064de19d6a55434217b8f518414d6d7	140		rejected	documented refusal admits: a caller surfaces it at Sources/GorAVCore/PhotonExportReadbackCore.swift:304
+Sources/GorAVCore/PhotonExportReadback.swift	1c7dfbefe998a33798492fbc6766f6bacca0e3ef	151		rejected	documented refusal admits: a caller surfaces it at Sources/GorAVCore/PhotonExportReadback.swift:140
+Sources/GorAVCore/PhotonExportReadback.swift	df1799ed7181c43771ee5f3d0641a271c4f197fc	157		rejected	documented refusal bufferLayout: a caller surfaces it at Sources/GorAVCore/PhotonExportReadback.swift:132
+Sources/GorAVCore/PhotonExportReadback.swift	1427ee8331a242d7e40e0dea952f65071a11d7dc	283		rejected	documented refusal nextRevision: a caller surfaces it at Sources/GorAVCore/PhotonExportReadback.swift:291
+Sources/GorAVCore/PhotonExportReadback.swift	3f8cd58bc866e8e0f185f3d6877e822c93664614	288		rejected	documented refusal capture: a caller surfaces it at Sources/GorAVFFmpegAdapter/ActiveTransportSnapshot.swift:24
+Sources/GorAVCore/PhotonExportReadback.swift	30e4564ff362b8fcb27b62deb4a2637c343cc533	296		rejected	documented refusal stale: a caller surfaces it at Sources/GorAVMetalPresenter/core/MetalPresenter.swift:673
+Sources/GorAVCore/PhotonExportReadback.swift	e557299b68c0fbaedecef00e353b62eaa5939511	463		rejected	documented refusal transfer: a caller surfaces it at Sources/GorAVNativeProbeKit/LeaseTable.swift:48
+Sources/GorAVCore/PhotonExportReadbackCore.swift	f503f68b2de59dd762be79b1c38219e952a1e0e7	113		rejected	documented refusal provenance: a caller surfaces it at Sources/GorAVCore/PhotonExportReadbackCore.swift:316
+Sources/GorAVCore/PhotonExportReadbackCore.swift	6c4d9cce9ada5ea31d3827f7f07858533f71589d	162		rejected	documented refusal mint: a caller surfaces it at Sources/GorAVCore/PhotonExportReadbackCore.swift:276
+Sources/GorAVCore/PhotonExportReadbackCore.swift	647c417093bd75e3309c8fde21ac1dd38157a4db	247		rejected	documented refusal alphaEvidence: a caller surfaces it at Sources/GorAVCore/PhotonExportReadbackCore.swift:303
+Sources/GorAVCore/PresentSampler.swift	90f79e56b06eb292d57b602c1dba1f4b8ef505d9	35	cand-in2-324	candidate	documented-refusal
+Sources/GorAVCore/PresentSampler.swift	345b081b27c1f5817da83974b588e0fe71cfc439	61	cand-in2-325	candidate	documented-refusal
+Sources/GorAVCore/PresentSampler.swift	57564ecb4e95de1a4b2c6f87df45f1e7ec02b5c6	96		rejected	documented refusal line: a caller surfaces it at Sources/GorAVCore/GorAVFirstFrameLine.swift:45
+Sources/GorAVCore/StereoSideDataMap.swift	574b7ba4b8854da42f9ff8d005e0503836df92e5	62	cand-in2-326	candidate	documented-refusal
+Sources/GorAVCore/StereoStreamMetadataBridge.swift	1035edf20dc2a07b9b555954f35d5479e7aef23f	67		rejected	documented refusal applyCodecSEI: a caller surfaces it at Sources/GorAVCore/StereoStreamMetadataTransport.swift:228
+Sources/GorAVCore/StereoStreamMetadataTransport.swift	7948324553973f3ce396fce6cafe10f7db64c61d	177		rejected	documented refusal rebindSource: a caller surfaces it at Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift:2081
+Sources/GorAVCore/StereoStreamMetadataTransport.swift	51f6ce33e5a6bc382978eed7e9b8a2333a595e98	191		rejected	documented refusal advanceEpoch: no call site at all
+Sources/GorAVCore/StereoStreamMetadataTransport.swift	2923acd4cee1084af60747ef0cf4ef72dd081b0e	223		rejected	documented refusal applyCodecSEI: a caller surfaces it at Sources/GorAVCore/StereoStreamMetadataBridge.swift:67
+Sources/GorAVCore/StereoStreamMetadataTransport.swift	60a33c3043811da2f41a75865c2db4dc45062499	238		rejected	documented refusal applyExplicit: no call site at all
+Sources/GorAVCore/YUV420Converter.swift	58fea8a66d40a28044beaa6b67267524cad6fdcd	75		rejected	documented refusal resolveDirectMatrix: a caller surfaces it at Sources/GorAVMacShell/ShellFrameSource.swift:307
+Sources/GorAVDolbyVision/DVRPUL3Bridge.swift	8ed96b9ce092d490c444c338212d05b1b6bcfff3	128		rejected	documented refusal read: a caller surfaces it at Sources/GorAVAudioClockSwift/AudioPacing.swift:377
+Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift	4427f661b5c5486f34e5bd5084e70e30e30abc66	356		rejected	documented refusal latestTappedFrame: a caller surfaces it at Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift:359
+Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift	2d5b26ff0df76c7e10f04b22f8295c99a0debb67	532		rejected	documented refusal publishTrackSurface: a caller surfaces it at Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift:630
+Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift	70c6adfa356c64e39725c3e0ed89961a9c700021	746		rejected	documented refusal setSubtitleFontScale: a caller surfaces it at Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift:752
+Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift	c3cadd710b0578c21dcf999e3d14fd4fa49c03e0	1163		rejected	documented refusal nativeStereoEntryEvidence: a caller surfaces it at Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift:1167
+Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift	b64eb8387e34182321876d96775860b376d08768	1177		rejected	documented refusal activeSourceOpenReceipt: a caller surfaces it at Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift:1180
+Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift	ff03957f8426123e4cd58e6fdb588431bf8da287	1227		rejected	documented refusal audioTrackInventory: no call site at all
+Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift	758024197965bd220aa55d898bd7f073d17f0967	1248	cand-in2-327	candidate	documented-refusal
+Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift	bdff9be99331e3beb5dc5f72361ad931642239d7	1637		rejected	documented refusal frozenPhotonActivationPin: a caller surfaces it at Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift:1638
+Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift	22e1036ed8ba185fd2186bd870188bfe2a481c8f	1641		rejected	documented refusal frozenPhotonNextMintReservation: a caller surfaces it at Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift:1642
+Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift	d1818a7bfcf67afe25741507f2e5788b89a3f155	1645		rejected	documented refusal exportReadbackHandle: a caller surfaces it at Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift:1646
+Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift	6e71416be13e147354897dd0b7e9061098367218	1649		rejected	documented refusal exportSessionFloor: a caller surfaces it at Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift:1650
+Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift	53081610144a0e79349b356feaf8d6ff5cf357a3	1660		rejected	documented refusal lastUploadedExportIdentity: a caller surfaces it at Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift:1661
+Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift	3ec7ee97ec523594e8ced88af9463862e2dbf1bb	1743		rejected	documented refusal seek: a caller surfaces it at Sources/AudioMasterScheduler/AudioMasterScheduler.swift:35
+Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift	1349b01dd8c115f148b42118077ac3ed5791718b	2549		rejected	documented refusal throwIfSuperseded: a caller surfaces it at Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift:1008
+Sources/GorAVSubtitles/ASSParser.swift	60bbcb8202b12fdae36c0850706f11ff75d01e20	348		rejected	documented refusal parsePlayRes: a caller surfaces it at Sources/GorAVSubtitles/ASSParser.swift:227
+Sources/GorAVSubtitles/EmbeddedCuePacket.swift	fd186b3f0080111d228af52b2bfaa40bee3a8977	66		rejected	documented refusal compactText: a caller surfaces it at Sources/GorAVSubtitles/EmbeddedCuePacket.swift:54
+Sources/GorAVSubtitles/EmbeddedCuePacket.swift	aafa93b4215f88e20f64de9f834c347549a776a6	123		rejected	documented refusal insertAtEndOfEvents: a caller surfaces it at Sources/GorAVSubtitles/EmbeddedCuePacket.swift:77
+Sources/GorAVSubtitles/EmbeddedCueSession.swift	bba610bbf3e92f33364149fc45b8ab49d9354cb5	29		rejected	documented refusal codec: a caller surfaces it at Sources/GorAVSubtitles/EmbeddedCueSession.swift:48
+Sources/GorAVSubtitles/EmbeddedCueSession.swift	a91d47c5d349cfbddf4b5ec3521bcfd2a716753c	114		rejected	documented refusal embeddedStreamCodec: a caller surfaces it at Sources/embedded-session-tests/main.swift:26
+Sources/GorAVSubtitles/SubtitleController.swift	1d75bb7a6355049d6173f1677560361bac2d118a	132		rejected	documented refusal activeCue: a caller surfaces it at Sources/GorAVPlaybackCore/SubtitleRecord.swift:22
+Sources/GorAVSubtitles/SubtitleCueDelivery.swift	157c3a8832cee8946f6bac068afd8e83080701a9	131		rejected	documented refusal advance: a caller surfaces it at Sources/GorAVMacShell/AudioUnitSink.swift:1141
+Sources/GorAVSubtitles/SubtitleCueOutput.swift	5c5ca797983165d8616b237a1d7830cb1987b23d	94		rejected	documented refusal subStart: a caller surfaces it at Sources/cue-output-tests/main.swift:392
+Sources/GorAVSubtitles/SubtitleSchedule.swift	2fb594aa4e27ce52b006723c900afd3e6a72f95a	128		rejected	documented refusal activeCue: a caller surfaces it at Sources/GorAVPlaybackCore/SubtitleRecord.swift:22
+Sources/GorAVSubtitles/SubtitleSidecarPlan.swift	64a2dbbfbf298c837865ea00814616dd63baaa9e	172		rejected	documented refusal issue: a caller surfaces it at Sources/GorAVCore/Boundary.swift:33
+Sources/GorAVSubtitles/SubtitleTypography.swift	b7950057d68c2d92808936115853f29b6ca5e83c	20		rejected	documented refusal adjustedScale: a caller surfaces it at Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift:748
