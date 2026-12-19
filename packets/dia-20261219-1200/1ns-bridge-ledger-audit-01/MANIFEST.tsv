@@ -1,5 +1,5 @@
 path	bytes	sha256	role
-audit/audit.py	6816	9afec8ca90004d51302650fb6771efa1d0f73beccb59bd4dee10da58e0d5c993	payload
+audit/audit.py	8684	76eafec83a900db2b80479bcea5d32e5671a8ce0bed15f2e2b97d72ae943409c	payload
 audit/fixture/tree/deliveries/d1/NOTE.md	57	f02d4629b75791aaba04a51946e6102459000208494fe792213cfa2c68cd2da0	payload
 audit/fixture/tree/docs/feed/placed.tsv	395	81cbc568f6ae7a8c252362984d4e1e515e0650056dc94fb9644ff8a71411a822	payload
 audit/fixture/tree/packets/dia-1/pk-a/MANIFEST.tsv	44	010cc29baed173b083bc70f8487a837ea079844816327221f2db95fb597fa31d	payload

@@ -18,8 +18,19 @@ defect this card exists for:
     DELIVERIES         directories at deliveries/
     RETURNS            directories at returns/
 
-Exit 1 when any packet is unrowed, any row names a missing packet, any row is undecided or has an
-empty reason, or any sha disagrees under the stated convention.
+Two counts are pinned to a declared baseline rather than treated as errors, because most packets
+legitimately have no placed row and most old packets legitimately carry no manifest:
+
+    UNROWED_BASELINE          770
+    MANIFEST_ABSENT_BASELINE  745
+
+A count at or below its baseline is normal and the run stays green. A count above it exits 1: the
+baseline may only be raised on purpose, by editing this file, and that edit is the record of the
+decision. A packet that has a placed row but no manifest is always an error, whatever the baseline.
+
+Exit 1 when unrowed rises above its baseline, manifest_absent rises above its baseline, any row names a
+missing packet, any rowed packet has no manifest, any row is undecided or has an empty reason, or any
+sha disagrees under the stated convention.
 """
 import argparse
 import hashlib
@@ -51,6 +62,10 @@ def placed_rows(root):
     return [ln.split("\t") for ln in lines[1:]]
 
 
+UNROWED_BASELINE = 770
+MANIFEST_ABSENT_BASELINE = 745
+
+
 def audit(root):
     packets = packets_of(root)
     files = 0
@@ -63,6 +78,7 @@ def audit(root):
         if os.path.isfile(manifest):
             with_manifest += 1
             manifest_rows += sum(1 for ln in open(manifest, encoding="utf-8").read().splitlines()[1:] if ln.strip())
+    manifest_absent = [p for p in packets if not os.path.isfile(os.path.join(root, p, "MANIFEST.tsv"))]
     rows = placed_rows(root)
     named = {r[2] for r in rows if len(r) > 2 and r[2]}
     unrowed = [p for p in packets if p not in named]
@@ -87,9 +103,11 @@ def audit(root):
         "packets": len(packets),
         "files": files,
         "with_manifest": with_manifest,
+        "manifest_absent": [p for p in packets if not os.path.isfile(os.path.join(root, p, "MANIFEST.tsv"))],
         "manifest_rows": manifest_rows,
         "placed_rows": len(rows),
         "unrowed": unrowed,
+        "manifest_absent": manifest_absent,
         "rowed_missing": rowed_missing,
         "sha_mismatch": sha_mismatch,
         "undecided": undecided,
@@ -110,7 +128,8 @@ def main(argv):
         got = audit(root)
         want = {"packets": 3, "files": 5, "with_manifest": 2, "manifest_rows": 2, "placed_rows": 3,
                 "unrowed": ["packets/dia-1/pk-c"], "rowed_missing": ["packets/dia-1/pk-gone"],
-                "sha_mismatch": ["pk-b"], "undecided": [], "deliveries": 1, "returns": 1}
+                "sha_mismatch": ["pk-b"], "undecided": [], "deliveries": 1, "returns": 1,
+                "manifest_absent": ["packets/dia-1/pk-c"]}
         if got != want:
             print("SELFTEST_FAILED audit")
             for key in sorted(want):
@@ -133,13 +152,24 @@ def main(argv):
     print("LEDGER packets=%d files=%d with_manifest=%d manifest_rows=%d placed_rows=%d deliveries=%d returns=%d"
           % (got["packets"], got["files"], got["with_manifest"], got["manifest_rows"], got["placed_rows"],
              got["deliveries"], got["returns"]))
-    print("DISCREPANCY unrowed=%d rowed_missing=%d sha_mismatch=%d undecided=%d"
-          % (len(got["unrowed"]), len(got["rowed_missing"]), len(got["sha_mismatch"]), len(got["undecided"])))
+    print("DISCREPANCY unrowed=%d (baseline %d) manifest_absent=%d (baseline %d) rowed_missing=%d sha_mismatch=%d undecided=%d"
+          % (len(got["unrowed"]), UNROWED_BASELINE, len(got["manifest_absent"]), MANIFEST_ABSENT_BASELINE,
+             len(got["rowed_missing"]), len(got["sha_mismatch"]), len(got["undecided"])))
     if a.list:
-        for label in ("unrowed", "rowed_missing", "sha_mismatch", "undecided"):
+        for label in ("unrowed", "manifest_absent", "rowed_missing", "sha_mismatch", "undecided"):
             for item in got[label]:
                 print("  %s %s" % (label.upper(), item))
-    bad = len(got["rowed_missing"]) + len(got["sha_mismatch"]) + len(got["undecided"])
+    rowed_without_manifest = [p for p in got["manifest_absent"] if p in {r[2] for r in placed_rows(a.root)}]
+    over_unrowed = max(0, len(got["unrowed"]) - UNROWED_BASELINE)
+    over_absent = max(0, len(got["manifest_absent"]) - MANIFEST_ABSENT_BASELINE)
+    bad = (len(got["rowed_missing"]) + len(got["sha_mismatch"]) + len(got["undecided"])
+           + len(rowed_without_manifest) + over_unrowed + over_absent)
+    if rowed_without_manifest:
+        print("MANIFEST_ABSENT_ON_ROWED %d packet(s) have a placed row and no manifest" % len(rowed_without_manifest))
+    if over_unrowed:
+        print("UNROWED_OVER_BASELINE +%d above %d" % (over_unrowed, UNROWED_BASELINE))
+    if over_absent:
+        print("MANIFEST_ABSENT_OVER_BASELINE +%d above %d" % (over_absent, MANIFEST_ABSENT_BASELINE))
     if bad:
         print("LEDGER_REFUSED %d row(s) or packet(s) disagree with the ledger" % bad)
         return 1
