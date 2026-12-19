@@ -1,0 +1,8 @@
+path_at_pin	site_line	symbol	enclosing_type	decl_range	site_text
+archive/gor/Sources/gor/App/AppDelegate-Menu.swift	1038	armQuitWatchdog	QuitToken	971-1051	let exitCode = claimedPhase == 3 ? 71 : 70
+archive/gor/Sources/gor/App/AppDelegate-Menu.swift	1049	armQuitWatchdog	QuitToken	971-1051	Darwin._exit(claimedPhase == 3 ? 71 : 70)
+archive/gor/Tests/DeepVolume199j/baseline-ThreeD.swift	5552	watchOwner	PrepareProcessLifetime	5548-5557	guard getppid() == owner else { _exit(125) }
+archive/gor/Tests/DeepVolume199j/baseline-ThreeD.swift	5555	watchOwner	PrepareProcessLifetime	5548-5557	_exit(125)
+archive/gor/Tests/GorAVLogLines/main.swift	89	top-level code	-	1-89	exit(Int32(failures))
+archive/gor/Tests/portable/PhotonWire/main.swift	400	top-level code	-	1-400	if fail > 0 { exit(1) }
+archive/gor/Tests/portable/SubtitleMenuCommands/main.swift	44	top-level code	-	1-44	exit(fails == 0 ? 0 : 1)

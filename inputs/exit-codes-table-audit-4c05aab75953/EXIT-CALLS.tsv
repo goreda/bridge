@@ -1,0 +1,1414 @@
+path_at_pin	line	kind	text
+archive/custody/ops/20261020/r16c-main.swift	7	code	exit(result.ok ? 0 : 1)
+archive/custody/ops/20261020/r16d-main.swift	7	code	exit(result.ok ? 0 : 1)
+archive/custody/ops/20261020/r16e-main.swift	7	code	exit(result.ok ? 0 : 1)
+archive/custody/ops/20261020/r16e-main.swift	10	code	exit(2)
+archive/gor/Packages/gorav/Sources/GorAVFFmpegAdapter/FFmpegSoftwareDecoder.swift	1257	code	if rc == gorav_av_err_exit() { throw NativeError.failed(Int(rc), "open interrupted") }
+archive/gor/Packages/gorav/Sources/GorAVFFmpegAdapter/FFmpegSoftwareDecoder.swift	1853	code	if rc == gorav_av_err_exit() {
+archive/gor/Packages/gorav/Sources/GorAVMacShell/AudioUnitSink.swift	572	code	defer { c.admission.exit() }
+archive/gor/Packages/gorav/Sources/GorAVMacShell/AudioUnitSink.swift	1086	code	defer { ctx.admission.exit() }
+archive/gor/Packages/gorav/Sources/GorAVMacShell/AudioUnitSink.swift	1577	code	defer { c.admission.exit() }
+archive/gor/Packages/gorav/Sources/GorAVMetalPresenter/cli/MetalCheck.swift	28	code	Foundation.exit(1)
+archive/gor/Packages/gorav/Sources/GorAVMetalPresenter/cli/MetalCheck.swift	61	code	Foundation.exit(2)
+archive/gor/Packages/gorav/Sources/GorAVMetalPresenter/cli/MetalCheck.swift	68	code	Foundation.exit(2)
+archive/gor/Packages/gorav/Sources/GorAVMetalPresenter/cli/MetalCheck.swift	93	code	Foundation.exit(1)
+archive/gor/Packages/gorav/Sources/GorAVMetalPresenter/cli/MetalCheck.swift	95	code	Foundation.exit(0)
+archive/gor/Packages/gorav/Sources/GorAVMetalPresenter/cli/MetalCheck.swift	544	code	Foundation.exit(3)
+archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/SPSC.swift	59	code	@inline(__always) public func exit() { gorav_admit_exit(cell) }
+archive/gor/Packages/gorav/Sources/active-transport-tests/main.swift	21	code	print("FAIL missing local fixture"); exit(2)
+archive/gor/Packages/gorav/Sources/active-transport-tests/main.swift	70	code	guard let port else { print("FAIL server startup"); stopServer(); exit(2) }
+archive/gor/Packages/gorav/Sources/active-transport-tests/main.swift	80	code	guard let binding = decoder.currentBinding() else { print("FAIL no active binding"); stopServer(); exit(2) }
+archive/gor/Packages/gorav/Sources/active-transport-tests/main.swift	84	code	guard case .success(let first) = snapshot() else { print("FAIL no transport snapshot"); stopServer(); exit(2) }
+archive/gor/Packages/gorav/Sources/active-transport-tests/main.swift	127	code	guard let reopened = decoder.currentBinding() else { print("FAIL reopen binding"); stopServer(); exit(2) }
+archive/gor/Packages/gorav/Sources/active-transport-tests/main.swift	134	code	exit(failures == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/admission-tests/main.swift	549	code	Foundation.exit(failures == 0 && envSkips == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/adversarial-seek-tests/AdversarialSeekTests.swift	77	code	exit(2)
+archive/gor/Packages/gorav/Sources/adversarial-seek-tests/AdversarialSeekTests.swift	301	code	exit(failures == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/ass-duplicate-format-tests/main.swift	46	code	exit(c.fail == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/audio-baseline-tests/AudioBaselineTests.swift	12	code	exit(2)
+archive/gor/Packages/gorav/Sources/audio-baseline-tests/AudioBaselineTests.swift	16	code	print("FAIL session identity exhaustion"); exit(1)
+archive/gor/Packages/gorav/Sources/audio-baseline-tests/AudioBaselineTests.swift	39	code	print("FAIL PCM shape/order/handle"); exit(1)
+archive/gor/Packages/gorav/Sources/audio-baseline-tests/AudioBaselineTests.swift	45	code	print("FAIL native \(code) \(summary)"); exit(1)
+archive/gor/Packages/gorav/Sources/audio-baseline-tests/AudioBaselineTests.swift	51	code	print("FAIL opened=\(opened) pcm=\(pcm) bytes=\(bytes) eos=\(eos)"); exit(1)
+archive/gor/Packages/gorav/Sources/audio-baseline-tests/AudioBaselineTests.swift	55	code	print("FAIL closed pull"); exit(1)
+archive/gor/Packages/gorav/Sources/audio-baseline-tests/AudioBaselineTests.swift	60	code	print("FAIL open \(error)"); exit(1)
+archive/gor/Packages/gorav/Sources/audio-continuity-tests/main.swift	70	code	exit(failures == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/audio-delay-tests/main.swift	44	code	print("FAIL pacing init"); exit(1)
+archive/gor/Packages/gorav/Sources/audio-delay-tests/main.swift	51	code	guard let base = pacing.wallEpochValue(atHost: 101.0) else { print("FAIL base value"); exit(1) }
+archive/gor/Packages/gorav/Sources/audio-delay-tests/main.swift	104	code	exit(failed == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/audio-interrupt-tests/main.swift	95	code	print("audio-interrupt-tests: \(failures) FAIL"); exit(1)
+archive/gor/Packages/gorav/Sources/audio-interrupt-tests/main.swift	238	code	exit(failures == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/audio-refusal-tests/AudioRefusalTests.swift	95	code	exit(badCount == 0 ? 0 : 77)
+archive/gor/Packages/gorav/Sources/audio-seek-tests/AudioSeekTests.swift	10	code	if !condition { print("FAIL \(message)"); exit(1) }
+archive/gor/Packages/gorav/Sources/audio-seek-tests/AudioSeekTests.swift	34	code	exit(78)
+archive/gor/Packages/gorav/Sources/audio-seek-tests/AudioSeekTests.swift	37	code	guard let session = PlaybackIdentityAuthority.shared.issue() else { print("FAIL session exhaustion"); exit(1) }
+archive/gor/Packages/gorav/Sources/audio-seek-tests/AudioSeekTests.swift	42	code	print("FAIL descriptor"); exit(1)
+archive/gor/Packages/gorav/Sources/audio-seek-tests/AudioSeekTests.swift	56	code	print("FAIL seek \(result)"); exit(1)
+archive/gor/Packages/gorav/Sources/audio-seek-tests/AudioSeekTests.swift	70	code	guard let timing = envelope.timing, let gap = timing.gapFromTarget else { print("FAIL missing PCM timing"); exit(1) }
+archive/gor/Packages/gorav/Sources/audio-seek-tests/AudioSeekTests.swift	81	code	case .failed(let code, let summary): print("FAIL PCM \(code) \(summary)"); exit(1)
+archive/gor/Packages/gorav/Sources/audio-seek-tests/AudioSeekTests.swift	82	code	case .endOfStream: print("FAIL EOS before landing"); exit(1)
+archive/gor/Packages/gorav/Sources/audio-seek-tests/AudioSeekTests.swift	88	code	guard let next = await decoder.seekDescriptor(session: session) else { print("FAIL descriptor after seek"); exit(1) }
+archive/gor/Packages/gorav/Sources/audio-seek-tests/AudioSeekTests.swift	96	code	} catch { print("FAIL \(error)"); exit(1) }
+archive/gor/Packages/gorav/Sources/audio-test/AudioTest.swift	15	code	if ProcessInfo.processInfo.environment["GORAV_RBLOCK_ONLY"] == "1" { exit(0) }
+archive/gor/Packages/gorav/Sources/audio-test/AudioTest.swift	18	code	mark("B: pin"); do { try decoder.pinLocalRoots([KIT]) } catch { print("K4 FAIL: pin \(error)"); exit(66) }
+archive/gor/Packages/gorav/Sources/audio-test/AudioTest.swift	21	code	catch { print("K4 FAIL: open \(error)"); exit(67) }
+archive/gor/Packages/gorav/Sources/audio-test/AudioTest.swift	31	code	case .failed(let code, let summary): print("K4 FAIL: failed \(code) \(summary)"); exit(70)
+archive/gor/Packages/gorav/Sources/audio-test/AudioTest.swift	39	code	if digest == expected && sawEOS { print("K4_AUDIO_PASS") } else { print("K4_AUDIO_MISMATCH"); exit(71) }
+archive/gor/Packages/gorav/Sources/audio-test/AudioTest.swift	55	code	case .failed(let c, let sm): print("K8 FAIL: \(c) \(sm)"); exit(70)
+archive/gor/Packages/gorav/Sources/audio-test/AudioTest.swift	77	code	} else { print("K8_AUDIO_RING_FAIL"); exit(72) }
+archive/gor/Packages/gorav/Sources/audio-test/AudioTest.swift	104	code	if !(fifoOK && lossOK) { exit(73) }
+archive/gor/Packages/gorav/Sources/audio-test/AudioTest.swift	106	code	exit(0)
+archive/gor/Packages/gorav/Sources/audio-test/AudioTest.swift	241	code	if fails != 0 { exit(74) }
+archive/gor/Packages/gorav/Sources/audio-track-selection-tests/main.swift	30	code	exit(78)
+archive/gor/Packages/gorav/Sources/audio-track-selection-tests/main.swift	49	code	guard let p = pcm else { print("FAIL no PCM frame"); exit(1) }
+archive/gor/Packages/gorav/Sources/audio-track-selection-tests/main.swift	60	code	exit(1)
+archive/gor/Packages/gorav/Sources/audio-track-selection-tests/main.swift	64	code	exit(failures == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/autoload-tests/main.swift	113	code	if passed + failed == 0 { print("ALL_CHECKS_PASS n=0"); exit(1) }
+archive/gor/Packages/gorav/Sources/autoload-tests/main.swift	114	code	if failed == 0 { print("ALL_CHECKS_PASS n=\(passed)"); exit(0) }
+archive/gor/Packages/gorav/Sources/autoload-tests/main.swift	115	code	print("FAILURES=\(failed)"); exit(1)
+archive/gor/Packages/gorav/Sources/avsync-golden-tests/AVSyncGoldenChecker.swift	58	code	exit(2)
+archive/gor/Packages/gorav/Sources/avsync-golden-tests/AVSyncGoldenChecker.swift	65	code	guard avsyncBase.fail == 0, avsyncBase.pass > 0, avsyncPlus.fail > 0, avsyncMinus.fail > 0 else { exit(1) }
+archive/gor/Packages/gorav/Sources/b-gate-tests/BoundsTable.swift	27	code	exit(2)
+archive/gor/Packages/gorav/Sources/b-gate-tests/BoundsTable.swift	36	code	exit(2)
+archive/gor/Packages/gorav/Sources/b-gate-tests/main.swift	50	code	func fail(_ msg: String) -> Never { print("B-GATE BAD: \(msg)"); Foundation.exit(1) }
+archive/gor/Packages/gorav/Sources/b-gate-tests/main.swift	64	code	Foundation.exit(NOT_RUN)
+archive/gor/Packages/gorav/Sources/b-gate-tests/main.swift	70	code	Foundation.exit(NOT_RUN)
+archive/gor/Packages/gorav/Sources/b-gate-tests/main.swift	288	code	Foundation.exit(0)
+archive/gor/Packages/gorav/Sources/b-gate-tests/main.swift	293	code	Foundation.exit(UNRUN)
+archive/gor/Packages/gorav/Sources/cache-parity-tests/Sources/cache-parity-tests/main.swift	200	code	exit(failures == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/chapter-menu-tests/main.swift	78	code	exit(failures == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/chrome-state-tests/main.swift	20	code	print("FAIL vectors-unreadable"); exit(1)
+archive/gor/Packages/gorav/Sources/chrome-state-tests/main.swift	144	code	exit(fail == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/codec-decode-matrix-tests/main.swift	127	code	exit(2)
+archive/gor/Packages/gorav/Sources/codec-decode-matrix-tests/main.swift	135	code	exit(2)
+archive/gor/Packages/gorav/Sources/codec-decode-matrix-tests/main.swift	139	code	exit(2)
+archive/gor/Packages/gorav/Sources/codec-decode-matrix-tests/main.swift	191	code	exit(ok ? 0 : 1)
+archive/gor/Packages/gorav/Sources/codec-decode-matrix-tests/main.swift	194	code	exit(failures.isEmpty ? 0 : 1)
+archive/gor/Packages/gorav/Sources/coexist-test/CoexistTest.swift	59	code	exit(vOK && aOK && vFail == nil && aFail == nil ? 0 : 74)
+archive/gor/Packages/gorav/Sources/color-math-tests/main.swift	5	code	exit(Int32(ColorMathTests.run()))
+archive/gor/Packages/gorav/Sources/color-stage-tests/main.swift	68	code	exit(failed == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/controlbus-tests/main.swift	89	code	exit(failures == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/core-seek-tests/CoreSeekTests.swift	168	code	exit(fail == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/crop-tests/main.swift	271	code	exit(failed == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/cue-output-tests/main.swift	402	code	exit(totalFail == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/cue-sample-counters-tests/main.swift	109	code	if passed + failed == 0 { print("ALL_CHECKS_PASS n=0"); exit(1) }
+archive/gor/Packages/gorav/Sources/cue-sample-counters-tests/main.swift	110	code	if failed == 0 { print("ALL_CHECKS_PASS n=\(passed)"); exit(0) }
+archive/gor/Packages/gorav/Sources/cue-sample-counters-tests/main.swift	111	code	print("FAILURES=\(failed)"); exit(1)
+archive/gor/Packages/gorav/Sources/cue-sample-out-tests/main.swift	123	code	if passed + failed == 0 { print("ALL_CHECKS_PASS n=0"); exit(1) }
+archive/gor/Packages/gorav/Sources/cue-sample-out-tests/main.swift	124	code	if failed == 0 { print("ALL_CHECKS_PASS n=\(passed)"); exit(0) }
+archive/gor/Packages/gorav/Sources/cue-sample-out-tests/main.swift	125	code	print("FAILURES=\(failed)"); exit(1)
+archive/gor/Packages/gorav/Sources/decode-line-gate-tests/main.swift	74	code	exit(failed == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/decoder-inventory-tests/main.swift	90	code	exit(failed == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/demux-parity-tests/DemuxParity.swift	65	code	guard CommandLine.arguments.count > 1 else { print("NOT_RUN: usage demux-parity-tests <file>"); exit(2) }
+archive/gor/Packages/gorav/Sources/demux-parity-tests/DemuxParity.swift	67	code	guard let data = FileManager.default.contents(atPath: path) else { print("NOT_RUN: cannot read \(path)"); exit(2) }
+archive/gor/Packages/gorav/Sources/demux-parity-tests/DemuxParity.swift	69	code	do { lab = try labSide([UInt8](data)) } catch { print("FAIL lab demux error: \(error)"); print("PARITY pass=0 fail=1"); exit(1) }
+archive/gor/Packages/gorav/Sources/demux-parity-tests/DemuxParity.swift	70	code	guard let av = avSide(path) else { print("NOT_RUN: avformat could not open \(path)"); exit(2) }
+archive/gor/Packages/gorav/Sources/demux-parity-tests/DemuxParity.swift	89	code	exit(fail == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/e1-headless-tests/main.swift	49	code	func fail(_ msg: String) -> Never { print("E1-HEADLESS BAD: \(msg)"); Foundation.exit(1) }
+archive/gor/Packages/gorav/Sources/e1-headless-tests/main.swift	54	code	Foundation.exit(NOT_RUN)
+archive/gor/Packages/gorav/Sources/e1-headless-tests/main.swift	265	code	Foundation.exit(NOT_RUN)
+archive/gor/Packages/gorav/Sources/e1-headless-tests/main.swift	850	code	Foundation.exit(0)
+archive/gor/Packages/gorav/Sources/e1-headless-tests/main.swift	854	code	Foundation.exit(UNRUN)
+archive/gor/Packages/gorav/Sources/e1-shapes-tests/main.swift	55	code	Foundation.exit(NOT_RUN)
+archive/gor/Packages/gorav/Sources/e1-shapes-tests/main.swift	59	code	Foundation.exit(NOT_RUN)
+archive/gor/Packages/gorav/Sources/e1-shapes-tests/main.swift	66	code	Foundation.exit(NOT_RUN)
+archive/gor/Packages/gorav/Sources/e1-shapes-tests/main.swift	99	code	Foundation.exit(NOT_RUN)
+archive/gor/Packages/gorav/Sources/e1-shapes-tests/main.swift	162	code	Foundation.exit(1)
+archive/gor/Packages/gorav/Sources/e1-shapes-tests/main.swift	175	code	Foundation.exit(0)
+archive/gor/Packages/gorav/Sources/e1-shapes-tests/main.swift	178	code	Foundation.exit(1)
+archive/gor/Packages/gorav/Sources/e1-shapes-tests/main.swift	183	code	Foundation.exit(UNRUN)
+archive/gor/Packages/gorav/Sources/e1-shell-colour-tests/main.swift	54	code	Foundation.exit(2)
+archive/gor/Packages/gorav/Sources/e1-shell-colour-tests/main.swift	61	code	Foundation.exit(2)
+archive/gor/Packages/gorav/Sources/e1-shell-colour-tests/main.swift	67	code	Foundation.exit(2)
+archive/gor/Packages/gorav/Sources/e1-shell-colour-tests/main.swift	73	code	Foundation.exit(2)
+archive/gor/Packages/gorav/Sources/e1-shell-colour-tests/main.swift	77	code	Foundation.exit(2)
+archive/gor/Packages/gorav/Sources/e1-shell-colour-tests/main.swift	130	code	catch { print("E1-SHELL-COLOUR FAIL \(shapeName): pinLocalRoots \(error)"); Foundation.exit(1) }
+archive/gor/Packages/gorav/Sources/e1-shell-colour-tests/main.swift	133	code	catch { print("E1-SHELL-COLOUR NOT_RUN \(shapeName): open refused typed: \(error)"); Foundation.exit(2) }
+archive/gor/Packages/gorav/Sources/e1-shell-colour-tests/main.swift	153	code	Foundation.exit(1)
+archive/gor/Packages/gorav/Sources/e1-shell-colour-tests/main.swift	164	code	Foundation.exit(1)
+archive/gor/Packages/gorav/Sources/e1-shell-colour-tests/main.swift	170	code	if sawFrames == 0 { print("E1-SHELL-COLOUR NOT_RUN \(shapeName): zero frames decoded"); Foundation.exit(2) }
+archive/gor/Packages/gorav/Sources/e1-shell-colour-tests/main.swift	171	code	if vtFrames == sawFrames { print("E1-SHELL-COLOUR NOT_RUN \(shapeName): all frames VT (host armed zero-copy); CPU wiring leg not exercised"); Foundation.exit(2) }
+archive/gor/Packages/gorav/Sources/e1-shell-colour-tests/main.swift	173	code	Foundation.exit(1)
+archive/gor/Packages/gorav/Sources/e1-shell-colour-tests/main.swift	178	code	Foundation.exit(2)
+archive/gor/Packages/gorav/Sources/e1-shell-colour-tests/main.swift	182	code	Foundation.exit(1)
+archive/gor/Packages/gorav/Sources/e1-shell-colour-tests/main.swift	189	code	Foundation.exit(1)
+archive/gor/Packages/gorav/Sources/e1-shell-colour-tests/main.swift	205	code	Foundation.exit(1)
+archive/gor/Packages/gorav/Sources/e1-shell-colour-tests/main.swift	209	code	Foundation.exit(1)
+archive/gor/Packages/gorav/Sources/e1-shell-colour-tests/main.swift	212	code	Foundation.exit(0)
+archive/gor/Packages/gorav/Sources/e1-shell-colour-tests/main.swift	216	code	if sawFrames == 0 { print("E1-SHELL-COLOUR NOT_RUN \(shapeName): zero frames decoded"); Foundation.exit(2) }
+archive/gor/Packages/gorav/Sources/e1-shell-colour-tests/main.swift	217	code	if vtFrames > 0 { print("E1-SHELL-COLOUR NOT_RUN \(shapeName): host delivered VT payloads (zero-copy armed); typed nil-payload leg not exercised"); Foundation.exit(2) }
+archive/gor/Packages/gorav/Sources/e1-shell-colour-tests/main.swift	220	code	Foundation.exit(1)
+archive/gor/Packages/gorav/Sources/e1-shell-colour-tests/main.swift	228	code	Foundation.exit(0)
+archive/gor/Packages/gorav/Sources/e1-shell-colour-tests/main.swift	231	code	Foundation.exit(1)
+archive/gor/Packages/gorav/Sources/e1-shell-colour-tests/main.swift	234	code	Foundation.exit(1)
+archive/gor/Packages/gorav/Sources/e1-shell-colour-tests/main.swift	237	code	Foundation.exit(77)
+archive/gor/Packages/gorav/Sources/e1-vt-live-gate/main.swift	27	code	Foundation.exit(1)
+archive/gor/Packages/gorav/Sources/e1-vt-live-gate/main.swift	33	code	Foundation.exit(2)
+archive/gor/Packages/gorav/Sources/e1-vt-live-gate/main.swift	140	code	Foundation.exit(0)
+archive/gor/Packages/gorav/Sources/e1-vt-live-gate/main.swift	143	code	Foundation.exit(3) // unreachable: the task always exits or signals-then-hangs is a gate failure
+archive/gor/Packages/gorav/Sources/e1-vt-live-gate/main.swift	146	code	Foundation.exit(77)
+archive/gor/Packages/gorav/Sources/embedded-cue-tests/main.swift	271	code	exit(c.fail == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/embedded-session-tests/main.swift	86	code	exit(failed == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/embedded-volume-tests/main.swift	153	code	exit(failures == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/feedrefusal-tests/main.swift	113	code	exit(1)
+archive/gor/Packages/gorav/Sources/frame-dump/FrameDump.swift	20	code	exit(RawPlaneDump.runSelfTest() ? 0 : 1)
+archive/gor/Packages/gorav/Sources/frame-dump/FrameDump.swift	32	code	if dumpYUV { do { try FileManager.default.createDirectory(atPath: yuvDir, withIntermediateDirectories: true) } catch { print("FRAME_DUMP FAIL: mkdir yuv \(error)"); exit(60) } }
+archive/gor/Packages/gorav/Sources/frame-dump/FrameDump.swift	34	code	catch { print("FRAME_DUMP FAIL: mkdir \(error)"); exit(60) }
+archive/gor/Packages/gorav/Sources/frame-dump/FrameDump.swift	36	code	if rawPlanes { do { try FileManager.default.createDirectory(atPath: rawDir, withIntermediateDirectories: true) } catch { print("FRAME_DUMP FAIL: mkdir raw \(error)"); exit(60) } }
+archive/gor/Packages/gorav/Sources/frame-dump/FrameDump.swift	40	code	catch { print("FRAME_DUMP FAIL: pinLocalRoots \(error)"); exit(66) }
+archive/gor/Packages/gorav/Sources/frame-dump/FrameDump.swift	44	code	} catch { print("FRAME_DUMP FAIL: open \(error)"); exit(67) }
+archive/gor/Packages/gorav/Sources/frame-dump/FrameDump.swift	55	code	print("FRAME_DUMP FAIL: raw planes refused (coverage or lease)"); exit(73)
+archive/gor/Packages/gorav/Sources/frame-dump/FrameDump.swift	61	code	print("FRAME_DUMP FAIL: raw geometry inconsistent plane=\(pi)"); exit(74)
+archive/gor/Packages/gorav/Sources/frame-dump/FrameDump.swift	65	code	print("FRAME_DUMP FAIL: write raw \(name)"); exit(75)
+archive/gor/Packages/gorav/Sources/frame-dump/FrameDump.swift	94	code	print("FRAME_DUMP FAIL: write yuv \(base)\(names[pi])"); exit(72)
+archive/gor/Packages/gorav/Sources/frame-dump/FrameDump.swift	110	code	print("FRAME_DUMP FAIL: write \(name)"); exit(68)
+archive/gor/Packages/gorav/Sources/frame-dump/FrameDump.swift	113	code	print("FRAME_DUMP FAIL: frame not yuv420p with 3 planes"); exit(69)
+archive/gor/Packages/gorav/Sources/frame-dump/FrameDump.swift	119	code	print("FRAME_DUMP FAIL: failed \(code) \(summary)"); exit(70)
+archive/gor/Packages/gorav/Sources/frame-dump/FrameDump.swift	129	code	exit(71)
+archive/gor/Packages/gorav/Sources/frame-lease-tests/main.swift	15	code	if condition { print("PASS \(id) \(detail)") } else { print("FAIL \(id) \(detail)"); exit(1) }
+archive/gor/Packages/gorav/Sources/frame-lease-tests/main.swift	238	code	print("FAIL \(label) (timeout)"); exit(1)
+archive/gor/Packages/gorav/Sources/frame-lease-tests/main.swift	268	code	guard case .success = bridge.store.pin(4, seekGeneration: 1) else { print("FAIL B4b"); exit(1) }
+archive/gor/Packages/gorav/Sources/frame-lease-tests/main.swift	293	code	guard case .success = bridge.store.pin(6, seekGeneration: 2) else { print("FAIL B7b"); exit(1) }
+archive/gor/Packages/gorav/Sources/frame-tap-tests/main.swift	57	code	exit(failed == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/gorav-first-frame/FirstFrame.swift	47	code	guard pinnedBytes.count == 574 else { print("REFUSE: embedded byte count"); exit(64) }
+archive/gor/Packages/gorav/Sources/gorav-first-frame/FirstFrame.swift	52	code	exit(66)
+archive/gor/Packages/gorav/Sources/gorav-first-frame/FirstFrame.swift	60	code	exit(67)
+archive/gor/Packages/gorav/Sources/gorav-first-frame/FirstFrame.swift	89	code	exit(70)
+archive/gor/Packages/gorav/Sources/gorav-first-frame/FirstFrame.swift	95	code	exit(0)
+archive/gor/Packages/gorav/Sources/gorav-first-frame/FirstFrame.swift	98	code	exit(71)
+archive/gor/Packages/gorav/Sources/gorav-loglines-tests/main.swift	92	code	exit(Int32(failures))
+archive/gor/Packages/gorav/Sources/gorav-play/GorAVPlay.swift	80	code	Foundation.exit(2)
+archive/gor/Packages/gorav/Sources/gorav-play/GorAVPlay.swift	95	code	Foundation.exit(2)
+archive/gor/Packages/gorav/Sources/gorav-play/GorAVPlay.swift	116	code	Foundation.exit(1)
+archive/gor/Packages/gorav/Sources/gorav-play/GorAVPlay.swift	126	code	Foundation.exit(1)
+archive/gor/Packages/gorav/Sources/gorav-play/GorAVPlay.swift	133	code	Foundation.exit(0)
+archive/gor/Packages/gorav/Sources/gorav-play/GorAVPlay.swift	141	code	Foundation.exit(1)
+archive/gor/Packages/gorav/Sources/gorav-play/GorAVPlay.swift	159	code	Foundation.exit(1)
+archive/gor/Packages/gorav/Sources/gorav-play/GorAVPlay.swift	166	code	Foundation.exit(0)
+archive/gor/Packages/gorav/Sources/gorav-play/GorAVPlay.swift	178	code	Foundation.exit(3)
+archive/gor/Packages/gorav/Sources/gorav-presentsampler-tests/main.swift	67	code	exit(counter.failures == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/gorav-probe/main.swift	92	code	FileHandle.standardError.write(Data((message + "\n").utf8)); exit(code)
+archive/gor/Packages/gorav/Sources/gorav-sink-check/SinkCheck.swift	22	code	Foundation.exit(2)
+archive/gor/Packages/gorav/Sources/gorav-sink-check/SinkCheck.swift	36	code	Foundation.exit(1)
+archive/gor/Packages/gorav/Sources/gorav-sink-check/SinkCheck.swift	47	code	Foundation.exit(0)
+archive/gor/Packages/gorav/Sources/gorav-sink-check/SinkCheck.swift	58	code	Foundation.exit(3)
+archive/gor/Packages/gorav/Sources/hdr-presenter-tests/main.swift	108	code	exit(failed == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/hosttransform-policy-tests/main.swift	117	code	exit(failures == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/hosttransform-tests/main.swift	99	code	exit(failures == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/hud-state-tests/main.swift	20	code	print("FAIL vectors-unreadable"); exit(1)
+archive/gor/Packages/gorav/Sources/hud-state-tests/main.swift	290	code	exit(1)
+archive/gor/Packages/gorav/Sources/hud-state-tests/main.swift	294	code	exit(2)
+archive/gor/Packages/gorav/Sources/hud-state-tests/main.swift	296	code	exit(0)
+archive/gor/Packages/gorav/Sources/hudgrain-tests/main.swift	81	code	exit(1)
+archive/gor/Packages/gorav/Sources/isolation-test/IsolationTest.swift	58	code	guard let h = firstHandle else { print("K12: no frame(BAD)"); exit(75) }
+archive/gor/Packages/gorav/Sources/isolation-test/IsolationTest.swift	67	code	exit(k11 && k12 ? 0 : 75)
+archive/gor/Packages/gorav/Sources/k9-adversarial/K9Adversarial.swift	181	code	exit(fails == 0 ? 0 : 76)
+archive/gor/Packages/gorav/Sources/keypress-tests/main.swift	56	code	exit(failures==0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/l3-convert-matrix-tests/main.swift	221	code	exit(2)
+archive/gor/Packages/gorav/Sources/l3-convert-matrix-tests/main.swift	226	code	exit(2)
+archive/gor/Packages/gorav/Sources/l3-convert-matrix-tests/main.swift	244	code	exit(failCount == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/l4-hwdecode-tests/L4HWDecodeTests.swift	35	code	exit(78)
+archive/gor/Packages/gorav/Sources/l4-hwdecode-tests/L4HWDecodeTests.swift	41	code	exit(78)
+archive/gor/Packages/gorav/Sources/l4-hwdecode-tests/L4HWDecodeTests.swift	45	code	exit(78)
+archive/gor/Packages/gorav/Sources/l4-hwdecode-tests/L4HWDecodeTests.swift	55	code	if failures > 0 { print("L4_HWDECODE_TESTS FAIL failures=\(failures)"); Foundation.exit(1) }
+archive/gor/Packages/gorav/Sources/l4-hwdecode-tests/L4HWDecodeTests.swift	57	code	Foundation.exit(0)
+archive/gor/Packages/gorav/Sources/l4-hwdecode-tests/L4HWDecodeTests.swift	78	code	Foundation.exit(1)
+archive/gor/Packages/gorav/Sources/l4-hwdecode-tests/L4HWDecodeTests.swift	97	code	Foundation.exit(78)
+archive/gor/Packages/gorav/Sources/l4-hwdecode-tests/L4HWDecodeTests.swift	103	code	Foundation.exit(78)
+archive/gor/Packages/gorav/Sources/l4-hwdecode-tests/L4HWDecodeTests.swift	390	code	Foundation.exit(1)
+archive/gor/Packages/gorav/Sources/live-control-tests/main.swift	25	code	print("FAIL python-vectors-unreadable"); exit(1)
+archive/gor/Packages/gorav/Sources/live-control-tests/main.swift	278	code	exit(fail == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/media-inventory-tests/main.swift	79	code	exit(failures == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/minimize-route-tests/main.swift	22	code	exit(failures==0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/misaligned-load-tests/main.swift	164	code	exit(fail == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/n6-native-tests/N6NativeTests.swift	118	code	if failed != 0 { exit(1) }
+archive/gor/Packages/gorav/Sources/observation-tests/main.swift	121	code	exit(fail == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/open-intent-composite-tests/main.swift	71	code	Foundation.exit(failures == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/open-intent-composite-tests/main.swift	74	code	Foundation.exit(UNRUN)
+archive/gor/Packages/gorav/Sources/open-intent-dispatch-tests/main.swift	71	code	Foundation.exit(failures == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/open-intent-dispatch-tests/main.swift	74	code	Foundation.exit(UNRUN)
+archive/gor/Packages/gorav/Sources/open-url-tests/main.swift	56	code	exit(failed == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/parity-pixel-tests/main.swift	50	code	exit(2)
+archive/gor/Packages/gorav/Sources/parity-pixel-tests/main.swift	59	code	exit(2)
+archive/gor/Packages/gorav/Sources/parity-pixel-tests/main.swift	68	code	exit(1)
+archive/gor/Packages/gorav/Sources/parity-pixel-tests/main.swift	76	code	catch { print("PARITY FAIL \(shapeName): pinLocalRoots \(error)"); exit(1) }
+archive/gor/Packages/gorav/Sources/parity-pixel-tests/main.swift	82	code	exit(2)
+archive/gor/Packages/gorav/Sources/parity-pixel-tests/main.swift	201	code	exit(1)
+archive/gor/Packages/gorav/Sources/parity-pixel-tests/main.swift	208	code	exit(0)
+archive/gor/Packages/gorav/Sources/pause-resume-tests/PauseResumeTests.swift	308	code	exit(failures == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/pgs-fixture-tests/main.swift	19	code	exit(2)
+archive/gor/Packages/gorav/Sources/pgs-fixture-tests/main.swift	32	code	exit(1)
+archive/gor/Packages/gorav/Sources/pgs-fixture-tests/main.swift	52	code	exit(1)
+archive/gor/Packages/gorav/Sources/pgs-fixture-tests/main.swift	60	code	exit(1)
+archive/gor/Packages/gorav/Sources/pgs-fixture-tests/main.swift	100	code	exit(1)
+archive/gor/Packages/gorav/Sources/pgs-fixture-tests/main.swift	103	code	exit(0)
+archive/gor/Packages/gorav/Sources/photon-admission-tests/main.swift	212	code	exit(fail == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/photon-export-binding-tests/main.swift	968	code	if fail > 0 { exit(1) }
+archive/gor/Packages/gorav/Sources/photon-measurement-tests/main.swift	146	code	exit(fail == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/photon-sharp-tests/main.swift	21	code	print("FAIL fixture-unreadable \(name)"); exit(1)
+archive/gor/Packages/gorav/Sources/photon-sharp-tests/main.swift	77	code	exit(fail == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/playback-position-tests/main.swift	70	code	exit(78)
+archive/gor/Packages/gorav/Sources/playback-position-tests/main.swift	78	code	exit(78)
+archive/gor/Packages/gorav/Sources/playback-position-tests/main.swift	101	code	print("FAIL no first frame with a usable pts"); exit(1)
+archive/gor/Packages/gorav/Sources/playback-position-tests/main.swift	123	code	print("FAIL no frame after seek"); exit(1)
+archive/gor/Packages/gorav/Sources/playback-position-tests/main.swift	153	code	exit(1)
+archive/gor/Packages/gorav/Sources/playback-position-tests/main.swift	157	code	exit(failures == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/playback-test/PlaybackTest.swift	18	code	exit(78)
+archive/gor/Packages/gorav/Sources/playback-test/PlaybackTest.swift	27	code	catch { print("K3 FAIL: pinLocalRoots \(error)"); exit(66) }
+archive/gor/Packages/gorav/Sources/playback-test/PlaybackTest.swift	31	code	} catch { print("K3 FAIL: open \(error)"); exit(67) }
+archive/gor/Packages/gorav/Sources/playback-test/PlaybackTest.swift	46	code	print("K3 FAIL: failed \(code) \(summary)"); exit(70)
+archive/gor/Packages/gorav/Sources/playback-test/PlaybackTest.swift	61	code	exit(71)
+archive/gor/Packages/gorav/Sources/playback-test/PlaybackTest.swift	208	code	exit(78)
+archive/gor/Packages/gorav/Sources/playback-test/PlaybackTest.swift	249	code	exit(k6fails == 0 && k7ok ? 0 : 71)
+archive/gor/Packages/gorav/Sources/prepared-shot-tests/main.swift	170	code	exit(failures == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/present-heartbeat-tests/main.swift	90	code	exit(failed == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/race-witness-tests/main.swift	53	code	if admitted { cell.exit() }            // must not be reachable
+archive/gor/Packages/gorav/Sources/race-witness-tests/main.swift	65	code	cell.exit()                            // reader finishes its ONE drain
+archive/gor/Packages/gorav/Sources/race-witness-tests/main.swift	102	code	q.async { if cell.enter() { _ = admitted.fetchAdd(1); cell.exit() }; group.leave() }
+archive/gor/Packages/gorav/Sources/race-witness-tests/main.swift	127	code	for _ in 0..<1000 { if cell.enter() { cell.exit() } }  // hot refused path
+archive/gor/Packages/gorav/Sources/race-witness-tests/main.swift	683	comment	// BEFORE the weak-sink check and returns -50 WITHOUT exit() on the nil
+archive/gor/Packages/gorav/Sources/race-witness-tests/main.swift	690	code	if cell.enter() { if sinkIsNil { /* return -50 :271 - no exit() */ } }
+archive/gor/Packages/gorav/Sources/race-witness-tests/main.swift	696	code	if ctl.enter() { if sinkIsNil { ctl.exit() } }
+archive/gor/Packages/gorav/Sources/real-seek-tests/RealSeekTests.swift	25	code	exit(2)
+archive/gor/Packages/gorav/Sources/real-seek-tests/RealSeekTests.swift	46	code	if case .failed(let c, let m) = ev { print("FAIL seq.decode \(c) \(m)"); exit(1) }
+archive/gor/Packages/gorav/Sources/real-seek-tests/RealSeekTests.swift	49	code	} catch { print("FAIL seq.open \(error)"); exit(1) }
+archive/gor/Packages/gorav/Sources/real-seek-tests/RealSeekTests.swift	59	code	guard case .opened = ev0 else { chk("real.opened", false); exit(1) }
+archive/gor/Packages/gorav/Sources/real-seek-tests/RealSeekTests.swift	67	code	guard case .committed(let receipt) = out else { chk("real.committed", false); print("FAIL real.committed outcome=\(out)"); exit(1) }
+archive/gor/Packages/gorav/Sources/real-seek-tests/RealSeekTests.swift	69	code	guard case .nativeReady(let facts) = receipt.outcome else { chk("real.nativeReady", false); exit(1) }
+archive/gor/Packages/gorav/Sources/real-seek-tests/RealSeekTests.swift	103	code	guard case .committed(let r2) = out2 else { chk("real.secondCommitted", false); exit(1) }
+archive/gor/Packages/gorav/Sources/real-seek-tests/RealSeekTests.swift	115	code	} catch { print("FAIL real.path \(error)"); exit(1) }
+archive/gor/Packages/gorav/Sources/real-seek-tests/RealSeekTests.swift	117	code	exit(fail == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/refusal-tests/RefusalTests.swift	92	code	exit(badCount == 0 ? 0 : 77)
+archive/gor/Packages/gorav/Sources/remember-tests/main.swift	167	code	if passed + failed == 0 { print("ALL_CHECKS_PASS n=0"); exit(1) }
+archive/gor/Packages/gorav/Sources/remember-tests/main.swift	168	code	if failed == 0 { print("ALL_CHECKS_PASS n=\(passed)"); exit(0) }
+archive/gor/Packages/gorav/Sources/remember-tests/main.swift	169	code	print("FAILURES=\(failed)"); exit(1)
+archive/gor/Packages/gorav/Sources/remote-source-tests/main.swift	76	code	print("remote-source-tests: \(failures) FAIL"); exit(1)
+archive/gor/Packages/gorav/Sources/remote-source-tests/main.swift	175	code	print("remote-source-tests: \(failures) FAIL"); exit(1)
+archive/gor/Packages/gorav/Sources/remote-source-tests/main.swift	207	code	exit(1)
+archive/gor/Packages/gorav/Sources/remote-source-tests/main.swift	211	code	exit(78)
+archive/gor/Packages/gorav/Sources/remote-source-tests/main.swift	214	code	exit(0)
+archive/gor/Packages/gorav/Sources/render-graph-tests/main.swift	217	code	exit(failed == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/sample-tests/main.swift	151	code	if passed + failed == 0 { print("ALL_CHECKS_PASS n=0"); exit(1) }
+archive/gor/Packages/gorav/Sources/sample-tests/main.swift	152	code	if failed == 0 { print("ALL_CHECKS_PASS n=\(passed)"); exit(0) }
+archive/gor/Packages/gorav/Sources/sample-tests/main.swift	153	code	print("FAILURES=\(failed)"); exit(1)
+archive/gor/Packages/gorav/Sources/seek-composition-tests/SeekCompositionTests.swift	115	code	exit(failures == 0 ? 2 : 1)
+archive/gor/Packages/gorav/Sources/seek-composition-tests/SeekCompositionTests.swift	537	code	exit(1)
+archive/gor/Packages/gorav/Sources/seek-composition-tests/SeekCompositionTests.swift	555	code	exit(1)
+archive/gor/Packages/gorav/Sources/seek-composition-tests/SeekCompositionTests.swift	571	code	if seekVectorStatus != 0 { exit(seekVectorStatus) }
+archive/gor/Packages/gorav/Sources/seek-composition-tests/SeekCompositionTests.swift	572	code	exit(failures == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/seek-contract-tests/SeekContractTests.swift	361	code	if fail != 0 { exit(1) }
+archive/gor/Packages/gorav/Sources/seek-funnel-tests/main.swift	186	code	if failed != 0 { exit(1) }
+archive/gor/Packages/gorav/Sources/seek-landing-tests/main.swift	5	code	exit(Int32(SeekLandingTests.run() + SeekLegDriverTests.run()))
+archive/gor/Packages/gorav/Sources/seek-pacing-tests/SeekPacingTests.swift	189	code	exit(failures == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/seek-restart-probe/main.swift	38	code	print("SEEK-RESTART NOT_RUN: missing fixture \(fixture)"); fflush(stdout); Foundation.exit(NOT_RUN)
+archive/gor/Packages/gorav/Sources/seek-target-tests/main.swift	52	code	exit(counter.failures == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/seek-test/SeekTest.swift	18	code	catch { print("K5 FAIL: open \(error)"); exit(67) }
+archive/gor/Packages/gorav/Sources/seek-test/SeekTest.swift	69	code	if fails == 0 { print("K5_SEEK_PASS"); exit(0) }
+archive/gor/Packages/gorav/Sources/seek-test/SeekTest.swift	70	code	print("K5_SEEK_MISMATCH"); exit(71)
+archive/gor/Packages/gorav/Sources/selection-owner-tests/main.swift	193	code	exit(failed == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/session-tests/main.swift	142	code	if passed + failed == 0 { print("ALL_CHECKS_PASS n=0"); exit(1) }
+archive/gor/Packages/gorav/Sources/session-tests/main.swift	143	code	if failed == 0 { print("ALL_CHECKS_PASS n=\(passed)"); exit(0) }
+archive/gor/Packages/gorav/Sources/session-tests/main.swift	144	code	print("FAILURES=\(failed)"); exit(1)
+archive/gor/Packages/gorav/Sources/session-venue-tests/main.swift	22	code	func fail(_ msg: String) -> Never { print("SESSION-VENUE BAD: \(msg)"); Foundation.exit(1) }
+archive/gor/Packages/gorav/Sources/session-venue-tests/main.swift	28	code	Foundation.exit(NOT_RUN)
+archive/gor/Packages/gorav/Sources/session-venue-tests/main.swift	39	code	Foundation.exit(NOT_RUN)
+archive/gor/Packages/gorav/Sources/session-venue-tests/main.swift	310	code	Foundation.exit(0)
+archive/gor/Packages/gorav/Sources/session-venue-tests/main.swift	315	code	Foundation.exit(UNRUN)
+archive/gor/Packages/gorav/Sources/shader-twin-tests/main.swift	53	code	exit(Int32(failed))
+archive/gor/Packages/gorav/Sources/sharpcmd-tests/main.swift	89	code	exit(1)
+archive/gor/Packages/gorav/Sources/shell-mac-test/ShellMacTest.swift	35	code	guard let sink = AudioUnitSink() else { check("SINK_ALLOC", false, "bring-up refused"); exit(78) }
+archive/gor/Packages/gorav/Sources/shell-mac-test/ShellMacTest.swift	55	code	guard let sink = AudioUnitSink() else { check("SINK_ALLOC", false, "bring-up refused"); exit(78) }
+archive/gor/Packages/gorav/Sources/shell-mac-test/ShellMacTest.swift	74	code	guard let sink = AudioUnitSink() else { check("SINK_ALLOC", false, "bring-up refused"); exit(78) }
+archive/gor/Packages/gorav/Sources/shell-mac-test/ShellMacTest.swift	92	code	guard let sink = AudioUnitSink() else { check("SINK_ALLOC", false, "bring-up refused"); exit(78) }
+archive/gor/Packages/gorav/Sources/shell-mac-test/ShellMacTest.swift	108	code	exit(fails == 0 ? 0 : 78)
+archive/gor/Packages/gorav/Sources/shell-seek-bridge-tests/ShellSeekBridgeTests.swift	76	code	exit(2)
+archive/gor/Packages/gorav/Sources/shell-seek-bridge-tests/ShellSeekBridgeTests.swift	301	code	exit(failures == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/stale-pull-tests/main.swift	67	code	exit(fails == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/stereo-shader-tests/StereoShaderCheck.swift	17	code	exit(77)
+archive/gor/Packages/gorav/Sources/stereo-shader-tests/StereoShaderCheck.swift	28	code	exit(1)
+archive/gor/Packages/gorav/Sources/stereo-shader-tests/StereoShaderCheck.swift	35	code	exit(1)
+archive/gor/Packages/gorav/Sources/subtitle-record-tests/main.swift	53	code	exit(78)
+archive/gor/Packages/gorav/Sources/subtitle-record-tests/main.swift	90	code	exit(1)
+archive/gor/Packages/gorav/Sources/subtitle-record-tests/main.swift	94	code	exit(failures == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/subtitle-tests/ASSTests.swift	208	code	if passed == 0 { log("FAILURES=0-but-no-checks"); exit(1) }
+archive/gor/Packages/gorav/Sources/subtitle-tests/ASSTests.swift	210	code	exit(failures == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/subtitle-tests/SRTTests.swift	108	code	exit(failures == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/subtitle-tests/SubtitleControllerTests.swift	139	code	exit(failures == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/subtitle-tests/SubtitlePlanTests.swift	359	code	exit(failures == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/subtitle-tests/SubtitleSidecarPlanTests.swift	42	code	exit(failures == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/subtitle-tests/SubtitleTrackTests.swift	138	code	exit(failures == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/timepos-tests/main.swift	197	code	exit(failures == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/timepos-vector-tests/main.swift	202	code	exit(1)
+archive/gor/Packages/gorav/Sources/timepos-vector-tests/main.swift	209	code	exit(1)
+archive/gor/Packages/gorav/Sources/timepos-vector-tests/main.swift	301	code	exit(1)
+archive/gor/Packages/gorav/Sources/timepos-vector-tests/main.swift	307	code	exit(1)
+archive/gor/Packages/gorav/Sources/timepos-vector-tests/main.swift	345	code	exit(exitCode)
+archive/gor/Packages/gorav/Sources/timing-ledger-tests/SPSCTests.swift	198	code	guard let a = AdmissionCell() else { print("FAIL T23 alloc"); exit(1) }
+archive/gor/Packages/gorav/Sources/timing-ledger-tests/SPSCTests.swift	202	code	a.exit()
+archive/gor/Packages/gorav/Sources/timing-ledger-tests/SPSCTests.swift	205	code	a.exit()
+archive/gor/Packages/gorav/Sources/timing-ledger-tests/TimingLedgerTests.swift	444	code	if failures > 0 || SPSC.failures > 0 { Foundation.exit(1) }
+archive/gor/Packages/gorav/Sources/timing-ledger-tests/TimingLedgerTests.swift	447	code	Foundation.exit(78)
+archive/gor/Packages/gorav/Sources/timing-ledger-tests/TimingLedgerTests.swift	449	code	Foundation.exit(0)
+archive/gor/Packages/gorav/Sources/trace-dump/TraceDump.swift	14	code	print("K13 FAIL: pin"); exit(66)
+archive/gor/Packages/gorav/Sources/trace-dump/TraceDump.swift	19	code	catch { print("K13 FAIL: open \(error)"); exit(67) }
+archive/gor/Packages/gorav/Sources/trace-dump/TraceDump.swift	25	code	case .failed(let c, let sm): print("K13 FAIL: \(c) \(sm)"); exit(70)
+archive/gor/Packages/gorav/Sources/trace-dump/TraceDump.swift	30	code	guard eos else { print("K13 FAIL: no EOS"); exit(71) }
+archive/gor/Packages/gorav/Sources/trace-dump/TraceDump.swift	32	code	case .failure(let r): print("K13 FAIL: trace \(r)"); exit(72)
+archive/gor/Packages/gorav/Sources/trace-dump/TraceDump.swift	61	code	if case .failed(let c, let sm) = ev { print("K13b FAIL: \(c) \(sm)"); exit(73) }
+archive/gor/Packages/gorav/Sources/trace-dump/TraceDump.swift	77	code	exit(0)
+archive/gor/Packages/gorav/Sources/track-surface-tests/main.swift	49	code	check("S0 build succeeds", false); exit(1)
+archive/gor/Packages/gorav/Sources/track-surface-tests/main.swift	71	code	ids: &ids) else { check("S7 refresh build succeeds", false); exit(1) }
+archive/gor/Packages/gorav/Sources/track-surface-tests/main.swift	81	code	selection: sel0, ids: &ids) else { check("S9 added-sidecar build succeeds", false); exit(1) }
+archive/gor/Packages/gorav/Sources/track-surface-tests/main.swift	275	code	check("G9 build succeeds", false); exit(1)
+archive/gor/Packages/gorav/Sources/track-surface-tests/main.swift	282	code	check("G10 build succeeds", false); exit(1)
+archive/gor/Packages/gorav/Sources/track-surface-tests/main.swift	409	code	exit(failures == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/transferit-resolver-tests/main.swift	148	code	exit(1)
+archive/gor/Packages/gorav/Sources/transferit-resolver-tests/main.swift	164	code	exit(fail == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/transport-vector-tests/main.swift	88	code	if run(m).fail == 0 { print("active-transport-tests: negative control \(name) did not fail"); exit(1) }
+archive/gor/Packages/gorav/Sources/transport-vector-tests/main.swift	94	code	exit(result.fail == 0 && result.pass >= 16 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/uniform-packing-tests/main.swift	50	code	exit(failed == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/untagged-color-tests/main.swift	191	code	exit(failCount == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/video-refusal-tests/VideoRefusalTests.swift	107	code	exit(badCount == 0 ? 0 : 77)
+archive/gor/Packages/gorav/Sources/vtt-parser-tests/main.swift	174	code	exit(fail == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Sources/window-mode-tests/main.swift	163	code	exit(fail == 0 ? 0 : 1)
+archive/gor/Packages/gorav/Tests/M2SourceRouting/LocalTorrentTests.swift	30	code	if failures != 0 { exit(1) }
+archive/gor/Packages/gorav/Tests/OpenIntentClassification/ClassificationTests.swift	69	code	if failures > 0 { exit(1) }
+archive/gor/Packages/gorav/Tests/VTPublicProducer/ProducerTests.swift	49	code	exit(78)
+archive/gor/Packages/gorav/Tests/labs/p-a1-r1/Sources/BridgeDemuxProbe/main.swift	18	code	exit(2)
+archive/gor/Packages/gorav/Tests/labs/p-a1-r1/Sources/BridgeDemuxProbe/main.swift	26	code	exit(2)
+archive/gor/Packages/gorav/Tests/labs/p-a1-r1/Sources/BridgeDemuxProbe/main.swift	51	code	exit(2)
+archive/gor/Packages/gorav/Tests/labs/p-a1-r1/Sources/BridgeDemuxProbe/main.swift	67	code	exit(0)
+archive/gor/Packages/gorav/Tests/labs/p-a1-r1/Sources/BridgeDemuxProbe/main.swift	91	code	exit(2)
+archive/gor/Packages/gorav/Tests/labs/p-a6-r1/Sources/BridgeDemuxProbe/main.swift	18	code	exit(2)
+archive/gor/Packages/gorav/Tests/labs/p-a6-r1/Sources/BridgeDemuxProbe/main.swift	26	code	exit(2)
+archive/gor/Packages/gorav/Tests/labs/p-a6-r1/Sources/BridgeDemuxProbe/main.swift	51	code	exit(2)
+archive/gor/Packages/gorav/Tests/labs/p-a6-r1/Sources/BridgeDemuxProbe/main.swift	67	code	exit(0)
+archive/gor/Packages/gorav/Tests/labs/p-a6-r1/Sources/BridgeDemuxProbe/main.swift	91	code	exit(2)
+archive/gor/Packages/gorav/Tests/labs/p-b2/Sources/ParityRunnerCLI/main.swift	9	code	exit(2)
+archive/gor/Packages/gorav/Tests/labs/p-b2/Sources/ParityRunnerCLI/main.swift	40	code	exit(1)
+archive/gor/Packages/gorav/Tests/parity/ClockParity.swift	33	code	exit(78)
+archive/gor/Packages/gorav/Tests/parity/ClockParity.swift	56	code	if failures != 0 { exit(1) }
+archive/gor/Sources/gor/App/AppDelegate-Menu.swift	1049	code	Darwin._exit(claimedPhase == 3 ? 71 : 70)
+archive/gor/Sources/gor/App/AppDelegate.swift	403	code	_exit(72)
+archive/gor/Sources/gor/App/AppDelegate.swift	517	code	guard StagedRunPaths.prepare() else { quitDebug("staged prepare failed"); exit(1) }
+archive/gor/Sources/gor/App/main.swift	14	code	if CommandLine.arguments.contains("--bootcheck") { exit(0) }
+archive/gor/Sources/gor/App/main.swift	18	code	if let code = PrepareWorker.cli(arguments: CommandLine.arguments) { exit(code) }
+archive/gor/Sources/gor/App/main.swift	19	code	if let code = KitCompiledCache.probeCLI(arguments: CommandLine.arguments) { exit(code) }
+archive/gor/Sources/gor/App/main.swift	23	code	if let code = CameraVisionWorkerCLI.cli(arguments: CommandLine.arguments) { exit(code) }
+archive/gor/Sources/gor/App/main.swift	24	code	if let code = CameraHelperCLI.cli(arguments: CommandLine.arguments) { exit(code) }
+archive/gor/Sources/gor/App/main.swift	25	code	if ThreeDSelfTestCLI.requested(arguments: CommandLine.arguments) { exit(ThreeDSelfTestCLI.run()) }
+archive/gor/Sources/gor/Camera/Runtime.swift	1157	code	exit(75)
+archive/gor/Sources/gor/Camera/Runtime.swift	1226	code	stopSessionLocked(generation: generation) { exit(76) }
+archive/gor/Sources/gor/Camera/Runtime.swift	1390	code	self.stopSessionLocked(generation: command.generation) { exit(0) }
+archive/gor/Sources/gor/Camera/Runtime.swift	1391	code	if !self.session.isRunning { exit(0) }
+archive/gor/Sources/gor/Camera/Runtime.swift	1516	code	exit(0)
+archive/gor/Sources/gor/Camera/Runtime.swift	1940	code	if data.isEmpty { exit(0) } // parent closed the pipe
+archive/gor/Sources/gor/Export/UI.swift	1941	code	DispatchQueue.global(qos: .userInitiated).async { exit(run()) }
+archive/gor/Sources/gor/Platform/QuitChildKiller.swift	19	comment	//    No pkill/pgrep/orphan sweeps, no exit(), no quit-machinery state
+archive/gor/Sources/gor/Platform/QuitChildKiller.swift	21	comment	//    only the watchdog _exit()s; AppKit exits after willTerminate
+archive/gor/Sources/gor/Playback/Gates.swift	44	comment	// pre-empt it (quit watchdog _exit(70), AppDelegate.swift:3341) and
+archive/gor/Sources/gor/Playback/Gates.swift	55	string	g.note("D0.instances", "same-bundleID others at install=\(others); duplicate-arbitration exit(0) path AppDelegate.swift:405-428")
+archive/gor/Sources/gor/Playback/Gates.swift	58	string	let msg = "{\"stage\":\"D\",\"check\":\"D0.atexit\",\"status\":\"PARTIAL\",\"evidence\":\"exit() path ran atexit; rules out _exit/signal kill\"}"
+archive/gor/Sources/gor/Playback/Gates.swift	65	comment	// Discriminates an AppKit terminate from a bare exit(): willTerminate
+archive/gor/Sources/gor/Playback/Gates.swift	228	comment	// watchdog that Darwin._exit(70)s when its graceful sequence stalls
+archive/gor/Sources/gor/Playback/Gates.swift	238	code	Foundation.exit(failed ? 1 : (partials > 0 ? 3 : 0))
+archive/gor/Sources/gor/Playback/Gates.swift	274	code	exit(failed ? 1 : (partials > 0 ? 3 : 0))
+archive/gor/Sources/gor/Playback/Gates.swift	319	code	line("C0.local-fixture", false, "explicit existing local media required"); exit(2)
+archive/gor/Sources/gor/ThreeD/Prepare.swift	498	code	guard getppid() == owner else { _exit(125) }
+archive/gor/Sources/gor/ThreeD/Prepare.swift	501	code	_exit(125)
+archive/gor/Sources/gor/UI/PanelFramesDump.swift	45	code	exit(0)
+archive/gor/Tests/AudioDeviceHandoff/AdapterTests.swift	5	code	func check(_ c:Bool,_ s:String){checks+=1;if !c{print("FAIL "+s);exit(1)}}
+archive/gor/Tests/AudioDeviceHandoff/TransactionTests.swift	32	code	func check(_ condition:Bool,_ label:String){count+=1;if !condition {print("FAIL "+label);exit(1)}}
+archive/gor/Tests/BlinkHarness/main.swift	181	code	exit(Int32(failures))
+archive/gor/Tests/BlinkRecognizer/main.swift	56	code	print(fails == 0 ? "ALL PASS" : "FAILURES \(fails)"); exit(fails == 0 ? 0 : 1)
+archive/gor/Tests/BlinkRoute/main.swift	326	code	exit(failures == 0 ? 0 : 1)
+archive/gor/Tests/ContainerMode/main.swift	69	code	let jA = job("a", true); guard run(jA) else { print("run A failed"); exit(1) }
+archive/gor/Tests/ContainerMode/main.swift	76	code	let jB = job("b", false); guard run(jB) else { print("run B failed"); exit(1) }
+archive/gor/Tests/ContainerMode/main.swift	81	code	let jA2 = job("a", true); guard run(jA2) else { print("run A2 failed"); exit(1) }
+archive/gor/Tests/ContainerMode/main.swift	84	code	let jA3 = job("a", false); guard run(jA3) else { print("run A3 failed"); exit(1) }
+archive/gor/Tests/ContainerMode/main.swift	96	code	if case .cancelled = ShotPrepare.runResumable(job: jC, backend: BreathFake(), hooks: hk) {} else { print("interrupt setup failed"); exit(1) }
+archive/gor/Tests/ContainerMode/main.swift	99	code	let jC2 = job("c", true); guard run(jC2) else { print("run C2 failed"); exit(1) }
+archive/gor/Tests/ContainerMode/main.swift	108	code	if case .cancelled = ShotPrepare.runResumable(job: jD, backend: BreathFake(), hooks: hkD) {} else { print("fence setup failed"); exit(1) }
+archive/gor/Tests/ContainerMode/main.swift	111	code	guard run(jD2) else { print("fence resume failed"); exit(1) }
+archive/gor/Tests/ContainerMode/main.swift	125	code	if case .cancelled = ShotPrepare.runResumable(job: jE, backend: BreathFake(), hooks: hkE) {} else { print("2d setup failed"); exit(1) }
+archive/gor/Tests/ContainerMode/main.swift	130	code	if case .done = ShotPrepare.runResumable(job: jE2, backend: rec) {} else { print("2d resume failed"); exit(1) }
+archive/gor/Tests/ContainerMode/main.swift	139	code	if case .cancelled = ShotPrepare.runResumable(job: jF, backend: BreathFake(), hooks: hkF) {} else { print("2e setup failed"); exit(1) }
+archive/gor/Tests/ContainerMode/main.swift	142	code	if case .done = ShotPrepare.runResumable(job: job("f", false), backend: recF) {} else { print("2e resume failed"); exit(1) }
+archive/gor/Tests/ContainerMode/main.swift	187	code	fflush(stdout); exit(0)
+archive/gor/Tests/DeepVolume199j/baseline-ThreeD.swift	5552	code	guard getppid() == owner else { _exit(125) }
+archive/gor/Tests/DeepVolume199j/baseline-ThreeD.swift	5555	code	_exit(125)
+archive/gor/Tests/DeepVolume199j/tests.swift	59	code	exit(failures==0 ? 0:1)
+archive/gor/Tests/DepthPrepareMath/main.swift	115	code	case .cancelled: print("cancelled"); exit(1)
+archive/gor/Tests/DepthPrepareMath/main.swift	116	code	case .failed(let m): print("failed", m); exit(1)
+archive/gor/Tests/DepthPrepareMath/main.swift	120	code	exit(0)
+archive/gor/Tests/DepthPrepareMath/main.swift	218	code	guard case .done(let r) = ShotPrepare.run(job: job, backend: GuardFake(), hooks: hk) else { print("notdone"); exit(1) }
+archive/gor/Tests/DepthPrepareMath/main.swift	223	code	default: exit(2)
+archive/gor/Tests/DiskBudget/depth_cache_fixtures.swift	14	code	configure();let root=base;let key=String(repeating:"a",count:64);let pin=try DepthCacheBudget.pin(root:root,key:key);try Data().write(to:root.appendingPathComponent("ready"));Thread.sleep(forTimeInterval:1);withExtendedLifetime(pin){};exit(0)
+archive/gor/Tests/DiskBudget/depth_cache_fixtures.swift	19	code	try h.close();exit(0)
+archive/gor/Tests/DiskBudget/depth_cache_fixtures.swift	122	code	exit(failures==0 ? 0:1)
+archive/gor/Tests/ExportCapabilityDerived/main.swift	3	code	func req(_ c: Bool, _ m: String) { if !c { print("REQ-FAIL", m); exit(1) } }
+archive/gor/Tests/ExportPlanReceiptExact/main.swift	85	code	exit(failures.isEmpty ? 0 : 1)
+archive/gor/Tests/ExportPresentReceipt/main.swift	118	code	exit(failures.isEmpty ? 0 : 1)
+archive/gor/Tests/ExportReadbackSource/main.swift	130	code	exit(failures.isEmpty ? 0 : 1)
+archive/gor/Tests/ExportSourcePtsPlan/main.swift	80	code	exit(failures.isEmpty ? 0 : 1)
+archive/gor/Tests/FaceHoldMachine/main.swift	178	code	exit(Int32(failures))
+archive/gor/Tests/GorAV/avsync-probe/Sources/avsync-probe/main.swift	22	code	exit(code)
+archive/gor/Tests/GorAVLogLines/main.swift	89	code	exit(Int32(failures))
+archive/gor/Tests/Harness/EncodeMenu/main.swift	56	code	print("\(passed) passed, \(failed) failed"); exit(failed == 0 ? 0 : 1)
+archive/gor/Tests/HeadTrackingFilter/main.swift	173	code	exit(Int32(failures))
+archive/gor/Tests/LongClosure/main.swift	45	code	if fails == 0 { print("LongClosure ALL PASS") } else { exit(1) }
+archive/gor/Tests/LongClosureChain/main.swift	48	code	if fails == 0 { print("LongClosureChain ALL PASS") } else { exit(1) }
+archive/gor/Tests/MagnetPolicy/MagnetPolicyTests.swift	98	code	if runAll() != 0 { exit(1) }
+archive/gor/Tests/MagnetRowIdentity/Tests.swift	48	code	if !failures.isEmpty {for f in failures {print("FAIL "+f)};exit(1)}
+archive/gor/Tests/OverlayTickGate/main.swift	31	code	print(fails == 0 ? "OK" : "FAILED \(fails)"); exit(fails == 0 ? 0 : 1)
+archive/gor/Tests/PipFullscreen/PipFullscreenTests.swift	57	code	if runAll() != 0 { exit(1) }
+archive/gor/Tests/PipWindowMenuGate/main.swift	12	code	print(fails == 0 ? "OK" : "FAILED \(fails)"); exit(fails == 0 ? 0 : 1)
+archive/gor/Tests/PlayerBackend/volume-baseline/Packages/gorav/Sources/GorAVMacShell/AudioUnitSink.swift	552	code	defer { c.admission.exit() }
+archive/gor/Tests/PlayerBackend/volume-baseline/Packages/gorav/Sources/GorAVMacShell/AudioUnitSink.swift	1038	code	defer { ctx.admission.exit() }
+archive/gor/Tests/PrepareCooperativePause/main.swift	12	code	func req(_ cond: Bool, _ msg: String) { if !cond { print("REQ-FAIL", msg); exit(1) } }
+archive/gor/Tests/PrepareCooperativePause/main.swift	25	code	guard let sink = ShotSink(entry: entry, shots: [[0, 4]], fps: 24) else { print("nosink"); exit(1) }
+archive/gor/Tests/PrepareCooperativePause/main.swift	125	code	default: exit(2)
+archive/gor/Tests/PresentEvidence/main.swift	27	code	exit(failures.isEmpty ? 0 : 1)
+archive/gor/Tests/SeekLanding/main.swift	297	code	exit(Int32(failures))
+archive/gor/Tests/ShortcutRouting/ShortcutRoutingTests.swift	86	code	if runAll() != 0 { exit(1) }
+archive/gor/Tests/SingleEyeAspect/main.swift	3	code	func require(_ c: Bool, _ m: String) { if !c { print("FAIL \(m)"); exit(1) } }
+archive/gor/Tests/Stereo3DKernel/output_modes_main.swift	4	code	guard a.count >= 3, let w = Int(a[1]), let h = Int(a[2]) else { exit(2) }
+archive/gor/Tests/Stereo3DKernel/surround_geo_main.swift	4	code	guard a.count >= 8, let w = Int(a[1]), let h = Int(a[2]), let f = Double(a[3]), let conv = Double(a[4]), let ow = Int(a[5]), let oh = Int(a[6]) else { exit(2) }
+archive/gor/Tests/StereoLook/vr_distance_model_swift_main.swift	156	code	if failed { exit(1) }
+archive/gor/Tests/StereoSource/main.swift	11	code	guard let lay = StereoLayout(rawValue: a[2]), let w = Int(a[3]), let h = Int(a[4]), let d = FileManager.default.contents(atPath: a[5]), let r = StereoSource.eyeRects(lay, w: w, h: h) else { exit(2) }
+archive/gor/Tests/StereoSource/main.swift	19	code	guard let d = FileManager.default.contents(atPath: a[3]), let f = StereoSource.parseFFprobe(d) else { print("parsefail"); exit(0) }
+archive/gor/Tests/StereoSource/main.swift	22	code	guard let w = Int(a[2]), let h = Int(a[3]), let d = FileManager.default.contents(atPath: a[4]) else { exit(2) }
+archive/gor/Tests/ThreeDState/main.swift	312	code	exit(failures == 0 ? 0:1)
+archive/gor/Tests/UIContainment/contain_probe.swift	75	code	exit(1)
+archive/gor/Tests/VR180Restore/main.swift	28	code	if failures>0 {exit(1)}
+archive/gor/Tests/WireDefaults/main.swift	63	code	exit(Int32(failures))
+archive/gor/Tests/WireDrawList/main.swift	76	code	exit(Int32(failures))
+archive/gor/Tests/portable/ExportContainerPlanTS/main.swift	36	code	exit(bad == 0 ? 0 : 1)
+archive/gor/Tests/portable/MagnetPopularParse/main.swift	64	code	exit(bad == 0 ? 0 : 1)
+archive/gor/Tests/portable/PhotonWire/main.swift	400	code	if fail > 0 { exit(1) }
+archive/gor/Tests/portable/PiPCornerSnap/main.swift	54	code	exit(bad == 0 ? 0 : 1)
+archive/gor/Tests/portable/SelectionOwner/main.swift	372	code	exit(failed == 0 ? 0 : 1)
+archive/gor/Tests/portable/StereoCropFitGeometry/main.swift	166	code	exit(bad == 0 ? 0 : 1)
+archive/gor/Tests/portable/StereoDepthPlacement/main.swift	48	code	exit(bad == 0 ? 0 : 1)
+archive/gor/Tests/portable/SubtitleMenuCommands/main.swift	44	code	exit(fails == 0 ? 0 : 1)
+archive/gor/Tests/portable/VR180LookOperations/main.swift	25	code	exit(bad == 0 ? 0 : 1)
+archive/gor/Tests/portable/VR180NudgeWireParity/main.swift	13	code	exit(bad == 0 ? 0 : 1)
+archive/gor/Tests/portable/VR180WireParity/main.swift	28	code	exit(fails == 0 ? 0 : 1)
+archive/gor/Tests/portable/VRProjectionProbeParse/main.swift	61	code	exit(bad == 0 ? 0 : 1)
+archive/gor/Tests/portable/WTCropSamplePlan/main.swift	49	code	exit(bad == 0 ? 0 : 1)
+archive/gor/Tests/portable/WebKitPageSeam/main.swift	39	code	exit(bad == 0 ? 0 : 1)
+archive/gor/Tests/subtitle-lab/in2-67-68/ASSParserEdgeTests.swift	54	code	exit(c.fail == 0 ? 0 : 1)
+archive/gor/Tests/subtitle-lab/in2-67-68/ASSParserR2R5R6Tests.swift	90	code	exit(c.fail == 0 ? 0 : 1)
+archive/gor/Tests/subtitle-lab/in2-69/SRTR7Tests.swift	47	code	exit(c.fail == 0 ? 0 : 1)
+archive/gor/Tests/subtitle-lab/in2-72/SRTRunningCounterTests.swift	65	code	exit(c.fail == 0 ? 0 : 1)
+archive/gor/Tests/subtitle-lab/in2-74/SRTInvalidTimingTests.swift	55	code	exit(c.fail == 0 ? 0 : 1)
+archive/gor/candidates/2026-10-01-photon-menu-state/AppDelegate.swift	162	code	exit(0)
+archive/gor/deliveries/2026-10-02-harness-consolidation-022900-custody/extracted/gor/harness/2026-10-02-provider-parsed-admission/classify_admission_harness.swift	211	code	exit(fail == 0 ? 0 : 1)
+archive/gor/deliveries/2026-10-02-harness-consolidation-023200-custody/extracted/gor/harness/2026-10-02-provider-parsed-admission/classify_admission_harness.swift	211	code	exit(fail == 0 ? 0 : 1)
+archive/gor/deliveries/2026-10-02-harness-consolidation-023400-custody/extracted/gor/harness/2026-10-02-provider-parsed-admission/classify_admission_harness.swift	211	code	exit(fail == 0 ? 0 : 1)
+archive/gor/deliveries/2026-10-02-harness-consolidation-023500-custody/extracted/gor/harness/2026-10-02-provider-parsed-admission/classify_admission_harness.swift	211	code	exit(fail == 0 ? 0 : 1)
+archive/gor/deliveries/2026-10-02-harness-consolidation-032200-custody/extracted/gor/harness/2026-10-02-provider-parsed-admission/classify_admission_harness.swift	211	code	exit(fail == 0 ? 0 : 1)
+archive/gor/deliveries/2026-10-02-harness-consolidation-040500-custody/extracted/gor/harness/2026-10-02-provider-parsed-admission/classify_admission_harness.swift	211	code	exit(fail == 0 ? 0 : 1)
+archive/gor/deliveries/2026-10-02-harness-consolidation-040900-custody/extracted/gor/harness/2026-10-02-provider-parsed-admission/classify_admission_harness.swift	211	code	exit(fail == 0 ? 0 : 1)
+archive/gor/deliveries/2026-10-02-harness-consolidation-041000-custody/extracted/gor/harness/2026-10-02-provider-parsed-admission/classify_admission_harness.swift	211	code	exit(fail == 0 ? 0 : 1)
+archive/gor/deliveries/2026-10-02-harness-consolidation-041400-custody/extracted/gor/harness/2026-10-02-provider-parsed-admission/classify_admission_harness.swift	211	code	exit(fail == 0 ? 0 : 1)
+archive/gor/deliveries/2026-10-02-harness-consolidation-054000-custody/extracted/gor/harness/2026-10-02-provider-parsed-admission/classify_admission_harness.swift	211	code	exit(fail == 0 ? 0 : 1)
+archive/gor/deliveries/2026-10-02-harness-consolidation-054200-custody/extracted/gor/harness/2026-10-02-provider-parsed-admission/classify_admission_harness.swift	211	code	exit(fail == 0 ? 0 : 1)
+archive/gor/deliveries/2026-10-02-harness-consolidation-054500-custody/extracted/gor/harness/2026-10-02-provider-parsed-admission/classify_admission_harness.swift	211	code	exit(fail == 0 ? 0 : 1)
+archive/gor/deliveries/2026-10-02-harness-consolidation-054800-custody/extracted/gor/harness/2026-10-02-provider-parsed-admission/classify_admission_harness.swift	211	code	exit(fail == 0 ? 0 : 1)
+archive/gor/deliveries/2026-10-02-harness-consolidation-095000-custody/extracted/gor/harness/2026-10-02-provider-parsed-admission/classify_admission_harness.swift	211	code	exit(fail == 0 ? 0 : 1)
+archive/gor/deliveries/2026-10-02-harness-consolidation-095200-custody/extracted/gor/harness/2026-10-02-provider-parsed-admission/classify_admission_harness.swift	211	code	exit(fail == 0 ? 0 : 1)
+archive/gor/deliveries/2026-10-02-harness-consolidation-095300-custody/extracted/gor/harness/2026-10-02-provider-parsed-admission/classify_admission_harness.swift	211	code	exit(fail == 0 ? 0 : 1)
+archive/gor/deliveries/r7-pending/files/AppDelegate.swift	329	code	exit(0)
+archive/gor/deliveries/r7-pending/files/AppDelegate.swift	2768	code	Darwin._exit(claimedPhase == 3 ? 71 : 70)
+archive/gor/deliveries/r8-pending/files/AppDelegate.swift	334	code	exit(0)
+archive/gor/deliveries/r8-pending/files/AppDelegate.swift	2817	code	Darwin._exit(claimedPhase == 3 ? 71 : 70)
+archive/gor/devtools/host-window-checks/main.swift	5	code	guard value() else { fputs("FAIL \(name)\n", stderr); exit(1) }
+archive/gor/g4-observation-tests/main.swift	230	code	exit(0)
+archive/gor/g4-observation-tests/main.swift	233	code	exit(1)
+archive/gor/harness/2026-10-02-provider-parsed-admission/classify_admission_harness.swift	211	code	exit(fail == 0 ? 0 : 1)
+archive/gor/tools/in2-checks-main.swift	274	code	exit(exitCode)
+archive/gor/tools/lab-cards/226-main.swift	89	code	exit(1)
+archive/gor/tools/lab-cards/227-main.swift	85	code	exit(1)
+archive/gor/tools/lab-cards/228-main.swift	113	code	exit(1)
+archive/gor/work/audio-font-261023/divergent-repo-preserved/AppDelegate-with-undelivered-quit-token-K8.swift	334	code	exit(0)
+archive/gor/work/audio-font-261023/divergent-repo-preserved/AppDelegate-with-undelivered-quit-token-K8.swift	2817	code	Darwin._exit(claimedPhase == 3 ? 71 : 70)
+archive/gor/work/audio-font-261023/next-source/AppDelegate.swift	329	code	exit(0)
+archive/gor/work/audio-font-261023/next-source/AppDelegate.swift	2768	code	Darwin._exit(claimedPhase == 3 ? 71 : 70)
+archive/gor/work/audio-font-261023/owner-AppDelegate-113110.swift	329	code	exit(0)
+archive/gor/work/audio-font-261023/owner-AppDelegate-113110.swift	2768	code	Darwin._exit(claimedPhase == 3 ? 71 : 70)
+archive/gor/work/audio-font-261023/owner-swift-tree-113349/gor/AppDelegate.swift	329	code	exit(0)
+archive/gor/work/audio-font-261023/owner-swift-tree-113349/gor/AppDelegate.swift	2768	code	Darwin._exit(claimedPhase == 3 ? 71 : 70)
+archive/gor/work/audio-font-261023/r8-source/Sources/gor/AppDelegate.swift	334	code	exit(0)
+archive/gor/work/audio-font-261023/r8-source/Sources/gor/AppDelegate.swift	2817	code	Darwin._exit(claimedPhase == 3 ? 71 : 70)
+archive/gor/work/full-audit/inst-read/gor/Sources/gor/AppDelegate.swift	334	code	exit(0)
+archive/gor/work/full-audit/inst-read/gor/Sources/gor/AppDelegate.swift	2815	code	Darwin._exit(claimedPhase == 3 ? 71 : 70)
+archive/gor/work/full-audit/inst-read/gor/candidates/2026-10-01-photon-menu-state/AppDelegate.swift	162	code	exit(0)
+archive/gor/work/full-audit/inst-read/gor/deliveries/2026-10-02-harness-consolidation-022900-custody/extracted/gor/harness/2026-10-02-provider-parsed-admission/classify_admission_harness.swift	211	code	exit(fail == 0 ? 0 : 1)
+archive/gor/work/full-audit/inst-read/gor/deliveries/2026-10-02-harness-consolidation-023200-custody/extracted/gor/harness/2026-10-02-provider-parsed-admission/classify_admission_harness.swift	211	code	exit(fail == 0 ? 0 : 1)
+archive/gor/work/full-audit/inst-read/gor/deliveries/2026-10-02-harness-consolidation-023400-custody/extracted/gor/harness/2026-10-02-provider-parsed-admission/classify_admission_harness.swift	211	code	exit(fail == 0 ? 0 : 1)
+archive/gor/work/full-audit/inst-read/gor/deliveries/2026-10-02-harness-consolidation-023500-custody/extracted/gor/harness/2026-10-02-provider-parsed-admission/classify_admission_harness.swift	211	code	exit(fail == 0 ? 0 : 1)
+archive/gor/work/full-audit/inst-read/gor/deliveries/2026-10-02-harness-consolidation-032200-custody/extracted/gor/harness/2026-10-02-provider-parsed-admission/classify_admission_harness.swift	211	code	exit(fail == 0 ? 0 : 1)
+archive/gor/work/full-audit/inst-read/gor/deliveries/2026-10-02-harness-consolidation-040500-custody/extracted/gor/harness/2026-10-02-provider-parsed-admission/classify_admission_harness.swift	211	code	exit(fail == 0 ? 0 : 1)
+archive/gor/work/full-audit/inst-read/gor/deliveries/2026-10-02-harness-consolidation-040900-custody/extracted/gor/harness/2026-10-02-provider-parsed-admission/classify_admission_harness.swift	211	code	exit(fail == 0 ? 0 : 1)
+archive/gor/work/full-audit/inst-read/gor/deliveries/2026-10-02-harness-consolidation-041000-custody/extracted/gor/harness/2026-10-02-provider-parsed-admission/classify_admission_harness.swift	211	code	exit(fail == 0 ? 0 : 1)
+archive/gor/work/full-audit/inst-read/gor/deliveries/2026-10-02-harness-consolidation-041400-custody/extracted/gor/harness/2026-10-02-provider-parsed-admission/classify_admission_harness.swift	211	code	exit(fail == 0 ? 0 : 1)
+archive/gor/work/full-audit/inst-read/gor/deliveries/2026-10-02-harness-consolidation-054000-custody/extracted/gor/harness/2026-10-02-provider-parsed-admission/classify_admission_harness.swift	211	code	exit(fail == 0 ? 0 : 1)
+archive/gor/work/full-audit/inst-read/gor/deliveries/2026-10-02-harness-consolidation-054200-custody/extracted/gor/harness/2026-10-02-provider-parsed-admission/classify_admission_harness.swift	211	code	exit(fail == 0 ? 0 : 1)
+archive/gor/work/full-audit/inst-read/gor/deliveries/2026-10-02-harness-consolidation-054500-custody/extracted/gor/harness/2026-10-02-provider-parsed-admission/classify_admission_harness.swift	211	code	exit(fail == 0 ? 0 : 1)
+archive/gor/work/full-audit/inst-read/gor/deliveries/2026-10-02-harness-consolidation-054800-custody/extracted/gor/harness/2026-10-02-provider-parsed-admission/classify_admission_harness.swift	211	code	exit(fail == 0 ? 0 : 1)
+archive/gor/work/full-audit/inst-read/gor/deliveries/2026-10-02-harness-consolidation-095000-custody/extracted/gor/harness/2026-10-02-provider-parsed-admission/classify_admission_harness.swift	211	code	exit(fail == 0 ? 0 : 1)
+archive/gor/work/full-audit/inst-read/gor/deliveries/2026-10-02-harness-consolidation-095200-custody/extracted/gor/harness/2026-10-02-provider-parsed-admission/classify_admission_harness.swift	211	code	exit(fail == 0 ? 0 : 1)
+archive/gor/work/full-audit/inst-read/gor/deliveries/2026-10-02-harness-consolidation-095300-custody/extracted/gor/harness/2026-10-02-provider-parsed-admission/classify_admission_harness.swift	211	code	exit(fail == 0 ? 0 : 1)
+archive/gor/work/full-audit/inst-read/gor/harness/2026-10-02-provider-parsed-admission/classify_admission_harness.swift	211	code	exit(fail == 0 ? 0 : 1)
+archive/gor/work/full-audit/inst-read/kni/architecture/kni-ocr/desk/gorav/k13b-r8/FFmpegSoftwareDecoder-r8-base.swift	250	code	if rc == gorav_av_err_exit() { throw NativeError.failed(Int(rc), "open interrupted") }
+archive/gor/work/full-audit/inst-read/kni/architecture/kni-ocr/desk/gorav/k13b-r8/FFmpegSoftwareDecoder-r8-base.swift	478	code	if rc == gorav_av_err_exit() {
+archive/gor/work/full-audit/inst-read/kni/architecture/kni-ocr/desk/gorav/k13b-r8/FFmpegSoftwareDecoder-r8-k13b.swift	259	code	if rc == gorav_av_err_exit() { throw NativeError.failed(Int(rc), "open interrupted") }
+archive/gor/work/full-audit/inst-read/kni/architecture/kni-ocr/desk/gorav/k13b-r8/FFmpegSoftwareDecoder-r8-k13b.swift	487	code	if rc == gorav_av_err_exit() {
+archive/gor/work/full-audit/inst-read/mac-baseline/261011-220522/gor/Sources/gor/AppDelegate.swift	177	code	exit(0)
+archive/kni/architecture/kni-ocr/desk/gorav/k13b-r8/FFmpegSoftwareDecoder-r8-base.swift	250	code	if rc == gorav_av_err_exit() { throw NativeError.failed(Int(rc), "open interrupted") }
+archive/kni/architecture/kni-ocr/desk/gorav/k13b-r8/FFmpegSoftwareDecoder-r8-base.swift	478	code	if rc == gorav_av_err_exit() {
+archive/kni/architecture/kni-ocr/desk/gorav/k13b-r8/FFmpegSoftwareDecoder-r8-k13b.swift	259	code	if rc == gorav_av_err_exit() { throw NativeError.failed(Int(rc), "open interrupted") }
+archive/kni/architecture/kni-ocr/desk/gorav/k13b-r8/FFmpegSoftwareDecoder-r8-k13b.swift	487	code	if rc == gorav_av_err_exit() {
+archive/mac-baseline/261011-220522/gor/Sources/gor/AppDelegate.swift	177	code	exit(0)
+projects/custody/20261026-batch2/native-hold/decoder-candidate-151969bc.swift	555	code	if rc == gorav_av_err_exit() { throw NativeError.failed(Int(rc), "open interrupted") }
+projects/custody/20261026-batch2/native-hold/decoder-candidate-151969bc.swift	808	code	if rc == gorav_av_err_exit() {
+projects/custody/20261026-batch2/native-hold/diag-candidate-a8acc002.swift	601	code	if rc == gorav_av_err_exit() { throw NativeError.failed(Int(rc), "open interrupted") }
+projects/custody/20261026-batch2/native-hold/diag-candidate-a8acc002.swift	854	code	if rc == gorav_av_err_exit() {
+projects/custody/20261026-batch2/native-hold/native-hold-tests-main-1f535cf6.swift	72	code	print("NOT_RUN: S5_SEEK_FIXTURE missing"); exit(2)
+projects/custody/20261026-batch2/native-hold/native-hold-tests-main-1f535cf6.swift	201	code	if fail != 0 { exit(1) }
+projects/custody/20261026-batch2/native-hold/native-hold-tests-main-440d252d.swift	110	code	print("NOT_RUN: S5_SEEK_FIXTURE missing"); exit(2)
+projects/custody/20261026-batch2/native-hold/native-hold-tests-main-440d252d.swift	352	code	if fail != 0 { exit(1) }
+projects/custody/20261026-batch2/native-hold/native-hold-tests-main-79fd164a.swift	107	code	print("NOT_RUN: S5_SEEK_FIXTURE missing"); exit(2)
+projects/custody/20261026-batch2/native-hold/native-hold-tests-main-79fd164a.swift	268	code	if fail != 0 { exit(1) }
+projects/custody/20261026-batch2/native-hold/native-hold-tests-main-deb17b5c.swift	99	code	print("NOT_RUN: S5_SEEK_FIXTURE missing"); exit(2)
+projects/custody/20261026-batch2/native-hold/native-hold-tests-main-deb17b5c.swift	246	code	if fail != 0 { exit(1) }
+projects/custody/20261026-batch2/native-hold/suite-candidate-v2-e9ec7e14.swift	122	code	print("NOT_RUN: S5_SEEK_FIXTURE missing"); exit(2)
+projects/custody/20261026-batch2/native-hold/suite-candidate-v2-e9ec7e14.swift	455	code	if fail != 0 { exit(1) }
+projects/gor/custody/gor-private-import-sanitized-r2-20261026/extracted/sources-current/AppDelegate.swift	336	code	exit(0)
+projects/gor/custody/gor-private-import-sanitized-r2-20261026/extracted/sources-current/AppDelegate.swift	2845	code	Darwin._exit(claimedPhase == 3 ? 71 : 70)
+projects/gor/deliveries/261027-121622-gor-panel-placement-r28/files/AppDelegate.swift	336	code	exit(0)
+projects/gor/deliveries/261027-121622-gor-panel-placement-r28/files/AppDelegate.swift	2851	code	Darwin._exit(claimedPhase == 3 ? 71 : 70)
+projects/gor/deliveries/261027-123756-gor-panel-placement-r29/files/AppDelegate.swift	336	code	exit(0)
+projects/gor/deliveries/261027-123756-gor-panel-placement-r29/files/AppDelegate.swift	2851	code	Darwin._exit(claimedPhase == 3 ? 71 : 70)
+projects/gor/deliveries/261027-130740-gor-archive-random-r31/files/AppDelegate.swift	336	code	exit(0)
+projects/gor/deliveries/261027-130740-gor-archive-random-r31/files/AppDelegate.swift	2851	code	Darwin._exit(claimedPhase == 3 ? 71 : 70)
+projects/gor/deliveries/261027-131045-gor-tv-title-r32/files/AppDelegate.swift	336	code	exit(0)
+projects/gor/deliveries/261027-131045-gor-tv-title-r32/files/AppDelegate.swift	2851	code	Darwin._exit(claimedPhase == 3 ? 71 : 70)
+projects/gor/deliveries/261027-132200-gor-tv-bottom-r33/files/AppDelegate.swift	336	code	exit(0)
+projects/gor/deliveries/261027-132200-gor-tv-bottom-r33/files/AppDelegate.swift	2851	code	Darwin._exit(claimedPhase == 3 ? 71 : 70)
+projects/gor/deliveries/261027-135740-gor-tv-stream-r34/files/AppDelegate.swift	336	code	exit(0)
+projects/gor/deliveries/261027-135740-gor-tv-stream-r34/files/AppDelegate.swift	2851	code	Darwin._exit(claimedPhase == 3 ? 71 : 70)
+projects/gor/deliveries/261027-135740-gor-tv-stream-r34/files/ArchiveStreamManager.swift	121	code	if(typeof fs.statfsSync!=='function'){console.error('ERROR:bundled Node 18.15 or newer required for safe cache space checks');process.exit(1);}
+projects/gor/deliveries/261027-135740-gor-tv-stream-r34/files/ArchiveStreamManager.swift	122	code	if(!allowed(source)||!Number.isSafeInteger(total)||total<=0||total>cap) {console.error('ERROR:member exceeds the 8 GiB cache limit or has invalid metadata');process.exit(1);}
+projects/gor/deliveries/261027-135740-gor-tv-stream-r34/files/ArchiveStreamManager.swift	134	code	try{const launchDir=path.dirname(launchFile);if(path.basename(launchDir).startsWith('gor-archive-launch-')&&path.basename(launchFile)==='relay.mjs')fs.rmSync(launchDir,{recursive:true,force:true});}catch{}process.exit(0);}
+projects/gor/deliveries/261027-140700-gor-stream-only-r35/files/AppDelegate.swift	336	code	exit(0)
+projects/gor/deliveries/261027-140700-gor-stream-only-r35/files/AppDelegate.swift	2851	code	Darwin._exit(claimedPhase == 3 ? 71 : 70)
+projects/gor/deliveries/261027-141700-gor-native-archive-r36/files/AppDelegate.swift	336	code	exit(0)
+projects/gor/deliveries/261027-141700-gor-native-archive-r36/files/AppDelegate.swift	2851	code	Darwin._exit(claimedPhase == 3 ? 71 : 70)
+projects/gor/deliveries/261027-143300-gor-native-archive-r37/files/AppDelegate.swift	336	code	exit(0)
+projects/gor/deliveries/261027-143300-gor-native-archive-r37/files/AppDelegate.swift	2851	code	Darwin._exit(claimedPhase == 3 ? 71 : 70)
+projects/gor/deliveries/261027-161100-gor-photon-block116-r38/files/AppDelegate.swift	336	code	exit(0)
+projects/gor/deliveries/261027-161100-gor-photon-block116-r38/files/AppDelegate.swift	2851	code	Darwin._exit(claimedPhase == 3 ? 71 : 70)
+projects/gor/youtube-incident-2210/extracted-final/AppDelegate.swift	336	code	exit(0)
+projects/gor/youtube-incident-2210/extracted-final/AppDelegate.swift	2838	code	Darwin._exit(claimedPhase == 3 ? 71 : 70)
+projects/gor/youtube-incident-2210/extracted-provisional-r2/gor-youtube-provisional-r2/AppDelegate.swift	336	code	exit(0)
+projects/gor/youtube-incident-2210/extracted-provisional-r2/gor-youtube-provisional-r2/AppDelegate.swift	2845	code	Darwin._exit(claimedPhase == 3 ? 71 : 70)
+projects/gor/youtube-incident-2210/extracted-provisional/gor-youtube-provisional/AppDelegate.swift	336	code	exit(0)
+projects/gor/youtube-incident-2210/extracted-provisional/gor-youtube-provisional/AppDelegate.swift	2838	code	Darwin._exit(claimedPhase == 3 ? 71 : 70)
+projects/gor/youtube-incident-2210/extracted-r2/gor-youtube-r2/AppDelegate.swift	336	code	exit(0)
+projects/gor/youtube-incident-2210/extracted-r2/gor-youtube-r2/AppDelegate.swift	2845	code	Darwin._exit(claimedPhase == 3 ? 71 : 70)
+projects/gorav/card465/kit-v1.1/src/GorAVPlay.swift	34	code	Foundation.exit(2)
+projects/gorav/card465/kit-v1.1/src/GorAVPlay.swift	47	code	Foundation.exit(1)
+projects/gorav/card465/kit-v1.1/src/GorAVPlay.swift	59	code	Foundation.exit(0)
+projects/gorav/card465/kit-v1.1/src/GorAVPlay.swift	71	code	Foundation.exit(3)
+projects/gorav/card465/play-v1.1/package/Sources/gorav-play/GorAVPlay.swift	34	code	Foundation.exit(2)
+projects/gorav/card465/play-v1.1/package/Sources/gorav-play/GorAVPlay.swift	47	code	Foundation.exit(1)
+projects/gorav/card465/play-v1.1/package/Sources/gorav-play/GorAVPlay.swift	59	code	Foundation.exit(0)
+projects/gorav/card465/play-v1.1/package/Sources/gorav-play/GorAVPlay.swift	71	code	Foundation.exit(3)
+projects/gorav/card465/play-v1/package/Sources/GorAVFFmpegAdapter/FFmpegSoftwareDecoder.swift	391	code	if rc == gorav_av_err_exit() { throw NativeError.failed(Int(rc), "open interrupted") }
+projects/gorav/card465/play-v1/package/Sources/GorAVFFmpegAdapter/FFmpegSoftwareDecoder.swift	621	code	if rc == gorav_av_err_exit() {
+projects/gorav/card465/play-v1/package/Sources/audio-refusal-tests/AudioRefusalTests.swift	95	code	exit(badCount == 0 ? 0 : 77)
+projects/gorav/card465/play-v1/package/Sources/audio-test/AudioTest.swift	14	code	mark("B: pin"); do { try decoder.pinLocalRoots([KIT]) } catch { print("K4 FAIL: pin \(error)"); exit(66) }
+projects/gorav/card465/play-v1/package/Sources/audio-test/AudioTest.swift	17	code	catch { print("K4 FAIL: open \(error)"); exit(67) }
+projects/gorav/card465/play-v1/package/Sources/audio-test/AudioTest.swift	27	code	case .failed(let code, let summary): print("K4 FAIL: failed \(code) \(summary)"); exit(70)
+projects/gorav/card465/play-v1/package/Sources/audio-test/AudioTest.swift	35	code	if digest == expected && sawEOS { print("K4_AUDIO_PASS") } else { print("K4_AUDIO_MISMATCH"); exit(71) }
+projects/gorav/card465/play-v1/package/Sources/audio-test/AudioTest.swift	51	code	case .failed(let c, let sm): print("K8 FAIL: \(c) \(sm)"); exit(70)
+projects/gorav/card465/play-v1/package/Sources/audio-test/AudioTest.swift	73	code	} else { print("K8_AUDIO_RING_FAIL"); exit(72) }
+projects/gorav/card465/play-v1/package/Sources/audio-test/AudioTest.swift	100	code	if !(fifoOK && lossOK) { exit(73) }
+projects/gorav/card465/play-v1/package/Sources/audio-test/AudioTest.swift	102	code	exit(0)
+projects/gorav/card465/play-v1/package/Sources/coexist-test/CoexistTest.swift	59	code	exit(vOK && aOK && vFail == nil && aFail == nil ? 0 : 74)
+projects/gorav/card465/play-v1/package/Sources/frame-dump/FrameDump.swift	23	code	if dumpYUV { do { try FileManager.default.createDirectory(atPath: yuvDir, withIntermediateDirectories: true) } catch { print("FRAME_DUMP FAIL: mkdir yuv \(error)"); exit(60) } }
+projects/gorav/card465/play-v1/package/Sources/frame-dump/FrameDump.swift	25	code	catch { print("FRAME_DUMP FAIL: mkdir \(error)"); exit(60) }
+projects/gorav/card465/play-v1/package/Sources/frame-dump/FrameDump.swift	29	code	catch { print("FRAME_DUMP FAIL: pinLocalRoots \(error)"); exit(66) }
+projects/gorav/card465/play-v1/package/Sources/frame-dump/FrameDump.swift	33	code	} catch { print("FRAME_DUMP FAIL: open \(error)"); exit(67) }
+projects/gorav/card465/play-v1/package/Sources/frame-dump/FrameDump.swift	66	code	print("FRAME_DUMP FAIL: write yuv \(base)\(names[pi])"); exit(72)
+projects/gorav/card465/play-v1/package/Sources/frame-dump/FrameDump.swift	82	code	print("FRAME_DUMP FAIL: write \(name)"); exit(68)
+projects/gorav/card465/play-v1/package/Sources/frame-dump/FrameDump.swift	85	code	print("FRAME_DUMP FAIL: frame not yuv420p with 3 planes"); exit(69)
+projects/gorav/card465/play-v1/package/Sources/frame-dump/FrameDump.swift	91	code	print("FRAME_DUMP FAIL: failed \(code) \(summary)"); exit(70)
+projects/gorav/card465/play-v1/package/Sources/frame-dump/FrameDump.swift	101	code	exit(71)
+projects/gorav/card465/play-v1/package/Sources/gorav-first-frame/FirstFrame.swift	47	code	guard pinnedBytes.count == 574 else { print("REFUSE: embedded byte count"); exit(64) }
+projects/gorav/card465/play-v1/package/Sources/gorav-first-frame/FirstFrame.swift	52	code	exit(66)
+projects/gorav/card465/play-v1/package/Sources/gorav-first-frame/FirstFrame.swift	60	code	exit(67)
+projects/gorav/card465/play-v1/package/Sources/gorav-first-frame/FirstFrame.swift	89	code	exit(70)
+projects/gorav/card465/play-v1/package/Sources/gorav-first-frame/FirstFrame.swift	95	code	exit(0)
+projects/gorav/card465/play-v1/package/Sources/gorav-first-frame/FirstFrame.swift	98	code	exit(71)
+projects/gorav/card465/play-v1/package/Sources/gorav-play/GorAVPlay.swift	20	code	Foundation.exit(2)
+projects/gorav/card465/play-v1/package/Sources/gorav-play/GorAVPlay.swift	32	code	Foundation.exit(1)
+projects/gorav/card465/play-v1/package/Sources/gorav-play/GorAVPlay.swift	43	code	Foundation.exit(0)
+projects/gorav/card465/play-v1/package/Sources/gorav-play/GorAVPlay.swift	54	code	Foundation.exit(3)
+projects/gorav/card465/play-v1/package/Sources/gorav-sink-check/SinkCheck.swift	22	code	Foundation.exit(2)
+projects/gorav/card465/play-v1/package/Sources/gorav-sink-check/SinkCheck.swift	35	code	Foundation.exit(1)
+projects/gorav/card465/play-v1/package/Sources/gorav-sink-check/SinkCheck.swift	46	code	Foundation.exit(0)
+projects/gorav/card465/play-v1/package/Sources/gorav-sink-check/SinkCheck.swift	57	code	Foundation.exit(3)
+projects/gorav/card465/play-v1/package/Sources/isolation-test/IsolationTest.swift	58	code	guard let h = firstHandle else { print("K12: no frame(BAD)"); exit(75) }
+projects/gorav/card465/play-v1/package/Sources/isolation-test/IsolationTest.swift	67	code	exit(k11 && k12 ? 0 : 75)
+projects/gorav/card465/play-v1/package/Sources/k9-adversarial/K9Adversarial.swift	181	code	exit(fails == 0 ? 0 : 76)
+projects/gorav/card465/play-v1/package/Sources/playback-test/PlaybackTest.swift	16	code	print("K3 FAIL: oracle unreadable"); exit(65)
+projects/gorav/card465/play-v1/package/Sources/playback-test/PlaybackTest.swift	25	code	catch { print("K3 FAIL: pinLocalRoots \(error)"); exit(66) }
+projects/gorav/card465/play-v1/package/Sources/playback-test/PlaybackTest.swift	29	code	} catch { print("K3 FAIL: open \(error)"); exit(67) }
+projects/gorav/card465/play-v1/package/Sources/playback-test/PlaybackTest.swift	44	code	print("K3 FAIL: failed \(code) \(summary)"); exit(70)
+projects/gorav/card465/play-v1/package/Sources/playback-test/PlaybackTest.swift	59	code	exit(71)
+projects/gorav/card465/play-v1/package/Sources/playback-test/PlaybackTest.swift	215	code	exit(k6fails == 0 && k7ok ? 0 : 71)
+projects/gorav/card465/play-v1/package/Sources/refusal-tests/RefusalTests.swift	92	code	exit(badCount == 0 ? 0 : 77)
+projects/gorav/card465/play-v1/package/Sources/seek-test/SeekTest.swift	18	code	catch { print("K5 FAIL: open \(error)"); exit(67) }
+projects/gorav/card465/play-v1/package/Sources/seek-test/SeekTest.swift	69	code	if fails == 0 { print("K5_SEEK_PASS"); exit(0) }
+projects/gorav/card465/play-v1/package/Sources/seek-test/SeekTest.swift	70	code	print("K5_SEEK_MISMATCH"); exit(71)
+projects/gorav/card465/play-v1/package/Sources/shell-mac-test/ShellMacTest.swift	93	code	exit(fails == 0 ? 0 : 78)
+projects/gorav/card465/play-v1/package/Sources/trace-dump/TraceDump.swift	14	code	print("K13 FAIL: pin"); exit(66)
+projects/gorav/card465/play-v1/package/Sources/trace-dump/TraceDump.swift	19	code	catch { print("K13 FAIL: open \(error)"); exit(67) }
+projects/gorav/card465/play-v1/package/Sources/trace-dump/TraceDump.swift	25	code	case .failed(let c, let sm): print("K13 FAIL: \(c) \(sm)"); exit(70)
+projects/gorav/card465/play-v1/package/Sources/trace-dump/TraceDump.swift	30	code	guard eos else { print("K13 FAIL: no EOS"); exit(71) }
+projects/gorav/card465/play-v1/package/Sources/trace-dump/TraceDump.swift	32	code	case .failure(let r): print("K13 FAIL: trace \(r)"); exit(72)
+projects/gorav/card465/play-v1/package/Sources/trace-dump/TraceDump.swift	61	code	if case .failed(let c, let sm) = ev { print("K13b FAIL: \(c) \(sm)"); exit(73) }
+projects/gorav/card465/play-v1/package/Sources/trace-dump/TraceDump.swift	77	code	exit(0)
+projects/gorav/card465/play-v1/package/Sources/video-refusal-tests/VideoRefusalTests.swift	107	code	exit(badCount == 0 ? 0 : 77)
+projects/gorav/card720/v6/source/payload/package/Sources/GorAVFFmpegAdapter/FFmpegSoftwareDecoder.swift	391	code	if rc == gorav_av_err_exit() { throw NativeError.failed(Int(rc), "open interrupted") }
+projects/gorav/card720/v6/source/payload/package/Sources/GorAVFFmpegAdapter/FFmpegSoftwareDecoder.swift	614	code	if rc == gorav_av_err_exit() {
+projects/gorav/card720/v6/source/payload/package/Sources/audio-refusal-tests/AudioRefusalTests.swift	95	code	exit(badCount == 0 ? 0 : 77)
+projects/gorav/card720/v6/source/payload/package/Sources/audio-test/AudioTest.swift	14	code	mark("B: pin"); do { try decoder.pinLocalRoots([KIT]) } catch { print("K4 FAIL: pin \(error)"); exit(66) }
+projects/gorav/card720/v6/source/payload/package/Sources/audio-test/AudioTest.swift	17	code	catch { print("K4 FAIL: open \(error)"); exit(67) }
+projects/gorav/card720/v6/source/payload/package/Sources/audio-test/AudioTest.swift	27	code	case .failed(let code, let summary): print("K4 FAIL: failed \(code) \(summary)"); exit(70)
+projects/gorav/card720/v6/source/payload/package/Sources/audio-test/AudioTest.swift	35	code	if digest == expected && sawEOS { print("K4_AUDIO_PASS") } else { print("K4_AUDIO_MISMATCH"); exit(71) }
+projects/gorav/card720/v6/source/payload/package/Sources/audio-test/AudioTest.swift	51	code	case .failed(let c, let sm): print("K8 FAIL: \(c) \(sm)"); exit(70)
+projects/gorav/card720/v6/source/payload/package/Sources/audio-test/AudioTest.swift	73	code	} else { print("K8_AUDIO_RING_FAIL"); exit(72) }
+projects/gorav/card720/v6/source/payload/package/Sources/audio-test/AudioTest.swift	100	code	if !(fifoOK && lossOK) { exit(73) }
+projects/gorav/card720/v6/source/payload/package/Sources/audio-test/AudioTest.swift	102	code	exit(0)
+projects/gorav/card720/v6/source/payload/package/Sources/coexist-test/CoexistTest.swift	59	code	exit(vOK && aOK && vFail == nil && aFail == nil ? 0 : 74)
+projects/gorav/card720/v6/source/payload/package/Sources/frame-dump/FrameDump.swift	23	code	if dumpYUV { do { try FileManager.default.createDirectory(atPath: yuvDir, withIntermediateDirectories: true) } catch { print("FRAME_DUMP FAIL: mkdir yuv \(error)"); exit(60) } }
+projects/gorav/card720/v6/source/payload/package/Sources/frame-dump/FrameDump.swift	25	code	catch { print("FRAME_DUMP FAIL: mkdir \(error)"); exit(60) }
+projects/gorav/card720/v6/source/payload/package/Sources/frame-dump/FrameDump.swift	29	code	catch { print("FRAME_DUMP FAIL: pinLocalRoots \(error)"); exit(66) }
+projects/gorav/card720/v6/source/payload/package/Sources/frame-dump/FrameDump.swift	33	code	} catch { print("FRAME_DUMP FAIL: open \(error)"); exit(67) }
+projects/gorav/card720/v6/source/payload/package/Sources/frame-dump/FrameDump.swift	66	code	print("FRAME_DUMP FAIL: write yuv \(base)\(names[pi])"); exit(72)
+projects/gorav/card720/v6/source/payload/package/Sources/frame-dump/FrameDump.swift	82	code	print("FRAME_DUMP FAIL: write \(name)"); exit(68)
+projects/gorav/card720/v6/source/payload/package/Sources/frame-dump/FrameDump.swift	85	code	print("FRAME_DUMP FAIL: frame not yuv420p with 3 planes"); exit(69)
+projects/gorav/card720/v6/source/payload/package/Sources/frame-dump/FrameDump.swift	91	code	print("FRAME_DUMP FAIL: failed \(code) \(summary)"); exit(70)
+projects/gorav/card720/v6/source/payload/package/Sources/frame-dump/FrameDump.swift	101	code	exit(71)
+projects/gorav/card720/v6/source/payload/package/Sources/gorav-first-frame/FirstFrame.swift	47	code	guard pinnedBytes.count == 574 else { print("REFUSE: embedded byte count"); exit(64) }
+projects/gorav/card720/v6/source/payload/package/Sources/gorav-first-frame/FirstFrame.swift	52	code	exit(66)
+projects/gorav/card720/v6/source/payload/package/Sources/gorav-first-frame/FirstFrame.swift	60	code	exit(67)
+projects/gorav/card720/v6/source/payload/package/Sources/gorav-first-frame/FirstFrame.swift	89	code	exit(70)
+projects/gorav/card720/v6/source/payload/package/Sources/gorav-first-frame/FirstFrame.swift	95	code	exit(0)
+projects/gorav/card720/v6/source/payload/package/Sources/gorav-first-frame/FirstFrame.swift	98	code	exit(71)
+projects/gorav/card720/v6/source/payload/package/Sources/gorav-sink-check/SinkCheck.swift	22	code	Foundation.exit(2)
+projects/gorav/card720/v6/source/payload/package/Sources/gorav-sink-check/SinkCheck.swift	35	code	Foundation.exit(1)
+projects/gorav/card720/v6/source/payload/package/Sources/gorav-sink-check/SinkCheck.swift	46	code	Foundation.exit(0)
+projects/gorav/card720/v6/source/payload/package/Sources/gorav-sink-check/SinkCheck.swift	57	code	Foundation.exit(3)
+projects/gorav/card720/v6/source/payload/package/Sources/isolation-test/IsolationTest.swift	58	code	guard let h = firstHandle else { print("K12: no frame(BAD)"); exit(75) }
+projects/gorav/card720/v6/source/payload/package/Sources/isolation-test/IsolationTest.swift	67	code	exit(k11 && k12 ? 0 : 75)
+projects/gorav/card720/v6/source/payload/package/Sources/k9-adversarial/K9Adversarial.swift	181	code	exit(fails == 0 ? 0 : 76)
+projects/gorav/card720/v6/source/payload/package/Sources/playback-test/PlaybackTest.swift	16	code	print("K3 FAIL: oracle unreadable"); exit(65)
+projects/gorav/card720/v6/source/payload/package/Sources/playback-test/PlaybackTest.swift	25	code	catch { print("K3 FAIL: pinLocalRoots \(error)"); exit(66) }
+projects/gorav/card720/v6/source/payload/package/Sources/playback-test/PlaybackTest.swift	29	code	} catch { print("K3 FAIL: open \(error)"); exit(67) }
+projects/gorav/card720/v6/source/payload/package/Sources/playback-test/PlaybackTest.swift	44	code	print("K3 FAIL: failed \(code) \(summary)"); exit(70)
+projects/gorav/card720/v6/source/payload/package/Sources/playback-test/PlaybackTest.swift	59	code	exit(71)
+projects/gorav/card720/v6/source/payload/package/Sources/playback-test/PlaybackTest.swift	215	code	exit(k6fails == 0 && k7ok ? 0 : 71)
+projects/gorav/card720/v6/source/payload/package/Sources/refusal-tests/RefusalTests.swift	92	code	exit(badCount == 0 ? 0 : 77)
+projects/gorav/card720/v6/source/payload/package/Sources/seek-test/SeekTest.swift	18	code	catch { print("K5 FAIL: open \(error)"); exit(67) }
+projects/gorav/card720/v6/source/payload/package/Sources/seek-test/SeekTest.swift	69	code	if fails == 0 { print("K5_SEEK_PASS"); exit(0) }
+projects/gorav/card720/v6/source/payload/package/Sources/seek-test/SeekTest.swift	70	code	print("K5_SEEK_MISMATCH"); exit(71)
+projects/gorav/card720/v6/source/payload/package/Sources/shell-mac-test/ShellMacTest.swift	93	code	exit(fails == 0 ? 0 : 78)
+projects/gorav/card720/v6/source/payload/package/Sources/trace-dump/TraceDump.swift	14	code	print("K13 FAIL: pin"); exit(66)
+projects/gorav/card720/v6/source/payload/package/Sources/trace-dump/TraceDump.swift	19	code	catch { print("K13 FAIL: open \(error)"); exit(67) }
+projects/gorav/card720/v6/source/payload/package/Sources/trace-dump/TraceDump.swift	25	code	case .failed(let c, let sm): print("K13 FAIL: \(c) \(sm)"); exit(70)
+projects/gorav/card720/v6/source/payload/package/Sources/trace-dump/TraceDump.swift	30	code	guard eos else { print("K13 FAIL: no EOS"); exit(71) }
+projects/gorav/card720/v6/source/payload/package/Sources/trace-dump/TraceDump.swift	32	code	case .failure(let r): print("K13 FAIL: trace \(r)"); exit(72)
+projects/gorav/card720/v6/source/payload/package/Sources/trace-dump/TraceDump.swift	61	code	if case .failed(let c, let sm) = ev { print("K13b FAIL: \(c) \(sm)"); exit(73) }
+projects/gorav/card720/v6/source/payload/package/Sources/trace-dump/TraceDump.swift	77	code	exit(0)
+projects/gorav/card720/v6/source/payload/package/Sources/video-refusal-tests/VideoRefusalTests.swift	107	code	exit(badCount == 0 ? 0 : 77)
+projects/gorav/l9-review/l9-checks-main-68502bf8.swift	571	code	exit(failures == 0 ? 0 : 1)
+projects/gorav/lane-reviews/l8-r9/l8r9-probe.swift	55	code	guard let lease6 = pipe6.begin(plan: good) else { check(false, "P6 lease"); exit(1) }
+projects/gorav/lane-reviews/l8-r9/l8r9-probe.swift	66	code	guard let lease7 = f7.beginPaint(good7) else { check(false, "P7 lease"); exit(1) }
+projects/gorav/lane-reviews/l8-r9/l8r9-probe.swift	73	code	guard let lease8 = pipe8.begin(plan: good8) else { check(false, "P8 lease"); exit(1) }
+projects/gorav/lane-reviews/l9-r6/l9r6-probe.swift	48	code	containerFPS: 25, pixelFormat: "yuv420p", color: .unknown) else { print("geo nil"); exit(2) }
+projects/gorav/lane-reviews/l9-r6/l9r6-probe.swift	76	code	exit(0)
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/GorAVFFmpegAdapter/FFmpegSoftwareDecoder.swift	391	code	if rc == gorav_av_err_exit() { throw NativeError.failed(Int(rc), "open interrupted") }
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/GorAVFFmpegAdapter/FFmpegSoftwareDecoder.swift	621	code	if rc == gorav_av_err_exit() {
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/GorAVMacShell/AudioUnitSink.swift	516	code	defer { c.admission.exit() }
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/GorAVMacShell/AudioUnitSink.swift	723	code	defer { ctx.admission.exit() }
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/GorAVPlaybackCore/SPSC.swift	59	code	@inline(__always) public func exit() { gorav_admit_exit(cell) }
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/audio-refusal-tests/AudioRefusalTests.swift	95	code	exit(badCount == 0 ? 0 : 77)
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/audio-test/AudioTest.swift	14	code	mark("B: pin"); do { try decoder.pinLocalRoots([KIT]) } catch { print("K4 FAIL: pin \(error)"); exit(66) }
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/audio-test/AudioTest.swift	17	code	catch { print("K4 FAIL: open \(error)"); exit(67) }
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/audio-test/AudioTest.swift	27	code	case .failed(let code, let summary): print("K4 FAIL: failed \(code) \(summary)"); exit(70)
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/audio-test/AudioTest.swift	35	code	if digest == expected && sawEOS { print("K4_AUDIO_PASS") } else { print("K4_AUDIO_MISMATCH"); exit(71) }
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/audio-test/AudioTest.swift	51	code	case .failed(let c, let sm): print("K8 FAIL: \(c) \(sm)"); exit(70)
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/audio-test/AudioTest.swift	73	code	} else { print("K8_AUDIO_RING_FAIL"); exit(72) }
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/audio-test/AudioTest.swift	100	code	if !(fifoOK && lossOK) { exit(73) }
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/audio-test/AudioTest.swift	102	code	exit(0)
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/coexist-test/CoexistTest.swift	59	code	exit(vOK && aOK && vFail == nil && aFail == nil ? 0 : 74)
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/frame-dump/FrameDump.swift	23	code	if dumpYUV { do { try FileManager.default.createDirectory(atPath: yuvDir, withIntermediateDirectories: true) } catch { print("FRAME_DUMP FAIL: mkdir yuv \(error)"); exit(60) } }
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/frame-dump/FrameDump.swift	25	code	catch { print("FRAME_DUMP FAIL: mkdir \(error)"); exit(60) }
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/frame-dump/FrameDump.swift	29	code	catch { print("FRAME_DUMP FAIL: pinLocalRoots \(error)"); exit(66) }
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/frame-dump/FrameDump.swift	33	code	} catch { print("FRAME_DUMP FAIL: open \(error)"); exit(67) }
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/frame-dump/FrameDump.swift	66	code	print("FRAME_DUMP FAIL: write yuv \(base)\(names[pi])"); exit(72)
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/frame-dump/FrameDump.swift	82	code	print("FRAME_DUMP FAIL: write \(name)"); exit(68)
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/frame-dump/FrameDump.swift	85	code	print("FRAME_DUMP FAIL: frame not yuv420p with 3 planes"); exit(69)
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/frame-dump/FrameDump.swift	91	code	print("FRAME_DUMP FAIL: failed \(code) \(summary)"); exit(70)
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/frame-dump/FrameDump.swift	101	code	exit(71)
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/gorav-first-frame/FirstFrame.swift	47	code	guard pinnedBytes.count == 574 else { print("REFUSE: embedded byte count"); exit(64) }
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/gorav-first-frame/FirstFrame.swift	52	code	exit(66)
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/gorav-first-frame/FirstFrame.swift	60	code	exit(67)
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/gorav-first-frame/FirstFrame.swift	89	code	exit(70)
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/gorav-first-frame/FirstFrame.swift	95	code	exit(0)
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/gorav-first-frame/FirstFrame.swift	98	code	exit(71)
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/gorav-play/GorAVPlay.swift	34	code	Foundation.exit(2)
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/gorav-play/GorAVPlay.swift	53	code	Foundation.exit(1)
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/gorav-play/GorAVPlay.swift	70	code	Foundation.exit(0)
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/gorav-play/GorAVPlay.swift	82	code	Foundation.exit(3)
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/gorav-sink-check/SinkCheck.swift	22	code	Foundation.exit(2)
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/gorav-sink-check/SinkCheck.swift	36	code	Foundation.exit(1)
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/gorav-sink-check/SinkCheck.swift	47	code	Foundation.exit(0)
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/gorav-sink-check/SinkCheck.swift	58	code	Foundation.exit(3)
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/isolation-test/IsolationTest.swift	58	code	guard let h = firstHandle else { print("K12: no frame(BAD)"); exit(75) }
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/isolation-test/IsolationTest.swift	67	code	exit(k11 && k12 ? 0 : 75)
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/k9-adversarial/K9Adversarial.swift	181	code	exit(fails == 0 ? 0 : 76)
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/playback-test/PlaybackTest.swift	16	code	print("K3 FAIL: oracle unreadable"); exit(65)
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/playback-test/PlaybackTest.swift	25	code	catch { print("K3 FAIL: pinLocalRoots \(error)"); exit(66) }
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/playback-test/PlaybackTest.swift	29	code	} catch { print("K3 FAIL: open \(error)"); exit(67) }
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/playback-test/PlaybackTest.swift	44	code	print("K3 FAIL: failed \(code) \(summary)"); exit(70)
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/playback-test/PlaybackTest.swift	59	code	exit(71)
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/playback-test/PlaybackTest.swift	232	code	exit(k6fails == 0 && k7ok ? 0 : 71)
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/race-witness-tests/main.swift	29	code	if admitted { cell.exit() }            // must not be reachable
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/race-witness-tests/main.swift	41	code	cell.exit()                            // reader finishes its ONE drain
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/race-witness-tests/main.swift	78	code	q.async { if cell.enter() { _ = admitted.fetchAdd(1); cell.exit() }; group.leave() }
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/race-witness-tests/main.swift	103	code	for _ in 0..<1000 { if cell.enter() { cell.exit() } }  // hot refused path
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/race-witness-tests/main.swift	639	comment	// BEFORE the weak-sink check and returns -50 WITHOUT exit() on the nil
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/race-witness-tests/main.swift	646	code	if cell.enter() { if sinkIsNil { /* return -50 :271 - no exit() */ } }
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/race-witness-tests/main.swift	652	code	if ctl.enter() { if sinkIsNil { ctl.exit() } }
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/refusal-tests/RefusalTests.swift	92	code	exit(badCount == 0 ? 0 : 77)
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/seek-test/SeekTest.swift	18	code	catch { print("K5 FAIL: open \(error)"); exit(67) }
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/seek-test/SeekTest.swift	69	code	if fails == 0 { print("K5_SEEK_PASS"); exit(0) }
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/seek-test/SeekTest.swift	70	code	print("K5_SEEK_MISMATCH"); exit(71)
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/shell-mac-test/ShellMacTest.swift	35	code	guard let sink = AudioUnitSink() else { check("SINK_ALLOC", false, "bring-up refused"); exit(78) }
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/shell-mac-test/ShellMacTest.swift	53	code	guard let sink = AudioUnitSink() else { check("SINK_ALLOC", false, "bring-up refused"); exit(78) }
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/shell-mac-test/ShellMacTest.swift	70	code	guard let sink = AudioUnitSink() else { check("SINK_ALLOC", false, "bring-up refused"); exit(78) }
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/shell-mac-test/ShellMacTest.swift	86	code	guard let sink = AudioUnitSink() else { check("SINK_ALLOC", false, "bring-up refused"); exit(78) }
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/shell-mac-test/ShellMacTest.swift	102	code	exit(fails == 0 ? 0 : 78)
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/timing-ledger-tests/SPSCTests.swift	188	code	guard let a = AdmissionCell() else { print("FAIL T23 alloc"); exit(1) }
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/timing-ledger-tests/SPSCTests.swift	192	code	a.exit()
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/timing-ledger-tests/SPSCTests.swift	195	code	a.exit()
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/timing-ledger-tests/TimingLedgerTests.swift	348	code	Foundation.exit((failures == 0 && SPSC.failures == 0) ? 0 : 1)
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/trace-dump/TraceDump.swift	14	code	print("K13 FAIL: pin"); exit(66)
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/trace-dump/TraceDump.swift	19	code	catch { print("K13 FAIL: open \(error)"); exit(67) }
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/trace-dump/TraceDump.swift	25	code	case .failed(let c, let sm): print("K13 FAIL: \(c) \(sm)"); exit(70)
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/trace-dump/TraceDump.swift	30	code	guard eos else { print("K13 FAIL: no EOS"); exit(71) }
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/trace-dump/TraceDump.swift	32	code	case .failure(let r): print("K13 FAIL: trace \(r)"); exit(72)
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/trace-dump/TraceDump.swift	61	code	if case .failed(let c, let sm) = ev { print("K13b FAIL: \(c) \(sm)"); exit(73) }
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/trace-dump/TraceDump.swift	77	code	exit(0)
+projects/gorav/lane-reviews/lane0-repair-r10/extracted/Sources/video-refusal-tests/VideoRefusalTests.swift	107	code	exit(badCount == 0 ? 0 : 77)
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/GorAVFFmpegAdapter/FFmpegSoftwareDecoder.swift	391	code	if rc == gorav_av_err_exit() { throw NativeError.failed(Int(rc), "open interrupted") }
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/GorAVFFmpegAdapter/FFmpegSoftwareDecoder.swift	621	code	if rc == gorav_av_err_exit() {
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/GorAVMacShell/AudioUnitSink.swift	516	code	defer { c.admission.exit() }
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/GorAVMacShell/AudioUnitSink.swift	723	code	defer { ctx.admission.exit() }
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/GorAVPlaybackCore/SPSC.swift	59	code	@inline(__always) public func exit() { gorav_admit_exit(cell) }
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/audio-refusal-tests/AudioRefusalTests.swift	95	code	exit(badCount == 0 ? 0 : 77)
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/audio-test/AudioTest.swift	14	code	mark("B: pin"); do { try decoder.pinLocalRoots([KIT]) } catch { print("K4 FAIL: pin \(error)"); exit(66) }
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/audio-test/AudioTest.swift	17	code	catch { print("K4 FAIL: open \(error)"); exit(67) }
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/audio-test/AudioTest.swift	27	code	case .failed(let code, let summary): print("K4 FAIL: failed \(code) \(summary)"); exit(70)
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/audio-test/AudioTest.swift	35	code	if digest == expected && sawEOS { print("K4_AUDIO_PASS") } else { print("K4_AUDIO_MISMATCH"); exit(71) }
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/audio-test/AudioTest.swift	51	code	case .failed(let c, let sm): print("K8 FAIL: \(c) \(sm)"); exit(70)
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/audio-test/AudioTest.swift	73	code	} else { print("K8_AUDIO_RING_FAIL"); exit(72) }
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/audio-test/AudioTest.swift	100	code	if !(fifoOK && lossOK) { exit(73) }
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/audio-test/AudioTest.swift	102	code	exit(0)
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/coexist-test/CoexistTest.swift	59	code	exit(vOK && aOK && vFail == nil && aFail == nil ? 0 : 74)
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/frame-dump/FrameDump.swift	23	code	if dumpYUV { do { try FileManager.default.createDirectory(atPath: yuvDir, withIntermediateDirectories: true) } catch { print("FRAME_DUMP FAIL: mkdir yuv \(error)"); exit(60) } }
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/frame-dump/FrameDump.swift	25	code	catch { print("FRAME_DUMP FAIL: mkdir \(error)"); exit(60) }
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/frame-dump/FrameDump.swift	29	code	catch { print("FRAME_DUMP FAIL: pinLocalRoots \(error)"); exit(66) }
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/frame-dump/FrameDump.swift	33	code	} catch { print("FRAME_DUMP FAIL: open \(error)"); exit(67) }
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/frame-dump/FrameDump.swift	66	code	print("FRAME_DUMP FAIL: write yuv \(base)\(names[pi])"); exit(72)
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/frame-dump/FrameDump.swift	82	code	print("FRAME_DUMP FAIL: write \(name)"); exit(68)
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/frame-dump/FrameDump.swift	85	code	print("FRAME_DUMP FAIL: frame not yuv420p with 3 planes"); exit(69)
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/frame-dump/FrameDump.swift	91	code	print("FRAME_DUMP FAIL: failed \(code) \(summary)"); exit(70)
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/frame-dump/FrameDump.swift	101	code	exit(71)
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/gorav-first-frame/FirstFrame.swift	47	code	guard pinnedBytes.count == 574 else { print("REFUSE: embedded byte count"); exit(64) }
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/gorav-first-frame/FirstFrame.swift	52	code	exit(66)
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/gorav-first-frame/FirstFrame.swift	60	code	exit(67)
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/gorav-first-frame/FirstFrame.swift	89	code	exit(70)
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/gorav-first-frame/FirstFrame.swift	95	code	exit(0)
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/gorav-first-frame/FirstFrame.swift	98	code	exit(71)
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/gorav-play/GorAVPlay.swift	34	code	Foundation.exit(2)
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/gorav-play/GorAVPlay.swift	53	code	Foundation.exit(1)
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/gorav-play/GorAVPlay.swift	70	code	Foundation.exit(0)
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/gorav-play/GorAVPlay.swift	82	code	Foundation.exit(3)
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/gorav-sink-check/SinkCheck.swift	22	code	Foundation.exit(2)
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/gorav-sink-check/SinkCheck.swift	36	code	Foundation.exit(1)
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/gorav-sink-check/SinkCheck.swift	47	code	Foundation.exit(0)
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/gorav-sink-check/SinkCheck.swift	58	code	Foundation.exit(3)
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/isolation-test/IsolationTest.swift	58	code	guard let h = firstHandle else { print("K12: no frame(BAD)"); exit(75) }
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/isolation-test/IsolationTest.swift	67	code	exit(k11 && k12 ? 0 : 75)
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/k9-adversarial/K9Adversarial.swift	181	code	exit(fails == 0 ? 0 : 76)
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/playback-test/PlaybackTest.swift	16	code	print("K3 FAIL: oracle unreadable"); exit(65)
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/playback-test/PlaybackTest.swift	25	code	catch { print("K3 FAIL: pinLocalRoots \(error)"); exit(66) }
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/playback-test/PlaybackTest.swift	29	code	} catch { print("K3 FAIL: open \(error)"); exit(67) }
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/playback-test/PlaybackTest.swift	44	code	print("K3 FAIL: failed \(code) \(summary)"); exit(70)
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/playback-test/PlaybackTest.swift	59	code	exit(71)
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/playback-test/PlaybackTest.swift	232	code	exit(k6fails == 0 && k7ok ? 0 : 71)
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/race-witness-tests/main.swift	29	code	if admitted { cell.exit() }            // must not be reachable
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/race-witness-tests/main.swift	41	code	cell.exit()                            // reader finishes its ONE drain
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/race-witness-tests/main.swift	78	code	q.async { if cell.enter() { _ = admitted.fetchAdd(1); cell.exit() }; group.leave() }
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/race-witness-tests/main.swift	103	code	for _ in 0..<1000 { if cell.enter() { cell.exit() } }  // hot refused path
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/race-witness-tests/main.swift	639	comment	// BEFORE the weak-sink check and returns -50 WITHOUT exit() on the nil
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/race-witness-tests/main.swift	646	code	if cell.enter() { if sinkIsNil { /* return -50 :271 - no exit() */ } }
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/race-witness-tests/main.swift	652	code	if ctl.enter() { if sinkIsNil { ctl.exit() } }
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/refusal-tests/RefusalTests.swift	92	code	exit(badCount == 0 ? 0 : 77)
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/seek-test/SeekTest.swift	18	code	catch { print("K5 FAIL: open \(error)"); exit(67) }
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/seek-test/SeekTest.swift	69	code	if fails == 0 { print("K5_SEEK_PASS"); exit(0) }
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/seek-test/SeekTest.swift	70	code	print("K5_SEEK_MISMATCH"); exit(71)
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/shell-mac-test/ShellMacTest.swift	35	code	guard let sink = AudioUnitSink() else { check("SINK_ALLOC", false, "bring-up refused"); exit(78) }
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/shell-mac-test/ShellMacTest.swift	53	code	guard let sink = AudioUnitSink() else { check("SINK_ALLOC", false, "bring-up refused"); exit(78) }
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/shell-mac-test/ShellMacTest.swift	70	code	guard let sink = AudioUnitSink() else { check("SINK_ALLOC", false, "bring-up refused"); exit(78) }
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/shell-mac-test/ShellMacTest.swift	86	code	guard let sink = AudioUnitSink() else { check("SINK_ALLOC", false, "bring-up refused"); exit(78) }
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/shell-mac-test/ShellMacTest.swift	102	code	exit(fails == 0 ? 0 : 78)
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/timing-ledger-tests/SPSCTests.swift	188	code	guard let a = AdmissionCell() else { print("FAIL T23 alloc"); exit(1) }
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/timing-ledger-tests/SPSCTests.swift	192	code	a.exit()
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/timing-ledger-tests/SPSCTests.swift	195	code	a.exit()
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/timing-ledger-tests/TimingLedgerTests.swift	348	code	Foundation.exit((failures == 0 && SPSC.failures == 0) ? 0 : 1)
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/trace-dump/TraceDump.swift	14	code	print("K13 FAIL: pin"); exit(66)
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/trace-dump/TraceDump.swift	19	code	catch { print("K13 FAIL: open \(error)"); exit(67) }
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/trace-dump/TraceDump.swift	25	code	case .failed(let c, let sm): print("K13 FAIL: \(c) \(sm)"); exit(70)
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/trace-dump/TraceDump.swift	30	code	guard eos else { print("K13 FAIL: no EOS"); exit(71) }
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/trace-dump/TraceDump.swift	32	code	case .failure(let r): print("K13 FAIL: trace \(r)"); exit(72)
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/trace-dump/TraceDump.swift	61	code	if case .failed(let c, let sm) = ev { print("K13b FAIL: \(c) \(sm)"); exit(73) }
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/trace-dump/TraceDump.swift	77	code	exit(0)
+projects/gorav/lane-reviews/lane0-repair-r11/extracted/Sources/video-refusal-tests/VideoRefusalTests.swift	107	code	exit(badCount == 0 ? 0 : 77)
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/GorAVFFmpegAdapter/FFmpegSoftwareDecoder.swift	542	code	if rc == gorav_av_err_exit() { throw NativeError.failed(Int(rc), "open interrupted") }
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/GorAVFFmpegAdapter/FFmpegSoftwareDecoder.swift	795	code	if rc == gorav_av_err_exit() {
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/GorAVMacShell/AudioUnitSink.swift	516	code	defer { c.admission.exit() }
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/GorAVMacShell/AudioUnitSink.swift	723	code	defer { ctx.admission.exit() }
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/GorAVPlaybackCore/SPSC.swift	59	code	@inline(__always) public func exit() { gorav_admit_exit(cell) }
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/adversarial-seek-tests/AdversarialSeekTests.swift	282	code	exit(failures == 0 ? 0 : 1)
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/audio-baseline-tests/AudioBaselineTests.swift	12	code	exit(2)
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/audio-baseline-tests/AudioBaselineTests.swift	16	code	print("FAIL session identity exhaustion"); exit(1)
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/audio-baseline-tests/AudioBaselineTests.swift	33	code	print("FAIL PCM shape/order/handle"); exit(1)
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/audio-baseline-tests/AudioBaselineTests.swift	38	code	print("FAIL native \(code) \(summary)"); exit(1)
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/audio-baseline-tests/AudioBaselineTests.swift	44	code	print("FAIL opened=\(opened) pcm=\(pcm) bytes=\(bytes) eos=\(eos)"); exit(1)
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/audio-baseline-tests/AudioBaselineTests.swift	48	code	print("FAIL closed pull"); exit(1)
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/audio-baseline-tests/AudioBaselineTests.swift	52	code	print("FAIL open \(error)"); exit(1)
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/audio-refusal-tests/AudioRefusalTests.swift	95	code	exit(badCount == 0 ? 0 : 77)
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/audio-seek-tests/AudioSeekTests.swift	10	code	if !condition { print("FAIL \(message)"); exit(1) }
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/audio-seek-tests/AudioSeekTests.swift	20	code	print("NOT_RUN native: set GORAV_AUDIO_SEEK_FILE; arithmetic passed"); exit(2)
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/audio-seek-tests/AudioSeekTests.swift	22	code	guard let session = PlaybackIdentityAuthority.shared.issue() else { print("FAIL session exhaustion"); exit(1) }
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/audio-seek-tests/AudioSeekTests.swift	27	code	print("FAIL descriptor"); exit(1)
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/audio-seek-tests/AudioSeekTests.swift	41	code	print("FAIL seek \(result)"); exit(1)
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/audio-seek-tests/AudioSeekTests.swift	55	code	guard let timing = envelope.timing, let gap = timing.gapFromTarget else { print("FAIL missing PCM timing"); exit(1) }
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/audio-seek-tests/AudioSeekTests.swift	65	code	case .failed(let code, let summary): print("FAIL PCM \(code) \(summary)"); exit(1)
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/audio-seek-tests/AudioSeekTests.swift	66	code	case .endOfStream: print("FAIL EOS before landing"); exit(1)
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/audio-seek-tests/AudioSeekTests.swift	72	code	guard let next = await decoder.seekDescriptor(session: session) else { print("FAIL descriptor after seek"); exit(1) }
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/audio-seek-tests/AudioSeekTests.swift	79	code	} catch { print("FAIL \(error)"); exit(1) }
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/audio-test/AudioTest.swift	14	code	mark("B: pin"); do { try decoder.pinLocalRoots([KIT]) } catch { print("K4 FAIL: pin \(error)"); exit(66) }
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/audio-test/AudioTest.swift	17	code	catch { print("K4 FAIL: open \(error)"); exit(67) }
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/audio-test/AudioTest.swift	27	code	case .failed(let code, let summary): print("K4 FAIL: failed \(code) \(summary)"); exit(70)
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/audio-test/AudioTest.swift	35	code	if digest == expected && sawEOS { print("K4_AUDIO_PASS") } else { print("K4_AUDIO_MISMATCH"); exit(71) }
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/audio-test/AudioTest.swift	51	code	case .failed(let c, let sm): print("K8 FAIL: \(c) \(sm)"); exit(70)
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/audio-test/AudioTest.swift	73	code	} else { print("K8_AUDIO_RING_FAIL"); exit(72) }
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/audio-test/AudioTest.swift	100	code	if !(fifoOK && lossOK) { exit(73) }
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/audio-test/AudioTest.swift	102	code	exit(0)
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/coexist-test/CoexistTest.swift	59	code	exit(vOK && aOK && vFail == nil && aFail == nil ? 0 : 74)
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/core-seek-tests/CoreSeekTests.swift	153	code	exit(fail == 0 ? 0 : 1)
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/frame-dump/FrameDump.swift	23	code	if dumpYUV { do { try FileManager.default.createDirectory(atPath: yuvDir, withIntermediateDirectories: true) } catch { print("FRAME_DUMP FAIL: mkdir yuv \(error)"); exit(60) } }
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/frame-dump/FrameDump.swift	25	code	catch { print("FRAME_DUMP FAIL: mkdir \(error)"); exit(60) }
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/frame-dump/FrameDump.swift	29	code	catch { print("FRAME_DUMP FAIL: pinLocalRoots \(error)"); exit(66) }
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/frame-dump/FrameDump.swift	33	code	} catch { print("FRAME_DUMP FAIL: open \(error)"); exit(67) }
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/frame-dump/FrameDump.swift	66	code	print("FRAME_DUMP FAIL: write yuv \(base)\(names[pi])"); exit(72)
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/frame-dump/FrameDump.swift	82	code	print("FRAME_DUMP FAIL: write \(name)"); exit(68)
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/frame-dump/FrameDump.swift	85	code	print("FRAME_DUMP FAIL: frame not yuv420p with 3 planes"); exit(69)
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/frame-dump/FrameDump.swift	91	code	print("FRAME_DUMP FAIL: failed \(code) \(summary)"); exit(70)
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/frame-dump/FrameDump.swift	101	code	exit(71)
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/gorav-first-frame/FirstFrame.swift	47	code	guard pinnedBytes.count == 574 else { print("REFUSE: embedded byte count"); exit(64) }
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/gorav-first-frame/FirstFrame.swift	52	code	exit(66)
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/gorav-first-frame/FirstFrame.swift	60	code	exit(67)
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/gorav-first-frame/FirstFrame.swift	89	code	exit(70)
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/gorav-first-frame/FirstFrame.swift	95	code	exit(0)
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/gorav-first-frame/FirstFrame.swift	98	code	exit(71)
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/gorav-play/GorAVPlay.swift	34	code	Foundation.exit(2)
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/gorav-play/GorAVPlay.swift	53	code	Foundation.exit(1)
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/gorav-play/GorAVPlay.swift	70	code	Foundation.exit(0)
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/gorav-play/GorAVPlay.swift	82	code	Foundation.exit(3)
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/gorav-sink-check/SinkCheck.swift	22	code	Foundation.exit(2)
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/gorav-sink-check/SinkCheck.swift	36	code	Foundation.exit(1)
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/gorav-sink-check/SinkCheck.swift	47	code	Foundation.exit(0)
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/gorav-sink-check/SinkCheck.swift	58	code	Foundation.exit(3)
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/isolation-test/IsolationTest.swift	58	code	guard let h = firstHandle else { print("K12: no frame(BAD)"); exit(75) }
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/isolation-test/IsolationTest.swift	67	code	exit(k11 && k12 ? 0 : 75)
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/k9-adversarial/K9Adversarial.swift	181	code	exit(fails == 0 ? 0 : 76)
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/playback-test/PlaybackTest.swift	16	code	print("K3 FAIL: oracle unreadable"); exit(65)
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/playback-test/PlaybackTest.swift	25	code	catch { print("K3 FAIL: pinLocalRoots \(error)"); exit(66) }
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/playback-test/PlaybackTest.swift	29	code	} catch { print("K3 FAIL: open \(error)"); exit(67) }
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/playback-test/PlaybackTest.swift	44	code	print("K3 FAIL: failed \(code) \(summary)"); exit(70)
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/playback-test/PlaybackTest.swift	59	code	exit(71)
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/playback-test/PlaybackTest.swift	232	code	exit(k6fails == 0 && k7ok ? 0 : 71)
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/race-witness-tests/main.swift	29	code	if admitted { cell.exit() }            // must not be reachable
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/race-witness-tests/main.swift	41	code	cell.exit()                            // reader finishes its ONE drain
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/race-witness-tests/main.swift	78	code	q.async { if cell.enter() { _ = admitted.fetchAdd(1); cell.exit() }; group.leave() }
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/race-witness-tests/main.swift	103	code	for _ in 0..<1000 { if cell.enter() { cell.exit() } }  // hot refused path
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/race-witness-tests/main.swift	639	comment	// BEFORE the weak-sink check and returns -50 WITHOUT exit() on the nil
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/race-witness-tests/main.swift	646	code	if cell.enter() { if sinkIsNil { /* return -50 :271 - no exit() */ } }
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/race-witness-tests/main.swift	652	code	if ctl.enter() { if sinkIsNil { ctl.exit() } }
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/real-seek-tests/RealSeekTests.swift	36	code	if case .failed(let c, let m) = ev { print("FAIL seq.decode \(c) \(m)"); exit(1) }
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/real-seek-tests/RealSeekTests.swift	39	code	} catch { print("FAIL seq.open \(error)"); exit(1) }
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/real-seek-tests/RealSeekTests.swift	49	code	guard case .opened = ev0 else { chk("real.opened", false); exit(1) }
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/real-seek-tests/RealSeekTests.swift	57	code	guard case .committed(let receipt) = out else { chk("real.committed", false); print("FAIL real.committed outcome=\(out)"); exit(1) }
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/real-seek-tests/RealSeekTests.swift	59	code	guard case .nativeReady(let facts) = receipt.outcome else { chk("real.nativeReady", false); exit(1) }
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/real-seek-tests/RealSeekTests.swift	86	code	guard case .committed(let r2) = out2 else { chk("real.secondCommitted", false); exit(1) }
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/real-seek-tests/RealSeekTests.swift	98	code	} catch { print("FAIL real.path \(error)"); exit(1) }
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/real-seek-tests/RealSeekTests.swift	100	code	exit(fail == 0 ? 0 : 1)
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/refusal-tests/RefusalTests.swift	92	code	exit(badCount == 0 ? 0 : 77)
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/seek-contract-tests/SeekContractTests.swift	312	code	if fail != 0 { exit(1) }
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/seek-test/SeekTest.swift	18	code	catch { print("K5 FAIL: open \(error)"); exit(67) }
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/seek-test/SeekTest.swift	69	code	if fails == 0 { print("K5_SEEK_PASS"); exit(0) }
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/seek-test/SeekTest.swift	70	code	print("K5_SEEK_MISMATCH"); exit(71)
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/shell-mac-test/ShellMacTest.swift	35	code	guard let sink = AudioUnitSink() else { check("SINK_ALLOC", false, "bring-up refused"); exit(78) }
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/shell-mac-test/ShellMacTest.swift	53	code	guard let sink = AudioUnitSink() else { check("SINK_ALLOC", false, "bring-up refused"); exit(78) }
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/shell-mac-test/ShellMacTest.swift	70	code	guard let sink = AudioUnitSink() else { check("SINK_ALLOC", false, "bring-up refused"); exit(78) }
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/shell-mac-test/ShellMacTest.swift	86	code	guard let sink = AudioUnitSink() else { check("SINK_ALLOC", false, "bring-up refused"); exit(78) }
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/shell-mac-test/ShellMacTest.swift	102	code	exit(fails == 0 ? 0 : 78)
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/shell-seek-bridge-tests/ShellSeekBridgeTests.swift	291	code	exit(failures == 0 ? 0 : 1)
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/timing-ledger-tests/SPSCTests.swift	188	code	guard let a = AdmissionCell() else { print("FAIL T23 alloc"); exit(1) }
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/timing-ledger-tests/SPSCTests.swift	192	code	a.exit()
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/timing-ledger-tests/SPSCTests.swift	195	code	a.exit()
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/timing-ledger-tests/TimingLedgerTests.swift	348	code	Foundation.exit((failures == 0 && SPSC.failures == 0) ? 0 : 1)
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/trace-dump/TraceDump.swift	14	code	print("K13 FAIL: pin"); exit(66)
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/trace-dump/TraceDump.swift	19	code	catch { print("K13 FAIL: open \(error)"); exit(67) }
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/trace-dump/TraceDump.swift	25	code	case .failed(let c, let sm): print("K13 FAIL: \(c) \(sm)"); exit(70)
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/trace-dump/TraceDump.swift	30	code	guard eos else { print("K13 FAIL: no EOS"); exit(71) }
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/trace-dump/TraceDump.swift	32	code	case .failure(let r): print("K13 FAIL: trace \(r)"); exit(72)
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/trace-dump/TraceDump.swift	61	code	if case .failed(let c, let sm) = ev { print("K13b FAIL: \(c) \(sm)"); exit(73) }
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/trace-dump/TraceDump.swift	77	code	exit(0)
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/Sources/video-refusal-tests/VideoRefusalTests.swift	107	code	exit(badCount == 0 ? 0 : 77)
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/diagnostics-only/FFmpegSoftwareDecoder-58c0c39d-DIAGNOSTIC-ONLY.swift	588	code	if rc == gorav_av_err_exit() { throw NativeError.failed(Int(rc), "open interrupted") }
+projects/gorav/lane-reviews/lane0-repair-r12/extracted/diagnostics-only/FFmpegSoftwareDecoder-58c0c39d-DIAGNOSTIC-ONLY.swift	841	code	if rc == gorav_av_err_exit() {
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/GorAVFFmpegAdapter/FFmpegSoftwareDecoder.swift	542	code	if rc == gorav_av_err_exit() { throw NativeError.failed(Int(rc), "open interrupted") }
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/GorAVFFmpegAdapter/FFmpegSoftwareDecoder.swift	795	code	if rc == gorav_av_err_exit() {
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/GorAVMacShell/AudioUnitSink.swift	532	code	defer { c.admission.exit() }
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/GorAVMacShell/AudioUnitSink.swift	797	code	defer { ctx.admission.exit() }
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/GorAVPlaybackCore/SPSC.swift	59	code	@inline(__always) public func exit() { gorav_admit_exit(cell) }
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/adversarial-seek-tests/AdversarialSeekTests.swift	282	code	exit(failures == 0 ? 0 : 1)
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/audio-baseline-tests/AudioBaselineTests.swift	12	code	exit(2)
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/audio-baseline-tests/AudioBaselineTests.swift	16	code	print("FAIL session identity exhaustion"); exit(1)
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/audio-baseline-tests/AudioBaselineTests.swift	33	code	print("FAIL PCM shape/order/handle"); exit(1)
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/audio-baseline-tests/AudioBaselineTests.swift	38	code	print("FAIL native \(code) \(summary)"); exit(1)
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/audio-baseline-tests/AudioBaselineTests.swift	44	code	print("FAIL opened=\(opened) pcm=\(pcm) bytes=\(bytes) eos=\(eos)"); exit(1)
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/audio-baseline-tests/AudioBaselineTests.swift	48	code	print("FAIL closed pull"); exit(1)
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/audio-baseline-tests/AudioBaselineTests.swift	52	code	print("FAIL open \(error)"); exit(1)
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/audio-refusal-tests/AudioRefusalTests.swift	95	code	exit(badCount == 0 ? 0 : 77)
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/audio-seek-tests/AudioSeekTests.swift	10	code	if !condition { print("FAIL \(message)"); exit(1) }
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/audio-seek-tests/AudioSeekTests.swift	20	code	print("NOT_RUN native: set GORAV_AUDIO_SEEK_FILE; arithmetic passed"); exit(2)
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/audio-seek-tests/AudioSeekTests.swift	22	code	guard let session = PlaybackIdentityAuthority.shared.issue() else { print("FAIL session exhaustion"); exit(1) }
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/audio-seek-tests/AudioSeekTests.swift	27	code	print("FAIL descriptor"); exit(1)
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/audio-seek-tests/AudioSeekTests.swift	41	code	print("FAIL seek \(result)"); exit(1)
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/audio-seek-tests/AudioSeekTests.swift	55	code	guard let timing = envelope.timing, let gap = timing.gapFromTarget else { print("FAIL missing PCM timing"); exit(1) }
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/audio-seek-tests/AudioSeekTests.swift	65	code	case .failed(let code, let summary): print("FAIL PCM \(code) \(summary)"); exit(1)
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/audio-seek-tests/AudioSeekTests.swift	66	code	case .endOfStream: print("FAIL EOS before landing"); exit(1)
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/audio-seek-tests/AudioSeekTests.swift	72	code	guard let next = await decoder.seekDescriptor(session: session) else { print("FAIL descriptor after seek"); exit(1) }
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/audio-seek-tests/AudioSeekTests.swift	79	code	} catch { print("FAIL \(error)"); exit(1) }
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/audio-test/AudioTest.swift	14	code	mark("B: pin"); do { try decoder.pinLocalRoots([KIT]) } catch { print("K4 FAIL: pin \(error)"); exit(66) }
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/audio-test/AudioTest.swift	17	code	catch { print("K4 FAIL: open \(error)"); exit(67) }
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/audio-test/AudioTest.swift	27	code	case .failed(let code, let summary): print("K4 FAIL: failed \(code) \(summary)"); exit(70)
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/audio-test/AudioTest.swift	35	code	if digest == expected && sawEOS { print("K4_AUDIO_PASS") } else { print("K4_AUDIO_MISMATCH"); exit(71) }
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/audio-test/AudioTest.swift	51	code	case .failed(let c, let sm): print("K8 FAIL: \(c) \(sm)"); exit(70)
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/audio-test/AudioTest.swift	73	code	} else { print("K8_AUDIO_RING_FAIL"); exit(72) }
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/audio-test/AudioTest.swift	100	code	if !(fifoOK && lossOK) { exit(73) }
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/audio-test/AudioTest.swift	102	code	exit(0)
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/coexist-test/CoexistTest.swift	59	code	exit(vOK && aOK && vFail == nil && aFail == nil ? 0 : 74)
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/core-seek-tests/CoreSeekTests.swift	153	code	exit(fail == 0 ? 0 : 1)
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/frame-dump/FrameDump.swift	23	code	if dumpYUV { do { try FileManager.default.createDirectory(atPath: yuvDir, withIntermediateDirectories: true) } catch { print("FRAME_DUMP FAIL: mkdir yuv \(error)"); exit(60) } }
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/frame-dump/FrameDump.swift	25	code	catch { print("FRAME_DUMP FAIL: mkdir \(error)"); exit(60) }
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/frame-dump/FrameDump.swift	29	code	catch { print("FRAME_DUMP FAIL: pinLocalRoots \(error)"); exit(66) }
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/frame-dump/FrameDump.swift	33	code	} catch { print("FRAME_DUMP FAIL: open \(error)"); exit(67) }
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/frame-dump/FrameDump.swift	66	code	print("FRAME_DUMP FAIL: write yuv \(base)\(names[pi])"); exit(72)
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/frame-dump/FrameDump.swift	82	code	print("FRAME_DUMP FAIL: write \(name)"); exit(68)
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/frame-dump/FrameDump.swift	85	code	print("FRAME_DUMP FAIL: frame not yuv420p with 3 planes"); exit(69)
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/frame-dump/FrameDump.swift	91	code	print("FRAME_DUMP FAIL: failed \(code) \(summary)"); exit(70)
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/frame-dump/FrameDump.swift	101	code	exit(71)
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/gorav-first-frame/FirstFrame.swift	47	code	guard pinnedBytes.count == 574 else { print("REFUSE: embedded byte count"); exit(64) }
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/gorav-first-frame/FirstFrame.swift	52	code	exit(66)
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/gorav-first-frame/FirstFrame.swift	60	code	exit(67)
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/gorav-first-frame/FirstFrame.swift	89	code	exit(70)
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/gorav-first-frame/FirstFrame.swift	95	code	exit(0)
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/gorav-first-frame/FirstFrame.swift	98	code	exit(71)
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/gorav-play/GorAVPlay.swift	34	code	Foundation.exit(2)
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/gorav-play/GorAVPlay.swift	53	code	Foundation.exit(1)
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/gorav-play/GorAVPlay.swift	70	code	Foundation.exit(0)
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/gorav-play/GorAVPlay.swift	82	code	Foundation.exit(3)
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/gorav-sink-check/SinkCheck.swift	22	code	Foundation.exit(2)
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/gorav-sink-check/SinkCheck.swift	36	code	Foundation.exit(1)
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/gorav-sink-check/SinkCheck.swift	47	code	Foundation.exit(0)
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/gorav-sink-check/SinkCheck.swift	58	code	Foundation.exit(3)
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/isolation-test/IsolationTest.swift	58	code	guard let h = firstHandle else { print("K12: no frame(BAD)"); exit(75) }
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/isolation-test/IsolationTest.swift	67	code	exit(k11 && k12 ? 0 : 75)
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/k9-adversarial/K9Adversarial.swift	181	code	exit(fails == 0 ? 0 : 76)
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/playback-test/PlaybackTest.swift	16	code	print("K3 FAIL: oracle unreadable"); exit(65)
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/playback-test/PlaybackTest.swift	25	code	catch { print("K3 FAIL: pinLocalRoots \(error)"); exit(66) }
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/playback-test/PlaybackTest.swift	29	code	} catch { print("K3 FAIL: open \(error)"); exit(67) }
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/playback-test/PlaybackTest.swift	44	code	print("K3 FAIL: failed \(code) \(summary)"); exit(70)
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/playback-test/PlaybackTest.swift	59	code	exit(71)
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/playback-test/PlaybackTest.swift	232	code	exit(k6fails == 0 && k7ok ? 0 : 71)
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/race-witness-tests/main.swift	29	code	if admitted { cell.exit() }            // must not be reachable
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/race-witness-tests/main.swift	41	code	cell.exit()                            // reader finishes its ONE drain
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/race-witness-tests/main.swift	78	code	q.async { if cell.enter() { _ = admitted.fetchAdd(1); cell.exit() }; group.leave() }
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/race-witness-tests/main.swift	103	code	for _ in 0..<1000 { if cell.enter() { cell.exit() } }  // hot refused path
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/race-witness-tests/main.swift	639	comment	// BEFORE the weak-sink check and returns -50 WITHOUT exit() on the nil
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/race-witness-tests/main.swift	646	code	if cell.enter() { if sinkIsNil { /* return -50 :271 - no exit() */ } }
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/race-witness-tests/main.swift	652	code	if ctl.enter() { if sinkIsNil { ctl.exit() } }
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/real-seek-tests/RealSeekTests.swift	36	code	if case .failed(let c, let m) = ev { print("FAIL seq.decode \(c) \(m)"); exit(1) }
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/real-seek-tests/RealSeekTests.swift	39	code	} catch { print("FAIL seq.open \(error)"); exit(1) }
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/real-seek-tests/RealSeekTests.swift	49	code	guard case .opened = ev0 else { chk("real.opened", false); exit(1) }
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/real-seek-tests/RealSeekTests.swift	57	code	guard case .committed(let receipt) = out else { chk("real.committed", false); print("FAIL real.committed outcome=\(out)"); exit(1) }
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/real-seek-tests/RealSeekTests.swift	59	code	guard case .nativeReady(let facts) = receipt.outcome else { chk("real.nativeReady", false); exit(1) }
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/real-seek-tests/RealSeekTests.swift	86	code	guard case .committed(let r2) = out2 else { chk("real.secondCommitted", false); exit(1) }
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/real-seek-tests/RealSeekTests.swift	98	code	} catch { print("FAIL real.path \(error)"); exit(1) }
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/real-seek-tests/RealSeekTests.swift	100	code	exit(fail == 0 ? 0 : 1)
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/refusal-tests/RefusalTests.swift	92	code	exit(badCount == 0 ? 0 : 77)
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/seek-contract-tests/SeekContractTests.swift	312	code	if fail != 0 { exit(1) }
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/seek-test/SeekTest.swift	18	code	catch { print("K5 FAIL: open \(error)"); exit(67) }
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/seek-test/SeekTest.swift	69	code	if fails == 0 { print("K5_SEEK_PASS"); exit(0) }
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/seek-test/SeekTest.swift	70	code	print("K5_SEEK_MISMATCH"); exit(71)
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/shell-mac-test/ShellMacTest.swift	35	code	guard let sink = AudioUnitSink() else { check("SINK_ALLOC", false, "bring-up refused"); exit(78) }
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/shell-mac-test/ShellMacTest.swift	53	code	guard let sink = AudioUnitSink() else { check("SINK_ALLOC", false, "bring-up refused"); exit(78) }
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/shell-mac-test/ShellMacTest.swift	70	code	guard let sink = AudioUnitSink() else { check("SINK_ALLOC", false, "bring-up refused"); exit(78) }
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/shell-mac-test/ShellMacTest.swift	86	code	guard let sink = AudioUnitSink() else { check("SINK_ALLOC", false, "bring-up refused"); exit(78) }
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/shell-mac-test/ShellMacTest.swift	102	code	exit(fails == 0 ? 0 : 78)
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/shell-seek-bridge-tests/ShellSeekBridgeTests.swift	291	code	exit(failures == 0 ? 0 : 1)
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/timing-ledger-tests/SPSCTests.swift	188	code	guard let a = AdmissionCell() else { print("FAIL T23 alloc"); exit(1) }
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/timing-ledger-tests/SPSCTests.swift	192	code	a.exit()
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/timing-ledger-tests/SPSCTests.swift	195	code	a.exit()
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/timing-ledger-tests/TimingLedgerTests.swift	348	code	Foundation.exit((failures == 0 && SPSC.failures == 0) ? 0 : 1)
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/trace-dump/TraceDump.swift	14	code	print("K13 FAIL: pin"); exit(66)
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/trace-dump/TraceDump.swift	19	code	catch { print("K13 FAIL: open \(error)"); exit(67) }
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/trace-dump/TraceDump.swift	25	code	case .failed(let c, let sm): print("K13 FAIL: \(c) \(sm)"); exit(70)
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/trace-dump/TraceDump.swift	30	code	guard eos else { print("K13 FAIL: no EOS"); exit(71) }
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/trace-dump/TraceDump.swift	32	code	case .failure(let r): print("K13 FAIL: trace \(r)"); exit(72)
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/trace-dump/TraceDump.swift	61	code	if case .failed(let c, let sm) = ev { print("K13b FAIL: \(c) \(sm)"); exit(73) }
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/trace-dump/TraceDump.swift	77	code	exit(0)
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/Sources/video-refusal-tests/VideoRefusalTests.swift	107	code	exit(badCount == 0 ? 0 : 77)
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/diagnostics-only/FFmpegSoftwareDecoder-58c0c39d-DIAGNOSTIC-ONLY.swift	588	code	if rc == gorav_av_err_exit() { throw NativeError.failed(Int(rc), "open interrupted") }
+projects/gorav/lane-reviews/lane0-repair-r13/extracted/diagnostics-only/FFmpegSoftwareDecoder-58c0c39d-DIAGNOSTIC-ONLY.swift	841	code	if rc == gorav_av_err_exit() {
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/GorAVFFmpegAdapter/FFmpegSoftwareDecoder.swift	542	code	if rc == gorav_av_err_exit() { throw NativeError.failed(Int(rc), "open interrupted") }
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/GorAVFFmpegAdapter/FFmpegSoftwareDecoder.swift	795	code	if rc == gorav_av_err_exit() {
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/GorAVMacShell/AudioUnitSink.swift	533	code	defer { c.admission.exit() }
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/GorAVMacShell/AudioUnitSink.swift	859	code	defer { ctx.admission.exit() }
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/GorAVPlaybackCore/SPSC.swift	59	code	@inline(__always) public func exit() { gorav_admit_exit(cell) }
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/adversarial-seek-tests/AdversarialSeekTests.swift	282	code	exit(failures == 0 ? 0 : 1)
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/audio-baseline-tests/AudioBaselineTests.swift	12	code	exit(2)
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/audio-baseline-tests/AudioBaselineTests.swift	16	code	print("FAIL session identity exhaustion"); exit(1)
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/audio-baseline-tests/AudioBaselineTests.swift	33	code	print("FAIL PCM shape/order/handle"); exit(1)
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/audio-baseline-tests/AudioBaselineTests.swift	38	code	print("FAIL native \(code) \(summary)"); exit(1)
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/audio-baseline-tests/AudioBaselineTests.swift	44	code	print("FAIL opened=\(opened) pcm=\(pcm) bytes=\(bytes) eos=\(eos)"); exit(1)
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/audio-baseline-tests/AudioBaselineTests.swift	48	code	print("FAIL closed pull"); exit(1)
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/audio-baseline-tests/AudioBaselineTests.swift	52	code	print("FAIL open \(error)"); exit(1)
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/audio-refusal-tests/AudioRefusalTests.swift	95	code	exit(badCount == 0 ? 0 : 77)
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/audio-seek-tests/AudioSeekTests.swift	10	code	if !condition { print("FAIL \(message)"); exit(1) }
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/audio-seek-tests/AudioSeekTests.swift	20	code	print("NOT_RUN native: set GORAV_AUDIO_SEEK_FILE; arithmetic passed"); exit(2)
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/audio-seek-tests/AudioSeekTests.swift	22	code	guard let session = PlaybackIdentityAuthority.shared.issue() else { print("FAIL session exhaustion"); exit(1) }
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/audio-seek-tests/AudioSeekTests.swift	27	code	print("FAIL descriptor"); exit(1)
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/audio-seek-tests/AudioSeekTests.swift	41	code	print("FAIL seek \(result)"); exit(1)
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/audio-seek-tests/AudioSeekTests.swift	55	code	guard let timing = envelope.timing, let gap = timing.gapFromTarget else { print("FAIL missing PCM timing"); exit(1) }
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/audio-seek-tests/AudioSeekTests.swift	65	code	case .failed(let code, let summary): print("FAIL PCM \(code) \(summary)"); exit(1)
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/audio-seek-tests/AudioSeekTests.swift	66	code	case .endOfStream: print("FAIL EOS before landing"); exit(1)
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/audio-seek-tests/AudioSeekTests.swift	72	code	guard let next = await decoder.seekDescriptor(session: session) else { print("FAIL descriptor after seek"); exit(1) }
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/audio-seek-tests/AudioSeekTests.swift	79	code	} catch { print("FAIL \(error)"); exit(1) }
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/audio-test/AudioTest.swift	14	code	mark("B: pin"); do { try decoder.pinLocalRoots([KIT]) } catch { print("K4 FAIL: pin \(error)"); exit(66) }
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/audio-test/AudioTest.swift	17	code	catch { print("K4 FAIL: open \(error)"); exit(67) }
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/audio-test/AudioTest.swift	27	code	case .failed(let code, let summary): print("K4 FAIL: failed \(code) \(summary)"); exit(70)
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/audio-test/AudioTest.swift	35	code	if digest == expected && sawEOS { print("K4_AUDIO_PASS") } else { print("K4_AUDIO_MISMATCH"); exit(71) }
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/audio-test/AudioTest.swift	51	code	case .failed(let c, let sm): print("K8 FAIL: \(c) \(sm)"); exit(70)
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/audio-test/AudioTest.swift	73	code	} else { print("K8_AUDIO_RING_FAIL"); exit(72) }
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/audio-test/AudioTest.swift	100	code	if !(fifoOK && lossOK) { exit(73) }
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/audio-test/AudioTest.swift	102	code	exit(0)
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/coexist-test/CoexistTest.swift	59	code	exit(vOK && aOK && vFail == nil && aFail == nil ? 0 : 74)
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/core-seek-tests/CoreSeekTests.swift	153	code	exit(fail == 0 ? 0 : 1)
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/frame-dump/FrameDump.swift	23	code	if dumpYUV { do { try FileManager.default.createDirectory(atPath: yuvDir, withIntermediateDirectories: true) } catch { print("FRAME_DUMP FAIL: mkdir yuv \(error)"); exit(60) } }
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/frame-dump/FrameDump.swift	25	code	catch { print("FRAME_DUMP FAIL: mkdir \(error)"); exit(60) }
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/frame-dump/FrameDump.swift	29	code	catch { print("FRAME_DUMP FAIL: pinLocalRoots \(error)"); exit(66) }
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/frame-dump/FrameDump.swift	33	code	} catch { print("FRAME_DUMP FAIL: open \(error)"); exit(67) }
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/frame-dump/FrameDump.swift	66	code	print("FRAME_DUMP FAIL: write yuv \(base)\(names[pi])"); exit(72)
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/frame-dump/FrameDump.swift	82	code	print("FRAME_DUMP FAIL: write \(name)"); exit(68)
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/frame-dump/FrameDump.swift	85	code	print("FRAME_DUMP FAIL: frame not yuv420p with 3 planes"); exit(69)
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/frame-dump/FrameDump.swift	91	code	print("FRAME_DUMP FAIL: failed \(code) \(summary)"); exit(70)
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/frame-dump/FrameDump.swift	101	code	exit(71)
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/gorav-first-frame/FirstFrame.swift	47	code	guard pinnedBytes.count == 574 else { print("REFUSE: embedded byte count"); exit(64) }
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/gorav-first-frame/FirstFrame.swift	52	code	exit(66)
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/gorav-first-frame/FirstFrame.swift	60	code	exit(67)
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/gorav-first-frame/FirstFrame.swift	89	code	exit(70)
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/gorav-first-frame/FirstFrame.swift	95	code	exit(0)
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/gorav-first-frame/FirstFrame.swift	98	code	exit(71)
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/gorav-play/GorAVPlay.swift	34	code	Foundation.exit(2)
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/gorav-play/GorAVPlay.swift	53	code	Foundation.exit(1)
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/gorav-play/GorAVPlay.swift	70	code	Foundation.exit(0)
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/gorav-play/GorAVPlay.swift	82	code	Foundation.exit(3)
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/gorav-sink-check/SinkCheck.swift	22	code	Foundation.exit(2)
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/gorav-sink-check/SinkCheck.swift	36	code	Foundation.exit(1)
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/gorav-sink-check/SinkCheck.swift	47	code	Foundation.exit(0)
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/gorav-sink-check/SinkCheck.swift	58	code	Foundation.exit(3)
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/isolation-test/IsolationTest.swift	58	code	guard let h = firstHandle else { print("K12: no frame(BAD)"); exit(75) }
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/isolation-test/IsolationTest.swift	67	code	exit(k11 && k12 ? 0 : 75)
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/k9-adversarial/K9Adversarial.swift	181	code	exit(fails == 0 ? 0 : 76)
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/playback-test/PlaybackTest.swift	16	code	print("K3 FAIL: oracle unreadable"); exit(65)
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/playback-test/PlaybackTest.swift	25	code	catch { print("K3 FAIL: pinLocalRoots \(error)"); exit(66) }
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/playback-test/PlaybackTest.swift	29	code	} catch { print("K3 FAIL: open \(error)"); exit(67) }
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/playback-test/PlaybackTest.swift	44	code	print("K3 FAIL: failed \(code) \(summary)"); exit(70)
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/playback-test/PlaybackTest.swift	59	code	exit(71)
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/playback-test/PlaybackTest.swift	232	code	exit(k6fails == 0 && k7ok ? 0 : 71)
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/race-witness-tests/main.swift	29	code	if admitted { cell.exit() }            // must not be reachable
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/race-witness-tests/main.swift	41	code	cell.exit()                            // reader finishes its ONE drain
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/race-witness-tests/main.swift	78	code	q.async { if cell.enter() { _ = admitted.fetchAdd(1); cell.exit() }; group.leave() }
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/race-witness-tests/main.swift	103	code	for _ in 0..<1000 { if cell.enter() { cell.exit() } }  // hot refused path
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/race-witness-tests/main.swift	639	comment	// BEFORE the weak-sink check and returns -50 WITHOUT exit() on the nil
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/race-witness-tests/main.swift	646	code	if cell.enter() { if sinkIsNil { /* return -50 :271 - no exit() */ } }
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/race-witness-tests/main.swift	652	code	if ctl.enter() { if sinkIsNil { ctl.exit() } }
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/real-seek-tests/RealSeekTests.swift	36	code	if case .failed(let c, let m) = ev { print("FAIL seq.decode \(c) \(m)"); exit(1) }
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/real-seek-tests/RealSeekTests.swift	39	code	} catch { print("FAIL seq.open \(error)"); exit(1) }
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/real-seek-tests/RealSeekTests.swift	49	code	guard case .opened = ev0 else { chk("real.opened", false); exit(1) }
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/real-seek-tests/RealSeekTests.swift	57	code	guard case .committed(let receipt) = out else { chk("real.committed", false); print("FAIL real.committed outcome=\(out)"); exit(1) }
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/real-seek-tests/RealSeekTests.swift	59	code	guard case .nativeReady(let facts) = receipt.outcome else { chk("real.nativeReady", false); exit(1) }
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/real-seek-tests/RealSeekTests.swift	86	code	guard case .committed(let r2) = out2 else { chk("real.secondCommitted", false); exit(1) }
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/real-seek-tests/RealSeekTests.swift	98	code	} catch { print("FAIL real.path \(error)"); exit(1) }
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/real-seek-tests/RealSeekTests.swift	100	code	exit(fail == 0 ? 0 : 1)
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/refusal-tests/RefusalTests.swift	92	code	exit(badCount == 0 ? 0 : 77)
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/seek-contract-tests/SeekContractTests.swift	312	code	if fail != 0 { exit(1) }
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/seek-test/SeekTest.swift	18	code	catch { print("K5 FAIL: open \(error)"); exit(67) }
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/seek-test/SeekTest.swift	69	code	if fails == 0 { print("K5_SEEK_PASS"); exit(0) }
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/seek-test/SeekTest.swift	70	code	print("K5_SEEK_MISMATCH"); exit(71)
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/shell-mac-test/ShellMacTest.swift	35	code	guard let sink = AudioUnitSink() else { check("SINK_ALLOC", false, "bring-up refused"); exit(78) }
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/shell-mac-test/ShellMacTest.swift	53	code	guard let sink = AudioUnitSink() else { check("SINK_ALLOC", false, "bring-up refused"); exit(78) }
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/shell-mac-test/ShellMacTest.swift	70	code	guard let sink = AudioUnitSink() else { check("SINK_ALLOC", false, "bring-up refused"); exit(78) }
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/shell-mac-test/ShellMacTest.swift	86	code	guard let sink = AudioUnitSink() else { check("SINK_ALLOC", false, "bring-up refused"); exit(78) }
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/shell-mac-test/ShellMacTest.swift	102	code	exit(fails == 0 ? 0 : 78)
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/shell-seek-bridge-tests/ShellSeekBridgeTests.swift	291	code	exit(failures == 0 ? 0 : 1)
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/timing-ledger-tests/SPSCTests.swift	188	code	guard let a = AdmissionCell() else { print("FAIL T23 alloc"); exit(1) }
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/timing-ledger-tests/SPSCTests.swift	192	code	a.exit()
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/timing-ledger-tests/SPSCTests.swift	195	code	a.exit()
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/timing-ledger-tests/TimingLedgerTests.swift	348	code	Foundation.exit((failures == 0 && SPSC.failures == 0) ? 0 : 1)
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/trace-dump/TraceDump.swift	14	code	print("K13 FAIL: pin"); exit(66)
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/trace-dump/TraceDump.swift	19	code	catch { print("K13 FAIL: open \(error)"); exit(67) }
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/trace-dump/TraceDump.swift	25	code	case .failed(let c, let sm): print("K13 FAIL: \(c) \(sm)"); exit(70)
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/trace-dump/TraceDump.swift	30	code	guard eos else { print("K13 FAIL: no EOS"); exit(71) }
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/trace-dump/TraceDump.swift	32	code	case .failure(let r): print("K13 FAIL: trace \(r)"); exit(72)
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/trace-dump/TraceDump.swift	61	code	if case .failed(let c, let sm) = ev { print("K13b FAIL: \(c) \(sm)"); exit(73) }
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/trace-dump/TraceDump.swift	77	code	exit(0)
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/Sources/video-refusal-tests/VideoRefusalTests.swift	107	code	exit(badCount == 0 ? 0 : 77)
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/diagnostics-only/FFmpegSoftwareDecoder-58c0c39d-DIAGNOSTIC-ONLY.swift	588	code	if rc == gorav_av_err_exit() { throw NativeError.failed(Int(rc), "open interrupted") }
+projects/gorav/lane-reviews/lane0-repair-r14/extracted/diagnostics-only/FFmpegSoftwareDecoder-58c0c39d-DIAGNOSTIC-ONLY.swift	841	code	if rc == gorav_av_err_exit() {
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/GorAVFFmpegAdapter/FFmpegSoftwareDecoder.swift	391	code	if rc == gorav_av_err_exit() { throw NativeError.failed(Int(rc), "open interrupted") }
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/GorAVFFmpegAdapter/FFmpegSoftwareDecoder.swift	621	code	if rc == gorav_av_err_exit() {
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/GorAVMacShell/AudioUnitSink.swift	516	code	defer { c.admission.exit() }
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/GorAVMacShell/AudioUnitSink.swift	723	code	defer { ctx.admission.exit() }
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/GorAVPlaybackCore/SPSC.swift	59	code	@inline(__always) public func exit() { gorav_admit_exit(cell) }
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/audio-refusal-tests/AudioRefusalTests.swift	95	code	exit(badCount == 0 ? 0 : 77)
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/audio-test/AudioTest.swift	14	code	mark("B: pin"); do { try decoder.pinLocalRoots([KIT]) } catch { print("K4 FAIL: pin \(error)"); exit(66) }
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/audio-test/AudioTest.swift	17	code	catch { print("K4 FAIL: open \(error)"); exit(67) }
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/audio-test/AudioTest.swift	27	code	case .failed(let code, let summary): print("K4 FAIL: failed \(code) \(summary)"); exit(70)
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/audio-test/AudioTest.swift	35	code	if digest == expected && sawEOS { print("K4_AUDIO_PASS") } else { print("K4_AUDIO_MISMATCH"); exit(71) }
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/audio-test/AudioTest.swift	51	code	case .failed(let c, let sm): print("K8 FAIL: \(c) \(sm)"); exit(70)
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/audio-test/AudioTest.swift	73	code	} else { print("K8_AUDIO_RING_FAIL"); exit(72) }
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/audio-test/AudioTest.swift	100	code	if !(fifoOK && lossOK) { exit(73) }
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/audio-test/AudioTest.swift	102	code	exit(0)
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/coexist-test/CoexistTest.swift	59	code	exit(vOK && aOK && vFail == nil && aFail == nil ? 0 : 74)
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/frame-dump/FrameDump.swift	23	code	if dumpYUV { do { try FileManager.default.createDirectory(atPath: yuvDir, withIntermediateDirectories: true) } catch { print("FRAME_DUMP FAIL: mkdir yuv \(error)"); exit(60) } }
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/frame-dump/FrameDump.swift	25	code	catch { print("FRAME_DUMP FAIL: mkdir \(error)"); exit(60) }
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/frame-dump/FrameDump.swift	29	code	catch { print("FRAME_DUMP FAIL: pinLocalRoots \(error)"); exit(66) }
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/frame-dump/FrameDump.swift	33	code	} catch { print("FRAME_DUMP FAIL: open \(error)"); exit(67) }
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/frame-dump/FrameDump.swift	66	code	print("FRAME_DUMP FAIL: write yuv \(base)\(names[pi])"); exit(72)
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/frame-dump/FrameDump.swift	82	code	print("FRAME_DUMP FAIL: write \(name)"); exit(68)
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/frame-dump/FrameDump.swift	85	code	print("FRAME_DUMP FAIL: frame not yuv420p with 3 planes"); exit(69)
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/frame-dump/FrameDump.swift	91	code	print("FRAME_DUMP FAIL: failed \(code) \(summary)"); exit(70)
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/frame-dump/FrameDump.swift	101	code	exit(71)
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/gorav-first-frame/FirstFrame.swift	47	code	guard pinnedBytes.count == 574 else { print("REFUSE: embedded byte count"); exit(64) }
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/gorav-first-frame/FirstFrame.swift	52	code	exit(66)
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/gorav-first-frame/FirstFrame.swift	60	code	exit(67)
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/gorav-first-frame/FirstFrame.swift	89	code	exit(70)
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/gorav-first-frame/FirstFrame.swift	95	code	exit(0)
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/gorav-first-frame/FirstFrame.swift	98	code	exit(71)
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/gorav-play/GorAVPlay.swift	34	code	Foundation.exit(2)
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/gorav-play/GorAVPlay.swift	53	code	Foundation.exit(1)
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/gorav-play/GorAVPlay.swift	70	code	Foundation.exit(0)
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/gorav-play/GorAVPlay.swift	82	code	Foundation.exit(3)
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/gorav-sink-check/SinkCheck.swift	22	code	Foundation.exit(2)
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/gorav-sink-check/SinkCheck.swift	36	code	Foundation.exit(1)
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/gorav-sink-check/SinkCheck.swift	47	code	Foundation.exit(0)
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/gorav-sink-check/SinkCheck.swift	58	code	Foundation.exit(3)
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/isolation-test/IsolationTest.swift	58	code	guard let h = firstHandle else { print("K12: no frame(BAD)"); exit(75) }
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/isolation-test/IsolationTest.swift	67	code	exit(k11 && k12 ? 0 : 75)
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/k9-adversarial/K9Adversarial.swift	181	code	exit(fails == 0 ? 0 : 76)
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/playback-test/PlaybackTest.swift	16	code	print("K3 FAIL: oracle unreadable"); exit(65)
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/playback-test/PlaybackTest.swift	25	code	catch { print("K3 FAIL: pinLocalRoots \(error)"); exit(66) }
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/playback-test/PlaybackTest.swift	29	code	} catch { print("K3 FAIL: open \(error)"); exit(67) }
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/playback-test/PlaybackTest.swift	44	code	print("K3 FAIL: failed \(code) \(summary)"); exit(70)
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/playback-test/PlaybackTest.swift	59	code	exit(71)
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/playback-test/PlaybackTest.swift	229	code	exit(k6fails == 0 && k7ok ? 0 : 71)
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/race-witness-tests/main.swift	29	code	if admitted { cell.exit() }            // must not be reachable
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/race-witness-tests/main.swift	41	code	cell.exit()                            // reader finishes its ONE drain
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/race-witness-tests/main.swift	78	code	q.async { if cell.enter() { _ = admitted.fetchAdd(1); cell.exit() }; group.leave() }
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/race-witness-tests/main.swift	103	code	for _ in 0..<1000 { if cell.enter() { cell.exit() } }  // hot refused path
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/race-witness-tests/main.swift	639	comment	// BEFORE the weak-sink check and returns -50 WITHOUT exit() on the nil
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/race-witness-tests/main.swift	646	code	if cell.enter() { if sinkIsNil { /* return -50 :271 - no exit() */ } }
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/race-witness-tests/main.swift	652	code	if ctl.enter() { if sinkIsNil { ctl.exit() } }
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/race-witness-tests/main31.swift	29	code	if admitted { cell.exit() }            // must not be reachable
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/race-witness-tests/main31.swift	41	code	cell.exit()                            // reader finishes its ONE drain
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/race-witness-tests/main31.swift	78	code	q.async { if cell.enter() { _ = admitted.fetchAdd(1); cell.exit() }; group.leave() }
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/race-witness-tests/main31.swift	103	code	for _ in 0..<1000 { if cell.enter() { cell.exit() } }  // hot refused path
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/race-witness-tests/main31.swift	639	comment	// BEFORE the weak-sink check and returns -50 WITHOUT exit() on the nil
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/race-witness-tests/main31.swift	646	code	if cell.enter() { if sinkIsNil { /* return -50 :271 - no exit() */ } }
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/race-witness-tests/main31.swift	652	code	if ctl.enter() { if sinkIsNil { ctl.exit() } }
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/refusal-tests/RefusalTests.swift	92	code	exit(badCount == 0 ? 0 : 77)
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/seek-test/SeekTest.swift	18	code	catch { print("K5 FAIL: open \(error)"); exit(67) }
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/seek-test/SeekTest.swift	69	code	if fails == 0 { print("K5_SEEK_PASS"); exit(0) }
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/seek-test/SeekTest.swift	70	code	print("K5_SEEK_MISMATCH"); exit(71)
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/shell-mac-test/ShellMacTest.swift	35	code	guard let sink = AudioUnitSink() else { check("SINK_ALLOC", false, "bring-up refused"); exit(78) }
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/shell-mac-test/ShellMacTest.swift	53	code	guard let sink = AudioUnitSink() else { check("SINK_ALLOC", false, "bring-up refused"); exit(78) }
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/shell-mac-test/ShellMacTest.swift	70	code	guard let sink = AudioUnitSink() else { check("SINK_ALLOC", false, "bring-up refused"); exit(78) }
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/shell-mac-test/ShellMacTest.swift	86	code	guard let sink = AudioUnitSink() else { check("SINK_ALLOC", false, "bring-up refused"); exit(78) }
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/shell-mac-test/ShellMacTest.swift	102	code	exit(fails == 0 ? 0 : 78)
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/timing-ledger-tests/SPSCTests.swift	188	code	guard let a = AdmissionCell() else { print("FAIL T23 alloc"); exit(1) }
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/timing-ledger-tests/SPSCTests.swift	192	code	a.exit()
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/timing-ledger-tests/SPSCTests.swift	195	code	a.exit()
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/timing-ledger-tests/TimingLedgerTests.swift	348	code	Foundation.exit((failures == 0 && SPSC.failures == 0) ? 0 : 1)
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/trace-dump/TraceDump.swift	14	code	print("K13 FAIL: pin"); exit(66)
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/trace-dump/TraceDump.swift	19	code	catch { print("K13 FAIL: open \(error)"); exit(67) }
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/trace-dump/TraceDump.swift	25	code	case .failed(let c, let sm): print("K13 FAIL: \(c) \(sm)"); exit(70)
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/trace-dump/TraceDump.swift	30	code	guard eos else { print("K13 FAIL: no EOS"); exit(71) }
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/trace-dump/TraceDump.swift	32	code	case .failure(let r): print("K13 FAIL: trace \(r)"); exit(72)
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/trace-dump/TraceDump.swift	61	code	if case .failed(let c, let sm) = ev { print("K13b FAIL: \(c) \(sm)"); exit(73) }
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/trace-dump/TraceDump.swift	77	code	exit(0)
+projects/gorav/lane-reviews/lane0-repair-r8/extracted/Sources/video-refusal-tests/VideoRefusalTests.swift	107	code	exit(badCount == 0 ? 0 : 77)
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/GorAVFFmpegAdapter/FFmpegSoftwareDecoder.swift	391	code	if rc == gorav_av_err_exit() { throw NativeError.failed(Int(rc), "open interrupted") }
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/GorAVFFmpegAdapter/FFmpegSoftwareDecoder.swift	621	code	if rc == gorav_av_err_exit() {
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/GorAVMacShell/AudioUnitSink.swift	516	code	defer { c.admission.exit() }
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/GorAVMacShell/AudioUnitSink.swift	723	code	defer { ctx.admission.exit() }
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/GorAVPlaybackCore/SPSC.swift	59	code	@inline(__always) public func exit() { gorav_admit_exit(cell) }
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/audio-refusal-tests/AudioRefusalTests.swift	95	code	exit(badCount == 0 ? 0 : 77)
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/audio-test/AudioTest.swift	14	code	mark("B: pin"); do { try decoder.pinLocalRoots([KIT]) } catch { print("K4 FAIL: pin \(error)"); exit(66) }
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/audio-test/AudioTest.swift	17	code	catch { print("K4 FAIL: open \(error)"); exit(67) }
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/audio-test/AudioTest.swift	27	code	case .failed(let code, let summary): print("K4 FAIL: failed \(code) \(summary)"); exit(70)
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/audio-test/AudioTest.swift	35	code	if digest == expected && sawEOS { print("K4_AUDIO_PASS") } else { print("K4_AUDIO_MISMATCH"); exit(71) }
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/audio-test/AudioTest.swift	51	code	case .failed(let c, let sm): print("K8 FAIL: \(c) \(sm)"); exit(70)
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/audio-test/AudioTest.swift	73	code	} else { print("K8_AUDIO_RING_FAIL"); exit(72) }
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/audio-test/AudioTest.swift	100	code	if !(fifoOK && lossOK) { exit(73) }
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/audio-test/AudioTest.swift	102	code	exit(0)
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/coexist-test/CoexistTest.swift	59	code	exit(vOK && aOK && vFail == nil && aFail == nil ? 0 : 74)
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/frame-dump/FrameDump.swift	23	code	if dumpYUV { do { try FileManager.default.createDirectory(atPath: yuvDir, withIntermediateDirectories: true) } catch { print("FRAME_DUMP FAIL: mkdir yuv \(error)"); exit(60) } }
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/frame-dump/FrameDump.swift	25	code	catch { print("FRAME_DUMP FAIL: mkdir \(error)"); exit(60) }
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/frame-dump/FrameDump.swift	29	code	catch { print("FRAME_DUMP FAIL: pinLocalRoots \(error)"); exit(66) }
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/frame-dump/FrameDump.swift	33	code	} catch { print("FRAME_DUMP FAIL: open \(error)"); exit(67) }
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/frame-dump/FrameDump.swift	66	code	print("FRAME_DUMP FAIL: write yuv \(base)\(names[pi])"); exit(72)
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/frame-dump/FrameDump.swift	82	code	print("FRAME_DUMP FAIL: write \(name)"); exit(68)
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/frame-dump/FrameDump.swift	85	code	print("FRAME_DUMP FAIL: frame not yuv420p with 3 planes"); exit(69)
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/frame-dump/FrameDump.swift	91	code	print("FRAME_DUMP FAIL: failed \(code) \(summary)"); exit(70)
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/frame-dump/FrameDump.swift	101	code	exit(71)
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/gorav-first-frame/FirstFrame.swift	47	code	guard pinnedBytes.count == 574 else { print("REFUSE: embedded byte count"); exit(64) }
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/gorav-first-frame/FirstFrame.swift	52	code	exit(66)
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/gorav-first-frame/FirstFrame.swift	60	code	exit(67)
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/gorav-first-frame/FirstFrame.swift	89	code	exit(70)
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/gorav-first-frame/FirstFrame.swift	95	code	exit(0)
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/gorav-first-frame/FirstFrame.swift	98	code	exit(71)
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/gorav-play/GorAVPlay.swift	34	code	Foundation.exit(2)
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/gorav-play/GorAVPlay.swift	53	code	Foundation.exit(1)
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/gorav-play/GorAVPlay.swift	70	code	Foundation.exit(0)
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/gorav-play/GorAVPlay.swift	82	code	Foundation.exit(3)
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/gorav-sink-check/SinkCheck.swift	22	code	Foundation.exit(2)
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/gorav-sink-check/SinkCheck.swift	36	code	Foundation.exit(1)
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/gorav-sink-check/SinkCheck.swift	47	code	Foundation.exit(0)
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/gorav-sink-check/SinkCheck.swift	58	code	Foundation.exit(3)
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/isolation-test/IsolationTest.swift	58	code	guard let h = firstHandle else { print("K12: no frame(BAD)"); exit(75) }
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/isolation-test/IsolationTest.swift	67	code	exit(k11 && k12 ? 0 : 75)
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/k9-adversarial/K9Adversarial.swift	181	code	exit(fails == 0 ? 0 : 76)
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/playback-test/PlaybackTest.swift	16	code	print("K3 FAIL: oracle unreadable"); exit(65)
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/playback-test/PlaybackTest.swift	25	code	catch { print("K3 FAIL: pinLocalRoots \(error)"); exit(66) }
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/playback-test/PlaybackTest.swift	29	code	} catch { print("K3 FAIL: open \(error)"); exit(67) }
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/playback-test/PlaybackTest.swift	44	code	print("K3 FAIL: failed \(code) \(summary)"); exit(70)
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/playback-test/PlaybackTest.swift	59	code	exit(71)
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/playback-test/PlaybackTest.swift	232	code	exit(k6fails == 0 && k7ok ? 0 : 71)
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/race-witness-tests/main.swift	29	code	if admitted { cell.exit() }            // must not be reachable
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/race-witness-tests/main.swift	41	code	cell.exit()                            // reader finishes its ONE drain
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/race-witness-tests/main.swift	78	code	q.async { if cell.enter() { _ = admitted.fetchAdd(1); cell.exit() }; group.leave() }
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/race-witness-tests/main.swift	103	code	for _ in 0..<1000 { if cell.enter() { cell.exit() } }  // hot refused path
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/race-witness-tests/main.swift	639	comment	// BEFORE the weak-sink check and returns -50 WITHOUT exit() on the nil
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/race-witness-tests/main.swift	646	code	if cell.enter() { if sinkIsNil { /* return -50 :271 - no exit() */ } }
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/race-witness-tests/main.swift	652	code	if ctl.enter() { if sinkIsNil { ctl.exit() } }
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/refusal-tests/RefusalTests.swift	92	code	exit(badCount == 0 ? 0 : 77)
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/seek-test/SeekTest.swift	18	code	catch { print("K5 FAIL: open \(error)"); exit(67) }
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/seek-test/SeekTest.swift	69	code	if fails == 0 { print("K5_SEEK_PASS"); exit(0) }
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/seek-test/SeekTest.swift	70	code	print("K5_SEEK_MISMATCH"); exit(71)
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/shell-mac-test/ShellMacTest.swift	35	code	guard let sink = AudioUnitSink() else { check("SINK_ALLOC", false, "bring-up refused"); exit(78) }
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/shell-mac-test/ShellMacTest.swift	53	code	guard let sink = AudioUnitSink() else { check("SINK_ALLOC", false, "bring-up refused"); exit(78) }
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/shell-mac-test/ShellMacTest.swift	70	code	guard let sink = AudioUnitSink() else { check("SINK_ALLOC", false, "bring-up refused"); exit(78) }
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/shell-mac-test/ShellMacTest.swift	86	code	guard let sink = AudioUnitSink() else { check("SINK_ALLOC", false, "bring-up refused"); exit(78) }
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/shell-mac-test/ShellMacTest.swift	102	code	exit(fails == 0 ? 0 : 78)
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/timing-ledger-tests/SPSCTests.swift	188	code	guard let a = AdmissionCell() else { print("FAIL T23 alloc"); exit(1) }
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/timing-ledger-tests/SPSCTests.swift	192	code	a.exit()
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/timing-ledger-tests/SPSCTests.swift	195	code	a.exit()
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/timing-ledger-tests/TimingLedgerTests.swift	348	code	Foundation.exit((failures == 0 && SPSC.failures == 0) ? 0 : 1)
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/trace-dump/TraceDump.swift	14	code	print("K13 FAIL: pin"); exit(66)
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/trace-dump/TraceDump.swift	19	code	catch { print("K13 FAIL: open \(error)"); exit(67) }
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/trace-dump/TraceDump.swift	25	code	case .failed(let c, let sm): print("K13 FAIL: \(c) \(sm)"); exit(70)
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/trace-dump/TraceDump.swift	30	code	guard eos else { print("K13 FAIL: no EOS"); exit(71) }
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/trace-dump/TraceDump.swift	32	code	case .failure(let r): print("K13 FAIL: trace \(r)"); exit(72)
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/trace-dump/TraceDump.swift	61	code	if case .failed(let c, let sm) = ev { print("K13b FAIL: \(c) \(sm)"); exit(73) }
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/trace-dump/TraceDump.swift	77	code	exit(0)
+projects/gorav/lane-reviews/lane0-repair-r9/extracted/Sources/video-refusal-tests/VideoRefusalTests.swift	107	code	exit(badCount == 0 ? 0 : 77)
+projects/gorav/s5-core-integration/00-FFmpegSoftwareDecoder-73aaaed7.swift	582	code	if rc == gorav_av_err_exit() { throw NativeError.failed(Int(rc), "open interrupted") }
+projects/gorav/s5-core-integration/00-FFmpegSoftwareDecoder-73aaaed7.swift	835	code	if rc == gorav_av_err_exit() {
+projects/gorav/s5-core-integration/00-FFmpegSoftwareDecoder-7e98a310.swift	588	code	if rc == gorav_av_err_exit() { throw NativeError.failed(Int(rc), "open interrupted") }
+projects/gorav/s5-core-integration/00-FFmpegSoftwareDecoder-7e98a310.swift	841	code	if rc == gorav_av_err_exit() {
+projects/gorav/s5-core-integration/01-SeekDiagnosticTests-7af1478c.swift	186	code	print("NOT_RUN diagnostic native tests: S5_SEEK_FIXTURE required"); exit(2)
+projects/gorav/s5-core-integration/01-SeekDiagnosticTests-7af1478c.swift	197	code	exit(failures == 0 ? 0 : 1)
+projects/gorav/s5-core-integration/01-SeekDiagnosticTests-cbe835f0.swift	119	code	print("NOT_RUN diagnostic native tests: S5_SEEK_FIXTURE required"); exit(2)
+projects/gorav/s5-core-integration/01-SeekDiagnosticTests-cbe835f0.swift	128	code	exit(failures == 0 ? 0 : 1)
+projects/gorav/s5-core-integration/01-s5-diag5892-73aaaed7.swift	582	code	if rc == gorav_av_err_exit() { throw NativeError.failed(Int(rc), "open interrupted") }
+projects/gorav/s5-core-integration/01-s5-diag5892-73aaaed7.swift	835	code	if rc == gorav_av_err_exit() {
+projects/gorav/s5-core-integration/AdversarialSeekTests-0af21783.swift	89	code	chk("partial.failedPoisoned", false); exit(1)
+projects/gorav/s5-core-integration/AdversarialSeekTests-0af21783.swift	106	code	exit(fail == 0 ? 0 : 1)
+projects/gorav/s5-core-integration/AdversarialSeekTests-366ee9b8.swift	116	code	chk("partial.failedPoisoned", false); exit(1)
+projects/gorav/s5-core-integration/AdversarialSeekTests-366ee9b8.swift	133	code	exit(fail == 0 ? 0 : 1)
+projects/gorav/s5-core-integration/AdversarialSeekTests-5e292683.swift	215	code	exit(failures == 0 ? 0 : 1)
+projects/gorav/s5-core-integration/AdversarialSeekTests-7ef10a89.swift	128	code	exit(failures == 0 ? 0 : 1)
+projects/gorav/s5-core-integration/AdversarialSeekTests-b2205aaa.swift	208	code	exit(failures == 0 ? 0 : 1)
+projects/gorav/s5-core-integration/AudioSeekTests-f3c88381.swift	10	code	if !condition { print("FAIL \(message)"); exit(1) }
+projects/gorav/s5-core-integration/AudioSeekTests-f3c88381.swift	20	code	print("NOT_RUN native: set GORAV_AUDIO_SEEK_FILE; arithmetic passed"); exit(2)
+projects/gorav/s5-core-integration/AudioSeekTests-f3c88381.swift	22	code	guard let session = PlaybackIdentityAuthority.shared.issue() else { print("FAIL session exhaustion"); exit(1) }
+projects/gorav/s5-core-integration/AudioSeekTests-f3c88381.swift	27	code	print("FAIL descriptor"); exit(1)
+projects/gorav/s5-core-integration/AudioSeekTests-f3c88381.swift	41	code	print("FAIL seek \(result)"); exit(1)
+projects/gorav/s5-core-integration/AudioSeekTests-f3c88381.swift	55	code	guard let timing = envelope.timing, let gap = timing.gapFromTarget else { print("FAIL missing PCM timing"); exit(1) }
+projects/gorav/s5-core-integration/AudioSeekTests-f3c88381.swift	65	code	case .failed(let code, let summary): print("FAIL PCM \(code) \(summary)"); exit(1)
+projects/gorav/s5-core-integration/AudioSeekTests-f3c88381.swift	66	code	case .endOfStream: print("FAIL EOS before landing"); exit(1)
+projects/gorav/s5-core-integration/AudioSeekTests-f3c88381.swift	72	code	guard let next = await decoder.seekDescriptor(session: session) else { print("FAIL descriptor after seek"); exit(1) }
+projects/gorav/s5-core-integration/AudioSeekTests-f3c88381.swift	79	code	} catch { print("FAIL \(error)"); exit(1) }
+projects/gorav/s5-core-integration/CoreSeekTests-4e4816b6.swift	153	code	exit(fail == 0 ? 0 : 1)
+projects/gorav/s5-core-integration/GorAVPlay-58c70df4.swift	34	code	Foundation.exit(2)
+projects/gorav/s5-core-integration/GorAVPlay-58c70df4.swift	53	code	Foundation.exit(1)
+projects/gorav/s5-core-integration/GorAVPlay-58c70df4.swift	70	code	Foundation.exit(0)
+projects/gorav/s5-core-integration/GorAVPlay-58c70df4.swift	82	code	Foundation.exit(3)
+projects/gorav/s5-core-integration/RealSeekTests-98107a8d.swift	36	code	if case .failed(let c, let m) = ev { print("FAIL seq.decode \(c) \(m)"); exit(1) }
+projects/gorav/s5-core-integration/RealSeekTests-98107a8d.swift	39	code	} catch { print("FAIL seq.open \(error)"); exit(1) }
+projects/gorav/s5-core-integration/RealSeekTests-98107a8d.swift	49	code	guard case .opened = ev0 else { chk("real.opened", false); exit(1) }
+projects/gorav/s5-core-integration/RealSeekTests-98107a8d.swift	57	code	guard case .committed(let receipt) = out else { chk("real.committed", false); print("FAIL real.committed outcome=\(out)"); exit(1) }
+projects/gorav/s5-core-integration/RealSeekTests-98107a8d.swift	59	code	guard case .nativeReady(let facts) = receipt.outcome else { chk("real.nativeReady", false); exit(1) }
+projects/gorav/s5-core-integration/RealSeekTests-98107a8d.swift	86	code	guard case .committed(let r2) = out2 else { chk("real.secondCommitted", false); exit(1) }
+projects/gorav/s5-core-integration/RealSeekTests-98107a8d.swift	98	code	} catch { print("FAIL real.path \(error)"); exit(1) }
+projects/gorav/s5-core-integration/RealSeekTests-98107a8d.swift	100	code	exit(fail == 0 ? 0 : 1)
+projects/gorav/s5-core-integration/ShellSeekBridgeTests-38b4c550.swift	283	code	exit(failures == 0 ? 0 : 1)
+projects/gorav/s5-core-integration/ShellSeekBridgeTests-748eb195.swift	158	code	exit(failures == 0 ? 0 : 1)
+projects/gorav/s5-core-integration/ShellSeekBridgeTests-7893a8c1.swift	242	code	exit(failures == 0 ? 0 : 1)
+projects/gorav/s5-core-integration/ShellSeekBridgeTests-b14649fe.swift	260	code	exit(failures == 0 ? 0 : 1)
+projects/gorav/s5-core-integration/ShellSeekBridgeTests-b51ec484.swift	291	code	exit(failures == 0 ? 0 : 1)

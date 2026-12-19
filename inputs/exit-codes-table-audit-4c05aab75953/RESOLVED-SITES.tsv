@@ -1,0 +1,17 @@
+table_row	file	symbol	resolved_lines	codes_found	status
+1	UI/PanelFramesDump.swift	runIfRequested	45	0	OK
+2	App/main.swift	--bootcheck	14,18,19,23,24,25	0; code; code; code; code; ThreeDSelfTestCLI.run()	OK
+3	Camera/Runtime.swift	apply	1390,1391	0; 0	OK
+4	Camera/Runtime.swift	stopSessionLocked	1516	0	OK
+5	Camera/Runtime.swift	cli	1940	0	OK
+6	Camera/Runtime.swift	sampleHungVision	1157	75	OK
+7	Camera/Runtime.swift	releaseForSilentParent	1226	76	OK
+8	Playback/Gates.swift	finish	238	failed ? 1 : (partials > 0 ? 3 : 0)	OK
+9	Playback/Gates.swift	verdictExit	274	failed ? 1 : (partials > 0 ? 3 : 0)	OK
+10	Playback/Gates.swift	run	319	2	OK
+11	ThreeD/Prepare.swift	watchOwner	498,501	125; 125	OK
+12	App/AppDelegate.swift	armLaunchWatchdog	403	72	OK
+13	App/AppDelegate.swift	applicationDidFinishLaunching	517	1	OK
+14	App/AppDelegate-Menu.swift	QuitToken.armQuitWatchdog	1049	claimedPhase == 3 ? 71 : 70	OK
+15	Export/UI.swift	runIfRequested	1941	run()	OK
+# rows=15 unresolved=0 claimed=22 app_code_sites=22 unclaimed=0 extra=0

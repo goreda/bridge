@@ -1,3 +1,8 @@
+> **Superseded** by `inputs/exit-codes-table-audit-4c05aab75953`. The table changed shape the same day:
+> it now names a symbol, not a line, so this package's `TABLE-SITES.tsv` (which compared claimed
+> lines against the pin) has no successor and its pin is one commit behind. Kept as the record of
+> what the first cut measured.
+
 # Input package: exit code table audit (in2)
 
 Pinned input for the card *exit code table audit*. This is input, not a card and not a verdict: it
