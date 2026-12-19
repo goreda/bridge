@@ -26,3 +26,11 @@ the set, the application and the writer that reaches them, and asks for the clam
 `gor-export-speed-01` (`packets/dia-20261219-2225/`): two lines print the render cost per frame, one function
 frames the job and one C entry sends the frame to the encoder. Pins all of them so a speed receipt names the line
 each number came from and the call that produced it.
+
+## 2026-12-19 22:45 +03 - the five pinned gor cards re-cut: the anchor is the line's own text
+
+`gor-hud-grain-state-01`, `gor-sdr-gamma-write-01`, `gor-toggle-keys-01`, `gor-cut-gamma-nit-01` and
+`gor-q-clamp-01` are re-cut at `packets/dia-20261219-2245/`. Each pin now carries the line's own text and
+`check_pins.py --tree` refuses a pin whose text is not on the line (`ANCHOR_NOT_ON_LINE`), so a receipt that says a
+pin moved has the refusal to show for it. The 22:25 packets stay where they are; the DISPATCH row names the re-cut
+as the live packet and the 22:25 one as superseded.
