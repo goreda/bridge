@@ -1,0 +1,9 @@
+case	rule	timeline	arg	expected	code	spec
+skip-forward	skipped	three.srt	4.5	one|two		A forward jump past a cue's end reports that cue as skipped
+skip-none	skipped	three.srt	0.5	NONE		A clock before every cue skips nothing
+reenter	reentered	three.srt	1.5	one REENTERED		A backward jump into a cue reports that cue again, named as a re-entry
+before-first	reentered	three.srt	0.5	BEFORE_FIRST		A backward jump before the first cue is named, not answered with a cue
+emits-once	emits_once	three.srt	3.5	2		Each cue emits at most once: two cues have started by 3.5
+emits-none	emits_once	three.srt	0.5	0		Before the first cue starts, nothing has emitted
+bad-clock	bad_clock	three.srt	nan	BAD_CLOCK		A clock reading that is not a time is a named refusal
+good-clock	bad_clock	three.srt	2.0	OK		A finite clock reading is not a refusal
