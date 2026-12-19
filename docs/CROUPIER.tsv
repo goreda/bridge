@@ -9848,3 +9848,12 @@ packets/dia-20261219-1200/1ns-bridge-ledger-audit-01/files/audit/fixture/tree/pa
 packets/dia-20261219-1200/1ns-bridge-ledger-audit-01/files/audit/fixture/tree/packets/dia-1/pk-c/TASK.md	goreda/bridge@f37570143ab7002725516a0b538ac0f06976f92c	1ns-bridge-ledger-audit-01	2026-12-19T12:06:20+03:00		
 packets/dia-20261219-1200/1ns-bridge-ledger-audit-01/files/audit/fixture/tree/returns/r1/NOTE.md	goreda/bridge@f37570143ab7002725516a0b538ac0f06976f92c	1ns-bridge-ledger-audit-01	2026-12-19T12:06:20+03:00		
 packets/dia-20261219-1200/1ns-bridge-ledger-audit-01/run.sh	goreda/bridge@f37570143ab7002725516a0b538ac0f06976f92c	1ns-bridge-ledger-audit-01	2026-12-19T12:06:20+03:00		
+packets/dia-20261219-1215/in2-facade-disagreements-01/MANIFEST.tsv	goreda/bridge@df6b990fffaa45540777f4a30ec7c17a799eec67	in2-facade-disagreements-01	2026-12-19T12:15:09+03:00		
+packets/dia-20261219-1215/in2-facade-disagreements-01/TASK.md	goreda/bridge@df6b990fffaa45540777f4a30ec7c17a799eec67	in2-facade-disagreements-01	2026-12-19T12:15:09+03:00		
+packets/dia-20261219-1215/in2-facade-disagreements-01/files/dis/anchor-moved.tsv	goreda/bridge@df6b990fffaa45540777f4a30ec7c17a799eec67	in2-facade-disagreements-01	2026-12-19T12:15:09+03:00		
+packets/dia-20261219-1215/in2-facade-disagreements-01/files/dis/disagreements.py	goreda/bridge@df6b990fffaa45540777f4a30ec7c17a799eec67	in2-facade-disagreements-01	2026-12-19T12:15:09+03:00		
+packets/dia-20261219-1215/in2-facade-disagreements-01/files/dis/fixture/regen.tsv	goreda/bridge@df6b990fffaa45540777f4a30ec7c17a799eec67	in2-facade-disagreements-01	2026-12-19T12:15:09+03:00		
+packets/dia-20261219-1215/in2-facade-disagreements-01/files/dis/fixture/shipped.tsv	goreda/bridge@df6b990fffaa45540777f4a30ec7c17a799eec67	in2-facade-disagreements-01	2026-12-19T12:15:09+03:00		
+packets/dia-20261219-1215/in2-facade-disagreements-01/files/dis/fixture/sites.tsv	goreda/bridge@df6b990fffaa45540777f4a30ec7c17a799eec67	in2-facade-disagreements-01	2026-12-19T12:15:09+03:00		
+packets/dia-20261219-1215/in2-facade-disagreements-01/files/dis/operation-mismatches.tsv	goreda/bridge@df6b990fffaa45540777f4a30ec7c17a799eec67	in2-facade-disagreements-01	2026-12-19T12:15:09+03:00		
+packets/dia-20261219-1215/in2-facade-disagreements-01/run.sh	goreda/bridge@df6b990fffaa45540777f4a30ec7c17a799eec67	in2-facade-disagreements-01	2026-12-19T12:15:09+03:00		
