@@ -1,0 +1,3 @@
+pin	file	line	anchor	role	note
+e1	Sources/gorencode/gor_export.c	552	if ((rc = avcodec_send_frame(e->enc, f)) < 0) return stoperr(e, err, "encoder send", rc);	target	the encoder call and its check
+e2	Sources/gorencode/gor_export.c	527	int gor_export_send(GorExport *e, const uint8_t *const planes[3], const int strides[3], int64_t pts, char *err, int errlen) {	caller	the send function
