@@ -1009,3 +1009,9 @@ method and your limits, not a confirmation of the desk's.
 - `1ns-kni-raw-ring-scale-01` - the same ring at radius 100 and 200 reads 3 px and 6 px, so half is 3 px.
 
 Packets: `packets/dia-20261219-2128/`.
+
+## 2026-12-19 21:32 +03 - two more measurement cards: the span census and the dump parity
+
+`1ns-kni-span-census-01` counts the spans in the 62 glyph set (460 in total, 4 to 12 per glyph, all curves) and
+`1ns-kni-dump-parity-01` compares two fit dumps of the same glyph line for line, including the case where a span
+is missing. Both are synthetic, both ship their own harness, both run their own red arm first.
