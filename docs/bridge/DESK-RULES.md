@@ -1042,6 +1042,12 @@ the synthetic card outright, so nothing here may be read as allowing one.
    as a missing pin, with the question it would ask and the site it would need. Rule 105 forbids the synthetic card
    that the earlier wording of this rule allowed, and the four cut on 2026-12-19 leave the tree with this rule.
 
+**Superseded where a complete packet is supplied (block 2499, 2026-12-19 23:24, relayed by the owner).** When a
+card carries the whole job as one packet, with the full base sha, the exact files to touch and their caller and
+callee, the tests, the success command and its expected line, and what must not break, this rule no longer routes
+the card: in2 writes the patch, 1ns reviews and writes the tests, goreda integrates. The rule stays on the page for
+the shape it still governs, a card that carries a fragment and no base.
+
 ## 94. Two IoU numbers are only comparable when their fill rules match
 
 On 2026-12-19 the desk compared its ring IoU against the kni lane's and found the corpora were not the same
