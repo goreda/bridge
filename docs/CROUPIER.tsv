@@ -11971,3 +11971,15 @@ packets/dia-20261219-2128/1ns-kni-raw-ring-scale-01/files/harness.py	goreda/brid
 packets/dia-20261219-2128/1ns-kni-raw-ring-scale-01/files/ring-arm.json	goreda/bridge@b6a90ebcd02e105b6d73df7e5b8a8aa11ee2bdd9	1ns-kni-raw-ring-scale-01	2026-12-19T21:29:07+03:00		
 packets/dia-20261219-2128/1ns-kni-raw-ring-scale-01/files/ring.json	goreda/bridge@b6a90ebcd02e105b6d73df7e5b8a8aa11ee2bdd9	1ns-kni-raw-ring-scale-01	2026-12-19T21:29:07+03:00		
 packets/dia-20261219-2128/1ns-kni-raw-ring-scale-01/run.sh	goreda/bridge@b6a90ebcd02e105b6d73df7e5b8a8aa11ee2bdd9	1ns-kni-raw-ring-scale-01	2026-12-19T21:29:07+03:00		
+packets/dia-20261219-2126/in2-readback-cost-01/MANIFEST.tsv	goreda/bridge@fdd66dc152ab1f27eb6db8ed2d7ad481f41c9cda	in2-readback-cost-01	2026-12-19T21:30:44+03:00		
+packets/dia-20261219-2126/in2-readback-cost-01/TASK.md	goreda/bridge@fdd66dc152ab1f27eb6db8ed2d7ad481f41c9cda	in2-readback-cost-01	2026-12-19T21:30:44+03:00		
+packets/dia-20261219-2126/in2-readback-cost-01/files/check.py	goreda/bridge@fdd66dc152ab1f27eb6db8ed2d7ad481f41c9cda	in2-readback-cost-01	2026-12-19T21:30:44+03:00		
+packets/dia-20261219-2126/in2-readback-cost-01/files/expected/premise.tsv	goreda/bridge@fdd66dc152ab1f27eb6db8ed2d7ad481f41c9cda	in2-readback-cost-01	2026-12-19T21:30:44+03:00		
+packets/dia-20261219-2126/in2-readback-cost-01/files/render-cost.log	goreda/bridge@fdd66dc152ab1f27eb6db8ed2d7ad481f41c9cda	in2-readback-cost-01	2026-12-19T21:30:44+03:00		
+packets/dia-20261219-2126/in2-readback-cost-01/run.sh	goreda/bridge@fdd66dc152ab1f27eb6db8ed2d7ad481f41c9cda	in2-readback-cost-01	2026-12-19T21:30:44+03:00		
+packets/dia-20261219-2130/in2-render-cost-01/MANIFEST.tsv	goreda/bridge@2d0d7721935e9b478f2a8cd88c0cb35ce87d869a	in2-render-cost-01	2026-12-19T21:30:54+03:00		
+packets/dia-20261219-2130/in2-render-cost-01/TASK.md	goreda/bridge@2d0d7721935e9b478f2a8cd88c0cb35ce87d869a	in2-render-cost-01	2026-12-19T21:30:54+03:00		
+packets/dia-20261219-2130/in2-render-cost-01/files/check.py	goreda/bridge@2d0d7721935e9b478f2a8cd88c0cb35ce87d869a	in2-render-cost-01	2026-12-19T21:30:54+03:00		
+packets/dia-20261219-2130/in2-render-cost-01/files/expected/premise.tsv	goreda/bridge@2d0d7721935e9b478f2a8cd88c0cb35ce87d869a	in2-render-cost-01	2026-12-19T21:30:54+03:00		
+packets/dia-20261219-2130/in2-render-cost-01/files/render-cost.log	goreda/bridge@2d0d7721935e9b478f2a8cd88c0cb35ce87d869a	in2-render-cost-01	2026-12-19T21:30:54+03:00		
+packets/dia-20261219-2130/in2-render-cost-01/run.sh	goreda/bridge@2d0d7721935e9b478f2a8cd88c0cb35ce87d869a	in2-render-cost-01	2026-12-19T21:30:54+03:00		

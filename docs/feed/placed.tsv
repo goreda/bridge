@@ -55,3 +55,5 @@ in2-export-speed-scenarios-01	in2	packets/dia-20261219-2205/in2-export-speed-sce
 1ns-kni-measure-lines-01	1ns	packets/dia-20261219-2128/1ns-kni-measure-lines-01	2026-12-19T21:28:00+0300	9d465053817f7bb5b6afa1839b042761b6c949bea06143fbc3de40c85de26c6b		
 1ns-kni-force-span-01	1ns	packets/dia-20261219-2128/1ns-kni-force-span-01	2026-12-19T21:28:00+0300	e11da703c0bb1c445d4a0ca34a02ba0bf1104770b3a0e37a144e59e30383bcbb		
 1ns-kni-raw-ring-scale-01	1ns	packets/dia-20261219-2128/1ns-kni-raw-ring-scale-01	2026-12-19T21:28:00+0300	2f32172eee1e8c1dce296633906de851ae49d9ac452131daf1c709bc7d1cbe72		
+in2-readback-cost-01	in2	packets/dia-20261219-2126/in2-readback-cost-01	2026-12-19T21:26:00+0300	2a4440b21403a9f4264d830ee29fe03f278ba35a5a4bd601ba05c725859fb50e		
+in2-render-cost-01	in2	packets/dia-20261219-2130/in2-render-cost-01	2026-12-19T21:30:00+0300	aca810cc1aa5f124860a0f955dd610d2401a2cbac4aa530fff3abca94df5866a		
