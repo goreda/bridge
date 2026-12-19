@@ -350,7 +350,7 @@ in2-167	in2	in2-167	returns/in2-167	not-run	-	4 file(s) verified	2026-12-19T04:1
 in2-168	in2	in2-168	returns/in2-168	not-run	-	5 file(s) verified	2026-12-19T04:10:30+0300
 in2-169	in2	in2-169	returns/in2-169	not-run	-	5 file(s) verified	2026-12-19T04:10:30+0300
 in2-17	in2	in2-17	returns/in2-17	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-in2-170	in2	in2-170	returns/in2-170	not-run	-	5 file(s) verified	2026-12-19T04:10:30+0300
+in2-170	in2	in2-170	returns/in2-170	taken	toolchain-plain	5 file(s) verified	2026-12-19T04:10:30+0300
 in2-171	in2	in2-171	returns/in2-171	not-run	-	5 file(s) verified	2026-12-19T04:10:30+0300
 in2-172	in2	in2-172	returns/in2-172	not-run	-	5 file(s) verified	2026-12-19T04:10:30+0300
 in2-173	in2	in2-173	returns/in2-173	not-run	-	5 file(s) verified	2026-12-19T04:10:30+0300
@@ -399,13 +399,13 @@ in2-37	in2	in2-37	returns/in2-37	not-run	-	8 file(s) verified	2026-12-19T04:10:3
 in2-38	in2	in2-38	returns/in2-38	not-run	-	7 file(s) verified	2026-12-19T04:10:30+0300
 in2-39	in2	in2-39	returns/in2-39	not-run	-	9 file(s) verified	2026-12-19T04:10:30+0300
 in2-4	in2	in2-4	returns/in2-4	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-in2-40	in2	in2-40	returns/in2-40	not-run	-	25 file(s) verified	2026-12-19T04:10:30+0300
+in2-40	in2	in2-40	returns/in2-40	taken	toolchain-plain	25 file(s) verified	2026-12-19T04:10:30+0300
 in2-41	in2	in2-41	returns/in2-41	failed-verification	-	in2-41/README.md missing; in2-41/WireDrawList.swift missing; in2-41/main.swift missing; in2-41/test.log missing	2026-12-19T04:10:30+0300
-in2-42	in2	in2-42	returns/in2-42	failed-verification	-	in2-42/FaceHoldMachine.swift missing; in2-42/README.md missing; in2-42/WireFrameFill.swift missing; in2-42/WireFrameStep.swift missing; in2-42/diff.txt missing; in2-42/earlier-checks-in2-34.log missing; in2-42/earlier-checks-in2-38.log missing; in2-42/earlier-checks-in2-39_wire.log missing; in2-42/test.log missing	2026-12-19T04:10:30+0300
+in2-42	in2	in2-42	returns/in2-42	failed-verification	toolchain-plain	in2-42/FaceHoldMachine.swift missing; in2-42/README.md missing; in2-42/WireFrameFill.swift missing; in2-42/WireFrameStep.swift missing; in2-42/diff.txt missing; in2-42/earlier-checks-in2-34.log missing; in2-42/earlier-checks-in2-38.log missing; in2-42/earlier-checks-in2-39_wire.log missing; in2-42/test.log missing	2026-12-19T04:10:30+0300
 in2-43	in2	in2-43	returns/in2-43	failed-verification	-	in2-43/FILE-LIST.md missing; in2-43/README.md missing; in2-43/build-c.txt missing; in2-43/build.txt missing; in2-43/product/ExactElapsed.swift missing; in2-43/product/EyeRectResolver.swift missing; in2-43/product/FaceHold.swift missing; in2-43/product/FaceHoldMachine.swift missing; in2-43/product/GorAVLogLines.swift missing; in2-43/product/HandDepthStyle.swift missing; in2-43/product/HandInputChoice.swift missing; in2-43/product/MeshTriangles.swift missing; in2-43/product/SeekLandingStateMachine.swift missing; in2-43/product/SeekTagAdapter.swift missing; in2-43/product/StampQuads.swift missing; in2-43/product/TriangleShade.swift missing; in2-43/product/WireCropVariants.swift missing; in2-43/product/WireFrameFill.swift missing; in2-43/product/WireFrameStep.swift missing; in2-43/product/WireGlyphRun.swift missing; in2-43/product/WireLogCollector.swift missing; in2-43/product/WireStroker.swift missing	2026-12-19T04:10:30+0300
 in2-44	in2	in2-44	returns/in2-44	failed-verification	-	in2-44/README.md missing; in2-44/TEST-LOG-fixtures.txt missing; in2-44/TEST-LOG.txt missing; in2-44/ci/layer-check.sh missing; in2-44/ci/layer_check.py missing; in2-44/fixture-binary/LAYER-MAP.md missing; in2-44/fixture-binary/Package.swift missing; in2-44/fixture-plugin/LAYER-MAP.md missing; in2-44/fixture-plugin/Package.swift missing; in2-44/layer_check.py missing; in2-44/run_ci_tests.py missing; in2-44/run_fixtures.py missing	2026-12-19T04:10:30+0300
-in2-45	in2	in2-45	returns/in2-45	failed-verification	-	in2-45/PRODUCT-FILE-LIST-in2-43.md missing; in2-45/README.md missing; in2-45/WireDefaults.swift missing; in2-45/main.swift missing; in2-45/mutation.log missing; in2-45/test.log missing	2026-12-19T04:10:30+0300
-in2-46	in2	in2-46	returns/in2-46	failed-verification	-	in2-46/README.md missing; in2-46/WireDrawListRun.swift missing; in2-46/main.swift missing; in2-46/mutation.log missing; in2-46/test.log missing	2026-12-19T04:10:30+0300
+in2-45	in2	in2-45	returns/in2-45	failed-verification	toolchain-plain	in2-45/PRODUCT-FILE-LIST-in2-43.md missing; in2-45/README.md missing; in2-45/WireDefaults.swift missing; in2-45/main.swift missing; in2-45/mutation.log missing; in2-45/test.log missing	2026-12-19T04:10:30+0300
+in2-46	in2	in2-46	returns/in2-46	failed-verification	toolchain-plain	in2-46/README.md missing; in2-46/WireDrawListRun.swift missing; in2-46/main.swift missing; in2-46/mutation.log missing; in2-46/test.log missing	2026-12-19T04:10:30+0300
 in2-47	in2	in2-47	returns/in2-47	failed-verification	-	in2-47/FaceHoldSweep.swift missing; in2-47/README.md missing; in2-47/in2-33-TEST-LOG.txt missing; in2-47/in2-34-TEST-LOG.txt missing; in2-47/main.swift missing; in2-47/mutation.log missing; in2-47/test.log missing	2026-12-19T04:10:30+0300
 in2-48	in2	in2-48	returns/in2-48	failed-verification	-	in2-48/FILE-LIST.md missing; in2-48/README.md missing; in2-48/build-c-wmo.txt missing; in2-48/build-emit-module.txt missing; in2-48/table-diff-vs-in2-45.txt missing; in2-48/test45.log missing	2026-12-19T04:10:30+0300
 in2-49	in2	in2-49	returns/in2-49	failed-verification	-	in2-49/README.md missing; in2-49/SeekLandingStateMachine.diff missing; in2-49/SeekLandingStateMachine.swift missing; in2-49/test.log missing	2026-12-19T04:10:30+0300
@@ -421,7 +421,7 @@ in2-57	in2	in2-57	returns/in2-57	not-run	-	7 file(s) verified	2026-12-19T04:10:3
 in2-58	in2	in2-58	returns/in2-58	not-run	-	4 file(s) verified	2026-12-19T04:10:30+0300
 in2-59	in2	in2-59	returns/in2-59	not-run	-	8 file(s) verified	2026-12-19T04:10:30+0300
 in2-6	in2	in2-6	returns/in2-6	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-in2-6-r2	in2	in2-6-r2	returns/in2-6-r2	not-run	-	4 file(s) verified	2026-12-19T04:10:30+0300
+in2-6-r2	in2	in2-6-r2	returns/in2-6-r2	taken	toolchain-plain	4 file(s) verified	2026-12-19T04:10:30+0300
 in2-60	in2	in2-60	returns/in2-60	not-run	-	6 file(s) verified	2026-12-19T04:10:30+0300
 in2-61	in2	in2-61	returns/in2-61	not-run	-	8 file(s) verified	2026-12-19T04:10:30+0300
 in2-62	in2	in2-62	returns/in2-62	not-run	-	8 file(s) verified	2026-12-19T04:10:30+0300
@@ -432,7 +432,7 @@ in2-66	in2	in2-66	returns/in2-66	not-run	-	14 file(s) verified	2026-12-19T04:10:
 in2-67	in2	in2-67	returns/in2-67	not-run	-	19 file(s) verified	2026-12-19T04:10:30+0300
 in2-68	in2	in2-68	returns/in2-68	not-run	-	18 file(s) verified	2026-12-19T04:10:30+0300
 in2-69	in2	in2-69	returns/in2-69	failed-verification	-	schedule-differential-old-product.txt.gz missing	2026-12-19T04:10:30+0300
-in2-69-addendum	in2	in2-69-addendum	returns/in2-69-addendum	returned	-	3 file(s) verified	2026-12-19T04:10:30+0300
+in2-69-addendum	in2	in2-69-addendum	returns/in2-69-addendum	taken	toolchain-plain	3 file(s) verified	2026-12-19T04:10:30+0300
 in2-69-addendum2	in2	in2-69-addendum2	returns/in2-69-addendum2	not-run	-	5 file(s) verified	2026-12-19T04:10:30+0300
 in2-7	in2	in2-7	returns/in2-7	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 in2-70	in2	in2-70	returns/in2-70	not-run	-	29 file(s) verified	2026-12-19T04:10:30+0300
@@ -477,3 +477,6 @@ review-1ns-221-track-carry	?	review-1ns-221-track-carry	returns/review-1ns-221-t
 review-1ns-b10-grounding	?	review-1ns-b10-grounding	returns/review-1ns-b10-grounding	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 review-in2-170-174	?	review-in2-170-174	returns/review-in2-170-174	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 team2-01	?	team2-01	returns/team2-01	recut	-	missing AppKit	2026-12-19T04:10:30+0300
+1ns-330-331-332	1ns	1ns-330-331-332	returns/1ns-330-331-332	taken	toolchain-plain	no SHA256SUMS	2026-12-19T05:42:18+0300
+1ns-400-401-402	1ns	1ns-400-401-402	returns/1ns-400-401-402	taken	toolchain-plain	no SHA256SUMS	2026-12-19T05:42:18+0300
+1ns-403	1ns	1ns-403	returns/1ns-403	taken	toolchain-plain	no SHA256SUMS	2026-12-19T05:42:18+0300

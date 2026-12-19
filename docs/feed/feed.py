@@ -42,6 +42,8 @@ from datetime import datetime, timedelta, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 FEED = os.path.join(ROOT, "docs", "feed")
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+import return_evidence  # noqa: E402  one reader for the gate and for `claimed`
 
 POOL = os.path.join(FEED, "pool.tsv")
 MINED = os.path.join(FEED, "mined.tsv")
@@ -1105,7 +1107,8 @@ def intake(args):
             continue
         text = dir_text(d)
         ok, detail = verify_sums(d)
-        has_toolchain = bool(re.search(r"^toolchain:\s*\S", text, re.M))
+        rec = return_evidence.read(d)
+        has_toolchain = rec["has_run"]
         state = "returned"
         note = detail
         if ok is False:
@@ -1127,7 +1130,7 @@ def intake(args):
                     fh.write(f"mirrored from returns/inbox/{lab}/{rid} at {stamp()}; "
                              f"sha256 sums {detail}\n")
         rows.append({"card": rid, "lab": lab, "return_id": rid, "dir": os.path.relpath(d, ROOT),
-                     "state": state, "evidence": "toolchain" if has_toolchain else "-",
+                     "state": state, "evidence": return_evidence.evidence_word(rec),
                      "note": note, "ts": stamp()})
         new.append((rid, state, note))
     # An answer is owed for every return that is not applied and is still live: a card that is in
@@ -1257,11 +1260,32 @@ def placed_cards():
     return out
 
 
+def recheck_evidence(rows):
+    """Re-read every return's evidence from disk. Derived data is recomputed, never remembered.
+
+    Until 2026-12-19 this column was written once, by intake(), and never again: a return that
+    arrived before the reader understood the 1ns lane's prose kept `-` for ever, so `claimed`
+    read 0 while 255 real returns sat on the bridge. A return directory that is gone reads `-`.
+    """
+    for r in rows:
+        d = os.path.join(ROOT, r.get("dir") or "")
+        if not r.get("dir") or not os.path.isdir(d):
+            r["evidence"] = "-"
+            continue
+        r["evidence"] = return_evidence.evidence_word(return_evidence.read(d))
+        # A row that says not-run while its own bytes carry a run is a row contradicting itself:
+        # the word was written by the old regex, the evidence is read from the same directory now.
+        if r["evidence"].startswith("toolchain") and r["state"] in ("not-run", "returned"):
+            r["state"] = "taken"
+    return rows
+
+
 def measure(args):
     root, label, sha = product_tree(args.product)
     apply_rows = read_tsv(os.path.join(FEED, "apply.tsv"), APPLY_COLS)
     pool = read_tsv(POOL, POOL_COLS)
-    rows = read_tsv(RETURNS, RETURN_COLS)
+    rows = recheck_evidence(read_tsv(RETURNS, RETURN_COLS))
+    write_tsv(RETURNS, RETURN_COLS, rows)
     placed = placed_cards()
     rounds = read_tsv(ROUNDS, ROUND_COLS)
     rnd = (max(int(r["round"]) for r in rounds) + 1) if rounds else 1
@@ -1273,7 +1297,7 @@ def measure(args):
         pool_n = sum(1 for r in pool if r["lab"] == lab and r["state"] == "candidate")
         placed_n = sum(1 for c, (l, _) in placed.items() if l == lab)
         claimed = sum(1 for c, (l, _) in placed.items() if l == lab and
-                      any(x["evidence"] == "toolchain" for x in by_return.get(c, [])))
+                      any(x["evidence"].startswith("toolchain") for x in by_return.get(c, [])))
         returned = sum(1 for c, (l, _) in placed.items() if l == lab and by_return.get(c))
         # applied counts on the application line (docs/feed/apply.py, apply.tsv): a card is
         # applied only when it is landed on the product's main, so one card counts once and its
