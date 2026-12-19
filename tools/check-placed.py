@@ -69,6 +69,13 @@ def main(argv):
     ap.add_argument("--prune", action="store_true",
                     help="remove rows whose packet is absent, then check again")
     a = ap.parse_args(argv)
+    # A copy of this tool run from outside the repository derives a root that has no ledger, and
+    # an empty read used to print PLACED_OK 0 row(s) - a silent green. Green is not green when the
+    # thing it read was never there: say so and exit non-zero.
+    if not os.path.isfile(PLACED):
+        print(f"PLACED_FAIL no ledger at {PLACED} - run tools/check-placed.py from the "
+              f"repository it belongs to")
+        return 2
     rows = read_tsv(PLACED, COLS)
     if not rows:
         print(f"PLACED_OK 0 row(s), 0 without a packet (ref {a.ref})")
