@@ -1,0 +1,10 @@
+{
+  "base_sha256": "8f387a6b0310e7fb9ddc821dcb6955fc5374ede59c06a65d17807e31709b7846",
+  "card": "1ns-403-r2",
+  "live_sha256": "8f387a6b0310e7fb9ddc821dcb6955fc5374ede59c06a65d17807e31709b7846",
+  "merge": "exact",
+  "post_sha256": "567dbb44c99c14bdb365118b85ec76c7fc70530b870bd3351b5bdc0bb77d9e00",
+  "product_ref": "052d96f6",
+  "target": "Sources/GorAVSubtitles/SubtitleSidecarPlan.swift",
+  "written": "2026-12-19T06:31:06+0300"
+}
