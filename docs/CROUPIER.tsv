@@ -11208,3 +11208,14 @@ packets/dia-20261219-1636/1ns-ring-iou-01/files/ring/record/cap-64-span-pairs.ts
 packets/dia-20261219-1636/1ns-ring-iou-01/files/ring/record/liberation-sans-2.1.5-contours.tsv	goreda/bridge@67f9a32d7f3db72b903ee8a48511c44e19473116	1ns-ring-iou-01	2026-12-19T16:36:57+03:00		
 packets/dia-20261219-1636/1ns-ring-iou-01/files/ring/ring_stats.py	goreda/bridge@67f9a32d7f3db72b903ee8a48511c44e19473116	1ns-ring-iou-01	2026-12-19T16:36:57+03:00		
 packets/dia-20261219-1636/1ns-ring-iou-01/run.sh	goreda/bridge@67f9a32d7f3db72b903ee8a48511c44e19473116	1ns-ring-iou-01	2026-12-19T16:36:57+03:00		
+packets/dia-20261219-1640/1ns-ring-iou-02/MANIFEST.tsv	goreda/bridge@f55975e28afc3ce5d94707f7ab4dc7b73b2702e2	1ns-ring-iou-02	2026-12-19T16:39:23+03:00		
+packets/dia-20261219-1640/1ns-ring-iou-02/TASK.md	goreda/bridge@f55975e28afc3ce5d94707f7ab4dc7b73b2702e2	1ns-ring-iou-02	2026-12-19T16:39:23+03:00		
+packets/dia-20261219-1640/1ns-ring-iou-02/files/ring/record/SOURCE-LICENSE.txt	goreda/bridge@f55975e28afc3ce5d94707f7ab4dc7b73b2702e2	1ns-ring-iou-02	2026-12-19T16:39:23+03:00		
+packets/dia-20261219-1640/1ns-ring-iou-02/files/ring/record/SOURCE.tsv	goreda/bridge@f55975e28afc3ce5d94707f7ab4dc7b73b2702e2	1ns-ring-iou-02	2026-12-19T16:39:23+03:00		
+packets/dia-20261219-1640/1ns-ring-iou-02/files/ring/record/cap-16-span-pairs.tsv	goreda/bridge@f55975e28afc3ce5d94707f7ab4dc7b73b2702e2	1ns-ring-iou-02	2026-12-19T16:39:23+03:00		
+packets/dia-20261219-1640/1ns-ring-iou-02/files/ring/record/cap-32-span-pairs.tsv	goreda/bridge@f55975e28afc3ce5d94707f7ab4dc7b73b2702e2	1ns-ring-iou-02	2026-12-19T16:39:23+03:00		
+packets/dia-20261219-1640/1ns-ring-iou-02/files/ring/record/cap-64-span-pairs.tsv	goreda/bridge@f55975e28afc3ce5d94707f7ab4dc7b73b2702e2	1ns-ring-iou-02	2026-12-19T16:39:23+03:00		
+packets/dia-20261219-1640/1ns-ring-iou-02/files/ring/record/liberation-sans-2.1.5-contours.tsv	goreda/bridge@f55975e28afc3ce5d94707f7ab4dc7b73b2702e2	1ns-ring-iou-02	2026-12-19T16:39:23+03:00		
+packets/dia-20261219-1640/1ns-ring-iou-02/files/ring/ring_iou.py	goreda/bridge@f55975e28afc3ce5d94707f7ab4dc7b73b2702e2	1ns-ring-iou-02	2026-12-19T16:39:23+03:00		
+packets/dia-20261219-1640/1ns-ring-iou-02/files/ring/ring_stats.py	goreda/bridge@f55975e28afc3ce5d94707f7ab4dc7b73b2702e2	1ns-ring-iou-02	2026-12-19T16:39:23+03:00		
+packets/dia-20261219-1640/1ns-ring-iou-02/run.sh	goreda/bridge@f55975e28afc3ce5d94707f7ab4dc7b73b2702e2	1ns-ring-iou-02	2026-12-19T16:39:23+03:00		
