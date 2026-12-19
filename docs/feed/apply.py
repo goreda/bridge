@@ -348,7 +348,16 @@ def step_intake(card, args):
 
     # rule 1 (desk, 2026-12-19): a card cut from a snapshot the product has moved past is the
     # cutter's defect, not something the merge has to absorb.  Refused here, before any work.
+    # The byte decides, not the snapshot's name. A card cut from an older snapshot whose target
+    # file is byte-identical in the tree main ships today is at the live tip: 1ns-401-r2 was cut
+    # from 4b651d8d and its EmbeddedCuePacket.swift is 11a30b20 in the vendored tree as well.
     refusal = live_tip_refusal(sp, args)
+    if refusal:
+        tgt = ((sp or {}).get("files") or [r.get("target", "")])[0]
+        live_p = os.path.join(args.product, tgt) if tgt else ""
+        if live_p and os.path.isfile(live_p) and \
+                sha256_file(live_p) == ((sp or {}).get("base_sha256") or ""):
+            refusal = ""
     if refusal:
         r["lab"] = (sp or {}).get("lab", r.get("lab", ""))
         r["module"] = (sp or {}).get("module", r.get("module", ""))
