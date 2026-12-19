@@ -1,5 +1,13 @@
 #!/usr/bin/env python3
-"""A pin row is verifiable at a glance: file, line, the anchor text on that line, and the role it plays."""
+"""A pin row is verifiable at a glance: file, line, the anchor text on that line, and the role it plays.
+
+Two modes, because a card is cut where the tree may not be:
+  - structural (no PRODUCT_TREE): the row shape and the card's own text are checked; the anchor cannot be
+    resolved, so the run says so instead of refusing every row. PINS_STRUCT_OK ... anchors_checked=0.
+  - anchored (PRODUCT_TREE set): the file is resolved under the tree and the anchor must sit on its line.
+    ANCHOR_NOT_ON_LINE when it does not, FILE_NOT_IN_TREE when the file is absent, NO_ANCHOR_CHECKED when
+    no pin could be checked at all. PINS_OK ... anchors_checked=<n>.
+"""
 import os, re, sys
 from pathlib import Path
 
@@ -16,6 +24,7 @@ def main():
     body = rows[1:]
     text = open(task, encoding="utf-8").read()
     seen, fails, targets, callers = set(), 0, 0, 0
+    anchors_checked = 0
     for r in body:
         if len(r) != len(HEADER):
             print("REFUSED BAD_FIELD_COUNT %d" % len(r)); fails += 1; continue
@@ -25,7 +34,11 @@ def main():
         seen.add(pin)
         if not re.fullmatch(r"[0-9]+", line) or int(line) < 1:
             print("REFUSED BAD_LINE %s %r" % (pin, line)); fails += 1; continue
-        if "." not in f or "/" not in f:
+        if "." not in f:
+            # A file needs an extension. A directory is not required: the resolver below looks for the file
+            # at the tree root, under archive/gor and under archive/gor/Resources/vendor, and the mpv scripts
+            # and the app's Swift files reach it by a bare name. The old rule refused the very names the
+            # resolver was written to find.
             print("REFUSED BAD_FILE %s %r" % (pin, f)); fails += 1; continue
         if len(anchor.strip()) < 1:
             print("REFUSED EMPTY_ANCHOR %s" % pin); fails += 1; continue
@@ -38,20 +51,37 @@ def main():
                 print("REFUSED PERSONAL_DATA %s" % pin); fails += 1; break
         if pin not in text:
             print("REFUSED PIN_NOT_IN_CARD %s" % pin); fails += 1
-        if TREE is None:
-            print("REFUSED TREE_NOT_GIVEN %s" % pin); fails += 1
-        elif not any((TREE / c / f).is_file() for c in ("", "archive/gor", "archive/gor/Resources/vendor")):
-            print("REFUSED FILE_NOT_IN_TREE %s %s" % (pin, f)); fails += 1
+        if TREE is not None:
+            host = next((TREE / c / f for c in ("", "archive/gor", "archive/gor/Resources/vendor")
+                         if (TREE / c / f).is_file()), None)
+            if host is None:
+                print("REFUSED FILE_NOT_IN_TREE %s %s" % (pin, f)); fails += 1
+            else:
+                try:
+                    lines = host.read_text(encoding="utf-8", errors="replace").splitlines()
+                    on = 1 <= int(line) <= len(lines) and anchor in lines[int(line) - 1]
+                except OSError as e:
+                    print("REFUSED FILE_UNREADABLE %s %s (%s)" % (pin, f, e.__class__.__name__)); fails += 1; on = False
+                else:
+                    anchors_checked += 1
+                if host is not None and not on:
+                    print("REFUSED ANCHOR_NOT_ON_LINE %s %s:%s" % (pin, f, line)); fails += 1
         if ("%s:%s" % (f, line)) not in text:
             print("REFUSED LOCATION_NOT_IN_CARD %s %s:%s" % (pin, f, line)); fails += 1
     if targets == 0:
         print("REFUSED NO_TARGET"); fails += 1
     if callers == 0:
         print("REFUSED NO_CALLER"); fails += 1
+    if TREE is not None and anchors_checked == 0:
+        print("REFUSED NO_ANCHOR_CHECKED rows=%d" % len(body)); fails += 1
     if fails:
-        print("PINS_REFUSED rows=%d targets=%d callers=%d fails=%d" % (len(body), targets, callers, fails))
+        print("PINS_REFUSED rows=%d targets=%d callers=%d anchors_checked=%d fails=%d"
+              % (len(body), targets, callers, anchors_checked, fails))
+    elif TREE is None:
+        print("PINS_STRUCT_OK rows=%d targets=%d callers=%d anchors_checked=0" % (len(body), targets, callers))
     else:
-        print("PINS_OK rows=%d targets=%d callers=%d" % (len(body), targets, callers))
+        print("PINS_OK rows=%d targets=%d callers=%d anchors_checked=%d"
+              % (len(body), targets, callers, anchors_checked))
     return 1 if fails else 0
 
 sys.exit(main())

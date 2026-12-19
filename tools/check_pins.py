@@ -34,7 +34,11 @@ def main():
         seen.add(pin)
         if not re.fullmatch(r"[0-9]+", line) or int(line) < 1:
             print("REFUSED BAD_LINE %s %r" % (pin, line)); fails += 1; continue
-        if "." not in f or "/" not in f:
+        if "." not in f:
+            # A file needs an extension. A directory is not required: the resolver below looks for the file
+            # at the tree root, under archive/gor and under archive/gor/Resources/vendor, and the mpv scripts
+            # and the app's Swift files reach it by a bare name. The old rule refused the very names the
+            # resolver was written to find.
             print("REFUSED BAD_FILE %s %r" % (pin, f)); fails += 1; continue
         if len(anchor.strip()) < 1:
             print("REFUSED EMPTY_ANCHOR %s" % pin); fails += 1; continue
