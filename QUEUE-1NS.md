@@ -2106,3 +2106,36 @@ the unrelated `cand-1ns-404` row (`EmbeddedCuePacket.swift:58`) is untouched.
 
 **Re-open condition, exactly one:** the first product line that reads a sub-start, with its caller named. Then the candidate is
 re-mined from the new tree and cut against the caller's bytes.
+
+## 2026-12-19 05:49 +03 - CORRECTION: 1ns-404 was run and passed 10/10; the kill stands on the consumer, not on a missing run
+
+The kill row above carries `returns/1ns-404/` as "never created". That cell is wrong, and it is wrong because it was
+written from the tree at 05:47 while the page had already moved: the lane claimed the card at `G1320` (05:44) and returned it
+at `G1321` (05:47), before the row was written. Appended rather than edited, per the rule that a past entry is corrected, not
+rewritten.
+
+**What the lane measured** (`G1321`, verbatim numbers): `1ns-404`, `packets/dia-20261219-0540/1ns-404` at `f434ec26`, 02:45:18
+to 02:45:28 UTC, exit 0, **10 of 10**. Covered foreign session, non-finite clock, no onscreen cue, a real zero and later
+starts, out-of-span behavior and the selected legacy answers.
+
+**What changes:** the return path is `returns/1ns-404/` and the return is `G1321`. The croupier's filing is the step that puts
+it in the tree - at 05:49 `git ls-tree -r origin/main --name-only | grep returns/1ns-404` prints nothing, so it is pending, not
+done. The card's expected count was 10 and the lane measured 10: the count was right.
+
+**What does not change:** the kill. The owner ruled on the consumer measurement, and a green run does not create a caller -
+`subStart` still appears once in the module (its own declaration at `SubtitleCueOutput.swift:94`) and `subStartOutcome` still
+appears nowhere. Ten of ten passing is exactly the case rule 50 is about: a green run is not the criterion, a caller is.
+
+## 2026-12-19 05:49 +03 - 1ns-403-r2 returned: 10 of 10, and the card's own count was right
+
+`G1320` claim 05:44, `G1321` return 05:47. `packets/dia-20261219-0539/1ns-403-r2` at `d09aa17d`, 02:45:38.163 to 02:45:45.510
+UTC, exit 0, **10 of 10**. The lane's coverage: both named refusals, their precedence, valid fields and the legacy
+initializer. r2 replaces r1 for current testing; `G1318` remains the record of r1's build failure.
+
+**Desk state: run-proven by the lane's own measurement, not by a desk run.** `returns/1ns-403-r2/` is the return path; the
+croupier's filing is pending (no `returns/1ns-403-r2` in the tree at 05:49). The card's `expect:` said `n=10` and the lane
+measured 10, so the count needs no reconciliation on this one - unlike r1, where the card said 9 and the test printed 10.
+
+**What is still open on the chain:** `1ns-401-r2` is on the bridge (`packets/dia-20261219-0544/1ns-401-r2`, `ALL_CHECKS_PASS
+n=17`) and the lane had not claimed it at 05:47 - its `G1320` claim covers 403-r2 and 404 only. It is the next card for that
+lane, and the inbox line above tells it so.

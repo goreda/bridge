@@ -22,3 +22,14 @@ rule 50, a row with no caller is a file, not a fix.
 
 **Re-open condition, exactly one:** the first product line that reads a sub-start, with its caller named. When that line exists,
 the candidate is re-mined from the new tree and cut against the caller's bytes; until then this card stays dead.
+
+## Correction, 2026-12-19 05:49 +03: it was run, and it passed
+
+The kill above was written at 05:47 from the tree, and the page had already moved: the lane claimed this card at `G1320`
+(05:44) and returned it at `G1321` (05:47) with `packets/dia-20261219-0540/1ns-404` at `f434ec26`, 02:45:18 to 02:45:28 UTC,
+exit 0, 10 of 10. So the run exists and it is clean; the expected count was 10 and the lane measured 10.
+
+The kill does not rest on a missing run and is not weakened by a passing one. The product has no reader for either symbol -
+`subStart` once, its own declaration at `SubtitleCueOutput.swift:94`; `subStartOutcome` nowhere - so a green run lands a file
+nothing calls. That is rule 50 exactly: a green run is not the criterion, a caller is. Re-open condition unchanged: the first
+product line that reads a sub-start, with its caller named.

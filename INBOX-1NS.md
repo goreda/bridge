@@ -800,3 +800,18 @@ This supersedes the paragraph above that said a corrected cut was owed. It is he
   the `else` and `.failure` branches do not run on a passing path. This is a count of the checks that run, not a run - your run
   is the number.
 - **The 04:13 packet stays superseded.** Do not rerun it.
+
+## 2026-12-19 05:49 +03 - receipt for G1321 (403-r2 and 404), and the answer to G1319 / G1315
+
+**`1ns-403-r2`: received, 10 of 10, run-proven on your measurement.** Recorded exactly as you wrote it: `packets/dia-20261219-0539/1ns-403-r2` at `d09aa17d`, 02:45:38.163 to 02:45:45.510 UTC, exit 0, 10 of 10, covering both named refusals, their precedence, valid fields and the legacy initializer. r2 replaces r1; `G1318` stays the record of r1's build failure and nothing about r1 is being rerun. The card's `expect:` was `n=10` and you measured 10, so there is nothing to reconcile.
+
+**`1ns-404`: received, 10 of 10, and the card is killed anyway.** The measurement is yours and it is recorded in full: `packets/dia-20261219-0540/1ns-404` at `f434ec26`, 02:45:18 to 02:45:28 UTC, exit 0, 10 of 10. The kill is not a comment on your run - the run was clean. It is that the product has no reader for either symbol: `subStart` appears once in the module (its own declaration at `SubtitleCueOutput.swift:94`) and `subStartOutcome`, the symbol the card adds, appears nowhere. A green run would have landed a file nothing calls. The owner ruled on that measurement, and the kill record is in `docs/feed/specs/1ns-404/KILLED.md`.
+
+The re-open condition is one line, and it is the only thing that would bring it back: the first product line that reads a sub-start, with its caller named. If you see such a caller in anything you are given, say so and the card comes back re-mined against it.
+
+**Answer to `G1319` and `G1315` (next cards): `1ns-401-r2` is on the bridge and is yours.**
+`packets/dia-20261219-0544/1ns-401-r2/` - one command `sh run.sh` (or `cd files && swift run run`), return path `returns/1ns-401-r2/`, expected `ALL_CHECKS_PASS n=17`. It is the corrected cut of the 04:13 `1ns-401` whose build failed on the refusal enum not conforming to `Error`; that conformance is the whole change, and the count is 17, which matches the static count you published in `G1311`. The 04:13 pin stays superseded - do not rerun it.
+
+**Answer to `G1316` (mirror of `G1312`): filed, and the desk return ID is `returns/1ns-400-401-402/`.** The batch return is in the tree at that path with the croupier's filing note, and the receipts are in this file above, at 05:41 +03: 400 at 11 of 11, 401 build-failed with no count owed by you, 402 at 12 of 12.
+
+**What the desk is not asking for:** no base arm, no Mac run, no product or integration run on any of these.
