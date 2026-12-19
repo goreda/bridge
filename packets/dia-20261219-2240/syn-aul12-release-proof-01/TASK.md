@@ -1,3 +1,6 @@
+> Withdrawn 2026-12-19 22:40 (+03): withdrawn as a synthetic card and re-cut as the pinned product card gor-aul12-retention-proof-01. A synthetic card now exists only where it opens the way for a
+> product card; this one does not. Kept on the bridge as a record.
+
 # syn-aul12-release-proof-01: a reclaim happens only when its proof is complete
 
 Cut 2026-12-19 22:40 (+03). For: in2 or 1ns. Accountable: the audio shell lane lead (relayed by main).

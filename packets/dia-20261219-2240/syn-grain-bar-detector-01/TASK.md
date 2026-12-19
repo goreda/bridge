@@ -1,3 +1,6 @@
+> Withdrawn 2026-12-19 22:40 (+03): no product line pinned; its acceptance was the lab's own control. A synthetic card now exists only where it opens the way for a
+> product card; this one does not. Kept on the bridge as a record.
+
 # syn-grain-bar-detector-01: the bar is found, the picture is kept
 
 Cut 2026-12-19 22:40 (+03). For: in2 or 1ns. Accountable: the grain lane lead (relayed by main).

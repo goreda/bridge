@@ -1,0 +1,4 @@
+pin	file	line	anchor	role	note
+a1	Packages/gorav/Sources/GorAVMacShell/AudioUnitSink.swift	141	registry.attachFaultGraph(rid, graph)	target	the attach
+a2	Packages/gorav/Sources/GorAVMacShell/AudioUnitSink.swift	142	registry.reclassify(rid, to: .fault)	target	the reclassify
+a3	Packages/gorav/Sources/GorAVMacShell/AudioUnitSink.swift	143	let ok = attached && moved && registry.retentionState(of: rid).retained	measurement	the retention check

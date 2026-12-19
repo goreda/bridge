@@ -1,3 +1,6 @@
+> Withdrawn 2026-12-19 22:40 (+03): measured the harness's own cost, not the product frame path. A synthetic card now exists only where it opens the way for a
+> product card; this one does not. Kept on the bridge as a record.
+
 # syn-4k-frame-cost-01: what one 2160-class frame costs, from a frame source you can regenerate
 
 Cut 2026-12-19 22:40 (+03). For: in2 or 1ns. Accountable: the export lane lead (relayed by main).

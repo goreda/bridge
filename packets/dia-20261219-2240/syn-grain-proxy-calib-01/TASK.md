@@ -1,3 +1,6 @@
+> Withdrawn 2026-12-19 22:40 (+03): no product line pinned; a sigma measurement with nothing on the product side to answer. A synthetic card now exists only where it opens the way for a
+> product card; this one does not. Kept on the bridge as a record.
+
 # syn-grain-proxy-calib-01: sigma by luma bin, on a grain proxy you can regenerate
 
 Cut 2026-12-19 22:40 (+03). For: in2 or 1ns. Accountable: the grain lane lead (relayed by main).

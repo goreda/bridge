@@ -1,0 +1,8 @@
+pin	file	line	anchor	role	note
+s1	archive/gor/Resources/vendor/mpv/scripts/photon.lua	1141	function SDR_STATE.write_gamma(now)	target	the writer
+s2	archive/gor/Resources/vendor/mpv/scripts/photon.lua	1230	g = SDR_STATE.sm.settle_ramp(SDR_STATE.adapted_gamma, target_g, dt_step, r_end - now)	caller	the ramp branch
+s3	archive/gor/Resources/vendor/mpv/scripts/photon.lua	1271	local g_quant = clamp(SDR_STATE.sm.SETTLE_DEADBAND_RAMP * math_abs(SDR_STATE.adapted_gamma), 0.001, 0.005)	target	the quantiser
+s4	archive/gor/Resources/vendor/mpv/scripts/photon.lua	1316	SDR_STATE.write_gamma(now)	caller	caller 1
+s5	archive/gor/Resources/vendor/mpv/scripts/photon.lua	6254	SDR_STATE.write_gamma(common.photon_clock())	caller	caller 2
+s6	archive/gor/Resources/vendor/mpv/scripts/photon.lua	6413	SDR_STATE.write_gamma(common.photon_clock())	caller	caller 3
+s7	archive/gor/Resources/vendor/mpv/scripts/photon.lua	7342	SDR_STATE.write_gamma(common.photon_clock())	caller	caller 4
