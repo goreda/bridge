@@ -1231,3 +1231,14 @@ it, and no packet exists under that id.
 `returns/in2-186/EVIDENCE.md` (614 B) and `returns/in2-187/EVIDENCE.md` (557 B) are still the 11-line templates - no
 `toolchain:`, `result:` or `file:` line and no measured number. Under this record's rule a return with no run of its own is
 not a return, so these three cards have no return: they leave the desk when the three lines arrive filled, not before.
+
+## Re-cut 2026-12-19 04:06 +03: 226, 227 and 228 with their target files inside the packet
+
+The 2026-12-17 packets carried the card and its tests but not the file the tests exercise, so the solver had nothing to
+patch (H-0985). Same cards, same assertions, same return paths; the base file is now in the packet. Standing rule from
+this cut: a card is not cut until every patched file it needs is inside the packet, and a card whose solver reports a
+missing file is re-cut in the same round.
+
+| in2-226-r2 | `cut` | re-cut 2026-12-19 04:06, `packets/dia-20261219-0406/in2-226-r2/TASK.md`; adds `files/PhotonSharpRuntime.swift`, sha256 `0cd42dc18175eed329b2f4d1ee66e8ae9a20a136f8b15e18eba04f3949385e82` (absent from the 12-17 packet); no `returns/in2-226-r2` | 18 checks in `files/SHARPCMD-tests.swift`; the seat's run is the number | `Sources/GorAVPlaybackCore/PhotonSharpRuntime.swift` |
+| in2-227-r2 | `cut` | re-cut 2026-12-19 04:06, `packets/dia-20261219-0406/in2-227-r2/TASK.md`; adds `files/HUDStateModel.swift`, sha256 `64b50b1964797cb81f05c3ac3fe93d6db57e0980e2803e614708c23c99a97b8e` (absent from the 12-17 packet); no `returns/in2-227-r2` | 12 checks in `files/HUDGRAIN-tests.swift`; the seat's run is the number | `Sources/GorAVPlaybackCore/HUDStateModel.swift` |
+| in2-228-r2 | `cut` | re-cut 2026-12-19 04:06, `packets/dia-20261219-0406/in2-228-r2/TASK.md`; adds `files/PacketFeedMachine.swift`, sha256 `8537f0f8e7bc77aa3b6c6b1400f2ed503fb59ca61cca9a63808a90c02e006245` (absent from the 12-17 packet); no `returns/in2-228-r2` | 12 checks in `files/FEEDREFUSAL-tests.swift`; the seat's run is the number | `Sources/GorAVNativeProbeKit/PacketFeedMachine.swift` |
