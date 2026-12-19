@@ -1,0 +1,3 @@
+# rig — the proof rig
+
+Every gor diag package from the owner's Mac is turned into typed records (surface, input, observed value and unit, session, build, source line) kept in `corpus/records.jsonl`; `./rig feed <package>` grows the corpus one package at a time, `./rig run` replays scenario files (a surface plus the range we expect) against it and prints one line per scenario and the coverage table, and one rule holds everywhere: **the simulator speaks from recorded observations; it is not Apple's behaviour** — a surface with no record is reported as no coverage, never as green, and no value is ever guessed.
