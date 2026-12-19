@@ -1,0 +1,1092 @@
+kind	name	file	line	value_type	decision	reason	citation
+command	ab-loop	Sources/gor/UI/MenuActions.swift	255	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	add	Resources/vendor/mpv/input.conf	2	input.conf tokens	NOT_ROUTED	NAME_NOT_ROUTED	
+command	add	Resources/vendor/mpv/input.conf	3	input.conf tokens	NOT_ROUTED	NAME_NOT_ROUTED	
+command	add	Resources/vendor/mpv/input.conf	31	input.conf tokens	NOT_ROUTED	NAME_NOT_ROUTED	
+command	add	Resources/vendor/mpv/input.conf	32	input.conf tokens	NOT_ROUTED	NAME_NOT_ROUTED	
+command	add	Sources/gor/Player/PPController.swift	4270	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	add	Sources/gor/UI/MenuActions.swift	1930	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	add	Sources/gor/UI/MenuActions.swift	1935	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	add	Sources/gor/UI/MenuActions.swift	245	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	add	Sources/gor/UI/MenuActions.swift	246	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	add	Sources/gor/UI/MenuActions.swift	288	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	add	Sources/gor/UI/MenuActions.swift	289	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	add	Sources/gor/UI/MenuActions.swift	446	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	add	Sources/gor/UI/MenuActions.swift	447	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	add	Sources/gor/UI/MenuActions.swift	448	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	add	Sources/gor/UI/MenuActions.swift	449	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	add	Sources/gor/UI/MenuActions.swift	450	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	add	Sources/gor/UI/MenuActions.swift	451	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	add	Sources/gor/UI/MenuActions.swift	452	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	add	Sources/gor/UI/MenuActions.swift	453	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	add	Sources/gor/UI/MenuActions.swift	473	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	add	Sources/gor/UI/MenuActions.swift	474	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	af	Sources/gor/UI/MenuActions.swift	1967	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	af	Sources/gor/UI/MenuActions.swift	1972	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	af	Sources/gor/UI/MenuActions.swift	1980	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	af	Sources/gor/UI/MenuActions.swift	1982	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	audio-reload	Sources/gor/App/AppDelegate.swift	1666	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	audio-reload	Sources/gor/App/AppDelegate.swift	1851	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	change-list	Resources/vendor/mpv/scripts/photon-common.lua	226	lua-commandv	NOT_ROUTED	NAME_NOT_ROUTED	
+command	change-list	Resources/vendor/mpv/scripts/photon-grain.lua	1107	lua-command_native_async	NOT_ROUTED	NAME_NOT_ROUTED	
+command	change-list	Resources/vendor/mpv/scripts/photon-grain.lua	1308	lua-commandv	NOT_ROUTED	NAME_NOT_ROUTED	
+command	change-list	Resources/vendor/mpv/scripts/photon-grain.lua	1310	lua-commandv	NOT_ROUTED	NAME_NOT_ROUTED	
+command	change-list	Resources/vendor/mpv/scripts/photon-grain.lua	1311	lua-commandv	NOT_ROUTED	NAME_NOT_ROUTED	
+command	change-list	Resources/vendor/mpv/scripts/photon-grain.lua	1348	lua-commandv	NOT_ROUTED	NAME_NOT_ROUTED	
+command	change-list	Resources/vendor/mpv/scripts/photon-shader-recovery.lua	53	lua-commandv	NOT_ROUTED	NAME_NOT_ROUTED	
+command	change-list	Resources/vendor/mpv/scripts/photon-shader-recovery.lua	55	lua-commandv	NOT_ROUTED	NAME_NOT_ROUTED	
+command	change-list	Resources/vendor/mpv/scripts/photon-shader-recovery.lua	56	lua-commandv	NOT_ROUTED	NAME_NOT_ROUTED	
+command	change-list	Resources/vendor/mpv/scripts/photon-sharp.lua	966	lua-commandv	NOT_ROUTED	NAME_NOT_ROUTED	
+command	change-list	Resources/vendor/mpv/scripts/photon-sharp.lua	968	lua-commandv	NOT_ROUTED	NAME_NOT_ROUTED	
+command	change-list	Resources/vendor/mpv/scripts/photon-sharp.lua	969	lua-commandv	NOT_ROUTED	NAME_NOT_ROUTED	
+command	change-list	Resources/vendor/mpv/scripts/photon-sharp.lua	996	lua-commandv	NOT_ROUTED	NAME_NOT_ROUTED	
+command	change-list	Resources/vendor/mpv/scripts/vr180-look.lua	682	lua-commandv	NOT_ROUTED	NAME_NOT_ROUTED	
+command	cycle	Sources/gor/Camera/BlinkCommandRoute.swift	20	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	cycle	Sources/gor/Engine/MPVCommand.swift	167	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	cycle	Sources/gor/Player/Input.swift	398	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	cycle	Sources/gor/Player/PPController.swift	4667	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	cycle	Sources/gor/Player/PPController.swift	4859	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	cycle	Sources/gor/UI/MenuActions.swift	239	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	cycle	Sources/gor/UI/MenuActions.swift	261	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	cycle	Sources/gor/UI/MenuActions.swift	262	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	cycle	Sources/gor/UI/MenuActions.swift	443	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	cycle	Sources/gor/UI/MenuActions.swift	444	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	cycle	Sources/gor/UI/MenuActions.swift	475	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	cycle	Sources/gor/UI/MenuActions.swift	476	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	cycle	Sources/gor/UI/MenuActions.swift	477	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	cycle	Sources/gor/UI/MenuActions.swift	484	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	cycle	Sources/gor/UI/MenuActions.swift	485	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	cycle	Sources/gor/UI/MenuActions.swift	486	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	cycle-values	Sources/gor/UI/MenuActions.swift	254	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	cycle-values	Sources/gor/UI/MenuActions.swift	298	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	cycle-values	Sources/gor/UI/MenuActions.swift	299	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	cycle-values	Sources/gor/UI/MenuActions.swift	445	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	escape-ass	Resources/vendor/mpv/scripts/gor_stats.lua	163	lua-command_native	NOT_ROUTED	NAME_NOT_ROUTED	
+command	expand-path	Resources/vendor/mpv/scripts/photon-grain.lua	193	lua-command_native	NOT_ROUTED	NAME_NOT_ROUTED	
+command	expand-path	Resources/vendor/mpv/scripts/photon-grain.lua	206	lua-command_native	NOT_ROUTED	NAME_NOT_ROUTED	
+command	expand-path	Resources/vendor/mpv/scripts/photon-shader-recovery.lua	12	lua-command_native	NOT_ROUTED	NAME_NOT_ROUTED	
+command	expand-path	Resources/vendor/mpv/scripts/photon.lua	1110	lua-command_native	NOT_ROUTED	NAME_NOT_ROUTED	
+command	expand-path	Resources/vendor/mpv/scripts/photon.lua	1114	lua-command_native	NOT_ROUTED	NAME_NOT_ROUTED	
+command	expand-path	Resources/vendor/mpv/scripts/photon.lua	3131	lua-command_native	NOT_ROUTED	NAME_NOT_ROUTED	
+command	expand-path	Resources/vendor/mpv/scripts/photon.lua	3173	lua-command_native	NOT_ROUTED	NAME_NOT_ROUTED	
+command	flush-status-line	Resources/vendor/mpv/scripts/gor_stats.lua	1811	lua-command	NOT_ROUTED	NAME_NOT_ROUTED	
+command	frame-back-step	Sources/gor/UI/MenuActions.swift	248	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	frame-step	Sources/gor/UI/MenuActions.swift	247	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	get_property	Sources/gor/App/AppDelegate.swift	2614	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	get_property	Sources/gor/Picture/CropDetector.swift	1060	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	get_property	Sources/gor/Picture/CropDetector.swift	193	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	get_property	Sources/gor/Picture/CropDetector.swift	208	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	get_property	Sources/gor/Picture/CropDetector.swift	423	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	get_property	Sources/gor/Picture/CropDetector.swift	425	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	get_property	Sources/gor/Picture/CropDetector.swift	427	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	get_property	Sources/gor/Picture/CropDetector.swift	457	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	get_property	Sources/gor/Picture/CropDetector.swift	610	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	get_property	Sources/gor/Picture/CropDetector.swift	643	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	get_property	Sources/gor/Picture/CropDetector.swift	970	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	get_property	Sources/gor/Picture/Viewport.swift	561	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	get_property	Sources/gor/Picture/Viewport.swift	565	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	get_property	Sources/gor/Picture/Viewport.swift	568	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	get_property	Sources/gor/Picture/Viewport.swift	609	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	get_property	Sources/gor/Player/PPController.swift	1275	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	get_property	Sources/gor/Player/PPController.swift	1966	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	get_property	Sources/gor/Player/PPController.swift	2160	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	get_property	Sources/gor/Player/PPController.swift	2340	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	get_property	Sources/gor/Player/PPController.swift	408	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	get_property	Sources/gor/Player/PPController.swift	426	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	get_property	Sources/gor/Player/PPController.swift	4271	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	get_property	Sources/gor/Player/PPController.swift	4368	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	get_property	Sources/gor/Player/PPController.swift	4373	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	get_property	Sources/gor/Player/PPController.swift	4374	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	get_property	Sources/gor/Player/PPController.swift	4375	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	get_property	Sources/gor/Player/PPController.swift	4386	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	get_property	Sources/gor/Player/PPController.swift	4470	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	get_property	Sources/gor/Player/PPController.swift	4747	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	get_property	Sources/gor/Player/PPController.swift	5090	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	get_property	Sources/gor/Player/PPController.swift	5123	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	get_property	Sources/gor/Player/PPController.swift	790	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	get_property	Sources/gor/Player/PPControllerMenuQueries.swift	26	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	get_property	Sources/gor/Player/PPControllerMenuQueries.swift	38	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	get_property	Sources/gor/Player/PPControllerMenuQueries.swift	39	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	get_property	Sources/gor/Player/PPControllerMenuQueries.swift	79	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	get_property	Sources/gor/Stereo/Source.swift	1816	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	keybind	Sources/gor/App/AppDelegate.swift	1627	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	keypress	Sources/gor/Player/Input.swift	131	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	keypress	Sources/gor/Player/Input.swift	404	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	keypress	Sources/gor/UI/MenuActions.swift	504	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	loadfile	Resources/vendor/mpv/scripts/autoload.lua	191	lua-commandv	NOT_ROUTED	NAME_NOT_ROUTED	
+command	loadfile	Resources/vendor/mpv/scripts/autoload.lua	399	lua-commandv	NOT_ROUTED	NAME_NOT_ROUTED	
+command	loadfile	Resources/vendor/mpv/scripts/autoload.lua	408	lua-commandv	NOT_ROUTED	NAME_NOT_ROUTED	
+command	loadfile	Sources/gor/Engine/MPVCommand.swift	130	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	loadfile	Sources/gor/Engine/MPVCommand.swift	159	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	loadfile	Sources/gor/Player/Input.swift	643	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	loadfile	Sources/gor/Player/PPController.swift	4661	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	loadfile	Sources/gor/UI/MenuActions.swift	925	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	multiply	Sources/gor/UI/MenuActions.swift	249	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	multiply	Sources/gor/UI/MenuActions.swift	250	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	multiply	Sources/gor/UI/MenuActions.swift	251	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	multiply	Sources/gor/UI/MenuActions.swift	252	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	observe_property	Sources/gor/Player/PPController.swift	1571	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	observe_property	Sources/gor/Player/PPController.swift	1572	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	playlist-move	Resources/vendor/mpv/scripts/autoload.lua	192	lua-commandv	NOT_ROUTED	NAME_NOT_ROUTED	
+command	playlist-move	Resources/vendor/mpv/scripts/autoload.lua	410	lua-commandv	NOT_ROUTED	NAME_NOT_ROUTED	
+command	playlist-next	Sources/gor/UI/MenuActions.swift	256	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	playlist-play-index	Sources/gor/UI/MenuActions.swift	225	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	playlist-prev	Sources/gor/UI/MenuActions.swift	257	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	quit	Resources/vendor/mpv/scripts/gor_stats.lua	1812	lua-command	NOT_ROUTED	NAME_NOT_ROUTED	
+command	quit	Sources/gor/Engine/MPVCommand.swift	372	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	quit-watch-later	Sources/gor/UI/MenuActions.swift	227	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	screenshot	Sources/gor/UI/MenuActions.swift	440	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	screenshot	Sources/gor/UI/MenuActions.swift	441	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	screenshot	Sources/gor/UI/MenuActions.swift	442	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	screenshot-raw	Resources/vendor/mpv/scripts/photon.lua	230	lua-command_native_async	NOT_ROUTED	NAME_NOT_ROUTED	
+command	screenshot-raw	Resources/vendor/mpv/scripts/photon.lua	309	lua-command_native_async	NOT_ROUTED	NAME_NOT_ROUTED	
+command	screenshot-raw	Resources/vendor/mpv/scripts/photon.lua	335	lua-command_native	NOT_ROUTED	NAME_NOT_ROUTED	
+command	screenshot-to-file	Sources/gor/Engine/MPVCommand.swift	296	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	screenshot-to-file	Sources/gor/Picture/CropDetector.swift	439	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	screenshot-to-file	Sources/gor/Picture/CropDetector.swift	844	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	screenshot-to-file	Sources/gor/Picture/CropDetector.swift	993	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	screenshot-to-file	Sources/gor/Stereo/Control.swift	918	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-binding	Resources/vendor/mpv/input.conf	44	input.conf tokens	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-binding	Sources/gor/UI/MenuActions.swift	511	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-binding	Sources/gor/UI/MenuActions.swift	535	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-binding	Sources/gor/UI/MenuActions.swift	536	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-binding	Sources/gor/UI/MenuActions.swift	537	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-binding	Sources/gor/UI/MenuActions.swift	538	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-binding	Sources/gor/UI/MenuActions.swift	539	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-binding	Sources/gor/UI/MenuActions.swift	540	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message	Resources/vendor/mpv/scripts/photon-chrome.lua	459	lua-commandv	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message	Resources/vendor/mpv/scripts/photon-chrome.lua	466	lua-commandv	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message	Resources/vendor/mpv/scripts/photon-chrome.lua	496	lua-commandv	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message	Resources/vendor/mpv/scripts/photon-chrome.lua	691	lua-commandv	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message	Resources/vendor/mpv/scripts/photon-chrome.lua	698	lua-commandv	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message	Resources/vendor/mpv/scripts/photon-grain.lua	1014	lua-commandv	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message	Resources/vendor/mpv/scripts/photon-grain.lua	1367	lua-commandv	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message	Resources/vendor/mpv/scripts/photon-grain.lua	1897	lua-commandv	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message	Resources/vendor/mpv/scripts/photon-negativ.lua	1068	lua-commandv	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message	Resources/vendor/mpv/scripts/photon-sharp.lua	1126	lua-commandv	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message	Resources/vendor/mpv/scripts/photon.lua	1275	lua-commandv	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message	Resources/vendor/mpv/scripts/photon.lua	1283	lua-commandv	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message	Resources/vendor/mpv/scripts/photon.lua	1454	lua-commandv	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message	Resources/vendor/mpv/scripts/photon.lua	3200	lua-commandv	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message	Resources/vendor/mpv/scripts/photon.lua	3234	lua-commandv	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message	Resources/vendor/mpv/scripts/photon.lua	3240	lua-commandv	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message	Resources/vendor/mpv/scripts/photon.lua	3294	lua-commandv	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message	Resources/vendor/mpv/scripts/photon.lua	3385	lua-commandv	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message	Resources/vendor/mpv/scripts/photon.lua	3989	lua-commandv	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message	Resources/vendor/mpv/scripts/photon.lua	4058	lua-commandv	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message	Resources/vendor/mpv/scripts/photon.lua	4963	lua-commandv	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message	Resources/vendor/mpv/scripts/photon.lua	5022	lua-commandv	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message	Resources/vendor/mpv/scripts/photon.lua	5026	lua-commandv	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message	Resources/vendor/mpv/scripts/photon.lua	5029	lua-commandv	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message	Resources/vendor/mpv/scripts/photon.lua	5031	lua-commandv	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message	Resources/vendor/mpv/scripts/photon.lua	5305	lua-commandv	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message	Resources/vendor/mpv/scripts/photon.lua	5306	lua-commandv	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message	Resources/vendor/mpv/scripts/photon.lua	5324	lua-commandv	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message	Resources/vendor/mpv/scripts/photon.lua	5325	lua-commandv	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message	Resources/vendor/mpv/scripts/photon.lua	5460	lua-commandv	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message	Resources/vendor/mpv/scripts/photon.lua	5480	lua-commandv	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message	Resources/vendor/mpv/scripts/photon.lua	5481	lua-commandv	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Resources/vendor/mpv/input.conf	10	input.conf tokens	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Resources/vendor/mpv/input.conf	12	input.conf tokens	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Resources/vendor/mpv/input.conf	13	input.conf tokens	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Resources/vendor/mpv/input.conf	15	input.conf tokens	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Resources/vendor/mpv/input.conf	19	input.conf tokens	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Resources/vendor/mpv/input.conf	20	input.conf tokens	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Resources/vendor/mpv/input.conf	25	input.conf tokens	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Resources/vendor/mpv/input.conf	26	input.conf tokens	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Resources/vendor/mpv/input.conf	27	input.conf tokens	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Resources/vendor/mpv/input.conf	28	input.conf tokens	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Resources/vendor/mpv/input.conf	29	input.conf tokens	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Resources/vendor/mpv/input.conf	34	input.conf tokens	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Resources/vendor/mpv/input.conf	35	input.conf tokens	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Resources/vendor/mpv/input.conf	36	input.conf tokens	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Resources/vendor/mpv/input.conf	37	input.conf tokens	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Resources/vendor/mpv/input.conf	38	input.conf tokens	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Resources/vendor/mpv/input.conf	39	input.conf tokens	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Resources/vendor/mpv/input.conf	41	input.conf tokens	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Resources/vendor/mpv/input.conf	42	input.conf tokens	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Resources/vendor/mpv/input.conf	7	input.conf tokens	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Resources/vendor/mpv/input.conf	9	input.conf tokens	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Resources/vendor/mpv/scripts/gor-fit.lua	573	lua-commandv	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Resources/vendor/mpv/scripts/photon.lua	5360	lua-commandv	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Resources/vendor/mpv/scripts/photon.lua	5380	lua-commandv	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/App/AppDelegate.swift	3935	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/Camera/BlinkCommandRoute.swift	14	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/Camera/BlinkCommandRoute.swift	23	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/Engine/MPVCommand.swift	110	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/Engine/MPVCommand.swift	128	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/Engine/MPVCommand.swift	129	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/Engine/MPVCommand.swift	163	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/Engine/MPVCommand.swift	164	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/Engine/MPVCommand.swift	168	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/Engine/MPVCommand.swift	286	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/Engine/MPVCommand.swift	287	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/Engine/MPVCommand.swift	292	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/Engine/MPVCommand.swift	52	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/Engine/MPVCommand.swift	66	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/Engine/MPVCommand.swift	820	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/Player/Input.swift	256	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/Player/PPController.swift	1347	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/Player/PPController.swift	1348	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/Player/PPController.swift	1405	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/Player/PPController.swift	1406	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/Player/PPController.swift	1492	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/Player/PPController.swift	1989	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/Player/PPController.swift	1991	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/Player/PPController.swift	2644	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/Player/PPController.swift	3026	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/Player/PPController.swift	3095	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/Player/PPController.swift	3196	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/Player/PPController.swift	424	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/Player/PPController.swift	4429	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/Player/PPController.swift	4437	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/Player/PPController.swift	4526	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/Player/PPController.swift	4657	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/Stereo/Control.swift	1896	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/Stereo/LookToolsRoute.swift	123	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/Stereo/LookToolsRoute.swift	48	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/Stereo/LookToolsRoute.swift	54	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/Stereo/LookToolsRoute.swift	55	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/Stereo/LookToolsRoute.swift	56	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/Stereo/LookToolsRoute.swift	59	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/Stereo/LookToolsRoute.swift	66	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/Stereo/VR180Controller.swift	312	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/Stereo/VR180Controller.swift	324	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/Stereo/VR180Controller.swift	328	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/Stereo/VR180Controller.swift	330	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/Stereo/VR180Controller.swift	336	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/Stereo/VR180Controller.swift	343	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/Stereo/VR180Controller.swift	385	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/Stereo/VR180Controller.swift	390	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/Stereo/VR180Controller.swift	466	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/Stereo/VR180Controller.swift	469	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/Stereo/VR180Controller.swift	478	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/Stereo/VR180Controller.swift	512	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/Stereo/VR180Controller.swift	766	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/Stereo/VR180Controller.swift	796	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/UI/MenuActions.swift	264	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/UI/MenuActions.swift	265	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/UI/MenuActions.swift	273	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/UI/MenuActions.swift	284	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/UI/MenuActions.swift	285	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/UI/MenuActions.swift	286	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/UI/MenuActions.swift	287	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/UI/MenuActions.swift	503	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/UI/MenuActions.swift	505	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/UI/MenuActions.swift	506	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/UI/MenuActions.swift	507	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/UI/MenuActions.swift	508	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/UI/MenuActions.swift	509	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/UI/MenuActions.swift	510	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	script-message-to	Sources/gor/UI/MenuActions.swift	865	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	seek	Resources/vendor/mpv/input.conf	4	input.conf tokens	NOT_ROUTED	NAME_NOT_ROUTED	
+command	seek	Resources/vendor/mpv/input.conf	5	input.conf tokens	NOT_ROUTED	NAME_NOT_ROUTED	
+command	seek	Sources/gor/Camera/BlinkCommandRoute.swift	18	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	seek	Sources/gor/Engine/MPVCommand.swift	117	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	seek	Sources/gor/Picture/CropDetector.swift	839	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	seek	Sources/gor/Player/PPController.swift	4669	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	seek	Sources/gor/Player/PPController.swift	4673	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	seek	Sources/gor/UI/MenuActions.swift	240	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	seek	Sources/gor/UI/MenuActions.swift	241	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	seek	Sources/gor/UI/MenuActions.swift	242	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	seek	Sources/gor/UI/MenuActions.swift	243	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	seek	Sources/gor/UI/MenuActions.swift	244	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set	Sources/gor/App/AppDelegate.swift	1850	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set	Sources/gor/App/AppDelegate.swift	1855	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set	Sources/gor/App/AppDelegate.swift	3908	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set	Sources/gor/App/AppDelegate.swift	3909	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set	Sources/gor/App/AppDelegate.swift	3910	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set	Sources/gor/App/AppDelegate.swift	3911	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set	Sources/gor/App/AppDelegate.swift	3912	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set	Sources/gor/App/AppDelegate.swift	3913	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set	Sources/gor/App/AppDelegate.swift	3914	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set	Sources/gor/App/AppDelegate.swift	3915	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set	Sources/gor/App/AppDelegate.swift	3916	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set	Sources/gor/App/AppDelegate.swift	3917	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set	Sources/gor/App/AppDelegate.swift	3918	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set	Sources/gor/App/AppDelegate.swift	3919	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set	Sources/gor/App/AppDelegate.swift	3936	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set	Sources/gor/App/AppDelegate.swift	3937	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set	Sources/gor/App/AppDelegate.swift	3938	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set	Sources/gor/App/AppDelegate.swift	3939	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set	Sources/gor/App/AppDelegate.swift	3940	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set	Sources/gor/App/AppDelegate.swift	3941	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set	Sources/gor/App/AppDelegate.swift	3942	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set	Sources/gor/App/AppDelegate.swift	3943	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set	Sources/gor/App/AppDelegate.swift	3944	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set	Sources/gor/App/AppDelegate.swift	3945	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set	Sources/gor/App/AppDelegate.swift	3946	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set	Sources/gor/App/AppDelegate.swift	3947	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set	Sources/gor/App/AppDelegate.swift	3948	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set	Sources/gor/App/AppDelegate.swift	3949	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set	Sources/gor/App/AppDelegate.swift	3950	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set	Sources/gor/App/AppDelegate.swift	3951	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set	Sources/gor/App/AppDelegate.swift	3952	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set	Sources/gor/Engine/MPVCommand.swift	118	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set	Sources/gor/Engine/MPVCommand.swift	141	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set	Sources/gor/Engine/MPVCommand.swift	142	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set	Sources/gor/Engine/MPVCommand.swift	143	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set	Sources/gor/Engine/MPVCommand.swift	147	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set	Sources/gor/Engine/MPVCommand.swift	148	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set	Sources/gor/Engine/MPVCommand.swift	149	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set	Sources/gor/Engine/MPVCommand.swift	53	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set	Sources/gor/Player/PPController.swift	155	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set	Sources/gor/Player/PPController.swift	226	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set	Sources/gor/Player/PPController.swift	3025	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set	Sources/gor/Stereo/VR180Controller.swift	480	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set	Sources/gor/Stereo/VR180Controller.swift	485	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set	Sources/gor/UI/MenuActions.swift	253	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set	Sources/gor/UI/MenuActions.swift	334	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/App/AppDelegate.swift	107	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/App/AppDelegate.swift	2230	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/App/AppDelegate.swift	2425	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/App/AppDelegate.swift	2454	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/App/AppDelegate.swift	2633	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/App/AppDelegate.swift	2649	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/App/AppDelegate.swift	3064	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/App/AppDelegate.swift	3076	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/App/AppDelegate.swift	3077	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/App/AppDelegate.swift	3080	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/App/AppDelegate.swift	3566	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/App/AppDelegate.swift	3579	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/App/AppDelegate.swift	3594	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/Engine/MPVCommand.swift	113	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/Engine/MPVCommand.swift	114	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/Engine/MPVCommand.swift	165	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/Engine/MPVCommand.swift	166	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/Engine/MPVCommand.swift	64	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/Engine/MPVCommand.swift	66	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/Media/TransferTicketContext.swift	42	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/Player/PPController.swift	1346	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/Player/PPController.swift	1354	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/Player/PPController.swift	1364	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/Player/PPController.swift	1375	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/Player/PPController.swift	1497	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/Player/PPController.swift	1502	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/Player/PPController.swift	1851	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/Player/PPController.swift	1852	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/Player/PPController.swift	1853	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/Player/PPController.swift	1854	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/Player/PPController.swift	1855	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/Player/PPController.swift	1856	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/Player/PPController.swift	1857	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/Player/PPController.swift	1858	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/Player/PPController.swift	1863	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/Player/PPController.swift	2633	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/Player/PPController.swift	2827	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/Player/PPController.swift	2828	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/Player/PPController.swift	2901	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/Player/PPController.swift	4270	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/Player/PPController.swift	4431	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/Player/PPController.swift	4456	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/Player/PPController.swift	4477	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/Player/PPController.swift	4660	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/Player/PPController.swift	4817	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/Player/PPController.swift	974	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/Player/PPControllerMenuQueries.swift	26	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/Stereo/LookToolsRoute.swift	116	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/Stereo/VR180Controller.swift	281	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/Stereo/VR180Controller.swift	282	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/Stereo/VR180Controller.swift	362	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/UI/MenuActions.swift	1264	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/UI/MenuActions.swift	1266	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/UI/MenuActions.swift	1270	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/UI/MenuActions.swift	1287	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/UI/MenuActions.swift	1292	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/UI/MenuActions.swift	1293	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/UI/MenuActions.swift	1294	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/UI/MenuActions.swift	1295	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/UI/MenuActions.swift	1296	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/UI/MenuActions.swift	1297	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/UI/MenuActions.swift	1298	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/UI/MenuActions.swift	1299	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/UI/MenuActions.swift	1300	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/UI/MenuActions.swift	1301	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/UI/MenuActions.swift	1302	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/UI/MenuActions.swift	1304	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/UI/MenuActions.swift	1305	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/UI/MenuActions.swift	1306	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/UI/MenuActions.swift	1380	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/UI/MenuActions.swift	1605	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/UI/MenuActions.swift	1608	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/UI/MenuActions.swift	1609	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/UI/MenuActions.swift	1929	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/UI/MenuActions.swift	1940	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/UI/MenuActions.swift	1941	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/UI/MenuActions.swift	1949	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/UI/MenuActions.swift	1960	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/UI/MenuActions.swift	275	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/UI/MenuActions.swift	276	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/UI/MenuActions.swift	277	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/UI/MenuActions.swift	278	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/UI/MenuActions.swift	300	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/UI/MenuActions.swift	457	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/UI/MenuActions.swift	458	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/UI/MenuActions.swift	459	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/UI/MenuActions.swift	460	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/UI/SpineUI.swift	1279	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/UI/SpineUI.swift	1493	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/UI/SpineUI.swift	1876	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/UI/SpineUI.swift	1880	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	set_property	Sources/gor/UI/SpineUI.swift	1881	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	show-text	Sources/gor/Player/PPController.swift	3696	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	show-text	Sources/gor/Stereo/Control.swift	1932	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	show-text	Sources/gor/Stereo/Control.swift	773	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	show-text	Sources/gor/Stereo/Control.swift	780	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	show-text	Sources/gor/Stereo/Render.swift	404	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	show-text	Sources/gor/Stereo/VR180Controller.swift	528	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	show-text	Sources/gor/UI/MenuActions.swift	2143	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	stop	Resources/vendor/mpv/scripts/block_fonts.lua	21	lua-commandv	NOT_ROUTED	NAME_NOT_ROUTED	
+command	stop	Sources/gor/Engine/MPVCommand.swift	140	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	stop	Sources/gor/Engine/MPVCommand.swift	146	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	stop	Sources/gor/Player/PPController.swift	4805	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	stop	Sources/gor/UI/MenuActions.swift	226	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	sub-add	Sources/gor/Engine/MPVCommand.swift	158	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	sub-add	Sources/gor/Player/Input.swift	624	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	sub-add	Sources/gor/Player/PPController.swift	4864	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	sub-add	Sources/gor/UI/MenuActions.swift	1032	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	subprocess	Resources/vendor/mpv/scripts/clip.lua	1044	native command map	NOT_ROUTED	NAME_NOT_ROUTED	
+command	subprocess	Resources/vendor/mpv/scripts/clip.lua	1046	native command map	NOT_ROUTED	NAME_NOT_ROUTED	
+command	subprocess	Resources/vendor/mpv/scripts/clip.lua	1129	native command map	NOT_ROUTED	NAME_NOT_ROUTED	
+command	subprocess	Resources/vendor/mpv/scripts/clip.lua	1416	native command map	NOT_ROUTED	NAME_NOT_ROUTED	
+command	subprocess	Resources/vendor/mpv/scripts/clip.lua	1417	native command map	NOT_ROUTED	NAME_NOT_ROUTED	
+command	subprocess	Resources/vendor/mpv/scripts/clip.lua	1505	native command map	NOT_ROUTED	NAME_NOT_ROUTED	
+command	subprocess	Resources/vendor/mpv/scripts/clip.lua	1507	native command map	NOT_ROUTED	NAME_NOT_ROUTED	
+command	subprocess	Resources/vendor/mpv/scripts/clip.lua	1509	native command map	NOT_ROUTED	NAME_NOT_ROUTED	
+command	subprocess	Resources/vendor/mpv/scripts/clip.lua	278	native command map	NOT_ROUTED	NAME_NOT_ROUTED	
+command	subprocess	Resources/vendor/mpv/scripts/clip.lua	282	native command map	NOT_ROUTED	NAME_NOT_ROUTED	
+command	subprocess	Resources/vendor/mpv/scripts/clip.lua	421	native command map	NOT_ROUTED	NAME_NOT_ROUTED	
+command	subprocess	Resources/vendor/mpv/scripts/clip.lua	423	native command map	NOT_ROUTED	NAME_NOT_ROUTED	
+command	subprocess	Resources/vendor/mpv/scripts/clip.lua	757	native command map	NOT_ROUTED	NAME_NOT_ROUTED	
+command	subprocess	Resources/vendor/mpv/scripts/clip.lua	979	native command map	NOT_ROUTED	NAME_NOT_ROUTED	
+command	subprocess	Resources/vendor/mpv/scripts/clip.lua	984	native command map	NOT_ROUTED	NAME_NOT_ROUTED	
+command	subprocess	Resources/vendor/mpv/scripts/photon-shader-recovery.lua	14	native command map	NOT_ROUTED	NAME_NOT_ROUTED	
+command	subprocess	Resources/vendor/mpv/scripts/photon-shader-recovery.lua	27	native command map	NOT_ROUTED	NAME_NOT_ROUTED	
+command	subprocess	Resources/vendor/mpv/scripts/photon.lua	1338	native command map	NOT_ROUTED	NAME_NOT_ROUTED	
+command	subprocess	Resources/vendor/mpv/scripts/photon.lua	1367	native command map	NOT_ROUTED	NAME_NOT_ROUTED	
+command	subprocess	Resources/vendor/mpv/scripts/photon.lua	3133	native command map	NOT_ROUTED	NAME_NOT_ROUTED	
+command	subprocess	Resources/vendor/mpv/scripts/photon.lua	3812	native command map	NOT_ROUTED	NAME_NOT_ROUTED	
+command	subprocess	Resources/vendor/mpv/scripts/photon.lua	4668	native command map	NOT_ROUTED	NAME_NOT_ROUTED	
+command	subprocess	Resources/vendor/mpv/scripts/photon.lua	4776	native command map	NOT_ROUTED	NAME_NOT_ROUTED	
+command	subprocess	Resources/vendor/mpv/scripts/photon.lua	5508	native command map	NOT_ROUTED	NAME_NOT_ROUTED	
+command	subprocess	Resources/vendor/mpv/scripts/photon.lua	5565	native command map	NOT_ROUTED	NAME_NOT_ROUTED	
+command	subprocess	Resources/vendor/mpv/scripts/photon.lua	5612	native command map	NOT_ROUTED	NAME_NOT_ROUTED	
+command	subprocess	Resources/vendor/mpv/scripts/vr180-look.lua	2447	native command map	NOT_ROUTED	NAME_NOT_ROUTED	
+command	unobserve_property	Sources/gor/Engine/MPVCommand.swift	837	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	vf	Resources/vendor/mpv/scripts/photon.lua	4430	lua-commandv	NOT_ROUTED	NAME_NOT_ROUTED	
+command	vf	Sources/gor/Picture/Viewport.swift	555	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command	vf	Sources/gor/Picture/Viewport.swift	558	command-array	NOT_ROUTED	NAME_NOT_ROUTED	
+command-dynamic	local filters_res = mp.command_native({	Resources/vendor/mpv/scripts/clip.lua	756	dynamic/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+command-dynamic	mp.command_native({	Resources/vendor/mpv/scripts/clip.lua	978	dynamic/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+command-dynamic	mp.command_native({	Resources/vendor/mpv/scripts/clip.lua	983	dynamic/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+command-dynamic	mp.command_native_async({	Resources/vendor/mpv/scripts/clip.lua	277	dynamic/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+command-dynamic	mp.command_native_async({	Resources/vendor/mpv/scripts/clip.lua	281	dynamic/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+command-dynamic	mp.command_native_async({	Resources/vendor/mpv/scripts/photon.lua	1366	dynamic/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+command-dynamic	mp.command_native_async({	Resources/vendor/mpv/scripts/photon.lua	3811	dynamic/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+command-dynamic	mp.command_native_async({	Resources/vendor/mpv/scripts/photon.lua	4667	dynamic/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+command-dynamic	mp.command_native_async({	Resources/vendor/mpv/scripts/photon.lua	4775	dynamic/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+command-dynamic	mp.command_native_async({	Resources/vendor/mpv/scripts/photon.lua	5507	dynamic/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+command-dynamic	mp.command_native_async({	Resources/vendor/mpv/scripts/photon.lua	5564	dynamic/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+command-dynamic	mp.command_native_async({	Resources/vendor/mpv/scripts/photon.lua	5611	dynamic/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	ao-mute	Resources/vendor/mpv/scripts/gor_stats.lua	1099	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	audio-delay	Resources/vendor/mpv/scripts/gor_stats.lua	1103	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	audio-device	Sources/gor/Player/PPControllerMenuQueries.swift	38	mpv-native/unresolved	TYPED	ROUTED_SITE_MATCH	Sources/gor/Player/PPControllerMenuQueries.swift:38
+property-get	audio-device-list	Sources/gor/Player/PPControllerMenuQueries.swift	39	mpv-native/unresolved	TYPED	ROUTED_SITE_MATCH	Sources/gor/Player/PPControllerMenuQueries.swift:39
+property-get	audio-out-params	Resources/vendor/mpv/scripts/gor_stats.lua	1073	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	audio-params	Resources/vendor/mpv/scripts/gor_stats.lua	1071	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	auto-window-resize	Resources/vendor/mpv/scripts/gor-fit.lua	260	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	chapter	Resources/vendor/mpv/scripts/gor_stats.lua	713	number	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	config-dir	Resources/vendor/mpv/scripts/photon-common.lua	164	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	config-dir	Resources/vendor/mpv/scripts/photon.lua	745	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	config-dir	Resources/vendor/mpv/scripts/vr180-look.lua	178	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	config-dir	Resources/vendor/mpv/scripts/vr180-look.lua	434	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	container-fps	Resources/vendor/mpv/scripts/photon.lua	4028	number	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	container-fps	Sources/gor/Player/PPController.swift	1966	mpv-native/unresolved	TYPED	ROUTED_SITE_MATCH	Sources/gor/Player/PPController.swift:1966
+property-get	cscale	Resources/vendor/mpv/scripts/photon.lua	263	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	current-edition	Resources/vendor/mpv/scripts/gor_stats.lua	703	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	current-gpu-context	Resources/vendor/mpv/scripts/gor_stats.lua	955	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	current-tracks/audio	Resources/vendor/mpv/scripts/gor_stats.lua	1086	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	current-tracks/video	Resources/vendor/mpv/scripts/gor_stats.lua	1009	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	current-tracks/video/image	Resources/vendor/mpv/scripts/gor_stats.lua	1060	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	current-vo	Resources/vendor/mpv/scripts/gor_stats.lua	945	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	deinterlace-active	Resources/vendor/mpv/scripts/gor_stats.lua	966	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	demuxer-cache-duration	Resources/vendor/mpv/scripts/clip.lua	386	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	demuxer-cache-duration	Resources/vendor/mpv/scripts/gor_stats.lua	737	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	demuxer-cache-duration	Resources/vendor/mpv/scripts/photon.lua	450	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	demuxer-cache-idle	Resources/vendor/mpv/scripts/clip.lua	387	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	demuxer-cache-state	Resources/vendor/mpv/scripts/gor_stats.lua	1370	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	demuxer-cache-state	Resources/vendor/mpv/scripts/gor_stats.lua	1457	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	demuxer-cache-state	Resources/vendor/mpv/scripts/gor_stats.lua	731	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	dheight	Resources/vendor/mpv/scripts/gor-fit.lua	410	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	dheight	Sources/gor/Picture/Viewport.swift	802	mpv-native/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	dheight	Sources/gor/Player/PPControllerMenuQueries.swift	79	mpv-native/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	directory-mode	Resources/vendor/mpv/scripts/autoload.lua	351	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	display-sync-active	Resources/vendor/mpv/scripts/gor_stats.lua	591	bool	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	display-tags	Resources/vendor/mpv/scripts/gor_stats.lua	690	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	duration	Resources/vendor/mpv/scripts/photon.lua	1465	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	duration	Resources/vendor/mpv/scripts/photon.lua	3845	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	duration	Resources/vendor/mpv/scripts/photon.lua	4874	number (source constant)	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	duration	Sources/gor/Picture/CropDetector.swift	193	mpv-native/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	duration	Sources/gor/Picture/CropDetector.swift	610	mpv-native/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	duration	Sources/gor/Picture/CropDetector.swift	643	mpv-native/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	dwidth	Resources/vendor/mpv/scripts/gor-fit.lua	409	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	dwidth	Sources/gor/Picture/Viewport.swift	798	mpv-native/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	dwidth	Sources/gor/Player/PPControllerMenuQueries.swift	79	mpv-native/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	editions	Resources/vendor/mpv/scripts/gor_stats.lua	702	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	eof-reached	Resources/vendor/mpv/scripts/clip.lua	300	bool	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	estimated-frame-number	Resources/vendor/mpv/scripts/photon-grain.lua	1227	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	estimated-frame-number	Resources/vendor/mpv/scripts/photon-grain.lua	1247	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	estimated-frame-number	Resources/vendor/mpv/scripts/photon-grain.lua	1264	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	estimated-frame-number	Resources/vendor/mpv/scripts/photon-grain.lua	1275	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	estimated-frame-number	Resources/vendor/mpv/scripts/photon-grain.lua	1277	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	estimated-frame-number	Resources/vendor/mpv/scripts/photon-grain.lua	2116	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	estimated-vf-fps	Resources/vendor/mpv/scripts/photon.lua	4029	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	filename	Resources/vendor/mpv/scripts/gor_stats.lua	684	string	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	filename	Sources/gor/Player/PPController.swift	5090	mpv-native/unresolved	TYPED	ROUTED_SITE_MATCH	Sources/gor/Player/PPController.swift:5090
+property-get	fps	Resources/vendor/mpv/scripts/photon.lua	4030	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	fullscreen	Resources/vendor/mpv/scripts/gor-fit.lua	202	bool	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	fullscreen	Resources/vendor/mpv/scripts/gor-fit.lua	316	bool	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	fullscreen	Resources/vendor/mpv/scripts/gor-fit.lua	328	bool	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	fullscreen	Resources/vendor/mpv/scripts/gor-fit.lua	342	bool	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	fullscreen	Resources/vendor/mpv/scripts/gor-fit.lua	390	bool	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	fullscreen	Resources/vendor/mpv/scripts/gor-fit.lua	406	bool	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	fullscreen	Resources/vendor/mpv/scripts/gor-fit.lua	467	bool	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	fullscreen	Resources/vendor/mpv/scripts/gor_stats.lua	971	native	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	glsl-shader-opts	Resources/vendor/mpv/scripts/vr180-look.lua	2464	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	glsl-shader-opts	Resources/vendor/mpv/scripts/vr180-look.lua	931	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	glsl-shader-opts	Resources/vendor/mpv/scripts/vr180-look.lua	985	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	glsl-shaders	Resources/vendor/mpv/scripts/photon-chrome.lua	423	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	glsl-shaders	Resources/vendor/mpv/scripts/photon-chrome.lua	435	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	glsl-shaders	Resources/vendor/mpv/scripts/photon-chrome.lua	532	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	glsl-shaders	Resources/vendor/mpv/scripts/photon-grain.lua	1299	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	glsl-shaders	Resources/vendor/mpv/scripts/photon-grain.lua	1304	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	glsl-shaders	Resources/vendor/mpv/scripts/photon-grain.lua	1328	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	glsl-shaders	Resources/vendor/mpv/scripts/photon-grain.lua	1338	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	glsl-shaders	Resources/vendor/mpv/scripts/photon-negativ.lua	1011	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	glsl-shaders	Resources/vendor/mpv/scripts/photon-negativ.lua	428	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	glsl-shaders	Resources/vendor/mpv/scripts/photon-negativ.lua	447	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	glsl-shaders	Resources/vendor/mpv/scripts/photon-negativ.lua	459	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	glsl-shaders	Resources/vendor/mpv/scripts/photon-negativ.lua	719	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	glsl-shaders	Resources/vendor/mpv/scripts/photon-negativ.lua	738	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	glsl-shaders	Resources/vendor/mpv/scripts/photon-negativ.lua	750	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	glsl-shaders	Resources/vendor/mpv/scripts/photon-negativ.lua	980	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	glsl-shaders	Resources/vendor/mpv/scripts/photon-negativ.lua	999	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	glsl-shaders	Resources/vendor/mpv/scripts/photon-shader-recovery.lua	52	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	glsl-shaders	Resources/vendor/mpv/scripts/photon-shader-recovery.lua	57	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	glsl-shaders	Resources/vendor/mpv/scripts/photon-shader-recovery.lua	78	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	glsl-shaders	Resources/vendor/mpv/scripts/photon-sharp.lua	957	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	glsl-shaders	Resources/vendor/mpv/scripts/photon-sharp.lua	962	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	glsl-shaders	Resources/vendor/mpv/scripts/photon-sharp.lua	976	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	glsl-shaders	Resources/vendor/mpv/scripts/photon-sharp.lua	986	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	glsl-shaders	Resources/vendor/mpv/scripts/photon.lua	5714	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	glsl-shaders	Resources/vendor/mpv/scripts/vr180-look.lua	2429	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	glsl-shaders	Resources/vendor/mpv/scripts/vr180-look.lua	2455	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	glsl-shaders	Resources/vendor/mpv/scripts/vr180-look.lua	272	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	glsl-shaders	Resources/vendor/mpv/scripts/vr180-look.lua	288	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	glsl-shaders	Resources/vendor/mpv/scripts/vr180-look.lua	302	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	glsl-shaders	Resources/vendor/mpv/scripts/vr180-look.lua	991	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	http-header-fields	Resources/vendor/mpv/scripts/clip.lua	122	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	hwdec-current	Resources/vendor/mpv/scripts/photon.lua	4488	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	hwdec-current	Resources/vendor/mpv/scripts/photon.lua	5713	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	input-bindings	Resources/vendor/mpv/scripts/gor_stats.lua	490	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	keepaspect	Resources/vendor/mpv/scripts/vr180-look.lua	955	native	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	keepaspect-window	Resources/vendor/mpv/scripts/gor-fit.lua	179	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	media-title	Resources/vendor/mpv/scripts/clip.lua	1031	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	media-title	Resources/vendor/mpv/scripts/clip.lua	398	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	mpv-version	Resources/vendor/mpv/scripts/photon-common.lua	78	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	mpv-version	Resources/vendor/mpv/scripts/photon-common.lua	89	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	ontop	Sources/gor/Player/PPController.swift	4368	mpv-native/unresolved	TYPED	ROUTED_SITE_MATCH	Sources/gor/Player/PPController.swift:4368
+property-get	options/script-opts	Resources/vendor/mpv/scripts/photon-grain.lua	176	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	options/script-opts	Resources/vendor/mpv/scripts/photon.lua	29	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	osd-ass-cc/0	Resources/vendor/mpv/scripts/gor_stats.lua	127	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	osd-ass-cc/1	Resources/vendor/mpv/scripts/gor_stats.lua	128	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	osd-dimensions	Resources/vendor/mpv/scripts/gor-fit.lua	114	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	osd-dimensions	Resources/vendor/mpv/scripts/gor-fit.lua	246	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	osd-dimensions	Resources/vendor/mpv/scripts/gor_stats.lua	975	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	osd-height	Resources/vendor/mpv/scripts/gor_stats.lua	1539	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	osd-height	Resources/vendor/mpv/scripts/vr180-look.lua	521	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	osd-height	Resources/vendor/mpv/scripts/vr180-look.lua	793	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	osd-scale-by-window	Resources/vendor/mpv/scripts/gor_stats.lua	1531	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	osd-width	Resources/vendor/mpv/scripts/vr180-look.lua	358	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	osd-width	Resources/vendor/mpv/scripts/vr180-look.lua	367	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	osd-width	Resources/vendor/mpv/scripts/vr180-look.lua	520	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	osd-width	Resources/vendor/mpv/scripts/vr180-look.lua	792	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	path	Resources/vendor/mpv/scripts/autoload.lua	304	string	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	path	Resources/vendor/mpv/scripts/block_fonts.lua	17	string	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	path	Resources/vendor/mpv/scripts/clip.lua	1453	string	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	path	Resources/vendor/mpv/scripts/clip.lua	1500	string	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	path	Resources/vendor/mpv/scripts/clip.lua	379	string	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	path	Resources/vendor/mpv/scripts/gor-fit.lua	354	string	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	path	Resources/vendor/mpv/scripts/gor-fit.lua	401	string	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	path	Resources/vendor/mpv/scripts/photon.lua	1125	string	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	path	Resources/vendor/mpv/scripts/photon.lua	1464	string	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	path	Resources/vendor/mpv/scripts/photon.lua	3230	string	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	path	Resources/vendor/mpv/scripts/photon.lua	3781	string	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	path	Resources/vendor/mpv/scripts/photon.lua	447	string	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	path	Resources/vendor/mpv/scripts/photon.lua	4634	string	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	path	Resources/vendor/mpv/scripts/photon.lua	4873	string (source constant)	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	path	Resources/vendor/mpv/scripts/photon.lua	5052	string	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	path	Resources/vendor/mpv/scripts/vr180-look.lua	469	string	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	path	Resources/vendor/mpv/scripts/vr180-look.lua	511	string	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	path	Resources/vendor/mpv/scripts/vr180-look.lua	514	string	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	path	Resources/vendor/mpv/scripts/vr180-look.lua	709	string	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	path	Resources/vendor/mpv/scripts/vr180-look.lua	879	string	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	path	Resources/vendor/mpv/scripts/vr180-look.lua	896	string	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	path	Resources/vendor/mpv/scripts/vr180-look.lua	941	string	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	path	Resources/vendor/mpv/scripts/vr180-look.lua	949	string	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	path	Sources/gor/Picture/CropDetector.swift	425	mpv-native/unresolved	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	path	Sources/gor/Picture/CropDetector.swift	457	mpv-native/unresolved	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	path	Sources/gor/Player/PPController.swift	408	mpv-native/unresolved	TYPED	ROUTED_SITE_MATCH	Sources/gor/Player/PPController.swift:408
+property-get	path	Sources/gor/Player/PPController.swift	4373	mpv-native/unresolved	TYPED	ROUTED_SITE_MATCH	Sources/gor/Player/PPController.swift:4373
+property-get	path	Sources/gor/Player/PPController.swift	4375	mpv-native/unresolved	TYPED	ROUTED_SITE_MATCH	Sources/gor/Player/PPController.swift:4375
+property-get	path	Sources/gor/Player/PPController.swift	4747	mpv-native/unresolved	TYPED	ROUTED_SITE_MATCH	Sources/gor/Player/PPController.swift:4747
+property-get	pause	Resources/vendor/mpv/scripts/photon-grain.lua	1221	bool	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	pause	Resources/vendor/mpv/scripts/photon-grain.lua	1226	bool	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	pause	Resources/vendor/mpv/scripts/photon-grain.lua	1263	bool	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	pause	Resources/vendor/mpv/scripts/photon-grain.lua	1274	bool	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	pause	Resources/vendor/mpv/scripts/photon.lua	223	native	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	pause	Resources/vendor/mpv/scripts/photon.lua	291	native	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	pause	Resources/vendor/mpv/scripts/photon.lua	5712	native	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	pause	Resources/vendor/mpv/scripts/photon.lua	5722	native	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	pause	Sources/gor/Picture/CropDetector.swift	1060	mpv-native/unresolved	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	pause	Sources/gor/Picture/CropDetector.swift	423	mpv-native/unresolved	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	paused-for-cache	Resources/vendor/mpv/scripts/clip.lua	388	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	paused-for-cache	Resources/vendor/mpv/scripts/photon-grain.lua	1169	bool	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	paused-for-cache	Resources/vendor/mpv/scripts/photon-grain.lua	1220	bool	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	paused-for-cache	Resources/vendor/mpv/scripts/photon-grain.lua	1257	bool	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	paused-for-cache	Resources/vendor/mpv/scripts/photon-grain.lua	2114	bool	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	paused-for-cache	Resources/vendor/mpv/scripts/photon-grain.lua	2127	bool	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	paused-for-cache	Resources/vendor/mpv/scripts/photon.lua	451	bool	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	paused-for-cache	Resources/vendor/mpv/scripts/photon.lua	657	bool	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	perf-info	Resources/vendor/mpv/scripts/gor_stats.lua	575	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	pid	Resources/vendor/mpv/scripts/photon.lua	5608	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	platform	Resources/vendor/mpv/scripts/autoload.lua	352	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	playback-abort	Resources/vendor/mpv/scripts/autoload.lua	298	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	playlist	Resources/vendor/mpv/scripts/autoload.lua	344	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	playlist-count	Resources/vendor/mpv/scripts/autoload.lua	189	number	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	playlist-count	Resources/vendor/mpv/scripts/autoload.lua	315	number	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	playlist-count	Sources/gor/Player/PPController.swift	4470	mpv-native/unresolved	TYPED	ROUTED_SITE_MATCH	Sources/gor/Player/PPController.swift:4470
+property-get	playlist-pos-1	Resources/vendor/mpv/scripts/autoload.lua	345	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	screenshot-format	Sources/gor/Picture/CropDetector.swift	970	mpv-native/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	seeking	Sources/gor/Picture/CropDetector.swift	208	mpv-native/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	sub-pos	Sources/gor/Player/PPControllerMenuQueries.swift	26	mpv-native/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	term-clip-cc	Resources/vendor/mpv/scripts/gor_stats.lua	1173	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	term-size/h	Resources/vendor/mpv/scripts/gor_stats.lua	1158	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	time-pos	Resources/vendor/mpv/scripts/clip.lua	1476	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	time-pos	Resources/vendor/mpv/scripts/clip.lua	202	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	time-pos	Resources/vendor/mpv/scripts/clip.lua	309	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	time-pos	Resources/vendor/mpv/scripts/clip.lua	362	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	time-pos	Resources/vendor/mpv/scripts/photon-grain.lua	1280	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	time-pos	Resources/vendor/mpv/scripts/photon-grain.lua	2106	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	time-pos	Resources/vendor/mpv/scripts/photon-grain.lua	2112	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	time-pos	Resources/vendor/mpv/scripts/photon.lua	1121	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	time-pos	Resources/vendor/mpv/scripts/photon.lua	1129	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	time-pos	Resources/vendor/mpv/scripts/photon.lua	2768	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	time-pos	Resources/vendor/mpv/scripts/photon.lua	3318	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	time-pos	Resources/vendor/mpv/scripts/photon.lua	3844	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	time-pos	Resources/vendor/mpv/scripts/photon.lua	4309	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	time-pos	Resources/vendor/mpv/scripts/photon.lua	4635	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	time-pos	Resources/vendor/mpv/scripts/photon.lua	5095	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	time-pos	Resources/vendor/mpv/scripts/vr180-look.lua	444	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	time-pos	Sources/gor/Picture/CropDetector.swift	427	mpv-native/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	tone-mapping-visualize	Resources/vendor/mpv/scripts/gor_stats.lua	1727	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	track-list	Resources/vendor/mpv/scripts/clip.lua	241	native	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	track-list	Resources/vendor/mpv/scripts/clip.lua	260	native	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	track-list	Resources/vendor/mpv/scripts/gor-fit.lua	150	native	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	track-list	Resources/vendor/mpv/scripts/gor_stats.lua	1336	native	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	track-list	Sources/gor/Player/PPController.swift	4374	mpv-native/unresolved	TYPED	ROUTED_SITE_MATCH	Sources/gor/Player/PPController.swift:4374
+property-get	track-list	Sources/gor/Player/PPController.swift	4386	mpv-native/unresolved	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	user-agent	Resources/vendor/mpv/scripts/clip.lua	123	string	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	user-data/%@	Sources/gor/Player/PPController.swift	2160	mpv-native/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	user-data/adaptive-brightness-active	Resources/vendor/mpv/scripts/photon-hud.lua	730	bool	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	user-data/adaptive-brightness-ambient-face	Resources/vendor/mpv/scripts/photon-hud.lua	758	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	user-data/adaptive-brightness-ambient-level	Resources/vendor/mpv/scripts/photon-hud.lua	746	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	user-data/adaptive-brightness-ambient-lux	Resources/vendor/mpv/scripts/photon-hud.lua	757	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	user-data/adaptive-brightness-ambient-room	Resources/vendor/mpv/scripts/photon-hud.lua	759	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	user-data/adaptive-brightness-ambient-source	Resources/vendor/mpv/scripts/photon-hud.lua	756	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	user-data/adaptive-brightness-ambient-window-open	Resources/vendor/mpv/scripts/photon-hud.lua	747	bool	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	user-data/adaptive-brightness-backlight	Resources/vendor/mpv/scripts/photon-hud.lua	742	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	user-data/adaptive-brightness-enabled	Resources/vendor/mpv/scripts/photon.lua	5367	bool	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	user-data/adaptive-brightness-enabled	Resources/vendor/mpv/scripts/photon.lua	548	bool	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	user-data/adaptive-brightness-inertia-mode	Resources/vendor/mpv/scripts/photon-hud.lua	744	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	user-data/adaptive-brightness-is-cut	Resources/vendor/mpv/scripts/photon-hud.lua	745	bool	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	user-data/gor-transfer-source	Resources/vendor/mpv/scripts/photon.lua	1329	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	user-data/gor-transfer-source	Resources/vendor/mpv/scripts/photon.lua	448	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	user-data/gor/3d-internal	Resources/vendor/mpv/scripts/vr180-look.lua	450	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	user-data/gor/crop-epoch-state	Resources/vendor/mpv/scripts/gor-fit.lua	18	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	user-data/gor/crop-epoch-state	Resources/vendor/mpv/scripts/gor-fit.lua	3	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	user-data/gor/crop-epoch-state	Sources/gor/Player/PPController.swift	1275	mpv-native/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	user-data/gor/crop-load-state	Resources/vendor/mpv/scripts/gor-fit.lua	26	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	user-data/gor/fit	Resources/vendor/mpv/scripts/gor-fit.lua	113	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	user-data/gor/fit	Resources/vendor/mpv/scripts/gor-fit.lua	146	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	user-data/gor/fit-anchor	Resources/vendor/mpv/scripts/gor-fit.lua	285	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	user-data/gor/media-transition	Resources/vendor/mpv/scripts/gor-fit.lua	201	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	user-data/gor/media-transition	Resources/vendor/mpv/scripts/gor-fit.lua	227	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	user-data/gor/media-transition	Resources/vendor/mpv/scripts/gor-fit.lua	379	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	user-data/gor/media-transition	Resources/vendor/mpv/scripts/gor-fit.lua	402	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	user-data/gor/media-transition	Resources/vendor/mpv/scripts/gor-fit.lua	442	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	user-data/gor/pip-window-owned	Resources/vendor/mpv/scripts/gor-fit.lua	445	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	user-data/gor/stereo-window-owned	Resources/vendor/mpv/scripts/gor-fit.lua	446	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	user-data/gor/stereo-window-owned	Resources/vendor/mpv/scripts/photon.lua	190	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	user-data/gor/vr-cheap-chroma	Resources/vendor/mpv/scripts/photon.lua	259	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	user-data/gor/window-transition	Resources/vendor/mpv/scripts/gor-fit.lua	343	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	user-data/gor/window-transition	Resources/vendor/mpv/scripts/gor-fit.lua	380	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	user-data/gor/window-transition	Resources/vendor/mpv/scripts/gor-fit.lua	403	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	user-data/gor/window-transition	Resources/vendor/mpv/scripts/gor-fit.lua	444	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	user-data/vr180-look/enabled	Resources/vendor/mpv/scripts/gor-fit.lua	572	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	user-data/vr180-look/film-frame	Resources/vendor/mpv/scripts/vr180-look.lua	468	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	user-data/vr180-look/film-frame	Sources/gor/Player/PPController.swift	426	mpv-native/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	user-data/vr180-look/physical-gap-frac	Sources/gor/Player/PPController.swift	790	mpv-native/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	vf	Resources/vendor/mpv/scripts/gor-fit.lua	464	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	vf	Resources/vendor/mpv/scripts/photon.lua	4423	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	vf	Resources/vendor/mpv/scripts/photon.lua	5715	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	vf	Sources/gor/Picture/Viewport.swift	561	mpv-native/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	video-aspect-override	Resources/vendor/mpv/scripts/vr180-look.lua	2403	string	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	video-aspect-override	Resources/vendor/mpv/scripts/vr180-look.lua	642	string	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	video-codec	Resources/vendor/mpv/scripts/photon.lua	3141	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	video-codec	Resources/vendor/mpv/scripts/photon.lua	3208	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	video-crop	Resources/vendor/mpv/scripts/gor-fit.lua	389	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	video-crop	Resources/vendor/mpv/scripts/gor-fit.lua	461	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	video-crop	Sources/gor/Player/PPControllerMenuQueries.swift	79	mpv-native/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	video-dec-params	Resources/vendor/mpv/scripts/gor-fit.lua	115	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	video-dec-params	Resources/vendor/mpv/scripts/photon.lua	3137	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	video-dec-params	Resources/vendor/mpv/scripts/photon.lua	3207	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	video-format	Resources/vendor/mpv/scripts/photon.lua	3209	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	video-frame-info	Resources/vendor/mpv/scripts/gor_stats.lua	1030	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	video-out-params	Resources/vendor/mpv/scripts/gor_stats.lua	1000	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	video-out-params	Resources/vendor/mpv/scripts/photon.lua	3977	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	video-out-params	Resources/vendor/mpv/scripts/photon.lua	4170	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	video-out-params	Resources/vendor/mpv/scripts/photon.lua	4184	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	video-out-params	Sources/gor/Picture/Viewport.swift	568	mpv-native/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	video-params	Resources/vendor/mpv/scripts/clip.lua	725	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	video-params	Resources/vendor/mpv/scripts/gor-fit.lua	127	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	video-params	Resources/vendor/mpv/scripts/gor-fit.lua	332	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	video-params	Resources/vendor/mpv/scripts/gor-fit.lua	447	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	video-params	Resources/vendor/mpv/scripts/gor_stats.lua	999	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	video-params	Resources/vendor/mpv/scripts/photon.lua	4820	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	video-params	Sources/gor/Picture/Viewport.swift	609	mpv-native/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	video-params/aspect	Resources/vendor/mpv/scripts/vr180-look.lua	478	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	video-params/dw	Resources/vendor/mpv/scripts/vr180-look.lua	480	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	video-params/h	Resources/vendor/mpv/scripts/photon-grain.lua	182	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	video-params/h	Resources/vendor/mpv/scripts/photon.lua	5708	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	video-params/par	Resources/vendor/mpv/scripts/vr180-look.lua	485	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	video-params/w	Resources/vendor/mpv/scripts/photon.lua	5707	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	video-params/w	Resources/vendor/mpv/scripts/vr180-look.lua	484	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	video-target-params	Resources/vendor/mpv/scripts/gor_stats.lua	976	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	video-zoom	Resources/vendor/mpv/scripts/gor-fit.lua	664	number	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-get	vo-configured	Resources/vendor/mpv/scripts/gor_stats.lua	217	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	vo-passes	Resources/vendor/mpv/scripts/gor_stats.lua	345	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	vo-passes	Resources/vendor/mpv/scripts/photon.lua	5642	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	vsync-jitter	Resources/vendor/mpv/scripts/gor_stats.lua	1500	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get	vsync-ratio	Resources/vendor/mpv/scripts/gor_stats.lua	1509	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get-dynamic	"""metadata/by-key/"" .. tag"	Resources/vendor/mpv/scripts/gor_stats.lua	693	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get-dynamic	PROP_DURATION	Resources/vendor/mpv/scripts/photon.lua	4874	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get-dynamic	PROP_PATH	Resources/vendor/mpv/scripts/photon.lua	4873	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get-dynamic	\(key)	Sources/gor/Player/PPController.swift	2340	mpv-native/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get-dynamic	\(name)	Sources/gor/Picture/Viewport.swift	565	mpv-native/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get-dynamic	\(property)	Sources/gor/App/AppDelegate.swift	2614	mpv-native/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get-dynamic	"domain..""h"""	Resources/vendor/mpv/scripts/vr180-look.lua	505	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get-dynamic	"domain..""par"""	Resources/vendor/mpv/scripts/vr180-look.lua	506	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get-dynamic	"domain..""w"""	Resources/vendor/mpv/scripts/vr180-look.lua	504	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get-dynamic	eprop	Resources/vendor/mpv/scripts/gor_stats.lua	922	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get-dynamic	key	Resources/vendor/mpv/scripts/vr180-look.lua	1154	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get-dynamic	key	Resources/vendor/mpv/scripts/vr180-look.lua	936	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get-dynamic	key	Resources/vendor/mpv/scripts/vr180-look.lua	990	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get-dynamic	name	Resources/vendor/mpv/scripts/photon-common.lua	40	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get-dynamic	name	Resources/vendor/mpv/scripts/photon.lua	5663	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get-dynamic	name	Resources/vendor/mpv/scripts/photon.lua	5709	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get-dynamic	p	Resources/vendor/mpv/scripts/gor-fit.lua	511	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get-dynamic	p	Resources/vendor/mpv/scripts/gor-fit.lua	533	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get-dynamic	p	Resources/vendor/mpv/scripts/gor-fit.lua	614	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get-dynamic	p	Resources/vendor/mpv/scripts/gor-fit.lua	642	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get-dynamic	prop	Resources/vendor/mpv/scripts/gor_stats.lua	314	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get-dynamic	prop	Resources/vendor/mpv/scripts/gor_stats.lua	639	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-get-dynamic	prop	Resources/vendor/mpv/scripts/gor_stats.lua	921	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-mutate	audio	Sources/gor/UI/MenuActions.swift	476	dynamic/unresolved	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:476
+property-mutate	audio	Sources/gor/UI/MenuActions.swift	477	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:477
+property-mutate	brightness	Sources/gor/UI/MenuActions.swift	448	number	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:448
+property-mutate	brightness	Sources/gor/UI/MenuActions.swift	449	number	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:449
+property-mutate	chapter	Sources/gor/UI/MenuActions.swift	245	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:245
+property-mutate	chapter	Sources/gor/UI/MenuActions.swift	246	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:246
+property-mutate	contrast	Sources/gor/UI/MenuActions.swift	446	number	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:446
+property-mutate	contrast	Sources/gor/UI/MenuActions.swift	447	number	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:447
+property-mutate	deband	Sources/gor/UI/MenuActions.swift	443	dynamic/unresolved	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:443
+property-mutate	deinterlace	Sources/gor/UI/MenuActions.swift	444	dynamic/unresolved	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:444
+property-mutate	fullscreen	Sources/gor/Engine/MPVCommand.swift	167	dynamic/unresolved	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-mutate	fullscreen	Sources/gor/UI/MenuActions.swift	261	dynamic/unresolved	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:261
+property-mutate	gamma	Sources/gor/UI/MenuActions.swift	450	number	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:450
+property-mutate	gamma	Sources/gor/UI/MenuActions.swift	451	number	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:451
+property-mutate	hwdec	Sources/gor/UI/MenuActions.swift	445	string	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-mutate	loop-file	Sources/gor/UI/MenuActions.swift	254	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:254
+property-mutate	mute	Sources/gor/UI/MenuActions.swift	475	dynamic/unresolved	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:475
+property-mutate	ontop	Sources/gor/UI/MenuActions.swift	262	dynamic/unresolved	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:262
+property-mutate	panscan	Sources/gor/UI/MenuActions.swift	288	number	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:288
+property-mutate	panscan	Sources/gor/UI/MenuActions.swift	289	number	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:289
+property-mutate	pause	Sources/gor/Camera/BlinkCommandRoute.swift	20	dynamic/unresolved	TYPED	ROUTED_SITE_MATCH	Sources/gor/Camera/BlinkCommandRoute.swift:20
+property-mutate	pause	Sources/gor/Player/Input.swift	398	dynamic/unresolved	TYPED	ROUTED_SITE_MATCH	Sources/gor/Player/Input.swift:398
+property-mutate	pause	Sources/gor/Player/PPController.swift	4667	dynamic/unresolved	TYPED	ROUTED_SITE_MATCH	Sources/gor/Player/PPController.swift:4667
+property-mutate	pause	Sources/gor/UI/MenuActions.swift	239	dynamic/unresolved	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:239
+property-mutate	saturation	Sources/gor/UI/MenuActions.swift	452	number	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:452
+property-mutate	saturation	Sources/gor/UI/MenuActions.swift	453	number	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:453
+property-mutate	speed	Sources/gor/UI/MenuActions.swift	249	number	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:249
+property-mutate	speed	Sources/gor/UI/MenuActions.swift	250	number	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:250
+property-mutate	speed	Sources/gor/UI/MenuActions.swift	251	number	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:251
+property-mutate	speed	Sources/gor/UI/MenuActions.swift	252	number	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:252
+property-mutate	sub	Sources/gor/Player/PPController.swift	4859	dynamic/unresolved	TYPED	ROUTED_SITE_MATCH	Sources/gor/Player/PPController.swift:4859
+property-mutate	sub	Sources/gor/UI/MenuActions.swift	485	dynamic/unresolved	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:485
+property-mutate	sub	Sources/gor/UI/MenuActions.swift	486	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:486
+property-mutate	sub-scale	Resources/vendor/mpv/input.conf	31	input.conf tokens	NOT_ROUTED	NAME_NOT_ROUTED	
+property-mutate	sub-scale	Resources/vendor/mpv/input.conf	32	input.conf tokens	NOT_ROUTED	NAME_NOT_ROUTED	
+property-mutate	sub-visibility	Sources/gor/UI/MenuActions.swift	484	dynamic/unresolved	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:484
+property-mutate	video-rotate	Sources/gor/UI/MenuActions.swift	298	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:298
+property-mutate	video-rotate	Sources/gor/UI/MenuActions.swift	299	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:299
+property-mutate	volume	Resources/vendor/mpv/input.conf	2	input.conf tokens	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-mutate	volume	Resources/vendor/mpv/input.conf	3	input.conf tokens	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-mutate	volume	Sources/gor/UI/MenuActions.swift	1930	number	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:1930
+property-mutate	volume	Sources/gor/UI/MenuActions.swift	1935	number	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:1935
+property-mutate	volume	Sources/gor/UI/MenuActions.swift	473	number	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:473
+property-mutate	volume	Sources/gor/UI/MenuActions.swift	474	number	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:474
+property-observe	current-window-scale	Resources/vendor/mpv/scripts/gor_stats.lua	1824	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-observe	dheight	Resources/vendor/mpv/scripts/gor-fit.lua	731	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-observe	display-names	Resources/vendor/mpv/scripts/gor_stats.lua	1825	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-observe	dwidth	Resources/vendor/mpv/scripts/gor-fit.lua	730	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-observe	fullscreen	Resources/vendor/mpv/scripts/gor-fit.lua	482	bool	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-observe	glsl-shaders	Resources/vendor/mpv/scripts/photon-shader-recovery.lua	87	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-observe	hwdec-current	Resources/vendor/mpv/scripts/gor_stats.lua	1826	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-observe	osd-height	Resources/vendor/mpv/scripts/gor_stats.lua	1817	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-observe	osd-height	Resources/vendor/mpv/scripts/vr180-look.lua	1196	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-observe	osd-scale-by-window	Resources/vendor/mpv/scripts/gor_stats.lua	1818	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-observe	osd-width	Resources/vendor/mpv/scripts/vr180-look.lua	1195	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-observe	pause	Resources/vendor/mpv/scripts/photon-chrome.lua	745	bool	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-observe	pause	Resources/vendor/mpv/scripts/photon-grain.lua	1285	bool	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-observe	pause	Resources/vendor/mpv/scripts/photon.lua	4887	bool	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-observe	paused-for-cache	Resources/vendor/mpv/scripts/photon-grain.lua	1286	bool	NOT_ROUTED	NAME_NOT_ROUTED	
+property-observe	time-pos	Resources/vendor/mpv/scripts/photon-grain.lua	1250	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-observe	time-pos	Resources/vendor/mpv/scripts/photon.lua	5084	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-observe	user-data/adaptive-brightness-active	Resources/vendor/mpv/scripts/photon-hud.lua	109	bool	NOT_ROUTED	NAME_NOT_ROUTED	
+property-observe	user-data/gor/crop-epoch-state	Sources/gor/Player/PPController.swift	1571	mpv-native/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+property-observe	user-data/gor/crop-packet-receipt	Sources/gor/Player/PPController.swift	1572	mpv-native/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+property-observe	user-data/gor/media-transition	Resources/vendor/mpv/scripts/gor-fit.lua	724	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-observe	user-data/gor/window-transition	Resources/vendor/mpv/scripts/gor-fit.lua	485	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-observe	user-data/photon-sharp-recovery	Resources/vendor/mpv/scripts/photon-hud.lua	392	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-observe	video-aspect-override	Resources/vendor/mpv/scripts/vr180-look.lua	1194	string	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-observe	video-out-params	Resources/vendor/mpv/scripts/gor-fit.lua	490	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-observe	video-out-params	Resources/vendor/mpv/scripts/gor-fit.lua	729	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-observe	video-out-params	Resources/vendor/mpv/scripts/photon.lua	3978	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-observe	video-params	Resources/vendor/mpv/scripts/gor-fit.lua	489	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-observe	video-params/gamma	Resources/vendor/mpv/scripts/photon.lua	5121	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-observe	video-rotate	Resources/vendor/mpv/scripts/gor-fit.lua	488	native	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-observe	video-zoom	Resources/vendor/mpv/scripts/gor-fit.lua	681	number	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-observe	vsync-jitter	Resources/vendor/mpv/scripts/gor_stats.lua	1724	none	NOT_ROUTED	NAME_NOT_ROUTED	
+property-observe-dynamic	property	Resources/vendor/mpv/scripts/photon-grain.lua	1434	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-observe-dynamic	property	Resources/vendor/mpv/scripts/photon-sharp.lua	1159	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	audio-buffer	Sources/gor/App/AppDelegate.swift	3915	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/App/AppDelegate.swift:3915
+property-set	audio-buffer	Sources/gor/App/AppDelegate.swift	3947	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/App/AppDelegate.swift:3947
+property-set	audio-channels	Sources/gor/UI/MenuActions.swift	1960	dynamic/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	audio-device	Sources/gor/UI/MenuActions.swift	1949	dynamic/unresolved	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:1949
+property-set	auto-window-resize	Resources/vendor/mpv/scripts/gor-fit.lua	261	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	auto-window-resize	Resources/vendor/mpv/scripts/gor-fit.lua	267	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	brightness	Sources/gor/App/AppDelegate.swift	3594	dynamic/unresolved	TYPED	ROUTED_SITE_MATCH	Sources/gor/App/AppDelegate.swift:3594
+property-set	brightness	Sources/gor/UI/MenuActions.swift	458	number	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:458
+property-set	cache	Sources/gor/App/AppDelegate.swift	3936	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/App/AppDelegate.swift:3936
+property-set	cache	Sources/gor/UI/MenuActions.swift	1292	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:1292
+property-set	cache-on-disk	Sources/gor/App/AppDelegate.swift	3941	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/App/AppDelegate.swift:3941
+property-set	cache-on-disk	Sources/gor/UI/MenuActions.swift	1296	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:1296
+property-set	cache-pause	Sources/gor/App/AppDelegate.swift	3913	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/App/AppDelegate.swift:3913
+property-set	cache-pause	Sources/gor/App/AppDelegate.swift	3939	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/App/AppDelegate.swift:3939
+property-set	cache-pause-initial	Sources/gor/App/AppDelegate.swift	3912	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/App/AppDelegate.swift:3912
+property-set	cache-pause-initial	Sources/gor/App/AppDelegate.swift	3938	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/App/AppDelegate.swift:3938
+property-set	cache-pause-initial	Sources/gor/UI/MenuActions.swift	1294	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:1294
+property-set	cache-pause-wait	Sources/gor/App/AppDelegate.swift	3940	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/App/AppDelegate.swift:3940
+property-set	cache-pause-wait	Sources/gor/UI/MenuActions.swift	1295	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:1295
+property-set	cache-secs	Sources/gor/App/AppDelegate.swift	3914	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/App/AppDelegate.swift:3914
+property-set	cache-secs	Sources/gor/App/AppDelegate.swift	3937	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/App/AppDelegate.swift:3937
+property-set	cache-secs	Sources/gor/UI/MenuActions.swift	1293	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:1293
+property-set	cache-secs	Sources/gor/UI/MenuActions.swift	1304	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:1304
+property-set	contrast	Sources/gor/UI/MenuActions.swift	457	number	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:457
+property-set	cscale	Resources/vendor/mpv/scripts/photon.lua	264	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	cscale	Resources/vendor/mpv/scripts/photon.lua	266	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	demuxer-max-back-bytes	Sources/gor/App/AppDelegate.swift	3910	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/App/AppDelegate.swift:3910
+property-set	demuxer-max-back-bytes	Sources/gor/App/AppDelegate.swift	3944	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/App/AppDelegate.swift:3944
+property-set	demuxer-max-back-bytes	Sources/gor/UI/MenuActions.swift	1298	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:1298
+property-set	demuxer-max-bytes	Sources/gor/App/AppDelegate.swift	3909	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/App/AppDelegate.swift:3909
+property-set	demuxer-max-bytes	Sources/gor/App/AppDelegate.swift	3943	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/App/AppDelegate.swift:3943
+property-set	demuxer-max-bytes	Sources/gor/UI/MenuActions.swift	1297	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:1297
+property-set	demuxer-max-bytes	Sources/gor/UI/MenuActions.swift	1305	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:1305
+property-set	demuxer-readahead-secs	Sources/gor/App/AppDelegate.swift	3908	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/App/AppDelegate.swift:3908
+property-set	demuxer-readahead-secs	Sources/gor/App/AppDelegate.swift	3942	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/App/AppDelegate.swift:3942
+property-set	demuxer-readahead-secs	Sources/gor/UI/MenuActions.swift	1299	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:1299
+property-set	demuxer-readahead-secs	Sources/gor/UI/MenuActions.swift	1306	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:1306
+property-set	demuxer-seekable-cache	Sources/gor/App/AppDelegate.swift	3945	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/App/AppDelegate.swift:3945
+property-set	demuxer-seekable-cache	Sources/gor/UI/MenuActions.swift	1300	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:1300
+property-set	force-media-title	Sources/gor/Player/PPController.swift	4660	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	fullscreen	Sources/gor/App/AppDelegate.swift	2633	bool	TYPED	ROUTED_SITE_MATCH	Sources/gor/App/AppDelegate.swift:2633
+property-set	fullscreen	Sources/gor/Stereo/VR180Controller.swift	480	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/Stereo/VR180Controller.swift:480
+property-set	fullscreen	Sources/gor/Stereo/VR180Controller.swift	485	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/Stereo/VR180Controller.swift:485
+property-set	gamma	Resources/vendor/mpv/scripts/photon.lua	4376	number	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-set	gamma	Resources/vendor/mpv/scripts/photon.lua	4523	number	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-set	gamma	Resources/vendor/mpv/scripts/photon.lua	5069	number	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-set	gamma	Resources/vendor/mpv/scripts/photon.lua	5172	number	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-set	gamma	Resources/vendor/mpv/scripts/photon.lua	5314	number	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-set	gamma	Sources/gor/UI/MenuActions.swift	459	number	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:459
+property-set	geometry	Resources/vendor/mpv/scripts/gor-fit.lua	197	string	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-set	geometry	Sources/gor/Engine/MPVCommand.swift	118	dynamic/unresolved	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-set	geometry	Sources/gor/Engine/MPVCommand.swift	142	dynamic/unresolved	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-set	geometry	Sources/gor/Engine/MPVCommand.swift	148	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/Engine/MPVCommand.swift:148
+property-set	geometry	Sources/gor/Engine/MPVCommand.swift	66	dynamic/unresolved	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-set	geometry	Sources/gor/Player/PPController.swift	4431	dynamic/unresolved	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-set	geometry	Sources/gor/Player/PPController.swift	974	dynamic/unresolved	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-set	glsl-shader-opts	Resources/vendor/mpv/scripts/vr180-look.lua	988	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	glsl-shaders	Resources/vendor/mpv/scripts/photon-chrome.lua	429	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	glsl-shaders	Resources/vendor/mpv/scripts/photon-chrome.lua	538	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	glsl-shaders	Resources/vendor/mpv/scripts/photon-negativ.lua	1005	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	glsl-shaders	Resources/vendor/mpv/scripts/photon-negativ.lua	442	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	glsl-shaders	Resources/vendor/mpv/scripts/photon-negativ.lua	453	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	glsl-shaders	Resources/vendor/mpv/scripts/photon-negativ.lua	733	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	glsl-shaders	Resources/vendor/mpv/scripts/photon-negativ.lua	744	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	glsl-shaders	Resources/vendor/mpv/scripts/photon-negativ.lua	994	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	glsl-shaders	Resources/vendor/mpv/scripts/vr180-look.lua	294	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	glsl-shaders	Resources/vendor/mpv/scripts/vr180-look.lua	308	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	glsl-shaders	Resources/vendor/mpv/scripts/vr180-look.lua	686	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	hls-bitrate	Sources/gor/App/AppDelegate.swift	3917	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/App/AppDelegate.swift:3917
+property-set	hls-bitrate	Sources/gor/App/AppDelegate.swift	3950	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/App/AppDelegate.swift:3950
+property-set	http-header-fields	Sources/gor/UI/MenuActions.swift	1266	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	http-header-fields	Sources/gor/UI/MenuActions.swift	1270	dynamic/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	hwdec	Sources/gor/App/AppDelegate.swift	3916	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/App/AppDelegate.swift:3916
+property-set	hwdec	Sources/gor/App/AppDelegate.swift	3948	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/App/AppDelegate.swift:3948
+property-set	hwdec	Sources/gor/Engine/MPVCommand.swift	53	string	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-set	keepaspect	Resources/vendor/mpv/scripts/vr180-look.lua	956	native	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-set	keepaspect	Resources/vendor/mpv/scripts/vr180-look.lua	958	native	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-set	keepaspect	Sources/gor/Engine/MPVCommand.swift	143	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/Engine/MPVCommand.swift:143
+property-set	keepaspect	Sources/gor/Engine/MPVCommand.swift	149	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/Engine/MPVCommand.swift:149
+property-set	keepaspect-window	Resources/vendor/mpv/scripts/gor-fit.lua	181	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	keepaspect-window	Resources/vendor/mpv/scripts/gor-fit.lua	182	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	msg-level	Resources/vendor/mpv/scripts/gor_stats.lua	1796	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	msg-module	Resources/vendor/mpv/scripts/gor_stats.lua	1798	bool	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	msg-time	Resources/vendor/mpv/scripts/gor_stats.lua	1799	bool	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	network-timeout	Sources/gor/App/AppDelegate.swift	3918	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/App/AppDelegate.swift:3918
+property-set	network-timeout	Sources/gor/App/AppDelegate.swift	3951	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/App/AppDelegate.swift:3951
+property-set	network-timeout	Sources/gor/UI/MenuActions.swift	1287	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:1287
+property-set	network-timeout	Sources/gor/UI/MenuActions.swift	1302	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:1302
+property-set	ontop	Sources/gor/App/AppDelegate.swift	3064	bool	TYPED	ROUTED_SITE_MATCH	Sources/gor/App/AppDelegate.swift:3064
+property-set	ontop	Sources/gor/App/AppDelegate.swift	3077	bool	TYPED	ROUTED_SITE_MATCH	Sources/gor/App/AppDelegate.swift:3077
+property-set	panscan	Resources/vendor/mpv/scripts/vr180-look.lua	1142	number	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-set	panscan	Sources/gor/UI/MenuActions.swift	278	number	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:278
+property-set	pause	Sources/gor/App/AppDelegate.swift	1850	string	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-set	pause	Sources/gor/App/AppDelegate.swift	1855	string	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-set	pause	Sources/gor/App/AppDelegate.swift	3919	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/App/AppDelegate.swift:3919
+property-set	pause	Sources/gor/Engine/MPVCommand.swift	166	bool	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-set	pause	Sources/gor/Player/PPController.swift	2901	bool	TYPED	ROUTED_SITE_MATCH	Sources/gor/Player/PPController.swift:2901
+property-set	pause	Sources/gor/UI/MenuActions.swift	1380	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:1380
+property-set	playlist-pos	Sources/gor/Player/PPController.swift	4477	dynamic/unresolved	TYPED	ROUTED_SITE_MATCH	Sources/gor/Player/PPController.swift:4477
+property-set	prefetch-playlist	Sources/gor/App/AppDelegate.swift	3911	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/App/AppDelegate.swift:3911
+property-set	prefetch-playlist	Sources/gor/App/AppDelegate.swift	3946	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/App/AppDelegate.swift:3946
+property-set	prefetch-playlist	Sources/gor/UI/MenuActions.swift	1301	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:1301
+property-set	saturation	Sources/gor/App/AppDelegate.swift	3566	dynamic/unresolved	TYPED	ROUTED_SITE_MATCH	Sources/gor/App/AppDelegate.swift:3566
+property-set	saturation	Sources/gor/UI/MenuActions.swift	460	number	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:460
+property-set	secondary-sub-visibility	Sources/gor/Player/PPController.swift	2828	bool	TYPED	ROUTED_SITE_MATCH	Sources/gor/Player/PPController.swift:2828
+property-set	secondary-sub-visibility	Sources/gor/UI/MenuActions.swift	1609	bool	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:1609
+property-set	secondary-sub-visibility	Sources/gor/UI/SpineUI.swift	1881	bool	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/SpineUI.swift:1881
+property-set	sid	Sources/gor/Player/PPController.swift	2633	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/Player/PPController.swift:2633
+property-set	speed	Sources/gor/UI/MenuActions.swift	253	number	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:253
+property-set	stream-buffer-size	Sources/gor/App/AppDelegate.swift	3952	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/App/AppDelegate.swift:3952
+property-set	sub-pos	Sources/gor/Player/PPController.swift	1502	dynamic/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	sub-pos	Sources/gor/Player/PPControllerMenuQueries.swift	26	dynamic/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	sub-scale	Sources/gor/Player/PPController.swift	1497	dynamic/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	sub-visibility	Sources/gor/Player/PPController.swift	2827	bool	TYPED	ROUTED_SITE_MATCH	Sources/gor/Player/PPController.swift:2827
+property-set	sub-visibility	Sources/gor/UI/MenuActions.swift	1608	bool	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:1608
+property-set	sub-visibility	Sources/gor/UI/SpineUI.swift	1880	bool	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/SpineUI.swift:1880
+property-set	target-peak	Resources/vendor/mpv/scripts/photon.lua	4245	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	target-peak	Resources/vendor/mpv/scripts/photon.lua	5310	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	term-osd	Resources/vendor/mpv/scripts/gor_stats.lua	1797	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	tone-mapping-visualize	Resources/vendor/mpv/scripts/gor_stats.lua	1706	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	tone-mapping-visualize	Resources/vendor/mpv/scripts/gor_stats.lua	1728	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	user-agent	Sources/gor/UI/MenuActions.swift	1264	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:1264
+property-set	user-data/adaptive-brightness-active	Resources/vendor/mpv/scripts/photon.lua	5373	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	user-data/adaptive-brightness-active	Resources/vendor/mpv/scripts/photon.lua	557	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	user-data/adaptive-brightness-ambient-face	Sources/gor/Player/PPController.swift	1856	dynamic/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	user-data/adaptive-brightness-ambient-level	Sources/gor/Player/PPController.swift	1854	dynamic/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	user-data/adaptive-brightness-ambient-lux	Sources/gor/Player/PPController.swift	1858	dynamic/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	user-data/adaptive-brightness-ambient-room	Sources/gor/Player/PPController.swift	1857	dynamic/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	user-data/adaptive-brightness-ambient-source	Sources/gor/Player/PPController.swift	1855	dynamic/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	user-data/adaptive-brightness-ambient-window-open	Sources/gor/Player/PPController.swift	1863	dynamic/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	user-data/adaptive-brightness-backlight	Sources/gor/Player/PPController.swift	1851	dynamic/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	user-data/adaptive-brightness-enabled	Resources/vendor/mpv/scripts/photon.lua	5369	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	user-data/adaptive-brightness-enabled	Resources/vendor/mpv/scripts/photon.lua	554	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	user-data/adaptive-brightness-inertia-mode	Sources/gor/Player/PPController.swift	1852	dynamic/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	user-data/adaptive-brightness-is-cut	Sources/gor/Player/PPController.swift	1853	dynamic/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	user-data/gor-test-vr-mode	Sources/gor/Stereo/LookToolsRoute.swift	116	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	user-data/gor-transfer-source	Sources/gor/Media/TransferTicketContext.swift	42	dynamic/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	user-data/gor/3d-applied-state	Sources/gor/Stereo/VR180Controller.swift	362	dynamic/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	user-data/gor/3d-internal	Sources/gor/Stereo/VR180Controller.swift	281	dynamic/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	user-data/gor/3d-parent-film-id	Sources/gor/Stereo/VR180Controller.swift	282	dynamic/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	user-data/gor/chrome	Resources/vendor/mpv/scripts/photon-chrome.lua	687	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	user-data/gor/chrome	Resources/vendor/mpv/scripts/photon-chrome.lua	694	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	user-data/gor/crop-epoch-state	Resources/vendor/mpv/scripts/gor-fit.lua	17	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	user-data/gor/crop-load-state	Resources/vendor/mpv/scripts/gor-fit.lua	38	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	user-data/gor/crop-packet-receipt	Resources/vendor/mpv/scripts/gor-fit.lua	375	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	user-data/gor/fit	Sources/gor/Engine/MPVCommand.swift	114	dynamic/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	user-data/gor/fit	Sources/gor/Player/PPController.swift	4456	dynamic/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	user-data/gor/fit-anchor	Sources/gor/Engine/MPVCommand.swift	113	dynamic/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	user-data/gor/fit-anchor	Sources/gor/Engine/MPVCommand.swift	165	dynamic/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	user-data/gor/media-transition	Sources/gor/Player/PPController.swift	1346	bool	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	user-data/gor/media-transition	Sources/gor/Player/PPController.swift	1354	bool	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	user-data/gor/negativ	Resources/vendor/mpv/scripts/photon-negativ.lua	1231	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	user-data/gor/negativ	Resources/vendor/mpv/scripts/photon-negativ.lua	1239	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	user-data/gor/negativ	Resources/vendor/mpv/scripts/photon-negativ.lua	1258	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	user-data/gor/negativ	Resources/vendor/mpv/scripts/photon-negativ.lua	1280	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	user-data/gor/pip-window-owned	Sources/gor/App/AppDelegate.swift	107	dynamic/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	user-data/gor/pip-window-owned	Sources/gor/App/AppDelegate.swift	3076	bool	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	user-data/gor/pip-window-owned	Sources/gor/App/AppDelegate.swift	3080	dynamic/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	user-data/gor/stereo-window-owned	Sources/gor/Player/PPController.swift	1364	bool	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	user-data/gor/stereo-window-owned	Sources/gor/Player/PPController.swift	1375	dynamic/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	user-data/gor/window-transition	Sources/gor/App/AppDelegate.swift	2230	bool	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	user-data/gor/window-transition	Sources/gor/App/AppDelegate.swift	2425	bool	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	user-data/gor/window-transition	Sources/gor/App/AppDelegate.swift	2454	bool	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	user-data/vr180-look/applied-state	Resources/vendor/mpv/scripts/vr180-look.lua	864	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	user-data/vr180-look/distance-trace	Resources/vendor/mpv/scripts/vr180-look.lua	680	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	user-data/vr180-look/enabled	Resources/vendor/mpv/scripts/vr180-look.lua	1009	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	user-data/vr180-look/enabled	Resources/vendor/mpv/scripts/vr180-look.lua	1015	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	user-data/vr180-look/enabled	Resources/vendor/mpv/scripts/vr180-look.lua	994	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	user-data/vr180-look/film-frame	Resources/vendor/mpv/scripts/vr180-look.lua	470	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	user-data/vr180-look/film-frame	Resources/vendor/mpv/scripts/vr180-look.lua	632	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	user-data/vr180-look/film-frame	Resources/vendor/mpv/scripts/vr180-look.lua	710	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	user-data/vr180-look/film-frame	Resources/vendor/mpv/scripts/vr180-look.lua	711	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	user-data/vr180-look/installed-shader	Resources/vendor/mpv/scripts/vr180-look.lua	203	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	user-data/vr180-look/installed-shader	Resources/vendor/mpv/scripts/vr180-look.lua	2479	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	user-data/vr180-look/off-properties	Resources/vendor/mpv/scripts/vr180-look.lua	993	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	user-data/vr180-look/physical-gap-frac	Resources/vendor/mpv/scripts/vr180-look.lua	231	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	vd-lavc-skiploopfilter	Sources/gor/App/AppDelegate.swift	3949	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/App/AppDelegate.swift:3949
+property-set	vid	Sources/gor/Engine/MPVCommand.swift	141	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/Engine/MPVCommand.swift:141
+property-set	vid	Sources/gor/Engine/MPVCommand.swift	147	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/Engine/MPVCommand.swift:147
+property-set	video-aspect-override	Resources/vendor/mpv/scripts/vr180-look.lua	1140	string	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-set	video-aspect-override	Resources/vendor/mpv/scripts/vr180-look.lua	1155	string	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-set	video-aspect-override	Sources/gor/Player/PPController.swift	155	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/Player/PPController.swift:155
+property-set	video-aspect-override	Sources/gor/Player/PPController.swift	226	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/Player/PPController.swift:226
+property-set	video-aspect-override	Sources/gor/Player/PPController.swift	3025	string	TYPED	ROUTED_SITE_MATCH	Sources/gor/Player/PPController.swift:3025
+property-set	video-aspect-override	Sources/gor/UI/MenuActions.swift	334	dynamic/unresolved	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-set	video-crop	Resources/vendor/mpv/scripts/gor-fit.lua	310	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	video-crop	Resources/vendor/mpv/scripts/gor-fit.lua	387	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	video-crop	Resources/vendor/mpv/scripts/vr180-look.lua	977	string	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	video-crop	Sources/gor/Engine/MPVCommand.swift	64	dynamic/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set	video-pan-x	Sources/gor/UI/MenuActions.swift	276	number	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:276
+property-set	video-pan-y	Sources/gor/UI/MenuActions.swift	277	number	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:277
+property-set	video-rotate	Sources/gor/UI/MenuActions.swift	300	number	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:300
+property-set	video-zoom	Resources/vendor/mpv/scripts/gor-fit.lua	659	number	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-set	video-zoom	Resources/vendor/mpv/scripts/vr180-look.lua	1141	number	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-set	video-zoom	Sources/gor/UI/MenuActions.swift	275	number	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:275
+property-set	volume	Sources/gor/App/AppDelegate.swift	3579	dynamic/unresolved	TYPED	ROUTED_SITE_MATCH	Sources/gor/App/AppDelegate.swift:3579
+property-set	volume	Sources/gor/Player/PPController.swift	4817	dynamic/unresolved	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-set	volume	Sources/gor/UI/MenuActions.swift	1940	number	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:1940
+property-set	volume	Sources/gor/UI/SpineUI.swift	1279	dynamic/unresolved	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-set	volume	Sources/gor/UI/SpineUI.swift	1493	dynamic/unresolved	NAME_ONLY	NO_SITE_AT_THIS_LINE	
+property-set	volume-max	Sources/gor/UI/MenuActions.swift	1929	number	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:1929
+property-set	volume-max	Sources/gor/UI/MenuActions.swift	1941	number	TYPED	ROUTED_SITE_MATCH	Sources/gor/UI/MenuActions.swift:1941
+property-set	window-minimized	Sources/gor/App/AppDelegate.swift	2649	bool	TYPED	ROUTED_SITE_MATCH	Sources/gor/App/AppDelegate.swift:2649
+property-set-dynamic	'user-data/'..opts.prefix..'-recovery'	Resources/vendor/mpv/scripts/photon-shader-recovery.lua	32	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set-dynamic	'user-data/'..opts.prefix..'-recovery'	Resources/vendor/mpv/scripts/photon-shader-recovery.lua	68	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set-dynamic	\(prop)	Sources/gor/UI/SpineUI.swift	1876	dynamic/unresolved	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set-dynamic	key	Resources/vendor/mpv/scripts/vr180-look.lua	1165	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set-dynamic	key	Resources/vendor/mpv/scripts/vr180-look.lua	983	native	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set-dynamic	p	Resources/vendor/mpv/scripts/gor-fit.lua	547	number	NOT_ROUTED	NAME_NOT_ROUTED	
+property-set-dynamic	p	Resources/vendor/mpv/scripts/gor-fit.lua	624	number	NOT_ROUTED	NAME_NOT_ROUTED	

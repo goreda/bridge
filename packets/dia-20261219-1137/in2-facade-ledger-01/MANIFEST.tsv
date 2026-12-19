@@ -1,0 +1,6 @@
+path	bytes	sha256	role
+ledger/fixture/inventory.tsv	251	19bc29333d04e367dfbefd5de95bef0f93ba8363057e98ff1ddd578ef7b036eb	payload
+ledger/fixture/routed-names.tsv	152	bb8c22a8a73985a42dfc6391d273efdc71326b1dcd09234bbe0e51c0dcc43092	payload
+ledger/fixture/routed-sites.tsv	149	08f54aaabeb12a9e6be1a67ba467e4a35cff8379d2496f3f95daea1a97d09c5b	payload
+ledger/ledger.py	5971	fee4c6f58eae59a6eb78d40e2bb2fd93a9311ea2622f27f291df9a6bf685fc9e	payload
+ledger/ledger.tsv	122882	60ad5aa15d202d8cbf75a6f4e1d55cd0ae6ecf750841e6471c6df4e66baf562e	payload

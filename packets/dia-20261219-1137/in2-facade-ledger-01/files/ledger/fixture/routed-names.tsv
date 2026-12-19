@@ -1,0 +1,5 @@
+# routed names
+# revision: fixture
+# format: name<TAB>files that route it
+audio	Sources/gor/UI/MenuActions.swift
+pause	Sources/gor/UI/MenuActions.swift

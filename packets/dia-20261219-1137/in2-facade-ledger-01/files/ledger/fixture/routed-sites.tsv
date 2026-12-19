@@ -1,0 +1,4 @@
+# routed sites
+# revision: fixture
+name	inventory_type	operation	call site	status
+audio		property-mutate	Sources/gor/UI/MenuActions.swift:476	static
