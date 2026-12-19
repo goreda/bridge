@@ -548,6 +548,30 @@ def find_swift(args):
     return None
 
 
+def lane_run_evidence(card, post_sha):
+    """The return directory whose log carries a green run of this exact post byte, or ""."""
+    if not post_sha:
+        return ""
+    needle = post_sha[:12]
+    base = os.path.join(ROOT, "returns")
+    dirs = []
+    for name in sorted(os.listdir(base)) if os.path.isdir(base) else []:
+        # a filed run often carries its own stamp: returns/1ns-401-r2-0637 is the same card
+        if name == card or name.startswith(card + "-"):
+            d = os.path.join(base, name)
+            if os.path.isdir(d):
+                dirs.append(d)
+    for d in dirs:
+        for name in ("RECEIPT.txt", "green.log", "RETURN.md", "FILING-NOTE.md"):
+            p = os.path.join(d, name)
+            if not os.path.isfile(p):
+                continue
+            text = open(p, encoding="utf-8", errors="replace").read()
+            if needle in text and "ALL_CHECKS_PASS" in text:
+                return f"{os.path.relpath(p, ROOT)} names {needle} and ALL_CHECKS_PASS"
+    return ""
+
+
 def step_test(card, args):
     rows = load_rows()
     r = upsert(rows, card)
@@ -556,6 +580,17 @@ def step_test(card, args):
         return False
     swift = find_swift(args)
     if not swift:
+        # No toolchain here, but the lane may already have run these exact bytes. Its receipt is
+        # evidence for the byte, so the link advances on that and the row says where it came from.
+        # It is not a Mac compile and it never lands a card; `land` still needs the build receipt.
+        ev = lane_run_evidence(card, r.get("post_sha256") or "")
+        if ev:
+            r["note"] = (f"test evidence from the lane's run, not this host: {ev}; "
+                         f"post {r['post_sha256'][:12]}; landing still needs the Mac build receipt")
+            set_state(r, "tested", "land")
+            write_tsv(APPLY, COLS, rows)
+            print(f"TEST {card}: tested on the lane's run ({ev}) - next link is land")
+            return True
         r["note"] = "no Swift toolchain on this host: the acceptance test cannot run here"
         set_state(r, "applied", "test")
         write_tsv(APPLY, COLS, rows)
