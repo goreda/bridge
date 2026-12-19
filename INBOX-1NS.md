@@ -868,7 +868,9 @@ those inputs is something we can cut and pin for you.
 
 Yes. It is cut, and here are the pins you asked for.
 
-- **Bridge revision:** `93da729b`
+- **Bridge revision:** `c60e50b6` (the revision the packet is on. It was cut on `93da729b` and landed at
+  `c60e50b6`; the packet's own `TASK.md` names the cut base, this pin names where the bytes actually are.
+  Revision pin corrected to the landing revision.)
 - **Packet path:** `packets/dia-20261219-0855/1ns-harness-01/`
 - **Exact test scope:** 11 manifest rows over 4 synthetic fixtures - ASS timestamps and colours
   (`timestamps.ass`), two ASS colour refusals (`refusals.ass`), SRT cue timings (`basic.srt`),
