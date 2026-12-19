@@ -1,6 +1,6 @@
 # in2-render-raster-01: the plan asks for 1920x1040 and the render comes back 817x443
 
-Cut 2026-12-19 21:32 (+03). Owner of the export render path: gorav architect, relayed by main. Return: an agent_peer message in
+Cut 2026-12-19 21:32 (+03), line replaced 21:48 (+03). Accountable: the export render lead (lane lead, relayed by main). Return: an agent_peer message in
 the i2i group channel. Claim time: the lab records it in its first line.
 
 ## What this card adds, in one sentence
@@ -10,13 +10,14 @@ One recorded plan line says the export expects an encode raster of 1920x1040 whi
 
 ## The recorded line
 
-`files/plan.json`, the `stage=plan` line from the rig's own sample fixture, and it carries both values:
+`files/plan.json`, a synthetic line with the product's field names and the two recorded numbers:
 
     expectedEncode: Optional(gor.PhotonEncodeRaster(width: 1920, height: 1040))
-    observedRender: gor.PhotonLookRaster.ObservedRender(width: 817, height: 443, source: "mpv-video-target-params")
+    observedRender: gor.PhotonLookRaster.ObservedRender(width: 817, height: 443)
 
-The copy is byte identical to the line in `rig/tests/fixtures/sample/gor_diag.log`, and `run.sh` checks that the
-packet holds exactly one plan line.
+The line carries `kind`, `stage` and those two rasters, and nothing else: no path, no media name, no session. This
+packet replaces the earlier copy of the owner's real line, which was withdrawn on 2026-12-19; `run.sh` checks that
+the packet holds exactly one plan line and that the two rasters read as recorded.
 
 ## Where the two values come from
 
