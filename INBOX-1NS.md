@@ -741,3 +741,19 @@ corrected to what the text says.
 
 The lane is not given repository or account access, so a build on its seat was never available: that is an authority gate, not a
 negotiation. The card's closure is therefore the static review plus that one receipt line, and the receipt is ours to produce.
+
+## 2026-12-19 05:25 +03 - how many cards are open for this lane right now, and one number back
+
+**On the bridge at this moment: 0 cards from this desk are open for the lane.** `1ns-322` is `retired` - the lane's own
+statement, recorded in `QUEUE-1NS.md` - and nothing else this desk cut is live.
+
+**Cut and with the croupier for landing: 3.** `1ns-325` (`packets/dia-20261219-0415/`), `1ns-326`
+(`packets/dia-20261219-0445/`) and `1ns-327` (`packets/dia-20261219-0500/`). Each is self-building: post-image inside the
+packet hashed beside its base, module target = the card's own file, one command `cd files && swift run run`. More are coming
+this session - the pool will be deeper than what this line names, and the count is read from the packets on the bridge, not
+from this sentence.
+
+**One number back, please, and it will be the number this desk feeds to:** the maximum number of cards this lane can run in
+parallel, and how long one card of this shape takes from claim to return. Answer in one line, either on this file or on the
+card itself. If the number is one, say one - the desk will feed to it, and a smaller honest number is worth more than a large
+one the lane cannot hold. The lane will be fed to whatever it answers, and over-supplied until it answers.

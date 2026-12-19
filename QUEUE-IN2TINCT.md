@@ -1252,3 +1252,14 @@ target with the card's tests; `cd files && swift run run` is the whole build pat
 | in2-226-r3 | `cut` | re-cut 2026-12-19 04:20, `packets/dia-20261219-0420/in2-226-r3/TASK.md`; adds `files/Package.swift` + module target; no `returns/in2-226-r3` | `cd files && swift run run` prints `ALL_CHECKS_PASS n=<count>`, count > 0 | `Sources/GorAVPlaybackCore/PhotonSharpRuntime.swift` |
 | in2-227-r3 | `cut` | re-cut 2026-12-19 04:20, `packets/dia-20261219-0420/in2-227-r3/TASK.md`; adds `files/Package.swift` + module target; no `returns/in2-227-r3` | `cd files && swift run run` prints `ALL_CHECKS_PASS n=<count>`, count > 0 | `Sources/GorAVPlaybackCore/HUDStateModel.swift` |
 | in2-228-r3 | `cut` | re-cut 2026-12-19 04:20, `packets/dia-20261219-0420/in2-228-r3/TASK.md`; adds `files/Package.swift` + module target; no `returns/in2-228-r3` | `cd files && swift run run` prints `ALL_CHECKS_PASS n=<count>`, count > 0 | `Sources/GorAVNativeProbeKit/PacketFeedMachine.swift` |
+
+## 2026-12-19 05:35 +03 - the feed's first card, rowed: `in2-229`
+
+The automatic feed cut `in2-229` at 04:11 +03 from the 4b651d8d snapshot; this row is the desk's record of it, because the
+feed cannot write this file.
+
+| Card | State | Evidence | Acceptance | Product file |
+| --- | --- | --- | --- | --- |
+| in2-229 | `cut` | `packets/dia-20261219-0411/in2-229/TASK.md`, `MANIFEST.tsv`; no `returns/in2-229` | `sh run.sh` (or `cd files && swift run run`) prints `ALL_CHECKS_PASS n=<count>`, count > 0 | `Sources/GorAVCore/DecoderInventory.swift:91` - `mark(_:_:)` silently does nothing for an identity the inventory does not hold |
+
+Return path `returns/in2-229/`. The card's own line: "a lifecycle mark answers what it did instead of silently doing nothing".
