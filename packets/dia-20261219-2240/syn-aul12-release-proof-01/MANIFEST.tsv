@@ -1,4 +1,0 @@
-path	bytes	sha256	role
-ledger-clean.json	316	9bc5b1203a9e0561d1dc636862984972117bbd20314a5d8cfcd6cc3c21ddc17d	payload
-ledger-unsafe.json	316	bcbfc861470d6168eb1ba9e0e13df5e30dfc20c93847c49082fe784f62b6f819	payload
-ledger.py	1423	5466acf71586907b76f372f1caf6f80ecff554781e21f68b3aa42e40e621e836	payload

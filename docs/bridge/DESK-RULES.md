@@ -1029,8 +1029,8 @@ product-source test to neither lab and said a product card was a gor-lane card; 
 opposite and the instruction outranks the rule, so the rule is rewritten here rather than argued with.
 
 A product card goes to a lab. The labs do not cut product code: they cut the card's question and return measurement
-and evidence. A product-code change always lands through `goreda/instinct`, with architect review. A synthetic card
-exists only where it opens the way for a product card.
+and evidence. A product-code change always lands through `goreda/instinct`, with architect review. Rule 105 forbids
+the synthetic card outright, so nothing here may be read as allowing one.
 
 1. **What a lab returns.** A measurement and its evidence, against the question the card asks. The change itself is
    not the lab's, and a card never asks a lab to land one.
@@ -1038,8 +1038,9 @@ exists only where it opens the way for a product card.
    off that tree by the architect, because the desk cannot read it.
 3. **A decline for shape is still a return of sorts, and the table stays the desk's asset.** A card declined because
    its shape was wrong does not get re-cut for the same lab unchanged; what it carried becomes a desk asset.
-4. **A synthetic card is not a row.** It exists only where it opens the way for a product card, and it is named on
-   that product card's row in the lab's queue, never standing alone.
+4. **No pins, no card.** A row that cannot be pinned stays `NEEDS-PIN` in the lab's queue and is reported to main
+   as a missing pin, with the question it would ask and the site it would need. Rule 105 forbids the synthetic card
+   that the earlier wording of this rule allowed, and the four cut on 2026-12-19 leave the tree with this rule.
 
 ## 94. Two IoU numbers are only comparable when their fill rules match
 
