@@ -1,0 +1,6 @@
+path	bytes	sha256	role
+regen/decide_regen.py	6424	7b7ffa809a9773f353f5652fc006463f8de6735b62a8b0f797aaa8797f41eb45	payload
+regen/fixture/inventory-shifted.tsv	251	5e2d87086615bcc60a54c53c60a8be95319a3a59707260dde6199a9ad702cf29	payload
+regen/fixture/inventory.tsv	251	19bc29333d04e367dfbefd5de95bef0f93ba8363057e98ff1ddd578ef7b036eb	payload
+regen/fixture/routed-names.tsv	170	6abdfd7ea0ddfd0fdadda4461a4352ff7fce0cfa35354a9c0f2917b7a3e5e4c8	payload
+regen/fixture/routed-sites.tsv	149	08f54aaabeb12a9e6be1a67ba467e4a35cff8379d2496f3f95daea1a97d09c5b	payload
