@@ -57,3 +57,7 @@ in2-export-speed-scenarios-01	in2	packets/dia-20261219-2205/in2-export-speed-sce
 1ns-kni-raw-ring-scale-01	1ns	packets/dia-20261219-2128/1ns-kni-raw-ring-scale-01	2026-12-19T21:28:00+0300	2f32172eee1e8c1dce296633906de851ae49d9ac452131daf1c709bc7d1cbe72		
 in2-readback-cost-01	in2	packets/dia-20261219-2126/in2-readback-cost-01	2026-12-19T21:26:00+0300	2a4440b21403a9f4264d830ee29fe03f278ba35a5a4bd601ba05c725859fb50e		
 in2-render-cost-01	in2	packets/dia-20261219-2130/in2-render-cost-01	2026-12-19T21:30:00+0300	aca810cc1aa5f124860a0f955dd610d2401a2cbac4aa530fff3abca94df5866a		
+1ns-kni-span-census-01	1ns	packets/dia-20261219-2132/1ns-kni-span-census-01	2026-12-19T21:32:00+0300	9f9ee9ed1b1ec1ef8f12f17337899f3507c6ba39edb235c6ebcbdf6db12b886e		
+1ns-kni-dump-parity-01	1ns	packets/dia-20261219-2132/1ns-kni-dump-parity-01	2026-12-19T21:32:00+0300	84986ac7c3165d49af4c95d6fc5c7e33e0f1f618dc533e379eb917aeacadd884		
+in2-render-raster-01	in2	packets/dia-20261219-2132/in2-render-raster-01	2026-12-19T21:32:00+0300	28d192e27c8f527fd336dd10022ed9ae450c2d68db94bfe677c99afc33e94617		
+in2-x265-noasm-01	in2	packets/dia-20261219-2132/in2-x265-noasm-01	2026-12-19T21:32:00+0300	dc473b789247e4bcf01166854e287bd119dd7dbe3a93aee566da3ecf77077300		
