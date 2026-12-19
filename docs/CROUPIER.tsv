@@ -9768,11 +9768,13 @@ packets/dia-20261219-1126/1ns-harness-14/files/harness/timelines/overlap.tsv	gor
 packets/dia-20261219-1126/1ns-harness-14/files/harness/timelines/three.tsv	goreda/bridge@53f64a0d8f9fa14951886925d82c8c3e8f2f3299	1ns-harness-14	2026-12-19T11:26:15+03:00		
 packets/dia-20261219-1126/1ns-harness-14/files/harness/timelines/zero.tsv	goreda/bridge@53f64a0d8f9fa14951886925d82c8c3e8f2f3299	1ns-harness-14	2026-12-19T11:26:15+03:00		
 packets/dia-20261219-1126/1ns-harness-14/run.sh	goreda/bridge@53f64a0d8f9fa14951886925d82c8c3e8f2f3299	1ns-harness-14	2026-12-19T11:26:15+03:00		
-packets/dia-20261219-1127/in2-facade-regen-01/MANIFEST.tsv	goreda/bridge@fd17494ebcd6dca9ee69b38ef9238fc00ee75559	in2-facade-regen-01	2026-12-19T11:26:18+03:00		
-packets/dia-20261219-1127/in2-facade-regen-01/TASK.md	goreda/bridge@fd17494ebcd6dca9ee69b38ef9238fc00ee75559	in2-facade-regen-01	2026-12-19T11:26:18+03:00		
-packets/dia-20261219-1127/in2-facade-regen-01/files/regen/decide_regen.py	goreda/bridge@fd17494ebcd6dca9ee69b38ef9238fc00ee75559	in2-facade-regen-01	2026-12-19T11:26:18+03:00		
+packets/dia-20261219-1127/in2-facade-regen-01/MANIFEST.tsv	goreda/bridge@a5ff649742f62f221c1b99fbf3c965ee56a5acfc	in2-facade-regen-01	2026-12-19T11:27:44+03:00		
+packets/dia-20261219-1127/in2-facade-regen-01/TASK.md	goreda/bridge@a5ff649742f62f221c1b99fbf3c965ee56a5acfc	in2-facade-regen-01	2026-12-19T11:27:44+03:00		
+packets/dia-20261219-1127/in2-facade-regen-01/files/regen/decide_regen.py	goreda/bridge@a5ff649742f62f221c1b99fbf3c965ee56a5acfc	in2-facade-regen-01	2026-12-19T11:27:44+03:00		
 packets/dia-20261219-1127/in2-facade-regen-01/files/regen/fixture/inventory-shifted.tsv	goreda/bridge@fd17494ebcd6dca9ee69b38ef9238fc00ee75559	in2-facade-regen-01	2026-12-19T11:26:18+03:00		
 packets/dia-20261219-1127/in2-facade-regen-01/files/regen/fixture/inventory.tsv	goreda/bridge@fd17494ebcd6dca9ee69b38ef9238fc00ee75559	in2-facade-regen-01	2026-12-19T11:26:18+03:00		
 packets/dia-20261219-1127/in2-facade-regen-01/files/regen/fixture/routed-names.tsv	goreda/bridge@fd17494ebcd6dca9ee69b38ef9238fc00ee75559	in2-facade-regen-01	2026-12-19T11:26:18+03:00		
 packets/dia-20261219-1127/in2-facade-regen-01/files/regen/fixture/routed-sites.tsv	goreda/bridge@fd17494ebcd6dca9ee69b38ef9238fc00ee75559	in2-facade-regen-01	2026-12-19T11:26:18+03:00		
-packets/dia-20261219-1127/in2-facade-regen-01/run.sh	goreda/bridge@fd17494ebcd6dca9ee69b38ef9238fc00ee75559	in2-facade-regen-01	2026-12-19T11:26:18+03:00		
+packets/dia-20261219-1127/in2-facade-regen-01/run.sh	goreda/bridge@a5ff649742f62f221c1b99fbf3c965ee56a5acfc	in2-facade-regen-01	2026-12-19T11:27:44+03:00		
+packets/dia-20261219-1127/in2-facade-regen-01/files/regen/typed-regen-only.tsv	goreda/bridge@a5ff649742f62f221c1b99fbf3c965ee56a5acfc	in2-facade-regen-01	2026-12-19T11:27:44+03:00		
+packets/dia-20261219-1127/in2-facade-regen-01/files/regen/typed-shipped-only.tsv	goreda/bridge@a5ff649742f62f221c1b99fbf3c965ee56a5acfc	in2-facade-regen-01	2026-12-19T11:27:44+03:00		
