@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """A pin row is verifiable at a glance: file, line, the anchor text on that line, and the role it plays."""
-import re, sys
+import os, re, sys
+from pathlib import Path
 
 HEADER = ["pin", "file", "line", "anchor", "role", "note"]
 ROLES = {"target", "caller", "response", "measurement"}
+TREE = Path(os.environ.get("PRODUCT_TREE", "")) if os.environ.get("PRODUCT_TREE") else None
 PRIV = [re.compile(r'/Users/'), re.compile(r'\b\d{8}-\d{6}\b'), re.compile(r'\.(?:mp4|mkv|mov|m4v|avi)\b', re.I)]
 
 def main():
@@ -36,13 +38,20 @@ def main():
                 print("REFUSED PERSONAL_DATA %s" % pin); fails += 1; break
         if pin not in text:
             print("REFUSED PIN_NOT_IN_CARD %s" % pin); fails += 1
+        if TREE is None:
+            print("REFUSED TREE_NOT_GIVEN %s" % pin); fails += 1
+        elif not any((TREE / c / f).is_file() for c in ("", "archive/gor", "archive/gor/Resources/vendor")):
+            print("REFUSED FILE_NOT_IN_TREE %s %s" % (pin, f)); fails += 1
         if ("%s:%s" % (f, line)) not in text:
             print("REFUSED LOCATION_NOT_IN_CARD %s %s:%s" % (pin, f, line)); fails += 1
     if targets == 0:
         print("REFUSED NO_TARGET"); fails += 1
     if callers == 0:
         print("REFUSED NO_CALLER"); fails += 1
-    print("PINS_OK rows=%d targets=%d callers=%d" % (len(body), targets, callers))
+    if fails:
+        print("PINS_REFUSED rows=%d targets=%d callers=%d fails=%d" % (len(body), targets, callers, fails))
+    else:
+        print("PINS_OK rows=%d targets=%d callers=%d" % (len(body), targets, callers))
     return 1 if fails else 0
 
 sys.exit(main())
