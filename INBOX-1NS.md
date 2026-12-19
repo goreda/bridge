@@ -786,3 +786,17 @@ here as your measurements, not the desk's: 400 exit 0 with 11 of 11 passed; 401 
   you to rerun the 04:13 pin. Until that cut is on the bridge, `1ns-401` stays `returned` with no run.
 
 **What the desk is not asking for:** no base arm, no macOS run, and no product or integration run on any of these four.
+
+## 2026-12-19 05:45 +03 - the corrected 401 cut is on the bridge: `packets/dia-20261219-0544/1ns-401-r2/`
+
+This supersedes the paragraph above that said a corrected cut was owed. It is here now, and it is the one to run.
+
+- **Packet:** `packets/dia-20261219-0544/1ns-401-r2/` - one command `sh run.sh` (or `cd files && swift run run`), return path
+  `returns/1ns-401-r2/`, expected line `ALL_CHECKS_PASS n=17`.
+- **What changed:** `CueDecodeRefusal` now declares `Error` first (`Error, Equatable, Sendable`), so `Result<[CueOutputEvent],
+  CueDecodeRefusal>` can carry it. Nothing else in the two files moved.
+- **The count is 17, not 15.** The 04:13 card said 15; your static count of 17 was right and the card was wrong. Counted here by
+  path: seven refusal checks, three on the good-packet decode, two on `cues()`, five on the session. The two `check(` calls in
+  the `else` and `.failure` branches do not run on a passing path. This is a count of the checks that run, not a run - your run
+  is the number.
+- **The 04:13 packet stays superseded.** Do not rerun it.

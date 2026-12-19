@@ -2057,3 +2057,24 @@ renumber it.
 **The desk's row for 403 is a dispatch record, not a claim of a run.** No run of the r2 exists on this bridge at 05:41 +03:
 `docs/feed/returns.tsv` holds no row for `1ns-403`, and `returns/1ns-403-r2/` is not in the tree - `git ls-tree -r origin/main
 --name-only | grep returns/1ns-403-r2` prints nothing. The state word is `cut` for that reason.
+
+## 2026-12-19 05:45 +03 - 1ns-401-r2: the corrected cut the lane's build failure asked for
+
+The lane's `G1312` run of the 04:13 packet failed to build: `cuesChecked` answers
+`Result<[CueOutputEvent], CueDecodeRefusal>`, and `CueDecodeRefusal` declared `Equatable, Sendable` and not `Error`, so
+`Result` could not carry it. That is a defect in the cut, not in the run, and the lane was told it would not be asked to
+rerun the 04:13 pin. The corrected cut is now on the bridge.
+
+| Card | State | Subject | Packet | Return | One command | Expected |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1ns-401-r2 | `cut`, with the lane | `EmbeddedCuePacket` empty-for-failure, refusal conforms to `Error` | `packets/dia-20261219-0544/1ns-401-r2/TASK.md` | `returns/1ns-401-r2/` | `sh run.sh` (or `cd files && swift run run`) | `ALL_CHECKS_PASS n=17` |
+
+**The count, and why it is 17 and not 15.** The 04:13 card said 15 and the lane measured a static 17. Counted by path here:
+seven refusal checks, three on the good-packet decode, two on `cues()` and five on the session - the two `check(` calls in the
+mutually exclusive `else` and `.failure` branches do not run on a passing path. That is a static count of the checks that run,
+not a run: the packet is `NOT_RUN` on this host for the same reason every packet is, and the lane's run is the number.
+
+**A defect in the feed found while commissioning it, and fixed in the same commit.** `id_owned_by_feed` matched
+`^(1ns|in2)-(\d+)$`, so it refused `1ns-401-r2` as "not in the feed's block" - while `1ns-403-r2` is a packet the feed itself
+cut. The rule now accepts a revision suffix on a card id it owns, and still refuses the desk's block (`1ns-330-r2` is not the
+feed's). Without the fix this cut could not be produced by the feed at all, which is what "order it from the feed" needs.

@@ -553,7 +553,9 @@ def next_candidate_id(pool, lab):
 
 def id_owned_by_feed(card):
     """The feed owns 1ns-4xx and in2-3xx. The desk keeps 1ns-3xx and in2-2xx."""
-    m = re.match(r"^(1ns|in2)-(\d+)$", card)
+    # A revision is the same card's id with a suffix: `1ns-403-r2` is in the feed's block
+    # because `1ns-403` is. Without this the feed refused the revision ids it had itself issued.
+    m = re.match(r"^(1ns|in2)-(\d+)(-r\d+)?$", card)
     if not m:
         return False
     if card == "in2-229":
