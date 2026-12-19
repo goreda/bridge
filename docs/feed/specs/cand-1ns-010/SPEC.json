@@ -1,0 +1,22 @@
+{
+  "card": "cand-1ns-010",
+  "lab": "1ns",
+  "title": "TODO: one line, what the product does wrong at Sources/GorAVSubtitles/SubtitleSchedule.swift:75",
+  "files": [
+    "Sources/GorAVSubtitles/SubtitleSchedule.swift"
+  ],
+  "tests": [
+    "ACCEPTANCE-tests.swift"
+  ],
+  "include_modules": [],
+  "module": "GorAVSubtitles",
+  "acceptance": [
+    "TODO: the refusal or answer this card makes explicit",
+    "TODO: the behaviour that must not change"
+  ],
+  "expect": "the test prints ALL_CHECKS_PASS n=<count> with count > 0",
+  "gap": "an empty value stands in for a failure: guard !cue.startSeconds.isNaN, !cue.endSeconds.isNaN else { return 0 }",
+  "base_ref": "snapshot:gorav-4b651d8d-modules@4b651d8d",
+  "base_sha256": "845bf18470daea7e7c71e5ab9e08cce9f83cff023971c35a4f6343ddfeb08995",
+  "consumer_call_sites": "0"
+}

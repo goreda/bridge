@@ -1,0 +1,22 @@
+{
+  "card": "cand-in2-231",
+  "lab": "in2",
+  "title": "TODO: one line, what the product does wrong at Sources/GorAVCore/Boundary.swift:48",
+  "files": [
+    "Sources/GorAVCore/Boundary.swift"
+  ],
+  "tests": [
+    "ACCEPTANCE-tests.swift"
+  ],
+  "include_modules": [],
+  "module": "GorAVCore",
+  "acceptance": [
+    "TODO: the refusal or answer this card makes explicit",
+    "TODO: the behaviour that must not change"
+  ],
+  "expect": "the test prints ALL_CHECKS_PASS n=<count> with count > 0",
+  "gap": "an empty value stands in for a failure: public var current: UInt64 { guard let c = cell else { return 0 }; return gorav_aload(c) } [in c]",
+  "base_ref": "snapshot:gorav-4b651d8d-modules@4b651d8d",
+  "base_sha256": "6a206697b39630237aad96d11526a320bfd144049183371be3ce340f9038e980",
+  "consumer_call_sites": "14"
+}

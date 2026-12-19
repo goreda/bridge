@@ -1,0 +1,22 @@
+{
+  "card": "cand-1ns-006",
+  "lab": "1ns",
+  "title": "TODO: one line, what the product does wrong at Sources/GorAVSubtitles/SubtitleController.swift:135",
+  "files": [
+    "Sources/GorAVSubtitles/SubtitleController.swift"
+  ],
+  "tests": [
+    "ACCEPTANCE-tests.swift"
+  ],
+  "include_modules": [],
+  "module": "GorAVSubtitles",
+  "acceptance": [
+    "TODO: the refusal or answer this card makes explicit",
+    "TODO: the behaviour that must not change"
+  ],
+  "expect": "the test prints ALL_CHECKS_PASS n=<count> with count > 0",
+  "gap": "absence is indistinguishable from failure: guard primaryVisible, let s = primarySchedule else { return nil }",
+  "base_ref": "snapshot:gorav-4b651d8d-modules@4b651d8d",
+  "base_sha256": "4b9a7486b8507856b292a50c19ed3f855394df9f1f866c1d71cb8eea6290d7b2",
+  "consumer_call_sites": "5"
+}

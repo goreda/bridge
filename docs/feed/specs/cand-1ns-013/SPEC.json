@@ -1,0 +1,22 @@
+{
+  "card": "cand-1ns-013",
+  "lab": "1ns",
+  "title": "TODO: one line, what the product does wrong at Sources/GorAVSubtitles/EmbeddedCuePacket.swift:40",
+  "files": [
+    "Sources/GorAVSubtitles/EmbeddedCuePacket.swift"
+  ],
+  "tests": [
+    "ACCEPTANCE-tests.swift"
+  ],
+  "include_modules": [],
+  "module": "GorAVSubtitles",
+  "acceptance": [
+    "TODO: the refusal or answer this card makes explicit",
+    "TODO: the behaviour that must not change"
+  ],
+  "expect": "the test prints ALL_CHECKS_PASS n=<count> with count > 0",
+  "gap": "an empty value stands in for a failure: guard !payload.isEmpty, let text = String(data: payload, encoding: .utf8) else { return [] } [in cues]",
+  "base_ref": "snapshot:gorav-4b651d8d-modules@4b651d8d",
+  "base_sha256": "11a30b20bb43e425689b0182f340f77769679afe99d75bf889d1768c5abb7195",
+  "consumer_call_sites": "22"
+}

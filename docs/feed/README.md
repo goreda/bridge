@@ -1,0 +1,137 @@
+# The automatic lab feed
+
+Built 2026-12-19 under the owner's order that night: *"otomatik besleme sistemi kurun"*, *"iş çıkarmalı.
+iş ürüne girmeli"*, *"sistemi böyle kurun"* and *"zincirin hiç bir kısmında takılma olmamalı"*.
+
+One command per cycle, from the repository root:
+
+    python3 docs/feed/feed.py round
+
+A round runs the five parts below in order and prints one line. It exits 0 on a clean round and 1 when
+any link of the chain is stalled. A round that changes a file is worth a commit; a round that changes
+nothing writes nothing (the repository's no-records rule).
+
+## The chain, and the file each part owns
+
+| Part | Reads | Writes | What it guarantees |
+| --- | --- | --- | --- |
+| `mine` | product source (`--product`, `$FEED_PRODUCT`, `/home/sandbox/work/gorav`, else the newest `snapshots/main-bytes/gorav-*`) | `pool.tsv`, `mined.tsv` | each lab has a standing pool of candidates; a line judged once is never judged again |
+| `cut` | `specs/<card>/` | `packets/dia-<ts>/<card>/` | a card is cut only with a real gap and a named acceptance test, and its packet builds on its own |
+| `intake` | `returns/inbox/<lab>/<id>/`, `returns/<id>/` | `returns.tsv`, `answers/<card>.md` | every return is applied or answered with a written reason; every card has a return path |
+| `measure` | `docs/DISPATCH.tsv`, `returns.tsv`, `pool.tsv`, product | `rounds.tsv` | per lab, per round: placed, claimed, returned, applied |
+| `stalls` | all of the above | `STALLS.md` | every stalled link is named with the fix this round attempted |
+
+**Applied is the only number that counts as progress.** Placed, claimed and returned are diagnostics.
+
+## mine - the seam pool
+
+A candidate is one line of product source in one of the seam classes the desk already works in: a
+failure that arrives as a plausible value.
+
+| Class | Pattern | What it hides |
+| --- | --- | --- |
+| `nullable-default` | `?? 0` / `?? ""` / `?? []` | a missing value becomes a plausible default |
+| `success-on-noop` | `else { return true }` | a call that did not run answers success |
+| `refusal-no-reason` | `else { return false }` | a refusal is answered without a reason |
+| `discarded-throw` | `try?` | a thrown failure is discarded |
+| `silent-catch` | `catch {` | a caught failure is dropped |
+| `nil-for-failure` | `guard ... else { return nil }` | absence is indistinguishable from failure |
+| `empty-for-failure` | `else { return 0 }` / `[]` / `""` | an empty value stands in for a failure |
+
+A row carries the file, the line number, the **sha1 of the line's text** and the file's sha256 at the
+tree it was read from. The line hash, not the line number, is the identity: a line that moves is still
+the same candidate, and a line whose text changed is a different one and may be mined again.
+
+`mined.tsv` records every line ever judged, whatever became of it, so a line that was rejected or
+applied is never mined a second time. When a cut card's post-image is in the product, its line is
+`applied` - not a candidate.
+
+The floor is three candidates per lab (desk rule 3: a queue below three cut-ready is refilled in the
+same round). A round mines at most two candidates per file and eight new rows per lab, so one file
+cannot flood the pool.
+
+## cut - a packet that stands alone
+
+A card is cut from `docs/feed/specs/<card>/`:
+
+    SPEC.json          card, lab, title, files, tests, acceptance, expect
+    patched/<path>     the product file as it will be after the fix, at its product-relative path
+    tests/<name>.swift the acceptance test
+
+The cutter refuses, with the reason, when the spec has no test or no patched file. That is the
+"nothing invented as a card" rule enforced by the program: a card is a named gap plus a named test.
+
+It then assembles the packet so that the lab needs nothing from the private repository:
+
+1. resolves the card's module from the product's own `Package.swift` (the manifest, never a header),
+2. copies every file of that module and of every module it depends on, transitively,
+3. drops the patched file over its product path,
+4. writes a `Package.swift` declaring one target per module plus an executable `run` target,
+5. checks that every `import` in the packet resolves to a declared target or a system module, and
+   refuses the cut, naming the module, when it does not,
+6. writes `MANIFEST.tsv` (path, bytes, sha256, role) and `run.sh` - one command, `sh run.sh`.
+
+Without a Swift toolchain the packet is **NOT_RUN** and its `TASK.md` says so. The program never
+claims a run it did not see.
+
+Before cutting, the candidate's line is re-read at the same hash. If the tree moved, the row is marked
+`stale` and is not cut against bytes nobody can identify.
+
+## intake - applied or answered, never unread
+
+Every directory under `returns/inbox/<lab>/` and `returns/<id>/` is recorded in `returns.tsv` with:
+
+- `failed-verification` - `SHA256SUMS` present and a file does not match; not mirrored;
+- `not-run` - no `toolchain:` line, so the return carries no run of its own;
+- `taken` - the return carries the lab's own `toolchain:` line (desk rule 72);
+- `recut` - the return reports a missing module or file, named in the note;
+- `applied` - the card's post-image is in the product.
+
+An inbox return that verifies is mirrored to `returns/<id>/` with a `DESK-NOTE.txt`, the archive's
+shape. A return that is not applied and is still live gets `answers/<card>.md` with the reason, so no
+return sits unread.
+
+## measure - the four numbers
+
+Per lab, per round, cumulative and delta against the previous round:
+
+- **placed** - cards in `docs/DISPATCH.tsv` for that lab (the placement record);
+- **claimed** - placed cards whose return carries a `toolchain:` line;
+- **returned** - placed cards with any return directory;
+- **applied** - pool cards whose post-image sha256 is the product file's sha256 at this round's tree.
+
+`applied` is unmeasurable without a product tree, and is then reported as unmeasurable, never as zero.
+
+## stalls - a stall is a defect, not news
+
+| Link | Stall | Fix attempted in the same round |
+| --- | --- | --- |
+| `seam-pool` | a lab below its floor | mining ran; if the pool is still short the line says a new lane is needed |
+| `cut` | a candidate older than one round with no packet | spec present: cut this round; no spec: the acceptance test is named as the missing part |
+| `claim` | a card placed more than one round ago with no claim | one card line re-stated in the lab's queue by the operator |
+| `return` | a card placed more than six hours ago with no return | one status line owed to the lab's inbox by the operator |
+| `intake` | a return older than thirty minutes not applied | answered in `answers/` this round; applied next |
+
+Only cards placed inside the last 24 hours are live for the claim and return links; the archive's 593
+dispatches are the baseline, not a stall list. The total is always printed, the printed lines are
+capped at 40, and the full list is in `STALLS.md`.
+
+## Where it plugs in
+
+- The 5-minute lane (`lab kart akışı`, the desk seat) and the desk croupier stay the operators: the
+  lane runs `round` each cycle, acts on the `STALL` lines, and commits what changed.
+- The desk writes the spec (the acceptance test is the one authored input); everything after that is
+  mechanical.
+- The product tree the round reads is named in every row it writes. A round run from a snapshot says
+  so in `product_ref`, and its candidates must be re-read at the live tip before a cut.
+
+## Files
+
+    feed.py        the program (Python 3 standard library only)
+    pool.tsv       standing candidates, one row per candidate
+    mined.tsv      every product line ever judged, so nothing is judged twice
+    returns.tsv    every return directory, with its state and its path
+    rounds.tsv     the measurement, one row per lab per round
+    STALLS.md      appended stall lines: link, subject, detail, fix attempted
+    specs/         card specs (authored: the gap's test)
+    answers/       the written reason for every live return that is not applied
