@@ -1485,6 +1485,9 @@ def measure(args):
     write_tsv(ROUNDS, ROUND_COLS, rounds)
     line = " | ".join(fmt_lab(lab, stats[lab]) for lab in LABS)
     print(f"MEASURE round {rnd} ({label}): {line}")
+    print("LEDGER applied(feed) counts only cards this feed cut that reached `landed` in "
+          "docs/feed/apply.tsv. The desk's returns are not in that ledger and are not counted "
+          "here; placed/claimed/returned come from the dispatch ledger and do include desk cards.")
     for miner in ("value", "documented", ""):
         cand = sum(1 for r in pool if (r.get("miner") or "") == miner and r["state"] == "candidate")
         cutn = sum(1 for r in pool if (r.get("miner") or "") == miner and r["state"] in ("cut", "applied"))
@@ -1495,11 +1498,14 @@ def measure(args):
 def fmt_lab(lab, s):
     d = s.get("delta", {})
 
-    def one(k):
-        return f"{k}={s[k]}" + (f"(+{d[k]})" if d.get(k) else "")
+    def one(k, label=None):
+        return f"{label or k}={s[k]}" + (f"(+{d[k]})" if d.get(k) else "")
 
-    return (f"{lab} {one('placed')} {one('claimed')} {one('returned')} {one('applied')} "
-            f"pool={s['pool']}")
+    # The name carries the ledger. `applied` is read from docs/feed/apply.tsv, which only holds
+    # cards this feed cut; the desk's own returns are in a different ledger and are not read
+    # here, so the number is honestly labelled rather than quietly short.
+    return (f"{lab} {one('placed')} {one('claimed')} {one('returned')} "
+            f"{one('applied', 'applied(feed)')} pool={s['pool']}")
 
 
 # ----------------------------------------------------------------------------- stalls
@@ -1638,7 +1644,7 @@ def status(args):
     last = rounds[-2:]
     for r in last:
         print(f"round {r['round']} {r['ts']} {r['lab']}: pool={r['pool']} placed={r['placed']} "
-              f"claimed={r['claimed']} returned={r['returned']} applied={r['applied']}")
+              f"claimed={r['claimed']} returned={r['returned']} applied(feed)={r['applied']}")
     for lab in LABS:
         n = sum(1 for r in pool if r["lab"] == lab and r["state"] == "candidate")
         print(f"pool {lab}: {n} candidate(s)")
