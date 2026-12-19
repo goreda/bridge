@@ -1,0 +1,5 @@
+scenario	value	max	verdict
+export.frame.wall_ms	99.8	120	GREEN
+export.encode.libavcodec	49.0	60	GREEN
+export.render.readback	16.6	2	RED
+export.convert.sws	9.1	5	RED

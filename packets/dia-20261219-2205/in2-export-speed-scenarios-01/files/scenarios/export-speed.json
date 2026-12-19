@@ -1,0 +1,41 @@
+{
+  "boundary": "the simulator speaks from recorded observations; it is not Apple's behaviour.",
+  "scenarios": [
+    {
+      "id": "export.frame.wall_ms",
+      "surface": "export.frame.wall_ms",
+      "per_session": true,
+      "expect": {
+        "max": 120
+      },
+      "why": "24 fps needs 41.7 ms; a 3x margin is the budget. The fixture's own line gives frame-step=50.8 plus encode=49.0, so the derived per-frame wall is 99.8 ms, inside the budget; the recorded 404 ms/frame of the noasm pure-C path is far outside it."
+    },
+    {
+      "id": "export.encode.libavcodec",
+      "surface": "export.encode.libavcodec",
+      "per_session": true,
+      "expect": {
+        "max": 60
+      },
+      "why": "x265 with assembly at 1080p10bit sits around 20-40 ms/frame. The fixture's line carries encode=49.0, inside the budget; the recorded 264.5 ms/frame is the noasm build and is outside it."
+    },
+    {
+      "id": "export.render.readback",
+      "surface": "export.render.readback",
+      "per_session": true,
+      "expect": {
+        "max": 2
+      },
+      "why": "the encode plan's first item is removing the CPU readback. The fixture's line carries readback=16.6, outside the budget; the recorded 16.1 is outside it too."
+    },
+    {
+      "id": "export.convert.sws",
+      "surface": "export.convert.sws",
+      "per_session": true,
+      "expect": {
+        "max": 5
+      },
+      "why": "one colour-managed conversion pass per frame. The fixture's line carries sws=9.1, outside the budget; the recorded 9.9 is outside it too."
+    }
+  ]
+}
