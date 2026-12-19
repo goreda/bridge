@@ -1,0 +1,32 @@
+# archive/gor/Tests/GorAVLogLines/main.swift at delivery-a3@be34e5ebf5f2423c2b2ca82b4bf2c1768155dbb0
+# whole file sha256=8be9d5a99719cd29d3f115b6941d57d9734c47b3549a9c841ad9b56b4b10030b bytes=7519 lines=89
+# whole file NOT disclosed: 2 line(s) carry a private runtime id (77,80)
+# this file is the verbatim text of lines 64-89 minus the held lines, each replaced by a marker
+# exit( sites: 89
+
+   64  for t in tokens {
+   65      check(L.decodeLine(zeroCopy: false, reason: t) == "[gorav] decode vt zero-copy=no reason=\(t)", "decode no, reason token passed through: \(t)")
+   66  }
+   67  check(L.decodeLine(zeroCopy: true, reason: "vt-codec-open-failed") == "[gorav] decode vt zero-copy=yes reason=vt-codec-open-failed", "decode yes with a reason prints both")
+   68  check(L.decodeLine(zeroCopy: false, reason: "") == "[gorav] decode vt zero-copy=no reason=", "empty-string reason is passed through unchanged (not turned into none)")
+   69  
+   70  // ---- in2-19 additions ----
+   71  check(L.decodeLine(zeroCopy: false, reason: nil, placeholder: "none") == "[gorav] decode vt zero-copy=no reason=none", "placeholder none (explicit) = default")
+   72  check(L.decodeLine(zeroCopy: false, reason: nil, placeholder: "-") == "[gorav] decode vt zero-copy=no reason=-", "placeholder '-' (1ns-12 style), no reason")
+   73  check(L.decodeLine(zeroCopy: true, reason: nil, placeholder: "-") == "[gorav] decode vt zero-copy=yes reason=-", "placeholder '-', yes")
+   74  check(L.decodeLine(zeroCopy: false, reason: "vt-codec-open-failed", placeholder: "-") == "[gorav] decode vt zero-copy=no reason=vt-codec-open-failed", "a real reason ignores the placeholder")
+   75  check(L.decodeLine(zeroCopy: false, reason: nil, placeholder: "") == "[gorav] decode vt zero-copy=no reason=", "empty placeholder printed as given")
+   76  check(L.decodeLine(zeroCopy: false, reason: "") == "[gorav] decode vt zero-copy=no reason=", "empty-string reason still passes through unchanged (not the placeholder)")
+   77* [held: private runtime id]
+   78      ("/a", "a"), ("a/", "a"), ("//a//b", "b"), ("/dir with space/My Film (2020).mkv", "My Film (2020).mkv"), ("C:\\x\\y.mkv", "C:\\x\\y.mkv"), ("/a/.hidden", ".hidden"), ("/a/..", ".."), ("/é/ünï.mkv", "ünï.mkv"), ("http://h/p/q.mkv", "q.mkv")]
+   79  for (i, e) in bn { check(L.basename(i) == e, "basename \"\(i)\" -> \"\(e)\"") }
+   80* [held: private runtime id]
+   81  check(L.openLine(path: "/a/b/") == "[gorav] open b", "open line, trailing slash")
+   82  check(L.openLine(path: "") == "[gorav] open" && L.openLine(path: "///") == "[gorav] open" && L.openLine(path: nil) == "[gorav] open", "open line with no component (empty, only slashes, nil) is the plain line")
+   83  check(L.openLine() == "[gorav] open", "openLine() unchanged")
+   84  
+   85  print("")
+   86  print("case                               n    expected                                     got")
+   87  table.forEach { print($0) }
+   88  print(failures == 0 ? "ALL PASS" : "FAILURES=\(failures)")
+   89  exit(Int32(failures))

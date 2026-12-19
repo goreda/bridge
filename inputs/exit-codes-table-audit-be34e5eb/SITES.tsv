@@ -1,0 +1,23 @@
+path_at_pin	line	kind	expression	codes
+archive/gor/Sources/gor/App/AppDelegate-Menu.swift	1049	ternary	claimedPhase == 3 ? 71 : 70	71,70
+archive/gor/Sources/gor/App/AppDelegate.swift	403	literal	72	72
+archive/gor/Sources/gor/App/AppDelegate.swift	517	literal	1	1
+archive/gor/Sources/gor/App/main.swift	14	literal	0	0
+archive/gor/Sources/gor/App/main.swift	18	variable	code	
+archive/gor/Sources/gor/App/main.swift	19	variable	code	
+archive/gor/Sources/gor/App/main.swift	23	variable	code	
+archive/gor/Sources/gor/App/main.swift	24	variable	code	
+archive/gor/Sources/gor/App/main.swift	25	variable	ThreeDSelfTestCLI.run()	
+archive/gor/Sources/gor/Camera/Runtime.swift	1157	literal	75	75
+archive/gor/Sources/gor/Camera/Runtime.swift	1226	literal	76	76
+archive/gor/Sources/gor/Camera/Runtime.swift	1390	literal	0	0
+archive/gor/Sources/gor/Camera/Runtime.swift	1391	literal	0	0
+archive/gor/Sources/gor/Camera/Runtime.swift	1516	literal	0	0
+archive/gor/Sources/gor/Camera/Runtime.swift	1940	literal	0	0
+archive/gor/Sources/gor/Export/UI.swift	1941	variable	run()	
+archive/gor/Sources/gor/Playback/Gates.swift	238	ternary	failed ? 1 : (partials > 0 ? 3 : 0)	1,3,0
+archive/gor/Sources/gor/Playback/Gates.swift	274	ternary	failed ? 1 : (partials > 0 ? 3 : 0)	1,3,0
+archive/gor/Sources/gor/Playback/Gates.swift	319	literal	2	2
+archive/gor/Sources/gor/ThreeD/Prepare.swift	498	literal	125	125
+archive/gor/Sources/gor/ThreeD/Prepare.swift	501	literal	125	125
+archive/gor/Sources/gor/UI/PanelFramesDump.swift	45	literal	0	0

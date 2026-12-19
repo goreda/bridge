@@ -1,0 +1,22 @@
+table_line	claimed_path	claimed_line	actual_line_at_pin	resolved_path
+18	UI/PanelFramesDump.swift	45	exit(0)	archive/gor/Sources/gor/UI/PanelFramesDump.swift
+19	App/main.swift	14	if CommandLine.arguments.contains("--bootcheck") { exit(0) }	archive/gor/Sources/gor/App/main.swift
+20	Camera/Runtime.swift	1343	private func directLog(_ message: String) { sink.send(CameraHelperIPC.Event(ev: "log", channel: "direct", message: message)) }	archive/gor/Sources/gor/Camera/Runtime.swift
+21	Playback/Gates.swift	238	Foundation.exit(failed ? 1 : (partials > 0 ? 3 : 0))	archive/gor/Sources/gor/Playback/Gates.swift
+22	Playback/Gates.swift	238	Foundation.exit(failed ? 1 : (partials > 0 ? 3 : 0))	archive/gor/Sources/gor/Playback/Gates.swift
+23	App/AppDelegate.swift	517	guard StagedRunPaths.prepare() else { quitDebug("staged prepare failed"); exit(1) }	archive/gor/Sources/gor/App/AppDelegate.swift
+24	Playback/Gates.swift	319	line("C0.local-fixture", false, "explicit existing local media required"); exit(2)	archive/gor/Sources/gor/Playback/Gates.swift
+25	Playback/Gates.swift	238	Foundation.exit(failed ? 1 : (partials > 0 ? 3 : 0))	archive/gor/Sources/gor/Playback/Gates.swift
+26	App/AppDelegate-Menu.swift	1038	let exitCode = claimedPhase == 3 ? 71 : 70	archive/gor/Sources/gor/App/AppDelegate-Menu.swift
+28	App/AppDelegate.swift	403	_exit(72)	archive/gor/Sources/gor/App/AppDelegate.swift
+29	Camera/Runtime.swift	1137	try sampler.run()	archive/gor/Sources/gor/Camera/Runtime.swift
+30	Camera/Runtime.swift	1226	stopSessionLocked(generation: generation) { exit(76) }	archive/gor/Sources/gor/Camera/Runtime.swift
+31	ThreeD/Prepare.swift	498	guard getppid() == owner else { _exit(125) }	archive/gor/Sources/gor/ThreeD/Prepare.swift
+43	App/main.swift	18	if let code = PrepareWorker.cli(arguments: CommandLine.arguments) { exit(code) }	archive/gor/Sources/gor/App/main.swift
+43	ThreeD/Prepare.swift	1205	let job = try? JSONDecoder().decode(Job.self, from: data), job.fps > 0, job.frames > 0 else { return 64 }	archive/gor/Sources/gor/ThreeD/Prepare.swift
+44	App/main.swift	19	if let code = KitCompiledCache.probeCLI(arguments: CommandLine.arguments) { exit(code) }	archive/gor/Sources/gor/App/main.swift
+45	App/main.swift	23	if let code = CameraVisionWorkerCLI.cli(arguments: CommandLine.arguments) { exit(code) }	archive/gor/Sources/gor/App/main.swift
+45	Camera/Runtime.swift	487	return stages.map { stage,devices in	archive/gor/Sources/gor/Camera/Runtime.swift
+46	App/main.swift	24	if let code = CameraHelperCLI.cli(arguments: CommandLine.arguments) { exit(code) }	archive/gor/Sources/gor/App/main.swift
+47	App/main.swift	25	if ThreeDSelfTestCLI.requested(arguments: CommandLine.arguments) { exit(ThreeDSelfTestCLI.run()) }	archive/gor/Sources/gor/App/main.swift
+48	Export/UI.swift	1941	DispatchQueue.global(qos: .userInitiated).async { exit(run()) }	archive/gor/Sources/gor/Export/UI.swift
