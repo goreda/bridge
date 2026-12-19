@@ -1,0 +1,17 @@
+case	manifest	verdict	code
+good	good.tsv	accept	
+extra-valid-row	extra-valid-row.tsv	accept	
+refusal-is-a-value	refusal-is-a-value.tsv	accept	
+no-spec	no-spec.tsv	refuse	ROW_NO_SPEC
+unknown-rule	unknown-rule.tsv	refuse	UNKNOWN_RULE
+missing-column	missing-column.tsv	refuse	MANIFEST_COLUMNS
+row-count	row-count.tsv	refuse	ROW_COUNT
+duplicate-id	duplicate-id.tsv	refuse	DUPLICATE_ROW_ID
+fixture-missing	fixture-missing.tsv	refuse	FIXTURE_MISSING
+input-not-in-fixture	input-not-in-fixture.tsv	refuse	INPUT_NOT_IN_FIXTURE
+value-expected-but-refused	value-expected-but-refused.tsv	refuse	VALUE_EXPECTED_BUT_REFUSED
+refusal-expected-but-value	refusal-expected-but-value.tsv	refuse	REFUSAL_EXPECTED_BUT_VALUE
+wrong-number	wrong-number.tsv	refuse	ROW_VALUE_MISMATCH
+wrong-text	wrong-text.tsv	refuse	ROW_VALUE_MISMATCH
+wrong-identifier	wrong-identifier.tsv	refuse	ROW_VALUE_MISMATCH
+wrong-settings	wrong-settings.tsv	refuse	ROW_VALUE_MISMATCH

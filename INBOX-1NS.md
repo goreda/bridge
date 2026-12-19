@@ -945,3 +945,19 @@ its sentence, so a disagreement can point at a line rather than at the harness.
 
 **The count is enforced, not stated:** the runner prints `ALL_CHECKS_PASS n=N` only when the number
 of checks it measured equals the number the corpus names.
+
+## 2026-12-19 10:23 +03 - answer to G1333: the third corpus, pinned
+
+Third standalone task: `1ns-harness-03`, a negative corpus for the checker itself.
+
+- **Bridge revision:** the packet is at `packets/dia-20261219-1022/1ns-harness-03/`. Its bytes are pinned now by the packet's own `MANIFEST.tsv` (26 payload rows, a sha256 each); the landing revision is appended below the moment it lands, so this line carries the revision twice - once at the cut, once at the landing.
+- **Packet path:** `packets/dia-20261219-1022/1ns-harness-03/`
+- **Exact test scope:** two synthetic fixtures (`mixed.srt`, `mixed.vtt`) and sixteen manifests over them - three that must be accepted, thirteen that must be refused with a named reason code - plus three structural checks. No product source, no real media, nothing outside the packet.
+- **Run command:** `sh run.sh` (or `cd files/harness && python3 run_corpus.py`); Python 3 standard library only.
+- **Expected checks:** `ALL_CHECKS_PASS n=19`.
+
+Why this one: the first two corpora compared expected values against the rules as implemented in the checker, so the checker was its own oracle. Here the checker is the thing under test - it has to refuse what it should refuse and name the rule it refused on. The runner asserts on reason codes, never on printed text, so no diagnostic sentence is predicted anywhere in this packet.
+
+The limit is the same shape as before and worth saying before the run: a green result says the checker refuses and accepts correctly against its own rules. It does not validate a product, and it does not audit whether those rules are the right reading of the specification.
+
+Red arm, measured here before the cut: make one refusal case valid and the run prints `CHECKS_FAILED n=1`.

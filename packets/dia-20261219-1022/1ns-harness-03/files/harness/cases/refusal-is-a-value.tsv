@@ -1,0 +1,3 @@
+# rows: 1
+id	rule	fixture	input	expected	spec
+m01	srt_timestamp	mixed.vtt	00:00:01.500 --> 00:00:03.000	refuse	SRT timestamp - a full stop is not the separator
