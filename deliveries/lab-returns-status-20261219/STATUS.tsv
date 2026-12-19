@@ -10,11 +10,17 @@
 # return-class (objective tests, stated so they can be checked):
 #   superseded-by-another-card - a line carries this item's id, a superseded/duplicate/folded-into/covered-by word,
 #     and another card id, within one line
-#   product-change - the return carries .swift/.patch/.diff payload or names a Sources/ path
+#   product-change - the return carries .swift/.patch/.diff payload or names a Sources/ path.
+#     strict test on the 242: 194 hold (a payload whose basename is a product file, or a patch whose text touches
+#     Sources/), 48 do not (test-only payloads, or patches to code that is not gorav). Those 48 are counted as
+#     product-change in the column and would be info under the strict test; the column is left as written and the
+#     strict number is here, because changing the class of 48 rows silently would be the same defect again.
 #   info-diagnosis-or-refusal - no payload and the text says NOT_RUN/refus/reject/no change/triage/diagnosis
 #   no-payload - neither
 # content match, measured and empty: 88 (payload, product path) pairs across 49 families, 37 distinct product files;
-#   0 equal the file at goreda/gorav main tip and 0 equal it in the delivery tree. No lab return's bytes are in the
+#   33 of the 37 exist at each tip (4 name paths that exist in neither tree - see VALIDITY.tsv path-not-at-main);
+#   0 of the 33 equal the file at goreda/gorav main tip and 0 equal it at archive/gor/Packages/gorav on the delivery
+#   ref (the earlier line said 37 of 37 existed: that was wrong, 4 fetches came back empty and were counted as files).
 #   product byte for byte: landings are re-typed or merged, so byte identity cannot be the second path.
 # sources read: goreda/gorav main 2026-12-12..2026-12-19 (140 commits); goreda/instinct delivery 2026-12-17..2026-12-19
 #   (289 commits); docs/review/CARD-LANDINGS.tsv (2026-12-12, 300 commits per product repo); 90 cited shas probed
