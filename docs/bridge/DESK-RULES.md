@@ -1156,3 +1156,22 @@ no personal data travels through it.
    survive, the path, the session and the media name do not.
 5. **The model is written down.** `docs/bridge/SECURITY.md` is the model itself, in six short sections, and a card
    that cannot say its input is synthetic does not go out.
+
+## 102. A product card names its pin, or it is not a product card
+
+On 2026-12-19 the cut rule changed: a card that claims a product change has to name the target file, the exact
+lines and the caller, and the architect supplies that pin. The desk does not guess an entry point.
+
+1. **A product card carries the pin.** `product_repo`, `ref`, the file with its line range, and the caller with its
+   file and line. A card missing any of them is not a product card.
+2. **The pin carries the bytes.** The card states the file's line count, byte size and sha256 as landed, so a lab
+   can check that it read the bytes the architect read.
+3. **No pin, no product claim.** A card the architect cannot pin goes out as a synthetic card: it may ask for a
+   measurement or a receipt, and its own text says it claims no product change.
+4. **A waiting card is not a placed card.** "The entry point is not in the packet; the architect pins it" means the
+   card waits. The pin arrives in the same cut or the card does not go.
+5. **Worked example, 2026-12-19.** in2-receipt-videotoolbox-01 asked for a build change. The pin showed the change
+   was already at tip (`archive/gor/tools/build-export-provider-macos.sh`, 54 lines / 6,977 B / sha256 b918c4f5...,
+   lines 44-47 with `--enable-videotoolbox --enable-encoder=hevc_videotoolbox` on line 44, caller
+   `archive/gor/tools/ensure-export-provider.sh:11` and `:15`, provider key `b918c4f57fda6cb5`), so the card was
+   re-cut as a receipt card and claims no product change.
