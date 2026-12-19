@@ -1,0 +1,255 @@
+# VALIDITY.tsv - of the 242 product-change returns that are NOT_APPLIED, which are still live and which a later
+# file change has made stale. Built 2026-12-19 12:40 +03. No Mac, no run.
+# rule (stated so it can be checked): a return's file is taken from the Sources/ paths its own text names;
+#   the file's last change is the newest commit touching it on goreda/gorav main (one history page per file,
+#   126 distinct files read); the return's date is the day its directory was added to goreda/bridge (git log
+#   --diff-filter=A), which is the mirror time, slightly after the return itself.
+#   invalidated = the file changed strictly after that date; changed-same-day = same date, order unknown;
+#   still-valid = the last change is earlier, or is the sha the return itself names.
+#   A file change is evidence that the file moved on. It is not proof that the return's specific change is gone:
+#   that needs a line-level comparison, which this table does not claim.
+# no-product-path / path-not-at-main: the rule cannot judge these; they are counted, not hidden.
+# counts: changed-same-day=24, invalidated=19, no-product-path=136, path-not-at-main=6, still-valid=57
+lab-item	return-on-bridge	file	last-change-commit	last-change-date	verdict	evidence
+1ns-116	2026-12-09	Sources/GorAVFFmpegAdapter/FFmpegSoftwareAudioDecoder.swift	ab7cdff418c0	2026-12-13	invalidated	the file changed on 2026-12-13 (ab7cdff418c0), after the return reached the bridge on 2026-12-09
+1ns-135	2026-12-09	Sources/GorAVSubtitles/ASSParser.swift	e12c045aee95	2026-12-10	invalidated	the file changed on 2026-12-10 (e12c045aee95), after the return reached the bridge on 2026-12-09
+1ns-180	2026-12-10	Sources/GorAVPlaybackCore/PlaybackCore.swift	2bab723a0334	2026-12-11	invalidated	the file changed on 2026-12-11 (2bab723a0334), after the return reached the bridge on 2026-12-10
+1ns-194	2026-12-10	Sources/GorAVFFmpegAdapter/FFmpegSoftwareDecoder.swift	4c1dba8114ca	2026-12-14	invalidated	the file changed on 2026-12-14 (4c1dba8114ca), after the return reached the bridge on 2026-12-10
+1ns-252	2026-12-11	Sources/GorAVCore/GorAVLogLines.swift	1f7f53c97f0e	2026-12-13	invalidated	the file changed on 2026-12-13 (1f7f53c97f0e), after the return reached the bridge on 2026-12-11
+1ns-310	2026-12-12	Sources/GorAVPlaybackCore/HUDStateModel.swift	cd2ee0b077ae	2026-12-13	invalidated	the file changed on 2026-12-13 (cd2ee0b077ae), after the return reached the bridge on 2026-12-12
+1ns-74	2026-12-08	Sources/GorAVFFmpegAdapter/FFmpegSoftwareAudioDecoder.swift	ab7cdff418c0	2026-12-13	invalidated	the file changed on 2026-12-13 (ab7cdff418c0), after the return reached the bridge on 2026-12-08
+in2-101	2026-12-09	Sources/cue-output-tests/main.swift	5d90e4a7fd7e	2026-12-10	invalidated	the file changed on 2026-12-10 (5d90e4a7fd7e), after the return reached the bridge on 2026-12-09
+in2-103	2026-12-09	Sources/subtitle-tests/SubtitleControllerTests.swift	832789d36601	2026-12-11	invalidated	the file changed on 2026-12-11 (832789d36601), after the return reached the bridge on 2026-12-09
+in2-141	2026-12-10	Sources/GorAVCore/GorAVLogLines.swift	1f7f53c97f0e	2026-12-13	invalidated	the file changed on 2026-12-13 (1f7f53c97f0e), after the return reached the bridge on 2026-12-10
+in2-142	2026-12-10	Sources/GorAVFFmpegAdapter/FFmpegSoftwareDecoder.swift	4c1dba8114ca	2026-12-14	invalidated	the file changed on 2026-12-14 (4c1dba8114ca), after the return reached the bridge on 2026-12-10
+in2-146	2026-12-10	Sources/session-venue-tests/main.swift	a89039493646	2026-12-14	invalidated	the file changed on 2026-12-14 (a89039493646), after the return reached the bridge on 2026-12-10
+in2-149	2026-12-10	Sources/GorAVPlaybackCore/CoreSeekDriver.swift	575548994fb8	2026-12-11	invalidated	the file changed on 2026-12-11 (575548994fb8), after the return reached the bridge on 2026-12-10
+in2-151	2026-12-10	Sources/GorAVPlaybackCore/PlaybackCore.swift	2bab723a0334	2026-12-11	invalidated	the file changed on 2026-12-11 (2bab723a0334), after the return reached the bridge on 2026-12-10
+in2-161	2026-12-10	Sources/GorAVPlaybackCore/CoreSeekDriver.swift	575548994fb8	2026-12-11	invalidated	the file changed on 2026-12-11 (575548994fb8), after the return reached the bridge on 2026-12-10
+in2-5	2026-12-07	Sources/GorAVPlaybackCore/ColorStage.swift	1adfb5499068	2026-12-11	invalidated	the file changed on 2026-12-11 (1adfb5499068), after the return reached the bridge on 2026-12-07
+in2-57	2026-12-08	Sources/GorAVSubtitles/VTTParser.swift	1f079c028da2	2026-12-09	invalidated	the file changed on 2026-12-09 (1f079c028da2), after the return reached the bridge on 2026-12-08
+in2-71	2026-12-09	Sources/GorAVFFmpegAdapter/FFmpegSoftwareAudioDecoder.swift	ab7cdff418c0	2026-12-13	invalidated	the file changed on 2026-12-13 (ab7cdff418c0), after the return reached the bridge on 2026-12-09
+in2-79	2026-12-09	Sources/GorAVFFmpegAdapter/FFmpegSoftwareAudioDecoder.swift	ab7cdff418c0	2026-12-13	invalidated	the file changed on 2026-12-13 (ab7cdff418c0), after the return reached the bridge on 2026-12-09
+1ns-117	2026-12-09	Sources/GorAVFFmpegAdapter/L3SampleConvert.swift	aed169bd1d83	2026-12-09	changed-same-day	the file changed on 2026-12-09 (aed169bd1d83), the same day the return reached the bridge (2026-12-09) - cannot tell which came first
+1ns-121	2026-12-09	Sources/GorAVSubtitles/VTTParser.swift	1f079c028da2	2026-12-09	changed-same-day	the file changed on 2026-12-09 (1f079c028da2), the same day the return reached the bridge (2026-12-09) - cannot tell which came first
+1ns-124	2026-12-09	Sources/GorAVSubtitles/VTTParser.swift	1f079c028da2	2026-12-09	changed-same-day	the file changed on 2026-12-09 (1f079c028da2), the same day the return reached the bridge (2026-12-09) - cannot tell which came first
+1ns-142	2026-12-09	Sources/GorAVSubtitles/VTTParser.swift	1f079c028da2	2026-12-09	changed-same-day	the file changed on 2026-12-09 (1f079c028da2), the same day the return reached the bridge (2026-12-09) - cannot tell which came first
+1ns-181	2026-12-10	Sources/GorAVSubtitles/SubtitleCueOutput.swift	5d90e4a7fd7e	2026-12-10	changed-same-day	the file changed on 2026-12-10 (5d90e4a7fd7e), the same day the return reached the bridge (2026-12-10) - cannot tell which came first
+1ns-186	2026-12-10	Sources/GorAVPlaybackCore/LabPTSDuration.swift	8ff97f200d05	2026-12-10	changed-same-day	the file changed on 2026-12-10 (8ff97f200d05), the same day the return reached the bridge (2026-12-10) - cannot tell which came first
+1ns-191	2026-12-10	Sources/GorAVPlaybackCore/LabMarginOracle.swift	8ff97f200d05	2026-12-10	changed-same-day	the file changed on 2026-12-10 (8ff97f200d05), the same day the return reached the bridge (2026-12-10) - cannot tell which came first
+1ns-201	2026-12-10	Sources/subtitle-tests/ASSTests.swift	e12c045aee95	2026-12-10	changed-same-day	the file changed on 2026-12-10 (e12c045aee95), the same day the return reached the bridge (2026-12-10) - cannot tell which came first
+1ns-208	2026-12-10	Sources/GorAVSubtitles/SubtitleCueOutput.swift	5d90e4a7fd7e	2026-12-10	changed-same-day	the file changed on 2026-12-10 (5d90e4a7fd7e), the same day the return reached the bridge (2026-12-10) - cannot tell which came first
+1ns-209	2026-12-11	Sources/GorAVSubtitles/SubtitleController.swift	832789d36601	2026-12-11	changed-same-day	the file changed on 2026-12-11 (832789d36601), the same day the return reached the bridge (2026-12-11) - cannot tell which came first
+1ns-210	2026-12-11	Sources/GorAVSubtitles/SubtitleController.swift	832789d36601	2026-12-11	changed-same-day	the file changed on 2026-12-11 (832789d36601), the same day the return reached the bridge (2026-12-11) - cannot tell which came first
+1ns-211	2026-12-11	Sources/GorAVSubtitles/SubtitleController.swift	832789d36601	2026-12-11	changed-same-day	the file changed on 2026-12-11 (832789d36601), the same day the return reached the bridge (2026-12-11) - cannot tell which came first
+1ns-240	2026-12-11	Sources/GorAVPlaybackCore/AudioTrackPlan.swift	1a6b0580eb87	2026-12-11	changed-same-day	the file changed on 2026-12-11 (1a6b0580eb87), the same day the return reached the bridge (2026-12-11) - cannot tell which came first
+in2-109	2026-12-09	Sources/GorAVSubtitles/SubtitleCue.swift	5eb4274ea555	2026-12-09	changed-same-day	the file changed on 2026-12-09 (5eb4274ea555), the same day the return reached the bridge (2026-12-09) - cannot tell which came first
+in2-162	2026-12-10	Sources/GorAVPlaybackCore/LabPTSDuration.swift	8ff97f200d05	2026-12-10	changed-same-day	the file changed on 2026-12-10 (8ff97f200d05), the same day the return reached the bridge (2026-12-10) - cannot tell which came first
+in2-163	2026-12-10	Sources/GorAVPlaybackCore/LabMarginOracle.swift	8ff97f200d05	2026-12-10	changed-same-day	the file changed on 2026-12-10 (8ff97f200d05), the same day the return reached the bridge (2026-12-10) - cannot tell which came first
+in2-165	2026-12-10	Sources/subtitle-tests/ASSTests.swift	e12c045aee95	2026-12-10	changed-same-day	the file changed on 2026-12-10 (e12c045aee95), the same day the return reached the bridge (2026-12-10) - cannot tell which came first
+in2-168	2026-12-10	Sources/GorAVSubtitles/SubtitleTypography.swift	e12c045aee95	2026-12-10	changed-same-day	the file changed on 2026-12-10 (e12c045aee95), the same day the return reached the bridge (2026-12-10) - cannot tell which came first
+in2-169	2026-12-10	Sources/GorAVSubtitles/SubtitleTypography.swift	e12c045aee95	2026-12-10	changed-same-day	the file changed on 2026-12-10 (e12c045aee95), the same day the return reached the bridge (2026-12-10) - cannot tell which came first
+in2-171	2026-12-10	Sources/GorAVSubtitles/SubtitleTypography.swift	e12c045aee95	2026-12-10	changed-same-day	the file changed on 2026-12-10 (e12c045aee95), the same day the return reached the bridge (2026-12-10) - cannot tell which came first
+in2-172	2026-12-10	Sources/GorAVSubtitles/SubtitleTypography.swift	e12c045aee95	2026-12-10	changed-same-day	the file changed on 2026-12-10 (e12c045aee95), the same day the return reached the bridge (2026-12-10) - cannot tell which came first
+in2-173	2026-12-10	Sources/GorAVSubtitles/SubtitleTypography.swift	e12c045aee95	2026-12-10	changed-same-day	the file changed on 2026-12-10 (e12c045aee95), the same day the return reached the bridge (2026-12-10) - cannot tell which came first
+in2-175	2026-12-10	Sources/GorAVSubtitles/SubtitleTypography.swift	e12c045aee95	2026-12-10	changed-same-day	the file changed on 2026-12-10 (e12c045aee95), the same day the return reached the bridge (2026-12-10) - cannot tell which came first
+in2-182	2026-12-11	Sources/GorAVMacShell/AudioUnitSink.swift	4177ead21d23	2026-12-11	changed-same-day	the file changed on 2026-12-11 (4177ead21d23), the same day the return reached the bridge (2026-12-11) - cannot tell which came first
+1ns-120	2026-12-09	Sources/GorAVSubtitles/SubtitleSchedule.swift	1fd6d5526cdb	2026-12-07	still-valid	the file's last change is 2026-12-07 (1fd6d5526cdb), before the return reached the bridge on 2026-12-09
+1ns-122	2026-12-09	Sources/GorAVSubtitles/SubtitleSchedule.swift	1fd6d5526cdb	2026-12-07	still-valid	the file's last change is 2026-12-07 (1fd6d5526cdb), before the return reached the bridge on 2026-12-09
+1ns-158	2026-12-09	Sources/GorAVSubtitles/SubtitleAutoLoad.swift	1fd6d5526cdb	2026-12-07	still-valid	the file's last change is 2026-12-07 (1fd6d5526cdb), before the return reached the bridge on 2026-12-09
+1ns-163	2026-12-09	Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift	09e52fd61273		still-valid	the file's last change is  (09e52fd61273), before the return reached the bridge on 2026-12-09
+1ns-184	2026-12-10	Sources/GorAVSubtitles/VTTParser.swift	1f079c028da2	2026-12-09	still-valid	the file's last change is 2026-12-09 (1f079c028da2), before the return reached the bridge on 2026-12-10
+1ns-187	2026-12-10	Sources/GorAVPlaybackCore/HLSVODSource.swift	7b3003c60de5	2026-12-08	still-valid	the file's last change is 2026-12-08 (7b3003c60de5), before the return reached the bridge on 2026-12-10
+1ns-188	2026-12-10	Sources/GorAVSubtitles/SubtitleSidecarPlan.swift	e232ea13dc91	2026-11-19	still-valid	the file's last change is 2026-11-19 (e232ea13dc91), before the return reached the bridge on 2026-12-10
+1ns-189	2026-12-10	Sources/GorAVPlaybackCore/LabCropEngine.swift	ed45d75f4238	2026-11-15	still-valid	the file's last change is 2026-11-15 (ed45d75f4238), before the return reached the bridge on 2026-12-10
+1ns-190	2026-12-10	Sources/GorAVPlaybackCore/LabVobSubDecoder.swift	9530702c6aa1	2026-11-15	still-valid	the file's last change is 2026-11-15 (9530702c6aa1), before the return reached the bridge on 2026-12-10
+1ns-192	2026-12-10	Sources/GorAVPlaybackCore/LabStereoResolver.swift	302d9e31a6a6	2026-11-15	still-valid	the file's last change is 2026-11-15 (302d9e31a6a6), before the return reached the bridge on 2026-12-10
+1ns-193	2026-12-10	Sources/GorAVPlaybackCore/LabMusicMode.swift	bb8f55b7c79f	2026-11-16	still-valid	the file's last change is 2026-11-16 (bb8f55b7c79f), before the return reached the bridge on 2026-12-10
+1ns-195	2026-12-10	Sources/GorAVPlaybackCore/StereoLookProducer.swift	ddac07a14344	2026-12-07	still-valid	the file's last change is 2026-12-07 (ddac07a14344), before the return reached the bridge on 2026-12-10
+1ns-197	2026-12-10	Sources/GorAVPlaybackCore/StereoLookStageAdapter.swift	ddac07a14344	2026-12-07	still-valid	the file's last change is 2026-12-07 (ddac07a14344), before the return reached the bridge on 2026-12-10
+1ns-198	2026-12-10	Sources/GorAVPlaybackCore/PhotonSharpRuntime.swift	f8bcd542c1ff	2026-11-19	still-valid	the file's last change is 2026-11-19 (f8bcd542c1ff), before the return reached the bridge on 2026-12-10
+1ns-199	2026-12-10	Sources/GorAVPlaybackCore/NodeSourcePreparation.swift	84da82b5da81	2026-11-16	still-valid	the file's last change is 2026-11-16 (84da82b5da81), before the return reached the bridge on 2026-12-10
+1ns-200	2026-12-10	Sources/GorAVPlaybackCore/SeekLandingStateMachine.swift	7b3003c60de5	2026-12-08	still-valid	the file's last change is 2026-12-08 (7b3003c60de5), before the return reached the bridge on 2026-12-10
+1ns-202	2026-12-10	Sources/GorAVSubtitles/SubtitleAutoLoad.swift	1fd6d5526cdb	2026-12-07	still-valid	the file's last change is 2026-12-07 (1fd6d5526cdb), before the return reached the bridge on 2026-12-10
+1ns-203	2026-12-10	Sources/GorAVSubtitles/SubtitleAutoLoad.swift	1fd6d5526cdb	2026-12-07	still-valid	the file's last change is 2026-12-07 (1fd6d5526cdb), before the return reached the bridge on 2026-12-10
+1ns-204	2026-12-10	Sources/GorAVSubtitles/SubtitleTrack.swift	1fd6d5526cdb	2026-12-07	still-valid	the file's last change is 2026-12-07 (1fd6d5526cdb), before the return reached the bridge on 2026-12-10
+1ns-205	2026-12-10	Sources/GorAVSubtitles/SubtitleTrack.swift	1fd6d5526cdb	2026-12-07	still-valid	the file's last change is 2026-12-07 (1fd6d5526cdb), before the return reached the bridge on 2026-12-10
+1ns-206	2026-12-10	Sources/GorAVSubtitles/SubtitleAutoLoad.swift	1fd6d5526cdb	2026-12-07	still-valid	the file's last change is 2026-12-07 (1fd6d5526cdb), before the return reached the bridge on 2026-12-10
+1ns-207	2026-12-10	Sources/GorAVSubtitles/SubtitleSchedule.swift	1fd6d5526cdb	2026-12-07	still-valid	the file's last change is 2026-12-07 (1fd6d5526cdb), before the return reached the bridge on 2026-12-10
+1ns-212	2026-12-11	Sources/GorAVSubtitles/SubtitleSidecarPlan.swift	e232ea13dc91	2026-11-19	still-valid	the file's last change is 2026-11-19 (e232ea13dc91), before the return reached the bridge on 2026-12-11
+1ns-219	2026-12-11	Sources/GorAVSubtitles/SubtitleTrack.swift	1fd6d5526cdb	2026-12-07	still-valid	the file's last change is 2026-12-07 (1fd6d5526cdb), before the return reached the bridge on 2026-12-11
+1ns-22	2026-12-07	Sources/GorAVCore/OpenURLRouter.swift	62070276f361	2026-11-21	still-valid	the file's last change is 2026-11-21 (62070276f361), before the return reached the bridge on 2026-12-07
+1ns-221	2026-12-11	Sources/GorAVSubtitles/SubtitleTrack.swift	1fd6d5526cdb	2026-12-07	still-valid	the file's last change is 2026-12-07 (1fd6d5526cdb), before the return reached the bridge on 2026-12-11
+1ns-223	2026-12-11	Sources/GorAVSubtitles/SRTParser.swift	529336d7a420	2026-12-09	still-valid	the file's last change is 2026-12-09 (529336d7a420), before the return reached the bridge on 2026-12-11
+1ns-237	2026-12-11	Sources/GorAVSubtitles/SubtitleAutoLoad.swift	1fd6d5526cdb	2026-12-07	still-valid	the file's last change is 2026-12-07 (1fd6d5526cdb), before the return reached the bridge on 2026-12-11
+1ns-238	2026-12-11	Sources/GorAVSubtitles/SubtitleSidecarSession.swift	32cac2977a8e	2026-12-09	still-valid	the file's last change is 2026-12-09 (32cac2977a8e), before the return reached the bridge on 2026-12-11
+1ns-239	2026-12-11	Sources/GorAVPlaybackCore/EmbeddedVolumeState.swift	ddac07a14344	2026-12-07	still-valid	the file's last change is 2026-12-07 (ddac07a14344), before the return reached the bridge on 2026-12-11
+1ns-259	2026-12-11	Sources/GorAVSubtitles/SubtitleTypography.swift	e12c045aee95	2026-12-10	still-valid	the file's last change is 2026-12-10 (e12c045aee95), before the return reached the bridge on 2026-12-11
+1ns-30	2026-12-07	Sources/GorAVPlaybackCore/PhotonGrainClock.swift	f8bcd542c1ff	2026-11-19	still-valid	the file's last change is 2026-11-19 (f8bcd542c1ff), before the return reached the bridge on 2026-12-07
+1ns-4	2026-12-07	Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift	09e52fd61273		still-valid	the file's last change is  (09e52fd61273), before the return reached the bridge on 2026-12-07
+1ns-50	2026-12-08	Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift	09e52fd61273		still-valid	the file's last change is  (09e52fd61273), before the return reached the bridge on 2026-12-08
+1ns-6	2026-12-07	Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift	09e52fd61273		still-valid	the file's last change is  (09e52fd61273), before the return reached the bridge on 2026-12-07
+1ns-75	2026-12-08	Sources/StereoLookNativeContract/StereoLookContract.swift	b94e26134cab	2026-11-22	still-valid	the file's last change is 2026-11-22 (b94e26134cab), before the return reached the bridge on 2026-12-08
+1ns-8	2026-12-07	Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift	09e52fd61273		still-valid	the file's last change is  (09e52fd61273), before the return reached the bridge on 2026-12-07
+in2-138	2026-12-09	Sources/gorav-play/GorAVPlay.swift	dba40f047c14	2026-12-08	still-valid	the file's last change is 2026-12-08 (dba40f047c14), before the return reached the bridge on 2026-12-09
+in2-139	2026-12-10	Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift	09e52fd61273		still-valid	the file's last change is  (09e52fd61273), before the return reached the bridge on 2026-12-10
+in2-144	2026-12-10	Sources/GorAVSubtitles/EmbeddedCuePacket.swift	32cac2977a8e	2026-12-09	still-valid	the file's last change is 2026-12-09 (32cac2977a8e), before the return reached the bridge on 2026-12-10
+in2-145	2026-12-10	Sources/GorAVPlaybackCore/SeekLandingStateMachine.swift	7b3003c60de5	2026-12-08	still-valid	the file's last change is 2026-12-08 (7b3003c60de5), before the return reached the bridge on 2026-12-10
+in2-166	2026-12-10	Sources/GorAVPlaybackCore/HostTransform.swift	611278e8ecaa	2026-11-12	still-valid	the file's last change is 2026-11-12 (611278e8ecaa), before the return reached the bridge on 2026-12-10
+in2-167	2026-12-10	Sources/GorAVPlaybackCore/HostTransform.swift	611278e8ecaa	2026-11-12	still-valid	the file's last change is 2026-11-12 (611278e8ecaa), before the return reached the bridge on 2026-12-10
+in2-176	2026-12-11	Sources/GorAVSubtitles/SubtitleTypography.swift	e12c045aee95	2026-12-10	still-valid	the file's last change is 2026-12-10 (e12c045aee95), before the return reached the bridge on 2026-12-11
+in2-177	2026-12-11	Sources/GorAVSubtitles/SubtitleTypography.swift	e12c045aee95	2026-12-10	still-valid	the file's last change is 2026-12-10 (e12c045aee95), before the return reached the bridge on 2026-12-11
+in2-178	2026-12-11	Sources/subtitle-tests/ASSTests.swift	e12c045aee95	2026-12-10	still-valid	the file's last change is 2026-12-10 (e12c045aee95), before the return reached the bridge on 2026-12-11
+in2-179	2026-12-11	Sources/GorAVSubtitles/SubtitleTypography.swift	e12c045aee95	2026-12-10	still-valid	the file's last change is 2026-12-10 (e12c045aee95), before the return reached the bridge on 2026-12-11
+in2-180	2026-12-11	Sources/GorAVSubtitles/SubtitlePlan.swift	e12c045aee95	2026-12-10	still-valid	the file's last change is 2026-12-10 (e12c045aee95), before the return reached the bridge on 2026-12-11
+in2-181	2026-12-11	Sources/GorAVSubtitles/SubtitleTypography.swift	e12c045aee95	2026-12-10	still-valid	the file's last change is 2026-12-10 (e12c045aee95), before the return reached the bridge on 2026-12-11
+in2-183	2026-12-11	Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift	09e52fd61273		still-valid	the file's last change is  (09e52fd61273), before the return reached the bridge on 2026-12-11
+in2-184	2026-12-11	Sources/subtitle-tests/ASSTests.swift	e12c045aee95	2026-12-10	still-valid	the file's last change is 2026-12-10 (e12c045aee95), before the return reached the bridge on 2026-12-11
+in2-186	2026-12-12	Sources/GorAVSubtitles/ASSParser.swift	e12c045aee95	2026-12-10	still-valid	the file's last change is 2026-12-10 (e12c045aee95), before the return reached the bridge on 2026-12-12
+in2-187	2026-12-12	Sources/GorAVSubtitles/SubtitleSchedule.swift	1fd6d5526cdb	2026-12-07	still-valid	the file's last change is 2026-12-07 (1fd6d5526cdb), before the return reached the bridge on 2026-12-12
+in2-237	2026-12-12	Sources/GorAVSubtitles/SubtitleAutoLoad.swift	1fd6d5526cdb	2026-12-07	still-valid	the file's last change is 2026-12-07 (1fd6d5526cdb), before the return reached the bridge on 2026-12-12
+in2-238	2026-12-12	Sources/GorAVSubtitles/SubtitleAutoLoad.swift	1fd6d5526cdb	2026-12-07	still-valid	the file's last change is 2026-12-07 (1fd6d5526cdb), before the return reached the bridge on 2026-12-12
+in2-259	2026-12-12	Sources/GorAVSubtitles/SubtitleTypography.swift	e12c045aee95	2026-12-10	still-valid	the file's last change is 2026-12-10 (e12c045aee95), before the return reached the bridge on 2026-12-12
+in2-83	2026-12-09	Sources/GorAVSubtitles/SubtitleSchedule.swift	1fd6d5526cdb	2026-12-07	still-valid	the file's last change is 2026-12-07 (1fd6d5526cdb), before the return reached the bridge on 2026-12-09
+in2-130	2026-12-09	Sources/ids/main.swift	-	-	path-not-at-main	the path the return names is not in gorav main history
+in2-133	2026-12-09	Sources/ids/main.swift	-	-	path-not-at-main	the path the return names is not in gorav main history
+in2-137	2026-12-09	Sources/ids/main.swift	-	-	path-not-at-main	the path the return names is not in gorav main history
+in2-58	2026-12-08	Sources/ytdlp-process-tests/main.swift	-	-	path-not-at-main	the path the return names is not in gorav main history
+in2-59	2026-12-08	Sources/gorav-heat-compare/ThermalDiag.swift	-	-	path-not-at-main	the path the return names is not in gorav main history
+in2-6	2026-12-07	Sources/seek-run5-driver/main.swift	-	-	path-not-at-main	the path the return names is not in gorav main history
+1ns-12	2026-12-07	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+1ns-21	2026-12-07	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+1ns-213	2026-12-11	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+1ns-214	2026-12-11	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+1ns-215	2026-12-11	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+1ns-216	2026-12-11	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+1ns-220	2026-12-11	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+1ns-227	2026-12-11	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+1ns-230	2026-12-11	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+1ns-231	2026-12-11	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+1ns-232	2026-12-11	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+1ns-233	2026-12-11	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+1ns-234	2026-12-11	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+1ns-235	2026-12-11	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+1ns-236	2026-12-11	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+1ns-250	2026-12-11	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+1ns-251	2026-12-11	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+1ns-253	2026-12-11	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+1ns-260	2026-12-11	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+1ns-261	2026-12-11	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+1ns-262	2026-12-11	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+1ns-263	2026-12-11	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+1ns-264	2026-12-11	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+1ns-265	2026-12-11	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+1ns-266	2026-12-11	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+1ns-267	2026-12-11	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+1ns-268	2026-12-11	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+1ns-269	2026-12-11	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+1ns-270	2026-12-11	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+1ns-324	2026-12-16	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+1ns-52	2026-12-08	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+1ns-54	2026-12-08	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+1ns-56	2026-12-08	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+1ns-57	2026-12-08	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+1ns-61	2026-12-08	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+1ns-62	2026-12-08	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+1ns-65	2026-12-08	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+1ns-67	2026-12-08	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+1ns-69	2026-12-08	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+1ns-72	2026-12-08	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+1ns-73	2026-12-08	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+1ns-9	2026-12-07	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-10	2026-12-07	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-100	2026-12-09	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-104	2026-12-09	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-105	2026-12-09	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-106	2026-12-09	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-107	2026-12-09	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-11	2026-12-07	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-110	2026-12-09	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-111	2026-12-09	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-112	2026-12-09	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-113	2026-12-09	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-115	2026-12-09	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-116	2026-12-09	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-118	2026-12-09	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-119	2026-12-09	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-12	2026-12-07	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-120	2026-12-09	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-121	2026-12-09	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-122	2026-12-09	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-13	2026-12-07	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-14	2026-12-07	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-143	2026-12-10	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-147	2026-12-10	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-148	2026-12-10	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-15	2026-12-07	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-150	2026-12-10	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-152	2026-12-10	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-159	2026-12-10	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-16	2026-12-07	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-160	2026-12-10	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-17	2026-12-07	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-18	2026-12-07	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-19	2026-12-07	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-20	2026-12-07	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-21	2026-12-07	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-22	2026-12-07	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-23	2026-12-07	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-24	2026-12-07	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-25	2026-12-07	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-26	2026-12-07	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-27	2026-12-07	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-28	2026-12-07	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-30	2026-12-07	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-31	2026-12-07	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-32	2026-12-07	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-33	2026-12-07	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-34	2026-12-07	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-36	2026-12-07	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-37	2026-12-07	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-38	2026-12-07	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-39	2026-12-11	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-4	2026-12-07	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-40	2026-12-07	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-41	2026-12-07	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-42	2026-12-07	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-43	2026-12-07	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-44	2026-12-07	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-45	2026-12-07	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-46	2026-12-08	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-47	2026-12-08	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-49	2026-12-08	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-52	2026-12-08	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-53	2026-12-08	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-54	2026-12-08	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-55	2026-12-08	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-56	2026-12-08	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-60	2026-12-08	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-61	2026-12-08	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-62	2026-12-08	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-63	2026-12-08	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-64	2026-12-08	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-65	2026-12-08	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-66	2026-12-08	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-7	2026-12-07	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-76	2026-12-09	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-77	2026-12-09	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-8	2026-12-07	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-81	2026-12-09	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-84	2026-12-09	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-85	2026-12-09	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-86	2026-12-09	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-87	2026-12-09	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-88	2026-12-09	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-9	2026-12-07	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-90	2026-12-09	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-91	2026-12-09	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-92	2026-12-09	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-93	2026-12-09	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-94	2026-12-09	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-95	2026-12-09	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-96	2026-12-09	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-97	2026-12-09	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-98	2026-12-09	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-99	2026-12-09	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
