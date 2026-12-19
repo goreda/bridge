@@ -1,0 +1,17 @@
+case	rule	timeline	arg	expected	spec
+active-covered-zerostart-5.0	active	distractor.tsv	5.0	bed	A zero-length cue starts later but covers nothing, so the covering cue is the answer
+suppressed-covered-zerostart-5.0	suppressed	distractor.tsv	5.0	NONE	The zero-length cue is not suppressed either: it covers nothing
+partition-covered-zerostart-5.0	partition	distractor.tsv	5.0	OK	The partition excludes the zero-length cue at both ends
+covers-covered-zerostart-5.0	covers	distractor.tsv	5.0	COVERS:bed	Coverage answers the covering cue, not the latest start
+active-covered-zeropoint-zerostart-5.0	active	distractor.tsv	5.0	bed	At the zero-length cue's own instant it still covers nothing
+active-covered-4.0	active	distractor.tsv	4.0	bed	Before the zero-length cue starts the covering cue is the answer
+partition-covered-4.0	partition	distractor.tsv	4.0	OK	The partition holds before the zero-length cue starts
+active-pastend-9.5	active	latezero.tsv	9.5	NONE	Past every cue, including the late zero-length one, nothing is on screen
+covers-pastend-9.5	covers	latezero.tsv	9.5	NO_COVERS	Past every cue nothing covers the point
+active-gap-6.0	active	latezero.tsv	6.0	NONE	At the late zero-length cue's own instant nothing is on screen
+covers-gap-6.0	covers	latezero.tsv	6.0	NO_COVERS	The late zero-length cue covers nothing at its own instant
+active-covered-equal-3.0	active	equal.tsv	3.0	track0	Equal starts still resolve to the first in track order
+suppressed-covered-equal-3.0	suppressed	equal.tsv	3.0	track1	The other equal-start cue is suppressed
+active-gap-3.0	active	gap.tsv	3.0	NONE	Inside the gap nothing is on screen
+after-seek-covered-answers-bed	after	distractor.tsv	seek:5.0,read	bed	After a seek into the zero-length cue's instant the covering cue answers
+after-seek-gap-answers-none	after	latezero.tsv	seek:5.5,read	NONE	After a seek past the covering cue's end nothing is on screen
