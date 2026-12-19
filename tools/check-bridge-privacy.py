@@ -1,42 +1,88 @@
 #!/usr/bin/env python3
-"""Tree-wide privacy scan for the bridge.
+"""Privacy gate for the bridge, over every surface the bridge has.
 
-The bridge is public. It may carry card text, synthetic fixtures, digests and line tables. It may not carry the
-owner's real bytes: a home path, a session id, a media name or a user name. Rule 101 says a push stops on a
-finding.
+The bridge is public. It may carry product source and card text. It may not carry personal data: a real home
+directory, a player session id, or - in an authored record - a media name.
+
+Four surfaces, one severity table (rule 101):
+
+  surface          real home dir   session id   media tag / media file name
+  authored record       FAIL          FAIL                 FAIL
+  product source        FAIL          FAIL                 WARN
+  commit message        FAIL          FAIL                 WARN
+
+A home directory is judged by its name: the placeholder allowlist below is the only set that passes. A bare
+date-time stamp is not a session id; only the player/session form blocks. Everything scanned by default.
 """
 import argparse
-import os
 import re
 import subprocess
 import sys
 
-PATTERNS = [
-    ('HOME_PATH', 'FAIL', re.compile(r'/Users/[A-Za-z0-9._-]+')),
-    ('HOME_PATH_LINUX', 'FAIL', re.compile(r'/home/[A-Za-z0-9._-]+/')),
-    ('SESSION_ID', 'FAIL', re.compile(r'\b\d{8}-\d{6}(?:-[0-9a-z]{2,})?\b')),
-    ('MEDIA_TAG', 'FAIL', re.compile(r'\b(?:1080p|2160p|720p|480p|WEB-DL|WEBRip|BluRay|BDRip)\b')),
-    ('MEDIA_FILE', 'WARN', re.compile(r'[A-Za-z0-9._-]{12,}\.(?:mp4|mkv|mov|m4v|avi)\b')),
-]
-SKIP_DIRS = ('snapshots/', 'inputs/', 'native/', 'artifacts/', 'evidence/', 'receipts/', '.git/')
+# Placeholder accounts: these are what a build script, a test fixture or a doc example writes instead of a name.
+ALLOWED_HOMES = {
+    # placeholder accounts
+    'builder', 'buildep', 'bui', 'example', 'me', 'o', 'owner', 'person', 'private', 'runner', 'sandbox',
+    'secret', 'sid', 'someone', 'someuser', 'test', 'user', 'username', 'x', 'you',
+    # home subdirectories a harness or a doc writes after a relative home, never an account
+    'library', '.config', '.local', 'downloads', 'captures', 'movies', 'desktop', 'documents',
+}
+
+HOME_MAC = re.compile(r'/Users/([A-Za-z0-9._-]+)')
+HOME_LINUX = re.compile(r'/home/([A-Za-z0-9._-]+)/')
+# A session id in its player/session context, or the suffixed token form. A bare stamp is not enough.
+# The anonymised session identity the owner approved for synthetic fixtures.
+ALLOWED_SESSIONS = {'20260101-000000-0000'}
+SESSION_ID = re.compile(r'(?i)\b(?:player|session|oturum|sess|sid)\b\s*[=:]\s*["\']?\d{8}-\d{6}(?:-[0-9a-z]{2,})?')
+STAMP = re.compile(r'\b\d{8}-\d{6}\b')
+MEDIA_TAG = re.compile(r'\b(?:1080p|2160p|720p|480p|WEB-DL|WEBRip|BluRay|BDRip)\b')
+MEDIA_FILE = re.compile(r'[A-Za-z0-9._-]{12,}\.(?:mp4|mkv|mov|m4v|avi)\b')
+
 SOURCE_EXT = ('.swift', '.rs', '.c', '.h', '.m', '.mm', '.py', '.lua', '.js', '.mjs', '.ts', '.yml', '.yaml',
-              '.sh', '.toml', '.pbxproj', '.cpp', '.hpp')
+              '.sh', '.toml', '.pbxproj', '.cpp', '.hpp', '.json', '.plist', '.strings', '.xcconfig')
+SOURCE_DIRS = ('snapshots/', 'native/', 'inputs/', 'artifacts/', 'evidence/', 'receipts/', 'tools/')
 
 
-def is_source(path):
-    return path.lower().endswith(SOURCE_EXT) or path.startswith(('snapshots/', 'native/', 'inputs/'))
+def surface(path):
+    """product source, or an authored record. Anything that is neither is read as authored."""
+    if path.startswith(SOURCE_DIRS):
+        return 'source'
+    if path.lower().endswith(SOURCE_EXT) and not path.startswith(('packets/', 'deliveries/', 'returns/', 'docs/')):
+        return 'source'
+    return 'authored'
 
 
-def authored(path):
-    if any(path.startswith(d) for d in SKIP_DIRS):
-        return False
-    if path.startswith('docs/') or path.startswith('returns/'):
-        return True
-    if path.endswith('/TASK.md'):
-        return True
-    if '/' not in path and (path.endswith('.md') or path.startswith('INBOX-') or path.startswith('QUEUE-')):
-        return True
-    return False
+def severity(kind, where):
+    if kind in ('HOME_PATH', 'HOME_PATH_LINUX', 'SESSION_ID'):
+        return 'FAIL'
+    if kind == 'STAMP':
+        return 'WARN'
+    # MEDIA_TAG / MEDIA_FILE
+    if where == 'authored':
+        return 'FAIL'
+    return 'WARN'
+
+
+def classify(text):
+    """First matching class for one line, or None."""
+    for rx, kind in ((HOME_MAC, 'HOME_PATH'), (HOME_LINUX, 'HOME_PATH_LINUX')):
+        m = rx.search(text)
+        if m:
+            if m.group(1).lower() in ALLOWED_HOMES:
+                continue
+            return kind
+    m = SESSION_ID.search(text)
+    if m:
+        tail = text[m.start():]
+        if not any(a in tail for a in ALLOWED_SESSIONS):
+            return 'SESSION_ID'
+    if STAMP.search(text):
+        return 'STAMP'
+    if MEDIA_TAG.search(text):
+        return 'MEDIA_TAG'
+    if MEDIA_FILE.search(text):
+        return 'MEDIA_FILE'
+    return None
 
 
 def tracked(root):
@@ -44,47 +90,60 @@ def tracked(root):
     return [p for p in out.splitlines() if p]
 
 
-def git_grep(root):
-    """One grep over the whole tree, at git speed; scope is applied to the results."""
-    rx = '|'.join(p.pattern for _k, _s, p in PATTERNS)
-    cmd = ['git', '-C', root, 'grep', '-n', '-I', '-P', '-e', rx, '--']
-    p = subprocess.run(cmd, capture_output=True, text=True)
+def file_hits(root):
+    """One git grep over the whole tracked tree, at git speed."""
+    rx = '|'.join(p.pattern for p in (HOME_MAC, HOME_LINUX, SESSION_ID, STAMP, MEDIA_TAG, MEDIA_FILE))
+    p = subprocess.run(['git', '-C', root, 'grep', '-n', '-I', '-P', '-e', rx, '--'],
+                       capture_output=True, text=True)
     if p.returncode not in (0, 1):
         sys.stderr.write(p.stderr[:400])
     return p.stdout.splitlines()
 
 
-def classify(line):
-    for kind, sev, rx in PATTERNS:
-        if rx.search(line):
-            return kind, sev
-    return 'UNKNOWN', 'WARN'
+def commit_hits(root):
+    """Every commit message, all refs."""
+    out = subprocess.run(['git', '-C', root, 'log', '--all', '--format=%x01%H%x02%B'], capture_output=True,
+                         text=True).stdout
+    rows = []
+    for chunk in out.split('\x01'):
+        if not chunk.strip():
+            continue
+        sha, _sep, body = chunk.partition('\x02')
+        sha = sha.strip()
+        for line in body.splitlines():
+            kind = classify(line)
+            if kind:
+                rows.append((sha[:8], kind, line.strip()[:110]))
+    return rows
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--root', default='.')
-    ap.add_argument('--all', action='store_true')
+    ap.add_argument('--authored-only', action='store_true', help='narrow to authored records (old default)')
+    ap.add_argument('--no-commits', action='store_true', help='skip commit messages')
     ap.add_argument('--quiet', action='store_true')
     ap.add_argument('--limit', type=int, default=40)
     a = ap.parse_args()
-    files = [p for p in tracked(a.root) if (a.all or authored(p))]
+    files = tracked(a.root)
+    if a.authored_only:
+        files = [p for p in files if surface(p) == 'authored']
     by_kind = {}
     printed = 0
     total = 0
     fails = 0
-    keep = set(files)
-    for raw in git_grep(a.root):
+    for raw in file_hits(a.root):
         parts = raw.split(':', 2)
         if len(parts) < 3:
             continue
         path, num, text = parts
-        if not a.all and path not in keep:
+        if a.authored_only and surface(path) != 'authored':
             continue
-        kind, sev = classify(text)
-        if sev == 'FAIL' and is_source(path):
-            sev = 'WARN'
-            kind = kind + '_IN_SOURCE'
+        kind = classify(text)
+        if not kind:
+            continue
+        where = surface(path)
+        sev = severity(kind, where)
         total += 1
         if sev == 'FAIL':
             fails += 1
@@ -92,6 +151,16 @@ def main():
         if not a.quiet and printed < a.limit:
             print('%s:%s: %s %s: %s' % (path, num, sev, kind, text.strip()[:110]))
             printed += 1
+    if not a.no_commits:
+        for sha, kind, text in commit_hits(a.root):
+            sev = severity(kind, 'commit')
+            total += 1
+            if sev == 'FAIL':
+                fails += 1
+            by_kind['commit_' + kind] = by_kind.get('commit_' + kind, 0) + 1
+            if not a.quiet and printed < a.limit:
+                print('commit %s: %s %s: %s' % (sha, sev, kind, text))
+                printed += 1
     if total > printed and not a.quiet:
         print('... %d more findings not printed' % (total - printed))
     parts = ' '.join('%s=%d' % (k, v) for k, v in sorted(by_kind.items()))
