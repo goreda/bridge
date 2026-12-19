@@ -2191,3 +2191,26 @@ one would repeat the same defect one level down: a card on a line the product ha
 The next cut needs gor's current `archive/gor/Packages/gorav` landed on the bridge. The check is one line:
 `SubtitleCueDelivery.swift` = 9,265 B / 190 L / `14490ed7`. The moment it is there, `feed.py` reads it as the base without a
 further change, and the first card is cut from it.
+
+## 2026-12-19 06:10 +03 - 1ns-414: the first card cut from gor's vendored tree
+
+The cut base is gor's vendored tree, not a goreda/gorav snapshot: `vendored:gor@052d96f6f7af2e5bc0e9e7426cb19fdfbcf658fd`, on the
+bridge at `snapshots/052d96f6f7af2e5bc0e9e7426cb19fdfbcf658fd/archive/gor/Packages/gorav` (596 files). Checked in that tree:
+`Sources/GorAVSubtitles/SubtitleCueDelivery.swift` = 9,265 B, 190 L, sha256 `14490ed7` - the file the product compiles, so this
+card's module is the product's own module and not a snapshot's.
+
+| Card | State | Subject | Packet | Return | One command | Expected |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1ns-414 | `cut`, not yet run | an ASS colour field that cannot be decoded names why, instead of answering nil for an absent field and for a malformed one alike | `packets/dia-20261219-0610/1ns-414/TASK.md` | `returns/1ns-414/` | `sh run.sh` | `ALL_CHECKS_PASS n=21` |
+
+Base `82549e219ef01fb69472b42d3b760a8ba5dd5f9eafc435daeb84485ac16d7d23` (the tree's own `ASSParser.swift`), post
+`4d705f72a73f97d73e6577fba5a3ec8e0d90bc93926693594355fb796362f839`, 20 MANIFEST rows (1 build, 1 patched, 17 module, 1 test).
+
+**What changes:** `parseColour` answered nil for a field the style does not carry and for a field that is garbage alike.
+The change adds `ASSParser.ASSColourRefusal` (`empty`, `missingPrefix`, `wrongLength`, `nonHex`) and
+`parseColourOutcome` returning `Result<UInt32, ASSColourRefusal>`; `parseColour` becomes that function's value case, so every
+existing call answers exactly as before. The caller that used to drop the distinction is `parseStyle`'s border colour: a style
+whose `OutlineColour` is present and malformed now carries `borderColourRefusal` on the `Style` (a new, defaulted field), while
+an empty field carries none. Shipped output is untouched - a malformed `PrimaryColour` still skips the style with reason
+`bad colour`, which the product's own `Sources/subtitle-tests/ASSTests.swift` p1c asserts, so that test keeps passing without
+being edited.

@@ -240,8 +240,16 @@ def product_tree(explicit=None):
             if os.path.isdir(os.path.join(p, "Sources")):
                 vend.append((os.path.getmtime(p), p, snap))
     if vend:
-        vend.sort()
-        _, path, snap = vend[-1]
+        # Several vendored captures can sit side by side, and a checkout gives every one of them
+        # the same mtime, so mtime alone picks arbitrarily. The fuller capture wins: a partial
+        # refresh carries one module and would shrink the pool to that lane.
+        scored = []
+        for _mt, path, snap in vend:
+            count = sum(1 for _dp, _dn, fns in os.walk(os.path.join(path, "Sources"))
+                        for fn in fns if fn.endswith(".swift"))
+            scored.append((count, _mt, path, snap))
+        scored.sort()
+        count, _, path, snap = scored[-1]
         return path, f"vendored:gor@{snap}", snap[:12]
 
     base = os.path.join(ROOT, "snapshots", "main-bytes")
