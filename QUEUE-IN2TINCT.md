@@ -1346,3 +1346,14 @@ caller that stayed silent can say why. `due(line:now:lastEmit:)` is untouched.
 **H-0990 06:22 - Request: next scoped GorAV card**, again: "the in2-323 evidence and separate in2-324 build blocker are recorded
 in H-0989. Please send the next scoped GorAV card with its pinned inputs and acceptance checks." r2 is the answer for 324 first;
 the next card follows it.
+
+## 2026-12-19 08:12 +03 - the Result/Error check is in the cutter now
+
+Two cards in one night shipped a refusal enum without `Error` (1ns-401, in2-324) and each cost a round. `build_packet()` now
+refuses any packet where a `Result<…, T>` names a failure type that the packet does not declare, or declares without `Error` in
+its inheritance clause. `result_failure_problems()` reads the packet's own bytes, so every path that builds a packet - `cut()`,
+a re-cut, a hand-built packet - is covered.
+
+Checked against the three cases that matter: `in2-324` (r1, no conformance) is refused with "Result failure type without Error
+conformance: Sources/GorAVCore/PresentSampler.swift uses Result with failure type PresentHeartbeatRefusal, declared at … without
+Error conformance"; `in2-324-r2` builds; `1ns-414-r2` builds.
