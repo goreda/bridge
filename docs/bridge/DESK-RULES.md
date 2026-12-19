@@ -982,3 +982,87 @@ last in document order.
    stale render, not a short page.
 3. **A stale render is reported as a read that failed.** It is not "no change": the count moved and the read did
    not see it.
+
+## 90. `placed.tsv` is croupier's file, and a cut carries no hunk of it
+
+On 2026-12-19 a cut put its own row into `docs/feed/placed.tsv`. Croupier owns that file, wrote the row itself,
+and the desk's hunk had to be repointed away. The card still has to name its own placed row, because a reader
+walks the card to the bytes through it; it names the row, it does not write it.
+
+1. **A cut carries no `placed.tsv` hunk.** The row is croupier's, written in its own commit.
+2. **The card names the row it will have.** Packet path, cut timestamp, the manifest sha the row will carry, and
+   the commits around it, so the link can be checked the moment the row exists.
+3. **A placed row is checked by content.** The row's `post_sha256` is compared with the packet's `MANIFEST.tsv`
+   sha, not with the sha a patch claimed.
+
+## 91. A lab's return is counted where it arrives, and an unknown is written as unknown
+
+On 2026-12-19 the desk reported "1ns: two pins, no return" while the 1ns side had returned seven cards that day.
+The returns did not arrive on the 1ns page, which carries only that side's own entries; they arrived through main.
+A count built on the wrong source is not a low count, it is a wrong one, and a re-send rule run on it sends a GO
+line to a lab that has already answered.
+
+1. **A return is counted where it arrives.** The 1ns page carries 1ns's entries; the 1ns returns reach the desk
+   through main. Count them there.
+2. **An unknown is written as unknown.** When the desk has no record of a return, the line says `bilinmiyor` and
+   names the pin. It never says "no return".
+3. **No GO repeat comes out of an unknown.** A re-send needs a return that is known to be missing, named by card,
+   not a gap in the desk's own record.
+
+## 92. A digest is measured before it is written, and a pin is copied whole
+
+On 2026-12-19 a landed card carried a 41-character pin: a 40-character commit sha with a stray character in it,
+written by hand into a link table. Nothing checked it, so nothing failed, and the defect surfaced as a link that
+resolved to nothing. A truncated digest does not look wrong; it looks like a digest.
+
+1. **Every digest is measured before it is written.** The value comes from a command's output over the file it
+   names, never from a message, a memory or an earlier draft.
+2. **Only 40 or 64 characters are accepted.** A 40-character value is a git object id, a 64-character value is a
+   sha256; anything else is a defect, and the packet's own check refuses it.
+3. **A pin is copied from the file that states it, never assembled from parts.** A prefix plus a remembered tail
+   is not a pin, and a pin built that way cannot be checked by the reader who trusts it.
+
+## 93. A card that asks for a product-source test goes to neither lab
+
+On 2026-12-19 a card asked in2 for a Swift test over the demuxer admission policy, with the product source in the
+packet. in2 declined it as provenance-only: it verifies packet provenance, it does not take on reachability or
+build work. The same card could not go to 1ns either, because the 1ns page carries no product source at all. So
+the card had no lab, and the run only happens when the work moves to the gor lane, where a toolchain exists.
+
+1. **What each lab does.** in2 verifies packet provenance: bytes, digests, filing. 1ns works from a corpus the
+   desk ships and never from the product tree. Neither lab runs product code, and neither compiles it.
+2. **A product-source test is a gor-lane card.** It runs where a toolchain exists and it comes back on a green
+   receipt from that lane. Cutting it for a lab spends a round and produces a decline.
+3. **When a card is declined for shape, the table it carried stays the desk's asset.** The nine-branch table from
+   the declined card is a desk test asset now, not a lab return, and it is not re-cut for the lab that declined
+   it.
+
+## 94. Two IoU numbers are only comparable when their fill rules match
+
+On 2026-12-19 the desk compared its ring IoU against the kni lane's and found the corpora were not the same
+thing, which was caught before a card was spent. Underneath that sat a second difference the lane named: it fills
+nonzero, because even-odd zeroes a self-intersecting path and reads the glyph as broken, and this desk fills
+even-odd. Two IoU columns produced under different fill rules are not the same measurement, and a table that puts
+them side by side without saying which rule produced each column invites a reader to compare numbers that cannot
+be compared.
+
+1. **Every IoU column names its fill rule.** Nonzero or even-odd, in the column header or in a line directly
+   under it, per side if the sides differ.
+2. **A cross-side comparison states the corpus too.** Same fill rule on different corpora is still two
+   measurements; the corpus line is what makes the pair meaningful.
+3. **A difference in ruler is a finding, not a defect.** When two rulers disagree, the desk records which ruler
+   produced which number and why they diverge, and does not restate one in the other's terms.
+
+## 95. The desk produces patches; landing is not its job
+
+On 2026-12-19 four desk patches sat on `origin/main`'s base for ninety minutes and main asked why the desk's own
+queue was not moving. Measured, `git push --dry-run origin HEAD:refs/heads/desk-probe` from this seat returns
+`fatal: could not read Username for 'https://github.com': No such device or address`. The desk can fetch; it cannot
+push. A patch is a delivery, not a landing, and a path in the desk's own filesystem is not a delivery either.
+
+1. **Every artifact ships as a patch to main.** A file written in the desk's working tree reaches the bridge only
+   when main applies it, so the patch itself is the thing that is handed over, not a path to it.
+2. **A landing claim is made by content, afterwards.** The files exist on `origin/main`, the packet's MANIFEST
+   verifies row by row, and the commit is named. Until then the line says "sent", never "landed".
+3. **"The desk can push" is not a fact about this seat.** The 2026-12-12 note that said so described a clone
+   boundary, not a credential, and it was read for two days as if the desk could write to the remote.
