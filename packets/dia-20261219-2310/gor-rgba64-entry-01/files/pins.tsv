@@ -1,0 +1,3 @@
+pin	file	line	anchor	role	note
+r1	Sources/gorencode/gor_export.c	596	int gor_export_send_rgba64_sized(GorExport *e, const uint8_t *rgba, size_t len, int stride, int in_w, int in_h, int64_t pts, char *err, int errlen) {	caller	the entry point
+r2	Sources/gorencode/gor_export.c	527	int gor_export_send(GorExport *e, const uint8_t *const planes[3], const int strides[3], int64_t pts, char *err, int errlen) {	target	the send it reaches

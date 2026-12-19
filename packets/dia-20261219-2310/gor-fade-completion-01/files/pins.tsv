@@ -1,0 +1,4 @@
+pin	file	line	anchor	role	note
+c1	Sources/gor/Controller/Brightness.swift	177	fileprivate func fade(to target: Float, completion: (() -> Void)? = nil) {	target	the default-step fade
+c2	Sources/gor/Controller/Brightness.swift	180	fileprivate func fade(to target: Float, stepCount: Int, stepDelay: TimeInterval, completion: (() -> Void)? = nil, terminal: Bool = false) {	target	the explicit-step fade
+c3	Sources/gor/Controller/Brightness.swift	200	self.setBrightness(start + (target - start) * ease, terminal: terminal)	measurement	the step write
