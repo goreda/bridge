@@ -1,0 +1,15 @@
+field	value
+font_name	Liberation Sans Bold
+font_version	Version 2.1.5
+font_file	LiberationSans-Bold.ttf
+font_bytes	414456
+font_sha256	ba0e0dc3f7aca5b0afbc31e800531ee43be3aa79ae35b2ef1f6470a9547765c4
+font_units_per_em	2048
+glyphs	o e s a g
+capture_em_px	64
+capture_sampling_units	0.5
+capture_y_axis	down (font units flipped)
+capture_source	glyf table, quadratic segments flattened at the stated sampling
+contours	9
+contour_points	3164
+license	SIL Open Font License 1.1 (name table IDs 13 and 14 state it; full text in SOURCE-LICENSE.txt)
