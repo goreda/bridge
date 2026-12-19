@@ -1,0 +1,126 @@
+--- NativeProbe.base.swift	2026-12-19 04:09:01.362630096 +0300
++++ NativeProbe.swift	2026-12-19 04:09:02.354638233 +0300
+@@ -46,6 +46,22 @@
+     public enum Stage: Equatable, Sendable { case allocated, handedToPresenter, discardRequested, released }
+     /// Composite identity: the same handle number in another session is a different lease.
+     public struct Key: Hashable, Sendable { public let session: UInt64; public let handle: UInt64 }
++    /// Why a stage transition was refused. `released` already names a bad release as a
++    /// violation; the two transitions below had no way to say anything, so a hand for a
++    /// handle this session never allocated read as a clean ledger.
++    public enum TransitionRefusal: Error, Sendable, Equatable {
++        case unknownHandle(UInt64)      // no allocation recorded for this session and handle
++        case alreadyReleased(UInt64)    // the lease was closed; a hand cannot reopen it
++        case duplicateHand(UInt64)      // this session already handed the same handle
++        case alreadyDiscarded(UInt64)   // a discard was already requested for this handle
++        case handed(UInt64)             // a discard request after the hand: the presenter owns it
++        /// None of these improves by asking again.
++        public var retryable: Bool { false }
++    }
++    public enum TransitionOutcome: Equatable, Sendable {
++        case applied(Stage)
++        case refused(TransitionRefusal)
++    }
+     private let lock = NSLock()
+     private var stages: [Key: Stage] = [:]
+     private var violationCount = 0
+@@ -53,6 +69,12 @@
+     private var doubleReleaseList: [UInt64] = []
+     private var unknownReleaseList: [UInt64] = []
+     private var duplicateAllocationList: [UInt64] = []
++    /// Refused transitions are faults, not lease violations: `violations` keeps its
++    /// existing meaning (a bad release) and the two counts never mix. Bounded list,
++    /// exact count, same shape as the violation lists above.
++    private var transitionFaultCount = 0
++    private var transitionFaultsBySession: [UInt64: Int] = [:]
++    private var transitionFaultList: [TransitionRefusal] = []
+     public init() {}
+     public func allocated(_ h: UInt64, session: UInt64) {
+         lock.lock(); defer { lock.unlock() }
+@@ -60,15 +82,67 @@
+         if stages[k] != nil { violationCount += 1; violationsBySession[session, default: 0] += 1; if duplicateAllocationList.count < 64 { duplicateAllocationList.append(h) } }
+         else { stages[k] = .allocated }
+     }
+-    public func handedToPresenter(_ h: UInt64, session: UInt64) {
++    /// Hands one allocated handle to the presenter. The stage only ever moves from
++    /// `.allocated`; every other state is a named refusal and the stage is left exactly
++    /// as it was. "Handed" is not "released": only `released` closes a lease.
++    @discardableResult
++    public func handOutcome(_ h: UInt64, session: UInt64) -> TransitionOutcome {
+         lock.lock(); defer { lock.unlock() }
+         let k = Key(session: session, handle: h)
+-        if stages[k] == .allocated { stages[k] = .handedToPresenter }
++        switch stages[k] {
++        case .none:
++            recordTransitionFault(.unknownHandle(h), session: session)
++            return .refused(.unknownHandle(h))
++        case .some(.allocated):
++            stages[k] = .handedToPresenter
++            return .applied(.handedToPresenter)
++        case .some(.handedToPresenter):
++            recordTransitionFault(.duplicateHand(h), session: session)
++            return .refused(.duplicateHand(h))
++        case .some(.discardRequested):
++            recordTransitionFault(.alreadyDiscarded(h), session: session)
++            return .refused(.alreadyDiscarded(h))
++        case .some(.released):
++            recordTransitionFault(.alreadyReleased(h), session: session)
++            return .refused(.alreadyReleased(h))
++        }
+     }
+-    public func discardRequested(_ h: UInt64, session: UInt64) {
++    /// Signature preserved: a refused hand still changes nothing.
++    public func handedToPresenter(_ h: UInt64, session: UInt64) {
++        _ = handOutcome(h, session: session)
++    }
++    /// Requests the discard path for one allocated handle, same shape as the hand.
++    @discardableResult
++    public func discardOutcome(_ h: UInt64, session: UInt64) -> TransitionOutcome {
+         lock.lock(); defer { lock.unlock() }
+         let k = Key(session: session, handle: h)
+-        if stages[k] == .allocated { stages[k] = .discardRequested }
++        switch stages[k] {
++        case .none:
++            recordTransitionFault(.unknownHandle(h), session: session)
++            return .refused(.unknownHandle(h))
++        case .some(.allocated):
++            stages[k] = .discardRequested
++            return .applied(.discardRequested)
++        case .some(.discardRequested):
++            recordTransitionFault(.alreadyDiscarded(h), session: session)
++            return .refused(.alreadyDiscarded(h))
++        case .some(.handedToPresenter):
++            recordTransitionFault(.handed(h), session: session)
++            return .refused(.handed(h))
++        case .some(.released):
++            recordTransitionFault(.alreadyReleased(h), session: session)
++            return .refused(.alreadyReleased(h))
++        }
++    }
++    /// Signature preserved: a refused discard request still changes nothing.
++    public func discardRequested(_ h: UInt64, session: UInt64) {
++        _ = discardOutcome(h, session: session)
++    }
++    /// Call under the lock; NSLock is not recursive and every caller already holds it.
++    private func recordTransitionFault(_ r: TransitionRefusal, session: UInt64) {
++        transitionFaultCount += 1
++        transitionFaultsBySession[session, default: 0] += 1
++        if transitionFaultList.count < 64 { transitionFaultList.append(r) }
+     }
+     public func released(_ h: UInt64, session: UInt64) {
+         lock.lock(); defer { lock.unlock() }
+@@ -94,6 +168,15 @@
+     public var violations: Int { lock.lock(); defer { lock.unlock() }; return violationCount }
+     /// Violations attributed to one session (an old session's violation must not fail a newer session).
+     public func violations(session: UInt64) -> Int { lock.lock(); defer { lock.unlock() }; return violationsBySession[session] ?? 0 }
++    /// Faults recorded by the two transitions above, per session and in total.
++    public var transitionFaults: Int { lock.lock(); defer { lock.unlock() }; return transitionFaultCount }
++    public func transitionFaults(session: UInt64) -> Int {
++        lock.lock(); defer { lock.unlock() }; return transitionFaultsBySession[session] ?? 0
++    }
++    /// The bounded list of refused transitions, oldest first, at most 64 entries.
++    public var transitionFaultListSnapshot: [TransitionRefusal] {
++        lock.lock(); defer { lock.unlock() }; return transitionFaultList
++    }
+     public func leaks(session: UInt64) -> [UInt64] {
+         lock.lock(); defer { lock.unlock() }
+         return stages.filter { $0.value != .released && $0.key.session == session }.map { $0.key.handle }.sorted()
