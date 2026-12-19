@@ -1,0 +1,5 @@
+path	bytes	sha256	role
+capture-more-rows-same-max.json	175	11456e4784657fb1a07c26c6cb6609203fddcd4c8f8056775246c2a65cc34848	payload
+capture-more-rows.json	211	f64fb0cdd27b0d893d17d0f3478efdebe3c0ab7c462cd1c9b50fded49f9f401d	payload
+capture.json	139	efe7d09a45ddd7c4916b0ad633f583f6589eba11825a93be74a0901c907312d4	payload
+harness.py	273	4dad6719f40dc65065e52131cb5f1644e934bdf618476f0486ffdb83836d25ce	payload

@@ -1,0 +1,5 @@
+path	bytes	sha256	role
+glyphs-malformed.json	705	4b10ea3337f60730d4d7e2cd10225a5d138006bbef2ba20170b0269002e7a87a	payload
+glyphs-rewritten.json	703	714fb696981ead6cd112dff5f1b3b206a19af662d1a396c39548b90c6eda87e6	payload
+glyphs.json	712	65af58ec5f452b4f8346f5d5fe9c72aaac908a4f447bbf00301704b495277e11	payload
+harness.py	1176	cb72f279b5c6967409b52a2c8de2d6fedfc05986c60c2f007d2215e9db3b71f2	payload

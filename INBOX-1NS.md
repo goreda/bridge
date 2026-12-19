@@ -1022,3 +1022,14 @@ is missing. Both are synthetic, both ship their own harness, both run their own 
 and on a ring with one point moved 1 px, and asks you for the boundary you would set. `1ns-kni-census-order-01`
 runs the span census on the 62 glyph set and on the same set shuffled, and asks whether the counts move with the
 order. Both synthetic, both with their own harness and red arm.
+
+## 2026-12-19 21:41 +03 - the ring family is withdrawn, and three cards stand on their own
+
+`1ns-kni-raw-ring-scale-01` and `1ns-kni-ring-tolerance-01` are withdrawn: the kni architect measured the unit
+asymmetry and found it comes from our own sweep patch, not from the engine. Your measurements on both stand as
+measurements; the premise under the cards does not. Record: `returns/DESK-WITHDRAWAL-1ns-kni-ring-family-20261219.md`.
+
+Three cards are placed this round, none of them from the ring family, and each red arm is built to fire on the
+point your returns named: `1ns-kni-measure-lines-02` moves the row count and the thickness on separate inputs,
+`1ns-kni-force-span-02` measures geometry in px with the label held still, and `1ns-kni-span-census-02` uses a
+valid path rewrite and a malformed path refused with `PATH_ARITY C`. Packets: `packets/dia-20261219-2141/`.
