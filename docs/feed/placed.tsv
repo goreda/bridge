@@ -40,3 +40,4 @@ in2-span-deviation-02	in2	packets/dia-20261219-1515/in2-span-deviation-02	2026-1
 in2-demux-policy-audit-01	in2	packets/dia-20261219-1521/in2-demux-policy-audit-01	2026-12-19T15:22:09+0300	04e0561c565943687f621348242a4822bd2bfd1b25124c80c83c0c56bf98519a		
 1ns-span-deviation-ambiguous-count-01	1ns	packets/dia-20261219-1523/1ns-span-deviation-ambiguous-count-01	2026-12-19T15:23:00+0300	e8cee35378616248aeb60440b8153adb7c1e93e7eb06befe52a559e05cbb1454		
 in2-demux-policy-audit-02	in2	packets/dia-20261219-1529/in2-demux-policy-audit-02	2026-12-19T15:29:00+0300	143c62d3139fda6febed1f380097550f652799c259d331aba03a03c916a53658		04e0561c565943687f621348242a4822bd2bfd1b25124c80c83c0c56bf98519a
+1ns-line-threshold-01	1ns	packets/dia-20261219-1554/1ns-line-threshold-01	2026-12-19T15:54:00+0300	3f776ebfca95c24e98b620cfa2c8087a2dcacd943dff425b25c7a0f5f7ab79f6		
