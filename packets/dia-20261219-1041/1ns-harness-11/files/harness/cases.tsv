@@ -1,0 +1,9 @@
+case	rule	timeline	arg	expected	code	spec
+same-text-first	answer_at	same-text.srt	1.5	line@1.0		Two cues with the same text and different times: the read answers the one covering it, named by its start
+same-text-second	answer_at	same-text.srt	4.5	line@4.0		The second cue with the same text answers on its own interval
+no-read-between	answer_at	same-text.srt	3.0	NONE		Between the two same-text cues nothing answers
+dedupe-keys-on-the-cue	dedupe	same-text.srt	-	CUE_KEY dropped=0		De-duplication keys on the whole cue: same text at a different time is not a duplicate
+identical-cue-dropped	dedupe	identical.srt	-	CUE_KEY dropped=1		A byte-identical cue is dropped once
+identical-count	identical_count	identical.srt	-	1		One cue in this timeline is byte-identical to an earlier one
+identical-count-none	identical_count	same-text.srt	-	0		Same text at a different time is not an identical cue
+order-stable	order_is_stable	identical.srt	-	STABLE		De-duplication keeps the surviving cues in file order
