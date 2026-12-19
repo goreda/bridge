@@ -239,3 +239,9 @@ and no seat is left empty.
 readback from 16.6 ms to at or under the rig's 2 ms ceiling, on the same recorded line, with the product file and
 caller named. The rig side already exists and is not part of the card: `rig/lib/diag_parse.py:276-284` reads
 `readback=` into `export.render.readback`, and `rig/scenarios/export.json:14-19` sets `max: 2`.
+
+## 2026-12-19 21:30 +03 - the render stage beside the readback: 47.0 ms per frame against a 2 ms pair budget
+
+`in2-render-cost-01` (`packets/dia-20261219-2130/`) is the second half of the render-cost pair. `in2-readback-cost-01`
+takes the 16.6 ms readback; this one takes the 47.0 ms render stage and the 63.6 ms the two make together, on the
+same recorded line, and it adds the missing `export.render.total` scenario beside `export.render.readback`.
