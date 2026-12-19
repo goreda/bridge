@@ -22,13 +22,21 @@ comment may not.
 
 - `tools/check-card-privacy.py` over the packets being placed: one card at a time, `HOME_PATH`, `SESSION_ID`,
   `SESSION_FIELD`, `MEDIA_TAG`, `MEDIA_FILE`. A finding stops the cut.
-- `tools/check-bridge-privacy.py` over the tree: the same classes plus `/home/<user>/`, at git speed. A hit in an
-  authored record (a card, a doc, a filed return) is a `FAIL`; a hit inside a product-source file is a `WARN`,
-  because the source is allowed to be here and only the personal data in it is not. `--all` widens the scan to the
-  imported trees.
+- `tools/check-bridge-privacy.py` over the tree: every tracked file and every commit message, at git speed. The
+  severity depends on the surface, not on the class alone:
 
-`FAIL` stops a push. `WARN` is printed and does not: product source is expected on this bridge, personal
-data is not.
+  | surface | real home dir | session id | media tag / media file name |
+  | --- | --- | --- | --- |
+  | authored record | FAIL | FAIL | FAIL |
+  | product source | FAIL | FAIL | WARN |
+  | commit message | FAIL | FAIL | WARN |
+
+  A home directory is judged by its name: the gate carries the placeholder allowlist (`/Users/builder`, `/Users/x`,
+  `/Users/person`, `/Users/runner`, and the rest) and every other name is a `FAIL`. A bare date-time stamp is not a
+  session id; only the player/session form blocks, and the anonymised `20260101-000000-0000` passes.
+
+`FAIL` classes stop a push. `WARN` classes are printed and do not: product source is expected on this bridge,
+personal data is not.
 
 ## 4. Masking happens at the source
 

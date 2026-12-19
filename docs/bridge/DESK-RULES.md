@@ -1146,15 +1146,26 @@ no personal data travels through it.
 
 1. **Product source may stay.** A product tree on this bridge is allowed, and rule 93 still keeps product-source
    *cards* out of the labs' hands; the two rules are about different things.
-2. **Personal data may not.** A real home directory, a media file name, a session id, a user name or any of the
-   user's own data does not appear in a card, a doc, a filed return or an inbox line, and does not appear inside a
-   product-source file either.
-3. **Two gates before a push.** `tools/check-card-privacy.py` for the packets being placed, and
-   `tools/check-bridge-privacy.py` for the tree. A hit in an authored record is a `FAIL` and stops the push; a hit
-   inside a product-source file is a `WARN`, because the source is allowed and only the personal data in it is not.
-4. **Masking happens at the source.** A recorded line is tokenised before it leaves the private box; the numbers
+2. **Personal data may not.** A real home directory, a session id, a media file name or a user name does not
+   appear in a card, a doc, a filed return, an inbox line, a product-source file or a commit message.
+3. **Two gates before a push, and four surfaces behind them.** `tools/check-card-privacy.py` for the packets
+   being placed, and `tools/check-bridge-privacy.py` for the tree. The tree gate reads every tracked file and
+   every commit message by default; there is no unscanned surface.
+
+   | surface | real home dir | session id | media tag / media file name |
+   | --- | --- | --- | --- |
+   | authored record (card, doc, return, receipt, inbox line) | FAIL | FAIL | FAIL |
+   | product source (code, test, fixture, imported tree) | FAIL | FAIL | WARN |
+   | commit message | FAIL | FAIL | WARN |
+
+   A `FAIL` stops the push and a `WARN` is printed.
+4. **A home directory is judged by its name.** `/Users/builder`, `/Users/x`, `/Users/person`, `/Users/runner` and
+   the rest of the placeholder list in the gate are what a script or a fixture writes instead of a name; every
+   other name is a `FAIL` on every surface. A bare date-time stamp is not a session id: only the player/session
+   form blocks, and the anonymised `20260101-000000-0000` passes.
+5. **Masking happens at the source.** A recorded line is tokenised before it leaves the private box; the numbers
    survive, the path, the session and the media name do not.
-5. **The model is written down.** `docs/bridge/SECURITY.md` is the model itself, in six short sections, and a card
+6. **The model is written down.** `docs/bridge/SECURITY.md` is the model itself, in six short sections, and a card
    that cannot say its input is synthetic does not go out.
 
 ## 102. A product card names its pin, or it is not a product card
