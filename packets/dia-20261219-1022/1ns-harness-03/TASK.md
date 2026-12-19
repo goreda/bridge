@@ -46,4 +46,15 @@ rules, so the checker was its own oracle; here the checker is the thing under te
 - `files/harness/fixtures/mixed.srt`, `files/harness/fixtures/mixed.vtt`
 - `files/harness/fixtures.sha256`
 
+## Correction, 2026-12-19 - the manifest row count
+
+The first cut of this packet listed 26 payload rows over 24 files: two `harness/__pycache__/*.pyc`
+entries were written by a local run of the corpus, got listed in `MANIFEST.tsv`, and were never in
+the tree that carries the packet. `MANIFEST.tsv` now carries 24 rows, one per file that exists, and
+`run.sh` runs with `PYTHONDONTWRITEBYTECODE=1` so no cache is written beside the payload again.
+
+`feed.py check-packet` now refuses a packet whose manifest and on-disk payload disagree in either
+direction, whose bytes or sha256 disagree, or that carries any entry under `__pycache__` or ending
+in `.pyc`. The run verdict is unchanged: `ALL_CHECKS_PASS n=19`.
+
 Return path `returns/1ns-harness-03/`.
