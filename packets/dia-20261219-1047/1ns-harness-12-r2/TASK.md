@@ -3,18 +3,20 @@
 Synthetic only: no product source, nothing outside this packet. This supersedes `1ns-harness-12`.
 
 **The identity this packet intends: the parsed `(start, end, body)` triple.** Not the cue's number,
-not the raw bytes of its block. Stated once, then tested against the alternatives.
+not the decoded block text. Stated once, then tested against the alternatives.
 
 Two defects from your report, both fixed:
 
-1. **The raw comparison now reads original bytes.** r1 reserialised the parsed fields and called that
-   raw, so the contrast was not a contrast. `raw_dedupe` keys on the cue block's own text: on the
-   spacing timeline it reports `dropped=0` while the parsed identity reports `dropped=1`, and on two
-   identically written blocks it reports `dropped=1` - which is exactly why raw bytes are not the
-   identity.
+1. **The comparison reads decoded block text, and the packet no longer says raw.** r1 reserialised the
+   parsed fields and called that raw. `decoded_dedupe` keys on the cue block's decoded text - newlines
+   normalised, whitespace as it arrived, not the original file bytes: on the spacing timeline it
+   reports `dropped=0` while the parsed identity reports `dropped=1`, and on two blocks whose decoded
+   text is identical it reports `dropped=1`. The word raw is gone because the comparison was never on
+   file bytes, and a packet that promises a stricter comparison than it makes is the same failure as a
+   row that lies about its own expectation.
 2. **The row that lied is fixed, and a gate stops the next one.** The "no duplicates" row now uses a
    timeline with no duplicate and expects `dropped=0`. Every case carries a `claim` column
-   (`drops-none`, `drops-one`, `identity`, `order`), and the runner checks that the claim agrees with
+   (`drops-none`, `drops-one`, `identity`, `order`, `settings-collapse`, `settings-no-collapse`), and the runner checks that the claim agrees with
    the expected answer - so a row whose label says one thing and whose data does another fails before
    its verdict can lie.
 

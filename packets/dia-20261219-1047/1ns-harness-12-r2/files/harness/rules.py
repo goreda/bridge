@@ -1,8 +1,8 @@
 """De-duplication identity, stated once and tested against the alternatives.
 
-Identity here is the parsed (start, end, body) triple. Not the cue's number in the file, not the raw
-bytes of its block, and not its style, placement or cue settings. The corpus proves the triple is
-what is used, proves the raw comparison is a different thing, and shows what collapses when two cues
+Identity here is the parsed (start, end, body) triple. Not the cue's number in the file, not the
+decoded text of its block, and not its style, placement or cue settings. The corpus proves the triple is
+what is used, proves the decoded-text comparison is a different thing, and shows what collapses when two cues
 differ only in settings - without deciding whether that collapse is right for the product.
 """
 import re
@@ -17,7 +17,7 @@ def secs(h, m, s, ms):
 
 
 def blocks(text):
-    """The raw text of each cue block, exactly as it appears, plus its parsed fields."""
+    """Each cue block's decoded text as the reader produced it, plus its parsed fields."""
     out, block = [], []
     for ln in text.split("\n") + [""]:
         if ln.strip():
@@ -28,7 +28,7 @@ def blocks(text):
             if m:
                 g = m.groups()
                 out.append({
-                    "raw": "\n".join(block),
+                    "text": "\n".join(block),
                     "start": secs(*g[:4]),
                     "end": secs(*g[4:8]),
                     "settings": g[8].strip(),
@@ -59,13 +59,18 @@ def dedupe(text):
     return "kept=%s dropped=%d" % ("|".join(kept), dropped)
 
 
-def raw_dedupe(text):
-    """The contrast: de-duplication keyed on the cue block's ORIGINAL bytes, not a reserialisation."""
+def decoded_dedupe(text):
+    """The contrast: de-duplication keyed on the cue block's decoded text, not on the parsed triple.
+
+    Decoded block text is what the reader produced from the file - newlines normalised, whitespace as
+    it arrived - not the original file bytes. This comparison is between decoded text and the parsed
+    triple; it makes no claim about bytes.
+    """
     seen, dropped = set(), 0
     for c in blocks(text):
-        if c["raw"] in seen:
+        if c["text"] in seen:
             dropped += 1
-        seen.add(c["raw"])
+        seen.add(c["text"])
     return "dropped=%d" % dropped
 
 
@@ -101,6 +106,6 @@ def settings_in_identity(text):
     return "would_drop=%d" % (len(keys) - len(set(keys)))
 
 
-RULES = {"identity": identity, "dedupe": dedupe, "raw_dedupe": raw_dedupe,
+RULES = {"identity": identity, "dedupe": dedupe, "decoded_dedupe": decoded_dedupe,
          "survivor_order": survivor_order, "settings_ignored": settings_ignored,
          "settings_in_identity": settings_in_identity}
