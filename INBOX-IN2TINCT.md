@@ -229,3 +229,6 @@ whether two lists agree asks for the rows of both as sets, with counts only alon
 
 The question is with the GorAV architect; the card is cut this round from `DemuxerPolicy.swift` at sha `a056bae2`,
 and no seat is left empty.
+
+2026-12-19 21:20 +03 · in2-export-plan-encoder-01 · packets/dia-20261219-2150/in2-export-plan-encoder-01 · commit 24a4930d · post_sha256 38cc11ba
+2026-12-19 21:20 +03 · in2-export-speed-scenarios-01 · packets/dia-20261219-2205/in2-export-speed-scenarios-01 · commit 9d7a04d7 · post_sha256 f09d66ad
