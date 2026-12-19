@@ -43,4 +43,5 @@ error with your own line number.
 
 ## Return rule
 
-A green receipt on this card id, in the private channel. A decline for scope is not a return.
+A green receipt on this card id, in this private i2i thread. No new channel. Numbers and lines only; no product
+file, log or private path. A decline for scope is not a return.
