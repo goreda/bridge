@@ -597,7 +597,7 @@ def load_specs():
 
 
 def build_packet(card, lab, spec, root, packet_dir, test_paths, patched_paths):
-    """Assemble a self-building packet; return (ok, message, manifest_rows).
+    """Assemble a self-building packet; return (ok, message, manifest_rows, platform).
 
     The card's own module is built from the card's files only (the r3 precedent): a module the
     card does not need drags in platform code the lab cannot build.  A module the card does import
@@ -616,7 +616,7 @@ def build_packet(card, lab, spec, root, packet_dir, test_paths, patched_paths):
             if m.group(1) in targets:
                 own.add(m.group(1))
     if not own:
-        return False, "no module resolves for the card's files", []
+        return False, "no module resolves for the card's files", [], []
     files_dir = os.path.join(packet_dir, "files")
     rows = []
     declared = {}
@@ -630,14 +630,14 @@ def build_packet(card, lab, spec, root, packet_dir, test_paths, patched_paths):
     for rel in spec.get("extra_files", []):
         src = os.path.join(root, rel)
         if not os.path.isfile(src):
-            return False, f"extra file not in the product: {rel}", rows
+            return False, f"extra file not in the product: {rel}", rows, []
         dst = os.path.join(files_dir, rel)
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         shutil.copy2(src, dst)
         rows.append((rel, "base"))
     for mod in spec.get("include_modules", []):
         if mod not in targets:
-            return False, f"include_modules names a module the product does not declare: {mod}", rows
+            return False, f"include_modules names a module the product does not declare: {mod}", rows, []
         declared[mod] = targets[mod]["path"]
         for rel in source_files(root):
             if rel.startswith(targets[mod]["path"].rstrip("/") + "/"):
@@ -680,7 +680,7 @@ def build_packet(card, lab, spec, root, packet_dir, test_paths, patched_paths):
                     continue          # named in TASK.md as the lab's platform requirement
                 bad.append(f"{os.path.relpath(p, files_dir)} imports {name}")
     if bad:
-        return False, "external dependency: " + "; ".join(sorted(set(bad))), rows
+        return False, "external dependency: " + "; ".join(sorted(set(bad))), rows, platform
     pkg = ['// swift-tools-version:5.9',
            f'// Self-contained build for {card}: every module target below carries its own sources.',
            'import PackageDescription',
@@ -710,7 +710,7 @@ def build_packet(card, lab, spec, root, packet_dir, test_paths, patched_paths):
                      '#!/bin/sh\n# One command: build the packet and run its acceptance test.\n'
                      'set -e\ncd "$(dirname "$0")/files"\nexec swift run run\n')
     os.chmod(os.path.join(packet_dir, "run.sh"), 0o755)
-    return True, "packet built: modules " + ", ".join(sorted(declared)), rows
+    return True, "packet built: modules " + ", ".join(sorted(declared)), rows, platform
 
 
 def target_for(lab):
@@ -1046,9 +1046,23 @@ def cut(args):
         if any("ALL_CHECKS_PASS" not in open(tp, encoding="utf-8").read() for tp in tests):
             continue
         packet_dir = os.path.join(ROOT, "packets", f"dia-{ts}", card)
+        made_here = not os.path.isdir(packet_dir)
         os.makedirs(packet_dir, exist_ok=True)
-        ok, msg, _ = build_packet(card, row["lab"], spec, root, packet_dir, tests, patched)
+        try:
+            ok, msg, _, platform = build_packet(card, row["lab"], spec, root, packet_dir,
+                                                tests, patched)
+        except Exception as exc:
+            # A half-built packet must not poison the next attempt: build_packet writes
+            # files/Package.swift before its last check, and a later run walked that leftover
+            # manifest and refused the card as importing PackageDescription.
+            if made_here:
+                shutil.rmtree(packet_dir, ignore_errors=True)
+            print(f"CUT {card}: refused - the packet build raised "
+                  f"{type(exc).__name__}: {exc}")
+            continue
         if not ok:
+            if made_here:
+                shutil.rmtree(packet_dir, ignore_errors=True)
             print(f"CUT {card}: refused - {msg}")
             continue
         have_swift, ver = swift_available()

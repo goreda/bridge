@@ -122,59 +122,59 @@ card	lab	return_id	dir	state	evidence	note	ts
 1ns-211	1ns	1ns-211	returns/1ns-211	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 1ns-212	1ns	1ns-212	returns/1ns-212	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 1ns-213	1ns	1ns-213	returns/1ns-213	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-1ns-214	1ns	1ns-214	returns/1ns-214	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-1ns-215	1ns	1ns-215	returns/1ns-215	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
+1ns-214	1ns	1ns-214	returns/1ns-214	taken	-	no SHA256SUMS	2026-12-19T04:10:30+0300
+1ns-215	1ns	1ns-215	returns/1ns-215	taken	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 1ns-216	1ns	1ns-216	returns/1ns-216	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 1ns-217	1ns	1ns-217	returns/1ns-217	not-run	-	4 file(s) verified	2026-12-19T04:10:30+0300
-1ns-219	1ns	1ns-219	returns/1ns-219	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
+1ns-219	1ns	1ns-219	returns/1ns-219	taken	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 1ns-22	1ns	1ns-22	returns/1ns-22	returned	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-1ns-220	1ns	1ns-220	returns/1ns-220	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
+1ns-220	1ns	1ns-220	returns/1ns-220	taken	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 1ns-221	1ns	1ns-221	returns/1ns-221	not-run	-	5 file(s) verified	2026-12-19T04:10:30+0300
 1ns-222	1ns	1ns-222	returns/1ns-222	not-run	-	5 file(s) verified	2026-12-19T04:10:30+0300
 1ns-222-base	1ns	1ns-222-base	returns/1ns-222-base	returned	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-1ns-223	1ns	1ns-223	returns/1ns-223	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-1ns-224	1ns	1ns-224	returns/1ns-224	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
+1ns-223	1ns	1ns-223	returns/1ns-223	taken	-	no SHA256SUMS	2026-12-19T04:10:30+0300
+1ns-224	1ns	1ns-224	returns/1ns-224	taken	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 1ns-224-base	1ns	1ns-224-base	returns/1ns-224-base	returned	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-1ns-225	1ns	1ns-225	returns/1ns-225	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-1ns-227	1ns	1ns-227	returns/1ns-227	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-1ns-228	1ns	1ns-228	returns/1ns-228	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-1ns-229	1ns	1ns-229	returns/1ns-229	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
+1ns-225	1ns	1ns-225	returns/1ns-225	taken	-	no SHA256SUMS	2026-12-19T04:10:30+0300
+1ns-227	1ns	1ns-227	returns/1ns-227	taken	-	no SHA256SUMS	2026-12-19T04:10:30+0300
+1ns-228	1ns	1ns-228	returns/1ns-228	taken	-	no SHA256SUMS	2026-12-19T04:10:30+0300
+1ns-229	1ns	1ns-229	returns/1ns-229	taken	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 1ns-23	1ns	1ns-23	returns/1ns-23	returned	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-1ns-230	1ns	1ns-230	returns/1ns-230	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-1ns-231	1ns	1ns-231	returns/1ns-231	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-1ns-232	1ns	1ns-232	returns/1ns-232	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-1ns-233	1ns	1ns-233	returns/1ns-233	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-1ns-233-v2	1ns	1ns-233-v2	returns/1ns-233-v2	not-run	-	7 file(s) verified	2026-12-19T04:10:30+0300
-1ns-233-v2-runner	1ns	1ns-233-v2-runner	returns/1ns-233-v2-runner	not-run	-	4 file(s) verified	2026-12-19T04:10:30+0300
-1ns-234	1ns	1ns-234	returns/1ns-234	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-1ns-235	1ns	1ns-235	returns/1ns-235	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-1ns-236	1ns	1ns-236	returns/1ns-236	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-1ns-237	1ns	1ns-237	returns/1ns-237	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-1ns-238	1ns	1ns-238	returns/1ns-238	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-1ns-239	1ns	1ns-239	returns/1ns-239	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
+1ns-230	1ns	1ns-230	returns/1ns-230	taken	-	no SHA256SUMS	2026-12-19T04:10:30+0300
+1ns-231	1ns	1ns-231	returns/1ns-231	taken	-	no SHA256SUMS	2026-12-19T04:10:30+0300
+1ns-232	1ns	1ns-232	returns/1ns-232	taken	-	no SHA256SUMS	2026-12-19T04:10:30+0300
+1ns-233	1ns	1ns-233	returns/1ns-233	taken	-	no SHA256SUMS	2026-12-19T04:10:30+0300
+1ns-233-v2	1ns	1ns-233-v2	returns/1ns-233-v2	taken	-	7 file(s) verified	2026-12-19T04:10:30+0300
+1ns-233-v2-runner	1ns	1ns-233-v2-runner	returns/1ns-233-v2-runner	taken	-	4 file(s) verified	2026-12-19T04:10:30+0300
+1ns-234	1ns	1ns-234	returns/1ns-234	taken	-	no SHA256SUMS	2026-12-19T04:10:30+0300
+1ns-235	1ns	1ns-235	returns/1ns-235	taken	-	no SHA256SUMS	2026-12-19T04:10:30+0300
+1ns-236	1ns	1ns-236	returns/1ns-236	taken	-	no SHA256SUMS	2026-12-19T04:10:30+0300
+1ns-237	1ns	1ns-237	returns/1ns-237	taken	-	no SHA256SUMS	2026-12-19T04:10:30+0300
+1ns-238	1ns	1ns-238	returns/1ns-238	taken	-	no SHA256SUMS	2026-12-19T04:10:30+0300
+1ns-239	1ns	1ns-239	returns/1ns-239	taken	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 1ns-24	1ns	1ns-24	returns/1ns-24	returned	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-1ns-240	1ns	1ns-240	returns/1ns-240	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-1ns-240-v2-runner	1ns	1ns-240-v2-runner	returns/1ns-240-v2-runner	not-run	-	4 file(s) verified	2026-12-19T04:10:30+0300
+1ns-240	1ns	1ns-240	returns/1ns-240	taken	-	no SHA256SUMS	2026-12-19T04:10:30+0300
+1ns-240-v2-runner	1ns	1ns-240-v2-runner	returns/1ns-240-v2-runner	taken	-	4 file(s) verified	2026-12-19T04:10:30+0300
 1ns-25	1ns	1ns-25	returns/1ns-25	returned	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-1ns-250	1ns	1ns-250	returns/1ns-250	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-1ns-250-v2	1ns	1ns-250-v2	returns/1ns-250-v2	not-run	-	5 file(s) verified	2026-12-19T04:10:30+0300
-1ns-250-v2-runner	1ns	1ns-250-v2-runner	returns/1ns-250-v2-runner	not-run	-	2 file(s) verified	2026-12-19T04:10:30+0300
-1ns-251	1ns	1ns-251	returns/1ns-251	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-1ns-252-v5	1ns	1ns-252-v5	returns/1ns-252-v5	not-run	-	17 file(s) verified	2026-12-19T04:10:30+0300
-1ns-253	1ns	1ns-253	returns/1ns-253	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
+1ns-250	1ns	1ns-250	returns/1ns-250	taken	-	no SHA256SUMS	2026-12-19T04:10:30+0300
+1ns-250-v2	1ns	1ns-250-v2	returns/1ns-250-v2	taken	-	5 file(s) verified	2026-12-19T04:10:30+0300
+1ns-250-v2-runner	1ns	1ns-250-v2-runner	returns/1ns-250-v2-runner	taken	-	2 file(s) verified	2026-12-19T04:10:30+0300
+1ns-251	1ns	1ns-251	returns/1ns-251	taken	-	no SHA256SUMS	2026-12-19T04:10:30+0300
+1ns-252-v5	1ns	1ns-252-v5	returns/1ns-252-v5	taken	-	17 file(s) verified	2026-12-19T04:10:30+0300
+1ns-253	1ns	1ns-253	returns/1ns-253	taken	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 1ns-253-v5-runner	1ns	1ns-253-v5-runner	returns/1ns-253-v5-runner	not-run	-	5 file(s) verified	2026-12-19T04:10:30+0300
-1ns-259	1ns	1ns-259	returns/1ns-259	not-run	-	4 file(s) verified	2026-12-19T04:10:30+0300
+1ns-259	1ns	1ns-259	returns/1ns-259	taken	-	4 file(s) verified	2026-12-19T04:10:30+0300
 1ns-26	1ns	1ns-26	returns/1ns-26	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-1ns-260	1ns	1ns-260	returns/1ns-260	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-1ns-261	1ns	1ns-261	returns/1ns-261	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-1ns-262	1ns	1ns-262	returns/1ns-262	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-1ns-263-v2	1ns	1ns-263-v2	returns/1ns-263-v2	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-1ns-264	1ns	1ns-264	returns/1ns-264	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-1ns-265	1ns	1ns-265	returns/1ns-265	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-1ns-266	1ns	1ns-266	returns/1ns-266	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-1ns-267	1ns	1ns-267	returns/1ns-267	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
+1ns-260	1ns	1ns-260	returns/1ns-260	taken	-	no SHA256SUMS	2026-12-19T04:10:30+0300
+1ns-261	1ns	1ns-261	returns/1ns-261	taken	-	no SHA256SUMS	2026-12-19T04:10:30+0300
+1ns-262	1ns	1ns-262	returns/1ns-262	taken	-	no SHA256SUMS	2026-12-19T04:10:30+0300
+1ns-263-v2	1ns	1ns-263-v2	returns/1ns-263-v2	taken	-	no SHA256SUMS	2026-12-19T04:10:30+0300
+1ns-264	1ns	1ns-264	returns/1ns-264	taken	-	no SHA256SUMS	2026-12-19T04:10:30+0300
+1ns-265	1ns	1ns-265	returns/1ns-265	taken	-	no SHA256SUMS	2026-12-19T04:10:30+0300
+1ns-266	1ns	1ns-266	returns/1ns-266	taken	-	no SHA256SUMS	2026-12-19T04:10:30+0300
+1ns-267	1ns	1ns-267	returns/1ns-267	taken	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 1ns-268	1ns	1ns-268	returns/1ns-268	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-1ns-269	1ns	1ns-269	returns/1ns-269	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
+1ns-269	1ns	1ns-269	returns/1ns-269	taken	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 1ns-27	1ns	1ns-27	returns/1ns-27	returned	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 1ns-270	1ns	1ns-270	returns/1ns-270	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 1ns-271-v2	1ns	1ns-271-v2	returns/1ns-271-v2	returned	-	no SHA256SUMS	2026-12-19T04:10:30+0300
@@ -188,13 +188,13 @@ card	lab	return_id	dir	state	evidence	note	ts
 1ns-3	1ns	1ns-3	returns/1ns-3	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 1ns-30	1ns	1ns-30	returns/1ns-30	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 1ns-303v2	1ns	1ns-303v2	returns/1ns-303v2	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-1ns-303v2-r2	1ns	1ns-303v2-r2	returns/1ns-303v2-r2	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
+1ns-303v2-r2	1ns	1ns-303v2-r2	returns/1ns-303v2-r2	taken	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 1ns-31	1ns	1ns-31	returns/1ns-31	returned	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 1ns-310	1ns	1ns-310	returns/1ns-310	returned	-	4 file(s) verified	2026-12-19T04:10:30+0300
 1ns-32	1ns	1ns-32	returns/1ns-32	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 1ns-324	1ns	1ns-324	returns/1ns-324	not-run	-	16 file(s) verified	2026-12-19T04:10:30+0300
 1ns-33	1ns	1ns-33	returns/1ns-33	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-1ns-35	1ns	1ns-35	returns/1ns-35	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
+1ns-35	1ns	1ns-35	returns/1ns-35	taken	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 1ns-36	1ns	1ns-36	returns/1ns-36	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 1ns-37	1ns	1ns-37	returns/1ns-37	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 1ns-38	1ns	1ns-38	returns/1ns-38	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
@@ -202,7 +202,7 @@ card	lab	return_id	dir	state	evidence	note	ts
 1ns-4	1ns	1ns-4	returns/1ns-4	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 1ns-40	1ns	1ns-40	returns/1ns-40	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 1ns-41	1ns	1ns-41	returns/1ns-41	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-1ns-42	1ns	1ns-42	returns/1ns-42	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
+1ns-42	1ns	1ns-42	returns/1ns-42	taken	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 1ns-43	1ns	1ns-43	returns/1ns-43	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 1ns-44	1ns	1ns-44	returns/1ns-44	returned	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 1ns-45	1ns	1ns-45	returns/1ns-45	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
@@ -264,24 +264,24 @@ card	lab	return_id	dir	state	evidence	note	ts
 1ns-97	1ns	1ns-97	returns/1ns-97	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 1ns-98	1ns	1ns-98	returns/1ns-98	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 1ns-99	1ns	1ns-99	returns/1ns-99	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-1ns-B01	1ns	1ns-B01	returns/1ns-B01	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-1ns-B02	1ns	1ns-B02	returns/1ns-B02	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-1ns-B03	1ns	1ns-B03	returns/1ns-B03	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-1ns-B04	1ns	1ns-B04	returns/1ns-B04	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-1ns-B05	1ns	1ns-B05	returns/1ns-B05	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-1ns-B06	1ns	1ns-B06	returns/1ns-B06	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-1ns-B07	1ns	1ns-B07	returns/1ns-B07	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-1ns-B08	1ns	1ns-B08	returns/1ns-B08	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-1ns-B09	1ns	1ns-B09	returns/1ns-B09	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
+1ns-B01	1ns	1ns-B01	returns/1ns-B01	taken	-	no SHA256SUMS	2026-12-19T04:10:30+0300
+1ns-B02	1ns	1ns-B02	returns/1ns-B02	taken	-	no SHA256SUMS	2026-12-19T04:10:30+0300
+1ns-B03	1ns	1ns-B03	returns/1ns-B03	taken	-	no SHA256SUMS	2026-12-19T04:10:30+0300
+1ns-B04	1ns	1ns-B04	returns/1ns-B04	taken	-	no SHA256SUMS	2026-12-19T04:10:30+0300
+1ns-B05	1ns	1ns-B05	returns/1ns-B05	taken	-	no SHA256SUMS	2026-12-19T04:10:30+0300
+1ns-B06	1ns	1ns-B06	returns/1ns-B06	taken	-	no SHA256SUMS	2026-12-19T04:10:30+0300
+1ns-B07	1ns	1ns-B07	returns/1ns-B07	taken	-	no SHA256SUMS	2026-12-19T04:10:30+0300
+1ns-B08	1ns	1ns-B08	returns/1ns-B08	taken	-	no SHA256SUMS	2026-12-19T04:10:30+0300
+1ns-B09	1ns	1ns-B09	returns/1ns-B09	taken	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 RET-W0284-avformat-einval	?	RET-W0284-avformat-einval	returns/RET-W0284-avformat-einval	returned	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-in2-1	in2	in2-1	returns/in2-1	returned	-	no SHA256SUMS	2026-12-19T04:10:30+0300
+in2-1	in2	in2-1	returns/in2-1	taken	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 in2-1-r2	in2	in2-1-r2	returns/in2-1-r2	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 in2-1-r3	in2	in2-1-r3	returns/in2-1-r3	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 in2-10	in2	in2-10	returns/in2-10	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 in2-100	in2	in2-100	returns/in2-100	not-run	-	8 file(s) verified	2026-12-19T04:10:30+0300
 in2-101	in2	in2-101	returns/in2-101	not-run	-	14 file(s) verified	2026-12-19T04:10:30+0300
 in2-102	in2	in2-102	returns/in2-102	not-run	-	1 file(s) verified	2026-12-19T04:10:30+0300
-in2-103	in2	in2-103	returns/in2-103	not-run	-	37 file(s) verified	2026-12-19T04:10:30+0300
+in2-103	in2	in2-103	returns/in2-103	taken	-	37 file(s) verified	2026-12-19T04:10:30+0300
 in2-104	in2	in2-104	returns/in2-104	returned	-	4 file(s) verified	2026-12-19T04:10:30+0300
 in2-105	in2	in2-105	returns/in2-105	not-run	-	37 file(s) verified	2026-12-19T04:10:30+0300
 in2-106	in2	in2-106	returns/in2-106	not-run	-	75 file(s) verified	2026-12-19T04:10:30+0300
@@ -293,10 +293,10 @@ in2-110	in2	in2-110	returns/in2-110	not-run	-	36 file(s) verified	2026-12-19T04:
 in2-111	in2	in2-111	returns/in2-111	not-run	-	3 file(s) verified	2026-12-19T04:10:30+0300
 in2-112	in2	in2-112	returns/in2-112	not-run	-	6 file(s) verified	2026-12-19T04:10:30+0300
 in2-113	in2	in2-113	returns/in2-113	not-run	-	16 file(s) verified	2026-12-19T04:10:30+0300
-in2-114	in2	in2-114	returns/in2-114	not-run	-	16 file(s) verified	2026-12-19T04:10:30+0300
+in2-114	in2	in2-114	returns/in2-114	taken	-	16 file(s) verified	2026-12-19T04:10:30+0300
 in2-115	in2	in2-115	returns/in2-115	not-run	-	7 file(s) verified	2026-12-19T04:10:30+0300
 in2-116	in2	in2-116	returns/in2-116	not-run	-	41 file(s) verified	2026-12-19T04:10:30+0300
-in2-117	in2	in2-117	returns/in2-117	not-run	-	13 file(s) verified	2026-12-19T04:10:30+0300
+in2-117	in2	in2-117	returns/in2-117	taken	toolchain-plain	13 file(s) verified	2026-12-19T04:10:30+0300
 in2-118	in2	in2-118	returns/in2-118	not-run	-	6 file(s) verified	2026-12-19T04:10:30+0300
 in2-119	in2	in2-119	returns/in2-119	not-run	-	7 file(s) verified	2026-12-19T04:10:30+0300
 in2-12	in2	in2-12	returns/in2-12	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
@@ -331,42 +331,42 @@ in2-145	in2	in2-145	returns/in2-145	not-run	-	7 file(s) verified	2026-12-19T04:1
 in2-146	in2	in2-146	returns/in2-146	not-run	-	8 file(s) verified	2026-12-19T04:10:30+0300
 in2-147	in2	in2-147	returns/in2-147	not-run	-	10 file(s) verified	2026-12-19T04:10:30+0300
 in2-148	in2	in2-148	returns/in2-148	not-run	-	17 file(s) verified	2026-12-19T04:10:30+0300
-in2-149	in2	in2-149	returns/in2-149	not-run	-	20 file(s) verified	2026-12-19T04:10:30+0300
+in2-149	in2	in2-149	returns/in2-149	taken	toolchain-plain	20 file(s) verified	2026-12-19T04:10:30+0300
 in2-15	in2	in2-15	returns/in2-15	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-in2-150	in2	in2-150	returns/in2-150	not-run	-	11 file(s) verified	2026-12-19T04:10:30+0300
-in2-150-r2	in2	in2-150-r2	returns/in2-150-r2	not-run	-	6 file(s) verified	2026-12-19T04:10:30+0300
-in2-151	in2	in2-151	returns/in2-151	not-run	-	7 file(s) verified	2026-12-19T04:10:30+0300
+in2-150	in2	in2-150	returns/in2-150	taken	toolchain-plain	11 file(s) verified	2026-12-19T04:10:30+0300
+in2-150-r2	in2	in2-150-r2	returns/in2-150-r2	taken	-	6 file(s) verified	2026-12-19T04:10:30+0300
+in2-151	in2	in2-151	returns/in2-151	taken	toolchain-plain	7 file(s) verified	2026-12-19T04:10:30+0300
 in2-152	in2	in2-152	returns/in2-152	not-run	-	6 file(s) verified	2026-12-19T04:10:30+0300
 in2-153	in2	in2-153-155	returns/in2-153-155	returned	-	combined return in2-153-155	2026-12-19T04:10:30+0300
 in2-155	in2	in2-153-155	returns/in2-153-155	returned	-	combined return in2-153-155	2026-12-19T04:10:30+0300
-in2-159	in2	in2-159	returns/in2-159	not-run	-	7 file(s) verified	2026-12-19T04:10:30+0300
+in2-159	in2	in2-159	returns/in2-159	taken	toolchain-plain	7 file(s) verified	2026-12-19T04:10:30+0300
 in2-16	in2	in2-16	returns/in2-16	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-in2-160	in2	in2-160	returns/in2-160	not-run	-	8 file(s) verified	2026-12-19T04:10:30+0300
-in2-161	in2	in2-161	returns/in2-161	not-run	-	5 file(s) verified	2026-12-19T04:10:30+0300
+in2-160	in2	in2-160	returns/in2-160	taken	-	8 file(s) verified	2026-12-19T04:10:30+0300
+in2-161	in2	in2-161	returns/in2-161	taken	-	5 file(s) verified	2026-12-19T04:10:30+0300
 in2-162	in2	in2-162	returns/in2-162	not-run	-	9 file(s) verified	2026-12-19T04:10:30+0300
-in2-163	in2	in2-163	returns/in2-163	not-run	-	5 file(s) verified	2026-12-19T04:10:30+0300
+in2-163	in2	in2-163	returns/in2-163	taken	-	5 file(s) verified	2026-12-19T04:10:30+0300
 in2-165	in2	in2-165	returns/in2-165	not-run	-	18 file(s) verified	2026-12-19T04:10:30+0300
 in2-166	in2	in2-166	returns/in2-166	failed-verification	-	./check-decls.py da1a168cb51e!=864dc90e5e77	2026-12-19T04:10:30+0300
-in2-167	in2	in2-167	returns/in2-167	not-run	-	4 file(s) verified	2026-12-19T04:10:30+0300
-in2-168	in2	in2-168	returns/in2-168	not-run	-	5 file(s) verified	2026-12-19T04:10:30+0300
-in2-169	in2	in2-169	returns/in2-169	not-run	-	5 file(s) verified	2026-12-19T04:10:30+0300
+in2-167	in2	in2-167	returns/in2-167	taken	toolchain-plain	4 file(s) verified	2026-12-19T04:10:30+0300
+in2-168	in2	in2-168	returns/in2-168	taken	toolchain-plain	5 file(s) verified	2026-12-19T04:10:30+0300
+in2-169	in2	in2-169	returns/in2-169	taken	toolchain-plain	5 file(s) verified	2026-12-19T04:10:30+0300
 in2-17	in2	in2-17	returns/in2-17	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 in2-170	in2	in2-170	returns/in2-170	taken	toolchain-plain	5 file(s) verified	2026-12-19T04:10:30+0300
-in2-171	in2	in2-171	returns/in2-171	not-run	-	5 file(s) verified	2026-12-19T04:10:30+0300
-in2-172	in2	in2-172	returns/in2-172	not-run	-	5 file(s) verified	2026-12-19T04:10:30+0300
-in2-173	in2	in2-173	returns/in2-173	not-run	-	5 file(s) verified	2026-12-19T04:10:30+0300
-in2-174	in2	in2-174	returns/in2-174	not-run	-	5 file(s) verified	2026-12-19T04:10:30+0300
-in2-175	in2	in2-175	returns/in2-175	not-run	-	5 file(s) verified	2026-12-19T04:10:30+0300
-in2-176	in2	in2-176	returns/in2-176	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-in2-177	in2	in2-177	returns/in2-177	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-in2-178	in2	in2-178	returns/in2-178	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-in2-179	in2	in2-179	returns/in2-179	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
+in2-171	in2	in2-171	returns/in2-171	taken	toolchain-plain	5 file(s) verified	2026-12-19T04:10:30+0300
+in2-172	in2	in2-172	returns/in2-172	taken	toolchain-plain	5 file(s) verified	2026-12-19T04:10:30+0300
+in2-173	in2	in2-173	returns/in2-173	taken	toolchain-plain	5 file(s) verified	2026-12-19T04:10:30+0300
+in2-174	in2	in2-174	returns/in2-174	taken	toolchain-plain	5 file(s) verified	2026-12-19T04:10:30+0300
+in2-175	in2	in2-175	returns/in2-175	taken	-	5 file(s) verified	2026-12-19T04:10:30+0300
+in2-176	in2	in2-176	returns/in2-176	taken	-	no SHA256SUMS	2026-12-19T04:10:30+0300
+in2-177	in2	in2-177	returns/in2-177	taken	-	no SHA256SUMS	2026-12-19T04:10:30+0300
+in2-178	in2	in2-178	returns/in2-178	taken	-	no SHA256SUMS	2026-12-19T04:10:30+0300
+in2-179	in2	in2-179	returns/in2-179	taken	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 in2-18	in2	in2-18	returns/in2-18	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-in2-180	in2	in2-180	returns/in2-180	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-in2-181	in2	in2-181	returns/in2-181	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-in2-182	in2	in2-182	returns/in2-182	not-run	-	35 file(s) verified	2026-12-19T04:10:30+0300
-in2-183	in2	in2-183	returns/in2-183	not-run	-	7 file(s) verified	2026-12-19T04:10:30+0300
-in2-184	in2	in2-184	returns/in2-184	not-run	-	7 file(s) verified	2026-12-19T04:10:30+0300
+in2-180	in2	in2-180	returns/in2-180	taken	-	no SHA256SUMS	2026-12-19T04:10:30+0300
+in2-181	in2	in2-181	returns/in2-181	taken	-	no SHA256SUMS	2026-12-19T04:10:30+0300
+in2-182	in2	in2-182	returns/in2-182	taken	-	35 file(s) verified	2026-12-19T04:10:30+0300
+in2-183	in2	in2-183	returns/in2-183	taken	-	7 file(s) verified	2026-12-19T04:10:30+0300
+in2-184	in2	in2-184	returns/in2-184	taken	-	7 file(s) verified	2026-12-19T04:10:30+0300
 in2-185	in2	in2-185	returns/in2-185	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 in2-186	in2	in2-186	returns/in2-186	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 in2-187	in2	in2-187	returns/in2-187	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
@@ -388,7 +388,7 @@ in2-27	in2	in2-27	returns/in2-27	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+030
 in2-28	in2	in2-28	returns/in2-28	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 in2-29	in2	in2-29	returns/in2-29	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 in2-29-r2	in2	in2-29-r2	returns/in2-29-r2	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-in2-3	in2	in2-3	returns/in2-3	returned	-	no SHA256SUMS	2026-12-19T04:10:30+0300
+in2-3	in2	in2-3	returns/in2-3	taken	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 in2-30	in2	in2-30	returns/in2-30	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 in2-31	in2	in2-31	returns/in2-31	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 in2-32	in2	in2-32	returns/in2-32	not-run	-	6 file(s) verified	2026-12-19T04:10:30+0300
@@ -403,27 +403,27 @@ in2-4	in2	in2-4	returns/in2-4	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 in2-40	in2	in2-40	returns/in2-40	taken	toolchain-plain	25 file(s) verified	2026-12-19T04:10:30+0300
 in2-41	in2	in2-41	returns/in2-41	failed-verification	-	in2-41/README.md missing; in2-41/WireDrawList.swift missing; in2-41/main.swift missing; in2-41/test.log missing	2026-12-19T04:10:30+0300
 in2-42	in2	in2-42	returns/in2-42	failed-verification	toolchain-plain	in2-42/FaceHoldMachine.swift missing; in2-42/README.md missing; in2-42/WireFrameFill.swift missing; in2-42/WireFrameStep.swift missing; in2-42/diff.txt missing; in2-42/earlier-checks-in2-34.log missing; in2-42/earlier-checks-in2-38.log missing; in2-42/earlier-checks-in2-39_wire.log missing; in2-42/test.log missing	2026-12-19T04:10:30+0300
-in2-43	in2	in2-43	returns/in2-43	failed-verification	-	in2-43/FILE-LIST.md missing; in2-43/README.md missing; in2-43/build-c.txt missing; in2-43/build.txt missing; in2-43/product/ExactElapsed.swift missing; in2-43/product/EyeRectResolver.swift missing; in2-43/product/FaceHold.swift missing; in2-43/product/FaceHoldMachine.swift missing; in2-43/product/GorAVLogLines.swift missing; in2-43/product/HandDepthStyle.swift missing; in2-43/product/HandInputChoice.swift missing; in2-43/product/MeshTriangles.swift missing; in2-43/product/SeekLandingStateMachine.swift missing; in2-43/product/SeekTagAdapter.swift missing; in2-43/product/StampQuads.swift missing; in2-43/product/TriangleShade.swift missing; in2-43/product/WireCropVariants.swift missing; in2-43/product/WireFrameFill.swift missing; in2-43/product/WireFrameStep.swift missing; in2-43/product/WireGlyphRun.swift missing; in2-43/product/WireLogCollector.swift missing; in2-43/product/WireStroker.swift missing	2026-12-19T04:10:30+0300
+in2-43	in2	in2-43	returns/in2-43	failed-verification	toolchain-plain	in2-43/FILE-LIST.md missing; in2-43/README.md missing; in2-43/build-c.txt missing; in2-43/build.txt missing; in2-43/product/ExactElapsed.swift missing; in2-43/product/EyeRectResolver.swift missing; in2-43/product/FaceHold.swift missing; in2-43/product/FaceHoldMachine.swift missing; in2-43/product/GorAVLogLines.swift missing; in2-43/product/HandDepthStyle.swift missing; in2-43/product/HandInputChoice.swift missing; in2-43/product/MeshTriangles.swift missing; in2-43/product/SeekLandingStateMachine.swift missing; in2-43/product/SeekTagAdapter.swift missing; in2-43/product/StampQuads.swift missing; in2-43/product/TriangleShade.swift missing; in2-43/product/WireCropVariants.swift missing; in2-43/product/WireFrameFill.swift missing; in2-43/product/WireFrameStep.swift missing; in2-43/product/WireGlyphRun.swift missing; in2-43/product/WireLogCollector.swift missing; in2-43/product/WireStroker.swift missing	2026-12-19T04:10:30+0300
 in2-44	in2	in2-44	returns/in2-44	failed-verification	-	in2-44/README.md missing; in2-44/TEST-LOG-fixtures.txt missing; in2-44/TEST-LOG.txt missing; in2-44/ci/layer-check.sh missing; in2-44/ci/layer_check.py missing; in2-44/fixture-binary/LAYER-MAP.md missing; in2-44/fixture-binary/Package.swift missing; in2-44/fixture-plugin/LAYER-MAP.md missing; in2-44/fixture-plugin/Package.swift missing; in2-44/layer_check.py missing; in2-44/run_ci_tests.py missing; in2-44/run_fixtures.py missing	2026-12-19T04:10:30+0300
 in2-45	in2	in2-45	returns/in2-45	failed-verification	toolchain-plain	in2-45/PRODUCT-FILE-LIST-in2-43.md missing; in2-45/README.md missing; in2-45/WireDefaults.swift missing; in2-45/main.swift missing; in2-45/mutation.log missing; in2-45/test.log missing	2026-12-19T04:10:30+0300
 in2-46	in2	in2-46	returns/in2-46	failed-verification	toolchain-plain	in2-46/README.md missing; in2-46/WireDrawListRun.swift missing; in2-46/main.swift missing; in2-46/mutation.log missing; in2-46/test.log missing	2026-12-19T04:10:30+0300
 in2-47	in2	in2-47	returns/in2-47	failed-verification	-	in2-47/FaceHoldSweep.swift missing; in2-47/README.md missing; in2-47/in2-33-TEST-LOG.txt missing; in2-47/in2-34-TEST-LOG.txt missing; in2-47/main.swift missing; in2-47/mutation.log missing; in2-47/test.log missing	2026-12-19T04:10:30+0300
-in2-48	in2	in2-48	returns/in2-48	failed-verification	-	in2-48/FILE-LIST.md missing; in2-48/README.md missing; in2-48/build-c-wmo.txt missing; in2-48/build-emit-module.txt missing; in2-48/table-diff-vs-in2-45.txt missing; in2-48/test45.log missing	2026-12-19T04:10:30+0300
+in2-48	in2	in2-48	returns/in2-48	failed-verification	toolchain-plain	in2-48/FILE-LIST.md missing; in2-48/README.md missing; in2-48/build-c-wmo.txt missing; in2-48/build-emit-module.txt missing; in2-48/table-diff-vs-in2-45.txt missing; in2-48/test45.log missing	2026-12-19T04:10:30+0300
 in2-49	in2	in2-49	returns/in2-49	failed-verification	-	in2-49/README.md missing; in2-49/SeekLandingStateMachine.diff missing; in2-49/SeekLandingStateMachine.swift missing; in2-49/test.log missing	2026-12-19T04:10:30+0300
 in2-5	in2	in2-5	returns/in2-5	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 in2-5-v2	in2	in2-5-v2	returns/in2-5-v2	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 in2-50	in2	in2-50	returns/in2-50	failed-verification	-	in2-50/README.md missing; in2-50/log-diff.txt missing; in2-50/rc-off.txt missing; in2-50/rc-on.txt missing; in2-50/run-off.log missing; in2-50/run-on.log missing; in2-50/summary-diff.txt missing	2026-12-19T04:10:30+0300
-in2-52	in2	in2-52	returns/in2-52	not-run	-	8 file(s) verified	2026-12-19T04:10:30+0300
-in2-53	in2	in2-53	returns/in2-53	not-run	-	11 file(s) verified	2026-12-19T04:10:30+0300
-in2-54	in2	in2-54	returns/in2-54	not-run	-	5 file(s) verified	2026-12-19T04:10:30+0300
-in2-55	in2	in2-55	returns/in2-55	not-run	-	5 file(s) verified	2026-12-19T04:10:30+0300
-in2-56	in2	in2-56	returns/in2-56	not-run	-	5 file(s) verified	2026-12-19T04:10:30+0300
+in2-52	in2	in2-52	returns/in2-52	taken	toolchain-plain	8 file(s) verified	2026-12-19T04:10:30+0300
+in2-53	in2	in2-53	returns/in2-53	taken	-	11 file(s) verified	2026-12-19T04:10:30+0300
+in2-54	in2	in2-54	returns/in2-54	taken	toolchain-plain	5 file(s) verified	2026-12-19T04:10:30+0300
+in2-55	in2	in2-55	returns/in2-55	taken	-	5 file(s) verified	2026-12-19T04:10:30+0300
+in2-56	in2	in2-56	returns/in2-56	taken	-	5 file(s) verified	2026-12-19T04:10:30+0300
 in2-57	in2	in2-57	returns/in2-57	not-run	-	7 file(s) verified	2026-12-19T04:10:30+0300
-in2-58	in2	in2-58	returns/in2-58	not-run	-	4 file(s) verified	2026-12-19T04:10:30+0300
+in2-58	in2	in2-58	returns/in2-58	taken	-	4 file(s) verified	2026-12-19T04:10:30+0300
 in2-59	in2	in2-59	returns/in2-59	not-run	-	8 file(s) verified	2026-12-19T04:10:30+0300
 in2-6	in2	in2-6	returns/in2-6	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 in2-6-r2	in2	in2-6-r2	returns/in2-6-r2	taken	toolchain-plain	4 file(s) verified	2026-12-19T04:10:30+0300
-in2-60	in2	in2-60	returns/in2-60	not-run	-	6 file(s) verified	2026-12-19T04:10:30+0300
+in2-60	in2	in2-60	returns/in2-60	taken	-	6 file(s) verified	2026-12-19T04:10:30+0300
 in2-61	in2	in2-61	returns/in2-61	not-run	-	8 file(s) verified	2026-12-19T04:10:30+0300
 in2-62	in2	in2-62	returns/in2-62	not-run	-	8 file(s) verified	2026-12-19T04:10:30+0300
 in2-63	in2	in2-63	returns/in2-63	not-run	-	10 file(s) verified	2026-12-19T04:10:30+0300
@@ -433,7 +433,7 @@ in2-66	in2	in2-66	returns/in2-66	not-run	-	14 file(s) verified	2026-12-19T04:10:
 in2-67	in2	in2-67	returns/in2-67	not-run	-	19 file(s) verified	2026-12-19T04:10:30+0300
 in2-68	in2	in2-68	returns/in2-68	not-run	-	18 file(s) verified	2026-12-19T04:10:30+0300
 in2-69	in2	in2-69	returns/in2-69	failed-verification	-	schedule-differential-old-product.txt.gz missing	2026-12-19T04:10:30+0300
-in2-69-addendum	in2	in2-69-addendum	returns/in2-69-addendum	taken	toolchain-plain	3 file(s) verified	2026-12-19T04:10:30+0300
+in2-69-addendum	in2	in2-69-addendum	returns/in2-69-addendum	taken	-	3 file(s) verified	2026-12-19T04:10:30+0300
 in2-69-addendum2	in2	in2-69-addendum2	returns/in2-69-addendum2	not-run	-	5 file(s) verified	2026-12-19T04:10:30+0300
 in2-7	in2	in2-7	returns/in2-7	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 in2-70	in2	in2-70	returns/in2-70	not-run	-	29 file(s) verified	2026-12-19T04:10:30+0300
@@ -450,7 +450,7 @@ in2-8	in2	in2-8	returns/in2-8	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 in2-80	in2	in2-80	returns/in2-80	not-run	-	15 file(s) verified	2026-12-19T04:10:30+0300
 in2-81	in2	in2-81	returns/in2-81	not-run	-	22 file(s) verified	2026-12-19T04:10:30+0300
 in2-82	in2	in2-82	returns/in2-82	not-run	-	16 file(s) verified	2026-12-19T04:10:30+0300
-in2-83	in2	in2-83	returns/in2-83	not-run	-	12 file(s) verified	2026-12-19T04:10:30+0300
+in2-83	in2	in2-83	returns/in2-83	taken	-	12 file(s) verified	2026-12-19T04:10:30+0300
 in2-84	in2	in2-84	returns/in2-84	not-run	-	20 file(s) verified	2026-12-19T04:10:30+0300
 in2-85	in2	in2-85	returns/in2-85	not-run	-	84 file(s) verified	2026-12-19T04:10:30+0300
 in2-86	in2	in2-86	returns/in2-86	not-run	-	18 file(s) verified	2026-12-19T04:10:30+0300
@@ -459,21 +459,21 @@ in2-88	in2	in2-88	returns/in2-88	not-run	-	117 file(s) verified	2026-12-19T04:10
 in2-89	in2	in2-89	returns/in2-89	not-run	-	68 file(s) verified	2026-12-19T04:10:30+0300
 in2-9	in2	in2-9	returns/in2-9	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 in2-9-r2	in2	in2-9-r2	returns/in2-9-r2	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-in2-90	in2	in2-90	returns/in2-90	not-run	-	158 file(s) verified	2026-12-19T04:10:30+0300
-in2-91	in2	in2-91	returns/in2-91	not-run	-	22 file(s) verified	2026-12-19T04:10:30+0300
+in2-90	in2	in2-90	returns/in2-90	taken	-	158 file(s) verified	2026-12-19T04:10:30+0300
+in2-91	in2	in2-91	returns/in2-91	taken	-	22 file(s) verified	2026-12-19T04:10:30+0300
 in2-92	in2	in2-92	returns/in2-92	not-run	-	69 file(s) verified	2026-12-19T04:10:30+0300
 in2-93	in2	in2-93	returns/in2-93	not-run	-	20 file(s) verified	2026-12-19T04:10:30+0300
-in2-94	in2	in2-94	returns/in2-94	not-run	-	123 file(s) verified	2026-12-19T04:10:30+0300
+in2-94	in2	in2-94	returns/in2-94	taken	-	123 file(s) verified	2026-12-19T04:10:30+0300
 in2-95	in2	in2-95	returns/in2-95	not-run	-	170 file(s) verified	2026-12-19T04:10:30+0300
 in2-96	in2	in2-96	returns/in2-96	not-run	-	30 file(s) verified	2026-12-19T04:10:30+0300
 in2-97	in2	in2-97	returns/in2-97	not-run	-	87 file(s) verified	2026-12-19T04:10:30+0300
 in2-98	in2	in2-98	returns/in2-98	not-run	-	9 file(s) verified	2026-12-19T04:10:30+0300
 in2-99	in2	in2-99	returns/in2-99	not-run	-	5 file(s) verified	2026-12-19T04:10:30+0300
-in2-P1	in2	in2-P1	returns/in2-P1	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
+in2-P1	in2	in2-P1	returns/in2-P1	taken	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 in2-P1-r2	in2	in2-P1-r2	returns/in2-P1-r2	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-in2-P2	in2	in2-P2	returns/in2-P2	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
+in2-P2	in2	in2-P2	returns/in2-P2	taken	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 in2-P2-r2	in2	in2-P2-r2	returns/in2-P2-r2	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
-in2-P3	in2	in2-P3	returns/in2-P3	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
+in2-P3	in2	in2-P3	returns/in2-P3	taken	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 review-1ns-221-track-carry	?	review-1ns-221-track-carry	returns/review-1ns-221-track-carry	returned	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 review-1ns-b10-grounding	?	review-1ns-b10-grounding	returns/review-1ns-b10-grounding	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 review-in2-170-174	?	review-in2-170-174	returns/review-in2-170-174	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
@@ -485,3 +485,6 @@ team2-01	?	team2-01	returns/team2-01	recut	-	missing AppKit	2026-12-19T04:10:30+
 1ns-401	1ns	1ns-400-401-402	returns/1ns-400-401-402	taken	toolchain-plain	combined return 1ns-400-401-402	2026-12-19T05:42:18+0300
 1ns-402	1ns	1ns-400-401-402	returns/1ns-400-401-402	taken	toolchain-plain	combined return 1ns-400-401-402	2026-12-19T05:42:18+0300
 1ns-403	1ns	1ns-403	returns/1ns-403	taken	toolchain-plain	no SHA256SUMS	2026-12-19T05:42:18+0300
+1ns-401-r2	1ns	1ns-401-r2	returns/1ns-401-r2	taken	toolchain-plain	no SHA256SUMS	2026-12-19T05:55:15+0300
+1ns-403-r2	1ns	1ns-403-r2	returns/1ns-403-r2	taken	toolchain-plain	no SHA256SUMS	2026-12-19T05:55:15+0300
+1ns-404	1ns	1ns-404	returns/1ns-404	taken	toolchain-plain	no SHA256SUMS	2026-12-19T05:55:15+0300
