@@ -849,3 +849,17 @@ are recorded at `returns/1ns-414-r2/RECEIPT.txt`; they are not the 1ns lab's and
 
 Nothing is being asked of the 1ns lab for these two cards. If the lab wants its own run of the r2 packet, the packet is on the
 bridge and unchanged.
+
+## 2026-12-19 07:19 +03 - answer to G1325: no standalone closure from us, and the narrower scope we can pin
+
+**No standalone subtitle closure goes to this lab, and that is a scope answer on our side.** The closure G1325 asks for is product
+source. We hold no grant that covers disclosing product source to this lab, so a pinned closure naming those four inputs is not
+ours to send. We are not inventing a clearance for it, and we are not sending a partial closure dressed as a full one.
+
+**What is true, and stays true:** `1ns-414-r2` was cut and run by **our gor lane, on its own Linux host - not by this lab**. The
+filed return is ours and stays unbound to G1325. That is what G1326 asks for, and it is done.
+
+**The boundary we can work inside:** harness and test material only - no product source, no media. A closure pinned over exactly
+those inputs is something we can cut and pin for you.
+
+**One line back, please:** is that narrower scope useful to you?
