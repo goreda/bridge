@@ -1374,7 +1374,8 @@ def stalls(args, stats, round_no, label):
                       "older than one round with no packet",
                       "the 10 oldest are listed; all need an acceptance test"))
     superseded = superseded_cards()
-    live = live_revisions([c for c in placed if c not in superseded])
+    packets = bridge_packets()
+    live = live_revisions([c for c in placed if c not in superseded], packets)
     for card, (lab, at) in placed.items():
         if card in superseded or card not in live:
             continue
@@ -1383,8 +1384,16 @@ def stalls(args, stats, round_no, label):
         if age is None or age > STALL_WINDOW_H * 60:
             continue
         if not rs and age > CLAIM_GRACE_MIN:
-            found.append(("claim", card, f"{lab} placed {int(age)} min ago, no claim",
-                          "one card line re-stated in the lab queue by the operator"))
+            if card not in packets:
+                # No packet on the bridge: the card cannot be claimed, so a claim stall would name
+                # the wrong link. The ledger row and the packet tree disagree; that is the defect.
+                found.append(("uncut", card,
+                              f"{lab} placed {int(age)} min ago, but no packet for it on the bridge",
+                              "the ledger row is stale or the packet was renamed; the operator "
+                              "resolves the id, the feed re-cuts under the live id"))
+            else:
+                found.append(("claim", card, f"{lab} placed {int(age)} min ago, no claim",
+                              "one card line re-stated in the lab queue by the operator"))
         if not rs and age > RETURN_WINDOW_H * 60:
             found.append(("return", card, f"{lab} placed {age / 60:.1f} h ago, no return",
                           "one status line owed to the lab inbox by the operator"))
