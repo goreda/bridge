@@ -1260,6 +1260,7 @@ def intake(args):
                      "state": state, "evidence": return_evidence.evidence_word(rec),
                      "note": note, "ts": stamp()})
         new.append((rid, state, note))
+    rows = expand_combined(rows)
     # An answer is owed for every return that is not applied and is still live: a card that is in
     # the pool, or one placed inside the stall window.  The 588 archived returns are the baseline
     # record and do not each get a letter.
@@ -1387,6 +1388,31 @@ def placed_cards():
     return out
 
 
+def expand_combined(rows):
+    """A return filed for several cards counts for each card it names.
+
+    `returns/1ns-330-331-332/` is three cards' return in one directory, and the lab's own text
+    names each card at the start of its line. A row whose card is such a directory name is
+    replaced by one row per member card, so `returned` and `claimed` see the cards instead of
+    counting the directory name (which no placement record carries). A member whose line is
+    absent keeps the directory's state and reads evidence `-`: the file is not the card's.
+    """
+    out = []
+    for r in rows:
+        members = return_evidence.member_cards(r.get("card") or "")
+        if not members:
+            out.append(r)
+            continue
+        d = os.path.join(ROOT, r.get("dir") or "")
+        for card in members:
+            rec = return_evidence.read_card(d, card)
+            word = return_evidence.evidence_word(rec)
+            out.append({**r, "card": card, "evidence": word,
+                        "state": "taken" if word.startswith("toolchain") else r["state"],
+                        "note": f"combined return {r['return_id']}"})
+    return out
+
+
 def recheck_evidence(rows):
     """Re-read every return's evidence from disk. Derived data is recomputed, never remembered.
 
@@ -1411,7 +1437,7 @@ def measure(args):
     root, label, sha = product_tree(args.product)
     apply_rows = read_tsv(os.path.join(FEED, "apply.tsv"), APPLY_COLS)
     pool = read_tsv(POOL, POOL_COLS)
-    rows = recheck_evidence(read_tsv(RETURNS, RETURN_COLS))
+    rows = expand_combined(recheck_evidence(read_tsv(RETURNS, RETURN_COLS)))
     write_tsv(RETURNS, RETURN_COLS, rows)
     placed = placed_cards()
     rounds = read_tsv(ROUNDS, ROUND_COLS)

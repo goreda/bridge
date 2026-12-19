@@ -337,7 +337,8 @@ in2-150	in2	in2-150	returns/in2-150	not-run	-	11 file(s) verified	2026-12-19T04:
 in2-150-r2	in2	in2-150-r2	returns/in2-150-r2	not-run	-	6 file(s) verified	2026-12-19T04:10:30+0300
 in2-151	in2	in2-151	returns/in2-151	not-run	-	7 file(s) verified	2026-12-19T04:10:30+0300
 in2-152	in2	in2-152	returns/in2-152	not-run	-	6 file(s) verified	2026-12-19T04:10:30+0300
-in2-153-155	in2	in2-153-155	returns/in2-153-155	returned	-	no SHA256SUMS	2026-12-19T04:10:30+0300
+in2-153	in2	in2-153-155	returns/in2-153-155	returned	-	combined return in2-153-155	2026-12-19T04:10:30+0300
+in2-155	in2	in2-153-155	returns/in2-153-155	returned	-	combined return in2-153-155	2026-12-19T04:10:30+0300
 in2-159	in2	in2-159	returns/in2-159	not-run	-	7 file(s) verified	2026-12-19T04:10:30+0300
 in2-16	in2	in2-16	returns/in2-16	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 in2-160	in2	in2-160	returns/in2-160	not-run	-	8 file(s) verified	2026-12-19T04:10:30+0300
@@ -477,6 +478,10 @@ review-1ns-221-track-carry	?	review-1ns-221-track-carry	returns/review-1ns-221-t
 review-1ns-b10-grounding	?	review-1ns-b10-grounding	returns/review-1ns-b10-grounding	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 review-in2-170-174	?	review-in2-170-174	returns/review-in2-170-174	not-run	-	no SHA256SUMS	2026-12-19T04:10:30+0300
 team2-01	?	team2-01	returns/team2-01	recut	-	missing AppKit	2026-12-19T04:10:30+0300
-1ns-330-331-332	1ns	1ns-330-331-332	returns/1ns-330-331-332	taken	toolchain-plain	no SHA256SUMS	2026-12-19T05:42:18+0300
-1ns-400-401-402	1ns	1ns-400-401-402	returns/1ns-400-401-402	taken	toolchain-plain	no SHA256SUMS	2026-12-19T05:42:18+0300
+1ns-330	1ns	1ns-330-331-332	returns/1ns-330-331-332	taken	toolchain-plain	combined return 1ns-330-331-332	2026-12-19T05:42:18+0300
+1ns-331	1ns	1ns-330-331-332	returns/1ns-330-331-332	taken	toolchain-plain	combined return 1ns-330-331-332	2026-12-19T05:42:18+0300
+1ns-332	1ns	1ns-330-331-332	returns/1ns-330-331-332	taken	toolchain-plain	combined return 1ns-330-331-332	2026-12-19T05:42:18+0300
+1ns-400	1ns	1ns-400-401-402	returns/1ns-400-401-402	taken	toolchain-plain	combined return 1ns-400-401-402	2026-12-19T05:42:18+0300
+1ns-401	1ns	1ns-400-401-402	returns/1ns-400-401-402	taken	toolchain-plain	combined return 1ns-400-401-402	2026-12-19T05:42:18+0300
+1ns-402	1ns	1ns-400-401-402	returns/1ns-400-401-402	taken	toolchain-plain	combined return 1ns-400-401-402	2026-12-19T05:42:18+0300
 1ns-403	1ns	1ns-403	returns/1ns-403	taken	toolchain-plain	no SHA256SUMS	2026-12-19T05:42:18+0300
