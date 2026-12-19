@@ -2165,3 +2165,29 @@ card's stated `9` was wrong; the checker prints 11.
 **What is still owed on this row, named rather than implied:** the area test targets and the Mac compile. The run above is the
 card's own acceptance test on the lane's Linux host; `landed` still needs the Mac compile receipt for `402736ee` at the gorav
 main head that carries it.
+
+## 2026-12-19 06:07 +03 - 1ns-400-r3 landed in gorav, and the cut base was the wrong tree
+
+The card landed: `gor-full-tests 50434713950` success, `units=544`, Bridge main `85234d39`, and `git ls-tree -r origin/main`
+finds the post bytes at `b807cc97`. That is a landing in **gorav**.
+
+It is **not** a delivery to **gor**. gor compiles its vendored tree at
+`archive/gor/Packages/gorav/Sources/GorAVSubtitles/SubtitleCueDelivery.swift`, and ops measured that file at 9,265 B / 190 L,
+sha256 `14490ed7`, carrying `CueSampleRefusal`, `CueSampleOutcome`, `CueSampleCounters` and `sampleOutcome` from 1ns-300 and
+1ns-301. The r3 post-image is 5,990 B / 119 L - an older, smaller shape. Applying it to gor would revert 300 and 301, so the
+row is **superseded for delivery** and no delivery is ordered.
+
+**The base was wrong in one direction and right in the other.** Every card cut so far was taken from a goreda/gorav snapshot,
+but the product compiles gor's vendored tree. 1ns-400 is forward in gorav and backward in gor. `feed.py` now reads the
+vendored tree first: `product_tree()` returns `snapshots/*/archive/gor/Packages/gorav` (newest) and refuses a gorav snapshot
+when none is on the bridge, so a round cannot silently cut against the wrong line again.
+
+**What that switch measured, and why the next cut is still held:** the newest vendored tree on the bridge is
+`snapshots/e789bae7be80d9510d8445b948d80d36aa661735/archive/gor/Packages/gorav` (263 Swift files), and its
+`SubtitleCueDelivery.swift` is 4,467 B / 89 L, sha256 `c0def67c2c63` - not gor's `14490ed7` / 190 L. Every `archive/gor` copy on
+the bridge holds `c0def67c`, so the vendored trees on the bridge are behind gor's own by 101 lines in that file. Cutting from
+one would repeat the same defect one level down: a card on a line the product has moved past.
+
+The next cut needs gor's current `archive/gor/Packages/gorav` landed on the bridge. The check is one line:
+`SubtitleCueDelivery.swift` = 9,265 B / 190 L / `14490ed7`. The moment it is there, `feed.py` reads it as the base without a
+further change, and the first card is cut from it.

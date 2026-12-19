@@ -225,6 +225,25 @@ def product_tree(explicit=None):
             rc2, out2, _ = run(["git", "-C", cand, "rev-parse", "--abbrev-ref", "HEAD"])
             branch = out2.strip() if rc2 == 0 else "?"
             return cand, f"gorav@{branch}:{sha}", sha
+    # The product compiles gor's vendored tree, not goreda/gorav. A card cut from a gorav snapshot
+    # lands on a line the product does not build - measured 2026-12-19: gor's
+    # archive/gor/Packages/gorav/Sources/GorAVSubtitles/SubtitleCueDelivery.swift is 9265 B / 190 L
+    # (sha256 14490ed7, carrying CueSampleRefusal / CueSampleOutcome / CueSampleCounters from
+    # 1ns-300 and 1ns-301) while the gorav snapshot's is 4949 B / 96 L. The vendored tree therefore
+    # wins over every gorav snapshot, and when none is on the bridge the round says so instead of
+    # cutting against the wrong line.
+    vend = []
+    vroot = os.path.join(ROOT, "snapshots")
+    if os.path.isdir(vroot):
+        for snap in os.listdir(vroot):
+            p = os.path.join(vroot, snap, "archive", "gor", "Packages", "gorav")
+            if os.path.isdir(os.path.join(p, "Sources")):
+                vend.append((os.path.getmtime(p), p, snap))
+    if vend:
+        vend.sort()
+        _, path, snap = vend[-1]
+        return path, f"vendored:gor@{snap}", snap[:12]
+
     base = os.path.join(ROOT, "snapshots", "main-bytes")
     snaps = []
     if os.path.isdir(base):
@@ -234,7 +253,8 @@ def product_tree(explicit=None):
                     and os.path.isdir(os.path.join(p, "Sources"))):
                 snaps.append((os.path.getmtime(p), p, name))
     if not snaps:
-        return None, "no product tree", "unknown"
+        return None, ("no product tree: no vendored gor tree on the bridge "
+                      "(snapshots/*/archive/gor/Packages/gorav) and no gorav snapshot"), "unknown"
     # A snapshot can be a partial capture for one module (the desk refreshes those for single
     # cards). Mining one of those would silently shrink the pool to one lane, so prefer a full
     # capture: the newest snapshot that carries at least 100 Swift files, else the largest.
