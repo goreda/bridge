@@ -1,0 +1,2 @@
+kind	name	file	line	value_type	key_in_regen_inventory
+property-set	speed	Sources/gor/UI/MenuActions.swift	250	number	no

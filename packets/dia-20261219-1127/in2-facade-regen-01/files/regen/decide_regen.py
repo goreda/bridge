@@ -20,6 +20,7 @@ Standard library only. Codes only in the assertions.
 """
 import argparse
 import csv
+import os
 import sys
 
 PREFIX = "archive/gor/"
@@ -84,6 +85,8 @@ def main(argv):
     ap.add_argument("--compare")
     ap.add_argument("--self-check", action="store_true")
     ap.add_argument("--explain", action="store_true")
+    ap.add_argument("--changes", action="store_true")
+    ap.add_argument("--out-dir", default=".")
     a = ap.parse_args(argv)
 
     if a.explain:
@@ -91,6 +94,37 @@ def main(argv):
         print("TYPED name routed and the normalised file and line match a routed site")
         print("NAME_ONLY name routed, no routed site at that file and line")
         print("NOT_ROUTED name absent from the routed name table")
+        return 0
+
+    if a.changes:
+        names = load_routed_names(a.names)
+        sites = load_routed_sites(a.sites)
+        left = {(r[0], r[1], r[2], r[3]): r for r in load_inventory(a.inventory)}
+        right = {(r[0], r[1], r[2], r[3]): r for r in load_inventory(a.compare)}
+        dl = {k: decide(v, names, sites) for k, v in left.items()}
+        dr = {k: decide(v, names, sites) for k, v in right.items()}
+        typed_left = {k for k, d in dl.items() if d == "TYPED"}
+        typed_right = {k for k, d in dr.items() if d == "TYPED"}
+        only_right = sorted(typed_right - typed_left)
+        only_left = sorted(typed_left - typed_right)
+        flips = [k for k in typed_right & set(left) if dl[k] != "TYPED"]
+        with open(os.path.join(a.out_dir, "typed-regen-only.tsv"), "w", encoding="utf-8", newline="") as f:
+            w = csv.writer(f, delimiter="\t", lineterminator="\n")
+            w.writerow(["kind", "name", "file", "line", "value_type", "key_in_shipped_inventory"])
+            for k in only_right:
+                w.writerow([k[0], k[1], k[2], k[3], right[k][4], "yes" if k in left else "no"])
+        with open(os.path.join(a.out_dir, "typed-shipped-only.tsv"), "w", encoding="utf-8", newline="") as f:
+            w = csv.writer(f, delimiter="\t", lineterminator="\n")
+            w.writerow(["kind", "name", "file", "line", "value_type", "key_in_regen_inventory"])
+            for k in only_left:
+                w.writerow([k[0], k[1], k[2], k[3], left[k][4], "yes" if k in right else "no"])
+        both = len(typed_left & typed_right)
+        print("TYPED_SETS shipped=%d regen=%d both=%d regen_only=%d shipped_only=%d same_key_flips=%d"
+              % (len(typed_left), len(typed_right), both, len(only_right), len(only_left), len(flips)))
+        print("REGEN_ONLY_SPLIT new_row=%d key_present_but_not_typed=%d"
+              % (sum(1 for k in only_right if k not in left), len(flips)))
+        print("SHIPPED_ONLY_SPLIT absent_from_regen=%d"
+              % sum(1 for k in only_left if k not in right))
         return 0
 
     if a.self_check:
