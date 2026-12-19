@@ -278,3 +278,22 @@ synthetic and the line says so in its own note; the recorded numbers travel as n
 `in2-receipt-videotoolbox-01` (`packets/dia-20261219-2151/`) takes the receipt line whose `encoders` field reads
 `x264+x265` against the rig scenario that expects `videotoolbox`. The build entry point is not on the bridge, so
 the card asks the architect to pin it in the return.
+
+## 2026-12-19 22:40 +03 - four synthetic cards: a 4K frame's cost, a grain proxy's sigma, a bar detector, an AUL-12 release proof
+
+`syn-4k-frame-cost-01` (`packets/dia-20261219-2240/`): the cost of one 2160-class frame, measured on frames you can
+regenerate from a seed rather than on anyone's material. The packet ships the frame source and a checker for the
+table; it ships no numbers, because the numbers are the deliverable.
+
+`syn-grain-proxy-calib-01` (`packets/dia-20261219-2240/`): a grain proxy's strength, bin by bin, on frames
+generated from a seed. The generator and a checker travel; the sigma values are the deliverable.
+
+`syn-grain-bar-detector-01` (`packets/dia-20261219-2240/`): whether a region pass finds the letterbox bars and
+leaves the picture alone. The checker refuses a table that found no bar, overlapped the picture, or shrank it to a
+sliver.
+
+`syn-aul12-release-proof-01` (`packets/dia-20261219-2240/`): the release rule as a runnable ledger - a registration
+may be reclaimed only when its proof is complete, and a reclaim taken without one must be named unsafe. The ledger
+is synthetic by construction and carries no real registration, generation or session.
+
+Either lab may claim these: the cards say "For: in2 or 1ns", so the line is in both boxes.
