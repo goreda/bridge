@@ -17,7 +17,9 @@ TAKEN=0
 OPEN_SILENT=0
 for id in $(grep '| `recorded`' QUEUE-IN2TINCT.md | grep -o '^| in2-[0-9a-zA-Z-]*' | sed 's/^| //'); do
     CUT=$((CUT + 1))
-    if [ -d "$RETURNS/$id" ] && grep -qs '^toolchain:' "$RETURNS/$id"/* 2>/dev/null; then
+    CLAIMED=0
+    if [ -f docs/bridge/CLAIMS.tsv ] && grep -qs "^$id	" docs/bridge/CLAIMS.tsv; then CLAIMED=1; fi
+    if [ "$CLAIMED" = "1" ] || { [ -d "$RETURNS/$id" ] && grep -qs '^toolchain:' "$RETURNS/$id"/* 2>/dev/null; }; then
         TAKEN=$((TAKEN + 1))
         echo "taken  $id"
     else
@@ -51,4 +53,12 @@ for id in $(grep -E '^\| in2-[0-9]+ \| `(recorded|cut)`' QUEUE-IN2TINCT.md | gre
     fi
 done
 STALE=$(grep -c '| `stale`' QUEUE-IN2TINCT.md || true)
-echo "landed-on-main=$LANDED_ON_MAIN mislabelled=$MISLABELLED not-on-main=$NOT_LANDED recorded=$CUT taken=$TAKEN recorded-but-unrun=$OPEN_SILENT stale=$STALE"
+# Cards the lab claims in its own words (docs/bridge/CLAIMS.tsv), counted whether or not the row's state word says
+# `recorded`. A card the solver says it took IS taken; a return directory we cannot find does not undo its words.
+CLAIMED_N=0
+if [ -f docs/bridge/CLAIMS.tsv ]; then
+  for cid in $(awk -F'\t' '!/^#/{print $1}' docs/bridge/CLAIMS.tsv); do
+    if grep -q "^| $cid |" QUEUE-IN2TINCT.md; then CLAIMED_N=$((CLAIMED_N + 1)); echo "claimed $cid"; fi
+  done
+fi
+echo "claimed=$CLAIMED_N landed-on-main=$LANDED_ON_MAIN mislabelled=$MISLABELLED not-on-main=$NOT_LANDED recorded=$CUT taken=$TAKEN recorded-but-unrun=$OPEN_SILENT stale=$STALE"
