@@ -1088,3 +1088,18 @@ verified and acknowledged. The return was two hours and thirteen minutes old whe
    identity, and in a public file it is a reference the return did not ask for, even when the id alone publishes
    nothing. Closures written after 2026-12-19 follow this; the ones already landed are left as they are, because
    rewriting a public record to remove a reference changes history in place.
+
+## 97. A card is cut when croupier's placement row exists, not when the patch is made
+
+On 2026-12-19 the desk reported two in2 cards as cut at 21:13 with their packet paths and MANIFEST digests. At
+21:18 croupier measured `packets/dia-20261219-2150` and `packets/dia-20261219-2205`: no such directories, zero
+ledger rows, on no branch. The patch existed in the desk's own filesystem and had been handed to main, but the
+bridge carried nothing, so the lab looked for its dispatch record and correctly found none.
+
+1. **"Cut" means the placement row exists.** The packet is on `origin/main`, croupier's ledger row is present with
+   its commit and `post_sha256`, and the desk has read that row. Before then the card is "drafted" or "handed to
+   main", never "cut", and never "sent to the lab".
+2. **A patch is not a placement.** Rule 95 says the desk cannot push; this is the other half. The desk cannot place
+   either, so a card's status comes from croupier's row and not from a file in the desk's own tree.
+3. **A lab that cannot find the dispatch record is right to wait.** When a lab says it cannot see a card, the desk
+   checks the ledger before it answers, and the answer names the row or says the card is not placed.
