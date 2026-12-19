@@ -9730,8 +9730,8 @@ packets/dia-20261219-1056/in2-facade-surface-01/files/facade/inventory.py	goreda
 packets/dia-20261219-1056/in2-facade-surface-01/files/facade/ledger_check.py	goreda/bridge@e83952a119028bc3f9c3daef91234e28ede4562a	in2-facade-surface-01	2026-12-19T10:56:58+03:00		
 packets/dia-20261219-1056/in2-facade-surface-01/files/facade/surface-rows.tsv	goreda/bridge@e83952a119028bc3f9c3daef91234e28ede4562a	in2-facade-surface-01	2026-12-19T10:56:58+03:00		
 packets/dia-20261219-1056/in2-facade-surface-01/run.sh	goreda/bridge@e83952a119028bc3f9c3daef91234e28ede4562a	in2-facade-surface-01	2026-12-19T10:56:58+03:00		
-packets/dia-20261219-1058/in2-facade-routed-01/MANIFEST.tsv	goreda/bridge@2787aba07c8da9d692edee90a10d3755d5d5fd28	in2-facade-routed-01	2026-12-19T10:59:34+03:00		
-packets/dia-20261219-1058/in2-facade-routed-01/TASK.md	goreda/bridge@884849f6d12e7081598afebfc94300bb345a08e3	in2-facade-routed-01	2026-12-19T11:00:17+03:00		
+packets/dia-20261219-1058/in2-facade-routed-01/MANIFEST.tsv	goreda/bridge@47608882faf4709b3e1f512a4767c2af06c2b178	in2-facade-routed-01	2026-12-19T11:02:27+03:00		
+packets/dia-20261219-1058/in2-facade-routed-01/TASK.md	goreda/bridge@47608882faf4709b3e1f512a4767c2af06c2b178	in2-facade-routed-01	2026-12-19T11:02:27+03:00		
 packets/dia-20261219-1058/in2-facade-routed-01/files/routed/.ledger.tsv	goreda/bridge@2787aba07c8da9d692edee90a10d3755d5d5fd28	in2-facade-routed-01	2026-12-19T10:59:34+03:00		
 packets/dia-20261219-1058/in2-facade-routed-01/files/routed/.regen.tsv	goreda/bridge@2787aba07c8da9d692edee90a10d3755d5d5fd28	in2-facade-routed-01	2026-12-19T10:59:34+03:00		
 packets/dia-20261219-1058/in2-facade-routed-01/files/routed/absent-names.txt	goreda/bridge@2787aba07c8da9d692edee90a10d3755d5d5fd28	in2-facade-routed-01	2026-12-19T10:59:34+03:00		
@@ -9740,5 +9740,9 @@ packets/dia-20261219-1058/in2-facade-routed-01/files/routed/inventory.py	goreda/
 packets/dia-20261219-1058/in2-facade-routed-01/files/routed/ledger_check.py	goreda/bridge@2787aba07c8da9d692edee90a10d3755d5d5fd28	in2-facade-routed-01	2026-12-19T10:59:34+03:00		
 packets/dia-20261219-1058/in2-facade-routed-01/files/routed/ledger_from_table.py	goreda/bridge@2787aba07c8da9d692edee90a10d3755d5d5fd28	in2-facade-routed-01	2026-12-19T10:59:34+03:00		
 packets/dia-20261219-1058/in2-facade-routed-01/files/routed/routed-names.tsv	goreda/bridge@2787aba07c8da9d692edee90a10d3755d5d5fd28	in2-facade-routed-01	2026-12-19T10:59:34+03:00		
-packets/dia-20261219-1058/in2-facade-routed-01/files/routed/routed_names.py	goreda/bridge@2787aba07c8da9d692edee90a10d3755d5d5fd28	in2-facade-routed-01	2026-12-19T10:59:34+03:00		
-packets/dia-20261219-1058/in2-facade-routed-01/run.sh	goreda/bridge@2787aba07c8da9d692edee90a10d3755d5d5fd28	in2-facade-routed-01	2026-12-19T10:59:34+03:00		
+packets/dia-20261219-1058/in2-facade-routed-01/files/routed/routed_names.py	goreda/bridge@47608882faf4709b3e1f512a4767c2af06c2b178	in2-facade-routed-01	2026-12-19T11:02:27+03:00		
+packets/dia-20261219-1058/in2-facade-routed-01/run.sh	goreda/bridge@47608882faf4709b3e1f512a4767c2af06c2b178	in2-facade-routed-01	2026-12-19T11:02:27+03:00		
+packets/dia-20261219-1058/in2-facade-routed-01/files/routed/.regen-names.tsv	goreda/bridge@47608882faf4709b3e1f512a4767c2af06c2b178	in2-facade-routed-01	2026-12-19T11:02:27+03:00		
+packets/dia-20261219-1058/in2-facade-routed-01/files/routed/.regen-sites.tsv	goreda/bridge@47608882faf4709b3e1f512a4767c2af06c2b178	in2-facade-routed-01	2026-12-19T11:02:27+03:00		
+packets/dia-20261219-1058/in2-facade-routed-01/files/routed/routed-sites.tsv	goreda/bridge@47608882faf4709b3e1f512a4767c2af06c2b178	in2-facade-routed-01	2026-12-19T11:02:27+03:00		
+packets/dia-20261219-1058/in2-facade-routed-01/files/routed/sites_check.py	goreda/bridge@47608882faf4709b3e1f512a4767c2af06c2b178	in2-facade-routed-01	2026-12-19T11:02:27+03:00		
