@@ -1058,3 +1058,12 @@ may be reclaimed only when its proof is complete, and a reclaim taken without on
 is synthetic by construction and carries no real registration, generation or session.
 
 Either lab may claim these: the cards say "For: in2 or 1ns", so the line is in both boxes.
+
+## 2026-12-19 23:00 +03 - four more 1ns product cards, and the five 22:45 cards now read `For: 1ns.`
+
+`gor-deadband-step-01`, `gor-writer-order-01`, `gor-cut-line-fields-01` and `gor-hud-answer-latency-01` are cut at
+`packets/dia-20261219-2300/` from the four READY rows, each with the line's own text as its anchor.
+
+The five cards cut at 22:45 (`gor-hud-grain-state-01`, `gor-sdr-gamma-write-01`, `gor-toggle-keys-01`,
+`gor-cut-gamma-nit-01`, `gor-q-clamp-01`) now carry `For: 1ns.` in their header and their `check_pins.py` follows
+the role rule: a product card goes to a lab, and the lab cuts the card's question rather than product code.
