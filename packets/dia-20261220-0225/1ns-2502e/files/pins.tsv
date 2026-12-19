@@ -3,7 +3,7 @@ p1	vr180-look.lua	1439	mp.set_property("user-data/vr180-look/fov", string.format
 p2	vr180-look.lua	1454	publish_manual_fov()	caller	from the script-message handler 1441-1461, after the nudge step 1453
 p3	vr180-look.lua	1516	publish_manual_fov()	caller	from mp.add_periodic_timer(1/60, ...) 1498-1518, after the eased-hold step 1515
 p4	PPController.swift	449	var vrManualFov: Double = 0	target	the field; 447 in the lane's copy, ops read 449 in the delivered tree
-p5	PPController.swift	1568	observe_property 9196905 user-data/vr180-look/fov	target	ops reported the line by its three tokens; the Swift literal's quoting is not reproduced here
+p5	PPController.swift	1568	self.persistentConnection.write(#"{"command":["observe_property",9196905,"user-data/vr180-look/fov"]}"#)	target	the line's whole text, 104 characters: the write(#"..."#) call with its commas and raw-string quotes
 p6	PPController.swift	1681	if obj["name"] as? String == "user-data/vr180-look/fov" {	target	onLine handler 1681-1684, calls noteManualFov
 p7	PPController+Geometry.swift	657	func noteManualFov(_ data: Any?) {	target	654 in the lane's copy; called from PPController.swift:1683
 p8	Style.swift	172	static func vrFovScale(manualFov: Double) -> CGFloat {	target	169 in the lane's copy; called from Crop 1358
@@ -11,4 +11,4 @@ p9	PPController-Crop.swift	1352	let ceilingRect = isFullscreen ? screenFrame : (
 p10	PPController-Crop.swift	1358	let fovScale = PhotonFont.vrFovScale(manualFov: vrManualFov)	target	1354 in the lane's copy; zoomH derives from this fovScale
 p11	PPController-Crop.swift	1379	let cap = max(0, ceilingRect.height - win.frame.height)	target	growth block 1376-1382
 p12	PPController-Crop.swift	1392	if spineChromeBounds.maxY > bounds.maxY { spineChromeBounds.size.height = max(0, bounds.maxY - spineChromeBounds.minY) }	target	two statements on the line, as ops reported it
-p13	PPController-Crop.swift	1397	GeomTrace.logChanged("zoomRail", "[3D-ZOOM-RAIL] fullscreen=... ceiling=... window=... rail=... uiClip=... layoutScale=..."	measurement	1398 in the lane's copy; the middle of the line is elided by ops, the full format string is in the tree
+p13	PPController-Crop.swift	1397	        GeomTrace.logChanged("zoomRail", String(format: "[3D-ZOOM-RAIL] fullscreen=%d picture=%.1f,%.1f,%.1fx%.1f ceiling=%.1fx%.1f window=%.1f,%.1f,%.1fx%.1f rail=%.1f,%.1f,%.1fx%.1f uiClip=%.1f layoutScale=%.6f",	measurement	the line's whole text, 214 characters including the 8-space indent; it ends with a comma because the call's remaining arguments sit on 1398-1403

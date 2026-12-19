@@ -30,7 +30,7 @@ measured against: this one.
 | `p2` | `vr180-look.lua:1454` | `publish_manual_fov()` | caller |
 | `p3` | `vr180-look.lua:1516` | `publish_manual_fov()` | caller |
 | `p4` | `PPController.swift:449` | `var vrManualFov: Double = 0` | target |
-| `p5` | `PPController.swift:1568` | `observe_property 9196905 user-data/vr180-look/fov` | target |
+| `p5` | `PPController.swift:1568` | `self.persistentConnection.write(#"{"command":["observe_property",9196905,"user-data/vr180-look/fov"]}"#)` | target |
 | `p6` | `PPController.swift:1681` | `if obj["name"] as? String == "user-data/vr180-look/fov" {` | target |
 | `p7` | `PPController+Geometry.swift:657` | `func noteManualFov(_ data: Any?) {` | target |
 | `p8` | `Style.swift:172` | `static func vrFovScale(manualFov: Double) -> CGFloat {` | target |
@@ -38,17 +38,18 @@ measured against: this one.
 | `p10` | `PPController-Crop.swift:1358` | `let fovScale = PhotonFont.vrFovScale(manualFov: vrManualFov)` | target |
 | `p11` | `PPController-Crop.swift:1379` | `let cap = max(0, ceilingRect.height - win.frame.height)` | target |
 | `p12` | `PPController-Crop.swift:1392` | `if spineChromeBounds.maxY > bounds.maxY { spineChromeBounds.size.height = max(0, bounds.maxY - spineChromeBounds.minY) }` | target |
-| `p13` | `PPController-Crop.swift:1397` | `GeomTrace.logChanged("zoomRail", "[3D-ZOOM-RAIL] fullscreen=... ceiling=... window=... rail=... uiClip=... layoutScale=..."` | measurement |
+| `p13` | `PPController-Crop.swift:1397` | `        GeomTrace.logChanged("zoomRail", String(format: "[3D-ZOOM-RAIL] fullscreen=%d picture=%.1f,%.1f,%.1fx%.1f ceiling=%.1fx%.1f window=%.1f,%.1f,%.1fx%.1f rail=%.1f,%.1f,%.1fx%.1f uiClip=%.1f layoutScale=%.6f",` | measurement |
 
 The five files are named as the lane named them: bare names, no directory. `files/check_pins.py` reads the table
 in structural mode here (no tree, so `anchors_checked=0`), and with a tree it resolves a bare name at the tree
 root, under `archive/gor` and under `archive/gor/Resources/vendor`; your line numbers are what the table is
 for, so a row that misses its anchor is reported with your line number.
 
-Three rows carry ops's own wording rather than a full line, and the card says so instead of tidying it: `p5`
-is reported by its three tokens and the Swift literal's quoting is not reproduced here, `p12` is two
-statements on one line as ops read it, and `p13`'s format string is elided in the middle. A row that does
-not land on its anchor in your tree is a pin error: report it with your line number.
+The anchors are the lines' whole text, not a token form of them and not elided: `p5` is the `write(#"..."#)`
+call with its commas and its raw-string quotes, `p12` is two statements on one line because that is how the
+line stands, and `p13` is the whole format string, 214 characters with the line's indent, ending in a comma
+because the call's remaining arguments sit on 1398-1403. A row that does not land on its anchor in your tree
+is a pin error: report it with your line number.
 
 The lane's two caveats, recorded rather than worked around: **COMPILE NOT RUN** (no swiftc on the lane's host), and
 the diff carries **no `script-message-to vr180_look`** - the single `set_property` at `p1` is the only publication.
