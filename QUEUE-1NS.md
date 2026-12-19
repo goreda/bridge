@@ -2078,3 +2078,31 @@ not a run: the packet is `NOT_RUN` on this host for the same reason every packet
 `^(1ns|in2)-(\d+)$`, so it refused `1ns-401-r2` as "not in the feed's block" - while `1ns-403-r2` is a packet the feed itself
 cut. The rule now accepts a revision suffix on a card id it owns, and still refuses the desk's block (`1ns-330-r2` is not the
 feed's). Without the fix this cut could not be produced by the feed at all, which is what "order it from the feed" needs.
+
+## 2026-12-19 05:47 +03 - 1ns-404 killed: the row, the reason, and the one thing that re-opens it
+
+The feed cut `1ns-404` at 05:40 and no queue row carried it. The row below is the kill record the owner ordered, with the
+packet, the return path, the one command and the expected count on the same line as the reason, so the day it re-opens nothing
+has to be reconstructed.
+
+| Card | State | Subject | Packet | Return | One command | Expected | Why it died |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1ns-404 | `killed` | a sub-start read names `foreignSession`, `nonFiniteClock`, `noCueOnScreen` | `packets/dia-20261219-0540/1ns-404/TASK.md` | `returns/1ns-404/` (never created) | `sh run.sh` | `ALL_CHECKS_PASS n=10` | no consumer: `subStart` has 0 call sites in `snapshot:gorav-4b651d8d-modules` (its own declaration at `SubtitleCueOutput.swift:94` only) and `subStartOutcome`, the symbol the card adds, appears nowhere in the tree; a green run would land a file nothing reads |
+
+**Measured, not assumed.** The card's own `TASK.md` says `Consumer: 0 call site(s)`, and the tree it was cut from confirms it:
+one occurrence of `subStart`, zero of `subStartOutcome`. That is the desk's rule 50 shape - a card with no consumer in the
+closure is a file, not a fix - and the owner ruled on the measurement: it dies.
+
+**How the kill sticks, measured after running it.** `python3 docs/feed/feed.py reject 1ns-404 --reason "..."` wrote the reason
+into the pool row (`1ns-404  rejected`) and into the mined line (`SubtitleCueOutput.swift` line 96, sha1 `ac1302bf`, state
+`rejected`), and removed `docs/feed/specs/1ns-404/`. The kill record is `docs/feed/specs/1ns-404/KILLED.md`, which names the
+packet as the artifact to re-cut from, since the spec's bytes went with the rejection.
+
+**One defect in the kill path, found by doing it and fixed in the same commit.** `reject()` marked `mined.tsv` rows whose
+`card` equals the card id, but a mined row is keyed by its candidate name (`cand-1ns-008`), not by the card it later became - so
+after the first reject the line still read `candidate`. It now also matches the line's own identity, `(file, line_sha1)`, which
+the pool row carries. Verified: the `cand-1ns-008` row at `SubtitleCueOutput.swift:96` now reads `rejected` with the reason, and
+the unrelated `cand-1ns-404` row (`EmbeddedCuePacket.swift:58`) is untouched.
+
+**Re-open condition, exactly one:** the first product line that reads a sub-start, with its caller named. Then the candidate is
+re-mined from the new tree and cut against the caller's bytes.

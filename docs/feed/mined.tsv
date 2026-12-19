@@ -17,7 +17,7 @@ Sources/GorAVSubtitles/SRTParser.swift	ca0baf5541fb74467fce72648fbe2c43319e83a0	
 Sources/GorAVSubtitles/SubtitleAutoLoad.swift	cd15af2362702fdb0d83b29bfdf3423ae4687e67	34	cand-1ns-005	candidate	empty-for-failure
 Sources/GorAVSubtitles/SubtitleController.swift	865577d8f2f39cb80a9dfbe1001c224618b4dfed	135	cand-1ns-006	rejected	covered by 1ns-402: the same activeCue refusal, cut under the feed's id
 Sources/GorAVSubtitles/SubtitleCueDelivery.swift	a603390620c01e992b58acb9e6dfea71904e9b46	30	cand-1ns-007	candidate	nil-for-failure
-Sources/GorAVSubtitles/SubtitleCueOutput.swift	ac1302bfa8ec3c6538449b1aa89e14ef44cd025a	96	cand-1ns-008	candidate	nil-for-failure
+Sources/GorAVSubtitles/SubtitleCueOutput.swift	ac1302bfa8ec3c6538449b1aa89e14ef44cd025a	96	cand-1ns-008	rejected	no consumer: subStart has 0 call sites in snapshot:gorav-4b651d8d-modules (its own declaration at SubtitleCueOutput.swift:94 only) and subStartOutcome, the symbol the card adds, appears nowhere in the tree; a green run would land a file nothing reads. Re-open when the first product line reads a sub-start, with its caller named.
 Sources/GorAVSubtitles/SubtitlePlan.swift	6926b23c31c32d687e075fb6fa38bb75114db68c	267	cand-1ns-009	candidate	nil-for-failure
 Sources/GorAVSubtitles/SubtitleSchedule.swift	4e67365670568a59aaea39a7aec7733c7815ab46	75	cand-1ns-010	rejected	SubtitleSchedule.overlaps: a NaN cue time is refused by the parsers that build cues; this count only feeds the overlap report
 Sources/GorAVSubtitles/SubtitleSidecarPlan.swift	f7ee4d9f7e21585a2580ea3fb5f76b7917412034	35	cand-1ns-011	candidate	nil-for-failure

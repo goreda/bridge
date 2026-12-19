@@ -956,8 +956,12 @@ def reject(args):
             r["note"] = "rejected: " + reason
             r["updated"] = stamp()
             hit = True
+    # mined.tsv keys a line by its candidate name (`cand-1ns-008`), not by the card it became,
+    # so matching on the card alone left the line reading `candidate` after its card was killed.
+    # The line's own identity is (file, line_sha1), and that is what the pool row carries.
+    dead = {(r["file"], r["line_sha1"]) for r in pool if r["card"] == args.card}
     for m in mined:
-        if m["card"] == args.card:
+        if m["card"] == args.card or (m["file"], m["line_sha1"]) in dead:
             m["state"] = "rejected"
             m["note"] = reason
     if not hit:
