@@ -9546,3 +9546,12 @@ packets/dia-20261219-0855/1ns-harness-01/files/harness/fixtures/refusals.ass	gor
 packets/dia-20261219-0855/1ns-harness-01/files/harness/fixtures/timestamps.ass	goreda/bridge@e4408f7eed6775fb5dfbf5603d1d84fd6c6797a3	1ns-harness-01	2026-12-19T08:52:22+03:00		
 packets/dia-20261219-0855/1ns-harness-01/files/harness/manifest.tsv	goreda/bridge@e4408f7eed6775fb5dfbf5603d1d84fd6c6797a3	1ns-harness-01	2026-12-19T08:52:22+03:00		
 packets/dia-20261219-0855/1ns-harness-01/run.sh	goreda/bridge@e4408f7eed6775fb5dfbf5603d1d84fd6c6797a3	1ns-harness-01	2026-12-19T08:52:22+03:00		
+packets/dia-20261219-0925/1ns-harness-02/MANIFEST.tsv	goreda/bridge@67471eb584b504b3b0b4c77a9d7bdbd08640658a	1ns-harness-02	2026-12-19T09:23:06+03:00		
+packets/dia-20261219-0925/1ns-harness-02/TASK.md	goreda/bridge@67471eb584b504b3b0b4c77a9d7bdbd08640658a	1ns-harness-02	2026-12-19T09:23:06+03:00		
+packets/dia-20261219-0925/1ns-harness-02/files/harness/README.md	goreda/bridge@67471eb584b504b3b0b4c77a9d7bdbd08640658a	1ns-harness-02	2026-12-19T09:23:06+03:00		
+packets/dia-20261219-0925/1ns-harness-02/files/harness/check.py	goreda/bridge@67471eb584b504b3b0b4c77a9d7bdbd08640658a	1ns-harness-02	2026-12-19T09:23:06+03:00		
+packets/dia-20261219-0925/1ns-harness-02/files/harness/fixtures/mixed.srt	goreda/bridge@67471eb584b504b3b0b4c77a9d7bdbd08640658a	1ns-harness-02	2026-12-19T09:23:06+03:00		
+packets/dia-20261219-0925/1ns-harness-02/files/harness/fixtures/mixed.vtt	goreda/bridge@67471eb584b504b3b0b4c77a9d7bdbd08640658a	1ns-harness-02	2026-12-19T09:23:06+03:00		
+packets/dia-20261219-0925/1ns-harness-02/files/harness/fixtures/refusals.srt	goreda/bridge@67471eb584b504b3b0b4c77a9d7bdbd08640658a	1ns-harness-02	2026-12-19T09:23:06+03:00		
+packets/dia-20261219-0925/1ns-harness-02/files/harness/manifest.tsv	goreda/bridge@67471eb584b504b3b0b4c77a9d7bdbd08640658a	1ns-harness-02	2026-12-19T09:23:06+03:00		
+packets/dia-20261219-0925/1ns-harness-02/run.sh	goreda/bridge@67471eb584b504b3b0b4c77a9d7bdbd08640658a	1ns-harness-02	2026-12-19T09:23:06+03:00		
