@@ -131,6 +131,12 @@ capped at 40, and the full list is in `STALLS.md`.
 - The product tree the round reads is named in every row it writes. A round run from a snapshot says
   so in `product_ref`, and its candidates must be re-read at the live tip before a cut.
 
+## Card ids: the feed owns 1ns-4xx and in2-3xx
+
+The desk keeps `1ns-3xx` and `in2-2xx`. The feed issues only `1ns-400+` and `in2-300+`, and `cut`
+refuses a spec whose id is in the desk's block. A candidate spec (`cand-...`) becomes a card when it is
+renamed to a free id in the feed's block; the refusal names the next free one.
+
 ## Files
 
     feed.py        the program (Python 3 standard library only)
