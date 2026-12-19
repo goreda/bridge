@@ -9,10 +9,10 @@ public final class EmbeddedCueSession {
         public var registeredStreams = 0
         public var refusedCodec = 0         // registerStream with a codec name we cannot decode
         public var packetsSelected = 0
+        public var cuesRefused = 0          // a selected packet the decoder refused, with the reason in lastRefusal
         public var packetsUnselected = 0    // a registered but not selected stream
         public var packetsUnknownStream = 0
         public var cuesAppeared = 0
-        public var cuesRefused = 0          // a selected packet the decoder refused, with the reason in lastRefusal
         public init() {}
     }
     public private(set) var counters = Counters()

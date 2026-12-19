@@ -2239,3 +2239,24 @@ belongs to `ASSParser` - so the enum moved inside `extension ASSParser` and noth
 
 post `0a44d54a39a8c46729e7634924dc0a20eceac47aebb5ff6595c7c1cf25b8d140`, base unchanged at
 `82549e21…` (vendored:gor@052d96f6f7af), 20 MANIFEST rows.
+
+## 2026-12-19 06:37 +03 - 1ns-401-r2 and 1ns-403-r2 re-cut as runnable packets
+
+The lane's 8-round scan found nothing to run, and it was right: the 05:39 and 05:44 packets carried `files/`, `MANIFEST.tsv` and
+`run.sh` but no `TASK.md`, because `cut()` wrote that file itself and `build_packet()` never did. A packet built any other way
+was therefore headless. `write_task_md()` is now its own function beside `build_packet()`, and `cut()` calls it.
+
+Both cards are re-cut from the artifact post bytes and their own spec tests, with every module file other than the card's own
+coming from gor's vendored tree at `052d96f6f7af2e5bc0e9e7426cb19fdfbcf658fd`.
+
+| Card | State | Subject | Packet | Return | One command | Expected |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1ns-401-r2 | `cut`, ready to run | a packet that produces no cue says why instead of returning an empty array | `packets/dia-20261219-0637/1ns-401-r2/TASK.md` | `returns/1ns-401-r2/` | `sh run.sh` | `ALL_CHECKS_PASS n=17` |
+| 1ns-403-r2 | `cut`, ready to run | a dropped sidecar candidate says whether its path or its format was empty | `packets/dia-20261219-0637/1ns-403-r2/TASK.md` | `returns/1ns-403-r2/` | `sh run.sh` | `ALL_CHECKS_PASS n=10` |
+
+**1ns-401-r2**: `EmbeddedCuePacket.swift` patched at `f646672f` (the artifact's post byte), `EmbeddedCueSession.swift` patched at
+`1d1feb15` - that file is the live `6d314aaf` plus this card's delta, not the older `9a3b7185` copy the 05:44 packet carried. The
+card needs that delta: the live session has no `cuesRefused` and no `lastRefusal`, and three of the card's checks are about them.
+Everything else in the module comes from the live tree, including `SubtitleCueDelivery.swift` at `14490ed7`.
+
+**1ns-403-r2**: `SubtitleSidecarPlan.swift` patched at `567dbb44`; `EmbeddedCueSession.swift` is the live `6d314aaf`, unpatched.
