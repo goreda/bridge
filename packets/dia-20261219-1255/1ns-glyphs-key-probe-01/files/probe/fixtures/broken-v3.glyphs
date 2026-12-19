@@ -1,0 +1,71 @@
+{
+.appVersion = "3400";
+.formatVersion = 3;
+familyName = "Probe Sans";
+fontMaster = (
+{
+axesValues = (
+);
+id = m01;
+metricValues = (
+{
+over = 16;
+pos = 720;
+},
+{
+over = 16;
+pos = -200;
+}
+);
+name = Regular;
+stemValues = (
+76,
+24
+);
+}
+);
+glyphs = (
+{
+glyphname = A;
+layers = (
+{
+layerId = m01;
+shapes = (
+{
+closed = 1;
+nodes = (
+(120,0,l),
+(120,720,l),
+(480,720,l),
+(480,0,l)
+);
+}
+);
+width = 600;
+}
+);
+},
+{
+glyphname = space;
+layers = (
+{
+layerId = m01;
+width = 250;
+}
+);
+}
+);
+stems = (
+{
+horizontal = 1;
+name = hStem;
+},
+{
+horizontal = 0;
+name = vStem;
+}
+);
+unitsPerEm = 1000;
+versionMajor = 1;
+versionMinor = 0
+}
