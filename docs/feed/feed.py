@@ -664,6 +664,44 @@ def load_specs():
     return out
 
 
+def result_failure_problems(files_dir):
+    """Every type used as a Result's failure parameter must declare Error conformance.
+
+    Textual on purpose: the packet is the artifact, and the declaration plus its inheritance
+    clause are what the compiler will read. A failure type the packet does not declare is also a
+    problem - it would have to come from a module the packet does not carry.
+    """
+    problems = []
+    texts = {}
+    for dirpath, _, filenames in os.walk(files_dir):
+        for fn in filenames:
+            if fn.endswith(".swift"):
+                fp = os.path.join(dirpath, fn)
+                try:
+                    texts[fp] = open(fp, encoding="utf-8").read()
+                except (OSError, UnicodeDecodeError):
+                    continue
+    skip = {"Error", "Never", "Swift.Error", "any", "some"}
+    for fp, text in texts.items():
+        for m in re.finditer(r"Result<\s*[^,<>]+,\s*([A-Za-z_][A-Za-z0-9_]*)\s*>", text):
+            name = m.group(1)
+            if name in skip:
+                continue
+            declared = None
+            for gp, gtext in texts.items():
+                d = re.search(r"\b(?:enum|struct|class|typealias)\s+" + re.escape(name) + r"\b([^{]*)\{", gtext)
+                if d:
+                    declared = (gp, d.group(1))
+                    break
+            where = os.path.relpath(fp, files_dir)
+            if declared is None:
+                problems.append(f"{where} uses Result with failure type {name}, which the packet does not declare")
+            elif "Error" not in declared[1]:
+                problems.append(f"{where} uses Result with failure type {name}, declared at "
+                                f"{os.path.relpath(declared[0], files_dir)} without Error conformance")
+    return sorted(set(problems))
+
+
 def build_packet(card, lab, spec, root, packet_dir, test_paths, patched_paths):
     """Assemble a self-building packet; return (ok, message, manifest_rows, platform).
 
@@ -749,6 +787,13 @@ def build_packet(card, lab, spec, root, packet_dir, test_paths, patched_paths):
                 bad.append(f"{os.path.relpath(p, files_dir)} imports {name}")
     if bad:
         return False, "external dependency: " + "; ".join(sorted(set(bad))), rows, platform
+    # A Result's failure type must conform to Error or the packet does not compile. Two cards in
+    # one night shipped a refusal enum without that conformance (1ns-401, in2-324) and each cost a
+    # round; two is a pattern. The check reads the declaration and its inheritance clause in the
+    # packet's own bytes, so a card cannot leave without it.
+    rf = result_failure_problems(files_dir)
+    if rf:
+        return False, "Result failure type without Error conformance: " + "; ".join(rf), rows, platform
     pkg = ['// swift-tools-version:5.9',
            f'// Self-contained build for {card}: every module target below carries its own sources.',
            'import PackageDescription',
