@@ -35,10 +35,18 @@ class ParserTest(unittest.TestCase):
         self.records, self.stats, self.sessions = dp.parse_package(FIXTURE)
 
     def test_session_and_build_resolved(self):
-        self.assertEqual(self.sessions, {"20260101-000000-0000": "dc96dfb805f2"})
+        (token, build), = self.sessions.items()
+        self.assertRegex(token, r"^s-[0-9a-f]{8}$")
+        self.assertEqual(build, "dc96dfb805f2")
         for rec in self.records:
-            self.assertEqual(rec["session"], "20260101-000000-0000")
+            self.assertEqual(rec["session"], token)
             self.assertEqual(rec["build"], "dc96dfb805f2")
+
+    def test_no_identifiers_in_records(self):
+        blob = json.dumps(self.records)
+        self.assertNotRegex(blob, r"\d{8}-\d{6}-[0-9a-f]{4,}")
+        self.assertNotRegex(blob, r"[\w][\w.+()-]{6,}\.(mp4|mkv|mov)")
+        self.assertNotIn("/Users/", blob)
 
     def test_plan_line(self):
         self.assertEqual(records_of("export.plan.codec", self.records)[0]["observed"]["value"], "x265")
@@ -64,10 +72,11 @@ class ParserTest(unittest.TestCase):
         self.assertEqual(sum(s["unknown"] for s in self.stats), 0)
 
     def test_masking(self):
-        blob = json.dumps(self.records)
-        self.assertNotIn("/Users/", blob)
-        self.assertEqual(dp.mask("/Users/someuser/Movies/a.mp4"), "/Users/<user>/Movies/a.mp4")
+        self.assertEqual(dp.mask("/Users/someuser/Movies/Some.Film.2026.1080p.mkv"),
+                         "/Users/<user>/Movies/<media>.mkv")
         self.assertEqual(dp.mask("someuser"), "<user>")
+        self.assertEqual(dp.session_token("20260101-000000-0000"), dp.session_token("20260101-000000-0000"))
+        self.assertRegex(dp.session_token("20260101-000000-0000"), r"^s-[0-9a-f]{8}$")
 
     def test_unknown_line_is_counted(self):
         recs, stats = dp.parse_text(
