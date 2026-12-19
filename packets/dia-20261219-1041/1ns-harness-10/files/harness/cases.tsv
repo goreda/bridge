@@ -1,0 +1,9 @@
+case	rule	timeline	arg	expected	code	spec
+plain-read	run	three.srt	seq:jump:1.5;read	1.5:one		A read with no invalid jump answers at its own clock
+nan-jump-retains-clock	run	three.srt	seq:jump:1.5;read;jump:nan;read	1.5:one | BAD_CLOCK | 1.5:one REENTERED		A NaN jump refuses and the clock stays at 1.5, so the next read answers there again
+inf-jump-retains-clock	run	three.srt	seq:jump:3.5;read;jump:inf;read	3.5:two | BAD_CLOCK | 3.5:two REENTERED		A +infinity jump refuses and the clock stays at 3.5
+neg-inf-jump-retains-clock	run	three.srt	seq:jump:5.5;read;jump:-inf;read	5.5:three | BAD_CLOCK | 5.5:three REENTERED		A -infinity jump refuses and the clock stays at 5.5
+non-time-jump-retains-clock	run	three.srt	seq:jump:3.5;read;jump:notatime;read	3.5:two | BAD_CLOCK | 3.5:two REENTERED		A jump that is not a time at all refuses and the clock stays where it was
+published-set-unchanged	run	three.srt	seq:jump:1.5;read;jump:nan;read	1.5:one | BAD_CLOCK | 1.5:one REENTERED		The second read answers REENTERED, which is only true if the published set did not change
+two-invalid-jumps	refusals	three.srt	seq:jump:nan;jump:inf;jump:1.5;read	2		Each invalid jump carries its own refusal, and a valid one after them still works
+no-refusal	refusals	three.srt	seq:jump:1.5;read;jump:3.5;read	0		A sequence of valid jumps carries no refusal
