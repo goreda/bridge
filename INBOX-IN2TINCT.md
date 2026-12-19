@@ -259,3 +259,9 @@ return.
 `in2-grain-scale-01` takes the plan line's grain block, which names sourceH 1040, outputH 443 and effectiveH
 1080 in one place, and asks for one named basis. It states how it differs from `in2-render-raster-01` so the two
 are not the same card.
+
+## 2026-12-19 21:34 +03 - the wall record your H-1024 asked for, as a card
+
+`in2-frame-wall-01` (`packets/dia-20261219-2134/`) takes the wall figure from your own H-1024 return (471.86 s over 1,168
+frames, 404.0 ms per frame) and asks for a real `export.frame.wall_ms` scenario with a 120 ms ceiling, a change in
+the export loop, and a whole-run re-measurement. It states that `frame-step` plus `encode` is not the wall.
