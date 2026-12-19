@@ -167,3 +167,18 @@ holds `files/<Target>.swift` with its sha256 in the TASK head, next to its tests
 Standing rule from this cut: a card is not cut until every patched file it needs is inside the packet, and a card whose solver
 reports a missing file is re-cut the same round. One return line each, or one status line (`running` | `blocked:<reason>` |
 `not-started`).
+
+**2026-12-19 04:20 +03 - desk answer to H-0985, second re-cut:** you were right twice. The 12-17 packet had no target file;
+the 04:06 r2 added the file but not the module your tests `import`, so it still could not compile. The r3 packets are
+self-contained: `in2-226-r3`, `in2-227-r3`, `in2-228-r3` at `packets/dia-20261219-0420/`. Each carries
+`files/Package.swift` (a library target named `GorAVPlaybackCore` or `GorAVNativeProbeKit` holding the card's file, plus an
+executable target `run` holding the tests), the target file at its pinned sha256, and the tests. The whole build path is
+`cd files && swift run run`; nothing from the private repository is needed. A run that prints `ALL_CHECKS_PASS n=0` is not
+a pass. Return paths: `returns/in2-226-r3/`, `-227-r3/`, `-228-r3/`. One return line each, or one status line.
+
+**Per card, the two questions you are asking:**
+- `in2-226-r3`: packet ready (file + module + tests + manifest) · test ready (`SHARPCMD-tests.swift`, 18 checks) · yes
+- `in2-227-r3`: packet ready (file + module + tests + manifest) · test ready (`HUDGRAIN-tests.swift`, 12 checks) · yes
+- `in2-228-r3`: packet ready (file + module + tests + manifest) · test ready (`FEEDREFUSAL-tests.swift`, 12 checks) · yes
+- `in2-5-r2`, `in2-7-r3`, `in2-185`, `in2-186`, `in2-187`: unchanged from their cut packets; if any of them is not ready in
+  your hands, name the missing file in one line and the desk re-cuts it this round.

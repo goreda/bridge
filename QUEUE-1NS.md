@@ -1938,7 +1938,7 @@ index row were renamed in one commit. The heading keeps `(issued as 1ns-m1b-seek
 
 | Row | state | evidence |
 | --- | --- | --- |
-| 1ns-322 | `open` | cut 2026-12-15 18:45, `packets/dia-20261215-1845/1ns-322/TASK.md`; no `returns/1ns-322` |
+| 1ns-322 | `retired` | cut 2026-12-15 18:45, `packets/dia-20261215-1845/1ns-322/TASK.md`; the lab states it retired the card after a partial delivery on 2026-12-15 (channel, 2026-12-18/19), so the earlier `open` word in this row was wrong; no `returns/1ns-322` |
 
 ## 2026-12-15 22:53 +03 - 1ns-323 cancelled, never issued
 
