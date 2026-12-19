@@ -1,0 +1,4 @@
+path	bytes	sha256	role
+check.py	1360	5d23d993e804b464641c85fb0f2de3fea4c9d61ee655a7221bb3b2656dd669f8	payload
+expected/premise.tsv	69	1bf251768c7bd2ec95a14d2d5b460673ba18fdc880fcbb878f3775819d22bb62	payload
+render-cost.log	178	584986a4a04ecc78f77f978a46bd422ae2ddae9485b9ef97fd2081f2389f27e6	payload
