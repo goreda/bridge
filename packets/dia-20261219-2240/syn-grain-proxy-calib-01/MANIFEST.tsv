@@ -1,0 +1,3 @@
+path	bytes	sha256	role
+check_sigma_table.py	1449	9ba81af4eb9c1bc2e26e07a9ddabb66ce9d79ca2a3d991651b4ec2aa26c1c1fd	payload
+gen_grain.py	1091	da8b067f2f56f5042ab197ac5bf5dffdfd286247fa99550fb42baacb39cd381d	payload
