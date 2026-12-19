@@ -1,0 +1,14 @@
+pin	file	line	anchor	role	note
+p1	vr180-look.lua	1439	mp.set_property("user-data/vr180-look/fov", string.format("%.4f", manual_fov))	target	the one publication, inside publish_manual_fov, block 1436-1440
+p2	vr180-look.lua	1454	publish_manual_fov()	caller	from mp.register_script_message(vr180-look-motion, ...) 1441-1461, after the nudge step 1453
+p3	vr180-look.lua	1516	publish_manual_fov()	caller	from mp.add_periodic_timer(1/60, ...) 1498-1518, after the eased-hold step 1515
+p4	PPController.swift	447	var vrManualFov: Double = 0	target	storage field in final class PPController 31; read at Geometry.swift:662-663 and Crop.swift:1358
+p5	PPController.swift	1568	"observe_property", 9196905, "user-data/vr180-look/fov"	target	in persistentConnection.onConnected 1556, inside init 1534
+p6	PPController.swift	1681	if obj["name"] as? String == "user-data/vr180-look/fov" {	target	onLine handler 1681-1684, calls self?.noteManualFov(fovData); onLine 1570
+p7	PPController+Geometry.swift	654	func noteManualFov(_ data: Any?) {	target	extension PPController 60; String/NSNumber, abs(v-vrManualFov) > 0.01, needsLayout = true; called from PPController.swift:1683
+p8	Style.swift	169	static func vrFovScale(manualFov: Double) -> CGFloat {	target	enum PhotonFont 58; tan(135*pi/360)/tan(clamp(135+mf,22.5,157.5)*pi/360); called from Crop.swift:1358
+p9	PPController-Crop.swift	1348	let ceilingRect = isFullscreen ? screenFrame : visibleFrame	target	block 1346-1353, with spineChromeBounds from PhotonFont.chromeRail; func applyVideoFrame(bounds:) 1149
+p10	PPController-Crop.swift	1354	let fovScale	target	block 1354-1371: fovScale, angle3D 1357, hold snapshot 1360-1361, preH 1363, zoomH = min(spineChromeBounds.height*fovScale, ceilingRect.height) 1364
+p11	PPController-Crop.swift	1379	let cap = max(0, ceilingRect.height - win.frame.height)	target	growth block 1376-1382: need 1376, cap 1379, growTotal 1380, down 1381, up 1382
+p12	PPController-Crop.swift	1392	if spineChromeBounds.maxY > bounds.maxY {	target	block 1390-1394: maxY 1392, minY 1393, height check 1394
+p13	PPController-Crop.swift	1398	GeomTrace.logChanged("zoomRail"	measurement	block 1395-1404, [3D-ZOOM-RAIL] fullscreen/picture/ceiling/window/rail/uiClip/layoutScale
