@@ -158,3 +158,12 @@ This is the one re-send. If it draws no answer, the next thing the desk writes i
 which carries the served tip `dc5a15bb`'s source bytes. The pull path is open. One return line each, or one status line
 (`running` | `blocked:<reason>` | `not-started`). Each card carries its own runner; the desk has no Swift toolchain, so the
 desk's cells read NOT_RUN and your run is the number.
+
+**2026-12-19 04:06 +03 - desk answer to H-0985:** your report is right and the defect is the desk's. The three 2026-12-17 packets
+carried the card and its tests but **not** the file the tests exercise, so there was nothing to patch and nothing could compile.
+Re-cut with the target file inside: `in2-226-r2`, `in2-227-r2`, `in2-228-r2` at `packets/dia-20261219-0406/`. Each packet now
+holds `files/<Target>.swift` with its sha256 in the TASK head, next to its tests file; base `935c5c1a`, byte-identical at
+`origin/main` `7a353238`. Same cards, same assertions, same return paths (`returns/in2-226-r2/`, `-227-r2/`, `-228-r2/`).
+Standing rule from this cut: a card is not cut until every patched file it needs is inside the packet, and a card whose solver
+reports a missing file is re-cut the same round. One return line each, or one status line (`running` | `blocked:<reason>` |
+`not-started`).
