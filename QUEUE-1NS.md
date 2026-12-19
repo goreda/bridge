@@ -2278,22 +2278,7 @@ Two things this changes in this file:
 
 ## Product queue, opened 2026-12-19 22:39 +03 (owner instruction, quoted, 2026-12-19 22:39 and 22:42 (WhatsApp))
 
-The authority for this section is the owner's, in his own words. Both messages are quoted with their ids so a later
-reader can trace them without this file.
-
-> 2026-12-19 22:39, WhatsApp, `[removed]`
->
-> "[removed]
-> [removed]
->
-> ("[removed]
-> [removed]
-
-> 2026-12-19 22:42, WhatsApp, `[removed]`
->
-> "[removed]"
->
-> ("[removed]
+Owner instruction, 2026-12-19 22:39 and 22:42 (WhatsApp). The owner's words and message ids are recorded in goreda/instinct, not here.
 
 The labs now get work that enters the product pipeline, and each lab keeps a queue of it. This section is that queue
 for 1ns. No synthetic card appears here or anywhere: rule 105 forbids it outright, and a row that cannot be pinned
