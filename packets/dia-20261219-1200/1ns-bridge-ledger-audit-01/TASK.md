@@ -121,3 +121,16 @@ This is a count of a directory tree and a ledger file, nothing more. It does not
 was ever delivered to a lab, and it cannot: a row says a card was put in front of a lab, and no file in
 this tree records whether a lab read it. It also cannot tell a wrong sha from a differently written one;
 the convention is stated so that a reader can tell those apart.
+
+## What the manifest baseline of 745 means (added by the croupier, 2026-12-19)
+
+The number is not a tolerance for missing manifests. It is a frozen population: every packet on the
+bridge that was cut **before 2026-12-19 04:13:08 +03:00**, the moment the first `MANIFEST.tsv` entered
+this repository (commit `c1fd4ed1`, the automatic feed's first cut). Nothing before that commit carried
+a manifest because the step did not exist yet; `docs/feed/README.md` states it as the feed's own
+procedure, and every one of the 49 manifest-bearing packets was created on that day.
+
+So the baseline reads: at or below 745, no packet cut under the manifest convention is missing one. A
+packet cut after that moment without a manifest is a violation, and it raises the count above 745, which
+is what `MANIFEST_ABSENT_OVER_BASELINE` reports and why it exits 1. The twelve packets created later on
+2026-12-19 that still have no manifest are part of that frozen past, not a licence for the next one.
