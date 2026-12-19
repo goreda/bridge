@@ -1,0 +1,15 @@
+case	rule	timeline	clock	expected	code	spec
+start-inclusive	cue_active	plain.srt	1.0	first		A cue is active at its own start time: the start is inclusive
+inside	cue_active	plain.srt	2.0	first		A cue is active anywhere between its start and its end
+end-exclusive	cue_active	plain.srt	3.0	None		A cue is not active at its own end time: the end is exclusive
+second-cue	cue_active	plain.srt	5.5	second		Each cue is answered on its own interval, not on the first cue's
+gap	cue_gap	plain.srt	4.0	True		Between two cues the clock is inside a gap
+not-a-gap	cue_gap	plain.srt	2.0	None		Inside a cue the clock is not inside a gap
+overlap-two	cue_overlap	overlap.srt	3.5	2		Overlapping cues are both active: the count is two, not one
+overlap-edge	cue_overlap	overlap.srt	3.0	2		At the second cue's start both cues cover the clock
+overlap-after	cue_overlap	overlap.srt	4.0	1		After the first cue ends only the second covers the clock
+jump-backward	clock_jump	backward.srt	1.5	JUMP_BACKWARD		A clock that reads earlier than a cue start is a backward jump, reported as such
+jump-forward	clock_jump	backward.srt	3.0	later		A clock reading inside a cue is answered with the cue, not with a jump
+missing-timeline	cue_active	-	1.0		TIMELINE_MISSING	A case with no timeline is a named refusal, not a crash
+unknown-rule	cue_active_v2	plain.srt	1.0		RULE_UNKNOWN	An unimplemented rule is a named refusal
+not-a-time	cue_active	plain.srt	nan		CLOCK_NOT_A_TIME	A clock reading that is not a time is a named refusal
