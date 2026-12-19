@@ -1,116 +1,116 @@
-# VALIDITY.tsv - of the 242 product-change returns that are NOT_APPLIED, which are still live and which a later
-# file change has made stale. Built 2026-12-19 12:40 +03. No Mac, no run.
-# rule (stated so it can be checked): a return's file is taken from the Sources/ paths its own text names;
-#   the file's last change is the newest commit touching it on goreda/gorav main (one history page per file,
-#   126 distinct files read); the return's date is the day its directory was added to goreda/bridge (git log
-#   --diff-filter=A), which is the mirror time, slightly after the return itself.
-#   invalidated = the file changed strictly after that date; changed-same-day = same date, order unknown;
-#   still-valid = the last change is earlier, or is the sha the return itself names.
-#   A file change is evidence that the file moved on. It is not proof that the return's specific change is gone:
-#   that needs a line-level comparison, which this table does not claim.
-# no-product-path / path-not-at-main: the rule cannot judge these; they are counted, not hidden.
-# counts: changed-same-day=24, invalidated=19, no-product-path=136, path-not-at-main=6, still-valid=57
+# VALIDITY.tsv - of the 242 product-change returns that are NOT_APPLIED: has the file each one names changed
+# since the return reached the bridge? Built 2026-12-19 12:42 +03. No Mac, no run.
+# THIS TABLE DOES NOT SAY A RETURN'S WORK IS IN THE PRODUCT. It says only whether the file the return names has
+# changed since the return reached the bridge. A file that never changed can still be a return whose change was
+# never taken; a superseded file may have been rewritten by a commit that carries the same work.
+# rule: the return's file is the Sources/ path its own text names; the file's last change is the newest commit
+#   touching it on goreda/gorav main (one history page per file, 126 files); the return's time is the commit that
+#   added its directory to goreda/bridge (git log --diff-filter=A). Both sides are read in UTC, the same clock.
+#   superseded = the file changed strictly after that time; not-superseded = strictly before, or the last change is
+#   the sha the return itself names; unresolved = a timestamp is missing; no-product-path / path-not-at-main = the
+#   rule cannot judge the row and it is counted, not hidden.
+# counts: no-product-path=136, not-superseded=44, path-not-at-main=6, superseded=56
 lab-item	return-on-bridge	file	last-change-commit	last-change-date	verdict	evidence
-1ns-116	2026-12-09	Sources/GorAVFFmpegAdapter/FFmpegSoftwareAudioDecoder.swift	ab7cdff418c0	2026-12-13	invalidated	the file changed on 2026-12-13 (ab7cdff418c0), after the return reached the bridge on 2026-12-09
-1ns-135	2026-12-09	Sources/GorAVSubtitles/ASSParser.swift	e12c045aee95	2026-12-10	invalidated	the file changed on 2026-12-10 (e12c045aee95), after the return reached the bridge on 2026-12-09
-1ns-180	2026-12-10	Sources/GorAVPlaybackCore/PlaybackCore.swift	2bab723a0334	2026-12-11	invalidated	the file changed on 2026-12-11 (2bab723a0334), after the return reached the bridge on 2026-12-10
-1ns-194	2026-12-10	Sources/GorAVFFmpegAdapter/FFmpegSoftwareDecoder.swift	4c1dba8114ca	2026-12-14	invalidated	the file changed on 2026-12-14 (4c1dba8114ca), after the return reached the bridge on 2026-12-10
-1ns-252	2026-12-11	Sources/GorAVCore/GorAVLogLines.swift	1f7f53c97f0e	2026-12-13	invalidated	the file changed on 2026-12-13 (1f7f53c97f0e), after the return reached the bridge on 2026-12-11
-1ns-310	2026-12-12	Sources/GorAVPlaybackCore/HUDStateModel.swift	cd2ee0b077ae	2026-12-13	invalidated	the file changed on 2026-12-13 (cd2ee0b077ae), after the return reached the bridge on 2026-12-12
-1ns-74	2026-12-08	Sources/GorAVFFmpegAdapter/FFmpegSoftwareAudioDecoder.swift	ab7cdff418c0	2026-12-13	invalidated	the file changed on 2026-12-13 (ab7cdff418c0), after the return reached the bridge on 2026-12-08
-in2-101	2026-12-09	Sources/cue-output-tests/main.swift	5d90e4a7fd7e	2026-12-10	invalidated	the file changed on 2026-12-10 (5d90e4a7fd7e), after the return reached the bridge on 2026-12-09
-in2-103	2026-12-09	Sources/subtitle-tests/SubtitleControllerTests.swift	832789d36601	2026-12-11	invalidated	the file changed on 2026-12-11 (832789d36601), after the return reached the bridge on 2026-12-09
-in2-141	2026-12-10	Sources/GorAVCore/GorAVLogLines.swift	1f7f53c97f0e	2026-12-13	invalidated	the file changed on 2026-12-13 (1f7f53c97f0e), after the return reached the bridge on 2026-12-10
-in2-142	2026-12-10	Sources/GorAVFFmpegAdapter/FFmpegSoftwareDecoder.swift	4c1dba8114ca	2026-12-14	invalidated	the file changed on 2026-12-14 (4c1dba8114ca), after the return reached the bridge on 2026-12-10
-in2-146	2026-12-10	Sources/session-venue-tests/main.swift	a89039493646	2026-12-14	invalidated	the file changed on 2026-12-14 (a89039493646), after the return reached the bridge on 2026-12-10
-in2-149	2026-12-10	Sources/GorAVPlaybackCore/CoreSeekDriver.swift	575548994fb8	2026-12-11	invalidated	the file changed on 2026-12-11 (575548994fb8), after the return reached the bridge on 2026-12-10
-in2-151	2026-12-10	Sources/GorAVPlaybackCore/PlaybackCore.swift	2bab723a0334	2026-12-11	invalidated	the file changed on 2026-12-11 (2bab723a0334), after the return reached the bridge on 2026-12-10
-in2-161	2026-12-10	Sources/GorAVPlaybackCore/CoreSeekDriver.swift	575548994fb8	2026-12-11	invalidated	the file changed on 2026-12-11 (575548994fb8), after the return reached the bridge on 2026-12-10
-in2-5	2026-12-07	Sources/GorAVPlaybackCore/ColorStage.swift	1adfb5499068	2026-12-11	invalidated	the file changed on 2026-12-11 (1adfb5499068), after the return reached the bridge on 2026-12-07
-in2-57	2026-12-08	Sources/GorAVSubtitles/VTTParser.swift	1f079c028da2	2026-12-09	invalidated	the file changed on 2026-12-09 (1f079c028da2), after the return reached the bridge on 2026-12-08
-in2-71	2026-12-09	Sources/GorAVFFmpegAdapter/FFmpegSoftwareAudioDecoder.swift	ab7cdff418c0	2026-12-13	invalidated	the file changed on 2026-12-13 (ab7cdff418c0), after the return reached the bridge on 2026-12-09
-in2-79	2026-12-09	Sources/GorAVFFmpegAdapter/FFmpegSoftwareAudioDecoder.swift	ab7cdff418c0	2026-12-13	invalidated	the file changed on 2026-12-13 (ab7cdff418c0), after the return reached the bridge on 2026-12-09
-1ns-117	2026-12-09	Sources/GorAVFFmpegAdapter/L3SampleConvert.swift	aed169bd1d83	2026-12-09	changed-same-day	the file changed on 2026-12-09 (aed169bd1d83), the same day the return reached the bridge (2026-12-09) - cannot tell which came first
-1ns-121	2026-12-09	Sources/GorAVSubtitles/VTTParser.swift	1f079c028da2	2026-12-09	changed-same-day	the file changed on 2026-12-09 (1f079c028da2), the same day the return reached the bridge (2026-12-09) - cannot tell which came first
-1ns-124	2026-12-09	Sources/GorAVSubtitles/VTTParser.swift	1f079c028da2	2026-12-09	changed-same-day	the file changed on 2026-12-09 (1f079c028da2), the same day the return reached the bridge (2026-12-09) - cannot tell which came first
-1ns-142	2026-12-09	Sources/GorAVSubtitles/VTTParser.swift	1f079c028da2	2026-12-09	changed-same-day	the file changed on 2026-12-09 (1f079c028da2), the same day the return reached the bridge (2026-12-09) - cannot tell which came first
-1ns-181	2026-12-10	Sources/GorAVSubtitles/SubtitleCueOutput.swift	5d90e4a7fd7e	2026-12-10	changed-same-day	the file changed on 2026-12-10 (5d90e4a7fd7e), the same day the return reached the bridge (2026-12-10) - cannot tell which came first
-1ns-186	2026-12-10	Sources/GorAVPlaybackCore/LabPTSDuration.swift	8ff97f200d05	2026-12-10	changed-same-day	the file changed on 2026-12-10 (8ff97f200d05), the same day the return reached the bridge (2026-12-10) - cannot tell which came first
-1ns-191	2026-12-10	Sources/GorAVPlaybackCore/LabMarginOracle.swift	8ff97f200d05	2026-12-10	changed-same-day	the file changed on 2026-12-10 (8ff97f200d05), the same day the return reached the bridge (2026-12-10) - cannot tell which came first
-1ns-201	2026-12-10	Sources/subtitle-tests/ASSTests.swift	e12c045aee95	2026-12-10	changed-same-day	the file changed on 2026-12-10 (e12c045aee95), the same day the return reached the bridge (2026-12-10) - cannot tell which came first
-1ns-208	2026-12-10	Sources/GorAVSubtitles/SubtitleCueOutput.swift	5d90e4a7fd7e	2026-12-10	changed-same-day	the file changed on 2026-12-10 (5d90e4a7fd7e), the same day the return reached the bridge (2026-12-10) - cannot tell which came first
-1ns-209	2026-12-11	Sources/GorAVSubtitles/SubtitleController.swift	832789d36601	2026-12-11	changed-same-day	the file changed on 2026-12-11 (832789d36601), the same day the return reached the bridge (2026-12-11) - cannot tell which came first
-1ns-210	2026-12-11	Sources/GorAVSubtitles/SubtitleController.swift	832789d36601	2026-12-11	changed-same-day	the file changed on 2026-12-11 (832789d36601), the same day the return reached the bridge (2026-12-11) - cannot tell which came first
-1ns-211	2026-12-11	Sources/GorAVSubtitles/SubtitleController.swift	832789d36601	2026-12-11	changed-same-day	the file changed on 2026-12-11 (832789d36601), the same day the return reached the bridge (2026-12-11) - cannot tell which came first
-1ns-240	2026-12-11	Sources/GorAVPlaybackCore/AudioTrackPlan.swift	1a6b0580eb87	2026-12-11	changed-same-day	the file changed on 2026-12-11 (1a6b0580eb87), the same day the return reached the bridge (2026-12-11) - cannot tell which came first
-in2-109	2026-12-09	Sources/GorAVSubtitles/SubtitleCue.swift	5eb4274ea555	2026-12-09	changed-same-day	the file changed on 2026-12-09 (5eb4274ea555), the same day the return reached the bridge (2026-12-09) - cannot tell which came first
-in2-162	2026-12-10	Sources/GorAVPlaybackCore/LabPTSDuration.swift	8ff97f200d05	2026-12-10	changed-same-day	the file changed on 2026-12-10 (8ff97f200d05), the same day the return reached the bridge (2026-12-10) - cannot tell which came first
-in2-163	2026-12-10	Sources/GorAVPlaybackCore/LabMarginOracle.swift	8ff97f200d05	2026-12-10	changed-same-day	the file changed on 2026-12-10 (8ff97f200d05), the same day the return reached the bridge (2026-12-10) - cannot tell which came first
-in2-165	2026-12-10	Sources/subtitle-tests/ASSTests.swift	e12c045aee95	2026-12-10	changed-same-day	the file changed on 2026-12-10 (e12c045aee95), the same day the return reached the bridge (2026-12-10) - cannot tell which came first
-in2-168	2026-12-10	Sources/GorAVSubtitles/SubtitleTypography.swift	e12c045aee95	2026-12-10	changed-same-day	the file changed on 2026-12-10 (e12c045aee95), the same day the return reached the bridge (2026-12-10) - cannot tell which came first
-in2-169	2026-12-10	Sources/GorAVSubtitles/SubtitleTypography.swift	e12c045aee95	2026-12-10	changed-same-day	the file changed on 2026-12-10 (e12c045aee95), the same day the return reached the bridge (2026-12-10) - cannot tell which came first
-in2-171	2026-12-10	Sources/GorAVSubtitles/SubtitleTypography.swift	e12c045aee95	2026-12-10	changed-same-day	the file changed on 2026-12-10 (e12c045aee95), the same day the return reached the bridge (2026-12-10) - cannot tell which came first
-in2-172	2026-12-10	Sources/GorAVSubtitles/SubtitleTypography.swift	e12c045aee95	2026-12-10	changed-same-day	the file changed on 2026-12-10 (e12c045aee95), the same day the return reached the bridge (2026-12-10) - cannot tell which came first
-in2-173	2026-12-10	Sources/GorAVSubtitles/SubtitleTypography.swift	e12c045aee95	2026-12-10	changed-same-day	the file changed on 2026-12-10 (e12c045aee95), the same day the return reached the bridge (2026-12-10) - cannot tell which came first
-in2-175	2026-12-10	Sources/GorAVSubtitles/SubtitleTypography.swift	e12c045aee95	2026-12-10	changed-same-day	the file changed on 2026-12-10 (e12c045aee95), the same day the return reached the bridge (2026-12-10) - cannot tell which came first
-in2-182	2026-12-11	Sources/GorAVMacShell/AudioUnitSink.swift	4177ead21d23	2026-12-11	changed-same-day	the file changed on 2026-12-11 (4177ead21d23), the same day the return reached the bridge (2026-12-11) - cannot tell which came first
-1ns-120	2026-12-09	Sources/GorAVSubtitles/SubtitleSchedule.swift	1fd6d5526cdb	2026-12-07	still-valid	the file's last change is 2026-12-07 (1fd6d5526cdb), before the return reached the bridge on 2026-12-09
-1ns-122	2026-12-09	Sources/GorAVSubtitles/SubtitleSchedule.swift	1fd6d5526cdb	2026-12-07	still-valid	the file's last change is 2026-12-07 (1fd6d5526cdb), before the return reached the bridge on 2026-12-09
-1ns-158	2026-12-09	Sources/GorAVSubtitles/SubtitleAutoLoad.swift	1fd6d5526cdb	2026-12-07	still-valid	the file's last change is 2026-12-07 (1fd6d5526cdb), before the return reached the bridge on 2026-12-09
-1ns-163	2026-12-09	Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift	09e52fd61273		still-valid	the file's last change is  (09e52fd61273), before the return reached the bridge on 2026-12-09
-1ns-184	2026-12-10	Sources/GorAVSubtitles/VTTParser.swift	1f079c028da2	2026-12-09	still-valid	the file's last change is 2026-12-09 (1f079c028da2), before the return reached the bridge on 2026-12-10
-1ns-187	2026-12-10	Sources/GorAVPlaybackCore/HLSVODSource.swift	7b3003c60de5	2026-12-08	still-valid	the file's last change is 2026-12-08 (7b3003c60de5), before the return reached the bridge on 2026-12-10
-1ns-188	2026-12-10	Sources/GorAVSubtitles/SubtitleSidecarPlan.swift	e232ea13dc91	2026-11-19	still-valid	the file's last change is 2026-11-19 (e232ea13dc91), before the return reached the bridge on 2026-12-10
-1ns-189	2026-12-10	Sources/GorAVPlaybackCore/LabCropEngine.swift	ed45d75f4238	2026-11-15	still-valid	the file's last change is 2026-11-15 (ed45d75f4238), before the return reached the bridge on 2026-12-10
-1ns-190	2026-12-10	Sources/GorAVPlaybackCore/LabVobSubDecoder.swift	9530702c6aa1	2026-11-15	still-valid	the file's last change is 2026-11-15 (9530702c6aa1), before the return reached the bridge on 2026-12-10
-1ns-192	2026-12-10	Sources/GorAVPlaybackCore/LabStereoResolver.swift	302d9e31a6a6	2026-11-15	still-valid	the file's last change is 2026-11-15 (302d9e31a6a6), before the return reached the bridge on 2026-12-10
-1ns-193	2026-12-10	Sources/GorAVPlaybackCore/LabMusicMode.swift	bb8f55b7c79f	2026-11-16	still-valid	the file's last change is 2026-11-16 (bb8f55b7c79f), before the return reached the bridge on 2026-12-10
-1ns-195	2026-12-10	Sources/GorAVPlaybackCore/StereoLookProducer.swift	ddac07a14344	2026-12-07	still-valid	the file's last change is 2026-12-07 (ddac07a14344), before the return reached the bridge on 2026-12-10
-1ns-197	2026-12-10	Sources/GorAVPlaybackCore/StereoLookStageAdapter.swift	ddac07a14344	2026-12-07	still-valid	the file's last change is 2026-12-07 (ddac07a14344), before the return reached the bridge on 2026-12-10
-1ns-198	2026-12-10	Sources/GorAVPlaybackCore/PhotonSharpRuntime.swift	f8bcd542c1ff	2026-11-19	still-valid	the file's last change is 2026-11-19 (f8bcd542c1ff), before the return reached the bridge on 2026-12-10
-1ns-199	2026-12-10	Sources/GorAVPlaybackCore/NodeSourcePreparation.swift	84da82b5da81	2026-11-16	still-valid	the file's last change is 2026-11-16 (84da82b5da81), before the return reached the bridge on 2026-12-10
-1ns-200	2026-12-10	Sources/GorAVPlaybackCore/SeekLandingStateMachine.swift	7b3003c60de5	2026-12-08	still-valid	the file's last change is 2026-12-08 (7b3003c60de5), before the return reached the bridge on 2026-12-10
-1ns-202	2026-12-10	Sources/GorAVSubtitles/SubtitleAutoLoad.swift	1fd6d5526cdb	2026-12-07	still-valid	the file's last change is 2026-12-07 (1fd6d5526cdb), before the return reached the bridge on 2026-12-10
-1ns-203	2026-12-10	Sources/GorAVSubtitles/SubtitleAutoLoad.swift	1fd6d5526cdb	2026-12-07	still-valid	the file's last change is 2026-12-07 (1fd6d5526cdb), before the return reached the bridge on 2026-12-10
-1ns-204	2026-12-10	Sources/GorAVSubtitles/SubtitleTrack.swift	1fd6d5526cdb	2026-12-07	still-valid	the file's last change is 2026-12-07 (1fd6d5526cdb), before the return reached the bridge on 2026-12-10
-1ns-205	2026-12-10	Sources/GorAVSubtitles/SubtitleTrack.swift	1fd6d5526cdb	2026-12-07	still-valid	the file's last change is 2026-12-07 (1fd6d5526cdb), before the return reached the bridge on 2026-12-10
-1ns-206	2026-12-10	Sources/GorAVSubtitles/SubtitleAutoLoad.swift	1fd6d5526cdb	2026-12-07	still-valid	the file's last change is 2026-12-07 (1fd6d5526cdb), before the return reached the bridge on 2026-12-10
-1ns-207	2026-12-10	Sources/GorAVSubtitles/SubtitleSchedule.swift	1fd6d5526cdb	2026-12-07	still-valid	the file's last change is 2026-12-07 (1fd6d5526cdb), before the return reached the bridge on 2026-12-10
-1ns-212	2026-12-11	Sources/GorAVSubtitles/SubtitleSidecarPlan.swift	e232ea13dc91	2026-11-19	still-valid	the file's last change is 2026-11-19 (e232ea13dc91), before the return reached the bridge on 2026-12-11
-1ns-219	2026-12-11	Sources/GorAVSubtitles/SubtitleTrack.swift	1fd6d5526cdb	2026-12-07	still-valid	the file's last change is 2026-12-07 (1fd6d5526cdb), before the return reached the bridge on 2026-12-11
-1ns-22	2026-12-07	Sources/GorAVCore/OpenURLRouter.swift	62070276f361	2026-11-21	still-valid	the file's last change is 2026-11-21 (62070276f361), before the return reached the bridge on 2026-12-07
-1ns-221	2026-12-11	Sources/GorAVSubtitles/SubtitleTrack.swift	1fd6d5526cdb	2026-12-07	still-valid	the file's last change is 2026-12-07 (1fd6d5526cdb), before the return reached the bridge on 2026-12-11
-1ns-223	2026-12-11	Sources/GorAVSubtitles/SRTParser.swift	529336d7a420	2026-12-09	still-valid	the file's last change is 2026-12-09 (529336d7a420), before the return reached the bridge on 2026-12-11
-1ns-237	2026-12-11	Sources/GorAVSubtitles/SubtitleAutoLoad.swift	1fd6d5526cdb	2026-12-07	still-valid	the file's last change is 2026-12-07 (1fd6d5526cdb), before the return reached the bridge on 2026-12-11
-1ns-238	2026-12-11	Sources/GorAVSubtitles/SubtitleSidecarSession.swift	32cac2977a8e	2026-12-09	still-valid	the file's last change is 2026-12-09 (32cac2977a8e), before the return reached the bridge on 2026-12-11
-1ns-239	2026-12-11	Sources/GorAVPlaybackCore/EmbeddedVolumeState.swift	ddac07a14344	2026-12-07	still-valid	the file's last change is 2026-12-07 (ddac07a14344), before the return reached the bridge on 2026-12-11
-1ns-259	2026-12-11	Sources/GorAVSubtitles/SubtitleTypography.swift	e12c045aee95	2026-12-10	still-valid	the file's last change is 2026-12-10 (e12c045aee95), before the return reached the bridge on 2026-12-11
-1ns-30	2026-12-07	Sources/GorAVPlaybackCore/PhotonGrainClock.swift	f8bcd542c1ff	2026-11-19	still-valid	the file's last change is 2026-11-19 (f8bcd542c1ff), before the return reached the bridge on 2026-12-07
-1ns-4	2026-12-07	Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift	09e52fd61273		still-valid	the file's last change is  (09e52fd61273), before the return reached the bridge on 2026-12-07
-1ns-50	2026-12-08	Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift	09e52fd61273		still-valid	the file's last change is  (09e52fd61273), before the return reached the bridge on 2026-12-08
-1ns-6	2026-12-07	Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift	09e52fd61273		still-valid	the file's last change is  (09e52fd61273), before the return reached the bridge on 2026-12-07
-1ns-75	2026-12-08	Sources/StereoLookNativeContract/StereoLookContract.swift	b94e26134cab	2026-11-22	still-valid	the file's last change is 2026-11-22 (b94e26134cab), before the return reached the bridge on 2026-12-08
-1ns-8	2026-12-07	Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift	09e52fd61273		still-valid	the file's last change is  (09e52fd61273), before the return reached the bridge on 2026-12-07
-in2-138	2026-12-09	Sources/gorav-play/GorAVPlay.swift	dba40f047c14	2026-12-08	still-valid	the file's last change is 2026-12-08 (dba40f047c14), before the return reached the bridge on 2026-12-09
-in2-139	2026-12-10	Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift	09e52fd61273		still-valid	the file's last change is  (09e52fd61273), before the return reached the bridge on 2026-12-10
-in2-144	2026-12-10	Sources/GorAVSubtitles/EmbeddedCuePacket.swift	32cac2977a8e	2026-12-09	still-valid	the file's last change is 2026-12-09 (32cac2977a8e), before the return reached the bridge on 2026-12-10
-in2-145	2026-12-10	Sources/GorAVPlaybackCore/SeekLandingStateMachine.swift	7b3003c60de5	2026-12-08	still-valid	the file's last change is 2026-12-08 (7b3003c60de5), before the return reached the bridge on 2026-12-10
-in2-166	2026-12-10	Sources/GorAVPlaybackCore/HostTransform.swift	611278e8ecaa	2026-11-12	still-valid	the file's last change is 2026-11-12 (611278e8ecaa), before the return reached the bridge on 2026-12-10
-in2-167	2026-12-10	Sources/GorAVPlaybackCore/HostTransform.swift	611278e8ecaa	2026-11-12	still-valid	the file's last change is 2026-11-12 (611278e8ecaa), before the return reached the bridge on 2026-12-10
-in2-176	2026-12-11	Sources/GorAVSubtitles/SubtitleTypography.swift	e12c045aee95	2026-12-10	still-valid	the file's last change is 2026-12-10 (e12c045aee95), before the return reached the bridge on 2026-12-11
-in2-177	2026-12-11	Sources/GorAVSubtitles/SubtitleTypography.swift	e12c045aee95	2026-12-10	still-valid	the file's last change is 2026-12-10 (e12c045aee95), before the return reached the bridge on 2026-12-11
-in2-178	2026-12-11	Sources/subtitle-tests/ASSTests.swift	e12c045aee95	2026-12-10	still-valid	the file's last change is 2026-12-10 (e12c045aee95), before the return reached the bridge on 2026-12-11
-in2-179	2026-12-11	Sources/GorAVSubtitles/SubtitleTypography.swift	e12c045aee95	2026-12-10	still-valid	the file's last change is 2026-12-10 (e12c045aee95), before the return reached the bridge on 2026-12-11
-in2-180	2026-12-11	Sources/GorAVSubtitles/SubtitlePlan.swift	e12c045aee95	2026-12-10	still-valid	the file's last change is 2026-12-10 (e12c045aee95), before the return reached the bridge on 2026-12-11
-in2-181	2026-12-11	Sources/GorAVSubtitles/SubtitleTypography.swift	e12c045aee95	2026-12-10	still-valid	the file's last change is 2026-12-10 (e12c045aee95), before the return reached the bridge on 2026-12-11
-in2-183	2026-12-11	Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift	09e52fd61273		still-valid	the file's last change is  (09e52fd61273), before the return reached the bridge on 2026-12-11
-in2-184	2026-12-11	Sources/subtitle-tests/ASSTests.swift	e12c045aee95	2026-12-10	still-valid	the file's last change is 2026-12-10 (e12c045aee95), before the return reached the bridge on 2026-12-11
-in2-186	2026-12-12	Sources/GorAVSubtitles/ASSParser.swift	e12c045aee95	2026-12-10	still-valid	the file's last change is 2026-12-10 (e12c045aee95), before the return reached the bridge on 2026-12-12
-in2-187	2026-12-12	Sources/GorAVSubtitles/SubtitleSchedule.swift	1fd6d5526cdb	2026-12-07	still-valid	the file's last change is 2026-12-07 (1fd6d5526cdb), before the return reached the bridge on 2026-12-12
-in2-237	2026-12-12	Sources/GorAVSubtitles/SubtitleAutoLoad.swift	1fd6d5526cdb	2026-12-07	still-valid	the file's last change is 2026-12-07 (1fd6d5526cdb), before the return reached the bridge on 2026-12-12
-in2-238	2026-12-12	Sources/GorAVSubtitles/SubtitleAutoLoad.swift	1fd6d5526cdb	2026-12-07	still-valid	the file's last change is 2026-12-07 (1fd6d5526cdb), before the return reached the bridge on 2026-12-12
-in2-259	2026-12-12	Sources/GorAVSubtitles/SubtitleTypography.swift	e12c045aee95	2026-12-10	still-valid	the file's last change is 2026-12-10 (e12c045aee95), before the return reached the bridge on 2026-12-12
-in2-83	2026-12-09	Sources/GorAVSubtitles/SubtitleSchedule.swift	1fd6d5526cdb	2026-12-07	still-valid	the file's last change is 2026-12-07 (1fd6d5526cdb), before the return reached the bridge on 2026-12-09
+1ns-116	2026-12-09	Sources/GorAVFFmpegAdapter/FFmpegSoftwareAudioDecoder.swift	ab7cdff418c0	2026-12-13	superseded	the file changed 2026-12-13T23:20:58+00:00 (ab7cdff418c0), after the return reached the bridge 2026-12-09T01:28:14+00:00 (mirror 6be43592ee1a)
+1ns-117	2026-12-09	Sources/GorAVFFmpegAdapter/L3SampleConvert.swift	aed169bd1d83	2026-12-09	superseded	the file changed 2026-12-09T12:56:31+00:00 (aed169bd1d83), after the return reached the bridge 2026-12-09T01:58:16+00:00 (mirror 3b3b41bba071)
+1ns-121	2026-12-09	Sources/GorAVSubtitles/VTTParser.swift	1f079c028da2	2026-12-09	superseded	the file changed 2026-12-09T15:31:14+00:00 (1f079c028da2), after the return reached the bridge 2026-12-09T03:01:30+00:00 (mirror 4cc3acd6d3b6)
+1ns-124	2026-12-09	Sources/GorAVSubtitles/VTTParser.swift	1f079c028da2	2026-12-09	superseded	the file changed 2026-12-09T15:31:14+00:00 (1f079c028da2), after the return reached the bridge 2026-12-09T03:38:12+00:00 (mirror dbbdfd7ca733)
+1ns-135	2026-12-09	Sources/GorAVSubtitles/ASSParser.swift	e12c045aee95	2026-12-10	superseded	the file changed 2026-12-10T22:30:05+00:00 (e12c045aee95), after the return reached the bridge 2026-12-09T05:04:45+00:00 (mirror c321c06a2884)
+1ns-142	2026-12-09	Sources/GorAVSubtitles/VTTParser.swift	1f079c028da2	2026-12-09	superseded	the file changed 2026-12-09T15:31:14+00:00 (1f079c028da2), after the return reached the bridge 2026-12-09T06:34:54+00:00 (mirror 01f9bb3f67ba)
+1ns-163	2026-12-09	Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift	09e52fd61273	2026-12-17	superseded	the file changed 2026-12-17T14:45:34+00:00 (09e52fd61273), after the return reached the bridge 2026-12-09T13:16:26+00:00 (mirror 8e30c70bcd2e)
+1ns-180	2026-12-09	Sources/GorAVPlaybackCore/PlaybackCore.swift	2bab723a0334	2026-12-11	superseded	the file changed 2026-12-11T21:02:18+00:00 (2bab723a0334), after the return reached the bridge 2026-12-09T23:30:00+00:00 (mirror 2b99e96b57c8)
+1ns-181	2026-12-09	Sources/GorAVSubtitles/SubtitleCueOutput.swift	5d90e4a7fd7e	2026-12-10	superseded	the file changed 2026-12-10T21:06:07+00:00 (5d90e4a7fd7e), after the return reached the bridge 2026-12-09T23:30:00+00:00 (mirror 2b99e96b57c8)
+1ns-186	2026-12-10	Sources/GorAVPlaybackCore/LabPTSDuration.swift	8ff97f200d05	2026-12-10	superseded	the file changed 2026-12-10T01:06:22+00:00 (8ff97f200d05), after the return reached the bridge 2026-12-10T00:30:06+00:00 (mirror 722e0f57116d)
+1ns-191	2026-12-10	Sources/GorAVPlaybackCore/LabMarginOracle.swift	8ff97f200d05	2026-12-10	superseded	the file changed 2026-12-10T01:06:22+00:00 (8ff97f200d05), after the return reached the bridge 2026-12-10T00:30:06+00:00 (mirror 722e0f57116d)
+1ns-194	2026-12-10	Sources/GorAVFFmpegAdapter/FFmpegSoftwareDecoder.swift	4c1dba8114ca	2026-12-14	superseded	the file changed 2026-12-14T01:35:30+00:00 (4c1dba8114ca), after the return reached the bridge 2026-12-10T01:10:54+00:00 (mirror d3e41e03e2e3)
+1ns-201	2026-12-10	Sources/subtitle-tests/ASSTests.swift	e12c045aee95	2026-12-10	superseded	the file changed 2026-12-10T22:30:05+00:00 (e12c045aee95), after the return reached the bridge 2026-12-10T09:44:16+00:00 (mirror 1b7ff37b358d)
+1ns-208	2026-12-10	Sources/GorAVSubtitles/SubtitleCueOutput.swift	5d90e4a7fd7e	2026-12-10	superseded	the file changed 2026-12-10T21:06:07+00:00 (5d90e4a7fd7e), after the return reached the bridge 2026-12-10T09:25:36+00:00 (mirror 1856bb44e694)
+1ns-209	2026-12-10	Sources/GorAVSubtitles/SubtitleController.swift	832789d36601	2026-12-11	superseded	the file changed 2026-12-11T00:34:06+00:00 (832789d36601), after the return reached the bridge 2026-12-10T21:15:22+00:00 (mirror c19ac780228a)
+1ns-210	2026-12-10	Sources/GorAVSubtitles/SubtitleController.swift	832789d36601	2026-12-11	superseded	the file changed 2026-12-11T00:34:06+00:00 (832789d36601), after the return reached the bridge 2026-12-10T21:15:22+00:00 (mirror c19ac780228a)
+1ns-211	2026-12-10	Sources/GorAVSubtitles/SubtitleController.swift	832789d36601	2026-12-11	superseded	the file changed 2026-12-11T00:34:06+00:00 (832789d36601), after the return reached the bridge 2026-12-10T21:15:22+00:00 (mirror c19ac780228a)
+1ns-240	2026-12-11	Sources/GorAVPlaybackCore/AudioTrackPlan.swift	1a6b0580eb87	2026-12-11	superseded	the file changed 2026-12-11T21:18:22+00:00 (1a6b0580eb87), after the return reached the bridge 2026-12-11T01:09:06+00:00 (mirror 5fb80a2a882d)
+1ns-252	2026-12-11	Sources/GorAVCore/GorAVLogLines.swift	1f7f53c97f0e	2026-12-13	superseded	the file changed 2026-12-13T20:49:43+00:00 (1f7f53c97f0e), after the return reached the bridge 2026-12-11T04:00:58+00:00 (mirror 73a99ceaac1e)
+1ns-310	2026-12-12	Sources/GorAVPlaybackCore/HUDStateModel.swift	cd2ee0b077ae	2026-12-13	superseded	the file changed 2026-12-13T07:16:05+00:00 (cd2ee0b077ae), after the return reached the bridge 2026-12-12T11:55:39+00:00 (mirror fc820db0f2bb)
+1ns-4	2026-12-07	Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift	09e52fd61273	2026-12-17	superseded	the file changed 2026-12-17T14:45:34+00:00 (09e52fd61273), after the return reached the bridge 2026-12-07T11:55:41+00:00 (mirror 2006f7c1f198)
+1ns-50	2026-12-08	Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift	09e52fd61273	2026-12-17	superseded	the file changed 2026-12-17T14:45:34+00:00 (09e52fd61273), after the return reached the bridge 2026-12-08T02:06:42+00:00 (mirror fdea81ecefc2)
+1ns-6	2026-12-07	Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift	09e52fd61273	2026-12-17	superseded	the file changed 2026-12-17T14:45:34+00:00 (09e52fd61273), after the return reached the bridge 2026-12-07T11:55:41+00:00 (mirror 2006f7c1f198)
+1ns-74	2026-12-08	Sources/GorAVFFmpegAdapter/FFmpegSoftwareAudioDecoder.swift	ab7cdff418c0	2026-12-13	superseded	the file changed 2026-12-13T23:20:58+00:00 (ab7cdff418c0), after the return reached the bridge 2026-12-08T12:42:52+00:00 (mirror 74718e6f3dd3)
+1ns-8	2026-12-07	Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift	09e52fd61273	2026-12-17	superseded	the file changed 2026-12-17T14:45:34+00:00 (09e52fd61273), after the return reached the bridge 2026-12-07T12:22:07+00:00 (mirror 7702976e5fd4)
+in2-101	2026-12-09	Sources/cue-output-tests/main.swift	5d90e4a7fd7e	2026-12-10	superseded	the file changed 2026-12-10T21:06:07+00:00 (5d90e4a7fd7e), after the return reached the bridge 2026-12-09T05:04:45+00:00 (mirror c321c06a2884)
+in2-103	2026-12-09	Sources/subtitle-tests/SubtitleControllerTests.swift	832789d36601	2026-12-11	superseded	the file changed 2026-12-11T00:34:06+00:00 (832789d36601), after the return reached the bridge 2026-12-09T05:35:51+00:00 (mirror 3721d2bb0a8b)
+in2-109	2026-12-09	Sources/GorAVSubtitles/SubtitleCue.swift	5eb4274ea555	2026-12-09	superseded	the file changed 2026-12-09T12:56:45+00:00 (5eb4274ea555), after the return reached the bridge 2026-12-09T06:34:54+00:00 (mirror 01f9bb3f67ba)
+in2-139	2026-12-09	Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift	09e52fd61273	2026-12-17	superseded	the file changed 2026-12-17T14:45:34+00:00 (09e52fd61273), after the return reached the bridge 2026-12-09T22:31:53+00:00 (mirror ac38d2873ae1)
+in2-141	2026-12-09	Sources/GorAVCore/GorAVLogLines.swift	1f7f53c97f0e	2026-12-13	superseded	the file changed 2026-12-13T20:49:43+00:00 (1f7f53c97f0e), after the return reached the bridge 2026-12-09T23:02:16+00:00 (mirror 430b050a3dd2)
+in2-142	2026-12-09	Sources/GorAVFFmpegAdapter/FFmpegSoftwareDecoder.swift	4c1dba8114ca	2026-12-14	superseded	the file changed 2026-12-14T01:35:30+00:00 (4c1dba8114ca), after the return reached the bridge 2026-12-09T23:02:16+00:00 (mirror 430b050a3dd2)
+in2-144	2026-12-09	Sources/GorAVSubtitles/EmbeddedCuePacket.swift	32cac2977a8e	2026-12-09	superseded	the file changed 2026-12-09T23:53:33+00:00 (32cac2977a8e), after the return reached the bridge 2026-12-09T23:02:16+00:00 (mirror 430b050a3dd2)
+in2-146	2026-12-09	Sources/session-venue-tests/main.swift	a89039493646	2026-12-14	superseded	the file changed 2026-12-14T13:08:37+00:00 (a89039493646), after the return reached the bridge 2026-12-09T23:02:16+00:00 (mirror 430b050a3dd2)
+in2-149	2026-12-09	Sources/GorAVPlaybackCore/CoreSeekDriver.swift	575548994fb8	2026-12-11	superseded	the file changed 2026-12-11T12:43:07+00:00 (575548994fb8), after the return reached the bridge 2026-12-09T23:30:00+00:00 (mirror 2b99e96b57c8)
+in2-151	2026-12-10	Sources/GorAVPlaybackCore/PlaybackCore.swift	2bab723a0334	2026-12-11	superseded	the file changed 2026-12-11T21:02:18+00:00 (2bab723a0334), after the return reached the bridge 2026-12-10T00:30:06+00:00 (mirror df57fb1d01b2)
+in2-161	2026-12-10	Sources/GorAVPlaybackCore/CoreSeekDriver.swift	575548994fb8	2026-12-11	superseded	the file changed 2026-12-11T12:43:07+00:00 (575548994fb8), after the return reached the bridge 2026-12-10T01:10:54+00:00 (mirror d3e41e03e2e3)
+in2-165	2026-12-10	Sources/subtitle-tests/ASSTests.swift	e12c045aee95	2026-12-10	superseded	the file changed 2026-12-10T22:30:05+00:00 (e12c045aee95), after the return reached the bridge 2026-12-10T01:31:35+00:00 (mirror 32a39782ac69)
+in2-168	2026-12-10	Sources/GorAVSubtitles/SubtitleTypography.swift	e12c045aee95	2026-12-10	superseded	the file changed 2026-12-10T22:30:05+00:00 (e12c045aee95), after the return reached the bridge 2026-12-10T09:58:05+00:00 (mirror e93fea15a52d)
+in2-169	2026-12-10	Sources/GorAVSubtitles/SubtitleTypography.swift	e12c045aee95	2026-12-10	superseded	the file changed 2026-12-10T22:30:05+00:00 (e12c045aee95), after the return reached the bridge 2026-12-10T09:45:05+00:00 (mirror 9c38a600a48a)
+in2-171	2026-12-10	Sources/GorAVSubtitles/SubtitleTypography.swift	e12c045aee95	2026-12-10	superseded	the file changed 2026-12-10T22:30:05+00:00 (e12c045aee95), after the return reached the bridge 2026-12-10T09:45:05+00:00 (mirror 9c38a600a48a)
+in2-172	2026-12-10	Sources/GorAVSubtitles/SubtitleTypography.swift	e12c045aee95	2026-12-10	superseded	the file changed 2026-12-10T22:30:05+00:00 (e12c045aee95), after the return reached the bridge 2026-12-10T09:45:05+00:00 (mirror 9c38a600a48a)
+in2-173	2026-12-10	Sources/GorAVSubtitles/SubtitleTypography.swift	e12c045aee95	2026-12-10	superseded	the file changed 2026-12-10T22:30:05+00:00 (e12c045aee95), after the return reached the bridge 2026-12-10T09:45:05+00:00 (mirror 9c38a600a48a)
+in2-175	2026-12-10	Sources/GorAVSubtitles/SubtitleTypography.swift	e12c045aee95	2026-12-10	superseded	the file changed 2026-12-10T22:30:05+00:00 (e12c045aee95), after the return reached the bridge 2026-12-10T10:12:20+00:00 (mirror 7617145df4b0)
+in2-176	2026-12-10	Sources/GorAVSubtitles/SubtitleTypography.swift	e12c045aee95	2026-12-10	superseded	the file changed 2026-12-10T22:30:05+00:00 (e12c045aee95), after the return reached the bridge 2026-12-10T21:02:55+00:00 (mirror 6306e87784b3)
+in2-177	2026-12-10	Sources/GorAVSubtitles/SubtitleTypography.swift	e12c045aee95	2026-12-10	superseded	the file changed 2026-12-10T22:30:05+00:00 (e12c045aee95), after the return reached the bridge 2026-12-10T21:02:55+00:00 (mirror 6306e87784b3)
+in2-178	2026-12-10	Sources/subtitle-tests/ASSTests.swift	e12c045aee95	2026-12-10	superseded	the file changed 2026-12-10T22:30:05+00:00 (e12c045aee95), after the return reached the bridge 2026-12-10T21:02:55+00:00 (mirror 6306e87784b3)
+in2-179	2026-12-10	Sources/GorAVSubtitles/SubtitleTypography.swift	e12c045aee95	2026-12-10	superseded	the file changed 2026-12-10T22:30:05+00:00 (e12c045aee95), after the return reached the bridge 2026-12-10T21:02:55+00:00 (mirror 6306e87784b3)
+in2-180	2026-12-10	Sources/GorAVSubtitles/SubtitlePlan.swift	e12c045aee95	2026-12-10	superseded	the file changed 2026-12-10T22:30:05+00:00 (e12c045aee95), after the return reached the bridge 2026-12-10T21:02:55+00:00 (mirror 6306e87784b3)
+in2-181	2026-12-10	Sources/GorAVSubtitles/SubtitleTypography.swift	e12c045aee95	2026-12-10	superseded	the file changed 2026-12-10T22:30:05+00:00 (e12c045aee95), after the return reached the bridge 2026-12-10T21:02:55+00:00 (mirror 6306e87784b3)
+in2-182	2026-12-10	Sources/GorAVMacShell/AudioUnitSink.swift	4177ead21d23	2026-12-11	superseded	the file changed 2026-12-11T12:49:44+00:00 (4177ead21d23), after the return reached the bridge 2026-12-10T21:49:05+00:00 (mirror bb45a8b012e9)
+in2-183	2026-12-10	Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift	09e52fd61273	2026-12-17	superseded	the file changed 2026-12-17T14:45:34+00:00 (09e52fd61273), after the return reached the bridge 2026-12-10T21:49:05+00:00 (mirror bb45a8b012e9)
+in2-184	2026-12-10	Sources/subtitle-tests/ASSTests.swift	e12c045aee95	2026-12-10	superseded	the file changed 2026-12-10T22:30:05+00:00 (e12c045aee95), after the return reached the bridge 2026-12-10T21:49:05+00:00 (mirror bb45a8b012e9)
+in2-5	2026-12-07	Sources/GorAVPlaybackCore/ColorStage.swift	1adfb5499068	2026-12-11	superseded	the file changed 2026-12-11T22:17:09+00:00 (1adfb5499068), after the return reached the bridge 2026-12-07T14:01:04+00:00 (mirror fede8b5c95e2)
+in2-57	2026-12-08	Sources/GorAVSubtitles/VTTParser.swift	1f079c028da2	2026-12-09	superseded	the file changed 2026-12-09T15:31:14+00:00 (1f079c028da2), after the return reached the bridge 2026-12-08T13:19:25+00:00 (mirror f3630fff98b2)
+in2-71	2026-12-08	Sources/GorAVFFmpegAdapter/FFmpegSoftwareAudioDecoder.swift	ab7cdff418c0	2026-12-13	superseded	the file changed 2026-12-13T23:20:58+00:00 (ab7cdff418c0), after the return reached the bridge 2026-12-08T21:55:23+00:00 (mirror c8af183c83f8)
+in2-79	2026-12-08	Sources/GorAVFFmpegAdapter/FFmpegSoftwareAudioDecoder.swift	ab7cdff418c0	2026-12-13	superseded	the file changed 2026-12-13T23:20:58+00:00 (ab7cdff418c0), after the return reached the bridge 2026-12-08T23:44:34+00:00 (mirror 13f7c65fed86)
+1ns-120	2026-12-09	Sources/GorAVSubtitles/SubtitleSchedule.swift	1fd6d5526cdb	2026-12-07	not-superseded	the file changed 2026-12-07T20:44:57+00:00 (1fd6d5526cdb), before the return reached the bridge 2026-12-09T02:31:27+00:00 (mirror c9208456e717)
+1ns-122	2026-12-09	Sources/GorAVSubtitles/SubtitleSchedule.swift	1fd6d5526cdb	2026-12-07	not-superseded	the file changed 2026-12-07T20:44:57+00:00 (1fd6d5526cdb), before the return reached the bridge 2026-12-09T03:01:30+00:00 (mirror 4cc3acd6d3b6)
+1ns-158	2026-12-09	Sources/GorAVSubtitles/SubtitleAutoLoad.swift	1fd6d5526cdb	2026-12-07	not-superseded	the file changed 2026-12-07T20:44:57+00:00 (1fd6d5526cdb), before the return reached the bridge 2026-12-09T10:11:57+00:00 (mirror 54bba67e8083)
+1ns-184	2026-12-10	Sources/GorAVSubtitles/VTTParser.swift	1f079c028da2	2026-12-09	not-superseded	the file changed 2026-12-09T15:31:14+00:00 (1f079c028da2), before the return reached the bridge 2026-12-10T00:30:06+00:00 (mirror 722e0f57116d)
+1ns-187	2026-12-10	Sources/GorAVPlaybackCore/HLSVODSource.swift	7b3003c60de5	2026-12-08	not-superseded	the file changed 2026-12-08T23:05:50+00:00 (7b3003c60de5), before the return reached the bridge 2026-12-10T00:30:06+00:00 (mirror 722e0f57116d)
+1ns-188	2026-12-10	Sources/GorAVSubtitles/SubtitleSidecarPlan.swift	e232ea13dc91	2026-11-19	not-superseded	the file changed 2026-11-19T19:06:49+00:00 (e232ea13dc91), before the return reached the bridge 2026-12-10T00:30:06+00:00 (mirror 722e0f57116d)
+1ns-189	2026-12-10	Sources/GorAVPlaybackCore/LabCropEngine.swift	ed45d75f4238	2026-11-15	not-superseded	the file changed 2026-11-15T09:00:52+00:00 (ed45d75f4238), before the return reached the bridge 2026-12-10T01:31:35+00:00 (mirror 32a39782ac69)
+1ns-190	2026-12-10	Sources/GorAVPlaybackCore/LabVobSubDecoder.swift	9530702c6aa1	2026-11-15	not-superseded	the file changed 2026-11-15T09:10:00+00:00 (9530702c6aa1), before the return reached the bridge 2026-12-10T00:30:06+00:00 (mirror 722e0f57116d)
+1ns-192	2026-12-10	Sources/GorAVPlaybackCore/LabStereoResolver.swift	302d9e31a6a6	2026-11-15	not-superseded	the file changed 2026-11-15T09:04:45+00:00 (302d9e31a6a6), before the return reached the bridge 2026-12-10T01:10:54+00:00 (mirror d3e41e03e2e3)
+1ns-193	2026-12-10	Sources/GorAVPlaybackCore/LabMusicMode.swift	bb8f55b7c79f	2026-11-16	not-superseded	the file changed 2026-11-16T13:42:06+00:00 (bb8f55b7c79f), before the return reached the bridge 2026-12-10T01:10:54+00:00 (mirror d3e41e03e2e3)
+1ns-195	2026-12-10	Sources/GorAVPlaybackCore/StereoLookProducer.swift	ddac07a14344	2026-12-07	not-superseded	the file changed 2026-12-07T23:57:35+00:00 (ddac07a14344), before the return reached the bridge 2026-12-10T01:10:54+00:00 (mirror d3e41e03e2e3)
+1ns-197	2026-12-10	Sources/GorAVPlaybackCore/StereoLookStageAdapter.swift	ddac07a14344	2026-12-07	not-superseded	the file changed 2026-12-07T23:57:35+00:00 (ddac07a14344), before the return reached the bridge 2026-12-10T01:10:54+00:00 (mirror d3e41e03e2e3)
+1ns-198	2026-12-10	Sources/GorAVPlaybackCore/PhotonSharpRuntime.swift	f8bcd542c1ff	2026-11-19	not-superseded	the file changed 2026-11-19T10:40:47+00:00 (f8bcd542c1ff), before the return reached the bridge 2026-12-10T01:10:54+00:00 (mirror d3e41e03e2e3)
+1ns-199	2026-12-10	Sources/GorAVPlaybackCore/NodeSourcePreparation.swift	84da82b5da81	2026-11-16	not-superseded	the file changed 2026-11-16T12:39:34+00:00 (84da82b5da81), before the return reached the bridge 2026-12-10T01:10:54+00:00 (mirror d3e41e03e2e3)
+1ns-200	2026-12-10	Sources/GorAVPlaybackCore/SeekLandingStateMachine.swift	7b3003c60de5	2026-12-08	not-superseded	the file changed 2026-12-08T23:05:50+00:00 (7b3003c60de5), before the return reached the bridge 2026-12-10T07:48:49+00:00 (mirror 0a4a71fa02c7)
+1ns-202	2026-12-10	Sources/GorAVSubtitles/SubtitleAutoLoad.swift	1fd6d5526cdb	2026-12-07	not-superseded	the file changed 2026-12-07T20:44:57+00:00 (1fd6d5526cdb), before the return reached the bridge 2026-12-10T09:17:18+00:00 (mirror 9bd547d12758)
+1ns-203	2026-12-10	Sources/GorAVSubtitles/SubtitleAutoLoad.swift	1fd6d5526cdb	2026-12-07	not-superseded	the file changed 2026-12-07T20:44:57+00:00 (1fd6d5526cdb), before the return reached the bridge 2026-12-10T09:44:16+00:00 (mirror 1b7ff37b358d)
+1ns-204	2026-12-10	Sources/GorAVSubtitles/SubtitleTrack.swift	1fd6d5526cdb	2026-12-07	not-superseded	the file changed 2026-12-07T20:44:57+00:00 (1fd6d5526cdb), before the return reached the bridge 2026-12-10T09:22:08+00:00 (mirror ffd1208e2d91)
+1ns-205	2026-12-10	Sources/GorAVSubtitles/SubtitleTrack.swift	1fd6d5526cdb	2026-12-07	not-superseded	the file changed 2026-12-07T20:44:57+00:00 (1fd6d5526cdb), before the return reached the bridge 2026-12-10T09:22:08+00:00 (mirror ffd1208e2d91)
+1ns-206	2026-12-10	Sources/GorAVSubtitles/SubtitleAutoLoad.swift	1fd6d5526cdb	2026-12-07	not-superseded	the file changed 2026-12-07T20:44:57+00:00 (1fd6d5526cdb), before the return reached the bridge 2026-12-10T09:44:16+00:00 (mirror 1b7ff37b358d)
+1ns-207	2026-12-10	Sources/GorAVSubtitles/SubtitleSchedule.swift	1fd6d5526cdb	2026-12-07	not-superseded	the file changed 2026-12-07T20:44:57+00:00 (1fd6d5526cdb), before the return reached the bridge 2026-12-10T09:44:16+00:00 (mirror 1b7ff37b358d)
+1ns-212	2026-12-10	Sources/GorAVSubtitles/SubtitleSidecarPlan.swift	e232ea13dc91	2026-11-19	not-superseded	the file changed 2026-11-19T19:06:49+00:00 (e232ea13dc91), before the return reached the bridge 2026-12-10T21:02:55+00:00 (mirror 6306e87784b3)
+1ns-219	2026-12-10	Sources/GorAVSubtitles/SubtitleTrack.swift	1fd6d5526cdb	2026-12-07	not-superseded	the file changed 2026-12-07T20:44:57+00:00 (1fd6d5526cdb), before the return reached the bridge 2026-12-10T22:26:57+00:00 (mirror 0933cc067338)
+1ns-22	2026-12-07	Sources/GorAVCore/OpenURLRouter.swift	62070276f361	2026-11-21	not-superseded	the file changed 2026-11-21T22:00:41+00:00 (62070276f361), before the return reached the bridge 2026-12-07T13:22:44+00:00 (mirror e689bb05ecab)
+1ns-221	2026-12-10	Sources/GorAVSubtitles/SubtitleTrack.swift	1fd6d5526cdb	2026-12-07	not-superseded	the file changed 2026-12-07T20:44:57+00:00 (1fd6d5526cdb), before the return reached the bridge 2026-12-10T21:56:23+00:00 (mirror 9c3226e1ac57)
+1ns-223	2026-12-10	Sources/GorAVSubtitles/SRTParser.swift	529336d7a420	2026-12-09	not-superseded	the file changed 2026-12-09T12:56:34+00:00 (529336d7a420), before the return reached the bridge 2026-12-10T22:26:57+00:00 (mirror 0933cc067338)
+1ns-237	2026-12-11	Sources/GorAVSubtitles/SubtitleAutoLoad.swift	1fd6d5526cdb	2026-12-07	not-superseded	the file changed 2026-12-07T20:44:57+00:00 (1fd6d5526cdb), before the return reached the bridge 2026-12-11T01:09:06+00:00 (mirror 5fb80a2a882d)
+1ns-238	2026-12-11	Sources/GorAVSubtitles/SubtitleSidecarSession.swift	32cac2977a8e	2026-12-09	not-superseded	the file changed 2026-12-09T23:53:33+00:00 (32cac2977a8e), before the return reached the bridge 2026-12-11T01:09:06+00:00 (mirror 5fb80a2a882d)
+1ns-239	2026-12-11	Sources/GorAVPlaybackCore/EmbeddedVolumeState.swift	ddac07a14344	2026-12-07	not-superseded	the file changed 2026-12-07T23:57:35+00:00 (ddac07a14344), before the return reached the bridge 2026-12-11T01:09:06+00:00 (mirror 5fb80a2a882d)
+1ns-259	2026-12-11	Sources/GorAVSubtitles/SubtitleTypography.swift	e12c045aee95	2026-12-10	not-superseded	the file changed 2026-12-10T22:30:05+00:00 (e12c045aee95), before the return reached the bridge 2026-12-11T03:43:41+00:00 (mirror f3290b0bad4d)
+1ns-30	2026-12-07	Sources/GorAVPlaybackCore/PhotonGrainClock.swift	f8bcd542c1ff	2026-11-19	not-superseded	the file changed 2026-11-19T10:40:47+00:00 (f8bcd542c1ff), before the return reached the bridge 2026-12-07T14:26:07+00:00 (mirror 674d0c1f321c)
+1ns-75	2026-12-08	Sources/StereoLookNativeContract/StereoLookContract.swift	b94e26134cab	2026-11-22	not-superseded	the file changed 2026-11-22T21:23:16+00:00 (b94e26134cab), before the return reached the bridge 2026-12-08T12:42:52+00:00 (mirror 74718e6f3dd3)
+in2-138	2026-12-09	Sources/gorav-play/GorAVPlay.swift	dba40f047c14	2026-12-08	not-superseded	the file changed 2026-12-08T23:41:34+00:00 (dba40f047c14), before the return reached the bridge 2026-12-09T13:16:26+00:00 (mirror 8e30c70bcd2e)
+in2-145	2026-12-09	Sources/GorAVPlaybackCore/SeekLandingStateMachine.swift	7b3003c60de5	2026-12-08	not-superseded	the file changed 2026-12-08T23:05:50+00:00 (7b3003c60de5), before the return reached the bridge 2026-12-09T23:02:16+00:00 (mirror 430b050a3dd2)
+in2-162	2026-12-10	Sources/GorAVPlaybackCore/LabPTSDuration.swift	8ff97f200d05	2026-12-10	not-superseded	the file changed 2026-12-10T01:06:22+00:00 (8ff97f200d05), before the return reached the bridge 2026-12-10T01:10:54+00:00 (mirror d3e41e03e2e3)
+in2-163	2026-12-10	Sources/GorAVPlaybackCore/LabMarginOracle.swift	8ff97f200d05	2026-12-10	not-superseded	the file changed 2026-12-10T01:06:22+00:00 (8ff97f200d05), before the return reached the bridge 2026-12-10T01:10:54+00:00 (mirror d3e41e03e2e3)
+in2-166	2026-12-10	Sources/GorAVPlaybackCore/HostTransform.swift	611278e8ecaa	2026-11-12	not-superseded	the file changed 2026-11-12T19:44:08+00:00 (611278e8ecaa), before the return reached the bridge 2026-12-10T09:10:48+00:00 (mirror fb6e4acdcad1)
+in2-167	2026-12-10	Sources/GorAVPlaybackCore/HostTransform.swift	611278e8ecaa	2026-11-12	not-superseded	the file changed 2026-11-12T19:44:08+00:00 (611278e8ecaa), before the return reached the bridge 2026-12-10T09:45:05+00:00 (mirror 9c38a600a48a)
+in2-186	2026-12-11	Sources/GorAVSubtitles/ASSParser.swift	e12c045aee95	2026-12-10	not-superseded	the file changed 2026-12-10T22:30:05+00:00 (e12c045aee95), before the return reached the bridge 2026-12-11T21:32:55+00:00 (mirror bcfa081598af)
+in2-187	2026-12-11	Sources/GorAVSubtitles/SubtitleSchedule.swift	1fd6d5526cdb	2026-12-07	not-superseded	the file changed 2026-12-07T20:44:57+00:00 (1fd6d5526cdb), before the return reached the bridge 2026-12-11T21:32:55+00:00 (mirror bcfa081598af)
+in2-237	2026-12-11	Sources/GorAVSubtitles/SubtitleAutoLoad.swift	1fd6d5526cdb	2026-12-07	not-superseded	the file changed 2026-12-07T20:44:57+00:00 (1fd6d5526cdb), before the return reached the bridge 2026-12-11T23:32:47+00:00 (mirror 3536998935cf)
+in2-238	2026-12-11	Sources/GorAVSubtitles/SubtitleAutoLoad.swift	1fd6d5526cdb	2026-12-07	not-superseded	the file changed 2026-12-07T20:44:57+00:00 (1fd6d5526cdb), before the return reached the bridge 2026-12-11T23:32:47+00:00 (mirror 3536998935cf)
+in2-259	2026-12-11	Sources/GorAVSubtitles/SubtitleTypography.swift	e12c045aee95	2026-12-10	not-superseded	the file changed 2026-12-10T22:30:05+00:00 (e12c045aee95), before the return reached the bridge 2026-12-11T23:32:47+00:00 (mirror 3536998935cf)
+in2-83	2026-12-09	Sources/GorAVSubtitles/SubtitleSchedule.swift	1fd6d5526cdb	2026-12-07	not-superseded	the file changed 2026-12-07T20:44:57+00:00 (1fd6d5526cdb), before the return reached the bridge 2026-12-09T01:58:16+00:00 (mirror 3b3b41bba071)
 in2-130	2026-12-09	Sources/ids/main.swift	-	-	path-not-at-main	the path the return names is not in gorav main history
 in2-133	2026-12-09	Sources/ids/main.swift	-	-	path-not-at-main	the path the return names is not in gorav main history
 in2-137	2026-12-09	Sources/ids/main.swift	-	-	path-not-at-main	the path the return names is not in gorav main history
@@ -119,11 +119,11 @@ in2-59	2026-12-08	Sources/gorav-heat-compare/ThermalDiag.swift	-	-	path-not-at-m
 in2-6	2026-12-07	Sources/seek-run5-driver/main.swift	-	-	path-not-at-main	the path the return names is not in gorav main history
 1ns-12	2026-12-07	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
 1ns-21	2026-12-07	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
-1ns-213	2026-12-11	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
-1ns-214	2026-12-11	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
-1ns-215	2026-12-11	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
-1ns-216	2026-12-11	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
-1ns-220	2026-12-11	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+1ns-213	2026-12-10	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+1ns-214	2026-12-10	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+1ns-215	2026-12-10	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+1ns-216	2026-12-10	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+1ns-220	2026-12-10	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
 1ns-227	2026-12-11	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
 1ns-230	2026-12-11	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
 1ns-231	2026-12-11	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
@@ -146,7 +146,7 @@ in2-6	2026-12-07	Sources/seek-run5-driver/main.swift	-	-	path-not-at-main	the pa
 1ns-268	2026-12-11	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
 1ns-269	2026-12-11	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
 1ns-270	2026-12-11	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
-1ns-324	2026-12-16	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+1ns-324	2026-12-15	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
 1ns-52	2026-12-08	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
 1ns-54	2026-12-08	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
 1ns-56	2026-12-08	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
@@ -180,11 +180,11 @@ in2-121	2026-12-09	-	-	-	no-product-path	the return names no Sources/ path, so n
 in2-122	2026-12-09	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
 in2-13	2026-12-07	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
 in2-14	2026-12-07	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
-in2-143	2026-12-10	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
-in2-147	2026-12-10	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
-in2-148	2026-12-10	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-143	2026-12-09	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-147	2026-12-09	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-148	2026-12-09	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
 in2-15	2026-12-07	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
-in2-150	2026-12-10	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-150	2026-12-09	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
 in2-152	2026-12-10	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
 in2-159	2026-12-10	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
 in2-16	2026-12-07	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
@@ -209,7 +209,7 @@ in2-34	2026-12-07	-	-	-	no-product-path	the return names no Sources/ path, so no
 in2-36	2026-12-07	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
 in2-37	2026-12-07	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
 in2-38	2026-12-07	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
-in2-39	2026-12-11	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-39	2026-12-10	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
 in2-4	2026-12-07	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
 in2-40	2026-12-07	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
 in2-41	2026-12-07	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
@@ -233,8 +233,8 @@ in2-64	2026-12-08	-	-	-	no-product-path	the return names no Sources/ path, so no
 in2-65	2026-12-08	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
 in2-66	2026-12-08	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
 in2-7	2026-12-07	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
-in2-76	2026-12-09	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
-in2-77	2026-12-09	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-76	2026-12-08	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
+in2-77	2026-12-08	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
 in2-8	2026-12-07	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
 in2-81	2026-12-09	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
 in2-84	2026-12-09	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
