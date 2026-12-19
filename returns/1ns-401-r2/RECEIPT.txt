@@ -1,0 +1,69 @@
+# returns/1ns-401-r2 - lane run receipt
+
+No G number here: the page assigns it.
+
+card: 1ns-401-r2
+packet: packets/dia-20261219-0637/1ns-401-r2
+target: Sources/GorAVSubtitles/EmbeddedCuePacket.swift (+ EmbeddedCueSession.swift, the card's own delta)
+host: Swift 6.0.3 (swift-6.0.3-RELEASE), x86_64-unknown-linux-gnu
+
+## Packet integrity
+
+19 of 19 files fetched from the bridge and compared with MANIFEST.tsv: bytes and sha256 equal for every row.
+Patched rows (two, both the card's own delta):
+  Sources/GorAVSubtitles/EmbeddedCuePacket.swift   9893 B  f646672fbbd79200925e1a8a0397f5c4226f8aa0a42c4a6b6304d3505354a566
+  Sources/GorAVSubtitles/EmbeddedCueSession.swift  6803 B  1d1feb15fa274cfa413e370977b4732744105e6b3f74548ba605e69f39c0081f
+Every other module row was compared one by one against the live vendored tree at
+vendored:gor@052d96f6f7af: zero differences. So the packet is the live tree plus exactly these two files.
+
+## Green arm: PASS
+
+command: sh run.sh
+cold build
+wall: 7392 ms
+build line: Build of product 'run' complete! (5.65s)
+exit: 0
+PASS lines: 17, FAIL lines: 0
+ALL_CHECKS_PASS n=17
+
+PASS non-finite pts is named
+PASS non-finite duration is named
+PASS zero duration is named
+PASS negative duration is named
+PASS an empty payload is named
+PASS bytes that are not UTF-8 are named
+PASS a parser refusal is named
+PASS a good packet decodes one cue
+PASS the cue starts at pts
+PASS the cue ends at pts plus duration
+PASS cues() still answers [] on a refusal
+PASS cues() still answers the cue on success
+PASS the session returns no events for a refused packet
+PASS the session counts the refusal
+PASS the session names the refusal
+PASS the session still routes a good packet
+PASS a good packet clears the refusal
+
+Expected n=17, measured 17.
+
+## Red arm: red, for the right reason
+
+Separate copy with both patched files replaced by their live versions
+(EmbeddedCuePacket.swift 8806 B 11a30b20..., EmbeddedCueSession.swift 6245 B 6d314aaf...).
+The packet's own bytes are unchanged.
+command: swift run run, from the copy
+wall: 6951 ms
+exit: 1
+21 unique error lines, 8 distinct messages:
+  cannot infer contextual base in reference to member 'nonFiniteTiming'
+  cannot infer contextual base in reference to member 'nonPositiveDuration'
+  cannot infer contextual base in reference to member 'emptyPayload'
+  cannot infer contextual base in reference to member 'notUTF8'
+  cannot infer contextual base in reference to member 'parserRefused'
+  cannot infer contextual base in reference to member 'nan'
+  cannot infer contextual base in reference to member 'infinity'
+  emit-module command failed with exit code 1
+
+## Files beside this receipt
+
+green.log, red.log

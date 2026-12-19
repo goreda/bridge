@@ -1,0 +1,64 @@
+# returns/1ns-403-r2 - lane run receipt
+
+No G number here: the page assigns it.
+
+card: 1ns-403-r2
+packet: packets/dia-20261219-0637/1ns-403-r2
+target: Sources/GorAVSubtitles/SubtitleSidecarPlan.swift
+host: Swift 6.0.3 (swift-6.0.3-RELEASE), x86_64-unknown-linux-gnu
+
+## Packet integrity
+
+19 of 19 files fetched from the bridge and compared with MANIFEST.tsv: bytes and sha256 equal for every row.
+Patched row: Sources/GorAVSubtitles/SubtitleSidecarPlan.swift 10933 B,
+sha256 567dbb44c99c14bdb365118b85ec76c7fc70530b870bd3351b5bdc0bb77d9e00
+Every other module row was compared one by one against the live vendored tree at
+vendored:gor@052d96f6f7af: zero differences.
+
+## Green arm: PASS
+
+command: sh run.sh
+cold build
+wall: 6991 ms
+build line: Build of product 'run' complete! (5.53s)
+exit: 0
+PASS lines: 10, FAIL lines: 0
+ALL_CHECKS_PASS n=10
+
+PASS an empty path is named
+PASS an empty format is named
+PASS the empty path wins when both are empty
+PASS the refusal carries a readable sentence
+PASS the path is kept
+PASS the tag is kept
+PASS the format is kept
+PASS init? still answers nil for an empty path
+PASS init? still answers nil for an empty format
+PASS init? still builds a good candidate
+
+Expected n=10, measured 10.
+
+## Red arm: red, for the right reason
+
+Separate copy with only Sources/GorAVSubtitles/SubtitleSidecarPlan.swift replaced by the base file
+(9518 B, sha256 8f387a6b0310e7fb9ddc821dcb6955fc5374ede59c06a65d17807e31709b7846).
+The packet's own bytes are unchanged.
+command: swift run run, from the copy
+wall: 6732 ms
+exit: 1
+11 unique error lines, 6 distinct messages:
+  type 'SubtitleSidecarCandidate' has no member 'CandidateRefusal'
+  type 'SubtitleSidecarCandidate' has no member 'make'
+  cannot infer contextual base in reference to member 'emptyPath'
+  cannot infer contextual base in reference to member 'emptyFormat'
+  'nil' requires a contextual type
+  emit-module command failed with exit code 1
+
+## Count note
+
+This is a new cut (post 567dbb44). The 05:47 return of 1ns-403-r2 at post d09aa17d was a different
+packet and its 10-of-10 does not carry over; only this run's numbers are above.
+
+## Files beside this receipt
+
+green.log, red.log

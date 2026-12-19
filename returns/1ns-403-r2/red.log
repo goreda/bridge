@@ -1,0 +1,198 @@
+Building for debugging...
+[0/7] Write swift-version--28DAB2B2C22CD5AC.txt
+[0/7] Write sources
+[4/8] Emitting module GorAVSubtitles
+[5/25] Compiling GorAVSubtitles ASSParser.swift
+[6/25] Compiling GorAVSubtitles EmbeddedCuePacket.swift
+[7/25] Compiling GorAVSubtitles EmbeddedCueSession.swift
+[8/25] Compiling GorAVSubtitles SRTParser.swift
+[9/25] Compiling GorAVSubtitles SubtitleAutoLoad.swift
+[10/25] Compiling GorAVSubtitles SubtitleController.swift
+[11/25] Compiling GorAVSubtitles SubtitleCue.swift
+[12/25] Compiling GorAVSubtitles SubtitleCueDelivery.swift
+[13/25] Compiling GorAVSubtitles SubtitleCueOutput.swift
+[14/25] Compiling GorAVSubtitles SubtitlePacketSequencer.swift
+[15/25] Compiling GorAVSubtitles SubtitlePlan.swift
+[16/25] Compiling GorAVSubtitles SubtitleSchedule.swift
+[17/25] Compiling GorAVSubtitles SubtitleSidecarPlan.swift
+[18/25] Compiling GorAVSubtitles SubtitleSidecarSession.swift
+[19/25] Compiling GorAVSubtitles SubtitleTrack.swift
+[20/25] Compiling GorAVSubtitles SubtitleTypography.swift
+[21/25] Compiling GorAVSubtitles VTTParser.swift
+error: emit-module command failed with exit code 1 (use -v to see invocation)
+[23/27] Emitting module run
+/tmp/gorci/pkt-20261219/1ns-403-r2/red/Sources/run/CANDIDATE-tests.swift:23:32: error: type 'SubtitleSidecarCandidate' has no member 'make'
+21 | // 1. the two refusals are told apart
+22 | check("an empty path is named",
+23 |       SubtitleSidecarCandidate.make(path: "", tag: nil, format: "srt") == .failure(.emptyPath))
+   |                                `- error: type 'SubtitleSidecarCandidate' has no member 'make'
+24 | check("an empty format is named",
+25 |       SubtitleSidecarCandidate.make(path: "/films/a.srt", tag: nil, format: "") == .failure(.emptyFormat))
+
+/tmp/gorci/pkt-20261219/1ns-403-r2/red/Sources/run/CANDIDATE-tests.swift:23:52: error: 'nil' requires a contextual type
+21 | // 1. the two refusals are told apart
+22 | check("an empty path is named",
+23 |       SubtitleSidecarCandidate.make(path: "", tag: nil, format: "srt") == .failure(.emptyPath))
+   |                                                    `- error: 'nil' requires a contextual type
+24 | check("an empty format is named",
+25 |       SubtitleSidecarCandidate.make(path: "/films/a.srt", tag: nil, format: "") == .failure(.emptyFormat))
+
+/tmp/gorci/pkt-20261219/1ns-403-r2/red/Sources/run/CANDIDATE-tests.swift:23:85: error: cannot infer contextual base in reference to member 'emptyPath'
+21 | // 1. the two refusals are told apart
+22 | check("an empty path is named",
+23 |       SubtitleSidecarCandidate.make(path: "", tag: nil, format: "srt") == .failure(.emptyPath))
+   |                                                                                     `- error: cannot infer contextual base in reference to member 'emptyPath'
+24 | check("an empty format is named",
+25 |       SubtitleSidecarCandidate.make(path: "/films/a.srt", tag: nil, format: "") == .failure(.emptyFormat))
+
+/tmp/gorci/pkt-20261219/1ns-403-r2/red/Sources/run/CANDIDATE-tests.swift:25:32: error: type 'SubtitleSidecarCandidate' has no member 'make'
+23 |       SubtitleSidecarCandidate.make(path: "", tag: nil, format: "srt") == .failure(.emptyPath))
+24 | check("an empty format is named",
+25 |       SubtitleSidecarCandidate.make(path: "/films/a.srt", tag: nil, format: "") == .failure(.emptyFormat))
+   |                                `- error: type 'SubtitleSidecarCandidate' has no member 'make'
+26 | check("the empty path wins when both are empty",
+27 |       SubtitleSidecarCandidate.make(path: "", tag: nil, format: "") == .failure(.emptyPath))
+
+/tmp/gorci/pkt-20261219/1ns-403-r2/red/Sources/run/CANDIDATE-tests.swift:25:64: error: 'nil' requires a contextual type
+23 |       SubtitleSidecarCandidate.make(path: "", tag: nil, format: "srt") == .failure(.emptyPath))
+24 | check("an empty format is named",
+25 |       SubtitleSidecarCandidate.make(path: "/films/a.srt", tag: nil, format: "") == .failure(.emptyFormat))
+   |                                                                `- error: 'nil' requires a contextual type
+26 | check("the empty path wins when both are empty",
+27 |       SubtitleSidecarCandidate.make(path: "", tag: nil, format: "") == .failure(.emptyPath))
+
+/tmp/gorci/pkt-20261219/1ns-403-r2/red/Sources/run/CANDIDATE-tests.swift:25:94: error: cannot infer contextual base in reference to member 'emptyFormat'
+23 |       SubtitleSidecarCandidate.make(path: "", tag: nil, format: "srt") == .failure(.emptyPath))
+24 | check("an empty format is named",
+25 |       SubtitleSidecarCandidate.make(path: "/films/a.srt", tag: nil, format: "") == .failure(.emptyFormat))
+   |                                                                                              `- error: cannot infer contextual base in reference to member 'emptyFormat'
+26 | check("the empty path wins when both are empty",
+27 |       SubtitleSidecarCandidate.make(path: "", tag: nil, format: "") == .failure(.emptyPath))
+
+/tmp/gorci/pkt-20261219/1ns-403-r2/red/Sources/run/CANDIDATE-tests.swift:27:32: error: type 'SubtitleSidecarCandidate' has no member 'make'
+25 |       SubtitleSidecarCandidate.make(path: "/films/a.srt", tag: nil, format: "") == .failure(.emptyFormat))
+26 | check("the empty path wins when both are empty",
+27 |       SubtitleSidecarCandidate.make(path: "", tag: nil, format: "") == .failure(.emptyPath))
+   |                                `- error: type 'SubtitleSidecarCandidate' has no member 'make'
+28 | check("the refusal carries a readable sentence",
+29 |       String(describing: SubtitleSidecarCandidate.CandidateRefusal.emptyFormat).contains("format"))
+
+/tmp/gorci/pkt-20261219/1ns-403-r2/red/Sources/run/CANDIDATE-tests.swift:27:52: error: 'nil' requires a contextual type
+25 |       SubtitleSidecarCandidate.make(path: "/films/a.srt", tag: nil, format: "") == .failure(.emptyFormat))
+26 | check("the empty path wins when both are empty",
+27 |       SubtitleSidecarCandidate.make(path: "", tag: nil, format: "") == .failure(.emptyPath))
+   |                                                    `- error: 'nil' requires a contextual type
+28 | check("the refusal carries a readable sentence",
+29 |       String(describing: SubtitleSidecarCandidate.CandidateRefusal.emptyFormat).contains("format"))
+
+/tmp/gorci/pkt-20261219/1ns-403-r2/red/Sources/run/CANDIDATE-tests.swift:27:82: error: cannot infer contextual base in reference to member 'emptyPath'
+25 |       SubtitleSidecarCandidate.make(path: "/films/a.srt", tag: nil, format: "") == .failure(.emptyFormat))
+26 | check("the empty path wins when both are empty",
+27 |       SubtitleSidecarCandidate.make(path: "", tag: nil, format: "") == .failure(.emptyPath))
+   |                                                                                  `- error: cannot infer contextual base in reference to member 'emptyPath'
+28 | check("the refusal carries a readable sentence",
+29 |       String(describing: SubtitleSidecarCandidate.CandidateRefusal.emptyFormat).contains("format"))
+
+/tmp/gorci/pkt-20261219/1ns-403-r2/red/Sources/run/CANDIDATE-tests.swift:29:51: error: type 'SubtitleSidecarCandidate' has no member 'CandidateRefusal'
+27 |       SubtitleSidecarCandidate.make(path: "", tag: nil, format: "") == .failure(.emptyPath))
+28 | check("the refusal carries a readable sentence",
+29 |       String(describing: SubtitleSidecarCandidate.CandidateRefusal.emptyFormat).contains("format"))
+   |                                                   `- error: type 'SubtitleSidecarCandidate' has no member 'CandidateRefusal'
+30 | 
+31 | // 2. a good candidate is built with its fields untouched
+
+/tmp/gorci/pkt-20261219/1ns-403-r2/red/Sources/run/CANDIDATE-tests.swift:32:33: error: type 'SubtitleSidecarCandidate' has no member 'make'
+30 | 
+31 | // 2. a good candidate is built with its fields untouched
+32 | switch SubtitleSidecarCandidate.make(path: "/films/a.tr.srt", tag: "tr", format: "srt") {
+   |                                 `- error: type 'SubtitleSidecarCandidate' has no member 'make'
+33 | case .success(let c):
+34 |     check("the path is kept", c.path == "/films/a.tr.srt")
+[24/28] Compiling run CANDIDATE-tests.swift
+/tmp/gorci/pkt-20261219/1ns-403-r2/red/Sources/run/CANDIDATE-tests.swift:23:32: error: type 'SubtitleSidecarCandidate' has no member 'make'
+21 | // 1. the two refusals are told apart
+22 | check("an empty path is named",
+23 |       SubtitleSidecarCandidate.make(path: "", tag: nil, format: "srt") == .failure(.emptyPath))
+   |                                `- error: type 'SubtitleSidecarCandidate' has no member 'make'
+24 | check("an empty format is named",
+25 |       SubtitleSidecarCandidate.make(path: "/films/a.srt", tag: nil, format: "") == .failure(.emptyFormat))
+
+/tmp/gorci/pkt-20261219/1ns-403-r2/red/Sources/run/CANDIDATE-tests.swift:23:52: error: 'nil' requires a contextual type
+21 | // 1. the two refusals are told apart
+22 | check("an empty path is named",
+23 |       SubtitleSidecarCandidate.make(path: "", tag: nil, format: "srt") == .failure(.emptyPath))
+   |                                                    `- error: 'nil' requires a contextual type
+24 | check("an empty format is named",
+25 |       SubtitleSidecarCandidate.make(path: "/films/a.srt", tag: nil, format: "") == .failure(.emptyFormat))
+
+/tmp/gorci/pkt-20261219/1ns-403-r2/red/Sources/run/CANDIDATE-tests.swift:23:85: error: cannot infer contextual base in reference to member 'emptyPath'
+21 | // 1. the two refusals are told apart
+22 | check("an empty path is named",
+23 |       SubtitleSidecarCandidate.make(path: "", tag: nil, format: "srt") == .failure(.emptyPath))
+   |                                                                                     `- error: cannot infer contextual base in reference to member 'emptyPath'
+24 | check("an empty format is named",
+25 |       SubtitleSidecarCandidate.make(path: "/films/a.srt", tag: nil, format: "") == .failure(.emptyFormat))
+
+/tmp/gorci/pkt-20261219/1ns-403-r2/red/Sources/run/CANDIDATE-tests.swift:25:32: error: type 'SubtitleSidecarCandidate' has no member 'make'
+23 |       SubtitleSidecarCandidate.make(path: "", tag: nil, format: "srt") == .failure(.emptyPath))
+24 | check("an empty format is named",
+25 |       SubtitleSidecarCandidate.make(path: "/films/a.srt", tag: nil, format: "") == .failure(.emptyFormat))
+   |                                `- error: type 'SubtitleSidecarCandidate' has no member 'make'
+26 | check("the empty path wins when both are empty",
+27 |       SubtitleSidecarCandidate.make(path: "", tag: nil, format: "") == .failure(.emptyPath))
+
+/tmp/gorci/pkt-20261219/1ns-403-r2/red/Sources/run/CANDIDATE-tests.swift:25:64: error: 'nil' requires a contextual type
+23 |       SubtitleSidecarCandidate.make(path: "", tag: nil, format: "srt") == .failure(.emptyPath))
+24 | check("an empty format is named",
+25 |       SubtitleSidecarCandidate.make(path: "/films/a.srt", tag: nil, format: "") == .failure(.emptyFormat))
+   |                                                                `- error: 'nil' requires a contextual type
+26 | check("the empty path wins when both are empty",
+27 |       SubtitleSidecarCandidate.make(path: "", tag: nil, format: "") == .failure(.emptyPath))
+
+/tmp/gorci/pkt-20261219/1ns-403-r2/red/Sources/run/CANDIDATE-tests.swift:25:94: error: cannot infer contextual base in reference to member 'emptyFormat'
+23 |       SubtitleSidecarCandidate.make(path: "", tag: nil, format: "srt") == .failure(.emptyPath))
+24 | check("an empty format is named",
+25 |       SubtitleSidecarCandidate.make(path: "/films/a.srt", tag: nil, format: "") == .failure(.emptyFormat))
+   |                                                                                              `- error: cannot infer contextual base in reference to member 'emptyFormat'
+26 | check("the empty path wins when both are empty",
+27 |       SubtitleSidecarCandidate.make(path: "", tag: nil, format: "") == .failure(.emptyPath))
+
+/tmp/gorci/pkt-20261219/1ns-403-r2/red/Sources/run/CANDIDATE-tests.swift:27:32: error: type 'SubtitleSidecarCandidate' has no member 'make'
+25 |       SubtitleSidecarCandidate.make(path: "/films/a.srt", tag: nil, format: "") == .failure(.emptyFormat))
+26 | check("the empty path wins when both are empty",
+27 |       SubtitleSidecarCandidate.make(path: "", tag: nil, format: "") == .failure(.emptyPath))
+   |                                `- error: type 'SubtitleSidecarCandidate' has no member 'make'
+28 | check("the refusal carries a readable sentence",
+29 |       String(describing: SubtitleSidecarCandidate.CandidateRefusal.emptyFormat).contains("format"))
+
+/tmp/gorci/pkt-20261219/1ns-403-r2/red/Sources/run/CANDIDATE-tests.swift:27:52: error: 'nil' requires a contextual type
+25 |       SubtitleSidecarCandidate.make(path: "/films/a.srt", tag: nil, format: "") == .failure(.emptyFormat))
+26 | check("the empty path wins when both are empty",
+27 |       SubtitleSidecarCandidate.make(path: "", tag: nil, format: "") == .failure(.emptyPath))
+   |                                                    `- error: 'nil' requires a contextual type
+28 | check("the refusal carries a readable sentence",
+29 |       String(describing: SubtitleSidecarCandidate.CandidateRefusal.emptyFormat).contains("format"))
+
+/tmp/gorci/pkt-20261219/1ns-403-r2/red/Sources/run/CANDIDATE-tests.swift:27:82: error: cannot infer contextual base in reference to member 'emptyPath'
+25 |       SubtitleSidecarCandidate.make(path: "/films/a.srt", tag: nil, format: "") == .failure(.emptyFormat))
+26 | check("the empty path wins when both are empty",
+27 |       SubtitleSidecarCandidate.make(path: "", tag: nil, format: "") == .failure(.emptyPath))
+   |                                                                                  `- error: cannot infer contextual base in reference to member 'emptyPath'
+28 | check("the refusal carries a readable sentence",
+29 |       String(describing: SubtitleSidecarCandidate.CandidateRefusal.emptyFormat).contains("format"))
+
+/tmp/gorci/pkt-20261219/1ns-403-r2/red/Sources/run/CANDIDATE-tests.swift:29:51: error: type 'SubtitleSidecarCandidate' has no member 'CandidateRefusal'
+27 |       SubtitleSidecarCandidate.make(path: "", tag: nil, format: "") == .failure(.emptyPath))
+28 | check("the refusal carries a readable sentence",
+29 |       String(describing: SubtitleSidecarCandidate.CandidateRefusal.emptyFormat).contains("format"))
+   |                                                   `- error: type 'SubtitleSidecarCandidate' has no member 'CandidateRefusal'
+30 | 
+31 | // 2. a good candidate is built with its fields untouched
+
+/tmp/gorci/pkt-20261219/1ns-403-r2/red/Sources/run/CANDIDATE-tests.swift:32:33: error: type 'SubtitleSidecarCandidate' has no member 'make'
+30 | 
+31 | // 2. a good candidate is built with its fields untouched
+32 | switch SubtitleSidecarCandidate.make(path: "/films/a.tr.srt", tag: "tr", format: "srt") {
+   |                                 `- error: type 'SubtitleSidecarCandidate' has no member 'make'
+33 | case .success(let c):
+34 |     check("the path is kept", c.path == "/films/a.tr.srt")
