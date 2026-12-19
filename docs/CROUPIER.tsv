@@ -9882,7 +9882,7 @@ packets/dia-20261219-1340/1ns-ring-area-blindspot-01/TASK.md	goreda/bridge@2df45
 packets/dia-20261219-1340/1ns-ring-area-blindspot-01/files/ring/area.py	goreda/bridge@2df45c008943e4a1894a3021957272919b400227	1ns-ring-area-blindspot-01	2026-12-19T13:37:24+03:00		
 packets/dia-20261219-1340/1ns-ring-area-blindspot-01/run.sh	goreda/bridge@2df45c008943e4a1894a3021957272919b400227	1ns-ring-area-blindspot-01	2026-12-19T13:37:24+03:00		
 packets/dia-20261219-1425/1ns-contour-bow-01/CARD.md	goreda/bridge@af96c19eb5ef9130aace28f3cc024b3b370b0d5b	1ns-contour-bow-01	2026-12-19T14:22:06+03:00		
-packets/dia-20261219-1425/1ns-contour-bow-01/MANIFEST.tsv	goreda/bridge@af96c19eb5ef9130aace28f3cc024b3b370b0d5b	1ns-contour-bow-01	2026-12-19T14:22:06+03:00		
-packets/dia-20261219-1425/1ns-contour-bow-01/TASK.md	goreda/bridge@af96c19eb5ef9130aace28f3cc024b3b370b0d5b	1ns-contour-bow-01	2026-12-19T14:22:06+03:00		
-packets/dia-20261219-1425/1ns-contour-bow-01/files/bow/capture.py	goreda/bridge@af96c19eb5ef9130aace28f3cc024b3b370b0d5b	1ns-contour-bow-01	2026-12-19T14:22:06+03:00		
-packets/dia-20261219-1425/1ns-contour-bow-01/run.sh	goreda/bridge@af96c19eb5ef9130aace28f3cc024b3b370b0d5b	1ns-contour-bow-01	2026-12-19T14:22:06+03:00		
+packets/dia-20261219-1425/1ns-contour-bow-01/MANIFEST.tsv	goreda/bridge@94dfe916d01e69017105e7f8fee73ee10fb99687	1ns-contour-bow-01	2026-12-19T14:50:15+03:00		
+packets/dia-20261219-1425/1ns-contour-bow-01/TASK.md	goreda/bridge@94dfe916d01e69017105e7f8fee73ee10fb99687	1ns-contour-bow-01	2026-12-19T14:50:15+03:00		
+packets/dia-20261219-1425/1ns-contour-bow-01/files/bow/capture.py	goreda/bridge@94dfe916d01e69017105e7f8fee73ee10fb99687	1ns-contour-bow-01	2026-12-19T14:50:15+03:00		
+packets/dia-20261219-1425/1ns-contour-bow-01/run.sh	goreda/bridge@94dfe916d01e69017105e7f8fee73ee10fb99687	1ns-contour-bow-01	2026-12-19T14:50:15+03:00		
