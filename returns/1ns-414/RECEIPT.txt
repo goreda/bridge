@@ -1,0 +1,67 @@
+# returns/1ns-414 - lane run receipt
+
+No G number here: the page assigns it.
+
+card: 1ns-414
+packet: packets/dia-20261219-0610/1ns-414
+target: Sources/GorAVSubtitles/ASSParser.swift
+host: Swift 6.0.3 (swift-6.0.3-RELEASE), x86_64-unknown-linux-gnu
+
+## Packet integrity
+
+19 of 19 files fetched from the bridge and compared with MANIFEST.tsv: bytes and sha256 equal for every row.
+Patched file: Sources/GorAVSubtitles/ASSParser.swift 27421 B, 529 lines,
+sha256 4d705f72a73f97d73e6577fba5a3ec8e0d90bc93926693594355fb796362f839
+Base file (vendored:gor@052d96f6f7af2e5bc0e9e7426cb19fdfbcf658fd, archive/gor/Packages/gorav):
+24727 B, 480 lines, sha256 82549e219ef01fb69472b42d3b760a8ba5dd5f9eafc435daeb84485ac16d7d23
+
+## Green arm: BUILD FAILED, no checks ran
+
+command: sh run.sh
+cold build: no .build present
+wall: 7232 ms
+exit: 1
+PASS lines: 0
+ALL_CHECKS_PASS: none (expected n=21, measured 0)
+
+unique compile errors:
+files/Sources/run/ASSCOLOURREFUSAL-tests.swift:69:17: error: type 'ASSParser' has no member 'ASSColourRefusal'
+files/Sources/run/ASSCOLOURREFUSAL-tests.swift:70:24: error: type 'ASSParser' has no member 'ASSColourRefusal'
+error: emit-module command failed with exit code 1 (use -v to see invocation)
+
+## Diagnosis, from the packet's own bytes
+
+The patched source declares the refusal at module scope: ASSParser.swift:104
+`public enum ASSColourRefusal: Error, Equatable, Sendable, CustomStringConvertible {`
+The test names it through the type: test lines 68-70 use `ASSParser.ASSColourRefusal` (3 references).
+
+Everything else in the test resolves against the patched source: `ASSParser.parseColourOutcome`
+(11 references, declared at ASSParser.swift:404), `Style.borderColourRefusal`
+(ASSParser.swift:45), `ASSParser.SkippedStyle`, `ASSParser.parse`. The only two errors are the
+two `ASSColourRefusal` lines above.
+
+So the cut is one name scope apart, and the card does not say which side is right:
+either the enum moves inside the type (extension ASSParser { public enum ASSColourRefusal ... })
+or the test's three references become the module-scope name. The feed's call, not the lane's.
+
+## Red arm: red, but it proves nothing yet
+
+Separate copy of the packet with only Sources/GorAVSubtitles/ASSParser.swift replaced by the base file.
+The packet's own bytes are unchanged.
+command: swift run run (same as run.sh, run from the copy)
+wall: 6632 ms
+exit: 1
+18 unique error lines, 4 distinct messages:
+  type 'ASSParser' has no member 'parseColourOutcome'
+  value of type 'ASSParser.Style' has no member 'borderColourRefusal'
+  type 'ASSParser' has no member 'ASSColourRefusal'
+  emit-module command failed
+
+The red arm is red for the expected reason (the base has none of the three members). Because the
+green arm also fails, this packet measures nothing about the change: the test has not yet been
+shown to pass against the cut it is testing.
+
+## Files beside this receipt
+
+green.log  - full stdout+stderr of the green run
+red.log    - full stdout+stderr of the red arm
