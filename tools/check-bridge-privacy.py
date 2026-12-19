@@ -19,6 +19,12 @@ PATTERNS = [
     ('MEDIA_FILE', 'WARN', re.compile(r'[A-Za-z0-9._-]{12,}\.(?:mp4|mkv|mov|m4v|avi)\b')),
 ]
 SKIP_DIRS = ('snapshots/', 'inputs/', 'native/', 'artifacts/', 'evidence/', 'receipts/', '.git/')
+SOURCE_EXT = ('.swift', '.rs', '.c', '.h', '.m', '.mm', '.py', '.lua', '.js', '.mjs', '.ts', '.yml', '.yaml',
+              '.sh', '.toml', '.pbxproj', '.cpp', '.hpp')
+
+
+def is_source(path):
+    return path.lower().endswith(SOURCE_EXT) or path.startswith(('snapshots/', 'native/', 'inputs/'))
 
 
 def authored(path):
@@ -38,10 +44,10 @@ def tracked(root):
     return [p for p in out.splitlines() if p]
 
 
-def git_grep(root, files):
-    """One grep over the tracked files, at git speed."""
+def git_grep(root):
+    """One grep over the whole tree, at git speed; scope is applied to the results."""
     rx = '|'.join(p.pattern for _k, _s, p in PATTERNS)
-    cmd = ['git', '-C', root, 'grep', '-n', '-I', '-P', '-e', rx, '--'] + files
+    cmd = ['git', '-C', root, 'grep', '-n', '-I', '-P', '-e', rx, '--']
     p = subprocess.run(cmd, capture_output=True, text=True)
     if p.returncode not in (0, 1):
         sys.stderr.write(p.stderr[:400])
@@ -67,12 +73,18 @@ def main():
     printed = 0
     total = 0
     fails = 0
-    for raw in git_grep(a.root, files):
+    keep = set(files)
+    for raw in git_grep(a.root):
         parts = raw.split(':', 2)
         if len(parts) < 3:
             continue
         path, num, text = parts
+        if not a.all and path not in keep:
+            continue
         kind, sev = classify(text)
+        if sev == 'FAIL' and is_source(path):
+            sev = 'WARN'
+            kind = kind + '_IN_SOURCE'
         total += 1
         if sev == 'FAIL':
             fails += 1

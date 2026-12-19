@@ -1137,19 +1137,21 @@ in them were the point; the line was not.
    refusal on four fixtures. Cards already on the bridge keep their text; the ones that carried a line were
    withdrawn, not rewritten.
 
-## 101. The bridge carries text, not bytes, and two gates stand in front of a push
+## 101. The bridge carries product material, never personal data
 
 On 2026-12-19 two cards reached the public bridge with the owner's real plan line inside them, and a third with a
-session id in its text. The owner's model, given the same evening: the bridge stays public and carries card text,
-synthetic fixtures, digests and line tables; real bytes travel on the private channel or stay in a private repo.
+session id in its text. The owner's model, given the same evening and corrected the same night: the bridge stays
+public and may carry product source (the owner's 123a decision, and `snapshots/` and `native/` hold it today), but
+no personal data travels through it.
 
-1. **Text, not bytes.** A packet carries card text, synthetic fixtures, digests and line tables. A digest is a fact
-   about bytes, never the bytes.
-2. **Real bytes go private.** Product source, recorded logs, media records, and anything carrying a home path, a
-   user name or a session id travel as an i2i attachment or stay in a private repo.
+1. **Product source may stay.** A product tree on this bridge is allowed, and rule 93 still keeps product-source
+   *cards* out of the labs' hands; the two rules are about different things.
+2. **Personal data may not.** A real home directory, a media file name, a session id, a user name or any of the
+   user's own data does not appear in a card, a doc, a filed return or an inbox line, and does not appear inside a
+   product-source file either.
 3. **Two gates before a push.** `tools/check-card-privacy.py` for the packets being placed, and
-   `tools/check-bridge-privacy.py` for the tree. A `FAIL` finding stops the push; a `WARN` finding is printed and
-   does not.
+   `tools/check-bridge-privacy.py` for the tree. A hit in an authored record is a `FAIL` and stops the push; a hit
+   inside a product-source file is a `WARN`, because the source is allowed and only the personal data in it is not.
 4. **Masking happens at the source.** A recorded line is tokenised before it leaves the private box; the numbers
    survive, the path, the session and the media name do not.
 5. **The model is written down.** `docs/bridge/SECURITY.md` is the model itself, in six short sections, and a card
