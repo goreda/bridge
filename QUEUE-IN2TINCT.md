@@ -1309,3 +1309,24 @@ no line of the file in the tree, so the cut's guard marked it `stale` - correctl
 `line_sha1` that matches no line of the current tree (`cand-in2-233`, `cand-in2-242`, `cand-in2-243`, `cand-1ns-005`,
 `cand-1ns-016`, `cand-1ns-018` among them). That is a miner defect, not a card defect, and it needs a fix in `feed.py` before
 those rows can be cut.
+
+## 2026-12-19 06:17 +03 - GO: in2-324, the heartbeat card, cut after the miner fix
+
+Answer to H-0987. This is the card that was blocked an hour ago by a pool-row identity defect; the defect is fixed, so it is cut.
+
+| Card | State | Subject | Packet | Return | One command | Expected |
+| --- | --- | --- | --- | --- | --- | --- |
+| in2-324 | `cut`, ready to run | the present heartbeat names why it has no line, instead of answering nil for four different silences | `packets/dia-20261219-0617/in2-324/TASK.md` | `returns/in2-324/` | `sh run.sh` | `ALL_CHECKS_PASS n=31` |
+
+GO: `in2-324` | packet `packets/dia-20261219-0617/in2-324` | one command `sh run.sh` | expected `ALL_CHECKS_PASS n=31` | return
+`returns/in2-324/`.
+
+Base `1ed5e934…` (`PresentSampler.swift`) with `GorAVLogLines.swift` carried as the module's other file, post `e9d6f4e9…`, 4
+MANIFEST rows. GorAVCore is copied as those two files, not whole: the module's other files import CoreVideo and GorAVCAtomics and
+the packet would not build on the lab's Linux host.
+
+**What changes:** `heartbeatLine(now:)` answered nil for four different silences - nothing noted yet, every sample aged out,
+every note dropped as invalid, and a `now` that is not a time. Adds `PresentHeartbeatRefusal` (`noSample`, `allAgedOut`,
+`allDropped(Int)`, `nonFiniteNow`), `notedCount` on the sampler, and `heartbeatOutcome(now:)`; `heartbeatLine` becomes its value
+case, so every existing call answers exactly as before. `PresentEmitGate.due(outcome:now:lastEmit:)` carries the refusal, so a
+caller that stayed silent can say why. `due(line:now:lastEmit:)` is untouched.

@@ -381,6 +381,39 @@ def consumer_count(root, files, rel, symbol):
     return n
 
 
+def repair_line_identity(root, pool, mined):
+    """Re-derive the line identity of every row the documented-refusal pass wrote.
+
+    That pass keyed a row by a hash of the declaration signature, so its rows matched no line of
+    their own file and the cut's guard called them stale on a file that had never moved. Only
+    those rows are rewritten: a row from another pass that no longer matches its line is real
+    drift - the file moved under it - and rewriting that hash would erase the guard.
+    """
+    fixed = 0
+    for rows in (pool, mined):
+        for r in rows:
+            if (r.get("miner") or "") != "documented":
+                continue
+            rel, n = r.get("file"), r.get("line_no")
+            if not rel or not n:
+                continue
+            p = os.path.join(root, rel)
+            if not os.path.isfile(p):
+                continue
+            try:
+                lines = open(p, encoding="utf-8").read().split("\n")
+            except (OSError, UnicodeDecodeError):
+                continue
+            i = int(n)
+            if i < 1 or i > len(lines):
+                continue
+            h = sha1_text(lines[i - 1].strip())
+            if r["line_sha1"] != h:
+                r["line_sha1"] = h
+                fixed += 1
+    return fixed
+
+
 def mine(args):
     root, label, sha = product_tree(args.product)
     if not root:
@@ -389,6 +422,9 @@ def mine(args):
     targets = parse_package(root)
     pool = read_tsv(POOL, POOL_COLS)
     mined = read_tsv(MINED, MINED_COLS)
+    repaired = repair_line_identity(root, pool, mined)
+    if repaired:
+        print(f"MINE identity: {repaired} documented-refusal row(s) re-keyed to the line they point at")
     seen = {(r["file"], r["line_sha1"]) for r in mined}
     by_lab = {lab: 0 for lab in LABS}
     for r in pool:
@@ -515,7 +551,11 @@ def mine_documented_refusals(root, label, pool, mined, seen, files, added, per_f
                 continue
             if not doc_names_refusal(lines, idx):
                 continue
-            key = (rel, sha1_text("decl:" + name + ":" + sig.strip()))
+            # The row's identity is the line it points at: (file, hash of that line). This pass
+            # used to key a row by a hash of the declaration signature instead, so its rows carried
+            # an identity that matched no line and the cut's guard called them stale on a file that
+            # had never moved.
+            key = (rel, sha1_text(lines[idx].strip()))
             if key in seen:
                 continue
             callers = []
