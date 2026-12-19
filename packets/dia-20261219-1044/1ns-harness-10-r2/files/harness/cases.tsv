@@ -1,0 +1,11 @@
+case	rule	timeline	arg	expected	code	spec
+plain-read	run	three.srt	seq:jump:1.5;read	1.5:one		A read with no invalid jump answers at its own clock
+nan-jump-retains-clock	run	three.srt	seq:jump:1.5;read;jump:nan;read	1.5:one | BAD_CLOCK | 1.5:one REENTERED		A NaN jump refuses and the clock stays at 1.5
+inf-jump-retains-clock	run	three.srt	seq:jump:3.5;read;jump:inf;read	3.5:two | BAD_CLOCK | 3.5:two REENTERED		A +infinity jump refuses and the clock stays at 3.5
+neg-inf-jump-retains-clock	run	three.srt	seq:jump:5.5;read;jump:-inf;read	5.5:three | BAD_CLOCK | 5.5:three REENTERED		A -infinity jump refuses and the clock stays at 5.5
+non-time-jump-retains-clock	run	three.srt	seq:jump:3.5;read;jump:notatime;read	3.5:two | BAD_CLOCK | 3.5:two REENTERED		A jump that is not a time refuses and the clock stays where it was
+whole-set-unchanged	set_around	three.srt	seq:jump:1.5;read|jump:nan;read	before=one after=one UNCHANGED		The whole published set is compared, not one trace line: nothing enters it across the refusal
+whole-set-unchanged-deep	set_around	three.srt	seq:jump:1.5;read;jump:3.5;read|jump:inf;read	before=one,two after=one,two UNCHANGED		Two cues published, then a refusal: the whole set still holds exactly those two
+whole-set-changes-on-a-valid-jump	set_around	three.srt	seq:jump:1.5;read|jump:3.5;read	before=one after=one,two CHANGED		A valid jump does change the set, so the comparison is not trivially always UNCHANGED
+two-invalid-jumps	refusals	three.srt	seq:jump:nan;jump:inf;jump:1.5;read	2		Each invalid jump carries its own refusal, and a valid one after them still works
+no-refusal	refusals	three.srt	seq:jump:1.5;read;jump:3.5;read	0		A sequence of valid jumps carries no refusal
