@@ -31,3 +31,7 @@ in2-1101-warning-budget-double-list	in2	packets/dia-20261219-1300/in2-1101-warni
 1ns-span-deviation-01	1ns	packets/dia-20261219-1500/1ns-span-deviation-01	2026-12-19T15:00:00+0300	46ab82c556afa85e2a357ee02cf299740d3eac3290996b156845567dca194ffa		
 1ns-span-deviation-02	1ns	packets/dia-20261219-1501/1ns-span-deviation-02	2026-12-19T15:01:28+0300	5f922fbd7f09f606c1062de3d0bc703d9d759488a38e2df8112a6819a51ab092		
 1ns-span-deviation-fix-01	1ns	packets/dia-20261219-1506/1ns-span-deviation-fix-01	2026-12-19T15:07:15+0300	27e3e3c7532179384392a7922bd24930792eacc1596e512a30d957b35e339c93		
+1ns-span-deviation-side-01	1ns	packets/dia-20261219-1508/1ns-span-deviation-side-01	2026-12-19T15:08:00+0300	51dc764b7f3594ee6275b545a994241aac36f5185f6514a408cf164c213a56f9		
+1ns-span-deviation-cap-01	1ns	packets/dia-20261219-1508/1ns-span-deviation-cap-01	2026-12-19T15:08:00+0300	684b425d96c7532c6d9f45e6ab4675d39fd09c3e09de7be565de3ad2cf3ea972		
+in2-span-deviation-01	in2	packets/dia-20261219-1508/in2-span-deviation-01	2026-12-19T15:08:00+0300	ebfb66601852335f91f35c12037e86a04291cb1decf88c6d7c967ac43560977f		
+
