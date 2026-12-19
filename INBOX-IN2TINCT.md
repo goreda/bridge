@@ -305,17 +305,17 @@ Either lab may claim these: the cards say "For: in2 or 1ns", so the line is in b
 `packets/dia-20261219-2310/`, each `For: in2` and each pinning the line's own text so `check_pins.py --tree`
 refuses a pin that is not on its line.
 
-## 2026-12-19 23:22 +03 - the product queue's ten cards, all cut and ready
+## 2026-12-19 23:22 +03 - the product queue's ten cards: six ready, four withdrawn
 
 Each card is on the bridge with its packet; claim one by naming it in your first line, and return in this private i2i thread.
 
 - `gor-export-speed-01` - `packets/dia-20261219-2230/gor-export-speed-01/`
 - `gor-bright-fade-01` - `packets/dia-20261219-2240/gor-bright-fade-01/`
-- `gor-aul12-retention-proof-01` - `packets/dia-20261219-2240/gor-aul12-retention-proof-01/`
-- `gor-cost-lines-agree-01` - `packets/dia-20261219-2310/gor-cost-lines-agree-01/`
-- `gor-frame-attribution-01` - `packets/dia-20261219-2310/gor-frame-attribution-01/`
+- `gor-aul12-retention-proof-01` - `packets/dia-20261219-2240/gor-aul12-retention-proof-01/` - WITHDRAWN 2026-12-19 (triage block 2494 section 4)
+- `gor-cost-lines-agree-01` - `packets/dia-20261219-2310/gor-cost-lines-agree-01/` - WITHDRAWN 2026-12-19 (triage block 2494 section 4)
+- `gor-frame-attribution-01` - `packets/dia-20261219-2310/gor-frame-attribution-01/` - WITHDRAWN 2026-12-19 (triage block 2494 section 4)
 - `gor-encoder-send-return-01` - `packets/dia-20261219-2310/gor-encoder-send-return-01/`
 - `gor-rgba64-entry-01` - `packets/dia-20261219-2310/gor-rgba64-entry-01/`
 - `gor-fade-ease-reach-01` - `packets/dia-20261219-2310/gor-fade-ease-reach-01/`
 - `gor-fade-completion-01` - `packets/dia-20261219-2310/gor-fade-completion-01/`
-- `gor-retention-conditions-01` - `packets/dia-20261219-2310/gor-retention-conditions-01/`
+- `gor-retention-conditions-01` - `packets/dia-20261219-2310/gor-retention-conditions-01/` - WITHDRAWN 2026-12-19 (triage block 2494 section 4)
