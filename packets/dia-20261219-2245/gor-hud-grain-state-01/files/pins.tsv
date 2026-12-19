@@ -1,0 +1,6 @@
+pin	file	line	anchor	role	note
+g1	archive/gor/Resources/vendor/mpv/scripts/photon-hud.lua	325	mp.commandv("script-message", "photon-grain-hud-state-request")	target	the request line
+g2	archive/gor/Resources/vendor/mpv/scripts/photon-hud.lua	313	mp.register_event("file-loaded", function()	caller	fires the request
+g3	archive/gor/Resources/vendor/mpv/scripts/photon-grain.lua	1736	mp.register_script_message("photon-grain-hud-state-request", function()	response	receives and answers
+g4	archive/gor/Resources/vendor/mpv/scripts/photon-grain.lua	1545	local function gr_publish_hud_state()	target	publishes the state
+g5	archive/gor/Resources/vendor/mpv/scripts/photon-hud.lua	873	mp.add_key_binding("F8", "toggle-hud", function()	caller	the key that shows it
