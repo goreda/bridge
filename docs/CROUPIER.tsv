@@ -9556,3 +9556,5 @@ packets/dia-20261219-0925/1ns-harness-02/files/harness/fixtures/refusals.srt	gor
 packets/dia-20261219-0925/1ns-harness-02/files/harness/manifest.tsv	goreda/bridge@67471eb584b504b3b0b4c77a9d7bdbd08640658a	1ns-harness-02	2026-12-19T09:23:06+03:00		
 packets/dia-20261219-0925/1ns-harness-02/run.sh	goreda/bridge@67471eb584b504b3b0b4c77a9d7bdbd08640658a	1ns-harness-02	2026-12-19T09:23:06+03:00		
 returns/1ns-harness-01/RECEIPT.txt	goreda/bridge@8b73f525229c50fb39057c564926e8be9cb7d626	1ns-harness-01	2026-12-19T09:24:17+03:00	2026-12-19T08:56:00+03:00	
+returns/1ns-harness-02/FILING-NOTE.md	goreda/bridge@ebfbaf14ec5f3f5b90968b826eafe5706e324699	1ns-harness-02	2026-12-19T10:05:32+03:00	2026-12-19T09:27:00+03:00	
+returns/1ns-harness-02/RETURN.md	goreda/bridge@ebfbaf14ec5f3f5b90968b826eafe5706e324699	1ns-harness-02	2026-12-19T10:05:32+03:00	2026-12-19T09:27:00+03:00	
