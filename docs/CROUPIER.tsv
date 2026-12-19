@@ -9718,6 +9718,6 @@ packets/dia-20261219-1050/1ns-harness-13/files/harness/timelines/overlap.tsv	gor
 packets/dia-20261219-1050/1ns-harness-13/files/harness/timelines/three.tsv	goreda/bridge@85e46a0feff1a346702bc0b405378ff44e083d34	1ns-harness-13	2026-12-19T10:50:24+03:00		
 packets/dia-20261219-1050/1ns-harness-13/files/harness/timelines/zero.tsv	goreda/bridge@85e46a0feff1a346702bc0b405378ff44e083d34	1ns-harness-13	2026-12-19T10:50:24+03:00		
 packets/dia-20261219-1050/1ns-harness-13/run.sh	goreda/bridge@85e46a0feff1a346702bc0b405378ff44e083d34	1ns-harness-13	2026-12-19T10:50:24+03:00		
-deliveries/gor-subtitle-selection-20261219/MANIFEST.tsv	goreda/bridge@3a84a5f1d78d767dd8efad98a387542211c4c7f9	no card	2026-12-19T10:52:43+03:00		
-deliveries/gor-subtitle-selection-20261219/TARGET.md	goreda/bridge@3a84a5f1d78d767dd8efad98a387542211c4c7f9	no card	2026-12-19T10:52:43+03:00		
-deliveries/gor-subtitle-selection-20261219/selection-rule-test.py	goreda/bridge@3a84a5f1d78d767dd8efad98a387542211c4c7f9	no card	2026-12-19T10:52:43+03:00		
+deliveries/gor-subtitle-selection-20261219/MANIFEST.tsv	goreda/bridge@eaa8e808ed8b6bd51c51f8a42ebc2d46e96e6b5c	no card	2026-12-19T10:56:01+03:00		
+deliveries/gor-subtitle-selection-20261219/TARGET.md	goreda/bridge@eaa8e808ed8b6bd51c51f8a42ebc2d46e96e6b5c	no card	2026-12-19T10:56:01+03:00		
+deliveries/gor-subtitle-selection-20261219/selection_rule_test.py	goreda/bridge@eaa8e808ed8b6bd51c51f8a42ebc2d46e96e6b5c	no card	2026-12-19T10:56:01+03:00		
