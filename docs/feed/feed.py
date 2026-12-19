@@ -423,6 +423,32 @@ def next_candidate_id(pool, lab):
 
 # ----------------------------------------------------------------------------- cut
 
+def id_owned_by_feed(card):
+    """The feed owns 1ns-4xx and in2-3xx. The desk keeps 1ns-3xx and in2-2xx."""
+    m = re.match(r"^(1ns|in2)-(\d+)$", card)
+    if not m:
+        return False
+    lab, n = m.group(1), int(m.group(2))
+    return (400 <= n <= 499) if lab == "1ns" else (300 <= n <= 399)
+
+
+def next_free_id(lab):
+    """The lowest free id in the feed's block: 1ns-400+ or in2-300+."""
+    start = 400 if lab == "1ns" else 300
+    used = set()
+    for base in (os.path.join(ROOT, "packets"), os.path.join(ROOT, "returns"), SPECS):
+        if not os.path.isdir(base):
+            continue
+        for dirpath, dirnames, _ in os.walk(base):
+            for d in dirnames:
+                used.add(d)
+            break
+    n = start
+    while f"{lab}-{n}" in used:
+        n += 1
+    return f"{lab}-{n}"
+
+
 def load_specs():
     """Every spec directory under docs/feed/specs: <card>/SPEC.json."""
     out = []
@@ -818,6 +844,14 @@ def cut(args):
     waiting = []
     ts = now().strftime("%Y%m%d-%H%M")
     for card, specdir, spec in specs:
+        if not id_owned_by_feed(card):
+            if card.startswith("cand-"):
+                print(f"CUT {card}: waiting - a candidate spec becomes a card when it is renamed "
+                      f"to a free id in the feed's block ({next_free_id(card.split('-')[1])})")
+            else:
+                print(f"CUT {card}: refused - the feed issues only 1ns-4xx and in2-3xx; "
+                      f"{card} is in the desk's block")
+            continue
         cand_id = spec.get("candidate") or card
         row = next((r for r in pool if r["card"] == cand_id), None)
         if row is None:
