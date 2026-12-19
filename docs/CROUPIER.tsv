@@ -9857,3 +9857,5 @@ packets/dia-20261219-1215/in2-facade-disagreements-01/files/dis/fixture/shipped.
 packets/dia-20261219-1215/in2-facade-disagreements-01/files/dis/fixture/sites.tsv	goreda/bridge@df6b990fffaa45540777f4a30ec7c17a799eec67	in2-facade-disagreements-01	2026-12-19T12:15:09+03:00		
 packets/dia-20261219-1215/in2-facade-disagreements-01/files/dis/operation-mismatches.tsv	goreda/bridge@df6b990fffaa45540777f4a30ec7c17a799eec67	in2-facade-disagreements-01	2026-12-19T12:15:09+03:00		
 packets/dia-20261219-1215/in2-facade-disagreements-01/run.sh	goreda/bridge@df6b990fffaa45540777f4a30ec7c17a799eec67	in2-facade-disagreements-01	2026-12-19T12:15:09+03:00		
+deliveries/lab-returns-status-20261219/STATUS.tsv	goreda/bridge@6ff10522716764835df374e3e6a7b961cb0f2aa5	no card	2026-12-19T12:44:48+03:00		
+deliveries/lab-returns-status-20261219/VALIDITY.tsv	goreda/bridge@bdb7f834489ad4d9cb60b5bfe467bd522641163c	no card	2026-12-19T12:47:46+03:00		
