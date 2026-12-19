@@ -55,7 +55,7 @@ ANSWERS = os.path.join(FEED, "answers")
 
 POOL_COLS = ["card", "lab", "state", "file", "line_no", "line_sha1", "pattern",
              "base_sha256", "post_sha256", "packet", "product_ref", "updated", "note",
-             "consumers"]
+             "consumers", "miner"]
 CAPACITY = os.path.join(FEED, "capacity.tsv")
 CAPACITY_COLS = ["lab", "target", "source", "stated_max", "stated_hours", "stated_at",
                  "words", "derived_max", "derived_note", "updated"]
@@ -100,6 +100,10 @@ SEAMS = [
     ("empty-for-failure", re.compile(r"else\s*\{\s*return\s+(0|\[\]|\"\"|\.init\(\))\s*\}"),
      "an empty value stands in for a failure"),
 ]
+
+PLATFORM_MODULES = {"CoreVideo", "AppKit", "Metal", "MetalKit", "CoreMedia", "AVFoundation",
+                    "VideoToolbox", "AudioToolbox", "CoreAudio", "QuartzCore", "Accelerate",
+                    "CoreGraphics", "CoreFoundation"}
 
 SYSTEM_MODULES = {
     "Foundation", "Dispatch", "os", "Darwin", "Glibc", "CoreFoundation", "Swift",
@@ -409,7 +413,7 @@ def mine(args):
                     "base_sha256": fsha, "post_sha256": "", "packet": "",
                     "product_ref": label, "updated": stamp(),
                     "note": hidden + ": " + s[:120] + (f" [in {sym}]" if sym else ""),
-                    "consumers": str(consumers),
+                    "consumers": str(consumers), "miner": "value",
                 })
                 mined.append({"file": rel, "line_sha1": lsha, "line_no": str(i),
                               "card": card, "state": "candidate", "note": name})
@@ -420,11 +424,118 @@ def mine(args):
                 break
             if stop:
                 break
+    doc_stats = mine_documented_refusals(root, label, pool, mined, seen, files, added, per_file)
     write_tsv(POOL, POOL_COLS, pool)
     write_tsv(MINED, MINED_COLS, mined)
+    print(f"MINE class2 documented-refusal: {doc_stats['found']} candidate(s), "
+          f"{doc_stats['killed']} killed with the caller that surfaces them")
     print(f"MINE {label}: new candidates 1ns={added['1ns']} in2={added['in2']}; "
           f"pool 1ns={by_lab['1ns'] + added['1ns']} in2={by_lab['in2'] + added['in2']}")
     return 0
+
+
+REFUSAL_DOC = re.compile(r"\b(nil|refus\w*|reject\w*|throws?|refusal)\b", re.I)
+SURFACES = re.compile(r"\b(if\s+let|guard\s+let|guard\s+case|switch|case\s+\.|catch|try|"
+                      r"\?\?|\?\.|else\s*\{)")
+
+
+def declarations(lines):
+    out = []
+    for i, line in enumerate(lines):
+        m = re.search(r"\bfunc\s+([A-Za-z_][A-Za-z0-9_]*)", line)
+        if not m:
+            continue
+        sig = line
+        j = i
+        while "{" not in sig and j + 1 < len(lines) and j - i < 8:
+            j += 1
+            sig += " " + lines[j]
+        out.append((i, m.group(1), sig.split("{")[0]))
+    return out
+
+
+def doc_names_refusal(lines, idx):
+    for j in range(idx - 1, max(-1, idx - 12), -1):
+        text = lines[j].strip()
+        if not (text.startswith("///") or text.startswith("//") or text.startswith("*")):
+            break
+        if REFUSAL_DOC.search(text):
+            return True
+    return False
+
+
+def surfaces_refusal(text):
+    return bool(SURFACES.search(text))
+
+
+def mine_documented_refusals(root, label, pool, mined, seen, files, added, per_file):
+    """Class 2: a refusal the doc names, where no call site consumes it."""
+    stats = {"found": 0, "killed": 0}
+    doc_added = {}
+    for rel in files:
+        lab = lab_for(rel)
+        have = sum(1 for r in pool if r["lab"] == lab and r["state"] == "candidate"
+                   and (r.get("miner") or "") == "documented")
+        if have + doc_added.get(lab, 0) >= max(4, target_for(lab) // 2):
+            continue
+        try:
+            lines = open(os.path.join(root, rel), encoding="utf-8").read().split("\n")
+        except (OSError, UnicodeDecodeError):
+            continue
+        for idx, name, sig in declarations(lines):
+            if "?" not in sig.split("->")[-1] and "throws" not in sig:
+                continue
+            if not doc_names_refusal(lines, idx):
+                continue
+            key = (rel, sha1_text("decl:" + name + ":" + sig.strip()))
+            if key in seen:
+                continue
+            callers = []
+            for other in files:
+                otext = file_text(root, other)
+                for m in re.finditer(r"\b" + re.escape(name) + r"\s*\(", otext):
+                    line_no = otext.count("\n", 0, m.start()) + 1
+                    if other == rel and line_no - 1 == idx:
+                        continue
+                    olines = otext.split("\n")
+                    window = "\n".join(olines[max(0, line_no - 3):line_no + 2])
+                    same_line = olines[line_no - 1] if line_no - 1 < len(olines) else ""
+                    propagated = bool(re.match(r"\s*return\b", same_line))
+                    callers.append((other, line_no, surfaces_refusal(window) or propagated))
+            seen.add(key)
+            if not callers:
+                mined.append({"file": rel, "line_sha1": key[1], "line_no": str(idx + 1),
+                              "card": "", "state": "rejected",
+                              "note": f"documented refusal {name}: no call site at all"})
+                stats["killed"] += 1
+                continue
+            surfacing = [(f, n) for f, n, ok in callers if ok]
+            if surfacing:
+                f, n = surfacing[0]
+                mined.append({"file": rel, "line_sha1": key[1], "line_no": str(idx + 1),
+                              "card": "", "state": "rejected",
+                              "note": f"documented refusal {name}: a caller surfaces it at {f}:{n}"})
+                stats["killed"] += 1
+                continue
+            if per_file.get(rel, 0) >= 2:
+                continue
+            card = next_candidate_id(pool, lab)
+            pool.append({
+                "card": card, "lab": lab, "state": "candidate", "file": rel,
+                "line_no": str(idx + 1), "line_sha1": key[1], "pattern": "documented-refusal",
+                "base_sha256": sha256_file(os.path.join(root, rel)), "post_sha256": "",
+                "packet": "", "product_ref": label, "updated": stamp(),
+                "note": (f"{name}() names a refusal in its doc and none of its "
+                         f"{len(callers)} call site(s) surfaces it"),
+                "consumers": str(len(callers)), "miner": "documented",
+            })
+            mined.append({"file": rel, "line_sha1": key[1], "line_no": str(idx + 1),
+                          "card": card, "state": "candidate", "note": "documented-refusal"})
+            added[lab] += 1
+            doc_added[lab] = doc_added.get(lab, 0) + 1
+            per_file[rel] = per_file.get(rel, 0) + 1
+            stats["found"] += 1
+    return stats
 
 
 def next_candidate_id(pool, lab):
@@ -541,6 +652,17 @@ def build_packet(card, lab, spec, root, packet_dir, test_paths, patched_paths):
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         shutil.copy2(tp, dst)
         rows.append((os.path.relpath(dst, files_dir), "test"))
+    # A platform framework is a named requirement, not a refusal: the packet states which one it
+    # needs and the lab states whether its seat can build it.
+    platform = set()
+    for dirpath, _, filenames in os.walk(files_dir):
+        for fn in filenames:
+            if fn.endswith(".swift"):
+                for m in re.finditer(r"^\s*import\s+([A-Za-z0-9_]+)",
+                                     open(os.path.join(dirpath, fn), encoding="utf-8").read(), re.M):
+                    if m.group(1) in PLATFORM_MODULES:
+                        platform.add(m.group(1))
+    platform = sorted(platform)
     # every import in the packet must resolve to a declared target or a system module
     bad = []
     for dirpath, _, filenames in os.walk(files_dir):
@@ -552,6 +674,8 @@ def build_packet(card, lab, spec, root, packet_dir, test_paths, patched_paths):
                 name = m.group(1)
                 if name in declared or name in SYSTEM_MODULES or name.split(".")[0] in SYSTEM_MODULES:
                     continue
+                if name in PLATFORM_MODULES:
+                    continue          # named in TASK.md as the lab's platform requirement
                 bad.append(f"{os.path.relpath(p, files_dir)} imports {name}")
     if bad:
         return False, "external dependency: " + "; ".join(sorted(set(bad))), rows
@@ -927,6 +1051,9 @@ def cut(args):
         body = [f"# {card} - {spec.get('title', '')}", "",
                 f"Cut by docs/feed/feed.py at {stamp()}. Lab {row['lab']}. Base {label}.",
                 f"Gap: {row['file']}:{row['line_no']} - {row['note']}",
+                ("Platform: " + ", ".join(platform) + " - this packet's module needs it; a Linux "
+                 "seat cannot build it and must say so rather than measure a partial build"
+                 if platform else "Platform: none beyond Foundation"),
                 f"Consumer: {row.get('consumers') or 'unmeasured'} call site(s) of the symbol "
                 f"in the product tree this round read ({label})", "",
                 "## Acceptance", ""]
@@ -1330,6 +1457,10 @@ def measure(args):
     write_tsv(ROUNDS, ROUND_COLS, rounds)
     line = " | ".join(fmt_lab(lab, stats[lab]) for lab in LABS)
     print(f"MEASURE round {rnd} ({label}): {line}")
+    for miner in ("value", "documented", ""):
+        cand = sum(1 for r in pool if (r.get("miner") or "") == miner and r["state"] == "candidate")
+        cutn = sum(1 for r in pool if (r.get("miner") or "") == miner and r["state"] in ("cut", "applied"))
+        print(f"POOL miner={miner or 'unlabelled'}: {cand} candidate(s), {cutn} card(s)")
     return rnd, stats
 
 
