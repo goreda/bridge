@@ -54,6 +54,11 @@ ANSWERS = os.path.join(FEED, "answers")
 POOL_COLS = ["card", "lab", "state", "file", "line_no", "line_sha1", "pattern",
              "base_sha256", "post_sha256", "packet", "product_ref", "updated", "note",
              "consumers"]
+CAPACITY = os.path.join(FEED, "capacity.tsv")
+CAPACITY_COLS = ["lab", "target", "source", "stated_max", "stated_hours", "stated_at",
+                 "words", "derived_max", "derived_note", "updated"]
+INBOX = {"1ns": "INBOX-1NS.md", "in2": "INBOX-IN2TINCT.md"}
+DEFAULT_TARGET = 20                     # until a lab states a number, supply well above what it runs
 PLACED = os.path.join(FEED, "placed.tsv")
 PLACED_COLS = ["card", "lab", "packet", "cut_ts", "post_sha256"]
 MINED_COLS = ["file", "line_sha1", "line_no", "card", "state", "note"]
@@ -110,7 +115,6 @@ SWIFT_STDLIB_TYPES = {
 }
 
 POOL_FLOOR = {"1ns": 8, "in2": 8}       # below this a lab's pool is a stall
-POOL_TARGET = {"1ns": 20, "in2": 20}     # full capacity: the open-card ceiling per lab
 MINE_CAP = 8                            # new candidates per lab per round
 CUT_GRACE_MIN = 15                      # a candidate with no packet after one round is a stall
 CLAIM_GRACE_MIN = 15                    # placed, unclaimed after one round: stall
@@ -355,7 +359,7 @@ def mine(args):
     files = source_files(root)
     for rel in files:
         lab = lab_for(rel)
-        if by_lab.get(lab, 0) + added[lab] >= POOL_TARGET[lab]:
+        if by_lab.get(lab, 0) + added[lab] >= target_for(lab):
             continue
         if per_file.get(rel, 0) >= 2:
             continue
@@ -376,7 +380,7 @@ def mine(args):
             for name, rx, hidden in SEAMS:
                 if not rx.search(s):
                     continue
-                if by_lab.get(lab, 0) + added[lab] >= POOL_TARGET[lab]:
+                if by_lab.get(lab, 0) + added[lab] >= target_for(lab):
                     stop = True
                     break
                 sym = enclosing_symbol(lines, i - 2)
@@ -479,6 +483,8 @@ def build_packet(card, lab, spec, root, packet_dir, test_paths, patched_paths):
         declared[mod] = targets[mod]["path"]
         for rel in source_files(root):
             if rel.startswith(targets[mod]["path"].rstrip("/") + "/"):
+                if rel in patched_paths:
+                    continue  # the patched bytes win over the module's base copy
                 dst = os.path.join(files_dir, rel)
                 os.makedirs(os.path.dirname(dst), exist_ok=True)
                 shutil.copy2(os.path.join(root, rel), dst)
@@ -534,6 +540,168 @@ def build_packet(card, lab, spec, root, packet_dir, test_paths, patched_paths):
                      'set -e\ncd "$(dirname "$0")/files"\nexec swift run run\n')
     os.chmod(os.path.join(packet_dir, "run.sh"), 0o755)
     return True, "packet built: modules " + ", ".join(sorted(declared)), rows
+
+
+def target_for(lab):
+    for r in read_tsv(CAPACITY, CAPACITY_COLS):
+        if r["lab"] == lab and r["target"]:
+            try:
+                return int(r["target"])
+            except ValueError:
+                continue
+    return DEFAULT_TARGET
+
+
+def parse_stated(lab):
+    """A lab's own number: `capacity: <n> cards` and `<h> hours per card`, anywhere it writes."""
+    texts = []
+    name = INBOX.get(lab)
+    if name and os.path.isfile(os.path.join(ROOT, name)):
+        texts.append(open(os.path.join(ROOT, name), encoding="utf-8").read())
+    for _, rid, d, _ in return_dirs():
+        if (lab == "1ns" and rid.startswith("1ns")) or (lab == "in2" and rid.startswith("in2")):
+            texts.append(dir_text(d))
+    for text in texts:
+        m = re.search(r"capacity:\s*(\d+)\s*cards?", text, re.I)
+        if not m:
+            continue
+        h = re.search(r"(\d+(?:\.\d+)?)\s*hours?\s*per\s*card", text, re.I)
+        line = next((ln.strip() for ln in text.split("\n") if "capacity:" in ln.lower()), "")
+        return int(m.group(1)), (float(h.group(1)) if h else None), line[:200]
+    return None, None, ""
+
+
+def derive(lab):
+    """Behaviour when no number is stated: the most cards this lab has had pulled at once.
+
+    The croupier's ledger is the only record of a card being taken: `pulled_at` opens the interval,
+    `deleted_at` closes it, and an empty `deleted_at` is still open. The maximum overlap of those
+    intervals is the most work the lab has carried in parallel, measured rather than guessed.
+    """
+    path = os.path.join(ROOT, "docs", "CROUPIER.tsv")
+    if not os.path.exists(path):
+        return 0, "no croupier ledger"
+    returns = read_tsv(RETURNS, RETURN_COLS)
+    spans = {}
+    for line in open(path, encoding="utf-8").read().split("\n")[1:]:
+        cells = line.split("\t")
+        if len(cells) < 5:
+            continue
+        card, pulled, deleted = cells[2], cells[3], cells[4]
+        if not pulled:
+            continue
+        if not (card.startswith("1ns") if lab == "1ns" else card.startswith("in2")):
+            continue
+        start = parse_ts(pulled)
+        end = parse_ts(deleted) if deleted else None
+        if start is None:
+            continue
+        if end is None:
+            # No deletion is written for most rows. A slot stops being occupied when the card
+            # returns, and in any case three days after the pull: a card that has not come back
+            # in three days is not what the lab is carrying today.
+            ret = next((parse_ts(r["ts"]) for r in returns if r["card"] == card), None)
+            end = ret if ret is not None and ret > start else start + timedelta(hours=72)
+        prev = spans.get(card)
+        if prev is None or start < prev[0]:
+            spans[card] = [start, end]
+        elif end is None or (prev[1] is not None and end > prev[1]):
+            spans[card][1] = end
+    # Only the recent rounds count: a mass pull from weeks ago is history, not capacity today.
+    horizon = now() - timedelta(days=7)
+    events = []
+    recent = 0
+    for start, end in spans.values():
+        if start < horizon:
+            continue
+        recent += 1
+        events.append((start, 1))
+        if end is not None:
+            events.append((end, -1))
+    events.sort()
+    best = cur = 0
+    for _, delta in events:
+        cur += delta
+        best = max(best, cur)
+    return best, (f"max overlap of {recent} cards pulled in the last 7 days in docs/CROUPIER.tsv "
+                  f"(an interval closes at the return, else 72 h after the pull)")
+
+
+def parse_ts(text):
+    for fmt in ("%Y-%m-%dT%H:%M:%S%z", "%Y-%m-%dT%H:%M:%S"):
+        try:
+            return datetime.strptime(text, fmt)
+        except ValueError:
+            continue
+    return None
+
+
+def capacity(args):
+    rounds = read_tsv(ROUNDS, ROUND_COLS)
+    rows = read_tsv(CAPACITY, CAPACITY_COLS)
+    by_lab = {r["lab"]: r for r in rows}
+    out = []
+    for lab in LABS:
+        stated_max, stated_hours, words = parse_stated(lab)
+        derived, derived_note = derive(lab)
+        prev = by_lab.get(lab, {})
+        if stated_max:
+            target, source = stated_max, "stated"
+        elif derived > 0:
+            target, source = derived, "derived"
+        else:
+            target, source = DEFAULT_TARGET, "probe"
+        row = {
+            "lab": lab, "target": str(target), "source": source,
+            "stated_max": str(stated_max or ""), "stated_hours": str(stated_hours or ""),
+            "stated_at": (stamp() if stated_max and prev.get("stated_max") != str(stated_max)
+                          else prev.get("stated_at", "")),
+            "words": words or prev.get("words", ""),
+            "derived_max": str(derived), "derived_note": derived_note,
+            "updated": stamp(),
+        }
+        out.append(row)
+    write_tsv(CAPACITY, CAPACITY_COLS, out)
+    print("CAPACITY: " + " | ".join(f"{r['lab']} target={r['target']} source={r['source']} "
+                                    f"stated={r['stated_max'] or '-'} derived={r['derived_max']}"
+                                    for r in out))
+    return 0
+
+
+ASK = """
+## {when} - capacity probe: one number, and how long a card takes
+
+The owner's order tonight: the feed runs at the capacity you actually have, and only you can state it. So this is a
+direct question with two answers, and the answer goes in this file or in your next return's `RETURN.md`:
+
+    capacity: <max cards you can run in parallel> cards, <hours per card of this shape>
+    waiting on: <id> since <time>          (or: engel yok)
+
+A card of this shape is one module change plus its acceptance test, the packet self-contained (the module and its
+imports inside it, `sh run.sh` the whole build path), one row end to end. If you do not state a number, the feed
+derives one from behaviour - the most cards you have had in flight at once - and marks it derived rather than
+stated. Until either exists it supplies well above what you are running now, so that the answer is about your
+ceiling and not about politeness.
+"""
+
+
+def ask(args):
+    wrote = []
+    for lab in LABS:
+        name = INBOX.get(lab)
+        if not name:
+            continue
+        path = os.path.join(ROOT, name)
+        if not os.path.isfile(path):
+            continue
+        text = open(path, encoding="utf-8").read()
+        if "capacity probe" in text:
+            continue
+        block = ASK.format(when=now().strftime("%Y-%m-%d %H:%M +03"))
+        write_if_changed(path, text.rstrip("\n") + "\n" + block)
+        wrote.append(name)
+    print("ASK: " + (", ".join(wrote) if wrote else "already asked in both inboxes"))
+    return 0
 
 
 def propose(args):
@@ -599,6 +767,37 @@ def propose(args):
                          "Then run `python3 docs/feed/feed.py cut`.\n")
         made.append(card)
     print(f"PROPOSE {label}: {len(made)} spec(s) written" + (": " + ", ".join(made) if made else ""))
+    return 0
+
+
+def reject(args):
+    """Kill a candidate with a written reason. It is never proposed again."""
+    reason = (args.reason or "").strip()
+    if not reason:
+        print("REJECT refused: a kill without a reason is not a kill")
+        return 1
+    pool = read_tsv(POOL, POOL_COLS)
+    mined = read_tsv(MINED, MINED_COLS)
+    hit = False
+    for r in pool:
+        if r["card"] == args.card:
+            r["state"] = "rejected"
+            r["note"] = "rejected: " + reason
+            r["updated"] = stamp()
+            hit = True
+    for m in mined:
+        if m["card"] == args.card:
+            m["state"] = "rejected"
+            m["note"] = reason
+    if not hit:
+        print(f"REJECT {args.card}: no pool row")
+        return 1
+    spec = os.path.join(SPECS, args.card)
+    if os.path.isdir(spec):
+        shutil.rmtree(spec)
+    write_tsv(POOL, POOL_COLS, pool)
+    write_tsv(MINED, MINED_COLS, mined)
+    print(f"REJECT {args.card}: {reason}")
     return 0
 
 
@@ -1080,6 +1279,7 @@ def stalls(args, stats, round_no, label):
 def round_(args):
     root, label, sha = product_tree(args.product)
     print(f"FEED round at {stamp()} on {label}")
+    capacity(args)
     mine(args)
     cut(args)
     intake(args)
@@ -1118,9 +1318,13 @@ def main(argv):
     ap = argparse.ArgumentParser(description="automatic lab feed")
     ap.add_argument("--product", help="product tree (gorav checkout or snapshot)")
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name in ("mine", "cut", "intake", "measure", "round", "status", "propose"):
+    for name in ("mine", "cut", "intake", "measure", "round", "status", "propose",
+                 "capacity", "ask"):
         p = sub.add_parser(name)
         p.add_argument("--product", help="product tree (gorav checkout or snapshot)")
+    rj = sub.add_parser("reject")
+    rj.add_argument("card")
+    rj.add_argument("--reason", required=True)
     pp = sub.add_parser("propose")
     pp.add_argument("--card", default="")
     pp.add_argument("--product", help="product tree")
@@ -1135,6 +1339,12 @@ def main(argv):
         return cut(args)
     if args.cmd == "propose":
         return propose(args)
+    if args.cmd == "reject":
+        return reject(args)
+    if args.cmd == "capacity":
+        return capacity(args)
+    if args.cmd == "ask":
+        return ask(args)
     if args.cmd == "recut":
         return recut(args)
     if args.cmd == "intake":

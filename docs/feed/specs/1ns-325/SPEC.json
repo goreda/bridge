@@ -1,0 +1,21 @@
+{
+  "card": "1ns-325",
+  "lab": "1ns",
+  "title": "a refused cue sample names why instead of answering nil for four different reasons",
+  "files": ["Sources/GorAVSubtitles/SubtitleCueDelivery.swift"],
+  "tests": ["SAMPLEREFUSAL-tests.swift"],
+  "include_modules": ["GorAVSubtitles"],
+  "module": "GorAVSubtitles",
+  "acceptance": [
+    "sample answers nil for four different refusals (closed, foreign session, stale generation, non-finite film time) and lastRefusal names which one",
+    "a valid call with no cue due returns nil and leaves lastRefusal nil: nothing to show is not a refusal",
+    "the refusal carries both values where two are involved (session, generation)",
+    "close stays terminal and a sample after it is named .closed",
+    "the returned batch, its sequence, the generation fence and the cue output are unchanged"
+  ],
+  "expect": "the test prints ALL_CHECKS_PASS n=9",
+  "gap": "a refused sample answers nil for four different reasons: closed, foreign session, stale generation, non-finite film time",
+  "base_ref": "snapshot:gorav-4b651d8d-modules@4b651d8d",
+  "base_sha256": "8f8d3906f5affce5fbdff864be0ad8f6b54fc8de58e5d72363645b5687e2e779",
+  "consumer_call_sites": "13"
+}
