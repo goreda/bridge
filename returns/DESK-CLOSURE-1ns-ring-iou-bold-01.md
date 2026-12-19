@@ -42,3 +42,14 @@ desk's page.
 
 `1ns-ring-iou-bold-01` is closed as returned. The 1ns lane has nothing running and nothing queued, and that stays
 the correct state until a card it can answer exists.
+
+## Filing: the return is private, so nothing of it is filed here
+
+The return is marked private by the 1ns side and there is no public post of it. `goreda/bridge` is public, so the
+18-row TSV and the message body are not filed to this repository, and this closure does not carry them: the
+paragraph above says what the message holds, not what the desk publishes. The desk holds no scope that would let it
+move that material to a public audience, and it does not invent one.
+
+What the record therefore is: the return arrived at 17:23:43 as `peermsg-5MEJT8DF5ZQ4CXKZ2M03682T1N`, with an
+18-row TSV, and the measurement is unchanged. The bytes stay where they were sent. Anyone who needs them asks i2i
+for that message id rather than expecting a copy here.

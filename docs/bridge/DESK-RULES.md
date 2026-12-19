@@ -1081,3 +1081,6 @@ verified and acknowledged. The return was two hours and thirteen minutes old whe
    this is where the record is.
 3. **A repeat sent because the desk looked in the wrong place is a desk error.** It is recorded as one, named with
    the message id of the return that was there all along, and it is not counted against the lab.
+4. **A return marked private is not filed to the public bridge.** The closure names the peer id and says what the
+   message holds; the bytes stay where they were sent, and no byte copy is requested or published. `goreda/bridge`
+   is public, so filing the body would move it to an audience its sender did not choose.
