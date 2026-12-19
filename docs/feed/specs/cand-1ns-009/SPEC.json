@@ -1,0 +1,22 @@
+{
+  "card": "cand-1ns-009",
+  "lab": "1ns",
+  "title": "TODO: one line, what the product does wrong at Sources/GorAVSubtitles/SubtitlePlan.swift:267",
+  "files": [
+    "Sources/GorAVSubtitles/SubtitlePlan.swift"
+  ],
+  "tests": [
+    "ACCEPTANCE-tests.swift"
+  ],
+  "include_modules": [],
+  "module": "GorAVSubtitles",
+  "acceptance": [
+    "TODO: the refusal or answer this card makes explicit",
+    "TODO: the behaviour that must not change"
+  ],
+  "expect": "the test prints ALL_CHECKS_PASS n=<count> with count > 0",
+  "gap": "absence is indistinguishable from failure: guard case .policy(let p) = SubtitleOverridePolicy.parse(configuredValue: configuredValue) else { return nil }",
+  "base_ref": "snapshot:gorav-4b651d8d-modules@4b651d8d",
+  "base_sha256": "3842a55857391b1ae9b9604052fc7d317e77e2dc597a81432843e825ed4fa0af",
+  "consumer_call_sites": "0"
+}

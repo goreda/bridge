@@ -1,0 +1,4 @@
+path	bytes	sha256	role
+Package.swift	361	aca799f6d164b78311a3f17f40240ceed4202f0e85f9a7e9d188e2ea1d5e9d33	build
+Sources/GorAVCore/DecoderInventory.swift	7851	cb984391fd568cac33ac778b70f8c29e2fc1ddf1d3b791dc484476691176c8c4	patched
+Sources/run/MARKOUTCOME-tests.swift	1795	7a0dcffec05ecf3e79a5c0d08f0c5b8876f880cae8087db50b5413549fa41125	test

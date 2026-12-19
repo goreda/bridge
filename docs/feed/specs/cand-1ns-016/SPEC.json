@@ -1,0 +1,22 @@
+{
+  "card": "cand-1ns-016",
+  "lab": "1ns",
+  "title": "TODO: one line, what the product does wrong at Sources/GorAVSubtitles/SubtitleAutoLoad.swift:36",
+  "files": [
+    "Sources/GorAVSubtitles/SubtitleAutoLoad.swift"
+  ],
+  "tests": [
+    "ACCEPTANCE-tests.swift"
+  ],
+  "include_modules": [],
+  "module": "GorAVSubtitles",
+  "acceptance": [
+    "TODO: the refusal or answer this card makes explicit",
+    "TODO: the behaviour that must not change"
+  ],
+  "expect": "the test prints ALL_CHECKS_PASS n=<count> with count > 0",
+  "gap": "a thrown failure is discarded: guard let entries = try? FileManager.default.contentsOfDirectory(atPath: listDir) else { return [] } [in listDir]",
+  "base_ref": "snapshot:gorav-4b651d8d-modules@4b651d8d",
+  "base_sha256": "5a99db1d1d1ca5aeb75641f184c1389874b4b0d2ac558744ca63b1849de303e8",
+  "consumer_call_sites": "0"
+}

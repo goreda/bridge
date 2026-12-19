@@ -1,0 +1,21 @@
+{
+  "card": "in2-229",
+  "lab": "in2",
+  "title": "a lifecycle mark answers what it did instead of silently doing nothing",
+  "files": [
+    "Sources/GorAVCore/DecoderInventory.swift"
+  ],
+  "tests": [
+    "MARKOUTCOME-tests.swift"
+  ],
+  "include_modules": [],
+  "acceptance": [
+    "mark(_:_:) returns MarkOutcome: applied(previous:), unknownIdentity, invalidatedSession",
+    "a mark on an identity the inventory does not hold is named, not dropped",
+    "a mark on an invalidated session is named, not dropped",
+    "the previous lifecycle is carried on the applied case",
+    "existing callers are unaffected: the result is @discardableResult",
+    "register, snapshot, deregister, invalidateSession and every counter are unchanged"
+  ],
+  "expect": "the test prints ALL_CHECKS_PASS n=9"
+}

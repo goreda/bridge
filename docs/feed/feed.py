@@ -1,0 +1,1153 @@
+#!/usr/bin/env python3
+"""feed.py - the automatic lab feed: mine, cut, intake, measure, stalls.
+
+One command per cycle, from the bridge repository root:
+
+    python3 docs/feed/feed.py round
+
+Parts, and the file each one owns (all under docs/feed/):
+
+    mine      product source      -> pool.tsv (standing candidates), mined.tsv (every line ever judged)
+    cut       spec or a re-cut    -> packets/dia-<ts>/<card>/ (a self-building packet), pool state
+    intake    returns/            -> returns.tsv, answers/<card>.md (applied, or a written reason)
+    measure   CROUPIER/DISPATCH   -> rounds.tsv (placed, claimed, returned, applied per lab)
+    stalls    every link above    -> STALLS.md, exit 1 when any link is stalled
+
+Rules this program keeps, because the desk's record keeps them:
+
+  * A candidate is a line in the product, recorded with its file and its line hash, so a line
+    that was judged once is never judged again.  A line whose fix is in the product is
+    `applied`, not a candidate.
+  * A card is cut only with a real product gap and a named acceptance test.  The cutter refuses
+    a spec without a test; it never invents one.
+  * A packet is self-building or it is not a packet: every module the card's files import is
+    either inside the packet or named as an external dependency and refused.
+  * Nothing here says a run passed.  Without a Swift toolchain a packet is NOT_RUN and says so.
+  * Counts come from files that were read whole, and every count says what it counted.
+
+Product source: --product DIR, else $FEED_PRODUCT, else /home/sandbox/work/gorav, else the
+newest snapshots/main-bytes/gorav-*-modules tree in this repository.  The label of the tree
+used is written into every row it produces.
+"""
+
+import argparse
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+from datetime import datetime, timedelta, timezone
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+FEED = os.path.join(ROOT, "docs", "feed")
+
+POOL = os.path.join(FEED, "pool.tsv")
+MINED = os.path.join(FEED, "mined.tsv")
+RETURNS = os.path.join(FEED, "returns.tsv")
+ROUNDS = os.path.join(FEED, "rounds.tsv")
+STALLS = os.path.join(FEED, "STALLS.md")
+SPECS = os.path.join(FEED, "specs")
+ANSWERS = os.path.join(FEED, "answers")
+
+POOL_COLS = ["card", "lab", "state", "file", "line_no", "line_sha1", "pattern",
+             "base_sha256", "post_sha256", "packet", "product_ref", "updated", "note",
+             "consumers"]
+PLACED = os.path.join(FEED, "placed.tsv")
+PLACED_COLS = ["card", "lab", "packet", "cut_ts", "post_sha256"]
+MINED_COLS = ["file", "line_sha1", "line_no", "card", "state", "note"]
+RETURN_COLS = ["card", "lab", "return_id", "dir", "state", "evidence", "note", "ts"]
+ROUND_COLS = ["round", "ts", "lab", "pool", "placed", "claimed", "returned", "applied",
+              "stalls", "product_ref"]
+
+LABS = ("1ns", "in2")
+
+# Lane routing: which lab owns which product tree.  A path matches the first prefix that fits.
+LANE_PREFIX = [
+    ("1ns", "Sources/GorAVSubtitles"),
+    ("in2", "Sources/GorAVPlaybackCore"),
+    ("in2", "Sources/GorAVNativeProbeKit"),
+    ("in2", "Sources/GorAVMetalPresenter"),
+    ("in2", "Sources/GorAVCore"),
+    ("in2", "Sources/GorAVEmbeddedShell"),
+]
+
+# The seam classes the desk already works in: a failure that arrives as a plausible value.
+SEAMS = [
+    ("nullable-default", re.compile(r"\?\?\s*[0-9\"\[]"),
+     "a missing value becomes a plausible default"),
+    ("success-on-noop", re.compile(r"else\s*\{\s*return\s+true\s*\}"),
+     "a call that did not run answers success"),
+    ("refusal-no-reason", re.compile(r"else\s*\{\s*return\s+false\s*\}"),
+     "a refusal is answered without a reason"),
+    ("discarded-throw", re.compile(r"\btry\?"),
+     "a thrown failure is discarded"),
+    ("silent-catch", re.compile(r"\bcatch\s*\{"),
+     "a caught failure is dropped"),
+    ("nil-for-failure", re.compile(r"guard\b.*\belse\s*\{\s*return\s+nil"),
+     "absence is indistinguishable from failure"),
+    ("empty-for-failure", re.compile(r"else\s*\{\s*return\s+(0|\[\]|\"\"|\.init\(\))\s*\}"),
+     "an empty value stands in for a failure"),
+]
+
+SYSTEM_MODULES = {
+    "Foundation", "Dispatch", "os", "Darwin", "Glibc", "CoreFoundation", "Swift",
+    "CoreGraphics", "CoreMedia", "CoreVideo", "AVFoundation", "AppKit", "Metal",
+    "MetalKit", "QuartzCore", "VideoToolbox", "AudioToolbox", "CoreAudio",
+    "Accelerate", "simd", "Observation", "Combine", "os.log",
+}
+
+SWIFT_STDLIB_TYPES = {
+    "String", "Int", "Int8", "Int16", "Int32", "Int64", "UInt", "UInt8", "UInt16",
+    "UInt32", "UInt64", "Bool", "Double", "Float", "Character", "Substring", "Array",
+    "Set", "Dictionary", "Optional", "Result", "Error", "Range", "ClosedRange",
+    "Hashable", "Equatable", "Comparable", "Sendable", "Codable", "Decodable",
+    "Encodable", "CaseIterable", "CustomStringConvertible", "ExpressibleByStringLiteral",
+    "ExpressibleByIntegerLiteral", "Sequence", "Collection", "IteratorProtocol",
+    "AnyObject", "Any", "Void", "Never", "Self", "Type", "Mirror", "Task", "Actor",
+    "MainActor", "Duration", "ContinuousClock", "SuspendingClock", "Clock", "Instant",
+}
+
+POOL_FLOOR = {"1ns": 8, "in2": 8}       # below this a lab's pool is a stall
+POOL_TARGET = {"1ns": 20, "in2": 20}     # full capacity: the open-card ceiling per lab
+MINE_CAP = 8                            # new candidates per lab per round
+CUT_GRACE_MIN = 15                      # a candidate with no packet after one round is a stall
+CLAIM_GRACE_MIN = 15                    # placed, unclaimed after one round: stall
+RETURN_WINDOW_H = 6                     # placed, no return in six hours: stall
+INTAKE_WINDOW_MIN = 30                  # a return unapplied/unanswered in 30 min: stall
+STALL_WINDOW_H = 24                     # only cards placed inside this window are live stalls
+STALL_PRINT_CAP = 40                    # printed lines; the total is always stated
+
+
+# ----------------------------------------------------------------------------- helpers
+
+def now():
+    return datetime.now().astimezone()
+
+
+def stamp(dt=None):
+    return (dt or now()).strftime("%Y-%m-%dT%H:%M:%S%z")
+
+
+def sha256_file(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 16), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def sha1_text(text):
+    return hashlib.sha1(text.encode("utf-8")).hexdigest()
+
+
+def read_tsv(path, cols):
+    if not os.path.exists(path):
+        return []
+    rows = []
+    with open(path, encoding="utf-8") as f:
+        lines = f.read().split("\n")
+    if not lines or not lines[0].strip():
+        return []
+    header = lines[0].split("\t")
+    for line in lines[1:]:
+        if not line.strip():
+            continue
+        cells = line.split("\t")
+        cells += [""] * (len(header) - len(cells))
+        rows.append(dict(zip(header, cells)))
+    return rows
+
+
+def write_tsv(path, cols, rows):
+    body = ["\t".join(cols)]
+    for r in rows:
+        body.append("\t".join(str(r.get(c, "")).replace("\t", " ").replace("\n", " ")
+                              for c in cols))
+    text = "\n".join(body) + "\n"
+    return write_if_changed(path, text)
+
+
+def write_if_changed(path, text):
+    old = None
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            old = f.read()
+    if old == text:
+        return False
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(text)
+    return True
+
+
+def run(cmd, cwd=None, timeout=120):
+    try:
+        p = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout)
+        return p.returncode, p.stdout, p.stderr
+    except Exception as e:  # noqa: BLE001 - a missing binary is a fact to record
+        return 127, "", str(e)
+
+
+# ----------------------------------------------------------------------------- product tree
+
+def product_tree(explicit=None):
+    """Return (root, label, sha) for the product source the round reads."""
+    for cand in [explicit, os.environ.get("FEED_PRODUCT"), "/home/sandbox/work/gorav"]:
+        if cand and os.path.isdir(os.path.join(cand, "Sources")):
+            cand = os.path.abspath(cand)
+            # A snapshot lives inside this repository; its sha is the one it names, never the
+            # bridge commit that happens to contain it.
+            if cand.startswith(os.path.join(ROOT, "snapshots")):
+                sha = "unknown"
+                ms = os.path.join(cand, "MAIN-SHA.txt")
+                if os.path.isfile(ms):
+                    m = re.search(r"\bshort:\s*([0-9a-f]{8,12})", open(ms, encoding="utf-8").read())
+                    if m:
+                        sha = m.group(1)
+                return cand, f"snapshot:{os.path.basename(cand)}@{sha}", sha
+            rc, out, _ = run(["git", "-C", cand, "rev-parse", "HEAD"])
+            sha = out.strip()[:12] if rc == 0 else "unknown"
+            rc2, out2, _ = run(["git", "-C", cand, "rev-parse", "--abbrev-ref", "HEAD"])
+            branch = out2.strip() if rc2 == 0 else "?"
+            return cand, f"gorav@{branch}:{sha}", sha
+    base = os.path.join(ROOT, "snapshots", "main-bytes")
+    snaps = []
+    if os.path.isdir(base):
+        for name in os.listdir(base):
+            p = os.path.join(base, name)
+            if name.startswith("gorav-") and os.path.isdir(os.path.join(p, "Sources")):
+                snaps.append((os.path.getmtime(p), p, name))
+    if not snaps:
+        return None, "no product tree", "unknown"
+    snaps.sort()
+    _, path, name = snaps[-1]
+    sha = name.split("-")[1] if "-" in name else "unknown"
+    return path, f"snapshot:{name}", sha
+
+
+def source_files(root):
+    out = []
+    src = os.path.join(root, "Sources")
+    for dirpath, dirnames, filenames in os.walk(src):
+        dirnames[:] = [d for d in dirnames if d != "Tests"]
+        for fn in filenames:
+            if fn.endswith(".swift"):
+                out.append(os.path.relpath(os.path.join(dirpath, fn), root))
+    return sorted(out)
+
+
+def lab_for(relpath):
+    for lab, prefix in LANE_PREFIX:
+        if relpath.startswith(prefix):
+            return lab
+    return "in2"
+
+
+# ----------------------------------------------------------------------------- mine
+
+def parse_package(root):
+    """Target name -> {path, deps} read from the product's Package.swift."""
+    pkg = os.path.join(root, "Package.swift")
+    if not os.path.exists(pkg):
+        # A byte snapshot carries Sources/ but not the manifest.  The SwiftPM layout is the
+        # evidence then: one module per directory under Sources/.
+        out = {}
+        src = os.path.join(root, "Sources")
+        if os.path.isdir(src):
+            for name in sorted(os.listdir(src)):
+                if os.path.isdir(os.path.join(src, name)):
+                    out[name] = {"path": f"Sources/{name}", "deps": []}
+        return out
+    text = open(pkg, encoding="utf-8").read()
+    targets = {}
+    for m in re.finditer(r"\.(?:executableTarget|target)\(\s*name:\s*\"([^\"]+)\"", text):
+        name = m.group(1)
+        start = m.start()
+        depth = 0
+        end = start
+        for i in range(start, len(text)):
+            if text[i] == "(":
+                depth += 1
+            elif text[i] == ")":
+                depth -= 1
+                if depth == 0:
+                    end = i
+                    break
+        block = text[start:end]
+        pm = re.search(r"path:\s*\"([^\"]+)\"", block)
+        deps = re.findall(r"\"([A-Za-z0-9_.]+)\"", block.split("dependencies:", 1)[1]) \
+            if "dependencies:" in block else []
+        targets[name] = {"path": pm.group(1) if pm else f"Sources/{name}", "deps": deps}
+    return targets
+
+
+def module_of(targets, relpath):
+    best = None
+    for name, info in targets.items():
+        p = info["path"].rstrip("/") + "/"
+        if relpath.startswith(p):
+            if best is None or len(p) > len(targets[best]["path"]):
+                best = name
+    return best
+
+
+
+_TEXT_CACHE = {}
+
+
+def file_text(root, rel):
+    if rel not in _TEXT_CACHE:
+        try:
+            _TEXT_CACHE[rel] = open(os.path.join(root, rel), encoding="utf-8").read()
+        except (OSError, UnicodeDecodeError):
+            _TEXT_CACHE[rel] = ""
+    return _TEXT_CACHE[rel]
+
+
+def enclosing_symbol(lines, idx):
+    """The nearest func/var/let name above a line: what the seam sits inside."""
+    for j in range(idx, max(-1, idx - 200), -1):
+        m = re.search(r"\b(?:func|var|let)\s+([A-Za-z_][A-Za-z0-9_]*)", lines[j])
+        if m:
+            return m.group(1)
+    return ""
+
+
+def consumer_count(root, files, rel, symbol):
+    """Call sites of `symbol` outside its own file: a seam nobody calls is a file."""
+    if not symbol:
+        return 0
+    rx = re.compile(r"\b" + re.escape(symbol) + r"\s*[(:]")
+    n = 0
+    for other in files:
+        if other == rel:
+            continue
+        n += len(rx.findall(file_text(root, other)))
+    return n
+
+
+def mine(args):
+    root, label, sha = product_tree(args.product)
+    if not root:
+        print("MINE: no product tree; nothing mined")
+        return 1
+    targets = parse_package(root)
+    pool = read_tsv(POOL, POOL_COLS)
+    mined = read_tsv(MINED, MINED_COLS)
+    seen = {(r["file"], r["line_sha1"]) for r in mined}
+    by_lab = {lab: 0 for lab in LABS}
+    for r in pool:
+        if r["state"] in ("candidate", "cut"):
+            by_lab[r["lab"]] = by_lab.get(r["lab"], 0) + 1
+    files_all = source_files(root)
+    for r in pool:
+        if r["state"] == "candidate" and not r.get("consumers"):
+            try:
+                lines = open(os.path.join(root, r["file"]), encoding="utf-8").read().split("\n")
+            except OSError:
+                continue
+            sym = enclosing_symbol(lines, int(r["line_no"]) - 2)
+            r["consumers"] = str(consumer_count(root, files_all, r["file"], sym))
+    added = {lab: 0 for lab in LABS}
+    per_file = {}
+    files = source_files(root)
+    for rel in files:
+        lab = lab_for(rel)
+        if by_lab.get(lab, 0) + added[lab] >= POOL_TARGET[lab]:
+            continue
+        if per_file.get(rel, 0) >= 2:
+            continue
+        path = os.path.join(root, rel)
+        try:
+            lines = open(path, encoding="utf-8").read().split("\n")
+        except UnicodeDecodeError:
+            continue
+        fsha = sha256_file(path)
+        for i, line in enumerate(lines, 1):
+            s = line.strip()
+            if not s or s.startswith("//") or s.startswith("*") or s.startswith("/*"):
+                continue
+            lsha = sha1_text(s)
+            if (rel, lsha) in seen:
+                continue
+            stop = False
+            for name, rx, hidden in SEAMS:
+                if not rx.search(s):
+                    continue
+                if by_lab.get(lab, 0) + added[lab] >= POOL_TARGET[lab]:
+                    stop = True
+                    break
+                sym = enclosing_symbol(lines, i - 2)
+                consumers = consumer_count(root, files, rel, sym)
+                card = next_candidate_id(pool, lab)
+                pool.append({
+                    "card": card, "lab": lab, "state": "candidate", "file": rel,
+                    "line_no": str(i), "line_sha1": lsha, "pattern": name,
+                    "base_sha256": fsha, "post_sha256": "", "packet": "",
+                    "product_ref": label, "updated": stamp(),
+                    "note": hidden + ": " + s[:120] + (f" [in {sym}]" if sym else ""),
+                    "consumers": str(consumers),
+                })
+                mined.append({"file": rel, "line_sha1": lsha, "line_no": str(i),
+                              "card": card, "state": "candidate", "note": name})
+                seen.add((rel, lsha))
+                added[lab] += 1
+                per_file[rel] = per_file.get(rel, 0) + 1
+                stop = True
+                break
+            if stop:
+                break
+    write_tsv(POOL, POOL_COLS, pool)
+    write_tsv(MINED, MINED_COLS, mined)
+    print(f"MINE {label}: new candidates 1ns={added['1ns']} in2={added['in2']}; "
+          f"pool 1ns={by_lab['1ns'] + added['1ns']} in2={by_lab['in2'] + added['in2']}")
+    return 0
+
+
+def next_candidate_id(pool, lab):
+    n = 0
+    for r in pool:
+        if r["lab"] != lab:
+            continue
+        m = re.search(r"(\d+)$", r["card"])
+        if m:
+            n = max(n, int(m.group(1)))
+    return f"cand-{lab}-{n + 1:03d}"
+
+
+# ----------------------------------------------------------------------------- cut
+
+def load_specs():
+    """Every spec directory under docs/feed/specs: <card>/SPEC.json."""
+    out = []
+    if not os.path.isdir(SPECS):
+        return out
+    for name in sorted(os.listdir(SPECS)):
+        d = os.path.join(SPECS, name)
+        j = os.path.join(d, "SPEC.json")
+        if os.path.isfile(j):
+            spec = json.load(open(j, encoding="utf-8"))
+            spec["_dir"] = d
+            out.append((name, d, spec))
+    return out
+
+
+def build_packet(card, lab, spec, root, packet_dir, test_paths, patched_paths):
+    """Assemble a self-building packet; return (ok, message, manifest_rows).
+
+    The card's own module is built from the card's files only (the r3 precedent): a module the
+    card does not need drags in platform code the lab cannot build.  A module the card does import
+    is copied whole only when the spec names it in `include_modules`; otherwise the cut is refused
+    with the module's name, which is the honest answer for a packet that would not stand alone.
+    """
+    targets = parse_package(root)
+    own = set()
+    for rel in patched_paths + test_paths:
+        mod = module_of(targets, rel)
+        if mod:
+            own.add(mod)
+    for tp in test_paths:
+        for m in re.finditer(r"^\s*import\s+([A-Za-z0-9_.]+)",
+                             open(tp, encoding="utf-8").read(), re.M):
+            if m.group(1) in targets:
+                own.add(m.group(1))
+    if not own:
+        return False, "no module resolves for the card's files", []
+    files_dir = os.path.join(packet_dir, "files")
+    rows = []
+    declared = {}
+    for mod in sorted(own):
+        declared[mod] = targets[mod]["path"]
+    for rel in patched_paths:
+        dst = os.path.join(files_dir, rel)
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        shutil.copy2(os.path.join(spec["_dir"], "patched", rel), dst)
+        rows.append((rel, "patched"))
+    for rel in spec.get("extra_files", []):
+        src = os.path.join(root, rel)
+        if not os.path.isfile(src):
+            return False, f"extra file not in the product: {rel}", rows
+        dst = os.path.join(files_dir, rel)
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        shutil.copy2(src, dst)
+        rows.append((rel, "base"))
+    for mod in spec.get("include_modules", []):
+        if mod not in targets:
+            return False, f"include_modules names a module the product does not declare: {mod}", rows
+        declared[mod] = targets[mod]["path"]
+        for rel in source_files(root):
+            if rel.startswith(targets[mod]["path"].rstrip("/") + "/"):
+                dst = os.path.join(files_dir, rel)
+                os.makedirs(os.path.dirname(dst), exist_ok=True)
+                shutil.copy2(os.path.join(root, rel), dst)
+                rows.append((rel, "module:" + mod))
+    # tests live in the executable target
+    for tp in test_paths:
+        name = os.path.basename(tp)
+        dst = os.path.join(files_dir, "Sources", "run", name)
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        shutil.copy2(tp, dst)
+        rows.append((os.path.relpath(dst, files_dir), "test"))
+    # every import in the packet must resolve to a declared target or a system module
+    bad = []
+    for dirpath, _, filenames in os.walk(files_dir):
+        for fn in filenames:
+            if not fn.endswith(".swift"):
+                continue
+            p = os.path.join(dirpath, fn)
+            for m in re.finditer(r"^\s*import\s+([A-Za-z0-9_.]+)", open(p, encoding="utf-8").read(), re.M):
+                name = m.group(1)
+                if name in declared or name in SYSTEM_MODULES or name.split(".")[0] in SYSTEM_MODULES:
+                    continue
+                bad.append(f"{os.path.relpath(p, files_dir)} imports {name}")
+    if bad:
+        return False, "external dependency: " + "; ".join(sorted(set(bad))), rows
+    pkg = ['// swift-tools-version:5.9',
+           f'// Self-contained build for {card}: every module target below carries its own sources.',
+           'import PackageDescription',
+           '',
+           'let package = Package(',
+           f'    name: "{card}",',
+           '    targets: [']
+    tdecl = []
+    for mod in sorted(declared):
+        tdecl.append(f'        .target(name: "{mod}", path: "Sources/{mod}")')
+    run_deps = ", ".join(f'"{m}"' for m in sorted(declared))
+    tdecl.append(f'        .executableTarget(name: "run", dependencies: [{run_deps}], path: "Sources/run")')
+    pkg.append(",\n".join(tdecl))
+    pkg.append('    ]')
+    pkg.append(')')
+    write_if_changed(os.path.join(files_dir, "Package.swift"),
+                     "\n".join(pkg) + "\n")
+    rows.append(("Package.swift", "build"))
+    manifest = ["path\tbytes\tsha256\trole"]
+    for rel, role in sorted(rows):
+        p = os.path.join(files_dir, rel)
+        if not os.path.isfile(p):
+            continue
+        manifest.append(f"{rel}\t{os.path.getsize(p)}\t{sha256_file(p)}\t{role}")
+    write_if_changed(os.path.join(packet_dir, "MANIFEST.tsv"), "\n".join(manifest) + "\n")
+    write_if_changed(os.path.join(packet_dir, "run.sh"),
+                     '#!/bin/sh\n# One command: build the packet and run its acceptance test.\n'
+                     'set -e\ncd "$(dirname "$0")/files"\nexec swift run run\n')
+    os.chmod(os.path.join(packet_dir, "run.sh"), 0o755)
+    return True, "packet built: modules " + ", ".join(sorted(declared)), rows
+
+
+def propose(args):
+    """Write a spec skeleton for a candidate: the gap, the base, the module, the consumer count.
+
+    The two things a program must not invent are left empty and named: the patched file (copied
+    from the base, to be edited) and the acceptance test.
+    """
+    root, label, sha = product_tree(args.product)
+    if not root:
+        print("PROPOSE: no product tree")
+        return 1
+    pool = read_tsv(POOL, POOL_COLS)
+    targets = parse_package(root)
+    made = []
+    for row in pool:
+        if row["state"] != "candidate":
+            continue
+        if args.card and row["card"] != args.card:
+            continue
+        card = row["card"]
+        d = os.path.join(SPECS, card)
+        if os.path.isdir(d):
+            continue
+        rel = row["file"]
+        base = os.path.join(root, rel)
+        if not os.path.isfile(base):
+            continue
+        mod = module_of(targets, rel) or ""
+        os.makedirs(os.path.join(d, "patched", os.path.dirname(rel)), exist_ok=True)
+        os.makedirs(os.path.join(d, "tests"), exist_ok=True)
+        shutil.copy2(base, os.path.join(d, "patched", rel))
+        spec = {
+            "card": card,
+            "lab": row["lab"],
+            "title": "TODO: one line, what the product does wrong at " + rel + ":" + row["line_no"],
+            "files": [rel],
+            "tests": ["ACCEPTANCE-tests.swift"],
+            "include_modules": [],
+            "module": mod,
+            "acceptance": [
+                "TODO: the refusal or answer this card makes explicit",
+                "TODO: the behaviour that must not change",
+            ],
+            "expect": "the test prints ALL_CHECKS_PASS n=<count> with count > 0",
+            "gap": row["note"],
+            "base_ref": label,
+            "base_sha256": row["base_sha256"],
+            "consumer_call_sites": row.get("consumers") or "unmeasured",
+        }
+        write_if_changed(os.path.join(d, "SPEC.json"), json.dumps(spec, indent=2) + "\n")
+        write_if_changed(os.path.join(d, "TODO.md"),
+                         f"# {card}\n\n"
+                         f"Gap: {rel}:{row['line_no']}\n\n{row['note']}\n\n"
+                         f"Module: {mod or 'unresolved'}. Base {label}, "
+                         f"sha256 {row['base_sha256']}.\n\n"
+                         "Two edits and this is a card:\n\n"
+                         f"1. Edit `patched/{rel}` in place. The cut refuses a file identical to the base.\n"
+                         "2. Write `tests/ACCEPTANCE-tests.swift`: top-level code in one file, one\n"
+                         "   PASS/FAIL line per check, `ALL_CHECKS_PASS n=<count>` at the end, and\n"
+                         "   exit 1 with `NO_CHECKS_MEASURED` when nothing ran. The test imports the\n"
+                         f"   module by name ({mod or 'see the product manifest'}).\n\n"
+                         "Then run `python3 docs/feed/feed.py cut`.\n")
+        made.append(card)
+    print(f"PROPOSE {label}: {len(made)} spec(s) written" + (": " + ", ".join(made) if made else ""))
+    return 0
+
+
+def swift_available():
+    rc, out, _ = run(["swift", "--version"], timeout=60)
+    return rc == 0, out.strip().split("\n")[0] if rc == 0 else "no Swift toolchain"
+
+
+def cut(args):
+    root, label, sha = product_tree(args.product)
+    if not root:
+        print("CUT: no product tree")
+        return 1
+    pool = read_tsv(POOL, POOL_COLS)
+    mined = read_tsv(MINED, MINED_COLS)
+    specs = load_specs()
+    built = []
+    waiting = []
+    ts = now().strftime("%Y%m%d-%H%M")
+    for card, specdir, spec in specs:
+        cand_id = spec.get("candidate") or card
+        row = next((r for r in pool if r["card"] == cand_id), None)
+        if row is None:
+            print(f"CUT {card}: no pool row ({cand_id}); a spec without a candidate is refused")
+            continue
+        if row["state"] in ("cut", "applied"):
+            continue
+        row["card"] = card
+        rels = spec.get("files") or []
+        patched = [r for r in rels if os.path.isfile(os.path.join(specdir, "patched", r))]
+        tests = [os.path.join(specdir, "tests", t) for t in spec.get("tests", [])]
+        if not tests or not all(os.path.isfile(t) for t in tests):
+            waiting.append(card)
+            continue
+        if not patched:
+            print(f"CUT {card}: refused - the spec carries no patched product file")
+            continue
+        # the candidate's line must still be at the same bytes in this tree
+        cand = os.path.join(root, row["file"])
+        if not os.path.isfile(cand):
+            row["state"] = "stale"
+            row["note"] = f"stale: {row['file']} is not in {label}"
+            continue
+        lines = open(cand, encoding="utf-8").read().split("\n")
+        ln = int(row["line_no"])
+        if ln > len(lines) or sha1_text(lines[ln - 1].strip()) != row["line_sha1"]:
+            row["state"] = "stale"
+            row["note"] = f"stale: line {ln} of {row['file']} changed since mining"
+            continue
+        unchanged = [r for r in patched
+                     if sha256_file(os.path.join(specdir, "patched", r))
+                     == sha256_file(os.path.join(root, r))]
+        if unchanged:
+            print(f"CUT {card}: refused - the patched file is identical to the base: "
+                  f"{', '.join(unchanged)}")
+            continue
+        for tp in tests:
+            if "ALL_CHECKS_PASS" not in open(tp, encoding="utf-8").read():
+                print(f"CUT {card}: refused - the test does not print ALL_CHECKS_PASS: {tp}")
+                break
+        else:
+            pass
+        if any("ALL_CHECKS_PASS" not in open(tp, encoding="utf-8").read() for tp in tests):
+            continue
+        packet_dir = os.path.join(ROOT, "packets", f"dia-{ts}", card)
+        os.makedirs(packet_dir, exist_ok=True)
+        ok, msg, _ = build_packet(card, row["lab"], spec, root, packet_dir, tests, patched)
+        if not ok:
+            print(f"CUT {card}: refused - {msg}")
+            continue
+        have_swift, ver = swift_available()
+        run_note = (f"`cd files && swift run run`" if have_swift else
+                    "NOT_RUN here: no Swift toolchain on this host; the seat's run is the number")
+        body = [f"# {card} - {spec.get('title', '')}", "",
+                f"Cut by docs/feed/feed.py at {stamp()}. Lab {row['lab']}. Base {label}.",
+                f"Gap: {row['file']}:{row['line_no']} - {row['note']}",
+                f"Consumer: {row.get('consumers') or 'unmeasured'} call site(s) of the symbol "
+                f"in the product tree this round read ({label})", "",
+                "## Acceptance", ""]
+        for a in spec.get("acceptance", []):
+            body.append(f"- {a}")
+        body += ["", "## Build and run", "",
+                 "    sh run.sh        # or: cd files && swift run run", "",
+                 f"Expected: {spec.get('expect', 'the test prints ALL_CHECKS_PASS n=<count> with count > 0')}",
+                 "", f"Run: {run_note}", "",
+                 "## Files", ""]
+        for dirpath, _, filenames in os.walk(os.path.join(packet_dir, "files")):
+            for fn in sorted(filenames):
+                body.append("- `files/" + os.path.relpath(os.path.join(dirpath, fn),
+                                                         os.path.join(packet_dir, "files")) + "`")
+        body += ["", f"Return path `returns/{card}/`.", ""]
+        write_if_changed(os.path.join(packet_dir, "TASK.md"), "\n".join(body))
+        row["state"] = "cut"
+        row["packet"] = os.path.relpath(packet_dir, ROOT)
+        row["post_sha256"] = sha256_file(os.path.join(specdir, "patched", rels[0]))
+        row["updated"] = stamp()
+        placed_rows = read_tsv(PLACED, PLACED_COLS)
+        if not any(p["card"] == card for p in placed_rows):
+            placed_rows.append({"card": card, "lab": row["lab"],
+                                "packet": row["packet"], "cut_ts": stamp(),
+                                "post_sha256": row["post_sha256"]})
+            write_tsv(PLACED, PLACED_COLS, placed_rows)
+        for m in mined:
+            if m["card"] == cand_id:
+                m["state"] = "cut"
+                m["card"] = card
+        built.append(card)
+    write_tsv(POOL, POOL_COLS, pool)
+    write_tsv(MINED, MINED_COLS, mined)
+    print(f"CUT {label}: {len(built)} packet(s) built" + (": " + ", ".join(built) if built else ""))
+    if waiting:
+        print(f"CUT: {len(waiting)} spec(s) waiting for their acceptance test "
+              f"(a card without a named test is not cut): " + ", ".join(waiting[:8]) +
+              (" ..." if len(waiting) > 8 else ""))
+    return 0
+
+
+def recut(args):
+    """Re-cut a card whose solver reported a missing module or file.
+
+    The missing name is added to the packet as its own target (module) or file, and a new
+    revision directory is written beside the old one; the old packet is left untouched.
+    """
+    card = args.recut
+    pool = read_tsv(POOL, POOL_COLS)
+    row = next((r for r in pool if r["card"] == card), None)
+    if row is None:
+        print(f"RECUT {card}: no pool row")
+        return 1
+    old = row["packet"]
+    if not old or not os.path.isdir(os.path.join(ROOT, old)):
+        print(f"RECUT {card}: no packet to re-cut")
+        return 1
+    missing = args.missing
+    rev = 1
+    for name in os.listdir(os.path.join(ROOT, os.path.dirname(old))):
+        m = re.match(re.escape(card) + r"-r(\d+)$", name)
+        if m:
+            rev = max(rev, int(m.group(1)))
+    newdir = os.path.join(ROOT, os.path.dirname(old), f"{card}-r{rev + 1}")
+    shutil.copytree(os.path.join(ROOT, old), newdir, dirs_exist_ok=True)
+    root, label, _ = product_tree(args.product)
+    targets = parse_package(root) if root else {}
+    added = []
+    if missing and root and missing in targets:
+        for rel in source_files(root):
+            if rel.startswith(targets[missing]["path"].rstrip("/") + "/"):
+                dst = os.path.join(newdir, "files", rel)
+                os.makedirs(os.path.dirname(dst), exist_ok=True)
+                shutil.copy2(os.path.join(root, rel), dst)
+                added.append(rel)
+        pkg_path = os.path.join(newdir, "files", "Package.swift")
+        text = open(pkg_path, encoding="utf-8").read()
+        if f'name: "{missing}"' not in text:
+            text = text.replace("    targets: [",
+                                f'    targets: [\n        .target(name: "{missing}", '
+                                f'path: "Sources/{missing}"),', 1)
+            text = text.replace(f'dependencies: [{", ".join(chr(34) + m + chr(34) for m in [])}]', "dependencies: []")
+            write_if_changed(pkg_path, text)
+    manifest = ["path\tbytes\tsha256\trole"]
+    files_dir = os.path.join(newdir, "files")
+    for dirpath, _, filenames in os.walk(files_dir):
+        for fn in sorted(filenames):
+            p = os.path.join(dirpath, fn)
+            manifest.append(f"{os.path.relpath(p, files_dir)}\t{os.path.getsize(p)}\t"
+                            f"{sha256_file(p)}\trecut")
+    write_if_changed(os.path.join(newdir, "MANIFEST.tsv"), "\n".join(manifest) + "\n")
+    note = (f"re-cut {stamp()}: missing {missing or 'file'} added ({len(added)} file(s)); "
+            f"new packet {os.path.relpath(newdir, ROOT)}")
+    with open(os.path.join(newdir, "RECUT.md"), "w", encoding="utf-8") as f:
+        f.write(f"# {card} re-cut\n\n{note}\n\nThe packet now carries `{missing}` as its own "
+                f"target, so the build path does not need the private repository.\n")
+    row["packet"] = os.path.relpath(newdir, ROOT)
+    row["state"] = "cut"
+    row["updated"] = stamp()
+    row["note"] = note
+    write_tsv(POOL, POOL_COLS, pool)
+    print(f"RECUT {card}: {note}")
+    return 0
+
+
+# ----------------------------------------------------------------------------- intake
+
+MISSING_MODULE = re.compile(r"(?:no such module|missing required module|unable to find module)"
+                            r"\s*'([A-Za-z0-9_.]+)'")
+MISSING_FILE = re.compile(r"(?:no such file or directory|cannot find)\s*[:']?\s*'?([^\s'\"]+\.swift)")
+
+
+def return_dirs():
+    """(lab, return_id, dir) for every return directory, inbox and archive."""
+    out = []
+    inbox = os.path.join(ROOT, "returns", "inbox")
+    if os.path.isdir(inbox):
+        for lab in sorted(os.listdir(inbox)):
+            labdir = os.path.join(inbox, lab)
+            if not os.path.isdir(labdir):
+                continue
+            for rid in sorted(os.listdir(labdir)):
+                d = os.path.join(labdir, rid)
+                if os.path.isdir(d):
+                    out.append((lab, rid, d, True))
+    arch = os.path.join(ROOT, "returns")
+    if os.path.isdir(arch):
+        for rid in sorted(os.listdir(arch)):
+            d = os.path.join(arch, rid)
+            if os.path.isdir(d) and rid not in ("inbox",):
+                lab = "1ns" if rid.startswith("1ns") else "in2" if rid.startswith("in2") else "?"
+                out.append((lab, rid, d, False))
+    return out
+
+
+def dir_text(d):
+    parts = []
+    for dirpath, _, filenames in os.walk(d):
+        for fn in filenames:
+            if fn.endswith((".md", ".txt", ".log")):
+                try:
+                    parts.append(open(os.path.join(dirpath, fn), encoding="utf-8",
+                                      errors="replace").read())
+                except OSError:
+                    pass
+    return "\n".join(parts)
+
+
+def verify_sums(d):
+    sums = os.path.join(d, "SHA256SUMS")
+    if not os.path.isfile(sums):
+        return None, "no SHA256SUMS"
+    bad = []
+    n = 0
+    for line in open(sums, encoding="utf-8").read().split("\n"):
+        if not line.strip():
+            continue
+        parts = line.strip().split(None, 1)
+        if len(parts) != 2:
+            continue
+        want, rel = parts[0], parts[1].lstrip("*")
+        p = os.path.join(d, rel)
+        n += 1
+        if not os.path.isfile(p):
+            bad.append(f"{rel} missing")
+        elif sha256_file(p) != want:
+            bad.append(f"{rel} {want[:12]}!={sha256_file(p)[:12]}")
+    return (not bad), (f"{n} file(s) verified" if not bad else "; ".join(bad))
+
+
+def intake(args):
+    pool = read_tsv(POOL, POOL_COLS)
+    rows = read_tsv(RETURNS, RETURN_COLS)
+    known = {r["return_id"]: r for r in rows}
+    new = []
+    for lab, rid, d, inbox in return_dirs():
+        if rid in known:
+            continue
+        text = dir_text(d)
+        ok, detail = verify_sums(d)
+        has_toolchain = bool(re.search(r"^toolchain:\s*\S", text, re.M))
+        state = "returned"
+        note = detail
+        if ok is False:
+            state = "failed-verification"
+        elif re.search(r"NOT_RUN|not run", text) and not has_toolchain:
+            state = "not-run"
+        if has_toolchain:
+            state = "taken"
+        m = MISSING_MODULE.search(text)
+        f = MISSING_FILE.search(text)
+        if m or f:
+            state = "recut"
+            note = f"missing {m.group(1) if m else f.group(1)}"
+        if inbox and ok:
+            dst = os.path.join(ROOT, "returns", rid)
+            if not os.path.isdir(dst):
+                shutil.copytree(d, dst)
+                with open(os.path.join(dst, "DESK-NOTE.txt"), "w", encoding="utf-8") as fh:
+                    fh.write(f"mirrored from returns/inbox/{lab}/{rid} at {stamp()}; "
+                             f"sha256 sums {detail}\n")
+        rows.append({"card": rid, "lab": lab, "return_id": rid, "dir": os.path.relpath(d, ROOT),
+                     "state": state, "evidence": "toolchain" if has_toolchain else "-",
+                     "note": note, "ts": stamp()})
+        new.append((rid, state, note))
+    # An answer is owed for every return that is not applied and is still live: a card that is in
+    # the pool, or one placed inside the stall window.  The 588 archived returns are the baseline
+    # record and do not each get a letter.
+    os.makedirs(ANSWERS, exist_ok=True)
+    live_cards = {r["card"] for r in read_tsv(POOL, POOL_COLS)}
+    placed = placed_cards()
+    answered = 0
+    for r in rows:
+        if r["state"] == "applied":
+            continue
+        age = minutes_since(placed.get(r["card"], ("", ""))[1]) if r["card"] in placed else None
+        if r["card"] not in live_cards and (age is None or age > STALL_WINDOW_H * 60):
+            continue
+        ans = os.path.join(ANSWERS, r["card"] + ".md")
+        if os.path.exists(ans):
+            continue
+        reason = {
+            "recut": f"re-cut queued: {r['note']}",
+            "not-run": "no run of its own: the return carries no toolchain/result/file line",
+            "failed-verification": f"failed its own sums: {r['note']}",
+            "taken": "run received; integration pending in this round",
+            "returned": "return received; classified this round",
+        }.get(r["state"], r["state"])
+        if write_if_changed(ans, f"# {r['card']}: {reason}\n\nReturn: `{r['dir']}`. "
+                               f"Recorded {r['ts']}.\n"):
+            answered += 1
+    write_tsv(RETURNS, RETURN_COLS, rows)
+    print(f"INTAKE: {len(new)} new return(s), {answered} answer(s) written" +
+          ("" if not new else "; " + "; ".join(f"{i}={s}" for i, s, _ in new[:10]) +
+           (f"; ... {len(new) - 10} more" if len(new) > 10 else "")))
+    return 0
+
+
+# ----------------------------------------------------------------------------- measure
+
+def placed_cards():
+    """card -> (lab, placed_at): the feed's own placements plus the dispatch ledger."""
+    out = {}
+    for r in read_tsv(PLACED, PLACED_COLS):
+        out[r["card"]] = (r["lab"], r["cut_ts"])
+    for r in read_tsv(POOL, POOL_COLS):
+        if r["state"] in ("cut", "applied") and r["card"] not in out:
+            out[r["card"]] = (r["lab"], r["updated"])
+    path = os.path.join(ROOT, "docs", "DISPATCH.tsv")
+    if not os.path.exists(path):
+        return out
+    lines = open(path, encoding="utf-8").read().split("\n")
+    for line in lines[1:]:
+        if not line.strip():
+            continue
+        cells = line.split("\t")
+        if len(cells) < 3:
+            continue
+        card, lab, at = cells[0], cells[1], cells[2]
+        out[card] = (lab, at)
+    return out
+
+
+def measure(args):
+    root, label, sha = product_tree(args.product)
+    pool = read_tsv(POOL, POOL_COLS)
+    rows = read_tsv(RETURNS, RETURN_COLS)
+    placed = placed_cards()
+    rounds = read_tsv(ROUNDS, ROUND_COLS)
+    rnd = (max(int(r["round"]) for r in rounds) + 1) if rounds else 1
+    by_return = {}
+    for r in rows:
+        by_return.setdefault(r["card"], []).append(r)
+    stats = {}
+    for lab in LABS:
+        pool_n = sum(1 for r in pool if r["lab"] == lab and r["state"] == "candidate")
+        placed_n = sum(1 for c, (l, _) in placed.items() if l == lab)
+        claimed = sum(1 for c, (l, _) in placed.items() if l == lab and
+                      any(x["evidence"] == "toolchain" for x in by_return.get(c, [])))
+        returned = sum(1 for c, (l, _) in placed.items() if l == lab and by_return.get(c))
+        applied = 0
+        unmeasurable = 0
+        for r in pool:
+            if r["lab"] != lab or not r["post_sha256"]:
+                continue
+            if not root:
+                unmeasurable += 1
+                continue
+            p = os.path.join(root, r["file"])
+            if os.path.isfile(p) and sha256_file(p) == r["post_sha256"]:
+                applied += 1
+        stats[lab] = {"pool": pool_n, "placed": placed_n, "claimed": claimed,
+                      "returned": returned, "applied": applied}
+    prev = {}
+    for r in rounds:
+        prev[r["lab"]] = r
+    for lab in LABS:
+        s = stats[lab]
+        p = prev.get(lab)
+        s["delta"] = {k: (s[k] - int(p[k])) if p and p.get(k) not in (None, "") else 0
+                      for k in ("placed", "claimed", "returned", "applied")}
+        rounds.append({"round": str(rnd), "ts": stamp(), "lab": lab, "pool": str(s["pool"]),
+                       "placed": str(s["placed"]), "claimed": str(s["claimed"]),
+                       "returned": str(s["returned"]), "applied": str(s["applied"]),
+                       "stalls": "", "product_ref": label})
+    write_tsv(ROUNDS, ROUND_COLS, rounds)
+    line = " | ".join(fmt_lab(lab, stats[lab]) for lab in LABS)
+    print(f"MEASURE round {rnd} ({label}): {line}")
+    return rnd, stats
+
+
+def fmt_lab(lab, s):
+    d = s.get("delta", {})
+
+    def one(k):
+        return f"{k}={s[k]}" + (f"(+{d[k]})" if d.get(k) else "")
+
+    return (f"{lab} {one('placed')} {one('claimed')} {one('returned')} {one('applied')} "
+            f"pool={s['pool']}")
+
+
+# ----------------------------------------------------------------------------- stalls
+
+def minutes_since(ts_text):
+    for fmt in ("%Y-%m-%dT%H:%M:%S%z", "%Y-%m-%dT%H:%M:%S"):
+        try:
+            dt = datetime.strptime(ts_text, fmt)
+            if dt.tzinfo is None:
+                dt = dt.astimezone()
+            return (now() - dt).total_seconds() / 60.0
+        except ValueError:
+            continue
+    return None
+
+
+def stalls(args, stats, round_no, label):
+    pool = read_tsv(POOL, POOL_COLS)
+    rows = read_tsv(RETURNS, RETURN_COLS)
+    placed = placed_cards()
+    found = []
+    for lab in LABS:
+        s = stats[lab]
+        if s["pool"] < POOL_FLOOR[lab]:
+            found.append(("seam-pool", lab, f"{s['pool']} candidate(s), floor {POOL_FLOOR[lab]}",
+                          "mine ran this round; pool still short, a new lane is needed"))
+    cut_stalls = []
+    for r in pool:
+        if r["state"] != "candidate":
+            continue
+        age = minutes_since(r["updated"])
+        if age is not None and age > CUT_GRACE_MIN:
+            has_spec = os.path.isdir(os.path.join(SPECS, r["card"]))
+            fix = ("skeleton present: the acceptance test is the missing part, operator writes it"
+                   if has_spec else
+                   "no spec: run `feed.py propose` and write the test")
+            cut_stalls.append((age, r["card"], f"{r['file']}:{r['line_no']} candidate "
+                                                 f"{int(age)} min, no packet", fix))
+    cut_stalls.sort(reverse=True)
+    for age, card, detail, fix in cut_stalls[:10]:
+        found.append(("cut", card, detail, fix))
+    if len(cut_stalls) > 10:
+        found.append(("cut", f"{len(cut_stalls)} candidates",
+                      "older than one round with no packet",
+                      "the 10 oldest are listed; all need an acceptance test"))
+    for card, (lab, at) in placed.items():
+        rs = [r for r in rows if r["card"] == card]
+        age = minutes_since(at) if at else None
+        if age is None or age > STALL_WINDOW_H * 60:
+            continue
+        if not rs and age > CLAIM_GRACE_MIN:
+            found.append(("claim", card, f"{lab} placed {int(age)} min ago, no claim",
+                          "one card line re-stated in the lab queue by the operator"))
+        if not rs and age > RETURN_WINDOW_H * 60:
+            found.append(("return", card, f"{lab} placed {age / 60:.1f} h ago, no return",
+                          "one status line owed to the lab inbox by the operator"))
+        if rs and not any(r["state"] == "applied" for r in rs):
+            oldest = min((minutes_since(r["ts"]) or 0) for r in rs)
+            if oldest > INTAKE_WINDOW_MIN:
+                found.append(("intake", card, f"return {int(oldest)} min old, not applied",
+                              "answered in answers/" + card + ".md this round; apply next"))
+    if found:
+        lines = ["# Stalls", "",
+                 f"Appended {stamp()} by `docs/feed/feed.py round` (round {round_no}, {label}).",
+                 "A stall is a defect in the mechanism, not news: each line names the link, the",
+                 "card or lab, and the fix this round attempted.", "",
+                 "| link | subject | detail | fix attempted |", "| --- | --- | --- | --- |"]
+        for link, subj, detail, fix in found:
+            lines.append(f"| {link} | {subj} | {detail} | {fix} |")
+        lines.append("")
+        old = ""
+        if os.path.exists(STALLS):
+            old = open(STALLS, encoding="utf-8").read()
+        write_if_changed(STALLS, old + "\n".join(lines) + "\n")
+    for link, subj, detail, fix in found[:STALL_PRINT_CAP]:
+        print(f"STALL {link} {subj}: {detail} -> {fix}")
+    if len(found) > STALL_PRINT_CAP:
+        print(f"STALL ... {len(found) - STALL_PRINT_CAP} more in docs/feed/STALLS.md")
+    return found
+
+
+# ----------------------------------------------------------------------------- round
+
+def round_(args):
+    root, label, sha = product_tree(args.product)
+    print(f"FEED round at {stamp()} on {label}")
+    mine(args)
+    cut(args)
+    intake(args)
+    round_no, stats = measure(args)
+    found = stalls(args, stats, round_no, label)
+    rounds = read_tsv(ROUNDS, ROUND_COLS)
+    for r in rounds:
+        if r["round"] == str(round_no):
+            r["stalls"] = str(len(found))
+    write_tsv(ROUNDS, ROUND_COLS, rounds)
+    line = " | ".join(fmt_lab(lab, stats[lab]) for lab in LABS)
+    if found:
+        print(f"ROUND {round_no} NOT CLEAN: {len(found)} stall(s). {line}")
+        return 1
+    print(f"ROUND {round_no} clean. {line}")
+    return 0
+
+
+def status(args):
+    rounds = read_tsv(ROUNDS, ROUND_COLS)
+    pool = read_tsv(POOL, POOL_COLS)
+    if not rounds:
+        print("no rounds recorded yet")
+        return 0
+    last = rounds[-2:]
+    for r in last:
+        print(f"round {r['round']} {r['ts']} {r['lab']}: pool={r['pool']} placed={r['placed']} "
+              f"claimed={r['claimed']} returned={r['returned']} applied={r['applied']}")
+    for lab in LABS:
+        n = sum(1 for r in pool if r["lab"] == lab and r["state"] == "candidate")
+        print(f"pool {lab}: {n} candidate(s)")
+    return 0
+
+
+def main(argv):
+    ap = argparse.ArgumentParser(description="automatic lab feed")
+    ap.add_argument("--product", help="product tree (gorav checkout or snapshot)")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    for name in ("mine", "cut", "intake", "measure", "round", "status", "propose"):
+        p = sub.add_parser(name)
+        p.add_argument("--product", help="product tree (gorav checkout or snapshot)")
+    pp = sub.add_parser("propose")
+    pp.add_argument("--card", default="")
+    pp.add_argument("--product", help="product tree")
+    p = sub.add_parser("recut")
+    p.add_argument("card")
+    p.add_argument("--missing", default="")
+    p.add_argument("--product", help="product tree")
+    args = ap.parse_args(argv)
+    if args.cmd == "mine":
+        return mine(args)
+    if args.cmd == "cut":
+        return cut(args)
+    if args.cmd == "propose":
+        return propose(args)
+    if args.cmd == "recut":
+        return recut(args)
+    if args.cmd == "intake":
+        return intake(args)
+    if args.cmd == "measure":
+        measure(args)
+        return 0
+    if args.cmd == "round":
+        return round_(args)
+    if args.cmd == "status":
+        return status(args)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
