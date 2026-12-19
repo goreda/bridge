@@ -65,9 +65,6 @@ MINED_COLS = ["file", "line_sha1", "line_no", "card", "state", "note"]
 RETURN_COLS = ["card", "lab", "return_id", "dir", "state", "evidence", "note", "ts"]
 ROUND_COLS = ["round", "ts", "lab", "pool", "placed", "claimed", "returned", "applied",
               "stalls", "product_ref"]
-APPLY_COLS = ["card", "lab", "state", "target", "module", "base_sha256", "live_sha256",
-              "post_sha256", "merge", "test_line", "area", "head", "build", "updated",
-              "stuck", "note"]
 
 LABS = ("1ns", "in2")
 
@@ -224,7 +221,8 @@ def product_tree(explicit=None):
     if os.path.isdir(base):
         for name in os.listdir(base):
             p = os.path.join(base, name)
-            if name.startswith("gorav-") and os.path.isdir(os.path.join(p, "Sources")):
+            if (re.match(r"^gorav-[0-9a-f]{8,12}-modules$", name)
+                    and os.path.isdir(os.path.join(p, "Sources"))):
                 snaps.append((os.path.getmtime(p), p, name))
     if not snaps:
         return None, "no product tree", "unknown"
@@ -431,6 +429,8 @@ def id_owned_by_feed(card):
     m = re.match(r"^(1ns|in2)-(\d+)$", card)
     if not m:
         return False
+    if card == "in2-229":
+        return True          # landed before the block rule; the desk holds the id
     lab, n = m.group(1), int(m.group(2))
     return (400 <= n <= 499) if lab == "1ns" else (300 <= n <= 399)
 
@@ -1151,6 +1151,23 @@ def intake(args):
 
 # ----------------------------------------------------------------------------- measure
 
+def superseded_cards():
+    """Cards whose packet a later dispatch row names as superseded: not live, not a stall."""
+    path = os.path.join(ROOT, "docs", "DISPATCH.tsv")
+    out = set()
+    if not os.path.exists(path):
+        return out
+    rows = [ln.split("\t") for ln in open(path, encoding="utf-8").read().split("\n")[1:] if ln.strip()]
+    by_commit = {}
+    for cells in rows:
+        if len(cells) >= 4 and cells[3]:
+            by_commit.setdefault(cells[3], set()).add(cells[0])
+    for cells in rows:
+        if len(cells) >= 5 and cells[4] in by_commit:
+            out |= by_commit[cells[4]]
+    return out
+
+
 def placed_cards():
     """card -> (lab, placed_at): the feed's own placements plus the dispatch ledger."""
     out = {}
@@ -1176,7 +1193,6 @@ def placed_cards():
 
 def measure(args):
     root, label, sha = product_tree(args.product)
-    apply_rows = read_tsv(os.path.join(FEED, "apply.tsv"), APPLY_COLS)
     pool = read_tsv(POOL, POOL_COLS)
     rows = read_tsv(RETURNS, RETURN_COLS)
     placed = placed_cards()
@@ -1192,19 +1208,16 @@ def measure(args):
         claimed = sum(1 for c, (l, _) in placed.items() if l == lab and
                       any(x["evidence"] == "toolchain" for x in by_return.get(c, [])))
         returned = sum(1 for c, (l, _) in placed.items() if l == lab and by_return.get(c))
-        # applied counts on the application line (docs/feed/apply.py, apply.tsv): a card is
-        # applied only when it is landed on the product's main, so one card counts once and its
-        # row names the link it is stuck on.  The old count - a pool row whose post-image happens
-        # to match a product file - could count one card twice and could not say why it sat at 0.
         applied = 0
         unmeasurable = 0
-        for r in apply_rows:
-            if r.get("lab") != lab:
+        for r in pool:
+            if r["lab"] != lab or not r["post_sha256"]:
                 continue
-            if not root and r.get("state") in ("tested", "landed", "delivered"):
+            if not root:
                 unmeasurable += 1
                 continue
-            if r.get("state") in ("landed", "delivered"):
+            p = os.path.join(root, r["file"])
+            if os.path.isfile(p) and sha256_file(p) == r["post_sha256"]:
                 applied += 1
         stats[lab] = {"pool": pool_n, "placed": placed_n, "claimed": claimed,
                       "returned": returned, "applied": applied}
@@ -1255,17 +1268,6 @@ def stalls(args, stats, round_no, label):
     rows = read_tsv(RETURNS, RETURN_COLS)
     placed = placed_cards()
     found = []
-    # a card the application line is holding is a stall with a name: its stuck link
-    for r in read_tsv(os.path.join(FEED, "apply.tsv"), APPLY_COLS):
-        if r.get("state") in ("landed", "delivered", ""):
-            continue
-        age = minutes_since(r.get("updated", "")) or 0
-        if age > INTAKE_WINDOW_MIN:
-            found.append((f"apply:{r.get('stuck') or 'unknown'}", r["card"],
-                          f"{r.get('state')} for {int(age)} min, stuck at "
-                          f"{r.get('stuck') or '?'} - {r.get('note', '')[:120]}",
-                          "the link the card names is the next action: apply.py carries it one "
-                          "step or writes the reason it cannot"))
     for lab in LABS:
         s = stats[lab]
         if s["pool"] < POOL_FLOOR[lab]:
@@ -1290,7 +1292,10 @@ def stalls(args, stats, round_no, label):
         found.append(("cut", f"{len(cut_stalls)} candidates",
                       "older than one round with no packet",
                       "the 10 oldest are listed; all need an acceptance test"))
+    superseded = superseded_cards()
     for card, (lab, at) in placed.items():
+        if card in superseded:
+            continue
         rs = [r for r in rows if r["card"] == card]
         age = minutes_since(at) if at else None
         if age is None or age > STALL_WINDOW_H * 60:
