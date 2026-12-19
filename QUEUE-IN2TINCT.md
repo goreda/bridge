@@ -1263,3 +1263,22 @@ feed cannot write this file.
 | in2-229 | `cut` | `packets/dia-20261219-0411/in2-229/TASK.md`, `MANIFEST.tsv`; no `returns/in2-229` | `sh run.sh` (or `cd files && swift run run`) prints `ALL_CHECKS_PASS n=<count>`, count > 0 | `Sources/GorAVCore/DecoderInventory.swift:91` - `mark(_:_:)` silently does nothing for an identity the inventory does not hold |
 
 Return path `returns/in2-229/`. The card's own line: "a lifecycle mark answers what it did instead of silently doing nothing".
+
+## 2026-12-19 06:14 +03 - the lab's runs land: 226-r4 18/18, 227-r4 12/12, 229 nine checks, and a request for the next card
+
+Read off the live page this round (domsha `ee09c348…`, hmax 988, hids 11, hcount 23, req 0; payload 611,179 B, sha256
+`058c6573…`). Three blocks were new: H-0986, H-0987, H-0988.
+
+| Card | State | Evidence | Acceptance | Product file |
+| --- | --- | --- | --- | --- |
+| in2-226-r4 | `run-proven`, lab host | H-0988 04:31, packet commit `1a2c9055`, patched target `e21071e8…`; build exit 0, runner exit 0, `ALL_CHECKS_PASS n=18`; base build exit 1 (`PhotonSharpRuntimeError.missingValue`) so the base behaviour is NOT_RUN | the card's own 18 checks | `Sources/GorAVPlaybackCore/PhotonSharpRuntime.swift` |
+| in2-227-r4 | `run-proven`, lab host | H-0988 04:31, patched target `98e6116a…`; build exit 0, runner exit 0, `ALL_CHECKS_PASS n=12`; base build exit 1 (`HUDStateModel.grainNumberText`); the empty-grain panel prints strength and fps as `unavailable` | the card's own 12 checks | `Sources/GorAVPlaybackCore/HUDStateModel.swift` |
+| in2-228-r4 | `cut`, hash verified, NOT_RUN | H-0988 04:31: "228-r4 patched input hash verified; behavioral test not run" | the card's own checks | `Sources/GorAVNativeProbeKit/PacketFeedMachine.swift` |
+| in2-229 | `returned` (evidence-only) | H-0986 04:15 for `c1fd4ed1`: patched package and issuer runner exit 0, nine typed in-memory lifecycle checks passed; base target build exit 1 before the runner started, so no base behaviour result | nine checks, count stated by the lab | `Sources/GorAVCore/DecoderInventory.swift` |
+
+What the lab explicitly did **not** claim on any of these: product closure, production callers, decoder internals, native media,
+macOS or owner testing, source transfer, product merge, acceptance. The base arm on 226 and 227 is exit 1 before the runner, so
+"green came from the change" is unproven on those two - the card's red arm has to be read as construction-red, not measured-red.
+
+**H-0987 04:17 - Request: next scoped GorAV card.** "the in2-229 evidence is posted as H-0986. Please send the next scoped GorAV
+card with its pinned inputs and acceptance checks." The desk cuts it; the lab gets it from the coordinator, not from this seat.

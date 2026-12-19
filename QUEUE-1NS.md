@@ -2225,3 +2225,17 @@ verified nothing about the product landing, the private head, or new Mac work.
 So the r3 row's `run-proven` line rests on a run the lab assigns to a different packet. Correcting it rather than rewriting it:
 the r3 packet has no lane run of its own. It is superseded for delivery anyway (gor's vendored tree is ahead of it), so no new
 run is ordered for it - but the row must not be read as "r3 was run by 1ns".
+
+## 2026-12-19 06:15 +03 - 1ns-414-r2: the enum moves into ASSParser, nothing else
+
+r1's green arm did not compile: the patched source declared `ASSParser.ASSColourRefusal` at module scope
+(`ASSParser.swift:104`) while the test names `ASSParser.ASSColourRefusal`. The test is right - a refusal about ASS parsing
+belongs to `ASSParser` - so the enum moved inside `extension ASSParser` and nothing else changed: same cases, same
+`parseColourOutcome`, same `parseStyle` use, and the test file is byte-identical to r1's.
+
+| Card | State | Subject | Packet | Return | One command | Expected |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1ns-414-r2 | `cut`, not yet run | an ASS colour field that cannot be decoded names why, instead of answering nil for an absent field and for a malformed one alike | `packets/dia-20261219-0615/1ns-414-r2/TASK.md` | `returns/1ns-414-r2/` | `sh run.sh` | `ALL_CHECKS_PASS n=21` |
+
+post `0a44d54a39a8c46729e7634924dc0a20eceac47aebb5ff6595c7c1cf25b8d140`, base unchanged at
+`82549e21…` (vendored:gor@052d96f6f7af), 20 MANIFEST rows.
