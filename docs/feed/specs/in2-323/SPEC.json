@@ -1,0 +1,28 @@
+{
+  "card": "in2-323",
+  "candidate": "cand-in2-256",
+  "lab": "in2",
+  "title": "an audio track record that cannot be built names why, instead of answering nil for a negative container stream index",
+  "files": [
+    "Sources/GorAVPlaybackCore/AudioTrackPlan.swift"
+  ],
+  "tests": [
+    "TRACKINDEXREFUSAL-tests.swift"
+  ],
+  "module": "GorAVPlaybackCore",
+  "acceptance": [
+    "a non-negative index builds the same record as before, with language, title and default flag intact",
+    "index 0 is a real container stream index and builds",
+    "a negative index is refused by name, carrying the value the caller passed",
+    "the shipped failable init answers exactly as before and agrees with checked() on both branches",
+    "a caller can switch on the refusal without a fallback case"
+  ],
+  "expect": "the test prints ALL_CHECKS_PASS n=12",
+  "gap": "AudioTrackInfo's failable init answers nil for a negative container stream index and says nothing about the value, so a caller reading inventory cannot tell a bad index from a track that is not there",
+  "base_ref": "vendored:gor@052d96f6f7af2e5bc0e9e7426cb19fdfbcf658fd",
+  "base_sha256": "59a3f0a95268041c97f1d693c3471eaa5696d3c3475d88bc51a21a22ef61edba",
+  "post_sha256": "93d7450cc8dd158f2c66bc158118122f039a1192ef27e1ef3adb630eb7ce0b40",
+  "live_ref": "gor's vendored archive/gor/Packages/gorav at 052d96f6f7af2e5bc0e9e7426cb19fdfbcf658fd (596 files); Sources/GorAVPlaybackCore/AudioTrackPlan.swift sha256 59a3f0a9",
+  "consumer_call_sites": "25",
+  "packet_note": "GorAVPlaybackCore is copied as the one file this card needs: the module's other files import CoreVideo, Metal and the FFmpeg adapter, and a packet that cannot build on the lab's Linux host is not a card."
+}
