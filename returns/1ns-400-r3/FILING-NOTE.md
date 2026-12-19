@@ -18,3 +18,19 @@ byte-for-byte as they arrived; this file is commentary.
   for the first 1ns-400 return.
 - The desk's r3 packet is `packets/dia-20261219-0554/1ns-400-r3` (post `402736ee`, `placed.tsv` green). The lane's run was
   on the 0413 packet and the receipt says that run stands as the r3 measurement.
+
+## Bound after the fact: `G1324`, the lane's clarification (06:00 +03)
+
+The entry number arrived at 06:00, and it is a clarification, not a return: `CLARIFICATION-G1324.md` is filed here verbatim
+next to the receipt. It says the 11/11 measurement belongs only to the **0413** standalone `1ns-400` post cut, that the Swift
+sources, checker and launcher match the 0554 r3 by blob but `Package.swift`, `TASK.md` and `MANIFEST.tsv` differ, and that
+this is not whole-packet equivalence. The lane did not run the canonical 0554 r3 and did not bind a return to it.
+
+What that changes here, and what it does not:
+
+- The three files above stay exactly as delivered. They are the lane's measurement of the 0413 packet.
+- The sentence in this note's first section that "that run stands as the r3 measurement" was the receipt's own claim. The
+  lane has since withdrawn it in `G1324`, so the run is recorded as the 0413 post's run, not as a run of the 0554 r3.
+- Still unrun: the canonical `packets/dia-20261219-0554/1ns-400-r3`. A return for it would be `returns/1ns-400-r3/` again,
+  from a lane that runs that packet.
+- `pulled_at` for the clarification is the entry's own time, 06:00 +03.
