@@ -55,7 +55,7 @@ showed one, which is the card's own acceptance condition for the gate being real
 ## What the desk measured, before this packet was cut
 
 ```
-SELFTEST_OK n=10
+SELFTEST_OK checks=21 cases=5
 SHA256 2a0064c0d8766ca2847466f0c6318350f93e7b94599d984c20ab82693041bf76 tools/gorav-warning-budget.sh
 SHA256 2475932d259e64b3c9c59634aad2557313a4d7a57b7b6629f771b75e03881bc0 tools/gorav-warning-accept.tsv
 SHA256 89e56b272669de11431602f3c77e560ecf6c61512fa8db5ac0006606e88d5282 tools/gorav-warning-baseline.txt
@@ -85,7 +85,9 @@ different number is a finding, not a failure of the card.
 
 `report.py --self-check` runs that rule over five synthetic outputs, including the two ways a count can
 look right while the list is wrong: a phantom line beside a correct count, and two path lines for one
-counted row. `SELFTEST_OK n=10` is the rule being tested, not the product.
+counted row. It prints two numbers because they are two things: `checks` is how many comparisons ran and
+`cases` is how many fixtures they ran over, so `SELFTEST_OK checks=21 cases=5` says both and a single
+count cannot stand in for either. That is the rule being tested, not the product.
 
 ## The red arm
 
