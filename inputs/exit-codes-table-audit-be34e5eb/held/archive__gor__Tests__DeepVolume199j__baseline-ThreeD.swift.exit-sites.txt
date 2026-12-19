@@ -1,0 +1,60 @@
+# archive/gor/Tests/DeepVolume199j/baseline-ThreeD.swift at delivery-a3@be34e5ebf5f2423c2b2ca82b4bf2c1768155dbb0
+# whole file sha256=ea8e5e796dfefe2a3f0b55b8012fe64a7fa39b04c5a8e4510076503366adc638 bytes=856631 lines=12438
+# whole file NOT disclosed: 22 line(s) carry a private runtime id (11398,11399,11402,11403,11406,11407,11428,11468,11582,11733,11735,11736,11737,11740,11742,11743,11786,11796,11802,11822,11833,11840)
+# this file is the verbatim text of lines 5527-5580 minus the held lines, each replaced by a marker
+# exit( sites: 5552,5555
+
+ 5527                  if !ok { telemetry?.error("shot \(i) source: proxy encode failed"); enc.cancel(); if cancelled() { bgra.close(); return }; sink.fail(shot: i, "source proxy encode failed"); continue }
+ 5528                  let extra = ((try? Data(contentsOf: alignURL)).flatMap { try? JSONSerialization.jsonObject(with: $0) as? [String: Any] }) ?? [:]
+ 5529                  sink.finishSource(shot: i, enc, depthSize: (w: box.nw, h: box.nh), extra: extra)
+ 5530              }
+ 5531          }
+ 5532          bgra.close()
+ 5533      }
+ 5534  }
+ 5535  #endif
+ 5536  
+ 5537  // BEGIN relocated PrepareProcessLifetime.swift (195y G2, behavior unchanged)
+ 5538  #if canImport(Darwin)
+ 5539  import Darwin
+ 5540  #else
+ 5541  import Glibc
+ 5542  #endif
+ 5543  
+ 5544  /// A model probe must not outlive the worker that requested it. Process groups
+ 5545  /// alone are insufficient: Foundation may spawn each Process in its own group.
+ 5546  enum PrepareProcessLifetime {
+ 5547      static let ownerFlag = "--gor-owner-pid"
+ 5548      static func watchOwner(arguments: [String]) {
+ 5549          guard let at = arguments.firstIndex(of: ownerFlag), at + 1 < arguments.count,
+ 5550                let owner = Int32(arguments[at + 1]), owner > 1 else { return }
+ 5551          // Check before starting CoreML, then independently of its blocked load.
+ 5552          guard getppid() == owner else { _exit(125) }
+ 5553          Thread.detachNewThread {
+ 5554              while getppid() == owner { Thread.sleep(forTimeInterval: 0.1) }
+ 5555              _exit(125)
+ 5556          }
+ 5557      }
+ 5558  
+ 5559      struct Node { let pid: Int32, parent: Int32; let command: String }
+ 5560      static func processTable() -> [Node] {
+ 5561          let p=Process(), out=Pipe(); p.executableURL=URL(fileURLWithPath:"/bin/ps")
+ 5562          p.arguments=["-axo","pid=,ppid=,command="];p.standardOutput=out;p.standardError=FileHandle.nullDevice
+ 5563          guard (try? p.run()) != nil else { return [] }
+ 5564          let data=out.fileHandleForReading.readDataToEndOfFile();p.waitUntilExit()
+ 5565          return String(decoding:data,as:UTF8.self).split(separator:"\n").compactMap { line in
+ 5566              let parts=line.split(maxSplits:2,whereSeparator:{$0 == " " || $0 == "\t"})
+ 5567              guard parts.count==3,let pid=Int32(parts[0]),let parent=Int32(parts[1]) else{return nil}
+ 5568              return Node(pid:pid,parent:parent,command:String(parts[2]))
+ 5569          }
+ 5570      }
+ 5571      static func descendants(of root: Int32, nodes: [Node]) -> [Int32] {
+ 5572          var result:[Int32]=[], frontier=[root]
+ 5573          while let parent=frontier.popLast() {
+ 5574              for node in nodes where node.parent==parent && node.pid != root && !result.contains(node.pid) {
+ 5575                  result.append(node.pid);frontier.append(node.pid)
+ 5576              }
+ 5577          }
+ 5578          return result.reversed()
+ 5579      }
+ 5580      static func stopDescendants(of root: Int32) {

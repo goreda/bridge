@@ -1,0 +1,57 @@
+# archive/gor/Sources/gor/App/AppDelegate-Menu.swift at delivery-a3@be34e5ebf5f2423c2b2ca82b4bf2c1768155dbb0
+# whole file sha256=91cafa091a3c7cc3ab9a71ff6f331e28270e36e96e82b6d102523841ef99ebc3 bytes=122669 lines=1874
+# whole file NOT disclosed: 1 line(s) carry a private runtime id (488)
+# this file is the verbatim text of lines 1024-1074 minus the held lines, each replaced by a marker
+# exit( sites: 1049
+
+ 1024                      attempted.signal()
+ 1025                  }
+ 1026                  let result = attempted.wait(timeout: .now() + 0.2)
+ 1027                  _ = result // spawn attempt unverified if wait times out
+ 1028              }
+ 1029              // Restore is requested on main, never call main-only brightness/HAL
+ 1030              // code on this queue or wait for it before emergency exit.
+ 1031              if claimedPhase != 3 {
+ 1032                  DispatchQueue.main.async { [weak self] in
+ 1033                      self?.controller?.restoreOriginalBrightnessForQuitDeadline()
+ 1034                  }
+ 1035              }
+ 1036              // Kill/restart decisions are already made. This write opens, appends
+ 1037              // and closes per call; it is an attempt, not a durable receipt.
+ 1038              let exitCode = claimedPhase == 3 ? 71 : 70
+ 1039              let reason = claimedPhase == 3 ? "post-cleanup-hang" : "cleanup-incomplete"
+ 1040              let forcedLine = Data("gor quit watchdog epoch=\(epoch) phase=\(claimedPhase) reason=\(reason) exit=\(exitCode) kills=\(killResults.joined(separator: ",")) diagnostic_attempt_only\n".utf8)
+ 1041              // No filesystem work occurs at arm time. Lazy diagnostics happen
+ 1042              // after child-kill/restart decisions, and remain best effort.
+ 1043              let forcedLogPath = StagedRunPaths.home(FileManager.default.homeDirectoryForCurrentUser).appendingPathComponent("Library/Logs/gor/quit-debug.log").path
+ 1044              let forcedFD = Darwin.open(forcedLogPath, O_WRONLY | O_APPEND | O_CREAT | O_NOFOLLOW | O_NONBLOCK, mode_t(0o600))
+ 1045              if forcedFD >= 0 {
+ 1046                  _ = forcedLine.withUnsafeBytes { Darwin.write(forcedFD, $0.baseAddress, forcedLine.count) }
+ 1047                  Darwin.close(forcedFD)
+ 1048              }
+ 1049              Darwin._exit(claimedPhase == 3 ? 71 : 70)
+ 1050          }
+ 1051      }
+ 1052  
+ 1053      private func drainQuitMusic(completion: @escaping () -> Void) {
+ 1054          precondition(Thread.isMainThread)
+ 1055          if quitMusicDrainFinished { completion(); return }
+ 1056          quitMusicDrainWaiters.append(completion)
+ 1057          guard !quitMusicDrainStarted else { return }
+ 1058          quitMusicDrainStarted = true
+ 1059          let child = controller?.musicController?.process
+ 1060          guard let child, child.isRunning else {
+ 1061              _ = controller?.musicController?.detachForQuit()
+ 1062              quitDebug("music drain no-running-child; gate result=term-exit vacuous=true")
+ 1063              finishQuitMusicDrain(result: .termExit)
+ 1064              return
+ 1065          }
+ 1066          let pid = child.processIdentifier
+ 1067          quitMusicCapturedPID = pid
+ 1068          DispatchQueue.global(qos: .utility).async { [self] in
+ 1069              if child.isRunning { child.terminate() }
+ 1070              let deadline = ProcessInfo.processInfo.systemUptime + 0.3
+ 1071              while child.isRunning, ProcessInfo.processInfo.systemUptime < deadline {
+ 1072                  Thread.sleep(forTimeInterval: 0.01)
+ 1073              }
+ 1074              var escalated = false

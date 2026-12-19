@@ -1,0 +1,32 @@
+# archive/gor/Tests/portable/PhotonWire/main.swift at delivery-a3@be34e5ebf5f2423c2b2ca82b4bf2c1768155dbb0
+# whole file sha256=e73562adb8528c8336dc87971296ba89a3083c2a8c033245edace9bebff024be bytes=32753 lines=400
+# whole file NOT disclosed: 1 line(s) carry a private runtime id (392)
+# this file is the verbatim text of lines 375-400 minus the held lines, each replaced by a marker
+# exit( sites: 400
+
+  375  do {   // P-series: wire-exact load-generation parse (the real Engine/PhotonLoadGeneration.swift)
+  376      func ok(_ raw: String?, _ run: String, _ gen: Int64?, _ path: String) -> Bool {
+  377          guard let r = PhotonLoadGeneration.parse(raw) else { return false }
+  378          return r.runId == run && r.loadGenKnown == gen && r.loadPath == path
+  379      }
+  380      check("P1 canonical receipt parses", ok("a1b2c3-d4e5-f607:3:a.mkv", "a1b2c3-d4e5-f607", 3, "a.mkv"))
+  381      check("P2 a path may carry a colon and survives verbatim", ok("a-b-c:7:/m/a:b c.mkv", "a-b-c", 7, "/m/a:b c.mkv"))
+  382      check("P3 empty path between files", ok("a-b-c:0:", "a-b-c", 0, ""))
+  383      check("P4 the typed unknown sentinel", ok("ff-00-aa:unknown:", "ff-00-aa", nil, ""))
+  384      check("P5 the safe-int boundary is exact", ok("a-b-c:9007199254740991:x", "a-b-c", 9007199254740991, "x"))
+  385      var bad = 0
+  386      let badRows: [String?] = [nil, "", "a-b-c", "a-b-c:3", "a-b-cd-e:1:x", "A1-B2-C3:1:x", "a-b-c:03:x", "a-b-c:-1:x", "a-b-c:9007199254740992:x", "a-b-c:1.0:x", "a-b-c: :x", ":1:x"]
+  387      for raw in badRows { if PhotonLoadGeneration.parse(raw) != nil { bad += 1 } }
+  388      check("P6 malformed rows drop, never guess", bad == 0)
+  389  }
+  390  
+  391  do {
+  392* [held: private runtime id]
+  393      check("D1 declaration line names the script message and the path", good?.contains("photon-provider-declaration") == true && good?.contains("render-stack-v1.json") == true)
+  394      check("D2 relative path refused", PhotonLookCapture.providerDeclarationLine(path: "provider/render-stack-v1.json") == nil)
+  395      check("D3 dotdot refused", PhotonLookCapture.providerDeclarationLine(path: "/a/../render-stack-v1.json") == nil)
+  396      check("D4 other file name refused", PhotonLookCapture.providerDeclarationLine(path: "/a/other.json") == nil)
+  397  }
+  398  
+  399  print("PASS \(pass) FAIL \(fail)")
+  400  if fail > 0 { exit(1) }

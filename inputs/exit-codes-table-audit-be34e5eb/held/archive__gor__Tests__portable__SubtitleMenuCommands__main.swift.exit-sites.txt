@@ -1,0 +1,32 @@
+# archive/gor/Tests/portable/SubtitleMenuCommands/main.swift at delivery-a3@be34e5ebf5f2423c2b2ca82b4bf2c1768155dbb0
+# whole file sha256=e7c3be7baa92a933766b365c95a0dc8ed0de9472710f8cf64c1f98b73ae737c3 bytes=2377 lines=44
+# whole file NOT disclosed: 1 line(s) carry a private runtime id (16)
+# this file is the verbatim text of lines 19-44 minus the held lines, each replaced by a marker
+# exit( sites: 44
+
+   19      for p in [plain, "/a/\"q\".srt", "/a/b\\c.srt", "/a/new\nline.srt", "/a/tab\t.srt"] {
+   20          t!.sent = []; menu.loadFile(p)
+   21          check("one.line.\(p.count)", t!.sent.count == 1 && !t!.sent[0].contains("\n"))
+   22          let o = (try? JSONSerialization.jsonObject(with: Data(t!.sent[0].utf8))) as? [String: Any]
+   23          check("roundtrip.\(p.count)", (o?["command"] as? [String]) == ["sub-add", p])
+   24      }
+   25      // Drag-drop path (InputKeyCommands.addSubtitle) sends the same line as the menu.
+   26      var drag: [String] = []
+   27      InputKeyCommands(ipcCommand: { drag.append($0) }, projectionActive: { false }).addSubtitle(plain)
+   28      check("dragdrop.sameAsMenu", drag == [MPVCommand.make(["sub-add", plain])])
+   29      // Weak transport: after the transport is released both operations are a silent no-op (no crash, nothing resurrected).
+   30      weak var probe = t
+   31      t = nil
+   32      check("transport.deallocated", probe == nil)
+   33      let deliveredBefore = delivered
+   34      menu.nextChannel(); menu.loadFile(plain)
+   35      check("afterDealloc.noop", probe == nil && delivered == deliveredBefore)
+   36      // A second transport sees only its own traffic (the service holds no copy of the old one).
+   37      let t2 = FakeTransport()
+   38      let menu2 = SubtitleMenuCommands(transport: t2)
+   39      menu2.nextChannel()
+   40      check("second.transport.sees.one", t2.sent.count == 1)
+   41  }
+   42  await MainActor.run { run() }
+   43  print("subtitle-menu-commands-tests: \(passes) PASS, \(fails) FAIL")
+   44  exit(fails == 0 ? 0 : 1)
