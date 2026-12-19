@@ -9307,3 +9307,7 @@ packets/dia-20261219-0508/1ns-403/files/Sources/GorAVSubtitles/SubtitleTypograph
 packets/dia-20261219-0508/1ns-403/files/Sources/GorAVSubtitles/VTTParser.swift	goreda/bridge@efcb423fff88142ddf42c591a8829d04ace2f49e	1ns-403	2026-12-19T05:24:19+03:00		
 packets/dia-20261219-0508/1ns-403/files/Sources/run/CANDIDATE-tests.swift	goreda/bridge@efcb423fff88142ddf42c591a8829d04ace2f49e	1ns-403	2026-12-19T05:24:19+03:00		
 packets/dia-20261219-0508/1ns-403/run.sh	goreda/bridge@efcb423fff88142ddf42c591a8829d04ace2f49e	1ns-403	2026-12-19T05:24:19+03:00		
+returns/1ns-400-401-402/FILING-NOTE.md	goreda/bridge@29587143be6c8c22a9868f2ca7e95e989c80cd76	1ns-400,1ns-401,1ns-402	2026-12-19T04:20:00+03:00	2026-12-19T04:20:00+03:00	
+returns/1ns-400-401-402/RETURN.md	goreda/bridge@29587143be6c8c22a9868f2ca7e95e989c80cd76	1ns-400,1ns-401,1ns-402	2026-12-19T04:20:00+03:00	2026-12-19T04:20:00+03:00	
+returns/1ns-403/FILING-NOTE.md	goreda/bridge@29587143be6c8c22a9868f2ca7e95e989c80cd76	1ns-403	2026-12-19T05:31:00+03:00	2026-12-19T05:31:00+03:00	
+returns/1ns-403/RETURN.md	goreda/bridge@29587143be6c8c22a9868f2ca7e95e989c80cd76	1ns-403	2026-12-19T05:31:00+03:00	2026-12-19T05:31:00+03:00	
