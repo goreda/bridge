@@ -1,0 +1,8 @@
+base  Sources/GorAVNativeProbeKit/NativeProbe.swift  181 lines  10517 B  sha256 189a8b7dc53029717fa6b9787a9d9cb11b06f3ea7801c759a7bc60fa39682d82  blob c67937a952510f57bac7625a4898ee1332851ac8
+patched  Sources/GorAVNativeProbeKit/NativeProbe.swift  264 lines  15023 B  sha256 a51697cfdc8cc423932991f85f8642a74bcb95f702d67dfd05111c36359973c1
+runner  files/LEASE-TRANSITION-tests.swift  171 lines  sha256 8e0181084f5d11ca0637e37198ff538da6781035c97d9835caa7cb5713a27f18
+delta  files/NativeProbe.delta.patch  4 hunks  84 added  4 removed
+pin  gorav main 935c5c1a (module bytes as carried by packets/dia-20261215-1940/in2-6-r2, identical to snapshots/main-bytes/gorav-4b651d8d-modules for this file)
+copies  Sources/GorAVNativeProbeKit/NativeProbe.swift == files/NativeProbe.swift
+        Sources/lease-transition-checks/main.swift == files/LEASE-TRANSITION-tests.swift
+        the other four files in Sources/GorAVNativeProbeKit/ are byte-identical to the pin
