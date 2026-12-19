@@ -11,3 +11,4 @@ python3 decide_regen.py --self-check
 python3 decide_regen.py --inventory "$SHIPPED" --sites "$ROUTED/routed-sites.tsv" --names "$ROUTED/routed-names.tsv"
 python3 decide_regen.py --inventory "$REGEN" --sites "$ROUTED/routed-sites.tsv" --names "$ROUTED/routed-names.tsv"
 python3 decide_regen.py --compare "$REGEN" --inventory "$SHIPPED" --sites "$ROUTED/routed-sites.tsv" --names "$ROUTED/routed-names.tsv"
+python3 decide_regen.py --changes --inventory "$SHIPPED" --compare "$REGEN" --sites "$ROUTED/routed-sites.tsv" --names "$ROUTED/routed-names.tsv" --out-dir .
