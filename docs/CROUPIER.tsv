@@ -9696,3 +9696,15 @@ packets/dia-20261219-1044/1ns-harness-12/files/harness/timelines/apart.srt	gored
 packets/dia-20261219-1044/1ns-harness-12/files/harness/timelines/spacing.srt	goreda/bridge@9d6cd14af2079fa1a0997df2cede87940c84f6f4	1ns-harness-12	2026-12-19T10:44:48+03:00		
 packets/dia-20261219-1044/1ns-harness-12/files/harness/timelines/unsorted.srt	goreda/bridge@9d6cd14af2079fa1a0997df2cede87940c84f6f4	1ns-harness-12	2026-12-19T10:44:48+03:00		
 packets/dia-20261219-1044/1ns-harness-12/run.sh	goreda/bridge@9d6cd14af2079fa1a0997df2cede87940c84f6f4	1ns-harness-12	2026-12-19T10:44:48+03:00		
+packets/dia-20261219-1047/1ns-harness-12-r2/MANIFEST.tsv	goreda/bridge@75464c762eadbb8ad7dafceb678e235679640dcf	1ns-harness-12-r2	2026-12-19T10:47:48+03:00		
+packets/dia-20261219-1047/1ns-harness-12-r2/TASK.md	goreda/bridge@75464c762eadbb8ad7dafceb678e235679640dcf	1ns-harness-12-r2	2026-12-19T10:47:48+03:00		
+packets/dia-20261219-1047/1ns-harness-12-r2/files/harness/cases.tsv	goreda/bridge@75464c762eadbb8ad7dafceb678e235679640dcf	1ns-harness-12-r2	2026-12-19T10:47:48+03:00		
+packets/dia-20261219-1047/1ns-harness-12-r2/files/harness/rules.py	goreda/bridge@75464c762eadbb8ad7dafceb678e235679640dcf	1ns-harness-12-r2	2026-12-19T10:47:48+03:00		
+packets/dia-20261219-1047/1ns-harness-12-r2/files/harness/run_corpus.py	goreda/bridge@75464c762eadbb8ad7dafceb678e235679640dcf	1ns-harness-12-r2	2026-12-19T10:47:48+03:00		
+packets/dia-20261219-1047/1ns-harness-12-r2/files/harness/timelines/apart.srt	goreda/bridge@75464c762eadbb8ad7dafceb678e235679640dcf	1ns-harness-12-r2	2026-12-19T10:47:48+03:00		
+packets/dia-20261219-1047/1ns-harness-12-r2/files/harness/timelines/clean.srt	goreda/bridge@75464c762eadbb8ad7dafceb678e235679640dcf	1ns-harness-12-r2	2026-12-19T10:47:48+03:00		
+packets/dia-20261219-1047/1ns-harness-12-r2/files/harness/timelines/rawsame.srt	goreda/bridge@75464c762eadbb8ad7dafceb678e235679640dcf	1ns-harness-12-r2	2026-12-19T10:47:48+03:00		
+packets/dia-20261219-1047/1ns-harness-12-r2/files/harness/timelines/spacing.srt	goreda/bridge@75464c762eadbb8ad7dafceb678e235679640dcf	1ns-harness-12-r2	2026-12-19T10:47:48+03:00		
+packets/dia-20261219-1047/1ns-harness-12-r2/files/harness/timelines/styled.vtt	goreda/bridge@75464c762eadbb8ad7dafceb678e235679640dcf	1ns-harness-12-r2	2026-12-19T10:47:48+03:00		
+packets/dia-20261219-1047/1ns-harness-12-r2/files/harness/timelines/unsorted.srt	goreda/bridge@75464c762eadbb8ad7dafceb678e235679640dcf	1ns-harness-12-r2	2026-12-19T10:47:48+03:00		
+packets/dia-20261219-1047/1ns-harness-12-r2/run.sh	goreda/bridge@75464c762eadbb8ad7dafceb678e235679640dcf	1ns-harness-12-r2	2026-12-19T10:47:48+03:00		
