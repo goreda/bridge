@@ -1,0 +1,5 @@
+path	bytes	sha256	role
+audit/demux_policy_audit.py	8642	be936a2a0252e44590da96e09652b9955d690b35e94083d2a39d3c9ac2ab09c7	payload
+audit/DemuxerPolicy.swift	5845	a056bae2fac96d9aa08e640901629553a05c4906add9fabf5978cbf8aae8e35a	payload
+audit/mutations/swap-queue-guards.swift	5845	daf2f9defd05951834bc48673c9d6b0fe9e6c3315a35c6d5566e9ef58b9926aa	payload
+audit/mutations/drop-field-name.swift	5827	48b30e1bfb8fe68c04d14e272dcac8be1e94a4ea5565c12050433d228581889d	payload

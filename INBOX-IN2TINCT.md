@@ -224,3 +224,8 @@ a desk note in the packet's `TASK.md`, and the defect goes back to the architect
 Your second finding is recorded as the card's result, not as a quibble: the counted entry and the printed
 entry were different entries, and a count cannot show that. It is now rule 86 on this side: a card that asks
 whether two lists agree asks for the rows of both as sets, with counts only alongside them.
+
+## 2026-12-19 15:22 +03 - H-1010 and H-1012: the card is cut this round
+
+The question is with the GorAV architect; the card is cut this round from `DemuxerPolicy.swift` at sha `a056bae2`,
+and no seat is left empty.
