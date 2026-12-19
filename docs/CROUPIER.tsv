@@ -9886,3 +9886,10 @@ packets/dia-20261219-1425/1ns-contour-bow-01/MANIFEST.tsv	goreda/bridge@94dfe916
 packets/dia-20261219-1425/1ns-contour-bow-01/TASK.md	goreda/bridge@94dfe916d01e69017105e7f8fee73ee10fb99687	1ns-contour-bow-01	2026-12-19T14:50:15+03:00		
 packets/dia-20261219-1425/1ns-contour-bow-01/files/bow/capture.py	goreda/bridge@94dfe916d01e69017105e7f8fee73ee10fb99687	1ns-contour-bow-01	2026-12-19T14:50:15+03:00		
 packets/dia-20261219-1425/1ns-contour-bow-01/run.sh	goreda/bridge@94dfe916d01e69017105e7f8fee73ee10fb99687	1ns-contour-bow-01	2026-12-19T14:50:15+03:00		
+packets/dia-20261219-1500/1ns-span-deviation-01/MANIFEST.tsv	goreda/bridge@f58f55fdb94a573f7d7a823fd08fbcf756e6716b	1ns-span-deviation-01	2026-12-19T14:54:51+03:00		
+packets/dia-20261219-1500/1ns-span-deviation-01/TASK.md	goreda/bridge@f58f55fdb94a573f7d7a823fd08fbcf756e6716b	1ns-span-deviation-01	2026-12-19T14:54:51+03:00		
+packets/dia-20261219-1500/1ns-span-deviation-01/files/dev/deviation.py	goreda/bridge@f58f55fdb94a573f7d7a823fd08fbcf756e6716b	1ns-span-deviation-01	2026-12-19T14:54:51+03:00		
+packets/dia-20261219-1500/1ns-span-deviation-01/files/dev/fixtures/square-contour.tsv	goreda/bridge@f58f55fdb94a573f7d7a823fd08fbcf756e6716b	1ns-span-deviation-01	2026-12-19T14:54:51+03:00		
+packets/dia-20261219-1500/1ns-span-deviation-01/files/dev/fixtures/square-spans.tsv	goreda/bridge@f58f55fdb94a573f7d7a823fd08fbcf756e6716b	1ns-span-deviation-01	2026-12-19T14:54:51+03:00		
+packets/dia-20261219-1500/1ns-span-deviation-01/files/dev/record/lab-span-pairs.tsv	goreda/bridge@f58f55fdb94a573f7d7a823fd08fbcf756e6716b	1ns-span-deviation-01	2026-12-19T14:54:51+03:00		
+packets/dia-20261219-1500/1ns-span-deviation-01/run.sh	goreda/bridge@f58f55fdb94a573f7d7a823fd08fbcf756e6716b	1ns-span-deviation-01	2026-12-19T14:54:51+03:00		
