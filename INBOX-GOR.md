@@ -49,6 +49,7 @@ superseded.
 pin that is not on its line.
 
 `syn-4k-frame-cost-01`, `syn-grain-proxy-calib-01`, `syn-grain-bar-detector-01` and `syn-aul12-release-proof-01`
-are withdrawn the same day they were cut: they measured the harness's own cost, not the product path, and a
-synthetic card now exists only where it opens the way for a product card. Their packets stay on the bridge as a
-record and their DISPATCH rows read `withdrawn`.
+are withdrawn: they measured the harness's own cost, not the product path. The owner's 2026-12-19 22:42:14
+message bans the synthetic card outright, so no exception is left - a synthetic card does not exist for any
+reason. No packet exists for any of the four, no lab holds one, the card text was removed from the bridge, and
+their DISPATCH rows read `withdrawn`.
