@@ -1,0 +1,4 @@
+path	bytes	sha256	role
+harness.py	676	4b016cbbdca61a2f82c45bdea26f3de8fabd316589847f67e1c6a3aedd6f31db	payload
+ring-arm.json	51172	de13ee2d684f9d3b74a547ee90c3e4557cefba1e32ea5af28f3a54c131a374e3	payload
+ring.json	27961	6dd74ad098caf6852bc8ab63f3409d2e11fa9b44feeac605a5ab1097563f45b7	payload

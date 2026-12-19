@@ -252,3 +252,10 @@ same recorded line, and it adds the missing `export.render.total` scenario besid
 817x443. `in2-x265-noasm-01` takes the receipt line where the vendored x265 names itself `[noasm]`; that card
 states plainly that the build script is not on the bridge, so the architect pins the build entry point in the
 return.
+
+## 2026-12-19 21:33 +03 - two more cards: the conversion pass and the grain scale basis
+
+`in2-sws-convert-01` takes the 9.1 ms conversion pass against the rig's own 5 ms ceiling.
+`in2-grain-scale-01` takes the plan line's grain block, which names sourceH 1040, outputH 443 and effectiveH
+1080 in one place, and asks for one named basis. It states how it differs from `in2-render-raster-01` so the two
+are not the same card.

@@ -1,0 +1,4 @@
+path	bytes	sha256	role
+glyphs-shuffled.json	21352	0b1b419725ab045412fbd9ed083448d09fc9d1994e1b87e37c6bccddf74526e2	payload
+glyphs.json	21343	4164734b32367f4dd157f32fa1ac8e048d1b18d41e2765d627f51663608809b7	payload
+harness.py	762	d2dce97e62e6052031b815fcc85f0a19df06cb954e3f05223ff04ad62a2ac64c	payload
