@@ -1,4 +1,10 @@
 #!/usr/bin/env python3
+"""Two-way test for the tree gate: a clean tree passes, every dirty surface is refused.
+
+Surfaces: an authored record, product source, a commit message. Classes: a real home directory, a session id,
+a release tag, a resolution word, a media file name. Both directions are checked: the dirty case must be
+refused, and the clean or vocabulary case must pass.
+"""
 import os
 import shutil
 import subprocess
@@ -8,6 +14,10 @@ import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIX = os.path.join(HERE, 'tests', 'bridge-privacy')
 CHECK = os.path.join(HERE, 'check-bridge-privacy.py')
+# Built at run time so this file is not itself a home path the gate would find.
+REAL_HOME = '/Users/' + 'realname' + '/Downloads/x'
+
+fails = 0
 
 
 def run(root):
@@ -15,24 +25,64 @@ def run(root):
     return p.returncode, p.stdout
 
 
-fails = 0
-tmp = tempfile.mkdtemp()
-for name in ('clean', 'dirty'):
-    d = os.path.join(tmp, name)
-    shutil.copytree(os.path.join(FIX, name), d)
-    subprocess.run(['git', 'init', '-q', d], check=True)
-    subprocess.run(['git', '-C', d, 'add', '-A'], check=True)
-    rc, out = run(d)
-    if name == 'clean':
-        ok = rc == 0 and 'findings=0' in out
-        print('OK clean tree passes' if ok else 'FAIL clean tree should pass: rc=%d %s' % (rc, out.strip()))
-    else:
-        ok = rc != 0 and 'HOME_PATH=' in out and 'SESSION_ID=' in out and 'MEDIA_TAG=' in out
-        print('OK dirty tree refused: %s' % out.strip().splitlines()[-1] if ok else 'FAIL dirty tree: rc=%d %s' % (rc, out.strip()))
+def repo(path, message='clean commit'):
+    subprocess.run(['git', 'init', '-q', path], check=True)
+    subprocess.run(['git', '-C', path, 'add', '-A'], check=True)
+    subprocess.run(['git', '-C', path, '-c', 'user.email=t@l', '-c', 'user.name=t', 'commit', '-q', '-m', message],
+                   check=True)
+    return path
+
+
+def check(name, ok, out):
+    global fails
+    tail = out.strip().splitlines()[-1] if out.strip() else ''
+    print(('OK %s' % name) if ok else ('FAIL %s: %s' % (name, tail)))
     if not ok:
         fails += 1
-shutil.rmtree(tmp, ignore_errors=True)
-print('checks=2 fails=%d' % fails)
+
+
+tmp = tempfile.mkdtemp()
+try:
+    d = os.path.join(tmp, 'clean')
+    shutil.copytree(os.path.join(FIX, 'clean'), d)
+    repo(d)
+    rc, out = run(d)
+    check('clean tree passes', rc == 0 and 'findings=0' in out, out)
+
+    d = os.path.join(tmp, 'warn')
+    shutil.copytree(os.path.join(FIX, 'warn'), d)
+    repo(d)
+    rc, out = run(d)
+    check('resolution, fixture name and bare stamp warn only',
+          rc == 0 and 'fail=0' in out and 'RESOLUTION=' in out and 'MEDIA_FILE=' in out, out)
+
+    d = os.path.join(tmp, 'dirty')
+    shutil.copytree(os.path.join(FIX, 'dirty'), d)
+    repo(d)
+    rc, out = run(d)
+    check('authored home, session and release tag refused',
+          rc != 0 and 'FAIL HOME_PATH' in out and 'FAIL SESSION_ID' in out and 'FAIL RELEASE_TAG' in out, out)
+    check('source home blocks, source release tag warns',
+          rc != 0 and 'source.py:1: FAIL HOME_PATH' in out and 'source.py:2: WARN RELEASE_TAG' in out, out)
+
+    d = os.path.join(tmp, 'commit')
+    shutil.copytree(os.path.join(FIX, 'clean'), d)
+    repo(d, message='round: measured under ' + REAL_HOME)
+    rc, out = run(d)
+    check('commit message home refused', rc != 0 and 'commit_HOME_PATH=' in out, out)
+
+    d = os.path.join(tmp, 'anon')
+    shutil.copytree(os.path.join(FIX, 'clean'), d)
+    open(os.path.join(d, 'docs', 'anon.md'), 'w').write(
+        'player=20260101-000000-0000 at /Users/builder/x, /Users/runner/y, /Users/x/z\n')
+    repo(d)
+    rc, out = run(d)
+    check('anonymised session and placeholder homes pass', rc == 0 and 'SESSION_ID=' not in out, out)
+finally:
+    shutil.rmtree(tmp, ignore_errors=True)
+
+print('checks=6 fails=%d' % fails)
 if fails:
-    print('SELFTEST_FAIL'); sys.exit(1)
+    print('SELFTEST_FAIL')
+    sys.exit(1)
 print('SELFTEST_OK')

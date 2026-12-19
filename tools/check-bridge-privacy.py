@@ -7,7 +7,7 @@ directory, a player session id, or - in an authored record - a media name.
 Four surfaces, one severity table (rule 101):
 
   surface          real home dir   session id   media tag / media file name
-  authored record       FAIL          FAIL                 FAIL
+  authored record       FAIL          FAIL                 tag FAIL, file WARN
   product source        FAIL          FAIL                 WARN
   commit message        FAIL          FAIL                 WARN
 
@@ -35,12 +35,16 @@ HOME_LINUX = re.compile(r'/home/([A-Za-z0-9._-]+)/')
 ALLOWED_SESSIONS = {'20260101-000000-0000'}
 SESSION_ID = re.compile(r'(?i)\b(?:player|session|oturum|sess|sid)\b\s*[=:]\s*["\']?\d{8}-\d{6}(?:-[0-9a-z]{2,})?')
 STAMP = re.compile(r'\b\d{8}-\d{6}\b')
-MEDIA_TAG = re.compile(r'\b(?:1080p|2160p|720p|480p|WEB-DL|WEBRip|BluRay|BDRip)\b')
+# A release tag is the trace of a real media file. A resolution word is the product's own vocabulary.
+RELEASE_TAG = re.compile(r'\b(?:WEB-DL|WEBRip|BluRay|BDRip|AMZN|DD_?5[._]1)\b')
+RESOLUTION = re.compile(r'\b(?:1080p|2160p|720p|480p)\b')
 MEDIA_FILE = re.compile(r'[A-Za-z0-9._-]{12,}\.(?:mp4|mkv|mov|m4v|avi)\b')
 
 SOURCE_EXT = ('.swift', '.rs', '.c', '.h', '.m', '.mm', '.py', '.lua', '.js', '.mjs', '.ts', '.yml', '.yaml',
               '.sh', '.toml', '.pbxproj', '.cpp', '.hpp', '.json', '.plist', '.strings', '.xcconfig')
 SOURCE_DIRS = ('snapshots/', 'native/', 'inputs/', 'artifacts/', 'evidence/', 'receipts/', 'tools/')
+# The gate's own corpus: the dirty fixtures exist to be refused, so the tree scan skips them.
+SKIP = ('tools/tests/',)
 
 
 def surface(path):
@@ -57,8 +61,9 @@ def severity(kind, where):
         return 'FAIL'
     if kind == 'STAMP':
         return 'WARN'
-    # MEDIA_TAG / MEDIA_FILE
-    if where == 'authored':
+    # A release tag blocks in an authored record. A resolution word and a media file name cannot be told from
+    # the product's own vocabulary and a synthetic fixture name, so they warn everywhere.
+    if kind == 'RELEASE_TAG' and where == 'authored':
         return 'FAIL'
     return 'WARN'
 
@@ -78,8 +83,10 @@ def classify(text):
             return 'SESSION_ID'
     if STAMP.search(text):
         return 'STAMP'
-    if MEDIA_TAG.search(text):
-        return 'MEDIA_TAG'
+    if RELEASE_TAG.search(text):
+        return 'RELEASE_TAG'
+    if RESOLUTION.search(text):
+        return 'RESOLUTION'
     if MEDIA_FILE.search(text):
         return 'MEDIA_FILE'
     return None
@@ -92,7 +99,7 @@ def tracked(root):
 
 def file_hits(root):
     """One git grep over the whole tracked tree, at git speed."""
-    rx = '|'.join(p.pattern for p in (HOME_MAC, HOME_LINUX, SESSION_ID, STAMP, MEDIA_TAG, MEDIA_FILE))
+    rx = '|'.join(p.pattern for p in (HOME_MAC, HOME_LINUX, SESSION_ID, STAMP, RELEASE_TAG, RESOLUTION, MEDIA_FILE))
     p = subprocess.run(['git', '-C', root, 'grep', '-n', '-I', '-P', '-e', rx, '--'],
                        capture_output=True, text=True)
     if p.returncode not in (0, 1):
@@ -137,6 +144,8 @@ def main():
         if len(parts) < 3:
             continue
         path, num, text = parts
+        if path.startswith(SKIP):
+            continue
         if a.authored_only and surface(path) != 'authored':
             continue
         kind = classify(text)

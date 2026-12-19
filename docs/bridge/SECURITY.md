@@ -25,11 +25,14 @@ comment may not.
 - `tools/check-bridge-privacy.py` over the tree: every tracked file and every commit message, at git speed. The
   severity depends on the surface, not on the class alone:
 
-  | surface | real home dir | session id | media tag / media file name |
-  | --- | --- | --- | --- |
-  | authored record | FAIL | FAIL | FAIL |
-  | product source | FAIL | FAIL | WARN |
-  | commit message | FAIL | FAIL | WARN |
+  | surface | real home dir | session id | release tag | resolution word, media file name |
+  | --- | --- | --- | --- | --- |
+  | authored record | FAIL | FAIL | FAIL | WARN |
+  | product source | FAIL | FAIL | WARN | WARN |
+  | commit message | FAIL | FAIL | WARN | WARN |
+
+  A release tag is the trace of a real media file; a resolution word and a fixture file name are the product's
+  own vocabulary and a synthetic name, so they warn and only a person can judge them.
 
   A home directory is judged by its name: the gate carries the placeholder allowlist (`/Users/builder`, `/Users/x`,
   `/Users/person`, `/Users/runner`, and the rest) and every other name is a `FAIL`. A bare date-time stamp is not a
