@@ -14,6 +14,10 @@ card	lab	packet	cut_ts	post_sha256	legacy_payload_sha
 - **legacy_payload_sha** - for rows written before the change described below, the value the fifth
   column carried then: the sha256 of one payload file the feed picked, not the manifest. Empty for
   every row written under the current convention.
+- **superseded_manifest_sha** - when a card is re-cut after its row was written, the manifest digest the
+  row carried before the re-cut. The row is updated in place, never duplicated: one row per card, so a
+  reader never sees two rows for one card and has to guess which is live. Empty for a card that was
+  never re-cut after placement.
 
 ## What changed, when, and why
 
