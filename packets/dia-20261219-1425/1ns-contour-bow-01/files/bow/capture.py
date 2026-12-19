@@ -20,6 +20,7 @@ PX_PER_EM = 512.0 / EM
 SS = 4
 INK = 0.5
 EPS = 0.75
+TOLERANCE = 0.25               # capture tolerance: one sub-sample cell at 4x supersampling
 
 
 def to_px(x, y):
@@ -363,8 +364,11 @@ def report(window=2, degrees=60.0):
     print("SUMMARY quantiles p50=%.4f p90=%.4f p99=%.4f max=%.4f"
           % (quantile(bows, 0.5), quantile(bows, 0.9), quantile(bows, 0.99),
              max(bows) if bows else 0.0))
-    print("SUMMARY above_1px=%d above_2px=%d above_2px_and_chord_gt_8=%d"
-          % (sum(1 for b in bows if b > 1.0), sum(1 for b in bows if b > 2.0),
+    # The card asks how much of the bow sits above the capture tolerance, so the tolerance count
+    # is part of the summary and not left to the reader. 0.25 px is the supersample lattice spacing.
+    print("SUMMARY above_tolerance_0p25px=%d above_1px=%d above_2px=%d above_2px_and_chord_gt_8=%d"
+          % (sum(1 for b in bows if b > TOLERANCE),
+             sum(1 for b in bows if b > 1.0), sum(1 for b in bows if b > 2.0),
              sum(1 for r in measurable if r[2] >= 4 and r[4] > 2.0 and r[3] > 8.0)))
     # The disc is the control: a circle has no corners, so the rule must give it exactly two
     # endpoints and two half-circle arcs. Any corner rule that fragments it is refused here.
