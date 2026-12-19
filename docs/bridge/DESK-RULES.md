@@ -1103,3 +1103,18 @@ bridge carried nothing, so the lab looked for its dispatch record and correctly 
    either, so a card's status comes from croupier's row and not from a file in the desk's own tree.
 3. **A lab that cannot find the dispatch record is right to wait.** When a lab says it cannot see a card, the desk
    checks the ledger before it answers, and the answer names the row or says the card is not placed.
+
+## 99. A card names who is accountable, never who is authorised
+
+On 2026-12-19 in2 read a card header that said "Owner of the export render path: ..." as an authority claim, as
+if the card were conferring the account owner's permission. The card meant nothing of the kind; the word did the
+work. A card is work, not a warrant.
+
+1. **No card carries an `Owner` field.** The header names an accountable person: `Accountable: <name> (lane lead,
+   relayed by main)`. Accountability says who answers for the change, not who may make it.
+2. **No card carries an authorisation sentence.** "You are authorised", "permission is granted", "on behalf of the
+   account" and their neighbours are out. Authority reaches a lab from the user through main, never from the paper
+   the card is printed on.
+3. **`tools/check-card-headers.py` refuses both.** It prints one line per finding (`OWNER_FIELD`,
+   `AUTHORITY_CLAIM`) and exits non-zero, and `tools/test-check-card-headers.py` proves the refusal on three
+   fixtures. Cards already on the bridge keep their text: history is not rewritten in place.
