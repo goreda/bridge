@@ -1,0 +1,310 @@
+Building for debugging...
+[0/7] Write swift-version--28DAB2B2C22CD5AC.txt
+[1/7] Write sources
+[4/8] Emitting module GorAVSubtitles
+[5/25] Compiling GorAVSubtitles ASSParser.swift
+[6/25] Compiling GorAVSubtitles EmbeddedCuePacket.swift
+[7/25] Compiling GorAVSubtitles EmbeddedCueSession.swift
+[8/25] Compiling GorAVSubtitles SRTParser.swift
+[9/25] Compiling GorAVSubtitles SubtitleAutoLoad.swift
+[10/25] Compiling GorAVSubtitles SubtitleController.swift
+[11/25] Compiling GorAVSubtitles SubtitleCue.swift
+[12/25] Compiling GorAVSubtitles SubtitleCueDelivery.swift
+[13/25] Compiling GorAVSubtitles SubtitleCueOutput.swift
+[14/25] Compiling GorAVSubtitles SubtitlePacketSequencer.swift
+[15/25] Compiling GorAVSubtitles SubtitlePlan.swift
+[16/25] Compiling GorAVSubtitles SubtitleSchedule.swift
+[17/25] Compiling GorAVSubtitles SubtitleSidecarPlan.swift
+[18/25] Compiling GorAVSubtitles SubtitleSidecarSession.swift
+[19/25] Compiling GorAVSubtitles SubtitleTrack.swift
+[20/25] Compiling GorAVSubtitles SubtitleTypography.swift
+[21/25] Compiling GorAVSubtitles VTTParser.swift
+error: emit-module command failed with exit code 1 (use -v to see invocation)
+[23/27] Emitting module run
+/tmp/gorci/pkt-20261219/p414/red/Sources/run/ASSCOLOURREFUSAL-tests.swift:31:42: error: type 'ASSParser' has no member 'parseColourOutcome'
+ 29 | // 1. the conversion itself is unchanged: 8 digits keep alpha, 6 digits get alpha 0,
+ 30 | //    and the BGR -> RGB swap still happens (an asymmetric vector catches a swap bug).
+ 31 | if case .success(let opaque) = ASSParser.parseColourOutcome("&H00FFFFFF") {
+    |                                          `- error: type 'ASSParser' has no member 'parseColourOutcome'
+ 32 |     check("8-digit &H00FFFFFF decodes to 0x00FFFFFF", opaque == 0x00FFFFFF, "got \(String(opaque, radix: 16))")
+ 33 | } else { check("8-digit &H00FFFFFF decodes to 0x00FFFFFF", false, "refused") }
+
+/tmp/gorci/pkt-20261219/p414/red/Sources/run/ASSCOLOURREFUSAL-tests.swift:34:43: error: type 'ASSParser' has no member 'parseColourOutcome'
+ 32 |     check("8-digit &H00FFFFFF decodes to 0x00FFFFFF", opaque == 0x00FFFFFF, "got \(String(opaque, radix: 16))")
+ 33 | } else { check("8-digit &H00FFFFFF decodes to 0x00FFFFFF", false, "refused") }
+ 34 | if case .success(let swapped) = ASSParser.parseColourOutcome("&H80112233") {
+    |                                           `- error: type 'ASSParser' has no member 'parseColourOutcome'
+ 35 |     check("8-digit &H80112233 decodes to 0x80332211", swapped == 0x80332211, "got \(String(swapped, radix: 16))")
+ 36 | } else { check("8-digit &H80112233 decodes to 0x80332211", false, "refused") }
+
+/tmp/gorci/pkt-20261219/p414/red/Sources/run/ASSCOLOURREFUSAL-tests.swift:37:41: error: type 'ASSParser' has no member 'parseColourOutcome'
+ 35 |     check("8-digit &H80112233 decodes to 0x80332211", swapped == 0x80332211, "got \(String(swapped, radix: 16))")
+ 36 | } else { check("8-digit &H80112233 decodes to 0x80332211", false, "refused") }
+ 37 | if case .success(let short) = ASSParser.parseColourOutcome("&H123456") {
+    |                                         `- error: type 'ASSParser' has no member 'parseColourOutcome'
+ 38 |     check("6-digit &H123456 decodes with alpha 0", short == 0x00563412, "got \(String(short, radix: 16))")
+ 39 | } else { check("6-digit &H123456 decodes with alpha 0", false, "refused") }
+
+/tmp/gorci/pkt-20261219/p414/red/Sources/run/ASSCOLOURREFUSAL-tests.swift:42:41: error: type 'ASSParser' has no member 'parseColourOutcome'
+ 40 | 
+ 41 | // 2. the prefix is case-insensitive and the field is trimmed, as before.
+ 42 | if case .success(let lower) = ASSParser.parseColourOutcome("&h80112233") {
+    |                                         `- error: type 'ASSParser' has no member 'parseColourOutcome'
+ 43 |     check("a lowercase &h prefix is accepted", lower == 0x80332211, "got \(String(lower, radix: 16))")
+ 44 | } else { check("a lowercase &h prefix is accepted", false, "refused") }
+
+/tmp/gorci/pkt-20261219/p414/red/Sources/run/ASSCOLOURREFUSAL-tests.swift:45:42: error: type 'ASSParser' has no member 'parseColourOutcome'
+ 43 |     check("a lowercase &h prefix is accepted", lower == 0x80332211, "got \(String(lower, radix: 16))")
+ 44 | } else { check("a lowercase &h prefix is accepted", false, "refused") }
+ 45 | if case .success(let padded) = ASSParser.parseColourOutcome("  &H80112233  ") {
+    |                                          `- error: type 'ASSParser' has no member 'parseColourOutcome'
+ 46 |     check("surrounding whitespace is trimmed", padded == 0x80332211, "got \(String(padded, radix: 16))")
+ 47 | } else { check("surrounding whitespace is trimmed", false, "refused") }
+
+/tmp/gorci/pkt-20261219/p414/red/Sources/run/ASSCOLOURREFUSAL-tests.swift:50:38: error: type 'ASSParser' has no member 'parseColourOutcome'
+ 48 | 
+ 49 | // 3. every refusal is its own case, and carries what it saw.
+ 50 | if case .failure(.empty) = ASSParser.parseColourOutcome("") {
+    |                                      `- error: type 'ASSParser' has no member 'parseColourOutcome'
+ 51 |     check("an empty field is named .empty", true)
+ 52 | } else { check("an empty field is named .empty", false) }
+
+/tmp/gorci/pkt-20261219/p414/red/Sources/run/ASSCOLOURREFUSAL-tests.swift:53:38: error: type 'ASSParser' has no member 'parseColourOutcome'
+ 51 |     check("an empty field is named .empty", true)
+ 52 | } else { check("an empty field is named .empty", false) }
+ 53 | if case .failure(.empty) = ASSParser.parseColourOutcome("   ") {
+    |                                      `- error: type 'ASSParser' has no member 'parseColourOutcome'
+ 54 |     check("a whitespace-only field is named .empty", true)
+ 55 | } else { check("a whitespace-only field is named .empty", false) }
+
+/tmp/gorci/pkt-20261219/p414/red/Sources/run/ASSCOLOURREFUSAL-tests.swift:56:56: error: type 'ASSParser' has no member 'parseColourOutcome'
+ 54 |     check("a whitespace-only field is named .empty", true)
+ 55 | } else { check("a whitespace-only field is named .empty", false) }
+ 56 | if case .failure(.missingPrefix("112233")) = ASSParser.parseColourOutcome("112233") {
+    |                                                        `- error: type 'ASSParser' has no member 'parseColourOutcome'
+ 57 |     check("a field without &H is named .missingPrefix", true)
+ 58 | } else { check("a field without &H is named .missingPrefix", false) }
+
+/tmp/gorci/pkt-20261219/p414/red/Sources/run/ASSCOLOURREFUSAL-tests.swift:59:47: error: type 'ASSParser' has no member 'parseColourOutcome'
+ 57 |     check("a field without &H is named .missingPrefix", true)
+ 58 | } else { check("a field without &H is named .missingPrefix", false) }
+ 59 | if case .failure(.wrongLength(5)) = ASSParser.parseColourOutcome("&H12345") {
+    |                                               `- error: type 'ASSParser' has no member 'parseColourOutcome'
+ 60 |     check("5 hex digits are named .wrongLength(5)", true)
+ 61 | } else { check("5 hex digits are named .wrongLength(5)", false) }
+
+/tmp/gorci/pkt-20261219/p414/red/Sources/run/ASSCOLOURREFUSAL-tests.swift:62:47: error: type 'ASSParser' has no member 'parseColourOutcome'
+ 60 |     check("5 hex digits are named .wrongLength(5)", true)
+ 61 | } else { check("5 hex digits are named .wrongLength(5)", false) }
+ 62 | if case .failure(.wrongLength(7)) = ASSParser.parseColourOutcome("&H1234567") {
+    |                                               `- error: type 'ASSParser' has no member 'parseColourOutcome'
+ 63 |     check("7 hex digits are named .wrongLength(7)", true)
+ 64 | } else { check("7 hex digits are named .wrongLength(7)", false) }
+
+/tmp/gorci/pkt-20261219/p414/red/Sources/run/ASSCOLOURREFUSAL-tests.swift:65:49: error: type 'ASSParser' has no member 'parseColourOutcome'
+ 63 |     check("7 hex digits are named .wrongLength(7)", true)
+ 64 | } else { check("7 hex digits are named .wrongLength(7)", false) }
+ 65 | if case .failure(.nonHex("GGGGGG")) = ASSParser.parseColourOutcome("&HGGGGGG") {
+    |                                                 `- error: type 'ASSParser' has no member 'parseColourOutcome'
+ 66 |     check("non-hex digits are named .nonHex", true)
+ 67 | } else { check("non-hex digits are named .nonHex", false) }
+
+/tmp/gorci/pkt-20261219/p414/red/Sources/run/ASSCOLOURREFUSAL-tests.swift:69:17: error: type 'ASSParser' has no member 'ASSColourRefusal'
+ 67 | } else { check("non-hex digits are named .nonHex", false) }
+ 68 | check("the refusal reads as a sentence",
+ 69 |       ASSParser.ASSColourRefusal.wrongLength(5).description == "5 hex digits (6 or 8 expected)",
+    |                 `- error: type 'ASSParser' has no member 'ASSColourRefusal'
+ 70 |       "got \(ASSParser.ASSColourRefusal.wrongLength(5).description)")
+ 71 | 
+
+/tmp/gorci/pkt-20261219/p414/red/Sources/run/ASSCOLOURREFUSAL-tests.swift:70:24: error: type 'ASSParser' has no member 'ASSColourRefusal'
+ 68 | check("the refusal reads as a sentence",
+ 69 |       ASSParser.ASSColourRefusal.wrongLength(5).description == "5 hex digits (6 or 8 expected)",
+ 70 |       "got \(ASSParser.ASSColourRefusal.wrongLength(5).description)")
+    |                        `- error: type 'ASSParser' has no member 'ASSColourRefusal'
+ 71 | 
+ 72 | // 4. the caller that used to drop the distinction now keeps it: a style whose
+
+/tmp/gorci/pkt-20261219/p414/red/Sources/run/ASSCOLOURREFUSAL-tests.swift:80:14: error: value of type 'ASSParser.Style' has no member 'borderColourRefusal'
+ 78 |     check("a malformed OutlineColour leaves borderColour nil", s?.borderColour == nil)
+ 79 |     check("a malformed OutlineColour is recorded on the style",
+ 80 |           s?.borderColourRefusal == .wrongLength(5),
+    |              `- error: value of type 'ASSParser.Style' has no member 'borderColourRefusal'
+ 81 |           "got \(String(describing: s?.borderColourRefusal))")
+ 82 | } catch { check("a malformed OutlineColour parses the style", false, "\(error)") }
+
+/tmp/gorci/pkt-20261219/p414/red/Sources/run/ASSCOLOURREFUSAL-tests.swift:81:40: error: value of type 'ASSParser.Style' has no member 'borderColourRefusal'
+ 79 |     check("a malformed OutlineColour is recorded on the style",
+ 80 |           s?.borderColourRefusal == .wrongLength(5),
+ 81 |           "got \(String(describing: s?.borderColourRefusal))")
+    |                                        `- error: value of type 'ASSParser.Style' has no member 'borderColourRefusal'
+ 82 | } catch { check("a malformed OutlineColour parses the style", false, "\(error)") }
+ 83 | 
+
+/tmp/gorci/pkt-20261219/p414/red/Sources/run/ASSCOLOURREFUSAL-tests.swift:88:57: error: value of type 'ASSParser.Style' has no member 'borderColourRefusal'
+ 86 |     let s = absent.styles.first
+ 87 |     check("an empty OutlineColour leaves borderColour nil", s?.borderColour == nil)
+ 88 |     check("an empty OutlineColour is not a refusal", s?.borderColourRefusal == nil,
+    |                                                         `- error: value of type 'ASSParser.Style' has no member 'borderColourRefusal'
+ 89 |           "got \(String(describing: s?.borderColourRefusal))")
+ 90 | } catch { check("an empty OutlineColour parses the style", false, "\(error)") }
+
+/tmp/gorci/pkt-20261219/p414/red/Sources/run/ASSCOLOURREFUSAL-tests.swift:89:40: error: value of type 'ASSParser.Style' has no member 'borderColourRefusal'
+ 87 |     check("an empty OutlineColour leaves borderColour nil", s?.borderColour == nil)
+ 88 |     check("an empty OutlineColour is not a refusal", s?.borderColourRefusal == nil,
+ 89 |           "got \(String(describing: s?.borderColourRefusal))")
+    |                                        `- error: value of type 'ASSParser.Style' has no member 'borderColourRefusal'
+ 90 | } catch { check("an empty OutlineColour parses the style", false, "\(error)") }
+ 91 | 
+
+/tmp/gorci/pkt-20261219/p414/red/Sources/run/ASSCOLOURREFUSAL-tests.swift:96:55: error: value of type 'ASSParser.Style' has no member 'borderColourRefusal'
+ 94 |     let s = good.styles.first
+ 95 |     check("a good OutlineColour still decodes", s?.borderColour != nil)
+ 96 |     check("a good OutlineColour is not a refusal", s?.borderColourRefusal == nil)
+    |                                                       `- error: value of type 'ASSParser.Style' has no member 'borderColourRefusal'
+ 97 | } catch { check("a good OutlineColour parses the style", false, "\(error)") }
+ 98 | 
+[24/28] Compiling run ASSCOLOURREFUSAL-tests.swift
+/tmp/gorci/pkt-20261219/p414/red/Sources/run/ASSCOLOURREFUSAL-tests.swift:31:42: error: type 'ASSParser' has no member 'parseColourOutcome'
+ 29 | // 1. the conversion itself is unchanged: 8 digits keep alpha, 6 digits get alpha 0,
+ 30 | //    and the BGR -> RGB swap still happens (an asymmetric vector catches a swap bug).
+ 31 | if case .success(let opaque) = ASSParser.parseColourOutcome("&H00FFFFFF") {
+    |                                          `- error: type 'ASSParser' has no member 'parseColourOutcome'
+ 32 |     check("8-digit &H00FFFFFF decodes to 0x00FFFFFF", opaque == 0x00FFFFFF, "got \(String(opaque, radix: 16))")
+ 33 | } else { check("8-digit &H00FFFFFF decodes to 0x00FFFFFF", false, "refused") }
+
+/tmp/gorci/pkt-20261219/p414/red/Sources/run/ASSCOLOURREFUSAL-tests.swift:34:43: error: type 'ASSParser' has no member 'parseColourOutcome'
+ 32 |     check("8-digit &H00FFFFFF decodes to 0x00FFFFFF", opaque == 0x00FFFFFF, "got \(String(opaque, radix: 16))")
+ 33 | } else { check("8-digit &H00FFFFFF decodes to 0x00FFFFFF", false, "refused") }
+ 34 | if case .success(let swapped) = ASSParser.parseColourOutcome("&H80112233") {
+    |                                           `- error: type 'ASSParser' has no member 'parseColourOutcome'
+ 35 |     check("8-digit &H80112233 decodes to 0x80332211", swapped == 0x80332211, "got \(String(swapped, radix: 16))")
+ 36 | } else { check("8-digit &H80112233 decodes to 0x80332211", false, "refused") }
+
+/tmp/gorci/pkt-20261219/p414/red/Sources/run/ASSCOLOURREFUSAL-tests.swift:37:41: error: type 'ASSParser' has no member 'parseColourOutcome'
+ 35 |     check("8-digit &H80112233 decodes to 0x80332211", swapped == 0x80332211, "got \(String(swapped, radix: 16))")
+ 36 | } else { check("8-digit &H80112233 decodes to 0x80332211", false, "refused") }
+ 37 | if case .success(let short) = ASSParser.parseColourOutcome("&H123456") {
+    |                                         `- error: type 'ASSParser' has no member 'parseColourOutcome'
+ 38 |     check("6-digit &H123456 decodes with alpha 0", short == 0x00563412, "got \(String(short, radix: 16))")
+ 39 | } else { check("6-digit &H123456 decodes with alpha 0", false, "refused") }
+
+/tmp/gorci/pkt-20261219/p414/red/Sources/run/ASSCOLOURREFUSAL-tests.swift:42:41: error: type 'ASSParser' has no member 'parseColourOutcome'
+ 40 | 
+ 41 | // 2. the prefix is case-insensitive and the field is trimmed, as before.
+ 42 | if case .success(let lower) = ASSParser.parseColourOutcome("&h80112233") {
+    |                                         `- error: type 'ASSParser' has no member 'parseColourOutcome'
+ 43 |     check("a lowercase &h prefix is accepted", lower == 0x80332211, "got \(String(lower, radix: 16))")
+ 44 | } else { check("a lowercase &h prefix is accepted", false, "refused") }
+
+/tmp/gorci/pkt-20261219/p414/red/Sources/run/ASSCOLOURREFUSAL-tests.swift:45:42: error: type 'ASSParser' has no member 'parseColourOutcome'
+ 43 |     check("a lowercase &h prefix is accepted", lower == 0x80332211, "got \(String(lower, radix: 16))")
+ 44 | } else { check("a lowercase &h prefix is accepted", false, "refused") }
+ 45 | if case .success(let padded) = ASSParser.parseColourOutcome("  &H80112233  ") {
+    |                                          `- error: type 'ASSParser' has no member 'parseColourOutcome'
+ 46 |     check("surrounding whitespace is trimmed", padded == 0x80332211, "got \(String(padded, radix: 16))")
+ 47 | } else { check("surrounding whitespace is trimmed", false, "refused") }
+
+/tmp/gorci/pkt-20261219/p414/red/Sources/run/ASSCOLOURREFUSAL-tests.swift:50:38: error: type 'ASSParser' has no member 'parseColourOutcome'
+ 48 | 
+ 49 | // 3. every refusal is its own case, and carries what it saw.
+ 50 | if case .failure(.empty) = ASSParser.parseColourOutcome("") {
+    |                                      `- error: type 'ASSParser' has no member 'parseColourOutcome'
+ 51 |     check("an empty field is named .empty", true)
+ 52 | } else { check("an empty field is named .empty", false) }
+
+/tmp/gorci/pkt-20261219/p414/red/Sources/run/ASSCOLOURREFUSAL-tests.swift:53:38: error: type 'ASSParser' has no member 'parseColourOutcome'
+ 51 |     check("an empty field is named .empty", true)
+ 52 | } else { check("an empty field is named .empty", false) }
+ 53 | if case .failure(.empty) = ASSParser.parseColourOutcome("   ") {
+    |                                      `- error: type 'ASSParser' has no member 'parseColourOutcome'
+ 54 |     check("a whitespace-only field is named .empty", true)
+ 55 | } else { check("a whitespace-only field is named .empty", false) }
+
+/tmp/gorci/pkt-20261219/p414/red/Sources/run/ASSCOLOURREFUSAL-tests.swift:56:56: error: type 'ASSParser' has no member 'parseColourOutcome'
+ 54 |     check("a whitespace-only field is named .empty", true)
+ 55 | } else { check("a whitespace-only field is named .empty", false) }
+ 56 | if case .failure(.missingPrefix("112233")) = ASSParser.parseColourOutcome("112233") {
+    |                                                        `- error: type 'ASSParser' has no member 'parseColourOutcome'
+ 57 |     check("a field without &H is named .missingPrefix", true)
+ 58 | } else { check("a field without &H is named .missingPrefix", false) }
+
+/tmp/gorci/pkt-20261219/p414/red/Sources/run/ASSCOLOURREFUSAL-tests.swift:59:47: error: type 'ASSParser' has no member 'parseColourOutcome'
+ 57 |     check("a field without &H is named .missingPrefix", true)
+ 58 | } else { check("a field without &H is named .missingPrefix", false) }
+ 59 | if case .failure(.wrongLength(5)) = ASSParser.parseColourOutcome("&H12345") {
+    |                                               `- error: type 'ASSParser' has no member 'parseColourOutcome'
+ 60 |     check("5 hex digits are named .wrongLength(5)", true)
+ 61 | } else { check("5 hex digits are named .wrongLength(5)", false) }
+
+/tmp/gorci/pkt-20261219/p414/red/Sources/run/ASSCOLOURREFUSAL-tests.swift:62:47: error: type 'ASSParser' has no member 'parseColourOutcome'
+ 60 |     check("5 hex digits are named .wrongLength(5)", true)
+ 61 | } else { check("5 hex digits are named .wrongLength(5)", false) }
+ 62 | if case .failure(.wrongLength(7)) = ASSParser.parseColourOutcome("&H1234567") {
+    |                                               `- error: type 'ASSParser' has no member 'parseColourOutcome'
+ 63 |     check("7 hex digits are named .wrongLength(7)", true)
+ 64 | } else { check("7 hex digits are named .wrongLength(7)", false) }
+
+/tmp/gorci/pkt-20261219/p414/red/Sources/run/ASSCOLOURREFUSAL-tests.swift:65:49: error: type 'ASSParser' has no member 'parseColourOutcome'
+ 63 |     check("7 hex digits are named .wrongLength(7)", true)
+ 64 | } else { check("7 hex digits are named .wrongLength(7)", false) }
+ 65 | if case .failure(.nonHex("GGGGGG")) = ASSParser.parseColourOutcome("&HGGGGGG") {
+    |                                                 `- error: type 'ASSParser' has no member 'parseColourOutcome'
+ 66 |     check("non-hex digits are named .nonHex", true)
+ 67 | } else { check("non-hex digits are named .nonHex", false) }
+
+/tmp/gorci/pkt-20261219/p414/red/Sources/run/ASSCOLOURREFUSAL-tests.swift:69:17: error: type 'ASSParser' has no member 'ASSColourRefusal'
+ 67 | } else { check("non-hex digits are named .nonHex", false) }
+ 68 | check("the refusal reads as a sentence",
+ 69 |       ASSParser.ASSColourRefusal.wrongLength(5).description == "5 hex digits (6 or 8 expected)",
+    |                 `- error: type 'ASSParser' has no member 'ASSColourRefusal'
+ 70 |       "got \(ASSParser.ASSColourRefusal.wrongLength(5).description)")
+ 71 | 
+
+/tmp/gorci/pkt-20261219/p414/red/Sources/run/ASSCOLOURREFUSAL-tests.swift:70:24: error: type 'ASSParser' has no member 'ASSColourRefusal'
+ 68 | check("the refusal reads as a sentence",
+ 69 |       ASSParser.ASSColourRefusal.wrongLength(5).description == "5 hex digits (6 or 8 expected)",
+ 70 |       "got \(ASSParser.ASSColourRefusal.wrongLength(5).description)")
+    |                        `- error: type 'ASSParser' has no member 'ASSColourRefusal'
+ 71 | 
+ 72 | // 4. the caller that used to drop the distinction now keeps it: a style whose
+
+/tmp/gorci/pkt-20261219/p414/red/Sources/run/ASSCOLOURREFUSAL-tests.swift:80:14: error: value of type 'ASSParser.Style' has no member 'borderColourRefusal'
+ 78 |     check("a malformed OutlineColour leaves borderColour nil", s?.borderColour == nil)
+ 79 |     check("a malformed OutlineColour is recorded on the style",
+ 80 |           s?.borderColourRefusal == .wrongLength(5),
+    |              `- error: value of type 'ASSParser.Style' has no member 'borderColourRefusal'
+ 81 |           "got \(String(describing: s?.borderColourRefusal))")
+ 82 | } catch { check("a malformed OutlineColour parses the style", false, "\(error)") }
+
+/tmp/gorci/pkt-20261219/p414/red/Sources/run/ASSCOLOURREFUSAL-tests.swift:81:40: error: value of type 'ASSParser.Style' has no member 'borderColourRefusal'
+ 79 |     check("a malformed OutlineColour is recorded on the style",
+ 80 |           s?.borderColourRefusal == .wrongLength(5),
+ 81 |           "got \(String(describing: s?.borderColourRefusal))")
+    |                                        `- error: value of type 'ASSParser.Style' has no member 'borderColourRefusal'
+ 82 | } catch { check("a malformed OutlineColour parses the style", false, "\(error)") }
+ 83 | 
+
+/tmp/gorci/pkt-20261219/p414/red/Sources/run/ASSCOLOURREFUSAL-tests.swift:88:57: error: value of type 'ASSParser.Style' has no member 'borderColourRefusal'
+ 86 |     let s = absent.styles.first
+ 87 |     check("an empty OutlineColour leaves borderColour nil", s?.borderColour == nil)
+ 88 |     check("an empty OutlineColour is not a refusal", s?.borderColourRefusal == nil,
+    |                                                         `- error: value of type 'ASSParser.Style' has no member 'borderColourRefusal'
+ 89 |           "got \(String(describing: s?.borderColourRefusal))")
+ 90 | } catch { check("an empty OutlineColour parses the style", false, "\(error)") }
+
+/tmp/gorci/pkt-20261219/p414/red/Sources/run/ASSCOLOURREFUSAL-tests.swift:89:40: error: value of type 'ASSParser.Style' has no member 'borderColourRefusal'
+ 87 |     check("an empty OutlineColour leaves borderColour nil", s?.borderColour == nil)
+ 88 |     check("an empty OutlineColour is not a refusal", s?.borderColourRefusal == nil,
+ 89 |           "got \(String(describing: s?.borderColourRefusal))")
+    |                                        `- error: value of type 'ASSParser.Style' has no member 'borderColourRefusal'
+ 90 | } catch { check("an empty OutlineColour parses the style", false, "\(error)") }
+ 91 | 
+
+/tmp/gorci/pkt-20261219/p414/red/Sources/run/ASSCOLOURREFUSAL-tests.swift:96:55: error: value of type 'ASSParser.Style' has no member 'borderColourRefusal'
+ 94 |     let s = good.styles.first
+ 95 |     check("a good OutlineColour still decodes", s?.borderColour != nil)
+ 96 |     check("a good OutlineColour is not a refusal", s?.borderColourRefusal == nil)
+    |                                                       `- error: value of type 'ASSParser.Style' has no member 'borderColourRefusal'
+ 97 | } catch { check("a good OutlineColour parses the style", false, "\(error)") }
+ 98 | 

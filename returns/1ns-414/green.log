@@ -1,0 +1,54 @@
+Building for debugging...
+[0/7] Write swift-version--28DAB2B2C22CD5AC.txt
+[1/7] Write sources
+[4/8] Emitting module GorAVSubtitles
+[5/25] Compiling GorAVSubtitles ASSParser.swift
+[6/25] Compiling GorAVSubtitles EmbeddedCuePacket.swift
+[7/25] Compiling GorAVSubtitles EmbeddedCueSession.swift
+[8/25] Compiling GorAVSubtitles SRTParser.swift
+[9/25] Compiling GorAVSubtitles SubtitleAutoLoad.swift
+[10/25] Compiling GorAVSubtitles SubtitleController.swift
+[11/25] Compiling GorAVSubtitles SubtitleCue.swift
+[12/25] Compiling GorAVSubtitles SubtitleCueDelivery.swift
+[13/25] Compiling GorAVSubtitles SubtitleCueOutput.swift
+[14/25] Compiling GorAVSubtitles SubtitlePacketSequencer.swift
+[15/25] Compiling GorAVSubtitles SubtitlePlan.swift
+[16/25] Compiling GorAVSubtitles SubtitleSchedule.swift
+[17/25] Compiling GorAVSubtitles SubtitleSidecarPlan.swift
+[18/25] Compiling GorAVSubtitles SubtitleSidecarSession.swift
+[19/25] Compiling GorAVSubtitles SubtitleTrack.swift
+[20/25] Compiling GorAVSubtitles SubtitleTypography.swift
+[21/25] Compiling GorAVSubtitles VTTParser.swift
+error: emit-module command failed with exit code 1 (use -v to see invocation)
+[23/27] Emitting module run
+/tmp/gorci/pkt-20261219/p414/files/Sources/run/ASSCOLOURREFUSAL-tests.swift:69:17: error: type 'ASSParser' has no member 'ASSColourRefusal'
+ 67 | } else { check("non-hex digits are named .nonHex", false) }
+ 68 | check("the refusal reads as a sentence",
+ 69 |       ASSParser.ASSColourRefusal.wrongLength(5).description == "5 hex digits (6 or 8 expected)",
+    |                 `- error: type 'ASSParser' has no member 'ASSColourRefusal'
+ 70 |       "got \(ASSParser.ASSColourRefusal.wrongLength(5).description)")
+ 71 | 
+
+/tmp/gorci/pkt-20261219/p414/files/Sources/run/ASSCOLOURREFUSAL-tests.swift:70:24: error: type 'ASSParser' has no member 'ASSColourRefusal'
+ 68 | check("the refusal reads as a sentence",
+ 69 |       ASSParser.ASSColourRefusal.wrongLength(5).description == "5 hex digits (6 or 8 expected)",
+ 70 |       "got \(ASSParser.ASSColourRefusal.wrongLength(5).description)")
+    |                        `- error: type 'ASSParser' has no member 'ASSColourRefusal'
+ 71 | 
+ 72 | // 4. the caller that used to drop the distinction now keeps it: a style whose
+[24/28] Compiling run ASSCOLOURREFUSAL-tests.swift
+/tmp/gorci/pkt-20261219/p414/files/Sources/run/ASSCOLOURREFUSAL-tests.swift:69:17: error: type 'ASSParser' has no member 'ASSColourRefusal'
+ 67 | } else { check("non-hex digits are named .nonHex", false) }
+ 68 | check("the refusal reads as a sentence",
+ 69 |       ASSParser.ASSColourRefusal.wrongLength(5).description == "5 hex digits (6 or 8 expected)",
+    |                 `- error: type 'ASSParser' has no member 'ASSColourRefusal'
+ 70 |       "got \(ASSParser.ASSColourRefusal.wrongLength(5).description)")
+ 71 | 
+
+/tmp/gorci/pkt-20261219/p414/files/Sources/run/ASSCOLOURREFUSAL-tests.swift:70:24: error: type 'ASSParser' has no member 'ASSColourRefusal'
+ 68 | check("the refusal reads as a sentence",
+ 69 |       ASSParser.ASSColourRefusal.wrongLength(5).description == "5 hex digits (6 or 8 expected)",
+ 70 |       "got \(ASSParser.ASSColourRefusal.wrongLength(5).description)")
+    |                        `- error: type 'ASSParser' has no member 'ASSColourRefusal'
+ 71 | 
+ 72 | // 4. the caller that used to drop the distinction now keeps it: a style whose
