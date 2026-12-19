@@ -1,0 +1,11 @@
+kind	name	call site file:line	decision	reason
+command	get_property	archive/gor/Sources/gor/Engine/MPVCommand.swift:174	covered	PlayerBackend declares engine and admission(); this call site is inside the engine that implements them (PlayerBackend-declaration.swift:11)
+command	get_property	archive/gor/Sources/gor/Engine/MPVCommand.swift:673	unsupported	no PlayerBackend requirement covers this command; it reaches mpv directly today
+command	observe_property	archive/gor/Sources/gor/Engine/MPVCommand.swift:680	covered	reaches mpv through the engine PlayerBackend returns
+command	quit	archive/gor/Sources/gor/Engine/MPVCommand.swift:220	covered	reaches mpv through the engine PlayerBackend returns
+command	screenshot-to-file	archive/gor/Sources/gor/Engine/MPVCommand.swift:144	covered	reaches mpv through the engine PlayerBackend returns
+command	script-message-to	archive/gor/Sources/gor/Engine/MPVCommand.swift:134	covered	reaches mpv through the engine PlayerBackend returns
+command	script-message-to	archive/gor/Sources/gor/Engine/MPVCommand.swift:135	covered	reaches mpv through the engine PlayerBackend returns
+command	script-message-to	archive/gor/Sources/gor/Engine/MPVCommand.swift:140	covered	reaches mpv through the engine PlayerBackend returns
+property-get-dynamic	\(name)	archive/gor/Sources/gor/Engine/MPVCommand.swift:673	covered	reaches mpv through the engine PlayerBackend returns
+property-observe-dynamic	\(name)	archive/gor/Sources/gor/Engine/MPVCommand.swift:680	covered	reaches mpv through the engine PlayerBackend returns

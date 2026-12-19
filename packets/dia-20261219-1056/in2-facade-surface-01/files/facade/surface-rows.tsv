@@ -1,0 +1,11 @@
+kind	name	call site file:line	value type
+command	get_property	archive/gor/Sources/gor/Engine/MPVCommand.swift:174	command-array
+command	get_property	archive/gor/Sources/gor/Engine/MPVCommand.swift:673	command-array
+command	observe_property	archive/gor/Sources/gor/Engine/MPVCommand.swift:680	command-array
+command	quit	archive/gor/Sources/gor/Engine/MPVCommand.swift:220	command-array
+command	screenshot-to-file	archive/gor/Sources/gor/Engine/MPVCommand.swift:144	command-array
+command	script-message-to	archive/gor/Sources/gor/Engine/MPVCommand.swift:134	command-array
+command	script-message-to	archive/gor/Sources/gor/Engine/MPVCommand.swift:135	command-array
+command	script-message-to	archive/gor/Sources/gor/Engine/MPVCommand.swift:140	command-array
+property-get-dynamic	\(name)	archive/gor/Sources/gor/Engine/MPVCommand.swift:673	mpv-native/unresolved
+property-observe-dynamic	\(name)	archive/gor/Sources/gor/Engine/MPVCommand.swift:680	mpv-native/unresolved
