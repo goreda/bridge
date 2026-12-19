@@ -6,8 +6,12 @@
     "Sources/GorAVSubtitles/EmbeddedCuePacket.swift",
     "Sources/GorAVSubtitles/EmbeddedCueSession.swift"
   ],
-  "tests": ["CUEREFUSAL-tests.swift"],
-  "include_modules": ["GorAVSubtitles"],
+  "tests": [
+    "CUEREFUSAL-tests.swift"
+  ],
+  "include_modules": [
+    "GorAVSubtitles"
+  ],
   "module": "GorAVSubtitles",
   "acceptance": [
     "cuesChecked names five refusals: non-finite timing, non-positive duration, empty payload, not UTF-8, parser refused",
@@ -21,5 +25,6 @@
   "base_ref": "snapshot:gorav-4b651d8d-modules@4b651d8d",
   "base_sha256": "11a30b20bb43e425689b0182f340f77769679afe99d75bf889d1768c5abb7195",
   "consumer_call_sites": "22",
-  "recut_reason": "the lab's run of 1ns-401 (G1312) failed to build: Result<[CueOutputEvent], CueDecodeRefusal> needs its failure type to conform to Error, and the 05:08 cut declared the enum Equatable and Sendable only; this cut adds the Error conformance and the check count is 17, not 15"
+  "recut_reason": "the lab's run of 1ns-401 (G1312) failed to build: Result<[CueOutputEvent], CueDecodeRefusal> needs its failure type to conform to Error, and the 05:08 cut declared the enum Equatable and Sendable only; this cut adds the Error conformance and the check count is 17, not 15",
+  "live_ref": "every module file except the card's own two comes from gor's vendored tree at 052d96f6f7af2e5bc0e9e7426cb19fdfbcf658fd; EmbeddedCueSession.swift here is that live file (6d314aaf) plus this card's delta, not the older 9a3b7185 copy the first packet carried"
 }

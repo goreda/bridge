@@ -1049,6 +1049,34 @@ def swift_available():
     return rc == 0, out.strip().split("\n")[0] if rc == 0 else "no Swift toolchain"
 
 
+def write_task_md(card, spec, row, label, packet_dir, platform, run_note):
+    """The packet's TASK.md. A packet without it is not runnable, so it is written here beside
+    build_packet, and cut() calls this rather than building the text itself."""
+    body = [f"# {card} - {spec.get('title', '')}", "",
+            f"Cut by docs/feed/feed.py at {stamp()}. Lab {row.get('lab', spec.get('lab', '1ns'))}. "
+            f"Base {label}.",
+            f"Gap: {row.get('file', '')}:{row.get('line_no', '')} - {row.get('note', spec.get('gap', ''))}",
+            ("Platform: " + ", ".join(platform) + " - this packet's module needs it; a Linux "
+             "seat cannot build it and must say so rather than measure a partial build"
+             if platform else "Platform: none beyond Foundation"),
+            f"Consumer: {row.get('consumers') or spec.get('consumer_call_sites') or 'unmeasured'} "
+            f"call site(s) of the symbol in the product tree this round read ({label})", "",
+            "## Acceptance", ""]
+    for a in spec.get("acceptance", []):
+        body.append(f"- {a}")
+    body += ["", "## Build and run", "",
+             "    sh run.sh        # or: cd files && swift run run", "",
+             f"Expected: {spec.get('expect', 'the test prints ALL_CHECKS_PASS n=<count> with count > 0')}",
+             "", f"Run: {run_note}", "",
+             "## Files", ""]
+    for dirpath, _, filenames in os.walk(os.path.join(packet_dir, "files")):
+        for fn in sorted(filenames):
+            body.append("- `files/" + os.path.relpath(os.path.join(dirpath, fn),
+                                                     os.path.join(packet_dir, "files")) + "`")
+    body += ["", f"Return path `returns/{card}/`.", ""]
+    write_if_changed(os.path.join(packet_dir, "TASK.md"), "\n".join(body))
+
+
 def cut(args):
     root, label, sha = product_tree(args.product)
     if not root:
@@ -1136,28 +1164,7 @@ def cut(args):
         have_swift, ver = swift_available()
         run_note = (f"`cd files && swift run run`" if have_swift else
                     "NOT_RUN here: no Swift toolchain on this host; the seat's run is the number")
-        body = [f"# {card} - {spec.get('title', '')}", "",
-                f"Cut by docs/feed/feed.py at {stamp()}. Lab {row['lab']}. Base {label}.",
-                f"Gap: {row['file']}:{row['line_no']} - {row['note']}",
-                ("Platform: " + ", ".join(platform) + " - this packet's module needs it; a Linux "
-                 "seat cannot build it and must say so rather than measure a partial build"
-                 if platform else "Platform: none beyond Foundation"),
-                f"Consumer: {row.get('consumers') or 'unmeasured'} call site(s) of the symbol "
-                f"in the product tree this round read ({label})", "",
-                "## Acceptance", ""]
-        for a in spec.get("acceptance", []):
-            body.append(f"- {a}")
-        body += ["", "## Build and run", "",
-                 "    sh run.sh        # or: cd files && swift run run", "",
-                 f"Expected: {spec.get('expect', 'the test prints ALL_CHECKS_PASS n=<count> with count > 0')}",
-                 "", f"Run: {run_note}", "",
-                 "## Files", ""]
-        for dirpath, _, filenames in os.walk(os.path.join(packet_dir, "files")):
-            for fn in sorted(filenames):
-                body.append("- `files/" + os.path.relpath(os.path.join(dirpath, fn),
-                                                         os.path.join(packet_dir, "files")) + "`")
-        body += ["", f"Return path `returns/{card}/`.", ""]
-        write_if_changed(os.path.join(packet_dir, "TASK.md"), "\n".join(body))
+        write_task_md(card, spec, row, label, packet_dir, platform, run_note)
         row["state"] = "cut"
         row["packet"] = os.path.relpath(packet_dir, ROOT)
         row["post_sha256"] = sha256_file(os.path.join(specdir, "patched", rels[0]))
