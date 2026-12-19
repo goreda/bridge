@@ -1,0 +1,8 @@
+[Script Info]
+Title: synthetic refusal fixture (1ns-harness-01)
+ScriptType: v4.00+
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour
+Style: BadLength,Arial,20,&H12345
+Style: NotHex,Arial,20,&HGGGGGG
