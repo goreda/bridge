@@ -9808,3 +9808,10 @@ packets/dia-20261219-1137/in2-facade-ledger-01/files/ledger/fixture/routed-sites
 packets/dia-20261219-1137/in2-facade-ledger-01/files/ledger/ledger.py	goreda/bridge@d373d358cb195f47c6b829f3ea9526a53b8e6410	in2-facade-ledger-01	2026-12-19T11:37:01+03:00		
 packets/dia-20261219-1137/in2-facade-ledger-01/files/ledger/ledger.tsv	goreda/bridge@d373d358cb195f47c6b829f3ea9526a53b8e6410	in2-facade-ledger-01	2026-12-19T11:37:01+03:00		
 packets/dia-20261219-1137/in2-facade-ledger-01/run.sh	goreda/bridge@d373d358cb195f47c6b829f3ea9526a53b8e6410	in2-facade-ledger-01	2026-12-19T11:37:01+03:00		
+packets/dia-20261219-1139/1ns-harness-17/MANIFEST.tsv	goreda/bridge@3554a539a618126615eaa7b9b0406f43f61b3492	1ns-harness-17	2026-12-19T11:39:16+03:00		
+packets/dia-20261219-1139/1ns-harness-17/TASK.md	goreda/bridge@3554a539a618126615eaa7b9b0406f43f61b3492	1ns-harness-17	2026-12-19T11:39:16+03:00		
+packets/dia-20261219-1139/1ns-harness-17/files/ref/corpus.py	goreda/bridge@3554a539a618126615eaa7b9b0406f43f61b3492	1ns-harness-17	2026-12-19T11:39:16+03:00		
+packets/dia-20261219-1139/1ns-harness-17/files/ref/differential.py	goreda/bridge@3554a539a618126615eaa7b9b0406f43f61b3492	1ns-harness-17	2026-12-19T11:39:16+03:00		
+packets/dia-20261219-1139/1ns-harness-17/files/ref/engine.py	goreda/bridge@3554a539a618126615eaa7b9b0406f43f61b3492	1ns-harness-17	2026-12-19T11:39:16+03:00		
+packets/dia-20261219-1139/1ns-harness-17/files/ref/reference.py	goreda/bridge@3554a539a618126615eaa7b9b0406f43f61b3492	1ns-harness-17	2026-12-19T11:39:16+03:00		
+packets/dia-20261219-1139/1ns-harness-17/run.sh	goreda/bridge@3554a539a618126615eaa7b9b0406f43f61b3492	1ns-harness-17	2026-12-19T11:39:16+03:00		
