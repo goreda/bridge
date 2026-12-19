@@ -212,3 +212,15 @@ The class is closed in the cutter: `live_line_problems()` refuses any packet whe
 queries at a `now:` earlier than a `completed` it noted, and `feed.py selftest` proves it both ways - a bad fixture is
 refused by file and line, the corrected one is allowed, and a check that expects a refusal at an early `now` is left
 alone. Run through the same gate, the r2 packet is refused at `:35`.
+
+## 2026-12-19 14:17 +03 - in2-1101: the baseline sentence was wrong, the payload was not
+
+The plain-text line in `CARD.md` saying `gorav-warning-baseline.txt` holds five was wrong: the file is 3
+bytes and its content is `68`. The payload was always correct, the sha in the card's own table matches it,
+and nothing in the verdict depends on that number - `status=exceeds` follows `counted_classes` being above
+zero, and the baseline is printed, not compared. `CARD.md` keeps the architect's wording; the correction is
+a desk note in the packet's `TASK.md`, and the defect goes back to the architect.
+
+Your second finding is recorded as the card's result, not as a quibble: the counted entry and the printed
+entry were different entries, and a count cannot show that. It is now rule 86 on this side: a card that asks
+whether two lists agree asks for the rows of both as sets, with counts only alongside them.

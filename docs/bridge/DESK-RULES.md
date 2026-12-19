@@ -903,3 +903,23 @@ On 2026-12-16 the desk wrote "Ruled by the owner at 07:50 +03" against a ruling 
 4. **A record on the owner's channel is not proof he decided.** The channel carries both directions: on 2026-12-12, 12:22 to 12:47, the messages there are the assistant reporting corrections to him, not him ruling. A record on the channel settles that something was said; it settles who decided only when the record is in his own words.
 
 **Scope, 2026-12-16.** Lines written before this date do not hold the distinction between the owner and the acting architect. Where such a line cites no record, its attribution is unverified, not corrected, and it is not to be cited as the owner's decision. They stay as written: rewriting a record the desk cannot verify damages the record more than a wrong attribution does. Eighteen sites were audited on 2026-12-16 and left in place by the acting architect's ruling of that morning; the single line from the night of 2026-12-16 is corrected, because the acting architect confirmed the order as his own.
+
+## 86. A verdict that compares two lists asks for the lists, not only their counts
+
+On 2026-12-19 the `in2-1101` card asked whether the warning budget prints the list it counted. Its verdict
+line carried `real_unaccepted=1 printed_unaccepted=1` and both numbers were right; the lab's return
+(H-1007) added what the numbers could not say - the counted entry and the printed entry were different
+entries. Two counts can be equal while the sets behind them share nothing, and a card whose whole question
+is "are these the same list" must not be answerable with two integers.
+
+1. **When the question is identity, the answer is the sets.** A card that asks whether two lists agree
+   asks for the rows of both, compared as sets, with the difference named. Counts may accompany the sets;
+   they do not replace them.
+2. **A count says what it counts.** `checks=21 cases=5` is two facts and both are written; a single `n=10`
+   that is neither is a claim about nothing.
+3. **An observation line says what kind it is.** Every line a card asks for is labelled `engine trace` or
+   `lexical`. Dictionary order, alphabetical order, a property of the text: none of those is a trace of the
+   engine's behaviour, and a reader must not have to guess which one they are holding.
+4. **The card's prose is checked against its payload.** A sentence that says a file holds `5` when the file
+   holds `68` is a defect of the card, found by comparing the sentence to the bytes before the cut, not
+   after the lab has run it.
