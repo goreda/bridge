@@ -1,0 +1,2 @@
+{"kind":"export-lifecycle","stage":"plan"}
+{"detail":"grain: Optional(gor.PhotonLookRaster.Grain(sourceH: Optional(1040.0), outputH: Optional(443.0), effectiveH: Optional(1080.0)))"}

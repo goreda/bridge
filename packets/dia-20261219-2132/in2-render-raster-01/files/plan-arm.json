@@ -1,0 +1,1 @@
+{"kind": "export-lifecycle", "stage": "plan", "detail": "plan: expectedEncode: Optional(gor.PhotonEncodeRaster(width: 1920, height: 1040)) observedRender: gor.PhotonLookRaster.ObservedRender(width: 1920, height: 1040)", "player": "<session>"}
