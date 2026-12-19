@@ -12031,3 +12031,8 @@ packets/dia-20261219-2133/in2-grain-scale-01/files/check.py	goreda/bridge@ae2cc2
 packets/dia-20261219-2133/in2-grain-scale-01/files/plan-arm.json	goreda/bridge@ae2cc257be88d9e517ef55e258cbb8a12acd68aa	in2-grain-scale-01	2026-12-19T21:33:56+03:00		
 packets/dia-20261219-2133/in2-grain-scale-01/files/plan.json	goreda/bridge@ae2cc257be88d9e517ef55e258cbb8a12acd68aa	in2-grain-scale-01	2026-12-19T21:33:56+03:00		
 packets/dia-20261219-2133/in2-grain-scale-01/run.sh	goreda/bridge@ae2cc257be88d9e517ef55e258cbb8a12acd68aa	in2-grain-scale-01	2026-12-19T21:33:56+03:00		
+packets/dia-20261219-2134/in2-frame-wall-01/MANIFEST.tsv	goreda/bridge@f1a7cea44c93396a27782c406310e25c81b7a489	in2-frame-wall-01	2026-12-19T21:34:51+03:00		
+packets/dia-20261219-2134/in2-frame-wall-01/TASK.md	goreda/bridge@f1a7cea44c93396a27782c406310e25c81b7a489	in2-frame-wall-01	2026-12-19T21:34:51+03:00		
+packets/dia-20261219-2134/in2-frame-wall-01/files/check.py	goreda/bridge@f1a7cea44c93396a27782c406310e25c81b7a489	in2-frame-wall-01	2026-12-19T21:34:51+03:00		
+packets/dia-20261219-2134/in2-frame-wall-01/files/expected/premise.tsv	goreda/bridge@f1a7cea44c93396a27782c406310e25c81b7a489	in2-frame-wall-01	2026-12-19T21:34:51+03:00		
+packets/dia-20261219-2134/in2-frame-wall-01/run.sh	goreda/bridge@f1a7cea44c93396a27782c406310e25c81b7a489	in2-frame-wall-01	2026-12-19T21:34:51+03:00		
