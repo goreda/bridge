@@ -54,7 +54,14 @@ if [ "$ASM" = 1 ]; then
   # not read from a binary is the claim this whole step exists to replace.
   for v in x264 x265; do
     if [ -x "$HERE/tools/$v" ]; then
-      echo "swift-check: $v: $("$HERE/tools/$v" --version 2>/dev/null | head -1)"
+      line=$("$HERE/tools/$v" --version 2>/dev/null | head -1)
+      echo "swift-check: $v: $line"
+      # x264 upstream carries no tags, so version.sh renders "0.165.x": the trailing x is the absence of a
+      # describe tag, not a version. Say what the binary is instead of dressing the x up as a number.
+      case "$line" in
+        *".x") id="$(sed -n 's/^#define X264_BUILD \([0-9]*\).*/\1/p' "$HERE"/x264.h 2>/dev/null | head -1)"
+               [ -n "$id" ] && echo "swift-check: $v build id: X264_BUILD $id, no upstream tag (the trailing .x is the missing tag, not a version)" ;;
+      esac
       if [ "$v" = x265 ]; then echo "swift-check: x265 build info: $("$HERE/tools/x265" --version 2>/dev/null | sed -n 2p)"; fi
     else
       echo "swift-check: $v: not built (run --asm with the toolchain present to measure it)"
