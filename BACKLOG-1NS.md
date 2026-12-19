@@ -846,3 +846,28 @@ margin); `sub-blur`, `sub-gray`, `sub-gauss`, `sub-shadow-*`, `sub-font` (no suc
 **Cut-ready rows for 1ns in this file today: 0.** The lab is idle because the module is ahead of the ledger copy, not because
 the desk is withholding cards. The next honest source is a current `Sources/GorAVSubtitles` + `GorAVPlaybackCore` read for rows
 with a real seam, and the desk has that read only for the five rows above.
+
+## Candidate read, 2026-12-19 04:25 +03: the three files main named, one line per silent default
+
+Read at `goreda/gorav` `origin/main` `7a353238`. Every `?? ` default in `PlaybackCore.swift` (1690 lines), `HUDStateModel.swift`
+(754) and `PhotonSharpRuntime.swift` (142) was opened and judged. Result: **no 1ns card from these three files today**, and
+each candidate is written here with its line so it is not cut later on a guess.
+
+| File:line | The default | Verdict |
+| --- | --- | --- |
+| `PlaybackCore.swift:328` | `reentryRefusals?.load() ?? 0` | not a card: `reentryRefusals` is `let ... = AtomicU64(0)`, never nil; the `??` is unreachable defensive code |
+| `PlaybackCore.swift:347` | `isCancelled` reads `?? Self.cancelBit` | not a card: no cell means cancelled - fail-closed, the safe direction, and deliberate |
+| `PlaybackCore.swift:348-349` | `revision`/`admitted` read `?? 0` with no cell | not a card: `available` (`:320`) is the published gate for "no cell"; a caller that ignores it is the caller's defect |
+| `PlaybackCore.swift:481` | `permit?() ?? true` admits the frame when no permit hook is set | written decision, not a card: the hook is optional by signature and nil means "no extra policy". A card would be asking the module to refuse a configuration it documents as legal |
+| `PlaybackCore.swift:1023` | pause wall time `?? 0` when no pause is open | written decision: the comment states it uses the same accounting as finalization so the typed reading and `PumpStats` cannot disagree |
+| `PlaybackCore.swift:1042` | `presentationRevision = commit?.revision ?? 0` | written decision: generation 0 is the pre-commit generation, and `available` gates the commit protocol |
+| `HUDStateModel.swift:44` | `lastGood[field] ?? fallback` | written decision: per-field fallback is the model's stated contract |
+| `HUDStateModel.swift:290-295` | title/body split and `knownTotal ?? lines.count` | written decision: a text block with no newline is a title-only block |
+| `HUDStateModel.swift:494` | `photonStatus ... ?? "?"` | written decision: "?" is the panel's published unknown marker |
+| `HUDStateModel.swift:544` | `on(pst,"ring") ?? 0`, `on(pst,"rlevel") ?? 0` | real silent zero, but the same panel and the same rule as `in2-227` (`:622`, `:629`); a second card here would be two cards on one seam, which the desk refuses |
+| `HUDStateModel.swift:622`, `:629` | `strength_base`/`fps` `?? 0` | already carded: `in2-227` |
+| `PhotonSharpRuntime.swift:113-115` | `fine-coarse`, `noise-gate`, `set-algo` invent a value the caller never sent | already carded: `in2-226` |
+
+**1ns cut-ready rows from this read: 0.** The module's silent defaults are either already carded for in2 or are written
+decisions with the line above them. The next honest 1ns source is a lane the desk has not read yet (`GorAVMetalPresenter`,
+`GorAVNativeProbeKit` outside `PacketFeedMachine`), not another pass over these three files.
