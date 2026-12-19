@@ -9,6 +9,11 @@
 #   superseded = the file changed strictly after that time; not-superseded = strictly before, or the last change is
 #   the sha the return itself names; unresolved = a timestamp is missing; no-product-path / path-not-at-main = the
 #   rule cannot judge the row and it is counted, not hidden.
+# path-not-at-main, answered: the 6 rows name four distinct paths - Sources/ids/main.swift,
+#   Sources/ytdlp-process-tests/main.swift, Sources/gorav-heat-compare/ThermalDiag.swift,
+#   Sources/seek-run5-driver/main.swift. Each 404s at gorav main and at archive/gor/Packages/gorav on the delivery
+#   ref, and each path's history page carries no commit at all: they never existed, so they are mistyped or
+#   invented paths, not deleted files.
 # counts: no-product-path=136, not-superseded=44, path-not-at-main=6, superseded=56
 lab-item	return-on-bridge	file	last-change-commit	last-change-date	verdict	evidence
 1ns-116	2026-12-09	Sources/GorAVFFmpegAdapter/FFmpegSoftwareAudioDecoder.swift	ab7cdff418c0	2026-12-13	superseded	the file changed 2026-12-13T23:20:58+00:00 (ab7cdff418c0), after the return reached the bridge 2026-12-09T01:28:14+00:00 (mirror 6be43592ee1a)
