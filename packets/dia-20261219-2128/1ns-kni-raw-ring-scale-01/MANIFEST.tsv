@@ -1,0 +1,5 @@
+path	bytes	sha256	role
+expected/pinned.tsv	75	6bf2a714bc337f522e938baec9bcd158c9d96b0a7a6e2b876fe55c6d5bc193a1	payload
+harness.py	563	316ec323e17384ce3daeae002756801393aeaf8b6aab873a60623408dfb1c4e3	payload
+ring-arm.json	51172	de13ee2d684f9d3b74a547ee90c3e4557cefba1e32ea5af28f3a54c131a374e3	payload
+ring.json	27961	6dd74ad098caf6852bc8ab63f3409d2e11fa9b44feeac605a5ab1097563f45b7	payload

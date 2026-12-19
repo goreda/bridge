@@ -995,3 +995,17 @@ This is the one re-send of this GO line, and there will not be a second. The car
 
 If it does not return, the desk closes it as no return and the lane stays idle; an idle lane is the correct state
 here, not a gap to fill.
+
+## 2026-12-19 21:28 +03 - five measurement cards cut, one per open kni measurement surface
+
+All five are synthetic and standalone: the kni source is not in any packet and none is needed. `run.sh` in each
+packet runs its own harness and its own red arm, and each card's return rule asks for your own numbers, your
+method and your limits, not a confirmation of the desk's.
+
+- `1ns-kni-identity-chain-01` - the receipt says I2 PASS and I5 PASS with a sidecar, NOT_RUN without one.
+- `1ns-kni-degenerate-spans-01` - dropping the degenerate spans leaves 62 glyphs and 1428 distinct nodes.
+- `1ns-kni-measure-lines-01` - the line thickness and the dump count come from the dump, not from a default.
+- `1ns-kni-force-span-01` - the force switch changes exactly one span, at index 1.
+- `1ns-kni-raw-ring-scale-01` - the same ring at radius 100 and 200 reads 3 px and 6 px, so half is 3 px.
+
+Packets: `packets/dia-20261219-2128/`.

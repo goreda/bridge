@@ -1,0 +1,5 @@
+path	bytes	sha256	role
+capture-arm.json	139	233476553eb5b7656e33d64d1b77162539372b2a3af26836611479ad748e3f26	payload
+capture.json	96	eb58ab55bbad0180898a254a5ce0bd19383ef2febbfc79a8e5f1f04bccbdac3a	payload
+expected/pinned.tsv	44	bcb6cbde128e78e3e6be1619cacb9b5afd2214ace5bef14ad7f470853d8640ab	payload
+harness.py	290	f0832eaf6ffb9122ee53c7d532be0677e61e9fb290cefcdc6155515fd4bd15b3	payload
