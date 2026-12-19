@@ -50,9 +50,18 @@ done
 echo "swift-check: mode=$MODE files=${#FILES[@]} missing=$FAILED errors=$ERRORS"
 i=0; for e in "${FIRST[@]:-}"; do [ -n "$e" ] && { i=$((i+1)); echo "swift-check:   first-error-$i class: $(printf '%s' "$e" | cut -c1-90)"; }; done
 if [ "$ASM" = 1 ]; then
-  for v in x265 x264; do
-    if [ -x "$HERE/tools/$v" ]; then echo "swift-check: $v: $("$HERE/tools/$v" --version 2>/dev/null | head -1)"; fi
+  # Four measured lines. A missing build prints "not built" rather than a guess: a version line that was
+  # not read from a binary is the claim this whole step exists to replace.
+  for v in x264 x265; do
+    if [ -x "$HERE/tools/$v" ]; then
+      echo "swift-check: $v: $("$HERE/tools/$v" --version 2>/dev/null | head -1)"
+      if [ "$v" = x265 ]; then echo "swift-check: x265 build info: $("$HERE/tools/x265" --version 2>/dev/null | sed -n 2p)"; fi
+    else
+      echo "swift-check: $v: not built (run --asm with the toolchain present to measure it)"
+    fi
   done
+  n=0; for d in "$HERE"/tools/*.asm.o "$HERE"/tools/*/*.asm.o; do [ -f "$d" ] && n=$((n+1)); done
+  echo "swift-check: asm objects: $n .asm.o"
 fi
 [ "$ERRORS" -eq 0 ] && [ "$FAILED" -eq 0 ] && exit 0
 exit 1
