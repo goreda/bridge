@@ -1,0 +1,7 @@
+pin	file	line	anchor	role	note
+e1	Sources/gor/Export/MpvSource.swift	374	log(String(format: "render cost frames=%lld last%d ms/frame: frame-step=%.1f render=%.1f readback=%.1f decode=%.1f convert=%.1f encode-call=%.1f encode=%.1f handoff=%.1f mux=%.1f%@%@", delivered, c.frames, c.step / n, renderPer, rbPer, c.decode / n, convPer, lanePer - convPer, lanePer, encodeMs / n, muxPer, clampMark, laneMark))	measurement	the last%d cost line
+e2	Sources/gor/Export/MpvSource.swift	399	log(String(format: "render cost frames=%lld final%d ms/frame: frame-step=%.1f render=%.1f readback=%.1f decode=%.1f convert=%.1f encode-call=%.1f encode=%.1f handoff=%.1f mux=%.1f%@%@", delivered, c.frames, c.step / n, renderPer, rbPer, c.decode / n, convPer, lanePer - convPer, lanePer, encodeMs / n, muxPer, clampMark, laneMark))	measurement	the final%d cost line
+e3	Sources/gor/Export/MpvSource.swift	297	public func frames(job: ExportJob, deliver: (ExportRGBA64Frame) throws -> Void) throws {	caller	the frame loop
+e4	Sources/gorencode/gor_export.c	552	if ((rc = avcodec_send_frame(e->enc, f)) < 0) return stoperr(e, err, "encoder send", rc);	target	the encoder call
+e5	Sources/gorencode/gor_export.c	527	int gor_export_send(GorExport *e, const uint8_t *const planes[3], const int strides[3], int64_t pts, char *err, int errlen) {	target	the send function
+e6	Sources/gorencode/gor_export.c	596	int gor_export_send_rgba64_sized(GorExport *e, const uint8_t *rgba, size_t len, int stride, int in_w, int in_h, int64_t pts, char *err, int errlen) {	caller	the entry point
