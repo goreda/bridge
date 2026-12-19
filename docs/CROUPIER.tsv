@@ -12161,3 +12161,8 @@ packets/dia-20261219-2245/gor-q-clamp-01/TASK.md	goreda/bridge@3ec89b3697825c3a3
 packets/dia-20261219-2245/gor-q-clamp-01/files/check_pins.py	goreda/bridge@3ec89b3697825c3a3de613b4a75f9777a0d53798	gor-q-clamp-01	2026-12-19T22:30:34+03:00		
 packets/dia-20261219-2245/gor-q-clamp-01/files/pins.tsv	goreda/bridge@3ec89b3697825c3a3de613b4a75f9777a0d53798	gor-q-clamp-01	2026-12-19T22:30:34+03:00		
 packets/dia-20261219-2245/gor-q-clamp-01/run.sh	goreda/bridge@3ec89b3697825c3a3de613b4a75f9777a0d53798	gor-q-clamp-01	2026-12-19T22:30:34+03:00		
+packets/dia-20261219-2230/gor-export-speed-01/MANIFEST.tsv	goreda/bridge@ade3b273b24235f78706a77aa27f1f0aad9284da	gor-export-speed-01	2026-12-19T22:31:51+03:00		
+packets/dia-20261219-2230/gor-export-speed-01/TASK.md	goreda/bridge@ade3b273b24235f78706a77aa27f1f0aad9284da	gor-export-speed-01	2026-12-19T22:31:51+03:00		
+packets/dia-20261219-2230/gor-export-speed-01/files/check_pins.py	goreda/bridge@ade3b273b24235f78706a77aa27f1f0aad9284da	gor-export-speed-01	2026-12-19T22:31:51+03:00		
+packets/dia-20261219-2230/gor-export-speed-01/files/pins.tsv	goreda/bridge@ade3b273b24235f78706a77aa27f1f0aad9284da	gor-export-speed-01	2026-12-19T22:31:51+03:00		
+packets/dia-20261219-2230/gor-export-speed-01/run.sh	goreda/bridge@ade3b273b24235f78706a77aa27f1f0aad9284da	gor-export-speed-01	2026-12-19T22:31:51+03:00		
