@@ -1,0 +1,22 @@
+case	rule	timeline	arg	expected	spec
+active-covered-crossed-4.0	active	crossed.tsv	4.0	late1	Two covering cues whose start order is the reverse of their track order: the later start wins, not the lower track
+suppressed-covered-crossed-4.0	suppressed	crossed.tsv	4.0	early0	The lower-track cue is the suppressed one when its start is earlier
+partition-covered-crossed-4.0	partition	crossed.tsv	4.0	OK	The partition holds where start order and track order disagree
+active-covered-crossed3-5.0	active	crossed3.tsv	5.0	t1	Three crossed tracks: the latest start is on the highest track and still wins
+suppressed-covered-crossed3-5.0	suppressed	crossed3.tsv	5.0	t0|t2	The two losers are named in track order, not in start order
+partition-covered-crossed3-5.0	partition	crossed3.tsv	5.0	OK	The partition holds across three crossed tracks
+covers-covered-boundary-1.0	covers	boundary.tsv	1.0	COVERS:a	A cue's own start instant is inside its coverage
+covers-covered-boundary-3.0	covers	boundary.tsv	3.0	COVERS:b	At the shared endpoint the ending cue is out and the starting cue is in
+active-covered-boundary-3.0	active	boundary.tsv	3.0	b	At the shared endpoint the cue that starts there is the one on screen
+suppressed-covered-boundary-3.0	suppressed	boundary.tsv	3.0	NONE	At the shared endpoint only one cue covers, so nothing is suppressed
+covers-pastend-boundary-5.0	covers	boundary.tsv	5.0	NO_COVERS	A cue's own end instant is outside its coverage
+active-pastend-boundary-5.0	active	boundary.tsv	5.0	NONE	At the end instant nothing is on screen
+covers-zeropoint-2.0	covers	zero.tsv	2.0	NO_COVERS	A zero-length cue covers nothing, not even its own instant
+active-covered-equal-3.0	active	equal.tsv	3.0	track0	Equal starts: the first in track order wins
+suppressed-covered-equal-3.0	suppressed	equal.tsv	3.0	track1	Equal starts: the other track's cue is suppressed
+partition-covered-equal-3.0	partition	equal.tsv	3.0	OK	The partition holds at equal starts
+active-gap-3.0	active	gap.tsv	3.0	NONE	Inside the gap nothing is on screen
+covers-gap-3.0	covers	gap.tsv	3.0	NO_COVERS	Inside the gap no cue covers the point
+active-pastend-6.5	active	gap.tsv	6.5	NONE	Past every cue nothing is on screen
+carried-seek-moved-covered	carried	crossed.tsv	seek:5.0,read,seek:2.0,read	CHANGED	A backward seek out of a crossed overlap selects at the new point
+after-seek-moved-covered	after	crossed.tsv	seek:5.0,read,seek:2.0,read	early0	After the backward seek the earlier-starting, lower-track cue is the answer
