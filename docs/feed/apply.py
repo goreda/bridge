@@ -52,7 +52,10 @@ COLS = ["card", "lab", "state", "target", "module", "base_sha256", "live_sha256"
         "post_sha256", "merge", "test_line", "area", "head", "build", "updated",
         "stuck", "note"]
 
-STATES = ["intake", "apply-conflict", "applied", "test-red", "tested", "landed", "delivered"]
+STATES = ["recut", "intake", "apply-conflict", "applied", "test-red", "tested", "landed",
+          "delivered"]
+DEBT = os.path.join(FEED, "area-debt.tsv")
+DEBT_COLS = ["target", "test", "ref", "first_seen", "state"]
 ORDER = {s: i for i, s in enumerate(STATES)}
 
 
@@ -124,7 +127,9 @@ def set_state(r, state, stuck=""):
     """States only move forward; a conflict or a red test is recorded without rewinding."""
     cur = r.get("state") or ""
     if cur and state in ORDER and cur in ORDER and ORDER[state] < ORDER[cur]:
-        if state not in ("apply-conflict", "test-red"):
+        # a conflict, a red test and a recut are corrections: they may replace an earlier
+        # advance, and each carries the reason in the note beside it.
+        if state not in ("apply-conflict", "test-red", "recut"):
             return
     r["state"] = state
     r["stuck"] = stuck
@@ -133,6 +138,8 @@ def set_state(r, state, stuck=""):
 def next_link(r):
     """The first link the card has not passed - the name a stuck card reports."""
     s = r.get("state") or ""
+    if s == "recut":
+        return "intake"
     if s in ("apply-conflict",):
         return "apply"
     if s == "test-red":
@@ -269,6 +276,64 @@ def merge3(live_path, base_bytes, post_bytes, work, tag):
 
 # --------------------------------------------------------------------------- steps
 
+def read_debt():
+    return read_tsv(DEBT, DEBT_COLS)
+
+
+def open_debt(module):
+    """Open product debt that belongs to the module's area, named by its test target."""
+    rows = [r for r in read_debt() if r.get("state") == "open"]
+    return rows
+
+
+def debt_touches(target_name, target_file):
+    """True when the area test's subject is the file this card changes.
+
+    'vtt-parser-tests' is about VTTParser.swift: the first token of the target name has to appear
+    in the file's basename.  A card in the same module but another file is not blamed for it.
+    """
+    key = target_name.split("-")[0].lower()
+    base = os.path.basename(target_file or "").lower()
+    return bool(key) and key in base
+
+
+def record_debt(target, fails, ref):
+    rows = read_debt()
+    known = {(r["target"], r["test"]) for r in rows}
+    added = 0
+    for f in sorted(fails):
+        parts = f.split()
+        test = " ".join(parts[1:3]) if len(parts) > 2 else (parts[1] if len(parts) > 1 else f[:60])
+        if (target, test) in known:
+            continue
+        known.add((target, test))
+        rows.append({"target": target, "test": test, "ref": ref, "first_seen": now(),
+                     "state": "open"})
+        added += 1
+    if added:
+        write_tsv(DEBT, DEBT_COLS, rows)
+    return added
+
+
+def live_tip_refusal(sp, args):
+    """A card cut from a snapshot the product has moved past is the cutter's defect.
+
+    Returns the refusal text, or '' when the card was cut at the live tip.
+    """
+    ref = (sp or {}).get("base_ref") or ""
+    m = re.match(r"snapshot:([^@]+)@([0-9a-f]{7,40})", ref)
+    if not m:
+        return ""
+    snap, sha = m.group(1), m.group(2)
+    live = (args.ref or "").strip()
+    if not live:
+        return ""
+    if live.startswith(sha) or sha.startswith(live[:7]):
+        return ""
+    return (f"cut from snapshot {snap}@{sha[:9]} while the product is at {live[:9]}: "
+            f"the cutter read a tree main has moved past - re-cut at the live tip")
+
+
 def step_intake(card, args):
     rows = load_rows()
     r = upsert(rows, card)
@@ -276,6 +341,36 @@ def step_intake(card, args):
     rd = return_dir(card)
     pd = packet_dir(card)
     notes = []
+
+    # rule 1 (desk, 2026-12-19): a card cut from a snapshot the product has moved past is the
+    # cutter's defect, not something the merge has to absorb.  Refused here, before any work.
+    refusal = live_tip_refusal(sp, args)
+    if refusal:
+        r["lab"] = (sp or {}).get("lab", r.get("lab", ""))
+        r["module"] = (sp or {}).get("module", r.get("module", ""))
+        r["target"] = ((sp or {}).get("files") or [r.get("target", "")])[0]
+        r["base_sha256"] = (sp or {}).get("base_sha256", "")
+        r["live_sha256"] = sha256_file(os.path.join(args.product, r["target"])) \
+            if os.path.isfile(os.path.join(args.product, r["target"])) else ""
+        r["note"] = refusal
+        set_state(r, "recut", "intake")
+        write_tsv(APPLY, COLS, rows)
+        print(f"INTAKE {card}: REFUSED - {refusal}")
+        return False
+
+    # rule 2 (desk, 2026-12-19): product debt is not inherited by a card.  A card whose own file
+    # is the subject of an open debt waits until that debt is resolved, and the debt is named.
+    target0 = ((sp or {}).get("files") or [r.get("target", "")])[0]
+    for d in open_debt((sp or {}).get("module", "")):
+        if debt_touches(d["target"], target0):
+            r["target"] = target0
+            r["note"] = (f"area debt open on this file: {d['test']} ({d['target']}, first seen "
+                         f"{d['first_seen'][:16]} at {d['ref'][:9]}) - resolve the debt before the "
+                         f"card is carried, it is not this card's fault")
+            set_state(r, "recut", "intake")
+            write_tsv(APPLY, COLS, rows)
+            print(f"INTAKE {card}: HELD - {r['note']}")
+            return False
 
     if sp:
         r["lab"] = sp.get("lab", r.get("lab", ""))
@@ -453,8 +548,10 @@ def step_test(card, args):
     post = os.path.join(args.work, card, "post.swift")
     pd = packet_dir(card)
     if not pd:
-        print(f"TEST {card}: no packet to build from")
-        return False
+        pd = synthesize_packet(card, args, sp)
+        if not pd:
+            print(f"TEST {card}: no packet and no spec to build a test tree from")
+            return False
 
     tree = os.path.join(args.work, card, "tree")
     if os.path.isdir(tree):
@@ -612,9 +709,106 @@ def run_area_tests(args, card, module, tree, base_tree, swift, env):
             if new:
                 parts.append(f"{name} NEW-RED ({len(new)} test(s) the patch broke: {new[0][:60]})")
             else:
+                added = record_debt(name, bfails, args.ref)
                 parts.append(f"{name} RED-ON-BASE ({pverdict}; {len(pfails)} same failures without "
-                             f"the patch - the product's own debt, not this card's)")
+                             f"the patch - the product's own debt, not this card's"
+                             + (f"; {added} recorded in area-debt.tsv" if added else "") + ")")
     return "; ".join(parts)[:400]
+
+
+def synthesize_packet(card, args, sp):
+    """A test tree for a spec that has no packet: the spec's own test over the live module."""
+    if not sp:
+        return None
+    tests = sp.get("tests") or []
+    if not tests:
+        return None
+    base = os.path.join(args.work, card, "packet")
+    if os.path.isdir(base):
+        shutil.rmtree(base)
+    files = os.path.join(base, "files")
+    os.makedirs(os.path.join(files, "Sources", "run"), exist_ok=True)
+    for t in tests:
+        src = os.path.join(SPECS, card, "tests", t)
+        if os.path.isfile(src):
+            shutil.copyfile(src, os.path.join(files, "Sources", "run", t))
+    module = sp.get("module") or ""
+    open(os.path.join(files, "Package.swift"), "w", encoding="utf-8").write(
+        "// swift-tools-version:5.9\nimport PackageDescription\n"
+        f"let package = Package(name: \"{card}\", targets: ["
+        f".target(name: \"{module}\", path: \"Sources/{module}\"), "
+        f".executableTarget(name: \"run\", dependencies: [\"{module}\"], "
+        f"path: \"Sources/run\")])\n")
+    os.makedirs(os.path.join(files, "Sources", module), exist_ok=True)
+    live_mod = os.path.join(args.product, "Sources", module)
+    if os.path.isdir(live_mod):
+        for f in os.listdir(live_mod):
+            if f.endswith(".swift"):
+                shutil.copyfile(os.path.join(live_mod, f),
+                                os.path.join(files, "Sources", module, f))
+    return base
+
+
+def cmd_recut(args):
+    """Re-cut a card at the live tip: the same change, carried onto today's product bytes.
+
+    The patch is re-applied by three-way merge; the result becomes the new card's post-image with
+    the live file as its base.  A conflict is refused, not guessed.
+    """
+    src = args.card
+    sp = spec(src)
+    if not sp:
+        print(f"RECUT {src}: no spec to re-cut")
+        return 1
+    target = (sp.get("files") or [""])[0]
+    post_path = os.path.join(SPECS, src, "patched", target)
+    live = product_file(args.product, target)
+    if not post_path or not os.path.isfile(post_path) or not live:
+        print(f"RECUT {src}: needs the patched file and the live product file for {target}")
+        return 1
+    live_sha = sha256_file(live)
+    base_sha = sp.get("base_sha256", "")
+    post_bytes = open(post_path, "rb").read()
+    if live_sha == base_sha:
+        merged, how, detail = post_bytes, "exact", "the card's base is the live file"
+    else:
+        ref = sp.get("base_ref", "")
+        m = re.match(r"snapshot:([^@]+)@", ref)
+        base_path = (os.path.join(ROOT, "snapshots", "main-bytes", m.group(1), target)
+                     if m else None)
+        if not base_path or not os.path.isfile(base_path) or sha256_file(base_path) != base_sha:
+            print(f"RECUT {src}: the card's base bytes are not in this checkout - cannot re-cut")
+            return 1
+        how, merged, detail = merge3(live, open(base_path, "rb").read(), post_bytes, args.work,
+                                     "recut-" + src)
+        if how != "3way":
+            print(f"RECUT {src}: refused - {detail}")
+            return 1
+    new = src + "-r2"
+    n = 2
+    while os.path.isdir(os.path.join(SPECS, new)):
+        n += 1
+        new = f"{src}-r{n}"
+    dst = os.path.join(SPECS, new)
+    os.makedirs(os.path.join(dst, "patched", os.path.dirname(target)), exist_ok=True)
+    open(os.path.join(dst, "patched", target), "wb").write(merged)
+    for t in sp.get("tests") or []:
+        s_src = os.path.join(SPECS, src, "tests", t)
+        if os.path.isfile(s_src):
+            os.makedirs(os.path.join(dst, "tests"), exist_ok=True)
+            shutil.copyfile(s_src, os.path.join(dst, "tests", t))
+    sp2 = dict(sp)
+    sp2.update({"card": new, "base_ref": f"product:{args.ref}", "base_sha256": live_sha,
+                "post_sha256": sha256_bytes(merged),
+                "recut_from": src,
+                "recut_note": (f"re-cut at the live tip {args.ref}: base {base_sha[:9]} -> "
+                               f"{live_sha[:9]}, {how} ({detail}); the change is unchanged, the "
+                               f"bytes it sits on are today's")})
+    open(os.path.join(dst, "SPEC.json"), "w", encoding="utf-8").write(
+        json.dumps(sp2, indent=2, sort_keys=True) + "\n")
+    print(f"RECUT {new}: written from {src} at {args.ref[:9]} - base {live_sha[:9]}, "
+          f"post {sp2['post_sha256'][:9]}, {how}")
+    return 0
 
 
 def step_land(card, args):
@@ -715,6 +909,9 @@ def main():
         sp.add_argument("--receipt", default="")
         sp.add_argument("--head", default="")
         sp.add_argument("--build", default="")
+    sp = sub.add_parser("recut")
+    sp.add_argument("card")
+    common(sp)
     sp = sub.add_parser("carry")
     sp.add_argument("card")
     common(sp)
@@ -730,6 +927,8 @@ def main():
     if not args.product or not os.path.isdir(args.product):
         print("apply.py: --product DIR (a checkout of the product at its live tip) is required")
         return 2
+    if args.cmd == "recut":
+        return cmd_recut(args)
     fn = {"intake": step_intake, "apply": step_apply, "test": step_test,
           "land": step_land, "deliver": step_deliver, "carry": cmd_carry}[args.cmd]
     if args.cmd == "carry":
