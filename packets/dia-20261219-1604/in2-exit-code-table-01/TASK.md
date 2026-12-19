@@ -9,6 +9,29 @@ claims a site when the file matches and the row's symbol is the site's own symbo
 carries no source bodies: the table, the site inventory and the held symbol windows are here, and the bytes are
 read from the tree at the pin, checked against `FILES.tsv` before anything is claimed.
 
+This revision corrects one count and adds the card's own place on the bridge.
+
+The count: the card said "the 17 literal and ternary sites" where the inventory has 16, 13 literal and 3
+ternary, with the 17th direct claim being the variable site at `Export/UI.swift:1941`. The audit always
+compared 16, because it compares only the sites that yield a fixed set; the prose was wrong, and the in2 return
+at H-1017 found it. The tables and the numbers below are unchanged.
+
+## Where this card sits on the bridge
+
+| | |
+|---|---|
+| packet | `packets/dia-20261219-1604/in2-exit-code-table-01`, dispatched at `2026-12-19T16:04:00+0300` |
+| dispatch commit | `b593599f699923455d13079f402d3ca4db3afcf2` |
+| placed file rows | `00586be1` (`docs/CROUPIER.tsv` per file, `docs/DISPATCH.tsv` one row) |
+| this card's placed row | `docs/feed/placed.tsv`, post sha256 `324281072b777d66b22a4b56c0808ce1c4aebd066f3b9c7b00e3da93781c7fb1`, the sha of the packet's `MANIFEST.tsv` |
+| input rows | `dda83bf4` |
+| rule 88 | `94e21d49` |
+| input package pin | `4c05aab75f5f2423c2b2ca82b4bf2c1768155dbb0`, package at `inputs/exit-codes-table-audit-4c05aab75953/` |
+
+A reader can walk that table to the bytes: the placed row names the packet and its manifest sha, the dispatch
+commit names the tree the packet was cut from, and the input rows name the package the table and the inventory
+came from.
+
 ## The input, pinned
 
 - `files/audit/EXIT-CODES.md`, the table, 6,752 bytes, sha256
@@ -36,9 +59,11 @@ tree, `docs/EXIT-CODES.md` is the table. Nothing here was taken from a bridge sn
 3. **A variable row claims a site** when the row's file matches and either the site symbol it names in its first
    cell is the site's symbol, or the entry point's head appears on the site's own line, which is how
    `if let code = PrepareWorker.cli(...) { exit(code) }` is claimed by the `PrepareWorker.cli` row.
-4. **Codes are compared where the site yields a fixed set.** For the 17 literal and ternary sites the row's code
-   list is compared with the codes the expression can yield, as sets. A row that lists two of a ternary's three
-   codes is a wrong row, not a partial one.
+4. **Codes are compared where the site yields a fixed set.** Sixteen of the 22 sites yield a fixed set, 13
+   literal and 3 ternary, and for those the row's code list is compared with the codes the expression can yield,
+   as sets. A row that lists two of a ternary's three codes is a wrong row, not a partial one. The direct rows
+   claim 17 sites, not 16, because one of the six variable sites also has its own direct row:
+   `Export/UI.swift:1941`.
 5. **Variable rows are counted, not resolved.** Six sites hand `exit` a value that arrives through a variable or
    a call. For those the audit reports whether the table enumerates the codes or says `olculmedi`, and leaves
    the enumeration to the reader: that is the question below.

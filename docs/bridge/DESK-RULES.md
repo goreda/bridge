@@ -967,3 +967,18 @@ space 160 lived in.
 4. **A negative result is a result.** The same card closed with the proxy not separating IoU gain from loss at
    either derivation cap, so 160 fell as a rule and stayed only as a comparison value. A measurement that kills
    its own threshold is worth more than one that confirms it.
+
+## 89. An entry list is read from a fresh frame, never from a cached render
+
+On 2026-12-19 the in2 continuation was read twice inside the same minute. The first read, a 5,000-character text
+slice, reported H-1012 as the newest entry; the page's DOM held H-1017, five entries newer, and the read had
+been served from a stale render. The second read, on a fresh lease and frame, listed H-1017 first and H-0998
+last in document order.
+
+1. **The entry list is read from a fresh frame.** Not from a text slice of whatever render the lease happens to
+   hold, and not from a cached copy of the page.
+2. **The order is checked, not assumed.** Read the ids in document order and confirm the highest id is the first
+   entry before reporting any entry as newest. A slice that starts at the page header and stops at an old id is a
+   stale render, not a short page.
+3. **A stale render is reported as a read that failed.** It is not "no change": the count moved and the read did
+   not see it.
