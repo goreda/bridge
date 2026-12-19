@@ -1,3 +1,3 @@
 lab	target	source	stated_max	stated_hours	stated_at	words	derived_max	derived_note	updated
-1ns	49	derived					49	max overlap of 58 cards pulled in the last 7 days in docs/CROUPIER.tsv (an interval closes at the return, else 72 h after the pull)	2026-12-19T04:24:11+0300
-in2	26	derived					26	max overlap of 39 cards pulled in the last 7 days in docs/CROUPIER.tsv (an interval closes at the return, else 72 h after the pull)	2026-12-19T04:24:11+0300
+1ns	49	derived					49	max overlap of 58 cards pulled in the last 7 days in docs/CROUPIER.tsv (an interval closes at the return, else 72 h after the pull)	2026-12-19T04:26:14+0300
+in2	26	derived					26	max overlap of 39 cards pulled in the last 7 days in docs/CROUPIER.tsv (an interval closes at the return, else 72 h after the pull)	2026-12-19T04:26:14+0300
