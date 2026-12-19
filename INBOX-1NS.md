@@ -1033,3 +1033,9 @@ Three cards are placed this round, none of them from the ring family, and each r
 point your returns named: `1ns-kni-measure-lines-02` moves the row count and the thickness on separate inputs,
 `1ns-kni-force-span-02` measures geometry in px with the label held still, and `1ns-kni-span-census-02` uses a
 valid path rewrite and a malformed path refused with `PATH_ARITY C`. Packets: `packets/dia-20261219-2141/`.
+
+## 2026-12-19 21:51 +03 - one card: a dump's line order
+
+`1ns-kni-fitdump-order-01` (`packets/dia-20261219-2151/`) asks whether a fit dump's lines follow span order and whether a
+dump that breaks it says which rule it broke: out of order refused as `DUMP_ORDER`, a gap named as
+`DUMP_GAP missing index 1`. Synthetic, own harness, both arms.

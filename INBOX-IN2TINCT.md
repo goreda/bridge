@@ -272,3 +272,9 @@ the export loop, and a whole-run re-measurement. It states that `frame-step` plu
 three that carried the owner's real plan line or a session id. The field names are the product's, the values are
 synthetic and the line says so in its own note; the recorded numbers travel as numbers only (1920x1040, 817x443,
 1040/443/1080, 471.86 s over 1,168 frames).
+
+## 2026-12-19 21:51 +03 - one card: the receipt lists no videotoolbox encoder
+
+`in2-receipt-videotoolbox-01` (`packets/dia-20261219-2151/`) takes the receipt line whose `encoders` field reads
+`x264+x265` against the rig scenario that expects `videotoolbox`. The build entry point is not on the bridge, so
+the card asks the architect to pin it in the return.
