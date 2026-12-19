@@ -44,6 +44,10 @@ from datetime import datetime, timezone
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 FEED = os.path.join(ROOT, "docs", "feed")
 APPLY = os.path.join(FEED, "apply.tsv")
+# The bytes a card was tested on, kept on the bridge. A post-image written to a work dir under
+# /tmp is gone the moment that dir is: 1ns-400-r2 claimed e0b01053 and nothing could reproduce
+# it, so a "tested" row named bytes no Mac could compile and no reader could check.
+ARTIFACTS = os.path.join(FEED, "artifacts")
 PLACED = os.path.join(FEED, "placed.tsv")
 POOL = os.path.join(FEED, "pool.tsv")
 SPECS = os.path.join(FEED, "specs")
@@ -451,6 +455,7 @@ def step_apply(card, args):
     live_bytes = open(live, "rb").read()
     live_sha = sha256_bytes(live_bytes)
     base_sha = sp.get("base_sha256") or r.get("base_sha256", "")
+    base_bytes = None
 
     r["live_sha256"] = live_sha
     r["base_sha256"] = base_sha
@@ -497,11 +502,21 @@ def step_apply(card, args):
             print(f"APPLY {card}: RECUT - merge error: {detail}")
             return False
 
-    # the post-image is written where the test step and the landing step both read it
-    outdir = os.path.join(args.work, card)
+    # the post-image is written into the bridge, where the test step, the landing step and any
+    # later reader all find the same bytes. The work dir stays scratch only.
+    outdir = os.path.join(ARTIFACTS, card)
     os.makedirs(outdir, exist_ok=True)
     out = os.path.join(outdir, "post.swift")
     open(out, "wb").write(merged)
+    base_for_artifact = base_bytes or live_bytes
+    open(os.path.join(outdir, "base.swift"), "wb").write(base_for_artifact)
+    with open(os.path.join(outdir, "ARTIFACT.json"), "w", encoding="utf-8") as fh:
+        json.dump({"card": card, "target": target, "merge": how,
+                   "base_sha256": sha256_bytes(base_for_artifact),
+                   "live_sha256": live_sha, "post_sha256": sha256_bytes(merged),
+                   "product_ref": args.ref or "", "written": now()},
+                  fh, indent=2, sort_keys=True)
+        fh.write("\n")
     r["merge"] = how
     r["post_sha256"] = sha256_bytes(merged)
     r["note"] = (f"{detail}; base {base_sha[:12]} vs live {live_sha[:12]}; "
@@ -545,7 +560,9 @@ def step_test(card, args):
     if not live:
         print(f"TEST {card}: {target} is not in the product checkout")
         return False
-    post = os.path.join(args.work, card, "post.swift")
+    post = os.path.join(ARTIFACTS, card, "post.swift")
+    if not os.path.isfile(post):
+        post = os.path.join(args.work, card, "post.swift")
     pd = packet_dir(card)
     if not pd:
         pd = synthesize_packet(card, args, sp)
@@ -811,6 +828,57 @@ def cmd_recut(args):
     return 0
 
 
+def packet_names_sha(card, sha):
+    """The packet batch on the bridge that carries a file with this sha256, if any."""
+    if not sha:
+        return ""
+    base = os.path.join(ROOT, "packets")
+    if not os.path.isdir(base):
+        return ""
+    for batch in sorted(os.listdir(base)):
+        man = os.path.join(base, batch, card, "MANIFEST.tsv")
+        if not os.path.isfile(man):
+            continue
+        for line in open(man, encoding="utf-8").read().split("\n")[1:]:
+            parts = line.split("\t")
+            if len(parts) >= 3 and parts[2] == sha:
+                return f"packets/{batch}/{card}"
+    return ""
+
+
+def cmd_verify(card):
+    """Re-derive the row's claim from the bridge: the bytes must be there, and they must match."""
+    rows = load_rows()
+    r = row_for(rows, card)
+    if r is None:
+        print(f"VERIFY {card}: no row")
+        return 2
+    d = os.path.join(ARTIFACTS, card)
+    man_p = os.path.join(d, "ARTIFACT.json")
+    post_p = os.path.join(d, "post.swift")
+    base_p = os.path.join(d, "base.swift")
+    if not (os.path.isfile(man_p) and os.path.isfile(post_p) and os.path.isfile(base_p)):
+        named = packet_names_sha(card, r.get("post_sha256") or "")
+        if named:
+            print(f"VERIFY {card}: PASS the row's post {(r.get('post_sha256') or '')[:12]} is "
+                  f"carried byte for byte by {named} on the bridge (no merged artifact here)")
+            return 0
+        print(f"VERIFY {card}: FAIL - no artifact at {os.path.relpath(d, ROOT)} and no packet "
+              f"names the row's post {(r.get('post_sha256') or '')[:12]}; the bytes cannot be "
+              f"reproduced")
+        return 1
+    man = json.load(open(man_p, encoding="utf-8"))
+    post_sha = sha256_file(post_p)
+    base_sha = sha256_file(base_p)
+    checks = [("post bytes match the row", post_sha == r.get("post_sha256")),
+              ("post bytes match the manifest", post_sha == man.get("post_sha256")),
+              ("base bytes match the manifest", base_sha == man.get("base_sha256")),
+              ("post differs from base", post_sha != base_sha)]
+    for name, ok in checks:
+        print(f"VERIFY {card}: {'PASS' if ok else 'FAIL'} {name}")
+    return 0 if all(ok for _, ok in checks) else 1
+
+
 def step_land(card, args):
     rows = load_rows()
     r = upsert(rows, card)
@@ -902,6 +970,8 @@ def main():
         sp = sub.add_parser(name)
         sp.add_argument("card")
         common(sp)
+    sp = sub.add_parser("verify")
+    sp.add_argument("card")
     for name in ("land", "deliver"):
         sp = sub.add_parser(name)
         sp.add_argument("card")
@@ -922,6 +992,8 @@ def main():
     sub.add_parser("status")
 
     args = p.parse_args()
+    if args.cmd == "verify":
+        return cmd_verify(args.card)
     if args.cmd == "status":
         return cmd_status(args)
     if not args.product or not os.path.isdir(args.product):
