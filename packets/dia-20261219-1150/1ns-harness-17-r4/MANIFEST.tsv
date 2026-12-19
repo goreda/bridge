@@ -1,0 +1,5 @@
+path	bytes	sha256	role
+ref/corpus.py	2516	4d15e114f5bc957c513d990cce754dbf5a70b91656e141a5a855f3affa542eb1	payload
+ref/differential.py	6041	126dd18e88dfcb73b95c06cfcef01be68a7f342f90c557bbcfb07420fa11567d	payload
+ref/engine.py	610	be8d2eab55c7543f9914b9c4f965e8c8891a1f65f0dc10f15d1da88067124462	payload
+ref/reference.py	1468	5968bfd9d6fedc049cfb495bc35555dca377c6e65d2946d228c90cf7ed2eb9cc	payload
