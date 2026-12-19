@@ -1,0 +1,13 @@
+id	fixture	rule	input	expected	spec
+m01	mixed.srt	srt_timestamp	00:00:01,500	1.5	SRT timestamp hh:mm:ss,mmm - a comma before the milliseconds and exactly three of them
+m02	mixed.srt	srt_timestamp	00:01:02,250	62.25	SRT timestamp hh:mm:ss,mmm - minutes and seconds are base 60, the hours field is separate
+m03	mixed.srt	srt_block_text	block 1	"Hello there\nsecond line"	SRT cue - the lines after the timestamp line are the cue text, kept in order and joined by a newline
+m04	mixed.srt	srt_block_text	block 2	"Second cue"	SRT cue - a single-line cue text is one line, not a line with a trailing blank
+m05	refusals.srt	srt_timestamp_refused	00:00:03.500	null	SRT timestamp - a full stop is not the separator; SRT uses a comma, so this is a refusal
+m06	refusals.srt	srt_timestamp_refused	0:00:04,000	null	SRT timestamp - the hours field is two digits, so a one-digit hour is a refusal
+m07	mixed.vtt	vtt_timestamp	00:01.500	1.5	WebVTT timestamp mm:ss.mmm - a full stop before the milliseconds, hours omitted
+m08	mixed.vtt	vtt_timestamp	01:00:02.250	3602.25	WebVTT timestamp hh:mm:ss.mmm - the hours group is optional and appears only when hours are non-zero
+m09	mixed.vtt	vtt_block_identifier	block 2	"intro"	WebVTT cue - a line before the timestamp line that is not itself a timestamp is the cue identifier, not cue text
+m10	mixed.vtt	vtt_block_settings	block 2	"align:start position:10%"	WebVTT cue - text after the timings on the timestamp line is cue settings, not cue text
+m11	mixed.vtt	vtt_block_identifier	block 3	""	WebVTT cue - a cue without an identifier line has no identifier; its first line is the timestamp line
+m12	mixed.vtt	vtt_block_settings	block 3	""	WebVTT cue - a timestamp line with no trailing text has no cue settings
