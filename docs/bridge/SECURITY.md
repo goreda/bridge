@@ -1,29 +1,34 @@
 # Bridge security model
 
 The bridge is public. That is a property, not an accident: a lab with no account can read a packet at a named
-commit. The price is that nothing private may travel through it. This file says what may, what may not, and what
+commit. The price is that no personal data may travel through it. This file says what may, what may not, and what
 stops a push.
 
-## 1. The bridge carries text, not bytes
+## 1. The bridge carries product material, and no personal data
 
-A packet carries card text, synthetic fixtures, digests and line tables. A digest is a fact about bytes, not the
-bytes: a sha256 travels, the file it names does not.
+Product source may stay on the bridge: the owner's 123a decision allows it, and `snapshots/` and `native/` hold it
+today. What may not travel is personal data - a real home directory, a media file name, a session id, a user name
+or any of the user's own data. A digest is a fact about bytes, not the bytes, and a card carries digests and
+numbers, not the owner's records.
 
-## 2. Real bytes travel on the private channel
+## 2. Personal data travels on the private channel
 
-Product source, recorded logs, media records, and anything carrying a home path, a user name or a session id go as
-an i2i attachment, or stay in a private repo. They do not appear in a packet, a card, an inbox line or a return
-filed to the bridge.
+Anything carrying a home path, a user name, a session id, a media name or user data goes as an i2i attachment, or
+stays in a private repo. It does not appear in a packet, a card, an inbox line or a return filed to the bridge,
+and it does not appear inside a product-source file either: the file may be on the bridge, the user's path in its
+comment may not.
 
 ## 3. Two gates run before a push
 
 - `tools/check-card-privacy.py` over the packets being placed: one card at a time, `HOME_PATH`, `SESSION_ID`,
   `SESSION_FIELD`, `MEDIA_TAG`, `MEDIA_FILE`. A finding stops the cut.
-- `tools/check-bridge-privacy.py` over the tree: the same classes plus `/home/<user>/`, at git speed, over the
-  authored surface (`docs/`, `returns/`, packet `TASK.md` files, root markdown and the inbox/queue files).
-  `--all` widens it to the imported trees, which are reported but are copies of what was already sent.
+- `tools/check-bridge-privacy.py` over the tree: the same classes plus `/home/<user>/`, at git speed. A hit in an
+  authored record (a card, a doc, a filed return) is a `FAIL`; a hit inside a product-source file is a `WARN`,
+  because the source is allowed to be here and only the personal data in it is not. `--all` widens the scan to the
+  imported trees.
 
-`FAIL` classes stop a push. `WARN` classes are printed and do not.
+`FAIL` stops a push. `WARN` is printed and does not: product source is expected on this bridge, personal
+data is not.
 
 ## 4. Masking happens at the source
 
