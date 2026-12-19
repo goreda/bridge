@@ -1,0 +1,11 @@
+case	rule	timeline	arg	expected	code	spec
+boundary-belongs-to-next	at	touching.srt	2.0	b		At a shared boundary the later cue owns the instant, and exactly one cue answers
+before-boundary	at	touching.srt	1.5	a		Before the boundary the earlier cue answers
+after-boundary	at	touching.srt	2.5	b		After the boundary only the later cue answers
+zero-length-never-active	at	touching.srt	4.0	NONE		A zero-length cue is never active, even at its own instant
+zero-length-counted	zero_length	touching.srt	-	1 z		The zero-length cue is counted and named, so it cannot hide
+no-zero-length	zero_length	gap.srt	-	0 NONE		A timeline without a zero-length cue reports none
+touching-pair	touching	touching.srt	-	1		One adjacent pair meets exactly in this timeline
+no-touching	touching	gap.srt	-	0		Cues separated by a gap do not touch
+at-timeline-end	starts_at_end	tail.srt	-	NONE		The timeline ends at the latest end in it; no cue starts there in this timeline
+end-of-touching	starts_at_end	touching.srt	-	z		The zero-length cue starts exactly at the timeline's end, and is named
