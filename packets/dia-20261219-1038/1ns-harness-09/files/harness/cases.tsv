@@ -1,0 +1,9 @@
+case	rule	timeline	arg	expected	code	spec
+forward-then-read	run	three.srt	seq:jump:3.5;read	3.5:two		A forward jump to a cue's middle reads that cue
+backward-reentry	run	three.srt	seq:jump:3.5;read;jump:3.5;read	3.5:two | 3.5:two REENTERED		Reading the same cue twice in one pass answers REENTERED the second time
+jump-past-end	run	three.srt	seq:jump:9;read	9.0:NONE		A jump past the last cue reads nothing
+jump-back-to-first	run	three.srt	seq:jump:5.5;read;jump:1.5;read	5.5:three | 1.5:one		A backward jump into an earlier cue reads it, and it had not emitted yet
+sequence-of-five	run	three.srt	seq:jump:1.5;read;jump:3.5;read;jump:1.5;read;jump:5.5;read	1.5:one | 3.5:two | 1.5:one REENTERED | 5.5:three		A five-step sequence keeps the emitted set across every jump
+nan-refused	non_finite	three.srt	nan	BAD_CLOCK		A NaN clock reading is a named refusal
+infinity-refused	non_finite	three.srt	inf	BAD_CLOCK		An infinite clock reading is a named refusal
+finite-ok	non_finite	three.srt	2.0	OK		A finite clock reading is not a refusal
