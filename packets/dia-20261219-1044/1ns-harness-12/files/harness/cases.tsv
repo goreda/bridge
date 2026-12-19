@@ -1,0 +1,9 @@
+case	rule	timeline	arg	expected	code	spec
+identity-is-parsed	identity	apart.srt	-	PARSED_TRIPLE		The identity this pipeline intends is the parsed triple, stated rather than implied
+non-adjacent-duplicate	dedupe	apart.srt	-	kept=line|other dropped=1		A duplicate separated by a different cue is still caught, and the first occurrence survives
+survivor-is-first	dedupe	unsorted.srt	-	kept=late|early dropped=1		The survivor is the first occurrence in file order, not the earliest in time
+order-is-file-order	survivor_order	unsorted.srt	-	DIFFERS file=late|early time=early|late		On unsorted input the surviving order is the file order, and it differs from time order
+order-agrees-when-sorted	survivor_order	apart.srt	-	FILE_ORDER		On input already in time order the two orders agree
+bytes-differ-parsed-equal	dedupe	spacing.srt	-	kept=line dropped=1		Two cues whose timestamp spacing differs but whose parsed triple is equal are one cue
+raw-identity-would-also-drop	raw_identity	spacing.srt	-	1		The raw comparison is shown for contrast: here it happens to agree, which is why a case must be read
+no-duplicates	dedupe	spacing.srt	-	kept=line dropped=1		A timeline with one duplicate reports exactly one drop
