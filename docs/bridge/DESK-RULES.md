@@ -1206,3 +1206,7 @@ sudo -u gorci -H bash -lc 'for d in ~/actions-runner ~/actions-runner-gorav ~/ac
 ```
 
 A runner that reports `active (running)` and still takes no job is the listener, not the label: the labels are read from the runner's own registration before this command is sent, so the command is the second step and never the first.
+
+## 104. "It landed" carries evidence read from origin
+
+Owner instruction, 2026-12-19 22:31. A sentence that says something landed - "it is in", "it is written", "it is on main" - reaches the owner only with evidence read from origin: the tip from `git ls-remote` for the ref, and the file's blob sha256 and line count read from that same ref on origin (`git show origin/<ref>:<path> | sha256sum`, `| wc -l`). A sentence built from the working tree, from a local commit nobody pushed, or from an agent's own report does not go to him, however certain it sounds. The working tree is what we did; origin is what everyone else has.
