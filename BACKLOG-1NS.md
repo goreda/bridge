@@ -824,3 +824,25 @@ Card 1ns-306 (`PlaybackCore.replaceVideoSource`, `n=10`) is cut in the same comm
 ## Round 382: the packet writer stops adding a blank line at EOF
 
 1ns-307's `PlaybackCore.base.swift` and `.patched.swift` landed ending in `\n\n`, so `git apply` warned on every patch that touched them. The writer now emits `rstrip("\n") + "\n"` for every packet file, and rule 59 carries the sentence: the writer's output must not carry its own warning into the landed tip. A warning that shows up next to a real problem hides it.
+
+## Correction, 2026-12-19 04:05 +03: five ranks are already applied at gorav main
+
+Read at `goreda/gorav` `origin/main` **`7a353238`** (2026-12-18 02:08 +03), not from a snapshot. These ranks must not be cut;
+the snapshot `snapshots/LATEST/gorav/docs/LEDGER.tsv` still carries them as `none`, and a cut built on that copy would be a
+second writer on an applied row.
+
+| Rank | Row | Where it already lives | Verdict |
+| --- | --- | --- | --- |
+| B11 | `CONF-global-sub-file-paths` | `Sources/GorAVSubtitles/SubtitleSidecarPlan.swift:78` `select`, `:119` `selectPreferred` | applied; not a card |
+| B12 | `CONF-global-sub-auto` | `Sources/GorAVSubtitles/SubtitleAutoLoad.swift:29` `discover(forVideoPath:)` | applied; not a card |
+| B14 | `CONF-global-sub-fix-timing` | `Sources/GorAVSubtitles/SubtitleSchedule.swift:9-14` `Issue.overlap(index:previous:)`, `.outOfOrder`, with `issues`/`issueTotal` | applied; the desk default (report the overlap, never change timing) is the shipped behaviour |
+| B20 | `PROP-sub-pos` | `Sources/GorAVSubtitles/SubtitleTypography.swift:168` `SubtitlePositionBounds.propose` | applied; not a card |
+| B20b | `PROP-sub-scale` | `SubtitleTypography.swift:20` `adjustedScale`, `:58` `renderedFontSize(configured:scale:)` | applied; not a card |
+
+Also re-read at the same sha, and still **not** cards: `LAUNCH-sub-visibility` (`SubtitleController.swift:97` `launchVisibility`);
+`CONF-global-sub-margin-x`/`-y` (no margin seam - `SubtitleTypography.swift:75` says the helper introduces no product position or
+margin); `sub-blur`, `sub-gray`, `sub-gauss`, `sub-shadow-*`, `sub-font` (no such field in the typography model).
+
+**Cut-ready rows for 1ns in this file today: 0.** The lab is idle because the module is ahead of the ledger copy, not because
+the desk is withholding cards. The next honest source is a current `Sources/GorAVSubtitles` + `GorAVPlaybackCore` read for rows
+with a real seam, and the desk has that read only for the five rows above.
