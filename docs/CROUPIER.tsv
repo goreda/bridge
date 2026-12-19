@@ -9904,3 +9904,15 @@ packets/dia-20261219-1501/1ns-span-deviation-02/files/dev/record/SOURCE.tsv	gore
 packets/dia-20261219-1501/1ns-span-deviation-02/files/dev/record/liberation-sans-2.1.5-contours.tsv	goreda/bridge@40b0bf0cf2d73c0831451f1d05f09486874a1766	1ns-span-deviation-02	2026-12-19T15:02:02+03:00		
 packets/dia-20261219-1501/1ns-span-deviation-02/files/dev/record/liberation-sans-2.1.5-span-pairs.tsv	goreda/bridge@40b0bf0cf2d73c0831451f1d05f09486874a1766	1ns-span-deviation-02	2026-12-19T15:02:02+03:00		
 packets/dia-20261219-1501/1ns-span-deviation-02/run.sh	goreda/bridge@40b0bf0cf2d73c0831451f1d05f09486874a1766	1ns-span-deviation-02	2026-12-19T15:02:02+03:00		
+packets/dia-20261219-1506/1ns-span-deviation-fix-01/MANIFEST.tsv	goreda/bridge@498d50f1905843fc5f1e4bbe7045a5fdf169e893	1ns-span-deviation-fix-01	2026-12-19T15:07:45+03:00		
+packets/dia-20261219-1506/1ns-span-deviation-fix-01/TASK.md	goreda/bridge@498d50f1905843fc5f1e4bbe7045a5fdf169e893	1ns-span-deviation-fix-01	2026-12-19T15:07:45+03:00		
+packets/dia-20261219-1506/1ns-span-deviation-fix-01/files/dev/deviation.py	goreda/bridge@498d50f1905843fc5f1e4bbe7045a5fdf169e893	1ns-span-deviation-fix-01	2026-12-19T15:07:45+03:00		
+packets/dia-20261219-1506/1ns-span-deviation-fix-01/files/dev/fixtures/circle-contour.tsv	goreda/bridge@498d50f1905843fc5f1e4bbe7045a5fdf169e893	1ns-span-deviation-fix-01	2026-12-19T15:07:45+03:00		
+packets/dia-20261219-1506/1ns-span-deviation-fix-01/files/dev/fixtures/square-contour.tsv	goreda/bridge@498d50f1905843fc5f1e4bbe7045a5fdf169e893	1ns-span-deviation-fix-01	2026-12-19T15:07:45+03:00		
+packets/dia-20261219-1506/1ns-span-deviation-fix-01/files/dev/fixtures/square-spans.tsv	goreda/bridge@498d50f1905843fc5f1e4bbe7045a5fdf169e893	1ns-span-deviation-fix-01	2026-12-19T15:07:45+03:00		
+packets/dia-20261219-1506/1ns-span-deviation-fix-01/files/dev/record/SOURCE-LICENSE.txt	goreda/bridge@498d50f1905843fc5f1e4bbe7045a5fdf169e893	1ns-span-deviation-fix-01	2026-12-19T15:07:45+03:00		
+packets/dia-20261219-1506/1ns-span-deviation-fix-01/files/dev/record/SOURCE.tsv	goreda/bridge@498d50f1905843fc5f1e4bbe7045a5fdf169e893	1ns-span-deviation-fix-01	2026-12-19T15:07:45+03:00		
+packets/dia-20261219-1506/1ns-span-deviation-fix-01/files/dev/record/corrected-span-pairs.tsv	goreda/bridge@498d50f1905843fc5f1e4bbe7045a5fdf169e893	1ns-span-deviation-fix-01	2026-12-19T15:07:45+03:00		
+packets/dia-20261219-1506/1ns-span-deviation-fix-01/files/dev/record/liberation-sans-2.1.5-contours.tsv	goreda/bridge@498d50f1905843fc5f1e4bbe7045a5fdf169e893	1ns-span-deviation-fix-01	2026-12-19T15:07:45+03:00		
+packets/dia-20261219-1506/1ns-span-deviation-fix-01/files/dev/record/superseded-span-pairs.tsv	goreda/bridge@498d50f1905843fc5f1e4bbe7045a5fdf169e893	1ns-span-deviation-fix-01	2026-12-19T15:07:45+03:00		
+packets/dia-20261219-1506/1ns-span-deviation-fix-01/run.sh	goreda/bridge@498d50f1905843fc5f1e4bbe7045a5fdf169e893	1ns-span-deviation-fix-01	2026-12-19T15:07:45+03:00		
