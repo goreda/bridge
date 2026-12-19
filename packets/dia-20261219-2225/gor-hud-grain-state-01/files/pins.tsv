@@ -1,0 +1,6 @@
+pin	file	line	anchor	role	note
+g1	mpv/scripts/photon-hud.lua	325	grain hud state request	target	the request line
+g2	mpv/scripts/photon-hud.lua	313	file-loaded handler	caller	fires the request
+g3	mpv/scripts/photon-grain.lua	1736	state response	response	receives and answers
+g4	mpv/scripts/photon-grain.lua	1545	gr_publish_hud_state	target	publishes the state
+g5	mpv/scripts/photon-hud.lua	873	F8	caller	the key that shows it

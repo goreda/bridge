@@ -1,0 +1,7 @@
+pin	file	line	anchor	role	note
+e1	Sources/gor/Export/MpvSource.swift	374	render cost frames=	measurement	cost line 1
+e2	Sources/gor/Export/MpvSource.swift	399	render cost frames=	measurement	cost line 2
+e3	Sources/gor/Export/MpvSource.swift	297	frames(job:deliver:)	caller	the frame loop
+e4	Sources/gorencode/gor_export.c	552	avcodec_send_frame	target	the encoder call
+e5	Sources/gorencode/gor_export.c	527	gor_export_send	target	the send function
+e6	Sources/gorencode/gor_export.c	596	gor_export_send_rgba64_sized	caller	the entry point

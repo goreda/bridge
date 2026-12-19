@@ -1,0 +1,8 @@
+pin	file	line	anchor	role	note
+s1	mpv/scripts/photon.lua	1141	function SDR_STATE.write_gamma	target	the writer
+s2	mpv/scripts/photon.lua	1230	settle_ramp	caller	the ramp path into it
+s3	mpv/scripts/photon.lua	1271	g_quant	target	the quantiser the writer sets
+s4	mpv/scripts/photon.lua	1316	write_gamma caller	caller	caller 1
+s5	mpv/scripts/photon.lua	6254	write_gamma caller	caller	caller 2
+s6	mpv/scripts/photon.lua	6413	write_gamma caller	caller	caller 3
+s7	mpv/scripts/photon.lua	7342	write_gamma caller	caller	caller 4

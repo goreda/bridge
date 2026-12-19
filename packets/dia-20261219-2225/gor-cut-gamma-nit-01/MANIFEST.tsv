@@ -1,0 +1,3 @@
+path	bytes	sha256	role
+check_pins.py	2219	bfdb8a8eb1d6fb2e25da92a4fd9cc14757a0b3483baeb52b4bc0176bf0628fa9	payload
+pins.tsv	596	afe69cc0ccf52f1afff039bbdb2fc0af6a918cdcd745bca0f8cf2606653d60e3	payload
