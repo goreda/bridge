@@ -9859,3 +9859,12 @@ packets/dia-20261219-1215/in2-facade-disagreements-01/files/dis/operation-mismat
 packets/dia-20261219-1215/in2-facade-disagreements-01/run.sh	goreda/bridge@df6b990fffaa45540777f4a30ec7c17a799eec67	in2-facade-disagreements-01	2026-12-19T12:15:09+03:00		
 deliveries/lab-returns-status-20261219/STATUS.tsv	goreda/bridge@6ff10522716764835df374e3e6a7b961cb0f2aa5	no card	2026-12-19T12:44:48+03:00		
 deliveries/lab-returns-status-20261219/VALIDITY.tsv	goreda/bridge@bdb7f834489ad4d9cb60b5bfe467bd522641163c	no card	2026-12-19T12:47:46+03:00		
+packets/dia-20261219-1255/1ns-glyphs-key-probe-01/MANIFEST.tsv	goreda/bridge@eaa6ac38c3fa42006e7d876b10d06a8518dbd9dc	1ns-glyphs-key-probe-01	2026-12-19T12:54:19+03:00		
+packets/dia-20261219-1255/1ns-glyphs-key-probe-01/TASK.md	goreda/bridge@eaa6ac38c3fa42006e7d876b10d06a8518dbd9dc	1ns-glyphs-key-probe-01	2026-12-19T12:54:19+03:00		
+packets/dia-20261219-1255/1ns-glyphs-key-probe-01/files/probe/fixtures/broken-v3.glyphs	goreda/bridge@eaa6ac38c3fa42006e7d876b10d06a8518dbd9dc	1ns-glyphs-key-probe-01	2026-12-19T12:54:19+03:00		
+packets/dia-20261219-1255/1ns-glyphs-key-probe-01/files/probe/fixtures/control-v3-nostems.glyphs	goreda/bridge@eaa6ac38c3fa42006e7d876b10d06a8518dbd9dc	1ns-glyphs-key-probe-01	2026-12-19T12:54:19+03:00		
+packets/dia-20261219-1255/1ns-glyphs-key-probe-01/files/probe/fixtures/external-v3.glyphs	goreda/bridge@eaa6ac38c3fa42006e7d876b10d06a8518dbd9dc	1ns-glyphs-key-probe-01	2026-12-19T12:54:19+03:00		
+packets/dia-20261219-1255/1ns-glyphs-key-probe-01/files/probe/fixtures/undocumented-key-v3.glyphs	goreda/bridge@eaa6ac38c3fa42006e7d876b10d06a8518dbd9dc	1ns-glyphs-key-probe-01	2026-12-19T12:54:19+03:00		
+packets/dia-20261219-1255/1ns-glyphs-key-probe-01/files/probe/fixtures/unsorted-v3.glyphs	goreda/bridge@eaa6ac38c3fa42006e7d876b10d06a8518dbd9dc	1ns-glyphs-key-probe-01	2026-12-19T12:54:19+03:00		
+packets/dia-20261219-1255/1ns-glyphs-key-probe-01/files/probe/glyphs_probe.py	goreda/bridge@eaa6ac38c3fa42006e7d876b10d06a8518dbd9dc	1ns-glyphs-key-probe-01	2026-12-19T12:54:19+03:00		
+packets/dia-20261219-1255/1ns-glyphs-key-probe-01/run.sh	goreda/bridge@eaa6ac38c3fa42006e7d876b10d06a8518dbd9dc	1ns-glyphs-key-probe-01	2026-12-19T12:54:19+03:00		
