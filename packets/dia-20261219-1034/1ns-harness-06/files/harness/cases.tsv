@@ -1,0 +1,9 @@
+case	rule	timeline	arg	expected	code	spec
+in-order	ordered	ordered.srt	0	first|second IN_ORDER		A timeline already in start order is reported in that order and not relabelled
+sorted	ordered	shuffled.srt	0	first|second ORDER_FIXED		An out-of-order timeline is sorted by start, and the sort is named
+duplicate-dropped	deduped	twice.srt	0	first|second DUP_DROPPED 1		An identical cue is dropped once, and the number dropped is named
+no-duplicate	deduped	ordered.srt	0	first|second		A timeline without duplicates reports no drop at all
+tie-by-end	tie_order	tie.srt	0	short|long		Cues that start together are ordered by their end, earlier first
+no-tie	tie_order	ordered.srt	0	NO_TIE		A timeline with distinct starts reports that there was no tie
+overlap	overlap_flag	tie.srt	0	True		Two cues covering the same instant are an overlap
+no-overlap	overlap_flag	ordered.srt	0	False		Back-to-back cues do not overlap
