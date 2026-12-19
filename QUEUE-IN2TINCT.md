@@ -1378,10 +1378,28 @@ that expects a live line queries before its own sample completed, `feed.py check
 on a packet built any other way, and `feed.py selftest` proves the new rule both ways. Run through it, the r2 packet is
 refused at `HEARTBEATSILENCE-tests.swift:35`.
 
-## Product queue, opened 2026-12-19 22:39 +03 (owner instruction relayed by main)
+## Product queue, opened 2026-12-19 22:39 +03 (owner instruction, quoted, 2026-12-19 22:39 and 22:42 (WhatsApp))
+
+The authority for this section is the owner's, in his own words. Both messages are quoted with their ids so a later
+reader can trace them without this file.
+
+> 2026-12-19 22:39, WhatsApp, `[removed]`
+>
+> "[removed]
+> [removed]
+>
+> ("[removed]
+> [removed]
+
+> 2026-12-19 22:42, WhatsApp, `[removed]`
+>
+> "[removed]"
+>
+> ("[removed]
 
 The labs now get work that enters the product pipeline, and each lab keeps a queue of it. This section is that queue
-for in2tinct. A synthetic card appears here only where it opens the way for a row below; it is never a row of its own.
+for in2tinct. No synthetic card appears here or anywhere: rule 105 forbids it outright, and a row that cannot be pinned
+stays `NEEDS-PIN` with the missing pin reported to main.
 
 `State` is `CUT <date>` (the card exists on the bridge at that id), `READY` (the pins are in hand, the card can be cut
 in the next round) or `NEEDS-PIN` (worth asking, but the desk holds no literal line text, so it is not a row yet).
@@ -1393,13 +1411,13 @@ place of an anchor.
 | 1 | `gor-export-speed-01` | what does one export frame cost, stage by stage, and does the combined sum meet its combined ceiling? | MpvSource.swift:374, :399, :297; gor_export.c:552, :527, :596 | CUT 2026-12-19 22:30 |
 | 2 | `gor-bright-fade-01` | is an abrupt brightness change the fade's own step sizing, or a path that skips the fade? | Brightness.swift:141, :177, :180, :200 | CUT 2026-12-19 22:40 |
 | 3 | `gor-aul12-retention-proof-01` | is a retention failure on the fault path named, and can a reclaim be reached without its proof? | AudioUnitSink.swift:141, :142, :143 | CUT 2026-12-19 22:40 |
-| 4 | `gor-cost-lines-agree-01` | do the last-frame cost line and the final cost line agree at the end of a run? | MpvSource.swift:374, :399 | READY |
-| 5 | `gor-frame-attribution-01` | does the frame loop attribute each stage's time to the stage that spent it? | MpvSource.swift:297, :374 | READY |
-| 6 | `gor-encoder-send-return-01` | is a failed encoder send reported with its code, and is a partial send retried or named? | gor_export.c:552, :527 | READY |
-| 7 | `gor-rgba64-entry-01` | does the sized rgba64 entry check its stride and width before sending? | gor_export.c:596, :527 | READY |
-| 8 | `gor-fade-ease-reach-01` | does the eased step reach the target exactly, or stop short by a rounding step? | Brightness.swift:180, :200 | READY |
-| 9 | `gor-fade-completion-01` | is the completion called on every path that ends a fade, including the terminal one? | Brightness.swift:177, :180, :200 | READY |
-| 10 | `gor-retention-conditions-01` | in the emitted failure line, are the three retention conditions distinguishable? | AudioUnitSink.swift:141, :142, :143 | READY |
+| 4 | `gor-cost-lines-agree-01` | do the last-frame cost line and the final cost line agree at the end of a run? | MpvSource.swift:374, :399 | CUT 2026-12-19 23:10 |
+| 5 | `gor-frame-attribution-01` | does the frame loop attribute each stage's time to the stage that spent it? | MpvSource.swift:297, :374 | CUT 2026-12-19 23:10 |
+| 6 | `gor-encoder-send-return-01` | is a failed encoder send reported with its code, and is a partial send retried or named? | gor_export.c:552, :527 | CUT 2026-12-19 23:10 |
+| 7 | `gor-rgba64-entry-01` | does the sized rgba64 entry check its stride and width before sending? | gor_export.c:596, :527 | CUT 2026-12-19 23:10 |
+| 8 | `gor-fade-ease-reach-01` | does the eased step reach the target exactly, or stop short by a rounding step? | Brightness.swift:180, :200 | CUT 2026-12-19 23:10 |
+| 9 | `gor-fade-completion-01` | is the completion called on every path that ends a fade, including the terminal one? | Brightness.swift:177, :180, :200 | CUT 2026-12-19 23:10 |
+| 10 | `gor-retention-conditions-01` | in the emitted failure line, are the three retention conditions distinguishable? | AudioUnitSink.swift:141, :142, :143 | CUT 2026-12-19 23:10 |
 | 11 | `gor-reclaim-gate-01` | is the reclaim in the registry reachable without a complete proof? | PlaybackRegistry (site not yet pinned) | NEEDS-PIN: the reclaim's literal lines were not supplied |
 
-Counted at 2026-12-19 22:39 +03: **10 pinned product rows, 3 cut, 7 ready to cut**, plus one needing a pin.
+Counted at 2026-12-19 22:51 +03: **10 pinned product rows, 10 cut, 0 ready to cut**, plus one needing a pin.
