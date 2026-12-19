@@ -9757,3 +9757,22 @@ deliveries/gor-inventory-provenance-20261219-r2/ARCHITECT-BLOCK.md	goreda/bridge
 deliveries/gor-inventory-provenance-20261219-r2/MANIFEST.tsv	goreda/bridge@e38bbdb1296e803d23aa7e26f9488ed4ad1ea8af	no card	2026-12-19T11:24:12+03:00		
 deliveries/gor-inventory-provenance-20261219-r2/PROVENANCE.md	goreda/bridge@175b5d8dab8fe176a5ba429534a8b27427b3b175	no card	2026-12-19T11:19:15+03:00		
 deliveries/gor-inventory-provenance-20261219-r2/histogram.py	goreda/bridge@175b5d8dab8fe176a5ba429534a8b27427b3b175	no card	2026-12-19T11:19:15+03:00		
+packets/dia-20261219-1126/1ns-harness-14/MANIFEST.tsv	goreda/bridge@53f64a0d8f9fa14951886925d82c8c3e8f2f3299	1ns-harness-14	2026-12-19T11:26:15+03:00		
+packets/dia-20261219-1126/1ns-harness-14/TASK.md	goreda/bridge@53f64a0d8f9fa14951886925d82c8c3e8f2f3299	1ns-harness-14	2026-12-19T11:26:15+03:00		
+packets/dia-20261219-1126/1ns-harness-14/files/harness/cases.tsv	goreda/bridge@53f64a0d8f9fa14951886925d82c8c3e8f2f3299	1ns-harness-14	2026-12-19T11:26:15+03:00		
+packets/dia-20261219-1126/1ns-harness-14/files/harness/rules.py	goreda/bridge@53f64a0d8f9fa14951886925d82c8c3e8f2f3299	1ns-harness-14	2026-12-19T11:26:15+03:00		
+packets/dia-20261219-1126/1ns-harness-14/files/harness/run_corpus.py	goreda/bridge@53f64a0d8f9fa14951886925d82c8c3e8f2f3299	1ns-harness-14	2026-12-19T11:26:15+03:00		
+packets/dia-20261219-1126/1ns-harness-14/files/harness/timelines/equal.tsv	goreda/bridge@53f64a0d8f9fa14951886925d82c8c3e8f2f3299	1ns-harness-14	2026-12-19T11:26:15+03:00		
+packets/dia-20261219-1126/1ns-harness-14/files/harness/timelines/gap.tsv	goreda/bridge@53f64a0d8f9fa14951886925d82c8c3e8f2f3299	1ns-harness-14	2026-12-19T11:26:15+03:00		
+packets/dia-20261219-1126/1ns-harness-14/files/harness/timelines/overlap.tsv	goreda/bridge@53f64a0d8f9fa14951886925d82c8c3e8f2f3299	1ns-harness-14	2026-12-19T11:26:15+03:00		
+packets/dia-20261219-1126/1ns-harness-14/files/harness/timelines/three.tsv	goreda/bridge@53f64a0d8f9fa14951886925d82c8c3e8f2f3299	1ns-harness-14	2026-12-19T11:26:15+03:00		
+packets/dia-20261219-1126/1ns-harness-14/files/harness/timelines/zero.tsv	goreda/bridge@53f64a0d8f9fa14951886925d82c8c3e8f2f3299	1ns-harness-14	2026-12-19T11:26:15+03:00		
+packets/dia-20261219-1126/1ns-harness-14/run.sh	goreda/bridge@53f64a0d8f9fa14951886925d82c8c3e8f2f3299	1ns-harness-14	2026-12-19T11:26:15+03:00		
+packets/dia-20261219-1127/in2-facade-regen-01/MANIFEST.tsv	goreda/bridge@fd17494ebcd6dca9ee69b38ef9238fc00ee75559	in2-facade-regen-01	2026-12-19T11:26:18+03:00		
+packets/dia-20261219-1127/in2-facade-regen-01/TASK.md	goreda/bridge@fd17494ebcd6dca9ee69b38ef9238fc00ee75559	in2-facade-regen-01	2026-12-19T11:26:18+03:00		
+packets/dia-20261219-1127/in2-facade-regen-01/files/regen/decide_regen.py	goreda/bridge@fd17494ebcd6dca9ee69b38ef9238fc00ee75559	in2-facade-regen-01	2026-12-19T11:26:18+03:00		
+packets/dia-20261219-1127/in2-facade-regen-01/files/regen/fixture/inventory-shifted.tsv	goreda/bridge@fd17494ebcd6dca9ee69b38ef9238fc00ee75559	in2-facade-regen-01	2026-12-19T11:26:18+03:00		
+packets/dia-20261219-1127/in2-facade-regen-01/files/regen/fixture/inventory.tsv	goreda/bridge@fd17494ebcd6dca9ee69b38ef9238fc00ee75559	in2-facade-regen-01	2026-12-19T11:26:18+03:00		
+packets/dia-20261219-1127/in2-facade-regen-01/files/regen/fixture/routed-names.tsv	goreda/bridge@fd17494ebcd6dca9ee69b38ef9238fc00ee75559	in2-facade-regen-01	2026-12-19T11:26:18+03:00		
+packets/dia-20261219-1127/in2-facade-regen-01/files/regen/fixture/routed-sites.tsv	goreda/bridge@fd17494ebcd6dca9ee69b38ef9238fc00ee75559	in2-facade-regen-01	2026-12-19T11:26:18+03:00		
+packets/dia-20261219-1127/in2-facade-regen-01/run.sh	goreda/bridge@fd17494ebcd6dca9ee69b38ef9238fc00ee75559	in2-facade-regen-01	2026-12-19T11:26:18+03:00		
