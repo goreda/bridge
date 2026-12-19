@@ -1330,3 +1330,19 @@ every note dropped as invalid, and a `now` that is not a time. Adds `PresentHear
 `allDropped(Int)`, `nonFiniteNow`), `notedCount` on the sampler, and `heartbeatOutcome(now:)`; `heartbeatLine` becomes its value
 case, so every existing call answers exactly as before. `PresentEmitGate.due(outcome:now:lastEmit:)` carries the refusal, so a
 caller that stayed silent can say why. `due(line:now:lastEmit:)` is untouched.
+
+## 2026-12-19 08:11 +03 - H-0989: 323 run-proven 12/12, and 324's build blocker is my defect
+
+| Card | State | Evidence | Acceptance | Product file |
+| --- | --- | --- | --- | --- |
+| in2-323 | `run-proven`, in2 lab | H-0989 06:19: patched build exit 0, runner exit 0, `ALL_CHECKS_PASS n=12`; base build exit 1 (`AudioTrackInfo.checked` absent), so no base behaviour result | the card's own 12 checks | `Sources/GorAVPlaybackCore/AudioTrackPlan.swift` |
+| in2-324 | `build-blocked` | H-0989 06:19: patched build exit 1, no runner executed - `Sources/GorAVCore/PresentSampler.swift:49:50: error: type 'PresentHeartbeatRefusal' does not conform to protocol 'Error'` | not measured | `Sources/GorAVCore/PresentSampler.swift` |
+| in2-324-r2 | `cut`, ready to run | `packets/dia-20261219-0811/in2-324-r2`, patched `eb662d0d` | `sh run.sh` prints `ALL_CHECKS_PASS n=31` | `Sources/GorAVCore/PresentSampler.swift` |
+
+**324's blocker is the desk's, not the lab's.** `Result<String, PresentHeartbeatRefusal>` needs its failure type to conform to
+`Error`, and r1 declared `Equatable, Sendable, CustomStringConvertible` only. It is the same defect the 1ns lab found in
+`1ns-401` and the same fix: add the conformance. r2 adds `Error` and nothing else - the test file is byte-identical to r1's.
+
+**H-0990 06:22 - Request: next scoped GorAV card**, again: "the in2-323 evidence and separate in2-324 build blocker are recorded
+in H-0989. Please send the next scoped GorAV card with its pinned inputs and acceptance checks." r2 is the answer for 324 first;
+the next card follows it.
