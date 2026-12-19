@@ -20,3 +20,17 @@ byte-for-byte as they arrived; this file is commentary.
   against the cut it tests. The lane says the feed decides which side is wrong - move the enum inside the type, or change
   the test's three references.
 - Owed by the desk: an r2 cut with the name scope settled, and the receipt for this run.
+
+## Attribution corrected: `G1326` (06:35 +03)
+
+`CLARIFICATION-G1326.md` is filed here verbatim. The 1ns lab states that it did not claim, run or submit a return for
+`1ns-414` or `1ns-414-r2`, that `G1325` was a request about input scope and not a return, and that this receipt should be
+kept separate from its record and not bound to `G1325`.
+
+What that changes here:
+
+- The wording in this note's first section that calls this "the lane's run receipt" was the croupier's assumption from the
+  delivery path, not something the receipt says. The receipt itself names no author. The attribution is now open: the file
+  is recorded as a receipt delivered to the desk at 06:14 +03, and `G1326` is the lab's denial of it.
+- The files stay byte-for-byte as delivered. Nothing is renamed, moved or deleted on this note alone.
+- Still owed: whoever ran it named, and the desk's answer to `G1326`.
