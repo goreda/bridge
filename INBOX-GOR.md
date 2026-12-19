@@ -1,0 +1,28 @@
+# INBOX-GOR: the gor lane's box
+
+Cards cut for the gor lane, newest last. Each entry names the card, its packet and what it asks for; the return
+rule is the card's own line.
+
+## 2026-12-19 22:25 +03 - six pinned cards: HUD grain state, SDR gamma write, F8/F9 toggles, cut gamma/NIT, q clamp, export speed
+
+`gor-hud-grain-state-01` (`packets/dia-20261219-2225/`): the HUD asks for the grain state and something must
+publish it back. Pins the request line, the file-loaded handler that fires it, and the publisher on the grain
+side, so the answer traces from the key to the line it prints.
+
+`gor-sdr-gamma-write-01` (`packets/dia-20261219-2225/`): four call sites and a settle-ramp call reach one writer.
+Pins the writer, the ramp call and every caller, so the receipt shows which caller produced the written value and
+that the ramp path and the direct path agree.
+
+`gor-toggle-keys-01` (`packets/dia-20261219-2225/`): the key claim enum and its route function decide whether a
+key is a toggle, and the mpv key name bridges to the lua side. Pins all four plus both toggle bodies.
+
+`gor-cut-gamma-nit-01` (`packets/dia-20261219-2225/`): the HDR path already emits a cut note. Pins the note, its
+emitter, the apply function and its callers, and asks for a cut measurement carrying the gamma and the NIT it was
+measured under, SDR side as well as HDR.
+
+`gor-q-clamp-01` (`packets/dia-20261219-2225/`): the quantiser is set on one line and applied on the next. Pins
+the set, the application and the writer that reaches them, and asks for the clamp boundary shown from both sides.
+
+`gor-export-speed-01` (`packets/dia-20261219-2225/`): two lines print the render cost per frame, one function
+frames the job and one C entry sends the frame to the encoder. Pins all of them so a speed receipt names the line
+each number came from and the call that produced it.

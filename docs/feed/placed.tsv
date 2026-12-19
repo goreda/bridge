@@ -74,3 +74,9 @@ in2-frame-wall-01-r2	in2	packets/dia-20261219-2139/in2-frame-wall-01-r2	2026-12-
 1ns-kni-span-census-02	1ns	packets/dia-20261219-2141/1ns-kni-span-census-02	2026-12-19T21:41:00+0300	81bb474d374dbb87bf442b2bc80b47d1c13cfc9091af6ae77d051969b1118a30		
 1ns-kni-fitdump-order-01	1ns	packets/dia-20261219-2151/1ns-kni-fitdump-order-01	2026-12-19T21:51:00+0300	b724950adecabbd49249bdfb0cc6b76e13f0d2abe44c3bfb76ac21a26c848f2e		
 in2-receipt-videotoolbox-01	in2	packets/dia-20261219-2151/in2-receipt-videotoolbox-01	2026-12-19T21:51:00+0300	8aa38bd913aa82713e349c69d27ae27c35177700ee69734eb274434bf4e57739		
+gor-hud-grain-state-01	gor	packets/dia-20261219-2225/gor-hud-grain-state-01	2026-12-19T22:25:00+0300	a1aee19370471e87705f57b34e892e161a104f6c3fe867d280c281d8e3653818		
+gor-sdr-gamma-write-01	gor	packets/dia-20261219-2225/gor-sdr-gamma-write-01	2026-12-19T22:25:00+0300	4a0e0abcc74c41f96d508637b6b11f7554413d665f086229cdbf074e133b2305		
+gor-toggle-keys-01	gor	packets/dia-20261219-2225/gor-toggle-keys-01	2026-12-19T22:25:00+0300	12dc125337ef3af6b592a680806e415d1721bb8d34de96c339b7c0af56f0e3c6		
+gor-cut-gamma-nit-01	gor	packets/dia-20261219-2225/gor-cut-gamma-nit-01	2026-12-19T22:25:00+0300	d1993f647d249faac080d58f1bb8809ba8958bb6f12e0a7c2d66a1f183e677e6		
+gor-q-clamp-01	gor	packets/dia-20261219-2225/gor-q-clamp-01	2026-12-19T22:25:00+0300	237ddee97d53fcd6a3ac8e7bb31dfa4918a1f5af24d4961c77dec0914eacb9ab		
+gor-export-speed-01	gor	packets/dia-20261219-2225/gor-export-speed-01	2026-12-19T22:25:00+0300	feff3665321991d68e4b4528ae776b3d37bb50c524367844cd8890cce4d80a52		
