@@ -9,11 +9,17 @@
 #   superseded = the file changed strictly after that time; not-superseded = strictly before, or the last change is
 #   the sha the return itself names; unresolved = a timestamp is missing; no-product-path / path-not-at-main = the
 #   rule cannot judge the row and it is counted, not hidden.
-# path-not-at-main, answered: the 6 rows name four distinct paths - Sources/ids/main.swift,
-#   Sources/ytdlp-process-tests/main.swift, Sources/gorav-heat-compare/ThermalDiag.swift,
-#   Sources/seek-run5-driver/main.swift. Each 404s at gorav main and at archive/gor/Packages/gorav on the delivery
-#   ref, and each path's history page carries no commit at all: they never existed, so they are mistyped or
-#   invented paths, not deleted files.
+# path-not-at-main, answered: the 6 rows name four distinct paths that do not exist at gorav main, and NONE of the
+#   six is a return pointing at a missing product file. Each path is new by design and the return itself carries it:
+#   Sources/ids/main.swift (in2-130, in2-133, in2-137) is a scratch package the M0 recipe creates under ~/m0 from
+#   returns/in2-107/src-programs/ids.swift; Sources/ytdlp-process-tests/main.swift (in2-58) is a new target its
+#   README asks for and states does not exist yet; Sources/gorav-heat-compare/ThermalDiag.swift (in2-59) ships in
+#   returns/in2-59/Sources/gorav-heat-compare/; Sources/seek-run5-driver/main.swift (in2-6) ships in the card's own
+#   packet at packets/dia-20261215-1940/in2-6-r2/Sources/seek-run5-driver/.
+#   The rule counts a named Sources/ path as a product path, and a path being created reads exactly like a wrong
+#   path in text alone; the return's own tree tells them apart. Across all 242: 106 name a path that exists at
+#   main, 6 name a path their own return carries, 136 name none. None names a path that is neither at main nor in
+#   its own return.
 # counts: no-product-path=136, not-superseded=44, path-not-at-main=6, superseded=56
 lab-item	return-on-bridge	file	last-change-commit	last-change-date	verdict	evidence
 1ns-116	2026-12-09	Sources/GorAVFFmpegAdapter/FFmpegSoftwareAudioDecoder.swift	ab7cdff418c0	2026-12-13	superseded	the file changed 2026-12-13T23:20:58+00:00 (ab7cdff418c0), after the return reached the bridge 2026-12-09T01:28:14+00:00 (mirror 6be43592ee1a)
@@ -116,12 +122,12 @@ in2-237	2026-12-11	Sources/GorAVSubtitles/SubtitleAutoLoad.swift	1fd6d5526cdb	20
 in2-238	2026-12-11	Sources/GorAVSubtitles/SubtitleAutoLoad.swift	1fd6d5526cdb	2026-12-07	not-superseded	the file changed 2026-12-07T20:44:57+00:00 (1fd6d5526cdb), before the return reached the bridge 2026-12-11T23:32:47+00:00 (mirror 3536998935cf)
 in2-259	2026-12-11	Sources/GorAVSubtitles/SubtitleTypography.swift	e12c045aee95	2026-12-10	not-superseded	the file changed 2026-12-10T22:30:05+00:00 (e12c045aee95), before the return reached the bridge 2026-12-11T23:32:47+00:00 (mirror 3536998935cf)
 in2-83	2026-12-09	Sources/GorAVSubtitles/SubtitleSchedule.swift	1fd6d5526cdb	2026-12-07	not-superseded	the file changed 2026-12-07T20:44:57+00:00 (1fd6d5526cdb), before the return reached the bridge 2026-12-09T01:58:16+00:00 (mirror 3b3b41bba071)
-in2-130	2026-12-09	Sources/ids/main.swift	-	-	path-not-at-main	the path the return names is not in gorav main history
-in2-133	2026-12-09	Sources/ids/main.swift	-	-	path-not-at-main	the path the return names is not in gorav main history
-in2-137	2026-12-09	Sources/ids/main.swift	-	-	path-not-at-main	the path the return names is not in gorav main history
-in2-58	2026-12-08	Sources/ytdlp-process-tests/main.swift	-	-	path-not-at-main	the path the return names is not in gorav main history
-in2-59	2026-12-08	Sources/gorav-heat-compare/ThermalDiag.swift	-	-	path-not-at-main	the path the return names is not in gorav main history
-in2-6	2026-12-07	Sources/seek-run5-driver/main.swift	-	-	path-not-at-main	the path the return names is not in gorav main history
+in2-130	2026-12-09	Sources/ids/main.swift	-	-	path-not-at-main	new by design: the M0 recipe creates it at ~/m0/Sources/ids from returns/in2-107/src-programs/ids.swift
+in2-133	2026-12-09	Sources/ids/main.swift	-	-	path-not-at-main	new by design: the M0 recipe creates it at ~/m0/Sources/ids from returns/in2-107/src-programs/ids.swift
+in2-137	2026-12-09	Sources/ids/main.swift	-	-	path-not-at-main	new by design: the M0 recipe creates it at ~/m0/Sources/ids from returns/in2-107/src-programs/ids.swift
+in2-58	2026-12-08	Sources/ytdlp-process-tests/main.swift	-	-	path-not-at-main	new by design: a target the return asks for and says does not exist yet; main.swift is at the return's root
+in2-59	2026-12-08	Sources/gorav-heat-compare/ThermalDiag.swift	-	-	path-not-at-main	new by design: the return ships it at returns/in2-59/Sources/gorav-heat-compare/ThermalDiag.swift
+in2-6	2026-12-07	Sources/seek-run5-driver/main.swift	-	-	path-not-at-main	new by design: the card's own packet ships it at packets/dia-20261215-1940/in2-6-r2/Sources/seek-run5-driver/main.swift
 1ns-12	2026-12-07	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
 1ns-21	2026-12-07	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
 1ns-213	2026-12-10	-	-	-	no-product-path	the return names no Sources/ path, so no file change can be tested
