@@ -1,0 +1,20 @@
+{
+  "card": "1ns-327",
+  "lab": "1ns",
+  "title": "a slot with no cue says whether it is hidden, empty or between cues",
+  "files": ["Sources/GorAVSubtitles/SubtitleController.swift"],
+  "tests": ["ACTIVECUE-tests.swift"],
+  "include_modules": ["GorAVSubtitles"],
+  "module": "GorAVSubtitles",
+  "acceptance": [
+    "activeCueOutcome names three refusals: hidden, noTrack, noCueAtThisTime, and returns the cue when one covers the shifted time",
+    "a hidden slot answers hidden even when a track is loaded",
+    "the per-slot delay moves the window the outcome is computed at",
+    "activeCue keeps its old answer for its callers, and activeCueIdentity still returns an identity",
+    "selectPrimary, selectSecondary, setDelay, setVisible, reset and the schedule lookup are unchanged"
+  ],
+  "expect": "the test prints ALL_CHECKS_PASS n=12",
+  "gap": "activeCue answers nil for three different reasons: the slot is hidden, no track is loaded, or no cue covers the shifted time",
+  "base_ref": "snapshot:gorav-4b651d8d-modules@4b651d8d",
+  "consumer_call_sites": "47"
+}

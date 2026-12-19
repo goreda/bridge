@@ -121,7 +121,13 @@ capped at 40, and the full list is in `STALLS.md`.
 - The 5-minute lane (`lab kart akışı`, the desk seat) and the desk croupier stay the operators: the
   lane runs `round` each cycle, acts on the `STALL` lines, and commits what changed.
 - The desk writes the spec (the acceptance test is the one authored input); everything after that is
-  mechanical.
+  mechanical. `feed.py propose` writes the skeleton for every candidate - the gap line, the base ref
+  and sha256, the resolved module, the measured call-site count and the patched file copied from the
+  base - so the authored part is two edits: the patch and the test.
+- `feed.py reject <card> --reason "..."` kills a candidate and writes the reason into `mined.tsv`,
+  so a line that does not deserve a card is never proposed again.
+- `feed.py recut <card> --missing <Module>` rebuilds a packet whose solver reported a missing module,
+  as a new revision beside the old one.
 - The product tree the round reads is named in every row it writes. A round run from a snapshot says
   so in `product_ref`, and its candidates must be re-read at the live tip before a cut.
 
