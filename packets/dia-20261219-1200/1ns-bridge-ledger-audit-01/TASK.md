@@ -76,6 +76,13 @@ Each directory now holds a one-line `NOTE.md`, so the tree that arrives is the t
 expects. The rule this restores: a card is cut only when its own `run.sh` is green. Measuring a red arm
 requires a green run first.
 
+## Fixture hygiene, checked rather than assumed
+
+A stray `.pyc` or `__pycache__` under the fixture tree would move a `FILES` count without anyone editing
+the fixture. The self-check now asserts there is none and fails with
+`SELFTEST_FAILED fixture carries bytecode or cache files` if one appears; the fixture's file count inside
+`packets/` stays pinned at 5, so a stray file there also shows up as a count change rather than as noise.
+
 ## Red arm, measured before the cut
 
 Removing one placed row from the fixture tree breaks the counter in both places: the self-check prints
