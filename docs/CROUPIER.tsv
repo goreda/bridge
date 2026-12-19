@@ -9993,3 +9993,10 @@ packets/dia-20261219-1518/1ns-span-deviation-ambiguity-01/files/dev/record/cap-6
 packets/dia-20261219-1518/1ns-span-deviation-ambiguity-01/files/dev/record/liberation-sans-2.1.5-contours.tsv	goreda/bridge@07a2e8f30b29219a32aea870b89625cfee0e768c	1ns-span-deviation-ambiguity-01	2026-12-19T15:20:24+03:00		
 packets/dia-20261219-1518/1ns-span-deviation-ambiguity-01/files/dev/record/liberation-sans-2.1.5-span-pairs.tsv	goreda/bridge@07a2e8f30b29219a32aea870b89625cfee0e768c	1ns-span-deviation-ambiguity-01	2026-12-19T15:20:24+03:00		
 packets/dia-20261219-1518/1ns-span-deviation-ambiguity-01/run.sh	goreda/bridge@07a2e8f30b29219a32aea870b89625cfee0e768c	1ns-span-deviation-ambiguity-01	2026-12-19T15:20:24+03:00		
+packets/dia-20261219-1521/in2-demux-policy-audit-01/MANIFEST.tsv	goreda/bridge@fe6c5f9e4903dcec147a3944314ef3faa0814e04	in2-demux-policy-audit-01	2026-12-19T15:23:04+03:00		
+packets/dia-20261219-1521/in2-demux-policy-audit-01/TASK.md	goreda/bridge@fe6c5f9e4903dcec147a3944314ef3faa0814e04	in2-demux-policy-audit-01	2026-12-19T15:23:04+03:00		
+packets/dia-20261219-1521/in2-demux-policy-audit-01/files/audit/DemuxerPolicy.swift	goreda/bridge@fe6c5f9e4903dcec147a3944314ef3faa0814e04	in2-demux-policy-audit-01	2026-12-19T15:23:04+03:00		
+packets/dia-20261219-1521/in2-demux-policy-audit-01/files/audit/demux_policy_audit.py	goreda/bridge@fe6c5f9e4903dcec147a3944314ef3faa0814e04	in2-demux-policy-audit-01	2026-12-19T15:23:04+03:00		
+packets/dia-20261219-1521/in2-demux-policy-audit-01/files/audit/mutations/drop-field-name.swift	goreda/bridge@fe6c5f9e4903dcec147a3944314ef3faa0814e04	in2-demux-policy-audit-01	2026-12-19T15:23:04+03:00		
+packets/dia-20261219-1521/in2-demux-policy-audit-01/files/audit/mutations/swap-queue-guards.swift	goreda/bridge@fe6c5f9e4903dcec147a3944314ef3faa0814e04	in2-demux-policy-audit-01	2026-12-19T15:23:04+03:00		
+packets/dia-20261219-1521/in2-demux-policy-audit-01/run.sh	goreda/bridge@fe6c5f9e4903dcec147a3944314ef3faa0814e04	in2-demux-policy-audit-01	2026-12-19T15:23:04+03:00		
