@@ -27,7 +27,7 @@ long as the decision is made against this table.
 
 Two measurements the packet makes on every run, and their numbers at this cut:
 
-- the generator run twice at the same revision produced **identical** tables (sha256 `c1519203f6253ad3073b7c7b9d397608e79f90d965db36d68e637d04f505d6ff` both times);
+- the generator run twice at the same revision produced **identical** tables (sha256 `d53bb42593c2011f2faf720970ba900be6c582b08d1f2d545d67da6a0f8cca86` both times);
 - the table carries **56** names and the inventory **1079** rows over **232** distinct names; **176**
   inventory names are absent from the table, listed in `absent-names.txt` so they are visible rather
   than silently missing.
