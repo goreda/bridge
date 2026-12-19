@@ -1,0 +1,358 @@
+Building for debugging...
+[0/7] Write swift-version--28DAB2B2C22CD5AC.txt
+[0/7] Write sources
+[4/8] Emitting module GorAVSubtitles
+[5/25] Compiling GorAVSubtitles ASSParser.swift
+[6/25] Compiling GorAVSubtitles EmbeddedCuePacket.swift
+[7/25] Compiling GorAVSubtitles EmbeddedCueSession.swift
+[8/25] Compiling GorAVSubtitles SRTParser.swift
+[9/25] Compiling GorAVSubtitles SubtitleAutoLoad.swift
+[10/25] Compiling GorAVSubtitles SubtitleController.swift
+[11/25] Compiling GorAVSubtitles SubtitleCue.swift
+[12/25] Compiling GorAVSubtitles SubtitleCueDelivery.swift
+[13/25] Compiling GorAVSubtitles SubtitleCueOutput.swift
+[14/25] Compiling GorAVSubtitles SubtitlePacketSequencer.swift
+[15/25] Compiling GorAVSubtitles SubtitlePlan.swift
+[16/25] Compiling GorAVSubtitles SubtitleSchedule.swift
+[17/25] Compiling GorAVSubtitles SubtitleSidecarPlan.swift
+[18/25] Compiling GorAVSubtitles SubtitleSidecarSession.swift
+[19/25] Compiling GorAVSubtitles SubtitleTrack.swift
+[20/25] Compiling GorAVSubtitles SubtitleTypography.swift
+[21/25] Compiling GorAVSubtitles VTTParser.swift
+error: emit-module command failed with exit code 1 (use -v to see invocation)
+[23/27] Emitting module run
+/tmp/gorci/pkt-20261219/1ns-401-r2/red/Sources/run/CUEREFUSAL-tests.swift:26:15: error: value of type 'EmbeddedCueDecoder' has no member 'cuesChecked'
+24 | // 1. the five refusals are told apart
+25 | check("non-finite pts is named",
+26 |       decoder.cuesChecked(payload: body, pts: .nan, duration: 1.0) == .failure(.nonFiniteTiming))
+   |               `- error: value of type 'EmbeddedCueDecoder' has no member 'cuesChecked'
+27 | check("non-finite duration is named",
+28 |       decoder.cuesChecked(payload: body, pts: 1.0, duration: .infinity) == .failure(.nonFiniteTiming))
+
+/tmp/gorci/pkt-20261219/1ns-401-r2/red/Sources/run/CUEREFUSAL-tests.swift:26:48: error: cannot infer contextual base in reference to member 'nan'
+24 | // 1. the five refusals are told apart
+25 | check("non-finite pts is named",
+26 |       decoder.cuesChecked(payload: body, pts: .nan, duration: 1.0) == .failure(.nonFiniteTiming))
+   |                                                `- error: cannot infer contextual base in reference to member 'nan'
+27 | check("non-finite duration is named",
+28 |       decoder.cuesChecked(payload: body, pts: 1.0, duration: .infinity) == .failure(.nonFiniteTiming))
+
+/tmp/gorci/pkt-20261219/1ns-401-r2/red/Sources/run/CUEREFUSAL-tests.swift:26:81: error: cannot infer contextual base in reference to member 'nonFiniteTiming'
+24 | // 1. the five refusals are told apart
+25 | check("non-finite pts is named",
+26 |       decoder.cuesChecked(payload: body, pts: .nan, duration: 1.0) == .failure(.nonFiniteTiming))
+   |                                                                                 `- error: cannot infer contextual base in reference to member 'nonFiniteTiming'
+27 | check("non-finite duration is named",
+28 |       decoder.cuesChecked(payload: body, pts: 1.0, duration: .infinity) == .failure(.nonFiniteTiming))
+
+/tmp/gorci/pkt-20261219/1ns-401-r2/red/Sources/run/CUEREFUSAL-tests.swift:28:15: error: value of type 'EmbeddedCueDecoder' has no member 'cuesChecked'
+26 |       decoder.cuesChecked(payload: body, pts: .nan, duration: 1.0) == .failure(.nonFiniteTiming))
+27 | check("non-finite duration is named",
+28 |       decoder.cuesChecked(payload: body, pts: 1.0, duration: .infinity) == .failure(.nonFiniteTiming))
+   |               `- error: value of type 'EmbeddedCueDecoder' has no member 'cuesChecked'
+29 | check("zero duration is named",
+30 |       decoder.cuesChecked(payload: body, pts: 1.0, duration: 0) == .failure(.nonPositiveDuration))
+
+/tmp/gorci/pkt-20261219/1ns-401-r2/red/Sources/run/CUEREFUSAL-tests.swift:28:63: error: cannot infer contextual base in reference to member 'infinity'
+26 |       decoder.cuesChecked(payload: body, pts: .nan, duration: 1.0) == .failure(.nonFiniteTiming))
+27 | check("non-finite duration is named",
+28 |       decoder.cuesChecked(payload: body, pts: 1.0, duration: .infinity) == .failure(.nonFiniteTiming))
+   |                                                               `- error: cannot infer contextual base in reference to member 'infinity'
+29 | check("zero duration is named",
+30 |       decoder.cuesChecked(payload: body, pts: 1.0, duration: 0) == .failure(.nonPositiveDuration))
+
+/tmp/gorci/pkt-20261219/1ns-401-r2/red/Sources/run/CUEREFUSAL-tests.swift:28:86: error: cannot infer contextual base in reference to member 'nonFiniteTiming'
+26 |       decoder.cuesChecked(payload: body, pts: .nan, duration: 1.0) == .failure(.nonFiniteTiming))
+27 | check("non-finite duration is named",
+28 |       decoder.cuesChecked(payload: body, pts: 1.0, duration: .infinity) == .failure(.nonFiniteTiming))
+   |                                                                                      `- error: cannot infer contextual base in reference to member 'nonFiniteTiming'
+29 | check("zero duration is named",
+30 |       decoder.cuesChecked(payload: body, pts: 1.0, duration: 0) == .failure(.nonPositiveDuration))
+
+/tmp/gorci/pkt-20261219/1ns-401-r2/red/Sources/run/CUEREFUSAL-tests.swift:30:15: error: value of type 'EmbeddedCueDecoder' has no member 'cuesChecked'
+28 |       decoder.cuesChecked(payload: body, pts: 1.0, duration: .infinity) == .failure(.nonFiniteTiming))
+29 | check("zero duration is named",
+30 |       decoder.cuesChecked(payload: body, pts: 1.0, duration: 0) == .failure(.nonPositiveDuration))
+   |               `- error: value of type 'EmbeddedCueDecoder' has no member 'cuesChecked'
+31 | check("negative duration is named",
+32 |       decoder.cuesChecked(payload: body, pts: 1.0, duration: -1) == .failure(.nonPositiveDuration))
+
+/tmp/gorci/pkt-20261219/1ns-401-r2/red/Sources/run/CUEREFUSAL-tests.swift:30:78: error: cannot infer contextual base in reference to member 'nonPositiveDuration'
+28 |       decoder.cuesChecked(payload: body, pts: 1.0, duration: .infinity) == .failure(.nonFiniteTiming))
+29 | check("zero duration is named",
+30 |       decoder.cuesChecked(payload: body, pts: 1.0, duration: 0) == .failure(.nonPositiveDuration))
+   |                                                                              `- error: cannot infer contextual base in reference to member 'nonPositiveDuration'
+31 | check("negative duration is named",
+32 |       decoder.cuesChecked(payload: body, pts: 1.0, duration: -1) == .failure(.nonPositiveDuration))
+
+/tmp/gorci/pkt-20261219/1ns-401-r2/red/Sources/run/CUEREFUSAL-tests.swift:32:15: error: value of type 'EmbeddedCueDecoder' has no member 'cuesChecked'
+30 |       decoder.cuesChecked(payload: body, pts: 1.0, duration: 0) == .failure(.nonPositiveDuration))
+31 | check("negative duration is named",
+32 |       decoder.cuesChecked(payload: body, pts: 1.0, duration: -1) == .failure(.nonPositiveDuration))
+   |               `- error: value of type 'EmbeddedCueDecoder' has no member 'cuesChecked'
+33 | check("an empty payload is named",
+34 |       decoder.cuesChecked(payload: Data(), pts: 1.0, duration: 1.0) == .failure(.emptyPayload))
+
+/tmp/gorci/pkt-20261219/1ns-401-r2/red/Sources/run/CUEREFUSAL-tests.swift:32:79: error: cannot infer contextual base in reference to member 'nonPositiveDuration'
+30 |       decoder.cuesChecked(payload: body, pts: 1.0, duration: 0) == .failure(.nonPositiveDuration))
+31 | check("negative duration is named",
+32 |       decoder.cuesChecked(payload: body, pts: 1.0, duration: -1) == .failure(.nonPositiveDuration))
+   |                                                                               `- error: cannot infer contextual base in reference to member 'nonPositiveDuration'
+33 | check("an empty payload is named",
+34 |       decoder.cuesChecked(payload: Data(), pts: 1.0, duration: 1.0) == .failure(.emptyPayload))
+
+/tmp/gorci/pkt-20261219/1ns-401-r2/red/Sources/run/CUEREFUSAL-tests.swift:34:15: error: value of type 'EmbeddedCueDecoder' has no member 'cuesChecked'
+32 |       decoder.cuesChecked(payload: body, pts: 1.0, duration: -1) == .failure(.nonPositiveDuration))
+33 | check("an empty payload is named",
+34 |       decoder.cuesChecked(payload: Data(), pts: 1.0, duration: 1.0) == .failure(.emptyPayload))
+   |               `- error: value of type 'EmbeddedCueDecoder' has no member 'cuesChecked'
+35 | check("bytes that are not UTF-8 are named",
+36 |       decoder.cuesChecked(payload: Data([0xFF, 0xFE, 0x00]), pts: 1.0, duration: 1.0) == .failure(.notUTF8))
+
+/tmp/gorci/pkt-20261219/1ns-401-r2/red/Sources/run/CUEREFUSAL-tests.swift:34:82: error: cannot infer contextual base in reference to member 'emptyPayload'
+32 |       decoder.cuesChecked(payload: body, pts: 1.0, duration: -1) == .failure(.nonPositiveDuration))
+33 | check("an empty payload is named",
+34 |       decoder.cuesChecked(payload: Data(), pts: 1.0, duration: 1.0) == .failure(.emptyPayload))
+   |                                                                                  `- error: cannot infer contextual base in reference to member 'emptyPayload'
+35 | check("bytes that are not UTF-8 are named",
+36 |       decoder.cuesChecked(payload: Data([0xFF, 0xFE, 0x00]), pts: 1.0, duration: 1.0) == .failure(.notUTF8))
+
+/tmp/gorci/pkt-20261219/1ns-401-r2/red/Sources/run/CUEREFUSAL-tests.swift:36:15: error: value of type 'EmbeddedCueDecoder' has no member 'cuesChecked'
+34 |       decoder.cuesChecked(payload: Data(), pts: 1.0, duration: 1.0) == .failure(.emptyPayload))
+35 | check("bytes that are not UTF-8 are named",
+36 |       decoder.cuesChecked(payload: Data([0xFF, 0xFE, 0x00]), pts: 1.0, duration: 1.0) == .failure(.notUTF8))
+   |               `- error: value of type 'EmbeddedCueDecoder' has no member 'cuesChecked'
+37 | check("a parser refusal is named",
+38 |       decoder.cuesChecked(payload: Data("1\n00:00:02,000 --> 00:00:03,000\nx".utf8),
+
+/tmp/gorci/pkt-20261219/1ns-401-r2/red/Sources/run/CUEREFUSAL-tests.swift:36:100: error: cannot infer contextual base in reference to member 'notUTF8'
+34 |       decoder.cuesChecked(payload: Data(), pts: 1.0, duration: 1.0) == .failure(.emptyPayload))
+35 | check("bytes that are not UTF-8 are named",
+36 |       decoder.cuesChecked(payload: Data([0xFF, 0xFE, 0x00]), pts: 1.0, duration: 1.0) == .failure(.notUTF8))
+   |                                                                                                    `- error: cannot infer contextual base in reference to member 'notUTF8'
+37 | check("a parser refusal is named",
+38 |       decoder.cuesChecked(payload: Data("1\n00:00:02,000 --> 00:00:03,000\nx".utf8),
+
+/tmp/gorci/pkt-20261219/1ns-401-r2/red/Sources/run/CUEREFUSAL-tests.swift:38:15: error: value of type 'EmbeddedCueDecoder' has no member 'cuesChecked'
+36 |       decoder.cuesChecked(payload: Data([0xFF, 0xFE, 0x00]), pts: 1.0, duration: 1.0) == .failure(.notUTF8))
+37 | check("a parser refusal is named",
+38 |       decoder.cuesChecked(payload: Data("1\n00:00:02,000 --> 00:00:03,000\nx".utf8),
+   |               `- error: value of type 'EmbeddedCueDecoder' has no member 'cuesChecked'
+39 |                           pts: 1.0, duration: 1.0) == .failure(.parserRefused))
+40 | 
+
+/tmp/gorci/pkt-20261219/1ns-401-r2/red/Sources/run/CUEREFUSAL-tests.swift:39:65: error: cannot infer contextual base in reference to member 'parserRefused'
+37 | check("a parser refusal is named",
+38 |       decoder.cuesChecked(payload: Data("1\n00:00:02,000 --> 00:00:03,000\nx".utf8),
+39 |                           pts: 1.0, duration: 1.0) == .failure(.parserRefused))
+   |                                                                 `- error: cannot infer contextual base in reference to member 'parserRefused'
+40 | 
+41 | // 2. a good packet still decodes, with the timing the caller gave
+
+/tmp/gorci/pkt-20261219/1ns-401-r2/red/Sources/run/CUEREFUSAL-tests.swift:42:16: error: value of type 'EmbeddedCueDecoder' has no member 'cuesChecked'
+40 | 
+41 | // 2. a good packet still decodes, with the timing the caller gave
+42 | switch decoder.cuesChecked(payload: body, pts: 4.0, duration: 2.5) {
+   |                `- error: value of type 'EmbeddedCueDecoder' has no member 'cuesChecked'
+43 | case .success(let events):
+44 |     check("a good packet decodes one cue", events.count == 1)
+
+/tmp/gorci/pkt-20261219/1ns-401-r2/red/Sources/run/CUEREFUSAL-tests.swift:66:58: error: value of type 'EmbeddedCueSession.Counters' has no member 'cuesRefused'
+64 | let refused = session.packet(streamIndex: 3, payload: Data(), pts: 1.0, duration: 1.0)
+65 | check("the session returns no events for a refused packet", refused.isEmpty)
+66 | check("the session counts the refusal", session.counters.cuesRefused == 1)
+   |                                                          `- error: value of type 'EmbeddedCueSession.Counters' has no member 'cuesRefused'
+67 | check("the session names the refusal", session.lastRefusal == .emptyPayload)
+68 | let shown = session.packet(streamIndex: 3, payload: body, pts: 1.0, duration: 1.0)
+
+/tmp/gorci/pkt-20261219/1ns-401-r2/red/Sources/run/CUEREFUSAL-tests.swift:67:48: error: value of type 'EmbeddedCueSession' has no member 'lastRefusal'
+65 | check("the session returns no events for a refused packet", refused.isEmpty)
+66 | check("the session counts the refusal", session.counters.cuesRefused == 1)
+67 | check("the session names the refusal", session.lastRefusal == .emptyPayload)
+   |                                                `- error: value of type 'EmbeddedCueSession' has no member 'lastRefusal'
+68 | let shown = session.packet(streamIndex: 3, payload: body, pts: 1.0, duration: 1.0)
+69 | check("the session still routes a good packet", shown.count == 1)
+
+/tmp/gorci/pkt-20261219/1ns-401-r2/red/Sources/run/CUEREFUSAL-tests.swift:67:64: error: cannot infer contextual base in reference to member 'emptyPayload'
+65 | check("the session returns no events for a refused packet", refused.isEmpty)
+66 | check("the session counts the refusal", session.counters.cuesRefused == 1)
+67 | check("the session names the refusal", session.lastRefusal == .emptyPayload)
+   |                                                                `- error: cannot infer contextual base in reference to member 'emptyPayload'
+68 | let shown = session.packet(streamIndex: 3, payload: body, pts: 1.0, duration: 1.0)
+69 | check("the session still routes a good packet", shown.count == 1)
+
+/tmp/gorci/pkt-20261219/1ns-401-r2/red/Sources/run/CUEREFUSAL-tests.swift:70:51: error: value of type 'EmbeddedCueSession' has no member 'lastRefusal'
+68 | let shown = session.packet(streamIndex: 3, payload: body, pts: 1.0, duration: 1.0)
+69 | check("the session still routes a good packet", shown.count == 1)
+70 | check("a good packet clears the refusal", session.lastRefusal == nil)
+   |                                                   `- error: value of type 'EmbeddedCueSession' has no member 'lastRefusal'
+71 | 
+72 | if pass == 0 {
+[24/28] Compiling run CUEREFUSAL-tests.swift
+/tmp/gorci/pkt-20261219/1ns-401-r2/red/Sources/run/CUEREFUSAL-tests.swift:26:15: error: value of type 'EmbeddedCueDecoder' has no member 'cuesChecked'
+24 | // 1. the five refusals are told apart
+25 | check("non-finite pts is named",
+26 |       decoder.cuesChecked(payload: body, pts: .nan, duration: 1.0) == .failure(.nonFiniteTiming))
+   |               `- error: value of type 'EmbeddedCueDecoder' has no member 'cuesChecked'
+27 | check("non-finite duration is named",
+28 |       decoder.cuesChecked(payload: body, pts: 1.0, duration: .infinity) == .failure(.nonFiniteTiming))
+
+/tmp/gorci/pkt-20261219/1ns-401-r2/red/Sources/run/CUEREFUSAL-tests.swift:26:48: error: cannot infer contextual base in reference to member 'nan'
+24 | // 1. the five refusals are told apart
+25 | check("non-finite pts is named",
+26 |       decoder.cuesChecked(payload: body, pts: .nan, duration: 1.0) == .failure(.nonFiniteTiming))
+   |                                                `- error: cannot infer contextual base in reference to member 'nan'
+27 | check("non-finite duration is named",
+28 |       decoder.cuesChecked(payload: body, pts: 1.0, duration: .infinity) == .failure(.nonFiniteTiming))
+
+/tmp/gorci/pkt-20261219/1ns-401-r2/red/Sources/run/CUEREFUSAL-tests.swift:26:81: error: cannot infer contextual base in reference to member 'nonFiniteTiming'
+24 | // 1. the five refusals are told apart
+25 | check("non-finite pts is named",
+26 |       decoder.cuesChecked(payload: body, pts: .nan, duration: 1.0) == .failure(.nonFiniteTiming))
+   |                                                                                 `- error: cannot infer contextual base in reference to member 'nonFiniteTiming'
+27 | check("non-finite duration is named",
+28 |       decoder.cuesChecked(payload: body, pts: 1.0, duration: .infinity) == .failure(.nonFiniteTiming))
+
+/tmp/gorci/pkt-20261219/1ns-401-r2/red/Sources/run/CUEREFUSAL-tests.swift:28:15: error: value of type 'EmbeddedCueDecoder' has no member 'cuesChecked'
+26 |       decoder.cuesChecked(payload: body, pts: .nan, duration: 1.0) == .failure(.nonFiniteTiming))
+27 | check("non-finite duration is named",
+28 |       decoder.cuesChecked(payload: body, pts: 1.0, duration: .infinity) == .failure(.nonFiniteTiming))
+   |               `- error: value of type 'EmbeddedCueDecoder' has no member 'cuesChecked'
+29 | check("zero duration is named",
+30 |       decoder.cuesChecked(payload: body, pts: 1.0, duration: 0) == .failure(.nonPositiveDuration))
+
+/tmp/gorci/pkt-20261219/1ns-401-r2/red/Sources/run/CUEREFUSAL-tests.swift:28:63: error: cannot infer contextual base in reference to member 'infinity'
+26 |       decoder.cuesChecked(payload: body, pts: .nan, duration: 1.0) == .failure(.nonFiniteTiming))
+27 | check("non-finite duration is named",
+28 |       decoder.cuesChecked(payload: body, pts: 1.0, duration: .infinity) == .failure(.nonFiniteTiming))
+   |                                                               `- error: cannot infer contextual base in reference to member 'infinity'
+29 | check("zero duration is named",
+30 |       decoder.cuesChecked(payload: body, pts: 1.0, duration: 0) == .failure(.nonPositiveDuration))
+
+/tmp/gorci/pkt-20261219/1ns-401-r2/red/Sources/run/CUEREFUSAL-tests.swift:28:86: error: cannot infer contextual base in reference to member 'nonFiniteTiming'
+26 |       decoder.cuesChecked(payload: body, pts: .nan, duration: 1.0) == .failure(.nonFiniteTiming))
+27 | check("non-finite duration is named",
+28 |       decoder.cuesChecked(payload: body, pts: 1.0, duration: .infinity) == .failure(.nonFiniteTiming))
+   |                                                                                      `- error: cannot infer contextual base in reference to member 'nonFiniteTiming'
+29 | check("zero duration is named",
+30 |       decoder.cuesChecked(payload: body, pts: 1.0, duration: 0) == .failure(.nonPositiveDuration))
+
+/tmp/gorci/pkt-20261219/1ns-401-r2/red/Sources/run/CUEREFUSAL-tests.swift:30:15: error: value of type 'EmbeddedCueDecoder' has no member 'cuesChecked'
+28 |       decoder.cuesChecked(payload: body, pts: 1.0, duration: .infinity) == .failure(.nonFiniteTiming))
+29 | check("zero duration is named",
+30 |       decoder.cuesChecked(payload: body, pts: 1.0, duration: 0) == .failure(.nonPositiveDuration))
+   |               `- error: value of type 'EmbeddedCueDecoder' has no member 'cuesChecked'
+31 | check("negative duration is named",
+32 |       decoder.cuesChecked(payload: body, pts: 1.0, duration: -1) == .failure(.nonPositiveDuration))
+
+/tmp/gorci/pkt-20261219/1ns-401-r2/red/Sources/run/CUEREFUSAL-tests.swift:30:78: error: cannot infer contextual base in reference to member 'nonPositiveDuration'
+28 |       decoder.cuesChecked(payload: body, pts: 1.0, duration: .infinity) == .failure(.nonFiniteTiming))
+29 | check("zero duration is named",
+30 |       decoder.cuesChecked(payload: body, pts: 1.0, duration: 0) == .failure(.nonPositiveDuration))
+   |                                                                              `- error: cannot infer contextual base in reference to member 'nonPositiveDuration'
+31 | check("negative duration is named",
+32 |       decoder.cuesChecked(payload: body, pts: 1.0, duration: -1) == .failure(.nonPositiveDuration))
+
+/tmp/gorci/pkt-20261219/1ns-401-r2/red/Sources/run/CUEREFUSAL-tests.swift:32:15: error: value of type 'EmbeddedCueDecoder' has no member 'cuesChecked'
+30 |       decoder.cuesChecked(payload: body, pts: 1.0, duration: 0) == .failure(.nonPositiveDuration))
+31 | check("negative duration is named",
+32 |       decoder.cuesChecked(payload: body, pts: 1.0, duration: -1) == .failure(.nonPositiveDuration))
+   |               `- error: value of type 'EmbeddedCueDecoder' has no member 'cuesChecked'
+33 | check("an empty payload is named",
+34 |       decoder.cuesChecked(payload: Data(), pts: 1.0, duration: 1.0) == .failure(.emptyPayload))
+
+/tmp/gorci/pkt-20261219/1ns-401-r2/red/Sources/run/CUEREFUSAL-tests.swift:32:79: error: cannot infer contextual base in reference to member 'nonPositiveDuration'
+30 |       decoder.cuesChecked(payload: body, pts: 1.0, duration: 0) == .failure(.nonPositiveDuration))
+31 | check("negative duration is named",
+32 |       decoder.cuesChecked(payload: body, pts: 1.0, duration: -1) == .failure(.nonPositiveDuration))
+   |                                                                               `- error: cannot infer contextual base in reference to member 'nonPositiveDuration'
+33 | check("an empty payload is named",
+34 |       decoder.cuesChecked(payload: Data(), pts: 1.0, duration: 1.0) == .failure(.emptyPayload))
+
+/tmp/gorci/pkt-20261219/1ns-401-r2/red/Sources/run/CUEREFUSAL-tests.swift:34:15: error: value of type 'EmbeddedCueDecoder' has no member 'cuesChecked'
+32 |       decoder.cuesChecked(payload: body, pts: 1.0, duration: -1) == .failure(.nonPositiveDuration))
+33 | check("an empty payload is named",
+34 |       decoder.cuesChecked(payload: Data(), pts: 1.0, duration: 1.0) == .failure(.emptyPayload))
+   |               `- error: value of type 'EmbeddedCueDecoder' has no member 'cuesChecked'
+35 | check("bytes that are not UTF-8 are named",
+36 |       decoder.cuesChecked(payload: Data([0xFF, 0xFE, 0x00]), pts: 1.0, duration: 1.0) == .failure(.notUTF8))
+
+/tmp/gorci/pkt-20261219/1ns-401-r2/red/Sources/run/CUEREFUSAL-tests.swift:34:82: error: cannot infer contextual base in reference to member 'emptyPayload'
+32 |       decoder.cuesChecked(payload: body, pts: 1.0, duration: -1) == .failure(.nonPositiveDuration))
+33 | check("an empty payload is named",
+34 |       decoder.cuesChecked(payload: Data(), pts: 1.0, duration: 1.0) == .failure(.emptyPayload))
+   |                                                                                  `- error: cannot infer contextual base in reference to member 'emptyPayload'
+35 | check("bytes that are not UTF-8 are named",
+36 |       decoder.cuesChecked(payload: Data([0xFF, 0xFE, 0x00]), pts: 1.0, duration: 1.0) == .failure(.notUTF8))
+
+/tmp/gorci/pkt-20261219/1ns-401-r2/red/Sources/run/CUEREFUSAL-tests.swift:36:15: error: value of type 'EmbeddedCueDecoder' has no member 'cuesChecked'
+34 |       decoder.cuesChecked(payload: Data(), pts: 1.0, duration: 1.0) == .failure(.emptyPayload))
+35 | check("bytes that are not UTF-8 are named",
+36 |       decoder.cuesChecked(payload: Data([0xFF, 0xFE, 0x00]), pts: 1.0, duration: 1.0) == .failure(.notUTF8))
+   |               `- error: value of type 'EmbeddedCueDecoder' has no member 'cuesChecked'
+37 | check("a parser refusal is named",
+38 |       decoder.cuesChecked(payload: Data("1\n00:00:02,000 --> 00:00:03,000\nx".utf8),
+
+/tmp/gorci/pkt-20261219/1ns-401-r2/red/Sources/run/CUEREFUSAL-tests.swift:36:100: error: cannot infer contextual base in reference to member 'notUTF8'
+34 |       decoder.cuesChecked(payload: Data(), pts: 1.0, duration: 1.0) == .failure(.emptyPayload))
+35 | check("bytes that are not UTF-8 are named",
+36 |       decoder.cuesChecked(payload: Data([0xFF, 0xFE, 0x00]), pts: 1.0, duration: 1.0) == .failure(.notUTF8))
+   |                                                                                                    `- error: cannot infer contextual base in reference to member 'notUTF8'
+37 | check("a parser refusal is named",
+38 |       decoder.cuesChecked(payload: Data("1\n00:00:02,000 --> 00:00:03,000\nx".utf8),
+
+/tmp/gorci/pkt-20261219/1ns-401-r2/red/Sources/run/CUEREFUSAL-tests.swift:38:15: error: value of type 'EmbeddedCueDecoder' has no member 'cuesChecked'
+36 |       decoder.cuesChecked(payload: Data([0xFF, 0xFE, 0x00]), pts: 1.0, duration: 1.0) == .failure(.notUTF8))
+37 | check("a parser refusal is named",
+38 |       decoder.cuesChecked(payload: Data("1\n00:00:02,000 --> 00:00:03,000\nx".utf8),
+   |               `- error: value of type 'EmbeddedCueDecoder' has no member 'cuesChecked'
+39 |                           pts: 1.0, duration: 1.0) == .failure(.parserRefused))
+40 | 
+
+/tmp/gorci/pkt-20261219/1ns-401-r2/red/Sources/run/CUEREFUSAL-tests.swift:39:65: error: cannot infer contextual base in reference to member 'parserRefused'
+37 | check("a parser refusal is named",
+38 |       decoder.cuesChecked(payload: Data("1\n00:00:02,000 --> 00:00:03,000\nx".utf8),
+39 |                           pts: 1.0, duration: 1.0) == .failure(.parserRefused))
+   |                                                                 `- error: cannot infer contextual base in reference to member 'parserRefused'
+40 | 
+41 | // 2. a good packet still decodes, with the timing the caller gave
+
+/tmp/gorci/pkt-20261219/1ns-401-r2/red/Sources/run/CUEREFUSAL-tests.swift:42:16: error: value of type 'EmbeddedCueDecoder' has no member 'cuesChecked'
+40 | 
+41 | // 2. a good packet still decodes, with the timing the caller gave
+42 | switch decoder.cuesChecked(payload: body, pts: 4.0, duration: 2.5) {
+   |                `- error: value of type 'EmbeddedCueDecoder' has no member 'cuesChecked'
+43 | case .success(let events):
+44 |     check("a good packet decodes one cue", events.count == 1)
+
+/tmp/gorci/pkt-20261219/1ns-401-r2/red/Sources/run/CUEREFUSAL-tests.swift:66:58: error: value of type 'EmbeddedCueSession.Counters' has no member 'cuesRefused'
+64 | let refused = session.packet(streamIndex: 3, payload: Data(), pts: 1.0, duration: 1.0)
+65 | check("the session returns no events for a refused packet", refused.isEmpty)
+66 | check("the session counts the refusal", session.counters.cuesRefused == 1)
+   |                                                          `- error: value of type 'EmbeddedCueSession.Counters' has no member 'cuesRefused'
+67 | check("the session names the refusal", session.lastRefusal == .emptyPayload)
+68 | let shown = session.packet(streamIndex: 3, payload: body, pts: 1.0, duration: 1.0)
+
+/tmp/gorci/pkt-20261219/1ns-401-r2/red/Sources/run/CUEREFUSAL-tests.swift:67:48: error: value of type 'EmbeddedCueSession' has no member 'lastRefusal'
+65 | check("the session returns no events for a refused packet", refused.isEmpty)
+66 | check("the session counts the refusal", session.counters.cuesRefused == 1)
+67 | check("the session names the refusal", session.lastRefusal == .emptyPayload)
+   |                                                `- error: value of type 'EmbeddedCueSession' has no member 'lastRefusal'
+68 | let shown = session.packet(streamIndex: 3, payload: body, pts: 1.0, duration: 1.0)
+69 | check("the session still routes a good packet", shown.count == 1)
+
+/tmp/gorci/pkt-20261219/1ns-401-r2/red/Sources/run/CUEREFUSAL-tests.swift:67:64: error: cannot infer contextual base in reference to member 'emptyPayload'
+65 | check("the session returns no events for a refused packet", refused.isEmpty)
+66 | check("the session counts the refusal", session.counters.cuesRefused == 1)
+67 | check("the session names the refusal", session.lastRefusal == .emptyPayload)
+   |                                                                `- error: cannot infer contextual base in reference to member 'emptyPayload'
+68 | let shown = session.packet(streamIndex: 3, payload: body, pts: 1.0, duration: 1.0)
+69 | check("the session still routes a good packet", shown.count == 1)
+
+/tmp/gorci/pkt-20261219/1ns-401-r2/red/Sources/run/CUEREFUSAL-tests.swift:70:51: error: value of type 'EmbeddedCueSession' has no member 'lastRefusal'
+68 | let shown = session.packet(streamIndex: 3, payload: body, pts: 1.0, duration: 1.0)
+69 | check("the session still routes a good packet", shown.count == 1)
+70 | check("a good packet clears the refusal", session.lastRefusal == nil)
+   |                                                   `- error: value of type 'EmbeddedCueSession' has no member 'lastRefusal'
+71 | 
+72 | if pass == 0 {
