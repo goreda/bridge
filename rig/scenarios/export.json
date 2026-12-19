@@ -1,0 +1,131 @@
+{
+  "boundary": "the simulator speaks from recorded observations; it is not Apple's behaviour.",
+  "scenarios": [
+    {
+      "id": "export.frame.wall_ms",
+      "surface": "export.frame.wall_ms",
+      "per_session": true,
+      "expect": {
+        "max": 120
+      },
+      "why": "24 fps needs 41.7 ms; the hardware path should hold a 3x margin. Recorded 404 ms/frame is the x265 noasm pure-C path."
+    },
+    {
+      "id": "export.render.readback",
+      "surface": "export.render.readback",
+      "per_session": true,
+      "expect": {
+        "max": 2
+      },
+      "why": "the encode plan's first item is removing the CPU readback: the render surface goes to the encoder as an IOSurface."
+    },
+    {
+      "id": "export.convert.sws",
+      "surface": "export.convert.sws",
+      "per_session": true,
+      "expect": {
+        "max": 5
+      },
+      "why": "one colour-managed conversion pass per frame; anything larger means the frame is being converted twice."
+    },
+    {
+      "id": "export.encode.libavcodec",
+      "surface": "export.encode.libavcodec",
+      "per_session": true,
+      "expect": {
+        "max": 60
+      },
+      "why": "x265 with assembly at 1080p10bit sits around 20-40 ms/frame; 264 ms is the noasm build."
+    },
+    {
+      "id": "export.plan.codec",
+      "surface": "export.plan.codec",
+      "per_session": true,
+      "expect": {
+        "equals": "hevc_videotoolbox"
+      },
+      "why": "settings selected the hardware encoder; the plan line must say what the user selected."
+    },
+    {
+      "id": "export.encoder.opened",
+      "surface": "export.encoder.opened",
+      "per_session": true,
+      "expect": {
+        "equals": "hevc_videotoolbox"
+      },
+      "why": "what opens must be what the plan says; x265 opening under a videotoolbox setting is the mismatch this corpus caught."
+    },
+    {
+      "id": "vt.encode.opened",
+      "surface": "vt.encode.opened",
+      "per_session": true,
+      "expect": {
+        "equals": "hevc_videotoolbox"
+      },
+      "why": "the hardware encode path has never been observed in any package; until it does this stays no coverage."
+    },
+    {
+      "id": "ffmpeg.build.encoders",
+      "surface": "ffmpeg.build.encoders",
+      "per_session": true,
+      "expect": {
+        "contains": "videotoolbox"
+      },
+      "why": "the vendored build must enable --enable-videotoolbox, otherwise the hardware line cannot start."
+    },
+    {
+      "id": "ffmpeg.build.x265.asm",
+      "surface": "ffmpeg.build.x265.asm",
+      "per_session": true,
+      "expect": {
+        "equals": "on"
+      },
+      "why": "x265 must be built with assembly; the receipt currently prints [noasm]."
+    },
+    {
+      "id": "export.outcome",
+      "surface": "export.outcome",
+      "per_session": true,
+      "expect": {
+        "equals": "done"
+      },
+      "why": "an export that starts must land a file; a failure is a red until the reason is gone."
+    },
+    {
+      "id": "export.speed.fps",
+      "surface": "export.speed.fps",
+      "per_session": true,
+      "expect": {
+        "min": 24
+      },
+      "why": "the hardware path should export at or above real time for a 1080p source."
+    },
+    {
+      "id": "photon.readback.RG.fail",
+      "surface": "photon.readback.RG.fail",
+      "per_session": true,
+      "expect": {
+        "max": 0
+      },
+      "why": "a render-grain readback that fails leaves the grain measurement blind; the counter must stay at zero."
+    },
+    {
+      "id": "photon.frame_drop",
+      "surface": "photon.frame_drop",
+      "per_session": true,
+      "expect": {
+        "max": 0
+      },
+      "why": "playback at 23.976 fps with hardware decode should not drop frames in a ten second window."
+    },
+    {
+      "id": "vt.decode.current",
+      "surface": "vt.decode.current",
+      "per_session": true,
+      "expect": {
+        "equals": "videotoolbox"
+      },
+      "why": "hardware decode is the only decode path gor ships for 1080p."
+    }
+  ]
+}

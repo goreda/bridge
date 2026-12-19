@@ -1,0 +1,40 @@
+{
+  "boundary": "the simulator speaks from recorded observations; it is not Apple's behaviour.",
+  "scenarios": [
+    {
+      "id": "vr3d.verify.verdict",
+      "surface": "vr3d.verify.verdict",
+      "per_session": true,
+      "expect": {"equals": "PASS"},
+      "why": "a 3D verification that runs must land PASS; a FAIL means the route and the file disagree."
+    },
+    {
+      "id": "vt.decode.drops",
+      "surface": "vt.decode.drops",
+      "per_session": true,
+      "expect": {"max": 0},
+      "why": "the hardware decoder reports its own dropped frames; a non-zero count is a decode stall."
+    },
+    {
+      "id": "photon.readback.BK.fail",
+      "surface": "photon.readback.BK.fail",
+      "per_session": true,
+      "expect": {"max": 0},
+      "why": "a black-frame readback that fails blinds the grain measurement."
+    },
+    {
+      "id": "photon.readback.GS.fail",
+      "surface": "photon.readback.GS.fail",
+      "per_session": true,
+      "expect": {"max": 0},
+      "why": "a grain-sample readback that fails leaves the grain size unmeasured."
+    },
+    {
+      "id": "engine.exit.clean",
+      "surface": "engine.exit.clean",
+      "per_session": true,
+      "expect": {"equals": "clean"},
+      "why": "a session that ends without the clean-exit line leaves an engine behind."
+    }
+  ]
+}
