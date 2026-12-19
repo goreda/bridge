@@ -1152,11 +1152,15 @@ no personal data travels through it.
    being placed, and `tools/check-bridge-privacy.py` for the tree. The tree gate reads every tracked file and
    every commit message by default; there is no unscanned surface.
 
-   | surface | real home dir | session id | media tag / media file name |
-   | --- | --- | --- | --- |
-   | authored record (card, doc, return, receipt, inbox line) | FAIL | FAIL | FAIL |
-   | product source (code, test, fixture, imported tree) | FAIL | FAIL | WARN |
-   | commit message | FAIL | FAIL | WARN |
+   | surface | real home dir | session id | release tag | resolution word, media file name |
+   | --- | --- | --- | --- | --- |
+   | authored record (card, doc, return, receipt, inbox line) | FAIL | FAIL | FAIL | WARN |
+   | product source (code, test, fixture, imported tree) | FAIL | FAIL | WARN | WARN |
+   | commit message | FAIL | FAIL | WARN | WARN |
+
+   A pattern cannot tell a synthetic fixture name (`clip-bbb-10s.mov`) or the product's own word (`1080p`) from
+   the owner's media, so only the release tag blocks; making the rest `FAIL` would hand the gate a judgement that
+   belongs to a person.
 
    A `FAIL` stops the push and a `WARN` is printed.
 4. **A home directory is judged by its name.** `/Users/builder`, `/Users/x`, `/Users/person`, `/Users/runner` and
