@@ -702,6 +702,55 @@ def result_failure_problems(files_dir):
     return sorted(set(problems))
 
 
+def live_line_problems(files_dir):
+    """A check that expects a live line must query at or after its own sample's completion.
+
+    in2-324-r2 shipped a check that noted a sample completed at 1.25 and then asked for the line
+    at `now: 1.0`. The window rule is `now - 10 < timestamp <= now`, so that sample is excluded by
+    construction and the check could not pass on any machine: it cost the lab a round, and the
+    run could not say why. Textual, on the packet's own bytes, like the Result/Error check. The
+    sampler variable is tracked by name; the notes written before a query are the ones that query
+    can see; and a query counts as expecting a live line when it is read through `if case
+    .success` or compared against a string literal - a check that expects a refusal is left alone.
+    """
+    problems = []
+    note_re = re.compile(
+        r"(\w+)\.noteSubmit\(\s*issued:\s*(-?[\d.]+)\s*,\s*completed:\s*(-?[\d.]+)\s*\)")
+    query_re = re.compile(
+        r"(\w+)\.(?:heartbeatLine|heartbeatOutcome)\(\s*now:\s*(-?[\d.]+)\s*\)")
+    for dirpath, _, filenames in os.walk(files_dir):
+        for fn in sorted(filenames):
+            if not fn.endswith(".swift"):
+                continue
+            fp = os.path.join(dirpath, fn)
+            try:
+                text = open(fp, encoding="utf-8").read()
+            except (OSError, UnicodeDecodeError):
+                continue
+            notes = [(m.start(), m.group(1), float(m.group(3)))
+                     for m in note_re.finditer(text)]
+            if not notes:
+                continue
+            lines = text.split("\n")
+            for m in query_re.finditer(text):
+                var, now_v = m.group(1), float(m.group(2))
+                earlier = [c for pos, v, c in notes if v == var and pos < m.start()]
+                if not earlier:
+                    continue
+                newest = max(earlier)
+                if now_v >= newest:
+                    continue
+                line_no = text.count("\n", 0, m.start()) + 1
+                window = "\n".join(lines[line_no - 1:line_no + 1])
+                if "case .success" not in window and '== "' not in window:
+                    continue
+                problems.append(
+                    f"{os.path.relpath(fp, files_dir)}:{line_no}: a check expects a live line at "
+                    f"now: {now_v:g}, but the sample it noted on {var} completed at {newest:g} - "
+                    f"the window rule (timestamp <= now) excludes it, so this check cannot pass")
+    return sorted(set(problems))
+
+
 def build_packet(card, lab, spec, root, packet_dir, test_paths, patched_paths):
     """Assemble a self-building packet; return (ok, message, manifest_rows, platform).
 
@@ -794,6 +843,12 @@ def build_packet(card, lab, spec, root, packet_dir, test_paths, patched_paths):
     rf = result_failure_problems(files_dir)
     if rf:
         return False, "Result failure type without Error conformance: " + "; ".join(rf), rows, platform
+    # A check that queries before its own sample completed can never pass, and the run that
+    # reports it cannot say why: in2-324-r2 lost a round to exactly that. Refuse the cut.
+    lp = live_line_problems(files_dir)
+    if lp:
+        return False, "a live-line check queries before its own sample completed: " + \
+            "; ".join(lp), rows, platform
     pkg = ['// swift-tools-version:5.9',
            f'// Self-contained build for {card}: every module target below carries its own sources.',
            'import PackageDescription',
@@ -1861,6 +1916,22 @@ def status(args):
     return 0
 
 
+def check_packet(args):
+    """Run the cut-time checks on a packet that is already built, whichever path built it.
+
+    `build_packet` refuses a bad packet at cut time, but a packet assembled by hand never passes
+    through it. This is the same two checks, on any packet directory, so the gate holds for every
+    path a card can take to the bridge.
+    """
+    base = args.dir if os.path.isabs(args.dir) else os.path.join(ROOT, args.dir)
+    files_dir = os.path.join(base, "files")
+    probs = result_failure_problems(files_dir) + live_line_problems(files_dir)
+    for p in probs:
+        print("PACKET_CHECK " + p)
+    print(f"PACKET_CHECK {'FAIL' if probs else 'OK'} {len(probs)} problem(s) in {args.dir}")
+    return 1 if probs else 0
+
+
 def selftest(args):
     """Prove the revision rule both ways: superseded revisions never stall, the newest does."""
     live = live_revisions(["in2-226", "in2-226-r2", "in2-226-r3", "in2-226-r4"],
@@ -1882,7 +1953,49 @@ def selftest(args):
           f"{'PASS' if ok5 else 'FAIL'}")
     print(f"SELFTEST a genuinely unclaimed newest revision stays live: {sorted(live4)} -> "
           f"{'PASS' if ok4 else 'FAIL'}")
-    return 0 if (ok1 and ok2 and ok3 and ok4 and ok5) else 1
+    ok6, ok7 = selftest_live_line()
+    return 0 if (ok1 and ok2 and ok3 and ok4 and ok5 and ok6 and ok7) else 1
+
+
+def selftest_live_line():
+    """Prove the fixture-time rule both ways: a query before its sample is refused, at it is not."""
+    import tempfile
+    bad_text = (
+        "var live = PresentSampler()\n"
+        "live.noteSubmit(issued: 1.0, completed: 1.25)\n"
+        "if case .success(let line) = live.heartbeatOutcome(now: 1.0) {\n"
+        '    check("a live sample prints the line", line == "[gorav] present p95=250.0 over 10 s")\n'
+        "}\n")
+    with tempfile.TemporaryDirectory() as td:
+        bad = os.path.join(td, "bad", "Sources", "run", "HEARTBEATSILENCE-tests.swift")
+        os.makedirs(os.path.dirname(bad))
+        open(bad, "w", encoding="utf-8").write(bad_text)
+        refused = live_line_problems(os.path.join(td, "bad"))
+        ok6 = len(refused) == 1
+        print(f"SELFTEST a live-line check that queries before its sample completed is refused: "
+              f"{len(refused)} problem(s) -> {'PASS' if ok6 else 'FAIL'}")
+        if refused:
+            print("    " + refused[0])
+        good = os.path.join(td, "good", "Sources", "run", "HEARTBEATSILENCE-tests.swift")
+        os.makedirs(os.path.dirname(good))
+        open(good, "w", encoding="utf-8").write(bad_text.replace("now: 1.0", "now: 1.5"))
+        allowed = live_line_problems(os.path.join(td, "good"))
+        ok7 = allowed == []
+        print(f"SELFTEST the same check querying at or after completion is allowed: "
+              f"{len(allowed)} problem(s) -> {'PASS' if ok7 else 'FAIL'}")
+        for p in allowed:
+            print("    " + p)
+        # a check that expects a refusal at an early now is not this class and stays allowed
+        refusal = os.path.join(td, "refusal", "Sources", "run", "R-tests.swift")
+        os.makedirs(os.path.dirname(refusal))
+        open(refusal, "w", encoding="utf-8").write(
+            bad_text.replace("if case .success(let line)", "if case .failure(let why)")
+            .replace('line == "[gorav] present p95=250.0 over 10 s"', "why == .noSample"))
+        quiet = live_line_problems(os.path.join(td, "refusal"))
+        ok8 = quiet == []
+        print(f"SELFTEST a check that expects a refusal at an early now is left alone: "
+              f"{len(quiet)} problem(s) -> {'PASS' if ok8 else 'FAIL'}")
+    return ok6, (ok7 and ok8)
 
 
 def main(argv):
@@ -1903,6 +2016,8 @@ def main(argv):
     p.add_argument("card")
     p.add_argument("--missing", default="")
     p.add_argument("--product", help="product tree")
+    cp = sub.add_parser("check-packet")
+    cp.add_argument("dir")
     args = ap.parse_args(argv)
     if args.cmd == "mine":
         return mine(args)
@@ -1920,6 +2035,8 @@ def main(argv):
         return ask(args)
     if args.cmd == "recut":
         return recut(args)
+    if args.cmd == "check-packet":
+        return check_packet(args)
     if args.cmd == "intake":
         return intake(args)
     if args.cmd == "measure":
