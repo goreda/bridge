@@ -1,0 +1,12 @@
+case	rule	timeline	arg	expected	claim	spec
+identity-is-parsed	identity	apart.srt	-	PARSED_TRIPLE	identity	The identity this pipeline intends is the parsed triple, stated rather than implied
+non-adjacent-duplicate	dedupe	apart.srt	-	kept=line|other dropped=1	drops-one	A duplicate separated by a different cue is caught, and the first occurrence survives
+survivor-is-first	dedupe	unsorted.srt	-	kept=late|early dropped=1	drops-one	The survivor is the first occurrence in file order, not the earliest in time
+order-is-file-order	survivor_order	unsorted.srt	-	DIFFERS file=late|early time=early|late	order	On unsorted input the surviving order is the file order, and it differs from time order
+order-agrees-when-sorted	survivor_order	apart.srt	-	FILE_ORDER	order	On input already in time order the two orders agree
+bytes-differ-parsed-equal	dedupe	spacing.srt	-	kept=line dropped=1	drops-one	Two cues whose timestamp spacing and index differ but whose parsed triple is equal are one cue
+raw-bytes-differ	raw_dedupe	spacing.srt	-	dropped=0	drops-none	The raw comparison reads the ORIGINAL block bytes: spacing differs, so it drops nothing
+raw-bytes-equal	raw_dedupe	rawsame.srt	-	dropped=1	drops-one	Two blocks written identically, index line included, are one block to the raw comparison
+no-duplicate-timeline	dedupe	clean.srt	-	kept=first|second dropped=0	drops-none	A timeline with no duplicate cue drops nothing - the label and the data agree
+styled-cues-collapse	settings_ignored	styled.vtt	-	settings_differ=yes dropped_under_triple=1	settings-collapse	Two cues equal in start, end and body but differing in settings collapse under this identity
+styled-cues-under-the-alternative	settings_in_identity	styled.vtt	-	would_drop=0	settings-no-collapse	If settings were part of identity, the same pair would not collapse
