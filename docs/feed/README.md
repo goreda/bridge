@@ -147,3 +147,26 @@ renamed to a free id in the feed's block; the refusal names the next free one.
     STALLS.md      appended stall lines: link, subject, detail, fix attempted
     specs/         card specs (authored: the gap's test)
     answers/       the written reason for every live return that is not applied
+
+## The application line - `apply.py`
+
+`feed.py` counts a card as applied only when it is on the product's main. `apply.py` is the program that
+takes it there, one card at a time, and it is the only place the five states are written:
+
+    python3 docs/feed/apply.py carry <card> --product <gorav checkout> --ref <sha>
+    python3 docs/feed/apply.py status
+
+| State | The evidence it is written with |
+| --- | --- |
+| `intake` | `SHA256SUMS` / `MANIFEST.tsv` verified file by file, the acceptance test named, its expect line recorded |
+| `applied` | the card's base sha256 checked against the live product file; a mismatch is a three-way merge, and a conflict is written down as the exact hunks and goes back as a recut |
+| `tested` | the card's test built against the live module with the post-image dropped in (`ALL_CHECKS_PASS n=...`), the red arm (the unpatched file must fail the same test), and the product's own test targets for the module: a red that is already red on the base is the product's debt and is named, a red the patch introduces stops the card |
+| `landed` | the tested post-image merged to the product's main, the post-image sha256 read again at the tip, and the Mac compile receipt for the same sha named |
+| `delivered` | the vendored tree on the delivery branch and the build that carries it green on the owner's path |
+
+`apply.tsv` is the state record: one row per card, monotone, with the `stuck` column naming the first link
+the card has not passed. `measure` reads it - `applied` counts only `landed` and `delivered`, one card once -
+and `stalls` prints one line per held card naming that link.
+
+A state is never written without its evidence. A step that cannot run says so and leaves the card where it
+was; nothing here claims a run it did not see.
