@@ -923,3 +923,26 @@ is "are these the same list" must not be answerable with two integers.
 4. **The card's prose is checked against its payload.** A sentence that says a file holds `5` when the file
    holds `68` is a defect of the card, found by comparing the sentence to the bytes before the cut, not
    after the lab has run it.
+
+## 87. A bridge snapshot is not the record; a card input is the repo of record's byte
+
+On 2026-12-19 a card was nearly cut from a stale copy. `DemuxerPolicy.swift` existed on the bridge in two
+revisions with the same header: `a056bae2` (92 lines, 5,845 B), which is the byte in both `goreda/gorav` main and
+`goreda/instinct`'s delivery tree, and `d90229e6` (83 lines, 5,074 B), which exists only in bridge snapshots,
+`snapshots/LATEST`, `snapshots/main-bytes` and `cand-in2-238` among eight copies. The difference is in the body:
+one rejects a multi-audio file outright, the other admits it by checking the first audio stream's codec. Both
+headers say they are not the pinned r1 member, so the header cannot choose between them, and the snapshot a path
+happens to sit under cannot either.
+
+1. **The byte comes from the repo of record.** A file used as a card input is read from `goreda/gorav` or
+   `goreda/instinct` at a named commit, or from a delivery tree whose sha matches that repo.
+2. **Every bridge file is checked before it is used.** For any file taken out of the bridge, the sha is compared
+   with the repo of record first. If the two do not match, the file is not a card input, whatever its path says
+   and whatever its header claims.
+3. **Snapshots are evidence of what the bridge held, not of what the product is.** A snapshot path answers "what
+   did the bridge carry then", never "what is the source now", and a card that pins a snapshot byte states which
+   it is doing.
+4. **A conflict is named, not resolved by preference.** When two revisions of one file are both on the bridge, the
+   card waits for the owner of the line to say which is valid, and the report names both shas, both sizes and the
+   body difference. Picking the newer one, the larger one or the one under `LATEST` is a guess wearing a rule's
+   clothes.
