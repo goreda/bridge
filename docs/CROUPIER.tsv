@@ -11228,3 +11228,17 @@ packets/dia-20261219-1720/1ns-ring-iou-bold-01/files/ring/record/liberation-sans
 packets/dia-20261219-1720/1ns-ring-iou-bold-01/files/ring/ring_iou.py	goreda/bridge@9426a81c368b8f661cbe9a0b6a1d7977e4a66c89	1ns-ring-iou-bold-01	2026-12-19T17:20:53+03:00		
 packets/dia-20261219-1720/1ns-ring-iou-bold-01/files/ring/ring_stats.py	goreda/bridge@9426a81c368b8f661cbe9a0b6a1d7977e4a66c89	1ns-ring-iou-bold-01	2026-12-19T17:20:53+03:00		
 packets/dia-20261219-1720/1ns-ring-iou-bold-01/run.sh	goreda/bridge@9426a81c368b8f661cbe9a0b6a1d7977e4a66c89	1ns-ring-iou-bold-01	2026-12-19T17:20:53+03:00		
+packets/dia-20261219-1731/in2-5-r3/MANIFEST.tsv	goreda/bridge@5880520216b35d190294c29227d188050052bcac	in2-5-r3	2026-12-19T17:33:25+03:00		
+packets/dia-20261219-1731/in2-5-r3/TASK.md	goreda/bridge@5880520216b35d190294c29227d188050052bcac	in2-5-r3	2026-12-19T17:33:25+03:00		
+packets/dia-20261219-1731/in2-5-r3/files/check/layer-check.sh	goreda/bridge@5880520216b35d190294c29227d188050052bcac	in2-5-r3	2026-12-19T17:33:25+03:00		
+packets/dia-20261219-1731/in2-5-r3/files/check/layer_check.py	goreda/bridge@5880520216b35d190294c29227d188050052bcac	in2-5-r3	2026-12-19T17:33:25+03:00		
+packets/dia-20261219-1731/in2-5-r3/files/fixture-clean/LAYER-MAP.md	goreda/bridge@5880520216b35d190294c29227d188050052bcac	in2-5-r3	2026-12-19T17:33:25+03:00		
+packets/dia-20261219-1731/in2-5-r3/files/fixture-clean/Package.swift	goreda/bridge@5880520216b35d190294c29227d188050052bcac	in2-5-r3	2026-12-19T17:33:25+03:00		
+packets/dia-20261219-1731/in2-5-r3/files/fixture-clean/Sources/LowLayer/Low.swift	goreda/bridge@5880520216b35d190294c29227d188050052bcac	in2-5-r3	2026-12-19T17:33:25+03:00		
+packets/dia-20261219-1731/in2-5-r3/files/fixture-clean/Sources/TopLayer/Top.swift	goreda/bridge@5880520216b35d190294c29227d188050052bcac	in2-5-r3	2026-12-19T17:33:25+03:00		
+packets/dia-20261219-1731/in2-5-r3/files/fixture-upward/LAYER-MAP.md	goreda/bridge@5880520216b35d190294c29227d188050052bcac	in2-5-r3	2026-12-19T17:33:25+03:00		
+packets/dia-20261219-1731/in2-5-r3/files/fixture-upward/Package.swift	goreda/bridge@5880520216b35d190294c29227d188050052bcac	in2-5-r3	2026-12-19T17:33:25+03:00		
+packets/dia-20261219-1731/in2-5-r3/files/fixture-upward/Sources/LowLayer/Low.swift	goreda/bridge@5880520216b35d190294c29227d188050052bcac	in2-5-r3	2026-12-19T17:33:25+03:00		
+packets/dia-20261219-1731/in2-5-r3/files/fixture-upward/Sources/TopLayer/Top.swift	goreda/bridge@5880520216b35d190294c29227d188050052bcac	in2-5-r3	2026-12-19T17:33:25+03:00		
+packets/dia-20261219-1731/in2-5-r3/files/gorav/LAYER-MAP.md	goreda/bridge@5880520216b35d190294c29227d188050052bcac	in2-5-r3	2026-12-19T17:33:25+03:00		
+packets/dia-20261219-1731/in2-5-r3/run.sh	goreda/bridge@5880520216b35d190294c29227d188050052bcac	in2-5-r3	2026-12-19T17:33:25+03:00		
