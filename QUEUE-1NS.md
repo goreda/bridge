@@ -2032,3 +2032,28 @@ does not cut them and does not renumber them; it records them here so a lab read
 
 The desk's `1ns-325` (`FrameLeaseLedger` transitions), `1ns-326` (`RendererTargetSize` refusals) and `1ns-327` (the cadence
 window) are the cards those numbers now mean on the bridge, and each is at its packet above.
+
+## 2026-12-19 05:41 +03 - the feed's four 1ns cards: packet, return and one command, one row each
+
+The 05:35 section above left the packet cell as "the feed writes it; the desk fills this cell the round it exists". All four
+packets are now on `origin/main` and the lane has already run the first three; the fourth is the re-cut the lane asked for in
+`G1318`. Every path in the table is read from `origin/main` with `git ls-tree -r origin/main --name-only`, not from a working
+tree, and the last two columns say which is the card's own `expect:` line and which is the lane's own measurement.
+
+| Card | State | Subject | Packet | Return | One command | Expected |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1ns-400 | `returned`, lane run exit 0, 11 of 11 | `SubtitleCueProducer.sample` refusals named | `packets/dia-20261219-0413/1ns-400/TASK.md` | `returns/1ns-400-401-402/` | `sh run.sh` | card says `ALL_CHECKS_PASS n=9`; the lane measured 11 checks, so the card's count is short by two |
+| 1ns-401 | `returned`, lane BUILD_FAILED, checker NOT_RUN | `EmbeddedCuePacket` empty-for-failure | `packets/dia-20261219-0413/1ns-401/TASK.md` | `returns/1ns-400-401-402/` | `sh run.sh` | card says `ALL_CHECKS_PASS n=15`; no count was measured - the build rejects the local refusal enum as the `Result` failure type (no `Error` conformance), so a corrected cut is owed by the feed |
+| 1ns-402 | `returned`, lane run exit 0, 12 of 12 | `SubtitleController.activeCue` hidden/empty/between | `packets/dia-20261219-0413/1ns-402/TASK.md` | `returns/1ns-400-401-402/` | `sh run.sh` | card says `ALL_CHECKS_PASS n=12`; the lane measured 12, matching |
+| 1ns-403-r2 | `cut`, with the lane | sidecar candidate names `emptyPath` / `emptyFormat` | `packets/dia-20261219-0539/1ns-403-r2/TASK.md` | `returns/1ns-403-r2/` | `sh run.sh` (or `cd files && swift run run`) | `ALL_CHECKS_PASS n=10` |
+
+**Why 403 has an r2 and what changed in it, read from the two specs, not from the note.** The 05:08 cut (`packets/dia-20261219-0508/1ns-403/`)
+built to a failure the lane reported in `G1318`: `make()` answered `Result.success` with an Optional, because the only
+construction path was the public failable `init?`. The r2 adds a private non-failable initialiser, `init(admittedPath:tag:format:)`,
+and routes `make()` through it, so the success arm cannot carry `nil`; its check count is 10 where the 05:08 spec said 9. Both
+facts are in `docs/feed/specs/1ns-403-r2/SPEC.json` (`recut_reason`, `expect`). The desk did not cut this packet and does not
+renumber it.
+
+**The desk's row for 403 is a dispatch record, not a claim of a run.** No run of the r2 exists on this bridge at 05:41 +03:
+`docs/feed/returns.tsv` holds no row for `1ns-403`, and `returns/1ns-403-r2/` is not in the tree - `git ls-tree -r origin/main
+--name-only | grep returns/1ns-403-r2` prints nothing. The state word is `cut` for that reason.
