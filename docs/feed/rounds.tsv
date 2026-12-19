@@ -23,5 +23,11 @@ round	ts	lab	pool	placed	claimed	returned	applied	stalls	product_ref
 11	2026-12-19T04:14:31+0300	in2	92	248	0	177	0	0	snapshot:gorav-7a3532387-modules
 12	2026-12-19T04:20:51+0300	1ns	40	352	0	255	0	0	snapshot:gorav-lane-9da4d2f2-card9
 12	2026-12-19T04:20:51+0300	in2	92	248	0	177	0	0	snapshot:gorav-lane-9da4d2f2-card9
-13	2026-12-19T04:22:03+0300	1ns	45	352	0	255	0	3	gorav@main:7a3532387433
-13	2026-12-19T04:22:03+0300	in2	92	248	0	177	0	3	gorav@main:7a3532387433
+13	2026-12-19T04:21:58+0300	1ns	40	352	0	255	0	3	snapshot:gorav-lane-9da4d2f2-card9
+13	2026-12-19T04:21:58+0300	in2	92	248	0	177	0	3	snapshot:gorav-lane-9da4d2f2-card9
+14	2026-12-19T04:22:06+0300	1ns	40	352	0	255	0	2	snapshot:gorav-lane-9da4d2f2-card9
+14	2026-12-19T04:22:06+0300	in2	92	248	0	177	0	2	snapshot:gorav-lane-9da4d2f2-card9
+15	2026-12-19T04:22:07+0300	1ns	40	352	0	255	0	0	snapshot:gorav-lane-9da4d2f2-card9
+15	2026-12-19T04:22:07+0300	in2	92	248	0	177	0	0	snapshot:gorav-lane-9da4d2f2-card9
+16	2026-12-19T04:22:09+0300	1ns	40	352	0	255	0	0	snapshot:gorav-7a3532387-modules
+16	2026-12-19T04:22:09+0300	in2	92	248	0	177	0	0	snapshot:gorav-7a3532387-modules
