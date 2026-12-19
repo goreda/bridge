@@ -1,0 +1,166 @@
+Building for debugging...
+[0/7] Write swift-version--28DAB2B2C22CD5AC.txt
+[0/7] Write sources
+[4/8] Emitting module GorAVSubtitles
+[5/25] Compiling GorAVSubtitles ASSParser.swift
+[6/25] Compiling GorAVSubtitles EmbeddedCuePacket.swift
+[7/25] Compiling GorAVSubtitles EmbeddedCueSession.swift
+[8/25] Compiling GorAVSubtitles SRTParser.swift
+[9/25] Compiling GorAVSubtitles SubtitleAutoLoad.swift
+[10/25] Compiling GorAVSubtitles SubtitleController.swift
+[11/25] Compiling GorAVSubtitles SubtitleCue.swift
+[12/25] Compiling GorAVSubtitles SubtitleCueDelivery.swift
+[13/25] Compiling GorAVSubtitles SubtitleCueOutput.swift
+[14/25] Compiling GorAVSubtitles SubtitlePacketSequencer.swift
+[15/25] Compiling GorAVSubtitles SubtitlePlan.swift
+[16/25] Compiling GorAVSubtitles SubtitleSchedule.swift
+[17/25] Compiling GorAVSubtitles SubtitleSidecarPlan.swift
+[18/25] Compiling GorAVSubtitles SubtitleSidecarSession.swift
+[19/25] Compiling GorAVSubtitles SubtitleTrack.swift
+[20/25] Compiling GorAVSubtitles SubtitleTypography.swift
+[21/25] Compiling GorAVSubtitles VTTParser.swift
+error: emit-module command failed with exit code 1 (use -v to see invocation)
+[23/27] Emitting module run
+/tmp/gorci/pkt-20261219/red/files/Sources/run/SAMPLEREFUSAL-tests.swift:28:16: error: value of type 'SubtitleCueProducer' has no member 'lastRefusal'
+26 |       producer.sample(session: 9, generation: 0, filmTime: 1.0, controller: controller) == nil)
+27 | check("foreign session refusal carries both sessions",
+28 |       producer.lastRefusal == .foreignSession(expected: 5, received: 9))
+   |                `- error: value of type 'SubtitleCueProducer' has no member 'lastRefusal'
+29 | 
+30 | // 2. a stale generation is named
+
+/tmp/gorci/pkt-20261219/red/files/Sources/run/SAMPLEREFUSAL-tests.swift:28:32: error: cannot infer contextual base in reference to member 'foreignSession'
+26 |       producer.sample(session: 9, generation: 0, filmTime: 1.0, controller: controller) == nil)
+27 | check("foreign session refusal carries both sessions",
+28 |       producer.lastRefusal == .foreignSession(expected: 5, received: 9))
+   |                                `- error: cannot infer contextual base in reference to member 'foreignSession'
+29 | 
+30 | // 2. a stale generation is named
+
+/tmp/gorci/pkt-20261219/red/files/Sources/run/SAMPLEREFUSAL-tests.swift:34:16: error: value of type 'SubtitleCueProducer' has no member 'lastRefusal'
+32 |       producer.sample(session: 5, generation: 1, filmTime: 1.0, controller: controller) == nil)
+33 | check("stale generation refusal carries both generations",
+34 |       producer.lastRefusal == .staleGeneration(expected: 0, received: 1))
+   |                `- error: value of type 'SubtitleCueProducer' has no member 'lastRefusal'
+35 | 
+36 | // 3. a non-finite film time is named
+
+/tmp/gorci/pkt-20261219/red/files/Sources/run/SAMPLEREFUSAL-tests.swift:34:32: error: cannot infer contextual base in reference to member 'staleGeneration'
+32 |       producer.sample(session: 5, generation: 1, filmTime: 1.0, controller: controller) == nil)
+33 | check("stale generation refusal carries both generations",
+34 |       producer.lastRefusal == .staleGeneration(expected: 0, received: 1))
+   |                                `- error: cannot infer contextual base in reference to member 'staleGeneration'
+35 | 
+36 | // 3. a non-finite film time is named
+
+/tmp/gorci/pkt-20261219/red/files/Sources/run/SAMPLEREFUSAL-tests.swift:39:54: error: value of type 'SubtitleCueProducer' has no member 'lastRefusal'
+37 | check("non-finite film time is named",
+38 |       producer.sample(session: 5, generation: 0, filmTime: .nan, controller: controller) == nil)
+39 | check("non-finite refusal is its own case", producer.lastRefusal == .nonFiniteFilmTime)
+   |                                                      `- error: value of type 'SubtitleCueProducer' has no member 'lastRefusal'
+40 | 
+41 | // 4. a valid call with no cue due is not a refusal: nil batch, no refusal
+
+/tmp/gorci/pkt-20261219/red/files/Sources/run/SAMPLEREFUSAL-tests.swift:39:70: error: cannot infer contextual base in reference to member 'nonFiniteFilmTime'
+37 | check("non-finite film time is named",
+38 |       producer.sample(session: 5, generation: 0, filmTime: .nan, controller: controller) == nil)
+39 | check("non-finite refusal is its own case", producer.lastRefusal == .nonFiniteFilmTime)
+   |                                                                      `- error: cannot infer contextual base in reference to member 'nonFiniteFilmTime'
+40 | 
+41 | // 4. a valid call with no cue due is not a refusal: nil batch, no refusal
+
+/tmp/gorci/pkt-20261219/red/files/Sources/run/SAMPLEREFUSAL-tests.swift:44:54: error: value of type 'SubtitleCueProducer' has no member 'lastRefusal'
+42 | check("a valid call with nothing to show returns nil",
+43 |       producer.sample(session: 5, generation: 0, filmTime: 2.0, controller: controller) == nil)
+44 | check("nothing to show clears the refusal", producer.lastRefusal == nil)
+   |                                                      `- error: value of type 'SubtitleCueProducer' has no member 'lastRefusal'
+45 | 
+46 | // 5. a closed producer is named, and closing is terminal
+
+/tmp/gorci/pkt-20261219/red/files/Sources/run/SAMPLEREFUSAL-tests.swift:51:54: error: value of type 'SubtitleCueProducer' has no member 'lastRefusal'
+49 | check("a sample after close is named",
+50 |       producer.sample(session: 5, generation: 0, filmTime: 3.0, controller: controller) == nil)
+51 | check("the closed refusal is its own case", producer.lastRefusal == .closed)
+   |                                                      `- error: value of type 'SubtitleCueProducer' has no member 'lastRefusal'
+52 | 
+53 | if pass == 0 {
+
+/tmp/gorci/pkt-20261219/red/files/Sources/run/SAMPLEREFUSAL-tests.swift:51:70: error: cannot infer contextual base in reference to member 'closed'
+49 | check("a sample after close is named",
+50 |       producer.sample(session: 5, generation: 0, filmTime: 3.0, controller: controller) == nil)
+51 | check("the closed refusal is its own case", producer.lastRefusal == .closed)
+   |                                                                      `- error: cannot infer contextual base in reference to member 'closed'
+52 | 
+53 | if pass == 0 {
+[24/28] Compiling run SAMPLEREFUSAL-tests.swift
+/tmp/gorci/pkt-20261219/red/files/Sources/run/SAMPLEREFUSAL-tests.swift:28:16: error: value of type 'SubtitleCueProducer' has no member 'lastRefusal'
+26 |       producer.sample(session: 9, generation: 0, filmTime: 1.0, controller: controller) == nil)
+27 | check("foreign session refusal carries both sessions",
+28 |       producer.lastRefusal == .foreignSession(expected: 5, received: 9))
+   |                `- error: value of type 'SubtitleCueProducer' has no member 'lastRefusal'
+29 | 
+30 | // 2. a stale generation is named
+
+/tmp/gorci/pkt-20261219/red/files/Sources/run/SAMPLEREFUSAL-tests.swift:28:32: error: cannot infer contextual base in reference to member 'foreignSession'
+26 |       producer.sample(session: 9, generation: 0, filmTime: 1.0, controller: controller) == nil)
+27 | check("foreign session refusal carries both sessions",
+28 |       producer.lastRefusal == .foreignSession(expected: 5, received: 9))
+   |                                `- error: cannot infer contextual base in reference to member 'foreignSession'
+29 | 
+30 | // 2. a stale generation is named
+
+/tmp/gorci/pkt-20261219/red/files/Sources/run/SAMPLEREFUSAL-tests.swift:34:16: error: value of type 'SubtitleCueProducer' has no member 'lastRefusal'
+32 |       producer.sample(session: 5, generation: 1, filmTime: 1.0, controller: controller) == nil)
+33 | check("stale generation refusal carries both generations",
+34 |       producer.lastRefusal == .staleGeneration(expected: 0, received: 1))
+   |                `- error: value of type 'SubtitleCueProducer' has no member 'lastRefusal'
+35 | 
+36 | // 3. a non-finite film time is named
+
+/tmp/gorci/pkt-20261219/red/files/Sources/run/SAMPLEREFUSAL-tests.swift:34:32: error: cannot infer contextual base in reference to member 'staleGeneration'
+32 |       producer.sample(session: 5, generation: 1, filmTime: 1.0, controller: controller) == nil)
+33 | check("stale generation refusal carries both generations",
+34 |       producer.lastRefusal == .staleGeneration(expected: 0, received: 1))
+   |                                `- error: cannot infer contextual base in reference to member 'staleGeneration'
+35 | 
+36 | // 3. a non-finite film time is named
+
+/tmp/gorci/pkt-20261219/red/files/Sources/run/SAMPLEREFUSAL-tests.swift:39:54: error: value of type 'SubtitleCueProducer' has no member 'lastRefusal'
+37 | check("non-finite film time is named",
+38 |       producer.sample(session: 5, generation: 0, filmTime: .nan, controller: controller) == nil)
+39 | check("non-finite refusal is its own case", producer.lastRefusal == .nonFiniteFilmTime)
+   |                                                      `- error: value of type 'SubtitleCueProducer' has no member 'lastRefusal'
+40 | 
+41 | // 4. a valid call with no cue due is not a refusal: nil batch, no refusal
+
+/tmp/gorci/pkt-20261219/red/files/Sources/run/SAMPLEREFUSAL-tests.swift:39:70: error: cannot infer contextual base in reference to member 'nonFiniteFilmTime'
+37 | check("non-finite film time is named",
+38 |       producer.sample(session: 5, generation: 0, filmTime: .nan, controller: controller) == nil)
+39 | check("non-finite refusal is its own case", producer.lastRefusal == .nonFiniteFilmTime)
+   |                                                                      `- error: cannot infer contextual base in reference to member 'nonFiniteFilmTime'
+40 | 
+41 | // 4. a valid call with no cue due is not a refusal: nil batch, no refusal
+
+/tmp/gorci/pkt-20261219/red/files/Sources/run/SAMPLEREFUSAL-tests.swift:44:54: error: value of type 'SubtitleCueProducer' has no member 'lastRefusal'
+42 | check("a valid call with nothing to show returns nil",
+43 |       producer.sample(session: 5, generation: 0, filmTime: 2.0, controller: controller) == nil)
+44 | check("nothing to show clears the refusal", producer.lastRefusal == nil)
+   |                                                      `- error: value of type 'SubtitleCueProducer' has no member 'lastRefusal'
+45 | 
+46 | // 5. a closed producer is named, and closing is terminal
+
+/tmp/gorci/pkt-20261219/red/files/Sources/run/SAMPLEREFUSAL-tests.swift:51:54: error: value of type 'SubtitleCueProducer' has no member 'lastRefusal'
+49 | check("a sample after close is named",
+50 |       producer.sample(session: 5, generation: 0, filmTime: 3.0, controller: controller) == nil)
+51 | check("the closed refusal is its own case", producer.lastRefusal == .closed)
+   |                                                      `- error: value of type 'SubtitleCueProducer' has no member 'lastRefusal'
+52 | 
+53 | if pass == 0 {
+
+/tmp/gorci/pkt-20261219/red/files/Sources/run/SAMPLEREFUSAL-tests.swift:51:70: error: cannot infer contextual base in reference to member 'closed'
+49 | check("a sample after close is named",
+50 |       producer.sample(session: 5, generation: 0, filmTime: 3.0, controller: controller) == nil)
+51 | check("the closed refusal is its own case", producer.lastRefusal == .closed)
+   |                                                                      `- error: cannot infer contextual base in reference to member 'closed'
+52 | 
+53 | if pass == 0 {

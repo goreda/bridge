@@ -1,0 +1,69 @@
+# returns/1ns-400-r3 - lane run receipt
+
+No G number here: the page assigns it. This file is the lane's measurement only.
+
+card: 1ns-400
+packet: packets/dia-20261219-0413/1ns-400
+target: Sources/GorAVSubtitles/SubtitleCueDelivery.swift
+host: Swift 6.0.3 (swift-6.0.3-RELEASE), x86_64-unknown-linux-gnu
+run by the coordinator's word at 2026-12-19 05:55 +03: this packet's run stands as the r3 measurement.
+
+## Packet integrity
+
+19 of 19 files were fetched from the bridge and compared with MANIFEST.tsv: bytes and sha256 equal for every row.
+Patched file: Sources/GorAVSubtitles/SubtitleCueDelivery.swift 5990 B,
+sha256 402736ee67937139ac565ace2b1b7190c1a57e4d43282dcdaba3bc88663c044f
+
+## Green arm
+
+command: sh run.sh          (run.sh does: cd files && swift run run)
+cold build: no .build present before the run
+wall: 7368 ms
+build line: Build of product 'run' complete! (5.79s)
+exit: 0
+
+PASS foreign session is named
+PASS foreign session refusal carries both sessions
+PASS stale generation is named
+PASS stale generation refusal carries both generations
+PASS non-finite film time is named
+PASS non-finite refusal is its own case
+PASS a valid call with nothing to show returns nil
+PASS nothing to show clears the refusal
+PASS close returns a terminal batch
+PASS a sample after close is named
+PASS the closed refusal is its own case
+ALL_CHECKS_PASS n=11
+
+## Red arm
+
+A separate copy of the packet, with only files/Sources/GorAVSubtitles/SubtitleCueDelivery.swift
+replaced by the base file at goreda/gorav 4b651d8d: 4949 B,
+sha256 8f8d3906f5affce5fbdff864be0ad8f6b54fc8de58e5d72363645b5687e2e779
+The packet's own bytes are unchanged; the red arm lives in the copy.
+
+command: sh run.sh
+cold build
+wall: 6748 ms
+exit: 1
+
+files/Sources/run/SAMPLEREFUSAL-tests.swift:28:16: error: value of type 'SubtitleCueProducer' has no member 'lastRefusal'
+files/Sources/run/SAMPLEREFUSAL-tests.swift:28:32: error: cannot infer contextual base in reference to member 'foreignSession'
+files/Sources/run/SAMPLEREFUSAL-tests.swift:34:16: error: value of type 'SubtitleCueProducer' has no member 'lastRefusal'
+files/Sources/run/SAMPLEREFUSAL-tests.swift:34:32: error: cannot infer contextual base in reference to member 'staleGeneration'
+files/Sources/run/SAMPLEREFUSAL-tests.swift:39:54: error: value of type 'SubtitleCueProducer' has no member 'lastRefusal'
+files/Sources/run/SAMPLEREFUSAL-tests.swift:39:70: error: cannot infer contextual base in reference to member 'nonFiniteFilmTime'
+files/Sources/run/SAMPLEREFUSAL-tests.swift:44:54: error: value of type 'SubtitleCueProducer' has no member 'lastRefusal'
+files/Sources/run/SAMPLEREFUSAL-tests.swift:51:54: error: value of type 'SubtitleCueProducer' has no member 'lastRefusal'
+files/Sources/run/SAMPLEREFUSAL-tests.swift:51:70: error: cannot infer contextual base in reference to member 'closed'
+error: emit-module command failed with exit code 1 (use -v to see invocation)
+
+## Count note
+
+TASK.md expects ALL_CHECKS_PASS n=9; the test prints n=11. The same two-check gap was recorded
+for the first 1ns-400 return (QUEUE-1NS.md:2045: card said 9, the lane measured 11).
+
+## Files beside this receipt
+
+green.log  - full stdout+stderr of the green run
+red.log    - full stdout+stderr of the red arm
