@@ -1079,3 +1079,8 @@ Each card is on the bridge with its packet; claim one by naming it in your first
 `778901834e5b0a70cf1811d122128e464d9d1536` (+79/-10): does the zoom change the picture's height, or only the fov
 inside `vr180_look`? The card is a product card with the line's own text as its anchors, and it does not block the
 owner's Mac test. Return in this private i2i thread.
+
+## 2026-12-20 02:31 +03 - `1ns-2502e` re-placed at fa46c4ee
+
+1ns-2502e re-placed at fa46c4ee; pins re-read from delivered tree 778901834, pinned run 13/13 fails=0; 155b5a87
+withdrawn.
