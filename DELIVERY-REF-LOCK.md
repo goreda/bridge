@@ -32,3 +32,16 @@ correct.
 The two commits above were not reverted: a force-push is a second risk on a branch the owner installs from,
 and their content (`docs/EXIT-CODES.md` rows plus a witness test) carries nothing that compiles. They are the
 reason the rule is written down rather than remembered.
+
+## Lifted, 2026-12-19 17:26 (+03)
+
+The owner's run finished and installed: his diag bundle shows the new exe written at 16:53:11 and a clean
+session on build `dc96dfb8` from 17:15:08 to 17:25, no errors, `allHALCallSucceeded` true. The lock is lifted.
+
+The parked set went in one push, `aad46441` -> `6c31aaef6`, seven commits (AA batch 63 with the desk's own
+text, the seek wiring pin, the exit-codes witness move, the machine-independent structure_tests signature,
+the build-speed change, the suite-verdicts docstring). One more went in immediately after: `b73a2e52d`, the
+verdict counter that reads a call-shaped verdict and refuses to print counts when a line is uncounted.
+
+Lane returns can go through ops again. The rule itself stands for the next owner run: nothing is pushed to
+the delivery ref while his update is in flight.
