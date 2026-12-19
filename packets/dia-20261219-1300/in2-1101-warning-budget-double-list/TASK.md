@@ -101,6 +101,24 @@ Whether the warning classes are real defects. Whether the budget's baseline is t
 that needs a Swift compiler or a Mac. This card measures one thing: whether the printed list is the
 counted list.
 
+## Correction, added by the desk 2026-12-19 14:15 +03
+
+Two corrections from the lab's return on this packet (H-1007). Both are the desk's, not the lab's.
+
+1. `CARD.md` says `gorav-warning-baseline.txt` holds the single line `5`. It does not. The file is 3
+   bytes, sha256 `89e56b272669de11431602f3c77e560ecf6c61512fa8db5ac0006606e88d5282`, and it holds
+   `68`. The payload agrees with the card's own table (3 bytes, that sha); the sentence beside the
+   table is wrong. `CARD.md` is left byte for byte as the architect wrote it, so this note is the
+   correction and the defect goes back to the architect through the desk's report. Nothing in the
+   verdict depends on the number: `status=exceeds` follows `counted_classes` being greater than zero,
+   and the baseline is printed, not compared.
+2. The verdict counts rows and prints lines, and a count cannot show identity. In the delivered run
+   the counted row is `archive/gor/Sources/gor/OTHER.swift: ...` and it is printed with its path; the
+   second printed line, `unused variable 'X' [-Wunused-variable]`, comes from the class-only
+   derivation and is a different entry. The two printed lines are not the same entry as each other,
+   and the count alone would not have shown that. The next card on this line asks for the counted
+   rows and the printed rows as sets, not as two numbers.
+
 ## What this packet does not prove
 
 It does not prove the defect exists anywhere but at these bytes: the script as delivered, with this
