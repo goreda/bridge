@@ -9800,3 +9800,11 @@ packets/dia-20261219-1136/1ns-harness-16/files/harness/timelines/equal.tsv	gored
 packets/dia-20261219-1136/1ns-harness-16/files/harness/timelines/gap.tsv	goreda/bridge@5cd1babe60f6543399b1c1c78bd608c5b3125215	1ns-harness-16	2026-12-19T11:36:29+03:00		
 packets/dia-20261219-1136/1ns-harness-16/files/harness/timelines/latezero.tsv	goreda/bridge@5cd1babe60f6543399b1c1c78bd608c5b3125215	1ns-harness-16	2026-12-19T11:36:29+03:00		
 packets/dia-20261219-1136/1ns-harness-16/run.sh	goreda/bridge@5cd1babe60f6543399b1c1c78bd608c5b3125215	1ns-harness-16	2026-12-19T11:36:29+03:00		
+packets/dia-20261219-1137/in2-facade-ledger-01/MANIFEST.tsv	goreda/bridge@d373d358cb195f47c6b829f3ea9526a53b8e6410	in2-facade-ledger-01	2026-12-19T11:37:01+03:00		
+packets/dia-20261219-1137/in2-facade-ledger-01/TASK.md	goreda/bridge@d373d358cb195f47c6b829f3ea9526a53b8e6410	in2-facade-ledger-01	2026-12-19T11:37:01+03:00		
+packets/dia-20261219-1137/in2-facade-ledger-01/files/ledger/fixture/inventory.tsv	goreda/bridge@d373d358cb195f47c6b829f3ea9526a53b8e6410	in2-facade-ledger-01	2026-12-19T11:37:01+03:00		
+packets/dia-20261219-1137/in2-facade-ledger-01/files/ledger/fixture/routed-names.tsv	goreda/bridge@d373d358cb195f47c6b829f3ea9526a53b8e6410	in2-facade-ledger-01	2026-12-19T11:37:01+03:00		
+packets/dia-20261219-1137/in2-facade-ledger-01/files/ledger/fixture/routed-sites.tsv	goreda/bridge@d373d358cb195f47c6b829f3ea9526a53b8e6410	in2-facade-ledger-01	2026-12-19T11:37:01+03:00		
+packets/dia-20261219-1137/in2-facade-ledger-01/files/ledger/ledger.py	goreda/bridge@d373d358cb195f47c6b829f3ea9526a53b8e6410	in2-facade-ledger-01	2026-12-19T11:37:01+03:00		
+packets/dia-20261219-1137/in2-facade-ledger-01/files/ledger/ledger.tsv	goreda/bridge@d373d358cb195f47c6b829f3ea9526a53b8e6410	in2-facade-ledger-01	2026-12-19T11:37:01+03:00		
+packets/dia-20261219-1137/in2-facade-ledger-01/run.sh	goreda/bridge@d373d358cb195f47c6b829f3ea9526a53b8e6410	in2-facade-ledger-01	2026-12-19T11:37:01+03:00		
