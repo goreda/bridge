@@ -10032,22 +10032,22 @@ packets/dia-20261219-1554/1ns-line-threshold-01/files/line/record/cap-64-span-pa
 packets/dia-20261219-1554/1ns-line-threshold-01/files/line/record/liberation-sans-2.1.5-contours.tsv	goreda/bridge@63bd588efedf4dda697283a1d6c7f0a38c4b5036	1ns-line-threshold-01	2026-12-19T15:55:52+03:00		
 packets/dia-20261219-1554/1ns-line-threshold-01/files/line/record/liberation-sans-2.1.5-span-pairs.tsv	goreda/bridge@63bd588efedf4dda697283a1d6c7f0a38c4b5036	1ns-line-threshold-01	2026-12-19T15:55:52+03:00		
 packets/dia-20261219-1554/1ns-line-threshold-01/run.sh	goreda/bridge@63bd588efedf4dda697283a1d6c7f0a38c4b5036	1ns-line-threshold-01	2026-12-19T15:55:52+03:00		
-packets/dia-20261219-1604/in2-exit-code-table-01/MANIFEST.tsv	goreda/bridge@b593599f699923455d13079f402d3ca4db3afcf2	in2-exit-code-table-01	2026-12-19T16:08:12+03:00		
-packets/dia-20261219-1604/in2-exit-code-table-01/TASK.md	goreda/bridge@b593599f699923455d13079f402d3ca4db3afcf2	in2-exit-code-table-01	2026-12-19T16:08:12+03:00		
-packets/dia-20261219-1604/in2-exit-code-table-01/files/audit/EXIT-CODES.md	goreda/bridge@b593599f699923455d13079f402d3ca4db3afcf2	in2-exit-code-table-01	2026-12-19T16:08:12+03:00		
-packets/dia-20261219-1604/in2-exit-code-table-01/files/audit/FILES.tsv	goreda/bridge@b593599f699923455d13079f402d3ca4db3afcf2	in2-exit-code-table-01	2026-12-19T16:08:12+03:00		
-packets/dia-20261219-1604/in2-exit-code-table-01/files/audit/SITES.tsv	goreda/bridge@b593599f699923455d13079f402d3ca4db3afcf2	in2-exit-code-table-01	2026-12-19T16:08:12+03:00		
-packets/dia-20261219-1604/in2-exit-code-table-01/files/audit/held/SYMBOLS.tsv	goreda/bridge@b593599f699923455d13079f402d3ca4db3afcf2	in2-exit-code-table-01	2026-12-19T16:08:12+03:00		
-packets/dia-20261219-1604/in2-exit-code-table-01/files/audit/held/archive__gor__Sources__gor__App__AppDelegate-Menu.swift.exit-sites.txt	goreda/bridge@b593599f699923455d13079f402d3ca4db3afcf2	in2-exit-code-table-01	2026-12-19T16:08:12+03:00		
-packets/dia-20261219-1604/in2-exit-code-table-01/files/audit/held/archive__gor__Tests__DeepVolume199j__baseline-ThreeD.swift.exit-sites.txt	goreda/bridge@b593599f699923455d13079f402d3ca4db3afcf2	in2-exit-code-table-01	2026-12-19T16:08:12+03:00		
-packets/dia-20261219-1604/in2-exit-code-table-01/files/audit/held/archive__gor__Tests__GorAVLogLines__main.swift.exit-sites.txt	goreda/bridge@b593599f699923455d13079f402d3ca4db3afcf2	in2-exit-code-table-01	2026-12-19T16:08:12+03:00		
-packets/dia-20261219-1604/in2-exit-code-table-01/files/audit/held/archive__gor__Tests__portable__PhotonWire__main.swift.exit-sites.txt	goreda/bridge@b593599f699923455d13079f402d3ca4db3afcf2	in2-exit-code-table-01	2026-12-19T16:08:12+03:00		
-packets/dia-20261219-1604/in2-exit-code-table-01/files/audit/held/archive__gor__Tests__portable__SubtitleMenuCommands__main.swift.exit-sites.txt	goreda/bridge@b593599f699923455d13079f402d3ca4db3afcf2	in2-exit-code-table-01	2026-12-19T16:08:12+03:00		
-packets/dia-20261219-1604/in2-exit-code-table-01/files/audit/mutations/drop-row.md	goreda/bridge@b593599f699923455d13079f402d3ca4db3afcf2	in2-exit-code-table-01	2026-12-19T16:08:12+03:00		
-packets/dia-20261219-1604/in2-exit-code-table-01/files/audit/mutations/extra-row.md	goreda/bridge@b593599f699923455d13079f402d3ca4db3afcf2	in2-exit-code-table-01	2026-12-19T16:08:12+03:00		
-packets/dia-20261219-1604/in2-exit-code-table-01/files/audit/mutations/one-code.md	goreda/bridge@b593599f699923455d13079f402d3ca4db3afcf2	in2-exit-code-table-01	2026-12-19T16:08:12+03:00		
-packets/dia-20261219-1604/in2-exit-code-table-01/files/audit/table_audit.py	goreda/bridge@b593599f699923455d13079f402d3ca4db3afcf2	in2-exit-code-table-01	2026-12-19T16:08:12+03:00		
-packets/dia-20261219-1604/in2-exit-code-table-01/run.sh	goreda/bridge@b593599f699923455d13079f402d3ca4db3afcf2	in2-exit-code-table-01	2026-12-19T16:08:12+03:00		
+packets/dia-20261219-1604/in2-exit-code-table-01/MANIFEST.tsv	goreda/bridge@36399511a66c6d6ae6e4bcd2090dae74dfea7da8	in2-exit-code-table-01	2026-12-19T16:19:29+03:00		
+packets/dia-20261219-1604/in2-exit-code-table-01/TASK.md	goreda/bridge@36399511a66c6d6ae6e4bcd2090dae74dfea7da8	in2-exit-code-table-01	2026-12-19T16:19:29+03:00		
+packets/dia-20261219-1604/in2-exit-code-table-01/files/audit/EXIT-CODES.md	goreda/bridge@36399511a66c6d6ae6e4bcd2090dae74dfea7da8	in2-exit-code-table-01	2026-12-19T16:19:29+03:00		
+packets/dia-20261219-1604/in2-exit-code-table-01/files/audit/FILES.tsv	goreda/bridge@36399511a66c6d6ae6e4bcd2090dae74dfea7da8	in2-exit-code-table-01	2026-12-19T16:19:29+03:00		
+packets/dia-20261219-1604/in2-exit-code-table-01/files/audit/SITES.tsv	goreda/bridge@36399511a66c6d6ae6e4bcd2090dae74dfea7da8	in2-exit-code-table-01	2026-12-19T16:19:29+03:00		
+packets/dia-20261219-1604/in2-exit-code-table-01/files/audit/held/SYMBOLS.tsv	goreda/bridge@36399511a66c6d6ae6e4bcd2090dae74dfea7da8	in2-exit-code-table-01	2026-12-19T16:19:29+03:00		
+packets/dia-20261219-1604/in2-exit-code-table-01/files/audit/held/archive__gor__Sources__gor__App__AppDelegate-Menu.swift.exit-sites.txt	goreda/bridge@36399511a66c6d6ae6e4bcd2090dae74dfea7da8	in2-exit-code-table-01	2026-12-19T16:19:29+03:00		
+packets/dia-20261219-1604/in2-exit-code-table-01/files/audit/held/archive__gor__Tests__DeepVolume199j__baseline-ThreeD.swift.exit-sites.txt	goreda/bridge@36399511a66c6d6ae6e4bcd2090dae74dfea7da8	in2-exit-code-table-01	2026-12-19T16:19:29+03:00		
+packets/dia-20261219-1604/in2-exit-code-table-01/files/audit/held/archive__gor__Tests__GorAVLogLines__main.swift.exit-sites.txt	goreda/bridge@36399511a66c6d6ae6e4bcd2090dae74dfea7da8	in2-exit-code-table-01	2026-12-19T16:19:29+03:00		
+packets/dia-20261219-1604/in2-exit-code-table-01/files/audit/held/archive__gor__Tests__portable__PhotonWire__main.swift.exit-sites.txt	goreda/bridge@36399511a66c6d6ae6e4bcd2090dae74dfea7da8	in2-exit-code-table-01	2026-12-19T16:19:29+03:00		
+packets/dia-20261219-1604/in2-exit-code-table-01/files/audit/held/archive__gor__Tests__portable__SubtitleMenuCommands__main.swift.exit-sites.txt	goreda/bridge@36399511a66c6d6ae6e4bcd2090dae74dfea7da8	in2-exit-code-table-01	2026-12-19T16:19:29+03:00		
+packets/dia-20261219-1604/in2-exit-code-table-01/files/audit/mutations/drop-row.md	goreda/bridge@36399511a66c6d6ae6e4bcd2090dae74dfea7da8	in2-exit-code-table-01	2026-12-19T16:19:29+03:00		
+packets/dia-20261219-1604/in2-exit-code-table-01/files/audit/mutations/extra-row.md	goreda/bridge@36399511a66c6d6ae6e4bcd2090dae74dfea7da8	in2-exit-code-table-01	2026-12-19T16:19:29+03:00		
+packets/dia-20261219-1604/in2-exit-code-table-01/files/audit/mutations/one-code.md	goreda/bridge@36399511a66c6d6ae6e4bcd2090dae74dfea7da8	in2-exit-code-table-01	2026-12-19T16:19:29+03:00		
+packets/dia-20261219-1604/in2-exit-code-table-01/files/audit/table_audit.py	goreda/bridge@36399511a66c6d6ae6e4bcd2090dae74dfea7da8	in2-exit-code-table-01	2026-12-19T16:19:29+03:00		
+packets/dia-20261219-1604/in2-exit-code-table-01/run.sh	goreda/bridge@36399511a66c6d6ae6e4bcd2090dae74dfea7da8	in2-exit-code-table-01	2026-12-19T16:19:29+03:00		
 inputs/198k/DELIVERED-BASELINE.json	goreda/bridge@33bef378ce58d429bed9b52fd79ea4cb96663678	no card (input)	2026-11-17T00:48:54+03:00		
 inputs/198k/atomic-delivery-push.py	goreda/bridge@33bef378ce58d429bed9b52fd79ea4cb96663678	no card (input)	2026-11-17T00:48:54+03:00		
 inputs/198k/feature-runtime.schema.json	goreda/bridge@fa0bf06d19e5707943ece3fdd7cda29acd251b70	no card (input)	2026-11-17T00:51:25+03:00		
