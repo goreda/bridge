@@ -1,0 +1,7 @@
+path	bytes	sha256	role
+ring/ring_iou.py	8713	c67256623cad4e4dd6935cd55a51fe556ff4c3a54d2c68d322b2804b94daba8a	payload
+ring/ring_stats.py	5640	644d237ae993525643c096b0c4e9df81ae0f0c29efd11bbbc5e441f68a6d9364	payload
+ring/record/liberation-sans-bold-2.1.5-contours.tsv	64225	ef6525e5e071848b382baf89f8ef3bad210e06c6f20d23760346dd39b41e2e2b	payload
+ring/record/liberation-sans-bold-2.1.5-span-pairs.tsv	2686	78e41f65ba890ef0a3dabdc53f202f9260c9c2dd2de1612813affb789efc73d6	payload
+ring/record/SOURCE.tsv	537	9abf382cdbae99654745a5e210c7e222a74c62388747d045b462efa2e0683e78	payload
+ring/record/SOURCE-LICENSE.txt	4725	e0f20018e350e0b1ba1b4d91999a635a5214d329630ef9f9c6af396f6d2788fa	payload
