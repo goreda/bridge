@@ -1,0 +1,6 @@
+pin	file	line	anchor	role	note
+w1	archive/gor/Resources/vendor/mpv/scripts/photon.lua	1316	SDR_STATE.write_gamma(now)	caller	caller 1
+w2	archive/gor/Resources/vendor/mpv/scripts/photon.lua	6254	SDR_STATE.write_gamma(common.photon_clock())	caller	caller 2
+w3	archive/gor/Resources/vendor/mpv/scripts/photon.lua	6413	SDR_STATE.write_gamma(common.photon_clock())	caller	caller 3
+w4	archive/gor/Resources/vendor/mpv/scripts/photon.lua	7342	SDR_STATE.write_gamma(common.photon_clock())	caller	caller 4
+w5	archive/gor/Resources/vendor/mpv/scripts/photon.lua	1141	function SDR_STATE.write_gamma(now)	target	the writer they reach

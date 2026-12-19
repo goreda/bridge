@@ -14,7 +14,7 @@ def main():
         print("REFUSED BAD_HEADER %r" % (rows[0],)); return 2
     body = rows[1:]
     text = open(a.task, encoding="utf-8").read()
-    seen, fails, targets, callers, checked = set(), 0, 0, 0, 0
+    seen, fails, targets, callers, measurements, checked = set(), 0, 0, 0, 0, 0
     for r in body:
         if len(r) != len(HEADER):
             print("REFUSED BAD_FIELD_COUNT %d" % len(r)); fails += 1; continue
@@ -32,6 +32,7 @@ def main():
             print("REFUSED BAD_ROLE %s %r" % (pin, role)); fails += 1; continue
         if role == "target": targets += 1
         if role == "caller": callers += 1
+        if role == "measurement": measurements += 1
         if pin not in text or ("%s:%s" % (f, line)) not in text:
             print("REFUSED PIN_NOT_IN_CARD %s" % pin); fails += 1
         if a.tree:
@@ -44,8 +45,8 @@ def main():
                     print("REFUSED ANCHOR_NOT_ON_LINE %s %s:%s" % (pin, f, line)); fails += 1
     if targets == 0:
         print("REFUSED NO_TARGET"); fails += 1
-    if callers == 0:
-        print("REFUSED NO_CALLER"); fails += 1
+    if callers == 0 and measurements == 0:
+        print("REFUSED NO_EXERCISE"); fails += 1
     print("PINS_OK rows=%d targets=%d callers=%d anchors_checked=%d" % (len(body), targets, callers, checked))
     return 1 if fails else 0
 

@@ -1,0 +1,5 @@
+pin	file	line	anchor	role	note
+h1	archive/gor/Resources/vendor/mpv/scripts/photon-hud.lua	313	mp.register_event("file-loaded", function()	caller	the handler that asks
+h2	archive/gor/Resources/vendor/mpv/scripts/photon-hud.lua	325	mp.commandv("script-message", "photon-grain-hud-state-request")	target	the request
+h3	archive/gor/Resources/vendor/mpv/scripts/photon-grain.lua	1736	mp.register_script_message("photon-grain-hud-state-request", function()	response	the answer
+h4	archive/gor/Resources/vendor/mpv/scripts/photon-grain.lua	1545	local function gr_publish_hud_state()	measurement	the published state

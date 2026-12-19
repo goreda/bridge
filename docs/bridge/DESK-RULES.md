@@ -1022,20 +1022,24 @@ resolved to nothing. A truncated digest does not look wrong; it looks like a dig
 3. **A pin is copied from the file that states it, never assembled from parts.** A prefix plus a remembered tail
    is not a pin, and a pin built that way cannot be checked by the reader who trusts it.
 
-## 93. A card that asks for a product-source test goes to neither lab
+## 93. A product card goes to a lab
 
-On 2026-12-19 a card asked in2 for a Swift test over the demuxer admission policy, with the product source in the
-packet. in2 declined it as provenance-only: it verifies packet provenance, it does not take on reachability or
-build work. The same card could not go to 1ns either, because the 1ns page carries no product source at all. So
-the card had no lab, and the run only happens when the work moves to the gor lane, where a toolchain exists.
+Replaced 2026-12-19 22:40 on the owner's instruction, relayed by main. The earlier text of this rule sent a
+product-source test to neither lab and said a product card was a gor-lane card; the owner's instruction is the
+opposite and the instruction outranks the rule, so the rule is rewritten here rather than argued with.
 
-1. **What each lab does.** in2 verifies packet provenance: bytes, digests, filing. 1ns works from a corpus the
-   desk ships and never from the product tree. Neither lab runs product code, and neither compiles it.
-2. **A product-source test is a gor-lane card.** It runs where a toolchain exists and it comes back on a green
-   receipt from that lane. Cutting it for a lab spends a round and produces a decline.
-3. **When a card is declined for shape, the table it carried stays the desk's asset.** The nine-branch table from
-   the declined card is a desk test asset now, not a lab return, and it is not re-cut for the lab that declined
-   it.
+A product card goes to a lab. The labs do not cut product code: they cut the card's question and return measurement
+and evidence. A product-code change always lands through `goreda/instinct`, with architect review. A synthetic card
+exists only where it opens the way for a product card.
+
+1. **What a lab returns.** A measurement and its evidence, against the question the card asks. The change itself is
+   not the lab's, and a card never asks a lab to land one.
+2. **Where a change lands.** Through `goreda/instinct`, with the architect's review. The pins a card carries are read
+   off that tree by the architect, because the desk cannot read it.
+3. **A decline for shape is still a return of sorts, and the table stays the desk's asset.** A card declined because
+   its shape was wrong does not get re-cut for the same lab unchanged; what it carried becomes a desk asset.
+4. **A synthetic card is not a row.** It exists only where it opens the way for a product card, and it is named on
+   that product card's row in the lab's queue, never standing alone.
 
 ## 94. Two IoU numbers are only comparable when their fill rules match
 
