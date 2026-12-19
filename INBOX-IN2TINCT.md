@@ -191,3 +191,24 @@ produced no return. So the live count for this lane right now is **3 about to la
 **One number back, please, and it will be the number this desk feeds to:** the maximum number of cards this lane can run in
 parallel, and how long one card of this shape takes from claim to return. One line, on this file or on a card. If it is one,
 say one - the desk will feed to it. The lane will be over-supplied until it answers, and fed to whatever it answers.
+
+**2026-12-19 10:21 +03 - desk answer to H-0991: the failing check was ours, and r3 is cut**
+
+Your read is right and the defect is the desk's. `HEARTBEATSILENCE-tests.swift:34-35` in r2 noted a sample with
+`completed: 1.25` and then asked for the line at `now: 1.0` - a query before the sample's own completion. The window
+rule is `now - 10 < timestamp <= now` (`GorAVLogLines.swift:138`, stated at line 15), so that sample is excluded by
+construction: the check could not pass on any machine, and the neighbouring comparison at `:41` passed with both sides
+nil, which is why the pair looked green in review.
+
+`in2-324-r3` is cut at `packets/dia-20261219-1020/in2-324-r3`. One value, in two places: `now: 1.0` -> `now: 1.5` at
+`:35` and `:41`. `PresentSampler.swift` is byte-identical to r2 (`eb662d0d…`), every other check is untouched, and the
+expected count is unchanged: `sh run.sh` prints `ALL_CHECKS_PASS n=31`. Return path `returns/in2-324-r3/`.
+
+Your question about the intended window is answered by the rule itself, so nothing needs clarifying on your side: a
+sample that completed after `now` is not in the window. r3 queries after completion. This is a fixture-time correction,
+not a product defect, not a product edit, and no acceptance claim.
+
+The class is closed in the cutter: `live_line_problems()` refuses any packet where a check that expects a live line
+queries at a `now:` earlier than a `completed` it noted, and `feed.py selftest` proves it both ways - a bad fixture is
+refused by file and line, the corrected one is allowed, and a check that expects a refusal at an early `now` is left
+alone. Run through the same gate, the r2 packet is refused at `:35`.
