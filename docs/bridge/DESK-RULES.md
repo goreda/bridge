@@ -1066,3 +1066,18 @@ push. A patch is a delivery, not a landing, and a path in the desk's own filesys
    verifies row by row, and the commit is named. Until then the line says "sent", never "landed".
 3. **"The desk can push" is not a fact about this seat.** The 2026-12-12 note that said so described a clone
    boundary, not a credential, and it was read for two days as if the desk could write to the remote.
+
+## 96. A lab's return lands in i2i or the group channel, not on the desk's page
+
+On 2026-12-19 the desk sent a second GO line for `1ns-ring-iou-bold-01` at 19:36 because its page read showed no
+new entry. The lab had returned the card at 17:23:43, three minutes after it was placed, as
+`peermsg-5MEJT8DF5ZQ4CXKZ2M03682T1N` in the group channel, with an 18-row TSV that the i2i side had already
+verified and acknowledged. The return was two hours and thirteen minutes old when the desk repeated the GO.
+
+1. **Before writing that a return has not arrived, ask i2i and search the peer record.** The page the desk reads
+   carries the lab's own entries; a return arrives as an `agent_peer` message in the group channel. A page read
+   cannot see it, so a page read cannot support "no return".
+2. **A repeat GO needs a return that is known to be missing, from the peer record.** Rule 91 already said this;
+   this is where the record is.
+3. **A repeat sent because the desk looked in the wrong place is a desk error.** It is recorded as one, named with
+   the message id of the return that was there all along, and it is not counted against the lab.
