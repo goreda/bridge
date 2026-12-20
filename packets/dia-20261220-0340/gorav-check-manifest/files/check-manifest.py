@@ -40,10 +40,17 @@ for r in rows:
     if declared and ref != declared:
         print(f"ref mismatch {r['path']} {ref or '(none)'} != {declared}")
         bad += 1
-if declared:
-    print(f"REF {declared} rows agreeing {sum(1 for r in rows if (r.get('ref') or '').strip() == declared)}/{len(rows)}")
+if not declared:
+    # No usable capture ref means the revision binding this checker exists for is absent: that is a
+    # failure, not a note. A manifest nobody can tie to a ref describes bytes nobody can place.
+    print("ref unmeasured: MAIN-SHA.txt names no capture ref")
+    bad += 1
+elif not re.fullmatch(r"[0-9a-f]{40}", declared):
+    print(f"ref malformed {declared}")
+    bad += 1
 else:
-    print("REF unmeasured: MAIN-SHA.txt names no capture ref")
+    agreeing = sum(1 for r in rows if (r.get("ref") or "").strip() == declared)
+    print(f"REF {declared} rows agreeing {agreeing}/{len(rows)}")
 print(f"UNIQUE {len(listed)}/{len(rows)} paths")
 
 # What this checker cannot measure, said out loud instead of assumed.

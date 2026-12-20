@@ -5,14 +5,18 @@ manifest, not a fixture the desk wrote). Accountable: the gorav lane lead (relay
 Return: a green receipt on this card id, in this private i2i thread. No new channel. Numbers and lines only; no
 product file, log or private path. A decline for scope is not a return. Claim time: your first line.
 
-## Revision 2
+## Revision 3
 
-The first revision had three faults, all found by 1ns in its preflight. Its `run.sh` asserted two red lines by
-grepping strings the script wrote itself rather than the output the checker printed, so a checker that said nothing
-would still have passed. Its exempt set carried a `tools/` exception the card's own acceptance line does not grant.
-And three of its claims were unmeasured: the manifest's uniqueness, the revision each row binds to, and the blob
-sha1 shape. This revision fixes all three, adds a missing-file arm, and prints `PROVENANCE unmeasured` for the one
-thing it still cannot prove. The card id is unchanged, so a receipt names the revision it measured.
+Revision 1 asserted its red lines by grepping strings the script wrote itself, carried a `tools/` exemption the
+card does not grant, and left three claims unmeasured. Revision 2 fixed those and still left three gaps, found by
+1ns: the revision binding was described in the card but not enforced by the checker, the receipt cut the lines it
+had captured, and the pin check matched substrings rather than whole fields.
+
+This revision closes them. The checker itself refuses a tree whose `MAIN-SHA.txt` names no capture ref
+(`ref unmeasured: MAIN-SHA.txt names no capture ref`, then FAIL) and refuses a ref that is not 40 hex
+(`ref malformed`). Every case prints the lines it captured as `out| ...` beside the exit code it saw as `exit=N`,
+so a mismatch or missing line is never trimmed away. The pin check compares whole tab-separated fields. Six cases,
+`ALL_CHECKS_PASS n=6`. The card id is unchanged, so a receipt names the revision it measured.
 
 ## What this card is
 
@@ -51,14 +55,19 @@ Needs `python3` (3.8 or newer) and nothing else; no Swift toolchain, no Xcode.
   named ref cannot be re-derived without the repository. What it does measure is the tree against the manifest,
   the manifest's own uniqueness, and its revision binding (every row's `ref` equals the capture ref in
   `MAIN-SHA.txt`, every `git_blob_sha1` is a 40-hex sha1).
-- `run.sh` runs five cases and prints `ALL_CHECKS_PASS n=5`: the manifest's sha, the pins on their lines, the
-  green arm, the red arm, the missing-file arm.
+- No capture ref means failure, not a note: a copy with `MAIN-SHA.txt` removed prints
+  `ref unmeasured: MAIN-SHA.txt names no capture ref` and `MANIFEST_FAIL 149/149 listed, 0 unlisted`, exit 1.
+  The checker enforces the revision binding itself; the wrapper's positive case does not carry it alone.
+- Pins are matched on the whole first field, not on a substring: `cut -f1` of the line must equal the anchor.
+- `run.sh` runs six cases and prints `ALL_CHECKS_PASS n=6`: the manifest's sha, the pins on their lines, the
+  green arm, the red arm, the missing-file arm, and the no-ref arm. Every case prints the lines it captured
+  (`out| ...`) and the exit status it observed (`exit=N`), so the receipt carries the evidence, not the verdict.
 
 ## What the receipt must show
 
 - The green line and its exit status, printed whole.
 - The red line and its exit status, with the file and the byte that was appended.
-- The missing-file arm's `missing` line and its exit status.
+- The missing-file arm's `missing` line and its exit status, and the no-ref arm's line and exit status.
 - The count of rows and the count verified, as numbers, and the `UNIQUE` and `REF` lines the checker prints.
 
 ## Accept
