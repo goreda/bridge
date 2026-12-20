@@ -1,0 +1,27 @@
+# gorav-atomics-triplet
+
+Project: gorav. Kind: guard.
+
+One claim: The C module in the closure carries all three of its files: the implementation, the header and the module map.
+
+Acceptance: the desk runs run.sh and its output stands alone. Independent review: gorav lab, read-only; a read-only review does not accept this card.
+
+## The gap
+
+GorAVCAtomics is the only module with no Swift file; it is three files that only work together. Losing one leaves a module the closure still names but cannot build, and nothing counts the triplet.
+
+## What is on the bridge today
+
+Sources/GorAVCAtomics/ holds gorav_atomics.c, gorav_atomics.h and module.modulemap - 3 of 3 today.
+
+## Acceptance (python3 only; no node, no Swift, no Xcode, no git)
+
+- Green: `TRIPLET_OK 3/3`, exit 0
+- Red: the header removed in a copy -> `missing Sources/GorAVCAtomics/gorav_atomics.h`, `TRIPLET_FAIL 2/3`, exit 1
+- The red arm proves the copy green before it tampers; every case prints the lines it captured and the exit status it observed.
+
+## Pin candidate
+
+- `Sources/GorAVCAtomics/module.modulemap:1` anchor `module GorAVCAtomics`
+
+Pin generation stays with ops, from the same tree.

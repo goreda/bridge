@@ -1,0 +1,27 @@
+# gorav-manifest-coverage
+
+Project: gorav. Kind: guard.
+
+One claim: FILES.tsv lists every file under Sources and every path it lists exists.
+
+Acceptance: the desk runs run.sh and its output stands alone. Independent review: gorav lab, read-only; a read-only review does not accept this card.
+
+## The gap
+
+The manifest is the record every pin is read from. It is complete today by hand; nothing proves the next file added under Sources gets a row, and an unlisted file is invisible to every sha check that follows.
+
+## What is on the bridge today
+
+149 rows, 149 files under Sources, no unlisted path except FILES.tsv and MAIN-SHA.txt.
+
+## Acceptance (python3 only; no node, no Swift, no Xcode, no git)
+
+- Green: `COVERAGE_OK 149 listed, 149 present, 0 unlisted`, exit 0
+- Red: one file added under Sources/GorAVCore in a copy -> `unlisted Sources/GorAVCore/Added.swift`, `COVERAGE_FAIL 149 listed, 150 present, 1 unlisted`, exit 1
+- The red arm proves the copy green before it tampers; every case prints the lines it captured and the exit status it observed.
+
+## Pin candidate
+
+- `FILES.tsv:1` anchor `path`
+
+Pin generation stays with ops, from the same tree.

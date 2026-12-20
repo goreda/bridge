@@ -1,0 +1,27 @@
+# gorav-import-order
+
+Project: gorav. Kind: fix.
+
+One claim: No Swift file in the closure imports a module twice, or imports anything after its first declaration.
+
+Acceptance: the desk runs run.sh and its output stands alone. Independent review: gorav lab, read-only; a read-only review does not accept this card.
+
+## The gap
+
+SubtitleTypography.swift imports Foundation at line 5 and again at line 84, the second one after declarations have started. The duplicate is invisible to a reader scanning the top of the file, and the late one is the kind of line a patch anchor slides past.
+
+## What is on the bridge today
+
+Sources/GorAVSubtitles/SubtitleTypography.swift:84 - `import Foundation`; the same file also carries it in its header block. Seven other files import inside `#if canImport(...)` blocks, which is conditional compilation and out of scope: the checker must treat `#if/#else/#endif` as non-declarations, or it will report those seven as defects.
+
+## Acceptance (python3 only; no node, no Swift, no Xcode, no git)
+
+- Green: `IMPORTS_OK 146/146`, exit 0 (after the fix)
+- Red: the duplicate put back in a copy that is green first -> `duplicate import Sources/GorAVSubtitles/SubtitleTypography.swift import Foundation`, `IMPORTS_FAIL 145/146`, exit 1
+- The red arm proves the copy green before it tampers; every case prints the lines it captured and the exit status it observed.
+
+## Pin candidate
+
+- `Sources/GorAVSubtitles/SubtitleTypography.swift:84` anchor `import Foundation`
+
+Pin generation stays with ops, from the same tree.
