@@ -189,3 +189,5 @@ middots-recovery-write-paths	in2	packets/dia-20261220-1304/middots-recovery-writ
 middots-eviction-scope	in2	packets/dia-20261220-1305/middots-eviction-scope	2026-12-20T13:05:00+0300	aaba98fb1d74297a2e0b3c36be3d22deea76a008ccbb3b2989b4aa0e53385fe3		
 f2-plain-tests-component	1ns	packets/dia-20261220-1308/f2-plain-tests-component	2026-12-20T13:08:00+0300	adefa97a085117b6e208e41999ee638b0a5f5031536d583fd74e205ba4030816		5fc985e8b89e061459769dfe4a51b182dd3172c8c3d8ca67c39f58f11158b35a
 stem-hyphen-defect-r2	1ns	packets/dia-20261220-1344/stem-hyphen-defect-r2	2026-12-20T13:44:00+0300	7e9f31eab1606820157c3864aed65f1b352a003339ddd808f453414a03337b6a		
+f1-namesake-hyphen	1ns	packets/dia-20261220-1426/f1-namesake-hyphen	2026-12-20T14:26:00+0300	f5de92b0a5ea399f86122bf5cbac4ff0403b461492c3a1a45118cba7cbde20f8		
+middots-ack-reset-on-change	in2	packets/dia-20261220-1427/middots-ack-reset-on-change	2026-12-20T14:27:00+0300	6f6a1d19eb2637d67feeb0b1ea39d862fd8a1a554cebaa3047c61ed7ce25002d		
