@@ -1,0 +1,5 @@
+        return startAdminProbe({ token, current,
+            request: signal => fetch(`${SYNC_URL}/repo/drafts`, {
+                headers: { Authorization: `Bearer ${current}` }, signal, cache: 'no-store'
+            }),
+            onResult: ({ allowed, revoked, notJoined, notAdmin, temporary, unclassified, status }) => {

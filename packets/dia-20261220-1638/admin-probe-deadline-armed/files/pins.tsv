@@ -1,0 +1,3 @@
+source	shipped_file	lines	bytes	sha256	what
+middots export e64098d, admin-probe.js	files/slices/admin-probe.js	1-72	4386	8d0c2894bbc0389b50f3a088298168903cb82c9e9e463f42de8513b5a5aa4757	the per-attempt controller at :33, the 10000 ms abort at :35, the signal at :37, the cancel at :65, the stop function at :71
+middots export e64098d, app.js lines 1291-1296	files/slices/app-caller.txt	1-6	326	871c14fbf34c283bcbc58a025b04bafc27c3eaebe3621f969714d7dad31cbbad	the caller that passes the signal into the fetch options

@@ -1,0 +1,4 @@
+source	shipped_file	lines	bytes	sha256	what
+snapshots/bea7bd8d2404af0636dc4176d12bb923017fd6b5/archive/gor/Packages/gorav/Sources/GorAVSubtitles/SubtitleController.swift	files/slices/SubtitleController.swift	1-150	6905	4b9a7486b8507856b292a50c19ed3f855394df9f1f866c1d71cb8eea6290d7b2	the policy at :41, the init at :43, the two content-ID feeds at :50 and :57
+snapshots/bea7bd8d2404af0636dc4176d12bb923017fd6b5/archive/gor/Packages/gorav/Sources/GorAVSubtitles/SubtitleSidecarSession.swift	files/slices/SubtitleSidecarSession.swift	1-266	14986	162e20a3e8f80aff589ba8cdf9f2d75fee6a2964ff43579f48157a6d0a17f2cf	the three product construction sites at :66, :96 and :252
+snapshots/bea7bd8d2404af0636dc4176d12bb923017fd6b5/archive/gor/Packages/gorav/Sources/GorAVSubtitles/SubtitlePlan.swift	files/slices/SubtitlePlan.swift	1-547	30519	3842a55857391b1ae9b9604052fc7d317e77e2dc597a81432843e825ed4fa0af	the policy fed into the plan text at :197

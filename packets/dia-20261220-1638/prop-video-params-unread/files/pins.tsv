@@ -1,0 +1,3 @@
+source	shipped_file	lines	bytes	sha256	what
+snapshots/main-bytes/gorav-4b651d8d-modules/Sources/GorAVPlaybackCore/ObservationSurface.swift	files/slices/ObservationSurface.swift	1-164	5851	0c7a3becba9f56c8b05d5ce819f467d8bff753e8eec8d5e9a3a4e1d523cef1fc	the twenty-case enum at :25-:44
+scan of snapshots/main-bytes/gorav-4b651d8d-modules (146 Swift files)	files/slices/scan.tsv	1-5	76	665e390d748f75758db32ba5b6ffc6866cf4293aac14fc2514bcff4ce3c76fb9	member references per name, outside the case declarations

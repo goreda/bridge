@@ -1,0 +1,4 @@
+source	shipped_file	lines	bytes	sha256	what
+middots export e64098d, app.js	files/slices/app.js	1-3221	196890	23ca24b521753f2ae6dc374bf4eba138b7a63b0f4052dc686b131a31ae2ebb4a	the forty-five versioned specifiers, the odd one at :12
+middots export e64098d, conflict-banner.js	files/slices/conflict-banner.js	1-59	2594	b20f1189f9e820707ea71a9b189b93a3214b1cbc04dfb1c29379be23efa1f454	the module the odd token names, 2,594 bytes
+extraction from app.js	files/slices/tokens.tsv	1-47	2266	a1f8ed458a885092fee9e0c0215fbdd37b362d8e808652dffb253d868e086e47	every versioned specifier with its line and token
