@@ -2443,3 +2443,15 @@ Carried with this row, out of the claim cell: the list is 36 lines with a reason
 with the mode and Tests faces - and the existing capture was not re-cut. The desk does not claim the 22 files still exist at `bea7bd8d` - the bridge keeps no copy of the product repo -
 so the evidence is that six earlier refs carried them and the 20 December list named none of them. Either the next capture
 carries them or it says they are absent; both are readable, and today's silence is not.
+
+| `engine-field-ignored` | `packets/dia-20261220-1246/engine-field-ignored` | `1720c353` | the gate requires an Engine declaration on header line 4, parses it, and never reads it, while its S2 rule fires 23 times on 20 files that use the engine outside Engine/ - 12 of which declare Engine: both or gorav in their own header and 8 of which have no readable header | read-only review: read files/s2-files.tsv and files/s2-violations.txt and the gate's m4 lines; do not run run.sh | `RECEIPT engine-field-ignored checks=7 fail=0` | CUT 2026-12-20T12:47+0300 (stamp read from date, dir dia-20261220-1246); commit cell names the base and re-pins when the packet lands; desk run green (lab re-verification not done) |
+
+## 2026-12-20 12:47 +03 - CUT times before 12:46 are sequence labels, not clock readings
+
+The `dia-` stamps on the packets cut from 12:30 to 13:20 are a sequence, not a clock. The desk started at 1230 and added five
+minutes per card while each card took thirty to sixty seconds, so the drift ran from three minutes behind to thirty-nine
+ahead across those twelve packets; the desk's own clock was right the whole time. Nothing was edited: the nine landed rows
+keep their stamps, and the correction is the mapping the desk holds from each label to that packet's real commit time.
+`dia-20261220-1246` is the first stamp read from `date`, and every stamp from here on is a clock reading. A row's `CUT`
+label is therefore not evidence of when a packet was cut unless it is at or after 12:46, and no reader should date a card
+from a label below that.

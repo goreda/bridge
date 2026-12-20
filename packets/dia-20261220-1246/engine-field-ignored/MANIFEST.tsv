@@ -1,0 +1,7 @@
+path	bytes	sha256	role
+SPEC.md	2532	ea57cd57afb3d4413a2a02d1144ad4883a941ad4d65049d9eece05d47cde1ac0	card
+files/check-engine-field.py	4070	4a6c22f48451bd948d2c4c6d772c6a95621c7012e9f58fdf8231c90dceee569e	payload
+files/check-structure.sh	27444	08fff5a53905e8170758221fda3d778d3514b26296dc4fad106e673781f099a9	payload
+files/s2-files.tsv	1297	65a68699aa6155e691f58c5e8a3124f71bc5debc02833fdff44b5335c3f0f09c	data
+files/s2-violations.txt	2188	eaa22dee240a306ac8687c605b66fbdeeb5023a7ae6dd2b3cae1f414368cd247	data
+run.sh	466	5c4cd2fd2db31c228778d49a116f56c5628653b6724c476cc2ab693738d2ad8b	check
