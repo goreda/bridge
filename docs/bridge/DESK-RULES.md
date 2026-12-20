@@ -1595,3 +1595,22 @@ a choice he was asked to make. The class closes here.
 
 The residue number lives in SECURITY.md section 8 with the pattern set that produced it, because two different pattern sets
 give two different numbers and a number without its method is the defect this rule is about.
+
+## 135. A rule or exemption card ships a fixture that would fail if the change had been made the wrong way round (desk, 2026-12-20)
+
+A card that claims a rule, an exemption or a width states it in a fixture that tells it apart from the plausible wrong
+one, and carries a control beside each case. Two independent reads in one day - `f2-both-changes` and `s2-rule-a` -
+found fixture sets that could not distinguish the chosen change from a wrong one; both were caught by the lab, not by
+the card that shipped them.
+
+The requirement, in the form a card can be checked against:
+
+1. **One case per clause the card's sentence claims.** A sentence that says "a component ending in `tests` or `test`"
+   gets a fixture for the hyphenated spelling and one for the plain spelling. The width is measured, not asserted.
+2. **A control beside each case, on the other side of the boundary.** The control is the near miss that must still
+   fire, so a fixture that never fires cannot satisfy a "must be silent" row.
+3. **A wrong-way arm for the change itself.** A fix card applies the plausible wrong version of its change and goes
+   red; a defect card applies the repair and goes red. A card that stays green after its own change is undone is not
+   evidence for the change.
+4. **A count read from the tree, never from the sentence.** Where a card states how many things a rule captures, the
+   run computes it on the tree the card names, so the number cannot drift away from the code.
