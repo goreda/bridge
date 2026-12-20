@@ -1315,3 +1315,16 @@ their cards had been messaged to them before. The queue line is necessary and no
 3. **A line nobody sent is a card nobody has.** A card with a queue line and no push is still unplaced, and the
    ledger saying otherwise is the lie the queue exists to prevent.
 
+## 118. A queue row's action column is written for the reader, not for the desk
+
+Main's instruction, 2026-12-20 08:27, from a measured failure. Croupier wrote 47 queue rows at 07:45 and every one of
+them said `sh run.sh` in its action column. A lab reading the row sees a command it must not run - the desk runs
+`run.sh`, the lab reads and reviews - and in 38 minutes the rows produced zero claims. The row was not wrong about the
+card; its addressee was wrong.
+
+1. **The action column names what the reader does.** For a lab: `read-only review: read <file:line> and confirm the
+   claim; do not run run.sh`. For the desk, the run command is a separate field or a separate line, never the lab's.
+2. **A row that tells the reader to do the other party's job is a desk defect.** The card is not re-cut for it; the row
+   is rewritten, and the count of claims in the next window is the evidence that the rewrite worked.
+3. **The expected line stays.** It is what the desk's run prints, and the lab checks the claim against it by reading,
+   not by running.
