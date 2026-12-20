@@ -1,0 +1,6 @@
+pin	file	line	anchor	role	note
+p1	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5679	HDR_STATE.apply = function(raw_target)	target	the write itself, split off from update_hdr; note 5675-5678 gives the reason: update_hdr's per-call lerps would speed up 2.6x at frame rate
+p2	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5903	HDR_STATE.apply(raw_target)	caller	caller 1, update_hdr on the 10 Hz timer; target_nit is set on the line above (5902)
+p3	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5959	HDR_STATE.apply(HDR_STATE.target_nit)	caller	caller 2, the time-pos frame driver; it re-applies target_nit rather than the raw target
+p4	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5958	if HDR_STATE.write_ms_peak and HDR_STATE.write_ms_peak / fdt > 50 then return end	target	caller 2's gate: the frame driver returns when the write's peak cost over the frame dt exceeds 50
+p5	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5675	-- HDR application layer: update_hdr decides, this writes. The split exists	measurement	the note's first line; its fields are adapted_pq, drive_pq, last_apply_frame/last_step_t, write_ms_peak, moving, target_nit
