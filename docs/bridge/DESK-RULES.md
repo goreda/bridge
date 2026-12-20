@@ -2001,3 +2001,25 @@ superseded digest in one line, with nothing on the line to say which one to veri
 Rows marked `WITHDRAWN` or `RETURNED-PULLED` are skipped by `tools/check-placed.py` through the ledger status and the
 returns evidence, not through the marker text: the marker is for a human reader, and the check must stay green only when
 the ledger and the returns actually say so.
+
+## 158. A tool is pinned at its release point, and a checker's churn never becomes stamp churn (main, 2026-12-20)
+
+Tonight the two `rig/swift-check` rows were re-pointed three times in two hours, once per rig commit: the rig was being
+written while the ledger was pinning it, so every commit rewrote the files the rows named and every rewrite cost two
+stamps. Each re-point was correct and the ledger refusing a silent second re-point was correct too. The bookkeeping was
+still wrong, because a per-commit pin against a moving checker measures the checker's development, not the state anyone
+verifies against.
+
+1. **The tool is pinned at its release point.** One commit per release of the tool, named in the desk's record with its
+   date, and the rows follow that one stamp. A commit inside a release is not a state anyone checks against; a release is.
+2. **The artefacts are pinned at their own bytes.** What the tool produces - a packet, a scan, a transcript - keeps its own
+   pin at the commit that carries those bytes, because those bytes are the thing a reader verifies. The rule applies to
+   the tool, never to its output.
+3. **A new release is one re-point, not one per commit.** When the tool ships again, the rows move once to the new release
+   point. While the tool moves, the ledger waits rather than chasing.
+4. **The reason is written down, not just the preference.** The unit of verification is the release, because one release is
+   one meaningful state of the checker and each commit inside it is not. A pin that has to be corrected every hour is not
+   recording verification; it is recording the tool's edit history in the ledger's columns.
+
+The release point in force is named in `docs/bridge/RIG-RELEASE-POINT.md`. It is a desk record, not a rig file: the rig
+stays as it ships, and the desk writes down which state it pinned.
