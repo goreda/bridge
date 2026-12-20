@@ -12746,3 +12746,10 @@ packets/dia-20261220-1315/capture-includes/files/scope-before.txt	goreda/bridge@
 packets/dia-20261220-1315/capture-includes/run.sh	goreda/bridge@646ef57f43f1f817dc9348c81ec011a37fe942ae	capture-includes	2026-12-20T12:36:22+03:00				2026-12-20T12:37:57+03:00
 packets/dia-20261220-1315/capture-includes/files/mode-matrix.tsv	goreda/bridge@646ef57f43f1f817dc9348c81ec011a37fe942ae	capture-includes	2026-12-20T12:37:56+03:00				
 packets/dia-20261220-1315/capture-includes/files/tests-and-driver.tsv	goreda/bridge@646ef57f43f1f817dc9348c81ec011a37fe942ae	capture-includes	2026-12-20T12:37:57+03:00				
+packets/dia-20261220-1246/engine-field-ignored/MANIFEST.tsv	goreda/bridge@1cfa05eda3774cdd71a726cc8f2a45fed5de2e68	engine-field-ignored	2026-12-20T12:48:27+03:00				
+packets/dia-20261220-1246/engine-field-ignored/SPEC.md	goreda/bridge@1cfa05eda3774cdd71a726cc8f2a45fed5de2e68	engine-field-ignored	2026-12-20T12:48:27+03:00				
+packets/dia-20261220-1246/engine-field-ignored/files/check-engine-field.py	goreda/bridge@1cfa05eda3774cdd71a726cc8f2a45fed5de2e68	engine-field-ignored	2026-12-20T12:48:27+03:00				
+packets/dia-20261220-1246/engine-field-ignored/files/check-structure.sh	goreda/bridge@1cfa05eda3774cdd71a726cc8f2a45fed5de2e68	engine-field-ignored	2026-12-20T12:48:27+03:00				
+packets/dia-20261220-1246/engine-field-ignored/files/s2-files.tsv	goreda/bridge@1cfa05eda3774cdd71a726cc8f2a45fed5de2e68	engine-field-ignored	2026-12-20T12:48:27+03:00				
+packets/dia-20261220-1246/engine-field-ignored/files/s2-violations.txt	goreda/bridge@1cfa05eda3774cdd71a726cc8f2a45fed5de2e68	engine-field-ignored	2026-12-20T12:48:27+03:00				
+packets/dia-20261220-1246/engine-field-ignored/run.sh	goreda/bridge@1cfa05eda3774cdd71a726cc8f2a45fed5de2e68	engine-field-ignored	2026-12-20T12:48:27+03:00				
