@@ -1,0 +1,5 @@
+path	line	anchor	role
+service/tools/mail-flows-probe.mjs	13	const SYNC = process.env.SYNC_URL || 'https://middots-sync.middots.workers.dev';	target
+service/tools/mail-flows-probe.mjs	14	const SITE = process.env.SITE_URL || 'https://middots.com';	target
+service/tools/mail-flows-probe.mjs	15	const MAIL = process.env.MAIL_URL || 'https://middots-mailing.middots.workers.dev';	target
+service/tools/mail-flows-probe.mjs	87	console.log(failures === 0 ? 'ALL FLOWS PASS' : `${failures} FLOW(S) FAILED`);	measurement

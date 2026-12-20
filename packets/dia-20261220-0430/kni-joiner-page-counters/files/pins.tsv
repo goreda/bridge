@@ -1,0 +1,6 @@
+path	line	anchor	role
+00-kni-ocr-observation-joiner-v1.5c-a6b767bc.py	463	"pages_processed": len({(c["pdf"], c["page"]) for c in cells}),	target
+00-kni-ocr-observation-joiner-v1.5c-a6b767bc.py	464	"pdfs_processed": len({c["pdf"] for c in cells}),	target
+00-kni-ocr-observation-joiner-v1.5c-a6b767bc.py	577	str(int(_expected) - counts["pages_processed"])	measurement
+00-kni-ocr-observation-joiner-v1.5c-a6b767bc.py	592	"pages_processed=%d pdfs_processed=%d pages_remaining=%s\n"	response
+01-test-kni-ocr-observation-joiner-v1.5c-7a01366b.py	61	FOOTER_KEYS = ["cells_in", "observations", "confirmed", "proposed",	caller

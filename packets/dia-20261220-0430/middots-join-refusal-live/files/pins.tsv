@@ -1,0 +1,3 @@
+path	line	anchor	role
+service/src/magic-link-routes.mjs	211	return reply({ error: `a code is exactly 4 characters (got ${codeLength})`, reason: 'code-length', codeLength }, 400);	target
+service/src/worker.ts	1192	if (path === "/join" && req.method === "POST") return join(env, req, h);	caller

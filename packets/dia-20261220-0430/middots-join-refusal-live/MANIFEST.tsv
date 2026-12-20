@@ -1,0 +1,5 @@
+path	bytes	sha256	role
+files/check-middots-join-refusal-live.py	2556	33929a84429dc59eed22a1cdedc390007587995c16dc1879aab620f8f3ab06bc	payload
+files/pins.tsv	293	82ca3b5bbfebc0df141c9a4b8e76e8813f46ab3844eb6180e8c28c2c36009ba8	payload
+TASK.md	2810	fb07c86051d55c4e8f6701a2ce748ac2bed5a8333e49cc82aa72bec4e05d666e	card
+run.sh	2663	2f95cf321bb9cbfdf2368e9811494f8a35b7304de95d4ae670c7d523b8960b94	check

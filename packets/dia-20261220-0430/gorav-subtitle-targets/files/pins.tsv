@@ -1,0 +1,5 @@
+path	line	anchor	role
+archive/gor/Packages/gorav/Package.swift	89	.executableTarget(name: "subtitle-ass-tests", dependencies: ["GorAVSubtitles"],	target
+archive/gor/Packages/gorav/Package.swift	90	path: "Sources/subtitle-tests", exclude: ["SubtitleControllerTests.swift", "SRTTests.swift", "SubtitleTrackTests.swift", "SubtitlePlanTests.swift", "SubtitleSidecarPlanTests.swift"], sources: ["ASSTests.swift"]),	target
+archive/gor/Packages/gorav/Package.swift	91	.executableTarget(name: "subtitle-track-tests", dependencies: ["GorAVSubtitles"],	target
+archive/gor/Packages/gorav/Package.swift	92	path: "Sources/subtitle-tests", exclude: ["SubtitleControllerTests.swift", "SRTTests.swift", "ASSTests.swift", "SubtitlePlanTests.swift", "SubtitleSidecarPlanTests.swift"], sources: ["SubtitleTrackTests.swift"]),	target

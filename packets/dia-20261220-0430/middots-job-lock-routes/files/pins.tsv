@@ -1,0 +1,6 @@
+path	line	anchor	role
+service/src/transcribe/job-lock.mjs	25	if (url.pathname === '/acquire') {	target
+service/src/transcribe/job-lock.mjs	32	if (url.pathname === '/release') {	target
+service/src/transcribe/job-lock.mjs	46	if (url.pathname === '/rec-get') {	target
+service/src/transcribe/job-lock.mjs	50	if (url.pathname === '/rec-put') {	target
+service/src/transcribe/job-lock.mjs	54	if (url.pathname === '/rec-del') {	target
