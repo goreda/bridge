@@ -12589,9 +12589,9 @@ packets/dia-20261220-0745/gor-sub-end-property/files/check-pins.py	goreda/bridge
 packets/dia-20261220-0745/gor-sub-end-property/files/pins.tsv	goreda/bridge@3d84c39a639916b38fccac336415894d7c605ee7	gor-sub-end-property	2026-12-20T07:40:59+03:00		
 packets/dia-20261220-0745/gor-sub-end-property/run.sh	goreda/bridge@3d84c39a639916b38fccac336415894d7c605ee7	gor-sub-end-property	2026-12-20T07:40:59+03:00		
 packets/dia-20261220-0745/gor-sub-end-property/LEDGER-NOTE.md	goreda/bridge@3a49822e82e482628092cfc583a872818341c376	gor-sub-end-property	2026-12-20T08:19:53+03:00		
-packets/dia-20261220-0745/gor-vendor-pack-line/LEDGER-NOTE.md	goreda/bridge@5d4ca337f1af0afbf71e107efc8692cad39c1320	gor-vendor-pack-line	2026-12-20T07:55:50+03:00		
-packets/dia-20261220-0745/gor-vendor-pack-line/MANIFEST.tsv	goreda/bridge@5d4ca337f1af0afbf71e107efc8692cad39c1320	gor-vendor-pack-line	2026-12-20T07:55:50+03:00		
-packets/dia-20261220-0745/gor-vendor-pack-line/SPEC.md	goreda/bridge@5d4ca337f1af0afbf71e107efc8692cad39c1320	gor-vendor-pack-line	2026-12-20T07:55:50+03:00		
+packets/dia-20261220-0745/gor-vendor-pack-line/LEDGER-NOTE.md	goreda/bridge@dee999bbd789a41b2e9bfc3cd423def6053f56a6	gor-vendor-pack-line	2026-12-20T09:22:32+03:00		
+packets/dia-20261220-0745/gor-vendor-pack-line/MANIFEST.tsv	goreda/bridge@dee999bbd789a41b2e9bfc3cd423def6053f56a6	gor-vendor-pack-line	2026-12-20T09:22:32+03:00		
+packets/dia-20261220-0745/gor-vendor-pack-line/SPEC.md	goreda/bridge@dee999bbd789a41b2e9bfc3cd423def6053f56a6	gor-vendor-pack-line	2026-12-20T09:22:32+03:00		
 packets/dia-20261220-0745/gor-vendor-pack-line/files/check-pack-line.py	goreda/bridge@5d4ca337f1af0afbf71e107efc8692cad39c1320	gor-vendor-pack-line	2026-12-20T07:55:50+03:00		
 packets/dia-20261220-0745/gor-vendor-pack-line/files/check-pins.py	goreda/bridge@2b82ce4722064321810e6a8626d19e1cbd9fbcbd	gor-vendor-pack-line	2026-12-20T07:42:41+03:00		
 packets/dia-20261220-0745/gor-vendor-pack-line/files/fixture/delivery.tsv	goreda/bridge@2b82ce4722064321810e6a8626d19e1cbd9fbcbd	gor-vendor-pack-line	2026-12-20T07:42:41+03:00		
@@ -12600,9 +12600,9 @@ packets/dia-20261220-0745/gor-vendor-pack-line/files/fixture/vendor/mpv/bin/mpv	
 packets/dia-20261220-0745/gor-vendor-pack-line/files/fixture/vendor/node/lib/libnode.dylib	goreda/bridge@2b82ce4722064321810e6a8626d19e1cbd9fbcbd	gor-vendor-pack-line	2026-12-20T07:42:41+03:00		
 packets/dia-20261220-0745/gor-vendor-pack-line/files/pins.tsv	goreda/bridge@2b82ce4722064321810e6a8626d19e1cbd9fbcbd	gor-vendor-pack-line	2026-12-20T07:42:41+03:00		
 packets/dia-20261220-0745/gor-vendor-pack-line/run.sh	goreda/bridge@5d4ca337f1af0afbf71e107efc8692cad39c1320	gor-vendor-pack-line	2026-12-20T07:55:50+03:00		
-packets/dia-20261220-0745/gor-vendor-verify-pack-gate/LEDGER-NOTE.md	goreda/bridge@5d4ca337f1af0afbf71e107efc8692cad39c1320	gor-vendor-verify-pack-gate	2026-12-20T07:55:50+03:00		
-packets/dia-20261220-0745/gor-vendor-verify-pack-gate/MANIFEST.tsv	goreda/bridge@5d4ca337f1af0afbf71e107efc8692cad39c1320	gor-vendor-verify-pack-gate	2026-12-20T07:55:50+03:00		
-packets/dia-20261220-0745/gor-vendor-verify-pack-gate/SPEC.md	goreda/bridge@5d4ca337f1af0afbf71e107efc8692cad39c1320	gor-vendor-verify-pack-gate	2026-12-20T07:55:50+03:00		
+packets/dia-20261220-0745/gor-vendor-verify-pack-gate/LEDGER-NOTE.md	goreda/bridge@dee999bbd789a41b2e9bfc3cd423def6053f56a6	gor-vendor-verify-pack-gate	2026-12-20T09:22:32+03:00		
+packets/dia-20261220-0745/gor-vendor-verify-pack-gate/MANIFEST.tsv	goreda/bridge@dee999bbd789a41b2e9bfc3cd423def6053f56a6	gor-vendor-verify-pack-gate	2026-12-20T09:22:32+03:00		
+packets/dia-20261220-0745/gor-vendor-verify-pack-gate/SPEC.md	goreda/bridge@dee999bbd789a41b2e9bfc3cd423def6053f56a6	gor-vendor-verify-pack-gate	2026-12-20T09:22:32+03:00		
 packets/dia-20261220-0745/gor-vendor-verify-pack-gate/files/check-pins.py	goreda/bridge@2b82ce4722064321810e6a8626d19e1cbd9fbcbd	gor-vendor-verify-pack-gate	2026-12-20T07:42:41+03:00		
 packets/dia-20261220-0745/gor-vendor-verify-pack-gate/files/check-verify-pack.py	goreda/bridge@5d4ca337f1af0afbf71e107efc8692cad39c1320	gor-vendor-verify-pack-gate	2026-12-20T07:55:50+03:00		
 packets/dia-20261220-0745/gor-vendor-verify-pack-gate/files/fixture/delivery.tsv	goreda/bridge@2b82ce4722064321810e6a8626d19e1cbd9fbcbd	gor-vendor-verify-pack-gate	2026-12-20T07:42:41+03:00		
