@@ -18,6 +18,8 @@ echo "== trailing whitespace in the queue"
 if grep -n ' $' QUEUE-IN2TINCT.md; then echo "FAIL: trailing whitespace above" >&2; fail=1; else echo "ok   no trailing whitespace"; fi
 echo "== file names are free (rule 71)"
 if [ "$#" -gt 0 ]; then sh docs/bridge/precut-file-check.sh "$@" || fail=1; fi
+echo "== card shape (rules 160-164)"
+python3 tools/check-card-shape.py || fail=1
 echo "== recorded / taken (rule 72)"
 # This one is a GATE, not a report: if the counter itself cannot run, the cut does not happen. It used to
 # end in `|| true`, which made the fourth gate a comment - the same mistake rule 75 names, one line down.

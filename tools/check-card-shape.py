@@ -1,0 +1,138 @@
+#!/usr/bin/env python3
+"""Rules 160-164: a card's name, its SPEC and its base agree, measured at the cut.
+
+Run before a cut. With no arguments it takes every packet directory git does not track yet, which is
+exactly the set being cut; pass directories to check a named set.
+
+What it fails on:
+  160  an `implement-` card that does not demand a patch applicable to a base, the SPEC's acceptance
+       tests and one LEDGER row - or that carries a read-only marker ("review", "read-only", "salt okunur").
+  161  a `review-` / `report-` card that demands a patch, or that never says review / report / read-only.
+  162  a demand line that is not the last non-empty line of SPEC.md, is not one line, does not read
+       `Executable acceptance:` or names no command in backticks.
+  163  no `Base: <sha>` line, or a base that is not today's origin/main; a pins row whose shipped slice
+       does not match the sha256 and byte count the row states.
+  164  a name whose prefix and whose demand line ask for different things (the 02:29 failure: named
+       `implement-`, last line asked for an independent read-only review).
+"""
+import hashlib
+import os
+import re
+import subprocess
+import sys
+
+ROOT = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True,
+                      check=True).stdout.strip()
+PREFIXES = ("implement", "review", "report")
+READONLY_MARKERS = ("review", "read-only", "salt okunur", "uygulama yok", "no implementation")
+fails = []
+cards = 0
+
+
+def fail(card, reason):
+    fails.append((card, reason))
+
+
+def spec_lines(path):
+    with open(path, encoding="utf-8") as fh:
+        return fh.read().splitlines()
+
+
+def check_packet(pdir):
+    global cards
+    name = os.path.basename(pdir.rstrip("/"))
+    spec_path = os.path.join(pdir, "SPEC.md")
+    if not os.path.isfile(spec_path):
+        fail(name, "no SPEC.md")
+        return
+    cards += 1
+    lines = spec_lines(spec_path)
+    body = [ln for ln in lines if ln.strip()]
+    demand = body[-1].strip() if body else ""
+    prefix = name.split("-")[0]
+
+    if prefix not in PREFIXES:
+        fail(name, "name prefix %r is not one of %s" % (prefix, ", ".join(p + "-" for p in PREFIXES)))
+    low = demand.lower()
+
+    if prefix == "implement":
+        for marker in READONLY_MARKERS:
+            if marker in low:
+                fail(name, "164/160 implement- card asks for %r in its last line: %s" % (marker, demand))
+                break
+        if "patch" not in low:
+            fail(name, "160 implement- card does not name the patch it wants delivered")
+        if "ledger" not in "\n".join(lines).lower():
+            fail(name, "160 implement- card names no LEDGER row")
+    elif prefix in ("review", "report"):
+        if not any(m in low for m in ("review", "report", "read-only")):
+            fail(name, "161 %s- card never says review, report or read-only" % prefix)
+        if "patch applicable" in low:
+            fail(name, "161 %s- card demands a patch; that is an implement- card" % prefix)
+
+    if not demand.startswith("Executable acceptance:"):
+        fail(name, "162 last non-empty line is not the acceptance sentence: %s" % demand)
+    if "`bash run.sh`" not in demand:
+        fail(name, "162 acceptance sentence names no command in backticks: %s" % demand)
+    if "Executable acceptance:" in "\n".join(lines[:-1]) and demand.startswith("Executable acceptance:"):
+        others = [ln for ln in lines[:-1] if ln.strip().startswith("Executable acceptance:")]
+        if others:
+            fail(name, "162 SPEC carries %d acceptance sentences; the dispatch carries one" % (len(others) + 1))
+
+    base = [ln for ln in lines if re.match(r"^Base:\s*`?[0-9a-f]{7,40}`?\s*$", ln.strip())]
+    today = subprocess.run(["git", "rev-parse", "--short", "origin/main"], cwd=ROOT,
+                           capture_output=True, text=True).stdout.strip()
+    if not base:
+        fail(name, "163 no `Base: <sha>` line naming the commit this card was measured at")
+    else:
+        got = re.sub(r"[`\s]", "", base[0].split(":", 1)[1])
+        full = subprocess.run(["git", "rev-parse", "origin/main"], cwd=ROOT,
+                              capture_output=True, text=True).stdout.strip()
+        if not full.startswith(got):
+            fail(name, "163 base %s is not today's origin/main %s" % (got, today))
+
+    pins = os.path.join(pdir, "files", "pins.tsv")
+    if os.path.isfile(pins):
+        with open(pins, encoding="utf-8") as fh:
+            head = fh.readline()
+            for row in fh:
+                cells = row.rstrip("\n").split("\t")
+                if len(cells) < 5 or cells[1] == "-" or not cells[1]:
+                    continue
+                shipped, nbytes, digest = cells[1], cells[3], cells[4]
+                path = os.path.join(pdir, shipped)
+                if not os.path.isfile(path):
+                    fail(name, "163 pins names %s, the packet does not carry it" % shipped)
+                    continue
+                data = open(path, "rb").read()
+                if str(len(data)) != nbytes:
+                    fail(name, "163 %s is %d bytes, pins says %s" % (shipped, len(data), nbytes))
+                if hashlib.sha256(data).hexdigest() != digest:
+                    fail(name, "163 %s sha256 does not match its pins row" % shipped)
+
+
+def discover():
+    out = subprocess.run(["git", "ls-files", "--others", "--exclude-standard", "--", "packets"],
+                         cwd=ROOT, capture_output=True, text=True).stdout.split()
+    dirs = sorted({os.path.join(*p.split("/")[:2]) for p in out if p.startswith("packets/") and p.count("/") >= 2})
+    return dirs
+
+
+def main():
+    dirs = sys.argv[1:] or discover()
+    if not dirs:
+        print("CARD_SHAPE_NOTHING no untracked packet directory under packets/")
+        return 0
+    for pdir in dirs:
+        check_packet(pdir)
+    for card, reason in fails:
+        print("CARD_SHAPE_FAIL %s: %s" % (card, reason))
+    if fails:
+        print("CARD_SHAPE_RED cards=%d fail=%d" % (cards, len(fails)))
+        return 1
+    print("CARD_SHAPE_OK cards=%d fail=0" % cards)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

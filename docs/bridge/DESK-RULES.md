@@ -2067,3 +2067,61 @@ NO-HANDOVER QUEUE-IN2TINCT.md:1516 bound-transcribe-counters-read (row reads not
 CUT_HANDOVER_FAIL rows=8 missing=8 baselined=0
 rc=1
 ```
+
+## 160. An `implement-` card asks for the delivery, and no review word appears in it (main, 2026-12-21)
+
+Measured cost, two cards. Both 02:29 packets were named `implement-`, both carried the review sentence as their last line,
+and the dispatch text followed the SPEC: "read-only review, no implementation". The lab did exactly what it was asked and
+both cards came back as verdicts. Nothing about the labs was wrong; the cards were born dead.
+
+- An `implement-` card's demand line names three things: the patch applicable to the base, the acceptance tests in the SPEC,
+  and one LEDGER row.
+- The words review, read-only and "uygulama yok" do not appear in an `implement-` card, in the name, the SPEC or the
+  dispatch sentence. A dispatch that wants a review sends a `review-` card.
+
+## 161. Read-only work is cut only as `review-` or `report-`, and is dispatched on its own (main, 2026-12-21)
+
+- A read-only card's demand line says review, report or read-only, and never asks for a patch.
+- It travels as its own dispatch, never beside an implement card, so a verdict cannot land in a slot where a delivery was
+  wanted and a delivery cannot arrive where a verdict was wanted.
+
+## 162. The acceptance sentence is one measurable line, the SPEC's last, repeated word for word in the dispatch (main, 2026-12-21)
+
+- It begins `Executable acceptance:`, names a command in backticks, and is the last non-empty line of `SPEC.md`. The SPEC
+  carries exactly one.
+- The dispatch text carries the same words. Paraphrasing it is the 02:29 failure in a second place, because the lab reads
+  the dispatch before it reads the packet.
+
+## 163. The base is measured at the cut, and the packet carries that base's real slice (main, 2026-12-21)
+
+- `SPEC.md` carries `Base: <sha>`, read from `git rev-parse --short origin/main` in the same command that makes the packet
+  stamp, after a fetch. A base remembered from an earlier round is not a base.
+- `files/pins.tsv` states byte count and sha256 for every shipped slice, and they match the files in the packet. The
+  `mail-status-answer` lesson: a lab that says "the slice is the same as an older version" means the card was cut on a
+  stale base, and the card is wrong however well the lab read it.
+
+## 164. A card's name and its demand line ask for the same thing, and the gate measures it at the cut (main, 2026-12-21)
+
+- `python3 tools/check-card-shape.py` runs inside `docs/bridge/precut.sh`. With no argument it takes every packet directory
+  git does not track yet - exactly the set being cut - and fails on a name that disagrees with its demand line, an
+  `implement-` card with a review marker, a missing or stale `Base:`, a slice that does not match its pins row, or an
+  acceptance sentence that is not the SPEC's single last line.
+- The contradiction is measured at the cut, not at the dispatch: the desk can still fix a card before it exists on the tree.
+
+Both arms, run on the 02:29 packets in this patch:
+
+```
+$ python3 tools/check-card-shape.py packets/dia-20261221-0229/implement-custody-unread-report packets/dia-20261221-0229/implement-override-policy-sites
+CARD_SHAPE_FAIL implement-custody-unread-report: 164/160 implement- card asks for 'review' in its last line: Executable acceptance: the desk runs `bash run.sh` and its output stands alone. Independent review by the lab, read-only; the lab does not run the package launchers.
+CARD_SHAPE_FAIL implement-custody-unread-report: 160 implement- card does not name the patch it wants delivered
+CARD_SHAPE_FAIL implement-custody-unread-report: 160 implement- card names no LEDGER row
+CARD_SHAPE_FAIL implement-custody-unread-report: 163 no `Base: <sha>` line naming the commit this card was measured at
+CARD_SHAPE_FAIL implement-override-policy-sites: 164/160 implement- card asks for 'review' in its last line: Executable acceptance: the desk runs `bash run.sh` and its output stands alone. Independent review by the lab, read-only; the lab does not run the package launchers.
+CARD_SHAPE_FAIL implement-override-policy-sites: 160 implement- card does not name the patch it wants delivered
+CARD_SHAPE_FAIL implement-override-policy-sites: 160 implement- card names no LEDGER row
+CARD_SHAPE_FAIL implement-override-policy-sites: 163 no `Base: <sha>` line naming the commit this card was measured at
+CARD_SHAPE_RED cards=2 fail=8
+$ python3 tools/check-card-shape.py <the same packet with its last line in the implement form and a Base: line>
+CARD_SHAPE_OK cards=1 fail=0
+```
+
