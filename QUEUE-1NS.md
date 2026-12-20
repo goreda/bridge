@@ -2355,6 +2355,9 @@ Rule from main 07:39: a card with no queue line counts as unplaced; "placed" alo
 | `gor-sub-end-property` | `packets/dia-20261220-0745/gor-sub-end-property` | `3a49822e8` | The mpv property path `sub-start` has a read path - `public func subStart(` at `SubtitleCueOutput.swift:94`, answering `startSeconds` on line 97, with ten tests at `cue-output-tests/main.swift:384-397` - and `sub-end` has none: the string `subEnd` does not occur anywhere under `Packages/gorav/Sources` | read-only review: read the pins in packets/dia-20261220-0745/gor-sub-end-property/files/pins.tsv and confirm the claim; do not run run.sh | `ALL_CHECKS_PASS n=4` | |
 | `gor-vendor-pack-line` | `packets/dia-20261220-0745/gor-vendor-pack-line` | `5d4ca337f` | `tools/vendor-provision.py --pack <store>` writes the vendor tree as one payload under | read-only review: read the pins in packets/dia-20261220-0745/gor-vendor-pack-line/files/pins.tsv and confirm the claim; do not run run.sh | `ALL_CHECKS_PASS n=4` | |
 | `gor-vendor-verify-pack-gate` | `packets/dia-20261220-0745/gor-vendor-verify-pack-gate` | `5d4ca337f` | `tools/vendor-provision.py --verify-pack <payload>` restores every row whose payload bytes hash | read-only review: read the pins in packets/dia-20261220-0745/gor-vendor-verify-pack-gate/files/pins.tsv and confirm the claim; do not run run.sh | `ALL_CHECKS_PASS n=4` | |
+| `gor-delivery-tool-fidelity-01` | `packets/dia-20261220-0330/gor-delivery-tool-fidelity-01` | `a85db27ca` | does the delivery tool place a packet byte-exact, and refuse one that does not match? | read-only review: read archive/gor/tools/land_records.py:74 (and :91, :109, :138, :203) and confirm the claim; do not run run.sh | `SELFTEST_OK` |
+
+Row for `gor-delivery-tool-fidelity-01` added 2026-12-20 09:11 +03: the card was placed at 07:56 without a queue line, so it was not placed (rule 116). The expected line is what the desk's run prints today: `SELFTEST_OK`, six checks.
 
 
 
