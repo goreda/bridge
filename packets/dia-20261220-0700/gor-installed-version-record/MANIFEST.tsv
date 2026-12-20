@@ -1,0 +1,6 @@
+path	bytes	sha256	role
+files/check-gor-installed-version-record.py	3788	6f7434d952c0f1136ec067afe08d9c0260f1be5e5bf7cc913b279cd46ed6617f	payload
+files/check-pins.py	1207	3246dd92f39516ea9a63e5bcb4d2ba8f827de5a75a29631e25599b3515f4906a	payload
+files/pins.tsv	86	5bf68c1bf594c2ff9075cdc11c117734e860d498a204bd68865e8624844491e7	payload
+SPEC.md	2880	f4fe4ff0477f7839d33f9d4e847cf8460a26bcb9b43d991596b3a8c9238154ca	card
+run.sh	2692	0fb139d8ba96f195815d12a63b3b1dfa1d7e4fc3c5ec16913063c0345276cff1	check

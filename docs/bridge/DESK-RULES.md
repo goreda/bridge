@@ -1266,3 +1266,17 @@ Three things every wrapper must do, written after the 2026-12-20 read-only revie
 ## 113. A pin takes the line's own content, not the file's header
 
 The pin generator wrote the package comment for `Sources/GorAVCore/Boundary.swift:1` and `// ` for a `.mjs` file whose first line is a `/* ... */` header, and both pins failed the first anchored run. A pin's anchor is text that actually sits on that line, read back from it; a description of the file is not a pin.
+
+## 114. A card pins one state, not two
+
+Main's instruction, 2026-12-20 07:00. A card cut on 2026-12-20 carried a scope as two states - "today 16
+directories and 208 files, after the widening all 388" - because a widening was known to be in flight. It was
+withdrawn before it landed, and the reason is the rule.
+
+1. **One state, today's.** A card states what is true on the tree it names, once. A card that carries two states
+   tells a reader that both are true, and one of them is wrong today.
+2. **A known change waits.** When a change is in flight that will move the numbers a card would pin, the card waits
+   for the change and is cut once, against the state it will then measure.
+3. **A red is a defect.** A card whose green line goes red because an announced change landed is a card that was
+   cut too early. The next reader cannot tell that red from a real one, and a gate that goes red for a known reason
+   stops being read.
