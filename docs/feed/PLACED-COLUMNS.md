@@ -64,3 +64,23 @@ So the ledger carries a seventh column, `placement`:
 
 A row gets this mark only when the card it names is frozen and the re-pin came from a byte rewrite.
 A card placed today gets an ordinary row, and a re-cut of a live card is a re-point, not a re-pin.
+
+### The stamps are written, never derived
+
+The mark above treats the symptom. The cause was that `placed_at` was read off the committer date of the
+commit carrying the bytes, so every later commit that touched a packet file moved it. From 2026-12-20
+11:44 the ledger carries two stamps instead, and each is written by the event that causes it:
+
+- **`placed_at`** - when the row was written. Set on place, and only on place.
+- **`repointed_at`** - when the row was re-pointed to the commit that carries its bytes now. Set on
+  re-point, and a re-point never touches `placed_at`.
+
+`source repo@sha` still names the commit that carries the bytes, and `tools/verify-croupier.py` still
+checks the bytes at that commit - that is verification, not a stamp. The writer is
+`tools/place-row.py` (`--action place|repoint`), which refuses a second row for one path, refuses a
+re-point of a row that has no placement, refuses a second re-point unless `--again` names it, and refuses
+to write if its own re-point moved `placed_at`. The gate is `tools/check-stamps.py`: a row carrying both
+stamps must have `placed_at` strictly earlier than `repointed_at`, and equal instants are the regression -
+a re-point that wrote the placement stamp. `tools/test-check-stamps.py` proves the direction that matters:
+it builds that mutant out of this repository's own writer and asserts the gate refuses the ledger it
+produces.
