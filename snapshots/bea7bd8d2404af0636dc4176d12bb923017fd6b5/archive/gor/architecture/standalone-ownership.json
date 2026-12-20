@@ -1,0 +1,1318 @@
+{
+ "note": "tooling/ownership inventory; not compiler coverage evidence; does not alter policy.tsv or root membership",
+ "packages": [
+  {
+   "configuration": "swiftpm:unverified",
+   "coverage": {
+    "receipt": null,
+    "state": "NOT_RUN"
+   },
+   "declared_source_candidates": [
+    {
+     "path": "Packages/gorav/Tests/facade/MediaFacadeKit/Sources/MediaFacadeKit/Facade.swift",
+     "sha256": "6aea4430c2a7a087e7f5f5dc9d85e453d2a2d29cf72adc8382f856118a73fb91",
+     "target": "MediaFacadeKit:MediaFacadeKit"
+    },
+    {
+     "path": "Packages/gorav/Tests/facade/MediaFacadeKit/Sources/MediaFacadeKit/FakeEngine.swift",
+     "sha256": "284046d68cafbf065fb400fad237dc83ab0eb9bc846a0c273303bc35c912e99f",
+     "target": "MediaFacadeKit:MediaFacadeKit"
+    },
+    {
+     "path": "Packages/gorav/Tests/facade/MediaFacadeKit/Sources/MediaFacadeKit/MediaEngine.swift",
+     "sha256": "862eb8e47e2fc8d4bc734d66d0f2a08ba2d0242b16280a1f61034812626593ad",
+     "target": "MediaFacadeKit:MediaFacadeKit"
+    },
+    {
+     "path": "Packages/gorav/Tests/facade/MediaFacadeKit/Sources/MediaFacadeKit/MediaError.swift",
+     "sha256": "ded1448b766930515ec4d010e7ca8a86d24505fd10afe85a766c0b5af315ba6e",
+     "target": "MediaFacadeKit:MediaFacadeKit"
+    },
+    {
+     "path": "Packages/gorav/Tests/facade/MediaFacadeKit/Sources/MediaFacadeKit/MediaValue.swift",
+     "sha256": "dcbfa17ff1412f9f9e57d4cee0352fcecaf8050638ae31de0568a8a0b4c5dfbd",
+     "target": "MediaFacadeKit:MediaFacadeKit"
+    },
+    {
+     "path": "Packages/gorav/Tests/facade/MediaFacadeKit/Sources/MediaFacadeKit/RowTable.swift",
+     "sha256": "d87e3593cd4d98527d26639e64d2d283377ef32d5f9d680d0f10f7341260bdd5",
+     "target": "MediaFacadeKit:MediaFacadeKit"
+    },
+    {
+     "path": "Packages/gorav/Tests/facade/MediaFacadeKit/Tests/MediaFacadeKitTests/E1RowTests.swift",
+     "sha256": "4104984f8c542b6ebecacd9ce3f5f951098c16a04c3af9ffb68af34143bff89b",
+     "target": "MediaFacadeKit:MediaFacadeKitTests"
+    },
+    {
+     "path": "Packages/gorav/Tests/facade/MediaFacadeKit/Tests/MediaFacadeKitTests/E2RowTests.swift",
+     "sha256": "c8b8045436556525cd03acae232c16c8cb104c16484d414a5a694f5c28934da1",
+     "target": "MediaFacadeKit:MediaFacadeKitTests"
+    },
+    {
+     "path": "Packages/gorav/Tests/facade/MediaFacadeKit/Tests/MediaFacadeKitTests/FacadeContractTests.swift",
+     "sha256": "928438c5ffb0333c117d513214da5645c0b798686d58658bfec8a926a051d5a4",
+     "target": "MediaFacadeKit:MediaFacadeKitTests"
+    },
+    {
+     "path": "Packages/gorav/Tests/facade/MediaFacadeKit/Tests/MediaFacadeKitTests/FacadeR1Tests.swift",
+     "sha256": "47edd3ad7438d09593660737373749d0e2f89e8dc326379521ac93f62ee4a758",
+     "target": "MediaFacadeKit:MediaFacadeKitTests"
+    },
+    {
+     "path": "Packages/gorav/Tests/facade/MediaFacadeKit/Tests/MediaFacadeKitTests/RowTableTests.swift",
+     "sha256": "67c917fba112c2e34f887ad6fdaa8f250d62bf148065a1384114ac53796a1907",
+     "target": "MediaFacadeKit:MediaFacadeKitTests"
+    }
+   ],
+   "declared_targets": [
+    "MediaFacadeKit:MediaFacadeKit",
+    "MediaFacadeKit:MediaFacadeKitTests"
+   ],
+   "evidence": {
+    "carrier_commit": "8975a00c332a538ede028f76d49dff30e349c8bd",
+    "carrier_tar_sha256": "f599ba960b548a883f2796338846fe352104cadbffd05ca8600961bef5f7974d",
+    "dump_path": "architecture/standalone-dumps/facade__MediaFacadeKit.json",
+    "dump_path_bound": true,
+    "dump_sha256": "ad5430de1265acfac899e624329ef24647b8f2c6b5fd094864b06556184fb0df",
+    "extract_path": "/tmp/cr",
+    "manifest_sha256": "da9ebf68b90e318b2d9910274bd8bd9110323a8f76bf02974c1fc59da4f40ed2",
+    "platform": "x86_64-unknown-linux-gnu",
+    "receipt_path": "architecture/standalone-dumps/RECEIPT-8975a00c.tsv",
+    "receipt_sha256": "fe9d7d8e34ad7dba0e05f5a979e83c58bb21c34b37a083d2293391f90cfeedb3",
+    "scope": "declared target kind/name list equals the dump target list; path, sources, exclude, resources and dependency semantics are NOT verified; members are declared candidates only",
+    "swift_version": "5.10.1"
+   },
+   "id": "MediaFacadeKit",
+   "manifest_sha256": "da9ebf68b90e318b2d9910274bd8bd9110323a8f76bf02974c1fc59da4f40ed2",
+   "nested_packages": [],
+   "package_path": "Packages/gorav/Tests/facade/MediaFacadeKit",
+   "root_owned_files": [],
+   "status": "DUMP_TARGET_LIST_MATCH",
+   "unmapped_files": []
+  },
+  {
+   "configuration": "swiftpm:unverified",
+   "coverage": {
+    "receipt": null,
+    "state": "NOT_RUN"
+   },
+   "declared_source_candidates": [
+    {
+     "path": "Packages/gorav/Tests/labs/p-a1/Sources/BridgeDemux/Cursor.swift",
+     "sha256": "dadb4bc71f049e708c8e94b705bab513ae0f3e2833ca6cc3e8ee542c3f57dc31",
+     "target": "p-a1:BridgeDemux"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a1/Sources/BridgeDemux/Demuxer.swift",
+     "sha256": "24ab9f02b95de860331b56600f6703157e3743821bfad8352e34cb81f9d4098b",
+     "target": "p-a1:BridgeDemux"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a1/Sources/BridgeDemux/MKVDemuxer.swift",
+     "sha256": "3312faac7dacea63ee7b7579a24a6c75fb799d9a66a61dca6af9e75a848480db",
+     "target": "p-a1:BridgeDemux"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a1/Sources/BridgeDemux/MP4Demuxer.swift",
+     "sha256": "9117820fc07b39ddcd119c78b850921b243f2b3d0fdd30122c421ad0c76e84e5",
+     "target": "p-a1:BridgeDemux"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a1/Sources/BridgeDemux/Types.swift",
+     "sha256": "8dabb07f279e0e29a16bf780ec1bc272f9df092340788c8a95d9eccdd779bbf6",
+     "target": "p-a1:BridgeDemux"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a1/Tests/BridgeDemuxTests/DemuxTests.swift",
+     "sha256": "1a77737ccec044beaff652b7ee390946a0f39fdca9677902494bdb8468d46402",
+     "target": "p-a1:BridgeDemuxTests"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a1/Tests/BridgeDemuxTests/SHA256.swift",
+     "sha256": "b20d87293af19267b277e12aad1a5ba69f4818767e5c8b9743a057458be89673",
+     "target": "p-a1:BridgeDemuxTests"
+    }
+   ],
+   "declared_targets": [
+    "p-a1:BridgeDemux",
+    "p-a1:BridgeDemuxTests"
+   ],
+   "evidence": {
+    "carrier_commit": "8975a00c332a538ede028f76d49dff30e349c8bd",
+    "carrier_tar_sha256": "f599ba960b548a883f2796338846fe352104cadbffd05ca8600961bef5f7974d",
+    "dump_path": "architecture/standalone-dumps/labs__p-a1.json",
+    "dump_path_bound": true,
+    "dump_sha256": "f7914a30181498749a3a870c9ad2d8fda192dc6dbd2748781ad09b89c55722ca",
+    "extract_path": "/tmp/cr",
+    "manifest_sha256": "60ad339eaca4b8adde36ff76b04333c11ed003c80b75bd49b41006ea0d43542d",
+    "platform": "x86_64-unknown-linux-gnu",
+    "receipt_path": "architecture/standalone-dumps/RECEIPT-8975a00c.tsv",
+    "receipt_sha256": "fe9d7d8e34ad7dba0e05f5a979e83c58bb21c34b37a083d2293391f90cfeedb3",
+    "scope": "declared target kind/name list equals the dump target list; path, sources, exclude, resources and dependency semantics are NOT verified; members are declared candidates only",
+    "swift_version": "5.10.1"
+   },
+   "id": "p-a1",
+   "manifest_sha256": "60ad339eaca4b8adde36ff76b04333c11ed003c80b75bd49b41006ea0d43542d",
+   "nested_packages": [],
+   "package_path": "Packages/gorav/Tests/labs/p-a1",
+   "root_owned_files": [],
+   "status": "DUMP_TARGET_LIST_MATCH",
+   "unmapped_files": []
+  },
+  {
+   "configuration": "swiftpm:unverified",
+   "coverage": {
+    "receipt": null,
+    "state": "NOT_RUN"
+   },
+   "declared_source_candidates": [
+    {
+     "path": "Packages/gorav/Tests/labs/p-a1-fmp4/Sources/BridgeDemux/Cursor.swift",
+     "sha256": "dadb4bc71f049e708c8e94b705bab513ae0f3e2833ca6cc3e8ee542c3f57dc31",
+     "target": "p-a1-fmp4:BridgeDemux"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a1-fmp4/Sources/BridgeDemux/Demuxer.swift",
+     "sha256": "24ab9f02b95de860331b56600f6703157e3743821bfad8352e34cb81f9d4098b",
+     "target": "p-a1-fmp4:BridgeDemux"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a1-fmp4/Sources/BridgeDemux/MKVDemuxer.swift",
+     "sha256": "3312faac7dacea63ee7b7579a24a6c75fb799d9a66a61dca6af9e75a848480db",
+     "target": "p-a1-fmp4:BridgeDemux"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a1-fmp4/Sources/BridgeDemux/MP4Demuxer.swift",
+     "sha256": "286020ca99b4f69d00bf5a22d47b9d5c0afdde9cd095019e7eb0ad7c47faac8f",
+     "target": "p-a1-fmp4:BridgeDemux"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a1-fmp4/Sources/BridgeDemux/Types.swift",
+     "sha256": "8dabb07f279e0e29a16bf780ec1bc272f9df092340788c8a95d9eccdd779bbf6",
+     "target": "p-a1-fmp4:BridgeDemux"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a1-fmp4/Tests/BridgeDemuxTests/DemuxTests.swift",
+     "sha256": "e21e36d8de7076956bd2db79838f10d5c41444b5b82a437a92e6154ea46b4dee",
+     "target": "p-a1-fmp4:BridgeDemuxTests"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a1-fmp4/Tests/BridgeDemuxTests/SHA256.swift",
+     "sha256": "b20d87293af19267b277e12aad1a5ba69f4818767e5c8b9743a057458be89673",
+     "target": "p-a1-fmp4:BridgeDemuxTests"
+    }
+   ],
+   "declared_targets": [
+    "p-a1-fmp4:BridgeDemux",
+    "p-a1-fmp4:BridgeDemuxTests"
+   ],
+   "evidence": {
+    "carrier_commit": "8975a00c332a538ede028f76d49dff30e349c8bd",
+    "carrier_tar_sha256": "f599ba960b548a883f2796338846fe352104cadbffd05ca8600961bef5f7974d",
+    "dump_path": "architecture/standalone-dumps/labs__p-a1-fmp4.json",
+    "dump_path_bound": true,
+    "dump_sha256": "77c118b83d9e38b871a1a2847c549ebadd531ed158e7096eed9b374996a61a3f",
+    "extract_path": "/tmp/cr",
+    "manifest_sha256": "483bf4b2932450af1b3d7a758186807cd52f382c37585a1db14df551cdde2917",
+    "platform": "x86_64-unknown-linux-gnu",
+    "receipt_path": "architecture/standalone-dumps/RECEIPT-8975a00c.tsv",
+    "receipt_sha256": "fe9d7d8e34ad7dba0e05f5a979e83c58bb21c34b37a083d2293391f90cfeedb3",
+    "scope": "declared target kind/name list equals the dump target list; path, sources, exclude, resources and dependency semantics are NOT verified; members are declared candidates only",
+    "swift_version": "5.10.1"
+   },
+   "id": "p-a1-fmp4",
+   "manifest_sha256": "483bf4b2932450af1b3d7a758186807cd52f382c37585a1db14df551cdde2917",
+   "nested_packages": [],
+   "package_path": "Packages/gorav/Tests/labs/p-a1-fmp4",
+   "root_owned_files": [],
+   "status": "DUMP_TARGET_LIST_MATCH",
+   "unmapped_files": []
+  },
+  {
+   "configuration": "swiftpm:unverified",
+   "coverage": {
+    "receipt": null,
+    "state": "NOT_RUN"
+   },
+   "declared_source_candidates": [
+    {
+     "path": "Packages/gorav/Tests/labs/p-a1-r1/Sources/BridgeDemux/Cursor.swift",
+     "sha256": "38b0b9aa8aed7b3e2360c07308b9545ead177a5b09d057863eb5864ac0cab592",
+     "target": "p-a1-r1:BridgeDemux"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a1-r1/Sources/BridgeDemux/Demuxer.swift",
+     "sha256": "85d6627e11e2194615c1e6990dc14d2359f7b30f65e441237a33cfe66cfb33c2",
+     "target": "p-a1-r1:BridgeDemux"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a1-r1/Sources/BridgeDemux/MKVDemuxer.swift",
+     "sha256": "cc8840e4fef86f015eecc0b1b3ae222afcae1f0ba231eef705856b395f3d55da",
+     "target": "p-a1-r1:BridgeDemux"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a1-r1/Sources/BridgeDemux/MP4Demuxer.swift",
+     "sha256": "9c1cf974e9e7ce261431a1675ab2700e156f8322f095d1054fb933fe7d0af8c3",
+     "target": "p-a1-r1:BridgeDemux"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a1-r1/Sources/BridgeDemux/Types.swift",
+     "sha256": "8dabb07f279e0e29a16bf780ec1bc272f9df092340788c8a95d9eccdd779bbf6",
+     "target": "p-a1-r1:BridgeDemux"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a1-r1/Sources/BridgeDemuxProbe/main.swift",
+     "sha256": "23f7f3d43dba51844de7e172985f876dac59e6e9a9d70e0658392853ed310b51",
+     "target": "p-a1-r1:BridgeDemuxProbe"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a1-r1/Tests/BridgeDemuxTests/DemuxTests.swift",
+     "sha256": "e21e36d8de7076956bd2db79838f10d5c41444b5b82a437a92e6154ea46b4dee",
+     "target": "p-a1-r1:BridgeDemuxTests"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a1-r1/Tests/BridgeDemuxTests/MalformedSafetyTests.swift",
+     "sha256": "0cc7026a53c1ae0b5224fc29302adad00ce0907f4cfe2fb0d62f4de83cfddda9",
+     "target": "p-a1-r1:BridgeDemuxTests"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a1-r1/Tests/BridgeDemuxTests/SHA256.swift",
+     "sha256": "b20d87293af19267b277e12aad1a5ba69f4818767e5c8b9743a057458be89673",
+     "target": "p-a1-r1:BridgeDemuxTests"
+    }
+   ],
+   "declared_targets": [
+    "p-a1-r1:BridgeDemux",
+    "p-a1-r1:BridgeDemuxProbe",
+    "p-a1-r1:BridgeDemuxTests"
+   ],
+   "evidence": {
+    "carrier_commit": "8975a00c332a538ede028f76d49dff30e349c8bd",
+    "carrier_tar_sha256": "f599ba960b548a883f2796338846fe352104cadbffd05ca8600961bef5f7974d",
+    "dump_path": "architecture/standalone-dumps/labs__p-a1-r1.json",
+    "dump_path_bound": true,
+    "dump_sha256": "962437e1177476635c9f84a7a60eb52d4f572a83aae71401d1c7a874a6cf04cd",
+    "extract_path": "/tmp/cr",
+    "manifest_sha256": "de02e11be9b64ef966f3b17a66863e64dac89b9dc8f7724caee3047a777c01b6",
+    "platform": "x86_64-unknown-linux-gnu",
+    "receipt_path": "architecture/standalone-dumps/RECEIPT-8975a00c.tsv",
+    "receipt_sha256": "fe9d7d8e34ad7dba0e05f5a979e83c58bb21c34b37a083d2293391f90cfeedb3",
+    "scope": "declared target kind/name list equals the dump target list; path, sources, exclude, resources and dependency semantics are NOT verified; members are declared candidates only",
+    "swift_version": "5.10.1"
+   },
+   "id": "p-a1-r1",
+   "manifest_sha256": "de02e11be9b64ef966f3b17a66863e64dac89b9dc8f7724caee3047a777c01b6",
+   "nested_packages": [],
+   "package_path": "Packages/gorav/Tests/labs/p-a1-r1",
+   "root_owned_files": [],
+   "status": "DUMP_TARGET_LIST_MATCH",
+   "unmapped_files": []
+  },
+  {
+   "configuration": "swiftpm:unverified",
+   "coverage": {
+    "receipt": null,
+    "state": "NOT_RUN"
+   },
+   "declared_source_candidates": [
+    {
+     "path": "Packages/gorav/Tests/labs/p-a1-r2/Sources/BridgeDemux/Cursor.swift",
+     "sha256": "38b0b9aa8aed7b3e2360c07308b9545ead177a5b09d057863eb5864ac0cab592",
+     "target": "p-a1-r2:BridgeDemux"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a1-r2/Sources/BridgeDemux/Demuxer.swift",
+     "sha256": "85d6627e11e2194615c1e6990dc14d2359f7b30f65e441237a33cfe66cfb33c2",
+     "target": "p-a1-r2:BridgeDemux"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a1-r2/Sources/BridgeDemux/MKVDemuxer.swift",
+     "sha256": "3e92d13f675b5f37b52c0815af4f0cac49441397f9cac79cb0fafca88a3895a7",
+     "target": "p-a1-r2:BridgeDemux"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a1-r2/Sources/BridgeDemux/MP4Demuxer.swift",
+     "sha256": "6476f3a3f840912d9b07eeead8f7d52cd26002547104a787c5ac0a09d673efb4",
+     "target": "p-a1-r2:BridgeDemux"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a1-r2/Sources/BridgeDemux/Types.swift",
+     "sha256": "fe84dd0abf83e41fc77c5cb45ceca87f1ae7690b42c5bfb206363add456fe0bf",
+     "target": "p-a1-r2:BridgeDemux"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a1-r2/Sources/BridgeDemuxProbe/main.swift",
+     "sha256": "23f7f3d43dba51844de7e172985f876dac59e6e9a9d70e0658392853ed310b51",
+     "target": "p-a1-r2:BridgeDemuxProbe"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a1-r2/Tests/BridgeDemuxTests/DemuxTests.swift",
+     "sha256": "e21e36d8de7076956bd2db79838f10d5c41444b5b82a437a92e6154ea46b4dee",
+     "target": "p-a1-r2:BridgeDemuxTests"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a1-r2/Tests/BridgeDemuxTests/MalformedSafetyTests.swift",
+     "sha256": "dd14811880da4656f84a029391d916fa9ceabc8741d58042af7e117a30f0ce24",
+     "target": "p-a1-r2:BridgeDemuxTests"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a1-r2/Tests/BridgeDemuxTests/SHA256.swift",
+     "sha256": "b20d87293af19267b277e12aad1a5ba69f4818767e5c8b9743a057458be89673",
+     "target": "p-a1-r2:BridgeDemuxTests"
+    }
+   ],
+   "declared_targets": [
+    "p-a1-r2:BridgeDemux",
+    "p-a1-r2:BridgeDemuxProbe",
+    "p-a1-r2:BridgeDemuxTests"
+   ],
+   "evidence": {
+    "carrier_commit": "8975a00c332a538ede028f76d49dff30e349c8bd",
+    "carrier_tar_sha256": "f599ba960b548a883f2796338846fe352104cadbffd05ca8600961bef5f7974d",
+    "dump_path": "architecture/standalone-dumps/labs__p-a1-r2.json",
+    "dump_path_bound": true,
+    "dump_sha256": "5cd96e2a06e5da8aa9eeb65f43abcb15a39fd44b275131e49259ae260bc448aa",
+    "extract_path": "/tmp/cr",
+    "manifest_sha256": "de02e11be9b64ef966f3b17a66863e64dac89b9dc8f7724caee3047a777c01b6",
+    "platform": "x86_64-unknown-linux-gnu",
+    "receipt_path": "architecture/standalone-dumps/RECEIPT-8975a00c.tsv",
+    "receipt_sha256": "fe9d7d8e34ad7dba0e05f5a979e83c58bb21c34b37a083d2293391f90cfeedb3",
+    "scope": "declared target kind/name list equals the dump target list; path, sources, exclude, resources and dependency semantics are NOT verified; members are declared candidates only",
+    "swift_version": "5.10.1"
+   },
+   "id": "p-a1-r2",
+   "manifest_sha256": "de02e11be9b64ef966f3b17a66863e64dac89b9dc8f7724caee3047a777c01b6",
+   "nested_packages": [],
+   "package_path": "Packages/gorav/Tests/labs/p-a1-r2",
+   "root_owned_files": [],
+   "status": "DUMP_TARGET_LIST_MATCH",
+   "unmapped_files": []
+  },
+  {
+   "configuration": "swiftpm:unverified",
+   "coverage": {
+    "receipt": null,
+    "state": "NOT_RUN"
+   },
+   "declared_source_candidates": [
+    {
+     "path": "Packages/gorav/Tests/labs/p-a2/Sources/AudioMasterScheduler/AudioMasterScheduler.swift",
+     "sha256": "ed772adc9ca6e143a405fdf66b0c847055c2a7f329e804420f6c81062bbbbb01",
+     "target": "p-a2:AudioMasterScheduler"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a2/Tests/AudioMasterSchedulerTests/ClockTests.swift",
+     "sha256": "19ce48889dee8f44bfb3d52ff45c868103e45966cfaa5a073f27351cca869475",
+     "target": "p-a2:AudioMasterSchedulerTests"
+    }
+   ],
+   "declared_targets": [
+    "p-a2:AudioMasterScheduler",
+    "p-a2:AudioMasterSchedulerTests"
+   ],
+   "evidence": {
+    "carrier_commit": "8975a00c332a538ede028f76d49dff30e349c8bd",
+    "carrier_tar_sha256": "f599ba960b548a883f2796338846fe352104cadbffd05ca8600961bef5f7974d",
+    "dump_path": "architecture/standalone-dumps/labs__p-a2.json",
+    "dump_path_bound": true,
+    "dump_sha256": "7132d4914f91e6fb544f49bf0474848a82ea8bb2ad566a81c2d94d3d5ea63cd3",
+    "extract_path": "/tmp/cr",
+    "manifest_sha256": "63ac925980978437cd616b6beaa9849580c8f0aaf93bd45b630698a90641e9c9",
+    "platform": "x86_64-unknown-linux-gnu",
+    "receipt_path": "architecture/standalone-dumps/RECEIPT-8975a00c.tsv",
+    "receipt_sha256": "fe9d7d8e34ad7dba0e05f5a979e83c58bb21c34b37a083d2293391f90cfeedb3",
+    "scope": "declared target kind/name list equals the dump target list; path, sources, exclude, resources and dependency semantics are NOT verified; members are declared candidates only",
+    "swift_version": "5.10.1"
+   },
+   "id": "p-a2",
+   "manifest_sha256": "63ac925980978437cd616b6beaa9849580c8f0aaf93bd45b630698a90641e9c9",
+   "nested_packages": [],
+   "package_path": "Packages/gorav/Tests/labs/p-a2",
+   "root_owned_files": [],
+   "status": "DUMP_TARGET_LIST_MATCH",
+   "unmapped_files": []
+  },
+  {
+   "configuration": "swiftpm:unverified",
+   "coverage": {
+    "receipt": null,
+    "state": "NOT_RUN"
+   },
+   "declared_source_candidates": [
+    {
+     "path": "Packages/gorav/Tests/labs/p-a2-r1/Sources/AudioMasterScheduler/AudioMasterScheduler.swift",
+     "sha256": "ed772adc9ca6e143a405fdf66b0c847055c2a7f329e804420f6c81062bbbbb01",
+     "target": "p-a2-r1:AudioMasterScheduler"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a2-r1/Sources/AudioMasterScheduler/EnqueueGenerationAdapter.swift",
+     "sha256": "f5e6bc79d3ee558e446468cd629be215c3233801e4b38641ae9581d9b7823e4b",
+     "target": "p-a2-r1:AudioMasterScheduler"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a2-r1/Tests/AudioMasterSchedulerTests/AdapterTests.swift",
+     "sha256": "3fef1cee4ab1544d75fbce82a828b69c8a0e5da01b517e8a16cf9ebc7b27c1e6",
+     "target": "p-a2-r1:AudioMasterSchedulerTests"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a2-r1/Tests/AudioMasterSchedulerTests/ClockTests.swift",
+     "sha256": "19ce48889dee8f44bfb3d52ff45c868103e45966cfaa5a073f27351cca869475",
+     "target": "p-a2-r1:AudioMasterSchedulerTests"
+    }
+   ],
+   "declared_targets": [
+    "p-a2-r1:AudioMasterScheduler",
+    "p-a2-r1:AudioMasterSchedulerTests"
+   ],
+   "evidence": {
+    "carrier_commit": "8975a00c332a538ede028f76d49dff30e349c8bd",
+    "carrier_tar_sha256": "f599ba960b548a883f2796338846fe352104cadbffd05ca8600961bef5f7974d",
+    "dump_path": "architecture/standalone-dumps/labs__p-a2-r1.json",
+    "dump_path_bound": true,
+    "dump_sha256": "ce30032fe378ccc0d287239dbf175d14a3b9ac9f2590cabe27f9714dde854c13",
+    "extract_path": "/tmp/cr",
+    "manifest_sha256": "63ac925980978437cd616b6beaa9849580c8f0aaf93bd45b630698a90641e9c9",
+    "platform": "x86_64-unknown-linux-gnu",
+    "receipt_path": "architecture/standalone-dumps/RECEIPT-8975a00c.tsv",
+    "receipt_sha256": "fe9d7d8e34ad7dba0e05f5a979e83c58bb21c34b37a083d2293391f90cfeedb3",
+    "scope": "declared target kind/name list equals the dump target list; path, sources, exclude, resources and dependency semantics are NOT verified; members are declared candidates only",
+    "swift_version": "5.10.1"
+   },
+   "id": "p-a2-r1",
+   "manifest_sha256": "63ac925980978437cd616b6beaa9849580c8f0aaf93bd45b630698a90641e9c9",
+   "nested_packages": [],
+   "package_path": "Packages/gorav/Tests/labs/p-a2-r1",
+   "root_owned_files": [],
+   "status": "DUMP_TARGET_LIST_MATCH",
+   "unmapped_files": []
+  },
+  {
+   "configuration": "swiftpm:unverified",
+   "coverage": {
+    "receipt": null,
+    "state": "NOT_RUN"
+   },
+   "declared_source_candidates": [
+    {
+     "path": "Packages/gorav/Tests/labs/p-a3/Sources/SubtitleLayout/ASSParser.swift",
+     "sha256": "3d9e65f3303fe34f3a82bfe18d2ab5179a648d3f41035bc5e453cabea0687e5f",
+     "target": "p-a3:SubtitleLayout"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a3/Sources/SubtitleLayout/Anchors.swift",
+     "sha256": "cee1859520ca0e457a2471ec467e05592650953e7c3b0b7d9b2fac23717235cb",
+     "target": "p-a3:SubtitleLayout"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a3/Sources/SubtitleLayout/Core.swift",
+     "sha256": "80adb556df6c78972e8f1d4c93dffa3313062a3647cdb52e1da0eee36e5bc5a2",
+     "target": "p-a3:SubtitleLayout"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a3/Sources/SubtitleLayout/FixedCellSubtitleLayout.swift",
+     "sha256": "26412be36040fd6a902d9cd424529abb8309b8cc03703515c59fbd9165943945",
+     "target": "p-a3:SubtitleLayout"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a3/Sources/SubtitleLayout/SRTParser.swift",
+     "sha256": "fe9e15a53f59c4d8302ed1d73ec3e968c19c50a192afd39ac544d4472b6c4cd2",
+     "target": "p-a3:SubtitleLayout"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a3/Tests/SubtitleLayoutTests/FixtureLoading.swift",
+     "sha256": "1f49f69ea9cf2072da27458ed249d52ced7eb5a4e7d61fe545e1cb8d559217d2",
+     "target": "p-a3:SubtitleLayoutTests"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a3/Tests/SubtitleLayoutTests/SubtitleLayoutTests.swift",
+     "sha256": "e255dd44225fe380e1ba37339907ca4983c8d3bb18ef862c1e424d95174d4d12",
+     "target": "p-a3:SubtitleLayoutTests"
+    }
+   ],
+   "declared_targets": [
+    "p-a3:SubtitleLayout",
+    "p-a3:SubtitleLayoutTests"
+   ],
+   "evidence": {
+    "carrier_commit": "8975a00c332a538ede028f76d49dff30e349c8bd",
+    "carrier_tar_sha256": "f599ba960b548a883f2796338846fe352104cadbffd05ca8600961bef5f7974d",
+    "dump_path": "architecture/standalone-dumps/labs__p-a3.json",
+    "dump_path_bound": true,
+    "dump_sha256": "5ea489658ae851c376e21dd17880f479e090624a2f5b241156370521318de25b",
+    "extract_path": "/tmp/cr",
+    "manifest_sha256": "3be4cbbd9ca5302307c20f87f7024bcb0652ed2871e2d8bd169870c8181bbaa4",
+    "platform": "x86_64-unknown-linux-gnu",
+    "receipt_path": "architecture/standalone-dumps/RECEIPT-8975a00c.tsv",
+    "receipt_sha256": "fe9d7d8e34ad7dba0e05f5a979e83c58bb21c34b37a083d2293391f90cfeedb3",
+    "scope": "declared target kind/name list equals the dump target list; path, sources, exclude, resources and dependency semantics are NOT verified; members are declared candidates only",
+    "swift_version": "5.10.1"
+   },
+   "id": "p-a3",
+   "manifest_sha256": "3be4cbbd9ca5302307c20f87f7024bcb0652ed2871e2d8bd169870c8181bbaa4",
+   "nested_packages": [],
+   "package_path": "Packages/gorav/Tests/labs/p-a3",
+   "root_owned_files": [],
+   "status": "DUMP_TARGET_LIST_MATCH",
+   "unmapped_files": []
+  },
+  {
+   "configuration": "swiftpm:path-dependency",
+   "coverage": {
+    "receipt": null,
+    "state": "NOT_RUN"
+   },
+   "declared_source_candidates": [
+    {
+     "path": "Packages/gorav/Tests/labs/p-a3-r1/Sources/SubtitleLayoutStrict/StrictSubtitleLayout.swift",
+     "sha256": "f9fc31132061104a5ae5f0bd134a304cd5eba3e6f5638fb04066f00155a36abf",
+     "target": "p-a3-r1:SubtitleLayoutStrict"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a3-r1/Tests/SubtitleLayoutStrictTests/FixtureLoading.swift",
+     "sha256": "1f49f69ea9cf2072da27458ed249d52ced7eb5a4e7d61fe545e1cb8d559217d2",
+     "target": "p-a3-r1:SubtitleLayoutStrictTests"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a3-r1/Tests/SubtitleLayoutStrictTests/StrictSubtitleLayoutTests.swift",
+     "sha256": "9a981319a33303c5152d6ab31b3a65ebcf76b43e05e7b4eea3ec3dce4d221bda",
+     "target": "p-a3-r1:SubtitleLayoutStrictTests"
+    }
+   ],
+   "declared_targets": [
+    "p-a3-r1:SubtitleLayoutStrict",
+    "p-a3-r1:SubtitleLayoutStrictTests"
+   ],
+   "evidence": {
+    "carrier_commit": "8975a00c332a538ede028f76d49dff30e349c8bd",
+    "carrier_tar_sha256": "f599ba960b548a883f2796338846fe352104cadbffd05ca8600961bef5f7974d",
+    "dump_path": "architecture/standalone-dumps/labs__p-a3-r1.json",
+    "dump_path_bound": true,
+    "dump_sha256": "d362db3abd70c4730f994dc3943fbf85a78181b35661223d7956f792111a25ad",
+    "extract_path": "/tmp/cr",
+    "manifest_sha256": "a70d3d444d809b3af51387479e4bede355aacb314c281023c1f1c496027feb38",
+    "platform": "x86_64-unknown-linux-gnu",
+    "receipt_path": "architecture/standalone-dumps/RECEIPT-8975a00c.tsv",
+    "receipt_sha256": "fe9d7d8e34ad7dba0e05f5a979e83c58bb21c34b37a083d2293391f90cfeedb3",
+    "scope": "declared target kind/name list equals the dump target list; path, sources, exclude, resources and dependency semantics are NOT verified; members are declared candidates only",
+    "swift_version": "5.10.1"
+   },
+   "id": "p-a3-r1",
+   "manifest_sha256": "a70d3d444d809b3af51387479e4bede355aacb314c281023c1f1c496027feb38",
+   "nested_packages": [
+    "p-a3-r1--vendor-P-A3-SubtitleLayout"
+   ],
+   "package_path": "Packages/gorav/Tests/labs/p-a3-r1",
+   "root_owned_files": [],
+   "status": "DUMP_TARGET_LIST_MATCH",
+   "unmapped_files": []
+  },
+  {
+   "configuration": "swiftpm:unverified",
+   "coverage": {
+    "receipt": null,
+    "state": "NOT_RUN"
+   },
+   "declared_source_candidates": [
+    {
+     "path": "Packages/gorav/Tests/labs/p-a3-r1/Vendor/P-A3-SubtitleLayout/Sources/SubtitleLayout/ASSParser.swift",
+     "sha256": "3d9e65f3303fe34f3a82bfe18d2ab5179a648d3f41035bc5e453cabea0687e5f",
+     "target": "p-a3-r1--vendor-P-A3-SubtitleLayout:SubtitleLayout"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a3-r1/Vendor/P-A3-SubtitleLayout/Sources/SubtitleLayout/Anchors.swift",
+     "sha256": "cee1859520ca0e457a2471ec467e05592650953e7c3b0b7d9b2fac23717235cb",
+     "target": "p-a3-r1--vendor-P-A3-SubtitleLayout:SubtitleLayout"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a3-r1/Vendor/P-A3-SubtitleLayout/Sources/SubtitleLayout/Core.swift",
+     "sha256": "80adb556df6c78972e8f1d4c93dffa3313062a3647cdb52e1da0eee36e5bc5a2",
+     "target": "p-a3-r1--vendor-P-A3-SubtitleLayout:SubtitleLayout"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a3-r1/Vendor/P-A3-SubtitleLayout/Sources/SubtitleLayout/FixedCellSubtitleLayout.swift",
+     "sha256": "26412be36040fd6a902d9cd424529abb8309b8cc03703515c59fbd9165943945",
+     "target": "p-a3-r1--vendor-P-A3-SubtitleLayout:SubtitleLayout"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a3-r1/Vendor/P-A3-SubtitleLayout/Sources/SubtitleLayout/SRTParser.swift",
+     "sha256": "fe9e15a53f59c4d8302ed1d73ec3e968c19c50a192afd39ac544d4472b6c4cd2",
+     "target": "p-a3-r1--vendor-P-A3-SubtitleLayout:SubtitleLayout"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a3-r1/Vendor/P-A3-SubtitleLayout/Tests/SubtitleLayoutTests/FixtureLoading.swift",
+     "sha256": "1f49f69ea9cf2072da27458ed249d52ced7eb5a4e7d61fe545e1cb8d559217d2",
+     "target": "p-a3-r1--vendor-P-A3-SubtitleLayout:SubtitleLayoutTests"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a3-r1/Vendor/P-A3-SubtitleLayout/Tests/SubtitleLayoutTests/SubtitleLayoutTests.swift",
+     "sha256": "e255dd44225fe380e1ba37339907ca4983c8d3bb18ef862c1e424d95174d4d12",
+     "target": "p-a3-r1--vendor-P-A3-SubtitleLayout:SubtitleLayoutTests"
+    }
+   ],
+   "declared_targets": [
+    "p-a3-r1--vendor-P-A3-SubtitleLayout:SubtitleLayout",
+    "p-a3-r1--vendor-P-A3-SubtitleLayout:SubtitleLayoutTests"
+   ],
+   "evidence": {
+    "carrier_commit": "8975a00c332a538ede028f76d49dff30e349c8bd",
+    "carrier_tar_sha256": "f599ba960b548a883f2796338846fe352104cadbffd05ca8600961bef5f7974d",
+    "dump_path": "architecture/standalone-dumps/labs__p-a3-r1__Vendor__P-A3-SubtitleLayout.json",
+    "dump_path_bound": true,
+    "dump_sha256": "7c66effb0184e946d9baf534b055550a7b7a96c948587eb5633fdda1bfdcae33",
+    "extract_path": "/tmp/cr",
+    "manifest_sha256": "3be4cbbd9ca5302307c20f87f7024bcb0652ed2871e2d8bd169870c8181bbaa4",
+    "platform": "x86_64-unknown-linux-gnu",
+    "receipt_path": "architecture/standalone-dumps/RECEIPT-8975a00c.tsv",
+    "receipt_sha256": "fe9d7d8e34ad7dba0e05f5a979e83c58bb21c34b37a083d2293391f90cfeedb3",
+    "scope": "declared target kind/name list equals the dump target list; path, sources, exclude, resources and dependency semantics are NOT verified; members are declared candidates only",
+    "swift_version": "5.10.1"
+   },
+   "id": "p-a3-r1--vendor-P-A3-SubtitleLayout",
+   "manifest_sha256": "3be4cbbd9ca5302307c20f87f7024bcb0652ed2871e2d8bd169870c8181bbaa4",
+   "nested_in": "p-a3-r1",
+   "nested_packages": [],
+   "package_path": "Packages/gorav/Tests/labs/p-a3-r1/Vendor/P-A3-SubtitleLayout",
+   "root_owned_files": [],
+   "status": "DUMP_TARGET_LIST_MATCH",
+   "unmapped_files": []
+  },
+  {
+   "configuration": "swiftpm:unverified",
+   "coverage": {
+    "receipt": null,
+    "state": "NOT_RUN"
+   },
+   "declared_source_candidates": [
+    {
+     "path": "Packages/gorav/Tests/labs/p-a4/Sources/BridgeTimeMath/TimeMath.swift",
+     "sha256": "96612120750236446a0d0ad9728ba165a489aa204098672b892a690f88c4d927",
+     "target": "p-a4:BridgeTimeMath"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a4/Tests/BridgeTimeMathTests/TimeMathTests.swift",
+     "sha256": "9e16efbad6eb584d879c5ac06e5fbd5889000685a8a27450ca7d60fd7c3203f4",
+     "target": "p-a4:BridgeTimeMathTests"
+    }
+   ],
+   "declared_targets": [
+    "p-a4:BridgeTimeMath",
+    "p-a4:BridgeTimeMathTests"
+   ],
+   "evidence": {
+    "carrier_commit": "8975a00c332a538ede028f76d49dff30e349c8bd",
+    "carrier_tar_sha256": "f599ba960b548a883f2796338846fe352104cadbffd05ca8600961bef5f7974d",
+    "dump_path": "architecture/standalone-dumps/labs__p-a4.json",
+    "dump_path_bound": true,
+    "dump_sha256": "59163107c9f6ec1a105bf4920152d6b53834c9b691e161216b5df1e0c8b937d8",
+    "extract_path": "/tmp/cr",
+    "manifest_sha256": "8e4f68b9eda4f455b9ae8b5de9dc77d2a33b18c54acf4d2007d3b3cf13124ea3",
+    "platform": "x86_64-unknown-linux-gnu",
+    "receipt_path": "architecture/standalone-dumps/RECEIPT-8975a00c.tsv",
+    "receipt_sha256": "fe9d7d8e34ad7dba0e05f5a979e83c58bb21c34b37a083d2293391f90cfeedb3",
+    "scope": "declared target kind/name list equals the dump target list; path, sources, exclude, resources and dependency semantics are NOT verified; members are declared candidates only",
+    "swift_version": "5.10.1"
+   },
+   "id": "p-a4",
+   "manifest_sha256": "8e4f68b9eda4f455b9ae8b5de9dc77d2a33b18c54acf4d2007d3b3cf13124ea3",
+   "nested_packages": [],
+   "package_path": "Packages/gorav/Tests/labs/p-a4",
+   "root_owned_files": [],
+   "status": "DUMP_TARGET_LIST_MATCH",
+   "unmapped_files": []
+  },
+  {
+   "configuration": "swiftpm:unverified",
+   "coverage": {
+    "receipt": null,
+    "state": "NOT_RUN"
+   },
+   "declared_source_candidates": [
+    {
+     "path": "Packages/gorav/Tests/labs/p-a5-core/Sources/BridgeDemux/Cursor.swift",
+     "sha256": "38b0b9aa8aed7b3e2360c07308b9545ead177a5b09d057863eb5864ac0cab592",
+     "target": "p-a5-core:BridgeDemux"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a5-core/Sources/BridgeDemux/Demuxer.swift",
+     "sha256": "85d6627e11e2194615c1e6990dc14d2359f7b30f65e441237a33cfe66cfb33c2",
+     "target": "p-a5-core:BridgeDemux"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a5-core/Sources/BridgeDemux/MKVDemuxer.swift",
+     "sha256": "0d55b5d05fc2fe7e4082d2e2237a193ea7806469769de563585e3a7a82546f9a",
+     "target": "p-a5-core:BridgeDemux"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a5-core/Sources/BridgeDemux/MP4Demuxer.swift",
+     "sha256": "36b8f9882b9f3552e00816952281b5fcfc4c64407089891ea468220a905f2927",
+     "target": "p-a5-core:BridgeDemux"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a5-core/Sources/BridgeDemux/Types.swift",
+     "sha256": "8dabb07f279e0e29a16bf780ec1bc272f9df092340788c8a95d9eccdd779bbf6",
+     "target": "p-a5-core:BridgeDemux"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a5-core/Sources/BridgeVTDecode/FrameDecoder.swift",
+     "sha256": "b6d8508f48fd69290a237632d2fc3aca881809670a8def3a69da5f34b9c05412",
+     "target": "p-a5-core:BridgeVTDecode"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a5-core/Sources/BridgeVTDecode/PixelDigest.swift",
+     "sha256": "c2f690e0694bfdf44631de1bfcb88dfc6de4d23699ff2b4fa8ba0523791afef9",
+     "target": "p-a5-core:BridgeVTDecode"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a5-core/Sources/BridgeVTDecode/SoftwareStubDecoder.swift",
+     "sha256": "ce9cecd1da9cb5fd759b10a0b4b41d7befd1a4b18f90511bd826060e459cc7f2",
+     "target": "p-a5-core:BridgeVTDecode"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a5-core/Tests/BridgeVTDecodeTests/VTDecodeTests.swift",
+     "sha256": "d2962adc2997a4ce312c12fbe76d4d41eecbf1c55b03dfaf146ce3f07aee4e54",
+     "target": "p-a5-core:BridgeVTDecodeTests"
+    }
+   ],
+   "declared_targets": [
+    "p-a5-core:BridgeDemux",
+    "p-a5-core:BridgeVTDecode",
+    "p-a5-core:BridgeVTDecodeTests"
+   ],
+   "evidence": {
+    "carrier_commit": "8975a00c332a538ede028f76d49dff30e349c8bd",
+    "carrier_tar_sha256": "f599ba960b548a883f2796338846fe352104cadbffd05ca8600961bef5f7974d",
+    "dump_path": "architecture/standalone-dumps/labs__p-a5-core.json",
+    "dump_path_bound": true,
+    "dump_sha256": "bdcd02aa05339e831114a5aa8dcf26b18ce9d9175fed231a4eda0059ee6c2acc",
+    "extract_path": "/tmp/cr",
+    "manifest_sha256": "4afe2a95fad69f41a60a1b1cb959a16c423929dc983c75e5d1b8dee565bea124",
+    "platform": "x86_64-unknown-linux-gnu",
+    "receipt_path": "architecture/standalone-dumps/RECEIPT-8975a00c.tsv",
+    "receipt_sha256": "fe9d7d8e34ad7dba0e05f5a979e83c58bb21c34b37a083d2293391f90cfeedb3",
+    "scope": "declared target kind/name list equals the dump target list; path, sources, exclude, resources and dependency semantics are NOT verified; members are declared candidates only",
+    "swift_version": "5.10.1"
+   },
+   "id": "p-a5-core",
+   "manifest_sha256": "4afe2a95fad69f41a60a1b1cb959a16c423929dc983c75e5d1b8dee565bea124",
+   "nested_packages": [],
+   "package_path": "Packages/gorav/Tests/labs/p-a5-core",
+   "root_owned_files": [],
+   "status": "DUMP_TARGET_LIST_MATCH",
+   "unmapped_files": []
+  },
+  {
+   "configuration": "swiftpm:unverified",
+   "coverage": {
+    "receipt": null,
+    "state": "NOT_RUN"
+   },
+   "declared_source_candidates": [
+    {
+     "path": "Packages/gorav/Tests/labs/p-a6-r1/Sources/BridgeDemux/Cursor.swift",
+     "sha256": "38b0b9aa8aed7b3e2360c07308b9545ead177a5b09d057863eb5864ac0cab592",
+     "target": "p-a6-r1:BridgeDemux"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a6-r1/Sources/BridgeDemux/Demuxer.swift",
+     "sha256": "85d6627e11e2194615c1e6990dc14d2359f7b30f65e441237a33cfe66cfb33c2",
+     "target": "p-a6-r1:BridgeDemux"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a6-r1/Sources/BridgeDemux/HEVCReorder.swift",
+     "sha256": "35b0e335205409547450a7d185bc0bef5a5dca2d07387421f2e4f84cd69c7db8",
+     "target": "p-a6-r1:BridgeDemux"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a6-r1/Sources/BridgeDemux/MKVDemuxer.swift",
+     "sha256": "9fd7fc7eeb7051203e7ae8af14ac048a1d4b26b82780529c56ef19d7bd433cb4",
+     "target": "p-a6-r1:BridgeDemux"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a6-r1/Sources/BridgeDemux/MP4Demuxer.swift",
+     "sha256": "36b8f9882b9f3552e00816952281b5fcfc4c64407089891ea468220a905f2927",
+     "target": "p-a6-r1:BridgeDemux"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a6-r1/Sources/BridgeDemux/Types.swift",
+     "sha256": "8dabb07f279e0e29a16bf780ec1bc272f9df092340788c8a95d9eccdd779bbf6",
+     "target": "p-a6-r1:BridgeDemux"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a6-r1/Sources/BridgeDemuxProbe/main.swift",
+     "sha256": "23f7f3d43dba51844de7e172985f876dac59e6e9a9d70e0658392853ed310b51",
+     "target": "p-a6-r1:BridgeDemuxProbe"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a6-r1/Tests/BridgeDemuxTests/A6OracleTests.swift",
+     "sha256": "2680d14ca398a0fa4a8f94e5b5cd44c9398d8b65b78772ebb338b16a5bf2e746",
+     "target": "p-a6-r1:BridgeDemuxTests"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a6-r1/Tests/BridgeDemuxTests/DemuxTests.swift",
+     "sha256": "e21e36d8de7076956bd2db79838f10d5c41444b5b82a437a92e6154ea46b4dee",
+     "target": "p-a6-r1:BridgeDemuxTests"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a6-r1/Tests/BridgeDemuxTests/HEVCReorderTests.swift",
+     "sha256": "1c37dbff304a91aa48030d637a0f8fa1fe5582eeec76e86f1d858a6bf8b6582b",
+     "target": "p-a6-r1:BridgeDemuxTests"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a6-r1/Tests/BridgeDemuxTests/MalformedSafetyTests.swift",
+     "sha256": "dd14811880da4656f84a029391d916fa9ceabc8741d58042af7e117a30f0ce24",
+     "target": "p-a6-r1:BridgeDemuxTests"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-a6-r1/Tests/BridgeDemuxTests/SHA256.swift",
+     "sha256": "b20d87293af19267b277e12aad1a5ba69f4818767e5c8b9743a057458be89673",
+     "target": "p-a6-r1:BridgeDemuxTests"
+    }
+   ],
+   "declared_targets": [
+    "p-a6-r1:BridgeDemux",
+    "p-a6-r1:BridgeDemuxProbe",
+    "p-a6-r1:BridgeDemuxTests"
+   ],
+   "evidence": {
+    "carrier_commit": "8975a00c332a538ede028f76d49dff30e349c8bd",
+    "carrier_tar_sha256": "f599ba960b548a883f2796338846fe352104cadbffd05ca8600961bef5f7974d",
+    "dump_path": "architecture/standalone-dumps/labs__p-a6-r1.json",
+    "dump_path_bound": true,
+    "dump_sha256": "58cec17678908f8e1f8c96b88552366257eb392e4c44dea80ed1d76584e47950",
+    "extract_path": "/tmp/cr",
+    "manifest_sha256": "de02e11be9b64ef966f3b17a66863e64dac89b9dc8f7724caee3047a777c01b6",
+    "platform": "x86_64-unknown-linux-gnu",
+    "receipt_path": "architecture/standalone-dumps/RECEIPT-8975a00c.tsv",
+    "receipt_sha256": "fe9d7d8e34ad7dba0e05f5a979e83c58bb21c34b37a083d2293391f90cfeedb3",
+    "scope": "declared target kind/name list equals the dump target list; path, sources, exclude, resources and dependency semantics are NOT verified; members are declared candidates only",
+    "swift_version": "5.10.1"
+   },
+   "id": "p-a6-r1",
+   "manifest_sha256": "de02e11be9b64ef966f3b17a66863e64dac89b9dc8f7724caee3047a777c01b6",
+   "nested_packages": [],
+   "package_path": "Packages/gorav/Tests/labs/p-a6-r1",
+   "root_owned_files": [],
+   "status": "DUMP_TARGET_LIST_MATCH",
+   "unmapped_files": []
+  },
+  {
+   "configuration": "swiftpm:unverified",
+   "coverage": {
+    "receipt": null,
+    "state": "NOT_RUN"
+   },
+   "declared_source_candidates": [
+    {
+     "path": "Packages/gorav/Tests/labs/p-b1-r10/Sources/MediaFacadeKit/Facade.swift",
+     "sha256": "6aea4430c2a7a087e7f5f5dc9d85e453d2a2d29cf72adc8382f856118a73fb91",
+     "target": "p-b1-r10:MediaFacadeKit"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-b1-r10/Sources/MediaFacadeKit/FakeEngine.swift",
+     "sha256": "284046d68cafbf065fb400fad237dc83ab0eb9bc846a0c273303bc35c912e99f",
+     "target": "p-b1-r10:MediaFacadeKit"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-b1-r10/Sources/MediaFacadeKit/MediaEngine.swift",
+     "sha256": "862eb8e47e2fc8d4bc734d66d0f2a08ba2d0242b16280a1f61034812626593ad",
+     "target": "p-b1-r10:MediaFacadeKit"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-b1-r10/Sources/MediaFacadeKit/MediaError.swift",
+     "sha256": "ded1448b766930515ec4d010e7ca8a86d24505fd10afe85a766c0b5af315ba6e",
+     "target": "p-b1-r10:MediaFacadeKit"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-b1-r10/Sources/MediaFacadeKit/MediaValue.swift",
+     "sha256": "dcbfa17ff1412f9f9e57d4cee0352fcecaf8050638ae31de0568a8a0b4c5dfbd",
+     "target": "p-b1-r10:MediaFacadeKit"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-b1-r10/Sources/MediaFacadeKit/RowTable.swift",
+     "sha256": "d87e3593cd4d98527d26639e64d2d283377ef32d5f9d680d0f10f7341260bdd5",
+     "target": "p-b1-r10:MediaFacadeKit"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-b1-r10/Tests/MediaFacadeKitTests/E1RowTests.swift",
+     "sha256": "0f5bf8eb612f1790c6c17c331415ba434a560e67c3f96cf59f941ee2ffff5e58",
+     "target": "p-b1-r10:MediaFacadeKitTests"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-b1-r10/Tests/MediaFacadeKitTests/E2RowTests.swift",
+     "sha256": "7352bec4026b3b25b70b4a493f2142a003a95d58a033cfda523556b6e050217d",
+     "target": "p-b1-r10:MediaFacadeKitTests"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-b1-r10/Tests/MediaFacadeKitTests/FacadeContractTests.swift",
+     "sha256": "e2daa3c0b1b02d8874bee0911bdacf2ff5c89bb0f8a7b0ec6aedd1180d55990b",
+     "target": "p-b1-r10:MediaFacadeKitTests"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-b1-r10/Tests/MediaFacadeKitTests/FacadeR1Tests.swift",
+     "sha256": "c97be391682f9355cd5ceab07cd0836deb72f79c76e8deaeaf0c44038394e1d2",
+     "target": "p-b1-r10:MediaFacadeKitTests"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-b1-r10/Tests/MediaFacadeKitTests/RowTableTests.swift",
+     "sha256": "762b5626593cefff1bf568996720c774123b853edc5f56684ad05be5fe097739",
+     "target": "p-b1-r10:MediaFacadeKitTests"
+    }
+   ],
+   "declared_targets": [
+    "p-b1-r10:MediaFacadeKit",
+    "p-b1-r10:MediaFacadeKitTests"
+   ],
+   "evidence": {
+    "carrier_commit": "8975a00c332a538ede028f76d49dff30e349c8bd",
+    "carrier_tar_sha256": "f599ba960b548a883f2796338846fe352104cadbffd05ca8600961bef5f7974d",
+    "dump_path": "architecture/standalone-dumps/labs__p-b1-r10.json",
+    "dump_path_bound": true,
+    "dump_sha256": "3072a89e6dd3a2c3c52df52a757b57a5aac716fb19b21f6106c56b7921df6ef6",
+    "extract_path": "/tmp/cr",
+    "manifest_sha256": "da9ebf68b90e318b2d9910274bd8bd9110323a8f76bf02974c1fc59da4f40ed2",
+    "platform": "x86_64-unknown-linux-gnu",
+    "receipt_path": "architecture/standalone-dumps/RECEIPT-8975a00c.tsv",
+    "receipt_sha256": "fe9d7d8e34ad7dba0e05f5a979e83c58bb21c34b37a083d2293391f90cfeedb3",
+    "scope": "declared target kind/name list equals the dump target list; path, sources, exclude, resources and dependency semantics are NOT verified; members are declared candidates only",
+    "swift_version": "5.10.1"
+   },
+   "id": "p-b1-r10",
+   "manifest_sha256": "da9ebf68b90e318b2d9910274bd8bd9110323a8f76bf02974c1fc59da4f40ed2",
+   "nested_packages": [],
+   "package_path": "Packages/gorav/Tests/labs/p-b1-r10",
+   "root_owned_files": [],
+   "status": "DUMP_TARGET_LIST_MATCH",
+   "unmapped_files": []
+  },
+  {
+   "configuration": "swiftpm:unverified",
+   "coverage": {
+    "receipt": null,
+    "state": "NOT_RUN"
+   },
+   "declared_source_candidates": [
+    {
+     "path": "Packages/gorav/Tests/labs/p-b2/Sources/ParityCore/ParityError.swift",
+     "sha256": "0b0602ef4757dceec6c73ff79c079b7ac40dde4fa65d38c86ca582710fe3770c",
+     "target": "p-b2:ParityCore"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-b2/Sources/ParityCore/ParityRunner.swift",
+     "sha256": "186d0386f982f873696151eb62fc7a4cdf93c74d96c81fd894a78cbca062cb7c",
+     "target": "p-b2:ParityCore"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-b2/Sources/ParityCore/ParityStatus.swift",
+     "sha256": "7c38ec137679b5e886490027e38d706b98bafef4b832c4aa5eaebfb1e5a5f7be",
+     "target": "p-b2:ParityCore"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-b2/Sources/ParityCore/PlaybackProbe.swift",
+     "sha256": "6d318d0b3ef98908d4bfa0443367ded07c36be667664bde0715cc63719b56c4a",
+     "target": "p-b2:ParityCore"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-b2/Sources/ParityCore/ProbeBackend.swift",
+     "sha256": "bd9b27908c445898800abef488cd190cc56660e9673639adf6bf3eccfc795b91",
+     "target": "p-b2:ParityCore"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-b2/Sources/ParityCore/StubProbeBackend.swift",
+     "sha256": "439e9ea27ff70526feec01eca935aecc702e32bd0c0e951001f24a104708cb7c",
+     "target": "p-b2:ParityCore"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-b2/Sources/ParityCore/TSVEscape.swift",
+     "sha256": "f13bd65e0fdfbd6e313e7679b6012d058e4a5364a48939bc201188f7997a9ce6",
+     "target": "p-b2:ParityCore"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-b2/Sources/ParityCore/TSVParityRunner.swift",
+     "sha256": "29cccf5f687c545082cb9b16036694a93ca4d337f21011cac884b97fc1e06924",
+     "target": "p-b2:ParityCore"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-b2/Sources/ParityRunnerCLI/main.swift",
+     "sha256": "0e10f0897932b02f7717ab9233c89ff0d462944ff53b481c261cf874f88f44a6",
+     "target": "p-b2:ParityRunnerCLI"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-b2/Tests/ParityCoreTests/ParityRunnerTests.swift",
+     "sha256": "b1fba4db9b602395b9363f54507a74c9441fcc93773dec2c42cdcc6863609c8c",
+     "target": "p-b2:ParityCoreTests"
+    }
+   ],
+   "declared_targets": [
+    "p-b2:ParityCore",
+    "p-b2:ParityRunnerCLI",
+    "p-b2:ParityCoreTests"
+   ],
+   "evidence": {
+    "carrier_commit": "8975a00c332a538ede028f76d49dff30e349c8bd",
+    "carrier_tar_sha256": "f599ba960b548a883f2796338846fe352104cadbffd05ca8600961bef5f7974d",
+    "dump_path": "architecture/standalone-dumps/labs__p-b2.json",
+    "dump_path_bound": true,
+    "dump_sha256": "11f534a201847aea4a5e1c33a4680bd238343a924603236ff6d4fe6318ae5abc",
+    "extract_path": "/tmp/cr",
+    "manifest_sha256": "c3e7f834ec57758763032c7afe47a763d8c3ed5439e122bccc51d92537173d1f",
+    "platform": "x86_64-unknown-linux-gnu",
+    "receipt_path": "architecture/standalone-dumps/RECEIPT-8975a00c.tsv",
+    "receipt_sha256": "fe9d7d8e34ad7dba0e05f5a979e83c58bb21c34b37a083d2293391f90cfeedb3",
+    "scope": "declared target kind/name list equals the dump target list; path, sources, exclude, resources and dependency semantics are NOT verified; members are declared candidates only",
+    "swift_version": "5.10.1"
+   },
+   "id": "p-b2",
+   "manifest_sha256": "c3e7f834ec57758763032c7afe47a763d8c3ed5439e122bccc51d92537173d1f",
+   "nested_packages": [],
+   "package_path": "Packages/gorav/Tests/labs/p-b2",
+   "root_owned_files": [],
+   "status": "DUMP_TARGET_LIST_MATCH",
+   "unmapped_files": []
+  },
+  {
+   "configuration": "swiftpm:unverified",
+   "coverage": {
+    "receipt": null,
+    "state": "NOT_RUN"
+   },
+   "declared_source_candidates": [
+    {
+     "path": "Packages/gorav/Tests/labs/p-b3/Sources/HDRReference/HDRReference.swift",
+     "sha256": "1b0a992378242d24f5d7cd67c33b5369feac5cc0630a11320345b8a283aadb5b",
+     "target": "p-b3:HDRReference"
+    },
+    {
+     "path": "Packages/gorav/Tests/labs/p-b3/Tests/HDRReferenceTests/HDRReferenceTests.swift",
+     "sha256": "5f0a496fbb0e1baa3d8ac6bec33d6848d42b2567f6c629829d6f91f823aebc30",
+     "target": "p-b3:HDRReferenceTests"
+    }
+   ],
+   "declared_targets": [
+    "p-b3:HDRReference",
+    "p-b3:HDRReferenceTests"
+   ],
+   "evidence": {
+    "carrier_commit": "8975a00c332a538ede028f76d49dff30e349c8bd",
+    "carrier_tar_sha256": "f599ba960b548a883f2796338846fe352104cadbffd05ca8600961bef5f7974d",
+    "dump_path": "architecture/standalone-dumps/labs__p-b3.json",
+    "dump_path_bound": true,
+    "dump_sha256": "15b82948d053179161a35b6ce5350df2e1e305adc8e984b47cafce0f29a17d76",
+    "extract_path": "/tmp/cr",
+    "manifest_sha256": "fe34a1478127628b3b277e60a85bc11214352e5df409ccac870edbf9e1670a26",
+    "platform": "x86_64-unknown-linux-gnu",
+    "receipt_path": "architecture/standalone-dumps/RECEIPT-8975a00c.tsv",
+    "receipt_sha256": "fe9d7d8e34ad7dba0e05f5a979e83c58bb21c34b37a083d2293391f90cfeedb3",
+    "scope": "declared target kind/name list equals the dump target list; path, sources, exclude, resources and dependency semantics are NOT verified; members are declared candidates only",
+    "swift_version": "5.10.1"
+   },
+   "id": "p-b3",
+   "manifest_sha256": "fe34a1478127628b3b277e60a85bc11214352e5df409ccac870edbf9e1670a26",
+   "nested_packages": [],
+   "package_path": "Packages/gorav/Tests/labs/p-b3",
+   "root_owned_files": [],
+   "status": "DUMP_TARGET_LIST_MATCH",
+   "unmapped_files": [
+    {
+     "path": "Packages/gorav/Tests/labs/p-b3/Shaders/tone_map.metal",
+     "reason": "not under any declared target directory of this package manifest",
+     "sha256": "1af6a78530283f14d7b4286308a37bc1de544f8760c6345738613ef71109f68c"
+    }
+   ]
+  }
+ ],
+ "schema": 1,
+ "standalone": [
+  {
+   "command_evidence_path": "Packages/gorav/Sources/dovi-selftest/swift/main.swift",
+   "coverage": {
+    "receipt": null,
+    "state": "NOT_RUN"
+   },
+   "excluded_by": {
+    "directive": "exclude: [\"swift\"]",
+    "manifest": "Packages/gorav/Package.swift",
+    "manifest_sha256": "5e9f327c2b8265aaa86aece3ccf602144b1b3e45d104d5498d253321a9e16e82"
+   },
+   "id": "dovi-selftest-swift",
+   "platform": "linux",
+   "reason": "root gorav target dovi-selftest (C executable) excludes the swift dir; header describes a Linux Swift 6.0.3 live run against GorAVDVRPU, no runner or build command in tree; not added to the C target",
+   "source_files": [
+    {
+     "path": "Packages/gorav/Sources/dovi-selftest/swift/main.swift",
+     "sha256": "a69a219006b56cf87f2b3e856b32521131bec0c204e5aba7da39c2a4a7c94d13"
+    }
+   ],
+   "status": "EXCLUDED_SOURCE"
+  },
+  {
+   "coverage": {
+    "receipt": null,
+    "state": "NOT_RUN"
+   },
+   "id": "l3-convert-matrix-tests",
+   "platform": "unknown",
+   "reason": "golden checker, one program of 3 files; standalone runner (not a SwiftPM target); reference lane is a MODEL of the pinned converter, not the product; provider lane NOT_RUN without L3_PROVIDER and pinned adapter/CFFmpeg flags; golden matrix kits/l3-matrix/matrix.json is not in this tree so the runner exits NOT_RUN (2); COMMAND UNVERIFIED (never compiled); compile and run NOT_RUN",
+   "runner_path": "Packages/gorav/Sources/l3-convert-matrix-tests/run-standalone.sh",
+   "runner_root": "Packages/gorav",
+   "runner_sha256": "7fbebcab1d0926e128a84af1e138b43c01e96a18d16eb4cb7c015d4de279124c",
+   "runner_sources": [
+    "Packages/gorav/Sources/l3-convert-matrix-tests/ProviderRunner.swift",
+    "Packages/gorav/Sources/l3-convert-matrix-tests/ReferenceConverter.swift",
+    "Packages/gorav/Sources/l3-convert-matrix-tests/main.swift"
+   ],
+   "source_files": [
+    {
+     "path": "Packages/gorav/Sources/l3-convert-matrix-tests/main.swift",
+     "sha256": "cc885d3df1de20c639394d0384a44f241cae15da676f945da0438a226967a914"
+    },
+    {
+     "path": "Packages/gorav/Sources/l3-convert-matrix-tests/ProviderRunner.swift",
+     "sha256": "32337c216d41b3170b4b81a970334657b83292f95eecfbd565ed3b1122742509"
+    },
+    {
+     "path": "Packages/gorav/Sources/l3-convert-matrix-tests/ReferenceConverter.swift",
+     "sha256": "80cceaaddd838217973ddfebe35a5abc00d28d00e0f81be4eb2c51f68c5088ba"
+    }
+   ],
+   "status": "RUNNER_VERIFIED"
+  },
+  {
+   "compiled_with": [
+    {
+     "path": "Packages/gorav/Sources/GorAVMetalPresenter/core/RendererTargetSize.swift",
+     "sha256": "9f34008e2616f98d25caaa6e4a10011e8ad905f5d3f7ba5b9f917b2d89810096"
+    }
+   ],
+   "coverage": {
+    "receipt": null,
+    "state": "NOT_RUN"
+   },
+   "id": "renderer-target-size",
+   "platform": "portable",
+   "reason": "runner source list matches the declared sources and every path resolves; compile and run NOT_RUN",
+   "runner_path": "Packages/gorav/Tests/RendererTargetSize/run-portable.sh",
+   "runner_root": "Packages/gorav",
+   "runner_sha256": "35b8ba6f6619be13f9cddd865b7719a8e844f67577d50f8d3bc98512477da2e5",
+   "runner_sources": [
+    "Packages/gorav/Sources/GorAVMetalPresenter/core/RendererTargetSize.swift",
+    "Packages/gorav/Tests/RendererTargetSize/main.swift"
+   ],
+   "source_files": [
+    {
+     "path": "Packages/gorav/Tests/RendererTargetSize/main.swift",
+     "sha256": "12d1c936629faf8f3ba29c9bd096f62f20582007f41f2657eb1a0dae9284d878"
+    }
+   ],
+   "status": "RUNNER_VERIFIED"
+  },
+  {
+   "compiled_with": [
+    {
+     "path": "Packages/gorav/Sources/GorAVPlaybackCore/PlaybackCore.swift",
+     "sha256": "11f2eacfa6ecc8100f7feca3167f1e685d1271cb1af4da7908d10d2cc911c722"
+    }
+   ],
+   "coverage": {
+    "receipt": null,
+    "state": "NOT_RUN"
+   },
+   "id": "clock-parity",
+   "platform": "portable",
+   "reason": "runner builds the existing GorAVPlaybackCore library target (which contains the clock source PlaybackCore.swift) and links a staged copy of the test with one added import line; every path resolves; COMMAND UNVERIFIED (never compiled); the 24 decision + 5 anchor schema-1 corpus fixture is NOT in this tree, so the runner exits NOT_RUN (2) without it; compile and run NOT_RUN",
+   "runner_path": "Packages/gorav/Tests/parity/run-portable.sh",
+   "runner_root": "Packages/gorav",
+   "runner_sha256": "d86a3bc52b9de15dab8a66bf992511b828dd7a2311356017f05a0a2ecd857acd",
+   "runner_sources": [
+    "Packages/gorav/Sources/GorAVPlaybackCore/PlaybackCore.swift",
+    "Packages/gorav/Tests/parity/ClockParity.swift"
+   ],
+   "source_files": [
+    {
+     "path": "Packages/gorav/Tests/parity/ClockParity.swift",
+     "sha256": "9b2c293f362da7ab875084b3d3e026965e07f2ccdc040dfb52ef39c57068b981"
+    }
+   ],
+   "status": "RUNNER_VERIFIED"
+  },
+  {
+   "coverage": {
+    "receipt": null,
+    "state": "NOT_RUN"
+   },
+   "id": "embedding-geometry",
+   "platform": "macos",
+   "reason": "macOS-only runner builds the existing GorAVMetalPresenter library target and links a staged copy of the test with one added import line against the real public MetalPresenterView (no mock NSView); COMMAND UNVERIFIED (never compiled or run); off macOS it exits SKIP/NOT_RUN (2); compile and run NOT_RUN, never run on a Mac here",
+   "runner_path": "Packages/gorav/Tests/presenter/run-macos.sh",
+   "runner_root": "Packages/gorav",
+   "runner_sha256": "5c7a6153d5f111fd81fbb2bbb3807ff48f5c58ea18e39ebf0be54ad1b19dfc7c",
+   "runner_sources": [
+    "Packages/gorav/Tests/presenter/EmbeddingGeometryTests.swift"
+   ],
+   "source_files": [
+    {
+     "path": "Packages/gorav/Tests/presenter/EmbeddingGeometryTests.swift",
+     "sha256": "9a36012cc024b3961ff22d55aa96dfa543cdb97c80cc1d12a918afe72755d56c"
+    }
+   ],
+   "status": "RUNNER_VERIFIED"
+  },
+  {
+   "compiled_with": [
+    {
+     "path": "Sources/gor/Playback/Gorav.swift",
+     "sha256": "10a8761585186c8f76685d3ce449323f5517528f2da9a51c96f68c9eed5ea763"
+    }
+   ],
+   "coverage": {
+    "receipt": null,
+    "state": "NOT_RUN"
+   },
+   "id": "host-window-checks",
+   "platform": "unknown",
+   "reason": "run.sh reads its source list from the emitted standalone-sources.sh, so a station move updates this record once; GorAVHostMotion and GorAVHostWindow moved from Engine/ into Playback/Gorav.swift in d1a4345f4b and this record follows; compile and run NOT_RUN",
+   "runner_path": "devtools/host-window-checks/run.sh",
+   "runner_root": ".",
+   "runner_sha256": "edbbd24181ce215a4b98b56c9eec97f19a171b8c3df0701ab906ce26fb6d5df3",
+   "runner_sources": [
+    "Sources/gor/Playback/Gorav.swift",
+    "devtools/host-window-checks/main.swift"
+   ],
+   "source_files": [
+    {
+     "path": "devtools/host-window-checks/main.swift",
+     "sha256": "d15347420eccb60e816b8a6107cb612989847bb90b14afede003bb4358367490"
+    }
+   ],
+   "status": "RUNNER_VERIFIED"
+  },
+  {
+   "compiled_with": [
+    {
+     "path": "Sources/gor/Playback/Engine.swift",
+     "sha256": "3fec529b1a82983b1d8599113be07a5caa98df5936edefd099f61a627ec3f1c8"
+    }
+   ],
+   "coverage": {
+    "receipt": null,
+    "state": "NOT_RUN"
+   },
+   "id": "g4-observation-tests",
+   "platform": "linux",
+   "reason": "run.sh reads its source list from the emitted standalone-sources.sh; EngineObservation.swift moved into Playback/Engine.swift in d1a4345f4b and this record follows; Foundation only, no cross-file types, statically checked; COMMAND UNVERIFIED (never compiled or run, swiftc absent); compile and run NOT_RUN",
+   "runner_path": "g4-observation-tests/run-standalone.sh",
+   "runner_root": ".",
+   "runner_sha256": "0fc1147ad64e8f7d070404b1564ea0df19c070f5e85dd8b0e94d001fcd6205db",
+   "runner_sources": [
+    "Sources/gor/Playback/Engine.swift",
+    "g4-observation-tests/main.swift"
+   ],
+   "source_files": [
+    {
+     "path": "g4-observation-tests/main.swift",
+     "sha256": "8b6e541adc4a0e0a6153d482c828172849dae204d6b0306256a63f51bec7fbc0"
+    }
+   ],
+   "status": "RUNNER_VERIFIED"
+  }
+ ]
+}

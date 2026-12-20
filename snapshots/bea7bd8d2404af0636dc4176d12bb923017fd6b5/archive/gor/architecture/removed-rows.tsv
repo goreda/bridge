@@ -1,0 +1,3 @@
+path	reason	date
+Tests/Export/headless_case_validate.py	moved to tools/ so a Tests/ directory with no suite runner stops counting as an unrun suite	2026-12-19
+Tests/SubtitleSelection/selection-rule-test.py	renamed to selection_rule_test.py by the desk's re-cut, bridge origin/main 903650a8; the bytes are identical (sha256 4887d151)	2026-12-19

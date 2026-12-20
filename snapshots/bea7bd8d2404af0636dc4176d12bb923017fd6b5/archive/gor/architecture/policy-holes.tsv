@@ -1,0 +1,151 @@
+path	responsibility	planned target	allowed-small reason	baseline id	vendor class	bulk_file_count	bulk_tree_sha256
+Packages/gorav/ci/l8-fixture-binding.json	gorav-vendored	-		gorav-stage1			
+Packages/gorav/ci/run-l8.py	gorav-vendored	-		gorav-stage1			
+Packages/gorav/codemagic.yaml	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/cue-batch-fixtures/expected/c01-boundary-overlap.json	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/cue-batch-fixtures/expected/c02-explicit-clears.json	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/cue-batch-fixtures/expected/c03-out-of-order-cues.json	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/cue-batch-fixtures/expected/c04-zero-duration.json	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/cue-batch-fixtures/expected/c05-unicode.json	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/cue-batch-fixtures/expected/c06-non-finite-clock.json	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/cue-batch-fixtures/expected/c07-ordering-10000.json	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/cue-batch-fixtures/expected/c08-stale-disappear.json	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/cue-batch-fixtures/expected/c09-generation-fencing.json	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/e1-corpus/e1-mkv-h264pq1080-ac3.mkv	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/e1-corpus/e1-mkv-h264u1080-ac3.mkv	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/e1-corpus/e1-mkv-h264u360-ac3.mkv	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/e1-corpus/e1-mkv-hevc10u1080-dts.mkv	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/e1-corpus/e1-mkv-hevc10u360-dts.mkv	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/e1-corpus/e1-mkv-hevc10x240m1080-dts.mkv	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/sidecar-fixtures/expected/t01-packet-canonical.json	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/timepos-vectors/vectors.json	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/vtt-fixtures/err-arrow-no-spaces.vtt	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/vtt-fixtures/err-empty.vtt	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/vtt-fixtures/err-end-before-start.vtt	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/vtt-fixtures/err-end-equals-start.vtt	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/vtt-fixtures/err-header-has-arrow.vtt	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/vtt-fixtures/err-id-has-arrow-no-timing.vtt	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/vtt-fixtures/err-minutes-60.vtt	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/vtt-fixtures/err-ms-two-digits.vtt	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/vtt-fixtures/err-no-signature.vtt	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/vtt-fixtures/err-note-with-arrow.vtt	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/vtt-fixtures/err-only-blank-lines.vtt	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/vtt-fixtures/err-region-after-cue.vtt	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/vtt-fixtures/err-region-bad-value.vtt	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/vtt-fixtures/err-region-no-id.vtt	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/vtt-fixtures/err-setting-bad-percent.vtt	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/vtt-fixtures/err-setting-case.vtt	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/vtt-fixtures/err-setting-duplicate.vtt	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/vtt-fixtures/err-setting-turkish-dotless.vtt	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/vtt-fixtures/err-signature-glued.vtt	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/vtt-fixtures/err-signature-lowercase.vtt	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/vtt-fixtures/err-srt-comma.vtt	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/vtt-fixtures/err-style-after-cue.vtt	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/vtt-fixtures/err-text-has-arrow.vtt	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/vtt-fixtures/err-truncated-after-id.vtt	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/vtt-fixtures/err-truncated-mid-timing.vtt	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/vtt-fixtures/err-truncated-no-text.vtt	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/vtt-fixtures/err-truncated-signature.vtt	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/vtt-fixtures/err-unknown-region.vtt	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/vtt-fixtures/err-unknown-setting.vtt	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/vtt-fixtures/expect.tsv	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/vtt-fixtures/gen.py	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/vtt-fixtures/negative-controls.sh	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/vtt-fixtures/ok-basic.vtt	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/vtt-fixtures/ok-crlf-bom.vtt	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/vtt-fixtures/ok-header-text-notes-style.vtt	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/vtt-fixtures/ok-note-lowercase-is-cue-id.vtt	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/vtt-fixtures/ok-overlap.vtt	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/vtt-fixtures/ok-settings-permutations.vtt	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/vtt-fixtures/ok-style-region-heads-exact.vtt	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/vtt-fixtures/ok-unicode-turkish.vtt	gorav-vendored	-		gorav-stage1			
+Packages/gorav/kits/vtt-fixtures/ok-whitespace-line-is-text.vtt	gorav-vendored	-		gorav-stage1			
+Packages/gorav/scripts/ci/e1-shell-colour.sh	gorav-vendored	-		gorav-stage1			
+Packages/gorav/scripts/ci/parity-negative.sh	gorav-vendored	-		gorav-stage1			
+Resources/fonts/sixa/ExposureVAR-Italic.ttf	ExposureVAR italic face, installed with the runtime font payload	-		D2		-	-
+Resources/provider/render-stack-v1.json	render stack provider descriptor, installed beside the payload	-		D2		-	-
+Sources/gor/App/ExportFrameChannelWiring.swift	Export subsystem ExportFrameChannelWiring responsibility in existing host composition	gor	Exact source responsibility inventory only; existing host target retained, no new module, compiler proof or baseline waiver.			-	-
+Sources/gor/App/OverlayTickGate.swift	Overlay sync idle tick gate (pure decision)	gor				-	-
+Sources/gor/App/PipWindowMenuGate.swift	PiP window menu gate	gor				-	-
+Sources/gor/Camera/BlinkEpisodes.swift	Camera station BlinkEpisodes; byte-preserved S3 relocation	GorPlatformMac	Existing Camera runtime/sensing/measurement responsibility; native74 regression preserved	196h-S3		-	-
+Sources/gor/Camera/EyeRectResolver.swift	accepted-unbuilt, architect 1820/2335: Per-eye picture rect resolver for the vr180-look film-frame message; pure, Foundation only	GorUI		M6		-	-
+Sources/gor/Camera/FaceHold.swift	accepted-unbuilt, architect 1820/2335: Hold the last good face pose while a hand box overlaps the face box; pure rule, Foundation only	GorUI		M6		-	-
+Sources/gor/Camera/HandDepthStyle.swift	accepted-unbuilt, architect 1820/2335: Per-bone width and alpha from joint depth, and a palm polygon, for the camera hand wireframe; pure geometry	GorUI		M6		-	-
+Sources/gor/Camera/HandInputChoice.swift	accepted-unbuilt, architect 1820/2335: Choose which buffer the hand request uses next, and format the two log lines; pure, Foundation only	GorUI		M6		-	-
+Sources/gor/Camera/MaskSmoother.swift	accepted-unbuilt, architect 1820/2335: Pure Float functions for background blur / studio light mask stability	GorUI		M6		-	-
+Sources/gor/Camera/MeshTriangles.swift	accepted-unbuilt, architect 1820/2335: Triangle faces of the fixed face-mesh edge table with table invariant checks; pure audit	GorUI		M6		-	-
+Sources/gor/Camera/StampQuads.swift	accepted-unbuilt, architect 1820/2335: WireStroker.Stamp to quad vertices and triangle indices, in stamp order; pure, Foundation only	GorUI		M6		-	-
+Sources/gor/Camera/TriangleShade.swift	accepted-unbuilt, architect 1820/2335: Per-triangle brightness and back-to-front draw order from triangle normals; pure, Foundation only	GorUI		M6		-	-
+Sources/gor/Camera/WireCropVariants.swift	accepted-unbuilt, architect 1820/2335: Two crop models for the film-frame camera picture as functions of the same input; pure	GorUI		M6		-	-
+Sources/gor/Camera/WireDefaults.swift	accepted-unbuilt, architect 1820/2335: Every default the in2 modules ship, in one struct, read from the declaring modules; pure	GorUI		M6		-	-
+Sources/gor/Camera/WireDrawList.swift	accepted-unbuilt, architect 1820/2335: One ordered draw list from the mesh fill and the glyph-run stamps; pure, no drawing, no clock	GorUI		M6		-	-
+Sources/gor/Camera/WireFrameFill.swift	accepted-unbuilt, architect 1820/2335: Optional mesh-fill output for WireFrameStep: per-triangle brightness, reason and draw order	GorUI		M6		-	-
+Sources/gor/Camera/WireGlyphRun.swift	accepted-unbuilt, architect 1820/2335: Whole-frame stamp list for the font-derived wireframe; pure, no CoreText, no AppKit	GorUI		M6		-	-
+Sources/gor/Camera/WireLogCollector.swift	accepted-unbuilt, architect 1820/2335: Collect per-frame module log strings into the ordered lines to print; pure, no clock	GorUI		M6		-	-
+Sources/gor/Camera/WireStroker.swift	accepted-unbuilt, architect 1820/2335: One stamp that stretches the vertical glyph over a segment, plus the wire weight; pure geometry	GorUI		M6		-	-
+Sources/gor/Engine/CropProbeTransport.swift	CropProbeTransport	-		D2			
+Sources/gor/Engine/GorAVAppGate.swift	native104 D-stage app gate: normal AppDelegate lifecycle end-to-end	GorAVBackend	Opt-in only; no default or acceptance change	native104-app-gate		-	-
+Sources/gor/Engine/GorAVHostMotion.swift	host motion math ported from gor-fit.lua d8b677b	GorAVBackend	Points only; no mpv properties or IPC	native87-C		-	-
+Sources/gor/Engine/GorAVHostWindow.swift	gorav integration host window	GorAVBackend	Owned only by the gorav integration backend; never attaches to mpv	native87-C		-	-
+Sources/gor/Engine/GorAVLocalOffer.swift	arch-196t r3 per-file gorav offer: ffprobe inventory evaluated by the engine DemuxerPolicy; refusal never blocks mpv	GorAVBackend	Facade only; no engine session, no mpv path change	arch-196t-r3		-	-
+Sources/gor/Engine/GorAVNativeGate.swift	explicit native87 runtime gate with fail-closed evidence	GorAVBackend	Opt-in only; production UI control route; no default or acceptance change	native87-C		-	-
+Sources/gor/Engine/GorAVPlayerHost.swift	integration-branch player host (local media, pause/seek/volume)	GorAVBackend	Never creates mpv process, IPC or config; opt-in integration slice	native87-C		-	-
+Sources/gor/Engine/GorAVStreamAdmission.swift	T4 opt-in remote stream admission and refusal contract	GorAVBackend	Typed source boundary; default mpv path remains; native qualification separate	196l-T4		-	-
+Sources/gor/Engine/MPVCommand.swift	MPVCommand	GorMPVBackend		M5		-	-
+Sources/gor/Engine/OwnerQueue.swift	Reentrant serial owner queue access helper	GorMPVBackend	Engine-owned backend operation; planned existing backend station, not current compiler membership or permission to merge backend capabilities.			-	-
+Sources/gor/Engine/PhotonLoadGeneration.swift	Typed producer load receipt parser and load-boundary wire primitives	GorMPVBackend	Engine-owned backend operation; planned existing backend station, not current compiler membership or permission to merge backend capabilities.			-	-
+Sources/gor/Engine/PlayerColourProbeOperations.swift	Decoded colour property probe and immutable owner-snapshot fence	GorMPVBackend	Engine-owned backend operation; planned existing backend station, not current compiler membership or permission to merge backend capabilities.			-	-
+Sources/gor/Media/ArchiveBrowser.swift	ArchiveBrowser	GorSources		M6		-	-
+Sources/gor/Media/ArchiveLibrary.swift	ArchiveLibrary	GorSources		M7		-	-
+Sources/gor/Media/ArchiveRandom.swift	ArchiveRandom	GorSources		M7		-	-
+Sources/gor/Media/CDPSession.swift	CDPSession	GorSources		M7		-	-
+Sources/gor/Media/FileBrowser.swift	FileBrowser	GorSources		M6		-	-
+Sources/gor/Media/InlineFileSearchLogic.swift	Pure inline filename search and title editing model	GorSources	Source-search model responsibility in existing source station; not a new module or changed current compiler ownership.			-	-
+Sources/gor/Media/MagnetBrowser.swift	MagnetBrowser	GorSources		M7		-	-
+Sources/gor/Media/MegaStreamManager.swift	MegaStreamManager	GorSources		M7		-	-
+Sources/gor/Media/TorrentManager.swift	TorrentManager	GorSources		M7		-	-
+Sources/gor/Media/TransferResolver.swift	TransferResolver	GorSources		M7		-	-
+Sources/gor/Media/TransferTicketContext.swift	TransferTicketContext	GorSources	Main-queue captured transfer ticket metadata	M7		-	-
+Sources/gor/Modes/MusicController.swift	MusicController	GorUI		M7		-	-
+Sources/gor/Modes/MusicPanel.swift	MusicPanel	GorUI		M6		-	-
+Sources/gor/Picture/ColorPlan.swift	Export subsystem ColorPlan responsibility in existing host composition	gor	Exact source responsibility inventory only; existing host target retained, no new module, compiler proof or baseline waiver.			-	-
+Sources/gor/Picture/ColourVocabulary.swift	Export subsystem ColourVocabulary responsibility in existing host composition	gor	Exact source responsibility inventory only; existing host target retained, no new module, compiler proof or baseline waiver.			-	-
+Sources/gor/Picture/ContainerMap.swift	Export subsystem ContainerMap responsibility in existing host composition	gor	Exact source responsibility inventory only; existing host target retained, no new module, compiler proof or baseline waiver.			-	-
+Sources/gor/Picture/ExportAdmission.swift	Export subsystem ExportAdmission responsibility in existing host composition	gor	Exact source responsibility inventory only; existing host target retained, no new module, compiler proof or baseline waiver.			-	-
+Sources/gor/Picture/ExportCopyProof.swift	Export subsystem ExportCopyProof responsibility in existing host composition	gor	Exact source responsibility inventory only; existing host target retained, no new module, compiler proof or baseline waiver.			-	-
+Sources/gor/Picture/ExportExpectedLegsConsumer.swift	Export subsystem ExportExpectedLegsConsumer responsibility in existing host composition	gor	Exact source responsibility inventory only; existing host target retained, no new module, compiler proof or baseline waiver.			-	-
+Sources/gor/Picture/PhotonLookCapture.swift	Export subsystem PhotonLookCapture responsibility in existing host composition	gor	Exact source responsibility inventory only; existing host target retained, no new module, compiler proof or baseline waiver.			-	-
+Sources/gor/Picture/PhotonLookEnvelope.swift	Export subsystem PhotonLookEnvelope responsibility in existing host composition	gor	Exact source responsibility inventory only; existing host target retained, no new module, compiler proof or baseline waiver.			-	-
+Sources/gor/Picture/PhotonLookSnapshot.swift	Export subsystem PhotonLookSnapshot responsibility in existing host composition	gor	Exact source responsibility inventory only; existing host target retained, no new module, compiler proof or baseline waiver.			-	-
+Sources/gor/Picture/RendererHandoffBinding.swift	Export subsystem RendererHandoffBinding responsibility in existing host composition	gor	Exact source responsibility inventory only; existing host target retained, no new module, compiler proof or baseline waiver.			-	-
+Sources/gor/Picture/StreamInventory.swift	Export subsystem StreamInventory responsibility in existing host composition	gor	Exact source responsibility inventory only; existing host target retained, no new module, compiler proof or baseline waiver.			-	-
+Sources/gor/Playback/ExactElapsed.swift	accepted-unbuilt, architect 1820/2335: Elapsed time as an integer (seconds, attoseconds) pair, so a strict deadline compare needs no Double; pure	GorUI		M6		-	-
+Sources/gor/Player/CropReceiptGate.swift	Crop receipt gate: typed unresolved and bounded recovery	gor				-	-
+Sources/gor/Player/CropReceiptRecovery.swift	Crop receipt recovery bound (resend cap vs gate bound)	gor				-	-
+Sources/gor/Player/EngineObservation.swift	G4 observation surface (arch-195b, gor side)	GorPlaybackModel	Observation-only surface; no behavior change	arch-195b		-	-
+Sources/gor/Player/ExportFrameSettlement.swift	Player-side export or observation adapter: ExportFrameSettlement	gor	Exact source responsibility inventory only; existing host target retained, no new module, compiler proof or baseline waiver.			-	-
+Sources/gor/Player/ExportHostProducers.swift	Host export producers over typed seal query and frame channel	gor	Existing host export composition responsibility; no activation			-	-
+Sources/gor/Player/ExportReadbackPixelSource.swift	Export subsystem ExportReadbackPixelSource responsibility in existing host composition	gor	Exact source responsibility inventory only; existing host target retained, no new module, compiler proof or baseline waiver.			-	-
+Sources/gor/Player/OwnedPlayerSocket.swift	Owned player socket with birthtime identity	gor	Moved out of AppDelegate unchanged in behaviour			-	-
+Sources/gor/Player/PPControllerMenuQueries.swift	PPControllerMenuQueries	GorUI		M6		-	-
+Sources/gor/Player/PlayerFitInputs.swift	Per-player fit inputs (metrics and anchor per player)	gor				-	-
+Sources/gor/Player/PlayerPeerMarkerMap.swift	Player-side export or observation adapter: PlayerPeerMarkerMap	gor	Exact source responsibility inventory only; existing host target retained, no new module, compiler proof or baseline waiver.			-	-
+Sources/gor/Player/PlayerPeerObservation.swift	Player-side export or observation adapter: PlayerPeerObservation	gor	Exact source responsibility inventory only; existing host target retained, no new module, compiler proof or baseline waiver.			-	-
+Sources/gor/Player/ScriptMessageHub.swift	Player-side export or observation adapter: ScriptMessageHub	gor	Exact source responsibility inventory only; existing host target retained, no new module, compiler proof or baseline waiver.			-	-
+Sources/gor/Stereo/GazeCrosshairController.swift	calibrated-gaze-overlay-camera-consumer	GorStereoUI		-		-	-
+Sources/gor/Stereo/LookToolsRoute.swift	LookToolsRoute	GorEffectsModel	look-script tools-active and orientation-reset messages, single 3D switch plan from native detection	D2		-	-
+Sources/gor/Stereo/RealtimeProbe.swift	RealtimeProbe	GorPlatformMac	s32 realtime stage probe filling the self-test rtstage lines	D2		-	-
+Sources/gor/Stereo/StereoDetection.swift	StereoDetection	GorStereo		M3		-	-
+Sources/gor/Stereo/StereoGeometry.swift	StereoGeometry	GorStereo		M3		-	-
+Sources/gor/UI/AdaptiveColor.swift	AdaptiveColor	GorEffectsModel		M7		-	-
+Sources/gor/UI/FlatControlRefreshGate.swift	timer-only equality gate for control refresh	GorUI	Timer-only equality gate; direct layout, mode and pose publishers bypass it	M6		-	-
+Sources/gor/UI/IconBarFit.swift	IconBarFit	GorFit		M6		-	-
+Sources/gor/UI/PhotonFont.swift	PhotonFont	GorEffectsModel		M6		-	-
+Sources/gor/UI/VariationBroadcaster.swift	VariationBroadcaster	GorEffectsModel		M6		-	-
+Tests/AxisSteps/font_churn_gate_test.py	Font churn gate: a layer holds its font inside the smallest visible axis move	tooling	Linux lexical gate over the Swift sources; runtime churn is measured separately			-	-
+Tests/ExportE0/export_e0_native_probe_test.py	export_e0_native_probe_test	tooling	E0 native probe source test		-	-	
+Tests/SeekLanding/ExactElapsed.swift	accepted-unbuilt, architect 1820/2335: Linux harness variant of Playback/ExactElapsed.swift (visibility edits)	tooling		D2		-	-
+Tests/gorTests/ExportCalibratorChecks.swift	Test source under manifest testTarget gorTests	gorTests	Under testTarget gorTests path Tests/gorTests (Package.swift:52); exact-path metadata, no compile or coverage claim			-	-
+Tests/gorTests/ExportE0NativeProbeChecks.swift	E0 native probe XCTest checks	-				-	-
+Tests/gorTests/ExportRenderReceiptEvidenceChecks.swift	Test source under manifest testTarget gorTests	gorTests	Under testTarget gorTests path Tests/gorTests (Package.swift:52); exact-path metadata, no compile or coverage claim			-	-
+docs/ARCHITECT-INBOX.md	architect-inbox	docs	190y 30-min rule blocker lines (per-lane, append-only)	-	-		

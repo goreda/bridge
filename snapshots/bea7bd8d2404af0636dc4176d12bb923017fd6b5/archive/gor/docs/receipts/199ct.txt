@@ -1,0 +1,35 @@
+199ct ACTUAL Git pre-push rejection,2026-11-23 Europe/Istanbul
+Repository:goreda/instinct
+Throwaway local lane:refs/heads/test/199ct-headerless-proof
+Guard candidate:0d40fcd7b2fc4ed83a548f32ee79ea4497a9d2e9
+Headerless candidate:c99270a09d6857de177942173de974ffd967d84c
+Author/committer verified expected zuellue; actual git push, real installed combined identity+structure+delivery hook.
+Exit:1
+
+check-structure: FILES-MODE 1 file(s) selected under /tmp/gor-push-structure-_5s12rhj
+check-structure: VIOLATION header: missing/inexact 4-line header: /tmp/gor-push-structure-_5s12rhj/Sources/gor/Platform/HeaderlessProof.swift
+check-structure: VIOLATION S4: unwired file (no type used from another Sources file, not an entry point): /tmp/gor-push-structure-_5s12rhj/Sources/gor/Platform/HeaderlessProof.swift
+check-structure: FAIL
+PRE-PUSH STRUCTURE BLOCKED: Command '['sh', '/tmp/gor-push-structure-_5s12rhj/tools/check-structure.sh', '--changed-files', '/tmp/gor-push-structure-_5s12rhj/changed-swift.txt', '/tmp/gor-push-structure-_5s12rhj']' returned non-zero exit status 1.
+error: failed to push some refs to 'https://github.com/goreda/instinct.git'
+
+Remote lane absent before and after; local test lane deleted. No bad commit uploaded.
+
+Exact tested binding (SHA256):
+{
+  "guard_commit": "0d40fcd7b2fc4ed83a548f32ee79ea4497a9d2e9",
+  "bad_commit": "c99270a09d6857de177942173de974ffd967d84c",
+  "exit": 1,
+  "remote_ref_absent": true,
+  "local_ref_deleted": true,
+  "proof_sha256": "9c49a467df522ec1112c3e55102b5de29451c76f402415d5756ab3472eb10db8",
+  "tested_file_sha256": {
+    "tools/check-structure.sh": "4a60592dab6945a7f394957b6757f75d592778c6bd253ddf2baa66c34b1dd981",
+    "tools/check-push-structure.py": "98b4fad3728cd868571a62aa2fe6113fea780152826352183c80a4432e8d9bf6",
+    "tools/pre-push-check.sh": "8a5cc0b0c58ea42d16e7f261e5d30c0503dec8628b22193a4adf49b4a5f7abfb",
+    "tools/verify-push-delivery.py": "e83e8d717e263cf5ae6ffefb8ce72bec8b439a7ef94fb7daf96fb8ecd763e7a5"
+  },
+  "installed_combined_hook_sha256": "7e758b56555f4ebb315116da9bcb0f975c88804b2c91279f9c99cd088db2319e",
+  "identity_checker_sha256": "2a240a295621e17c036eb5f232df5c0a483cf051f60d1c49c4b85f9fd64fad39"
+}
+This receipt is the strict pre-ratchet proof. Final199cu operative combination must repeat the focused new-file rejection.

@@ -1,0 +1,4902 @@
+{
+ "source_commit": "bea7bd8d2404af0636dc4176d12bb923017fd6b5",
+ "source_branch": "mac-source-sync-20261103",
+ "readiness": "PRODUCT_SOURCE_ONLY",
+ "file_count": 815,
+ "files": [
+  {
+   "path": "archive/gor/INSTALLED-VERSION.tsv",
+   "sha256": "8e4f9fd21ef31d0c7c7d40ef42dad6aeb9e06504d0217f88ae14fd0c782b7011",
+   "bytes": 332,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Package.swift",
+   "sha256": "c236c5024cae9fea9424400e9ab2aa5280e00eb1fc789e88468af34607140398",
+   "bytes": 41507,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/AudioMasterScheduler/AudioMasterScheduler.swift",
+   "sha256": "1fa0f2e709725865ea806fce597c8d645d9d14a41a9f25d17e36a6f9c01c9c13",
+   "bytes": 3524,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/AudioMasterScheduler/EnqueueGenerationAdapter.swift",
+   "sha256": "7b49d583879feecf485828a8db333735984e64b63103007bedc1806e005d6dff",
+   "bytes": 2111,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/AudioMasterScheduler/SeekQueueCoordinator.swift",
+   "sha256": "fced02bd5c04f511aa29836684624ce9ba2c938f5e09d1a2548f833b6aff9f10",
+   "bytes": 1808,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/BridgeDemux/Cursor.swift",
+   "sha256": "38b0b9aa8aed7b3e2360c07308b9545ead177a5b09d057863eb5864ac0cab592",
+   "bytes": 2230,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/BridgeDemux/Demuxer.swift",
+   "sha256": "85d6627e11e2194615c1e6990dc14d2359f7b30f65e441237a33cfe66cfb33c2",
+   "bytes": 1228,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/BridgeDemux/MKVDemuxer.swift",
+   "sha256": "3e92d13f675b5f37b52c0815af4f0cac49441397f9cac79cb0fafca88a3895a7",
+   "bytes": 19294,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/BridgeDemux/MP4Demuxer.swift",
+   "sha256": "6476f3a3f840912d9b07eeead8f7d52cd26002547104a787c5ac0a09d673efb4",
+   "bytes": 32207,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/BridgeDemux/Types.swift",
+   "sha256": "fe84dd0abf83e41fc77c5cb45ceca87f1ae7690b42c5bfb206363add456fe0bf",
+   "bytes": 2193,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/BridgeVTDecode/SoftwareStubDecoder.swift",
+   "sha256": "518f2fea9b598c353db1d7d7f0d14a3523e1dbbed9fa2102fa7232d75fec47b2",
+   "bytes": 831,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/BridgeVTDecode/SpatialContract.swift",
+   "sha256": "e16fc58579f17e9e16850be5622695230e2d55981f5853fa4355416a96d711d5",
+   "bytes": 1523,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/BridgeVTDecode/Types.swift",
+   "sha256": "15d90863310bd14678d9e57514bb7c645a2349dfbff82301a47e37eb0b499522",
+   "bytes": 5918,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/CFFmpeg/module.modulemap",
+   "sha256": "309466e8751f75c111b62458d4bac5eca5bbaf0ff85353a08bcc0e572c58bf49",
+   "bytes": 1034,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/CFFmpeg/shim.h",
+   "sha256": "a1662076c9a6a25e1c171a25b1472feb189ef1b43dd81f59cee958a4ad8d712f",
+   "bytes": 35891,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVAudioClock/include/gorav_audio_clock.h",
+   "sha256": "13e676c02203bc3b74ea15d927a0a166955485312c26ec6a8f2a35bf9cec7d95",
+   "bytes": 5698,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVAudioClock/module.modulemap",
+   "sha256": "2919054d21f4331bcae2dda83b268ee383e7eabc3169a781bbd180696bd1b826",
+   "bytes": 74,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVAudioClock/src/gorav_audio_clock.c",
+   "sha256": "26f9aa452134ed80ffe88116c48528de42e64a196a8b7850b40ba4ebda27f386",
+   "bytes": 6825,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVAudioClock/tests/test_audio_clock.c",
+   "sha256": "da69e4bb3b1bb7345cfbc096eaec45e895653025a2c3a220f40093054990124a",
+   "bytes": 6041,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVAudioClockSwift/AudioClock.swift",
+   "sha256": "99b3b32cdb5dbd4c686b6dc0c1e5fd31453cc6bada15732bcc21c1de87e1dc04",
+   "bytes": 5218,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVAudioClockSwift/AudioPacing.swift",
+   "sha256": "219725410bf124370f7bc3b92d2bea69b730e9a22da52cec57f1e725e2baed03",
+   "bytes": 19373,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVCAtomics/gorav_atomics.c",
+   "sha256": "403f68e06858ce16014dcb218e9b365065203e14ecc3dfddca988f74a4401644",
+   "bytes": 164,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVCAtomics/gorav_atomics.h",
+   "sha256": "0619d60ed595b7a1d756027ef1fbce67e7d1d3ca58a8c77b53a03badc867bafe",
+   "bytes": 4752,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVCAtomics/module.modulemap",
+   "sha256": "6e620ba9d22b555292786ba2435d2331970f7cbc922628ba9660aa7f403606ce",
+   "bytes": 67,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVCore/AdmissionTable.swift",
+   "sha256": "083ea6782839478ea89b67a56e948a4bb489e335b848b7572df979e5273628cc",
+   "bytes": 8581,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVCore/AudioLegPlan.swift",
+   "sha256": "1b26c4e5061ae2b80c16c806c2fdf1ff8c7e7609acaddcdd66618c7ab4346bc0",
+   "bytes": 2981,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVCore/Boundary.swift",
+   "sha256": "6a206697b39630237aad96d11526a320bfd144049183371be3ce340f9038e980",
+   "bytes": 12607,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVCore/DecodePathCounter.swift",
+   "sha256": "dd6210a065aaf2addfb66be16c55015c43b3d9d79cdf6329d4b73ebf61c5853e",
+   "bytes": 1255,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVCore/DecoderInventory.swift",
+   "sha256": "bbd525d739d34f8d9644ccc5f46046f9b18171614aa3d7041d9e60ae91350724",
+   "bytes": 6884,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVCore/GorAVDecodeLine.swift",
+   "sha256": "a2eac8ffabbf4576763798338bc45af2ba9786899afb892c70502a0804f53114",
+   "bytes": 3672,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVCore/GorAVFirstFrameLine.swift",
+   "sha256": "5a3058c35135557247e01a7cd5883cd0fb8b033e36273f381d028744649d8437",
+   "bytes": 2160,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVCore/GorAVLogLines.swift",
+   "sha256": "f60e84792112fe8954771c50886ed164cb817d2491db1840f45cdbbd7660ca81",
+   "bytes": 7684,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVCore/GorAVLogSink.swift",
+   "sha256": "3f84686c150d2feb803e5d77b58c28beb01528d67c1c06f649221bef1ef498ef",
+   "bytes": 395,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVCore/LabSwrConverter.swift",
+   "sha256": "0f39f005e0a701781f55f042aaac31058e87df12f3d939a65c1ee39bde7f16b4",
+   "bytes": 11510,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVCore/NativeFrameOwnership.swift",
+   "sha256": "37bbdb7525341114cdab3e53969f8bb0c1055aae37b4987850a06629109bcdec",
+   "bytes": 4245,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVCore/OffscreenExportPolicy.swift",
+   "sha256": "2c890dbe0bcdd3fee8b17b971a38ac9b04c469c6492e2a544249e0062ab7dfba",
+   "bytes": 4171,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVCore/OpenURLRouter.swift",
+   "sha256": "1f42c5b5614ca1e099b695aa647fdbeac35ae73ef91903f68546a2ebf0ad0a32",
+   "bytes": 7518,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVCore/PhotonExportReadback.swift",
+   "sha256": "44c598f3ab125f82443e60d6a42e909a53ddbc49249226bee19be13aece6d1f1",
+   "bytes": 35376,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVCore/PhotonExportReadbackCore.swift",
+   "sha256": "336bfb9992dfb0b3aa0b4f513853b09003810b08a56c0eeac37e163b5966df26",
+   "bytes": 34035,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVCore/PresentSampler.swift",
+   "sha256": "1ed5e934eed887a3893e2cc17ca6879637eb76747c252bc60bd4f870776bf799",
+   "bytes": 5197,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVCore/SeekTarget.swift",
+   "sha256": "8d9e190b4e9ad19986096dfd2167e16bb10ae97a2e6f58effa9f373a747c6139",
+   "bytes": 1270,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVCore/SourceFrame.swift",
+   "sha256": "eccd6392410a529236f1d7ccde451bb398acc699c7bce692e4f59a4601a9ad64",
+   "bytes": 2695,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVCore/SourceSession.swift",
+   "sha256": "78bea4f5726789951543259e0037b2fc44203b50e861cef61f1f2204eebf1b6f",
+   "bytes": 662,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVCore/SpmetaFieldObs.swift",
+   "sha256": "d05344828f9e52adb1cc01decb47d647fe48173d9e9ac20616fccf5599673d62",
+   "bytes": 1131,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVCore/StereoSideDataMap.swift",
+   "sha256": "773345eae376868f492e07f0fe8d68cbe5456983acbc078397784b817570c15c",
+   "bytes": 6563,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVCore/StereoStreamMetadataBridge.swift",
+   "sha256": "6bbd7ec0cbcbe58d3cf57444628472a29d2350d994e71ae7adbb8f879bab036e",
+   "bytes": 6503,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVCore/StereoStreamMetadataTransport.swift",
+   "sha256": "a92f5cf7993a618db5afe90fd25ff003c77f286a985e786108fc78879f0ba810",
+   "bytes": 14764,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVCore/TransferITShareResolver.swift",
+   "sha256": "8d871dd7f0bf02138419357f1bdc400e52d612158f4fe7bed6b9cf7c56df1c2e",
+   "bytes": 12308,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVCore/VTFramePayload.swift",
+   "sha256": "2071379c1ba49d5f82550a4ca0cde54a6d6b49c19a5f1b871b69ac3f2b0c1c00",
+   "bytes": 2736,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVCore/YUV420Converter.swift",
+   "sha256": "07924d78125f4297d514ebead6e059882b86d1df512f078ce3be0fc5a22fdccd",
+   "bytes": 6870,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVDVRPU/include/DVRPUAnnexB.h",
+   "sha256": "91bae2047319af9641c5db31bf2d4d3487036c7053d995d89101950983d0f807",
+   "bytes": 11322,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVDVRPU/src/DVRPUAnnexB.c",
+   "sha256": "43f00285b035def5b648d32382b56bdf6038ce890d18f83f5fc7e13e0218ec08",
+   "bytes": 15358,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVDolbyVision/DVRPUL3Bridge.swift",
+   "sha256": "68fe28658929b37c6a17cdcc993e4905234743e1b42279fd62e9f9c1de539e4c",
+   "bytes": 8798,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVDolbyVision/DVRPUSideData.swift",
+   "sha256": "cffc14e129aa65ca0f27b131942a1a664b2698a981b7ecc330f6e67ff7750696",
+   "bytes": 13402,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVE1CopyAudit/include/gorav_e1_copy_audit.h",
+   "sha256": "c000bcced90f8f0de0ffb4665c72f99f1172d14a92f03af23b69d0795276e7c2",
+   "bytes": 7527,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVE1CopyAudit/src/gorav_e1_copy_audit.c",
+   "sha256": "b935b23164eee36e068b64c855a007d855c42bb004d6c3872fba800f1b242f52",
+   "bytes": 10357,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVE1CopyAudit/tests/gate_demo.c",
+   "sha256": "e1fce28fb5c6ecaf21bf4599e624bd5f7f92b8883995f0fcaf7cbca5c3515beb",
+   "bytes": 1872,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVE1CopyAudit/tests/test_e1_copy_audit.c",
+   "sha256": "64e3aea44e3a18b5ae0b6780b86f24675a5b04b4d3892358381debdc66bc07a6",
+   "bytes": 22345,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift",
+   "sha256": "28b829945de40a72715727934f756ec4d8518afa959829c896617b5fafd90ebd",
+   "bytes": 160084,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVEmbeddedShell/StereoLookNativeBridge.swift",
+   "sha256": "9dcbbe5158f8fb440f742d0ad9fa8dce004c198ace740483dca6a25aa5e9239c",
+   "bytes": 3138,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVFFmpegAdapter/ActiveTransportSnapshot.swift",
+   "sha256": "5f0ea2a183c96dad7d224199ebde579d934af2984ff1a237c55ebad87f7c0109",
+   "bytes": 2103,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVFFmpegAdapter/FFmpegSoftwareAudioDecoder.swift",
+   "sha256": "5a388641ecee7f5e72f28c4425a68a2f5699b43b3d64fc247c8e7a60c8f8d34a",
+   "bytes": 63349,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVFFmpegAdapter/FFmpegSoftwareDecoder.swift",
+   "sha256": "2ef8ec2344759d025c03fe2ac209066cc5100cceb7f57a79fb7404bbee06457e",
+   "bytes": 191214,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVFFmpegAdapter/FrameObservation.swift",
+   "sha256": "be334edb495a9558371d20bde9b301a35071bb43c1e2521dcc0ce5791ff3fa8b",
+   "bytes": 2522,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVFFmpegAdapter/L3AVCoordinator.swift",
+   "sha256": "c3172758f299856929884966ea42d147a1a46cf7ab1e50c2e831b3980814932a",
+   "bytes": 5100,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVFFmpegAdapter/L3Admission.swift",
+   "sha256": "a99be5ffe4480da5ebdf1565c4baf65038fc35c90f7fe5dcf46b93efb107f2b6",
+   "bytes": 1638,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVFFmpegAdapter/L3HardwareDecode.swift",
+   "sha256": "557cd1b70b8e2ee022372f13aa3cc2549654a215a6b92221f128ac9fd89bb8db",
+   "bytes": 20230,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVFFmpegAdapter/L3PixelConvert.swift",
+   "sha256": "876b5df7e1fe8038002f16fc6280440c26f87495046d4873180801e91f6ca7dd",
+   "bytes": 1976,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVFFmpegAdapter/L3SampleConvert.swift",
+   "sha256": "15250acf14ee91f8c7528ec08c5f20bb18d3833c277c9b7986c71601a63a6ca7",
+   "bytes": 6081,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVFFmpegAdapter/LabSwrBackendBinding.swift",
+   "sha256": "b40600146b381875e0d09300af0614854d7869871dd4986aa00ac240e06fb010",
+   "bytes": 3926,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVFFmpegAdapter/MediaInventory.swift",
+   "sha256": "1440e01590e1d472ebc3af04342d0921554820c63b215a6337460414e85f6a3b",
+   "bytes": 12090,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVFFmpegAdapter/SnapshotAVIOOwner.swift",
+   "sha256": "5d4e8a9173d67ab9a75d3640c30fab0750a4c92d4cb571927d941cbddcc88e8a",
+   "bytes": 5175,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVFFmpegAdapter/SnapshotInput.swift",
+   "sha256": "60e41cf930269db9cb5ff6f09e0213befa027f496606064ebc3b2bfb3d7e43ab",
+   "bytes": 12868,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVFFmpegAdapter/SourceOpenOptions.swift",
+   "sha256": "59302203659c7f3b54378fbf4e6ded8a3931253e3e45865bf390c6076e44c9c2",
+   "bytes": 6599,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVFFmpegAdapter/VTHardwareFrameProducer.swift",
+   "sha256": "a8cc6724ef3c429d94231110361b2eae494a6a0965bbfc8ee8d9a069e881cf28",
+   "bytes": 10731,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVMacShell/AudioUnitSink.swift",
+   "sha256": "ee4e72f774f3c6bb4445f4a09dad65f6dae6cf31ede5aa6ff79f9b6aca53a016",
+   "bytes": 94024,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVMacShell/CoreAudioOutputInventory.swift",
+   "sha256": "30407e6ba95cab5d9ab874c041ecb7c9b074a156203f18dcbc4ba8734830bb06",
+   "bytes": 7522,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVMacShell/DisplaySink.swift",
+   "sha256": "02d292d324995cdcd57ac93dda8bd7248db6264049154056b97a2ce63ce6ac2a",
+   "bytes": 11613,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVMacShell/FrameTap.swift",
+   "sha256": "bbc06c7a30981de1f57f0965f8af968609222d40cd1cb6f59e3f3e4db4d27e33",
+   "bytes": 19205,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVMacShell/ShellClock.swift",
+   "sha256": "d6018d0942715c307833cab68bf7f799c2dfad1487e3c72c8a354609081e5e6c",
+   "bytes": 3197,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVMacShell/ShellFrameSource.swift",
+   "sha256": "bc72a0a582323ac8e0cf390c0896b2d9178366effa841e00e8e1fa0c157bd97e",
+   "bytes": 80568,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVMacShell/TappedFrameEvidence.swift",
+   "sha256": "c3dca2a01e3c60acaa6035c25a45525d42528d9b9d445e8b120d3475f795bcaf",
+   "bytes": 3132,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVMacShell/TappedFrameLuma.swift",
+   "sha256": "a99b405b12c88f6e34a8a1623532682f16877849015bf2beffe4294151f4ca5d",
+   "bytes": 2329,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVMacShell/WindowModeController.swift",
+   "sha256": "798fac429fd70224e1e844fcd10485c4bcbd0c1d8447f6829e03ebe27dee5c2e",
+   "bytes": 7565,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVMetalHarness/GorAVMetalShellApp.swift",
+   "sha256": "eac45ba1e5ee5414cc8761cfef34e126d467ca81c7fbc25d5fabde0df073855d",
+   "bytes": 11262,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVMetalPresenter/cli/MetalCheck.swift",
+   "sha256": "87feac9774740f071d2e70694490aaa622710ee07902a5d2b821d587b050e82b",
+   "bytes": 33768,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVMetalPresenter/core/AspectFit.swift",
+   "sha256": "ab801e88906ef010ed3b92cf7e3603a012a2076e8f869edfa37c9023d005f467",
+   "bytes": 3552,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVMetalPresenter/core/CVPixelBufferTap.swift",
+   "sha256": "5d16f4fc9fe5798af96ad4a681022905a0ca3bbfdc2cb36ccf8205fbc22353f0",
+   "bytes": 6086,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVMetalPresenter/core/FrameCadence.swift",
+   "sha256": "c23a71f6ea1ec4cb63aa8c6bd30e2748abc9bae74879acd01f5b194c65cf0561",
+   "bytes": 6267,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVMetalPresenter/core/HDRSurfaceState.swift",
+   "sha256": "252cc8a437f3aaa8681c842b8df5b47dd34a18d4f4b9ac9ea889ff2f989af6c3",
+   "bytes": 12263,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVMetalPresenter/core/MetalPresenter.swift",
+   "sha256": "119d6c9f1809db364abdad82ccdb164fd14af1d16969060eb4cd988e7abdd831",
+   "bytes": 88746,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVMetalPresenter/core/MetalPresenterTelemetry.swift",
+   "sha256": "ee60cf9ba2f41f6bdaa7f97d54d6732ea9491a4a50f84a1dc50a984a709d5257",
+   "bytes": 8153,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVMetalPresenter/core/MetalRenderer.swift",
+   "sha256": "b5b2d2d8155af0351ef8ec58edabefc376e405c4d2f72f0736b5dba07fde8aed",
+   "bytes": 157067,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVMetalPresenter/core/PhotonExportReadbackBinding.swift",
+   "sha256": "4e084a9c668c4c2169b3ad40e0e014d319e975560d14c160c48e24e893f478e8",
+   "bytes": 20795,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVMetalPresenter/core/PhotonMeasurementShader.swift",
+   "sha256": "1df48726d4de59b790c0d24ae7df91ee03c0c216676c5009153c17b818daa8c9",
+   "bytes": 2357,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVMetalPresenter/core/PhotonMetalEffects.swift",
+   "sha256": "472413c667ed599d27fdd49258ff8bb29a0d153651e14dd44ccad55312fcff95",
+   "bytes": 65877,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVMetalPresenter/core/PhotonP22ApplyShader.swift",
+   "sha256": "a3119b56832691088bafe23161d4e6ccfb81ed5bf0467683fe6a2b7b7172adf0",
+   "bytes": 1980,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVMetalPresenter/core/PhotonP22UpdateConsumer.swift",
+   "sha256": "82608bd1cd5cca0f2c47fe8179f797782c722c63835a8093115bff68751034a7",
+   "bytes": 5496,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVMetalPresenter/core/PhotonSourceMeasurementStage.swift",
+   "sha256": "2924001be7cdad51e49be7e2d4047c0dd9624c103e218fa5430f928006141359",
+   "bytes": 5237,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVMetalPresenter/core/PhotonWorkingGraph.swift",
+   "sha256": "dcfde85b46fb5638ee7caa3a24009de2b6b86e1dd5fe55c0c202c9e7b09f9e93",
+   "bytes": 7244,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVMetalPresenter/core/RendererTargetSize.swift",
+   "sha256": "d6b73622f8c5487cbaf90c46a892ce653be833928abf0586b5522b265bd52a41",
+   "bytes": 650,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVMetalPresenter/core/StagePass.swift",
+   "sha256": "9d3a46b3644a4bf435a1cb2ea0a8a486e8e1a1272213df837979f9a84fcb3303",
+   "bytes": 6249,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVMetalPresenter/core/StereoLookPresenterBinding.swift",
+   "sha256": "7f47d62b094fcd9efedf023e5b6d3631d9a29491e24bff052027dc0ef3a595a9",
+   "bytes": 2930,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVMetalPresenter/core/StereoProjectionPass.swift",
+   "sha256": "27d4a71a35e8302d43f78f10f6e6503c88b777d979730c87ad8e7fd73e91b0c9",
+   "bytes": 19550,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVMetalPresenter/core/SurfaceContract.swift",
+   "sha256": "a5e39b91084b30922621b3c3bc418bd83f7c243b7fc503d1a449854a244f3417",
+   "bytes": 23436,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVMetalPresenter/core/VTTextureCacheFlushPolicy.swift",
+   "sha256": "5a68939972360671cc8ded81e4014f50e4f8de14c55b08c597d11c4a64967029",
+   "bytes": 941,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVNativeProbeKit/DemuxerPolicy.swift",
+   "sha256": "a056bae2fac96d9aa08e640901629553a05c4906add9fabf5978cbf8aae8e35a",
+   "bytes": 5845,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVNativeProbeKit/GorAVSeekContract.swift",
+   "sha256": "64b9ce00ed88d0fc03d9ede8870fd4f8f7e08e1ed45782a6a5daca002d5f405e",
+   "bytes": 46225,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVNativeProbeKit/LeaseTable.swift",
+   "sha256": "abdc3c430cc6dacbe24c22ac4bd87ad504c27b06736f6d6c913c005a69438925",
+   "bytes": 3831,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVNativeProbeKit/NativeProbe.swift",
+   "sha256": "189a8b7dc53029717fa6b9787a9d9cb11b06f3ea7801c759a7bc60fa39682d82",
+   "bytes": 10517,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVNativeProbeKit/PacketFeedMachine.swift",
+   "sha256": "0a1e1d4b4f1bcc3d7a535b601a1789411ae1923574cb700c90ac80c5f0d2430e",
+   "bytes": 7062,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/ArchiveItemSource.swift",
+   "sha256": "b3ceab524aed7067e6744c6885cf14f343cf52b09300bb87e6a676ae4c5781bd",
+   "bytes": 6296,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/AudioOutputDeviceTransaction.swift",
+   "sha256": "2056f0ccc1e65532d7db1954a51f421904800309e9ba5824ff2dc66d8148be33",
+   "bytes": 7077,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/AudioTrackPlan.swift",
+   "sha256": "59a3f0a95268041c97f1d693c3471eaa5696d3c3475d88bc51a21a22ef61edba",
+   "bytes": 7698,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/CacheAccounting.swift",
+   "sha256": "fd0eabc795e6b8b8c1a72309f26db0c4b2e557bab224517e2581830a4038241e",
+   "bytes": 9968,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/CacheParity/CachePolicyConsumption.swift",
+   "sha256": "70519a1763ac06db6ce617bdc9e7de2fd7b2b628ea84ee86f410cdc421a4c5ab",
+   "bytes": 4709,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/CacheParity/CacheTuningPolicy.swift",
+   "sha256": "798739d590394e0ed4d32128c58d135b0ddb9f629e2b9465b6475afb6f8da643",
+   "bytes": 17202,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/CacheParity/HLSCacheBudget.swift",
+   "sha256": "f3b668dbfcd1df02f707d1a43f28e58782196be63ab145e8420d67745b5db376",
+   "bytes": 2976,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/CaptureStats/CaptureHUDFeed.swift",
+   "sha256": "b1d98d2c795fb26a89bd35267003e3837895c927b1f931e9503d2b3e788bc5a4",
+   "bytes": 1717,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/CaptureStats/CaptureHeatReport.swift",
+   "sha256": "75aeeb18c0f61e9f62a11b57ab1437e95e3aa41d3b5783d982012a684700a806",
+   "bytes": 3180,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/CaptureStats/CaptureStats.swift",
+   "sha256": "5c3137980915d12e301e46b6897ea21a965e015187a282582354e53e65364ecc",
+   "bytes": 3269,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/CaptureStats/HeatComparison.swift",
+   "sha256": "2bafabeaec770520c8c8e5e416a976d3866cbab19681214cccd9279b6305755b",
+   "bytes": 4236,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/CaptureStats/HeatProducer.swift",
+   "sha256": "356bdce98976eb99c5e486af10cd36497132dc0a9717877d67a56c64b60fbdc6",
+   "bytes": 5665,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/CaptureStats/HeatTrialCapture.swift",
+   "sha256": "f890d66c26eef499c3ec4ef5d553f95dda6fb68e52ef3e6bc1107a286d31bbd6",
+   "bytes": 4440,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/CaptureStats/PlatformHeatSources.swift",
+   "sha256": "0bcf08e141c48cf1b8922199f0ea2f9f6c968fa0b68d0f46d0440f6db1c01a83",
+   "bytes": 1404,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/ChapterMenuStep.swift",
+   "sha256": "f39e2bc8bd8d867087114f5d2219dcd6103dae4c9d90da75955c15892872409c",
+   "bytes": 1897,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/ChapterNavigation.swift",
+   "sha256": "cca7eafbe8bfae8bf5b87b4e0d751f963c65b77ca487f4390c4fe31452c1614a",
+   "bytes": 2326,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/ChromeStateModel.swift",
+   "sha256": "18c3d3ecc069aa54834b24f2ff5797ac4f6fcd875e3bb2c5545679c9dbac3ff4",
+   "bytes": 17822,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/ColorMathTests.swift",
+   "sha256": "dd879fb3b49e99a87bc09e0e7e6b8579658f1f0f1f5f73eb5122e646a6b7fa97",
+   "bytes": 11801,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/ColorStage.swift",
+   "sha256": "76d4206fc69feff11cc74c52846e42fd0381da610dbf9305453483079c41ef75",
+   "bytes": 10364,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/ControlBus.swift",
+   "sha256": "eded915407feb11e4e2c57245b2f7a58b0fcc255e6cc6c8fe35f6c4cbd615eb3",
+   "bytes": 12768,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/CoreSeekDriver.swift",
+   "sha256": "b01f635d87f873fc0728ea939df042b6edeec3fd6af0daa2d108e83021be0e39",
+   "bytes": 6388,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/CropEvidenceGate.swift",
+   "sha256": "fbdde7f199c635e0a4e75fcb1c850033b9b01a428092bad904e3bec9460234df",
+   "bytes": 4936,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/CropFrameEvidence.swift",
+   "sha256": "6576358fa35564b3cfead385c464f387c10dd23664ee128653ec1bc0fb37128e",
+   "bytes": 3741,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/CropStage.swift",
+   "sha256": "f42207d0d730a7469a4cbf3ea7f2a6d2423301ee49c96df733fcc73b319362bb",
+   "bytes": 5541,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/DecodeHeartbeat.swift",
+   "sha256": "1c5ed5f1b1d7a75132b5295d7640736a180d0c63720fd0f5cf7785f30d271d2b",
+   "bytes": 3476,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/DecodedFrameLeaseBridge.swift",
+   "sha256": "a438c511cfe57e5d670481cc0a5810f23af5e9ef7b2d1a37c67ca9e20a8b59df",
+   "bytes": 13459,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/DecodedFrameTap.swift",
+   "sha256": "53593d5f38172bf07298c5a51a4d7ae3842c720fcf248e0779b5327243e45168",
+   "bytes": 8741,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/DeltaEITP.swift",
+   "sha256": "7a6410caba22df6ddaf6ff254a82b7080b582c8dc704d55285442351e62dc788",
+   "bytes": 1545,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/EmbeddedVolumeState.swift",
+   "sha256": "e95c97abbc107372c6ff5228a2398338c58bc7d2b5771b9815eaa69ea68a15a5",
+   "bytes": 9257,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/ExactElapsed.swift",
+   "sha256": "fb318c21d63b0c36df799eeb532f73400455fbf8113ffbe27a742bf27650f296",
+   "bytes": 1807,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/FrameLeaseStore.swift",
+   "sha256": "1d1fd822acb7994a8d8ea2a3536651f596c2c5da1e3cc9f6feb931421bb34a07",
+   "bytes": 18086,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/FrameUniformABI.swift",
+   "sha256": "4a179d6eea3fabe5608983eac586b38cb3e1fb3229b9fb34ed70028d7ee3abaf",
+   "bytes": 6926,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/GamutMap2020to709.swift",
+   "sha256": "9e12f295b0840722eb980fc54906763d7dd07a3d6f7c0b884e50924ccc0eff54",
+   "bytes": 5895,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/HLSVODSource.swift",
+   "sha256": "f67ee45ee86448c0e896d865dabbccebcec333145ce3ee30596f20ee192ca1a1",
+   "bytes": 9802,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/HUDStateModel.swift",
+   "sha256": "98e6116affc7b6fc81a18148d338cbbdedfe347b62da089952340faa68fae2b1",
+   "bytes": 40251,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/HardwareDecodeReading.swift",
+   "sha256": "77233afd4ea7d4c56c7952305aac111f28d57921b7d5a60a62a6a7886040ed26",
+   "bytes": 2895,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/HostGeometryPolicy.swift",
+   "sha256": "658bb3cc3949f3f97ec70c1db41f71c3149c720decca19f7814f26328091b019",
+   "bytes": 8801,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/HostTransform.swift",
+   "sha256": "7d9e3f3f355689d6f1e558f1a14c5d096c931ba02ca3d5dbfa712f19bddd2d49",
+   "bytes": 4427,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/IdleReading.swift",
+   "sha256": "1e8ee7879ca8e4e9f8ad3a53201784b8c415099aa493590425f4ded510647e3a",
+   "bytes": 2275,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/LabColorCurves.swift",
+   "sha256": "3c0b037a22038fb6ffb6f3a325138520c334d33c81ef29c90ac1369f8fb7f60b",
+   "bytes": 2299,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/LabCropEngine.swift",
+   "sha256": "3d55228042fe10505de07b52537a4ca4b7863393f31713ec228de222c95bba7e",
+   "bytes": 9704,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/LabHLSPlaylist.swift",
+   "sha256": "69d3253200aa3a241193fffec4134abfa1c7b80c41d24aa245f3789b41a090a0",
+   "bytes": 15520,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/LabMarginOracle.swift",
+   "sha256": "dad334530c95edb8ec26130eb041ab0af4a3ab52814237ad9e7e131bae5dcbc9",
+   "bytes": 15002,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/LabMusicMode.swift",
+   "sha256": "9d958e1c85daeb927c0f3ebc099b554ab6cd5ecdf62edeb621e0f6c94b9f83bd",
+   "bytes": 4299,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/LabPGSDecoder.swift",
+   "sha256": "2f4bc0a68a5ec35599ca9827f6d044ca20f5a172a25b4ba4296e962692b1a0ba",
+   "bytes": 18116,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/LabPTSDuration.swift",
+   "sha256": "17798240ef3c71a6e366b13f5b1ef2d0fc0baac4322b494cc7af163e0f7ffa3d",
+   "bytes": 19147,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/LabStereoMetaFeed.swift",
+   "sha256": "2c41e1f15fa9c8c1a49c001e9762de17c4647045bc7375909e137cef8730640b",
+   "bytes": 7058,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/LabStereoResolver.swift",
+   "sha256": "c8d842db19e33bb10cf2c46394b9d69ef36db837cb4df45faf799d65b40a1331",
+   "bytes": 7942,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/LabVobSubDecoder.swift",
+   "sha256": "4c9b9ab9b5c5c638531b8de2b31b4e77ee23a85f333227cac95ad106c73daa4b",
+   "bytes": 18473,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/LabYtdlpAdapter.swift",
+   "sha256": "dc04b472b9feb7e36d8b3596e3d60f81b6f719a91221eab96c290a9af66c3217",
+   "bytes": 11865,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/Lane0Contract.swift",
+   "sha256": "d8ed4ffa8b186855ce19522f91bed980f226d718bdc75795ad61797a2686132b",
+   "bytes": 9631,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/LifetimeRegistry.swift",
+   "sha256": "e1845d11d671ff83daa627a499c3db6294c35bd7d2fbaca1cf0641ef4d5d575d",
+   "bytes": 16513,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/LiveControlActuator.swift",
+   "sha256": "aeb444e8423792f5372e3c850f400588271f5f9816c4ee23affbfc91aab5c9bc",
+   "bytes": 10361,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/LookParameters.swift",
+   "sha256": "466f5f0fd05691b8d3ad91f1ec459b798e73ce43088052d8705e438e0ed9ef70",
+   "bytes": 33297,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/MPVDefaultKeymap.swift",
+   "sha256": "bf52c10e77d61548300c277c37747a938720161166a3343e75ce36ac239c20c2",
+   "bytes": 2079,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/MenuCapabilityPolicy.swift",
+   "sha256": "c36513825245f4cdb87c4cc9f20c1d43a25f7c08c315a98672f7bdb88ca84822",
+   "bytes": 3554,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/MinimizeRoutePlanner.swift",
+   "sha256": "53dec8f4e1db834a5c94c772df899b926af8e080dda5d3a377046060f6070080",
+   "bytes": 1145,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/MobiusToneCurve.swift",
+   "sha256": "84839b2958cf1b6a03a34d483a65bba6b581f31d829aec219f7b4a9556251f9c",
+   "bytes": 2070,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/NodeSourcePreparation.swift",
+   "sha256": "d8292cd6fa0a43e0aeef228e8dd384653cc22046d3788db26e78e6d399e9251c",
+   "bytes": 10349,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/ObservationSurface.swift",
+   "sha256": "0c7a3becba9f56c8b05d5ce819f467d8bff753e8eec8d5e9a3a4e1d523cef1fc",
+   "bytes": 5851,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/OpenIntentClassification.swift",
+   "sha256": "c8371157ac369ffbc7f46ea707a57147b2fb349c2af04a9fee95c387a2e3600d",
+   "bytes": 2723,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/OpenIntentDispatch.swift",
+   "sha256": "57b52baebc0daa19be9f5953df839200be1b49c9d9895634982e4a9cef8afbbf",
+   "bytes": 1864,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/PCMOutputBoost.swift",
+   "sha256": "759477469f6b3122f8df28b207a8d303e93110baf68d27f91eba04eed15da17c",
+   "bytes": 890,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/PhotonAdmission.swift",
+   "sha256": "79878d7cb1e56fe042e5fbcbd97e8fb69c8a5eed316dd8ac9ab3e19055c0d5ac",
+   "bytes": 22541,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/PhotonAdmissionP22Binding.swift",
+   "sha256": "f3bd5cd5747be05720f07e386e1e2fc1e358915ff4584016d437b9dde374d160",
+   "bytes": 1398,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/PhotonGrainClock.swift",
+   "sha256": "b2c82e4356c385bd6d2e1f2c6257afe7131105743c702e7b9ead1caee603ffd9",
+   "bytes": 3575,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/PhotonGrainRuntime.swift",
+   "sha256": "37ee77bd9377fe0f5a6d6998e07509893c1a213e13a6564c6aacc80e59cf4b93",
+   "bytes": 14895,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/PhotonMeasurementP22.swift",
+   "sha256": "d936897eef77483fb28395c5326d283437fb05c14c751666878d2e0ee1d09d47",
+   "bytes": 4803,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/PhotonParameterPublisher.swift",
+   "sha256": "4c9c32a384a4b41134d2fceaeea1c32fcc68c029a09899a15610c385128cc133",
+   "bytes": 2063,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/PhotonPresenterProducer.swift",
+   "sha256": "aba35db3918f9825c34684950a6a1978581ac185c6819909f4a47ebaad24512f",
+   "bytes": 10639,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/PhotonSceneFeed.swift",
+   "sha256": "495fe016974d88939f85f396ca74e3542a37f6be3e5fff70e7bb9f4a9960f692",
+   "bytes": 1511,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/PhotonSharpRuntime.swift",
+   "sha256": "e21071e8791275f348276996e86e4e48ad8612590d42fa4bff49a40ad81dfd86",
+   "bytes": 9994,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/PhotonSharpShaderGenerator.swift",
+   "sha256": "1a596d389891e825941971244b29ddeff6e43e2c773294bd3c7fc6ebed5c3d59",
+   "bytes": 28624,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/PhotonSourceMeasurement.swift",
+   "sha256": "cc9c3cc0d796ce591d0b6d51655323387b3faf6cbe08cdc80d54914dadb16c22",
+   "bytes": 4185,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/PhotonV4Model.swift",
+   "sha256": "6446be75d53f03282a0ee22f217008ab36adb9ab257c35543c881d408aafeea8",
+   "bytes": 2701,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/PlayArguments.swift",
+   "sha256": "b4f2feb2a2768b496b1b326dd8af6a7063fed581907e398ffe8f90030f5de3f2",
+   "bytes": 1966,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/PlaybackCore.swift",
+   "sha256": "e96d93b8b16c466f6986bf6d1741ebba9c56fa84399d73c6ebb2bff2fb533dff",
+   "bytes": 91489,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/PlaybackPosition.swift",
+   "sha256": "ffe709ebf46668c3d2e2dffaeb98b90db94e57534802e543c055cabeaa9aaee0",
+   "bytes": 1941,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/PlaybackStateReading.swift",
+   "sha256": "62d3b3355ce28ead063dd27fbad5a0a2f859d02d851538373be16ab31c614be3",
+   "bytes": 2091,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/PlayerControlPlane.swift",
+   "sha256": "39b9a597dc994ff60b37c2c890604b6cda7277e9a297b142e3a365ada1e601a2",
+   "bytes": 4921,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/PlayheadObservers.swift",
+   "sha256": "5d8c618cb6449405d528a9d9d1744d4d52ff291625ec5e0206791c93ed63ea49",
+   "bytes": 2211,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/PlayheadPosition.swift",
+   "sha256": "0376f99fffa86c3433093a40ecadecea461d934782b787b2f546b76d8716bb15",
+   "bytes": 4239,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/PreparedAdoption.swift",
+   "sha256": "111949fc7b840f823e2bba5a6108f7cae70ad879bcea770142d4dbc43650708b",
+   "bytes": 1422,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/PreparedShotSession.swift",
+   "sha256": "d7e6636475d4e1565e43b9741d7946e8d6615642ec92325c457ffd079d3ffb74",
+   "bytes": 8613,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/PreparedVideoFrameSource.swift",
+   "sha256": "4cf79f5e4c93ec48087fa5e858ab9ae5d31d1103a6c62a2ba42b493ee1f6d1c0",
+   "bytes": 1256,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/ReadinessAnchorSession.swift",
+   "sha256": "84ab7c80c17d441405756e2fe7d4ed61d54a7c9219c496c3fcf61a9b249e2db3",
+   "bytes": 2455,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/RenderGraph.swift",
+   "sha256": "7eb0dfd705c11bd4ebacce0f6543882800472889e8315171ad4ba52d5f25b19e",
+   "bytes": 9658,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/SPSC.swift",
+   "sha256": "fcba3646ae6ce3430069c5153f26e3653d9692b97f1be61c7353b4f04919415a",
+   "bytes": 18052,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/SeekLandingStateMachine.swift",
+   "sha256": "b19f42e284c99b76db138353f7648100416f9e9ccebf6524135948e94bd4e2af",
+   "bytes": 46013,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/SeekLegDriver.swift",
+   "sha256": "76cef048e732378ed241031ba569f082847ede79afc3255a5f687f6a799540cf",
+   "bytes": 24460,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/SeekTagAdapter.swift",
+   "sha256": "da663d37d5556ef0bb98f1497d3e865de5c2ec2401584cacffd5768d5275b8e8",
+   "bytes": 8840,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/ShellSeekBridge.swift",
+   "sha256": "5689ac8756464a2fc412562749041ceb20384e2748ed60c49b41b5a715eb6dfe",
+   "bytes": 8318,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/StageGeometry.swift",
+   "sha256": "dc2a3b5d14aea6d35c0bf1227c3c6d0b4754bbf6fa8b6fcffb2fa3c5bd6fb3a4",
+   "bytes": 18781,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/StereoLookDistanceTrace.swift",
+   "sha256": "4bb14d9b4c2a5a2471ab2d903d1bf67343a1506717a460e4eba9d9a8dbda5f51",
+   "bytes": 4926,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/StereoLookFramePayload.swift",
+   "sha256": "6ba21719b82ea3a246b93c16f34587bfd145aa354c2bfb333472d8c03931fff4",
+   "bytes": 3298,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/StereoLookProducer.swift",
+   "sha256": "e186c615ed80d3accd7a95e8a0a2f3fc12e3483650caebfeac340a378d404296",
+   "bytes": 20812,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/StereoLookStageAdapter.swift",
+   "sha256": "926894dcfc6c7e0eac947d218d22df08d539869dce19c637e7f201576ca527e5",
+   "bytes": 5704,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/StereoLookStageSource.swift",
+   "sha256": "20f3d9dc7b741942fb5306b29c6c9571df79d58d7011fc989b594771b8d4501d",
+   "bytes": 14605,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/StereoLookStageSubmission.swift",
+   "sha256": "5af8f8bc305c42be0d9d06e39f34a86c8c5916254880316a8a09ba9c03ef8732",
+   "bytes": 7753,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/SubtitleRecord.swift",
+   "sha256": "f06818c2d33ac366ff24d5e6eea9535aecf94145fc64fe3a0ccabd2738d315ff",
+   "bytes": 1374,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/TapCropDetector.swift",
+   "sha256": "5cf5b3cd648c7058ab80a6e9b0feedc8e21f91d928c17834237d38318097ecce",
+   "bytes": 14801,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/TimingLedger.swift",
+   "sha256": "cfbcffdee47c245f98d0a6f203004df08c494bdf0ad17000bf562cecfaa77b16",
+   "bytes": 38385,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/TrackSurface.swift",
+   "sha256": "9c2b40f3d5225487c149ea60ed0e707b8416629135a733cb5db697b3ed31fb1b",
+   "bytes": 30240,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/TransferFunctions.swift",
+   "sha256": "1bd19a0351c39181a9f6b612e7d3c733d3ff379718b5d648d3084925c4420952",
+   "bytes": 1980,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/UniformPacking.swift",
+   "sha256": "5b99a191943f414ec50a54da5ca769341977789155ed4a0d8f34151b5e80f44e",
+   "bytes": 1039,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/WindowModePlan.swift",
+   "sha256": "34ae95ec28c8e6d830ffc99d0e105bb57706fa4d77f8b85d1a5ab0b9c79006d0",
+   "bytes": 8349,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/YtdlpProcessSource.swift",
+   "sha256": "cf2f1c3ca2079c7995e288f3b0790fae33f8ec86cbd228f0a2fc2e013b22e8eb",
+   "bytes": 7230,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVSeekComposition/SeekComposition.swift",
+   "sha256": "35524f9d9c186d25683b7352694d682f05fb06d180b99c94102c130e50f8f6d2",
+   "bytes": 19080,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVSubtitles/ASSParser.swift",
+   "sha256": "82549e219ef01fb69472b42d3b760a8ba5dd5f9eafc435daeb84485ac16d7d23",
+   "bytes": 24727,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVSubtitles/EmbeddedCuePacket.swift",
+   "sha256": "11a30b20bb43e425689b0182f340f77769679afe99d75bf889d1768c5abb7195",
+   "bytes": 8806,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVSubtitles/EmbeddedCueSession.swift",
+   "sha256": "6d314aaf3daaef67aced52b4c789f143a6095e8081a60ce45f9bbc38b5b533ae",
+   "bytes": 6245,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVSubtitles/SRTParser.swift",
+   "sha256": "56613088d5f8eebe1c64e4954c38c2300845627495dd60d16700c9434ea9f179",
+   "bytes": 6562,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVSubtitles/SubtitleAutoLoad.swift",
+   "sha256": "32d28bd11d7ab38900d6c05d5b1c44a14d6b82d42bd142d5ea6708f67910ceaa",
+   "bytes": 8639,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVSubtitles/SubtitleController.swift",
+   "sha256": "4b9a7486b8507856b292a50c19ed3f855394df9f1f866c1d71cb8eea6290d7b2",
+   "bytes": 6905,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVSubtitles/SubtitleCue.swift",
+   "sha256": "e17bdc5004041b291bb4dabe44631524af285c52904e270ccd46b681bd85ec8e",
+   "bytes": 1339,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVSubtitles/SubtitleCueDelivery.swift",
+   "sha256": "e32b5b85fae2427e7da66a2b5d9adcece486f0bbacf345b9b524a95eca636c08",
+   "bytes": 10693,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVSubtitles/SubtitleCueOutput.swift",
+   "sha256": "85240ba85c7cba7c763c0bd7b19fc2446fe4f60661971c041ff748e995133460",
+   "bytes": 4722,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVSubtitles/SubtitlePacketSequencer.swift",
+   "sha256": "1e5e9ec4f67b5313b38a3465cccf4888050e6da34062bdc895f0032de5288cfb",
+   "bytes": 2114,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVSubtitles/SubtitlePlan.swift",
+   "sha256": "3842a55857391b1ae9b9604052fc7d317e77e2dc597a81432843e825ed4fa0af",
+   "bytes": 30519,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVSubtitles/SubtitleSchedule.swift",
+   "sha256": "845bf18470daea7e7c71e5ab9e08cce9f83cff023971c35a4f6343ddfeb08995",
+   "bytes": 5786,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVSubtitles/SubtitleSidecarPlan.swift",
+   "sha256": "8f387a6b0310e7fb9ddc821dcb6955fc5374ede59c06a65d17807e31709b7846",
+   "bytes": 9518,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVSubtitles/SubtitleSidecarSession.swift",
+   "sha256": "162e20a3e8f80aff589ba8cdf9f2d75fee6a2964ff43579f48157a6d0a17f2cf",
+   "bytes": 14986,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVSubtitles/SubtitleTrack.swift",
+   "sha256": "2e2995b444e199910f2fb2a4bb24a33a030cd2caf3b9483dc84599da7d570fec",
+   "bytes": 6136,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVSubtitles/SubtitleTypography.swift",
+   "sha256": "331c8ad0ef8f64b7f418ce858239047cd8eef080070891368f6ad6adaee22267",
+   "bytes": 10718,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/GorAVSubtitles/VTTParser.swift",
+   "sha256": "39bdbf314336dce84def0c1bf30cf6fe93fbe1a2f38f194ddcd2150bce4d0e1d",
+   "bytes": 20114,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/StereoLookNativeContract/StereoLookContract.swift",
+   "sha256": "982d5be23228709ee20e348a3f6176c87726eee38f9d2a7fc6a3756119d98631",
+   "bytes": 16158,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/StereoLookNativeContract/StereoLookDistanceTrace.swift",
+   "sha256": "4bb14d9b4c2a5a2471ab2d903d1bf67343a1506717a460e4eba9d9a8dbda5f51",
+   "bytes": 4926,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/active-media-inventory-tests/main.swift",
+   "sha256": "e2379a1e6ffd90e0a96adf4d9ffbf184f053cbc96ffe1e574507fffdf65ed98b",
+   "bytes": 7366,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/active-transport-tests/main.swift",
+   "sha256": "c8278453d29fe5ac7df2dffecd9c0896195f8854220e074f417dbd576aaf093e",
+   "bytes": 7112,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/admission-tests/main.swift",
+   "sha256": "ea78c067d1c82e3b56e434da6238e97f5877fdbbcb4b0830b9dc162f22965a58",
+   "bytes": 45641,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/adversarial-seek-tests/AdversarialSeekTests.swift",
+   "sha256": "05a76c26537ebf6ea59bf4b113b3435566a89723866cebcd6d29a329b37ce9ce",
+   "bytes": 19032,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/ass-duplicate-format-tests/main.swift",
+   "sha256": "8630bf13dee00219954f07e05e80e2b0399ad2b67704a6c4ffdd977c8a95581d",
+   "bytes": 5424,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/audio-baseline-tests/AudioBaselineTests.swift",
+   "sha256": "d6d5a312b73ac1bcc95d7ee7c8f63d138977da8f30013c25b424404d96486cdf",
+   "bytes": 3499,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/audio-continuity-tests/main.swift",
+   "sha256": "03814077846e5d719f84e82ce241e33d437fe0a41df84ce91a18d01b0731f60a",
+   "bytes": 3229,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/audio-delay-tests/main.swift",
+   "sha256": "bd14b9c19710852e15f23f9aae0baa7e732f24816b277e57eb95276ab6da4e78",
+   "bytes": 7237,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/audio-interrupt-tests/main.swift",
+   "sha256": "9738d9fbffaf9f0a0ce062a29a4bff19d80658128a8853f2113cefe86887c2fb",
+   "bytes": 11166,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/audio-refusal-tests/AudioRefusalTests.swift",
+   "sha256": "1e64138644edff33b4e1a823bdea248d1295e0fb0a493e7b01960e7222b18a17",
+   "bytes": 5344,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/audio-seek-tests/AudioSeekTests.swift",
+   "sha256": "330c19122c2e4a114b1c5b5b1b98931380525a08847dc331546b1f7ea574b5f0",
+   "bytes": 7556,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/audio-test/AudioTest.swift",
+   "sha256": "ca219bd72f2b87bc177350de314c6fe22ee6aa2e83efc35cc96fbf47e78b4d0b",
+   "bytes": 14868,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/audio-track-selection-tests/main.swift",
+   "sha256": "b7742047c85ccab4a776658b2f4a7c79799c7f33b5f2e92d8efbcca594c1abbc",
+   "bytes": 3651,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/autoload-tests/main.swift",
+   "sha256": "d4ce436f4d8c0d3ec89d9dae03369863ae0693099e363b5bdf7186698dc79f31",
+   "bytes": 6290,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/avsync-golden-tests/AVSyncGoldenChecker.swift",
+   "sha256": "7f1193f8f6827f17ee704f5ccc7d8b668259c7c3160874aac24c63efff95fcd2",
+   "bytes": 3856,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/b-gate-tests/BoundsTable.swift",
+   "sha256": "3e53181fb3baa244ead365bec2ae90df4accdc6bc3a60287a36fb97ff9bf4c5d",
+   "bytes": 1725,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/b-gate-tests/main.swift",
+   "sha256": "a580d2d86d55376b39c5d9e66febba38df8eebaa938d788b9a06688f72c60511",
+   "bytes": 19685,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/cache-parity-tests/Package.swift",
+   "sha256": "8a9892d63fd4e054f884bf3b066386b11ec65c4bce1c92b67f0537f0a08a58df",
+   "bytes": 713,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/cache-parity-tests/Sources/cache-parity-tests/main.swift",
+   "sha256": "43e7067bb39a3d30828640f8b077e51513da8dbb2cc19f46668596a80fc97969",
+   "bytes": 12171,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/chapter-menu-tests/main.swift",
+   "sha256": "238084977a1e43f3a010a50a94b7e05c67e0cbf2c732b2f9064b10318669f12f",
+   "bytes": 4208,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/chrome-state-tests/main.swift",
+   "sha256": "7b0c19956919ba60707728ec583a635dc05cc9d12167f8af261ac91b80d86289",
+   "bytes": 8404,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/codec-decode-matrix-tests/main.swift",
+   "sha256": "d0c4d3b6c0185f673c264cdb4099a3d40b96f0ae2d5024dac42cd67ec91a6a28",
+   "bytes": 9800,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/coexist-test/CoexistTest.swift",
+   "sha256": "ba0d9aad4f425f733069de578ac58d76aae08219c9343ddb9bea441d3eaaac0b",
+   "bytes": 3061,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/color-math-tests/main.swift",
+   "sha256": "f41389022f202aa01ad688130cc4cfe9da46adf65b805582e8670ce50b2ae2b1",
+   "bytes": 203,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/color-stage-tests/main.swift",
+   "sha256": "76de7b5340bdc48b6ed935c14abe68da308e586d54ce3ceb977d003cd6dace0e",
+   "bytes": 4131,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/controlbus-tests/main.swift",
+   "sha256": "2f92e561c99bfeaf42c1bbd7c99d62213b965af19049212a74b0be3af65722d9",
+   "bytes": 7841,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/core-seek-tests/CoreSeekTests.swift",
+   "sha256": "0e73e7f002b134070b2e059f9043c1f5609529f800d94a88009ad8d8ea8a5cd9",
+   "bytes": 10321,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/crop-tests/main.swift",
+   "sha256": "920b49c84f1c9c169d4bb9081001617a7e3c312f4d51948d076d8c181d6ae792",
+   "bytes": 16974,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/cue-output-tests/CueBatchFixtureRows.swift",
+   "sha256": "ca1ed87fd0326cf40325c704b874d2ed80d1eed0b36cc3515cb24f7eeb9d7ccd",
+   "bytes": 11816,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/cue-output-tests/EmbeddedCuePortChecks.swift",
+   "sha256": "5ed2f11314484efb373e67e3d87a3e36a615eafc95f484e891a8278ddd943a02",
+   "bytes": 30442,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/cue-output-tests/SidecarFixtureRows.swift",
+   "sha256": "43b3d89f28aa734264d4fcd6766a153a96c9f0551549882e25640ee695df0101",
+   "bytes": 7918,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/cue-output-tests/main.swift",
+   "sha256": "55a1ffa0522071c9e418b3ded586eebdb6cd8a3904a9feaaa20d9173a90bc5c1",
+   "bytes": 26017,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/cue-sample-counters-tests/main.swift",
+   "sha256": "60b87bc8b9194c7575d20f7650d48ae1135739e9d11a0be1679c5bb347d5e6bd",
+   "bytes": 6114,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/cue-sample-out-tests/main.swift",
+   "sha256": "ea0a4a11d701e10011f534bd55f5e40e9edc46a84ab4caaf9703bc73e2787b50",
+   "bytes": 6501,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/decode-line-gate-tests/main.swift",
+   "sha256": "983ed5393deb6eccb2e8ce17e1a07e58c8babac06476ee62bf7b4ed1c32d3519",
+   "bytes": 5181,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/decoder-inventory-tests/main.swift",
+   "sha256": "4cf68257cf4163a4602802bb5b3f4489423fc24183438007ba22413f84fe2eaa",
+   "bytes": 4914,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/decoder-lifetime-tests/main.swift",
+   "sha256": "d3a155060f3f3712305ee920f7614eab8309dd994acf98edc2ee121ab2d6135a",
+   "bytes": 9693,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/demux-parity-tests/DemuxParity.swift",
+   "sha256": "8d64bedee08e3eda8a41ad3b923cfed0eb40270fca2cb5fe21e9053ba98a8198",
+   "bytes": 4683,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/demuxer-admission-vector-tests/main.swift",
+   "sha256": "62477ffe6aafe591eb08c51fc8bffa04975cc87af85a26427a1479c40dfa6a72",
+   "bytes": 6547,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/dovi-fuzz/dv_fuzz.c",
+   "sha256": "a378476d7984e6e3fa64bd47ccc564b047ee028fdea457959b5060623e8e3287",
+   "bytes": 3472,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/dovi-hdrtest/dv_hdrtest.c",
+   "sha256": "722672b0f11a31d60b633a99ea5640a621062b600e5b9671b20b58fc704da521",
+   "bytes": 4640,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/dovi-selftest/dv_selftest.c",
+   "sha256": "df047d18d324f854e8d449fcfe1c6af84bd562e003c53d0fd259a7539e6fcb70",
+   "bytes": 3173,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/dovi-selftest/swift/README.md",
+   "sha256": "1d00ddd80d531f11ee617ebcf9ea73be026d0edd2970827bb01b9b1a96373e1a",
+   "bytes": 1130,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/dovi-selftest/swift/kindcheck.c",
+   "sha256": "168f572172e48ab0b0158f36c103bffbf0a2211531e32c5c4862cac0f218a1ff",
+   "bytes": 465,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/dovi-selftest/swift/main.swift",
+   "sha256": "a69a219006b56cf87f2b3e856b32521131bec0c204e5aba7da39c2a4a7c94d13",
+   "bytes": 4899,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/dovi-vectest/dv_vectest.c",
+   "sha256": "14d1c067b483402e84971de20b3fc3a3c844a3e27acf451e059e75e900c99834",
+   "bytes": 26340,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/e1-headless-tests/E1AudioOut.swift",
+   "sha256": "ad9c9e47c55d55321aaa060b028bf883726ba51ded8c4d8798627e873b5d259b",
+   "bytes": 7342,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/e1-headless-tests/decode-vt-mac.swift",
+   "sha256": "a49d24e1a67ac6f654171728940093b7a195c6eda9de2c246ff6a3b2232e9787",
+   "bytes": 12478,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/e1-headless-tests/main.swift",
+   "sha256": "4e421d359bc2da87f0f64ec0949a9c140ab93d2befb81ca4d6231515bff422f4",
+   "bytes": 46555,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/e1-headless-tests/presenter-embed-mac.swift",
+   "sha256": "0ac6402a77acf5745fde6545e9550f31068aabf406e367d2950f37055ff04343",
+   "bytes": 4675,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/e1-headless-tests/presenter-mac.swift",
+   "sha256": "246c73206e61b637a9c30d7e60fd11b17b2a6d717d7d3e1d5f11251c948409e4",
+   "bytes": 6705,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/e1-shapes-tests/main.swift",
+   "sha256": "e5a56aa8d10c255b5c72238390817c717ddbf1a24a747821610878e4f4dd3a2a",
+   "bytes": 9753,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/e1-shell-colour-tests/main.swift",
+   "sha256": "c2c22e47842ab90b741c9366703ef1f54611daedc2ed439e83041b88e068f65e",
+   "bytes": 11835,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/e1-vt-live-gate/main.swift",
+   "sha256": "341f65b1961a750ae0da9d01b9bfda1ca3ca9b39d1071988bebd7d76832e3f62",
+   "bytes": 7758,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/embedded-cue-session-tests/main.swift",
+   "sha256": "655daed7f32509ed642291e13a1027b1333d0d715257426b8f642983df9511d2",
+   "bytes": 5852,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/embedded-cue-tests/main.swift",
+   "sha256": "73c4d3b2f095238a0457803e0d5eabcc4e555f9a9f71c5d90b048c60f658a520",
+   "bytes": 28604,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/embedded-session-tests/main.swift",
+   "sha256": "0a85943c10bab116f80b3503b9720599c97b2b82ff9ce9ba75a9562b09c85c82",
+   "bytes": 4655,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/embedded-volume-tests/HarnessSink.swift",
+   "sha256": "46b80e40ecfb86090eacafe161aeed3efc2aa2a73091b4f885067ab52e90fe1e",
+   "bytes": 475,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/embedded-volume-tests/main.swift",
+   "sha256": "6f371868af26c6e11da501592c648a81da8c3b64eea72790c80f372cec31d7be",
+   "bytes": 12956,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/feedrefusal-tests/main.swift",
+   "sha256": "dc7e762ed8c5cd627480046760e96b1640d2c221c7c86b7827ef9a0c0de28185",
+   "bytes": 5206,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/frame-dump/ConverterVariants.swift",
+   "sha256": "a26f872f55e7a5df2d782edfc1be96ccf70b708efd066ea9546cfc003c6d4963",
+   "bytes": 3179,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/frame-dump/FrameDump.swift",
+   "sha256": "a1b3683b4d990f66f47f0015bb10c4ede7c7c83908da14277696fc29433a4d8b",
+   "bytes": 7740,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/frame-dump/RawPlaneDump.swift",
+   "sha256": "b5fffd240abf0c02884d49e8ac6ba78ebd950cc3ecec355f21350678db9fea2d",
+   "bytes": 4835,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/frame-lease-tests/main.swift",
+   "sha256": "990598c9eb3e2f2347a5e4bad85b7324a7b8402a78f36bfe07ac358670a4b6de",
+   "bytes": 21403,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/frame-tap-tests/main.swift",
+   "sha256": "7fbc9194b8d5748a2f97c5e19b0b66bb231ab301b4b401058f5f31df15711f8b",
+   "bytes": 3074,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/gorav-first-frame/FirstFrame.swift",
+   "sha256": "2d069ddbdaeff4f14c0b4a59220aebf1cda9d7d2cf976ea15c2467966f56c58b",
+   "bytes": 5691,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/gorav-loglines-tests/main.swift",
+   "sha256": "84f4db25d62744bb0baa4e0f9787ab6c45c18841d0cc65570f96cc6b7c3c7e4d",
+   "bytes": 6188,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/gorav-play/GorAVPlay.swift",
+   "sha256": "8f17c0865dc78761b87f5476565528bbbcabdd6811b8779958e8ae6f37c8bbe5",
+   "bytes": 11345,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/gorav-presentsampler-tests/main.swift",
+   "sha256": "bcb66b2b5a368a69df24477cf1059c63264809cbd861e0bdb1eeead80f4b86ce",
+   "bytes": 4487,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/gorav-probe/main.swift",
+   "sha256": "1b908ddf866333ddc907b387a05a1fc98d032c7635ea47329ac005ca1e71649a",
+   "bytes": 6295,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/gorav-sink-check/SinkCheck.swift",
+   "sha256": "7a0ab1b23fd934cf8e80495a886a1149f07800e639c3d55b1479c6ee00d4e4cf",
+   "bytes": 2717,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/hdr-presenter-tests/main.swift",
+   "sha256": "8ea8c15eb3691036daaa60b320ec25b02c579d3db1e548936bc81480d10b8e53",
+   "bytes": 7239,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/hosttransform-policy-tests/main.swift",
+   "sha256": "acabaa5afa90f383d51d27d9c702c4d4e905e422028ce66f89cd05b37b210e01",
+   "bytes": 9198,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/hosttransform-tests/main.swift",
+   "sha256": "16460c56cea0c031c5907268dff29564c9d4182715d486d670a5a0d39a29e3d5",
+   "bytes": 8775,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/hud-state-tests/MUTATIONS.md",
+   "sha256": "5073a11b3b579776cde8a946695896a35d2359f7daad24cac2e3bfc92032356d",
+   "bytes": 1665,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/hud-state-tests/hud-fixture.json",
+   "sha256": "30e4117adf51fb4b80b26541489e5eb4137ee0daec79ed5463eb3fda42551dbd",
+   "bytes": 561,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/hud-state-tests/hud-vectors.json",
+   "sha256": "1b747f1485ba7471b932b60ad3b1e4c9b498e033adb7cfe7f932ab11766401db",
+   "bytes": 53342,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/hud-state-tests/lua-harness.lua",
+   "sha256": "003d65729c74a937461d032b8b1dcad2a36e11b383c4bef8189186b0eb5523fa",
+   "bytes": 4239,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/hud-state-tests/main.swift",
+   "sha256": "530e5aac2b37d27e9445ad75db4b0ce9691f64e821deeb98f71c7a2dc6489fc5",
+   "bytes": 14301,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/hud-state-tests/test_launch_state_request.lua",
+   "sha256": "f0180086c04bc6adbd9c1c8a42d600b1a6f83e4444b59b70f4575b9ae69e7ef0",
+   "bytes": 4305,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/hudgrain-tests/main.swift",
+   "sha256": "0f18c66cae5dd09f8cf3ba544100d81f1ca15533c74b0149b96a666958d8493e",
+   "bytes": 3556,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/isolation-test/IsolationTest.swift",
+   "sha256": "d48a158cc6d0658f0f3cc66a51612509e308feb7c46047806799987046905a64",
+   "bytes": 4049,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/k9-adversarial/K9Adversarial.swift",
+   "sha256": "db62989a206052c76943577022c396ada7dcdf5e62af21941fd7df59e8b4eea9",
+   "bytes": 9431,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/keypress-tests/main.swift",
+   "sha256": "b09776b8b50c79d51fa1e65b389d89231cf58fcec127e6c5f7daf985f3c9458b",
+   "bytes": 3435,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/l3-convert-matrix-tests/ProviderRunner.swift",
+   "sha256": "32337c216d41b3170b4b81a970334657b83292f95eecfbd565ed3b1122742509",
+   "bytes": 6075,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/l3-convert-matrix-tests/ReferenceConverter.swift",
+   "sha256": "80cceaaddd838217973ddfebe35a5abc00d28d00e0f81be4eb2c51f68c5088ba",
+   "bytes": 6235,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/l3-convert-matrix-tests/main.swift",
+   "sha256": "cc885d3df1de20c639394d0384a44f241cae15da676f945da0438a226967a914",
+   "bytes": 10837,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/l3-convert-matrix-tests/run-standalone.sh",
+   "sha256": "7fbebcab1d0926e128a84af1e138b43c01e96a18d16eb4cb7c015d4de279124c",
+   "bytes": 1830,
+   "mode": "100755"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/l4-hwdecode-tests/L4HWDecodeTests.swift",
+   "sha256": "cb50aad2477cb6e40ce374c70595a6f84bfc0ca89f2432d63e9280837a29c285",
+   "bytes": 25272,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/live-control-tests/lua-reference/README.md",
+   "sha256": "7c1b556339c2aae8b3f56cf8b44b55d41a5d6e954c8c8497138637ebe7754d79",
+   "bytes": 1423,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/live-control-tests/lua-reference/run-live-control.lua",
+   "sha256": "6bb3e49a6512e01f7cf7ae1e2f5e1a87a8e74b499d6fedbb986dca9cad31ab9a",
+   "bytes": 10866,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/live-control-tests/lua-reference/vendor/photon-live-control.lua",
+   "sha256": "4b8ec6a5b8e2f23be36900fc95e9c34a87705673bf2bef4fec69789401da6b76",
+   "bytes": 5014,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/live-control-tests/main.swift",
+   "sha256": "23095e83136db961b6c8b32c59f3773811d61ee97f1500ea673b992c074dc592",
+   "bytes": 13555,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/media-inventory-tests/main.swift",
+   "sha256": "ac93a35e5b8c924163518df6266bf2e72d722424a1c7fe185e9e00d6e63d7b9b",
+   "bytes": 4934,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/minimize-route-tests/main.swift",
+   "sha256": "feabd65b4df1fc5f50dce975aa6defadb7df1495bbf503acabcd73ef6b1504cf",
+   "bytes": 1723,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/misaligned-load-tests/main.swift",
+   "sha256": "015efe698bd6e07b9a0ddcc21c95445d00129550420e674373f2e3437b585f74",
+   "bytes": 7016,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/n6-native-tests/N6NativeTests.swift",
+   "sha256": "ccbb0d00fe79d335d797d0d693deaff38170f8da3ea06ec856508802efd1e39d",
+   "bytes": 7594,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/observation-tests/PollDiff.swift",
+   "sha256": "ca62cb9213c5004c319555df29122e6b5264a15628bfc5eda4a50f237768ff74",
+   "bytes": 10076,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/observation-tests/main.swift",
+   "sha256": "567390ce992021e6ec775994c2fe56e64a751f3646133587c5789b5b864bcc43",
+   "bytes": 5235,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/open-intent-composite-tests/DummyView.swift",
+   "sha256": "d85228c5746b38b5579108371ba597c29a2d7b7a671db9d2f09bc52ff41f8b2f",
+   "bytes": 251,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/open-intent-composite-tests/main.swift",
+   "sha256": "5601a32ff78d9f0ce7a7b9546e178da176008cd50b83c62c6096ae2e923046ca",
+   "bytes": 3171,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/open-intent-dispatch-tests/DummyView.swift",
+   "sha256": "d85228c5746b38b5579108371ba597c29a2d7b7a671db9d2f09bc52ff41f8b2f",
+   "bytes": 251,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/open-intent-dispatch-tests/main.swift",
+   "sha256": "5601a32ff78d9f0ce7a7b9546e178da176008cd50b83c62c6096ae2e923046ca",
+   "bytes": 3171,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/open-url-tests/DecodePathPortChecks.swift",
+   "sha256": "0b71e8250235df532bc3ffa53f4eb47d1ff040880cecfab7e11524c3215f417d",
+   "bytes": 3747,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/open-url-tests/LogLinesPortChecks.swift",
+   "sha256": "6fb256009d587d665660f1650386dce567c6d14f218c2d4e35c99b7453bac882",
+   "bytes": 6375,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/open-url-tests/PresentSamplerPortChecks.swift",
+   "sha256": "05256755e07c16509915274f267809f4519d7529710b8703c07cf63eff12db7f",
+   "bytes": 4742,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/open-url-tests/main.swift",
+   "sha256": "0e2b662ef5ea7a9653d4047f29254f63ecf5214e02497a1893e7ded3177342e4",
+   "bytes": 3753,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/original-pts-carry-tests/main.swift",
+   "sha256": "2e22544ba528c67340298b62273ce5f324f95dca0080c484a0b0118ea87cb2ec",
+   "bytes": 3889,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/parity-pixel-tests/main.swift",
+   "sha256": "e7cafa2f8f33b027d492f1ac6333183dfdd136e0eb109ebc3c56abb7fcc3e07b",
+   "bytes": 10835,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/pause-resume-tests/PauseResumeTests.swift",
+   "sha256": "fc74318cbead7f74c551096cd01ad27f5ae478050df4c75aad9abd1c13ca51d3",
+   "bytes": 18953,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/pgs-fixture-tests/main.swift",
+   "sha256": "ad9d4860099a7c8f1bfa9a6f5424ea85891bcd84b41459b7ff735086081b8eaf",
+   "bytes": 4492,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/photon-admission-tests/main.swift",
+   "sha256": "c0e2d58a9a28f895da400888ee06f73e0470fd70a196a87d4929766171f7c764",
+   "bytes": 13344,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/photon-export-binding-tests/main.swift",
+   "sha256": "14220815018a61af990f22f2e3dbc87d63e5b833a49dccddf44fbe07e878c42a",
+   "bytes": 73785,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/photon-measurement-tests/main.swift",
+   "sha256": "2bcd6829a1e99eff3135145deba8e7b2eab1ba748b28e6e03b3e6f95a6edd65c",
+   "bytes": 10874,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/photon-sharp-tests/main.swift",
+   "sha256": "441571a215ff8065f8482ea6b36a920bc8eaa63e49408ac83b1bd15a7bfa4548",
+   "bytes": 4542,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/playback-position-tests/main.swift",
+   "sha256": "331803c78fdfdd7f41e6e6d57e308da89f2163b6fe84912c20a3321085c603db",
+   "bytes": 9762,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/playback-test/PlaybackTest.swift",
+   "sha256": "8eab06f748e8b31c02768e4a6504dfa8631e9c3b2ea95296cd440ecedde29e40",
+   "bytes": 14670,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/prepared-shot-tests/main.swift",
+   "sha256": "87c4126a38a0c8f42206eb88a741fc375385fdb94d4b2504695919db789ebc40",
+   "bytes": 8809,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/present-heartbeat-tests/main.swift",
+   "sha256": "93648fa898cf8da591ca593cc7fc91aecf27b88efc47c123349fab7917a65f9f",
+   "bytes": 5638,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/race-witness-tests/RaceArms2.swift",
+   "sha256": "03cb7ac05cc86551129d95b1cf9e97e75764bc005d9ec75bdcaa1aeda6b1b532",
+   "bytes": 38002,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/race-witness-tests/main.swift",
+   "sha256": "7a14828de7adf3cce39ab4e632d6ccb061c29341a5dc4a23a6c3bbf08be41287",
+   "bytes": 54196,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/real-seek-tests/RealSeekTests.swift",
+   "sha256": "1ec32b58d127f6e1ee0cc88e1f7788ae8790e4be829994b5933bf945ce1a27a6",
+   "bytes": 7801,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/refusal-tests/RefusalTests.swift",
+   "sha256": "0a52b823c7078da69d293f21161b62cfa5773fd375737efc613f7aa9c6a4a572",
+   "bytes": 14329,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/remember-tests/main.swift",
+   "sha256": "a7299907534f9c6b1dc8876de9cab6987cc9e5cad28c5a6b06bdf79df5773ff9",
+   "bytes": 8883,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/remote-source-tests/YtdlpProcessPortChecks.swift",
+   "sha256": "43bfda1da87bfea174c3567be1b749a12d3bcc5fa1e0aee9ca4ed90a1c2d41e3",
+   "bytes": 15619,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/remote-source-tests/main.swift",
+   "sha256": "9101527133573bf51bae04b8542a4f971970f8bdd79fffc003083612147cdafa",
+   "bytes": 10785,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/render-graph-tests/main.swift",
+   "sha256": "fb75c8a9304c2daf93e2929a58becb26d82685b6a1710c27b2c51c69eda17b1a",
+   "bytes": 15803,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/sample-tests/main.swift",
+   "sha256": "60705e461e53f5f15659c9ef8798c54161d9a2a36eeb44c16b1b58476604a03f",
+   "bytes": 7828,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/seek-composition-tests/README-SEEKVECTORS.md",
+   "sha256": "faae543a4e28beb122de8d76f176ed74783cc9cc42ce5403f9e35cca3bcb2df9",
+   "bytes": 2079,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/seek-composition-tests/SeekCompositionTests.swift",
+   "sha256": "d6e79189517077893b0d338ef1ab46016472f93f61bb0b162621200795b8def2",
+   "bytes": 36299,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/seek-composition-tests/SeekLandingPortChecks.swift",
+   "sha256": "7afc59745d15b935e3f484bc935ce67a92f08e48bd8a0c2a5f51436c4ec6b89f",
+   "bytes": 25195,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/seek-composition-tests/SeekVectorPack.swift",
+   "sha256": "aeaa1460ee4432bd98f2e0b46a7702a8d8637640ab7945acea8b320ac29ad359",
+   "bytes": 6468,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/seek-composition-tests/SeekVectorReplay.swift",
+   "sha256": "e5e94aa3d30106a3d35d1ec2c873e54efe53ced0701df28d7f837415368698f7",
+   "bytes": 12057,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/seek-contract-tests/SeekContractTests.swift",
+   "sha256": "c630fffe0af481caba286ecfbe04516632998c488042405ab0756b96fdc86fac",
+   "bytes": 25419,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/seek-contract-tests/SeekTarget.swift",
+   "sha256": "8d9e190b4e9ad19986096dfd2167e16bb10ae97a2e6f58effa9f373a747c6139",
+   "bytes": 1270,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/seek-contract-tests/SeekTargetResolvePortChecks.swift",
+   "sha256": "d4392eaf714bf65d31f8d01a4220ce5d0aec0a6282da0f727759b98dafd9bee4",
+   "bytes": 2876,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/seek-funnel-tests/main.swift",
+   "sha256": "df355dee8258d53aa5c9bf092dbb1ee9d7a77569259cf62cfb3ed96e3141652f",
+   "bytes": 8345,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/seek-landing-tests/main.swift",
+   "sha256": "fd2c6e4738e6f9264d4aaecf456a3b1210c1be30315a898c86e852c3ccb2a59f",
+   "bytes": 265,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/seek-pacing-tests/ClockScenarioReplay.swift",
+   "sha256": "4ed363dac797ddaaf2909c2817394d83ede7369f1890b8f2acf22a344b30aecd",
+   "bytes": 2930,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/seek-pacing-tests/SeekPacingTests.swift",
+   "sha256": "ab9b46683eacc253bc1655e535c3b0919979d3e93eaf9781c99a3fe58edecca6",
+   "bytes": 11237,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/seek-restart-probe/main.swift",
+   "sha256": "89cd6c013227fa98c0da4f088d66fea1f89ecbd17a149230fe999d51f74d2a88",
+   "bytes": 8115,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/seek-ring-reset-tests/SeekRingResetTests.swift",
+   "sha256": "e5477027e7f8f5735bc4ea4aaf05f3afb418ba306337fa037cf899059286c268",
+   "bytes": 5282,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/seek-target-tests/main.swift",
+   "sha256": "52eef4fff7723f4b874fdfbeb5e4409a68c1557cd1dd6a1b31d6df3d8e271697",
+   "bytes": 2785,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/seek-test/SeekTest.swift",
+   "sha256": "6780e95396dfad756ea72c9c9be4afc16fb090d0a52ebdd15307a844f4408960",
+   "bytes": 4096,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/selection-owner-tests/Gate.swift",
+   "sha256": "93add73f8e71de04157ce49d60d00e649937c1bbb0d7710d34da86d204e14014",
+   "bytes": 492,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/selection-owner-tests/main.swift",
+   "sha256": "bd35273a28c314e6b01282b4a38464f13322afbfc80f767562b79bfa3e4bd315",
+   "bytes": 11558,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/session-tests/main.swift",
+   "sha256": "842efda4e3151de6627177dfbae0319d77686789efd99ed10fa95ed40d266817",
+   "bytes": 7336,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/session-venue-tests/main.swift",
+   "sha256": "df2284f906d01107ae817e530a8afdb0dbb8a7be064391db55417914276af677",
+   "bytes": 17421,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/shader-twin-tests/README.md",
+   "sha256": "b4d3d03b78fe2ff1d9ee5e8e8c9aa9e7e75558bf2d6930d2c70693cd7cd5c20c",
+   "bytes": 4732,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/shader-twin-tests/VRLookShaderTwin.swift",
+   "sha256": "d58a95b41b0b0cc019160fbb9ad8651aceb22418051adba3c82012350e12c835",
+   "bytes": 14337,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/shader-twin-tests/VRLookTemplate.swift",
+   "sha256": "0e15b6e79b519e912251644434e45ccd6001a4669b1aeb76e12c024a07657f42",
+   "bytes": 56714,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/shader-twin-tests/VRMSLGenerator.swift",
+   "sha256": "77b32c099bcf389bfd092803208d8f4a336006381f0cb4377e017f003abb6098",
+   "bytes": 8745,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/shader-twin-tests/harness.lua",
+   "sha256": "1fa992cb4be8d1c35d8e6c4f4b221cca4071f1e523dcfebb7338163eb07694a0",
+   "bytes": 2014,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/shader-twin-tests/main.swift",
+   "sha256": "b80ceb7a8e321e55a0ed61db943c8745c436a1edc74101ec03649194f86fb397",
+   "bytes": 3303,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/shader-twin-tests/msl/vr_look_extended.metal",
+   "sha256": "8d1c50c3c56c29ee23248b1ce120d2b745b1ca39f2e60c0eb002c68768e5575c",
+   "bytes": 42432,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/shader-twin-tests/msl/vr_look_legacy.metal",
+   "sha256": "885cf64583ffe6e0533662edb447c16deb3d3700faf9556f0fef71a31c538e60",
+   "bytes": 17692,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/shader-twin-tests/msl/vr_look_pack.metal",
+   "sha256": "ba8a8bbd65ca5f670bb7d62d6a3713fb21d65271d8b4500bd2a67349eae5ee7f",
+   "bytes": 53184,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/shader-twin-tests/sha256.swift",
+   "sha256": "19a572d068f486dc41951a33907237935425d9c9ce1e75134f33e13fa1e03eaf",
+   "bytes": 2888,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/sharpcmd-tests/main.swift",
+   "sha256": "f70e42c3d1fac8e6fc15888874a094c350b3359fa8a3b27cdd136b8a3d0a6f52",
+   "bytes": 4083,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/shell-mac-test/ShellMacTest.swift",
+   "sha256": "94511408c948a39779a5df5855f706ed1277240fb632b541d4c1f27fc3ddd2a9",
+   "bytes": 5397,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/shell-seek-bridge-tests/ShellSeekBridgeTests.swift",
+   "sha256": "95564bbe33d7e9d338231b5d160f521e84233f433add0fc5d1b3a74954591721",
+   "bytes": 18060,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/stale-pull-tests/main.swift",
+   "sha256": "a5a49d1e63ef85c6f339eafde7101bd8553e1e7b00786e07b205334209d7c7b5",
+   "bytes": 3179,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/stereo-shader-tests/StereoShaderCheck.swift",
+   "sha256": "b312f83ebf4052f14a0948ba57223d4e61ac7511ca73f49b00a0f1b579084c4d",
+   "bytes": 1625,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/subtitle-record-tests/main.swift",
+   "sha256": "14b381c883676f36f71b331830a7e6caa17a3bd032700f7f66d37e062e2fbd7c",
+   "bytes": 5096,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/subtitle-tests/ASSTests.swift",
+   "sha256": "29ff217a76a545f35662b043de98bef1554f0a3831907ddc75eae175bc832396",
+   "bytes": 15500,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/subtitle-tests/SRTTests.swift",
+   "sha256": "69d641c4d4e6fede663e0fdb7eb5159e0391ee8fc76d849e53a41afd9bb9a58b",
+   "bytes": 6569,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/subtitle-tests/SubtitleControllerTests.swift",
+   "sha256": "07a30631c0abfeaed6fddf2dddb13d8096f43ae90e3f08fff91161b1e32bdc84",
+   "bytes": 8693,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/subtitle-tests/SubtitlePlanTests.swift",
+   "sha256": "5ac1ec6f060f2bb5c03e80ba0be48706d8d6a93c7129077a448af836d9fc6d13",
+   "bytes": 28508,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/subtitle-tests/SubtitleSidecarPlanTests.swift",
+   "sha256": "c0083b356b4b4f997eb250c7148c7f87210acc3c9eebe54714e3fd661d17c507",
+   "bytes": 2960,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/subtitle-tests/SubtitleTrackTests.swift",
+   "sha256": "69b292108c6c7c1cef1ea76eb8f67cbf2c2dce7fa3631512f9e3f0986762c045",
+   "bytes": 8541,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/timepos-tests/main.swift",
+   "sha256": "982d540adc725974cb4740c46d8d3e719e0f7bb0bc983992a6ffd011a3ecb886",
+   "bytes": 12933,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/timepos-vector-tests/PlayheadTracker.swift",
+   "sha256": "6abeddd7398ac68126ffaa2c82e8e1f8b648a4b8ef24cb12f598fc3b8d4f52d0",
+   "bytes": 3355,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/timepos-vector-tests/VectorModel.swift",
+   "sha256": "a3a8402947998e3e78f9abb6a7251c6672015cdf273db3455a3d5addaf40fa57",
+   "bytes": 9685,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/timepos-vector-tests/main.swift",
+   "sha256": "538c77c8e8591b287420175171f9a483aaae5ef45ab0d58ca7aeea0fd5540f28",
+   "bytes": 13215,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/timing-ledger-tests/ClockScenarioReplay.swift",
+   "sha256": "9c8e5825563deb05f0620606464a441ff52ba5c4ad83bb9ee4e434fd181d6a07",
+   "bytes": 3171,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/timing-ledger-tests/SPSCTests.swift",
+   "sha256": "9c034ff3e7ae9b436fb068dc0a85d9e8cfd8641d9ad7c8c658527f24fb47c18d",
+   "bytes": 13511,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/timing-ledger-tests/TimingLedgerTests.swift",
+   "sha256": "73402a3b61042dd195b603304263ee45d157d29799dd61697a348d959b091c5e",
+   "bytes": 32127,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/trace-dump/TraceDump.swift",
+   "sha256": "5aaf0b36456ad8c768119c9268454a6a9100301ae92fe3313bff4e63b74f385e",
+   "bytes": 4707,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/track-surface-tests/FenceOwner.swift",
+   "sha256": "970cb391dfaa79efb264a06e6b46a9a5c007cf8666d1a20e16da6d11fdce237b",
+   "bytes": 219,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/track-surface-tests/main.swift",
+   "sha256": "feb4190e731abe5ba6cfd8e2ff65c75f85691cb8a11f23589b8a0cb22aecc2bc",
+   "bytes": 26939,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/transferit-resolver-tests/main.swift",
+   "sha256": "c96b57322e5fbac33c49c29a563c6bbe28d2feb54da9a9cb0e4ebde7631c1a4b",
+   "bytes": 8002,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/transport-vector-tests/main.swift",
+   "sha256": "5d8d8f0f4b1d0d5a12dfda4742ba296e225b7b08f4342c02037794ab3fc2455d",
+   "bytes": 6328,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/uniform-packing-tests/main.swift",
+   "sha256": "11bbe1ccb46c3794aa0383c090db0e22075537484074880855cc2197f2011add",
+   "bytes": 2415,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/untagged-color-tests/main.swift",
+   "sha256": "e16645eeed317e53a48e28e4d978a39cf60e33888c995e1c5f5964b1ba7e33fb",
+   "bytes": 11564,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/video-refusal-tests/VideoRefusalTests.swift",
+   "sha256": "0f21054409389ed4bfeb58633e1073969ea3fd04ef8f216284c698762160be0f",
+   "bytes": 6013,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/video-remote-open-tests/main.swift",
+   "sha256": "6944ecb9bec331754c7763dce6e4f54240bb24dcf8dfa355d1422b775d3910ae",
+   "bytes": 6350,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/vtt-parser-tests/main.swift",
+   "sha256": "9bd02626ec951866a7f6698d8e4521ad6e08e2050faddfafaebaccfe1f8f0a52",
+   "bytes": 11293,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/window-mode-tests/main.swift",
+   "sha256": "5132bdd4c79b7260bc3b5477ad98caf715abe44cd28e03e4f783831449892a77",
+   "bytes": 9820,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/source-lock.json",
+   "sha256": "9811ac2fa078a63ff0c41ff791bae67ba3f8a743324616b5b5bffc8bfb183698",
+   "bytes": 71707,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/App/AppDelegate-Menu.swift",
+   "sha256": "91cafa091a3c7cc3ab9a71ff6f331e28270e36e96e82b6d102523841ef99ebc3",
+   "bytes": 122669,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/App/AppDelegate.swift",
+   "sha256": "3031a7b9615cdbebec2f3916a2fff86aaae9f62547fa6789d2c56bbf69ab66e6",
+   "bytes": 186360,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/App/MenuActions.swift",
+   "sha256": "bfff57b488e5be0c1ec35ea76b3e244c6e06a69c102d1c625641791d4a70339d",
+   "bytes": 122632,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/App/main.swift",
+   "sha256": "7a94ff6c965e4f9a79abc3f5d7497f08fe68d320b9fef2bc475085366570e2aa",
+   "bytes": 2576,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/Camera/CameraLive.swift",
+   "sha256": "982f8da28841bf53760b90903ae8356ce19abeea05c8a0e863d1f2887048a62d",
+   "bytes": 29591,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/Camera/Eyes.swift",
+   "sha256": "72cf0496002dc5db31635e524daa4a5619ec26e63ce2037a296ca6e91d518024",
+   "bytes": 27986,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/Camera/FaceHoldMachine.swift",
+   "sha256": "10469228f957a42103c2de9474448ac54afd2146349afca06244e33908dc9f46",
+   "bytes": 11721,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/Camera/GorEffects.swift",
+   "sha256": "65c8000f43ff8f91dd29101d2547290249b8591005c83385ad0c1872d91bb85e",
+   "bytes": 15409,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/Camera/Pip.swift",
+   "sha256": "73fc8d5d6f99abe6564c38e049f1f59db2cb33ff9ea386bb839b2d6f3d633544",
+   "bytes": 22077,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/Camera/PipLayer.swift",
+   "sha256": "d5af0d3f6ec6a5bcda42783b029a40791b77e9355359778bc6eef4c97dd3864d",
+   "bytes": 14241,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/Camera/PollDiff.swift",
+   "sha256": "c43fe1d8834292f4a828faec223caf2b37094b79d38ff562660900d5a508b9f9",
+   "bytes": 3068,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/Camera/Pose.swift",
+   "sha256": "d6fcafe1df28b5c0ec3f6698d7347e4020a74707c80fff9b9b490fdd1de4e6b8",
+   "bytes": 73349,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/Camera/RecordFeedback.swift",
+   "sha256": "148d0d83dabedaaf05db32ec87569ff26386c3a98ce66e24f4ea9f9a38e08951",
+   "bytes": 9624,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/Camera/Runtime.swift",
+   "sha256": "a1a706500154a603a339a7097ecf71bbecc366b5f1663962878257762c0f8b30",
+   "bytes": 124053,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/Camera/Sensing.swift",
+   "sha256": "291335a7d96f88095b9f9922d6d41597c28e0523f2b8f9e9c0ae2b9b5d088bbb",
+   "bytes": 126627,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/Camera/WindowRecorder.swift",
+   "sha256": "febca105c47c8b5b164742836326d197a125e0b9c78caa8cd29c94bccc029b6c",
+   "bytes": 18607,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/Camera/WireFrameStep.swift",
+   "sha256": "7e0ebc0175c1089d5a0869d3bf512d2e142368c3235ff63cfbfcd0db40d86f9e",
+   "bytes": 58902,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/Camera/Wireframe.swift",
+   "sha256": "bb2fea8dc594938a64775e09865fc2c2bc92f6085a054d9deb41cbc6b3600de4",
+   "bytes": 130915,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/Controller/ChromeGeometry.swift",
+   "sha256": "ed844ced935fc1018f631f73c748239aca7e1907d43e633c7fe6ea479c329338",
+   "bytes": 26049,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/Controller/Input.swift",
+   "sha256": "3401072162f462316c8afb6dcd090b58b4e5e2f79c1c80b988e80cf07361d7d5",
+   "bytes": 42183,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/Controller/PPController+Geometry.swift",
+   "sha256": "274dba1f55ef08f0430929bd4be44987b70a9f65588e4f8a73cc419810f30649",
+   "bytes": 44896,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/Controller/PPController-Crop.swift",
+   "sha256": "eb104a974a334ed891d3fff0108d0df554be3e461351a0508179ffb4bcef3b4e",
+   "bytes": 178846,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/Controller/PPController.swift",
+   "sha256": "9779b70d55bb9a794f4eb857fffda078c28ad01c8fe462d82a56a8eccc4c62c9",
+   "bytes": 232046,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/Controller/Session.swift",
+   "sha256": "f29360a87161177a92f5b19a4e807b7d996c71091d5f61788220c2f647f00d23",
+   "bytes": 47240,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/Core/Build.swift",
+   "sha256": "106c4961a15b2ec5e88b9b6457fb8c3599b4f6813f743c4f57bca6a77326cb17",
+   "bytes": 18815,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/Core/Diag.swift",
+   "sha256": "9a468d7579efce30a0cb117eb25ccf5936671e4c7266cfbed24b87d0dc63f65c",
+   "bytes": 98421,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/Diag/UIMoveTrace.swift",
+   "sha256": "c0b33d6349434c7e2014fd56a3bc090527250890eda17e1cb648ada2e31e6f26",
+   "bytes": 8748,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/Display/Brightness.swift",
+   "sha256": "1f0e904199ea2876ccccfdacb206a41901feabc2a7a23df15b32d753401f5604",
+   "bytes": 35888,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/Export/Colour.swift",
+   "sha256": "699d743c9a5dc352cc91fa7ef0fa822684f90cc6f0cda4605012068a10b643ab",
+   "bytes": 139676,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/Export/EncoderAttribution.swift",
+   "sha256": "1aabf0634b26e34d0fee3c83a0bce34d2eb6a133dd95d2e9fb5636886cc02da7",
+   "bytes": 6017,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/Export/Encoding.swift",
+   "sha256": "2e6edb577b25def57a09a879f91b01b9f3b21a5bc9c67b00acf4ad08ef62c7ff",
+   "bytes": 217331,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/Export/ExportProgressModel.swift",
+   "sha256": "9521cf823b6964e4763fae3c23275968b73c65d7c8ba0f011130214c89f10aaf",
+   "bytes": 4047,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/Export/Job.swift",
+   "sha256": "9149300b599d36f810734edf11f01460eabd3c94e30a1abf3b5d2d880e4538de",
+   "bytes": 224156,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/Export/LibmpvSource.swift",
+   "sha256": "2a1f0ffa0b1967e467d4e24c671c271b62b34b758d7f3915d8f1eecf10ac8309",
+   "bytes": 48947,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/Export/MpvSource.swift",
+   "sha256": "e9fb423bba8afbb4801f5fa28e2aad2c3f7fb8d8607f49cfe39a35477ef04836",
+   "bytes": 75332,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/Export/Receipts.swift",
+   "sha256": "b292822d9c9d50bf3e94288114cbad9e1fa93cbd703274ba95b5d85680657b34",
+   "bytes": 205230,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/Export/UI.swift",
+   "sha256": "4f0cae38cb1a869bff83d3b77eb7c02fc750345dff54f509e5d8c0bd95e53974",
+   "bytes": 147219,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/Export/Wire.swift",
+   "sha256": "862fb4a3af6520009bcc26c2e5898a3b8f7d41c411392e0899549bf26020e758",
+   "bytes": 42055,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/Media/Archive.swift",
+   "sha256": "13689240a77daf84b0464b1b6b9dc7447d7e1159388c1c1e9c88d1f67cad858f",
+   "bytes": 158283,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/Media/Files.swift",
+   "sha256": "c45bb3b690bb69ae51363f07dbb98051038f1af6900283263a3d523fb0254003",
+   "bytes": 61807,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/Media/IPTV.swift",
+   "sha256": "c255f377ed76a369a7a69469d2c1109ae64051b5289f561f4c4a08fa71e8b9e6",
+   "bytes": 153477,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/Media/Mega.swift",
+   "sha256": "be86913a1cc629f9efdd37d03a21b9bbc04414d4e20af2b28dd76920b0e15b98",
+   "bytes": 10212,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/Media/Music.swift",
+   "sha256": "7868faf1f4fd5c67d555099e1af1c7e8609a5909695884ae8f535bbbc347be94",
+   "bytes": 122186,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/Media/PdfPages.swift",
+   "sha256": "bd176a9e50ccb216d09db73738576cb706bb0922d3ed9328faad75c02fb43abe",
+   "bytes": 4309,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/Media/Torrent.swift",
+   "sha256": "92d909d6aed1f00cf81aa2b47ace1c7fecc4cd4ff1c83fea9497db0e0561a4da",
+   "bytes": 212219,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/Media/Transfer.swift",
+   "sha256": "ce8d0e977163373567d729b0e858e307316208db4741643854f0005922a8d4f9",
+   "bytes": 206810,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/Platform/QuitChildKiller.swift",
+   "sha256": "4dbbcfc835bdd89d5bfa5f8134a022e38187d6ac3fb3c296b33d15553b427b25",
+   "bytes": 33819,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/Platform/Windowing.swift",
+   "sha256": "1c8f1b1068357b89948e6537399d866e19f29fbecb64dac4b8f1a8b4278e8318",
+   "bytes": 28094,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/Playback/Engine.swift",
+   "sha256": "3fec529b1a82983b1d8599113be07a5caa98df5936edefd099f61a627ec3f1c8",
+   "bytes": 26999,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/Playback/Gates.swift",
+   "sha256": "58d77e9d657bbd5463ffc97063ecc9daf304ea46112a34e9a4a8324f358f3348",
+   "bytes": 34685,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/Playback/Gorav.swift",
+   "sha256": "660ef4e19c9d211360b6490ee94a3b474175fa5081e35bda68e46d69fcfc8db9",
+   "bytes": 118528,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/Playback/MPV.swift",
+   "sha256": "14247ee80caf3c2371845ca02b9936e68014dfdaba9370887596b0fdc4c5b472",
+   "bytes": 130340,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/Playback/SeekLandingStateMachine.swift",
+   "sha256": "8cae77f61ca1742202c343dd97df4a152a7e7d24ce9b6594e57c007487d10020",
+   "bytes": 21255,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/Playback/SeekTagAdapter.swift",
+   "sha256": "bcf004e3e7fbf1cd5145b6c77c2fca40ac879b63e78369f8cba8faa0f4486518",
+   "bytes": 8623,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/ScreenCapture/ScreenCaptureEngine.swift",
+   "sha256": "f87b0a4a4e8b82cb245e220e375ee2397ca118a00e3734321daab06179e31755",
+   "bytes": 122335,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/Subtitles/LiveCaption.swift",
+   "sha256": "0f18f136b7a48f4c7ecbd6f5b92b65cf105d634a676a6c212e2675981addeee9",
+   "bytes": 34687,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/Subtitles/SubtitleView.swift",
+   "sha256": "5761bdbca759e745cd7de193fed0ace6cf2370cc82db1be12d23e06ca08dc8a7",
+   "bytes": 122741,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/Subtitles/WhisperModelDownload.swift",
+   "sha256": "2380037fe8f9a38d91babebf513c578ecd401e0a740b8e36dcb3989c8eb4d08f",
+   "bytes": 12303,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/ThreeD/Control.swift",
+   "sha256": "719a88c4f160c1b37ad11f09ac4cb35b890b2648d18674b3a98f6c3f37e41c00",
+   "bytes": 189868,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/ThreeD/Depth.swift",
+   "sha256": "9f8cb823e8b86381e6de2eef2eea12bf0e60e4992693a2be5f628693ea953cae",
+   "bytes": 229015,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/ThreeD/Prepare.swift",
+   "sha256": "f171d35c4e372f00617302491f158ea73bd5e8f44a82fd42eae6e109084b0a5f",
+   "bytes": 173383,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/ThreeD/Render.swift",
+   "sha256": "77edc3fca5706e1b99cdb90fc2d850c2b5eaf94bb932b70581c6803c66892ca5",
+   "bytes": 186266,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/ThreeD/Source.swift",
+   "sha256": "29c69e3780e3b3aa3c5070418497b3209a07758e7f309d70c84d95d9774362fa",
+   "bytes": 183156,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/ThreeD/VR.swift",
+   "sha256": "e5e26f5da506ac0c5185321d3c8a997101284129c9c1e0274ed789abfe805778",
+   "bytes": 156836,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/UI/PanelFramesDump.swift",
+   "sha256": "526fb71012df0190797fcd87f93e3faadf750c2c809fc520983aca207f2e84b2",
+   "bytes": 2594,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/UI/SidebarUI.swift",
+   "sha256": "11e2b1d995bfaaf413032d6db6c25fccde91c33c8cb0fb0bfdef1cefb54be2ac",
+   "bytes": 54082,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/UI/SpineUI.swift",
+   "sha256": "15faad0e74c09bb3f79ef1b92625b45d60599731e5e4a3a49f8f915744b0540e",
+   "bytes": 147351,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/UI/Style.swift",
+   "sha256": "bca7cd835309ea2d873b6dd35469293695c164ee5ecac11174aacac03a253708",
+   "bytes": 103908,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/Viewport/CropBars.swift",
+   "sha256": "904870920a3498375093fb573eac8b4ca8ba710b4f14f8f44248bcabec1763c9",
+   "bytes": 10760,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/Viewport/CropDetector.swift",
+   "sha256": "271882dbfcc5ca5f224cc569b5a7458b39a1f3a9b7e4f25a89038643ff553b6a",
+   "bytes": 71770,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Sources/gor/Viewport/Viewport.swift",
+   "sha256": "44668524117617a3e463f2a7af488f1269a213726119a66da92ea348d7b00e0d",
+   "bytes": 92915,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/199u-controller-map.json",
+   "sha256": "22b821a36af65684cfc69ee4680c0dd0dd7e40999e2b9dcca7cd30eb12fdc984",
+   "bytes": 407,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/199u-core-map.json",
+   "sha256": "24a93426c1ca2024e13bc1552c7c415484cf32906cd5d8d3875f1fafb5eff9e1",
+   "bytes": 7068,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/199u-display-map.json",
+   "sha256": "eb6572ce1e6104bee93467fd5fa4e8627c6ea6b0ade59a52e1cd839e28517eac",
+   "bytes": 4967,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/199u-platform-map.json",
+   "sha256": "a64419c35387b326b4caccc5d04dea52de25daa53ba58ffb0fd6d924d8318461",
+   "bytes": 4924,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/199u-subtitles-map.json",
+   "sha256": "2abbdbbefc6cc7e0a933b40b09c10dc2ceca88291bf4167d39716d3101e4bd20",
+   "bytes": 5770,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/199u_controller_sections_test.py",
+   "sha256": "9ba970fa4c118188b64dda437d3d3207350a05e3fd344ada54a730cef06cfc3e",
+   "bytes": 1628,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/aa_inbox_counter_test.py",
+   "sha256": "44b716a0834ad1b14b2cf58a5f99b6054f7b534d5dd259387460dee2553015ed",
+   "bytes": 4690,
+   "mode": "100755"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/app_station_test.py",
+   "sha256": "e0ce4f66ff2155e79e2a7a55a5c9a24e2bcbac1b825a2aa37cc7aa5a4deab450",
+   "bytes": 6329,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/apply-patch-noop-test.py",
+   "sha256": "23b824c5c5607b679d7266f7e2fedfa4610a2d16a37109d4694c353bfe5db27d",
+   "bytes": 1959,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/audio_leg_cannot_gate_video_test.py",
+   "sha256": "5d0bd80339f06ccebbb5181edc0f61246558fbdc58617b8ffe1f6bd9538d2e01",
+   "bytes": 10468,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/av_sync_evidence_scope_test.py",
+   "sha256": "f0f4902c53a68c918046789833d21ea00a6e92fe5c82d7f3c31090190870d8d2",
+   "bytes": 4998,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/batch_owner_overlay_test.py",
+   "sha256": "1743089b6d32bc5450719cb8e2af6cf3b3335d2f05c222beaab7ff70dad15ace",
+   "bytes": 8468,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/behaviour_step_verdict_test.py",
+   "sha256": "bb6ee10de019fdd914a62bd82d9a618fefb5e5a65cade30ed9d279787f53d3d7",
+   "bytes": 11212,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/build_app_hold_test.py",
+   "sha256": "6751a990ccf6f8175ee4d041162f82ea62985985640658ed54198c9e76ec449d",
+   "bytes": 4579,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/camera_station_test.py",
+   "sha256": "b3495a142d8fee31343fc9f6db3516412264c72c9a637ddecf6c62ebf3686b65",
+   "bytes": 6215,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/census-gate-test.py",
+   "sha256": "62a35d60dc45faf24ff170abaaa6ae36a19d886b53cc800bee9ce71cd526c4c8",
+   "bytes": 6489,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/census.py",
+   "sha256": "46f4ec706df52c106282f6086bbcea765a9c05d6a1a66abe0f8040203c248ce0",
+   "bytes": 9097,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/chrome_blend_wiring_test.py",
+   "sha256": "3ec48d1f755e01e72623312961a2479b59da296adc04593dc4245dcca9046eed",
+   "bytes": 5513,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/controller-pp-body-test.py",
+   "sha256": "da6928c5d21519b214b4fd4ed230acbddf36f37650add9f929010138aff221c0",
+   "bytes": 1443,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/core_source.py",
+   "sha256": "b7b313b3c444b6a7df2c2f7a48194076544086dd02fa4b3f6ecb89a706f005b8",
+   "bytes": 2604,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/core_station_test.py",
+   "sha256": "7714ef260eae7427663682066f496b94343c4ad4e37eaea8c873fe41ab262a60",
+   "bytes": 7976,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/crop-window-fit-guard-test.py",
+   "sha256": "3543bd06e8c2b82fb3c26e4d8b82f050ae0c0111fa17a648fd95fcaed1b7e771",
+   "bytes": 6593,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/display_provenance_test.py",
+   "sha256": "d1d0dc59052ab9772d7cce71736139f55a1aea7b83197478702fae35bed5b57f",
+   "bytes": 4944,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/display_reader_lookup_test.py",
+   "sha256": "ed65475bf6dda0137d1442998920abfeef1be186f1a8e5759361abae2070c056",
+   "bytes": 2975,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/display_station_test.py",
+   "sha256": "a56db17aea7891a81deeecbfe4f95f8791ae2721af9202d0c69dff6c2d78308f",
+   "bytes": 8367,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/doctor_records_test.py",
+   "sha256": "06686c9d1448c0d5ca0cf68f08e3f3c07b1bd5d45fb84444baa40135fec73443",
+   "bytes": 9203,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/encode-menu-convention-test.py",
+   "sha256": "4c22580c784dc567cf5f8fbe9398bf1fe1356e2da8d7ca091b6f568b2839afdd",
+   "bytes": 1582,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/engine_station_test.py",
+   "sha256": "f7b6093408daad144f6ee1d7f28c8b5128b527c005be2e4c9921208c8dc22795",
+   "bytes": 12096,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/export-accepted-identity-latch-test.py",
+   "sha256": "324dd56153ea7565717f9698c6c86c7444a5cd3fb2dd4c7999f76d1b21495ae3",
+   "bytes": 4646,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/export-capability-seam-test.py",
+   "sha256": "5419918748373f4af23f99d511037723a6f097f97cdbad42f560ff9909391d23",
+   "bytes": 8315,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/export-detail-log-source-guard-test.py",
+   "sha256": "a5793425b1f423bdf9c3d4ff250fcd9f395f83890b9338ec6fd41bc73c969eab",
+   "bytes": 2611,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/export-frame-diff-probe-test.py",
+   "sha256": "35a055a924465e8c1bb7aaae99bd034a4cb3118119732cca44d6151c35f5fcf4",
+   "bytes": 4833,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/export-grain-clock-snapshot-test.py",
+   "sha256": "fa2d7a3769937400a5d725eb960eee64208943329a3b072517c61912bd0df085",
+   "bytes": 2389,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/export-headless-driver-guard-test.py",
+   "sha256": "55d20db11268d33ec7c26000e2a3b6346005dddf9233088352d64000de19f200",
+   "bytes": 4187,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/export-inventory-refusal-map-test.py",
+   "sha256": "0634dc0eaf575d64337e9a6df3942ff03bdd18b63e80239edc06a54c78d2000c",
+   "bytes": 6307,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/export-mpv-canonical-parity-test.py",
+   "sha256": "3233004a5ef3389c13ec5debd75d773530bd6e93f91ff01db750c90b887ef864",
+   "bytes": 3470,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/export-mpv-playing-state-guard-test.py",
+   "sha256": "f24f6cd6e579a3538570fd6e18e01c1c8e7bf6178c007011435f21230069b0fe",
+   "bytes": 7410,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/export-mpv-png-compare-test.py",
+   "sha256": "ad2855ab35b5a45ca819a4cff3bd5cb0133f01502d9c424f4c019279d550e037",
+   "bytes": 3956,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/export-mpv-process-source-guard-test.py",
+   "sha256": "447bbcca5d269f5abfbc5b7b9ef72ff530da378baefcb15360bf39e052e2b70e",
+   "bytes": 4998,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/export-mpv-render-producer-source-guard-test.py",
+   "sha256": "ff26ca1b419af1c9919b3291d27931b3c561e954de87f6180dac7f7b6df1cdd2",
+   "bytes": 3691,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/export-preflight-timeout-source-guard-test.py",
+   "sha256": "dd784da2b3ca026d969f400f8317b1deeb3ff537732c22ef238ced8c86b17701",
+   "bytes": 5505,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/export-render-route-bind-checks-guard-test.py",
+   "sha256": "f16f34af5df4c4bc8c2c6d2839cad00e2a92a90cc72bb8bfb4dc8771c877f9f1",
+   "bytes": 4175,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/export-render-route-wiring-test.py",
+   "sha256": "1990b5b6f217b776bbe4fc622ad32fa7a8f6399d493d0c9d8f794edda0f30db1",
+   "bytes": 2858,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/export-render-speed-row-test.py",
+   "sha256": "c2167f89265cc04a08eb3d7bb932549af0a1323a4e6340e437a26381fdcb9222",
+   "bytes": 2184,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/export-render-start-identity-guard-test.py",
+   "sha256": "710e417e5607ee4c1c2ee33e2bf3b8ce7dd1dd665242d3c4b14d0efc0a63b673",
+   "bytes": 2667,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/export-runner-close-wait-guard-test.py",
+   "sha256": "b2b7fb1a0786c0486718f6d586feb0fa79c30e26ad5ad17f2b25fc55e64dd6e7",
+   "bytes": 2033,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/export-screenshot-16bit-layout-test.py",
+   "sha256": "08adbf9f4f35766f5649631eeab4cb9cf86bc646f653b34ab233d1df9fe69d27",
+   "bytes": 4571,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/export-sha256-file-hash-source-guard-test.py",
+   "sha256": "73406066feec7ea8ece2ebd88d35db3e24784a39f00af2872daedf178f995776",
+   "bytes": 2016,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/export-start-panel-wiring-test.py",
+   "sha256": "cc58b05bb4601ff4a52e73af74a8060b27a9aec471f83a7eaf1eaa199ce67439",
+   "bytes": 5995,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/export_log_ring_test.py",
+   "sha256": "7757dd756b58aca638130d8974fb00288c7a932e547a5409a894e85515293072",
+   "bytes": 5416,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/export_receipt_line_test.py",
+   "sha256": "0f55894d1fd9011122b801675fcade0a560e63e90270766c9a95b99de81c76ef",
+   "bytes": 5338,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/export_render_stack_packaging_test.py",
+   "sha256": "309f01c82f4ed78efee3cd67df4c75352c0dd063525579f23a4086b70e1f432a",
+   "bytes": 9078,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/export_stage_cost_guard_test.py",
+   "sha256": "88e22f7a62d1edcc6752f5b03aa22ee318f74ec35fe1dbd4c51e8490e1ae3926",
+   "bytes": 5792,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/fade-typecheck-test.py",
+   "sha256": "1d20d1905ae80bbe89454f7a6205cadb8a52f63766f6b332b8b37098a12e9d53",
+   "bytes": 2581,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/final_qualified_owner_overlay_test.py",
+   "sha256": "e13826c2e818c73b6d5cfb0ca37dcd68913959b9f221cfbb258527f44a23f867",
+   "bytes": 5976,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/full-station-overlay-test.py",
+   "sha256": "8abf1a27b3f7884cf3cf7ded9b9adba78411c349fdad6acf5d772b933ab75c56",
+   "bytes": 3205,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/gate_manifest_naming_test.py",
+   "sha256": "ecc4b6af979a441707f01e9e600b16f75ee176d997eab3fcb909f79f568fe387",
+   "bytes": 4038,
+   "mode": "100755"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/gor-export-cost-row-cadence-guard-test.py",
+   "sha256": "98b9f472b4434e0fdc60054d458a2df2ed7d5f5ba07b5315ed013b2205c55089",
+   "bytes": 1473,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/gor-export-cost-split-guard-test.py",
+   "sha256": "15eda93d94b1d5d7c2bfbcfe296aed2ddb41f07b3634bd369d0592972a85a971",
+   "bytes": 5743,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/gor-export-disk-preflight-guard-test.py",
+   "sha256": "c4373aac30aaa5ed563347573d8666c2302248ead274df6968651f7ba8a280f8",
+   "bytes": 6085,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/gor-export-encoder-label-and-plan-gate-test.py",
+   "sha256": "4f8b47528041900d7d1c39e590ba1a7ff4b8f4a3d1f39304bae02c9b9c45d710",
+   "bytes": 5431,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/gor-export-false-failure-guard-test.py",
+   "sha256": "a6015f57f870f73ee55dee2f43b88cad4fd006a2713e000b56fdc453e5e44244",
+   "bytes": 4800,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/gor-export-fifo-depth1-guard-test.py",
+   "sha256": "3e887edc7a54c079090a4d7965b6be371bb24f94f25c4c8834708ef324d3567a",
+   "bytes": 6570,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/gor-export-frame-path-default-guard-test.py",
+   "sha256": "820be70db0d55aebb16fe59cbe209994af2a0248df41f1322fe101755a3fd7be",
+   "bytes": 3063,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/gor-export-look-number-guard-test.py",
+   "sha256": "0336b3bd292b8a41d585830f92e006179d9bdecd461714787ffe6479d7eaa916",
+   "bytes": 3854,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/gor-export-progress-model-guard-test.py",
+   "sha256": "c832ce70af9e41452bf614c83fef07ddbd0219c18e28b86c039663214c3cf5c8",
+   "bytes": 4656,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/gor-export-start-identity-guard-test.py",
+   "sha256": "80594716125b272e0c2b46d5c4f962550b550e46f662bed1af73b72e24051e54",
+   "bytes": 4269,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/gor-export-total-cap-guard-test.py",
+   "sha256": "1c15bffa45950e558c5bfc7d279b73634d52519961b8e4f5f4d36c27a41efc44",
+   "bytes": 4072,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/gor-scratch-root-guard-test.py",
+   "sha256": "206242f3498c37db248856c2eb0617e90e1d2e25acf334e2ae400f60ffa4d075",
+   "bytes": 5792,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/gor_gorav_core_edge_test.py",
+   "sha256": "e1c125c4a28a319f70683ec668c918b7df45c5785be42fba487bef04549b76c5",
+   "bytes": 4593,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/gorav-station-overlay-test.py",
+   "sha256": "043bc5ed09ae93752285acba105a6afbebae3e6163978c7cc098757d4107323e",
+   "bytes": 4501,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/gorav_decode_line_wiring_test.py",
+   "sha256": "edbdd62c9c6f178969d6b0bc190ee5ca466cb9a0b96e6db728c49ca7814bf47f",
+   "bytes": 4167,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/gorav_vendor_untracked_test.py",
+   "sha256": "d59bf52c185b1a3bf60c0da922abf55fadb187ee1c82d21694d9d02216295b55",
+   "bytes": 6310,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/import-first-tail-test.py",
+   "sha256": "be9e476860d4e50e649af43673a1b7497cd28cbd6196af389d81229063470b16",
+   "bytes": 2247,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/iptv-listener-lifetime-test.py",
+   "sha256": "adff1a159e5520da840fa356f70a69c544120c7f83842bf2817f3971234caaeb",
+   "bytes": 911,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/iptv-live-search-wiring-test.py",
+   "sha256": "c3e9de26f18806308ab139f366731c21093c9ad83838e582f367df1782708430",
+   "bytes": 5479,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/launch-watchdog-order-test.py",
+   "sha256": "c90c412a51d3fe33d0e74874c26e7b2cf846b300a4f2ea0b0a006c5d83a5bb5c",
+   "bytes": 6327,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/live-host-proof-test.py",
+   "sha256": "ea3f0ce8a1074f4fe74e8867b13455b3022a1f1abbb06b373010c9a757064cbc",
+   "bytes": 5580,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/live-host-proof.json",
+   "sha256": "bff2e00f4c0012806a463cae3b304f81553a90d79d503742f8c88cfdc320f820",
+   "bytes": 1643,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/main-thread-timed-diag-test.py",
+   "sha256": "c40b37076c40cd8e520a16040cca65c1003735dbfca0a132ebfdebfc7c079eae",
+   "bytes": 3223,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/measured-typecheck-test.py",
+   "sha256": "11138553019cc19bee1fec4f353348bd8229fc368a56bf24c0968a11386a778c",
+   "bytes": 2197,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/media_station_test.py",
+   "sha256": "ef9628ee6e40cb35395279e7053a5ca2a91f28c778c6a2e20089358a15899ac3",
+   "bytes": 6819,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/migrate.py",
+   "sha256": "a2694737777ddd4b375cf244125ef885c20fbcf6952ace4642ec223ab119304d",
+   "bytes": 7360,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/migration_test.py",
+   "sha256": "53905208851054b3ce4d0e3764575b67240d75d3cce2ac2d39fdc829deb3e23b",
+   "bytes": 7614,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/modes_station_test.py",
+   "sha256": "b88507caccc9b57f7ae3e480d3bebca91fe5c779a6cb00f23dd3b688d9abbfb0",
+   "bytes": 6309,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/mpv-onscreen-cache-test.py",
+   "sha256": "3ac76318eff366ef1482530053deeab0dc7e7bd343c5f3b897620bd1fae3adc7",
+   "bytes": 3333,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/music-mode-audio-open-guard-test.py",
+   "sha256": "2fd62b5501b4fb50a81e3f3d9da9663f3672e38f7937fde7ce1209a1f306bd20",
+   "bytes": 3907,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/numeric-typecheck-test.py",
+   "sha256": "b1a480aa059066de88433d2bec115f1bbb44b46525818ef26aa78bd73baf1bcd",
+   "bytes": 4096,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/overlay-old-sources.json",
+   "sha256": "9bfb011d631f1c6ba2fc48e051cfe77a840aa80860e76f55e6d7e7140bfa9ef5",
+   "bytes": 3878514,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/overlay-retirement-test.py",
+   "sha256": "b556a6ac93ad7bcdc89621b0bbb0b614a943e85ab43a608afa0321ba8fa23bd1",
+   "bytes": 5233,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/pacing_clock_kind_wiring_test.py",
+   "sha256": "b1e9dd8b15331b080b4b06e3bb5beea97ca0c50740689ec8e9d1fffbd87de38e",
+   "bytes": 6733,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/part-text-strict-header-test.py",
+   "sha256": "c695cc2a7c8ef1ffefb689976a39c9daf673a56afe17dac11146e8e781b14819",
+   "bytes": 3182,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/picture_station_test.py",
+   "sha256": "4d7bf956f4590f31f02cc30c666fb9c82cec26258417fe598175483db5447fb6",
+   "bytes": 6212,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/pin_lifecycle_no_leak_test.py",
+   "sha256": "6f2dd157909848ee1e4b85016591ad7c8df64ec5042c9b1e52619bf777e23c25",
+   "bytes": 6657,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/platform_provenance_test.py",
+   "sha256": "51ab32624e4d2fcb4f409d43468a920f9afb42c90c4ae91fa97a90f8cdf009ad",
+   "bytes": 4865,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/platform_reader_lookup_test.py",
+   "sha256": "56d07eee7b7ee12b330560afed3c54150ab7db47b8e6d73413e1ee6b24e200a9",
+   "bytes": 3102,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/platform_source.py",
+   "sha256": "92c0dcb2f2c3db0ec0a2d19f0ecb8b866037b30c1bee308ead8bbf8d5f1f07a9",
+   "bytes": 4410,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/platform_station_test.py",
+   "sha256": "40639813d9e1685ec02d08ce8edc880b66168425ca0f4e9f91f03feb7438f317",
+   "bytes": 9428,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/player_station_test.py",
+   "sha256": "3327f27a83ff926cfbd5e98e4041996d264c978221c84c4c26af130717a65497",
+   "bytes": 6674,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/policy_regen.py",
+   "sha256": "211a488b801bf4058d030cb0fa3d9bc0e0b2805d9484fe6104cacb6dffa82779",
+   "bytes": 10111,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/pp-split-additions.json",
+   "sha256": "5a5a16189dbebb722ad322312d66c20a35316781ab6d85db1be54d1a916c196a",
+   "bytes": 1508,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/pp-split-helper-test.py",
+   "sha256": "b36641004092a6910019d5a0a92ec6b09c8d6f8d6da200e95bc68ace08f83287",
+   "bytes": 5128,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/pp-split-historical/CaptureConsumerRules.swift.6888f672.txt",
+   "sha256": "6888f6720ce649e6f1dcd29f26d2796ecb962d9ba88c622d314df5940f9b4703",
+   "bytes": 958,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/pp-split-historical/InputController.swift.ea5cd9d8.txt",
+   "sha256": "0ec864e76b371027d9027d3f82351c14f341a118dfd3048a140791e326da1a85",
+   "bytes": 23846,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/pp-split-historical/MusicModeController.swift.4274ef85.txt",
+   "sha256": "4274ef855ba067960ee785fde4e49d3203068a6c177d3df1de29146fccc3b50b",
+   "bytes": 8078,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/pp-split-historical/PPController.swift.ea5cd9d8.txt",
+   "sha256": "5d56118360318ee546903aa74ccfa88c2bcea214447017755b889425d5ab659e",
+   "bytes": 242112,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/pp-split-live-declarations-test.py",
+   "sha256": "48d4966688aec1bd6fc4cac6aed8e85dd88c881a112c93bd2eccfa36dd26cf99",
+   "bytes": 8925,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/pp-split-manifest.json",
+   "sha256": "b99db295a7db5d610c691ac67c5bac6c95cd19020f0301c79d8f26740b57fe31",
+   "bytes": 1972,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/pp_split.py",
+   "sha256": "8a93526a4a4e0affe47e659bbdb4d703447988207b84f072fa9e76e4efd8f42e",
+   "bytes": 14161,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/pp_split_gen.py",
+   "sha256": "b77fcb4a9f5aadb4a2f782a6050af8f0719bbb65409e813e926241b903fbf88e",
+   "bytes": 3402,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/pp_split_verify.py",
+   "sha256": "5e1cedd70f87ed5f316e09a9a0800af06fbae62eb4d48bbb6282f4bff5d680ea",
+   "bytes": 4659,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/preview-fold-test.py",
+   "sha256": "b55ef2e9c7aa7c8314b05458b61259d58e22b451e344c335e3d524433b7a2629",
+   "bytes": 6519,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/provider-marker-test.py",
+   "sha256": "234910765c2efb30fd6ad30de9481d41f7afb20b53814c9a8f8e00eee85850f9",
+   "bytes": 2779,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/push_gate_rename_tolerance_test.py",
+   "sha256": "e2f3e93bd5e9ef763455c39500c14d426b5b690ff5db669101d0bf1f86374c75",
+   "bytes": 1853,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/rendergraph-historical/RenderGraph.swift.51b52a13.txt",
+   "sha256": "51b52a13f7cabd8120daa4ea7e81f031851674172b33ffe7cbafe1800cd4501d",
+   "bytes": 10111,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/rendergraph_retirement_test.py",
+   "sha256": "7b9498543cb45a10659e85eb5a323a0e5d29cef6f2ec6124fdf97a4edbdbb255",
+   "bytes": 7862,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/resolve-unit-test.py",
+   "sha256": "e00aa060cb241fc8af798d4f3666bc57fa66ca5423e2dabf167dd65bc8798120",
+   "bytes": 7676,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/resolve_unit.py",
+   "sha256": "bdb5113f62096191cb8c08bd6ff05b8e2f81aa1f411038cf56cf844c5445bd3e",
+   "bytes": 6956,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/retire-overlay.py",
+   "sha256": "3e024f037750e5cb374534ca05a624cc78d2ee477b0ac886b2556058a5dc0345",
+   "bytes": 5191,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/retirement-closure-test.py",
+   "sha256": "bc9975fa65cc9a3ccf4811767c5ec08b36f122bd4b878d9dd6a2f052d6d45909",
+   "bytes": 3604,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/retirement_ledger_sync_test.py",
+   "sha256": "d5d4b9e535b5109515e6980a5acd3d3c507dd118d8f351066763f2a130eddfdb",
+   "bytes": 7968,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/retirements.json",
+   "sha256": "dd40fbea195c87f7c394a6b93a981e7e2041617002eae0b42441e9ce96e0ed37",
+   "bytes": 147292,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/section-source-pin-test.py",
+   "sha256": "a30ee82b1e3fd73e3413c41ae31d8b4639506a091be86e1ba00dafd4adc8ac79",
+   "bytes": 2718,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/section-text-exact-test.py",
+   "sha256": "acf43b5388ce3ed3e326fce20a3f4b10ab10520ade150ba4d769cbe4144b9aa3",
+   "bytes": 2224,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/section_source.py",
+   "sha256": "4bc5c7f721a2307d4d83e37a25451619a34a7dbf57f86ab8289de315569cca07",
+   "bytes": 10236,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/seek_wiring_pin_test.py",
+   "sha256": "92eff2a259f26122a000acacd6f04ccb957ea56acea76aaf0029fc810ed0bc01",
+   "bytes": 5777,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/session_station_test.py",
+   "sha256": "84a329c5cbd6bddea8c7fdb1db3d2c35503b20d2ffd04cb9cc480950d4f6487c",
+   "bytes": 5864,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/slice_manifest.py",
+   "sha256": "11f32e7597dc2ef144f546d13807f3f1c2a199f6a063b98ca0e7698ac4daa50b",
+   "bytes": 3777,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/standalone_ownership_test.py",
+   "sha256": "4069ccfe71466ba5b381b12ee77ec2227cc6bb646481dfe4c0e61ea35f17434c",
+   "bytes": 21378,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/station-header-strip-test.py",
+   "sha256": "eb8fac93927d00600c0edca8a849723d5d508f1453d47da0d5870653ae159378",
+   "bytes": 2836,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/station_pin_commit_check.py",
+   "sha256": "470cd090b8ac2b2adf438dc623fb72bb995b8bcbcd26d365e8c83935dc8cdd92",
+   "bytes": 2594,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/stereo_station_test.py",
+   "sha256": "d733e3a4f2111e5dd9234ca02943300405e6e2bb5750694ffb321d165b9d683c",
+   "bytes": 7266,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/subtitles_provenance_test.py",
+   "sha256": "478a0c62675feac9d859478fa130eb15cc789687d71327af4e63270fb0a48e64",
+   "bytes": 4878,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/subtitles_reader_lookup_test.py",
+   "sha256": "5904483fdeb3a929ba0183a755e146e743160ec54528a299c33df9479c9d25d9",
+   "bytes": 2239,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/subtitles_source.py",
+   "sha256": "b940e69a69f3f271aac91433982a43631f6f98b2542cb1a2f5c78b42407f220d",
+   "bytes": 4459,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/subtitles_station_test.py",
+   "sha256": "be85e70e394783034711b6f23a43277791c95293d9734cccdbc96d9ca6ce8ec1",
+   "bytes": 10067,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/swift-static-compile-gate-test.py",
+   "sha256": "0be76edd4bd6f53b96d251cf429552962a1e534c4edf12e73aeb7e16e6357f5a",
+   "bytes": 2956,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/test_exit_codes_table.py",
+   "sha256": "dc224992a2b1635596c94f35af4a8f09573f94e9007aa857d1d69555995a8f4a",
+   "bytes": 3707,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/test_radar_batch_equality.py",
+   "sha256": "3e04c9f2010e08edd034c0cfc2303a049a6a2acd64363cf6e70dca82f075fc89",
+   "bytes": 6986,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/threed-split-helper-test.py",
+   "sha256": "26d50b5911082ef3e8af4cb672a812fd779bdb7bc12d6003c9c59137edde7e13",
+   "bytes": 9275,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/threed-split-historical/Control.swift.5ca7d20f.txt",
+   "sha256": "5ca7d20ffce7756916d27346ad091bc39ee444f42bc8fe3cef787b9b7b80204a",
+   "bytes": 176143,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/threed-split-historical/Depth.swift.fef9b28f.txt",
+   "sha256": "fef9b28fe60f91adabd92239561314c3f9a4242973b1fafbd0b0d719bd436b0e",
+   "bytes": 224844,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/threed-split-historical/Prepare.swift.93dedb7a.txt",
+   "sha256": "93dedb7a7ad77f53f779ea73880685f0d38dc771a8d6454af4f630e1f18c5ca4",
+   "bytes": 165073,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/threed-split-historical/Render.swift.4c96b9f5.txt",
+   "sha256": "4c96b9f5c4441a8ab0ec01b1a8b5a63d8b3196e5f9b12b59eb41a847fe3aaa39",
+   "bytes": 179275,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/threed-split-historical/Source.swift.2940d4e5.txt",
+   "sha256": "2940d4e54937483156f66f442c30940c09330389e1e109f5e2cb462fff110838",
+   "bytes": 116557,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/threed-split-manifest.json",
+   "sha256": "f75b4c3923c4ab3509db803f3fdfa42d9716f2f33b91cb48839ceb9b302b7016",
+   "bytes": 29423,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/threed_split.py",
+   "sha256": "627b42e93e1d0113d3973fcad438335d40d5ced895a4a323fd2ee05e9aa7896a",
+   "bytes": 11126,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/threed_split_record.py",
+   "sha256": "2d8bc5bf346468b0a5824ca87b8fd5ab60745e3e76d67ac1211b3fa459dc8275",
+   "bytes": 5508,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/threed_station_repin.py",
+   "sha256": "42ca1408f74d0d70f07dc699a41b4264848988dd72f16db201893e5c1d39b317",
+   "bytes": 12137,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/ui_move_trace_wired_test.py",
+   "sha256": "d5fcc2873c6c65334a1ca1c6493a67208baf214cc8ed9eeaeffad3d461b78bb4",
+   "bytes": 2003,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/ui_station_test.py",
+   "sha256": "612e0c8b5b46b363e844cb362be8834178416650f1faa315f5f0bfd95743bd20",
+   "bytes": 6857,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Tests/Structure/workflow_step_ids_test.py",
+   "sha256": "62a2b23a34aca98105461a92efc4ddb906f65714c11c366d716c23bca05698b5",
+   "bytes": 3905,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/architecture/arch-baseline.tsv",
+   "sha256": "78cbf910b4db0dd8a1b417c0c45284a787d10d38ae81e59b0dcd9e9b437d5247",
+   "bytes": 243233,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/architecture/bootstrap-gate-probe-card.md",
+   "sha256": "6640c7d2dec4d91ed9fba149434b98e4108e7a51e36b5bffca39a9837f5b24f0",
+   "bytes": 2030,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/architecture/c1-rule-anchor-card.md",
+   "sha256": "4788a4120f22bbb18b051d62a5059beb92fe82c07f4d907d4d2acad5455cad1f",
+   "bytes": 1220,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/architecture/camera-effects-stub-card.md",
+   "sha256": "6c5d83947a5d881021fee42d0fab5ec8ae0d63164834cafaf5ff1cf5abfd44b7",
+   "bytes": 7231,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/architecture/delivery.tsv",
+   "sha256": "509299d1385c6d9223c7f6ea1ba377775dd81c2e39fdd627be86a38c34a26514",
+   "bytes": 354268,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/architecture/ffprobe-classify-card.md",
+   "sha256": "91892c21df8517316647a1543f410fe49e7f7890a0955a2806512a88242d0066",
+   "bytes": 5354,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/architecture/freeze-195o.json",
+   "sha256": "29dc4437be8664a32cbd35b8864de9433fb62dfc4eed35beea7ff45a1e705edb",
+   "bytes": 7402,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/architecture/freeze-195y.json",
+   "sha256": "2c0570871b9e703d866cb806f46affade17f3f7695ad31b30a30a7bf740c3b60",
+   "bytes": 6853,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/architecture/manifest-target-debt.tsv",
+   "sha256": "45ec421078a60a47404a1a6d72da232dc8a9a216cc741cf9833011c079eb0466",
+   "bytes": 15091,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/architecture/manifest.tsv",
+   "sha256": "fc7abfbd9386f0176e7e5e77710affe0904ce38ed6c039910e259708afc9fd51",
+   "bytes": 1611461,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/architecture/not_compiled.tsv",
+   "sha256": "ec00d939db2b937e0bc1e4dda4f2c60e4dffb9d80b36a0ff4aac111684414c27",
+   "bytes": 5499,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/architecture/not_measured_baseline.tsv",
+   "sha256": "9a36b1294f47190cdfbcf7fcc19ecfec731dfa337fe4f27eaf51b5ff51f8ddd5",
+   "bytes": 283,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/architecture/policy-ambiguous.tsv",
+   "sha256": "09bdc57746956ce53e14153c4743b1733c99bd80d77616cabf5995a542a2d14a",
+   "bytes": 1577,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/architecture/policy-excluded.tsv",
+   "sha256": "3ccd39f706ac074da8dd55a9f57b855cb5b10df2a03ee747e31c97f1b541c58d",
+   "bytes": 25340,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/architecture/policy-historical.tsv",
+   "sha256": "dce5b6d7317ef131755ccb464076a5a92ed52bcc878ac6a81b51e667e30ededd",
+   "bytes": 43348,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/architecture/policy-holes.tsv",
+   "sha256": "ae9282d3f18a00bdc42f7ac8ff28d419a8367569b2fdf4824cbb669cd91f8cae",
+   "bytes": 20355,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/architecture/policy-master.tsv",
+   "sha256": "51cd5ede3cc11c4087f1aec1e5941a847c3ecbfd4c746ef5fa031463062605d8",
+   "bytes": 833451,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/architecture/policy-retired.tsv",
+   "sha256": "a503f32e7185ca76eafb1451c096e99d90096544bc4c47690ac047109d99644f",
+   "bytes": 64205,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/architecture/policy.tsv",
+   "sha256": "f7da712a5e5752560013efba1c4a4f19630e30e3e0ee98fe700c062399de2ea3",
+   "bytes": 781922,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/architecture/pp-split-native78-inventory.json",
+   "sha256": "717adf97cd92a3f085f8156f83abbc1b6580be4a43fad48fae2b4ba50fa3f3fe",
+   "bytes": 33661,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/architecture/push-gate-reviewed.tsv",
+   "sha256": "656d6a876bf8fd40bb4bf0345938e6353be2da997cce33dc9c0b2d5a851e5940",
+   "bytes": 64672,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/architecture/removed-rows.tsv",
+   "sha256": "bffc92da3ba891c5d35f63fc544e598dc87b6a71f5446a4df50d0e7d2a72b780",
+   "bytes": 344,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/architecture/retire.tsv",
+   "sha256": "1c22ae4294c7249654efb3c67d7cf341021184b1be0aeb5ea1e0349a27078463",
+   "bytes": 1238,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/architecture/slice-manifest.tsv",
+   "sha256": "d4eed9653562d2f71014edce20b3518ff68f57f113ac8bdf5bab6d24da4d7141",
+   "bytes": 55725,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/architecture/standalone-dumps/RECEIPT-8975a00c.tsv",
+   "sha256": "fe9d7d8e34ad7dba0e05f5a979e83c58bb21c34b37a083d2293391f90cfeedb3",
+   "bytes": 2859,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/architecture/standalone-dumps/facade__MediaFacadeKit.json",
+   "sha256": "ad5430de1265acfac899e624329ef24647b8f2c6b5fd094864b06556184fb0df",
+   "bytes": 1281,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/architecture/standalone-dumps/labs__p-a1-fmp4.json",
+   "sha256": "77c118b83d9e38b871a1a2847c549ebadd531ed158e7096eed9b374996a61a3f",
+   "bytes": 1085,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/architecture/standalone-dumps/labs__p-a1-r1.json",
+   "sha256": "962437e1177476635c9f84a7a60eb52d4f572a83aae71401d1c7a874a6cf04cd",
+   "bytes": 1415,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/architecture/standalone-dumps/labs__p-a1-r2.json",
+   "sha256": "5cd96e2a06e5da8aa9eeb65f43abcb15a39fd44b275131e49259ae260bc448aa",
+   "bytes": 1415,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/architecture/standalone-dumps/labs__p-a1.json",
+   "sha256": "f7914a30181498749a3a870c9ad2d8fda192dc6dbd2748781ad09b89c55722ca",
+   "bytes": 1251,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/architecture/standalone-dumps/labs__p-a2-r1.json",
+   "sha256": "ce30032fe378ccc0d287239dbf175d14a3b9ac9f2590cabe27f9714dde854c13",
+   "bytes": 1308,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/architecture/standalone-dumps/labs__p-a2.json",
+   "sha256": "7132d4914f91e6fb544f49bf0474848a82ea8bb2ad566a81c2d94d3d5ea63cd3",
+   "bytes": 1305,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/architecture/standalone-dumps/labs__p-a3-r1.json",
+   "sha256": "d362db3abd70c4730f994dc3943fbf85a78181b35661223d7956f792111a25ad",
+   "bytes": 1951,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/architecture/standalone-dumps/labs__p-a3-r1__Vendor__P-A3-SubtitleLayout.json",
+   "sha256": "7c66effb0184e946d9baf534b055550a7b7a96c948587eb5633fdda1bfdcae33",
+   "bytes": 1389,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/architecture/standalone-dumps/labs__p-a3.json",
+   "sha256": "5ea489658ae851c376e21dd17880f479e090624a2f5b241156370521318de25b",
+   "bytes": 1359,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/architecture/standalone-dumps/labs__p-a4.json",
+   "sha256": "59163107c9f6ec1a105bf4920152d6b53834c9b691e161216b5df1e0c8b937d8",
+   "bytes": 1092,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/architecture/standalone-dumps/labs__p-a5-core.json",
+   "sha256": "bdcd02aa05339e831114a5aa8dcf26b18ce9d9175fed231a4eda0059ee6c2acc",
+   "bytes": 1521,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/architecture/standalone-dumps/labs__p-a6-r1.json",
+   "sha256": "58cec17678908f8e1f8c96b88552366257eb392e4c44dea80ed1d76584e47950",
+   "bytes": 1415,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/architecture/standalone-dumps/labs__p-b1-r10.json",
+   "sha256": "3072a89e6dd3a2c3c52df52a757b57a5aac716fb19b21f6106c56b7921df6ef6",
+   "bytes": 1273,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/architecture/standalone-dumps/labs__p-b2.json",
+   "sha256": "11f534a201847aea4a5e1c33a4680bd238343a924603236ff6d4fe6318ae5abc",
+   "bytes": 1727,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/architecture/standalone-dumps/labs__p-b3.json",
+   "sha256": "15b82948d053179161a35b6ce5350df2e1e305adc8e984b47cafce0f29a17d76",
+   "bytes": 1138,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/architecture/standalone-dumps/root-gorav-57823d59.json",
+   "sha256": "f1a0f6c3b1cd8482bc08cc0ba4660cd343fa7950c199236a5a267a29600b27a1",
+   "bytes": 82631,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/architecture/standalone-dumps/root-gorav-71d62ae0.json",
+   "sha256": "88fd5896f460f97ca86a9208bd33a96cbf949867ec880284983bd6536c1dc3cf",
+   "bytes": 82737,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/architecture/standalone-ownership.json",
+   "sha256": "fb28e38c21186d4f47ec63f49bf62c3e0e8b2d8ed459e800a2fa6581462a2eb5",
+   "bytes": 57861,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/architecture/standalone-sources.sh",
+   "sha256": "1b23af1bf3e7d4f9b97c67284867f7b0f782c04baa9f3aeb563f9aa5bf1ba618",
+   "bytes": 1011,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/architecture/structure-tests-known-red.tsv",
+   "sha256": "589069189f5ded8c76dd513cc4c102607104ffe4f431dd93bcf536a722d80832",
+   "bytes": 3355,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/architecture/test-gate.tsv",
+   "sha256": "6bc606542668462585bf4fbb81098db30cd11f1b9daa82dc73abcb1de830a153",
+   "bytes": 24521,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/architecture/toolchain.tsv",
+   "sha256": "ba85b0a6dd25a7b4f1e798055b5f7e9eb346627aa23068d01d00fe661cc81875",
+   "bytes": 3410,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/architecture/update-findings.tsv",
+   "sha256": "74280c248c1fe37e82cd20be53485d41cfef4b375760ea3757735321da1bab35",
+   "bytes": 1766,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/architecture/vendor-donor-options.md",
+   "sha256": "93198ebe89b57ddf61e9c24b0aa5bc4b815e4293b27301804110e412b604b334",
+   "bytes": 4935,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/architecture/vendor-manifest.tsv",
+   "sha256": "f2ab16d09c451b9db89b10b1b660a5e17d5748622054cbf61f0271066dd0960c",
+   "bytes": 122260,
+   "mode": "100755"
+  },
+  {
+   "path": "archive/gor/architecture/warning-budget-card-2461.md",
+   "sha256": "2a2c99a68606be435df21f7a6cee9e60678eaec3720fd44be6a85fa1db4a4792",
+   "bytes": 8091,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/build.sh",
+   "sha256": "96812cd12e1de6a85fe1485b20c4c5532c34302fcf5f265dff6cb7f02054586f",
+   "bytes": 448578,
+   "mode": "100755"
+  },
+  {
+   "path": "archive/gor/docs/MAC-SESSION.md",
+   "sha256": "fbff3add972a733e7dfdcb7338e7d70bde96635de5ef2dbb42ddb9021d7860a5",
+   "bytes": 6370,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/docs/receipts/199ct.txt",
+   "sha256": "5f232b232b5b0b4c5016d76b94f160bfd90169438ec791097b63c4105bcb3b02",
+   "bytes": 2316,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/docs/receipts/199cv.txt",
+   "sha256": "24ce82d291db1129d246e3348aa0be86ef476e82dbbf64bd953d119d5a45857f",
+   "bytes": 2113,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/docs/receipts/2498io.txt",
+   "sha256": "ce708b2fac7339b5286222c49dcabb5e7207566fef4b41676b9375470bea6f64",
+   "bytes": 2172,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/docs/receipts/2498iv.txt",
+   "sha256": "61dcf47949aeb3e08ed9f04a3c65cc945bab8ee7b8ac268961e489ab0c6e3d84",
+   "bytes": 1403,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/docs/receipts/2498ms.txt",
+   "sha256": "4c421f1a4a05a2127feb19a6bee247e5bb09eb69398522d2fcc7153819bf64f3",
+   "bytes": 1617,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/docs/receipts/2498vt.txt",
+   "sha256": "0c5f6bedc3e3a810e78c3656c8d24b321a375dc70d11f6f52aa7cbe4074cdf83",
+   "bytes": 2003,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/199u-pin-renew.py",
+   "sha256": "e53b501399a0cef9fd61c6157538df2add70a79a2c9a9d55dcc184b40731b986",
+   "bytes": 3612,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/apply-patch.sh",
+   "sha256": "05789da1b7e250d2006557f544a975550b46222fea45693bc9709e6320792dd5",
+   "bytes": 2055,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/arch-check.sh",
+   "sha256": "3b0ecc03e74a12471a001a3074e5df81ee57586c1f3221330a42d19b404edbaf",
+   "bytes": 140,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/architecture.py",
+   "sha256": "dafd476cfb3f21154555e6859d5bfbdb9143aecf9f92a2e183126e9046477fdf",
+   "bytes": 95633,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/audio_recovery_logging.py",
+   "sha256": "0b8b828922eacb2263418bd5ba6963ae9392caab94fdcb74ba18838654dea3e4",
+   "bytes": 2302,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/autoupdate.py",
+   "sha256": "80c2d855b50b92f69acdb283d6668373d9bc09609f9415b0c5bc82e29a3b96de",
+   "bytes": 29962,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/axes_acceptance.py",
+   "sha256": "d8a0e257b9017b90f9ab9624e4812bcbcaf4efb0dafbede0a4ae2c42b067dc5d",
+   "bytes": 8815,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/bounded_log_archives.py",
+   "sha256": "6747dfad0d972131da008fc8a2c82b731983e95d538b688c5b5e01ea50178b5a",
+   "bytes": 19831,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/build-export-provider-macos.sh",
+   "sha256": "c75a38288b8f6a81aefa699f213b0b58113140a57603b458001ea365807c3a6b",
+   "bytes": 9043,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/build-gifsicle-macos.sh",
+   "sha256": "0735f0c455ef89cf552e067a7e310f44c79512ccc7a02ddd3c5bff54e66b1692",
+   "bytes": 1819,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/build-libmpv-next.sh",
+   "sha256": "5cfa14ee1bdb814309f9e60775ba2e4382c748347eeae4ba7797f17b0adb17f1",
+   "bytes": 6212,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/build-mpv-macos.sh",
+   "sha256": "f5b1eaedbfb38bd0e7d64b638ec6a84ff6c753970569b58f96c6105285690b0b",
+   "bytes": 4398,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/build-mus2-macos.sh",
+   "sha256": "203fe0b5373e9644d9f2f9c2a09fcd803d8406c0c57968f12d1865ea34848f73",
+   "bytes": 2299,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/build-package-render-stack-step.sh",
+   "sha256": "05bbd059bbed31771fc0ffc4733a18f49874b73ddce77df6ef7a58f1b6b86d4c",
+   "bytes": 1692,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/build-with-gorav-provider.py",
+   "sha256": "26afecb0f995e42d788fbc147249e3a778a5ed6d6672816c5032135be0d47ff6",
+   "bytes": 15853,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/build_inclusion.py",
+   "sha256": "7e72c19e472d4a95f0992aca6e39ee092c4854848669b26d486691fafd267e8e",
+   "bytes": 20480,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/calibration_real_frames_contract.py",
+   "sha256": "ff1414a74074e67cfd50f488fd75aacaa253f87c599e25f00948bc893f5cbf8b",
+   "bytes": 3404,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/candidate_gate.py",
+   "sha256": "fa44fd83bbe424c66f1c9d2289800164b0b0596792e1b1bfd7414442945460e7",
+   "bytes": 19693,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/check-file-scope.py",
+   "sha256": "bc68311a035650ee9579540cebf18a63acbc72f9cb839d11ae5ca6b7865e4fda",
+   "bytes": 6243,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/check-gorav-pin.py",
+   "sha256": "1198c13f3b5af27ea190c6b41f7ddbaaaef08deba31b39ea42a9f9a177a0b101",
+   "bytes": 9598,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/check-harness-truth.py",
+   "sha256": "3b413db18c39bbb7a9f32b721cd407e450f8b2d54a1937f61df0405d903efc09",
+   "bytes": 6128,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/check-import-order.py",
+   "sha256": "68deef573bec9a3ca05fa55273ddf9effed69986399fc9227d1a19ec7aa32191",
+   "bytes": 3903,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/check-provider-patch-lock.sh",
+   "sha256": "76de8d6a2f42894e7ae3b68855aac6c16bf498833a7dd2269c830cc47c666c56",
+   "bytes": 1617,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/check-structure.sh",
+   "sha256": "08fff5a53905e8170758221fda3d778d3514b26296dc4fad106e673781f099a9",
+   "bytes": 27444,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/check-vendor-manifest.py",
+   "sha256": "feb6723d9e9e5055e31d6a35c88c7b5112dca52ad492b71419b8e6db729f8c0e",
+   "bytes": 9747,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/claims_lint.py",
+   "sha256": "e4dd0e5b786ee1a570bd904f1dea9be5f82b245f7c6d7077e022e1a7ce373e68",
+   "bytes": 5010,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/doctor.py",
+   "sha256": "079ef8a3a112915d296aadb6391918e186d2193fb2b51e12fa79ed214c203553",
+   "bytes": 15604,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/emit-architecture-tsv.py",
+   "sha256": "ba919dfe9b93c0a3833b09aaaf0b2d7a47841abf8e8c2c4aafcfba4bcf9f80c0",
+   "bytes": 4572,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/english_text_guard.py",
+   "sha256": "5e1d1f5e00c8ccddb1d968308598fbc23df6df0daa830b18078a33d75e7b9486",
+   "bytes": 4104,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/ensure-export-provider-cache-test.sh",
+   "sha256": "37975a8b6e777eb4081225d4ea43f666736599c1956a01178ce61c40d8936374",
+   "bytes": 2943,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/ensure-export-provider.sh",
+   "sha256": "a444965c6c06a997935a68032ac52d9633e095f1216f8766726bfc9ddf1f782d",
+   "bytes": 15903,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/export_frame_diff_probe.py",
+   "sha256": "c93904ee88f4c1f04845cd8f95585e795f2b13afacbc3e9e94b6157bebaac57e",
+   "bytes": 11055,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/export_headless_driver.sh",
+   "sha256": "21008f5685e770056d8b4e8c1c5b72bbbcd21ab6d4654b5122799e19ae3d41ae",
+   "bytes": 2909,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/export_headless_driver_report.py",
+   "sha256": "88e441936d47076892e22a8829886ce1a93caaaf48ce1786d2e6a3e13bb17f2d",
+   "bytes": 2151,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/export_look_capture_contract.py",
+   "sha256": "586a2c0d785d8a5fb0ef6865a4f992d877c2329b7971e773cb4e63e8aad71a96",
+   "bytes": 8927,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/export_mpv_png_compare.py",
+   "sha256": "5f1f2e885930746b7ed288a50f7e15bd239f31fe2745da507e81c4e933fa6896",
+   "bytes": 4220,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/export_mpv_set_property_check.py",
+   "sha256": "17042317c63a1b6bc6dbacbdf03112ac32fe8e87fbe751dc4b14efd750c11f35",
+   "bytes": 4388,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/export_render_stack.py",
+   "sha256": "eb88c8b7486510ded844f57fcf97a77a3f07326bc697ec9ddc26b6c0ad8e7238",
+   "bytes": 5473,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/gor-artifact-publish.sh",
+   "sha256": "45627aca09dc0db1ddb43b708c954fceae78c0e3b14ff4be1f929906d9027d3f",
+   "bytes": 4957,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/gor-artifact-selftest.sh",
+   "sha256": "1aecafa34da258f208b75a0705d347b2f8cf64b157a64c0ef4a4ece66f04d4d6",
+   "bytes": 4187,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/gor-artifact-verify-test.sh",
+   "sha256": "e9bb0b9553eb421c4bcc04d4fa87b199314dacb5c707707a2d60afcb6f14b4ca",
+   "bytes": 5184,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/gor-artifact-verify.sh",
+   "sha256": "64bcfbccbdb9a34b65c5b51761c774f5a96a90b68dea86b7c1a6d6f27fdb2243",
+   "bytes": 7949,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/gor-build-plan.py",
+   "sha256": "6cc8ed0a7cd3093633cff042b3a37795c27c8f8b03f90573148ff9a1d5a75099",
+   "bytes": 4459,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/gor-fetch-models.sh",
+   "sha256": "1221d3ea547226063d603830f600f154c392658b8c3e8adb23147df5b3882ffe",
+   "bytes": 8657,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/gor-heat-accept.py",
+   "sha256": "91d240505b1b3a3858fe5606fe6a5ae6165dd6a2523b8096f28c449ea403b129",
+   "bytes": 1107,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/gor-heat-kit.sh",
+   "sha256": "c914d94560763eb35b83d68d97d251ce1d4271da88de922c7af9eb0730dd460f",
+   "bytes": 24633,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/gor-periodic-capture.py",
+   "sha256": "3c9a76901ca854c88e9daa9d22cda18c86bdc2f8f65dce1c61d655403df5a51d",
+   "bytes": 35669,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/gor-quit-swap.py",
+   "sha256": "930137feb0b57caf3c7bffcf5f763b4d6fb045369a7a37ea0487ae3154561537",
+   "bytes": 4345,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/gor_cleanup.py",
+   "sha256": "29ee0a2d0446c909cda8612e6c86df118dcd2abf697f8003886e14b87d6cf631",
+   "bytes": 13676,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/gor_mpv_version.py",
+   "sha256": "896e2f19cce4578137aa554a98122d1934505b515164412a2cc89a241f06fdc0",
+   "bytes": 2496,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/gor_provenance.py",
+   "sha256": "14286e0f1b2c0c5ae72c0fdfa9af43352c2021529fc6dfa698e11ccf61870dfc",
+   "bytes": 56645,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/gor_sidecarless_update.py",
+   "sha256": "ddb1ad844997c2a98ecbfb4d49f729624c2ed9ed1531fc279f2f61503bdb900c",
+   "bytes": 43038,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/gor_stale_sources.py",
+   "sha256": "2b4750edc7c4f8a8cdd24df16a8fea5bcac4fdcbc1c244c07e89fe71c663bc29",
+   "bytes": 7536,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/gor_state_dump.py",
+   "sha256": "962de353670053960d5bbc870444b6010a3d4496574aba2e30999227e9b84c78",
+   "bytes": 9769,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/gor_step.py",
+   "sha256": "4b2315d9d4fbe31d34504a7228f125a1a1c4f4e5b8c22a537abf3c4934dc86c8",
+   "bytes": 14149,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/gorav-sendable-handoff-check.sh",
+   "sha256": "774fb6e62302edf13357a0cfd5fd7110b98f793457406e025883a13695f37977",
+   "bytes": 1888,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/gorav-warning-budget.sh",
+   "sha256": "753da5abff096283984278abd6ebde3100ba9c3f8f96c67a83f93a44463a0c58",
+   "bytes": 13517,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/guard_check.py",
+   "sha256": "3da732b5e41f9b37cf2fad1f988ead613fb285d70f8abdf679210ffff9997f35",
+   "bytes": 5223,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/headless_case_validate.py",
+   "sha256": "6a93e8b33108120fce97df38ac0ebb4c3199bba8c39ea0183eaacd195dece21b",
+   "bytes": 10240,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/install_evidence.py",
+   "sha256": "40a26a35a582f44378a5eab55e0ec668cfbb4db5578140d4e3e4e7bcc91e9604",
+   "bytes": 3996,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/install_receipt.py",
+   "sha256": "62089dafc40b9db9026d5d706b8f9dac64cb68afe69b7269bdbbf3b117f3b753",
+   "bytes": 6541,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/land-check.sh",
+   "sha256": "99f489206d8407a2eee39e0a66af4994b86c18744fe3d373ca0292e4582e1da0",
+   "bytes": 2003,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/land_records.py",
+   "sha256": "09fff38bb27a549c3625b4f5d80744c9b2698197024a4f152dcf8598e9a904f5",
+   "bytes": 8937,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/magnet_crop_start_trigger.py",
+   "sha256": "9ab65f22f9264fa6b1b45aa69e356fcbf1e9af4d4582f2cbf067baf81520c6a7",
+   "bytes": 2825,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/manifest_row.py",
+   "sha256": "683ff9adb6dfa8a50b99c1310c6058ee194975e99e8edde735850e0d03c45565",
+   "bytes": 4367,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/owner_action_acceptance.py",
+   "sha256": "7262c733bcec0db0355da0b3bf4b88009a4cbd20c7409add30780c1f77207961",
+   "bytes": 11575,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/owner_action_capture_grep.py",
+   "sha256": "0c66f2559618e77e597485ea92d67f8e13c2c8b3aa05e781d6319d374cd7c693",
+   "bytes": 1461,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/p30_fixture_60s.py",
+   "sha256": "64e1e12940c0abcf12500338032b5074315705fc4ff87e94e98f4cb25eadc4e0",
+   "bytes": 3991,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/p30_run.py",
+   "sha256": "a98a4aa5cb3f4a7264455187c453040dda654178e41abbcee5fd4837e1eccb25",
+   "bytes": 13036,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/package_render_stack.py",
+   "sha256": "bf12a76bcf8ad01e98a2e6d50f7c1a71fdb23dc9da87e28d11bf1499de2efdf5",
+   "bytes": 5639,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/player_session_log_cli.py",
+   "sha256": "c5214bea015c84b4870e2b367aed3e41b424a06e5372ad13d6e56e8a9845675d",
+   "bytes": 4458,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/player_session_logs.py",
+   "sha256": "d0243fd1c382263c2bb77133c745e2432dc02d39ff38018391b844d520aa7e10",
+   "bytes": 50294,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/pre-push-check.sh",
+   "sha256": "5f07e9cd1588e25bcf2f9d4221693a83cbf593217951ce0cbde13c1755c820e5",
+   "bytes": 783,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/push-gate.sh",
+   "sha256": "e5b7b894f2c1a719279b6028119525e7b96f92ea1ea6ffcf1476a5055d9e931b",
+   "bytes": 4499,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/push_gate.py",
+   "sha256": "bd98fd69d5156e75490fc3b7ff218396f160574d09a178f8f624f89c399bfd68",
+   "bytes": 19753,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/record_installed_version.py",
+   "sha256": "73fa20b0fb1d64b7ed0bced2a47a0c59714df6b73283af919412f8a92d8f5306",
+   "bytes": 11466,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/script-gates.py",
+   "sha256": "73a883994d502b94bf3941d790c6b2d3c18521d014cd9bfa373962511cd47f7a",
+   "bytes": 1465,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/session_log_paths.py",
+   "sha256": "ecfe22692257f04a0861a367943e23678dd8c4f8155fea889a5e8ccf38727f26",
+   "bytes": 12938,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/standalone_ownership.py",
+   "sha256": "a54b84393796998fa6875e198e4c36fd7d8f97fc36c7b7163d99b2390af20c05",
+   "bytes": 32697,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/store_acceptance.py",
+   "sha256": "68f974dc31f752e287ada4381de1343c5823756b5d19cd71d7fb5fc9bf979b48",
+   "bytes": 15474,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/structure_backup.py",
+   "sha256": "b79c59f7cd3749f2dc18c96beda7fd635ba82a4a86d58726a6fcccf36767f0b3",
+   "bytes": 9416,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/structure_growth_guard.py",
+   "sha256": "d56273eab8814c5de00d90d8b7562a65ace0f3da95f008652d3fde0d2d20db3c",
+   "bytes": 16714,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/structure_tests.py",
+   "sha256": "8d02480f95bdad2891f2a6aed67fda0a945528cef743b3c7dc76c98b308ccd98",
+   "bytes": 8146,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/suite-verdicts.py",
+   "sha256": "3b4136e18f203a591da3ec7713955bdcb4387abf0955c60dccfe4085587c0bba",
+   "bytes": 4739,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/sweep_suites.py",
+   "sha256": "6594086593a521719466a122d19337ffa8fd79b22775b45a7540efa6dda8434c",
+   "bytes": 5618,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/sync-gorav-vendor.py",
+   "sha256": "d31a1bf0bc11e785fdc4a88582d064622d63c030eaa7364c111c237a32dc8e57",
+   "bytes": 14598,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/test_check-vendor-manifest.py",
+   "sha256": "7d5936aee4afd457a5a44cda53202e91961408827b5d4e988afe5c4b3e0c1398",
+   "bytes": 7432,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/test_export_provider_probe.py",
+   "sha256": "61fbd68fe7830a309f920963d71cdaa6331119233f9163865b6eaf00b7b68ae5",
+   "bytes": 4210,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/test_gate_manifest.py",
+   "sha256": "807373101351e9330c448dfd85f5d62fe2ba271eb8a1839c4a370d80f46e4508",
+   "bytes": 15853,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/test_sync-gorav-vendor-paths.py",
+   "sha256": "5132f430486eafbca3e796f335a47db1649d2fd01c7515140f026cd99d561bf3",
+   "bytes": 9023,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/tmp-sweeper.sh",
+   "sha256": "a0e4068625dd913951bc4f093aff14b6d532432ee89447578eb3e75195b26a3d",
+   "bytes": 4470,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/ui_move_trace.py",
+   "sha256": "dd3938ee3969c6b013b70f5d8cbe38f8e527e99647d9d790b9059848fb2796f9",
+   "bytes": 6472,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/update_3d_check.py",
+   "sha256": "6a523ea7554095e0fcf6db1caf585749b717c9addc5a216f9b46815aa7bed581",
+   "bytes": 18270,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/update_playing_guard.py",
+   "sha256": "9e16082cccec16de53459481fa02ca0e2c9109f80578875c54f3d00bb3b7b1f8",
+   "bytes": 4939,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/vendor-lock-guard.py",
+   "sha256": "7ea8d876f951378edb0aa2101a3eaa62c2c70538c5bea801f363cc103bef445a",
+   "bytes": 1999,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/vendor-manifest-check.py",
+   "sha256": "5249bbb6e5d30b2ade9333ee037f8c0179f961e60c5e59225b24cbb17a466635",
+   "bytes": 11739,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/vendor-manifest-scan.py",
+   "sha256": "126df9fc7566644ae9fd366d40d792dc5cb571040881283200a2dbbcd834f51f",
+   "bytes": 17501,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/vendor-provision.py",
+   "sha256": "41075ef67c4baf06dcba96c444855d9ac6cd0a3e03d99a6e169ca4cf37150a86",
+   "bytes": 20674,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/vendor_cleanup.py",
+   "sha256": "60b53b6d7d48e3d1e049bf91654c03edf3b240d6ff6b09263a5fae212b1b9600",
+   "bytes": 8633,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/verify-patch-base.py",
+   "sha256": "f305c7c535e5c1b25deddca267601ea2fee40c47cd94123ab16e6a1a63e5115c",
+   "bytes": 4201,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/verify-push-delivery.py",
+   "sha256": "719df8c0f27a22650c8701195cfa104c820ce180519867c113ac90981dd57020",
+   "bytes": 5869,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/vision_e1_probe.py",
+   "sha256": "56dc4b0fe4fd216b94c1037ba418d5312d31c0e762e47c64eff2d5166ae2ec18",
+   "bytes": 68848,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/vr180_ortho_ref.py",
+   "sha256": "7e1432fb6c5f4f2e8befb96900057bacd15c22eee733c841a707fdc263dc25a0",
+   "bytes": 2248,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/vr180_render_ref.py",
+   "sha256": "685b8cf3c2e7419150f8b5e63e629ce1094fdf1f9cdd7b8b927b106e5ee4de6f",
+   "bytes": 13728,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/vr_pack_probe.py",
+   "sha256": "88dfb3b5850f8e905b0b3c554c4ec8f8cbc2083a65e7c5fbd42df86f11e1b5c3",
+   "bytes": 7452,
+   "mode": "100644"
+  }
+ ],
+ "secret_scan": "0 hits: no private key blocks, no ghp_/sk-/AKIA tokens; emails present are git@github.com and placeholder addresses only; /Users/ hits are /Users/Shared, a regex literal and a fixture",
+ "scope": "archive/gor product source at the delivery ref: build.sh, INSTALLED-VERSION.tsv, Sources/gor, Packages/gorav/Sources + source-lock.json + Package.swift, Tests/Structure, architecture/, docs/receipts, docs/MAC-SESSION.md, and tools/*.py|*.sh (top level)",
+ "internal_excluded": "Packages/gorav-provider tarballs, tools/depth_analysis, tools/mac_frame_spike, __pycache__, .build, node_modules, install-receipts, and every other path outside the scope line above",
+ "parent_snapshot": null
+}

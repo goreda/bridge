@@ -1,0 +1,108 @@
+{
+  "cLanguageStandard" : null,
+  "cxxLanguageStandard" : null,
+  "dependencies" : [
+    {
+      "fileSystem" : [
+        {
+          "identity" : "p-a3-subtitlelayout",
+          "path" : "/tmp/cr/Packages/gorav/Tests/labs/p-a3-r1/Vendor/P-A3-SubtitleLayout",
+          "productFilter" : null
+        }
+      ]
+    }
+  ],
+  "name" : "P-A3-R1-SubtitleLayout",
+  "packageKind" : {
+    "root" : [
+      "/tmp/cr/Packages/gorav/Tests/labs/p-a3-r1"
+    ]
+  },
+  "pkgConfig" : null,
+  "platforms" : [
+
+  ],
+  "products" : [
+    {
+      "name" : "SubtitleLayoutStrict",
+      "targets" : [
+        "SubtitleLayoutStrict"
+      ],
+      "type" : {
+        "library" : [
+          "automatic"
+        ]
+      }
+    }
+  ],
+  "providers" : null,
+  "swiftLanguageVersions" : null,
+  "targets" : [
+    {
+      "dependencies" : [
+        {
+          "product" : [
+            "SubtitleLayout",
+            "P-A3-SubtitleLayout",
+            null,
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "SubtitleLayoutStrict",
+      "packageAccess" : true,
+      "path" : "Sources/SubtitleLayoutStrict",
+      "resources" : [
+
+      ],
+      "settings" : [
+
+      ],
+      "type" : "regular"
+    },
+    {
+      "dependencies" : [
+        {
+          "byName" : [
+            "SubtitleLayoutStrict",
+            null
+          ]
+        },
+        {
+          "product" : [
+            "SubtitleLayout",
+            "P-A3-SubtitleLayout",
+            null,
+            null
+          ]
+        }
+      ],
+      "exclude" : [
+
+      ],
+      "name" : "SubtitleLayoutStrictTests",
+      "packageAccess" : true,
+      "path" : "Tests/SubtitleLayoutStrictTests",
+      "resources" : [
+        {
+          "path" : "Fixtures",
+          "rule" : {
+            "copy" : {
+
+            }
+          }
+        }
+      ],
+      "settings" : [
+
+      ],
+      "type" : "test"
+    }
+  ],
+  "toolsVersion" : {
+    "_version" : "5.9.0"
+  }
+}

@@ -1,0 +1,15 @@
+{
+ "station": "Controller",
+ "sections": {
+  "InputController.swift": {
+   "sha256": "92b0244b897f56abbe5a5fcf6cc5874372f9c71c62a9b1204b5ce3bff523c2c6",
+   "lines": 612,
+   "host": "Sources/gor/Controller/Input.swift"
+  },
+  "DragDropHandler.swift": {
+   "sha256": "0f9b75077d2c4e5cf6714a434bafffdab17021b6f6b878af8c3d7d55d92da176",
+   "lines": 118,
+   "host": "Sources/gor/Controller/Input.swift"
+  }
+ }
+}

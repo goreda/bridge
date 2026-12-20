@@ -1,0 +1,4 @@
+# Sources files the compiler builds and no delivery-gate step names.
+# Pinned so the set can only shrink: a new name here is a new unmeasured file.
+# Measured from the tree (Sources/**/*.swift) against the STEPS scripts; regenerate
+# with --write-baseline when a file becomes named.

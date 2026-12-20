@@ -1,0 +1,12 @@
+site	build.sh	kind	reason
+manifest_tree	1022-1024	tree	The assessment derives the same two facts from the tree (delivery checksums and the unmapped set), so a fired row here names the update step; a second counted row would report one fact twice.
+empty_source_dir	879-881	tree	The empty directory is a tree fact the assessment can see; the row adds which step left it.
+pre_install_provenance	1035-1044	receipt	The sidecar tip and the fetched bytes are install-side facts that are not in the installed tree; the byte half is already counted by the delivery checksums.
+record_delivery	1046-1049	receipt	Installed bytes against the delivered tree is exactly what the assessment's delivery check measures; counting the step too would double-report it.
+architecture_bootstrap	1085-1089	receipt	A refused bootstrap leaves the installed assets untouched, so there is nothing in the tree to measure; the row names the step that refused.
+sidecar_retirement	1627	receipt	Whether the sidecar retired is process state, not a tree fact; the tree is identical either way.
+delivery_receipt	2147-2153	receipt	The receipt lives in the sidecar and the installed tree cannot show it, so this row is the only place it can surface.
+architecture_release	2176-2178	tree	A failed release install leaves stale architecture assets; the assessment sees the staleness through the delivery checksums and this row names the cause.
+migrate	2276	receipt	The migration's effect (files not moved) shows up in the delivery checks; the row adds which step failed.
+retire_overlay	2278	receipt	Same as migrate: the effect is counted by the delivery checks; the row adds which step failed.
+prune_empty_sources	2284	tree	The same tree fact as empty_source_dir at the second call site; two sites, one rule.

@@ -1,0 +1,10 @@
+{
+  "subject": "photon-hud.lua",
+  "repo": "goreda/instinct",
+  "ref": "mac-source-sync-20261103",
+  "path": "archive/gor/Resources/vendor/mpv/scripts/photon-hud.lua",
+  "sha256": "2752d3b0d4df51c0a8d916631f85fd4f176574f7365c49a24c1bd1731b0e6418",
+  "git_blob": "0d497268",
+  "lines": 905,
+  "note": "The test subject lives in goreda/instinct, this harness and the golden live in goreda/gorav. The pin is the only thing that keeps the two from drifting: if the fixture is not this exact file, the test refuses to run (rc 2) instead of passing on a stranger."
+}

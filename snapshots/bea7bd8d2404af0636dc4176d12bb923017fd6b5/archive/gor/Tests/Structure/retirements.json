@@ -1,0 +1,2318 @@
+{
+ "schema": 1,
+ "entries": [
+  {
+   "path": "Sources/gor/BoundedCropFrameBatch.swift",
+   "sha256": "ca50b95012b7e71133442abb36a5679da8dcc8ab29c19774aefccc31a143c123",
+   "replacements": {
+    "Sources/gor/ThreeD/Source.swift": "29c69e3780e3b3aa3c5070418497b3209a07758e7f309d70c84d95d9774362fa"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/BoundedDiskWriter.swift",
+   "sha256": "311676ee726c7831c37e2734a6911830733ec06c0075615c3a5877a3a9ccac38",
+   "replacements": {
+    "Sources/gor/Core/Diag.swift": "9a468d7579efce30a0cb117eb25ccf5936671e4c7266cfbed24b87d0dc63f65c"
+   },
+   "note": "Pin digests recomputed over pinned_bytes (2026-12-08, pp-split row)."
+  },
+  {
+   "path": "Sources/gor/BoundedSubtitleDownload.swift",
+   "sha256": "35d274cd3d60c3760f92d901b6506ac7f98bba2bc8e3739eb47d8926a8e46748",
+   "replacements": {
+    "Sources/gor/Subtitles/SubtitleView.swift": "5761bdbca759e745cd7de193fed0ace6cf2370cc82db1be12d23e06ca08dc8a7"
+   },
+   "note": "Pin digests recomputed over pinned_bytes (2026-12-08, pp-split row)."
+  },
+  {
+   "path": "Sources/gor/ComputeUnitsProbe.swift",
+   "sha256": "9082196a8e894216b61862c8db04995fd49b41de1df90d6a7db207217fd16ed9",
+   "replacements": {
+    "Sources/gor/ThreeD/Depth.swift": "9f8cb823e8b86381e6de2eef2eea12bf0e60e4992693a2be5f628693ea953cae"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/CoreMLDepthRunner.swift",
+   "sha256": "f6341a2adab2d197dd0e4f84f2db95713c0466b670fc0423e202ad586fda0d87",
+   "replacements": {
+    "Sources/gor/ThreeD/Depth.swift": "9f8cb823e8b86381e6de2eef2eea12bf0e60e4992693a2be5f628693ea953cae"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/CropAcceptPolicy.swift",
+   "sha256": "a6163407e1eab494d6953f6b206f924599e20706de964652c3636cf271295c15",
+   "replacements": {
+    "Sources/gor/ThreeD/Source.swift": "29c69e3780e3b3aa3c5070418497b3209a07758e7f309d70c84d95d9774362fa"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/CropHTTPReader.swift",
+   "sha256": "96aceb3c693878c7e416109d066dddc2be77fc53ca357200eb3273086fd553a3",
+   "replacements": {
+    "Sources/gor/ThreeD/Source.swift": "29c69e3780e3b3aa3c5070418497b3209a07758e7f309d70c84d95d9774362fa"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/DepthCacheBudget.swift",
+   "sha256": "b560ad3651c0ed7b9c9542b81d14893e4cb8e6ad889c49bd17d73da8b49c7777",
+   "replacements": {
+    "Sources/gor/ThreeD/Depth.swift": "9f8cb823e8b86381e6de2eef2eea12bf0e60e4992693a2be5f628693ea953cae"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/DepthContainerReader.swift",
+   "sha256": "76a27e206d262e9319566035b221061f1d8d5e53e39a806b621db26d6d6d9206",
+   "replacements": {
+    "Sources/gor/ThreeD/Depth.swift": "9f8cb823e8b86381e6de2eef2eea12bf0e60e4992693a2be5f628693ea953cae"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/DepthContainerWriter.swift",
+   "sha256": "1b10083e89cd3daf6d7f123858771c0bcea49c3a0cc44c3526c511365c84c115",
+   "replacements": {
+    "Sources/gor/ThreeD/Depth.swift": "9f8cb823e8b86381e6de2eef2eea12bf0e60e4992693a2be5f628693ea953cae"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/DepthFrameReader.swift",
+   "sha256": "325ed213ab52ad7e9a071a3f477f1211723ea2b1160e171c3e698f8c9c0e074e",
+   "replacements": {
+    "Sources/gor/ThreeD/Depth.swift": "9f8cb823e8b86381e6de2eef2eea12bf0e60e4992693a2be5f628693ea953cae"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/DepthGuards.swift",
+   "sha256": "c63c459133747e424013754358ebc1f917b717da93d0fdb4637160b1b7a04e11",
+   "replacements": {
+    "Sources/gor/ThreeD/Depth.swift": "9f8cb823e8b86381e6de2eef2eea12bf0e60e4992693a2be5f628693ea953cae"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/DepthModelID.swift",
+   "sha256": "f37d9582fcd92c116218c60c7f641603d614d0b08a11682a4ffd36980ca844ae",
+   "replacements": {
+    "Sources/gor/ThreeD/Depth.swift": "9f8cb823e8b86381e6de2eef2eea12bf0e60e4992693a2be5f628693ea953cae"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/DepthPrepareMath.swift",
+   "sha256": "eb1258a01697176752c273401a5e728a96133c49cb5939b95f1712b8964b964b",
+   "replacements": {
+    "Sources/gor/ThreeD/Depth.swift": "9f8cb823e8b86381e6de2eef2eea12bf0e60e4992693a2be5f628693ea953cae"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/DepthShotIndex.swift",
+   "sha256": "b391ead134c4abc076b310e2ee204cfbf47a368d998462c4e2e2955c7f25d718",
+   "replacements": {
+    "Sources/gor/ThreeD/Depth.swift": "9f8cb823e8b86381e6de2eef2eea12bf0e60e4992693a2be5f628693ea953cae"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/DepthTemporalEMA.swift",
+   "sha256": "e57e1ad786115ba7bae7306584f7a5fa50059a49768320862a41fd14a75e7848",
+   "replacements": {
+    "Sources/gor/ThreeD/Depth.swift": "9f8cb823e8b86381e6de2eef2eea12bf0e60e4992693a2be5f628693ea953cae"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/DepthUpsample.swift",
+   "sha256": "43b28ee7cd2a15d5c6f9d1394441000fd188d4f0a57e8fc1587578508f36736e",
+   "replacements": {
+    "Sources/gor/ThreeD/Depth.swift": "9f8cb823e8b86381e6de2eef2eea12bf0e60e4992693a2be5f628693ea953cae"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/FFmpegAnalysisThreads.swift",
+   "sha256": "b8e489a7af6785ad8786cd773403db182f387613bc404408c522ad36dfcbbdaf",
+   "replacements": {
+    "Sources/gor/ThreeD/Source.swift": "29c69e3780e3b3aa3c5070418497b3209a07758e7f309d70c84d95d9774362fa"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/FilmPrepareStatus.swift",
+   "sha256": "fd2266361cf704ab1c41a6bb44e6f2ca7d08e383d52c1428855bcff725243216",
+   "replacements": {
+    "Sources/gor/ThreeD/Prepare.swift": "f171d35c4e372f00617302491f158ea73bd5e8f44a82fd42eae6e109084b0a5f"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/FovTrackBuilder.swift",
+   "sha256": "7e6ec4b1466b6183134051aa4b0d99dfc03911258c1e0b4292f3ea0b748cacbd",
+   "replacements": {
+    "Sources/gor/ThreeD/Depth.swift": "9f8cb823e8b86381e6de2eef2eea12bf0e60e4992693a2be5f628693ea953cae"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/KitCompiledCache.swift",
+   "sha256": "5d03ab9c252b2912f572b6e67a0c980db51b28e077c698cf4479afe0f2bd55f0",
+   "replacements": {
+    "Sources/gor/ThreeD/Depth.swift": "9f8cb823e8b86381e6de2eef2eea12bf0e60e4992693a2be5f628693ea953cae"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/KitHash.swift",
+   "sha256": "75ab0ba12aa09a49e6462b8bc3d683b7c90bd770cca6c078c52ff432b36a8e83",
+   "replacements": {
+    "Sources/gor/ThreeD/Depth.swift": "9f8cb823e8b86381e6de2eef2eea12bf0e60e4992693a2be5f628693ea953cae"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/MoGeKeyframeRunner.swift",
+   "sha256": "4bf70127898a8426aae995fb0742002a1d45b42d77c2a055e7b95ce5cd0b47a2",
+   "replacements": {
+    "Sources/gor/ThreeD/Depth.swift": "9f8cb823e8b86381e6de2eef2eea12bf0e60e4992693a2be5f628693ea953cae"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/ModelDepthEMA.swift",
+   "sha256": "ec5be2f3eec001be9927cd5864491059640e65a6fe59d8bcd0df6663a318cdcc",
+   "replacements": {
+    "Sources/gor/ThreeD/Depth.swift": "9f8cb823e8b86381e6de2eef2eea12bf0e60e4992693a2be5f628693ea953cae"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/NativePrepareRunner.swift",
+   "sha256": "2c0565b9a5341f7017863daaaa0fcdab128c4ada0935efc3368049618b6e0e5f",
+   "replacements": {
+    "Sources/gor/ThreeD/Prepare.swift": "f171d35c4e372f00617302491f158ea73bd5e8f44a82fd42eae6e109084b0a5f"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/NunifCoreMLRunner.swift",
+   "sha256": "93415af34a6b9e72ca26378513364701e1cc9d221d90ccf27d7e08508710ab59",
+   "replacements": {
+    "Sources/gor/ThreeD/Depth.swift": "9f8cb823e8b86381e6de2eef2eea12bf0e60e4992693a2be5f628693ea953cae"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/NunifMath.swift",
+   "sha256": "d718bd72149554d581283a33458ed49a7d1b580d7d11b3d1e3a2217eeb9ba278",
+   "replacements": {
+    "Sources/gor/ThreeD/Depth.swift": "9f8cb823e8b86381e6de2eef2eea12bf0e60e4992693a2be5f628693ea953cae"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/NunifPipeline.swift",
+   "sha256": "957658b06280bf04cd10a738c25b6db8d0f6e9d606f1f72641eb73a1f29c488d",
+   "replacements": {
+    "Sources/gor/ThreeD/Depth.swift": "9f8cb823e8b86381e6de2eef2eea12bf0e60e4992693a2be5f628693ea953cae"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/OutputModes.swift",
+   "sha256": "aaffc65efe71fa645b2e9a95c77c872bbb664e9d35fca54dc2ebf27ed52d3509",
+   "replacements": {
+    "Sources/gor/ThreeD/Render.swift": "77edc3fca5706e1b99cdb90fc2d850c2b5eaf94bb932b70581c6803c66892ca5"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/PlayerProtocol.swift",
+   "sha256": "cd3a13a7751e25fd75197bfe6b5553e11f30ce1fafb0002f828d12f86542ba29",
+   "replacements": {
+    "Sources/gor/Playback/MPV.swift#MPVCommand.swift": "153bf23dd6b155fa2069625643a17447528ee8635ebfdf1f06360344ec05c043"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/PrepareInputRemux.swift",
+   "sha256": "78a63c2338f9541ab49eb8e9beac5d0c415199f44611e218c3d00d992522e6bf",
+   "replacements": {
+    "Sources/gor/ThreeD/Source.swift": "29c69e3780e3b3aa3c5070418497b3209a07758e7f309d70c84d95d9774362fa",
+    "Sources/gor/ThreeD/Depth.swift": "9f8cb823e8b86381e6de2eef2eea12bf0e60e4992693a2be5f628693ea953cae",
+    "Sources/gor/ThreeD/Prepare.swift": "f171d35c4e372f00617302491f158ea73bd5e8f44a82fd42eae6e109084b0a5f",
+    "Sources/gor/ThreeD/Render.swift": "77edc3fca5706e1b99cdb90fc2d850c2b5eaf94bb932b70581c6803c66892ca5",
+    "Sources/gor/ThreeD/Control.swift": "719a88c4f160c1b37ad11f09ac4cb35b890b2648d18674b3a98f6c3f37e41c00"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/PrepareProcessLifetime.swift",
+   "sha256": "c7e53ad50955bd5fd9444e025566c6ac60d343ec29a68628d25e4634018e707d",
+   "replacements": {
+    "Sources/gor/ThreeD/Prepare.swift": "f171d35c4e372f00617302491f158ea73bd5e8f44a82fd42eae6e109084b0a5f"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/PrepareSupport.swift",
+   "sha256": "7f2ca87f4b985e66b19ade36f7735e44b4a48e38acf23120ba94f99337f09841",
+   "replacements": {
+    "Sources/gor/ThreeD/Prepare.swift": "f171d35c4e372f00617302491f158ea73bd5e8f44a82fd42eae6e109084b0a5f"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/PrepareTelemetry.swift",
+   "sha256": "9c66f4a1ae159521cf611f667544f05211d7143a26a12c4c04156ddd3518f02d",
+   "replacements": {
+    "Sources/gor/ThreeD/Prepare.swift": "f171d35c4e372f00617302491f158ea73bd5e8f44a82fd42eae6e109084b0a5f"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/PrepareWorkerJob.swift",
+   "sha256": "5460f45dfaabac527c4b52ff3bc5d521ee1d43ac22e581de3ad14b9c66aeef4d",
+   "replacements": {
+    "Sources/gor/ThreeD/Prepare.swift": "f171d35c4e372f00617302491f158ea73bd5e8f44a82fd42eae6e109084b0a5f"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/PreparedShotPlayback.swift",
+   "sha256": "030a965b0b7bb8e4d8849846bc30c78ff558f7d6cd4170827d9ebf82bdc0e95e",
+   "replacements": {
+    "Sources/gor/ThreeD/Render.swift": "77edc3fca5706e1b99cdb90fc2d850c2b5eaf94bb932b70581c6803c66892ca5"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/RenderPrefsReader.swift",
+   "sha256": "c73dc0d14877f4fe4f25a11e95dc18314ebec2575a9562d9cc9618080444afb7",
+   "replacements": {
+    "Sources/gor/ThreeD/Render.swift": "77edc3fca5706e1b99cdb90fc2d850c2b5eaf94bb932b70581c6803c66892ca5"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/RenderRevision.swift",
+   "sha256": "3eca4e1a9a9293043fb0eefb0d02b5cede6ab3af58a6a16534cd0b0209e4958c",
+   "replacements": {
+    "Sources/gor/ThreeD/Render.swift": "77edc3fca5706e1b99cdb90fc2d850c2b5eaf94bb932b70581c6803c66892ca5"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/RenderShotWriter.swift",
+   "sha256": "b9d4f9f55d56c2241ed085ede26a528e242fb51440bff957bd325f1f588b609c",
+   "replacements": {
+    "Sources/gor/ThreeD/Render.swift": "77edc3fca5706e1b99cdb90fc2d850c2b5eaf94bb932b70581c6803c66892ca5"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/RenderedShotMPV.swift",
+   "sha256": "56ef36062da028e4c7fa79687e77bd7734e6e4927eead05f09ad1a5e655983c4",
+   "replacements": {
+    "Sources/gor/ThreeD/Render.swift": "77edc3fca5706e1b99cdb90fc2d850c2b5eaf94bb932b70581c6803c66892ca5"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/RenderedShotPlan.swift",
+   "sha256": "cc5cc21990f5a747492427005eba14c21aa3d3c5d1e06b02b550e2e9e0d5da88",
+   "replacements": {
+    "Sources/gor/ThreeD/Render.swift": "77edc3fca5706e1b99cdb90fc2d850c2b5eaf94bb932b70581c6803c66892ca5"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/SessionLogPaths.swift",
+   "sha256": "04b1a84f336e5312073e1359563dc89fe291092dc57bdc0e5b35f4d1c74f4079",
+   "replacements": {
+    "Sources/gor/Core/Diag.swift": "9a468d7579efce30a0cb117eb25ccf5936671e4c7266cfbed24b87d0dc63f65c"
+   },
+   "accepted_sha256": [
+    "04b1a84f336e5312073e1359563dc89fe291092dc57bdc0e5b35f4d1c74f4079",
+    "e0c5311a48950c7261a9df8e847c847b60ce29baee3da3b9cfffc804ec134001"
+   ],
+   "note": "Pin digests recomputed over pinned_bytes (2026-12-08, pp-split row)."
+  },
+  {
+   "path": "Sources/gor/SharedDiagnosticRecord.swift",
+   "sha256": "b3094aa8405639814d91a18564e7a205155b335e2b97c703a8dda9b222834412",
+   "replacements": {
+    "Sources/gor/Core/Diag.swift": "9a468d7579efce30a0cb117eb25ccf5936671e4c7266cfbed24b87d0dc63f65c"
+   },
+   "note": "Pin digests recomputed over pinned_bytes (2026-12-08, pp-split row)."
+  },
+  {
+   "path": "Sources/gor/ShotComfort.swift",
+   "sha256": "419b21928937d5ab732d0f741d6d536c360583746bd9b9ec56e181232be51b9b",
+   "replacements": {
+    "Sources/gor/ThreeD/Render.swift": "77edc3fca5706e1b99cdb90fc2d850c2b5eaf94bb932b70581c6803c66892ca5"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/ShotComfortShot.swift",
+   "sha256": "edf6f8b27d6e92262fc8e3966468c62f8fcb325abc1faa0b19840f439c41623a",
+   "replacements": {
+    "Sources/gor/ThreeD/Render.swift": "77edc3fca5706e1b99cdb90fc2d850c2b5eaf94bb932b70581c6803c66892ca5"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/ShotComfortSpan.swift",
+   "sha256": "bd80c802cca5edc03038c8faf47d4998962a5735be3053ce3bdda0b08aebfce1",
+   "replacements": {
+    "Sources/gor/ThreeD/Render.swift": "77edc3fca5706e1b99cdb90fc2d850c2b5eaf94bb932b70581c6803c66892ca5"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/ShotCuts.swift",
+   "sha256": "1cd440357fc714c9bb3369b324609f3616ad4dd13410be5c2119324392a766e1",
+   "replacements": {
+    "Sources/gor/ThreeD/Render.swift": "77edc3fca5706e1b99cdb90fc2d850c2b5eaf94bb932b70581c6803c66892ca5"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/ShotPrepareAssembly.swift",
+   "sha256": "189d6ae61a362fa2344e4ba371901bd13b57cb4614e5f12991da01ad7e29ae66",
+   "replacements": {
+    "Sources/gor/ThreeD/Prepare.swift": "f171d35c4e372f00617302491f158ea73bd5e8f44a82fd42eae6e109084b0a5f"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/SourceFormat.swift",
+   "sha256": "447aea567a84ba34d3806142b7a42af8fc65201e17cfce8e829c1a8f7048e4c0",
+   "replacements": {
+    "Sources/gor/ThreeD/Source.swift": "29c69e3780e3b3aa3c5070418497b3209a07758e7f309d70c84d95d9774362fa"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/SourceFormatProbe.swift",
+   "sha256": "b27d81bf0c19f9c1234a623c7f8b0962d85e94524127c2ac55158cbc7f290d03",
+   "replacements": {
+    "Sources/gor/ThreeD/Source.swift": "29c69e3780e3b3aa3c5070418497b3209a07758e7f309d70c84d95d9774362fa"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/SourcePixelCrop.swift",
+   "sha256": "f83b515cedad7c0715ae83998658ea1ae56975d2514052b74a3035401b826a59",
+   "replacements": {
+    "Sources/gor/ThreeD/Source.swift": "29c69e3780e3b3aa3c5070418497b3209a07758e7f309d70c84d95d9774362fa"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/SphericalTag.swift",
+   "sha256": "1f3087f8e2180d2aafbc4baf09dc839781517a6f15377f7fe1c516f25680b7d8",
+   "replacements": {
+    "Sources/gor/ThreeD/Source.swift": "29c69e3780e3b3aa3c5070418497b3209a07758e7f309d70c84d95d9774362fa"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/Stereo3DKernel.swift",
+   "sha256": "db33e6cd65748becd39b0493cb33e160c1ebf7d5d8fa881b86c19fdf52229b93",
+   "replacements": {
+    "Sources/gor/ThreeD/Render.swift": "77edc3fca5706e1b99cdb90fc2d850c2b5eaf94bb932b70581c6803c66892ca5"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/StereoSource.swift",
+   "sha256": "56abc85d6b8ec6d23d2c67be9610a8130f09563b476ec0dec05e4628fa992a5e",
+   "replacements": {
+    "Sources/gor/ThreeD/Source.swift": "29c69e3780e3b3aa3c5070418497b3209a07758e7f309d70c84d95d9774362fa"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/StereoSourceGate.swift",
+   "sha256": "a370eed48b9c83bf9edbc021529d5996b9e7b0087b6fd29a917ac8160ecc0eb0",
+   "replacements": {
+    "Sources/gor/ThreeD/Source.swift": "29c69e3780e3b3aa3c5070418497b3209a07758e7f309d70c84d95d9774362fa"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/StereoSourceProbe.swift",
+   "sha256": "d53a73adeb9a68c15ed6c1ad639a6388b67ec6880045e94da62de5b8baa05beb",
+   "replacements": {
+    "Sources/gor/ThreeD/Source.swift": "29c69e3780e3b3aa3c5070418497b3209a07758e7f309d70c84d95d9774362fa"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/SubtitleDepth.swift",
+   "sha256": "bc296e2627133869a9586b8bcea66b5d7666d5dfe80559a13c5e6305acc7f6d2",
+   "replacements": {
+    "Sources/gor/ThreeD/Render.swift": "77edc3fca5706e1b99cdb90fc2d850c2b5eaf94bb932b70581c6803c66892ca5"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/SurroundGeometry.swift",
+   "sha256": "59261cf1f2aec520eea46fed039ca820191dc67f6667029de14a15e6b9affce6",
+   "replacements": {
+    "Sources/gor/ThreeD/Render.swift": "77edc3fca5706e1b99cdb90fc2d850c2b5eaf94bb932b70581c6803c66892ca5"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/TemporalDepth.swift",
+   "sha256": "2b53f791c3b0c1c93a7907891cdd443bf72fcbe13bb32ce966a30ff62ac186d7",
+   "replacements": {
+    "Sources/gor/ThreeD/Depth.swift": "9f8cb823e8b86381e6de2eef2eea12bf0e60e4992693a2be5f628693ea953cae"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/ThreeDAutoRoute.swift",
+   "sha256": "2f715a93d9cd9f7b27e87b4ae888ce5a040364146cbdf5492edccb215b3e7720",
+   "replacements": {
+    "Sources/gor/ThreeD/Control.swift": "719a88c4f160c1b37ad11f09ac4cb35b890b2648d18674b3a98f6c3f37e41c00"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/ThreeDCornerTune.swift",
+   "sha256": "a703e3d1ae91ea9764e78fbb847d56d8cd4ec8ca2c648222cf3a2d086d5eb269",
+   "replacements": {
+    "Sources/gor/ThreeD/Control.swift": "719a88c4f160c1b37ad11f09ac4cb35b890b2648d18674b3a98f6c3f37e41c00"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/ThreeDCornerTuneLayout.swift",
+   "sha256": "3e2b636342c3fa66cbfd8e68167609537b027f031853c42bbab9fd76fc303245",
+   "replacements": {
+    "Sources/gor/ThreeD/Control.swift": "719a88c4f160c1b37ad11f09ac4cb35b890b2648d18674b3a98f6c3f37e41c00"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/ThreeDDegrade.swift",
+   "sha256": "35902b61b644655b155d57c44a7a5021f83cb72304debf29c64385af2df102b7",
+   "replacements": {
+    "Sources/gor/ThreeD/Control.swift": "719a88c4f160c1b37ad11f09ac4cb35b890b2648d18674b3a98f6c3f37e41c00"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/ThreeDDegradeProbes.swift",
+   "sha256": "66e0851b4d7704f521b9095dff8b0f0ae361994d41adb941eecffe0072ea6035",
+   "replacements": {
+    "Sources/gor/ThreeD/Control.swift": "719a88c4f160c1b37ad11f09ac4cb35b890b2648d18674b3a98f6c3f37e41c00"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/ThreeDDegradeTable.swift",
+   "sha256": "b5c777cde546a93000796745da736b9194b9c89128ea6af4044474399dc58aab",
+   "replacements": {
+    "Sources/gor/ThreeD/Control.swift": "719a88c4f160c1b37ad11f09ac4cb35b890b2648d18674b3a98f6c3f37e41c00"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/ThreeDExperimentMenu.swift",
+   "sha256": "318729f42778c8ecec840cdd93f3263fd351b63a2c00973537ae26d64bf88b53",
+   "replacements": {
+    "Sources/gor/ThreeD/Control.swift": "719a88c4f160c1b37ad11f09ac4cb35b890b2648d18674b3a98f6c3f37e41c00"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/ThreeDExperimentOptions.swift",
+   "sha256": "abc0fbc35ea4f93da6881e2252422e268f0960c9fdf98439b78d94c3060236f2",
+   "replacements": {
+    "Sources/gor/ThreeD/Control.swift": "719a88c4f160c1b37ad11f09ac4cb35b890b2648d18674b3a98f6c3f37e41c00"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/ThreeDKeymap.swift",
+   "sha256": "6030b4fb3beaa7835139fb733c82726b830359f3cc2b1bd2ecc9aea1ff460187",
+   "replacements": {
+    "Sources/gor/ThreeD/Control.swift": "719a88c4f160c1b37ad11f09ac4cb35b890b2648d18674b3a98f6c3f37e41c00"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/ThreeDKit.swift",
+   "sha256": "1bb87ded35cc004f4ebcb51a83dadf7d876e12185b25f67ef00e6a0a75737fcb",
+   "replacements": {
+    "Sources/gor/ThreeD/Depth.swift": "9f8cb823e8b86381e6de2eef2eea12bf0e60e4992693a2be5f628693ea953cae"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/ThreeDMenu.swift",
+   "sha256": "4535304b41095a683de255098a164b25c2ce335706387b0feb4fe542fd9cf71e",
+   "replacements": {
+    "Sources/gor/ThreeD/Control.swift": "719a88c4f160c1b37ad11f09ac4cb35b890b2648d18674b3a98f6c3f37e41c00"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/ThreeDModels.swift",
+   "sha256": "70c9af5530b5fa84d1fd71e0ad85528e791e60be90a30710f1cde245ff0b118d",
+   "replacements": {
+    "Sources/gor/ThreeD/Depth.swift": "9f8cb823e8b86381e6de2eef2eea12bf0e60e4992693a2be5f628693ea953cae"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/ThreeDOwnerActionAcceptance.swift",
+   "sha256": "d88a089c2317ffb4a6891bd51c9df7849e996077e98ad60e5fc81ce801fef2cb",
+   "replacements": {
+    "Sources/gor/ThreeD/Control.swift": "719a88c4f160c1b37ad11f09ac4cb35b890b2648d18674b3a98f6c3f37e41c00"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/ThreeDPreflight.swift",
+   "sha256": "58eb5c2025f8d34b5d5dfdb7d57897099c0e1e599dfb18d039990fa38513d0fd",
+   "replacements": {
+    "Sources/gor/ThreeD/Prepare.swift": "f171d35c4e372f00617302491f158ea73bd5e8f44a82fd42eae6e109084b0a5f"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/ThreeDPrepareLauncher.swift",
+   "sha256": "7959166fed13855c53218993776dfd6ece5cdd35afdbd1a0cee706b71cbb5c68",
+   "replacements": {
+    "Sources/gor/ThreeD/Prepare.swift": "f171d35c4e372f00617302491f158ea73bd5e8f44a82fd42eae6e109084b0a5f"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/ThreeDPrepareSpawn.swift",
+   "sha256": "97073effeedd5ffb38acd683ba060f773e9defcafb9c2be7b0e382b84182fb80",
+   "replacements": {
+    "Sources/gor/ThreeD/Prepare.swift": "f171d35c4e372f00617302491f158ea73bd5e8f44a82fd42eae6e109084b0a5f"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/ThreeDPresentation.swift",
+   "sha256": "0548357fbdcbc6da40676b3296eed5d58ba5e2a0801a1ac364d0c248658bdadc",
+   "replacements": {
+    "Sources/gor/ThreeD/Render.swift": "77edc3fca5706e1b99cdb90fc2d850c2b5eaf94bb932b70581c6803c66892ca5"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/ThreeDRecognitionBridge.swift",
+   "sha256": "17906c963e0acbc8137ab86601fa8c12a8e483c376e49448a46e96b846aab4f7",
+   "replacements": {
+    "Sources/gor/ThreeD/Source.swift": "29c69e3780e3b3aa3c5070418497b3209a07758e7f309d70c84d95d9774362fa"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/ThreeDRenderCoordinator.swift",
+   "sha256": "56a6308f4cd0897ec4c315878991b8e2a95f0e664585ddbb52b00be874128b72",
+   "replacements": {
+    "Sources/gor/ThreeD/Render.swift": "77edc3fca5706e1b99cdb90fc2d850c2b5eaf94bb932b70581c6803c66892ca5"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/ThreeDRoute.swift",
+   "sha256": "7e61dcaf2b0b7030c20fe6f0daf26e886933de2b6161257aa61e117fa9496220",
+   "replacements": {
+    "Sources/gor/ThreeD/Control.swift": "719a88c4f160c1b37ad11f09ac4cb35b890b2648d18674b3a98f6c3f37e41c00"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/ThreeDSelfTest.swift",
+   "sha256": "ab75c67e0b13a8430498147f0faa8476e98baffb458f86d7d04a0572d4f192de",
+   "replacements": {
+    "Sources/gor/ThreeD/Prepare.swift": "f171d35c4e372f00617302491f158ea73bd5e8f44a82fd42eae6e109084b0a5f"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/ThreeDSelfTestCLI.swift",
+   "sha256": "02030b6c7266c495b7304aad7731ddebdfc231e7f6cd1ae0f9c2a5a97d4f0a71",
+   "replacements": {
+    "Sources/gor/ThreeD/Prepare.swift": "f171d35c4e372f00617302491f158ea73bd5e8f44a82fd42eae6e109084b0a5f"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/ThreeDShotPlayLog.swift",
+   "sha256": "edf730da9a95204ac73db0bb78512a92861c7fe2ada94c66de996c158a0f6a55",
+   "replacements": {
+    "Sources/gor/ThreeD/Render.swift": "77edc3fca5706e1b99cdb90fc2d850c2b5eaf94bb932b70581c6803c66892ca5"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/ThreeDStageLog.swift",
+   "sha256": "3db675762817520788f82688d06070b1816cabab1413a711222cf60e91fbd4e3",
+   "replacements": {
+    "Sources/gor/ThreeD/Prepare.swift": "f171d35c4e372f00617302491f158ea73bd5e8f44a82fd42eae6e109084b0a5f"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/ThreeDState.swift",
+   "sha256": "95aab9d5a534dc16e145e58d6efe460e479dc881c0d4d81125bca9d66ed381a1",
+   "replacements": {
+    "Sources/gor/ThreeD/Control.swift": "719a88c4f160c1b37ad11f09ac4cb35b890b2648d18674b3a98f6c3f37e41c00"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/ThreeDStoreAcceptance.swift",
+   "sha256": "1c647c3cfa79f3f932cec0486c98c44f762b8d03dca847a9d790759a03e52e91",
+   "replacements": {
+    "Sources/gor/ThreeD/Control.swift": "719a88c4f160c1b37ad11f09ac4cb35b890b2648d18674b3a98f6c3f37e41c00"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/ThreeDSubtitleDepth.swift",
+   "sha256": "72d2d55e2536b322dd071f1f17e313d86d657e2a0f4f86464097e78936d74631",
+   "replacements": {
+    "Sources/gor/ThreeD/Render.swift": "77edc3fca5706e1b99cdb90fc2d850c2b5eaf94bb932b70581c6803c66892ca5"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/ThreeDSynthCurrent.swift",
+   "sha256": "5a113f0db7392348ba2fbec159d965a730a09bf6fda6245a4946291f1513137d",
+   "replacements": {
+    "Sources/gor/ThreeD/Depth.swift": "9f8cb823e8b86381e6de2eef2eea12bf0e60e4992693a2be5f628693ea953cae"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/ThreeDSynthMethod.swift",
+   "sha256": "065218b8d852b1188aabb879da1817d8c7fd98cb844ba2af2723c84e5f2ca3e0",
+   "replacements": {
+    "Sources/gor/ThreeD/Depth.swift": "9f8cb823e8b86381e6de2eef2eea12bf0e60e4992693a2be5f628693ea953cae"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/ThreeDThermalGate.swift",
+   "sha256": "562f62dc6e202b28fc1163f9de2d85d8dab11de629ab4d0888193083cf5e10f5",
+   "replacements": {
+    "Sources/gor/ThreeD/Prepare.swift": "f171d35c4e372f00617302491f158ea73bd5e8f44a82fd42eae6e109084b0a5f"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/ThreeDWiring.swift",
+   "sha256": "34edaf85f061f4ff2733218e580f71ff570d09ef919046f33b59ffa37efb1be4",
+   "replacements": {
+    "Sources/gor/ThreeD/Control.swift": "719a88c4f160c1b37ad11f09ac4cb35b890b2648d18674b3a98f6c3f37e41c00"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/VDAStreamRunner.swift",
+   "sha256": "f9cb60e4461f3053e0a0704be7e584e98c2091f8e8a0042dfe5ea7995d2f628e",
+   "replacements": {
+    "Sources/gor/ThreeD/Depth.swift": "9f8cb823e8b86381e6de2eef2eea12bf0e60e4992693a2be5f628693ea953cae"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/VDAWindowPlan.swift",
+   "sha256": "0ce1fc6d818f8ff9e0f3e6a2a058b8478436b87bbc9ce4b4fbb72077faeb6a6d",
+   "replacements": {
+    "Sources/gor/ThreeD/Depth.swift": "9f8cb823e8b86381e6de2eef2eea12bf0e60e4992693a2be5f628693ea953cae"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/VDAWindowRunner.swift",
+   "sha256": "8c93276bfdd690a6a930f5166d7093d8d6c65b7a50bdb17a51de35018a83aef9",
+   "replacements": {
+    "Sources/gor/ThreeD/Depth.swift": "9f8cb823e8b86381e6de2eef2eea12bf0e60e4992693a2be5f628693ea953cae"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/VDAWindowedBackend.swift",
+   "sha256": "6c85bb635d0c5944a7bd27b4440d453f8c303cf8562b6b8d15c26beec5a0ab90",
+   "replacements": {
+    "Sources/gor/ThreeD/Depth.swift": "9f8cb823e8b86381e6de2eef2eea12bf0e60e4992693a2be5f628693ea953cae"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/VDAWindowedSource.swift",
+   "sha256": "9e09b1e0c2988538510b04610d7c86add26c1f49ac68827f41448d0e798a0cd6",
+   "replacements": {
+    "Sources/gor/ThreeD/Depth.swift": "9f8cb823e8b86381e6de2eef2eea12bf0e60e4992693a2be5f628693ea953cae"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/VRMirrorThrottle.swift",
+   "sha256": "b6c7b9400264ba3f55ebd295078b509038a4d4f27b9c608cba4558b0062a7249",
+   "replacements": {
+    "Sources/gor/ThreeD/Control.swift": "719a88c4f160c1b37ad11f09ac4cb35b890b2648d18674b3a98f6c3f37e41c00"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/VTShotEncoder.swift",
+   "sha256": "db3755afb76c9b1b2365214a9bb90721f3c9a5e77ce15254ba990c6655ab2d14",
+   "replacements": {
+    "Sources/gor/ThreeD/Render.swift": "77edc3fca5706e1b99cdb90fc2d850c2b5eaf94bb932b70581c6803c66892ca5"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/WTCropSamples.swift",
+   "sha256": "ec48cdd3edc1a55d4bbc55c0e0d07450336c41250273324662230081bbb64360",
+   "replacements": {
+    "Sources/gor/ThreeD/Source.swift": "29c69e3780e3b3aa3c5070418497b3209a07758e7f309d70c84d95d9774362fa"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/AudioMenuControls.swift",
+   "sha256": "ab2625c285f46a02da27dc48492204a0ceaa346972ec168c808acc332750d730",
+   "replacements": {
+    "Sources/gor/App/MenuActions.swift": "bfff57b488e5be0c1ec35ea76b3e244c6e06a69c102d1c625641791d4a70339d"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/UpdateChecks.swift",
+   "sha256": "44ced0d0eb96ddde6d90657871c9f3ff7049516de21b0934643199aa6cf74e69",
+   "replacements": {
+    "Sources/gor/App/MenuActions.swift": "bfff57b488e5be0c1ec35ea76b3e244c6e06a69c102d1c625641791d4a70339d"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/VideoFormatCycle.swift",
+   "sha256": "ded1ad8b768c6efbf5cbf038c2f8adccafa49852355102317241da0d665d1227",
+   "replacements": {
+    "Sources/gor/App/MenuActions.swift": "bfff57b488e5be0c1ec35ea76b3e244c6e06a69c102d1c625641791d4a70339d"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/CacheKeyMemo.swift",
+   "sha256": "30a71f5fb960e2dc6ab46951c04ad25707580a27ae40447f31b3173a550e566f",
+   "replacements": {
+    "Sources/gor/ThreeD/Prepare.swift": "f171d35c4e372f00617302491f158ea73bd5e8f44a82fd42eae6e109084b0a5f"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/TextLayerColor.swift",
+   "sha256": "cabdd86b75744a478e96558dd3c2752140b4aa8a5495d9a4ff7586005530de5f",
+   "replacements": {
+    "Sources/gor/UI/Style.swift#PhotonFont.swift": "991d1cb7b2740ac11521988163b46c85b044a5270cb839414bf2c081d20596c4"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes. | 2026-12-20 block 2502h: the fov delivery and the screen ceiling land on the installed base; the pin follows the moved section body."
+  },
+  {
+   "path": "Sources/gor/Stereo/HeadPose.swift",
+   "sha256": "2c3a36532b48c520412b186d28a41f9b1c19a54b955ec6f22f8aa4b2a48f7b05",
+   "replacements": {
+    "Sources/gor/Camera/Pose.swift#HeadPose.swift": "b20bf2c1f2ecb921417d1d5ac1c268f626fe4bceffd13b7d56fd8022b913f5a2"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/Stereo/Pose192d.swift",
+   "sha256": "adda737a81e3ad5281c6331288db37992d090f1ea2f62569f0c4778b8782a499",
+   "replacements": {
+    "Sources/gor/Camera/Pose.swift#Pose192d.swift": "112d30ead00fd9be23160da1d786aea88f89b51789940f6e9eee9453dd87f211"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/Stereo/PoseMeasurementValidity.swift",
+   "sha256": "8a063f2298953d8e7ade1063677d9e7e349580c00c79afa7b57b56e8f7115317",
+   "replacements": {
+    "Sources/gor/Camera/Pose.swift#PoseMeasurementValidity.swift": "9783bc50bd7573d42b9a0e23baeaadca6758ae94141ba7872243a2c30fd2c041"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/Stereo/PoseFrameQuality.swift",
+   "sha256": "67d08d6ee15921cc91e2869cff4ed5d159ba87354c892ea2ff9c1ac0a6f1bb0a",
+   "replacements": {
+    "Sources/gor/Camera/Pose.swift#PoseFrameQuality.swift": "81897b8e4d5d67615914e9820813b555cb5a8b7fb5b1b1df7275a6d3c6fb1205"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/Stereo/BinocularGaze.swift",
+   "sha256": "ef7d2efe1ea5db435a93b99f7d6aec4931a0699c0fb5af30e57b92a03a658841",
+   "replacements": {
+    "Sources/gor/Camera/Eyes.swift#BinocularGaze.swift": "f02187c86ce5656a8258d2fc7a84fdb10e9e083f2e67e023c8e723eb4524a50f"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/BrightnessReadCache.swift",
+   "sha256": "db2c270074ffdd25a5799d90fc7958bb62dff13a8a4cd1c54cb384dc16c95c0a",
+   "replacements": {
+    "Sources/gor/Display/Brightness.swift": "1f0e904199ea2876ccccfdacb206a41901feabc2a7a23df15b32d753401f5604"
+   },
+   "note": "Pin digests recomputed over pinned_bytes (2026-12-08, pp-split row)."
+  },
+  {
+   "path": "Sources/gor/PlaybackCacheTrace.swift",
+   "sha256": "265e758dafb5d508e7396b7b1d2e5f45c5c2ac7ea865868233783b9ac94c4f98",
+   "replacements": {
+    "Sources/gor/Core/Diag.swift": "9a468d7579efce30a0cb117eb25ccf5936671e4c7266cfbed24b87d0dc63f65c"
+   },
+   "note": "Pin digests recomputed over pinned_bytes (2026-12-08, pp-split row)."
+  },
+  {
+   "path": "Sources/gor/GorAVAppGate.swift",
+   "sha256": "525dd07e46a622d560071d58883bd698dd78a984ae8dae54d1bf405b6a52ecff",
+   "replacements": {
+    "Sources/gor/Playback/Gates.swift#GorAVAppGate.swift": "2a985d385de4227d21cf9b04fa5819bc962f68311927cfdc67e443484b15a922"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes. Re-pinned 2026-12-19 for the D4 anchor-witness wording change (BB6): app-gate carrier section re-hashed over pinned_bytes; the retired file and its sha256 are untouched. Re-pinned 2026-12-19 for the gate PARTIAL semantics change (BB8): app-gate carrier section re-hashed over pinned_bytes; the retired file and its sha256 are untouched."
+  },
+  {
+   "path": "Sources/gor/GorAVHostMotion.swift",
+   "sha256": "74c7fe2edc868045d8903071a4000f466d17071402aed880d5eb6d3977d7ea19",
+   "replacements": {
+    "Sources/gor/Playback/Gorav.swift#GorAVHostMotion.swift": "563c5c9c7a6b2bff5c5a371bea15f8555c3d8766f9ff01df7e37c1e6e8d06269"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/GorAVHostWindow.swift",
+   "sha256": "73c9171e511ddeb433a297cfa6092118316878a670a2497a876556964ee34f47",
+   "replacements": {
+    "Sources/gor/Playback/Gorav.swift#GorAVHostWindow.swift": "5c8e8f7070d11072e37fffb14a905973d70a4230454a2da27794ee2eef237927"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/GorAVLocalOffer.swift",
+   "sha256": "7af57f2ed18b7a64f250fe2f21f0f7d6351a3bd03b8837989d46f6513b29ff31",
+   "replacements": {
+    "Sources/gor/Playback/Gorav.swift#GorAVLocalOffer.swift": "5f3b7b6e6dfc003b7b0957da26ae84cca86e1f6356a4df9290c7d84c15266fe9"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes. Re-pinned 2026-12-19 after the drift was attributed: 492b63396 (17 Dec 15:34, r4 port: rebased onto today's bytes, nineteen hunks) changed this carrier section and did not touch this ledger; 85ef59f0b (17 Dec 01:59) is the last commit that wrote this pin. The r4 port moved the section without a re-pin."
+  },
+  {
+   "path": "Sources/gor/GorAVNativeGate.swift",
+   "sha256": "8c0c6abc1e60ac8b45c1ef6e607b76095c2edd81920c28251f43c9bb6d8e5c83",
+   "replacements": {
+    "Sources/gor/Playback/Gates.swift#GorAVNativeGate.swift": "c0b79f46400e19e7edb43cc9ddf722f53a15793fa86e85d802af28ff897d6de4"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes. Re-pinned 2026-12-19 for the gate PARTIAL semantics change (BB8): native-gate carrier section re-hashed over pinned_bytes; the retired file and its sha256 are untouched."
+  },
+  {
+   "path": "Sources/gor/GorAVPlayerHost.swift",
+   "sha256": "102ff8b4a3a28d6d8293de6b0e0c2a9a29d6c428ddccfc18dbdd8f38665c20c8",
+   "replacements": {
+    "Sources/gor/Playback/Gorav.swift#GorAVPlayerHost.swift": "17cf7c40d47324af90dc1a151c2cdbc401a7239909ff104ee6ef19bab5d1f249"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes. Re-pinned 2026-12-19 for the gateAudioStatus accessor added to this carrier section (BB6): section re-hashed over pinned_bytes; the retired file and its sha256 are untouched. | 2026-12-19: pin carried after the pacing clock-kind print landed in Playback/Gorav.swift at 0b57c81c0; the section body moved, the pin follows it."
+  },
+  {
+   "path": "Sources/gor/GorAVStreamAdmission.swift",
+   "sha256": "e3d95e54dd3c87a7c30864165d54c2e76d058f02ff1fc85a5de8d7170337c773",
+   "replacements": {
+    "Sources/gor/Playback/Gorav.swift#GorAVStreamAdmission.swift": "eec82f017ff8424716c0c8ebe9711dfd7d18e0079f05a212345ec473a3509864"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/ArchiveBrowser.swift",
+   "sha256": "25472e0eb5da384cda6b5823dc851c8471e002c9223e1949937055b9e98608bb",
+   "replacements": {
+    "Sources/gor/Media/Archive.swift#ArchiveBrowser.swift": "7a4563296d60ce933320337a1caf0c70355b886e44c5afca0b17e4e5ecf2f536"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/ArchiveLibrary.swift",
+   "sha256": "772942f9057fe2486eac455c145f544e7101238dc52e1693e0aee32cf5a6f1a3",
+   "replacements": {
+    "Sources/gor/Media/Archive.swift#ArchiveLibrary.swift": "523109928b2f03f0ee7421ed14c8a6f09d4aec20de985f11ca8f43463170d158"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/ArchiveRandom.swift",
+   "sha256": "d06654d43b0d6688beddf28e069826baaf864855e8f044c0e5363923ef98ee96",
+   "replacements": {
+    "Sources/gor/Media/Archive.swift#ArchiveRandom.swift": "eb95e705c15a761b8a1dd7f16542922d0c4fc8b866743f2840e0bfabd838bc6c"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/CDPSession.swift",
+   "sha256": "7e29882b1d3ba4b427d202d3faf9ff950295194e23d2c5955bf2c6e5e5ecf18b",
+   "replacements": {
+    "Sources/gor/Media/Transfer.swift#CDPSession.swift": "b143b398302304f735ecffbe6254e0d37fa3eabd1280d9c6820a7ed117064b47"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/FileBrowser.swift",
+   "sha256": "633b968dd7d4ecc5626b174b8a1744290e82cbd53ce28481e32d6ad18b914b67",
+   "replacements": {
+    "Sources/gor/Media/Files.swift#FileBrowser.swift": "1594fae34f71cbd3ea1b309a2695bf7aa823f52e07b9175cf288c987ed259c13"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/IPTV.swift",
+   "sha256": "d3c1ed6bf012926e74425437d2b62270c39f1e209f293960a4909719ebc0e0e8",
+   "replacements": {
+    "Sources/gor/Media/IPTV.swift": "c255f377ed76a369a7a69469d2c1109ae64051b5289f561f4c4a08fa71e8b9e6"
+   },
+   "note": "Pin digests recomputed over pinned_bytes (2026-12-08, pp-split row)."
+  },
+  {
+   "path": "Sources/gor/MagnetBrowser.swift",
+   "sha256": "cd7f2f21fb85957d24f6eefd8b17d9acb9292f99217a3d949cfb755d3c6f9211",
+   "replacements": {
+    "Sources/gor/Media/Torrent.swift#MagnetBrowser.swift": "922eeb7e641fe2f44d033eb8efc4ed2febcc3ecf98f582f568ea04e04afb2bcc"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/MegaStreamManager.swift",
+   "sha256": "f207c003097927b7a4857c8c54337cd75fb0073ddd0e6b2a7b3cb360b384ff42",
+   "replacements": {
+    "Sources/gor/Media/Mega.swift": "be86913a1cc629f9efdd37d03a21b9bbc04414d4e20af2b28dd76920b0e15b98"
+   },
+   "note": "MegaStreamManager.swift was renamed to Media/Mega.swift. Whole-file pin over the renamed carrier; station header line fixed to the new stem (2026-12-08, gate12 row)."
+  },
+  {
+   "path": "Sources/gor/TorrentManager.swift",
+   "sha256": "6ad6bbef5d9ec07ba989f2adb8eae7bc3774fd431bdeecfa8e4d3e8516f43e2b",
+   "replacements": {
+    "Sources/gor/Media/Torrent.swift#TorrentManager.swift": "6e9ddb637eefca87b613dfee19816b2972099665b2515e045a8d5a54164d97f2"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/TransferResolver.swift",
+   "sha256": "b433e500e71a5ef7e120350112926466ef697e341c72ff2651fbafb3c9d44a3b",
+   "replacements": {
+    "Sources/gor/Media/Transfer.swift#TransferResolver.swift": "7b2a6275e884d7a1d4f0603b43fd3552f38669de6a5e54f766c56374becfe1ed"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/TransferTicketContext.swift",
+   "sha256": "561cba0c7d3a3956eba7faf6df5a5962a1adabe0cf90432c557f6696c97c9820",
+   "replacements": {
+    "Sources/gor/Media/Transfer.swift#TransferTicketContext.swift": "41d4640acf6b1f27f3566b7806158e667ef8a3378d5e87f341024889d4912f11"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/FlatControlRefreshGate.swift",
+   "sha256": "b990c0f7031831097bf94b52391e1cfa681ef845e9cbd85bd5aa86192455fd2a",
+   "replacements": {
+    "Sources/gor/Controller/PPController-Crop.swift#FlatControlRefreshGate.swift": "b5096dccf8e4d6fcc53e59df0af981584c3721862127e041a717be38a5d862fd"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/MenuActions.swift",
+   "sha256": "c0e40e4441398a1c756ab97acbafeb19d58e613d6f87fdfd76d785598153e615",
+   "replacements": {
+    "Sources/gor/App/MenuActions.swift": "bfff57b488e5be0c1ec35ea76b3e244c6e06a69c102d1c625641791d4a70339d"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/MusicController.swift",
+   "sha256": "e8e322d64449214ce03b030b156efe8b28305f8580c5038cd9bfbae43b1a1e1e",
+   "replacements": {
+    "Sources/gor/Media/Music.swift#MusicController.swift": "2544b8f0688c2fcaec8149606706e1cc0399c0b06cfecfa6112fdcf19379625f"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/MusicPanel.swift",
+   "sha256": "c671112da430988b090b17e1b9565d181c73993d60e7113365f05cfd4d2ab27f",
+   "replacements": {
+    "Sources/gor/Media/Music.swift#MusicPanel.swift": "e7c72936f1ddcf37aaf1572b76c12cedf75998ff76a53515081be8af78035141"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/PPControllerMenuQueries.swift",
+   "sha256": "e0776408c8ed4c5fd79859fe7a14c65fe632e5e9ddb6f368f0887664dcfb7bd9",
+   "replacements": {
+    "Sources/gor/Controller/PPController-Crop.swift#PPControllerMenuQueries.swift": "cab5dc29b407f41648aef3a445ace96638ae7e32f4ab7fb54686925d90a0f7e0"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/SidebarUI.swift",
+   "sha256": "5187de7cc3c02eec241cae126714ac7e51ade02b5299076279d54bbb0585ef69",
+   "replacements": {
+    "Sources/gor/UI/SidebarUI.swift": "11e2b1d995bfaaf413032d6db6c25fccde91c33c8cb0fb0bfdef1cefb54be2ac"
+   },
+   "note": "Pin digests recomputed over pinned_bytes (2026-12-08, pp-split row)."
+  },
+  {
+   "path": "Sources/gor/SpineUI.swift",
+   "sha256": "4854f9c1379fc8a534e4ca9fbf8e208901891511b07d8f26be1d7d5806991f2d",
+   "replacements": {
+    "Sources/gor/UI/SpineUI.swift": "15faad0e74c09bb3f79ef1b92625b45d60599731e5e4a3a49f8f915744b0540e"
+   },
+   "note": "Pin digests recomputed over pinned_bytes (2026-12-08, pp-split row)."
+  },
+  {
+   "path": "Sources/gor/GORResources.swift",
+   "sha256": "d94c3244ba7adc4ef87d85e94d9de573950d770c2885073d978b17c6a19484ac",
+   "replacements": {
+    "Sources/gor/Core/Build.swift": "106c4961a15b2ec5e88b9b6457fb8c3599b4f6813f743c4f57bca6a77326cb17"
+   },
+   "note": "Pin digests recomputed over pinned_bytes (2026-12-08, pp-split row)."
+  },
+  {
+   "path": "Sources/gor/OverlaySpaceGate.swift",
+   "sha256": "b78a82df465755b61f695a10f6121f13a081ba40ff9cf76da7c075e06125fff9",
+   "replacements": {
+    "Sources/gor/Platform/Windowing.swift": "1c8f1b1068357b89948e6537399d866e19f29fbecb64dac4b8f1a8b4278e8318"
+   },
+   "note": "Pin digests recomputed over pinned_bytes (2026-12-08, pp-split row)."
+  },
+  {
+   "path": "Sources/gor/PanelFocus.swift",
+   "sha256": "617b617586a9f12900bed807f162cd0000d86bd082fa06fa3754a91ffe3374a5",
+   "replacements": {
+    "Sources/gor/Platform/Windowing.swift": "1c8f1b1068357b89948e6537399d866e19f29fbecb64dac4b8f1a8b4278e8318"
+   },
+   "note": "Pin digests recomputed over pinned_bytes (2026-12-08, pp-split row)."
+  },
+  {
+   "path": "Sources/gor/PanelFocusTraversal.swift",
+   "sha256": "3e1a34f112600388f6317285289c98669320dd8b5c3c85e14a7ce114693fd78f",
+   "replacements": {
+    "Sources/gor/Platform/Windowing.swift": "1c8f1b1068357b89948e6537399d866e19f29fbecb64dac4b8f1a8b4278e8318"
+   },
+   "note": "Pin digests recomputed over pinned_bytes (2026-12-08, pp-split row)."
+  },
+  {
+   "path": "Sources/gor/PreviewGuard.swift",
+   "sha256": "c398d9089d5d5786b21d68266fe7d83014b14e0453032d0cd2be7c0a874ee9b6",
+   "replacements": {
+    "Sources/gor/Platform/QuitChildKiller.swift": "4dbbcfc835bdd89d5bfa5f8134a022e38187d6ac3fb3c296b33d15553b427b25"
+   },
+   "note": "Pin digests recomputed over pinned_bytes (2026-12-08, pp-split row)."
+  },
+  {
+   "path": "Sources/gor/QuitChildKiller.swift",
+   "sha256": "7ec6930b77bc29d06024dc6876e7e2ad54b7e6221e2854ec068022b8fc795e83",
+   "replacements": {
+    "Sources/gor/Platform/QuitChildKiller.swift": "4dbbcfc835bdd89d5bfa5f8134a022e38187d6ac3fb3c296b33d15553b427b25"
+   },
+   "note": "Pin digests recomputed over pinned_bytes (2026-12-08, pp-split row)."
+  },
+  {
+   "path": "Sources/gor/RealtimeProbe.swift",
+   "sha256": "e237e2976f6328a319482e9ae3f09d0e59b877535081118e5df2c3e9453c4a38",
+   "replacements": {
+    "Sources/gor/ThreeD/Prepare.swift#RealtimeProbe.swift": "6e1048493682e69a2f741dfe35c82687787a563466d1cdb61a9d667741eca87e"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/MPVCommand.swift",
+   "sha256": "47a0471633aa0df6f8cc59cddcadd75f8fac9e32dff44bfed667df77480a7022",
+   "replacements": {
+    "Sources/gor/Playback/MPV.swift#MPVCommand.swift": "153bf23dd6b155fa2069625643a17447528ee8635ebfdf1f06360344ec05c043"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/BuildID.swift",
+   "sha256": "4cf3984e2674800af070c8d55f9728f770dc23d7e7417ffa3b728c119e704c62",
+   "replacements": {
+    "Sources/gor/Core/Build.swift": "106c4961a15b2ec5e88b9b6457fb8c3599b4f6813f743c4f57bca6a77326cb17"
+   },
+   "note": "Pin digests recomputed over pinned_bytes (2026-12-08, pp-split row)."
+  },
+  {
+   "path": "Sources/gor/Diag.swift",
+   "sha256": "5bf1c7436478a3ff6d1bdff520078ea341f99357c052b13213a3609784d69da8",
+   "replacements": {
+    "Sources/gor/Core/Diag.swift": "9a468d7579efce30a0cb117eb25ccf5936671e4c7266cfbed24b87d0dc63f65c"
+   },
+   "note": "Pin digests recomputed over pinned_bytes (2026-12-08, pp-split row)."
+  },
+  {
+   "path": "Sources/gor/StableCacheKey.swift",
+   "sha256": "06ab2fa85040c2ae44d953cfc29d583db2b804d59c7cc3e8abc4876e3a790ef5",
+   "replacements": {
+    "Sources/gor/Core/Build.swift": "106c4961a15b2ec5e88b9b6457fb8c3599b4f6813f743c4f57bca6a77326cb17"
+   },
+   "note": "Pin digests recomputed over pinned_bytes (2026-12-08, pp-split row)."
+  },
+  {
+   "path": "Sources/gor/EngineObservation.swift",
+   "sha256": "c8ce37ab1ff7a734de70b76b8d1ba9cea64bd75031b98ac0fe2d4dc2bc83def6",
+   "replacements": {
+    "Sources/gor/Playback/Engine.swift#EngineObservation.swift": "5dcfa51b5453b86a00f3fd2cc8800473e0aef69861554fabbdbbf1364f311303"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/AdaptiveColor.swift",
+   "sha256": "2fd63b55e52d7e97a5b21a21856583137373c4fa8bfa52f167133d08bb5be1d6",
+   "replacements": {
+    "Sources/gor/UI/Style.swift#AdaptiveColor.swift": "9e2d5a6aca564505848e3c57f4dfd1da6353346c2b5cc1e5935e3746c3042b42"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/LookToolsRoute.swift",
+   "sha256": "3208c01f3c9831bc4b97b5221f20a48e4e9e063fa208bdb89bde19b52d91ca13",
+   "replacements": {
+    "Sources/gor/ThreeD/VR.swift#LookToolsRoute.swift": "245a67e8c7790d0cf172c86ab8e21abc52e2b82f4274525cde2f8ace14fddc41"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/PhotonFont.swift",
+   "sha256": "bfacd0486b28217d6399a507c4d8f0273e1b70c1e0e13392801f532d3d77aeb7",
+   "replacements": {
+    "Sources/gor/UI/Style.swift#PhotonFont.swift": "991d1cb7b2740ac11521988163b46c85b044a5270cb839414bf2c081d20596c4"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes. | 2026-12-20 block 2502h: the fov delivery and the screen ceiling land on the installed base; the pin follows the moved section body."
+  },
+  {
+   "path": "Sources/gor/VariationBroadcaster.swift",
+   "sha256": "886240c5e48f11a71da46b607095ed4a045a4a4d92e49912b7a0386c5aab06af",
+   "replacements": {
+    "Sources/gor/UI/Style.swift#VariationBroadcaster.swift": "c44d1d278eb1c8b1e8b36c70b22e9e23f72e89eefb399b479a9c7f1c65843a7b"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/ScreenCaptureEngine.swift",
+   "sha256": "a5b3ac4613179ef0c0c2a415c28ce7fe4c60d70e80cb1800f73c1777a2ad650a",
+   "replacements": {
+    "Sources/gor/ScreenCapture/ScreenCaptureEngine.swift": "f87b0a4a4e8b82cb245e220e375ee2397ca118a00e3734321daab06179e31755"
+   }
+  },
+  {
+   "path": "Sources/gor/IconBarFit.swift",
+   "sha256": "be45ac1c02481bda9e17b4a7d36702d0ecaafcb6654ecdb685d141c0ac6a3eb5",
+   "replacements": {
+    "Sources/gor/UI/Style.swift#IconBarFit.swift": "27cd77195bf83c425d1e6c240fe61254a0e808679863828c7bdaefdbf9fabd6e"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/GazeCrosshairController.swift",
+   "sha256": "a56fd57b99c9af56f88cbb03ab2e9759a9a3e2a55cae6f0a86482b0d3dab076e",
+   "replacements": {
+    "Sources/gor/Camera/Eyes.swift#GazeCrosshairController.swift": "5a0e9a669076455e6436c70a75dfb84eb917ab2e6fb9ef221b67fa89c80d69e9"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/LiveCaptionController.swift",
+   "sha256": "d749b6d29a80423faa9e66d8b274b7103b4ce477c57ee3c54c7ed861c4c04da3",
+   "replacements": {
+    "Sources/gor/Subtitles/LiveCaption.swift": "0f18f136b7a48f4c7ecbd6f5b92b65cf105d634a676a6c212e2675981addeee9"
+   }
+  },
+  {
+   "path": "Sources/gor/SubtitleSampleGovernor.swift",
+   "sha256": "fe3793cff08a472617ba1ca2170cca700ca919c5e7760f0bddfd64b6ed2f98da",
+   "replacements": {
+    "Sources/gor/Subtitles/LiveCaption.swift": "0f18f136b7a48f4c7ecbd6f5b92b65cf105d634a676a6c212e2675981addeee9"
+   }
+  },
+  {
+   "path": "Sources/gor/SubtitleView.swift",
+   "sha256": "8eb5aaee942e087d92cba4644ac42ceef2c5decc488f76de51799585f8d29873",
+   "replacements": {
+    "Sources/gor/Subtitles/SubtitleView.swift": "5761bdbca759e745cd7de193fed0ace6cf2370cc82db1be12d23e06ca08dc8a7"
+   },
+   "note": "Pin digests recomputed over pinned_bytes (2026-12-08, pp-split row)."
+  },
+  {
+   "path": "Sources/gor/PPController.swift",
+   "sha256": "6510681b43161cac5c79479dea54fc4de9109721416034d1fb7689eb09040c3d",
+   "replacements": {
+    "Sources/gor/ThreeD/VR.swift#VRStereoControlInput.swift": "c91b303a84a14c5c6d03d6bed4791c9de3575c5faa482aa9e9a6442baf48b7db",
+    "Sources/gor/Core/Diag.swift": "9a468d7579efce30a0cb117eb25ccf5936671e4c7266cfbed24b87d0dc63f65c",
+    "Sources/gor/Core/Build.swift": "106c4961a15b2ec5e88b9b6457fb8c3599b4f6813f743c4f57bca6a77326cb17",
+    "Sources/gor/Display/Brightness.swift": "1f0e904199ea2876ccccfdacb206a41901feabc2a7a23df15b32d753401f5604",
+    "Sources/gor/Controller/PPController.swift": "9779b70d55bb9a794f4eb857fffda078c28ad01c8fe462d82a56a8eccc4c62c9",
+    "Sources/gor/Media/Music.swift#MusicRowLabel.swift": "f831ea4386c7aa2c67bc1f754c6c981e08fa6f6bc34722530bdb5e8c7ca67c50",
+    "Sources/gor/Controller/PPController-Crop.swift#PlayerViewStub.swift": "7839619284856c5396571c6dd19e349d4c53844ce6cd859cb8a9c60f60086677"
+   },
+   "note": "Realign to the live 199u-epoch hosts (2026-12-08, pp-split row): Stereo/Player/Modes paths are pre-revert (8e87fb43) or pre-restructure locations; units live in the carriers pinned here. PPController.swift pins its whole host: the PPController-Crop.swift sibling declares the same origin MARK, so the section form cannot resolve; live section bytes stay pinned by the pp-split manifest current_sha256. Digests recomputed over pinned_bytes. | 2026-12-19: pin carried after UIMoveTrace read the app's own mpv-fullscreen record; the section body moved, the pin follows it. | 2026-12-20 block 2502h: the fov delivery and the screen ceiling land on the installed base; the pin follows the moved section body."
+  },
+  {
+   "path": "Sources/gor/PPController_Features.swift",
+   "sha256": "d500d0751559898df0a4bdae750c2a7a84aff2de5c155746aabda71b32eeeada",
+   "replacements": {
+    "Sources/gor/Controller/Input.swift#DragDropHandler.swift": "2b8bbe03fa8ccaffaa09e85735f575b6f51228fec4eee2f170284c0864205173",
+    "Sources/gor/Media/Music.swift#MusicModeController.swift": "7256e7769cf9735c9cdd30e0a13cc2bf5eee2d3e84e2738acc02fb6eae343093",
+    "Sources/gor/Media/IPTV.swift#IPTVModeController.swift": "44fe7bcafb919af2aff7b1d4f073d6f7ad1939c9290aa1095956b408ee501737",
+    "Sources/gor/ThreeD/VR.swift#BlinkCommandRoute.swift": "88bc834534a7ca0712fd7204b411e179233965b59b27913ef90dc388440164a0",
+    "Sources/gor/ThreeD/VR.swift#CaptureConsumerRules.swift": "610dec6064b99ae24673287da1a7fab9b726e142db59f239718199d5a0c0b8d7",
+    "Sources/gor/ThreeD/VR.swift#VR180Controller.swift": "a7019e2185bdaac12f7a0c1d167fdd624aaf611d0d44a9f1d5f3a6584ecce000",
+    "Sources/gor/Controller/Input.swift#InputController.swift": "382de083167a414efd168eed596ae8fc42a6a06ccf88d7aaa2593a5d94d6a547",
+    "Sources/gor/Display/Brightness.swift": "1f0e904199ea2876ccccfdacb206a41901feabc2a7a23df15b32d753401f5604"
+   },
+   "note": "Realign to the live 199u-epoch hosts (2026-12-08, pp-split row): Stereo/Player/Modes paths are pre-revert (8e87fb43) or pre-restructure locations; units live in the carriers pinned here. PPController.swift pins its whole host: the PPController-Crop.swift sibling declares the same origin MARK, so the section form cannot resolve; live section bytes stay pinned by the pp-split manifest current_sha256. Digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/ThreeD.swift",
+   "sha256": "9fce9e1edd33ac101d5483c31814925f64d9afba06e79f945d8d30be6c6c1b90",
+   "replacements": {
+    "Sources/gor/ThreeD/Source.swift": "29c69e3780e3b3aa3c5070418497b3209a07758e7f309d70c84d95d9774362fa",
+    "Sources/gor/ThreeD/Depth.swift": "9f8cb823e8b86381e6de2eef2eea12bf0e60e4992693a2be5f628693ea953cae",
+    "Sources/gor/ThreeD/Prepare.swift": "f171d35c4e372f00617302491f158ea73bd5e8f44a82fd42eae6e109084b0a5f",
+    "Sources/gor/ThreeD/Render.swift": "77edc3fca5706e1b99cdb90fc2d850c2b5eaf94bb932b70581c6803c66892ca5",
+    "Sources/gor/ThreeD/Control.swift": "719a88c4f160c1b37ad11f09ac4cb35b890b2648d18674b3a98f6c3f37e41c00"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/gor/ThreeD.swift",
+   "sha256": "2b06e395bbe7dfbfaeb2a242336097f1b1db48e8d09da867f8ed6ce03e08a51e",
+   "replacements": {
+    "Sources/gor/ThreeD/Source.swift": "29c69e3780e3b3aa3c5070418497b3209a07758e7f309d70c84d95d9774362fa",
+    "Sources/gor/ThreeD/Depth.swift": "9f8cb823e8b86381e6de2eef2eea12bf0e60e4992693a2be5f628693ea953cae",
+    "Sources/gor/ThreeD/Prepare.swift": "f171d35c4e372f00617302491f158ea73bd5e8f44a82fd42eae6e109084b0a5f",
+    "Sources/gor/ThreeD/Render.swift": "77edc3fca5706e1b99cdb90fc2d850c2b5eaf94bb932b70581c6803c66892ca5",
+    "Sources/gor/ThreeD/Control.swift": "719a88c4f160c1b37ad11f09ac4cb35b890b2648d18674b3a98f6c3f37e41c00"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/gor/InputController.swift",
+   "sha256": "49b589859de42e38ffa05fea504d71c42d7d84f2679029dcced767740028f259",
+   "replacements": {
+    "Sources/gor/Controller/Input.swift#InputController.swift": "382de083167a414efd168eed596ae8fc42a6a06ccf88d7aaa2593a5d94d6a547"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/gor/DragDropHandler.swift",
+   "sha256": "44f6b8ee47cc2a5bbf404cadafdb654c9dc002c1ed03bc2d2ce4942fde37b332",
+   "replacements": {
+    "Sources/gor/Controller/Input.swift#DragDropHandler.swift": "2b8bbe03fa8ccaffaa09e85735f575b6f51228fec4eee2f170284c0864205173"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/GorCore/Diag.swift",
+   "sha256": "c8a9d49477962cb33ccc6bac0578c380fb309dd029797ee7df7dcf2ad895e121",
+   "replacements": {
+    "Sources/gor/Core/Diag.swift": "9a468d7579efce30a0cb117eb25ccf5936671e4c7266cfbed24b87d0dc63f65c",
+    "Sources/gor/Core/Diag.swift#Diag.swift": "d8612141905d008abac62c9a83ec8a68e9dc2496bc991e7a87b225efea260084",
+    "Sources/gor/Core/Diag.swift#GeomTrace.swift": "924546e43da23f0ec903d9be16e2102127a5cf670f312e38fd7e2ce070f956ad",
+    "Sources/gor/Core/Diag.swift#DiagHardeningCore.swift": "23a496473ae7bfede090e3476d65aa3352352cc9e1b2a39d2573779c4bfa7ca6",
+    "Sources/gor/Core/Diag.swift#RunForensics.swift": "9b857c6a4693bc5b3bf693845e781c05a31480e21c5ca650c50a72b5f6414fef",
+    "Sources/gor/Core/Diag.swift#CropFitEvidenceEncoder.swift": "81b1f5936e749a7b75a270d4f012c71145c2048b5609d62330e72359f12cdb62"
+   },
+   "accepted_sha256": [
+    "c8a9d49477962cb33ccc6bac0578c380fb309dd029797ee7df7dcf2ad895e121",
+    "aa6ba7977013707b9b2e378d9e7a1ec644f17367fc048751181f0396fa7acbfa",
+    "ac249013c36afd70db7a06ffacad63cb98ceeb1153cb942b77c169cc2debcc68"
+   ],
+   "note": "Pin digests recomputed over pinned_bytes (2026-12-08, pp-split row)."
+  },
+  {
+   "path": "Sources/gor/gor/GeomTrace.swift",
+   "sha256": "6b4288e3f6f89b93220d7afd5f50bea7019ec477fbc22ae13d7e90f85484dddc",
+   "replacements": {
+    "Sources/gor/Core/Diag.swift": "9a468d7579efce30a0cb117eb25ccf5936671e4c7266cfbed24b87d0dc63f65c",
+    "Sources/gor/Core/Diag.swift#GeomTrace.swift": "924546e43da23f0ec903d9be16e2102127a5cf670f312e38fd7e2ce070f956ad",
+    "Sources/gor/Core/Diag.swift#Diag.swift": "d8612141905d008abac62c9a83ec8a68e9dc2496bc991e7a87b225efea260084",
+    "Sources/gor/Core/Diag.swift#DiagHardeningCore.swift": "23a496473ae7bfede090e3476d65aa3352352cc9e1b2a39d2573779c4bfa7ca6",
+    "Sources/gor/Core/Diag.swift#RunForensics.swift": "9b857c6a4693bc5b3bf693845e781c05a31480e21c5ca650c50a72b5f6414fef",
+    "Sources/gor/Core/Diag.swift#CropFitEvidenceEncoder.swift": "81b1f5936e749a7b75a270d4f012c71145c2048b5609d62330e72359f12cdb62"
+   },
+   "note": "Pin digests recomputed over pinned_bytes (2026-12-08, pp-split row)."
+  },
+  {
+   "path": "Sources/gor/GorPlatformMac/GORResources.swift",
+   "sha256": "d94c3244ba7adc4ef87d85e94d9de573950d770c2885073d978b17c6a19484ac",
+   "replacements": {
+    "Sources/gor/Core/Build.swift": "106c4961a15b2ec5e88b9b6457fb8c3599b4f6813f743c4f57bca6a77326cb17",
+    "Sources/gor/Core/Build.swift#GORResources.swift": "1c2faccc3939280df8b8bb004f522425f384fe8f6667b0579ff080fdceb3374f",
+    "Sources/gor/Core/Build.swift#BuildID.swift": "92c929ca73638a6d0c81a2929b0beba3be926f1a16c1d8b978e6e69b7c9b71c9",
+    "Sources/gor/Core/Build.swift#StableCacheKey.swift": "c32941d01b836142661b9c5afc6cef0def3e21e96dcd75fb22cb0c362413c05d",
+    "Sources/gor/Core/Build.swift#SeededRandomNumberGenerator.swift": "3f823e5cdaef4645058771b09050a5766b2277ac41ca6ceb4af20074b7b29741"
+   },
+   "accepted_sha256": [
+    "d94c3244ba7adc4ef87d85e94d9de573950d770c2885073d978b17c6a19484ac",
+    "9d6c172a33a2655ff4c4120651a31786de47d1e921c62e15c09ff2b08a53708f"
+   ],
+   "note": "Pin digests recomputed over pinned_bytes (2026-12-08, pp-split row)."
+  },
+  {
+   "path": "Sources/gor/GorCore/BuildID.swift",
+   "sha256": "544881ae92b8f6b4235ed47b70c14f4997ee10a05faa06d877d5bf8f3df80365",
+   "replacements": {
+    "Sources/gor/Core/Build.swift": "106c4961a15b2ec5e88b9b6457fb8c3599b4f6813f743c4f57bca6a77326cb17",
+    "Sources/gor/Core/Build.swift#BuildID.swift": "92c929ca73638a6d0c81a2929b0beba3be926f1a16c1d8b978e6e69b7c9b71c9",
+    "Sources/gor/Core/Build.swift#GORResources.swift": "1c2faccc3939280df8b8bb004f522425f384fe8f6667b0579ff080fdceb3374f",
+    "Sources/gor/Core/Build.swift#StableCacheKey.swift": "c32941d01b836142661b9c5afc6cef0def3e21e96dcd75fb22cb0c362413c05d",
+    "Sources/gor/Core/Build.swift#SeededRandomNumberGenerator.swift": "3f823e5cdaef4645058771b09050a5766b2277ac41ca6ceb4af20074b7b29741"
+   },
+   "note": "Pin digests recomputed over pinned_bytes (2026-12-08, pp-split row)."
+  },
+  {
+   "path": "Sources/gor/GorCore/StableCacheKey.swift",
+   "sha256": "06ab2fa85040c2ae44d953cfc29d583db2b804d59c7cc3e8abc4876e3a790ef5",
+   "replacements": {
+    "Sources/gor/Core/Build.swift": "106c4961a15b2ec5e88b9b6457fb8c3599b4f6813f743c4f57bca6a77326cb17",
+    "Sources/gor/Core/Build.swift#StableCacheKey.swift": "c32941d01b836142661b9c5afc6cef0def3e21e96dcd75fb22cb0c362413c05d",
+    "Sources/gor/Core/Build.swift#GORResources.swift": "1c2faccc3939280df8b8bb004f522425f384fe8f6667b0579ff080fdceb3374f",
+    "Sources/gor/Core/Build.swift#BuildID.swift": "92c929ca73638a6d0c81a2929b0beba3be926f1a16c1d8b978e6e69b7c9b71c9",
+    "Sources/gor/Core/Build.swift#SeededRandomNumberGenerator.swift": "3f823e5cdaef4645058771b09050a5766b2277ac41ca6ceb4af20074b7b29741"
+   },
+   "note": "Pin digests recomputed over pinned_bytes (2026-12-08, pp-split row)."
+  },
+  {
+   "path": "Sources/gor/gor/SeededRandomNumberGenerator.swift",
+   "sha256": "5c74f2097d44ae358decb04031097a6b83face3c34f7107a541838a6c24d058f",
+   "replacements": {
+    "Sources/gor/Core/Build.swift": "106c4961a15b2ec5e88b9b6457fb8c3599b4f6813f743c4f57bca6a77326cb17",
+    "Sources/gor/Core/Build.swift#SeededRandomNumberGenerator.swift": "3f823e5cdaef4645058771b09050a5766b2277ac41ca6ceb4af20074b7b29741",
+    "Sources/gor/Core/Build.swift#GORResources.swift": "1c2faccc3939280df8b8bb004f522425f384fe8f6667b0579ff080fdceb3374f",
+    "Sources/gor/Core/Build.swift#BuildID.swift": "92c929ca73638a6d0c81a2929b0beba3be926f1a16c1d8b978e6e69b7c9b71c9",
+    "Sources/gor/Core/Build.swift#StableCacheKey.swift": "c32941d01b836142661b9c5afc6cef0def3e21e96dcd75fb22cb0c362413c05d"
+   },
+   "note": "Pin digests recomputed over pinned_bytes (2026-12-08, pp-split row)."
+  },
+  {
+   "path": "Sources/gor/gor/BrightnessController.swift",
+   "sha256": "b63c6bb391f53494fe740e4b3a964943426af74f9cda0534bb4c723d161bbdea",
+   "replacements": {
+    "Sources/gor/Display/Brightness.swift": "1f0e904199ea2876ccccfdacb206a41901feabc2a7a23df15b32d753401f5604",
+    "Sources/gor/Display/Brightness.swift#BrightnessController.swift": "d36bdff8f159406db358c6d5c4191a101fcc09a69729b7327a3bf9a01c3fb133",
+    "Sources/gor/Display/Brightness.swift#BrightnessReadCache.swift": "63b9d0be86dccab3f46aa2999e10368af7dc85e5540c986b82f2d4b01a9b65c4",
+    "Sources/gor/Display/Brightness.swift#ContentAdaptiveDimming.swift": "72353a39f5eedc4a5f2f13b7fa6858089532625bf7a2ce5f2a501b9d0c735fbd"
+   },
+   "note": "Pin digests recomputed over pinned_bytes (2026-12-08, pp-split row)."
+  },
+  {
+   "path": "Sources/gor/gor/BrightnessReadCache.swift",
+   "sha256": "e3b41206bfcdf56dfd88966bed799216e4beb5ae68fac9817801fd039367cd24",
+   "replacements": {
+    "Sources/gor/Display/Brightness.swift": "1f0e904199ea2876ccccfdacb206a41901feabc2a7a23df15b32d753401f5604",
+    "Sources/gor/Display/Brightness.swift#BrightnessController.swift": "d36bdff8f159406db358c6d5c4191a101fcc09a69729b7327a3bf9a01c3fb133",
+    "Sources/gor/Display/Brightness.swift#BrightnessReadCache.swift": "63b9d0be86dccab3f46aa2999e10368af7dc85e5540c986b82f2d4b01a9b65c4",
+    "Sources/gor/Display/Brightness.swift#ContentAdaptiveDimming.swift": "72353a39f5eedc4a5f2f13b7fa6858089532625bf7a2ce5f2a501b9d0c735fbd"
+   },
+   "accepted_sha256": [
+    "e3b41206bfcdf56dfd88966bed799216e4beb5ae68fac9817801fd039367cd24",
+    "032e900938c0a5d77a69dabd6f4e3813c808f7ab3f36538118592b5beba6ab17"
+   ],
+   "note": "Pin digests recomputed over pinned_bytes (2026-12-08, pp-split row)."
+  },
+  {
+   "path": "Sources/gor/gor/ContentAdaptiveDimming.swift",
+   "sha256": "e9c99a7f4c90a796a7f46bbdbccf2d58e30d65ff30a41f72f17929e50d307c15",
+   "replacements": {
+    "Sources/gor/Display/Brightness.swift": "1f0e904199ea2876ccccfdacb206a41901feabc2a7a23df15b32d753401f5604",
+    "Sources/gor/Display/Brightness.swift#BrightnessController.swift": "d36bdff8f159406db358c6d5c4191a101fcc09a69729b7327a3bf9a01c3fb133",
+    "Sources/gor/Display/Brightness.swift#BrightnessReadCache.swift": "63b9d0be86dccab3f46aa2999e10368af7dc85e5540c986b82f2d4b01a9b65c4",
+    "Sources/gor/Display/Brightness.swift#ContentAdaptiveDimming.swift": "72353a39f5eedc4a5f2f13b7fa6858089532625bf7a2ce5f2a501b9d0c735fbd"
+   },
+   "accepted_sha256": [
+    "e9c99a7f4c90a796a7f46bbdbccf2d58e30d65ff30a41f72f17929e50d307c15",
+    "08457f81a1bf7172f614a507822def1bd93552dfbdb146415468d4763d676dba"
+   ],
+   "note": "Pin digests recomputed over pinned_bytes (2026-12-08, pp-split row)."
+  },
+  {
+   "path": "Sources/gor/GorSubtitlesUI/SubtitleView.swift",
+   "sha256": "8eb5aaee942e087d92cba4644ac42ceef2c5decc488f76de51799585f8d29873",
+   "replacements": {
+    "Sources/gor/Subtitles/SubtitleView.swift": "5761bdbca759e745cd7de193fed0ace6cf2370cc82db1be12d23e06ca08dc8a7",
+    "Sources/gor/Subtitles/SubtitleView.swift#SubtitleView.swift": "8c40d00d85b2ec287c3fd5e853bee9337108fc079a8a24c772dfc410526fe988",
+    "Sources/gor/Subtitles/SubtitleView.swift#SubtitleTiltGeometry.swift": "ffce048b56a109d6fa9c03fd8d88c07ae875f2d1e234ba894492c25e1eeedaab",
+    "Sources/gor/Subtitles/SubtitleView.swift#SubtitlePreferences.swift": "e4fa15b2d5d47c1ca4823a03c816a6cdea9a60319a7c6a9fbf246bab694e2721"
+   },
+   "note": "Pin digests recomputed over pinned_bytes (2026-12-08, pp-split row)."
+  },
+  {
+   "path": "Sources/gor/Subtitles/SubtitleTiltGeometry.swift",
+   "sha256": "204496360f173b50ed42f399e79b14cf77cb9d7b3c0833247f4e30d1af064abe",
+   "replacements": {
+    "Sources/gor/Subtitles/SubtitleView.swift": "5761bdbca759e745cd7de193fed0ace6cf2370cc82db1be12d23e06ca08dc8a7",
+    "Sources/gor/Subtitles/SubtitleView.swift#SubtitleView.swift": "8c40d00d85b2ec287c3fd5e853bee9337108fc079a8a24c772dfc410526fe988",
+    "Sources/gor/Subtitles/SubtitleView.swift#SubtitleTiltGeometry.swift": "ffce048b56a109d6fa9c03fd8d88c07ae875f2d1e234ba894492c25e1eeedaab",
+    "Sources/gor/Subtitles/SubtitleView.swift#SubtitlePreferences.swift": "e4fa15b2d5d47c1ca4823a03c816a6cdea9a60319a7c6a9fbf246bab694e2721"
+   },
+   "note": "Pin digests recomputed over pinned_bytes (2026-12-08, pp-split row)."
+  },
+  {
+   "path": "Sources/gor/Subtitles/SubtitlePreferences.swift",
+   "sha256": "b9d27a54dc0af5dd37504f289bf2240deb923b0df3c14271a64d39eb6efece5f",
+   "replacements": {
+    "Sources/gor/Subtitles/SubtitleView.swift": "5761bdbca759e745cd7de193fed0ace6cf2370cc82db1be12d23e06ca08dc8a7",
+    "Sources/gor/Subtitles/SubtitleView.swift#SubtitleView.swift": "8c40d00d85b2ec287c3fd5e853bee9337108fc079a8a24c772dfc410526fe988",
+    "Sources/gor/Subtitles/SubtitleView.swift#SubtitleTiltGeometry.swift": "ffce048b56a109d6fa9c03fd8d88c07ae875f2d1e234ba894492c25e1eeedaab",
+    "Sources/gor/Subtitles/SubtitleView.swift#SubtitlePreferences.swift": "e4fa15b2d5d47c1ca4823a03c816a6cdea9a60319a7c6a9fbf246bab694e2721"
+   },
+   "accepted_sha256": [
+    "b9d27a54dc0af5dd37504f289bf2240deb923b0df3c14271a64d39eb6efece5f",
+    "c256c102bc28c834817073e33aee33205908d0da50482930e2a67008d03aae38"
+   ],
+   "note": "Pin digests recomputed over pinned_bytes (2026-12-08, pp-split row)."
+  },
+  {
+   "path": "Sources/gor/GorSubtitles/LiveCaptionController.swift",
+   "sha256": "d749b6d29a80423faa9e66d8b274b7103b4ce477c57ee3c54c7ed861c4c04da3",
+   "replacements": {
+    "Sources/gor/Subtitles/LiveCaption.swift": "0f18f136b7a48f4c7ecbd6f5b92b65cf105d634a676a6c212e2675981addeee9",
+    "Sources/gor/Subtitles/LiveCaption.swift#LiveCaptionController.swift": "16819bbeac4f70ec2eed7bea0e68f65067cfb12c4206bd7350d7b0359749036d",
+    "Sources/gor/Subtitles/LiveCaption.swift#SubtitleSampleGovernor.swift": "43ec392892db4ed0098287d7abbc4fe06d870bcbc0215f0b385d7161135d4500"
+   }
+  },
+  {
+   "path": "Sources/gor/GorSubtitles/SubtitleSampleGovernor.swift",
+   "sha256": "fe3793cff08a472617ba1ca2170cca700ca919c5e7760f0bddfd64b6ed2f98da",
+   "replacements": {
+    "Sources/gor/Subtitles/LiveCaption.swift": "0f18f136b7a48f4c7ecbd6f5b92b65cf105d634a676a6c212e2675981addeee9",
+    "Sources/gor/Subtitles/LiveCaption.swift#LiveCaptionController.swift": "16819bbeac4f70ec2eed7bea0e68f65067cfb12c4206bd7350d7b0359749036d",
+    "Sources/gor/Subtitles/LiveCaption.swift#SubtitleSampleGovernor.swift": "43ec392892db4ed0098287d7abbc4fe06d870bcbc0215f0b385d7161135d4500"
+   },
+   "accepted_sha256": [
+    "fe3793cff08a472617ba1ca2170cca700ca919c5e7760f0bddfd64b6ed2f98da",
+    "a2b97dc4aeecf96ded6eeb065734bb92858e42b933cba2e3702a1447a6610e1a",
+    "f19e5931e5eb4f7e4daf3d84943989e9743543a9b955d4163cbdd94a6ee1856f"
+   ]
+  },
+  {
+   "path": "Sources/gor/GorPlatformMac/QuitChildKiller.swift",
+   "sha256": "ffbea2bab58dc393d3d0d74fad7752afef587c181c9f426013b4080b70fe607a",
+   "replacements": {
+    "Sources/gor/Platform/QuitChildKiller.swift": "4dbbcfc835bdd89d5bfa5f8134a022e38187d6ac3fb3c296b33d15553b427b25"
+   },
+   "accepted_sha256": [
+    "ffbea2bab58dc393d3d0d74fad7752afef587c181c9f426013b4080b70fe607a",
+    "4dbbcfc835bdd89d5bfa5f8134a022e38187d6ac3fb3c296b33d15553b427b25"
+   ],
+   "note": "Pin digests recomputed over pinned_bytes (2026-12-08, pp-split row)."
+  },
+  {
+   "path": "Sources/gor/GorPlatformMac/OverlaySpaceGate.swift",
+   "sha256": "b78a82df465755b61f695a10f6121f13a081ba40ff9cf76da7c075e06125fff9",
+   "replacements": {
+    "Sources/gor/Platform/Windowing.swift": "1c8f1b1068357b89948e6537399d866e19f29fbecb64dac4b8f1a8b4278e8318",
+    "Sources/gor/Platform/Windowing.swift#OverlaySpaceGate.swift": "89de1ddd0c32b5cc1a2860bf0d9c9e2a0d92e4b4e3bb8d15a40150dab98c2aef",
+    "Sources/gor/Platform/Windowing.swift#PanelFocus.swift": "ae077f01988b939a3988c0a54907e016131b3ca0766671927e5d90570e0c3d04",
+    "Sources/gor/Platform/Windowing.swift#PanelFocusTraversal.swift": "817804335eaf6c137e1b89dcc95b95c3d3fe3630b4b5d4a1c284c568d8c7bd3d"
+   },
+   "accepted_sha256": [
+    "b78a82df465755b61f695a10f6121f13a081ba40ff9cf76da7c075e06125fff9",
+    "1b28264d4779ebb211d61aa6450d50fe46f2c80c6863fa79f2aa97950c862a60"
+   ],
+   "note": "Pin digests recomputed over pinned_bytes (2026-12-08, pp-split row)."
+  },
+  {
+   "path": "Sources/gor/GorPlatformMac/PanelFocus.swift",
+   "sha256": "ed945c8ac1050e41949ad19f34c42fe176c74ef1ef5cc35bb91aa35e7796381b",
+   "replacements": {
+    "Sources/gor/Platform/Windowing.swift": "1c8f1b1068357b89948e6537399d866e19f29fbecb64dac4b8f1a8b4278e8318",
+    "Sources/gor/Platform/Windowing.swift#OverlaySpaceGate.swift": "89de1ddd0c32b5cc1a2860bf0d9c9e2a0d92e4b4e3bb8d15a40150dab98c2aef",
+    "Sources/gor/Platform/Windowing.swift#PanelFocus.swift": "ae077f01988b939a3988c0a54907e016131b3ca0766671927e5d90570e0c3d04",
+    "Sources/gor/Platform/Windowing.swift#PanelFocusTraversal.swift": "817804335eaf6c137e1b89dcc95b95c3d3fe3630b4b5d4a1c284c568d8c7bd3d"
+   },
+   "accepted_sha256": [
+    "ed945c8ac1050e41949ad19f34c42fe176c74ef1ef5cc35bb91aa35e7796381b",
+    "6e5d822a3251194120aa7496f09ee82923538b1d0db577899cc6831a1a07cb7f"
+   ],
+   "note": "Pin digests recomputed over pinned_bytes (2026-12-08, pp-split row)."
+  },
+  {
+   "path": "Sources/gor/GorPlatformMac/PanelFocusTraversal.swift",
+   "sha256": "3e1a34f112600388f6317285289c98669320dd8b5c3c85e14a7ce114693fd78f",
+   "replacements": {
+    "Sources/gor/Platform/Windowing.swift": "1c8f1b1068357b89948e6537399d866e19f29fbecb64dac4b8f1a8b4278e8318",
+    "Sources/gor/Platform/Windowing.swift#OverlaySpaceGate.swift": "89de1ddd0c32b5cc1a2860bf0d9c9e2a0d92e4b4e3bb8d15a40150dab98c2aef",
+    "Sources/gor/Platform/Windowing.swift#PanelFocus.swift": "ae077f01988b939a3988c0a54907e016131b3ca0766671927e5d90570e0c3d04",
+    "Sources/gor/Platform/Windowing.swift#PanelFocusTraversal.swift": "817804335eaf6c137e1b89dcc95b95c3d3fe3630b4b5d4a1c284c568d8c7bd3d"
+   },
+   "note": "Pin digests recomputed over pinned_bytes (2026-12-08, pp-split row)."
+  },
+  {
+   "path": "Sources/gor/GorPlatformMac/PlayerSessionBarrierAdapter.swift",
+   "sha256": "1284739f03fc3a4fbde17bbb5d1c484deeff4f01e5b8d81c24332f35eb4ade80",
+   "replacements": {
+    "Sources/gor/Controller/Session.swift#PlayerSessionBarrierAdapter.swift": "bd1f47a4ae3d886286656b3d68b25cc9668b80d756177d7a56dcf474d34c76cf"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/GorPlatformMac/PlayerSessionContext.swift",
+   "sha256": "ba0946edaaa7164957ddeb36de8562b3884b4bad4e40d06302351df79c30eeca",
+   "replacements": {
+    "Sources/gor/Controller/Session.swift#PlayerSessionContext.swift": "de2fbc370d1f93a6f0197f087c2cecc835c90b7d5493ca2cd37c20ae245019de"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/GorPlatformMac/PlayerSessionDrainPlan.swift",
+   "sha256": "67583dc90d38415f6c12559dcd91dbe8d49e19fb8c09e87c5f85f94a91791d14",
+   "replacements": {
+    "Sources/gor/Controller/Session.swift#PlayerSessionDrainPlan.swift": "25484489e0399ad7f298f2bd54c918353e2273ae87883f99966eddea9eae52b8"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/GorPlatformMac/PlayerSessionFileTransport.swift",
+   "sha256": "90787950854b69c468485cd58179f652fdacebdd053dbc77969412a92f186885",
+   "replacements": {
+    "Sources/gor/Controller/Session.swift#PlayerSessionFileTransport.swift": "fff53dcffdd766b7874760713d22d36bb2182c917c45dfeadb15e10dd73ee89e"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/GorPlatformMac/PlayerSessionNativeSink.swift",
+   "sha256": "6dea9abe4df8db32fd5ac0f8c6c4cd92a085f4f9d4cf330608dd7cc994109315",
+   "replacements": {
+    "Sources/gor/Controller/Session.swift#PlayerSessionNativeSink.swift": "e42f5048064ce45bf7ad0d8857884e26139b6c3927e6354154576f93e24e38e2"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/GorPlatformMac/PlayerSessionPipeDrain.swift",
+   "sha256": "5014113f7b6222e3fb40d30f01d16c90d0a0ce598ae94243867e68369dd4915b",
+   "replacements": {
+    "Sources/gor/Controller/Session.swift#PlayerSessionPipeDrain.swift": "b25aba9010318f6cc8e4deb969275afe543158a7c84a2c1ef05f2f9e0713116d"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/GorPlatformMac/PlayerRuntimeResources.swift",
+   "sha256": "00f375e5ee4b41fab7e189eea8a89ca4abe4e863d7f1ac0f051ad5d16f4f8b0b",
+   "replacements": {
+    "Sources/gor/Controller/Session.swift#PlayerRuntimeResources.swift": "6a496e791c8b789fcc28d91ed86c3150b44d08c9389411a3680e0f4b8a9d84e0"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/GorPlatformMac/PlayerTorrentEndpoint.swift",
+   "sha256": "9c6a162973b00c69a6552e8983d3623912cd0325389ba02bb03528abe6cce814",
+   "replacements": {
+    "Sources/gor/Media/Torrent.swift#PlayerTorrentEndpoint.swift": "e934adcc5e9f77aa9cf2c38aafb312e338804facc365ec462eb7a5b23bafb986"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/GorPlatformMac/RealtimeProbe.swift",
+   "sha256": "e237e2976f6328a319482e9ae3f09d0e59b877535081118e5df2c3e9453c4a38",
+   "replacements": {
+    "Sources/gor/ThreeD/Prepare.swift#RealtimeProbe.swift": "6e1048493682e69a2f741dfe35c82687787a563466d1cdb61a9d667741eca87e"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/GorEffectsModel/LookToolsRoute.swift",
+   "sha256": "3208c01f3c9831bc4b97b5221f20a48e4e9e063fa208bdb89bde19b52d91ca13",
+   "replacements": {
+    "Sources/gor/ThreeD/VR.swift#LookToolsRoute.swift": "245a67e8c7790d0cf172c86ab8e21abc52e2b82f4274525cde2f8ace14fddc41"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/Picture/CropDetector.swift",
+   "sha256": "c0fec5c30bd87cb81e5273e719691dce73e44209e0e6b72989dbd5e6af2ab6f1",
+   "accepted_sha256": [
+    "c0fec5c30bd87cb81e5273e719691dce73e44209e0e6b72989dbd5e6af2ab6f1",
+    "2a3d6df96c01deca8f489617970a424cc348edfa1df4a909cfd8851a1d45a566",
+    "31f394b9b6386806f2076a8c1349966af9e86093e863b65b343bf48c2dae7c29"
+   ],
+   "replacements": {
+    "Sources/gor/Viewport/CropDetector.swift": "271882dbfcc5ca5f224cc569b5a7458b39a1f3a9b7e4f25a89038643ff553b6a"
+   },
+   "note": "Picture/ placement shipped at d765a652 (2026-11-22) and was reverted Picture->Viewport at 8e87fb43 (2026-12-06); entry realigned to the gone Picture/ path, replacement = current live Viewport/ file. Pin digests recomputed over pinned_bytes (2026-12-08, pp-split row)."
+  },
+  {
+   "path": "Sources/gor/Picture/Viewport.swift",
+   "sha256": "8fd512af160da3e9fda5a9da6e5c840e8850f7b2212af3f169af562d4b84ee19",
+   "replacements": {
+    "Sources/gor/Viewport/Viewport.swift": "44668524117617a3e463f2a7af488f1269a213726119a66da92ea348d7b00e0d"
+   },
+   "accepted_sha256": [
+    "8fd512af160da3e9fda5a9da6e5c840e8850f7b2212af3f169af562d4b84ee19",
+    "53752e4797fc2d252e0e813665b775d385c7aa960aa50209214b37f197ca3e65",
+    "44668524117617a3e463f2a7af488f1269a213726119a66da92ea348d7b00e0d"
+   ],
+   "note": "Picture/ placement shipped at d765a652 (2026-11-22) and was reverted Picture->Viewport at 8e87fb43 (2026-12-06); entry realigned to the gone Picture/ path, replacement = current live Viewport/ file. Pin digests recomputed over pinned_bytes (2026-12-08, pp-split row)."
+  },
+  {
+   "path": "Sources/gor/Session/Build.swift",
+   "sha256": "175e9cd9c246cee3e95fe8e0a61da9d6d00b83091b26df993fac7c6ae10c4b9f",
+   "replacements": {
+    "Sources/gor/Core/Build.swift": "106c4961a15b2ec5e88b9b6457fb8c3599b4f6813f743c4f57bca6a77326cb17"
+   },
+   "note": "Pin digests recomputed over pinned_bytes (2026-12-08, pp-split row)."
+  },
+  {
+   "path": "Sources/gor/GorAVBackend/StereoLookNativeCommands.swift",
+   "sha256": "7113a857ecb605bec22d606f1c833c56bf1c864e9f288d68b870b45c5dffa3f7",
+   "replacements": {
+    "Sources/gor/ThreeD/VR.swift#StereoLookNativeCommands.swift": "bff49bb52ae82b7315eebd02e5d555f9ca953b6ecb9eb843968eaf0f2109db20"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/GorAVBackend/StereoLookNativeInputOwner.swift",
+   "sha256": "8cea18220eb0da5186d0bdc4e4a92e70688d24f4e03a6a976fffbe038c676bce",
+   "replacements": {
+    "Sources/gor/ThreeD/VR.swift#StereoLookNativeInputOwner.swift": "8ce48327b6d52668feccf0b83c7051b5cab4a77ce8887cd3d368cdaa9e7c4a46"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/GorAVBackend/StereoLookNativeIntentAdapter.swift",
+   "sha256": "ceae955eb4c7414c9c885f33a765c71151f8069f2afb78d8ad3911fff42fa54a",
+   "replacements": {
+    "Sources/gor/ThreeD/VR.swift#StereoLookNativeIntentAdapter.swift": "cbf94626e77cfee90336b05a40c4df882c4d29dd0822ce0470d003c283e00e01"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/GorStereoUI/GazeCrosshairController.swift",
+   "sha256": "a56fd57b99c9af56f88cbb03ab2e9759a9a3e2a55cae6f0a86482b0d3dab076e",
+   "replacements": {
+    "Sources/gor/Camera/Eyes.swift#GazeCrosshairController.swift": "5a0e9a669076455e6436c70a75dfb84eb917ab2e6fb9ef221b67fa89c80d69e9"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/Stereo/Control.swift",
+   "sha256": "905d8052a1128dde00c4ebc1e20034777de369441038f36076f9cc34c0da0ce5",
+   "replacements": {
+    "Sources/gor/ThreeD/Control.swift": "719a88c4f160c1b37ad11f09ac4cb35b890b2648d18674b3a98f6c3f37e41c00"
+   },
+   "accepted_sha256": [
+    "905d8052a1128dde00c4ebc1e20034777de369441038f36076f9cc34c0da0ce5",
+    "fa4776d548b20afc8f24e6df0a67af9a2dd3534dec3031d2598bc2cd36331669"
+   ],
+   "note": "Stereo/ placement shipped at 37a149bf (ThreeD->Stereo) and was reverted Stereo->ThreeD at 8e87fb43 (2026-12-06); entry realigned to the gone Stereo/ path, replacement = current live ThreeD/ file. Pin digests recomputed over pinned_bytes (2026-12-08, pp-split row)."
+  },
+  {
+   "path": "Sources/gor/Stereo/Depth.swift",
+   "sha256": "f011750b5b5572a8f4b3a55a64b77aa3b943326ee6b57a1eb0100361d1b3afa9",
+   "replacements": {
+    "Sources/gor/ThreeD/Depth.swift": "9f8cb823e8b86381e6de2eef2eea12bf0e60e4992693a2be5f628693ea953cae"
+   },
+   "accepted_sha256": [
+    "f011750b5b5572a8f4b3a55a64b77aa3b943326ee6b57a1eb0100361d1b3afa9",
+    "89ac21949eb508cc08330c2d5f7d98cb386998f6e4f8861082e98f60f719e205"
+   ],
+   "note": "Stereo/ placement shipped at 37a149bf (ThreeD->Stereo) and was reverted Stereo->ThreeD at 8e87fb43 (2026-12-06); entry realigned to the gone Stereo/ path, replacement = current live ThreeD/ file. Pin digests recomputed over pinned_bytes (2026-12-08, pp-split row)."
+  },
+  {
+   "path": "Sources/gor/Stereo/Prepare.swift",
+   "sha256": "fb6af20d863ab6e04d0e566490d85e5d693e0314c08e2fe668460a25b9acb06a",
+   "replacements": {
+    "Sources/gor/ThreeD/Prepare.swift": "f171d35c4e372f00617302491f158ea73bd5e8f44a82fd42eae6e109084b0a5f"
+   },
+   "accepted_sha256": [
+    "fb6af20d863ab6e04d0e566490d85e5d693e0314c08e2fe668460a25b9acb06a",
+    "8b1f89dbd810b5f8a43040ff27ede42dab310c534c5ba477a6fa8778ee9b5bda"
+   ],
+   "note": "Stereo/ placement shipped at 37a149bf (ThreeD->Stereo) and was reverted Stereo->ThreeD at 8e87fb43 (2026-12-06); entry realigned to the gone Stereo/ path, replacement = current live ThreeD/ file. Pin digests recomputed over pinned_bytes (2026-12-08, pp-split row)."
+  },
+  {
+   "path": "Sources/gor/Stereo/Render.swift",
+   "sha256": "fe0e42e6e1e7e9ef4b5ddddb3a97e9bf776a026d91b93c733505b5646d47c98e",
+   "replacements": {
+    "Sources/gor/ThreeD/Render.swift": "77edc3fca5706e1b99cdb90fc2d850c2b5eaf94bb932b70581c6803c66892ca5"
+   },
+   "accepted_sha256": [
+    "fe0e42e6e1e7e9ef4b5ddddb3a97e9bf776a026d91b93c733505b5646d47c98e",
+    "15dc51108772beaf1ab0c49368fb034b28fbdeebff554b9e52cd2eaa99e3d063"
+   ],
+   "note": "Stereo/ placement shipped at 37a149bf (ThreeD->Stereo) and was reverted Stereo->ThreeD at 8e87fb43 (2026-12-06); entry realigned to the gone Stereo/ path, replacement = current live ThreeD/ file. Pin digests recomputed over pinned_bytes (2026-12-08, pp-split row)."
+  },
+  {
+   "path": "Sources/gor/Stereo/Source.swift",
+   "sha256": "a71d98dfadb470e36fd55c5ce0dbb21c7f143955bab6fc60fa2d6ceb028f2743",
+   "replacements": {
+    "Sources/gor/ThreeD/Source.swift": "29c69e3780e3b3aa3c5070418497b3209a07758e7f309d70c84d95d9774362fa"
+   },
+   "accepted_sha256": [
+    "a71d98dfadb470e36fd55c5ce0dbb21c7f143955bab6fc60fa2d6ceb028f2743",
+    "f50e7b885202ad250447b30b7b513f57d6f57890fd3eb971b59f1fafedd65db7"
+   ],
+   "note": "Stereo/ placement shipped at 37a149bf (ThreeD->Stereo) and was reverted Stereo->ThreeD at 8e87fb43 (2026-12-06); entry realigned to the gone Stereo/ path, replacement = current live ThreeD/ file. Pin digests recomputed over pinned_bytes (2026-12-08, pp-split row)."
+  },
+  {
+   "path": "Sources/gor/gor/VR180Controller.swift",
+   "sha256": "4728c9b8773d28d81549c8d0a5435fbc7b197b8b5a03c121a9066a413cb5096d",
+   "replacements": {
+    "Sources/gor/ThreeD/VR.swift#VR180Controller.swift": "a7019e2185bdaac12f7a0c1d167fdd624aaf611d0d44a9f1d5f3a6584ecce000"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/gor/VRDistanceModel.swift",
+   "sha256": "73bec20012095bcfda383fe6c1966907c1eef6eaeb9c17beeca07017254440e8",
+   "replacements": {
+    "Sources/gor/ThreeD/VR.swift#VRDistanceModel.swift": "341bf6f1a211db597e8c6905c4c95e051b6a2246a1327b755da05af69c176d63"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/gor/VRStereoControlInput.swift",
+   "sha256": "d10c210417045168bc2c879653a3cd5130fb4cb254e96049b5b236eefadf9846",
+   "replacements": {
+    "Sources/gor/ThreeD/VR.swift#VRStereoControlInput.swift": "c91b303a84a14c5c6d03d6bed4791c9de3575c5faa482aa9e9a6442baf48b7db"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/Session/RealtimeProbe.swift",
+   "sha256": "e237e2976f6328a319482e9ae3f09d0e59b877535081118e5df2c3e9453c4a38",
+   "replacements": {
+    "Sources/gor/ThreeD/Prepare.swift#RealtimeProbe.swift": "6e1048493682e69a2f741dfe35c82687787a563466d1cdb61a9d667741eca87e"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/Picture/LookToolsRoute.swift",
+   "sha256": "3208c01f3c9831bc4b97b5221f20a48e4e9e063fa208bdb89bde19b52d91ca13",
+   "replacements": {
+    "Sources/gor/ThreeD/VR.swift#LookToolsRoute.swift": "245a67e8c7790d0cf172c86ab8e21abc52e2b82f4274525cde2f8ace14fddc41"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/Picture/AdaptiveColor.swift",
+   "sha256": "2fd63b55e52d7e97a5b21a21856583137373c4fa8bfa52f167133d08bb5be1d6",
+   "replacements": {
+    "Sources/gor/UI/Style.swift#AdaptiveColor.swift": "9e2d5a6aca564505848e3c57f4dfd1da6353346c2b5cc1e5935e3746c3042b42"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/gor/MusicModeController.swift",
+   "sha256": "4274ef855ba067960ee785fde4e49d3203068a6c177d3df1de29146fccc3b50b",
+   "replacements": {
+    "Sources/gor/Media/Music.swift#MusicModeController.swift": "7256e7769cf9735c9cdd30e0a13cc2bf5eee2d3e84e2738acc02fb6eae343093"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/gor/MusicRowLabel.swift",
+   "sha256": "2aed8a32c44f48c7aec5802ccf8b761904bb5dfa59500a36de2c8078f1e5c228",
+   "replacements": {
+    "Sources/gor/Media/Music.swift#MusicRowLabel.swift": "f831ea4386c7aa2c67bc1f754c6c981e08fa6f6bc34722530bdb5e8c7ca67c50"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/gor/IPTVModeController.swift",
+   "sha256": "54950012a42418e48e157012cdea762a44313054311c0e1d304578161a5b0b29",
+   "replacements": {
+    "Sources/gor/Media/IPTV.swift#IPTVModeController.swift": "44fe7bcafb919af2aff7b1d4f073d6f7ad1939c9290aa1095956b408ee501737"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/GorUI/MusicController.swift",
+   "sha256": "69cfd7b3543e5904febd8b19b1d5101b6a85653e63a31912b9d26d1d2dce7b76",
+   "replacements": {
+    "Sources/gor/Media/Music.swift#MusicController.swift": "2544b8f0688c2fcaec8149606706e1cc0399c0b06cfecfa6112fdcf19379625f"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/GorUI/MusicPanel.swift",
+   "sha256": "c671112da430988b090b17e1b9565d181c73993d60e7113365f05cfd4d2ab27f",
+   "replacements": {
+    "Sources/gor/Media/Music.swift#MusicPanel.swift": "e7c72936f1ddcf37aaf1572b76c12cedf75998ff76a53515081be8af78035141"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/GorSources/ArchiveBrowser.swift",
+   "sha256": "25472e0eb5da384cda6b5823dc851c8471e002c9223e1949937055b9e98608bb",
+   "replacements": {
+    "Sources/gor/Media/Archive.swift#ArchiveBrowser.swift": "7a4563296d60ce933320337a1caf0c70355b886e44c5afca0b17e4e5ecf2f536"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/GorSources/ArchiveLibrary.swift",
+   "sha256": "772942f9057fe2486eac455c145f544e7101238dc52e1693e0aee32cf5a6f1a3",
+   "replacements": {
+    "Sources/gor/Media/Archive.swift#ArchiveLibrary.swift": "523109928b2f03f0ee7421ed14c8a6f09d4aec20de985f11ca8f43463170d158"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/GorSources/ArchiveRandom.swift",
+   "sha256": "d06654d43b0d6688beddf28e069826baaf864855e8f044c0e5363923ef98ee96",
+   "replacements": {
+    "Sources/gor/Media/Archive.swift#ArchiveRandom.swift": "eb95e705c15a761b8a1dd7f16542922d0c4fc8b866743f2840e0bfabd838bc6c"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/GorSources/CDPSession.swift",
+   "sha256": "7907dc6d76f4b7aa00c4de736cd5914525ec9043020bffe9435b5c958655b05e",
+   "replacements": {
+    "Sources/gor/Media/Transfer.swift#CDPSession.swift": "b143b398302304f735ecffbe6254e0d37fa3eabd1280d9c6820a7ed117064b47"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/GorSources/FileBrowser.swift",
+   "sha256": "5787101f65b62c289efa436cd6a744cfbe7c8f67d6ddd392040132682eabfaae",
+   "replacements": {
+    "Sources/gor/Media/Files.swift#FileBrowser.swift": "1594fae34f71cbd3ea1b309a2695bf7aa823f52e07b9175cf288c987ed259c13"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/GorSources/IPTV.swift",
+   "sha256": "d3c1ed6bf012926e74425437d2b62270c39f1e209f293960a4909719ebc0e0e8",
+   "replacements": {
+    "Sources/gor/Media/IPTV.swift": "c255f377ed76a369a7a69469d2c1109ae64051b5289f561f4c4a08fa71e8b9e6"
+   },
+   "note": "Pin digests recomputed over pinned_bytes (2026-12-08, pp-split row)."
+  },
+  {
+   "path": "Sources/gor/GorSources/MagnetBrowser.swift",
+   "sha256": "172b3b240bfca5ac61a814ca744ea7d035520597c0e7f942a2fd481bc6f45e26",
+   "replacements": {
+    "Sources/gor/Media/Torrent.swift#MagnetBrowser.swift": "922eeb7e641fe2f44d033eb8efc4ed2febcc3ecf98f582f568ea04e04afb2bcc"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/GorSources/MegaStreamManager.swift",
+   "sha256": "950b772ebeab9c7591ffda65b0267e435f210a8275458899e81e922f2db774cc",
+   "replacements": {
+    "Sources/gor/Media/Mega.swift": "be86913a1cc629f9efdd37d03a21b9bbc04414d4e20af2b28dd76920b0e15b98"
+   },
+   "note": "MegaStreamManager.swift was renamed to Media/Mega.swift. Whole-file pin over the renamed carrier; station header line fixed to the new stem (2026-12-08, gate12 row)."
+  },
+  {
+   "path": "Sources/gor/GorSources/TorrentManager.swift",
+   "sha256": "8bac5223b130774b31596b8f7ceeec4a660965fcc619913039ad3ae819e7c2b4",
+   "replacements": {
+    "Sources/gor/Media/Torrent.swift#TorrentManager.swift": "6e9ddb637eefca87b613dfee19816b2972099665b2515e045a8d5a54164d97f2"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/GorSources/TransferResolver.swift",
+   "sha256": "b433e500e71a5ef7e120350112926466ef697e341c72ff2651fbafb3c9d44a3b",
+   "replacements": {
+    "Sources/gor/Media/Transfer.swift#TransferResolver.swift": "7b2a6275e884d7a1d4f0603b43fd3552f38669de6a5e54f766c56374becfe1ed"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/GorSources/TransferTicketContext.swift",
+   "sha256": "561cba0c7d3a3956eba7faf6df5a5962a1adabe0cf90432c557f6696c97c9820",
+   "replacements": {
+    "Sources/gor/Media/Transfer.swift#TransferTicketContext.swift": "41d4640acf6b1f27f3566b7806158e667ef8a3378d5e87f341024889d4912f11"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/GorSources/WTSessionPipeDrain.swift",
+   "sha256": "40fe8e5d458a5e55a5a25d021735601fd246ffef2ef039446861f4c962d67fd3",
+   "replacements": {
+    "Sources/gor/Media/Torrent.swift#WTSessionPipeDrain.swift": "88022a9efb216e594744387ec71708ad16e67673082a625de78f821d97fc5b50"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/GorUI/SpineUI.swift",
+   "sha256": "e19af36d3bd31b97dc767e85c937742446efcdee4f3b9d6f732d36d6dfb00cca",
+   "replacements": {
+    "Sources/gor/UI/SpineUI.swift": "15faad0e74c09bb3f79ef1b92625b45d60599731e5e4a3a49f8f915744b0540e"
+   },
+   "note": "Pin digests recomputed over pinned_bytes (2026-12-08, pp-split row)."
+  },
+  {
+   "path": "Sources/gor/GorUI/SidebarUI.swift",
+   "sha256": "a7e2274b755dffc4dd8f0090b790dd0fe01bead81e5ad8b61c3e41002ed8e6a1",
+   "replacements": {
+    "Sources/gor/UI/SidebarUI.swift": "11e2b1d995bfaaf413032d6db6c25fccde91c33c8cb0fb0bfdef1cefb54be2ac"
+   },
+   "note": "Pin digests recomputed over pinned_bytes (2026-12-08, pp-split row)."
+  },
+  {
+   "path": "Sources/gor/GorUI/MenuActions.swift",
+   "sha256": "6c65019bb0bbe68b6d22451166dc998e4f709df415dff5149141b00fec95507f",
+   "replacements": {
+    "Sources/gor/App/MenuActions.swift": "bfff57b488e5be0c1ec35ea76b3e244c6e06a69c102d1c625641791d4a70339d"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/GorEffectsModel/PhotonFont.swift",
+   "sha256": "fa16facffeaea3719604f775628c2b6dc2b009acebf4b8da290ac560d0088eeb",
+   "replacements": {
+    "Sources/gor/UI/Style.swift#PhotonFont.swift": "991d1cb7b2740ac11521988163b46c85b044a5270cb839414bf2c081d20596c4"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes. | 2026-12-20 block 2502h: the fov delivery and the screen ceiling land on the installed base; the pin follows the moved section body."
+  },
+  {
+   "path": "Sources/gor/GorEffectsModel/VariationBroadcaster.swift",
+   "sha256": "2f762fe5ce7c091c6aba6f064845428d29eb187d315d6b791d5e3881f74fe1aa",
+   "replacements": {
+    "Sources/gor/UI/Style.swift#VariationBroadcaster.swift": "c44d1d278eb1c8b1e8b36c70b22e9e23f72e89eefb399b479a9c7f1c65843a7b"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/GorFit/IconBarFit.swift",
+   "sha256": "52415ab0b3cf991afa2c5aac4afb89f1109fa87e4442b299d368717f3e7fc613",
+   "replacements": {
+    "Sources/gor/UI/Style.swift#IconBarFit.swift": "27cd77195bf83c425d1e6c240fe61254a0e808679863828c7bdaefdbf9fabd6e"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/GorUI/FlatControlRefreshGate.swift",
+   "sha256": "b990c0f7031831097bf94b52391e1cfa681ef845e9cbd85bd5aa86192455fd2a",
+   "replacements": {
+    "Sources/gor/Controller/PPController-Crop.swift#FlatControlRefreshGate.swift": "b5096dccf8e4d6fcc53e59df0af981584c3721862127e041a717be38a5d862fd"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/GorUI/PhotonActiveEngineHeader.swift",
+   "sha256": "17e69da824f24bc73bf2786f85e5ef068aadc2ea0e14b1b275807d5bbff4cc08",
+   "replacements": {
+    "Sources/gor/UI/SpineUI.swift#PhotonActiveEngineHeader.swift": "4ec172871424073bb655a95c6903978c938d1725ff6e2365615ff86113a02ab4"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/GorEffectsModel/AdaptiveColor.swift",
+   "sha256": "2fd63b55e52d7e97a5b21a21856583137373c4fa8bfa52f167133d08bb5be1d6",
+   "replacements": {
+    "Sources/gor/UI/Style.swift#AdaptiveColor.swift": "9e2d5a6aca564505848e3c57f4dfd1da6353346c2b5cc1e5935e3746c3042b42"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/gor/BlinkCommandRoute.swift",
+   "sha256": "ff074e9dba8de9fe85143d204a9b3e1667ea41aaa90de19cd77770a3cb6534f7",
+   "replacements": {
+    "Sources/gor/ThreeD/VR.swift#BlinkCommandRoute.swift": "88bc834534a7ca0712fd7204b411e179233965b59b27913ef90dc388440164a0"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/gor/CaptureConsumerRules.swift",
+   "sha256": "56f5b0b802ca54baec6f05bdf2151b16cadb7811aab7f893d3d67cc03b68899a",
+   "replacements": {
+    "Sources/gor/ThreeD/VR.swift#CaptureConsumerRules.swift": "610dec6064b99ae24673287da1a7fab9b726e142db59f239718199d5a0c0b8d7"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/GorCaptureModel/ScreenCaptureEngine.swift",
+   "sha256": "a5b3ac4613179ef0c0c2a415c28ce7fe4c60d70e80cb1800f73c1777a2ad650a",
+   "replacements": {
+    "Sources/gor/ScreenCapture/ScreenCaptureEngine.swift": "f87b0a4a4e8b82cb245e220e375ee2397ca118a00e3734321daab06179e31755"
+   }
+  },
+  {
+   "path": "Sources/gor/GorMPVBackend/MPVCommand.swift",
+   "sha256": "9158fbe3898b9dadea17e1470bc0ce8aee3dd54c962968dc920b33a4c0f8ad2b",
+   "replacements": {
+    "Sources/gor/Playback/MPV.swift#MPVCommand.swift": "153bf23dd6b155fa2069625643a17447528ee8635ebfdf1f06360344ec05c043"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/GorAVBackend/GorAVAppGate.swift",
+   "sha256": "525dd07e46a622d560071d58883bd698dd78a984ae8dae54d1bf405b6a52ecff",
+   "replacements": {
+    "Sources/gor/Playback/Gates.swift#GorAVAppGate.swift": "2a985d385de4227d21cf9b04fa5819bc962f68311927cfdc67e443484b15a922"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes. Re-pinned 2026-12-19 for the D4 anchor-witness wording change (BB6): app-gate carrier section re-hashed over pinned_bytes; the retired file and its sha256 are untouched. Re-pinned 2026-12-19 for the gate PARTIAL semantics change (BB8): app-gate carrier section re-hashed over pinned_bytes; the retired file and its sha256 are untouched."
+  },
+  {
+   "path": "Sources/gor/GorAVBackend/GorAVHostMotion.swift",
+   "sha256": "74c7fe2edc868045d8903071a4000f466d17071402aed880d5eb6d3977d7ea19",
+   "replacements": {
+    "Sources/gor/Playback/Gorav.swift#GorAVHostMotion.swift": "563c5c9c7a6b2bff5c5a371bea15f8555c3d8766f9ff01df7e37c1e6e8d06269"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/GorAVBackend/GorAVHostWindow.swift",
+   "sha256": "fff38e2579a418b46930dab72081efabedc3b44979a791cea1ec4a32f51c2a25",
+   "replacements": {
+    "Sources/gor/Playback/Gorav.swift#GorAVHostWindow.swift": "5c8e8f7070d11072e37fffb14a905973d70a4230454a2da27794ee2eef237927"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/GorAVBackend/GorAVLocalOffer.swift",
+   "sha256": "7af57f2ed18b7a64f250fe2f21f0f7d6351a3bd03b8837989d46f6513b29ff31",
+   "replacements": {
+    "Sources/gor/Playback/Gorav.swift#GorAVLocalOffer.swift": "5f3b7b6e6dfc003b7b0957da26ae84cca86e1f6356a4df9290c7d84c15266fe9"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes. Re-pinned 2026-12-19 after the drift was attributed: 492b63396 (17 Dec 15:34, r4 port: rebased onto today's bytes, nineteen hunks) changed this carrier section and did not touch this ledger; 85ef59f0b (17 Dec 01:59) is the last commit that wrote this pin. The r4 port moved the section without a re-pin."
+  },
+  {
+   "path": "Sources/gor/GorAVBackend/GorAVNativeGate.swift",
+   "sha256": "8c0c6abc1e60ac8b45c1ef6e607b76095c2edd81920c28251f43c9bb6d8e5c83",
+   "replacements": {
+    "Sources/gor/Playback/Gates.swift#GorAVNativeGate.swift": "c0b79f46400e19e7edb43cc9ddf722f53a15793fa86e85d802af28ff897d6de4"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes. Re-pinned 2026-12-19 for the gate PARTIAL semantics change (BB8): native-gate carrier section re-hashed over pinned_bytes; the retired file and its sha256 are untouched."
+  },
+  {
+   "path": "Sources/gor/GorAVBackend/GorAVPlayerHost.swift",
+   "sha256": "0bafe010ea57aa3a0809f1224ba6fc8f0a3fa28d9a5ef5f0b8cd7bff588df800",
+   "replacements": {
+    "Sources/gor/Playback/Gorav.swift#GorAVPlayerHost.swift": "17cf7c40d47324af90dc1a151c2cdbc401a7239909ff104ee6ef19bab5d1f249"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes. Re-pinned 2026-12-19 for the gateAudioStatus accessor added to this carrier section (BB6): section re-hashed over pinned_bytes; the retired file and its sha256 are untouched. | 2026-12-19: pin carried after the pacing clock-kind print landed in Playback/Gorav.swift at 0b57c81c0; the section body moved, the pin follows it."
+  },
+  {
+   "path": "Sources/gor/GorAVBackend/GorAVPostOpenFallback.swift",
+   "sha256": "73d66375596154e9df22649cd6d522911e7067d6dad4c18b434a48c408f0a33d",
+   "replacements": {
+    "Sources/gor/Playback/Gorav.swift#GorAVPostOpenFallback.swift": "be1ce81ba19407fbd1bb0661f226e5f21c3895c94e525a66fbc4ff5b3a420837"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/GorAVBackend/GorAVStreamAdmission.swift",
+   "sha256": "e3d95e54dd3c87a7c30864165d54c2e76d058f02ff1fc85a5de8d7170337c773",
+   "replacements": {
+    "Sources/gor/Playback/Gorav.swift#GorAVStreamAdmission.swift": "eec82f017ff8424716c0c8ebe9711dfd7d18e0079f05a212345ec473a3509864"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/gor/PPController.swift",
+   "sha256": "7bd959a8e6bf574c2fb57f7da9e902ada69912ff3211f8a3892ef2b4961e09cf",
+   "replacements": {
+    "Sources/gor/Controller/PPController.swift": "9779b70d55bb9a794f4eb857fffda078c28ad01c8fe462d82a56a8eccc4c62c9"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes. | 2026-12-19: pin carried after UIMoveTrace read the app's own mpv-fullscreen record; the section body moved, the pin follows it. | 2026-12-20 block 2502h: the fov delivery and the screen ceiling land on the installed base; the pin follows the moved section body."
+  },
+  {
+   "path": "Sources/gor/gor/PlayerViewStub.swift",
+   "sha256": "8a9e5b71a22e874601fde41e8579f9210db7cc9f1511f931dbd31d91a20a5fb3",
+   "replacements": {
+    "Sources/gor/Controller/PPController-Crop.swift#PlayerViewStub.swift": "7839619284856c5396571c6dd19e349d4c53844ce6cd859cb8a9c60f60086677"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/Player/Input.swift",
+   "sha256": "d2d8b3f407132907ff37b99c4fa7f4ccc8dae5c78786ee1eb3648da0e46c9378",
+   "replacements": {
+    "Sources/gor/Controller/Input.swift": "3401072162f462316c8afb6dcd090b58b4e5e2f79c1c80b988e80cf07361d7d5"
+   },
+   "accepted_sha256": [
+    "d2d8b3f407132907ff37b99c4fa7f4ccc8dae5c78786ee1eb3648da0e46c9378",
+    "844ef4ab4c64141222d41daa8aac31dace1b4561ce4012dc4bd90b4b7c515e9b"
+   ],
+   "note": "Player/ placement shipped at 5461cfef (Controller->Player) and was reverted Player->Controller at 8e87fb43 (2026-12-06); entry realigned to the gone Player/ path, replacement = current live Controller/ file. Pin digests recomputed over pinned_bytes (2026-12-08, pp-split row)."
+  },
+  {
+   "path": "Sources/gor/GorUI/PPControllerEngineRefusalHUD.swift",
+   "sha256": "19c4bb316c83aee30d8506524a7469336122f113b7e75b58875ea627d26e7b23",
+   "replacements": {
+    "Sources/gor/Controller/PPController-Crop.swift#PPControllerEngineRefusalHUD.swift": "b0dea1b723400454b87ddc9d9b2ebf4a07197eb6ba0255d0f7a26bac20d1ab68"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/GorUI/PPControllerMenuQueries.swift",
+   "sha256": "1b3125518ba884128df777a7c0968d2576955fc69d719b7962d7750a40bc5e67",
+   "replacements": {
+    "Sources/gor/Controller/PPController-Crop.swift#PPControllerMenuQueries.swift": "cab5dc29b407f41648aef3a445ace96638ae7e32f4ab7fb54686925d90a0f7e0"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/GorPlaybackModel/EngineObservation.swift",
+   "sha256": "c8ce37ab1ff7a734de70b76b8d1ba9cea64bd75031b98ac0fe2d4dc2bc83def6",
+   "replacements": {
+    "Sources/gor/Playback/Engine.swift#EngineObservation.swift": "5dcfa51b5453b86a00f3fd2cc8800473e0aef69861554fabbdbbf1364f311303"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/main.swift",
+   "sha256": "2c2f4298d0a3ea01d59e716bb7f18860afda64af7034d204d045bca5d24e2436",
+   "replacements": {
+    "Sources/gor/App/main.swift": "7a94ff6c965e4f9a79abc3f5d7497f08fe68d320b9fef2bc475085366570e2aa"
+   }
+  },
+  {
+   "path": "Sources/gor/AppDelegate.swift",
+   "sha256": "32bf4a1a3b0df9c4b96a34d78499c6da3189726cd3746bda765bf2408e659f6b",
+   "replacements": {
+    "Sources/gor/App/AppDelegate.swift": "3031a7b9615cdbebec2f3916a2fff86aaae9f62547fa6789d2c56bbf69ab66e6"
+   },
+   "accepted_sha256": [
+    "32bf4a1a3b0df9c4b96a34d78499c6da3189726cd3746bda765bf2408e659f6b",
+    "72baa39bf94db09b27bd819ed0d2916a6538ce69fbf3485c1d4347121d298fe2",
+    "cef1a286194036dd0d08c2cd619b907ffb01da57ae62d084c8cc950991678095"
+   ],
+   "note": "Pin digests recomputed over pinned_bytes (2026-12-08, pp-split row)."
+  },
+  {
+   "path": "Sources/gor/GorPlatformMac/IndependentDocumentRouter.swift",
+   "sha256": "3a62584615656f3e3da906d9d64b2b67ec39660e3ccd9b1bbbdf376174358aa8",
+   "replacements": {
+    "Sources/gor/App/AppDelegate-Menu.swift#IndependentDocumentRouter.swift": "5ecbe75d4612bf437a4c9c17fc9162bac8047461d1becb17127ab40685e8ab8b"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/Engine/PlayerMenuQueryOperations.swift",
+   "sha256": "6444b88abc485a0d12e91673cbd2fa791a39f6015c071a52fc4622bd9a834ee4",
+   "replacements": {
+    "Sources/gor/Playback/MPV.swift#MPVCommand.swift": "153bf23dd6b155fa2069625643a17447528ee8635ebfdf1f06360344ec05c043"
+   },
+   "note": "Realign replacement pins to the live 199u-epoch hosts (2026-12-08, pp-split row): pre-revert (8e87fb43) and pre-restructure carrier paths replaced by the resolvers live host; digests recomputed over pinned_bytes."
+  },
+  {
+   "path": "Sources/gor/Session/Diag.swift",
+   "sha256": "283bed8b6c3c40e1ac8b879611bab32474805c725239c49d588f2c78b80216ba",
+   "replacements": {
+    "Sources/gor/Core/Diag.swift": "9a468d7579efce30a0cb117eb25ccf5936671e4c7266cfbed24b87d0dc63f65c"
+   },
+   "accepted_sha256": [
+    "283bed8b6c3c40e1ac8b879611bab32474805c725239c49d588f2c78b80216ba",
+    "e10ef346e60b4b5e55e515f971117b1aaa42f59531e8140e4eaccdd15bda6a67",
+    "e5071c3e1c51ab2c394e7df8487e56eb85494e94078d70cab6ebbdbea05f4b38",
+    "e4e8ad229edd3a0d62946df8aefad467b644f7af91ea802f8df683d5b543b125",
+    "807a340edb756df652f88b40dcb9c7109c4de80942b4c7d280cced18d8770e3e",
+    "07a7b5c20da85c3b578679ce202e427214497212d2c8e50d784e9262ed0ee47d",
+    "28dad9f5d9dbaec5c1fb0702bf6ec3528c70e00f0a683a33f4a75f956bd1907e"
+   ],
+   "note": "Pin digests recomputed over pinned_bytes (2026-12-08, pp-split row)."
+  },
+  {
+   "path": "Sources/gor/Session/DiagHardeningCore.swift",
+   "sha256": "84f5328665f22ca84f48b15541d2601f49a7b505819ef7378a907353ee052a99",
+   "replacements": {
+    "Sources/gor/Core/Diag.swift": "9a468d7579efce30a0cb117eb25ccf5936671e4c7266cfbed24b87d0dc63f65c"
+   },
+   "accepted_sha256": [
+    "84f5328665f22ca84f48b15541d2601f49a7b505819ef7378a907353ee052a99",
+    "7a0153870c3ebaa92c5d983105f347e8c985e93ccd7f0c5ee1e7f014962ca6bb"
+   ],
+   "note": "Pin digests recomputed over pinned_bytes (2026-12-08, pp-split row)."
+  },
+  {
+   "path": "Sources/gor/Session/RunForensics.swift",
+   "sha256": "15e4c5460b17ab6c5b3a0175fc6192a5a4bd255ca4650ba7ed4ea0ea7754bf68",
+   "replacements": {
+    "Sources/gor/Core/Diag.swift": "9a468d7579efce30a0cb117eb25ccf5936671e4c7266cfbed24b87d0dc63f65c"
+   },
+   "accepted_sha256": [
+    "15e4c5460b17ab6c5b3a0175fc6192a5a4bd255ca4650ba7ed4ea0ea7754bf68",
+    "9b6595e622e79e5965c94d1f384244100407d33b3690ad3da268509a9de0cbfa",
+    "360eb5bbddef3680256d8a4f4f969d52aa509a3144386b4eef7e0b046b8b9470",
+    "6818407a131ee455bfad0ffb38e017473644ea74de4e25ec5b07fd75aefbb18e",
+    "d5e64611bfd2caa6dced182fd2d402e9222aabf3f9b1dd67b44b4c8a81669c4c",
+    "1f725fc81007ecb8fd058fef1c66053a518a14bb8fa2949ece4f63a9156067b2"
+   ],
+   "note": "Pin digests recomputed over pinned_bytes (2026-12-08, pp-split row)."
+  },
+  {
+   "path": "Sources/gor/Session/CropFitEvidenceEncoder.swift",
+   "sha256": "301aca2d23c14f56a9d0cd4d078a1637f7e987e909d6d5e3bac80c40fd53f842",
+   "replacements": {
+    "Sources/gor/Core/Diag.swift": "9a468d7579efce30a0cb117eb25ccf5936671e4c7266cfbed24b87d0dc63f65c"
+   },
+   "accepted_sha256": [
+    "301aca2d23c14f56a9d0cd4d078a1637f7e987e909d6d5e3bac80c40fd53f842",
+    "28f96f77297a1f8bfaba953853507119484dabc736fec2ee98f4810c0ff45c04"
+   ],
+   "note": "Pin digests recomputed over pinned_bytes (2026-12-08, pp-split row)."
+  },
+  {
+   "path": "Sources/gor/App/Build.swift",
+   "sha256": "464c46d2b840c10e55013ee2270095bae15f57e6f097b25a062ae0873cfc21a1",
+   "replacements": {
+    "Sources/gor/Core/Build.swift": "106c4961a15b2ec5e88b9b6457fb8c3599b4f6813f743c4f57bca6a77326cb17"
+   },
+   "accepted_sha256": [
+    "464c46d2b840c10e55013ee2270095bae15f57e6f097b25a062ae0873cfc21a1",
+    "afee1a81b16bdc7f32202881137675a4d735034111c7887715089c872be0f321",
+    "3304ede0e4abcdd8caf44b178590a40d6ef7871e52d2ab5c215fc88e6d4cec71",
+    "439d0fa68ea4749c8de843ee18cf4accee00a2afcb7c19771bd2cab4eb54c6b6",
+    "175e9cd9c246cee3e95fe8e0a61da9d6d00b83091b26df993fac7c6ae10c4b9f"
+   ],
+   "note": "Pin digests recomputed over pinned_bytes (2026-12-08, pp-split row)."
+  },
+  {
+   "path": "Sources/gor/Picture/Brightness.swift",
+   "sha256": "b963800fb73bb1bfaaf9651a260390a252db6746bfd1c32648ce9509f3e99ffa",
+   "replacements": {
+    "Sources/gor/Display/Brightness.swift": "1f0e904199ea2876ccccfdacb206a41901feabc2a7a23df15b32d753401f5604"
+   },
+   "accepted_sha256": [
+    "b963800fb73bb1bfaaf9651a260390a252db6746bfd1c32648ce9509f3e99ffa"
+   ],
+   "note": "Pin digests recomputed over pinned_bytes (2026-12-08, pp-split row)."
+  },
+  {
+   "path": "Sources/gor/Camera/ScreenCaptureEngine.swift",
+   "sha256": "eac439abe2827358e2a88af4f790c9e52915e3922077e1905ab02682a6f72cd7",
+   "replacements": {
+    "Sources/gor/ScreenCapture/ScreenCaptureEngine.swift": "f87b0a4a4e8b82cb245e220e375ee2397ca118a00e3734321daab06179e31755"
+   },
+   "accepted_sha256": [
+    "eac439abe2827358e2a88af4f790c9e52915e3922077e1905ab02682a6f72cd7"
+   ]
+  },
+  {
+   "path": "Sources/gor/ThreeDAxesAcceptance.swift",
+   "sha256": null,
+   "replacements": {
+    "Sources/gor/ThreeD/Control.swift": "719a88c4f160c1b37ad11f09ac4cb35b890b2648d18674b3a98f6c3f37e41c00"
+   },
+   "note": "191b build-time retirement: build.sh:4747-4749 backs the file up under $backups_dir/<date>-axes-retire, writes changes.txt and rm -f's it, and the echo at :4749 names the store acceptance as the replacement. Absence is asserted tree-wide by Tests/ThreeDAutoRoute/row_wiring_test.py:77 and recorded in architecture/policy-historical.tsv:269 (measured_absent_on 2026-12-17). No retired-bytes sha256 exists: the bytes were never recorded in the repo, so sha256 is null here rather than a guessed digest, and the only copy is the backup the 191b step made. The carrier and its pin are the store acceptance's own ledger row (Sources/gor/ThreeDStoreAcceptance.swift -> Sources/gor/ThreeD/Control.swift)."
+  }
+ ]
+}

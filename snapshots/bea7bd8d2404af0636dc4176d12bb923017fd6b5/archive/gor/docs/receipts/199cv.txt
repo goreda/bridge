@@ -1,0 +1,38 @@
+199cv actual real Git push P1-P3, Europe/Istanbul
+{
+  "guard": "8551ea6043e4b2811a409e2a7c0a3518285a4a56",
+  "P1": "ef8271e8bf3b05f081cd1b1816321c600776c0e8",
+  "P2": "31dc17dcc22ad0024b37994a159d4123a49a2bb5",
+  "P3": "7cfeef49377927e20b34504aace7d367bf4ae296",
+  "hook_sha256": "ee52748947d75504f91f767ed0912b8e5c0d04070ff142d373a872f78b2623ba",
+  "installed": {
+    "check-structure.sh": "9e8579f9a1b3ed2dc01dd576c46adf72d31b3478297943c09bf885c95666d194",
+    "structure_growth_guard.py": "e8302c8da317c29bf7b8057c407bf835cd723d359d10dafd37a3c7e91b49ba46",
+    "verify-push-delivery.py": "893abcdd5a6c677aa541e09365f1c3393d6e5e583bdc50f48e53cb8995b7db4e"
+  },
+  "remote_lane_deleted": true,
+  "local_lane_deleted": true,
+  "results": [
+    {
+      "case": "P1",
+      "commit": "ef8271e8bf3b05f081cd1b1816321c600776c0e8",
+      "exit": 0,
+      "seconds": 35.6,
+      "output": "structure baseline: 1314 rows (was 1314)\nstructure baseline: 1312 rows (was 1314)\nSTRUCTURE_GROWTH PASS commits=2\npre-push delivery PASS ef8271e8bf3b05f081cd1b1816321c600776c0e8 2090 rows\nremote: \nremote: Create a pull request for 'test/199cv-proof' on GitHub by visiting:        \nremote:      https://github.com/goreda/instinct/pull/new/test/199cv-proof        \nremote: \nTo https://github.com/goreda/instinct.git\n * [new branch]              test/199cv-proof -> test/199cv-proof\n"
+    },
+    {
+      "case": "P2",
+      "commit": "31dc17dcc22ad0024b37994a159d4123a49a2bb5",
+      "exit": 1,
+      "seconds": 12.25,
+      "output": "PRE-PUSH STRUCTURE BLOCKED: baseline count grew: Sources/gor/Stereo/Depth.swift F2 old=2 new=3\nerror: failed to push some refs to 'https://github.com/goreda/instinct.git'\n"
+    },
+    {
+      "case": "P3",
+      "commit": "7cfeef49377927e20b34504aace7d367bf4ae296",
+      "exit": 1,
+      "seconds": 12.14,
+      "output": "PRE-PUSH STRUCTURE BLOCKED: baseline count grew: Sources/gor/Platform/HeaderlessProof.swift HEADER old=0 new=1; Sources/gor/Platform/HeaderlessProof.swift S4 old=0 new=1\nerror: failed to push some refs to 'https://github.com/goreda/instinct.git'\n"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+2498 3b/BB6 provider-vt + whisper pin ACTUAL delivery landing, 2026-12-20 05:37 Europe/Istanbul
+Repository: goreda/instinct
+Ref: refs/heads/mac-source-sync-20261103
+Base: e80acf5349a5bbb03638a01a0ab157d30f609df4
+Lane: lane/provider-vt, commits 4e387772d, b7856842e, dd93f2f56 (cherry-picked with -x, authorship kept)
+Landing commits: 3e981a43a, 359f1eb8e, 0505b03f8, cd6731aac (records), e276e346a (build.sh pin)
+Land-check: TREE clean; structure_tests rc=0 ok=36 deferred=1 failed=0; delivery_manifest rc=0 PASS;
+             test_gate_manifest rc=0 (260 rows); workflow_step_ids rc=0 (60 ids, 8 files);
+             ledger_sync rc=0; guard_check rc=0 (7 guards) -> LAND_CHECK green: push
+
+What this landing changes:
+- build-export-provider-macos.sh: --enable-videotoolbox and --enable-encoder=hevc_videotoolbox now sit after
+  --disable-everything, the x265 asm condition is verified, and the build prints the two artifact sha256 values.
+- vendor-manifest.tsv: 49 install_source rows filled; chromium recorded as a resealed copy (official zip sha256
+  kept in its own field, the installed copy is "not byte-verified"); the eight ffmpeg dylib rows are
+  required=optional with "LEGACY PAYLOAD, NOT PROVISIONED"; whisper-live recorded as having no tag.
+- whisper-live/main.cpp: #include <cmath> (Apple clang brings it transitively, gcc does not).
+- build.sh: whisper.cpp v1.9.6 is fetched from its pinned tarball, verified against sha256 7ab15dc8..., unpacked
+  under .gor-whisper/, our example copied in, and the add_subdirectory(whisper-live) line moved outside the
+  WHISPER_SDL2 guard. Before this, build.sh:4788 depended on whatever whisper.cpp checkout the machine had.
+
+What is NOT measured: no Mac run. There is no macOS build machine tonight (self-hosted runner offline, hosted
+jobs die at 0 steps). The whisper pin was measured on Linux with the same tarball and the same main.cpp; the
+macOS-only sysctl block was stubbed in that test. "Verified on the Mac" is not a claim this receipt makes.

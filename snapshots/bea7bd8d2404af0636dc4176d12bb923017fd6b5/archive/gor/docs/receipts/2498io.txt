@@ -1,0 +1,31 @@
+2498 import-order ACTUAL delivery landing, 2026-12-20 06:02 Europe/Istanbul
+Repository: goreda/instinct
+Ref: refs/heads/mac-source-sync-20261103
+Base: f500fc80efeff598e5af0000d970f7f21f4143ca
+Lane: lane/gor/import-dedupe b35da61b921e747f3ce90f42d5275964b04551d6
+Landing commits: d68f67938 (gate), a143a84a3 (dedupe), a58526594, d3d81d57b (records)
+
+Why this lands today: the delivery tree was RED and no step in land-check looked for it. A card found the
+duplicate `import Foundation` at SubtitleTypography.swift:84 while every gate printed green; the chain had six
+steps and none of them read imports. The tree goes red-to-green with this landing, and the seventh step runs
+on every future land-check.
+
+What it changes:
+- tools/check-import-order.py: one import per module name per file. Scope is the GorAV* module directories;
+  imports inside `#if canImport(...)` blocks are conditional compilation and are skipped, and a file-scope
+  import after a declaration is printed as a note, not counted, because Swift accepts it and a gate that
+  fails on style stops being read. Measured before the fix: GorAVSubtitles 16/17 (one finding), every other
+  module OK; the full Sources tree has 30 findings, all of them legitimate conditional or late imports in
+  test targets, which is why the gate does not judge them.
+- tools/land-check.sh: `run import_order` added as the seventh step.
+- SubtitleTypography.swift: the second `import Foundation` removed (the header already carries it).
+- Packages/gorav/source-lock.json: the entry for that file follows it (937c3bce -> 331c8ad0); without it the
+  vendor gate reported "vendor lock drift".
+
+Land-check at the push: TREE clean; structure_tests rc=0 ok=36 deferred=1 failed=0; import_order rc=0
+IMPORT_ORDER PASS findings=0 roots=16; delivery_manifest rc=0 PASS; test_gate_manifest rc=0 (260 rows);
+workflow_step_ids rc=0 (60 ids, 8 files); ledger_sync rc=0; guard_check rc=0 (7 guards) -> green.
+
+What is NOT measured: no Mac run. Removing a duplicate import cannot break a compile, but that is an argument,
+not a measurement. It will be verified in the next Mac build; "verified on the Mac" is not a claim this
+receipt makes.
