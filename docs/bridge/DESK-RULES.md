@@ -1454,17 +1454,17 @@ pure additions; the same failure one day writes a row into the wrong place and n
 3. **Rule 116 still holds.** A row sent as data is not a placement until the croupier has written it and the i2i push has
    gone; the desk reads the row back by content on the tree before calling the card placed.
 
-## 126. A return row carries both message ids, the push and the reply
+## 126. A return row carries no peer message id on a public bridge
 
-Main's instruction, 2026-12-20 10:20, after an attribution round was lost. The returns ledger had no message-identity
-column, so "785 is a 1ns return" and "785 is an in2 return" could both be argued from a row that never said which message
-it came from. The two ids are different messages in different directions: the push is the desk's outbound message naming
-the card, the reply is the inbound message the lab's verdict arrived in.
+Main's instruction, 2026-12-20 10:28, after the 1ns group reported peer message ids in the public tree. The ledger had
+gained push and reply id columns at 10:20 and the ids written there were message identifiers from a private channel.
 
-1. **Two columns.** Every return row carries `push` (the outbound peer message id) and `reply` (the inbound peer message
-   id the verdict arrived in), ahead of the state cell.
-2. **Read them from the record's direction, not from a relay.** The peer record marks the desk's own messages `agent` and
-   the lab's `peer`. On 2026-12-20 the id `peermsg-4KNHY5XX60A8VX1ZXASJZWJ9KD` was relayed as the 1ns return; the record
-   shows it as the desk's outbound push, and the reply is `peermsg-362G9H1XVBEB8Q88KVC9VM5F6Q`.
-3. **`-` means not recorded.** Rows written before the columns existed carry `-` in both cells and are not backfilled from
-   memory; a guessed id is worse than an empty one, because it is indistinguishable from evidence.
+1. **No raw identity.** A return row on the public bridge carries no peer message id, no transport id and no phone
+   number. The cells hold `-`.
+2. **Attribution is four facts, and they are already on the row.** Card identity, packet commit, lab pin and the
+   timestamp name the return without a message id; a reader can check all four against the tree.
+3. **A raw identity stays private.** When a message id is genuinely needed, it lives in the private record, never in a
+   file that is published here.
+4. **Current text only.** The identifiers were removed from the current text; the history was not rewritten, and this
+   rule makes no claim about what earlier commits contain.
+
