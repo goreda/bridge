@@ -16,8 +16,9 @@ The manifest is the record every pin is read from. It is complete today by hand;
 
 ## Acceptance (python3 only; no node, no Swift, no Xcode, no git)
 
-- Green: `COVERAGE_OK 149 listed, 149 present, 0 unlisted`, exit 0.
-- Red: one file added under `Sources/GorAVCore` in that green copy -> `unlisted Sources/GorAVCore/Added.swift`, `COVERAGE_FAIL 149 listed, 150 present, 1 unlisted`, exit 1.
+- Green: `COVERAGE_OK 149 listed, 149 present, 0 unlisted, 0 missing`, exit 0.
+- Red, extra side: one file added under `Sources/GorAVCore` in that green copy -> `unlisted Sources/GorAVCore/Added.swift`, `COVERAGE_FAIL 149 listed, 150 present, 1 unlisted, 0 missing`, exit 1.
+- Red, missing side: one listed file removed from disk in the same green copy -> `listed but absent Sources/GorAVCore/Boundary.swift`, `COVERAGE_FAIL 149 listed, 148 present, 0 unlisted, 1 missing`, exit 1. The claim has two directions and both are measured.
 - The count base is files on both sides: listed and present are counted separately, and the unlisted count is the number of files found without a row, not a difference of the two totals.
 - The red arm starts from a green copy.
 

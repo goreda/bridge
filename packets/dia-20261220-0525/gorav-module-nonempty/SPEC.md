@@ -18,6 +18,7 @@ Sources/ holds GorAVCAtomics, GorAVCore, GorAVNativeProbeKit, GorAVPlaybackCore,
 
 - Green: `MODULES_OK 5/5 non-empty`, exit 0.
 - Red: `Sources/GorAVCore` emptied in that green copy -> `empty module Sources/GorAVCore`, `MODULES_FAIL 4/5 non-empty`, exit 1.
+- Red, gone side: one of the five named directories removed in the same green copy -> `SCOPE_FAIL module directory missing: GorAVNativeProbeKit`, exit 2: a named module that is gone is a scope failure, not a module count of four.
 - The claim names the five modules, not a count: `GorAVCAtomics`, `GorAVCore`, `GorAVNativeProbeKit`, `GorAVPlaybackCore`, `GorAVSubtitles`. A sixth directory appearing does not change the verdict; one of the five missing is a scope failure.
 - The count base is directories: `4/5` counts the named modules that hold at least one file, and the empty one is named on its own line.
 - The red arm starts from a green copy.

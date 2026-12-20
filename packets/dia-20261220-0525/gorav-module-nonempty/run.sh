@@ -33,6 +33,13 @@ printf '%s\n' "$out" | tail -2
 [ "$rc" -eq 1 ] || { echo "RED_ARM_EXIT_$rc"; fails=$((fails+1)); }
 printf '%s\n' "$out" | grep -qxF "MODULES_FAIL 4/5 non-empty" && echo "OK exact red summary" || { echo "RED_SUMMARY_MISSING"; fails=$((fails+1)); }
 printf '%s\n' "$out" | grep -qF "empty module Sources/GorAVCore" && echo "OK red reason" || { echo "RED_REASON_MISSING"; fails=$((fails+1)); }
+
+checks=$((checks+1)); echo "case 5: the other direction, a named module directory gone"
+rm -rf "$BASE/Sources/GorAVNativeProbeKit"
+out=$($CK "$BASE" 2>&1); rc=$?
+printf '%s\n' "$out" | tail -2
+[ "$rc" -eq 2 ] || { echo "GONE_ARM_EXIT_$rc"; fails=$((fails+1)); }
+printf '%s\n' "$out" | grep -qxF "SCOPE_FAIL module directory missing: GorAVNativeProbeKit" && echo "OK gone module line" || { echo "GONE_MODULE_LINE_MISSING"; fails=$((fails+1)); }
 rm -rf "$BASE"
 
 echo "checks=$checks fails=$fails"

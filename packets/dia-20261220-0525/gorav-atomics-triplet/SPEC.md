@@ -19,6 +19,7 @@ Sources/GorAVCAtomics/ holds gorav_atomics.c, gorav_atomics.h and module.modulem
 - Green: `TRIPLET_OK 3/3`, exit 0.
 - Red: the header removed in that green copy -> `missing Sources/GorAVCAtomics/gorav_atomics.h`, `TRIPLET_FAIL 2/3`, exit 1.
 - The count base is files present: `2/3` counts the files that are there against the three the claim names, and the missing one is named on its own line.
+- There is no second direction to measure: the claim is that the module carries all three files, so an extra file in the directory is not a violation and is not tested. The one direction that can fail is a file that is gone, and that is the red arm above.
 - The red arm starts from a green copy.
 
 ## Pin candidate
