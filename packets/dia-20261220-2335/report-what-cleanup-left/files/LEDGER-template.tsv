@@ -1,0 +1,10 @@
+field	value
+card	report-what-cleanup-left
+base_shas	4b651d8d8ff6ae24b576a7ca4522f1fafb867bce; name every further base the patch was applied to
+scope	source-local: two files, two sites (HLSVODSource.swift:74-75, NodeSourcePreparation.swift:43); callers and consumers are desk-side NOT_RUN
+changed_files	<list the changed paths>
+test_command	<exact swift test command you ran on Linux>
+test_result	<e.g. 4/4 pass, with the run output path>
+product_arm	NOT_RUN (module-only change; state what you actually ran)
+# the line below names every base SHA the patch was applied to
+ledger_line	report-what-cleanup-left | base 4b651d8d8ff6ae24b576a7ca4522f1fafb867bce | leftover paths reported inside the operation's own scope | HLSVODSource.swift:74-75, NodeSourcePreparation.swift:43 | no report on a fully successful cleanup | tests <n>/<n> | <date>
