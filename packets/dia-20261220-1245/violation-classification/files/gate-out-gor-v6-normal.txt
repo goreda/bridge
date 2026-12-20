@@ -1,0 +1,4 @@
+check-structure: VIOLATION missing docs/STATIONS.tsv in <GOR>
+check-structure: VIOLATION gate12: missing docs/CONTRACT.md in <GOR>
+check-structure: VIOLATION vendor-drift: Packages/gorav drifted vs lock rev 9c805101bb5e: 13 modified, 158 missing, 14 unrecorded
+check-structure: FAIL
