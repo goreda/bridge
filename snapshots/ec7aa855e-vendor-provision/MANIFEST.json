@@ -1,0 +1,30 @@
+{
+ "source_commit": "ec7aa855eaeb3ce2015419bc5f3f75d5d6712979",
+ "source_branch": "mac-source-sync-20261103",
+ "readiness": "OVERLAY_ONLY",
+ "file_count": 3,
+ "files": [
+  {
+   "path": "archive/gor/architecture/delivery.tsv",
+   "sha256": "a370823d002031c9ddb0ea6bf15988b361ef5fc6c955161471f49753bcf0288b",
+   "bytes": 354364,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/architecture/manifest.tsv",
+   "sha256": "c4dae1e556a0f3b131c2683edd4c9277d19270e9ba4cb787a43916cc486b6ed8",
+   "bytes": 1611502,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/vendor-provision.py",
+   "sha256": "188cc68a3123b0f7004d485116c02e9f9c81c4fcf29277d35161bee7eef746df",
+   "bytes": 27735,
+   "mode": "100644"
+  }
+ ],
+ "secret_scan": "0 hits; one python tool and two record tables",
+ "scope": "overlay onto snapshots/bea7bd8d2404af0636dc4176d12bb923017fd6b5 to obtain these three files at ec7aa855e; every other file is unchanged",
+ "internal_excluded": "every unchanged file, and build.sh, which this landing does not touch",
+ "parent_snapshot": "bea7bd8d2404af0636dc4176d12bb923017fd6b5"
+}
