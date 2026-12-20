@@ -45,7 +45,7 @@ fi
 if [ "$MODE" = typecheck ]; then
   command -v python3 >/dev/null 2>&1 || { echo "swift-check: typecheck needs python3 (stdlib only)" >&2; exit 2; }
   exec python3 "$HERE/swiftcheck.py" --manifest "$MANIFEST" --root "$ROOT" \
-    --swift-home "$SWIFT_HOME" "${EXTRA[@]:-}"
+    --swift-home "$SWIFT_HOME" "${EXTRA[@]}"
 fi
 mapfile -t FILES < <(grep -vE '^[[:space:]]*(#|$)' "$MANIFEST")
 [ "${#FILES[@]}" -gt 0 ] || { echo "swift-check: manifest is empty" >&2; exit 2; }
