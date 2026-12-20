@@ -1,0 +1,6 @@
+path	bytes	sha256	role
+files/check-delivery-manifest-selfcheck.py	1897	14ea8c5d556e45a85caf46cc84502439da72082b78bb77e6718cdcf7b1164b11	payload
+files/check-pins.py	1207	3246dd92f39516ea9a63e5bcb4d2ba8f827de5a75a29631e25599b3515f4906a	payload
+files/pins.tsv	111	f7a33acaf369372ae11748bb853cc6eeb9f9f27f21ee6a1c19e03969159706fa	payload
+SPEC.md	3048	22209431c3a0d302fb12ef7cf0193ec61c880483e724dfa4392efc8d37902615	card
+run.sh	2734	797801e2dfb95b18d325e66f44cb86bf3b05cc318d0cd5b706fd832603d0eaa1	check

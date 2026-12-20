@@ -1,0 +1,6 @@
+path	bytes	sha256	role
+files/check-gorav-manifest-bytes.py	1131	035011b438d0c3a5bbe0ed7bf6b6b3967e578189813fa70a759b4dfc61bec781	payload
+files/check-pins.py	1207	3246dd92f39516ea9a63e5bcb4d2ba8f827de5a75a29631e25599b3515f4906a	payload
+files/pins.tsv	79	d6dfa65f99cbfdeab58338c0b77a9a9907997bd2f0c30e4049dcd14b217d9f12	payload
+SPEC.md	2040	c641671bdccc5edd42cdbf3f20bf8305ed54cb4ddd356c01df6084dfff5035c3	card
+run.sh	2105	e293846eb721fd9cc0761b1d22765c9cac9d68efd13387f3b1f19f23da53ad94	check

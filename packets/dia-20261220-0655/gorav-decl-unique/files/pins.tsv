@@ -1,0 +1,2 @@
+path	line	anchor	role
+Sources/GorAVCore/Boundary.swift	13	public struct SessionID: Hashable, Sendable {	target

@@ -1,0 +1,2 @@
+path	line	anchor	role
+service/test/rebind-double-submit.test.mjs	21	../src/magic-link-routes.mjs	target
