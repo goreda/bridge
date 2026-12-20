@@ -1,0 +1,130 @@
+// QuartzCore: CALayer and the animation types the app's views use.
+// Signatures follow Core Animation's documented API; every use in the tree
+// compiles against them or the call site fails.
+@_exported import Foundation
+@_exported import CoreFoundation
+@_exported import CoreGraphics
+
+open class CALayer: NSObject {
+    public override init() { super.init() }
+    open var frame: CGRect = .zero
+    open var bounds: CGRect = .zero
+    open var position: CGPoint = .zero
+    open var anchorPoint: CGPoint = CGPoint(x: 0.5, y: 0.5)
+    open var backgroundColor: CGColor?
+    open var borderColor: CGColor?
+    open var borderWidth: CGFloat = 0
+    open var cornerRadius: CGFloat = 0
+    open var opacity: Float = 1
+    open var isHidden: Bool = false
+    open var masksToBounds: Bool = false
+    open var contents: Any?
+    open var contentsGravity: ContentsGravity = .resize
+    open var contentsScale: CGFloat = 1
+    open var sublayers: [CALayer]?
+    open var superlayer: CALayer?
+    open var mask: CALayer?
+    open var zPosition: CGFloat = 0
+    open var transform: CATransform3D = CATransform3DIdentity
+    open var isOpaque: Bool = false
+    open var drawsAsynchronously: Bool = false
+    open var minificationFilter: Filter = .linear
+    open var magnificationFilter: Filter = .linear
+    open func addSublayer(_ layer: CALayer) {}
+    open func removeFromSuperlayer() {}
+    open func insertSublayer(_ layer: CALayer, at index: UInt32) {}
+    open func insertSublayer(_ layer: CALayer, below sibling: CALayer?) {}
+    open func insertSublayer(_ layer: CALayer, above sibling: CALayer?) {}
+    open func setNeedsDisplay() {}
+    open func setNeedsLayout() {}
+    open func layoutIfNeeded() {}
+    open func displayIfNeeded() {}
+    open func removeAllAnimations() {}
+    open func add(_ anim: CAAnimation, forKey key: String?) {}
+    open func removeAnimation(forKey key: String) {}
+    open class func animate(withDuration duration: CFTimeInterval, animations: () -> Void) {}
+    open class func animate(withDuration duration: CFTimeInterval, animations: () -> Void,
+                            completion: ((Bool) -> Void)?) {}
+
+    public struct ContentsGravity: RawRepresentable, Hashable {
+        public let rawValue: String
+        public init(rawValue: String) { self.rawValue = rawValue }
+        public static let resize = ContentsGravity(rawValue: "resize")
+        public static let resizeAspect = ContentsGravity(rawValue: "resizeAspect")
+        public static let resizeAspectFill = ContentsGravity(rawValue: "resizeAspectFill")
+        public static let center = ContentsGravity(rawValue: "center")
+    }
+    public struct Filter: RawRepresentable, Hashable {
+        public let rawValue: String
+        public init(rawValue: String) { self.rawValue = rawValue }
+        public static let linear = Filter(rawValue: "linear")
+        public static let nearest = Filter(rawValue: "nearest")
+        public static let trilinear = Filter(rawValue: "trilinear")
+    }
+}
+
+open class CATextLayer: CALayer {
+    open var string: Any?
+    open var font: CFTypeRef?
+    open var fontSize: CGFloat = 36
+    open var foregroundColor: CGColor?
+    open var isWrapped: Bool = false
+    open var alignmentMode: AlignmentMode = .natural
+    open var truncationMode: TruncationMode = .none
+    public struct AlignmentMode: RawRepresentable, Hashable {
+        public let rawValue: String
+        public init(rawValue: String) { self.rawValue = rawValue }
+        public static let natural = AlignmentMode(rawValue: "natural")
+        public static let left = AlignmentMode(rawValue: "left")
+        public static let center = AlignmentMode(rawValue: "center")
+        public static let right = AlignmentMode(rawValue: "right")
+    }
+    public struct TruncationMode: RawRepresentable, Hashable {
+        public let rawValue: String
+        public init(rawValue: String) { self.rawValue = rawValue }
+        public static let none = TruncationMode(rawValue: "none")
+        public static let start = TruncationMode(rawValue: "start")
+        public static let middle = TruncationMode(rawValue: "middle")
+        public static let end = TruncationMode(rawValue: "end")
+    }
+}
+
+public struct CATransform3D {
+    public init() {}
+}
+public let CATransform3DIdentity = CATransform3D()
+
+open class CAAnimation: NSObject {
+    open var duration: CFTimeInterval = 0
+    open var timingFunction: CAMediaTimingFunction?
+    open var isRemovedOnCompletion: Bool = true
+}
+open class CABasicAnimation: CAAnimation {
+    public init(keyPath: String?) { super.init() }
+    open var fromValue: Any?
+    open var toValue: Any?
+    open var byValue: Any?
+}
+open class CAKeyframeAnimation: CAAnimation {
+    public init(keyPath: String?) { super.init() }
+    open var values: [Any]?
+    open var keyTimes: [NSNumber]?
+}
+open class CATransaction: NSObject {
+    open class func begin() {}
+    open class func commit() {}
+    open class func setDisableActions(_ flag: Bool) {}
+    open class func setAnimationDuration(_ dur: CFTimeInterval) {}
+}
+open class CAMediaTimingFunction: NSObject {
+    public init(name: Name) { super.init() }
+    public struct Name: RawRepresentable, Hashable {
+        public let rawValue: String
+        public init(rawValue: String) { self.rawValue = rawValue }
+        public static let linear = Name(rawValue: "linear")
+        public static let easeIn = Name(rawValue: "easeIn")
+        public static let easeOut = Name(rawValue: "easeOut")
+        public static let easeInEaseOut = Name(rawValue: "easeInEaseOut")
+        public static let `default` = Name(rawValue: "default")
+    }
+}

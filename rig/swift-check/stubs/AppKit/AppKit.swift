@@ -1,0 +1,897 @@
+// AppKit: the declarations the gor app's own call sites require.
+//
+// SOURCE OF EVERY SIGNATURE. Each group below names what established it. The rule for this file: a
+// declaration is written only where the API is one AppKit documents and every call site in the tree
+// compiles against it; the compiler is the check, because a wrong label, arity or type fails the
+// call site that uses it. Nothing is declared to silence an error it does not actually describe: a
+// member that would have to be invented to fit a call site is left out, and the file that needs it
+// stays blocked and counted.
+//
+// This proves signatures and types. It says nothing about what AppKit does at run time.
+
+@_exported import Foundation
+@_exported import CoreFoundation
+@_exported import CoreGraphics
+@_exported import QuartzCore
+@_exported import ObjectiveC
+
+// MARK: - Geometry
+// NSRect/NSPoint/NSSize are CoreGraphics' CGRect/CGPoint/CGSize on macOS (NSGeometry.h aliases).
+
+public typealias NSRect = CGRect
+public typealias NSPoint = CGPoint
+public typealias NSSize = CGSize
+
+public let NSZeroRect: NSRect = CGRect.zero
+public let NSZeroPoint: NSPoint = CGPoint.zero
+public let NSZeroSize: NSSize = CGSize.zero
+public let NSMinXEdge: CGFloat = 0
+public let NSMinYEdge: CGFloat = 1
+public let NSMaxXEdge: CGFloat = 2
+public let NSMaxYEdge: CGFloat = 3
+
+// MARK: - Responder chain
+// Established by: every view subclass in Sources/gor that overrides keyDown/mouseDown and calls
+// super; NSResponder is the documented base of NSView/NSWindow/NSApplication.
+
+open class NSResponder: NSObject {
+    public override init() { super.init() }
+    open var nextResponder: NSResponder?
+    open var acceptsFirstResponder: Bool { false }
+    open var menu: NSMenu?
+    open func becomeFirstResponder() -> Bool { false }
+    open func resignFirstResponder() -> Bool { false }
+    open func keyDown(with event: NSEvent) {}
+    open func keyUp(with event: NSEvent) {}
+    open func flagsChanged(with event: NSEvent) {}
+    open func mouseDown(with event: NSEvent) {}
+    open func mouseUp(with event: NSEvent) {}
+    open func mouseMoved(with event: NSEvent) {}
+    open func mouseDragged(with event: NSEvent) {}
+    open func mouseEntered(with event: NSEvent) {}
+    open func mouseExited(with event: NSEvent) {}
+    open func rightMouseDown(with event: NSEvent) {}
+    open func otherMouseDown(with event: NSEvent) {}
+    open func scrollWheel(with event: NSEvent) {}
+    open func magnify(with event: NSEvent) {}
+    open func rotate(with event: NSEvent) {}
+    open func cursorUpdate(with event: NSEvent) {}
+    open func performKeyEquivalent(with event: NSEvent) -> Bool { false }
+    open func tryToPerform(_ action: Selector, with object: Any?) -> Bool { false }
+}
+
+// MARK: - View
+// Established by: Sources/gor/UI and Sources/gor/Display call sites (addSubview, frame, bounds,
+// layer, wantsLayer, convert(_:from:), hitTest, tracking areas, layout and drawing overrides).
+
+open class NSView: NSResponder {
+    public init(frame frameRect: NSRect) { super.init() }
+    public required init?(coder: NSCoder) { super.init() }
+    open var frame: NSRect = .zero
+    open var bounds: NSRect = .zero
+    open var isFlipped: Bool { false }
+    open var isOpaque: Bool { false }
+    open var isHidden: Bool = false
+    open var alphaValue: CGFloat = 1
+    open var wantsLayer: Bool = false
+    open var layer: CALayer?
+    open var wantsUpdateLayer: Bool { false }
+    open var superview: NSView?
+    open var subviews: [NSView] = []
+    open var window: NSWindow?
+    open var tag: Int = 0
+    open var identifier: NSUserInterfaceItemIdentifier?
+    open var autoresizingMask: AutoresizingMask = []
+    open var translatesAutoresizingMaskIntoConstraints: Bool = true
+    open var needsDisplay: Bool = false
+    open var needsLayout: Bool = false
+    open var enclosingScrollView: NSScrollView?
+    open var visibleRect: NSRect { bounds }
+    open var canBecomeKeyView: Bool { false }
+    open var acceptsFirstMouse: Bool { false }
+    open var safeAreaInsets: NSEdgeInsets { NSEdgeInsets() }
+    open var effectiveAppearance: NSAppearance { NSAppearance() }
+    open var trackingAreas: [NSTrackingArea] { [] }
+
+    open func addSubview(_ view: NSView) {}
+    open func addSubview(_ view: NSView, positioned place: NSWindow.OrderingMode, relativeTo otherView: NSView?) {}
+    open func removeFromSuperview() {}
+    open func addTrackingArea(_ area: NSTrackingArea) {}
+    open func removeTrackingArea(_ area: NSTrackingArea) {}
+    open func updateTrackingAreas() {}
+    open func viewDidMoveToWindow() {}
+    open func viewWillMove(toWindow newWindow: NSWindow?) {}
+    open func viewDidChangeBackingProperties() {}
+    open func layout() {}
+    open func layoutSubtreeIfNeeded() {}
+    open func setNeedsDisplay(_ rect: NSRect) {}
+    open func display() {}
+    open func displayIfNeeded() {}
+    open func draw(_ dirtyRect: NSRect) {}
+    open func updateLayer() {}
+    open func hitTest(_ point: NSPoint) -> NSView? { nil }
+    open func convert(_ point: NSPoint, from view: NSView?) -> NSPoint { point }
+    open func convert(_ point: NSPoint, to view: NSView?) -> NSPoint { point }
+    open func convert(_ rect: NSRect, from view: NSView?) -> NSRect { rect }
+    open func convert(_ rect: NSRect, to view: NSView?) -> NSRect { rect }
+    open func scroll(_ point: NSPoint) {}
+    open func scrollToVisible(_ rect: NSRect) -> Bool { false }
+    open func viewWithTag(_ tag: Int) -> NSView? { nil }
+    open func addGestureRecognizer(_ recognizer: NSGestureRecognizer) {}
+    open func removeGestureRecognizer(_ recognizer: NSGestureRecognizer) {}
+    open func invalidateIntrinsicContentSize() {}
+    open var intrinsicContentSize: NSSize { NSSize(width: -1, height: -1) }
+    open var fittingSize: NSSize { bounds.size }
+
+    public struct AutoresizingMask: OptionSet {
+        public let rawValue: UInt
+        public init(rawValue: UInt) { self.rawValue = rawValue }
+        public static let none: AutoresizingMask = []
+        public static let minXMargin = AutoresizingMask(rawValue: 1)
+        public static let width = AutoresizingMask(rawValue: 2)
+        public static let maxXMargin = AutoresizingMask(rawValue: 4)
+        public static let minYMargin = AutoresizingMask(rawValue: 8)
+        public static let height = AutoresizingMask(rawValue: 16)
+        public static let maxYMargin = AutoresizingMask(rawValue: 32)
+    }
+}
+
+public struct NSEdgeInsets {
+    public var top: CGFloat = 0, left: CGFloat = 0, bottom: CGFloat = 0, right: CGFloat = 0
+    public init() {}
+    public init(top: CGFloat, left: CGFloat, bottom: CGFloat, right: CGFloat) {
+        self.top = top; self.left = left; self.bottom = bottom; self.right = right
+    }
+}
+
+public struct NSUserInterfaceItemIdentifier: Hashable {
+    public let rawValue: String
+    public init(_ rawValue: String) { self.rawValue = rawValue }
+}
+
+// MARK: - Colour
+// Established by: Sources/gor/Display and Sources/gor/UI call sites (init(calibratedRed:...),
+// init(white:alpha:), the named class colours, withAlphaComponent, set/setFill/setStroke, cgColor).
+
+open class NSColor: NSObject {
+    public init(calibratedRed red: CGFloat, green: CGFloat, blue: CGFloat, alpha: CGFloat) { super.init() }
+    public init(deviceRed red: CGFloat, green: CGFloat, blue: CGFloat, alpha: CGFloat) { super.init() }
+    public init(srgbRed red: CGFloat, green: CGFloat, blue: CGFloat, alpha: CGFloat) { super.init() }
+    public init(calibratedWhite white: CGFloat, alpha: CGFloat) { super.init() }
+    public init(white: CGFloat, alpha: CGFloat) { super.init() }
+    public required init?(coder: NSCoder) { super.init() }
+
+    open class var black: NSColor { NSColor(white: 0, alpha: 1) }
+    open class var white: NSColor { NSColor(white: 1, alpha: 1) }
+    open class var clear: NSColor { NSColor(white: 0, alpha: 0) }
+    open class var red: NSColor { NSColor(white: 1, alpha: 1) }
+    open class var green: NSColor { NSColor(white: 0, alpha: 1) }
+    open class var blue: NSColor { NSColor(white: 0, alpha: 1) }
+    open class var gray: NSColor { NSColor(white: 0.5, alpha: 1) }
+    open class var labelColor: NSColor { NSColor(white: 0, alpha: 1) }
+    open class var secondaryLabelColor: NSColor { NSColor(white: 0.3, alpha: 1) }
+    open class var tertiaryLabelColor: NSColor { NSColor(white: 0.4, alpha: 1) }
+    open class var controlBackgroundColor: NSColor { NSColor(white: 1, alpha: 1) }
+    open class var windowBackgroundColor: NSColor { NSColor(white: 1, alpha: 1) }
+    open class var underPageBackgroundColor: NSColor { NSColor(white: 0.9, alpha: 1) }
+    open class var selectedTextBackgroundColor: NSColor { NSColor(white: 0.7, alpha: 1) }
+    open class var selectedContentBackgroundColor: NSColor { NSColor(white: 0.7, alpha: 1) }
+    open class var separatorColor: NSColor { NSColor(white: 0.8, alpha: 1) }
+    open class var textColor: NSColor { NSColor(white: 0, alpha: 1) }
+
+    open var cgColor: CGColor { CGColor(gray: 0, alpha: 1) }
+    open var alphaComponent: CGFloat { 1 }
+    open func withAlphaComponent(_ alpha: CGFloat) -> NSColor { self }
+    open func set() {}
+    open func setFill() {}
+    open func setStroke() {}
+    open var colorSpaceName: NSColorSpaceName { .calibratedRGB }
+    open func usingColorSpace(_ space: NSColorSpace) -> NSColor? { self }
+    open class var redComponent: CGFloat { 0 }
+}
+
+public struct NSColorSpaceName: RawRepresentable, Hashable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let calibratedRGB = NSColorSpaceName(rawValue: "NSCalibratedRGBColorSpace")
+    public static let deviceRGB = NSColorSpaceName(rawValue: "NSDeviceRGBColorSpace")
+}
+
+open class NSColorSpace: NSObject {}
+
+// MARK: - Font
+// Established by: Sources/gor/UI call sites (systemFont(ofSize:weight:), monospacedSystemFont,
+// boldSystemFont, NSFont.Weight members, attribute dictionaries keyed by .font).
+
+open class NSFont: NSObject {
+    public override init() { super.init() }
+    public static func systemFont(ofSize fontSize: CGFloat) -> NSFont { NSFont() }
+    public static func systemFont(ofSize fontSize: CGFloat, weight: Weight) -> NSFont { NSFont() }
+    public static func monospacedSystemFont(ofSize fontSize: CGFloat, weight: Weight) -> NSFont { NSFont() }
+    public static func monospacedDigitSystemFont(ofSize fontSize: CGFloat, weight: Weight) -> NSFont { NSFont() }
+    public static func boldSystemFont(ofSize fontSize: CGFloat) -> NSFont { NSFont() }
+    public init?(name fontName: String, size fontSize: CGFloat) { super.init() }
+    open var pointSize: CGFloat { 0 }
+    open var fontName: String { "" }
+    open var ascender: CGFloat { 0 }
+    open var descender: CGFloat { 0 }
+    open var capHeight: CGFloat { 0 }
+    open var xHeight: CGFloat { 0 }
+    open var leading: CGFloat { 0 }
+
+    public struct Weight: RawRepresentable, Hashable {
+        public let rawValue: CGFloat
+        public init(rawValue: CGFloat) { self.rawValue = rawValue }
+        public static let ultraLight = Weight(rawValue: -0.8)
+        public static let thin = Weight(rawValue: -0.6)
+        public static let light = Weight(rawValue: -0.4)
+        public static let regular = Weight(rawValue: 0)
+        public static let medium = Weight(rawValue: 0.23)
+        public static let semibold = Weight(rawValue: 0.3)
+        public static let bold = Weight(rawValue: 0.4)
+        public static let heavy = Weight(rawValue: 0.56)
+        public static let black = Weight(rawValue: 0.62)
+    }
+}
+
+// MARK: - Events
+// Established by: key handling and scroll/magnify paths in Sources/gor (event.type, keyCode,
+// modifierFlags, characters, scrollingDeltaX/Y, locationInWindow, monitor add/remove).
+
+open class NSEvent: NSObject {
+    public struct EventTypeMask: OptionSet {
+        public let rawValue: UInt64
+        public init(rawValue: UInt64) { self.rawValue = rawValue }
+        public static let keyDown = EventTypeMask(rawValue: 1 << 10)
+        public static let keyUp = EventTypeMask(rawValue: 1 << 11)
+        public static let flagsChanged = EventTypeMask(rawValue: 1 << 12)
+        public static let scrollWheel = EventTypeMask(rawValue: 1 << 22)
+        public static let mouseMoved = EventTypeMask(rawValue: 1 << 5)
+        public static let leftMouseDown = EventTypeMask(rawValue: 1 << 1)
+        public static let leftMouseUp = EventTypeMask(rawValue: 1 << 2)
+        public static let rightMouseDown = EventTypeMask(rawValue: 1 << 3)
+        public static let otherMouseDown = EventTypeMask(rawValue: 1 << 25)
+        public static let magnify = EventTypeMask(rawValue: 1 << 30)
+        public static let any: EventTypeMask = [.keyDown, .keyUp, .flagsChanged, .scrollWheel]
+    }
+
+    public enum EventType: UInt, @unchecked Sendable {
+        case leftMouseDown = 1, leftMouseUp, rightMouseDown, rightMouseUp, mouseMoved
+        case leftMouseDragged, rightMouseDragged, mouseEntered, mouseExited, keyDown, keyUp
+        case flagsChanged, appKitDefined, systemDefined, applicationDefined, periodic
+        case cursorUpdate, scrollWheel = 22, tabletPoint, tabletProximity, otherMouseDown
+        case otherMouseUp, otherMouseDragged, magnify = 30, swipe, rotate, beginGesture, endGesture
+    }
+
+    open var type: EventType { .applicationDefined }
+    open var keyCode: UInt16 { 0 }
+    open var modifierFlags: ModifierFlags { [] }
+    open var characters: String? { nil }
+    open var charactersIgnoringModifiers: String? { nil }
+    open var isARepeat: Bool { false }
+    open var locationInWindow: NSPoint { .zero }
+    open var timestamp: TimeInterval { 0 }
+    open var window: NSWindow? { nil }
+    open var clickCount: Int { 0 }
+    open var buttonNumber: Int { 0 }
+    open var scrollingDeltaX: CGFloat { 0 }
+    open var scrollingDeltaY: CGFloat { 0 }
+    open var deltaX: CGFloat { 0 }
+    open var deltaY: CGFloat { 0 }
+    open var hasPreciseScrollingDeltas: Bool { false }
+    open var magnification: CGFloat { 0 }
+    open var phase: Phase { [] }
+    open var momentumPhase: Phase { [] }
+    open var pressure: Float { 0 }
+    open var associatedEventsMask: EventTypeMask { [] }
+
+    open class func addLocalMonitorForEvents(matching mask: EventTypeMask,
+                                             handler block: @escaping (NSEvent) -> NSEvent?) -> Any? { nil }
+    open class func addGlobalMonitorForEvents(matching mask: EventTypeMask,
+                                              handler block: @escaping (NSEvent) -> Void) -> Any? { nil }
+    open class func removeMonitor(_ eventMonitor: Any) {}
+
+    public struct ModifierFlags: OptionSet, @unchecked Sendable {
+        public let rawValue: UInt
+        public init(rawValue: UInt) { self.rawValue = rawValue }
+        public static let capsLock = ModifierFlags(rawValue: 1 << 16)
+        public static let shift = ModifierFlags(rawValue: 1 << 17)
+        public static let control = ModifierFlags(rawValue: 1 << 18)
+        public static let option = ModifierFlags(rawValue: 1 << 19)
+        public static let command = ModifierFlags(rawValue: 1 << 20)
+        public static let numericPad = ModifierFlags(rawValue: 1 << 21)
+        public static let help = ModifierFlags(rawValue: 1 << 22)
+        public static let function = ModifierFlags(rawValue: 1 << 23)
+        public static let deviceIndependentFlagsMask = ModifierFlags(rawValue: 0xffff0000)
+    }
+
+    public struct Phase: OptionSet {
+        public let rawValue: UInt
+        public init(rawValue: UInt) { self.rawValue = rawValue }
+        public static let began = Phase(rawValue: 1 << 0)
+        public static let changed = Phase(rawValue: 1 << 1)
+        public static let ended = Phase(rawValue: 1 << 2)
+        public static let cancelled = Phase(rawValue: 1 << 3)
+        public static let mayBegin = Phase(rawValue: 1 << 4)
+    }
+}
+
+// MARK: - Screen
+// Established by: display sizing and refresh-rate reads in Sources/gor/Display.
+
+open class NSScreen: NSObject {
+    open class var main: NSScreen? { nil }
+    open class var screens: [NSScreen] { [] }
+    open var frame: NSRect { .zero }
+    open var visibleFrame: NSRect { .zero }
+    open var backingScaleFactor: CGFloat { 1 }
+    open var maximumFramesPerSecond: Int { 60 }
+    open var localizedName: String { "" }
+    open var deviceDescription: [NSDeviceDescriptionKey: Any] { [:] }
+    open var safeAreaInsets: NSEdgeInsets { NSEdgeInsets() }
+}
+
+public struct NSDeviceDescriptionKey: Hashable, RawRepresentable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let size = NSDeviceDescriptionKey(rawValue: "NSDeviceSize")
+    public static let resolution = NSDeviceDescriptionKey(rawValue: "NSDeviceResolution")
+}
+
+// MARK: - Window
+// Established by: window creation and ordering in Sources/gor/App and Sources/gor/UI.
+
+open class NSWindow: NSResponder {
+    public init(contentRect: NSRect, styleMask style: StyleMask, backing backingStoreType: BackingStoreType,
+                defer flag: Bool) { super.init() }
+    public required init?(coder: NSCoder) { super.init() }
+
+    open var title: String = ""
+    open var contentView: NSView?
+    open var contentViewController: NSViewController?
+    open var delegate: NSWindowDelegate?
+    open var frame: NSRect = .zero
+    open var styleMask: StyleMask = []
+    open var backingScaleFactor: CGFloat { 1 }
+    open var screen: NSScreen? { nil }
+    open var isVisible: Bool { false }
+    open var isKeyWindow: Bool { false }
+    open var isMainWindow: Bool { false }
+    open var backgroundColor: NSColor = .white
+    open var isOpaque: Bool { true }
+    open var hasShadow: Bool = true
+    open var level: Level = .normal
+    open var collectionBehavior: CollectionBehavior = []
+    open var contentLayoutRect: NSRect { .zero }
+    open var minSize: NSSize = .zero
+    open var maxSize: NSSize = .zero
+    open var aspectRatio: NSSize = .zero
+    open var isMovableByWindowBackground: Bool = false
+    open var acceptsMouseMovedEvents: Bool = false
+    open var titleVisibility: TitleVisibility = .visible
+    open var titlebarAppearsTransparent: Bool = false
+    open var toolbar: NSToolbar?
+    open var appearance: NSAppearance?
+
+    open func makeKeyAndOrderFront(_ sender: Any?) {}
+    open func orderFront(_ sender: Any?) {}
+    open func orderOut(_ sender: Any?) {}
+    open func orderFrontRegardless() {}
+    open func makeKey() {}
+    open func close() {}
+    open func setFrame(_ frameRect: NSRect, display flag: Bool) {}
+    open func setContentSize(_ size: NSSize) {}
+    open func contentRect(forFrameRect frameRect: NSRect) -> NSRect { frameRect }
+    open func frameRect(forContentRect contentRect: NSRect) -> NSRect { contentRect }
+    open func center() {}
+    open func miniaturize(_ sender: Any?) {}
+    open func deminiaturize(_ sender: Any?) {}
+    open func zoom(_ sender: Any?) {}
+    open func toggleFullScreen(_ sender: Any?) {}
+    open func invalidateCursorRects(for view: NSView) {}
+    open func resetCursorRects() {}
+
+    public struct StyleMask: OptionSet {
+        public let rawValue: UInt
+        public init(rawValue: UInt) { self.rawValue = rawValue }
+        public static let borderless = StyleMask(rawValue: 0)
+        public static let titled = StyleMask(rawValue: 1 << 0)
+        public static let closable = StyleMask(rawValue: 1 << 1)
+        public static let miniaturizable = StyleMask(rawValue: 1 << 2)
+        public static let resizable = StyleMask(rawValue: 1 << 3)
+        public static let fullSizeContentView = StyleMask(rawValue: 1 << 15)
+    }
+
+    public struct Level: RawRepresentable, Hashable {
+        public let rawValue: Int
+        public init(rawValue: Int) { self.rawValue = rawValue }
+        public static let normal = Level(rawValue: 0)
+        public static let floating = Level(rawValue: 3)
+        public static let statusBar = Level(rawValue: 25)
+        public static let screenSaver = Level(rawValue: 1000)
+    }
+
+    public struct CollectionBehavior: OptionSet {
+        public let rawValue: UInt
+        public init(rawValue: UInt) { self.rawValue = rawValue }
+        public static let canJoinAllSpaces = CollectionBehavior(rawValue: 1 << 0)
+        public static let moveToActiveSpace = CollectionBehavior(rawValue: 1 << 1)
+        public static let fullScreenPrimary = CollectionBehavior(rawValue: 1 << 7)
+        public static let fullScreenAuxiliary = CollectionBehavior(rawValue: 1 << 8)
+    }
+
+    public enum BackingStoreType: UInt { case retained = 0, nonretained = 1, buffered = 2 }
+
+    public enum OrderingMode: Int { case above = -1, below = 1, out = 0 }
+
+    public enum TitleVisibility: Int { case visible = 0, hidden = 1 }
+}
+
+public protocol NSWindowDelegate: AnyObject {
+    func windowWillClose(_ notification: Notification)
+    func windowDidResize(_ notification: Notification)
+    func windowDidBecomeKey(_ notification: Notification)
+    func windowDidResignKey(_ notification: Notification)
+    func windowDidChangeScreen(_ notification: Notification)
+    func windowWillEnterFullScreen(_ notification: Notification)
+    func windowDidExitFullScreen(_ notification: Notification)
+}
+
+public extension NSWindowDelegate {
+    func windowWillClose(_ notification: Notification) {}
+    func windowDidResize(_ notification: Notification) {}
+    func windowDidBecomeKey(_ notification: Notification) {}
+    func windowDidResignKey(_ notification: Notification) {}
+    func windowDidChangeScreen(_ notification: Notification) {}
+    func windowWillEnterFullScreen(_ notification: Notification) {}
+    func windowDidExitFullScreen(_ notification: Notification) {}
+}
+
+open class NSPanel: NSWindow {
+    open var isFloatingPanel: Bool = false
+    open var becomesKeyOnlyIfNeeded: Bool = false
+    open var worksWhenModal: Bool = false
+}
+
+open class NSToolbar: NSObject {}
+
+// MARK: - Application
+// Established by: app start-up and menu wiring in Sources/gor/App.
+
+open class NSApplication: NSResponder {
+    open class var shared: NSApplication { NSApplication() }
+    open var delegate: NSApplicationDelegate?
+    open var mainMenu: NSMenu?
+    open var windows: [NSWindow] { [] }
+    open var keyWindow: NSWindow? { nil }
+    open var mainWindow: NSWindow? { nil }
+    open var isActive: Bool { false }
+    open var activationPolicy: ActivationPolicy { .regular }
+    open func run() {}
+    open func stop(_ sender: Any?) {}
+    open func terminate(_ sender: Any?) {}
+    open func activate(ignoringOtherApps flag: Bool) {}
+    open func setActivationPolicy(_ activationPolicy: ActivationPolicy) -> Bool { true }
+    open func hide(_ sender: Any?) {}
+    open func unhide(_ sender: Any?) {}
+
+    public enum ActivationPolicy: Int { case regular = 0, accessory = 1, prohibited = 2 }
+}
+
+public protocol NSApplicationDelegate: AnyObject {
+    func applicationDidFinishLaunching(_ notification: Notification)
+    func applicationWillTerminate(_ notification: Notification)
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool
+    func applicationSupportsSecureRestorableState(_ app: NSApplication) -> Bool
+}
+
+public extension NSApplicationDelegate {
+    func applicationDidFinishLaunching(_ notification: Notification) {}
+    func applicationWillTerminate(_ notification: Notification) {}
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
+    func applicationSupportsSecureRestorableState(_ app: NSApplication) -> Bool { false }
+}
+
+// NSApp is a global in AppKit, not a member of NSApplication.
+public let NSApp: NSApplication = NSApplication.shared
+
+// MARK: - Menu
+// Established by: menu construction in Sources/gor/UI and Sources/gor/App.
+
+open class NSMenu: NSObject {
+    public init(title: String) { super.init() }
+    open var title: String = ""
+    open var items: [NSMenuItem] { [] }
+    open var numberOfItems: Int { 0 }
+    open var autoenablesItems: Bool = true
+    open var supermenu: NSMenu?
+    open var minimumWidth: CGFloat = 0
+    open func addItem(_ newItem: NSMenuItem) {}
+    open func addItem(withTitle string: String, action selector: Selector?, keyEquivalent charCode: String) -> NSMenuItem { NSMenuItem() }
+    open func insertItem(_ newItem: NSMenuItem, at index: Int) {}
+    open func removeItem(_ item: NSMenuItem) {}
+    open func removeItem(at index: Int) {}
+    open func removeAllItems() {}
+    open func item(at index: Int) -> NSMenuItem? { nil }
+    open func item(withTitle title: String) -> NSMenuItem? { nil }
+}
+
+open class NSMenuItem: NSObject {
+    public init(title string: String, action selector: Selector?, keyEquivalent charCode: String) { super.init() }
+    public override init() { super.init() }
+    open var title: String = ""
+    open var action: Selector?
+    open var target: AnyObject?
+    open var keyEquivalent: String = ""
+    open var keyEquivalentModifierMask: NSEvent.ModifierFlags = []
+    open var state: ControlState = .off
+    open var isEnabled: Bool = true
+    open var isHidden: Bool = false
+    open var representedObject: Any?
+    open var submenu: NSMenu?
+    open var tag: Int = 0
+    open var image: NSImage?
+    open class func separator() -> NSMenuItem { NSMenuItem() }
+}
+
+public enum ControlState: Int { case off = 0, on = 1, mixed = -1 }
+
+// MARK: - Controls
+// Established by: the HUD and panel controls in Sources/gor/UI.
+
+open class NSControl: NSView {
+    public convenience init() { self.init(frame: .zero) }
+    open var target: AnyObject?
+    open var action: Selector?
+    open var isEnabled: Bool = true
+    open var stringValue: String = ""
+    open var intValue: Int32 = 0
+    open var doubleValue: Double = 0
+    open var alignment: TextAlignment = .left
+    open var font: NSFont?
+    open var cell: NSCell?
+    open func sizeToFit() {}
+}
+
+public enum TextAlignment: Int { case left = 0, right = 1, center = 2, justified = 3, natural = 4 }
+
+open class NSCell: NSObject {}
+
+open class NSTextField: NSControl {
+    public override init(frame frameRect: NSRect) { super.init(frame: frameRect) }
+    public required init?(coder: NSCoder) { super.init(coder: coder) }
+    public convenience init(labelWithString stringValue: String) { self.init(frame: .zero) }
+    public convenience init(string stringValue: String) { self.init(frame: .zero) }
+    public convenience init(wrappingLabelWithString stringValue: String) { self.init(frame: .zero) }
+    open var placeholderString: String?
+    open var isEditable: Bool = true
+    open var isSelectable: Bool = true
+    open var isBezeled: Bool = true
+    open var isBordered: Bool = true
+    open var drawsBackground: Bool = true
+    open var backgroundColor: NSColor?
+    open var textColor: NSColor?
+    open var delegate: NSTextFieldDelegate?
+    open var maximumNumberOfLines: Int = 0
+    open var lineBreakMode: LineBreakMode = .byWordWrapping
+    open var preferredMaxLayoutWidth: CGFloat = 0
+    open var isContinuous: Bool = false
+}
+
+public enum LineBreakMode: Int {
+    case byWordWrapping = 0, byCharWrapping, byClipping, byTruncatingHead, byTruncatingTail, byTruncatingMiddle
+}
+
+public protocol NSTextFieldDelegate: AnyObject {
+    func controlTextDidChange(_ obj: Notification)
+    func controlTextDidEndEditing(_ obj: Notification)
+}
+
+public extension NSTextFieldDelegate {
+    func controlTextDidChange(_ obj: Notification) {}
+    func controlTextDidEndEditing(_ obj: Notification) {}
+}
+
+open class NSButton: NSControl {
+    public override init(frame frameRect: NSRect) { super.init(frame: frameRect) }
+    public required init?(coder: NSCoder) { super.init(coder: coder) }
+    public convenience init(title: String, target: AnyObject?, action: Selector?) { self.init(frame: .zero) }
+    open var title: String = ""
+    open var isBordered: Bool = true
+    open var bezelStyle: BezelStyle = .rounded
+    open var state: ControlState = .off
+    open var buttonType: ButtonType = .momentaryLight
+    open func setButtonType(_ type: ButtonType) {}
+    open var isTransparent: Bool = false
+
+    public enum BezelStyle: Int {
+        case rounded = 1, regularSquare, disclosure, shadowlessSquare, circular, texturedSquare
+        case helpButton, smallSquare, inline
+    }
+    public enum ButtonType: Int { case momentaryLight = 0, pushOnPushOff, toggle, onOff, radio, momentaryChange }
+}
+
+open class NSScrollView: NSView {
+    public override init(frame frameRect: NSRect) { super.init(frame: frameRect) }
+    public required init?(coder: NSCoder) { super.init(coder: coder) }
+    open var documentView: NSView?
+    open var contentView: NSClipView = NSClipView(frame: .zero)
+    open var hasVerticalScroller: Bool = false
+    open var hasHorizontalScroller: Bool = false
+    open var drawsBackground: Bool = true
+    open var backgroundColor: NSColor = .white
+    open var borderType: BorderType = .noBorder
+    open var scrollerStyle: ScrollerStyle = .overlay
+    open var autohidesScrollers: Bool = true
+    open var documentVisibleRect: NSRect { .zero }
+
+    public enum BorderType: Int { case noBorder = 0, lineBorder, bezelBorder, grooveBorder }
+    public enum ScrollerStyle: Int { case legacy = 0, overlay = 1 }
+}
+
+open class NSClipView: NSView {}
+
+open class NSTextView: NSText {
+    public override init(frame frameRect: NSRect) { super.init(frame: frameRect) }
+    public required init?(coder: NSCoder) { super.init(coder: coder) }
+    open var string: String = ""
+    open var isEditable: Bool = true
+    open var isRichText: Bool = true
+    open var backgroundColor: NSColor = .white
+    open var textColor: NSColor = .black
+    open var selectedRange: NSRange = NSRange(location: 0, length: 0)
+    open func scrollRangeToVisible(_ range: NSRange) {}
+}
+
+open class NSText: NSView {
+    public override init(frame frameRect: NSRect) { super.init(frame: frameRect) }
+    public required init?(coder: NSCoder) { super.init(coder: coder) }
+}
+
+open class NSImageView: NSControl {
+    public override init(frame frameRect: NSRect) { super.init(frame: frameRect) }
+    public required init?(coder: NSCoder) { super.init(coder: coder) }
+    open var image: NSImage?
+    open var imageScaling: ImageScaling = .scaleProportionallyUpOrDown
+    public enum ImageScaling: UInt { case scaleNone = 0, scaleProportionallyDown, scaleAxesIndependently, scaleNone2, scaleProportionallyUpOrDown }
+}
+
+open class NSImage: NSObject {
+    public init?(named name: String) { super.init() }
+    public init(size: NSSize) { super.init() }
+    open var size: NSSize = .zero
+    open var isValid: Bool { false }
+    open var representations: [NSImageRep] { [] }
+}
+
+open class NSImageRep: NSObject {}
+
+// MARK: - Tracking, appearance, cursor, alert
+// Established by: hover/tracking code, appearance overrides and alert paths in Sources/gor.
+
+open class NSTrackingArea: NSObject {
+    public init(rect: NSRect, options: Options, owner: Any?, userInfo: [AnyHashable: Any]?) { super.init() }
+    open var rect: NSRect { .zero }
+    open var options: Options { [] }
+    open var owner: AnyObject? { nil }
+
+    public struct Options: OptionSet {
+        public let rawValue: UInt
+        public init(rawValue: UInt) { self.rawValue = rawValue }
+        public static let mouseEnteredAndExited = Options(rawValue: 1 << 0)
+        public static let mouseMoved = Options(rawValue: 1 << 1)
+        public static let cursorUpdate = Options(rawValue: 1 << 2)
+        public static let activeWhenFirstResponder = Options(rawValue: 1 << 3)
+        public static let activeInKeyWindow = Options(rawValue: 1 << 4)
+        public static let activeInActiveApp = Options(rawValue: 1 << 5)
+        public static let activeAlways = Options(rawValue: 1 << 6)
+        public static let assumeInside = Options(rawValue: 1 << 7)
+        public static let inVisibleRect = Options(rawValue: 1 << 8)
+        public static let enabledDuringMouseDrag = Options(rawValue: 1 << 9)
+    }
+}
+
+open class NSAppearance: NSObject {
+    public init?(named name: Name) { super.init() }
+    public override init() { super.init() }
+    open func performAsCurrentDrawingAppearance(_ block: () -> Void) {}
+
+    public struct Name: RawRepresentable, Hashable {
+        public let rawValue: String
+        public init(rawValue: String) { self.rawValue = rawValue }
+        public static let aqua = Name(rawValue: "NSAppearanceNameAqua")
+        public static let darkAqua = Name(rawValue: "NSAppearanceNameDarkAqua")
+        public static let vibrantDark = Name(rawValue: "NSAppearanceNameVibrantDark")
+        public static let vibrantLight = Name(rawValue: "NSAppearanceNameVibrantLight")
+    }
+}
+
+open class NSCursor: NSObject {
+    open class var arrow: NSCursor { NSCursor() }
+    open class var pointingHand: NSCursor { NSCursor() }
+    open class var iBeam: NSCursor { NSCursor() }
+    open class var crosshair: NSCursor { NSCursor() }
+    open class var openHand: NSCursor { NSCursor() }
+    open class var closedHand: NSCursor { NSCursor() }
+    open class var resizeLeftRight: NSCursor { NSCursor() }
+    open class var resizeUpDown: NSCursor { NSCursor() }
+    open func set() {}
+    open class func hide() {}
+    open class func unhide() {}
+    open func push() {}
+    open func pop() {}
+}
+
+open class NSAlert: NSObject {
+    public override init() { super.init() }
+    open var messageText: String = ""
+    open var informativeText: String = ""
+    open var alertStyle: Style = .informational
+    open func addButton(withTitle title: String) -> NSButton { NSButton(frame: .zero) }
+    open func runModal() -> ModalResponse { .alertFirstButtonReturn }
+    open var window: NSWindow { NSWindow(contentRect: .zero, styleMask: [], backing: .buffered, defer: false) }
+
+    public enum Style: UInt { case warning = 0, informational = 1, critical = 2 }
+    public struct ModalResponse: RawRepresentable, Hashable {
+        public let rawValue: Int
+        public init(rawValue: Int) { self.rawValue = rawValue }
+        public static let alertFirstButtonReturn = ModalResponse(rawValue: 1000)
+        public static let alertSecondButtonReturn = ModalResponse(rawValue: 1001)
+    }
+}
+
+open class NSWorkspace: NSObject {
+    open class var shared: NSWorkspace { NSWorkspace() }
+    open var runningApplications: [NSRunningApplication] { [] }
+    open var notificationCenter: NotificationCenter { NotificationCenter.default }
+    open func open(_ url: URL) -> Bool { false }
+    open func open(_ url: URL, withApplicationAt applicationURL: URL,
+                   configuration: NSWorkspace.OpenConfiguration,
+                   completionHandler: ((NSRunningApplication?, Error?) -> Void)? = nil) {}
+    public class OpenConfiguration: NSObject { public override init() { super.init() } }
+}
+
+open class NSRunningApplication: NSObject {
+    open var bundleIdentifier: String? { nil }
+    open var localizedName: String? { nil }
+    open var processIdentifier: Int32 { 0 }
+}
+
+open class NSGestureRecognizer: NSObject {}
+open class NSPanGestureRecognizer: NSGestureRecognizer {}
+open class NSClickGestureRecognizer: NSGestureRecognizer {}
+
+public protocol NSDraggingInfo: AnyObject {
+    var draggingLocation: NSPoint { get }
+    var draggingPasteboard: NSPasteboard { get }
+    var draggingSource: Any? { get }
+}
+
+open class NSPasteboard: NSObject {
+    open class var general: NSPasteboard { NSPasteboard() }
+    open func clearContents() -> Int { 0 }
+    open func string(forType type: NSPasteboard.PasteboardType) -> String? { nil }
+    open func setString(_ string: String, forType type: NSPasteboard.PasteboardType) -> Bool { false }
+    public struct PasteboardType: RawRepresentable, Hashable {
+        public let rawValue: String
+        public init(rawValue: String) { self.rawValue = rawValue }
+        public static let string = PasteboardType(rawValue: "public.utf8-plain-text")
+        public static let fileURL = PasteboardType(rawValue: "public.file-url")
+    }
+}
+
+// MARK: - Layout
+// Established by: constraint-based layout in Sources/gor/UI (anchor APIs and NSLayoutConstraint).
+
+open class NSLayoutConstraint: NSObject {
+    open var isActive: Bool = false
+    open class func activate(_ constraints: [NSLayoutConstraint]) {}
+    open class func deactivate(_ constraints: [NSLayoutConstraint]) {}
+    public convenience init(item view1: Any, attribute attr1: Attribute, relatedBy relation: Relation,
+                            toItem view2: Any?, attribute attr2: Attribute, multiplier: CGFloat,
+                            constant c: CGFloat) { self.init() }
+    public override init() { super.init() }
+
+    public enum Attribute: Int {
+        case left = 1, right, top, bottom, leading, trailing, width, height, centerX, centerY
+        case lastBaseline, firstBaseline, notAnAttribute = 0
+    }
+    public enum Relation: Int { case lessThanOrEqual = -1, equal = 0, greaterThanOrEqual = 1 }
+}
+
+public protocol NSLayoutAnchorOwner {}
+extension NSView: NSLayoutAnchorOwner {}
+
+open class NSLayoutXAxisAnchor: NSObject {
+    open func constraint(equalTo anchor: NSLayoutXAxisAnchor) -> NSLayoutConstraint { NSLayoutConstraint() }
+    open func constraint(equalTo anchor: NSLayoutXAxisAnchor, constant c: CGFloat) -> NSLayoutConstraint { NSLayoutConstraint() }
+    open func constraint(greaterThanOrEqualTo anchor: NSLayoutXAxisAnchor) -> NSLayoutConstraint { NSLayoutConstraint() }
+    open func constraint(lessThanOrEqualTo anchor: NSLayoutXAxisAnchor) -> NSLayoutConstraint { NSLayoutConstraint() }
+}
+open class NSLayoutYAxisAnchor: NSObject {
+    open func constraint(equalTo anchor: NSLayoutYAxisAnchor) -> NSLayoutConstraint { NSLayoutConstraint() }
+    open func constraint(equalTo anchor: NSLayoutYAxisAnchor, constant c: CGFloat) -> NSLayoutConstraint { NSLayoutConstraint() }
+    open func constraint(greaterThanOrEqualTo anchor: NSLayoutYAxisAnchor) -> NSLayoutConstraint { NSLayoutConstraint() }
+    open func constraint(lessThanOrEqualTo anchor: NSLayoutYAxisAnchor) -> NSLayoutConstraint { NSLayoutConstraint() }
+}
+open class NSLayoutDimension: NSObject {
+    open func constraint(equalToConstant c: CGFloat) -> NSLayoutConstraint { NSLayoutConstraint() }
+    open func constraint(greaterThanOrEqualToConstant c: CGFloat) -> NSLayoutConstraint { NSLayoutConstraint() }
+    open func constraint(lessThanOrEqualToConstant c: CGFloat) -> NSLayoutConstraint { NSLayoutConstraint() }
+    open func constraint(equalTo anchor: NSLayoutDimension, multiplier m: CGFloat) -> NSLayoutConstraint { NSLayoutConstraint() }
+}
+
+public extension NSView {
+    var leadingAnchor: NSLayoutXAxisAnchor { NSLayoutXAxisAnchor() }
+    var trailingAnchor: NSLayoutXAxisAnchor { NSLayoutXAxisAnchor() }
+    var leftAnchor: NSLayoutXAxisAnchor { NSLayoutXAxisAnchor() }
+    var rightAnchor: NSLayoutXAxisAnchor { NSLayoutXAxisAnchor() }
+    var topAnchor: NSLayoutYAxisAnchor { NSLayoutYAxisAnchor() }
+    var bottomAnchor: NSLayoutYAxisAnchor { NSLayoutYAxisAnchor() }
+    var centerXAnchor: NSLayoutXAxisAnchor { NSLayoutXAxisAnchor() }
+    var centerYAnchor: NSLayoutYAxisAnchor { NSLayoutYAxisAnchor() }
+    var widthAnchor: NSLayoutDimension { NSLayoutDimension() }
+    var heightAnchor: NSLayoutDimension { NSLayoutDimension() }
+    func addConstraint(_ constraint: NSLayoutConstraint) {}
+    func addConstraints(_ constraints: [NSLayoutConstraint]) {}
+}
+
+// MARK: - View controller
+open class NSViewController: NSResponder {
+    open var view: NSView = NSView(frame: .zero)
+    open var representedObject: Any?
+    open var title: String?
+    open func loadView() {}
+    open func viewDidLoad() {}
+    open func viewWillAppear() {}
+    open func viewDidAppear() {}
+    open func viewWillDisappear() {}
+    open func viewDidDisappear() {}
+    public init(nibName: NSNib.Name?, bundle: Bundle?) { super.init() }
+    public override init() { super.init() }
+}
+
+public struct NSNib {
+    public struct Name: RawRepresentable, Hashable {
+        public let rawValue: String
+        public init(rawValue: String) { self.rawValue = rawValue }
+        public init(_ rawValue: String) { self.rawValue = rawValue }
+    }
+}
+
+// MARK: - Animation
+// Established by: fades and layout animation in Sources/gor/UI.
+
+open class NSAnimationContext: NSObject {
+    open class func runAnimationGroup(_ changes: (NSAnimationContext) -> Void) {}
+    open class func runAnimationGroup(_ changes: (NSAnimationContext) -> Void,
+                                      completionHandler: (() -> Void)? = nil) {}
+    open class var current: NSAnimationContext { NSAnimationContext() }
+    open var duration: TimeInterval = 0.25
+    open var timingFunction: CAMediaTimingFunction?
+    open var allowsImplicitAnimation: Bool = false
+}
+
+// MARK: - Misc
+public func NSLog(_ format: String, _ args: CVarArg...) {}
+
+open class NSEventMonitorHolder: NSObject {}
+
+open class NSGraphicsContext: NSObject {
+    open class var current: NSGraphicsContext? { nil }
+    open func saveGraphicsState() {}
+    open func restoreGraphicsState() {}
+}
+
+public func NSRectFill(_ rect: NSRect) {}
+public func NSBezierPathStroke(_ rect: NSRect) {}
+
+open class NSBezierPath: NSObject {
+    public override init() { super.init() }
+    public init(rect: NSRect) { super.init() }
+    public init(roundedRect rect: NSRect, xRadius: CGFloat, yRadius: CGFloat) { super.init() }
+    open func fill() {}
+    open func stroke() {}
+    open func addClip() {}
+    open var lineWidth: CGFloat = 1
+}

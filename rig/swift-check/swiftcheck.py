@@ -50,6 +50,15 @@ class Diag:
         self.file, self.line, self.col, self.kind, self.text = file, int(line), int(col), kind, text
 
     @property
+    def objc(self):
+        """The Swift frontend refuses Objective-C interop on Linux. A file that
+        needs it cannot be typechecked here by any stub, so it is counted apart
+        from both a stub gap and a product error."""
+        return ("Objective-C interoperability is disabled" in self.text
+                or "#selector can only be used with the Objective-C runtime" in self.text
+                or "cannot find type 'Selector'" in self.text)
+
+    @property
     def gap(self):
         t = self.text
         return bool(GAP_MODULE.search(t) or GAP_SYMBOL.search(t) or GAP_TYPE.search(t)
@@ -310,6 +319,8 @@ class Rig:
                 elif "no such module" in log:
                     continue
                 else:
+                    if out.is_file():
+                        out.unlink()      # a failed stub must not leave a module behind
                     self.stub_failures.append((d.name, log))
                     todo.remove(d)
                     progress = True
@@ -572,8 +583,10 @@ class Rig:
             self.save(t, diags, "ok" if rc == 0 else "error")
             return key, diags, "ok" if rc == 0 else "error"
         out = self.module_dir(t.package) / (t.name + ".swiftmodule")
-        cmd = [str(self.swiftc), "-emit-module", "-parse-as-library", "-suppress-warnings"] \
-            + (["-continue-building-after-errors"] if self.args.cont else []) + [
+        # an executable target may hold top-level code (main.swift); a library may not
+        cmd = [str(self.swiftc), "-emit-module", "-suppress-warnings"] \
+            + (["-continue-building-after-errors"] if self.args.cont else []) \
+            + ([] if t.type == "executable" else ["-parse-as-library"]) + [
                "-swift-version", "5", "-enable-testing",
                "-module-name", t.name, "-emit-module-path", str(out)] + self.include_flags() \
             + (["-package-name", t.package_name] if t.package_name else []) \
@@ -602,6 +615,57 @@ class Rig:
             remaining = [k for k in remaining if k not in placed]
 
     # ---- report -----------------------------------------------------------
+    def stub_inventory(self):
+        mods = sorted(m.stem for m in self.stubmod.glob("*.swiftmodule"))
+        decls = 0
+        for m in mods:
+            src = self.stubs / m / (m + ".swift")
+            if src.is_file():
+                for line in src.read_text(errors="replace").splitlines():
+                    if re.match(r"\s*(open |public |internal )?(class|struct|enum|protocol|func|var|let|typealias|extension|init)\b", line):
+                        decls += 1
+        for d in self.stub_c_modules():
+            mods.append(d.name)
+        return mods, decls
+
+    def os_macos_files(self):
+        n = 0
+        for f in self.manifest:
+            p = self.root / self.norm(f)
+            try:
+                if re.search(r"#if[^\n]*\bos\(macOS\)", p.read_text(errors="replace")):
+                    n += 1
+            except OSError:
+                pass
+        return n
+
+    def selfcheck(self):
+        """A gate that cannot go red is not a gate. Every run proves, on a scratch
+        tree it writes itself, that one deliberate type error still turns the
+        result red and names the line."""
+        scratch = self.build / "selfcheck"
+        src = scratch / "Sources" / "selfcheck"
+        src.mkdir(parents=True, exist_ok=True)
+        (scratch / "Package.swift").write_text(
+            '// swift-tools-version:5.9\nimport PackageDescription\n'
+            'let package = Package(name: "selfcheck", targets: ['
+            '.target(name: "selfcheck", path: "Sources/selfcheck")])\n')
+        (src / "Clean.swift").write_text("public func selfcheckClean() -> Int { 1 }\n")
+        (src / "Broken.swift").write_text('public let selfcheckBroken: Int = "not an int"\n')
+        manifest = scratch / "manifest.list"
+        manifest.write_text("Sources/selfcheck/Clean.swift\nSources/selfcheck/Broken.swift\n")
+        cmd = [sys.executable, str(Path(__file__).resolve()), "--manifest", str(manifest),
+               "--root", str(scratch), "--swift-home", str(self.swift_home),
+               "--build-dir", str(scratch / ".rig"), "--names", "2", "--no-selfcheck", "--jobs", "1"]
+        rc, out = run(cmd)
+        line = [l for l in out.splitlines() if l.startswith("swift-check: typecheck")]
+        named = "Broken.swift:" in out
+        ok = rc == 1 and line and "errors=1" in line[0] and named
+        if not ok:
+            sys.stderr.write("swift-check: SELFCHECK FAILED - a deliberate type error in a scratch "
+                             "tree did not turn the gate red.\n%s\n" % out[-800:])
+        return ok
+
     def report(self):
         mn = self.manifest_set
         files = absent = missing = errors = 0
@@ -610,6 +674,7 @@ class Rig:
         gap_symbols = defaultdict(Counter)
         err_classes = Counter()
         red = []
+        objc_files = set()
         blocked = Counter()
         absent_list = []
         for key, t in self.targets.items():
@@ -618,8 +683,11 @@ class Rig:
                 continue
             files += len(w)
             errs = [d for d in t.diags if d.kind == "error"]
-            gaps = [d for d in errs if d.gap]
-            real = [d for d in errs if not d.gap]
+            gaps = [d for d in errs if d.gap and not d.objc]
+            objc = [d for d in errs if d.objc]
+            real = [d for d in errs if not d.gap and not d.objc]
+            for d in objc:
+                objc_files.add(self.norm(d.file))
             for d in gaps:
                 gap_classes[d.gap_class()] += 1
                 gap_files[d.gap_class()].add(self.norm(d.file))
@@ -641,6 +709,8 @@ class Rig:
                 absent_list.append(n)
         out = ["swift-check: typecheck files=%d missing=%d errors=%d targets=%d absent=%d excluded=%d"
                % (files, missing, errors, len(self.targets), absent, len(self.excluded_files & mn))]
+        out.append("swift-check: objc-blocked files=%d (Objective-C interop is unavailable on Linux; "
+                   "no stub can move this)" % len(objc_files))
         for i, (cls, n) in enumerate(gap_classes.most_common(5), 1):
             out.append("swift-check:   gap-%d class: %s (diagnostics=%d files=%d)"
                        % (i, cls, n, len(gap_files[cls])))
@@ -684,6 +754,15 @@ class Rig:
                                      % (t.name, w, t.status, len([d for d in t.diags if d.kind == "error"])))
             for n in absent_list:
                 sys.stderr.write("swift-check[debug]: absent %s\n" % n)
+        mods, decls = self.stub_inventory()
+        out.append("swift-check: selfcheck: %s" % ("red-ok (a deliberate error still turns the gate red)"
+                                                  if self._selfcheck_ok else "FAILED - see stderr"))
+        out.append("swift-check: boundary: linux approximation, Apple surfaces stubbed "
+                   "(stubs=%d modules/%d declarations), os(macOS) blocks not compiled in %d files"
+                   % (len(mods), decls, self.os_macos_files()))
+        if missing == 0 and errors == 0 and absent == 0:
+            out.append("swift-check: typecheck clean over stubbed Apple surfaces - "
+                       "a Linux approximation, not a Mac build and not a compile")
         print("\n".join(out))
         return 0 if (missing == 0 and errors == 0 and absent == 0) else 1
 
@@ -712,6 +791,8 @@ def main():
                     help="keep going after an error in every file of a target (slow on one CPU)")
     ap.add_argument("--debug", action="store_true", help="per-target lines on stderr")
     ap.add_argument("--ffmpeg-include", help="include path of an extracted ffmpeg provider")
+    ap.add_argument("--no-selfcheck", action="store_true",
+                    help="skip the scratch-tree red check (the driver's own recursion guard)")
     ap.add_argument("--clean", action="store_true")
     args = ap.parse_args()
     rig = Rig(args)
@@ -726,7 +807,13 @@ def main():
         sys.stderr.write("swift-check: stub modules waiting on a missing import: %s\n"
                          % ", ".join(rig.stub_unbuilt))
     rig.build_all()
-    return rig.report()
+    rig._selfcheck_ok = True
+    if not args.no_selfcheck:
+        rig._selfcheck_ok = rig.selfcheck()
+    rc = rig.report()
+    if not rig._selfcheck_ok:
+        return 2
+    return rc
 
 
 if __name__ == "__main__":
