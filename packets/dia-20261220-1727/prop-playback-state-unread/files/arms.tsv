@@ -1,0 +1,3 @@
+arm	expected_check
+arm1	no-member-reference-to-timePos
+arm2	case-eofReached-at-28

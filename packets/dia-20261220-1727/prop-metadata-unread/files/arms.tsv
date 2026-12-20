@@ -1,0 +1,3 @@
+arm	expected_check
+arm1	no-member-reference-to-metadata
+arm2	case-mediaTitle-at-31

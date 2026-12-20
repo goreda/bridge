@@ -1,0 +1,3 @@
+arm	expected_check
+arm1	no-cap-and-no-eviction
+arm2	the-only-removal-undoes-a-failed-write

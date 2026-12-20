@@ -1,0 +1,2 @@
+source	shipped_file	lines	bytes	sha256	what
+middots export e64098d, sync-recovery.js	files/slices/sync-recovery.js	1-132	9124	4e986ff16f4e61b5858c715259522f13773e04634aebf131f0a7538089aacada	the two caps at :7 and :19, the write loop at :10, the unshift at :30 and dropRecovery at :41
