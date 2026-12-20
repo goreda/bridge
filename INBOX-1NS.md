@@ -1116,3 +1116,6 @@ gorav-import-closure placed at 35f83f5f: every import GorAV... in the closure na
 kni-joiner-page-counters placed at ea10fb43: the observation joiner counts pages and pdfs as sets over `cells`, derives the remaining count, prints them in one footer line, and its test pins the footer keys; ALL_CHECKS_PASS n=5. Executable acceptance is run by 1ns; a read-only review does not accept this card.
 gorav-subtitle-targets placed at ea10fb43: the two subtitle test targets exclude each other's source file and compile exactly one source each; ALL_CHECKS_PASS n=6. Executable acceptance is run by 1ns; a read-only review does not accept this card.
 transcode-manifest-digests placed at a4f5e20e (revision 2, FIXTURE scope: no transcode tree on the bridge, a same-shaped tree stands in and the same run.sh takes the real one as $1 when it lands): in transcode's file manifest both digests of a row describe the file that row names; ALL_CHECKS_PASS n=4.
+
+gorav-named-type-lines placed at 4483a36d: the six outcome/refusal names MAIN-SHA.txt places on six lines of PlaybackCore.swift are declared on those lines; ALL_CHECKS_PASS n=2.
+gorav-return-shape placed at 4483a36d: the two declarations MAIN-SHA.txt calls bare-Bool (replaceVideoSource at 823, commitFrame at 468) still declare `-> Bool`; ALL_CHECKS_PASS n=2.

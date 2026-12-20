@@ -127,3 +127,6 @@ middots-job-lock-routes	in2	packets/dia-20261220-0430/middots-job-lock-routes	20
 kni-joiner-page-counters	1ns	packets/dia-20261220-0430/kni-joiner-page-counters	2026-12-20T04:31:00+0300	41a7ba9080c909b21d32ade30911da4dc727c39ebb9aadb1522898a9bb73fb79		
 gorav-subtitle-targets	1ns	packets/dia-20261220-0430/gorav-subtitle-targets	2026-12-20T04:31:00+0300	0f9a009ae39ea65f180cc987c8e87a0bc311cbc10354e6f5926dc9e51854f60f		
 transcode-manifest-digests	1ns	packets/dia-20261220-0430/transcode-manifest-digests	2026-12-20T04:32:00+0300	420e7a58c7727c38f860cbe6f20e97a029d63ac6b0a2c4f6d43484a0bf967094		
+gorav-named-type-lines	1ns	packets/dia-20261220-0435/gorav-named-type-lines	2026-12-20T04:35:00+0300	ce141a732cd90425031c1b90218916fde00f8b0dd3c5eda0beb33c2a216fe90f		
+gorav-return-shape	1ns	packets/dia-20261220-0435/gorav-return-shape	2026-12-20T04:35:00+0300	fefd8c3cbea7a4cd416c1df1a1f298a88796398daaa64553084668e33267aead		
+middots-short-ref	in2	packets/dia-20261220-0435/middots-short-ref	2026-12-20T04:35:00+0300	97c1c2b3ed08bd8f44aaa423115be75ac76049ff9586df37f036e8bf4ab75084		

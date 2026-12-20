@@ -325,3 +325,5 @@ middots-two-digests placed at 35f83f5f: in every row of FILES.tsv, both content_
 middots-mail-probe-endpoints placed at ea10fb43: the mail-flows probe takes its three endpoints from the environment with named defaults and prints ALL FLOWS PASS only when the failure count is zero; ALL_CHECKS_PASS n=5. Executable acceptance is run by in2; a read-only review does not accept this card.
 middots-join-refusal-live placed at ea10fb43: /join refuses a code that is not four characters with HTTP 400, reason code-length, and the route that reaches it is the POST /join branch of the worker; ALL_CHECKS_PASS n=5. Executable acceptance is run by in2; a read-only review does not accept this card.
 middots-job-lock-routes placed at ea10fb43: the transcribe job lock serves exactly five named routes: acquire, release, rec-get, rec-put, rec-del; ALL_CHECKS_PASS n=5. Executable acceptance is run by in2; a read-only review does not accept this card.
+
+middots-short-ref placed at 4483a36d: the `short:` field MAIN-SHA.txt prints is the prefix of the capture ref printed beside it; ALL_CHECKS_PASS n=2.

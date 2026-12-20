@@ -12372,3 +12372,16 @@ packets/dia-20261220-0430/middots-mail-probe-endpoints/run.sh	goreda/bridge@ea10
 packets/dia-20261220-0430/transcode-manifest-digests/files/check-two-digests.py	goreda/bridge@a4f5e20edf70a67ae95f57cf8230d2df380a6ac6	transcode-manifest-digests	2026-12-20T04:32:21+03:00		
 packets/dia-20261220-0430/transcode-manifest-digests/files/write-manifest.py	goreda/bridge@a4f5e20edf70a67ae95f57cf8230d2df380a6ac6	transcode-manifest-digests	2026-12-20T04:32:21+03:00		
 packets/dia-20261220-0430/transcode-manifest-digests/run.sh	goreda/bridge@a4f5e20edf70a67ae95f57cf8230d2df380a6ac6	transcode-manifest-digests	2026-12-20T04:32:21+03:00		
+packets/dia-20261220-0435/ROWS.md	goreda/bridge@4483a36d4b7397e827c4c44ccdf3039e3b70b30f	ROWS.md	2026-12-20T04:35:04+03:00		
+packets/dia-20261220-0435/gorav-named-type-lines/MANIFEST.tsv	goreda/bridge@4483a36d4b7397e827c4c44ccdf3039e3b70b30f	gorav-named-type-lines	2026-12-20T04:35:04+03:00		
+packets/dia-20261220-0435/gorav-named-type-lines/SPEC.md	goreda/bridge@4483a36d4b7397e827c4c44ccdf3039e3b70b30f	gorav-named-type-lines	2026-12-20T04:35:04+03:00		
+packets/dia-20261220-0435/gorav-named-type-lines/files/check-named-type-lines.py	goreda/bridge@4483a36d4b7397e827c4c44ccdf3039e3b70b30f	gorav-named-type-lines	2026-12-20T04:35:04+03:00		
+packets/dia-20261220-0435/gorav-named-type-lines/run.sh	goreda/bridge@4483a36d4b7397e827c4c44ccdf3039e3b70b30f	gorav-named-type-lines	2026-12-20T04:35:04+03:00		
+packets/dia-20261220-0435/gorav-return-shape/MANIFEST.tsv	goreda/bridge@4483a36d4b7397e827c4c44ccdf3039e3b70b30f	gorav-return-shape	2026-12-20T04:35:04+03:00		
+packets/dia-20261220-0435/gorav-return-shape/SPEC.md	goreda/bridge@4483a36d4b7397e827c4c44ccdf3039e3b70b30f	gorav-return-shape	2026-12-20T04:35:04+03:00		
+packets/dia-20261220-0435/gorav-return-shape/files/check-return-shape.py	goreda/bridge@4483a36d4b7397e827c4c44ccdf3039e3b70b30f	gorav-return-shape	2026-12-20T04:35:04+03:00		
+packets/dia-20261220-0435/gorav-return-shape/run.sh	goreda/bridge@4483a36d4b7397e827c4c44ccdf3039e3b70b30f	gorav-return-shape	2026-12-20T04:35:04+03:00		
+packets/dia-20261220-0435/middots-short-ref/MANIFEST.tsv	goreda/bridge@4483a36d4b7397e827c4c44ccdf3039e3b70b30f	middots-short-ref	2026-12-20T04:35:04+03:00		
+packets/dia-20261220-0435/middots-short-ref/SPEC.md	goreda/bridge@4483a36d4b7397e827c4c44ccdf3039e3b70b30f	middots-short-ref	2026-12-20T04:35:04+03:00		
+packets/dia-20261220-0435/middots-short-ref/files/check-short-ref.py	goreda/bridge@4483a36d4b7397e827c4c44ccdf3039e3b70b30f	middots-short-ref	2026-12-20T04:35:04+03:00		
+packets/dia-20261220-0435/middots-short-ref/run.sh	goreda/bridge@4483a36d4b7397e827c4c44ccdf3039e3b70b30f	middots-short-ref	2026-12-20T04:35:04+03:00		
