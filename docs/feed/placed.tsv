@@ -146,3 +146,15 @@ middots-eight-files	in2	packets/dia-20261220-0525/middots-eight-files	2026-12-20
 middots-export-unique	in2	packets/dia-20261220-0525/middots-export-unique	2026-12-20T05:25:00+0300	f6cb865b4e8736613f17e54f755bd1eeffbf5370e7a56857e15a47113e69f583		
 middots-ref-binding	in2	packets/dia-20261220-0525/middots-ref-binding	2026-12-20T05:25:00+0300	e1bbff371536069844fe372b7df007e6c905691172a8070f9acd03a906aa1fba		
 middots-test-coverage	in2	packets/dia-20261220-0525/middots-test-coverage	2026-12-20T05:25:00+0300	e6b99e9d0163ae7772ee75b729f0151ad1b7af69d9cb8878f9fe5d0c90abfd9e		
+gorav-manifest-bytes	1ns	packets/dia-20261220-0655/gorav-manifest-bytes	2026-12-20T06:55:00+0300	9dc05070ab5579d08d481991635ac774ae271795371cd69931bb79b1d7636a69		
+gorav-decl-unique	1ns	packets/dia-20261220-0655/gorav-decl-unique	2026-12-20T06:55:00+0300	3192f9d7d23db26d489e52cef4fb8ecd993facb1f25bacc2bd8a66c5735d9d52		
+gorav-platform-imports	1ns	packets/dia-20261220-0655/gorav-platform-imports	2026-12-20T06:55:00+0300	47e2a8d64cc69ea732ed36da9a83a570f90cefe0b521fb6e296bd5edf3366da6		
+gorav-import-edges	1ns	packets/dia-20261220-0655/gorav-import-edges	2026-12-20T06:55:00+0300	58683b676a7db863c289ae7e4158bb68005430cbb24312dd532b0bfe214c75a9		
+gorav-file-shape	1ns	packets/dia-20261220-0655/gorav-file-shape	2026-12-20T06:55:00+0300	bfbb231da0c2c879549f4de2da727f6c131ea05c2d94712fe688f96fbf979c72		
+middots-cache-token	in2	packets/dia-20261220-0655/middots-cache-token	2026-12-20T06:55:00+0300	8b790aeab1553861edb4e3906229a0d40679b000c47854e7f6e9334c32deab0d		
+middots-import-resolution	in2	packets/dia-20261220-0655/middots-import-resolution	2026-12-20T06:55:00+0300	9c137625ad8c724a0a193476d0643bc303a13034e7b5ef700aae460d14143fa6		
+delivery-manifest-selfcheck	1ns	packets/dia-20261220-0655/delivery-manifest-selfcheck	2026-12-20T06:55:00+0300	dc52d6e04d30dc9c15137ff6dd92219767b01f0c8393ed025dfa2dc650581399		
+gor-provider-recipe-order	1ns	packets/dia-20261220-0700/gor-provider-recipe-order	2026-12-20T07:00:00+0300	45f16a02e9a9fdf2978985c630c196d2053ad21a26f0daa3e892c16bba001fc8		
+gor-whisper-pin	1ns	packets/dia-20261220-0700/gor-whisper-pin	2026-12-20T07:00:00+0300	0b0a54d4f98aefe5e6648e180124577920e09ac4b8d3adbec7eeca4be2498a57		
+gor-installed-version-record	1ns	packets/dia-20261220-0700/gor-installed-version-record	2026-12-20T07:00:00+0300	9983eee2ebeb06d3c61afddfd8c1d068e0c5124b51018cfdb03b44e1ed9c4fed		
+gor-import-gate-scope	1ns	packets/dia-20261220-0705/gor-import-gate-scope	2026-12-20T07:05:00+0300	aeb6f3d33ad14d5c05b6481be43d2a13cd4307562de39b668b1c159701664a7c		
