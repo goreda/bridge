@@ -212,9 +212,15 @@ prop-playback-state-unread	1ns	packets/dia-20261220-1727/prop-playback-state-unr
 recovery-store-bounded	in2	packets/dia-20261220-1727/recovery-store-bounded	2026-12-20T17:27:00+0300	0fad0a0c7ae1e3dc55d52a8d7ff3f0b9f45b059764196cf5a5780c6180125790		
 sub-ass-override-unwired	1ns	packets/dia-20261220-1727/sub-ass-override-unwired	2026-12-20T17:27:00+0300	1f05b138dcebf86f2b9e6d10ebf643fecb5fcbe9dff0757b8ab5ac95bbcaffc5		
 unsent-store-has-no-cap	in2	packets/dia-20261220-1727/unsent-store-has-no-cap	2026-12-20T17:27:00+0300	65fae07a20a1664ceda996020661a1e37eb63306393b94ccb7dfe7a484c57e9a		
-drop-discards-a-rejected-font	in2	packets/dia-20261220-1814/drop-discards-a-rejected-font	2026-12-20T18:14:00+0300	cffbaef1a47836bfa4ead78bcfc005db20e6328aac047e4028203a9c234c3fb2		
-fence-refusal-aborts	1ns	packets/dia-20261220-1814/fence-refusal-aborts	2026-12-20T18:14:00+0300	b99944a4c1aa4f19c7512488a8b200dd6cb18d1df6c9408f63e6695bbfaf673f		
-hls-state-stays-failed	1ns	packets/dia-20261220-1814/hls-state-stays-failed	2026-12-20T18:14:00+0300	1c39897d92c2e5dd9575c485c542e08ee25b7ec800fd9e61deb9e2fa855a6c37		
-none-means-two-things	1ns	packets/dia-20261220-1814/none-means-two-things	2026-12-20T18:14:00+0300	95d053f0e5d7526767436372e21f6801b0e851a8c1b8cccd74614add04dbac05		
-parent-message-path-cannot-run	in2	packets/dia-20261220-1814/parent-message-path-cannot-run	2026-12-20T18:14:00+0300	1e7ec56893db4096d027fbd68e2ae869dccd7f82c99b158e28ce2d3e95cab196		
-wipe-loop-aborts-on-throw	in2	packets/dia-20261220-1814/wipe-loop-aborts-on-throw	2026-12-20T18:14:00+0300	5059168157b56ea02c5dd251edc55ae3367b38ec5094f7eeff3463bfdd05f4a4		
+drop-discards-a-rejected-font	in2	packets/dia-20261220-1814/drop-discards-a-rejected-font	2026-12-20T18:14:00+0300	f18a85fbdb4947a7a563f4f63b3dd9f79834dd4cfb95f0cee1483bd63737be00		cffbaef1a47836bfa4ead78bcfc005db20e6328aac047e4028203a9c234c3fb2
+fence-refusal-aborts	1ns	packets/dia-20261220-1814/fence-refusal-aborts	2026-12-20T18:14:00+0300	4fae2359076662af1a07f280bdec6cdd2b0f790de0a4231bfcd7679f5943d91e		b99944a4c1aa4f19c7512488a8b200dd6cb18d1df6c9408f63e6695bbfaf673f
+hls-state-stays-failed	1ns	packets/dia-20261220-1814/hls-state-stays-failed	2026-12-20T18:14:00+0300	9977341b61370512925c5359511fef61bbf1fe3bbb0f15db849549272b63977a		1c39897d92c2e5dd9575c485c542e08ee25b7ec800fd9e61deb9e2fa855a6c37
+none-means-two-things	1ns	packets/dia-20261220-1814/none-means-two-things	2026-12-20T18:14:00+0300	0158c0d32e4cb67989bb34bb021c25000edddd48f6dd766bc6f67f2f489cd99a		95d053f0e5d7526767436372e21f6801b0e851a8c1b8cccd74614add04dbac05
+parent-message-path-cannot-run	in2	packets/dia-20261220-1814/parent-message-path-cannot-run	2026-12-20T18:14:00+0300	890a5f739e46876db2ad24fad5e3b7176960a6fc272d0db2dcc8ad0079a2d0b1		1e7ec56893db4096d027fbd68e2ae869dccd7f82c99b158e28ce2d3e95cab196
+wipe-loop-aborts-on-throw	in2	packets/dia-20261220-1814/wipe-loop-aborts-on-throw	2026-12-20T18:14:00+0300	59f1227a7f104ddc30af8419b864f6ea41643e63ea7c0c00acd8a83a3e4ac007		5059168157b56ea02c5dd251edc55ae3367b38ec5094f7eeff3463bfdd05f4a4
+custody-read-fails-as-nothing-held	in2	packets/dia-20261220-1824/custody-read-fails-as-nothing-held	2026-12-20T18:24:00+0300	a677077b09c659b74eb3481335a36a1c56cf7b1f5b52a2c07b9683574ab76051		
+hls-vod-cleanup-swallowed	1ns	packets/dia-20261220-1824/hls-vod-cleanup-swallowed	2026-12-20T18:24:00+0300	dbc673b07ec7186195d318164c820da2fc58781c585f884483d4d35aad6d2b78		
+lease-close-ignores-cancellation	1ns	packets/dia-20261220-1824/lease-close-ignores-cancellation	2026-12-20T18:24:00+0300	8f1889c825e2efa5eca20bbaddf2b0de3f1f9569d0ceda1180c39efa41fe12da		
+mail-action-loses-the-server-answer	in2	packets/dia-20261220-1824/mail-action-loses-the-server-answer	2026-12-20T18:24:00+0300	6ff18893d858f69769008f2e14096d3ef1c50f9a7928bdd7b990e4448ac0cab1		
+mailing-default-switches-on-storage-failure	in2	packets/dia-20261220-1824/mailing-default-switches-on-storage-failure	2026-12-20T18:24:00+0300	1039db6177b4c15ec4b62cb65f1bce9fd1d504bf109c7a65b82482fdd73081d4		
+shader-bake-returns-its-input	1ns	packets/dia-20261220-1824/shader-bake-returns-its-input	2026-12-20T18:24:00+0300	4dd9b6d7035c5e6a34e89eb96f304575f8386c483c8c9011726ec18e0dc29ae3		
