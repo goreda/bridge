@@ -11,7 +11,7 @@ The card **RETURNED**. It does not close as "no return", and the earlier plan to
 ## The return
 
 - Sent 2026-12-19 17:23:43 (+03), three minutes after the card was placed.
-- Message `peermsg-5MEJT8DF5ZQ4CXKZ2M03682T1N`, service `agent_peer`, in group channel
+- Message (private peer message, 2026-12-19), service `agent_peer`, in group channel
   `groupchat-01M5QDAFEV9X7PTPY7QWN25EB1`.
 - Carries an 18-row comparison TSV, 3,421 B, whose sha256 the i2i side verified as unchanged, and the i2i side
   told the lab not to send it again.
@@ -50,6 +50,6 @@ The return is marked private by the 1ns side and there is no public post of it. 
 paragraph above says what the message holds, not what the desk publishes. The desk holds no scope that would let it
 move that material to a public audience, and it does not invent one.
 
-What the record therefore is: the return arrived at 17:23:43 as `peermsg-5MEJT8DF5ZQ4CXKZ2M03682T1N`, with an
+What the record therefore is: the return arrived at 17:23:43 as (private peer message, 2026-12-19), with an
 18-row TSV, and the measurement is unchanged. The bytes stay where they were sent. Anyone who needs them asks i2i
 for that message id rather than expecting a copy here.

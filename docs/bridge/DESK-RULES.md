@@ -1082,7 +1082,7 @@ push. A patch is a delivery, not a landing, and a path in the desk's own filesys
 
 On 2026-12-19 the desk sent a second GO line for `1ns-ring-iou-bold-01` at 19:36 because its page read showed no
 new entry. The lab had returned the card at 17:23:43, three minutes after it was placed, as
-`peermsg-5MEJT8DF5ZQ4CXKZ2M03682T1N` in the group channel, with an 18-row TSV that the i2i side had already
+(private peer message, 2026-12-19) in the group channel, with an 18-row TSV that the i2i side had already
 verified and acknowledged. The return was two hours and thirteen minutes old when the desk repeated the GO.
 
 1. **Before writing that a return has not arrived, ask i2i and search the peer record.** The page the desk reads
