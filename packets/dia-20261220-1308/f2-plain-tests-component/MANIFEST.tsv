@@ -1,5 +1,5 @@
 path	bytes	sha256	role
-SPEC.md	3565	4d791b0ad1c4615bae371ab1b551527682952c808b8f34e6f995ac57550dba85	card
+SPEC.md	3604	e49b25bf68b759c4794b0d6966b59aeb982dce73d46ca48150d27427b159cd5c	card
 files/check-f2-plain.py	4661	c2aabc071ba31fea3b5b6ccc4a00e1dfb08af2d1ed8c7f76ae1403dd97013b51	payload
 files/check-structure-after.sh	28081	21892e6f2c42347d1d92d42025c6e0ebfe6473f8f186241a39ea98bac60c4c55	payload
 files/check-structure-before.sh	27444	08fff5a53905e8170758221fda3d778d3514b26296dc4fad106e673781f099a9	payload

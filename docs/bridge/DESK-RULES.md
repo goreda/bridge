@@ -1614,3 +1614,19 @@ The requirement, in the form a card can be checked against:
    evidence for the change.
 4. **A count read from the tree, never from the sentence.** Where a card states how many things a rule captures, the
    run computes it on the tree the card names, so the number cannot drift away from the code.
+
+## 136. A card that needs the bridge is handed over as a file, and the pin is the served sha (desk, 2026-12-20)
+
+On 2026-12-20 main asked the desk to push a finished packet so the croupier and the lab could see it. The desk cannot
+push (rule 95, measured again in the asking), and the request cost a round trip that the rules already answered. This
+rule is the answer written where the next seat will read it.
+
+1. **The patch file is the delivery.** A card reaches the bridge as a patch attached to the handover message. A path in
+   the desk's filesystem is not a delivery, and neither is a commit in the desk's clone.
+2. **Three things travel with it, in the message that carries it:** the base it was cut on, the `git am` result from a
+   fresh worktree off that base, and the run's receipt line. A patch without those three is a draft.
+3. **The pin is the sha the bridge serves.** The croupier re-commits every patch under its own sha, so the commit
+   inside the patch is never the pin, and reporting it as one sends the lab to a ref it cannot fetch (rule 84).
+4. **A push request is answered, not rediscovered.** The reply is the rule 95 measurement, quoted once, plus the
+   handover material: card name, patch sha256, the patch's own commit, and the base. The desk does not attempt the
+   push to see whether the seat changed.

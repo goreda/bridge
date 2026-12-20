@@ -37,12 +37,14 @@ Every one of those numbers is computed in the run, from the tree, not carried in
 
 ## What the 0 means
 
-Nothing is exempted by the wide half today, and that is the state to watch rather than a quiet one. The first
-Swift file anyone adds under either directory is exempt from the F2 `Test` finding from the moment it lands, and
-because no finding was ever raised there, nothing will notice the exemption firing: the file is the first case and
-the exemption is silent by construction. The exemption is bound to the `Test` token alone (`hit.group(1) ==
-'Test'`), so `Stub`, `Temp`, `New`, `Old`, `V4` and `R` still fire under those directories - the width that is
-unexercised is the Test half, not the whole rule.
+Nothing is exempted by the wide half today. The first Swift file anyone adds under either directory is the first
+case, and an exemption that fires for the first time is silent by construction: no finding was ever raised there, so
+there will be nothing to notice when it fires.
+
+The exemption lives in the F2 block, not in S2: the line is `hit.group(1) == 'Test'` inside the F2 check, and a review
+that calls this an S2 exemption is reading the wrong rule. It is bound to the `Test` token alone, so `Stub`, `Temp`,
+`New`, `Old`, `V4` and `R` still fire under those directories - the width that is unexercised is the Test half, not the
+whole rule.
 
 ## Scope, stated
 
