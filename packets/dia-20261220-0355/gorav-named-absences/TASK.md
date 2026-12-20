@@ -23,6 +23,29 @@ its result. Five cases, `ALL_CHECKS_PASS n=5`.
 What remains UNKNOWN, and the card prints it: the snapshot wrapper itself was not run independently here. What is
 measured is the snapshot tree against the two identifiers, by literal text search.
 
+## Revision 3
+
+1ns's r2 review left four open gaps and one error of ours. The error: this card quoted a control count that the wrapper does not run. The number is now stated once,
+and it is the number `run.sh` prints.
+
+The four gaps are closed:
+
+1. The checker binds the named full ref field (`gorav main at capture:`) and the expected revision, not just
+   any 40-hex string. Two named fields must agree with each other and with the revision this card is cut at.
+   Two arms prove it: a copy whose two fields agree on another full sha is refused by name, and a copy whose
+   fields disagree is refused before either is believed.
+2. `FILES.tsv` is mandatory. Its absence is a scope failure, not an optional extra, and an arm proves the
+   refusal.
+3. Traversal errors are visible. A directory that cannot be read fails the scope by name instead of passing
+   as if it had been searched, and an arm makes a real directory unreadable to prove it.
+4. `run.sh` verifies the whole fixture copy setup independently of the counts and of the red output: the
+   copy's path list must equal the snapshot's, path for path. A second arm removes files from a copy and
+   proves that check can fail, so the copy check is not decoration.
+
+What remains UNKNOWN, and the card prints it: the snapshot wrapper itself was not run independently here.
+What is measured is the snapshot tree against the two identifiers, by literal text search at the named
+revision. Five cases, `ALL_CHECKS_PASS n=5`.
+
 ## The gap
 
 `MAIN-SHA.txt` states, as measured fact, that `commitFrameOutcome` and `LookDecodeRefusal` are absent
@@ -35,7 +58,9 @@ has it, and nothing re-checks the sentence.
 - Green: `python3 files/check-named-absences.py <snapshot>` -> `ABSENT_OK 2/2`, exit 0.
 - Red: `public func commitFrameOutcome()` appended to `Sources/GorAVCore/Boundary.swift` in a copy ->
   `present commitFrameOutcome in Sources/GorAVCore/Boundary.swift` and `ABSENT_FAIL 1/2`, exit 1.
-- `run.sh` prints `ALL_CHECKS_PASS n=2`.
+- Scope: a copy naming another revision, a copy whose two ref fields disagree, a copy without `FILES.tsv`
+  and a copy with an unreadable directory each fail with exit 2 and their own reason line.
+- `run.sh` prints `ALL_CHECKS_PASS n=5`, and no other control count appears in this card.
 - `files/ABSENCES.tsv` carries the identifier list and, beside each, why it matters; the card does not
   invent identifiers beyond what `MAIN-SHA.txt` already claims.
 

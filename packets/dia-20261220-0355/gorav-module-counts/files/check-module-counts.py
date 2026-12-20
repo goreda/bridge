@@ -1,53 +1,62 @@
 import csv, os, re, sys
 
 root = sys.argv[1] if len(sys.argv) > 1 else "."
+
+def die(code, line):
+    print(line)
+    sys.exit(code)
+
 main_sha = os.path.join(root, "MAIN-SHA.txt")
 if not os.path.isfile(main_sha):
-    print("SCOPE FAIL: MAIN-SHA.txt is missing, so the counts it claims cannot be read")
-    sys.exit(2)
+    die(2, "SCOPE FAIL: MAIN-SHA.txt is missing, so the counts it claims cannot be read")
 txt = open(main_sha, encoding="utf-8", errors="replace").read()
 
-# the per-module claims, and the one total the card requires
-claims = [(m.group(1), int(m.group(2))) for m in re.finditer(r"Sources/(\w+)\s+(\d+) files", txt)]
+claims = [(m.group(1), int(m.group(2))) for m in re.finditer(r"^\s*Sources/(\w+)\s+(\d+) files", txt, re.M)]
 if not claims:
-    print("SCOPE FAIL: no per-module counts found in MAIN-SHA.txt")
-    sys.exit(2)
+    die(2, "SCOPE FAIL: no per-module counts found in MAIN-SHA.txt")
 mods = [c[0] for c in claims]
 if len(set(mods)) != len(mods):
     dup = sorted({m for m in mods if mods.count(m) > 1})
-    print("SCOPE FAIL: MAIN-SHA.txt counts a module twice: %s" % ", ".join(dup))
-    sys.exit(2)
+    die(2, "SCOPE FAIL: MAIN-SHA.txt counts a module twice: %s" % ", ".join(dup))
 totals = re.findall(r"(\d+) files in total", txt)
 if len(totals) != 1:
-    print("SCOPE FAIL: MAIN-SHA.txt states %d totals, and this card requires exactly one" % len(totals))
-    sys.exit(2)
+    die(2, "SCOPE FAIL: MAIN-SHA.txt states %d totals, and this card requires exactly one" % len(totals))
 want_total = int(totals[0])
 print("SCOPE %d module lines, no repeats, one total claim (%d)" % (len(claims), want_total))
 
-# the inventory, measured independently of MAIN-SHA.txt
+# FILES.tsv is required, and the comparison is a set of paths, not a count
+fts = os.path.join(root, "FILES.tsv")
+if not os.path.isfile(fts):
+    die(2, "SCOPE FAIL: FILES.tsv is missing, so the expected inventory is unknown and the scope cannot be proven")
+listed = {r["path"] for r in csv.DictReader(open(fts, encoding="utf-8"), delimiter="\t")
+          if r.get("path", "").startswith("Sources/")}
+
 src = os.path.join(root, "Sources")
 if not os.path.isdir(src):
-    print("SCOPE FAIL: Sources/ is missing")
-    sys.exit(2)
-all_files = [os.path.join(d, f) for d, _, fs in os.walk(src) for f in fs]
+    die(2, "SCOPE FAIL: Sources/ is missing")
+walk_errors = []
+all_files = []
+for d, _, fs in os.walk(src, onerror=lambda e: walk_errors.append(e)):
+    for f in fs:
+        all_files.append(os.path.join(d, f))
+if walk_errors:
+    die(2, "SCOPE FAIL: %d directory/directories could not be read, first %s"
+           % (len(walk_errors), getattr(walk_errors[0], "filename", "?")))
 if not all_files:
-    print("SCOPE FAIL: Sources/ holds no file, so every count would be vacuous")
-    sys.exit(2)
-fts = os.path.join(root, "FILES.tsv")
-if os.path.isfile(fts):
-    listed = sum(1 for r in csv.DictReader(open(fts, encoding="utf-8"), delimiter="\t")
-                 if r.get("path", "").startswith("Sources/"))
-    if listed != len(all_files):
-        print("SCOPE FAIL: FILES.tsv lists %d Sources paths, the disk holds %d" % (listed, len(all_files)))
-        sys.exit(2)
-    print("SCOPE FILES.tsv agrees with the disk on %d Sources paths" % listed)
+    die(2, "SCOPE FAIL: Sources/ holds no file, so every count would be vacuous")
+
+on_disk = {os.path.relpath(p, root) for p in all_files}
+if listed != on_disk:
+    missing = sorted(listed - on_disk)
+    extra = sorted(on_disk - listed)
+    die(2, "SCOPE FAIL: FILES.tsv and the disk disagree on Sources: %d missing (first %s), %d extra (first %s)"
+           % (len(missing), missing[0] if missing else "-", len(extra), extra[0] if extra else "-"))
+print("SCOPE FILES.tsv equals the disk as a path set, %d Sources paths" % len(on_disk))
 
 ok = bad = 0
-total = 0
 for mod, want in sorted(claims):
     d = os.path.join(src, mod)
     got = sum(len(fs) for _, _, fs in os.walk(d)) if os.path.isdir(d) else 0
-    total += got
     if got == want:
         ok += 1
         print("OK %s %d" % (mod, got))
@@ -55,6 +64,8 @@ for mod, want in sorted(claims):
         print("count mismatch %s %d != %d" % (mod, got, want))
         bad += 1
 
+# the total comes from the inventory on disk, not from the module list
+total = len(on_disk)
 if total != want_total:
     print("total mismatch %d != %d" % (total, want_total))
     bad += 1

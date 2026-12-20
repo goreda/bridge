@@ -23,6 +23,24 @@ consistent with the added file, so it exercises the claimed breakdown rather tha
 What remains UNKNOWN, and the card prints it: the snapshot wrapper itself was not run independently here. What is
 measured is the tree against the five module counts and the one total.
 
+## Revision 3
+
+1ns's r2 review left three open gaps and one error of ours. The error: this card quoted a control count that the wrapper does not run. The number is now stated once,
+and it is the number `run.sh` prints.
+
+The three gaps are closed:
+
+1. `FILES.tsv` is mandatory. Its absence is a scope failure, and an arm proves the refusal.
+2. The comparison is a path set, not a count: missing and extra paths are named one by one. An arm swaps one
+   real path for a path that is not on disk, so the count is unchanged and only a set comparison can see it.
+3. The total comes from the inventory on disk, not from the declared module list. An arm adds a file outside
+   every module, which leaves all five module counts right; a total read from the module list would pass, and
+   this one reports `total mismatch 150 != 149`.
+
+What remains UNKNOWN, and the card prints it: the snapshot wrapper itself was not run independently here.
+What is measured is the tree against the five module counts and the one total. Five cases,
+`ALL_CHECKS_PASS n=5`.
+
 ## The gap
 
 `snapshots/main-bytes/gorav-4b651d8d-modules/MAIN-SHA.txt` names five modules with counts
@@ -35,7 +53,9 @@ breakdown wrong, and the breakdown is what a cutter reads to decide which module
 - Green: `python3 files/check-module-counts.py <snapshot>` -> `COUNTS_OK 5/5 modules, 149 files total`, exit 0.
 - Red: one empty `.swift` added to `Sources/GorAVCore` in a copy -> `count mismatch GorAVCore 23 != 22`
   and `total mismatch 150 != 149`, exit 1.
-- `run.sh` prints `ALL_CHECKS_PASS n=2`.
+- Scope: a copy without `FILES.tsv`, a copy whose manifest swaps a path at an unchanged count, and a copy
+  with one file added outside every module each fail with their own reason line.
+- `run.sh` prints `ALL_CHECKS_PASS n=5`, and no other control count appears in this card.
 
 ## Accept
 
