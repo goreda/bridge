@@ -1,0 +1,733 @@
+#!/usr/bin/env python3
+"""swift-check driver: typecheck a Swift tree on Linux, target by target.
+
+The tree's own SwiftPM manifests decide what a module is. Each target is built
+with `swiftc -emit-module` against stubs/ and against the modules already built,
+in dependency order, so a file is typechecked with the same neighbours it has on
+the Mac. Nothing is linked and nothing is run.
+
+What this proves: every declaration the tree uses is declared somewhere the
+compiler can see it, with the types the call sites demand. What it does not
+prove: that Apple's frameworks behave as stubs/ declares, that the app links, or
+that `#if os(macOS)` branches compile - those are not compiled on Linux.
+
+Output carries counts, never a product file name, unless --names is passed.
+"""
+import argparse
+import concurrent.futures
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+GAP_MODULE = re.compile(r"no such module '([^']+)'")
+GAP_SYMBOL = re.compile(r"cannot find '([^']+)' in scope")
+GAP_TYPE = re.compile(r"cannot find type '([^']+)' in scope")
+GAP_MEMBER = re.compile(r"has no member '([^']+)'")
+GAP_NOTMEMBER = re.compile(r"'([^']+)' is not a member type of (?:class|struct|enum|protocol) '([^']+)'")
+DIAG = re.compile(r"^(.*?):(\d+):(\d+): (error|warning|note): (.*)$")
+
+
+import time as _time
+_START = _time.time()
+
+
+def run(cmd, cwd=None):
+    p = subprocess.run(cmd, cwd=cwd, stdout=subprocess.PIPE,
+                       stderr=subprocess.STDOUT, text=True)
+    return p.returncode, p.stdout
+
+
+class Diag:
+    __slots__ = ("file", "line", "col", "kind", "text")
+
+    def __init__(self, file, line, col, kind, text):
+        self.file, self.line, self.col, self.kind, self.text = file, int(line), int(col), kind, text
+
+    @property
+    def gap(self):
+        t = self.text
+        return bool(GAP_MODULE.search(t) or GAP_SYMBOL.search(t) or GAP_TYPE.search(t)
+                    or GAP_MEMBER.search(t) or GAP_NOTMEMBER.search(t))
+
+    def gap_class(self):
+        t = self.text
+        m = GAP_MODULE.search(t)
+        if m:
+            return "module:" + m.group(1)
+        for rx in (GAP_TYPE, GAP_SYMBOL):
+            m = rx.search(t)
+            if m:
+                return "name:" + m.group(1)
+        m = GAP_MEMBER.search(t)
+        if m:
+            return "member:" + m.group(1)
+        m = GAP_NOTMEMBER.search(t)
+        if m:
+            return "member:" + m.group(1)
+        return "other-gap"
+
+
+def parse_diags(out):
+    diags = []
+    for raw in out.splitlines():
+        m = DIAG.match(raw)
+        if m:
+            diags.append(Diag(m.group(1), m.group(2), m.group(3), m.group(4), m.group(5)))
+    return diags
+
+
+class Target:
+    package_name = ""
+    loose = False
+
+    def __init__(self, name, package, path, ttype, sources, deps, modulemap=None):
+        self.name = name
+        self.package = package
+        self.path = path
+        self.type = ttype
+        self.sources = sources
+        self.deps = deps
+        self.modulemap = modulemap
+        self.diags = []
+        self.status = "pending"
+        self.blocked = None
+
+
+class Rig:
+    def __init__(self, args):
+        self.args = args
+        self.root = Path(args.root).resolve()
+        self.swift_home = Path(args.swift_home)
+        self.swiftc = self.swift_home / "usr/bin/swiftc"
+        self.swift = self.swift_home / "usr/bin/swift"
+        self.here = Path(__file__).resolve().parent
+        self.stubs = self.here / "stubs"
+        self.build = Path(args.build_dir or (self.here / ".build-check"))
+        self.stubmod = self.build / "stub-modules"
+        self.modules = self.build / "modules"
+        self.pkg_modules = {}
+        self.manifest = []
+        self.manifest_set = set()
+        self.packages = {}
+        self.targets = {}
+        self.by_file = defaultdict(list)
+        self.excluded_files = set()
+        self.skipped_packages = []
+        self.stub_failures = []
+        self.stub_unbuilt = []
+        self._ffinc = None
+        self.system_maps = []
+
+    # ---- manifest ---------------------------------------------------------
+    def read_manifest(self):
+        files = []
+        for line in Path(self.args.manifest).read_text(errors="replace").splitlines():
+            s = line.strip()
+            if not s or s.startswith("#"):
+                continue
+            files.append(s)
+        self.manifest = files
+        self.manifest_set = {self.norm(f) for f in files}
+
+    def norm(self, rel):
+        p = Path(rel)
+        if p.is_absolute():
+            try:
+                return str(p.resolve().relative_to(self.root))
+            except ValueError:
+                return str(p)
+        return os.path.normpath(rel)
+
+    # ---- packages ---------------------------------------------------------
+    def dump(self, pkg_path):
+        rc, out = run([str(self.swift), "package", "dump-package", "--package-path", str(pkg_path)])
+        if rc != 0:
+            return None
+        try:
+            return json.loads(out)
+        except Exception:
+            return None
+
+    def discover(self):
+        """Root package and its local path dependencies. A package nested inside
+        another package's target sources is not part of that build: record it and
+        leave its files out unless --all-packages asks for them."""
+        nested = []
+        for dirpath, dirnames, filenames in os.walk(self.root):
+            dirnames[:] = [d for d in dirnames if not d.startswith(".") and d != ".build"]
+            if "Package.swift" in filenames and Path(dirpath).resolve() != self.root:
+                nested.append(Path(dirpath).resolve())
+        queue, seen = [self.root], set()
+        while queue:
+            pkg = queue.pop(0).resolve()
+            if pkg in seen:
+                continue
+            seen.add(pkg)
+            data = self.dump(pkg)
+            if data is None:
+                self.skipped_packages.append(str(pkg.relative_to(self.root)))
+                continue
+            self.packages[pkg] = data
+            for dep in data.get("dependencies") or []:
+                if "fileSystem" in dep and dep["fileSystem"]:
+                    p = (pkg / dep["fileSystem"][0]["path"]).resolve()
+                    if (p / "Package.swift").is_file():
+                        queue.append(p)
+        if self.args.all_packages:
+            for pkg in nested:
+                if pkg in self.packages:
+                    continue
+                data = self.dump(pkg)
+                if data is None:
+                    self.skipped_packages.append(str(pkg.relative_to(self.root)))
+                    continue
+                self.packages[pkg] = data
+        for pkg in nested:
+            if pkg in self.packages:
+                continue
+            for f in pkg.rglob("*.swift"):
+                self.excluded_files.add(str(f.relative_to(self.root)))
+        self.build_targets()
+
+    def build_targets(self):
+        prod = {}
+        for pkg, data in self.packages.items():
+            for p in data.get("products") or []:
+                prod[(pkg, p["name"])] = list(p.get("targets") or [])
+        raw = {}
+        for pkg, data in self.packages.items():
+            for t in data.get("targets") or []:
+                base = pkg / (t.get("path") or "Sources/" + t["name"])
+                raw[(pkg, t["name"])] = (base, t, self.sources_of(base, t), t.get("dependencies") or [])
+        name_index = defaultdict(list)
+        for (pkg, name) in raw:
+            name_index[name].append(pkg)
+        for (pkg, name), (base, t, sources, deps) in raw.items():
+            resolved = []
+            for d in deps:
+                if d.get("byName"):
+                    cands = name_index.get(d["byName"][0], [])
+                    resolved.append((pkg if pkg in cands else (cands[0] if cands else pkg), d["byName"][0]))
+                elif d.get("target"):
+                    resolved.append((pkg, d["target"][0]))
+                elif d.get("product"):
+                    pname, pkgn = d["product"][0], d["product"][1]
+                    ppkg = None
+                    for p in self.packages:
+                        if (p, pname) in prod:
+                            ppkg = p
+                            break
+                    if ppkg is None:
+                        for p in self.packages:
+                            if p.name == pkgn:
+                                ppkg = p
+                    for tn in prod.get((ppkg, pname), [pname]):
+                        resolved.append((ppkg or pkg, tn))
+            tgt = Target(name, pkg, base, t.get("type"), sources, resolved,
+                         self.modulemap_of(base, t, sources))
+            tgt.package_name = self.packages[pkg].get("name") or ""
+            self.targets[(pkg, name)] = tgt
+        for key, t in list(self.targets.items()):
+            for f in t.sources:
+                self.by_file[f].append(key)
+            if t.modulemap:
+                self.system_maps.append((t.modulemap, Path(t.modulemap).parent, t.name))
+        loose = {}
+        self.manifests = set()
+        for f in self.manifest:
+            n = self.norm(f)
+            if n.endswith("Package.swift"):
+                self.manifests.add(n)
+                continue
+            if n in self.by_file or n in self.excluded_files:
+                continue
+            if not (self.root / n).is_file():
+                continue
+            loose.setdefault(str(Path(n).parent), []).append(n)
+        for d, fs in loose.items():
+            name = re.sub(r"\W", "_", d.replace("/", "_")) or "loose"
+            tgt = Target(name, self.root, self.root / d, "regular", fs, [])
+            tgt.loose = True
+            self.targets[(self.root, "__loose__" + d)] = tgt
+        for key, t in self.targets.items():
+            for f in t.sources:
+                self.by_file[f].append(key)
+
+    def sources_of(self, base, t):
+        excl = set(t.get("exclude") or [])
+        if t.get("sources"):
+            out = []
+            for entry in t["sources"]:
+                p = base / entry
+                if p.is_dir():
+                    out += sorted(p.rglob("*.swift"))
+                elif p.suffix == ".swift":
+                    out.append(p)
+        else:
+            out = sorted(p for p in base.rglob("*.swift")
+                         if not any(part in excl for part in p.relative_to(base).parts))
+        return [str(p.relative_to(self.root)) for p in out if p.is_file()]
+
+    def modulemap_of(self, base, t, sources):
+        """A C target (system library, or a regular target with no Swift) is
+        imported through its own module map; a Swift target is not."""
+        mm = base / "module.modulemap"
+        if not mm.is_file():
+            return None
+        if t.get("type") == "system":
+            return str(mm)
+        return None if sources else str(mm)
+
+    # ---- stubs ------------------------------------------------------------
+    def build_stubs(self):
+        self.stubmod.mkdir(parents=True, exist_ok=True)
+        self.modules.mkdir(parents=True, exist_ok=True)
+        todo = []
+        if self.stubs.is_dir():
+            for d in sorted(self.stubs.iterdir()):
+                if d.is_dir() and (d / (d.name + ".swift")).is_file():
+                    todo.append(d)
+        progress = True
+        while todo and progress:
+            progress = False
+            for d in list(todo):
+                out = self.stubmod / (d.name + ".swiftmodule")
+                cmd = [str(self.swiftc), "-emit-module", "-parse-as-library", "-suppress-warnings"] \
+            + (["-continue-building-after-errors"] if self.args.cont else []) + [
+                       "-module-name", d.name, "-emit-module-path", str(out),
+                       "-swift-version", "5", "-I", str(self.stubmod),
+                       str(d / (d.name + ".swift"))]
+                rc, log = run(cmd)
+                if rc == 0:
+                    todo.remove(d)
+                    progress = True
+                elif "no such module" in log:
+                    continue
+                else:
+                    self.stub_failures.append((d.name, log))
+                    todo.remove(d)
+                    progress = True
+        self.stub_unbuilt = [d.name for d in todo]
+
+    def ffmpeg_include(self):
+        """Include path for a vendored ffmpeg provider, extracted once.
+
+        The tree carries its own pinned provider tarball; the rig compiles the C
+        shim against those real headers instead of a hand-written fake. Two
+        headers are generated by configure, not shipped: avconfig.h and
+        ffversion.h. They are written here, with the values a little-endian
+        x86_64 build has.
+        """
+        if self._ffinc is not None:
+            return self._ffinc
+        self._ffinc = []
+        if self.args.ffmpeg_include:
+            self._ffinc = [Path(self.args.ffmpeg_include)]
+            return self._ffinc
+        tars = sorted(self.root.rglob("ffmpeg-*.tar.xz"))
+        if not tars:
+            return self._ffinc
+        dest = self.build / "ffmpeg"
+        src = dest / "src"
+        if not src.is_dir():
+            dest.mkdir(parents=True, exist_ok=True)
+            try:
+                import tarfile
+                with tarfile.open(tars[0]) as tf:
+                    tf.extractall(dest, filter="data")
+            except Exception as exc:
+                sys.stderr.write("swift-check: vendored ffmpeg headers not extracted: %s\n" % exc)
+                return self._ffinc
+            roots = [d for d in dest.iterdir() if d.is_dir() and d.name.startswith("ffmpeg-")]
+            if not roots:
+                return self._ffinc
+            roots[0].rename(src)
+            av = src / "libavutil"
+            if av.is_dir():
+                (av / "avconfig.h").write_text(
+                    "#ifndef AVUTIL_AVCONFIG_H\n#define AVUTIL_AVCONFIG_H\n"
+                    "#define AV_HAVE_BIGENDIAN 0\n#define AV_HAVE_FAST_UNALIGNED 1\n#endif\n")
+                (av / "ffversion.h").write_text('#define FFMPEG_VERSION "7.1"\n')
+        if src.is_dir():
+            self._ffinc = [src]
+        return self._ffinc
+
+    def stub_c_modules(self):
+        out = []
+        if self.stubs.is_dir():
+            for d in sorted(self.stubs.iterdir()):
+                if d.is_dir() and (d / "module.modulemap").is_file():
+                    out.append(d)
+        return out
+
+    # ---- build ------------------------------------------------------------
+    def module_dir(self, pkg):
+        d = self.pkg_modules.get(pkg)
+        if d is None:
+            slug = str(pkg.relative_to(self.root)).replace("/", "_") or "root"
+            d = self.modules / slug
+            d.mkdir(parents=True, exist_ok=True)
+            self.pkg_modules[pkg] = d
+        return d
+
+    def c_modulemap(self, name, mm):
+        """A module map's header path is resolved next to the map itself. A C
+        target that keeps its headers in include/ (the SwiftPM layout) needs the
+        same map with an absolute path; nothing else is changed."""
+        text = Path(mm).read_text(errors="replace")
+        base = Path(mm).parent
+        changed = False
+        out = []
+        for line in text.splitlines():
+            m = re.match(r'(\s*header\s+)"([^"]+)"(.*)$', line)
+            if m:
+                cand = [base / m.group(2), base / "include" / m.group(2)]
+                for c in cand:
+                    if c.is_file():
+                        out.append('%s"%s"%s' % (m.group(1), c, m.group(3)))
+                        changed = True
+                        break
+                else:
+                    out.append(line)
+            else:
+                out.append(line)
+        if not changed:
+            return mm
+        d = self.build / "cmaps" / re.sub(r"\W", "_", name)
+        d.mkdir(parents=True, exist_ok=True)
+        target = d / "module.modulemap"
+        text_out = "\n".join(out) + "\n"
+        if not target.is_file() or target.read_text() != text_out:
+            target.write_text(text_out)
+        return str(target)
+
+    def include_flags(self):
+        # a shared module cache left by a killed compiler blocks the next one on
+        # its lock; keep the cache inside the rig's own build directory
+        cache = self.build / "module-cache"
+        cache.mkdir(parents=True, exist_ok=True)
+        f = ["-module-cache-path", str(cache), "-I", str(self.stubmod)]
+        for d in self.pkg_modules.values():
+            f += ["-I", str(d)]
+        for d in self.stub_c_modules():
+            f += ["-Xcc", "-fmodule-map-file=%s" % (d / "module.modulemap"),
+                  "-Xcc", "-I%s" % d]
+            for inc in sorted(d.glob("include")):
+                f += ["-Xcc", "-I%s" % inc]
+        for mm, base, name in self.system_maps:
+            f += ["-Xcc", "-fmodule-map-file=%s" % self.c_modulemap(name, mm),
+                  "-Xcc", "-I%s" % base, "-Xcc", "-I%s" % (Path(base) / "include")]
+        for inc in self.ffmpeg_include():
+            f += ["-Xcc", "-I%s" % inc]
+        return f
+
+    def order(self):
+        done, order = set(), []
+        pending = dict(self.targets)
+        while pending:
+            ready = [k for k, t in pending.items()
+                     if all(d in done or d not in self.targets for d in t.deps)]
+            if not ready:
+                ready = list(pending)
+            for k in sorted(ready, key=lambda k: ("__loose__" in k[1], k[0] != self.root, k[1])):
+                order.append(k)
+                done.add(k)
+                del pending[k]
+        return order
+
+    def wanted(self, t):
+        return [f for f in t.sources if f in self.manifest_set]
+
+    def cache_path(self, t):
+        return self.module_dir(t.package) / (t.name + ".diag.json")
+
+    def stamp_key(self, t, memo=None):
+        """Identity of a target's inputs: its own sources, the modules it imports,
+        and the stub modules. Content, not mtime - a dependency rebuilt from
+        unchanged bytes must not invalidate everything above it."""
+        if memo is None:
+            memo = {}
+        if t.name in memo:
+            return memo[t.name]
+        h = hashlib.sha256()
+        h.update(t.name.encode())
+        h.update(("|".join(sorted(t.deps and [d[1] for d in t.deps]) or [])).encode())
+        for f in t.sources:
+            path = self.root / f
+            h.update(f.encode())
+            try:
+                h.update(path.read_bytes())
+            except OSError:
+                h.update(b"<absent>")
+        for dep in sorted(t.deps):
+            dt = self.targets.get(dep)
+            if dt is None:
+                continue
+            h.update(dt.name.encode())
+            m = self.module_dir(dt.package) / (dt.name + ".swiftmodule")
+            if m.is_file():
+                h.update(m.read_bytes())
+            else:
+                h.update(b"<no module>")
+        for m in sorted(self.stubmod.glob("*.swiftmodule")):
+            h.update(m.name.encode())
+            h.update(m.read_bytes())
+        key = h.hexdigest()
+        memo[t.name] = key
+        return key
+
+    def fresh(self, t):
+        cp = self.cache_path(t)
+        if not cp.is_file():
+            return False
+        try:
+            data = json.loads(cp.read_text())
+        except Exception:
+            return False
+        if data.get("sources") != t.sources:
+            return False
+        if not t.loose and not (self.module_dir(t.package) / (t.name + ".swiftmodule")).is_file():
+            return False
+        return data.get("key") == self.stamp_key(t)
+
+    def cached(self, t):
+        try:
+            data = json.loads(self.cache_path(t).read_text())
+        except Exception:
+            return None
+        return [Diag(*d) for d in data["diags"]], data["status"]
+
+    def save(self, t, diags, status, key=None):
+        self.cache_path(t).write_text(json.dumps(
+            {"status": status, "sources": t.sources,
+             "key": key if key is not None else self.stamp_key(t),
+             "diags": [[d.file, d.line, d.col, d.kind, d.text] for d in diags]}))
+
+    def needed(self):
+        """Manifest targets plus everything they depend on: a module must be built
+        even when none of its own files are in the manifest."""
+        seeds = [k for k, t in self.targets.items() if self.wanted(t)]
+        out, stack = set(), list(seeds)
+        while stack:
+            k = stack.pop()
+            if k in out:
+                continue
+            out.add(k)
+            for d in self.targets[k].deps:
+                if d in self.targets and d not in out:
+                    stack.append(d)
+        return out
+
+    def build_one(self, key):
+        t = self.targets[key]
+        if self.args.debug:
+            import time as _t
+            sys.stderr.write("swift-check[debug]: %6.1fs start %s files=%d\n"
+                             % (_t.time() - _START, t.name, len(t.sources)))
+            sys.stderr.flush()
+        if key not in self._needed:
+            return key, [], "skip"
+        bad = [d for d in t.deps if d in self.targets and self.targets[d].status not in ("ok", "error", "skip")]
+        if bad:
+            return key, [], "blocked"
+        if self.fresh(t):
+            got = self.cached(t)
+            if got:
+                return key, got[0], got[1]
+        if t.loose:
+            diags = []
+            bad = False
+            for f in t.sources:
+                cmd = [str(self.swiftc), "-typecheck", "-suppress-warnings", "-swift-version", "5"] \
+                    + self.include_flags() + [str(self.root / f)]
+                rc, log = run(cmd)
+                diags += parse_diags(log)
+                bad = bad or rc != 0
+            self.save(t, diags, "error" if bad else "ok")
+            return key, diags, "error" if bad else "ok"
+        if t.loose:
+            diags = []
+            bad = False
+            for f in t.sources:
+                cmd = [str(self.swiftc), "-typecheck", "-suppress-warnings", "-swift-version", "5"] \
+                    + self.include_flags() + [str(self.root / f)]
+                rc, log = run(cmd)
+                diags += parse_diags(log)
+                bad = bad or rc != 0
+            self.save(t, diags, "error" if bad else "ok")
+            return key, diags, "error" if bad else "ok"
+        if t.modulemap:
+            probe = self.build / ("probe-%s.swift" % re.sub(r"\W", "_", t.name))
+            probe.write_text("import %s\n" % t.name)
+            cmd = [str(self.swiftc), "-typecheck", "-suppress-warnings", "-swift-version", "5"] \
+                + self.include_flags() + [str(probe)]
+            rc, log = run(cmd)
+            diags = parse_diags(log)
+            self.save(t, diags, "ok" if rc == 0 else "error")
+            return key, diags, "ok" if rc == 0 else "error"
+        out = self.module_dir(t.package) / (t.name + ".swiftmodule")
+        cmd = [str(self.swiftc), "-emit-module", "-parse-as-library", "-suppress-warnings"] \
+            + (["-continue-building-after-errors"] if self.args.cont else []) + [
+               "-swift-version", "5", "-enable-testing",
+               "-module-name", t.name, "-emit-module-path", str(out)] + self.include_flags() \
+            + (["-package-name", t.package_name] if t.package_name else []) \
+            + [str(self.root / f) for f in t.sources]
+        rc, log = run(cmd)
+        diags = parse_diags(log)
+        self.save(t, diags, "ok" if rc == 0 else "error")
+        return key, diags, "ok" if rc == 0 else "error"
+
+    def build_all(self):
+        self._needed = self.needed()
+        placed, remaining = set(), [k for k in self.order() if k in self._needed]
+        jobs = max(1, int(self.args.jobs))
+        while remaining:
+            level = [k for k in remaining
+                     if all(d in placed or d not in self.targets for d in self.targets[k].deps)]
+            if not level:
+                level = remaining[:1]
+            level.sort(key=lambda k: ("__loose__" in k[1], k[1]))
+            with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as ex:
+                for key, diags, status in ex.map(self.build_one, level):
+                    t = self.targets[key]
+                    t.diags = diags
+                    t.status = status
+            placed.update(level)
+            remaining = [k for k in remaining if k not in placed]
+
+    # ---- report -----------------------------------------------------------
+    def report(self):
+        mn = self.manifest_set
+        files = absent = missing = errors = 0
+        gap_classes = Counter()
+        gap_files = defaultdict(set)
+        gap_symbols = defaultdict(Counter)
+        err_classes = Counter()
+        red = []
+        blocked = Counter()
+        absent_list = []
+        for key, t in self.targets.items():
+            w = [f for f in self.wanted(t) if self.norm(f) in mn]
+            if not w:
+                continue
+            files += len(w)
+            errs = [d for d in t.diags if d.kind == "error"]
+            gaps = [d for d in errs if d.gap]
+            real = [d for d in errs if not d.gap]
+            for d in gaps:
+                gap_classes[d.gap_class()] += 1
+                gap_files[d.gap_class()].add(self.norm(d.file))
+                gap_symbols[d.gap_class().split(":", 1)[0]][d.gap_class().split(":", 1)[-1]] += 1
+                red.append((self.norm(d.file), d))
+            for d in real:
+                errors += 1
+                err_classes[self.klass(d.text)] += 1
+                red.append((self.norm(d.file), d))
+            if t.status in ("error", "blocked") and not real:
+                missing += len(w)
+                blocked[t.status] += len(w)
+        for f in self.manifest:
+            n = self.norm(f)
+            if n in self.excluded_files or n in self.manifests:
+                continue
+            if n not in self.by_file:
+                absent += 1
+                absent_list.append(n)
+        out = ["swift-check: typecheck files=%d missing=%d errors=%d targets=%d absent=%d excluded=%d"
+               % (files, missing, errors, len(self.targets), absent, len(self.excluded_files & mn))]
+        for i, (cls, n) in enumerate(gap_classes.most_common(5), 1):
+            out.append("swift-check:   gap-%d class: %s (diagnostics=%d files=%d)"
+                       % (i, cls, n, len(gap_files[cls])))
+        for i, (cls, n) in enumerate(err_classes.most_common(5), 1):
+            out.append("swift-check:   error-%d class: %s (diagnostics=%d)" % (i, cls, n))
+        if self.args.gaps:
+            per_mod_files = defaultdict(set)
+            for key, t in self.targets.items():
+                w = [f for f in self.wanted(t) if self.norm(f) in mn]
+                if not w:
+                    continue
+                mods_here = {d.gap_class().split(":", 1)[1] for d in t.diags
+                             if d.kind == "error" and d.gap_class().startswith("module:")}
+                for m in mods_here:
+                    per_mod_files[m].update(self.norm(f) for f in w)
+            ranked = sorted(per_mod_files.items(), key=lambda kv: -len(kv[1]))
+            out.append("swift-check: blocked-by-module: " + " ".join(
+                "%s=%d" % (m, len(fs)) for m, fs in ranked[:15]))
+            mods = Counter()
+            for cls, n in gap_classes.items():
+                mods[cls.split(":", 1)[0]] += n
+            out.append("swift-check: gap classes: " + " ".join("%s=%d" % kv for kv in mods.most_common()))
+            for mod, syms in sorted(gap_symbols.items(), key=lambda kv: -sum(kv[1].values())):
+                top = ", ".join("%s(%d)" % kv for kv in syms.most_common(5))
+                out.append("swift-check: gap %s top: %s" % (mod, top))
+        if self.args.names:
+            seen = set()
+            for rel, d in red:
+                k = (rel, d.line, d.text)
+                if k in seen:
+                    continue
+                seen.add(k)
+                out.append("swift-check:   %s:%d:%d: %s" % (rel, d.line, d.col, d.text))
+                if len(seen) >= self.args.names:
+                    break
+        if self.args.debug:
+            for key, t in sorted(self.targets.items(), key=lambda kv: kv[0][1]):
+                w = len([f for f in self.wanted(t) if self.norm(f) in mn])
+                if w:
+                    sys.stderr.write("swift-check[debug]: target %s files=%d status=%s diags=%d\n"
+                                     % (t.name, w, t.status, len([d for d in t.diags if d.kind == "error"])))
+            for n in absent_list:
+                sys.stderr.write("swift-check[debug]: absent %s\n" % n)
+        print("\n".join(out))
+        return 0 if (missing == 0 and errors == 0 and absent == 0) else 1
+
+    @staticmethod
+    def klass(text):
+        """The error's shape, with numbers folded so counts group: type and symbol
+        names are kept (they are what the caller triages by), file names are not
+        in the message at all."""
+        t = re.sub(r"\b\d+\b", "N", text)
+        return t[:110]
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--manifest", required=True)
+    ap.add_argument("--root", default=os.getcwd())
+    ap.add_argument("--swift-home", required=True)
+    ap.add_argument("--build-dir")
+    ap.add_argument("--jobs", default="2")
+    ap.add_argument("--names", type=int, default=0,
+                    help="print up to N diagnostics with file:line (off by default: counts only)")
+    ap.add_argument("--gaps", action="store_true", help="print the gap histogram per stub class")
+    ap.add_argument("--all-packages", action="store_true",
+                    help="also typecheck packages nested inside the tree (lab fixtures)")
+    ap.add_argument("--continue", dest="cont", action="store_true",
+                    help="keep going after an error in every file of a target (slow on one CPU)")
+    ap.add_argument("--debug", action="store_true", help="per-target lines on stderr")
+    ap.add_argument("--ffmpeg-include", help="include path of an extracted ffmpeg provider")
+    ap.add_argument("--clean", action="store_true")
+    args = ap.parse_args()
+    rig = Rig(args)
+    if args.clean and rig.build.exists():
+        shutil.rmtree(rig.build)
+    rig.read_manifest()
+    rig.discover()
+    rig.build_stubs()
+    for name, log in rig.stub_failures:
+        sys.stderr.write("swift-check: stub module %s did not build:\n%s\n" % (name, log.strip()[:1500]))
+    if rig.stub_unbuilt:
+        sys.stderr.write("swift-check: stub modules waiting on a missing import: %s\n"
+                         % ", ".join(rig.stub_unbuilt))
+    rig.build_all()
+    return rig.report()
+
+
+if __name__ == "__main__":
+    sys.exit(main())

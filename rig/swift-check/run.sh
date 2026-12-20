@@ -1,26 +1,37 @@
 #!/usr/bin/env bash
 # swift-check: run a Swift tree's logic on Linux. Signatures and types are proved here; Apple's
-# behaviour is not. No product file name leaves this script's output: counts and error classes only.
+# behaviour is not. No product file name leaves this script's output unless --names is passed.
 #
-#   run.sh --manifest LIST [--mode parse|typecheck] [--asm] [--swift-home DIR]
+#   run.sh --manifest LIST [--mode parse|typecheck] [--root DIR] [--asm] [--swift-home DIR]
+#           [--names N] [--gaps] [--jobs N]
 #
 # LIST is one repo-relative path per line (blank lines and # comments ignored).
 # Modes: parse     - swiftc -parse every file; catches syntax, needs no framework stubs.
-#        typecheck - swiftc -typecheck with stubs/ on the include path; catches wrong signature,
-#                    missing import, wrong type, wrong argument order.
+#        typecheck - swiftc -emit-module per SwiftPM target, in dependency order, with stubs/
+#                    on the include path; catches wrong signature, missing import, wrong type
+#                    and wrong argument order, with each file's real neighbours.
+# --names N  print up to N diagnostics as file:line:col: text (default: counts only).
+# --gaps     print the gap histogram: which stub class is missing, and the top symbols in it.
 # --asm additionally builds x265 (assembly on) and x264 (assembly on) and prints their version lines.
 # Exit 0 clean, 1 errors, 2 usage/setup.
 set -uo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 MODE=parse; MANIFEST=""; ASM=0; ROOT="$(pwd)"; SWIFT_HOME="${SWIFT_HOME:-$HOME/.swift-check/swift-6.0.3-RELEASE-ubuntu22.04}"
-SWIFT_URL="https://download.swift.org/swift-5.9.2-release/ubuntu2204/swift-5.9.2-RELEASE/swift-6.0.3-RELEASE-ubuntu22.04.tar.gz"
+EXTRA=()
+SWIFT_URL="https://download.swift.org/swift-6.0.3-release/ubuntu2204/swift-6.0.3-RELEASE/swift-6.0.3-RELEASE-ubuntu22.04.tar.gz"
 while [ $# -gt 0 ]; do case "$1" in
   --manifest) MANIFEST="${2:?}"; shift 2;;
   --mode) MODE="${2:?}"; shift 2;;
   --asm) ASM=1; shift;;
   --root) ROOT="${2:?}"; shift 2;;
   --swift-home) SWIFT_HOME="${2:?}"; shift 2;;
-  *) echo "usage: run.sh --manifest LIST [--mode parse|typecheck] [--asm] [--swift-home DIR]" >&2; exit 2;;
+  --names) EXTRA+=(--names "${2:?}"); shift 2;;
+  --jobs) EXTRA+=(--jobs "${2:?}"); shift 2;;
+  --gaps) EXTRA+=(--gaps); shift;;
+  --all-files) EXTRA+=(--all-files); shift;;
+  --clean) EXTRA+=(--clean); shift;;
+  --debug) EXTRA+=(--debug); shift;;
+  *) echo "usage: run.sh --manifest LIST [--mode parse|typecheck] [--root DIR] [--asm] [--swift-home DIR] [--names N] [--gaps] [--jobs N]" >&2; exit 2;;
 esac; done
 [ -n "$MANIFEST" ] && [ -f "$MANIFEST" ] || { echo "swift-check: --manifest LIST is required" >&2; exit 2; }
 SWIFTC="$SWIFT_HOME/usr/bin/swiftc"
@@ -31,17 +42,18 @@ if [ ! -x "$SWIFTC" ]; then
   tar -xzf "$SWIFT_HOME.tar.gz" -C "$(dirname "$SWIFT_HOME")" || exit 2
   rm -f "$SWIFT_HOME.tar.gz"
 fi
+if [ "$MODE" = typecheck ]; then
+  command -v python3 >/dev/null 2>&1 || { echo "swift-check: typecheck needs python3 (stdlib only)" >&2; exit 2; }
+  exec python3 "$HERE/swiftcheck.py" --manifest "$MANIFEST" --root "$ROOT" \
+    --swift-home "$SWIFT_HOME" "${EXTRA[@]:-}"
+fi
 mapfile -t FILES < <(grep -vE '^[[:space:]]*(#|$)' "$MANIFEST")
 [ "${#FILES[@]}" -gt 0 ] || { echo "swift-check: manifest is empty" >&2; exit 2; }
 ERRORS=0; FAILED=0; FIRST=()
 for f in "${FILES[@]}"; do
   path="$f"; [ -f "$path" ] || path="$ROOT/$f"
   [ -f "$path" ] || { FAILED=$((FAILED+1)); continue; }
-  if [ "$MODE" = typecheck ]; then
-    out=$("$SWIFTC" -typecheck -I "$HERE/stubs" "$path" 2>&1)
-  else
-    out=$("$SWIFTC" -parse "$path" 2>&1)
-  fi
+  out=$("$SWIFTC" -parse "$path" 2>&1)
   if [ -n "$out" ]; then
     n=$(printf '%s\n' "$out" | grep -cE ': error:')
     ERRORS=$((ERRORS+n)); [ "$n" -gt 0 ] && [ "${#FIRST[@]}" -lt 5 ] && FIRST+=("$(printf '%s\n' "$out" | grep -E ': error:' | head -1 | sed 's/.*: error: //')")
