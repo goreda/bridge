@@ -32,7 +32,28 @@ print('OK empty directory is refused as no input' if ok else 'FAIL empty directo
 if not ok:
     fails += 1
 
-print('checks=5 fails=%d' % fails)
+# A card cut from 2026-12-20 carries SPEC.md, not TASK.md: the gate has to see it, and refuse it the same way.
+import tempfile as _tf
+_spec = _tf.mkdtemp()
+os.makedirs(os.path.join(_spec, 'packets', 'dia-20261220-1205', 'spec-card'))
+_clean = os.path.join(_spec, 'packets', 'dia-20261220-1205', 'spec-card', 'SPEC.md')
+open(_clean, 'w').write('# card\n\nThe routed table fills two of the five cells.\n')
+rc, out = subprocess.run([sys.executable, CHECK, os.path.join(_spec, 'packets')], capture_output=True, text=True).returncode, subprocess.run(
+    [sys.executable, CHECK, os.path.join(_spec, 'packets')], capture_output=True, text=True).stdout
+ok = rc == 0 and 'files=1' in out and 'findings=0' in out
+print('OK a SPEC.md card is read and passes' if ok else 'FAIL a SPEC.md card was not read: rc=%d %s' % (rc, out.strip()))
+if not ok:
+    fails += 1
+
+open(_clean, 'w').write('# card\n\nplayer=' + '20261220-120000-ab' + ' is the run the lab used.\n')
+rc, out = subprocess.run([sys.executable, CHECK, os.path.join(_spec, 'packets')], capture_output=True, text=True).returncode, subprocess.run(
+    [sys.executable, CHECK, os.path.join(_spec, 'packets')], capture_output=True, text=True).stdout
+ok = rc != 0 and 'files=1' in out and 'SESSION_ID' in out
+print('OK a synthetic identity in a SPEC.md card is refused' if ok else 'FAIL SPEC.md card went green on a session id: rc=%d %s' % (rc, out.strip()))
+if not ok:
+    fails += 1
+
+print('checks=7 fails=%d' % fails)
 if fails:
     print('SELFTEST_FAIL'); sys.exit(1)
 print('SELFTEST_OK')

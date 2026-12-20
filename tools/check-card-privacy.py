@@ -5,6 +5,10 @@ import os
 import re
 import sys
 
+# A packet's card text: cards cut from 2026-12-20 carry SPEC.md, the older ones TASK.md. A packet that carries
+# both is read once, by SPEC.md, so the same claim is never counted twice (the same rule check-placed.py uses).
+CARD_TEXT = ('SPEC.md', 'TASK.md')
+
 PATTERNS = [
     ('HOME_PATH', re.compile(r'/Users/')),
     ('SESSION_ID', re.compile(r'\b\d{8}-\d{6}(?:-[0-9a-z]{2,})?\b')),
@@ -25,21 +29,23 @@ def scan(path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('paths', nargs='+', help='TASK.md files, or directories to search for TASK.md')
+    ap.add_argument('paths', nargs='+', help='card-text files, or directories to search for SPEC.md or TASK.md')
     ap.add_argument('--quiet', action='store_true')
     a = ap.parse_args()
     files = []
     for p in a.paths:
         if os.path.isdir(p):
             for root, _dirs, names in os.walk(p):
-                if 'TASK.md' in names:
-                    files.append(os.path.join(root, 'TASK.md'))
+                for name in CARD_TEXT:
+                    if name in names:
+                        files.append(os.path.join(root, name))
+                        break
         else:
             files.append(p)
     files.sort()
     if not files:
-        # Zero TASK.md files is a broken measurement, not a clean packet (rule 129).
-        print('CARD_PRIVACY_NO_INPUT no TASK.md under %s' % ' '.join(a.paths))
+        # Zero card-text files is a broken measurement, not a clean packet (rule 129).
+        print('CARD_PRIVACY_NO_INPUT no SPEC.md or TASK.md under %s' % ' '.join(a.paths))
         return 1
     bad = 0
     for f in files:
