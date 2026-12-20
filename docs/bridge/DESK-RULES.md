@@ -1231,3 +1231,7 @@ Owner's absolute rule, 2026-12-19 22:42, in his words: a synthetic card is never
 2. **Every card asks a product question and carries a real pin.** A card that reaches a lab asks a real product behaviour question and is pinned to a real line - file, line range, and the caller, as rule 102 says.
 3. **No pin, no card.** If the pin cannot be extracted, the card is not cut. The desk reports a missing pin instead, naming the file and the question, and that report is the round's output for that item.
 4. **No tool produces one.** No card producer, name pattern, template or dispatch tag may emit a synthetic card. Where one exists it is removed rather than left unused, because an unused producer is one command away from being used.
+
+## 106. Re-read main before writing a file, or the write deletes another line
+
+A file written from a copy taken before the last fetch can silently drop a line someone else wrote; fetch and read the live file first, then write.
