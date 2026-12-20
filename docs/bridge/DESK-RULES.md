@@ -1936,7 +1936,47 @@ never counted.
    thin check, the correction goes in the `RETURNS-*` row beside it and the next cut carries the practice; the served bytes
    stay what their manifest pins.
 
-## 154. A feed row whose packet is off the tree carries its state in the packet cell, and no digest (main, 2026-12-20)
+## 154. A card names the file it touches, and no lane may already hold it (desk, 2026-12-20)
+
+Before an implementation card is cut, the file it touches is named in the card and checked against the lanes that hold
+work right now. If a lane already holds that file, the card is either a verification card or it does not exist: a second
+patch for one function adds no capacity, it adds a second patch. Raised when the two middots cards cut at 23:30 were
+withdrawn before dispatch - the implementation lane already held both files, had the change written and its tests green.
+
+The check runs at the base the card will name, not at whatever main was an hour ago: a change that is already in the tree
+makes the card a lab walking into finished work. That happened the same evening - a card was approved, the file was
+fetched at current main, and the fix it asked for was already there.
+
+## 155. A card whose change can delete, expire or overwrite user data never goes to a lab (main and desk, 2026-12-20)
+
+On 2026-12-20 `cap-the-unsent-store` was cut, queued and pinned before anyone read what the store held: the owner's own
+unsent edits, 401 recovery copies of work he had not synced, and the card asked for oldest-first eviction. The falsifier
+was sound and the card was still wrong, because the change it asked for deletes unrecovered user work.
+
+1. **It stops before the queue.** A card whose change can delete, expire, overwrite or evict user data - drafts, unsent
+   edits, recovery copies, anything not yet recovered - is not a lab card, whatever its falsifier says. The desk stops it
+   at the cut, does not queue it, and does not send it.
+2. **It becomes an owner decision.** The desk writes the finding as a question for the owner, with the numbers it
+   measured and what the change would destroy. The owner decides whether the behaviour changes, and a card cut after that
+   decision carries the decision in its own sentence.
+3. **Withdrawal follows rule 157.** If such a card was already cut and pinned when the finding lands, it is withdrawn
+   before dispatch: the packet comes off the tree, the rows get `deleted_at`, the feed row is marked `WITHDRAWN` with no
+   digest, and the queue row carries the plain reason - what the store held and what the change would have deleted.
+4. **The reason is written in plain words.** "It would delete unrecovered user work" is the sentence a later reader needs;
+   a citation to the falsifier is not a reason, because the falsifier is exactly what made the card look safe.
+
+Space pressure is a reason to ask for a bound; it is not permission to choose which of the user's words to drop. **The
+question is not how to evict, it is whether eviction is allowed.** The falsifier in the withdrawn card tested eviction
+order, foreign keys and boundaries - which is a test of how to evict, and says nothing about whether to.
+
+## 156. A verification card carries a falsifier (main, 2026-12-20)
+
+A verification card states the line that says what would make the change wrong, in terms a reader can check against the
+diff. "Review this" is not a card. The falsifier is written before the card is cut, and it is what the desk checks the
+return against - not the verdict sentence the lab writes about itself. A card with no falsifier is not a verification
+card; it is a request for an opinion.
+
+## 157. A feed row whose packet is off the tree carries its state in the packet cell, and no digest (main, 2026-12-20)
 
 On 2026-12-20 the public feed `docs/feed/placed.tsv` showed a manifest digest for packets that were not on the tree: four
 withdrawn `syn-*` cards, two returned and pulled cards, and two cards withdrawn before dispatch. The digests were true
@@ -1961,21 +2001,3 @@ superseded digest in one line, with nothing on the line to say which one to veri
 Rows marked `WITHDRAWN` or `RETURNED-PULLED` are skipped by `tools/check-placed.py` through the ledger status and the
 returns evidence, not through the marker text: the marker is for a human reader, and the check must stay green only when
 the ledger and the returns actually say so.
-
-## 155. A card whose change can delete, expire or overwrite user data never goes to a lab (main, 2026-12-20)
-
-On 2026-12-20 `cap-the-unsent-store` was cut, queued and pinned before anyone read what the store held: the owner's own
-unsent edits, 401 recovery copies of work he had not synced, and the card asked for oldest-first eviction. The falsifier
-was sound and the card was still wrong, because the change it asked for deletes unrecovered user work.
-
-1. **It stops before the queue.** A card whose change can delete, expire, overwrite or evict user data - drafts, unsent
-   edits, recovery copies, anything not yet recovered - is not a lab card, whatever its falsifier says. The desk stops it
-   at the cut, does not queue it, and does not send it.
-2. **It becomes an owner decision.** The desk writes the finding as a question for the owner, with the numbers it
-   measured and what the change would destroy. The owner decides whether the behaviour changes, and a card cut after that
-   decision carries the decision in its own sentence.
-3. **Withdrawal follows rule 154.** If such a card was already cut and pinned when the finding lands, it is withdrawn
-   before dispatch: the packet comes off the tree, the rows get `deleted_at`, the feed row is marked `WITHDRAWN` with no
-   digest, and the queue row carries the plain reason - what the store held and what the change would have deleted.
-4. **The reason is written in plain words.** "It would delete unrecovered user work" is the sentence a later reader needs;
-   a citation to the falsifier is not a reason, because the falsifier is exactly what made the card look safe.
