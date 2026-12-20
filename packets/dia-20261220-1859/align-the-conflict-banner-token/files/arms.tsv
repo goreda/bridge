@@ -1,0 +1,3 @@
+arm	expected_check
+arm1	one-newer-token-import
+arm2	two-tokens-only

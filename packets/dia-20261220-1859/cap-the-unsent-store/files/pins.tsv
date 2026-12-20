@@ -1,0 +1,4 @@
+source	shipped_file	lines	bytes	sha256	what
+middots export e64098d, unsent-keep.js	files/slices/unsent-keep.js	1-34	2027	dca1ae1ffa8a66154654be28188111631cbc20022b784967062ca6cb4310f2bf	the range at e64098d5
+middots export e64098d, unsent-keep.js (whole file)	-	-	-	dca1ae1ffa8a66154654be28188111631cbc20022b784967062ca6cb4310f2bf	the whole-file digest the slice is cut from
+scan of the shipped range	files/slices/scan.tsv	1-3	93	bc3bffcfd6673f8566e1ffd12d6901dafd00c4c998978fce929efa1022554dd5	member references per row
