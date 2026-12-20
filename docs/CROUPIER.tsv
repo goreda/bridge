@@ -12726,3 +12726,13 @@ packets/dia-20261220-1305/hyphen-topic-defect/files/fixture-hyphen/docs/STATIONS
 packets/dia-20261220-1305/hyphen-topic-defect/files/gates.tsv	goreda/bridge@8af67ec32599a559306d5a1d25e504badaad3548	hyphen-topic-defect	2026-12-20T12:33:45+03:00				
 packets/dia-20261220-1305/hyphen-topic-defect/files/hyphen-topic-files.tsv	goreda/bridge@8af67ec32599a559306d5a1d25e504badaad3548	hyphen-topic-defect	2026-12-20T12:33:45+03:00				
 packets/dia-20261220-1305/hyphen-topic-defect/run.sh	goreda/bridge@8af67ec32599a559306d5a1d25e504badaad3548	hyphen-topic-defect	2026-12-20T12:33:45+03:00				
+packets/dia-20261220-1310/f1-hidden-by-header/MANIFEST.tsv	goreda/bridge@ae4d8d3cc002f53c3bd1a786e7c393ed260966d6	f1-hidden-by-header	2026-12-20T12:34:27+03:00				
+packets/dia-20261220-1310/f1-hidden-by-header/SPEC.md	goreda/bridge@ae4d8d3cc002f53c3bd1a786e7c393ed260966d6	f1-hidden-by-header	2026-12-20T12:34:27+03:00				
+packets/dia-20261220-1310/f1-hidden-by-header/files/check-f1.py	goreda/bridge@ae4d8d3cc002f53c3bd1a786e7c393ed260966d6	f1-hidden-by-header	2026-12-20T12:34:27+03:00				
+packets/dia-20261220-1310/f1-hidden-by-header/files/check-structure-v5.sh	goreda/bridge@ae4d8d3cc002f53c3bd1a786e7c393ed260966d6	f1-hidden-by-header	2026-12-20T12:34:27+03:00				
+packets/dia-20261220-1310/f1-hidden-by-header/files/check-structure-v6.sh	goreda/bridge@ae4d8d3cc002f53c3bd1a786e7c393ed260966d6	f1-hidden-by-header	2026-12-20T12:34:27+03:00				
+packets/dia-20261220-1310/f1-hidden-by-header/files/f1-files.tsv	goreda/bridge@ae4d8d3cc002f53c3bd1a786e7c393ed260966d6	f1-hidden-by-header	2026-12-20T12:34:27+03:00				
+packets/dia-20261220-1310/f1-hidden-by-header/files/fixture/Sources/gor/media/Widget.swift	goreda/bridge@ae4d8d3cc002f53c3bd1a786e7c393ed260966d6	f1-hidden-by-header	2026-12-20T12:34:27+03:00				
+packets/dia-20261220-1310/f1-hidden-by-header/files/fixture/docs/STATIONS.tsv	goreda/bridge@ae4d8d3cc002f53c3bd1a786e7c393ed260966d6	f1-hidden-by-header	2026-12-20T12:34:28+03:00				
+packets/dia-20261220-1310/f1-hidden-by-header/files/v5-f1-files.tsv	goreda/bridge@ae4d8d3cc002f53c3bd1a786e7c393ed260966d6	f1-hidden-by-header	2026-12-20T12:34:28+03:00				
+packets/dia-20261220-1310/f1-hidden-by-header/run.sh	goreda/bridge@ae4d8d3cc002f53c3bd1a786e7c393ed260966d6	f1-hidden-by-header	2026-12-20T12:34:28+03:00				
