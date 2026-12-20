@@ -2023,3 +2023,24 @@ verifies against.
 
 The release point in force is named in `docs/bridge/RIG-RELEASE-POINT.md`. It is a desk record, not a rig file: the rig
 stays as it ships, and the desk writes down which state it pinned.
+
+## 159. A cut is not a placement: every cut names its handover and the seat that lands it (main, 2026-12-21)
+
+Measured cost, 51 minutes of a stopped shelf. The desk cut two cards at 00:59 and reported them with the patch path, the byte
+size, the sha256 and the am-clean commit. The croupier read two zero rounds, at 01:35 and at 01:50, because the patch was
+still an attachment in a message and no packet directory existed on `origin/main`. Neither seat did anything wrong: the
+croupier places what is on the tree, the desk cannot push (rule 95), and the step between them - *who lands the patch* - had
+no owner, so nothing happened for 51 minutes while both seats reported truthfully.
+
+1. **The cut report names the handover in one line.** Every cut ships with: the patch path, its byte size and sha256, its
+   base commit, the am-clean commit, and the sentence "lands at main, croupier places `packets/<stamp>/` after it". The
+   sentence is written whether or not main already knows; a cut without it is an unfinished cut.
+2. **The queue row carries the handover until a placement row exists.** A cut row's state cell reads
+   `not sent - cut <time>, PACKET_MANIFEST_OK rows=N, handover: <patch> on <base> -> <am-clean>, lands at main, croupier places`.
+   When the croupier's row appears, the cell becomes `sent <time> to <lab>` as rule 144 already requires, and the handover
+   line is replaced rather than left beside it.
+3. **The next round checks the handover before it checks anything else.** A packet older than one round with no placement row
+   is a handover failure, not a quiet lab: the round reports it to main by patch, base and am-clean commit, and says which
+   seat holds it. Rule 82 counts block items with no queue row; this counts cuts with no placement, which rule 82 cannot see.
+4. **The freeze does not change the handover.** Main's freeze on `mac-source-sync-20261103` covers that delivery branch only;
+   `goreda/instinct` main keeps taking card packets, so a cut is never held on the freeze's account.
