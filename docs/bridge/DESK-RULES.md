@@ -1423,3 +1423,19 @@ file, and a card that puts such a sentence in its claim gets a partial return th
 3. **The state says partial.** A return that confirms the local condition and leaves the wider claim unproved is written
    `returned <date> <lab> - partial, wider claim unproved`, in the ledger and in the queue row, so the row does not read
    as closed.
+
+## 124. One queue row per card identity; a revision updates that row
+
+Main's rule, 2026-12-20 09:57. Five cards were placed today at 09:46:05 and had no queue row in any of the four queue
+files - `1ns-harness-17-r2`, `1ns-harness-17-r3`, `in2-facade-surface-01`, `in2-facade-regen-01`,
+`in2-facade-ledger-01` - so under rule 116 none of them was placed.
+
+1. **One row per identity.** A revision - r2, r3, a re-pin at a new commit - updates the pin in that identity's row and
+   names the revision in the state cell. It does not open a second row. A genuinely new claim is a new identity and gets
+   its own row.
+2. **No row at all means write one.** A card with no row is not placed. The row is written when the gap is found, and the
+   state cell says the row was written late and why.
+3. **The pin is the commit the card stands at.** When an identity has several revisions on the tree, the row pins the
+   newest revision, not the one that happened to be re-placed, and the state cell names the earlier attempts with their
+   commits. `1ns-harness-17` is the case: r2 and r3 were re-placed at 09:46, r4 (`70734977`) is the newest revision, so
+   the single row pins r4 and names the base, r2 and r3 under it.
