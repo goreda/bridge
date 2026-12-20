@@ -1,5 +1,5 @@
 path	bytes	sha256	role
-SPEC.md	1913	ebc21e41dbcdb837d173a97c7adc6ce5f0cfcfb1d8d90614932e383944978a95	card
+SPEC.md	1920	01504d58c0da6e244311562b73fa6a37d58d60380b82538455833a24aeb214bd	card
 files/arms.tsv	81	0af1ef35b9afde764e71e20d02c54fb367031aab99965ad2a4021939512e2ab0	data
 files/check.py	1093	7804abc1e642d515f8db20bbba932a398670fbb3db2a6c9f0aa7dd797154b7fa	payload
 files/fixture/arm1/first_line.txt	4	be2c3620350e767fec3a49958f7e2f9e55f971bb9494c990e9be6130d99e4b6e	data

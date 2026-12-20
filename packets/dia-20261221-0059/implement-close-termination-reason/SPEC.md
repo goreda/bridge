@@ -30,4 +30,4 @@ caller that never cancels sees today's five values.
 The scope is desk-read: the file ships whole (285 lines) at `4b651d8d` with its whole-file sha256 in `files/pins.tsv`. Reverse
 arms in `files/arms.tsv`: `arm1` adds a reason field, `arm2` adds a cancellation check inside the loop.
 
-Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by the lab, read-only; the lab does not run the package launchers.
+Executable acceptance: the desk runs `bash run.sh` and its output stands alone. Independent review by the lab, read-only; the lab does not run the package launchers.

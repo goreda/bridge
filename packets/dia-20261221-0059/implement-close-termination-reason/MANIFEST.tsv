@@ -1,5 +1,5 @@
 path	bytes	sha256	role
-SPEC.md	1943	7601b0e1aee3593725c432872a9417683d8b69bc2c14f4e5d8289d446051b521	card
+SPEC.md	1950	577e0f22370e707e7167b3b96bda83f9ea17b0c7eeda35afd4243aa77adeb79a	card
 files/arms.tsv	75	497ec4ece71cc6cb457900fac4652c80743fc7a2b9d6170ee741e4167bb582eb	data
 files/check.py	1463	54e16f3146e6631acde171236b2ac22003acea03c99c9672bdb0d3a41fa7d13f	payload
 files/fixture/arm1/DecodedFrameLeaseBridge.swift	13501	c2d87504ace0789a93879bf96f4914c9e5d35c06835c0b3be1990bfd04ffc669	data

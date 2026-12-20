@@ -30,4 +30,4 @@ The scope is desk-read: this slice is `sync.js` lines 258-282 of the 723-line fi
 with the file's whole-file sha256 in `files/pins.tsv`. Reverse arms in `files/arms.tsv`: `arm1` guards the parse, `arm2` adds
 the status to the catch answer.
 
-Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by the lab, read-only; the lab does not run the package launchers.
+Executable acceptance: the desk runs `bash run.sh` and its output stands alone. Independent review by the lab, read-only; the lab does not run the package launchers.
