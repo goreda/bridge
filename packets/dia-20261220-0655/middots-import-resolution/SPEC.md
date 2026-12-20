@@ -22,6 +22,10 @@ The 47 are distinct after the `?v=` suffix is stripped: 43 in the four browser f
 - The red arm starts from a green copy: the tree as it stands is green, so the copy it moves one thing in is that same tree copied whole.
 - `run.sh` prints `ALL_CHECKS_PASS n=4`, printing each case's captured lines and observed exit status, and proves the copy green before it tampers.
 
+## Limits
+
+Limits: specifier resolution is textual against the eight files' directory layout; it does not run a bundler or a browser, so a resolution that exists only at serve time is not covered.
+
 ## Pin candidate
 
 - `snapshots/middots-lane1-6db9794/service/test/rebind-double-submit.test.mjs:21` anchor `../src/magic-link-routes.mjs` - the one specifier that resolves inside from a subdirectory

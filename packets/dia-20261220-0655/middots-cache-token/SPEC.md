@@ -22,6 +22,10 @@ The four browser files are `account.js`, `app.js`, `sync.js` and `wipe-recovery.
 - The red arm starts from a green copy: the tree as it stands is green, so the copy it moves one thing in is that same tree copied whole.
 - `run.sh` prints `ALL_CHECKS_PASS n=4`, printing each case's captured lines and observed exit status, and proves the copy green before it tampers.
 
+## Limits
+
+Limits: the check reads the cache token textually in the eight shipped files; it does not fetch any of them over HTTP and does not prove that a browser resolves a fresh token at runtime.
+
 ## Pin candidate
 
 - `snapshots/middots-lane1-6db9794/account.js:1` anchor `./vendor.js?v=20261211-capture-chip-r2` - the first of the 55 specifiers the claim counts
