@@ -1771,3 +1771,42 @@ $ python3 tools/check-packet-manifest.py packets/dia-20261220-1426/f1-namesake-h
 PACKET_MANIFEST_OK packets/dia-20261220-1426/f1-namesake-hyphen rows=14
 rc=0
 ```
+
+## 146. A card that says "no caller" or "no reader" names the scope it scanned, in its own words (1ns, 2026-12-20)
+
+The lab's return on `prop-sub-scale-unreachable` and `prop-frame-drop-unread` said the same thing twice: the claim holds
+inside the shipped slices and not one step further. Both cards shipped a scan the desk ran and neither said in its claim
+sentence that the scope was two files or one snapshot, so a reader could take "nothing calls it" as a statement about the
+whole tree. It was not, and the desk knew it was not.
+
+1. **The claim sentence carries the scope.** A card that says a name has no caller, no reader, no publisher or no user
+   writes the scope in the same sentence: "in the two shipped slices", "in the 143-file snapshot at `1351be55`", "in
+   `app.js`". "Whole module", "the product" or a bare "nothing calls it" is not a scope the desk measured.
+2. **A desk-run scan says it is desk-run.** When the evidence is a grep the desk ran, the card says so and names the file
+   count, so the lab can decide for itself whether to re-run it.
+3. **A re-run is not owed, but the limit is.** The card does not have to prove absence everywhere; it has to stop short of
+   claiming it. The lab's own words are the test: if its verdict reads "not whole-module unreachability", the card asked
+   for more than it had.
+
+## 147. An arm is red on its own diagnosis, not on any failure (1ns, 2026-12-20)
+
+Both cards returned at 16:41 carried the same finding about the wrapper: it required a failing check for each mutant but not
+the intended one, so a mutant that crashed the checker, or broke a different check, counted as a red arm. A red arm that
+does not name its own failure is a light that turns red when you hit it.
+
+1. **The expected check is named per arm.** A packet's `files/arms.tsv` carries one row per arm: the arm name and the CHECK
+   that arm exists to break.
+2. **The wrapper reads the arm's output, not its exit code alone.** `tools/arm-gate.py <expected check> <output file>`
+   exits 0 only when that CHECK line is present and FAIL. A packet that does not carry `tools/` gets the same three lines
+   inline in its `run.sh`:
+
+   ```
+   python3 files/check.py "files/fixture/$arm" > "$tmp" 2>&1; arc=$?
+   if ! grep -q "^CHECK <expected> FAIL " "$tmp"; then echo "REVERSE $arm did not show its own diagnosis"; rc=1; fi
+   ```
+
+3. **A crash is not a red arm.** If the checker raises, the arm's output has no CHECK line at all and the gate refuses it;
+   the wrapper reports that as a broken arm, not as evidence.
+
+The eleven packets landed on 2026-12-20 before this rule keep their weaker wrapper. They are landed, so their bytes are not
+edited (rule 10); the rule governs cards cut from here.
