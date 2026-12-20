@@ -78,10 +78,41 @@ try:
     repo(d)
     rc, out = run(d)
     check('anonymised session and placeholder homes pass', rc == 0 and 'SESSION_ID=' not in out, out)
+
+    vendor = '/Users/' + 'Shared/gor-artifacts'
+    d = os.path.join(tmp, 'shared')
+    shutil.copytree(os.path.join(FIX, 'clean'), d)
+    open(os.path.join(d, 'docs', 'vendor.md'), 'w').write('# vendor\n\nGOR_VENDOR=' + vendor + '/ffmpeg\n')
+    repo(d)
+    rc, out = run(d)
+    check('the exact vendor path under the shared system directory passes', rc == 0, out)
+
+    d = os.path.join(tmp, 'shared-name')
+    shutil.copytree(os.path.join(FIX, 'clean'), d)
+    open(os.path.join(d, 'docs', 'other.md'), 'w').write('# other\n\nStore=' + '/Users/' + 'Shared/abdu/artifacts\n')
+    repo(d)
+    rc, out = run(d)
+    check('any other name under that directory is refused',
+          rc != 0 and 'FAIL HOME_PATH' in out, out)
+
+    d = os.path.join(tmp, 'bare-shared')
+    shutil.copytree(os.path.join(FIX, 'clean'), d)
+    open(os.path.join(d, 'docs', 'bare.md'), 'w').write('# bare\n\nStore=' + '/Users/' + 'Shared/gor-artifacts-other\n')
+    repo(d)
+    rc, out = run(d)
+    check('a longer name that only starts with the allowed path is refused',
+          rc != 0 and 'FAIL HOME_PATH' in out, out)
+
+    d = os.path.join(tmp, 'home-name')
+    shutil.copytree(os.path.join(FIX, 'clean'), d)
+    open(os.path.join(d, 'docs', 'home2.md'), 'w').write('# home\n\nPath=' + '/Users/' + 'abdu/x\n')
+    repo(d)
+    rc, out = run(d)
+    check('a real home name is refused', rc != 0 and 'FAIL HOME_PATH' in out, out)
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
 
-print('checks=6 fails=%d' % fails)
+print('checks=10 fails=%d' % fails)
 if fails:
     print('SELFTEST_FAIL')
     sys.exit(1)

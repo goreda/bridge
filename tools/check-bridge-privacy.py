@@ -28,6 +28,13 @@ ALLOWED_HOMES = {
     'library', '.config', '.local', 'downloads', 'captures', 'movies', 'desktop', 'documents',
 }
 
+# One exact system path may pass: the vendor donor directory the product source names. It is allowed as the
+# whole path, never as the token itself - allowing the token would pass every path under that system directory,
+# and a name there can be a person's. Every other path under it stays a finding.
+ALLOWED_EXACT_PATHS = {'/Users/' + 'Shared/gor-artifacts'}
+# The whole path, and what follows it: end of line, a separator, or a subpath. A sibling name that merely starts
+# with the same letters ("...-backup", "...2") is a different path and stays a finding.
+ALLOWED_PATH_RX = re.compile('|'.join(re.escape(a) + r'(?![A-Za-z0-9._-])' for a in ALLOWED_EXACT_PATHS))
 HOME_MAC = re.compile(r'/Users/([A-Za-z0-9._-]+)')
 HOME_LINUX = re.compile(r'/home/([A-Za-z0-9._-]+)/')
 # A session id in its player/session context, or the suffixed token form. A bare stamp is not enough.
@@ -70,6 +77,7 @@ def severity(kind, where):
 
 def classify(text):
     """First matching class for one line, or None."""
+    text = ALLOWED_PATH_RX.sub('<allowed-path>', text)
     for rx, kind in ((HOME_MAC, 'HOME_PATH'), (HOME_LINUX, 'HOME_PATH_LINUX')):
         m = rx.search(text)
         if m:

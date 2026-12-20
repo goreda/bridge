@@ -15,7 +15,7 @@ What is not: `Packages/gorav-provider` tarballs, `tools/depth_analysis`, `tools/
 `__pycache__`, `.build`, `node_modules`, `install-receipts`, and everything else outside that list.
 
 Identity: none. `MANIFEST.json` carries the secret scan result: no private-key blocks, no `ghp_`/`sk-`/`AKIA`
-tokens; the only addresses are `git@github.com` and placeholders; the `/Users/` hits are `/Users/Shared`, a
+tokens; the only addresses are `git@github.com` and placeholders; the `/Users/` hits are `/Users/Shared/gor-artifacts`, a
 regex literal and a test fixture. Paths are repository-relative, so a card can name a file exactly as the
 repository does.
 

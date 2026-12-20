@@ -56,3 +56,19 @@ over this bridge. A card that cannot say that does not go out.
 
 Packets already on the bridge keep their text. Where a card carried real bytes, the card was withdrawn and the
 withdrawal is recorded in `returns/`, with the reason and the lab's own measurements left in place.
+
+## 7. One system path is allowed, by its whole name
+
+The product's build source names one shared store outside the home directory, the artifact store
+`/Users/Shared/gor-artifacts` (`snapshots/bea7bd8d.../archive/gor/build.sh:6061` and `:6764`,
+`archive/gor/tools/gor-artifact-publish.sh:25`). It names no person. The gate substitutes that one exact path
+before it matches, and the five findings those lines produced pass.
+
+The allowance is the whole path, never the token. The directory name alone is not allowed: allowing it would pass
+every path under the shared system directory, and any one of those names can be a person's. Any other directory under the shared
+system directory stays `FAIL`, and so does the bare one and a sibling name that merely starts with the same
+letters. `/Users/<name>` stays `FAIL` too.
+
+`tools/test-check-bridge-privacy.py` pins both directions: the exact path passes, another name under the same
+directory is refused, a longer name that only starts with the allowed path is refused, a real home name is
+refused. A gate change lands only with a green selftest and a green tree exit code, read directly.

@@ -4895,7 +4895,7 @@
    "mode": "100644"
   }
  ],
- "secret_scan": "0 hits: no private key blocks, no ghp_/sk-/AKIA tokens; emails present are git@github.com and placeholder addresses only; /Users/ hits are /Users/Shared, a regex literal and a fixture",
+ "secret_scan": "0 hits: no private key blocks, no ghp_/sk-/AKIA tokens; emails present are git@github.com and placeholder addresses only; /Users/ hits are /Users/Shared/gor-artifacts, a regex literal and a fixture",
  "scope": "archive/gor product source at the delivery ref: build.sh, INSTALLED-VERSION.tsv, Sources/gor, Packages/gorav/Sources + source-lock.json + Package.swift, Tests/Structure, architecture/, docs/receipts, docs/MAC-SESSION.md, and tools/*.py|*.sh (top level)",
  "internal_excluded": "Packages/gorav-provider tarballs, tools/depth_analysis, tools/mac_frame_spike, __pycache__, .build, node_modules, install-receipts, and every other path outside the scope line above",
  "parent_snapshot": null

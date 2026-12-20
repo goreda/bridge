@@ -1280,3 +1280,11 @@ withdrawn before it landed, and the reason is the rule.
 3. **A red is a defect.** A card whose green line goes red because an announced change landed is a card that was
    cut too early. The next reader cannot tell that red from a real one, and a gate that goes red for a known reason
    stops being read.
+
+## 115. A privacy allowance names one exact path, and is pinned both ways
+
+Written 2026-12-20 after the shared-directory allowance. The gate may allow one system path, and only as the whole
+path: the token is never allowed, because every name under that directory can be a person's. An allowance carries a
+two-way test - the exact path passes, any other name under it is refused, a longer name that only starts with it is
+refused, and a real home name is refused - and its reason in `SECURITY.md`. A gate change lands only with a green
+selftest and a green tree exit code read directly, never through a pipe.
