@@ -890,6 +890,11 @@ directories from earlier rounds that carry no card at all. The same command with
 A card that is older than three days and still has no DISPATCH row is **dead stock** and is counted separately from the
 live figure, so that the number a reader acts on is the one with work behind it.
 
+**A closed card stops counting.** A card whose queue row carries `DROPPED`, `CLOSED`, `NOT A CARD` or `SUPERSEDED` with its
+reason is answered, not outstanding, and leaves the figure even though it still has no DISPATCH row - the reason is the
+answer, and a count that keeps asking the question after it is answered is the same defect as a row that never says whether
+a card was sent. At `5d72326e` the five rowless packet dirs are four closed cards and one new card awaiting dispatch.
+
 ## 83. An id is free only when the returns tree is free too
 
 On 2026-12-15 the desk cut `in2-7` for the demuxer admission table, looked for the id in the packet tree and in the queue's card-state table, found neither, and wrote `no returns/in2-7` in the lane row. The lab answered with a filing collision: `returns/in2-7/` had held the 7 December GorAV FaceHold return since that card. The id was in use, the row was false when it was written, and the lab had to invent a dated identity so as not to overwrite a return that was not ours to touch.
