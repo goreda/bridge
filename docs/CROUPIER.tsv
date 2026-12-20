@@ -12632,3 +12632,10 @@ packets/dia-20261220-0950/middots-grant-shape-gate/files/check-grant-shape-gate.
 packets/dia-20261220-0950/middots-grant-shape-gate/files/check-pins.py	goreda/bridge@619b00fd591ba87337ef6f8305e8592b6c5eba42	middots-grant-shape-gate	2026-12-20T09:53:20+03:00				
 packets/dia-20261220-0950/middots-grant-shape-gate/files/pins.tsv	goreda/bridge@619b00fd591ba87337ef6f8305e8592b6c5eba42	middots-grant-shape-gate	2026-12-20T09:53:20+03:00				
 packets/dia-20261220-0950/middots-grant-shape-gate/run.sh	goreda/bridge@619b00fd591ba87337ef6f8305e8592b6c5eba42	middots-grant-shape-gate	2026-12-20T09:53:20+03:00				
+packets/dia-20261220-1200/middots-recovery-scope/MANIFEST.tsv	goreda/bridge@91fdef6aa006ebd3cd07e98e9d83eb0a110e100a	middots-recovery-scope	2026-12-20T12:03:51+03:00				
+packets/dia-20261220-1200/middots-recovery-scope/SPEC.md	goreda/bridge@91fdef6aa006ebd3cd07e98e9d83eb0a110e100a	middots-recovery-scope	2026-12-20T12:03:51+03:00				
+packets/dia-20261220-1200/middots-recovery-scope/files/check-pins.py	goreda/bridge@91fdef6aa006ebd3cd07e98e9d83eb0a110e100a	middots-recovery-scope	2026-12-20T12:03:51+03:00				
+packets/dia-20261220-1200/middots-recovery-scope/files/check-recovery-scope.py	goreda/bridge@91fdef6aa006ebd3cd07e98e9d83eb0a110e100a	middots-recovery-scope	2026-12-20T12:03:52+03:00				
+packets/dia-20261220-1200/middots-recovery-scope/files/pins.tsv	goreda/bridge@91fdef6aa006ebd3cd07e98e9d83eb0a110e100a	middots-recovery-scope	2026-12-20T12:03:52+03:00				
+packets/dia-20261220-1200/middots-recovery-scope/files/sync.js	goreda/bridge@91fdef6aa006ebd3cd07e98e9d83eb0a110e100a	middots-recovery-scope	2026-12-20T12:03:52+03:00				
+packets/dia-20261220-1200/middots-recovery-scope/run.sh	goreda/bridge@91fdef6aa006ebd3cd07e98e9d83eb0a110e100a	middots-recovery-scope	2026-12-20T12:03:52+03:00				

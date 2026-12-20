@@ -2375,3 +2375,5 @@ status was empty, so the open count read them as waiting on a lab that had alrea
 `withdrawn`; the placement rows stay in `docs/feed/placed.tsv` and are skipped as withdrawn, which is why the open count
 moved from 114 to 112 while the 19 historical rows did not move. The other four cancelled cards - `syn-4k-frame-cost-01`,
 `syn-grain-proxy-calib-01`, `syn-grain-bar-detector-01`, `syn-aul12-release-proof-01` - were already `withdrawn`.
+
+| `middots-recovery-scope` | `packets/dia-20261220-1200/middots-recovery-scope` | `91fdef6aa` | A recovery record's scope is the sha256 of `middots-recovery-scope:` plus the sync token and never the token itself, a write with no scope returns before anything is stored, and confirm, status and acknowledge each skip a record whose scope is not this profile's | read-only review: read sync.js:74, :98-100, :126, :150 and :163 and confirm the claim; do not run run.sh | `RECEIPT middots-recovery-scope cases=4 pass=4 fail=0` | CUT 2026-12-20 12:00; commit cell named the cut base `914826b3` and is re-pinned here to `91fdef6aa`, the commit that carries the packet; desk run green (lab re-verification not done); push not sent yet |
