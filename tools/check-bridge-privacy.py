@@ -223,12 +223,12 @@ def main():
                 printed += 1
     if total > printed and not a.quiet:
         print('... %d more findings not printed' % (total - printed))
-    exempt = [p for p in files if p in EXEMPT_FILES]
-    print('exempt: %d file%s (named in EXEMPT_FILES with a reason each)'
-          % (len(exempt), '' if len(exempt) == 1 else 's'))
-    if not a.quiet:
-        for p in exempt:
-            print('  exempt %s - %s' % (p, EXEMPT_FILES[p]))
+    # Every exempt path is printed by name on every run, quiet included: a line that only carries a count lets
+    # the next exemption land without anyone seeing it, and this list is meant to be read in a landing report.
+    exempt = sorted(p for p in files if p in EXEMPT_FILES)
+    print('exempt: %d file%s' % (len(exempt), '' if len(exempt) == 1 else 's'))
+    for p in exempt:
+        print('  %s - %s' % (p, EXEMPT_FILES[p]))
     parts = ' '.join('%s=%d' % (k, v) for k, v in sorted(by_kind.items()))
     line = ('BRIDGE_PRIVACY files=%d findings=%d fail=%d %s' % (len(files), total, fails, parts)).rstrip()
     print(line)
