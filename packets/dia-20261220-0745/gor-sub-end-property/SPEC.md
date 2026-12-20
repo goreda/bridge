@@ -26,6 +26,12 @@ Executable acceptance: the desk runs run.sh and its output stands alone. Indepen
 
 This card measures that the second read path is absent; it does not ask for it to be written, and it says nothing about whether `sub-end` should answer the cue's end or the next cue's start - that is the product question, and it belongs in the card that builds the path.
 
+- The checker reads two marker positions in the declaration and the answer line; it does not prove that the read path is routed or registered anywhere.
+- The test count is a line count over the test file, not ten verified calls or their outcomes.
+- The `subEnd` scan is a case-sensitive substring over the `.swift` files under `Packages/gorav/Sources`, not a property test and not a complete inventory of the module's API.
+- Absence of the property at runtime is UNPROVEN: this card reads text and does not build or run the module.
+- The wrapper trims the printed output of each case to its last lines and does not print the exit status of every arm, though it uses those captured lines internally.
+
 ## Pin candidate
 
 - `snapshots/bea7bd8d2404af0636dc4176d12bb923017fd6b5/archive/gor/Packages/gorav/Sources/GorAVSubtitles/SubtitleCueOutput.swift:94` anchor `public func subStart(` - the read path whose sibling is missing; the file is 99 lines, 4,722 bytes, sha256 `85240ba85c7cba7c763c0bd7b19fc2446fe4f60661971c041ff748e995133460`
