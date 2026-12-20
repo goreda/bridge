@@ -1,0 +1,37 @@
+# Rule 152: a packet carries repo-relative paths only. This baseline names the files cut before the rule existed
+# and served already - a landed packet is not rewritten (rule 10). One line per file: path <TAB> why it stays.
+# A new finding is never added here to make the gate green; it is fixed at the cut.
+packets/dia-20261219-2225/gor-cut-gamma-nit-01/files/check_pins.py	machine-local path inside a pre-rule packet, landed and served
+packets/dia-20261219-2225/gor-export-speed-01/files/check_pins.py	machine-local path inside a pre-rule packet, landed and served
+packets/dia-20261219-2225/gor-hud-grain-state-01/files/check_pins.py	machine-local path inside a pre-rule packet, landed and served
+packets/dia-20261219-2225/gor-q-clamp-01/files/check_pins.py	machine-local path inside a pre-rule packet, landed and served
+packets/dia-20261219-2225/gor-sdr-gamma-write-01/files/check_pins.py	machine-local path inside a pre-rule packet, landed and served
+packets/dia-20261219-2225/gor-toggle-keys-01/files/check_pins.py	machine-local path inside a pre-rule packet, landed and served
+packets/dia-20261219-2230/gor-export-speed-01/files/check_pins.py	machine-local path inside a pre-rule packet, landed and served
+packets/dia-20261219-2240/gor-aul12-retention-proof-01/files/check_pins.py	machine-local path inside a pre-rule packet, landed and served
+packets/dia-20261219-2240/gor-bright-fade-01/files/check_pins.py	machine-local path inside a pre-rule packet, landed and served
+packets/dia-20261219-2240/gor-sdr-gamma-smoothness-01/files/check_pins.py	machine-local path inside a pre-rule packet, landed and served
+packets/dia-20261219-2245/gor-cut-gamma-nit-01/files/check_pins.py	machine-local path inside a pre-rule packet, landed and served
+packets/dia-20261219-2245/gor-hud-grain-state-01/files/check_pins.py	machine-local path inside a pre-rule packet, landed and served
+packets/dia-20261219-2245/gor-q-clamp-01/files/check_pins.py	machine-local path inside a pre-rule packet, landed and served
+packets/dia-20261219-2245/gor-sdr-gamma-write-01/files/check_pins.py	machine-local path inside a pre-rule packet, landed and served
+packets/dia-20261219-2245/gor-toggle-keys-01/files/check_pins.py	machine-local path inside a pre-rule packet, landed and served
+packets/dia-20261219-2300/gor-cut-line-fields-01/files/check_pins.py	machine-local path inside a pre-rule packet, landed and served
+packets/dia-20261219-2300/gor-deadband-step-01/files/check_pins.py	machine-local path inside a pre-rule packet, landed and served
+packets/dia-20261219-2300/gor-hud-answer-latency-01/files/check_pins.py	machine-local path inside a pre-rule packet, landed and served
+packets/dia-20261219-2300/gor-writer-order-01/files/check_pins.py	machine-local path inside a pre-rule packet, landed and served
+packets/dia-20261219-2310/gor-cost-lines-agree-01/files/check_pins.py	machine-local path inside a pre-rule packet, landed and served
+packets/dia-20261219-2310/gor-encoder-send-return-01/files/check_pins.py	machine-local path inside a pre-rule packet, landed and served
+packets/dia-20261219-2310/gor-fade-completion-01/files/check_pins.py	machine-local path inside a pre-rule packet, landed and served
+packets/dia-20261219-2310/gor-fade-ease-reach-01/files/check_pins.py	machine-local path inside a pre-rule packet, landed and served
+packets/dia-20261219-2310/gor-frame-attribution-01/files/check_pins.py	machine-local path inside a pre-rule packet, landed and served
+packets/dia-20261219-2310/gor-retention-conditions-01/files/check_pins.py	machine-local path inside a pre-rule packet, landed and served
+packets/dia-20261219-2310/gor-rgba64-entry-01/files/check_pins.py	machine-local path inside a pre-rule packet, landed and served
+packets/dia-20261220-0225/1ns-2502e/files/check_pins.py	machine-local path inside a pre-rule packet, landed and served
+packets/dia-20261220-0312/1ns-2502h/files/check_pins.py	machine-local path inside a pre-rule packet, landed and served
+packets/dia-20261220-0320/gor-hdr-ramp-callers-01/files/check_pins.py	machine-local path inside a pre-rule packet, landed and served
+packets/dia-20261220-0321/gor-reclaim-gate-01/files/check_pins.py	machine-local path inside a pre-rule packet, landed and served
+packets/dia-20261220-0330/gor-delivery-tool-fidelity-01/files/check_pins.py	machine-local path inside a pre-rule packet, landed and served
+packets/dia-20261220-0330/gor-export-speed-02/files/check_pins.py	machine-local path inside a pre-rule packet, landed and served
+packets/dia-20261220-0330/gor-subtitle-cue-integrity-01/files/check_pins.py	machine-local path inside a pre-rule packet, landed and served
+packets/dia-20261220-0335/gor-hdr-ramp-callers-01/files/check_pins.py	machine-local path inside a pre-rule packet, landed and served

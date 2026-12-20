@@ -1876,3 +1876,44 @@ the sentence was not re-read. Ten of ten verified, seven in the row - the lab ha
    packet is not on the tree is reported UNCHECKED rather than passed.
 3. **The check is re-runnable by anyone.** Its output is one line, `QUEUE_MANIFEST_COUNTS checked= bad= unchecked=`, so the next
    round can see the whole ledger was checked and not only the row that was touched.
+
+## 152. A packet carries repo-relative paths only (1ns, 2026-12-20)
+
+The lab's notice on the 18:14 cut, verbatim in its own words: the reviewed `pins.tsv` "contains a machine-local path prefix"
+and the lab could not establish whether it identifies anyone or is an approved shared path. It was right to ask. The desk's
+generator wrote its own checkout paths - `/tmp/bridge3/snapshots/...` for the three gorav packets, `/tmp/mx2/app.js` for the
+three middots ones - into `files/pins.tsv`, two lines per packet, six packets. No person is named and the prefix is this
+desk's scratch clone, but a published packet should not carry the machine that cut it, and the older packets in this tree
+carry `snapshots/...` and `packets/...` with no prefix at all.
+
+1. **Relative, from the bridge root.** Every path in a packet - `pins.tsv`, `SPEC.md`, `scan.tsv`, a check's default - is
+   written relative to the bridge tree (`snapshots/...`, `packets/...`), never as a checkout path, a home directory, a scratch
+   directory or a drive letter.
+2. **The gate runs at the cut.** `python3 tools/check-packet-paths.py` walks every packet that carries a `MANIFEST.tsv`
+   (242 today), reports each line with a checkout or home prefix (`/tmp/bridge`, `/tmp/seq`, `/tmp/np`, `/tmp/mx`,
+   `/tmp/tool-async`, `/home/`, `/Users/`, `/private/var/`, `/root/`, `C:\Users\`), and fails on any file not named in
+   `tools/packet-path-baseline.txt`. A scratch filename a launcher writes (`> /tmp/redarm.out`) is not the cutting machine and
+   is not a finding. The baseline names a file and its reason; an exemption never names a directory.
+3. **A landed packet is not rewritten for this.** Rule 10 stands: the six packets cut at 18:14 were served before the gate
+   existed and their bytes are what their manifests pin, so they stay as they are, named in the baseline, and each of their
+   six return rows records the notice. The correction is the rule and the gate, not an edit to a served file.
+
+4. **The redaction that replaced the prefix with `[]/` named nothing either.** On the served tree the six packets were
+   redacted to `[]/snapshots/...` and `[]/app.js`, which is a source column that identifies no tree at all. The desk's
+   correction says what the file is: `snapshots/main-bytes/gorav-4b651d8d-modules/...` for the three gorav packets, and the
+   export identity (`middots export e64098d, app.js`) for the three middots ones, which is what the earlier packets in this
+   tree already carry. Each of the six `MANIFEST.tsv` files is regenerated from the bytes that ship, so the packet still pins
+   what it carries (`PACKET_MANIFEST_OK rows=11/11/11/14/14/14`).
+
+The gate's two arms, run in this patch:
+
+```
+$ python3 tools/check-packet-paths.py
+BASELINED packets/dia-20261220-1814/wipe-loop-aborts-on-throw/files/pins.tsv:3 /tmp/mx
+PACKET_PATHS_OK packets=242 findings=46 baselined=46
+rc=0
+$ python3 tools/check-packet-paths.py --ignore-baseline
+PATH packets/dia-20261220-1814/wipe-loop-aborts-on-throw/files/pins.tsv:2 /tmp/mx
+PACKET_PATHS_FAIL packets=242 findings=46 baselined=0
+rc=1
+```
