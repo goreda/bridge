@@ -1,0 +1,3 @@
+path	line	anchor	role
+archive/gor/tools/vendor-provision.py	399	print("gate ok=%d missing=%d mismatch=%d unverifiable=%d required_fail=%d"	gate
+archive/gor/tools/vendor-provision.py	393	def verify_pack(root, packdir):	entry

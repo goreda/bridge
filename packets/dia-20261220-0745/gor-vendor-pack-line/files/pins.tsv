@@ -1,0 +1,3 @@
+path	line	anchor	role
+archive/gor/tools/vendor-provision.py	389	print("pack %s %d %s" % (vid, total, vid))	target
+archive/gor/tools/vendor-provision.py	346	def vendor_id(vendor):	identity

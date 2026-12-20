@@ -1,0 +1,4 @@
+piece	path	class	role	required	sha256	hash_source	install_source	depends_on	build_recipe	source_inputs	version	consumers	created_by	history	notes
+mpv	mpv/bin/mpv	fetched	player	required	afd9cf8f7c8ac0018e004e5666fdf56beab15cb321de5f3b6aa85930e53a0a43	manifest	url	-	-	-	1	-	ops	-	-
+node	node/lib/libnode.dylib	fetched	runtime	required	5889468730cead5b2a225d39d8b340e7b8b322e9c7f362568d3c09da43b1493f	manifest	url	-	-	-	1	-	ops	-	-
+mus2	mus2/mus2	built	renderer	optional	unhashed	none	build	-	pyinstaller	-	1	-	ops	-	-
