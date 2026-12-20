@@ -1339,4 +1339,17 @@ two ledgers were byte-identical at both - but a number that does not name its tr
 2. **Every quoted sha names its ref.** A sha handed to main or to a lab says which ref it was read from.
 3. **A measurement is only as good as its base line.** "No change" means no change at a named commit, not a tree
    nobody wrote down.
+## 120. Whether a card was pushed is not measured by its name in an outbound message
 
+Main's instruction, 2026-12-20 09:10, after the desk measured 20 of 21 cards as "not pushed" and was wrong. The proxy
+was the card name appearing in an outbound peer message. It answers a different question: an earlier push was written
+with the packet name, not the card name, so the name search found nothing and reported twenty cards as sitting on the
+desk when nineteen of them had already returned.
+
+1. **The returns ledger and the inbound record are the source.** A card counts as returned when `RETURNS-1NS.md` /
+   `RETURNS-IN2TINCT.md` carries its row, or when an inbound peer message names the card or its dispatch row. "No
+   return" means neither holds it.
+2. **An outbound name search proves nothing either way.** A push written with the packet name, a batch message that
+   lists rows, or a relay through main all leave the card name out of the outbound text, and the card still went.
+3. **A proxy measure that has been wrong once is not used again.** When the question is "did this reach the lab", the
+   answer comes from the lab's side of the record, and a desk measurement that cannot read that side says so.
