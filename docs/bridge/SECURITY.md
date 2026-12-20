@@ -72,3 +72,10 @@ letters. `/Users/<name>` stays `FAIL` too.
 `tools/test-check-bridge-privacy.py` pins both directions: the exact path passes, another name under the same
 directory is refused, a longer name that only starts with the allowed path is refused, a real home name is
 refused. A gate change lands only with a green selftest and a green tree exit code, read directly.
+
+Two worked examples, both from 2026-12-20. The allowance above was written and its five findings went green, but
+the first commit message for that change described the findings in prose and named the bare directory; the commit
+gate read the message and stopped it as `commit_HOME_PATH` before it was pushed. The message was amended, not the
+rule. Earlier the same night a gate result was read through a pipe, the pipe's exit code stood in for the gate's,
+and a red gate was pushed past; the push was not reverted because the finding was not personal data, but the rule
+from then on is the exit code read directly, never through a pipe.
