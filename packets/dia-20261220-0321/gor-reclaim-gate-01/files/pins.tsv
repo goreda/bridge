@@ -1,0 +1,9 @@
+pin	file	line	anchor	role	note
+p1	archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/LifetimeRegistry.swift	317	public func reclaim(_ token: RegistrationToken, proof: ProviderReleaseProof) -> Bool {	target	the reclaim itself; 316 is @discardableResult and 315 is the PROVEN-BARRIER note
+p2	archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/LifetimeRegistry.swift	48	public struct ProviderReleaseProof: Sendable { internal init() {} }	target	the proof type: its only initialiser is internal, so no value can be made outside this module
+p3	archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/LifetimeRegistry.swift	249	    public func register(root context: AnyObject, token: Reservation) -> RegistrationToken? {	target	registration: the entry a reclaim would have to undo
+p4	archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/LifetimeRegistry.swift	232	    public func rollback(_ token: Reservation) -> Bool {	target	the release path the registry already has, beside the reclaim that needs a proof
+p5	AudioUnitSink.swift	425	        guard let rid = registry.register(root: ctx, token: token) else {	caller	product caller 1: AudioUnitSink registers through the registry and keeps the returned id
+p6	AudioUnitSink.swift	1475	                guard let registration=sink.registry.register(root:fresh,token:reservation) else {	caller	product caller 2: the fresh-registration path in the same file
+p7	archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/LifetimeRegistry.swift	315	/// PROVEN-BARRIER RECLAIM: unreachable today (no proof constructible).	measurement	the file's own statement that the reclaim cannot be reached today
+p8	archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/LifetimeRegistry.swift	27	//   * reclaim() still requires a ProviderReleaseProof that NOTHING can	measurement	the caveat 27-30, in the file's words: access-narrowing, NOT a provider-release proof, finding 2 carried not closed
