@@ -35,5 +35,5 @@ printf 'FILES_FAIL 7/8 listed, 0 unlisted\n' "$out" | grep -qF "FILES_FAIL 7/8 l
 rm -rf "$ARM"
 
 echo "checks=$checks fails=$fails"
-if [ "$fails" -eq 0 ]; then echo "ALL_CHECKS_PASS n=2"; exit 0; fi
+if [ "$fails" -eq 0 ]; then echo "ALL_CHECKS_PASS n=$checks"; exit 0; fi
 echo ALL_CHECKS_FAIL; exit 1

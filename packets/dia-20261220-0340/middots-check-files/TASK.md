@@ -33,6 +33,7 @@ Needs `node` (18 or newer) and nothing else; no Swift toolchain, no Xcode.
 - Red: one byte appended to `account.js` -> `content_sha256 mismatch account.js`, `FILES_FAIL 7/8`, exit 1.
 - The checker's own exclusion: `FILES.tsv`, `MAIN-SHA.txt` and anything under `tools/` need no row, or the tool
   would flag itself.
+- `run.sh` prints `ALL_CHECKS_PASS n=4`, and no other control count appears in this card.
 
 ## What the receipt must show
 

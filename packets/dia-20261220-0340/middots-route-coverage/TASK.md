@@ -33,6 +33,7 @@ Needs `node` (18 or newer) and nothing else; no Swift toolchain, no Xcode.
 - Red: `export async function probeNewRoute() {}` appended to the routes file -> `no row probeNewRoute`,
   `ROUTES_FAIL 14/14`, exit 1.
 - A row naming a handler that no longer exists also fails.
+- `run.sh` prints `ALL_CHECKS_PASS n=4`, and no other control count appears in this card.
 
 ## What the receipt must show
 
