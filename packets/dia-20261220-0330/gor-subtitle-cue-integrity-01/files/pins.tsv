@@ -1,0 +1,9 @@
+pin	file	line	anchor	role	note
+p1	archive/gor/Sources/gor/Subtitles/SubtitleView.swift	1583	    func loadCues(_ cues: [(start: Double, end: Double, text: String)]) {	target	the cue path's entry: every cue the picture can show comes through here
+p2	archive/gor/Sources/gor/Subtitles/SubtitleView.swift	1584	        SubtitleCueStore.shared.cues = cues.map { Cue(start: $0.start, end: $0.end, text: $0.text) }	target	the store write: a cue becomes a Cue with a start, an end and a text, and nothing else
+p3	archive/gor/Sources/gor/Subtitles/SubtitleView.swift	1444	        SubtitleCueStore.shared.cues = []	target	the clear, which is the only other write to the store
+p4	archive/gor/Sources/gor/Subtitles/SubtitleView.swift	1591	        let time=SubtitleMenuTiming.lookupTime(playbackTime:playbackTime,delay:subtitleDelay,external:!SubtitleCueStore.shared.cues.isEmpty)	caller	the display path asks the timing source for the time it will test the cues against
+p5	archive/gor/Sources/gor/Subtitles/SubtitleView.swift	1605	        guard !SubtitleCueStore.shared.cues.isEmpty else {	target	the empty guard: the path that leaves without drawing anything
+p6	archive/gor/Sources/gor/Subtitles/SubtitleView.swift	1616	        let cues = SubtitleCueStore.shared.cues	caller	the read of the store, which is where a cue becomes a sample
+p7	archive/gor/Sources/gor/Subtitles/SubtitleView.swift	1622	        // Overlapping cues: the latest-start cue may already be over while an earlier,	measurement	the comment that names the case the selection has to get right
+p8	archive/gor/Sources/gor/Subtitles/SubtitleView.swift	1627	            if time <= cues[lo - back].end { active = cues[lo - back]; break }	target	the active-cue selection: the line a sample's bucket is decided on

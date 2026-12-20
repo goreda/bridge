@@ -1,0 +1,6 @@
+pin	file	line	anchor	role	note
+p1	archive/gor/tools/land_records.py	74	def manifest_counts(names):	target	the manifest count: what the tool reads off a packet's manifest
+p2	archive/gor/tools/land_records.py	91	def delivery_rows():	target	the delivery rows the tool writes
+p3	archive/gor/tools/land_records.py	109	def ledger_rows(names):	target	the ledger rows, built from the manifest's names
+p4	archive/gor/tools/land_records.py	138	def inventory_records():	target	the inventory records
+p5	archive/gor/tools/land_records.py	203	    for step in range(4):	caller	the loop that emits the four steps; the site where the records above are produced per run
