@@ -11,8 +11,7 @@ The card **RETURNED**. It does not close as "no return", and the earlier plan to
 ## The return
 
 - Sent 2026-12-19 17:23:43 (+03), three minutes after the card was placed.
-- Message (private peer message, 2026-12-19), service `agent_peer`, in group channel
-  `groupchat-01M5QDAFEV9X7PTPY7QWN25EB1`.
+- Message (private peer message, 2026-12-19), service `agent_peer`, in (private group channel, 2026-12-19).
 - Carries an 18-row comparison TSV, 3,421 B, whose sha256 the i2i side verified as unchanged, and the i2i side
   told the lab not to send it again.
 - Its own verification line matches this packet: served `ee77a2a1`, packet `9426a81c`, manifest 6 of 6, sha256
