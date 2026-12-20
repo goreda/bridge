@@ -158,3 +158,6 @@ gor-provider-recipe-order	1ns	packets/dia-20261220-0700/gor-provider-recipe-orde
 gor-whisper-pin	1ns	packets/dia-20261220-0700/gor-whisper-pin	2026-12-20T07:00:00+0300	7dac942da9d92a5845269c692f2f38e27eda074029f97e9bfcb3031e699f9b8d		0b0a54d4f98aefe5e6648e180124577920e09ac4b8d3adbec7eeca4be2498a57
 gor-installed-version-record	1ns	packets/dia-20261220-0700/gor-installed-version-record	2026-12-20T07:00:00+0300	49bd4dff5321ecee9944c522d4289faa0a612b6714a8929e4a67f9ab05a87f7a		9983eee2ebeb06d3c61afddfd8c1d068e0c5124b51018cfdb03b44e1ed9c4fed
 gor-import-gate-scope	1ns	packets/dia-20261220-0705/gor-import-gate-scope	2026-12-20T07:05:00+0300	1e77cbd2cf20273828777a02635c6fc70916aea8e61131bc0ea7a9882546feb7		aeb6f3d33ad14d5c05b6481be43d2a13cd4307562de39b668b1c159701664a7c
+gor-sub-end-property	1ns	packets/dia-20261220-0745/gor-sub-end-property	2026-12-20T07:45:00+0300	bd30125a101bbae3879a089a87f016f39655d2665aa0fa427e7830f838f4e9b5		
+gor-vendor-pack-line	1ns	packets/dia-20261220-0745/gor-vendor-pack-line	2026-12-20T07:45:00+0300	e087a9953b653344af6d28a52e55c148bb420d4ac0e361dc63e380e38dbb59aa		
+gor-vendor-verify-pack-gate	1ns	packets/dia-20261220-0745/gor-vendor-verify-pack-gate	2026-12-20T07:45:00+0300	26146664fa19fad480dff653c077eaf70e7be773605de65ca3422b492d18e52d		

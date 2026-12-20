@@ -1413,3 +1413,22 @@ place of an anchor.
 
 Counted at 2026-12-19 22:51 +03: **10 pinned product rows, 10 cut, 0 ready to cut**, plus one needing a pin.
 Counted at 2026-12-20 03:19 +03 by the croupier against DISPATCH and returns: **15 rows, 10 cut and running (1, 2, 6, 7, 8, 9, 11, 12, 14, 15), 4 withdrawn (3, 4, 5, 10), 1 READY-PIN (13), 0 needing a pin**. Row 11 (`gor-reclaim-gate-01`) has no site at all, so its pin cannot be read from a line number: the reclaim in the registry needs its file and line named by the desk first.
+
+## 2026-12-20 07:45 +03 - placed cards, one queue row each (croupier)
+
+Rule from main 07:39: a card with no queue line counts as unplaced; "placed" alone produces no claim.
+
+| card | packet | packet_commit | claim | command | expected |
+| --- | --- | --- | --- | --- | --- |
+| `middots-check-files` | `packets/dia-20261220-0340/middots-check-files` | `dcac23dc0` | does the 8-of-8 claim become a command anyone can run? | `sh run.sh` | `FILES_OK 8/8` |
+| `middots-route-coverage` | `packets/dia-20261220-0340/middots-route-coverage` | `dcac23dc0` | is every exported handler either tested or written down? | `sh run.sh` | `ROUTES_OK 13/13` |
+| `middots-main-sha-blobs` | `packets/dia-20261220-0355/middots-main-sha-blobs` | `dfdee8849` | are the three blob sha1s MAIN-SHA.txt names recomputed correctly? Checker plus run.sh, | `sh run.sh` | `ALL_CHECKS_PASS n=3` |
+| `middots-line-counts` | `packets/dia-20261220-0430/middots-line-counts` | `35f83f5f5` | the lines column of FILES.tsv is the newline count of the file beside it; LINES_OK 8/8 exit 0, red arm on one appended line, | `sh run.sh` | `LINES_OK 8/8` |
+| `middots-two-digests` | `packets/dia-20261220-0430/middots-two-digests` | `35f83f5f5` | in every row of FILES.tsv, both content_sha256 and git_blob describe the file the row names; DIGESTS_OK 8/8 exit 0, red arm on one appended space, | `sh run.sh` | `DIGESTS_OK 8/8` |
+| `middots-short-ref` | `packets/dia-20261220-0435/middots-short-ref` | `07c6f1cae` | the `short:` field MAIN-SHA.txt prints is the prefix of the capture ref printed beside it | `sh run.sh` | `ALL_CHECKS_PASS n=2` |
+| `middots-eight-files` | `packets/dia-20261220-0525/middots-eight-files` | `d454abc74` | The sentence 'The eight files this lane changes' names the same count FILES.tsv carries | `sh run.sh` | `ALL_CHECKS_PASS n=3` |
+| `middots-export-unique` | `packets/dia-20261220-0525/middots-export-unique` | `d454abc74` | No exported name in the middots tree is exported by two different files | `sh run.sh` | `ALL_CHECKS_PASS n=3` |
+| `middots-ref-binding` | `packets/dia-20261220-0525/middots-ref-binding` | `d454abc74` | Every row in middots FILES.tsv carries the capture ref printed in MAIN-SHA.txt | `sh run.sh` | `ALL_CHECKS_PASS n=3` |
+| `middots-test-coverage` | `packets/dia-20261220-0525/middots-test-coverage` | `d454abc74` | Every file under test/ is listed in FILES.tsv | `sh run.sh` | `ALL_CHECKS_PASS n=3` |
+| `middots-cache-token` | `packets/dia-20261220-0655/middots-cache-token` | `4fcbf5bdd` | In the four browser files the lane ships, every relative module specifier (55 occurrences) ends with the identical query token `?v=20261211-capture-chip-r2`, and no other `?v=` value appears anywhere in the eight files | `sh run.sh` | `ALL_CHECKS_PASS n=4` |
+| `middots-import-resolution` | `packets/dia-20261220-0655/middots-import-resolution` | `4fcbf5bdd` | Of the 47 distinct relative specifiers the eight files use, exactly four resolve to a file the lane itself carries (`./account.js`, `./sync.js`, `./wipe-recovery.js`, `../src/magic-link-routes.mjs`) and the other 43 resolve outside the lane | `sh run.sh` | `ALL_CHECKS_PASS n=4` |

@@ -1288,3 +1288,17 @@ path: the token is never allowed, because every name under that directory can be
 two-way test - the exact path passes, any other name under it is refused, a longer name that only starts with it is
 refused, and a real home name is refused - and its reason in `SECURITY.md`. A gate change lands only with a green
 selftest and a green tree exit code read directly, never through a pipe.
+
+## 116. A placed card without a queue line is not placed
+
+Main's instruction, 2026-12-20 07:39. Twelve cards sat in the labs' INBOX files with every ledger row correct and
+no line in `QUEUE-1NS.md` or `QUEUE-IN2TINCT.md`; the labs read the queues, so their queue read zero and no claim
+came back, and 249 stalls traced to that one pattern. `placed` alone produces no claim.
+
+1. **The queue line is part of the placement.** The same round that writes the CROUPIER rows, the DISPATCH row and
+   the inbox line also writes the card's line to the queue of the lab the card was cut for.
+2. **Four facts, one line.** Card name, packet path, the packet commit that carries the card's bytes today, and the
+   card's one-line claim. A re-point refreshes the commit on the line; it does not add a second line.
+3. **A card in the wrong queue is as absent as a card in none.** The lab named by the card's own id series or by
+   the queue file that named it decides which queue.
+
