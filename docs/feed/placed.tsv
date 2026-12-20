@@ -187,3 +187,4 @@ f2-discriminators	1ns	packets/dia-20261220-1303/f2-discriminators	2026-12-20T13:
 stem-hyphen-defect	1ns	packets/dia-20261220-1302/stem-hyphen-defect	2026-12-20T13:02:00+0300	988d6a7d63d0a7b463cce86fcbeb0d67486b531d0fdc4f0c2c666d87834214aa		
 middots-recovery-write-paths	in2	packets/dia-20261220-1304/middots-recovery-write-paths	2026-12-20T13:04:00+0300	ef9fe82e843c15cc634947ccd686d0a17392b03774a5b9b796d1f43aad3db219		
 middots-eviction-scope	in2	packets/dia-20261220-1305/middots-eviction-scope	2026-12-20T13:05:00+0300	aaba98fb1d74297a2e0b3c36be3d22deea76a008ccbb3b2989b4aa0e53385fe3		
+f2-plain-tests-component	1ns	packets/dia-20261220-1308/f2-plain-tests-component	2026-12-20T13:08:00+0300	adefa97a085117b6e208e41999ee638b0a5f5031536d583fd74e205ba4030816		5fc985e8b89e061459769dfe4a51b182dd3172c8c3d8ca67c39f58f11158b35a

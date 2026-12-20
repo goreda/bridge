@@ -12899,3 +12899,18 @@ packets/dia-20261220-1305/middots-eviction-scope/files/check-pins.py	goreda/brid
 packets/dia-20261220-1305/middots-eviction-scope/files/pins.tsv	goreda/bridge@9bdc115799d0c92f83386e95f419f4f82fc0843b	middots-eviction-scope	2026-12-20T13:06:48+03:00				
 packets/dia-20261220-1305/middots-eviction-scope/files/sync.js	goreda/bridge@9bdc115799d0c92f83386e95f419f4f82fc0843b	middots-eviction-scope	2026-12-20T13:06:48+03:00				
 packets/dia-20261220-1305/middots-eviction-scope/run.sh	goreda/bridge@9bdc115799d0c92f83386e95f419f4f82fc0843b	middots-eviction-scope	2026-12-20T13:06:48+03:00				
+packets/dia-20261220-1308/f2-plain-tests-component/MANIFEST.tsv	goreda/bridge@d4be499dde6f4b7ed85fdd223057b86998006c1c	f2-plain-tests-component	2026-12-20T13:11:03+03:00				2026-12-20T13:11:09+03:00
+packets/dia-20261220-1308/f2-plain-tests-component/SPEC.md	goreda/bridge@d4be499dde6f4b7ed85fdd223057b86998006c1c	f2-plain-tests-component	2026-12-20T13:11:03+03:00				2026-12-20T13:11:09+03:00
+packets/dia-20261220-1308/f2-plain-tests-component/files/check-f2-plain.py	goreda/bridge@ac2c68bdf8ead02120c0a0e94ef63c18ff483185	f2-plain-tests-component	2026-12-20T13:11:03+03:00				
+packets/dia-20261220-1308/f2-plain-tests-component/files/check-structure-after.sh	goreda/bridge@ac2c68bdf8ead02120c0a0e94ef63c18ff483185	f2-plain-tests-component	2026-12-20T13:11:03+03:00				
+packets/dia-20261220-1308/f2-plain-tests-component/files/check-structure-before.sh	goreda/bridge@ac2c68bdf8ead02120c0a0e94ef63c18ff483185	f2-plain-tests-component	2026-12-20T13:11:03+03:00				
+packets/dia-20261220-1308/f2-plain-tests-component/files/fx-hyphen-tests/Sources/gor/media-tests/FooTests.swift	goreda/bridge@ac2c68bdf8ead02120c0a0e94ef63c18ff483185	f2-plain-tests-component	2026-12-20T13:11:03+03:00				
+packets/dia-20261220-1308/f2-plain-tests-component/files/fx-hyphen-tests/docs/STATIONS.tsv	goreda/bridge@ac2c68bdf8ead02120c0a0e94ef63c18ff483185	f2-plain-tests-component	2026-12-20T13:11:03+03:00				
+packets/dia-20261220-1308/f2-plain-tests-component/files/fx-hyphen-tests/list.txt	goreda/bridge@ac2c68bdf8ead02120c0a0e94ef63c18ff483185	f2-plain-tests-component	2026-12-20T13:11:03+03:00				
+packets/dia-20261220-1308/f2-plain-tests-component/files/fx-plain-tests-dir/Sources/gor/tests/FooTests.swift	goreda/bridge@ac2c68bdf8ead02120c0a0e94ef63c18ff483185	f2-plain-tests-component	2026-12-20T13:11:03+03:00				
+packets/dia-20261220-1308/f2-plain-tests-component/files/fx-plain-tests-dir/docs/STATIONS.tsv	goreda/bridge@ac2c68bdf8ead02120c0a0e94ef63c18ff483185	f2-plain-tests-component	2026-12-20T13:11:03+03:00				
+packets/dia-20261220-1308/f2-plain-tests-component/files/fx-plain-tests-dir/list.txt	goreda/bridge@ac2c68bdf8ead02120c0a0e94ef63c18ff483185	f2-plain-tests-component	2026-12-20T13:11:03+03:00				
+packets/dia-20261220-1308/f2-plain-tests-component/files/fx-testing-dir/Sources/gor/testing/FooTests.swift	goreda/bridge@ac2c68bdf8ead02120c0a0e94ef63c18ff483185	f2-plain-tests-component	2026-12-20T13:11:03+03:00				
+packets/dia-20261220-1308/f2-plain-tests-component/files/fx-testing-dir/docs/STATIONS.tsv	goreda/bridge@ac2c68bdf8ead02120c0a0e94ef63c18ff483185	f2-plain-tests-component	2026-12-20T13:11:03+03:00				
+packets/dia-20261220-1308/f2-plain-tests-component/files/fx-testing-dir/list.txt	goreda/bridge@ac2c68bdf8ead02120c0a0e94ef63c18ff483185	f2-plain-tests-component	2026-12-20T13:11:03+03:00				
+packets/dia-20261220-1308/f2-plain-tests-component/run.sh	goreda/bridge@ac2c68bdf8ead02120c0a0e94ef63c18ff483185	f2-plain-tests-component	2026-12-20T13:11:03+03:00				
