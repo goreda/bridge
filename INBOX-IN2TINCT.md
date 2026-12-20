@@ -316,3 +316,5 @@ gor-export-speed-02 placed at 0a230557: 2 pins in archive/gor/Sources/gor/Export
 
 middots-check-files placed at cd7d31dc: does the 8-of-8 claim become a command anyone can run? Checker plus run.sh, both arms measured on the snapshot the pins were read from (FILES_OK 8/8 exit 0; one byte appended to account.js gives FILES_FAIL 7/8 exit 1, ALL_CHECKS_PASS n=2).
 middots-route-coverage placed at cd7d31dc: is every exported handler either tested or written down? ROUTES_OK 13/13 (1 tested, 12 written down, exit 0; a new export gives ROUTES_FAIL 14/14, exit 1). The coverage table ships with the card and invents no tests.
+
+middots-main-sha-blobs placed at 47c6c521: are the three blob sha1s MAIN-SHA.txt names recomputed correctly? Checker plus run.sh, ALL_CHECKS_PASS n=2.

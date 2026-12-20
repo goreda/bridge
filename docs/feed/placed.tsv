@@ -114,3 +114,6 @@ gor-export-speed-02	in2	packets/dia-20261220-0330/gor-export-speed-02	2026-12-20
 middots-check-files	in2	packets/dia-20261220-0340/middots-check-files	2026-12-20T03:40:00+0300	2d2fda657db0e37f148b3e00ef6d00e5f70409eb44b197b06f6ecb8c6fa27e82		
 gorav-check-manifest	1ns	packets/dia-20261220-0340/gorav-check-manifest	2026-12-20T03:41:00+0300	987bfa947b5d4e66f2b76c90dcb5acd221207ff1d9abe18657b25f3e7800c509		ed37f431d17b1cbe2f91cd9ce865467bf60eb0bf8a401f8afe90ee34f7f5993c
 middots-route-coverage	in2	packets/dia-20261220-0340/middots-route-coverage	2026-12-20T03:42:00+0300	a43b3203b94e17e9f5f45621cfc64697b966b19ecb4cafae78b4114dbc994afe		
+gorav-named-absences	1ns	packets/dia-20261220-0355/gorav-named-absences	2026-12-20T03:55:00+0300	43f8ac79638df04cf35423bd0d7c7ffc40dafa32f3f5472f282865652e2635f2		
+gorav-module-counts	1ns	packets/dia-20261220-0355/gorav-module-counts	2026-12-20T03:55:00+0300	425d05918dd6db5c891621b25afe1f11265970253c1921ae8f13947484394708		
+middots-main-sha-blobs	in2	packets/dia-20261220-0355/middots-main-sha-blobs	2026-12-20T03:55:00+0300	21d608d056470215e152c0d10d48c1c908175d24829df09c7e52641ad9dbab9b		
