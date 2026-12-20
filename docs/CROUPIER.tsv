@@ -12381,8 +12381,8 @@ packets/dia-20261220-0435/gorav-return-shape/MANIFEST.tsv	goreda/bridge@4483a36d
 packets/dia-20261220-0435/gorav-return-shape/SPEC.md	goreda/bridge@4483a36d4b7397e827c4c44ccdf3039e3b70b30f	gorav-return-shape	2026-12-20T04:35:04+03:00		
 packets/dia-20261220-0435/gorav-return-shape/files/check-return-shape.py	goreda/bridge@4483a36d4b7397e827c4c44ccdf3039e3b70b30f	gorav-return-shape	2026-12-20T04:35:04+03:00		
 packets/dia-20261220-0435/gorav-return-shape/run.sh	goreda/bridge@4483a36d4b7397e827c4c44ccdf3039e3b70b30f	gorav-return-shape	2026-12-20T04:35:04+03:00		
-packets/dia-20261220-0435/middots-short-ref/MANIFEST.tsv	goreda/bridge@4483a36d4b7397e827c4c44ccdf3039e3b70b30f	middots-short-ref	2026-12-20T04:35:04+03:00		
-packets/dia-20261220-0435/middots-short-ref/SPEC.md	goreda/bridge@4483a36d4b7397e827c4c44ccdf3039e3b70b30f	middots-short-ref	2026-12-20T04:35:04+03:00		
+packets/dia-20261220-0435/middots-short-ref/MANIFEST.tsv	goreda/bridge@07c6f1caea4a7654ffb4c194433abe30cfdddfa6	middots-short-ref	2026-12-20T06:37:16+03:00		
+packets/dia-20261220-0435/middots-short-ref/SPEC.md	goreda/bridge@07c6f1caea4a7654ffb4c194433abe30cfdddfa6	middots-short-ref	2026-12-20T06:37:16+03:00		
 packets/dia-20261220-0435/middots-short-ref/files/check-short-ref.py	goreda/bridge@4483a36d4b7397e827c4c44ccdf3039e3b70b30f	middots-short-ref	2026-12-20T04:35:04+03:00		
 packets/dia-20261220-0435/middots-short-ref/run.sh	goreda/bridge@4483a36d4b7397e827c4c44ccdf3039e3b70b30f	middots-short-ref	2026-12-20T04:35:04+03:00		
 packets/dia-20261220-0523/cards/gorav-absence-claim/MANIFEST.tsv	goreda/bridge@a41bc9f9d046b1777256e154be001d9bb48877bb	gorav-absence-claim	2026-12-20T05:31:56+03:00		
@@ -12491,3 +12491,4 @@ packets/dia-20261220-0525/gorav-import-order/LEDGER-NOTE.md	goreda/bridge@8f4c79
 packets/dia-20261220-0525/gorav-atomics-triplet/LEDGER-NOTE.md	goreda/bridge@1497fc1cc272392913fba1c03ecf59a62eff297a	gorav-atomics-triplet	2026-12-20T06:26:45+03:00		
 packets/dia-20261220-0525/gorav-manifest-coverage/LEDGER-NOTE.md	goreda/bridge@1497fc1cc272392913fba1c03ecf59a62eff297a	gorav-manifest-coverage	2026-12-20T06:26:45+03:00		
 packets/dia-20261220-0525/gorav-module-nonempty/LEDGER-NOTE.md	goreda/bridge@1497fc1cc272392913fba1c03ecf59a62eff297a	gorav-module-nonempty	2026-12-20T06:26:45+03:00		
+packets/dia-20261220-0435/middots-short-ref/LEDGER-NOTE.md	goreda/bridge@b9742c00ebf1c97d4f246104b044665cb93e7396	middots-short-ref	2026-12-20T06:37:32+03:00		
