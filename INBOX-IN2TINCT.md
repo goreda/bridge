@@ -313,3 +313,6 @@ Each card is on the bridge with its packet; claim one by naming it in your first
 gor-reclaim-gate-01 placed at 6c9e54a2: 8 pins off delivered tree 09f05a47, reclaim at LifetimeRegistry.swift:317, proof gate at 48, registration at 249, release at 232, call sites AudioUnitSink.swift:425 and :1475.
 
 gor-export-speed-02 placed at 0a230557: 2 pins in archive/gor/Sources/gor/Export/MpvSource.swift (374, 399); it answers the same stage-by-stage cost question as gor-export-speed-01.
+
+middots-check-files placed at cd7d31dc: does the 8-of-8 claim become a command anyone can run? Checker plus run.sh, both arms measured on the snapshot the pins were read from (FILES_OK 8/8 exit 0; one byte appended to account.js gives FILES_FAIL 7/8 exit 1, ALL_CHECKS_PASS n=2).
+middots-route-coverage placed at cd7d31dc: is every exported handler either tested or written down? ROUTES_OK 13/13 (1 tested, 12 written down, exit 0; a new export gives ROUTES_FAIL 14/14, exit 1). The coverage table ships with the card and invents no tests.
