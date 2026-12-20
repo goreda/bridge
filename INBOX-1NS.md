@@ -1149,8 +1149,4 @@ gor-import-gate-scope re-pointed at a85db27c (revision 2, a limits section was w
 gor-sub-end-property re-pointed at 3a49822e: The mpv property path `sub-start` has a read path - `public func subStart(` at `SubtitleCueOutput.swift:94`, answering `startSeconds` on line 97, with ten tests at `cue-output-tests/main.swift:384-397` - and `sub-end` has none: the string `subEnd` does not occur anywhere under `Packages/gorav/Sources`.; ALL_CHECKS_PASS n=4. Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by 1ns, read-only.
 gor-vendor-pack-line re-pointed at 5d4ca337: `tools/vendor-provision.py --pack <store>` writes the vendor tree as one payload under; ALL_CHECKS_PASS n=4. Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by 1ns, read-only.
 gor-vendor-verify-pack-gate re-pointed at 5d4ca337: `tools/vendor-provision.py --verify-pack <payload>` restores every row whose payload bytes hash; ALL_CHECKS_PASS n=4. Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by 1ns, read-only.
-
-
-
-
-
+middots-wipe-marker-binding placed at 619b00fd: an unknown-wipe marker binds to the account by the sha256 of the active sync token and never by the token itself (`wipe-recovery.js:14`), a marker bound to another account is notice-only on this one and never a block (`wipe-recovery.js:65`), and a successful wipe clears only a marker that is absent, dismissed, or bound to the account whose wipe succeeded - a foreign undismissed marker survives (`wipe-recovery.js:104`).; RECEIPT middots-wipe-marker-binding cases=4 pass=4 fail=0. Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by 1ns, read-only.
