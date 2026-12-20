@@ -1387,7 +1387,9 @@ for in2tinct. No synthetic card appears here or anywhere: rule 105 forbids it ou
 stays `NEEDS-PIN` with the missing pin reported to main.
 
 `State` is `CUT <date>` (the card exists on the bridge at that id), `READY` (the pins are in hand, the card can be cut
-in the next round) or `NEEDS-PIN` (worth asking, but the desk holds no literal line text, so it is not a row yet).
+in the next round), `READY-PIN` (the work item is named and accepted, and its pin has not been read yet: the row is
+a place in the queue, not a card) or `NEEDS-PIN` (worth asking, but the desk holds no literal line text, so it is not
+a row yet).
 Every pin below is the line's own text, read off the delivery tree by the architect; no row carries a description in
 place of an anchor.
 
@@ -1404,6 +1406,10 @@ place of an anchor.
 | 9 | `gor-fade-completion-01` | is the completion called on every path that ends a fade, including the terminal one? | Brightness.swift:177, :180, :200 | CUT 2026-12-19 23:10 |
 | 10 | `gor-retention-conditions-01` | in the emitted failure line, are the three retention conditions distinguishable? | AudioUnitSink.swift:141, :142, :143 | WITHDRAWN 2026-12-19 (triage block 2494 section 4) |
 | 11 | `gor-reclaim-gate-01` | is the reclaim in the registry reachable without a complete proof? | PlaybackRegistry (site not yet pinned) | NEEDS-PIN: the reclaim's literal lines were not supplied |
+| 12 | `gor-subtitle-cue-integrity-01` | does a subtitle cue reach the picture with its timing and placement intact, and is a dropped cue named? | not in hand: the ready work item main named at 03:19; the pin comes off the delivery tree | READY-PIN |
+| 13 | `gor-crop-outside-ui-01` | does the crop applied outside the UI agree with the rectangle the UI shows? | not in hand: the ready work item main named at 03:19; the pin comes off the delivery tree | READY-PIN |
+| 14 | `gor-export-speed-02` | does the export path spend its time where this work item says it does, and does the change meet the ceiling it claims? | not in hand: the ready work item main named at 03:19; distinct from gor-export-speed-01, which is cut | READY-PIN |
+| 15 | `gor-delivery-tool-fidelity-01` | does the delivery tool place a packet byte-exact - paths, manifest and post digest - and does it refuse one that does not match? | not in hand: the ready work item main named at 03:19; the pin comes off the delivery tree | READY-PIN |
 
 Counted at 2026-12-19 22:51 +03: **10 pinned product rows, 10 cut, 0 ready to cut**, plus one needing a pin.
-Counted at 2026-12-20 03:19 +03 by the croupier against DISPATCH and returns: **11 rows, 6 cut and running (1, 2, 6, 7, 8, 9), 4 withdrawn (3, 4, 5, 10), 0 ready to cut, 1 needing a pin (11)**. Row 11 (`gor-reclaim-gate-01`) has no site at all, so its pin cannot be read from a line number: the reclaim in the registry needs its file and line named by the desk first.
+Counted at 2026-12-20 03:19 +03 by the croupier against DISPATCH and returns: **15 rows, 6 cut and running (1, 2, 6, 7, 8, 9), 4 withdrawn (3, 4, 5, 10), 4 READY-PIN (12, 13, 14, 15), 1 needing a pin (11)**. Row 11 (`gor-reclaim-gate-01`) has no site at all, so its pin cannot be read from a line number: the reclaim in the registry needs its file and line named by the desk first.

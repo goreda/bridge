@@ -2285,7 +2285,9 @@ for 1ns. No synthetic card appears here or anywhere: rule 105 forbids it outrigh
 stays `NEEDS-PIN` with the missing pin reported to main.
 
 `State` is `CUT <date>` (the card exists on the bridge at that id), `READY` (the pins are in hand, the card can be cut
-in the next round) or `NEEDS-PIN` (worth asking, but the desk holds no literal line text, so it is not a row yet).
+in the next round), `READY-PIN` (the work item is named and accepted, and its pin has not been read yet: the row is
+a place in the queue, not a card) or `NEEDS-PIN` (worth asking, but the desk holds no literal line text, so it is not
+a row yet).
 Every pin below is the line's own text, read off the delivery tree by the architect; no row carries a description in
 place of an anchor.
 
@@ -2304,6 +2306,10 @@ place of an anchor.
 | 11 | `gor-hdr-ramp-callers-01` | do the two HDR apply callers emit the same note for the same input? | photon.lua:5679, :5903, :5959 | NEEDS-PIN: the HDR note's fields are not literal text in hand |
 | 12 | `1ns-2502e` | does the zoom change the picture's height, or only the fov inside vr180_look? | vr180-look.lua:1439, :1454 (LAB 2502e, delivery base 77890183) | WITHDRAWN 2026-12-20 (superseded by 1ns-2502h; DISPATCH 728, commit 667738f2) |
 | 13 | `1ns-2502h` | does the zoom change the picture's height, or only the fov inside vr180_look? | vr180-look.lua, 17 pins read at delivered base 09f05a47 (LAB 2502h) | WITHDRAWN 2026-12-20 03:18 (owner parked the 3D zoom and ui line at 03:17 and rolled the build back; the five questions are permanently NOT_RUN; DISPATCH 729, commit 109c41317) |
+| 14 | `gor-subtitle-cue-integrity-01` | does a subtitle cue reach the picture with its timing and placement intact, and is a dropped cue named? | not in hand: the ready work item main named at 03:19; the pin comes off the delivery tree | READY-PIN |
+| 15 | `gor-crop-outside-ui-01` | does the crop applied outside the UI agree with the rectangle the UI shows? | not in hand: the ready work item main named at 03:19; the pin comes off the delivery tree | READY-PIN |
+| 16 | `gor-export-speed-02` | does the export path spend its time where this work item says it does, and does the change meet the ceiling it claims? | not in hand: the ready work item main named at 03:19; distinct from gor-export-speed-01, which is cut | READY-PIN |
+| 17 | `gor-delivery-tool-fidelity-01` | does the delivery tool place a packet byte-exact - paths, manifest and post digest - and does it refuse one that does not match? | not in hand: the ready work item main named at 03:19; the pin comes off the delivery tree | READY-PIN |
 
 Counted at 2026-12-19 22:51 +03: **10 pinned product rows, 10 cut, 0 ready to cut**, plus one needing a pin.
-Counted at 2026-12-20 03:19 +03 by the croupier against DISPATCH and returns: **13 rows, 7 cut and running (rows 2, 3, 4, 6, 7, 8, 10), 5 withdrawn (1, 5, 9, 12, 13), 0 ready to cut, 1 needing a pin (11)**. Nothing in this table can be cut by the desk tonight except row 11, and row 11 has no literal pin text: the HDR note's fields at photon.lua:5679, :5903, :5959 are past the end of every photon.lua the bridge holds (the largest is 7201 lines, src/gor@5b41d868), so those lines have to come off the delivery tree the desk reads.
+Counted at 2026-12-20 03:19 +03 by the croupier against DISPATCH and returns: **17 rows, 7 cut and running (rows 2, 3, 4, 6, 7, 8, 10), 5 withdrawn (1, 5, 9, 12, 13), 4 READY-PIN (14, 15, 16, 17), 1 needing a pin (11)**. Nothing in this table can be cut by the desk tonight except row 11, and row 11 has no literal pin text: the HDR note's fields at photon.lua:5679, :5903, :5959 are past the end of every photon.lua the bridge holds (the largest is 7201 lines, src/gor@5b41d868), so those lines have to come off the delivery tree the desk reads.
