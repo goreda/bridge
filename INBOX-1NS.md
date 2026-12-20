@@ -1090,3 +1090,7 @@ withdrawn.
 1ns-2502h placed at 616c619a: base 09f05a47, 17 pins, five acceptance questions, no build claim; 1ns-2502e withdrawn, the two do not run together.
 
 gor-hdr-ramp-callers-01 placed at 1e05e6f1: 5 pins off delivered tree 09f05a47 (photon.lua 8348 lines, blob 3471d006), the write at 5679 and the two apply callers at 5903 and 5959 with caller 2 gate at 5958.
+
+gor-subtitle-cue-integrity-01 placed at 0a230557: 8 pins in archive/gor/Sources/gor/Subtitles/SubtitleView.swift (1583, 1584, 1444, 1591, 1605, 1616, 1622, 1627), read off the delivered tree.
+gor-delivery-tool-fidelity-01 placed at 0a230557: 5 pins in archive/gor/tools/land_records.py (74, 91, 109, 138, 203).
+gor-hdr-ramp-callers-01 SUPERSEDED at 03:29: the desk is re-pinning it; do not run this revision, the replacement lands under the same card id.

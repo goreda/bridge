@@ -108,3 +108,6 @@ gor-retention-conditions-01	in2	packets/dia-20261219-2310/gor-retention-conditio
 1ns-2502h	1ns	packets/dia-20261220-0312/1ns-2502h	2026-12-20T03:12:00+0300	c538e5e8e4ee1f5d83c96e4fde8c4e10942b2bd01c7ffd56b9bbc4fa4d57bd8c		
 gor-hdr-ramp-callers-01	1ns	packets/dia-20261220-0320/gor-hdr-ramp-callers-01	2026-12-20T03:21:00+0300	c3edbc2d093b8dc7fb64da021942f20ab6af1a1635d0af7b68aa56a28afc16f6		
 gor-reclaim-gate-01	in2	packets/dia-20261220-0321/gor-reclaim-gate-01	2026-12-20T03:23:00+0300	7214cdf78eac8e5aba7acba6858f891ef486fae4d49197c0b42ba9750b07b151		
+gor-subtitle-cue-integrity-01	1ns	packets/dia-20261220-0330/gor-subtitle-cue-integrity-01	2026-12-20T03:30:00+0300	4e7618bedbf85f17a08e7e2487b16b5a3c0f2012787516c82f27444bc3b9b4c8		
+gor-delivery-tool-fidelity-01	1ns	packets/dia-20261220-0330/gor-delivery-tool-fidelity-01	2026-12-20T03:32:00+0300	b27664ceea00dd4d0a0c5a0c006164f0e40597808dd3f8026d908061a9ab4d12		
+gor-export-speed-02	in2	packets/dia-20261220-0330/gor-export-speed-02	2026-12-20T03:31:00+0300	d79d0b95d96dc62e50bf053d2ed2c1e8fc602590bcb864311491c19f9dc8c895		
