@@ -1,0 +1,2 @@
+path	line	anchor	role
+archive/gor/tools/check-import-order.py	59	# #elseif / #else: same depth, new branch, new context	target
