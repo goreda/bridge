@@ -112,3 +112,18 @@ waiting on: the desk's packets for 201 to 205 in rank order, and the two held ro
 Every row on this shelf is already decided, so the shelf holds no cut-ready card: 1, 7 and 8 are CUT, 4, 5 and 6 are
 DROPPED with their line evidence, 9 is FOLDED into in2-189, and 10 is NOT CUT with its reason. Nothing here was read
 again today because nothing here is still a candidate; the shelf needs new W2 rows rather than a re-read of these.
+
+## Not cut, 2026-12-20 09:50 (+03): three subjects whose material is not on the bridge tree
+
+Main named these three from the night's findings. Each is a real card, and none can be cut under rule 110 - a card is
+cut only when every file it names is on the bridge tree - because the files it would name are not there. They stay on
+the shelf, with the files they need, until a tree carrying them is on the bridge.
+
+| Subject | The claim the card would carry | Files it needs, none of them on the bridge today |
+| --- | --- | --- |
+| root client suite harness | every slice-eval harness gives a named error when it meets an identifier that is not in context, and all four custody files use that wrapper | `test/_harness.mjs` and the four custody files under `test/`; the bridge's middots slice is ten files and carries two test files, neither of them the harness |
+| cut-release manifest and prefix | a new root file is taken into the manifest and into its prefix directory, and the import-graph check catches a missing module | the cut-release tool and `check-client-import-graph.mjs`; neither name occurs anywhere on the bridge |
+| mail probe transport rows | the probe writes the transport path on every row, and no row is left fetching the same zone | `service/tools/mail-flows-probe.mjs`; the 0430 packet pins it at :13/:14/:15/:87 and the file itself is not on the bridge |
+
+No card is cut for any of the three, and no packet is opened: an open packet whose pins name absent files is a card
+that cannot go green, which is the defect the 2245 packet is already an example of.

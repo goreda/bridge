@@ -886,3 +886,13 @@ that does not read does not go into a card, and a HELD reason is written only fr
 | B08 `LAUNCH-sub-visibility` | already built: `GorAVPlaybackCore/PlaybackCore.swift:50` states the launch behaviour `--sub-visibility=no` is `init(subtitlesVisible: false)` | CLOSED: gap gone, no card |
 | B09 `PROP-sub-start/end` | `subStart` reads at `GorAVSubtitles/SubtitleCueOutput.swift:94` with its answer on `:97` and ten tests at `cue-output-tests/main.swift:384-397`; `subEnd` occurs in no `.swift` file under `Packages/gorav/Sources` | CUT as `gor-sub-end-property` (packets/dia-20261220-0745) |
 | B10 `CONF-global-sub-ass-override` follow-through | the policy type reads in `SubtitlePlan.swift` (11 `override` mentions); the caller question was not read to a line today | OPEN: needs its own read before a cut |
+
+## Not cut, 2026-12-20 09:50 (+03): the vendor manifest's install lines
+
+Main named this subject from the night's findings: every part's `notes` field should carry the single line printed at
+install (for mpv the line reads `CLEAN-MACHINE INSTALL LINE: NONE ... donor path only`), and the card would claim that
+every part carries one and name the part that does not.
+
+Not cut under rule 110: the string `CLEAN-MACHINE INSTALL LINE` does not occur in any snapshot on the bridge, and the
+product tree carries `archive/gor/architecture/manifest.tsv`, not the vendor manifest with the `notes` field. The card
+waits for a tree that carries it.
