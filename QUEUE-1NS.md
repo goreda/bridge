@@ -2384,3 +2384,14 @@ Two notes carried with this row, not into the claim cell:
 
 - **LATEST evidence boundary.** Ancestry cannot be computed here, so the "older" statement rests on a content subset (638 versus 744 lines) and on bridge publish dates (2026-11-22 versus 2026-12-20). That is not ancestry, and the row does not claim it is.
 - **F1.** `LiveCaption` does not carry its own name. That is out of scope for this card and is counted as a separate row.
+
+| `latest-snapshot-stale` | `packets/dia-20261220-1235/latest-snapshot-stale` | `1720c353` | LATEST carries product commit 2ddfc14e and last changed on the bridge on 2026-11-28, while four snapshots published beside it carry a later change and a different source commit, the newest at 2026-12-20 07:39 | read-only review: read files/snapshots.tsv and confirm the LATEST row against the four later rows; do not run run.sh | `RECEIPT latest-snapshot-stale checks=5 fail=0` | CUT 2026-12-20 12:35; commit cell names the base and re-pins when the packet lands; desk run green (lab re-verification not done) |
+
+Carried with this row, out of the claim cell: the card does not say **why** the directory is stale - a stale copy, an
+unrefreshed marker, or two paths reading the same table are all consistent with what it measured - and it carries no
+ancestry claim.
+
+| `livecaption-namesake` | `packets/dia-20261220-1240/livecaption-namesake` | `1720c353` | LiveCaption.swift declares LiveCaptionRenderMode, LiveCaptionController, LiveCaptionBlocks and SubtitleSampleGovernor and no type named LiveCaption, so the structure gate reports F1 for it while its 4-line header is valid | read-only review: read files/units/Subtitles/LiveCaption.swift:23, :29, :651 and :706 and the gate's F1 rule; do not run run.sh | `RECEIPT livecaption-namesake checks=4 fail=0` | CUT 2026-12-20 12:40; commit cell names the base and re-pins when the packet lands; desk run green (lab re-verification not done) |
+
+Carried with this row, out of the claim cell: the card does not decide the fix. Whether a type should carry the station's
+name, or whether a station unit may be a bundle of related types, is a product decision and not the card's.

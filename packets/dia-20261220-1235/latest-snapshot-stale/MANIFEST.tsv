@@ -1,0 +1,5 @@
+path	bytes	sha256	role
+SPEC.md	1704	2ab92616fbba8ac7117237197743d6015fd4d6fc84c7c9103ae734e635829112	card
+run.sh	437	e4356b074cfab4e7404467b0980b0905bd28fdf83a88ad0a3d48fdfd860a396b	check
+files/check-latest-stale.py	2212	236fe70f2774daa53af23bc1110651bf07a3a38f3069c11c08ba2b354cde55b8	payload
+files/snapshots.tsv	1979	b0270b4b5aad39b11d439ac43a3d57269b3ecbdc3384427e1df52cad5911cd65	payload

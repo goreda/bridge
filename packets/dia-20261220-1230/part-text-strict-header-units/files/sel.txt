@@ -1,0 +1,2 @@
+Sources/gor/Subtitles/LiveCaption.swift
+Sources/gor/Subtitles/SubtitleView.swift

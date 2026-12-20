@@ -1554,3 +1554,17 @@ round counted 38 of them as disagreements. Both readings are wrong for the same 
    those words, or it is not used for a comparison.
 3. **The count travels with the claim.** `KIND_CELL rows=159 EMPTY_KIND=0 UNRESOLVED=24 CONFLICT=1 AGREES=134` is what a
    reader gets instead of a number that hides 152 blanks.
+
+## 133. The header rule runs in --changed-files mode, and that is a decision
+
+Main's decision, 2026-12-20 12:25, after the desk measured `check-structure.sh:261` - `if g12: continue` - and reported
+that a whole gor tree hands the per-file gor checks to gate 12. The header rule is not applied there, and that is
+deliberate: checking every file's header on every run keeps the gate red for old files forever, the same reasoning that
+made a commit-message identifier a warning rather than a block.
+
+1. **Changed files are where the rule runs.** `--changed-files` applies the header rule to the files a round touches; a
+   whole-tree gor run does not, and no card may read that silence as a pass.
+2. **A snapshot is not edited.** The tool inside `snapshots/` is a byte copy of a product commit; the desk pins it and
+   reads it, and a fix to the tool is a card against the product, not an edit here.
+3. **The reasoning is recorded as a decision.** 199en A9 predates this desk's record: this rule says what the desk
+   decided on 2026-12-20, not what the original author measured.
