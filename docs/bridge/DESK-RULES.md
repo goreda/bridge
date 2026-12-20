@@ -1630,3 +1630,40 @@ rule is the answer written where the next seat will read it.
 4. **A push request is answered, not rediscovered.** The reply is the rule 95 measurement, quoted once, plus the
    handover material: card name, patch sha256, the patch's own commit, and the base. The desk does not attempt the
    push to see whether the seat changed.
+
+## 137. The desk does not read bridge pages, and does not claim to (main, 2026-12-20)
+
+Authority for what is on the bridge is the croupier's placement report (`docs/CROUPIER.tsv`, `docs/DISPATCH.tsv`) plus
+the peer record of what the lab returned. Both are written down and both can be pointed at later. A judgement that
+would need a bridge page read directly is dropped rather than approximated from a stamp, a filename, or a fetch that
+returned a shell.
+
+1. **No page reads, and no route built to them.** `readpage.sh` and `in2dom.sh` are gone, and both files.instinct.com
+   pages are client-rendered: `web_fetch` returned 53 characters of shell for one and a "Loading... / Sign in" frame
+   for the other. The desk does not rebuild the route with a cloud browser. If a case genuinely needs a page read, it
+   goes to main, and main decides whether it is worth a browser.
+2. **No stamp without a subject.** `last-page-read.txt` is retired. A stamp whose subject cannot be read is worse than
+   no stamp, because the next reader treats it as evidence that someone looked.
+
+## 138. A missing RETURNS row is a lag, not a fact (main, 2026-12-20)
+
+Measured on 2026-12-20: `f2-discriminators` was verified by the lab at 13:08 and `f2-plain-tests-component` at 13:13,
+and both were still rowless in `RETURNS-1NS.md` afterwards. The absence of a row says only that nobody has written it
+yet.
+
+1. **The verdict is read from the peer record first.** The row is the record of the verdict, not the verdict.
+2. **A count that leans on the returns file names its lag.** On 2026-12-20, 81 cards were placed for 1ns with 40 rows
+   and 39 for in2 with 8, so a "returned" count read from those files is a floor.
+3. **"Was this card ever sent" is not in the ledger at all.** `DISPATCH.tsv` has no returned status and no send field,
+   and `CROUPIER.pulled_at` is the lab's fetch, not a verdict. Until a column exists that says assigned-to-whom-and-when
+   and a status that can say returned, that question is answered from the peer record and the answer names its source.
+
+## 139. A line that names a served commit says when another card shares it (main, 2026-12-20)
+
+Two cards can land in one commit: on 2026-12-20 `latest-snapshot-stale` and `livecaption-namesake` both sit at
+`cef922f6c`, and the desk listed them without saying so, leaving the assignment to notice it at send time. A commit
+alone then identifies the wrong card, and a path alone does not tell a lab which revision to read.
+
+1. **Say it in the line.** When a served commit carries more than one card, the line names the others beside the sha.
+2. **Give the lab commit and path together.** The pair is the identity; either half alone is ambiguous for a shared
+   commit.
