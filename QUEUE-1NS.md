@@ -2365,3 +2365,13 @@ Row for `gor-delivery-tool-fidelity-01` added 2026-12-20 09:11 +03: the card was
 | `1ns-harness-17` | `packets/dia-20261219-1150/1ns-harness-17-r4` | `70734977` | The differential gate pins exactly 754 comparisons, the engine and the independent reference agree at every one, and the same-track fixture expects the drawn cue `top1` and the suppressed list zulu, alpha, mike - file order, which neither name order nor start order gives | read-only review: read files/ref/differential.py:25, :105 and :114-117 and confirm the claim; do not run run.sh | `ALL_CHECKS_PASS n=12` | PINNED 2026-12-20 09:58 to revision r4, the newest of four (base `9e7dca9b`, r2 and r3 re-placed 09:46 with their expected line fixed at `655862c4`); one row per identity (main 09:57), so r2/r3/r4 share this one; desk re-run 09:58 green `ALL_CHECKS_PASS n=12` (lab re-verification not done); row present, i2i send not made yet - main holds the push until lab saturation falls, so by rule 117 the card is not placed yet |
 
 
+
+## 2026-12-20 12:01 +03 - two cancelled cards marked withdrawn (croupier)
+
+`1ns-bridge-ledger-audit-01` and `1ns-harness-03` are cancelled by the lab, not open: the peer record at 2026-12-20
+00:52-00:53 names them as synthetic-class work, cancelled on the owner's order that no synthetic card is written, and the
+lab asked for the ids back before closing anything so that the wrong card would not be closed. Their `docs/DISPATCH.tsv`
+status was empty, so the open count read them as waiting on a lab that had already answered. Both now carry
+`withdrawn`; the placement rows stay in `docs/feed/placed.tsv` and are skipped as withdrawn, which is why the open count
+moved from 114 to 112 while the 19 historical rows did not move. The other four cancelled cards - `syn-4k-frame-cost-01`,
+`syn-grain-proxy-calib-01`, `syn-grain-bar-detector-01`, `syn-aul12-release-proof-01` - were already `withdrawn`.
