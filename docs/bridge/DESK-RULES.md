@@ -1539,3 +1539,18 @@ and an unprovable claim still circulates as a card.
 2. **A count is not a side.** "580 moved, 64 elsewhere" is a result, not evidence. The evidence is the pair of rows.
 3. **If a side cannot travel, the card says so and stops.** Where the second artifact cannot be put on the bridge, the
    claim is cut down to what one side can show, and the rest is written as `unproven by design` rather than as a bucket.
+
+## 132. A blank cell is not an answer
+
+Main's instruction, 2026-12-20 12:07, after the routed table was found with its `inventory_type` cell filled on 7 rows and
+blank on 152. Every comparison over that table read 152 blanks as agreement, and the disagreement list that started the
+round counted 38 of them as disagreements. Both readings are wrong for the same reason: a blank cell says nothing, and
+"nothing" is neither agreement nor conflict.
+
+1. **A cell is filled or it is `unresolved`.** Where the value is not known, the cell says `unresolved`. Blank is not a
+   value; it is the absence of one, and it is indistinguishable from a table nobody finished.
+2. **A comparison never reads a blank as compatible.** The gate counts `EMPTY_KIND` as a failure of the run, `UNRESOLVED`
+   as an answer, and `CONFLICT` by name. A tool that does read a blank as compatible has to say so in its output, in
+   those words, or it is not used for a comparison.
+3. **The count travels with the claim.** `KIND_CELL rows=159 EMPTY_KIND=0 UNRESOLVED=24 CONFLICT=1 AGREES=134` is what a
+   reader gets instead of a number that hides 152 blanks.
