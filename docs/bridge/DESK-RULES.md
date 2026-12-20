@@ -2044,3 +2044,26 @@ no owner, so nothing happened for 51 minutes while both seats reported truthfull
    seat holds it. Rule 82 counts block items with no queue row; this counts cuts with no placement, which rule 82 cannot see.
 4. **The freeze does not change the handover.** Main's freeze on `mac-source-sync-20261103` covers that delivery branch only;
    `goreda/instinct` main keeps taking card packets, so a cut is never held on the freeze's account.
+5. **The handover is written into the row, not only into the report.** The 02:29 cut proved this the hard way: the report
+   carried the sentence, the rows read `not sent - cut 02:29` with nothing about landing or placing, and the croupier had to
+   say so. A row is not finished until its state cell contains `lands at main` and `croupier places`; when the placement row
+   arrives the cell becomes `sent <time> to <lab>` and the handover line goes with it.
+6. **The am result is named, the sha is not quoted as a reference.** A worktree `git am` produces a different commit id than
+   the one that lands - committer time differs, the tree does not - so `9d6e36a3` in a handover line is not a usable
+   reference when main's apply is `7599c2edb`. Write "am-clean on `<base>`" and let the landed sha come from the tree.
+7. **The gate runs at the cut.** `python3 tools/check-cut-handover.py` walks both queue files, takes every row that still
+   reads `not sent - cut` and names a packet, and fails on any that names no landing and no placer. Cards written before this
+   rule are named one by one in `tools/cut-handover-baseline.txt` with their reason; a new cut is never added there.
+
+The gate's two arms, run in this patch:
+
+```
+$ python3 tools/check-cut-handover.py
+BASELINED QUEUE-IN2TINCT.md:1516 bound-transcribe-counters-read (written by another cutter at 22:43, before rule 159 landed)
+CUT_HANDOVER_OK rows=8 missing=0 baselined=8
+rc=0
+$ python3 tools/check-cut-handover.py --ignore-baseline
+NO-HANDOVER QUEUE-IN2TINCT.md:1516 bound-transcribe-counters-read (row reads not sent - cut but names no landing and no placer)
+CUT_HANDOVER_FAIL rows=8 missing=8 baselined=0
+rc=1
+```

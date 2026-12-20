@@ -1,0 +1,11 @@
+# Rule 159: rows that read `not sent - cut` without a landing sentence.
+# Each line names one card and why it stays: the rows below were written before rule 159 landed at cf65bc70.
+# A new cut is never added here; it carries the handover in its row.
+expose-observation-presence	written by another cutter at 22:04, before rule 159 landed
+report-shader-rewrite-unavailable	written by another cutter at 22:04, before rule 159 landed
+explain-video-source-refusal	written by another cutter at 22:43, before rule 159 landed
+read-media-title-with-safe-fallback	written by another cutter at 22:43, before rule 159 landed
+show-rejected-font-drop-count	written by another cutter at 22:04, before rule 159 landed
+keep-preview-on-mailing-storage-error	written by another cutter at 22:04, before rule 159 landed
+record-two-nonreservation-mail-outcomes	written by another cutter at 22:43, before rule 159 landed
+bound-transcribe-counters-read	written by another cutter at 22:43, before rule 159 landed
