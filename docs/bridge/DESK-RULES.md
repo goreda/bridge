@@ -1235,3 +1235,7 @@ Owner's absolute rule, 2026-12-19 22:42, in his words: a synthetic card is never
 ## 106. Re-read main before writing a file, or the write deletes another line
 
 A file written from a copy taken before the last fetch can silently drop a line someone else wrote; fetch and read the live file first, then write.
+
+## 107. A placement line carries the card's own check count, never a copied one
+
+The `n=` in an inbox placement line is the number that card's own run prints (`ALL_CHECKS_PASS n=...`), read off that packet's `run.sh` or its measured output; it is never copied from the previous line or held as a constant, and where a card's printed count and its own counter disagree the desk reports the disagreement instead of choosing one.

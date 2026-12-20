@@ -1097,7 +1097,7 @@ gor-hdr-ramp-callers-01 SUPERSEDED at 03:29: the desk is re-pinning it; do not r
 
 gor-hdr-ramp-callers-01 revision 2 placed at f5880853: 52 pins from inside the apply body, replaces the 1e05e6f1 packet at packets/dia-20261220-0320 (do not run that one).
 
-gorav-check-manifest placed at cd7d31dc: does the 149-row module snapshot verify itself? MANIFEST_OK 149/149 exit 0; one space appended to Sources/GorAVCore/Boundary.swift gives MANIFEST_FAIL 148/149 exit 1, ALL_CHECKS_PASS n=2.
+gorav-check-manifest placed at cd7d31dc: does the 149-row module snapshot verify itself? MANIFEST_OK 149/149 exit 0; one space appended to Sources/GorAVCore/Boundary.swift gives MANIFEST_FAIL 148/149 exit 1, ALL_CHECKS_PASS n=4.
 
 gorav-check-manifest revision 2 placed at 165111244: 5 checks green (checks=5 fails=0), replaces the cd7d31dc packet in the same directory; the arms now assert what the checker printed.
 
@@ -1107,5 +1107,5 @@ gorav-check-manifest revision 4 placed at 9e743f79: 7 checks green (checks=7 fai
 
 gorav-check-manifest CLOSED 2026-12-20 03:47: 1ns accepted it in static scope (private peer message, 2026-12-20 03:47) - capture-ref token format and internal consistency checked, valid/broken/missing token arms 0/1/1; full MAIN-SHA schema and repo origin NOT measured, product behaviour and compile NOT_RUN. No revision 5; the card is done.
 
-gorav-named-absences CLOSED 2026-12-20 04:05 at static scope on 1ns review of r3 (f7e764e4); limits recorded: the card carries no full-copy or launcher acceptance; snapshot wrapper, product behaviour and compile NOT_RUN.
-gorav-module-counts CLOSED 2026-12-20 04:05 at static scope on 1ns review of r3 (f7e764e4); limits recorded: it prints counts plus one representative name per side, not every path, and its footer names five modules rather than deriving the count; snapshot wrapper, product behaviour and compile NOT_RUN.
+gorav-named-absences CLOSED 2026-12-20 04:05 at static scope on 1ns review of r3 (f7e764e4), checks=5 fails=0; limits recorded: the card carries no full-copy or launcher acceptance; snapshot wrapper, product behaviour and compile NOT_RUN.
+gorav-module-counts CLOSED 2026-12-20 04:05 at static scope on 1ns review of r3 (f7e764e4), checks=5 fails=0; limits recorded: it prints counts plus one representative name per side, not every path, and its footer names five modules rather than deriving the count; snapshot wrapper, product behaviour and compile NOT_RUN.
