@@ -1712,3 +1712,16 @@ pre-gate had been asking whether the artifact runs, not whether the sentence is 
    in its own sentence, and does not borrow the authority of the run.
 3. **The pre-gate asks about the sentence too.** The desk's checks confirm the artifact runs; this rule adds the other
    half - that what the card says is what the artifact shows.
+
+## 143. A guard card says it is a guard, not a defect claim (main, 2026-12-20)
+
+`middots-ack-reset-on-change` was cut as a guard - the behaviour is already correct on the tree and has been since at
+least 2026-12-14 - but nothing in its row said so, and a lab reading a claim-shaped card as a defect claim returns "no
+such defect" and the round is spent answering a question nobody asked.
+
+1. **The row says "guard, not a defect claim".** Every guard card's row carries that phrase, and beside it the evidence
+   that the behaviour is already correct: the trees and lines where the desk measured it, with the measurement time.
+2. **The red arm is named as the desk's mutant.** A guard card's red arm is the desk's own change to the source, not a
+   defect found in it, and the row says which line the mutant touches.
+3. **The card still ships the transcript.** The guard's evidence is the same as any reverse-red's (rule 141): the green
+   run and the mutant's exit transcript, re-derived by the run.
