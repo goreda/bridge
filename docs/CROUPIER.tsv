@@ -11911,10 +11911,10 @@ rig/lib/simulate.py	goreda/bridge@c11af692e4f5901c4e4115c08cb6f97b18175a95	no ca
 rig/rig	goreda/bridge@c11af692e4f5901c4e4115c08cb6f97b18175a95	no card (tool)	2026-12-19T21:07:14+03:00				
 rig/scenarios/export.json	goreda/bridge@c11af692e4f5901c4e4115c08cb6f97b18175a95	no card (tool)	2026-12-19T21:07:14+03:00				
 rig/scenarios/ui.json	goreda/bridge@c11af692e4f5901c4e4115c08cb6f97b18175a95	no card (tool)	2026-12-19T21:07:14+03:00				
-rig/swift-check/README.md	goreda/bridge@90d973be0a2a24ec38f217f7327ce9f469804818	no card (tool)	2026-12-19T21:08:03+03:00				
+rig/swift-check/README.md	goreda/bridge@a42d9a306	no card (tool)	2026-12-19T21:08:03+03:00				2026-12-20T23:20:23+03:00
 rig/swift-check/bootstrap.sh	goreda/bridge@90d973be0a2a24ec38f217f7327ce9f469804818	no card (tool)	2026-12-19T21:08:03+03:00				
 rig/swift-check/cards/lab-card-template.md	goreda/bridge@90d973be0a2a24ec38f217f7327ce9f469804818	no card (tool)	2026-12-19T21:08:03+03:00				
-rig/swift-check/run.sh	goreda/bridge@02abb7ebf9ec735db4ceb16f607236496b7cd428	no card (tool)	2026-12-19T21:14:39+03:00				
+rig/swift-check/run.sh	goreda/bridge@a42d9a306	no card (tool)	2026-12-19T21:14:39+03:00				2026-12-20T23:20:23+03:00
 rig/swift-check/stubs/README.md	goreda/bridge@90d973be0a2a24ec38f217f7327ce9f469804818	no card (tool)	2026-12-19T21:08:03+03:00				
 rig/tests/fixtures/sample/VERDICTS.txt	goreda/bridge@02da71ddebf79f5a92f6de841b3992416b24ee5b	no card (tool)	2026-12-19T21:51:38+03:00				
 rig/tests/fixtures/sample/gor_diag.log	goreda/bridge@02da71ddebf79f5a92f6de841b3992416b24ee5b	no card (tool)	2026-12-19T21:51:38+03:00				
@@ -13502,3 +13502,44 @@ packets/dia-20261220-2243/record-two-nonreservation-mail-outcomes/files/anchors.
 packets/dia-20261220-2243/record-two-nonreservation-mail-outcomes/files/check-baseline.py	goreda/bridge@938f29ea0	record-two-nonreservation-mail-outcomes	2026-12-20T22:44:32+03:00				
 packets/dia-20261220-2243/record-two-nonreservation-mail-outcomes/files/pins.tsv	goreda/bridge@938f29ea0	record-two-nonreservation-mail-outcomes	2026-12-20T22:44:32+03:00				
 packets/dia-20261220-2243/record-two-nonreservation-mail-outcomes/run.sh	goreda/bridge@938f29ea0	record-two-nonreservation-mail-outcomes	2026-12-20T22:44:32+03:00				
+packets/dia-20261220-2330/implement-hls-state-recovery/MANIFEST.tsv	goreda/bridge@f8d4e347b	implement-hls-state-recovery	2026-12-20T23:19:47+03:00				
+packets/dia-20261220-2330/implement-hls-state-recovery/SPEC.md	goreda/bridge@f8d4e347b	implement-hls-state-recovery	2026-12-20T23:19:47+03:00				
+packets/dia-20261220-2330/implement-hls-state-recovery/files/LEDGER-template.tsv	goreda/bridge@f8d4e347b	implement-hls-state-recovery	2026-12-20T23:19:48+03:00				
+packets/dia-20261220-2330/implement-hls-state-recovery/files/anchors.tsv	goreda/bridge@f8d4e347b	implement-hls-state-recovery	2026-12-20T23:19:48+03:00				
+packets/dia-20261220-2330/implement-hls-state-recovery/files/check-baseline.py	goreda/bridge@f8d4e347b	implement-hls-state-recovery	2026-12-20T23:19:48+03:00				
+packets/dia-20261220-2330/implement-hls-state-recovery/files/pins.tsv	goreda/bridge@f8d4e347b	implement-hls-state-recovery	2026-12-20T23:19:48+03:00				
+packets/dia-20261220-2330/implement-hls-state-recovery/files/src/LabHLSPlaylist.swift	goreda/bridge@f8d4e347b	implement-hls-state-recovery	2026-12-20T23:19:48+03:00				
+packets/dia-20261220-2330/implement-hls-state-recovery/files/tests/LabHLSPlaylistStateTests.swift	goreda/bridge@f8d4e347b	implement-hls-state-recovery	2026-12-20T23:19:48+03:00				
+packets/dia-20261220-2330/implement-hls-state-recovery/run.sh	goreda/bridge@f8d4e347b	implement-hls-state-recovery	2026-12-20T23:19:48+03:00				
+packets/dia-20261220-2330/implement-recoverable-fence-refusal/MANIFEST.tsv	goreda/bridge@f8d4e347b	implement-recoverable-fence-refusal	2026-12-20T23:19:48+03:00				
+packets/dia-20261220-2330/implement-recoverable-fence-refusal/SPEC.md	goreda/bridge@f8d4e347b	implement-recoverable-fence-refusal	2026-12-20T23:19:48+03:00				
+packets/dia-20261220-2330/implement-recoverable-fence-refusal/files/LEDGER-template.tsv	goreda/bridge@f8d4e347b	implement-recoverable-fence-refusal	2026-12-20T23:19:48+03:00				
+packets/dia-20261220-2330/implement-recoverable-fence-refusal/files/anchors.tsv	goreda/bridge@f8d4e347b	implement-recoverable-fence-refusal	2026-12-20T23:19:48+03:00				
+packets/dia-20261220-2330/implement-recoverable-fence-refusal/files/check-baseline.py	goreda/bridge@f8d4e347b	implement-recoverable-fence-refusal	2026-12-20T23:19:48+03:00				
+packets/dia-20261220-2330/implement-recoverable-fence-refusal/files/pins.tsv	goreda/bridge@f8d4e347b	implement-recoverable-fence-refusal	2026-12-20T23:19:48+03:00				
+packets/dia-20261220-2330/implement-recoverable-fence-refusal/files/src/TimingLedger.swift	goreda/bridge@f8d4e347b	implement-recoverable-fence-refusal	2026-12-20T23:19:48+03:00				
+packets/dia-20261220-2330/implement-recoverable-fence-refusal/files/tests/GenerationFenceRefusalTests.swift	goreda/bridge@f8d4e347b	implement-recoverable-fence-refusal	2026-12-20T23:19:48+03:00				
+packets/dia-20261220-2330/implement-recoverable-fence-refusal/run.sh	goreda/bridge@f8d4e347b	implement-recoverable-fence-refusal	2026-12-20T23:19:48+03:00				
+packets/dia-20261220-2330/implement-transcribe-counters-deadline/MANIFEST.tsv	goreda/bridge@f8d4e347b	implement-transcribe-counters-deadline	2026-12-20T23:19:48+03:00				
+packets/dia-20261220-2330/implement-transcribe-counters-deadline/SPEC.md	goreda/bridge@f8d4e347b	implement-transcribe-counters-deadline	2026-12-20T23:19:48+03:00				
+packets/dia-20261220-2330/implement-transcribe-counters-deadline/files/LEDGER-template.tsv	goreda/bridge@f8d4e347b	implement-transcribe-counters-deadline	2026-12-20T23:19:48+03:00				
+packets/dia-20261220-2330/implement-transcribe-counters-deadline/files/anchors.tsv	goreda/bridge@f8d4e347b	implement-transcribe-counters-deadline	2026-12-20T23:19:48+03:00				
+packets/dia-20261220-2330/implement-transcribe-counters-deadline/files/check-baseline.py	goreda/bridge@f8d4e347b	implement-transcribe-counters-deadline	2026-12-20T23:19:48+03:00				
+packets/dia-20261220-2330/implement-transcribe-counters-deadline/files/desk-sources.tsv	goreda/bridge@f8d4e347b	implement-transcribe-counters-deadline	2026-12-20T23:19:48+03:00				
+packets/dia-20261220-2330/implement-transcribe-counters-deadline/files/pins.tsv	goreda/bridge@f8d4e347b	implement-transcribe-counters-deadline	2026-12-20T23:19:48+03:00				
+packets/dia-20261220-2330/implement-transcribe-counters-deadline/files/src/admin-transcribe-budget.js	goreda/bridge@f8d4e347b	implement-transcribe-counters-deadline	2026-12-20T23:19:48+03:00				
+packets/dia-20261220-2330/implement-transcribe-counters-deadline/files/src/app.js	goreda/bridge@f8d4e347b	implement-transcribe-counters-deadline	2026-12-20T23:19:48+03:00				
+packets/dia-20261220-2330/implement-transcribe-counters-deadline/files/tests/transcribe-counters-deadline.test.mjs	goreda/bridge@f8d4e347b	implement-transcribe-counters-deadline	2026-12-20T23:19:48+03:00				
+packets/dia-20261220-2330/implement-transcribe-counters-deadline/run.sh	goreda/bridge@f8d4e347b	implement-transcribe-counters-deadline	2026-12-20T23:19:48+03:00				
+packets/dia-20261220-2330/implement-two-nonreservation-mail-outcomes/MANIFEST.tsv	goreda/bridge@f8d4e347b	implement-two-nonreservation-mail-outcomes	2026-12-20T23:19:48+03:00				
+packets/dia-20261220-2330/implement-two-nonreservation-mail-outcomes/README.md	goreda/bridge@f8d4e347b	implement-two-nonreservation-mail-outcomes	2026-12-20T23:19:49+03:00				
+packets/dia-20261220-2330/implement-two-nonreservation-mail-outcomes/SPEC.md	goreda/bridge@f8d4e347b	implement-two-nonreservation-mail-outcomes	2026-12-20T23:19:49+03:00				
+packets/dia-20261220-2330/implement-two-nonreservation-mail-outcomes/files/LEDGER-template.tsv	goreda/bridge@f8d4e347b	implement-two-nonreservation-mail-outcomes	2026-12-20T23:19:49+03:00				
+packets/dia-20261220-2330/implement-two-nonreservation-mail-outcomes/files/anchors.tsv	goreda/bridge@f8d4e347b	implement-two-nonreservation-mail-outcomes	2026-12-20T23:19:49+03:00				
+packets/dia-20261220-2330/implement-two-nonreservation-mail-outcomes/files/check-baseline.py	goreda/bridge@f8d4e347b	implement-two-nonreservation-mail-outcomes	2026-12-20T23:19:49+03:00				
+packets/dia-20261220-2330/implement-two-nonreservation-mail-outcomes/files/pins.tsv	goreda/bridge@f8d4e347b	implement-two-nonreservation-mail-outcomes	2026-12-20T23:19:49+03:00				
+packets/dia-20261220-2330/implement-two-nonreservation-mail-outcomes/files/redactions.tsv	goreda/bridge@f8d4e347b	implement-two-nonreservation-mail-outcomes	2026-12-20T23:19:49+03:00				
+packets/dia-20261220-2330/implement-two-nonreservation-mail-outcomes/files/src/magic-link-core.mjs	goreda/bridge@f8d4e347b	implement-two-nonreservation-mail-outcomes	2026-12-20T23:19:49+03:00				
+packets/dia-20261220-2330/implement-two-nonreservation-mail-outcomes/files/src/magic-link-routes.mjs	goreda/bridge@f8d4e347b	implement-two-nonreservation-mail-outcomes	2026-12-20T23:19:49+03:00				
+packets/dia-20261220-2330/implement-two-nonreservation-mail-outcomes/files/tests/mail-outcomes.test.mjs	goreda/bridge@f8d4e347b	implement-two-nonreservation-mail-outcomes	2026-12-20T23:19:49+03:00				
+packets/dia-20261220-2330/implement-two-nonreservation-mail-outcomes/run.sh	goreda/bridge@f8d4e347b	implement-two-nonreservation-mail-outcomes	2026-12-20T23:19:49+03:00				
