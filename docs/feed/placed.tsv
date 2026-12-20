@@ -138,3 +138,11 @@ gorav-maxdim-inconsistency	1ns	packets/dia-20261220-0523/cards/gorav-maxdim-inco
 gorav-playbackcore-blob	1ns	packets/dia-20261220-0523/cards/gorav-playbackcore-blob	2026-12-20T05:23:00+0300	db8b677ed6e0dbe4e5e5027d0ddc8937399f77f95387ef33734aa106643a1514		ea532f2ed442a29db4b739881254d9bb837257bc0e2ed237fc46aca77ff50f6e
 middots-manifest-row	1ns	packets/dia-20261220-0523/cards/middots-manifest-row	2026-12-20T05:23:00+0300	07f6edef6e3dbec6f3a9003be3a90338ced04f140f148e849efe02b056d9512c		ceaa8ca519b5a9287ae4f259e003383a0f3ac378ec441b6e5c80d7daf781228e
 middots-main-sha-ref-binding	1ns	packets/dia-20261220-0523/cards/middots-main-sha-ref-binding	2026-12-20T05:23:00+0300	8f65c7a16951ea1369b436469a154eddc2e995f564f361b8b52c33e4e5c32d84		2400cebc76ab86f43528013766dbc9a298beae318834f7082d4884a10ca6a54c
+gorav-import-order	1ns	packets/dia-20261220-0525/gorav-import-order	2026-12-20T05:25:00+0300	755aa486c144a98bbfb3436fa12271e7b786b45828d638d68388dab5310bb477		
+gorav-atomics-triplet	1ns	packets/dia-20261220-0525/gorav-atomics-triplet	2026-12-20T05:25:00+0300	d4a01df629ae919410eb7ed08dc0025a0b07433219e3d6f5120155b725c0ce9b		
+gorav-manifest-coverage	1ns	packets/dia-20261220-0525/gorav-manifest-coverage	2026-12-20T05:25:00+0300	14cd727262101e2b1e3b45b811e68bee4a33292dac7d8b265628f6ccb9746723		
+gorav-module-nonempty	1ns	packets/dia-20261220-0525/gorav-module-nonempty	2026-12-20T05:25:00+0300	bdc271b8d3ab65b29bbfc0314a0920b630e41bebf8f534c83d66e7dea52f8ba3		
+middots-eight-files	in2	packets/dia-20261220-0525/middots-eight-files	2026-12-20T05:25:00+0300	6457714b9048d6242c5d7733916ebc4cee54ae2b04f73d470428b719fbfc6e40		
+middots-export-unique	in2	packets/dia-20261220-0525/middots-export-unique	2026-12-20T05:25:00+0300	f6cb865b4e8736613f17e54f755bd1eeffbf5370e7a56857e15a47113e69f583		
+middots-ref-binding	in2	packets/dia-20261220-0525/middots-ref-binding	2026-12-20T05:25:00+0300	e1bbff371536069844fe372b7df007e6c905691172a8070f9acd03a906aa1fba		
+middots-test-coverage	in2	packets/dia-20261220-0525/middots-test-coverage	2026-12-20T05:25:00+0300	e6b99e9d0163ae7772ee75b729f0151ad1b7af69d9cb8878f9fe5d0c90abfd9e		
