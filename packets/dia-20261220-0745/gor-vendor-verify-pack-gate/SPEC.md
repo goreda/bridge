@@ -9,8 +9,7 @@ up to the manifest's row count; on a payload whose bytes match it prints `ok=2 m
 unverifiable=0 required_fail=0` for the three-row fixture, and on a payload with one changed byte it prints
 `ok=1 missing=2 ... required_fail=1` and still exits 0 - the verdict is the line, not the exit code.
 
-Executable acceptance is run by: the desk, on snapshots/ec7aa855e-vendor-provision over
-snapshots/bea7bd8d2404af0636dc4176d12bb923017fd6b5, with python3; the desk does not run it.
+Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by the lab, read-only; the lab does not run the package launchers.
 
 ## The seam
 
@@ -29,17 +28,17 @@ the denominator.
 ## Scope, stated
 
 The vendor tree is not in the capture, so the acceptance stages the three-row manifest and two-file vendor
-tree this packet carries, packs it with the tool from the capture, wipes the staged vendor directory, and
-verifies the payload back into it. It proves the gate line and the counters, not the product's real vendor
-tree; the same run.sh takes a real gor root as `$1` when one is staged.
+tree this packet carries, packs it with the tool from the tree given on the command line, wipes the staged
+vendor directory, and verifies the payload back into it. It proves the gate line and the counters, not the
+product's real vendor tree.
 
 ## Acceptance (python3 only; no node, no Swift, no Xcode, no git)
 
-- Green: `VERIFY_PACK OK rows=3 ok=2 missing=1 mismatch=0 unverifiable=0 required_fail=0 exit=0`, exit 0.
-- Red: one byte appended to the payload's `mpv/bin/mpv` in a copy that is green first -> `VERIFY_PACK FAIL changed_byte ok=1 missing=2 required_fail=1 exit=0`, exit 1.
+- Green: `CHECKS gor-vendor-verify-pack-gate checks=6 pass=6 fail=0` and `RECEIPT gor-vendor-verify-pack-gate cases=4 pass=4 fail=0`, exit 0.
+- Red: one byte appended to the payload's `mpv/bin/mpv` in a copy that is green first -> `CHECK counts FAIL want=2,1,0,0,0 got=1,2,0,0,1`, `CHECKS gor-vendor-verify-pack-gate checks=6 pass=4 fail=2`, `RECEIPT gor-vendor-verify-pack-gate cases=4 pass=3 fail=1`, exit 1.
 - The count base is manifest rows: 3 rows, of which one is `sha256=unhashed` and therefore can never be
   restored; `ok=2 missing=1` is that split, and the four counters sum to 3 in both arms.
 - The red arm starts from a green copy: the payload is packed from the green stage, so the copy it moves one
   byte in is that same payload copied whole.
-- `run.sh` prints `ALL_CHECKS_PASS n=4`, printing each case's captured lines and observed exit status, and
-  proves the copy green before it tampers.
+- `run.sh <tree>` prints one `CASE <n> name=<name> result=<PASS|FAIL>` line per case, every checker line
+  above it, and the closing `RECEIPT` line; it exits 2 with a usage line when the tree argument is missing.

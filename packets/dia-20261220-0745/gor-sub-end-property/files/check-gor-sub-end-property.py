@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# sub-start has a read path and four tests; sub-end has none. Both halves are measured on the tree the card names.
+# sub-start has a read path and ten `out.subStart(` call sites in its test; sub-end has none. Both halves are measured on the tree the card names.
 import os, sys
 tree = sys.argv[1]
 SRC = os.path.join(tree, "archive/gor/Packages/gorav/Sources")

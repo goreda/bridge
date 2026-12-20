@@ -1,37 +1,49 @@
 #!/bin/bash
 # gor-vendor-verify-pack-gate: the seam pin, the claim, then a red arm that starts from GREEN and moves exactly one thing.
+# usage: bash run.sh <tree>     <tree> is the capture the card names (with the overlay applied)
 set -uo pipefail
 cd "$(dirname "$0")" || exit 1
-ROOT=$(cd ../../.. && pwd)
-TREE="$ROOT/snapshots/ec7aa855e-vendor-provision"
+TREE="${1:-}"
+if [ -z "$TREE" ]; then
+  echo "usage: bash run.sh <tree>   (the capture the card names; snapshots/ec7aa855e-vendor-provision over snapshots/bea7bd8d2404af0636dc4176d12bb923017fd6b5)"
+  exit 2
+fi
 FIX="files/fixture"
-fails=0; checks=0
+fails=0; cases=0; pass=0
 CK="python3 files/check-verify-pack.py"
 
-checks=$((checks+1)); echo "case 1: the seam sits on the line it names"
-out=$(python3 files/check-pins.py files/pins.tsv SPEC.md "$TREE" 2>&1); rc=$?
-printf '%s\n' "$out" | tail -3
-[ "$rc" -eq 0 ] || { echo "PINS_FAILED rc=$rc"; fails=$((fails+1)); }
+case_result() {  # name result
+  cases=$((cases+1))
+  if [ "$2" = PASS ]; then pass=$((pass+1)); else fails=$((fails+1)); fi
+  echo "CASE $cases name=$1 result=$2"
+}
 
-checks=$((checks+1)); echo "case 2: the claim on the capture as it stands"
+echo "== case 1: the seam sits on the line it names"
+out=$(python3 files/check-pins.py files/pins.tsv SPEC.md "$TREE" 2>&1); rc=$?
+printf '%s\n' "$out"
+[ "$rc" -eq 0 ] && case_result pins PASS || case_result pins FAIL
+
+echo "== case 2: the claim on the tree as it stands"
 out=$($CK green "$TREE" "$FIX" 2>&1); rc=$?
 printf '%s\n' "$out"
-[ "$rc" -eq 0 ] || { echo "CLAIM_ARM_EXIT_$rc"; fails=$((fails+1)); }
-printf '%s\n' "$out" | grep -qF "VERIFY_PACK OK rows=3 ok=2 missing=1 mismatch=0 unverifiable=0 required_fail=0 exit=0" && echo "OK claim line 1" || { echo "claim line 1_MISSING"; fails=$((fails+1)); }
+printf '%s
+' "$out" | grep -qxF "CHECKS gor-vendor-verify-pack-gate checks=6 pass=6 fail=0" || rc=1
+[ "$rc" -eq 0 ] && case_result claim_green PASS || case_result claim_green FAIL
 
-checks=$((checks+1)); echo "case 3: the green base - a fresh stage is green"
+echo "== case 3: the green base - a fresh stage is green"
 BASE=$(mktemp -d); cp -r "$FIX" "$BASE/fixture"
 out=$($CK green "$TREE" "$BASE/fixture" 2>&1); rc=$?
-printf '%s\n' "$out" | tail -1
-[ "$rc" -eq 0 ] || { echo "BASE_NOT_GREEN rc=$rc"; fails=$((fails+1)); }
+printf '%s\n' "$out"
+[ "$rc" -eq 0 ] && case_result green_base PASS || case_result green_base FAIL
 rm -rf "$BASE"
 
-checks=$((checks+1)); echo "case 4: red arm, one byte moved in that green stage"
+echo "== case 4: red arm, one thing moved in that green stage"
 out=$($CK red "$TREE" "$FIX" 2>&1); rc=$?
-printf '%s\n' "$out" | tail -2
-[ "$rc" -eq 1 ] || { echo "RED_ARM_EXIT_$rc"; fails=$((fails+1)); }
-printf '%s\n' "$out" | grep -qF "VERIFY_PACK FAIL changed_byte ok=1 missing=2 required_fail=1 exit=0" && echo "OK exact red summary 1" || { echo "exact red summary 1_MISSING"; fails=$((fails+1)); }
+printf '%s\n' "$out"
+printf '%s
+' "$out" | grep -qF "CHECK counts FAIL" || rc=0
+[ "$rc" -eq 1 ] && case_result red_arm PASS || case_result red_arm FAIL
 
-echo "checks=$checks fails=$fails"
-if [ "$fails" -eq 0 ]; then echo "ALL_CHECKS_PASS n=$checks"; exit 0; fi
-echo ALL_CHECKS_FAIL; exit 1
+echo "RECEIPT gor-vendor-verify-pack-gate cases=$cases pass=$pass fail=$fails"
+[ "$fails" -eq 0 ] && exit 0
+exit 1

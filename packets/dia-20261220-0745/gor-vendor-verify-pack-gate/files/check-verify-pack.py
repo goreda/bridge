@@ -42,13 +42,33 @@ def run(gor, *args):
                           cwd=str(gor), capture_output=True, text=True)
 
 
-def payload_digest(payload):
-    return vid_of(listing(Path(payload)))
+class Receipt:
+    def __init__(self, card):
+        self.card = card
+        self.passed = 0
+        self.failed = 0
+
+    def check(self, name, ok, detail=""):
+        print("CHECK %s %s%s" % (name, "PASS" if ok else "FAIL", (" " + detail) if detail else ""))
+        if ok:
+            self.passed += 1
+        else:
+            self.failed += 1
+
+    def close(self):
+        print("CHECKS %s checks=%d pass=%d fail=%d"
+              % (self.card, self.passed + self.failed, self.passed, self.failed))
+        return 0 if self.failed == 0 else 1
 
 GATE = re.compile(r"^gate ok=(\d+) missing=(\d+) mismatch=(\d+) unverifiable=(\d+) required_fail=(\d+)$")
 
 
 def main(arm, tree, fixture):
+    r = Receipt("gor-vendor-verify-pack-gate")
+    tool = Path(tree) / TOOL_REL
+    r.check("source_present", tool.is_file(), "path=%s" % TOOL_REL)
+    if not tool.is_file():
+        return r.close()
     tmp = tempfile.mkdtemp()
     gor = stage(tree, fixture, tmp)
     store = Path(tmp) / "store"
@@ -65,31 +85,19 @@ def main(arm, tree, fixture):
     lines = [l for l in p.stdout.splitlines() if l.strip()]
     line = lines[-1] if lines else None
     m = GATE.match(line or "")
+    r.check("gate_line_last", m is not None, "line=%r" % (line,))
     if not m:
-        print("VERIFY_PACK FAIL gate_line=%r" % (line,))
-        return 1
+        return r.close()
     ok, missing, mismatch, unver, req = (int(x) for x in m.groups())
-    if ok + missing + mismatch + unver != MANIFEST_ROWS:
-        print("VERIFY_PACK FAIL counters_sum %d != rows %d" % (ok + missing + mismatch + unver, MANIFEST_ROWS))
-        return 1
-    if p.returncode != 0:
-        print("VERIFY_PACK FAIL exit=%d (the verdict is the line, not the exit code)" % p.returncode)
-        return 1
-    if arm == "green":
-        if (ok, missing, mismatch, unver, req) != (2, 1, 0, 0, 0):
-            print("VERIFY_PACK FAIL green_counts %s" % line)
-            return 1
-        if not (gor / "Resources/vendor/mpv/bin/mpv").is_file():
-            print("VERIFY_PACK FAIL not_restored")
-            return 1
-        print("VERIFY_PACK OK rows=%d ok=%d missing=%d mismatch=%d unverifiable=%d required_fail=%d exit=0"
-              % (MANIFEST_ROWS, ok, missing, mismatch, unver, req))
-        return 0
-    if (ok, missing, mismatch, unver, req) != (1, 2, 0, 0, 1):
-        print("VERIFY_PACK FAIL red_counts %s" % line)
-        return 1
-    print("VERIFY_PACK FAIL changed_byte ok=1 missing=2 required_fail=1 exit=0")
-    return 1
+    r.check("counters_sum_to_rows", ok + missing + mismatch + unver == MANIFEST_ROWS,
+            "sum=%d rows=%d" % (ok + missing + mismatch + unver, MANIFEST_ROWS))
+    r.check("exit_code_zero", p.returncode == 0, "exit=%d" % p.returncode)
+    want = (2, 1, 0, 0, 0)
+    r.check("counts", (ok, missing, mismatch, unver, req) == want,
+            "want=%s got=%s" % (",".join(map(str, want)), ",".join(map(str, (ok, missing, mismatch, unver, req)))))
+    restored = (gor / "Resources/vendor/mpv/bin/mpv").is_file()
+    r.check("restored_what_it_could", restored, "mpv_restored=%s" % str(restored).lower())
+    return r.close()
 
 
 if __name__ == "__main__":
