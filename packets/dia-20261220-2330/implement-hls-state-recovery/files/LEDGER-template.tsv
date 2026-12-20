@@ -1,0 +1,9 @@
+field	value
+card	implement-hls-state-recovery
+base_shas	4b651d8d8ff6ae24b576a7ca4522f1fafb867bce; name every further base the patch was applied to
+changed_files	<list the changed paths>
+test_command	<exact swift test command you ran on Linux>
+test_result	<e.g. 4/4 pass, with the run output path>
+product_arm	NOT_RUN (module-only change; state what you actually ran)
+# the line below names every base SHA the patch was applied to
+ledger_line	implement-hls-state-recovery | base 4b651d8d8ff6ae24b576a7ca4522f1fafb867bce | state revival after successful refresh | LabHLSPlaylist.swift:308-311,325-330 | tests <n>/<n> | <date>

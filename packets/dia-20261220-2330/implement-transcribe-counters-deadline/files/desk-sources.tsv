@@ -1,0 +1,2 @@
+path	copy	bytes	sha256	origin	base_sha	received_at	what
+admin-transcribe-budget.js	files/src/admin-transcribe-budget.js	2825	b03a58a1d4faf2b24698ad9beda402ca8493c759ab939a20c89c9a103ff0c3b4	attachment to the desk from the middots repo root, admin-transcribe-budget.js	6db97946cd9b8c7259b32967a625376397b3632c	2026-12-20T23:18:10+03:00	the budget module behind the app.js:1317 import; the deadline source

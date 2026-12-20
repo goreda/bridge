@@ -1,0 +1,3 @@
+commit	path	first_line	bytes	sha256	copy	copy_state
+d17ed602c8493d744acf9fbf4639343f2acca83a	packets/dia-20261220-1638/reserve-link-delivery-indeterminate/files/slices/magic-link-routes.mjs	1	30280	94f5566c7a63a00921b913c3a1bff8b80838e0569c1ee78081c200e098e77940	files/src/magic-link-routes.mjs	REDACTED
+d17ed602c8493d744acf9fbf4639343f2acca83a	packets/dia-20261220-1638/reserve-link-delivery-indeterminate/files/slices/magic-link-core.mjs	1	4691	a119cfa4cf25937937cb70b43c2ee6597cc95f5ce395714bd89948ee0f7ee5e1	files/src/magic-link-core.mjs	EXACT
