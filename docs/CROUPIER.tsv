@@ -12914,3 +12914,15 @@ packets/dia-20261220-1308/f2-plain-tests-component/files/fx-testing-dir/Sources/
 packets/dia-20261220-1308/f2-plain-tests-component/files/fx-testing-dir/docs/STATIONS.tsv	goreda/bridge@ac2c68bdf8ead02120c0a0e94ef63c18ff483185	f2-plain-tests-component	2026-12-20T13:11:03+03:00				
 packets/dia-20261220-1308/f2-plain-tests-component/files/fx-testing-dir/list.txt	goreda/bridge@ac2c68bdf8ead02120c0a0e94ef63c18ff483185	f2-plain-tests-component	2026-12-20T13:11:03+03:00				
 packets/dia-20261220-1308/f2-plain-tests-component/run.sh	goreda/bridge@ac2c68bdf8ead02120c0a0e94ef63c18ff483185	f2-plain-tests-component	2026-12-20T13:11:03+03:00				
+packets/dia-20261220-1344/stem-hyphen-defect-r2/MANIFEST.tsv	goreda/bridge@1179e364d	stem-hyphen-defect-r2	2026-12-20T13:45:11+03:00				
+packets/dia-20261220-1344/stem-hyphen-defect-r2/SPEC.md	goreda/bridge@1179e364d	stem-hyphen-defect-r2	2026-12-20T13:45:11+03:00				
+packets/dia-20261220-1344/stem-hyphen-defect-r2/files/check-stem-r2.py	goreda/bridge@1179e364d	stem-hyphen-defect-r2	2026-12-20T13:45:11+03:00				
+packets/dia-20261220-1344/stem-hyphen-defect-r2/files/gate-a.sh	goreda/bridge@1179e364d	stem-hyphen-defect-r2	2026-12-20T13:45:11+03:00				
+packets/dia-20261220-1344/stem-hyphen-defect-r2/files/gate-b.sh	goreda/bridge@1179e364d	stem-hyphen-defect-r2	2026-12-20T13:45:11+03:00				
+packets/dia-20261220-1344/stem-hyphen-defect-r2/files/input/Sources/gor/Playback/Consumer.swift	goreda/bridge@1179e364d	stem-hyphen-defect-r2	2026-12-20T13:45:11+03:00				
+packets/dia-20261220-1344/stem-hyphen-defect-r2/files/input/Sources/gor/Playback/Probe-Unit.swift	goreda/bridge@1179e364d	stem-hyphen-defect-r2	2026-12-20T13:45:11+03:00				
+packets/dia-20261220-1344/stem-hyphen-defect-r2/files/input/docs/STATIONS.tsv	goreda/bridge@1179e364d	stem-hyphen-defect-r2	2026-12-20T13:45:11+03:00				
+packets/dia-20261220-1344/stem-hyphen-defect-r2/files/input/list.txt	goreda/bridge@1179e364d	stem-hyphen-defect-r2	2026-12-20T13:45:11+03:00				
+packets/dia-20261220-1344/stem-hyphen-defect-r2/files/run-a.txt	goreda/bridge@1179e364d	stem-hyphen-defect-r2	2026-12-20T13:45:11+03:00				
+packets/dia-20261220-1344/stem-hyphen-defect-r2/files/run-b.txt	goreda/bridge@1179e364d	stem-hyphen-defect-r2	2026-12-20T13:45:11+03:00				
+packets/dia-20261220-1344/stem-hyphen-defect-r2/run.sh	goreda/bridge@1179e364d	stem-hyphen-defect-r2	2026-12-20T13:45:11+03:00				
