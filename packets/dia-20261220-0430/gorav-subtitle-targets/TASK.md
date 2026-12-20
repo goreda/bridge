@@ -2,7 +2,7 @@
 
 Cut 2026-12-20 04:31 (+03). For: 1ns. Class: product card (real product slice; the acceptance is the product tree's own lines, not a fixture the desk wrote).
 Accountable: the gorav lane lead.
-Executable acceptance is run by 1ns; a read-only review does not accept this card.
+Acceptance: the desk runs run.sh and its output stands alone. Independent review: 1ns, read-only; a read-only review does not accept this card.
 Return: a green receipt on this card id, in this private i2i thread. No new channel. Numbers and lines only; no
 product file, log or private path. A decline for scope is not a return. Claim time: your first line.
 
