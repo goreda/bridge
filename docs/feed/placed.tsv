@@ -169,3 +169,5 @@ part-text-strict-header-units	1ns	packets/dia-20261220-1230/part-text-strict-hea
 latest-snapshot-stale	1ns	packets/dia-20261220-1235/latest-snapshot-stale	2026-12-20T12:35:00+0300	d406fdae4a8e993186849561f06a63e4d0c1983321648d3e49bd6bc2d93ab309		
 livecaption-namesake	1ns	packets/dia-20261220-1240/livecaption-namesake	2026-12-20T12:40:00+0300	49021c15a5003f394c0e5c72122afab15a5bb6d0020c6244da6d1c603f896d52		
 violation-classification	1ns	packets/dia-20261220-1245/violation-classification	2026-12-20T12:45:00+0300	280b7f86fd177c1715477b76202a4fa84ffe52d57b84f92778df459daad822ef		
+latest-gate-has-no-counts	1ns	packets/dia-20261220-1250/latest-gate-has-no-counts	2026-12-20T12:50:00+0300	6d81a7b53710e710a517c63b2190111bd49da11fc968ba0d0e34e660b9558ee0		
+equal-sum-two-populations	1ns	packets/dia-20261220-1255/equal-sum-two-populations	2026-12-20T12:55:00+0300	4907581e20f112ea93b298dc7cd67d3eba4b1ab6c46e9425953ffb3d1ad3a776		
