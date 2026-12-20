@@ -2430,3 +2430,9 @@ Two notes for the record, outside the claim cell:
 - The proof is the fixture pair, not the file list: same two files, same headers, same station table, one directory named
   `pixel-evidence` and the other `pixelevidence`. v5 fails the first and passes the second; v6 emits no header line for
   either.
+
+| `f1-hidden-by-header` | `packets/dia-20261220-1310/f1-hidden-by-header` | `1720c353` | the gate in snapshots/LATEST reports the header violation and continues, so its namesake-type rule runs only on files whose header parses; v6 evaluates each rule independently and records 152 F1 findings, 116 of them on files the older gate stops at | read-only review: read files/f1-files.tsv and files/v5-f1-files.tsv and the two gates' header block; do not run run.sh | `RECEIPT f1-hidden-by-header checks=8 fail=0` | CUT 2026-12-20 13:10; commit cell names the base and re-pins when the packet lands; desk run green (lab re-verification not done) |
+
+Carried with this row, out of the claim cell: the card names only F1 even though the same `continue` also hides F2, S2, S4
+and placement, because only F1 has comparable totals across the two gates. That narrowness is deliberate and stays visible
+here rather than being widened in the claim.

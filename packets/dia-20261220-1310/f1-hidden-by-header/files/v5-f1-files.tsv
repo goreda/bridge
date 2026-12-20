@@ -1,0 +1,5 @@
+path	line1	line2	line3	line4
+archive/gor/Sources/gor/Media/MagnetBrowser.swift	// Media/MagnetBrowser.swift	// Magnet metadata search, result selection and provider checks.	// Uses: App, Player, UI, Platform, AppKit, Foundation, WebKit	// Engine: none
+archive/gor/Sources/gor/Picture/ExportFrameSource.swift	// Picture/ExportFrameSource.swift	// Names the two candidate frame paths and records what the Codemagic measurement saw for each. Frames themselves travel through the existing ExportRGBA64FrameFeed; there is no second feed protocol.	// Uses: none	// Engine: mpv
+archive/gor/Sources/gor/Picture/Viewport.swift	// Picture/Viewport.swift	// Video fit math, opening fit and real mpv crop: one window sizing rule for all orientations.	// Uses: AppKit, Foundation, App, Player	// Engine: none
+archive/gor/Sources/gor/Player/ExportRunLease.swift	// Player/ExportRunLease.swift	// The queue-owned export run observation box and prepare-to-run transition: source-tagged events in, one immutable snapshot or prepared-run binding out.	// Uses: ExportFileIdentity, ExportAcceptedIdentity, ExportProducerRunContext, PhotonLoadGeneration	// Engine: mpv
