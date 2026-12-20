@@ -4,7 +4,11 @@ Project: middots. One claim: The `short:` field MAIN-SHA.txt prints is the prefi
 
 ## The gap
 
-The short ref is what every middots packet and card quotes in place of the 40-hex ref. It is a hand-written field: the two values sit three lines apart and nothing compares them, so a capture re-taken with a new ref leaves a short ref that names a different commit, and every card quoting it inherits the wrong one.
+The short ref is what every middots packet and card quotes in place of the 40-hex ref. It is a hand-written field: the capture ref is line 1 and the short field is line 2, and nothing compares them, so a capture re-taken with a new ref leaves a short ref that names a different commit, and every card quoting it inherits the wrong one.
+
+## The line order, as the file has it
+
+Line 1 is the capture ref, `middots lane at capture: 6db97946cd9b8c7259b32967a625376397b3632c`. Line 2 is the short field, `short: 6db9794`, which is the first seven characters of line 1. An earlier revision of this card described the two lines the other way round; the tree has never had it that way.
 
 ## Acceptance (python3 only; no node, no Swift, no Xcode, no git)
 
@@ -14,6 +18,7 @@ The short ref is what every middots packet and card quotes in place of the 40-he
 
 ## Pin candidate
 
-- `snapshots/middots-lane1-6db9794/MAIN-SHA.txt:2` anchor `short: 6db9794` - the short field itself, three lines above the capture ref it must prefix
+- `snapshots/middots-lane1-6db9794/MAIN-SHA.txt:2` anchor `short: 6db9794` - the short field itself, on the line after the capture ref it must prefix
+- `snapshots/middots-lane1-6db9794/MAIN-SHA.txt:1` anchor `middots lane at capture: 6db97946cd9b8c7259b32967a625376397b3632c` - the capture ref, line 1: the short field on line 2 must be its first seven characters
 
 Pin generation stays with ops; this is the candidate, read off the snapshot named above.
