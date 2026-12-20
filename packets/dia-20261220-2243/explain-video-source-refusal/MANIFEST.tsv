@@ -1,0 +1,6 @@
+path	bytes	sha256	role
+SPEC.md	2020	ca1f329fe34fa3cf0fb43a6be1044d01c76f5ea77756459a741872c31105b951	card
+files/anchors.tsv	633	612527e6d632cf7a7da133492fed1f81deaf642de09250d6c97b0681e37adaaa	payload
+files/check-baseline.py	811	608c0a4024708935f5fdcc23019089f0a3a7df44c34a0b4826ffb6a0e88b760f	payload
+files/pins.tsv	237	7fe50d04346f38b42e1bb525ce68e92ef84d99ac683d98ed706fb9e962f40d89	payload
+run.sh	71	590cc0178936c1dc65bea022879d95ecc6c948f6d206880cdaf7d19fd8f12583	launcher
