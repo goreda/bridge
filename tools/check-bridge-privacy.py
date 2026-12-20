@@ -138,8 +138,12 @@ def classify(text):
 
 
 def tracked(root):
-    out = subprocess.run(['git', '-C', root, 'ls-files'], capture_output=True, text=True, check=True).stdout
-    return [p for p in out.splitlines() if p]
+    """Every tracked path. A root git cannot list is a measurement error, not an empty tree (rule 129)."""
+    p = subprocess.run(['git', '-C', root, 'ls-files'], capture_output=True, text=True)
+    if p.returncode != 0:
+        print('BRIDGE_PRIVACY_NO_INPUT git could not list %s: %s' % (root, p.stderr.strip().splitlines()[-1] if p.stderr.strip() else 'exit %d' % p.returncode))
+        raise SystemExit(1)
+    return [p for p in p.stdout.splitlines() if p]
 
 
 def file_hits(root):
@@ -179,6 +183,10 @@ def main():
     ap.add_argument('--limit', type=int, default=40)
     a = ap.parse_args()
     files = tracked(a.root)
+    if not files:
+        # A gate that measured nothing has not passed; an empty set is a broken measurement (rule 129).
+        print('BRIDGE_PRIVACY_NO_INPUT no tracked files under %s' % a.root)
+        return 1
     if a.authored_only:
         files = [p for p in files if surface(p) == 'authored']
     by_kind = {}

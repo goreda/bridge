@@ -1481,3 +1481,30 @@ landed is too late; the check has to sit in front of the landing.
    assuming it did. "I scanned it" is not the line; the line is the result.
 4. **A snapshot is residue, not a finding.** A `snapshots/` file is a byte copy of the commit it names; its ids are
    counted and left alone, because changing them breaks the provenance the snapshot exists to carry.
+
+## 128. An exemption carries the name of the thing it exempts
+
+Found by in2, 2026-12-20 10:47. The privacy gate carried `SKIP = ('tools/tests/',)` and skipped every path under it, so
+the gate's own corpus was exempt as a directory rather than as the files that must hold dirty strings: 40 files that day,
+and anything added to that directory tomorrow. No real leak was found; the hole was real.
+
+1. **By file name, never by directory.** An exemption names each file it covers. The fixture that has to hold a home path
+   is an exemption; the directory above it is a hole with a reason attached.
+2. **Every exemption line carries its reason.** The line says why that file must hold the thing the gate refuses, so the
+   next reader can judge whether the reason still holds.
+3. **No exemption without its pair.** A test proves the exemption is narrow: the approved file passes and the same
+   content in a neighbouring file is refused. An exemption with no such pair is removed, not documented.
+
+## 129. A gate that measured nothing cannot go green
+
+Main's instruction, 2026-12-20 10:56, after both privacy gates were measured on empty input: `check-bridge-privacy.py
+--root <empty repo>` printed `files=0 findings=0 fail=0` and exited 0, and `check-card-privacy.py <empty dir>` printed
+`CARD_PRIVACY files=0 findings=0` and exited 0. A green line over an empty set is not a pass; it is a broken measurement
+wearing a pass's clothes.
+
+1. **Empty input is a failure.** Zero files, zero fixtures or zero rows is a measurement error: exit 1 with one line
+   naming the reason and the path (`BRIDGE_PRIVACY_NO_INPUT no tracked files under <root>`).
+2. **A list that fell short names what is missing.** When a list passes N names and the source carries M < N, the
+   missing ones are written by name; nothing is skipped silently and no count stands in for a name.
+3. **Every gate carries a negative run.** Each gate has a run on empty or missing input, and the test asserts the red
+   line. Without that run the desk does not say "the gate exists".

@@ -22,7 +22,17 @@ for name, kind in (('good.md', None), ('bad-path.md', 'HOME_PATH'), ('bad-sessio
         print('OK %s refused on %s' % (name, kind) if ok else 'FAIL %s should fail on %s: rc=%d %s' % (name, kind, rc, out.strip()))
     if not ok:
         fails += 1
-print('checks=4 fails=%d' % fails)
+# Rule 129: an empty input set is a measurement error, not a clean packet.
+import tempfile
+_empty = tempfile.mkdtemp()
+rc, out = subprocess.run([sys.executable, CHECK, _empty], capture_output=True, text=True).returncode, subprocess.run(
+    [sys.executable, CHECK, _empty], capture_output=True, text=True).stdout
+ok = rc != 0 and 'CARD_PRIVACY_NO_INPUT' in out
+print('OK empty directory is refused as no input' if ok else 'FAIL empty directory went green: rc=%d %s' % (rc, out.strip()))
+if not ok:
+    fails += 1
+
+print('checks=5 fails=%d' % fails)
 if fails:
     print('SELFTEST_FAIL'); sys.exit(1)
 print('SELFTEST_OK')

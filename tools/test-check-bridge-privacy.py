@@ -106,6 +106,20 @@ try:
     check('a longer name that only starts with the allowed path is refused',
           rc != 0 and 'FAIL HOME_PATH' in out, out)
 
+    # Rule 129: a gate that measured nothing cannot pass.
+    d = os.path.join(tmp, 'empty')
+    os.makedirs(d, exist_ok=True)
+    subprocess.run(['git', 'init', '-q', d], check=True)
+    subprocess.run(['git', '-C', d, '-c', 'user.email=t@l', '-c', 'user.name=t', 'commit', '-q', '--allow-empty',
+                    '-m', 'init'], check=True)
+    rc, out = run(d)
+    check('an empty tree is refused as no input, not passed',
+          rc != 0 and 'BRIDGE_PRIVACY_NO_INPUT' in out, out)
+
+    rc, out = run(os.path.join(tmp, 'not-a-repo'))
+    check('a root git cannot list is refused with one line, not a traceback',
+          rc != 0 and 'BRIDGE_PRIVACY_NO_INPUT' in out and 'Traceback' not in out, out)
+
     d = os.path.join(tmp, 'snapshot')
     shutil.copytree(os.path.join(FIX, 'clean'), d)
     os.makedirs(os.path.join(d, 'snapshots', 'abc123'), exist_ok=True)

@@ -37,6 +37,10 @@ def main():
         else:
             files.append(p)
     files.sort()
+    if not files:
+        # Zero TASK.md files is a broken measurement, not a clean packet (rule 129).
+        print('CARD_PRIVACY_NO_INPUT no TASK.md under %s' % ' '.join(a.paths))
+        return 1
     bad = 0
     for f in files:
         for n, kind, text in scan(f):
