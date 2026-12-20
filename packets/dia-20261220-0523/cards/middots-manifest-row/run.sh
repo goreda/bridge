@@ -26,7 +26,7 @@ printf " " >> "$ARM/app.js"
 out=$($CK "$ARM" 2>&1); rc=$?
 printf '%s\n' "$out" | tail -2
 [ "$rc" -eq 1 ] || { echo "RED_ARM_EXIT_$rc"; fails=$((fails+1)); }
-printf '%s\n' "$out" | grep -qF "row mismatch app.js" && echo "OK red reason" || { echo "RED_REASON_MISSING"; fails=$((fails+1)); }
+printf '%s\n' "$out" | grep -qF "ROW_FAIL 7/8 rows recomputed" && echo "OK red reason" || { echo "RED_REASON_MISSING"; fails=$((fails+1)); }
 rm -rf "$ARM"
 
 echo "checks=$checks fails=$fails"

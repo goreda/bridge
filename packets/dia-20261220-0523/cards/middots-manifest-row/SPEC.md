@@ -13,7 +13,7 @@ Acceptance: the desk runs run.sh and its output stands alone. Independent review
 ## Acceptance (python3 only; no node, no Swift, no Xcode, no git)
 
 - Green: `ROW_OK 8/8 rows recomputed`, exit 0.
-- Red: the claim moved in a copy that is green first -> `row mismatch app.js`, exit 1.
+- Red: the claim moved in a copy that is green first -> `ROW_FAIL 7/8 rows recomputed`, exit 1.
 - `run.sh` prints `ALL_CHECKS_PASS n=3`, and no other control count appears in this card.
 
 ## What the desk did not measure

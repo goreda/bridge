@@ -2,7 +2,7 @@
 
 Project: gorav. Kind: guard.
 
-One claim: MAIN-SHA.txt names PlaybackCore.swift's blob, size and line count, and all three recompute from the captured file: blob f257ee4d, 91,489 B, 1,690 lines.
+One claim: The first blob record MAIN-SHA.txt carries for PlaybackCore.swift matches the captured file: blob f257ee4d, 91,489 B, 1,690 lines. Only this first record is read; any later record for the same file, the full ref and the file's origin are UNPROVEN.
 
 Acceptance: the desk runs run.sh and its output stands alone. Independent review: gorav lab, read-only; a read-only review does not accept this card.
 
@@ -18,4 +18,4 @@ Acceptance: the desk runs run.sh and its output stands alone. Independent review
 
 ## What the desk did not measure
 
-The blob, size and line count recompute from the captured file; that the captured file is the delivered one is not measured here.
+Only the first blob record is read, and the negative arm moves size and blob together, so a change that moved one of the three alone is not exercised. The full 40-character ref, the file's origin and any later record for the same file are UNPROVEN; that the captured file is the delivered one is not measured here.

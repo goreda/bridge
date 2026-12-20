@@ -1,8 +1,8 @@
-# gorav-atomics-export-use
+# gorav-atomics-name-lines: two declared name lines and the Swift call-site count
 
 Project: gorav. Kind: guard.
 
-One claim: The C module GorAVCAtomics exports the cell create/destroy pair its header declares, and Swift in GorAVCore calls it: `gorav_acell_create` is declared on the pinned line and called at Boundary.swift:30 and :46.
+One claim: The header names two lines, `gorav_acell_create` and `gorav_acell_destroy`, and Swift in GorAVCore calls `gorav_acell_create(` at two sites. Export and linkage are UNPROVEN: this card counts name lines and call sites, and nothing here shows the symbol is exported or linked.
 
 Acceptance: the desk runs run.sh and its output stands alone. Independent review: gorav lab, read-only; a read-only review does not accept this card.
 
@@ -18,4 +18,4 @@ Acceptance: the desk runs run.sh and its output stands alone. Independent review
 
 ## What the desk did not measure
 
-Nothing beyond the pinned declaration and the two call sites in GorAVCore: whether the pair is used correctly at runtime is not measured here, and no Swift was compiled.
+Export and linkage are UNPROVEN: the card counts two name lines in the header and two Swift call sites in GorAVCore, and does not show the symbol leaves the C module or that anything links against it. No Swift was compiled and no runtime behaviour is claimed.

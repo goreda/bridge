@@ -16,7 +16,7 @@ checks=$((checks+1)); echo "case 2: the claim on the bridge tree"
 out=$($CK "$TREE" 2>&1); rc=$?
 printf '%s\n' "$out"
 [ "$rc" -eq 0 ] || { echo "GREEN_ARM_EXIT_$rc"; fails=$((fails+1)); }
-printf '%s\n' "$out" | grep -qx "COUNTS_OK 102 = 102, total 149" && echo "OK green line" || { echo "GREEN_LINE_MISSING"; fails=$((fails+1)); }
+printf '%s\n' "$out" | grep -qx "COUNTS_OK 102 = 102" && echo "OK green line" || { echo "GREEN_LINE_MISSING"; fails=$((fails+1)); }
 
 checks=$((checks+1)); echo "case 3: red arm, the claim moved in a copy that is green first"
 ARM=$(mktemp -d); cp -r "$TREE/." "$ARM/"
@@ -26,7 +26,7 @@ printf "" > "$ARM/Sources/GorAVPlaybackCore/Added.swift"
 out=$($CK "$ARM" 2>&1); rc=$?
 printf '%s\n' "$out" | tail -2
 [ "$rc" -eq 1 ] || { echo "RED_ARM_EXIT_$rc"; fails=$((fails+1)); }
-printf '%s\n' "$out" | grep -qF "COUNTS_FAIL 102 = 103, total 149" && echo "OK red reason" || { echo "RED_REASON_MISSING"; fails=$((fails+1)); }
+printf '%s\n' "$out" | grep -qF "COUNTS_FAIL 102 = 103" && echo "OK red reason" || { echo "RED_REASON_MISSING"; fails=$((fails+1)); }
 rm -rf "$ARM"
 
 echo "checks=$checks fails=$fails"

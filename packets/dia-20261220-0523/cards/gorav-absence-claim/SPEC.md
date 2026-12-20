@@ -2,7 +2,7 @@
 
 Project: gorav. Kind: guard.
 
-One claim: MAIN-SHA.txt declares `commitFrameOutcome` and `LookDecodeRefusal` absent, and no captured file names either of them.
+One claim: MAIN-SHA.txt declares `commitFrameOutcome` and `LookDecodeRefusal` absent, and none of the 149 files under Sources names either of them.
 
 Acceptance: the desk runs run.sh and its output stands alone. Independent review: gorav lab, read-only; a read-only review does not accept this card.
 
@@ -18,4 +18,4 @@ Acceptance: the desk runs run.sh and its output stands alone. Independent review
 
 ## What the desk did not measure
 
-Absence holds in the 150 captured files and only there; a name added later in the product tree would not be seen by this card.
+Absence holds in the 149 files under Sources and only there; a name added later in the product tree would not be seen by this card. A file the checker cannot read is a scope failure, so the search and its denominator are the same 149 files: no file is skipped from the search while staying in the count.

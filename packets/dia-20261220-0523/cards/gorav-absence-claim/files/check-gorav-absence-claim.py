@@ -9,15 +9,19 @@ names = [n for n in ("commitFrameOutcome", "LookDecodeRefusal") if ("%s: absent"
 if len(names) != 2:
     print("SCOPE_FAIL the absence sentence does not name both"); sys.exit(2)
 files = [p for p in (root / "Sources").rglob("*") if p.is_file()]
-hits = []
+if not files:
+    print("SCOPE_FAIL no files under Sources"); sys.exit(2)
+hits, unreadable = [], []
 for p in files:
     try:
         body = p.read_text(encoding="utf-8", errors="replace")
     except OSError:
-        continue
+        unreadable.append(str(p.relative_to(root)))
     for n in names:
         if n in body:
             hits.append((n, str(p.relative_to(root))))
+if unreadable:
+    print("SCOPE_FAIL %d file(s) could not be read, first %s" % (len(unreadable), unreadable[0])); sys.exit(2)
 for n, p in hits:
     print("present %s in %s" % (n, p))
 ok = not hits

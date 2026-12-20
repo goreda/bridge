@@ -14,7 +14,12 @@ for f, expect in want.items():
         print("SCOPE_FAIL no maxDim in %s" % f); sys.exit(2)
     vals[f] = int(m.group(1))
 distinct = sorted(set(vals.values()))
-ok = len(distinct) > 1 and vals == want
+ok = vals == want and len(distinct) > 1
 print("maxDim " + ", ".join("%s=%d" % (f, v) for f, v in sorted(vals.items())))
-print("MAXDIM_%s %s" % ("INCONSISTENT" if ok else "CONSISTENT", " vs ".join(str(v) for v in distinct)))
+if len(distinct) == 1:
+    print("MAXDIM_CONSISTENT %d" % distinct[0])
+elif ok:
+    print("MAXDIM_INCONSISTENT %s" % " vs ".join(str(v) for v in distinct))
+else:
+    print("MAXDIM_OTHER_SET %s (expected 4096 vs 32768)" % ", ".join("%s=%d" % (f, v) for f, v in sorted(vals.items())))
 sys.exit(0 if ok else 1)

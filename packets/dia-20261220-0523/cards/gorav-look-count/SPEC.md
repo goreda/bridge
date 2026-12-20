@@ -2,7 +2,7 @@
 
 Project: gorav. Kind: guard.
 
-One claim: The declared count in LookParameters.swift equals the number of entries in the table beside it: `count = 127` and 127 `LookParameter(name:` entries.
+One claim: The declared count in LookParameters.swift equals the number of `LookParameter(name:` marker lines in the same file: `count = 127` and 127 marker lines. Membership of a table is UNPROVEN: this card counts marker lines, and a marker line is not proof that an entry is registered.
 
 Acceptance: the desk runs run.sh and its output stands alone. Independent review: gorav lab, read-only; a read-only review does not accept this card.
 
@@ -18,4 +18,4 @@ Acceptance: the desk runs run.sh and its output stands alone. Independent review
 
 ## What the desk did not measure
 
-That the 127 entries are the right entries is not measured; only that the declared count equals the number of entries.
+Membership is UNPROVEN: the card counts `LookParameter(name:` marker lines in one file and does not show that the markers are registered anywhere or that the list is reachable at runtime.
