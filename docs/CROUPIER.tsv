@@ -12666,24 +12666,24 @@ packets/dia-20261220-1235/latest-snapshot-stale/SPEC.md	goreda/bridge@cef922f6cb
 packets/dia-20261220-1235/latest-snapshot-stale/files/check-latest-stale.py	goreda/bridge@cef922f6cb80e2c2078920150e2a886438c83e6a	latest-snapshot-stale	2026-12-20T12:27:36+03:00				
 packets/dia-20261220-1235/latest-snapshot-stale/files/snapshots.tsv	goreda/bridge@cef922f6cb80e2c2078920150e2a886438c83e6a	latest-snapshot-stale	2026-12-20T12:27:36+03:00				
 packets/dia-20261220-1235/latest-snapshot-stale/run.sh	goreda/bridge@cef922f6cb80e2c2078920150e2a886438c83e6a	latest-snapshot-stale	2026-12-20T12:27:36+03:00				
-packets/dia-20261220-1240/livecaption-namesake/MANIFEST.tsv	goreda/bridge@cef922f6cb80e2c2078920150e2a886438c83e6a	livecaption-namesake	2026-12-20T12:27:36+03:00				
-packets/dia-20261220-1240/livecaption-namesake/SPEC.md	goreda/bridge@cef922f6cb80e2c2078920150e2a886438c83e6a	livecaption-namesake	2026-12-20T12:27:36+03:00				
-packets/dia-20261220-1240/livecaption-namesake/files/check-namesake.py	goreda/bridge@cef922f6cb80e2c2078920150e2a886438c83e6a	livecaption-namesake	2026-12-20T12:27:36+03:00				
-packets/dia-20261220-1240/livecaption-namesake/files/check-structure.sh	goreda/bridge@cef922f6cb80e2c2078920150e2a886438c83e6a	livecaption-namesake	2026-12-20T12:27:36+03:00				
-packets/dia-20261220-1240/livecaption-namesake/files/docs/STATIONS.tsv	goreda/bridge@cef922f6cb80e2c2078920150e2a886438c83e6a	livecaption-namesake	2026-12-20T12:27:36+03:00				
-packets/dia-20261220-1240/livecaption-namesake/files/sel.txt	goreda/bridge@cef922f6cb80e2c2078920150e2a886438c83e6a	livecaption-namesake	2026-12-20T12:27:36+03:00				
-packets/dia-20261220-1240/livecaption-namesake/files/units/Subtitles/LiveCaption.swift	goreda/bridge@cef922f6cb80e2c2078920150e2a886438c83e6a	livecaption-namesake	2026-12-20T12:27:36+03:00				
-packets/dia-20261220-1240/livecaption-namesake/run.sh	goreda/bridge@cef922f6cb80e2c2078920150e2a886438c83e6a	livecaption-namesake	2026-12-20T12:27:36+03:00				
-packets/dia-20261220-1245/violation-classification/MANIFEST.tsv	goreda/bridge@77473de0b67fa21d380a37817b02758e8ed1fba8	violation-classification	2026-12-20T12:30:46+03:00				
-packets/dia-20261220-1245/violation-classification/SPEC.md	goreda/bridge@77473de0b67fa21d380a37817b02758e8ed1fba8	violation-classification	2026-12-20T12:30:46+03:00				
-packets/dia-20261220-1245/violation-classification/files/check-classification.py	goreda/bridge@77473de0b67fa21d380a37817b02758e8ed1fba8	violation-classification	2026-12-20T12:30:46+03:00				
-packets/dia-20261220-1245/violation-classification/files/check-structure-v5.sh	goreda/bridge@77473de0b67fa21d380a37817b02758e8ed1fba8	violation-classification	2026-12-20T12:30:46+03:00				
-packets/dia-20261220-1245/violation-classification/files/check-structure-v6.sh	goreda/bridge@77473de0b67fa21d380a37817b02758e8ed1fba8	violation-classification	2026-12-20T12:30:46+03:00				
-packets/dia-20261220-1245/violation-classification/files/classify.py	goreda/bridge@77473de0b67fa21d380a37817b02758e8ed1fba8	violation-classification	2026-12-20T12:30:46+03:00				
-packets/dia-20261220-1245/violation-classification/files/gate-out-gor-v6-counts.tsv	goreda/bridge@77473de0b67fa21d380a37817b02758e8ed1fba8	violation-classification	2026-12-20T12:30:46+03:00				
-packets/dia-20261220-1245/violation-classification/files/gate-out-gor-v6-normal.txt	goreda/bridge@77473de0b67fa21d380a37817b02758e8ed1fba8	violation-classification	2026-12-20T12:30:46+03:00				
-packets/dia-20261220-1245/violation-classification/files/gate-out-latest-v5-normal.txt	goreda/bridge@77473de0b67fa21d380a37817b02758e8ed1fba8	violation-classification	2026-12-20T12:30:46+03:00				
-packets/dia-20261220-1245/violation-classification/run.sh	goreda/bridge@77473de0b67fa21d380a37817b02758e8ed1fba8	violation-classification	2026-12-20T12:30:46+03:00				
+packets/dia-20261220-1240/livecaption-namesake/MANIFEST.tsv	goreda/bridge@cef922f6cb80e2c2078920150e2a886438c83e6a	livecaption-namesake	2026-12-20T12:27:36+03:00	2026-12-20T14:31:21+03:00	2026-12-20T14:31:24+03:00		
+packets/dia-20261220-1240/livecaption-namesake/SPEC.md	goreda/bridge@cef922f6cb80e2c2078920150e2a886438c83e6a	livecaption-namesake	2026-12-20T12:27:36+03:00	2026-12-20T14:31:21+03:00	2026-12-20T14:31:24+03:00		
+packets/dia-20261220-1240/livecaption-namesake/files/check-namesake.py	goreda/bridge@cef922f6cb80e2c2078920150e2a886438c83e6a	livecaption-namesake	2026-12-20T12:27:36+03:00	2026-12-20T14:31:21+03:00	2026-12-20T14:31:24+03:00		
+packets/dia-20261220-1240/livecaption-namesake/files/check-structure.sh	goreda/bridge@cef922f6cb80e2c2078920150e2a886438c83e6a	livecaption-namesake	2026-12-20T12:27:36+03:00	2026-12-20T14:31:21+03:00	2026-12-20T14:31:24+03:00		
+packets/dia-20261220-1240/livecaption-namesake/files/docs/STATIONS.tsv	goreda/bridge@cef922f6cb80e2c2078920150e2a886438c83e6a	livecaption-namesake	2026-12-20T12:27:36+03:00	2026-12-20T14:31:21+03:00	2026-12-20T14:31:24+03:00		
+packets/dia-20261220-1240/livecaption-namesake/files/sel.txt	goreda/bridge@cef922f6cb80e2c2078920150e2a886438c83e6a	livecaption-namesake	2026-12-20T12:27:36+03:00	2026-12-20T14:31:21+03:00	2026-12-20T14:31:24+03:00		
+packets/dia-20261220-1240/livecaption-namesake/files/units/Subtitles/LiveCaption.swift	goreda/bridge@cef922f6cb80e2c2078920150e2a886438c83e6a	livecaption-namesake	2026-12-20T12:27:36+03:00	2026-12-20T14:31:21+03:00	2026-12-20T14:31:24+03:00		
+packets/dia-20261220-1240/livecaption-namesake/run.sh	goreda/bridge@cef922f6cb80e2c2078920150e2a886438c83e6a	livecaption-namesake	2026-12-20T12:27:36+03:00	2026-12-20T14:31:21+03:00	2026-12-20T14:31:24+03:00		
+packets/dia-20261220-1245/violation-classification/MANIFEST.tsv	goreda/bridge@77473de0b67fa21d380a37817b02758e8ed1fba8	violation-classification	2026-12-20T12:30:46+03:00	2026-12-20T14:31:21+03:00	2026-12-20T14:31:24+03:00		
+packets/dia-20261220-1245/violation-classification/SPEC.md	goreda/bridge@77473de0b67fa21d380a37817b02758e8ed1fba8	violation-classification	2026-12-20T12:30:46+03:00	2026-12-20T14:31:21+03:00	2026-12-20T14:31:24+03:00		
+packets/dia-20261220-1245/violation-classification/files/check-classification.py	goreda/bridge@77473de0b67fa21d380a37817b02758e8ed1fba8	violation-classification	2026-12-20T12:30:46+03:00	2026-12-20T14:31:21+03:00	2026-12-20T14:31:24+03:00		
+packets/dia-20261220-1245/violation-classification/files/check-structure-v5.sh	goreda/bridge@77473de0b67fa21d380a37817b02758e8ed1fba8	violation-classification	2026-12-20T12:30:46+03:00	2026-12-20T14:31:21+03:00	2026-12-20T14:31:24+03:00		
+packets/dia-20261220-1245/violation-classification/files/check-structure-v6.sh	goreda/bridge@77473de0b67fa21d380a37817b02758e8ed1fba8	violation-classification	2026-12-20T12:30:46+03:00	2026-12-20T14:31:21+03:00	2026-12-20T14:31:24+03:00		
+packets/dia-20261220-1245/violation-classification/files/classify.py	goreda/bridge@77473de0b67fa21d380a37817b02758e8ed1fba8	violation-classification	2026-12-20T12:30:46+03:00	2026-12-20T14:31:21+03:00	2026-12-20T14:31:24+03:00		
+packets/dia-20261220-1245/violation-classification/files/gate-out-gor-v6-counts.tsv	goreda/bridge@77473de0b67fa21d380a37817b02758e8ed1fba8	violation-classification	2026-12-20T12:30:46+03:00	2026-12-20T14:31:21+03:00	2026-12-20T14:31:24+03:00		
+packets/dia-20261220-1245/violation-classification/files/gate-out-gor-v6-normal.txt	goreda/bridge@77473de0b67fa21d380a37817b02758e8ed1fba8	violation-classification	2026-12-20T12:30:46+03:00	2026-12-20T14:31:21+03:00	2026-12-20T14:31:24+03:00		
+packets/dia-20261220-1245/violation-classification/files/gate-out-latest-v5-normal.txt	goreda/bridge@77473de0b67fa21d380a37817b02758e8ed1fba8	violation-classification	2026-12-20T12:30:46+03:00	2026-12-20T14:31:21+03:00	2026-12-20T14:31:24+03:00		
+packets/dia-20261220-1245/violation-classification/run.sh	goreda/bridge@77473de0b67fa21d380a37817b02758e8ed1fba8	violation-classification	2026-12-20T12:30:46+03:00	2026-12-20T14:31:21+03:00	2026-12-20T14:31:24+03:00		
 packets/dia-20261220-1250/latest-gate-has-no-counts/MANIFEST.tsv	goreda/bridge@84006b728ac6c53fd627e23e55ff8dd180d5de4e	latest-gate-has-no-counts	2026-12-20T12:31:59+03:00				
 packets/dia-20261220-1250/latest-gate-has-no-counts/SPEC.md	goreda/bridge@84006b728ac6c53fd627e23e55ff8dd180d5de4e	latest-gate-has-no-counts	2026-12-20T12:31:59+03:00				
 packets/dia-20261220-1250/latest-gate-has-no-counts/files/check-gate-modes.py	goreda/bridge@84006b728ac6c53fd627e23e55ff8dd180d5de4e	latest-gate-has-no-counts	2026-12-20T12:31:59+03:00				
@@ -12946,3 +12946,5 @@ packets/dia-20261220-1427/middots-ack-reset-on-change/SPEC.md	goreda/bridge@1aae
 packets/dia-20261220-1427/middots-ack-reset-on-change/files/check-ack.py	goreda/bridge@1aaeffb3f	middots-ack-reset-on-change	2026-12-20T14:29:53+03:00				
 packets/dia-20261220-1427/middots-ack-reset-on-change/files/sync.js	goreda/bridge@1aaeffb3f	middots-ack-reset-on-change	2026-12-20T14:29:53+03:00				
 packets/dia-20261220-1427/middots-ack-reset-on-change/run.sh	goreda/bridge@1aaeffb3f	middots-ack-reset-on-change	2026-12-20T14:29:53+03:00				
+returns/livecaption-namesake/VERDICT.md	goreda/bridge@a7873a22f	livecaption-namesake	2026-12-20T14:31:21+03:00	2026-12-20T14:31:21+03:00			
+returns/violation-classification/VERDICT.md	goreda/bridge@a7873a22f	violation-classification	2026-12-20T14:31:21+03:00	2026-12-20T14:31:21+03:00			
