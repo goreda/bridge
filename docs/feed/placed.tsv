@@ -236,3 +236,7 @@ expose-observation-presence	1ns	packets/dia-20261220-2204/expose-observation-pre
 keep-preview-on-mailing-storage-error	in2	packets/dia-20261220-2204/keep-preview-on-mailing-storage-error	2026-12-20T22:04:00+0300	3ab715500594af5311ec9c6fb65515e9f7b34a509d18381e4b6f6e3287fedb5c		
 report-shader-rewrite-unavailable	1ns	packets/dia-20261220-2204/report-shader-rewrite-unavailable	2026-12-20T22:04:00+0300	e9c7de2dfb8ee86faaf6ebd07f0e2e44265ca4736315d382828bdbeef3555212		
 show-rejected-font-drop-count	in2	packets/dia-20261220-2204/show-rejected-font-drop-count	2026-12-20T22:04:00+0300	902a84c269bcb90e88f5d98b50916e5fa650b585574b8c7291b937c65ddb29a1		
+bound-transcribe-counters-read	in2	packets/dia-20261220-2243/bound-transcribe-counters-read	2026-12-20T22:43:00+0300	5f3a92ada049b14deda9c25b8b9f4b8fab4b1b7a66e61a2b430f90842c0b8c6b		
+explain-video-source-refusal	1ns	packets/dia-20261220-2243/explain-video-source-refusal	2026-12-20T22:43:00+0300	4ab6ec5d1f2a11be7d6d5a3c86666042b503886665b569cf0cc5a9b866f81239		
+read-media-title-with-safe-fallback	1ns	packets/dia-20261220-2243/read-media-title-with-safe-fallback	2026-12-20T22:43:00+0300	01789723a02c3f4da0468f91794bc857f1fd1d8990e8c349767c38035327a35f		
+record-two-nonreservation-mail-outcomes	in2	packets/dia-20261220-2243/record-two-nonreservation-mail-outcomes	2026-12-20T22:43:00+0300	4054fadc57a72b6074352454feef212fe27388bc54f5b3463db769f7d8662968		
