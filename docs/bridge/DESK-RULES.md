@@ -1917,3 +1917,21 @@ PATH packets/dia-20261220-1814/wipe-loop-aborts-on-throw/files/pins.tsv:2 /tmp/m
 PACKET_PATHS_FAIL packets=242 findings=46 baselined=0
 rc=1
 ```
+
+## 153. A check asserts every line its claim names, and a packet's counts are computed at the cut (1ns, 2026-12-20)
+
+Two desk defects came back from the lab in one round. On `shader-bake-returns-its-input` the packet's checker asserted the
+shared base at `:729` and the main route at `:734` and never the temporal line at `:735`, so the check named two routes and
+measured one and a half. On `lease-close-ignores-cancellation` the packet's scan said `CloseReport` carries six fields when
+`:36-46` holds five stored fields and no `init` field, so a reader comparing the scan with the file finds a number the desk
+never counted.
+
+1. **Every line a claim names is asserted.** A check that says "both routes" reads both route lines; a check that says "the
+   three cases" reads all three. Where a claim names a set, the check enumerates it, and a reverse arm mutates one member of
+   the set that the main run asserts - not the first one twice.
+2. **A count in a packet is computed at the cut from the shipped file.** A `scan.tsv` row is a command's output, not a
+   recollection: the desk runs the count on the slice it ships, in the same command that writes the row, and the row's name
+   says what was counted. This is rule 151's rule for the queue row, applied to the packet.
+3. **A landed packet is corrected in its return row, not in place.** Rule 10 stands. When a return shows a wrong count or a
+   thin check, the correction goes in the `RETURNS-*` row beside it and the next cut carries the practice; the served bytes
+   stay what their manifest pins.
