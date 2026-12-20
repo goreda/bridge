@@ -12652,3 +12652,25 @@ deliveries/gor-routed-kind-fill-20261220/MANIFEST.tsv	goreda/bridge@fd95f14099fd
 deliveries/gor-routed-kind-fill-20261220/check-kind-cell.py	goreda/bridge@fd95f14099fd7a475387166b880ac6e71afd1a0f	no card	2026-12-20T12:09:31+03:00				
 deliveries/gor-routed-kind-fill-20261220/fill.py	goreda/bridge@fd95f14099fd7a475387166b880ac6e71afd1a0f	no card	2026-12-20T12:09:32+03:00				
 deliveries/gor-routed-kind-fill-20261220/routed-sites-filled.tsv	goreda/bridge@fd95f14099fd7a475387166b880ac6e71afd1a0f	no card	2026-12-20T12:09:32+03:00				
+packets/dia-20261220-1230/part-text-strict-header-units/MANIFEST.tsv	goreda/bridge@cef922f6cb80e2c2078920150e2a886438c83e6a	part-text-strict-header-units	2026-12-20T12:27:36+03:00				
+packets/dia-20261220-1230/part-text-strict-header-units/SPEC.md	goreda/bridge@cef922f6cb80e2c2078920150e2a886438c83e6a	part-text-strict-header-units	2026-12-20T12:27:36+03:00				
+packets/dia-20261220-1230/part-text-strict-header-units/files/check-structure.sh	goreda/bridge@cef922f6cb80e2c2078920150e2a886438c83e6a	part-text-strict-header-units	2026-12-20T12:27:36+03:00				
+packets/dia-20261220-1230/part-text-strict-header-units/files/docs/STATIONS.tsv	goreda/bridge@cef922f6cb80e2c2078920150e2a886438c83e6a	part-text-strict-header-units	2026-12-20T12:27:36+03:00				
+packets/dia-20261220-1230/part-text-strict-header-units/files/sel.txt	goreda/bridge@cef922f6cb80e2c2078920150e2a886438c83e6a	part-text-strict-header-units	2026-12-20T12:27:36+03:00				
+packets/dia-20261220-1230/part-text-strict-header-units/files/test-part-text-strict-header.py	goreda/bridge@cef922f6cb80e2c2078920150e2a886438c83e6a	part-text-strict-header-units	2026-12-20T12:27:36+03:00				
+packets/dia-20261220-1230/part-text-strict-header-units/files/units/Subtitles/LiveCaption.swift	goreda/bridge@cef922f6cb80e2c2078920150e2a886438c83e6a	part-text-strict-header-units	2026-12-20T12:27:36+03:00				
+packets/dia-20261220-1230/part-text-strict-header-units/files/units/Subtitles/SubtitleView.swift	goreda/bridge@cef922f6cb80e2c2078920150e2a886438c83e6a	part-text-strict-header-units	2026-12-20T12:27:36+03:00				
+packets/dia-20261220-1230/part-text-strict-header-units/run.sh	goreda/bridge@cef922f6cb80e2c2078920150e2a886438c83e6a	part-text-strict-header-units	2026-12-20T12:27:36+03:00				
+packets/dia-20261220-1235/latest-snapshot-stale/MANIFEST.tsv	goreda/bridge@cef922f6cb80e2c2078920150e2a886438c83e6a	latest-snapshot-stale	2026-12-20T12:27:36+03:00				
+packets/dia-20261220-1235/latest-snapshot-stale/SPEC.md	goreda/bridge@cef922f6cb80e2c2078920150e2a886438c83e6a	latest-snapshot-stale	2026-12-20T12:27:36+03:00				
+packets/dia-20261220-1235/latest-snapshot-stale/files/check-latest-stale.py	goreda/bridge@cef922f6cb80e2c2078920150e2a886438c83e6a	latest-snapshot-stale	2026-12-20T12:27:36+03:00				
+packets/dia-20261220-1235/latest-snapshot-stale/files/snapshots.tsv	goreda/bridge@cef922f6cb80e2c2078920150e2a886438c83e6a	latest-snapshot-stale	2026-12-20T12:27:36+03:00				
+packets/dia-20261220-1235/latest-snapshot-stale/run.sh	goreda/bridge@cef922f6cb80e2c2078920150e2a886438c83e6a	latest-snapshot-stale	2026-12-20T12:27:36+03:00				
+packets/dia-20261220-1240/livecaption-namesake/MANIFEST.tsv	goreda/bridge@cef922f6cb80e2c2078920150e2a886438c83e6a	livecaption-namesake	2026-12-20T12:27:36+03:00				
+packets/dia-20261220-1240/livecaption-namesake/SPEC.md	goreda/bridge@cef922f6cb80e2c2078920150e2a886438c83e6a	livecaption-namesake	2026-12-20T12:27:36+03:00				
+packets/dia-20261220-1240/livecaption-namesake/files/check-namesake.py	goreda/bridge@cef922f6cb80e2c2078920150e2a886438c83e6a	livecaption-namesake	2026-12-20T12:27:36+03:00				
+packets/dia-20261220-1240/livecaption-namesake/files/check-structure.sh	goreda/bridge@cef922f6cb80e2c2078920150e2a886438c83e6a	livecaption-namesake	2026-12-20T12:27:36+03:00				
+packets/dia-20261220-1240/livecaption-namesake/files/docs/STATIONS.tsv	goreda/bridge@cef922f6cb80e2c2078920150e2a886438c83e6a	livecaption-namesake	2026-12-20T12:27:36+03:00				
+packets/dia-20261220-1240/livecaption-namesake/files/sel.txt	goreda/bridge@cef922f6cb80e2c2078920150e2a886438c83e6a	livecaption-namesake	2026-12-20T12:27:36+03:00				
+packets/dia-20261220-1240/livecaption-namesake/files/units/Subtitles/LiveCaption.swift	goreda/bridge@cef922f6cb80e2c2078920150e2a886438c83e6a	livecaption-namesake	2026-12-20T12:27:36+03:00				
+packets/dia-20261220-1240/livecaption-namesake/run.sh	goreda/bridge@cef922f6cb80e2c2078920150e2a886438c83e6a	livecaption-namesake	2026-12-20T12:27:36+03:00				
