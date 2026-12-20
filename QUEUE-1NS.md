@@ -2395,3 +2395,12 @@ ancestry claim.
 
 Carried with this row, out of the claim cell: the card does not decide the fix. Whether a type should carry the station's
 name, or whether a station unit may be a bundle of related types, is a product decision and not the card's.
+
+| `violation-classification` | `packets/dia-20261220-1245/violation-classification` | `77473de0b` | the 972 violations on the LATEST root are 968 header-class plus 4 F1, and the same product reports 3 in v6 ordinary mode and 626 across 616 rows in v6 --counts, so the number is a property of gate version, root and mode | read-only review: read files/gate-out-latest-v5-normal.txt and files/gate-out-gor-v6-counts.tsv and the two gate versions; do not run run.sh | `RECEIPT violation-classification checks=16 fail=0` | CUT 2026-12-20 12:45; commit cell named the cut base `1720c353` and is re-pinned here to `77473de0b`, the commit that carries the packet; desk run green (lab re-verification not done); no counts figure exists for the LATEST tree |
+
+Carried with this row, out of the claim cell:
+
+- The 394 HEADER lines in counts mode are not the same 394 as elsewhere: 368 are `Packages/gorav` and 26 are `Sources/gor`.
+  The totals agree by coincidence, and that must not read as confirmation.
+- No counts figure exists for the LATEST tree at all: the gate shipped in that tree has no `--counts` mode, and running v6
+  `--counts` there was killed at the desk's 120-second limit, so it is reported as killed and not counted in the receipt.

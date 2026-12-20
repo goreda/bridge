@@ -12674,3 +12674,13 @@ packets/dia-20261220-1240/livecaption-namesake/files/docs/STATIONS.tsv	goreda/br
 packets/dia-20261220-1240/livecaption-namesake/files/sel.txt	goreda/bridge@cef922f6cb80e2c2078920150e2a886438c83e6a	livecaption-namesake	2026-12-20T12:27:36+03:00				
 packets/dia-20261220-1240/livecaption-namesake/files/units/Subtitles/LiveCaption.swift	goreda/bridge@cef922f6cb80e2c2078920150e2a886438c83e6a	livecaption-namesake	2026-12-20T12:27:36+03:00				
 packets/dia-20261220-1240/livecaption-namesake/run.sh	goreda/bridge@cef922f6cb80e2c2078920150e2a886438c83e6a	livecaption-namesake	2026-12-20T12:27:36+03:00				
+packets/dia-20261220-1245/violation-classification/MANIFEST.tsv	goreda/bridge@77473de0b67fa21d380a37817b02758e8ed1fba8	violation-classification	2026-12-20T12:30:46+03:00				
+packets/dia-20261220-1245/violation-classification/SPEC.md	goreda/bridge@77473de0b67fa21d380a37817b02758e8ed1fba8	violation-classification	2026-12-20T12:30:46+03:00				
+packets/dia-20261220-1245/violation-classification/files/check-classification.py	goreda/bridge@77473de0b67fa21d380a37817b02758e8ed1fba8	violation-classification	2026-12-20T12:30:46+03:00				
+packets/dia-20261220-1245/violation-classification/files/check-structure-v5.sh	goreda/bridge@77473de0b67fa21d380a37817b02758e8ed1fba8	violation-classification	2026-12-20T12:30:46+03:00				
+packets/dia-20261220-1245/violation-classification/files/check-structure-v6.sh	goreda/bridge@77473de0b67fa21d380a37817b02758e8ed1fba8	violation-classification	2026-12-20T12:30:46+03:00				
+packets/dia-20261220-1245/violation-classification/files/classify.py	goreda/bridge@77473de0b67fa21d380a37817b02758e8ed1fba8	violation-classification	2026-12-20T12:30:46+03:00				
+packets/dia-20261220-1245/violation-classification/files/gate-out-gor-v6-counts.tsv	goreda/bridge@77473de0b67fa21d380a37817b02758e8ed1fba8	violation-classification	2026-12-20T12:30:46+03:00				
+packets/dia-20261220-1245/violation-classification/files/gate-out-gor-v6-normal.txt	goreda/bridge@77473de0b67fa21d380a37817b02758e8ed1fba8	violation-classification	2026-12-20T12:30:46+03:00				
+packets/dia-20261220-1245/violation-classification/files/gate-out-latest-v5-normal.txt	goreda/bridge@77473de0b67fa21d380a37817b02758e8ed1fba8	violation-classification	2026-12-20T12:30:46+03:00				
+packets/dia-20261220-1245/violation-classification/run.sh	goreda/bridge@77473de0b67fa21d380a37817b02758e8ed1fba8	violation-classification	2026-12-20T12:30:46+03:00				
