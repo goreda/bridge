@@ -1508,3 +1508,20 @@ wearing a pass's clothes.
    missing ones are written by name; nothing is skipped silently and no count stands in for a name.
 3. **Every gate carries a negative run.** Each gate has a run on empty or missing input, and the test asserts the red
    line. Without that run the desk does not say "the gate exists".
+
+## 130. A suite number is written with its command
+
+Main's instruction, 2026-12-20 11:55, after a receipt said "service 215 pass / kok 11 pass" and neither number
+reproduced: the same tree measured 216 (transcribe subset), 384 (full service) and 97 (root), with 0 fail everywhere. The
+defect was not the suite; it was a bare number, which cannot be checked by anyone who did not run it, and reads as a
+contradiction when two seats count different sets.
+
+1. **Every number carries its command.** Not "service 215 pass" but "service 384 pass (`node --test
+   service/test/*.test.mjs`)". The same for a root suite, a subset and a single file. A number without its command is
+   not a measurement and is not written.
+2. **The canonical gate is the whole set, named once.** For middots the gate is `node --test service/test/*.test.mjs`
+   plus `node --test test/*.test.mjs`; the repo's own `service/KNOWN-RED.md` is generated from the first of those, so
+   that command is the definition and not a choice. A narrower set (the transcribe subset, one file) is a check and is
+   written as one: "transcribe subset 216 pass (`node --test service/test/transcribe-*.test.mjs`)".
+3. **A subset never stands in for the gate.** When a receipt quotes a subset, it also quotes the gate, or says plainly
+   that the gate was NOT_RUN.
