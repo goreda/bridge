@@ -12753,3 +12753,9 @@ packets/dia-20261220-1246/engine-field-ignored/files/check-structure.sh	goreda/b
 packets/dia-20261220-1246/engine-field-ignored/files/s2-files.tsv	goreda/bridge@1cfa05eda3774cdd71a726cc8f2a45fed5de2e68	engine-field-ignored	2026-12-20T12:48:27+03:00				
 packets/dia-20261220-1246/engine-field-ignored/files/s2-violations.txt	goreda/bridge@1cfa05eda3774cdd71a726cc8f2a45fed5de2e68	engine-field-ignored	2026-12-20T12:48:27+03:00				
 packets/dia-20261220-1246/engine-field-ignored/run.sh	goreda/bridge@1cfa05eda3774cdd71a726cc8f2a45fed5de2e68	engine-field-ignored	2026-12-20T12:48:27+03:00				
+packets/dia-20261220-1247/s2-engine-declared/MANIFEST.tsv	goreda/bridge@87f96a627b7cb87a80389a2ad98784b4ba428a1b	s2-engine-declared	2026-12-20T12:49:27+03:00				
+packets/dia-20261220-1247/s2-engine-declared/SPEC.md	goreda/bridge@87f96a627b7cb87a80389a2ad98784b4ba428a1b	s2-engine-declared	2026-12-20T12:49:27+03:00				
+packets/dia-20261220-1247/s2-engine-declared/files/check-rule-options.py	goreda/bridge@87f96a627b7cb87a80389a2ad98784b4ba428a1b	s2-engine-declared	2026-12-20T12:49:27+03:00				
+packets/dia-20261220-1247/s2-engine-declared/files/s2-files.tsv	goreda/bridge@87f96a627b7cb87a80389a2ad98784b4ba428a1b	s2-engine-declared	2026-12-20T12:49:27+03:00				
+packets/dia-20261220-1247/s2-engine-declared/files/s2-violations.txt	goreda/bridge@87f96a627b7cb87a80389a2ad98784b4ba428a1b	s2-engine-declared	2026-12-20T12:49:27+03:00				
+packets/dia-20261220-1247/s2-engine-declared/run.sh	goreda/bridge@87f96a627b7cb87a80389a2ad98784b4ba428a1b	s2-engine-declared	2026-12-20T12:49:27+03:00				
