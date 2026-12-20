@@ -12736,3 +12736,11 @@ packets/dia-20261220-1310/f1-hidden-by-header/files/fixture/Sources/gor/media/Wi
 packets/dia-20261220-1310/f1-hidden-by-header/files/fixture/docs/STATIONS.tsv	goreda/bridge@ae4d8d3cc002f53c3bd1a786e7c393ed260966d6	f1-hidden-by-header	2026-12-20T12:34:28+03:00				
 packets/dia-20261220-1310/f1-hidden-by-header/files/v5-f1-files.tsv	goreda/bridge@ae4d8d3cc002f53c3bd1a786e7c393ed260966d6	f1-hidden-by-header	2026-12-20T12:34:28+03:00				
 packets/dia-20261220-1310/f1-hidden-by-header/run.sh	goreda/bridge@ae4d8d3cc002f53c3bd1a786e7c393ed260966d6	f1-hidden-by-header	2026-12-20T12:34:28+03:00				
+packets/dia-20261220-1315/capture-includes/MANIFEST.tsv	goreda/bridge@d17c3f843c7022e76d330cf0abbe1a8cb2bc9b87	capture-includes	2026-12-20T12:36:22+03:00				
+packets/dia-20261220-1315/capture-includes/SPEC.md	goreda/bridge@d17c3f843c7022e76d330cf0abbe1a8cb2bc9b87	capture-includes	2026-12-20T12:36:22+03:00				
+packets/dia-20261220-1315/capture-includes/files/check-includes.py	goreda/bridge@d17c3f843c7022e76d330cf0abbe1a8cb2bc9b87	capture-includes	2026-12-20T12:36:22+03:00				
+packets/dia-20261220-1315/capture-includes/files/gorav-level.tsv	goreda/bridge@d17c3f843c7022e76d330cf0abbe1a8cb2bc9b87	capture-includes	2026-12-20T12:36:22+03:00				
+packets/dia-20261220-1315/capture-includes/files/include-list.tsv	goreda/bridge@d17c3f843c7022e76d330cf0abbe1a8cb2bc9b87	capture-includes	2026-12-20T12:36:22+03:00				
+packets/dia-20261220-1315/capture-includes/files/root-files-matrix.tsv	goreda/bridge@d17c3f843c7022e76d330cf0abbe1a8cb2bc9b87	capture-includes	2026-12-20T12:36:22+03:00				
+packets/dia-20261220-1315/capture-includes/files/scope-before.txt	goreda/bridge@d17c3f843c7022e76d330cf0abbe1a8cb2bc9b87	capture-includes	2026-12-20T12:36:22+03:00				
+packets/dia-20261220-1315/capture-includes/run.sh	goreda/bridge@d17c3f843c7022e76d330cf0abbe1a8cb2bc9b87	capture-includes	2026-12-20T12:36:22+03:00				
