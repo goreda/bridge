@@ -878,6 +878,18 @@ A block arrives as prose. Nothing in this desk's record turned that prose into a
 
 This is the flow-shaped member of the "a check that cannot see something reports it as passed" family: a block item that never became a work item still looked handled.
 
+**Added 2026-12-20 (main): the count carries its age.** A bare "N cards have no DISPATCH row" is not a work figure. The desk
+reports it in three buckets, counted from the packet directory's own date - today, the last three days, older - and counts
+packet-shaped directories only: a directory that carries `SPEC.md`, `TASK.md`, `CARD.md`, `MANIFEST.tsv` or `run.sh`. A
+directory that carries none of those is a tool or an export and is not a card, whatever its name says.
+
+The desk's first count on 2026-12-20 was 97 and it was wrong for exactly that reason: 93 of the 97 were block-named
+directories from earlier rounds that carry no card at all. The same command with the structural filter returns **4** at
+`03c70a5c`, and the four are listed in the round report with their dates.
+
+A card that is older than three days and still has no DISPATCH row is **dead stock** and is counted separately from the
+live figure, so that the number a reader acts on is the one with work behind it.
+
 ## 83. An id is free only when the returns tree is free too
 
 On 2026-12-15 the desk cut `in2-7` for the demuxer admission table, looked for the id in the packet tree and in the queue's card-state table, found neither, and wrote `no returns/in2-7` in the lane row. The lab answered with a filing collision: `returns/in2-7/` had held the 7 December GorAV FaceHold return since that card. The id was in use, the row was false when it was written, and the lab had to invent a dated identity so as not to overwrite a return that was not ours to touch.
