@@ -1,0 +1,2 @@
+Sources/GorAVPlaybackCore/ObservationSurface.swift	39	case frameDropCount = "frame-drop-count"
+Sources/GorAVPlaybackCore/ObservationSurface.swift	40	case decoderFrameDropCount = "decoder-frame-drop-count"

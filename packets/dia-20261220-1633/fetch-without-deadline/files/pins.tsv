@@ -1,0 +1,3 @@
+source	shipped_file	lines	bytes	sha256	what
+snapshots/middots-lane1-6db9794/app.js	files/slices/app.js	1-3146	189598	6ac2b5dcbc7117ee94d4907bfff8fa429f03847784a3a818183e00efa1a52bb3	the admin probe call at :1292-:1293, the counters read at :1322 and the revision read at :2333
+snapshots/middots-lane1-6db9794/sync.js	files/slices/sync.js	1-640	33266	2cb67642319277e7c6f4456bc532612ef7f6af3773f8119b9254f3452e462744	call() at :214, the three grant calls at :265/:353/:375, and probeSync at :543-:555

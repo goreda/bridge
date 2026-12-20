@@ -1,0 +1,2 @@
+source	shipped_file	lines	bytes	sha256	what
+snapshots/middots-lane1-6db9794/service/src/magic-link-routes.mjs	files/slices/magic-link-routes.mjs	1-375	27607	0960c1889eaa854a3d4c9b70252dccbcf6964858cccb016e2ccbc7addf8acf1f	the transport at :79-:83, the outcome line at :74 and its one call at :127, the seven call sites
