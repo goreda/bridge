@@ -1439,3 +1439,32 @@ files - `1ns-harness-17-r2`, `1ns-harness-17-r3`, `in2-facade-surface-01`, `in2-
    newest revision, not the one that happened to be re-placed, and the state cell names the earlier attempts with their
    commits. `1ns-harness-17` is the case: r2 and r3 were re-placed at 09:46, r4 (`70734977`) is the newest revision, so
    the single row pins r4 and names the base, r2 and r3 under it.
+
+## 125. Queue rows are sent as data, not as a patch
+
+Main's rule, 2026-12-20 10:00, measured over two rounds. A queue row shipped as a patch is cut against a base main has
+already moved past, `git am` fails, and the croupier writes the row by hand. That worked twice only because the rows were
+pure additions; the same failure one day writes a row into the wrong place and nothing goes red.
+
+1. **Rows go as data.** A queue row is sent to main as plain text, one row per row, with its fields: card identity, file
+   (`QUEUE-1NS.md` or `QUEUE-IN2TINCT.md`), pin, action cell, expected cell, state cell. The croupier writes the row and
+   sets the pin, so no patch base can drift under it.
+2. **Patches carry what the desk owns.** A card packet and a `RETURNS-*` ledger row are the desk's to write and ship as
+   patches. A queue row is the croupier's to write and ships as data.
+3. **Rule 116 still holds.** A row sent as data is not a placement until the croupier has written it and the i2i push has
+   gone; the desk reads the row back by content on the tree before calling the card placed.
+
+## 126. A return row carries both message ids, the push and the reply
+
+Main's instruction, 2026-12-20 10:20, after an attribution round was lost. The returns ledger had no message-identity
+column, so "785 is a 1ns return" and "785 is an in2 return" could both be argued from a row that never said which message
+it came from. The two ids are different messages in different directions: the push is the desk's outbound message naming
+the card, the reply is the inbound message the lab's verdict arrived in.
+
+1. **Two columns.** Every return row carries `push` (the outbound peer message id) and `reply` (the inbound peer message
+   id the verdict arrived in), ahead of the state cell.
+2. **Read them from the record's direction, not from a relay.** The peer record marks the desk's own messages `agent` and
+   the lab's `peer`. On 2026-12-20 the id `peermsg-4KNHY5XX60A8VX1ZXASJZWJ9KD` was relayed as the 1ns return; the record
+   shows it as the desk's outbound push, and the reply is `peermsg-362G9H1XVBEB8Q88KVC9VM5F6Q`.
+3. **`-` means not recorded.** Rows written before the columns existed carry `-` in both cells and are not backfilled from
+   memory; a guessed id is worse than an empty one, because it is indistinguishable from evidence.
