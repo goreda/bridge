@@ -12781,3 +12781,10 @@ packets/dia-20261220-1248/s2-rule-a/files/s2-after.txt	goreda/bridge@c63ca1be5b6
 packets/dia-20261220-1248/s2-rule-a/files/s2-before.txt	goreda/bridge@c63ca1be5b60bf3ef2c48a9b5967822f4108c072	s2-rule-a	2026-12-20T12:50:42+03:00				
 packets/dia-20261220-1248/s2-rule-a/files/s2-files.txt	goreda/bridge@c63ca1be5b60bf3ef2c48a9b5967822f4108c072	s2-rule-a	2026-12-20T12:50:42+03:00				
 packets/dia-20261220-1248/s2-rule-a/run.sh	goreda/bridge@c63ca1be5b60bf3ef2c48a9b5967822f4108c072	s2-rule-a	2026-12-20T12:50:42+03:00				
+packets/dia-20261220-1250/f2-token-false-positives/MANIFEST.tsv	goreda/bridge@154f36a6767d1329ffe4fe3f68fd29be2f66413c	f2-token-false-positives	2026-12-20T12:51:41+03:00				
+packets/dia-20261220-1250/f2-token-false-positives/SPEC.md	goreda/bridge@154f36a6767d1329ffe4fe3f68fd29be2f66413c	f2-token-false-positives	2026-12-20T12:51:41+03:00				
+packets/dia-20261220-1250/f2-token-false-positives/files/check-f2-tokens.py	goreda/bridge@154f36a6767d1329ffe4fe3f68fd29be2f66413c	f2-token-false-positives	2026-12-20T12:51:41+03:00				
+packets/dia-20261220-1250/f2-token-false-positives/files/check-structure.sh	goreda/bridge@154f36a6767d1329ffe4fe3f68fd29be2f66413c	f2-token-false-positives	2026-12-20T12:51:42+03:00				
+packets/dia-20261220-1250/f2-token-false-positives/files/f2-classified.tsv	goreda/bridge@154f36a6767d1329ffe4fe3f68fd29be2f66413c	f2-token-false-positives	2026-12-20T12:51:42+03:00				
+packets/dia-20261220-1250/f2-token-false-positives/files/f2-violations.txt	goreda/bridge@154f36a6767d1329ffe4fe3f68fd29be2f66413c	f2-token-false-positives	2026-12-20T12:51:42+03:00				
+packets/dia-20261220-1250/f2-token-false-positives/run.sh	goreda/bridge@154f36a6767d1329ffe4fe3f68fd29be2f66413c	f2-token-false-positives	2026-12-20T12:51:42+03:00				
