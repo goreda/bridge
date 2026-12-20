@@ -1,5 +1,7 @@
 # QUEUE-1NS (rewritten under block dia-20261210-0045 B3, 2026-12-10 00:45; formerly QUEUE-1NSTINCT)
 
+> **col3 legend.** col3 is the commit the packet's bytes name: packets carrying `pins.tsv` give the cut snapshot sha, packets without one give the commit they were cut from.
+
 > **Cards reach the product as: card -> goreda/gorav main (merge queue) -> vendor refresh -> owner's build. Today 1 of 59 open cards has a change provably on gorav main (1ns-297, 690b9ef7). The merge queue cannot read the lane branches (MERGE_QUEUE_FAIL branches:0, run 48873635421), so cards are landed by direct apply with the bypass named in the commit message. 11 cards are promotable now; ~43 need re-cutting against today's bytes because their packet carries no base file.**
 
 > Counted from `docs/review/GORAV-MERGE-SET.tsv` (90 measured rows, four states, plus the one landed row) and

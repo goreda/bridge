@@ -1,4 +1,4 @@
-Numbering note: rule 54 is absent and rule 9 appears twice in the sequence below. Neither is renumbered here; renumbering a landed rule would orphan references to it (rule 58).
+Numbering note: rule 54 is absent. Rule 9 appeared twice until 2026-12-20: the second one, "Runs: ops runs them", is now 148 (main's order, 2026-12-20), and the first 9 keeps its number so older citations still resolve; rule 58's concern was met by leaving the cited number in place rather than by moving both.
 # Desk rules
 
 In force from 2026-12-11 00:05. Sources: architect blocks dia-20261210-2355 (C, D, E, F, G), dia-20261210-2355-add (H, I, J, K) and dia-20261211-0005 (clock, trigger, service times, STATE line). The seat is named in `docs/SEATS.md`.
@@ -62,7 +62,9 @@ Every lab return ends with a `waiting on:` line: `<id> since <time>`, or `engel 
 
 The desk host has no Swift toolchain, so the 2-hour Linux run service time the desk owes the labs cannot be delivered by the seat itself. The seat records the gap instead of pretending: every product row it decides is NOT_RUN here with the prerequisite named, and the run is escalated to goreda or ops in the same round. The eight runs pending at 2026-12-11 00:15 are 1ns-209, 210, 211, 212, 213, 214, 215 and 216.
 
-## 9. Runs: ops runs them, the desk records them (goreda, 2026-12-11 00:15)
+## 148. Runs: ops runs them, the desk records them (goreda, 2026-12-11 00:15; numbered 148 on 2026-12-20, was the second 9)
+
+This rule was written as a second `9`, and two rules under one number name nothing: the desk's other `9` is the service gap itself, and a citation of `rule 9` could mean either. It was renumbered to 148 on 2026-12-20 at main's order, and the first `9` keeps its number, so every older citation of `rule 9` still resolves to the rule it named. A row or note that meant this one now says 148.
 
 The desk host has no Swift toolchain, so the desk cannot run the Linux suites itself. The run sits with ops: ops runs Swift 6.0.3 on the merged tree and the results come back to the desk, which records them in REACH and in the decision file. The 2-hour run service time is therefore NOT a desk commitment and was withdrawn from the labs on 2026-12-11 00:16; what the desk owes is the card flow and the decision, and what it must never do is claim a run it did not see a log for. Pending at 00:16: 1ns-209, 210, 211, 212, 213, 214, 215 and 216, all eight with ops as one batch.
 
