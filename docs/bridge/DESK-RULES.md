@@ -1310,8 +1310,8 @@ their cards had been messaged to them before. The queue line is necessary and no
 
 1. **Both, in one round.** The desk writes the card's queue line and hands that line to the i2i agent in the same
    round. The queue line is the record; the i2i push is the work.
-2. **One card per line.** Card name, packet path, packet commit, the one-line claim, the command and the expected
-   line. The lab reads it in one line and runs it.
+2. **One card per line.** Card name, packet path, packet commit, the one-line claim, the desk's command and the
+   expected line, and what the reader does with them - the reader's own action is in the action column (118).
 3. **A line nobody sent is a card nobody has.** A card with a queue line and no push is still unplaced, and the
    ledger saying otherwise is the lie the queue exists to prevent.
 
