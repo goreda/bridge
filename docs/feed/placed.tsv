@@ -232,3 +232,7 @@ count-unread-custody-entries	in2	packets/dia-20261220-1920/count-unread-custody-
 keep-the-mail-status	in2	packets/dia-20261220-1920/keep-the-mail-status	2026-12-20T19:20:00+0300	a9e4fd9d41e7cd92bf6cae5b818be95e1b80b03102bd4bcfd27d6896540c66e9		
 report-close-cancellation	1ns	packets/dia-20261220-1920/report-close-cancellation	2026-12-20T19:20:00+0300	9c73eee087faf490853b61ca7975263e164ec9543126cb68d3484be6af43e4c0		
 report-what-cleanup-left	1ns	packets/dia-20261220-1920/report-what-cleanup-left	2026-12-20T19:20:00+0300	13bebd484f317aa7f60582bd5011632f51b0c73d8631b598fecbf9636d459667		
+expose-observation-presence	1ns	packets/dia-20261220-2204/expose-observation-presence	2026-12-20T22:04:00+0300	6c46d8a93ce126964fc97808d0f0167734399bc7a4ad3d537a8944c4e3fc9610		
+keep-preview-on-mailing-storage-error	in2	packets/dia-20261220-2204/keep-preview-on-mailing-storage-error	2026-12-20T22:04:00+0300	3ab715500594af5311ec9c6fb65515e9f7b34a509d18381e4b6f6e3287fedb5c		
+report-shader-rewrite-unavailable	1ns	packets/dia-20261220-2204/report-shader-rewrite-unavailable	2026-12-20T22:04:00+0300	e9c7de2dfb8ee86faaf6ebd07f0e2e44265ca4736315d382828bdbeef3555212		
+show-rejected-font-drop-count	in2	packets/dia-20261220-2204/show-rejected-font-drop-count	2026-12-20T22:04:00+0300	902a84c269bcb90e88f5d98b50916e5fa650b585574b8c7291b937c65ddb29a1		
