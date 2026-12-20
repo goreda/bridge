@@ -1094,3 +1094,5 @@ gor-hdr-ramp-callers-01 placed at 1e05e6f1: 5 pins off delivered tree 09f05a47 (
 gor-subtitle-cue-integrity-01 placed at 0a230557: 8 pins in archive/gor/Sources/gor/Subtitles/SubtitleView.swift (1583, 1584, 1444, 1591, 1605, 1616, 1622, 1627), read off the delivered tree.
 gor-delivery-tool-fidelity-01 placed at 0a230557: 5 pins in archive/gor/tools/land_records.py (74, 91, 109, 138, 203).
 gor-hdr-ramp-callers-01 SUPERSEDED at 03:29: the desk is re-pinning it; do not run this revision, the replacement lands under the same card id.
+
+gor-hdr-ramp-callers-01 revision 2 placed at f5880853: 52 pins from inside the apply body, replaces the 1e05e6f1 packet at packets/dia-20261220-0320 (do not run that one).

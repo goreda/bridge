@@ -12287,3 +12287,8 @@ packets/dia-20261220-0330/gor-export-speed-02/TASK.md	goreda/bridge@0a23055705ab
 packets/dia-20261220-0330/gor-export-speed-02/files/check_pins.py	goreda/bridge@0a23055705ab1de8c6e210cccf7c5aa9521c4008	gor-export-speed-02	2026-12-20T03:28:56+03:00		
 packets/dia-20261220-0330/gor-export-speed-02/files/pins.tsv	goreda/bridge@0a23055705ab1de8c6e210cccf7c5aa9521c4008	gor-export-speed-02	2026-12-20T03:28:56+03:00		
 packets/dia-20261220-0330/gor-export-speed-02/run.sh	goreda/bridge@0a23055705ab1de8c6e210cccf7c5aa9521c4008	gor-export-speed-02	2026-12-20T03:28:56+03:00		
+packets/dia-20261220-0335/gor-hdr-ramp-callers-01/MANIFEST.tsv	goreda/bridge@f5880853820f1328927120dfc6508a5a3a05f2b5	gor-hdr-ramp-callers-01	2026-12-20T03:30:06+03:00		
+packets/dia-20261220-0335/gor-hdr-ramp-callers-01/TASK.md	goreda/bridge@f5880853820f1328927120dfc6508a5a3a05f2b5	gor-hdr-ramp-callers-01	2026-12-20T03:30:06+03:00		
+packets/dia-20261220-0335/gor-hdr-ramp-callers-01/files/check_pins.py	goreda/bridge@f5880853820f1328927120dfc6508a5a3a05f2b5	gor-hdr-ramp-callers-01	2026-12-20T03:30:06+03:00		
+packets/dia-20261220-0335/gor-hdr-ramp-callers-01/files/pins.tsv	goreda/bridge@f5880853820f1328927120dfc6508a5a3a05f2b5	gor-hdr-ramp-callers-01	2026-12-20T03:30:06+03:00		
+packets/dia-20261220-0335/gor-hdr-ramp-callers-01/run.sh	goreda/bridge@f5880853820f1328927120dfc6508a5a3a05f2b5	gor-hdr-ramp-callers-01	2026-12-20T03:30:06+03:00		
