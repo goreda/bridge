@@ -116,6 +116,26 @@ try:
     check('a message id inside a snapshot copy is residue, not a refusal',
           rc == 0 and 'RESIDUE_MESSAGE_ID=1' in out, out)
 
+    # The exemption is by file name: the approved fixture passes, the same id in any other file does not.
+    exempt_rel = os.path.join('tools', 'tests', 'bridge-privacy', 'fixtures', 'snapshot-note.md')
+    d = os.path.join(tmp, 'exempt-ok')
+    os.makedirs(os.path.join(d, os.path.dirname(exempt_rel)))
+    shutil.copy(os.path.join(FIX, 'fixtures', 'snapshot-note.md'), os.path.join(d, exempt_rel))
+    repo(d)
+    rc, out = run(d)
+    check('the one exempt fixture passes where it lives',
+          rc == 0 and 'findings=0' in out and 'exempt: 1 file' in out, out)
+
+    d = os.path.join(tmp, 'exempt-elsewhere')
+    os.makedirs(os.path.join(d, os.path.dirname(exempt_rel)))
+    shutil.copy(os.path.join(FIX, 'fixtures', 'snapshot-note.md'), os.path.join(d, exempt_rel))
+    shutil.copy(os.path.join(FIX, 'fixtures', 'snapshot-note.md'),
+                os.path.join(d, os.path.dirname(exempt_rel), 'other-note.md'))
+    repo(d)
+    rc, out = run(d)
+    check('the same message id in another file under tools/tests/ is refused',
+          rc != 0 and 'FAIL MESSAGE_ID' in out, out)
+
     d = os.path.join(tmp, 'home-name')
     shutil.copytree(os.path.join(FIX, 'clean'), d)
     open(os.path.join(d, 'docs', 'home2.md'), 'w').write('# home\n\nPath=' + '/Users/' + 'abdu/x\n')
@@ -125,7 +145,7 @@ try:
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
 
-print('checks=12 fails=%d' % fails)
+print('checks=14 fails=%d' % fails)
 if fails:
     print('SELFTEST_FAIL')
     sys.exit(1)

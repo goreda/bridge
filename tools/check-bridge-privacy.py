@@ -18,7 +18,10 @@ A message id is a peer, phone or agent handle (`peermsg-`, `phonemsg-`, `imsgmsg
 changing them would break the provenance the snapshot exists to carry.
 
 A home directory is judged by its name: the placeholder allowlist below is the only set that passes. A bare
-date-time stamp is not a session id; only the player/session form blocks. Everything scanned by default.
+date-time stamp is not a session id; only the player/session form blocks. Everything is scanned by default,
+tools/tests/ included: the only files the scan does not read are the ones named one by one in EXEMPT_FILES
+below, each with the reason it is there. A new file under any directory - including tools/tests/ - is scanned
+unless someone adds that exact path and a reason, so the exemption cannot grow by accident.
 """
 import argparse
 import re
@@ -60,8 +63,26 @@ MESSAGE_ID = re.compile(r'\b(?:peermsg|phonemsg|imsgmsg|agentmsg)-[0-9A-Z]{20,}\
 SOURCE_EXT = ('.swift', '.rs', '.c', '.h', '.m', '.mm', '.py', '.lua', '.js', '.mjs', '.ts', '.yml', '.yaml',
               '.sh', '.toml', '.pbxproj', '.cpp', '.hpp', '.json', '.plist', '.strings', '.xcconfig')
 SOURCE_DIRS = ('snapshots/', 'native/', 'inputs/', 'artifacts/', 'evidence/', 'receipts/', 'tools/')
-# The gate's own corpus: the dirty fixtures exist to be refused, so the tree scan skips them.
-SKIP = ('tools/tests/',)
+# Paths the tree scan does not read. Each is named by file, never by directory: a tree prefix would hide any
+# new file written under it, and the point of the exemption list is that its scope can be read in one place.
+EXEMPT_FILES = {
+    # the gate's own corpus: these files exist to be refused or warned about by the gate, so scanning them
+    # would only report the fixture's purpose back as a finding
+    'tools/tests/bridge-privacy/dirty/docs/home.md': 'fixture: a home path that must be refused',
+    'tools/tests/bridge-privacy/dirty/docs/message-id.md': 'fixture: a message id that must be refused',
+    'tools/tests/bridge-privacy/dirty/docs/release.md': 'fixture: a release tag that must be refused',
+    'tools/tests/bridge-privacy/dirty/docs/session.md': 'fixture: a session id that must be refused',
+    'tools/tests/bridge-privacy/dirty/tools/source.py': 'fixture: a home path in product source that must be refused',
+    'tools/tests/bridge-privacy/warn/docs/vocabulary.md': 'fixture: vocabulary that must warn, not fail',
+    # the approved copy the snapshot-residue test reads; the synthetic id lives here and nowhere else
+    'tools/tests/bridge-privacy/fixtures/snapshot-note.md': 'approved fixture: one synthetic message id, read by the residue test',
+    # the other gates' fixtures, which carry the shapes those gates must refuse
+    'tools/tests/card-headers/bad-authority.md': 'fixture: a card header that must be refused',
+    'tools/tests/card-headers/bad-owner.md': 'fixture: a card header that must be refused',
+    'tools/tests/card-privacy/bad-media.md': 'fixture: a media name that must be refused',
+    'tools/tests/card-privacy/bad-path.md': 'fixture: a private path that must be refused',
+    'tools/tests/card-privacy/bad-session.md': 'fixture: a session id that must be refused',
+}
 
 
 def surface(path):
@@ -169,7 +190,7 @@ def main():
         if len(parts) < 3:
             continue
         path, num, text = parts
-        if path.startswith(SKIP):
+        if path in EXEMPT_FILES:
             continue
         if a.authored_only and surface(path) != 'authored':
             continue
@@ -202,6 +223,12 @@ def main():
                 printed += 1
     if total > printed and not a.quiet:
         print('... %d more findings not printed' % (total - printed))
+    exempt = [p for p in files if p in EXEMPT_FILES]
+    print('exempt: %d file%s (named in EXEMPT_FILES with a reason each)'
+          % (len(exempt), '' if len(exempt) == 1 else 's'))
+    if not a.quiet:
+        for p in exempt:
+            print('  exempt %s - %s' % (p, EXEMPT_FILES[p]))
     parts = ' '.join('%s=%d' % (k, v) for k, v in sorted(by_kind.items()))
     line = ('BRIDGE_PRIVACY files=%d findings=%d fail=%d %s' % (len(files), total, fails, parts)).rstrip()
     print(line)
