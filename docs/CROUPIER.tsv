@@ -12317,7 +12317,8 @@ packets/dia-20261220-0355/gorav-module-counts/MANIFEST.tsv	goreda/bridge@f7e764e
 packets/dia-20261220-0355/gorav-module-counts/TASK.md	goreda/bridge@f7e764e4aaf5b3711effc58410ef52c779e2782a	gorav-module-counts	2026-12-20T04:02:35+03:00		
 packets/dia-20261220-0355/gorav-module-counts/files/check-module-counts.py	goreda/bridge@f7e764e4aaf5b3711effc58410ef52c779e2782a	gorav-module-counts	2026-12-20T04:02:35+03:00		
 packets/dia-20261220-0355/gorav-module-counts/run.sh	goreda/bridge@f7e764e4aaf5b3711effc58410ef52c779e2782a	gorav-module-counts	2026-12-20T04:02:35+03:00		
-packets/dia-20261220-0355/middots-main-sha-blobs/MANIFEST.tsv	goreda/bridge@47c6c5212b06d571ff5672593de088456ee69939	middots-main-sha-blobs	2026-12-20T03:53:48+03:00		
+packets/dia-20261220-0355/middots-main-sha-blobs/MANIFEST.tsv	goreda/bridge@dfdee8849c3a901b4a1caaf6fef85fc8d1a12251	middots-main-sha-blobs	2026-12-20T04:04:34+03:00		
 packets/dia-20261220-0355/middots-main-sha-blobs/TASK.md	goreda/bridge@47c6c5212b06d571ff5672593de088456ee69939	middots-main-sha-blobs	2026-12-20T03:53:48+03:00		
-packets/dia-20261220-0355/middots-main-sha-blobs/files/check-main-sha-blobs.py	goreda/bridge@47c6c5212b06d571ff5672593de088456ee69939	middots-main-sha-blobs	2026-12-20T03:53:48+03:00		
-packets/dia-20261220-0355/middots-main-sha-blobs/run.sh	goreda/bridge@47c6c5212b06d571ff5672593de088456ee69939	middots-main-sha-blobs	2026-12-20T03:53:48+03:00		
+packets/dia-20261220-0355/middots-main-sha-blobs/files/check-main-sha-blobs.py	goreda/bridge@dfdee8849c3a901b4a1caaf6fef85fc8d1a12251	middots-main-sha-blobs	2026-12-20T04:04:34+03:00		
+packets/dia-20261220-0355/middots-main-sha-blobs/run.sh	goreda/bridge@dfdee8849c3a901b4a1caaf6fef85fc8d1a12251	middots-main-sha-blobs	2026-12-20T04:04:34+03:00		
+packets/dia-20261220-0355/middots-main-sha-blobs/SPEC.md	goreda/bridge@dfdee8849c3a901b4a1caaf6fef85fc8d1a12251	middots-main-sha-blobs	2026-12-20T04:04:34+03:00		
