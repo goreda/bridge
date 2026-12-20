@@ -179,3 +179,4 @@ engine-field-ignored	1ns	packets/dia-20261220-1246/engine-field-ignored	2026-12-
 s2-engine-declared	1ns	packets/dia-20261220-1247/s2-engine-declared	2026-12-20T12:47:00+0300	3d3928f28f750140b98995bf5556c27218e3dda0192beae3c1fd9c0ed111dd8d		
 s2-rule-a	1ns	packets/dia-20261220-1248/s2-rule-a	2026-12-20T12:48:00+0300	66630562acb6946a5818576d03f6d9242c5c86071547472b9582c06522bb25ef		
 f2-token-false-positives	1ns	packets/dia-20261220-1250/f2-token-false-positives	2026-12-20T12:50:00+0300	fc07d508f156bf01bb26d462bbc391fadda8934cc1da9296695fccc95a5786a7		
+f2-both-changes	1ns	packets/dia-20261220-1251/f2-both-changes	2026-12-20T12:51:00+0300	a2cae05f9bee2c5b78d4c8b84a99d98ccb55f94d2712eb60917b39d1ec3bd15b		
