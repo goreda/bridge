@@ -2437,9 +2437,9 @@ Carried with this row, out of the claim cell: the card names only F1 even though
 and placement, because only F1 has comparable totals across the two gates. That narrowness is deliberate and stays visible
 here rather than being widened in the claim.
 
-| `capture-includes` | `packets/dia-20261220-1315/capture-includes` | `d17c3f843` | the 20 December capture's include list names archive/gor/build.sh and a version record at the gor root but no other root file, so it carries 1 of the 23 root files the six earlier captures all carry, and the 22 missing ones are silent: nothing in the capture or the gate reports an absent include | read-only review: read files/scope-before.txt and files/scope-after.tsv and one earlier capture's root listing; do not run run.sh | `RECEIPT capture-includes checks=9 fail=0` | CUT 2026-12-20 13:15; commit cell names the base and re-pins when the packet lands; desk run green (lab re-verification not done) |
+| `capture-includes` | `packets/dia-20261220-1315/capture-includes` | `1720c353` | the include list does not describe the tree it claims to copy: 22 root-level files carried by all six older gor captures are absent, Tests/gorTests is not listed and the capture carries Tests/Structure alone, and tools/export_headless_driver.sh is recorded 100644 so a guard that runs it dies on PermissionError | read-only review: read files/root-files-matrix.tsv, files/mode-matrix.tsv, files/tests-and-driver.tsv and files/include-list.tsv; do not run run.sh | `RECEIPT capture-includes checks=15 fail=0` | CUT 2026-12-20 13:16, extended 13:37 with the mode and Tests faces; commit cell names the base and re-pins when the packet lands; desk run green (lab re-verification not done) |
 
-Carried with this row, out of the claim cell: the new list is 34 lines with a reason per line and the existing capture was
-not re-cut. The desk does not claim the 22 files still exist at `bea7bd8d` - the bridge keeps no copy of the product repo -
+Carried with this row, out of the claim cell: the list is 36 lines with a reason per line - 34 at the first cut, two more
+with the mode and Tests faces - and the existing capture was not re-cut. The desk does not claim the 22 files still exist at `bea7bd8d` - the bridge keeps no copy of the product repo -
 so the evidence is that six earlier refs carried them and the 20 December list named none of them. Either the next capture
 carries them or it says they are absent; both are readable, and today's silence is not.

@@ -74,6 +74,45 @@ check('the_check_clears_when_the_22_are_carried',
       sorted(simulated) == sorted(common) and not [n for n in common if n not in simulated],
       'gaps after carrying them: %d' % len([n for n in common if n not in simulated]))
 
+# 5. mode: recorded for every file, faithful in the 12-20 capture, four files off in each older one
+mode = [l.split('\t') for l in (F / 'mode-matrix.tsv').read_text(encoding='utf-8').splitlines()
+        if l.strip() and not l.startswith('capture\t')]
+new_row = [r for r in mode if r[0].startswith('bea7bd8d')][0]
+old_rows = [r for r in mode if not r[0].startswith('bea7bd8d')]
+check('the_20_december_capture_records_mode_for_every_file_and_the_tree_agrees',
+      int(new_row[3]) == 0 and int(new_row[2]) == 5 and int(new_row[1]) == 815,
+      'files=%s executable=%s mismatches=%s' % (new_row[1], new_row[2], new_row[3]))
+check('every_older_capture_has_four_files_whose_mode_the_tree_does_not_match',
+      len(old_rows) == 6 and all(int(r[3]) == 4 for r in old_rows),
+      'per capture: %s' % ', '.join(r[3] for r in old_rows))
+check('the_four_are_the_same_four_in_each_older_capture',
+      len({r[4] for r in old_rows}) == 1
+      and all(n in old_rows[0][4] for n in ('gor-diagnostics.sh', 'gor-selftest.sh', 'install-r62.sh', 'scripts/arch-check.sh')),
+      'identical set in all six: gor-diagnostics.sh, gor-selftest.sh, install-r62.sh, scripts/arch-check.sh')
+
+# 6. the driver: present only in the 12-20 capture, recorded 100644, and the tree agrees with the manifest
+td = [l.split('\t') for l in (F / 'tests-and-driver.tsv').read_text(encoding='utf-8').splitlines()
+      if l.strip() and not l.startswith('capture\t')]
+drv = [r for r in td if r[0].startswith('bea7bd8d')][0]
+check('the_driver_is_recorded_not_executable_in_the_only_capture_that_has_it',
+      drv[4] == 'yes' and drv[5] == '100644'
+      and all(r[4] == 'no' for r in td if not r[0].startswith('bea7bd8d')),
+      'export_headless_driver.sh: recorded 100644 in the 12-20 capture, absent from all six older ones')
+
+# 7. Tests: the 12-20 capture carries one subdirectory where the older ones carry about two hundred
+check('the_12_20_capture_carries_1_tests_subdir_against_197_to_206',
+      drv[1] == '1' and drv[2] == 'no' and drv[3] == 'yes'
+      and all(190 <= int(r[1]) <= 210 and r[2] == 'yes' for r in td if not r[0].startswith('bea7bd8d')),
+      '12-20: %s subdir(s), gorTests=%s; older: %s' % (drv[1], drv[2],
+                                                       ', '.join(r[1] for r in td if not r[0].startswith('bea7bd8d'))))
+
+inc_now = [l.split('\t')[0] for l in (F / 'include-list.tsv').read_text(encoding='utf-8').splitlines()
+           if l.strip() and not l.startswith('path\t')]
+# 8. and the list names it, so the next capture cannot miss it the same way
+check('the_include_list_names_Tests_gorTests_and_the_mode_rule',
+      'archive/gor/Tests/gorTests' in inc_now and any(r.startswith('MODE:') for r in inc_now),
+      'both rows present')
+
 # 5. every root-level row in the list says why, so the list is auditable without the matrix
 root_rows = [l.split('\t') for l in (F / 'include-list.tsv').read_text(encoding='utf-8').splitlines()
              if l.strip() and not l.startswith('path\t')]

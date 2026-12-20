@@ -1,0 +1,8 @@
+capture	files	executable_in_manifest	manifest_vs_tree_mismatches	mismatch_paths
+2ddfc14e	2155	23	4	archive/gor/gor-diagnostics.sh(100755!=100644);archive/gor/gor-selftest.sh(100755!=100644);archive/gor/install-r62.sh(100755!=100644);archive/gor/scripts/arch-check.sh(100755!=100644)
+4f8ae6aa9cb42ca4e3f549d4190f890daa96954f	2160	23	4	archive/gor/gor-diagnostics.sh(100755!=100644);archive/gor/gor-selftest.sh(100755!=100644);archive/gor/install-r62.sh(100755!=100644);archive/gor/scripts/arch-check.sh(100755!=100644)
+LATEST	2155	23	4	archive/gor/gor-diagnostics.sh(100755!=100644);archive/gor/gor-selftest.sh(100755!=100644);archive/gor/install-r62.sh(100755!=100644);archive/gor/scripts/arch-check.sh(100755!=100644)
+a8153e1a6654b3c6143a6669b77055cef88b3b69	2180	23	4	archive/gor/gor-diagnostics.sh(100755!=100644);archive/gor/gor-selftest.sh(100755!=100644);archive/gor/install-r62.sh(100755!=100644);archive/gor/scripts/arch-check.sh(100755!=100644)
+c050ad2ebdc18b756faf8b3e221c22a2b43a19ac	2177	23	4	archive/gor/gor-diagnostics.sh(100755!=100644);archive/gor/gor-selftest.sh(100755!=100644);archive/gor/install-r62.sh(100755!=100644);archive/gor/scripts/arch-check.sh(100755!=100644)
+e789bae7be80d9510d8445b948d80d36aa661735	2168	23	4	archive/gor/gor-diagnostics.sh(100755!=100644);archive/gor/gor-selftest.sh(100755!=100644);archive/gor/install-r62.sh(100755!=100644);archive/gor/scripts/arch-check.sh(100755!=100644)
+bea7bd8d2404af0636dc4176d12bb923017fd6b5	815	5	0	

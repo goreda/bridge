@@ -33,3 +33,5 @@ archive/gor/Packages/gorav/Package.swift	file	already carried: the gorav-level m
 archive/gor/Packages/gorav/source-lock.json	file	already carried
 archive/gor/docs/MAC-SESSION.md	file	already in the 12-20 list
 archive/gor/tools/*.py|*.sh	glob	already in the 12-20 list
+archive/gor/Tests/gorTests	dir	in all six older captures and named by none of the 12-20 lists; the 12-20 capture carries Tests/Structure only
+MODE: preserve the recorded mode for every captured file	rule	the manifest records a mode per file; four files per older capture disagree with the tree and the 12-20 capture records tools/export_headless_driver.sh as 100644
