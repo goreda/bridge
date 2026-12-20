@@ -1353,3 +1353,17 @@ desk when nineteen of them had already returned.
    lists rows, or a relay through main all leave the card name out of the outbound text, and the card still went.
 3. **A proxy measure that has been wrong once is not used again.** When the question is "did this reach the lab", the
    answer comes from the lab's side of the record, and a desk measurement that cannot read that side says so.
+
+## 121. "Returned" is a transit state, not a verification
+
+Main's instruction, 2026-12-20 09:13. Two cards whose peer verdict is `NOT_RUN` were marked `returned` in the ledger
+and the queue, and a reader takes that for closed. The right question is not "did it come back" but "what did it
+measure".
+
+1. **Two states.** A return that measures something, with limits named, is `returned <date> <lab>`. A return whose
+   verdict is `NOT_RUN` - nothing measured - is `returned-not-verified <date> <lab>`.
+2. **The ledger keeps the lab's sentence either way.** The verdict cell is quoted, never summarised, so the state
+   word and the sentence cannot drift apart.
+3. **One place per card.** A card's queue line and its state cell live in the same table it was cut for; a card that
+   sits in the product table gets its return mark there, not in a second table.
+
