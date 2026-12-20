@@ -12704,3 +12704,11 @@ packets/dia-20261220-1255/equal-sum-two-populations/files/gor-v6-counts.tsv	gore
 packets/dia-20261220-1255/equal-sum-two-populations/files/labels.tsv	goreda/bridge@84006b728ac6c53fd627e23e55ff8dd180d5de4e	equal-sum-two-populations	2026-12-20T12:31:59+03:00				
 packets/dia-20261220-1255/equal-sum-two-populations/files/v5-header-paths.txt	goreda/bridge@84006b728ac6c53fd627e23e55ff8dd180d5de4e	equal-sum-two-populations	2026-12-20T12:31:59+03:00				
 packets/dia-20261220-1255/equal-sum-two-populations/run.sh	goreda/bridge@84006b728ac6c53fd627e23e55ff8dd180d5de4e	equal-sum-two-populations	2026-12-20T12:31:59+03:00				
+packets/dia-20261220-1300/gate-pair-disagreement/MANIFEST.tsv	goreda/bridge@894a0cf3dbcdc2a6e0385afb47d16d96602632d2	gate-pair-disagreement	2026-12-20T12:33:07+03:00				
+packets/dia-20261220-1300/gate-pair-disagreement/SPEC.md	goreda/bridge@894a0cf3dbcdc2a6e0385afb47d16d96602632d2	gate-pair-disagreement	2026-12-20T12:33:08+03:00				
+packets/dia-20261220-1300/gate-pair-disagreement/files/check-pair.py	goreda/bridge@894a0cf3dbcdc2a6e0385afb47d16d96602632d2	gate-pair-disagreement	2026-12-20T12:33:08+03:00				
+packets/dia-20261220-1300/gate-pair-disagreement/files/check-structure-v5.sh	goreda/bridge@894a0cf3dbcdc2a6e0385afb47d16d96602632d2	gate-pair-disagreement	2026-12-20T12:33:08+03:00				
+packets/dia-20261220-1300/gate-pair-disagreement/files/check-structure-v6.sh	goreda/bridge@894a0cf3dbcdc2a6e0385afb47d16d96602632d2	gate-pair-disagreement	2026-12-20T12:33:08+03:00				
+packets/dia-20261220-1300/gate-pair-disagreement/files/disagreement.tsv	goreda/bridge@894a0cf3dbcdc2a6e0385afb47d16d96602632d2	gate-pair-disagreement	2026-12-20T12:33:08+03:00				
+packets/dia-20261220-1300/gate-pair-disagreement/files/hyphen-topic-files.tsv	goreda/bridge@894a0cf3dbcdc2a6e0385afb47d16d96602632d2	gate-pair-disagreement	2026-12-20T12:33:08+03:00				
+packets/dia-20261220-1300/gate-pair-disagreement/run.sh	goreda/bridge@894a0cf3dbcdc2a6e0385afb47d16d96602632d2	gate-pair-disagreement	2026-12-20T12:33:08+03:00				
