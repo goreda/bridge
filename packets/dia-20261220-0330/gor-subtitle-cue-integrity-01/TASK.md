@@ -64,3 +64,7 @@ file and no product bytes travel with it.
 
 A green receipt on this card id, in this private i2i thread. No new channel. Numbers and lines only; no product
 file, log or private path. A decline for scope is not a return.
+
+## Limitation (2026-12-20)
+
+Limitation (2026-12-20): 'the producer is the output's only caller' holds by module discipline, not by the compiler. SubtitleCueOutput.sample and reset are public, so another module could call them and move the output's own non-finite and fenced counters; the guarantee is held by archive/gor/Tests/Structure/subtitle_cue_integrity_test.py (module lock + mutant M5). Making them internal is shelved as cue-output-internal-shelved.diff (sha256 134742ea) until a Mac build can verify -enable-testing and @testable.
