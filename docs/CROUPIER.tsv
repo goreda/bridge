@@ -12712,3 +12712,17 @@ packets/dia-20261220-1300/gate-pair-disagreement/files/check-structure-v6.sh	gor
 packets/dia-20261220-1300/gate-pair-disagreement/files/disagreement.tsv	goreda/bridge@894a0cf3dbcdc2a6e0385afb47d16d96602632d2	gate-pair-disagreement	2026-12-20T12:33:08+03:00				
 packets/dia-20261220-1300/gate-pair-disagreement/files/hyphen-topic-files.tsv	goreda/bridge@894a0cf3dbcdc2a6e0385afb47d16d96602632d2	gate-pair-disagreement	2026-12-20T12:33:08+03:00				
 packets/dia-20261220-1300/gate-pair-disagreement/run.sh	goreda/bridge@894a0cf3dbcdc2a6e0385afb47d16d96602632d2	gate-pair-disagreement	2026-12-20T12:33:08+03:00				
+packets/dia-20261220-1305/hyphen-topic-defect/MANIFEST.tsv	goreda/bridge@8af67ec32599a559306d5a1d25e504badaad3548	hyphen-topic-defect	2026-12-20T12:33:44+03:00				
+packets/dia-20261220-1305/hyphen-topic-defect/SPEC.md	goreda/bridge@8af67ec32599a559306d5a1d25e504badaad3548	hyphen-topic-defect	2026-12-20T12:33:45+03:00				
+packets/dia-20261220-1305/hyphen-topic-defect/files/check-hyphen.py	goreda/bridge@8af67ec32599a559306d5a1d25e504badaad3548	hyphen-topic-defect	2026-12-20T12:33:45+03:00				
+packets/dia-20261220-1305/hyphen-topic-defect/files/check-structure-v5.sh	goreda/bridge@8af67ec32599a559306d5a1d25e504badaad3548	hyphen-topic-defect	2026-12-20T12:33:45+03:00				
+packets/dia-20261220-1305/hyphen-topic-defect/files/check-structure-v6.sh	goreda/bridge@8af67ec32599a559306d5a1d25e504badaad3548	hyphen-topic-defect	2026-12-20T12:33:45+03:00				
+packets/dia-20261220-1305/hyphen-topic-defect/files/fixture-control/Sources/gor/pixelevidence/PixelEvidence.swift	goreda/bridge@8af67ec32599a559306d5a1d25e504badaad3548	hyphen-topic-defect	2026-12-20T12:33:45+03:00				
+packets/dia-20261220-1305/hyphen-topic-defect/files/fixture-control/Sources/gor/pixelevidence/PixelReader.swift	goreda/bridge@8af67ec32599a559306d5a1d25e504badaad3548	hyphen-topic-defect	2026-12-20T12:33:45+03:00				
+packets/dia-20261220-1305/hyphen-topic-defect/files/fixture-control/docs/STATIONS.tsv	goreda/bridge@8af67ec32599a559306d5a1d25e504badaad3548	hyphen-topic-defect	2026-12-20T12:33:45+03:00				
+packets/dia-20261220-1305/hyphen-topic-defect/files/fixture-hyphen/Sources/gor/pixel-evidence/PixelEvidence.swift	goreda/bridge@8af67ec32599a559306d5a1d25e504badaad3548	hyphen-topic-defect	2026-12-20T12:33:45+03:00				
+packets/dia-20261220-1305/hyphen-topic-defect/files/fixture-hyphen/Sources/gor/pixel-evidence/PixelReader.swift	goreda/bridge@8af67ec32599a559306d5a1d25e504badaad3548	hyphen-topic-defect	2026-12-20T12:33:45+03:00				
+packets/dia-20261220-1305/hyphen-topic-defect/files/fixture-hyphen/docs/STATIONS.tsv	goreda/bridge@8af67ec32599a559306d5a1d25e504badaad3548	hyphen-topic-defect	2026-12-20T12:33:45+03:00				
+packets/dia-20261220-1305/hyphen-topic-defect/files/gates.tsv	goreda/bridge@8af67ec32599a559306d5a1d25e504badaad3548	hyphen-topic-defect	2026-12-20T12:33:45+03:00				
+packets/dia-20261220-1305/hyphen-topic-defect/files/hyphen-topic-files.tsv	goreda/bridge@8af67ec32599a559306d5a1d25e504badaad3548	hyphen-topic-defect	2026-12-20T12:33:45+03:00				
+packets/dia-20261220-1305/hyphen-topic-defect/run.sh	goreda/bridge@8af67ec32599a559306d5a1d25e504badaad3548	hyphen-topic-defect	2026-12-20T12:33:45+03:00				

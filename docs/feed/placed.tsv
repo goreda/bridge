@@ -172,3 +172,4 @@ violation-classification	1ns	packets/dia-20261220-1245/violation-classification	
 latest-gate-has-no-counts	1ns	packets/dia-20261220-1250/latest-gate-has-no-counts	2026-12-20T12:50:00+0300	6d81a7b53710e710a517c63b2190111bd49da11fc968ba0d0e34e660b9558ee0		
 equal-sum-two-populations	1ns	packets/dia-20261220-1255/equal-sum-two-populations	2026-12-20T12:55:00+0300	4907581e20f112ea93b298dc7cd67d3eba4b1ab6c46e9425953ffb3d1ad3a776		
 gate-pair-disagreement	1ns	packets/dia-20261220-1300/gate-pair-disagreement	2026-12-20T13:00:00+0300	993ac2b0de310daebf0ee8522d155c514c070c5a296f8ad488476ce547c3b0f1		
+hyphen-topic-defect	1ns	packets/dia-20261220-1305/hyphen-topic-defect	2026-12-20T13:05:00+0300	571914c8ddbfe4952ec105098716d44976043e5b2387176954f4143ba9ae7801		
