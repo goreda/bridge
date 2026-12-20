@@ -246,3 +246,5 @@ implement-transcribe-counters-deadline	in2	WITHDRAWN packets/dia-20261220-2330/i
 implement-two-nonreservation-mail-outcomes	in2	WITHDRAWN packets/dia-20261220-2330/implement-two-nonreservation-mail-outcomes	2026-12-20T23:30:00+0300			
 report-what-cleanup-left	1ns	packets/dia-20261220-2335/report-what-cleanup-left	2026-12-20T23:35:00+0300	5d36fbd9517ae8d2d656fed39155978acfa4b570913dd9d8f8a217ca6447f9d2		
 cap-the-unsent-store	in2	WITHDRAWN packets/dia-20261220-2335/cap-the-unsent-store	2026-12-20T23:35:00+0300			
+implement-close-termination-reason	1ns	packets/dia-20261221-0059/implement-close-termination-reason	2026-12-21T00:59:00+0300	4286e588091d2aec6037e2de5f67d044a733865646b37815cdc8adb2c79e1ab7		
+implement-mail-status-answer	in2	packets/dia-20261221-0059/implement-mail-status-answer	2026-12-21T00:59:00+0300	905ae2a8e0a7129745f7aa249aafeebe36df63afbbbed02429eaa5905c09441c		
