@@ -4,7 +4,7 @@ Project: gorav. Kind: guard.
 
 One claim: The 146 Swift files under Sources declare 606 top-level types, and no type name is declared twice in the closure.
 
-Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by 1ns, read-only; the lab does not run the package launchers.
+Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by the lab, read-only; the lab does not run the package launchers.
 
 ## The gap
 

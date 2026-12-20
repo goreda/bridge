@@ -2,6 +2,7 @@
 
 Cut 2026-12-20 03:32 (+03). For: 1ns. Class: product card (real product slice; the lines are the delivered
 tree's, not a fixture the desk wrote). Accountable: the player lane lead (relayed by main).
+Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by the lab, read-only; the lab does not run the package launchers.
 Return: a green receipt on this card id, in this private i2i thread. No new channel. Numbers and lines only; no
 product file, log or private path. A decline for scope is not a return. Claim time: your first line.
 

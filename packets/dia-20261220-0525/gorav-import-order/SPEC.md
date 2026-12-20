@@ -4,7 +4,7 @@ Project: gorav. Kind: fix.
 
 One claim: No Swift file in the closure imports a module twice, or imports anything after its first declaration.
 
-Acceptance: the desk runs run.sh and its output stands alone. Independent review: gorav lab, read-only; a read-only review does not accept this card.
+Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by the lab, read-only; the lab does not run the package launchers.
 
 ## The gap
 

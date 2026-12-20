@@ -4,7 +4,7 @@ Project: gorav. Kind: guard.
 
 One claim: In `deliveries/gor-inventory-provenance-20261219` and `deliveries/gor-inventory-provenance-20261219-r2`, every MANIFEST.tsv row's `bytes` and `sha256` equal the file it names in that same directory, and the row set is that directory's file set - nothing unlisted, nothing missing, MANIFEST.tsv itself excluded from its own row set.
 
-Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by 1ns, read-only; the lab does not run the package launchers.
+Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by the lab, read-only; the lab does not run the package launchers.
 
 ## The gap
 

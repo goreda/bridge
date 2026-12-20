@@ -4,7 +4,7 @@ Project: gor. Kind: guard.
 
 One claim: In `tools/build-export-provider-macos.sh` the single FFmpeg configure call passes 34 flags, `--disable-everything` is the seventh of them, and every component enable except `--enable-ffprobe` comes after it - 27 flags after, including `--enable-videotoolbox` and `--enable-encoder=hevc_videotoolbox` - and the script's verify stage checks exactly two things: the built `ffmpeg -encoders` output names `hevc_videotoolbox`, and `libx265.a`'s strings do not say `noasm`; either failure exits 1.
 
-Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by 1ns, read-only; the lab does not run the package launchers.
+Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by the lab, read-only; the lab does not run the package launchers.
 
 ## The gap
 

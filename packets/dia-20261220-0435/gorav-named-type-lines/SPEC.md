@@ -1,4 +1,5 @@
 # gorav-named-type-lines
+Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by the lab, read-only; the lab does not run the package launchers.
 
 Project: gorav. One claim: The six outcome/refusal names MAIN-SHA.txt places on six lines of PlaybackCore.swift are declared on those lines.
 

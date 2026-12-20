@@ -4,7 +4,7 @@ Project: middots. Kind: guard.
 
 One claim: Every file under test/ is listed in FILES.tsv.
 
-Acceptance: the desk runs run.sh and its output stands alone. Independent review: middots lab, read-only; a read-only review does not accept this card.
+Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by the lab, read-only; the lab does not run the package launchers.
 
 ## The gap
 

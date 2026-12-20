@@ -4,7 +4,7 @@ Project: gor. Kind: guard.
 
 One claim: `tools/record_installed_version.py` writes a row of exactly seven fields in the order `installed_at, delivery, tree, build, qualification, build_sh_sha256, receipt` and refuses with exit 2 (no delivery sha), 3 (malformed tree, build or installed_at), 4 (same delivery, other tree or build), 5 (`--sha` contradicts the receipt), 6 (record file not in the header shape) and 7 (`--check-only` with no record); `INSTALLED-VERSION.tsv`'s one row carries that header and names its receipt `41f4a0eca62c.txt`, the first twelve characters of its own delivery - a name the checker matches against the row's delivery, whose delivery/tree/build fields it compares to the row whenever the receipt file is in the tree, and which the landing receipt that recorded the row cites when it is not.
 
-Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by 1ns, read-only; the lab does not run the package launchers.
+Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by the lab, read-only; the lab does not run the package launchers.
 
 ## The gap
 

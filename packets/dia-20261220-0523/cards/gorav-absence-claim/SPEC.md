@@ -3,8 +3,7 @@
 Project: gorav. Kind: guard.
 
 One claim: MAIN-SHA.txt declares `commitFrameOutcome` and `LookDecodeRefusal` absent, and none of the 149 files under Sources names either of them.
-
-Acceptance: the desk runs run.sh and its output stands alone. Independent review: gorav lab, read-only; a read-only review does not accept this card.
+Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by the lab, read-only; the lab does not run the package launchers.
 
 ## The pin
 

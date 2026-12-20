@@ -1,4 +1,5 @@
 # transcode-manifest-digests (revision 2)
+Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by the lab, read-only; the lab does not run the package launchers.
 
 Project: transcode. One claim: transcode's tree carries a file manifest whose two digests describe the
 files they sit on, and that manifest verifies itself.

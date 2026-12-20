@@ -4,7 +4,7 @@ Project: gor. Kind: guard.
 
 One claim: `tools/check-import-order.py` judges every one of the 388 `.swift` files under `Packages/gorav/Sources` in one root and reports `IMPORT_ORDER PASS findings=0 roots=1` with `IMPORTS_ORDER_OK 388/388 Sources`, and `tools/land-check.sh` runs it as the second of its seven steps with no argument.
 
-Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by 1ns, read-only; the lab does not run the package launchers.
+Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by the lab, read-only; the lab does not run the package launchers.
 
 ## The gap
 

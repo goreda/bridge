@@ -1,4 +1,5 @@
 # gorav-import-closure
+Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by the lab, read-only; the lab does not run the package launchers.
 
 Project: gorav. One claim: Every `import GorAV...` in the closure names a module directory the closure actually contains.
 

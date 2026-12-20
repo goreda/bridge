@@ -4,7 +4,7 @@ Project: gorav. Kind: guard.
 
 One claim: All 149 files under Sources end with a newline byte, and none of them contains a CRLF pair.
 
-Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by 1ns, read-only; the lab does not run the package launchers.
+Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by the lab, read-only; the lab does not run the package launchers.
 
 ## The gap
 

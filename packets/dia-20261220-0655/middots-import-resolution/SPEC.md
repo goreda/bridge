@@ -4,7 +4,7 @@ Project: middots. Kind: guard.
 
 One claim: Of the 47 distinct relative specifiers the eight files use, exactly four resolve to a file the lane itself carries (`./account.js`, `./sync.js`, `./wipe-recovery.js`, `../src/magic-link-routes.mjs`) and the other 43 resolve outside the lane.
 
-Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by in2, read-only; the lab does not run the package launchers.
+Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by the lab, read-only; the lab does not run the package launchers.
 
 ## The gap
 

@@ -4,7 +4,7 @@ Project: gorav. Kind: guard.
 
 One claim: FILES.tsv lists every file under Sources and every path it lists exists.
 
-Acceptance: the desk runs run.sh and its output stands alone. Independent review: gorav lab, read-only; a read-only review does not accept this card.
+Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by the lab, read-only; the lab does not run the package launchers.
 
 ## The gap
 

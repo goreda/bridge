@@ -4,7 +4,7 @@ Project: gor. Kind: guard.
 
 One claim: `build.sh` pins whisper.cpp to `v1.9.6` with tarball sha256 `7ab15dc88022d2425ad94dcffd8abbf1b6d7018089b4e48d6b40780738e0b445`, fetches it under `$project_root/.gor-whisper` and builds from `.gor-whisper/whisper.cpp-1.9.6`, refuses with exit 1 when the tarball's sha differs, and inserts `add_subdirectory(whisper-live)` into that pinned tree's `examples/CMakeLists.txt` before `add_subdirectory(deprecation-warning)` only when the line is absent.
 
-Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by 1ns, read-only; the lab does not run the package launchers.
+Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by the lab, read-only; the lab does not run the package launchers.
 
 ## The gap
 

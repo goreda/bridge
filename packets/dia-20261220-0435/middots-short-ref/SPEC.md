@@ -1,4 +1,5 @@
 # middots-short-ref
+Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by the lab, read-only; the lab does not run the package launchers.
 
 Project: middots. One claim: The `short:` field MAIN-SHA.txt prints is the prefix of the capture ref printed beside it.
 

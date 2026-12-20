@@ -3,8 +3,7 @@
 Project: middots. Kind: guard.
 
 One claim: The lane's account.js bytes recompute to the digest MAIN-SHA.txt prints for the lane, 4e26e159, and FILES.tsv carries the same value; the short digest 2353d969 is named as main's beside it. Main's bytes, the full ref and the file's origin are UNPROVEN.
-
-Acceptance: the desk runs run.sh and its output stands alone. Independent review: middots lab, read-only; a read-only review does not accept this card.
+Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by the lab, read-only; the lab does not run the package launchers.
 
 ## The pin
 

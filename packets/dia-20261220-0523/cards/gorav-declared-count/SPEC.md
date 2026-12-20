@@ -3,8 +3,7 @@
 Project: gorav. Kind: guard.
 
 One claim: MAIN-SHA.txt declares 102 files under Sources/GorAVPlaybackCore and the directory holds 102 on disk. The other four module counts and the 149-file total are UNPROVEN here: this card counts one directory.
-
-Acceptance: the desk runs run.sh and its output stands alone. Independent review: gorav lab, read-only; a read-only review does not accept this card.
+Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by the lab, read-only; the lab does not run the package launchers.
 
 ## The pin
 

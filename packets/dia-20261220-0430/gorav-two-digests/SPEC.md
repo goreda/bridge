@@ -1,4 +1,5 @@
 # gorav-two-digests
+Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by the lab, read-only; the lab does not run the package launchers.
 
 Project: gorav. One claim: In every row of the closure's FILES.tsv, both digests (`sha256` and `git_blob_sha1`) describe the file that row names.
 

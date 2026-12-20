@@ -4,7 +4,7 @@ Project: gorav. Kind: guard.
 
 One claim: FILES.tsv's `bytes` column is the size on disk of the file its row names, for all 149 rows, and every row carries the same five columns (path, bytes, sha256, git_blob_sha1, ref).
 
-Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by 1ns, read-only; the lab does not run the package launchers.
+Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by the lab, read-only; the lab does not run the package launchers.
 
 ## The gap
 

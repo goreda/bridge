@@ -1,4 +1,5 @@
 # middots-line-counts
+Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by the lab, read-only; the lab does not run the package launchers.
 
 Project: middots. One claim: The `lines` column of FILES.tsv is the newline count of the file it sits beside.
 

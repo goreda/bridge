@@ -4,7 +4,7 @@ Project: gorav. Kind: guard.
 
 One claim: Exactly three files import a platform module directly - `import Darwin` at `PlatformHeatSources.swift:3`, `import Glibc` at `NodeSourcePreparation.swift:5` and at `YtdlpProcessSource.swift:5` - each on the line directly under its own guard, and no other file in the closure imports Darwin or Glibc.
 
-Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by 1ns, read-only; the lab does not run the package launchers.
+Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by the lab, read-only; the lab does not run the package launchers.
 
 ## The gap
 

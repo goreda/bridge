@@ -4,7 +4,7 @@ Project: gorav. Kind: guard.
 
 One claim: The C module in the closure carries all three of its files: the implementation, the header and the module map.
 
-Acceptance: the desk runs run.sh and its output stands alone. Independent review: gorav lab, read-only; a read-only review does not accept this card.
+Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by the lab, read-only; the lab does not run the package launchers.
 
 ## The gap
 

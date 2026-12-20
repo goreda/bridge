@@ -1,5 +1,5 @@
 path	bytes	sha256	role
 files/check_pins.py	6016	7ef919b4fd096bff74608c9193a1938343d18c3f0cfce088e6bddfacbe1c5ac2	payload
 files/pins.tsv	739	8b0f3d6bba79f5bfaa13b57986715915821b9efcd75a0109ef70328d2f45648c	payload
-TASK.md	3342	4e154d5b0d3b8215d0e94079231a83754651bb769d7900ef43f64dc6e7eedf3b	card
+TASK.md	3501	9ba6c8ffa55aac3cc88b6a2c0eea4d3611e6c3069bbb145cca31c40c6c669b2b	card
 run.sh	3621	abaee2a7d50af4d396388e1792e40833ac0a4ab402ae5d6d7f237eed80640a76	check

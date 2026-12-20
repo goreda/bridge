@@ -3,8 +3,7 @@
 Project: gorav. Kind: guard.
 
 One claim: The first blob record MAIN-SHA.txt carries for PlaybackCore.swift matches the captured file: blob f257ee4d, 91,489 B, 1,690 lines. Only this first record is read; any later record for the same file, the full ref and the file's origin are UNPROVEN.
-
-Acceptance: the desk runs run.sh and its output stands alone. Independent review: gorav lab, read-only; a read-only review does not accept this card.
+Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by the lab, read-only; the lab does not run the package launchers.
 
 ## The pin
 

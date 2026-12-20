@@ -4,7 +4,7 @@ Project: middots. Kind: guard.
 
 One claim: In the four browser files the lane ships, every relative module specifier (55 occurrences) ends with the identical query token `?v=20261211-capture-chip-r2`, and no other `?v=` value appears anywhere in the eight files.
 
-Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by in2, read-only; the lab does not run the package launchers.
+Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by the lab, read-only; the lab does not run the package launchers.
 
 ## The gap
 

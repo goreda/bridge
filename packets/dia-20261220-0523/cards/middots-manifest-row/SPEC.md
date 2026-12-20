@@ -3,8 +3,7 @@
 Project: middots. Kind: guard.
 
 One claim: The FILES.tsv row for app.js describes the file: its lines column is the file's line count, its bytes column is the file's size, and its git_blob is the sha1 of the file's blob.
-
-Acceptance: the desk runs run.sh and its output stands alone. Independent review: middots lab, read-only; a read-only review does not accept this card.
+Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by the lab, read-only; the lab does not run the package launchers.
 
 ## The pin
 

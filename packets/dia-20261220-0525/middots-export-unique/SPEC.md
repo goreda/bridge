@@ -4,7 +4,7 @@ Project: middots. Kind: guard.
 
 One claim: No exported name in the middots tree is exported by two different files.
 
-Acceptance: the desk runs run.sh and its output stands alone. Independent review: middots lab, read-only; a read-only review does not accept this card.
+Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by the lab, read-only; the lab does not run the package launchers.
 
 ## The gap
 

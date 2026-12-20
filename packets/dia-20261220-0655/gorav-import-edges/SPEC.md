@@ -4,7 +4,7 @@ Project: gorav. Kind: guard.
 
 One claim: The closure's cross-module imports are exactly five edges with these multiplicities - GorAVCore to GorAVCAtomics 1, GorAVNativeProbeKit to GorAVCore 2, GorAVPlaybackCore to GorAVCore 12, GorAVPlaybackCore to GorAVNativeProbeKit 9, GorAVPlaybackCore to GorAVCAtomics 1 - and no file imports anything from outside the five modules except Foundation, FoundationNetworking, CoreVideo, Darwin and Glibc.
 
-Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by 1ns, read-only; the lab does not run the package launchers.
+Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by the lab, read-only; the lab does not run the package launchers.
 
 ## The gap
 

@@ -3,8 +3,7 @@
 Project: gorav. Kind: guard.
 
 One claim: The header names two lines, `gorav_acell_create` and `gorav_acell_destroy`, and Swift in GorAVCore calls `gorav_acell_create(` at two sites. Export and linkage are UNPROVEN: this card counts name lines and call sites, and nothing here shows the symbol is exported or linked.
-
-Acceptance: the desk runs run.sh and its output stands alone. Independent review: gorav lab, read-only; a read-only review does not accept this card.
+Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by the lab, read-only; the lab does not run the package launchers.
 
 ## The pin
 
