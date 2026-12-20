@@ -6,10 +6,16 @@ directory, a player session id, or - in an authored record - a media name.
 
 Four surfaces, one severity table (rule 101):
 
-  surface          real home dir   session id   media tag / media file name
-  authored record       FAIL          FAIL                 tag FAIL, file WARN
-  product source        FAIL          FAIL                 WARN
-  commit message        FAIL          FAIL                 WARN
+  surface          real home dir   session id   media tag / media file name   message id
+  authored record       FAIL          FAIL                 tag FAIL, file WARN       FAIL
+  product source        FAIL          FAIL                 WARN                      FAIL
+  commit message        FAIL          FAIL                 WARN                      WARN
+  snapshots/            FAIL          FAIL                 WARN                      residue
+
+A message id is a peer, phone or agent handle (`peermsg-`, `phonemsg-`, `imsgmsg-`, `agentmsg-`, `wamid.`,
+`agent-01...`). It is not personal data, but it is an internal handle and the bridge is public (rule 127). A
+`snapshots/` copy is a byte copy of a named commit, so its ids are recorded as residue rather than refused:
+changing them would break the provenance the snapshot exists to carry.
 
 A home directory is judged by its name: the placeholder allowlist below is the only set that passes. A bare
 date-time stamp is not a session id; only the player/session form blocks. Everything scanned by default.
@@ -46,6 +52,10 @@ STAMP = re.compile(r'\b\d{8}-\d{6}\b')
 RELEASE_TAG = re.compile(r'\b(?:WEB-DL|WEBRip|BluRay|BDRip|AMZN|DD_?5[._]1)\b')
 RESOLUTION = re.compile(r'\b(?:1080p|2160p|720p|480p)\b')
 MEDIA_FILE = re.compile(r'[A-Za-z0-9._-]{12,}\.(?:mp4|mkv|mov|m4v|avi)\b')
+# An internal message or agent handle. Any of these on a public surface is an identifier leak, not personal data.
+MESSAGE_ID = re.compile(r'\b(?:peermsg|phonemsg|imsgmsg|agentmsg)-[0-9A-Z]{20,}\b'
+                        r'|\bwamid\.[A-Za-z0-9+/=_-]{20,}\b'
+                        r'|\bagent-01[0-9A-Z]{20,}\b')
 
 SOURCE_EXT = ('.swift', '.rs', '.c', '.h', '.m', '.mm', '.py', '.lua', '.js', '.mjs', '.ts', '.yml', '.yaml',
               '.sh', '.toml', '.pbxproj', '.cpp', '.hpp', '.json', '.plist', '.strings', '.xcconfig')
@@ -66,6 +76,10 @@ def surface(path):
 def severity(kind, where):
     if kind in ('HOME_PATH', 'HOME_PATH_LINUX', 'SESSION_ID'):
         return 'FAIL'
+    # A message id blocks on a current file and warns in a commit message: history is not rewritten, so the
+    # commit surface can only be a record of what happened, never a gate that fails every run forever.
+    if kind == 'MESSAGE_ID':
+        return 'WARN' if where == 'commit' else 'FAIL'
     if kind == 'STAMP':
         return 'WARN'
     # A release tag blocks in an authored record. A resolution word and a media file name cannot be told from
@@ -78,6 +92,8 @@ def severity(kind, where):
 def classify(text):
     """First matching class for one line, or None."""
     text = ALLOWED_PATH_RX.sub('<allowed-path>', text)
+    if MESSAGE_ID.search(text):
+        return 'MESSAGE_ID'
     for rx, kind in ((HOME_MAC, 'HOME_PATH'), (HOME_LINUX, 'HOME_PATH_LINUX')):
         m = rx.search(text)
         if m:
@@ -107,7 +123,8 @@ def tracked(root):
 
 def file_hits(root):
     """One git grep over the whole tracked tree, at git speed."""
-    rx = '|'.join(p.pattern for p in (HOME_MAC, HOME_LINUX, SESSION_ID, STAMP, RELEASE_TAG, RESOLUTION, MEDIA_FILE))
+    rx = '|'.join(p.pattern for p in (MESSAGE_ID, HOME_MAC, HOME_LINUX, SESSION_ID, STAMP, RELEASE_TAG,
+                                    RESOLUTION, MEDIA_FILE))
     p = subprocess.run(['git', '-C', root, 'grep', '-n', '-I', '-P', '-e', rx, '--'],
                        capture_output=True, text=True)
     if p.returncode not in (0, 1):
@@ -158,6 +175,11 @@ def main():
             continue
         kind = classify(text)
         if not kind:
+            continue
+        if kind == 'MESSAGE_ID' and path.startswith('snapshots/'):
+            # A snapshot is a byte copy of a named commit; its ids are recorded residue, never a refusal.
+            total += 1
+            by_kind['RESIDUE_MESSAGE_ID'] = by_kind.get('RESIDUE_MESSAGE_ID', 0) + 1
             continue
         where = surface(path)
         sev = severity(kind, where)

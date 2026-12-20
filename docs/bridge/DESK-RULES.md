@@ -1465,4 +1465,19 @@ there were message ids from a private channel, on a bridge anyone can read.
    return, and a reader can check each of them against the tree without a message id.
 3. **A raw identity stays private.** Where a message id is genuinely needed it lives in the private record, never in a
    file published here. This covers current text only: the history was not rewritten, and no claim is made about it.
+## 127. No identifier enters the bridge: the cut is scanned before it lands
 
+Main's instruction, 2026-12-20 10:29, after the push/reply columns put peer message ids into the public bridge and the
+scan that followed found the same class already spread over 211 files. Asking whether a file is public after it has
+landed is too late; the check has to sit in front of the landing.
+
+1. **Scan at cut time.** Before a file goes onto the bridge tree it is scanned for `peermsg-`, `phonemsg-`, `imsgmsg-`,
+   `agentmsg-`, `wamid.`, `agent-01...` and raw phone numbers. A hit is a stop, not a warning. The gate is
+   `tools/check-bridge-privacy.py`, class `MESSAGE_ID`; it fails a current file and warns on a commit message.
+2. **Clean before it lands.** The identifier is replaced by a dated anonymous label (`return 2026-12-20 09:56`,
+   `desk run 09:41`) and the raw id stays in the desk's own record, never in a tracked file.
+3. **The scan is recorded.** The round that lands the file names the patterns scanned and the hit count -
+   `scan peermsg- 0, phonemsg- 0, agent- 0, wamid- 0, phone 0` - so a later reader knows the check ran instead of
+   assuming it did. "I scanned it" is not the line; the line is the result.
+4. **A snapshot is residue, not a finding.** A `snapshots/` file is a byte copy of the commit it names; its ids are
+   counted and left alone, because changing them breaks the provenance the snapshot exists to carry.

@@ -41,6 +41,12 @@ comment may not.
 `FAIL` classes stop a push. `WARN` classes are printed and do not: product source is expected on this bridge,
 personal data is not.
 
+A message id is a handle, not personal data, and it still does not belong on a public surface: `MESSAGE_ID`
+(`peermsg-`, `phonemsg-`, `imsgmsg-`, `agentmsg-`, `wamid.`, `agent-01...`) is a `FAIL` in a current file and a `WARN`
+in a commit message, because history is not rewritten (rule 127). A `snapshots/` copy is a byte copy of the commit it
+names, so its ids are counted as `RESIDUE_MESSAGE_ID` and never refused - measured 2026-12-20, 211 snapshot files carry
+884 such lines with 59 distinct ids, all copies of 50 source files across 13 snapshots; deleting them is the owner's call.
+
 ## 4. Masking happens at the source
 
 A recorded line is tokenised before it leaves the private box: the path, the session id and the media name become

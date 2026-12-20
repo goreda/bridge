@@ -65,6 +65,9 @@ try:
     check('source home blocks, source release tag warns',
           rc != 0 and 'source.py:1: FAIL HOME_PATH' in out and 'source.py:2: WARN RELEASE_TAG' in out, out)
 
+    check('a message id in an authored record is refused',
+          'FAIL MESSAGE_ID' in out, out)
+
     d = os.path.join(tmp, 'commit')
     shutil.copytree(os.path.join(FIX, 'clean'), d)
     repo(d, message='round: measured under ' + REAL_HOME)
@@ -103,6 +106,16 @@ try:
     check('a longer name that only starts with the allowed path is refused',
           rc != 0 and 'FAIL HOME_PATH' in out, out)
 
+    d = os.path.join(tmp, 'snapshot')
+    shutil.copytree(os.path.join(FIX, 'clean'), d)
+    os.makedirs(os.path.join(d, 'snapshots', 'abc123'), exist_ok=True)
+    open(os.path.join(d, 'snapshots', 'abc123', 'note.md'), 'w').write(
+        '# copy\n\n/// ' + 'peer' + 'msg-01ABCDEFGHJKMNPQRSTVWXYZ01: keep decision, copied from the source comment\n')
+    repo(d)
+    rc, out = run(d)
+    check('a message id inside a snapshot copy is residue, not a refusal',
+          rc == 0 and 'RESIDUE_MESSAGE_ID=1' in out, out)
+
     d = os.path.join(tmp, 'home-name')
     shutil.copytree(os.path.join(FIX, 'clean'), d)
     open(os.path.join(d, 'docs', 'home2.md'), 'w').write('# home\n\nPath=' + '/Users/' + 'abdu/x\n')
@@ -112,7 +125,7 @@ try:
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
 
-print('checks=10 fails=%d' % fails)
+print('checks=12 fails=%d' % fails)
 if fails:
     print('SELFTEST_FAIL')
     sys.exit(1)
