@@ -1862,3 +1862,17 @@ counted; the sentence did not say what that was.
    with the other. The gap is the information.
 
 The desk asked for this number before it wrote it: two bare numbers in one day, both from the same habit.
+
+## 151. A queue row's manifest count is read from the packet, never typed (main, 2026-12-20)
+
+The lab's return on `video-source-refusal-reasons` found the row saying seven files where the packet's own MANIFEST.tsv carries
+ten. The number was typed from the build log of a moment earlier, when the packet had seven files; three were added after it and
+the sentence was not re-read. Ten of ten verified, seven in the row - the lab had to hold the card while the desk counted again.
+
+1. **The number comes from the file.** A row's `PACKET_MANIFEST_OK rows=N` is read out of the packet's `MANIFEST.tsv` (data rows,
+   header excluded) in the same command that writes the row, not remembered from an earlier step.
+2. **The cut runs the check before the patch.** `python3 tools/check-queue-manifest-counts.py` walks both queue files, finds every
+   row that names a packet and a count, and compares the count with the file at that path. A mismatch is a failed cut; a row whose
+   packet is not on the tree is reported UNCHECKED rather than passed.
+3. **The check is re-runnable by anyone.** Its output is one line, `QUEUE_MANIFEST_COUNTS checked= bad= unchecked=`, so the next
+   round can see the whole ledger was checked and not only the row that was touched.
