@@ -44,3 +44,23 @@ Convention for future rows: `post_sha256` is always `sha256(MANIFEST.tsv)`; a pa
 changes after placement keeps its row, and the row is updated to the new manifest digest, because the
 column describes the packet as it stands, not the cut it once was. The cut itself stays recorded in
 `docs/DISPATCH.tsv` (`packet_commit`) and in `docs/CROUPIER.tsv`.
+
+## The croupier ledger's `placement` column: a re-pin is not a placement
+
+`docs/CROUPIER.tsv` carries one row per file, and its `placed_at` is the committer date of the commit
+that carries those bytes. That is the right value for a placement, and it is also what moves when a
+row is re-pinned: a cleanup that rewrites a frozen packet's bytes repoints the row to the new commit,
+`placed_at` becomes today, and an old card reads as freshly placed. On 2026-12-20 the Faz 1 privacy
+cleanup (`df1aa5d18`) did exactly that to 19 rows across twelve frozen cards - `198w-in2tinct`, `199bm`,
+`199bv-in2tinct-stations`, `199h`, `1ns-209`, `1ns-210`, `1ns-211`, `in2-148`, `in2-4`, `in2-5-cont`,
+`in2-6-r2`, `gorav-5d90e4a7-playback-render`.
+
+So the ledger carries a seventh column, `placement`:
+
+- **empty** - an ordinary row: `placed_at` is when that card was placed.
+- **`historical re-pin`** - the row's `placed_at` moved because the bytes moved, not because the card
+  was placed again. The record stays, and the count stays honest: `tools/check-placed.py` prints
+  `PLACED_OK <open> open + <historical> historical`, so neither number stands in for the other.
+
+A row gets this mark only when the card it names is frozen and the re-pin came from a byte rewrite.
+A card placed today gets an ordinary row, and a re-cut of a live card is a re-point, not a re-pin.

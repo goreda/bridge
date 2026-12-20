@@ -22,12 +22,19 @@ A row whose card is marked `withdrawn` in `docs/DISPATCH.tsv` is not a placement
 not looked up: the packet was removed on purpose, and demanding one would either keep a dead row alive
 or hide a real missing packet behind a familiar number. Withdrawn rows are counted and printed apart.
 
+A placement is a claim about an open card. `docs/CROUPIER.tsv` carries the same claim per file, and its
+`placed_at` is the committer date of the commit that carries the bytes - so when a cleanup rewrites a
+frozen packet's bytes the row is re-pinned, `placed_at` moves to today, and an old card reads as freshly
+placed. Those rows carry `placement=historical re-pin` and are counted apart from the open placements:
+the record stays, the number stays honest. The two counts are printed on one line.
+
 Prints one line per row that fails:
 
     PLACED_NO_PACKET <card> <packet path> (no SPEC.md or TASK.md at <ref>)
     PLACED_WITHDRAWN <n> row(s) skipped, withdrawn in docs/DISPATCH.tsv
     PLACED_NAMES spec=<n> task=<m>       # which card-text name each standing row was found by
-    PLACED_OK <n> row(s), <bad> without a packet (ref <ref>)
+    PLACED_HISTORICAL <n> row(s), <m> card(s): <cards>   # marked in docs/CROUPIER.tsv, not placements
+    PLACED_OK <n> open + <m> historical, <bad> without a packet (ref <ref>)
 
 Exit 0 only when every row that is not withdrawn has its packet.
 """
@@ -39,7 +46,9 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PLACED = os.path.join(ROOT, "docs", "feed", "placed.tsv")
 DISPATCH = os.path.join(ROOT, "docs", "DISPATCH.tsv")
+CROUPIER = os.path.join(ROOT, "docs", "CROUPIER.tsv")
 COLS = ["card", "lab", "packet", "cut_ts", "post_sha256"]
+HISTORICAL = "historical re-pin"
 
 
 def read_tsv(path, cols):
@@ -84,6 +93,30 @@ def withdrawn_cards():
     return out
 
 
+def historical_rows():
+    """Rows in the croupier ledger marked as a re-pin of a frozen card, never a placement of an open one."""
+    if not os.path.isfile(CROUPIER):
+        print(f"PLACED_FAIL no ledger at {CROUPIER} - the historical re-pin count cannot be read")
+        raise SystemExit(2)
+    lines = open(CROUPIER, encoding="utf-8").read().splitlines()
+    if not lines:
+        print(f"PLACED_FAIL empty ledger at {CROUPIER} - a count of nothing is not a count")
+        raise SystemExit(2)
+    head = lines[0].split("\t")
+    if "placement" not in head:
+        print(f"PLACED_FAIL {CROUPIER} has no placement column - the historical re-pin mark cannot be read")
+        raise SystemExit(2)
+    i = head.index("placement")
+    out = []
+    for ln in lines[1:]:
+        if not ln.strip():
+            continue
+        cells = ln.split("\t")
+        if len(cells) > i and cells[i].strip() == HISTORICAL:
+            out.append((cells[2], cells[0]))
+    return out
+
+
 CARD_TEXT_NAMES = ("SPEC.md", "TASK.md")
 
 
@@ -118,8 +151,8 @@ def main(argv):
         return 2
     rows = read_tsv(PLACED, COLS)
     if not rows:
-        print(f"PLACED_OK 0 row(s), 0 without a packet (ref {a.ref})")
-        return 0
+        print(f"PLACED_FAIL {PLACED} holds no rows - an empty ledger is not a clean one")
+        return 2
     gone = withdrawn_cards()
     kept = [r for r in rows if r["card"] not in gone]
     skipped = len(rows) - len(kept)
@@ -135,10 +168,14 @@ def main(argv):
         write_tsv(PLACED, COLS, keep)
         print(f"PLACED_PRUNED {len(rows) - len(keep)} row(s); {len(keep)} kept")
         rows, kept, bad = keep, keep, []
+    hist = historical_rows()
+    if hist:
+        cards = sorted({c for c, _p in hist})
+        print(f"PLACED_HISTORICAL {len(hist)} row(s), {len(cards)} card(s): {', '.join(cards)}")
     spec = sum(1 for r in kept if names[id(r)] == "SPEC.md")
     task = sum(1 for r in kept if names[id(r)] == "TASK.md")
     print(f"PLACED_NAMES spec={spec} task={task} (ref {a.ref})")
-    print(f"PLACED_OK {len(kept)} row(s), {len(bad)} without a packet (ref {a.ref})")
+    print(f"PLACED_OK {len(kept)} open + {len(hist)} historical, {len(bad)} without a packet (ref {a.ref})")
     return 1 if bad else 0
 
 
