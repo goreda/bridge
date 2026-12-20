@@ -1,0 +1,3 @@
+side	label	source
+v5	check-structure: VIOLATION header: missing/inexact 4-line header: <path>	968 lines in the recorded v5 ordinary-mode output
+v6	HEADER	394 rows in the recorded v6 --counts output

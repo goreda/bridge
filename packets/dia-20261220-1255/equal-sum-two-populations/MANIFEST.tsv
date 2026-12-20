@@ -1,0 +1,7 @@
+path	bytes	sha256	role
+SPEC.md	2344	88b277c80a23c7ff7fcdecde2ac870b4b5213757439434d2ab5cf74732902ee2	card
+files/check-coincidence.py	4670	f81c94eb2d2ddbb5479bda8ae588e7dfe6becbadb3755efa6247e1c8a0dc53d6	payload
+files/gor-v6-counts.tsv	39673	78fcb32c945da4ad3e96cb9907b1b4c5815cef1d3632651a4d97e7975cdf63a1	data
+files/labels.tsv	198	ccd16a3e2ced8c863f05b1c83b5a702131d406d6e4735eec31520053980af70b	data
+files/v5-header-paths.txt	63093	a2eb7ffe76b7d2046bcb4de3f416a37377d76f616cd649deca50db45cc2c2457	data
+run.sh	432	53f73b7678de78e9e3ff640cb0ad2421c68d5c2b76a25f679e9fc80b9324e41d	check
