@@ -12430,3 +12430,9 @@ packets/dia-20261220-0523/cards/middots-manifest-row/run.sh	goreda/bridge@409d7e
 packets/dia-20261220-0523/pins-eight/PINS.tsv	goreda/bridge@c48e535927115cfb02e8c6ae324bdee959da1a39	pins-eight	2026-12-20T05:23:51+03:00		
 packets/dia-20261220-0523/pins-eight/README.md	goreda/bridge@c48e535927115cfb02e8c6ae324bdee959da1a39	pins-eight	2026-12-20T05:23:51+03:00		
 packets/dia-20261220-0523/pins-eight/check-pins.py	goreda/bridge@c48e535927115cfb02e8c6ae324bdee959da1a39	pins-eight	2026-12-20T05:23:51+03:00		
+packets/dia-20261220-0523/cards/middots-main-sha-ref-binding/MANIFEST.tsv	goreda/bridge@43d19bb6990c77d51e8eaa2fbea655a437ce4e36	middots-main-sha-ref-binding	2026-12-20T05:27:12+03:00		
+packets/dia-20261220-0523/cards/middots-main-sha-ref-binding/SPEC.md	goreda/bridge@43d19bb6990c77d51e8eaa2fbea655a437ce4e36	middots-main-sha-ref-binding	2026-12-20T05:27:12+03:00		
+packets/dia-20261220-0523/cards/middots-main-sha-ref-binding/files/check-middots-two-digests.py	goreda/bridge@43d19bb6990c77d51e8eaa2fbea655a437ce4e36	middots-main-sha-ref-binding	2026-12-20T05:27:12+03:00		
+packets/dia-20261220-0523/cards/middots-main-sha-ref-binding/files/check-pins.py	goreda/bridge@43d19bb6990c77d51e8eaa2fbea655a437ce4e36	middots-main-sha-ref-binding	2026-12-20T05:27:12+03:00		
+packets/dia-20261220-0523/cards/middots-main-sha-ref-binding/files/pins.tsv	goreda/bridge@43d19bb6990c77d51e8eaa2fbea655a437ce4e36	middots-main-sha-ref-binding	2026-12-20T05:27:12+03:00		
+packets/dia-20261220-0523/cards/middots-main-sha-ref-binding/run.sh	goreda/bridge@43d19bb6990c77d51e8eaa2fbea655a437ce4e36	middots-main-sha-ref-binding	2026-12-20T05:27:12+03:00		

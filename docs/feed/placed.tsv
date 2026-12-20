@@ -137,3 +137,4 @@ gorav-look-count	1ns	packets/dia-20261220-0523/cards/gorav-look-count	2026-12-20
 gorav-maxdim-inconsistency	1ns	packets/dia-20261220-0523/cards/gorav-maxdim-inconsistency	2026-12-20T05:23:00+0300	9cfd6ea30f25f9e18f63342e7d490817983933120f65895d74b27ca936561a7f		
 gorav-playbackcore-blob	1ns	packets/dia-20261220-0523/cards/gorav-playbackcore-blob	2026-12-20T05:23:00+0300	ea532f2ed442a29db4b739881254d9bb837257bc0e2ed237fc46aca77ff50f6e		
 middots-manifest-row	1ns	packets/dia-20261220-0523/cards/middots-manifest-row	2026-12-20T05:23:00+0300	ceaa8ca519b5a9287ae4f259e003383a0f3ac378ec441b6e5c80d7daf781228e		
+middots-main-sha-ref-binding	1ns	packets/dia-20261220-0523/cards/middots-main-sha-ref-binding	2026-12-20T05:23:00+0300	2400cebc76ab86f43528013766dbc9a298beae318834f7082d4884a10ca6a54c		
