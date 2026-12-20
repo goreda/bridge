@@ -1,0 +1,30 @@
+{
+ "source_commit": "d13661aba8fb109fc00a4f427696f753d50756ed",
+ "source_branch": "mac-source-sync-20261103",
+ "readiness": "OVERLAY_ONLY",
+ "file_count": 3,
+ "files": [
+  {
+   "path": "archive/gor/Packages/gorav/Sources/open-intent-composite-tests/main.swift",
+   "sha256": "b791932cab8d6cf2f96ea48b0c9b38dec7508b175de40b3f3bd3f6045cf4cc17",
+   "bytes": 3114,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/open-intent-dispatch-tests/main.swift",
+   "sha256": "b791932cab8d6cf2f96ea48b0c9b38dec7508b175de40b3f3bd3f6045cf4cc17",
+   "bytes": 3114,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/Packages/gorav/Sources/seek-pacing-tests/SeekPacingTests.swift",
+   "sha256": "ab7e54b0c1d53a930e4e7adc4fd5b7a838075d84665632f08c8deaaf69065fcf",
+   "bytes": 11219,
+   "mode": "100644"
+  }
+ ],
+ "secret_scan": "0 hits; three swift test files",
+ "scope": "overlay onto snapshots/bea7bd8d2404af0636dc4176d12bb923017fd6b5 to obtain the Sources tree at d13661aba; every other file is unchanged",
+ "internal_excluded": "every unchanged file, deliberately",
+ "parent_snapshot": "bea7bd8d2404af0636dc4176d12bb923017fd6b5"
+}
