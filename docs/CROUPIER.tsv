@@ -6,7 +6,7 @@ packets/198w-1nstinct/lab-authored/198w-L1-evidence.tgz	goreda/bridge@107e83ccc7
 packets/198w-1nstinct/lab-authored/reference-grain-statistics.json	goreda/bridge@107e83ccc78083ab9e869acd37eaba01b8bc58f1	198w-1nstinct	2026-11-17T22:50:54+03:00		
 packets/198w-LAB-IMPORT-RECEIPT.md	goreda/bridge@107e83ccc78083ab9e869acd37eaba01b8bc58f1	198w-LAB-IMPORT-RECEIPT	2026-11-17T22:50:54+03:00		
 packets/198w-in2tinct.md	goreda/bridge@0322ec3ac339db6a2b0ce1423130a2e145142ea1	198w-in2tinct	2026-11-17T22:23:34+03:00		
-packets/198w-in2tinct/629d4fb-grain.diff	goreda/bridge@0322ec3ac339db6a2b0ce1423130a2e145142ea1	198w-in2tinct	2026-11-17T22:23:34+03:00		
+packets/198w-in2tinct/629d4fb-grain.diff	goreda/bridge@df1aa5d182fe37c490b67461196d5416927ea954	198w-in2tinct	2026-12-20T10:30:42+03:00		
 packets/198w-in2tinct/OPS-adversarial-review.md	goreda/bridge@8b24b7edd3d4df3453449b07b930716a9f9ebc34	198w-in2tinct	2026-11-17T22:45:03+03:00		
 packets/198w-in2tinct/lab-authored/198w-adversarial-review-in2tinct.md	goreda/bridge@107e83ccc78083ab9e869acd37eaba01b8bc58f1	198w-in2tinct	2026-11-17T22:50:54+03:00		
 packets/198w-in2tinct/lab-authored/198w-fixture-risk-in2tinct.md	goreda/bridge@107e83ccc78083ab9e869acd37eaba01b8bc58f1	198w-in2tinct	2026-11-17T22:50:54+03:00		
@@ -276,12 +276,12 @@ packets/199au-linux/in2tinct-04/PACKET.md	goreda/bridge@447ae10a5f494ff1bc8144cd
 packets/199au-linux/in2tinct-05/PACKET.md	goreda/bridge@447ae10a5f494ff1bc8144cd411082a84777a4e0	199au-linux	2026-11-20T23:40:19+03:00		
 packets/199az-1nstinct/SECOND_ENVIRONMENT.md	goreda/bridge@53bd9a9e6ad89d9f86b4470571630a374371a02e	199az-1nstinct	2026-11-21T03:39:57+03:00		
 packets/199bm/l5-flat-layout-inputs-r1/L5-flat-layout-actual-inputs-199bm-r1.tar-d2e3c7b9.gz	goreda/bridge@3542707694e97ce051abb719e10cc86f02ccacd8	199bm	2026-11-22T06:17:41+03:00		
-packets/199bm/l5-flat-layout-inputs-r1/README.md	goreda/bridge@3542707694e97ce051abb719e10cc86f02ccacd8	199bm	2026-11-22T06:17:41+03:00		
+packets/199bm/l5-flat-layout-inputs-r1/README.md	goreda/bridge@df1aa5d182fe37c490b67461196d5416927ea954	199bm	2026-12-20T10:30:42+03:00		
 packets/199bm/l5-flat-layout-inputs-r1/SHA256SUMS	goreda/bridge@3542707694e97ce051abb719e10cc86f02ccacd8	199bm	2026-11-22T06:17:41+03:00		
 packets/199bm/l5-flat-layout-inputs-r2/L5-flat-layout-geometry-only-inputs-199bm-r2.tar-0bedd805.gz	goreda/bridge@596b78a7b9e347e0ff2e38c932b43e55b77abb1e	199bm	2026-11-22T06:33:34+03:00		
-packets/199bm/l5-flat-layout-inputs-r2/README.md	goreda/bridge@596b78a7b9e347e0ff2e38c932b43e55b77abb1e	199bm	2026-11-22T06:33:34+03:00		
+packets/199bm/l5-flat-layout-inputs-r2/README.md	goreda/bridge@df1aa5d182fe37c490b67461196d5416927ea954	199bm	2026-12-20T10:30:42+03:00		
 packets/199bm/l5-flat-layout-inputs-r2/SHA256SUMS	goreda/bridge@596b78a7b9e347e0ff2e38c932b43e55b77abb1e	199bm	2026-11-22T06:33:34+03:00		
-packets/199bv-in2tinct-stations/GO.md	goreda/bridge@eb382ce1eb66d885f1a3d55013659c7dc388c814	199bv-in2tinct-stations	2026-11-22T21:37:50+03:00		
+packets/199bv-in2tinct-stations/GO.md	goreda/bridge@df1aa5d182fe37c490b67461196d5416927ea954	199bv-in2tinct-stations	2026-12-20T10:30:42+03:00		
 packets/199bv-in2tinct-stations/UI-ALLOCATION-ADDENDUM-2026-11-22.md	goreda/bridge@1746fb5347e6d3bc7044f45ccd4456798b84d882	199bv-in2tinct-stations	2026-11-22T22:05:32+03:00		
 packets/199bv-in2tinct-stations/h0717-ninth-ui/PUBLISHER-STAGE-ZERO.json	goreda/bridge@545b996d47374bd50cfddef30a305728d94b3477	199bv-in2tinct-stations	2026-11-22T22:24:00+03:00		
 packets/199bv-in2tinct-stations/h0717-ninth-ui/README.md	goreda/bridge@545b996d47374bd50cfddef30a305728d94b3477	199bv-in2tinct-stations	2026-11-22T22:24:00+03:00		
@@ -530,8 +530,8 @@ packets/199h/d5-r2/W-gdb-199h-d5r2-05.md	goreda/bridge@e973123eaf2041c93a1734974
 packets/199h/d5-r2/W-gdb-199h-d5r2-06.md	goreda/bridge@e973123eaf2041c93a173497458122fca10e396a	199h	2026-11-18T13:35:45+03:00		
 packets/199h/d5-r2/W-gdb-199h-d5r2-07.md	goreda/bridge@e973123eaf2041c93a173497458122fca10e396a	199h	2026-11-18T13:35:45+03:00		
 packets/199h/d5-r2/W-gdb-199h-d5r2-08.md	goreda/bridge@e973123eaf2041c93a173497458122fca10e396a	199h	2026-11-18T13:35:45+03:00		
-packets/199h/d5-r2/W-gdb-199h-d5r2-09.md	goreda/bridge@e973123eaf2041c93a173497458122fca10e396a	199h	2026-11-18T13:35:45+03:00		
-packets/199h/d5-r2/W-gdb-199h-d5r2-10.md	goreda/bridge@e973123eaf2041c93a173497458122fca10e396a	199h	2026-11-18T13:35:45+03:00		
+packets/199h/d5-r2/W-gdb-199h-d5r2-09.md	goreda/bridge@df1aa5d182fe37c490b67461196d5416927ea954	199h	2026-12-20T10:30:42+03:00		
+packets/199h/d5-r2/W-gdb-199h-d5r2-10.md	goreda/bridge@df1aa5d182fe37c490b67461196d5416927ea954	199h	2026-12-20T10:30:42+03:00		
 packets/199h/d5-r2/fixtures/W-gdb-199h-d5r2-09.py	goreda/bridge@e973123eaf2041c93a173497458122fca10e396a	199h	2026-11-18T13:35:45+03:00		
 packets/199h/d5-r2/fixtures/W-gdb-199h-d5r2-10.py	goreda/bridge@e973123eaf2041c93a173497458122fca10e396a	199h	2026-11-18T13:35:45+03:00		
 packets/199h/d5-r3/INDEX.tsv	goreda/bridge@9d8657df2349be640555e4cfa532ff29eb2d2d0e	199h	2026-11-18T13:48:26+03:00		
@@ -544,8 +544,8 @@ packets/199h/d5-r3/W-gdb-199h-d5r3-05.md	goreda/bridge@9d8657df2349be640555e4cfa
 packets/199h/d5-r3/W-gdb-199h-d5r3-06.md	goreda/bridge@9d8657df2349be640555e4cfa532ff29eb2d2d0e	199h	2026-11-18T13:48:26+03:00		
 packets/199h/d5-r3/W-gdb-199h-d5r3-07.md	goreda/bridge@9d8657df2349be640555e4cfa532ff29eb2d2d0e	199h	2026-11-18T13:48:26+03:00		
 packets/199h/d5-r3/W-gdb-199h-d5r3-08.md	goreda/bridge@9d8657df2349be640555e4cfa532ff29eb2d2d0e	199h	2026-11-18T13:48:26+03:00		
-packets/199h/d5-r3/W-gdb-199h-d5r3-09.md	goreda/bridge@9d8657df2349be640555e4cfa532ff29eb2d2d0e	199h	2026-11-18T13:48:26+03:00		
-packets/199h/d5-r3/W-gdb-199h-d5r3-10.md	goreda/bridge@9d8657df2349be640555e4cfa532ff29eb2d2d0e	199h	2026-11-18T13:48:26+03:00		
+packets/199h/d5-r3/W-gdb-199h-d5r3-09.md	goreda/bridge@df1aa5d182fe37c490b67461196d5416927ea954	199h	2026-12-20T10:30:42+03:00		
+packets/199h/d5-r3/W-gdb-199h-d5r3-10.md	goreda/bridge@df1aa5d182fe37c490b67461196d5416927ea954	199h	2026-12-20T10:30:42+03:00		
 packets/199h/d5-r3/fixtures/W-gdb-199h-d5r3-09.py	goreda/bridge@9d8657df2349be640555e4cfa532ff29eb2d2d0e	199h	2026-11-18T13:48:26+03:00		
 packets/199h/d5-r3/fixtures/W-gdb-199h-d5r3-10.py	goreda/bridge@9d8657df2349be640555e4cfa532ff29eb2d2d0e	199h	2026-11-18T13:48:26+03:00		
 packets/199h/d5-r3b/INDEX.tsv	goreda/bridge@f3015aeb8848549436a810ddfd51472ea2b53f03	199h	2026-11-18T14:51:12+03:00		
@@ -557,8 +557,8 @@ packets/199h/d5-r3b/W-gdb-199h-d5r3b-05.md	goreda/bridge@f3015aeb8848549436a810d
 packets/199h/d5-r3b/W-gdb-199h-d5r3b-06.md	goreda/bridge@f3015aeb8848549436a810ddfd51472ea2b53f03	199h	2026-11-18T14:51:12+03:00		
 packets/199h/d5-r3b/W-gdb-199h-d5r3b-07.md	goreda/bridge@f3015aeb8848549436a810ddfd51472ea2b53f03	199h	2026-11-18T14:51:12+03:00		
 packets/199h/d5-r3b/W-gdb-199h-d5r3b-08.md	goreda/bridge@f3015aeb8848549436a810ddfd51472ea2b53f03	199h	2026-11-18T14:51:12+03:00		
-packets/199h/d5-r3b/W-gdb-199h-d5r3b-09.md	goreda/bridge@f3015aeb8848549436a810ddfd51472ea2b53f03	199h	2026-11-18T14:51:12+03:00		
-packets/199h/d5-r3b/W-gdb-199h-d5r3b-10.md	goreda/bridge@f3015aeb8848549436a810ddfd51472ea2b53f03	199h	2026-11-18T14:51:12+03:00		
+packets/199h/d5-r3b/W-gdb-199h-d5r3b-09.md	goreda/bridge@df1aa5d182fe37c490b67461196d5416927ea954	199h	2026-12-20T10:30:42+03:00		
+packets/199h/d5-r3b/W-gdb-199h-d5r3b-10.md	goreda/bridge@df1aa5d182fe37c490b67461196d5416927ea954	199h	2026-12-20T10:30:42+03:00		
 packets/199h/d5-r3b/fixtures/W-gdb-199h-d5r3b-09.py	goreda/bridge@f3015aeb8848549436a810ddfd51472ea2b53f03	199h	2026-11-18T14:51:12+03:00		
 packets/199h/d5-r3b/fixtures/W-gdb-199h-d5r3b-10.py	goreda/bridge@f3015aeb8848549436a810ddfd51472ea2b53f03	199h	2026-11-18T14:51:12+03:00		
 packets/199h/d5/INDEX.tsv	goreda/bridge@f9ce93990ad334565970fa753874078fe48963c8	199h	2026-11-18T13:00:47+03:00		
@@ -1045,7 +1045,7 @@ packets/dia-20261206-1640/P3-poll-diff/TASK.md	goreda/bridge@d996cc07cbe07754698
 packets/dia-20261206-1640/P3-poll-diff/Wireframe.swift	goreda/bridge@d996cc07cbe0775469886e2d8dc75f260ce16366	P3-poll-diff	2026-12-06T16:45:47+03:00		
 packets/dia-20261206-1810/in2-1-r2/SeekLandingStateMachine.swift	goreda/bridge@23518a779533cd92bbdc7995ed24decbb6a21b4d	in2-1-r2	2026-12-06T18:02:49+03:00	2026-12-12T14:34:12+03:00	
 packets/dia-20261206-1810/in2-1-r2/TASK.md	goreda/bridge@23518a779533cd92bbdc7995ed24decbb6a21b4d	in2-1-r2	2026-12-06T18:02:49+03:00	2026-12-12T14:34:12+03:00	
-packets/dia-20261206-1910/in2-4/Sensing.swift	goreda/bridge@2d9c09a873049defc3fa027caca52dedb4722dc4	in2-4	2026-12-06T20:33:15+03:00	2026-12-12T14:34:12+03:00	
+packets/dia-20261206-1910/in2-4/Sensing.swift	goreda/bridge@df1aa5d182fe37c490b67461196d5416927ea954	in2-4	2026-12-20T10:30:42+03:00	2026-12-12T14:34:12+03:00	
 packets/dia-20261206-1910/in2-4/TASK.md	goreda/bridge@2d9c09a873049defc3fa027caca52dedb4722dc4	in2-4	2026-12-06T20:33:15+03:00	2026-12-12T14:34:12+03:00	
 packets/dia-20261206-1910/in2-5-cont/LAYER-MAP.md	goreda/bridge@f39123261a6d3d6334485f5f9dd0917b5e93f770	in2-5-cont	2026-12-06T20:50:13+03:00		
 packets/dia-20261206-1910/in2-5-cont/TASK.md	goreda/bridge@f39123261a6d3d6334485f5f9dd0917b5e93f770	in2-5-cont	2026-12-06T20:50:13+03:00		
@@ -1186,7 +1186,7 @@ packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Sources/GorAVPlayback
 packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Sources/GorAVPlaybackCore/SeekLandingStateMachine.swift	goreda/bridge@f39123261a6d3d6334485f5f9dd0917b5e93f770	in2-5-cont	2026-12-06T20:50:13+03:00		
 packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Sources/GorAVPlaybackCore/ShellSeekBridge.swift	goreda/bridge@f39123261a6d3d6334485f5f9dd0917b5e93f770	in2-5-cont	2026-12-06T20:50:13+03:00		
 packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Sources/GorAVPlaybackCore/StageGeometry.swift	goreda/bridge@f39123261a6d3d6334485f5f9dd0917b5e93f770	in2-5-cont	2026-12-06T20:50:13+03:00		
-packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Sources/GorAVPlaybackCore/StereoLookDistanceTrace.swift	goreda/bridge@f39123261a6d3d6334485f5f9dd0917b5e93f770	in2-5-cont	2026-12-06T20:50:13+03:00		
+packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Sources/GorAVPlaybackCore/StereoLookDistanceTrace.swift	goreda/bridge@df1aa5d182fe37c490b67461196d5416927ea954	in2-5-cont	2026-12-20T10:30:42+03:00		
 packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Sources/GorAVPlaybackCore/StereoLookFramePayload.swift	goreda/bridge@f39123261a6d3d6334485f5f9dd0917b5e93f770	in2-5-cont	2026-12-06T20:50:13+03:00		
 packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Sources/GorAVPlaybackCore/StereoLookProducer.swift	goreda/bridge@f39123261a6d3d6334485f5f9dd0917b5e93f770	in2-5-cont	2026-12-06T20:50:13+03:00		
 packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Sources/GorAVPlaybackCore/StereoLookStageAdapter.swift	goreda/bridge@f39123261a6d3d6334485f5f9dd0917b5e93f770	in2-5-cont	2026-12-06T20:50:13+03:00		
@@ -1213,7 +1213,7 @@ packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Sources/GorAVSubtitle
 packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Sources/GorAVSubtitles/SubtitleTrack.swift	goreda/bridge@f39123261a6d3d6334485f5f9dd0917b5e93f770	in2-5-cont	2026-12-06T20:50:13+03:00		
 packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Sources/GorAVSubtitles/VTTParser.swift	goreda/bridge@f39123261a6d3d6334485f5f9dd0917b5e93f770	in2-5-cont	2026-12-06T20:50:13+03:00		
 packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Sources/StereoLookNativeContract/StereoLookContract.swift	goreda/bridge@f39123261a6d3d6334485f5f9dd0917b5e93f770	in2-5-cont	2026-12-06T20:50:13+03:00		
-packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Sources/StereoLookNativeContract/StereoLookDistanceTrace.swift	goreda/bridge@f39123261a6d3d6334485f5f9dd0917b5e93f770	in2-5-cont	2026-12-06T20:50:13+03:00		
+packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Sources/StereoLookNativeContract/StereoLookDistanceTrace.swift	goreda/bridge@df1aa5d182fe37c490b67461196d5416927ea954	in2-5-cont	2026-12-20T10:30:42+03:00		
 packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Sources/active-media-inventory-tests/main.swift	goreda/bridge@f39123261a6d3d6334485f5f9dd0917b5e93f770	in2-5-cont	2026-12-06T20:50:13+03:00		
 packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Sources/active-transport-tests/main.swift	goreda/bridge@f39123261a6d3d6334485f5f9dd0917b5e93f770	in2-5-cont	2026-12-06T20:50:13+03:00		
 packets/dia-20261206-1910/in2-5-cont/gorav-headers-48ebddc/Sources/admission-tests/main.swift	goreda/bridge@f39123261a6d3d6334485f5f9dd0917b5e93f770	in2-5-cont	2026-12-06T20:50:13+03:00		
@@ -2284,7 +2284,7 @@ packets/dia-20261211-0040/gorav-5d90e4a7-playback-render/Sources/GorAVPlaybackCo
 packets/dia-20261211-0040/gorav-5d90e4a7-playback-render/Sources/GorAVPlaybackCore/SeekTagAdapter.swift	goreda/bridge@eb760bf1484941d65b58cbd608bd3d20a267772a	gorav-5d90e4a7-playback-render	2026-12-11T00:56:23+03:00		
 packets/dia-20261211-0040/gorav-5d90e4a7-playback-render/Sources/GorAVPlaybackCore/ShellSeekBridge.swift	goreda/bridge@eb760bf1484941d65b58cbd608bd3d20a267772a	gorav-5d90e4a7-playback-render	2026-12-11T00:56:23+03:00		
 packets/dia-20261211-0040/gorav-5d90e4a7-playback-render/Sources/GorAVPlaybackCore/StageGeometry.swift	goreda/bridge@eb760bf1484941d65b58cbd608bd3d20a267772a	gorav-5d90e4a7-playback-render	2026-12-11T00:56:23+03:00		
-packets/dia-20261211-0040/gorav-5d90e4a7-playback-render/Sources/GorAVPlaybackCore/StereoLookDistanceTrace.swift	goreda/bridge@eb760bf1484941d65b58cbd608bd3d20a267772a	gorav-5d90e4a7-playback-render	2026-12-11T00:56:23+03:00		
+packets/dia-20261211-0040/gorav-5d90e4a7-playback-render/Sources/GorAVPlaybackCore/StereoLookDistanceTrace.swift	goreda/bridge@df1aa5d182fe37c490b67461196d5416927ea954	gorav-5d90e4a7-playback-render	2026-12-20T10:30:42+03:00		
 packets/dia-20261211-0040/gorav-5d90e4a7-playback-render/Sources/GorAVPlaybackCore/StereoLookFramePayload.swift	goreda/bridge@eb760bf1484941d65b58cbd608bd3d20a267772a	gorav-5d90e4a7-playback-render	2026-12-11T00:56:23+03:00		
 packets/dia-20261211-0040/gorav-5d90e4a7-playback-render/Sources/GorAVPlaybackCore/StereoLookProducer.swift	goreda/bridge@eb760bf1484941d65b58cbd608bd3d20a267772a	gorav-5d90e4a7-playback-render	2026-12-11T00:56:23+03:00		
 packets/dia-20261211-0040/gorav-5d90e4a7-playback-render/Sources/GorAVPlaybackCore/StereoLookStageAdapter.swift	goreda/bridge@eb760bf1484941d65b58cbd608bd3d20a267772a	gorav-5d90e4a7-playback-render	2026-12-11T00:56:23+03:00		
@@ -8971,7 +8971,7 @@ packets/dia-20261215-1940/in2-6-r2/Sources/GorAVPlaybackCore/SeekLegDriver.swift
 packets/dia-20261215-1940/in2-6-r2/Sources/GorAVPlaybackCore/SeekTagAdapter.swift	goreda/bridge@825c221690fbd1d270c76a743093bf92c933f23e	in2-6-r2	2026-12-15T19:43:28+03:00		
 packets/dia-20261215-1940/in2-6-r2/Sources/GorAVPlaybackCore/ShellSeekBridge.swift	goreda/bridge@825c221690fbd1d270c76a743093bf92c933f23e	in2-6-r2	2026-12-15T19:43:28+03:00		
 packets/dia-20261215-1940/in2-6-r2/Sources/GorAVPlaybackCore/StageGeometry.swift	goreda/bridge@825c221690fbd1d270c76a743093bf92c933f23e	in2-6-r2	2026-12-15T19:43:28+03:00		
-packets/dia-20261215-1940/in2-6-r2/Sources/GorAVPlaybackCore/StereoLookDistanceTrace.swift	goreda/bridge@825c221690fbd1d270c76a743093bf92c933f23e	in2-6-r2	2026-12-15T19:43:28+03:00		
+packets/dia-20261215-1940/in2-6-r2/Sources/GorAVPlaybackCore/StereoLookDistanceTrace.swift	goreda/bridge@df1aa5d182fe37c490b67461196d5416927ea954	in2-6-r2	2026-12-20T10:30:42+03:00		
 packets/dia-20261215-1940/in2-6-r2/Sources/GorAVPlaybackCore/StereoLookFramePayload.swift	goreda/bridge@825c221690fbd1d270c76a743093bf92c933f23e	in2-6-r2	2026-12-15T19:43:28+03:00		
 packets/dia-20261215-1940/in2-6-r2/Sources/GorAVPlaybackCore/StereoLookProducer.swift	goreda/bridge@825c221690fbd1d270c76a743093bf92c933f23e	in2-6-r2	2026-12-15T19:43:28+03:00		
 packets/dia-20261215-1940/in2-6-r2/Sources/GorAVPlaybackCore/StereoLookStageAdapter.swift	goreda/bridge@825c221690fbd1d270c76a743093bf92c933f23e	in2-6-r2	2026-12-15T19:43:28+03:00		

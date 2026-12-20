@@ -79,3 +79,12 @@ gate read the message and stopped it as `commit_HOME_PATH` before it was pushed.
 rule. Earlier the same night a gate result was read through a pipe, the pipe's exit code stood in for the gate's,
 and a red gate was pushed past; the push was not reverted because the finding was not personal data, but the rule
 from then on is the exit code read directly, never through a pipe.
+
+## 8. Snapshot residue: measured and documented, not removed
+
+Measured 2026-12-20 10:30 on this tree: 209 files across 13 snapshot directories carry 56 distinct internal ids over
+53 distinct inner paths - the same source file repeats once per snapshot - of which 3 are a snapshot's own note or
+manifest and 118 carry the id inside a source comment. They stay. A snapshot is the byte copy of the commit it names;
+changing a byte inside it would end that claim, and a provenance record that has been edited is worth less than one
+that says where its residue is. New ids are kept out at cut time by rule 127, and this paragraph is the record.
+
