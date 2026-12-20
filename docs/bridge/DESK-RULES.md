@@ -1935,3 +1935,29 @@ never counted.
 3. **A landed packet is corrected in its return row, not in place.** Rule 10 stands. When a return shows a wrong count or a
    thin check, the correction goes in the `RETURNS-*` row beside it and the next cut carries the practice; the served bytes
    stay what their manifest pins.
+
+## 154. A feed row whose packet is off the tree carries its state in the packet cell, and no digest (main, 2026-12-20)
+
+On 2026-12-20 the public feed `docs/feed/placed.tsv` showed a manifest digest for packets that were not on the tree: four
+withdrawn `syn-*` cards, two returned and pulled cards, and two cards withdrawn before dispatch. The digests were true
+records of bytes that had been placed, and the rows were still a trap: a reader greps the feed, finds a digest, and goes
+looking for a packet that is not there. The same read turned up the reverse hazard - a row carrying both a live and a
+superseded digest in one line, with nothing on the line to say which one to verify.
+
+1. **The packet cell says the state.** A row whose packet is not on the tree prefixes the packet cell with `WITHDRAWN `
+   or `RETURNED-PULLED `, matching the card's `docs/DISPATCH.tsv` status. The path follows unchanged, so the row still
+   names the packet it is about.
+2. **The digest column is empty on those rows.** A digest next to a packet that is not on the tree is the trap this rule
+   exists to remove. The date and the status line stay, so the history is whole; the digest is recoverable from git.
+3. **One visible state per row.** A row carries exactly one manifest digest, the live one. A re-cut updates the row in
+   place and the superseded digest does not stay in the row for a reader to pick by mistake; the previous value lives in
+   git history, where a reader has to mean it to find it.
+4. **What a reader must conclude.** A `WITHDRAWN` row is not work: do not start it, do not look for the packet, do not
+   verify a digest that is not there. A `RETURNED-PULLED` row is finished material: its verdict is in the returns ledger
+   and the packet was removed on purpose after the pull.
+5. **Rows are never deleted.** A state change rewrites the row's packet cell and digest, never removes the row: one row per
+   card, so no reader ever sees two rows for one card and has to guess which is live.
+
+Rows marked `WITHDRAWN` or `RETURNED-PULLED` are skipped by `tools/check-placed.py` through the ledger status and the
+returns evidence, not through the marker text: the marker is for a human reader, and the check must stay green only when
+the ledger and the returns actually say so.
