@@ -205,3 +205,10 @@ prop-fps-pair-unread	1ns	packets/dia-20261220-1638/prop-fps-pair-unread	2026-12-
 prop-override-policy-no-caller	1ns	packets/dia-20261220-1638/prop-override-policy-no-caller	2026-12-20T16:38:00+0300	d72dad085be91d52aedfa3476a18743e7e7514453713c0141e504beb0efdcc60		
 prop-video-params-unread	1ns	packets/dia-20261220-1638/prop-video-params-unread	2026-12-20T16:38:00+0300	5d187750cd55f21491d5ec3f7ac05d44fe0904850bcfc72a9d6b342d489445ad		
 reserve-link-delivery-indeterminate	in2	packets/dia-20261220-1638/reserve-link-delivery-indeterminate	2026-12-20T16:38:00+0300	7778605f9634d04dfa3b05a193d9357b3d10e765591f700dfe0b968ef029d688		
+video-source-refusal-reasons	1ns	packets/dia-20261220-1720/video-source-refusal-reasons	2026-12-20T17:20:00+0300	7fe2f5430f7fcba04c318cb0da9ddcae2045594c279bd756df472f3fe71d38ba		
+merge-records-every-divergence	in2	packets/dia-20261220-1727/merge-records-every-divergence	2026-12-20T17:27:00+0300	0e73b27e1f4cf728eb45cd3b116120a8eceb6824719d5c2d1e1c996a133e3015		
+prop-metadata-unread	1ns	packets/dia-20261220-1727/prop-metadata-unread	2026-12-20T17:27:00+0300	77bcb20f15243d55c4b2fc3da048349eec0583c66b7ac69fc1af5e74e0bc1e97		
+prop-playback-state-unread	1ns	packets/dia-20261220-1727/prop-playback-state-unread	2026-12-20T17:27:00+0300	f079ba50c5c7856a3c3f7284169a407c0bc2020595e5f11e242f60447cfb1c42		
+recovery-store-bounded	in2	packets/dia-20261220-1727/recovery-store-bounded	2026-12-20T17:27:00+0300	0fad0a0c7ae1e3dc55d52a8d7ff3f0b9f45b059764196cf5a5780c6180125790		
+sub-ass-override-unwired	1ns	packets/dia-20261220-1727/sub-ass-override-unwired	2026-12-20T17:27:00+0300	1f05b138dcebf86f2b9e6d10ebf643fecb5fcbe9dff0757b8ab5ac95bbcaffc5		
+unsent-store-has-no-cap	in2	packets/dia-20261220-1727/unsent-store-has-no-cap	2026-12-20T17:27:00+0300	65fae07a20a1664ceda996020661a1e37eb63306393b94ccb7dfe7a484c57e9a		
