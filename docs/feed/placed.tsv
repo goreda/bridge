@@ -130,3 +130,10 @@ transcode-manifest-digests	1ns	packets/dia-20261220-0430/transcode-manifest-dige
 gorav-named-type-lines	1ns	packets/dia-20261220-0435/gorav-named-type-lines	2026-12-20T04:35:00+0300	ce141a732cd90425031c1b90218916fde00f8b0dd3c5eda0beb33c2a216fe90f		
 gorav-return-shape	1ns	packets/dia-20261220-0435/gorav-return-shape	2026-12-20T04:35:00+0300	fefd8c3cbea7a4cd416c1df1a1f298a88796398daaa64553084668e33267aead		
 middots-short-ref	in2	packets/dia-20261220-0435/middots-short-ref	2026-12-20T04:35:00+0300	97c1c2b3ed08bd8f44aaa423115be75ac76049ff9586df37f036e8bf4ab75084		
+gorav-absence-claim	1ns	packets/dia-20261220-0523/cards/gorav-absence-claim	2026-12-20T05:23:00+0300	a5b384051efa550a1bd8b1243c4e81185c5527a3801cc39c0b80fcebfdfdc4fe		
+gorav-atomics-export-use	1ns	packets/dia-20261220-0523/cards/gorav-atomics-export-use	2026-12-20T05:23:00+0300	c8262f5e400585403fe666855ba82c4abc514861a13e09217b105d0881fbd59d		
+gorav-declared-count	1ns	packets/dia-20261220-0523/cards/gorav-declared-count	2026-12-20T05:23:00+0300	f9ba47a7bc68e11a885ee0d8d53c8847d512c56e779bd3160d83267ec7be633f		
+gorav-look-count	1ns	packets/dia-20261220-0523/cards/gorav-look-count	2026-12-20T05:23:00+0300	4edae21ff96a8535f79766c8eaa9d888bd6b75253d034e6eb54f4498aa82154d		
+gorav-maxdim-inconsistency	1ns	packets/dia-20261220-0523/cards/gorav-maxdim-inconsistency	2026-12-20T05:23:00+0300	9cfd6ea30f25f9e18f63342e7d490817983933120f65895d74b27ca936561a7f		
+gorav-playbackcore-blob	1ns	packets/dia-20261220-0523/cards/gorav-playbackcore-blob	2026-12-20T05:23:00+0300	ea532f2ed442a29db4b739881254d9bb837257bc0e2ed237fc46aca77ff50f6e		
+middots-manifest-row	1ns	packets/dia-20261220-0523/cards/middots-manifest-row	2026-12-20T05:23:00+0300	ceaa8ca519b5a9287ae4f259e003383a0f3ac378ec441b6e5c80d7daf781228e		
