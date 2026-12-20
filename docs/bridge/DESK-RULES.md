@@ -1247,3 +1247,7 @@ An empty status cell means the card landed and no acceptance was recorded: a rea
 ## 109. One card-text name per packet: SPEC.md, never both
 
 A packet carries its card text under one name - SPEC.md on cards cut from 2026-12-20 on, TASK.md on the older ones - and a revision that moves a card to SPEC.md keeps the "authoritative card text is SPEC.md" line in that packet rather than shipping both files.
+
+## 110. A card is cut only when every file it names is on the bridge tree
+
+The desk checks before cutting that every file a card names exists in the bridge tree, because a card whose files are missing cannot be verified by the lab by construction; the 2026-12-20 review of 726 dispatch rows found 39 cards with at least one absent file - three were withdrawn that day (745, 746, 747) and the other 36 are old cards already closed or withdrawn (in2-2xx of 12-13 December, the 1ns-2xx series), recorded here and not reopened one by one.
