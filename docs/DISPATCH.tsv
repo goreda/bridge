@@ -871,3 +871,5 @@ report-what-cleanup-left	1ns	2026-12-20T23:35:00+0300	170bf71bc3e7e6ec7a9243be48
 cap-the-unsent-store	in2	2026-12-20T23:35:00+0300	170bf71bc3e7e6ec7a9243be4818518afd877c5b		2026-12-20T23:30:28+03:00	withdrawn
 implement-close-termination-reason	1ns	2026-12-21T00:59:00+0300	8a7381dfc92b043012751b290a3c34e89df1bb35		2026-12-21T01:50:47+03:00	placed - source-local implementation card, callers and consumers NOT_RUN on our side
 implement-mail-status-answer	in2	2026-12-21T00:59:00+0300	8a7381dfc92b043012751b290a3c34e89df1bb35		2026-12-21T01:50:47+03:00	withdrawn
+implement-override-policy-sites	1ns	2026-12-21T02:29:00+0300	7599c2edb8e56eeb5776b5e719c3dc47829249b1		2026-12-21T02:30:40+03:00	placed - source-local change, scan scope named in the card; callers and consumers outside that scope NOT_RUN on our side
+implement-custody-unread-report	in2	2026-12-21T02:29:00+0300	7599c2edb8e56eeb5776b5e719c3dc47829249b1		2026-12-21T02:30:40+03:00	placed - source-local change, scan scope named in the card; callers and consumers outside that scope NOT_RUN on our side
