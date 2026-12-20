@@ -1434,3 +1434,4 @@ Rule from main 07:39: a card with no queue line counts as unplaced; "placed" alo
 | `middots-import-resolution` | `packets/dia-20261220-0655/middots-import-resolution` | `a85db27ca` | Of the 47 distinct relative specifiers the eight files use, exactly four resolve to a file the lane itself carries (`./account.js`, `./sync.js`, `./wipe-recovery.js`, `../src/magic-link-routes.mjs`) and the other 43 resolve outside the lane | read-only review: read the pins in packets/dia-20261220-0655/middots-import-resolution/files/pins.tsv and confirm the claim; do not run run.sh | `ALL_CHECKS_PASS n=4` | |
 
 
+

@@ -10,3 +10,6 @@ A return also marks the card's queue row in the `state` column: `returned <date>
 
 | card | lab | date | verdict | pin |
 | --- | --- | --- | --- | --- |
+| `middots-eight-files` | in2 | 2026-12-20 | PASS with limit: card text and published inventory both show eight files | `a85db27ca` |
+| `middots-export-unique` | in2 | 2026-12-20 | PASS with limit: 75 statically identifiable exports across five files, no duplicate names; loader and runtime not checked | `a85db27ca` |
+| `middots-ref-binding` | in2 | 2026-12-20 | PASS with limit: 8/8 inventory rows match the stated snapshot ref; binding to a private source revision not verified | `a85db27ca` |
