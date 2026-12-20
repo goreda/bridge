@@ -106,3 +106,9 @@ Two table rows are named here as **not cuttable** rather than dropped silently:
 **The request this refill puts to the architect:** the export needs `MediaInventory.swift` and `FFmpegSoftwareDecoder.swift` for ranks 13 and 14 to become cuttable. That is the same shape as `GorAVEmbeddedSession.swift`, which was added at `1d2a6579` after the desk asked for it.
 
 waiting on: the desk's packets for 201 to 205 in rank order, and the two held rows on files the export does not carry, 2026-12-11 15:33.
+
+## Re-cut against the tree at `bea7bd8d2404af0636dc4176d12bb923017fd6b5`, 2026-12-20 07:45 (+03)
+
+Every row on this shelf is already decided, so the shelf holds no cut-ready card: 1, 7 and 8 are CUT, 4, 5 and 6 are
+DROPPED with their line evidence, 9 is FOLDED into in2-189, and 10 is NOT CUT with its reason. Nothing here was read
+again today because nothing here is still a candidate; the shelf needs new W2 rows rather than a re-read of these.

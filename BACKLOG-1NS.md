@@ -871,3 +871,18 @@ each candidate is written here with its line so it is not cut later on a guess.
 **1ns cut-ready rows from this read: 0.** The module's silent defaults are either already carded for in2 or are written
 decisions with the line above them. The next honest 1ns source is a lane the desk has not read yet (`GorAVMetalPresenter`,
 `GorAVNativeProbeKit` outside `PacketFeedMachine`), not another pass over these three files.
+
+## Re-cut against the tree at `bea7bd8d2404af0636dc4176d12bb923017fd6b5`, 2026-12-20 07:45 (+03)
+
+Rule applied at the cut, from main 07:39: a seam a card names is verified by reading `file:line` at cut time; a seam
+that does not read does not go into a card, and a HELD reason is written only from that read.
+
+| Row | Read | Verdict |
+| --- | --- | --- |
+| B04 `CONF-global-sub-spacing` | `GorAVSubtitles/SubtitleTypography.swift` carries no spacing or letter-spacing field: `grep -n "letterSpacing\|spacing"` over the module returns one comment, `SRTParser.swift:12`, about the timing separator | HELD: seam absent, reason read today |
+| B05 `CONF-global-sub-margin-x/y` | no `margin` field in `SubtitleTypography.swift`; the four `margin` hits in the module are doc text in `SubtitlePlan.swift:42`, `:459`, `:494`, `:499` and one comment at `SubtitleTypography.swift:76` | HELD: seam absent, reason read today |
+| B06 `PROP-sub-pos` | no `subPos` anywhere under `Packages/gorav/Sources` | HELD: seam absent, reason read today |
+| B07 `PROP-sub-scale` | the scale semantic does read: `SubtitleTypography.swift:12` `defaultScale`, `:17` `adjustedScale(` | CUTTABLE: re-cut against `SubtitleTypography.swift:17` |
+| B08 `LAUNCH-sub-visibility` | already built: `GorAVPlaybackCore/PlaybackCore.swift:50` states the launch behaviour `--sub-visibility=no` is `init(subtitlesVisible: false)` | CLOSED: gap gone, no card |
+| B09 `PROP-sub-start/end` | `subStart` reads at `GorAVSubtitles/SubtitleCueOutput.swift:94` with its answer on `:97` and ten tests at `cue-output-tests/main.swift:384-397`; `subEnd` occurs in no `.swift` file under `Packages/gorav/Sources` | CUT as `gor-sub-end-property` (packets/dia-20261220-0745) |
+| B10 `CONF-global-sub-ass-override` follow-through | the policy type reads in `SubtitlePlan.swift` (11 `override` mentions); the caller question was not read to a line today | OPEN: needs its own read before a cut |
