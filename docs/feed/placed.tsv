@@ -183,3 +183,5 @@ f2-both-changes	1ns	packets/dia-20261220-1251/f2-both-changes	2026-12-20T12:51:0
 identifier-is-a-locator	1ns	packets/dia-20261220-1253/identifier-is-a-locator	2026-12-20T12:53:00+0300	277990be56934e57d01c854652b92cfc3e6373d928f3770faebbb9d807da8e9c		
 routed-table-stale-paths	in2	packets/dia-20261220-1259/routed-table-stale-paths	2026-12-20T12:59:00+0300	e6a2301d211f47ed32a58c43d20aa8c6d38ddd209c4041a2a5a79f51f8b846af		
 s2-rule-a-discriminators	1ns	packets/dia-20261220-1302/s2-rule-a-discriminators	2026-12-20T13:02:00+0300	3c64c74c0ad2fcb951f5a1a004300611cf4421b7720f19edd7aa2eb9d65b50e5		
+f2-discriminators	1ns	packets/dia-20261220-1303/f2-discriminators	2026-12-20T13:03:00+0300	f0e89457d6fe00c1ec75d151e426004933ae2c8c62962a99b6d4894133c2b132		
+stem-hyphen-defect	1ns	packets/dia-20261220-1302/stem-hyphen-defect	2026-12-20T13:02:00+0300	988d6a7d63d0a7b463cce86fcbeb0d67486b531d0fdc4f0c2c666d87834214aa		
