@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Prove check-placed.py: a withdrawn row is skipped, a live row without a packet still fails.
+"""Prove check-placed.py: a withdrawn row is skipped, a returned card is closed, a live row without a
+packet still fails.
 
 Three cases in a throwaway repository, because the tool reads its ledger from the repository it sits
 in and a test against the real ledger would change it:
@@ -10,7 +11,13 @@ in and a test against the real ledger would change it:
      run exits 0;
   3. a withdrawn row never prints PLACED_NO_PACKET, so a real missing packet cannot hide behind it;
   4. a packet whose card text is SPEC.md stands, and one carrying both names is found by SPEC.md, so
-     the two card-text names do not produce a false "without a packet".
+     the two card-text names do not produce a false "without a packet";
+  5. a card with a RETURNS row and pulled_at on its ledger rows is closed: its removed packet is skipped,
+     counted as returned, and the run exits 0;
+  6. the same card with the pull taken out of the ledger is a placement again and fails, so the RETURNS
+     row alone cannot close a card;
+  7. the same card with the RETURNS row taken out is a placement again and fails, so a pull alone cannot
+     close a card either - the two pieces of evidence are both required, and no status label replaces them.
 """
 import os
 import shutil
@@ -23,7 +30,10 @@ PLACED_HEAD = "card\tlab\tpacket\tcut_ts\tpost_sha256\n"
 DISPATCH_HEAD = "card\tlab\tdispatched_at\tpacket_commit\tsuperseded_packet_commit\tlanded_at\tstatus\n"
 
 
-def build(root, dispatch_rows):
+CROUPIER_HEAD = "path\tsource repo@sha\tcard\tplaced_at\tpulled_at\tdeleted_at\tplacement\trepointed_at\n"
+
+
+def build(root, dispatch_rows, croupier_rows=(), returns_rows=()):
     os.makedirs(os.path.join(root, "tools"))
     os.makedirs(os.path.join(root, "docs", "feed"))
     os.makedirs(os.path.join(root, "packets", "dia-1", "card-a"))
@@ -34,6 +44,8 @@ def build(root, dispatch_rows):
         + "card-a\t1ns\tpackets/dia-1/card-a\t2026-12-19T00:00:00+03\t\n"
         + "card-b\t1ns\tpackets/dia-1/card-b\t2026-12-19T00:00:00+03\t\n")
     open(os.path.join(root, "docs", "DISPATCH.tsv"), "w").write(DISPATCH_HEAD + "".join(dispatch_rows))
+    open(os.path.join(root, "docs", "CROUPIER.tsv"), "w").write(CROUPIER_HEAD + "".join(croupier_rows))
+    open(os.path.join(root, "RETURNS-1NS.md"), "w").write("# RETURNS\n\n" + "".join(returns_rows))
     for cmd in (["git", "init", "-q"], ["git", "add", "-A"],
                 ["git", "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "x"]):
         subprocess.run(cmd, cwd=root, check=True)
@@ -78,12 +90,39 @@ def main():
                     ["git", "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "spec"]):
             subprocess.run(cmd, cwd=root, check=True)
         rc, out = run(root)
-        if rc == 0 and "PLACED_OK 2 row(s), 0 without a packet" in out and "PLACED_NAMES spec=2" in out:
+        if rc == 0 and "PLACED_OK 2 open + 0 historical, 0 without a packet" in out and "PLACED_NAMES spec=2" in out:
             print("OK case 4: a SPEC.md packet stands, and a packet with both names is found by SPEC.md")
         else:
             print("FAIL case 4"); print(out); fails += 1
 
-    print("checks=4 fails=%d" % fails)
+    card_b_row = "packets/dia-1/card-b/TASK.md\tgoreda/bridge@abc\tcard-b\t2026-12-19T00:00:00+03\t%s\t%s\t\t\n"
+    returns_row = "| `card-b` | 1ns | 2026-12-19 | \"verdict\" | `abc` | - | - | - | returned |\n"
+
+    with tempfile.TemporaryDirectory() as root:
+        build(root, [], croupier_rows=[card_b_row % ("2026-12-19T01:00:00+03", "")], returns_rows=[returns_row])
+        rc, out = run(root)
+        if rc == 0 and "PLACED_RETURNED 1 row(s) skipped" in out and "PLACED_OK 1 open" in out:
+            print("OK case 5: a RETURNS row plus pulled_at closes the card, and its removed packet is skipped")
+        else:
+            print("FAIL case 5"); print(out); fails += 1
+
+    with tempfile.TemporaryDirectory() as root:
+        build(root, [], croupier_rows=[card_b_row % ("", "")], returns_rows=[returns_row])
+        rc, out = run(root)
+        if rc == 1 and "PLACED_NO_PACKET card-b" in out:
+            print("OK case 6: a RETURNS row without a pull does not close the card, and the run is red")
+        else:
+            print("FAIL case 6"); print(out); fails += 1
+
+    with tempfile.TemporaryDirectory() as root:
+        build(root, [], croupier_rows=[card_b_row % ("2026-12-19T01:00:00+03", "")], returns_rows=[])
+        rc, out = run(root)
+        if rc == 1 and "PLACED_NO_PACKET card-b" in out:
+            print("OK case 7: a pull without a RETURNS row does not close the card, and the run is red")
+        else:
+            print("FAIL case 7"); print(out); fails += 1
+
+    print("checks=7 fails=%d" % fails)
     print("SELFTEST_OK" if fails == 0 else "SELFTEST_FAIL")
     return 0 if fails == 0 else 1
 

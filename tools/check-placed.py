@@ -22,6 +22,12 @@ A row whose card is marked `withdrawn` in `docs/DISPATCH.tsv` is not a placement
 not looked up: the packet was removed on purpose, and demanding one would either keep a dead row alive
 or hide a real missing packet behind a familiar number. Withdrawn rows are counted and printed apart.
 
+A card that came back is closed, not withdrawn. When `RETURNS-1NS.md` or `RETURNS-IN2TINCT.md` carries a
+row for the card and its ledger rows carry `pulled_at`, the packet was pulled and then removed on purpose,
+and the row is counted apart as returned. Both pieces of evidence are required: a RETURNS row alone, or a
+`pulled_at` alone, leaves the row a placement and a missing packet still fails it. A status label alone
+stands in for neither, so a label cannot paint a run green.
+
 A placement is a claim about an open card. `docs/CROUPIER.tsv` carries the same claim per file, and its
 `placed_at` is the committer date of the commit that carries the bytes - so when a cleanup rewrites a
 frozen packet's bytes the row is re-pinned, `placed_at` moves to today, and an old card reads as freshly
@@ -32,6 +38,7 @@ Prints one line per row that fails:
 
     PLACED_NO_PACKET <card> <packet path> (no SPEC.md or TASK.md at <ref>)
     PLACED_WITHDRAWN <n> row(s) skipped, withdrawn in docs/DISPATCH.tsv
+    PLACED_RETURNED <n> row(s) skipped, returned and pulled
     PLACED_NAMES spec=<n> task=<m>       # which card-text name each standing row was found by
     PLACED_HISTORICAL <n> row(s), <m> card(s): <cards>   # marked in docs/CROUPIER.tsv, not placements
     PLACED_OK <n> open + <m> historical, <bad> without a packet (ref <ref>)
@@ -91,6 +98,49 @@ def withdrawn_cards():
         if len(cells) > status_i and cells[status_i].strip() == "withdrawn":
             out.add(cells[0].strip())
     return out
+
+
+RETURNS_FILES = ("RETURNS-1NS.md", "RETURNS-IN2TINCT.md")
+
+
+def returned_pulled():
+    """Cards that came back: a RETURNS row for the card, and pulled_at on its ledger rows.
+
+    Both are required. A RETURNS row without a pull says the card was answered but the material was not
+    taken, and a pull without a RETURNS row says material moved with nothing recording that the card came
+    back; in either case the packet is still a placement and its absence is still a failure.
+    """
+    cards = set()
+    for name in RETURNS_FILES:
+        path = os.path.join(ROOT, name)
+        if not os.path.isfile(path):
+            continue
+        for ln in open(path, encoding="utf-8").read().splitlines():
+            s = ln.strip()
+            if not s.startswith("| `"):
+                continue
+            cell = s.split("|")[1].strip().strip("`").strip()
+            if cell:
+                cards.add(cell)
+    if not cards or not os.path.isfile(CROUPIER):
+        return set()
+    lines = open(CROUPIER, encoding="utf-8").read().splitlines()
+    if not lines:
+        return set()
+    head = lines[0].split("\t")
+    if "card" not in head or "pulled_at" not in head:
+        return set()
+    ci, pi = head.index("card"), head.index("pulled_at")
+    pulled = set()
+    for ln in lines[1:]:
+        if not ln.strip():
+            continue
+        cells = ln.split("\t")
+        if len(cells) <= max(ci, pi):
+            continue
+        if cells[ci].strip() and cells[pi].strip():
+            pulled.add(cells[ci].strip())
+    return cards & pulled
 
 
 def historical_rows():
@@ -158,6 +208,12 @@ def main(argv):
     skipped = len(rows) - len(kept)
     if skipped:
         print(f"PLACED_WITHDRAWN {skipped} row(s) skipped, withdrawn in docs/DISPATCH.tsv")
+    back = returned_pulled()
+    if back:
+        gone_home = [r for r in kept if r["card"] in back]
+        if gone_home:
+            kept = [r for r in kept if r["card"] not in back]
+            print(f"PLACED_RETURNED {len(gone_home)} row(s) skipped, returned and pulled")
     names = {id(r): packet_name(a.ref, r["packet"]) for r in kept}
     bad = [r for r in kept if names[id(r)] is None]
     for r in bad:
