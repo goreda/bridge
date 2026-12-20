@@ -33,6 +33,26 @@ sha256 `8c68135a2be4f497b720e00ee6b8a2e7cb6defc55fc4577993cc6495abd3d469`, **1,0
 | names added | **5** (`unobserve_property`, and four `user-data/gor/...` keys) |
 | `(kind, name, site)` triples that agree, where value type differs | 0 |
 
+## Row identity: what a row is, and why a `file:line` shows up on both sides
+
+A row is identified by five columns: `kind`, `name`, `file`, `line`, `value_type`. The `side` column says which
+table the row came from (`shipped` = the 1,079-row table that does not reproduce, `regen` = the regeneration at
+`a8153e1a`). On that key the two tables share **zero** rows and neither repeats a row.
+
+A reader who keys on `file:line` alone will still see collisions, and they are not errors. `speed` at
+MenuActions.swift:250 appears in both files with two different kinds: `property-mutate` in the regeneration,
+`property-set` in the shipped table. A name that moved lines is legitimately "does not reproduce" at its old line
+and "new" at its new one, which is why 190 `(kind, name)` pairs sit on both sides at different lines.
+
+The check is a command, not a claim:
+
+```
+python3 deliveries/gor-inventory-provenance-20261219/check-delta-disjoint.py
+```
+
+It prints `ROWS regen=656 shipped=644 key=kind+name+file+line+value_type shared=0 duplicates=0`, then the
+`PAIRS_ON_BOTH_SIDES` count, then `DELTA_DISJOINT_OK`.
+
 ## Why the rows move
 
 Same names, different lines. For `(kind, name, file)` groups present on both sides, the most common

@@ -1,645 +1,645 @@
-kind	name	file	line	value_type
-command	ab-loop	archive/gor/Sources/gor/UI/MenuActions.swift	252	command-array
-command	add	archive/gor/Sources/gor/Player/PPController.swift	3526	command-array
-command	add	archive/gor/Sources/gor/UI/MenuActions.swift	1927	command-array
-command	add	archive/gor/Sources/gor/UI/MenuActions.swift	1932	command-array
-command	add	archive/gor/Sources/gor/UI/MenuActions.swift	242	command-array
-command	add	archive/gor/Sources/gor/UI/MenuActions.swift	243	command-array
-command	add	archive/gor/Sources/gor/UI/MenuActions.swift	285	command-array
-command	add	archive/gor/Sources/gor/UI/MenuActions.swift	286	command-array
-command	add	archive/gor/Sources/gor/UI/MenuActions.swift	443	command-array
-command	add	archive/gor/Sources/gor/UI/MenuActions.swift	444	command-array
-command	add	archive/gor/Sources/gor/UI/MenuActions.swift	445	command-array
-command	add	archive/gor/Sources/gor/UI/MenuActions.swift	470	command-array
-command	add	archive/gor/Sources/gor/UI/MenuActions.swift	471	command-array
-command	af	archive/gor/Sources/gor/UI/MenuActions.swift	1964	command-array
-command	af	archive/gor/Sources/gor/UI/MenuActions.swift	1969	command-array
-command	af	archive/gor/Sources/gor/UI/MenuActions.swift	1977	command-array
-command	af	archive/gor/Sources/gor/UI/MenuActions.swift	1979	command-array
-command	audio-reload	archive/gor/Sources/gor/App/AppDelegate.swift	1615	command-array
-command	audio-reload	archive/gor/Sources/gor/App/AppDelegate.swift	1800	command-array
-command	cycle	archive/gor/Sources/gor/Media/FileBrowser.swift	1195	command-array
-command	cycle	archive/gor/Sources/gor/Player/PPController.swift	3851	command-array
-command	cycle	archive/gor/Sources/gor/Player/PPController.swift	4031	command-array
-command	cycle	archive/gor/Sources/gor/Player/PlayerViewStub.swift	38	command-array
-command	cycle	archive/gor/Sources/gor/UI/MenuActions.swift	236	command-array
-command	cycle	archive/gor/Sources/gor/UI/MenuActions.swift	258	command-array
-command	cycle	archive/gor/Sources/gor/UI/MenuActions.swift	259	command-array
-command	cycle	archive/gor/Sources/gor/UI/MenuActions.swift	440	command-array
-command	cycle	archive/gor/Sources/gor/UI/MenuActions.swift	441	command-array
-command	cycle	archive/gor/Sources/gor/UI/MenuActions.swift	472	command-array
-command	cycle	archive/gor/Sources/gor/UI/MenuActions.swift	473	command-array
-command	cycle	archive/gor/Sources/gor/UI/MenuActions.swift	474	command-array
-command	cycle	archive/gor/Sources/gor/UI/MenuActions.swift	481	command-array
-command	cycle	archive/gor/Sources/gor/UI/MenuActions.swift	482	command-array
-command	cycle	archive/gor/Sources/gor/UI/MenuActions.swift	483	command-array
-command	cycle	archive/gor/Sources/gor/gor/InputController.swift	381	command-array
-command	cycle-values	archive/gor/Sources/gor/UI/MenuActions.swift	251	command-array
-command	cycle-values	archive/gor/Sources/gor/UI/MenuActions.swift	295	command-array
-command	cycle-values	archive/gor/Sources/gor/UI/MenuActions.swift	296	command-array
-command	cycle-values	archive/gor/Sources/gor/UI/MenuActions.swift	442	command-array
-command	expand-path	archive/gor/Resources/vendor/mpv/scripts/photon.lua	1109	lua-command_native
-command	expand-path	archive/gor/Resources/vendor/mpv/scripts/photon.lua	1113	lua-command_native
-command	expand-path	archive/gor/Resources/vendor/mpv/scripts/photon.lua	3130	lua-command_native
-command	expand-path	archive/gor/Resources/vendor/mpv/scripts/photon.lua	3172	lua-command_native
-command	frame-back-step	archive/gor/Sources/gor/UI/MenuActions.swift	245	command-array
-command	frame-step	archive/gor/Sources/gor/UI/MenuActions.swift	244	command-array
-command	get_property	archive/gor/Sources/gor/App/AppDelegate.swift	2548	command-array
-command	get_property	archive/gor/Sources/gor/Engine/MPVCommand.swift	174	command-array
-command	get_property	archive/gor/Sources/gor/Engine/MPVCommand.swift	673	command-array
-command	get_property	archive/gor/Sources/gor/Picture/CropDetector.swift	1009	command-array
-command	get_property	archive/gor/Sources/gor/Picture/CropDetector.swift	194	command-array
-command	get_property	archive/gor/Sources/gor/Picture/CropDetector.swift	209	command-array
-command	get_property	archive/gor/Sources/gor/Picture/CropDetector.swift	372	command-array
-command	get_property	archive/gor/Sources/gor/Picture/CropDetector.swift	374	command-array
-command	get_property	archive/gor/Sources/gor/Picture/CropDetector.swift	376	command-array
-command	get_property	archive/gor/Sources/gor/Picture/CropDetector.swift	406	command-array
-command	get_property	archive/gor/Sources/gor/Picture/CropDetector.swift	559	command-array
-command	get_property	archive/gor/Sources/gor/Picture/CropDetector.swift	592	command-array
-command	get_property	archive/gor/Sources/gor/Picture/CropDetector.swift	919	command-array
-command	get_property	archive/gor/Sources/gor/Player/PPController.swift	1494	command-array
-command	get_property	archive/gor/Sources/gor/Player/PPController.swift	1682	command-array
-command	get_property	archive/gor/Sources/gor/Player/PPController.swift	1862	command-array
-command	get_property	archive/gor/Sources/gor/Player/PPController.swift	3527	command-array
-command	get_property	archive/gor/Sources/gor/Player/PPController.swift	3608	command-array
-command	get_property	archive/gor/Sources/gor/Player/PPController.swift	3613	command-array
-command	get_property	archive/gor/Sources/gor/Player/PPController.swift	3614	command-array
-command	get_property	archive/gor/Sources/gor/Player/PPController.swift	3615	command-array
-command	get_property	archive/gor/Sources/gor/Player/PPController.swift	3626	command-array
-command	get_property	archive/gor/Sources/gor/Player/PPController.swift	3704	command-array
-command	get_property	archive/gor/Sources/gor/Player/PPController.swift	385	command-array
-command	get_property	archive/gor/Sources/gor/Player/PPController.swift	3935	command-array
-command	get_property	archive/gor/Sources/gor/Player/PPController.swift	403	command-array
-command	get_property	archive/gor/Sources/gor/Player/PPController.swift	4249	command-array
-command	get_property	archive/gor/Sources/gor/Player/PPController.swift	4282	command-array
-command	get_property	archive/gor/Sources/gor/Player/PPController.swift	767	command-array
-command	get_property	archive/gor/Sources/gor/Player/PPControllerMenuQueries.swift	19	command-array
-command	get_property	archive/gor/Sources/gor/Player/PPControllerMenuQueries.swift	31	command-array
-command	get_property	archive/gor/Sources/gor/Player/PPControllerMenuQueries.swift	32	command-array
-command	get_property	archive/gor/Sources/gor/Player/PPControllerMenuQueries.swift	72	command-array
-command	get_property	archive/gor/Sources/gor/Stereo/Source.swift	1678	command-array
-command	keybind	archive/gor/Sources/gor/App/AppDelegate.swift	1576	command-array
-command	keypress	archive/gor/Sources/gor/UI/MenuActions.swift	501	command-array
-command	keypress	archive/gor/Sources/gor/gor/InputController.swift	117	command-array
-command	keypress	archive/gor/Sources/gor/gor/InputController.swift	389	command-array
-command	loadfile	archive/gor/Sources/gor/Modes/IPTVModeController.swift	130	command-array
-command	loadfile	archive/gor/Sources/gor/Modes/IPTVModeController.swift	146	command-array
-command	loadfile	archive/gor/Sources/gor/Modes/MusicPanel.swift	168	command-array
-command	loadfile	archive/gor/Sources/gor/Player/PPController.swift	3845	command-array
-command	loadfile	archive/gor/Sources/gor/UI/MenuActions.swift	922	command-array
-command	loadfile	archive/gor/Sources/gor/gor/DragDropHandler.swift	113	command-array
-command	multiply	archive/gor/Sources/gor/UI/MenuActions.swift	246	command-array
-command	multiply	archive/gor/Sources/gor/UI/MenuActions.swift	247	command-array
-command	multiply	archive/gor/Sources/gor/UI/MenuActions.swift	248	command-array
-command	observe_property	archive/gor/Sources/gor/Engine/MPVCommand.swift	680	command-array
-command	playlist-next	archive/gor/Sources/gor/UI/MenuActions.swift	253	command-array
-command	playlist-play-index	archive/gor/Sources/gor/UI/MenuActions.swift	222	command-array
-command	playlist-prev	archive/gor/Sources/gor/UI/MenuActions.swift	254	command-array
-command	quit	archive/gor/Sources/gor/Engine/MPVCommand.swift	220	command-array
-command	quit-watch-later	archive/gor/Sources/gor/UI/MenuActions.swift	224	command-array
-command	screenshot	archive/gor/Sources/gor/UI/MenuActions.swift	437	command-array
-command	screenshot	archive/gor/Sources/gor/UI/MenuActions.swift	438	command-array
-command	screenshot	archive/gor/Sources/gor/UI/MenuActions.swift	439	command-array
-command	screenshot-to-file	archive/gor/Sources/gor/Engine/MPVCommand.swift	144	command-array
-command	screenshot-to-file	archive/gor/Sources/gor/Picture/CropDetector.swift	388	command-array
-command	screenshot-to-file	archive/gor/Sources/gor/Picture/CropDetector.swift	793	command-array
-command	screenshot-to-file	archive/gor/Sources/gor/Picture/CropDetector.swift	942	command-array
-command	screenshot-to-file	archive/gor/Sources/gor/Stereo/Control.swift	914	command-array
-command	script-binding	archive/gor/Sources/gor/UI/MenuActions.swift	508	command-array
-command	script-binding	archive/gor/Sources/gor/UI/MenuActions.swift	532	command-array
-command	script-binding	archive/gor/Sources/gor/UI/MenuActions.swift	533	command-array
-command	script-binding	archive/gor/Sources/gor/UI/MenuActions.swift	534	command-array
-command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua	1274	lua-commandv
-command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua	1282	lua-commandv
-command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua	1453	lua-commandv
-command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua	3199	lua-commandv
-command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua	3233	lua-commandv
-command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua	3239	lua-commandv
-command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua	3293	lua-commandv
-command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua	3384	lua-commandv
-command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua	3985	lua-commandv
-command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua	4054	lua-commandv
-command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua	4959	lua-commandv
-command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5017	lua-commandv
-command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5021	lua-commandv
-command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5024	lua-commandv
-command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5300	lua-commandv
-command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5301	lua-commandv
-command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5319	lua-commandv
-command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5320	lua-commandv
-command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5455	lua-commandv
-command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5475	lua-commandv
-command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5476	lua-commandv
-command	script-message-to	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	359	lua-commandv
-command	script-message-to	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5355	lua-commandv
-command	script-message-to	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5375	lua-commandv
-command	script-message-to	archive/gor/Sources/gor/App/AppDelegate.swift	3860	command-array
-command	script-message-to	archive/gor/Sources/gor/Engine/MPVCommand.swift	134	command-array
-command	script-message-to	archive/gor/Sources/gor/Engine/MPVCommand.swift	135	command-array
-command	script-message-to	archive/gor/Sources/gor/Engine/MPVCommand.swift	140	command-array
-command	script-message-to	archive/gor/Sources/gor/Media/TorrentManager.swift	492	command-array
-command	script-message-to	archive/gor/Sources/gor/Media/TorrentManager.swift	675	command-array
-command	script-message-to	archive/gor/Sources/gor/Modes/IPTVModeController.swift	128	command-array
-command	script-message-to	archive/gor/Sources/gor/Modes/IPTVModeController.swift	129	command-array
-command	script-message-to	archive/gor/Sources/gor/Modes/IPTVModeController.swift	144	command-array
-command	script-message-to	archive/gor/Sources/gor/Modes/IPTVModeController.swift	145	command-array
-command	script-message-to	archive/gor/Sources/gor/Player/PPController.swift	1024	command-array
-command	script-message-to	archive/gor/Sources/gor/Player/PPController.swift	1025	command-array
-command	script-message-to	archive/gor/Sources/gor/Player/PPController.swift	1087	command-array
-command	script-message-to	archive/gor/Sources/gor/Player/PPController.swift	1517	command-array
-command	script-message-to	archive/gor/Sources/gor/Player/PPController.swift	1519	command-array
-command	script-message-to	archive/gor/Sources/gor/Player/PPController.swift	2114	command-array
-command	script-message-to	archive/gor/Sources/gor/Player/PPController.swift	2447	command-array
-command	script-message-to	archive/gor/Sources/gor/Player/PPController.swift	2489	command-array
-command	script-message-to	archive/gor/Sources/gor/Player/PPController.swift	2518	command-array
-command	script-message-to	archive/gor/Sources/gor/Player/PPController.swift	2542	command-array
-command	script-message-to	archive/gor/Sources/gor/Player/PPController.swift	3669	command-array
-command	script-message-to	archive/gor/Sources/gor/Player/PPController.swift	3677	command-array
-command	script-message-to	archive/gor/Sources/gor/Player/PPController.swift	3750	command-array
-command	script-message-to	archive/gor/Sources/gor/Player/PPController.swift	3841	command-array
-command	script-message-to	archive/gor/Sources/gor/Player/PPController.swift	401	command-array
-command	script-message-to	archive/gor/Sources/gor/Player/PPController.swift	966	command-array
-command	script-message-to	archive/gor/Sources/gor/Player/PPController.swift	967	command-array
-command	script-message-to	archive/gor/Sources/gor/Stereo/Control.swift	1892	command-array
-command	script-message-to	archive/gor/Sources/gor/UI/MenuActions.swift	261	command-array
-command	script-message-to	archive/gor/Sources/gor/UI/MenuActions.swift	262	command-array
-command	script-message-to	archive/gor/Sources/gor/UI/MenuActions.swift	270	command-array
-command	script-message-to	archive/gor/Sources/gor/UI/MenuActions.swift	281	command-array
-command	script-message-to	archive/gor/Sources/gor/UI/MenuActions.swift	282	command-array
-command	script-message-to	archive/gor/Sources/gor/UI/MenuActions.swift	283	command-array
-command	script-message-to	archive/gor/Sources/gor/UI/MenuActions.swift	500	command-array
-command	script-message-to	archive/gor/Sources/gor/UI/MenuActions.swift	502	command-array
-command	script-message-to	archive/gor/Sources/gor/UI/MenuActions.swift	504	command-array
-command	script-message-to	archive/gor/Sources/gor/UI/MenuActions.swift	862	command-array
-command	script-message-to	archive/gor/Sources/gor/gor/InputController.swift	242	command-array
-command	seek	archive/gor/Sources/gor/Media/FileBrowser.swift	770	command-array
-command	seek	archive/gor/Sources/gor/Picture/CropDetector.swift	788	command-array
-command	seek	archive/gor/Sources/gor/Player/PPController.swift	3853	command-array
-command	seek	archive/gor/Sources/gor/Player/PPController.swift	3857	command-array
-command	seek	archive/gor/Sources/gor/UI/MenuActions.swift	237	command-array
-command	seek	archive/gor/Sources/gor/UI/MenuActions.swift	238	command-array
-command	seek	archive/gor/Sources/gor/UI/MenuActions.swift	239	command-array
-command	set	archive/gor/Sources/gor/App/AppDelegate.swift	1799	command-array
-command	set	archive/gor/Sources/gor/App/AppDelegate.swift	1804	command-array
-command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3833	command-array
-command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3834	command-array
-command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3835	command-array
-command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3836	command-array
-command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3837	command-array
-command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3838	command-array
-command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3839	command-array
-command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3840	command-array
-command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3841	command-array
-command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3842	command-array
-command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3843	command-array
-command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3844	command-array
-command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3861	command-array
-command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3862	command-array
-command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3863	command-array
-command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3864	command-array
-command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3865	command-array
-command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3866	command-array
-command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3867	command-array
-command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3868	command-array
-command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3869	command-array
-command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3870	command-array
-command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3871	command-array
-command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3872	command-array
-command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3873	command-array
-command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3874	command-array
-command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3875	command-array
-command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3876	command-array
-command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3877	command-array
-command	set	archive/gor/Sources/gor/Media/FileBrowser.swift	1004	command-array
-command	set	archive/gor/Sources/gor/Media/TorrentManager.swift	499	command-array
-command	set	archive/gor/Sources/gor/Media/TorrentManager.swift	500	command-array
-command	set	archive/gor/Sources/gor/Media/TorrentManager.swift	501	command-array
-command	set	archive/gor/Sources/gor/Media/TorrentManager.swift	502	command-array
-command	set	archive/gor/Sources/gor/Media/TorrentManager.swift	503	command-array
-command	set	archive/gor/Sources/gor/Media/TorrentManager.swift	507	command-array
-command	set	archive/gor/Sources/gor/Media/TorrentManager.swift	508	command-array
-command	set	archive/gor/Sources/gor/Media/TorrentManager.swift	509	command-array
-command	set	archive/gor/Sources/gor/Media/TorrentManager.swift	676	command-array
-command	set	archive/gor/Sources/gor/Modes/MusicModeController.swift	135	command-array
-command	set	archive/gor/Sources/gor/Modes/MusicModeController.swift	137	command-array
-command	set	archive/gor/Sources/gor/Modes/MusicModeController.swift	138	command-array
-command	set	archive/gor/Sources/gor/Modes/MusicModeController.swift	154	command-array
-command	set	archive/gor/Sources/gor/Modes/MusicModeController.swift	155	command-array
-command	set	archive/gor/Sources/gor/Modes/MusicModeController.swift	156	command-array
-command	set	archive/gor/Sources/gor/Player/PPController.swift	147	command-array
-command	set	archive/gor/Sources/gor/Player/PPController.swift	203	command-array
-command	set	archive/gor/Sources/gor/Player/PPController.swift	2446	command-array
-command	set	archive/gor/Sources/gor/UI/MenuActions.swift	250	command-array
-command	set	archive/gor/Sources/gor/UI/MenuActions.swift	331	command-array
-command	set_property	archive/gor/Sources/gor/App/AppDelegate.swift	1765	command-array
-command	set_property	archive/gor/Sources/gor/App/AppDelegate.swift	2177	command-array
-command	set_property	archive/gor/Sources/gor/App/AppDelegate.swift	2371	command-array
-command	set_property	archive/gor/Sources/gor/App/AppDelegate.swift	2400	command-array
-command	set_property	archive/gor/Sources/gor/App/AppDelegate.swift	2567	command-array
-command	set_property	archive/gor/Sources/gor/App/AppDelegate.swift	2583	command-array
-command	set_property	archive/gor/Sources/gor/App/AppDelegate.swift	2998	command-array
-command	set_property	archive/gor/Sources/gor/App/AppDelegate.swift	3010	command-array
-command	set_property	archive/gor/Sources/gor/App/AppDelegate.swift	3011	command-array
-command	set_property	archive/gor/Sources/gor/App/AppDelegate.swift	3014	command-array
-command	set_property	archive/gor/Sources/gor/App/AppDelegate.swift	3486	command-array
-command	set_property	archive/gor/Sources/gor/App/AppDelegate.swift	3499	command-array
-command	set_property	archive/gor/Sources/gor/App/AppDelegate.swift	3514	command-array
-command	set_property	archive/gor/Sources/gor/App/AppDelegate.swift	97	command-array
-command	set_property	archive/gor/Sources/gor/Player/PPController.swift	1092	command-array
-command	set_property	archive/gor/Sources/gor/Player/PPController.swift	1097	command-array
-command	set_property	archive/gor/Sources/gor/Player/PPController.swift	1379	command-array
-command	set_property	archive/gor/Sources/gor/Player/PPController.swift	1380	command-array
-command	set_property	archive/gor/Sources/gor/Player/PPController.swift	1381	command-array
-command	set_property	archive/gor/Sources/gor/Player/PPController.swift	1382	command-array
-command	set_property	archive/gor/Sources/gor/Player/PPController.swift	1383	command-array
-command	set_property	archive/gor/Sources/gor/Player/PPController.swift	1384	command-array
-command	set_property	archive/gor/Sources/gor/Player/PPController.swift	1385	command-array
-command	set_property	archive/gor/Sources/gor/Player/PPController.swift	1386	command-array
-command	set_property	archive/gor/Sources/gor/Player/PPController.swift	1391	command-array
-command	set_property	archive/gor/Sources/gor/Player/PPController.swift	2103	command-array
-command	set_property	archive/gor/Sources/gor/Player/PPController.swift	2290	command-array
-command	set_property	archive/gor/Sources/gor/Player/PPController.swift	2291	command-array
-command	set_property	archive/gor/Sources/gor/Player/PPController.swift	2350	command-array
-command	set_property	archive/gor/Sources/gor/Player/PPController.swift	2519	command-array
-command	set_property	archive/gor/Sources/gor/Player/PPController.swift	2575	command-array
-command	set_property	archive/gor/Sources/gor/Player/PPController.swift	2580	command-array
-command	set_property	archive/gor/Sources/gor/Player/PPController.swift	2584	command-array
-command	set_property	archive/gor/Sources/gor/Player/PPController.swift	3526	command-array
-command	set_property	archive/gor/Sources/gor/Player/PPController.swift	3671	command-array
-command	set_property	archive/gor/Sources/gor/Player/PPController.swift	3690	command-array
-command	set_property	archive/gor/Sources/gor/Player/PPController.swift	3711	command-array
-command	set_property	archive/gor/Sources/gor/Player/PPController.swift	3801	command-array
-command	set_property	archive/gor/Sources/gor/Player/PPController.swift	3844	command-array
-command	set_property	archive/gor/Sources/gor/Player/PPController.swift	3989	command-array
-command	set_property	archive/gor/Sources/gor/Player/PPController.swift	905	command-array
-command	set_property	archive/gor/Sources/gor/Player/PPController.swift	965	command-array
-command	set_property	archive/gor/Sources/gor/Player/PPController.swift	973	command-array
-command	set_property	archive/gor/Sources/gor/Player/PPController.swift	983	command-array
-command	set_property	archive/gor/Sources/gor/Player/PPController.swift	994	command-array
-command	set_property	archive/gor/Sources/gor/Player/PPControllerMenuQueries.swift	19	command-array
-command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift	1261	command-array
-command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift	1263	command-array
-command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift	1267	command-array
-command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift	1284	command-array
-command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift	1289	command-array
-command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift	1290	command-array
-command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift	1291	command-array
-command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift	1303	command-array
-command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift	1377	command-array
-command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift	1602	command-array
-command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift	1606	command-array
-command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift	1926	command-array
-command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift	1937	command-array
-command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift	1938	command-array
-command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift	1946	command-array
-command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift	1957	command-array
-command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift	272	command-array
-command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift	273	command-array
-command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift	274	command-array
-command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift	297	command-array
-command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift	454	command-array
-command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift	455	command-array
-command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift	456	command-array
-command	show-text	archive/gor/Sources/gor/Player/PPController.swift	2968	command-array
-command	show-text	archive/gor/Sources/gor/Stereo/Control.swift	1928	command-array
-command	show-text	archive/gor/Sources/gor/Stereo/Control.swift	769	command-array
-command	show-text	archive/gor/Sources/gor/Stereo/Control.swift	776	command-array
-command	show-text	archive/gor/Sources/gor/UI/MenuActions.swift	2140	command-array
-command	stop	archive/gor/Sources/gor/Modes/MusicModeController.swift	134	command-array
-command	stop	archive/gor/Sources/gor/Modes/MusicModeController.swift	153	command-array
-command	stop	archive/gor/Sources/gor/Player/PPController.swift	3977	command-array
-command	stop	archive/gor/Sources/gor/UI/MenuActions.swift	223	command-array
-command	sub-add	archive/gor/Sources/gor/Modes/MusicPanel.swift	161	command-array
-command	sub-add	archive/gor/Sources/gor/Player/PPController.swift	4036	command-array
-command	sub-add	archive/gor/Sources/gor/UI/MenuActions.swift	1029	command-array
-command	sub-add	archive/gor/Sources/gor/gor/DragDropHandler.swift	94	command-array
-command	subprocess	archive/gor/Resources/vendor/mpv/scripts/photon.lua	1337	native command map
-command	subprocess	archive/gor/Resources/vendor/mpv/scripts/photon.lua	1366	native command map
-command	subprocess	archive/gor/Resources/vendor/mpv/scripts/photon.lua	3132	native command map
-command	subprocess	archive/gor/Resources/vendor/mpv/scripts/photon.lua	3810	native command map
-command	subprocess	archive/gor/Resources/vendor/mpv/scripts/photon.lua	4664	native command map
-command	subprocess	archive/gor/Resources/vendor/mpv/scripts/photon.lua	4772	native command map
-command	subprocess	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5503	native command map
-command	subprocess	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5560	native command map
-command	subprocess	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5607	native command map
-command	subprocess	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua	2434	native command map
-command	vf	archive/gor/Resources/vendor/mpv/scripts/photon.lua	4426	lua-commandv
-command-dynamic	mp.command_native_async({	archive/gor/Resources/vendor/mpv/scripts/photon.lua	1365	dynamic/unresolved
-command-dynamic	mp.command_native_async({	archive/gor/Resources/vendor/mpv/scripts/photon.lua	3809	dynamic/unresolved
-command-dynamic	mp.command_native_async({	archive/gor/Resources/vendor/mpv/scripts/photon.lua	4663	dynamic/unresolved
-command-dynamic	mp.command_native_async({	archive/gor/Resources/vendor/mpv/scripts/photon.lua	4771	dynamic/unresolved
-command-dynamic	mp.command_native_async({	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5502	dynamic/unresolved
-command-dynamic	mp.command_native_async({	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5559	dynamic/unresolved
-command-dynamic	mp.command_native_async({	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5606	dynamic/unresolved
-property-get	audio-device	archive/gor/Sources/gor/Player/PPControllerMenuQueries.swift	31	mpv-native/unresolved
-property-get	audio-device-list	archive/gor/Sources/gor/Player/PPControllerMenuQueries.swift	32	mpv-native/unresolved
-property-get	auto-window-resize	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	174	string
-property-get	config-dir	archive/gor/Resources/vendor/mpv/scripts/photon.lua	744	string
-property-get	container-fps	archive/gor/Resources/vendor/mpv/scripts/photon.lua	4024	number
-property-get	container-fps	archive/gor/Sources/gor/Player/PPController.swift	1494	mpv-native/unresolved
-property-get	dheight	archive/gor/Sources/gor/Player/PPControllerMenuQueries.swift	72	mpv-native/unresolved
-property-get	duration	archive/gor/Resources/vendor/mpv/scripts/photon.lua	1464	number
-property-get	duration	archive/gor/Resources/vendor/mpv/scripts/photon.lua	3842	number
-property-get	duration	archive/gor/Resources/vendor/mpv/scripts/photon.lua	4870	number (source constant)
-property-get	duration	archive/gor/Sources/gor/Picture/CropDetector.swift	194	mpv-native/unresolved
-property-get	duration	archive/gor/Sources/gor/Picture/CropDetector.swift	559	mpv-native/unresolved
-property-get	duration	archive/gor/Sources/gor/Picture/CropDetector.swift	592	mpv-native/unresolved
-property-get	dwidth	archive/gor/Sources/gor/Player/PPControllerMenuQueries.swift	72	mpv-native/unresolved
-property-get	estimated-vf-fps	archive/gor/Resources/vendor/mpv/scripts/photon.lua	4025	number
-property-get	filename	archive/gor/Sources/gor/Player/PPController.swift	4249	mpv-native/unresolved
-property-get	fps	archive/gor/Resources/vendor/mpv/scripts/photon.lua	4026	number
-property-get	fullscreen	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	117	bool
-property-get	fullscreen	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	179	bool
-property-get	fullscreen	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	204	bool
-property-get	fullscreen	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	218	bool
-property-get	fullscreen	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	253	bool
-property-get	glsl-shader-opts	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua	2451	native
-property-get	glsl-shaders	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5709	native
-property-get	glsl-shaders	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua	2416	native
-property-get	glsl-shaders	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua	2442	native
-property-get	hwdec-current	archive/gor/Resources/vendor/mpv/scripts/photon.lua	4484	string
-property-get	hwdec-current	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5708	string
-property-get	keepaspect-window	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	102	string
-property-get	ontop	archive/gor/Sources/gor/Player/PPController.swift	3608	mpv-native/unresolved
-property-get	osd-dimensions	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	160	native
-property-get	path	archive/gor/Resources/vendor/mpv/scripts/photon.lua	1124	string
-property-get	path	archive/gor/Resources/vendor/mpv/scripts/photon.lua	1463	string
-property-get	path	archive/gor/Resources/vendor/mpv/scripts/photon.lua	3229	string
-property-get	path	archive/gor/Resources/vendor/mpv/scripts/photon.lua	3780	string
-property-get	path	archive/gor/Resources/vendor/mpv/scripts/photon.lua	4630	string
-property-get	path	archive/gor/Resources/vendor/mpv/scripts/photon.lua	4869	string (source constant)
-property-get	path	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5047	string
-property-get	path	archive/gor/Sources/gor/Picture/CropDetector.swift	374	mpv-native/unresolved
-property-get	path	archive/gor/Sources/gor/Picture/CropDetector.swift	406	mpv-native/unresolved
-property-get	path	archive/gor/Sources/gor/Player/PPController.swift	3613	mpv-native/unresolved
-property-get	path	archive/gor/Sources/gor/Player/PPController.swift	3615	mpv-native/unresolved
-property-get	path	archive/gor/Sources/gor/Player/PPController.swift	385	mpv-native/unresolved
-property-get	path	archive/gor/Sources/gor/Player/PPController.swift	3935	mpv-native/unresolved
-property-get	pause	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5707	native
-property-get	pause	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5717	native
-property-get	pause	archive/gor/Sources/gor/Picture/CropDetector.swift	1009	mpv-native/unresolved
-property-get	pause	archive/gor/Sources/gor/Picture/CropDetector.swift	372	mpv-native/unresolved
-property-get	pid	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5603	number
-property-get	playlist-count	archive/gor/Sources/gor/Player/PPController.swift	3704	mpv-native/unresolved
-property-get	screenshot-format	archive/gor/Sources/gor/Picture/CropDetector.swift	919	mpv-native/unresolved
-property-get	seeking	archive/gor/Sources/gor/Picture/CropDetector.swift	209	mpv-native/unresolved
-property-get	sub-pos	archive/gor/Sources/gor/Player/PPControllerMenuQueries.swift	19	mpv-native/unresolved
-property-get	time-pos	archive/gor/Resources/vendor/mpv/scripts/photon.lua	1120	number
-property-get	time-pos	archive/gor/Resources/vendor/mpv/scripts/photon.lua	1128	number
-property-get	time-pos	archive/gor/Resources/vendor/mpv/scripts/photon.lua	2767	number
-property-get	time-pos	archive/gor/Resources/vendor/mpv/scripts/photon.lua	3317	number
-property-get	time-pos	archive/gor/Resources/vendor/mpv/scripts/photon.lua	3841	number
-property-get	time-pos	archive/gor/Resources/vendor/mpv/scripts/photon.lua	4305	number
-property-get	time-pos	archive/gor/Resources/vendor/mpv/scripts/photon.lua	4631	number
-property-get	time-pos	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5090	number
-property-get	time-pos	archive/gor/Sources/gor/Picture/CropDetector.swift	376	mpv-native/unresolved
-property-get	track-list	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	73	native
-property-get	track-list	archive/gor/Sources/gor/Player/PPController.swift	3614	mpv-native/unresolved
-property-get	track-list	archive/gor/Sources/gor/Player/PPController.swift	3626	mpv-native/unresolved
-property-get	user-data/%@	archive/gor/Sources/gor/Player/PPController.swift	1682	mpv-native/unresolved
-property-get	user-data/adaptive-brightness-enabled	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5362	bool
-property-get	user-data/gor-transfer-source	archive/gor/Resources/vendor/mpv/scripts/photon.lua	1328	string
-property-get	user-data/gor/fit	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	69	native
-property-get	user-data/gor/media-transition	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	116	native
-property-get	user-data/gor/media-transition	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	142	native
-property-get	user-data/gor/media-transition	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	235	native
-property-get	user-data/gor/pip-window-owned	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	238	native
-property-get	user-data/gor/stereo-window-owned	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	239	native
-property-get	user-data/gor/window-transition	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	219	native
-property-get	user-data/gor/window-transition	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	237	native
-property-get	user-data/vr180-look/enabled	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	358	native
-property-get	user-data/vr180-look/film-frame	archive/gor/Sources/gor/Player/PPController.swift	403	mpv-native/unresolved
-property-get	user-data/vr180-look/physical-gap-frac	archive/gor/Sources/gor/Player/PPController.swift	767	mpv-native/unresolved
-property-get	vf	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	250	native
-property-get	vf	archive/gor/Resources/vendor/mpv/scripts/photon.lua	4419	native
-property-get	vf	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5710	native
-property-get	video-aspect-override	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua	2390	string
-property-get	video-codec	archive/gor/Resources/vendor/mpv/scripts/photon.lua	3140	string
-property-get	video-codec	archive/gor/Resources/vendor/mpv/scripts/photon.lua	3207	string
-property-get	video-crop	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	247	string
-property-get	video-crop	archive/gor/Sources/gor/Player/PPControllerMenuQueries.swift	72	mpv-native/unresolved
-property-get	video-dec-params	archive/gor/Resources/vendor/mpv/scripts/photon.lua	3136	native
-property-get	video-dec-params	archive/gor/Resources/vendor/mpv/scripts/photon.lua	3206	native
-property-get	video-format	archive/gor/Resources/vendor/mpv/scripts/photon.lua	3208	string
-property-get	video-out-params	archive/gor/Resources/vendor/mpv/scripts/photon.lua	3973	native
-property-get	video-out-params	archive/gor/Resources/vendor/mpv/scripts/photon.lua	4166	native
-property-get	video-out-params	archive/gor/Resources/vendor/mpv/scripts/photon.lua	4180	native
-property-get	video-params	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	208	native
-property-get	video-params	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	240	native
-property-get	video-params	archive/gor/Resources/vendor/mpv/scripts/photon.lua	4816	native
-property-get	video-params/h	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5703	string
-property-get	video-params/w	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5702	string
-property-get	video-zoom	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	450	number
-property-get	vo-passes	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5637	native
-property-get-dynamic	PROP_DURATION	archive/gor/Resources/vendor/mpv/scripts/photon.lua	4870	number
-property-get-dynamic	PROP_PATH	archive/gor/Resources/vendor/mpv/scripts/photon.lua	4869	string
-property-get-dynamic	\(key)	archive/gor/Sources/gor/Player/PPController.swift	1862	mpv-native/unresolved
-property-get-dynamic	\(name)	archive/gor/Sources/gor/Engine/MPVCommand.swift	673	mpv-native/unresolved
-property-get-dynamic	\(property)	archive/gor/Sources/gor/App/AppDelegate.swift	2548	mpv-native/unresolved
-property-get-dynamic	name	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5658	native
-property-get-dynamic	name	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5704	string
-property-get-dynamic	p	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	297	number
-property-get-dynamic	p	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	319	number
-property-get-dynamic	p	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	400	number
-property-get-dynamic	p	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	428	number
-property-mutate	audio	archive/gor/Sources/gor/UI/MenuActions.swift	473	dynamic/unresolved
-property-mutate	audio	archive/gor/Sources/gor/UI/MenuActions.swift	474	string
-property-mutate	brightness	archive/gor/Sources/gor/UI/MenuActions.swift	445	number
-property-mutate	brightness	archive/gor/Sources/gor/UI/MenuActions.swift	446	number
-property-mutate	chapter	archive/gor/Sources/gor/UI/MenuActions.swift	242	string
-property-mutate	chapter	archive/gor/Sources/gor/UI/MenuActions.swift	243	string
-property-mutate	contrast	archive/gor/Sources/gor/UI/MenuActions.swift	443	number
-property-mutate	contrast	archive/gor/Sources/gor/UI/MenuActions.swift	444	number
-property-mutate	deband	archive/gor/Sources/gor/UI/MenuActions.swift	440	dynamic/unresolved
-property-mutate	deinterlace	archive/gor/Sources/gor/UI/MenuActions.swift	441	dynamic/unresolved
-property-mutate	fullscreen	archive/gor/Sources/gor/Media/FileBrowser.swift	1195	dynamic/unresolved
-property-mutate	fullscreen	archive/gor/Sources/gor/Player/PlayerViewStub.swift	38	dynamic/unresolved
-property-mutate	fullscreen	archive/gor/Sources/gor/UI/MenuActions.swift	258	dynamic/unresolved
-property-mutate	gamma	archive/gor/Sources/gor/UI/MenuActions.swift	447	number
-property-mutate	gamma	archive/gor/Sources/gor/UI/MenuActions.swift	448	number
-property-mutate	hwdec	archive/gor/Sources/gor/UI/MenuActions.swift	442	string
-property-mutate	loop-file	archive/gor/Sources/gor/UI/MenuActions.swift	251	string
-property-mutate	mute	archive/gor/Sources/gor/UI/MenuActions.swift	472	dynamic/unresolved
-property-mutate	ontop	archive/gor/Sources/gor/UI/MenuActions.swift	259	dynamic/unresolved
-property-mutate	panscan	archive/gor/Sources/gor/UI/MenuActions.swift	285	number
-property-mutate	panscan	archive/gor/Sources/gor/UI/MenuActions.swift	286	number
-property-mutate	pause	archive/gor/Sources/gor/Player/PPController.swift	3851	dynamic/unresolved
-property-mutate	pause	archive/gor/Sources/gor/UI/MenuActions.swift	236	dynamic/unresolved
-property-mutate	pause	archive/gor/Sources/gor/gor/InputController.swift	381	dynamic/unresolved
-property-mutate	saturation	archive/gor/Sources/gor/UI/MenuActions.swift	449	number
-property-mutate	saturation	archive/gor/Sources/gor/UI/MenuActions.swift	450	number
-property-mutate	speed	archive/gor/Sources/gor/UI/MenuActions.swift	246	number
-property-mutate	speed	archive/gor/Sources/gor/UI/MenuActions.swift	247	number
-property-mutate	speed	archive/gor/Sources/gor/UI/MenuActions.swift	248	number
-property-mutate	sub	archive/gor/Sources/gor/Player/PPController.swift	4031	dynamic/unresolved
-property-mutate	sub	archive/gor/Sources/gor/UI/MenuActions.swift	482	dynamic/unresolved
-property-mutate	sub	archive/gor/Sources/gor/UI/MenuActions.swift	483	string
-property-mutate	sub-visibility	archive/gor/Sources/gor/UI/MenuActions.swift	481	dynamic/unresolved
-property-mutate	video-rotate	archive/gor/Sources/gor/UI/MenuActions.swift	295	string
-property-mutate	video-rotate	archive/gor/Sources/gor/UI/MenuActions.swift	296	string
-property-mutate	volume	archive/gor/Sources/gor/UI/MenuActions.swift	1927	number
-property-mutate	volume	archive/gor/Sources/gor/UI/MenuActions.swift	1932	number
-property-mutate	volume	archive/gor/Sources/gor/UI/MenuActions.swift	470	number
-property-mutate	volume	archive/gor/Sources/gor/UI/MenuActions.swift	471	number
-property-observe	fullscreen	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	268	bool
-property-observe	pause	archive/gor/Resources/vendor/mpv/scripts/photon.lua	4883	bool
-property-observe	time-pos	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5079	number
-property-observe	user-data/gor/media-transition	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	510	native
-property-observe	user-data/gor/window-transition	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	271	native
-property-observe	video-out-params	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	276	native
-property-observe	video-out-params	archive/gor/Resources/vendor/mpv/scripts/photon.lua	3974	native
-property-observe	video-params	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	275	native
-property-observe	video-params/gamma	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5116	string
-property-observe	video-rotate	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	274	native
-property-observe	video-zoom	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	467	number
-property-observe-dynamic	\(name)	archive/gor/Sources/gor/Engine/MPVCommand.swift	680	mpv-native/unresolved
-property-set	audio-buffer	archive/gor/Sources/gor/App/AppDelegate.swift	3840	string
-property-set	audio-buffer	archive/gor/Sources/gor/App/AppDelegate.swift	3872	string
-property-set	audio-channels	archive/gor/Sources/gor/UI/MenuActions.swift	1957	dynamic/unresolved
-property-set	audio-device	archive/gor/Sources/gor/UI/MenuActions.swift	1946	dynamic/unresolved
-property-set	auto-window-resize	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	175	string
-property-set	auto-window-resize	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	189	string
-property-set	brightness	archive/gor/Sources/gor/App/AppDelegate.swift	3514	dynamic/unresolved
-property-set	brightness	archive/gor/Sources/gor/UI/MenuActions.swift	455	number
-property-set	cache	archive/gor/Sources/gor/App/AppDelegate.swift	3861	string
-property-set	cache	archive/gor/Sources/gor/Media/TorrentManager.swift	499	string
-property-set	cache	archive/gor/Sources/gor/UI/MenuActions.swift	1289	string
-property-set	cache-on-disk	archive/gor/Sources/gor/App/AppDelegate.swift	3866	string
-property-set	cache-on-disk	archive/gor/Sources/gor/UI/MenuActions.swift	1293	string
-property-set	cache-pause	archive/gor/Sources/gor/App/AppDelegate.swift	3838	string
-property-set	cache-pause	archive/gor/Sources/gor/App/AppDelegate.swift	3864	string
-property-set	cache-pause	archive/gor/Sources/gor/Media/TorrentManager.swift	508	string
-property-set	cache-pause-initial	archive/gor/Sources/gor/App/AppDelegate.swift	3837	string
-property-set	cache-pause-initial	archive/gor/Sources/gor/App/AppDelegate.swift	3863	string
-property-set	cache-pause-initial	archive/gor/Sources/gor/Media/TorrentManager.swift	501	string
-property-set	cache-pause-initial	archive/gor/Sources/gor/UI/MenuActions.swift	1291	string
-property-set	cache-pause-wait	archive/gor/Sources/gor/App/AppDelegate.swift	3865	string
-property-set	cache-pause-wait	archive/gor/Sources/gor/UI/MenuActions.swift	1292	string
-property-set	cache-secs	archive/gor/Sources/gor/App/AppDelegate.swift	3839	string
-property-set	cache-secs	archive/gor/Sources/gor/App/AppDelegate.swift	3862	string
-property-set	cache-secs	archive/gor/Sources/gor/Media/TorrentManager.swift	500	string
-property-set	cache-secs	archive/gor/Sources/gor/UI/MenuActions.swift	1290	string
-property-set	cache-secs	archive/gor/Sources/gor/UI/MenuActions.swift	1301	string
-property-set	contrast	archive/gor/Sources/gor/UI/MenuActions.swift	454	number
-property-set	demuxer-max-back-bytes	archive/gor/Sources/gor/App/AppDelegate.swift	3835	string
-property-set	demuxer-max-back-bytes	archive/gor/Sources/gor/App/AppDelegate.swift	3869	string
-property-set	demuxer-max-back-bytes	archive/gor/Sources/gor/UI/MenuActions.swift	1295	string
-property-set	demuxer-max-bytes	archive/gor/Sources/gor/App/AppDelegate.swift	3834	string
-property-set	demuxer-max-bytes	archive/gor/Sources/gor/App/AppDelegate.swift	3868	string
-property-set	demuxer-max-bytes	archive/gor/Sources/gor/Media/TorrentManager.swift	503	string
-property-set	demuxer-max-bytes	archive/gor/Sources/gor/UI/MenuActions.swift	1294	string
-property-set	demuxer-max-bytes	archive/gor/Sources/gor/UI/MenuActions.swift	1302	string
-property-set	demuxer-readahead-secs	archive/gor/Sources/gor/App/AppDelegate.swift	3833	string
-property-set	demuxer-readahead-secs	archive/gor/Sources/gor/App/AppDelegate.swift	3867	string
-property-set	demuxer-readahead-secs	archive/gor/Sources/gor/Media/TorrentManager.swift	502	string
-property-set	demuxer-readahead-secs	archive/gor/Sources/gor/UI/MenuActions.swift	1296	string
-property-set	demuxer-readahead-secs	archive/gor/Sources/gor/UI/MenuActions.swift	1303	string
-property-set	demuxer-seekable-cache	archive/gor/Sources/gor/App/AppDelegate.swift	3870	string
-property-set	demuxer-seekable-cache	archive/gor/Sources/gor/UI/MenuActions.swift	1297	string
-property-set	force-media-title	archive/gor/Sources/gor/Player/PPController.swift	3844	string
-property-set	fullscreen	archive/gor/Sources/gor/App/AppDelegate.swift	2567	bool
-property-set	gamma	archive/gor/Resources/vendor/mpv/scripts/photon.lua	4372	number
-property-set	gamma	archive/gor/Resources/vendor/mpv/scripts/photon.lua	4519	number
-property-set	gamma	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5064	number
-property-set	gamma	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5167	number
-property-set	gamma	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5309	number
-property-set	gamma	archive/gor/Sources/gor/UI/MenuActions.swift	456	number
-property-set	geometry	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	112	string
-property-set	geometry	archive/gor/Sources/gor/Media/FileBrowser.swift	1004	dynamic/unresolved
-property-set	geometry	archive/gor/Sources/gor/Modes/MusicModeController.swift	137	string
-property-set	geometry	archive/gor/Sources/gor/Modes/MusicModeController.swift	155	dynamic/unresolved
-property-set	geometry	archive/gor/Sources/gor/Player/PPController.swift	2519	dynamic/unresolved
-property-set	geometry	archive/gor/Sources/gor/Player/PPController.swift	3671	dynamic/unresolved
-property-set	geometry	archive/gor/Sources/gor/Player/PPController.swift	905	dynamic/unresolved
-property-set	hls-bitrate	archive/gor/Sources/gor/App/AppDelegate.swift	3842	string
-property-set	hls-bitrate	archive/gor/Sources/gor/App/AppDelegate.swift	3875	string
-property-set	http-header-fields	archive/gor/Sources/gor/UI/MenuActions.swift	1263	string
-property-set	http-header-fields	archive/gor/Sources/gor/UI/MenuActions.swift	1267	dynamic/unresolved
-property-set	hwdec	archive/gor/Sources/gor/App/AppDelegate.swift	3841	string
-property-set	hwdec	archive/gor/Sources/gor/App/AppDelegate.swift	3873	string
-property-set	hwdec	archive/gor/Sources/gor/Media/TorrentManager.swift	507	string
-property-set	hwdec	archive/gor/Sources/gor/Media/TorrentManager.swift	676	string
-property-set	keepaspect	archive/gor/Sources/gor/Modes/MusicModeController.swift	138	string
-property-set	keepaspect	archive/gor/Sources/gor/Modes/MusicModeController.swift	156	string
-property-set	keepaspect-window	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	104	string
-property-set	keepaspect-window	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	105	string
-property-set	network-timeout	archive/gor/Sources/gor/App/AppDelegate.swift	3843	string
-property-set	network-timeout	archive/gor/Sources/gor/App/AppDelegate.swift	3876	string
-property-set	network-timeout	archive/gor/Sources/gor/UI/MenuActions.swift	1284	string
-property-set	network-timeout	archive/gor/Sources/gor/UI/MenuActions.swift	1299	string
-property-set	ontop	archive/gor/Sources/gor/App/AppDelegate.swift	2998	bool
-property-set	ontop	archive/gor/Sources/gor/App/AppDelegate.swift	3011	bool
-property-set	panscan	archive/gor/Sources/gor/UI/MenuActions.swift	275	number
-property-set	pause	archive/gor/Sources/gor/App/AppDelegate.swift	1765	bool
-property-set	pause	archive/gor/Sources/gor/App/AppDelegate.swift	1799	string
-property-set	pause	archive/gor/Sources/gor/App/AppDelegate.swift	1804	string
-property-set	pause	archive/gor/Sources/gor/App/AppDelegate.swift	3844	string
-property-set	pause	archive/gor/Sources/gor/Player/PPController.swift	2350	bool
-property-set	pause	archive/gor/Sources/gor/UI/MenuActions.swift	1377	string
-property-set	playlist-pos	archive/gor/Sources/gor/Player/PPController.swift	3711	dynamic/unresolved
-property-set	prefetch-playlist	archive/gor/Sources/gor/App/AppDelegate.swift	3836	string
-property-set	prefetch-playlist	archive/gor/Sources/gor/App/AppDelegate.swift	3871	string
-property-set	prefetch-playlist	archive/gor/Sources/gor/UI/MenuActions.swift	1298	string
-property-set	saturation	archive/gor/Sources/gor/App/AppDelegate.swift	3486	dynamic/unresolved
-property-set	saturation	archive/gor/Sources/gor/UI/MenuActions.swift	457	number
-property-set	secondary-sub-visibility	archive/gor/Sources/gor/Player/PPController.swift	2291	bool
-property-set	secondary-sub-visibility	archive/gor/Sources/gor/UI/MenuActions.swift	1606	bool
-property-set	sid	archive/gor/Sources/gor/Player/PPController.swift	2103	string
-property-set	speed	archive/gor/Sources/gor/UI/MenuActions.swift	250	number
-property-set	stream-buffer-size	archive/gor/Sources/gor/App/AppDelegate.swift	3877	string
-property-set	sub-pos	archive/gor/Sources/gor/Player/PPController.swift	1097	dynamic/unresolved
-property-set	sub-pos	archive/gor/Sources/gor/Player/PPControllerMenuQueries.swift	19	dynamic/unresolved
-property-set	sub-scale	archive/gor/Sources/gor/Player/PPController.swift	1092	dynamic/unresolved
-property-set	sub-visibility	archive/gor/Sources/gor/Player/PPController.swift	2290	bool
-property-set	sub-visibility	archive/gor/Sources/gor/UI/MenuActions.swift	1605	bool
-property-set	target-peak	archive/gor/Resources/vendor/mpv/scripts/photon.lua	4241	string
-property-set	target-peak	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5305	string
-property-set	user-agent	archive/gor/Sources/gor/UI/MenuActions.swift	1261	string
-property-set	user-data/adaptive-brightness-active	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5368	native
-property-set	user-data/adaptive-brightness-ambient-face	archive/gor/Sources/gor/Player/PPController.swift	1384	dynamic/unresolved
-property-set	user-data/adaptive-brightness-ambient-level	archive/gor/Sources/gor/Player/PPController.swift	1382	dynamic/unresolved
-property-set	user-data/adaptive-brightness-ambient-lux	archive/gor/Sources/gor/Player/PPController.swift	1386	dynamic/unresolved
-property-set	user-data/adaptive-brightness-ambient-room	archive/gor/Sources/gor/Player/PPController.swift	1385	dynamic/unresolved
-property-set	user-data/adaptive-brightness-ambient-source	archive/gor/Sources/gor/Player/PPController.swift	1383	dynamic/unresolved
-property-set	user-data/adaptive-brightness-ambient-window-open	archive/gor/Sources/gor/Player/PPController.swift	1391	dynamic/unresolved
-property-set	user-data/adaptive-brightness-backlight	archive/gor/Sources/gor/Player/PPController.swift	1379	dynamic/unresolved
-property-set	user-data/adaptive-brightness-enabled	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5364	native
-property-set	user-data/adaptive-brightness-inertia-mode	archive/gor/Sources/gor/Player/PPController.swift	1380	dynamic/unresolved
-property-set	user-data/adaptive-brightness-is-cut	archive/gor/Sources/gor/Player/PPController.swift	1381	dynamic/unresolved
-property-set	user-data/gor/fit	archive/gor/Sources/gor/Player/PPController.swift	3690	dynamic/unresolved
-property-set	user-data/gor/fit	archive/gor/Sources/gor/Player/PPController.swift	3801	dynamic/unresolved
-property-set	user-data/gor/media-transition	archive/gor/Sources/gor/Player/PPController.swift	965	bool
-property-set	user-data/gor/media-transition	archive/gor/Sources/gor/Player/PPController.swift	973	bool
-property-set	user-data/gor/pip-window-owned	archive/gor/Sources/gor/App/AppDelegate.swift	3010	bool
-property-set	user-data/gor/pip-window-owned	archive/gor/Sources/gor/App/AppDelegate.swift	3014	dynamic/unresolved
-property-set	user-data/gor/pip-window-owned	archive/gor/Sources/gor/App/AppDelegate.swift	97	dynamic/unresolved
-property-set	user-data/gor/stereo-window-owned	archive/gor/Sources/gor/Player/PPController.swift	983	bool
-property-set	user-data/gor/stereo-window-owned	archive/gor/Sources/gor/Player/PPController.swift	994	dynamic/unresolved
-property-set	user-data/gor/window-transition	archive/gor/Sources/gor/App/AppDelegate.swift	2177	bool
-property-set	user-data/gor/window-transition	archive/gor/Sources/gor/App/AppDelegate.swift	2371	bool
-property-set	user-data/gor/window-transition	archive/gor/Sources/gor/App/AppDelegate.swift	2400	bool
-property-set	user-data/vr180-look/installed-shader	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua	2466	native
-property-set	vd-lavc-skiploopfilter	archive/gor/Sources/gor/App/AppDelegate.swift	3874	string
-property-set	vd-lavc-skiploopfilter	archive/gor/Sources/gor/Media/TorrentManager.swift	509	string
-property-set	vid	archive/gor/Sources/gor/Modes/MusicModeController.swift	135	string
-property-set	vid	archive/gor/Sources/gor/Modes/MusicModeController.swift	154	string
-property-set	video-aspect-override	archive/gor/Sources/gor/Player/PPController.swift	147	string
-property-set	video-aspect-override	archive/gor/Sources/gor/Player/PPController.swift	203	string
-property-set	video-aspect-override	archive/gor/Sources/gor/Player/PPController.swift	2446	string
-property-set	video-aspect-override	archive/gor/Sources/gor/UI/MenuActions.swift	331	dynamic/unresolved
-property-set	video-crop	archive/gor/Sources/gor/Player/PPController.swift	2575	string
-property-set	video-crop	archive/gor/Sources/gor/Player/PPController.swift	2580	dynamic/unresolved
-property-set	video-crop	archive/gor/Sources/gor/Player/PPController.swift	2584	string
-property-set	video-pan-x	archive/gor/Sources/gor/UI/MenuActions.swift	273	number
-property-set	video-pan-y	archive/gor/Sources/gor/UI/MenuActions.swift	274	number
-property-set	video-rotate	archive/gor/Sources/gor/UI/MenuActions.swift	297	number
-property-set	video-zoom	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	445	number
-property-set	video-zoom	archive/gor/Sources/gor/UI/MenuActions.swift	272	number
-property-set	volume	archive/gor/Sources/gor/App/AppDelegate.swift	3499	dynamic/unresolved
-property-set	volume	archive/gor/Sources/gor/Player/PPController.swift	3989	dynamic/unresolved
-property-set	volume	archive/gor/Sources/gor/UI/MenuActions.swift	1937	number
-property-set	volume-max	archive/gor/Sources/gor/UI/MenuActions.swift	1926	number
-property-set	volume-max	archive/gor/Sources/gor/UI/MenuActions.swift	1938	number
-property-set	window-minimized	archive/gor/Sources/gor/App/AppDelegate.swift	2583	bool
-property-set-dynamic	p	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	333	number
-property-set-dynamic	p	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	410	number
+side	kind	name	file	line	value_type
+shipped	command	ab-loop	archive/gor/Sources/gor/UI/MenuActions.swift	252	command-array
+shipped	command	add	archive/gor/Sources/gor/Player/PPController.swift	3526	command-array
+shipped	command	add	archive/gor/Sources/gor/UI/MenuActions.swift	1927	command-array
+shipped	command	add	archive/gor/Sources/gor/UI/MenuActions.swift	1932	command-array
+shipped	command	add	archive/gor/Sources/gor/UI/MenuActions.swift	242	command-array
+shipped	command	add	archive/gor/Sources/gor/UI/MenuActions.swift	243	command-array
+shipped	command	add	archive/gor/Sources/gor/UI/MenuActions.swift	285	command-array
+shipped	command	add	archive/gor/Sources/gor/UI/MenuActions.swift	286	command-array
+shipped	command	add	archive/gor/Sources/gor/UI/MenuActions.swift	443	command-array
+shipped	command	add	archive/gor/Sources/gor/UI/MenuActions.swift	444	command-array
+shipped	command	add	archive/gor/Sources/gor/UI/MenuActions.swift	445	command-array
+shipped	command	add	archive/gor/Sources/gor/UI/MenuActions.swift	470	command-array
+shipped	command	add	archive/gor/Sources/gor/UI/MenuActions.swift	471	command-array
+shipped	command	af	archive/gor/Sources/gor/UI/MenuActions.swift	1964	command-array
+shipped	command	af	archive/gor/Sources/gor/UI/MenuActions.swift	1969	command-array
+shipped	command	af	archive/gor/Sources/gor/UI/MenuActions.swift	1977	command-array
+shipped	command	af	archive/gor/Sources/gor/UI/MenuActions.swift	1979	command-array
+shipped	command	audio-reload	archive/gor/Sources/gor/App/AppDelegate.swift	1615	command-array
+shipped	command	audio-reload	archive/gor/Sources/gor/App/AppDelegate.swift	1800	command-array
+shipped	command	cycle	archive/gor/Sources/gor/Media/FileBrowser.swift	1195	command-array
+shipped	command	cycle	archive/gor/Sources/gor/Player/PPController.swift	3851	command-array
+shipped	command	cycle	archive/gor/Sources/gor/Player/PPController.swift	4031	command-array
+shipped	command	cycle	archive/gor/Sources/gor/Player/PlayerViewStub.swift	38	command-array
+shipped	command	cycle	archive/gor/Sources/gor/UI/MenuActions.swift	236	command-array
+shipped	command	cycle	archive/gor/Sources/gor/UI/MenuActions.swift	258	command-array
+shipped	command	cycle	archive/gor/Sources/gor/UI/MenuActions.swift	259	command-array
+shipped	command	cycle	archive/gor/Sources/gor/UI/MenuActions.swift	440	command-array
+shipped	command	cycle	archive/gor/Sources/gor/UI/MenuActions.swift	441	command-array
+shipped	command	cycle	archive/gor/Sources/gor/UI/MenuActions.swift	472	command-array
+shipped	command	cycle	archive/gor/Sources/gor/UI/MenuActions.swift	473	command-array
+shipped	command	cycle	archive/gor/Sources/gor/UI/MenuActions.swift	474	command-array
+shipped	command	cycle	archive/gor/Sources/gor/UI/MenuActions.swift	481	command-array
+shipped	command	cycle	archive/gor/Sources/gor/UI/MenuActions.swift	482	command-array
+shipped	command	cycle	archive/gor/Sources/gor/UI/MenuActions.swift	483	command-array
+shipped	command	cycle	archive/gor/Sources/gor/gor/InputController.swift	381	command-array
+shipped	command	cycle-values	archive/gor/Sources/gor/UI/MenuActions.swift	251	command-array
+shipped	command	cycle-values	archive/gor/Sources/gor/UI/MenuActions.swift	295	command-array
+shipped	command	cycle-values	archive/gor/Sources/gor/UI/MenuActions.swift	296	command-array
+shipped	command	cycle-values	archive/gor/Sources/gor/UI/MenuActions.swift	442	command-array
+shipped	command	expand-path	archive/gor/Resources/vendor/mpv/scripts/photon.lua	1109	lua-command_native
+shipped	command	expand-path	archive/gor/Resources/vendor/mpv/scripts/photon.lua	1113	lua-command_native
+shipped	command	expand-path	archive/gor/Resources/vendor/mpv/scripts/photon.lua	3130	lua-command_native
+shipped	command	expand-path	archive/gor/Resources/vendor/mpv/scripts/photon.lua	3172	lua-command_native
+shipped	command	frame-back-step	archive/gor/Sources/gor/UI/MenuActions.swift	245	command-array
+shipped	command	frame-step	archive/gor/Sources/gor/UI/MenuActions.swift	244	command-array
+shipped	command	get_property	archive/gor/Sources/gor/App/AppDelegate.swift	2548	command-array
+shipped	command	get_property	archive/gor/Sources/gor/Engine/MPVCommand.swift	174	command-array
+shipped	command	get_property	archive/gor/Sources/gor/Engine/MPVCommand.swift	673	command-array
+shipped	command	get_property	archive/gor/Sources/gor/Picture/CropDetector.swift	1009	command-array
+shipped	command	get_property	archive/gor/Sources/gor/Picture/CropDetector.swift	194	command-array
+shipped	command	get_property	archive/gor/Sources/gor/Picture/CropDetector.swift	209	command-array
+shipped	command	get_property	archive/gor/Sources/gor/Picture/CropDetector.swift	372	command-array
+shipped	command	get_property	archive/gor/Sources/gor/Picture/CropDetector.swift	374	command-array
+shipped	command	get_property	archive/gor/Sources/gor/Picture/CropDetector.swift	376	command-array
+shipped	command	get_property	archive/gor/Sources/gor/Picture/CropDetector.swift	406	command-array
+shipped	command	get_property	archive/gor/Sources/gor/Picture/CropDetector.swift	559	command-array
+shipped	command	get_property	archive/gor/Sources/gor/Picture/CropDetector.swift	592	command-array
+shipped	command	get_property	archive/gor/Sources/gor/Picture/CropDetector.swift	919	command-array
+shipped	command	get_property	archive/gor/Sources/gor/Player/PPController.swift	1494	command-array
+shipped	command	get_property	archive/gor/Sources/gor/Player/PPController.swift	1682	command-array
+shipped	command	get_property	archive/gor/Sources/gor/Player/PPController.swift	1862	command-array
+shipped	command	get_property	archive/gor/Sources/gor/Player/PPController.swift	3527	command-array
+shipped	command	get_property	archive/gor/Sources/gor/Player/PPController.swift	3608	command-array
+shipped	command	get_property	archive/gor/Sources/gor/Player/PPController.swift	3613	command-array
+shipped	command	get_property	archive/gor/Sources/gor/Player/PPController.swift	3614	command-array
+shipped	command	get_property	archive/gor/Sources/gor/Player/PPController.swift	3615	command-array
+shipped	command	get_property	archive/gor/Sources/gor/Player/PPController.swift	3626	command-array
+shipped	command	get_property	archive/gor/Sources/gor/Player/PPController.swift	3704	command-array
+shipped	command	get_property	archive/gor/Sources/gor/Player/PPController.swift	385	command-array
+shipped	command	get_property	archive/gor/Sources/gor/Player/PPController.swift	3935	command-array
+shipped	command	get_property	archive/gor/Sources/gor/Player/PPController.swift	403	command-array
+shipped	command	get_property	archive/gor/Sources/gor/Player/PPController.swift	4249	command-array
+shipped	command	get_property	archive/gor/Sources/gor/Player/PPController.swift	4282	command-array
+shipped	command	get_property	archive/gor/Sources/gor/Player/PPController.swift	767	command-array
+shipped	command	get_property	archive/gor/Sources/gor/Player/PPControllerMenuQueries.swift	19	command-array
+shipped	command	get_property	archive/gor/Sources/gor/Player/PPControllerMenuQueries.swift	31	command-array
+shipped	command	get_property	archive/gor/Sources/gor/Player/PPControllerMenuQueries.swift	32	command-array
+shipped	command	get_property	archive/gor/Sources/gor/Player/PPControllerMenuQueries.swift	72	command-array
+shipped	command	get_property	archive/gor/Sources/gor/Stereo/Source.swift	1678	command-array
+shipped	command	keybind	archive/gor/Sources/gor/App/AppDelegate.swift	1576	command-array
+shipped	command	keypress	archive/gor/Sources/gor/UI/MenuActions.swift	501	command-array
+shipped	command	keypress	archive/gor/Sources/gor/gor/InputController.swift	117	command-array
+shipped	command	keypress	archive/gor/Sources/gor/gor/InputController.swift	389	command-array
+shipped	command	loadfile	archive/gor/Sources/gor/Modes/IPTVModeController.swift	130	command-array
+shipped	command	loadfile	archive/gor/Sources/gor/Modes/IPTVModeController.swift	146	command-array
+shipped	command	loadfile	archive/gor/Sources/gor/Modes/MusicPanel.swift	168	command-array
+shipped	command	loadfile	archive/gor/Sources/gor/Player/PPController.swift	3845	command-array
+shipped	command	loadfile	archive/gor/Sources/gor/UI/MenuActions.swift	922	command-array
+shipped	command	loadfile	archive/gor/Sources/gor/gor/DragDropHandler.swift	113	command-array
+shipped	command	multiply	archive/gor/Sources/gor/UI/MenuActions.swift	246	command-array
+shipped	command	multiply	archive/gor/Sources/gor/UI/MenuActions.swift	247	command-array
+shipped	command	multiply	archive/gor/Sources/gor/UI/MenuActions.swift	248	command-array
+shipped	command	observe_property	archive/gor/Sources/gor/Engine/MPVCommand.swift	680	command-array
+shipped	command	playlist-next	archive/gor/Sources/gor/UI/MenuActions.swift	253	command-array
+shipped	command	playlist-play-index	archive/gor/Sources/gor/UI/MenuActions.swift	222	command-array
+shipped	command	playlist-prev	archive/gor/Sources/gor/UI/MenuActions.swift	254	command-array
+shipped	command	quit	archive/gor/Sources/gor/Engine/MPVCommand.swift	220	command-array
+shipped	command	quit-watch-later	archive/gor/Sources/gor/UI/MenuActions.swift	224	command-array
+shipped	command	screenshot	archive/gor/Sources/gor/UI/MenuActions.swift	437	command-array
+shipped	command	screenshot	archive/gor/Sources/gor/UI/MenuActions.swift	438	command-array
+shipped	command	screenshot	archive/gor/Sources/gor/UI/MenuActions.swift	439	command-array
+shipped	command	screenshot-to-file	archive/gor/Sources/gor/Engine/MPVCommand.swift	144	command-array
+shipped	command	screenshot-to-file	archive/gor/Sources/gor/Picture/CropDetector.swift	388	command-array
+shipped	command	screenshot-to-file	archive/gor/Sources/gor/Picture/CropDetector.swift	793	command-array
+shipped	command	screenshot-to-file	archive/gor/Sources/gor/Picture/CropDetector.swift	942	command-array
+shipped	command	screenshot-to-file	archive/gor/Sources/gor/Stereo/Control.swift	914	command-array
+shipped	command	script-binding	archive/gor/Sources/gor/UI/MenuActions.swift	508	command-array
+shipped	command	script-binding	archive/gor/Sources/gor/UI/MenuActions.swift	532	command-array
+shipped	command	script-binding	archive/gor/Sources/gor/UI/MenuActions.swift	533	command-array
+shipped	command	script-binding	archive/gor/Sources/gor/UI/MenuActions.swift	534	command-array
+shipped	command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua	1274	lua-commandv
+shipped	command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua	1282	lua-commandv
+shipped	command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua	1453	lua-commandv
+shipped	command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua	3199	lua-commandv
+shipped	command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua	3233	lua-commandv
+shipped	command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua	3239	lua-commandv
+shipped	command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua	3293	lua-commandv
+shipped	command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua	3384	lua-commandv
+shipped	command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua	3985	lua-commandv
+shipped	command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua	4054	lua-commandv
+shipped	command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua	4959	lua-commandv
+shipped	command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5017	lua-commandv
+shipped	command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5021	lua-commandv
+shipped	command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5024	lua-commandv
+shipped	command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5300	lua-commandv
+shipped	command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5301	lua-commandv
+shipped	command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5319	lua-commandv
+shipped	command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5320	lua-commandv
+shipped	command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5455	lua-commandv
+shipped	command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5475	lua-commandv
+shipped	command	script-message	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5476	lua-commandv
+shipped	command	script-message-to	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	359	lua-commandv
+shipped	command	script-message-to	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5355	lua-commandv
+shipped	command	script-message-to	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5375	lua-commandv
+shipped	command	script-message-to	archive/gor/Sources/gor/App/AppDelegate.swift	3860	command-array
+shipped	command	script-message-to	archive/gor/Sources/gor/Engine/MPVCommand.swift	134	command-array
+shipped	command	script-message-to	archive/gor/Sources/gor/Engine/MPVCommand.swift	135	command-array
+shipped	command	script-message-to	archive/gor/Sources/gor/Engine/MPVCommand.swift	140	command-array
+shipped	command	script-message-to	archive/gor/Sources/gor/Media/TorrentManager.swift	492	command-array
+shipped	command	script-message-to	archive/gor/Sources/gor/Media/TorrentManager.swift	675	command-array
+shipped	command	script-message-to	archive/gor/Sources/gor/Modes/IPTVModeController.swift	128	command-array
+shipped	command	script-message-to	archive/gor/Sources/gor/Modes/IPTVModeController.swift	129	command-array
+shipped	command	script-message-to	archive/gor/Sources/gor/Modes/IPTVModeController.swift	144	command-array
+shipped	command	script-message-to	archive/gor/Sources/gor/Modes/IPTVModeController.swift	145	command-array
+shipped	command	script-message-to	archive/gor/Sources/gor/Player/PPController.swift	1024	command-array
+shipped	command	script-message-to	archive/gor/Sources/gor/Player/PPController.swift	1025	command-array
+shipped	command	script-message-to	archive/gor/Sources/gor/Player/PPController.swift	1087	command-array
+shipped	command	script-message-to	archive/gor/Sources/gor/Player/PPController.swift	1517	command-array
+shipped	command	script-message-to	archive/gor/Sources/gor/Player/PPController.swift	1519	command-array
+shipped	command	script-message-to	archive/gor/Sources/gor/Player/PPController.swift	2114	command-array
+shipped	command	script-message-to	archive/gor/Sources/gor/Player/PPController.swift	2447	command-array
+shipped	command	script-message-to	archive/gor/Sources/gor/Player/PPController.swift	2489	command-array
+shipped	command	script-message-to	archive/gor/Sources/gor/Player/PPController.swift	2518	command-array
+shipped	command	script-message-to	archive/gor/Sources/gor/Player/PPController.swift	2542	command-array
+shipped	command	script-message-to	archive/gor/Sources/gor/Player/PPController.swift	3669	command-array
+shipped	command	script-message-to	archive/gor/Sources/gor/Player/PPController.swift	3677	command-array
+shipped	command	script-message-to	archive/gor/Sources/gor/Player/PPController.swift	3750	command-array
+shipped	command	script-message-to	archive/gor/Sources/gor/Player/PPController.swift	3841	command-array
+shipped	command	script-message-to	archive/gor/Sources/gor/Player/PPController.swift	401	command-array
+shipped	command	script-message-to	archive/gor/Sources/gor/Player/PPController.swift	966	command-array
+shipped	command	script-message-to	archive/gor/Sources/gor/Player/PPController.swift	967	command-array
+shipped	command	script-message-to	archive/gor/Sources/gor/Stereo/Control.swift	1892	command-array
+shipped	command	script-message-to	archive/gor/Sources/gor/UI/MenuActions.swift	261	command-array
+shipped	command	script-message-to	archive/gor/Sources/gor/UI/MenuActions.swift	262	command-array
+shipped	command	script-message-to	archive/gor/Sources/gor/UI/MenuActions.swift	270	command-array
+shipped	command	script-message-to	archive/gor/Sources/gor/UI/MenuActions.swift	281	command-array
+shipped	command	script-message-to	archive/gor/Sources/gor/UI/MenuActions.swift	282	command-array
+shipped	command	script-message-to	archive/gor/Sources/gor/UI/MenuActions.swift	283	command-array
+shipped	command	script-message-to	archive/gor/Sources/gor/UI/MenuActions.swift	500	command-array
+shipped	command	script-message-to	archive/gor/Sources/gor/UI/MenuActions.swift	502	command-array
+shipped	command	script-message-to	archive/gor/Sources/gor/UI/MenuActions.swift	504	command-array
+shipped	command	script-message-to	archive/gor/Sources/gor/UI/MenuActions.swift	862	command-array
+shipped	command	script-message-to	archive/gor/Sources/gor/gor/InputController.swift	242	command-array
+shipped	command	seek	archive/gor/Sources/gor/Media/FileBrowser.swift	770	command-array
+shipped	command	seek	archive/gor/Sources/gor/Picture/CropDetector.swift	788	command-array
+shipped	command	seek	archive/gor/Sources/gor/Player/PPController.swift	3853	command-array
+shipped	command	seek	archive/gor/Sources/gor/Player/PPController.swift	3857	command-array
+shipped	command	seek	archive/gor/Sources/gor/UI/MenuActions.swift	237	command-array
+shipped	command	seek	archive/gor/Sources/gor/UI/MenuActions.swift	238	command-array
+shipped	command	seek	archive/gor/Sources/gor/UI/MenuActions.swift	239	command-array
+shipped	command	set	archive/gor/Sources/gor/App/AppDelegate.swift	1799	command-array
+shipped	command	set	archive/gor/Sources/gor/App/AppDelegate.swift	1804	command-array
+shipped	command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3833	command-array
+shipped	command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3834	command-array
+shipped	command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3835	command-array
+shipped	command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3836	command-array
+shipped	command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3837	command-array
+shipped	command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3838	command-array
+shipped	command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3839	command-array
+shipped	command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3840	command-array
+shipped	command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3841	command-array
+shipped	command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3842	command-array
+shipped	command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3843	command-array
+shipped	command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3844	command-array
+shipped	command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3861	command-array
+shipped	command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3862	command-array
+shipped	command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3863	command-array
+shipped	command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3864	command-array
+shipped	command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3865	command-array
+shipped	command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3866	command-array
+shipped	command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3867	command-array
+shipped	command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3868	command-array
+shipped	command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3869	command-array
+shipped	command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3870	command-array
+shipped	command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3871	command-array
+shipped	command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3872	command-array
+shipped	command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3873	command-array
+shipped	command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3874	command-array
+shipped	command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3875	command-array
+shipped	command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3876	command-array
+shipped	command	set	archive/gor/Sources/gor/App/AppDelegate.swift	3877	command-array
+shipped	command	set	archive/gor/Sources/gor/Media/FileBrowser.swift	1004	command-array
+shipped	command	set	archive/gor/Sources/gor/Media/TorrentManager.swift	499	command-array
+shipped	command	set	archive/gor/Sources/gor/Media/TorrentManager.swift	500	command-array
+shipped	command	set	archive/gor/Sources/gor/Media/TorrentManager.swift	501	command-array
+shipped	command	set	archive/gor/Sources/gor/Media/TorrentManager.swift	502	command-array
+shipped	command	set	archive/gor/Sources/gor/Media/TorrentManager.swift	503	command-array
+shipped	command	set	archive/gor/Sources/gor/Media/TorrentManager.swift	507	command-array
+shipped	command	set	archive/gor/Sources/gor/Media/TorrentManager.swift	508	command-array
+shipped	command	set	archive/gor/Sources/gor/Media/TorrentManager.swift	509	command-array
+shipped	command	set	archive/gor/Sources/gor/Media/TorrentManager.swift	676	command-array
+shipped	command	set	archive/gor/Sources/gor/Modes/MusicModeController.swift	135	command-array
+shipped	command	set	archive/gor/Sources/gor/Modes/MusicModeController.swift	137	command-array
+shipped	command	set	archive/gor/Sources/gor/Modes/MusicModeController.swift	138	command-array
+shipped	command	set	archive/gor/Sources/gor/Modes/MusicModeController.swift	154	command-array
+shipped	command	set	archive/gor/Sources/gor/Modes/MusicModeController.swift	155	command-array
+shipped	command	set	archive/gor/Sources/gor/Modes/MusicModeController.swift	156	command-array
+shipped	command	set	archive/gor/Sources/gor/Player/PPController.swift	147	command-array
+shipped	command	set	archive/gor/Sources/gor/Player/PPController.swift	203	command-array
+shipped	command	set	archive/gor/Sources/gor/Player/PPController.swift	2446	command-array
+shipped	command	set	archive/gor/Sources/gor/UI/MenuActions.swift	250	command-array
+shipped	command	set	archive/gor/Sources/gor/UI/MenuActions.swift	331	command-array
+shipped	command	set_property	archive/gor/Sources/gor/App/AppDelegate.swift	1765	command-array
+shipped	command	set_property	archive/gor/Sources/gor/App/AppDelegate.swift	2177	command-array
+shipped	command	set_property	archive/gor/Sources/gor/App/AppDelegate.swift	2371	command-array
+shipped	command	set_property	archive/gor/Sources/gor/App/AppDelegate.swift	2400	command-array
+shipped	command	set_property	archive/gor/Sources/gor/App/AppDelegate.swift	2567	command-array
+shipped	command	set_property	archive/gor/Sources/gor/App/AppDelegate.swift	2583	command-array
+shipped	command	set_property	archive/gor/Sources/gor/App/AppDelegate.swift	2998	command-array
+shipped	command	set_property	archive/gor/Sources/gor/App/AppDelegate.swift	3010	command-array
+shipped	command	set_property	archive/gor/Sources/gor/App/AppDelegate.swift	3011	command-array
+shipped	command	set_property	archive/gor/Sources/gor/App/AppDelegate.swift	3014	command-array
+shipped	command	set_property	archive/gor/Sources/gor/App/AppDelegate.swift	3486	command-array
+shipped	command	set_property	archive/gor/Sources/gor/App/AppDelegate.swift	3499	command-array
+shipped	command	set_property	archive/gor/Sources/gor/App/AppDelegate.swift	3514	command-array
+shipped	command	set_property	archive/gor/Sources/gor/App/AppDelegate.swift	97	command-array
+shipped	command	set_property	archive/gor/Sources/gor/Player/PPController.swift	1092	command-array
+shipped	command	set_property	archive/gor/Sources/gor/Player/PPController.swift	1097	command-array
+shipped	command	set_property	archive/gor/Sources/gor/Player/PPController.swift	1379	command-array
+shipped	command	set_property	archive/gor/Sources/gor/Player/PPController.swift	1380	command-array
+shipped	command	set_property	archive/gor/Sources/gor/Player/PPController.swift	1381	command-array
+shipped	command	set_property	archive/gor/Sources/gor/Player/PPController.swift	1382	command-array
+shipped	command	set_property	archive/gor/Sources/gor/Player/PPController.swift	1383	command-array
+shipped	command	set_property	archive/gor/Sources/gor/Player/PPController.swift	1384	command-array
+shipped	command	set_property	archive/gor/Sources/gor/Player/PPController.swift	1385	command-array
+shipped	command	set_property	archive/gor/Sources/gor/Player/PPController.swift	1386	command-array
+shipped	command	set_property	archive/gor/Sources/gor/Player/PPController.swift	1391	command-array
+shipped	command	set_property	archive/gor/Sources/gor/Player/PPController.swift	2103	command-array
+shipped	command	set_property	archive/gor/Sources/gor/Player/PPController.swift	2290	command-array
+shipped	command	set_property	archive/gor/Sources/gor/Player/PPController.swift	2291	command-array
+shipped	command	set_property	archive/gor/Sources/gor/Player/PPController.swift	2350	command-array
+shipped	command	set_property	archive/gor/Sources/gor/Player/PPController.swift	2519	command-array
+shipped	command	set_property	archive/gor/Sources/gor/Player/PPController.swift	2575	command-array
+shipped	command	set_property	archive/gor/Sources/gor/Player/PPController.swift	2580	command-array
+shipped	command	set_property	archive/gor/Sources/gor/Player/PPController.swift	2584	command-array
+shipped	command	set_property	archive/gor/Sources/gor/Player/PPController.swift	3526	command-array
+shipped	command	set_property	archive/gor/Sources/gor/Player/PPController.swift	3671	command-array
+shipped	command	set_property	archive/gor/Sources/gor/Player/PPController.swift	3690	command-array
+shipped	command	set_property	archive/gor/Sources/gor/Player/PPController.swift	3711	command-array
+shipped	command	set_property	archive/gor/Sources/gor/Player/PPController.swift	3801	command-array
+shipped	command	set_property	archive/gor/Sources/gor/Player/PPController.swift	3844	command-array
+shipped	command	set_property	archive/gor/Sources/gor/Player/PPController.swift	3989	command-array
+shipped	command	set_property	archive/gor/Sources/gor/Player/PPController.swift	905	command-array
+shipped	command	set_property	archive/gor/Sources/gor/Player/PPController.swift	965	command-array
+shipped	command	set_property	archive/gor/Sources/gor/Player/PPController.swift	973	command-array
+shipped	command	set_property	archive/gor/Sources/gor/Player/PPController.swift	983	command-array
+shipped	command	set_property	archive/gor/Sources/gor/Player/PPController.swift	994	command-array
+shipped	command	set_property	archive/gor/Sources/gor/Player/PPControllerMenuQueries.swift	19	command-array
+shipped	command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift	1261	command-array
+shipped	command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift	1263	command-array
+shipped	command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift	1267	command-array
+shipped	command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift	1284	command-array
+shipped	command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift	1289	command-array
+shipped	command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift	1290	command-array
+shipped	command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift	1291	command-array
+shipped	command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift	1303	command-array
+shipped	command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift	1377	command-array
+shipped	command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift	1602	command-array
+shipped	command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift	1606	command-array
+shipped	command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift	1926	command-array
+shipped	command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift	1937	command-array
+shipped	command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift	1938	command-array
+shipped	command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift	1946	command-array
+shipped	command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift	1957	command-array
+shipped	command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift	272	command-array
+shipped	command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift	273	command-array
+shipped	command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift	274	command-array
+shipped	command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift	297	command-array
+shipped	command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift	454	command-array
+shipped	command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift	455	command-array
+shipped	command	set_property	archive/gor/Sources/gor/UI/MenuActions.swift	456	command-array
+shipped	command	show-text	archive/gor/Sources/gor/Player/PPController.swift	2968	command-array
+shipped	command	show-text	archive/gor/Sources/gor/Stereo/Control.swift	1928	command-array
+shipped	command	show-text	archive/gor/Sources/gor/Stereo/Control.swift	769	command-array
+shipped	command	show-text	archive/gor/Sources/gor/Stereo/Control.swift	776	command-array
+shipped	command	show-text	archive/gor/Sources/gor/UI/MenuActions.swift	2140	command-array
+shipped	command	stop	archive/gor/Sources/gor/Modes/MusicModeController.swift	134	command-array
+shipped	command	stop	archive/gor/Sources/gor/Modes/MusicModeController.swift	153	command-array
+shipped	command	stop	archive/gor/Sources/gor/Player/PPController.swift	3977	command-array
+shipped	command	stop	archive/gor/Sources/gor/UI/MenuActions.swift	223	command-array
+shipped	command	sub-add	archive/gor/Sources/gor/Modes/MusicPanel.swift	161	command-array
+shipped	command	sub-add	archive/gor/Sources/gor/Player/PPController.swift	4036	command-array
+shipped	command	sub-add	archive/gor/Sources/gor/UI/MenuActions.swift	1029	command-array
+shipped	command	sub-add	archive/gor/Sources/gor/gor/DragDropHandler.swift	94	command-array
+shipped	command	subprocess	archive/gor/Resources/vendor/mpv/scripts/photon.lua	1337	native command map
+shipped	command	subprocess	archive/gor/Resources/vendor/mpv/scripts/photon.lua	1366	native command map
+shipped	command	subprocess	archive/gor/Resources/vendor/mpv/scripts/photon.lua	3132	native command map
+shipped	command	subprocess	archive/gor/Resources/vendor/mpv/scripts/photon.lua	3810	native command map
+shipped	command	subprocess	archive/gor/Resources/vendor/mpv/scripts/photon.lua	4664	native command map
+shipped	command	subprocess	archive/gor/Resources/vendor/mpv/scripts/photon.lua	4772	native command map
+shipped	command	subprocess	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5503	native command map
+shipped	command	subprocess	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5560	native command map
+shipped	command	subprocess	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5607	native command map
+shipped	command	subprocess	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua	2434	native command map
+shipped	command	vf	archive/gor/Resources/vendor/mpv/scripts/photon.lua	4426	lua-commandv
+shipped	command-dynamic	mp.command_native_async({	archive/gor/Resources/vendor/mpv/scripts/photon.lua	1365	dynamic/unresolved
+shipped	command-dynamic	mp.command_native_async({	archive/gor/Resources/vendor/mpv/scripts/photon.lua	3809	dynamic/unresolved
+shipped	command-dynamic	mp.command_native_async({	archive/gor/Resources/vendor/mpv/scripts/photon.lua	4663	dynamic/unresolved
+shipped	command-dynamic	mp.command_native_async({	archive/gor/Resources/vendor/mpv/scripts/photon.lua	4771	dynamic/unresolved
+shipped	command-dynamic	mp.command_native_async({	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5502	dynamic/unresolved
+shipped	command-dynamic	mp.command_native_async({	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5559	dynamic/unresolved
+shipped	command-dynamic	mp.command_native_async({	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5606	dynamic/unresolved
+shipped	property-get	audio-device	archive/gor/Sources/gor/Player/PPControllerMenuQueries.swift	31	mpv-native/unresolved
+shipped	property-get	audio-device-list	archive/gor/Sources/gor/Player/PPControllerMenuQueries.swift	32	mpv-native/unresolved
+shipped	property-get	auto-window-resize	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	174	string
+shipped	property-get	config-dir	archive/gor/Resources/vendor/mpv/scripts/photon.lua	744	string
+shipped	property-get	container-fps	archive/gor/Resources/vendor/mpv/scripts/photon.lua	4024	number
+shipped	property-get	container-fps	archive/gor/Sources/gor/Player/PPController.swift	1494	mpv-native/unresolved
+shipped	property-get	dheight	archive/gor/Sources/gor/Player/PPControllerMenuQueries.swift	72	mpv-native/unresolved
+shipped	property-get	duration	archive/gor/Resources/vendor/mpv/scripts/photon.lua	1464	number
+shipped	property-get	duration	archive/gor/Resources/vendor/mpv/scripts/photon.lua	3842	number
+shipped	property-get	duration	archive/gor/Resources/vendor/mpv/scripts/photon.lua	4870	number (source constant)
+shipped	property-get	duration	archive/gor/Sources/gor/Picture/CropDetector.swift	194	mpv-native/unresolved
+shipped	property-get	duration	archive/gor/Sources/gor/Picture/CropDetector.swift	559	mpv-native/unresolved
+shipped	property-get	duration	archive/gor/Sources/gor/Picture/CropDetector.swift	592	mpv-native/unresolved
+shipped	property-get	dwidth	archive/gor/Sources/gor/Player/PPControllerMenuQueries.swift	72	mpv-native/unresolved
+shipped	property-get	estimated-vf-fps	archive/gor/Resources/vendor/mpv/scripts/photon.lua	4025	number
+shipped	property-get	filename	archive/gor/Sources/gor/Player/PPController.swift	4249	mpv-native/unresolved
+shipped	property-get	fps	archive/gor/Resources/vendor/mpv/scripts/photon.lua	4026	number
+shipped	property-get	fullscreen	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	117	bool
+shipped	property-get	fullscreen	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	179	bool
+shipped	property-get	fullscreen	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	204	bool
+shipped	property-get	fullscreen	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	218	bool
+shipped	property-get	fullscreen	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	253	bool
+shipped	property-get	glsl-shader-opts	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua	2451	native
+shipped	property-get	glsl-shaders	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5709	native
+shipped	property-get	glsl-shaders	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua	2416	native
+shipped	property-get	glsl-shaders	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua	2442	native
+shipped	property-get	hwdec-current	archive/gor/Resources/vendor/mpv/scripts/photon.lua	4484	string
+shipped	property-get	hwdec-current	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5708	string
+shipped	property-get	keepaspect-window	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	102	string
+shipped	property-get	ontop	archive/gor/Sources/gor/Player/PPController.swift	3608	mpv-native/unresolved
+shipped	property-get	osd-dimensions	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	160	native
+shipped	property-get	path	archive/gor/Resources/vendor/mpv/scripts/photon.lua	1124	string
+shipped	property-get	path	archive/gor/Resources/vendor/mpv/scripts/photon.lua	1463	string
+shipped	property-get	path	archive/gor/Resources/vendor/mpv/scripts/photon.lua	3229	string
+shipped	property-get	path	archive/gor/Resources/vendor/mpv/scripts/photon.lua	3780	string
+shipped	property-get	path	archive/gor/Resources/vendor/mpv/scripts/photon.lua	4630	string
+shipped	property-get	path	archive/gor/Resources/vendor/mpv/scripts/photon.lua	4869	string (source constant)
+shipped	property-get	path	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5047	string
+shipped	property-get	path	archive/gor/Sources/gor/Picture/CropDetector.swift	374	mpv-native/unresolved
+shipped	property-get	path	archive/gor/Sources/gor/Picture/CropDetector.swift	406	mpv-native/unresolved
+shipped	property-get	path	archive/gor/Sources/gor/Player/PPController.swift	3613	mpv-native/unresolved
+shipped	property-get	path	archive/gor/Sources/gor/Player/PPController.swift	3615	mpv-native/unresolved
+shipped	property-get	path	archive/gor/Sources/gor/Player/PPController.swift	385	mpv-native/unresolved
+shipped	property-get	path	archive/gor/Sources/gor/Player/PPController.swift	3935	mpv-native/unresolved
+shipped	property-get	pause	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5707	native
+shipped	property-get	pause	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5717	native
+shipped	property-get	pause	archive/gor/Sources/gor/Picture/CropDetector.swift	1009	mpv-native/unresolved
+shipped	property-get	pause	archive/gor/Sources/gor/Picture/CropDetector.swift	372	mpv-native/unresolved
+shipped	property-get	pid	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5603	number
+shipped	property-get	playlist-count	archive/gor/Sources/gor/Player/PPController.swift	3704	mpv-native/unresolved
+shipped	property-get	screenshot-format	archive/gor/Sources/gor/Picture/CropDetector.swift	919	mpv-native/unresolved
+shipped	property-get	seeking	archive/gor/Sources/gor/Picture/CropDetector.swift	209	mpv-native/unresolved
+shipped	property-get	sub-pos	archive/gor/Sources/gor/Player/PPControllerMenuQueries.swift	19	mpv-native/unresolved
+shipped	property-get	time-pos	archive/gor/Resources/vendor/mpv/scripts/photon.lua	1120	number
+shipped	property-get	time-pos	archive/gor/Resources/vendor/mpv/scripts/photon.lua	1128	number
+shipped	property-get	time-pos	archive/gor/Resources/vendor/mpv/scripts/photon.lua	2767	number
+shipped	property-get	time-pos	archive/gor/Resources/vendor/mpv/scripts/photon.lua	3317	number
+shipped	property-get	time-pos	archive/gor/Resources/vendor/mpv/scripts/photon.lua	3841	number
+shipped	property-get	time-pos	archive/gor/Resources/vendor/mpv/scripts/photon.lua	4305	number
+shipped	property-get	time-pos	archive/gor/Resources/vendor/mpv/scripts/photon.lua	4631	number
+shipped	property-get	time-pos	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5090	number
+shipped	property-get	time-pos	archive/gor/Sources/gor/Picture/CropDetector.swift	376	mpv-native/unresolved
+shipped	property-get	track-list	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	73	native
+shipped	property-get	track-list	archive/gor/Sources/gor/Player/PPController.swift	3614	mpv-native/unresolved
+shipped	property-get	track-list	archive/gor/Sources/gor/Player/PPController.swift	3626	mpv-native/unresolved
+shipped	property-get	user-data/%@	archive/gor/Sources/gor/Player/PPController.swift	1682	mpv-native/unresolved
+shipped	property-get	user-data/adaptive-brightness-enabled	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5362	bool
+shipped	property-get	user-data/gor-transfer-source	archive/gor/Resources/vendor/mpv/scripts/photon.lua	1328	string
+shipped	property-get	user-data/gor/fit	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	69	native
+shipped	property-get	user-data/gor/media-transition	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	116	native
+shipped	property-get	user-data/gor/media-transition	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	142	native
+shipped	property-get	user-data/gor/media-transition	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	235	native
+shipped	property-get	user-data/gor/pip-window-owned	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	238	native
+shipped	property-get	user-data/gor/stereo-window-owned	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	239	native
+shipped	property-get	user-data/gor/window-transition	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	219	native
+shipped	property-get	user-data/gor/window-transition	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	237	native
+shipped	property-get	user-data/vr180-look/enabled	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	358	native
+shipped	property-get	user-data/vr180-look/film-frame	archive/gor/Sources/gor/Player/PPController.swift	403	mpv-native/unresolved
+shipped	property-get	user-data/vr180-look/physical-gap-frac	archive/gor/Sources/gor/Player/PPController.swift	767	mpv-native/unresolved
+shipped	property-get	vf	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	250	native
+shipped	property-get	vf	archive/gor/Resources/vendor/mpv/scripts/photon.lua	4419	native
+shipped	property-get	vf	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5710	native
+shipped	property-get	video-aspect-override	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua	2390	string
+shipped	property-get	video-codec	archive/gor/Resources/vendor/mpv/scripts/photon.lua	3140	string
+shipped	property-get	video-codec	archive/gor/Resources/vendor/mpv/scripts/photon.lua	3207	string
+shipped	property-get	video-crop	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	247	string
+shipped	property-get	video-crop	archive/gor/Sources/gor/Player/PPControllerMenuQueries.swift	72	mpv-native/unresolved
+shipped	property-get	video-dec-params	archive/gor/Resources/vendor/mpv/scripts/photon.lua	3136	native
+shipped	property-get	video-dec-params	archive/gor/Resources/vendor/mpv/scripts/photon.lua	3206	native
+shipped	property-get	video-format	archive/gor/Resources/vendor/mpv/scripts/photon.lua	3208	string
+shipped	property-get	video-out-params	archive/gor/Resources/vendor/mpv/scripts/photon.lua	3973	native
+shipped	property-get	video-out-params	archive/gor/Resources/vendor/mpv/scripts/photon.lua	4166	native
+shipped	property-get	video-out-params	archive/gor/Resources/vendor/mpv/scripts/photon.lua	4180	native
+shipped	property-get	video-params	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	208	native
+shipped	property-get	video-params	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	240	native
+shipped	property-get	video-params	archive/gor/Resources/vendor/mpv/scripts/photon.lua	4816	native
+shipped	property-get	video-params/h	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5703	string
+shipped	property-get	video-params/w	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5702	string
+shipped	property-get	video-zoom	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	450	number
+shipped	property-get	vo-passes	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5637	native
+shipped	property-get-dynamic	PROP_DURATION	archive/gor/Resources/vendor/mpv/scripts/photon.lua	4870	number
+shipped	property-get-dynamic	PROP_PATH	archive/gor/Resources/vendor/mpv/scripts/photon.lua	4869	string
+shipped	property-get-dynamic	\(key)	archive/gor/Sources/gor/Player/PPController.swift	1862	mpv-native/unresolved
+shipped	property-get-dynamic	\(name)	archive/gor/Sources/gor/Engine/MPVCommand.swift	673	mpv-native/unresolved
+shipped	property-get-dynamic	\(property)	archive/gor/Sources/gor/App/AppDelegate.swift	2548	mpv-native/unresolved
+shipped	property-get-dynamic	name	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5658	native
+shipped	property-get-dynamic	name	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5704	string
+shipped	property-get-dynamic	p	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	297	number
+shipped	property-get-dynamic	p	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	319	number
+shipped	property-get-dynamic	p	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	400	number
+shipped	property-get-dynamic	p	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	428	number
+shipped	property-mutate	audio	archive/gor/Sources/gor/UI/MenuActions.swift	473	dynamic/unresolved
+shipped	property-mutate	audio	archive/gor/Sources/gor/UI/MenuActions.swift	474	string
+shipped	property-mutate	brightness	archive/gor/Sources/gor/UI/MenuActions.swift	445	number
+shipped	property-mutate	brightness	archive/gor/Sources/gor/UI/MenuActions.swift	446	number
+shipped	property-mutate	chapter	archive/gor/Sources/gor/UI/MenuActions.swift	242	string
+shipped	property-mutate	chapter	archive/gor/Sources/gor/UI/MenuActions.swift	243	string
+shipped	property-mutate	contrast	archive/gor/Sources/gor/UI/MenuActions.swift	443	number
+shipped	property-mutate	contrast	archive/gor/Sources/gor/UI/MenuActions.swift	444	number
+shipped	property-mutate	deband	archive/gor/Sources/gor/UI/MenuActions.swift	440	dynamic/unresolved
+shipped	property-mutate	deinterlace	archive/gor/Sources/gor/UI/MenuActions.swift	441	dynamic/unresolved
+shipped	property-mutate	fullscreen	archive/gor/Sources/gor/Media/FileBrowser.swift	1195	dynamic/unresolved
+shipped	property-mutate	fullscreen	archive/gor/Sources/gor/Player/PlayerViewStub.swift	38	dynamic/unresolved
+shipped	property-mutate	fullscreen	archive/gor/Sources/gor/UI/MenuActions.swift	258	dynamic/unresolved
+shipped	property-mutate	gamma	archive/gor/Sources/gor/UI/MenuActions.swift	447	number
+shipped	property-mutate	gamma	archive/gor/Sources/gor/UI/MenuActions.swift	448	number
+shipped	property-mutate	hwdec	archive/gor/Sources/gor/UI/MenuActions.swift	442	string
+shipped	property-mutate	loop-file	archive/gor/Sources/gor/UI/MenuActions.swift	251	string
+shipped	property-mutate	mute	archive/gor/Sources/gor/UI/MenuActions.swift	472	dynamic/unresolved
+shipped	property-mutate	ontop	archive/gor/Sources/gor/UI/MenuActions.swift	259	dynamic/unresolved
+shipped	property-mutate	panscan	archive/gor/Sources/gor/UI/MenuActions.swift	285	number
+shipped	property-mutate	panscan	archive/gor/Sources/gor/UI/MenuActions.swift	286	number
+shipped	property-mutate	pause	archive/gor/Sources/gor/Player/PPController.swift	3851	dynamic/unresolved
+shipped	property-mutate	pause	archive/gor/Sources/gor/UI/MenuActions.swift	236	dynamic/unresolved
+shipped	property-mutate	pause	archive/gor/Sources/gor/gor/InputController.swift	381	dynamic/unresolved
+shipped	property-mutate	saturation	archive/gor/Sources/gor/UI/MenuActions.swift	449	number
+shipped	property-mutate	saturation	archive/gor/Sources/gor/UI/MenuActions.swift	450	number
+shipped	property-mutate	speed	archive/gor/Sources/gor/UI/MenuActions.swift	246	number
+shipped	property-mutate	speed	archive/gor/Sources/gor/UI/MenuActions.swift	247	number
+shipped	property-mutate	speed	archive/gor/Sources/gor/UI/MenuActions.swift	248	number
+shipped	property-mutate	sub	archive/gor/Sources/gor/Player/PPController.swift	4031	dynamic/unresolved
+shipped	property-mutate	sub	archive/gor/Sources/gor/UI/MenuActions.swift	482	dynamic/unresolved
+shipped	property-mutate	sub	archive/gor/Sources/gor/UI/MenuActions.swift	483	string
+shipped	property-mutate	sub-visibility	archive/gor/Sources/gor/UI/MenuActions.swift	481	dynamic/unresolved
+shipped	property-mutate	video-rotate	archive/gor/Sources/gor/UI/MenuActions.swift	295	string
+shipped	property-mutate	video-rotate	archive/gor/Sources/gor/UI/MenuActions.swift	296	string
+shipped	property-mutate	volume	archive/gor/Sources/gor/UI/MenuActions.swift	1927	number
+shipped	property-mutate	volume	archive/gor/Sources/gor/UI/MenuActions.swift	1932	number
+shipped	property-mutate	volume	archive/gor/Sources/gor/UI/MenuActions.swift	470	number
+shipped	property-mutate	volume	archive/gor/Sources/gor/UI/MenuActions.swift	471	number
+shipped	property-observe	fullscreen	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	268	bool
+shipped	property-observe	pause	archive/gor/Resources/vendor/mpv/scripts/photon.lua	4883	bool
+shipped	property-observe	time-pos	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5079	number
+shipped	property-observe	user-data/gor/media-transition	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	510	native
+shipped	property-observe	user-data/gor/window-transition	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	271	native
+shipped	property-observe	video-out-params	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	276	native
+shipped	property-observe	video-out-params	archive/gor/Resources/vendor/mpv/scripts/photon.lua	3974	native
+shipped	property-observe	video-params	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	275	native
+shipped	property-observe	video-params/gamma	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5116	string
+shipped	property-observe	video-rotate	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	274	native
+shipped	property-observe	video-zoom	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	467	number
+shipped	property-observe-dynamic	\(name)	archive/gor/Sources/gor/Engine/MPVCommand.swift	680	mpv-native/unresolved
+shipped	property-set	audio-buffer	archive/gor/Sources/gor/App/AppDelegate.swift	3840	string
+shipped	property-set	audio-buffer	archive/gor/Sources/gor/App/AppDelegate.swift	3872	string
+shipped	property-set	audio-channels	archive/gor/Sources/gor/UI/MenuActions.swift	1957	dynamic/unresolved
+shipped	property-set	audio-device	archive/gor/Sources/gor/UI/MenuActions.swift	1946	dynamic/unresolved
+shipped	property-set	auto-window-resize	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	175	string
+shipped	property-set	auto-window-resize	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	189	string
+shipped	property-set	brightness	archive/gor/Sources/gor/App/AppDelegate.swift	3514	dynamic/unresolved
+shipped	property-set	brightness	archive/gor/Sources/gor/UI/MenuActions.swift	455	number
+shipped	property-set	cache	archive/gor/Sources/gor/App/AppDelegate.swift	3861	string
+shipped	property-set	cache	archive/gor/Sources/gor/Media/TorrentManager.swift	499	string
+shipped	property-set	cache	archive/gor/Sources/gor/UI/MenuActions.swift	1289	string
+shipped	property-set	cache-on-disk	archive/gor/Sources/gor/App/AppDelegate.swift	3866	string
+shipped	property-set	cache-on-disk	archive/gor/Sources/gor/UI/MenuActions.swift	1293	string
+shipped	property-set	cache-pause	archive/gor/Sources/gor/App/AppDelegate.swift	3838	string
+shipped	property-set	cache-pause	archive/gor/Sources/gor/App/AppDelegate.swift	3864	string
+shipped	property-set	cache-pause	archive/gor/Sources/gor/Media/TorrentManager.swift	508	string
+shipped	property-set	cache-pause-initial	archive/gor/Sources/gor/App/AppDelegate.swift	3837	string
+shipped	property-set	cache-pause-initial	archive/gor/Sources/gor/App/AppDelegate.swift	3863	string
+shipped	property-set	cache-pause-initial	archive/gor/Sources/gor/Media/TorrentManager.swift	501	string
+shipped	property-set	cache-pause-initial	archive/gor/Sources/gor/UI/MenuActions.swift	1291	string
+shipped	property-set	cache-pause-wait	archive/gor/Sources/gor/App/AppDelegate.swift	3865	string
+shipped	property-set	cache-pause-wait	archive/gor/Sources/gor/UI/MenuActions.swift	1292	string
+shipped	property-set	cache-secs	archive/gor/Sources/gor/App/AppDelegate.swift	3839	string
+shipped	property-set	cache-secs	archive/gor/Sources/gor/App/AppDelegate.swift	3862	string
+shipped	property-set	cache-secs	archive/gor/Sources/gor/Media/TorrentManager.swift	500	string
+shipped	property-set	cache-secs	archive/gor/Sources/gor/UI/MenuActions.swift	1290	string
+shipped	property-set	cache-secs	archive/gor/Sources/gor/UI/MenuActions.swift	1301	string
+shipped	property-set	contrast	archive/gor/Sources/gor/UI/MenuActions.swift	454	number
+shipped	property-set	demuxer-max-back-bytes	archive/gor/Sources/gor/App/AppDelegate.swift	3835	string
+shipped	property-set	demuxer-max-back-bytes	archive/gor/Sources/gor/App/AppDelegate.swift	3869	string
+shipped	property-set	demuxer-max-back-bytes	archive/gor/Sources/gor/UI/MenuActions.swift	1295	string
+shipped	property-set	demuxer-max-bytes	archive/gor/Sources/gor/App/AppDelegate.swift	3834	string
+shipped	property-set	demuxer-max-bytes	archive/gor/Sources/gor/App/AppDelegate.swift	3868	string
+shipped	property-set	demuxer-max-bytes	archive/gor/Sources/gor/Media/TorrentManager.swift	503	string
+shipped	property-set	demuxer-max-bytes	archive/gor/Sources/gor/UI/MenuActions.swift	1294	string
+shipped	property-set	demuxer-max-bytes	archive/gor/Sources/gor/UI/MenuActions.swift	1302	string
+shipped	property-set	demuxer-readahead-secs	archive/gor/Sources/gor/App/AppDelegate.swift	3833	string
+shipped	property-set	demuxer-readahead-secs	archive/gor/Sources/gor/App/AppDelegate.swift	3867	string
+shipped	property-set	demuxer-readahead-secs	archive/gor/Sources/gor/Media/TorrentManager.swift	502	string
+shipped	property-set	demuxer-readahead-secs	archive/gor/Sources/gor/UI/MenuActions.swift	1296	string
+shipped	property-set	demuxer-readahead-secs	archive/gor/Sources/gor/UI/MenuActions.swift	1303	string
+shipped	property-set	demuxer-seekable-cache	archive/gor/Sources/gor/App/AppDelegate.swift	3870	string
+shipped	property-set	demuxer-seekable-cache	archive/gor/Sources/gor/UI/MenuActions.swift	1297	string
+shipped	property-set	force-media-title	archive/gor/Sources/gor/Player/PPController.swift	3844	string
+shipped	property-set	fullscreen	archive/gor/Sources/gor/App/AppDelegate.swift	2567	bool
+shipped	property-set	gamma	archive/gor/Resources/vendor/mpv/scripts/photon.lua	4372	number
+shipped	property-set	gamma	archive/gor/Resources/vendor/mpv/scripts/photon.lua	4519	number
+shipped	property-set	gamma	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5064	number
+shipped	property-set	gamma	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5167	number
+shipped	property-set	gamma	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5309	number
+shipped	property-set	gamma	archive/gor/Sources/gor/UI/MenuActions.swift	456	number
+shipped	property-set	geometry	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	112	string
+shipped	property-set	geometry	archive/gor/Sources/gor/Media/FileBrowser.swift	1004	dynamic/unresolved
+shipped	property-set	geometry	archive/gor/Sources/gor/Modes/MusicModeController.swift	137	string
+shipped	property-set	geometry	archive/gor/Sources/gor/Modes/MusicModeController.swift	155	dynamic/unresolved
+shipped	property-set	geometry	archive/gor/Sources/gor/Player/PPController.swift	2519	dynamic/unresolved
+shipped	property-set	geometry	archive/gor/Sources/gor/Player/PPController.swift	3671	dynamic/unresolved
+shipped	property-set	geometry	archive/gor/Sources/gor/Player/PPController.swift	905	dynamic/unresolved
+shipped	property-set	hls-bitrate	archive/gor/Sources/gor/App/AppDelegate.swift	3842	string
+shipped	property-set	hls-bitrate	archive/gor/Sources/gor/App/AppDelegate.swift	3875	string
+shipped	property-set	http-header-fields	archive/gor/Sources/gor/UI/MenuActions.swift	1263	string
+shipped	property-set	http-header-fields	archive/gor/Sources/gor/UI/MenuActions.swift	1267	dynamic/unresolved
+shipped	property-set	hwdec	archive/gor/Sources/gor/App/AppDelegate.swift	3841	string
+shipped	property-set	hwdec	archive/gor/Sources/gor/App/AppDelegate.swift	3873	string
+shipped	property-set	hwdec	archive/gor/Sources/gor/Media/TorrentManager.swift	507	string
+shipped	property-set	hwdec	archive/gor/Sources/gor/Media/TorrentManager.swift	676	string
+shipped	property-set	keepaspect	archive/gor/Sources/gor/Modes/MusicModeController.swift	138	string
+shipped	property-set	keepaspect	archive/gor/Sources/gor/Modes/MusicModeController.swift	156	string
+shipped	property-set	keepaspect-window	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	104	string
+shipped	property-set	keepaspect-window	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	105	string
+shipped	property-set	network-timeout	archive/gor/Sources/gor/App/AppDelegate.swift	3843	string
+shipped	property-set	network-timeout	archive/gor/Sources/gor/App/AppDelegate.swift	3876	string
+shipped	property-set	network-timeout	archive/gor/Sources/gor/UI/MenuActions.swift	1284	string
+shipped	property-set	network-timeout	archive/gor/Sources/gor/UI/MenuActions.swift	1299	string
+shipped	property-set	ontop	archive/gor/Sources/gor/App/AppDelegate.swift	2998	bool
+shipped	property-set	ontop	archive/gor/Sources/gor/App/AppDelegate.swift	3011	bool
+shipped	property-set	panscan	archive/gor/Sources/gor/UI/MenuActions.swift	275	number
+shipped	property-set	pause	archive/gor/Sources/gor/App/AppDelegate.swift	1765	bool
+shipped	property-set	pause	archive/gor/Sources/gor/App/AppDelegate.swift	1799	string
+shipped	property-set	pause	archive/gor/Sources/gor/App/AppDelegate.swift	1804	string
+shipped	property-set	pause	archive/gor/Sources/gor/App/AppDelegate.swift	3844	string
+shipped	property-set	pause	archive/gor/Sources/gor/Player/PPController.swift	2350	bool
+shipped	property-set	pause	archive/gor/Sources/gor/UI/MenuActions.swift	1377	string
+shipped	property-set	playlist-pos	archive/gor/Sources/gor/Player/PPController.swift	3711	dynamic/unresolved
+shipped	property-set	prefetch-playlist	archive/gor/Sources/gor/App/AppDelegate.swift	3836	string
+shipped	property-set	prefetch-playlist	archive/gor/Sources/gor/App/AppDelegate.swift	3871	string
+shipped	property-set	prefetch-playlist	archive/gor/Sources/gor/UI/MenuActions.swift	1298	string
+shipped	property-set	saturation	archive/gor/Sources/gor/App/AppDelegate.swift	3486	dynamic/unresolved
+shipped	property-set	saturation	archive/gor/Sources/gor/UI/MenuActions.swift	457	number
+shipped	property-set	secondary-sub-visibility	archive/gor/Sources/gor/Player/PPController.swift	2291	bool
+shipped	property-set	secondary-sub-visibility	archive/gor/Sources/gor/UI/MenuActions.swift	1606	bool
+shipped	property-set	sid	archive/gor/Sources/gor/Player/PPController.swift	2103	string
+shipped	property-set	speed	archive/gor/Sources/gor/UI/MenuActions.swift	250	number
+shipped	property-set	stream-buffer-size	archive/gor/Sources/gor/App/AppDelegate.swift	3877	string
+shipped	property-set	sub-pos	archive/gor/Sources/gor/Player/PPController.swift	1097	dynamic/unresolved
+shipped	property-set	sub-pos	archive/gor/Sources/gor/Player/PPControllerMenuQueries.swift	19	dynamic/unresolved
+shipped	property-set	sub-scale	archive/gor/Sources/gor/Player/PPController.swift	1092	dynamic/unresolved
+shipped	property-set	sub-visibility	archive/gor/Sources/gor/Player/PPController.swift	2290	bool
+shipped	property-set	sub-visibility	archive/gor/Sources/gor/UI/MenuActions.swift	1605	bool
+shipped	property-set	target-peak	archive/gor/Resources/vendor/mpv/scripts/photon.lua	4241	string
+shipped	property-set	target-peak	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5305	string
+shipped	property-set	user-agent	archive/gor/Sources/gor/UI/MenuActions.swift	1261	string
+shipped	property-set	user-data/adaptive-brightness-active	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5368	native
+shipped	property-set	user-data/adaptive-brightness-ambient-face	archive/gor/Sources/gor/Player/PPController.swift	1384	dynamic/unresolved
+shipped	property-set	user-data/adaptive-brightness-ambient-level	archive/gor/Sources/gor/Player/PPController.swift	1382	dynamic/unresolved
+shipped	property-set	user-data/adaptive-brightness-ambient-lux	archive/gor/Sources/gor/Player/PPController.swift	1386	dynamic/unresolved
+shipped	property-set	user-data/adaptive-brightness-ambient-room	archive/gor/Sources/gor/Player/PPController.swift	1385	dynamic/unresolved
+shipped	property-set	user-data/adaptive-brightness-ambient-source	archive/gor/Sources/gor/Player/PPController.swift	1383	dynamic/unresolved
+shipped	property-set	user-data/adaptive-brightness-ambient-window-open	archive/gor/Sources/gor/Player/PPController.swift	1391	dynamic/unresolved
+shipped	property-set	user-data/adaptive-brightness-backlight	archive/gor/Sources/gor/Player/PPController.swift	1379	dynamic/unresolved
+shipped	property-set	user-data/adaptive-brightness-enabled	archive/gor/Resources/vendor/mpv/scripts/photon.lua	5364	native
+shipped	property-set	user-data/adaptive-brightness-inertia-mode	archive/gor/Sources/gor/Player/PPController.swift	1380	dynamic/unresolved
+shipped	property-set	user-data/adaptive-brightness-is-cut	archive/gor/Sources/gor/Player/PPController.swift	1381	dynamic/unresolved
+shipped	property-set	user-data/gor/fit	archive/gor/Sources/gor/Player/PPController.swift	3690	dynamic/unresolved
+shipped	property-set	user-data/gor/fit	archive/gor/Sources/gor/Player/PPController.swift	3801	dynamic/unresolved
+shipped	property-set	user-data/gor/media-transition	archive/gor/Sources/gor/Player/PPController.swift	965	bool
+shipped	property-set	user-data/gor/media-transition	archive/gor/Sources/gor/Player/PPController.swift	973	bool
+shipped	property-set	user-data/gor/pip-window-owned	archive/gor/Sources/gor/App/AppDelegate.swift	3010	bool
+shipped	property-set	user-data/gor/pip-window-owned	archive/gor/Sources/gor/App/AppDelegate.swift	3014	dynamic/unresolved
+shipped	property-set	user-data/gor/pip-window-owned	archive/gor/Sources/gor/App/AppDelegate.swift	97	dynamic/unresolved
+shipped	property-set	user-data/gor/stereo-window-owned	archive/gor/Sources/gor/Player/PPController.swift	983	bool
+shipped	property-set	user-data/gor/stereo-window-owned	archive/gor/Sources/gor/Player/PPController.swift	994	dynamic/unresolved
+shipped	property-set	user-data/gor/window-transition	archive/gor/Sources/gor/App/AppDelegate.swift	2177	bool
+shipped	property-set	user-data/gor/window-transition	archive/gor/Sources/gor/App/AppDelegate.swift	2371	bool
+shipped	property-set	user-data/gor/window-transition	archive/gor/Sources/gor/App/AppDelegate.swift	2400	bool
+shipped	property-set	user-data/vr180-look/installed-shader	archive/gor/Resources/vendor/mpv/scripts/vr180-look.lua	2466	native
+shipped	property-set	vd-lavc-skiploopfilter	archive/gor/Sources/gor/App/AppDelegate.swift	3874	string
+shipped	property-set	vd-lavc-skiploopfilter	archive/gor/Sources/gor/Media/TorrentManager.swift	509	string
+shipped	property-set	vid	archive/gor/Sources/gor/Modes/MusicModeController.swift	135	string
+shipped	property-set	vid	archive/gor/Sources/gor/Modes/MusicModeController.swift	154	string
+shipped	property-set	video-aspect-override	archive/gor/Sources/gor/Player/PPController.swift	147	string
+shipped	property-set	video-aspect-override	archive/gor/Sources/gor/Player/PPController.swift	203	string
+shipped	property-set	video-aspect-override	archive/gor/Sources/gor/Player/PPController.swift	2446	string
+shipped	property-set	video-aspect-override	archive/gor/Sources/gor/UI/MenuActions.swift	331	dynamic/unresolved
+shipped	property-set	video-crop	archive/gor/Sources/gor/Player/PPController.swift	2575	string
+shipped	property-set	video-crop	archive/gor/Sources/gor/Player/PPController.swift	2580	dynamic/unresolved
+shipped	property-set	video-crop	archive/gor/Sources/gor/Player/PPController.swift	2584	string
+shipped	property-set	video-pan-x	archive/gor/Sources/gor/UI/MenuActions.swift	273	number
+shipped	property-set	video-pan-y	archive/gor/Sources/gor/UI/MenuActions.swift	274	number
+shipped	property-set	video-rotate	archive/gor/Sources/gor/UI/MenuActions.swift	297	number
+shipped	property-set	video-zoom	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	445	number
+shipped	property-set	video-zoom	archive/gor/Sources/gor/UI/MenuActions.swift	272	number
+shipped	property-set	volume	archive/gor/Sources/gor/App/AppDelegate.swift	3499	dynamic/unresolved
+shipped	property-set	volume	archive/gor/Sources/gor/Player/PPController.swift	3989	dynamic/unresolved
+shipped	property-set	volume	archive/gor/Sources/gor/UI/MenuActions.swift	1937	number
+shipped	property-set	volume-max	archive/gor/Sources/gor/UI/MenuActions.swift	1926	number
+shipped	property-set	volume-max	archive/gor/Sources/gor/UI/MenuActions.swift	1938	number
+shipped	property-set	window-minimized	archive/gor/Sources/gor/App/AppDelegate.swift	2583	bool
+shipped	property-set-dynamic	p	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	333	number
+shipped	property-set-dynamic	p	archive/gor/Resources/vendor/mpv/scripts/gor-fit.lua	410	number
