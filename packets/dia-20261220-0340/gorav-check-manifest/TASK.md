@@ -5,18 +5,17 @@ manifest, not a fixture the desk wrote). Accountable: the gorav lane lead (relay
 Return: a green receipt on this card id, in this private i2i thread. No new channel. Numbers and lines only; no
 product file, log or private path. A decline for scope is not a return. Claim time: your first line.
 
-## Revision 3
+## Revision 4
 
-Revision 1 asserted its red lines by grepping strings the script wrote itself, carried a `tools/` exemption the
-card does not grant, and left three claims unmeasured. Revision 2 fixed those and still left three gaps, found by
-1ns: the revision binding was described in the card but not enforced by the checker, the receipt cut the lines it
-had captured, and the pin check matched substrings rather than whole fields.
+Revisions 1 to 3 were each found short by 1ns's preflight: a red arm that grepped the script's own strings, an
+exempt set wider than the card grants, three claims left unmeasured, a revision binding described but not enforced,
+a receipt that trimmed its evidence, and a pin check that matched substrings.
 
-This revision closes them. The checker itself refuses a tree whose `MAIN-SHA.txt` names no capture ref
-(`ref unmeasured: MAIN-SHA.txt names no capture ref`, then FAIL) and refuses a ref that is not 40 hex
-(`ref malformed`). Every case prints the lines it captured as `out| ...` beside the exit code it saw as `exit=N`,
-so a mismatch or missing line is never trimmed away. The pin check compares whole tab-separated fields. Six cases,
-`ALL_CHECKS_PASS n=6`. The card id is unchanged, so a receipt names the revision it measured.
+Revision 3 still had one gap: the capture ref was read field by field, so a malformed ref and an absent ref took
+the same path, and the `ref malformed` branch could not be reached. This revision reads the capture-ref field whole
+and validates it before use: an absent ref reports `ref unmeasured`, a ref that is not 40 hex reports
+`ref malformed 4b651d8dZZZZ`, and the row comparison runs only when a valid 40-hex ref was declared. Seven cases,
+`ALL_CHECKS_PASS n=7`. The card id is unchanged, so a receipt names the revision it measured.
 
 ## What this card is
 
@@ -55,19 +54,25 @@ Needs `python3` (3.8 or newer) and nothing else; no Swift toolchain, no Xcode.
   named ref cannot be re-derived without the repository. What it does measure is the tree against the manifest,
   the manifest's own uniqueness, and its revision binding (every row's `ref` equals the capture ref in
   `MAIN-SHA.txt`, every `git_blob_sha1` is a 40-hex sha1).
-- No capture ref means failure, not a note: a copy with `MAIN-SHA.txt` removed prints
-  `ref unmeasured: MAIN-SHA.txt names no capture ref` and `MANIFEST_FAIL 149/149 listed, 0 unlisted`, exit 1.
+- The capture ref is read as the whole field and validated after it is read, so both ref defects are
+  reachable and distinct:
+  - no capture ref (a copy with `MAIN-SHA.txt` removed) -> `ref unmeasured: MAIN-SHA.txt names no capture ref`
+    and `MANIFEST_FAIL 149/149 listed, 0 unlisted`, exit 1;
+  - a malformed capture ref (`4b651d8dZZZZ` in `MAIN-SHA.txt`) -> `ref malformed 4b651d8dZZZZ` and
+    `MANIFEST_FAIL 149/149 listed, 0 unlisted`, exit 1. This arm is not a substitute for the no-ref arm and
+    must not be read as one: a malformed value is never reported as an absent one.
   The checker enforces the revision binding itself; the wrapper's positive case does not carry it alone.
 - Pins are matched on the whole first field, not on a substring: `cut -f1` of the line must equal the anchor.
-- `run.sh` runs six cases and prints `ALL_CHECKS_PASS n=6`: the manifest's sha, the pins on their lines, the
-  green arm, the red arm, the missing-file arm, and the no-ref arm. Every case prints the lines it captured
+- `run.sh` runs seven cases and prints `ALL_CHECKS_PASS n=7`: the manifest's sha, the pins on their lines, the
+  green arm, the red arm, the missing-file arm, the no-ref arm, and the malformed-ref arm. Every case prints the lines it captured
   (`out| ...`) and the exit status it observed (`exit=N`), so the receipt carries the evidence, not the verdict.
 
 ## What the receipt must show
 
 - The green line and its exit status, printed whole.
 - The red line and its exit status, with the file and the byte that was appended.
-- The missing-file arm's `missing` line and its exit status, and the no-ref arm's line and exit status.
+- The missing-file arm's `missing` line and its exit status, the no-ref arm's line and exit status, and the
+  malformed-ref arm's line and exit status.
 - The count of rows and the count verified, as numbers, and the `UNIQUE` and `REF` lines the checker prints.
 
 ## Accept

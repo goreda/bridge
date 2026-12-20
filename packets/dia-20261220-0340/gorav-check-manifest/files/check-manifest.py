@@ -25,11 +25,14 @@ for d in duplicates:
 
 # Revision binding: every row's ref must be the ref the capture names, and each row must carry a
 # well-formed blob sha1. This is what ties the manifest to the snapshot it claims to describe.
+# The capture ref is taken as the whole field first and validated after, so "malformed" is a state
+# the checker can actually reach. Matching the sha pattern here would have made that branch dead code:
+# a value that failed the pattern would simply read as "no ref", which is a different defect.
 declared = ""
 ms = os.path.join(root, "MAIN-SHA.txt")
 if os.path.isfile(ms):
-    m = re.search(r"at capture:\s*([0-9a-f]{40})", open(ms, encoding="utf-8").read())
-    declared = m.group(1) if m else ""
+    m = re.search(r"at capture:[ \t]*(\S*)", open(ms, encoding="utf-8").read())
+    declared = (m.group(1) if m else "").strip()
 refs = set()
 for r in rows:
     ref = (r.get("ref") or "").strip()
@@ -37,7 +40,7 @@ for r in rows:
     if not re.fullmatch(r"[0-9a-f]{40}", (r.get("git_blob_sha1") or "").strip()):
         print(f"blob sha malformed {r['path']}")
         bad += 1
-    if declared and ref != declared:
+    if re.fullmatch(r"[0-9a-f]{40}", declared) and ref != declared:
         print(f"ref mismatch {r['path']} {ref or '(none)'} != {declared}")
         bad += 1
 if not declared:

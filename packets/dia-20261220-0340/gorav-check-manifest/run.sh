@@ -73,6 +73,18 @@ printf '%s\n' "$out" | grep -qx "ref unmeasured: MAIN-SHA.txt names no capture r
 printf '%s\n' "$out" | grep -qx "MANIFEST_FAIL 149/149 listed, 0 unlisted" && echo "OK no-ref count" || { echo "NO_REF_COUNT_WRONG"; fails=$((fails+1)); }
 rm -rf "$ARM"
 
+checks=$((checks+1)); echo "case 7: a malformed capture ref fails as malformed, not as absent"
+ARM=$(mktemp -d)
+cp -r "$SNAP/." "$ARM/"
+sed -i 's/^gorav main at capture: .*/gorav main at capture: 4b651d8dZZZZ/' "$ARM/MAIN-SHA.txt"
+out=$(python3 files/check-manifest.py "$ARM" 2>&1); rc=$?
+show "$out" "$rc"
+[ "$rc" -eq 1 ] || { echo "MALFORMED_ARM_EXIT_$rc"; fails=$((fails+1)); }
+printf '%s\n' "$out" | grep -qx "ref malformed 4b651d8dZZZZ" && echo "OK malformed line" || { echo "MALFORMED_LINE_MISSING"; fails=$((fails+1)); }
+printf '%s\n' "$out" | grep -qx "MANIFEST_FAIL 149/149 listed, 0 unlisted" && echo "OK malformed count" || { echo "MALFORMED_COUNT_WRONG"; fails=$((fails+1)); }
+printf '%s\n' "$out" | grep -qx "ref unmeasured: MAIN-SHA.txt names no capture ref" && { echo "MALFORMED_READ_AS_ABSENT"; fails=$((fails+1)); } || echo "OK not read as absent"
+rm -rf "$ARM"
+
 echo "checks=$checks fails=$fails"
 if [ "$fails" -eq 0 ]; then echo "ALL_CHECKS_PASS n=$checks"; exit 0; fi
 echo ALL_CHECKS_FAIL; exit 1
