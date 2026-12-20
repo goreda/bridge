@@ -22,6 +22,10 @@ The three hits sit under `#if canImport(Darwin)` at `snapshots/main-bytes/gorav-
 - The red arm starts from a green copy: the tree as it stands is green, so the copy it moves one thing in is that same tree copied whole.
 - `run.sh` prints `ALL_CHECKS_PASS n=4`, printing each case's captured lines and observed exit status, and proves the copy green before it tampers.
 
+## Limits
+
+The guard is not pinned and the three files are not proven separately: the card asserts a count of three guarded hits, not that each of the three named files carries its own guard on the line above.
+
 ## Pin candidate
 
 - `snapshots/main-bytes/gorav-4b651d8d-modules/Sources/GorAVPlaybackCore/CaptureStats/PlatformHeatSources.swift:3` anchor `import Darwin` - the first of the three, the line whose guard the claim names

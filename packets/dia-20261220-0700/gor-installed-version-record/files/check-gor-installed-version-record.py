@@ -64,7 +64,35 @@ if not head_ok:
     print("SHIPPED_HEADER %s" % shipped[0]); findings += 1
 if not receipt_ok:
     print("SHIPPED_RECEIPT %s" % (cells[6] if len(cells) == 7 else "?")); findings += 1
+receipt_name = cells[6] if len(cells) == 7 else ""
+receipt_path = None
+for dp, _, fs in os.walk(os.path.join(tree, "archive/gor")):
+    if receipt_name and receipt_name in fs:
+        receipt_path = os.path.join(dp, receipt_name)
+        break
+cited = None
+for dp, _, fs in os.walk(os.path.join(tree, "archive/gor/docs/receipts")):
+    for f in fs:
+        p2 = os.path.join(dp, f)
+        t2 = open(p2, encoding="utf-8", errors="replace").read()
+        if "install-receipts/" + receipt_name in t2:
+            cited = os.path.relpath(p2, tree)
+if receipt_path:
+    fields = {}
+    for line in open(receipt_path, encoding="utf-8", errors="replace").read().splitlines():
+        if "=" in line:
+            k, _, v = line.partition("=")
+            fields[k.strip()] = v.strip()
+    ok = (len(cells) == 7 and fields.get("delivery") == cells[1]
+          and fields.get("tree") == cells[2] and fields.get("build") == cells[3])
+    print("RECEIPT name=%s bytes=present fields=%s cited_by=%s" % (receipt_name, "ok" if ok else "MISMATCH", cited or "none"))
+    if not ok:
+        print("RECEIPT_FIELDS %s" % receipt_name); findings += 1
+else:
+    print("RECEIPT name=%s bytes=absent cited_by=%s" % (receipt_name, cited or "none"))
+    if not cited:
+        print("RECEIPT_CITE none"); findings += 1
 distinct = sorted(set(codes))
-print("RECORD_%s cases=%d codes=%s header=%d receipt=%s"
-      % ("OK" if findings == 0 else "FAIL", len(codes), ",".join(str(c) for c in distinct), len(HEADER), "ok" if receipt_ok else "FAIL"))
+print("RECORD_%s cases=%d codes=%s header=%d receipt=%s cited=%s"
+      % ("OK" if findings == 0 else "FAIL", len(codes), ",".join(str(c) for c in distinct), len(HEADER), "ok" if receipt_ok else "FAIL", os.path.basename(cited) if cited else "none"))
 sys.exit(0 if findings == 0 else 1)

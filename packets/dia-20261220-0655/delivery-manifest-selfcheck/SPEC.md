@@ -12,7 +12,7 @@ These two directories are the delivery lane's own evidence: a reader checks a nu
 
 ## What is on the bridge today
 
-At bridge `2fcf05f7` the first directory holds seven rows against seven files and the second three against three. `deliveries/gor-inventory-provenance-20261219-r2/MANIFEST.tsv` does not list itself, so the row set is the directory minus that file, and the checker prints the exclusion on its own `SCOPE` line instead of assuming it silently. The rows name `deliveries/gor-inventory-provenance-20261219/ARCHITECT-BLOCK.md`, `PROVENANCE.md`, `delta-new.tsv`, `delta-not-reproducible.tsv`, `inventory-a8153e1a-regen.tsv` and `inventory.py`, and `deliveries/gor-inventory-provenance-20261219-r2/ARCHITECT-BLOCK.md`, `PROVENANCE.md` and `histogram.py`.
+At bridge `2fcf05f7` the first directory holds seven rows against seven files and the second three against three. `deliveries/gor-inventory-provenance-20261219-r2/MANIFEST.tsv` does not list itself, so the row set is the directory minus that file, and the checker prints the exclusion on its own `SCOPE` line instead of assuming it silently. The rows name `deliveries/gor-inventory-provenance-20261219/ARCHITECT-BLOCK.md`, `PROVENANCE.md`, `check-delta-disjoint.py`, `delta-new.tsv`, `delta-not-reproducible.tsv`, `inventory-a8153e1a-regen.tsv` and `inventory.py` - seven - and `deliveries/gor-inventory-provenance-20261219-r2/ARCHITECT-BLOCK.md`, `PROVENANCE.md` and `histogram.py`.
 
 ## Acceptance (python3 only; no node, no Swift, no Xcode, no git)
 
@@ -21,6 +21,10 @@ At bridge `2fcf05f7` the first directory holds seven rows against seven files an
 - The count base is rows per directory, printed on that directory's own `ROWS` line and not asserted as a fixed number: the claim is that the row set equals the file set, so a directory that legitimately gains a file stays green while a row that does not match its file goes red. The findings are counted beside the row count, and each directory prints its own pair of lines, so one green directory cannot cover for the other.
 - The red arm starts from a green copy: the tree as it stands is green, so the copy it moves one thing in is that same tree copied whole.
 - `run.sh` prints `ALL_CHECKS_PASS n=4`, printing each case's captured lines and observed exit status, and proves the copy green before it tampers.
+
+## Limits
+
+The scope is the manifest against the directory it sits in: a file that is correct in both and wrong in what it says is not a finding here.
 
 ## Pin candidate
 

@@ -22,6 +22,10 @@ Sources holds 149 files: 146 Swift and the three C-module files of GorAVCAtomics
 - The red arm starts from a green copy: the tree as it stands is green, so the copy it moves one thing in is that same tree copied whole.
 - `run.sh` prints `ALL_CHECKS_PASS n=4`, printing each case's captured lines and observed exit status, and proves the copy green before it tampers.
 
+## Limits
+
+The wrapper counts 606 matching declaration lines, not 146 files: a file with two declarations is one file and two declarations, and the file count is printed on its own line rather than folded into the summary.
+
 ## Pin candidate
 
 - `snapshots/main-bytes/gorav-4b651d8d-modules/Sources/GorAVCore/Boundary.swift:13` anchor `public struct SessionID: Hashable, Sendable {` - the declaration the red arm duplicates

@@ -22,6 +22,10 @@ Read off the script's own text: one `./configure` invocation, 34 flags, `--disab
 - The red arm starts from a green copy: the tree as it stands is green, so the copy it moves one thing in is that same tree copied whole.
 - `run.sh` prints `ALL_CHECKS_PASS n=4`, printing each case's captured lines and observed exit status, and proves the copy green before it tampers.
 
+## Limits
+
+The scope is the order of the flags in the script's text; nothing here builds the provider, so a flag that configure would still reject passes.
+
 ## Pin candidate
 
 - `snapshots/bea7bd8d2404af0636dc4176d12bb923017fd6b5/archive/gor/tools/build-export-provider-macos.sh:54` anchor `--disable-everything` - the line of the configure call the order is measured against

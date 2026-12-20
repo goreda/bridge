@@ -26,6 +26,10 @@ A duplicate import inside an `#else` branch is not a duplicate for that branch, 
 - The red arm starts from a green copy: the tree as it stands is green, so the copy it moves one thing in is that same tree copied whole.
 - `run.sh` prints `ALL_CHECKS_PASS n=4`, printing each case's captured lines and observed exit status, and proves the copy green before it tampers.
 
+## Limits
+
+The 388-file corpus is not comparable with the earlier count of 10, there is no flat exit gate in this card, and the real land-check chain is not invoked: only its import_order line is read.
+
 ## Pin candidate
 
 - `snapshots/d13661aba-imports/archive/gor/tools/check-import-order.py:59` anchor `# #elseif / #else: same depth, new branch, new context` - the branch boundary the checker keys on

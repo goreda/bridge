@@ -22,6 +22,10 @@ All 149 files under Sources end with `\n`, and no file carries `\r\n`.
 - The red arm starts from a green copy: the tree as it stands is green, so the copy it moves one thing in is that same tree copied whole.
 - `run.sh` prints `ALL_CHECKS_PASS n=4`, printing each case's captured lines and observed exit status, and proves the copy green before it tampers.
 
+## Limits
+
+The scope is two byte properties - a final newline and the absence of a CRLF pair - and nothing here reads encoding, a stray carriage return that is not part of a pair, or what the file says.
+
 ## Pin candidate
 
 - `snapshots/main-bytes/gorav-4b651d8d-modules/Sources/GorAVCore/Boundary.swift:272` anchor `}` - the last line of the file the red arm strips the newline from

@@ -22,6 +22,10 @@ Read off `build.sh`: `whisper_pin_version="v1.9.6"`, `whisper_pin_sha256` the 64
 - The red arm starts from a green copy: the tree as it stands is green, so the copy it moves one thing in is that same tree copied whole.
 - `run.sh` prints `ALL_CHECKS_PASS n=4`, printing each case's captured lines and observed exit status, and proves the copy green before it tampers.
 
+## Limits
+
+The scope is the script's own text - the pin values, the sha check and its order - and the pinned tarball is not in the capture, so nothing here proves a whisper-live build.
+
 ## Pin candidate
 
 - `snapshots/bea7bd8d2404af0636dc4176d12bb923017fd6b5/archive/gor/build.sh:4794` anchor `whisper_pin_sha256="7ab15dc88022d2425ad94dcffd8abbf1b6d7018089b4e48d6b40780738e0b445"` - the assignment the red arm moves

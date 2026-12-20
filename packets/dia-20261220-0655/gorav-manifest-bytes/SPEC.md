@@ -22,6 +22,10 @@ FILES.tsv is the record of what this snapshot holds, and every card cut from the
 - The red arm starts from a green copy: the tree as it stands is green, so the copy it moves one thing in is that same tree copied whole.
 - `run.sh` prints `ALL_CHECKS_PASS n=4`, printing each case's captured lines and observed exit status, and proves the copy green before it tampers.
 
+## Limits
+
+The scope is one number per row - the size of the file that row names - and nothing here reads the bytes themselves: a file rewritten to the same byte count passes.
+
 ## Pin candidate
 
 - `snapshots/main-bytes/gorav-4b651d8d-modules/FILES.tsv:2` anchor `Sources/GorAVCAtomics/gorav_atomics.c` - the first data row, the row the red arm edits

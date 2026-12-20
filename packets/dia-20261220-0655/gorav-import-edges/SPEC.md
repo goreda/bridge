@@ -22,6 +22,10 @@ The five edges and their multiplicities are as the claim states, 25 import lines
 - The red arm starts from a green copy: the tree as it stands is green, so the copy it moves one thing in is that same tree copied whole.
 - `run.sh` prints `ALL_CHECKS_PASS n=4`, printing each case's captured lines and observed exit status, and proves the copy green before it tampers.
 
+## Limits
+
+The scope is a literal count of import lines per module pair, not a Swift dependency closure: a module reached through a re-export, a typealias or a conditional import is not an edge here.
+
 ## Pin candidate
 
 - `snapshots/main-bytes/gorav-4b651d8d-modules/Sources/GorAVPlaybackCore/Lane0Contract.swift:68` anchor `import GorAVCore` - one line of the GorAVPlaybackCore to GorAVCore edge the claim counts
