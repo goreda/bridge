@@ -725,6 +725,9 @@ class Rig:
                 absent_list.append(n)
         out = ["swift-check: typecheck files=%d missing=%d errors=%d targets=%d absent=%d excluded=%d"
                % (files, missing, errors, len(self.targets), absent, len(self.excluded_files & mn))]
+        built_mods = sum(1 for t in self.targets.values() if t.status == "ok")
+        out.append("swift-check: modules: built=%d of %d; a file in a module that did not build is "
+                   "attribution-only, never built" % (built_mods, len(self.targets)))
         out.append("swift-check: platform-blocked files=%d (macOS/Linux standard-library "
                    "differences: module moves, CFString bridging, thermalState)" % len(platform_files))
         out.append("swift-check: objc-blocked files=%d (Objective-C interop is unavailable on Linux; "
@@ -761,11 +764,13 @@ class Rig:
                     continue
                 ds = [d for k in set(keys) for d in self.targets[k].diags if d.kind == "error"]
                 own = [d for d in ds if self.norm(d.file) == f]
-                out.append("swift-check:   file %s: errors=%d stub-gaps=%d platform=%d objc=%d"
+                status = ",".join(sorted({self.targets[k].status for k in set(keys)}))
+                built = "built" if status == "ok" else "NOT-BUILT (attribution only)"
+                out.append("swift-check:   file %s: errors=%d stub-gaps=%d platform=%d objc=%d module=%s"
                            % (f, len([d for d in own if not d.gap and not d.objc and not d.platform]),
                               len([d for d in own if d.gap and not d.objc and not d.platform]),
                               len([d for d in own if d.platform]),
-                              len([d for d in own if d.objc])))
+                              len([d for d in own if d.objc]), built))
         if self.args.names:
             seen = set()
             for rel, d in red:

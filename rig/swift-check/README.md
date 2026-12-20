@@ -28,13 +28,29 @@ Output is one summary line, then the largest gap classes and error classes:
   product defect by itself.
 - `errors` — diagnostics that are not a missing declaration. This is the number that means something
   is wrong in the tree.
+- `platform-blocked` — files with a diagnostic that is a macOS-versus-Linux difference in the
+  standard libraries (a type that moved to FoundationNetworking/FoundationXML, CFString/String
+  bridging, ProcessInfo.thermalState). Not a stub gap and not a product error.
+- `objc-blocked` — files that need Objective-C interop (`@objc`, `#selector`). The Swift frontend
+  refuses that on Linux, so no stub can typecheck them here.
 - `absent` — manifest files that belong to no target (and are not an excluded nested package).
 - `excluded` — manifest files inside a package nested in another package's sources (lab fixtures).
   `--all-packages` typechecks those too.
 
 Exit 0 clean, 1 errors or gaps, 2 setup problem.
 
-`--names N` prints up to N diagnostics as `file:line:col: text`. `--gaps` prints the gap histogram,
+Every run also prints three standing lines: the `selfcheck` result, the `boundary` line (stub
+inventory and how many files keep Mac-only code behind `#if os(macOS)`), and, when the tree is clean,
+the sentence that says it is a Linux approximation rather than a Mac build. A clean run never says
+"green", "PASS" or "compiled".
+
+`--names N` prints up to N diagnostics as `file:line:col: text`. `--per-file` prints one line per
+manifest file with its own error, stub-gap, platform and objc counts, which is the form a lane needs
+when it only cares about the files it is about to ship. Each of those lines ends in
+`module=built` or `module=NOT-BUILT (attribution only)`, and the summary says how many modules built:
+a file inside a module that did not build has no diagnostic attributed to it, which is weaker than
+being built, and the output never lets the two read the same. Check the merged result of a branch,
+not the branches one at a time; a file can be clean alone and broken beside its neighbours. `--gaps` prints the gap histogram,
 which stub class is missing and the top symbols in it, plus `blocked-by-module`, the number of files
 each missing module is holding back. `--jobs N` sets parallelism (default 2; one CPU runs best at 1).
 `--continue` keeps going after an error inside a target: better diagnostics, several times slower.
@@ -85,5 +101,22 @@ and types, not Apple behaviour.** A missing declaration here is a gap in this di
 product defect, until the signature is checked against Apple's documentation. Where a symbol cannot
 be declared honestly, it stays missing and is counted; it is not faked into existence.
 
-Today: `XCTest` (the assertions and the test-case shape the tree uses, with XCTest's own autoclosure
-signatures). Everything else is still a gap and is reported per module.
+Today: `XCTest`; `AppKit`; `CoreGraphics`, `QuartzCore`, `ObjectiveC`, `Darwin`, `IOKit` (as a Clang
+module with the `ps` submodule); `CoreVideo`, `AudioUnit`, `AudioToolbox`, `CoreAudio`; and empty
+placeholder modules for the frameworks the tree imports but whose symbols are not yet declared
+(AVFoundation, Metal, CoreML, VideoToolbox, CoreMedia, CoreText, ImageIO, UniformTypeIdentifiers,
+Vision, Accelerate, CoreImage, ScreenCaptureKit, WebKit, ApplicationServices, Security, Compression,
+CryptoKit, CommonCrypto, CoreLocation, CoreMIDI). An empty module is honest: the import resolves and
+every symbol stays a counted gap. A guessed signature is not.
+
+One recorded limitation: `AURenderCallback` on macOS is a `@convention(c)` function pointer. A C
+calling convention cannot be declared over structs that exist only in a stub, so the attribute is
+dropped and the parameter list kept exact. A capturing closure passed where macOS demands a C
+function pointer would be accepted here; that is the one place these stubs are more permissive than
+the Mac.
+
+## The self-check
+
+A gate that cannot go red is not a gate, so every typecheck invocation writes a scratch package with
+one deliberate type error and runs the same pipeline on it. If the result is not red with the line
+named, the run prints `SELFCHECK FAILED` and exits 2.
