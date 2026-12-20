@@ -1302,3 +1302,16 @@ came back, and 249 stalls traced to that one pattern. `placed` alone produces no
 3. **A card in the wrong queue is as absent as a card in none.** The lab named by the card's own id series or by
    the queue file that named it decides which queue.
 
+## 117. Placement is a queue line plus an i2i push
+
+Main's instruction, 2026-12-20 08:24. The queue line was written for 47 cards and the labs' claim count stayed zero:
+the labs do not read the queue files. Work reaches them as an i2i message, and today's three returns came that way -
+their cards had been messaged to them before. The queue line is necessary and not sufficient.
+
+1. **Both, in one round.** The desk writes the card's queue line and hands that line to the i2i agent in the same
+   round. The queue line is the record; the i2i push is the work.
+2. **One card per line.** Card name, packet path, packet commit, the one-line claim, the command and the expected
+   line. The lab reads it in one line and runs it.
+3. **A line nobody sent is a card nobody has.** A card with a queue line and no push is still unplaced, and the
+   ledger saying otherwise is the lie the queue exists to prevent.
+
