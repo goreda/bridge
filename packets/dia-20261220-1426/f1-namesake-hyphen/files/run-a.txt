@@ -1,0 +1,5 @@
+# sh files/gate.sh --changed-files files/in-a/list.txt files/in-a
+check-structure: FILES-MODE 2 file(s) selected under <PACKET>/files/in-a
+check-structure: VIOLATION F1: <PACKET>/files/in-a/Sources/gor/Playback/Probe-Unit.swift does not declare its namesake type Probe-Unit
+check-structure: FAIL
+EXIT 1

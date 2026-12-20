@@ -1698,3 +1698,17 @@ gate with one character class widened, and two transcripts with their exit codes
    transcript that no longer matches its run cannot pass.
 4. **A residue is named, not hidden.** If the reversal leaves a finding behind, the card says which rule that finding
    belongs to, and does not fold it into the claim.
+
+## 142. Every clause of a claim names the packet file and line that supports it (main, 2026-12-20)
+
+Three cards were narrowed in one hour - `latest-snapshot-stale`, `stem-hyphen-defect` and `stem-hyphen-defect-r2` - and
+all three failed the same way: the claim was wider than the artifact. `stem-hyphen-defect-r2` said gate A was the tree's
+gate byte for byte, which the lab could not check because the snapshot's bytes were not in the cleared packet. The
+pre-gate had been asking whether the artifact runs, not whether the sentence is supported.
+
+1. **A clause with no file and line is deleted.** Before a card is cut, every clause in its claim names the packet file
+   and the line, row or cell that supports it. A clause that cannot name one is removed, not softened.
+2. **The packet is the evidence surface.** A claim that can only be checked against something outside the packet says so
+   in its own sentence, and does not borrow the authority of the run.
+3. **The pre-gate asks about the sentence too.** The desk's checks confirm the artifact runs; this rule adds the other
+   half - that what the card says is what the artifact shows.

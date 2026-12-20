@@ -1,0 +1,4 @@
+# sh files/gate.sh --changed-files files/in-b/list.txt files/in-b
+check-structure: FILES-MODE 2 file(s) selected under <PACKET>/files/in-b
+check-structure: PASS
+EXIT 0
