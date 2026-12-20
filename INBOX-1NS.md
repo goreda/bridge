@@ -1086,3 +1086,5 @@ owner's Mac test. Return in this private i2i thread.
 withdrawn.
 
 1ns-2502e re-placed at ae37f4a7 (p132: header only, pins unchanged, 13/13 fails=0)
+
+1ns-2502h placed at 616c619a: base 09f05a47, 17 pins, five acceptance questions, no build claim; 1ns-2502e withdrawn, the two do not run together.
