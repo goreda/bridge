@@ -30,7 +30,7 @@ Read: bridge `887cedd6`, gorav `c133e879`/`18accba0`, kni `0cd8aa87`, instinct `
   again, in2-209 stays withdrawn, in2-224 stays, no force-push.
 - C: in2 205 sits in the merge queue's own queue; no forced dispatch.
 - D: the stuck run's cause was NOT measured - recorded as such in the inbox block.
-- E: the croupier was opened by main (`agent-01M9N02MCW4QNR5R31BF7S2H8K`);
+- E: the croupier was opened by main (`<task agent>`);
   `docs/CROUPIER.tsv` exists on bridge main since `c45eedeb` (corrected 2026-12-12 14:46;
   the earlier "does not exist on main yet" line was stale).
 - The bridge architect inbox was opened, then removed: the channel is

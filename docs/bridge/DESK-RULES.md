@@ -1454,17 +1454,15 @@ pure additions; the same failure one day writes a row into the wrong place and n
 3. **Rule 116 still holds.** A row sent as data is not a placement until the croupier has written it and the i2i push has
    gone; the desk reads the row back by content on the tree before calling the card placed.
 
-## 126. A return row carries no peer message id on a public bridge
+## 126. A return row carries no peer message id on a public surface
 
-Main's instruction, 2026-12-20 10:28, after the 1ns group reported peer message ids in the public tree. The ledger had
-gained push and reply id columns at 10:20 and the ids written there were message identifiers from a private channel.
+Main's instruction, 2026-12-20 10:29. The returns ledger had gained push and reply columns and the identifiers written
+there were message ids from a private channel, on a bridge anyone can read.
 
 1. **No raw identity.** A return row on the public bridge carries no peer message id, no transport id and no phone
-   number. The cells hold `-`.
-2. **Attribution is four facts, and they are already on the row.** Card identity, packet commit, lab pin and the
-   timestamp name the return without a message id; a reader can check all four against the tree.
-3. **A raw identity stays private.** When a message id is genuinely needed, it lives in the private record, never in a
-   file that is published here.
-4. **Current text only.** The identifiers were removed from the current text; the history was not rewritten, and this
-   rule makes no claim about what earlier commits contain.
+   number; the cells hold `-`.
+2. **Attribution is four facts, all already on the row.** Card identity, packet commit, lab pin and timestamp name the
+   return, and a reader can check each of them against the tree without a message id.
+3. **A raw identity stays private.** Where a message id is genuinely needed it lives in the private record, never in a
+   file published here. This covers current text only: the history was not rewritten, and no claim is made about it.
 

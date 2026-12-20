@@ -93,7 +93,7 @@ final class HeadTracker: NSObject {
     var onGazeUpdate: ((BinocularGazeSample?) -> Void)?
     // MARK: - Sign correction (see class-level comment)
     /// Sign conventions, MEASURED end to end 2026-11-09 (owner report
-    /// phonemsg-01M70RPX610GYR2Y53DTTAC6TT: looking right shifted the
+    /// <owner message>: looking right shifted the
     /// picture LEFT, reversed from the natural
     /// content-follows-gaze semantic; full audit in
     /// tools/head_pose/pose_signs.py, pinned by Tests/HeadPose/test_pose_signs.py).
@@ -106,7 +106,7 @@ final class HeadTracker: NSObject {
     /// yaw +1: look right -> vr_yaw negative -> content pans RIGHT (with gaze).
     /// pitch -1: look down -> vr_pitch negative -> content pans DOWN (with gaze).
     /// roll +1: head tilts left -> picture top tips LEFT (world-fixed horizon;
-    /// owner report phonemsg-01M6NRH4AM433WJD2EKG18TP0Y confirms correct tilt
+    /// owner report <owner message> confirms correct tilt
     /// direction and requests stabilization of movement noise).
     private static let yawSign:   Double = 1.0
     private static let pitchSign: Double = -1.0

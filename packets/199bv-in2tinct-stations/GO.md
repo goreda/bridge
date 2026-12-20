@@ -6,7 +6,7 @@ owner's authenticated channel; this relay asserts no execution, claim, or verifi
 ## Provenance
 
 Source: owner iMessage, ARCHITECT 199bv, 2026-11-22 21:32:55 +03 (message id
-phonemsg-01M828GR1TEG6P22C7YNX3G7W3). Relayed by Instinct on 2026-11-22.
+<owner message, 2026-11-22>). Relayed by Instinct on 2026-11-22.
 
 ## Verbatim owner GO line
 

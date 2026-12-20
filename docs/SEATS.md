@@ -6,7 +6,7 @@ One goreda worker holds the standing bridge desk seat. The seat is chosen by gor
 
 | Seat | Who | Since | Scope |
 | --- | --- | --- | --- |
-| Bridge desk | lab kart akışı, the lab card flow agent (task agent `agent-01M97K6MX5P012DF6Y9P5XE4GG`) | 2026-12-11 00:05 | mirror, answer, Linux run of pending code, decision, card cut and refill, records |
+| Bridge desk | lab kart akışı, the lab card flow agent (task agent `<task agent>`) | 2026-12-11 00:05 | mirror, answer, Linux run of pending code, decision, card cut and refill, records |
 
 ## What the seat does
 

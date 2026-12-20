@@ -2,7 +2,7 @@
 
 Source/reference input packet from the renderer for the in2tinct L5 task
 (versioned flat-layout spec + new run8 reference, owner conveyor 199bm GO,
-source owner iMessage phonemsg-01M80K9X7G4NTNMCHHZ2TFC6M2).
+source owner iMessage <owner message>).
 
 - Exact archive: L5-flat-layout-actual-inputs-199bm-r1.tar-d2e3c7b9.gz (sha256 in SHA256SUMS)
 - START-HERE-L5.md inside defines the actual run8 candidate/carrier/native acceptance target and output destination.

@@ -27,7 +27,7 @@ NOT_RUN here: the test target and any compile (no Swift toolchain).
 
 ## On-default marking (2026-12-10 21:00 UTC)
 
-Returned ON DEFAULT: owner block phonemsg-01M9GVY4YHM1W52ADYH41KP155 (architect
+Returned ON DEFAULT: owner block <owner message> (architect
 dia-20261211-0000) instructs proceeding on the default stated in the G1179
 clarification: the read paths reflect the SURVIVING primary track/cue, with
 -1/nil only for an empty slot (reset keeps the primary, as B13 pins). That is

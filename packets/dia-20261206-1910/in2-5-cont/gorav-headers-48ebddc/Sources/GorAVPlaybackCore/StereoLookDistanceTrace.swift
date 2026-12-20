@@ -1,6 +1,6 @@
 import StereoLookNativeContract
 
-/// full182 (block182 owner order phonemsg-01M6PEZ10K9Y7Q3SGBNAVWTTQJ item 2,
+/// full182 (block182 owner order <owner message> item 2,
 /// owner channel 2026-11-05 21:19): "log d, s, the clamp flag and each
 /// fallback reason in the geom trace." This payload carries the native input
 /// owner's per-pull distance evaluation (StereoLookBaseEvaluation, owner
