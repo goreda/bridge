@@ -12262,3 +12262,13 @@ packets/dia-20261220-0312/1ns-2502h/TASK.md	goreda/bridge@616c619a624fc37de6261c
 packets/dia-20261220-0312/1ns-2502h/files/check_pins.py	goreda/bridge@616c619a624fc37de6261c4fb120e793fdc100e1	1ns-2502h	2026-12-20T03:12:12+03:00		
 packets/dia-20261220-0312/1ns-2502h/files/pins.tsv	goreda/bridge@616c619a624fc37de6261c4fb120e793fdc100e1	1ns-2502h	2026-12-20T03:12:12+03:00		
 packets/dia-20261220-0312/1ns-2502h/run.sh	goreda/bridge@616c619a624fc37de6261c4fb120e793fdc100e1	1ns-2502h	2026-12-20T03:12:12+03:00		
+packets/dia-20261220-0320/gor-hdr-ramp-callers-01/MANIFEST.tsv	goreda/bridge@1e05e6f1893d9f2af0f024b8e5d597ff26edfa67	gor-hdr-ramp-callers-01	2026-12-20T03:21:29+03:00		
+packets/dia-20261220-0320/gor-hdr-ramp-callers-01/TASK.md	goreda/bridge@1e05e6f1893d9f2af0f024b8e5d597ff26edfa67	gor-hdr-ramp-callers-01	2026-12-20T03:21:29+03:00		
+packets/dia-20261220-0320/gor-hdr-ramp-callers-01/files/check_pins.py	goreda/bridge@1e05e6f1893d9f2af0f024b8e5d597ff26edfa67	gor-hdr-ramp-callers-01	2026-12-20T03:21:29+03:00		
+packets/dia-20261220-0320/gor-hdr-ramp-callers-01/files/pins.tsv	goreda/bridge@1e05e6f1893d9f2af0f024b8e5d597ff26edfa67	gor-hdr-ramp-callers-01	2026-12-20T03:21:29+03:00		
+packets/dia-20261220-0320/gor-hdr-ramp-callers-01/run.sh	goreda/bridge@1e05e6f1893d9f2af0f024b8e5d597ff26edfa67	gor-hdr-ramp-callers-01	2026-12-20T03:21:29+03:00		
+packets/dia-20261220-0321/gor-reclaim-gate-01/MANIFEST.tsv	goreda/bridge@6c9e54a26c4916cd088930daf92773d69deba2af	gor-reclaim-gate-01	2026-12-20T03:23:12+03:00		
+packets/dia-20261220-0321/gor-reclaim-gate-01/TASK.md	goreda/bridge@6c9e54a26c4916cd088930daf92773d69deba2af	gor-reclaim-gate-01	2026-12-20T03:23:12+03:00		
+packets/dia-20261220-0321/gor-reclaim-gate-01/files/check_pins.py	goreda/bridge@6c9e54a26c4916cd088930daf92773d69deba2af	gor-reclaim-gate-01	2026-12-20T03:23:12+03:00		
+packets/dia-20261220-0321/gor-reclaim-gate-01/files/pins.tsv	goreda/bridge@6c9e54a26c4916cd088930daf92773d69deba2af	gor-reclaim-gate-01	2026-12-20T03:23:12+03:00		
+packets/dia-20261220-0321/gor-reclaim-gate-01/run.sh	goreda/bridge@6c9e54a26c4916cd088930daf92773d69deba2af	gor-reclaim-gate-01	2026-12-20T03:23:12+03:00		

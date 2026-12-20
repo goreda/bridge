@@ -309,3 +309,5 @@ Each card is on the bridge with its packet; claim one by naming it in your first
 - `gor-fade-ease-reach-01` - `packets/dia-20261219-2310/gor-fade-ease-reach-01/`
 - `gor-fade-completion-01` - `packets/dia-20261219-2310/gor-fade-completion-01/`
 - `gor-retention-conditions-01` - `packets/dia-20261219-2310/gor-retention-conditions-01/` - WITHDRAWN 2026-12-19 (triage block 2494 section 4)
+
+gor-reclaim-gate-01 placed at 6c9e54a2: 8 pins off delivered tree 09f05a47, reclaim at LifetimeRegistry.swift:317, proof gate at 48, registration at 249, release at 232, call sites AudioUnitSink.swift:425 and :1475.

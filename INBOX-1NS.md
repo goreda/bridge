@@ -1088,3 +1088,5 @@ withdrawn.
 1ns-2502e re-placed at ae37f4a7 (p132: header only, pins unchanged, 13/13 fails=0)
 
 1ns-2502h placed at 616c619a: base 09f05a47, 17 pins, five acceptance questions, no build claim; 1ns-2502e withdrawn, the two do not run together.
+
+gor-hdr-ramp-callers-01 placed at 1e05e6f1: 5 pins off delivered tree 09f05a47 (photon.lua 8348 lines, blob 3471d006), the write at 5679 and the two apply callers at 5903 and 5959 with caller 2 gate at 5958.
