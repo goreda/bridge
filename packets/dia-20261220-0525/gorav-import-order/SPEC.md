@@ -12,7 +12,9 @@ SubtitleTypography.swift imports Foundation at line 5 and again at line 84, the 
 
 ## What is on the bridge today
 
-Sources/GorAVSubtitles/SubtitleTypography.swift:84 - `import Foundation`; the same file also carries it in its header block. Seven other files import inside `#if canImport(...)` blocks, which is conditional compilation and out of scope: the checker must treat `#if/#else/#endif` as non-declarations, or it will report those seven as defects.
+Sources/GorAVSubtitles/SubtitleTypography.swift:84 - `import Foundation`; the same file also carries it in its header block.
+
+The delivery tree's line numbers differ from the snapshot's (there the header import is line 1, not line 5); the check matches by content, not by line. Seven other files import inside `#if canImport(...)` blocks, which is conditional compilation and out of scope: the checker must treat `#if/#else/#endif` as non-declarations, or it will report those seven as defects.
 
 ## Acceptance (python3 only; no node, no Swift, no Xcode, no git)
 
