@@ -31,6 +31,8 @@ while [ $# -gt 0 ]; do case "$1" in
   --all-files) EXTRA+=(--all-files); shift;;
   --clean) EXTRA+=(--clean); shift;;
   --debug) EXTRA+=(--debug); shift;;
+  --per-file) EXTRA+=(--per-file); shift;;
+  --continue) EXTRA+=(--continue); shift;;
   *) echo "usage: run.sh --manifest LIST [--mode parse|typecheck] [--root DIR] [--asm] [--swift-home DIR] [--names N] [--gaps] [--jobs N]" >&2; exit 2;;
 esac; done
 [ -n "$MANIFEST" ] && [ -f "$MANIFEST" ] || { echo "swift-check: --manifest LIST is required" >&2; exit 2; }

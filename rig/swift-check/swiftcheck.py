@@ -59,6 +59,18 @@ class Diag:
                 or "cannot find type 'Selector'" in self.text)
 
     @property
+    def platform(self):
+        """A macOS-versus-Linux difference in the standard libraries: a type that
+        moved module on Linux, or a bridging conversion Linux Foundation does not
+        implement. Not a stub gap and not a product error."""
+        t = self.text
+        return ("has moved to the FoundationNetworking module" in t
+                or "has moved to the FoundationXML module" in t
+                or "is not convertible to 'CFString'" in t
+                or "'CFString' is not convertible to 'String'" in t
+                or "has no member 'thermalState'" in t)
+
+    @property
     def gap(self):
         t = self.text
         return bool(GAP_MODULE.search(t) or GAP_SYMBOL.search(t) or GAP_TYPE.search(t)
@@ -675,6 +687,7 @@ class Rig:
         err_classes = Counter()
         red = []
         objc_files = set()
+        platform_files = set()
         blocked = Counter()
         absent_list = []
         for key, t in self.targets.items():
@@ -683,9 +696,9 @@ class Rig:
                 continue
             files += len(w)
             errs = [d for d in t.diags if d.kind == "error"]
-            gaps = [d for d in errs if d.gap and not d.objc]
+            gaps = [d for d in errs if d.gap and not d.objc and not d.platform]
             objc = [d for d in errs if d.objc]
-            real = [d for d in errs if not d.gap and not d.objc]
+            real = [d for d in errs if not d.gap and not d.objc and not d.platform]
             for d in objc:
                 objc_files.add(self.norm(d.file))
             for d in gaps:
@@ -697,6 +710,9 @@ class Rig:
                 errors += 1
                 err_classes[self.klass(d.text)] += 1
                 red.append((self.norm(d.file), d))
+            for d in errs:
+                if d.platform:
+                    platform_files.add(self.norm(d.file))
             if t.status in ("error", "blocked") and not real:
                 missing += len(w)
                 blocked[t.status] += len(w)
@@ -709,6 +725,8 @@ class Rig:
                 absent_list.append(n)
         out = ["swift-check: typecheck files=%d missing=%d errors=%d targets=%d absent=%d excluded=%d"
                % (files, missing, errors, len(self.targets), absent, len(self.excluded_files & mn))]
+        out.append("swift-check: platform-blocked files=%d (macOS/Linux standard-library "
+                   "differences: module moves, CFString bridging, thermalState)" % len(platform_files))
         out.append("swift-check: objc-blocked files=%d (Objective-C interop is unavailable on Linux; "
                    "no stub can move this)" % len(objc_files))
         for i, (cls, n) in enumerate(gap_classes.most_common(5), 1):
@@ -736,6 +754,18 @@ class Rig:
             for mod, syms in sorted(gap_symbols.items(), key=lambda kv: -sum(kv[1].values())):
                 top = ", ".join("%s(%d)" % kv for kv in syms.most_common(5))
                 out.append("swift-check: gap %s top: %s" % (mod, top))
+        if self.args.per_file:
+            for f in sorted(mn):
+                keys = self.by_file.get(f)
+                if not keys:
+                    continue
+                ds = [d for k in set(keys) for d in self.targets[k].diags if d.kind == "error"]
+                own = [d for d in ds if self.norm(d.file) == f]
+                out.append("swift-check:   file %s: errors=%d stub-gaps=%d platform=%d objc=%d"
+                           % (f, len([d for d in own if not d.gap and not d.objc and not d.platform]),
+                              len([d for d in own if d.gap and not d.objc and not d.platform]),
+                              len([d for d in own if d.platform]),
+                              len([d for d in own if d.objc])))
         if self.args.names:
             seen = set()
             for rel, d in red:
@@ -791,6 +821,8 @@ def main():
                     help="keep going after an error in every file of a target (slow on one CPU)")
     ap.add_argument("--debug", action="store_true", help="per-target lines on stderr")
     ap.add_argument("--ffmpeg-include", help="include path of an extracted ffmpeg provider")
+    ap.add_argument("--per-file", action="store_true",
+                    help="one line per manifest file: its own errors, stub gaps, platform and objc counts")
     ap.add_argument("--no-selfcheck", action="store_true",
                     help="skip the scratch-tree red check (the driver's own recursion guard)")
     ap.add_argument("--clean", action="store_true")
