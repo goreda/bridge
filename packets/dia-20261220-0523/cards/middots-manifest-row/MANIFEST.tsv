@@ -1,0 +1,6 @@
+path	bytes	sha256	role
+files/check-middots-manifest-row.py	1066	8247736145abdebf2f57d44458d07ca99eccbc1417e12797fc22141fc142d2cd	payload
+files/check-pins.py	1211	d789ff1f350e39da586a495ee09489637549b8742904ea7fa569f9040e467e9b	payload
+files/pins.tsv	48	bb5f37e78defd1d5b735bd4da26b172807d96c4646829401f1150ba716410dc3	payload
+SPEC.md	888	59c6fbe2c9b463ea7d1b1f7ece09ba0d724bdbacd7ec1ae8be1e54f5b0dae5ac	card
+run.sh	1574	d0a451abbdaa2ddf0264375de1f97198f859c47886b8b814c587323124f839ee	check

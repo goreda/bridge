@@ -1,0 +1,2 @@
+path	line	anchor	role
+Sources/GorAVCAtomics/gorav_atomics.h	28	static inline void *gorav_acell_create(uint64_t initial) {	target
