@@ -12647,3 +12647,8 @@ packets/dia-20261220-1205/in2-facade-routed-kind-cell/files/inventory-speed.tsv	
 packets/dia-20261220-1205/in2-facade-routed-kind-cell/files/pins.tsv	goreda/bridge@4c97c6c5fdd18f0e92443cf5fdf140feef30c2f0	in2-facade-routed-kind-cell	2026-12-20T12:05:57+03:00				
 packets/dia-20261220-1205/in2-facade-routed-kind-cell/files/routed-speed.tsv	goreda/bridge@4c97c6c5fdd18f0e92443cf5fdf140feef30c2f0	in2-facade-routed-kind-cell	2026-12-20T12:05:57+03:00				
 packets/dia-20261220-1205/in2-facade-routed-kind-cell/run.sh	goreda/bridge@4c97c6c5fdd18f0e92443cf5fdf140feef30c2f0	in2-facade-routed-kind-cell	2026-12-20T12:05:57+03:00				
+deliveries/gor-routed-kind-fill-20261220/FILL-NOTE.md	goreda/bridge@fd95f14099fd7a475387166b880ac6e71afd1a0f	no card	2026-12-20T12:09:31+03:00				
+deliveries/gor-routed-kind-fill-20261220/MANIFEST.tsv	goreda/bridge@fd95f14099fd7a475387166b880ac6e71afd1a0f	no card	2026-12-20T12:09:31+03:00				
+deliveries/gor-routed-kind-fill-20261220/check-kind-cell.py	goreda/bridge@fd95f14099fd7a475387166b880ac6e71afd1a0f	no card	2026-12-20T12:09:31+03:00				
+deliveries/gor-routed-kind-fill-20261220/fill.py	goreda/bridge@fd95f14099fd7a475387166b880ac6e71afd1a0f	no card	2026-12-20T12:09:32+03:00				
+deliveries/gor-routed-kind-fill-20261220/routed-sites-filled.tsv	goreda/bridge@fd95f14099fd7a475387166b880ac6e71afd1a0f	no card	2026-12-20T12:09:32+03:00				
