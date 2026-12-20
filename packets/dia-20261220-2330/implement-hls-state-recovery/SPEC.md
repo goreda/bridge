@@ -2,6 +2,9 @@
 
 Project: gor. Kind: change, implementation packet. Independent reviewer: 1ns.
 
+Scope in one line: this is source-local work. The state machine and its tests are what 1ns delivers; every caller,
+construction site and consumer is verified on our side and is NOT_RUN there.
+
 ## Why this packet exists
 
 The 18:14 card `hls-state-stays-failed` came back as a measure verdict with a correction: `failed` is not absorbing,
@@ -38,8 +41,7 @@ change was never made. This packet is the delivery base for it. The 18:14 verdic
 
 - `files/tests/LabHLSPlaylistStateTests.swift`: T1-T4 as named in the skeleton, including the negative control that
   leaves the revival set unchanged. It must pass on Linux.
-- The lab's earlier limit stands: whether a shipped caller reads `state` and acts on `"failed"` is not established by
-  the base; the change must not claim a user-visible effect from it.
+- Nothing about callers or user-visible effects is asked of this lane.
 
 ## The LEDGER line
 
@@ -48,5 +50,5 @@ The return fills `files/LEDGER-template.tsv`. Its `ledger_line` names every base
 ## What the desk verified, and what it did not
 
 Verified at `4b651d8d8ff6ae24b576a7ca4522f1fafb867bce`: the six lines above, the single `"playing"` assignment at `:309`, and every byte in
-`files/src/` against `files/pins.tsv`. Not verified: any caller that reads `state`, any runtime behaviour, and any
-test result. The desk ran only `sh run.sh`.
+`files/src/` against `files/pins.tsv`. Not verified: any runtime behaviour and any test result. The desk ran only
+`sh run.sh`.

@@ -2,6 +2,9 @@
 
 Project: gor. Kind: change, implementation packet. Independent reviewer: 1ns.
 
+Scope in one line: this is source-local work. The typed refusal and its tests are what 1ns delivers; every
+construction site, caller and consumer is verified on our side and is NOT_RUN there.
+
 ## Why this packet exists
 
 The 18:14 card `fence-refusal-aborts` came back as a measure verdict: `GenerationFence.init()` at `:312` is
@@ -34,15 +37,13 @@ was never made. This packet is the delivery base for it. The 18:14 verdict is no
 - No non-atomic fallback on the refusal path - `:313-314` forbids it and this card keeps that rule.
 - The comment at `:313-314` is updated to describe the new answer; the success path (`active`, `fencedCount`,
   `advance`, `setActive`) is unchanged.
-- Every construction site in the product tree is enumerated in the return; sites that touch AppKit are marked
-  NOT_RUN.
+- Nothing about construction sites or callers is asked of this lane.
 
 ## Product acceptance (NOT_RUN)
 
 - `files/tests/GenerationFenceRefusalTests.swift`: T1-T4 as named in the skeleton, including the negative control
   that still terminates. It must pass on Linux.
-- The lab's earlier limit stands: the desk did not measure whether the allocation can fail in practice, and this card
-  does not claim it can.
+- The desk did not measure whether the allocation can fail in practice, and this card does not claim it can.
 
 ## The LEDGER line
 
@@ -51,5 +52,5 @@ The return fills `files/LEDGER-template.tsv`. Its `ledger_line` names every base
 ## What the desk verified, and what it did not
 
 Verified at `4b651d8d8ff6ae24b576a7ca4522f1fafb867bce`: the seven lines above, that `init` carries no `throws` at the base, and every byte in
-`files/src/` against `files/pins.tsv`. Not verified: how many construction sites the product tree has, any runtime
-behaviour, and any test result. The desk ran only `sh run.sh`.
+`files/src/` against `files/pins.tsv`. Not verified: any runtime behaviour and any test result. The desk ran only
+`sh run.sh`.

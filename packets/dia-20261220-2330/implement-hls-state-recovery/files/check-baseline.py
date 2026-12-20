@@ -31,6 +31,14 @@ for p in pins:
                 sys.exit('REDACT_LINE_MISMATCH %d' % n)
     else:
         sys.exit('PIN_COPY_STATE_UNKNOWN '+state)
+desk = []
+if os.path.exists('files/desk-sources.tsv'):
+    for d in rows('files/desk-sources.tsv'):
+        b = open(d['copy'],'rb').read()
+        if len(b) != int(d['bytes']) or digest(b) != d['sha256']:
+            sys.exit('DESK_SOURCE_MISMATCH '+d['copy'])
+        src[d['path']] = b
+        desk.append(d)
 a = rows('files/anchors.tsv')
 if not a: sys.exit('PIN_NO_ANCHORS')
 for r in a:
@@ -38,4 +46,4 @@ for r in a:
     i = int(r['line']) - int(r['first_line'])
     if not 0 <= i < len(lines) or digest(lines[i]) != r['sha256']:
         sys.exit('PIN_LINE_MISMATCH '+r['path']+':'+r['line'])
-print('BASELINE_PINS_OK anchors=%d pins=%d copy=%s product=NOT_RUN' % (len(a), len(pins), pins[0].get('copy_state','EXACT')))
+print('BASELINE_PINS_OK anchors=%d pins=%d desk=%d copy=%s product=NOT_RUN' % (len(a), len(pins), len(desk), pins[0].get('copy_state','EXACT')))

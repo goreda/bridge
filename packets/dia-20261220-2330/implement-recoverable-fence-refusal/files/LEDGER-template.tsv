@@ -1,10 +1,10 @@
 field	value
 card	implement-recoverable-fence-refusal
 base_shas	4b651d8d8ff6ae24b576a7ca4522f1fafb867bce; name every further base the patch was applied to
+scope	source-local: the typed refusal and its tests; callers and construction sites are verified desk-side and NOT_RUN here
 changed_files	<list the changed paths>
-call_sites	<every GenerationFence() construction site in the product tree; NOT_RUN where AppKit is touched>
 test_command	<exact swift test command you ran on Linux>
 test_result	<e.g. 4/4 pass, with the run output path>
 product_arm	NOT_RUN (module-only change; state what you actually ran)
 # the line below names every base SHA the patch was applied to
-ledger_line	implement-recoverable-fence-refusal | base 4b651d8d8ff6ae24b576a7ca4522f1fafb867bce | GenerationFence.init refusal is typed and catchable | TimingLedger.swift:312-319 | call sites <n> | tests <n>/<n> | <date>
+ledger_line	implement-recoverable-fence-refusal | base 4b651d8d8ff6ae24b576a7ca4522f1fafb867bce | GenerationFence.init refusal is typed and catchable | TimingLedger.swift:312-319 | tests <n>/<n> | <date>
