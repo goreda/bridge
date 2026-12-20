@@ -1243,3 +1243,7 @@ The `n=` in an inbox placement line is the number that card's own run prints (`A
 ## 108. An empty status in `docs/DISPATCH.tsv` means placed and not accepted
 
 An empty status cell means the card landed and no acceptance was recorded: a read-only outside review that returns does not fill it, so a blank there is never read as accepted.
+
+## 109. One card-text name per packet: SPEC.md, never both
+
+A packet carries its card text under one name - SPEC.md on cards cut from 2026-12-20 on, TASK.md on the older ones - and a revision that moves a card to SPEC.md keeps the "authoritative card text is SPEC.md" line in that packet rather than shipping both files.

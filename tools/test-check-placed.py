@@ -8,7 +8,9 @@ in and a test against the real ledger would change it:
      PLACED_NO_PACKET;
   2. the same missing row, marked withdrawn in docs/DISPATCH.tsv, is skipped and counted, and the
      run exits 0;
-  3. a withdrawn row never prints PLACED_NO_PACKET, so a real missing packet cannot hide behind it.
+  3. a withdrawn row never prints PLACED_NO_PACKET, so a real missing packet cannot hide behind it;
+  4. a packet whose card text is SPEC.md stands, and one carrying both names is found by SPEC.md, so
+     the two card-text names do not produce a false "without a packet".
 """
 import os
 import shutil
@@ -65,7 +67,23 @@ def main():
         else:
             print("FAIL case 3"); print(out); fails += 1
 
-    print("checks=3 fails=%d" % fails)
+    with tempfile.TemporaryDirectory() as root:
+        build(root, [])
+        os.rename(os.path.join(root, "packets", "dia-1", "card-a", "TASK.md"),
+                  os.path.join(root, "packets", "dia-1", "card-a", "SPEC.md"))
+        os.makedirs(os.path.join(root, "packets", "dia-1", "card-b"))
+        open(os.path.join(root, "packets", "dia-1", "card-b", "SPEC.md"), "w").write("# b\n")
+        open(os.path.join(root, "packets", "dia-1", "card-b", "TASK.md"), "w").write("# b\n")
+        for cmd in (["git", "add", "-A"],
+                    ["git", "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "spec"]):
+            subprocess.run(cmd, cwd=root, check=True)
+        rc, out = run(root)
+        if rc == 0 and "PLACED_OK 2 row(s), 0 without a packet" in out and "PLACED_NAMES spec=2" in out:
+            print("OK case 4: a SPEC.md packet stands, and a packet with both names is found by SPEC.md")
+        else:
+            print("FAIL case 4"); print(out); fails += 1
+
+    print("checks=4 fails=%d" % fails)
     print("SELFTEST_OK" if fails == 0 else "SELFTEST_FAIL")
     return 0 if fails == 0 else 1
 

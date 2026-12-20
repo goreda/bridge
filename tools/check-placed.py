@@ -8,8 +8,9 @@ bridge had no artifact for, which the queue then had to row or leave unrowed. Bo
 wrong: a row for a packet that does not exist makes the queue lie, and leaving it unrowed makes the
 rule-82 counter report a link nobody can close.
 
-So the check is the desk's, not the cutter's: a row stands only while `git cat-file -e <ref>:<path>/TASK.md`
-succeeds. The ref is read from the command line (the caller fetches first), and the ref it checked is
+So the check is the desk's, not the cutter's: a row stands only while `git cat-file -e <ref>:<path>/SPEC.md`
+or `git cat-file -e <ref>:<path>/TASK.md` succeeds. The card text carries one name per packet: SPEC.md on
+cards cut from 2026-12-20 on, TASK.md on the older ones, and SPEC.md wins where a packet carries both. The ref is read from the command line (the caller fetches first), and the ref it checked is
 printed, so a stale clone cannot silently pass or fail a row.
 
 Usage:
@@ -23,8 +24,9 @@ or hide a real missing packet behind a familiar number. Withdrawn rows are count
 
 Prints one line per row that fails:
 
-    PLACED_NO_PACKET <card> <packet path> (no TASK.md at <ref>)
+    PLACED_NO_PACKET <card> <packet path> (no SPEC.md or TASK.md at <ref>)
     PLACED_WITHDRAWN <n> row(s) skipped, withdrawn in docs/DISPATCH.tsv
+    PLACED_NAMES spec=<n> task=<m>       # which card-text name each standing row was found by
     PLACED_OK <n> row(s), <bad> without a packet (ref <ref>)
 
 Exit 0 only when every row that is not withdrawn has its packet.
@@ -82,12 +84,23 @@ def withdrawn_cards():
     return out
 
 
-def has_packet(ref, packet):
+CARD_TEXT_NAMES = ("SPEC.md", "TASK.md")
+
+
+def packet_name(ref, packet):
+    """Which card-text file the packet carries: SPEC.md first, then TASK.md, else None."""
     if not packet:
-        return False
-    r = subprocess.run(["git", "-C", ROOT, "cat-file", "-e", f"{ref}:{packet}/TASK.md"],
-                       capture_output=True, text=True)
-    return r.returncode == 0
+        return None
+    for name in CARD_TEXT_NAMES:
+        r = subprocess.run(["git", "-C", ROOT, "cat-file", "-e", f"{ref}:{packet}/{name}"],
+                           capture_output=True, text=True)
+        if r.returncode == 0:
+            return name
+    return None
+
+
+def has_packet(ref, packet):
+    return packet_name(ref, packet) is not None
 
 
 def main(argv):
@@ -112,15 +125,19 @@ def main(argv):
     skipped = len(rows) - len(kept)
     if skipped:
         print(f"PLACED_WITHDRAWN {skipped} row(s) skipped, withdrawn in docs/DISPATCH.tsv")
-    bad = [r for r in kept if not has_packet(a.ref, r["packet"])]
+    names = {id(r): packet_name(a.ref, r["packet"]) for r in kept}
+    bad = [r for r in kept if names[id(r)] is None]
     for r in bad:
         print(f"PLACED_NO_PACKET {r['card']} {r['packet'] or '(no path)'} "
-              f"(no TASK.md at {a.ref})")
+              f"(no SPEC.md or TASK.md at {a.ref})")
     if a.prune and bad:
         keep = [r for r in kept if has_packet(a.ref, r["packet"])]
         write_tsv(PLACED, COLS, keep)
         print(f"PLACED_PRUNED {len(rows) - len(keep)} row(s); {len(keep)} kept")
         rows, kept, bad = keep, keep, []
+    spec = sum(1 for r in kept if names[id(r)] == "SPEC.md")
+    task = sum(1 for r in kept if names[id(r)] == "TASK.md")
+    print(f"PLACED_NAMES spec={spec} task={task} (ref {a.ref})")
     print(f"PLACED_OK {len(kept)} row(s), {len(bad)} without a packet (ref {a.ref})")
     return 1 if bad else 0
 
