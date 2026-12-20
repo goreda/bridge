@@ -1,4 +1,4 @@
-path	bytes	sha256	role
-files/check-main-sha-blobs.py	960	ed81624a639a1510f7c4e078eddb35cdeace0f6246fec5c3ee217b8d0dccdf03	payload
-TASK.md	2124	d833a8a442209419bc02480963ba9b42ded084c09e27aa80e61aa0e2f1e3c2ee	card
-run.sh	1444	69c1fa010bd1854e5617415abe874af4431bca260171f54d7e93b0ba5f8a5380	check
+path	bytes	sha256
+SPEC.md	1827	7404a40f58bd0f673c6e7ae474c06d14f9c028814cd4391cbbd673d6cf48f17d
+files/check-main-sha-blobs.py	2083	318d27761fcb45a93af551ee0ac6d9ec4cae1fa34dcc33a2dcefcc02dc7a16af
+run.sh	2768	51cbc898743608119924d73ee5fc8910c8815d22edabcfc10a091b8b94495781
