@@ -4175,7 +4175,7 @@ returns/1ns-208/round112-superseded/SHA256SUMS	goreda/bridge@0dcaf33e6bf063719f0
 returns/1ns-208/round112-superseded/SubtitleCueOutput.swift	goreda/bridge@0dcaf33e6bf063719f0d6b1c8d1ebc6670bf8796	1ns-208	2026-12-10T12:20:00+03:00	2026-12-12T14:34:12+03:00	
 returns/1ns-208/round112-superseded/base-SubtitleCueOutput.swift	goreda/bridge@0dcaf33e6bf063719f0d6b1c8d1ebc6670bf8796	1ns-208	2026-12-10T12:20:00+03:00	2026-12-12T14:34:12+03:00	
 returns/1ns-208/round112-superseded/main.swift	goreda/bridge@0dcaf33e6bf063719f0d6b1c8d1ebc6670bf8796	1ns-208	2026-12-10T12:20:00+03:00	2026-12-12T14:34:12+03:00	
-returns/1ns-209/1ns-209/README.md	goreda/bridge@9c90377fc8836c81a72e98bff7fa029155e2d2c2	1ns-209	2026-12-11T00:15:22+03:00	2026-12-12T14:34:12+03:00	
+returns/1ns-209/1ns-209/README.md	goreda/bridge@df1aa5d182fe37c490b67461196d5416927ea954	1ns-209	2026-12-20T10:30:42+03:00	2026-12-12T14:34:12+03:00	
 returns/1ns-209/1ns-209/SHA256SUMS	goreda/bridge@9c90377fc8836c81a72e98bff7fa029155e2d2c2	1ns-209	2026-12-11T00:15:22+03:00	2026-12-12T14:34:12+03:00	
 returns/1ns-209/1ns-209/SubtitleController.swift	goreda/bridge@9c90377fc8836c81a72e98bff7fa029155e2d2c2	1ns-209	2026-12-11T00:15:22+03:00	2026-12-12T14:34:12+03:00	
 returns/1ns-209/1ns-209/SubtitleControllerTests.swift	goreda/bridge@9c90377fc8836c81a72e98bff7fa029155e2d2c2	1ns-209	2026-12-11T00:15:22+03:00	2026-12-12T14:34:12+03:00	
@@ -4184,13 +4184,13 @@ returns/1ns-209/DESK-NOTE.txt	goreda/bridge@9c90377fc8836c81a72e98bff7fa029155e2
 returns/1ns-21/CameraPipLayoutChecks.swift	goreda/bridge@84c15791c39f078728e9fa4e0128d54bba8f86c5	1ns-21	2026-12-07T16:22:44+03:00	2026-12-12T14:34:12+03:00	
 returns/1ns-21/CameraWireframeChecks.swift	goreda/bridge@84c15791c39f078728e9fa4e0128d54bba8f86c5	1ns-21	2026-12-07T16:22:44+03:00	2026-12-12T14:34:12+03:00	
 returns/1ns-21/STALE-BATCH.md	goreda/bridge@84c15791c39f078728e9fa4e0128d54bba8f86c5	1ns-21	2026-12-07T16:22:44+03:00	2026-12-12T14:34:12+03:00	
-returns/1ns-210/1ns-210/README.md	goreda/bridge@9c90377fc8836c81a72e98bff7fa029155e2d2c2	1ns-210	2026-12-11T00:15:22+03:00	2026-12-12T14:34:12+03:00	
+returns/1ns-210/1ns-210/README.md	goreda/bridge@df1aa5d182fe37c490b67461196d5416927ea954	1ns-210	2026-12-20T10:30:42+03:00	2026-12-12T14:34:12+03:00	
 returns/1ns-210/1ns-210/SHA256SUMS	goreda/bridge@9c90377fc8836c81a72e98bff7fa029155e2d2c2	1ns-210	2026-12-11T00:15:22+03:00	2026-12-12T14:34:12+03:00	
 returns/1ns-210/1ns-210/SubtitleController.swift	goreda/bridge@9c90377fc8836c81a72e98bff7fa029155e2d2c2	1ns-210	2026-12-11T00:15:22+03:00	2026-12-12T14:34:12+03:00	
 returns/1ns-210/1ns-210/SubtitleControllerTests.swift	goreda/bridge@9c90377fc8836c81a72e98bff7fa029155e2d2c2	1ns-210	2026-12-11T00:15:22+03:00	2026-12-12T14:34:12+03:00	
 returns/1ns-210/1ns-210/base-SubtitleController.swift	goreda/bridge@9c90377fc8836c81a72e98bff7fa029155e2d2c2	1ns-210	2026-12-11T00:15:22+03:00	2026-12-12T14:34:12+03:00	
 returns/1ns-210/DESK-NOTE.txt	goreda/bridge@9c90377fc8836c81a72e98bff7fa029155e2d2c2	1ns-210	2026-12-11T00:15:22+03:00	2026-12-12T14:34:12+03:00	
-returns/1ns-211/1ns-211/README.md	goreda/bridge@9c90377fc8836c81a72e98bff7fa029155e2d2c2	1ns-211	2026-12-11T00:15:22+03:00	2026-12-12T14:34:12+03:00	
+returns/1ns-211/1ns-211/README.md	goreda/bridge@df1aa5d182fe37c490b67461196d5416927ea954	1ns-211	2026-12-20T10:30:42+03:00	2026-12-12T14:34:12+03:00	
 returns/1ns-211/1ns-211/SHA256SUMS	goreda/bridge@9c90377fc8836c81a72e98bff7fa029155e2d2c2	1ns-211	2026-12-11T00:15:22+03:00	2026-12-12T14:34:12+03:00	
 returns/1ns-211/1ns-211/SubtitleController.swift	goreda/bridge@9c90377fc8836c81a72e98bff7fa029155e2d2c2	1ns-211	2026-12-11T00:15:22+03:00	2026-12-12T14:34:12+03:00	
 returns/1ns-211/1ns-211/SubtitleControllerTests.swift	goreda/bridge@9c90377fc8836c81a72e98bff7fa029155e2d2c2	1ns-211	2026-12-11T00:15:22+03:00	2026-12-12T14:34:12+03:00	
@@ -6117,7 +6117,7 @@ returns/in2-148/FaceHoldWire.swift	goreda/bridge@7ca1f8ec2259beffb834f2068d9437e
 returns/in2-148/REPORT.md	goreda/bridge@7ca1f8ec2259beffb834f2068d9437e4b9724868	in2-148	2026-12-10T02:30:00+03:00	2026-12-12T14:34:12+03:00	
 returns/in2-148/SHA256SUMS	goreda/bridge@7ca1f8ec2259beffb834f2068d9437e4b9724868	in2-148	2026-12-10T02:30:00+03:00	2026-12-12T14:34:12+03:00	
 returns/in2-148/Sensing.diff	goreda/bridge@7ca1f8ec2259beffb834f2068d9437e4b9724868	in2-148	2026-12-10T02:30:00+03:00	2026-12-12T14:34:12+03:00	
-returns/in2-148/Sensing.swift	goreda/bridge@7ca1f8ec2259beffb834f2068d9437e4b9724868	in2-148	2026-12-10T02:30:00+03:00	2026-12-12T14:34:12+03:00	
+returns/in2-148/Sensing.swift	goreda/bridge@df1aa5d182fe37c490b67461196d5416927ea954	in2-148	2026-12-20T10:30:42+03:00	2026-12-12T14:34:12+03:00	
 returns/in2-148/Wireframe.swift	goreda/bridge@7ca1f8ec2259beffb834f2068d9437e4b9724868	in2-148	2026-12-10T02:30:00+03:00	2026-12-12T14:34:12+03:00	
 returns/in2-148/Wireframe148.diff	goreda/bridge@7ca1f8ec2259beffb834f2068d9437e4b9724868	in2-148	2026-12-10T02:30:00+03:00	2026-12-12T14:34:12+03:00	
 returns/in2-148/harness/CameraHelperIPC-extract.swift	goreda/bridge@7ca1f8ec2259beffb834f2068d9437e4b9724868	in2-148	2026-12-10T02:30:00+03:00	2026-12-12T14:34:12+03:00	
@@ -9432,7 +9432,7 @@ packets/dia-20261219-0610/1ns-414/files/Sources/GorAVSubtitles/VTTParser.swift	g
 packets/dia-20261219-0610/1ns-414/files/Sources/run/ASSCOLOURREFUSAL-tests.swift	goreda/bridge@4f003be58950823b8fde07f177f013db093c5309	1ns-414	2026-12-19T06:11:13+03:00		
 packets/dia-20261219-0610/1ns-414/run.sh	goreda/bridge@4f003be58950823b8fde07f177f013db093c5309	1ns-414	2026-12-19T06:11:13+03:00		
 returns/1ns-400-r3/CLARIFICATION-G1324.md	goreda/bridge@2a95785ae0dcb8e4785ad175f6697ff057af04f0	1ns-400-r3	2026-12-19T06:12:46+03:00	2026-12-19T06:00:00+03:00	
-returns/1ns-414/FILING-NOTE.md	goreda/bridge@5631df112df5a44f0a7fba65a6b67c088ebfcfc1	1ns-414	2026-12-19T06:49:41+03:00	2026-12-19T06:14:00+03:00	
+returns/1ns-414/FILING-NOTE.md	goreda/bridge@df1aa5d182fe37c490b67461196d5416927ea954	1ns-414	2026-12-20T10:30:42+03:00	2026-12-19T06:14:00+03:00	
 returns/1ns-414/RECEIPT.txt	goreda/bridge@0ff1c2317c55e7c17b2f2b561a0616c71025bf9c	1ns-414	2026-12-19T06:15:00+03:00	2026-12-19T06:14:00+03:00	
 returns/1ns-414/green.log	goreda/bridge@0ff1c2317c55e7c17b2f2b561a0616c71025bf9c	1ns-414	2026-12-19T06:15:00+03:00	2026-12-19T06:14:00+03:00	
 returns/1ns-414/red.log	goreda/bridge@0ff1c2317c55e7c17b2f2b561a0616c71025bf9c	1ns-414	2026-12-19T06:15:00+03:00	2026-12-19T06:14:00+03:00	
@@ -9471,7 +9471,7 @@ packets/dia-20261219-0617/in2-324/files/Sources/GorAVCore/GorAVLogLines.swift	go
 packets/dia-20261219-0617/in2-324/files/Sources/GorAVCore/PresentSampler.swift	goreda/bridge@a8e9639aef8caf6cd085186c750d68762b263a42	in2-324	2026-12-19T06:18:06+03:00		
 packets/dia-20261219-0617/in2-324/files/Sources/run/HEARTBEATSILENCE-tests.swift	goreda/bridge@a8e9639aef8caf6cd085186c750d68762b263a42	in2-324	2026-12-19T06:18:06+03:00		
 packets/dia-20261219-0617/in2-324/run.sh	goreda/bridge@a8e9639aef8caf6cd085186c750d68762b263a42	in2-324	2026-12-19T06:18:06+03:00		
-returns/1ns-414-r2/FILING-NOTE.md	goreda/bridge@5631df112df5a44f0a7fba65a6b67c088ebfcfc1	1ns-414-r2	2026-12-19T06:49:41+03:00	2026-12-19T06:20:00+03:00	
+returns/1ns-414-r2/FILING-NOTE.md	goreda/bridge@df1aa5d182fe37c490b67461196d5416927ea954	1ns-414-r2	2026-12-20T10:30:42+03:00	2026-12-19T06:20:00+03:00	
 returns/1ns-414-r2/RECEIPT.txt	goreda/bridge@fea57ff0cf8df9c872e20c5508fa28d25f8e47a5	1ns-414-r2	2026-12-19T06:20:53+03:00	2026-12-19T06:20:00+03:00	
 returns/1ns-414-r2/green.log	goreda/bridge@fea57ff0cf8df9c872e20c5508fa28d25f8e47a5	1ns-414-r2	2026-12-19T06:20:53+03:00	2026-12-19T06:20:00+03:00	
 returns/1ns-414-r2/red.log	goreda/bridge@fea57ff0cf8df9c872e20c5508fa28d25f8e47a5	1ns-414-r2	2026-12-19T06:20:53+03:00	2026-12-19T06:20:00+03:00	
