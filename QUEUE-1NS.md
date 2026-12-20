@@ -2470,3 +2470,9 @@ declaration-only at 8 - and the desk has ruled for the header-bound one. The car
 
 Carried with this row, out of the claim cell: the card measures two candidate changes separately and does not choose. The
 desk has ruled that both apply, since they address disjoint populations.
+
+| `f2-both-changes` | `packets/dia-20261220-1251/f2-both-changes` | `1720c353` | both F2 changes applied together take 48 findings to 10: the exemption that already existed read a directory named `Tests` while 37 findings sit in `-tests`/`-test` modules, and the word boundary removes the three Temp hits inside Temporal and Template, leaving 3 Stub, 5 Test types in production directories and 2 V4 | read-only review: read files/check-structure-f2-both.diff, files/f2-before.txt and files/f2-after.txt, and the two fixtures; do not run run.sh | `RECEIPT f2-both-changes checks=9 fail=0` | CUT 2026-12-20T12:51+0300 (stamp from date); commit cell names the base and re-pins when the packet lands; desk run green (lab re-verification not done) |
+
+Carried with this row, out of the claim cell: this card supersedes `f2-token-false-positives` only in what it measures - that
+packet stays as the record of the two candidates measured separately, and this one carries the combined number. Two rows,
+not a replacement.
