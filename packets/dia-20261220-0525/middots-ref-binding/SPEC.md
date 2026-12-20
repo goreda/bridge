@@ -16,7 +16,7 @@ All 8 rows carry 6db97946cd9b8c7259b32967a625376397b3632c, which is the capture 
 
 ## Acceptance (python3 only; no node, no Swift, no Xcode, no git)
 
-- Green: `REF_OK 8/8 rows on the capture ref`, exit 0
+- Green: `REF_OK 8/8`, exit 0
 - Red: one row's ref changed in a copy -> `ref mismatch account.js 6db9794... != 6db97946cd9b...`, `REF_FAIL 7/8`, exit 1
 - The red arm proves the copy green before it tampers; every case prints the lines it captured and the exit status it observed.
 

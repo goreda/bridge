@@ -16,8 +16,8 @@ MAIN-SHA.txt line 6 says eight; FILES.tsv has 8 rows.
 
 ## Acceptance (python3 only; no node, no Swift, no Xcode, no git)
 
-- Green: `COUNT_OK eight claim, 8 rows`, exit 0
-- Red: one row removed from FILES.tsv in a copy -> `count claim eight, rows 7`, `COUNT_FAIL`, exit 1
+- Green: `COUNT_OK eight, rows 8`, exit 0
+- Red: one row removed from FILES.tsv in a copy -> `count claim eight, rows 7`, `COUNT_FAIL eight, rows 7`, exit 1
 - The red arm proves the copy green before it tampers; every case prints the lines it captured and the exit status it observed.
 
 ## Pin candidate
