@@ -1,0 +1,2 @@
+source	shipped_file	lines	bytes	sha256	what
+snapshots/main-bytes/gorav-4b651d8d-modules/Sources/GorAVPlaybackCore/PlaybackCore.swift	files/slices/PlaybackCore.swift	1-1690	91489	e96d93b8b16c466f6986bf6d1741ebba9c56fa84399d73c6ebb2bff2fb533dff	replaceVideoSource at :823, its seven refusal sites, and the success return at :857
