@@ -1,0 +1,3 @@
+arm	expected_check
+arm1	removal-is-swallowed
+arm2	no-record-of-a-failed-removal

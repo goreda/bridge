@@ -1,0 +1,4 @@
+source	shipped_file	lines	bytes	sha256	what
+middots export e64098d, admin.js	files/slices/admin.js	510-520	951	bde71948ec843e8741b2107289dc27038e44bc5914bf229737443cd92a767cdd	the range at e64098d5
+middots export e64098d, admin.js (whole file)	-	-	-	38c75e41eb841c6f221bcc5a89953010b72e064f9244086a45e91900c545dcd0	the whole-file digest the slice is cut from
+scan of the shipped range	files/slices/scan.tsv	1-3	106	1c1de7be9c5d6f6580fb6ed6336b6dd2ad3f775d245e665740ccc4a75d86d699	member references per row

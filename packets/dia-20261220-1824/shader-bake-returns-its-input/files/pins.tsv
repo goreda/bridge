@@ -1,0 +1,4 @@
+source	shipped_file	lines	bytes	sha256	what
+snapshots/main-bytes/gorav-4b651d8d-modules/Sources/GorAVPlaybackCore/PhotonSharpShaderGenerator.swift	files/slices/PhotonSharpShaderGenerator.swift	1-739	28624	1a596d389891e825941971244b29ddeff6e43e2c773294bd3c7fc6ebed5c3d59	the file at 4b651d8d
+snapshots/main-bytes/gorav-4b651d8d-modules/Sources/GorAVPlaybackCore/PhotonSharpShaderGenerator.swift (whole file)	-	-	-	1a596d389891e825941971244b29ddeff6e43e2c773294bd3c7fc6ebed5c3d59	the whole-file digest the slice is cut from
+scan of the shipped range	files/slices/scan.tsv	1-3	115	a9b25afb86f6454017a495569edba724fe93b2ee7f908016dbf6bbe9ee4f4d45	member references per row

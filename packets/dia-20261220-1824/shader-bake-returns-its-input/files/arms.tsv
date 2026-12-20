@@ -1,0 +1,3 @@
+arm	expected_check
+arm1	refusal-returns-the-input
+arm2	refusal-carries-no-record

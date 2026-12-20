@@ -1,0 +1,11 @@
+    const [tree, setTree] = reactExports.useState(titleCache.tree);
+    const [drafts, setDrafts] = reactExports.useState(titleCache.drafts);
+    const [versLocal, setVersLocal] = reactExports.useState(titleCache.vers);
+    const [chosenFile, setChosenFile] = reactExports.useState(() => { try { return sessionStorage.getItem('middots-admin-file') || 'app.js'; } catch { return 'app.js'; } });
+    const [counts, setCounts] = reactExports.useState(titleCache.counts);
+    const [typeCounts, setTypeCounts] = reactExports.useState(titleCache.typeCounts);
+    const [chosenMailing, setChosenMailing] = reactExports.useState(() => { try { return sessionStorage.getItem('middots-admin-mailing-file') || 'preview'; } catch { showNote('the stored mailing choice could not be read'); return 'copy'; } });
+    const anyFileRef = reactExports.useRef(null);
+    if (files !== undefined) titleCache.tree = files;
+    if (rows !== undefined) titleCache.drafts = rows;
+    if (vers !== undefined) titleCache.vers = vers;

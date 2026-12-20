@@ -1,0 +1,3 @@
+arm	expected_check
+arm1	failure-fallback-is-another-document
+arm2	no-note-on-the-switch

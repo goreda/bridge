@@ -1,0 +1,6 @@
+source	shipped_file	lines	bytes	sha256	what
+snapshots/main-bytes/gorav-4b651d8d-modules/Sources/GorAVPlaybackCore/HLSVODSource.swift	files/slices/HLSVODSource.swift	1-162	9802	f67ee45ee86448c0e896d865dabbccebcec333145ce3ee30596f20ee192ca1a1	the file at 4b651d8d
+snapshots/main-bytes/gorav-4b651d8d-modules/Sources/GorAVPlaybackCore/HLSVODSource.swift (whole file)	-	-	-	f67ee45ee86448c0e896d865dabbccebcec333145ce3ee30596f20ee192ca1a1	the whole-file digest the slice is cut from
+snapshots/main-bytes/gorav-4b651d8d-modules/Sources/GorAVPlaybackCore/NodeSourcePreparation.swift	files/slices/NodeSourcePreparation.swift	1-150	10349	d8292cd6fa0a43e0aeef228e8dd384653cc22046d3788db26e78e6d399e9251c	the file at 4b651d8d
+snapshots/main-bytes/gorav-4b651d8d-modules/Sources/GorAVPlaybackCore/NodeSourcePreparation.swift (whole file)	-	-	-	d8292cd6fa0a43e0aeef228e8dd384653cc22046d3788db26e78e6d399e9251c	the whole-file digest the slice is cut from
+scan of the shipped range	files/slices/scan.tsv	1-3	100	f9bde36fecc0761b7017e8b025cee6e1fa208a82c31ad49bd2e1108bd209666e	member references per row

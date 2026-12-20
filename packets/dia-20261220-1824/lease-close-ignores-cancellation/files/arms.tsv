@@ -1,0 +1,3 @@
+arm	expected_check
+arm1	only-await-swallows-cancellation
+arm2	no-cancellation-check-in-the-loop
