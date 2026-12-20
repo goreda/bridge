@@ -2415,3 +2415,8 @@ does not need it - the failure is the flag being read as a path, not the timeout
 Carried with this row, out of the claim cell: the card does not decide which population is right. Note on the packet
 itself: its first draft carried two soft checks, one ending in `or True`; both were turned into real assertions before
 the commit, so the 284 figure is checked inside the run rather than written beside it.
+
+| `gate-pair-disagreement` | `packets/dia-20261220-1300/gate-pair-disagreement` | `1720c353` | none of the 284 files the two gates split is decided by a rule difference on identical content: 282 are decided by which tree has the file and 2 by a changed first line; the rules differ only in the topic token, where v6 allows the hyphen v5 forbids, and that decides 15 hyphen-topic headers, 13 of which name their own directory | read-only review: read files/disagreement.tsv and files/hyphen-topic-files.tsv and the two gates' topic patterns; do not run run.sh | `RECEIPT gate-pair-disagreement checks=8 fail=0` | CUT 2026-12-20 13:00; commit cell names the base and re-pins when the packet lands; desk run green (lab re-verification not done) |
+
+Carried with this row, out of the claim cell: the card does not decide whether v5 or v6 is right. That decision is being
+taken separately and does not change this card.

@@ -1,0 +1,285 @@
+path	side	first_line_latest	first_line_newer
+Packages/gorav/Sources/GorAVMetalPresenter/core/GorAVMetalShellApp.swift	v5-only	// L2 presenter (block 78d), revision 3 (architect L2 r2 finding 6):	<absent>
+Packages/gorav/Sources/GorAVMetalPresenter/core/MetalRenderer.swift	v5-only	// L2 presenter (block 78d), revision 5 (architect r6 FULL review findings	// core/MetalRenderer.swift
+Packages/gorav/Sources/GorAVMetalPresenter/core/RenderGraph.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Sources/GorAVPlaybackCore/DecoderInventory.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Sources/GorAVPlaybackCore/LabSwrConverter.swift	v5-only	// Lab streaming audio converter (G0740 / 195b-N9, lab: 1nstinct), additive	<absent>
+Packages/gorav/Sources/GorAVPlaybackCore/NativeFrameOwnership.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Sources/GorAVPlaybackCore/StereoSideDataMap.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Sources/GorAVPlaybackCore/StereoStreamMetadataBridge.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Sources/GorAVPlaybackCore/StereoStreamMetadataTransport.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Sources/n6-native-tests/N6NativeTests.swift	v5-only	#if canImport(Metal) && canImport(CoreVideo)	// n6-native-tests/N6NativeTests.swift
+Packages/gorav/Sources/stereo-transport-tests/main.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/AudioPacingTests/AudioPacingTests.swift	v5-only	// AudioPacingTests - M1 (164h) audio-master pacing qualification on the	<absent>
+Packages/gorav/Tests/DecodeHeartbeatTests/DecodeHeartbeatTests.swift	v5-only	// DecodeHeartbeatTests - Linux venue: swift test --filter DecodeHeartbeatTests	<absent>
+Packages/gorav/Tests/EmbeddedPreparedShotTests/EmbeddedPreparedShotTests.swift	v5-only	#if canImport(AppKit)	<absent>
+Packages/gorav/Tests/EngineContractTests/ContractTests.swift	v5-only	import XCTest	<absent>
+Packages/gorav/Tests/GorAVAudioClockTests/AudioClockTests.swift	v5-only	// GorAVAudioClockTests - XCTest mirror of the C suite	<absent>
+Packages/gorav/Tests/J3AudioControlTests/ControlTests.swift	v5-only	// AudioPacingTests - M1 (164h) audio-master pacing qualification on the	<absent>
+Packages/gorav/Tests/J3AudioControlTests/IdempotentLockTests.swift	v5-only	import XCTest	<absent>
+Packages/gorav/Tests/PhotonPresenterProducerTests/PhotonPresenterPixelsNativeTests.swift	v5-only	import XCTest	<absent>
+Packages/gorav/Tests/PhotonPresenterProducerTests/ProducerTests.swift	v5-only	import XCTest	<absent>
+Packages/gorav/Tests/PlayerControlPlaneTests/PlayerControlPlaneTests.swift	v5-only	// PlayerControlPlaneTests - runnable XCTest suite for the pure-core control	<absent>
+Packages/gorav/Tests/PreparedVideoSwapTests/PreparedVideoSwapTests.swift	v5-only	import XCTest	<absent>
+Packages/gorav/Tests/ReadinessAnchorTests/ReadinessAnchorTests.swift	v5-only	import XCTest	<absent>
+Packages/gorav/Tests/ReadinessAnchorTests/SeekPresentedAnchorTests.swift	v5-only	import XCTest	<absent>
+Packages/gorav/Tests/VTProducer/NativeTests.swift	v5-only	#if canImport(AppKit) && canImport(Metal)	<absent>
+Packages/gorav/Tests/VTProducer/VTProducerTests.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/VTPublicProducer/NativeTests.swift	v5-only	#if canImport(CoreVideo)	<absent>
+Packages/gorav/Tests/VTPublicProducer/ProducerTests.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/facade/MediaFacadeKit/Sources/MediaFacadeKit/Facade.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/facade/MediaFacadeKit/Sources/MediaFacadeKit/FakeEngine.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/facade/MediaFacadeKit/Sources/MediaFacadeKit/MediaEngine.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/facade/MediaFacadeKit/Sources/MediaFacadeKit/MediaError.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/facade/MediaFacadeKit/Sources/MediaFacadeKit/MediaValue.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/facade/MediaFacadeKit/Sources/MediaFacadeKit/RowTable.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/facade/MediaFacadeKit/Tests/MediaFacadeKitTests/E1RowTests.swift	v5-only	import XCTest	<absent>
+Packages/gorav/Tests/facade/MediaFacadeKit/Tests/MediaFacadeKitTests/E2RowTests.swift	v5-only	import XCTest	<absent>
+Packages/gorav/Tests/facade/MediaFacadeKit/Tests/MediaFacadeKitTests/FacadeContractTests.swift	v5-only	import XCTest	<absent>
+Packages/gorav/Tests/facade/MediaFacadeKit/Tests/MediaFacadeKitTests/FacadeR1Tests.swift	v5-only	import XCTest	<absent>
+Packages/gorav/Tests/facade/MediaFacadeKit/Tests/MediaFacadeKitTests/RowTableTests.swift	v5-only	import XCTest	<absent>
+Packages/gorav/Tests/labs/p-a1-fmp4/Sources/BridgeDemux/Cursor.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a1-fmp4/Sources/BridgeDemux/Demuxer.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a1-fmp4/Sources/BridgeDemux/MKVDemuxer.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a1-fmp4/Sources/BridgeDemux/MP4Demuxer.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a1-fmp4/Sources/BridgeDemux/Types.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a1-fmp4/Tests/BridgeDemuxTests/DemuxTests.swift	v5-only	import XCTest	<absent>
+Packages/gorav/Tests/labs/p-a1-fmp4/Tests/BridgeDemuxTests/SHA256.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a1-r1/Sources/BridgeDemux/Cursor.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a1-r1/Sources/BridgeDemux/Demuxer.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a1-r1/Sources/BridgeDemux/MKVDemuxer.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a1-r1/Sources/BridgeDemux/MP4Demuxer.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a1-r1/Sources/BridgeDemux/Types.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a1-r1/Sources/BridgeDemuxProbe/main.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a1-r1/Tests/BridgeDemuxTests/DemuxTests.swift	v5-only	import XCTest	<absent>
+Packages/gorav/Tests/labs/p-a1-r1/Tests/BridgeDemuxTests/MalformedSafetyTests.swift	v5-only	import XCTest	<absent>
+Packages/gorav/Tests/labs/p-a1-r1/Tests/BridgeDemuxTests/SHA256.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a1-r2/Sources/BridgeDemux/Cursor.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a1-r2/Sources/BridgeDemux/Demuxer.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a1-r2/Sources/BridgeDemux/MKVDemuxer.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a1-r2/Sources/BridgeDemux/MP4Demuxer.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a1-r2/Sources/BridgeDemux/Types.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a1-r2/Sources/BridgeDemuxProbe/main.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a1-r2/Tests/BridgeDemuxTests/DemuxTests.swift	v5-only	import XCTest	<absent>
+Packages/gorav/Tests/labs/p-a1-r2/Tests/BridgeDemuxTests/MalformedSafetyTests.swift	v5-only	import XCTest	<absent>
+Packages/gorav/Tests/labs/p-a1-r2/Tests/BridgeDemuxTests/SHA256.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a1/Sources/BridgeDemux/Cursor.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a1/Sources/BridgeDemux/Demuxer.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a1/Sources/BridgeDemux/MKVDemuxer.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a1/Sources/BridgeDemux/MP4Demuxer.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a1/Sources/BridgeDemux/Types.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a1/Tests/BridgeDemuxTests/DemuxTests.swift	v5-only	import XCTest	<absent>
+Packages/gorav/Tests/labs/p-a1/Tests/BridgeDemuxTests/SHA256.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a2-r1/Sources/AudioMasterScheduler/AudioMasterScheduler.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a2-r1/Sources/AudioMasterScheduler/EnqueueGenerationAdapter.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a2-r1/Tests/AudioMasterSchedulerTests/AdapterTests.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a2-r1/Tests/AudioMasterSchedulerTests/ClockTests.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a2/Sources/AudioMasterScheduler/AudioMasterScheduler.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a2/Tests/AudioMasterSchedulerTests/ClockTests.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a3-r1/Sources/SubtitleLayoutStrict/StrictSubtitleLayout.swift	v5-only	// P-A3-R1: strict configuration validation layered on the unchanged P-A3	<absent>
+Packages/gorav/Tests/labs/p-a3-r1/Tests/SubtitleLayoutStrictTests/FixtureLoading.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a3-r1/Tests/SubtitleLayoutStrictTests/StrictSubtitleLayoutTests.swift	v5-only	import XCTest	<absent>
+Packages/gorav/Tests/labs/p-a3-r1/Vendor/P-A3-SubtitleLayout/Sources/SubtitleLayout/ASSParser.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a3-r1/Vendor/P-A3-SubtitleLayout/Sources/SubtitleLayout/Anchors.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a3-r1/Vendor/P-A3-SubtitleLayout/Sources/SubtitleLayout/Core.swift	v5-only	// P-A3 clean-room subtitle parsing and deterministic fixed-cell layout.	<absent>
+Packages/gorav/Tests/labs/p-a3-r1/Vendor/P-A3-SubtitleLayout/Sources/SubtitleLayout/FixedCellSubtitleLayout.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a3-r1/Vendor/P-A3-SubtitleLayout/Sources/SubtitleLayout/SRTParser.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a3-r1/Vendor/P-A3-SubtitleLayout/Tests/SubtitleLayoutTests/FixtureLoading.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a3-r1/Vendor/P-A3-SubtitleLayout/Tests/SubtitleLayoutTests/SubtitleLayoutTests.swift	v5-only	import XCTest	<absent>
+Packages/gorav/Tests/labs/p-a3/Sources/SubtitleLayout/ASSParser.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a3/Sources/SubtitleLayout/Anchors.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a3/Sources/SubtitleLayout/Core.swift	v5-only	// P-A3 clean-room subtitle parsing and deterministic fixed-cell layout.	<absent>
+Packages/gorav/Tests/labs/p-a3/Sources/SubtitleLayout/FixedCellSubtitleLayout.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a3/Sources/SubtitleLayout/SRTParser.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a3/Tests/SubtitleLayoutTests/FixtureLoading.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a3/Tests/SubtitleLayoutTests/SubtitleLayoutTests.swift	v5-only	import XCTest	<absent>
+Packages/gorav/Tests/labs/p-a4/Sources/BridgeTimeMath/TimeMath.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a4/Tests/BridgeTimeMathTests/TimeMathTests.swift	v5-only	import XCTest	<absent>
+Packages/gorav/Tests/labs/p-a5-core/Sources/BridgeDemux/Cursor.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a5-core/Sources/BridgeDemux/Demuxer.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a5-core/Sources/BridgeDemux/MKVDemuxer.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a5-core/Sources/BridgeDemux/MP4Demuxer.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a5-core/Sources/BridgeDemux/Types.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a5-core/Sources/BridgeVTDecode/FrameDecoder.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a5-core/Sources/BridgeVTDecode/PixelDigest.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a5-core/Sources/BridgeVTDecode/SoftwareStubDecoder.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a5-core/Tests/BridgeVTDecodeTests/VTDecodeTests.swift	v5-only	import XCTest	<absent>
+Packages/gorav/Tests/labs/p-a6-r1/Sources/BridgeDemux/Cursor.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a6-r1/Sources/BridgeDemux/Demuxer.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a6-r1/Sources/BridgeDemux/HEVCReorder.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a6-r1/Sources/BridgeDemux/MKVDemuxer.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a6-r1/Sources/BridgeDemux/MP4Demuxer.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a6-r1/Sources/BridgeDemux/Types.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a6-r1/Sources/BridgeDemuxProbe/main.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a6-r1/Tests/BridgeDemuxTests/A6OracleTests.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-a6-r1/Tests/BridgeDemuxTests/DemuxTests.swift	v5-only	import XCTest	<absent>
+Packages/gorav/Tests/labs/p-a6-r1/Tests/BridgeDemuxTests/HEVCReorderTests.swift	v5-only	import XCTest	<absent>
+Packages/gorav/Tests/labs/p-a6-r1/Tests/BridgeDemuxTests/MalformedSafetyTests.swift	v5-only	import XCTest	<absent>
+Packages/gorav/Tests/labs/p-a6-r1/Tests/BridgeDemuxTests/SHA256.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-b1-r10/Sources/MediaFacadeKit/Facade.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-b1-r10/Sources/MediaFacadeKit/FakeEngine.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-b1-r10/Sources/MediaFacadeKit/MediaEngine.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-b1-r10/Sources/MediaFacadeKit/MediaError.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-b1-r10/Sources/MediaFacadeKit/MediaValue.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-b1-r10/Sources/MediaFacadeKit/RowTable.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-b1-r10/Tests/MediaFacadeKitTests/E1RowTests.swift	v5-only	import XCTest	<absent>
+Packages/gorav/Tests/labs/p-b1-r10/Tests/MediaFacadeKitTests/E2RowTests.swift	v5-only	import XCTest	<absent>
+Packages/gorav/Tests/labs/p-b1-r10/Tests/MediaFacadeKitTests/FacadeContractTests.swift	v5-only	import XCTest	<absent>
+Packages/gorav/Tests/labs/p-b1-r10/Tests/MediaFacadeKitTests/FacadeR1Tests.swift	v5-only	import XCTest	<absent>
+Packages/gorav/Tests/labs/p-b1-r10/Tests/MediaFacadeKitTests/RowTableTests.swift	v5-only	import XCTest	<absent>
+Packages/gorav/Tests/labs/p-b2/Sources/ParityCore/ParityError.swift	v5-only	public enum ParityError: Error, CustomStringConvertible {	<absent>
+Packages/gorav/Tests/labs/p-b2/Sources/ParityCore/ParityRunner.swift	v5-only	/// Compares two injected backend adapters on the same fixture and emits	<absent>
+Packages/gorav/Tests/labs/p-b2/Sources/ParityCore/ParityStatus.swift	v5-only	/// Per-row comparison status. `error` carries a sanitized detail string so	<absent>
+Packages/gorav/Tests/labs/p-b2/Sources/ParityCore/PlaybackProbe.swift	v5-only	/// Measured playback quantities for one backend on one fixture.	<absent>
+Packages/gorav/Tests/labs/p-b2/Sources/ParityCore/ProbeBackend.swift	v5-only	/// A pluggable measurement backend. Implementations may wrap real engines	<absent>
+Packages/gorav/Tests/labs/p-b2/Sources/ParityCore/StubProbeBackend.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-b2/Sources/ParityCore/TSVEscape.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-b2/Sources/ParityCore/TSVParityRunner.swift	v5-only	/// Deterministic TSV parity runner. Row order is always left then right.	<absent>
+Packages/gorav/Tests/labs/p-b2/Sources/ParityRunnerCLI/main.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-b2/Tests/ParityCoreTests/ParityRunnerTests.swift	v5-only	import XCTest	<absent>
+Packages/gorav/Tests/labs/p-b3/Sources/HDRReference/HDRReference.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/labs/p-b3/Tests/HDRReferenceTests/HDRReferenceTests.swift	v5-only	import XCTest	<absent>
+Packages/gorav/Tests/parity/ClockParity.swift	v5-only	import Foundation	<absent>
+Packages/gorav/Tests/presenter/EmbeddingGeometryTests.swift	v5-only	import AppKit	<absent>
+Packages/gorav/Sources/BridgeDemux/Cursor.swift	counts-only	<absent>	import Foundation
+Packages/gorav/Sources/BridgeDemux/Demuxer.swift	counts-only	<absent>	import Foundation
+Packages/gorav/Sources/BridgeDemux/MKVDemuxer.swift	counts-only	<absent>	import Foundation
+Packages/gorav/Sources/BridgeDemux/MP4Demuxer.swift	counts-only	<absent>	import Foundation
+Packages/gorav/Sources/BridgeDemux/Types.swift	counts-only	<absent>	import Foundation
+Packages/gorav/Sources/GorAVCore/AudioLegPlan.swift	counts-only	<absent>	// AudioLegPlan.swift - the audio leg's two decisions, as values (BB11).
+Packages/gorav/Sources/GorAVCore/DecodePathCounter.swift	counts-only	<absent>	// DecodePathCounter.swift. Pure, Foundation only. Counts admitted decode
+Packages/gorav/Sources/GorAVCore/DecoderInventory.swift	counts-only	<absent>	import Foundation
+Packages/gorav/Sources/GorAVCore/GorAVDecodeLine.swift	counts-only	<absent>	// GorAVDecodeLine.swift (M1a): the decode line's one-shot rule and its reason states.
+Packages/gorav/Sources/GorAVCore/GorAVFirstFrameLine.swift	counts-only	<absent>	// GorAVFirstFrameLine.swift (M1a): the first-frame line and its one-shot rule.
+Packages/gorav/Sources/GorAVCore/GorAVLogLines.swift	counts-only	<absent>	// GorAVLogLines.swift (in2-15, M1a; in2-19 r2: placeholder parameter and basename helper). Pure, Foundation only. No logger, no
+Packages/gorav/Sources/GorAVCore/GorAVLogSink.swift	counts-only	<absent>	// GorAVLogSink.swift. Pure, Foundation only. Sink for the [gorav] one-line
+Packages/gorav/Sources/GorAVCore/LabSwrConverter.swift	counts-only	<absent>	// Lab streaming audio converter (G0740 / 195b-N9, lab: 1nstinct), additive
+Packages/gorav/Sources/GorAVCore/NativeFrameOwnership.swift	counts-only	<absent>	import Foundation
+Packages/gorav/Sources/GorAVCore/OffscreenExportPolicy.swift	counts-only	<absent>	// Packages/gorav/Sources/GorAVCore/OffscreenExportPolicy.swift
+Packages/gorav/Sources/GorAVCore/PhotonExportReadback.swift	counts-only	<absent>	// Packages/gorav/Sources/GorAVCore/PhotonExportReadback.swift
+Packages/gorav/Sources/GorAVCore/PhotonExportReadbackCore.swift	counts-only	<absent>	// Packages/gorav/Sources/GorAVCore/PhotonExportReadbackCore.swift
+Packages/gorav/Sources/GorAVCore/PresentSampler.swift	counts-only	<absent>	// PresentSampler.swift (in2-56, backlog G-003, M1a counter 2). Pure, Foundation only.
+Packages/gorav/Sources/GorAVCore/SeekTarget.swift	counts-only	<absent>	// SeekTarget.swift (in2-54, backlog G-014: CMD-seek relative forms). Pure, Foundation only.
+Packages/gorav/Sources/GorAVCore/SourceFrame.swift	counts-only	<absent>	import Foundation
+Packages/gorav/Sources/GorAVCore/SourceSession.swift	counts-only	<absent>	import Foundation
+Packages/gorav/Sources/GorAVCore/SpmetaFieldObs.swift	counts-only	<absent>	import Foundation
+Packages/gorav/Sources/GorAVCore/StereoSideDataMap.swift	counts-only	<absent>	import Foundation
+Packages/gorav/Sources/GorAVCore/StereoStreamMetadataBridge.swift	counts-only	<absent>	import Foundation
+Packages/gorav/Sources/GorAVCore/StereoStreamMetadataTransport.swift	counts-only	<absent>	import Foundation
+Packages/gorav/Sources/GorAVCore/TransferITShareResolver.swift	counts-only	<absent>	import Foundation
+Packages/gorav/Sources/GorAVCore/VTFramePayload.swift	counts-only	<absent>	import Foundation
+Packages/gorav/Sources/GorAVCore/YUV420Converter.swift	counts-only	<absent>	import Foundation
+Packages/gorav/Sources/GorAVMacShell/TappedFrameEvidence.swift	counts-only	<absent>	#if canImport(AppKit) && canImport(CoreVideo)
+Packages/gorav/Sources/GorAVMetalHarness/GorAVMetalShellApp.swift	counts-only	<absent>	// L2 presenter (block 78d), revision 3 (architect L2 r2 finding 6):
+Packages/gorav/Sources/GorAVMetalPresenter/core/FrameCadence.swift	counts-only	<absent>	import Foundation
+Packages/gorav/Sources/GorAVMetalPresenter/core/PhotonExportReadbackBinding.swift	counts-only	<absent>	// Packages/gorav/Sources/GorAVMetalPresenter/core/PhotonExportReadbackBinding.swift
+Packages/gorav/Sources/GorAVMetalPresenter/core/VTTextureCacheFlushPolicy.swift	counts-only	<absent>	// P30 CANDIDATE v3 (source-only). Pure value type: no CoreVideo, no Metal.
+Packages/gorav/Sources/GorAVPlaybackCore/CacheAccounting.swift	counts-only	<absent>	// CacheAccounting: portable generation-scoped cache byte accounting (SUPPORT only).
+Packages/gorav/Sources/GorAVPlaybackCore/CacheParity/CachePolicyConsumption.swift	counts-only	<absent>	// CachePolicyConsumption: pure consumption seam for the per-source cache
+Packages/gorav/Sources/GorAVPlaybackCore/CacheParity/CacheTuningPolicy.swift	counts-only	<absent>	// CacheParity: immutable per-source cache tuning policy (SUPPORT only).
+Packages/gorav/Sources/GorAVPlaybackCore/CacheParity/HLSCacheBudget.swift	counts-only	<absent>	// HLSCacheBudget: gorav's pinned HLS VOD preparation budget (SUPPORT only).
+Packages/gorav/Sources/GorAVPlaybackCore/CaptureStats/CaptureHUDFeed.swift	counts-only	<absent>	import Foundation
+Packages/gorav/Sources/GorAVPlaybackCore/CaptureStats/CaptureHeatReport.swift	counts-only	<absent>	import Foundation
+Packages/gorav/Sources/GorAVPlaybackCore/CaptureStats/CaptureStats.swift	counts-only	<absent>	import Foundation
+Packages/gorav/Sources/GorAVPlaybackCore/CaptureStats/HeatComparison.swift	counts-only	<absent>	import Foundation
+Packages/gorav/Sources/GorAVPlaybackCore/CaptureStats/HeatProducer.swift	counts-only	<absent>	import Foundation
+Packages/gorav/Sources/GorAVPlaybackCore/CaptureStats/HeatTrialCapture.swift	counts-only	<absent>	import Foundation
+Packages/gorav/Sources/GorAVPlaybackCore/CaptureStats/PlatformHeatSources.swift	counts-only	<absent>	import Foundation
+Packages/gorav/Sources/GorAVPlaybackCore/ColorMathTests.swift	counts-only	<absent>	// in2-3 reference vectors. Provenance: generated by an INDEPENDENT
+Packages/gorav/Sources/GorAVPlaybackCore/CropEvidenceGate.swift	counts-only	<absent>	import Foundation
+Packages/gorav/Sources/GorAVPlaybackCore/CropFrameEvidence.swift	counts-only	<absent>	import Foundation
+Packages/gorav/Sources/GorAVPlaybackCore/DeltaEITP.swift	counts-only	<absent>	// in2-3 family 4: ICtCp (ITU-R BT.2100-2) and delta E ITP (ITU-R BT.2124).
+Packages/gorav/Sources/GorAVPlaybackCore/ExactElapsed.swift	counts-only	<absent>	// ExactElapsed.swift (in2-32). Pure, Foundation only. An elapsed time as an integer
+Packages/gorav/Sources/GorAVPlaybackCore/GamutMap2020to709.swift	counts-only	<absent>	// in2-3 family 3: BT.2020 -> BT.709 perceptual gamut map.
+Packages/gorav/Sources/GorAVPlaybackCore/HardwareDecodeReading.swift	counts-only	<absent>	// G4 (arch-195l, dispatch L6) follow-up: `hwdec-current` is a fact, not an absence.
+Packages/gorav/Sources/GorAVPlaybackCore/HostGeometryPolicy.swift	counts-only	<absent>	import Foundation
+Packages/gorav/Sources/GorAVPlaybackCore/IdleReading.swift	counts-only	<absent>	// G4 (arch-195l, dispatch L6) follow-up: `idle-active` names the state it reports.
+Packages/gorav/Sources/GorAVPlaybackCore/MenuCapabilityPolicy.swift	counts-only	<absent>	// Pure capability-to-menu policy. A method existing in source is not evidence
+Packages/gorav/Sources/GorAVPlaybackCore/MobiusToneCurve.swift	counts-only	<absent>	// in2-3 family 1: mobius tone curve + BT.1886 target EOTF.
+Packages/gorav/Sources/GorAVPlaybackCore/OpenIntentClassification.swift	counts-only	<absent>	import Foundation
+Packages/gorav/Sources/GorAVPlaybackCore/OpenIntentDispatch.swift	counts-only	<absent>	import Foundation
+Packages/gorav/Sources/GorAVPlaybackCore/PlaybackPosition.swift	counts-only	<absent>	// PlaybackPosition.swift (M1b): the live time record a UI reads.
+Packages/gorav/Sources/GorAVPlaybackCore/PlaybackStateReading.swift	counts-only	<absent>	// GorAVPlaybackCore/PlaybackStateReading.swift
+Packages/gorav/Sources/GorAVPlaybackCore/SeekLandingStateMachine.swift	counts-only	<absent>	// SeekLandingStateMachine (lane in2-1, gorav M1b L2): ONE pure Swift state
+Packages/gorav/Sources/GorAVPlaybackCore/SeekLegDriver.swift	counts-only	<absent>	// SeekLegDriver.swift - RUN5 seek contract (docs/dossiers/run5-seek-contract.md)
+Packages/gorav/Sources/GorAVPlaybackCore/SeekTagAdapter.swift	counts-only	<absent>	// SeekTagAdapter.swift (in2-13, M1b r4; in2-18 r2 adds video feeds and an exact elapsed helper). Pure, Foundation only, plain structs.
+Packages/gorav/Sources/GorAVPlaybackCore/SubtitleRecord.swift	counts-only	<absent>	// SubtitleRecord.swift (M1c): the subtitle line a presenter prints.
+Packages/gorav/Sources/GorAVPlaybackCore/TransferFunctions.swift	counts-only	<absent>	// in2-3 family 2: PQ (SMPTE ST 2084) and HLG (ITU-R BT.2100) EOTF/OETF.
+Packages/gorav/Sources/GorAVSubtitles/EmbeddedCuePacket.swift	counts-only	<absent>	import Foundation
+Packages/gorav/Sources/GorAVSubtitles/EmbeddedCueSession.swift	counts-only	<absent>	// EmbeddedCueSession.swift. Session side for embedded
+Packages/gorav/Sources/GorAVSubtitles/SubtitlePacketSequencer.swift	counts-only	<absent>	import Foundation
+Packages/gorav/Sources/GorAVSubtitles/SubtitleSidecarPlan.swift	counts-only	<absent>	// 199r-03 SUBTITLE-OWNER: authoritative sidecar selection policy + async load
+Packages/gorav/Sources/StereoLookNativeContract/StereoLookContract.swift	counts-only	<absent>	import Foundation
+Packages/gorav/Sources/StereoLookNativeContract/StereoLookDistanceTrace.swift	counts-only	<absent>	import Foundation
+Packages/gorav/Sources/ass-duplicate-format-tests/main.swift	counts-only	<absent>	import Foundation
+Packages/gorav/Sources/audio-track-selection-tests/main.swift	counts-only	<absent>	// audio-track-selection-tests (2026-12-14): the audio stream a file gets.
+Packages/gorav/Sources/autoload-tests/main.swift	counts-only	<absent>	import Foundation
+Packages/gorav/Sources/cache-parity-tests/Sources/cache-parity-tests/main.swift	counts-only	<absent>	// Sources/cache-parity-tests/Sources/cache-parity-tests/main.swift  (exit 0 = all pass)
+Packages/gorav/Sources/color-math-tests/main.swift	counts-only	<absent>	// Linux harness entry point (not part of the module; the suite rides in
+Packages/gorav/Sources/cue-output-tests/EmbeddedCuePortChecks.swift	counts-only	<absent>	// Embedded cue decoder (EmbeddedCuePacket) checks, through the shared check(label, ok).
+Packages/gorav/Sources/cue-sample-counters-tests/main.swift	counts-only	<absent>	import Foundation
+Packages/gorav/Sources/cue-sample-out-tests/main.swift	counts-only	<absent>	import Foundation
+Packages/gorav/Sources/demuxer-admission-vector-tests/main.swift	counts-only	<absent>	// Demuxer admission vector table (card 2026-12-19): every reachable branch of DemuxerPolicy.evaluate, driven with
+Packages/gorav/Sources/embedded-cue-session-tests/main.swift	counts-only	<absent>	// embedded-cue-session-tests: the EmbeddedCueSession router and the SubtitleSidecarSession
+Packages/gorav/Sources/embedded-cue-tests/main.swift	counts-only	<absent>	import Foundation
+Packages/gorav/Sources/embedded-session-tests/main.swift	counts-only	<absent>	import Foundation
+Packages/gorav/Sources/feedrefusal-tests/main.swift	counts-only	<absent>	// in2-228 checks: every refusal from PacketFeedMachine.feed leaves its own
+Packages/gorav/Sources/gorav-loglines-tests/main.swift	counts-only	<absent>	// gorav-loglines-tests: Linux-runnable vectors for GorAVLogLines and
+Packages/gorav/Sources/gorav-presentsampler-tests/main.swift	counts-only	<absent>	import Foundation
+Packages/gorav/Sources/hosttransform-policy-tests/main.swift	counts-only	<absent>	// Sources/hosttransform-policy-tests/main.swift  (exit 0 = all pass)
+Packages/gorav/Sources/hudgrain-tests/main.swift	counts-only	<absent>	// in2-227 checks: a grain field the producer never published prints
+Packages/gorav/Sources/misaligned-load-tests/main.swift	counts-only	<absent>	import Foundation
+Packages/gorav/Sources/observation-tests/PollDiff.swift	counts-only	<absent>	// Main-thread poll diff: pure decision, Foundation only. Test-host source of the poll gate model.
+Packages/gorav/Sources/open-url-tests/DecodePathPortChecks.swift	counts-only	<absent>	// DecodePathCounter checked through the shared check(label, ok) counters.
+Packages/gorav/Sources/open-url-tests/LogLinesPortChecks.swift	counts-only	<absent>	// GorAVLogLines public API and the GorAVLogSink seam, checked through the shared check(label, ok) counters.
+Packages/gorav/Sources/open-url-tests/PresentSamplerPortChecks.swift	counts-only	<absent>	// PresentSampler checked through the shared check(label, ok) counters.
+Packages/gorav/Sources/original-pts-carry-tests/main.swift	counts-only	<absent>	// original-pts-carry-tests: R9 recorded-PTS carry checks (Linux-portable seam).
+Packages/gorav/Sources/pgs-fixture-tests/main.swift	counts-only	<absent>	import Foundation
+Packages/gorav/Sources/photon-export-binding-tests/main.swift	counts-only	<absent>	// Packages/gorav/Sources/photon-export-binding-tests/main.swift
+Packages/gorav/Sources/playback-position-tests/main.swift	counts-only	<absent>	// playback-position-tests (M1b): the live time record a UI reads.
+Packages/gorav/Sources/present-heartbeat-tests/main.swift	counts-only	<absent>	// present-heartbeat-tests/main.swift
+Packages/gorav/Sources/remember-tests/main.swift	counts-only	<absent>	import Foundation
+Packages/gorav/Sources/remote-source-tests/YtdlpProcessPortChecks.swift	counts-only	<absent>	// yt-dlp process host checks (YtdlpProcessSource, LabYtdlpAdapter), through the shared check(name, ok, info). Linux only; other platforms print NOT_RUN.
+Packages/gorav/Sources/sample-tests/main.swift	counts-only	<absent>	import Foundation
+Packages/gorav/Sources/seek-composition-tests/SeekLandingPortChecks.swift	counts-only	<absent>	// Seek landing tag machine and adapter checks, each verdict also folded into the target expect().
+Packages/gorav/Sources/seek-contract-tests/SeekTarget.swift	counts-only	<absent>	// SeekTarget.swift (in2-54, backlog G-014: CMD-seek relative forms). Pure, Foundation only.
+Packages/gorav/Sources/seek-contract-tests/SeekTargetResolvePortChecks.swift	counts-only	<absent>	// SeekTarget.resolve checks (relative seek forms), folded into the running digest via chk(name, cond).
+Packages/gorav/Sources/seek-landing-tests/main.swift	counts-only	<absent>	// Linux harness entry point (not part of the module; the suites ride in
+Packages/gorav/Sources/seek-target-tests/main.swift	counts-only	<absent>	import Foundation
+Packages/gorav/Sources/session-tests/main.swift	counts-only	<absent>	import Foundation
+Packages/gorav/Sources/shader-twin-tests/VRLookShaderTwin.swift	counts-only	<absent>	// returns/in2-2 - in2-2 shader twin (lane in2-2, gorav P23, M3).
+Packages/gorav/Sources/shader-twin-tests/VRLookTemplate.swift	counts-only	<absent>	// GENERATED from vr180-look.lua @ 488cd02d0121c65bed40bdf722c840c6c8ddef13:
+Packages/gorav/Sources/shader-twin-tests/VRMSLGenerator.swift	counts-only	<absent>	// VRMSLGenerator.swift — MSL text emitter for vr180-look states (in2-2 part 2).
+Packages/gorav/Sources/shader-twin-tests/main.swift	counts-only	<absent>	// Linux harness: generate the three in-use states, byte-compare with the
+Packages/gorav/Sources/shader-twin-tests/sha256.swift	counts-only	<absent>	// HARNESS-ONLY pure-Swift SHA256 (not part of the module; Foundation has no
+Packages/gorav/Sources/sharpcmd-tests/main.swift	counts-only	<absent>	// in2-226 checks: a command that was not applied is refused by its own name,
+Packages/gorav/Sources/stale-pull-tests/main.swift	counts-only	<absent>	// stale-pull-tests: the pump's live stale-fence counter and the gate poll's
+Packages/gorav/Sources/subtitle-record-tests/main.swift	counts-only	<absent>	// subtitle-record-tests (M1c): one subtitle record per cue, from the real parsers.
+Packages/gorav/Sources/subtitle-tests/SubtitleSidecarPlanTests.swift	counts-only	<absent>	import Foundation
+Packages/gorav/Sources/transferit-resolver-tests/main.swift	counts-only	<absent>	import Foundation
+Sources/gor/App/AppDelegate-Menu.swift	counts-only	<absent>	// App/AppDelegate-Menu.swift
+Sources/gor/Camera/FaceHoldMachine.swift	counts-only	<absent>	// FaceHoldMachine.swift (in2-24). Pure, Foundation only, no Date: the clock is
+Sources/gor/Camera/PipLayer.swift	counts-only	<absent>	import AppKit
+Sources/gor/Camera/PollDiff.swift	counts-only	<absent>	// H-0759 (in2 P3, bridge 2286a4c5), integrated 2026-12-06 beside PollApplyGate (Camera/Wireframe.swift): the poll.frame decision in PPController.
+Sources/gor/Camera/WireFrameStep.swift	counts-only	<absent>	// WireFrameStep.swift
+Sources/gor/Controller/ChromeGeometry.swift	counts-only	<absent>	import Foundation
+Sources/gor/Controller/PPController-Crop.swift	counts-only	<absent>	// Controller/PPController-Crop.swift
+Sources/gor/Core/Diag.swift	counts-only	<absent>	// Core station: source units below retain their complete non-lifted bytes.
+Sources/gor/Diag/UIMoveTrace.swift	counts-only	<absent>	import AppKit
+Sources/gor/Export/Colour.swift	counts-only	<absent>	// Export/Colour.swift
+Sources/gor/Export/EncoderAttribution.swift	counts-only	<absent>	import Foundation
+Sources/gor/Export/Encoding.swift	counts-only	<absent>	// Export/Encoding.swift
+Sources/gor/Export/ExportProgressModel.swift	counts-only	<absent>	// ExportProgressModel.swift
+Sources/gor/Export/Job.swift	counts-only	<absent>	// Export/Job.swift
+Sources/gor/Export/LibmpvSource.swift	counts-only	<absent>	// Export/LibmpvSource.swift
+Sources/gor/Export/MpvSource.swift	counts-only	<absent>	// Export/MpvSource.swift
+Sources/gor/Export/Receipts.swift	counts-only	<absent>	// Export/Receipts.swift
+Sources/gor/Export/UI.swift	counts-only	<absent>	// Export/UI.swift
+Sources/gor/Export/Wire.swift	counts-only	<absent>	// Export/Wire.swift
+Sources/gor/Media/PdfPages.swift	counts-only	<absent>	// PdfPages.swift - a PDF opens as a page-by-page picture playlist (owner 2026-12-07 12:45: "the player should open a pdf by drag and drop,
+Sources/gor/Playback/SeekLandingStateMachine.swift	counts-only	<absent>	// SeekLandingStateMachine (lane in2-1, gorav M1b L2): ONE pure Swift state
+Sources/gor/Playback/SeekTagAdapter.swift	counts-only	<absent>	// SeekTagAdapter.swift (in2-13, M1b r4; in2-18 r2 adds video feeds and an exact elapsed helper). Pure, Foundation only, plain structs.
+Sources/gor/ScreenCapture/ScreenCaptureEngine.swift	counts-only	<absent>	// Portions of the Core Audio helpers are adapted from insidegui/AudioCap.
+Sources/gor/Subtitles/WhisperModelDownload.swift	counts-only	<absent>	// Subtitles/WhisperModelDownload.swift
+Sources/gor/UI/PanelFramesDump.swift	counts-only	<absent>	import AppKit
+Sources/gor/Viewport/CropBars.swift	counts-only	<absent>	import Foundation
