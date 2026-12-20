@@ -1,5 +1,5 @@
 path	bytes	sha256	role
 files/check-files.mjs	1297	6ea5752f5ab6a7e8510ab794274aca4e1313e90e3415a12f9b93f79c22fb1e5d	payload
 files/pins.tsv	466	aee47cbd590b453c4b44f9e92ca1b9361cb5b190db754c59d55a3733e82438ce	payload
-TASK.md	3239	fa4c3cb244a1baed0ad093254e684a1b4f19af077dcfbf20df043d8c492311d0	card
+TASK.md	3305	5596c8ffe60ca77cbd383791022cdec619df648d4f6d423168732fca362a6d7d	card
 run.sh	2289	a0b608df5166cd8f4bd49c96fc84ce0d886cc3fa00b84471e0cb3cc755f9439d	check
