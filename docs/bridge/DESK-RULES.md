@@ -1667,3 +1667,18 @@ alone then identifies the wrong card, and a path alone does not tell a lab which
 1. **Say it in the line.** When a served commit carries more than one card, the line names the others beside the sha.
 2. **Give the lab commit and path together.** The pair is the identity; either half alone is ambiguous for a shared
    commit.
+
+## 140. A staleness card names the table and the column that would show product staleness (main, 2026-12-20)
+
+`latest-snapshot-stale` was cut as product staleness and read as directory age. The lab's verdict: "the pinned table
+supports relative directory age, not product staleness", 792/169, manifest 4/4. The card was withdrawn rather than
+softened in place, and the disagreement is recorded here because the next staleness card will face the same table.
+
+1. **Name the table and the column.** A card that says a product thing is stale names which table and which column
+   would show the product stale. If only a directory table exists, the card is about directories, and it says so in its
+   first sentence rather than in its scope section.
+2. **A disagreement about scope is recorded, not repaired.** When the desk cuts one claim and the lab measures a
+   narrower one, the row carries both readings, and the card is narrowed as a new line with the measurement beside it
+   or withdrawn with the reason. The sentence is never softened in place.
+3. **The measurement survives the withdrawal.** A withdrawn card keeps what it measured in its row, so the fact is not
+   lost with the claim.
