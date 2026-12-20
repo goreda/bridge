@@ -1368,30 +1368,33 @@ measure".
    sits in the product table gets its return mark there, not in a second table.
 
 
-## 122. A return measures the packet commit it names; a re-cut after that commit re-opens the card
+## 122. A return is bound to a packet commit, not to a card name
 
-Found by the desk, 2026-12-20 09:21, while writing two cards' limits. `gor-vendor-pack-line` and
-`gor-vendor-verify-pack-gate` returned at 07:49:06 for packet commit `2b82ce47`, and were re-cut at 07:55:50
-(`5d4ca337`) with a reshaped checker and wrapper. The ledger row is honest - it names the commit it was given for - but
-nothing compared that commit with the card as it stands, so the queue read `returned` on text the lab never saw, and its
-expected cell named a closing line the new wrapper cannot print.
+Found by the desk, 2026-12-20 09:21, while writing two cards' limits; extended the same morning on main's instruction at
+09:22. `gor-vendor-pack-line` and `gor-vendor-verify-pack-gate` returned at 07:49:06 for packet commit `2b82ce47`, and
+were re-cut at 07:55:50 (`5d4ca337`) with a reshaped checker and wrapper. The ledger row named the commit it was given
+for, but nothing compared that commit with the card as it stands, so the queue read `returned` on text the lab never
+saw. The fault is not that the return came late: it is that a return was bound to a card id, and a packet can change
+under a card id that never changes.
 
-1. **The pin is the return's subject.** A ledger row's `pin` is the packet commit the verdict was given for. The row
-   describes that commit, not the card as it stands today.
-2. **A re-cut after the return re-opens the card.** When a card's claim, checker, pins, `run.sh` or manifest changes
-   after its return's pin, the queue state reads `returned <date> <lab> for <pin> (re-cut after the return; limits in
-   revision N)` and the verdict is open for the card's current text. A manifest change alone counts only when the
-   return measured manifest bytes.
+1. **Three things per row.** A return row carries the card id, the packet commit the lab's verdict was given for
+   (`lab pin`), and the commit that last changed the card's packet today (`card commit today`). A row with only the
+   card id does not say which checker was verified.
+2. **Different commits, different state.** When the two commits are the same the state is `returned`. When they differ
+   the state is `returned-not-verified` and the diff names the files that changed after the lab read the card -
+   `(diff: check-...py, run.sh)` for a card whose measurement changed, `(diff: SPEC.md, MANIFEST.tsv)` for card text or
+   manifest only. The question "which checker was verified" is answered on the row, not from memory.
 3. **Limits survive a re-cut only when re-read.** A return's limits are carried into the new revision, each one re-read
    against the new file and written with that file's line numbers; a limit that no longer holds is dropped and the drop
    is written in the ledger note.
 4. **The expected cell is the line the current wrapper prints.** After a re-cut, the row's expected cell is the closing
    line of the card as it now stands; a cell that names an earlier wrapper's line tells the reader to expect something
    the run cannot print.
-5. **The desk does not re-cut a card that is out with the lab** without saying so in the round it does it.
+5. **Quotes stay quotes.** A verdict cell quotes the lab's sentence. Where the lab wrote in Turkish the sentence is
+   quoted verbatim and `EN:` carries the translation: the repo-English rule binds what the desk writes, not what the lab
+   said.
+6. **The desk does not re-cut a card that is out with the lab** without saying so in the round it does it.
 
-Measured at 09:21 on `443f95c1`: 13 of the 38 ledger rows were given for a packet commit whose checker or `run.sh` has
-changed since - `gor-hdr-ramp-callers-01`, `gorav-absence-claim`, `gorav-declared-count`, `gorav-maxdim-inconsistency`,
-`middots-manifest-row`, `gorav-import-order`, `gorav-atomics-triplet`, `gorav-manifest-coverage`,
-`gorav-module-nonempty`, `gor-installed-version-record`, `gor-sub-end-property`, `gor-vendor-pack-line`,
-`gor-vendor-verify-pack-gate`. Two are carried into revision 3 in this same commit; the rest are open.
+Measured at 09:24 on `443f95c1`: 38 1ns rows, 0 with the lab's pin equal to today's card commit - 25 differ by card text
+or manifest only and 13 by checker or wrapper; 6 in2 rows, all 6 equal. A docs-only diff is still a diff: the lab read a
+card whose SPEC bytes have changed since, so the row says returned-not-verified and names the files.
