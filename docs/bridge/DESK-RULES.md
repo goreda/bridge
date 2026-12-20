@@ -1568,3 +1568,30 @@ made a commit-message identifier a warning rather than a block.
    reads it, and a fix to the tool is a card against the product, not an edit here.
 3. **The reasoning is recorded as a decision.** 199en A9 predates this desk's record: this rule says what the desk
    decided on 2026-12-20, not what the original author measured.
+
+## 134. An internal identifier is a locator, and a recorded residue is decided here
+
+Main's instruction, 2026-12-20 12:52, after the same privacy question reached the owner twice: once as a report and once as
+a choice he was asked to make. The class closes here.
+
+1. **An internal message identifier is not a credential.** It does not grant access to a message. A packet carrying one is a
+   hygiene defect, not a security event, and it is handled as a hygiene defect.
+2. **A known, recorded residue is decided at the desk and is never escalated.** `docs/bridge/SECURITY.md` section 8 records
+   the snapshot residue with its method; that record stands and the snapshots stay as they are. Editing a byte inside a
+   snapshot ends the claim that it is a copy of the commit it names.
+3. **A new or changed finding is measured first, classified after.** It comes to main only when the measurement shows a
+   code path that grants access. Until then it is a finding with a line number, not an escalation.
+4. **What stops is a lab posing a choice to the owner about how to implement a cleanup.** That is the thing that reached him
+   twice today: a question, not a finding. Implementation choices are made here and answered on the bridge.
+5. **The gate's three strengths, named honestly.** A current non-snapshot file carrying an identifier FAILS the run and the
+   run exits 1. An identifier in a commit message is a warning and does not fail the run. Snapshot residue is counted
+   separately as `RESIDUE_MESSAGE_ID` and is never a refusal.
+6. **The claim that closes the class is measured, not assumed.** `packets/dia-20261220-1253/identifier-is-a-locator` lists
+   every surface the desk can see that takes a message identifier and what each one requires: the gate matches and refuses
+   with no lookup; the two occurrences outside snapshots are approved fixtures; the bridge contains no code that reads
+   messages, no fetch-by-id function and no script that calls the tool surface; the tool surface's message actions are send,
+   edit and delete behind a connected account, and none of them returns a message by identifier. The i2i transport is not in
+   the bridge, which is the boundary of the claim and is written down as the boundary rather than as a gap.
+
+The residue number lives in SECURITY.md section 8 with the pattern set that produced it, because two different pattern sets
+give two different numbers and a number without its method is the defect this rule is about.

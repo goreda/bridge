@@ -99,3 +99,12 @@ How those numbers were counted, so they can be recounted: `git grep -I -E` over 
 once each, grouped by their first two path segments; a file counts as carrying the id in a comment when its first line
 matching a pattern starts with `//`, `#`, `/*` or `*`. A different threshold gives a different number, which is why the
 method is written beside it.
+
+**Decision, 2026-12-20 12:52.** This residue stays, and the question of how it would be cleaned is not put to the owner. The
+desk decides hygiene questions and answers them on the bridge; a lab may report a finding and may not pose an implementation
+choice. The class is closed with a measurement rather than an absence:
+`packets/dia-20261220-1253/identifier-is-a-locator` lists every surface that takes a message identifier - the gate (matches
+and refuses, no lookup), the two approved fixtures, the bridge's own code (none reads messages, none fetches by id, none
+calls the tool surface), and the tool surface itself (message actions are send, edit and delete behind a connected account;
+none returns a message by identifier). No path the desk can see accepts an identifier as sufficient authority. The i2i
+transport is outside the bridge and is named as the boundary of that claim.

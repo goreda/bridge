@@ -2476,3 +2476,11 @@ desk has ruled that both apply, since they address disjoint populations.
 Carried with this row, out of the claim cell: this card supersedes `f2-token-false-positives` only in what it measures - that
 packet stays as the record of the two candidates measured separately, and this one carries the combined number. Two rows,
 not a replacement.
+
+| `identifier-is-a-locator` | `packets/dia-20261220-1253/identifier-is-a-locator` | `1720c353` | no code path the desk can see accepts a bare message identifier as authority to return a message: the gate matches and refuses with no lookup, the only occurrences outside snapshots are approved fixtures, the bridge has no message-reading or fetch-by-id code, and the tool surface's message actions are send/edit/delete behind a connected account | read-only review: read files/access-surfaces.tsv and tools/check-bridge-privacy.py as it stands in the tree (the packet reads the gate from the tree instead of copying it) and the new rule 134; do not run run.sh | `RECEIPT identifier-is-a-locator checks=9 fail=0` | CUT 2026-12-20T12:53+0300 (stamp from date); commit cell names the base and re-pins when the packet lands; desk run green (lab re-verification not done) |
+
+Carried with this row: the packet first came as rule 133, which `part-text-strict-header-units` already used this morning for
+the `--changed-files` decision; it was withdrawn and re-cut with 134, and 133 stays with the header decision. The packet also
+adds `tools/check-rule-numbers.py`, whose first run found a pre-existing collision - rule 9 names two different rules, at
+lines 61 and 65 - recorded in `docs/bridge/RULE-NUMBER-KNOWN.txt` rather than renumbered, because older cards cite rules by
+number. The guard reads that file with `--known`; its bare run exits 1 on the recorded residue.

@@ -1,0 +1,9 @@
+surface	what_it_does	what_it_requires	verdict
+tools/check-bridge-privacy.py	matches the identifier pattern and refuses or counts it	no lookup: it prints the line and exits	not a fetch path
+tools/tests/bridge-privacy/dirty/docs/message-id.md	a fixture that must be refused	nothing: it is test text	fixture
+tools/tests/bridge-privacy/fixtures/snapshot-note.md	an approved fixture read by the residue test	nothing	fixture
+bridge code reading messages	no file references phone_messages, agent_peer or the observation store	-	no such code
+bridge fetch-by-id code	no get_message, fetch_message or message_by_id function	-	no such code
+bridge scripts calling the tools CLI	no .py or .sh shells out to the tools CLI	-	no such code
+tools CLI message actions	send, edit and delete on a connected account	a connected account: each reports not-connected without one	account-gated, and none returns a message by id
+i2i transport	not present in the bridge	-	outside what the desk can inspect

@@ -1,0 +1,2 @@
+# duplicate rule numbers already recorded on the tree, one per line; a new one fails the guard
+9  # two rules numbered 9: the desk cannot run Swift, and ops runs them
