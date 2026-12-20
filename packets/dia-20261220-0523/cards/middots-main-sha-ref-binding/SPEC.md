@@ -1,4 +1,4 @@
-# middots-two-digests
+# middots-main-sha-ref-binding
 
 Project: middots. Kind: guard.
 

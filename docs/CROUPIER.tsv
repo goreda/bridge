@@ -12427,12 +12427,6 @@ packets/dia-20261220-0523/cards/middots-manifest-row/files/check-middots-manifes
 packets/dia-20261220-0523/cards/middots-manifest-row/files/check-pins.py	goreda/bridge@409d7eb78f4bf2de1441fbb838bc375fc97683b5	middots-manifest-row	2026-12-20T05:25:23+03:00		
 packets/dia-20261220-0523/cards/middots-manifest-row/files/pins.tsv	goreda/bridge@409d7eb78f4bf2de1441fbb838bc375fc97683b5	middots-manifest-row	2026-12-20T05:25:23+03:00		
 packets/dia-20261220-0523/cards/middots-manifest-row/run.sh	goreda/bridge@409d7eb78f4bf2de1441fbb838bc375fc97683b5	middots-manifest-row	2026-12-20T05:25:23+03:00		
-packets/dia-20261220-0523/cards/middots-two-digests/MANIFEST.tsv	goreda/bridge@409d7eb78f4bf2de1441fbb838bc375fc97683b5	middots-two-digests	2026-12-20T05:25:23+03:00		
-packets/dia-20261220-0523/cards/middots-two-digests/SPEC.md	goreda/bridge@409d7eb78f4bf2de1441fbb838bc375fc97683b5	middots-two-digests	2026-12-20T05:25:23+03:00		
-packets/dia-20261220-0523/cards/middots-two-digests/files/check-middots-two-digests.py	goreda/bridge@409d7eb78f4bf2de1441fbb838bc375fc97683b5	middots-two-digests	2026-12-20T05:25:23+03:00		
-packets/dia-20261220-0523/cards/middots-two-digests/files/check-pins.py	goreda/bridge@409d7eb78f4bf2de1441fbb838bc375fc97683b5	middots-two-digests	2026-12-20T05:25:23+03:00		
-packets/dia-20261220-0523/cards/middots-two-digests/files/pins.tsv	goreda/bridge@409d7eb78f4bf2de1441fbb838bc375fc97683b5	middots-two-digests	2026-12-20T05:25:23+03:00		
-packets/dia-20261220-0523/cards/middots-two-digests/run.sh	goreda/bridge@409d7eb78f4bf2de1441fbb838bc375fc97683b5	middots-two-digests	2026-12-20T05:25:23+03:00		
 packets/dia-20261220-0523/pins-eight/PINS.tsv	goreda/bridge@c48e535927115cfb02e8c6ae324bdee959da1a39	pins-eight	2026-12-20T05:23:51+03:00		
 packets/dia-20261220-0523/pins-eight/README.md	goreda/bridge@c48e535927115cfb02e8c6ae324bdee959da1a39	pins-eight	2026-12-20T05:23:51+03:00		
 packets/dia-20261220-0523/pins-eight/check-pins.py	goreda/bridge@c48e535927115cfb02e8c6ae324bdee959da1a39	pins-eight	2026-12-20T05:23:51+03:00		
