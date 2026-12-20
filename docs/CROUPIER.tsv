@@ -12885,3 +12885,17 @@ packets/dia-20261220-1302/stem-hyphen-defect/files/fx-plain-name/docs/STATIONS.t
 packets/dia-20261220-1302/stem-hyphen-defect/files/l-hyphen.txt	goreda/bridge@859c13cfcbe7ce7fbce62c45bd641a8e7a389583	stem-hyphen-defect	2026-12-20T13:04:56+03:00				
 packets/dia-20261220-1302/stem-hyphen-defect/files/l-plain.txt	goreda/bridge@859c13cfcbe7ce7fbce62c45bd641a8e7a389583	stem-hyphen-defect	2026-12-20T13:04:56+03:00				
 packets/dia-20261220-1302/stem-hyphen-defect/run.sh	goreda/bridge@859c13cfcbe7ce7fbce62c45bd641a8e7a389583	stem-hyphen-defect	2026-12-20T13:04:56+03:00				
+packets/dia-20261220-1304/middots-recovery-write-paths/MANIFEST.tsv	goreda/bridge@9bdc115799d0c92f83386e95f419f4f82fc0843b	middots-recovery-write-paths	2026-12-20T13:06:48+03:00				
+packets/dia-20261220-1304/middots-recovery-write-paths/SPEC.md	goreda/bridge@9bdc115799d0c92f83386e95f419f4f82fc0843b	middots-recovery-write-paths	2026-12-20T13:06:48+03:00				
+packets/dia-20261220-1304/middots-recovery-write-paths/files/check-pins.py	goreda/bridge@9bdc115799d0c92f83386e95f419f4f82fc0843b	middots-recovery-write-paths	2026-12-20T13:06:48+03:00				
+packets/dia-20261220-1304/middots-recovery-write-paths/files/check-recovery-writes.py	goreda/bridge@9bdc115799d0c92f83386e95f419f4f82fc0843b	middots-recovery-write-paths	2026-12-20T13:06:48+03:00				
+packets/dia-20261220-1304/middots-recovery-write-paths/files/pins.tsv	goreda/bridge@9bdc115799d0c92f83386e95f419f4f82fc0843b	middots-recovery-write-paths	2026-12-20T13:06:48+03:00				
+packets/dia-20261220-1304/middots-recovery-write-paths/files/sync.js	goreda/bridge@9bdc115799d0c92f83386e95f419f4f82fc0843b	middots-recovery-write-paths	2026-12-20T13:06:48+03:00				
+packets/dia-20261220-1304/middots-recovery-write-paths/run.sh	goreda/bridge@9bdc115799d0c92f83386e95f419f4f82fc0843b	middots-recovery-write-paths	2026-12-20T13:06:48+03:00				
+packets/dia-20261220-1305/middots-eviction-scope/MANIFEST.tsv	goreda/bridge@9bdc115799d0c92f83386e95f419f4f82fc0843b	middots-eviction-scope	2026-12-20T13:06:48+03:00				
+packets/dia-20261220-1305/middots-eviction-scope/SPEC.md	goreda/bridge@9bdc115799d0c92f83386e95f419f4f82fc0843b	middots-eviction-scope	2026-12-20T13:06:48+03:00				
+packets/dia-20261220-1305/middots-eviction-scope/files/check-eviction-scope.py	goreda/bridge@9bdc115799d0c92f83386e95f419f4f82fc0843b	middots-eviction-scope	2026-12-20T13:06:48+03:00				
+packets/dia-20261220-1305/middots-eviction-scope/files/check-pins.py	goreda/bridge@9bdc115799d0c92f83386e95f419f4f82fc0843b	middots-eviction-scope	2026-12-20T13:06:48+03:00				
+packets/dia-20261220-1305/middots-eviction-scope/files/pins.tsv	goreda/bridge@9bdc115799d0c92f83386e95f419f4f82fc0843b	middots-eviction-scope	2026-12-20T13:06:48+03:00				
+packets/dia-20261220-1305/middots-eviction-scope/files/sync.js	goreda/bridge@9bdc115799d0c92f83386e95f419f4f82fc0843b	middots-eviction-scope	2026-12-20T13:06:48+03:00				
+packets/dia-20261220-1305/middots-eviction-scope/run.sh	goreda/bridge@9bdc115799d0c92f83386e95f419f4f82fc0843b	middots-eviction-scope	2026-12-20T13:06:48+03:00				
