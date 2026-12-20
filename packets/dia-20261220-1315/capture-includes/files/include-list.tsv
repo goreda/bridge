@@ -1,0 +1,35 @@
+path	kind	why
+archive/gor/build.sh	file	already in the 12-20 list
+archive/gor/INSTALLED-VERSION.tsv	file	already in the 12-20 list
+archive/gor/Package.swift	file	the root package manifest: in all six older gor captures, named by none of the 12-20 lists
+archive/gor/.swift-format	file	the format config the format gate reads: in all six older captures, absent from the 12-20 list
+archive/gor/ARCHITECTURE.md	file	tree-level doc that states the delivery shape: in all six older captures, absent from the 12-20 list
+archive/gor/NOTICE-models.md	file	tree-level doc that states the delivery shape: in all six older captures, absent from the 12-20 list
+archive/gor/Package.swift	file	root-level file carried by all six older gor captures, absent from the 12-20 list
+archive/gor/README.md	file	tree-level doc that states the delivery shape: in all six older captures, absent from the 12-20 list
+archive/gor/VENDOR.md	file	tree-level doc that states the delivery shape: in all six older captures, absent from the 12-20 list
+archive/gor/ffmpeg-provider.lock	file	the provider lock that sits beside the tree: in all six older captures, absent from the 12-20 list
+archive/gor/gor-capture-channel.py	file	root-level file carried by all six older gor captures, absent from the 12-20 list
+archive/gor/gor-diagnostics.sh	file	root-level file carried by all six older gor captures, absent from the 12-20 list
+archive/gor/gor-selftest.sh	file	root-level file carried by all six older gor captures, absent from the 12-20 list
+archive/gor/gorav-197d-pin.json	file	a pin record at the tree root: in all six older captures, absent from the 12-20 list
+archive/gor/install-r62.sh	file	root-level file carried by all six older gor captures, absent from the 12-20 list
+archive/gor/test-distance-lua.py	file	root-level file carried by all six older gor captures, absent from the 12-20 list
+archive/gor/test-magnet-episode-swift.py	file	root-level file carried by all six older gor captures, absent from the 12-20 list
+archive/gor/test-magnet-next-episode.py	file	root-level file carried by all six older gor captures, absent from the 12-20 list
+archive/gor/test-magnet-search-replace.py	file	root-level file carried by all six older gor captures, absent from the 12-20 list
+archive/gor/test-panel-scroll-idle-wake.py	file	root-level file carried by all six older gor captures, absent from the 12-20 list
+archive/gor/test-search-bar-line-cap.py	file	root-level file carried by all six older gor captures, absent from the 12-20 list
+archive/gor/test-vr-flat-glsl.py	file	root-level file carried by all six older gor captures, absent from the 12-20 list
+archive/gor/test-vr-manual-lua.py	file	root-level file carried by all six older gor captures, absent from the 12-20 list
+archive/gor/test-vr-recognition-swift.py	file	root-level file carried by all six older gor captures, absent from the 12-20 list
+archive/gor/test-vr-ui-ceiling-lua.py	file	root-level file carried by all six older gor captures, absent from the 12-20 list
+archive/gor/Sources/gor	dir	already in the 12-20 list
+archive/gor/Packages/gorav/Sources	dir	already in the 12-20 list
+archive/gor/Tests/Structure	dir	already in the 12-20 list
+archive/gor/architecture	dir	already in the 12-20 list
+archive/gor/docs/receipts	dir	already in the 12-20 list
+archive/gor/Packages/gorav/Package.swift	file	already carried: the gorav-level manifest was named, the root one was not
+archive/gor/Packages/gorav/source-lock.json	file	already carried
+archive/gor/docs/MAC-SESSION.md	file	already in the 12-20 list
+archive/gor/tools/*.py|*.sh	glob	already in the 12-20 list
