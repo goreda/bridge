@@ -1328,3 +1328,15 @@ card; its addressee was wrong.
    is rewritten, and the count of claims in the next window is the evidence that the rewrite worked.
 3. **The expected line stays.** It is what the desk's run prints, and the lab checks the claim against it by reading,
    not by running.
+
+## 119. A round names the commit it read, after the fetch
+
+Written 2026-12-20 08:59, from the one contradiction of the night. The croupier reported "round at 30fed9408" while
+the labs' returns and the i2i messages named 8175ad045; both were right - 8175ad045 is three commits behind and the
+two ledgers were byte-identical at both - but a number that does not name its tree cannot show that.
+
+1. **First line, every round.** The base commit read after `git fetch`, with the fetch time.
+2. **Every quoted sha names its ref.** A sha handed to main or to a lab says which ref it was read from.
+3. **A measurement is only as good as its base line.** "No change" means no change at a named commit, not a tree
+   nobody wrote down.
+
