@@ -1,0 +1,4 @@
+source	shipped_file	lines	bytes	sha256	what
+snapshots/main-bytes/gorav-4b651d8d-modules/Sources/GorAVPlaybackCore/DecodedFrameLeaseBridge.swift	files/slices/DecodedFrameLeaseBridge.swift	1-285	13459	a438c511cfe57e5d670481cc0a5810f23af5e9ef7b2d1a37c67ca9e20a8b59df	the file at 4b651d8d
+snapshots/main-bytes/gorav-4b651d8d-modules/Sources/GorAVPlaybackCore/DecodedFrameLeaseBridge.swift (whole file)	-	-	-	a438c511cfe57e5d670481cc0a5810f23af5e9ef7b2d1a37c67ca9e20a8b59df	the whole-file digest the slice is cut from
+scan of the shipped range	files/slices/scan.tsv	1-3	105	143fd02cb4dfb2e247200ed10b05f293511ec065bf21ecab30705cf04dec2951	member references per row
