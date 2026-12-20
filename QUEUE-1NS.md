@@ -2501,3 +2501,13 @@ Measured from the peer record today, not assumed:
 What follows for whoever cuts the next cards: a row plus a private message for 1ns, a row alone for in2, and no single
 "saturation" number over both labs - the two counts do not mean the same thing. A card rowed for 1ns and never messaged is
 not queued at all, and reading it as queued is how a day of review went missing today.
+
+| `s2-rule-a-discriminators` | `packets/dia-20261220-1302/s2-rule-a-discriminators` | `1720c353` | the two cases the ruling turns on, with controls: gorav declared and GorAV imported goes silent, mpv declared and GorAV imported still fires, a readable Engine line inside a broken header fires under the chosen rule and is silent under the rejected one, and 23/11/8 are re-measured in the same run; the two files that stay in the 11 fail on the hyphen in their file name, not on their Engine line | read-only review: read the four fixtures, files/s2-*.txt and the header pattern; do not run run.sh | `RECEIPT s2-rule-a-discriminators checks=6 fail=0` | CUT 2026-12-20T13:02+0300 (stamp from date); commit cell names the base and re-pins when the packet lands; desk run green (lab re-verification not done) |
+
+Carried with this row, out of the claim cell: this extends the `s2-rule-a` family rather than correcting it - the rule is
+unchanged and neither file moved. It exists because 1ns's review said the earlier fixture set could not tell the chosen rule
+from the rejected one, which was correct.
+
+Kept out of the row as well, because it will get its own card: the header pattern's stem group does not accept a hyphen, so a
+file named with one cannot carry a parseable header at all. That is the `hyphen-topic-defect` gap one level deeper in the
+same pattern.
