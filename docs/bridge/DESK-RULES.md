@@ -1395,6 +1395,31 @@ under a card id that never changes.
    said.
 6. **The desk does not re-cut a card that is out with the lab** without saying so in the round it does it.
 
+7. **A descendant pin with an unchanged packet is `returned`.** The two commit columns answer "did the card change after
+   the lab read it", not "are the hashes equal". When the lab's pin is a descendant of the card commit and the diff over
+   the packet directory between them is empty, the lab read the card as it stands, the state is `returned`, and the row
+   says the diff was measured and empty. `middots-wipe-marker-binding` is the first such row (pin `74313283e`, card commit
+   `619b00fd5`, empty packet diff).
+
 Measured at 09:24 on `443f95c1`: 38 1ns rows, 0 with the lab's pin equal to today's card commit - 25 differ by card text
 or manifest only and 13 by checker or wrapper; 6 in2 rows, all 6 equal. A docs-only diff is still a diff: the lab read a
 card whose SPEC bytes have changed since, so the row says returned-not-verified and names the files.
+
+## 123. A card's claim is only as wide as the lines it names
+
+Main's instruction, 2026-12-20 09:56, after both cards cut at 09:50 came back partial. `middots-wipe-marker-binding`
+returned "local keep condition confirmed; wider hash, storage and routing claim unproved" and `middots-grant-shape-gate`
+returned the same shape in Turkish: two local format checks confirmed, authorization, reachability, runtime and registry
+behaviour unproved. The lab did nothing wrong. A read-only review shows what the named lines do; a sentence about what a
+registry does once it is read, what a block does at runtime, or what storage retains and clears cannot be read out of a
+file, and a card that puts such a sentence in its claim gets a partial return that reads like a refutation.
+
+1. **Cut the claim to the lines.** The claim cell says what the named `file:line` show and nothing that needs the code to
+   run. `:104` establishes a local keep decision for one marker shape; it does not establish when that assignment runs or
+   what storage keeps.
+2. **Two ways to carry the rest.** Either leave the run-dependent part out of the card, or write it in the card under its
+   own heading marked `unproven by design` - never folded into the claim sentence, where a partial return makes it look
+   refuted.
+3. **The state says partial.** A return that confirms the local condition and leaves the wider claim unproved is written
+   `returned <date> <lab> - partial, wider claim unproved`, in the ledger and in the queue row, so the row does not read
+   as closed.

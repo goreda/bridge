@@ -14,6 +14,7 @@ differ the state is `returned-not-verified` and the diff names the files that ch
 A return also marks the card's queue row in the `state` column: `returned <date> <lab>`.
 
 Written 2026-12-20 09:24 on `443f95c1`: 6 rows, all 6 with the lab's pin equal to today's card commit.
+Written 2026-12-20 09:58 on `74313283`: 7 rows, all 7 with the lab's pin equal to today's card commit.
 
 | card | lab | date | verdict | lab pin | card commit today | state |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -23,3 +24,4 @@ Written 2026-12-20 09:24 on `443f95c1`: 6 rows, all 6 with the lab's pin equal t
 | `middots-test-coverage` | in2 | 2026-12-20 | "Test kökündeki 2/2 dosya envanterde. Testler çalıştırılmadı."<br>EN: 2/2 files under the test root are in the inventory. The tests were not run. | `a85db27ca` | `a85db27c` | returned |
 | `middots-cache-token` | in2 | 2026-12-20 | "Tarayıcıdaki 55/55 göreli kullanım aynı belgelenmiş sorgu ekini taşıyor; servis ve testlerdeki altı kullanımda ek yok. Önbellek davranışı ölçülmedi."<br>EN: 55/55 relative uses in the browser files carry the same documented query token; the six uses in service and tests carry none. Cache behaviour was not measured. | `a85db27ca` | `a85db27c` | returned |
 | `middots-import-resolution` | in2 | 2026-12-20 | "Metindeki 47 benzersiz göreli başvurunun dördü yayımlanan envanterde, 43'ü dışında. Bunların üst kaynakta bulunduğu veya çalışma zamanında çözümlendiği doğrulanmadı."<br>EN: Of the 47 unique relative specifiers in the text, four are in the published inventory and 43 are outside it. Whether they exist in the upstream source or resolve at runtime was not verified. | `a85db27ca` | `a85db27c` | returned |
+| `middots-grant-shape-gate` | in2 | 2026-12-20 | "Manifest 5/5 ve atıf yapılan kaynak noktaları 3/3 doğrulandı. Salt okunur inceleme yalnızca iki yerel biçim kontrolünün sırasını doğruluyor; uçtan uca yetkilendirme, erişilebilirlik, çalışma zamanı veya kayıt sistemi davranışı doğrulanmadı. Başlatıcıyı çalıştırmadık; çalıştırmaya dayalı kabul yok."<br>EN: Manifest 5/5 and the three cited source points 3/3 verified. The read-only review confirms only the order of two local format checks; end-to-end authorization, reachability, runtime or registry behaviour was not verified. We did not run the launcher; there is no run-based acceptance. | `619b00fd5` | `619b00fd5` | returned - partial, wider claim unproved |
