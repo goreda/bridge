@@ -1,0 +1,19 @@
+path	line	anchor	role
+sync.js	74	const buf = await crypto.subtle.digest('SHA-256'	binding
+sync.js	91	const recTx = (mode, fn)	gateway
+sync.js	92	const t = db.transaction(REC_STORE, mode)	gateway
+sync.js	98	const scope = await profileScope();	write
+sync.js	99	if (!scope) return;	refusal
+sync.js	103	await recTx('readwrite', st => st.put(rec));	write
+sync.js	110	await recTx('readwrite', st => st.delete(r.pieceId));	write
+sync.js	126	if (!scope || r.scope !== scope) continue;	confirm
+sync.js	131	await recTx('readwrite', st => { const g = st.get(r.pieceId);	write
+sync.js	160	const scope = await profileScope();	ack
+sync.js	161	if (!scope) return;	refusal
+sync.js	163	if (r.scope !== scope) continue;	ack
+sync.js	165	if ((r.ack ?? null) !== h) await recTx('readwrite', st => st.put({ ...r, ack: h }))	ack
+sync.js	181	const scope = () => read(BASE_SCOPE_KEY);	base
+sync.js	201	write(BASE_SCOPE_KEY, crypto.randomUUID());	base
+sync.js	325	write(BASE_SCOPE_KEY, '');	base
+sync.js	333	localStorage.setItem(BASE_KEY, JSON.stringify({scope: scope(), state}));	base
+sync.js	429	if (!scope()) write(BASE_SCOPE_KEY, crypto.randomUUID());	base

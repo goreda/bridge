@@ -1,0 +1,14 @@
+path	line	anchor	role
+sync.js	65	const REC_DB = 'middots-recovery', REC_STORE = 'pieces', REC_MAX = 50, REC_BYTES = 2000000;	bound
+sync.js	66	r2 privacy gate: every new record carries the sync profile's scope	promise
+sync.js	67	never the raw token. Legacy records without a scope stay stored, unseen, untouched.	promise
+sync.js	100	rec.scope = scope;	write
+sync.js	104	const all = await recAll(); // LRU cap: eviction still beats total loss	seam
+sync.js	107	for (const r of byAge) {	loop
+sync.js	108	if (all.length <= REC_MAX && bytes <= REC_BYTES) break;	bound
+sync.js	109	if (r.pieceId === rec.pieceId) continue; // never evict the record just written	skip
+sync.js	110	await recTx('readwrite', st => st.delete(r.pieceId));	delete
+sync.js	117	const recAll = () => recTx('readonly', st => st.getAll())	read
+sync.js	322	function leave() {	logout
+sync.js	325	write(BASE_SCOPE_KEY, '');	logout
+sync.js	328	write(BASE_KEY, '');	logout
