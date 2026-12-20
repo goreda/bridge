@@ -1812,3 +1812,36 @@ does not name its own failure is a light that turns red when you hit it.
 
 The eleven packets landed on 2026-12-20 before this rule keep their weaker wrapper. They are landed, so their bytes are not
 edited (rule 10); the rule governs cards cut from here.
+
+## 149. A line range is counted the way an editor counts it, not the way `split` does (1ns, 2026-12-20)
+
+The lab's return on the four `prop-*` cards carried a footnote the desk had not written down: "line-range metadata includes
+a terminal empty element on some LF-terminated blobs, so physical line counts can be one lower." It is right. The desk
+counted lines with `len(text.split('\n'))`, which counts the empty element after a trailing newline as a line, so a 219-line
+file could be written down as 220 in a `pins.tsv` row and in the SPEC table that quotes it.
+
+1. **Count with `splitlines()`, or drop one trailing empty element.** `len(text.splitlines())` is the number an editor
+   shows. A pins row and a SPEC table both use that number, and a range is `1-N` with N that number.
+2. **The byte count is unaffected.** `len(bytes)` is exact and stays as it is; only the line column moves.
+3. **A landed packet keeps its number.** The packets landed before this rule carry the wider count and are not edited
+   (rule 10). Where a card's text and its shipped file disagree by one, the file is the truth and the lab's footnote is the
+   explanation.
+
+This rule was written as 148 and renumbered to 149 on landing, because rule 148 was taken at the same moment by the
+"runs: ops runs them" rule (2a641d74). Numbers are given in landing order, not in cut order.
+
+## 150. A number is written with the commit it was counted at and the command that counted it (main, 2026-12-20)
+
+Today the desk reported "68 rows" for `RETURNS-1NS.md` while ops reported 108, and earlier it reported "seven transport
+sites have no outcome line" where the truth was five inside and two outside. Both were the same class of error: a bare
+number, with no tree and no command attached, so nobody could tell what had been counted. The count was right for what it
+counted; the sentence did not say what that was.
+
+1. **Every count carries its base and its command.** "8bdff888, `grep -c '^|'` = 64", "HEAD c59dcf5d, `grep -c '^|'` = 70",
+   "numstat +2 +4". A number without both is not written, in a report, a row or a rule.
+2. **Say which thing was counted.** Table lines, card rows, `splitlines` and `wc -l` are four different numbers over one
+   file. `grep -c '^|'` counts table lines including the header and the separator; `grep -c '^| \`'` counts card rows only.
+3. **When two counts disagree, publish both with their commands** and let the reader see the gap, rather than replacing one
+   with the other. The gap is the information.
+
+The desk asked for this number before it wrote it: two bare numbers in one day, both from the same habit.
