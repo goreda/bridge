@@ -8,9 +8,8 @@ COND = re.compile(r"^\s*#(?:if|elseif|else|endif)\b")
 files = sorted(root.rglob("*.swift"))
 if not files:
     print("SCOPE_FAIL no swift files"); sys.exit(2)
-bad, checked = 0, 0
+affected, findings = set(), []
 for f in files:
-    checked += 1
     seen, declared = {}, False
     for n, line in enumerate(f.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
         if COND.match(line) or line.lstrip().startswith("//"):
@@ -19,12 +18,16 @@ for f in files:
         if m:
             mod = m.group(1)
             if mod in seen:
-                print("duplicate import %s import %s" % (f.relative_to(root), mod)); bad += 1
+                findings.append("duplicate import %s import %s" % (f.relative_to(root), mod)); affected.add(str(f))
             elif declared:
-                print("late import %s import %s line %d" % (f.relative_to(root), mod, n)); bad += 1
+                findings.append("late import %s import %s line %d" % (f.relative_to(root), mod, n)); affected.add(str(f))
             seen[mod] = n
             continue
         if DECL.match(line):
             declared = True
-print("IMPORTS_%s %d/%d" % ("OK" if bad == 0 else "FAIL", checked - bad, checked))
-sys.exit(0 if bad == 0 else 1)
+for line in findings:
+    print(line)
+clean = len(files) - len(affected)
+print("IMPORTS_%s %d/%d files, %d finding%s" % ("OK" if not affected else "FAIL", clean, len(files),
+                                                len(findings), "" if len(findings) == 1 else "s"))
+sys.exit(0 if not affected else 1)

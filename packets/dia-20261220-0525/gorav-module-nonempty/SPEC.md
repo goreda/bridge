@@ -16,9 +16,11 @@ Sources/ holds GorAVCAtomics, GorAVCore, GorAVNativeProbeKit, GorAVPlaybackCore,
 
 ## Acceptance (python3 only; no node, no Swift, no Xcode, no git)
 
-- Green: `MODULES_OK 5/5 non-empty`, exit 0
-- Red: one module emptied in a copy -> `empty module Sources/GorAVCore`, `MODULES_FAIL 4/5`, exit 1
-- The red arm proves the copy green before it tampers; every case prints the lines it captured and the exit status it observed.
+- Green: `MODULES_OK 5/5 non-empty`, exit 0.
+- Red: `Sources/GorAVCore` emptied in that green copy -> `empty module Sources/GorAVCore`, `MODULES_FAIL 4/5 non-empty`, exit 1.
+- The claim names the five modules, not a count: `GorAVCAtomics`, `GorAVCore`, `GorAVNativeProbeKit`, `GorAVPlaybackCore`, `GorAVSubtitles`. A sixth directory appearing does not change the verdict; one of the five missing is a scope failure.
+- The count base is directories: `4/5` counts the named modules that hold at least one file, and the empty one is named on its own line.
+- The red arm starts from a green copy.
 
 ## Pin candidate
 

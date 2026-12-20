@@ -16,9 +16,10 @@ Sources/GorAVCAtomics/ holds gorav_atomics.c, gorav_atomics.h and module.modulem
 
 ## Acceptance (python3 only; no node, no Swift, no Xcode, no git)
 
-- Green: `TRIPLET_OK 3/3`, exit 0
-- Red: the header removed in a copy -> `missing Sources/GorAVCAtomics/gorav_atomics.h`, `TRIPLET_FAIL 2/3`, exit 1
-- The red arm proves the copy green before it tampers; every case prints the lines it captured and the exit status it observed.
+- Green: `TRIPLET_OK 3/3`, exit 0.
+- Red: the header removed in that green copy -> `missing Sources/GorAVCAtomics/gorav_atomics.h`, `TRIPLET_FAIL 2/3`, exit 1.
+- The count base is files present: `2/3` counts the files that are there against the three the claim names, and the missing one is named on its own line.
+- The red arm starts from a green copy.
 
 ## Pin candidate
 

@@ -18,9 +18,10 @@ The delivery tree's line numbers differ from the snapshot's (there the header im
 
 ## Acceptance (python3 only; no node, no Swift, no Xcode, no git)
 
-- Green: `IMPORTS_OK 146/146`, exit 0 (after the fix)
-- Red: the duplicate put back in a copy that is green first -> `duplicate import Sources/GorAVSubtitles/SubtitleTypography.swift import Foundation`, `IMPORTS_FAIL 145/146`, exit 1
-- The red arm proves the copy green before it tampers; every case prints the lines it captured and the exit status it observed.
+- Green: `IMPORTS_OK 146/146 files, 0 findings`, exit 0 (the tree with the known duplicate removed).
+- Red: that green copy with `import Foundation` appended to `Sources/GorAVCore/Boundary.swift` -> `duplicate import Sources/GorAVCore/Boundary.swift import Foundation`, `IMPORTS_FAIL 145/146 files, 1 finding`, exit 1.
+- The count base is files: `145/146` counts files without a finding against files scanned, and the findings are counted separately beside it. A file with two duplicates is one affected file and two findings.
+- The red arm starts from the green copy, never from today's tree: today's tree is already red at SubtitleTypography.swift:84, and a red result on it would not show what the new line did.
 
 ## Pin candidate
 

@@ -1255,3 +1255,14 @@ The desk checks before cutting that every file a card names exists in the bridge
 ## 111. When the ledger touches a card's text, the packet carries the note
 
 If the ledger changes anything in a card's own text, what the change was and what did not change is written into that packet as a LEDGER-NOTE and added to the card's inbox line, so the hand is visible without anyone having to remember it.
+## 112. A red arm starts from green, and its summary line is the claim
+
+Three things every wrapper must do, written after the 2026-12-20 read-only review of cards 762 to 765 found all three missing in all four.
+
+1. **Green base first.** The red arm proves the copy is green before it tampers, then moves one thing and shows the red. Starting from a tree that is already red and getting red again proves nothing: on 762 the arm began on a tree that fails today and asserted a reason line that was already there, so the new line's effect was never shown.
+2. **The exact summary line.** The wrapper catches the summary the card names, character for character - `IMPORTS_FAIL 145/146 files, 1 finding`, `TRIPLET_FAIL 2/3`, `COVERAGE_FAIL 149 listed, 150 present, 1 unlisted`, `MODULES_FAIL 4/5 non-empty`. `exit 1` on its own is not the claim.
+3. **The count base is stated.** A finding count is never derived from a file count: files without a finding are counted against files scanned, and findings are counted separately beside them. A file with two duplicates is one affected file and two findings.
+
+## 113. A pin takes the line's own content, not the file's header
+
+The pin generator wrote the package comment for `Sources/GorAVCore/Boundary.swift:1` and `// ` for a `.mjs` file whose first line is a `/* ... */` header, and both pins failed the first anchored run. A pin's anchor is text that actually sits on that line, read back from it; a description of the file is not a pin.
