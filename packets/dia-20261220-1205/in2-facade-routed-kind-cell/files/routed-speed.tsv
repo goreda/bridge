@@ -1,0 +1,6 @@
+name	inventory_type	operation	call site	status
+speed	property-mutate	property-mutate	Sources/gor/UI/MenuActions.swift:249	static
+speed	property-set	property-mutate	Sources/gor/UI/MenuActions.swift:250	static
+speed		property-mutate	Sources/gor/UI/MenuActions.swift:251	static
+speed		property-mutate	Sources/gor/UI/MenuActions.swift:252	static
+speed		property-mutate	Sources/gor/UI/MenuActions.swift:253	static

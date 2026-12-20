@@ -1,0 +1,6 @@
+kind	name	call site file:line	value type
+property-mutate	speed	archive/gor/Sources/gor/UI/MenuActions.swift:249	number
+property-mutate	speed	archive/gor/Sources/gor/UI/MenuActions.swift:250	number
+property-mutate	speed	archive/gor/Sources/gor/UI/MenuActions.swift:251	number
+property-mutate	speed	archive/gor/Sources/gor/UI/MenuActions.swift:252	number
+property-set	speed	archive/gor/Sources/gor/UI/MenuActions.swift:253	number

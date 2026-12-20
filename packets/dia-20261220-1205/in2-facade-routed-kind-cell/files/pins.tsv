@@ -1,0 +1,5 @@
+path	line	anchor	role
+files/routed-speed.tsv	2	Sources/gor/UI/MenuActions.swift:249	paired
+files/routed-speed.tsv	3	Sources/gor/UI/MenuActions.swift:250	paired
+files/routed-speed.tsv	6	Sources/gor/UI/MenuActions.swift:253	empty-kind
+files/inventory-speed.tsv	6	archive/gor/Sources/gor/UI/MenuActions.swift:253	set-row

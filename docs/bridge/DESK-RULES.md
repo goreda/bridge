@@ -1525,3 +1525,17 @@ contradiction when two seats count different sets.
    written as one: "transcribe subset 216 pass (`node --test service/test/transcribe-*.test.mjs`)".
 3. **A subset never stands in for the gate.** When a receipt quotes a subset, it also quotes the gate, or says plainly
    that the gate was NOT_RUN.
+
+## 131. A comparison-claiming packet carries both sides of the comparison
+
+Main's instruction, 2026-12-20 12:03, after the desk reported that it could not measure the 64 "elsewhere" rows of
+`in2-facade-disagreements-01`. That was true and it was the packet's fault, not the method's: the packet shipped the
+buckets - `moved` 580, `elsewhere` 64, `absent` 0 - and not the regenerated inventory those buckets were computed
+against. A card that says "this row is in another file" and does not carry the other file cannot be checked by anyone,
+and an unprovable claim still circulates as a card.
+
+1. **Both sides travel.** A packet whose claim compares two artifacts carries an extract of each: the rows it names,
+   with their headers, so a reader can see the cells rather than a count of them.
+2. **A count is not a side.** "580 moved, 64 elsewhere" is a result, not evidence. The evidence is the pair of rows.
+3. **If a side cannot travel, the card says so and stops.** Where the second artifact cannot be put on the bridge, the
+   claim is cut down to what one side can show, and the rest is written as `unproven by design` rather than as a bucket.
