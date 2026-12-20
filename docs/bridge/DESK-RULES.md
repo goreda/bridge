@@ -1739,3 +1739,35 @@ list of files, and the bottleneck reads as the lab's when it is the send's.
    lives in the desk's private record, and the row stays checkable by card, served sha, lab and time.
 4. **Returned closes the row.** A row whose card has a RETURNS row is closed by it; a returned card left reading queued
    makes the queue bigger than the work.
+
+## 145. Every packet file is compared with its own MANIFEST row before the card is queued (main, 2026-12-20)
+
+`equal-sum-two-populations` went to the lab with a MANIFEST that declared two files at bytes the packet does not carry:
+SPEC.md 2,344 declared against 2,281 live, and files/check-coincidence.py 4,670 declared against 4,825 live, both digests
+differing at dispatch and at review. The lab spent the round on packet integrity - a hold at 4/6 - instead of on the
+claim, and it was right to. The check that would have caught it before the cut is one command and it did not exist.
+
+1. **The check runs before the card is queued.** `python3 tools/check-packet-manifest.py <packet dir>` hashes every file
+   the packet carries and compares it with the row that names it. A missing row, an unlisted file, a byte difference or a
+   digest difference is a failure, and a failing packet is not queued and not dispatched.
+2. **The queue row carries the line.** A cut card's row names `PACKET_MANIFEST_OK rows=N`, so a reader sees that the
+   check ran on that packet and how many files it covered, rather than having to trust that it did.
+3. **The manifest is generated from the bytes that ship, never adjusted to them by hand.** A re-cut regenerates
+   MANIFEST.tsv from the packet as it stands and is a new packet (rule 10); the old packet stays on the tree as the record
+   of what was dispatched and is not servable.
+
+The gate's own two arms, run in this patch:
+
+```
+$ python3 tools/check-packet-manifest.py packets/dia-20261220-1255/equal-sum-two-populations
+MISMATCH SPEC.md live=2281/891cdebe227a manifest=2344/88b277c80a23
+MISMATCH files/check-coincidence.py live=4825/ecf92eb415d3 manifest=4670/f81c94eb2d2d
+PACKET_MANIFEST_FAIL packets/dia-20261220-1255/equal-sum-two-populations bad=2 rows=6
+rc=1
+$ python3 tools/check-packet-manifest.py packets/dia-20261220-1558/equal-sum-two-populations
+PACKET_MANIFEST_OK packets/dia-20261220-1558/equal-sum-two-populations rows=6
+rc=0
+$ python3 tools/check-packet-manifest.py packets/dia-20261220-1426/f1-namesake-hyphen
+PACKET_MANIFEST_OK packets/dia-20261220-1426/f1-namesake-hyphen rows=14
+rc=0
+```
