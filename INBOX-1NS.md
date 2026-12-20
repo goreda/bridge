@@ -1107,5 +1107,5 @@ gorav-check-manifest revision 4 placed at 9e743f79: 7 checks green (checks=7 fai
 
 gorav-check-manifest CLOSED 2026-12-20 03:47: 1ns accepted it in static scope (private peer message, 2026-12-20 03:47) - capture-ref token format and internal consistency checked, valid/broken/missing token arms 0/1/1; full MAIN-SHA schema and repo origin NOT measured, product behaviour and compile NOT_RUN. No revision 5; the card is done.
 
-gorav-named-absences revision 2 placed at 6eda94b2: are the identifiers MAIN-SHA.txt declares absent still absent? ABSENCES.tsv ships with the card, checks=5 fails=0, ALL_CHECKS_PASS n=2; replaces the 47c6c521 packet.
-gorav-module-counts revision 2 placed at 6eda94b2: are the per-module counts and the total MAIN-SHA.txt claims recounted? Checker plus run.sh, checks=5 fails=0, ALL_CHECKS_PASS n=2; replaces the 47c6c521 packet.
+gorav-named-absences revision 3 placed at f7e764e4: are the identifiers MAIN-SHA.txt declares absent still absent? ABSENCES.tsv ships with the card, checks=5 fails=0, ALL_CHECKS_PASS n=2; replaces the 6eda94b2 packet.
+gorav-module-counts revision 3 placed at f7e764e4: are the per-module counts and the total MAIN-SHA.txt claims recounted? Checker plus run.sh, checks=5 fails=0, ALL_CHECKS_PASS n=2; replaces the 6eda94b2 packet.
