@@ -12804,3 +12804,16 @@ packets/dia-20261220-1251/f2-both-changes/files/fx-module-lower-tests/docs/STATI
 packets/dia-20261220-1251/f2-both-changes/files/l-capital.txt	goreda/bridge@5095046be1842afb78d5b5efe9f350fca487aadf	f2-both-changes	2026-12-20T12:53:00+03:00				
 packets/dia-20261220-1251/f2-both-changes/files/l-lower.txt	goreda/bridge@5095046be1842afb78d5b5efe9f350fca487aadf	f2-both-changes	2026-12-20T12:53:00+03:00				
 packets/dia-20261220-1251/f2-both-changes/run.sh	goreda/bridge@5095046be1842afb78d5b5efe9f350fca487aadf	f2-both-changes	2026-12-20T12:53:00+03:00				
+packets/dia-20261220-1259/routed-table-stale-paths/MANIFEST.tsv	goreda/bridge@ec989c6387abae7406f884c3ae04c09fee71ac4d	routed-table-stale-paths	2026-12-20T13:02:43+03:00				
+packets/dia-20261220-1259/routed-table-stale-paths/SPEC.md	goreda/bridge@ec989c6387abae7406f884c3ae04c09fee71ac4d	routed-table-stale-paths	2026-12-20T13:02:43+03:00				
+packets/dia-20261220-1259/routed-table-stale-paths/files/check-paths.py	goreda/bridge@ec989c6387abae7406f884c3ae04c09fee71ac4d	routed-table-stale-paths	2026-12-20T13:02:43+03:00				
+packets/dia-20261220-1259/routed-table-stale-paths/files/routed-resolved.tsv	goreda/bridge@ec989c6387abae7406f884c3ae04c09fee71ac4d	routed-table-stale-paths	2026-12-20T13:02:43+03:00				
+packets/dia-20261220-1259/routed-table-stale-paths/run.sh	goreda/bridge@ec989c6387abae7406f884c3ae04c09fee71ac4d	routed-table-stale-paths	2026-12-20T13:02:43+03:00				
+packets/dia-20261220-1253/identifier-is-a-locator/MANIFEST.tsv	goreda/bridge@f79a4a67a0be51d83084c12aac557d427dea4977	identifier-is-a-locator	2026-12-20T13:02:45+03:00				
+packets/dia-20261220-1253/identifier-is-a-locator/SPEC.md	goreda/bridge@f79a4a67a0be51d83084c12aac557d427dea4977	identifier-is-a-locator	2026-12-20T13:02:45+03:00				
+packets/dia-20261220-1253/identifier-is-a-locator/files/RULE-NUMBER-KNOWN.txt	goreda/bridge@f79a4a67a0be51d83084c12aac557d427dea4977	identifier-is-a-locator	2026-12-20T13:02:45+03:00				
+packets/dia-20261220-1253/identifier-is-a-locator/files/access-surfaces.tsv	goreda/bridge@f79a4a67a0be51d83084c12aac557d427dea4977	identifier-is-a-locator	2026-12-20T13:02:45+03:00				
+packets/dia-20261220-1253/identifier-is-a-locator/files/check-access.py	goreda/bridge@f79a4a67a0be51d83084c12aac557d427dea4977	identifier-is-a-locator	2026-12-20T13:02:46+03:00				
+packets/dia-20261220-1253/identifier-is-a-locator/files/check-rule-numbers.py	goreda/bridge@f79a4a67a0be51d83084c12aac557d427dea4977	identifier-is-a-locator	2026-12-20T13:02:46+03:00				
+packets/dia-20261220-1253/identifier-is-a-locator/files/dup-fixture.md	goreda/bridge@f79a4a67a0be51d83084c12aac557d427dea4977	identifier-is-a-locator	2026-12-20T13:02:46+03:00				
+packets/dia-20261220-1253/identifier-is-a-locator/run.sh	goreda/bridge@f79a4a67a0be51d83084c12aac557d427dea4977	identifier-is-a-locator	2026-12-20T13:02:46+03:00				
