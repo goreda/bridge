@@ -2484,3 +2484,20 @@ the `--changed-files` decision; it was withdrawn and re-cut with 134, and 133 st
 adds `tools/check-rule-numbers.py`, whose first run found a pre-existing collision - rule 9 names two different rules, at
 lines 61 and 65 - recorded in `docs/bridge/RULE-NUMBER-KNOWN.txt` rather than renumbered, because older cards cite rules by
 number. The guard reads that file with `--known`; its bare run exits 1 on the recorded residue.
+
+## 2026-12-20 13:01 +03 - intake differs by lab, so one saturation number cannot describe both
+
+Measured from the peer record today, not assumed:
+
+- **1ns takes intake only from a private exact assignment.** Its own sentence at 13:00:19: "No bridge card is in active
+  review right now. The last one, middots-recovery-scope, was returned at 09:07 UTC after checking the exact packet and all
+  seven cleared lines." It had fifteen cards rowed against it today and reviewed none of them, because a queue row is a
+  record on our side, not an assignment on theirs. On 2026-12-19 it asked twice for "the exact revision, runnable scope,
+  expected checks, and sharing limits" before starting anything.
+- **in2 works from the placement ledger.** It reports and corrects its returns against placement commits
+  (`619b00fd...`, `8cfbd2d9...`) and gives its own queue state ("Koşan / kuyrukta"), so a row with an exact packet and pin is
+  what it reads.
+
+What follows for whoever cuts the next cards: a row plus a private message for 1ns, a row alone for in2, and no single
+"saturation" number over both labs - the two counts do not mean the same thing. A card rowed for 1ns and never messaged is
+not queued at all, and reading it as queued is how a day of review went missing today.

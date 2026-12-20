@@ -1440,3 +1440,10 @@ Rule from main 07:39: a card with no queue line counts as unplaced; "placed" alo
 
 
 | `in2-facade-routed-kind-cell` | `packets/dia-20261220-1205/in2-facade-routed-kind-cell` | `4c97c6c5f` | For the five speed call sites at MenuActions.swift:249-:253 the routed table's inventory_type cell is filled for two of them (property-mutate at :249, property-set at :250) and empty at :251, :252 and :253, whose operation cell still reads property-mutate, while the regenerated inventory records :249-:252 as property-mutate and :253 as property-set, all number-valued | read-only review: read files/routed-speed.tsv:2, :3, :6 and files/inventory-speed.tsv:6 and confirm the claim; do not run run.sh | `RECEIPT in2-facade-routed-kind-cell cases=4 pass=4 fail=0` | CUT 2026-12-20 12:05; commit cell named the cut base `2b00a83f` and is re-pinned here to `4c97c6c5f`, the commit that carries the packet; desk run green (lab re-verification not done); push not sent yet |
+
+## 2026-12-20 13:01 +03 - intake differs by lab (see QUEUE-1NS.md for the measurement)
+
+in2 reads the placement ledger as intake: a row naming the exact packet and pin is what it works from, and it reports and
+corrects its returns against placement commits. 1ns does not: it takes intake only from a private exact assignment and had
+reviewed none of the fifteen cards rowed against it today. So the two labs' queue counts do not mean the same thing, and no
+single saturation number describes both. The measurement and the quoting of each lab's own sentence are in QUEUE-1NS.md.
