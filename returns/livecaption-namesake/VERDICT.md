@@ -1,0 +1,5 @@
+livecaption-namesake, read-only: the supplied unit supports the narrow F1 finding. Verified DISPATCH 793 / placed 170, packet cef922f6cb80e2c2078920150e2a886438c83e6a at packets/dia-20261220-1240/livecaption-namesake, manifest SHA-256 49021c15a5003f394c0e5c72122afab15a5bb6d0020c6244da6d1c603f896d52 (7/7).
+
+The four column-zero type names at :23/:29/:651/:706 are LiveCaptionRenderMode, LiveCaptionController, LiveCaptionBlocks and SubtitleSampleGovernor. None is exactly LiveCaption; the nested Config at :94 is separate. The supplied header :1–4 fits check-structure.sh:275–301 by inspection, and the import at :5 follows it as expected (:310–318). F1 at :332–340 requires the exact header-derived stem, not a prefix. That supports the expected F1 finding even with this header shape.
+
+No gate transcript is supplied. check-namesake.py:38–43 checks child stdout for one F1 and no header finding, not child exit, stderr, exact F1 payload or absence of other findings. The launcher reports checker status, not raw gate exit. No executed header pass, product-origin proof or rename recommendation; no code run or state change.
