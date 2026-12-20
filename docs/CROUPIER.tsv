@@ -13355,18 +13355,18 @@ packets/dia-20261220-1859/align-the-conflict-banner-token/files/slices/app.js	go
 packets/dia-20261220-1859/align-the-conflict-banner-token/files/slices/first_line.txt	goreda/bridge@2bf318e49	align-the-conflict-banner-token	2026-12-20T19:00:13+03:00				
 packets/dia-20261220-1859/align-the-conflict-banner-token/files/slices/scan.tsv	goreda/bridge@2bf318e49	align-the-conflict-banner-token	2026-12-20T19:00:13+03:00				
 packets/dia-20261220-1859/align-the-conflict-banner-token/run.sh	goreda/bridge@2bf318e49	align-the-conflict-banner-token	2026-12-20T19:00:13+03:00				
-packets/dia-20261220-1859/cap-the-unsent-store/MANIFEST.tsv	goreda/bridge@2bf318e49	cap-the-unsent-store	2026-12-20T19:00:13+03:00				
-packets/dia-20261220-1859/cap-the-unsent-store/SPEC.md	goreda/bridge@2bf318e49	cap-the-unsent-store	2026-12-20T19:00:13+03:00				
-packets/dia-20261220-1859/cap-the-unsent-store/files/arms.tsv	goreda/bridge@2bf318e49	cap-the-unsent-store	2026-12-20T19:00:13+03:00				
-packets/dia-20261220-1859/cap-the-unsent-store/files/check.py	goreda/bridge@2bf318e49	cap-the-unsent-store	2026-12-20T19:00:13+03:00				
-packets/dia-20261220-1859/cap-the-unsent-store/files/fixture/arm1/scan.tsv	goreda/bridge@2bf318e49	cap-the-unsent-store	2026-12-20T19:00:13+03:00				
-packets/dia-20261220-1859/cap-the-unsent-store/files/fixture/arm1/unsent-keep.js	goreda/bridge@2bf318e49	cap-the-unsent-store	2026-12-20T19:00:13+03:00				
-packets/dia-20261220-1859/cap-the-unsent-store/files/fixture/arm2/scan.tsv	goreda/bridge@2bf318e49	cap-the-unsent-store	2026-12-20T19:00:13+03:00				
-packets/dia-20261220-1859/cap-the-unsent-store/files/fixture/arm2/unsent-keep.js	goreda/bridge@2bf318e49	cap-the-unsent-store	2026-12-20T19:00:13+03:00				
-packets/dia-20261220-1859/cap-the-unsent-store/files/pins.tsv	goreda/bridge@2bf318e49	cap-the-unsent-store	2026-12-20T19:00:13+03:00				
-packets/dia-20261220-1859/cap-the-unsent-store/files/slices/scan.tsv	goreda/bridge@2bf318e49	cap-the-unsent-store	2026-12-20T19:00:13+03:00				
-packets/dia-20261220-1859/cap-the-unsent-store/files/slices/unsent-keep.js	goreda/bridge@2bf318e49	cap-the-unsent-store	2026-12-20T19:00:13+03:00				
-packets/dia-20261220-1859/cap-the-unsent-store/run.sh	goreda/bridge@2bf318e49	cap-the-unsent-store	2026-12-20T19:00:13+03:00				
+packets/dia-20261220-1859/cap-the-unsent-store/MANIFEST.tsv	goreda/bridge@2bf318e49	cap-the-unsent-store	2026-12-20T19:00:13+03:00		2026-12-20T23:30:28+03:00		
+packets/dia-20261220-1859/cap-the-unsent-store/SPEC.md	goreda/bridge@2bf318e49	cap-the-unsent-store	2026-12-20T19:00:13+03:00		2026-12-20T23:30:28+03:00		
+packets/dia-20261220-1859/cap-the-unsent-store/files/arms.tsv	goreda/bridge@2bf318e49	cap-the-unsent-store	2026-12-20T19:00:13+03:00		2026-12-20T23:30:28+03:00		
+packets/dia-20261220-1859/cap-the-unsent-store/files/check.py	goreda/bridge@2bf318e49	cap-the-unsent-store	2026-12-20T19:00:13+03:00		2026-12-20T23:30:28+03:00		
+packets/dia-20261220-1859/cap-the-unsent-store/files/fixture/arm1/scan.tsv	goreda/bridge@2bf318e49	cap-the-unsent-store	2026-12-20T19:00:13+03:00		2026-12-20T23:30:28+03:00		
+packets/dia-20261220-1859/cap-the-unsent-store/files/fixture/arm1/unsent-keep.js	goreda/bridge@2bf318e49	cap-the-unsent-store	2026-12-20T19:00:13+03:00		2026-12-20T23:30:28+03:00		
+packets/dia-20261220-1859/cap-the-unsent-store/files/fixture/arm2/scan.tsv	goreda/bridge@2bf318e49	cap-the-unsent-store	2026-12-20T19:00:13+03:00		2026-12-20T23:30:28+03:00		
+packets/dia-20261220-1859/cap-the-unsent-store/files/fixture/arm2/unsent-keep.js	goreda/bridge@2bf318e49	cap-the-unsent-store	2026-12-20T19:00:13+03:00		2026-12-20T23:30:28+03:00		
+packets/dia-20261220-1859/cap-the-unsent-store/files/pins.tsv	goreda/bridge@2bf318e49	cap-the-unsent-store	2026-12-20T19:00:13+03:00		2026-12-20T23:30:28+03:00		
+packets/dia-20261220-1859/cap-the-unsent-store/files/slices/scan.tsv	goreda/bridge@2bf318e49	cap-the-unsent-store	2026-12-20T19:00:13+03:00		2026-12-20T23:30:28+03:00		
+packets/dia-20261220-1859/cap-the-unsent-store/files/slices/unsent-keep.js	goreda/bridge@2bf318e49	cap-the-unsent-store	2026-12-20T19:00:13+03:00		2026-12-20T23:30:28+03:00		
+packets/dia-20261220-1859/cap-the-unsent-store/run.sh	goreda/bridge@2bf318e49	cap-the-unsent-store	2026-12-20T19:00:13+03:00		2026-12-20T23:30:28+03:00		
 packets/dia-20261220-1859/pass-the-override-policy/MANIFEST.tsv	goreda/bridge@2bf318e49	pass-the-override-policy	2026-12-20T19:00:13+03:00				
 packets/dia-20261220-1859/pass-the-override-policy/SPEC.md	goreda/bridge@2bf318e49	pass-the-override-policy	2026-12-20T19:00:13+03:00				
 packets/dia-20261220-1859/pass-the-override-policy/files/arms.tsv	goreda/bridge@2bf318e49	pass-the-override-policy	2026-12-20T19:00:13+03:00				
@@ -13543,3 +13543,22 @@ packets/dia-20261220-2330/implement-two-nonreservation-mail-outcomes/files/src/m
 packets/dia-20261220-2330/implement-two-nonreservation-mail-outcomes/files/src/magic-link-routes.mjs	goreda/bridge@f8d4e347b	implement-two-nonreservation-mail-outcomes	2026-12-20T23:19:49+03:00		2026-12-20T23:21:25+03:00		
 packets/dia-20261220-2330/implement-two-nonreservation-mail-outcomes/files/tests/mail-outcomes.test.mjs	goreda/bridge@f8d4e347b	implement-two-nonreservation-mail-outcomes	2026-12-20T23:19:49+03:00		2026-12-20T23:21:25+03:00		
 packets/dia-20261220-2330/implement-two-nonreservation-mail-outcomes/run.sh	goreda/bridge@f8d4e347b	implement-two-nonreservation-mail-outcomes	2026-12-20T23:19:49+03:00		2026-12-20T23:21:25+03:00		
+packets/dia-20261220-2335/cap-the-unsent-store/MANIFEST.tsv	goreda/bridge@170bf71bc	cap-the-unsent-store	2026-12-20T23:30:25+03:00		2026-12-20T23:30:28+03:00		
+packets/dia-20261220-2335/cap-the-unsent-store/SPEC.md	goreda/bridge@170bf71bc	cap-the-unsent-store	2026-12-20T23:30:25+03:00		2026-12-20T23:30:28+03:00		
+packets/dia-20261220-2335/cap-the-unsent-store/files/LEDGER-template.tsv	goreda/bridge@170bf71bc	cap-the-unsent-store	2026-12-20T23:30:25+03:00		2026-12-20T23:30:28+03:00		
+packets/dia-20261220-2335/cap-the-unsent-store/files/anchors.tsv	goreda/bridge@170bf71bc	cap-the-unsent-store	2026-12-20T23:30:25+03:00		2026-12-20T23:30:28+03:00		
+packets/dia-20261220-2335/cap-the-unsent-store/files/check-baseline.py	goreda/bridge@170bf71bc	cap-the-unsent-store	2026-12-20T23:30:25+03:00		2026-12-20T23:30:28+03:00		
+packets/dia-20261220-2335/cap-the-unsent-store/files/pins.tsv	goreda/bridge@170bf71bc	cap-the-unsent-store	2026-12-20T23:30:25+03:00		2026-12-20T23:30:28+03:00		
+packets/dia-20261220-2335/cap-the-unsent-store/files/src/unsent-keep.js	goreda/bridge@170bf71bc	cap-the-unsent-store	2026-12-20T23:30:25+03:00		2026-12-20T23:30:28+03:00		
+packets/dia-20261220-2335/cap-the-unsent-store/files/tests/unsent-store-cap.test.mjs	goreda/bridge@170bf71bc	cap-the-unsent-store	2026-12-20T23:30:25+03:00		2026-12-20T23:30:28+03:00		
+packets/dia-20261220-2335/cap-the-unsent-store/run.sh	goreda/bridge@170bf71bc	cap-the-unsent-store	2026-12-20T23:30:26+03:00		2026-12-20T23:30:28+03:00		
+packets/dia-20261220-2335/report-what-cleanup-left/MANIFEST.tsv	goreda/bridge@170bf71bc	report-what-cleanup-left	2026-12-20T23:30:26+03:00				
+packets/dia-20261220-2335/report-what-cleanup-left/SPEC.md	goreda/bridge@170bf71bc	report-what-cleanup-left	2026-12-20T23:30:26+03:00				
+packets/dia-20261220-2335/report-what-cleanup-left/files/LEDGER-template.tsv	goreda/bridge@170bf71bc	report-what-cleanup-left	2026-12-20T23:30:26+03:00				
+packets/dia-20261220-2335/report-what-cleanup-left/files/anchors.tsv	goreda/bridge@170bf71bc	report-what-cleanup-left	2026-12-20T23:30:26+03:00				
+packets/dia-20261220-2335/report-what-cleanup-left/files/check-baseline.py	goreda/bridge@170bf71bc	report-what-cleanup-left	2026-12-20T23:30:26+03:00				
+packets/dia-20261220-2335/report-what-cleanup-left/files/pins.tsv	goreda/bridge@170bf71bc	report-what-cleanup-left	2026-12-20T23:30:26+03:00				
+packets/dia-20261220-2335/report-what-cleanup-left/files/src/HLSVODSource.swift	goreda/bridge@170bf71bc	report-what-cleanup-left	2026-12-20T23:30:26+03:00				
+packets/dia-20261220-2335/report-what-cleanup-left/files/src/NodeSourcePreparation.swift	goreda/bridge@170bf71bc	report-what-cleanup-left	2026-12-20T23:30:26+03:00				
+packets/dia-20261220-2335/report-what-cleanup-left/files/tests/CleanupLeftoversTests.swift	goreda/bridge@170bf71bc	report-what-cleanup-left	2026-12-20T23:30:26+03:00				
+packets/dia-20261220-2335/report-what-cleanup-left/run.sh	goreda/bridge@170bf71bc	report-what-cleanup-left	2026-12-20T23:30:26+03:00				

@@ -1961,3 +1961,21 @@ superseded digest in one line, with nothing on the line to say which one to veri
 Rows marked `WITHDRAWN` or `RETURNED-PULLED` are skipped by `tools/check-placed.py` through the ledger status and the
 returns evidence, not through the marker text: the marker is for a human reader, and the check must stay green only when
 the ledger and the returns actually say so.
+
+## 155. A card whose change can delete, expire or overwrite user data never goes to a lab (main, 2026-12-20)
+
+On 2026-12-20 `cap-the-unsent-store` was cut, queued and pinned before anyone read what the store held: the owner's own
+unsent edits, 401 recovery copies of work he had not synced, and the card asked for oldest-first eviction. The falsifier
+was sound and the card was still wrong, because the change it asked for deletes unrecovered user work.
+
+1. **It stops before the queue.** A card whose change can delete, expire, overwrite or evict user data - drafts, unsent
+   edits, recovery copies, anything not yet recovered - is not a lab card, whatever its falsifier says. The desk stops it
+   at the cut, does not queue it, and does not send it.
+2. **It becomes an owner decision.** The desk writes the finding as a question for the owner, with the numbers it
+   measured and what the change would destroy. The owner decides whether the behaviour changes, and a card cut after that
+   decision carries the decision in its own sentence.
+3. **Withdrawal follows rule 154.** If such a card was already cut and pinned when the finding lands, it is withdrawn
+   before dispatch: the packet comes off the tree, the rows get `deleted_at`, the feed row is marked `WITHDRAWN` with no
+   digest, and the queue row carries the plain reason - what the store held and what the change would have deleted.
+4. **The reason is written in plain words.** "It would delete unrecovered user work" is the sentence a later reader needs;
+   a citation to the falsifier is not a reason, because the falsifier is exactly what made the card look safe.
