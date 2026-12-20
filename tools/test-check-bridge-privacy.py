@@ -109,8 +109,8 @@ try:
     d = os.path.join(tmp, 'snapshot')
     shutil.copytree(os.path.join(FIX, 'clean'), d)
     os.makedirs(os.path.join(d, 'snapshots', 'abc123'), exist_ok=True)
-    open(os.path.join(d, 'snapshots', 'abc123', 'note.md'), 'w').write(
-        '# copy\n\n/// ' + 'peer' + 'msg-01ABCDEFGHJKMNPQRSTVWXYZ01: keep decision, copied from the source comment\n')
+    shutil.copy(os.path.join(FIX, 'fixtures', 'snapshot-note.md'),
+                os.path.join(d, 'snapshots', 'abc123', 'note.md'))
     repo(d)
     rc, out = run(d)
     check('a message id inside a snapshot copy is residue, not a refusal',

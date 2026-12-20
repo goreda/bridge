@@ -94,3 +94,8 @@ manifest and 118 carry the id inside a source comment. They stay. A snapshot is 
 changing a byte inside it would end that claim, and a provenance record that has been edited is worth less than one
 that says where its residue is. New ids are kept out at cut time by rule 127, and this paragraph is the record.
 
+How those numbers were counted, so they can be recounted: `git grep -I -E` over the tree at 4dab182a with the patterns
+`peermsg-`, `phonemsg-`, `imsgmsg-`, `agentmsg-`, `wamid.`, `agent-01[0-9A-Z]{20,}` and `\+90[0-9]{9,}`; files counted
+once each, grouped by their first two path segments; a file counts as carrying the id in a comment when its first line
+matching a pattern starts with `//`, `#`, `/*` or `*`. A different threshold gives a different number, which is why the
+method is written beside it.
