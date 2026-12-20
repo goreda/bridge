@@ -1239,3 +1239,7 @@ A file written from a copy taken before the last fetch can silently drop a line 
 ## 107. A placement line carries the card's own check count, never a copied one
 
 The `n=` in an inbox placement line is the number that card's own run prints (`ALL_CHECKS_PASS n=...`), read off that packet's `run.sh` or its measured output; it is never copied from the previous line or held as a constant, and where a card's printed count and its own counter disagree the desk reports the disagreement instead of choosing one.
+
+## 108. An empty status in `docs/DISPATCH.tsv` means placed and not accepted
+
+An empty status cell means the card landed and no acceptance was recorded: a read-only outside review that returns does not fill it, so a blank there is never read as accepted.
