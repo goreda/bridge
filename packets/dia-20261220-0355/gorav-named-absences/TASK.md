@@ -7,6 +7,22 @@ product file, log or private path. A decline for scope is not a return. Claim ti
 
 Project: gorav. Work: prove the identifiers `MAIN-SHA.txt` declares absent are absent.
 
+## Revision 2
+
+1ns's review found five gaps in the first revision. The snapshot ref and a readable, non-empty `Sources`
+inventory were not verified before the absence was claimed, so a clean result could be vacuous. The list itself was
+not checked as a list: an empty, repeated or unreasoned row would have passed. The second row of `ABSENCES.tsv` did
+not say why the literal matters. The search was described as if it read declarations rather than text. And the
+fixture copy's own setup was never asserted, so a failed copy would have looked like a clean red arm.
+
+This revision closes all five: the ref, the inventory and the `FILES.tsv` agreement are proven first; the list must
+be non-empty, duplicate-free and reasoned; both rows say why the literal is load-bearing; the scope line says
+`literal text search` and not declaration analysis; and `run.sh` counts the fixture copy's files before it believes
+its result. Five cases, `ALL_CHECKS_PASS n=5`.
+
+What remains UNKNOWN, and the card prints it: the snapshot wrapper itself was not run independently here. What is
+measured is the snapshot tree against the two identifiers, by literal text search.
+
 ## The gap
 
 `MAIN-SHA.txt` states, as measured fact, that `commitFrameOutcome` and `LookDecodeRefusal` are absent

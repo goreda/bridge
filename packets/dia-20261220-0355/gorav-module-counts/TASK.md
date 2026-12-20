@@ -7,6 +7,22 @@ product file, log or private path. A decline for scope is not a return. Claim ti
 
 Project: gorav. Work: prove the per-module file counts and the total `MAIN-SHA.txt` claims.
 
+## Revision 2
+
+1ns's review found four gaps in the first revision. The total was only checked if the prose happened to carry one,
+instead of being a required single claim printed in the receipt. Module lines were not proven unique, so a module
+counted twice would have passed. The inventory was not measured independently of the claim it checks. And the
+positive total never appeared in the receipt, only the mismatch did.
+
+This revision closes all four: exactly one total claim is required and printed (`TOTAL 149 files, claimed 149`),
+duplicate module lines fail the scope, the `Sources` inventory is counted on disk and compared with `FILES.tsv`
+before any count is compared, and the receipt carries the positive total. The red arm now keeps the copy's manifest
+consistent with the added file, so it exercises the claimed breakdown rather than the scope gate. Five cases,
+`ALL_CHECKS_PASS n=5`.
+
+What remains UNKNOWN, and the card prints it: the snapshot wrapper itself was not run independently here. What is
+measured is the tree against the five module counts and the one total.
+
 ## The gap
 
 `snapshots/main-bytes/gorav-4b651d8d-modules/MAIN-SHA.txt` names five modules with counts
