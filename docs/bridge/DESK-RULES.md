@@ -1682,3 +1682,19 @@ softened in place, and the disagreement is recorded here because the next stalen
    or withdrawn with the reason. The sentence is never softened in place.
 3. **The measurement survives the withdrawal.** A withdrawn card keeps what it measured in its row, so the fact is not
    lost with the claim.
+
+## 141. A card that claims a reverse-red ships the exit transcript that shows it (main, 2026-12-20)
+
+`stem-hyphen-defect` claimed a reversal its packet did not contain: the fixture pair changed the file name and the header
+lines together, so two variables moved, and the red existed only in the desk's memory of having run it. The lab refused
+it, correctly. `stem-hyphen-defect-r2` carries the artifact instead - one input, the tree's gate byte for byte, the same
+gate with one character class widened, and two transcripts with their exit codes.
+
+1. **The transcript is the artifact.** A card that says "red before, green after" ships the command line, the output and
+   the exit code for both runs. "The desk saw it go red" is a memory with no file behind it.
+2. **One input, one variable.** A reversal holds the input still and moves only the rule. A fixture pair that changes two
+   things is a comparison, not a reversal, and it cannot show which change did the work.
+3. **The run re-derives the transcript.** The checker regenerates both transcripts and fails if either drifts, so a
+   transcript that no longer matches its run cannot pass.
+4. **A residue is named, not hidden.** If the reversal leaves a finding behind, the card says which rule that finding
+   belongs to, and does not fold it into the claim.

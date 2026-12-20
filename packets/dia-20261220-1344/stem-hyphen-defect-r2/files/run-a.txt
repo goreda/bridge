@@ -1,0 +1,6 @@
+# sh files/gate-a.sh --changed-files files/input/list.txt files/input
+check-structure: FILES-MODE 2 file(s) selected under <PACKET>/files/input
+check-structure: VIOLATION header: missing/inexact 4-line header: <PACKET>/files/input/Sources/gor/Playback/Probe-Unit.swift
+check-structure: VIOLATION F1: <PACKET>/files/input/Sources/gor/Playback/Probe-Unit.swift does not declare its namesake type Probe-Unit
+check-structure: FAIL
+EXIT 1
