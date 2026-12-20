@@ -2511,3 +2511,13 @@ from the rejected one, which was correct.
 Kept out of the row as well, because it will get its own card: the header pattern's stem group does not accept a hyphen, so a
 file named with one cannot carry a parseable header at all. That is the `hyphen-topic-defect` gap one level deeper in the
 same pattern.
+
+| `f2-discriminators` | `packets/dia-20261220-1303/f2-discriminators` | `1720c353` | nine fixtures with controls separate the chosen change from the rejected one: singular `-test` modules go silent, Temp inside Temporal goes silent while TempStore still fires, a Stub inside a test module still fires while FooTests there goes silent, V4 and a date-shaped name still fire, and the 48 to 10 reconciliation splits into 35 Test and 3 Temp removals with nothing removed from Stub or V4 | read-only review: read the nine fixtures and files/f2-*.txt; do not run run.sh | `RECEIPT f2-discriminators checks=15 fail=0` | CUT 2026-12-20T13:03+0300 (stamp from date); commit cell names the base and re-pins when the packet lands; desk run green (lab re-verification not done) |
+
+| `stem-hyphen-defect` | `packets/dia-20261220-1302/stem-hyphen-defect` | `1720c353` | the header pattern's stem group rejects a hyphen while its topic group accepts one, so a file named Probe-Unit.swift draws two findings where ProbeUnit.swift draws none, the second of them comparing the file against a stem its own header could never produce; five Swift files in the tree have hyphenated names and two of them are exactly the two that stay in the S2 eleven | read-only review: read files/pattern.txt and the two fixtures; do not run run.sh | `RECEIPT stem-hyphen-defect checks=7 fail=0` | CUT 2026-12-20T13:02+0300 (stamp from date); commit cell names the base and re-pins when the packet lands; desk run green (lab re-verification not done) |
+
+Carried with these rows, out of the claim cells: `f2-discriminators` carries the corrected arithmetic - the 37 was the
+before count in test modules, not the removal count - and records that the exemption predicate is any path component ending
+in lowercase `tests` or `test`, which is wider than the earlier card said; the card's sentence was wrong, not the code.
+`stem-hyphen-defect` is the gap `hyphen-topic-defect` found one level deeper in the same pattern, and it is the reason the
+two files stay in the S2 eleven.
