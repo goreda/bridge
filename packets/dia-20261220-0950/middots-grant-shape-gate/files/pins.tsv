@@ -1,0 +1,4 @@
+path	line	anchor	role
+service/src/magic-link-routes.mjs	186	!/^wg1\.[A-Za-z0-9_-]{43}$/.test(body.grant)	boundary
+service/src/magic-link-routes.mjs	219	!/^wg1\.[A-Za-z0-9_-]{43}$/.test(token)	gate
+service/src/magic-link-routes.mjs	220	const digest=await keyedDigest(env.AUTH_INDEX_SECRET,'session-v1',token.slice(4));	key

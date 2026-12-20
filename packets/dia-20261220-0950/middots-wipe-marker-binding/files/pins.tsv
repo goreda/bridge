@@ -1,0 +1,4 @@
+path	line	anchor	role
+wipe-recovery.js	14	async function accountHash() {	target
+wipe-recovery.js	65	if (m.v === 2 && m.account) {	branch
+wipe-recovery.js	104	keep = !(m.v === 2 && m.account && account && m.account === account);	rule
