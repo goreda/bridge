@@ -2420,3 +2420,13 @@ the commit, so the 284 figure is checked inside the run rather than written besi
 
 Carried with this row, out of the claim cell: the card does not decide whether v5 or v6 is right. That decision is being
 taken separately and does not change this card.
+
+| `hyphen-topic-defect` | `packets/dia-20261220-1305/hyphen-topic-defect` | `1720c353` | the gate shipped in snapshots/LATEST matches the topic token without a hyphen, so a file whose header names its own hyphenated directory is declared header-red; v6's pattern is v5's with the hyphen added and already fixes it, and 13 files in the newer tree are red only for that character | read-only review: read files/hyphen-topic-files.tsv and the two gates' topic patterns and the two fixtures; do not run run.sh | `RECEIPT hyphen-topic-defect checks=8 fail=0` | CUT 2026-12-20 13:05; commit cell names the base and re-pins when the packet lands; desk run green (lab re-verification not done) |
+
+Two notes for the record, outside the claim cell:
+
+- The card's subject is the shipped tree carrying a broken rule, not a missing fix: v6 already has the corrected pattern, so
+  there is nothing to invent.
+- The proof is the fixture pair, not the file list: same two files, same headers, same station table, one directory named
+  `pixel-evidence` and the other `pixelevidence`. v5 fails the first and passes the second; v6 emits no header line for
+  either.

@@ -1,0 +1,3 @@
+snapshot	gate_path	gate_sha256	version_line	has_counts
+LATEST	snapshots/LATEST/tools/check-structure.sh	d0b2d98422bd264b1177ce03769f595484059dec92e047e3e39c20cf2098f582	v5	no
+bea7bd8d	snapshots/bea7bd8d2404af0636dc4176d12bb923017fd6b5/archive/gor/tools/check-structure.sh	08fff5a53905e8170758221fda3d778d3514b26296dc4fad106e673781f099a9	v6	yes
