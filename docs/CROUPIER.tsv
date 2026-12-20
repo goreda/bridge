@@ -12272,8 +12272,8 @@ packets/dia-20261220-0321/gor-reclaim-gate-01/TASK.md	goreda/bridge@6c9e54a26c49
 packets/dia-20261220-0321/gor-reclaim-gate-01/files/check_pins.py	goreda/bridge@6c9e54a26c4916cd088930daf92773d69deba2af	gor-reclaim-gate-01	2026-12-20T03:23:12+03:00		
 packets/dia-20261220-0321/gor-reclaim-gate-01/files/pins.tsv	goreda/bridge@6c9e54a26c4916cd088930daf92773d69deba2af	gor-reclaim-gate-01	2026-12-20T03:23:12+03:00		
 packets/dia-20261220-0321/gor-reclaim-gate-01/run.sh	goreda/bridge@6c9e54a26c4916cd088930daf92773d69deba2af	gor-reclaim-gate-01	2026-12-20T03:23:12+03:00		
-packets/dia-20261220-0330/gor-subtitle-cue-integrity-01/MANIFEST.tsv	goreda/bridge@0a23055705ab1de8c6e210cccf7c5aa9521c4008	gor-subtitle-cue-integrity-01	2026-12-20T03:28:56+03:00		
-packets/dia-20261220-0330/gor-subtitle-cue-integrity-01/TASK.md	goreda/bridge@0a23055705ab1de8c6e210cccf7c5aa9521c4008	gor-subtitle-cue-integrity-01	2026-12-20T03:28:56+03:00		
+packets/dia-20261220-0330/gor-subtitle-cue-integrity-01/MANIFEST.tsv	goreda/bridge@7b916da19d5dae41b9acb1b96cc8708bda9b657e	gor-subtitle-cue-integrity-01	2026-12-20T05:33:17+03:00		
+packets/dia-20261220-0330/gor-subtitle-cue-integrity-01/TASK.md	goreda/bridge@7b916da19d5dae41b9acb1b96cc8708bda9b657e	gor-subtitle-cue-integrity-01	2026-12-20T05:33:17+03:00		
 packets/dia-20261220-0330/gor-subtitle-cue-integrity-01/files/check_pins.py	goreda/bridge@0a23055705ab1de8c6e210cccf7c5aa9521c4008	gor-subtitle-cue-integrity-01	2026-12-20T03:28:56+03:00		
 packets/dia-20261220-0330/gor-subtitle-cue-integrity-01/files/pins.tsv	goreda/bridge@0a23055705ab1de8c6e210cccf7c5aa9521c4008	gor-subtitle-cue-integrity-01	2026-12-20T03:28:56+03:00		
 packets/dia-20261220-0330/gor-subtitle-cue-integrity-01/run.sh	goreda/bridge@0a23055705ab1de8c6e210cccf7c5aa9521c4008	gor-subtitle-cue-integrity-01	2026-12-20T03:28:56+03:00		
@@ -12437,3 +12437,4 @@ packets/dia-20261220-0523/cards/middots-main-sha-ref-binding/files/check-pins.py
 packets/dia-20261220-0523/cards/middots-main-sha-ref-binding/files/pins.tsv	goreda/bridge@43d19bb6990c77d51e8eaa2fbea655a437ce4e36	middots-main-sha-ref-binding	2026-12-20T05:27:12+03:00		
 packets/dia-20261220-0523/cards/middots-main-sha-ref-binding/run.sh	goreda/bridge@43d19bb6990c77d51e8eaa2fbea655a437ce4e36	middots-main-sha-ref-binding	2026-12-20T05:27:12+03:00		
 packets/dia-20261220-0523/cards/middots-main-sha-ref-binding/LEDGER-NOTE.md	goreda/bridge@9e36c55329ca90040169ee797a4caa29c15a9bc9	middots-main-sha-ref-binding	2026-12-20T05:27:43+03:00		
+packets/dia-20261220-0330/gor-subtitle-cue-integrity-01/LEDGER-NOTE.md	goreda/bridge@7b916da19d5dae41b9acb1b96cc8708bda9b657e	gor-subtitle-cue-integrity-01	2026-12-20T05:33:17+03:00		

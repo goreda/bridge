@@ -1091,7 +1091,7 @@ withdrawn.
 
 gor-hdr-ramp-callers-01 placed at 1e05e6f1: 5 pins off delivered tree 09f05a47 (photon.lua 8348 lines, blob 3471d006), the write at 5679 and the two apply callers at 5903 and 5959 with caller 2 gate at 5958.
 
-gor-subtitle-cue-integrity-01 placed at 0a230557: 8 pins in archive/gor/Sources/gor/Subtitles/SubtitleView.swift (1583, 1584, 1444, 1591, 1605, 1616, 1622, 1627), read off the delivered tree.
+gor-subtitle-cue-integrity-01 re-pointed at 7b916da1 (owner's Limitation paragraph added, claim and checks unchanged; manifest TASK.md 5240 B de35df0f): 8 pins in archive/gor/Sources/gor/Subtitles/SubtitleView.swift (1583, 1584, 1444, 1591, 1605, 1616, 1622, 1627), read off the delivered tree. Limitation: "the producer is the output's only caller" holds by module discipline, not by the compiler - sample and reset are public, the guarantee is held by the module lock plus mutant M5, and making them internal is shelved until a Mac build can verify -enable-testing and @testable.
 gor-delivery-tool-fidelity-01 placed at 0a230557: 5 pins in archive/gor/tools/land_records.py (74, 91, 109, 138, 203).
 gor-hdr-ramp-callers-01 SUPERSEDED at 03:29: the desk is re-pinning it; do not run this revision, the replacement lands under the same card id.
 
