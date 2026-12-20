@@ -1100,3 +1100,5 @@ gor-hdr-ramp-callers-01 revision 2 placed at f5880853: 52 pins from inside the a
 gorav-check-manifest placed at cd7d31dc: does the 149-row module snapshot verify itself? MANIFEST_OK 149/149 exit 0; one space appended to Sources/GorAVCore/Boundary.swift gives MANIFEST_FAIL 148/149 exit 1, ALL_CHECKS_PASS n=2.
 
 gorav-check-manifest revision 2 placed at 165111244: 5 checks green (checks=5 fails=0), replaces the cd7d31dc packet in the same directory; the arms now assert what the checker printed.
+
+gorav-check-manifest revision 3 placed at 43b431fb: 6 checks green (checks=6 fails=0), replaces the 165111244 packet in the same directory.

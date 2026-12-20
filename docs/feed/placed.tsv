@@ -112,5 +112,5 @@ gor-subtitle-cue-integrity-01	1ns	packets/dia-20261220-0330/gor-subtitle-cue-int
 gor-delivery-tool-fidelity-01	1ns	packets/dia-20261220-0330/gor-delivery-tool-fidelity-01	2026-12-20T03:32:00+0300	b27664ceea00dd4d0a0c5a0c006164f0e40597808dd3f8026d908061a9ab4d12		
 gor-export-speed-02	in2	packets/dia-20261220-0330/gor-export-speed-02	2026-12-20T03:31:00+0300	d79d0b95d96dc62e50bf053d2ed2c1e8fc602590bcb864311491c19f9dc8c895		
 middots-check-files	in2	packets/dia-20261220-0340/middots-check-files	2026-12-20T03:40:00+0300	2d2fda657db0e37f148b3e00ef6d00e5f70409eb44b197b06f6ecb8c6fa27e82		
-gorav-check-manifest	1ns	packets/dia-20261220-0340/gorav-check-manifest	2026-12-20T03:41:00+0300	60592ac42de3752f3baec9eb4ce8ecc9383f1c7f7ed667fbf18cbbf93cc7da89		65c6f273362ee062eb85d1e17e32566b7f5897ff1b96c2b6465362c301ea7209
+gorav-check-manifest	1ns	packets/dia-20261220-0340/gorav-check-manifest	2026-12-20T03:41:00+0300	ed37f431d17b1cbe2f91cd9ce865467bf60eb0bf8a401f8afe90ee34f7f5993c		60592ac42de3752f3baec9eb4ce8ecc9383f1c7f7ed667fbf18cbbf93cc7da89
 middots-route-coverage	in2	packets/dia-20261220-0340/middots-route-coverage	2026-12-20T03:42:00+0300	a43b3203b94e17e9f5f45621cfc64697b966b19ecb4cafae78b4114dbc994afe		
