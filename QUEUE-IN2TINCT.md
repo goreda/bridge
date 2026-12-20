@@ -1406,3 +1406,4 @@ place of an anchor.
 | 11 | `gor-reclaim-gate-01` | is the reclaim in the registry reachable without a complete proof? | PlaybackRegistry (site not yet pinned) | NEEDS-PIN: the reclaim's literal lines were not supplied |
 
 Counted at 2026-12-19 22:51 +03: **10 pinned product rows, 10 cut, 0 ready to cut**, plus one needing a pin.
+Counted at 2026-12-20 03:19 +03 by the croupier against DISPATCH and returns: **11 rows, 6 cut and running (1, 2, 6, 7, 8, 9), 4 withdrawn (3, 4, 5, 10), 0 ready to cut, 1 needing a pin (11)**. Row 11 (`gor-reclaim-gate-01`) has no site at all, so its pin cannot be read from a line number: the reclaim in the registry needs its file and line named by the desk first.
