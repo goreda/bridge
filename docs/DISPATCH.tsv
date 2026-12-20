@@ -865,5 +865,5 @@ read-media-title-with-safe-fallback	1ns	2026-12-20T22:43:00+0300	938f29ea02e6014
 record-two-nonreservation-mail-outcomes	in2	2026-12-20T22:43:00+0300	938f29ea02e6014108c3db8ba0a410f650446e3a		2026-12-20T22:44:32+03:00	superseded by implement-two-nonreservation-mail-outcomes, not returned
 implement-hls-state-recovery	1ns	2026-12-20T23:30:00+0300	f8d4e347b7abb43217720d0068fc400ceca4c1ed		2026-12-20T23:19:49+03:00	placed - copy EXACT
 implement-recoverable-fence-refusal	1ns	2026-12-20T23:30:00+0300	f8d4e347b7abb43217720d0068fc400ceca4c1ed		2026-12-20T23:19:49+03:00	placed - copy EXACT
-implement-transcribe-counters-deadline	in2	2026-12-20T23:30:00+0300	f8d4e347b7abb43217720d0068fc400ceca4c1ed		2026-12-20T23:19:49+03:00	placed - ready; the budget module is a desk-source (files/desk-sources.tsv), not a bridge pin
-implement-two-nonreservation-mail-outcomes	in2	2026-12-20T23:30:00+0300	f8d4e347b7abb43217720d0068fc400ceca4c1ed		2026-12-20T23:19:49+03:00	placed - REDACTED copy, line 91 restored from e64098d5, not byte-exact
+implement-transcribe-counters-deadline	in2	2026-12-20T23:30:00+0300	f8d4e347b7abb43217720d0068fc400ceca4c1ed		2026-12-20T23:19:49+03:00	withdrawn
+implement-two-nonreservation-mail-outcomes	in2	2026-12-20T23:30:00+0300	f8d4e347b7abb43217720d0068fc400ceca4c1ed		2026-12-20T23:19:49+03:00	withdrawn

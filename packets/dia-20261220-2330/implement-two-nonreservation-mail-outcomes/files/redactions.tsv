@@ -1,2 +1,0 @@
-path	line	source_sha256	packet_sha256	what_changed
-packets/dia-20261220-1638/reserve-link-delivery-indeterminate/files/slices/magic-link-routes.mjs	91	b1e28b7d88736904cf305e89800c7088dda0cfc36df477c53537ff0ff28815aa	7dc65095f809f936601623de2625eeccc7b825ef332e8aa19d2500800e35d2b8	the literal E2E recipient address was replaced with <redacted-recipient>; every other byte is identical to the source
