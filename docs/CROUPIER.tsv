@@ -9747,10 +9747,10 @@ packets/dia-20261219-1058/in2-facade-routed-01/files/routed/.regen-sites.tsv	gor
 packets/dia-20261219-1058/in2-facade-routed-01/files/routed/routed-sites.tsv	goreda/bridge@f44e7647eeb232e1ea8284fd99733d31006380d7	in2-facade-routed-01	2026-12-19T11:02:27+03:00		
 packets/dia-20261219-1058/in2-facade-routed-01/files/routed/sites_check.py	goreda/bridge@f44e7647eeb232e1ea8284fd99733d31006380d7	in2-facade-routed-01	2026-12-19T11:02:27+03:00		
 deliveries/gor-inventory-provenance-20261219/ARCHITECT-BLOCK.md	goreda/bridge@a8caba7b68646a784d2af75669bdbdf479b718d7	no card	2026-12-19T11:12:19+03:00		
-deliveries/gor-inventory-provenance-20261219/MANIFEST.tsv	goreda/bridge@a8caba7b68646a784d2af75669bdbdf479b718d7	no card	2026-12-19T11:12:19+03:00		
-deliveries/gor-inventory-provenance-20261219/PROVENANCE.md	goreda/bridge@a8caba7b68646a784d2af75669bdbdf479b718d7	no card	2026-12-19T11:12:19+03:00		
-deliveries/gor-inventory-provenance-20261219/delta-new.tsv	goreda/bridge@a8caba7b68646a784d2af75669bdbdf479b718d7	no card	2026-12-19T11:12:19+03:00		
-deliveries/gor-inventory-provenance-20261219/delta-not-reproducible.tsv	goreda/bridge@a8caba7b68646a784d2af75669bdbdf479b718d7	no card	2026-12-19T11:12:19+03:00		
+deliveries/gor-inventory-provenance-20261219/MANIFEST.tsv	goreda/bridge@3ca6e1fb2c9aec46f4d58882b0210616576564f7	no card	2026-12-20T06:56:35+03:00		
+deliveries/gor-inventory-provenance-20261219/PROVENANCE.md	goreda/bridge@3ca6e1fb2c9aec46f4d58882b0210616576564f7	no card	2026-12-20T06:56:35+03:00		
+deliveries/gor-inventory-provenance-20261219/delta-new.tsv	goreda/bridge@3ca6e1fb2c9aec46f4d58882b0210616576564f7	no card	2026-12-20T06:56:35+03:00		
+deliveries/gor-inventory-provenance-20261219/delta-not-reproducible.tsv	goreda/bridge@3ca6e1fb2c9aec46f4d58882b0210616576564f7	no card	2026-12-20T06:56:35+03:00		
 deliveries/gor-inventory-provenance-20261219/inventory-a8153e1a-regen.tsv	goreda/bridge@a8caba7b68646a784d2af75669bdbdf479b718d7	no card	2026-12-19T11:12:19+03:00		
 deliveries/gor-inventory-provenance-20261219/inventory.py	goreda/bridge@a8caba7b68646a784d2af75669bdbdf479b718d7	no card	2026-12-19T11:12:19+03:00		
 deliveries/gor-inventory-provenance-20261219-r2/ARCHITECT-BLOCK.md	goreda/bridge@e8c3cfbbfa115b602bcfb11aac5c726a433be1e0	no card	2026-12-19T11:24:12+03:00		
@@ -12492,3 +12492,4 @@ packets/dia-20261220-0525/gorav-atomics-triplet/LEDGER-NOTE.md	goreda/bridge@149
 packets/dia-20261220-0525/gorav-manifest-coverage/LEDGER-NOTE.md	goreda/bridge@1497fc1cc272392913fba1c03ecf59a62eff297a	gorav-manifest-coverage	2026-12-20T06:26:45+03:00		
 packets/dia-20261220-0525/gorav-module-nonempty/LEDGER-NOTE.md	goreda/bridge@1497fc1cc272392913fba1c03ecf59a62eff297a	gorav-module-nonempty	2026-12-20T06:26:45+03:00		
 packets/dia-20261220-0435/middots-short-ref/LEDGER-NOTE.md	goreda/bridge@b9742c00ebf1c97d4f246104b044665cb93e7396	middots-short-ref	2026-12-20T06:37:32+03:00		
+deliveries/gor-inventory-provenance-20261219/check-delta-disjoint.py	goreda/bridge@3ca6e1fb2c9aec46f4d58882b0210616576564f7	no card	2026-12-20T06:56:35+03:00		
