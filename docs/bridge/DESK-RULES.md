@@ -1251,3 +1251,7 @@ A packet carries its card text under one name - SPEC.md on cards cut from 2026-1
 ## 110. A card is cut only when every file it names is on the bridge tree
 
 The desk checks before cutting that every file a card names exists in the bridge tree, because a card whose files are missing cannot be verified by the lab by construction; the 2026-12-20 review of 726 dispatch rows found 39 cards with at least one absent file - three were withdrawn that day (745, 746, 747) and the other 36 are old cards already closed or withdrawn (in2-2xx of 12-13 December, the 1ns-2xx series), recorded here and not reopened one by one.
+
+## 111. When the ledger touches a card's text, the packet carries the note
+
+If the ledger changes anything in a card's own text, what the change was and what did not change is written into that packet as a LEDGER-NOTE and added to the card's inbox line, so the hand is visible without anyone having to remember it.
