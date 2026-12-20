@@ -191,3 +191,17 @@ f2-plain-tests-component	1ns	packets/dia-20261220-1308/f2-plain-tests-component	
 stem-hyphen-defect-r2	1ns	packets/dia-20261220-1344/stem-hyphen-defect-r2	2026-12-20T13:44:00+0300	7e9f31eab1606820157c3864aed65f1b352a003339ddd808f453414a03337b6a		
 f1-namesake-hyphen	1ns	packets/dia-20261220-1426/f1-namesake-hyphen	2026-12-20T14:26:00+0300	f5de92b0a5ea399f86122bf5cbac4ff0403b461492c3a1a45118cba7cbde20f8		
 middots-ack-reset-on-change	in2	packets/dia-20261220-1427/middots-ack-reset-on-change	2026-12-20T14:27:00+0300	6f6a1d19eb2637d67feeb0b1ea39d862fd8a1a554cebaa3047c61ed7ce25002d		
+middots-base-ancestor-guard	in2	packets/dia-20261220-1511/middots-base-ancestor-guard	2026-12-20T15:11:00+0300	62ee1720879e9ba6dca5f2b5b406ea2d4a5d7cc095fcf7c9c41dae4674da35a2		
+gate-counts-key-coverage	1ns	packets/dia-20261220-1512/gate-counts-key-coverage	2026-12-20T15:12:00+0300	dd74f0086967fa0b21c9af74cb8625beb84b31ee68f93630e95941ee1b84d05e		
+equal-sum-two-populations	1ns	packets/dia-20261220-1558/equal-sum-two-populations	2026-12-20T15:58:00+0300	1b3932512823b8a74e45185ae93b654cd18d5b338a23b90d565213522f952a70		4907581e20f112ea93b298dc7cd67d3eba4b1ab6c46e9425953ffb3d1ad3a776
+fetch-without-deadline	in2	packets/dia-20261220-1633/fetch-without-deadline	2026-12-20T16:33:00+0300	5b63e361adedc6fd42bcf96f16c85336c55013e3d035a2271cc44ce32babaf19		
+mail-failure-has-no-outcome-line	in2	packets/dia-20261220-1633/mail-failure-has-no-outcome-line	2026-12-20T16:33:00+0300	9a3d3c25759f6eae01698e5192f9f571562fe5ba0b690ed8a508825be01159ec		
+prop-frame-drop-unread	1ns	packets/dia-20261220-1633/prop-frame-drop-unread	2026-12-20T16:33:00+0300	4fce6f2346df859235f16b04e2444a1e2b8e59a5c02e370228f75846387d7aeb		
+prop-sub-scale-unreachable	1ns	packets/dia-20261220-1633/prop-sub-scale-unreachable	2026-12-20T16:33:00+0300	ac48e72a84b1d108bd86f3b1c18fbed2c17652a7998c5072f48f514ffb23dadd		
+admin-probe-deadline-armed	in2	packets/dia-20261220-1638/admin-probe-deadline-armed	2026-12-20T16:38:00+0300	52c2211fa51c99083716c4a32324034f190f6a3238d3b7cc050fe2e95cf8f48f		
+one-import-token-differs	in2	packets/dia-20261220-1638/one-import-token-differs	2026-12-20T16:38:00+0300	16273039ca22ddb8aecb2e5092a137eb2d97ce520ef25143a29602ba2782a14e		
+prop-audio-cases-unpublished	1ns	packets/dia-20261220-1638/prop-audio-cases-unpublished	2026-12-20T16:38:00+0300	243145fd3b54844b702837a25c8e5d0a6c994b9ccc421b988d2dc4e092f51254		
+prop-fps-pair-unread	1ns	packets/dia-20261220-1638/prop-fps-pair-unread	2026-12-20T16:38:00+0300	6ed5c239c0d884ce1df4263ca2d49ffc07cba8dbba1cc981dbae46e31131dca3		
+prop-override-policy-no-caller	1ns	packets/dia-20261220-1638/prop-override-policy-no-caller	2026-12-20T16:38:00+0300	d72dad085be91d52aedfa3476a18743e7e7514453713c0141e504beb0efdcc60		
+prop-video-params-unread	1ns	packets/dia-20261220-1638/prop-video-params-unread	2026-12-20T16:38:00+0300	5d187750cd55f21491d5ec3f7ac05d44fe0904850bcfc72a9d6b342d489445ad		
+reserve-link-delivery-indeterminate	in2	packets/dia-20261220-1638/reserve-link-delivery-indeterminate	2026-12-20T16:38:00+0300	7778605f9634d04dfa3b05a193d9357b3d10e765591f700dfe0b968ef029d688		
