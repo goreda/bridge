@@ -1,0 +1,14 @@
+handler	state	note
+admitWrite	untested	no test names it; recorded when the coverage checker landed
+gateBegin	untested	no test names it; recorded when the coverage checker landed
+gateForceOpen	untested	no test names it; recorded when the coverage checker landed
+gateComplete	untested	no test names it; recorded when the coverage checker landed
+magicDevice	untested	no test names it; recorded when the coverage checker landed
+deliveryOutcomeLine	untested	no test names it; recorded when the coverage checker landed
+magicRoute	tested	service/test/rebind-double-submit.test.mjs
+magicWipe	untested	no test names it; recorded when the coverage checker landed
+markMagicWipeReceipt	untested	no test names it; recorded when the coverage checker landed
+importAdmin	untested	no test names it; recorded when the coverage checker landed
+importProfile	untested	no test names it; recorded when the coverage checker landed
+resendAdmin	untested	no test names it; recorded when the coverage checker landed
+bridgeDevice	untested	no test names it; recorded when the coverage checker landed

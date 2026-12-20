@@ -1,0 +1,6 @@
+path	bytes	sha256	role
+files/ROUTE-COVERAGE.tsv	1070	aa3fe9fc890460cfaffb2e8b48c10ec01e0a1526c7be956a9a075451044ee134	payload
+files/check-route-coverage.mjs	1311	2a60fd25bfc3af33dbe8778663bc03f93d04e545c210366167ad3de4bdc42244	payload
+files/pins.tsv	390	da40e807deab231a70622aea51fc63d54304af46c90a5e28a55359b8de9ae7fd	payload
+TASK.md	3321	18fe1de4d1272c83f7bc920ff3ed8047e51ae2f76c4e775246a5583c9856710e	card
+run.sh	2662	279654c7d08a3d8415a3f4c071102a37bcee76bf1447c21a56afe8a5d4d88e97	check

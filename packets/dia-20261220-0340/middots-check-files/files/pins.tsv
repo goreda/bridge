@@ -1,0 +1,3 @@
+pin	file	line	anchor	role	note
+p1	snapshots/middots-lane1-6db9794/FILES.tsv	1	path	measurement	the header row: path, git_blob, lines, content_sha256, bytes, ref. The anchor is the row's first field because the line is tab separated and a TSV field cannot hold it whole
+p2	snapshots/middots-lane1-6db9794/FILES.tsv	2	account.js	target	the manifest row for the file the red arm tampers; its content_sha256 (column 4) and bytes (column 5) are what the checker compares

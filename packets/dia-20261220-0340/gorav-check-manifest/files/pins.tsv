@@ -1,0 +1,3 @@
+pin	file	line	anchor	role	note
+p1	snapshots/main-bytes/gorav-4b651d8d-modules/FILES.tsv	1	path	measurement	the header row: path, bytes, sha256, git_blob_sha1, ref. The anchor is the row's first field because the line is tab separated
+p2	snapshots/main-bytes/gorav-4b651d8d-modules/FILES.tsv	6	Sources/GorAVCore/Boundary.swift	target	the manifest row for the file the red arm tampers; its sha256 and bytes are what the checker compares
