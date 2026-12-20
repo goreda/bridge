@@ -1109,3 +1109,6 @@ gorav-check-manifest CLOSED 2026-12-20 03:47: 1ns accepted it in static scope (p
 
 gorav-named-absences CLOSED 2026-12-20 04:05 at static scope on 1ns review of r3 (f7e764e4), checks=5 fails=0; limits recorded: the card carries no full-copy or launcher acceptance; snapshot wrapper, product behaviour and compile NOT_RUN.
 gorav-module-counts CLOSED 2026-12-20 04:05 at static scope on 1ns review of r3 (f7e764e4), checks=5 fails=0; limits recorded: it prints counts plus one representative name per side, not every path, and its footer names five modules rather than deriving the count; snapshot wrapper, product behaviour and compile NOT_RUN.
+
+gorav-two-digests placed at 35f83f5f: in every row of the closure FILES.tsv, both digests describe the file the row names; DIGESTS_OK 149/149 exit 0, red arm on one appended space, ALL_CHECKS_PASS n=2.
+gorav-import-closure placed at 35f83f5f: every import GorAV... in the closure names a module directory the closure contains; IMPORTS_OK 146 files 0 unknown, ALL_CHECKS_PASS n=2.

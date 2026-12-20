@@ -318,3 +318,6 @@ middots-check-files placed at dcac23dc (revision 3, prints its own count, TASK n
 middots-route-coverage placed at dcac23dc (revision 3, prints its own count, TASK names in2 as independent review only): is every exported handler either tested or written down? ROUTES_OK 13/13 (1 tested, 12 written down, exit 0; a new export gives ROUTES_FAIL 14/14, exit 1). The coverage table ships with the card and invents no tests. in2 returned a read-only review and did not run the launchers; executable acceptance NOT_RUN on its side, so the desk's own runs stand alone.
 
 middots-main-sha-blobs revision 2 placed at dfdee884: are the three blob sha1s MAIN-SHA.txt names recomputed correctly? Checker plus run.sh, ALL_CHECKS_PASS n=3; replaces the 47c6c521 packet.
+
+middots-line-counts placed at 35f83f5f: the lines column of FILES.tsv is the newline count of the file beside it; LINES_OK 8/8 exit 0, red arm on one appended line, ALL_CHECKS_PASS n=2.
+middots-two-digests placed at 35f83f5f: in every row of FILES.tsv, both content_sha256 and git_blob describe the file the row names; DIGESTS_OK 8/8 exit 0, red arm on one appended space, ALL_CHECKS_PASS n=2.

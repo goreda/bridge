@@ -117,3 +117,7 @@ middots-route-coverage	in2	packets/dia-20261220-0340/middots-route-coverage	2026
 gorav-named-absences	1ns	packets/dia-20261220-0355/gorav-named-absences	2026-12-20T03:55:00+0300	9a0afa8071f4acdeedf40f044ecaaa318eeda05181b7ec0598d7a82e24bb87cc		dfed802f3741dd17c1a9c446bc190c983435020860ffca30955e7e46f778fb16
 gorav-module-counts	1ns	packets/dia-20261220-0355/gorav-module-counts	2026-12-20T03:55:00+0300	e6676156f6904c5537675369baaab2ec420aa5be4653e44ba277e76efa69fe71		55366e01634ff2ab0a81a865bbc6eff6c41ec6eab6bb32c17a489613142a14e3
 middots-main-sha-blobs	in2	packets/dia-20261220-0355/middots-main-sha-blobs	2026-12-20T03:55:00+0300	68f97d3c0ea9df33e074db95d1853cd6c1d78caabc5dd0d494b6bc1bb6a90897		21d608d056470215e152c0d10d48c1c908175d24829df09c7e52641ad9dbab9b
+gorav-two-digests	1ns	packets/dia-20261220-0430/gorav-two-digests	2026-12-20T04:30:00+0300	4440317343eb894dcf2f908ce1f4532f925c5ea2c31a3acb272bcadd691d5f7f		
+gorav-import-closure	1ns	packets/dia-20261220-0430/gorav-import-closure	2026-12-20T04:30:00+0300	0693e6430ccb784a442d8401f5d6ca8296f0ce4f9b80e49ae76c089c1821d538		
+middots-line-counts	in2	packets/dia-20261220-0430/middots-line-counts	2026-12-20T04:30:00+0300	90fb6747dfe00ccdb369e9f69880dd58cd4902f1e857e25bcf98f5e11adcbe56		
+middots-two-digests	in2	packets/dia-20261220-0430/middots-two-digests	2026-12-20T04:30:00+0300	61115b2a147ef2ce45263d481371e9b0a2e8e4565d6cc1003339acb7315160de		
