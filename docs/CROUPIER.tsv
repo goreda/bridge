@@ -12639,3 +12639,11 @@ packets/dia-20261220-1200/middots-recovery-scope/files/check-recovery-scope.py	g
 packets/dia-20261220-1200/middots-recovery-scope/files/pins.tsv	goreda/bridge@91fdef6aa006ebd3cd07e98e9d83eb0a110e100a	middots-recovery-scope	2026-12-20T12:03:52+03:00				
 packets/dia-20261220-1200/middots-recovery-scope/files/sync.js	goreda/bridge@91fdef6aa006ebd3cd07e98e9d83eb0a110e100a	middots-recovery-scope	2026-12-20T12:03:52+03:00				
 packets/dia-20261220-1200/middots-recovery-scope/run.sh	goreda/bridge@91fdef6aa006ebd3cd07e98e9d83eb0a110e100a	middots-recovery-scope	2026-12-20T12:03:52+03:00				
+packets/dia-20261220-1205/in2-facade-routed-kind-cell/MANIFEST.tsv	goreda/bridge@4c97c6c5fdd18f0e92443cf5fdf140feef30c2f0	in2-facade-routed-kind-cell	2026-12-20T12:05:56+03:00				
+packets/dia-20261220-1205/in2-facade-routed-kind-cell/SPEC.md	goreda/bridge@4c97c6c5fdd18f0e92443cf5fdf140feef30c2f0	in2-facade-routed-kind-cell	2026-12-20T12:05:56+03:00				
+packets/dia-20261220-1205/in2-facade-routed-kind-cell/files/check-pins.py	goreda/bridge@4c97c6c5fdd18f0e92443cf5fdf140feef30c2f0	in2-facade-routed-kind-cell	2026-12-20T12:05:56+03:00				
+packets/dia-20261220-1205/in2-facade-routed-kind-cell/files/check-routed-kind-cell.py	goreda/bridge@4c97c6c5fdd18f0e92443cf5fdf140feef30c2f0	in2-facade-routed-kind-cell	2026-12-20T12:05:56+03:00				
+packets/dia-20261220-1205/in2-facade-routed-kind-cell/files/inventory-speed.tsv	goreda/bridge@4c97c6c5fdd18f0e92443cf5fdf140feef30c2f0	in2-facade-routed-kind-cell	2026-12-20T12:05:57+03:00				
+packets/dia-20261220-1205/in2-facade-routed-kind-cell/files/pins.tsv	goreda/bridge@4c97c6c5fdd18f0e92443cf5fdf140feef30c2f0	in2-facade-routed-kind-cell	2026-12-20T12:05:57+03:00				
+packets/dia-20261220-1205/in2-facade-routed-kind-cell/files/routed-speed.tsv	goreda/bridge@4c97c6c5fdd18f0e92443cf5fdf140feef30c2f0	in2-facade-routed-kind-cell	2026-12-20T12:05:57+03:00				
+packets/dia-20261220-1205/in2-facade-routed-kind-cell/run.sh	goreda/bridge@4c97c6c5fdd18f0e92443cf5fdf140feef30c2f0	in2-facade-routed-kind-cell	2026-12-20T12:05:57+03:00				
