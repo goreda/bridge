@@ -2529,3 +2529,12 @@ adds under either plain `tests` directory is exempt from the F2 `Test` finding f
 finding was ever raised there nothing will notice it firing. The exemption is bound to the `Test` token alone, so `Stub`,
 `Temp`, `New`, `Old`, `V4` and `R` still fire under those directories. This closes the f2 set; the desk expects no further
 f2 cards unless 1ns's read finds something.
+
+| `stem-hyphen-defect-r2` | `packets/dia-20261220-1344/stem-hyphen-defect-r2` | `1179e364d` | the 4-line header pattern is `^// ([A-Za-z][A-Za-z0-9-]*)/([A-Za-z0-9_.+]+)\.swift\s*$`: its topic group carries a hyphen and its stem group does not, so `Probe-Unit.swift` never parses its own header whatever the header says; with one input tree and only the gate changed, the tree's gate reports two findings and exits 1, and the gate whose stem class is widened to `([A-Za-z0-9_.+-]+)` reports one and still exits 1, the header finding being the one the reversal removes | read-only review: read files/gate-a.sh, files/gate-b.sh, files/run-a.txt and files/run-b.txt and confirm the one-line difference is the stem class; do not run run.sh | `RECEIPT stem-hyphen-defect-r2 checks=11 fail=0` | CUT 2026-12-20T13:44+0300 (stamp from date); commit cell names the base `230cc3c5` and re-pins when the packet lands; desk run green (lab re-verification not done) |
+
+Carried with this row, out of the claim cell - and this row takes nothing from the r1 card's sentence: `gate-a.sh` is the
+tree's gate byte for byte (sha256 `08fff5a3...`), `gate-b.sh` differs on one line and on that line by one character class,
+and the two transcripts are path-normalised so they compare anywhere. The finding that stays in both runs is a second
+defect in a second rule: the namesake rule compares the stem `Probe-Unit` against a declared type, and no Swift type can be
+named `Probe-Unit`; the card measures that residue and does not claim to fix it. S2 is not claimed - the r1 sentence about
+which files stay in a gate's count was a causation the lab found unproved, and it is dropped rather than restated.
