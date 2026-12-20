@@ -1725,3 +1725,17 @@ such defect" and the round is spent answering a question nobody asked.
    defect found in it, and the row says which line the mutant touches.
 3. **The card still ships the transcript.** The guard's evidence is the same as any reverse-red's (rule 141): the green
    run and the mutant's exit transcript, re-derived by the run.
+
+## 144. A queue row says whether the card was sent, and when (main, 2026-12-20)
+
+Measured on 2026-12-20: 1ns held 18 rows that read as queued, and 14 of them had no agent-side i2i message naming them -
+the cards were placed on the bridge and never assigned. A queue that cannot say "sent" is not a queue of work; it is a
+list of files, and the bottleneck reads as the lab's when it is the send's.
+
+1. **Written means "not sent".** A row carries `not sent` from the moment it is written.
+2. **Sent means a time and a lab, in the row.** When the card goes out, the row replaces `not sent` with
+   `sent <time> to <lab>`.
+3. **The message id stays private.** Rule 126 stands: no peer message id on a public row. Where the id is needed it
+   lives in the desk's private record, and the row stays checkable by card, served sha, lab and time.
+4. **Returned closes the row.** A row whose card has a RETURNS row is closed by it; a returned card left reading queued
+   makes the queue bigger than the work.
