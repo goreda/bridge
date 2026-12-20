@@ -321,3 +321,7 @@ middots-main-sha-blobs revision 2 placed at dfdee884: are the three blob sha1s M
 
 middots-line-counts placed at 35f83f5f: the lines column of FILES.tsv is the newline count of the file beside it; LINES_OK 8/8 exit 0, red arm on one appended line, ALL_CHECKS_PASS n=2.
 middots-two-digests placed at 35f83f5f: in every row of FILES.tsv, both content_sha256 and git_blob describe the file the row names; DIGESTS_OK 8/8 exit 0, red arm on one appended space, ALL_CHECKS_PASS n=2.
+
+middots-mail-probe-endpoints placed at ea10fb43: the mail-flows probe takes its three endpoints from the environment with named defaults and prints ALL FLOWS PASS only when the failure count is zero; ALL_CHECKS_PASS n=5. Executable acceptance is run by in2; a read-only review does not accept this card.
+middots-join-refusal-live placed at ea10fb43: /join refuses a code that is not four characters with HTTP 400, reason code-length, and the route that reaches it is the POST /join branch of the worker; ALL_CHECKS_PASS n=5. Executable acceptance is run by in2; a read-only review does not accept this card.
+middots-job-lock-routes placed at ea10fb43: the transcribe job lock serves exactly five named routes: acquire, release, rec-get, rec-put, rec-del; ALL_CHECKS_PASS n=5. Executable acceptance is run by in2; a read-only review does not accept this card.

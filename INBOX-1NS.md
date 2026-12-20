@@ -1112,3 +1112,7 @@ gorav-module-counts CLOSED 2026-12-20 04:05 at static scope on 1ns review of r3 
 
 gorav-two-digests placed at 35f83f5f: in every row of the closure FILES.tsv, both digests describe the file the row names; DIGESTS_OK 149/149 exit 0, red arm on one appended space, ALL_CHECKS_PASS n=2.
 gorav-import-closure placed at 35f83f5f: every import GorAV... in the closure names a module directory the closure contains; IMPORTS_OK 146 files 0 unknown, ALL_CHECKS_PASS n=2.
+
+kni-joiner-page-counters placed at ea10fb43: the observation joiner counts pages and pdfs as sets over `cells`, derives the remaining count, prints them in one footer line, and its test pins the footer keys; ALL_CHECKS_PASS n=5. Executable acceptance is run by 1ns; a read-only review does not accept this card.
+gorav-subtitle-targets placed at ea10fb43: the two subtitle test targets exclude each other's source file and compile exactly one source each; ALL_CHECKS_PASS n=6. Executable acceptance is run by 1ns; a read-only review does not accept this card.
+transcode-manifest-digests placed at a4f5e20e (revision 2, FIXTURE scope: no transcode tree on the bridge, a same-shaped tree stands in and the same run.sh takes the real one as $1 when it lands): in transcode's file manifest both digests of a row describe the file that row names; ALL_CHECKS_PASS n=4.
