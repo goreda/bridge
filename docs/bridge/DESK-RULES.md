@@ -1367,3 +1367,31 @@ measure".
 3. **One place per card.** A card's queue line and its state cell live in the same table it was cut for; a card that
    sits in the product table gets its return mark there, not in a second table.
 
+
+## 122. A return measures the packet commit it names; a re-cut after that commit re-opens the card
+
+Found by the desk, 2026-12-20 09:21, while writing two cards' limits. `gor-vendor-pack-line` and
+`gor-vendor-verify-pack-gate` returned at 07:49:06 for packet commit `2b82ce47`, and were re-cut at 07:55:50
+(`5d4ca337`) with a reshaped checker and wrapper. The ledger row is honest - it names the commit it was given for - but
+nothing compared that commit with the card as it stands, so the queue read `returned` on text the lab never saw, and its
+expected cell named a closing line the new wrapper cannot print.
+
+1. **The pin is the return's subject.** A ledger row's `pin` is the packet commit the verdict was given for. The row
+   describes that commit, not the card as it stands today.
+2. **A re-cut after the return re-opens the card.** When a card's claim, checker, pins, `run.sh` or manifest changes
+   after its return's pin, the queue state reads `returned <date> <lab> for <pin> (re-cut after the return; limits in
+   revision N)` and the verdict is open for the card's current text. A manifest change alone counts only when the
+   return measured manifest bytes.
+3. **Limits survive a re-cut only when re-read.** A return's limits are carried into the new revision, each one re-read
+   against the new file and written with that file's line numbers; a limit that no longer holds is dropped and the drop
+   is written in the ledger note.
+4. **The expected cell is the line the current wrapper prints.** After a re-cut, the row's expected cell is the closing
+   line of the card as it now stands; a cell that names an earlier wrapper's line tells the reader to expect something
+   the run cannot print.
+5. **The desk does not re-cut a card that is out with the lab** without saying so in the round it does it.
+
+Measured at 09:21 on `443f95c1`: 13 of the 38 ledger rows were given for a packet commit whose checker or `run.sh` has
+changed since - `gor-hdr-ramp-callers-01`, `gorav-absence-claim`, `gorav-declared-count`, `gorav-maxdim-inconsistency`,
+`middots-manifest-row`, `gorav-import-order`, `gorav-atomics-triplet`, `gorav-manifest-coverage`,
+`gorav-module-nonempty`, `gor-installed-version-record`, `gor-sub-end-property`, `gor-vendor-pack-line`,
+`gor-vendor-verify-pack-gate`. Two are carried into revision 3 in this same commit; the rest are open.

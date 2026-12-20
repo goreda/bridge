@@ -42,3 +42,21 @@ product's real vendor tree.
   byte in is that same payload copied whole.
 - `run.sh <tree>` prints one `CASE <n> name=<name> result=<PASS|FAIL>` line per case, every checker line
   above it, and the closing `RECEIPT` line; it exits 2 with a usage line when the tree argument is missing.
+
+## Limits
+
+The lab's read-only return (1ns, 2026-12-20) was given for packet commit `2b82ce47`, before this card was re-cut at
+07:52. Every limit below was re-read against the current `files/check-verify-pack.py` and carries its line numbers there.
+
+- `:86-88` reads only the last non-empty stdout line and matches the gate pattern there: a run that prints two gate
+  lines, or a gate line followed by more output, is not caught - exactly one gate line is not required.
+- `:92-93` sums the four counters against the constant `MANIFEST_ROWS = 3` at `:7`, not against the staged manifest's
+  own row count, so a manifest whose rows changed would still be summed against three.
+- `:98-99` checks that `mpv/bin/mpv` exists in the restored tree, not that its bytes are the payload's bytes; the row
+  that must be refused is never checked for absence from the restored tree, so refusal is counted, not observed.
+- `:94` asserts exit 0 on both arms: the verdict is the line, so a green exit code is not a pass on its own.
+- `:75-83` packs once and, in the red arm, copies that payload and moves one byte in the copy; no green verify is run
+  on the exact payload the red arm is built from, so the red arm has no measured green base of its own.
+- `:75-76` ignores the pack run's output and exit before verifying, so a pack that wrote nothing ends the run in an
+  unhandled `StopIteration` at `:76` rather than as a named check.
+- The scope is the three-row staged fixture; the product's real vendor tree is not in the capture.

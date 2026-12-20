@@ -42,3 +42,23 @@ on the command line against it. It proves the identity and the print, not the pr
   same tree copied whole.
 - `run.sh <tree>` prints one `CASE <n> name=<name> result=<PASS|FAIL>` line per case, every checker line
   above it, and the closing `RECEIPT` line; it exits 2 with a usage line when the tree argument is missing.
+
+## Limits
+
+The lab's read-only return (1ns, 2026-12-20) was given for packet commit `2b82ce47`, before this card was re-cut at
+07:52. Every limit below was re-read against the current `files/check-pack-line.py` and carries its line numbers there.
+
+- `files/check-pack-line.py:10-19` builds the content list by walking the staged tree itself, and `:96` compares the
+  printed id with that walk - so the identity is checked against the desk's own listing of the fixture, not against the
+  payload the tool stored, and nothing compares the payload's stored files with the list.
+- `:101` compares `VENDOR.txt` with the same desk-side walk, so a payload holding a different file set passes as long
+  as `VENDOR.txt` agrees with the fixture.
+- `:104-110` proves the payload's own listing digest is unchanged after the second run, not that the run wrote nothing
+  anywhere else; `:109` matches the substring `already exists` in stderr and does not check the refusal's exit code.
+- `:76-87` moves one byte in the staged vendor tree and shows the printed id follows those bytes; it does not
+  establish payload identity independently of the print.
+- `run.sh:33-45` checks a fresh copy of the fixture green and then runs the red arm on the fixture directory itself,
+  so the red arm's green base is a different copy from the one case 3 checked.
+- The scope is the three-row manifest and two-file vendor tree this packet stages: pack integrity over the product's
+  real vendor tree is not measured, and no-write idempotence is not established beyond that digest.
+- `MANIFEST_ROWS = 3` at `:7` is unused in this checker; nothing asserts the fixture's row count.
