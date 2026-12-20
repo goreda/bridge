@@ -111,9 +111,9 @@ gor-reclaim-gate-01	in2	packets/dia-20261220-0321/gor-reclaim-gate-01	2026-12-20
 gor-subtitle-cue-integrity-01	1ns	packets/dia-20261220-0330/gor-subtitle-cue-integrity-01	2026-12-20T03:30:00+0300	4e7618bedbf85f17a08e7e2487b16b5a3c0f2012787516c82f27444bc3b9b4c8		
 gor-delivery-tool-fidelity-01	1ns	packets/dia-20261220-0330/gor-delivery-tool-fidelity-01	2026-12-20T03:32:00+0300	b27664ceea00dd4d0a0c5a0c006164f0e40597808dd3f8026d908061a9ab4d12		
 gor-export-speed-02	in2	packets/dia-20261220-0330/gor-export-speed-02	2026-12-20T03:31:00+0300	d79d0b95d96dc62e50bf053d2ed2c1e8fc602590bcb864311491c19f9dc8c895		
-middots-check-files	in2	packets/dia-20261220-0340/middots-check-files	2026-12-20T03:40:00+0300	2d2fda657db0e37f148b3e00ef6d00e5f70409eb44b197b06f6ecb8c6fa27e82		
+middots-check-files	in2	packets/dia-20261220-0340/middots-check-files	2026-12-20T03:40:00+0300	ef5c3b696479f685e18e0a330ddc0ad343959fc5a0bdc330eee4d4f1d82a84b9		2d2fda657db0e37f148b3e00ef6d00e5f70409eb44b197b06f6ecb8c6fa27e82
 gorav-check-manifest	1ns	packets/dia-20261220-0340/gorav-check-manifest	2026-12-20T03:41:00+0300	987bfa947b5d4e66f2b76c90dcb5acd221207ff1d9abe18657b25f3e7800c509		ed37f431d17b1cbe2f91cd9ce865467bf60eb0bf8a401f8afe90ee34f7f5993c
-middots-route-coverage	in2	packets/dia-20261220-0340/middots-route-coverage	2026-12-20T03:42:00+0300	a43b3203b94e17e9f5f45621cfc64697b966b19ecb4cafae78b4114dbc994afe		
+middots-route-coverage	in2	packets/dia-20261220-0340/middots-route-coverage	2026-12-20T03:42:00+0300	7f735679653b508f3b6895a5f768c6a9b5b670e1f15d54b45f0dd99372a79833		a43b3203b94e17e9f5f45621cfc64697b966b19ecb4cafae78b4114dbc994afe
 gorav-named-absences	1ns	packets/dia-20261220-0355/gorav-named-absences	2026-12-20T03:55:00+0300	9a0afa8071f4acdeedf40f044ecaaa318eeda05181b7ec0598d7a82e24bb87cc		dfed802f3741dd17c1a9c446bc190c983435020860ffca30955e7e46f778fb16
 gorav-module-counts	1ns	packets/dia-20261220-0355/gorav-module-counts	2026-12-20T03:55:00+0300	e6676156f6904c5537675369baaab2ec420aa5be4653e44ba277e76efa69fe71		55366e01634ff2ab0a81a865bbc6eff6c41ec6eab6bb32c17a489613142a14e3
 middots-main-sha-blobs	in2	packets/dia-20261220-0355/middots-main-sha-blobs	2026-12-20T03:55:00+0300	68f97d3c0ea9df33e074db95d1853cd6c1d78caabc5dd0d494b6bc1bb6a90897		21d608d056470215e152c0d10d48c1c908175d24829df09c7e52641ad9dbab9b
