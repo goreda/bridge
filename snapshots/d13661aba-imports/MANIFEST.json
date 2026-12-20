@@ -1,0 +1,24 @@
+{
+ "source_commit": "d13661aba8fb109fc00a4f427696f753d50756ed",
+ "source_branch": "mac-source-sync-20261103",
+ "readiness": "GATE_FILES_ONLY",
+ "file_count": 2,
+ "files": [
+  {
+   "path": "archive/gor/tools/check-import-order.py",
+   "sha256": "410ebcf75f01c02752e897c710b9e929ecc7a6e184d98aa717647fde2c91e426",
+   "bytes": 4792,
+   "mode": "100644"
+  },
+  {
+   "path": "archive/gor/tools/land-check.sh",
+   "sha256": "99f489206d8407a2eee39e0a66af4994b86c18744fe3d373ca0292e4582e1da0",
+   "bytes": 2003,
+   "mode": "100644"
+  }
+ ],
+ "secret_scan": "0 hits; two python/shell files, no credentials",
+ "scope": "gate files only; Sources tree is at snapshots/bea7bd8d2404af0636dc4176d12bb923017fd6b5",
+ "internal_excluded": "everything else, deliberately: the full tree would add 23 MB to this repository",
+ "parent_snapshot": "bea7bd8d2404af0636dc4176d12bb923017fd6b5"
+}
