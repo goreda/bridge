@@ -1,0 +1,9 @@
+path	line	anchor	role
+sync.js	69	async function profileScope() {	definition
+sync.js	74	crypto.subtle.digest('SHA-256'	binding
+sync.js	98	const scope = await profileScope();	write
+sync.js	99	if (!scope) return;	refusal
+sync.js	100	rec.scope = scope;	stamp
+sync.js	126	if (!scope || r.scope !== scope) continue;	confirm
+sync.js	150	.filter(r => scope && r.scope === scope)	status
+sync.js	163	if (r.scope !== scope) continue;	ack
