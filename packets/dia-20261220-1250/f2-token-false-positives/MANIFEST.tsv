@@ -1,0 +1,7 @@
+path	bytes	sha256	role
+SPEC.md	2413	1d69dca21d32790fa1dfa9d0a7719416406db2ad25134a2ff6d3f7cf401b375d	card
+files/check-f2-tokens.py	3881	b20246f1b1109b5360157bd4ab3fba7bcaf14c3bf90d23c6e82eb698f58001ec	payload
+files/check-structure.sh	27444	08fff5a53905e8170758221fda3d778d3514b26296dc4fad106e673781f099a9	payload
+files/f2-classified.tsv	4967	3c01c7f14b7c0e5d87616c50ea0765bf19e3fe1316e9dd0a8210545e1a6ec4c2	data
+files/f2-violations.txt	5164	257df84e6928d490dc9ddee3777a25689ab9bf06bdad55df84ff78c90e5dd068	data
+run.sh	454	7c4907bfb80d43f9a03d8e41ed315c95e5ed27425ea0a90d79d46eeb26253615	check
