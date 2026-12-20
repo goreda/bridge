@@ -1,0 +1,4 @@
+source	shipped_file	lines	bytes	sha256	what
+/tmp/bridge3/snapshots/main-bytes/gorav-4b651d8d-modules/Sources/GorAVPlaybackCore/TimingLedger.swift	files/slices/TimingLedger.swift	1-781	38385	cfbcffdee47c245f98d0a6f203004df08c494bdf0ad17000bf562cecfaa77b16	the file at 4b651d8d
+/tmp/bridge3/snapshots/main-bytes/gorav-4b651d8d-modules/Sources/GorAVPlaybackCore/TimingLedger.swift (whole file)	-	-	-	cfbcffdee47c245f98d0a6f203004df08c494bdf0ad17000bf562cecfaa77b16	the whole-file digest the slice is cut from
+scan of the shipped range	files/slices/scan.tsv	1-3	121	d3b476902319086b3d11e28b76e7a700ba8aff06fefc728e940b0e1cca024130	member references per row

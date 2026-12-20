@@ -1,0 +1,3 @@
+arm	expected_check
+arm1	init-is-nonthrowing
+arm2	refusal-is-fatal

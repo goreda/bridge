@@ -1,0 +1,3 @@
+arm	expected_check
+arm1	guard-ends-in-true
+arm2	listener-registered

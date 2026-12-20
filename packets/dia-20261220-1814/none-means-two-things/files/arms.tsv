@@ -1,0 +1,3 @@
+arm	expected_check
+arm1	enum-has-one-absence-case
+arm2	read-falls-back-to-none

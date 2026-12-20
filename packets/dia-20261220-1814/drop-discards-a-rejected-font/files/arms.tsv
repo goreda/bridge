@@ -1,0 +1,3 @@
+arm	expected_check
+arm1	no-note-in-the-drop-handler
+arm2	add-is-awaited-and-assigned
