@@ -18,25 +18,32 @@ PATTERNS = [
     ('MEDIA_FILE', re.compile(r'\.(?:mp4|mkv|mov|m4v|avi|srt|vtt|ass)\b', re.I)),
 ]
 
-def changed_card_files():
-    """The card text of every packet this working tree adds or changes, and nothing else.
+def pending_changes():
+    """Every path this working tree adds or changes: against HEAD, against origin/main, and untracked.
 
-    The whole packets/ tree carries findings on cards that are already on the bridge, and rule 100.4 keeps their
-    text, so a whole-tree run would be red forever and teach the desk to read past it. A cut gate reads the
-    packets the cut touches: the working tree against HEAD, the branch against origin/main, and the untracked
-    set. A changed path with no SPEC.md or TASK.md above it contributes nothing; an empty result is a broken
-    measurement rather than a clean cut (rule 129), and the caller turns that into a red.
+    A cut is a change that is waiting to land, so this is the set the cut gate asks about. None means git could
+    not list them, which is a broken measurement rather than an empty tree.
     """
     paths = set()
-    for args in (['git', 'diff', 'HEAD', '--name-only', '--diff-filter=ACMR', '--', 'packets/'],
-                 ['git', 'diff', 'origin/main...HEAD', '--name-only', '--diff-filter=ACMR', '--', 'packets/'],
-                 ['git', 'ls-files', '--others', '--exclude-standard', '--', 'packets/']):
+    for args in (['git', 'diff', 'HEAD', '--name-only', '--diff-filter=ACMR'],
+                 ['git', 'diff', 'origin/main...HEAD', '--name-only', '--diff-filter=ACMR'],
+                 ['git', 'ls-files', '--others', '--exclude-standard']):
         p = subprocess.run(args, capture_output=True, text=True)
         if p.returncode != 0:
             if 'origin/main...HEAD' in args:
                 continue  # no remote to compare with is not a broken measurement; the other two still ran
             return None
         paths.update(x for x in p.stdout.splitlines() if x)
+    return sorted(paths)
+
+
+def card_files_for(paths):
+    """The card text of the packets those paths belong to.
+
+    The whole packets/ tree carries findings on cards that are already on the bridge, and rule 100.4 keeps their
+    text, so a whole-tree run would be red forever and teach the desk to read past it. A path with no SPEC.md or
+    TASK.md above it contributes nothing.
+    """
     files = set()
     for path in paths:
         d = os.path.dirname(path)
@@ -63,7 +70,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('paths', nargs='*', help='card-text files, or directories to search for SPEC.md or TASK.md')
     ap.add_argument('--changed', action='store_true',
-                    help='the card text of the packets this working tree adds or changes')
+                    help='the card text of the packets this working tree adds or changes; nothing pending is no cut')
     ap.add_argument('--quiet', action='store_true')
     a = ap.parse_args()
     if a.changed and a.paths:
@@ -72,11 +79,21 @@ def main():
         ap.error('give card-text paths, or --changed')
     files = []
     if a.changed:
-        found = changed_card_files()
-        if found is None:
+        # Three states, because precut runs on every round and not only on a cut:
+        #   nothing pending            -> no cut is being made, and a red here would train the desk to ignore red
+        #   pending, no card text      -> a cut that forgot its card: the state rule 129 is about
+        #   pending, with card text    -> the normal scan below
+        pending = pending_changes()
+        if pending is None:
             print('CARD_PRIVACY_NO_INPUT git could not list the working tree')
             return 1
-        files = found
+        if not pending:
+            print('CARD_PRIVACY_NO_CUT_PENDING no pending change, so no card text to read')
+            return 0
+        files = card_files_for(pending)
+        if not files:
+            print('CARD_PRIVACY_NO_INPUT %d pending change(s) and no SPEC.md or TASK.md under packets/' % len(pending))
+            return 1
     for p in a.paths:
         if os.path.isdir(p):
             for root, _dirs, names in os.walk(p):

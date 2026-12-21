@@ -100,13 +100,21 @@ if not ok:
 _git('add', '-A')
 _git('commit', '-qm', 'the cut lands')
 rc, out = _changed()
-ok = rc != 0 and 'CARD_PRIVACY_NO_INPUT' in out
-print('OK --changed with nothing to read is refused, not passed' if ok
-      else 'FAIL --changed with no change went green: rc=%d %s' % (rc, out.strip()))
+ok = rc == 0 and 'CARD_PRIVACY_NO_CUT_PENDING' in out
+print('OK --changed with nothing pending is no cut, and green' if ok
+      else 'FAIL --changed went red on a clean tree: rc=%d %s' % (rc, out.strip()))
 if not ok:
     fails += 1
 
-print('checks=10 fails=%d' % fails)
+open(os.path.join(_repo, 'docs-note.md'), 'w').write('a pending change that is not a card\n')
+rc, out = _changed()
+ok = rc != 0 and 'CARD_PRIVACY_NO_INPUT' in out and 'pending change' in out
+print('OK --changed refuses a pending change with no card under packets/' if ok
+      else 'FAIL --changed passed a cut that forgot its card: rc=%d %s' % (rc, out.strip()))
+if not ok:
+    fails += 1
+
+print('checks=11 fails=%d' % fails)
 if fails:
     print('SELFTEST_FAIL'); sys.exit(1)
 print('SELFTEST_OK')
