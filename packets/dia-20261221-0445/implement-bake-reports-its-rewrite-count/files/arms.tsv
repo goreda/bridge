@@ -1,0 +1,4 @@
+arm	expected_check
+arm1	no-rewrite-count-is-read
+arm2	a-failed-pattern-returns-the-input
+arm3	the-pattern-names-the-define
