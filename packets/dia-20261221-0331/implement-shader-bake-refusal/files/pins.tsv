@@ -1,0 +1,4 @@
+source	shipped_file	lines	bytes	sha256	what
+goreda/gorav@c09103c4d2561d837dbcedad8a1796df16e8d23d Sources/GorAVPlaybackCore/PhotonSharpShaderGenerator.swift (repository API read, 03:31 +0300)	files/slices/PhotonSharpShaderGenerator.swift	1-738	28624	1a596d389891e825941971244b29ddeff6e43e2c773294bd3c7fc6ebed5c3d59	the file at main, byte-identical to the 4b651d8d snapshot
+goreda/gorav@c09103c4d2561d837dbcedad8a1796df16e8d23d Sources/GorAVPlaybackCore/PhotonSharpShaderGenerator.swift (repository API read, 03:31 +0300) (whole file)	-	-	-	1a596d389891e825941971244b29ddeff6e43e2c773294bd3c7fc6ebed5c3d59	the whole-file digest: the same 28624 bytes at c09103c4 and at 4b651d8d
+scan of the shipped range	files/slices/scan.tsv	1-3	148	9d8e8ac94792cae3dc6e12fc267c221eddc56bbdf60854f3d4de930f5753a5a1	member references per row

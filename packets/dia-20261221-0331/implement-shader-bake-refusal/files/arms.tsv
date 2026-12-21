@@ -1,0 +1,4 @@
+arm	expected_check
+arm1	failed-pattern-returns-the-input
+arm2	compute-marker-refusal-text
+arm3	temporal-appends-phase2

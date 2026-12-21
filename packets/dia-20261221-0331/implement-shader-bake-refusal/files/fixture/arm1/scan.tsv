@@ -1,0 +1,4 @@
+name	references	files_searched
+refusal or error type in the bake path	0	1
+callers of bake inside this file	1	1
+routes that bake the shared base	1	1

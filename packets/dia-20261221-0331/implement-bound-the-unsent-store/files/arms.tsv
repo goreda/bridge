@@ -1,0 +1,4 @@
+arm	expected_check
+arm1	the-store-says-it-has-no-cap
+arm2	the-sibling-cap-is-six
+arm3	a-failed-write-removes-only-the-new-key

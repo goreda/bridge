@@ -1,0 +1,4 @@
+name	references	files_searched
+bounds on the unsent store (cap, age, eviction)	0	1
+the sibling store's cap constant	1	1
+keys the reset preserves	1	1
