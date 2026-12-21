@@ -45,8 +45,9 @@ movement, feed, expire) and assert the `cadence_ms` the line prints - not a priv
 
 One behaviour: the pts window is walked on one clock - each delta carries the completion time it was accepted at, and `expire`
 drops it by that time against the same cutoff - so a delta outside the window is not in the median the line prints, and a delta
-inside it stays with its own value. The interval and work expiry, the accepted band, the sample floor and the line's format are
-unchanged. Six desk checks measure the patched bytes and four measure the pinned baseline; the lab's test measures the printed line.
+inside it stays with its own value. Outside this card's region - the pts samples and the median the line prints - the interval walk is the one at
+`ed616158`: card 1355 rewrites that walk on the same tree, so this card claims its own region and not the walk. The
+accepted band, the sample floor and the line's format keep their bytes. Six desk checks measure the patched bytes and four measure the pinned baseline; the lab's test measures the printed line.
 
 **The red arms, and what each is evidence of.** `run.sh` enforces that a red arm fails exactly one check - its own - and passes the
 other five:

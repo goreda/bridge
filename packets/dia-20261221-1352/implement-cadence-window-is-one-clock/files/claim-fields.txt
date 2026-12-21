@@ -1,0 +1,3 @@
+ptsSamples.append((delta: d, completed: completed))
+ptsSamples = ptsSamples.filter { $0.completed >= cutoff }
+ptsSamples.map { $0.delta }

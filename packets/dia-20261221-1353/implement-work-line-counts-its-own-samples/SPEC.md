@@ -41,7 +41,8 @@ assert its `n=` equals the number of work samples in the window.
 ## What the change must do
 
 One behaviour: the FRAME-WORK line counts the work samples it summarises, while the FRAME-INTERVAL line keeps counting the interval
-samples, and the rest of both formats, the `count` property, the expiry and the percentile helper are untouched. Six desk checks
+samples; the rest of both formats, the `count` property and the percentile helper keep their bytes, and the expiry
+body is outside this card's region - card 1355 rewrites it on the same tree - so this card does not claim it. Six desk checks
 measure the patched bytes and four measure the pinned baseline.
 
 **The red arms, and what each is evidence of.** `run.sh` enforces that a red arm fails exactly one check - its own - and passes the

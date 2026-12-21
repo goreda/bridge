@@ -1,0 +1,4 @@
+arm	harness	mode	file	breaks	of
+walk-reverted	interval-walk	patched	files/arms/walk-reverted/FrameCadence.swift	the-gap-to-now-is-in-the-budget,a-full-window-gap-keeps-nothing,the-straddler-is-kept-once,the-walks-own-boundary-is-not-a-cutoff,the-order-is-restored	5 of 7
+pts-filter-removed	cadence-window	patched	files/arms/pts-filter-removed/FrameCadence.swift	expiry-filters-on-the-completion-clock,the-pts-filter-holds-on-whatever-walk-the-file-carries	2 of 6
+work-line-reverted	work-line	patched	files/arms/work-line-reverted/FrameCadence.swift	work-line-prints-its-own-count,the-two-lines-keep-their-own-counts-outside-the-expiry-body	2 of 6
