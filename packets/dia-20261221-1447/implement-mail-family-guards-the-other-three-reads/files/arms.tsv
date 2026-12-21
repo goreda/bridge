@@ -1,0 +1,6 @@
+arm	mode	expect	kind
+fixed	patched	-	green
+config-trusts-any-shape	patched	the-config-read-checks-the-shape,a-null-config-is-unavailable,an-array-config-is-unavailable	payload
+consume-parse-is-unguarded	patched	the-consume-read-checks-the-shape,a-non-json-consume-keeps-its-status,a-200-non-json-consume-is-not-a-success,a-null-consume-body-is-not-a-success,an-array-consume-body-is-not-a-success,a-consume-error-keeps-its-service-message,a-consume-error-without-a-message-names-the-status	payload
+join-drops-the-status	patched	a-non-json-join-keeps-its-status-and-says-answered,a-null-join-body-keeps-its-status,an-array-join-body-keeps-its-status	payload
+join-collapses-the-config-refusal	patched	the-join-answer-carries-the-config-status,a-config-refusal-reaches-the-join-answer,a-broken-config-reaches-the-join-answer,a-join-whose-config-never-answered-is-silence	payload

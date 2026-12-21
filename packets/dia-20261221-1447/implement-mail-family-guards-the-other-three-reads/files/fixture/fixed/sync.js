@@ -225,13 +225,18 @@ async function authMode(attempt) {
     let r;
     try { r=await call('/auth/config',{cache:'no-store'}); }
     catch { diagNote(attempt,'config','network-error'); return {unavailable:true, status:0}; }
-    if (!r.ok) { diagNote(attempt,'config',String(r.status)); return {unavailable:true, status:r.status}; }
+    if (!r.ok) {
+        let j=null;
+        try { j=await r.json(); } catch { }
+        const msg=(j&&typeof j==='object'&&!Array.isArray(j)&&typeof j.error==='string'&&j.error)?j.error:'error '+r.status;
+        diagNote(attempt,'config',String(r.status)); return {unavailable:true, status:r.status, error:msg};
+    }
     try {
         const j=await r.json();
-        if (!j || typeof j!=='object' || Array.isArray(j)) { diagNote(attempt,'config',String(r.status)+' response-error'); return {unavailable:true, status:r.status}; }
+        if (!j || typeof j!=='object' || Array.isArray(j)) { diagNote(attempt,'config',String(r.status)+' response-error'); return {unavailable:true, status:r.status, error:'the sync service answered with a body this page cannot read'}; }
         diagNote(attempt,'config',String(r.status)); return j;
     }
-    catch { diagNote(attempt,'config',String(r.status)+' response-error'); return {unavailable:true, status:r.status}; }
+    catch { diagNote(attempt,'config',String(r.status)+' response-error'); return {unavailable:true, status:r.status, error:'the sync service answered with a body this page cannot read'}; }
 }
 /* Login attempt diagnostics: a fixed stage/status tuple only (config -> join -> state ->
    admin). Never code, token, body, headers or error text; 'network-error' marks a thrown
@@ -283,7 +288,7 @@ async function consumeMailLink() {
         let body;
         try { body=await r.json(); } catch { return {ok:false, error:'the sync service answered with a body this page cannot read', status:r.status}; }
         if(!body||typeof body!=='object'||Array.isArray(body))return {ok:false, error:'the sync service answered with a body this page cannot read', status:r.status};
-        if(!r.ok)return {ok:false,error:body.error,status:r.status};
+        if(!r.ok)return {ok:false,error:(typeof body.error==='string'&&body.error)?body.error:('error '+r.status),status:r.status};
         if(body.grant){heldGrant=body.grant;return {ok:true,purpose:body.purpose,grant:true};}
         if(body.changed||body.verified)return {ok:true,purpose:body.purpose||'email-new',changed:true};
         adoptToken(body.token);
@@ -295,7 +300,7 @@ async function join(code, claim = false) {
     const mine = loginAttempt = { id: ++attemptSeq, config: '', join: '', state: '', admin: '', statePending: false };
     try {
         const capability=await authMode(mine);
-        if(capability.unavailable)return {ok:false,error:"the sync service did not answer"};
+        if(capability.unavailable)return {ok:false, error:(capability.error||"the sync service did not answer"), status:(capability.status===undefined?0:capability.status)};
         if(capability.email)claim=false;
         const r = await call('/join', {
             method: 'POST',
@@ -306,11 +311,11 @@ async function join(code, claim = false) {
             j = await r.json();
         } catch {
             diagNote(mine, 'join', String(r.status) + ' response-error');
-            return { ok: false, error: 'the sync service did not answer' };
+            return { ok: false, error: 'the sync service answered with a body this page cannot read', status: r.status };
         }
         if (!j || typeof j !== 'object' || Array.isArray(j)) {
             diagNote(mine, 'join', String(r.status) + ' response-error');
-            return { ok: false, error: 'the sync service answered with a body this page cannot read' };
+            return { ok: false, error: 'the sync service answered with a body this page cannot read', status: r.status };
         }
         diagNote(mine, 'join', String(r.status));
         if (r.status === 404 && j.exists === false)
