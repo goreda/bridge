@@ -24,10 +24,10 @@ is unchanged (this card rewrites it). The recut keeps one behaviour and narrows 
 
 ## The base bytes
 
-The desk cannot read the gorav tree. The base carried here is rebuilt from the two delivered diffs: the landed 1352
-change (its `fixed` file, delivered 13:55:56) plus the 1353 one-line change (delivered 13:57:15). `files/pins.tsv`
-names the reconstruction and its inputs. If the tree at `ed616158` differs from these bytes, the lab says so before
-applying anything, and the card is re-cut on the tree's own bytes.
+The base bytes were read from gorav `ed616158` and are byte-identical to the file there: sha256
+`3e4fdcc6332baa32511edb05b14016b2164943d2fdb413ee369e3989b9fad98f`, 6772 bytes, and `diff` against the live tree at that commit is empty. `files/pins.tsv` names the commit and the
+digest. A lab that finds the tree moved from `ed616158` says so before applying anything, and the card is re-cut on the
+tree's own bytes.
 
 ## What this packet checks, and what it does not
 
@@ -54,8 +54,8 @@ bytes.
 **Deliverable.** One patch, `implement-interval-walk-starts-at-the-window-edge.patch`, applicable to the base above,
 carrying the walk change, the acceptance tests named above, and exactly one LEDGER row.
 
-**What this image is.** A changed candidate, with its base: the packet carries the reconstructed landed file and the
-candidate that rewrites the walk, the three harnesses scoped to their own regions, and three red arms. The product is
+**What this image is.** A changed candidate, with its base: the packet carries the landed file as it stands at
+`ed616158` (byte-identical, sha256 in `files/pins.tsv`) and the candidate that rewrites the walk, the three harnesses scoped to their own regions, and three red arms. The product is
 NOT_RUN.
 
 Executable acceptance: the desk runs `bash run.sh` and its output stands alone. The lab delivers a patch applicable to `ed616158`, the acceptance tests named above, and one LEDGER row.
