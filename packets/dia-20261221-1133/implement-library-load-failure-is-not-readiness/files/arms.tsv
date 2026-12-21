@@ -1,0 +1,3 @@
+arm	mode	expect
+fixed	patched	-
+broken	patched	failure-is-not-readiness
