@@ -1,0 +1,3 @@
+arm	mode	expect
+fixed	patched	-
+broken	patched	negative-bytes-is-its-own-case

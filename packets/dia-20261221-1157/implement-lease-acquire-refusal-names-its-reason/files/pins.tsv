@@ -1,0 +1,5 @@
+source	shipped_file	lines	bytes	sha256	what
+gorav 052d96f6f Sources/GorAVNativeProbeKit/LeaseTable.swift (read 2026-12-21 11:57 +0300)	files/slices/LeaseTable.swift	1-83	3831	abdc3c430cc6dacbe24c22ac4bd87ad504c27b06736f6d6c913c005a69438925	the file the card reads, the bytes the desk read
+desk fixture, not a repo file	files/fixture/fixed/LeaseTable.swift	-	5194	b4465381540638a4ef9fc13942ba40105c8117c211e3bc444628db2af65c0f05	the green arm
+desk fixture, not a repo file	files/fixture/broken/LeaseTable.swift	-	5164	0fe4d6fa0a3128067a073eb9036bf37c51fd47997b59439919fbfce6198949e8	the red arm
+desk fixture, not a repo file	files/arms.tsv	-	78	f9a3a5f4bbe4c691cbfea675251d53b608f391e4b56dd6485d146637b82b402b	the arms

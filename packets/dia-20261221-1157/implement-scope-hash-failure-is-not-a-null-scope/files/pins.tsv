@@ -1,0 +1,5 @@
+source	shipped_file	lines	bytes	sha256	what
+middots lane snapshot 6db9794 sync.js (read 2026-12-21 11:57 +0300)	files/slices/sync.js	1-639	33266	2cb67642319277e7c6f4456bc532612ef7f6af3773f8119b9254f3452e462744	the file the card reads, the bytes the desk read
+desk fixture, not a repo file	files/fixture/fixed/sync.js	-	33707	37fb38fd19c38dfa1bec47b79c012894461b32aa3148d6a96225a544c4065702	the green arm
+desk fixture, not a repo file	files/fixture/broken/sync.js	-	33688	26097167cbb9bb20a128f2e8cb0ee7dc1f35c6d99c2ae784355ce62c2d4eba59	the red arm
+desk fixture, not a repo file	files/arms.tsv	-	69	972e21350e2a851101a989bfea665d4b6084ac7fb75141150ed400a42f8ba844	the arms
