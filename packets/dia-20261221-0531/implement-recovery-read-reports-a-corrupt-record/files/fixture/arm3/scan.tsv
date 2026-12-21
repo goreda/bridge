@@ -1,0 +1,5 @@
+name	references	files_searched
+reads of the recovery key	1	1
+writes of the recovery key	1	1
+paths that read before they write	2	1
+answers that distinguish the cases	0	1

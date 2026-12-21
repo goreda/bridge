@@ -1,0 +1,4 @@
+arm	expected_check
+arm1	the-read-swallows-a-parse-failure
+arm2	the-drop-path-reads-before-it-writes
+arm3	no-answer-distinguishes-the-cases

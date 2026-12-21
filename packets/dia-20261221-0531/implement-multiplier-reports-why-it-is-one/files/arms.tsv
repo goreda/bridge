@@ -1,0 +1,4 @@
+arm	expected_check
+arm1	the-guard-answers-one
+arm2	the-small-source-cap
+arm3	no-answer-distinguishes-the-cases

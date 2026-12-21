@@ -1,0 +1,4 @@
+source	shipped_file	lines	bytes	sha256	what
+goreda/gorav@85b69cc63c5550d85c62dcb655502dba06eb6131 Sources/GorAVPlaybackCore/PhotonSharpRuntime.swift (repository API read at that commit, 05:31 +0300)	files/slices/PhotonSharpRuntime.swift	1-142	9259	0cd42dc18175eed329b2f4d1ee66e8ae9a20a136f8b15e18eba04f3949385e82	the file at main
+goreda/gorav@85b69cc63c5550d85c62dcb655502dba06eb6131 Sources/GorAVPlaybackCore/PhotonSharpRuntime.swift (whole file)	-	-	-	0cd42dc18175eed329b2f4d1ee66e8ae9a20a136f8b15e18eba04f3949385e82	the whole-file digest the slice is cut from
+scan of the shipped range	files/slices/scan.tsv	1-5	172	d3f04746719bfd0e2ae60054e524b81b98a1aeaafdf17ef3e74923fcbf44447b	member references per row
