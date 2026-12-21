@@ -19,6 +19,15 @@ mutants that moved a value instead of a word (`.negativeBytes(handle: handle, by
 and both passed the source checker 7/7, so the card's "every refusal carries the handle" claim was measured only by the
 lab's Swift harness. Placed from main's order, numbered 170 after 169; nothing else was renumbered.
 
+Revision 8, 2026-12-21 13:24: rules 171-172 added. 171 is the caller-scan rule a new public enum case earns - an
+exhaustive switch over that enum stops compiling and a default arm absorbs the new case without a word, so the
+acceptance turn carries the scan with switch and default counts, file:line for each, every other use of the type
+outside its own file, and the scan's named scope, and the card does not close while an exhaustive switch in the
+scanned tree is unupdated. 172 is the preparation rule a card earns when nothing calls the code it changes - it is
+accepted as preparation, never as a product change, and the desk picks the reachable card when it chooses between two.
+Placed from the desk's 13:24 sheet after 170, numbered 171 and 172; nothing else was renumbered and no rule number
+collided. The sheet's header called itself revision 7, which rule 170 has held since 12:15, so this entry is revision 8.
+
 ## 1. Clock and trigger
 
 - A desk round every 15 minutes, day and night. Rounds do not wait for returns. (goreda's correction, 2026-12-11 00:02: the round was 30 minutes and the answer service time is also 30 minutes, which left zero slack; a request arriving a minute after a round would have had its answer due at the 29th minute. The round is 15 minutes so the 30-minute answer time has real slack. The answer service time itself does not change.)
@@ -2241,3 +2250,51 @@ or the card says so. An arm that can only move a case name is written `text` in 
 card, and the acceptance sentence says which arm is evidence of what. It is not presented as behaviour evidence, and the
 runtime payload witness is the lab's own run with its toolchain named. The same shape applies to any check that reads text
 where the card claims a value.
+
+## 171. A card that adds a public case arrives with a caller scan, and the desk runs it again (main, 2026-12-21)
+
+A new public enum case is a source break waiting to happen: every exhaustive `switch` over that enum stops compiling,
+and every `switch` with a `default` silently absorbs the new case and does the wrong thing without a word. A lab that
+says "I did not see the callers" has said something true and useless; seeing the callers is the desk's job, and it is
+the one part of such a card the lab cannot do.
+
+So the acceptance turn for any card that adds a public case or a public enum carries a scan, written into the receipt:
+
+1. the number of `switch` statements over that enum, and of those how many have a `default` arm and how many are
+   exhaustive - with file:line for each;
+2. every other use of the type outside its own file, with file:line, and whether an added case breaks it (`==` on an
+   `Equatable` does not; a `switch` does);
+3. the scope of the scan, named: which tree, how many files, and which tree is **not** in the bridge.
+
+An exhaustive switch in the scanned tree makes the acceptance conditional: the card does not close until those switches
+are updated in the product tree, and the receipt names them. No exhaustive switch makes it unconditional, and the
+receipt says so rather than leaving the reader to assume the question was asked.
+
+1318 (`impossibleHeadroom`) is the worked example: 0 switches, 0 `default`, 0 exhaustive, 2 `==` comparisons at
+`hdr-presenter-tests/main.swift:93` and `:101`, the card's snapshot holding only the package (539 files) and the app side
+scanned from the 97-file app snapshot the bridge holds - with the live app tree named as not present rather than
+counted as clean.
+
+## 172. A card that changes code nothing calls is accepted as preparation, never as a product change (main, 2026-12-21)
+
+A change is only a product change when something in the product reaches it. The owner said what the alternative costs
+him, in his own words: "orada oylece duran ve kodu kirleten gurultu oldular" - EN: "they just stood there and polluted
+the code". Accepted cards that land on unreachable code are exactly that noise, and saying "landed" about one of them
+manufactures it.
+
+So:
+
+1. **Before a card is cut**, ask who calls the code today. If the answer is "nobody", the card is preparation, and the
+   card says so in its own first lines rather than in a footnote.
+2. **At acceptance**, a card whose target has zero call sites is recorded as `preparation`, not `product change`. The
+   desk may accept its bytes and its arms - they are real work and they will be needed - but the acceptance sentence
+   does not say the product changed.
+3. **When the desk chooses between two cards**, it chooses the reachable one. An unreachable card waits for its caller;
+   a reachable one moves the product today.
+4. **The card is not withdrawn.** It stays until a caller appears, and its checks are already in the engine on the day
+   it wakes. Nothing is re-cut for this; only its label is honest.
+
+1304 (`implement-late-handoff-is-a-recorded-violation`) is the worked example: 4 baseline checks, 6 on the patched
+bytes, a text arm and a payload arm all green, and `handedToPresenter(` has **0** call sites in the card's 539-file
+snapshot and no mention at all in the 97-file app tree. Accepted as preparation. It becomes a product change the day
+the presenter path calls the hand-off.
