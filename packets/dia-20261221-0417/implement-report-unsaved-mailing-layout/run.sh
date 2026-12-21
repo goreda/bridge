@@ -19,6 +19,12 @@ while IFS="$(printf '\t')" read -r arm expect; do
     fi
 done < files/arms.tsv
 rm -f "$tmp"
+echo "== patched-file check (the card's fifth criterion): python3 files/check-patched.py <dir with admin-mailing.js>"
+python3 files/check-patched.py files/fixture/fixed > "$tmp" 2>&1; prc=$?
+if grep -q '^PATCHED OK' "$tmp"; then echo "PATCHED fixed arm OK"; else echo "PATCHED fixed arm did not pass:"; cat "$tmp"; rc=1; fi
+python3 files/check-patched.py files/fixture/broken > "$tmp" 2>&1
+if grep -q '^CHECK no-or-between-the-two-reasons FAIL ' "$tmp"; then echo "PATCHED broken arm RED on its own diagnosis (no-or-between-the-two-reasons)"; else echo "PATCHED broken arm did not show its own diagnosis - any other failure is not this arm's evidence"; rc=1; fi
+rm -f "$tmp"
 echo "RECEIPT implement-report-unsaved-mailing-layout checks=$checks fail=$fails"
 [ "$rc" -eq 0 ] && [ "$fails" -eq 0 ] && exit 0
 exit 1
