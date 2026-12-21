@@ -1,0 +1,4 @@
+arm	expected_check
+arm1	a-failed-read-answers-empty
+arm2	the-write-replaces-the-whole-map
+arm3	a-failed-write-is-swallowed
