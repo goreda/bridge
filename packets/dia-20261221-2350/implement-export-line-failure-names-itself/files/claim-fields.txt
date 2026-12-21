@@ -1,0 +1,5 @@
+# Rule 177: the fields this card's claim names, and the literal text files/check.py reads for each.
+lastExportLineFailed
+lastExportTruncated
+stoppedOnLineFailure
+ExportLineOutcome

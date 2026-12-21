@@ -1,0 +1,5 @@
+source	shipped_file	lines	bytes	sha256	what
+gorav d323efd5 Sources/GorAVPlaybackCore/TimingLedger.swift	files/slices/TimingLedger.swift	1-780	38385	cfbcffdee47c245f98d0a6f203004df08c494bdf0ad17000bf562cecfaa77b16	the file the carried snapshot holds, read from the tree and carried unchanged
+desk reference candidate over that file, no product tree	files/candidate/TimingLedger.swift	1-804	39681	2c35e7b0fe0bb5edbbe8376b1f334341bebe92857febd69aad266f9fb703a426	the desk's candidate; not the lab's
+fixture, candidate without the line-failure receipt	files/fixture/arm1/TimingLedger.swift	1-802	39493	e1dffa63d509529536cce2691ac05f042d6e8f1f9ec778b0a5ebba6269acf90a	the receipt is a truncation again
+fixture, candidate with the marker reservation dropped	files/fixture/arm2/TimingLedger.swift	1-804	39656	c24f62de9f0779b79f6b09663eabde1443a087772d92a2b6ea1b2956fb52aa23	the marker stops being reserved, so the export can exceed maxBytes
