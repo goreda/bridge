@@ -11,6 +11,9 @@ Revision 5, 2026-12-21 10:35: rule 168 added, the pin-digest rule the 0833 packe
 computed on the file the lab will read and says which file that is. Placed from the desk's addition sheet, numbered 168
 after 167; nothing else was renumbered.
 
+Revision 6, 2026-12-21 11:10: rule 169 added, the attribution rule the two 1048 returns rows earned - a returns row
+names the seat that measured and carries its receipt or zip digest plus the tool version, never a bare "desk".
+
 ## 1. Clock and trigger
 
 - A desk round every 15 minutes, day and night. Rounds do not wait for returns. (goreda's correction, 2026-12-11 00:02: the round was 30 minutes and the answer service time is also 30 minutes, which left zero slack; a request arriving a minute after a round would have had its answer due at the 29th minute. The round is 15 minutes so the 30-minute answer time has real slack. The answer service time itself does not change.)
@@ -2201,3 +2204,19 @@ Two things follow, and the second is the one that matters:
 The desk's own 0833 receipt had the difference in hand and read it as harmless ("LF explains 7232 vs 7231"). It was
 not harmless: the pin existed to prove byte identity between the packet and the product, and a slice digest cannot
 do that. A difference explained away is still a difference.
+
+## 169. A returns row names the seat that measured, never a bare "desk" (main, 2026-12-21)
+
+"Masа" is not an identity. Two 1048 rows said "the desk ran it on its own bytes", with zip digests, a
+`--unidiff-zero` apply and `run.sh` output - and the desk that reads those rows could not find the zips, had not run
+them, and could not tell a real measurement from an invented one. The run was real: the lab card-flow seat did it.
+The word was the defect, not the work.
+
+So a row says which seat measured: the intake desk, the lab card-flow seat, croupier, or whoever held the bytes, and
+it carries that seat's receipt name or the zip digest plus the tool version. A row whose measurement has no seat and
+no receipt is not a record, it is a claim, and the next reader cannot tell the difference without re-running it.
+
+The same rows now carry a second sentence: the intake desk ran both packets independently (logo 5 CHECK fail=0,
+entropy 4 CHECK fail=0, fixed fixture green and broken fixture red on its own diagnosis, node v22.24.0) - two seats,
+two runs, same numbers. That is what a row looks like when the attribution is right: the reader can see there were two
+measurements, not one measurement described twice.
