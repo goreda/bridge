@@ -103,10 +103,11 @@ export function loadLibrary() {
         readHomeLogo(null),
     ]).then(([value, live]) => setLibrary({ ...value, homeLogo: live ?? value.homeLogo }))
         .catch((error) => {
-            loadFailure = { reason: 'phrase-library-unavailable', at: null };
+            loadFailure = { reason: 'phrase-library-unavailable' };
+            loading = null;
             for (const cb of listeners) cb(library);
             return library;
-        }).finally(() => { loading = null; });
+        });
     return loading;
 }
 /* a phrase belongs to the middots logo ('main'), the middots admin logo ('admin'), or both (the older phrases) */

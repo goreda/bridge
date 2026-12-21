@@ -45,6 +45,10 @@ success with phrases; a success that is empty; a success that carries a live log
 
 The report states, per behaviour, the case count that measured it.
 
+The memo is cleared in the catch and only there: a failed attempt must not pin the promise, and a successful load must still answer
+from it. A `finally` that clears it on both paths breaks behaviour 6, which is why the fixture shipped with the first cut of this card was
+wrong and is now the red arm.
+
 ## How the three layers are separated
 
 A source fact is the table above. The lab's own run is the eight-case witness in its own box with node, a stubbed `fetch` and a

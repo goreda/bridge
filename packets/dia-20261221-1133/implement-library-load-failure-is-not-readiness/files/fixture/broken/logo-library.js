@@ -82,9 +82,10 @@ const cachedHomeLogo = (() => {
     } catch { return null; }
 })();
 let library = { version: 1, phrases: [], homeLogo: cachedHomeLogo ?? 'main' }, loading;
+let loadFailure = null;
+export const libraryLoadState = () => (loadFailure ? 'failed' : (ready ? 'ready' : 'pending'));
 let ready = cachedHomeLogo !== null;
 export const libraryReady = () => ready;
-export const loadFailure = null;
 const listeners = new Set();
 export const getLibrary = () => library;
 export function setLibrary(value) {
@@ -101,11 +102,11 @@ export function loadLibrary() {
             .then((r) => { if (!r.ok) throw new Error('phrase library did not load'); return r.json(); }),
         readHomeLogo(null),
     ]).then(([value, live]) => setLibrary({ ...value, homeLogo: live ?? value.homeLogo }))
-        .catch(() => {
-            ready = true;
+        .catch((error) => {
+            loadFailure = { reason: 'phrase-library-unavailable', at: null };
             for (const cb of listeners) cb(library);
             return library;
-        });
+        }).finally(() => { loading = null; });
     return loading;
 }
 /* a phrase belongs to the middots logo ('main'), the middots admin logo ('admin'), or both (the older phrases) */

@@ -25,11 +25,11 @@ if mode == "baseline":
     say("no-state-is-named", "loadFailure" not in t and "libraryLoadState" not in t,
         "no symbol in the file names a failed load")
 else:
-    say("failure-is-named", "loadFailure" in t or "libraryLoadState" in t,
-        "the candidate names the failed load")
     start = next((i for i, l in enumerate(lines) if "export function loadLibrary" in l), -1)
     ci = next((i for i, l in enumerate(lines[start:], start) if ".catch(" in l), -1) if start >= 0 else -1
-    block = "\n".join(lines[ci:ci+6]) if ci >= 0 else ""
+    block = "\n".join(lines[ci:ci+8]) if ci >= 0 else ""
+    say("failure-is-named", "loadFailure" in t or "libraryLoadState" in t,
+        "the candidate names the failed load")
     say("failure-is-not-readiness", "ready = true;" not in block,
         "the catch block no longer declares the library ready")
     say("library-is-not-replaced-on-failure", "return library;" in t,
@@ -38,6 +38,8 @@ else:
         "subscribers are notified with the failure state")
     say("retry-is-possible", "loading = null" in t or "loading = undefined" in t,
         "the failed promise is cleared so a later load can try again")
+    say("success-keeps-the-memo", "finally" not in t and ("loading = null" in block or "loading = undefined" in block),
+        "only the failed attempt is cleared, inside the catch; a successful load still answers from the memo (no finally)")
     say("empty-success-still-ready", "ready = true" in t,
         "a successful load still marks the library ready")
 
