@@ -37,9 +37,17 @@ import time as _time
 _START = _time.time()
 
 
-def run(cmd, cwd=None):
-    p = subprocess.run(cmd, cwd=cwd, stdout=subprocess.PIPE,
-                       stderr=subprocess.STDOUT, text=True)
+def run(cmd, cwd=None, timeout=None):
+    """Run one compiler invocation. A command that does not finish is a result, not a wait:
+    it returns 124 and the caller records it against the file it was compiling."""
+    try:
+        p = subprocess.run(cmd, cwd=cwd, stdout=subprocess.PIPE,
+                           stderr=subprocess.STDOUT, text=True, timeout=timeout)
+    except subprocess.TimeoutExpired as exc:
+        out = exc.stdout or ""
+        if isinstance(out, bytes):
+            out = out.decode("utf-8", "replace")
+        return 124, out
     return p.returncode, p.stdout
 
 
@@ -144,6 +152,7 @@ class Rig:
         self.stub_unbuilt = []
         self._ffinc = None
         self.system_maps = []
+        self.timeouts = []
 
     # ---- manifest ---------------------------------------------------------
     def read_manifest(self):
@@ -569,8 +578,12 @@ class Rig:
             for f in t.sources:
                 cmd = [str(self.swiftc), "-typecheck", "-suppress-warnings", "-swift-version", "5"] \
                     + self.include_flags() + [str(self.root / f)]
-                rc, log = run(cmd)
+                rc, log = run(cmd, timeout=self.args.compile_timeout)
                 diags += parse_diags(log)
+                if rc == 124:
+                    self.timeouts.append(self.norm(f))
+                    diags.append(Diag(f, 0, 0, "error",
+                                      "compile timed out after %ds" % self.args.compile_timeout))
                 bad = bad or rc != 0
             self.save(t, diags, "error" if bad else "ok")
             return key, diags, "error" if bad else "ok"
@@ -580,8 +593,12 @@ class Rig:
             for f in t.sources:
                 cmd = [str(self.swiftc), "-typecheck", "-suppress-warnings", "-swift-version", "5"] \
                     + self.include_flags() + [str(self.root / f)]
-                rc, log = run(cmd)
+                rc, log = run(cmd, timeout=self.args.compile_timeout)
                 diags += parse_diags(log)
+                if rc == 124:
+                    self.timeouts.append(self.norm(f))
+                    diags.append(Diag(f, 0, 0, "error",
+                                      "compile timed out after %ds" % self.args.compile_timeout))
                 bad = bad or rc != 0
             self.save(t, diags, "error" if bad else "ok")
             return key, diags, "error" if bad else "ok"
@@ -603,8 +620,12 @@ class Rig:
                "-module-name", t.name, "-emit-module-path", str(out)] + self.include_flags() \
             + (["-package-name", t.package_name] if t.package_name else []) \
             + [str(self.root / f) for f in t.sources]
-        rc, log = run(cmd)
+        rc, log = run(cmd, timeout=self.args.compile_timeout)
         diags = parse_diags(log)
+        if rc == 124:
+            self.timeouts.append("target:%s" % t.name)
+            diags.append(Diag(str(self.root / t.sources[0]), 0, 0, "error",
+                              "compile timed out after %ds" % self.args.compile_timeout))
         self.save(t, diags, "ok" if rc == 0 else "error")
         return key, diags, "ok" if rc == 0 else "error"
 
@@ -679,6 +700,8 @@ class Rig:
         return ok
 
     def report(self):
+        for f in self.timeouts:
+            print("swift-check: typecheck-timeout %s" % f)
         mn = self.manifest_set
         files = absent = missing = errors = 0
         gap_classes = Counter()
@@ -830,6 +853,8 @@ def main():
                     help="one line per manifest file: its own errors, stub gaps, platform and objc counts")
     ap.add_argument("--no-selfcheck", action="store_true",
                     help="skip the scratch-tree red check (the driver's own recursion guard)")
+    ap.add_argument("--compile-timeout", type=int, default=120,
+                    help="seconds one compiler invocation may take before it is a named timeout")
     ap.add_argument("--clean", action="store_true")
     args = ap.parse_args()
     rig = Rig(args)
