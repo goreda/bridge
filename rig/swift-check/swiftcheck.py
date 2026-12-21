@@ -552,12 +552,19 @@ class Rig:
             data = json.loads(self.cache_path(t).read_text())
         except Exception:
             return None
+        for f, syms in data.get("shims") or []:
+            self.shimmed.append((f, syms))
         return [Diag(*d) for d in data["diags"]], data["status"]
 
     def save(self, t, diags, status, key=None):
+        # The shims a result was produced with are part of the result: a cached run that forgets them
+        # reports shimmed-files=0 while measuring the module, which reads as if nothing was left out.
+        want = {self.norm(x) for x in t.sources}
+        shims = [[f, syms] for f, syms in self.shimmed if self.norm(f) in want]
         self.cache_path(t).write_text(json.dumps(
             {"status": status, "sources": t.sources,
              "key": key if key is not None else self.stamp_key(t),
+             "shims": shims,
              "diags": [[d.file, d.line, d.col, d.kind, d.text] for d in diags]}))
 
     def needed(self):
@@ -641,6 +648,7 @@ class Rig:
             + [str(self.root / f) for f in t.sources]
         rc, log = run(cmd, timeout=self.args.compile_timeout)
         diags = parse_diags(log)
+        shim_attempted = False
         if rc != 0:
             # A macOS-versus-Linux difference in one file must not hide the whole module. When the only
             # diagnostics are platform differences, rebuild without those files: the rest of the module
@@ -666,6 +674,7 @@ class Rig:
                                   + text + "\n")
                     shims.append((f, re.findall(r"(?:struct|class|enum|protocol)\s+([A-Za-z_]\w*)", text), sp))
                 rounds = 0
+                shim_attempted = bool(shims)
                 while shims and rounds < 4:
                     rounds += 1
                     cmd3 = [str(self.swiftc), "-emit-module", "-suppress-warnings"] \
@@ -720,7 +729,11 @@ class Rig:
             self.timeouts.append("target:%s" % t.name)
             diags.append(Diag(str(self.root / t.sources[0]), 0, 0, "error",
                               "compile timed out after %ds" % self.args.compile_timeout))
-        self.save(t, diags, "ok" if rc == 0 else "error")
+        # A failed shim attempt is not cached: the shim is part of how the result was produced, so the
+        # same tree can yield a different answer once the shim logic changes. Caching "error" here made
+        # the next run skip the retry and read the old answer.
+        if not (shim_attempted and rc != 0):
+            self.save(t, diags, "ok" if rc == 0 else "error")
         return key, diags, "ok" if rc == 0 else "error"
 
     def build_all(self):

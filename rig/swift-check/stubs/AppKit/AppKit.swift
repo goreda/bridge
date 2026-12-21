@@ -341,6 +341,9 @@ public struct NSDeviceDescriptionKey: Hashable, RawRepresentable {
 // MARK: - Window
 // Established by: window creation and ordering in Sources/gor/App and Sources/gor/UI.
 
+// AppKit's window API is main-actor isolated on macOS (the SDK annotates it @MainActor); without the
+// annotation a closure that touches the window reads as a nonisolated context here.
+@MainActor
 open class NSWindow: NSResponder {
     public init(contentRect: NSRect, styleMask style: StyleMask, backing backingStoreType: BackingStoreType,
                 defer flag: Bool) { super.init() }
@@ -364,7 +367,7 @@ open class NSWindow: NSResponder {
     open var isKeyWindow: Bool { false }
     open var isMainWindow: Bool { false }
     open var backgroundColor: NSColor = .white
-    open var isOpaque: Bool { true }
+    open var isOpaque: Bool = true
     open var hasShadow: Bool = true
     open var level: Level = .normal
     open var collectionBehavior: CollectionBehavior = []
@@ -386,6 +389,16 @@ open class NSWindow: NSResponder {
     open func makeKey() {}
     open func close() {}
     open func setFrame(_ frameRect: NSRect, display flag: Bool) {}
+    // Established by: Apple's AppKit documentation, NSWindow.setFrame(_:display:animate:) and
+    // setFrameOrigin(_:). No frame is moved here.
+    open func setFrame(_ frameRect: NSRect, display flag: Bool, animate animateFlag: Bool) {}
+    open func setFrameOrigin(_ point: NSPoint) {}
+    // Established by: Apple's AppKit documentation, NSWindow.didEnterFullScreenNotification and
+    // NSWindow.didExitFullScreenNotification, both NSNotification.Name class properties.
+    open class var didEnterFullScreenNotification: NSNotification.Name {
+        NSNotification.Name("NSWindowDidEnterFullScreenNotification") }
+    open class var didExitFullScreenNotification: NSNotification.Name {
+        NSNotification.Name("NSWindowDidExitFullScreenNotification") }
     open func setContentSize(_ size: NSSize) {}
     open func contentRect(forFrameRect frameRect: NSRect) -> NSRect { frameRect }
     open func frameRect(forContentRect contentRect: NSRect) -> NSRect { contentRect }
@@ -735,7 +748,10 @@ open class NSAlert: NSObject {
     open var alertStyle: Style = .informational
     open func addButton(withTitle title: String) -> NSButton { NSButton(frame: .zero) }
     open func runModal() -> ModalResponse { .alertFirstButtonReturn }
-    open var window: NSWindow { NSWindow(contentRect: .zero, styleMask: [], backing: .buffered, defer: false) }
+    // The window property reads a main-actor-isolated type, so the accessor is isolated too, as it is
+    // in the SDK.
+    @MainActor open var window: NSWindow {
+        NSWindow(contentRect: .zero, styleMask: [], backing: .buffered, defer: false) }
 
     public enum Style: UInt { case warning = 0, informational = 1, critical = 2 }
     public struct ModalResponse: RawRepresentable, Hashable {

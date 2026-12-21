@@ -57,7 +57,26 @@ public let kCVPixelBufferIOSurfacePropertiesKey: CFString =
 public struct CVPixelBufferLockFlags: OptionSet {
     public let rawValue: UInt64
     public init(rawValue: UInt64) { self.rawValue = rawValue }
+    // Established by: Apple's CoreVideo documentation, CVPixelBufferLockFlags.readOnly.
+    // kCVPixelBufferLock_ReadOnly is 1 in CVPixelBuffer.h.
+    public static let readOnly = CVPixelBufferLockFlags(rawValue: 1)
 }
 
 public func CVPixelBufferLockBaseAddress(_ pixelBuffer: CVPixelBuffer,
                                          _ lockFlags: CVPixelBufferLockFlags) -> CVReturn { -1 }
+
+// Established by: Apple's CoreVideo documentation - the plane accessors take (CVPixelBuffer, Int) and
+// return the plane's address, bytes per row and height; UnlockBaseAddress takes the lock flags and
+// returns CVReturn. No memory is addressed here.
+public func CVPixelBufferGetBaseAddressOfPlane(_ pixelBuffer: CVPixelBuffer,
+                                               _ planeIndex: Int) -> UnsafeMutableRawPointer? { nil }
+public func CVPixelBufferGetBytesPerRowOfPlane(_ pixelBuffer: CVPixelBuffer, _ planeIndex: Int) -> Int { 0 }
+public func CVPixelBufferGetHeightOfPlane(_ pixelBuffer: CVPixelBuffer, _ planeIndex: Int) -> Int { 0 }
+public func CVPixelBufferUnlockBaseAddress(_ pixelBuffer: CVPixelBuffer,
+                                           _ unlockFlags: CVPixelBufferLockFlags) -> CVReturn { -1 }
+
+// Established by: Apple's CoreVideo documentation - CVPixelBufferIsPlanar(_:) -> Bool,
+// CVPixelBufferGetPlaneCount(_:) -> Int, CVPixelBufferGetWidthOfPlane(_:_:) -> Int.
+public func CVPixelBufferIsPlanar(_ pixelBuffer: CVPixelBuffer) -> Bool { false }
+public func CVPixelBufferGetPlaneCount(_ pixelBuffer: CVPixelBuffer) -> Int { 0 }
+public func CVPixelBufferGetWidthOfPlane(_ pixelBuffer: CVPixelBuffer, _ planeIndex: Int) -> Int { 0 }
