@@ -33,13 +33,6 @@ public final class DecodedFrameLeaseBridge: @unchecked Sendable {
     /// Counts and identities at close. hookDeliveredTotal counts every store
     /// hook fire (overflow + fence + close + explicit release); deferred
     /// handles' hooks fire later, at their last unpin.
-    /// How the bounded drain ended. The counts on the report describe this same instant.
-    public enum CloseExit: Equatable, Sendable {
-        case drained
-        case deadline
-        case cancelled
-    }
-
     public struct CloseReport: Equatable, Sendable {
         public var retainedTotal = 0
         public var hookDeliveredTotal = 0
@@ -49,8 +42,11 @@ public final class DecodedFrameLeaseBridge: @unchecked Sendable {
         public var deferredPinnedHandles: [UInt64] = []
         /// Async decoder releases still in flight when the bounded drain ended.
         public var undrainedDecoderReleases = 0
-        /// How the drain ended; the counts above are the ones this decision saw.
-        public var exit: CloseExit = .drained
+        /// True when the bounded drain stopped because the calling task was
+        /// cancelled, not because the budget ran out. The two are different
+        /// facts about the same close: a budget that expired says the decoder
+        /// is slow, a cancellation says the caller stopped waiting.
+        public var drainEndedByCancellation = false
         public init() {}
     }
 
@@ -96,7 +92,7 @@ public final class DecodedFrameLeaseBridge: @unchecked Sendable {
         report.hookDeliveredTotal = store.counters.hookDelivered
         report.unretainedReleasedTotal = unretainedReleasedTotal
         report.deferredPinnedHandles = unhookedHandles.sorted()
-        report.exit = cancelled ? .cancelled : (inFlight == 0 ? .drained : .deadline)
+        report.drainEndedByCancellation = cancelled
         latchedReport = report
         return report
     }
@@ -277,15 +273,26 @@ public final class DecodedFrameLeaseBridge: @unchecked Sendable {
         store.close()
 
         let deadline = DispatchTime.now().uptimeNanoseconds &+ drainBudgetNanoseconds
+        var drainCancelled = false
         while true {
             let pastDeadline = DispatchTime.now().uptimeNanoseconds >= deadline
-            let cancelled = Task.isCancelled
-            if let report = decideAndLatchExitLocked(cancelled: cancelled, pastDeadline: pastDeadline) {
+            if let report = decideAndLatchExitLocked(cancelled: drainCancelled, pastDeadline: pastDeadline) {
                 var late = report
                 sampleCountsLocked(&late)
                 return late
             }
-            try? await Task.sleep(nanoseconds: 1_000_000)
+            // Task.sleep is the drain's ONLY yield point, and it throws at
+            // once on a cancelled task. Swallowing that with `try?` did not
+            // merely ignore the cancellation: with nothing left to suspend
+            // on, the loop re-ran at CPU speed until the deadline, taking the
+            // lock each pass and competing with the very releases it waits
+            // for. A cancelled caller stops waiting here instead, and the
+            // report says so rather than looking like an expired budget.
+            do { try await Task.sleep(nanoseconds: 1_000_000) }
+            catch {
+                drainCancelled = true
+                return decideAndLatchExitLocked(cancelled: true, pastDeadline: false) ?? CloseReport()
+            }
         }
     }
 

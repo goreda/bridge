@@ -1,7 +1,4 @@
 # Rule 177: the fields this card's claim names, and the literal files/check.py reads for each.
-exit
-CloseExit
 undrainedDecoderReleases
+inFlight
 latchedReport
-Task.isCancelled
-cancelled

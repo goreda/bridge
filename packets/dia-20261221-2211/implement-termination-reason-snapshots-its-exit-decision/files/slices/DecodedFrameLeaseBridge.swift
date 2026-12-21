@@ -42,6 +42,11 @@ public final class DecodedFrameLeaseBridge: @unchecked Sendable {
         public var deferredPinnedHandles: [UInt64] = []
         /// Async decoder releases still in flight when the bounded drain ended.
         public var undrainedDecoderReleases = 0
+        /// True when the bounded drain stopped because the calling task was
+        /// cancelled, not because the budget ran out. The two are different
+        /// facts about the same close: a budget that expired says the decoder
+        /// is slow, a cancellation says the caller stopped waiting.
+        public var drainEndedByCancellation = false
         public init() {}
     }
 
@@ -77,7 +82,7 @@ public final class DecodedFrameLeaseBridge: @unchecked Sendable {
     private func noteDecoderReleaseCompleted() {
         lock.lock(); inFlightDecoderReleases -= 1; lock.unlock()
     }
-    private func assembleAndLatchReport() -> CloseReport {
+    private func assembleAndLatchReport(drainCancelled: Bool = false) -> CloseReport {
         lock.lock(); defer { lock.unlock() }
         var report = CloseReport()
         report.retainedTotal = retainedTotal
@@ -85,6 +90,7 @@ public final class DecodedFrameLeaseBridge: @unchecked Sendable {
         report.unretainedReleasedTotal = unretainedReleasedTotal
         report.deferredPinnedHandles = unhookedHandles.sorted()
         report.undrainedDecoderReleases = inFlightDecoderReleases
+        report.drainEndedByCancellation = drainCancelled
         latchedReport = report
         return report
     }
@@ -261,13 +267,22 @@ public final class DecodedFrameLeaseBridge: @unchecked Sendable {
         store.close()
 
         let deadline = DispatchTime.now().uptimeNanoseconds &+ drainBudgetNanoseconds
+        var drainCancelled = false
         while true {
             let inFlight = inFlightDecoderReleasesLocked()
             if inFlight == 0 || DispatchTime.now().uptimeNanoseconds >= deadline { break }
-            try? await Task.sleep(nanoseconds: 1_000_000)
+            // Task.sleep is the drain's ONLY yield point, and it throws at
+            // once on a cancelled task. Swallowing that with `try?` did not
+            // merely ignore the cancellation: with nothing left to suspend
+            // on, the loop re-ran at CPU speed until the deadline, taking the
+            // lock each pass and competing with the very releases it waits
+            // for. A cancelled caller stops waiting here instead, and the
+            // report says so rather than looking like an expired budget.
+            do { try await Task.sleep(nanoseconds: 1_000_000) }
+            catch { drainCancelled = true; break }
         }
 
-        return assembleAndLatchReport()
+        return assembleAndLatchReport(drainCancelled: drainCancelled)
     }
 
     /// Immediate decoder release for a frame the bridge never retained.
