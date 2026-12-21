@@ -1,0 +1,3 @@
+arm	expected_check
+arm1	one-report-on-overlapping-first-closes
+arm2	counts-sampled-in-the-exit-decision
