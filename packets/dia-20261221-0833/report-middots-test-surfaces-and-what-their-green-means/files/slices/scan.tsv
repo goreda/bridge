@@ -1,0 +1,11 @@
+path	lines	bytes	sha256	asserts	last_line
+known-red.mjs	126	7835	821d98b52a0a50e4d5550d77a784720d073c6d79e83411b9b51a49f7f9ff60a7	0	console.log(`${summary.red} red; ${summary.tests} tests and nested sub
+surfaces.tsv	28	2776	642182e46c06213b5a3b92f1c896e5d2cd8a4b01a48fa2a5ce1e55c8883bf58f	0	t_publish-rules.mjs 9 478 874d85ad4dd4df876268559d65c8e8403c540fdc13e2
+tests/layout-profile-169.test.mjs	105	7215	660edbeed9bd5bb05a6660be68243fc14f6efb9bb3e5ded089a9e6fa4e68a8f9	52	console.log('layout-profile-169: all assertions PASS');
+tests/logo-library-random.test.mjs	24	1597	39dbcacc46b0d22520294b12a652163e4122536c592f3b4a439a9b52a36b3b64	12	});
+tests/random-routing.test.mjs	63	3425	08908146d92061d1be6abc0045019997deaa0ff00e1b15dbb11cb342d7176a3d	27	});
+tests/random.test.mjs	116	7232	15cdb6e184d3449f57ed325f23279a5fa1efb4b0e8a90528e23d893f7525e977	49	});
+tests/share-presentation-169.test.mjs	19	1317	0741ce11544636f3d5c01ee9904b1737c4a995ffd1b15da9362db841f1e81898	10	console.log('share-presentation-169: all assertions PASS');
+tests/ui-presets-devices.test.mjs	31	2175	54914b60554ca2674b4e22371a4905e8e5a5b25072f7afdb5d037612e06cd2cc	16	console.log('ui-presets-devices: v1->v2 seed-both-lanes migration, lan
+tests/unsent-restore.test.mjs	42	2586	3dd922626187a98c890b2b2273da6d5101365c695eab8f6ce1ea28c7b0a39da3	21	console.log('unsent-restore: custody list/read/drop PASS (keep round-t
+tests/unsent-snapshot-shapes.test.mjs	33	2142	dce16040fed54b8329f11fd56eaa06db83875c2fe36261edab3d4ba3f37d72eb	15	console.log('unsent-snapshot-shapes: enveloped + legacy + inert shapes

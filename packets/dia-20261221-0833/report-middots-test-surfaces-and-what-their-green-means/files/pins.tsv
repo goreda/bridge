@@ -1,0 +1,13 @@
+source	shipped_file	lines	bytes	sha256	what
+goreda/middots@a9bb2dfc known-red.mjs (read 08:33 +0300)	files/slices/known-red.mjs	1-126	7835	821d98b52a0a50e4d5550d77a784720d073c6d79e83411b9b51a49f7f9ff60a7	the one runner
+goreda/middots@a9bb2dfc surfaces.tsv (read 08:33 +0300)	files/slices/surfaces.tsv	1-28	2776	642182e46c06213b5a3b92f1c896e5d2cd8a4b01a48fa2a5ce1e55c8883bf58f	the 27 tool files, digest and runner mention
+goreda/middots@a9bb2dfc tests/layout-profile-169.test.mjs (read 08:33 +0300)	files/slices/tests/layout-profile-169.test.mjs	1-105	7215	660edbeed9bd5bb05a6660be68243fc14f6efb9bb3e5ded089a9e6fa4e68a8f9	the root test files no runner names
+goreda/middots@a9bb2dfc tests/logo-library-random.test.mjs (read 08:33 +0300)	files/slices/tests/logo-library-random.test.mjs	1-24	1597	39dbcacc46b0d22520294b12a652163e4122536c592f3b4a439a9b52a36b3b64	the root test files no runner names
+goreda/middots@a9bb2dfc tests/random-routing.test.mjs (read 08:33 +0300)	files/slices/tests/random-routing.test.mjs	1-63	3425	08908146d92061d1be6abc0045019997deaa0ff00e1b15dbb11cb342d7176a3d	the root test files no runner names
+goreda/middots@a9bb2dfc tests/random.test.mjs (read 08:33 +0300)	files/slices/tests/random.test.mjs	1-116	7232	15cdb6e184d3449f57ed325f23279a5fa1efb4b0e8a90528e23d893f7525e977	the root test files no runner names
+goreda/middots@a9bb2dfc tests/share-presentation-169.test.mjs (read 08:33 +0300)	files/slices/tests/share-presentation-169.test.mjs	1-19	1317	0741ce11544636f3d5c01ee9904b1737c4a995ffd1b15da9362db841f1e81898	the root test files no runner names
+goreda/middots@a9bb2dfc tests/ui-presets-devices.test.mjs (read 08:33 +0300)	files/slices/tests/ui-presets-devices.test.mjs	1-31	2175	54914b60554ca2674b4e22371a4905e8e5a5b25072f7afdb5d037612e06cd2cc	the root test files no runner names
+goreda/middots@a9bb2dfc tests/unsent-restore.test.mjs (read 08:33 +0300)	files/slices/tests/unsent-restore.test.mjs	1-42	2586	3dd922626187a98c890b2b2273da6d5101365c695eab8f6ce1ea28c7b0a39da3	the root test files no runner names
+goreda/middots@a9bb2dfc tests/unsent-snapshot-shapes.test.mjs (read 08:33 +0300)	files/slices/tests/unsent-snapshot-shapes.test.mjs	1-33	2142	dce16040fed54b8329f11fd56eaa06db83875c2fe36261edab3d4ba3f37d72eb	the root test files no runner names
+scan of the shipped range	files/arms.tsv	-	134	36db6d2b8b7aa9a07757f0d78c12124c2ee496b4f1fc454d8dfc4d19535596f2	the arms and the scan
+scan of the shipped range	files/slices/scan.tsv	-	1574	84baf30a6695eb1b20f6189644e844fa06fdce810265173598648e1c5a061cc2	the arms and the scan
