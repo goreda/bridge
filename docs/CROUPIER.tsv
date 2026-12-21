@@ -13982,3 +13982,45 @@ packets/dia-20261221-0617/implement-hls-vod-refusal-witness/files/slices/LabHLSP
 packets/dia-20261221-0617/implement-hls-vod-refusal-witness/files/slices/first_line.txt	goreda/bridge@0005c48eb	implement-hls-vod-refusal-witness	2026-12-21T06:19:59+03:00		2026-12-21T06:23:05+03:00		
 packets/dia-20261221-0617/implement-hls-vod-refusal-witness/files/slices/scan.tsv	goreda/bridge@0005c48eb	implement-hls-vod-refusal-witness	2026-12-21T06:19:59+03:00		2026-12-21T06:23:05+03:00		
 packets/dia-20261221-0617/implement-hls-vod-refusal-witness/run.sh	goreda/bridge@0005c48eb	implement-hls-vod-refusal-witness	2026-12-21T06:19:59+03:00		2026-12-21T06:23:05+03:00		
+packets/dia-20261221-0623/implement-node-source-refusal-witness/MANIFEST.tsv	goreda/bridge@3d8ebe586	implement-node-source-refusal-witness	2026-12-21T06:37:06+03:00				
+packets/dia-20261221-0623/implement-node-source-refusal-witness/SPEC.md	goreda/bridge@3d8ebe586	implement-node-source-refusal-witness	2026-12-21T06:37:06+03:00				
+packets/dia-20261221-0623/implement-node-source-refusal-witness/files/arms.tsv	goreda/bridge@3d8ebe586	implement-node-source-refusal-witness	2026-12-21T06:37:06+03:00				
+packets/dia-20261221-0623/implement-node-source-refusal-witness/files/check.py	goreda/bridge@3d8ebe586	implement-node-source-refusal-witness	2026-12-21T06:37:06+03:00				
+packets/dia-20261221-0623/implement-node-source-refusal-witness/files/control.sh	goreda/bridge@3d8ebe586	implement-node-source-refusal-witness	2026-12-21T06:37:06+03:00				
+packets/dia-20261221-0623/implement-node-source-refusal-witness/files/fixture/arm1/NodeSourcePreparation.swift	goreda/bridge@3d8ebe586	implement-node-source-refusal-witness	2026-12-21T06:37:06+03:00				
+packets/dia-20261221-0623/implement-node-source-refusal-witness/files/fixture/arm1/first_line.txt	goreda/bridge@3d8ebe586	implement-node-source-refusal-witness	2026-12-21T06:37:06+03:00				
+packets/dia-20261221-0623/implement-node-source-refusal-witness/files/fixture/arm1/scan.tsv	goreda/bridge@3d8ebe586	implement-node-source-refusal-witness	2026-12-21T06:37:06+03:00				
+packets/dia-20261221-0623/implement-node-source-refusal-witness/files/fixture/arm2/NodeSourcePreparation.swift	goreda/bridge@3d8ebe586	implement-node-source-refusal-witness	2026-12-21T06:37:06+03:00				
+packets/dia-20261221-0623/implement-node-source-refusal-witness/files/fixture/arm2/first_line.txt	goreda/bridge@3d8ebe586	implement-node-source-refusal-witness	2026-12-21T06:37:06+03:00				
+packets/dia-20261221-0623/implement-node-source-refusal-witness/files/fixture/arm2/scan.tsv	goreda/bridge@3d8ebe586	implement-node-source-refusal-witness	2026-12-21T06:37:06+03:00				
+packets/dia-20261221-0623/implement-node-source-refusal-witness/files/fixture/arm3/NodeSourcePreparation.swift	goreda/bridge@3d8ebe586	implement-node-source-refusal-witness	2026-12-21T06:37:06+03:00				
+packets/dia-20261221-0623/implement-node-source-refusal-witness/files/fixture/arm3/first_line.txt	goreda/bridge@3d8ebe586	implement-node-source-refusal-witness	2026-12-21T06:37:06+03:00				
+packets/dia-20261221-0623/implement-node-source-refusal-witness/files/fixture/arm3/scan.tsv	goreda/bridge@3d8ebe586	implement-node-source-refusal-witness	2026-12-21T06:37:06+03:00				
+packets/dia-20261221-0623/implement-node-source-refusal-witness/files/pins.tsv	goreda/bridge@3d8ebe586	implement-node-source-refusal-witness	2026-12-21T06:37:06+03:00				
+packets/dia-20261221-0623/implement-node-source-refusal-witness/files/slices/NodeSourcePreparation.swift	goreda/bridge@3d8ebe586	implement-node-source-refusal-witness	2026-12-21T06:37:06+03:00				
+packets/dia-20261221-0623/implement-node-source-refusal-witness/files/slices/first_line.txt	goreda/bridge@3d8ebe586	implement-node-source-refusal-witness	2026-12-21T06:37:06+03:00				
+packets/dia-20261221-0623/implement-node-source-refusal-witness/files/slices/scan.tsv	goreda/bridge@3d8ebe586	implement-node-source-refusal-witness	2026-12-21T06:37:06+03:00				
+packets/dia-20261221-0623/implement-node-source-refusal-witness/run.sh	goreda/bridge@3d8ebe586	implement-node-source-refusal-witness	2026-12-21T06:37:06+03:00				
+packets/dia-20261221-0623/implement-hls-vod-refusal-witness/MANIFEST.tsv	goreda/bridge@3d8ebe586	implement-hls-vod-refusal-witness	2026-12-21T06:37:06+03:00				
+packets/dia-20261221-0623/implement-hls-vod-refusal-witness/SPEC.md	goreda/bridge@3d8ebe586	implement-hls-vod-refusal-witness	2026-12-21T06:37:06+03:00				
+packets/dia-20261221-0623/implement-hls-vod-refusal-witness/files/arms.tsv	goreda/bridge@3d8ebe586	implement-hls-vod-refusal-witness	2026-12-21T06:37:06+03:00				
+packets/dia-20261221-0623/implement-hls-vod-refusal-witness/files/check.py	goreda/bridge@3d8ebe586	implement-hls-vod-refusal-witness	2026-12-21T06:37:06+03:00				
+packets/dia-20261221-0623/implement-hls-vod-refusal-witness/files/control.sh	goreda/bridge@3d8ebe586	implement-hls-vod-refusal-witness	2026-12-21T06:37:06+03:00				
+packets/dia-20261221-0623/implement-hls-vod-refusal-witness/files/fixture/arm1/HLSVODSource.swift	goreda/bridge@3d8ebe586	implement-hls-vod-refusal-witness	2026-12-21T06:37:06+03:00				
+packets/dia-20261221-0623/implement-hls-vod-refusal-witness/files/fixture/arm1/LabHLSPlaylist.swift	goreda/bridge@3d8ebe586	implement-hls-vod-refusal-witness	2026-12-21T06:37:06+03:00				
+packets/dia-20261221-0623/implement-hls-vod-refusal-witness/files/fixture/arm1/first_line.txt	goreda/bridge@3d8ebe586	implement-hls-vod-refusal-witness	2026-12-21T06:37:06+03:00				
+packets/dia-20261221-0623/implement-hls-vod-refusal-witness/files/fixture/arm1/scan.tsv	goreda/bridge@3d8ebe586	implement-hls-vod-refusal-witness	2026-12-21T06:37:06+03:00				
+packets/dia-20261221-0623/implement-hls-vod-refusal-witness/files/fixture/arm2/HLSVODSource.swift	goreda/bridge@3d8ebe586	implement-hls-vod-refusal-witness	2026-12-21T06:37:06+03:00				
+packets/dia-20261221-0623/implement-hls-vod-refusal-witness/files/fixture/arm2/LabHLSPlaylist.swift	goreda/bridge@3d8ebe586	implement-hls-vod-refusal-witness	2026-12-21T06:37:06+03:00				
+packets/dia-20261221-0623/implement-hls-vod-refusal-witness/files/fixture/arm2/first_line.txt	goreda/bridge@3d8ebe586	implement-hls-vod-refusal-witness	2026-12-21T06:37:06+03:00				
+packets/dia-20261221-0623/implement-hls-vod-refusal-witness/files/fixture/arm2/scan.tsv	goreda/bridge@3d8ebe586	implement-hls-vod-refusal-witness	2026-12-21T06:37:06+03:00				
+packets/dia-20261221-0623/implement-hls-vod-refusal-witness/files/fixture/arm3/HLSVODSource.swift	goreda/bridge@3d8ebe586	implement-hls-vod-refusal-witness	2026-12-21T06:37:06+03:00				
+packets/dia-20261221-0623/implement-hls-vod-refusal-witness/files/fixture/arm3/LabHLSPlaylist.swift	goreda/bridge@3d8ebe586	implement-hls-vod-refusal-witness	2026-12-21T06:37:06+03:00				
+packets/dia-20261221-0623/implement-hls-vod-refusal-witness/files/fixture/arm3/first_line.txt	goreda/bridge@3d8ebe586	implement-hls-vod-refusal-witness	2026-12-21T06:37:06+03:00				
+packets/dia-20261221-0623/implement-hls-vod-refusal-witness/files/fixture/arm3/scan.tsv	goreda/bridge@3d8ebe586	implement-hls-vod-refusal-witness	2026-12-21T06:37:06+03:00				
+packets/dia-20261221-0623/implement-hls-vod-refusal-witness/files/pins.tsv	goreda/bridge@3d8ebe586	implement-hls-vod-refusal-witness	2026-12-21T06:37:06+03:00				
+packets/dia-20261221-0623/implement-hls-vod-refusal-witness/files/slices/HLSVODSource.swift	goreda/bridge@3d8ebe586	implement-hls-vod-refusal-witness	2026-12-21T06:37:06+03:00				
+packets/dia-20261221-0623/implement-hls-vod-refusal-witness/files/slices/LabHLSPlaylist.swift	goreda/bridge@3d8ebe586	implement-hls-vod-refusal-witness	2026-12-21T06:37:06+03:00				
+packets/dia-20261221-0623/implement-hls-vod-refusal-witness/files/slices/first_line.txt	goreda/bridge@3d8ebe586	implement-hls-vod-refusal-witness	2026-12-21T06:37:06+03:00				
+packets/dia-20261221-0623/implement-hls-vod-refusal-witness/files/slices/scan.tsv	goreda/bridge@3d8ebe586	implement-hls-vod-refusal-witness	2026-12-21T06:37:06+03:00				
+packets/dia-20261221-0623/implement-hls-vod-refusal-witness/run.sh	goreda/bridge@3d8ebe586	implement-hls-vod-refusal-witness	2026-12-21T06:37:06+03:00				
