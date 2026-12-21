@@ -1,0 +1,4 @@
+arm	mode	expect	kind
+fixed	patched	-	green
+keeps-everything	patched	expiry-filters-on-the-completion-clock	text
+stamps-a-literal	patched	each-delta-carries-its-completion	payload

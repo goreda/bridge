@@ -14,6 +14,10 @@ after 167; nothing else was renumbered.
 Revision 6, 2026-12-21 11:10: rule 169 added, the attribution rule the two 1048 returns rows earned - a returns row
 names the seat that measured and carries its receipt or zip digest plus the tool version, never a bare "desk".
 
+Revision 8, 2026-12-21 13:52: rule 173 added, the reader rule the two rejected 1349 cards earned - a fixture that
+reads a private getter, a derived series or the pinned bytes' own self-consistency proves the patch matches the SPEC,
+not that the card's visible result is right. Placed from main's order, numbered 173 after 172; nothing else renumbered.
+
 Revision 7, 2026-12-21 12:15: rule 170 added, the payload rule the accepted 1157 lease card earned - main ran two
 mutants that moved a value instead of a word (`.negativeBytes(handle: handle, bytes: 0)`, `.duplicateHandle(handle: 0)`)
 and both passed the source checker 7/7, so the card's "every refusal carries the handle" claim was measured only by the
@@ -2298,3 +2302,22 @@ So:
 bytes, a text arm and a payload arm all green, and `handedToPresenter(` has **0** call sites in the card's 539-file
 snapshot and no mention at all in the 97-file app tree. Accepted as preparation. It becomes a product change the day
 the presenter path calls the hand-off.
+
+## 173. A card's fixture reads the surface the claim names (main, 2026-12-21)
+
+Two 1349 cards came back for this. The cadence card claimed a window and its fixture read the shape of the filter, not the
+number the line prints. The middots card claimed a distinction between a full store and an unavailable one, and its fixture read a
+private `writeState()` getter that nothing exported and `recoveryStatus()` never published: the only reader the product has still
+said `quota` for both. A green fixture meant "the patch matches the SPEC" in both cases, which is not what either card claimed.
+
+So a fixture reads the surface the card names:
+
+1. the value the line prints, the public reader the product calls, the field the consumer publishes - whatever a person or a
+   caller actually sees;
+2. never a private getter, a derived series, an internal counter, or the pinned bytes agreeing with themselves;
+3. when the desk cannot run the code that produces that surface (a Swift toolchain it does not have, a browser module), the card
+   says so and its acceptance sentence names the surface the lab's run must read - and the desk's own checks are labelled for what
+   they are (rule 170's text arms), not offered as evidence of the visible result.
+
+A card whose fixture cannot read its named surface is not ready to cut; the fix is to cut it where the desk can read, or to state
+plainly that the only witness is the lab's run and make the lab's test name the surface.
