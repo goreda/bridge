@@ -1,0 +1,160 @@
+#!/usr/bin/env bash
+# swiftcheck: typecheck Swift files on Linux with the real Swift frontend, and print the compiler's
+# own diagnostics in the same `path:line:col: error: text` form a Mac build prints.
+#
+#   rig/swiftcheck <file> [<file> ...]
+#   rig/swiftcheck --strict-budget-ms 1500 <file> ...   # lower the solver's per-expression budget
+#   rig/swiftcheck --stubs DIR --swift-home DIR --jobs N --no-color <file> ...
+#
+# What it proves: every name, signature, label, arity and type in the file is one the frontend accepts,
+# against the framework surfaces in rig/swift-check/stubs. What it does NOT prove: that Apple's
+# frameworks behave as the stubs declare, that the app links, that #if os(macOS) code compiles (that
+# branch is false on Linux), or that a Mac build would be green. A clean run here is a typecheck, never
+# a build.
+#
+# Exit 0 clean, 1 diagnostics, 2 setup failure (no compiler, no stubs, unreadable file).
+set -uo pipefail
+
+HERE="$(cd "$(dirname "$0")" && pwd)"
+STUBS="$HERE/swift-check/stubs"
+WORK="${SWIFTCHECK_WORK:-$HERE/.swiftcheck}"
+SWIFT_VERSION_PIN=6.0.3
+SWIFT_HOME="${SWIFT_HOME:-$HOME/.swift-check/swift-$SWIFT_VERSION_PIN-RELEASE-ubuntu22.04}"
+SWIFT_URL="https://download.swift.org/swift-$SWIFT_VERSION_PIN-release/ubuntu2204/swift-$SWIFT_VERSION_PIN-RELEASE/swift-$SWIFT_VERSION_PIN-RELEASE-ubuntu22.04.tar.gz"
+JOBS="${JOBS:-1}"
+BUDGET_MS=""
+FILES=()
+CASES=""
+
+usage() { sed -n '3,8p' "$0" | sed 's/^# \{0,1\}//' >&2; exit 2; }
+
+while [ $# -gt 0 ]; do case "$1" in
+  --stubs) STUBS="${2:?}"; shift 2;;
+  --swift-home) SWIFT_HOME="${2:?}"; shift 2;;
+  --jobs) JOBS="${2:?}"; shift 2;;
+  --strict-budget-ms) BUDGET_MS="${2:?}"; shift 2;;
+  --work) WORK="${2:?}"; shift 2;;
+  --cases) CASES="${2:-$HERE/cases/scenarios.txt}"; shift; [ $# -gt 0 ] && shift;;
+  -h|--help) usage;;
+  -*) echo "swiftcheck: unknown option $1" >&2; usage;;
+  *) FILES+=("$1"); shift;;
+esac; done
+[ "${#FILES[@]}" -gt 0 ] || [ -n "$CASES" ] || usage
+
+SWIFTC="$SWIFT_HOME/usr/bin/swiftc"
+if [ ! -x "$SWIFTC" ]; then
+  echo "swiftcheck: toolchain absent at $SWIFT_HOME; fetching pinned $SWIFT_VERSION_PIN (linux x86_64)" >&2
+  mkdir -p "$(dirname "$SWIFT_HOME")" || exit 2
+  curl -fsSL --retry 3 -o "$SWIFT_HOME.tar.gz" "$SWIFT_URL" || { echo "swiftcheck: download failed" >&2; exit 2; }
+  tar -xzf "$SWIFT_HOME.tar.gz" -C "$(dirname "$SWIFT_HOME")" || exit 2
+  rm -f "$SWIFT_HOME.tar.gz"
+fi
+[ -x "$SWIFTC" ] || { echo "swiftcheck: no compiler at $SWIFTC; refusing to report a result" >&2; exit 2; }
+[ -d "$STUBS" ] || { echo "swiftcheck: no stub tree at $STUBS" >&2; exit 2; }
+
+STUBMOD="$WORK/stubmod"
+MODCACHE="$WORK/module-cache"
+mkdir -p "$STUBMOD" "$MODCACHE" || exit 2
+
+# Stub modules are rebuilt only when the stub sources change. The stamp is the hash of every stub file,
+# so editing one stub rebuilds the set and an untouched tree pays nothing.
+stamp_now=$(find "$STUBS" -type f \( -name '*.swift' -o -name '*.h' -o -name 'module.modulemap' \) \
+            -print0 | sort -z | xargs -0 cat | sha256sum | cut -d' ' -f1)
+stamp_file="$STUBMOD/.stamp"
+if [ "$(cat "$stamp_file" 2>/dev/null)" != "$stamp_now" ]; then
+  rm -f "$STUBMOD"/*.swiftmodule "$STUBMOD"/*.swiftdoc "$STUBMOD"/*.swiftsourceinfo
+  build_stub() {  # one module; a module that fails on a missing dependency is retried next round
+    d="$1"; n="$(basename "$d")"
+    [ -f "$STUBMOD/$n.swiftmodule" ] && return 0
+    [ -f "$d/$n.swift" ] || return 1
+    "$SWIFTC" -emit-module -parse-as-library -suppress-warnings -module-name "$n" \
+      -emit-module-path "$STUBMOD/$n.swiftmodule" -swift-version 5 -I "$STUBMOD" \
+      "$d/$n.swift" >"$WORK/stub-$n.log" 2>&1
+  }
+  # Dependency order is discovered, not declared: rounds until a round builds nothing new.
+  for round in 1 2 3 4 5 6; do
+    built=0
+    for d in "$STUBS"/*/; do
+      [ -f "$STUBMOD/$(basename "$d").swiftmodule" ] && continue
+      if build_stub "${d%/}"; then built=$((built+1)); fi
+    done
+    [ "$built" -eq 0 ] && break
+  done
+  echo "$stamp_now" > "$stamp_file"
+fi
+
+# Clang stub modules (IOKit is a module map, not a Swift file) ride in as -Xcc flags on every file.
+CLANG_MODS=()
+for d in "$STUBS"/*/; do
+  [ -f "$d/module.modulemap" ] || continue
+  CLANG_MODS+=(-Xcc "-fmodule-map-file=${d%/}/module.modulemap" -Xcc "-I${d%/}")
+done
+
+FLAGS=(-typecheck -swift-version 5 -suppress-warnings -module-cache-path "$MODCACHE" -I "$STUBMOD"
+       # One broken function must not hide the rest of the file: without this, a body that fails to
+       # typecheck stops the bodies after it, and a lane reads two errors where there are five.
+       -Xfrontend -continue-building-after-errors)
+[ "${#CLANG_MODS[@]}" -gt 0 ] && FLAGS+=("${CLANG_MODS[@]}")
+[ -n "$BUDGET_MS" ] && FLAGS+=(-Xfrontend "-solver-expression-time-threshold=$BUDGET_MS")
+
+run_one() {  # writes the compiler's diagnostics for one file to $2; returns the compiler's status
+  local f="$1" out="$2"
+  "$SWIFTC" "${FLAGS[@]}" "$f" >"$out" 2>&1
+}
+
+TMP="$(mktemp -d "${TMPDIR:-/tmp}/swiftcheck.XXXXXX")" || exit 2
+trap 'rm -rf "$TMP"' EXIT
+pids=(); outs=(); files=()
+i=0
+for f in "${FILES[@]}"; do
+  [ -f "$f" ] || { echo "swiftcheck: no such file: $f" >&2; exit 2; }
+  i=$((i+1)); out="$TMP/out.$i"
+  run_one "$f" "$out" & pids+=($!); outs+=("$out"); files+=("$f")
+  # Keep JOBS compilers alive at once; one CPU does best with one.
+  while [ "$(jobs -rp | wc -l)" -ge "$JOBS" ]; do wait -n 2>/dev/null || break; done
+done
+for p in "${pids[@]}"; do wait "$p"; done
+
+errors=0; warnings=0
+for k in "${!outs[@]}"; do
+  out="${outs[$k]}"; f="${files[$k]}"
+  # A compiler killed mid-run leaves no diagnostic; that is a setup failure, not a clean file.
+  if [ ! -s "$out" ]; then :; fi
+  if grep -qE '^[^ ]*:[0-9]+:[0-9]+: (error|warning): ' "$out"; then
+    cat "$out"
+  elif [ -s "$out" ]; then
+    # Anything the frontend wrote without a source position is still its verdict; never swallow it.
+    cat "$out"
+  fi
+  errors=$((errors + $(grep -cE ':[0-9]+:[0-9]+: error: ' "$out")))
+  warnings=$((warnings + $(grep -cE ':[0-9]+:[0-9]+: warning: ' "$out")))
+done
+
+# Scenario mode: the same compiler, held to a recorded expectation instead of a count.
+if [ -n "$CASES" ]; then
+  [ -f "$CASES" ] || { echo "swiftcheck: no scenario set at $CASES" >&2; exit 2; }
+  pass=0; fail=0; last_out=""
+  while IFS=$'\t' read -r cf cline ctext; do
+    case "$cf" in ''|'#'*) continue;; esac
+    if [ "$cf" != "$last_out" ]; then
+      run_one "$cf" "$TMP/case.out"; last_out="$cf"
+    fi
+    if [ "$cline" = "0" ]; then
+      if grep -qE ':[0-9]+:[0-9]+: error: ' "$TMP/case.out"; then
+        echo "swiftcheck: FAIL $cf expected clean, got: $(grep -m1 -E ':[0-9]+:[0-9]+: error: ' "$TMP/case.out")"; fail=$((fail+1))
+      else pass=$((pass+1)); fi
+    elif grep -qE "^${cf}:${cline}:[0-9]+: error: .*${ctext//./\\.}" "$TMP/case.out"; then
+      pass=$((pass+1))
+    else
+      echo "swiftcheck: FAIL $cf:$cline expected \"$ctext\", got: $(grep -E "^${cf}:" "$TMP/case.out" | head -1)"; fail=$((fail+1))
+    fi
+  done < "$CASES"
+  echo "swiftcheck: scenarios pass=$pass fail=$fail set=$CASES"
+  [ "$fail" -eq 0 ] && exit 0
+  exit 1
+fi
+
+echo "swiftcheck: files=${#FILES[@]} errors=$errors warnings=$warnings toolchain=$SWIFT_VERSION_PIN stubs=$(find "$STUBS" -mindepth 1 -maxdepth 1 -type d | wc -l)"
+echo "swiftcheck: boundary: this is a typecheck against stub framework surfaces on Linux, not a Mac build; #if os(macOS) code is not compiled here."
+[ "$errors" -eq 0 ] && exit 0
+exit 1

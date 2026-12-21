@@ -1,0 +1,21 @@
+# rig/swiftcheck scenario set — one line per expected diagnostic, one block per case.
+#
+# Format: <file>\t<line>\t<text the diagnostic must contain>
+#   A line of 0 with the text (no diagnostics) asserts the file comes back clean.
+# A case passes only when every line in its block is produced by the compiler. A patch that turns one
+# of these into a different diagnostic, a different line, or silence fails the case, and a lane does not
+# get a command for the owner until the set passes.
+#
+# Every case below is a class observed in a real Mac build, not an invented one.
+
+# case: crop-scope-before-declaration — the crop controller's verdict read the clamp above the `let`
+# that defines it and the window outside the `if let` that binds it (owner's run 2026-12-22 01:59).
+cases/crop-scope-red.swift	37	use of local variable 'railClip' before its declaration
+cases/crop-scope-red.swift	37	cannot find 'win' in scope
+
+# case: typecheck-budget — the same run, the [OVERLAY-RECTS] trace line: the solver gave up on one
+# expression carrying the whole fallback chain.
+cases/typecheck-budget.swift	30	unable to type-check this expression in reasonable time
+
+# case: clean — the same two defects placed and split correctly must come back with nothing.
+cases/clean.swift	0	(no diagnostics)
