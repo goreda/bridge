@@ -28,11 +28,6 @@ accepted as preparation, never as a product change, and the desk picks the reach
 Placed from the desk's 13:24 sheet after 170, numbered 171 and 172; nothing else was renumbered and no rule number
 collided. The sheet's header called itself revision 7, which rule 170 has held since 12:15, so this entry is revision 8.
 
-Revision 9, 2026-12-21 13:52: rule 173 added, the reader rule the two rejected 1349 cards earned - a fixture that
-reads a private getter, a derived series or the pinned bytes' own self-consistency proves the patch matches the SPEC,
-not that the card's visible result is right. Placed from main's order, numbered 173 after 172; nothing else renumbered.
-It arrived in the re-cut patch as revision 8, which rules 171-172 already hold since 13:24, so it is placed here as revision 9 after them.
-
 ## 1. Clock and trigger
 
 - A desk round every 15 minutes, day and night. Rounds do not wait for returns. (goreda's correction, 2026-12-11 00:02: the round was 30 minutes and the answer service time is also 30 minutes, which left zero slack; a request arriving a minute after a round would have had its answer due at the 29th minute. The round is 15 minutes so the 30-minute answer time has real slack. The answer service time itself does not change.)
@@ -2304,14 +2299,41 @@ bytes, a text arm and a payload arm all green, and `handedToPresenter(` has **0*
 snapshot and no mention at all in the 97-file app tree. Accepted as preparation. It becomes a product change the day
 the presenter path calls the hand-off.
 
-## 173. A fixture reads the surface the claim names (main, 2026-12-21)
+## 174. A card's claim is only as wide as what its fixture observes (main, 2026-12-21)
 
-A fixture that reads a private getter, a derived series, or the pins agreeing with themselves proves only that the
-patch matches the SPEC. It does not prove the behaviour the card claims. The owner's words: "bir kartin fixture'i,
-iddianin adnamesini verdigi yuzeyi okumak zorunda."
+The owner's sentence: a card cannot claim a result its fixture never observes, and when the result belongs to
+someone else the card names it outside itself.
 
-So a card's fixture reads the surface its claim names: the printed value, the public reader, the published field -
-whatever a caller or a reader outside the file would see. Where the desk cannot run that surface (no Swift toolchain,
-no device, no service), the card says so in its own body, names the lab's test surface that can, and its own checks are
-labelled text arms under rule 170. Rule 173 is what makes 170 honest: the arm's `kind` column says what the check is
-evidence of, and the card says which surface the real witness is.
+The worked example is the rejected 1352 in2 card. It claimed the device copy is kept, while its fixture only saw
+`unsent` become true: whether `leave()` runs after `onUnsent()` answers is the page's registered callback, which the
+packet stubbed at its permissive default. The claim was wider than the observation, so the lab read it as unproven,
+correctly.
+
+So:
+
+1. **Name the observation.** The card says which value, line or callback its fixture actually reads.
+2. **Stop the claim there.** Everything past that observation is either measured in the same fixture or declared
+   outside the card, by name: the file and function that owns it.
+3. **When the result lives in someone else's callback**, the card's claim is the decision it hands over, and the
+   card says the outcome belongs to that callback.
+4. **A wider claim needs a wider fixture**, not stronger wording.
+
+## 175. A card cannot attribute feedback to a party that never saw the packet (main, 2026-12-21)
+
+The audit trail is the product here. A card that says "the lab returned this" when the lab never received the packet is
+worse than a card with no attribution at all: it invents a witness.
+
+The case: the 1353 in2 cut never shipped. The four objections against it were opened by i2i and confirmed on the main seat
+at 13:55, and the desk's next SPEC wrote them up as "returned by the lab", in a table whose first column read "the lab's
+point". The desk had read a relay that said the card was coming back, and upgraded the reviewer to the party that never saw
+it. The queue row carried the same words.
+
+So:
+
+1. **Internal review is labelled internal review.** Objections from i2i, the main seat, the owner or the desk itself are
+   written as `internal review`, with the date, and the card says who opened them.
+2. **`lab` means the lab returned something.** A card may say the lab returned, rejected or accepted only when the lab's
+   own return exists.
+3. **A relay is not a return.** A message that a card is coming back is not evidence that anyone saw the packet.
+4. **When a wrong attribution is found, the card names where it came from** - the SPEC line, the relay, the row - so the
+   same upgrade does not happen again.

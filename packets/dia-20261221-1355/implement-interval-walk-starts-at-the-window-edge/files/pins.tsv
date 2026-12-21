@@ -1,0 +1,8 @@
+source	shipped_file	lines	bytes	sha256	what
+gorav 052d96f6f Sources/GorAVMetalPresenter/core/FrameCadence.swift (read 2026-12-21 13:56 +0300)	files/slices/FrameCadence.swift	1-139	6267	c23a71f6ea1ec4cb63aa8c6bd30e2748abc9bae74879acd01f5b194c65cf0561	the file the card reads, the bytes the desk read
+desk fixture, not a repo file	files/fixture/budget-starts-at-zero/FrameCadence.swift	-	6492	f9191e6517f715fd0683ab312227085f984cc4faddf8725cbe70c98f14e3df8d	the budget-starts-at-zero arm
+desk fixture, not a repo file	files/fixture/fixed/FrameCadence.swift	-	6525	2e83bb4c8420e155e467087f0109bdffa64b65def39b03e70913fa0ac0d96886	the fixed arm
+desk fixture, not a repo file	files/fixture/walk-breaks-before-keeping/FrameCadence.swift	-	6525	db3139acb58b37e2264fbc554745aabcfae4682743984566f4cae0350ee2e0d1	the walk-breaks-before-keeping arm
+desk file, not a repo file	files/arms.tsv	-	180	943cba424113178b2a0dd35a574bca8641ed0bc62040f6e9e36b8852cf39c476	the arms and their kind
+desk file, not a repo file	files/check.py	-	3488	844ecdb6f6bf04e200505ef025e803f84a1d3ce0f54de28efd4d91cce9c4fdb9	the checker
+desk file, not a repo file	README.md	-	617	5a1134a413175b9717c4ece0e6b4ae62476ee92614c311e5e6c0efcf26ec9ae6	the archive readme

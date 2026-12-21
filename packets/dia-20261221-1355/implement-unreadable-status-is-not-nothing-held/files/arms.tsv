@@ -1,0 +1,4 @@
+arm	mode	expect	kind
+fixed	patched	-	green
+scope-failure-is-ignored	patched	a-failed-digest-is-flagged	text
+logged-out-is-broken	patched	a-logged-out-page-stays-quiet	payload

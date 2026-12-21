@@ -1,0 +1,5 @@
+arm	mode	expect	kind
+fixed	patched	-	green
+reason-never-published	patched	unavailable-is-not-quota	text
+reason-wrong-value	patched	numeric-code-is-quota,quota-is-reported-as-quota	payload
+numeric-codes-are-unavailable	patched	numeric-code-is-quota	payload

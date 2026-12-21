@@ -1,0 +1,4 @@
+arm	mode	expect	kind
+fixed	patched	-	green
+walk-breaks-before-keeping	patched	the-straddler-is-kept-once	text
+budget-starts-at-zero	patched	the-gap-to-now-is-in-the-budget	payload
