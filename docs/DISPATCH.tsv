@@ -818,7 +818,7 @@ equal-sum-two-populations	1ns	2026-12-20T16:00:00+0300	1a75b4ebfd6231d3b3fc7131d
 admin-probe-deadline-armed	in2	2026-12-20T16:38:00+0300	d17ed602c8493d744acf9fbf4639343f2acca83a		2026-12-20T16:47:55+03:00	
 fetch-without-deadline	in2	2026-12-20T16:33:00+0300	d4fe9d3ed641b2824aea347b6d0fa4e11554ea63		2026-12-20T16:47:55+03:00	
 gate-counts-key-coverage	1ns	2026-12-20T15:12:00+0300	0c4100db193cbf1021964b6961c58469d218df2a		2026-12-20T16:47:55+03:00	
-mail-failure-has-no-outcome-line	in2	2026-12-20T16:33:00+0300	d4fe9d3ed641b2824aea347b6d0fa4e11554ea63		2026-12-20T16:47:55+03:00	
+mail-failure-has-no-outcome-line	in2	2026-12-20T16:33:00+0300	d4fe9d3ed641b2824aea347b6d0fa4e11554ea63		2026-12-20T16:47:55+03:00	returned - in2's 7/7 return is in RETURNS-IN2TINCT.md: it names the failure arm only, says it does not explain delivery, other logs or reservation behaviour, and no live test was run
 middots-base-ancestor-guard	in2	2026-12-20T15:11:00+0300	8bdff8888b8b6719ec4524b7bbc5eeabbdb455f4		2026-12-20T16:47:55+03:00	
 one-import-token-differs	in2	2026-12-20T16:38:00+0300	d17ed602c8493d744acf9fbf4639343f2acca83a		2026-12-20T16:47:55+03:00	
 prop-audio-cases-unpublished	1ns	2026-12-20T16:38:00+0300	d17ed602c8493d744acf9fbf4639343f2acca83a		2026-12-20T16:47:55+03:00	
@@ -918,3 +918,4 @@ implement-unreadable-status-is-not-nothing-held	in2	2026-12-21T14:03:09+0300	900
 implement-unreadable-401-reaches-the-handler	in2	2026-12-21T14:03:09+0300	c5cdf8ec95f1d68697e6b92d3034826ebda4ce87		2026-12-21T14:03:09+03:00	withdrawn
 implement-read-boundary-reports-its-failure	in2	2026-12-21T14:06:49+0300	900fedf7f693364efa9d4bfb5f8f4c9c2d104a1f		2026-12-21T14:06:49+03:00	placed - source-local change, one behaviour on one named slice, scan scope named in the card; callers and consumers outside it NOT_RUN on our side
 implement-aspect-fit-publishes-one-fit	1ns	2026-12-21T14:10:05+0300	12861901c9fd14ca04b055235b3391e28118db2c	ccda634781ff7bc7ef97c5ff0e2570d2e8edea78	2026-12-21T14:11:43+03:00	placed, not dispatched - preparation (rule 178)
+implement-mail-failure-keeps-its-own-answer	in2	2026-12-21T14:21:54+0300	000cf4835fa5b1c53e6ba608b6aa031e6235d6b9		2026-12-21T14:21:54+03:00	placed - dispatched to the lab desk from main; the lab's own send time is not yet reported
