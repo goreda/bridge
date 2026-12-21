@@ -27,7 +27,7 @@ added. `DecodedFrameLeaseBridge.swift:258-270` drains until in-flight work is ze
 The budget default, the pinned-lease naming at `:86`, the latch at `:259`/`:88`, and the `Equatable, Sendable` conformance. A
 caller that never cancels sees today's five values.
 
-The scope is desk-read: the file ships whole (285 lines) at `4b651d8d` with its whole-file sha256 in `files/pins.tsv`. Reverse
+The scope is desk-read: the file ships whole (284 lines) at `4b651d8d` with its whole-file sha256 in `files/pins.tsv`. Reverse
 arms in `files/arms.tsv`: `arm1` adds a reason field, `arm2` adds a cancellation check inside the loop.
 
 Executable acceptance: the desk runs `bash run.sh` and its output stands alone. Independent review by the lab, read-only; the lab does not run the package launchers.

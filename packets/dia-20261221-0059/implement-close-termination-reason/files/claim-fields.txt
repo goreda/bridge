@@ -1,0 +1,10 @@
+# Rule 177: the fields this card's claim names, and the literal the checker reads for each.
+# The five stored CloseReport fields are counted by the checker's `public var` prefix scan
+# (check `report-has-five-stored-fields`); the terminal reason's absence is read as the
+# literal `reason`/`cancel` in the same report text.
+public var
+undrainedDecoderReleases
+latchedReport
+reason
+isCancelled
+checkCancellation
