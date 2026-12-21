@@ -3,15 +3,19 @@
 One line per lab return, oldest first. Written when main relays a return from the i2i agent: the bridge never sees
 the return itself, so without this file every queue row is born stale.
 
-`card | lab | date | verdict | lab pin | card commit today | state` - card name, the lab that returned it, the date the
-return arrived, the verdict, the packet commit the lab's verdict was given for, the commit that last changed the card's
-packet today, and the state. in2 returns in Turkish: the lab's sentence is quoted first, verbatim, and `EN:` carries the
-English translation - the repo-English rule binds what the desk writes, not what the lab said.
+`card | lab | date | verdict | lab pin | card commit today | receipt | evidence` - card name, the lab that returned it,
+the date the return arrived, the verdict, the packet commit the lab's verdict was given for, the commit that last
+changed the card's packet today, the desk receipt or close file that holds the return (`DESK-RECEIPT-<stamp>.md`,
+`DESK-CLOSE-<stamp>.md`), and the evidence text, which is always the last cell. in2 returns in Turkish: the lab's
+sentence is quoted first, verbatim, and `EN:` carries the English translation - the repo-English rule binds what the
+desk writes, not what the lab said.
 
-`push` is the desk's outbound peer message naming the card and `reply` is the inbound message the lab's verdict
-arrived in (rule 126); `-` in either cell means the row was written before the columns existed and the id was not
-recorded, not that no message exists. They are two different messages in two directions, and reading one for the
-other is how 785 was once reported as an in2 return.
+**A row carries no message id (rule 126).** Until 2026-12-21 the two cells after `card commit today` held the desk's
+outbound `push` id and the lab's inbound `reply` id. Main's ruling retired the field: the template no longer offers
+one, and the cell in that position is `receipt`. Rows written before the change keep their two `-` cells and are not
+edited; `-` there means the id was never recorded, not that no message exists. The evidence cell is the last cell on
+both sides of the change, so a row reads the same way. Reading a push id for a reply id is how 785 was once reported
+as an in2 return; with no id cell there is nothing left to misread.
 
 **State follows rule 122.** `returned` means the lab's pin and today's card commit are the same commit. When they
 differ the state is `returned-not-verified` and the diff names the files that changed after the lab read the card.

@@ -1488,6 +1488,16 @@ there were message ids from a private channel, on a bridge anyone can read.
    return, and a reader can check each of them against the tree without a message id.
 3. **A raw identity stays private.** Where a message id is genuinely needed it lives in the private record, never in a
    file published here. This covers current text only: the history was not rewritten, and no claim is made about it.
+4. **The field itself is gone from the template, 2026-12-21.** Main's ruling after in2 reported that 0746-r2's public
+   row had carried a peer message id until `9b0cef9bd` took it off the current row while the old commits kept it. The
+   history is not rewritten for an opaque id with no content, identity, credential or personal data behind it; the
+   template stops offering the field instead, so the class cannot come back by habit. `RETURNS-1NS.md` and
+   `RETURNS-IN2TINCT.md` no longer have `push`/`reply` cells - the cell in that position is `receipt`, the desk
+   receipt or close file name that holds the return, which points a reader at evidence they can open instead of an id
+   they cannot. Rows written before the change keep their two `-` cells and are not edited. `docs/DISPATCH.tsv`
+   never had the field and does not gain one. The gate keeps its class and widens its pattern: `MESSAGE_ID` now also
+   refuses a truncated id (the prefix and a few of its characters, then an ellipsis) and the reaction ids
+   (`phonereact-`, `wareact-`).
 ## 127. No identifier enters the bridge: the cut is scanned before it lands
 
 Main's instruction, 2026-12-20 10:29, after the push/reply columns put peer message ids into the public bridge and the

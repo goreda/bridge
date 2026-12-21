@@ -12,8 +12,9 @@ Four surfaces, one severity table (rule 101):
   commit message        FAIL          FAIL                 WARN                      WARN
   snapshots/            FAIL          FAIL                 WARN                      residue
 
-A message id is a peer, phone or agent handle (`peermsg-`, `phonemsg-`, `imsgmsg-`, `agentmsg-`, `wamid.`,
-`agent-01...`). It is not personal data, but it is an internal handle and the bridge is public (rule 127). A
+A message id is a peer, phone or agent handle (`peermsg-`, `phonemsg-`, `imsgmsg-`, `agentmsg-`, `phonereact-`,
+`wareact-`, `wamid.`, `agent-01...`), in its full form and in the truncated form a receipt writes when it quotes one
+(the prefix, a few of the id's characters, then an ellipsis). It is not personal data, but it is an internal handle and the bridge is public (rule 127). A
 `snapshots/` copy is a byte copy of a named commit, so its ids are recorded as residue rather than refused:
 changing them would break the provenance the snapshot exists to carry.
 
@@ -56,8 +57,16 @@ RELEASE_TAG = re.compile(r'\b(?:WEB-DL|WEBRip|BluRay|BDRip|AMZN|DD_?5[._]1)\b')
 RESOLUTION = re.compile(r'\b(?:1080p|2160p|720p|480p)\b')
 MEDIA_FILE = re.compile(r'[A-Za-z0-9._-]{12,}\.(?:mp4|mkv|mov|m4v|avi)\b')
 # An internal message or agent handle. Any of these on a public surface is an identifier leak, not personal data.
-MESSAGE_ID = re.compile(r'\b(?:peermsg|phonemsg|imsgmsg|agentmsg)-[0-9A-Z]{20,}\b'
-                        r'|\bwamid\.[A-Za-z0-9+/=_-]{20,}\b'
+# A full id, and the truncated form a row writes when it quotes one: a prefix plus a few of the id's characters
+# and an ellipsis is five visible characters, slipped past a twenty-character minimum, and is the shape a public
+# row is most likely to carry when someone pastes half of one. Reaction ids
+# (`phonereact-`, `wareact-`) are in the same id space as messages and are counted with them. The bare prefix alone
+# stays legal, because the rules that forbid it have to be able to name it.
+MSG_PREFIX = r'(?:peermsg|phonemsg|imsgmsg|agentmsg|phonereact|wareact)'
+MESSAGE_ID = re.compile(r'\b' + MSG_PREFIX + r'-[0-9A-Z]{20,}\b'
+                        r'|\b' + MSG_PREFIX + r'-[0-9A-Za-z]{4,}(?:…|\.\.\.)'
+                        r'|\bwamid[-.][A-Za-z0-9+/=_-]{20,}\b'
+                        r'|\bwamid[-.][A-Za-z0-9+/=_-]{4,}(?:…|\.\.\.)'
                         r'|\bagent-01[0-9A-Z]{20,}\b')
 
 SOURCE_EXT = ('.swift', '.rs', '.c', '.h', '.m', '.mm', '.py', '.lua', '.js', '.mjs', '.ts', '.yml', '.yaml',
@@ -70,6 +79,7 @@ EXEMPT_FILES = {
     # would only report the fixture's purpose back as a finding
     'tools/tests/bridge-privacy/dirty/docs/home.md': 'fixture: a home path that must be refused',
     'tools/tests/bridge-privacy/dirty/docs/message-id.md': 'fixture: a message id that must be refused',
+    'tools/tests/bridge-privacy/dirty/docs/message-id-truncated.md': 'fixture: a truncated message id and a reaction id that must be refused',
     'tools/tests/bridge-privacy/dirty/docs/release.md': 'fixture: a release tag that must be refused',
     'tools/tests/bridge-privacy/dirty/docs/session.md': 'fixture: a session id that must be refused',
     'tools/tests/bridge-privacy/dirty/tools/source.py': 'fixture: a home path in product source that must be refused',

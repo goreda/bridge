@@ -68,6 +68,9 @@ try:
     check('a message id in an authored record is refused',
           'FAIL MESSAGE_ID' in out, out)
 
+    check('a truncated message id and a reaction id are refused too',
+          rc != 0 and 'docs/message-id-truncated.md' in out and 'FAIL MESSAGE_ID' in out, out)
+
     d = os.path.join(tmp, 'commit')
     shutil.copytree(os.path.join(FIX, 'clean'), d)
     repo(d, message='round: measured under ' + REAL_HOME)
