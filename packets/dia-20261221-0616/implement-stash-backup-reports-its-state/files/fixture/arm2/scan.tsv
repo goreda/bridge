@@ -1,0 +1,6 @@
+name	references	files_searched
+reads of the backups key	1	1
+writes of the backups key	2	1
+catch blocks in the stash	3	1
+callers of stashBackup	3	2
+answers the stash gives	1	1

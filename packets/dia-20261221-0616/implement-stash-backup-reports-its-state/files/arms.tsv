@@ -1,0 +1,4 @@
+arm	expected_check
+arm1	the-depth-cap-is-three
+arm2	the-degraded-retry-writes-again
+arm3	the-function-answers-nothing
