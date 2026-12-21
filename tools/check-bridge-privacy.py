@@ -26,10 +26,15 @@ unless someone adds that exact path and a reason, so the exemption cannot grow b
 
 The scan reads tracked files. A push carries what git tracks, so an untracked file is not published and
 is not scanned; a local run names the untracked files it left out and the summary line carries the count.
+
+Two more modes read bytes that are not on the tree yet, and they are the same table, not a second one:
+--incoming DIR [--as DEST] reads a payload before it is mirrored (a return), every line of every file under it,
+judged at the path it will occupy; --message TEXT reads a proposed commit message on the commit surface.
 There is no switch that narrows the scan to one surface: product source and commit messages are read on
 every run, because a green that skipped them would be a green over a set nobody measured.
 """
 import argparse
+import os
 import re
 import subprocess
 import sys
@@ -198,13 +203,93 @@ def commit_hits(root):
     return rows
 
 
+def incoming_hits(payload, dest):
+    """Every line of every regular file under payload, classified as if it sat at dest/<rel>.
+
+    A return is read before it is mirrored, so its bytes are not tracked yet and the tree scan cannot see them.
+    The destination path decides the surface, so this verdict is the one the tree gate will give once the same
+    bytes are at that path. A symlink is not followed and not read: the gate cannot say what it points at.
+    """
+    rows = []
+    for root, dirs, names in os.walk(payload):
+        dirs.sort()
+        for name in sorted(names):
+            full = os.path.join(root, name)
+            if os.path.islink(full) or not os.path.isfile(full):
+                continue
+            rel = os.path.relpath(full, payload)
+            where = os.path.join(dest, rel) if dest else rel
+            try:
+                with open(full, encoding='utf-8', errors='replace') as f:
+                    for n, line in enumerate(f, 1):
+                        kind = classify(line)
+                        if kind:
+                            rows.append((where, n, kind, line.strip()[:110]))
+            except OSError as e:
+                rows.append((where, 0, 'UNREADABLE', str(e)[:110]))
+    return rows
+
+
+def payload_files(payload):
+    """The regular files the incoming mode reads, so an empty payload is a measurement error, not a pass."""
+    return [os.path.join(r, n) for r, _d, ns in os.walk(payload) for n in ns
+            if os.path.isfile(os.path.join(r, n)) and not os.path.islink(os.path.join(r, n))]
+
+
+def incoming_mode(a):
+    """The ingestion gate: a payload before it is mirrored, and the mirror commit's message."""
+    total = 0
+    fails = 0
+    printed = 0
+    by_kind = {}
+    if a.incoming:
+        if not payload_files(a.incoming):
+            print('BRIDGE_PRIVACY_NO_INPUT no regular file under %s' % a.incoming)
+            return 1
+        for where, n, kind, text in incoming_hits(a.incoming, a.dest):
+            sev = severity(kind, surface(where))
+            total += 1
+            if sev == 'FAIL':
+                fails += 1
+            by_kind[kind] = by_kind.get(kind, 0) + 1
+            if not a.quiet and printed < a.limit:
+                print('%s:%s: %s %s: %s' % (where, n, sev, kind, text))
+                printed += 1
+    if a.message is not None:
+        if not a.message.strip():
+            print('commit message: FAIL EMPTY: an empty message is not a message')
+            fails += 1
+        for line in a.message.splitlines():
+            kind = classify(line)
+            if not kind:
+                continue
+            sev = severity(kind, 'commit')
+            total += 1
+            if sev == 'FAIL':
+                fails += 1
+            by_kind['commit_' + kind] = by_kind.get('commit_' + kind, 0) + 1
+            if not a.quiet and printed < a.limit:
+                print('commit message: %s %s: %s' % (sev, kind, line.strip()[:110]))
+                printed += 1
+    parts = ' '.join('%s=%d' % (k, v) for k, v in sorted(by_kind.items()))
+    print(('BRIDGE_PRIVACY_INCOMING findings=%d fail=%d %s' % (total, fails, parts)).rstrip())
+    return 1 if fails else 0
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--root', default='.')
     ap.add_argument('--no-commits', action='store_true', help='skip commit messages')
     ap.add_argument('--quiet', action='store_true')
     ap.add_argument('--limit', type=int, default=40)
+    ap.add_argument('--incoming', metavar='DIR',
+                    help='a payload before it is mirrored: every line of every file under it')
+    ap.add_argument('--as', dest='dest', default='',
+                    help='the path the payload will land at, which decides the surface')
+    ap.add_argument('--message', default=None, help='a proposed commit message, judged on the commit surface')
     a = ap.parse_args()
+    if a.incoming or a.message is not None:
+        return incoming_mode(a)
     files = tracked(a.root)
     if not files:
         # A gate that measured nothing has not passed; an empty set is a broken measurement (rule 129).

@@ -124,3 +124,26 @@ cards changes nothing - the stock is 524 and the output is 0. **No new card is c
 measures the return path.** Dispatch stays `unknown` until the croupier records a per-card dispatch
 event, and that event is now a precondition for two rules, not one.
 
+
+## 2026-12-21 - the mirror gate: the returned bytes and the mirror commit's message, before the commit
+
+The return path had one privacy step and it was named in prose ("secret-scan the contents"), so the two checks the
+tree gate and the push workflow run did not run on a return before it was mirrored. The command that closes that is
+
+    sh tools/mirror-return.sh returns/<id> "<the mirror commit message>"
+
+and it runs two checks with one verdict line:
+
+1. **Product source.** Every line of every regular file in the return directory, judged at the path it will occupy,
+   with the tree gate's own table: a real home directory, a session id or a message id is a `FAIL`, a release tag
+   and the product's own vocabulary `WARN`. A symlink is not followed; the gate cannot say what it points at.
+2. **The mirror commit's message.** The same table on the commit surface: a home directory or a session id is a
+   `FAIL`, a message id or a release tag is a `WARN`, and an empty message is a `FAIL`.
+
+`RETURN_MIRROR_OK <id>`, or `RETURN_MIRROR_RED - do not mirror` with the line that failed. The return's own
+evidence is gated separately by `tools/check-return-evidence.py`; this script does not change that gate and does
+not replace the sha256 verification above it.
+
+**What this is and is not.** It is a command the desk runs, not a hook, so it is only as good as the round that
+runs it. The push workflow is the half that cannot be skipped; this is the half that keeps a return off the tree
+in the first place, which is the cheaper of the two by the whole cost of a withdrawal.

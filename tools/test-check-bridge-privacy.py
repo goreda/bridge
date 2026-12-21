@@ -162,7 +162,44 @@ try:
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
 
-print('checks=14 fails=%d' % fails)
+    # The ingestion mode: a payload before it is mirrored, and the mirror commit's message.
+    d = os.path.join(tmp, 'incoming-dirty')
+    os.makedirs(os.path.join(d, 'files'))
+    open(os.path.join(d, 'files', 'A.swift'), 'w').write('let p = "' + '/Users/' + 'realname' + '/x"\n')
+    p = subprocess.run([sys.executable, CHECK, '--incoming', d, '--as', 'returns/1ns-1'],
+                       capture_output=True, text=True)
+    check('an incoming product file with a home path is refused',
+          p.returncode != 0 and 'FAIL HOME_PATH' in p.stdout and 'returns/1ns-1/files/A.swift' in p.stdout, p.stdout)
+
+    d = os.path.join(tmp, 'incoming-clean')
+    os.makedirs(os.path.join(d, 'files'))
+    open(os.path.join(d, 'files', 'A.swift'), 'w').write('let x = 1\n')
+    p = subprocess.run([sys.executable, CHECK, '--incoming', d, '--as', 'returns/1ns-1'],
+                       capture_output=True, text=True)
+    check('an incoming product file with no finding passes',
+          p.returncode == 0 and 'fail=0' in p.stdout, p.stdout)
+
+    d = os.path.join(tmp, 'incoming-empty')
+    os.makedirs(d)
+    p = subprocess.run([sys.executable, CHECK, '--incoming', d], capture_output=True, text=True)
+    check('an empty payload is refused as no input',
+          p.returncode != 0 and 'BRIDGE_PRIVACY_NO_INPUT' in p.stdout, p.stdout)
+
+    p = subprocess.run([sys.executable, CHECK, '--message', 'returns: 1ns-1 mirrored, sums 5/5'],
+                       capture_output=True, text=True)
+    check('a clean mirror commit message passes', p.returncode == 0 and 'fail=0' in p.stdout, p.stdout)
+
+    p = subprocess.run([sys.executable, CHECK, '--message', 'the line read ' + REAL_HOME],
+                       capture_output=True, text=True)
+    check('a mirror commit message with a home path is refused',
+          p.returncode != 0 and 'FAIL HOME_PATH' in p.stdout, p.stdout)
+
+    p = subprocess.run([sys.executable, CHECK, '--message', ''],
+                       capture_output=True, text=True)
+    check('an empty mirror commit message is refused',
+          p.returncode != 0 and 'EMPTY' in p.stdout, p.stdout)
+
+print('checks=20 fails=%d' % fails)
 if fails:
     print('SELFTEST_FAIL')
     sys.exit(1)
