@@ -27,7 +27,7 @@ import tempfile
 
 TOOL = os.path.abspath(__file__).replace("test-check-placed.py", "check-placed.py")
 PLACED_HEAD = "card\tlab\tpacket\tcut_ts\tpost_sha256\n"
-DISPATCH_HEAD = "card\tlab\tdispatched_at\tpacket_commit\tsuperseded_packet_commit\tlanded_at\tstatus\n"
+DISPATCH_HEAD = "card\tlab\tdispatched_at\tpacket_commit\tsuperseded_packet_commit\tstatus\tverdict_source\n"
 
 
 CROUPIER_HEAD = "path\tsource repo@sha\tcard\tplaced_at\tpulled_at\tdeleted_at\tplacement\trepointed_at\n"
@@ -68,7 +68,7 @@ def main():
             print("FAIL case 1"); print(out); fails += 1
 
     with tempfile.TemporaryDirectory() as root:
-        build(root, ["card-b\t1ns\t2026-12-19T00:00:00+03\t\t\t\twithdrawn\n"])
+        build(root, ["card-b\t1ns\t2026-12-19T00:00:00+03\t\t\twithdrawn\n"])
         rc, out = run(root)
         if rc == 0 and "PLACED_WITHDRAWN 1 row(s)" in out:
             print("OK case 2: a withdrawn row is skipped and counted, and the run exits 0")

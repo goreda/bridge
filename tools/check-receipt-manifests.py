@@ -81,6 +81,23 @@ def digests_this_packet_has_had(packet):
     return seen
 
 
+_STATUS_I = None
+
+
+def dispatch_status_index():
+    """The status column's index, read from the header rather than counted.
+
+    It was found at index 6 while `landed_at` sat at 5. That column was removed on 2026-12-21 (rule 181), and a
+    counted index would then have read `verdict_source` as the status: every DISPATCH receipt would have quietly
+    stopped being a receipt, which is a smaller number, not a clean one.
+    """
+    global _STATUS_I
+    if _STATUS_I is None:
+        head = (ROOT / 'docs' / 'DISPATCH.tsv').read_text(encoding='utf-8').splitlines()[0].split('\t')
+        _STATUS_I = head.index('status') if 'status' in head else 6
+    return _STATUS_I
+
+
 def card_of(path, line):
     if path == 'docs/DISPATCH.tsv':
         return line.split('\t')[0].strip()
@@ -110,7 +127,8 @@ def is_receipt(path, line):
         return line.startswith('|') and len(cells) > 2 and not re.match(r'^\|[\s|:-]+\|?\s*$', line)
     if path == 'docs/DISPATCH.tsv':
         cells = line.split('\t')
-        return len(cells) >= 7 and bool(CLAIM.search(cells[6]))
+        i = dispatch_status_index()
+        return len(cells) > i and bool(CLAIM.search(cells[i]))
     if path in QUEUES:
         if not line.startswith('|'):
             return False

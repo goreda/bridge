@@ -2449,3 +2449,22 @@ Three things follow:
 3. **"Unchanged" is asserted by comparison, not by a test that drives the path.** If the card says the leave decision
    is untouched, the acceptance shows base and candidate answering the same for every class, rather than running the
    button and asserting what it does.
+
+## 181. `landed_at` is gone: the status cell carries the verdict (desk, 2026-12-21)
+
+`docs/DISPATCH.tsv` carried a `landed_at` column that answered nothing. A reader used it as the desk's own rule
+says it should be read - dispatched with no landing means still running - and counted 8 cards in the lab's hands
+while every one of them had a verdict recorded. The column was measured before it was removed: of 931 rows, 12
+were empty and 919 filled, and of the filled ones 622 hold exactly the `dispatched_at` value and 297 differ from it
+by up to eight days, including negative deltas, where the landing is stamped a day *before* its dispatch
+(`1ns-320`). It was a row-write stamp, not a landing record, and the verdict times it would have needed were
+never recorded, so it could not be filled truthfully for the rows that were empty.
+
+The column is removed from the header and from every row. Nothing else changes: `status` already carries the send
+time, the ruling and the pin (rule 108 governs an empty status), and `verdict_source` names where the ruling was
+read. **How many cards are running** is the rows whose status cell begins `dispatched` and names no verdict - the
+count is read from that one field.
+
+`tools/check-receipt-manifests.py` found the status by counting to index 6, which the removal would have turned
+into `verdict_source`: every DISPATCH receipt would have stopped being a receipt without the gate going red. It
+now takes the index from the header, so a column added or removed is not a silent loss of coverage.

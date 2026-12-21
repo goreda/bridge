@@ -71,10 +71,13 @@ def find_clone(name, explicit, env_name):
     return None
 
 
-def read_tsv(path):
+def read_tsv(path, header=None):
+    """Rows of a tab ledger. Pass a list to receive the header cells in it."""
     rows = []
     with open(path, encoding="utf-8") as f:
-        f.readline()
+        head = f.readline().rstrip("\n").split("\t")
+        if header is not None:
+            header.extend(head)
         for line in f:
             if line.strip():
                 rows.append(line.rstrip("\n").split("\t"))
@@ -220,11 +223,18 @@ def main():
     # A card is cut with TASK.md or with SPEC.md - SPEC.md since 2026-12-20 - and this matched only TASK.md, so every
     # SPEC.md card counted as "skipped" and was never checked: 201 of 908 rows on 2026-12-21, a green that had not
     # looked. Both names count now, and a card carrying neither is still a skip rather than a pass.
-    disp = read_tsv(os.path.join(BR, "docs", "DISPATCH.tsv"))
+    # The columns are found by name. `landed_at` sat at index 5 and was removed on 2026-12-21 (rule 181); a
+    # counted index then reads `verdict_source` as the status and every verdict stops being checked - a green that
+    # is not looking. That is the same failure this file already carries a note about for TASK.md and SPEC.md.
+    dhead = []
+    disp = read_tsv(os.path.join(BR, "docs", "DISPATCH.tsv"), dhead)
+    d_card, d_pc = dhead.index("card"), dhead.index("packet_commit")
+    d_status = dhead.index("status")
+    d_src = dhead.index("verdict_source") if "verdict_source" in dhead else len(dhead)
     dspecs = []
     dskip = 0
     for r in disp:
-        card, pc = r[0], r[3]
+        card, pc = r[d_card], r[d_pc]
         cand = [p for p in head if p.split("/")[-1] in ("TASK.md", "SPEC.md") and p.split("/")[-2] == card]
         if len(cand) != 1:
             dskip += 1
@@ -251,9 +261,9 @@ def main():
     vbad = vchecked = vecho = qresult = 0
     cache = {}
     for r in disp:
-        card = r[0]
-        status = r[6] if len(r) > 6 else ''
-        src = r[7] if len(r) > 7 else ''
+        card = r[d_card]
+        status = r[d_status] if len(r) > d_status else ''
+        src = r[d_src] if len(r) > d_src else ''
         if not status.startswith('returned'):
             continue
         if not src.strip():
