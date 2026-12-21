@@ -29,6 +29,10 @@ So the lab has one open card and the 8 of 8 rule needs a fresh cut of seven. The
 
 ## Card state, current (state column; canon: open / returned / integrated / closed / parked)
 
+**STALE - marked 2026-12-21 09:38. This table was read 2026-12-12 10:52 and is not maintained: the live state is in the
+card tables further down this file, whose state cells run to 2026-12-21 09:26. Read those, not this table - a stale summary
+is how a reader is handed the wrong number.**
+
 Read 2026-12-12 10:52 +03 from this file's own latest `Card state` line and the `returns/` mirrors. The `## Open cards` table below is the round-112 cut this one replaces.
 
 | Row | state | evidence | acceptance | in-product (the file the card introduces) |

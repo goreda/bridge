@@ -785,7 +785,7 @@ gor-vendor-verify-pack-gate	1ns	2026-12-20T07:45:00+0300	dee999bbd789a41b2e9bfc3
 middots-wipe-marker-binding	1ns	2026-12-20T09:51:00+0300	619b00fd591ba87337ef6f8305e8592b6c5eba42		2026-12-20T09:53:20+03:00	
 middots-grant-shape-gate	in2	2026-12-20T09:51:00+0300	619b00fd591ba87337ef6f8305e8592b6c5eba42		2026-12-20T09:53:20+03:00	
 middots-recovery-scope	1ns	2026-12-20T12:00:00+0300	91fdef6aa006ebd3cd07e98e9d83eb0a110e100a		2026-12-20T12:03:00+03:00	
-kni-absent-identifier-claim	1ns	2026-12-20T04:30:00+0300	35f83f5f520297f8012072d0bbd61a94746ca14d		2026-12-20T04:31:16+03:00	
+kni-absent-identifier-claim	1ns	2026-12-20T04:30:00+0300	35f83f5f520297f8012072d0bbd61a94746ca14d		2026-12-20T04:31:16+03:00	placed - pin owed: the packet is a stub (MANIFEST + SPEC only, no slices, no checker output to expect) and its SPEC says do not run run.sh; no kni tree is on the bridge, so it cannot be sent as lab work until ops supplies the pin (file, line, anchor text). dispatched_at 04:30 is the cut record, not a send - no peer message exists for it
 pins-eight	1ns	2026-12-20T05:23:00+0300	c48e535927115cfb02e8c6ae324bdee959da1a39		2026-12-20T05:23:51+03:00	not-a-card
 in2-facade-routed-kind-cell	in2	2026-12-20T12:05:00+0300	4c97c6c5fdd18f0e92443cf5fdf140feef30c2f0		2026-12-20T12:05:00+03:00	
 part-text-strict-header-units	1ns	2026-12-20T12:30:00+0300	cef922f6cb80e2c2078920150e2a886438c83e6a		2026-12-20T12:27:00+03:00	
