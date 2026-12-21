@@ -7,6 +7,10 @@ Base: middots a9bb2dfc
 tree: 0334 changed `share-ops.js`'s share-URL memory, 0402 changed `release-watch.js`'s reload guard, and 0417 changed
 `admin-mailing.js`'s save and read paths. This card changes `ui-presets.js` and the one line of `app.js` that calls it.
 
+**Scope: this patch touches `ui-presets.js` only.** The caller lines below are evidence that the caller was measured, not patch
+targets: no patch to `app.js`, and the caller adaptation is the desk's work after this card. A patch that edits `app.js` is out of
+scope.
+
 **The caller, measured.** `migrateAdminFolds` is imported at `app.js:7` and called at `app.js:2436`, inside a
 `setUiPresets(previous => ...)` updater that keeps the old state when `JSON.stringify(next) === JSON.stringify(previous)`
 (`app.js:2437`). That comparison is why the status cannot ride on the return value: a status that does not change the presets is
@@ -39,9 +43,10 @@ are NOT_RUN on this side.
 
 1. `migrateAdminFolds` keeps its public return exactly: the cleaned presets object, unchanged in shape and content, so every
    caller that ignores the status behaves as today.
-2. The outcome travels on a second, source-local export - `lastFoldMigration()` - answering the last call's status as one of
-   `migrated`, `absent`, `unreadable`, `unparsable`. It is a plain module export, not a field added to the presets and not a second
-   enum type.
+2. The outcome travels on a second, source-local export - `lastFoldMigration()` - answering the last **real** attempt's status as
+   one of `migrated`, `absent`, `unreadable`, `unparsable`. It is a plain module export, not a field added to the presets and not a
+   second enum type. A profile that is already migrated returns early at `:10` and that early return is not a new migration: it
+   does not overwrite the status the previous real attempt left.
 3. The old key is still never written, and a value that could not be read stays exactly where it is: this change reports, it does
    not repair and does not discard. `legacyFoldsMigrated` is still set only when a migration actually happened, so a record that
    becomes readable later is still migrated.
@@ -57,7 +62,8 @@ Acceptance is measurable in five parts: a corrupt stored value answers `unparsab
 `cleanUiPresets(value)` - the post-cleaner baseline, not the raw input - with the old key byte-identical; a storage whose
 `getItem` throws answers `unreadable` with the same baseline and the same guarantee; an absent key answers `absent`, returns the
 baseline and writes nothing; a valid legacy record answers `migrated`, moves every allowed fold into all three lanes, sets the
-flag and leaves the old key in place; and the return value is the presets object in every case, so `app.js:2437`'s comparison
-still decides whether to update state.
+flag and leaves the old key in place; the return value is the presets object in every case, so `app.js:2437`'s comparison still decides whether to update state; an
+already-migrated profile returns early and `lastFoldMigration()` still answers the previous real attempt's status, not a new one;
+and the patch touches `ui-presets.js` only - an edit to `app.js` is out of scope and is not an acceptance.
 
 Executable acceptance: the desk runs `bash run.sh` and its output stands alone. The lab delivers a patch applicable to `a9bb2dfc`, the acceptance tests named above, and one LEDGER row.
