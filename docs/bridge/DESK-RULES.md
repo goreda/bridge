@@ -28,6 +28,16 @@ accepted as preparation, never as a product change, and the desk picks the reach
 Placed from the desk's 13:24 sheet after 170, numbered 171 and 172; nothing else was renumbered and no rule number
 collided. The sheet's header called itself revision 7, which rule 170 has held since 12:15, so this entry is revision 8.
 
+Revision 9, 2026-12-21 13:52: rule 173 added, the reader rule the two rejected 1349 cards earned - a fixture that
+reads a private getter, a derived series or the pinned bytes' own self-consistency proves the patch matches the SPEC,
+not that the card's visible result is right. Placed from main's order, numbered 173 after 172; nothing else renumbered.
+It arrived in the re-cut patch as revision 8, which rules 171-172 already hold since 13:24, so it is placed here as revision 9 after them.
+
+Revision 10, 2026-12-21 14:01: rules 174-175 added. 174 says a card's claim is only as wide as what its fixture
+observes; 175 says a card cannot attribute feedback to a party that never saw the packet. Placed from the desk's 1363
+patch after 173; 174 is the next free number and nothing else was renumbered. That patch also deleted rule 173 and its
+revision line, which it had not meant to touch, so 173 is restored here unchanged from the 1353 patch and keeps its text.
+
 ## 1. Clock and trigger
 
 - A desk round every 15 minutes, day and night. Rounds do not wait for returns. (goreda's correction, 2026-12-11 00:02: the round was 30 minutes and the answer service time is also 30 minutes, which left zero slack; a request arriving a minute after a round would have had its answer due at the 29th minute. The round is 15 minutes so the 30-minute answer time has real slack. The answer service time itself does not change.)
@@ -2298,6 +2308,18 @@ So:
 bytes, a text arm and a payload arm all green, and `handedToPresenter(` has **0** call sites in the card's 539-file
 snapshot and no mention at all in the 97-file app tree. Accepted as preparation. It becomes a product change the day
 the presenter path calls the hand-off.
+
+## 173. A fixture reads the surface the claim names (main, 2026-12-21)
+
+A fixture that reads a private getter, a derived series, or the pins agreeing with themselves proves only that the
+patch matches the SPEC. It does not prove the behaviour the card claims. The owner's words: "bir kartin fixture'i,
+iddianin adnamesini verdigi yuzeyi okumak zorunda."
+
+So a card's fixture reads the surface its claim names: the printed value, the public reader, the published field -
+whatever a caller or a reader outside the file would see. Where the desk cannot run that surface (no Swift toolchain,
+no device, no service), the card says so in its own body, names the lab's test surface that can, and its own checks are
+labelled text arms under rule 170. Rule 173 is what makes 170 honest: the arm's `kind` column says what the check is
+evidence of, and the card says which surface the real witness is.
 
 ## 174. A card's claim is only as wide as what its fixture observes (main, 2026-12-21)
 

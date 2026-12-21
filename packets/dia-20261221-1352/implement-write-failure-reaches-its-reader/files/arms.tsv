@@ -1,4 +1,0 @@
-arm	mode	expect	kind
-fixed	patched	-	green
-reason-never-published	patched	unavailable-is-not-quota	text
-reason-wrong-value	patched	quota-is-reported-as-quota	payload
