@@ -1,4 +1,0 @@
-arm	mode	expect	kind
-fixed	patched	-	green
-clears-the-deltas	patched	expiry-keeps-the-window	text
-keeps-zero-values	patched	expiry-keeps-the-values	payload

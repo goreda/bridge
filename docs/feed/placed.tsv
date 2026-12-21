@@ -286,3 +286,5 @@ implement-v2-marker-without-its-binding-is-not-a-legacy-marker	in2	packets/dia-2
 implement-impossible-headroom-is-not-published	1ns	packets/dia-20261221-1318/implement-impossible-headroom-is-not-published	2026-12-21T13:18:00+0300	ebee98a06710bb3ec4032313550e183f6d635fdffa290a9f6ef571181f7e4435		
 implement-cadence-window-expires-its-pts-deltas	1ns	packets/dia-20261221-1349/implement-cadence-window-expires-its-pts-deltas	2026-12-21T13:49:00+0300	28fc0e8cf91490eb281fa0db1c40736aacdc6aab88ee9f85bc25d3d2607afa57		
 implement-write-failure-is-not-always-a-full-quota	in2	packets/dia-20261221-1349/implement-write-failure-is-not-always-a-full-quota	2026-12-21T13:49:00+0300	b1a3210faf705a5872e4e2301ef90e92608797bd80f91f55d71a8394096788ab		
+implement-cadence-window-is-one-clock	1ns	packets/dia-20261221-1352/implement-cadence-window-is-one-clock	2026-12-21T13:52:00+0300	729313356f4759bb7debeb85c4dc308bc674c2debe6cc032e78bf57a9b57f2c8		
+implement-write-failure-reaches-its-reader	in2	packets/dia-20261221-1352/implement-write-failure-reaches-its-reader	2026-12-21T13:52:00+0300	fb9b803646229957a06927fd743184c2957ccb2d731413cd195ad576f56351c9		

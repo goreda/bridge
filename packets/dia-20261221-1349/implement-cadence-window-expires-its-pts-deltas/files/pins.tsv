@@ -1,6 +1,0 @@
-source	shipped_file	lines	bytes	sha256	what
-gorav 052d96f6f Sources/GorAVMetalPresenter/core/FrameCadence.swift (read 2026-12-21 13:49 +0300)	files/slices/FrameCadence.swift	1-139	6267	c23a71f6ea1ec4cb63aa8c6bd30e2748abc9bae74879acd01f5b194c65cf0561	the file the card reads, the bytes the desk read
-desk fixture, not a repo file	files/fixture/fixed/FrameCadence.swift	-	6692	afc5dc4cda72cefcbfe2187a74b8663f920cd2d04349fe57afa60662912231c7	the green arm
-desk fixture, not a repo file	files/fixture/clears-the-deltas/FrameCadence.swift	-	6687	4dccdb1ae1adc881be60e1e08c8a38201bfa7d08fdb64ac3570bf39433f3d4d0	text arm: the filter has no cutoff
-desk fixture, not a repo file	files/fixture/keeps-zero-values/FrameCadence.swift	-	6692	eb504c78bdc7322e1587b36f1aa81b7ca13ba4473636652fbfc203fe17970dcc	payload arm: the kept delta is 0
-desk fixture, not a repo file	files/arms.tsv	-	156	290b5c60e3f274126d9a9c82e3b336374d4f8a90aa4e77db6b937735ca31f45d	the arms and their kind
