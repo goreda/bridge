@@ -255,3 +255,5 @@ implement-one-client-version-token	in2	packets/dia-20261221-0318/implement-one-c
 implement-shader-bake-refusal	1ns	packets/dia-20261221-0331/implement-shader-bake-refusal	2026-12-21T03:31:00+0300	01da5bb09d1e3ae0e9c3d20f762c776c8933fcf868c5e7885c1fedbc47abf83a		
 implement-bound-the-unsent-store	in2	WITHDRAWN packets/dia-20261221-0331/implement-bound-the-unsent-store	2026-12-21T03:31:00+0300			
 implement-share-url-memory-read	in2	packets/dia-20261221-0334/implement-share-url-memory-read	2026-12-21T03:34:00+0300	a4fbc9891e8da37faa4730d37ca129618d0f6cfa2d6a5a785fb5d0dd47509f30		
+implement-command-refusal-truth	1ns	packets/dia-20261221-0402/implement-command-refusal-truth	2026-12-21T04:02:00+0300	1017669fa7a24f4b06cf9f593c98671e6627bf701def8f57629eada4f92cb690		
+implement-reload-guard-without-storage	in2	packets/dia-20261221-0402/implement-reload-guard-without-storage	2026-12-21T04:02:00+0300	710b0d1cb398c32683abac26e025903b42f50e642a4caab52ec47257b25bc273		
