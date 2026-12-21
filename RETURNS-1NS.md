@@ -13,7 +13,8 @@ the translation.
 **A row carries no message id (rule 126).** Until 2026-12-21 the two cells after `card commit today` held the desk's
 outbound `push` id and the lab's inbound `reply` id. Main's ruling retired the field: the template no longer offers
 one, and the cell in that position is `receipt`. Rows written before the change keep their two `-` cells and are not
-edited; `-` there means the id was never recorded, not that no message exists. The evidence cell is the last cell on
+edited; `-` there means the id was never recorded, not that no message exists, and it is not a clean row either -
+it is an unrecorded one, and the record it belongs to is the desk's own, not this file. The evidence cell is the last cell on
 both sides of the change, so a row reads the same way. Reading a push id for a reply id is how 785 was once reported
 as an in2 return; with no id cell there is nothing left to misread.
 
