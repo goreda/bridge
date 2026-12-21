@@ -1,0 +1,4 @@
+arm	mode	expect	kind
+fixed	patched	-	green
+refusal-never-returned	patched	the-guard-is-the-same-one	text
+refusal-wrong-value	patched	refusal-carries-the-headroom	payload

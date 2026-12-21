@@ -1,0 +1,6 @@
+source	shipped_file	lines	bytes	sha256	what
+gorav 052d96f6f Sources/GorAVMetalPresenter/core/HDRSurfaceState.swift (read 2026-12-21 13:18 +0300)	files/slices/HDRSurfaceState.swift	1-242	12263	252cc8a437f3aaa8681c842b8df5b47dd34a18d4f4b9ac9ea889ff2f989af6c3	the file the card reads, the bytes the desk read
+desk fixture, not a repo file	files/fixture/fixed/HDRSurfaceState.swift	-	12962	a7977a5ed94f792e82efdc0954b57c6f756b1dbd4a2f8041a237a6a243565734	the green arm
+desk fixture, not a repo file	files/fixture/refusal-never-returned/HDRSurfaceState.swift	-	12943	23045530f362a2dff6eff56acddd235fba2597cba5d2c554444b5417cc94fc45	text arm: the refusal tests a different predicate
+desk fixture, not a repo file	files/fixture/refusal-wrong-value/HDRSurfaceState.swift	-	12962	41052d19a3d6ee12c939f17113e433d9ba16dbd47eb6d678af280adf54253eba	payload arm: the refusal carries 0
+desk fixture, not a repo file	files/arms.tsv	-	170	1d52574659d87216309031d1ec2872427eb642fff39df10e06eed181287653fb	the arms and their kind
