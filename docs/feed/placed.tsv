@@ -264,4 +264,5 @@ implement-report-legacy-fold-migration	in2	packets/dia-20261221-0445/implement-r
 implement-recovery-read-reports-a-corrupt-record	in2	packets/dia-20261221-0531/implement-recovery-read-reports-a-corrupt-record	2026-12-21T05:31:00+0300	adf57712d549826a00a333f78e00485cd715ecf9a1437f79a9011fd67e10d292		
 implement-multiplier-reports-why-it-is-one	1ns	packets/dia-20261221-0531/implement-multiplier-reports-why-it-is-one	2026-12-21T05:31:00+0300	173543a03f314d87bba4668812845620cd37a1aeba16f41fbff38c650cf6142c		
 implement-token-read-reports-its-failure	in2	packets/dia-20261221-0520/implement-token-read-reports-its-failure	2026-12-21T05:20:00+0300	6e657d5d9a623ddbe0bf123329aa89e99c0106edd46f7a02327754e36db168c8		
-report-delivered-hud-grain-bytes	1ns	packets/dia-20261221-0522/report-delivered-hud-grain-bytes	2026-12-21T05:22:00+0300	dac4bdc7559bcdcb7defe927eb5ec5c684d34ade3a27e582341829f52703667b		
+report-delivered-hud-grain-bytes	1ns	packets/dia-20261221-0522/report-delivered-hud-grain-bytes	2026-12-21T05:22:00+0300			
+report-delivered-hud-grain-bytes	1ns	packets/dia-20261221-0539/report-delivered-hud-grain-bytes	2026-12-21T05:39:00+0300	acaa6c8988a4eb4947aa5ef3b6040ab59ca3ab94f4c1dae9147dc3bd34e7828d		
