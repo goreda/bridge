@@ -20,10 +20,12 @@ func scaledRail(_ rail: Rect, ceiling: Rect, fovScale: Double) -> Rect {
 }
 
 // slice :54-60 - cap = max(0, ceiling.h - win.h); growTotal = min(need, cap); down = min(growTotal, max(0, win.y - vis.y))
-func windowGrow(need: Double, ceiling: Rect, window: Rect, visible: Rect) -> Double {
+func windowGrow(need: Double, ceiling: Rect, window: Rect, visible: Rect) -> (down: Double, up: Double, total: Double) {
     let cap = max(0, ceiling.h - window.h)
     let growTotal = min(need, cap)
-    return min(growTotal, max(0, window.y - visible.y))
+    let down = min(growTotal, max(0, window.y - visible.y))
+    let up = min(growTotal - down, max(0, visible.maxY - window.maxY))
+    return (down, up, down + up)
 }
 
 func overflow(_ box: Rect, _ ceiling: Rect) -> Double {
@@ -70,16 +72,16 @@ detail("sweep", escapes == configs - 1,
 // 5. the grow chain moves the window, not the box: the same overflow survives the largest grow the ceiling allows
 let win = Rect(x: 0, y: 0, w: 1920, h: 700)
 let grow = windowGrow(need: overflow(offCentre, ceiling), ceiling: ceiling, window: win, visible: ceiling)
-let afterGrow = Rect(x: win.x, y: win.y - grow, w: win.w, h: win.h + grow)
 detail("grow-chain",
-     abs(grow) < 1e-9 && overflow(offCentre, ceiling) > 0,
-     "grow=\(grow) need=\(overflow(offCentre, ceiling)) cap=\(ceiling.h - win.h) - the box keeps its overflow")
+     abs(grow.down) < 1e-9 && abs(grow.up - 270) < 1e-9 && abs(grow.total - 270) < 1e-9,
+     "down=\(grow.down) up=\(grow.up) total=\(grow.total) need=\(overflow(offCentre, ceiling)) cap=\(ceiling.h - win.h)")
 
 let capBinds = abs(capped.h - ceiling.h) < 1e-9
 let offBy = abs(overflow(offCentre, ceiling) - want) < 1e-9
 let centredInside = overflow(centred, ceiling) < 1e-9
 let sweepHolds = escapes == configs - 1 && abs(worst - (ceiling.h - railH) / 2) < 1e-9
-let ok = capBinds && offBy && centredInside && sweepHolds
+let growHolds = abs(grow.down) < 1e-9 && abs(grow.up - 270) < 1e-9
+let ok = capBinds && offBy && centredInside && sweepHolds && growHolds
 print("\(ok ? "PASS" : "FAIL") measures-the-sweep-counts-what-escapes configurations=\(configs) escapes=\(escapes) worst=\(worst) cap=\(capped.h)")
 print("MEASURE configurations=\(configs) escapes=\(escapes) worst=\(worst)")
 exit(ok ? 0 : 1)

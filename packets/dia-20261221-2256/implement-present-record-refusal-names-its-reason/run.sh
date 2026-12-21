@@ -21,7 +21,7 @@ adds=$((cadds + tadds))
 [ "$cfails" -eq 0 ] && [ "$tfails" -eq 0 ] || { echo "MAIN arm (candidate) failed: witness fails=$cfails text fails=$tfails"; rc=1; }
 base=$(run_witness files/slices slices files/witness/base/main.swift)
 bfails=$(printf '%s\n' "$base" | grep -c '^FAIL adds-')
-bkeeps=$(printf '%s\n' "$base" | grep -c '^FAIL keeps-')
+bkeeps=$(( $(printf '%s\n' "$base" | grep -c '^FAIL keeps-') + $(python3 files/check.py files/slices | grep -c '^CHECK keeps-.* FAIL ') ))
 btext=$(python3 files/check.py files/slices | grep -c '^CHECK adds-.* FAIL ')
 echo "BASELINE slices RED on $((bfails + btext)) of $adds added checks, keeps- failures $bkeeps"
 [ $((bfails + btext)) -eq "$adds" ] || { echo "BASELINE does not fail every added check - the gap the card names is not the gap it measures"; rc=1; }

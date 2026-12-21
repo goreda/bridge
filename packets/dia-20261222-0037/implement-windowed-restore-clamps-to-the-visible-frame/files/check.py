@@ -27,7 +27,7 @@ body = ''
 if start >= 0:
     end = text.find('\n    }', start)
     body = text[start:end]
-check('keeps-the-restore-path-clamps', 'clampedRestore(' in body,
+check('adds-the-restore-path-clamps', 'clampedRestore(' in body,
       'applyRestore applies the clamp' if 'clampedRestore(' in body else 'applyRestore does not call the clamp')
 
 check('keeps-setframe-call-shape',

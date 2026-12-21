@@ -49,4 +49,4 @@ names the check each arm breaks, and `run.sh` requires each arm to break that on
 A patch applicable to `1fc31c611e` - a patch that lands where these line numbers have moved rebases them and says so - a
 candidate of its own, the three negative arms in the shape this package uses, and one LEDGER row.
 
-Executable acceptance: the desk runs `bash run.sh` and its output stands alone - the candidate passes all three added checks (two compiled witnesses and one source check) and both preservation checks, the carried base fails all three added checks and no preservation check, and each arm shows its own diagnosis and nothing else; the lab's patch lands on `1fc31c611e` with its LEDGER row.
+Executable acceptance: the desk runs `bash run.sh` and its output stands alone - the candidate passes all four added checks (two compiled witnesses and two source checks) and its one preservation check, the carried base fails all four added checks and no preservation check, and each arm shows its own diagnosis and nothing else; the lab's patch lands on `1fc31c611e` with its LEDGER row.
