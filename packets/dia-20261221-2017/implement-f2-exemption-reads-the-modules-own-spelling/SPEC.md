@@ -26,7 +26,7 @@ The fixture pair makes it visible: `media-tests/FooTests.swift` is flagged befor
     -  if 'Tests' in parts and hit.group(1) in ('Test',):
     +  if hit.group(1) == 'Test' and any(p == 'Tests' or p.endswith(('tests', 'test')) for p in parts):
 
-The lookahead on the three literal tokens is what stops `Temp` matching inside `Temporal` and `Template`. The exemption
+The right-side lookahead applied to all five alternatives - `Stub`, `Temp`, `Test`, `New`, `Old` - is what stops `Temp` matching inside `Temporal` and `Template`; it is not a token boundary. The exemption
 keeps the capital directory it was written for and learns the module's own spelling. It stays scoped to the `Test` token, so
 a `Stub` inside a tests module is still reported.
 
@@ -57,6 +57,6 @@ tree. It is the two ruled changes, applied together, with the combined number on
 
 **Deliverable.** One patch, `implement-f2-exemption-reads-the-modules-own-spelling.patch`, carrying `files/check-structure-f2-both.diff` applicable to the gate the gor tree `5095046be` ships, the acceptance tests named above, and exactly one LEDGER row.
 
-**What this image is.** Changed candidate: the diff changes two things in the gate's F2 rule - a lookahead on the three literal tokens so `Temp` no longer matches inside `Temporal` and `Template`, and an exemption that keeps the capital `Tests/` directory and reads the module's own `-tests`/`-test` spelling - and the 48-to-10 number is measured from the recorded before and after outputs, not from a fresh tree run.
+**What this image is.** Changed candidate: the diff changes two things in the gate's F2 rule - a right-side lookahead applied to all five alternatives - `Stub`, `Temp`, `Test`, `New`, `Old` - which is not a token boundary, so `Temp` no longer matches inside `Temporal` and `Template`, and an exemption that keeps the capital `Tests/` directory and accepts any path component ending in `tests` or `test` - and the 48-to-10 number is measured from the recorded before and after outputs, not from a fresh tree run.
 
 Executable acceptance: the desk runs `bash run.sh` and its output stands alone. The lab delivers a patch applicable to the gate at `5095046be`, the acceptance tests named above, and one LEDGER row.
