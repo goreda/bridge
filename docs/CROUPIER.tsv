@@ -13766,7 +13766,7 @@ packets/dia-20261221-0417/implement-emitglsl-typed-refusal/files/slices/first_li
 packets/dia-20261221-0417/implement-emitglsl-typed-refusal/files/slices/photon-sharp-tests-main.swift	goreda/bridge@70d37ea33	implement-emitglsl-typed-refusal	2026-12-21T04:18:40+03:00				
 packets/dia-20261221-0417/implement-emitglsl-typed-refusal/files/slices/scan.tsv	goreda/bridge@70d37ea33	implement-emitglsl-typed-refusal	2026-12-21T04:18:40+03:00				
 packets/dia-20261221-0417/implement-emitglsl-typed-refusal/run.sh	goreda/bridge@70d37ea33	implement-emitglsl-typed-refusal	2026-12-21T04:18:40+03:00				
-packets/dia-20261221-0417/implement-report-unsaved-mailing-layout/MANIFEST.tsv	goreda/bridge@a0c1ff981	implement-report-unsaved-mailing-layout	2026-12-21T04:18:40+03:00				2026-12-21T04:24:37+03:00
+packets/dia-20261221-0417/implement-report-unsaved-mailing-layout/MANIFEST.tsv	goreda/bridge@46c9d8b11	implement-report-unsaved-mailing-layout	2026-12-21T04:18:40+03:00				2026-12-21T04:28:19+03:00
 packets/dia-20261221-0417/implement-report-unsaved-mailing-layout/SPEC.md	goreda/bridge@a0c1ff981	implement-report-unsaved-mailing-layout	2026-12-21T04:18:40+03:00				2026-12-21T04:24:37+03:00
 packets/dia-20261221-0417/implement-report-unsaved-mailing-layout/files/arms.tsv	goreda/bridge@70d37ea33	implement-report-unsaved-mailing-layout	2026-12-21T04:18:40+03:00				
 packets/dia-20261221-0417/implement-report-unsaved-mailing-layout/files/check.py	goreda/bridge@70d37ea33	implement-report-unsaved-mailing-layout	2026-12-21T04:18:40+03:00				
@@ -13783,4 +13783,7 @@ packets/dia-20261221-0417/implement-report-unsaved-mailing-layout/files/pins.tsv
 packets/dia-20261221-0417/implement-report-unsaved-mailing-layout/files/slices/admin-mailing.js	goreda/bridge@70d37ea33	implement-report-unsaved-mailing-layout	2026-12-21T04:18:40+03:00				
 packets/dia-20261221-0417/implement-report-unsaved-mailing-layout/files/slices/first_line.txt	goreda/bridge@70d37ea33	implement-report-unsaved-mailing-layout	2026-12-21T04:18:40+03:00				
 packets/dia-20261221-0417/implement-report-unsaved-mailing-layout/files/slices/scan.tsv	goreda/bridge@70d37ea33	implement-report-unsaved-mailing-layout	2026-12-21T04:18:40+03:00				
-packets/dia-20261221-0417/implement-report-unsaved-mailing-layout/run.sh	goreda/bridge@70d37ea33	implement-report-unsaved-mailing-layout	2026-12-21T04:18:40+03:00				
+packets/dia-20261221-0417/implement-report-unsaved-mailing-layout/run.sh	goreda/bridge@46c9d8b11	implement-report-unsaved-mailing-layout	2026-12-21T04:18:40+03:00				2026-12-21T04:28:19+03:00
+packets/dia-20261221-0417/implement-report-unsaved-mailing-layout/files/check-patched.py	goreda/bridge@46c9d8b11	implement-report-unsaved-mailing-layout	2026-12-21T04:28:19+03:00				
+packets/dia-20261221-0417/implement-report-unsaved-mailing-layout/files/fixture/broken/admin-mailing.js	goreda/bridge@46c9d8b11	implement-report-unsaved-mailing-layout	2026-12-21T04:28:19+03:00				
+packets/dia-20261221-0417/implement-report-unsaved-mailing-layout/files/fixture/fixed/admin-mailing.js	goreda/bridge@46c9d8b11	implement-report-unsaved-mailing-layout	2026-12-21T04:28:19+03:00				
