@@ -1,0 +1,3 @@
+geometryRefusals
+presentErrors
+readbackErrors

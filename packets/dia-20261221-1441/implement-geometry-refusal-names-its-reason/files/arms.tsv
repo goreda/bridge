@@ -1,0 +1,6 @@
+arm	mode	expect	kind
+fixed	patched	-	green
+refusal-not-counted	patched	the-refusal-is-counted,the-count-is-under-the-lock	payload
+field-not-in-counters	patched	the-counters-struct-carries-the-field	payload
+present-counter-reused	patched	the-refusal-is-counted,the-count-is-under-the-lock,the-counts-this-card-leaves-alone	payload
+every-error-is-a-geometry-refusal	patched	the-refusal-is-counted,the-count-is-under-the-lock,another-error-still-returns-false	payload
