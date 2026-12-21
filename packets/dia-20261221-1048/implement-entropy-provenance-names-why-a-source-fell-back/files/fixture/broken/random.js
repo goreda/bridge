@@ -99,9 +99,9 @@ export function refreshEntropy() {
     refreshing = (async () => {
         await Promise.all([
             request(ANU_URL).then(parseAnu).then((bytes) => { anuBytes = bytes; sources.anu = 'remote'; })
-                .catch((error) => { anuBytes = undefined; sources.anu = 'local fallback: ' + (error && error.message || 'unknown'); }),
+                .catch((error) => { anuBytes = undefined; sources.anu = 'local fallback: ' + (error && error.message); }),
             request(NIST_URL).then(parseNist).then(({ bytes, record }) => { nistBytes = bytes; pulse = record; sources.nist = 'public pulse'; })
-                .catch(() => { nistBytes = undefined; pulse = undefined; sources.nist = 'local fallback'; }),
+                .catch((error) => { nistBytes = undefined; pulse = undefined; sources.nist = 'local fallback: ' + (error && error.message); }),
         ]);
         await reseed();
         return provenance();

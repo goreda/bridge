@@ -39,6 +39,9 @@ of the source is the unchanged-behaviour case and is measured in the same witnes
 
 The report states, per behaviour, the case count that measured it.
 
+**The two existing labels do not change.** `sources.anu` and `sources.nist` keep writing `'local fallback'` exactly as they do
+today; the reason rides in a separate field that `provenance()` publishes, so nothing already reading the labels sees a new string.
+
 ## How the three layers are separated
 
 A source fact is the table above. The lab's own run is the witness in its own box with node, no network needed: each case is a

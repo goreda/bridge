@@ -19,13 +19,22 @@ let seed, reservoir = new Uint8Array(0), cursor = 0, counter = 0, filling, refre
 let timing = [], lastTiming, timingTimer;
 let anuBytes, nistBytes, pulse;
 let sources = { anu: 'pending', nist: 'pending', human: 'unavailable' };
+const sourceFallbackReasons = { anu: null, nist: null };
+// Tag only errors made here. Untagged errors use a fixed category, not their text or data.
+const fallbackReasonByError = new WeakMap();
+function taggedSourceError(message, reason) {
+    const error = new Error(message);
+    fallbackReasonByError.set(error, reason);
+    return error;
+}
+const sourceFallbackReason = (error) => fallbackReasonByError.get(error) ?? 'request-failed';
 let generation = 0, draws = 0;
 let reseeding = Promise.resolve();
 const poolDraws = [];
 export const drawLog = () => poolDraws.map((row) => ({ ...row, sources: { ...row.sources }, pulse: row.pulse ? { ...row.pulse } : null }));
 export function provenance() {
     return { generation, draws, sources: { ...sources, local: 'crypto.getRandomValues' },
-        pulse: pulse ? { ...pulse } : null, proof: false };
+        pulse: pulse ? { ...pulse } : null, proof: false, sourceFallbackReasons: { ...sourceFallbackReasons } };
 }
 async function request(url) {
     const controller = new AbortController();
@@ -33,21 +42,21 @@ async function request(url) {
     try {
         return await Promise.race([
             fetch(url, { signal: controller.signal, credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer' })
-                .then((r) => { if (!r.ok) throw new Error('entropy source unavailable'); return r.json(); }),
-            new Promise((_, reject) => { timer = setTimeout(() => { controller.abort(); reject(new Error('entropy source timeout')); }, 4000); }),
+                .then((r) => { if (!r.ok) throw taggedSourceError('entropy source unavailable', 'unavailable'); return r.json(); }),
+            new Promise((_, reject) => { timer = setTimeout(() => { controller.abort(); reject(taggedSourceError('entropy source timeout', 'timeout')); }, 4000); }),
         ]);
     } finally { clearTimeout(timer); }
 }
 function parseAnu(value) {
     if (value?.success !== true || !Array.isArray(value.data) || value.data.length !== 8 ||
-        value.data.some((n) => !Number.isInteger(n) || n < 0 || n > 255)) throw new Error('invalid ANU bytes');
+        value.data.some((n) => !Number.isInteger(n) || n < 0 || n > 255)) throw taggedSourceError('invalid ANU bytes', 'invalid-payload');
     return Uint8Array.from(value.data);
 }
 function parseNist(value) {
     const p = value?.pulse, timestamp = Date.parse(p?.timeStamp);
     if (!p || p.statusCode !== 0 || typeof p.outputValue !== 'string' || !/^[a-fA-F0-9]{128}$/.test(p.outputValue) ||
         !Number.isFinite(timestamp) || Date.now() - timestamp > 300000 || timestamp - Date.now() > 60000 ||
-        !Number.isSafeInteger(p.chainIndex) || !Number.isSafeInteger(p.pulseIndex)) throw new Error('invalid or stale NIST pulse');
+        !Number.isSafeInteger(p.chainIndex) || !Number.isSafeInteger(p.pulseIndex)) throw taggedSourceError('invalid or stale NIST pulse', 'invalid-or-stale-pulse');
     return { bytes: Uint8Array.from(p.outputValue.slice(0, 16).match(/../g), (hex) => parseInt(hex, 16)),
         record: { chainIndex: p.chainIndex, pulseIndex: p.pulseIndex, timeStamp: p.timeStamp, outputValue: p.outputValue,
             signatureVerified: false } };
@@ -98,10 +107,10 @@ export function refreshEntropy() {
     if (refreshing) return refreshing;
     refreshing = (async () => {
         await Promise.all([
-            request(ANU_URL).then(parseAnu).then((bytes) => { anuBytes = bytes; sources.anu = 'remote'; })
-                .catch((error) => { anuBytes = undefined; sources.anu = 'local fallback: ' + (error && error.message || 'unknown'); }),
-            request(NIST_URL).then(parseNist).then(({ bytes, record }) => { nistBytes = bytes; pulse = record; sources.nist = 'public pulse'; })
-                .catch((error) => { nistBytes = undefined; pulse = undefined; sources.nist = 'local fallback: ' + (error && error.message || 'unknown'); }),
+            request(ANU_URL).then(parseAnu).then((bytes) => { anuBytes = bytes; sources.anu = 'remote'; sourceFallbackReasons.anu = null; })
+                .catch((error) => { anuBytes = undefined; sources.anu = 'local fallback'; sourceFallbackReasons.anu = sourceFallbackReason(error); }),
+            request(NIST_URL).then(parseNist).then(({ bytes, record }) => { nistBytes = bytes; pulse = record; sources.nist = 'public pulse'; sourceFallbackReasons.nist = null; })
+                .catch((error) => { nistBytes = undefined; pulse = undefined; sources.nist = 'local fallback'; sourceFallbackReasons.nist = sourceFallbackReason(error); }),
         ]);
         await reseed();
         return provenance();
