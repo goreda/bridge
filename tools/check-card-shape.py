@@ -10,8 +10,8 @@ What it fails on:
   161  a `review-` / `report-` card that demands a patch, or that never says review / report / read-only.
   162  a demand line that is not the last non-empty line of SPEC.md, is not one line, does not read
        `Executable acceptance:` or names no command in backticks.
-  163  no `Base: <sha>` line, or a base that is not today's origin/main; a pins row whose shipped slice
-       does not match the sha256 and byte count the row states.
+  163  no `Base: <product> <sha>` line, a base the packet's own pins do not name, or a pins row whose
+       shipped slice does not match the sha256 and byte count the row states.
   164  a name whose prefix and whose demand line ask for different things (the 02:29 failure: named
        `implement-`, last line asked for an independent read-only review).
 """
@@ -79,17 +79,28 @@ def check_packet(pdir):
         if others:
             fail(name, "162 SPEC carries %d acceptance sentences; the dispatch carries one" % (len(others) + 1))
 
-    base = [ln for ln in lines if re.match(r"^Base:\s*`?[0-9a-f]{7,40}`?\s*$", ln.strip())]
-    today = subprocess.run(["git", "rev-parse", "--short", "origin/main"], cwd=ROOT,
-                           capture_output=True, text=True).stdout.strip()
+    base = [ln for ln in lines if re.match(r"^Base:\s*[a-z]+\s+`?[0-9a-f]{7,40}`?\s*$", ln.strip())]
     if not base:
-        fail(name, "163 no `Base: <sha>` line naming the commit this card was measured at")
+        fail(name, "163 no `Base: <product> <sha>` line naming the tree this card was cut from")
     else:
-        got = re.sub(r"[`\s]", "", base[0].split(":", 1)[1])
-        full = subprocess.run(["git", "rev-parse", "origin/main"], cwd=ROOT,
-                              capture_output=True, text=True).stdout.strip()
-        if not full.startswith(got):
-            fail(name, "163 base %s is not today's origin/main %s" % (got, today))
+        product, got = re.split(r"\s+", base[0].split(":", 1)[1].strip())
+        got = got.strip("`")
+        seen = []
+        pins_probe = os.path.join(pdir, "files", "pins.tsv")
+        if os.path.isfile(pins_probe):
+            with open(pins_probe, encoding="utf-8") as fh:
+                fh.readline()
+                for row in fh:
+                    source = row.split("\t")[0]
+                    if product not in source.lower():
+                        continue
+                    for tok in re.findall(r"[0-9a-f]{7,40}", source):
+                        seen.append(tok)
+        if not seen:
+            fail(name, "163 no pins row names a %s tree at any commit" % product)
+        for tok in seen:
+            if not (tok.startswith(got) or got.startswith(tok)):
+                fail(name, "163 Base names %s %s, a pins row names %s" % (product, got, tok))
 
     pins = os.path.join(pdir, "files", "pins.tsv")
     if os.path.isfile(pins):
@@ -114,7 +125,8 @@ def check_packet(pdir):
 def discover():
     out = subprocess.run(["git", "ls-files", "--others", "--exclude-standard", "--", "packets"],
                          cwd=ROOT, capture_output=True, text=True).stdout.split()
-    dirs = sorted({os.path.join(*p.split("/")[:2]) for p in out if p.startswith("packets/") and p.count("/") >= 2})
+    # packets/<stamp>/<card> is three components: the card is the directory that carries SPEC.md, not the stamp
+    dirs = sorted({os.path.join(*p.split("/")[:3]) for p in out if p.startswith("packets/") and p.count("/") >= 3})
     return dirs
 
 

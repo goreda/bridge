@@ -22,7 +22,7 @@ was wanted.
 # <the packet's directory name, exactly>
 
 Project: <middots | gorav | gor | instinct>. Kind: <change | review | report>.
-Base: `<sha of origin/main in the worktree that cut this card, from git rev-parse --short origin/main>`
+Base: `<gorav|middots|gor|instinct> <that tree's commit at the cut>`
 
 The ask, from the <return or card> that named it (<time>): <one paragraph, the seam in the lab's own terms>.
 
@@ -65,8 +65,10 @@ another place.
 
 ## 4. Before the cut commits
 
-1. `git fetch origin && git rev-parse --short origin/main` in the worktree that writes the packet; that sha is the `Base:`
-   line, and the slices in `files/` are cut from that tree, not from a snapshot taken earlier in the night.
+1. `Base:` names the product tree the lab applies the patch to and that tree's commit at the cut, read from the snapshot or
+   export the slices come from (today `gorav 4b651d8d`, `middots e64098d5`). The slices in `files/` are cut from that tree,
+   not from a snapshot taken earlier in the night. When a newer product main exists and the desk cannot read it, the card
+   says so rather than guessing - that is the `mail-status-answer` lesson.
 2. `files/pins.tsv` states byte count and sha256 for every shipped slice, and they match the files in the packet.
 3. The demand line and the name ask for the same thing.
 4. `python3 tools/check-card-shape.py` is green on the packet directories being cut, and `sh docs/bridge/precut.sh` is

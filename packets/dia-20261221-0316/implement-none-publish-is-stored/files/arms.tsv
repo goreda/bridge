@@ -1,0 +1,4 @@
+arm	expected_check
+arm1	read-returns-none-for-missing
+arm2	publish-defaults-old-to-none
+arm3	doc-states-the-conflation

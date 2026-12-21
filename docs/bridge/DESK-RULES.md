@@ -2094,8 +2094,12 @@ both cards came back as verdicts. Nothing about the labs was wrong; the cards we
 
 ## 163. The base is measured at the cut, and the packet carries that base's real slice (main, 2026-12-21)
 
-- `SPEC.md` carries `Base: <sha>`, read from `git rev-parse --short origin/main` in the same command that makes the packet
-  stamp, after a fetch. A base remembered from an earlier round is not a base.
+- `SPEC.md` carries `Base: <product> <sha>`, naming the tree a lab applies the patch to - `gorav`, `middots`, `gor` or
+  `instinct` - and that tree's commit at the cut, read from the snapshot or export the slices were cut from, never from memory.
+  Corrected 2026-12-21 03:16, before any card was cut under this rule: the first wording said `origin/main`, which in a desk
+  worktree is the bridge's own main, and a bridge commit is not a base any lab can apply a patch to. The packet's pins must
+  name the same commit as the `Base:` line, and the gate checks that they do.
+- The bridge's `origin/main` is the landing base for the packet, and it is named in the handover line instead (rule 159).
 - `files/pins.tsv` states byte count and sha256 for every shipped slice, and they match the files in the packet. The
   `mail-status-answer` lesson: a lab that says "the slice is the same as an older version" means the card was cut on a
   stale base, and the card is wrong however well the lab read it.
