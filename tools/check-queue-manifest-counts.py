@@ -19,8 +19,16 @@ manifest in the packet directory at the ref, never against another copy of the q
 queue agreeing with itself is exactly how the eleven got through.
 
 The history half matters for a row that names its packet's earlier manifest - a re-pointed packet keeps the
-digest it was cut with in its state cell (implement-report-legacy-fold-migration carries both 6dfc41fd... and
-6f6f8019...). That is a true record of that packet, so it passes; another packet's digest never does.
+digest it was cut with in its state cell. That is a true record of that packet, so it passes; another packet's
+digest never does.
+
+THE EARLIER-DIGEST ALLOWANCE IS DELIBERATE AND MUST NOT BE TIGHTENED. implement-report-legacy-fold-migration's
+row carries 6dfc41fdbeb7... (the manifest it was cut with) beside 6f6f8019f7e3... (the manifest it has now),
+because that packet's MANIFEST.tsv was rewritten twice and the croupier re-pointed its rows at 04:53:08 on
+2026-12-21. Requiring every cell to equal the current digest would turn that true record red, and the first
+person to hit it would be tempted to delete the historical cell rather than fix the check. The rule is "a
+digest this packet has had", not "the digest it has". What the check is for is a row carrying ANOTHER packet's
+digest, which is the shape that put one card's digest in eleven rows.
 """
 import argparse
 import hashlib
