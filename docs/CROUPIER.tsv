@@ -13562,15 +13562,15 @@ packets/dia-20261220-2335/report-what-cleanup-left/files/src/HLSVODSource.swift	
 packets/dia-20261220-2335/report-what-cleanup-left/files/src/NodeSourcePreparation.swift	goreda/bridge@170bf71bc	report-what-cleanup-left	2026-12-20T23:30:26+03:00				
 packets/dia-20261220-2335/report-what-cleanup-left/files/tests/CleanupLeftoversTests.swift	goreda/bridge@170bf71bc	report-what-cleanup-left	2026-12-20T23:30:26+03:00				
 packets/dia-20261220-2335/report-what-cleanup-left/run.sh	goreda/bridge@170bf71bc	report-what-cleanup-left	2026-12-20T23:30:26+03:00				
-packets/dia-20261221-0059/implement-close-termination-reason/MANIFEST.tsv	goreda/bridge@cd70aa387	implement-close-termination-reason	2026-12-21T01:50:46+03:00				2026-12-21T02:00:28+03:00
-packets/dia-20261221-0059/implement-close-termination-reason/SPEC.md	goreda/bridge@cd70aa387	implement-close-termination-reason	2026-12-21T01:50:46+03:00				2026-12-21T02:00:28+03:00
+packets/dia-20261221-0059/implement-close-termination-reason/MANIFEST.tsv	goreda/bridge@599c9de97417072f7c9d8a17eb694a2f20ea4fec	implement-close-termination-reason	2026-12-21T01:50:46+03:00				2026-12-21T22:12:46+03:00
+packets/dia-20261221-0059/implement-close-termination-reason/SPEC.md	goreda/bridge@599c9de97417072f7c9d8a17eb694a2f20ea4fec	implement-close-termination-reason	2026-12-21T01:50:46+03:00				2026-12-21T22:12:46+03:00
 packets/dia-20261221-0059/implement-close-termination-reason/files/arms.tsv	goreda/bridge@8a7381dfc	implement-close-termination-reason	2026-12-21T01:50:46+03:00				
 packets/dia-20261221-0059/implement-close-termination-reason/files/check.py	goreda/bridge@8a7381dfc	implement-close-termination-reason	2026-12-21T01:50:46+03:00				
 packets/dia-20261221-0059/implement-close-termination-reason/files/fixture/arm1/DecodedFrameLeaseBridge.swift	goreda/bridge@8a7381dfc	implement-close-termination-reason	2026-12-21T01:50:46+03:00				
 packets/dia-20261221-0059/implement-close-termination-reason/files/fixture/arm1/scan.tsv	goreda/bridge@8a7381dfc	implement-close-termination-reason	2026-12-21T01:50:46+03:00				
 packets/dia-20261221-0059/implement-close-termination-reason/files/fixture/arm2/DecodedFrameLeaseBridge.swift	goreda/bridge@8a7381dfc	implement-close-termination-reason	2026-12-21T01:50:46+03:00				
 packets/dia-20261221-0059/implement-close-termination-reason/files/fixture/arm2/scan.tsv	goreda/bridge@8a7381dfc	implement-close-termination-reason	2026-12-21T01:50:46+03:00				
-packets/dia-20261221-0059/implement-close-termination-reason/files/pins.tsv	goreda/bridge@8a7381dfc	implement-close-termination-reason	2026-12-21T01:50:46+03:00				
+packets/dia-20261221-0059/implement-close-termination-reason/files/pins.tsv	goreda/bridge@599c9de97417072f7c9d8a17eb694a2f20ea4fec	implement-close-termination-reason	2026-12-21T01:50:46+03:00				2026-12-21T22:12:46+03:00
 packets/dia-20261221-0059/implement-close-termination-reason/files/slices/DecodedFrameLeaseBridge.swift	goreda/bridge@8a7381dfc	implement-close-termination-reason	2026-12-21T01:50:46+03:00				
 packets/dia-20261221-0059/implement-close-termination-reason/files/slices/scan.tsv	goreda/bridge@8a7381dfc	implement-close-termination-reason	2026-12-21T01:50:46+03:00				
 packets/dia-20261221-0059/implement-close-termination-reason/run.sh	goreda/bridge@8a7381dfc	implement-close-termination-reason	2026-12-21T01:50:46+03:00				
@@ -14692,3 +14692,4 @@ packets/dia-20261221-2130/implement-interval-walk-starts-at-the-window-edge/file
 packets/dia-20261221-2130/implement-interval-walk-starts-at-the-window-edge/files/harness/work-line/check.py	goreda/bridge@d06f84fed1502c8e49fb13d45eefdd1f6646d1ec	implement-interval-walk-starts-at-the-window-edge	2026-12-21T21:33:58+03:00				
 packets/dia-20261221-2130/implement-interval-walk-starts-at-the-window-edge/files/pins.tsv	goreda/bridge@d06f84fed1502c8e49fb13d45eefdd1f6646d1ec	implement-interval-walk-starts-at-the-window-edge	2026-12-21T21:33:58+03:00				
 packets/dia-20261221-2130/implement-interval-walk-starts-at-the-window-edge/run.sh	goreda/bridge@d06f84fed1502c8e49fb13d45eefdd1f6646d1ec	implement-interval-walk-starts-at-the-window-edge	2026-12-21T21:33:58+03:00				
+packets/dia-20261221-0059/implement-close-termination-reason/files/claim-fields.txt	goreda/bridge@599c9de97417072f7c9d8a17eb694a2f20ea4fec	implement-close-termination-reason	2026-12-21T22:12:46+03:00				
