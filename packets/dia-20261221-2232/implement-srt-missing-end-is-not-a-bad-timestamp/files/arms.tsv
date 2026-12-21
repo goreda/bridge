@@ -1,0 +1,4 @@
+arm	expected_check
+arm1	adds-missing-end-names-the-line
+arm2	adds-no-silent-empty-default
+arm3	keeps-coordinate-tail-still-parses

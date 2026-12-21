@@ -1,0 +1,6 @@
+source	shipped_file	lines	bytes	sha256	what
+gorav ed616158 Sources/GorAVSubtitles/SRTParser.swift	files/slices/SRTParser.swift	1-109	6562	56613088d5f8eebe1c64e4954c38c2300845627495dd60d16700c9434ea9f179	the file the tree carries, read from the tree and carried unchanged
+desk reference candidate over that file, no product tree	files/candidate/SRTParser.swift	1-110	6630	21e8bd9536697b5e1a03f4d41cd2920a5d1669476e844a7327dd53003dfa74df	the desk's candidate; not the lab's patch
+fixture arm1, candidate with the empty end refused as badTimestamp	files/fixture/arm1/SRTParser.swift	1-110	6629	12fae3728af8a9e44f73abd446a08aab3b0c2f35715c9e6ea3590600c1279267	detection kept, the wrong refusal
+fixture arm2, candidate with the silent default kept	files/fixture/arm2/SRTParser.swift	1-110	6656	acb2aa8db8c5a9c14010ba0de8aa8ac53fdb19fb333ba6f7dda654f68bad4dcc	the `?? ""` default is back
+fixture arm3, candidate refusing any coordinate tail	files/fixture/arm3/SRTParser.swift	1-111	6747	e3ec25f7f7d0604e1cddee238f1b83935b45f9bd4e7fc8174ce59e106b9ebfbc	the tail rule is broken
