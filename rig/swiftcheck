@@ -102,15 +102,70 @@ run_one() {  # writes the compiler's diagnostics for one file to $2; returns the
   "$SWIFTC" "${FLAGS[@]}" "$f" >"$out" 2>&1
 }
 
+# Sibling modules. The app target imports its own packages (GorAVPlaybackCore, GorAVCore, ...), and a frontend that
+# cannot see them stops at the import and never reaches the lines a Mac build reports (measured 2026-12-22:
+# AppDelegate-Menu.swift:7 no such module 'GorAVPlaybackCore' hid AppDelegate.swift:310). Every target under
+# <tree>/Packages/*/Sources/*/ is built with -emit-module against the stub modules, in discovered dependency order,
+# and the app target is then typechecked against them.
+build_tree_modules() {
+  local root="$1"
+  TREEMOD="$WORK/treemod"
+  mkdir -p "$TREEMOD" || return 1
+  local stamp now
+  now=$(find "$root"/Packages -type f -name '*.swift' -print0 2>/dev/null | sort -z | xargs -0 cat | sha256sum | cut -d' ' -f1)
+  stamp="$TREEMOD/.stamp"
+  [ "$(cat "$stamp" 2>/dev/null)" = "$now" ] && return 0
+  local d n round built
+  for round in 1 2 3 4 5 6 7 8; do
+    built=0
+    for d in "$root"/Packages/*/Sources/*/; do
+      [ -d "$d" ] || continue
+      n="$(basename "$d")"
+      [ -f "$TREEMOD/$n.swiftmodule" ] && continue
+      mapfile -t tf < <(find "$d" -name '*.swift' | sort)
+      [ "${#tf[@]}" -gt 0 ] || continue
+      if "$SWIFTC" -emit-module -parse-as-library -suppress-warnings -swift-version 5 \
+           -module-name "$n" -emit-module-path "$TREEMOD/$n.swiftmodule" \
+           -module-cache-path "$MODCACHE" -I "$STUBMOD" -I "$TREEMOD" \
+           "${CLANG_MODS[@]}" "${tf[@]}" >"$WORK/tree-$n.log" 2>&1; then
+        built=$((built+1))
+      fi
+    done
+    [ "$built" -eq 0 ] && break
+  done
+  echo "$now" > "$stamp"
+}
+
 TMP="$(mktemp -d "${TMPDIR:-/tmp}/swiftcheck.XXXXXX")" || exit 2
 trap 'rm -rf "$TMP"' EXIT
 pids=(); outs=(); files=()
 i=0
+# Module mode. A file that lives in a SwiftPM target is typechecked with the target's other files, because a
+# per-file typecheck cannot see its own siblings: it reports a hole ("cannot find 'PdfPages'") where the Mac build
+# reports the real defect ("does not conform to PlayerCommandTransport"), and the real line is lost (measured
+# 2026-12-22 on the containment train). Loose files - the cases - stay per-file.
+group_of() {
+  case "$1" in
+    */Sources/*) local pre="${1%%/Sources/*}" rest="${1#*/Sources/}"
+                 printf '%s\n' "$pre/Sources/${rest%%/*}";;
+  esac
+}
+declare -A seen_group=() seen_tree=()
 for f in "${FILES[@]}"; do
   [ -f "$f" ] || { echo "swiftcheck: no such file: $f" >&2; exit 2; }
-  i=$((i+1)); out="$TMP/out.$i"
-  run_one "$f" "$out" & pids+=($!); outs+=("$out"); files+=("$f")
-  # Keep JOBS compilers alive at once; one CPU does best with one.
+  grp="$(group_of "$f")"
+  if [ -n "$grp" ]; then
+    [ -n "${seen_group[$grp]:-}" ] && continue
+    seen_group[$grp]=1
+    mapfile -t grp_files < <(find "$grp" -name '*.swift' | sort)
+    tree="${grp%%/Sources/*}"
+    if [ -z "${seen_tree[$tree]:-}" ]; then seen_tree[$tree]=1; build_tree_modules "$tree"; fi
+    i=$((i+1)); out="$TMP/out.$i"
+    ( "$SWIFTC" "${FLAGS[@]}" -I "$TREEMOD" "${grp_files[@]}" >"$out" 2>&1 ) & pids+=($!); outs+=("$out"); files+=("$grp (module, ${#grp_files[@]} files)")
+  else
+    i=$((i+1)); out="$TMP/out.$i"
+    run_one "$f" "$out" & pids+=($!); outs+=("$out"); files+=("$f")
+  fi
   while [ "$(jobs -rp | wc -l)" -ge "$JOBS" ]; do wait -n 2>/dev/null || break; done
 done
 for p in "${pids[@]}"; do wait "$p"; done
@@ -133,6 +188,10 @@ done
 # Scenario mode: the same compiler, held to a recorded expectation instead of a count.
 if [ -n "$CASES" ]; then
   [ -f "$CASES" ] || { echo "swiftcheck: no scenario set at $CASES" >&2; exit 2; }
+  # The set names its files relative to this script's directory, and the compiler prints the path it was handed:
+  # run from anywhere else and every pattern misses, reporting an empty "got" for a diagnostic that was printed
+  # (measured 2026-12-22: pass=1 fail=3 with "got:" blank while the same file printed both errors).
+  cd "$HERE" || exit 2
   pass=0; fail=0; last_out=""
   while IFS=$'\t' read -r cf cline ctext; do
     case "$cf" in ''|'#'*) continue;; esac
