@@ -266,5 +266,5 @@ implement-multiplier-reports-why-it-is-one	1ns	packets/dia-20261221-0531/impleme
 implement-token-read-reports-its-failure	in2	packets/dia-20261221-0520/implement-token-read-reports-its-failure	2026-12-21T05:20:00+0300	6e657d5d9a623ddbe0bf123329aa89e99c0106edd46f7a02327754e36db168c8		
 report-delivered-hud-grain-bytes	1ns	packets/dia-20261221-0539/report-delivered-hud-grain-bytes	2026-12-21T05:39:00+0300	acaa6c8988a4eb4947aa5ef3b6040ab59ca3ab94f4c1dae9147dc3bd34e7828d		
 implement-stash-backup-reports-its-state	in2	packets/dia-20261221-0616/implement-stash-backup-reports-its-state	2026-12-21T06:16:00+0300	564c5266548338da2c1d2c7d7699e88cbd96151232e28aa98082e18d111c6101		
-implement-node-source-refusal-witness	1ns	packets/dia-20261221-0617/implement-node-source-refusal-witness	2026-12-21T06:17:00+0300	fda44870bffb2ceac66591a9a2a3ccdeb501ec315d8173e565745d1495013012		
-implement-hls-vod-refusal-witness	in2	packets/dia-20261221-0617/implement-hls-vod-refusal-witness	2026-12-21T06:17:00+0300	f034cbbeaecbb561a72de4b6377457515e20f89c62972640625a994b16402086		
+implement-node-source-refusal-witness	1ns	WITHDRAWN packets/dia-20261221-0617/implement-node-source-refusal-witness	2026-12-21T06:17:00+0300			
+implement-hls-vod-refusal-witness	in2	WITHDRAWN packets/dia-20261221-0617/implement-hls-vod-refusal-witness	2026-12-21T06:17:00+0300			

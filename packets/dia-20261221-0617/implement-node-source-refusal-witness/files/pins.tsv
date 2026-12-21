@@ -1,4 +1,0 @@
-source	shipped_file	lines	bytes	sha256	what
-goreda/gorav@8fdefc2a Sources/GorAVPlaybackCore/NodeSourcePreparation.swift (repository API read, 06:17 +0300)	files/slices/NodeSourcePreparation.swift	1-206	13346	40a089189f87f6ea9058080cfb0d4c8c7a9184212435167fe1331075be287f88	the file the witness reads
-goreda/gorav@8fdefc2a Sources/GorAVPlaybackCore/NodeSourcePreparation.swift (whole file)	-	-	-	40a089189f87f6ea9058080cfb0d4c8c7a9184212435167fe1331075be287f88	the whole-file digest the slice is cut from
-scan of the shipped range	files/slices/scan.tsv	1-5	174	f5ea076c030d9a9e65869ab734fea6bc2dd55e68df6c2b0bf8093877093a08f2	member references per row
