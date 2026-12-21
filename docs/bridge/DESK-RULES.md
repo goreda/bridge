@@ -2462,8 +2462,9 @@ never recorded, so it could not be filled truthfully for the rows that were empt
 
 The column is removed from the header and from every row. Nothing else changes: `status` already carries the send
 time, the ruling and the pin (rule 108 governs an empty status), and `verdict_source` names where the ruling was
-read. **How many cards are running** is the rows whose status cell begins `dispatched` and names no verdict - the
-count is read from that one field.
+read. **How many cards are running** is the rows whose status cell begins `sent` or `dispatched` and names
+no verdict, and a verdict is any of `returned`, `accepted`, `refused`, `blocked`, `withdrawn` - a blocked card answered,
+and a ledger that records only accepts and refusals reads a blocked card as silence. The count is read from that one field.
 
 `tools/check-receipt-manifests.py` found the status by counting to index 6, which the removal would have turned
 into `verdict_source`: every DISPATCH receipt would have stopped being a receipt without the gate going red. It
