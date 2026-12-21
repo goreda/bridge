@@ -80,8 +80,24 @@ def check_packet(pdir):
             fail(name, "162 SPEC carries %d acceptance sentences; the dispatch carries one" % (len(others) + 1))
 
     base = [ln for ln in lines if re.match(r"^Base:\s*[a-z]+\s+`?[0-9a-f]{7,40}`?\s*$", ln.strip())]
-    if not base:
-        fail(name, "163 no `Base: <product> <sha>` line naming the tree this card was cut from")
+    unresolved = [ln for ln in lines if re.match(r"^Base:\s*[a-z]+\s+unreproducible\s*\(.+\)\s*$", ln.strip())]
+    if unresolved:
+        # Rule 163, second form (main, 2026-12-21): a card cut from a tree state no commit carries names that
+        # fact instead of a sha. Forcing a sha here produced a wrong ref on the 0752 card - a ref that resolves
+        # nowhere is worse than a card that says so. The card's ground is the digests its pins carry.
+        product = re.split(r"\s+", unresolved[0].split(":", 1)[1].strip())[0]
+        pins_probe = os.path.join(pdir, "files", "pins.tsv")
+        digests = 0
+        if os.path.isfile(pins_probe):
+            with open(pins_probe, encoding="utf-8") as fh:
+                fh.readline()
+                for row in fh:
+                    if len(row.rstrip("\n").split("\t")) >= 5 and re.match(r"^[0-9a-f]{64}$", row.split("\t")[4].strip()):
+                        digests += 1
+        if not digests:
+            fail(name, "163 Base says %s unreproducible, and no pins row carries a slice digest to stand on" % product)
+    elif not base:
+        fail(name, "163 no `Base: <product> <sha>` line naming the tree this card was cut from, and no `Base: <product> unreproducible (<reason>)` line either")
     else:
         product, got = re.split(r"\s+", base[0].split(":", 1)[1].strip())
         got = got.strip("`")

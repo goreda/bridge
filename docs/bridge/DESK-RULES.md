@@ -2099,6 +2099,12 @@ both cards came back as verdicts. Nothing about the labs was wrong; the cards we
   Corrected 2026-12-21 03:16, before any card was cut under this rule: the first wording said `origin/main`, which in a desk
   worktree is the bridge's own main, and a bridge commit is not a base any lab can apply a patch to. The packet's pins must
   name the same commit as the `Base:` line, and the gate checks that they do.
+- Second form (main, 2026-12-21): when the cut came from a tree state that no commit carries, the line reads
+  `Base: <product> unreproducible (<one line: what was checked and what it showed>)`, and the card's ground is the digests
+  its pins carry. Forcing a sha here writes a ref that resolves nowhere - the 0752 card named `instinct a90add0ddd`, which is
+  in no ref of `goreda/instinct`, and restamping it to main would have named a commit whose tree does not hold the slices
+  either (42 of the pinned paths absent, 8 present with different bytes, 0 matching). A card that says it cannot name its
+  base is honest; a card that names a commit the bytes are not at is the failure rule 163 exists to stop.
 - The bridge's `origin/main` is the landing base for the packet, and it is named in the handover line instead (rule 159).
 - `files/pins.tsv` states byte count and sha256 for every shipped slice, and they match the files in the packet. The
   `mail-status-answer` lesson: a lab that says "the slice is the same as an older version" means the card was cut on a

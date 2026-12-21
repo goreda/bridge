@@ -1,5 +1,5 @@
 path	bytes	sha256	role
-SPEC.md	7601	335e0748bdda020446625c606bb018f704ada39626c9170ddf8929c08d319783	card
+SPEC.md	7769	d9b5e1444d8a2ead6712f4f229d2f07557374082fb89d724c9799d4fd6903d6b	card
 files/arms.tsv	156	5cdcd7345612f683b6b72573329d0dc3f466ebe632f4df4e90a2318daceabb2a	data
 files/check.py	6810	5bc10b13a70e0446d7e45a23a63af127038c71a6b0debd312d86a77ba3d60a89	payload
 files/fixture/audiofont-all-four/slices/Tests/Harness/AudioFont/run.sh	245	ae0bc996ff2413e94639ac1f141e26a6cd24332abc27857961f7c9908f2c6847	data
