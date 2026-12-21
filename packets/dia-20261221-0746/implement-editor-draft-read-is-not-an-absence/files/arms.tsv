@@ -1,0 +1,4 @@
+arm	expected_check
+arm1	the-read-swallows-its-failure
+arm2	the-load-writes-over-the-slot-it-read
+arm3	no-answer-distinguishes-the-cases

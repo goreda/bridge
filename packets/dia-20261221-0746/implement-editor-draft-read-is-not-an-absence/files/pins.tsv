@@ -1,0 +1,4 @@
+source	shipped_file	lines	bytes	sha256	what
+goreda/middots@a9bb2dfc91c2d176c8d00c13ffee1cff5162e5c9 admin-code.js (repository API read, 07:46 +0300)	files/slices/admin-code.js	1-865	47299	c4c098f0f78cfafd8b3ad4c4a9b1449a3266866511ea77c8bc2b26ac172653dc	the file at main
+goreda/middots@a9bb2dfc91c2d176c8d00c13ffee1cff5162e5c9 admin-code.js (whole file)	-	-	-	c4c098f0f78cfafd8b3ad4c4a9b1449a3266866511ea77c8bc2b26ac172653dc	the whole-file digest the slice is cut from
+scan of the shipped range	files/slices/scan.tsv	1-5	186	c744e2e42a85247a046d4698168156805f99fb387aebcb71c2c8d6d9f2486466	member references per row
