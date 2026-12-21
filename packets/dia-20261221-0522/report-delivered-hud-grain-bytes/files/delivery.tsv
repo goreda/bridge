@@ -1,0 +1,5 @@
+# the delivered rows this card points the lab at, copied verbatim from snapshots/ec7aa855e-vendor-provision/archive/gor/architecture/delivery.tsv
+path	sha256	mode
+Resources/vendor/mpv/scripts/photon-grain.lua	77b9709d678f4ebed700f566f7c82107f9e9f03e775a112298c87e491a012a91	0o644
+Resources/vendor/mpv/scripts/photon-hud.lua	2752d3b0d4df51c0a8d916631f85fd4f176574f7365c49a24c1bd1731b0e6418	0o644
+Tests/Photon/measure_write_step.py	f05916ce883d80a332fb643a998f46e2e916bd883ccc9c9f7a8ad813b8451af6	0o755
