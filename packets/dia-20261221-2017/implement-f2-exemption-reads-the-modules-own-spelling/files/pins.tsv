@@ -1,0 +1,2 @@
+source	shipped_file	lines	bytes	sha256	what
+gor tree 5095046be gate check-structure-before.sh	files/check-structure-before.sh	-	27444	08fff5a53905e8170758221fda3d778d3514b26296dc4fad106e673781f099a9	the gate as the gor tree ships it, the bytes the F2 diff applies to
