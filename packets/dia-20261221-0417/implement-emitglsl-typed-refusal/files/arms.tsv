@@ -1,0 +1,4 @@
+arm	expected_check
+arm1	the-compute-refusal-is-shader-text
+arm2	temporal-appends-phase2
+arm3	the-caller-reads-a-string-main

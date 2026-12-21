@@ -1,0 +1,5 @@
+source	shipped_file	lines	bytes	sha256	what
+goreda/gorav@85b69cc63c5550d85c62dcb655502dba06eb6131 Sources/GorAVPlaybackCore/PhotonSharpShaderGenerator.swift (repository API read, 04:17 +0300)	files/slices/PhotonSharpShaderGenerator.swift	1-738	28624	1a596d389891e825941971244b29ddeff6e43e2c773294bd3c7fc6ebed5c3d59	the file at main
+goreda/gorav@85b69cc63c5550d85c62dcb655502dba06eb6131 Sources/GorAVPlaybackCore/PhotonSharpShaderGenerator.swift (repository API read, 04:17 +0300) (whole file)	-	-	-	1a596d389891e825941971244b29ddeff6e43e2c773294bd3c7fc6ebed5c3d59	the whole-file digest the slice is cut from
+goreda/gorav@85b69cc63c5550d85c62dcb655502dba06eb6131 Sources/photon-sharp-tests/main.swift (repository API read, 04:17 +0300)	files/slices/photon-sharp-tests-main.swift	25-35	486	910ad50d6565f8090c2ec151e51e8eacbc48d9f8b1aae3f1bfe2fb18fe59d4a2	the one caller, its two emitGLSL lines
+scan of the shipped range	files/slices/scan.tsv	1-3	122	2d9ae77935da9465ccf5c9352da35d287cc661621230b31b7b3ba2c800771cb1	member references per row

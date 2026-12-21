@@ -1,0 +1,4 @@
+arm	expected_check
+arm1	the-save-failure-is-swallowed
+arm2	the-problem-is-shown-as-a-status
+arm3	the-save-writes-the-whole-layout
