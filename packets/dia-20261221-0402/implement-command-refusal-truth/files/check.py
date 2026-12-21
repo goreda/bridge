@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """implement-command-refusal-truth: the gap the implementation must close."""
-import pathlib, sys
+import pathlib, re, sys
 root = pathlib.Path(sys.argv[1])
 first = int((root / 'first_line.txt').read_text().strip())
 T = (root / 'PhotonSharpRuntime.swift').read_text(encoding='utf-8').split('\n')
@@ -20,4 +20,9 @@ check('the-shared-update-call', line(126) == 'update(now);return true', 'line 12
 check('fine-coarse-has-a-default', 'value ?? 0.5' in line(113), 'line 113: %r' % line(113))
 check('noise-gate-has-a-default', 'value ?? 0.1' in line(114), 'line 114: %r' % line(114))
 check('an-unknown-name-answers-false', line(124) == 'default:return false', 'line 124: %r' % line(124))
+keys = set()
+for n in range(130, 142):
+    for m in re.finditer(r'\"([A-Z_]+)\":', line(n)):
+        keys.add(m.group(1))
+check('parameters-keys-are-nineteen', len(keys) == 19, '%d distinct keys: %s' % (len(keys), ','.join(sorted(keys))))
 sys.exit(1 if fails else 0)

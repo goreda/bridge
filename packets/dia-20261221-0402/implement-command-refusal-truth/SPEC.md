@@ -33,12 +33,12 @@ Nothing outside this file was searched; the host that sends these messages is NO
    its effect; a command that cannot run does not return true. `false` keeps its one meaning: an unknown name (`:124`).
 3. The documented defaults keep returning true when they apply (`:113` 0.5, `:114` 0.1), and `photon-sharp-toggle` (`:108`) still
    needs no value. Temporal mode is its own property: the setter that changes it runs the same `update(now)` its siblings run
-   (`:123` before `:126`), and that update adds no key to and removes no key from the 20-key `parameters` contract (`:130-141`).
+   (`:123` before `:126`), and that update adds no key to and removes no key from the 19 keys of `parameters` (`:130-141`).
 
 ## What it must not break
 
 The two documented defaults stay exactly as they are; `false` is returned for an unknown name and for nothing else; every clamp
-bound and every field stays; `parameters` keeps its 20 keys and their meanings, before and after any command; a bad value - NaN or
+bound and every field stays; `parameters` keeps its 19 keys and their meanings, and no new key is added, before and after any command; a bad value - NaN or
 infinite - still throws `invalidValue` before any state moves (`:106`); and `command` still validates the time first (`:105`).
 
 Acceptance is measurable in three parts: a known command that needs a value, sent without one, throws `missingValue` and leaves
@@ -46,6 +46,6 @@ Acceptance is measurable in three parts: a known command that needs a value, sen
 when the command applied - every applying command answers true, an unknown name answers false and touches nothing, and
 `photon-sharp-fine-coarse` and `photon-sharp-noise-gate` sent with no value still apply 0.5 and 0.1 and answer true; and
 `photon-sharp-set-temporal-mode` with a value applies its own property, runs the same update as its siblings, and leaves
-`parameters` with exactly its 20 keys before and after.
+`parameters` with exactly its 19 keys, and no twentieth invented, before and after.
 
 Executable acceptance: the desk runs `bash run.sh` and its output stands alone. The lab delivers a patch applicable to `85b69cc6`, the acceptance tests named above, and one LEDGER row.
