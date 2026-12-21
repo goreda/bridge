@@ -2359,3 +2359,37 @@ So:
 3. **A relay is not a return.** A message that a card is coming back is not evidence that anyone saw the packet.
 4. **When a wrong attribution is found, the card names where it came from** - the SPEC line, the relay, the row - so the
    same upgrade does not happen again.
+
+## 176. A patch may not delete a line it does not own (main, 2026-12-21)
+
+A patch cut on an older base carries its diff against that base. When the base is behind main, the lines that landed in between
+appear as deletions the patch never meant to make - and they are carried out when it applies. On 2026-12-21 the 1363 patch deleted
+rule 173 and its Revision 9 line this way: the desk had copied a whole shared file out of a worktree based on an older commit, so the
+patch's hunk described the rule as text to remove. The croupier caught it, restored 173 with the 1353 text, and recorded the reason
+as Revision 10.
+
+So:
+
+1. **Refresh and pin before cutting.** `git fetch` immediately before the cut, and the patch's base is exactly `origin/main` at that
+   moment. A base older than the tip is not a base; it is a promise to delete whatever landed in between.
+2. **Never copy a shared file from another worktree.** A packet's own files may be copied whole. A file that others also edit -
+   the rules, the queues, the logs - is only ever appended to, by extracting the section this cut adds and writing it onto the
+   tip's own copy.
+3. **The gate is `foreign_deleted_rows = 0`.** A patch may delete lines only inside the packet directories it creates and the files
+   it names as its own. Every other deletion is foreign and must be zero; `foreign_rows` counts additions and cannot see this.
+4. **When a foreign deletion is found**, the cut is red until the base is the tip again, and the card says what was carried.
+
+## 177. The claim's fields are listed, and a gate proves the checker reads them (main, 2026-12-21)
+
+This is a gate, not a rule to keep in mind. On 2026-12-21 nine re-cut rounds were spent on cards whose checker read less than the
+claim: a `write` reason, the `n=` of a printed line, the interval that straddles the window, a numeric quota code. Rule 173 says the
+fixture reads the surface the claim names; nothing checked that it did.
+
+So a card carries `files/claim-fields.txt`: one field per line, each a literal string the claim is about - a printed field name
+(`n=`, `win=`), an object field (`write`, `broken`, `records`, `failed`), a value the code publishes. The gate,
+`tools/check-claim-fields.py`, reads that list and the card's checker and fails the cut when a listed field does not appear in the
+checker at all. A field the claim names and the checker never reads is the failure this gate exists for.
+
+`docs/bridge/precut.sh` runs it for every packet a cut adds, so a card cannot be cut without the list and without the checker reading
+every field on it. A card whose claim is a printed line the desk cannot run still lists the fields and still names the lab's test as
+the witness; the gate only proves the desk's own checks read what the card says they read.
