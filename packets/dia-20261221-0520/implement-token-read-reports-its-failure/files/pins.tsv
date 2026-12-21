@@ -1,0 +1,4 @@
+source	shipped_file	lines	bytes	sha256	what
+goreda/middots@a9bb2dfc91c2d176c8d00c13ffee1cff5162e5c9 pieces.js (repository API read, 05:19 +0300)	files/slices/pieces.js	1-158	8982	ccaad5679612716a14c00b56ac0dd84b5057c722cfe88da777172d63f676963e	the file at main
+goreda/middots@a9bb2dfc91c2d176c8d00c13ffee1cff5162e5c9 pieces.js (whole file)	-	-	-	ccaad5679612716a14c00b56ac0dd84b5057c722cfe88da777172d63f676963e	the whole-file digest the slice is cut from
+scan of the shipped range	files/slices/scan.tsv	1-5	149	28378f6220359fc39127b046ce93011eb72ffe8bf3b54f5b0e0c3149b0a13e1a	member references per row

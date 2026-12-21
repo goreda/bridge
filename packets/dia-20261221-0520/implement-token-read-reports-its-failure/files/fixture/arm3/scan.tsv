@@ -1,0 +1,5 @@
+name	references	files_searched
+reads of the token key	1	1
+callers of the read	3	1
+writes of the token key	0	1
+answers that distinguish the cases	0	1
