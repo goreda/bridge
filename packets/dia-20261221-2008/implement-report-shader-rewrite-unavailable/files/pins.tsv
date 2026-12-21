@@ -1,0 +1,2 @@
+source	shipped_file	lines	bytes	sha256	what
+gor tree 18e767792 slice PhotonSharpShaderGenerator.swift	files/slices/PhotonSharpShaderGenerator.swift	738	28624	1a596d389891e825941971244b29ddeff6e43e2c773294bd3c7fc6ebed5c3d59	the baseline slice the card is written against, carried here so the pin and the bytes travel together
