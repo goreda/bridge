@@ -13740,8 +13740,8 @@ packets/dia-20261221-0402/implement-reload-guard-without-storage/files/slices/fi
 packets/dia-20261221-0402/implement-reload-guard-without-storage/files/slices/release-watch.js	goreda/bridge@4dc5a3d0b	implement-reload-guard-without-storage	2026-12-21T04:03:02+03:00				
 packets/dia-20261221-0402/implement-reload-guard-without-storage/files/slices/scan.tsv	goreda/bridge@4dc5a3d0b	implement-reload-guard-without-storage	2026-12-21T04:03:02+03:00				
 packets/dia-20261221-0402/implement-reload-guard-without-storage/run.sh	goreda/bridge@4dc5a3d0b	implement-reload-guard-without-storage	2026-12-21T04:03:02+03:00				
-packets/dia-20261221-0417/implement-emitglsl-typed-refusal/MANIFEST.tsv	goreda/bridge@70d37ea33	implement-emitglsl-typed-refusal	2026-12-21T04:18:40+03:00				
-packets/dia-20261221-0417/implement-emitglsl-typed-refusal/SPEC.md	goreda/bridge@70d37ea33	implement-emitglsl-typed-refusal	2026-12-21T04:18:40+03:00				
+packets/dia-20261221-0417/implement-emitglsl-typed-refusal/MANIFEST.tsv	goreda/bridge@3b2986656	implement-emitglsl-typed-refusal	2026-12-21T04:18:40+03:00				2026-12-21T04:20:55+03:00
+packets/dia-20261221-0417/implement-emitglsl-typed-refusal/SPEC.md	goreda/bridge@3b2986656	implement-emitglsl-typed-refusal	2026-12-21T04:18:40+03:00				2026-12-21T04:20:55+03:00
 packets/dia-20261221-0417/implement-emitglsl-typed-refusal/files/arms.tsv	goreda/bridge@70d37ea33	implement-emitglsl-typed-refusal	2026-12-21T04:18:40+03:00				
 packets/dia-20261221-0417/implement-emitglsl-typed-refusal/files/check.py	goreda/bridge@70d37ea33	implement-emitglsl-typed-refusal	2026-12-21T04:18:40+03:00				
 packets/dia-20261221-0417/implement-emitglsl-typed-refusal/files/fixture/arm1/PhotonSharpShaderGenerator.swift	goreda/bridge@70d37ea33	implement-emitglsl-typed-refusal	2026-12-21T04:18:40+03:00				
@@ -13759,15 +13759,15 @@ packets/dia-20261221-0417/implement-emitglsl-typed-refusal/files/fixture/arm3/fi
 packets/dia-20261221-0417/implement-emitglsl-typed-refusal/files/fixture/arm3/first_line.txt	goreda/bridge@70d37ea33	implement-emitglsl-typed-refusal	2026-12-21T04:18:40+03:00				
 packets/dia-20261221-0417/implement-emitglsl-typed-refusal/files/fixture/arm3/photon-sharp-tests-main.swift	goreda/bridge@70d37ea33	implement-emitglsl-typed-refusal	2026-12-21T04:18:40+03:00				
 packets/dia-20261221-0417/implement-emitglsl-typed-refusal/files/fixture/arm3/scan.tsv	goreda/bridge@70d37ea33	implement-emitglsl-typed-refusal	2026-12-21T04:18:40+03:00				
-packets/dia-20261221-0417/implement-emitglsl-typed-refusal/files/pins.tsv	goreda/bridge@70d37ea33	implement-emitglsl-typed-refusal	2026-12-21T04:18:40+03:00				
+packets/dia-20261221-0417/implement-emitglsl-typed-refusal/files/pins.tsv	goreda/bridge@3b2986656	implement-emitglsl-typed-refusal	2026-12-21T04:18:40+03:00				2026-12-21T04:20:55+03:00
 packets/dia-20261221-0417/implement-emitglsl-typed-refusal/files/slices/PhotonSharpShaderGenerator.swift	goreda/bridge@70d37ea33	implement-emitglsl-typed-refusal	2026-12-21T04:18:40+03:00				
 packets/dia-20261221-0417/implement-emitglsl-typed-refusal/files/slices/first_line-caller.txt	goreda/bridge@70d37ea33	implement-emitglsl-typed-refusal	2026-12-21T04:18:40+03:00				
 packets/dia-20261221-0417/implement-emitglsl-typed-refusal/files/slices/first_line.txt	goreda/bridge@70d37ea33	implement-emitglsl-typed-refusal	2026-12-21T04:18:40+03:00				
 packets/dia-20261221-0417/implement-emitglsl-typed-refusal/files/slices/photon-sharp-tests-main.swift	goreda/bridge@70d37ea33	implement-emitglsl-typed-refusal	2026-12-21T04:18:40+03:00				
 packets/dia-20261221-0417/implement-emitglsl-typed-refusal/files/slices/scan.tsv	goreda/bridge@70d37ea33	implement-emitglsl-typed-refusal	2026-12-21T04:18:40+03:00				
 packets/dia-20261221-0417/implement-emitglsl-typed-refusal/run.sh	goreda/bridge@70d37ea33	implement-emitglsl-typed-refusal	2026-12-21T04:18:40+03:00				
-packets/dia-20261221-0417/implement-report-unsaved-mailing-layout/MANIFEST.tsv	goreda/bridge@70d37ea33	implement-report-unsaved-mailing-layout	2026-12-21T04:18:40+03:00				
-packets/dia-20261221-0417/implement-report-unsaved-mailing-layout/SPEC.md	goreda/bridge@70d37ea33	implement-report-unsaved-mailing-layout	2026-12-21T04:18:40+03:00				
+packets/dia-20261221-0417/implement-report-unsaved-mailing-layout/MANIFEST.tsv	goreda/bridge@3b2986656	implement-report-unsaved-mailing-layout	2026-12-21T04:18:40+03:00				2026-12-21T04:20:55+03:00
+packets/dia-20261221-0417/implement-report-unsaved-mailing-layout/SPEC.md	goreda/bridge@3b2986656	implement-report-unsaved-mailing-layout	2026-12-21T04:18:40+03:00				2026-12-21T04:20:55+03:00
 packets/dia-20261221-0417/implement-report-unsaved-mailing-layout/files/arms.tsv	goreda/bridge@70d37ea33	implement-report-unsaved-mailing-layout	2026-12-21T04:18:40+03:00				
 packets/dia-20261221-0417/implement-report-unsaved-mailing-layout/files/check.py	goreda/bridge@70d37ea33	implement-report-unsaved-mailing-layout	2026-12-21T04:18:40+03:00				
 packets/dia-20261221-0417/implement-report-unsaved-mailing-layout/files/fixture/arm1/admin-mailing.js	goreda/bridge@70d37ea33	implement-report-unsaved-mailing-layout	2026-12-21T04:18:40+03:00				
