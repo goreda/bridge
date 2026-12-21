@@ -2,6 +2,10 @@ Numbering note: rule 54 is absent. Rule 9 appeared twice until 2026-12-20: the s
 # Desk rules
 
 In force from 2026-12-11 00:05. Sources: architect blocks dia-20261210-2355 (C, D, E, F, G), dia-20261210-2355-add (H, I, J, K) and dia-20261211-0005 (clock, trigger, service times, STATE line). The seat is named in `docs/SEATS.md`.
+Revision 4, 2026-12-21 09:31: rules 165-167 added, the three witness rules the shelf-load card paid for. This file begins recording its
+revisions here; the desk's earlier revision numbers were kept in its own notes, not in this file. The desk's addition sheet numbered these
+158-160, which were already in force (158 release point, 159 cut handover, 160 implement- delivery), so they are placed as 165-167 after 164
+and nothing else was renumbered.
 
 ## 1. Clock and trigger
 
@@ -2135,3 +2139,30 @@ $ python3 tools/check-card-shape.py <the same packet with its last line in the i
 CARD_SHAPE_OK cards=1 fail=0
 ```
 
+## 165. A card does not assert user-visible text unless the card itself supplies that text (main, 2026-12-21)
+
+Assert behavior; assert wording only where the card's own text gives the wording. The shelf-load card asserted four
+exact strings its body never fixed, and when the wording that landed was the product's own choice ("the archive isn't
+available", "the shelf's saved state isn't available") the witness reported four falls on work that was correct and
+complete. Measured at the desk: the accepted candidate byte-image with only those two strings changed to the landed
+wording - nothing else touched, 5,907 -> 5,937 B - passes 2 of 6 and fails 4, and all four failures are text
+assertions (cases 1, 3, 4, 5); the two behavior cases (2, 6) pass. A witness that cannot separate "the behavior is
+wrong" from "the sentence is different" hands the desk a verdict it has to overrule, which is the same cost as a
+witness that misses the defect.
+
+## 166. A witness pin names the bytes it is evidence for (main, 2026-12-21)
+
+If a close says the acceptance ran on the landed bytes, the witness's own sha256 pin must be the landed file's hash,
+not the candidate's. Otherwise the sentence cannot be built at all: the shelf-load `acceptance.cjs` line 5 pins
+`53d750e1...`, the accepted candidate itself, so on any other byte-image the script dies at that assertion before a
+single case runs - measured on the landed-wording image, strict-equal failure, no case output. Two honest forms:
+bind the pin to the landed blob, or write the evidence as "ran on the candidate bytes" and say the landed bytes were
+compared by blob/sha instead. The editor-draft close is the correct shape: pin = candidate = landed file
+(`5e83c80d...`, 876 lines / 47,859 B), so "the witness ran 5/5 on the landed bytes" is a sentence the pin supports.
+
+## 167. An unconditional "PASS n/n" summary line is banned (main, 2026-12-21)
+
+The summary must print from the real counters. The shelf-load `acceptance.cjs` line 70 prints `PASS 6/6 synthetic
+cases` outside any conditional: with four cases fallen it still printed it. That is exactly the class the desk
+hunts - green, and it saw nothing. A witness's closing line is not evidence; its PASS/FAIL lines are, and a summary
+that cannot disagree with them is worse than no summary.
