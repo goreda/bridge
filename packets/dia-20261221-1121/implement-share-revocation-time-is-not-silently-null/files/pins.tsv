@@ -1,0 +1,5 @@
+source	shipped_file	lines	bytes	sha256	what
+goreda/middots@92beefc85b share.js (read 11:21 +0300)	files/slices/share.js	1-218	12393	f59766d0da650c3f4539030b7d1166b121e4411c1fc10e45db06b9627b4108f9	the file the card reads, byte-identical to the repo blob
+desk fixture, not a repo file	files/fixture/fixed/share.js	-	12487	9fbfb48158fdda66ae367cd8a2a5239be5b9f18e57a28c3f043b7ffd41f41fac	the green arm
+desk fixture, not a repo file	files/fixture/broken/share.js	-	12430	5633b4a9cf510f7b8042211d11dc788c34c238292853576c506ff2d8e38c4070	the red arm
+scan of the shipped range	files/arms.tsv	-	81	36ec95b3c99f064ee2c72fdde1ef95ef65fb4903f12dd5b13428a2ad833dfaf9	the arms
