@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""A card patch may touch its own rows in the queue and returns files, and nobody else's.
+
+Usage: tools/check-patch-queue-hunks.py <patch> [<patch> ...]
+
+Why this exists (2026-12-21): the 0746 v4 cut carried a file-wide
+`re.sub(r'sha256=[0-9a-f]{64}', ...)` and rewrote the manifest digest in eleven earlier queue rows, each
+replaced by its own card's digest. The hunk shape said so before anything landed - 12 insertions / 11
+deletions where an append is 1 insertion / 0 - but nothing read the shape, so the patch was applied and the
+damage reached main. The digest gate in tools/check-queue-manifest-counts.py catches that damage after it
+lands; this check catches the patch before it does.
+
+The rule, as intent rather than a number:
+
+  a queue or returns hunk may add a row, may correct its own row, and may drop the file's trailing blank
+  line; any row line - added or deleted - that names a card other than the patch's own card is a failure.
+
+So an append that tidies the file's last blank line (1+/1-) passes, a card correcting its own row (1+/1-)
+passes, and the v4 shape (1+/1- on eleven foreign rows) fails with the foreign card named beside the patch's
+own card. The patch's own cards are the card directories it carries under packets/<dia>/<card>/; a queue-only
+patch (a restamp, a withdrawal) has none, so its own card is taken from the rows it adds.
+
+A deliberate cross-card edit - withdrawing another card's row - is exactly the thing a human should look at,
+so this exits 1 and says whose row it was rather than guessing an exemption.
+"""
+import re
+import sys
+
+ROW = re.compile(r'^\| `([^`]+)`')
+PACKET = re.compile(r'^[+-]{3} [ab]/(packets/[^/]+/([^/]+))/')
+FILE = re.compile(r'^diff --git a/((?:QUEUE|RETURNS)-[^ ]+\.md) b/')
+ADD = re.compile(r'^\+\| `([^`]+)` \| `packets/[^`]+`')
+DEL = re.compile(r'^-\| `([^`]+)` \| `packets/[^`]+`')
+TOUCHED = re.compile(r'^(\+\+\+|---) [ab]/((?:QUEUE|RETURNS)-[^ ]+\.md)$')
+
+
+def parse(path):
+    own = set()
+    lines = open(path, encoding='utf-8', errors='replace').read().splitlines()
+    added, deleted = [], []
+    seen_files = set()
+    for ln in lines:
+        m = PACKET.match(ln)
+        if m:
+            own.add(m.group(2))
+        if ADD.match(ln):
+            added.append((ln[1:], ADD.match(ln).group(1)))
+        elif DEL.match(ln):
+            deleted.append((ln[1:], DEL.match(ln).group(1)))
+        f = FILE.match(ln)
+        if f:
+            seen_files.add(f.group(1))
+    if not own:
+        own = {c for _, c in added}
+    foreign = {}
+    for text, card in added:
+        if card not in own:
+            foreign.setdefault(card, set()).add('added')
+    for text, card in deleted:
+        if card not in own:
+            foreign.setdefault(card, set()).add('deleted')
+    return own, seen_files, added, deleted, foreign
+
+
+def main(argv):
+    if not argv:
+        print('usage: tools/check-patch-queue-hunks.py <patch> [<patch> ...]')
+        return 2
+    bad = 0
+    for path in argv:
+        own, files, added, deleted, foreign = parse(path)
+        name = path.rsplit('/', 1)[-1]
+        if not files:
+            print('QUEUE_HUNK_NONE %s (no queue or returns hunk)' % name)
+            continue
+        print('QUEUE_HUNK_PATCH %s files=%s added_rows=%d deleted_rows=%d own_card=%s'
+              % (name, ','.join(sorted(files)), len(added), len(deleted), ','.join(sorted(own)) or '-'))
+        for card in sorted(foreign):
+            kinds = '+'.join(k for k in ('added', 'deleted') if k in foreign[card])
+            print('QUEUE_HUNK_FOREIGN %s: a %s row names card `%s`, the patch\'s own card is `%s`'
+                  % (name, kinds, card, ','.join(sorted(own)) or '-'))
+            bad += 1
+    print('QUEUE_HUNK_CHECK patches=%d foreign_rows=%d' % (len(argv), bad))
+    return 1 if bad else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))
