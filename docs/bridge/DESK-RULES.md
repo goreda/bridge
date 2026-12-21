@@ -14,10 +14,6 @@ after 167; nothing else was renumbered.
 Revision 6, 2026-12-21 11:10: rule 169 added, the attribution rule the two 1048 returns rows earned - a returns row
 names the seat that measured and carries its receipt or zip digest plus the tool version, never a bare "desk".
 
-Revision 8, 2026-12-21 13:52: rule 173 added, the reader rule the two rejected 1349 cards earned - a fixture that
-reads a private getter, a derived series or the pinned bytes' own self-consistency proves the patch matches the SPEC,
-not that the card's visible result is right. Placed from main's order, numbered 173 after 172; nothing else renumbered.
-
 Revision 7, 2026-12-21 12:15: rule 170 added, the payload rule the accepted 1157 lease card earned - main ran two
 mutants that moved a value instead of a word (`.negativeBytes(handle: handle, bytes: 0)`, `.duplicateHandle(handle: 0)`)
 and both passed the source checker 7/7, so the card's "every refusal carries the handle" claim was measured only by the
@@ -31,6 +27,11 @@ scanned tree is unupdated. 172 is the preparation rule a card earns when nothing
 accepted as preparation, never as a product change, and the desk picks the reachable card when it chooses between two.
 Placed from the desk's 13:24 sheet after 170, numbered 171 and 172; nothing else was renumbered and no rule number
 collided. The sheet's header called itself revision 7, which rule 170 has held since 12:15, so this entry is revision 8.
+
+Revision 9, 2026-12-21 13:52: rule 173 added, the reader rule the two rejected 1349 cards earned - a fixture that
+reads a private getter, a derived series or the pinned bytes' own self-consistency proves the patch matches the SPEC,
+not that the card's visible result is right. Placed from main's order, numbered 173 after 172; nothing else renumbered.
+It arrived in the re-cut patch as revision 8, which rules 171-172 already hold since 13:24, so it is placed here as revision 9 after them.
 
 ## 1. Clock and trigger
 
