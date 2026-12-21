@@ -1,0 +1,9 @@
+source	shipped_file	lines	bytes	sha256	what
+gorav 052d96f6f Sources/GorAVMetalPresenter/core/AspectFit.swift (read 2026-12-21 14:10 +0300)	files/slices/AspectFit.swift	1-65	3552	ab801e88906ef010ed3b92cf7e3603a012a2076e8f869edfa37c9023d005f467	the file the card reads, the bytes the desk read
+desk fixture, not a repo file	files/fixture/clamp-after-conversion/AspectFit.swift	-	4121	a88f1d2b716fd619c66545b639d8f665ae36b6f56168971956b30e998622d96d	the clamp-after-conversion arm
+desk fixture, not a repo file	files/fixture/fixed/AspectFit.swift	-	4169	eee94db3adcd66d073b22e398c00946aebc9a0447c52717735d26a3c73410097	the fixed arm
+desk fixture, not a repo file	files/fixture/leftover-goes-left/AspectFit.swift	-	4177	c85b91fc057c5165505641a498dc2ee328b5b44534c230fa0b35ae312dce4279	the leftover-goes-left arm
+desk file, not a repo file	files/arms.tsv	-	186	492a6ae086aa49112a79f509c03dc6bb940ddb620d73afe7dd5a4bc0e5425042	the arms and the checks each breaks
+desk file, not a repo file	files/claim-fields.txt	-	32	f217e2dcab56713a321eb01e97916d960149261664b310b39b4c36d35ceeeaf9	the fields the claim names
+desk file, not a repo file	files/check.py	-	3649	d94a7a976dfbb4ca58d30431b224ed43a30e36f7ba0336d9f0d393519e7c3854	the checker
+desk file, not a repo file	README.md	-	726	9d3ddd2c5d0181b64547231f47a0aee69e73e7660c0d035049e2306c151bd6f5	the archive readme

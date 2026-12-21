@@ -2396,12 +2396,13 @@ checker at all. A field the claim names and the checker never reads is the failu
 every field on it. A card whose claim is a printed line the desk cannot run still lists the fields and still names the lab's test as
 the witness; the gate only proves the desk's own checks read what the card says they read.
 
-## 178. A preparation card is placed and waits; it does not go to a lab (main, 2026-12-21)
+## 178. A preparation card lands on the bridge and is not dispatched (main, 2026-12-21)
 
-Rule 172 says a card whose target nothing calls is accepted as preparation, not as a product change. This is what that
-means for the desk's own hands: the card is placed on the bridge, its packet and its rows are real, and it stays in the
-queue - it is not dispatched to a lab until a product caller appears. Sending a lab to measure a surface no caller
-reaches spends a round on noise, and the owner's words for that noise are already in rule 172.
+The owner built the labs for work that enters the product line, and he has refused synthetic cards. The desk's "preparation" label
+does not stand in for his permission.
 
-So a preparation card's dispatch line reads `placed, not dispatched - preparation`, and the queue row says the same. The
-card becomes a dispatch the day its caller lands; nothing is re-cut for it, only the line changes.
+So a card whose target has no product caller today (rule 172) is cut, gated, landed on the bridge and left in the queue as
+`held: preparation`. It is not dispatched. It goes to a lab the day a product caller appears, and its row then names that caller.
+
+And the first question at a cut is now: **does this defect have a reachable product caller today?** If the answer is no, the cut is an
+inventory entry - named, gated, held - not a dispatch.

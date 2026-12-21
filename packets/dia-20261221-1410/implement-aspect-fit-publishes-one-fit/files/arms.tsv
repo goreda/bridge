@@ -1,0 +1,4 @@
+arm	mode	expect	kind
+fixed	patched	-	green
+leftover-goes-left	patched	the-leftover-goes-right-and-bottom	text
+clamp-after-conversion	patched	the-clamp-runs-before-the-conversion	payload
