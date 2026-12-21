@@ -1,6 +1,7 @@
 #!/bin/bash
 # implement-lease-acquire-refusal-names-its-reason: the bytes the card names, one green fixture, and one red arm per defect.
-# Each red arm must fail exactly one check - its own - and pass the others.
+# Each red arm must fail exactly one check - its own - and pass the others. The kind column says what the arm is evidence of:
+# "text" arms can only move a case name, "payload" arms move the value the refusal carries.
 set -uo pipefail
 cd "$(dirname "$0")" || exit 1
 tmp=$(mktemp)
@@ -9,16 +10,17 @@ printf '%s\n' "$out"
 checks=$(printf '%s\n' "$out" | grep -c '^CHECK ')
 fails=$(printf '%s\n' "$out" | grep -c '^CHECK .* FAIL ')
 [ "$rc" -ne 0 ] && echo "MAIN arm failed rc=$rc"
-while IFS="$(printf '\t')" read -r arm mode expect; do
+while IFS="$(printf '\t')" read -r arm mode expect kind; do
     [ "$arm" = "arm" ] && continue
     python3 files/check.py "files/fixture/$arm/LeaseTable.swift" "$mode" > "$tmp" 2>&1; arc=$?
+    ncheck=$(grep -c '^CHECK ' "$tmp")
     nfail=$(grep -c '^CHECK .* FAIL ' "$tmp")
     if [ "$expect" = "-" ]; then
-        if [ "$arc" -eq 0 ]; then echo "FIXTURE $arm GREEN as expected ($(grep -c '^CHECK ' "$tmp") checks)"; else echo "FIXTURE $arm should be green and is not"; cat "$tmp"; rc=1; fi
+        if [ "$arc" -eq 0 ]; then echo "FIXTURE $arm GREEN as expected ($ncheck checks)"; else echo "FIXTURE $arm should be green and is not"; cat "$tmp"; rc=1; fi
     elif [ "$nfail" -eq 1 ] && grep -q "^CHECK $expect FAIL " "$tmp"; then
-        echo "REVERSE $arm RED on its own diagnosis only ($expect), the other $(( $(grep -c '^CHECK ' "$tmp") - 1 )) checks pass"
+        echo "REVERSE $arm [$kind arm] RED on its own diagnosis only ($expect), the other $(( ncheck - 1 )) checks pass"
     else
-        echo "REVERSE $arm is not isolated: $nfail check(s) failed, expected exactly 1 ($expect)"
+        echo "REVERSE $arm [$kind arm] is not isolated: $nfail check(s) failed, expected exactly 1 ($expect)"
         grep '^CHECK .* FAIL ' "$tmp"
         rc=1
     fi

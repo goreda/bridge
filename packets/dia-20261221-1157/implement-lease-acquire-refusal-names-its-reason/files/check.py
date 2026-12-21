@@ -3,6 +3,7 @@
 
 Usage: python3 files/check.py <LeaseTable.swift> [baseline|patched]
 """
+import re
 import sys
 from pathlib import Path
 
@@ -47,6 +48,18 @@ else:
         "a duplicate handle answers its own case")
     say("overflow-is-its-own-case", "if overflow { entries.removeValue(forKey: handle); return .failure(.byteCounterOverflow(" in checked,
         "an overflow answers its own case and still drops the entry it just made")
+    # The payload checks speak only about a refusal call that exists: when a case is missing, its own case check owns that
+    # failure and these stay quiet, so an arm that moves a case name falls on one check and an arm that moves a value on one.
+    def args_of(call):
+        m = re.search(r"\." + call + r"\(([^)]*)\)", checked)
+        return None if m is None else m.group(1)
+    neg_args = args_of("negativeBytes"); dup_args = args_of("duplicateHandle"); ovf_args = args_of("byteCounterOverflow")
+    say("negative-bytes-carries-its-arguments", neg_args is None or ("handle: handle" in neg_args and "bytes: bytes" in neg_args),
+        "when the negative-bytes refusal is used, it carries the handle it refused and the byte count it was given, not a literal")
+    say("duplicate-handle-carries-its-argument", dup_args is None or "handle: handle" in dup_args,
+        "when the duplicate-handle refusal is used, it carries the handle it refused, not a literal")
+    say("overflow-carries-its-arguments", ovf_args is None or ("handle: handle" in ovf_args and "bytes: bytes" in ovf_args),
+        "when the overflow refusal is used, it carries the handle and the byte count, not literals")
     say("bool-api-kept", "public func acquire(handle: UInt64, bytes: Int, owner: Owner) -> Bool" in t,
         "the shipped Bool acquire is still there for the callers that ship today")
     say("success-path-unchanged", "outstandingBytes = sum" in checked and "maxOutstandingBytesStore = max(maxOutstandingBytesStore, outstandingBytes)" in checked,

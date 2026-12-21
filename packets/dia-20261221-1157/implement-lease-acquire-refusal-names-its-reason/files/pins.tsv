@@ -1,7 +1,9 @@
 source	shipped_file	lines	bytes	sha256	what
 gorav 052d96f6f Sources/GorAVNativeProbeKit/LeaseTable.swift (read 2026-12-21 11:57 +0300)	files/slices/LeaseTable.swift	1-83	3831	abdc3c430cc6dacbe24c22ac4bd87ad504c27b06736f6d6c913c005a69438925	the file the card reads, the bytes the desk read
 desk fixture, not a repo file	files/fixture/fixed/LeaseTable.swift	-	5194	b4465381540638a4ef9fc13942ba40105c8117c211e3bc444628db2af65c0f05	the green arm
-desk fixture, not a repo file	files/fixture/negative-bytes-only/LeaseTable.swift	-	5182	845082af2ec85963a57450aadf8677e21aabff63998a06ac684a48bc696a3cc8	the red arm for the negative byte count alone
-desk fixture, not a repo file	files/fixture/duplicate-handle-only/LeaseTable.swift	-	5206	f5c71c8c35fadc492bdb0cbe01767c99f94e4289c87160d4521874b187385567	the red arm for the duplicate handle alone
-desk fixture, not a repo file	files/fixture/overflow-only/LeaseTable.swift	-	5176	e0ef1d7e0817620c1c2b823a2680d4cf2e275e8b86a41693e067130a39f50242	the red arm for the counter overflow alone
-desk fixture, not a repo file	files/arms.tsv	-	201	286673d4d790511ef83997a97b71105e25e47a79085fbe85e261dc3a566f2e1a	the arms
+desk fixture, not a repo file	files/fixture/negative-bytes-only/LeaseTable.swift	-	5182	845082af2ec85963a57450aadf8677e21aabff63998a06ac684a48bc696a3cc8	text arm: the negative byte count answers the duplicate-handle case
+desk fixture, not a repo file	files/fixture/duplicate-handle-only/LeaseTable.swift	-	5206	f5c71c8c35fadc492bdb0cbe01767c99f94e4289c87160d4521874b187385567	text arm: the duplicate handle answers the negative-bytes case
+desk fixture, not a repo file	files/fixture/overflow-only/LeaseTable.swift	-	5176	e0ef1d7e0817620c1c2b823a2680d4cf2e275e8b86a41693e067130a39f50242	text arm: the overflow answers the duplicate-handle case
+desk fixture, not a repo file	files/fixture/negative-bytes-payload-only/LeaseTable.swift	-	5190	372039079b668ad2047e9e665895a435d6d0b4bdc6fd0a7d4c6e6e407cd97412	payload arm: the negative byte count passes bytes: 0
+desk fixture, not a repo file	files/fixture/duplicate-handle-payload-only/LeaseTable.swift	-	5189	891c66e922d8c35677331e2a95b0d9123b7cde00e710d920bb9d6356ad7aee42	payload arm: the duplicate handle passes handle: 0
+desk fixture, not a repo file	files/arms.tsv	-	392	c9783764445183ba96555b5109d69cf7bab348a2f9db496dbc4b66e176b9dcfe	the arms and their kind

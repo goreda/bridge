@@ -1,5 +1,7 @@
-arm	mode	expect
-fixed	patched	-
-negative-bytes-only	patched	negative-bytes-is-its-own-case
-duplicate-handle-only	patched	duplicate-handle-is-its-own-case
-overflow-only	patched	overflow-is-its-own-case
+arm	mode	expect	kind
+fixed	patched	-	green
+negative-bytes-only	patched	negative-bytes-is-its-own-case	text
+duplicate-handle-only	patched	duplicate-handle-is-its-own-case	text
+overflow-only	patched	overflow-is-its-own-case	text
+negative-bytes-payload-only	patched	negative-bytes-carries-its-arguments	payload
+duplicate-handle-payload-only	patched	duplicate-handle-carries-its-argument	payload

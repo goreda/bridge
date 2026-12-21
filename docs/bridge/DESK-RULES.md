@@ -14,6 +14,11 @@ after 167; nothing else was renumbered.
 Revision 6, 2026-12-21 11:10: rule 169 added, the attribution rule the two 1048 returns rows earned - a returns row
 names the seat that measured and carries its receipt or zip digest plus the tool version, never a bare "desk".
 
+Revision 7, 2026-12-21 12:15: rule 170 added, the payload rule the accepted 1157 lease card earned - main ran two
+mutants that moved a value instead of a word (`.negativeBytes(handle: handle, bytes: 0)`, `.duplicateHandle(handle: 0)`)
+and both passed the source checker 7/7, so the card's "every refusal carries the handle" claim was measured only by the
+lab's Swift harness. Placed from main's order, numbered 170 after 169; nothing else was renumbered.
+
 ## 1. Clock and trigger
 
 - A desk round every 15 minutes, day and night. Rounds do not wait for returns. (goreda's correction, 2026-12-11 00:02: the round was 30 minutes and the answer service time is also 30 minutes, which left zero slack; a request arriving a minute after a round would have had its answer due at the 29th minute. The round is 15 minutes so the 30-minute answer time has real slack. The answer service time itself does not change.)
@@ -2224,3 +2229,15 @@ The same rows now carry a second sentence: the intake desk ran both packets inde
 entropy 4 CHECK fail=0, fixed fixture green and broken fixture red on its own diagnosis, node v22.24.0) - two seats,
 two runs, same numbers. That is what a row looks like when the attribution is right: the reader can see there were two
 measurements, not one measurement described twice.
+
+## 170. A source arm measures the payload, or the card names it a text arm (main, 2026-12-21)
+
+A substring check answers one question: is this text present. It cannot tell `.negativeBytes(handle: handle, bytes: bytes)`
+from `.negativeBytes(handle: handle, bytes: 0)`, and in a card whose promise is that a refusal carries the value it refused,
+that is the whole promise. Main ran both mutants against the accepted lease card's source checker and both passed 7/7.
+
+So in this family a source arm either measures the payload - the argument expression, or better the value a caller receives -
+or the card says so. An arm that can only move a case name is written `text` in the arms file and named a text arm in the
+card, and the acceptance sentence says which arm is evidence of what. It is not presented as behaviour evidence, and the
+runtime payload witness is the lab's own run with its toolchain named. The same shape applies to any check that reads text
+where the card claims a value.
