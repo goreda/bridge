@@ -240,6 +240,44 @@ def main():
             dwrong.append((card, p, pc, "packet_commit is stale"))
     print(f"dispatch rows {len(disp)} checked {len(dspecs)} skipped {dskip} wrong {len(dwrong)}"
           + (f" unverified {dunverified}" if dunverified else ""))
+
+    # A verdict is a claim about what a return said, so it carries where it was read. The status column holds both
+    # dispatch states and verdicts; a verdict is the one that starts with `returned`, and it must name a returns file
+    # and line whose own row names the same card. A filled verdict with no provenance is a rumour (main, 2026-12-21).
+    vbad = vchecked = 0
+    cache = {}
+    for r in disp:
+        card = r[0]
+        status = r[6] if len(r) > 6 else ''
+        src = r[7] if len(r) > 7 else ''
+        if not status.startswith('returned'):
+            continue
+        if not src.strip():
+            print('VERDICT_NO_SOURCE', card, '(status says returned, verdict_source is empty)')
+            vbad += 1
+            continue
+        if ':' not in src or not src.rpartition(':')[2].isdigit():
+            print('VERDICT_SOURCE_SHAPE', card, src, '(expected <file>:<line>)')
+            vbad += 1
+            continue
+        name, _, num = src.rpartition(':')
+        if name not in cache:
+            path = os.path.join(BR, name)
+            cache[name] = open(path, encoding='utf-8').read().splitlines() if os.path.isfile(path) else None
+        lines_ = cache[name]
+        if lines_ is None:
+            print('VERDICT_SOURCE_MISSING', card, src, '(no such returns file)')
+            vbad += 1
+            continue
+        idx = int(num) - 1
+        if idx < 0 or idx >= len(lines_) or ('`%s`' % card) not in lines_[idx]:
+            print('VERDICT_SOURCE_FOREIGN', card, src, '(that line does not name this card)')
+            vbad += 1
+            continue
+        vchecked += 1
+    print('dispatch verdicts checked=%d bad=%d' % (vchecked, vbad))
+    if vbad:
+        dwrong.append(('verdict provenance', '', '', '%d bad' % vbad))
     for d in dwrong[:20]:
         print("DISPATCH-STALE", *d)
 
