@@ -1,4 +1,0 @@
-arm	mode	expect	kind
-fixed	patched	-	green
-guard-is-removed	patched	a-non-json-error-keeps-its-status	text
-silence-loses-its-status	patched	silence-is-still-silence	payload
