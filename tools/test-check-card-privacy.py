@@ -106,15 +106,28 @@ print('OK --changed with nothing pending is no cut, and green' if ok
 if not ok:
     fails += 1
 
+# A round that touches tools/ or docs/ is not cutting anything, so there is no card to look for and no red to print.
 open(os.path.join(_repo, 'docs-note.md'), 'w').write('a pending change that is not a card\n')
+os.makedirs(os.path.join(_repo, 'tools'), exist_ok=True)
+open(os.path.join(_repo, 'tools', 'a-gate.py'), 'w').write('# a pending tools change\n')
 rc, out = _changed()
-ok = rc != 0 and 'CARD_PRIVACY_NO_INPUT' in out and 'pending change' in out
-print('OK --changed refuses a pending change with no card under packets/' if ok
+ok = rc == 0 and 'CARD_PRIVACY_NO_CUT_PENDING' in out and 'none on a cut path' in out
+print('OK --changed with only tools/ and docs/ pending is no cut, and green' if ok
+      else 'FAIL --changed went red on a tools-only round: rc=%d %s' % (rc, out.strip()))
+if not ok:
+    fails += 1
+
+# A cut path pending with no card text is the state rule 129 is about, and stays red.
+os.makedirs(os.path.join(_repo, 'deliveries', 'd1'), exist_ok=True)
+open(os.path.join(_repo, 'deliveries', 'd1', 'MANIFEST.tsv'), 'w').write('file\tsha256\n')
+rc, out = _changed()
+ok = rc != 0 and 'CARD_PRIVACY_NO_INPUT' in out and 'pending cut change' in out
+print('OK --changed refuses a cut path with no card under packets/' if ok
       else 'FAIL --changed passed a cut that forgot its card: rc=%d %s' % (rc, out.strip()))
 if not ok:
     fails += 1
 
-print('checks=11 fails=%d' % fails)
+print('checks=12 fails=%d' % fails)
 if fails:
     print('SELFTEST_FAIL'); sys.exit(1)
 print('SELFTEST_OK')

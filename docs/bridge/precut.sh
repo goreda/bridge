@@ -28,9 +28,10 @@ python3 tools/check-card-shape.py || fail=1
 echo "== card privacy on the card text this cut adds or changes (rule 100.4)"
 # The whole packets/ tree carries findings on cards that are already on the bridge, and rule 100.4 keeps their
 # text, so a whole-tree run would be red forever and teach the desk to read past it. This reads the packets this
-# cut touches, and it has three answers rather than two: nothing pending is NO_CUT_PENDING and green, because a
-# round with no cut has nothing to measure; a pending change with no card text is red, because that is a cut that
-# forgot its card (rule 129); a pending packet is scanned normally.
+# cut touches, and it has three answers rather than two: nothing pending, or nothing pending on a path a cut writes
+# (packets/, deliveries/, archive/gor), is NO_CUT_PENDING and green, because a tools-only round cuts nothing and a red
+# there is a red about nothing; a pending cut path with no card text is red, because that is a cut that forgot its
+# card (rule 129); a pending packet is scanned normally.
 python3 tools/check-card-privacy.py --changed || fail=1
 echo "== recorded / taken (rule 72)"
 # This one is a GATE, not a report: if the counter itself cannot run, the cut does not happen. It used to

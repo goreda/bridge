@@ -18,11 +18,22 @@ PATTERNS = [
     ('MEDIA_FILE', re.compile(r'\.(?:mp4|mkv|mov|m4v|avi|srt|vtt|ass)\b', re.I)),
 ]
 
+# What a cut writes. A round that only touches tools/, docs/ or the desk ledgers is not cutting anything, so there is
+# no card to look for, and a red there is a red about nothing (2026-12-21, after a tools-only push set turned precut
+# red). A pending change on one of these paths is a cut in the making, and rule 129 applies to it.
+CUT_PATH_PREFIXES = ('packets/', 'deliveries/', 'archive/gor')
+
+
+def is_cut_path(path):
+    return path.startswith(CUT_PATH_PREFIXES)
+
+
 def pending_changes():
     """Every path this working tree adds or changes: against HEAD, against origin/main, and untracked.
 
-    A cut is a change that is waiting to land, so this is the set the cut gate asks about. None means git could
-    not list them, which is a broken measurement rather than an empty tree.
+    A cut is a change that is waiting to land, so this is the set the cut gate starts from, before is_cut_path()
+    narrows it to the paths a cut actually writes. None means git could not list them, which is a broken
+    measurement rather than an empty tree.
     """
     paths = set()
     for args in (['git', 'diff', 'HEAD', '--name-only', '--diff-filter=ACMR'],
@@ -80,19 +91,22 @@ def main():
     files = []
     if a.changed:
         # Three states, because precut runs on every round and not only on a cut:
-        #   nothing pending            -> no cut is being made, and a red here would train the desk to ignore red
-        #   pending, no card text      -> a cut that forgot its card: the state rule 129 is about
-        #   pending, with card text    -> the normal scan below
+        #   nothing pending, or nothing on a cut path -> no cut is being made, and a red here would train the desk to
+        #                                                ignore red; a tools/ or docs/ change cuts nothing
+        #   a cut path pending, no card text          -> a cut that forgot its card: the state rule 129 is about
+        #   a cut path pending, with card text        -> the normal scan below
         pending = pending_changes()
         if pending is None:
             print('CARD_PRIVACY_NO_INPUT git could not list the working tree')
             return 1
-        if not pending:
-            print('CARD_PRIVACY_NO_CUT_PENDING no pending change, so no card text to read')
+        cut = [p for p in pending if is_cut_path(p)]
+        if not cut:
+            print('CARD_PRIVACY_NO_CUT_PENDING %d pending change(s), none on a cut path (%s), so no card text to read'
+                  % (len(pending), ', '.join(CUT_PATH_PREFIXES)))
             return 0
-        files = card_files_for(pending)
+        files = card_files_for(cut)
         if not files:
-            print('CARD_PRIVACY_NO_INPUT %d pending change(s) and no SPEC.md or TASK.md under packets/' % len(pending))
+            print('CARD_PRIVACY_NO_INPUT %d pending cut change(s) and no SPEC.md or TASK.md under packets/' % len(cut))
             return 1
     for p in a.paths:
         if os.path.isdir(p):
