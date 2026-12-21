@@ -271,3 +271,4 @@ implement-hls-vod-refusal-witness	in2	WITHDRAWN packets/dia-20261221-0623/implem
 report-node-source-refusals	1ns	packets/dia-20261221-0639/report-node-source-refusals	2026-12-21T06:39:00+0300	700523d26efdfd9c91ce6ea0bf18b5741172a205fddfef2cb1f77477ffe38d88		
 report-hls-vod-refusals	in2	packets/dia-20261221-0639/report-hls-vod-refusals	2026-12-21T06:39:00+0300	35d8a91e193364090681b8c39f4a3687ffc351480e9afc38ad16f675b0b22ede		
 implement-audio-selection-wiring-receipt	1ns	packets/dia-20261221-0657/implement-audio-selection-wiring-receipt	2026-12-21T06:57:00+0300	8377ef58ec2bda56b5273c45586b9d5047b3526b0d41f9058c98a22c2d03a44b		
+implement-shelf-load-distinguishes-a-missing-archive	in2	packets/dia-20261221-0701/implement-shelf-load-distinguishes-a-missing-archive	2026-12-21T07:01:00+0300	5703ccc36674848da45f7cd6e4ddb95cfa0a045267859fd06403fb1534798bd5		
