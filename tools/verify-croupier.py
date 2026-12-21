@@ -24,8 +24,12 @@ Exit 0 only when every count is zero and nothing is unverified.
 import argparse
 import collections
 import os
+import re
 import subprocess
 import sys
+
+# Words that mark a quoted message as an instruction to the desk rather than an answer from the lab.
+ROUTING = re.compile(r'\b(?:run them|run these|run it|report each|report back|report the verdict|yours now|in that order|here are|hand(?:ed)? over|execute them|place them)\b', re.I)
 
 
 def git(repo, *args):
@@ -244,7 +248,7 @@ def main():
     # A verdict is a claim about what a return said, so it carries where it was read. The status column holds both
     # dispatch states and verdicts; a verdict is the one that starts with `returned`, and it must name a returns file
     # and line whose own row names the same card. A filled verdict with no provenance is a rumour (main, 2026-12-21).
-    vbad = vchecked = 0
+    vbad = vchecked = vecho = qresult = 0
     cache = {}
     for r in disp:
         card = r[0]
@@ -274,8 +278,25 @@ def main():
             print('VERDICT_SOURCE_FOREIGN', card, src, '(that line does not name this card)')
             vbad += 1
             continue
+        # A verdict says what the lab answered, not what was sent to it. A returns row quotes the inbound dispatch
+        # before its result, so a cell lifted from the head of that quote is routing text wearing a verdict's shape.
+        # The quote is treated as dispatch only when it reads like routing; a quote that is itself the result is
+        # skipped, so a return that opens with its answer cannot fail here (main, 2026-12-21 14:32).
+        cell = ' '.join(status[len('returned'):].strip(' -').split()).lower()
+        for quote in re.findall(r'"([^"]{20,})"', lines_[idx]):
+            q = ' '.join(quote.split()).lower()
+            if not ROUTING.search(q[:220]):
+                qresult += 1
+                continue
+            if q.startswith(cell[:160]) or (len(cell.split()) >= 6 and cell.split()[:6] == q.split()[:6]):
+                print('VERDICT_ECHOES_DISPATCH', card, src,
+                      '(the cell repeats the dispatch text that return quotes, not its result)')
+                vbad += 1
+                vecho += 1
+                break
         vchecked += 1
-    print('dispatch verdicts checked=%d bad=%d' % (vchecked, vbad))
+    print('dispatch verdicts checked=%d bad=%d echoes=%d quotes-read-as-result=%d'
+          % (vchecked, vbad, vecho, qresult))
     if vbad:
         dwrong.append(('verdict provenance', '', '', '%d bad' % vbad))
     for d in dwrong[:20]:
