@@ -31,6 +31,9 @@ PACKET = re.compile(r'^[+-]{3} [ab]/(packets/[^/]+/([^/]+))/')
 FILE = re.compile(r'^diff --git a/((?:QUEUE|RETURNS)-[^ ]+\.md) b/')
 ADD = re.compile(r'^\+\| `([^`]+)` \| `packets/[^`]+`')
 DEL = re.compile(r'^-\| `([^`]+)` \| `packets/[^`]+`')
+# a returns row names a card, then the lab and the date - the same foreign-row rule applies to it
+RET_ADD = re.compile(r'^\+\| `([^`]+)` \| (?:1ns|in2) \| \d{4}-\d{2}-\d{2} \|')
+RET_DEL = re.compile(r'^-\| `([^`]+)` \| (?:1ns|in2) \| \d{4}-\d{2}-\d{2} \|')
 TOUCHED = re.compile(r'^(\+\+\+|---) [ab]/((?:QUEUE|RETURNS)-[^ ]+\.md)$')
 
 
@@ -47,6 +50,10 @@ def parse(path):
             added.append((ln[1:], ADD.match(ln).group(1)))
         elif DEL.match(ln):
             deleted.append((ln[1:], DEL.match(ln).group(1)))
+        elif RET_ADD.match(ln):
+            added.append((ln[1:], RET_ADD.match(ln).group(1)))
+        elif RET_DEL.match(ln):
+            deleted.append((ln[1:], RET_DEL.match(ln).group(1)))
         f = FILE.match(ln)
         if f:
             seen_files.add(f.group(1))
