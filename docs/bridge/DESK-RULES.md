@@ -38,6 +38,8 @@ observes; 175 says a card cannot attribute feedback to a party that never saw th
 patch after 173; 174 is the next free number and nothing else was renumbered. That patch also deleted rule 173 and its
 revision line, which it had not meant to touch, so 173 is restored here unchanged from the 1353 patch and keeps its text.
 
+Revision 11, 2026-12-21 14:09: rules 176-177 arrived with the 1366 patch - a patch may not delete a line it does not own, and a card's claim fields are listed and proved read by a gate - and rule 178 is recorded here from main's order the same hour: a preparation card is placed and waits, it does not go to a lab.
+
 ## 1. Clock and trigger
 
 - A desk round every 15 minutes, day and night. Rounds do not wait for returns. (goreda's correction, 2026-12-11 00:02: the round was 30 minutes and the answer service time is also 30 minutes, which left zero slack; a request arriving a minute after a round would have had its answer due at the 29th minute. The round is 15 minutes so the 30-minute answer time has real slack. The answer service time itself does not change.)
@@ -2393,3 +2395,13 @@ checker at all. A field the claim names and the checker never reads is the failu
 `docs/bridge/precut.sh` runs it for every packet a cut adds, so a card cannot be cut without the list and without the checker reading
 every field on it. A card whose claim is a printed line the desk cannot run still lists the fields and still names the lab's test as
 the witness; the gate only proves the desk's own checks read what the card says they read.
+
+## 178. A preparation card is placed and waits; it does not go to a lab (main, 2026-12-21)
+
+Rule 172 says a card whose target nothing calls is accepted as preparation, not as a product change. This is what that
+means for the desk's own hands: the card is placed on the bridge, its packet and its rows are real, and it stays in the
+queue - it is not dispatched to a lab until a product caller appears. Sending a lab to measure a surface no caller
+reaches spends a round on noise, and the owner's words for that noise are already in rule 172.
+
+So a preparation card's dispatch line reads `placed, not dispatched - preparation`, and the queue row says the same. The
+card becomes a dispatch the day its caller lands; nothing is re-cut for it, only the line changes.

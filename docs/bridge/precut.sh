@@ -33,6 +33,16 @@ echo "== card privacy on the card text this cut adds or changes (rule 100.4)"
 # there is a red about nothing; a pending cut path with no card text is red, because that is a cut that forgot its
 # card (rule 129); a pending packet is scanned normally.
 python3 tools/check-card-privacy.py --changed || fail=1
+echo "== the claim's fields are read by the checker (rule 177)"
+# Rule 177 is a gate, and this is where it runs: every packet this cut adds or changes must carry
+# files/claim-fields.txt, and every field on that list must appear in the card's own checker. A field the claim
+# names and the checker never reads is the shape that cost nine re-cut rounds on 2026-12-21.
+CLAIM_DIRS=$( { git diff HEAD --name-only --diff-filter=ACMR; git diff origin/main...HEAD --name-only --diff-filter=ACMR; git ls-files --others --exclude-standard; } | awk -F/ '$1=="packets" && NF>=3 {print $1"/"$2"/"$3}' | sort -u )
+if [ -n "$CLAIM_DIRS" ]; then
+  python3 tools/check-claim-fields.py $CLAIM_DIRS || fail=1
+else
+  echo "CLAIM_FIELDS_NO_CUT_PENDING no pending packet, so no claim to read"
+fi
 echo "== recorded / taken (rule 72)"
 # This one is a GATE, not a report: if the counter itself cannot run, the cut does not happen. It used to
 # end in `|| true`, which made the fourth gate a comment - the same mistake rule 75 names, one line down.

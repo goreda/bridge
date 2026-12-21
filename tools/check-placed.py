@@ -19,7 +19,9 @@ Usage:
     python3 tools/check-placed.py --prune            # drop rows with no packet, then re-check
 
 A row whose card is marked `withdrawn` in `docs/DISPATCH.tsv` is not a placement any more, so it is
-not looked up: the packet was removed on purpose, and demanding one would either keep a dead row alive
+not looked up. The marker is the word `withdrawn` and nothing else in that cell: this check compares the cell for
+equality, so a cell that says `withdrawn - because ...` is not a withdrawn row to the reader that matters. A
+marker has to say to its reader exactly what the reader looks for. Then it is not looked up: the packet was removed on purpose, and demanding one would either keep a dead row alive
 or hide a real missing packet behind a familiar number. Withdrawn rows are counted and printed apart.
 
 A card that came back is closed, not withdrawn. When `RETURNS-1NS.md` or `RETURNS-IN2TINCT.md` carries a
