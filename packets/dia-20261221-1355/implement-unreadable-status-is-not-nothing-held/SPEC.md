@@ -25,14 +25,14 @@ A scope that is not there - a failed digest answers exactly `{ scope: null, fail
 
 ## What the change must do
 
-One behaviour: an unreadable scope or store answers `broken: true` with an empty record list instead of a quiet empty answer, and a readable store answers exactly what it answered before. Six checks measure the patched bytes (three run the function, three read its source) and four the pinned baseline.
+One behaviour: a profile scope that could not be computed - a failed digest answers exactly `{ scope: null, failed: true }` - answers `broken: true` instead of a quiet empty answer. A page with no token is not a failure, and the store's own failure already arrives as `recBroken` through `recAll`; both are measured as preservation, not claimed as new. Six checks measure the patched bytes (two read the source, four run the function) and four the pinned baseline.
 
 **The red arms, and what each is evidence of.** `run.sh` requires exactly one FAIL per arm, its own check:
 
 | arm | kind | the one check it must fail |
 | --- | --- | --- |
-| `broken-stays-the-sticky-flag` | text | `an-unreadable-store-is-flagged` |
-| `records-lose-their-hash` | payload | `the-panel-still-gets-its-fields` |
+| `scope-failure-is-ignored` | text | `a-failed-digest-is-flagged` |
+| `logged-out-is-broken` | payload | `a-logged-out-page-stays-quiet` |
 
 ## What it must not break
 

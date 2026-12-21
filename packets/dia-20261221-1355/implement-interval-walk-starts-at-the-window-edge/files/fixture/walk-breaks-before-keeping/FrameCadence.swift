@@ -64,13 +64,16 @@ public struct FrameCadence {
         guard let first = firstCompleted, now - first > Self.windowSeconds else { return }
         // The window is measured back from NOW, not from the session's first present: after the first expiry
         // `intervalSamples` no longer begins at that origin, and the newest completion may already be older than
-        // now, so the gap between them is part of the budget. The interval that straddles the edge is kept once.
+        // now, so the gap between them is part of the budget. A gap of a full window leaves no interval in it, and
+        // the interval that straddles the edge is kept once.
         var keepIntervals: [Double] = []
         var walked = max(0, now - (lastCompleted ?? now))
-        for dt in intervalSamples.reversed() {
-            walked += dt
-            if walked >= Self.windowSeconds { break }
-            keepIntervals.append(dt)
+        if walked < Self.windowSeconds {
+            for dt in intervalSamples.reversed() {
+                walked += dt
+                if walked >= Self.windowSeconds { break }
+                keepIntervals.append(dt)
+            }
         }
         intervalSamples = Array(keepIntervals.reversed())
         if workSamples.count > intervalSamples.count + 1 {

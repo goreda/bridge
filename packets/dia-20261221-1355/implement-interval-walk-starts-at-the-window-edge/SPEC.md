@@ -21,11 +21,18 @@ The file this card reads is `Sources/GorAVMetalPresenter/core/FrameCadence.swift
 
 `intervalSamples` holds only what the previous expiry retained, so after the first expiry the list no longer begins at `firstCompleted`, while the walk still starts there and spends its budget on seconds the retained samples do not cover. On 1 Hz presents: the second expiry keeps 61 of the window's 60 samples, the third keeps 2 of 60, and at the fourth the retained deltas sum to 62 s against a 180 s cutoff, so the list empties and `lines(now:)` returns a nil interval line. The FRAME-INTERVAL line stops being published on a session that is still presenting.
 
-**Rule 173 and 174, stated plainly.** The surface the claim names is the printed FRAME-INTERVAL line. The desk host has no Swift toolchain, so it cannot run `lines(now:)`: every desk check is a text arm (rule 170) reading the shape of the walk in the source. The claim stops there - the walk counts back from the newest interval and stops at the window, with the guard and the work pruning untouched - and the consequence above is the lab's to measure: its test must call `lines(now:)` across three consecutive expiries on 1 Hz presents and assert the interval line is still published with n at or near the window's sample count. That outcome is outside this card's observation and is named here as the lab's.
+**Rule 173 and 174, stated plainly.** The surface the claim names is the printed FRAME-INTERVAL line. The desk host has no Swift toolchain, so it cannot run `lines(now:)`: every desk check is a text arm (rule 170) reading the shape of the walk in the source. The claim stops there - the walk counts back from the newest interval and stops at the window, with the guard and the work pruning untouched - and the consequence above is the lab's to measure: its test must call `lines(now:)` across three consecutive expiries on 1 Hz presents and assert the interval line is still published with n at or near the window's sample count, and then call it after a gap of a full window (90 s) and assert the interval line is not published at all. That outcome is outside this card's observation and is named here as the lab's.
 
 ## What the change must do
 
-One behaviour: the interval window is measured on the samples themselves, walking back from the newest, with no origin clock. Six desk checks measure the patched bytes and four the pinned baseline.
+One behaviour: the interval window is measured on the samples themselves, walking back from the newest, with no origin clock.
+
+**The contract this card chooses, named.** A gap of a full window or more between the newest completion and `now` leaves no
+interval in the window: the budget starts at `now - lastCompleted`, and when that alone has spent the window the walk does not
+run at all, so no stale interval is appended and no n is printed from a window that holds nothing. Anything shorter is counted
+against the budget, and the interval that straddles the edge is kept once.
+
+Seven desk checks measure the patched bytes and four the pinned baseline.
 
 **The red arms, and what each is evidence of.** `run.sh` requires exactly one FAIL per arm, its own check:
 
@@ -33,6 +40,7 @@ One behaviour: the interval window is measured on the samples themselves, walkin
 | --- | --- | --- |
 | `walk-keeps-everything` | text | `walk-stops-when-the-window-is-full` |
 | `walk-returns-newest-first` | payload | `the-order-is-restored` |
+| `gap-guard-removed` | payload | `a-full-window-gap-keeps-nothing` |
 
 ## What it must not break
 

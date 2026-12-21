@@ -55,6 +55,8 @@ if mode == 'baseline':
 
 say('the-gap-to-now-is-in-the-budget', 'var walked = max(0, now - (lastCompleted ?? now))' in expire,
     'the budget begins at the gap between the newest completion and now, so a stale window keeps nothing')
+say('a-full-window-gap-keeps-nothing', 'if walked < Self.windowSeconds {' in expire,
+    'a gap of a full window leaves no interval in it, so the newest sample is not appended unconditionally')
 say('the-straddler-is-kept-once',
     loop != '' and loop.index('keepIntervals.append(dt)') < loop.index('walked += dt')
     and 'if walked >= Self.windowSeconds { break }' in loop,

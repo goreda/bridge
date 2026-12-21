@@ -1,0 +1,4 @@
+arm	mode	expect	kind
+fixed	patched	-	green
+failure-is-an-empty-list	patched	a-failed-read-is-reported	text
+recall-loses-its-shape	patched	recAll-still-answers-an-array	payload
