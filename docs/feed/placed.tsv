@@ -259,3 +259,5 @@ implement-command-refusal-truth	1ns	packets/dia-20261221-0402/implement-command-
 implement-reload-guard-without-storage	in2	packets/dia-20261221-0402/implement-reload-guard-without-storage	2026-12-21T04:02:00+0300	8a7586e349e5892194941a3dd47cca92b4c6a9f074d9740008c81c8d70ab4dcd		
 implement-emitglsl-typed-refusal	1ns	packets/dia-20261221-0417/implement-emitglsl-typed-refusal	2026-12-21T04:17:00+0300	269f742528714042f25254407fdfb9ecada911ef465b27b3c31a7be8b19b2e72		
 implement-report-unsaved-mailing-layout	in2	packets/dia-20261221-0417/implement-report-unsaved-mailing-layout	2026-12-21T04:17:00+0300	82173005ef79969a8ace221ec89c3c946e01d540ea56abb1d9cf5bc3700ed04e		
+implement-bake-reports-its-rewrite-count	1ns	packets/dia-20261221-0445/implement-bake-reports-its-rewrite-count	2026-12-21T04:45:00+0300	b0759970ac6b4568ac5f6664f143e8b6049dc968516d0180f9c793626f6a26a0		
+implement-report-legacy-fold-migration	in2	packets/dia-20261221-0445/implement-report-legacy-fold-migration	2026-12-21T04:45:00+0300	6dfc41fdbeb7b3abdc6f33368e5ba2a0662d753be1fc115ea816e30720068757		
