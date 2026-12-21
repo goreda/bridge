@@ -1,0 +1,4 @@
+name	references	files_searched
+commands that guard a missing value and return true	7	1
+commands with a documented default for a missing value	2	1
+setters that skip the shared update	1	1

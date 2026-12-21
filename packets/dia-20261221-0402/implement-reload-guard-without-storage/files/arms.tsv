@@ -1,0 +1,4 @@
+arm	expected_check
+arm1	the-guard-read-is-swallowed
+arm2	the-guard-is-trusted-when-it-matches
+arm3	never-reload-while-editing

@@ -1,0 +1,4 @@
+arm	expected_check
+arm1	set-global-guards-and-returns-true
+arm2	temporal-mode-returns-before-the-update
+arm3	the-doc-promises-a-throw

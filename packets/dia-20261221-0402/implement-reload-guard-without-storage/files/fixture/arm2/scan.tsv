@@ -1,0 +1,4 @@
+name	references	files_searched
+reads of the loop guard	1	1
+writes of the loop guard	1	1
+paths that call location.reload	1	1
