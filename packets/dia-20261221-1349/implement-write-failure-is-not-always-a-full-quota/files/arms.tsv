@@ -1,0 +1,4 @@
+arm	mode	expect	kind
+fixed	patched	-	green
+every-failure-is-quota	patched	unavailable-is-not-quota	text
+quota-called-unavailable	patched	quota-is-reported-as-quota	payload

@@ -1,0 +1,6 @@
+source	shipped_file	lines	bytes	sha256	what
+middots lane snapshot 6db9794 sync.js (read 2026-12-21 13:49 +0300)	files/slices/sync.js	1-639	33266	2cb67642319277e7c6f4456bc532612ef7f6af3773f8119b9254f3452e462744	the file the card reads, the bytes the desk read
+desk fixture, not a repo file	files/fixture/fixed/sync.js	-	33742	3674db1885e09990a6116e0eafeb04c3fb95304adb6a7b3634762b05b343f7eb	the green arm
+desk fixture, not a repo file	files/fixture/every-failure-is-quota/sync.js	-	33718	9d6a82dbbb6a367ca40ff3a45ed30e8e62b62c38d268daf46209edbfcdcec375	text arm: every failure answers quota
+desk fixture, not a repo file	files/fixture/quota-called-unavailable/sync.js	-	33724	1763276ec4bbd62ccd3af5673a9e6185c87ff0a8ff72ba74b7dd115866709615	payload arm: a quota failure answers unavailable
+desk fixture, not a repo file	files/arms.tsv	-	172	467d3c4d079f0e152babbf2e4df391eac53f575d5b7dd3e91cd216da3befa7a9	the arms and their kind
