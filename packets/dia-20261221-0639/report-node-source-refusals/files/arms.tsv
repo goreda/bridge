@@ -1,0 +1,4 @@
+arm	expected_check
+arm1	the-config-refusal-runs-before-any-child
+arm2	the-child-is-started-after-those-two
+arm3	the-timeout-name
