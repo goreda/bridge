@@ -71,7 +71,7 @@ def find_clone(name, explicit, env_name):
     return None
 
 
-PEER_SOURCE = re.compile(r'^peer record \d{2}:\d{2}(:\d{2})?\b')
+PEER_SOURCE = re.compile(r'^(peer record|desk run) \d{2}:\d{2}(:\d{2})?\b')
 
 
 def read_tsv(path, header=None):
@@ -275,7 +275,9 @@ def main():
             continue
         # A ruling that arrived in peer traffic is written `peer record <time>`: its message id is private and
         # stays in the peer record, so there is no returns line to cite and no line to compare the cell against
-        # (main, 2026-12-21 20:48). This is a source, not an empty one - `-` is what an empty one looks like.
+        # (main, 2026-12-21 20:48). `desk run <time>` is the other source with no returns line: the desk ran the
+        # card's own run.sh and recorded what it measured (main, 2026-12-21 22:08, the in2 cards the lab answered
+        # read-only). Either is a source, not an empty one - `-` is what an empty one looks like.
         if PEER_SOURCE.match(src.strip()):
             vchecked += 1
             continue
