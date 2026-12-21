@@ -89,7 +89,12 @@ class Diag:
                 or "has moved to the FoundationXML module" in t
                 or "is not convertible to 'CFString'" in t
                 or "'CFString' is not convertible to 'String'" in t
-                or "has no member 'thermalState'" in t)
+                or "has no member 'thermalState'" in t
+                # CFString is Hashable on macOS; Linux Foundation's is not, so a [CFString: Any]
+                # dictionary literal cannot be formed here. Same class as the bridging lines above.
+                or ("'CFString' does not conform to protocol 'Hashable'" in t)
+                # Swift dictionary to CFDictionary is a bridge macOS has and Linux Foundation lacks.
+                or ("is not convertible to 'CFDictionary'" in t))
 
     @property
     def gap(self):
@@ -660,7 +665,9 @@ class Rig:
                                   "(platform difference); declarations are copied from that file\n" % f
                                   + text + "\n")
                     shims.append((f, re.findall(r"(?:struct|class|enum|protocol)\s+([A-Za-z_]\w*)", text), sp))
-                if shims:
+                rounds = 0
+                while shims and rounds < 4:
+                    rounds += 1
                     cmd3 = [str(self.swiftc), "-emit-module", "-suppress-warnings"] \
                         + ([] if t.type == "executable" else ["-parse-as-library"]) + [
                            "-swift-version", "5", "-enable-testing",
@@ -669,14 +676,35 @@ class Rig:
                         + [str(self.root / f) for f in keep] + [str(sp) for _, _, sp in shims]
                     rc3, log3 = run(cmd3, timeout=self.args.compile_timeout)
                     if self.args.debug:
-                        e3 = [l for l in log3.splitlines() if ": error:" in l][:3]
-                        sys.stderr.write("swift-check[debug]: shim %s rc=%d %s\n"
-                                         % (t.name, rc3, " | ".join(e3)))
+                        e3 = [l for l in log3.splitlines() if ": error:" in l][:8]
+                        sys.stderr.write("swift-check[debug]: shim-round %d %s rc=%d shims=%d %s\n"
+                                         % (rounds, t.name, rc3, len(shims), " | ".join(e3)))
                     if rc3 == 0:
                         for f, syms, sp in shims:
                             self.shimmed.append((self.norm(f), syms))
                         self.save(t, diags, "ok")
                         return key, diags, "ok"
+                    # one shim can uncover another file's platform difference: keep going while the
+                    # only remaining diagnostics are platform differences in files not yet shimmed
+                    more = parse_diags(log3)
+                    plat2 = {self.norm(d.file) for d in more if d.platform} - {f for f, _, _ in shims}
+                    if [d for d in more if d.kind == "error" and not d.platform] or not plat2:
+                        break
+                    added = False
+                    for f2 in sorted(plat2):
+                        text2 = self.shim_source(self.root / f2)
+                        if not text2:
+                            continue
+                        sp2 = self.build / ("shim-%s.swift" % re.sub(r"\W", "_", f2))
+                        sp2.write_text("// generated declaration shim: the body of %s is not compiled "
+                                       "here (platform difference); declarations are copied from that "
+                                       "file\n" % f2 + text2 + "\n")
+                        shims.append((f2, re.findall(r"(?:struct|class|enum|protocol)\s+([A-Za-z_]\w*)",
+                                                     text2), sp2))
+                        keep = [f for f in keep if self.norm(f) != f2]
+                        added = True
+                    if not added:
+                        break
                 cmd2 = [str(self.swiftc), "-emit-module", "-suppress-warnings"] \
                     + (["-continue-building-after-errors"] if self.args.cont else []) \
                     + ([] if t.type == "executable" else ["-parse-as-library"]) + [

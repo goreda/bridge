@@ -43,3 +43,21 @@ public let kCVPixelFormatType_420YpCbCr8Planar: OSType = 0
 public func CVPixelBufferCreate(_ allocator: CFAllocator?, _ width: Int, _ height: Int,
                                 _ pixelFormatType: OSType, _ pixelBufferAttributes: CFDictionary?,
                                 _ pixelBufferOut: UnsafeMutablePointer<CVPixelBuffer?>) -> CVReturn { -1 }
+
+// Established by: Apple's CoreVideo documentation, kCVPixelBufferMetalCompatibilityKey and
+// kCVPixelBufferIOSurfacePropertiesKey, both CFString. Their string values are NOT asserted here;
+// this stub proves the type of a dictionary key, not what the key says.
+public let kCVPixelBufferMetalCompatibilityKey: CFString =
+    CFStringCreateWithCString(nil, "MetalCompatibility", 0x08000100)!
+public let kCVPixelBufferIOSurfacePropertiesKey: CFString =
+    CFStringCreateWithCString(nil, "IOSurfaceProperties", 0x08000100)!
+
+// Established by: Apple's CoreVideo documentation, CVPixelBufferLockBaseAddress(_:_:) -> CVReturn and
+// CVPixelBufferLockFlags as an OptionSet over UInt64. Nothing is locked here.
+public struct CVPixelBufferLockFlags: OptionSet {
+    public let rawValue: UInt64
+    public init(rawValue: UInt64) { self.rawValue = rawValue }
+}
+
+public func CVPixelBufferLockBaseAddress(_ pixelBuffer: CVPixelBuffer,
+                                         _ lockFlags: CVPixelBufferLockFlags) -> CVReturn { -1 }
