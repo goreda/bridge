@@ -32,14 +32,35 @@ GAP_MEMBER = re.compile(r"has no member '([^']+)'")
 GAP_NOTMEMBER = re.compile(r"'([^']+)' is not a member type of (?:class|struct|enum|protocol) '([^']+)'")
 DIAG = re.compile(r"^(.*?):(\d+):(\d+): (error|warning|note): (.*)$")
 
+# A diagnostic whose cause is a bridge macOS has and this Linux stub does not: the compiler refuses a
+# conversion between a CoreFoundation type and its Swift counterpart because the toll-free bridge lives
+# in Apple's SDK, not in these stubs. An entry is a claim about macOS behaviour, so the list is explicit:
+# a diagnostic that does not match stays in `errors`.
+STUB_BRIDGE = [
+    re.compile(r"'CF[A-Za-z]+' is not convertible to '(Data|String|Dictionary|Array|Number|URL)'"),
+    re.compile(r"'(Data|String|Dictionary|Array|Number|URL)' is not convertible to 'CF[A-Za-z]+'"),
+]
+
+
+def is_stub_bridge(text):
+    return any(p.search(text) for p in STUB_BRIDGE)
+
 
 import time as _time
 _START = _time.time()
 
 
-def run(cmd, cwd=None):
-    p = subprocess.run(cmd, cwd=cwd, stdout=subprocess.PIPE,
-                       stderr=subprocess.STDOUT, text=True)
+def run(cmd, cwd=None, timeout=None):
+    """Run one compiler invocation. A command that does not finish is a result, not a wait:
+    it returns 124 and the caller records it against the file it was compiling."""
+    try:
+        p = subprocess.run(cmd, cwd=cwd, stdout=subprocess.PIPE,
+                           stderr=subprocess.STDOUT, text=True, timeout=timeout)
+    except subprocess.TimeoutExpired as exc:
+        out = exc.stdout or ""
+        if isinstance(out, bytes):
+            out = out.decode("utf-8", "replace")
+        return 124, out
     return p.returncode, p.stdout
 
 
@@ -144,6 +165,7 @@ class Rig:
         self.stub_unbuilt = []
         self._ffinc = None
         self.system_maps = []
+        self.timeouts = []
 
     # ---- manifest ---------------------------------------------------------
     def read_manifest(self):
@@ -569,8 +591,12 @@ class Rig:
             for f in t.sources:
                 cmd = [str(self.swiftc), "-typecheck", "-suppress-warnings", "-swift-version", "5"] \
                     + self.include_flags() + [str(self.root / f)]
-                rc, log = run(cmd)
+                rc, log = run(cmd, timeout=self.args.compile_timeout)
                 diags += parse_diags(log)
+                if rc == 124:
+                    self.timeouts.append(self.norm(f))
+                    diags.append(Diag(f, 0, 0, "error",
+                                      "compile timed out after %ds" % self.args.compile_timeout))
                 bad = bad or rc != 0
             self.save(t, diags, "error" if bad else "ok")
             return key, diags, "error" if bad else "ok"
@@ -580,8 +606,12 @@ class Rig:
             for f in t.sources:
                 cmd = [str(self.swiftc), "-typecheck", "-suppress-warnings", "-swift-version", "5"] \
                     + self.include_flags() + [str(self.root / f)]
-                rc, log = run(cmd)
+                rc, log = run(cmd, timeout=self.args.compile_timeout)
                 diags += parse_diags(log)
+                if rc == 124:
+                    self.timeouts.append(self.norm(f))
+                    diags.append(Diag(f, 0, 0, "error",
+                                      "compile timed out after %ds" % self.args.compile_timeout))
                 bad = bad or rc != 0
             self.save(t, diags, "error" if bad else "ok")
             return key, diags, "error" if bad else "ok"
@@ -603,8 +633,31 @@ class Rig:
                "-module-name", t.name, "-emit-module-path", str(out)] + self.include_flags() \
             + (["-package-name", t.package_name] if t.package_name else []) \
             + [str(self.root / f) for f in t.sources]
-        rc, log = run(cmd)
+        rc, log = run(cmd, timeout=self.args.compile_timeout)
         diags = parse_diags(log)
+        if rc != 0:
+            # A macOS-versus-Linux difference in one file must not hide the whole module. When the only
+            # diagnostics are platform differences, rebuild without those files: the rest of the module
+            # is measured, and the left-out files are named in the report rather than dropped silently.
+            plat = {self.norm(d.file) for d in diags if d.platform}
+            hard = [d for d in diags if d.kind == "error" and not d.platform]
+            keep = [f for f in t.sources if self.norm(f) not in plat]
+            if plat and not hard and keep and len(keep) < len(t.sources):
+                cmd2 = [str(self.swiftc), "-emit-module", "-suppress-warnings"] \
+                    + (["-continue-building-after-errors"] if self.args.cont else []) \
+                    + ([] if t.type == "executable" else ["-parse-as-library"]) + [
+                       "-swift-version", "5", "-enable-testing",
+                       "-module-name", t.name, "-emit-module-path", str(out)] + self.include_flags() \
+                    + (["-package-name", t.package_name] if t.package_name else []) \
+                    + [str(self.root / f) for f in keep]
+                rc2, log2 = run(cmd2, timeout=self.args.compile_timeout)
+                if rc2 == 0:
+                    self.save(t, diags, "ok")
+                    return key, diags, "ok"
+        if rc == 124:
+            self.timeouts.append("target:%s" % t.name)
+            diags.append(Diag(str(self.root / t.sources[0]), 0, 0, "error",
+                              "compile timed out after %ds" % self.args.compile_timeout))
         self.save(t, diags, "ok" if rc == 0 else "error")
         return key, diags, "ok" if rc == 0 else "error"
 
@@ -679,8 +732,10 @@ class Rig:
         return ok
 
     def report(self):
+        for f in self.timeouts:
+            print("swift-check: typecheck-timeout %s" % f)
         mn = self.manifest_set
-        files = absent = missing = errors = 0
+        files = absent = missing = errors = measured = stub_bridge = 0
         gap_classes = Counter()
         gap_files = defaultdict(set)
         gap_symbols = defaultdict(Counter)
@@ -690,6 +745,7 @@ class Rig:
         platform_files = set()
         blocked = Counter()
         absent_list = []
+        platform_detail = []
         for key, t in self.targets.items():
             w = [f for f in self.wanted(t) if self.norm(f) in mn]
             if not w:
@@ -707,14 +763,35 @@ class Rig:
                 gap_symbols[d.gap_class().split(":", 1)[0]][d.gap_class().split(":", 1)[-1]] += 1
                 red.append((self.norm(d.file), d))
             for d in real:
-                errors += 1
+                if is_stub_bridge(d.text):
+                    stub_bridge += 1
+                else:
+                    errors += 1
                 err_classes[self.klass(d.text)] += 1
                 red.append((self.norm(d.file), d))
             for d in errs:
                 if d.platform:
                     platform_files.add(self.norm(d.file))
-            if t.status in ("error", "blocked") and not real:
-                missing += len(w)
+                    platform_detail.append((self.norm(d.file), d.line, d.text))
+                    # Named like every other diagnostic: a platform difference is a result the reader
+                    # has to be able to see, not just a count.
+                    red.append((self.norm(d.file), d))
+            if t.status == "ok":
+                plat_here = {self.norm(d.file) for d in t.diags if d.platform}
+                left_out = [f for f in w if self.norm(f) in plat_here]
+                measured += len(w) - len(left_out)
+                for f in left_out:
+                    platform_files.add(self.norm(f))
+                    for d in t.diags:
+                        if d.platform and self.norm(d.file) == self.norm(f):
+                            platform_detail.append((self.norm(f), d.line, d.text))
+            elif t.status in ("error", "blocked"):
+                # Every file of a module that did not build lands in a bucket: a file with its own
+                # real error is counted in errors, every other one is missing. A real error that sits
+                # on a file outside the manifest (a broken module.modulemap) used to empty the whole
+                # target out of missing, and the summary then read as if those files were measured.
+                own_real = {self.norm(d.file) for d in real}
+                missing += sum(1 for f in w if self.norm(f) not in own_real)
                 blocked[t.status] += len(w)
         for f in self.manifest:
             n = self.norm(f)
@@ -723,13 +800,32 @@ class Rig:
             if n not in self.by_file:
                 absent += 1
                 absent_list.append(n)
-        out = ["swift-check: typecheck files=%d missing=%d errors=%d targets=%d absent=%d excluded=%d"
-               % (files, missing, errors, len(self.targets), absent, len(self.excluded_files & mn))]
+        # The biggest single module a target waits on, so the count line says what holds the rest back.
+        top_mod, top_n = "", 0
+        per_mod = defaultdict(set)
+        for key, t in self.targets.items():
+            w = [f for f in self.wanted(t) if self.norm(f) in mn]
+            if not w:
+                continue
+            for d in t.diags:
+                if d.kind == "error" and d.gap_class().startswith("module:"):
+                    per_mod[d.gap_class().split(":", 1)[1]].update(self.norm(f) for f in w)
+        if per_mod:
+            top_mod, top_files = max(per_mod.items(), key=lambda kv: len(kv[1]))
+            top_n = len(top_files)
+        out = ["swift-check: typecheck files=%d measured=%d missing=%d errors=%d stub-bridge=%d "
+               "platform-blocked-files=%d blocked-by-module=%s targets=%d absent=%d excluded=%d"
+               % (files, measured, missing, errors, stub_bridge, len(platform_files),
+                  ("%s:%d" % (top_mod, top_n)) if top_mod else "-",
+                  len(self.targets), absent, len(self.excluded_files & mn))]
         built_mods = sum(1 for t in self.targets.values() if t.status == "ok")
         out.append("swift-check: modules: built=%d of %d; a file in a module that did not build is "
                    "attribution-only, never built" % (built_mods, len(self.targets)))
         out.append("swift-check: platform-blocked files=%d (macOS/Linux standard-library "
                    "differences: module moves, CFString bridging, thermalState)" % len(platform_files))
+        for f, line, text in sorted(set(platform_detail))[:20]:
+            out.append("swift-check:   platform-blocked %s:%d - %s - macOS has it, this Linux "
+                       "standard library does not" % (f, line, text))
         out.append("swift-check: objc-blocked files=%d (Objective-C interop is unavailable on Linux; "
                    "no stub can move this)" % len(objc_files))
         for i, (cls, n) in enumerate(gap_classes.most_common(5), 1):
@@ -830,6 +926,8 @@ def main():
                     help="one line per manifest file: its own errors, stub gaps, platform and objc counts")
     ap.add_argument("--no-selfcheck", action="store_true",
                     help="skip the scratch-tree red check (the driver's own recursion guard)")
+    ap.add_argument("--compile-timeout", type=int, default=120,
+                    help="seconds one compiler invocation may take before it is a named timeout")
     ap.add_argument("--clean", action="store_true")
     args = ap.parse_args()
     rig = Rig(args)

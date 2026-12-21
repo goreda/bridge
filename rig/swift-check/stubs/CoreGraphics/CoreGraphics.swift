@@ -31,9 +31,28 @@ public class CGImage: NSObject {
     public var bytesPerRow: Int { 0 }
     public var colorSpace: CGColorSpace? { nil }
     public var dataProvider: CGDataProvider? { nil }
+
+    // Established by: Apple's CoreGraphics documentation, CGImage.init?(width:height:bitsPerComponent:
+    // bitsPerPixel:bytesPerRow:space:bitmapInfo:provider:decode:shouldInterpolate:intent:).
+    // The image is not created here; the signature is what a call site is checked against.
+    public init?(width: Int, height: Int, bitsPerComponent: Int, bitsPerPixel: Int, bytesPerRow: Int,
+                 space: CGColorSpace, bitmapInfo: CGBitmapInfo, provider: CGDataProvider,
+                 decode: UnsafePointer<CGFloat>?, shouldInterpolate: Bool,
+                 intent: CGColorRenderingIntent) { super.init() }
+}
+
+// Established by: Apple's CoreGraphics documentation, CGColorRenderingIntent (CGColorSpace.h).
+// Only the case a call site uses is declared.
+public enum CGColorRenderingIntent: Int32 {
+    case defaultIntent = 0
 }
 
 public class CGDataProvider: NSObject {
+    // Established by: Apple's CoreGraphics documentation, CGDataProvider.init?(data: CFData).
+    public init?(data: CFData) { super.init() }
+    // stub bridge, not real toll-free bridging: on macOS a Data argument reaches that CFData parameter
+    // through the compiler's toll-free bridging. Linux has no such bridge, so the same call site needs
+    // this overload here.
     public init?(data: Data) { super.init() }
 }
 
@@ -55,4 +74,22 @@ public struct CGAffineTransform: Equatable {
         self.a = a; self.b = b; self.c = c; self.d = d; self.tx = tx; self.ty = ty
     }
     public static let identity = CGAffineTransform()
+}
+
+// MARK: - Device colour space
+// Established by: Apple's CoreGraphics documentation, CGColorSpaceCreateDeviceRGB() -> CGColorSpace.
+// The same singleton the class already exposes; nothing is created here.
+public func CGColorSpaceCreateDeviceRGB() -> CGColorSpace { CGColorSpace() }
+
+// MARK: - Bitmap info
+// Established by: Apple's CoreGraphics documentation - CGBitmapInfo is an OptionSet over UInt32 and
+// CGImageAlphaInfo is a UInt32 enum. Only the case the tree uses is declared; its raw value is
+// kCGImageAlphaNoneSkipLast (5) from CGImage.h. Other cases are added when a call site needs them.
+public struct CGBitmapInfo: OptionSet {
+    public let rawValue: UInt32
+    public init(rawValue: UInt32) { self.rawValue = rawValue }
+}
+
+public enum CGImageAlphaInfo: UInt32 {
+    case noneSkipLast = 5
 }

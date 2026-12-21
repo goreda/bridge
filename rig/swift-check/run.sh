@@ -33,6 +33,7 @@ while [ $# -gt 0 ]; do case "$1" in
   --debug) EXTRA+=(--debug); shift;;
   --per-file) EXTRA+=(--per-file); shift;;
   --continue) EXTRA+=(--continue); shift;;
+  --compile-timeout) EXTRA+=(--compile-timeout "${2:?}"); shift 2;;
   *) echo "usage: run.sh --manifest LIST [--mode parse|typecheck] [--root DIR] [--asm] [--swift-home DIR] [--names N] [--gaps] [--jobs N]" >&2; exit 2;;
 esac; done
 [ -n "$MANIFEST" ] && [ -f "$MANIFEST" ] || { echo "swift-check: --manifest LIST is required" >&2; exit 2; }
@@ -43,6 +44,12 @@ if [ ! -x "$SWIFTC" ]; then
   curl -fsSL --retry 3 -o "$SWIFT_HOME.tar.gz" "$SWIFT_URL" || { echo "swift-check: download failed" >&2; exit 2; }
   tar -xzf "$SWIFT_HOME.tar.gz" -C "$(dirname "$SWIFT_HOME")" || exit 2
   rm -f "$SWIFT_HOME.tar.gz"
+fi
+# A compiler that is still absent after the fetch is a setup failure, not a clean tree. Without this
+# line parse mode ran every file through a missing binary, read no ": error:" and exited 0.
+if [ ! -x "$SWIFTC" ]; then
+  echo "swift-check: no compiler at $SWIFTC after fetch; refusing to report a result" >&2
+  exit 2
 fi
 if [ "$MODE" = typecheck ]; then
   command -v python3 >/dev/null 2>&1 || { echo "swift-check: typecheck needs python3 (stdlib only)" >&2; exit 2; }

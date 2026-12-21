@@ -31,6 +31,20 @@ public func XCTAssertEqual<T: Equatable>(_ expression1: @autoclosure () throws -
                                          _ message: @autoclosure () -> String = "",
                                          file: StaticString = #filePath, line: UInt = #line) {}
 
+// accuracy overloads: Apple's XCTest declares them for FloatingPoint and for Numeric (swift-corelibs-xctest,
+// XCTAssert.swift). Without them every XCTAssertEqual(_:_:accuracy:) in the tree failed on the label.
+public func XCTAssertEqual<T: FloatingPoint>(_ expression1: @autoclosure () throws -> T,
+                                             _ expression2: @autoclosure () throws -> T,
+                                             accuracy: T,
+                                             _ message: @autoclosure () -> String = "",
+                                             file: StaticString = #filePath, line: UInt = #line) {}
+
+public func XCTAssertEqual<T: Numeric>(_ expression1: @autoclosure () throws -> T,
+                                       _ expression2: @autoclosure () throws -> T,
+                                       accuracy: T,
+                                       _ message: @autoclosure () -> String = "",
+                                       file: StaticString = #filePath, line: UInt = #line) {}
+
 public func XCTAssertNotEqual<T: Equatable>(_ expression1: @autoclosure () throws -> T,
                                             _ expression2: @autoclosure () throws -> T,
                                             _ message: @autoclosure () -> String = "",
