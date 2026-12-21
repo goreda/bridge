@@ -7,6 +7,10 @@ revisions here; the desk's earlier revision numbers were kept in its own notes, 
 158-160, which were already in force (158 release point, 159 cut handover, 160 implement- delivery), so they are placed as 165-167 after 164
 and nothing else was renumbered.
 
+Revision 5, 2026-12-21 10:35: rule 168 added, the pin-digest rule the 0833 packet's one-byte slice defect earns - a pin is
+computed on the file the lab will read and says which file that is. Placed from the desk's addition sheet, numbered 168
+after 167; nothing else was renumbered.
+
 ## 1. Clock and trigger
 
 - A desk round every 15 minutes, day and night. Rounds do not wait for returns. (goreda's correction, 2026-12-11 00:02: the round was 30 minutes and the answer service time is also 30 minutes, which left zero slack; a request arriving a minute after a round would have had its answer due at the 29th minute. The round is 15 minutes so the 30-minute answer time has real slack. The answer service time itself does not change.)
@@ -2176,3 +2180,24 @@ The summary must print from the real counters. The shelf-load `acceptance.cjs` l
 cases` outside any conditional: with four cases fallen it still printed it. That is exactly the class the desk
 hunts - green, and it saw nothing. A witness's closing line is not evidence; its PASS/FAIL lines are, and a summary
 that cannot disagree with them is worse than no summary.
+
+## 168. A pin digest is computed on the file the lab will read, and says which file that is (desk, 2026-12-21)
+
+A pin whose digest was taken from a shipped slice is a digest of the slice, not of the repository blob, and it cannot
+prove the lab read the same bytes the product carries. The 0833 packet shipped eleven slices and pinned twelve
+entries; the desk re-measured all twelve against the shipped bytes: twelve match the pin, and every slice ends in a
+line feed. So the pins are correct about the slices and say nothing about the blobs - the lab measured the same file
+at 7,231 bytes / `70d89c5a...` where the packet pinned 7,232 / `15cdb6e1...`, a one-byte difference that makes every
+digest in the table a different string. The cause was the fetch pipeline (`jq -r` where `jq -j` was needed), not the
+lab's reading.
+
+Two things follow, and the second is the one that matters:
+
+1. Store the slice byte-exact. A pipeline that adds a trailing newline has changed the artifact it claims to copy.
+2. When a pin cannot be taken on the repository blob, the pin's own row says what it was taken on - "sha256 of the
+   slice as shipped, repo blob not read" - so a later reader is not handed a digest that looks like blob evidence and
+   is not.
+
+The desk's own 0833 receipt had the difference in hand and read it as harmless ("LF explains 7232 vs 7231"). It was
+not harmless: the pin existed to prove byte identity between the packet and the product, and a slice digest cannot
+do that. A difference explained away is still a difference.
