@@ -1,0 +1,3 @@
+arm	expected_check
+arm1	every_added_property_holds
+arm2	every_preserved_property_holds

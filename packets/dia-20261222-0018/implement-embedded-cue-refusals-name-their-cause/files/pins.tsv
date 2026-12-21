@@ -1,0 +1,5 @@
+source	shipped_file	lines	bytes	sha256	what
+gorav 1351be55 Sources/GorAVSubtitles/EmbeddedCuePacket.swift	files/slices/EmbeddedCuePacket.swift	1-161	8806	11a30b20bb43e425689b0182f340f77769679afe99d75bf889d1768c5abb7195	the file the carried snapshot holds, read from the tree and carried unchanged
+desk reference candidate over that file, no product tree	files/candidate/EmbeddedCuePacket.swift	1-178	9685	5e09180a92b13398d35f189dfcb1826362971d4b9bfbe5d587cdb72a83a35e74	the desk's candidate; not the lab's
+fixture, candidate with the two payload refusals collapsed into one	files/fixture/arm1/EmbeddedCuePacket.swift	1-177	9627	e4d39f8250883bb3321ecc64ece245c3663ea2ed7d7e6b0e7bb271f520555688	the caller cannot tell the two payload refusals apart
+fixture, candidate whose caller stops answering [] on failure	files/fixture/arm2/EmbeddedCuePacket.swift	1-178	9666	402fddaa03e4622412d2f813f7a6ad04f7b58c6a0bbe3b829b4d94545471f5bb	the public entry point changes behaviour
