@@ -32,11 +32,14 @@ Family first, the facts in parentheses; internal tokens belong in the log, not i
 | `Sources/GorAVCore/AudioLegPlan.swift` (57 lines, sha256 `1b26c4e506...`) | the single `videoOnlyStatus` token at `:22`, and `status` at `:39` whose contract is "non-nil exactly when the leg is not live" |
 | `Sources/GorAVFFmpegAdapter/FFmpegSoftwareAudioDecoder.swift` (1027 lines, sha256 `65149b76...`) | `AudioOpenError` `:159`, `selectedAudioStreamIndex` `:267` written `:559`, `audioAdmissionFallback` `:273` written `:517` |
 | `Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift` (2902 lines, sha256 `8786d6a5...`) | local audio-leg open `:1030-1038` with `preferredAudioStreamIndex: audioPreferred` `:1033` and video-only on failure `:1037`; the `audioTrack:` switch `:1293-1308` with `AudioTrackPlan.select` `:1294` and a fresh open at `:1307-1308`; the remote path `:1488-1500`; `publishTrackSurface(videoStreamIndex:audioStreamIndex:)` `:538`; `audioUnavailableStatus` `:319`, `audioStatus` `:322`, `videoOnlyStatus = AudioLegPlan.videoOnlyStatus` `:325`; `seekTrace` `:160` |
-| `Sources/admission-tests/main.swift` (549 lines, sha256 `ea78c067...`) | A5a-A5f at `:554-571` |
+| `Sources/admission-tests/main.swift` (575 lines, sha256 `857b5627...`) | A5a-A5f at `:554-571` |
 
-**The second property, decided.** `AudioLegPlan` gains `fallbackStatus: String?`, non-nil exactly when the leg is live **and** the
-bound stream is not the file's default. `status` keeps its contract unchanged: it still means "the leg is not live", and the
-single-token rule at `GorAVEmbeddedSession.swift:325` still holds. "There is no audio" and "there is audio, but not the default"
+**The second property, decided.** `AudioLegPlan` gains `fallbackStatus: String?`. Its contract, exactly:
+`fallbackStatus` is non-nil exactly when the leg is live AND the automatic selection bound a stream other than the one it would
+have played. An explicit user selection of a supported stream is normal success and leaves `fallbackStatus` nil. An explicit
+selection of an unsupported stream is refused by the admission gate as a typed refusal, never a fallback.
+`status` keeps its contract unchanged: it still means "the leg is not live", and the single-token rule at
+`GorAVEmbeddedSession.swift:325` still holds. "There is no audio" and "there is audio, but not the one the file would have played"
 are two different facts and must not share one field.
 
 ## What the change must do
@@ -50,7 +53,8 @@ are two different facts and must not share one field.
 
 ## Acceptance, measured, media-free
 
-Five Linux cases on the pure value and the decoder-note mapping, with no media and no container:
+Five required behaviours, measured by a seventeen-case witness; four mutants must each go red. The witness is Linux-only, on the
+pure value and the decoder-note mapping, with no media and no container. The behaviours:
 (i) the selected stream equals the requested one: no status;
 (ii) a fallback: `fallbackStatus` names the dropped index and codec and the replacement index and codec;
 (iii) an explicit choice: no fallback and no status, the refusal stays at the gate;
