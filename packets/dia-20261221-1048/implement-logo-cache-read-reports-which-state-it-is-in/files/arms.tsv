@@ -1,0 +1,3 @@
+arm	mode	expect
+fixed	patched	-
+broken	patched	unreadable-is-not-null
