@@ -1,0 +1,6 @@
+source	shipped_file	lines	bytes	sha256	what
+gorav 052d96f6f Sources/GorAVNativeProbeKit/NativeProbe.swift (read 2026-12-21 13:04 +0300)	files/slices/NativeProbe.swift	1-181	10517	189a8b7dc53029717fa6b9787a9d9cb11b06f3ea7801c759a7bc60fa39682d82	the file the card reads, the bytes the desk read
+desk fixture, not a repo file	files/fixture/fixed/NativeProbe.swift	-	10952	96a02c6cf05f6a348e6528f1c76fd4b40105a97fcdf5dd03b624e26cbc975c26	the green arm
+desk fixture, not a repo file	files/fixture/handoff-not-counted/NativeProbe.swift	-	10947	0d784926d58d26be308e5e6a56affdd3c5124883249126e5eaf7199251943cc1	text arm: the advance branch moves
+desk fixture, not a repo file	files/fixture/handoff-wrong-value/NativeProbe.swift	-	10952	a830d596f84a1d03d95044480a498518cb6ce083bc69506e37a46b2279ca4a42	payload arm: the list carries 0
+desk fixture, not a repo file	files/arms.tsv	-	177	b95dcd9a961cb5f7582bb1559bf417bd9b3865274218ecb9dd0cb4277338808a	the arms and their kind

@@ -1,0 +1,6 @@
+source	shipped_file	lines	bytes	sha256	what
+middots lane snapshot 6db9794 wipe-recovery.js (read 2026-12-21 13:04 +0300)	files/slices/wipe-recovery.js	1-239	13647	36ef9dccd8e16e41098e34b56dcbe82149e67839f58efb500a4bc0552b9709af	the file the card reads, the bytes the desk read
+desk fixture, not a repo file	files/fixture/fixed/wipe-recovery.js	-	13787	935efc9eb83970d5cb5a8c25d1116a30926d4df2a20f8cde5b6e572d00903997	the green arm
+desk fixture, not a repo file	files/fixture/unbound-everywhere/wipe-recovery.js	-	13802	07edc9b288f82ba20efab6cbc6df3d99847378059d680510a5591c338f511bbb	text arm: every notice is marked unbound
+desk fixture, not a repo file	files/fixture/unbound-wrong-value/wipe-recovery.js	-	13788	733f2d328b0b57f8da8ba05d50dda7b0df5b2d6d09da1e341b3a8a11848628a1	payload arm: the unbound answer carries false
+desk fixture, not a repo file	files/arms.tsv	-	165	e1222c0692f75b8246e3d467e54a52e1222bc13618e7967a5acf4fa11c32167c	the arms and their kind

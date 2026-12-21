@@ -1,0 +1,4 @@
+arm	mode	expect	kind
+fixed	patched	-	green
+unbound-everywhere	patched	legacy-v1-is-not-unbound	text
+unbound-wrong-value	patched	v2-unbound-is-its-own-answer	payload

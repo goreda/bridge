@@ -1,0 +1,4 @@
+arm	mode	expect	kind
+fixed	patched	-	green
+handoff-not-counted	patched	handoff-still-advances-from-allocated	text
+handoff-wrong-value	patched	handoff-carries-the-handle	payload
