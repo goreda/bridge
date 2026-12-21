@@ -1,5 +1,5 @@
 path	bytes	sha256	role
-SPEC.md	3582	c1a86a92d92198898b6390cc126fb05e348b3665cbc2ed80b57e381ced1bf975	card
+SPEC.md	3920	7dca6eb5e5a9b429b139261fb591f37a3d8b7459cf79796649969a8dc90053e9	card
 files/arms.tsv	134	8a3492006ed7f8caab2bd1e7a935d2962382d64a249caf4c650ab9bcf7d7d468	data
 files/check.py	1734	d7aca28b84fd01b025e6da2faff7eaec86b186025f7d9fbf94416db2f3ca1e14	payload
 files/fixture/arm1/PhotonSharpRuntime.swift	9290	e3ec36feafa4c8ea208a31a045239ca4f5a354e903e814a6ed47a9cfedbe1b0b	data

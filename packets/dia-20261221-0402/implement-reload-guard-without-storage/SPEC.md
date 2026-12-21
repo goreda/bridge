@@ -26,23 +26,25 @@ modules that import it and the server that serves the html are NOT_RUN on this s
 
 ## What the change must do
 
-1. The loop guard does not depend on a storage that can throw: when `sessionStorage` cannot be read or written, the guard is
-   kept for the page's lifetime in memory, so a tab reloads at most once per live token whether the storage works or not.
-2. A check that cannot complete says so instead of vanishing into `catch { }`: the failure is recorded where the next check can
-   see it, so "could not check" is not reported as "nothing to do".
-3. Nothing else moves: the guard is still one-shot per token, the 20-second gap still applies, and the reload still happens
-   only after the guard says this token has not been tried.
+1. When `sessionStorage` cannot be read or written, the tab does not reload on its own: a guard that cannot be persisted cannot
+   be remembered across the reload, so the reload is not taken, and the reason is recorded where the next check can see it. Fail
+   closed, never loop.
+2. When `sessionStorage` works, today's behaviour is unchanged: one reload per changed live token, and the guard prevents the
+   second reload for the same token.
+3. Nothing else moves: the guard is still one-shot per token, the 20-second gap still applies, and the reload still happens only
+   after the guard says this token has not been tried.
 
 ## What it must not break
 
 `MIN_GAP_MS` (`:11`) and the gap check (`:24`); the typing guard at `:32` - a tab is still never reloaded while the user is in an
 input, a textarea, a select or a contenteditable; the visibility and focus triggers (`:41-43`); `busy` still clears in the
 `finally`; the fetch stays `cache: 'no-store'` and still reads the token out of `/app.js?v=` (`:30`); and a tab whose storage
-works behaves exactly as today, one reload per changed token.
+works behaves exactly as today.
 
-Acceptance is measurable in three parts: with a `sessionStorage` whose `getItem` and `setItem` throw, a tab whose live token
-differs reloads once and a second check for the same token does not reload again; with a working storage the guard still
-prevents the second reload and still permits a new reload when the live token changes again; and no check reloads while the
-user is typing, in either storage state.
+Acceptance is measurable in three parts: a test that starts a fresh document context twice - a single document simulated twice is
+not enough, because `location.reload()` clears in-page memory - loads the second context against the same live token and it does
+not reload again, while a changed live token reloads it once; with a storage whose `getItem` and `setItem` throw, neither document
+context reloads at all, and each records why the guard could not be persisted; and no document context reloads while the user is
+typing, in either storage state.
 
 Executable acceptance: the desk runs `bash run.sh` and its output stands alone. The lab delivers a patch applicable to `53bb8f1d`, the acceptance tests named above, and one LEDGER row.
