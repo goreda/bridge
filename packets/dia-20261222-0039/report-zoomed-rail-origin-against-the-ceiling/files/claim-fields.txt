@@ -1,0 +1,6 @@
+# Rule 177: the fields this card's claim names, and the literal strings files/check.py reads for each.
+# The geometry side - what the box does - is measured by the harness in files/harness/main.swift, which the run
+# executes; check.py reads the slice and the harness text.
+spineChromeBounds
+ceilingRect
+fovScale
