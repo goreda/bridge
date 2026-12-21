@@ -26,7 +26,10 @@ the components that mount this panel are NOT_RUN on this side.
 1. A save that fails is reported: the panel's `problem` state carries the reason, in the status line it already renders, and a
    later successful save clears it.
 2. Nothing else is written on the failure path: no second key, no partial layout, no retry that overwrites the stored value.
-3. A read that cannot parse the stored layout is reported the same way, instead of silently answering the defaults.
+3. A read that cannot parse the stored layout is reported the same way, instead of silently answering the defaults - and it
+   writes nothing: the effect at `:107` runs on mount as well as on every change, so reporting the failure is not enough on its
+   own. For an unreadable stored record there are zero writes on mount and zero on every later automatic save, the raw stored
+   bytes stay exactly as they were, and the warning stays until the record is readable again.
 
 ## What it must not break
 
@@ -34,8 +37,10 @@ The key `middots-admin-mailing` (`:22`) and the exact JSON shape the effect writ
 still saves on the same dependency list (`:107`); the preview, the copy, the download and the `admin-mailing-file` session key are
 untouched; the `problem` line keeps its `role: 'status'`; and the panel still renders when storage is unavailable.
 
-Acceptance is measurable in three parts: with a storage whose `setItem` throws, a change leaves the panel's status line carrying
+Acceptance is measurable in four parts: with a storage whose `setItem` throws, a change leaves the panel's status line carrying
 the failure reason and the stored value untouched; with a working storage the same key holds the same JSON as today and the status
-line stays empty; and a stored value that cannot be parsed sets the same status instead of silently loading the defaults.
+line stays empty; an unparsable stored record sets the status and - on mount and on every later automatic save - writes nothing,
+leaving the raw bytes byte-identical and the warning in place; and an empty or readable store keeps today's save behaviour
+unchanged.
 
 Executable acceptance: the desk runs `bash run.sh` and its output stands alone. The lab delivers a patch applicable to `53bb8f1d`, the acceptance tests named above, and one LEDGER row.
