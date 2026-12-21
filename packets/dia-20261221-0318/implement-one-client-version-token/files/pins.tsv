@@ -1,0 +1,5 @@
+source	shipped_file	lines	bytes	sha256	what
+goreda/middots@53bb8f1dc30060bffb41e3a872b1d7e5302dfba6 app.js (repository API read, 03:17 +0300)	files/slices/app.js	1-71	7241	b30344f910bf4712234ab28570597662330dd1965ad9268ec2837263d9418883	the import block at 53bb8f1d
+goreda/middots@53bb8f1dc30060bffb41e3a872b1d7e5302dfba6 app.js (repository API read, 03:17 +0300)	files/slices/app-tail.js	1357-1365	704	aada7402eb01cd551139e6dc65fa961c7ae68730fa5849f4b69787a72c9b5e58	the two dynamic imports at 53bb8f1d
+goreda/middots@53bb8f1dc30060bffb41e3a872b1d7e5302dfba6 sync.js (repository API read, 03:17 +0300)	files/slices/sync.js	1-7	660	9b33716f4ec724fdc4781d44ed3f414d1bf478e7a00daeae9408c2d0bcca0206	the import block at 53bb8f1d
+whole files at 53bb8f1d: app.js 199014 bytes, sync.js 40167 bytes	files/slices/scan.tsv	1-5	172	6858fca93e77c975d9c0833f55094ba8bc549719d6d91cd0fde4c416ba382a26	the census the desk read over both files

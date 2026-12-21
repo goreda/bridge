@@ -1,0 +1,4 @@
+arm	expected_check
+arm1	newer-token-count
+arm2	duplicated-modules-share-a-token
+arm3	app-import-block-specifiers
