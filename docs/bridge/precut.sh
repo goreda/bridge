@@ -43,6 +43,13 @@ if [ -n "$CLAIM_DIRS" ]; then
 else
   echo "CLAIM_FIELDS_NO_CUT_PENDING no pending packet, so no claim to read"
 fi
+echo "== a receipt names the image it measured (acceptance side, 2026-12-21 14:23)"
+# A receipt belongs to a byte image, not to a card name. 1355 interval-walk was re-cut inside the hour after its
+# acceptance, and that acceptance only holds against the new bytes; unreadable-status was re-cut too but its bytes
+# did not move, so its acceptance stood. A line that names only the card cannot tell those two apart. This reads the
+# receipt lines this cut adds or changes and refuses one that does not carry the sha256 of the packet MANIFEST it
+# measured, or that carries a digest this packet's MANIFEST.tsv has never had.
+python3 tools/check-receipt-manifests.py --changed || fail=1
 echo "== recorded / taken (rule 72)"
 # This one is a GATE, not a report: if the counter itself cannot run, the cut does not happen. It used to
 # end in `|| true`, which made the fourth gate a comment - the same mistake rule 75 names, one line down.

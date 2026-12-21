@@ -1,0 +1,231 @@
+#!/usr/bin/env python3
+"""A receipt belongs to a byte image, not to a card name.
+
+Usage: tools/check-receipt-manifests.py [--changed] [file ...]
+
+A receipt line is any line that records an outcome for a card: a RETURNS-* row, a DISPATCH.tsv row whose status
+cell claims a dispatch, a placement, an acceptance or a return, or a queue row whose state cell says the same.
+This gate refuses a receipt that does not name the sha256 of the PACKET_MANIFEST.tsv of the image it measured,
+and it refuses a receipt whose digest is not one that packet's own MANIFEST.tsv has actually had - at the tree,
+or at an earlier commit that touched that MANIFEST.tsv.
+
+Why it exists (acceptance side, 2026-12-21 14:23): 1355 interval-walk was re-cut inside the hour after its
+acceptance, and the acceptance only holds against the new bytes; unreadable-status was re-cut too but its bytes
+did not move, so its acceptance stood unchanged. A line that names only the card cannot tell those two apart.
+With the digest in the line, a re-cut is readable from the receipt itself: the image changed, or it did not.
+
+Two modes:
+  --changed   only the lines this working tree adds or changes, against origin/main and against HEAD. This is
+              how docs/bridge/precut.sh runs it, and the baseline does not apply: a cut that rewrites an old
+              row's state cell to claim a new outcome is making a new claim and must name the image.
+  (default)   every receipt on the tree. The corpus that predates this gate is listed in
+              docs/bridge/receipt-manifest-baseline.txt and counted as `baselined`. The baseline is keyed on the
+              receipt line's own text, so an edit to a baselined row is a new claim and is refused: a new row
+              cannot hide in an old file, and an old row cannot be re-worded into a new claim without its image.
+"""
+import argparse
+import hashlib
+import pathlib
+import re
+import subprocess
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SURFACES = ['RETURNS-1NS.md', 'RETURNS-IN2TINCT.md', 'docs/DISPATCH.tsv', 'QUEUE-1NS.md', 'QUEUE-IN2TINCT.md']
+RECEIPTS = ['RETURNS-1NS.md', 'RETURNS-IN2TINCT.md']
+QUEUES = ['QUEUE-1NS.md', 'QUEUE-IN2TINCT.md']
+BASELINE = 'docs/bridge/receipt-manifest-baseline.txt'
+_HAD = {}
+DIGEST = re.compile(r'sha256[= ]\s*`?([0-9a-f]{64})`?')
+LABELLED = re.compile(r'(?:PACKET_)?MANIFEST[^`|\t]{0,40}?sha256[= ]\s*`?[0-9a-f]{64}', re.I)
+CLAIM = re.compile(r'dispatch|accept|returned|landed|placed|refused', re.I)
+PACKET_IN_ROW = re.compile(r'`(packets/[^`]+)`')
+
+
+def git(*args, text=True):
+    p = subprocess.run(['git'] + list(args), cwd=str(ROOT), capture_output=True)
+    if p.returncode != 0:
+        return None
+    return p.stdout.decode('utf-8', 'replace') if text else p.stdout
+
+
+def digest_of(path):
+    f = ROOT / path
+    return hashlib.sha256(f.read_bytes()).hexdigest() if f.is_file() else None
+
+
+def digests_this_packet_has_had(packet):
+    """The sha256 of the packet's MANIFEST.tsv at the tree, plus every earlier version of it in history."""
+    if packet in _HAD:
+        return _HAD[packet]
+    seen = set()
+    now = digest_of(packet + '/MANIFEST.tsv')
+    if now:
+        seen.add(now)
+    log = git('log', '--all', '--format=%H', '-n', '20', '--', packet + '/MANIFEST.tsv')
+    for sha in (log or '').split():
+        blob = git('show', '%s:%s/MANIFEST.tsv' % (sha, packet), text=False)
+        if blob:
+            seen.add(hashlib.sha256(blob).hexdigest())
+    # A packet that was moved to a new stamp directory keeps its old manifests under the old path, and a receipt
+    # that measured the old image names the old digest. Follow the card's MANIFEST.tsv wherever it has lived.
+    card = packet.rstrip('/').split('/')[-1]
+    moved = git('log', '--all', '--format=%H', '-n', '20', '--', 'packets/*/%s/MANIFEST.tsv' % card)
+    for sha in (moved or '').split():
+        for path in (git('ls-tree', '-r', '--name-only', sha, 'packets/') or '').split('\n'):
+            if path.endswith('/%s/MANIFEST.tsv' % card):
+                blob = git('show', '%s:%s' % (sha, path), text=False)
+                if blob:
+                    seen.add(hashlib.sha256(blob).hexdigest())
+    _HAD[packet] = seen
+    return seen
+
+
+def card_of(path, line):
+    if path == 'docs/DISPATCH.tsv':
+        return line.split('\t')[0].strip()
+    if path in RECEIPTS:
+        cells = line.split('|')
+        return cells[1].strip().strip('`').strip() if len(cells) > 1 else ''
+    if path in QUEUES:
+        cells = line.split(' | ')
+        return cells[0].strip().strip('|').strip().strip('`').strip()
+    return ''
+
+
+def packets_for_row(path, line):
+    """The packet directories a receipt row is about: a path in the row, or the card name it names."""
+    named = PACKET_IN_ROW.findall(line)
+    if named:
+        return [n for n in named if (ROOT / n).is_dir()]
+    card = card_of(path, line)
+    if not card:
+        return []
+    return sorted(str(p.relative_to(ROOT)) for p in ROOT.glob('packets/*/' + card) if p.is_dir())
+
+
+def is_receipt(path, line):
+    if path in RECEIPTS:
+        cells = line.split('|')
+        return line.startswith('|') and len(cells) > 2 and not re.match(r'^\|[\s|:-]+\|?\s*$', line)
+    if path == 'docs/DISPATCH.tsv':
+        cells = line.split('\t')
+        return len(cells) >= 7 and bool(CLAIM.search(cells[6]))
+    if path in QUEUES:
+        if not line.startswith('|'):
+            return False
+        cells = line.split(' | ')
+        state = cells[6] if len(cells) >= 7 else cells[-1]
+        return bool(CLAIM.search(state))
+    return False
+
+
+def check_line(path, line):
+    """([problems], packet_resolved)."""
+    packets = packets_for_row(path, line)
+    found = DIGEST.findall(line)
+    if packets:
+        allowed = set()
+        for p in packets:
+            allowed |= digests_this_packet_has_had(p)
+        if not found:
+            return ['no sha256 of the packet MANIFEST of the image it measured'], True
+        if not (set(found) & allowed):
+            return ['digest(s) %s name no MANIFEST.tsv of %s (that packet has had: %s)'
+                    % (', '.join(f[:12] for f in found), ' or '.join(packets),
+                       ', '.join(sorted(a[:12] for a in allowed)) or 'none on the tree')], True
+        return [], True
+    if not LABELLED.search(line):
+        return ['no labelled MANIFEST sha256 (`MANIFEST sha256 <64hex>` or `PACKET_MANIFEST_OK rows=N sha256=<64hex>`)'], False
+    return [], False
+
+
+def added_lines(paths):
+    """(file, new-lineno, text) for every line this tree adds or changes on the surfaces."""
+    out = []
+    diffs = []
+    for args in (['diff', '-U0', 'origin/main...HEAD'], ['diff', '-U0', 'HEAD'], ['diff', '-U0', '--cached']):
+        d = git(*(args + ['--'] + list(paths)))
+        if d:
+            diffs.append(d)
+    for d in diffs:
+        cur = None
+        n = 0
+        for line in d.split('\n'):
+            if line.startswith('+++ b/'):
+                cur = line[6:]
+            elif line.startswith('@@'):
+                m = re.search(r'\+(\d+)', line)
+                n = int(m.group(1)) if m else 0
+            elif cur and line.startswith('+') and not line.startswith('+++'):
+                out.append((cur, n, line[1:]))
+                n += 1
+    return out
+
+
+def line_key(path, line):
+    """A receipt's identity: the file plus its own text. An edited row is a different receipt."""
+    return '%s:%s' % (path, hashlib.sha256(line.strip().encode('utf-8')).hexdigest()[:16])
+
+
+def baseline():
+    f = ROOT / BASELINE
+    if not f.is_file():
+        return set()
+    return {l.strip() for l in f.read_text(encoding='utf-8').split('\n') if l.strip() and not l.startswith('#')}
+
+
+def main(argv):
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--changed', action='store_true', help='only the lines this tree adds or changes')
+    ap.add_argument('--emit-baseline', action='store_true',
+                    help='print the baseline lines for the receipts this tree refuses, then exit 0')
+    ap.add_argument('paths', nargs='*')
+    a = ap.parse_args(argv[1:])
+    if a.changed and a.paths:
+        ap.error('give paths or --changed, not both')
+    paths = a.paths or SURFACES
+    base = baseline()
+    if a.changed:
+        candidates = [(f, n, t) for (f, n, t) in added_lines(paths) if f in paths]
+        mode = 'changed'
+    else:
+        candidates = []
+        for p in paths:
+            f = ROOT / p
+            if f.is_file():
+                candidates += [(p, i + 1, l) for i, l in enumerate(f.read_text(encoding='utf-8').split('\n'))]
+        mode = 'tree'
+    receipts = [(f, n, t) for (f, n, t) in candidates if is_receipt(f, t)]
+    if a.emit_baseline:
+        keys = set()
+        for f, n, t in receipts:
+            problems, _ = check_line(f, t)
+            if problems:
+                keys.add(line_key(f, t))
+        print('\n'.join(sorted(keys)))
+        return 0
+    fail = 0
+    resolved = 0
+    baselined = 0
+    for f, n, t in receipts:
+        if mode == 'tree' and line_key(f, t) in base:
+            baselined += 1
+            continue
+        problems, has_packet = check_line(f, t)
+        resolved += 1 if has_packet else 0
+        if problems:
+            fail += 1
+            for pr in problems:
+                print('RECEIPT_MANIFEST_FAIL %s:%d %s: %s' % (f, n, card_of(f, t), pr))
+    if fail:
+        print('RECEIPT_MANIFEST_RED mode=%s receipts=%d fail=%d packets_resolved=%d baselined=%d'
+              % (mode, len(receipts), fail, resolved, baselined))
+        return 1
+    print('RECEIPT_MANIFEST_OK mode=%s receipts=%d fail=0 packets_resolved=%d baselined=%d'
+          % (mode, len(receipts), resolved, baselined))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv))
