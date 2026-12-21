@@ -2207,7 +2207,7 @@ do that. A difference explained away is still a difference.
 
 ## 169. A returns row names the seat that measured, never a bare "desk" (main, 2026-12-21)
 
-"Masа" is not an identity. Two 1048 rows said "the desk ran it on its own bytes", with zip digests, a
+"Masa" is not an identity. Two 1048 rows said "the desk ran it on its own bytes", with zip digests, a
 `--unidiff-zero` apply and `run.sh` output - and the desk that reads those rows could not find the zips, had not run
 them, and could not tell a real measurement from an invented one. The run was real: the lab card-flow seat did it.
 The word was the defect, not the work.
