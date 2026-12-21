@@ -14186,8 +14186,8 @@ packets/dia-20261221-0752/report-dead-tests-in-the-audio-crop-timing-families/fi
 packets/dia-20261221-0752/report-dead-tests-in-the-audio-crop-timing-families/files/slices/scan.tsv	goreda/bridge@678f45634	report-dead-tests-in-the-audio-crop-timing-families	2026-12-21T08:32:40+03:00				
 packets/dia-20261221-0752/report-dead-tests-in-the-audio-crop-timing-families/files/slices/unshipped.tsv	goreda/bridge@678f45634	report-dead-tests-in-the-audio-crop-timing-families	2026-12-21T08:32:40+03:00				
 packets/dia-20261221-0752/report-dead-tests-in-the-audio-crop-timing-families/run.sh	goreda/bridge@678f45634	report-dead-tests-in-the-audio-crop-timing-families	2026-12-21T08:32:40+03:00				
-packets/dia-20261221-0746/implement-editor-draft-read-is-not-an-absence/MANIFEST.tsv	goreda/bridge@ee38e61	implement-editor-draft-read-is-not-an-absence	2026-12-21T08:35:23+03:00				2026-12-21T09:20:00+03:00
-packets/dia-20261221-0746/implement-editor-draft-read-is-not-an-absence/SPEC.md	goreda/bridge@ee38e61	implement-editor-draft-read-is-not-an-absence	2026-12-21T08:35:23+03:00				2026-12-21T09:19:52+03:00
+packets/dia-20261221-0746/implement-editor-draft-read-is-not-an-absence/MANIFEST.tsv	goreda/bridge@5b31ecf	implement-editor-draft-read-is-not-an-absence	2026-12-21T08:35:23+03:00				2026-12-21T09:22:29+03:00
+packets/dia-20261221-0746/implement-editor-draft-read-is-not-an-absence/SPEC.md	goreda/bridge@5b31ecf	implement-editor-draft-read-is-not-an-absence	2026-12-21T08:35:23+03:00				2026-12-21T09:22:28+03:00
 packets/dia-20261221-0746/implement-editor-draft-read-is-not-an-absence/files/arms.tsv	goreda/bridge@b07214a	implement-editor-draft-read-is-not-an-absence	2026-12-21T08:35:23+03:00				
 packets/dia-20261221-0746/implement-editor-draft-read-is-not-an-absence/files/check.py	goreda/bridge@b07214a	implement-editor-draft-read-is-not-an-absence	2026-12-21T08:35:23+03:00				
 packets/dia-20261221-0746/implement-editor-draft-read-is-not-an-absence/files/fixture/arm1/admin-code.js	goreda/bridge@b07214a	implement-editor-draft-read-is-not-an-absence	2026-12-21T08:35:23+03:00				
