@@ -1,0 +1,4 @@
+arm	mode	expect	kind
+fixed	patched	-	green
+both-lines-share-a-count	patched	interval-line-keeps-its-own-count	text
+work-count-is-a-literal	patched	work-line-prints-its-own-count	payload

@@ -1,0 +1,4 @@
+arm	mode	expect	kind
+fixed	patched	-	green
+caller-still-counts	patched	caller-fails-closed	text
+known-is-a-literal	patched	unreadable-scope-says-unknown	payload

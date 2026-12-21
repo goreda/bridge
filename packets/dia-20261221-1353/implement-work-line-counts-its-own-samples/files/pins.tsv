@@ -1,0 +1,6 @@
+source	shipped_file	lines	bytes	sha256	what
+gorav 052d96f6f Sources/GorAVMetalPresenter/core/FrameCadence.swift (read 2026-12-21 13:53 +0300)	files/slices/FrameCadence.swift	1-139	6267	c23a71f6ea1ec4cb63aa8c6bd30e2748abc9bae74879acd01f5b194c65cf0561	the file the card reads, the bytes the desk read
+desk fixture, not a repo file	files/fixture/fixed/FrameCadence.swift	-	6279	e5acbd108f702e92f5cb16cf9b24b6c7c906bded1bdacca89e2c6eb06ff9efb9	the green arm
+desk fixture, not a repo file	files/fixture/both-lines-share-a-count/FrameCadence.swift	-	6291	6ae6838b7cf2c0b6e24e20bcba32e7396824083562e48dbfe9dac15fce8139d4	text arm: both lines print the work count
+desk fixture, not a repo file	files/fixture/work-count-is-a-literal/FrameCadence.swift	-	6263	f9b8f0cab04eef0b16006b83036e35da342a552009fac68b1753d590a49e35aa	payload arm: the work count is 0
+desk fixture, not a repo file	files/arms.tsv	-	186	7db34c2d25962070a8678671c6e15d46924cd8c3f12a3fb256cad4c542dacb59	the arms and their kind
