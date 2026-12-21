@@ -302,3 +302,4 @@ implement-push-refusal-names-why-it-did-not-land	in2	packets/dia-20261221-1459/i
 implement-s2-exempts-the-engine-it-declares	1ns	packets/dia-20261221-1951/implement-s2-exempts-the-engine-it-declares	2026-12-21T19:54:47+03:00	d91521c86d047b1cf8b5669dd349173e32b5fe6b56f652c0e2d74e0840b7b4e9		c6234db8cb3ddf738ba4512c11a6f9a8bebde1346396de78d50d47c2568d8492
 implement-expose-observation-presence	1ns	packets/dia-20261221-2002/implement-expose-observation-presence	2026-12-21T20:04:11+03:00	528a105449d693ffa0c289964c8931c98399c68c73402b3d278d0a3bd7b1b21c		
 implement-report-shader-rewrite-unavailable	1ns	packets/dia-20261221-2008/implement-report-shader-rewrite-unavailable	2026-12-21T20:09:39+03:00	0aaed75dd27df81d6adf89c035c2ac34542342085a910d82d11afacdd8c01c71		
+implement-explain-video-source-refusal	1ns	packets/dia-20261221-2009/implement-explain-video-source-refusal	2026-12-21T20:12:23+03:00	f867edf4926d8c494944eda9d390b9aab2b276521c8aa594e00fae75590b503f		
