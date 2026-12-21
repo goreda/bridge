@@ -84,6 +84,21 @@ public enum MTLPixelFormat: UInt {
     case rgba32Float = 125
 }
 
+// Established by: Apple's Metal documentation, MTLTextureType (type1D, type1DArray, type2D, type2DArray,
+// type2DMultisample, typeCube, typeCubeArray, type3D, type2DMultisampleArray, typeTextureBuffer).
+public enum MTLTextureType: UInt {
+    case type1D = 0
+    case type1DArray = 1
+    case type2D = 2
+    case type2DArray = 3
+    case type2DMultisample = 4
+    case typeCube = 5
+    case typeCubeArray = 6
+    case type3D = 7
+    case type2DMultisampleArray = 8
+    case typeTextureBuffer = 9
+}
+
 public struct MTLTextureUsage: OptionSet {
     public let rawValue: UInt
     public init(rawValue: UInt) { self.rawValue = rawValue }
@@ -251,7 +266,7 @@ public protocol MTLDrawable: AnyObject {
 // MARK: - Descriptors
 
 public class MTLTextureDescriptor {
-    public var textureType: Int = 0
+    public var textureType: MTLTextureType = .type2D
     public var pixelFormat: MTLPixelFormat = .invalid
     public var width: Int = 0
     public var height: Int = 0

@@ -64,6 +64,13 @@ open class NSResponder: NSObject {
 // Established by: Sources/gor/UI and Sources/gor/Display call sites (addSubview, frame, bounds,
 // layer, wantsLayer, convert(_:from:), hitTest, tracking areas, layout and drawing overrides).
 
+// Established by: Apple's AppKit documentation. NSView is a main-actor type in the macOS SDK
+// (NS_SWIFT_UI_ACTOR); a subclass therefore inherits main-actor isolation there, and leaving that
+// out here would report isolation errors the owner's Mac does not have.
+// @preconcurrency: the SDK's AppKit is imported @preconcurrency, so in Swift 5 mode a main-actor
+// access from a nonisolated context is a warning there, not an error. Without this the rig reports
+// errors the owner's Mac does not have.
+@preconcurrency @MainActor
 open class NSView: NSResponder {
     public init(frame frameRect: NSRect) { super.init() }
     public required init?(coder: NSCoder) { super.init() }
@@ -332,6 +339,12 @@ open class NSEvent: NSObject {
 // MARK: - Screen
 // Established by: display sizing and refresh-rate reads in Sources/gor/Display.
 
+// Established by: Apple's AppKit documentation. NSScreen is a main-actor type in the macOS SDK
+// (NS_SWIFT_UI_ACTOR), so a read of its properties from a nonisolated context is an error there too.
+// @preconcurrency: the SDK's AppKit is imported @preconcurrency, so in Swift 5 mode a main-actor
+// access from a nonisolated context is a warning there, not an error. Without this the rig reports
+// errors the owner's Mac does not have.
+@preconcurrency @MainActor
 open class NSScreen: NSObject {
     open class var main: NSScreen? { nil }
     open class var screens: [NSScreen] { [] }
@@ -347,6 +360,8 @@ open class NSScreen: NSObject {
 public struct NSDeviceDescriptionKey: Hashable, RawRepresentable {
     public let rawValue: String
     public init(rawValue: String) { self.rawValue = rawValue }
+    // Established by: Apple's AppKit documentation, NSDeviceDescriptionKey(_ rawValue: String).
+    public init(_ rawValue: String) { self.rawValue = rawValue }
     public static let size = NSDeviceDescriptionKey(rawValue: "NSDeviceSize")
     public static let resolution = NSDeviceDescriptionKey(rawValue: "NSDeviceResolution")
 }
@@ -356,7 +371,10 @@ public struct NSDeviceDescriptionKey: Hashable, RawRepresentable {
 
 // AppKit's window API is main-actor isolated on macOS (the SDK annotates it @MainActor); without the
 // annotation a closure that touches the window reads as a nonisolated context here.
-@MainActor
+// @preconcurrency: the SDK's AppKit is imported @preconcurrency, so in Swift 5 mode a main-actor
+// access from a nonisolated context is a warning there, not an error. Without this the rig reports
+// errors the owner's Mac does not have.
+@preconcurrency @MainActor
 open class NSWindow: NSResponder {
     public init(contentRect: NSRect, styleMask style: StyleMask, backing backingStoreType: BackingStoreType,
                 defer flag: Bool) { super.init() }
@@ -526,8 +544,9 @@ public extension NSApplicationDelegate {
     func applicationSupportsSecureRestorableState(_ app: NSApplication) -> Bool { false }
 }
 
-// NSApp is a global in AppKit, not a member of NSApplication.
-public let NSApp: NSApplication = NSApplication.shared
+// NSApp is a global in AppKit, not a member of NSApplication. It is main-actor bound for the same
+// reason NSApplication is: the app object exists on the main thread only.
+@MainActor public var NSApp: NSApplication { NSApplication.shared }
 
 // MARK: - Menu
 // Established by: menu construction in Sources/gor/UI and Sources/gor/App.
@@ -573,6 +592,12 @@ public enum ControlState: Int { case off = 0, on = 1, mixed = -1 }
 // MARK: - Controls
 // Established by: the HUD and panel controls in Sources/gor/UI.
 
+// Established by: Apple's AppKit documentation. NSControl is a main-actor type in the macOS SDK
+// (NS_SWIFT_UI_ACTOR), like the views and buttons it owns.
+// @preconcurrency: the SDK's AppKit is imported @preconcurrency, so in Swift 5 mode a main-actor
+// access from a nonisolated context is a warning there, not an error. Without this the rig reports
+// errors the owner's Mac does not have.
+@preconcurrency @MainActor
 open class NSControl: NSView {
     public convenience init() { self.init(frame: .zero) }
     open var target: AnyObject?
@@ -759,6 +784,12 @@ open class NSCursor: NSObject {
     open func pop() {}
 }
 
+// Established by: Apple's AppKit documentation. NSAlert is a main-actor type in the macOS SDK
+// (NS_SWIFT_UI_ACTOR), like the window and buttons it builds.
+// @preconcurrency: the SDK's AppKit is imported @preconcurrency, so in Swift 5 mode a main-actor
+// access from a nonisolated context is a warning there, not an error. Without this the rig reports
+// errors the owner's Mac does not have.
+@preconcurrency @MainActor
 open class NSAlert: NSObject {
     public override init() { super.init() }
     open var messageText: String = ""
@@ -877,6 +908,12 @@ public extension NSView {
 }
 
 // MARK: - View controller
+// Established by: Apple's AppKit documentation. NSViewController is a main-actor type in the macOS SDK
+// (NS_SWIFT_UI_ACTOR), like the view it owns.
+// @preconcurrency: the SDK's AppKit is imported @preconcurrency, so in Swift 5 mode a main-actor
+// access from a nonisolated context is a warning there, not an error. Without this the rig reports
+// errors the owner's Mac does not have.
+@preconcurrency @MainActor
 open class NSViewController: NSResponder {
     open var view: NSView = NSView(frame: .zero)
     open var representedObject: Any?
