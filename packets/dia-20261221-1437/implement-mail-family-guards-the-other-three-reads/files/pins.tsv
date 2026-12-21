@@ -1,0 +1,11 @@
+source	shipped_file	lines	bytes	sha256	what
+middots lane snapshot 6db9794 sync.js (read 2026-12-21 14:37 +0300)	files/slices/sync.js	1-639	33266	2cb67642319277e7c6f4456bc532612ef7f6af3773f8119b9254f3452e462744	the file the card reads, the bytes the desk read
+desk fixture, not a repo file	files/fixture/fixed/sync.js	-	34096	f3f07614d195c9f12c0df57e67aa624a36f87a30ef327246a9b41b24370a015b	the fixed arm
+desk fixture, not a repo file	files/fixture/config-trusts-any-shape/sync.js	-	33906	bd2b477502f83bc9738062a93094f07b460ac34d13712eab804dbad0906d724c	the config-trusts-any-shape arm
+desk fixture, not a repo file	files/fixture/consume-parse-is-unguarded/sync.js	-	33778	bafa930b9924eb7c2270109fdb62144f8b9c49b342c47a901dd02959e48e32da	the consume-parse-is-unguarded arm
+desk fixture, not a repo file	files/fixture/join-drops-the-status/sync.js	-	34060	a9eb60a2564ab48781b1b540d9ad32dcb1e0c7ba0c79e4b30e9bd637b384fd0c	the join-drops-the-status arm
+desk file, not a repo file	files/arms.tsv	-	546	f46f15173a40a348ec90e9ae9057681a259b95071a35cb23a6e7d0f433409232	the arms and the checks each breaks
+desk file, not a repo file	files/claim-fields.txt	-	36	469aa9ee4f866bf4ad4e2d3c2b2302c26702b407298e04fe8c73f5400231ee8a	the fields the claim names
+desk file, not a repo file	files/check.mjs	-	9276	5eb324b19481f5955c177cc6b44f857ce1ac454678df36b84058c8fff55f0023	the checker
+desk file, not a repo file	README.md	-	1083	6d57e7937deeff4ddd86b8ce9e32adbef43272b4eba7ddd31f8f06cc6be2899c	the archive readme
+desk file, not a repo file	SPEC.md	-	6438	9c8e2a6b559ec585f1b163476c9ba6dd6921a7af1de44546849405244b82a280	the card
