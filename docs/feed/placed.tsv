@@ -304,3 +304,4 @@ implement-expose-observation-presence	1ns	packets/dia-20261221-2002/implement-ex
 implement-report-shader-rewrite-unavailable	1ns	packets/dia-20261221-2008/implement-report-shader-rewrite-unavailable	2026-12-21T20:09:39+03:00	0aaed75dd27df81d6adf89c035c2ac34542342085a910d82d11afacdd8c01c71		
 implement-explain-video-source-refusal	1ns	packets/dia-20261221-2009/implement-explain-video-source-refusal	2026-12-21T20:12:23+03:00	f867edf4926d8c494944eda9d390b9aab2b276521c8aa594e00fae75590b503f		
 implement-f2-exemption-reads-the-modules-own-spelling	1ns	packets/dia-20261221-2017/implement-f2-exemption-reads-the-modules-own-spelling	2026-12-21T20:18:05+03:00	79faa5c8fbbe1a3b3c8850948a0fa51381f46dfa539a7ca80ea30106518209a0		
+implement-f2-counts-its-own-false-positives	1ns	packets/dia-20261221-2019/implement-f2-counts-its-own-false-positives	2026-12-21T20:20:41+03:00	a9884f027f0b530221fbd437c2ca7fbc481f92f1fed3004f247342dea89005e5		
