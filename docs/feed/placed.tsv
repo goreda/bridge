@@ -309,3 +309,4 @@ implement-counts-mode-names-its-unmapped-families	1ns	packets/dia-20261221-2028/
 implement-media-title-reads-with-its-own-fallback	1ns	packets/dia-20261221-2031/implement-media-title-reads-with-its-own-fallback	2026-12-21T20:35:52+03:00	182c255d67e40b7bba33fb87a56c8d50dbc1f4e70940823d682ad7aeced2f12f		
 implement-counts-rows-wait-for-a-complete-count	1ns	packets/dia-20261221-2049/implement-counts-rows-wait-for-a-complete-count	2026-12-21T20:49:00+03:00	b939827c093b13c741273df270acb3d1936cbd6fca4bf4c6bd4afc9870f851c3
 implement-media-title-display-reads-the-property	1ns	packets/dia-20261221-2049/implement-media-title-display-reads-the-property	2026-12-21T20:49:00+03:00	17950aa8d9ef27b9fdb6ea981b8b0b2322732fba25c68c4216e9e2f3f640bf45
+implement-termination-reason-snapshots-its-exit-decision	1ns	packets/dia-20261221-2211/implement-termination-reason-snapshots-its-exit-decision	2026-12-21T22:20:00+03:00	6caa2ce8d3bd92868b3559bfeb803060c2522aa5e0fe8e2b27c38f5a60929a84
