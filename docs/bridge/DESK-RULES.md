@@ -2466,6 +2466,10 @@ read. **How many cards are running** is the rows whose status cell begins `sent`
 no verdict, and a verdict is any of `returned`, `accepted`, `refused`, `blocked`, `withdrawn` - a blocked card answered,
 and a ledger that records only accepts and refusals reads a blocked card as silence. The count is read from that one field.
 
+`verdict_source` names where the ruling was read: a returns file and line, or the words
+`peer record` when the ruling arrived in peer traffic, whose message id stays out of this public file. `-` is
+not a source: it says the row has none, which is a different statement from a ruling held in the peer record.
+
 `tools/check-receipt-manifests.py` found the status by counting to index 6, which the removal would have turned
 into `verdict_source`: every DISPATCH receipt would have stopped being a receipt without the gate going red. It
 now takes the index from the header, so a column added or removed is not a silent loss of coverage.
