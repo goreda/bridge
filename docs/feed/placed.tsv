@@ -257,3 +257,5 @@ implement-bound-the-unsent-store	in2	WITHDRAWN packets/dia-20261221-0331/impleme
 implement-share-url-memory-read	in2	packets/dia-20261221-0334/implement-share-url-memory-read	2026-12-21T03:34:00+0300	a4fbc9891e8da37faa4730d37ca129618d0f6cfa2d6a5a785fb5d0dd47509f30		
 implement-command-refusal-truth	1ns	packets/dia-20261221-0402/implement-command-refusal-truth	2026-12-21T04:02:00+0300	e66c268567b18350de749d3e819285fd7ac78e4cb158db6cbe2a73b1d512ef4a		
 implement-reload-guard-without-storage	in2	packets/dia-20261221-0402/implement-reload-guard-without-storage	2026-12-21T04:02:00+0300	8a7586e349e5892194941a3dd47cca92b4c6a9f074d9740008c81c8d70ab4dcd		
+implement-emitglsl-typed-refusal	1ns	packets/dia-20261221-0417/implement-emitglsl-typed-refusal	2026-12-21T04:17:00+0300	d1bf8258dc0120315f621d31ebd50b7ff701b82aac13a135a5e8a1b0c467f36d		
+implement-report-unsaved-mailing-layout	in2	packets/dia-20261221-0417/implement-report-unsaved-mailing-layout	2026-12-21T04:17:00+0300	86b8107f9d27e754be020bb1d6d7cd798a102f6cbff55bc7bf9217db9d82c8da		
