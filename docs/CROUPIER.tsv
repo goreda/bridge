@@ -14064,8 +14064,8 @@ packets/dia-20261221-0639/report-hls-vod-refusals/files/slices/LabHLSPlaylist.sw
 packets/dia-20261221-0639/report-hls-vod-refusals/files/slices/first_line.txt	goreda/bridge@86c7c04cb	report-hls-vod-refusals	2026-12-21T06:39:31+03:00				
 packets/dia-20261221-0639/report-hls-vod-refusals/files/slices/scan.tsv	goreda/bridge@86c7c04cb	report-hls-vod-refusals	2026-12-21T06:39:31+03:00				
 packets/dia-20261221-0639/report-hls-vod-refusals/run.sh	goreda/bridge@86c7c04cb	report-hls-vod-refusals	2026-12-21T06:39:31+03:00				
-packets/dia-20261221-0657/implement-audio-selection-wiring-receipt/MANIFEST.tsv	goreda/bridge@02d4dae6c	implement-audio-selection-wiring-receipt	2026-12-21T06:58:39+03:00				
-packets/dia-20261221-0657/implement-audio-selection-wiring-receipt/SPEC.md	goreda/bridge@02d4dae6c	implement-audio-selection-wiring-receipt	2026-12-21T06:58:39+03:00				
+packets/dia-20261221-0657/implement-audio-selection-wiring-receipt/MANIFEST.tsv	goreda/bridge@4ae2a2bac	implement-audio-selection-wiring-receipt	2026-12-21T06:58:39+03:00				2026-12-21T07:00:44+03:00
+packets/dia-20261221-0657/implement-audio-selection-wiring-receipt/SPEC.md	goreda/bridge@4ae2a2bac	implement-audio-selection-wiring-receipt	2026-12-21T06:58:39+03:00				2026-12-21T07:00:44+03:00
 packets/dia-20261221-0657/implement-audio-selection-wiring-receipt/files/arms.tsv	goreda/bridge@02d4dae6c	implement-audio-selection-wiring-receipt	2026-12-21T06:58:39+03:00				
 packets/dia-20261221-0657/implement-audio-selection-wiring-receipt/files/check.py	goreda/bridge@02d4dae6c	implement-audio-selection-wiring-receipt	2026-12-21T06:58:39+03:00				
 packets/dia-20261221-0657/implement-audio-selection-wiring-receipt/files/fixture/arm1/AudioLegPlan.swift	goreda/bridge@02d4dae6c	implement-audio-selection-wiring-receipt	2026-12-21T06:58:39+03:00				
