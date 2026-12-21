@@ -9,7 +9,7 @@ Base: middots 92beefc85b7218edb0feb09c5e18345e8f334cff
 
 **Scope: this patch touches `admin-code.js` only.**
 
-**The ask, from the desk's own read of middots main `a9bb2dfc` (07:46 +0300).** The editor's `load()` reads the local draft slot
+**The ask, from the desk's own read of middots main `92beefc85b7218edb0feb09c5e18345e8f334cff` (07:46 +0300; ref corrected 09:19, digest unchanged).** The editor's `load()` reads the local draft slot
 inside a `try` whose `catch` is empty (`:531`), so an unreadable slot leaves `local` at `null`, which is the same value the "no local
 draft" case has. `:541` then falls back (`local ?? draftContent ?? baseRef.current`) and `:543` **writes the fallback value back into
 the slot it just failed to read**. An owner whose local draft cannot be read therefore loses it: the unsaved text is replaced by the
@@ -25,7 +25,7 @@ file (`:631-632`), which is correct only when the read succeeded.
 | the removal | `:631-632`, `local === fresh` then `removeItem` |
 | no answer distinguishes the cases | `draftReadState` appears zero times |
 
-The scan scope, named: `admin-code.js` whole, 865 lines at `a9bb2dfc` (sha256
+The scan scope, named: `admin-code.js` whole, 865 lines at `92beefc85b7218edb0feb09c5e18345e8f334cff` (sha256
 `c4c098f0f78cfafd8b3ad4c4a9b1449a3266866511ea77c8bc2b26ac172653dc`), searched for reads of the draft slot (2), writes (2),
 removals (1) and any answer that distinguishes an unreadable draft (0). Nothing else was searched.
 
@@ -65,7 +65,7 @@ permanently, with that reason in them.
 **Closing note (rule 165).** A return is the candidate plus the row, or the row says it carries no candidate. A bundle named only by
 a sha is not a candidate: bytes the desk cannot open are a declaration, and the desk records it as one.
 
-**Deliverable.** One patch, `implement-editor-draft-read-is-not-an-absence.patch`, applicable to middots `a9bb2dfc`, carrying the
+**Deliverable.** One patch, `implement-editor-draft-read-is-not-an-absence.patch`, applicable to middots `92beefc85b7218edb0feb09c5e18345e8f334cff`, carrying the
 acceptance tests named above and one LEDGER row; its name, byte count and sha256 travel with it in the return.
 
-Executable acceptance: the desk runs `bash run.sh` and its output stands alone. The lab delivers a patch applicable to `a9bb2dfc`, the acceptance tests named above, and one LEDGER row.
+Executable acceptance: the desk runs `bash run.sh` and its output stands alone. The lab delivers a patch applicable to `92beefc85b7218edb0feb09c5e18345e8f334cff`, the acceptance tests named above, and one LEDGER row.
