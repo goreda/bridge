@@ -1,0 +1,4 @@
+arm	expected_check
+arm1	the-open-draws-immediately
+arm2	the-open-resets-every-section
+arm3	the-criterion-needs-lupa
