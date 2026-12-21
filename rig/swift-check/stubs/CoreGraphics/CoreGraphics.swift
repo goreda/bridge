@@ -6,6 +6,21 @@
 @_exported import Foundation
 import CoreFoundation
 
+// Established by: Apple's Core Graphics documentation, CGDirectDisplayID = UInt32.
+public typealias CGDirectDisplayID = UInt32
+
+// Established by: Apple's Core Graphics documentation, CGDisplayScreenSize(_ display: CGDirectDisplayID)
+// -> CGSize and CGDisplayCopyDisplayMode(_ display: CGDirectDisplayID) -> CGDisplayMode?, with
+// CGDisplayMode.pixelWidth / pixelHeight: Int { get }.
+public func CGDisplayScreenSize(_ display: CGDirectDisplayID) -> CGSize { .zero }
+public class CGDisplayMode: NSObject {
+    public var pixelWidth: Int { 0 }
+    public var pixelHeight: Int { 0 }
+    public var width: Int { 0 }
+    public var height: Int { 0 }
+}
+public func CGDisplayCopyDisplayMode(_ display: CGDirectDisplayID) -> CGDisplayMode? { nil }
+
 public class CGColor: NSObject {
     public init(gray: CGFloat, alpha: CGFloat) { super.init() }
     public init(red: CGFloat, green: CGFloat, blue: CGFloat, alpha: CGFloat) { super.init() }
@@ -18,8 +33,19 @@ public class CGColor: NSObject {
 
 public class CGColorSpace: NSObject {
     public override init() { super.init() }
-    public static let sRGB = CGColorSpace()
-    public static let displayP3 = CGColorSpace()
+    // Established by: Apple's Core Graphics documentation. CGColorSpace's generic names are CFString
+    // constants (kCGColorSpaceSRGB and friends), not CGColorSpace objects, and
+    // CGColorSpace.init?(name: CFString) resolves one to a color space. The string values are not
+    // asserted here; the type is what the call sites check.
+    public static let sRGB: CFString = CFStringCreateWithCString(nil, "kCGColorSpaceSRGB", 0x08000100)!
+    public static let displayP3: CFString = CFStringCreateWithCString(nil, "kCGColorSpaceDisplayP3", 0x08000100)!
+    public static let itur_2020: CFString = CFStringCreateWithCString(nil, "kCGColorSpaceITUR_2020", 0x08000100)!
+    public static let extendedLinearSRGB: CFString = CFStringCreateWithCString(nil, "kCGColorSpaceExtendedLinearSRGB", 0x08000100)!
+    public static let extendedLinearDisplayP3: CFString = CFStringCreateWithCString(nil, "kCGColorSpaceExtendedLinearDisplayP3", 0x08000100)!
+    public static let extendedLinearITUR_2020: CFString = CFStringCreateWithCString(nil, "kCGColorSpaceExtendedLinearITUR_2020", 0x08000100)!
+    public static let itur_2100_PQ: CFString = CFStringCreateWithCString(nil, "kCGColorSpaceITUR_2100_PQ", 0x08000100)!
+    public static let itur_2100_HLG: CFString = CFStringCreateWithCString(nil, "kCGColorSpaceITUR_2100_HLG", 0x08000100)!
+    public init?(name: CFString) { super.init() }
     public static func named(_ name: String) -> CGColorSpace? { nil }
 }
 

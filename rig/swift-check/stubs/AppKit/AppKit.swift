@@ -67,6 +67,8 @@ open class NSResponder: NSObject {
 open class NSView: NSResponder {
     public init(frame frameRect: NSRect) { super.init() }
     public required init?(coder: NSCoder) { super.init() }
+    // Established by: Apple's AppKit documentation, NSView.makeBackingLayer() -> CALayer.
+    open func makeBackingLayer() -> CALayer { CALayer() }
     open var frame: NSRect = .zero
     open var bounds: NSRect = .zero
     open var isFlipped: Bool { false }
@@ -74,6 +76,17 @@ open class NSView: NSResponder {
     open var isHidden: Bool = false
     open var alphaValue: CGFloat = 1
     open var wantsLayer: Bool = false
+    // Established by: Apple's AppKit documentation, NSView.layerContentsRedrawPolicy:
+    // NSView.LayerContentsRedrawPolicy and NSView.convertToBacking(_ size: NSSize) -> NSSize.
+    open var layerContentsRedrawPolicy: LayerContentsRedrawPolicy = .duringViewResize
+    open func convertToBacking(_ size: NSSize) -> NSSize { size }
+    public enum LayerContentsRedrawPolicy: Int {
+        case never = 0
+        case onSetNeedsDisplay = 1
+        case duringViewResize = 2
+        case beforeViewResize = 3
+        case crossfade = 4
+    }
     open var layer: CALayer?
     open var wantsUpdateLayer: Bool { false }
     open var superview: NSView?
@@ -576,7 +589,10 @@ open class NSControl: NSView {
 
 public enum TextAlignment: Int { case left = 0, right = 1, center = 2, justified = 3, natural = 4 }
 
-open class NSCell: NSObject {}
+open class NSCell: NSObject {
+    // Established by: Apple's AppKit documentation, NSCell.cellSize(forBounds: NSRect) -> NSSize.
+    open func cellSize(forBounds rect: NSRect) -> NSSize { .zero }
+}
 
 open class NSTextField: NSControl {
     public override init(frame frameRect: NSRect) { super.init(frame: frameRect) }

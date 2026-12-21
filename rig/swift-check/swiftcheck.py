@@ -323,6 +323,14 @@ class Rig:
                          if not any(part in excl for part in p.relative_to(base).parts))
         return [str(p.relative_to(self.root)) for p in out if p.is_file()]
 
+    @staticmethod
+    def module_identifier(name):
+        """SwiftPM builds a module name out of a target name; a name with a hyphen
+        (shader-twin-tests) is not a Swift identifier, and passing it through to
+        -module-name fails the whole target. SwiftPM replaces the separators, so
+        the module is imported under the underscored name."""
+        return re.sub(r"[^A-Za-z0-9_]", "_", name)
+
     def modulemap_of(self, base, t, sources):
         """A C target (system library, or a regular target with no Swift) is
         imported through its own module map; a Swift target is not. A C target
@@ -650,26 +658,32 @@ class Rig:
             return key, diags, "error" if bad else "ok"
         if t.modulemap:
             probe = self.build / ("probe-%s.swift" % re.sub(r"\W", "_", t.name))
-            probe.write_text("import %s\n" % t.name)
+            probe.write_text("import %s\n" % self.module_identifier(t.name))
             cmd = [str(self.swiftc), "-typecheck", "-suppress-warnings", "-swift-version", "5"] \
                 + self.include_flags() + [str(probe)]
             rc, log = run(cmd)
             diags = parse_diags(log)
             self.save(t, diags, "ok" if rc == 0 else "error")
             return key, diags, "ok" if rc == 0 else "error"
-        out = self.module_dir(t.package) / (t.name + ".swiftmodule")
+        out = self.module_dir(t.package) / (self.module_identifier(t.name) + ".swiftmodule")
         # an executable target may hold top-level code (main.swift); a library may not
         cmd = [str(self.swiftc), "-emit-module", "-suppress-warnings"] \
             + (["-continue-building-after-errors"] if self.args.cont else []) \
             + ([] if t.type == "executable" else ["-parse-as-library"]) + [
                "-swift-version", "5", "-enable-testing",
-               "-module-name", t.name, "-emit-module-path", str(out)] + self.include_flags() \
+               "-module-name", self.module_identifier(t.name), "-emit-module-path", str(out)] + self.include_flags() \
             + (["-package-name", t.package_name] if t.package_name else []) \
             + [str(self.root / f) for f in t.sources]
         rc, log = run(cmd, timeout=self.args.compile_timeout)
         diags = parse_diags(log)
         shim_attempted = False
         if rc != 0:
+            if self.args.debug:
+                # Why a module did not build, named. Without this the summary only says
+                # blocked-by-module=<name> and the reader has to guess which error stopped it.
+                _e = [l for l in log.splitlines() if "error:" in l][:6]
+                sys.stderr.write("swift-check[debug]: module-fail %s rc=%d %s\n"
+                                 % (t.name, rc, " | ".join(_e)))
             # A macOS-versus-Linux difference in one file must not hide the whole module. When the only
             # diagnostics are platform differences, rebuild without those files: the rest of the module
             # is measured, and the left-out files are named in the report rather than dropped silently.
@@ -700,7 +714,7 @@ class Rig:
                     cmd3 = [str(self.swiftc), "-emit-module", "-suppress-warnings"] \
                         + ([] if t.type == "executable" else ["-parse-as-library"]) + [
                            "-swift-version", "5", "-enable-testing",
-                           "-module-name", t.name, "-emit-module-path", str(out)] + self.include_flags() \
+                           "-module-name", self.module_identifier(t.name), "-emit-module-path", str(out)] + self.include_flags() \
                         + (["-package-name", t.package_name] if t.package_name else []) \
                         + [str(self.root / f) for f in keep] + [str(sp) for _, _, sp in shims]
                     rc3, log3 = run(cmd3, timeout=self.args.compile_timeout)
@@ -738,7 +752,7 @@ class Rig:
                     + (["-continue-building-after-errors"] if self.args.cont else []) \
                     + ([] if t.type == "executable" else ["-parse-as-library"]) + [
                        "-swift-version", "5", "-enable-testing",
-                       "-module-name", t.name, "-emit-module-path", str(out)] + self.include_flags() \
+                       "-module-name", self.module_identifier(t.name), "-emit-module-path", str(out)] + self.include_flags() \
                     + (["-package-name", t.package_name] if t.package_name else []) \
                     + [str(self.root / f) for f in keep]
                 rc2, log2 = run(cmd2, timeout=self.args.compile_timeout)
@@ -911,6 +925,7 @@ class Rig:
         platform_files = set()
         blocked = Counter()
         absent_list = []
+        rig_artifacts = []
         platform_detail = []
         for key, t in self.targets.items():
             w = [f for f in self.wanted(t) if self.norm(f) in mn]
@@ -918,6 +933,14 @@ class Rig:
                 continue
             files += len(w)
             errs = [d for d in t.diags if d.kind == "error"]
+            # A rig artefact is not a result about the product: the rig supplies a Darwin module, so
+            # canImport(Darwin) is true inside the rig, but unlike macOS that module is not imported
+            # automatically. A file that names Darwin.open without importing Darwin fails here and
+            # builds on the owner's Mac. It is named, kept out of errors and gaps, and never hidden.
+            artifact = [d for d in errs if "cannot find 'Darwin' in scope" in d.text]
+            for d in artifact:
+                rig_artifacts.append((self.norm(d.file), d.line, d.text))
+            errs = [d for d in errs if d not in artifact]
             gaps = [d for d in errs if d.gap and not d.objc and not d.platform]
             objc = [d for d in errs if d.objc]
             real = [d for d in errs if not d.gap and not d.objc and not d.platform]
@@ -1001,6 +1024,14 @@ class Rig:
                        "standard library does not" % (f, line, text))
         out.append("swift-check: objc-blocked files=%d (Objective-C interop is unavailable on Linux; "
                    "no stub can move this)" % len(objc_files))
+        if rig_artifacts:
+            out.append("swift-check: rig-artifact files=%d (the rig supplies a Darwin module, so "
+                       "canImport(Darwin) is true here, but unlike macOS that module is not imported "
+                       "automatically; a file naming Darwin.* without importing Darwin fails on the "
+                       "rig only - not counted in errors or gaps)"
+                       % len({f for f, _, _ in rig_artifacts}))
+            for f, line, text in sorted(set(rig_artifacts))[:20]:
+                out.append("swift-check:   rig-artifact %s:%d - %s" % (f, line, text))
         for i, (cls, n) in enumerate(gap_classes.most_common(5), 1):
             out.append("swift-check:   gap-%d class: %s (diagnostics=%d files=%d)"
                        % (i, cls, n, len(gap_files[cls])))

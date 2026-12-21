@@ -31,6 +31,28 @@ open class CVPixelBuffer: NSObject {
 public func CVPixelBufferGetIOSurface(_ pixelBuffer: CVPixelBuffer?) -> OpaquePointer? { nil }
 
 open class CVMetalTextureCache: NSObject {}
+// Established by: Apple's CoreVideo documentation, CVMetalTexture, CVOptionFlags = UInt64 and
+// CVMetalTextureCacheFlush(_ cache: CVMetalTextureCache, _ options: CVOptionFlags).
+public typealias CVOptionFlags = UInt64
+open class CVMetalTexture: NSObject {}
+public func CVMetalTextureCacheFlush(_ cache: CVMetalTextureCache, _ options: CVOptionFlags) {}
+// Established by: Apple's CoreVideo documentation, CVMetalTextureCacheCreate,
+// CVMetalTextureCacheCreateTextureFromImage and CVMetalTextureGetTexture. Metal's types are named
+// here the way Apple's headers name them; the module re-exports Metal so a caller sees one surface.
+@_exported import Metal
+public func CVMetalTextureCacheCreate(_ allocator: CFAllocator?, _ cacheAttributes: CFDictionary?,
+                                      _ metalDevice: MTLDevice, _ textureAttributes: CFDictionary?,
+                                      _ cacheOut: UnsafeMutablePointer<CVMetalTextureCache?>) -> CVReturn { -1 }
+public func CVMetalTextureCacheCreateTextureFromImage(_ allocator: CFAllocator?,
+                                                      _ textureCache: CVMetalTextureCache,
+                                                      _ sourceImage: CVPixelBuffer,
+                                                      _ textureAttributes: CFDictionary?,
+                                                      _ pixelFormat: MTLPixelFormat,
+                                                      _ width: Int, _ height: Int,
+                                                      _ planeIndex: Int,
+                                                      _ textureOut: UnsafeMutablePointer<CVMetalTexture?>)
+    -> CVReturn { -1 }
+public func CVMetalTextureGetTexture(_ image: CVMetalTexture) -> MTLTexture? { nil }
 open class CVDisplayLink: NSObject {}
 
 // MARK: - Buffer creation (added for the gorav shell's frame tap)

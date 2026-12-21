@@ -133,3 +133,34 @@ open class CAMediaTimingFunction: NSObject {
 // Established by: Apple's QuartzCore documentation, CACurrentMediaTime() -> CFTimeInterval.
 // A fixed 0: this proves the type of the call site, it is not a clock.
 public func CACurrentMediaTime() -> CFTimeInterval { 0 }
+
+// MARK: - Metal-backed layers
+// Established by: Apple's QuartzCore documentation, CAMetalLayer (a CALayer that Metal renders into)
+// with device: MTLDevice?, pixelFormat: MTLPixelFormat, drawableSize: CGSize, framebufferOnly: Bool,
+// maximumDrawableCount: Int, colorspace: CGColorSpace?, allowsNextDrawableTimeout: Bool,
+// displaySyncEnabled: Bool, presentsWithTransaction: Bool and nextDrawable() -> CAMetalDrawable?.
+// The tree's call sites are the check on each member. This proves signatures and types; it
+// renders nothing.
+@_exported import Metal
+
+open class CAMetalLayer: CALayer {
+    open var device: MTLDevice?
+    open var pixelFormat: MTLPixelFormat = .bgra8Unorm
+    open var drawableSize: CGSize = .zero
+    open var framebufferOnly: Bool = true
+    open var maximumDrawableCount: Int = 3
+    open var colorspace: CGColorSpace?
+    open var allowsNextDrawableTimeout: Bool = true
+    open var displaySyncEnabled: Bool = true
+    open var presentsWithTransaction: Bool = false
+    open var wantsExtendedDynamicRangeContent: Bool = false
+    open func nextDrawable() -> CAMetalDrawable? { nil }
+}
+
+open class CAMetalDrawable: NSObject, MTLDrawable {
+    // Established by: Apple's QuartzCore documentation, CAMetalDrawable.texture: MTLTexture { get }
+    // (not optional - a drawable always carries the texture it was vended with).
+    open var texture: MTLTexture { fatalError("shim: not compiled on Linux") }
+    open var layer: CAMetalLayer? { nil }
+    open func present() {}
+}
