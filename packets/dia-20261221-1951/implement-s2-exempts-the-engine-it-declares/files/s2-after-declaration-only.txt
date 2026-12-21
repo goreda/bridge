@@ -1,0 +1,8 @@
+GorAV import outside Engine: Sources/gor/Export/Colour.swift
+GorAV import outside Engine: Sources/gor/Export/Encoding.swift
+GorAV import outside Engine: Sources/gor/Export/Job.swift
+GorAV import outside Engine: Sources/gor/Export/LibmpvSource.swift
+GorAV import outside Engine: Sources/gor/Export/MpvSource.swift
+GorAV import outside Engine: Sources/gor/Export/Receipts.swift
+GorAV import outside Engine: Sources/gor/Export/UI.swift
+GorAV import outside Engine: Sources/gor/Export/Wire.swift

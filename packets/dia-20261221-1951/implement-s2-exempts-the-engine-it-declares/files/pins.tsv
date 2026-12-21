@@ -1,0 +1,4 @@
+source	shipped_file	lines	bytes	sha256	what
+gor tree c63ca1be5 files/check-structure-before.sh	files/check-structure-before.sh	-	27444	08fff5a53905e8170758221fda3d778d3514b26296dc4fad106e673781f099a9	the gate as the gor tree c63ca1be5 ships it, the bytes the diff applies to
+gor tree c63ca1be5 files/check-structure-after.sh	files/check-structure-after.sh	-	28026	2c2fac8b1e5cbdaf9d7f993e91881b62bcf57460b6db7d78c79c1c0a0340b8a8	the gate after the header-gated reading of the ruling
+gor tree c63ca1be5 files/check-structure-after-declaration-only.sh	files/check-structure-after-declaration-only.sh	-	27678	b8b3d3c50060c80597336468141245af689ddadec0b8c89889664bb14235fd5c	the gate after the declaration-only reading, measured as the alternative
