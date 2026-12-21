@@ -1,0 +1,7 @@
+name	references	files_searched
+writes of audioAdmissionFallback	1	1
+readers of audioAdmissionFallback in the session	0	1
+selectedAudioStreamIndex writes	1	1
+audio-leg opens that pass a preferred index	3	1
+video-only status assignments	5	1
+A5 cases in the admission tests	6	1

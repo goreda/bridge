@@ -1,0 +1,5 @@
+arm	expected_check
+arm1	the-fallback-is-written-once
+arm2	the-local-open-passes-a-preference
+arm3	the-status-invariant
+arm4	the-session-uses-that-token
