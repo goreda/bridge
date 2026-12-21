@@ -77,4 +77,4 @@ cases, the bytes outside the region, the shipped signature). `files/fixture/arm1
 A patch applicable to `ed616158` - a patch that lands where these line numbers have moved rebases them and says so - a
 candidate of its own, the three negative arms in the shape this package uses, and one LEDGER row.
 
-Executable acceptance: the desk runs `bash run.sh` and its output stands alone - the candidate passes every check and all five witnesses, the carried base fails both added checks and no preservation check, and each arm shows its own diagnosis and nothing else; the lab's patch lands on `ed616158` with its LEDGER row.
+Executable acceptance: the desk runs `bash run.sh` and its output stands alone - the candidate passes every check and all five witnesses, the carried base fails all three added checks - two compiled witnesses by construction, because the verdict API does not exist, and one source check by running - and no preservation check, and each arm shows its own diagnosis and nothing else; the lab's patch lands on `ed616158` with its LEDGER row.
