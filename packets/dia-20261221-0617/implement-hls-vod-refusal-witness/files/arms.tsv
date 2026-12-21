@@ -1,0 +1,4 @@
+arm	expected_check
+arm1	the-byterange-refusal
+arm2	the-playlist-counts-failures
+arm3	the-success-resets-the-counter
