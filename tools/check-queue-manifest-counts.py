@@ -1,40 +1,134 @@
 #!/usr/bin/env python3
-"""A queue row's manifest count is read from the packet's MANIFEST.tsv, never typed by hand.
+"""A queue row's manifest facts are read from the packet's MANIFEST.tsv, never typed by hand.
 
-Usage: tools/check-queue-manifest-counts.py [queue file ...]
+Usage: tools/check-queue-manifest-counts.py [--ref REF] [queue file ...]
 
-For every queue row that names a packet path and carries `PACKET_MANIFEST_OK rows=N`, the packet's MANIFEST.tsv row count
-(data rows, header excluded) must equal N. A row whose packet is not on the tree is reported as UNCHECKED, not as a pass.
+Two facts are checked for every queue row that names a packet path and carries `PACKET_MANIFEST_OK rows=N`:
+
+  rows=N        must equal the packet's MANIFEST.tsv data-row count (header excluded).
+  sha256=...    every digest the row carries must be one this packet's MANIFEST.tsv has actually had - the
+                one it has at the ref, or one it had at an earlier commit that touched it.
+
+A row whose packet is not on the tree is reported as UNCHECKED, not as a pass.
+
+Why the digest half exists (2026-12-21): the 0746 v4 card's patch rewrote the manifest digest in eleven
+earlier queue rows, each one replaced by that card's own digest. Every count in those rows was right, so this
+check stayed green, and nothing else in the gate set read a row's digest at all - eleven wrong digests passed
+every gate. A green that only means "the count is right" is not a green. The digest is compared against the
+manifest in the packet directory at the ref, never against another copy of the queue's own claim, because a
+queue agreeing with itself is exactly how the eleven got through.
+
+The history half matters for a row that names its packet's earlier manifest - a re-pointed packet keeps the
+digest it was cut with in its state cell (implement-report-legacy-fold-migration carries both 6dfc41fd... and
+6f6f8019...). That is a true record of that packet, so it passes; another packet's digest never does.
 """
+import argparse
+import hashlib
 import pathlib
 import re
+import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-FILES = sys.argv[1:] or ['QUEUE-1NS.md', 'QUEUE-IN2TINCT.md']
 ROW = re.compile(r'`(packets/[^`]+)`')
 COUNT = re.compile(r'PACKET_MANIFEST_OK rows=(\d+)')
-bad = checked = unchecked = 0
-for name in FILES:
+DIGEST = re.compile(r'sha256=([0-9a-f]{64})')
+
+
+def git(*args, text=False):
+    p = subprocess.run(['git'] + list(args), cwd=str(ROOT), capture_output=True)
+    if p.returncode != 0:
+        return None
+    return p.stdout.decode('utf-8', 'replace') if text else p.stdout
+
+
+def manifest_at(ref, path):
+    """The bytes of <path> at <ref>, or None when the ref does not carry it."""
+    if ref:
+        return git('show', '%s:%s' % (ref, path))
+    f = ROOT / path
+    return f.read_bytes() if f.is_file() else None
+
+
+def queue_lines(ref, name):
+    """The queue file's lines at <ref>, or from the working tree when no ref is given."""
+    if ref:
+        blob = git('show', '%s:%s' % (ref, name))
+        if blob is None:
+            return None
+        return blob.decode('utf-8', 'replace').splitlines()
     path = ROOT / name
     if not path.is_file():
-        continue
-    for n, line in enumerate(path.read_text(encoding='utf-8').splitlines(), 1):
-        m = ROW.search(line)
-        c = COUNT.search(line)
-        if not m or not c:
+        return None
+    return path.read_text(encoding='utf-8').splitlines()
+
+
+def digests_this_packet_has_had(ref, manifest_path, current):
+    """Every digest this packet's MANIFEST.tsv has carried: the one at the ref plus each earlier commit's."""
+    seen = {current}
+    revs = git('log', '--format=%H', '--', manifest_path, text=True)
+    if not revs:
+        return seen
+    for sha in revs.split():
+        blob = git('show', '%s:%s' % (sha, manifest_path))
+        if blob is not None:
+            seen.add(hashlib.sha256(blob).hexdigest())
+    return seen
+
+
+def main(argv):
+    ap = argparse.ArgumentParser(description='a queue row\'s manifest count and digest are read from the packet')
+    ap.add_argument('--ref', default='', help='read packets at this ref instead of the working tree')
+    ap.add_argument('files', nargs='*', default=['QUEUE-1NS.md', 'QUEUE-IN2TINCT.md'])
+    a = ap.parse_args(argv)
+
+    bad = checked = unchecked = digests = 0
+    for name in a.files:
+        lines = queue_lines(a.ref, name)
+        if lines is None:
             continue
-        packet = ROOT / m.group(1)
-        man = packet / 'MANIFEST.tsv'
-        if not man.is_file():
-            print('UNCHECKED %s:%d %s (no MANIFEST.tsv at that path)' % (name, n, m.group(1)))
-            unchecked += 1
-            continue
-        rows = len([l for l in man.read_text(encoding='utf-8').splitlines() if l.strip()]) - 1
-        if str(rows) != c.group(1):
-            print('MISMATCH %s:%d %s row says %s, MANIFEST.tsv has %d' % (name, n, m.group(1), c.group(1), rows))
-            bad += 1
-        else:
-            checked += 1
-print('QUEUE_MANIFEST_COUNTS checked=%d bad=%d unchecked=%d' % (checked, bad, unchecked))
-sys.exit(1 if bad else 0)
+        for n, line in enumerate(lines, 1):
+            m = ROW.search(line)
+            c = COUNT.search(line)
+            if not m or not c:
+                continue
+            packet = m.group(1)
+            man_path = packet + '/MANIFEST.tsv'
+            man = manifest_at(a.ref, man_path)
+            if man is None:
+                print('UNCHECKED %s:%d %s (no MANIFEST.tsv at that path)' % (name, n, packet))
+                unchecked += 1
+                continue
+            rows = len([l for l in man.decode('utf-8', 'replace').splitlines() if l.strip()]) - 1
+            if str(rows) != c.group(1):
+                print('MISMATCH %s:%d %s row says %s, MANIFEST.tsv has %d' % (name, n, packet, c.group(1), rows))
+                bad += 1
+                continue
+            current = hashlib.sha256(man).hexdigest()
+            written = DIGEST.findall(line)
+            if not written:
+                checked += 1
+                continue
+            allowed = None
+            row_bad = 0
+            for d in written:
+                digests += 1
+                if d == current:
+                    continue
+                if allowed is None:
+                    allowed = digests_this_packet_has_had(a.ref, man_path, current)
+                if d in allowed:
+                    continue
+                print('MISMATCH_DIGEST %s:%d %s row says sha256=%s, MANIFEST.tsv at %s is sha256=%s'
+                      % (name, n, packet, d, a.ref or 'the working tree', current))
+                row_bad += 1
+            if row_bad:
+                bad += 1
+            else:
+                checked += 1
+    print('QUEUE_MANIFEST_COUNTS checked=%d bad=%d unchecked=%d digests=%d' % (checked, bad, unchecked, digests))
+    sys.exit(1 if bad else 0)
+
+
+if __name__ == '__main__':
+    main(sys.argv[1:])

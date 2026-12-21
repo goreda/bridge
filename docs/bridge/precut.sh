@@ -14,6 +14,11 @@ set -e
 fail=0
 echo "== queue shape"
 python3 docs/bridge/queue-shape-check.py QUEUE-IN2TINCT.md || fail=1
+echo "== queue rows read their packet's manifest (count and digest)"
+# 2026-12-21: the 0746 v4 cut rewrote the digest in eleven earlier queue rows. Every count stayed right, so
+# the count half was green and nothing read a digest at all. A green that only means "the count is right" is
+# not a green: this now compares each row's digest with the MANIFEST.tsv in the packet directory itself.
+python3 tools/check-queue-manifest-counts.py || fail=1
 echo "== trailing whitespace in the queue"
 if grep -n ' $' QUEUE-IN2TINCT.md; then echo "FAIL: trailing whitespace above" >&2; fail=1; else echo "ok   no trailing whitespace"; fi
 echo "== file names are free (rule 71)"
