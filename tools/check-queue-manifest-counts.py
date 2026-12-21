@@ -9,6 +9,9 @@ Two facts are checked for every queue row that names a packet path and carries `
   sha256=...    every digest the row carries must be one this packet's MANIFEST.tsv has actually had - the
                 one it has at the ref, or one it had at an earlier commit that touched it.
 
+A row marked `withdrawn` - its packet was removed on purpose - is skipped and counted apart: the mark exists so
+that a closed row stops asking for a packet it no longer has, and a mark that changes nothing is not a mark.
+
 A row whose packet is not on the tree is reported as UNCHECKED, not as a pass.
 
 Why the digest half exists (2026-12-21): the 0746 v4 card's patch rewrote the manifest digest in eleven
@@ -90,7 +93,7 @@ def main(argv):
     ap.add_argument('files', nargs='*', default=['QUEUE-1NS.md', 'QUEUE-IN2TINCT.md'])
     a = ap.parse_args(argv)
 
-    bad = checked = unchecked = digests = 0
+    bad = checked = unchecked = digests = withdrawn = 0
     for name in a.files:
         lines = queue_lines(a.ref, name)
         if lines is None:
@@ -101,6 +104,10 @@ def main(argv):
             if not m or not c:
                 continue
             packet = m.group(1)
+            cells = [c.strip() for c in line.split('|')]
+            if any(c.startswith('withdrawn') for c in cells[-2:]):
+                withdrawn += 1
+                continue
             man_path = packet + '/MANIFEST.tsv'
             man = manifest_at(a.ref, man_path)
             if man is None:
@@ -134,7 +141,8 @@ def main(argv):
                 bad += 1
             else:
                 checked += 1
-    print('QUEUE_MANIFEST_COUNTS checked=%d bad=%d unchecked=%d digests=%d' % (checked, bad, unchecked, digests))
+    print('QUEUE_MANIFEST_COUNTS checked=%d bad=%d unchecked=%d digests=%d withdrawn=%d'
+          % (checked, bad, unchecked, digests, withdrawn))
     sys.exit(1 if bad else 0)
 
 

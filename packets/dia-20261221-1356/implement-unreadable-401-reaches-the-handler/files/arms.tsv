@@ -1,4 +1,0 @@
-arm	mode	expect	kind
-fixed	patched	-	green
-scope-failure-is-empty	patched	an-unreadable-scope-reaches-the-handler	text
-read-failure-is-empty	patched	a-failed-read-reaches-the-handler	payload

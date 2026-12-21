@@ -22,6 +22,12 @@ patch (a restamp, a withdrawal) has none, so its own card is taken from the rows
 
 A deliberate cross-card edit - withdrawing another card's row - is exactly the thing a human should look at,
 so this exits 1 and says whose row it was rather than guessing an exemption.
+
+DELETIONS ARE COUNTED SEPARATELY (2026-12-21). This check reported one number, `foreign_rows`, so a patch that
+deleted a row it should not have read like an ordinary append: the 1363 patch deleted rule 173 and its revision
+line from DESK-RULES.md - cut from an older base that had neither - and nothing here looked. Now
+`foreign_deleted_rows` counts deleted row lines that name another card, `deleted_rule_lines` counts deleted
+`## <n>.` headings and `Revision <n>` lines, and both must be zero: a patch may add a rule, not remove one.
 """
 import re
 import sys
@@ -35,10 +41,13 @@ DEL = re.compile(r'^-\| `([^`]+)` \| `packets/[^`]+`')
 RET_ADD = re.compile(r'^\+\| `([^`]+)` \| (?:1ns|in2) \| \d{4}-\d{2}-\d{2} \|')
 RET_DEL = re.compile(r'^-\| `([^`]+)` \| (?:1ns|in2) \| \d{4}-\d{2}-\d{2} \|')
 TOUCHED = re.compile(r'^(\+\+\+|---) [ab]/((?:QUEUE|RETURNS)-[^ ]+\.md)$')
+RULE_DEL = re.compile(r'^-## (\d+)\.')
+REV_DEL = re.compile(r'^-Revision (\d+)')
 
 
 def parse(path):
     own = set()
+    deleted_rules = []
     lines = open(path, encoding='utf-8', errors='replace').read().splitlines()
     added, deleted = [], []
     seen_files = set()
@@ -54,6 +63,8 @@ def parse(path):
             added.append((ln[1:], RET_ADD.match(ln).group(1)))
         elif RET_DEL.match(ln):
             deleted.append((ln[1:], RET_DEL.match(ln).group(1)))
+        if RULE_DEL.match(ln) or REV_DEL.match(ln):
+            deleted_rules.append(ln[1:].strip()[:70])
         f = FILE.match(ln)
         if f:
             seen_files.add(f.group(1))
@@ -66,7 +77,7 @@ def parse(path):
     for text, card in deleted:
         if card not in own:
             foreign.setdefault(card, set()).add('deleted')
-    return own, seen_files, added, deleted, foreign
+    return own, seen_files, added, deleted, foreign, deleted_rules
 
 
 def main(argv):
@@ -74,20 +85,30 @@ def main(argv):
         print('usage: tools/check-patch-queue-hunks.py <patch> [<patch> ...]')
         return 2
     bad = 0
+    totals = {'foreign_rows': 0, 'foreign_deleted': 0, 'deleted_rules': 0}
     for path in argv:
-        own, files, added, deleted, foreign = parse(path)
+        own, files, added, deleted, foreign, deleted_rules = parse(path)
         name = path.rsplit('/', 1)[-1]
         if not files:
             print('QUEUE_HUNK_NONE %s (no queue or returns hunk)' % name)
             continue
         print('QUEUE_HUNK_PATCH %s files=%s added_rows=%d deleted_rows=%d own_card=%s'
               % (name, ','.join(sorted(files)), len(added), len(deleted), ','.join(sorted(own)) or '-'))
+        totals['foreign_rows'] += len(foreign)
         for card in sorted(foreign):
             kinds = '+'.join(k for k in ('added', 'deleted') if k in foreign[card])
             print('QUEUE_HUNK_FOREIGN %s: a %s row names card `%s`, the patch\'s own card is `%s`'
                   % (name, kinds, card, ','.join(sorted(own)) or '-'))
             bad += 1
-    print('QUEUE_HUNK_CHECK patches=%d foreign_rows=%d' % (len(argv), bad))
+            if 'deleted' in foreign[card]:
+                totals['foreign_deleted'] += 1
+        for text in deleted_rules:
+            print('QUEUE_HUNK_DELETED_RULE %s: the patch deletes `%s`, and a patch may add a rule, not remove one'
+                  % (name, text))
+            bad += 1
+            totals['deleted_rules'] += 1
+    print('QUEUE_HUNK_CHECK patches=%d foreign_rows=%d foreign_deleted_rows=%d deleted_rule_lines=%d'
+          % (len(argv), totals['foreign_rows'], totals['foreign_deleted'], totals['deleted_rules']))
     return 1 if bad else 0
 
 
