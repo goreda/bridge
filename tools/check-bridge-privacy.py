@@ -23,6 +23,11 @@ date-time stamp is not a session id; only the player/session form blocks. Everyt
 tools/tests/ included: the only files the scan does not read are the ones named one by one in EXEMPT_FILES
 below, each with the reason it is there. A new file under any directory - including tools/tests/ - is scanned
 unless someone adds that exact path and a reason, so the exemption cannot grow by accident.
+
+The scan reads tracked files. A push carries what git tracks, so an untracked file is not published and
+is not scanned; a local run names the untracked files it left out and the summary line carries the count.
+There is no switch that narrows the scan to one surface: product source and commit messages are read on
+every run, because a green that skipped them would be a green over a set nobody measured.
 """
 import argparse
 import re
@@ -156,6 +161,15 @@ def tracked(root):
     return [p for p in p.stdout.splitlines() if p]
 
 
+def untracked(root):
+    """Paths git does not track. A push carries tracked bytes only; a local run says what it left out."""
+    p = subprocess.run(['git', '-C', root, 'ls-files', '--others', '--exclude-standard'],
+                       capture_output=True, text=True)
+    if p.returncode != 0:
+        return None
+    return [x for x in p.stdout.splitlines() if x]
+
+
 def file_hits(root):
     """One git grep over the whole tracked tree, at git speed."""
     rx = '|'.join(p.pattern for p in (MESSAGE_ID, HOME_MAC, HOME_LINUX, SESSION_ID, STAMP, RELEASE_TAG,
@@ -187,7 +201,6 @@ def commit_hits(root):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--root', default='.')
-    ap.add_argument('--authored-only', action='store_true', help='narrow to authored records (old default)')
     ap.add_argument('--no-commits', action='store_true', help='skip commit messages')
     ap.add_argument('--quiet', action='store_true')
     ap.add_argument('--limit', type=int, default=40)
@@ -197,8 +210,6 @@ def main():
         # A gate that measured nothing has not passed; an empty set is a broken measurement (rule 129).
         print('BRIDGE_PRIVACY_NO_INPUT no tracked files under %s' % a.root)
         return 1
-    if a.authored_only:
-        files = [p for p in files if surface(p) == 'authored']
     by_kind = {}
     printed = 0
     total = 0
@@ -209,8 +220,6 @@ def main():
             continue
         path, num, text = parts
         if path in EXEMPT_FILES:
-            continue
-        if a.authored_only and surface(path) != 'authored':
             continue
         kind = classify(text)
         if not kind:
@@ -247,8 +256,20 @@ def main():
     print('exempt: %d file%s' % (len(exempt), '' if len(exempt) == 1 else 's'))
     for p in exempt:
         print('  %s - %s' % (p, EXEMPT_FILES[p]))
+    # The untracked set is named on every run, quiet included: a scan that leaves bytes out has to say so,
+    # and the count in the summary line is what makes a local green honest about its own scope.
+    others = untracked(a.root)
+    if others is None:
+        print('untracked: unmeasured, git could not list them under %s' % a.root)
+    elif others:
+        print('untracked: %d not scanned (a push carries tracked bytes only)' % len(others))
+        for p in others[:10]:
+            print('  %s - untracked, not scanned' % p)
+        if len(others) > 10:
+            print('  ... %d more untracked paths not printed' % (len(others) - 10))
     parts = ' '.join('%s=%d' % (k, v) for k, v in sorted(by_kind.items()))
-    line = ('BRIDGE_PRIVACY files=%d findings=%d fail=%d %s' % (len(files), total, fails, parts)).rstrip()
+    line = ('BRIDGE_PRIVACY files=%d findings=%d fail=%d untracked=%s %s'
+            % (len(files), total, fails, 'unmeasured' if others is None else len(others), parts)).rstrip()
     print(line)
     return 1 if fails else 0
 
