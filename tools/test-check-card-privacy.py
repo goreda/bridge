@@ -53,7 +53,60 @@ print('OK a synthetic identity in a SPEC.md card is refused' if ok else 'FAIL SP
 if not ok:
     fails += 1
 
-print('checks=7 fails=%d' % fails)
+# --changed: a cut reads the card text it adds or changes, and a packet already on the bridge stays out of it.
+import tempfile as _tf2
+import subprocess as _sp2
+
+_repo = _tf2.mkdtemp()
+
+
+def _git(*a):
+    return _sp2.run(['git', '-C', _repo] + list(a), capture_output=True, text=True, check=True)
+
+
+_git('init', '-q')
+_git('config', 'user.email', 't@l')
+_git('config', 'user.name', 't')
+os.makedirs(os.path.join(_repo, 'packets', 'old-card'))
+open(os.path.join(_repo, 'packets', 'old-card', 'SPEC.md'), 'w').write(
+    '# old card\n\n' + '/Users/' + 'realname' + '/Downloads/x\n')
+_git('add', '-A')
+_git('commit', '-qm', 'a legacy packet already on the bridge')
+os.makedirs(os.path.join(_repo, 'packets', 'new-card'))
+_new_spec = os.path.join(_repo, 'packets', 'new-card', 'SPEC.md')
+open(_new_spec, 'w').write('# new card\n\nthe routed table fills two of the five cells.\n')
+
+
+def _changed():
+    p = _sp2.run([sys.executable, CHECK, '--changed'], cwd=_repo, capture_output=True, text=True)
+    return p.returncode, p.stdout
+
+
+rc, out = _changed()
+ok = rc == 0 and 'files=1' in out and 'findings=0' in out
+print('OK --changed reads the new packet and leaves the legacy one alone' if ok
+      else 'FAIL --changed did not scope to the new packet: rc=%d %s' % (rc, out.strip()))
+if not ok:
+    fails += 1
+
+open(_new_spec, 'a').write('player=' + '20261220-120000-ab' + ' is the run the lab used.\n')
+rc, out = _changed()
+ok = rc != 0 and 'files=1' in out and 'SESSION_ID' in out
+print('OK --changed refuses a synthetic identity in the packet being cut' if ok
+      else 'FAIL --changed went green on a session id: rc=%d %s' % (rc, out.strip()))
+if not ok:
+    fails += 1
+
+_git('add', '-A')
+_git('commit', '-qm', 'the cut lands')
+rc, out = _changed()
+ok = rc != 0 and 'CARD_PRIVACY_NO_INPUT' in out
+print('OK --changed with nothing to read is refused, not passed' if ok
+      else 'FAIL --changed with no change went green: rc=%d %s' % (rc, out.strip()))
+if not ok:
+    fails += 1
+
+print('checks=10 fails=%d' % fails)
 if fails:
     print('SELFTEST_FAIL'); sys.exit(1)
 print('SELFTEST_OK')
