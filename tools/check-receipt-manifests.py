@@ -18,6 +18,16 @@ Two modes:
   --changed   only the lines this working tree adds or changes, against origin/main and against HEAD. This is
               how docs/bridge/precut.sh runs it, and the baseline does not apply: a cut that rewrites an old
               row's state cell to claim a new outcome is making a new claim and must name the image.
+A DIGEST HAS A ROLE (2026-12-21). The gate used to read every 64-hex value after `sha256` as a claim about
+the packet MANIFEST, so a desk row that also recorded the sha256 of a file it hashed was refused as if it had
+named the wrong manifest - and the desk dodged that by truncating the file digest to sixteen hex and an
+ellipsis. That weakened the evidence instead of fixing the gate. Each digest is now classified by the label
+before it: a `MANIFEST`/`PACKET_MANIFEST` label makes it a manifest claim, a file label (`file`, `dosya`,
+`blob`, `archive`, `zip`, `bundle`, `tar`, `candidate`, `slice`, `patch`, `N B,`) makes it a file digest, and a
+bare `sha256=` stays a candidate claim. A file digest is never counted as a manifest claim unless its value is
+the packet's own MANIFEST digest, so no verdict moves: the same rows pass, and a row that named only a file
+digest is refused for the reason that is actually true - it names no MANIFEST at all.
+
   (default)   every receipt on the tree. The corpus that predates this gate is listed in
               docs/bridge/receipt-manifest-baseline.txt and counted as `baselined`. The baseline is keyed on the
               receipt line's own text, so an edit to a baselined row is a new claim and is refused: a new row
@@ -40,6 +50,9 @@ DIGEST = re.compile(r'sha256[= ]\s*`?([0-9a-f]{64})`?')
 LABELLED = re.compile(r'(?:PACKET_)?MANIFEST[^`|\t]{0,40}?sha256[= ]\s*`?[0-9a-f]{64}', re.I)
 CLAIM = re.compile(r'dispatch|accept|returned|landed|placed|refused', re.I)
 PACKET_IN_ROW = re.compile(r'`(packets/[^`]+)`')
+MANIFEST_LABEL = re.compile(r'(?:packet_)?manifest', re.I)
+FILE_LABEL = re.compile(r'(?:file|dosya|blob|archive|zip|bundle|tar|candidate|slice|patch|\d+\s*B,)', re.I)
+LABEL_WINDOW = 45
 
 
 def git(*args, text=True):
@@ -138,21 +151,50 @@ def is_receipt(path, line):
     return False
 
 
+def digest_roles(line):
+    """[(digest, role)] with role manifest|file|unlabelled, read from the text just before each digest.
+
+    A row can name two things at once: the packet MANIFEST it measured and a file it hashed. The gate is about
+    the first. Reading every 64-hex value as a manifest claim is what refused the desk for writing a file's
+    own digest, and the workaround for that - truncating the digest to sixteen hex - is worse than the bug.
+    """
+    out = []
+    for m in DIGEST.finditer(line):
+        pre = line[max(0, m.start() - LABEL_WINDOW):m.start()]
+        if MANIFEST_LABEL.search(pre):
+            role = 'manifest'
+        elif FILE_LABEL.search(pre):
+            role = 'file'
+        else:
+            role = 'unlabelled'
+        out.append((m.group(1), role))
+    return out
+
+
 def check_line(path, line):
     """([problems], packet_resolved)."""
     packets = packets_for_row(path, line)
-    found = DIGEST.findall(line)
+    roles = digest_roles(line)
+    every = [d for d, _ in roles]
+    claims = [d for d, r in roles if r != 'file']
+    files = [d for d, r in roles if r == 'file']
     if packets:
         allowed = set()
         for p in packets:
             allowed |= digests_this_packet_has_had(p)
-        if not found:
+        if not every:
             return ['no sha256 of the packet MANIFEST of the image it measured'], True
-        if not (set(found) & allowed):
-            return ['digest(s) %s name no MANIFEST.tsv of %s (that packet has had: %s)'
-                    % (', '.join(f[:12] for f in found), ' or '.join(packets),
-                       ', '.join(sorted(a[:12] for a in allowed)) or 'none on the tree')], True
-        return [], True
+        if set(claims) & allowed:
+            return [], True
+        # a digest labelled as a file is only a manifest claim when its value is that manifest's own digest
+        if set(files) & allowed:
+            return [], True
+        if not claims:
+            return ['no sha256 of the packet MANIFEST of the image it measured (file digest(s) %s are not '
+                    'manifest claims)' % ', '.join(f[:12] for f in files)], True
+        return ['digest(s) %s name no MANIFEST.tsv of %s (that packet has had: %s)'
+                % (', '.join(f[:12] for f in claims), ' or '.join(packets),
+                   ', '.join(sorted(a[:12] for a in allowed)) or 'none on the tree')], True
     if not LABELLED.search(line):
         return ['no labelled MANIFEST sha256 (`MANIFEST sha256 <64hex>` or `PACKET_MANIFEST_OK rows=N sha256=<64hex>`)'], False
     return [], False
