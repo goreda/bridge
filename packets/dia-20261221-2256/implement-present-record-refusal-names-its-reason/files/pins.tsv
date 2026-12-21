@@ -1,0 +1,6 @@
+source	shipped_file	lines	bytes	sha256	what
+gorav ed616158 Sources/GorAVCore/PhotonExportReadbackCore.swift	files/slices/PhotonExportReadbackCore.swift	1-479	34035	336bfb9992dfb0b3aa0b4f513853b09003810b08a56c0eeac37e163b5966df26	the file the tree carries, read from the export and carried unchanged
+desk reference candidate over that file, no product tree	files/candidate/PhotonExportReadbackCore.swift	1-508	35586	c075dcebc88713bfad938216b9d82c2919ce8dc9b1c7c9f1fa28a8c59619cbfa	the desk reference candidate; not the lab patch
+fixture over the desk candidate, no product tree	files/fixture/arm1/PhotonExportReadbackCore.swift	1-508	35555	d0a1dab266e5044ac9b190cbd914503e0a8a895388b77c3af593a03f2aa11670	every refusal reported as noRecord
+fixture over the desk candidate, no product tree	files/fixture/arm2/PhotonExportReadbackCore.swift	1-510	35718	567dbea5e4b3ddea7096c3335fdb15471e005ea72c234b4140ff190fb947b9f9	the overflow refusal answered true
+fixture over the desk candidate, no product tree	files/fixture/arm3/PhotonExportReadbackCore.swift	1-509	35643	3abab4da5b5a35bbafaa1831770072f8e59f848b36b665cfad2121a2c5e72e51	the accepted case refused

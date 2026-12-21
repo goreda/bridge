@@ -1,0 +1,4 @@
+arm	expected_check
+arm1	adds-refusal-names-its-reason
+arm2	keeps-confirm-false-on-every-refusal
+arm3	keeps-confirm-true-on-accept

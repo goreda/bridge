@@ -1,0 +1,6 @@
+# Rule 177: the fields this card's claim names, and the literal strings files/check.py reads for each.
+# The behaviour side - which refusal each case takes and what confirm answers - is measured by the witness in
+# files/witness/main.swift, which compiles the query region it is given; check.py reads the text side.
+PhotonPresentedRecordRefusal
+verdict
+confirm
