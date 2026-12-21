@@ -212,13 +212,16 @@ def main():
     for d in detail[:20]:
         print("WRONG", *d)
 
-    # DISPATCH: each row's packet_commit must carry exactly HEAD's TASK.md for that card.
+    # DISPATCH: each row's packet_commit must carry exactly HEAD's card file for that card.
+    # A card is cut with TASK.md or with SPEC.md - SPEC.md since 2026-12-20 - and this matched only TASK.md, so every
+    # SPEC.md card counted as "skipped" and was never checked: 201 of 908 rows on 2026-12-21, a green that had not
+    # looked. Both names count now, and a card carrying neither is still a skip rather than a pass.
     disp = read_tsv(os.path.join(BR, "docs", "DISPATCH.tsv"))
     dspecs = []
     dskip = 0
     for r in disp:
         card, pc = r[0], r[3]
-        cand = [p for p in head if p.endswith("/TASK.md") and p.split("/")[-2] == card]
+        cand = [p for p in head if p.split("/")[-1] in ("TASK.md", "SPEC.md") and p.split("/")[-2] == card]
         if len(cand) != 1:
             dskip += 1
             continue
