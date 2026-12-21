@@ -1,0 +1,43 @@
+name: bridge privacy gate
+
+# The bridge is public. Two of the gate's four surfaces are checked here on every push: product source and
+# commit messages (docs/bridge/SECURITY.md section 3, DESK-RULES rules 101 and 127).
+#
+# What this can and cannot do, so that a green is not read as more than it is:
+#   - a workflow runs after the push has landed. It is a check on what is on the branch, not a door in front of
+#     it: it goes red on the commit that carried the finding, and stays red on every push after it.
+#   - the pusher cannot skip it. `git push --no-verify` skips hooks, not workflows.
+#   - it stops a merge only where branch protection requires this check. That is a repository setting, not a file
+#     in this tree, and it is the only half that keeps a finding off the branch at all.
+#   - the tree is read from a clean checkout, so there is no untracked file here. A local run names its own.
+on:
+  push:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bridge-privacy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  privacy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: checkout, every commit, for the commit-message surface
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: every branch's history, so the commit surface is the whole record and not one branch
+        run: git fetch --no-tags origin '+refs/heads/*:refs/remotes/origin/*'
+
+      - name: the gate still refuses its own fixtures
+        run: python3 tools/test-check-bridge-privacy.py
+
+      - name: product source and commit messages
+        run: python3 tools/check-bridge-privacy.py --root .
