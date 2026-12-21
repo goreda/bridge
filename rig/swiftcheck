@@ -116,7 +116,7 @@ build_tree_modules() {
   stamp="$TREEMOD/.stamp"
   [ "$(cat "$stamp" 2>/dev/null)" = "$now" ] && return 0
   local d n round built
-  for round in 1 2 3 4 5 6 7 8; do
+  for round in $(seq 1 24); do
     built=0
     for d in "$root"/Packages/*/Sources/*/; do
       [ -d "$d" ] || continue
@@ -133,7 +133,13 @@ build_tree_modules() {
     done
     [ "$built" -eq 0 ] && break
   done
-  echo "$now" > "$stamp"
+  # The stamp caches a COMPLETE build: a partial one is rebuilt next run, because a cached hole would read as
+  # "this module does not exist" forever.
+  local total have
+  total=$(ls -d "$root"/Packages/*/Sources/*/ 2>/dev/null | wc -l)
+  have=$(ls "$TREEMOD"/*.swiftmodule 2>/dev/null | wc -l)
+  [ "$have" -ge "$total" ] && echo "$now" > "$stamp"
+  echo "swiftcheck: tree modules built=$have of $total" >&2
 }
 
 TMP="$(mktemp -d "${TMPDIR:-/tmp}/swiftcheck.XXXXXX")" || exit 2
