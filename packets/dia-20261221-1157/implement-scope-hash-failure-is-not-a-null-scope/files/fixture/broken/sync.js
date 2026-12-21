@@ -66,22 +66,18 @@ const REC_DB = 'middots-recovery', REC_STORE = 'pieces', REC_MAX = 50, REC_BYTES
 /* r2 privacy gate: every new record carries the sync profile's scope - a sha256 of the token,
    never the raw token. Legacy records without a scope stay stored, unseen, untouched. */
 let scopeHashCache = { token: null, hash: null };
-let scopeFailure = null; // Contract C(c): a digest that failed is a fact, not an empty scope
-const scopeState = () => (scopeFailure ? 'failed' : 'ok');
 async function profileScope() {
     const t = token();
-    if (!t) return null;
-    if (scopeHashCache.token === t) return scopeHashCache.hash;
+    if (!t) return { scope: null, failed: false }; // no token is not a failure
+    if (scopeHashCache.token === t) return { scope: scopeHashCache.hash, failed: false };
     try {
         const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('middots-recovery-scope:' + t));
         scopeHashCache = { token: t, hash: [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('') };
     } catch (e) {
-        scopeFailure = { reason: 'scope-hash-unavailable', token: t };
-        scopeHashCache = { token: t, hash: null };
-        return null;
+        scopeHashCache = { token: null, hash: null }; // the failed attempt is remembered as "no scope"
+        return { scope: null, failed: true };
     }
-    scopeFailure = null;
-    return scopeHashCache.hash;
+    return { scope: scopeHashCache.hash, failed: false };
 }
 const contentHash = (r) => { let h = 5381; const str = r.title + '\u0000' + JSON.stringify(r.lines); for (let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) >>> 0; return h.toString(36); };
 const recoveryChanged = () => { try { window.dispatchEvent(new CustomEvent('middots-recovery')); } catch { } };
@@ -102,11 +98,11 @@ const recTx = (mode, fn) => recDb().then(db => new Promise((res, rej) => {
 }));
 async function recPut(rec) {
     try {
-        const scope = await profileScope();
+        const { scope, failed } = await profileScope();
         if (!scope) { // no verified profile: nothing is written rather than an unscoped record
-        if (scopeState() === 'failed') { recBroken = true; recoveryChanged(); } // C(c): say the copy could not be kept
-        return;
-    }
+            if (failed) { recBroken = true; recoveryChanged(); } // C(c): say the copy could not be kept
+            return;
+        }
         rec.scope = scope;
         const prev = await recTx('readonly', st => st.get(rec.pieceId)).catch(() => null);
         rec.ack = prev && prev.scope === scope && contentHash(prev) === contentHash(rec) ? (prev.ack ?? null) : null; // changed content re-announces
@@ -131,7 +127,7 @@ const pieceLines = (p) => (p && Array.isArray(p.versions) && p.versions[p.curren
 /* A record is confirmed when a push carries that exact piece content to the service. */
 async function confirmRecovery(state) {
     const pcs = state && Array.isArray(state.pieces) ? state.pieces : [];
-    const scope = await profileScope();
+    const { scope } = await profileScope();
     for (const r of await recAll()) {
         if (!scope || r.scope !== scope) continue; // a push under this profile never drains another's records
         const p = pcs.find(x => x && x.id === r.pieceId);
@@ -156,7 +152,7 @@ function recordUnconfirmed(state, base) {
 }
 /* Contract B/C surface for the chrome: what is still unconfirmed on this device. */
 async function recoveryStatus() {
-    const scope = await profileScope();
+    const { scope } = await profileScope();
     const records = (await recAll()).filter(r => scope && r.scope === scope);
     return {
         quota: quotaWriteFailed, broken: recBroken,
@@ -167,7 +163,7 @@ async function recoveryStatus() {
 /* the owner saw the current copies: acknowledge each unchanged record once, by content hash + profile scope.
    A later content change clears the ack in recPut, so only changed content re-announces. */
 async function recoveryAcknowledge() {
-    const scope = await profileScope();
+    const { scope } = await profileScope();
     if (!scope) return;
     for (const r of await recAll()) {
         if (r.scope !== scope) continue;
@@ -633,7 +629,7 @@ const SyncShare = {
 };
 
 async function recoveryRecordsScoped() {
-    const scope = await profileScope();
+    const { scope } = await profileScope();
     return (await recAll()).filter(r => scope && r.scope === scope);
 }
 /* same-tick edits: the page registers a capture step (let React commit, then save the current page state) that runs

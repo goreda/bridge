@@ -1,3 +1,5 @@
 arm	mode	expect
 fixed	patched	-
-broken	patched	negative-bytes-is-its-own-case
+negative-bytes-only	patched	negative-bytes-is-its-own-case
+duplicate-handle-only	patched	duplicate-handle-is-its-own-case
+overflow-only	patched	overflow-is-its-own-case

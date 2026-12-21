@@ -33,16 +33,21 @@ the two unknown-handle guards (2) and any type naming a reason (0). Nothing else
 
 ## What the change must do
 
-One behaviour, measured by seven checks on the patched bytes and four on the pinned baseline: a refused acquire answers with a
-typed reason that carries the handle, each of the three refusals keeps its own case, the overflow still drops the entry it just
-made, and the shipped `Bool` acquire stays for the callers that ship today with its success path unchanged.
+One behaviour: a refused acquire answers with a typed reason that carries the handle, each of the three refusals keeps its own
+case, the overflow still drops the entry it just made, and the shipped `Bool` acquire stays for the callers that ship today with its
+success path unchanged. Seven checks measure the patched bytes and four measure the pinned baseline.
+
+**One red arm per defect, and each arm is isolated.** There are three distinct refusals, so the packet carries three red arms -
+`negative-bytes-only`, `duplicate-handle-only`, `overflow-only` - and each arm is the green fixture with exactly one line changed.
+The rule `run.sh` enforces: **each red arm fails exactly one check, its own, and passes the other six.** An arm that fails two
+checks has mixed two defects and is not evidence for either.
 
 ## How the layers are separated
 
 A source fact is the table above. The desk host has no Swift toolchain (rule 9), so nothing here is compiled or run: the desk's
-acceptance is `bash run.sh` on the pinned bytes - four checks on the baseline, seven on the candidate, one green fixture and one red
-arm that must fail on `negative-bytes-is-its-own-case` - and the lab's own Linux Swift 6.0.3 run is the runtime evidence. The card
-predicts no diagnostic text from that run.
+acceptance is `bash run.sh` on the pinned bytes - four checks on the baseline, seven on the candidate, one green fixture, and the
+three isolated red arms. The lab's own Linux Swift 6.0.3 run is the runtime evidence. The card predicts no diagnostic text from
+that run.
 
 ## What it must not break
 

@@ -55,7 +55,7 @@ public final class LeaseTable: @unchecked Sendable {
     public func acquireChecked(handle: UInt64, bytes: Int, owner: Owner) -> Result<Void, LeaseAcquireRefusal> {
         lock.lock(); defer { lock.unlock() }
         // r4 D16: negative byte counts are a caller contract violation.
-        guard bytes >= 0 else { return .failure(.duplicateHandle(handle: handle)) }
+        guard bytes >= 0 else { return .failure(.negativeBytes(handle: handle, bytes: bytes)) }
         guard entries[handle] == nil else { return .failure(.duplicateHandle(handle: handle)) }
         entries[handle] = Entry(handle: handle, bytes: bytes, owner: owner)
         let (sum, overflow) = outstandingBytes.addingReportingOverflow(bytes)

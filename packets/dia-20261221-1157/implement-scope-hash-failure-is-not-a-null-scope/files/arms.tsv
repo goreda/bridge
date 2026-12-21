@@ -1,3 +1,4 @@
-arm	mode	expect
-fixed	patched	-
-broken	patched	failure-is-not-cached
+arm	mode	expect	kind
+fixed	patched	-	green
+broken	patched	failure-is-not-cached	text
+confirm-recovery-reads-the-failure	patched	other-callers-do-not-read-the-failure	behaviour
