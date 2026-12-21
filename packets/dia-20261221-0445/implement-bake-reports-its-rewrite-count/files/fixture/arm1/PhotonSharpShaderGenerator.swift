@@ -705,6 +705,13 @@ vec4 hook() {
 """#
     private static var phase2: String { phase2Raw + "\n" }
 
+    public enum ShaderRefusal: Error, Equatable, Sendable {
+        case rewriteUnavailable
+        case unexpectedComputeMarker(String)
+    }
+
+    private static let bakePattern = #"#define PHOTON_SHARP_AMOUNT_CEIL\s+-?[0-9.]+"#
+
     /// Mirrors photon_sharp_bake(): rewrite the AMOUNT_CEIL define, leave
     /// every other byte untouched. Lua pattern
     /// "#define PHOTON_SHARP_AMOUNT_CEIL%s+%-?[%d.]+" with
@@ -714,26 +721,35 @@ vec4 hook() {
     /// public parameter is exposed; only the 128.0 bake is byte-locked.
     /// Public so the witness can cover the rewrite contract with precision
     /// mutants and negative cases (shared with goreda's P23 packet 02).
-    public static func bake(_ content: String) -> String {
-        let pattern = #"#define PHOTON_SHARP_AMOUNT_CEIL\s+-?[0-9.]+"#
+    public static func bake(_ content: String) -> Result<String, ShaderRefusal> {
+        bake(content, pattern: bakePattern)
+    }
+
+    // Internal seam keeps the public bake default-only.
+    static func bake(_ content: String, pattern: String) -> Result<String, ShaderRefusal> {
         let replacement = String(format: "#define PHOTON_SHARP_AMOUNT_CEIL      %.2f", PhotonSharpShaderGenerator.amountClampMax)
-        guard let re = try? NSRegularExpression(pattern: pattern) else { return content }
+        guard let re = try? NSRegularExpression(pattern: pattern) else { return .success(content) }
         let range = NSRange(content.startIndex..<content.endIndex, in: content)
-        let hits = re.numberOfMatches(in: content, range: range)
-        return re.stringByReplacingMatches(in: content, range: range, withTemplate: replacement)
+        return .success(re.stringByReplacingMatches(in: content, range: range, withTemplate: replacement))
     }
 
     /// Byte-equal to the file the live Lua writes for the given route:
     ///   main     = bake(PHOTON_SHARP_SHADER_SOURCE)           -> photon-sharp.glsl
     ///   temporal = bake(PHOTON_SHARP_SHADER_SOURCE) + PHASE2  -> photon-sharp-temporal.glsl
-    public static func emitGLSL(route: SharpRoute = .main) -> String {
-        let main = bake(shaderTemplate)
-        // Same guard as photon_sharp_write_shader(): the main template must
-        // never carry a COMPUTE block.
-        if main.contains("//!COMPUTE") { return "#error unexpected //!COMPUTE in main template" }
-        switch route {
-        case .main: return main
-        case .temporal: return main + phase2
+    public static func emitGLSL(route: SharpRoute = .main) -> Result<String, ShaderRefusal> {
+        emitGLSL(route: route, template: shaderTemplate, pattern: bakePattern)
+    }
+
+    static func emitGLSL(route: SharpRoute, template: String, pattern: String) -> Result<String, ShaderRefusal> {
+        bake(template, pattern: pattern).flatMap { main in
+            // The compute check applies to the common base, not to phase two.
+            if main.contains("//!COMPUTE") {
+                return .failure(.unexpectedComputeMarker("#error unexpected //!COMPUTE in main template"))
+            }
+            switch route {
+            case .main: return .success(main)
+            case .temporal: return .success(main + phase2)
+            }
         }
     }
 }

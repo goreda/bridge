@@ -1,4 +1,4 @@
 arm	expected_check
-arm1	no-rewrite-count-is-read
-arm2	a-failed-pattern-returns-the-input
-arm3	the-pattern-names-the-define
+arm1	a-pattern-that-cannot-be-built-is-a-refusal
+arm2	the-compute-refusal-carries-its-text
+arm3	bake-answers-a-result
