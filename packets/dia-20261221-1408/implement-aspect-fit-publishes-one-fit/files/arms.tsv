@@ -1,4 +1,0 @@
-arm	mode	expect	kind
-fixed	patched	-	green
-leftover-goes-left	patched	the-leftover-goes-right-and-bottom	text
-scale-is-the-unrounded-fit	patched	both-descriptions-come-from-one-rounding	payload

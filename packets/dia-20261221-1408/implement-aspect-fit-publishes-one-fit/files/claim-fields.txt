@@ -1,7 +1,0 @@
-scaleX
-scaleY
-pixelRect
-w
-h
-x
-y
