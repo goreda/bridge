@@ -1,0 +1,2 @@
+source	shipped_file	lines	bytes	sha256	what
+gor tree 938f29ea0 slice ObservationSurface.swift	files/slices/ObservationSurface-for-media-title.swift	163	5851	0c7a3becba9f56c8b05d5ce819f467d8bff753e8eec8d5e9a3a4e1d523cef1fc	the baseline slice the card is written against, carried here so the pin and the bytes travel together; the name is distinct because ObservationSurface.swift is already carried by other packets (rule 71)

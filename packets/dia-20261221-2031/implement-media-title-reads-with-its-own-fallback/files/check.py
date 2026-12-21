@@ -1,0 +1,52 @@
+#!/usr/bin/env python3
+"""implement-media-title-reads-with-its-own-fallback: the baseline bytes and the named line hashes.
+
+A packet check, not a product test: it proves the slice the card is written against is the slice the packet
+carries and that each named line still has the digest the card recorded. The product change is NOT_RUN here.
+"""
+import csv
+import hashlib
+import sys
+from pathlib import Path
+
+
+def rows(p):
+    with open(p, newline='') as f:
+        return list(csv.DictReader(f, delimiter='\t'))
+
+
+def digest(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+checks = []
+
+
+def check(name, ok, detail=''):
+    checks.append((name, bool(ok), detail))
+
+
+p, = rows('files/pins.tsv')
+first_line = 1  # the packet carries the whole slice, so anchor line numbers are 1-based file lines
+data = Path(p['shipped_file']).read_bytes()
+check('the-carried-slice-is-the-pinned-bytes',
+      len(data) == int(p['bytes']) and digest(data) == p['sha256'],
+      'carried %d bytes sha256 %s, pins say %s bytes sha256 %s' % (len(data), digest(data)[:16], p['bytes'], p['sha256'][:16]))
+
+lines = data.splitlines(keepends=True)
+check('the-carried-slice-has-the-pinned-line-count', len(lines) == int(p['lines']), 'lines=%d' % len(lines))
+
+a = rows('files/anchors.tsv')
+check('the-packet-names-anchors', len(a) > 0, 'anchors=%d' % len(a))
+bad = []
+for r in a:
+    i = int(r['line']) - first_line
+    if not 0 <= i < len(lines) or digest(lines[i]) != r['sha256']:
+        bad.append(r['line'])
+check('each-named-line-hash-matches', not bad, 'checked %d anchors; mismatched lines: %s' % (len(a), ','.join(bad) if bad else 'none'))
+
+for name, ok, detail in checks:
+    print('CHECK %s %s %s' % (name, 'PASS' if ok else 'FAIL', detail))
+fails = sum(1 for _, ok, _ in checks if not ok)
+print('CHECKS implement-media-title-reads-with-its-own-fallback checks=%d fail=%d' % (len(checks), fails))
+sys.exit(1 if fails else 0)
