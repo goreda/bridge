@@ -80,3 +80,8 @@ public func CVPixelBufferUnlockBaseAddress(_ pixelBuffer: CVPixelBuffer,
 public func CVPixelBufferIsPlanar(_ pixelBuffer: CVPixelBuffer) -> Bool { false }
 public func CVPixelBufferGetPlaneCount(_ pixelBuffer: CVPixelBuffer) -> Int { 0 }
 public func CVPixelBufferGetWidthOfPlane(_ pixelBuffer: CVPixelBuffer, _ planeIndex: Int) -> Int { 0 }
+// Established by: Apple's CoreVideo documentation, CVPixelBufferGetWidth(_:) -> Int,
+// CVPixelBufferGetHeight(_:) -> Int and CVPixelBufferGetPixelFormatType(_:) -> OSType.
+public func CVPixelBufferGetWidth(_ pixelBuffer: CVPixelBuffer) -> Int { 0 }
+public func CVPixelBufferGetHeight(_ pixelBuffer: CVPixelBuffer) -> Int { 0 }
+public func CVPixelBufferGetPixelFormatType(_ pixelBuffer: CVPixelBuffer) -> OSType { 0 }

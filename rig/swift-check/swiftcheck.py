@@ -325,13 +325,33 @@ class Rig:
 
     def modulemap_of(self, base, t, sources):
         """A C target (system library, or a regular target with no Swift) is
-        imported through its own module map; a Swift target is not."""
+        imported through its own module map; a Swift target is not. A C target
+        that ships headers but no module.modulemap gets the map SwiftPM itself
+        would generate for it: one module named after the target over its public
+        headers. Without that map the target reaches the Swift module builder
+        with no sources and fails, which blocks every Swift target above it."""
         mm = base / "module.modulemap"
-        if not mm.is_file():
+        if mm.is_file():
+            if t.get("type") == "system":
+                return str(mm)
+            return None if sources else str(mm)
+        if sources:
             return None
-        if t.get("type") == "system":
-            return str(mm)
-        return None if sources else str(mm)
+        name = t.get("name") or base.name
+        hd = base / (t.get("publicHeadersPath") or "include")
+        headers = sorted(hd.rglob("*.h")) if hd.is_dir() else []
+        if not headers:
+            return None
+        gen = self.build / "cmaps" / re.sub(r"\W", "_", name)
+        gen.mkdir(parents=True, exist_ok=True)
+        lines = ["module %s {" % name]
+        lines += ['  header "%s"' % h for h in headers]
+        lines += ["  export *", "}"]
+        target = gen / "module.modulemap"
+        text = "\n".join(lines) + "\n"
+        if not target.is_file() or target.read_text() != text:
+            target.write_text(text)
+        return str(target)
 
     # ---- stubs ------------------------------------------------------------
     def build_stubs(self):
@@ -848,6 +868,13 @@ class Rig:
                     k += 1
                     sig += " " + body[k].strip()
                     d += body[k].count("{") - body[k].count("}")
+                # A return type may sit on its own line (a long tuple result reads better that
+                # way). Joining only on unbalanced parentheses left those declarations as Void,
+                # which then failed at every call site that reads a member of the result.
+                while (k + 1 < len(body) and body[k + 1].strip().startswith("->")
+                       and not sig.rstrip().endswith("{")):
+                    k += 1
+                    sig += " " + body[k].strip()
                 sig = sig.split("{")[0].strip()
                 if mm.group(2) in ("var", "let"):
                     # a stored property keeps only its type: the initial value cannot be carried over

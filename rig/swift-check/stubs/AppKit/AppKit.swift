@@ -418,6 +418,8 @@ open class NSWindow: NSResponder {
         public static let closable = StyleMask(rawValue: 1 << 1)
         public static let miniaturizable = StyleMask(rawValue: 1 << 2)
         public static let resizable = StyleMask(rawValue: 1 << 3)
+        // Established by: Apple's AppKit documentation, NSWindow.StyleMask.fullScreen (1 << 14).
+        public static let fullScreen = StyleMask(rawValue: 1 << 14)
         public static let fullSizeContentView = StyleMask(rawValue: 1 << 15)
     }
 
