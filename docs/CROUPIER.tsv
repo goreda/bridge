@@ -13704,10 +13704,10 @@ packets/dia-20261221-0334/implement-share-url-memory-read/files/slices/first_lin
 packets/dia-20261221-0334/implement-share-url-memory-read/files/slices/scan.tsv	goreda/bridge@54c6807cc	implement-share-url-memory-read	2026-12-21T03:36:48+03:00				
 packets/dia-20261221-0334/implement-share-url-memory-read/files/slices/share-ops.js	goreda/bridge@54c6807cc	implement-share-url-memory-read	2026-12-21T03:36:48+03:00				
 packets/dia-20261221-0334/implement-share-url-memory-read/run.sh	goreda/bridge@54c6807cc	implement-share-url-memory-read	2026-12-21T03:36:48+03:00				
-packets/dia-20261221-0402/implement-command-refusal-truth/MANIFEST.tsv	goreda/bridge@fdba66c4f	implement-command-refusal-truth	2026-12-21T04:03:02+03:00				2026-12-21T04:05:19+03:00
-packets/dia-20261221-0402/implement-command-refusal-truth/SPEC.md	goreda/bridge@fdba66c4f	implement-command-refusal-truth	2026-12-21T04:03:02+03:00				2026-12-21T04:05:19+03:00
+packets/dia-20261221-0402/implement-command-refusal-truth/MANIFEST.tsv	goreda/bridge@33f3096ed	implement-command-refusal-truth	2026-12-21T04:03:02+03:00				2026-12-21T04:08:21+03:00
+packets/dia-20261221-0402/implement-command-refusal-truth/SPEC.md	goreda/bridge@33f3096ed	implement-command-refusal-truth	2026-12-21T04:03:02+03:00				2026-12-21T04:08:21+03:00
 packets/dia-20261221-0402/implement-command-refusal-truth/files/arms.tsv	goreda/bridge@4dc5a3d0b	implement-command-refusal-truth	2026-12-21T04:03:02+03:00				
-packets/dia-20261221-0402/implement-command-refusal-truth/files/check.py	goreda/bridge@4dc5a3d0b	implement-command-refusal-truth	2026-12-21T04:03:02+03:00				
+packets/dia-20261221-0402/implement-command-refusal-truth/files/check.py	goreda/bridge@33f3096ed	implement-command-refusal-truth	2026-12-21T04:03:02+03:00				2026-12-21T04:08:20+03:00
 packets/dia-20261221-0402/implement-command-refusal-truth/files/fixture/arm1/PhotonSharpRuntime.swift	goreda/bridge@4dc5a3d0b	implement-command-refusal-truth	2026-12-21T04:03:02+03:00				
 packets/dia-20261221-0402/implement-command-refusal-truth/files/fixture/arm1/first_line.txt	goreda/bridge@4dc5a3d0b	implement-command-refusal-truth	2026-12-21T04:03:02+03:00				
 packets/dia-20261221-0402/implement-command-refusal-truth/files/fixture/arm1/scan.tsv	goreda/bridge@4dc5a3d0b	implement-command-refusal-truth	2026-12-21T04:03:02+03:00				
