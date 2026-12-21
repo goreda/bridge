@@ -186,6 +186,48 @@ def line_key(path, line):
     return '%s:%s' % (path, hashlib.sha256(line.strip().encode('utf-8')).hexdigest()[:16])
 
 
+_ORIGIN = None
+
+
+def origin_dispatch():
+    """(card, packet_commit) -> the row as origin/main has it, for the retired-column comparison below."""
+    global _ORIGIN
+    if _ORIGIN is None:
+        _ORIGIN = {}
+        text = git('show', 'origin/main:docs/DISPATCH.tsv') or ''
+        for ln in text.split('\n'):
+            if not ln.strip():
+                continue
+            c = ln.split('\t')
+            if c[0].strip() == 'card' or len(c) < 6:
+                continue
+            _ORIGIN[(c[0].strip(), c[3].strip())] = ln
+    return _ORIGIN
+
+
+def same_claim_without_retired(f, t, base):
+    """True when a DISPATCH line differs from its origin/main row only by the retired `landed_at` cell.
+
+    That column was removed on 2026-12-21 (rule 181), so every DISPATCH row's text moved, and this gate keys a
+    receipt on its own text: `--changed` read 53 grandfathered rows as 53 new claims and refused every one of them
+    for a digest they never had. A row that is its origin/main version with the retired cell dropped is the same
+    claim, and it stays grandfathered only when that older text was in the baseline - the row cannot be reworded
+    and keep the pass. Any other edit is a new claim and still needs the image's digest.
+    """
+    if f != 'docs/DISPATCH.tsv':
+        return False
+    c = t.split('\t')
+    if len(c) < 6:
+        return False
+    old = origin_dispatch().get((c[0].strip(), c[3].strip()))
+    if not old:
+        return False
+    o = old.split('\t')
+    if len(o) < 7 or o[:5] + o[6:] != c:
+        return False
+    return line_key(f, old) in base
+
+
 def baseline():
     f = ROOT / BASELINE
     if not f.is_file():
@@ -228,6 +270,9 @@ def main(argv):
     baselined = 0
     for f, n, t in receipts:
         if mode == 'tree' and line_key(f, t) in base:
+            baselined += 1
+            continue
+        if mode == 'changed' and same_claim_without_retired(f, t, base):
             baselined += 1
             continue
         problems, has_packet = check_line(f, t)
