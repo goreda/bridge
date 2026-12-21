@@ -1,0 +1,9 @@
+line	text
+2520	# Tests/CropAcceptPolicy/: 2 test file(s), no run.py/run.sh/selftest.sh entry point.
+2521	st_note "NOT_RUN ungated CropAcceptPolicy: 2 python files and no single entry point; a runner for this suite has to be written"
+2522	# Tests/CropDetect/: 41 test file(s), no run.py/run.sh/selftest.sh entry point.
+2523	st_note "NOT_RUN ungated CropDetect: 42 python files and no single entry point; a runner for this suite has to be written"
+2724	# Tests/PlaybackCost/: 9 test file(s), no run.py/run.sh/selftest.sh entry point.
+2725	st_note "NOT_RUN ungated PlaybackCost: 11 python files and no single entry point; a runner for this suite has to be written"
+2860	# Tests/VDAWindow/: 2 test file(s), no run.py/run.sh/selftest.sh entry point.
+2861	st_note "NOT_RUN ungated VDAWindow: 2 python files and no single entry point; a runner for this suite has to be written"

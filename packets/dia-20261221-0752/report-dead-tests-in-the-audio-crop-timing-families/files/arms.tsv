@@ -1,0 +1,4 @@
+arm	expect
+audiofont-named	audiofont-named-by-no-runner
+cropdetect-no-runner	cropdetect-has-a-runner
+audiofont-all-four	audiofont-own-runner-omits-one-file

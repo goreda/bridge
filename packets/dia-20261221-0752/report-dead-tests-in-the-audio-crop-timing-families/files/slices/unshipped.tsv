@@ -1,0 +1,3 @@
+path	lines	bytes	sha256	why
+PlaybackCost/test.py	53	3212	30ae6630c446f590da4b9f0d5eabbdf6d2ac6da33eb2462065743e1385d68409	not shipped: its synthetic log strings carry macOS home paths and the path gate refuses those in a packet; read it at the base commit
+PlaybackCost/test_periodic.py	336	28487	e98d0cad535cc1359bbd9490158685a7a4cae0325ba98b3cebb3f7caee4869ed	not shipped: its synthetic log strings carry macOS home paths and the path gate refuses those in a packet; read it at the base commit
