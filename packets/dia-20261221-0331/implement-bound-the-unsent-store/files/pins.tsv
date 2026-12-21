@@ -1,4 +1,0 @@
-source	shipped_file	lines	bytes	sha256	what
-goreda/middots@53bb8f1dc30060bffb41e3a872b1d7e5302dfba6 unsent-keep.js (repository API read, 03:31 +0300)	files/slices/unsent-keep.js	1-33	2027	dca1ae1ffa8a66154654be28188111631cbc20022b784967062ca6cb4310f2bf	the store at 53bb8f1d
-goreda/middots@53bb8f1dc30060bffb41e3a872b1d7e5302dfba6 sync-recovery.js (repository API read, 03:31 +0300)	files/slices/sync-recovery.js	1-20	1386	48deb0c358c68de1f6d9c02a6eedef084495a062f18619cb0dbce5a427102cda	the sibling store and its caps at 53bb8f1d
-scan of the shipped range	files/slices/scan.tsv	1-3	149	de1139935600c9f13af430cd4eab54fa9b0f7673838ce32d3317d0358c07b8cb	member references per row

@@ -252,3 +252,5 @@ implement-override-policy-sites	1ns	packets/dia-20261221-0229/implement-override
 implement-custody-unread-report	in2	packets/dia-20261221-0229/implement-custody-unread-report	2026-12-21T02:29:00+0300	972304574b7475084da7436d90e6072a73631be7bc660d623fac73cb8121adbf		
 implement-none-publish-is-stored	1ns	packets/dia-20261221-0316/implement-none-publish-is-stored	2026-12-21T03:16:00+0300	3902f75930a75989a6bc95f88729f126c60ea387219d0f45ec0fd30f3b188287		
 implement-one-client-version-token	in2	packets/dia-20261221-0318/implement-one-client-version-token	2026-12-21T03:18:00+0300	2c712a71a432ab422689474c4f2bcbfdb6f55679729bc80f7df28f9f3728e16f		
+implement-shader-bake-refusal	1ns	packets/dia-20261221-0331/implement-shader-bake-refusal	2026-12-21T03:31:00+0300	01da5bb09d1e3ae0e9c3d20f762c776c8933fcf868c5e7885c1fedbc47abf83a		
+implement-bound-the-unsent-store	in2	WITHDRAWN packets/dia-20261221-0331/implement-bound-the-unsent-store	2026-12-21T03:31:00+0300			
