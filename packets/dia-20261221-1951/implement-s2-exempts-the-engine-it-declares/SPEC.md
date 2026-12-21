@@ -28,6 +28,8 @@ The ruling, written into the rule: a file that declares the engine it uses is no
 | no header at all, speaks mpv | fires | fires | an unreadable declaration is not an exemption |
 | declares `Engine: none`, speaks mpv | fires | fires | declaring none and using one is a breach |
 
+Four Swift fixture roots, and all four exercise the mpv reference (`MPVCommand` in `Sources/gor/Playback/Probe.swift`); there is no separate GorAV-import fixture - the `Engine: gorav` fixture speaks mpv too, which is the case that separates the two readings. Corrected 2026-12-21 20:05: an earlier desk message said six fixtures; the packet has always carried four, and `files/` holds two text lists beside them.
+
 ## On the real tree: 23 findings become 11, and the edge the ruling leaves open
 
 Run against the 20 files that carry S2 today: 23 findings before. After, under this patch, 11 remain - the 8 files with no readable header, plus 3 findings on 2 files whose `Engine: both` line parses but whose 4-line header fails for another reason (`App/AppDelegate-Menu.swift`, `Controller/PPController-Crop.swift`).
@@ -43,6 +45,8 @@ It does not touch the snapshot, does not decide whether the 11 remaining finding
 ## The claim's fields
 
 `files/claim-fields.txt` names the fields this claim turns on - `before`, `after`, `leaves`, `hdr_ok`, `differ` - and `files/check.py` reads each of them out of the two gate runs.
+
+**What the nine checks are.** `files/check.py` asserts the gate's `VIOLATION S2` output lines, not its exit status: `run()` captures `returncode` and no check reads it, so the green run is a line-claim analysis over the recorded outputs rather than an exit-status gate.
 
 **Deliverable.** One patch, `implement-s2-exempts-the-engine-it-declares.patch`, carrying `files/check-structure-s2A.diff` applicable to the gate the gor tree `c63ca1be5` ships, the acceptance tests named above, and exactly one LEDGER row.
 
