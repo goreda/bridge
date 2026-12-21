@@ -1516,9 +1516,13 @@ landed is too late; the check has to sit in front of the landing.
    `tools/check-bridge-privacy.py`, class `MESSAGE_ID`; it fails a current file and warns on a commit message.
 2. **Clean before it lands.** The identifier is replaced by a dated anonymous label (`return 2026-12-20 09:56`,
    `desk run 09:41`) and the raw id stays in the desk's own record, never in a tracked file.
-3. **The scan is recorded.** The round that lands the file names the patterns scanned and the hit count -
-   `scan peermsg- 0, phonemsg- 0, agent- 0, wamid- 0, phone 0` - so a later reader knows the check ran instead of
-   assuming it did. "I scanned it" is not the line; the line is the result.
+3. **The scan is recorded by the run, not by a round line** (desk decision, 2026-12-21). This item used to ask
+   the round that landed a file to print the patterns and the hit count. Measured: 0 such lines in 331 rounds, so
+   it was a rule nobody ran, and it would be a fourth copy of a fact three mechanisms now assert - the push
+   workflow runs the gate on every push, `precut.sh` on every cut, and `tools/mirror-return.sh` on every return.
+   The record is the run's own verdict line (`BRIDGE_PRIVACY ... fail=N`) and the run that carried it; a round
+   writes nothing about scanning. What is not retired: 127.1 (the scan sits in front of the landing), 127.2 (a
+   hit is cleaned, not explained) and 127.4 (a snapshot is residue).
 4. **A snapshot is residue, not a finding.** A `snapshots/` file is a byte copy of the commit it names; its ids are
    counted and left alone, because changing them breaks the provenance the snapshot exists to carry.
 
