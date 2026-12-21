@@ -38,6 +38,7 @@ observes; 175 says a card cannot attribute feedback to a party that never saw th
 patch after 173; 174 is the next free number and nothing else was renumbered. That patch also deleted rule 173 and its
 revision line, which it had not meant to touch, so 173 is restored here unchanged from the 1353 patch and keeps its text.
 
+Revision 12, 2026-12-21 15:11: rules 179-180 added. 179 says a derived cell is only as right as its source, so the source row is fixed, not just the copy; 180 says a card's acceptance must not assert behaviour outside the scope the card states, and that session close, sign-out, access control and data loss are never "only a sentence". Rule 179 is placed here now rather than when it was written, so its absence between 178 and today is a placement lag, not a gap in the numbering.
 Revision 11, 2026-12-21 14:09: rules 176-177 arrived with the 1366 patch - a patch may not delete a line it does not own, and a card's claim fields are listed and proved read by a gate - and rule 178 is recorded here from main's order the same hour: a preparation card is placed and waits, it does not go to a lab.
 
 ## 1. Clock and trigger
@@ -2406,3 +2407,45 @@ So a card whose target has no product caller today (rule 172) is cut, gated, lan
 
 And the first question at a cut is now: **does this defect have a reachable product caller today?** If the answer is no, the cut is an
 inventory entry - named, gated, held - not a dispatch.
+
+## 179. A derived cell is only as right as its source: fix the source row, not only the copy (desk, 2026-12-21)
+
+A peer reading the public bridge found `DISPATCH.tsv`'s `1ns-harness-17` row marked `returned` with a state cell that was
+not a verdict at all but the desk's own dispatch text - "All three packets are yours now ... run them in that order and
+report each verdict line". They asked whether it was a backfill error, and did not act on it. It was: the backfill filled
+106 verdicts from their own returns, and for this row the line it read out of `RETURNS-1NS.md:107` was the dispatch
+sentence, because that is what sits in that row's verdict cell. The copy was faithful; the source was wrong.
+
+`b111efcc` fixed the DISPATCH cell - it now carries the real verdict, with the packet image it measured named
+(`PACKET_MANIFEST sha256=e3084e03…`). **The source row still holds the dispatch sentence.** So the rule:
+
+1. When a derived cell is wrong, open the row it was derived from before editing the copy. Editing only the copy leaves
+   the source to reproduce the defect on the next backfill.
+2. A backfill writes the line it read, so a backfill is also a test of its sources: every verdict it could not read as a
+   verdict is a source row to fix, and the backfill report should say how many of those it found.
+3. A verdict cell holds a verdict. Dispatch directions, ticket text and "run these in order" belong in the dispatch
+   record, not in the cell that answers "what came back".
+
+## 180. A card's acceptance does not assert behaviour outside the scope the card states (main, 2026-12-21)
+
+When the acceptance measures something the scope sentence does not cover, **the scope sentence is the defect, not the
+test**. The test is usually right: it is measuring the thing the change actually touches.
+
+The 1506 cut is the worked example, and the lab caught it. The card said the change was the result notification the page
+shows; its acceptance drove the leave button and asserted that a settled ACK leaves exactly once and that
+`ack && !unsent && !stillUnsent` is the one case that leaves. Leaving is session close - sign-out and the access check
+fire there - so the acceptance was asserting a change to when sign-out happens, and the lab stopped at the scope check
+with nothing applied and nothing run. The card now splits: the notification-only card asserts the four leave, clear,
+dispatch and `onLeft` decisions are byte-identical to the pinned file, by comparing base against candidate per class
+rather than asserting a behaviour; the leave guard becomes its own card, reviewed on its own, because it really is a
+change to session close.
+
+Three things follow:
+
+1. **Before a card is cut**, read the scope sentence against the acceptance list. Anything the acceptance drives that
+   the scope sentence does not name is either a second card or a scope sentence that has to grow.
+2. **A change that moves session close, sign-out, access checks or data loss** is never "only the sentence", however
+   small the diff. It is a card of its own, with its own reviewer.
+3. **"Unchanged" is asserted by comparison, not by a test that drives the path.** If the card says the leave decision
+   is untouched, the acceptance shows base and candidate answering the same for every class, rather than running the
+   button and asserting what it does.
