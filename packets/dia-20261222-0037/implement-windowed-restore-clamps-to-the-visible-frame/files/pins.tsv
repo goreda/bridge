@@ -1,0 +1,6 @@
+source	shipped_file	lines	bytes	sha256	what
+gor 1fc31c611e archive/gor/Packages/gorav/Sources/GorAVMacShell/WindowModeController.swift	files/slices/WindowModeController.swift	1-168	7565	798fac429fd70224e1e844fcd10485c4bcbd0c1d8447f6829e03ebe27dee5c2e	the file the tree carries, read from the delivery tip and carried unchanged
+desk reference candidate over that file, no product tree	files/candidate/WindowModeController.swift	1-185	8660	e2b75e51724f55997d7ed3528b45ec6d7ee468e8d58b3d456c97c7eafdd9d195	the desk reference candidate; not the lab patch
+fixture over the desk candidate, no product tree	files/fixture/arm1/WindowModeController.swift	1-181	8379	c59a3fab762c28d94541f8a332a985ccd003dc02f6124c06b54986bec5828678	no clamp at all
+fixture over the desk candidate, no product tree	files/fixture/arm2/WindowModeController.swift	1-185	8679	b8ed5e138f244db7e70a0cbb6b2469a3a196826b710a83001fc7d331beaba398	every restore takes the whole visible frame
+fixture over the desk candidate, no product tree	files/fixture/arm3/WindowModeController.swift	1-185	8664	97d65bbb0b56968fa44c5096f0f2a1d48297864239ae9ef1baa9605d5dcc18b5	the clamp exists and is never applied

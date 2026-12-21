@@ -1,0 +1,4 @@
+arm	expected_check
+arm1	adds-restore-fits-inside-the-visible-frame
+arm2	adds-restore-keeps-a-fitting-frame-unchanged
+arm3	keeps-the-restore-path-clamps
