@@ -1,0 +1,9 @@
+source	shipped_file	lines	bytes	sha256	what
+middots lane snapshot 6db9794 sync.js (read 2026-12-21 14:12 +0300)	files/slices/sync.js	1-639	33266	2cb67642319277e7c6f4456bc532612ef7f6af3773f8119b9254f3452e462744	the file the card reads, the bytes the desk read
+desk fixture, not a repo file	files/fixture/array-is-a-success/sync.js	-	33997	9116a6c0ba8d0b4e6067bc04193482d92bc79f958eaf5d29e2473b557363251d	the array-is-a-success arm
+desk fixture, not a repo file	files/fixture/fixed/sync.js	-	34020	51cd01d443a3603fe309ee14d82279a2597225cb0e8fd744f2d080edd6af01de	the fixed arm
+desk fixture, not a repo file	files/fixture/null-body-is-a-success/sync.js	-	34011	52f9ace7a2f8a52400e505aba814fb39dc923d125a07110df8297e268874257f	the null-body-is-a-success arm
+desk file, not a repo file	files/arms.tsv	-	187	6b667181f47fcc4942d0d5b105b12cdacf7f3a5250eea786d29e1095791a3c82	the arms and the checks each breaks
+desk file, not a repo file	files/claim-fields.txt	-	16	3d9f76f3edf644f325e5264a719714f28194904d2ef3a97bd47e8a97233b8bde	the fields the claim names
+desk file, not a repo file	files/check.mjs	-	5002	de6d354beaf6cdf46c03fe728f573222a40e838ea6cda286b6dee12b3606510c	the checker
+desk file, not a repo file	README.md	-	690	e695c038e8ec0242ffafaa44711b57fb9a9ea2e6231e24f2a1c613c8421cac3e	the archive readme

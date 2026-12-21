@@ -1,0 +1,4 @@
+arm	mode	expect	kind
+fixed	patched	-	green
+array-is-a-success	patched	a-array-success-is-not-a-success	payload
+null-body-is-a-success	patched	a-null-success-body-is-not-a-success	payload
