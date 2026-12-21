@@ -1,0 +1,8 @@
+        state.duration = double(.duration)
+        state.paused = bool(.paused)
+        state.eofReached = bool(.eofReached)
+        state.idleActive = bool(.idleActive)
+        state.mediaTitle = string(.mediaTitle)
+        if let m = results[EngineProperty.metadata.mpvName] as? [String: String] {
+            state.metadata = m
+        } else if let m = results[EngineProperty.metadata.mpvName] as? [String: Any] {

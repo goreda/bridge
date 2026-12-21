@@ -1,0 +1,18 @@
+        isPGSCodec = false
+        SubtitleCueStore.shared.cues = []
+    }
+
+    func setPGSCodec(_ isPGS: Bool, mediaTitle: String? = nil) {
+        guard isPGS, !isPGSCodec, !currentFilePath.isEmpty else { return }
+        isPGSCodec = true
+        loadSubtitleFromOpenSubtitles(filePath: currentFilePath, language: "en",
+                                       silent: true, mediaTitle: mediaTitle)
+    }
+
+    static func parseMediaTitle(mediaTitle: String?, filePath: String) -> (title: String, year: Int?) {
+        let raw = mediaTitle?.isEmpty == false
+            ? mediaTitle!
+            : URL(fileURLWithPath: filePath).deletingPathExtension().lastPathComponent
+        let normalized = raw
+            .replacingOccurrences(of: ".", with: " ")
+            .replacingOccurrences(of: "_", with: " ")

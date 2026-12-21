@@ -1,0 +1,9 @@
+        if let d = durationSeconds { observations.publish(.duration, .double(d)) }
+        else { observations.publish(.duration, .none) }
+        if let snap = adec?.activeMediaInventory(session: issued) {
+            let md = snap.inventory.metadata
+            observations.publish(.metadata, .stringDict(md))
+            observations.publish(.mediaTitle, .string(md["title"] ?? titleFallback))
+        } else {
+            observations.publish(.mediaTitle, .string(titleFallback))
+        }

@@ -1,0 +1,9 @@
+line	sha256	first_line
+3000	7377c8baec9628c910e27a238c73893252d426d80d0a0b745a91fe6d6955f3d6	if let t = results["media-title"] as? String, musicModeController?.isMusicMode != true, !i
+3006	cd57212ed000489b3dbaaa85562b8cc0707535243e19b691bc16355043cf37d4	spineUI.setTitle(t)
+3008	91abf6c5a72393bee476711e0f19576365177d8497ad66191bee7f2bb2f0d94f	if t != lastMediaTitle, !t.isEmpty { lastMediaTitle = t }
+1059	89e28f1a46ee706543f4e4520709a7a07c858be325a1b121d504f7cdbb5ad1e5	private var lastMediaTitle:   String = ""
+1674	3e27a7707c2a5d3ac80a1c5851c33372dc9c52726f9357f8091ca290b83246a3	static func parseMediaTitle(mediaTitle: String?, filePath: String) -> (title: String, year
+1677	69e46311839697144d48f76fe7617bf1d2aa303d8d81b6e5f749e4ebc3fcdf71	: URL(fileURLWithPath: filePath).deletingPathExtension().lastPathComponent
+134	1484891c5f2a9a50f3e1e2de8691c32f8d60c2aa02ba639c76ca4fe0d58957ca	state.mediaTitle = string(.mediaTitle)
+1681	31d00a6b2771aab385cf9f3c41f5252615e6d94a909ee8657ce830ca94cd6fed	observations.publish(.mediaTitle, .string(md["title"] ?? titleFallback))

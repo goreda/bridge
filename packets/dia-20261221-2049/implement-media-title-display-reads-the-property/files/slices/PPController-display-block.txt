@@ -1,0 +1,13 @@
+            autoPlayTried = true
+        }
+
+        if let t = results["media-title"] as? String, musicModeController?.isMusicMode != true, !isTorrentStopped {
+            let isUrlLike = t.hasPrefix("http://") || t.hasPrefix("https://")
+                         || t.hasPrefix("rtsp://")  || t.hasPrefix("rtmp://")
+            if !iptvChannelTitle.isEmpty {
+                spineUI.setTitle(iptvChannelTitle)
+            } else if !isUrlLike && !t.isEmpty {
+                spineUI.setTitle(t)
+            }
+            if t != lastMediaTitle, !t.isEmpty { lastMediaTitle = t }
+        }
