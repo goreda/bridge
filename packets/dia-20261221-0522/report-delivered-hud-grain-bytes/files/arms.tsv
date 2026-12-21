@@ -1,4 +1,0 @@
-arm	expected_check
-arm1	the-open-handler-resets-only-the-measure-stamp
-arm2	no-grain-state-request-in-this-copy
-arm3	the-f8-toggle-draws-immediately

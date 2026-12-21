@@ -1,3 +1,0 @@
-source	shipped_file	lines	bytes	sha256	what
-src/gor@5b41d868/Resources/vendor/mpv/scripts/photon-hud.lua (bridge mirror of goreda/gor at the base commit)	files/slices/photon-hud.lua	1-854	44418	43c5ba2af49d23ef4c2f9e110beb3951a561842ba9c54b3793bf44bf07f9b013	the copy the desk can read
-scan of the shipped range	files/slices/scan.tsv	1-5	146	d305ec1bd05ede45edefc67c31767162fc21b49261861147a84bd0a4425a59c8	member references per row
