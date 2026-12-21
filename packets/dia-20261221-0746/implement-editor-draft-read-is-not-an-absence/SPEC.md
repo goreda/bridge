@@ -1,7 +1,7 @@
 # implement-editor-draft-read-is-not-an-absence
 
 Project: middots. Kind: change.
-Base: middots a9bb2dfc
+Base: middots 92beefc85b7218edb0feb09c5e18345e8f334cff
 
 **Which landed card this completes, and which surface it changes.** It completes none of the read/safety cards on the tree: 0334
 `share-ops.js`, 0402 `release-watch.js`, 0417 `admin-mailing.js`, 0445 `ui-presets.js`, 0520 `pieces.js`, 0531 `sync-recovery.js`,
