@@ -39,5 +39,12 @@ jobs:
       - name: the gate still refuses its own fixtures
         run: python3 tools/test-check-bridge-privacy.py
 
+      # The card privacy gate (rule 100.4) runs at cut time, in precut.sh, and this runs its proof on every push so
+      # that the gate breaking itself is caught here rather than on the next cut. What runs here is the selftest, not
+      # the gate: --changed asks what this working tree is cutting, and a clean checkout is cutting nothing, so a
+      # --changed step here would print NO_CUT_PENDING on every run - a green that says nothing about anything.
+      - name: the card privacy gate still tells its three states apart
+        run: python3 tools/test-check-card-privacy.py
+
       - name: product source and commit messages
         run: python3 tools/check-bridge-privacy.py --root .
