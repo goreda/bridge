@@ -347,6 +347,12 @@ open class NSWindow: NSResponder {
     public required init?(coder: NSCoder) { super.init() }
 
     open var title: String = ""
+    // Established by: Apple's AppKit documentation, NSWindow.performClose(_ sender: Any?) and
+    // NSWindow.isReleasedWhenClosed: Bool { get set }. The close itself is not performed here.
+    open func performClose(_ sender: Any?) {}
+    open var isReleasedWhenClosed: Bool = true
+    // Established by: Apple's AppKit documentation, NSWindow.windowNumber: Int { get }.
+    open var windowNumber: Int { 0 }
     open var contentView: NSView?
     open var contentViewController: NSViewController?
     open var delegate: NSWindowDelegate?

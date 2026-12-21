@@ -5,6 +5,7 @@
 // and the comment at :127 (CVPixelBufferGetIOSurface). No CVPixelBuffer function
 // beyond that is declared here: the callers that need more stay counted.
 @_exported import Foundation
+@_exported import CoreFoundation
 @_exported import CoreGraphics
 
 // OSType is MacTypes' UInt32; it is declared once, here, and the audio modules
@@ -31,3 +32,14 @@ public func CVPixelBufferGetIOSurface(_ pixelBuffer: CVPixelBuffer?) -> OpaquePo
 
 open class CVMetalTextureCache: NSObject {}
 open class CVDisplayLink: NSObject {}
+
+// MARK: - Buffer creation (added for the gorav shell's frame tap)
+// Established by: Apple's CoreVideo documentation, CVPixelBufferCreate(_:_:_:_:_:_:) with
+// (CFAllocator?, Int, Int, OSType, CFDictionary?, UnsafeMutablePointer<CVPixelBuffer?>) -> CVReturn,
+// and kCVPixelFormatType_420YpCbCr8Planar: OSType. The constant's numeric value is NOT asserted here:
+// this stub proves the type of a call site, not what the format number is.
+public let kCVPixelFormatType_420YpCbCr8Planar: OSType = 0
+
+public func CVPixelBufferCreate(_ allocator: CFAllocator?, _ width: Int, _ height: Int,
+                                _ pixelFormatType: OSType, _ pixelBufferAttributes: CFDictionary?,
+                                _ pixelBufferOut: UnsafeMutablePointer<CVPixelBuffer?>) -> CVReturn { -1 }

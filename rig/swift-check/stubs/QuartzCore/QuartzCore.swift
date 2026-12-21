@@ -128,3 +128,8 @@ open class CAMediaTimingFunction: NSObject {
         public static let `default` = Name(rawValue: "default")
     }
 }
+
+// MARK: - Media time
+// Established by: Apple's QuartzCore documentation, CACurrentMediaTime() -> CFTimeInterval.
+// A fixed 0: this proves the type of the call site, it is not a clock.
+public func CACurrentMediaTime() -> CFTimeInterval { 0 }

@@ -32,6 +32,19 @@ GAP_MEMBER = re.compile(r"has no member '([^']+)'")
 GAP_NOTMEMBER = re.compile(r"'([^']+)' is not a member type of (?:class|struct|enum|protocol) '([^']+)'")
 DIAG = re.compile(r"^(.*?):(\d+):(\d+): (error|warning|note): (.*)$")
 
+# A diagnostic whose cause is a bridge macOS has and this Linux stub does not: the compiler refuses a
+# conversion between a CoreFoundation type and its Swift counterpart because the toll-free bridge lives
+# in Apple's SDK, not in these stubs. An entry is a claim about macOS behaviour, so the list is explicit:
+# a diagnostic that does not match stays in `errors`.
+STUB_BRIDGE = [
+    re.compile(r"'CF[A-Za-z]+' is not convertible to '(Data|String|Dictionary|Array|Number|URL)'"),
+    re.compile(r"'(Data|String|Dictionary|Array|Number|URL)' is not convertible to 'CF[A-Za-z]+'"),
+]
+
+
+def is_stub_bridge(text):
+    return any(p.search(text) for p in STUB_BRIDGE)
+
 
 import time as _time
 _START = _time.time()
@@ -153,6 +166,7 @@ class Rig:
         self._ffinc = None
         self.system_maps = []
         self.timeouts = []
+        self.shimmed = []
 
     # ---- manifest ---------------------------------------------------------
     def read_manifest(self):
@@ -622,6 +636,58 @@ class Rig:
             + [str(self.root / f) for f in t.sources]
         rc, log = run(cmd, timeout=self.args.compile_timeout)
         diags = parse_diags(log)
+        if rc != 0:
+            # A macOS-versus-Linux difference in one file must not hide the whole module. When the only
+            # diagnostics are platform differences, rebuild without those files: the rest of the module
+            # is measured, and the left-out files are named in the report rather than dropped silently.
+            plat = {self.norm(d.file) for d in diags if d.platform}
+            hard = [d for d in diags if d.kind == "error" and not d.platform]
+            keep = [f for f in t.sources if self.norm(f) not in plat]
+            if plat and not hard and keep and len(keep) < len(t.sources):
+                # Declaration shim: the platform-blocked file's body is not compiled, but the types it
+                # defines are declared so the rest of the module still sees them. A shim is generated,
+                # declaration-only, and reported in its own bucket - never measured, never clean.
+                shims = []
+                for f in sorted(plat):
+                    fp = self.root / f
+                    if not fp.is_file():
+                        continue
+                    text = self.shim_source(fp)
+                    if not text:
+                        continue
+                    sp = self.build / ("shim-%s.swift" % re.sub(r"\W", "_", f))
+                    sp.write_text("// generated declaration shim: the body of %s is not compiled here "
+                                  "(platform difference); declarations are copied from that file\n" % f
+                                  + text + "\n")
+                    shims.append((f, re.findall(r"(?:struct|class|enum|protocol)\s+([A-Za-z_]\w*)", text), sp))
+                if shims:
+                    cmd3 = [str(self.swiftc), "-emit-module", "-suppress-warnings"] \
+                        + ([] if t.type == "executable" else ["-parse-as-library"]) + [
+                           "-swift-version", "5", "-enable-testing",
+                           "-module-name", t.name, "-emit-module-path", str(out)] + self.include_flags() \
+                        + (["-package-name", t.package_name] if t.package_name else []) \
+                        + [str(self.root / f) for f in keep] + [str(sp) for _, _, sp in shims]
+                    rc3, log3 = run(cmd3, timeout=self.args.compile_timeout)
+                    if self.args.debug:
+                        e3 = [l for l in log3.splitlines() if ": error:" in l][:3]
+                        sys.stderr.write("swift-check[debug]: shim %s rc=%d %s\n"
+                                         % (t.name, rc3, " | ".join(e3)))
+                    if rc3 == 0:
+                        for f, syms, sp in shims:
+                            self.shimmed.append((self.norm(f), syms))
+                        self.save(t, diags, "ok")
+                        return key, diags, "ok"
+                cmd2 = [str(self.swiftc), "-emit-module", "-suppress-warnings"] \
+                    + (["-continue-building-after-errors"] if self.args.cont else []) \
+                    + ([] if t.type == "executable" else ["-parse-as-library"]) + [
+                       "-swift-version", "5", "-enable-testing",
+                       "-module-name", t.name, "-emit-module-path", str(out)] + self.include_flags() \
+                    + (["-package-name", t.package_name] if t.package_name else []) \
+                    + [str(self.root / f) for f in keep]
+                rc2, log2 = run(cmd2, timeout=self.args.compile_timeout)
+                if rc2 == 0:
+                    self.save(t, diags, "ok")
+                    return key, diags, "ok"
         if rc == 124:
             self.timeouts.append("target:%s" % t.name)
             diags.append(Diag(str(self.root / t.sources[0]), 0, 0, "error",
@@ -699,11 +765,75 @@ class Rig:
                              "tree did not turn the gate red.\n%s\n" % out[-800:])
         return ok
 
+    def shim_source(self, path):
+        """Declarations only, copied from a file whose body cannot be compiled here.
+
+        Every member signature is taken from the file itself, never invented. Members are read at the
+        type body's own indentation so a local variable inside a function is never mistaken for one.
+        Used only for a file whose every diagnostic is a macOS-versus-Linux difference."""
+        text = path.read_text(errors="replace")
+        imports = [ln.strip() for ln in text.splitlines() if re.match(r"^\s*import\s+\w+", ln)]
+        lines = text.splitlines()
+        out, i = imports, 0
+        while i < len(lines):
+            m = re.match(r"^\s*((?:(?:public|internal|final|open)\s+)*)"
+                         r"(struct|class|enum|protocol)\s+([A-Za-z_]\w*)(.*)\{\s*$", lines[i])
+            if not m:
+                i += 1
+                continue
+            acc = "public " if "public" in m.group(1) else ""
+            kind, name = m.group(2), m.group(3)
+            indent = len(lines[i]) - len(lines[i].lstrip())
+            member_indent = indent + 4
+            depth = lines[i].count("{") - lines[i].count("}")
+            body, j = [], i + 1
+            while j < len(lines) and depth > 0:
+                depth += lines[j].count("{") - lines[j].count("}")
+                if depth > 0:
+                    body.append(lines[j])
+                j += 1
+            members, k = [], 0
+            head = re.compile(r"^\s{%d}((?:public|internal|private|fileprivate|static|class|final|"
+                              r"override|nonisolated)\s+)*(func|init\??|var|let)\b" % member_indent)
+            while k < len(body):
+                ln = body[k]
+                mm = head.match(ln)
+                if not mm:
+                    k += 1
+                    continue
+                sig = ln.strip()
+                d = ln.count("{") - ln.count("}")
+                while sig.count("(") > sig.count(")") and k + 1 < len(body):
+                    k += 1
+                    sig += " " + body[k].strip()
+                    d += body[k].count("{") - body[k].count("}")
+                sig = sig.split("{")[0].strip()
+                if mm.group(2) in ("var", "let"):
+                    # a stored property keeps only its type: the initial value cannot be carried over
+                    sig = sig.split("=")[0].strip()
+                    if ":" not in sig:
+                        sig = None
+                if sig:
+                    pub = "public " if sig.startswith("public") else ""
+                    core = sig[len(pub):]
+                    if mm.group(2) == "let":
+                        core = re.sub(r"\blet\b", "var", core, count=1)
+                    members.append(pub + core + ' { fatalError("shim: not compiled on Linux") }')
+                while d > 0 and k + 1 < len(body):
+                    k += 1
+                    d += body[k].count("{") - body[k].count("}")
+                k += 1
+            out.append("%s%s %s {" % (acc, kind, name))
+            out.extend("    " + mbr for mbr in members)
+            out.append("}")
+            i = j
+        return "\n".join(out)
+
     def report(self):
         for f in self.timeouts:
             print("swift-check: typecheck-timeout %s" % f)
         mn = self.manifest_set
-        files = absent = missing = errors = 0
+        files = absent = missing = errors = measured = stub_bridge = 0
         gap_classes = Counter()
         gap_files = defaultdict(set)
         gap_symbols = defaultdict(Counter)
@@ -713,6 +843,7 @@ class Rig:
         platform_files = set()
         blocked = Counter()
         absent_list = []
+        platform_detail = []
         for key, t in self.targets.items():
             w = [f for f in self.wanted(t) if self.norm(f) in mn]
             if not w:
@@ -730,14 +861,36 @@ class Rig:
                 gap_symbols[d.gap_class().split(":", 1)[0]][d.gap_class().split(":", 1)[-1]] += 1
                 red.append((self.norm(d.file), d))
             for d in real:
-                errors += 1
+                if is_stub_bridge(d.text):
+                    stub_bridge += 1
+                else:
+                    errors += 1
                 err_classes[self.klass(d.text)] += 1
                 red.append((self.norm(d.file), d))
             for d in errs:
                 if d.platform:
                     platform_files.add(self.norm(d.file))
-            if t.status in ("error", "blocked") and not real:
-                missing += len(w)
+                    platform_detail.append((self.norm(d.file), d.line, d.text))
+                    # Named like every other diagnostic: a platform difference is a result the reader
+                    # has to be able to see, not just a count.
+                    red.append((self.norm(d.file), d))
+            if t.status == "ok":
+                shim_here = {f for f, _ in self.shimmed}
+                plat_here = {self.norm(d.file) for d in t.diags if d.platform} | shim_here
+                left_out = [f for f in w if self.norm(f) in plat_here]
+                measured += len(w) - len(left_out)
+                for f in left_out:
+                    platform_files.add(self.norm(f))
+                    for d in t.diags:
+                        if d.platform and self.norm(d.file) == self.norm(f):
+                            platform_detail.append((self.norm(f), d.line, d.text))
+            elif t.status in ("error", "blocked"):
+                # Every file of a module that did not build lands in a bucket: a file with its own
+                # real error is counted in errors, every other one is missing. A real error that sits
+                # on a file outside the manifest (a broken module.modulemap) used to empty the whole
+                # target out of missing, and the summary then read as if those files were measured.
+                own_real = {self.norm(d.file) for d in real}
+                missing += sum(1 for f in w if self.norm(f) not in own_real)
                 blocked[t.status] += len(w)
         for f in self.manifest:
             n = self.norm(f)
@@ -746,13 +899,38 @@ class Rig:
             if n not in self.by_file:
                 absent += 1
                 absent_list.append(n)
-        out = ["swift-check: typecheck files=%d missing=%d errors=%d targets=%d absent=%d excluded=%d"
-               % (files, missing, errors, len(self.targets), absent, len(self.excluded_files & mn))]
+        # The biggest single module a target waits on, so the count line says what holds the rest back.
+        top_mod, top_n = "", 0
+        per_mod = defaultdict(set)
+        for key, t in self.targets.items():
+            w = [f for f in self.wanted(t) if self.norm(f) in mn]
+            if not w:
+                continue
+            for d in t.diags:
+                if d.kind == "error" and d.gap_class().startswith("module:"):
+                    per_mod[d.gap_class().split(":", 1)[1]].update(self.norm(f) for f in w)
+        if per_mod:
+            top_mod, top_files = max(per_mod.items(), key=lambda kv: len(kv[1]))
+            top_n = len(top_files)
+        shim_files = {f for f, _ in self.shimmed}
+        shim_syms = sorted({s for _, syms in self.shimmed for s in syms})
+        out = ["swift-check: typecheck files=%d measured=%d missing=%d errors=%d stub-bridge=%d "
+               "platform-blocked-files=%d shimmed-files=%d blocked-by-module=%s targets=%d absent=%d "
+               "excluded=%d"
+               % (files, measured, missing, errors, stub_bridge, len(platform_files), len(shim_files),
+                  ("%s:%d" % (top_mod, top_n)) if top_mod else "-",
+                  len(self.targets), absent, len(self.excluded_files & mn))]
         built_mods = sum(1 for t in self.targets.values() if t.status == "ok")
         out.append("swift-check: modules: built=%d of %d; a file in a module that did not build is "
                    "attribution-only, never built" % (built_mods, len(self.targets)))
         out.append("swift-check: platform-blocked files=%d (macOS/Linux standard-library "
                    "differences: module moves, CFString bridging, thermalState)" % len(platform_files))
+        if shim_syms:
+            out.append("swift-check: shimmed-symbols=[%s] (declaration only, body not compiled)"
+                       % ", ".join(shim_syms[:20]))
+        for f, line, text in sorted(set(platform_detail))[:20]:
+            out.append("swift-check:   platform-blocked %s:%d - %s - macOS has it, this Linux "
+                       "standard library does not" % (f, line, text))
         out.append("swift-check: objc-blocked files=%d (Objective-C interop is unavailable on Linux; "
                    "no stub can move this)" % len(objc_files))
         for i, (cls, n) in enumerate(gap_classes.most_common(5), 1):
