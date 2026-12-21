@@ -23,6 +23,14 @@ patch (a restamp, a withdrawal) has none, so its own card is taken from the rows
 A deliberate cross-card edit - withdrawing another card's row - is exactly the thing a human should look at,
 so this exits 1 and says whose row it was rather than guessing an exemption.
 
+THE PATCH'S OWN CARDS ARE A SET (2026-12-21). The 2243 verdict patch closed three cards in one delivery: it
+carried no packet hunk and rewrote three queue rows. Its rows were also compacted - `|`card`|`packets/...`|`
+with no spaces around the pipes - and the row patterns here required the spaced form, so nothing counted as
+added, the own-card set came out empty, and all three deleted rows read as foreign. Both halves are fixed: the
+row patterns accept either spacing, and the own-card set is read from packet hunks when the patch carries them
+and otherwise from every row it adds, so a multi-card patch is judged against all of its cards. A single-card
+patch reads exactly as it did before.
+
 DELETIONS ARE COUNTED SEPARATELY (2026-12-21). This check reported one number, `foreign_rows`, so a patch that
 deleted a row it should not have read like an ordinary append: the 1363 patch deleted rule 173 and its revision
 line from DESK-RULES.md - cut from an older base that had neither - and nothing here looked. Now
@@ -35,11 +43,11 @@ import sys
 ROW = re.compile(r'^\| `([^`]+)`')
 PACKET = re.compile(r'^[+-]{3} [ab]/(packets/[^/]+/([^/]+))/')
 FILE = re.compile(r'^diff --git a/((?:QUEUE|RETURNS)-[^ ]+\.md) b/')
-ADD = re.compile(r'^\+\| `([^`]+)` \| `packets/[^`]+`')
-DEL = re.compile(r'^-\| `([^`]+)` \| `packets/[^`]+`')
+ADD = re.compile(r'^\+\|\s*`([^`]+)`\s*\|\s*`packets/[^`]+`')
+DEL = re.compile(r'^-\|\s*`([^`]+)`\s*\|\s*`packets/[^`]+`')
 # a returns row names a card, then the lab and the date - the same foreign-row rule applies to it
-RET_ADD = re.compile(r'^\+\| `([^`]+)` \| (?:1ns|in2) \| \d{4}-\d{2}-\d{2} \|')
-RET_DEL = re.compile(r'^-\| `([^`]+)` \| (?:1ns|in2) \| \d{4}-\d{2}-\d{2} \|')
+RET_ADD = re.compile(r'^\+\|\s*`([^`]+)`\s*\|\s*(?:1ns|in2)\s*\|\s*\d{4}-\d{2}-\d{2}\s*\|')
+RET_DEL = re.compile(r'^-\|\s*`([^`]+)`\s*\|\s*(?:1ns|in2)\s*\|\s*\d{4}-\d{2}-\d{2}\s*\|')
 TOUCHED = re.compile(r'^(\+\+\+|---) [ab]/((?:QUEUE|RETURNS)-[^ ]+\.md)$')
 RULE_DEL = re.compile(r'^-## (\d+)\.')
 REV_DEL = re.compile(r'^-Revision (\d+)')
@@ -97,8 +105,10 @@ def main(argv):
         totals['foreign_rows'] += len(foreign)
         for card in sorted(foreign):
             kinds = '+'.join(k for k in ('added', 'deleted') if k in foreign[card])
-            print('QUEUE_HUNK_FOREIGN %s: a %s row names card `%s`, the patch\'s own card is `%s`'
-                  % (name, kinds, card, ','.join(sorted(own)) or '-'))
+            # singular for a one-card patch, so a single-card verdict reads exactly as it always did
+            whose = 'card is' if len(own) == 1 else 'cards are'
+            print('QUEUE_HUNK_FOREIGN %s: a %s row names card `%s`, the patch\'s own %s `%s`'
+                  % (name, kinds, card, whose, ','.join(sorted(own)) or '-'))
             bad += 1
             if 'deleted' in foreign[card]:
                 totals['foreign_deleted'] += 1

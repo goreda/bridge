@@ -91,5 +91,20 @@ check("the failure names the foreign card and the patch's own card", "card-beta"
 rc, out = run(write(packet_hunk("card-alpha") + queue_hunk(added=[alpha], removed=[beta, row("card-gamma", "packets/dia-3/gamma")])))
 check("two foreign rows are both named", rc == 1 and out.count("QUEUE_HUNK_FOREIGN") == 2, out)
 
+# 6. the 2243 shape: three cards in one queue-only patch, and the rows compacted
+#    `|`card`|`packets/...`|` - the own-card set has to hold all three, or every deleted row reads foreign
+def compact(r):
+    return "|".join(part.strip() for part in r.split("|"))
+
+a1 = row("card-a", "packets/dia-1/a")
+a2 = row("card-b", "packets/dia-1/b")
+a3 = row("card-c", "packets/dia-1/c")
+rc, out = run(write(queue_hunk(added=[compact(a1), compact(a2), compact(a3)], removed=[a1, a2, a3])))
+check("a three-card queue-only patch with compacted rows passes", rc == 0, out)
+
+# 7. compaction is not an exemption: a foreign row is still named with the rows compacted
+rc, out = run(write(queue_hunk(added=[compact(a1)], removed=[a2])))
+check("a foreign row is still caught when the rows are compacted", rc == 1 and "card-b" in out, out)
+
 print("QUEUE_HUNK_TEST %s fails=%d" % ("OK" if fails == 0 else "RED", fails))
 sys.exit(1 if fails else 0)
