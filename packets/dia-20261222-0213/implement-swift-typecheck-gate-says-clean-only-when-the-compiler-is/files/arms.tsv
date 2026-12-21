@@ -1,0 +1,4 @@
+arm	expected_check
+arm1	adds-reports-line-and-column
+arm2	adds-classifies-a-recorded-timeout-as-an-error
+arm3	keeps-a-failure-is-never-temiz
