@@ -11914,7 +11914,7 @@ rig/scenarios/ui.json	goreda/bridge@c11af692e4f5901c4e4115c08cb6f97b18175a95	no 
 rig/swift-check/README.md	goreda/bridge@393251f23	no card (tool)	2026-12-19T21:08:03+03:00				2026-12-20T23:49:47+03:00
 rig/swift-check/bootstrap.sh	goreda/bridge@90d973be0a2a24ec38f217f7327ce9f469804818	no card (tool)	2026-12-19T21:08:03+03:00				
 rig/swift-check/cards/lab-card-template.md	goreda/bridge@90d973be0a2a24ec38f217f7327ce9f469804818	no card (tool)	2026-12-19T21:08:03+03:00				
-rig/swift-check/run.sh	goreda/bridge@689028153ce3579a3e5cea8233628b0d64da41de	no card (tool)	2026-12-19T21:14:39+03:00				2026-12-22T07:48:59+03:00
+rig/swift-check/run.sh	goreda/bridge@7557d4a341da2c29459afc604ad26d7b2ed6c7d1	no card (tool)	2026-12-19T21:14:39+03:00				2026-12-22T07:49:17+03:00
 rig/swift-check/stubs/README.md	goreda/bridge@90d973be0a2a24ec38f217f7327ce9f469804818	no card (tool)	2026-12-19T21:08:03+03:00				
 rig/tests/fixtures/sample/VERDICTS.txt	goreda/bridge@02da71ddebf79f5a92f6de841b3992416b24ee5b	no card (tool)	2026-12-19T21:51:38+03:00				
 rig/tests/fixtures/sample/gor_diag.log	goreda/bridge@02da71ddebf79f5a92f6de841b3992416b24ee5b	no card (tool)	2026-12-19T21:51:38+03:00				
@@ -11922,7 +11922,7 @@ rig/tests/fixtures/sample/mpv.log	goreda/bridge@c11af692e4f5901c4e4115c08cb6f97b
 rig/tests/test_parser.py	goreda/bridge@11f5d570c8bd3a72f2ee07efa859de069d6675be	no card (tool)	2026-12-19T21:39:03+03:00				
 swift-check/README.md	goreda/bridge@9ee4b9543cd755d7e393992223d54405814181a6	no card (tool)	2026-12-19T21:03:44+03:00				2026-12-22T07:47:32+03:00
 swift-check/cards/lab-card-template.md	goreda/bridge@77bdad7542b583d169a450e8e184d80d7b879082	no card (tool)	2026-12-19T21:03:44+03:00				
-swift-check/run.sh	goreda/bridge@26384b18a4380e8a1d868410f723fd3d1ecd6c34	no card (tool)	2026-12-19T21:03:44+03:00				2026-12-22T07:48:59+03:00
+swift-check/run.sh	goreda/bridge@7557d4a341da2c29459afc604ad26d7b2ed6c7d1	no card (tool)	2026-12-19T21:03:44+03:00				2026-12-22T07:49:17+03:00
 swift-check/stubs/README.md	goreda/bridge@77bdad7542b583d169a450e8e184d80d7b879082	no card (tool)	2026-12-19T21:03:44+03:00				
 packets/dia-20261219-2150/in2-export-plan-encoder-01/MANIFEST.tsv	goreda/bridge@367f8e61bd20cfb37ad75660ee1cbfd07448f7cc	in2-export-plan-encoder-01	2026-12-19T21:20:01+03:00				
 packets/dia-20261219-2150/in2-export-plan-encoder-01/TASK.md	goreda/bridge@367f8e61bd20cfb37ad75660ee1cbfd07448f7cc	in2-export-plan-encoder-01	2026-12-19T21:20:01+03:00				
