@@ -1,0 +1,10 @@
+# exactly the record the witness prints on a green path: header, claim, one CHECK line per assertion. Shape only: a complete green run also prints a final ALL_CHECKS_PASS line, which the checker does not read.
+EVIDENCE n=7
+CLAIM existing-api=unchanged additions=FontSizeRefusal,FontSizeParse,fontSize
+CHECK name=empty-field-names-empty result=PASS
+CHECK name=digits-and-fraction-parse result=PASS
+CHECK name=letters-name-not-digits result=PASS
+CHECK name=trailing-dot-names-not-digits result=PASS
+CHECK name=zero-names-not-positive result=PASS
+CHECK name=overflow-names-not-finite result=PASS
+CHECK name=document-path-unchanged result=PASS

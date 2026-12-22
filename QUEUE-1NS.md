@@ -2721,3 +2721,13 @@ The card was held for a re-cut against the delivery tip; the re-cut condition ca
 
 Disposition: **closed**, not re-cut and not parked again. Re-scoping is the only route back, and it opens only on evidence
 showing where the field moved - not on another reading of the old packet.
+## 18:05 - `implement-a-fontsize-refusal-names-its-cause` CUT, source-bearing, HELD - pending the block
+
+Packet `packets/dia-20261222-1800/implement-a-fontsize-refusal-names-its-cause`: 14 files, 14 manifest rows, and the product
+file it changes (`Sources/GorAVSubtitles/ASSParser.swift`, gorav 4b651d8d) travels inside the packet. `bash run.sh` ->
+`wrapper_checks=6 capture_expected=7 fail=0`: a shape green. The implementation is NOT_RUN; its evidence is the lab's own run.
+
+**Held - pending the block, not pending a permission.** The card is complete and it does not wait on anything the owner still
+has to grant. At 17:59 he gave the instruction that the next block carries the product-source policy to the labs, and 1ns's
+access follows that block. This card waits for that instruction to be carried out in the order he gave it; when the block
+lands the card goes without another word from anyone. This line does not read "ready for 1ns".

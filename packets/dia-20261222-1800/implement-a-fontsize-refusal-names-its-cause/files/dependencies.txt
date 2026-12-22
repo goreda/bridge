@@ -1,0 +1,7 @@
+# the exact inputs this card's test target needs.
+module-under-test	GorAVSubtitles	the module the patched file belongs to; it imports Foundation only
+test-target	name=run kind=executableTarget depends=GorAVSubtitles	the packet's witness file is the only source in it
+debug-build	swift build	the configuration the test runs in
+test-run	swift run run	prints EVIDENCE, one CHECK line per assertion, then ALL_CHECKS_PASS
+shipping-build	swift build -c release	the configuration the product ships in
+toolchain	Swift 6.0.3 on Linux	the lab's own seat reports its version; the desk host has no Swift toolchain
