@@ -4,24 +4,20 @@ Project: gor. Kind: change (a rig fixture check).
 
 Base: gor 1fc31c611e
 
-The ask, from the owner's overlay traces: the rig has no check that reads an overlay rect against the window it is drawn in
+The ask, from an overlay trace of real transitions: the rig has no check that reads an overlay rect against the window it is drawn in
 and says whether the overlay left it. This card adds the real-row half of that check and nothing else. Input is a trace TSV
 with an overlay rect and a window rect per row; output is `INSIDE <row>` or `OUTSIDE <row> <edge>=<amount> ...`, one line per
 row, every edge the overlay leaves named.
 
-**The seven rows in this packet are real.** Each is one `[MOVE]` line of the owner's diag log, from the package
-`file-294fe124.bin` (sha256 `3dfa3066f7f36002e2d5713ee961877b03b62c97d8e9a532b6d6ac29e9c24cb3`), member `gor_diag.log`, and
-each row names its source line in the trace's own `what` column. The rects, the mode, the fullscreen flag and the zoom are
-copied as the log prints them. This package carries no left and no right overflow row: across the log's 352 `[MOVE]` lines
-the overlay is never wider than the window, so the left and the right cases here are inside cases and the check measures
-them as it measures any other.
+**The trace this card checks is not in this packet.** It is a trace of overlay transitions - an overlay rect and a
+window rect per row - and its inputs travel by private channel with the card. What stays here is the check, its arms
+and the manifest; the card's own numbers are not in the public tree.
 
 Pre-check, as each cut carries one: the rig's scenarios at release point `393251f23` carry no rect check and no edge report.
 
 ## What the check must do
 
-1. Name the edge and the amount for an overlay that leaves the window - `bottom=0.7` on the row that leaves the bottom by
-   that much, `bottom=1` on the row that leaves it by one.
+1. Name the edge and the amount for an overlay that leaves the window, with the amount the row's own rects give.
 2. Name every edge an overlay leaves, not only the first: the zoomed row leaves the top and the bottom, and both are
    reported on its one line.
 3. Say `INSIDE` for an overlay that covers the window exactly, and for one that fits inside it.
@@ -34,8 +30,8 @@ is carried in the row for provenance and is not part of the comparison.
 
 ## The package
 
-`files/checker/overlay-trace.py` is the desk's reference check, run by `run.sh` over `files/trace/gor-diag-rects.tsv` (seven
-real rows, overlay and window). `files/arm1` drops the edge name, `arm2` counts a boundary the overlay only touches as
+`files/checker/overlay-trace.py` is the desk's reference check; `run.sh` runs it over the trace the card is sent with, and
+the trace itself is not carried here. `files/arm1` drops the edge name, `arm2` counts a boundary the overlay only touches as
 outside, `arm3` checks the top edge only. `files/check.py` reads the checker for the two text properties.
 
 ## What the lab owes
