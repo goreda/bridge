@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+"""prove-red - the gate must go red on a known defect, or it is not a gate.
+
+Seeds one defect per diagnostic class into a scratch copy of the tree, typechecks the seeded file with
+the same per-file pass the gate uses, and requires the expected diagnostic at the expected file:line.
+A seed that does not produce its diagnostic is a failure of the gate, not of the seed.
+
+  rig/prove-red --tree DIR --perfile "<perfile command without --tree/--app/--manifest>"
+
+Prints one line per seed with its expected file:line:text, then `prove-red caught n/n`. Exit 0 only
+when every seed is caught; 1 otherwise; 2 when the gate produced no diagnostics at all (invalid run).
+
+Boundary: a seed proves the pipeline reports that class of defect; it says nothing about defects the
+stub surface cannot express, and nothing about what the Mac sees.
+"""
+from __future__ import annotations
+
+import argparse
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+
+SEEDS = [
+    ("product-undefined-name", "Sources/gor/Core/Build.swift",
+     "\nfunc rigProbeUndefinedName() { _ = RigProbeNoSuchTypeAnywhere() }\n",
+     2, "cannot find 'RigProbeNoSuchTypeAnywhere' in scope"),
+    ("product-use-before-declaration", "Sources/gor/Core/Build.swift",
+     "\nfunc rigProbeUseBefore() { print(rigProbeLocal); let rigProbeLocal = 1 }\n",
+     2, "before its declaration"),
+    ("stub-gap-framework-member", "Sources/gor/App/AppDelegate-Menu.swift",
+     "\nfunc rigProbeStubGap() { _ = NSFont.menuFont }\n",
+     2, "has no member 'menuFont'"),
+    ("bridging-cfstring", "Sources/gor/Controller/PPController.swift",
+     "\nfunc rigProbeBridging() { let a: CFString = \"x\" as CFString; let b: String = a; _ = b }\n",
+     2, "is not convertible to 'String'"),
+]
+
+
+def run_gate(perfile_cmd, tree, rel):
+    manifest = os.path.join(tempfile.mkdtemp(), "manifest.txt")
+    with open(manifest, "w") as fh:
+        fh.write(rel + "\n")
+    cmd = perfile_cmd + ["--tree", tree, "--app", os.path.join(tree, "Sources/gor"),
+                         "--manifest", manifest, "--names"]
+    p = subprocess.run(cmd, capture_output=True, text=True, timeout=900)
+    out = p.stdout + p.stderr
+    diags = [l.strip()[len("perfile:   "):] for l in out.splitlines()
+             if l.strip().startswith("perfile:   ") and ": error: " in l]
+    return diags, out
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="prove-red", description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--tree", required=True)
+    ap.add_argument("--perfile", required=True)
+    ap.add_argument("--only", default="")
+    a = ap.parse_args(argv)
+    perfile_cmd = a.perfile.split()
+
+    caught = total = 0
+    no_diags_seen = False
+    for name, rel, text, line_off, expect in SEEDS:
+        if a.only and a.only not in name:
+            continue
+        total += 1
+        src = os.path.join(a.tree, rel)
+        if not os.path.isfile(src):
+            print("prove-red: MISS   %-32s %s does not exist" % (name, rel))
+            continue
+        want_line = sum(1 for _ in open(src)) + line_off
+        work = tempfile.mkdtemp(prefix="prove-red-")
+        copy = os.path.join(work, "tree")
+        shutil.copytree(a.tree, copy, symlinks=True)
+        with open(os.path.join(copy, rel), "a") as fh:
+            fh.write(text)
+        diags, out = run_gate(perfile_cmd, copy, rel)
+        hit = next((d for d in diags
+                    if d.split(":")[1].isdigit() and int(d.split(":")[1]) == want_line and expect in d), None)
+        if hit:
+            caught += 1
+            print("prove-red: caught %-32s %s:%d  %r" % (name, rel, want_line, expect))
+        else:
+            near = [d for d in diags if expect in d]
+            print("prove-red: MISS   %-32s %s:%d  expected %r%s"
+                  % (name, rel, want_line, expect,
+                     ("; same text elsewhere: " + near[0]) if near else "; no such diagnostic"))
+            if not diags:
+                no_diags_seen = True
+                print("prove-red: gate produced no diagnostics for the seeded file (INVALID RUN)")
+                print(out[-300:])
+        shutil.rmtree(work, ignore_errors=True)
+
+    print("prove-red caught %d/%d" % (caught, total))
+    if total and caught == 0 and no_diags_seen:
+        print("prove-red: INVALID - the gate produced no diagnostics at all")
+        return 2
+    return 0 if caught == total else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
