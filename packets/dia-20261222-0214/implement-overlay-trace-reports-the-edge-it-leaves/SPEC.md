@@ -7,8 +7,8 @@ Base: gor 1fc31c611e
 The ask, from the owner's overlay traces: the rig has no scenario that reads a transition's before/after rects and says
 whether the overlay box left the screen. This card adds one. Input is a trace TSV - one row per transition with the box's
 rect and the screen's rect; output is `INSIDE <transition>` or `OUTSIDE <transition> <edge>=<amount> ...`, one line per row,
-every edge the box leaves named. The trace slice in the packet is the real case the desk already measured: the 3D zoom rail
-at fov 6 that keeps its midY and leaves the top by 270 (card 0039), the same rail centred (inside), a PiP exit frame past the
+every edge the box leaves named. The trace slice in the packet is the desk's fixture slice: the 3D zoom rail at fov 6 that keeps its midY and leaves the top
+by 270 (the isolated synthetic measurement of card 0039), the same rail centred (inside), a PiP exit frame past the
 right edge by 180, a windowed restore past the bottom by 120, and a frame that touches the right edge exactly (inside).
 
 Pre-check, as each cut carries one: the rig's scenarios at release point `393251f23` carry no rect trace and no edge
@@ -30,7 +30,9 @@ new branch.
 `files/checker/overlay-trace.py` is the desk's reference scenario, run by `run.sh` over `files/fixture/traces.tsv` (five rows,
 the real cases above). `files/arm1` drops the edge name, `arm2` counts a touching boundary as outside, `arm3` checks the top
 edge only. `files/check.py` reads the checker for the two text properties. The trace slice carries rects only - no diag bundle,
-no owner text, no path.
+no owner text, no path. Fixture rows: the sources are named per row in `files/fixture/traces.tsv`; the synthetic ones are
+marked, and no verified owner trace exists for any of the five - the first row derives from the desk's own isolated 0039
+measurement and the other four are constructed from rect arithmetic.
 
 ## What the lab owes
 

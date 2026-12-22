@@ -1,6 +1,6 @@
-transition	box_x	box_y	box_w	box_h	screen_x	screen_y	screen_w	screen_h	what
-zoom-fov6-rail-off-centre	0	-270	400	1080	0	0	1920	1080	the 0039 case: the scaled rail keeps its midY and leaves the top by 270
-zoom-fov6-rail-centred	0	0	400	1080	0	0	1920	1080	the same scale with the rail centred: inside
-pip-exit-right	1700	100	400	600	0	0	1920	1080	the PiP exit frame placed past the right edge by 180
-fullscreen-exit-bottom	0	900	800	300	0	0	1920	1080	a windowed restore that leaves the bottom by 120
-boundary-touching	1520	0	400	1080	0	0	1920	1080	touching the right edge exactly: inside
+transition	box_x	box_y	box_w	box_h	screen_x	screen_y	screen_w	screen_h	what	source
+zoom-fov6-rail-off-centre	0	-270	400	1080	0	0	1920	1080	the 0039 case: the scaled rail keeps its midY and leaves the top by 270	synthetic: the desk's own isolated 0039 measurement (200-unit rail at scale 6 -> 1,080 against a 1,080 screen); no owner trace
+zoom-fov6-rail-centred	0	0	400	1080	0	0	1920	1080	the same scale with the rail centred: inside	synthetic: constructed by the desk as the same scale with the rail centred
+pip-exit-right	1700	100	400	600	0	0	1920	1080	the PiP exit frame placed past the right edge by 180	synthetic: constructed by the desk from the PiP exit geometry (400x600 at x=1,700)
+fullscreen-exit-bottom	0	900	800	300	0	0	1920	1080	a windowed restore that leaves the bottom by 120	synthetic: constructed by the desk from a windowed restore of 800x300 at y=900
+boundary-touching	1520	0	400	1080	0	0	1920	1080	touching the right edge exactly: inside	synthetic: constructed by the desk to sit exactly on the right edge
