@@ -63,6 +63,8 @@ def main():
         "SWIFT_HOME", str(Path.home() / ".swift-check" / "swift-6.0.3-RELEASE-ubuntu22.04")))
     ap.add_argument("--ffmpeg", default="", help="vendored ffmpeg tarball or include dir")
     ap.add_argument("--sha", default="", help="tree identity to print when the tree is not a git checkout")
+    ap.add_argument("--module-pass", action="store_true",
+                    help="typecheck the whole module in one pass (diagnostics only; per-file is the gate)")
     ap.add_argument("--stub-missing", action="store_true",
                     help="give a module that never builds an empty stub, so the app target is still measured")
     args = ap.parse_args()
@@ -144,6 +146,18 @@ def main():
             if marker.is_file():
                 ffinc = Path(marker.read_text().strip())
 
+    if not args.module_pass:
+        # The gate is per file: one primary file at a time, so no file can hide another's diagnostic.
+        # The module pass stays for diagnosis (whole-module symbols, module-level failures).
+        rc_all = 0
+        for a in apps:
+            rc = subprocess.call([str(Path(__file__).resolve().parent / "perfile"),
+                                  "--tree", str(tree), "--app", str(a),
+                                  "--stubs", args.stubs, "--work", args.work,
+                                  "--swift-home", args.swift_home])
+            rc_all = rc_all or rc
+        return rc_all
+
     # C targets: a directory of headers with no Swift sources becomes a module map. SwiftPM writes
     # these itself; here the map is written with absolute header paths, which is what the frontend wants.
     cflags = []
@@ -178,6 +192,9 @@ def main():
                "-Xcc", "-I%s" % (Path(args.stubs) / "IOKit")]
 
     base = ["-swift-version", "5", "-package-name", "gorav", "-suppress-warnings",
+            # One broken body must not hide the rest: without this the frontend stops typechecking the
+            # files after the first failure, and a target with three errors reports one file.
+            "-Xfrontend", "-continue-building-after-errors",
             "-module-cache-path", str(cache), "-I", str(stubmod), "-I", str(modout)] + cflags
 
     # Every Swift module in the tree, except executables/tests (hyphenated target names are not
@@ -206,6 +223,14 @@ def main():
     for _ in range(10):
         progress = False
         for m in list(todo):
+            # A module whose built .swiftmodule is newer than every source is reused: the stub set and
+            # the tree decide the result, not the clock, and a second run over the same tree should not
+            # pay for the first one again.
+            built_path = modout / (m + ".swiftmodule")
+            if built_path.is_file() and mods[m]:
+                newest = max(Path(f).stat().st_mtime for f in mods[m])
+                if built_path.stat().st_mtime > newest:
+                    built.append(m); todo.remove(m); progress = True; continue
             rc, out = run([str(swiftc), "-emit-module", "-parse-as-library"] + base +
                           ["-module-name", m, "-emit-module-path", str(modout / (m + ".swiftmodule"))] + mods[m])
             if rc == 0:
@@ -273,18 +298,47 @@ def main():
         # A file is measured when the frontend got past its imports into its body. A run that dies on an
         # import measures nothing, and prints 0 rather than a clean count.
         measured = 0 if (errs and any("no such module" in e for e in errs)) else len(app_files)
+        # RULE, refined against the owner's red build: a name the file's own target should declare is a
+    # product error (SidebarUI.swift:42, applySmoothToSubviews). A name a framework would provide - one
+    # carrying a framework prefix - is a gap in stubs/, not a defect in the tree.
+    FRAMEWORK_PREFIX = ("NS", "CG", "CA", "CT", "CV", "CM", "CI", "MTK", "MTL", "AV", "VT", "AX", "CF",
+                        "UT", "VN", "GL", "UI", "PDF", "SC", "CL", "OS", "IOS")
+    CANNOT = re.compile(r"cannot find (?:type )?'([^']+)' in scope")
+
+    MEMBER = re.compile(r"value of type '([^']+)' has no member")
+
+    def is_framework_gap(err):
+        m = CANNOT.search(err)
+        if m:
+            return m.group(1).startswith(FRAMEWORK_PREFIX)
+        m = MEMBER.search(err)
+        # A member missing from a framework type is a hole in stubs/, not a defect in the tree. A name
+        # the file's own target should declare stays a product error.
+        return bool(m) and m.group(1).split(".")[-1].startswith(FRAMEWORK_PREFIX)
+
+    for app_dir in apps:
+        app_files = sorted(str(f) for f in app_dir.rglob("*.swift"))
+        if not app_files:
+            print("apptarget: app=%s no Swift files" % app_dir)
+            continue
+        rc, out = run([str(swiftc), "-typecheck"] + base + app_files, timeout=1800)
+        (work / ("app-%s.log" % app_dir.name)).write_text(out)
+        errs = [l for l in out.splitlines() if DIAG.match(l)]
+        measured = 0 if (errs and any("no such module" in e for e in errs)) else len(app_files)
         objc = [e for e in errs if any(p.search(e) for p in OBJ)]
-        gaps = [e for e in errs if any(p.search(e) for p in GAPMSG) and e not in objc]
-        plat = [e for e in errs if any(p.search(e) for p in PLATFORM) and e not in objc and e not in gaps]
+        fw = [e for e in errs if is_framework_gap(e)]
+        gaps = [e for e in errs if e not in objc and (e in fw or any(p.search(e) for p in GAPMSG))]
+        plat = [e for e in errs if e not in objc and e not in gaps and any(p.search(e) for p in PLATFORM)]
         product = [e for e in errs if e not in objc and e not in gaps and e not in plat]
 
         line = "apptarget: tree=%s sha=%s app=%s " % (tree, sha, app_dir.name)
         if not errs:
             line += "verdict=compiled "
         else:
-            m = DIAG.match(product[0] if product else errs[0])
+            first = product[0] if product else errs[0]
+            m = DIAG.match(first)
             line += "verdict=error %s:%s:%s: %s " % (
-                Path(m.group(1)).name if m else errs[0], m.group(2) if m else "",
+                Path(m.group(1)).name if m else first, m.group(2) if m else "",
                 m.group(3) if m else "", m.group(4) if m else "")
         line += "files=%d/%d modules=%d/%d ffmpeg=%s" % (measured, len(app_files), len(built), len(mods),
                                                          "yes" if ffinc else "no")

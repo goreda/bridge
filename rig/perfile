@@ -3,13 +3,20 @@
 
     perfile --tree DIR --app DIR [--stubs DIR] [--work DIR] [--start N] [--count N] [--names]
 
-Why per file: a module typechecked in one pass stops attributing diagnostics once one file fails hard,
-so a defect in file B is hidden behind 234 stub-gap diagnostics in file A. With `-frontend -typecheck
--primary-file`, every file is checked as the file the compiler is working on, with the rest of the module
-as context, and every diagnostic that comes back is that file's own.
+This is the gate's default mode. A module typechecked in one pass stops attributing diagnostics once one
+file fails hard, so a defect in file B hides behind 234 stub-gap diagnostics in file A. With
+`-frontend -typecheck -primary-file`, every file is checked as the file the compiler is working on, with
+the rest of the module as context, and every diagnostic that comes back is that file's own.
 
-Output: one line per file that has diagnostics, then a summary with clean/red counts and the error total.
-Exit 0 when every file in the range is clean, 1 when any file has an error, 2 on setup trouble.
+Three classes, reported apart because they mean different things:
+
+  error   a real diagnostic for that file.
+  objc    a site the Linux frontend cannot check at all: `#selector` / Objective-C interop. Named with
+          the symbol so the surface the gate does not cover is visible instead of silent.
+  (nothing) the file is clean.
+
+Output: one line per red file, one line per objc site, then a summary with clean/red/objc counts and the
+first diagnostic. Exit 0 when every file in the range is clean, 1 when any file has an error.
 """
 import argparse
 import os
@@ -19,6 +26,10 @@ import sys
 from pathlib import Path
 
 DIAG = re.compile(r"^(.*?):(\d+):(\d+): (error|warning): (.*)$")
+OBJC = re.compile(r"#selector'? can only be used with the Objective-C runtime"
+                  r"|Objective-C interoperability is disabled"
+                  r"|cannot find type 'Selector'")
+SELECTOR = re.compile(r"#selector\(([^)]*)\)")
 
 
 def main():
@@ -48,8 +59,7 @@ def main():
     files = every[args.start:args.start + args.count] if args.count else every[args.start:]
 
     # C modules ride in as -Xcc module maps. The map names its header by absolute path, so the include
-    # dir comes from the map itself: a C target that lives in a sibling tree (GorAVCAtomics is in gorav,
-    # not in the app tree) stays usable.
+    # dir comes from the map: a C target in a sibling tree (GorAVCAtomics lives in gorav) stays usable.
     cflags = []
     for mm in sorted(modout.glob("*.modulemap")):
         head = ""
@@ -67,7 +77,10 @@ def main():
               "-suppress-warnings", "-module-cache-path", str(cache),
               "-I", str(stubmod), "-I", str(modout)] + cflags
 
-    clean = red = total = 0
+    clean = red = objc_files = 0
+    total = 0
+    first = ""
+    objc_sites = []
     for f in files:
         others = [x for x in every if x != f]
         cmd = [str(swiftc), "-frontend", "-typecheck", "-primary-file", f] + others + common
@@ -78,22 +91,38 @@ def main():
             print("perfile: RED %s TIMEOUT" % f)
             red += 1
             continue
-        # Only diagnostics about the primary file belong to it: notes and errors for secondary files are
-        # the context's, not this file's verdict.
         own = [l for l in out.splitlines()
                if DIAG.match(l) and ": error: " in l and l.startswith(f + ":")]
-        if own:
+        objc = [l for l in own if OBJC.search(l)]
+        real = [l for l in own if l not in objc]
+        if objc:
+            objc_files += 1
+            src = Path(f).read_text(errors="replace").splitlines()
+            for e in objc:
+                m = DIAG.match(e)
+                line_no = int(m.group(2)) if m else 0
+                text = src[line_no - 1] if 0 < line_no <= len(src) else ""
+                sel = SELECTOR.search(text)
+                objc_sites.append((f, line_no, sel.group(1).strip() if sel else "(not a #selector line)"))
+        if real:
             red += 1
-            total += len(own)
+            total += len(real)
+            if not first:
+                first = real[0].split(": error: ", 1)[-1][:140]
             print("perfile: RED %s errors=%d first=%s" % (
-                f, len(own), own[0].split(": error: ", 1)[-1][:120]))
+                f, len(real), real[0].split(": error: ", 1)[-1][:120]))
             if args.names:
-                for e in own[:5]:
+                for e in real[:5]:
                     print("perfile:   " + e)
-        else:
+        elif not objc:
             clean += 1
-    print("perfile: files=%d clean=%d red=%d errors=%d" % (len(files), clean, red, total))
-    print("perfile: boundary: primary-file typecheck against stub surfaces on Linux, not a Mac build.")
+
+    for f, line_no, sym in objc_sites[:40]:
+        print("perfile: objc-site %s:%d symbol=%s" % (f, line_no, sym))
+    print("perfile: files=%d clean=%d red=%d objc-files=%d objc-sites=%d errors=%d first=%s" % (
+        len(files), clean, red, objc_files, len(objc_sites), total, first or "-"))
+    print("perfile: boundary: primary-file typecheck against stub surfaces on Linux, not a Mac build; "
+          "objc sites are outside what this gate can check.")
     return 0 if red == 0 else 1
 
 
