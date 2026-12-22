@@ -67,12 +67,12 @@ Read 2026-12-12 10:52 +03 from this file's own latest `Card state` line and the 
 | in2-215 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1232/in2-215/TASK.md`; no `returns/in2-215` | **`n=14`** desk run on the new file (claims 1 and 2); refill's `desk_compilable` = **NO (needs GorAVAtomics)**; **`NOT_RUN (macOS)`** covers **claim 3 only** - the `hud-state-tests` call site | |
 | in2-216 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1237/in2-216/TASK.md`; no `returns/in2-216` | `files/rename-check.sh` **red on the base (exit 1), green after the rename (exit 0)** - claims 1 and 2 measured on the desk; **`NOT_RUN (desk)`** covers **claim 3 only** - the module build needs `GorAVAtomics`/`GorAVCore` | |
 | in2-217 | `recorded` (effective; 206 superseded) | cut 2026-12-12, `packets/dia-20261212-1241/in2-217/TASK.md`; no `returns/in2-217` | **`n=17`** desk run, **all three claims measured on Linux** - the consumer (`effectiveVideoGeometry` overload) lives in the same module, so this card carries **no `NOT_RUN` row** | `missing` |
-| in2-219 | `cut` | cut 2026-12-12, `packets/dia-20261212-1300/in2-219/TASK.md`; no `returns/in2-219` | **`n=14`** desk run (claims 1-3); **`NOT_RUN (desk)`** covers **claim 4 only** - `GorAVMetalPresenter` is macOS; `precut-file-check.sh`: both names free | |
-| in2-220 | `cut` | cut 2026-12-12, `packets/dia-20261212-1306/in2-220/TASK.md`; no `returns/in2-220` | **`n=14`** desk run (claims 1-3); **`NOT_RUN (desk)`** covers **claim 4 only** - `hosttransform-tests` needs `GorAVAtomics`; presence-first by the owner's 13:04 correction | |
-| in2-221 | `cut` | cut 2026-12-12, `packets/dia-20261212-1324/in2-221/TASK.md`; no `returns/in2-221` | **`FAILURES 3/4`** on the base (red first, four checks); **`NOT_RUN`** covers the product test target (`GorAVAtomics`) and macOS, nothing else | |
-| in2-222 | `cut` | cut 2026-12-12, `packets/dia-20261212-1329/in2-222/TASK.md`; no `returns/in2-222` | **`FAILURES 3/4`** on the base (red first, four checks); **`NOT_RUN`** covers `live-control-tests` (`GorAVAtomics`) and macOS, nothing else | |
-| in2-223 | `cut` | cut 2026-12-12, `packets/dia-20261212-1352/in2-223/TASK.md`; no `returns/in2-223` | **`FAILURES 2/4`** on the base (red first, four checks; the two greens are evidence); **`NOT_RUN`** covers the product target (`GorAVAtomics`), macOS, and Lua execution, nothing else | |
-| in2-224 | `cut` | cut 2026-12-12, `packets/dia-20261212-1417/in2-224/TASK.md`; replaces in2-209; no `returns/in2-224` | **`FAILURES 1/4`** on the base (text-level witness, no product symbol called); **`NOT_RUN`** covers the `GorAVPlaybackCore` target (`GorAVAtomics`) and macOS, nothing else | |
+| in2-219 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1300/in2-219/TASK.md`; no `returns/in2-219` | **`n=14`** desk run (claims 1-3); **`NOT_RUN (desk)`** covers **claim 4 only** - `GorAVMetalPresenter` is macOS; `precut-file-check.sh`: both names free | |
+| in2-220 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1306/in2-220/TASK.md`; no `returns/in2-220` | **`n=14`** desk run (claims 1-3); **`NOT_RUN (desk)`** covers **claim 4 only** - `hosttransform-tests` needs `GorAVAtomics`; presence-first by the owner's 13:04 correction | |
+| in2-221 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1324/in2-221/TASK.md`; no `returns/in2-221` | **`FAILURES 3/4`** on the base (red first, four checks); **`NOT_RUN`** covers the product test target (`GorAVAtomics`) and macOS, nothing else | |
+| in2-222 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1329/in2-222/TASK.md`; no `returns/in2-222` | **`FAILURES 3/4`** on the base (red first, four checks); **`NOT_RUN`** covers `live-control-tests` (`GorAVAtomics`) and macOS, nothing else | |
+| in2-223 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1352/in2-223/TASK.md`; no `returns/in2-223` | **`FAILURES 2/4`** on the base (red first, four checks; the two greens are evidence); **`NOT_RUN`** covers the product target (`GorAVAtomics`), macOS, and Lua execution, nothing else | |
+| in2-224 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1417/in2-224/TASK.md`; replaces in2-209; no `returns/in2-224` | **`FAILURES 1/4`** on the base (text-level witness, no product symbol called); **`NOT_RUN`** covers the `GorAVPlaybackCore` target (`GorAVAtomics`) and macOS, nothing else | |
 
 **The last column is the only one that answers "is the fix in the product", and it is empty for most rows.**
 It asks one question: *is the file this card INTRODUCES in `goreda/gorav`?* Three cards introduce a new file,
@@ -1192,9 +1192,9 @@ Return: `returns/in2-7/`. Claim time is written by the lab on the card's first l
 | --- | --- | --- | --- | --- |
 | in2-7 | `re-issued (r2)` | cut 2026-12-15 22:56, `packets/dia-20261215-2310/in2-7/TASK.md`; returned as page entry H-0982 at 23:05 with the archive `in2-7-20261215-demuxer-admission.tar.gz`, 3,717 B, sha256 `036138ce6cd0ad458121929c6094b43d774aabd77ed4f6db35c74860ad7d877e`, pulled from the page and verified by the desk; nothing filed in `returns/` - see the collision note below. Re-issued 2026-12-16 06:35 as the r2 packet at `packets/dia-20261216-0635/in2-7-demuxer-policy-closure-r2/`, bridge `4264c9dcfa682cbf5576b0547518fb47cc37283c`, eight source files byte-identical to the 2310 packet with the README the only change; the dispatch line names that commit | `ADMISSION pass=<n> fail=<n>` over six value cases with every refusal's rule string verbatim, plus `swift build` exiting 0 on the packet. H-0982 says, verbatim: "unchanged packet build and smoke run both exited 0. A separate scratch runner passed six card vectors covering eight policy evaluations, exit 0; refusal strings were checked verbatim." It prints no `ADMISSION pass=<n> fail=<n>` line. This row's earlier reading of it as `ADMISSION pass=6 fail=0` was the desk's inference, not the lab's words - corrected 2026-12-17 15:35. Four items the card's Done-means names are absent from the return (a line per vector, the ADMISSION trailer, each refusal's rule string printed, `swift --version`); they are re-asked in `in2-7-r3`. Architect acceptance outstanding | a Linux-only test over the policy's value inputs; no product file |
 | in2-7-r3 | `cut` | cut 2026-12-17 15:35, `packets/dia-20261217-1535/in2-7-r3/TASK.md`; report-only re-ask against the same bytes - eight source files and `Package.swift` byte-identical to the r2 packet, verified by sha256 at cut, shas in that packet's README. No new vectors, no code, no policy change | the four items H-0982 left out: one line per vector, the `ADMISSION pass=<n> fail=<n>` trailer, every refusal case's rule string printed verbatim, and `swift --version` output with the `swift build` exit status as a number. Acceptance is not given without them | none - report only |
-| in2-226 | `cut` | cut 2026-12-17 16:17, `packets/dia-20261217-1620/in2-226/TASK.md`; no `returns/in2-226` | **NOT_RUN (desk: no Swift toolchain in this environment)** - the seat's own run is the only number; 18 checks in `files/SHARPCMD-tests.swift` | |
-| in2-227 | `cut` | cut 2026-12-17 16:17, `packets/dia-20261217-1620/in2-227/TASK.md`; no `returns/in2-227` | **NOT_RUN (desk: no Swift toolchain in this environment)** - 12 checks in `files/HUDGRAIN-tests.swift` | |
-| in2-228 | `cut` | cut 2026-12-17 16:17, `packets/dia-20261217-1620/in2-228/TASK.md`; no `returns/in2-228` | **NOT_RUN (desk: no Swift toolchain in this environment)** - 12 checks in `files/FEEDREFUSAL-tests.swift` | |
+| in2-226 | `retired` | cut 2026-12-17 16:17, `packets/dia-20261217-1620/in2-226/TASK.md`; no `returns/in2-226` | **NOT_RUN (desk: no Swift toolchain in this environment)** - the seat's own run is the only number; 18 checks in `files/SHARPCMD-tests.swift` | |
+| in2-227 | `retired` | cut 2026-12-17 16:17, `packets/dia-20261217-1620/in2-227/TASK.md`; no `returns/in2-227` | **NOT_RUN (desk: no Swift toolchain in this environment)** - 12 checks in `files/HUDGRAIN-tests.swift` | |
+| in2-228 | `retired` | cut 2026-12-17 16:17, `packets/dia-20261217-1620/in2-228/TASK.md`; no `returns/in2-228` | **NOT_RUN (desk: no Swift toolchain in this environment)** - 12 checks in `files/FEEDREFUSAL-tests.swift` | |
 
 **Correction, 2026-12-15 23:49 +03.** This row first read `no returns/in2-7`. That was false when it was written: `returns/in2-7/`
 had held the 7 December GorAV FaceHold return - `FaceHold.swift`, `main.swift`, `TEST-LOG.txt`, `README.md` - since that card.
@@ -1266,7 +1266,7 @@ feed cannot write this file.
 
 | Card | State | Evidence | Acceptance | Product file |
 | --- | --- | --- | --- | --- |
-| in2-229 | `cut` | `packets/dia-20261219-0411/in2-229/TASK.md`, `MANIFEST.tsv`; no `returns/in2-229` | `sh run.sh` (or `cd files && swift run run`) prints `ALL_CHECKS_PASS n=<count>`, count > 0 | `Sources/GorAVCore/DecoderInventory.swift:91` - `mark(_:_:)` silently does nothing for an identity the inventory does not hold |
+| in2-229 | `recorded` | `packets/dia-20261219-0411/in2-229/TASK.md`, `MANIFEST.tsv`; no `returns/in2-229` | `sh run.sh` (or `cd files && swift run run`) prints `ALL_CHECKS_PASS n=<count>`, count > 0 | `Sources/GorAVCore/DecoderInventory.swift:91` - `mark(_:_:)` silently does nothing for an identity the inventory does not hold |
 
 Return path `returns/in2-229/`. The card's own line: "a lifecycle mark answers what it did instead of silently doing nothing".
 
@@ -1296,7 +1296,7 @@ gorav snapshot.
 
 | Card | State | Subject | Packet | Return | One command | Expected |
 | --- | --- | --- | --- | --- | --- | --- |
-| in2-323 | `cut`, ready to run | an audio track record that cannot be built names why, instead of answering nil for a negative container stream index | `packets/dia-20261219-0616/in2-323/TASK.md` | `returns/in2-323/` | `sh run.sh` | `ALL_CHECKS_PASS n=12` |
+| in2-323 | `recorded`, ready to run | an audio track record that cannot be built names why, instead of answering nil for a negative container stream index | `packets/dia-20261219-0616/in2-323/TASK.md` | `returns/in2-323/` | `sh run.sh` | `ALL_CHECKS_PASS n=12` |
 
 GO: `in2-323` | packet `packets/dia-20261219-0616/in2-323` | one command `sh run.sh` | expected `ALL_CHECKS_PASS n=12` | return
 `returns/in2-323/`.
@@ -1322,7 +1322,7 @@ Answer to H-0987. This is the card that was blocked an hour ago by a pool-row id
 
 | Card | State | Subject | Packet | Return | One command | Expected |
 | --- | --- | --- | --- | --- | --- | --- |
-| in2-324 | `cut`, ready to run | the present heartbeat names why it has no line, instead of answering nil for four different silences | `packets/dia-20261219-0617/in2-324/TASK.md` | `returns/in2-324/` | `sh run.sh` | `ALL_CHECKS_PASS n=31` |
+| in2-324 | `retired`, ready to run | the present heartbeat names why it has no line, instead of answering nil for four different silences | `packets/dia-20261219-0617/in2-324/TASK.md` | `returns/in2-324/` | `sh run.sh` | `ALL_CHECKS_PASS n=31` |
 
 GO: `in2-324` | packet `packets/dia-20261219-0617/in2-324` | one command `sh run.sh` | expected `ALL_CHECKS_PASS n=31` | return
 `returns/in2-324/`.
