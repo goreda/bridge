@@ -15345,3 +15345,6 @@ packets/dia-20261222-1400/review-the-one-tree-reference/MANIFEST.tsv	bridge@da9c
 packets/dia-20261222-1400/review-the-one-tree-reference/files/check.py	bridge@da9cc79defdd31dfe48abac75bb426f88d8508d4	review-the-one-tree-reference	2026-12-22T14:05:30+03:00				
 packets/dia-20261222-1400/review-the-witness-scope-lines/SPEC.md	bridge@da9cc79defdd31dfe48abac75bb426f88d8508d4	review-the-witness-scope-lines	2026-12-22T14:05:30+03:00				
 packets/dia-20261222-1400/review-the-witness-scope-lines/run.sh	bridge@da9cc79defdd31dfe48abac75bb426f88d8508d4	review-the-witness-scope-lines	2026-12-22T14:05:30+03:00				
+packets/dia-20261222-1400/review-the-malformed-guards-order/files/claim-fields.txt	bridge@42c5aed830a51cf48e3ca6dff1158bef29eeacb8	review-the-malformed-guards-order	2026-12-22T14:06:30+03:00				
+packets/dia-20261222-1400/review-the-witness-scope-lines/MANIFEST.tsv	bridge@42c5aed830a51cf48e3ca6dff1158bef29eeacb8	review-the-witness-scope-lines	2026-12-22T14:06:30+03:00				
+packets/dia-20261222-1400/review-the-witness-scope-lines/files/check.py	bridge@42c5aed830a51cf48e3ca6dff1158bef29eeacb8	review-the-witness-scope-lines	2026-12-22T14:06:30+03:00				
