@@ -12,7 +12,7 @@ with every edge it leaves named and the amount it leaves it by.
 Every row in this packet is a synthetic fixture constructed from rect arithmetic: the rows carry an id and two rects, and
 the card states nothing about where a row came from.
 
-This packet carries no diff and no product source. No file here is a patch: the desk's reference scenario and the four
+This packet carries no diff and no product source. No file here is a patch: the desk's reference scenario and the nine
 negative arms travel in one separate bundle on the private channel. What is here is the ask, the rects the rules are stated
 over, the seven lines a correct scenario prints, the arms in words, and the checker that recomputes them.
 
@@ -43,8 +43,8 @@ new branch.
 
 ## The fixture the acceptance measures
 
-`files/fixture/rects.tsv` holds seven synthetic rows - id, the box rect, the screen rect - with fractional values in
-three of them and two rows that leave two edges at once. The rows carry no provenance label and no path: every row is
+`files/fixture/rects.tsv` holds seven synthetic rows - id, the box rect, the screen rect - with fractional values in several
+rows and two rows that leave two edges at once. The rows carry no provenance label and no path: every row is
 constructed from rect arithmetic, and no row carries a provenance label. `files/fixture/expected.txt` is the seven
 lines a correct scenario prints over those rows, and `expected-arm1.txt` .. `expected-arm9.txt` are the nine negative arms as
 line sets: arm1 puts a whole-number amount off by one, arm2 calls a touching boundary outside, arm3 names only the first
@@ -56,7 +56,7 @@ which check each arm line set must break and no other.
 ## What the lab owes
 
 A patch that adds the scenario to the rig at release point `393251f23` - reading the same trace shape and answering the
-same seven lines, rebasing and naming the new sha256 if these lines have moved - plus its own witness, the three negative
+same seven lines, rebasing and naming the new sha256 if these lines have moved - plus its own witness, the nine negative
 arms in the shape this package uses, and one LEDGER row.
 
 Executable acceptance: the desk runs `bash run.sh`, which recomputes the seven lines from the rects, finds the correct line set green on every check and each arm line set red on its own check alone, and prints a receipt with zero failures; the lab's patch adds the scenario to the rig, prints the same seven lines on the same rects, and lands with its own witness green and one LEDGER row.

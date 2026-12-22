@@ -1,0 +1,15 @@
+# the desk run of bash run.sh in this packet, captured verbatim (the pre-check the auditor asked to see run, not counted)
+$ bash run.sh
+PASS keeps-the-correct-lines-are-green rc=0 pass=8
+PASS reverse-arm1-red-on-its-own-check-only expected=adds-names-the-edge-a-box-leaves got=adds-names-the-edge-a-box-leaves 
+PASS reverse-arm2-red-on-its-own-check-only expected=keeps-a-box-on-the-boundary-is-inside got=keeps-a-box-on-the-boundary-is-inside 
+PASS reverse-arm3-red-on-its-own-check-only expected=adds-names-every-edge-it-leaves got=adds-names-every-edge-it-leaves 
+PASS reverse-arm4-red-on-its-own-check-only expected=keeps-a-fractional-amount-keeps-its-fraction got=keeps-a-fractional-amount-keeps-its-fraction 
+PASS reverse-arm5-red-on-its-own-check-only expected=keeps-a-named-edge-is-one-the-box-leaves got=keeps-a-named-edge-is-one-the-box-leaves 
+PASS reverse-arm6-red-on-its-own-check-only expected=keeps-the-status-matches-the-rects got=keeps-the-status-matches-the-rects 
+PASS reverse-arm7-red-on-its-own-check-only expected=keeps-every-row-appears-once got=keeps-every-row-appears-once 
+PASS reverse-arm8-red-on-its-own-check-only expected=adds-names-the-edge-a-box-leaves got=adds-names-the-edge-a-box-leaves 
+PASS reverse-arm9-red-on-its-own-check-only expected=keeps-a-named-edge-is-one-the-box-leaves got=keeps-a-named-edge-is-one-the-box-leaves 
+PASS keeps-an-empty-transcript-is-red-on-every-check rc=1 red=8 of 8
+RECEIPT implement-overlay-trace-names-fractional-and-two-edge-overflow checks=11 fail=0
+rc=0

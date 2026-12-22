@@ -16,6 +16,12 @@ while IFS="$(printf '\t')" read -r arm expect; do
     if [ "$n" -eq 1 ] && [ "$got" = "$expect " ]; then r=0; else r=1; fi
     chk $r "reverse-$arm-red-on-its-own-check-only" "expected=$expect got=$got"
 done < files/arms.tsv
+python3 files/check.py files/fixture/expected-empty.txt > /tmp/implement-overlay-trace-names-fractional-and-two-edge-overflow.empty 2>&1
+ec=$?
+nred=$(grep -c '^CHECK .* FAIL ' /tmp/implement-overlay-trace-names-fractional-and-two-edge-overflow.empty || true)
+ntot=$(grep -c '^CHECK ' /tmp/implement-overlay-trace-names-fractional-and-two-edge-overflow.empty || true)
+if [ "$ec" -ne 0 ] && [ "$nred" -eq "$ntot" ] && [ "$ntot" -gt 0 ]; then r=0; else r=1; fi
+chk $r "keeps-an-empty-transcript-is-red-on-every-check" "rc=$ec red=$nred of $ntot"
 echo "RECEIPT implement-overlay-trace-names-fractional-and-two-edge-overflow checks=$checks fail=$fails"
 [ "$fails" -eq 0 ] && exit 0
 exit 1
