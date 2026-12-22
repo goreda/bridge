@@ -1,0 +1,4 @@
+path	bytes	sha256	role
+SPEC.md	2306	9b30c648d33239c31c4c41431ba48882e856a88bdeec701c2aab3b19fea729fe	payload
+run.sh	1301	93a6867fba4d296792ea7da87977ff23d93fcfb32664ec6ab8a6d95de55b09bd	payload
+files/check.py	3407	97aaeb6dfbbe0186271714c56db12373b8a5df443f40b527cd686a6f6cf05f55	evidence

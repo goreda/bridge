@@ -1,0 +1,22 @@
+# Rule 177: the fields this card's claim names, and the literal strings files/check.py reads for each.
+F1
+F2
+F3
+F4
+F5
+F6
+F7
+V1
+V2
+verdict
+evidence
+reason
+CLAIM
+settled
+not-settled
+not-applicable
+RECEIPT
+card=review-the-malformed-guards-order
+claims=
+answered=
+failures=
