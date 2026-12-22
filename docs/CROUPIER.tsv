@@ -15340,3 +15340,8 @@ packets/dia-20261222-1400/review-the-observation-surface-publish-sites/files/che
 packets/dia-20261222-1400/review-the-observation-surface-publish-sites/run.sh	bridge@8c276726f410eecf878edd910c907485319d0b00	review-the-observation-surface-publish-sites	2026-12-22T14:04:00+03:00				
 packets/dia-20261222-1400/review-the-one-tree-reference/SPEC.md	bridge@8c276726f410eecf878edd910c907485319d0b00	review-the-one-tree-reference	2026-12-22T14:04:00+03:00				
 packets/dia-20261222-1400/review-the-one-tree-reference/run.sh	bridge@8c276726f410eecf878edd910c907485319d0b00	review-the-one-tree-reference	2026-12-22T14:04:00+03:00				
+packets/dia-20261222-1400/review-the-chapter-publish-commit-proof/MANIFEST.tsv	bridge@da9cc79defdd31dfe48abac75bb426f88d8508d4	review-the-chapter-publish-commit-proof	2026-12-22T14:05:00+03:00				
+packets/dia-20261222-1400/review-the-one-tree-reference/MANIFEST.tsv	bridge@da9cc79defdd31dfe48abac75bb426f88d8508d4	review-the-one-tree-reference	2026-12-22T14:05:30+03:00				
+packets/dia-20261222-1400/review-the-one-tree-reference/files/check.py	bridge@da9cc79defdd31dfe48abac75bb426f88d8508d4	review-the-one-tree-reference	2026-12-22T14:05:30+03:00				
+packets/dia-20261222-1400/review-the-witness-scope-lines/SPEC.md	bridge@da9cc79defdd31dfe48abac75bb426f88d8508d4	review-the-witness-scope-lines	2026-12-22T14:05:30+03:00				
+packets/dia-20261222-1400/review-the-witness-scope-lines/run.sh	bridge@da9cc79defdd31dfe48abac75bb426f88d8508d4	review-the-witness-scope-lines	2026-12-22T14:05:30+03:00				
