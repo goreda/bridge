@@ -1,0 +1,9 @@
+# implement-integrity-kind-is-bound-to-the-route: the desk's synthetic capture of one preparation seam.
+# One BIND line says which label each of the two routes produces. One CALL line is one call: the route the source took,
+# the label the helper reported, what the seam answered, and, when it refused, the label it saw.
+BIND routeA=labelA routeB=labelB
+EVIDENCE rows=4
+CALL idx=1 route=routeA integrity=labelA verdict=accepted saw=-
+CALL idx=2 route=routeB integrity=labelB verdict=accepted saw=-
+CALL idx=3 route=routeA integrity=labelB verdict=refused saw=labelB
+CALL idx=4 route=routeB integrity=labelA verdict=refused saw=labelA

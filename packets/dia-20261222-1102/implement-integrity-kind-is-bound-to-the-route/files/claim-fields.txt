@@ -1,0 +1,9 @@
+# Rule 177: the fields this card's claim names, and the literal strings files/check.py reads for each.
+route
+integrity
+verdict
+saw
+BIND
+EVIDENCE
+accepted
+refused
