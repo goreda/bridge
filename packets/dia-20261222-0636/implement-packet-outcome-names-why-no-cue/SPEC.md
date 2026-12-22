@@ -7,11 +7,11 @@ Base: gorav 3d3be705
 The base file: `Sources/GorAVSubtitles/EmbeddedCueSession.swift`, 118 lines, 6,245 bytes, blob `5f35410b`, sha256
 `6d314aaf3daaef67aced52b4c789f143a6095e8081a60ce45f9bbc38b5b533ae`.
 
-This packet carries no diff and no product source. No file here is a patch against the product file, and no line of the
-base file is copied into it: the desk measured the overlap at 0 of the base's 96 non-empty lines, and the same measurement
-against the product file is what the public-side gate repeats for every cut. The base bytes, the desk's own patch, the
-nine negative arms and the witness travel in a separate bundle on the private channel; the in2 channel may carry that
-bundle, the 1ns channel receives no product source from this desk.
+This packet carries no diff and no source from the tree this card is cut against. No file here is a patch against the base
+file, and no line of it is copied into this packet: the desk measured the overlap at 0 of the base's 96 non-empty lines,
+and the same measurement against that file is what the public-side gate repeats for every cut. The base bytes, the desk's
+own patch, the nine negative arms and the witness travel in a separate bundle on the private channel; the in2 channel may
+carry that bundle, the 1ns channel receives no file from that tree out of this desk.
 
 The ask: `packet(streamIndex:payload:pts:duration:)` answers `[]` for two different facts - no stream with that index is
 registered, and a stream that is registered but not selected - and the only trace of which one happened is a counter a
@@ -39,7 +39,7 @@ selected slot, with the stream's own `trackContentID`. A refusal does not consum
 
 ## The capture the acceptance measures
 
-The packet carries a synthetic capture of one small protocol, written by the desk, containing no product source:
+The packet carries a synthetic capture of one small protocol, written by the desk, containing no file from that tree:
 `files/fixtures/correct.txt` is a correct run. Each `CALL` line is one call: the index asked, whether that stream is
 registered and selected, the outcome the named read answered with its reason, what the shipped read answered, and which
 counters moved. A `SEQ` line says how many sequence indices the stream consumed. `files/check.py` reads the contract from

@@ -8,12 +8,12 @@ The target is the file at these bytes: `Sources/GorAVSubtitles/SubtitleTypograph
 `937c3bcebf997ff3c3300bfcb14fe90b54af3c8f25f8ecaa8e734728f2eb1c2b`. That digest is the identity this card is held to: the
 bridge cannot verify a gorav commit, so the card does not ask it to - the private bundle carries these exact bytes and
 `git apply --check` runs on them. The packet is auditable on its own: `bash run.sh` reads the SPEC, the four
-captures and the checker, and needs neither the private bundle nor the product tree.
+captures and the checker, and needs neither the private bundle nor the tree this card is cut against.
 
-This packet carries no diff and no product source. No file here is a patch against the product file, and no
-line of the base file is copied into it. The base bytes, the desk's own patch, the four negative arms and the
+This packet carries no diff and no source from the tree this card is cut against. No file here is a patch against the
+base file, and no line of it is copied into this packet. The base bytes, the desk's own patch, the four negative arms and the
 witness travel in one separate bundle on the private channel; the in2 channel may carry that bundle, and the
-1ns channel receives no product source from this desk.
+1ns channel receives no file from that tree out of this desk.
 
 The ask, from the pool row `cand-1ns-345` (`SubtitleTypography.swift:23`, `nil-for-failure`, 19 consumers):
 `adjustedScale(current:delta:reset:)` answers `Double?`, so four different facts arrive as one `nil` - a non-finite
@@ -48,7 +48,7 @@ An accepted scale stays the shipped number for the same inputs. A refusal does n
 
 ## The capture the acceptance measures
 
-The packet carries a synthetic capture of one small protocol, written by the desk, containing no product source:
+The packet carries a synthetic capture of one small protocol, written by the desk, containing no file from that tree:
 `files/fixtures/correct.txt` is a correct run. A `LIMITS` line carries the configured operands the run was held to -
 `minScale`, `maxScale` and `defaultScale`. Each `CALL` line is one call and carries the operands it saw - `current`,
 `delta`, `reset` - beside the target the run recorded, the outcome the named read answered with its reason, and what the

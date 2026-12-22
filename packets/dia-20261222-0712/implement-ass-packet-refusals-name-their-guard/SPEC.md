@@ -7,10 +7,10 @@ Base: gorav 3d3be705
 The base file: `Sources/GorAVSubtitles/EmbeddedCuePacket.swift`, 184 lines, 9,893 bytes, blob `n/a`, sha256
 `f646672fbbd79200925e1a8a0397f5c4226f8aa0a42c4a6b6304d3505354a566`.
 
-This packet carries no diff and no product source. No file here is a patch against the product file, and no
-line of the base file is copied into it. The base bytes, the desk's own patch, the five negative arms and the
+This packet carries no diff and no source from the tree this card is cut against. No file here is a patch against the
+base file, and no line of it is copied into this packet. The base bytes, the desk's own patch, the five negative arms and the
 witness travel in one separate bundle on the private channel; the in2 channel may carry that bundle, and the
-1ns channel receives no product source from this desk.
+1ns channel receives no file from that tree out of this desk.
 
 The ask, re-cut at the croupier's measurement: the earlier card was cut against `1351be55`, where this file was 161
 lines. At `3d3be705` it is 184 lines, because `964df4ee` ("cues() delegates to cuesChecked, five named refusals")
@@ -26,8 +26,8 @@ before the packet path is reached, the decode entry's UTF-8 guard.
 
 This card holds that a payload without a usable Format line is not refused: the header check at `:105` does not answer
 `nil` for it, the decoder adds the default Format and parses it, so such a payload comes back parsed. The card states that
-instead of expecting a refusal that never fires. Whether the substituted Format is named is a separate question about the
-product, not this card's change, and it travels on the private channel rather than here.
+instead of expecting a refusal that never fires. Whether the substituted Format is named is a separate question, not this
+card's change, and it travels on the private channel rather than here.
 
 ## What the change must do
 
@@ -54,7 +54,7 @@ here changes cue times, the slot, the identity or which payload decodes.
 
 ## The capture the acceptance measures
 
-The packet carries a synthetic capture of one small protocol, written by the desk, containing no product source:
+The packet carries a synthetic capture of one small protocol, written by the desk, containing no file from that tree:
 `files/fixtures/correct.txt` is a correct run. Each `CALL` line is one call: the rules the payload breaks, the guard that
 answered, the outcome the named read answered with its case, what the shipped read answered, and what the decode entry
 reported. One row is the payload with no usable Format line: it is parsed with the default Format and its decode entry
