@@ -15334,3 +15334,9 @@ packets/dia-20261222-1400/review-the-chapter-publish-commit-proof/SPEC.md	bridge
 packets/dia-20261222-1400/review-the-chapter-publish-commit-proof/files/check.py	bridge@90bbf03cd86e5ad304c38cad61f4dfd41d442e68	review-the-chapter-publish-commit-proof	2026-12-22T14:00:00+03:00				
 packets/dia-20261222-1400/review-the-chapter-publish-commit-proof/run.sh	bridge@90bbf03cd86e5ad304c38cad61f4dfd41d442e68	review-the-chapter-publish-commit-proof	2026-12-22T14:00:00+03:00				
 packets/dia-20261222-1400/review-the-malformed-guards-order/MANIFEST.tsv	bridge@90bbf03cd86e5ad304c38cad61f4dfd41d442e68	review-the-malformed-guards-order	2026-12-22T14:00:00+03:00				
+packets/dia-20261222-1400/review-the-observation-surface-publish-sites/MANIFEST.tsv	bridge@8c276726f410eecf878edd910c907485319d0b00	review-the-observation-surface-publish-sites	2026-12-22T14:04:00+03:00				
+packets/dia-20261222-1400/review-the-observation-surface-publish-sites/SPEC.md	bridge@8c276726f410eecf878edd910c907485319d0b00	review-the-observation-surface-publish-sites	2026-12-22T14:04:00+03:00				
+packets/dia-20261222-1400/review-the-observation-surface-publish-sites/files/check.py	bridge@8c276726f410eecf878edd910c907485319d0b00	review-the-observation-surface-publish-sites	2026-12-22T14:04:00+03:00				
+packets/dia-20261222-1400/review-the-observation-surface-publish-sites/run.sh	bridge@8c276726f410eecf878edd910c907485319d0b00	review-the-observation-surface-publish-sites	2026-12-22T14:04:00+03:00				
+packets/dia-20261222-1400/review-the-one-tree-reference/SPEC.md	bridge@8c276726f410eecf878edd910c907485319d0b00	review-the-one-tree-reference	2026-12-22T14:04:00+03:00				
+packets/dia-20261222-1400/review-the-one-tree-reference/run.sh	bridge@8c276726f410eecf878edd910c907485319d0b00	review-the-one-tree-reference	2026-12-22T14:04:00+03:00				

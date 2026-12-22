@@ -342,3 +342,5 @@ implement-the-admission-table-refuses-malformed-facts	in2	packets/dia-20261222-1
 review-the-malformed-fact-precheck	in2	packets/dia-20261222-1256/review-the-malformed-fact-precheck	2026-12-22T12:56:00+0300	c5e0d9ecc910da427ab3e51ee7e6f098922baa651d831a68f9d31bf5639e7868		
 review-the-malformed-guards-order	1ns	packets/dia-20261222-1400/review-the-malformed-guards-order	2026-12-22T14:00:00+0300	a64d94c829ed6da7d7be6fd09866d45813ac3f61e148f4cc974bb39a3db497a3		
 review-the-chapter-publish-commit-proof	1ns	packets/dia-20261222-1400/review-the-chapter-publish-commit-proof	2026-12-22T14:00:00+0300			
+review-the-observation-surface-publish-sites	1ns	packets/dia-20261222-1400/review-the-observation-surface-publish-sites	2026-12-22T14:00:00+0300	1e5d01ae7d7ab87ec23e578f5dbab7596f1c423d83baba30be6e59119cd8bebf		
+review-the-one-tree-reference	1ns	packets/dia-20261222-1400/review-the-one-tree-reference	2026-12-22T14:00:00+0300			
