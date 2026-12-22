@@ -270,6 +270,35 @@ def same_claim_without_retired(f, t, base):
     return line_key(f, old) in base
 
 
+def same_claim_with_appended_columns(f, t, base):
+    """True when a DISPATCH line differs from its origin/main row only by cells appended after the claim.
+
+    2026-12-22: five columns (`return_kind`, `integrator`, `target_tree`, `landing_commit`, `verified_at`) were
+    appended to docs/DISPATCH.tsv, so every row's text moved. This gate keys a receipt on its own text, so it read
+    the whole ledger as new claims and refused 395 pre-gate rows for a digest they never had - the same shape as the
+    retired `landed_at` cell above, one column over. A row whose seven claim columns are unchanged and which only
+    gained trailing cells is the same claim: the appended cells carry no outcome (docs/feed/DISPATCH-COLUMNS.md says
+    so and the row's status and verdict_source are what a claim lives in), so they cannot turn a row that was not a
+    receipt into one. As with the retired cell, the older text still has to be in the baseline - a row cannot be
+    reworded and keep the pass.
+    """
+    if f != 'docs/DISPATCH.tsv':
+        return False
+    c = t.split('\t')
+    if len(c) < 8:
+        return False
+    old = origin_dispatch().get((c[0].strip(), c[3].strip()))
+    if not old:
+        return False
+    o = old.split('\t')
+    if len(o) < 7:
+        return False
+    oo = o[:5] + o[6:] if len(o) >= 8 else o
+    if oo != c[:7]:
+        return False
+    return line_key(f, old) in base
+
+
 def baseline():
     f = ROOT / BASELINE
     if not f.is_file():
@@ -314,7 +343,8 @@ def main(argv):
         if mode == 'tree' and line_key(f, t) in base:
             baselined += 1
             continue
-        if mode == 'changed' and same_claim_without_retired(f, t, base):
+        if mode == 'changed' and (same_claim_without_retired(f, t, base)
+                                      or same_claim_with_appended_columns(f, t, base)):
             baselined += 1
             continue
         problems, has_packet = check_line(f, t)

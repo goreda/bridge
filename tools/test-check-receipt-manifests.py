@@ -75,5 +75,21 @@ problems, _ = G.check_line('RETURNS-1NS.md', row('MANIFEST sha256=%s' % wrong))
 check("a manifest claim on a wrong digest is refused", any('name no MANIFEST.tsv' in p for p in problems),
       str(problems))
 
+# 7. the appended-columns grandfather: a row whose claim cells are unchanged and which only gained
+#    trailing cells is the same claim, and it can still fail (2026-12-22, five columns added to DISPATCH)
+origin_row = '\t'.join(['a-card', 'in2', '2026-12-22T10:00:00+03:00', 'abc123', '', 'placed 10:00', '-'])
+appended = origin_row + '\t' + '\t'.join(['implement', '', '', '', ''])
+claim_changed = '\t'.join(['a-card', 'in2', '2026-12-22T10:00:00+03:00', 'abc123', '', 'placed 11:00', '-']) + \
+    '\t' + '\t'.join(['implement', '', '', '', ''])
+G._ORIGIN = {('a-card', 'abc123'): origin_row}
+base = {G.line_key('docs/DISPATCH.tsv', origin_row)}
+check("appended cells only is the same claim", G.same_claim_with_appended_columns('docs/DISPATCH.tsv', appended, base))
+check("a changed claim cell is not the same claim",
+      not G.same_claim_with_appended_columns('docs/DISPATCH.tsv', claim_changed, base))
+check("a claim whose origin row is not in the baseline is refused",
+      not G.same_claim_with_appended_columns('docs/DISPATCH.tsv', appended, set()))
+check("another surface gets no grandfather", not G.same_claim_with_appended_columns('RETURNS-1NS.md', appended, base))
+G._ORIGIN = None
+
 print("RECEIPT_MANIFEST_TEST %s fails=%d" % ("OK" if fails == 0 else "RED", fails))
 sys.exit(1 if fails else 0)
