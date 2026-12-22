@@ -46,10 +46,10 @@ construction boundary at all. A smaller honest count beats a larger one that can
 
 ## What the test links against
 
-The package, the module under test, its one dependency, the test target and the shipping build configuration are listed in
-`files/dependencies.txt`, with the package lines that declare each of them. They are not repeated here because this packet is
-neutral on its public path by construction; the file is part of the packet, and a card whose dependencies are not pointable at
-is not startable.
+The module under test, the dependency the test target links, the test target's name and kind, the build and run commands and
+the shipping configuration are listed in `files/dependencies.txt`. The package declaration lines that prove each target exists
+are in the private annex, because this packet is neutral on its public path; the file is part of the packet, and a card whose
+dependencies are not pointable at is not startable.
 
 ## Out of scope
 

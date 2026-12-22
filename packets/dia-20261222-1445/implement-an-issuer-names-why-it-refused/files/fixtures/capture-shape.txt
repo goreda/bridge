@@ -1,10 +1,10 @@
-# the shape of a capture: the count the card asks for, every check passed, the claim, placeholder names.
+# exactly the record the witness prints on a green path: header, claim, one CHECK line per assertion.
 EVIDENCE n=7
 CLAIM existing-api=unchanged additions=issueOutcome,IssueRefusal
-CHECK name=check-01 result=PASS
-CHECK name=check-02 result=PASS
-CHECK name=check-03 result=PASS
-CHECK name=check-04 result=PASS
-CHECK name=check-05 result=PASS
-CHECK name=check-06 result=PASS
-CHECK name=check-07 result=PASS
+CHECK name=issues-via-issue result=PASS
+CHECK name=issues-via-outcome result=PASS
+CHECK name=identities-distinct result=PASS
+CHECK name=identities-monotonic result=PASS
+CHECK name=entry-points-one-sequence result=PASS
+CHECK name=refusals-distinct result=PASS
+CHECK name=refusal-is-error result=PASS
