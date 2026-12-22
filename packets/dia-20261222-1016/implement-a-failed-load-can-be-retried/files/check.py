@@ -61,6 +61,15 @@ check('keeps-a-failed-load-is-not-readiness',
       % ('; '.join(bad) or 'every failed load answered failed and ready=no'))
 
 bad = []
+for c in kinds['fail']:
+    if field(c, 'caller') != 'fallback' or field(c, 'named') != 'yes':
+        bad.append('%s caller=%s named=%s' % (field(c, 'idx'), field(c, 'caller'), field(c, 'named')))
+check('keeps-a-failed-call-is-a-named-fallback',
+      ev and not bad,
+      'a call whose load failed is answered with the library it already had, and the failure is named: %s'
+      % ('; '.join(bad) or 'every failed call was a named fallback'))
+
+bad = []
 for i, c in enumerate(calls):
     if i and field(calls[i - 1], 'fetch') == 'fail':
         if field(c, 'second') != 'fresh' or field(c, 'memoBefore') != 'empty':

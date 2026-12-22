@@ -11,3 +11,7 @@ shared
 loaded
 failed
 pending
+caller
+named
+fallback
+loaded

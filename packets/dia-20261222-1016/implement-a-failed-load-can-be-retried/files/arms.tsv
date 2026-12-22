@@ -6,3 +6,4 @@ arm5	keeps-a-load-that-answers-carries-the-library
 arm6	keeps-every-attempt-is-named-once
 arm7	keeps-the-capture-carries-its-own-evidence
 arm8	all
+arm9	keeps-a-failed-call-is-a-named-fallback

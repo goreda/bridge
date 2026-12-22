@@ -8,7 +8,7 @@ the same one the arm's fixture carries: one field on one CALL line, and arm8 emp
 """
 import sys
 
-ORDER = ['idx', 'phase', 'fetch', 'attempt', 'memoBefore', 'memoAfter', 'ready', 'outcome', 'second']
+ORDER = ['idx', 'phase', 'fetch', 'attempt', 'memoBefore', 'memoAfter', 'ready', 'outcome', 'second', 'caller', 'named']
 EDITS = {
     'arm1': (1, {'memoAfter': 'set'}),
     'arm2': (1, {'ready': 'yes'}),
@@ -16,6 +16,7 @@ EDITS = {
     'arm4': (4, {'second': 'fresh'}),
     'arm5': (2, {'outcome': 'failed'}),
     'arm6': (2, {'attempt': 'a1'}),
+    'arm9': (1, {'caller': 'loaded'}),
 }
 
 
