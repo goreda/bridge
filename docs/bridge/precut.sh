@@ -95,6 +95,8 @@ if [ -n "$PKT_DIRS" ]; then
 else
   echo "CELL_COPY_NO_CUT_PENDING no pending packet, so no cell to read"
 fi
+echo "== a returned row names its commit, or says returned-unlanded (main, 2026-12-23 01:10)"
+python3 tools/check-returned-landing.py || fail=1
 echo "== a receipt names the image it measured (acceptance side, 2026-12-21 14:23)"
 # A receipt belongs to a byte image, not to a card name. 1355 interval-walk was re-cut inside the hour after its
 # acceptance, and that acceptance only holds against the new bytes; unreadable-status was re-cut too but its bytes

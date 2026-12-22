@@ -189,9 +189,19 @@ def unrepairable_close(line):
     if not m:
         return None
     sha = m.group(1)
-    if git('cat-file', '-e', sha + '^{commit}') is not None:
-        return ('says no image exists, but commit %s is in this repository - name the MANIFEST digest it carries'
-                % sha[:9])
+    if git('cat-file', '-e', sha + '^{commit}') is None:
+        return []
+    # The commit is here. The escape holds only when it carries no packet for this card: a commit that does carry one
+    # has an image to name, and a row that says otherwise is claiming an absence that is not there.
+    card = re.search(r"no measured-image manifest digest exists in this repository: the packet commit \S+ (\S+)",
+                     line)
+    name = card.group(1) if card else ''
+    carried = [x for x in (git('ls-tree', '-r', '--name-only', sha) or '').split('\n')
+               if name and x.endswith('/%s/MANIFEST.tsv' % name)]
+    if carried:
+        return ['says no image exists, but commit %s carries %s - name its MANIFEST digest'
+                % (sha[:9], carried[0])]
+    return []
     return []
 
 
