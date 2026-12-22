@@ -365,3 +365,6 @@ report-the-publish-site-test-counts-one	1ns	packets/dia-20261222-1500/report-the
 report-the-witness-scope-test-blind-to-scope	1ns	packets/dia-20261222-1500/report-the-witness-scope-test-blind-to-scope	2026-12-22T15:05:00+0300	dd5aa66c4f018df8f88f2e3cc7f7143d68cc39d7bff02b03773e0286b1e3952a		
 report-the-one-tree-test-subset-only	1ns	packets/dia-20261222-1500/report-the-one-tree-test-subset-only	2026-12-22T15:05:00+0300	6e07aff3105fc9e749cd253f24eedd13249171b119fc6a8563dab412a8b2ada6		
 implement-a-refused-selection-names-why	1ns	packets/dia-20261222-1533/implement-a-refused-selection-names-why	2026-12-22T15:33:00+0300	f769d558f3aabf67235645817c413d462ccf4efe067a758e8ab703e0cc141a99		
+implement-a-backend-refusal-keeps-its-code	in2	packets/dia-20261222-1600/implement-a-backend-refusal-keeps-its-code	2026-12-22T16:00:00+0300	ed5d02d56f792497358a89a7839c771cdc82409a6d47d0e009f0d984cf250630		
+implement-a-fontsize-refusal-names-its-cause	1ns	packets/dia-20261222-1800/implement-a-fontsize-refusal-names-its-cause	2026-12-22T18:00:00+0300	04380a20516129aee0267655b2bcf1038cd0841721ff06fb756224cfdfafd051		
+implement-a-missing-transfer-is-not-an-out-of-route-value	in2	packets/dia-20261222-1805/implement-a-missing-transfer-is-not-an-out-of-route-value	2026-12-22T18:05:00+0300	96672c8374b4ea2044546c686486119a81d205a5ca7d26b41e975c21c0774247		
