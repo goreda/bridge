@@ -14,9 +14,11 @@ RECEIPT-ENV command $ bash run.sh
 RECEIPT-ENV env python 3.10.12
 RECEIPT-ENV env git 2.34.1
 RECEIPT-ENV env worktree clean
-RECEIPT-ENV input SPEC.md e0965c8b19624c1bf2576d207487d6402311608d297a747a2c76e1e9cdd28bc7
+RECEIPT-ENV input files/check.py 5dc9f31d19ce283baf05ef1f9dedd5303360581787291eec951a3830ae4ebc39
 RECEIPT-ENV input files/arms.tsv 17057114e064da5c81d5aa176431e06d1f2b3bfda225fee3464ee2a37e4c9f5c
-RECEIPT-ENV input files/check.py f1a42b127fd04d5074c71ee1fcdc1fb0133c1640c2934b668b60f0a2c901bede
+RECEIPT-ENV input SPEC.md e0965c8b19624c1bf2576d207487d6402311608d297a747a2c76e1e9cdd28bc7
+RECEIPT-ENV input files/fixture/rects.tsv 08f162a17f8614893fb9683d10d6c95c256f4ac6e17e7f8c6d002ae734cc805f
+RECEIPT-ENV input files/fixture/expected.txt d0cf04301de0722419bddfef248f7d6743704b8d2bc837103e891488f2ca2dd7
 RECEIPT-ENV input files/fixture/expected-arm1.txt 8d6e11599ad95bb0022e6d792f40d2a51bf39941e065cbd0145c0505b1471053
 RECEIPT-ENV input files/fixture/expected-arm2.txt 30ad76b50d6024cac66db0b47eb5cf43d7dc1b434140a355a853c2d42441eb38
 RECEIPT-ENV input files/fixture/expected-arm3.txt 029331aca3d2c134ca61966c1d3ee047fe5451b02b94498060e7ebcce6b4f27b
@@ -27,7 +29,6 @@ RECEIPT-ENV input files/fixture/expected-arm7.txt 45c61e062962584b6b0050c1e62e7b
 RECEIPT-ENV input files/fixture/expected-arm8.txt bd81ba816191836e7e4ddb8ac84201354f90c254fc2170ed424eb5b2a10789ac
 RECEIPT-ENV input files/fixture/expected-arm9.txt a27221410f92cc119176d971947f93f730bdb449fe5a3d95874f055732329d92
 RECEIPT-ENV input files/fixture/expected-empty.txt e2e038bf851e68bd2268b3e1e688e2fb521edc9ef79e1112e4e73d1ade406f6e
-RECEIPT-ENV input files/fixture/expected.txt d0cf04301de0722419bddfef248f7d6743704b8d2bc837103e891488f2ca2dd7
 RECEIPT-ENV evidence: rig-transcript, a separate artifact, not in this packet, carrying the tested pin, the MANIFEST, the archive sha256, the input sha256s, the command, the environment, the full output and the rc
 RECEIPT implement-overlay-trace-names-fractional-and-two-edge-overflow checks=11 fail=0
 rc=0

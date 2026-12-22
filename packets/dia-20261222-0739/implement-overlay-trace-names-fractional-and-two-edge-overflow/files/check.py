@@ -4,13 +4,37 @@ import pathlib
 import sys
 
 here = pathlib.Path(__file__).resolve().parent
-spec = (here.parent / 'SPEC.md').read_text(encoding='utf-8')
+packet = here.parent
+
+# Every file this checker reads before the capture, in the order it reads them. The receipt's input list is printed
+# from this declaration (`--inputs`), not typed into the wrapper, so a file added to the checker cannot go missing
+# from the receipt (main, 2026-12-22 08:21: the list had no rects.tsv).
+INPUTS = ['SPEC.md', 'files/fixture/rects.tsv']
+
+
+def capture_path(argv):
+    rest = [a for a in argv[1:] if a != '--inputs']
+    return pathlib.Path(rest[0]) if rest else here / 'fixture' / 'expected.txt'
+
+
+def packet_relative(path):
+    try:
+        return str(pathlib.Path(path).resolve().relative_to(packet))
+    except ValueError:
+        return str(path)
+
+
+if '--inputs' in sys.argv[1:]:
+    print('\n'.join(INPUTS + [packet_relative(capture_path(sys.argv))]))
+    raise SystemExit(0)
+
+spec = (packet / INPUTS[0]).read_text(encoding='utf-8')
 fixture = []
-for line in (here / 'fixture' / 'rects.tsv').read_text(encoding='utf-8').splitlines()[1:]:
+for line in (packet / INPUTS[1]).read_text(encoding='utf-8').splitlines()[1:]:
     c = line.split('\t')
     if len(c) >= 9:
         fixture.append(c)
-cap = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else here / 'fixture' / 'expected.txt'
+cap = capture_path(sys.argv)
 answer = {}
 order = []
 for line in cap.read_text(encoding='utf-8').splitlines():

@@ -37,7 +37,20 @@ echo "RECEIPT-ENV env git ${gitver:-absent}"
 dirty=clean
 if [ -n "$(git -C . status --porcelain -- . ':(exclude)files/receipt.txt' ':(exclude)MANIFEST.tsv' 2>/dev/null | head -1)" ]; then dirty=dirty; fi
 echo "RECEIPT-ENV env worktree ${dirty}"
-for f in SPEC.md files/arms.tsv files/check.py files/fixture/*.txt; do
+# The input list is read out of the checker, not typed here: `check.py --inputs <capture>` prints every file the
+# checker reads for that capture, in its read order, and this lists them in the order this wrapper reads them. A file
+# the checker gains therefore cannot go missing from the receipt (main, 2026-12-22 08:21: rects.tsv was missing).
+inputs=$( {
+    echo files/check.py
+    echo files/arms.tsv
+    python3 files/check.py --inputs files/fixture/expected.txt
+    while IFS="$(printf '\t')" read -r arm _rest; do
+        case "$arm" in ''|'#'*|arm) continue ;; esac
+        python3 files/check.py --inputs "files/fixture/expected-$arm.txt"
+    done < files/arms.tsv
+    python3 files/check.py --inputs files/fixture/expected-empty.txt
+} | awk 'NF && !seen[$0]++' )
+for f in $inputs; do
     [ -f "$f" ] || continue
     echo "RECEIPT-ENV input $f $(sha "$f")"
 done
