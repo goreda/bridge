@@ -8,7 +8,7 @@ names the row it wanted: an arm that silently did nothing would report a green i
 import pathlib
 import sys
 
-USAGE = 'usage: mutate.py <arm> <capture>  (arm = arm1..arm6, arm4 empties the capture)'
+USAGE = 'usage: mutate.py <arm> <capture>  (arm = arm1..arm7, arm4 empties the capture)'
 CLAMP = 'ARITHMETIC target = max(minScale, min(maxScale, target))'
 
 
@@ -91,6 +91,13 @@ def main(argv):
         lines[i] = join(head, put(kvs, current='%g' % (over - 1.0), delta='1', reset='0',
                                   target='%g' % over, reason='aboveMaximum(%g)' % over,
                                   outcome='scale(%g)' % over, shipped='nil'))
+    elif arm == 'arm7':                    # the legacy read answers the target, the read this card names does not
+        i, head, kvs = need('accepted', is_accepted)
+        try:
+            off = float(get(kvs, 'target')) + 0.5
+        except (TypeError, ValueError):
+            unsatisfiable('the accepted row carries no numeric target=%r' % get(kvs, 'target'))
+        lines[i] = join(head, put(kvs, outcome='scale(%g)' % off))
     else:
         print(USAGE, file=sys.stderr)
         return 2

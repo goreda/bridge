@@ -5,3 +5,4 @@ arm3	keeps-the-accepted-target-is-the-same-arithmetic
 arm4	all
 arm5	keeps-every-target-is-the-operands-arithmetic
 arm6	keeps-the-answer-follows-the-operands
+arm7	keeps-the-named-read-answers-the-recomputed-value

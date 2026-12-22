@@ -1,9 +1,9 @@
 # Rule 177: the fields this card's claim names, and the literal strings files/check.py reads for each.
 unknownStream(
 unselectedStream(
-packetsUnselected+1
-packetsSelected+1
-cuesAppeared+
+packetsUnselected
+packetsSelected
+cuesAppeared
 stream
 track
 consumed

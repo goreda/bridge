@@ -1,7 +1,7 @@
 # implement-scale-refusal-names-which-bound
 
 What this image is: the ask and the acceptance for one behaviour in the subtitle scale surface, cut against gorav
-`4b651d8d`. The packet carries no diff: the base material, the desk's patch, the six arms and the witness are one separate
+`4b651d8d`. The packet carries no diff: the base material, the desk's patch, the seven arms and the witness are one separate
 bundle on the private channel. What is here is the ask, the arms in words, and a
 synthetic capture the acceptance measures. NOT_RUN here: nothing from the tree this card is cut against was run. Evidence for this card is a run held privately; see the separate evidence artifact, not in this packet.
 
@@ -9,14 +9,14 @@ Run it with `bash run.sh`; it needs nothing outside this directory, so the packe
 `bash run.sh <capture>` to measure another capture instead: the capture is a file, or a directory holding one `scale`
 capture, and the receipt names the file and its sha256. Each arm is then that same capture with one field edited by
 `files/mutate.py`. The packet is auditable on its own:
-the SPEC names the base bytes by digest, the seven lines the card states are in `files/fixtures/`, and the checker
+the SPEC names the base bytes by digest, the eight lines the card states are in `files/fixtures/`, and the checker
 recomputes them without the private bundle.
 
 | file | what it is |
 | --- | --- |
 | `SPEC.md` | the base identity, the change, the acceptance and the sentence |
 | `files/fixtures/correct.txt` | the correct synthetic capture |
-| `files/fixtures/arm1.txt` `arm2.txt` `arm3.txt` `arm5.txt` `arm6.txt` | the five field arms as captures |
+| `files/fixtures/arm1.txt` `arm2.txt` `arm3.txt` `arm5.txt` `arm6.txt` `arm7.txt` | the six field arms as captures |
 | `files/fixtures/arm4.txt` | the emptied capture: every check has to be red on its own |
 | `files/arms.tsv` | arm to the one check it must break |
 | `files/check.py` | the contract checks over a capture |

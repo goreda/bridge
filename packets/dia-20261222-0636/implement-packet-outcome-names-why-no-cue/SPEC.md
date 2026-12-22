@@ -8,7 +8,7 @@ Base bytes: sha256 `6d314aaf3daaef67aced52b4c789f143a6095e8081a60ce45f9bbc38b5b5
 commit, so the card does not ask it to - the private bundle carries these exact bytes and `git apply --check` runs on them.
 
 This packet carries no diff and no source from the tree this card is cut against. No file here is a patch against the base
-file, and no line of it is copied into this packet. The base material, the desk's own patch, the nine negative arms and
+file, and no line of it is copied into this packet. The base material, the desk's own patch, the twelve negative arms and
 the witness travel in a separate bundle on the private channel; the in2 channel may carry that bundle, the 1ns channel
 receives no file from that tree out of this desk.
 
@@ -38,7 +38,12 @@ selected slot, with the stream's own `trackContentID`. A refusal does not consum
 ## The capture the acceptance measures
 
 The packet carries a synthetic capture of one small protocol, written by the desk, containing no file from that tree:
-`files/fixtures/correct.txt` is a correct run. Each `CALL` line is one call: the index asked, whether that stream is
+`files/fixtures/correct.txt` is a correct run. A `STREAM` line declares the identity one registered stream's cues carry
+(protocol `/3`): a served call's track is held to the declaration for the stream it resolved to, and this card's own
+synthetic capture is held to the mapping the card declares - `sub-0` carries `1` and `sub-1` carries `2` - so an identity
+that agrees with itself but not with the card is red as well. A `/2` capture carries no `STREAM` line, and this rule is
+then red on it: `capture-cue-session-48c31ab4` is a `/2` capture, so that one rule is red there until a `/3` capture is
+taken. Each `CALL` line is one call: the index asked, whether that stream is
 registered and selected, the outcome the named read answered with its reason, what the shipped read answered, and which
 counters moved. A `SEQ` line says how many sequence indices the stream consumed. `files/check.py` reads the contract from
 those lines.
@@ -59,7 +64,7 @@ and that a stream that became unselected resolves to its own id.
 ## What the lab owes
 
 A patch against those base bytes - rebasing and naming the new sha256 if the bytes have moved - that carries the change, an
-in-module witness the lab writes and runs itself, and the nine negative arms in the shape this package uses, plus one
+in-module witness the lab writes and runs itself, and the twelve negative arms in the shape this package uses, plus one
 LEDGER row. The witness is the lab's evidence that the refusal state, the counters, the track identity and the consumed
 index are what the capture says: it prints `WITNESS CLEAN 5`, one line per fact, and the desk does not accept a capture
 without it.

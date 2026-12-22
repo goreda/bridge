@@ -6,11 +6,11 @@ Base: gorav 4b651d8d
 
 Base bytes: sha256 `937c3bcebf997ff3c3300bfcb14fe90b54af3c8f25f8ecaa8e734728f2eb1c2b`. That digest is the identity this card is held to: the
 bridge cannot verify a gorav commit, so the card does not ask it to - the private bundle carries these exact bytes and
-`git apply --check` runs on them. The packet is auditable on its own: `bash run.sh` reads the SPEC, the six
+`git apply --check` runs on them. The packet is auditable on its own: `bash run.sh` reads the SPEC, the eight
 captures and the checker, and needs neither the private bundle nor the tree this card is cut against.
 
 This packet carries no diff and no source from the tree this card is cut against. No file here is a patch against the
-base file, and no line of it is copied into this packet. The base material, the desk's own patch, the six negative arms and the
+base file, and no line of it is copied into this packet. The base material, the desk's own patch, the seven negative arms and the
 witness travel in one separate bundle on the private channel; the in2 channel may carry that bundle, and the
 1ns channel receives no file from that tree out of this desk.
 
@@ -66,6 +66,6 @@ whole checker red, and an empty or partial capture leaves the arms red as well.
 A patch against the base bytes at `4b651d8d` that adds `ScaleRefusal` and `ScaleOutcome`, adds `adjustedScaleOutcome`,
 routes `adjustedScale` through it without changing its signature or its answers, and corrects the doc comment -
 rebasing and naming the new sha256 if the base bytes have moved - plus a witness target the
-lab builds and runs on its own toolchain, the six negative arms in the shape this package uses, and one LEDGER row.
+lab builds and runs on its own toolchain, the seven negative arms in the shape this package uses, and one LEDGER row.
 
 Executable acceptance: the desk runs `bash run.sh`, which reads the synthetic capture or the capture it is given as its first argument, finds that capture green on every check and each arm red on its own check alone, and prints a receipt with zero failures; the lab's patch lands on the base bytes the card names with its in-module witness green and one LEDGER row.

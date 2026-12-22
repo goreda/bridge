@@ -143,6 +143,23 @@ check('keeps-the-shipped-read-answers-the-recomputed-value',
       'adjustedScale answers the recomputed target when it accepts and nil when it refuses: %s'
       % (', '.join(ship_bad) or 'every shipped answer is the derived one'))
 
+# The number inside `outcome=scale(<n>)` is the answer of the read this card names. It used to be read only as a prefix,
+# so a row could carry the recomputed target in `target` and `shipped` - the legacy read - and any other number in the
+# named read's own answer.
+named_bad = []
+for c in calls:
+    want, kind = derived(c)
+    if kind != 'accepted':
+        continue
+    o = c.get('outcome') or ''
+    inner = o[len('scale('):-1] if o.startswith('scale(') and o.endswith(')') else None
+    if inner is None or not same(number(inner), want):
+        named_bad.append('%s: operands accept %s, the named read answered %s' % (c.get('case'), fmt(want), o))
+check('keeps-the-named-read-answers-the-recomputed-value',
+      ev and not named_bad,
+      'adjustedScaleOutcome answers the recomputed target, not only a number of the same shape: %s'
+      % (', '.join(named_bad) or 'every named answer is the derived one'))
+
 check('keeps-the-accepted-target-is-the-same-arithmetic',
       ev and arith[-1] == 'ARITHMETIC target = reset ? defaultScale : current + delta',
       'the accepted target is the shipped arithmetic, not a clamp')

@@ -6,7 +6,7 @@
 CALL violates=header cues=2 outcome=parsed shipped=cues(2) checked=assAccepted
 CALL violates=text fired=textFieldNotLastOrRepeated outcome=refused reason=textFieldNotLastOrRepeated shipped=nil checked=assRefused(textFieldNotLastOrRepeated)
 CALL violates=two-events fired=moreThanOneEvent outcome=refused reason=moreThanOneEvent shipped=nil checked=assRefused(moreThanOneEvent)
-CALL violates=field-count fired=textFieldNotLastOrRepeated outcome=refused reason=textFieldNotLastOrRepeated shipped=nil checked=assRefused(textFieldNotLastOrRepeated)
+CALL violates=field-count fired=fieldCountMismatch(5) outcome=refused reason=textFieldNotLastOrRepeated shipped=nil checked=assRefused(fieldCountMismatch(5))
 CALL violates=reparse fired=reparseNotOneCue outcome=refused reason=reparseNotOneCue shipped=nil checked=assRefused(reparseNotOneCue)
 CALL violates=utf8 fired=notUTF8 outcome=refused reason=notUTF8 shipped=nil checked=notUTF8
 CALL violates=text,field-count fired=textFieldNotLastOrRepeated outcome=refused reason=textFieldNotLastOrRepeated shipped=nil checked=assRefused(textFieldNotLastOrRepeated)

@@ -8,7 +8,7 @@ and names the row it wanted: an arm that silently did nothing would report a gre
 import pathlib
 import sys
 
-USAGE = 'usage: mutate.py <arm> <capture>  (arm = arm1..arm9, arm4 empties the capture)'
+USAGE = 'usage: mutate.py <arm> <capture>  (arm = arm1..arm12, arm4 empties the capture)'
 
 
 def split(line):
@@ -108,6 +108,44 @@ def main(argv):
         i, head, kvs = need('served', served)
         lines[i] = join(head, put(kvs, consumed=str(events_of(kvs) - 1)))
         resequence()
+    elif arm == 'arm10':                   # the cues carry a wrong identity, and the resolved stream is right
+        # Applied to every served row of one stream, so the rows of that stream still agree with each other and only the
+        # capture's declaration for the stream is left to catch the wrong identity.
+        stream = None
+        for _i, _h, kvs in rows:
+            if served(kvs) and (get(kvs, 'track') or '') not in ('', '-'):
+                stream = get(kvs, 'stream')
+                break
+        if stream is None:
+            print('MUTATION-UNSATISFIABLE arm10: the capture carries no served row with an identity', file=sys.stderr)
+            raise SystemExit(3)
+        for i, head, kvs in rows:
+            if served(kvs) and get(kvs, 'stream') == stream and (get(kvs, 'track') or '') not in ('', '-'):
+                lines[i] = join(head, put(kvs, track=get(kvs, 'track') + '9'))
+    elif arm == 'arm11':                   # the unselected counter moves by ten, which still reads as "+1" as a substring
+        i, head, kvs = need('registered but not selected', unselected)
+        lines[i] = join(head, put(kvs, counters='packetsUnselected+10'))
+    elif arm == 'arm12':                   # the capture and its rows agree on an identity the card does not declare
+        # Both the declaration and every served row of one stream move, so the capture is consistent with itself and only
+        # the mapping the card declares can catch it.
+        i, head, kvs = need('served', served)
+        stream = get(kvs, 'stream')
+        bogus = '7'
+        hit = 0
+        for j, l in enumerate(lines):
+            if l.strip().startswith('STREAM '):
+                skv = dict(t.split('=', 1) for t in l.split()[1:] if '=' in t)
+                if skv.get('id') == stream:
+                    skv['track'] = bogus
+                    lines[j] = ' '.join(['STREAM'] + ['%s=%s' % (k, v) for k, v in skv.items()])
+                    hit += 1
+        for j, head2, kvs2 in rows:
+            if served(kvs2) and get(kvs2, 'stream') == stream:
+                lines[j] = join(head2, put(kvs2, track=bogus))
+                hit += 1
+        if hit < 2:
+            print('MUTATION-UNSATISFIABLE arm12: the capture declares no identity for %s' % stream, file=sys.stderr)
+            raise SystemExit(3)
     else:
         print(USAGE, file=sys.stderr)
         return 2

@@ -6,5 +6,6 @@ PASS reverse-arm3-red-on-its-own-check-only expected=keeps-the-guard-order-is-th
 PASS reverse-arm4-red-on-its-own-check-only expected=every-check-red got=8 red of 8
 PASS reverse-arm5-red-on-its-own-check-only expected=adds-the-ass-refusals-have-their-own-cases got=adds-the-ass-refusals-have-their-own-cases
 PASS reverse-arm6-red-on-its-own-check-only expected=keeps-a-missing-format-parses-with-the-default got=keeps-a-missing-format-parses-with-the-default
-RECEIPT implement-ass-packet-refusals-name-their-guard checks=7 fail=0 mode=synthetic capture=files/fixtures/correct.txt sha256=77c69ca543778e41432b64b288fdbd2467774fa1774e2e8c81ed1c696af1b5b2
+PASS reverse-arm7-red-on-its-own-check-only expected=adds-the-ass-refusals-have-their-own-cases got=adds-the-ass-refusals-have-their-own-cases
+RECEIPT implement-ass-packet-refusals-name-their-guard checks=8 fail=0 mode=synthetic capture=files/fixtures/correct.txt sha256=77c69ca543778e41432b64b288fdbd2467774fa1774e2e8c81ed1c696af1b5b2
 rc=0

@@ -8,3 +8,6 @@ arm6	keeps-a-served-call-names-the-selected-stream
 arm7	keeps-a-refusal-consumes-no-slot
 arm8	keeps-the-sequence-total-is-the-sum-of-the-calls
 arm9	keeps-a-served-call-consumes-its-own-slot
+arm10	keeps-a-served-call-carries-its-streams-identity
+arm11	keeps-the-unselected-counter-still-counts
+arm12	keeps-a-served-call-carries-its-streams-identity

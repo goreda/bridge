@@ -1,13 +1,16 @@
 $ bash run.sh
-PASS keeps-the-correct-capture-is-green mode=synthetic capture=files/fixtures/correct.txt sha256=e8b7e273813e927481bc223c40248fcf57d0a327e77f5158cf39eb3b93d252d9 rc=0 pass=12 fail=0
+PASS keeps-the-correct-capture-is-green mode=synthetic capture=files/fixtures/correct.txt sha256=88bbb322d00f8916599b4bbfada4efc50bba0cdb74a57f454a8b316b509abffb rc=0 pass=13 fail=0
 PASS reverse-arm1-red-on-its-own-check-only expected=adds-both-refusals-have-their-own-case got=adds-both-refusals-have-their-own-case
 PASS reverse-arm2-red-on-its-own-check-only expected=keeps-the-unselected-counter-still-counts got=keeps-the-unselected-counter-still-counts
 PASS reverse-arm3-red-on-its-own-check-only expected=keeps-the-shipped-read-answers-the-events got=keeps-the-shipped-read-answers-the-events
-PASS reverse-arm4-red-on-its-own-check-only expected=every-check-red got=12 red of 12
+PASS reverse-arm4-red-on-its-own-check-only expected=every-check-red got=13 red of 13
 PASS reverse-arm5-red-on-its-own-check-only expected=keeps-the-named-read-answers-the-facts got=keeps-the-named-read-answers-the-facts
 PASS reverse-arm6-red-on-its-own-check-only expected=keeps-a-served-call-names-the-selected-stream got=keeps-a-served-call-names-the-selected-stream
 PASS reverse-arm7-red-on-its-own-check-only expected=keeps-a-refusal-consumes-no-slot got=keeps-a-refusal-consumes-no-slot
 PASS reverse-arm8-red-on-its-own-check-only expected=keeps-the-sequence-total-is-the-sum-of-the-calls got=keeps-the-sequence-total-is-the-sum-of-the-calls
 PASS reverse-arm9-red-on-its-own-check-only expected=keeps-a-served-call-consumes-its-own-slot got=keeps-a-served-call-consumes-its-own-slot
-RECEIPT implement-packet-outcome-names-why-no-cue checks=10 fail=0 mode=synthetic capture=files/fixtures/correct.txt sha256=e8b7e273813e927481bc223c40248fcf57d0a327e77f5158cf39eb3b93d252d9
+PASS reverse-arm10-red-on-its-own-check-only expected=keeps-a-served-call-carries-its-streams-identity got=keeps-a-served-call-carries-its-streams-identity
+PASS reverse-arm11-red-on-its-own-check-only expected=keeps-the-unselected-counter-still-counts got=keeps-the-unselected-counter-still-counts
+PASS reverse-arm12-red-on-its-own-check-only expected=keeps-a-served-call-carries-its-streams-identity got=keeps-a-served-call-carries-its-streams-identity
+RECEIPT implement-packet-outcome-names-why-no-cue checks=13 fail=0 mode=synthetic capture=files/fixtures/correct.txt sha256=88bbb322d00f8916599b4bbfada4efc50bba0cdb74a57f454a8b316b509abffb
 rc=0

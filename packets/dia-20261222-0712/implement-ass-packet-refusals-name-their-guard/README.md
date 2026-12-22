@@ -1,7 +1,7 @@
 # implement-ass-packet-refusals-name-their-guard
 
 What this image is: the ask and the acceptance for one behaviour in the ASS packet path, cut against gorav
-`3d3be705`. The packet carries no diff: the base material, the desk's patch, the six arms and the witness are one separate
+`3d3be705`. The packet carries no diff: the base material, the desk's patch, the seven arms and the witness are one separate
 bundle on the private channel. What is here is the ask, the arms in words, and a
 synthetic capture the acceptance measures. NOT_RUN here: nothing from the tree this card is cut against was run. Evidence for this card is a run held privately; see the separate evidence artifact, not in this packet.
 
@@ -13,7 +13,7 @@ sha256. Each arm is then that same capture with one field edited by `files/mutat
 | --- | --- |
 | `SPEC.md` | the base identity, the change, the acceptance and the sentence |
 | `files/fixtures/correct.txt` | the correct synthetic capture |
-| `files/fixtures/arm1.txt` `arm2.txt` `arm3.txt` `arm5.txt` `arm6.txt` | the five field arms as captures |
+| `files/fixtures/arm1.txt` `arm2.txt` `arm3.txt` `arm5.txt` `arm6.txt` `arm7.txt` | the six field arms as captures |
 | `files/fixtures/arm4.txt` | the emptied capture: every check has to be red on its own |
 | `files/arms.tsv` | arm to the one check it must break |
 | `files/check.py` | the contract checks over a capture |

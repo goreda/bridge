@@ -1,9 +1,9 @@
 # implement-packet-outcome-names-why-no-cue
 
 What this image is: the ask and the acceptance for one behaviour in the embedded cue session's packet path, cut
-against gorav `3d3be705`. The packet carries no diff: the base material, the desk's patch, the nine arms and the witness are
+against gorav `3d3be705`. The packet carries no diff: the base material, the desk's patch, the twelve arms and the witness are
 one separate bundle on the private channel. What is here is the ask, the arms in
-words, and a synthetic capture the acceptance measures. NOT_RUN here: nothing from the tree this card is cut against was run. Evidence for this card is a run held privately; see the separate evidence artifact, not in this packet.
+words, and a synthetic capture the acceptance measures, whose `STREAM` lines carry the mapping this card declares (protocol `/3`). NOT_RUN here: nothing from the tree this card is cut against was run. Evidence for this card is a run held privately; see the separate evidence artifact, not in this packet.
 
 Run it with `bash run.sh`; it needs nothing outside this directory. Run `bash run.sh <capture>` to measure another capture
 instead: the capture is a file, or a directory holding one `cue-session` capture, and the receipt names the file and its
@@ -13,10 +13,10 @@ sha256. Each arm is then that same capture with one field edited by `files/mutat
 | --- | --- |
 | `SPEC.md` | the base identity, the change, the acceptance and the sentence |
 | `files/fixtures/correct.txt` | the correct synthetic capture |
-| `files/fixtures/arm1.txt` `arm2.txt` `arm3.txt` `arm5.txt` `arm6.txt` `arm7.txt` `arm8.txt` `arm9.txt` | the eight field arms as captures |
+| `files/fixtures/arm1.txt` `arm2.txt` `arm3.txt` `arm5.txt` `arm6.txt` `arm7.txt` `arm8.txt` `arm9.txt` `arm10.txt` `arm11.txt` `arm12.txt` | the eleven field arms as captures |
 | `files/fixtures/arm4.txt` | the emptied capture: every check has to be red on its own |
 | `files/arms.tsv` | arm to the one check it must break |
-| `files/check.py` | the twelve contract checks over a capture |
+| `files/check.py` | the fourteen contract checks over a capture |
 | `files/mutate.py` | the same arms as one-field edits on whichever capture the run was given |
 | `files/claim-fields.txt` | the fields this card's claim names |
 | `files/pins.tsv` | the base identity and the bytes of each capture |

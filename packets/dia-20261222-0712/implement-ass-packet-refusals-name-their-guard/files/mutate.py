@@ -9,7 +9,7 @@ import pathlib
 import subprocess
 import sys
 
-USAGE = 'usage: mutate.py <arm> <capture>  (arm = arm1..arm6, arm4 empties the capture)'
+USAGE = 'usage: mutate.py <arm> <capture>  (arm = arm1..arm7, arm4 empties the capture)'
 HERE = pathlib.Path(__file__).resolve().parent
 MODEL = HERE / 'model' / 'guards.py'
 
@@ -98,7 +98,16 @@ def main(argv):
                             lambda k: get(k, 'outcome') == 'refused' and ',' not in (get(k, 'violates') or '')
                             and case_of(k) != 'notUTF8' and seen_cases.count(case_of(k)) == 1)
         taken = other_case(case_of(kvs))
-        lines[i] = join(head, put(kvs, reason=taken, checked='assRefused(%s)' % taken, fired=taken))
+        lines[i] = join(head, put(kvs, reason=taken))
+    elif arm == 'arm7':                    # the field-count refusal names a number that is not the count its guard reported
+        i, head, kvs = need('payload the field-count guard refused',
+                            lambda k: 'field-count' in (get(k, 'violates') or '').split(',')
+                            and (get(k, 'fired') or '').startswith('fieldCountMismatch('))
+        fired = get(kvs, 'fired')
+        n = fired[len('fieldCountMismatch('):-1]
+        if not n.isdigit():
+            unsatisfiable('the field-count guard reported no number (%r)' % fired)
+        lines[i] = join(head, put(kvs, reason='fieldCountMismatch(%d)' % (int(n) + 4)))
     else:
         print(USAGE, file=sys.stderr)
         return 2
