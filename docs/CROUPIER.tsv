@@ -12323,7 +12323,7 @@ packets/dia-20261220-0355/gorav-module-counts/MANIFEST.tsv	goreda/bridge@a85db27
 packets/dia-20261220-0355/gorav-module-counts/TASK.md	goreda/bridge@a85db27cacd5170b9a842560aca95b93edbfcf07	gorav-module-counts	2026-12-20T07:52:31+03:00				
 packets/dia-20261220-0355/gorav-module-counts/files/check-module-counts.py	goreda/bridge@f7e764e4aaf5b3711effc58410ef52c779e2782a	gorav-module-counts	2026-12-20T04:02:35+03:00				
 packets/dia-20261220-0355/gorav-module-counts/run.sh	goreda/bridge@f7e764e4aaf5b3711effc58410ef52c779e2782a	gorav-module-counts	2026-12-20T04:02:35+03:00				
-packets/dia-20261220-0355/middots-main-sha-blobs/MANIFEST.tsv	bridge@bcec579c721d3ab117f51ed5b1a85c4c84e0eac4	middots-main-sha-blobs	2026-12-20T04:04:34+03:00				2026-12-22T19:25:55+03:00
+packets/dia-20261220-0355/middots-main-sha-blobs/MANIFEST.tsv	bridge@0a2699f5ff4ba4af3e68b3027d68b8db3d02bf7f	middots-main-sha-blobs	2026-12-20T04:04:34+03:00				2026-12-22T19:27:24+03:00
 packets/dia-20261220-0355/middots-main-sha-blobs/TASK.md	goreda/bridge@a85db27cacd5170b9a842560aca95b93edbfcf07	middots-main-sha-blobs	2026-12-20T07:52:31+03:00				
 packets/dia-20261220-0355/middots-main-sha-blobs/files/check-main-sha-blobs.py	goreda/bridge@dfdee8849c3a901b4a1caaf6fef85fc8d1a12251	middots-main-sha-blobs	2026-12-20T04:04:34+03:00				
 packets/dia-20261220-0355/middots-main-sha-blobs/run.sh	goreda/bridge@dfdee8849c3a901b4a1caaf6fef85fc8d1a12251	middots-main-sha-blobs	2026-12-20T04:04:34+03:00				
@@ -12340,11 +12340,11 @@ packets/dia-20261220-0430/gorav-two-digests/files/check-two-digests.py	goreda/br
 packets/dia-20261220-0430/gorav-two-digests/run.sh	goreda/bridge@35f83f5f520297f8012072d0bbd61a94746ca14d	gorav-two-digests	2026-12-20T04:31:16+03:00				
 packets/dia-20261220-0430/kni-absent-identifier-claim/MANIFEST.tsv	goreda/bridge@35f83f5f520297f8012072d0bbd61a94746ca14d	kni-absent-identifier-claim	2026-12-20T04:31:16+03:00				
 packets/dia-20261220-0430/kni-absent-identifier-claim/SPEC.md	goreda/bridge@35f83f5f520297f8012072d0bbd61a94746ca14d	kni-absent-identifier-claim	2026-12-20T04:31:16+03:00				
-packets/dia-20261220-0430/middots-line-counts/MANIFEST.tsv	bridge@bcec579c721d3ab117f51ed5b1a85c4c84e0eac4	middots-line-counts	2026-12-20T04:31:16+03:00				2026-12-22T19:25:55+03:00
+packets/dia-20261220-0430/middots-line-counts/MANIFEST.tsv	bridge@0a2699f5ff4ba4af3e68b3027d68b8db3d02bf7f	middots-line-counts	2026-12-20T04:31:16+03:00				2026-12-22T19:27:24+03:00
 packets/dia-20261220-0430/middots-line-counts/SPEC.md	goreda/bridge@a85db27cacd5170b9a842560aca95b93edbfcf07	middots-line-counts	2026-12-20T07:52:31+03:00				
 packets/dia-20261220-0430/middots-line-counts/files/check-line-counts.py	goreda/bridge@35f83f5f520297f8012072d0bbd61a94746ca14d	middots-line-counts	2026-12-20T04:31:16+03:00				
 packets/dia-20261220-0430/middots-line-counts/run.sh	goreda/bridge@35f83f5f520297f8012072d0bbd61a94746ca14d	middots-line-counts	2026-12-20T04:31:16+03:00				
-packets/dia-20261220-0430/middots-two-digests/MANIFEST.tsv	bridge@bcec579c721d3ab117f51ed5b1a85c4c84e0eac4	middots-two-digests	2026-12-20T04:31:16+03:00				2026-12-22T19:25:55+03:00
+packets/dia-20261220-0430/middots-two-digests/MANIFEST.tsv	bridge@0a2699f5ff4ba4af3e68b3027d68b8db3d02bf7f	middots-two-digests	2026-12-20T04:31:16+03:00				2026-12-22T19:27:24+03:00
 packets/dia-20261220-0430/middots-two-digests/SPEC.md	goreda/bridge@a85db27cacd5170b9a842560aca95b93edbfcf07	middots-two-digests	2026-12-20T07:52:31+03:00				
 packets/dia-20261220-0430/middots-two-digests/files/check-two-digests.py	goreda/bridge@35f83f5f520297f8012072d0bbd61a94746ca14d	middots-two-digests	2026-12-20T04:31:16+03:00				
 packets/dia-20261220-0430/middots-two-digests/run.sh	goreda/bridge@35f83f5f520297f8012072d0bbd61a94746ca14d	middots-two-digests	2026-12-20T04:31:16+03:00				
@@ -12387,7 +12387,7 @@ packets/dia-20261220-0435/gorav-return-shape/MANIFEST.tsv	goreda/bridge@4483a36d
 packets/dia-20261220-0435/gorav-return-shape/SPEC.md	goreda/bridge@a85db27cacd5170b9a842560aca95b93edbfcf07	gorav-return-shape	2026-12-20T07:52:31+03:00				
 packets/dia-20261220-0435/gorav-return-shape/files/check-return-shape.py	goreda/bridge@4483a36d4b7397e827c4c44ccdf3039e3b70b30f	gorav-return-shape	2026-12-20T04:35:04+03:00				
 packets/dia-20261220-0435/gorav-return-shape/run.sh	goreda/bridge@4483a36d4b7397e827c4c44ccdf3039e3b70b30f	gorav-return-shape	2026-12-20T04:35:04+03:00				
-packets/dia-20261220-0435/middots-short-ref/MANIFEST.tsv	bridge@bcec579c721d3ab117f51ed5b1a85c4c84e0eac4	middots-short-ref	2026-12-20T07:52:31+03:00				2026-12-22T19:25:55+03:00
+packets/dia-20261220-0435/middots-short-ref/MANIFEST.tsv	bridge@0a2699f5ff4ba4af3e68b3027d68b8db3d02bf7f	middots-short-ref	2026-12-20T07:52:31+03:00				2026-12-22T19:27:24+03:00
 packets/dia-20261220-0435/middots-short-ref/SPEC.md	goreda/bridge@a85db27cacd5170b9a842560aca95b93edbfcf07	middots-short-ref	2026-12-20T07:52:31+03:00				
 packets/dia-20261220-0435/middots-short-ref/files/check-short-ref.py	goreda/bridge@4483a36d4b7397e827c4c44ccdf3039e3b70b30f	middots-short-ref	2026-12-20T04:35:04+03:00				
 packets/dia-20261220-0435/middots-short-ref/run.sh	goreda/bridge@4483a36d4b7397e827c4c44ccdf3039e3b70b30f	middots-short-ref	2026-12-20T04:35:04+03:00				
@@ -15333,20 +15333,20 @@ packets/dia-20261222-1400/review-the-malformed-guards-order/run.sh	bridge@57065e
 packets/dia-20261222-1400/review-the-chapter-publish-commit-proof/SPEC.md	bridge@6ef97ff49755bb911db9bf4fe1f694f5537ae5ca	review-the-chapter-publish-commit-proof	2026-12-22T14:00:00+03:00				2026-12-22T18:58:52+03:00
 packets/dia-20261222-1400/review-the-chapter-publish-commit-proof/files/check.py	bridge@90bbf03cd86e5ad304c38cad61f4dfd41d442e68	review-the-chapter-publish-commit-proof	2026-12-22T14:00:00+03:00				
 packets/dia-20261222-1400/review-the-chapter-publish-commit-proof/run.sh	bridge@90bbf03cd86e5ad304c38cad61f4dfd41d442e68	review-the-chapter-publish-commit-proof	2026-12-22T14:00:00+03:00				
-packets/dia-20261222-1400/review-the-malformed-guards-order/MANIFEST.tsv	bridge@bcec579c721d3ab117f51ed5b1a85c4c84e0eac4	review-the-malformed-guards-order	2026-12-22T14:00:00+03:00				2026-12-22T19:25:55+03:00
-packets/dia-20261222-1400/review-the-observation-surface-publish-sites/MANIFEST.tsv	bridge@bcec579c721d3ab117f51ed5b1a85c4c84e0eac4	review-the-observation-surface-publish-sites	2026-12-22T14:04:00+03:00				2026-12-22T19:25:55+03:00
+packets/dia-20261222-1400/review-the-malformed-guards-order/MANIFEST.tsv	bridge@0a2699f5ff4ba4af3e68b3027d68b8db3d02bf7f	review-the-malformed-guards-order	2026-12-22T14:00:00+03:00				2026-12-22T19:27:24+03:00
+packets/dia-20261222-1400/review-the-observation-surface-publish-sites/MANIFEST.tsv	bridge@0a2699f5ff4ba4af3e68b3027d68b8db3d02bf7f	review-the-observation-surface-publish-sites	2026-12-22T14:04:00+03:00				2026-12-22T19:27:24+03:00
 packets/dia-20261222-1400/review-the-observation-surface-publish-sites/SPEC.md	bridge@631deb5a062ec4319a129fc233a89beb3a35b9bd	review-the-observation-surface-publish-sites	2026-12-22T14:04:00+03:00				2026-12-22T18:58:52+03:00
 packets/dia-20261222-1400/review-the-observation-surface-publish-sites/files/check.py	bridge@8c276726f410eecf878edd910c907485319d0b00	review-the-observation-surface-publish-sites	2026-12-22T14:04:00+03:00				
 packets/dia-20261222-1400/review-the-observation-surface-publish-sites/run.sh	bridge@8c276726f410eecf878edd910c907485319d0b00	review-the-observation-surface-publish-sites	2026-12-22T14:04:00+03:00				
 packets/dia-20261222-1400/review-the-one-tree-reference/SPEC.md	bridge@74f01fe665943b64cbef4d2a7015e752b1efb54c	review-the-one-tree-reference	2026-12-22T14:04:00+03:00				2026-12-22T18:58:53+03:00
 packets/dia-20261222-1400/review-the-one-tree-reference/run.sh	bridge@8c276726f410eecf878edd910c907485319d0b00	review-the-one-tree-reference	2026-12-22T14:04:00+03:00				
-packets/dia-20261222-1400/review-the-chapter-publish-commit-proof/MANIFEST.tsv	bridge@bcec579c721d3ab117f51ed5b1a85c4c84e0eac4	review-the-chapter-publish-commit-proof	2026-12-22T14:05:00+03:00				2026-12-22T19:25:55+03:00
-packets/dia-20261222-1400/review-the-one-tree-reference/MANIFEST.tsv	bridge@bcec579c721d3ab117f51ed5b1a85c4c84e0eac4	review-the-one-tree-reference	2026-12-22T14:05:30+03:00				2026-12-22T19:25:55+03:00
+packets/dia-20261222-1400/review-the-chapter-publish-commit-proof/MANIFEST.tsv	bridge@0a2699f5ff4ba4af3e68b3027d68b8db3d02bf7f	review-the-chapter-publish-commit-proof	2026-12-22T14:05:00+03:00				2026-12-22T19:27:24+03:00
+packets/dia-20261222-1400/review-the-one-tree-reference/MANIFEST.tsv	bridge@0a2699f5ff4ba4af3e68b3027d68b8db3d02bf7f	review-the-one-tree-reference	2026-12-22T14:05:30+03:00				2026-12-22T19:27:25+03:00
 packets/dia-20261222-1400/review-the-one-tree-reference/files/check.py	bridge@da9cc79defdd31dfe48abac75bb426f88d8508d4	review-the-one-tree-reference	2026-12-22T14:05:30+03:00				
 packets/dia-20261222-1400/review-the-witness-scope-lines/SPEC.md	bridge@174766402ad187e77c02175c1f9488bbc91a989d	review-the-witness-scope-lines	2026-12-22T14:05:30+03:00				2026-12-22T18:58:53+03:00
 packets/dia-20261222-1400/review-the-witness-scope-lines/run.sh	bridge@da9cc79defdd31dfe48abac75bb426f88d8508d4	review-the-witness-scope-lines	2026-12-22T14:05:30+03:00				
 packets/dia-20261222-1400/review-the-malformed-guards-order/files/claim-fields.txt	bridge@42c5aed830a51cf48e3ca6dff1158bef29eeacb8	review-the-malformed-guards-order	2026-12-22T14:06:30+03:00				
-packets/dia-20261222-1400/review-the-witness-scope-lines/MANIFEST.tsv	bridge@bcec579c721d3ab117f51ed5b1a85c4c84e0eac4	review-the-witness-scope-lines	2026-12-22T14:06:30+03:00				2026-12-22T19:25:55+03:00
+packets/dia-20261222-1400/review-the-witness-scope-lines/MANIFEST.tsv	bridge@0a2699f5ff4ba4af3e68b3027d68b8db3d02bf7f	review-the-witness-scope-lines	2026-12-22T14:06:30+03:00				2026-12-22T19:27:25+03:00
 packets/dia-20261222-1400/review-the-witness-scope-lines/files/check.py	bridge@42c5aed830a51cf48e3ca6dff1158bef29eeacb8	review-the-witness-scope-lines	2026-12-22T14:06:30+03:00				
 packets/dia-20261222-1400/review-the-chapter-publish-commit-proof/files/claim-fields.txt	bridge@c52ed7c83f7b080cf5d453e666418481e60aa7ea	review-the-chapter-publish-commit-proof	2026-12-22T14:14:00+03:00				
 packets/dia-20261222-1400/review-the-observation-surface-publish-sites/files/claim-fields.txt	bridge@c52ed7c83f7b080cf5d453e666418481e60aa7ea	review-the-observation-surface-publish-sites	2026-12-22T14:14:00+03:00				
