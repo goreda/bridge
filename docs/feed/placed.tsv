@@ -355,3 +355,7 @@ implement-the-presenter-can-see-the-pixel-aspect	in2	packets/dia-20261222-1405/i
 implement-the-proof-type-is-mintable-in-place	in2	packets/dia-20261222-1405/implement-the-proof-type-is-mintable-in-place	2026-12-22T14:05:00+0300	a776c0994698216bbabeeed9f63539359abc7a965632836a92cce03a64d616a5		
 implement-the-stored-grain-size-reaches-the-runtime	in2	packets/dia-20261222-1405/implement-the-stored-grain-size-reaches-the-runtime	2026-12-22T14:05:00+0300	e3d3f9664aab88714d9ea2280c3379662bde0dcec02005bac00901b0383963f9		
 implement-an-issuer-names-why-it-refused	in2	packets/dia-20261222-1445/implement-an-issuer-names-why-it-refused	2026-12-22T14:45:00+0300	04c2844f2fa347540acdf3d0d5608d0ba635b5261be3aeecdebb3683412d1cc8		b3e3533e2d30bccb5d21375b2fa55c50812016aae5746a3db26652834e6b57e6
+review-the-chapter-publish-test	1ns	packets/dia-20261222-1500/review-the-chapter-publish-test	2026-12-22T15:00:00+0300	75cef65c4de134887863893e4a75aa0d636438f2cf9bc8147f4ac9f04a4e31a5		
+review-the-malformed-guard-test	1ns	packets/dia-20261222-1500/review-the-malformed-guard-test	2026-12-22T15:00:00+0300	4ce4d138697fff85fd9189f9e8fd563b0d903c8d3a0e58cc7152ea1ae2d0976f		
+review-the-publish-site-test	1ns	packets/dia-20261222-1500/review-the-publish-site-test	2026-12-22T15:00:00+0300	a02ac66763e212b4fb0f2b1b13e6461fa0cda4278883648e6e601766d516bc50		
+review-the-witness-scope-test	1ns	packets/dia-20261222-1500/review-the-witness-scope-test	2026-12-22T15:00:00+0300	ce3c3daa0cc238397cb15e4aa7bad286ecf3e822573ee937f9df02756f7958fc		
