@@ -85,7 +85,18 @@ def main():
             if cand.is_dir():
                 cflags += ["-Xcc", "-I%s" % cand]
     # C targets that ship their own module map (CFFmpeg) live in the tree, not in appmod.
-    for d in sorted(Path(args.tree).glob("Sources/*")):
+    seen_maps = set()
+    for d in sorted(list(Path(args.tree).glob("Sources/*")) + list(Path(args.tree).glob("Packages/*/Sources/*"))):
+        if d.resolve() in seen_maps:
+            continue
+        seen_maps.add(d.resolve())
+        if list(d.glob("*.swift")):
+            continue
+        if (modout / (d.name + ".modulemap")).exists() or (stubmod / (d.name + ".modulemap")).exists():
+            continue
+        if (modout / (d.name + ".swiftmodule")).exists() or (stubmod / (d.name + ".swiftmodule")).exists():
+            # A Swift module of the same name is already built; a C map here would redefine it.
+            continue
         mm = d / "module.modulemap"
         if mm.is_file():
             cflags += ["-Xcc", "-fmodule-map-file=%s" % mm, "-Xcc", "-I%s" % d]
@@ -116,6 +127,7 @@ def main():
             print("perfile: RED %s TIMEOUT" % f)
             red += 1
             continue
+        hard = [l for l in out.splitlines() if ": error: " in l and not l.startswith(f + ":")]
         own = [l for l in out.splitlines()
                if DIAG.match(l) and ": error: " in l and l.startswith(f + ":")]
         objc = [l for l in own if OBJC.search(l)]
@@ -130,6 +142,16 @@ def main():
                 text = src[line_no - 1] if 0 < line_no <= len(src) else ""
                 sel = SELECTOR.search(text)
                 objc_sites.append((f, line_no, sel.group(1).strip() if sel else "(not a #selector line)"))
+        if not real and not objc and hard and p.returncode != 0:
+            # The frontend failed before it could say anything about this file (a module that will not
+            # load, a module map redefinition). Counting that as clean would be a false green.
+            red += 1
+            total += len(hard)
+            if not first:
+                first = hard[0].split(": error: ", 1)[-1][:140]
+            print("perfile: RED %s MODULE-LOAD errors=%d first=%s" % (
+                f, len(hard), hard[0].split(": error: ", 1)[-1][:120]))
+            continue
         if real:
             red += 1
             total += len(real)
