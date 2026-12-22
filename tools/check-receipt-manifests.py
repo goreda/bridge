@@ -326,7 +326,12 @@ def same_claim_with_appended_columns(f, t, base):
     o = old.split('\t')
     if claim_signature(o, origin_dispatch_header()) != claim_signature(c, dispatch_header()):
         return False
-    return line_key(f, old) in base
+    # The baseline was written when a row was seven cells wide, so its key is the seven claim cells. Keying on the whole
+    # origin line would stop matching the moment the file grew, which is the same positional assumption one layer down:
+    # a row's identity is its claim, not the number of cells beside it.
+    if line_key(f, old) in base:
+        return True
+    return line_key(f, '\t'.join(claim_signature(o, origin_dispatch_header()))) in base
 
 
 def baseline():
