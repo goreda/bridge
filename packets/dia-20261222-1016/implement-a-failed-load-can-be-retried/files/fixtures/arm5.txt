@@ -1,0 +1,9 @@
+# implement-a-failed-load-can-be-retried: the desk's synthetic capture of one load path.
+# One CALL line is one call: what the fetch answered, which attempt the call started or joined, what the memo held
+# before and after it, what the caller was told, and whether the call started an attempt of its own or joined one.
+EVIDENCE rows=5
+CALL idx=1 phase=first fetch=fail attempt=a1 memoBefore=empty memoAfter=cleared ready=no outcome=failed second=-
+CALL idx=2 phase=second fetch=ok attempt=a2 memoBefore=empty memoAfter=set ready=yes outcome=failed second=fresh
+CALL idx=3 phase=inflight fetch=pending attempt=a3 memoBefore=empty memoAfter=set ready=no outcome=pending second=-
+CALL idx=4 phase=second fetch=ok attempt=a3 memoBefore=set memoAfter=set ready=yes outcome=loaded second=shared
+CALL idx=5 phase=first fetch=ok attempt=a5 memoBefore=empty memoAfter=set ready=yes outcome=loaded second=-

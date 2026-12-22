@@ -1,0 +1,10 @@
+PASS keeps-the-correct-capture-is-green mode=synthetic capture=files/fixtures/correct.txt sha256=bf9af372f3b4a3ecad6d092995f72f739988d883aff487c2e926bfe71e36574e rc=0 pass=8 fail=0
+PASS reverse-arm1-red-on-its-own-check-only expected=keeps-a-failed-load-clears-the-memo got=keeps-a-failed-load-clears-the-memo
+PASS reverse-arm2-red-on-its-own-check-only expected=keeps-a-failed-load-is-not-readiness got=keeps-a-failed-load-is-not-readiness
+PASS reverse-arm3-red-on-its-own-check-only expected=keeps-a-call-after-a-failure-starts-a-fresh-attempt got=keeps-a-call-after-a-failure-starts-a-fresh-attempt
+PASS reverse-arm4-red-on-its-own-check-only expected=keeps-an-in-flight-call-joins-the-attempt-it-found got=keeps-an-in-flight-call-joins-the-attempt-it-found
+PASS reverse-arm5-red-on-its-own-check-only expected=keeps-a-load-that-answers-carries-the-library got=keeps-a-load-that-answers-carries-the-library
+PASS reverse-arm6-red-on-its-own-check-only expected=keeps-every-attempt-is-named-once got=keeps-every-attempt-is-named-once
+PASS reverse-arm7-red-on-its-own-check-only expected=keeps-the-capture-carries-its-own-evidence got=keeps-the-capture-carries-its-own-evidence
+PASS reverse-arm8-red-on-its-own-check-only expected=every-check-red got=8 red of 8
+RECEIPT implement-a-failed-load-can-be-retried checks=9 fail=0 mode=synthetic capture=files/fixtures/correct.txt sha256=bf9af372f3b4a3ecad6d092995f72f739988d883aff487c2e926bfe71e36574e

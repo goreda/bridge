@@ -1,0 +1,12 @@
+source	shipped_file	lines	bytes	sha256	what
+the tree this card is cut against, served privately and not named in this packet (the base material, the desk patch, the arms and the witness travel in one separate bundle on the private channel, not in this packet)	files/fixtures/correct.txt	-	897	bf9af372f3b4a3ecad6d092995f72f739988d883aff487c2e926bfe71e36574e	the correct synthetic capture the acceptance measures
+desk, the seven field arms over the same protocol	files/fixtures/arm1.txt	-	893	7ff0b02ee423c2d9bd945a1c4e1685ee371aa3ad509e377cbfd36e6130fecd13	arm1: one field edited on one call
+desk, the seven field arms over the same protocol	files/fixtures/arm2.txt	-	898	f02217d45052b2edb2de1d1b0ba4427e9ccc04e4b615524c8e65999d84a7a9e0	arm2: one field edited on one call
+desk, the seven field arms over the same protocol	files/fixtures/arm3.txt	-	898	db458fa9d0d5b58136047b0a0308d050f50aeeda65ad8ff22106383811d40f0e	arm3: one field edited on one call
+desk, the seven field arms over the same protocol	files/fixtures/arm4.txt	-	896	501ea703e7b0cfb5aa6c9a045b816d0dc9a58cc7374775e0232c252a6ec566ac	arm4: one field edited on one call
+desk, the seven field arms over the same protocol	files/fixtures/arm5.txt	-	897	8b283af26713b755f075a133b5b9b1fcdf82e86131c958132d7229d8f7dc5ccb	arm5: one field edited on one call
+desk, the seven field arms over the same protocol	files/fixtures/arm6.txt	-	897	0800dc74c8a521c7c8ffa54b3c817c1cce96e3df7402ffe9cd35bb07c40cd1f0	arm6: one field edited on one call
+desk, the seven field arms over the same protocol	files/fixtures/arm7.txt	-	897	29f29c2c10cba74f79bdeb17f020d64f3201ac435363c04f31ab43681dd71a3c	arm7: one field edited on one call
+desk, the arm that empties the capture	files/fixtures/arm8.txt	-	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	arm8: the capture emptied, so every rule has to be red on its own evidence condition
+desk, the eight arms applied to whichever capture the run was given	files/mutate.py	-	2238	98e053e4de43164516a34ab5c1b03380da17d6b10c0ce6ad3fbfded9590dd96b	the same eight arms as one-field edits, so any capture can be measured
+desk, the arm map	files/arms.tsv	-	343	6be8427292037b4fec9100b33d35f6aef717b19194791325e2cc14ec50d5602e	which rule each arm breaks

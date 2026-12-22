@@ -1,0 +1,13 @@
+# Rule 177: the fields this card's claim names, and the literal strings files/check.py reads for each.
+memoBefore
+memoAfter
+attempt
+second
+outcome
+ready
+cleared
+fresh
+shared
+loaded
+failed
+pending
