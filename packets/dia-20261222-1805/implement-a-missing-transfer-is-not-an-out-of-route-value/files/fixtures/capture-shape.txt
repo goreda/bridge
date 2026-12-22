@@ -1,0 +1,10 @@
+# exactly the record the witness prints on a green path: header, claim, one CHECK line per assertion. Shape only: a complete green run also prints a final ALL_CHECKS_PASS line, which the checker does not read.
+EVIDENCE n=7
+CLAIM existing-api=unchanged additions=Refusal.unresolvedTransfer
+CHECK name=missing-transfer-names-unresolved result=PASS
+CHECK name=missing-transfer-is-not-an-out-of-route-value result=PASS
+CHECK name=out-of-route-transfer-keeps-its-value result=PASS
+CHECK name=unresolved-matrix-unchanged result=PASS
+CHECK name=unresolved-primaries-unchanged result=PASS
+CHECK name=invalid-raster-unchanged result=PASS
+CHECK name=qualified-route-still-qualifies result=PASS

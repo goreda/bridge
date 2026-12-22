@@ -1,0 +1,5 @@
+source	shipped_file	lines	bytes	sha256	what
+gorav 4b651d8d8ff6ae24b576a7ca4522f1fafb867bce	files/Sources/GorAVCore/PhotonExportReadback.swift	496	35504	e31ec4f9a7023036c28c4a3ac7889058501bfc3c6ea86efa97736f485b05f2b2	the product file this card changes, its bytes at the base commit with this card's change applied
+the packet carries the product file this card changes; the shape capture is the record the witness prints on a green path	files/fixtures/capture-shape.txt	-	684	7c51be7cff6ce789aa1069df988c08ca447960a23e6161770a9d5a4d10eb4b24	shape only: header, claim, one CHECK line per assertion
+desk, the five arms applied to a capture	files/mutate.py	-	1627	0fc73ea0a5318d7870ead1f7a7e2cb2d98dea20701ebdefb109669f09bd17aff	each arm as one field edit
+desk, the arm map	files/arms.tsv	-	213	c77000c06e2b939a33fa92f1836a0876344fa89ada1a5fd5a568ca37690bd480	which rule each arm breaks
