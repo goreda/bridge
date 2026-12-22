@@ -11914,7 +11914,7 @@ rig/scenarios/ui.json	goreda/bridge@c11af692e4f5901c4e4115c08cb6f97b18175a95	no 
 rig/swift-check/README.md	goreda/bridge@393251f23	no card (tool)	2026-12-19T21:08:03+03:00				2026-12-20T23:49:47+03:00
 rig/swift-check/bootstrap.sh	goreda/bridge@90d973be0a2a24ec38f217f7327ce9f469804818	no card (tool)	2026-12-19T21:08:03+03:00				
 rig/swift-check/cards/lab-card-template.md	goreda/bridge@90d973be0a2a24ec38f217f7327ce9f469804818	no card (tool)	2026-12-19T21:08:03+03:00				
-rig/swift-check/run.sh	bridge@72ca5778d0a85b5486ba819f62663d5b02848a07	no card (tool)	2026-12-19T21:14:39+03:00				2026-12-22T12:00:17+03:00
+rig/swift-check/run.sh	bridge@b8aede43569221ad41f678365b2c4a55d77a95e3	no card (tool)	2026-12-19T21:14:39+03:00				2026-12-22T12:06:18+03:00
 rig/swift-check/stubs/README.md	goreda/bridge@90d973be0a2a24ec38f217f7327ce9f469804818	no card (tool)	2026-12-19T21:08:03+03:00				
 rig/tests/fixtures/sample/VERDICTS.txt	goreda/bridge@02da71ddebf79f5a92f6de841b3992416b24ee5b	no card (tool)	2026-12-19T21:51:38+03:00				
 rig/tests/fixtures/sample/gor_diag.log	goreda/bridge@02da71ddebf79f5a92f6de841b3992416b24ee5b	no card (tool)	2026-12-19T21:51:38+03:00				
