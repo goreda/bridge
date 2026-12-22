@@ -1,5 +1,0 @@
-# Rule 177: the fields this card's claim names, and the literal strings files/check.py reads for each.
-# The behaviour side - the post-image gate over five captures - is run by run.sh with --base.
-WARNS
-GATE compiler-said-something
-GATE unclassified-error

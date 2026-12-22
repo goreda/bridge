@@ -1,4 +1,0 @@
-# Rule 177: the fields this card's claim names, and the literal strings files/check.py reads for each.
-# The apply side - git apply --check against the base bytes - is run by run.sh with --base.
-case unknownStream(Int)
-case .refused: return []

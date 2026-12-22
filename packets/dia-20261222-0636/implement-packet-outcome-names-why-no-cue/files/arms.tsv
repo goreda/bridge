@@ -1,4 +1,0 @@
-arm	expected_check
-arm1	keeps-an-unknown-stream-names-itself
-arm2	keeps-the-unselected-counter-still-counts
-arm3	keeps-the-shipped-read-answers-the-events

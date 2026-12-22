@@ -1,2 +1,0 @@
-source	shipped_file	lines	bytes	sha256	what
-gor 1fc31c611e, the tree this card is against; the base gate file and its sha256 are named in the SPEC, and the base bytes travel by the private channel	files/card.patch	110	3682	35c3b8f9db934e09283233b988c22a6b93cbe1eecf5e7711eee7f6c23e7fe15a	the card patch, which `git apply --check` accepts on those bytes

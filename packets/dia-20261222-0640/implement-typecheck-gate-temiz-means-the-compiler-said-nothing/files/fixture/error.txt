@@ -1,1 +1,0 @@
-Sources/Example/Widget.swift:3:12: error: cannot find 'colourSpace' in scope
