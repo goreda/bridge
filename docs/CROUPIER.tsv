@@ -15159,3 +15159,15 @@ packets/dia-20261222-1153/review-the-released-token-refusal-spec/MANIFEST.tsv	br
 packets/dia-20261222-1153/review-the-released-token-refusal-spec/README.md	bridge@28c4e4e3def44d1f3ff7fe97cfe65c0e8d04cc2d	review-the-released-token-refusal-spec	2026-12-22T11:54:23+03:00				
 packets/dia-20261222-1153/review-the-released-token-refusal-spec/SPEC.md	bridge@28c4e4e3def44d1f3ff7fe97cfe65c0e8d04cc2d	review-the-released-token-refusal-spec	2026-12-22T11:54:24+03:00				
 packets/dia-20261222-1153/review-the-released-token-refusal-spec/files/pins.tsv	bridge@28c4e4e3def44d1f3ff7fe97cfe65c0e8d04cc2d	review-the-released-token-refusal-spec	2026-12-22T11:54:24+03:00				
+packets/dia-20261222-1153/review-the-released-token-refusal-spec/files/arms.tsv	bridge@fd8b6e115aead6315a29b39b5d4144c7a67f33d4	review-the-released-token-refusal-spec	2026-12-22T11:54:32+03:00				
+packets/dia-20261222-1153/review-the-released-token-refusal-spec/files/check.py	bridge@fd8b6e115aead6315a29b39b5d4144c7a67f33d4	review-the-released-token-refusal-spec	2026-12-22T11:54:32+03:00				
+packets/dia-20261222-1153/review-the-released-token-refusal-spec/files/claim-fields.txt	bridge@fd8b6e115aead6315a29b39b5d4144c7a67f33d4	review-the-released-token-refusal-spec	2026-12-22T11:54:32+03:00				
+packets/dia-20261222-1153/review-the-released-token-refusal-spec/files/fixtures/arm1.txt	bridge@fd8b6e115aead6315a29b39b5d4144c7a67f33d4	review-the-released-token-refusal-spec	2026-12-22T11:54:32+03:00				
+packets/dia-20261222-1153/review-the-released-token-refusal-spec/files/fixtures/arm2.txt	bridge@fd8b6e115aead6315a29b39b5d4144c7a67f33d4	review-the-released-token-refusal-spec	2026-12-22T11:54:33+03:00				
+packets/dia-20261222-1153/review-the-released-token-refusal-spec/files/fixtures/arm3.txt	bridge@fd8b6e115aead6315a29b39b5d4144c7a67f33d4	review-the-released-token-refusal-spec	2026-12-22T11:54:33+03:00				
+packets/dia-20261222-1153/review-the-released-token-refusal-spec/files/fixtures/arm4.txt	bridge@fd8b6e115aead6315a29b39b5d4144c7a67f33d4	review-the-released-token-refusal-spec	2026-12-22T11:54:33+03:00				
+packets/dia-20261222-1153/review-the-released-token-refusal-spec/files/fixtures/arm5.txt	bridge@fd8b6e115aead6315a29b39b5d4144c7a67f33d4	review-the-released-token-refusal-spec	2026-12-22T11:54:33+03:00				
+packets/dia-20261222-1153/review-the-released-token-refusal-spec/files/fixtures/correct.txt	bridge@fd8b6e115aead6315a29b39b5d4144c7a67f33d4	review-the-released-token-refusal-spec	2026-12-22T11:54:33+03:00				
+packets/dia-20261222-1153/review-the-released-token-refusal-spec/files/mutate.py	bridge@fd8b6e115aead6315a29b39b5d4144c7a67f33d4	review-the-released-token-refusal-spec	2026-12-22T11:54:33+03:00				
+packets/dia-20261222-1153/review-the-released-token-refusal-spec/files/receipt.txt	bridge@fd8b6e115aead6315a29b39b5d4144c7a67f33d4	review-the-released-token-refusal-spec	2026-12-22T11:54:33+03:00				
+packets/dia-20261222-1153/review-the-released-token-refusal-spec/run.sh	bridge@fd8b6e115aead6315a29b39b5d4144c7a67f33d4	review-the-released-token-refusal-spec	2026-12-22T11:54:33+03:00				
