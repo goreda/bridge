@@ -1,0 +1,6 @@
+# Rule 177: the fields this card's receipt names, and the literal strings files/check.py reads for each.
+RECEIPT
+MEASURED
+as_written_green
+mutant_caught
+failures
