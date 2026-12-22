@@ -1,9 +1,9 @@
 # implement-integrity-kind-is-bound-to-the-route
 
 What this image is: the ask and the acceptance for one behaviour in the preparation seam this card names. The packet carries
-no diff, no base bytes and no product identity: the change lands in the lab's own tree against the lab's own tip, with the lab's
-own witness. What is here is the ask, the arms in words, and a synthetic capture the acceptance measures. NOT_RUN here: nothing
-from any product tree was run. Evidence for this card is the lab's run and the desk's measurement of it.
+no diff and no product identity: the base bytes, the desk's patch, the five arms and the witness are one separate bundle on the
+private channel. What is here is the ask, the arms in words, and a synthetic capture the acceptance measures. NOT_RUN here:
+nothing from the tree this card is cut against was run. Evidence for this card is a run held privately.
 
 Run it with `bash run.sh`; it needs nothing outside this directory. Run `bash run.sh <capture>` to measure another capture
 instead: the capture is a file, or a directory holding one `prepare route` capture, and the receipt names the file and its sha256.
