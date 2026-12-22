@@ -120,3 +120,27 @@ the Mac.
 A gate that cannot go red is not a gate, so every typecheck invocation writes a scratch package with
 one deliberate type error and runs the same pipeline on it. If the result is not red with the line
 named, the run prints `SELFCHECK FAILED` and exits 2.
+
+## The app-target lane (rig/perfile)
+
+    rig/perfile --tree <gor tree> --app <tree>/Sources/gor \
+      --stubs rig/swift-check/stubs --stub-modules <work>/stubmod --modules <work>/appmod \
+      --prepend-import Darwin --prepend-import FoundationNetworking --manifest <list> --names
+
+Typechecks the gor app target one file at a time: primary-file attribution with the other files as
+context, against a pinned stub set. Its standing role is a pre-flight for any tip about to be
+installed - run it, report bucket 3 only. An empty bucket 3 does not mean the tip builds; it means it
+will not fail for a reason Linux could see. It cannot see what the Mac sees.
+
+Pinned input: the stub set is a dated zip (gor-stubs-20261222c, zip sha256 0f8d2def78c8e494...).
+Version by that sha and the source hashes in its MANIFEST.md, never by .swiftmodule hashes - Swift
+embeds paths and timestamps, so two identical builds differ by hash while behaving identically.
+
+On 2026-12-22 this lane went red on a real source error - ScreenCaptureEngine.swift:560, a local used
+before its declaration, the defect that blocked three installs that day - and green on the same defect
+once fixed (tip c7370e041): bucket 3 went 1 -> 0 with the same stub set, the same flags and the same
+75 files. That is the sentence the lane is worth: it catches real source errors, and it caught that one.
+
+Bucket 3 is the only bucket that matters for the product. Bridging (CFString/CFDictionary, 65) and
+missing framework members (746) are Linux's own limits. The 43 "is a get-only property" diagnostics are
+one stub gap - a stub declaring a property without a setter where macOS has one - not source defects.
