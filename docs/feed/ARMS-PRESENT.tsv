@@ -1,0 +1,966 @@
+card	packet_path	card_text	arms_present	wrapper_present	wrapper_green	arm_red	verdict	reason	measured_at
+demuxer-guard-branches	packets/199by-standing-queues/demuxer-guard-branches	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+P1-pip-geometry	packets/dia-20261206-1640/P1-pip-geometry	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+P2-mask-edge	packets/dia-20261206-1640/P2-mask-edge	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+P3-poll-diff	packets/dia-20261206-1640/P3-poll-diff	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-1-r2	packets/dia-20261206-1810/in2-1-r2	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-4	packets/dia-20261206-1910/in2-4	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-5	packets/dia-20261206-1910/in2-5	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-5-cont	packets/dia-20261206-1910/in2-5-cont	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-6	packets/dia-20261206-1910/in2-6	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-1	packets/dia-20261207-1415/1ns-1	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-10	packets/dia-20261207-1415/1ns-10	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-100	packets/dia-20261207-1415/1ns-100	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-101	packets/dia-20261207-1415/1ns-101	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-102	packets/dia-20261207-1415/1ns-102	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-103	packets/dia-20261207-1415/1ns-103	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-104	packets/dia-20261207-1415/1ns-104	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-105	packets/dia-20261207-1415/1ns-105	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-106	packets/dia-20261207-1415/1ns-106	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-107	packets/dia-20261207-1415/1ns-107	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-108	packets/dia-20261207-1415/1ns-108	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-109	packets/dia-20261207-1415/1ns-109	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-11	packets/dia-20261207-1415/1ns-11	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-110	packets/dia-20261207-1415/1ns-110	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-111	packets/dia-20261207-1415/1ns-111	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-112	packets/dia-20261207-1415/1ns-112	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-113	packets/dia-20261207-1415/1ns-113	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-114	packets/dia-20261207-1415/1ns-114	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-115	packets/dia-20261207-1415/1ns-115	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-116	packets/dia-20261207-1415/1ns-116	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-117	packets/dia-20261207-1415/1ns-117	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-118	packets/dia-20261207-1415/1ns-118	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-119	packets/dia-20261207-1415/1ns-119	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-12	packets/dia-20261207-1415/1ns-12	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-120	packets/dia-20261207-1415/1ns-120	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-121	packets/dia-20261207-1415/1ns-121	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-122	packets/dia-20261207-1415/1ns-122	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-123	packets/dia-20261207-1415/1ns-123	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-124	packets/dia-20261207-1415/1ns-124	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-125	packets/dia-20261207-1415/1ns-125	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-126	packets/dia-20261207-1415/1ns-126	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-127	packets/dia-20261207-1415/1ns-127	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-128	packets/dia-20261207-1415/1ns-128	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-129	packets/dia-20261207-1415/1ns-129	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-13	packets/dia-20261207-1415/1ns-13	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-130	packets/dia-20261207-1415/1ns-130	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-131	packets/dia-20261207-1415/1ns-131	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-132	packets/dia-20261207-1415/1ns-132	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-133	packets/dia-20261207-1415/1ns-133	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-134	packets/dia-20261207-1415/1ns-134	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-135	packets/dia-20261207-1415/1ns-135	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-136	packets/dia-20261207-1415/1ns-136	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-137	packets/dia-20261207-1415/1ns-137	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-138	packets/dia-20261207-1415/1ns-138	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-139	packets/dia-20261207-1415/1ns-139	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-14	packets/dia-20261207-1415/1ns-14	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-140	packets/dia-20261207-1415/1ns-140	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-141	packets/dia-20261207-1415/1ns-141	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-142	packets/dia-20261207-1415/1ns-142	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-143	packets/dia-20261207-1415/1ns-143	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-144	packets/dia-20261207-1415/1ns-144	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-145	packets/dia-20261207-1415/1ns-145	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-146	packets/dia-20261207-1415/1ns-146	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-147	packets/dia-20261207-1415/1ns-147	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-148	packets/dia-20261207-1415/1ns-148	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-149	packets/dia-20261207-1415/1ns-149	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-15	packets/dia-20261207-1415/1ns-15	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-150	packets/dia-20261207-1415/1ns-150	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-151	packets/dia-20261207-1415/1ns-151	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-152	packets/dia-20261207-1415/1ns-152	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-153	packets/dia-20261207-1415/1ns-153	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-154	packets/dia-20261207-1415/1ns-154	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-155	packets/dia-20261207-1415/1ns-155	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-156	packets/dia-20261207-1415/1ns-156	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-157	packets/dia-20261207-1415/1ns-157	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-158	packets/dia-20261207-1415/1ns-158	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-159	packets/dia-20261207-1415/1ns-159	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-16	packets/dia-20261207-1415/1ns-16	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-160	packets/dia-20261207-1415/1ns-160	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-161	packets/dia-20261207-1415/1ns-161	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-162	packets/dia-20261207-1415/1ns-162	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-163	packets/dia-20261207-1415/1ns-163	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-164	packets/dia-20261207-1415/1ns-164	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-165	packets/dia-20261207-1415/1ns-165	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-166	packets/dia-20261207-1415/1ns-166	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-167	packets/dia-20261207-1415/1ns-167	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-168	packets/dia-20261207-1415/1ns-168	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-169	packets/dia-20261207-1415/1ns-169	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-17	packets/dia-20261207-1415/1ns-17	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-170	packets/dia-20261207-1415/1ns-170	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-171	packets/dia-20261207-1415/1ns-171	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-172	packets/dia-20261207-1415/1ns-172	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-173	packets/dia-20261207-1415/1ns-173	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-174	packets/dia-20261207-1415/1ns-174	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-175	packets/dia-20261207-1415/1ns-175	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-176	packets/dia-20261207-1415/1ns-176	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-177	packets/dia-20261207-1415/1ns-177	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-178	packets/dia-20261207-1415/1ns-178	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-179	packets/dia-20261207-1415/1ns-179	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-18	packets/dia-20261207-1415/1ns-18	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-180	packets/dia-20261207-1415/1ns-180	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-181	packets/dia-20261207-1415/1ns-181	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-182	packets/dia-20261207-1415/1ns-182	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-183	packets/dia-20261207-1415/1ns-183	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-184	packets/dia-20261207-1415/1ns-184	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-185	packets/dia-20261207-1415/1ns-185	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-186	packets/dia-20261207-1415/1ns-186	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-187	packets/dia-20261207-1415/1ns-187	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-188	packets/dia-20261207-1415/1ns-188	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-189	packets/dia-20261207-1415/1ns-189	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-19	packets/dia-20261207-1415/1ns-19	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-190	packets/dia-20261207-1415/1ns-190	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-191	packets/dia-20261207-1415/1ns-191	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-192	packets/dia-20261207-1415/1ns-192	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-193	packets/dia-20261207-1415/1ns-193	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-194	packets/dia-20261207-1415/1ns-194	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-195	packets/dia-20261207-1415/1ns-195	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-196	packets/dia-20261207-1415/1ns-196	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-197	packets/dia-20261207-1415/1ns-197	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-198	packets/dia-20261207-1415/1ns-198	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-199	packets/dia-20261207-1415/1ns-199	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-2	packets/dia-20261207-1415/1ns-2	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-20	packets/dia-20261207-1415/1ns-20	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-200	packets/dia-20261207-1415/1ns-200	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-21	packets/dia-20261207-1415/1ns-21	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-22	packets/dia-20261207-1415/1ns-22	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-23	packets/dia-20261207-1415/1ns-23	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-24	packets/dia-20261207-1415/1ns-24	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-25	packets/dia-20261207-1415/1ns-25	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-26	packets/dia-20261207-1415/1ns-26	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-27	packets/dia-20261207-1415/1ns-27	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-28	packets/dia-20261207-1415/1ns-28	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-29	packets/dia-20261207-1415/1ns-29	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-3	packets/dia-20261207-1415/1ns-3	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-30	packets/dia-20261207-1415/1ns-30	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-31	packets/dia-20261207-1415/1ns-31	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-32	packets/dia-20261207-1415/1ns-32	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-33	packets/dia-20261207-1415/1ns-33	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-34	packets/dia-20261207-1415/1ns-34	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-35	packets/dia-20261207-1415/1ns-35	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-36	packets/dia-20261207-1415/1ns-36	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-37	packets/dia-20261207-1415/1ns-37	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-38	packets/dia-20261207-1415/1ns-38	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-39	packets/dia-20261207-1415/1ns-39	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-4	packets/dia-20261207-1415/1ns-4	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-40	packets/dia-20261207-1415/1ns-40	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-41	packets/dia-20261207-1415/1ns-41	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-42	packets/dia-20261207-1415/1ns-42	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-43	packets/dia-20261207-1415/1ns-43	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-44	packets/dia-20261207-1415/1ns-44	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-45	packets/dia-20261207-1415/1ns-45	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-46	packets/dia-20261207-1415/1ns-46	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-47	packets/dia-20261207-1415/1ns-47	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-48	packets/dia-20261207-1415/1ns-48	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-5	packets/dia-20261207-1415/1ns-5	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-50	packets/dia-20261207-1415/1ns-50	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-51	packets/dia-20261207-1415/1ns-51	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-52	packets/dia-20261207-1415/1ns-52	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-53	packets/dia-20261207-1415/1ns-53	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-54	packets/dia-20261207-1415/1ns-54	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-55	packets/dia-20261207-1415/1ns-55	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-56	packets/dia-20261207-1415/1ns-56	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-57	packets/dia-20261207-1415/1ns-57	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-58	packets/dia-20261207-1415/1ns-58	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-59	packets/dia-20261207-1415/1ns-59	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-6	packets/dia-20261207-1415/1ns-6	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-60	packets/dia-20261207-1415/1ns-60	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-61	packets/dia-20261207-1415/1ns-61	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-62	packets/dia-20261207-1415/1ns-62	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-63	packets/dia-20261207-1415/1ns-63	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-64	packets/dia-20261207-1415/1ns-64	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-65	packets/dia-20261207-1415/1ns-65	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-66	packets/dia-20261207-1415/1ns-66	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-67	packets/dia-20261207-1415/1ns-67	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-68	packets/dia-20261207-1415/1ns-68	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-69	packets/dia-20261207-1415/1ns-69	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-7	packets/dia-20261207-1415/1ns-7	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-70	packets/dia-20261207-1415/1ns-70	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-71	packets/dia-20261207-1415/1ns-71	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-72	packets/dia-20261207-1415/1ns-72	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-73	packets/dia-20261207-1415/1ns-73	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-74	packets/dia-20261207-1415/1ns-74	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-75	packets/dia-20261207-1415/1ns-75	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-76	packets/dia-20261207-1415/1ns-76	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-77	packets/dia-20261207-1415/1ns-77	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-78	packets/dia-20261207-1415/1ns-78	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-79	packets/dia-20261207-1415/1ns-79	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-8	packets/dia-20261207-1415/1ns-8	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-80	packets/dia-20261207-1415/1ns-80	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-81	packets/dia-20261207-1415/1ns-81	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-82	packets/dia-20261207-1415/1ns-82	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-83	packets/dia-20261207-1415/1ns-83	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-84	packets/dia-20261207-1415/1ns-84	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-85	packets/dia-20261207-1415/1ns-85	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-86	packets/dia-20261207-1415/1ns-86	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-87	packets/dia-20261207-1415/1ns-87	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-88	packets/dia-20261207-1415/1ns-88	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-89	packets/dia-20261207-1415/1ns-89	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-9	packets/dia-20261207-1415/1ns-9	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-90	packets/dia-20261207-1415/1ns-90	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-91	packets/dia-20261207-1415/1ns-91	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-92	packets/dia-20261207-1415/1ns-92	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-93	packets/dia-20261207-1415/1ns-93	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-94	packets/dia-20261207-1415/1ns-94	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-95	packets/dia-20261207-1415/1ns-95	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-96	packets/dia-20261207-1415/1ns-96	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-97	packets/dia-20261207-1415/1ns-97	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-98	packets/dia-20261207-1415/1ns-98	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-99	packets/dia-20261207-1415/1ns-99	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-10	packets/dia-20261207-1415/in2-10	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-100	packets/dia-20261207-1415/in2-100	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-101	packets/dia-20261207-1415/in2-101	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-102	packets/dia-20261207-1415/in2-102	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-103	packets/dia-20261207-1415/in2-103	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-104	packets/dia-20261207-1415/in2-104	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-105	packets/dia-20261207-1415/in2-105	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-106	packets/dia-20261207-1415/in2-106	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-107	packets/dia-20261207-1415/in2-107	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-108	packets/dia-20261207-1415/in2-108	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-109	packets/dia-20261207-1415/in2-109	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-11	packets/dia-20261207-1415/in2-11	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-110	packets/dia-20261207-1415/in2-110	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-111	packets/dia-20261207-1415/in2-111	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-112	packets/dia-20261207-1415/in2-112	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-113	packets/dia-20261207-1415/in2-113	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-114	packets/dia-20261207-1415/in2-114	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-115	packets/dia-20261207-1415/in2-115	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-116	packets/dia-20261207-1415/in2-116	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-117	packets/dia-20261207-1415/in2-117	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-118	packets/dia-20261207-1415/in2-118	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-119	packets/dia-20261207-1415/in2-119	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-12	packets/dia-20261207-1415/in2-12	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-120	packets/dia-20261207-1415/in2-120	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-121	packets/dia-20261207-1415/in2-121	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-122	packets/dia-20261207-1415/in2-122	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-123	packets/dia-20261207-1415/in2-123	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-124	packets/dia-20261207-1415/in2-124	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-125	packets/dia-20261207-1415/in2-125	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-126	packets/dia-20261207-1415/in2-126	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-127	packets/dia-20261207-1415/in2-127	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-128	packets/dia-20261207-1415/in2-128	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-129	packets/dia-20261207-1415/in2-129	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-13	packets/dia-20261207-1415/in2-13	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-130	packets/dia-20261207-1415/in2-130	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-131	packets/dia-20261207-1415/in2-131	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-132	packets/dia-20261207-1415/in2-132	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-133	packets/dia-20261207-1415/in2-133	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-134	packets/dia-20261207-1415/in2-134	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-135	packets/dia-20261207-1415/in2-135	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-136	packets/dia-20261207-1415/in2-136	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-137	packets/dia-20261207-1415/in2-137	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-138	packets/dia-20261207-1415/in2-138	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-139	packets/dia-20261207-1415/in2-139	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-14	packets/dia-20261207-1415/in2-14	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-140	packets/dia-20261207-1415/in2-140	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-141	packets/dia-20261207-1415/in2-141	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-142	packets/dia-20261207-1415/in2-142	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-143	packets/dia-20261207-1415/in2-143	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-144	packets/dia-20261207-1415/in2-144	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-145	packets/dia-20261207-1415/in2-145	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-146	packets/dia-20261207-1415/in2-146	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-147	packets/dia-20261207-1415/in2-147	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-148	packets/dia-20261207-1415/in2-148	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-149	packets/dia-20261207-1415/in2-149	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-15	packets/dia-20261207-1415/in2-15	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-150	packets/dia-20261207-1415/in2-150	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-151	packets/dia-20261207-1415/in2-151	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-152	packets/dia-20261207-1415/in2-152	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-153	packets/dia-20261207-1415/in2-153	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-154	packets/dia-20261207-1415/in2-154	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-155	packets/dia-20261207-1415/in2-155	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-156	packets/dia-20261207-1415/in2-156	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-157	packets/dia-20261207-1415/in2-157	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-158	packets/dia-20261207-1415/in2-158	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-159	packets/dia-20261207-1415/in2-159	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-16	packets/dia-20261207-1415/in2-16	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-160	packets/dia-20261207-1415/in2-160	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-161	packets/dia-20261207-1415/in2-161	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-162	packets/dia-20261207-1415/in2-162	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-163	packets/dia-20261207-1415/in2-163	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-164	packets/dia-20261207-1415/in2-164	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-165	packets/dia-20261207-1415/in2-165	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-17	packets/dia-20261207-1415/in2-17	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-18	packets/dia-20261207-1415/in2-18	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-19	packets/dia-20261207-1415/in2-19	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-1r3	packets/dia-20261207-1415/in2-1r3	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-20	packets/dia-20261207-1415/in2-20	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-21	packets/dia-20261207-1415/in2-21	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-22	packets/dia-20261207-1415/in2-22	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-23	packets/dia-20261207-1415/in2-23	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-24	packets/dia-20261207-1415/in2-24	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-25	packets/dia-20261207-1415/in2-25	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-26	packets/dia-20261207-1415/in2-26	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-27	packets/dia-20261207-1415/in2-27	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-28	packets/dia-20261207-1415/in2-28	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-29	packets/dia-20261207-1415/in2-29	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-30	packets/dia-20261207-1415/in2-30	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-31	packets/dia-20261207-1415/in2-31	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-32	packets/dia-20261207-1415/in2-32	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-33	packets/dia-20261207-1415/in2-33	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-34	packets/dia-20261207-1415/in2-34	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-36	packets/dia-20261207-1415/in2-36	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-37	packets/dia-20261207-1415/in2-37	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-38	packets/dia-20261207-1415/in2-38	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-39	packets/dia-20261207-1415/in2-39	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-40	packets/dia-20261207-1415/in2-40	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-41	packets/dia-20261207-1415/in2-41	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-42	packets/dia-20261207-1415/in2-42	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-43	packets/dia-20261207-1415/in2-43	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-44	packets/dia-20261207-1415/in2-44	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-45	packets/dia-20261207-1415/in2-45	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-46	packets/dia-20261207-1415/in2-46	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-47	packets/dia-20261207-1415/in2-47	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-48	packets/dia-20261207-1415/in2-48	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-49	packets/dia-20261207-1415/in2-49	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-50	packets/dia-20261207-1415/in2-50	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-52	packets/dia-20261207-1415/in2-52	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-53	packets/dia-20261207-1415/in2-53	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-54	packets/dia-20261207-1415/in2-54	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-55	packets/dia-20261207-1415/in2-55	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-56	packets/dia-20261207-1415/in2-56	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-57	packets/dia-20261207-1415/in2-57	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-58	packets/dia-20261207-1415/in2-58	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-59	packets/dia-20261207-1415/in2-59	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-60	packets/dia-20261207-1415/in2-60	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-61	packets/dia-20261207-1415/in2-61	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-62	packets/dia-20261207-1415/in2-62	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-63	packets/dia-20261207-1415/in2-63	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-64	packets/dia-20261207-1415/in2-64	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-65	packets/dia-20261207-1415/in2-65	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-66	packets/dia-20261207-1415/in2-66	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-67	packets/dia-20261207-1415/in2-67	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-68	packets/dia-20261207-1415/in2-68	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-69	packets/dia-20261207-1415/in2-69	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-7	packets/dia-20261207-1415/in2-7	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-70	packets/dia-20261207-1415/in2-70	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-71	packets/dia-20261207-1415/in2-71	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-72	packets/dia-20261207-1415/in2-72	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-73	packets/dia-20261207-1415/in2-73	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-74	packets/dia-20261207-1415/in2-74	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-75	packets/dia-20261207-1415/in2-75	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-76	packets/dia-20261207-1415/in2-76	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-77	packets/dia-20261207-1415/in2-77	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-78	packets/dia-20261207-1415/in2-78	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-79	packets/dia-20261207-1415/in2-79	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-8	packets/dia-20261207-1415/in2-8	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-80	packets/dia-20261207-1415/in2-80	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-81	packets/dia-20261207-1415/in2-81	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-82	packets/dia-20261207-1415/in2-82	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-83	packets/dia-20261207-1415/in2-83	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-84	packets/dia-20261207-1415/in2-84	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-85	packets/dia-20261207-1415/in2-85	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-86	packets/dia-20261207-1415/in2-86	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-87	packets/dia-20261207-1415/in2-87	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-88	packets/dia-20261207-1415/in2-88	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-89	packets/dia-20261207-1415/in2-89	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-9	packets/dia-20261207-1415/in2-9	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-90	packets/dia-20261207-1415/in2-90	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-91	packets/dia-20261207-1415/in2-91	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-92	packets/dia-20261207-1415/in2-92	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-93	packets/dia-20261207-1415/in2-93	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-94	packets/dia-20261207-1415/in2-94	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-95	packets/dia-20261207-1415/in2-95	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-96	packets/dia-20261207-1415/in2-96	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-97	packets/dia-20261207-1415/in2-97	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-98	packets/dia-20261207-1415/in2-98	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-99	packets/dia-20261207-1415/in2-99	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-9r2	packets/dia-20261207-1415/in2-9r2	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-P1r2	packets/dia-20261207-1415/in2-P1r2	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-P2r2	packets/dia-20261207-1415/in2-P2r2	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+team2-01	packets/dia-20261207-1415/team2-01	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-200	packets/dia-20261210-0100/1ns-200	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-201	packets/dia-20261210-0100/1ns-201	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-166	packets/dia-20261210-0100/in2-166	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-167	packets/dia-20261210-0100/in2-167	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-202	packets/dia-20261210-1150/1ns-202	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-203	packets/dia-20261210-1150/1ns-203	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-204	packets/dia-20261210-1150/1ns-204	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-205	packets/dia-20261210-1150/1ns-205	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-206	packets/dia-20261210-1150/1ns-206	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-207	packets/dia-20261210-1150/1ns-207	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-208	packets/dia-20261210-1150/1ns-208	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-168	packets/dia-20261210-1150/in2-168	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-169	packets/dia-20261210-1150/in2-169	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-170	packets/dia-20261210-1150/in2-170	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-171	packets/dia-20261210-1150/in2-171	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-172	packets/dia-20261210-1150/in2-172	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-173	packets/dia-20261210-1150/in2-173	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-174	packets/dia-20261210-1150/in2-174	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-203	packets/dia-20261210-1200-revise/1ns-203	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-206	packets/dia-20261210-1200-revise/1ns-206	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-207	packets/dia-20261210-1200-revise/1ns-207	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-209	packets/dia-20261210-1245/1ns-209	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-210	packets/dia-20261210-1245/1ns-210	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-211	packets/dia-20261210-1245/1ns-211	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-212	packets/dia-20261210-1245/1ns-212	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-213	packets/dia-20261210-1245/1ns-213	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-214	packets/dia-20261210-1245/1ns-214	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-215	packets/dia-20261210-1245/1ns-215	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-216	packets/dia-20261210-1245/1ns-216	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-175	packets/dia-20261210-1245/in2-175	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-176	packets/dia-20261210-1245/in2-176	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-177	packets/dia-20261210-1245/in2-177	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-178	packets/dia-20261210-1245/in2-178	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-179	packets/dia-20261210-1245/in2-179	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-180	packets/dia-20261210-1245/in2-180	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-181	packets/dia-20261210-1245/in2-181	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-217	packets/dia-20261210-1315/1ns-217	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-182	packets/dia-20261210-1315/in2-182	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-218	packets/dia-20261210-1405/1ns-218	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-219	packets/dia-20261210-1405/1ns-219	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-220	packets/dia-20261210-1405/1ns-220	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-221	packets/dia-20261210-1405/1ns-221	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-222	packets/dia-20261210-1405/1ns-222	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-223	packets/dia-20261210-1405/1ns-223	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-183	packets/dia-20261210-1425/in2-183	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-184	packets/dia-20261210-1425/in2-184	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-185	packets/dia-20261210-1425/in2-185	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-186	packets/dia-20261210-1425/in2-186	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-187	packets/dia-20261210-1425/in2-187	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-224	packets/dia-20261211-0015/1ns-224	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-188	packets/dia-20261211-0020/in2-188	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-189	packets/dia-20261211-0020/in2-189	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-190	packets/dia-20261211-0020/in2-190	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-225	packets/dia-20261211-0055/1ns-225	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-226	packets/dia-20261211-0055/1ns-226	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-227	packets/dia-20261211-0105/1ns-227	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-228	packets/dia-20261211-0105/1ns-228	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-229	packets/dia-20261211-0105/1ns-229	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-230	packets/dia-20261211-0125/1ns-230	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-231	packets/dia-20261211-0125/1ns-231	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-232	packets/dia-20261211-0125/1ns-232	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-233	packets/dia-20261211-0125/1ns-233	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-234	packets/dia-20261211-0125/1ns-234	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-235	packets/dia-20261211-0125/1ns-235	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-236	packets/dia-20261211-0125/1ns-236	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-237	packets/dia-20261211-0140/1ns-237	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-238	packets/dia-20261211-0140/1ns-238	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-239	packets/dia-20261211-0150/1ns-239	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-240	packets/dia-20261211-0150/1ns-240	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-247	packets/dia-20261211-0210/1ns-247	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-248	packets/dia-20261211-0210/1ns-248	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-249	packets/dia-20261211-0210/1ns-249	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-254	packets/dia-20261211-0210/1ns-254	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-255	packets/dia-20261211-0210/1ns-255	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-250	packets/dia-20261211-0230/1ns-250	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-251	packets/dia-20261211-0230/1ns-251	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-252	packets/dia-20261211-0420/1ns-252	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-253	packets/dia-20261211-0435/1ns-253	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-256	packets/dia-20261211-0445/1ns-256	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-257	packets/dia-20261211-0445/1ns-257	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-258	packets/dia-20261211-0505/1ns-258	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-259	packets/dia-20261211-0630/1ns-259	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-260	packets/dia-20261211-1155/1ns-260	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-261	packets/dia-20261211-1215/1ns-261	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-262	packets/dia-20261211-1242/1ns-262	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-263	packets/dia-20261211-1314/1ns-263	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-263-v2	packets/dia-20261211-1330/1ns-263-v2	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-264	packets/dia-20261211-1348/1ns-264	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-265	packets/dia-20261211-1352/1ns-265	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-191	packets/dia-20261211-1353/in2-191	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-266	packets/dia-20261211-1357/1ns-266	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-267	packets/dia-20261211-1421/1ns-267	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-268	packets/dia-20261211-1448/1ns-268	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-269	packets/dia-20261211-1450/1ns-269	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-270	packets/dia-20261211-1452/1ns-270	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-192	packets/dia-20261211-1513/in2-192	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-193	packets/dia-20261211-1513/in2-193	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-194	packets/dia-20261211-1513/in2-194	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-195	packets/dia-20261211-1533/in2-195	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-196	packets/dia-20261211-1533/in2-196	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-197	packets/dia-20261211-1533/in2-197	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-271	packets/dia-20261211-1735/1ns-271	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-272	packets/dia-20261211-1735/1ns-272	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-271-v2	packets/dia-20261211-1800/1ns-271-v2	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-272-v2	packets/dia-20261211-1800/1ns-272-v2	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-273	packets/dia-20261211-1808/1ns-273	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-274	packets/dia-20261211-1826/1ns-274	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-275	packets/dia-20261211-1843/1ns-275	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-276	packets/dia-20261211-1901/1ns-276	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-277	packets/dia-20261211-2113/1ns-277	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-278	packets/dia-20261211-2124/1ns-278	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-279	packets/dia-20261211-2140/1ns-279	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-280	packets/dia-20261211-2158/1ns-280	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-281	packets/dia-20261211-2209/1ns-281	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-282	packets/dia-20261211-2233/1ns-282	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-283	packets/dia-20261211-2252/1ns-283	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-284	packets/dia-20261211-2313/1ns-284	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-191v2	packets/dia-20261212-0035/in2-191v2	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-192v2	packets/dia-20261212-0040/in2-192v2	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-193v2	packets/dia-20261212-0055/in2-193v2	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-276v2	packets/dia-20261212-0140/1ns-276v2	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-286	packets/dia-20261212-0245/1ns-286	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-234v2	packets/dia-20261212-0255/1ns-234v2	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-233v2	packets/dia-20261212-0310/1ns-233v2	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-287	packets/dia-20261212-0325/1ns-287	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-288	packets/dia-20261212-0340/1ns-288	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-289	packets/dia-20261212-0400/1ns-289	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-290	packets/dia-20261212-0415/1ns-290	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-291	packets/dia-20261212-0430/1ns-291	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-292	packets/dia-20261212-0445/1ns-292	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-293	packets/dia-20261212-0500/1ns-293	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-294	packets/dia-20261212-0515/1ns-294	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-295	packets/dia-20261212-0545/1ns-295	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-296	packets/dia-20261212-0600/1ns-296	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-297	packets/dia-20261212-0620/1ns-297	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-298	packets/dia-20261212-0622/1ns-298	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-299	packets/dia-20261212-0635/1ns-299	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-300	packets/dia-20261212-0650/1ns-300	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-301	packets/dia-20261212-0655/1ns-301	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-302	packets/dia-20261212-0705/1ns-302	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-303v2	packets/dia-20261212-0715/1ns-303v2	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-306	packets/dia-20261212-0720b/1ns-306	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-305	packets/dia-20261212-0725/1ns-305	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-304v2	packets/dia-20261212-0730/1ns-304v2	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-307	packets/dia-20261212-0755/1ns-307	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-308	packets/dia-20261212-0800/1ns-308	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-306-delta	packets/dia-20261212-0810/1ns-306-delta	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-307-delta	packets/dia-20261212-0810/1ns-307-delta	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-308-delta	packets/dia-20261212-0810/1ns-308-delta	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-309-delta	packets/dia-20261212-0810/1ns-309-delta	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-306-tests-fix	packets/dia-20261212-0826/1ns-306-tests-fix	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-307-r3	packets/dia-20261212-0826/1ns-307-r3	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-308-tailfix	packets/dia-20261212-0826/1ns-308-tailfix	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-309-tests-fix	packets/dia-20261212-0826/1ns-309-tests-fix	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-007-r2	packets/dia-20261212-0830/1ns-007-r2	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-007-r3	packets/dia-20261212-0830/1ns-007-r3	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-002	packets/dia-20261212-0836/1ns-002	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-002-t1	packets/dia-20261212-0839/1ns-002-t1	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-002-t2	packets/dia-20261212-0841/1ns-002-t2	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-001a	packets/dia-20261212-0842/1ns-001a	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-009-r4	packets/dia-20261212-0843/1ns-009-r4	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-001a-hiza	packets/dia-20261212-0845/1ns-001a-hiza	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-006a	packets/dia-20261212-0846/1ns-006a	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-006b	packets/dia-20261212-0847/1ns-006b	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-005-r4	packets/dia-20261212-0853/1ns-005-r4	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-008-r6	packets/dia-20261212-0854/1ns-008-r6	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-198	packets/dia-20261212-1104/in2-198	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-199	packets/dia-20261212-1110/in2-199	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-200	packets/dia-20261212-1110/in2-200	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-201	packets/dia-20261212-1110/in2-201	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-202	packets/dia-20261212-1110/in2-202	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-203	packets/dia-20261212-1110/in2-203	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-204	packets/dia-20261212-1110/in2-204	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-205	packets/dia-20261212-1110/in2-205	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-206	packets/dia-20261212-1130/in2-206	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-207	packets/dia-20261212-1130/in2-207	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-208	packets/dia-20261212-1145/in2-208	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-209	packets/dia-20261212-1152/in2-209	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-210	packets/dia-20261212-1205/in2-210	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-211	packets/dia-20261212-1210/in2-211	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-212	packets/dia-20261212-1213/in2-212	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-213	packets/dia-20261212-1219/in2-213	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-214	packets/dia-20261212-1226/in2-214	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-215	packets/dia-20261212-1232/in2-215	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-216	packets/dia-20261212-1237/in2-216	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-217	packets/dia-20261212-1241/in2-217	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-219	packets/dia-20261212-1300/in2-219	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-220	packets/dia-20261212-1306/in2-220	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-221	packets/dia-20261212-1324/in2-221	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-222	packets/dia-20261212-1329/in2-222	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-223	packets/dia-20261212-1352/in2-223	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-224	packets/dia-20261212-1417/in2-224	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-310	packets/dia-20261212-1432/1ns-310	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-311	packets/dia-20261212-1435/1ns-311	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-312	packets/dia-20261212-1435/1ns-312	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-313	packets/dia-20261212-1435/1ns-313	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-314	packets/dia-20261212-1435/1ns-314	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gorav-kit-01	packets/dia-20261212-1452/gorav-kit-01	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-317	packets/dia-20261212-1454/1ns-317	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gorav-kit-01	packets/dia-20261212-1501/gorav-kit-01	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-318	packets/dia-20261212-2218/1ns-318	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-319	packets/dia-20261213-0230/1ns-319	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-320	packets/dia-20261213-0700/1ns-320	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-5-r2	packets/dia-20261215-1845/in2-5-r2	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-6-r2	packets/dia-20261215-1940/in2-6-r2	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-7	packets/dia-20261215-2310/in2-7	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-324	packets/dia-20261215-2328/1ns-324	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-303v2-r2	packets/dia-20261216-0747/1ns-303v2-r2	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-7-r3	packets/dia-20261217-1535/in2-7-r3	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-226	packets/dia-20261217-1620/in2-226	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-227	packets/dia-20261217-1620/in2-227	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-228	packets/dia-20261217-1620/in2-228	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-226-r2	packets/dia-20261219-0406/in2-226-r2	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-227-r2	packets/dia-20261219-0406/in2-227-r2	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-228-r2	packets/dia-20261219-0406/in2-228-r2	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-229	packets/dia-20261219-0411/in2-229	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-325	packets/dia-20261219-0412/1ns-325	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-326	packets/dia-20261219-0412/1ns-326	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-400	packets/dia-20261219-0413/1ns-400	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-401	packets/dia-20261219-0413/1ns-401	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-402	packets/dia-20261219-0413/1ns-402	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-226-r3	packets/dia-20261219-0420/in2-226-r3	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-227-r3	packets/dia-20261219-0420/in2-227-r3	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-228-r3	packets/dia-20261219-0420/in2-228-r3	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-226-r4	packets/dia-20261219-0430/in2-226-r4	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-227-r4	packets/dia-20261219-0430/in2-227-r4	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-228-r4	packets/dia-20261219-0430/in2-228-r4	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-403	packets/dia-20261219-0508/1ns-403	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-403-r2	packets/dia-20261219-0539/1ns-403-r2	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-404	packets/dia-20261219-0540/1ns-404	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-401-r2	packets/dia-20261219-0544/1ns-401-r2	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-330	packets/dia-20261219-0545/1ns-330	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-331	packets/dia-20261219-0545/1ns-331	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-332	packets/dia-20261219-0545/1ns-332	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-400-r3	packets/dia-20261219-0554/1ns-400-r3	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-414	packets/dia-20261219-0610/1ns-414	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-414-r2	packets/dia-20261219-0615/1ns-414-r2	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-323	packets/dia-20261219-0616/in2-323	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-324	packets/dia-20261219-0617/in2-324	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-401-r2	packets/dia-20261219-0637/1ns-401-r2	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-403-r2	packets/dia-20261219-0637/1ns-403-r2	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-324-r2	packets/dia-20261219-0811/in2-324-r2	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-harness-01	packets/dia-20261219-0855/1ns-harness-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-harness-02	packets/dia-20261219-0925/1ns-harness-02	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-324-r3	packets/dia-20261219-1020/in2-324-r3	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-harness-03	packets/dia-20261219-1022/1ns-harness-03	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-harness-04	packets/dia-20261219-1031/1ns-harness-04	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-harness-05	packets/dia-20261219-1031/1ns-harness-05	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-facade-parity-01	packets/dia-20261219-1031/in2-facade-parity-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-seam-toggle-01	packets/dia-20261219-1031/in2-seam-toggle-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-harness-05-r2	packets/dia-20261219-1034/1ns-harness-05-r2	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-harness-06	packets/dia-20261219-1034/1ns-harness-06	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-harness-07	packets/dia-20261219-1034/1ns-harness-07	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-harness-08	packets/dia-20261219-1038/1ns-harness-08	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-harness-09	packets/dia-20261219-1038/1ns-harness-09	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-harness-10	packets/dia-20261219-1041/1ns-harness-10	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-harness-11	packets/dia-20261219-1041/1ns-harness-11	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-harness-10-r2	packets/dia-20261219-1044/1ns-harness-10-r2	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-harness-12	packets/dia-20261219-1044/1ns-harness-12	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-harness-12-r2	packets/dia-20261219-1047/1ns-harness-12-r2	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-harness-13	packets/dia-20261219-1050/1ns-harness-13	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-facade-surface-01	packets/dia-20261219-1056/in2-facade-surface-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-facade-routed-01	packets/dia-20261219-1058/in2-facade-routed-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-harness-14	packets/dia-20261219-1126/1ns-harness-14	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-facade-regen-01	packets/dia-20261219-1127/in2-facade-regen-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-harness-15	packets/dia-20261219-1133/1ns-harness-15	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-harness-16	packets/dia-20261219-1136/1ns-harness-16	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-facade-ledger-01	packets/dia-20261219-1137/in2-facade-ledger-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-harness-17	packets/dia-20261219-1139/1ns-harness-17	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-harness-17-r2	packets/dia-20261219-1142/1ns-harness-17-r2	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-harness-17-r3	packets/dia-20261219-1146/1ns-harness-17-r3	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-harness-17-r4	packets/dia-20261219-1150/1ns-harness-17-r4	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-bridge-ledger-audit-01	packets/dia-20261219-1200/1ns-bridge-ledger-audit-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-facade-disagreements-01	packets/dia-20261219-1215/in2-facade-disagreements-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-glyphs-key-probe-01	packets/dia-20261219-1255/1ns-glyphs-key-probe-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-1101-warning-budget-double-list	packets/dia-20261219-1300/in2-1101-warning-budget-double-list	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-ring-area-blindspot-01	packets/dia-20261219-1340/1ns-ring-area-blindspot-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-contour-bow-01	packets/dia-20261219-1425/1ns-contour-bow-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-span-deviation-01	packets/dia-20261219-1500/1ns-span-deviation-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-span-deviation-02	packets/dia-20261219-1501/1ns-span-deviation-02	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-span-deviation-fix-01	packets/dia-20261219-1506/1ns-span-deviation-fix-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-span-deviation-cap-01	packets/dia-20261219-1508/1ns-span-deviation-cap-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-span-deviation-side-01	packets/dia-20261219-1508/1ns-span-deviation-side-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-span-deviation-01	packets/dia-20261219-1508/in2-span-deviation-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-span-deviation-audit-01	packets/dia-20261219-1514/1ns-span-deviation-audit-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-span-deviation-02	packets/dia-20261219-1515/in2-span-deviation-02	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-span-deviation-ambiguity-01	packets/dia-20261219-1518/1ns-span-deviation-ambiguity-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-demux-policy-audit-01	packets/dia-20261219-1521/in2-demux-policy-audit-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-span-deviation-ambiguous-count-01	packets/dia-20261219-1523/1ns-span-deviation-ambiguous-count-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-demux-policy-audit-02	packets/dia-20261219-1529/in2-demux-policy-audit-02	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-line-threshold-01	packets/dia-20261219-1554/1ns-line-threshold-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-exit-code-table-01	packets/dia-20261219-1604/in2-exit-code-table-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-ring-iou-01	packets/dia-20261219-1636/1ns-ring-iou-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-ring-iou-02	packets/dia-20261219-1640/1ns-ring-iou-02	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-ring-iou-bold-01	packets/dia-20261219-1720/1ns-ring-iou-bold-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-5-r3	packets/dia-20261219-1731/in2-5-r3	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-5-r4	packets/dia-20261219-1758/in2-5-r4	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-7-r2	packets/dia-20261219-1810/in2-7-r2	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-readback-cost-01	packets/dia-20261219-2126/in2-readback-cost-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-kni-degenerate-spans-01	packets/dia-20261219-2128/1ns-kni-degenerate-spans-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-kni-force-span-01	packets/dia-20261219-2128/1ns-kni-force-span-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-kni-identity-chain-01	packets/dia-20261219-2128/1ns-kni-identity-chain-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-kni-measure-lines-01	packets/dia-20261219-2128/1ns-kni-measure-lines-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-kni-raw-ring-scale-01	packets/dia-20261219-2128/1ns-kni-raw-ring-scale-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-render-cost-01	packets/dia-20261219-2130/in2-render-cost-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-kni-dump-parity-01	packets/dia-20261219-2132/1ns-kni-dump-parity-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-kni-span-census-01	packets/dia-20261219-2132/1ns-kni-span-census-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-render-raster-01	packets/dia-20261219-2132/in2-render-raster-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-x265-noasm-01	packets/dia-20261219-2132/in2-x265-noasm-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-kni-census-order-01	packets/dia-20261219-2133/1ns-kni-census-order-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-kni-ring-tolerance-01	packets/dia-20261219-2133/1ns-kni-ring-tolerance-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-grain-scale-01	packets/dia-20261219-2133/in2-grain-scale-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-sws-convert-01	packets/dia-20261219-2133/in2-sws-convert-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-frame-wall-01	packets/dia-20261219-2134/in2-frame-wall-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-frame-wall-01-r2	packets/dia-20261219-2139/in2-frame-wall-01-r2	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-grain-scale-01-r2	packets/dia-20261219-2139/in2-grain-scale-01-r2	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-render-raster-01-r2	packets/dia-20261219-2139/in2-render-raster-01-r2	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-kni-force-span-02	packets/dia-20261219-2141/1ns-kni-force-span-02	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-kni-measure-lines-02	packets/dia-20261219-2141/1ns-kni-measure-lines-02	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-kni-span-census-02	packets/dia-20261219-2141/1ns-kni-span-census-02	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-export-plan-encoder-01	packets/dia-20261219-2150/in2-export-plan-encoder-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-kni-fitdump-order-01	packets/dia-20261219-2151/1ns-kni-fitdump-order-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-receipt-videotoolbox-01	packets/dia-20261219-2151/in2-receipt-videotoolbox-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-export-speed-scenarios-01	packets/dia-20261219-2205/in2-export-speed-scenarios-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gor-cut-gamma-nit-01	packets/dia-20261219-2225/gor-cut-gamma-nit-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gor-export-speed-01	packets/dia-20261219-2225/gor-export-speed-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gor-hud-grain-state-01	packets/dia-20261219-2225/gor-hud-grain-state-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gor-q-clamp-01	packets/dia-20261219-2225/gor-q-clamp-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gor-sdr-gamma-write-01	packets/dia-20261219-2225/gor-sdr-gamma-write-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gor-toggle-keys-01	packets/dia-20261219-2225/gor-toggle-keys-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gor-export-speed-01	packets/dia-20261219-2230/gor-export-speed-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gor-aul12-retention-proof-01	packets/dia-20261219-2240/gor-aul12-retention-proof-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gor-bright-fade-01	packets/dia-20261219-2240/gor-bright-fade-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gor-sdr-gamma-smoothness-01	packets/dia-20261219-2240/gor-sdr-gamma-smoothness-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gor-cut-gamma-nit-01	packets/dia-20261219-2245/gor-cut-gamma-nit-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gor-hud-grain-state-01	packets/dia-20261219-2245/gor-hud-grain-state-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gor-q-clamp-01	packets/dia-20261219-2245/gor-q-clamp-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gor-sdr-gamma-write-01	packets/dia-20261219-2245/gor-sdr-gamma-write-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gor-toggle-keys-01	packets/dia-20261219-2245/gor-toggle-keys-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gor-cut-line-fields-01	packets/dia-20261219-2300/gor-cut-line-fields-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gor-deadband-step-01	packets/dia-20261219-2300/gor-deadband-step-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gor-hud-answer-latency-01	packets/dia-20261219-2300/gor-hud-answer-latency-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gor-writer-order-01	packets/dia-20261219-2300/gor-writer-order-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gor-cost-lines-agree-01	packets/dia-20261219-2310/gor-cost-lines-agree-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gor-encoder-send-return-01	packets/dia-20261219-2310/gor-encoder-send-return-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gor-fade-completion-01	packets/dia-20261219-2310/gor-fade-completion-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gor-fade-ease-reach-01	packets/dia-20261219-2310/gor-fade-ease-reach-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gor-frame-attribution-01	packets/dia-20261219-2310/gor-frame-attribution-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gor-retention-conditions-01	packets/dia-20261219-2310/gor-retention-conditions-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gor-rgba64-entry-01	packets/dia-20261219-2310/gor-rgba64-entry-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-2502e	packets/dia-20261220-0225/1ns-2502e	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+1ns-2502h	packets/dia-20261220-0312/1ns-2502h	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gor-hdr-ramp-callers-01	packets/dia-20261220-0320/gor-hdr-ramp-callers-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gor-reclaim-gate-01	packets/dia-20261220-0321/gor-reclaim-gate-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gor-delivery-tool-fidelity-01	packets/dia-20261220-0330/gor-delivery-tool-fidelity-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gor-export-speed-02	packets/dia-20261220-0330/gor-export-speed-02	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gor-subtitle-cue-integrity-01	packets/dia-20261220-0330/gor-subtitle-cue-integrity-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gor-hdr-ramp-callers-01	packets/dia-20261220-0335/gor-hdr-ramp-callers-01	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gorav-check-manifest	packets/dia-20261220-0340/gorav-check-manifest	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+middots-check-files	packets/dia-20261220-0340/middots-check-files	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+middots-route-coverage	packets/dia-20261220-0340/middots-route-coverage	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gorav-module-counts	packets/dia-20261220-0355/gorav-module-counts	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gorav-named-absences	packets/dia-20261220-0355/gorav-named-absences	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+middots-main-sha-blobs	packets/dia-20261220-0355/middots-main-sha-blobs	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gorav-import-closure	packets/dia-20261220-0430/gorav-import-closure	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gorav-subtitle-targets	packets/dia-20261220-0430/gorav-subtitle-targets	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gorav-two-digests	packets/dia-20261220-0430/gorav-two-digests	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+kni-absent-identifier-claim	packets/dia-20261220-0430/kni-absent-identifier-claim	yes	no	no	-	-	red	no run.sh	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+kni-joiner-page-counters	packets/dia-20261220-0430/kni-joiner-page-counters	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+middots-job-lock-routes	packets/dia-20261220-0430/middots-job-lock-routes	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+middots-join-refusal-live	packets/dia-20261220-0430/middots-join-refusal-live	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+middots-line-counts	packets/dia-20261220-0430/middots-line-counts	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+middots-mail-probe-endpoints	packets/dia-20261220-0430/middots-mail-probe-endpoints	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+middots-two-digests	packets/dia-20261220-0430/middots-two-digests	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+transcode-manifest-digests	packets/dia-20261220-0430/transcode-manifest-digests	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gorav-named-type-lines	packets/dia-20261220-0435/gorav-named-type-lines	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gorav-return-shape	packets/dia-20261220-0435/gorav-return-shape	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+middots-short-ref	packets/dia-20261220-0435/middots-short-ref	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gorav-atomics-triplet	packets/dia-20261220-0525/gorav-atomics-triplet	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gorav-import-order	packets/dia-20261220-0525/gorav-import-order	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gorav-manifest-coverage	packets/dia-20261220-0525/gorav-manifest-coverage	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gorav-module-nonempty	packets/dia-20261220-0525/gorav-module-nonempty	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+middots-eight-files	packets/dia-20261220-0525/middots-eight-files	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+middots-export-unique	packets/dia-20261220-0525/middots-export-unique	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+middots-ref-binding	packets/dia-20261220-0525/middots-ref-binding	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+middots-test-coverage	packets/dia-20261220-0525/middots-test-coverage	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+delivery-manifest-selfcheck	packets/dia-20261220-0655/delivery-manifest-selfcheck	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gorav-decl-unique	packets/dia-20261220-0655/gorav-decl-unique	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gorav-file-shape	packets/dia-20261220-0655/gorav-file-shape	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gorav-import-edges	packets/dia-20261220-0655/gorav-import-edges	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gorav-manifest-bytes	packets/dia-20261220-0655/gorav-manifest-bytes	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gorav-platform-imports	packets/dia-20261220-0655/gorav-platform-imports	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+middots-cache-token	packets/dia-20261220-0655/middots-cache-token	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+middots-import-resolution	packets/dia-20261220-0655/middots-import-resolution	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gor-installed-version-record	packets/dia-20261220-0700/gor-installed-version-record	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gor-provider-recipe-order	packets/dia-20261220-0700/gor-provider-recipe-order	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gor-whisper-pin	packets/dia-20261220-0700/gor-whisper-pin	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gor-import-gate-scope	packets/dia-20261220-0705/gor-import-gate-scope	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gor-sub-end-property	packets/dia-20261220-0745/gor-sub-end-property	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gor-vendor-pack-line	packets/dia-20261220-0745/gor-vendor-pack-line	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gor-vendor-verify-pack-gate	packets/dia-20261220-0745/gor-vendor-verify-pack-gate	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+middots-grant-shape-gate	packets/dia-20261220-0950/middots-grant-shape-gate	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+middots-wipe-marker-binding	packets/dia-20261220-0950/middots-wipe-marker-binding	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+middots-recovery-scope	packets/dia-20261220-1200/middots-recovery-scope	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+in2-facade-routed-kind-cell	packets/dia-20261220-1205/in2-facade-routed-kind-cell	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+part-text-strict-header-units	packets/dia-20261220-1230/part-text-strict-header-units	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+latest-snapshot-stale	packets/dia-20261220-1235/latest-snapshot-stale	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+engine-field-ignored	packets/dia-20261220-1246/engine-field-ignored	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+s2-engine-declared	packets/dia-20261220-1247/s2-engine-declared	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+s2-rule-a	packets/dia-20261220-1248/s2-rule-a	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+f2-token-false-positives	packets/dia-20261220-1250/f2-token-false-positives	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+latest-gate-has-no-counts	packets/dia-20261220-1250/latest-gate-has-no-counts	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+f2-both-changes	packets/dia-20261220-1251/f2-both-changes	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+identifier-is-a-locator	packets/dia-20261220-1253/identifier-is-a-locator	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+equal-sum-two-populations	packets/dia-20261220-1255/equal-sum-two-populations	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+routed-table-stale-paths	packets/dia-20261220-1259/routed-table-stale-paths	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gate-pair-disagreement	packets/dia-20261220-1300/gate-pair-disagreement	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+s2-rule-a-discriminators	packets/dia-20261220-1302/s2-rule-a-discriminators	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+stem-hyphen-defect	packets/dia-20261220-1302/stem-hyphen-defect	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+f2-discriminators	packets/dia-20261220-1303/f2-discriminators	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+middots-recovery-write-paths	packets/dia-20261220-1304/middots-recovery-write-paths	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+hyphen-topic-defect	packets/dia-20261220-1305/hyphen-topic-defect	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+middots-eviction-scope	packets/dia-20261220-1305/middots-eviction-scope	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+f2-plain-tests-component	packets/dia-20261220-1308/f2-plain-tests-component	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+f1-hidden-by-header	packets/dia-20261220-1310/f1-hidden-by-header	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+capture-includes	packets/dia-20261220-1315/capture-includes	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+stem-hyphen-defect-r2	packets/dia-20261220-1344/stem-hyphen-defect-r2	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+f1-namesake-hyphen	packets/dia-20261220-1426/f1-namesake-hyphen	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+middots-ack-reset-on-change	packets/dia-20261220-1427/middots-ack-reset-on-change	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+middots-base-ancestor-guard	packets/dia-20261220-1511/middots-base-ancestor-guard	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+gate-counts-key-coverage	packets/dia-20261220-1512/gate-counts-key-coverage	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+equal-sum-two-populations	packets/dia-20261220-1558/equal-sum-two-populations	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+fetch-without-deadline	packets/dia-20261220-1633/fetch-without-deadline	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+mail-failure-has-no-outcome-line	packets/dia-20261220-1633/mail-failure-has-no-outcome-line	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+prop-frame-drop-unread	packets/dia-20261220-1633/prop-frame-drop-unread	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+prop-sub-scale-unreachable	packets/dia-20261220-1633/prop-sub-scale-unreachable	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+admin-probe-deadline-armed	packets/dia-20261220-1638/admin-probe-deadline-armed	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+one-import-token-differs	packets/dia-20261220-1638/one-import-token-differs	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+prop-audio-cases-unpublished	packets/dia-20261220-1638/prop-audio-cases-unpublished	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+prop-fps-pair-unread	packets/dia-20261220-1638/prop-fps-pair-unread	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+prop-override-policy-no-caller	packets/dia-20261220-1638/prop-override-policy-no-caller	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+prop-video-params-unread	packets/dia-20261220-1638/prop-video-params-unread	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+reserve-link-delivery-indeterminate	packets/dia-20261220-1638/reserve-link-delivery-indeterminate	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+video-source-refusal-reasons	packets/dia-20261220-1720/video-source-refusal-reasons	yes	yes	yes	yes (6 lines)	yes (2 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+merge-records-every-divergence	packets/dia-20261220-1727/merge-records-every-divergence	yes	yes	yes	yes (4 lines)	yes (2 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+prop-metadata-unread	packets/dia-20261220-1727/prop-metadata-unread	yes	yes	yes	yes (6 lines)	yes (2 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+prop-playback-state-unread	packets/dia-20261220-1727/prop-playback-state-unread	yes	yes	yes	yes (6 lines)	yes (2 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+recovery-store-bounded	packets/dia-20261220-1727/recovery-store-bounded	yes	yes	yes	yes (5 lines)	yes (2 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+sub-ass-override-unwired	packets/dia-20261220-1727/sub-ass-override-unwired	yes	yes	yes	yes (5 lines)	yes (2 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+unsent-store-has-no-cap	packets/dia-20261220-1727/unsent-store-has-no-cap	yes	yes	yes	yes (6 lines)	yes (2 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+drop-discards-a-rejected-font	packets/dia-20261220-1814/drop-discards-a-rejected-font	yes	yes	yes	yes (6 lines)	yes (2 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+fence-refusal-aborts	packets/dia-20261220-1814/fence-refusal-aborts	yes	yes	yes	yes (6 lines)	yes (2 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+hls-state-stays-failed	packets/dia-20261220-1814/hls-state-stays-failed	yes	yes	yes	yes (6 lines)	yes (2 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+none-means-two-things	packets/dia-20261220-1814/none-means-two-things	yes	yes	yes	yes (6 lines)	yes (2 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+parent-message-path-cannot-run	packets/dia-20261220-1814/parent-message-path-cannot-run	yes	yes	yes	yes (6 lines)	yes (2 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+wipe-loop-aborts-on-throw	packets/dia-20261220-1814/wipe-loop-aborts-on-throw	yes	yes	yes	yes (6 lines)	yes (2 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+custody-read-fails-as-nothing-held	packets/dia-20261220-1824/custody-read-fails-as-nothing-held	yes	yes	yes	yes (7 lines)	yes (2 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+hls-vod-cleanup-swallowed	packets/dia-20261220-1824/hls-vod-cleanup-swallowed	yes	yes	yes	yes (6 lines)	yes (2 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+lease-close-ignores-cancellation	packets/dia-20261220-1824/lease-close-ignores-cancellation	yes	yes	yes	yes (6 lines)	yes (2 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+mail-action-loses-the-server-answer	packets/dia-20261220-1824/mail-action-loses-the-server-answer	yes	yes	yes	yes (6 lines)	yes (2 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+mailing-default-switches-on-storage-failure	packets/dia-20261220-1824/mailing-default-switches-on-storage-failure	yes	yes	yes	yes (6 lines)	yes (2 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+shader-bake-returns-its-input	packets/dia-20261220-1824/shader-bake-returns-its-input	yes	yes	yes	yes (6 lines)	yes (2 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+align-the-conflict-banner-token	packets/dia-20261220-1859/align-the-conflict-banner-token	yes	yes	yes	yes (5 lines)	yes (2 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+cap-the-unsent-store	packets/dia-20261220-1859/cap-the-unsent-store	yes	yes	yes	yes (7 lines)	yes (2 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+pass-the-override-policy	packets/dia-20261220-1859/pass-the-override-policy	yes	yes	yes	yes (6 lines)	yes (2 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+publish-the-audio-state	packets/dia-20261220-1859/publish-the-audio-state	yes	yes	yes	yes (7 lines)	yes (2 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+count-unread-custody-entries	packets/dia-20261220-1920/count-unread-custody-entries	yes	yes	yes	yes (7 lines)	yes (2 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+keep-the-mail-status	packets/dia-20261220-1920/keep-the-mail-status	yes	yes	yes	yes (7 lines)	yes (2 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+report-close-cancellation	packets/dia-20261220-1920/report-close-cancellation	yes	yes	yes	yes (7 lines)	yes (2 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+report-what-cleanup-left	packets/dia-20261220-1920/report-what-cleanup-left	yes	yes	yes	yes (7 lines)	yes (2 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+expose-observation-presence	packets/dia-20261220-2204/expose-observation-presence	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+keep-preview-on-mailing-storage-error	packets/dia-20261220-2204/keep-preview-on-mailing-storage-error	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+report-shader-rewrite-unavailable	packets/dia-20261220-2204/report-shader-rewrite-unavailable	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+show-rejected-font-drop-count	packets/dia-20261220-2204/show-rejected-font-drop-count	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+bound-transcribe-counters-read	packets/dia-20261220-2243/bound-transcribe-counters-read	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+explain-video-source-refusal	packets/dia-20261220-2243/explain-video-source-refusal	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+read-media-title-with-safe-fallback	packets/dia-20261220-2243/read-media-title-with-safe-fallback	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+record-two-nonreservation-mail-outcomes	packets/dia-20261220-2243/record-two-nonreservation-mail-outcomes	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-hls-state-recovery	packets/dia-20261220-2330/implement-hls-state-recovery	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-recoverable-fence-refusal	packets/dia-20261220-2330/implement-recoverable-fence-refusal	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+report-what-cleanup-left	packets/dia-20261220-2335/report-what-cleanup-left	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-close-termination-reason	packets/dia-20261221-0059/implement-close-termination-reason	yes	yes	yes	yes (7 lines)	yes (2 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-mail-status-answer	packets/dia-20261221-0059/implement-mail-status-answer	yes	yes	yes	yes (6 lines)	yes (2 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-custody-unread-report	packets/dia-20261221-0229/implement-custody-unread-report	yes	yes	yes	yes (7 lines)	yes (2 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-override-policy-sites	packets/dia-20261221-0229/implement-override-policy-sites	yes	yes	yes	yes (7 lines)	yes (2 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-none-publish-is-stored	packets/dia-20261221-0316/implement-none-publish-is-stored	yes	yes	yes	yes (9 lines)	yes (3 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-one-client-version-token	packets/dia-20261221-0318/implement-one-client-version-token	yes	yes	yes	yes (9 lines)	yes (3 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-shader-bake-refusal	packets/dia-20261221-0331/implement-shader-bake-refusal	yes	yes	yes	yes (8 lines)	yes (3 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-share-url-memory-read	packets/dia-20261221-0334/implement-share-url-memory-read	yes	yes	yes	yes (8 lines)	yes (3 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-command-refusal-truth	packets/dia-20261221-0402/implement-command-refusal-truth	yes	yes	yes	yes (11 lines)	yes (3 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-reload-guard-without-storage	packets/dia-20261221-0402/implement-reload-guard-without-storage	yes	yes	yes	yes (8 lines)	yes (3 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-emitglsl-typed-refusal	packets/dia-20261221-0417/implement-emitglsl-typed-refusal	yes	yes	yes	yes (7 lines)	yes (3 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-report-unsaved-mailing-layout	packets/dia-20261221-0417/implement-report-unsaved-mailing-layout	yes	yes	yes	yes (7 lines)	yes (4 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-bake-reports-its-rewrite-count	packets/dia-20261221-0445/implement-bake-reports-its-rewrite-count	yes	yes	yes	yes (10 lines)	yes (3 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-report-legacy-fold-migration	packets/dia-20261221-0445/implement-report-legacy-fold-migration	yes	yes	yes	yes (8 lines)	yes (3 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-token-read-reports-its-failure	packets/dia-20261221-0520/implement-token-read-reports-its-failure	yes	yes	yes	yes (10 lines)	yes (5 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-multiplier-reports-why-it-is-one	packets/dia-20261221-0531/implement-multiplier-reports-why-it-is-one	yes	yes	yes	yes (7 lines)	yes (3 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-recovery-read-reports-a-corrupt-record	packets/dia-20261221-0531/implement-recovery-read-reports-a-corrupt-record	yes	yes	yes	yes (7 lines)	yes (3 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+report-delivered-hud-grain-bytes	packets/dia-20261221-0539/report-delivered-hud-grain-bytes	yes	yes	yes	yes (8 lines)	yes (3 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-stash-backup-reports-its-state	packets/dia-20261221-0616/implement-stash-backup-reports-its-state	yes	yes	yes	yes (8 lines)	yes (3 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+report-hls-vod-refusals	packets/dia-20261221-0639/report-hls-vod-refusals	yes	yes	yes	yes (8 lines)	yes (3 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+report-node-source-refusals	packets/dia-20261221-0639/report-node-source-refusals	yes	yes	yes	yes (8 lines)	yes (3 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-audio-selection-wiring-receipt	packets/dia-20261221-0657/implement-audio-selection-wiring-receipt	yes	yes	yes	yes (11 lines)	yes (4 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-shelf-load-distinguishes-a-missing-archive	packets/dia-20261221-0701/implement-shelf-load-distinguishes-a-missing-archive	yes	yes	yes	yes (7 lines)	yes (3 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-editor-draft-read-is-not-an-absence	packets/dia-20261221-0746/implement-editor-draft-read-is-not-an-absence	yes	yes	yes	yes (6 lines)	yes (3 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+report-dead-tests-in-the-audio-crop-timing-families	packets/dia-20261221-0752/report-dead-tests-in-the-audio-crop-timing-families	yes	yes	yes	yes (11 lines)	yes (3 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+report-middots-test-surfaces-and-what-their-green-means	packets/dia-20261221-0833/report-middots-test-surfaces-and-what-their-green-means	yes	yes	yes	yes (6 lines)	yes (3 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-entropy-provenance-names-why-a-source-fell-back	packets/dia-20261221-1048/implement-entropy-provenance-names-why-a-source-fell-back	yes	yes	yes	yes (4 lines)	yes (1 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-logo-cache-read-reports-which-state-it-is-in	packets/dia-20261221-1048/implement-logo-cache-read-reports-which-state-it-is-in	yes	yes	yes	yes (5 lines)	yes (1 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-share-revocation-time-is-not-silently-null	packets/dia-20261221-1121/implement-share-revocation-time-is-not-silently-null	yes	yes	yes	yes (3 lines)	yes (1 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-library-load-failure-is-not-readiness	packets/dia-20261221-1133/implement-library-load-failure-is-not-readiness	yes	yes	yes	yes (5 lines)	yes (1 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-lease-acquire-refusal-names-its-reason	packets/dia-20261221-1157/implement-lease-acquire-refusal-names-its-reason	yes	yes	yes	yes (4 lines)	yes (5 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-scope-hash-failure-is-not-a-null-scope	packets/dia-20261221-1157/implement-scope-hash-failure-is-not-a-null-scope	yes	yes	yes	yes (4 lines)	yes (2 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-late-handoff-is-a-recorded-violation	packets/dia-20261221-1304/implement-late-handoff-is-a-recorded-violation	yes	yes	yes	yes (4 lines)	yes (2 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-v2-marker-without-its-binding-is-not-a-legacy-marker	packets/dia-20261221-1304/implement-v2-marker-without-its-binding-is-not-a-legacy-marker	yes	yes	yes	yes (4 lines)	yes (2 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-impossible-headroom-is-not-published	packets/dia-20261221-1318/implement-impossible-headroom-is-not-published	yes	yes	yes	yes (4 lines)	yes (2 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-cadence-window-is-one-clock	packets/dia-20261221-1352/implement-cadence-window-is-one-clock	yes	yes	yes	yes (4 lines)	yes (2 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-unreadable-scope-is-not-nothing-unsent	packets/dia-20261221-1353/implement-unreadable-scope-is-not-nothing-unsent	yes	yes	yes	yes (4 lines)	yes (2 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-work-line-counts-its-own-samples	packets/dia-20261221-1353/implement-work-line-counts-its-own-samples	yes	yes	yes	yes (4 lines)	yes (2 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-interval-walk-starts-at-the-window-edge	packets/dia-20261221-1355/implement-interval-walk-starts-at-the-window-edge	yes	yes	yes	yes (4 lines)	yes (3 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-unreadable-status-is-not-nothing-held	packets/dia-20261221-1355/implement-unreadable-status-is-not-nothing-held	yes	yes	yes	yes (4 lines)	yes (2 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-write-failure-reaches-its-reader	packets/dia-20261221-1356/implement-write-failure-reaches-its-reader	yes	yes	yes	yes (4 lines)	yes (3 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-read-boundary-reports-its-failure	packets/dia-20261221-1404/implement-read-boundary-reports-its-failure	yes	yes	yes	yes (4 lines)	yes (2 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-aspect-fit-publishes-one-fit	packets/dia-20261221-1410/implement-aspect-fit-publishes-one-fit	yes	yes	yes	yes (4 lines)	yes (2 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-mail-failure-keeps-its-own-answer	packets/dia-20261221-1412/implement-mail-failure-keeps-its-own-answer	yes	yes	yes	yes (4 lines)	yes (2 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-geometry-refusal-names-its-reason	packets/dia-20261221-1441/implement-geometry-refusal-names-its-reason	yes	yes	yes	yes (4 lines)	yes (4 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-mail-family-guards-the-other-three-reads	packets/dia-20261221-1447/implement-mail-family-guards-the-other-three-reads	yes	yes	yes	yes (6 lines)	yes (4 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-push-refusal-names-why-it-did-not-land	packets/dia-20261221-1459/implement-push-refusal-names-why-it-did-not-land	yes	yes	yes	yes (3 lines)	yes (9 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-s2-exempts-the-engine-it-declares	packets/dia-20261221-1951/implement-s2-exempts-the-engine-it-declares	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-expose-observation-presence	packets/dia-20261221-2002/implement-expose-observation-presence	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-report-shader-rewrite-unavailable	packets/dia-20261221-2008/implement-report-shader-rewrite-unavailable	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-explain-video-source-refusal	packets/dia-20261221-2009/implement-explain-video-source-refusal	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-f2-exemption-reads-the-modules-own-spelling	packets/dia-20261221-2017/implement-f2-exemption-reads-the-modules-own-spelling	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-f2-counts-its-own-false-positives	packets/dia-20261221-2019/implement-f2-counts-its-own-false-positives	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-counts-mode-names-its-unmapped-families	packets/dia-20261221-2028/implement-counts-mode-names-its-unmapped-families	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-media-title-reads-with-its-own-fallback	packets/dia-20261221-2031/implement-media-title-reads-with-its-own-fallback	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-counts-rows-wait-for-a-complete-count	packets/dia-20261221-2049/implement-counts-rows-wait-for-a-complete-count	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-media-title-display-reads-the-property	packets/dia-20261221-2049/implement-media-title-display-reads-the-property	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-interval-walk-starts-at-the-window-edge	packets/dia-20261221-2130/implement-interval-walk-starts-at-the-window-edge	yes	yes	yes	yes (6 lines)	yes (3 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-termination-reason-snapshots-its-exit-decision	packets/dia-20261221-2211/implement-termination-reason-snapshots-its-exit-decision	yes	yes	yes	yes (2 lines)	yes (2 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-srt-missing-end-is-not-a-bad-timestamp	packets/dia-20261221-2232/implement-srt-missing-end-is-not-a-bad-timestamp	yes	yes	yes	yes (7 lines)	yes (3 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-present-record-refusal-names-its-reason	packets/dia-20261221-2256/implement-present-record-refusal-names-its-reason	yes	yes	yes	yes (8 lines)	yes (3 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-export-line-failure-names-itself	packets/dia-20261221-2350/implement-export-line-failure-names-itself	yes	yes	yes	yes (4 lines)	yes (2 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-embedded-cue-refusals-name-their-cause	packets/dia-20261222-0018/implement-embedded-cue-refusals-name-their-cause	yes	yes	yes	yes (4 lines)	yes (2 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-windowed-restore-clamps-to-the-visible-frame	packets/dia-20261222-0037/implement-windowed-restore-clamps-to-the-visible-frame	yes	yes	yes	yes (5 lines)	yes (3 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+report-zoomed-rail-origin-against-the-ceiling	packets/dia-20261222-0039/report-zoomed-rail-origin-against-the-ceiling	yes	yes	yes	yes (5 lines)	yes (3 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-swift-typecheck-gate-says-clean-only-when-the-compiler-is	packets/dia-20261222-0213/implement-swift-typecheck-gate-says-clean-only-when-the-compiler-is	yes	yes	yes	yes (6 lines)	yes (3 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-overlay-trace-reports-the-edge-it-leaves	packets/dia-20261222-0214/implement-overlay-trace-reports-the-edge-it-leaves	yes	yes	yes	yes (6 lines)	yes (3 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-colour-refusal-names-its-cause	packets/dia-20261222-0540/implement-colour-refusal-names-its-cause	yes	yes	yes	yes (4 lines)	yes (3 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-unreadable-directory-is-not-an-empty-folder	packets/dia-20261222-0554/implement-unreadable-directory-is-not-an-empty-folder	yes	yes	yes	yes (4 lines)	yes (3 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-packet-outcome-names-why-no-cue	packets/dia-20261222-0636/implement-packet-outcome-names-why-no-cue	yes	yes	yes	yes (1 lines)	yes (14 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-ass-packet-refusals-name-their-guard	packets/dia-20261222-0712/implement-ass-packet-refusals-name-their-guard	yes	yes	yes	yes (1 lines)	yes (19 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-scale-refusal-names-which-bound	packets/dia-20261222-0712/implement-scale-refusal-names-which-bound	yes	yes	yes	yes (1 lines)	yes (7 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-overlay-trace-names-fractional-and-two-edge-overflow	packets/dia-20261222-0739/implement-overlay-trace-names-fractional-and-two-edge-overflow	yes	yes	yes	yes (2 lines)	yes (9 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+report-audit-todays-sourceless-cards	packets/dia-20261222-0750/report-audit-todays-sourceless-cards	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-a-failed-load-can-be-retried	packets/dia-20261222-1016/implement-a-failed-load-can-be-retried	yes	yes	yes	yes (1 lines)	yes (9 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-integrity-kind-is-bound-to-the-route	packets/dia-20261222-1102/implement-integrity-kind-is-bound-to-the-route	yes	yes	yes	yes (1 lines)	yes (5 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-a-budget-refusal-is-its-own-answer	packets/dia-20261222-1147/implement-a-budget-refusal-is-its-own-answer	yes	yes	yes	yes (1 lines)	yes (5 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+review-the-released-token-refusal-spec	packets/dia-20261222-1153/review-the-released-token-refusal-spec	yes	yes	yes	yes (1 lines)	yes (5 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+review-the-token-ledger-transition-table	packets/dia-20261222-1158/review-the-token-ledger-transition-table	yes	yes	yes	yes (1 lines)	yes (5 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+review-the-token-ledger-chain	packets/dia-20261222-1204/review-the-token-ledger-chain	yes	yes	yes	yes (1 lines)	yes (9 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+review-the-token-ledger-refusal-chain	packets/dia-20261222-1207/review-the-token-ledger-refusal-chain	yes	yes	yes	yes (1 lines)	yes (11 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+review-the-token-ledger-reached-state	packets/dia-20261222-1214/review-the-token-ledger-reached-state	yes	yes	yes	yes (2 lines)	yes (11 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+review-the-token-ledger-each-field-once	packets/dia-20261222-1219/review-the-token-ledger-each-field-once	yes	yes	yes	yes (2 lines)	yes (13 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+review-the-token-ledger-the-headers-scope	packets/dia-20261222-1224/review-the-token-ledger-the-headers-scope	yes	yes	yes	yes (3 lines)	yes (13 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-the-admission-table-refuses-malformed-facts	packets/dia-20261222-1236/implement-the-admission-table-refuses-malformed-facts	yes	yes	yes	yes (2 lines)	yes (8 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+review-the-malformed-fact-precheck	packets/dia-20261222-1256/review-the-malformed-fact-precheck	yes	yes	yes	yes (2 lines)	yes (5 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+review-the-chapter-publish-commit-proof	packets/dia-20261222-1400/review-the-chapter-publish-commit-proof	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+review-the-malformed-guards-order	packets/dia-20261222-1400/review-the-malformed-guards-order	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+review-the-observation-surface-publish-sites	packets/dia-20261222-1400/review-the-observation-surface-publish-sites	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+review-the-one-tree-reference	packets/dia-20261222-1400/review-the-one-tree-reference	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+review-the-witness-scope-lines	packets/dia-20261222-1400/review-the-witness-scope-lines	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-a-heartbeat-names-which-silence	packets/dia-20261222-1405/implement-a-heartbeat-names-which-silence	yes	yes	yes	yes (1 lines)	yes (4 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-a-hold-answers-no-proposal-not-zero	packets/dia-20261222-1405/implement-a-hold-answers-no-proposal-not-zero	yes	yes	yes	yes (1 lines)	yes (4 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-a-lifecycle-mark-answers-what-it-did	packets/dia-20261222-1405/implement-a-lifecycle-mark-answers-what-it-did	yes	yes	yes	yes (1 lines)	yes (4 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-a-refused-feed-leaves-its-reason	packets/dia-20261222-1405/implement-a-refused-feed-leaves-its-reason	yes	yes	yes	yes (1 lines)	yes (4 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-presence-is-measured-without-throwing	packets/dia-20261222-1405/implement-presence-is-measured-without-throwing	yes	yes	yes	yes (1 lines)	yes (4 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-the-grain-default-has-one-owner	packets/dia-20261222-1405/implement-the-grain-default-has-one-owner	yes	yes	yes	yes (1 lines)	yes (4 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-the-presenter-can-see-the-pixel-aspect	packets/dia-20261222-1405/implement-the-presenter-can-see-the-pixel-aspect	yes	yes	yes	yes (1 lines)	yes (4 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-the-proof-type-is-mintable-in-place	packets/dia-20261222-1405/implement-the-proof-type-is-mintable-in-place	yes	yes	yes	yes (1 lines)	yes (4 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-the-stored-grain-size-reaches-the-runtime	packets/dia-20261222-1405/implement-the-stored-grain-size-reaches-the-runtime	yes	yes	yes	yes (1 lines)	yes (4 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-an-issuer-names-why-it-refused	packets/dia-20261222-1445/implement-an-issuer-names-why-it-refused	yes	yes	yes	yes (1 lines)	yes (5 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+report-the-chapter-publish-test-blind-to-publish	packets/dia-20261222-1500/report-the-chapter-publish-test-blind-to-publish	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+report-the-malformed-guard-test-borrowed-verdict	packets/dia-20261222-1500/report-the-malformed-guard-test-borrowed-verdict	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+report-the-one-tree-test-subset-only	packets/dia-20261222-1500/report-the-one-tree-test-subset-only	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+report-the-publish-site-test-counts-one	packets/dia-20261222-1500/report-the-publish-site-test-counts-one	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+report-the-witness-scope-test-blind-to-scope	packets/dia-20261222-1500/report-the-witness-scope-test-blind-to-scope	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+review-the-chapter-publish-test	packets/dia-20261222-1500/review-the-chapter-publish-test	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+review-the-malformed-guard-test	packets/dia-20261222-1500/review-the-malformed-guard-test	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+review-the-publish-site-test	packets/dia-20261222-1500/review-the-publish-site-test	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+review-the-witness-scope-test	packets/dia-20261222-1500/review-the-witness-scope-test	yes	no	yes	-	-	red	no arms.tsv	2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-a-refused-selection-names-why	packets/dia-20261222-1533/implement-a-refused-selection-names-why	yes	yes	yes	yes (1 lines)	yes (5 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-a-backend-refusal-keeps-its-code	packets/dia-20261222-1600/implement-a-backend-refusal-keeps-its-code	yes	yes	yes	yes (1 lines)	yes (5 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-a-fontsize-refusal-names-its-cause	packets/dia-20261222-1800/implement-a-fontsize-refusal-names-its-cause	yes	yes	yes	yes (1 lines)	yes (5 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
+implement-a-missing-transfer-is-not-an-out-of-route-value	packets/dia-20261222-1805/implement-a-missing-transfer-is-not-an-out-of-route-value	yes	yes	yes	yes (1 lines)	yes (5 lines)	green		2026-12-22T18:21Z, tools/check-arm-colours.py over the tree
