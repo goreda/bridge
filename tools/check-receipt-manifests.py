@@ -171,9 +171,46 @@ def digest_roles(line):
     return out
 
 
+PRIVATE_REF = re.compile(r'return-evidence=ledger-([a-z0-9-]+)#(\d+)')
+PRIVATE_SRC = re.compile(r'^private ledger ([a-z0-9-]+)#(\d+)$')
+
+
+def private_evidence(line):
+    """None when this row's private reference is allowed, else the problem. Rule 184, main 2026-12-22 21:45.
+
+    The shortcut is for evidence that was deliberately moved out of the public tree, not for a row that could not be
+    resolved. So it is accepted only when the row says so in a form the gate can hold it to: `packet=private` in the
+    row, or a verdict_source of `private ledger <id>#<n>` together with the same `return-evidence=ledger-<id>#<n>` in
+    the status. A private-looking string alone is not enough - that was the first version, and it stopped asking
+    whether the packet was public at all.
+    """
+    m = PRIVATE_REF.search(line)
+    if not m:
+        return None
+    if 'packet=private' in line:
+        return None
+    cells = line.split('\t')
+    i = dispatch_status_index()
+    status = cells[i] if len(cells) > i else ''
+    src = cells[i + 1] if len(cells) > i + 1 else ''
+    sid, n = m.group(1), m.group(2)
+    sm = PRIVATE_SRC.match(src.strip())
+    if not sm:
+        return ('a private reference in the status needs the same reference in verdict_source as '
+                '`private ledger %s#%s`, or `packet=private` in the row' % (sid, n))
+    if sm.group(1) != sid:
+        return 'private ledger id disagrees: status cites %s, verdict_source cites %s' % (sid, sm.group(1))
+    if sm.group(2) != n:
+        return 'private ledger line disagrees: status cites #%s, verdict_source cites #%s' % (n, sm.group(2))
+    return None
+
+
 def check_line(path, line):
     """([problems], packet_resolved)."""
     packets = packets_for_row(path, line)
+    if packets and PRIVATE_REF.search(line):
+        problem = private_evidence(line)
+        return ([problem] if problem else []), True
     roles = digest_roles(line)
     every = [d for d, _ in roles]
     claims = [d for d, r in roles if r != 'file']

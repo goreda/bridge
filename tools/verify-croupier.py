@@ -79,6 +79,29 @@ def find_clone(name, explicit, env_name):
 
 
 PEER_SOURCE = re.compile(r'^(peer record|desk run) \d{2}:\d{2}(:\d{2})?\b')
+# Rule 184 (main, 2026-12-22 21:45): a row whose evidence lives in the private ledger says so in verdict_source and
+# carries the same reference in its status. The reference is allowed because the evidence was deliberately moved out of
+# the public tree, not because the row could not be resolved - so the two cells must agree on the id and the line.
+PRIVATE_SRC = re.compile(r'^private ledger ([a-z0-9-]+)#(\d+)$')
+PRIVATE_STATUS = re.compile(r'return-evidence=ledger-([a-z0-9-]+)#(\d+)')
+
+
+def private_source_problem(status, src):
+    """None when the private provenance is allowed, else (code, detail)."""
+    pm = PRIVATE_SRC.match(src.strip())
+    if not pm:
+        return None
+    st = PRIVATE_STATUS.search(status)
+    if not st:
+        return ('VERDICT_SOURCE_PRIVATE_UNCOUPLED',
+                'status carries no return-evidence=ledger-<id>#<n> for this reference')
+    if st.group(1) != pm.group(1):
+        return ('VERDICT_SOURCE_PRIVATE_ID',
+                'status cites ledger %s, verdict_source cites %s' % (st.group(1), pm.group(1)))
+    if st.group(2) != pm.group(2):
+        return ('VERDICT_SOURCE_PRIVATE_LINE',
+                'status cites line #%s, verdict_source cites #%s' % (st.group(2), pm.group(2)))
+    return None
 
 
 def read_tsv(path, header=None):
@@ -357,6 +380,14 @@ def main():
         # card's own run.sh and recorded what it measured (main, 2026-12-21 22:08, the in2 cards the lab answered
         # read-only). Either is a source, not an empty one - `-` is what an empty one looks like.
         if PEER_SOURCE.match(src.strip()):
+            vchecked += 1
+            continue
+        pprob = private_source_problem(status, src)
+        if pprob:
+            print(pprob[0], card, src, '(%s)' % pprob[1])
+            vbad += 1
+            continue
+        if PRIVATE_SRC.match(src.strip()):
             vchecked += 1
             continue
         if ':' not in src or not src.rpartition(':')[2].isdigit():

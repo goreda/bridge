@@ -2512,3 +2512,25 @@ The rule, so that a reset can never be the reason a row is missing:
    patch or commit that carried it, and the report says which commit that was. `git reset --hard` discards work;
    it does not delete what is on main, and a lane that reports a deletion should be asked for the row's text and
    the commit it was written in before anyone restores anything.
+
+## 184. A public row records the state change, the private ledger records the evidence (main, 2026-12-22 21:45)
+
+- A `DISPATCH.tsv` row is public. It may say what state a card is in - `placed`, `returned`, `returned-source-limited`,
+  `landed` - the packet it came back under, the date, and a stable private reference of the form
+  `return-evidence=ledger-<ledger-id>#<n>`.
+- It may not carry the peer message id that returned the work, or the MANIFEST sha256 of a packet that is not public. Both
+  are disclosures: the first names lab-internal traffic, the second identifies a non-public artifact. Tonight eighteen rows
+  were written with both and refused before landing.
+- The peer id, the packet digest and what the return carried live in the private ledger, one line per card, under the id
+  the public row cites. The evidence is not lost; it is not published.
+- `tools/check-receipt-manifests.py` accepts a private reference in place of the digest for a row that says
+  `packet=private`, or for a row whose two cells agree as the next bullet requires. For a public packet the digest
+  rule stands unchanged: a receipt names the image it measured.
+- A row whose provenance is private says so in both cells: `verdict_source` reads
+  `private ledger <ledger-id>#<n>` and `status` carries the same `return-evidence=ledger-<ledger-id>#<n>`. The id and
+  the line must agree; a disagreement is a red that names which of the two disagrees, and `verify-croupier` says
+  which cell cited what.
+- The reference is allowed because the evidence was deliberately moved out of the public tree, not because the row
+  could not be resolved. A private-looking reference with no matching status reference, on a row whose packet does
+  resolve, stays red - the first version of this checker accepted any private-looking string and stopped asking
+  whether the packet was public at all, which is the same defect as a rule applied to work it was never about.
