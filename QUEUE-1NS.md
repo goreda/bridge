@@ -2712,3 +2712,12 @@ Both labs emptied at 03:25 (0316 and 0318 returned). 1ns gets the next card from
 | `review-the-token-ledger-the-headers-scope` | `packets/dia-20261222-1224/review-the-token-ledger-the-headers-scope` | `private` | the last of the token-ledger reading cards: the SPEC states in one sentence that the single-pass rule covers CALL rows, and that the EVIDENCE header is metadata the rule does not enter - no behaviour change, the missing piece was the written scope - and a new gate line measures that the sentence exists, so deleting it turns the card red. A reading card: no change, no patch, no LEDGER row and no base; read `SPEC.md`, `files/pins.tsv`, the synthetic capture and `files/arms.tsv`; the desk runs `bash run.sh`. `PACKET_MANIFEST_OK rows=24 sha256=7835c773619107e7d55d6ba8d05b4c3932503a2d9774f7509f4682354b867ade` |
 
 | `implement-a-refused-selection-names-why` | `packets/dia-20261222-1533/implement-a-refused-selection-names-why` | `private` | **unassigned cut, not for 1ns**: 1ns has no product-source permission, so a card whose answer needs reading or changing product code cannot be sent to it however cleanly it is written. Held on the bridge pending the owner's source-access decision; if it is granted this is the first card that goes, and if not it dies here. Twelve files, manifest rows=11; the packet's `bash run.sh` measures shape and arms only - `wrapper_checks=6 capture_expected=8 fail=0` - so the implementation is **NOT_RUN**. |
+
+## 2026-12-22 17:46 - 1ns-227 v2 CLOSED: the field the card is about does not exist at c9ea6c9a
+
+Ops measured it at `c9ea6c9a723725aba2eeac67382f28f41fbc9a62`, whole-tree grep of `goreda/gorav`, not one file:
+`scaledBorderAndShadow` appears **0 times**; the file the card names (`ASSParser.swift`, 25,321 B) does not carry it.
+The card was held for a re-cut against the delivery tip; the re-cut condition cannot be met because its subject is gone.
+
+Disposition: **closed**, not re-cut and not parked again. Re-scoping is the only route back, and it opens only on evidence
+showing where the field moved - not on another reading of the old packet.

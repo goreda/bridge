@@ -108,6 +108,15 @@ public final class FFmpegSoftwareDecoder: LocalVideoDecoder, SeekProviding, Seek
 
     // MARK: queue-owned state (nativeQueue only - no access outside a queue turn)
     private let nativeQueue = DispatchQueue(label: "gorav.ffmpeg-software-decoder.native")
+    /// Queue-owned: re-armed when an open begins, taken by the first frame that knows
+    /// the zero-copy outcome. Observation only, it decides nothing.
+    private var decodeLineGate = GorAVDecodeLine.Gate()
+    /// Queue-owned (M1a): re-armed when an open begins, taken by the first frame the
+    /// decoder DELIVERS. Observation only, it decides nothing.
+    private var firstFrameGate = GorAVFirstFrameLine.Gate()
+    /// Queue-owned (M1a): monotonic mark taken when an open begins; the first delivered
+    /// frame measures its distance from it. Cleared when the line is printed.
+    private var openUptimeNanos: UInt64?
     /// v4: entrance detection for the owner queue. A public API entered
     /// while ALREADY on this queue can only come from a borrow body
     /// (re-entrancy) and is refused, never deadlocked; borrow accessors use
@@ -1078,6 +1087,9 @@ public final class FFmpegSoftwareDecoder: LocalVideoDecoder, SeekProviding, Seek
         let sid = session.epoch
         try await withCheckedThrowingContinuation { (cont: CheckedContinuation<Void, Error>) in
             nativeQueue.sync {
+                decodeLineGate.rearm()
+                firstFrameGate.rearm()
+                openUptimeNanos = DispatchTime.now().uptimeNanoseconds
                 // r6: attempt-local slot, visible to failure teardown; stays nil
                 // for rejections that precede allocation (no teardown of anything).
                 var attemptSlotForTeardown: UnsafeMutablePointer<GorAVInterruptSlot>?
@@ -1249,14 +1261,25 @@ public final class FFmpegSoftwareDecoder: LocalVideoDecoder, SeekProviding, Seek
                     var videoCount = 0, audioCount = 0, otherCount = 0, subtitleCount = 0
                     var videoIndex: Int32 = -1
                     var audioIndex: Int32 = -1
+                    // Same selection rule as the audio decoder (2026-12-14): the container's
+                    // DEFAULT-DISPOSITION audio stream is the one admission and the audio sibling
+                    // look at; the first audio stream is only the fallback when none is marked.
+                    var defaultAudioIndex: Int32 = -1
                     for i in 0..<Int32(fmtCtx.pointee.nb_streams) {
                         switch fmtCtx.pointee.streams[Int(i)]?.pointee.codecpar?.pointee.codec_type ?? AVMEDIA_TYPE_UNKNOWN {
                         case AVMEDIA_TYPE_VIDEO: videoCount += 1; if videoIndex < 0 { videoIndex = i }
-                        case AVMEDIA_TYPE_AUDIO: audioCount += 1; if audioIndex < 0 { audioIndex = i }
+                        case AVMEDIA_TYPE_AUDIO:
+                            audioCount += 1
+                            if defaultAudioIndex < 0,
+                               gorav_r10_stream_disposition(fmtCtx, i) & gorav_r10_disposition_default() != 0 {
+                                defaultAudioIndex = i
+                            }
+                            if audioIndex < 0 { audioIndex = i }
                         case AVMEDIA_TYPE_SUBTITLE: subtitleCount += 1
                         default: otherCount += 1
                         }
                     }
+                    if defaultAudioIndex >= 0 { audioIndex = defaultAudioIndex }
                     let codecID = videoIndex >= 0
                         ? (fmtCtx.pointee.streams[Int(videoIndex)]?.pointee.codecpar?.pointee.codec_id ?? AV_CODEC_ID_NONE)
                         : AV_CODEC_ID_NONE
@@ -1412,6 +1435,13 @@ public final class FFmpegSoftwareDecoder: LocalVideoDecoder, SeekProviding, Seek
                     self.pendingOpened = .opened(videoCodec: codecName,
                                                  width: Int(localCtx!.pointee.width),
                                                  height: Int(localCtx!.pointee.height))
+                    // M1a: the open record, once per open and before any frame line.
+                    // candidate is this decoder's own term: vt when a VideoToolbox
+                    // attach was attempted and admitted, sw otherwise.
+                    GorAVLogLines.defaultSink(GorAVLogLines.openLine(
+                        path: resolvedPath,
+                        candidate: (self.l3HW?.receipt.attempted == true
+                                    && self.l3HW?.receipt.attachResult == 0) ? "vt" : "sw"))
                     openGeneration += 1
                     let token = try SourceToken(instanceID: sourceInstanceID, openGeneration: openGeneration)
                     let seekSession = try SeekSessionID(rawValue: sid)
@@ -1624,6 +1654,15 @@ public final class FFmpegSoftwareDecoder: LocalVideoDecoder, SeekProviding, Seek
                 // pixel-format classification does not apply to it (it has
                 // no CPU planes by design).
                 let zeroCopyVT = kept.pointee.format == gorav_l3_pixfmt_videotoolbox() && (self.l3HW?.zeroCopyArmed ?? false)
+                if decodeLineGate.take() {
+                    GorAVLogLines.defaultSink(GorAVDecodeLine.line(
+                        zeroCopy: zeroCopyVT,
+                        attempted: self.l3HW?.receipt.attempted ?? false,
+                        fallbackArmed: self.l3HW?.receipt.fallbackArmed ?? false,
+                        recordedReason: GorAVDecodeLine.reason(
+                            recorded: self.l3HW?.receipt.fallbackReason,
+                            attachResult: self.l3HW?.receipt.attachResult)))
+                }
                 if !zeroCopyVT, L3PixelPolicy.classification(kept.pointee.format) == .refuse {
                     var f: UnsafeMutablePointer<AVFrame>? = kept
                     av_frame_free(&f)
@@ -1779,6 +1818,17 @@ public final class FFmpegSoftwareDecoder: LocalVideoDecoder, SeekProviding, Seek
                                      ptsTimeBaseDen: self.l3PTSTimeBaseDen)
                 if nf.pts != nil { self.l3LastDeliveredPTS = nf.pts }
                 self.l3DeliveredCount += 1
+                // M1a: the first frame the caller receives ends the open-to-first-frame
+                // measurement. Delivered, not decoded: preroll frames above never reach here.
+                if firstFrameGate.take() {
+                    let start = openUptimeNanos
+                    openUptimeNanos = nil
+                    if let line = GorAVFirstFrameLine.line(milliseconds: start.flatMap {
+                        GorAVFirstFrameLine.milliseconds(fromUptime: $0, toUptime: DispatchTime.now().uptimeNanoseconds)
+                    }) {
+                        GorAVLogLines.defaultSink(line)
+                    }
+                }
                 return .frameDecoded(nf)
             }
             if recvRC == gorav_av_err_eof() {
@@ -2997,7 +3047,13 @@ public final class FFmpegSoftwareDecoder: LocalVideoDecoder, SeekProviding, Seek
                     // pre-seek borrow pin typed-refuses.
                     self.l3DiscardBeforePTS = nil
                     self.l3LastDeliveredPTS = nil
-                    self.l3SeekPrerollBeforePTS = ts   // native101: arm preroll skip at the seek target
+                    // K5 contract (the header above this function): a legacy seek lands on the
+                    // keyframe at or before the target; frame-exact landing belongs to the
+                    // playback core. Arming the native101 window with the target made this path
+                    // land on the target frame instead - measured 2026-12-13: 0.8 s landed frame
+                    // 20 (27 frames left, oracle[12] wanted), 1.8 s landed frame 45 (2 left,
+                    // oracle[36] wanted). Unarmed here; the coordinated/pump path keeps it.
+                    self.l3SeekPrerollBeforePTS = nil
                     self.l3SeekPrerollSkipped = 0
                     self.l3SeekPrerollSeen = 0
                     self.l3PresentationEpoch &+= 1  // wrapping: no overflow trap
