@@ -26,6 +26,8 @@ public struct SHA256 {
     public static var blockByteCount: Int { 64 }
     public static func hash<D: DataProtocol>(data: D) -> SHA256Digest { SHA256Digest() }
     public func update<D: DataProtocol>(data: D) {}
+    // Apple CryptoKit: HashFunction.update(bufferPointer:) takes the raw bytes.
+    public mutating func update(bufferPointer: UnsafeRawBufferPointer) {}
     public func finalize() -> SHA256Digest { SHA256Digest() }
 }
 
@@ -44,5 +46,7 @@ public struct SHA512 {
     public static var blockByteCount: Int { 128 }
     public static func hash<D: DataProtocol>(data: D) -> SHA512Digest { SHA512Digest() }
     public func update<D: DataProtocol>(data: D) {}
+    // Apple CryptoKit: HashFunction.update(bufferPointer:) takes the raw bytes.
+    public mutating func update(bufferPointer: UnsafeRawBufferPointer) {}
     public func finalize() -> SHA512Digest { SHA512Digest() }
 }

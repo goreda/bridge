@@ -69,6 +69,19 @@ def platform_override(err, idx):
 AMBIGUOUS = re.compile(r"ambiguous use of '([^']+)'|'([^']+)' is ambiguous for type lookup")
 
 
+
+def ctype_declared_in_glibc(name, swiftc, common, cache):
+    key = "glibc:" + name
+    if key in cache:
+        return cache[key]
+    src = "import Glibc\nlet _probe_type: %s? = nil\n" % name
+    path = "/tmp/rig-glibc-%s.swift" % name
+    Path(path).write_text(src)
+    probe = subprocess.run([str(swiftc), "-typecheck", "-swift-version", "5"] + common + [path],
+                           capture_output=True, text=True)
+    cache[key] = probe.returncode == 0
+    return cache[key]
+
 def ambiguous_modules(name, swiftc, common, cache):
     """Which modules declare this name: evidence that a collision is between two C modules."""
     if name in cache:
@@ -90,6 +103,19 @@ def ambiguous_modules(name, swiftc, common, cache):
             found.append(module)
     cache[name] = found
     return found
+
+
+# macOS-only Foundation API: Linux Foundation has the type, not the member. Each entry carries the
+# API it is and where it is established, so the platform claim names the member and its source.
+MACOS_ONLY = {
+    "volumeAvailableCapacityForImportantUsageKey":
+        "URLResourceKey, macOS 10.13+ (Apple Foundation); Linux Foundation has no such key",
+    "volumeAvailableCapacityForOpportunisticUsageKey":
+        "URLResourceKey, macOS 10.13+ (Apple Foundation); Linux Foundation has no such key",
+}
+
+UNWRAP = re.compile(r"value of optional type '[^']*' \(aka 'Optional<([A-Za-z_][A-Za-z0-9_]*)>'\) must be unwrapped")
+MEMBER_GAP = re.compile(r"type '([A-Za-z_][A-Za-z0-9_.]*)' has no member '([A-Za-z_][A-Za-z0-9_]*)'")
 
 CASCADE = re.compile(r"cannot infer contextual base|cannot infer type of closure parameter|requires a contextual type|cannot infer type of expression")
 OBJC = re.compile(r"#selector'? can only be used with the Objective-C runtime"
@@ -230,6 +256,24 @@ def main():
             amb = []
             keep2 = []
             for e in real:
+                u = UNWRAP.search(e)
+                if u:
+                    ctype = u.group(1)
+                    if ctype_declared_in_glibc(ctype, swiftc, common, ambig_cache):
+                        d = DIAG.match(e)
+                        print("perfile: platform %s:%s:%s member=%s stub=Glibc (Linux'ta pointer, macOS'ta struct)" % (
+                            f, d.group(2) if d else "", d.group(3) if d else "", ctype))
+                        amb.append(e)
+                        platform += 1
+                        continue
+                g = MEMBER_GAP.search(e)
+                if g and g.group(2) in MACOS_ONLY:
+                    d = DIAG.match(e)
+                    print("perfile: platform %s:%s:%s member=%s.%s stub=Foundation (macOS-only: %s)" % (
+                        f, d.group(2) if d else "", d.group(3) if d else "", g.group(1), g.group(2), MACOS_ONLY[g.group(2)]))
+                    amb.append(e)
+                    platform += 1
+                    continue
                 m = AMBIGUOUS.search(e)
                 if m:
                     name = m.group(1) or m.group(2)
