@@ -1,0 +1,3 @@
+# desk synthetic capture: a compiler that gave up on one expression because it ran out of time. This is the shape the
+# compiler prints when it stops, not a product log and not a product path: the gate has to classify it as an error.
+files/fixture/slow.swift:12:9: error: unable to type-check this expression in reasonable time; try simplifying the expression

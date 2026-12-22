@@ -2,5 +2,5 @@ source	shipped_file	lines	bytes	sha256	what
 desk reference, no product tree	files/gate/swift-typecheck-gate.sh	-	1113	670034f5aaf70f21af20f9c038e28f8358305dbc8232f1c3e5d530e1988b8c7a	carried
 desk fixture over the real case	files/fixture/scope-error.swift	-	67	3192a2cdb2ccf760f80aa75dca84292516ef067fdead444635b8dc00f250a9cc	carried
 desk fixture over the real case	files/fixture/clean.swift	-	40	b11eabbd9875cc8defc85838b9fc64dc59ead583f64d256ac9a5874e1fb26c94	carried
-gor 1fc31c611e (the build that failed today)	files/fixture/timeout-diagnostics.txt	-	546	b552958ab9a87a17baf6661ea105a1b8505b6a3c6d123254f052d56f9d74f9f2	carried
+gor 1fc31c611e (the build that failed today)	files/fixture/timeout-diagnostics.txt	-	360	bef10660759730ae5d5526309790cec597cf57fd7914d7d889169feb8cd18904	carried
 desk fixture over the real case	files/fixture/unclassified-diagnostics.txt	-	78	8764bf3c35add87e7d771a3e1db4ca2ab0c74e9ecfebadd8269ad09e0cad398f	carried
