@@ -1,0 +1,11 @@
+# exactly the record the witness prints on a green path: header, claim, one CHECK line per assertion. Shape only: a complete green run also prints a final ALL_CHECKS_PASS line, which the checker does not read.
+EVIDENCE n=8
+CLAIM existing-api=unchanged additions=selectStreamOutcome,registerStreamOutcome,SelectionRefusal,RegistrationRefusal
+CHECK name=unregistered-refusal-names-the-index result=PASS
+CHECK name=refused-selection-moves-nothing result=PASS
+CHECK name=refused-selection-keeps-the-bool-api result=PASS
+CHECK name=undecodable-codec-is-named result=PASS
+CHECK name=refused-registration-is-counted result=PASS
+CHECK name=decodable-codec-registers result=PASS
+CHECK name=registered-stream-selects result=PASS
+CHECK name=selection-keeps-the-bool-api result=PASS

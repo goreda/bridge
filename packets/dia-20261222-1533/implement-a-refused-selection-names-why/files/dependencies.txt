@@ -1,0 +1,9 @@
+# the exact inputs this card's test target needs, so the lab can build and run it without a question.
+# the package declaration lines that prove each target exists are in the private annex, not here.
+module-under-test	GorAVSubtitles
+linked-dependency	none	the module is Foundation-only; the test target links it and nothing else
+test-target	name=run kind=executableTarget depends=GorAVSubtitles	the packet's test file is the only source in it
+debug-build	swift build	the configuration the test runs in
+test-run	swift run run	prints EVIDENCE, one CHECK line per assertion, then ALL_CHECKS_PASS
+shipping-build	swift build -c release	the configuration the product ships in; nothing in the change depends on it
+toolchain	Swift 6.0.3 on Linux	the lab's own seat reports its version; this host has no Swift toolchain
