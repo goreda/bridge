@@ -1,0 +1,9 @@
+# review-the-token-ledger-the-headers-scope: the positive control - a capture whose releasedToken row is reached by the table's
+# own route reserved -> release -> commit, with every other pair carried beside it.
+EVIDENCE rows=6
+CALL idx=1 res=c1 start=yes state=reserved op=release answer=released after=released
+CALL idx=2 res=c1 start=no state=released op=commit answer=releasedToken after=released
+CALL idx=3 res=c1 start=no state=released op=release answer=duplicateToken after=released
+CALL idx=4 res=c2 start=yes state=reserved op=commit answer=committed after=committed
+CALL idx=5 res=c2 start=no state=committed op=commit answer=duplicateToken after=committed
+CALL idx=6 res=c2 start=no state=committed op=release answer=released after=released

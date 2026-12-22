@@ -1,0 +1,13 @@
+arm1	keeps-the-state-after-is-the-tables
+arm2	keeps-every-call-and-start-state-has-a-row
+arm3	keeps-every-call-and-start-state-has-a-row
+arm4	keeps-a-start-claim-needs-no-earlier-transition
+arm5	keeps-the-start-mark-is-yes-or-no
+arm6	keeps-the-row-order-is-the-files
+arm7	keeps-a-start-claim-needs-no-earlier-transition
+arm8	keeps-each-answer-is-the-tables
+arm9	keeps-a-refusal-continues-its-own-chain
+arm10	keeps-the-row-order-is-the-files
+arm11	all
+arm12	keeps-each-field-is-carried-once
+arm13	keeps-each-field-is-carried-once
