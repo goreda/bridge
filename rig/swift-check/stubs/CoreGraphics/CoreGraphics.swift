@@ -327,3 +327,27 @@ extension CGMutablePath {
     public func addPath(_ path: CGPath) {}
     public func addPath(_ path: CGPath, transform: CGAffineTransform) {}
 }
+
+// Apple CoreGraphics/Foundation: CGRect.debugDescription, the CustomDebugStringConvertible form the
+// tree prints. Linux's Foundation CGRect does not carry it.
+import Foundation
+extension CGRect {
+    public var debugDescription: String { "({{x}}, {{y}}, {{w}}, {{h}})" }
+}
+
+// Apple CoreGraphics: CGError and the cursor calls (CGDisplayHideCursor / CGDisplayShowCursor take a
+// CGDirectDisplayID and answer a CGError).
+public enum CGError: Int32 {
+    case success = 0
+    case failure = 1000
+    case illegalArgument = 1001
+    case invalidConnection = 1002
+    case invalidContext = 1003
+    case cannotComplete = 1004
+    case notImplemented = 1006
+}
+public func CGDisplayHideCursor(_ display: CGDirectDisplayID) -> CGError { .success }
+public func CGDisplayShowCursor(_ display: CGDirectDisplayID) -> CGError { .success }
+
+// Apple CoreGraphics: CGMainDisplayID() -> CGDirectDisplayID.
+public func CGMainDisplayID() -> CGDirectDisplayID { 0 }

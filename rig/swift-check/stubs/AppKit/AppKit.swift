@@ -1255,3 +1255,64 @@ extension NSView {
 extension NSWindow {
     open class func frameRect(forContentRect contentRect: NSRect, styleMask style: StyleMask) -> NSRect { contentRect }
 }
+
+// A file that imports CoreFoundation and Darwin sees two stat types: the CoreFoundation Clang module
+// vendors its own sys/stat.h. The Darwin field is declared on that type too, so the tree's
+// `#if canImport(Darwin)` branch typechecks whichever stat it resolved.
+import CoreFoundation
+extension CoreFoundation.stat {
+    public var st_birthtimespec: timespec { st_mtim }
+}
+
+// Apple AppKit: NSEvent.rotation: CGFloat (gesture rotation, in degrees).
+extension NSEvent {
+    open var rotation: CGFloat { 0 }
+}
+
+// Apple AppKit: NSView.isDescendant(of:) -> Bool.
+extension NSView {
+    open func isDescendant(of aView: NSView) -> Bool { false }
+}
+
+// Apple AppKit: NSWindow.attachedSheet / makeFirstResponder(_:), NSApplication.modalWindow,
+// NSMenu.popUpContextMenu(_:with:for:), NSOpenPanel.
+extension NSWindow {
+    open var attachedSheet: NSWindow? { nil }
+    open func makeFirstResponder(_ responder: NSResponder?) -> Bool { false }
+}
+extension NSApplication {
+    open var modalWindow: NSWindow? { nil }
+}
+extension NSMenu {
+    // Apple AppKit: popUpContextMenu(_:with:for:) is a CLASS method on NSMenu.
+    open class func popUpContextMenu(_ menu: NSMenu, with event: NSEvent, for view: NSView) {}
+}
+open class NSOpenPanel: NSSavePanel {
+    open class func openPanel() -> NSOpenPanel { NSOpenPanel() }
+}
+
+// Apple AppKit: NSSavePanel: NSPanel, the base of NSOpenPanel.
+open class NSSavePanel: NSPanel {
+    public convenience init() { self.init(contentRect: .zero, styleMask: [], backing: .buffered, defer: false) }
+    open class func savePanel() -> NSSavePanel { NSSavePanel() }
+    open var url: URL? { nil }
+    open var urls: [URL] { [] }
+    open func runModal() -> NSApplication.ModalResponse { .OK }
+}
+
+// Apple AppKit: NSApplication.ModalResponse (rawValue 1 = OK), the answer a modal panel returns.
+extension NSApplication {
+    public struct ModalResponse: RawRepresentable, Hashable {
+        public let rawValue: Int
+        public init(rawValue: Int) { self.rawValue = rawValue }
+        public static let OK = ModalResponse(rawValue: 1)
+        public static let cancel = ModalResponse(rawValue: 0)
+        public static let `continue` = ModalResponse(rawValue: 2)
+        public static let stop = ModalResponse(rawValue: 3)
+        public static let abort = ModalResponse(rawValue: 4)
+    }
+}
+
+// macOS Foundation carries URLRequest and URLSession; on Linux they live in FoundationNetworking, so a
+// file that imports AppKit (and so Foundation) sees them here the way it does on the owner's Mac.
+@_exported import FoundationNetworking
