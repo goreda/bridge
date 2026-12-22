@@ -11901,7 +11901,7 @@ packets/dia-20261219-1810/in2-7-r2/Sources/GorAVNativeProbeKit/DemuxerPolicy.swi
 packets/dia-20261219-1810/in2-7-r2/Sources/demuxer-policy-check/main.swift	goreda/bridge@1bc06186f8131b4c95ddc0840e6c9ce608b29068	in2-7-r2	2026-12-19T18:08:28+03:00				
 packets/dia-20261219-1810/in2-7-r2/TASK.md	goreda/bridge@1bc06186f8131b4c95ddc0840e6c9ce608b29068	in2-7-r2	2026-12-19T18:08:28+03:00				
 rig/.gitignore	goreda/bridge@2822d6fe526e5a36457b02cd8ea82d1603fe38db	no card (tool)	2026-12-19T21:07:14+03:00				2026-12-22T02:29:33+03:00
-rig/README.md	bridge@d691c3b5d00f3eaafec4dd54e0291360030f2138	no card (tool)	2026-12-19T21:07:14+03:00				2026-12-22T22:02:25+03:00
+rig/README.md	bridge@91651d47f0f94be9c4d6e32515c1d23184227a55	no card (tool)	2026-12-19T21:07:14+03:00				2026-12-22T22:13:20+03:00
 rig/SCHEMA.md	goreda/bridge@02da71ddebf79f5a92f6de841b3992416b24ee5b	no card (tool)	2026-12-19T21:51:38+03:00				
 rig/corpus/.gitignore	goreda/bridge@c11af692e4f5901c4e4115c08cb6f97b18175a95	no card (tool)	2026-12-19T21:07:14+03:00				
 rig/lib/cli.py	goreda/bridge@c11af692e4f5901c4e4115c08cb6f97b18175a95	no card (tool)	2026-12-19T21:07:14+03:00				
