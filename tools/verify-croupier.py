@@ -8,6 +8,9 @@ Prints the round's numbers and fails loudly on the four things this ledger exist
     deliveries  <n> unrowed     delivery files on main with no row
     returns     <n> unmarked    return directories with no pulled mark
     wrong sha                   rows whose named commit does not carry those bytes
+    unreachable sha             bridge rows whose named commit is not on main at all (2026-12-22: 29 rows
+                                named a commit that was applied locally and never pushed, so the receiver's
+                                raw URL answered 404 while every local check stayed green)
 
 Usage, from anywhere:
 
@@ -167,8 +170,18 @@ def main():
     res = {k: batch_check(repos[k], v) for k, v in specs.items() if k in repos}
     res.setdefault("gorav", {})
 
+    # A row's named commit must be ON main, not merely in the local object store. On 2026-12-22, 29 rows named
+    # a commit that was applied locally and never pushed: the bytes were right, the blob check above passed, and
+    # the receiving side's raw URL answered 404 for that sha. A row whose commit nobody can fetch is a row that
+    # cannot be verified by the person it was written for, so this counts it.
+    try:
+        reachable = set(git(BR, "rev-list", "HEAD").split())
+    except RuntimeError:
+        reachable = None
+
     wrong = collections.Counter()
     unverified = collections.Counter()
+    unreachable = collections.Counter()
     detail = []
     for r in rows:
         path, src = r[0], r[1]
@@ -191,6 +204,10 @@ def main():
                 wrong["gorav"] += 1
                 detail.append((path, src, "blob not in named gorav tree"))
             continue
+        if short == "bridge" and reachable is not None and spec.split(":", 1)[0] not in reachable:
+            unreachable["bridge"] += 1
+            detail.append((path, src, "named commit is not on main"))
+            continue
         if short not in res:
             unverified[short] += 1
             continue
@@ -212,6 +229,8 @@ def main():
         print("DELIVERY-MISSING", d)
     print("wrong sha: " + (" ".join(f"{k} {v}" for k, v in sorted(wrong.items()))
                            if wrong else "bridge 0 gorav 0 instinct 0"))
+    print("unreachable sha: " + (" ".join(f"{k} {v}" for k, v in sorted(unreachable.items()))
+                                  if unreachable else "bridge 0"))
     if unverified:
         print("unverified: " + " ".join(f"{k} {v}" for k, v in sorted(unverified.items()))
               + " (no clone: pass --gor-repo / --instinct-repo)")
@@ -323,7 +342,7 @@ def main():
     for d in dwrong[:20]:
         print("DISPATCH-STALE", *d)
 
-    bad = bool(placed or placed_deliveries or pulled or wrong or dwrong or unverified)
+    bad = bool(placed or placed_deliveries or pulled or wrong or dwrong or unverified or unreachable)
     return 1 if bad else 0
 
 

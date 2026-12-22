@@ -1,4 +1,0 @@
-arm	expected_check
-arm1	adds-each-bound-refusal-has-its-own-case
-arm2	keeps-the-shipped-read-answers-nil
-arm3	keeps-the-accepted-target-is-the-same-arithmetic

@@ -1,6 +1,0 @@
-source	shipped_file	lines	bytes	sha256	what
-gorav 4b651d8d Sources/GorAVSubtitles/SubtitleTypography.swift:18-26	files/candidate/SubtitleTypographyScale.swift	51	2588	dd2350da0c7b90b616afc502d40f1b0f622d6a2c2e4cbfaec139294862123392	the candidate: shipped constants and arithmetic with the named refusals
-desk witness over the real cases	files/witness/main.swift	31	1491	093cfd5fa89a5f5b6350cf3fa91e322e2cf27080b1844409d16a660dfad2deba	eight checks, compiled by the lab
-desk arm over the candidate	files/fixture/arm1/SubtitleTypographyScale.swift	50	2527	096b30b91f55a36b0b7314b2a0cb5c4360821e662c72c88fa08b4f0bbc9dcfcc	the two bounds collapse into one refusal
-desk arm over the candidate	files/fixture/arm2/SubtitleTypographyScale.swift	51	2586	61a1457f94ad7cb617c9844bcee2a9a2f834693613d28c75856b1cc8db21a7c9	the shipped read answers 0
-desk arm over the candidate	files/fixture/arm3/SubtitleTypographyScale.swift	52	2640	1f534fe27fa18d9cebf848d5cd7267a8934c08543759c5d286501c1e50e98683	the target is clamped

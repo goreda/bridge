@@ -1,6 +1,0 @@
-source	shipped_file	lines	bytes	sha256	what
-gorav main 3d3be705 Sources/GorAVSubtitles/EmbeddedCuePacket.swift (184 lines, 9893 bytes, sha f646672fbbd79200925e1a8a0397f5c4226f8aa0a42c4a6b6304d3505354a566 - the tip bytes the desk holds)	files/candidate/EmbeddedCuePacket.swift	217	11366	ae7a67bd69bbd20a2f124cb5697a2c0e92716e83eb1ee243a63baede475dbe64	the candidate: the tip file with the named ASS refusals
-desk witness over the real packet path	files/witness/main.swift	46	2196	c5e6ddc112bb9d19fcacd9d23e1333ae9236074f6a01f1567584afa7bb757349	six checks, built in-module by the lab
-desk arm over the candidate	files/fixture/arm1/EmbeddedCuePacket.swift	215	11263	ccf59670915069cd4a328c9ca2768b1644b07fb2a52572f8804535ab11cff8af	reparseNotOneCue collapses into the header case
-desk arm over the candidate	files/fixture/arm2/EmbeddedCuePacket.swift	217	11365	7795887dc04fe8fa775e93c29f773bfda90425b7356b39e5a9dcd164f3fce7bf	the shipped read answers []
-desk arm over the candidate	files/fixture/arm3/EmbeddedCuePacket.swift	217	11366	86aa9a643c08ec5324deb327ce7758413d48c896f5adbad9dfcc3085deca928e	the one-event guard stops guarding
