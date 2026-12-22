@@ -12,5 +12,7 @@ PASS reverse-arm9-red-on-its-own-check-only expected=keeps-the-guard-order-is-th
 PASS reverse-arm10-red-on-its-own-check-only expected=keeps-the-guard-order-is-the-shipped-one got=keeps-the-guard-order-is-the-shipped-one
 PASS reverse-arm11-red-on-its-own-check-only expected=keeps-the-decode-entry-names-ass-refusals got=keeps-the-decode-entry-names-ass-refusals
 PASS reverse-arm12-red-on-its-own-check-only expected=every-check-red got=9 red of 9
-RECEIPT implement-ass-packet-refusals-name-their-guard checks=13 fail=0 mode=synthetic capture=files/fixtures/correct.txt sha256=007488aa94237c45ab4101722f452a95a1075861bcf6e31e1ecbae5edb0a6026
+PASS reverse-arm13-red-on-its-own-check-only expected=keeps-the-field-count-is-the-count-the-payload-had got=keeps-the-field-count-is-the-count-the-payload-had
+PASS reverse-arm14-red-on-its-own-check-only expected=keeps-the-field-count-is-the-count-the-payload-had got=keeps-the-field-count-is-the-count-the-payload-had
+RECEIPT implement-ass-packet-refusals-name-their-guard checks=15 fail=0 mode=synthetic capture=files/fixtures/correct.txt sha256=007488aa94237c45ab4101722f452a95a1075861bcf6e31e1ecbae5edb0a6026
 rc=0

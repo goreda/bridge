@@ -9,7 +9,7 @@ import pathlib
 import subprocess
 import sys
 
-USAGE = 'usage: mutate.py <arm> <capture>  (arm = arm1..arm12, arm4 empties the capture)'
+USAGE = 'usage: mutate.py <arm> <capture>  (arm = arm1..arm14, arm4 empties the capture)'
 HERE = pathlib.Path(__file__).resolve().parent
 MODEL = HERE / 'model' / 'guards.py'
 
@@ -141,6 +141,23 @@ def main(argv):
         if not drop:
             unsatisfiable('the capture carries no reparse row to drop')
         del lines[drop[0]]
+    elif arm in ('arm13', 'arm14'):
+        # The payload and the guard disagree about how many fields it had: arm13 a payload of ten beside a count of five,
+        # arm14 a payload of three beside a count of five.
+        i, head, kvs = need('payload the field-count guard refused',
+                            lambda k: (get(k, 'fired') or '').startswith('fieldCountMismatch('))
+        ordinal = [j for j, l in enumerate(lines) if l.strip().startswith('CALL ')].index(i) + 1
+        want = 10 if arm == 'arm13' else 3
+        hit = 0
+        for j, l in enumerate(lines):
+            if l.strip().startswith('PAYLOAD '):
+                kv = dict(t.split('=', 1) for t in l.split()[1:] if '=' in t)
+                if kv.get('row') == str(ordinal):
+                    kv['text'] = ','.join('f%d' % k for k in range(1, want + 1))
+                    lines[j] = ' '.join(['PAYLOAD'] + ['%s=%s' % (a, b) for a, b in kv.items()])
+                    hit += 1
+        if not hit:
+            unsatisfiable('the capture carries no payload for the field-count row')
     else:
         print(USAGE, file=sys.stderr)
         return 2

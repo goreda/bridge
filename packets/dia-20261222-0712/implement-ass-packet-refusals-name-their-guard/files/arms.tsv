@@ -11,3 +11,5 @@ arm9	keeps-the-guard-order-is-the-shipped-one
 arm10	keeps-the-guard-order-is-the-shipped-one
 arm11	keeps-the-decode-entry-names-ass-refusals
 arm12	all
+arm13	keeps-the-field-count-is-the-count-the-payload-had
+arm14	keeps-the-field-count-is-the-count-the-payload-had

@@ -3,6 +3,7 @@
 import pathlib
 import subprocess
 import sys
+import urllib.parse
 
 here = pathlib.Path(__file__).resolve().parent
 spec = (here.parent / 'SPEC.md').read_text(encoding='utf-8')
@@ -173,7 +174,9 @@ for l in lines:
     if l.startswith('PAYLOAD ') or l.startswith('FIELDS '):
         kv = dict(t.split('=', 1) for t in l.split()[1:] if '=' in t)
         if l.startswith('PAYLOAD '):
-            payload_of[kv.get('row')] = kv.get('text', '')
+            # A payload carries spaces and line breaks that a `KEY=value` token cannot hold, so a capture may write it
+            # percent-encoded: decode it here, once, before anything is counted.
+            payload_of[kv.get('row')] = urllib.parse.unquote(kv.get('text', ''))
         else:
             declared_count[kv.get('row')] = kv.get('count', '')
 count_bad = []
@@ -181,10 +184,11 @@ for ordinal, c in enumerate(calls, 1):
     want, why = expected_case(c)
     if want != 'fieldCountMismatch':
         continue
-    text = payload_of.get(str(ordinal))
-    declared = declared_count.get(str(ordinal))
+    key = str(c.get('row') or ordinal)   # a capture that numbers its CALL lines keys the evidence by that number
+    text = payload_of.get(key)
+    declared = declared_count.get(key)
     if text is None:
-        count_bad.append('row %d breaks field-count and the capture carries no payload to count' % ordinal)
+        count_bad.append('row %s breaks field-count and the capture carries no payload to count' % key)
         continue
     counted = len(text.split(','))
     if declared is None or not declared.isdigit() or int(declared) != counted:

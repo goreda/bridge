@@ -8,7 +8,7 @@ Base bytes: sha256 `6d314aaf3daaef67aced52b4c789f143a6095e8081a60ce45f9bbc38b5b5
 commit, so the card does not ask it to - the private bundle carries these exact bytes and `git apply --check` runs on them.
 
 This packet carries no diff and no source from the tree this card is cut against. No file here is a patch against the base
-file, and no line of it is copied into this packet. The base material, the desk's own patch, the thirteen negative arms and
+file, and no line of it is copied into this packet. The base material, the desk's own patch, the fourteen negative arms and
 the witness travel in a separate bundle on the private channel; the in2 channel may carry that bundle, the 1ns channel
 receives no file from that tree out of this desk.
 
@@ -63,7 +63,7 @@ and that a stream that became unselected resolves to its own id.
 ## What the lab owes
 
 A patch against those base bytes - rebasing and naming the new sha256 if the bytes have moved - that carries the change, an
-in-module witness the lab writes and runs itself, and the thirteen negative arms in the shape this package uses, plus one
+in-module witness the lab writes and runs itself, and the fourteen negative arms in the shape this package uses, plus one
 LEDGER row. The witness is the lab's evidence that the refusal state, the counters, the track identity and the consumed
 index are what the capture says: it prints `WITNESS CLEAN 5`, one line per fact, and the desk does not accept a capture
 without it.

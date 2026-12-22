@@ -28,7 +28,7 @@ def check(name, ok, detail=''):
 def counters_of(row):
     """The counters a row moved, as name -> the number it moved by. Read as values: `packetsUnselected+10` is not
     `packetsUnselected+1` written another way."""
-    out = {}
+    out, twice = {}, []
     for part in (row.get('counters') or '').split(','):
         part = part.strip()
         if not part:
@@ -37,10 +37,13 @@ def counters_of(row):
         if not sep or not n.isdigit():
             out[part] = None
             continue
-        # Two tokens for one counter add up. A dict that kept the last one would read `packetsUnselected+1` written twice
-        # as one increment, and the row would pass a rule that says the counter moved once.
-        out[name] = (out.get(name) or 0) + int(n)
-    return out
+        # The SPEC reads this field as which counters moved, so one counter carries one token. A second token for the
+        # same name is a defect of the row, not a second increment: it is recorded here and named by its own rule.
+        if name in out:
+            twice.append(name)
+            continue
+        out[name] = int(n)
+    return out, twice
 
 
 # A STREAM line declares the identity one registered stream's cues carry. Two declarations for one stream have to say
@@ -97,19 +100,19 @@ check('keeps-the-shipped-read-answers-the-events',
       'packet() answers [] on a refusal and the events on a served call')
 
 check('keeps-the-unselected-counter-still-counts',
-      ev and all(counters_of(c) == {'packetsUnselected': 1} for c in unselected),
+      ev and all(counters_of(c)[0] == {'packetsUnselected': 1} for c in unselected),
       'an unselected refusal moves packetsUnselected by one and nothing else: %s'
       % ', '.join('%s counters=%s' % (c.get('idx'), c.get('counters')) for c in unselected))
 
 check('keeps-the-unknown-stream-counter-counts',
-      ev and all(counters_of(c) == {'packetsUnknownStream': 1} for c in unknown),
+      ev and all(counters_of(c)[0] == {'packetsUnknownStream': 1} for c in unknown),
       'an unknown-stream refusal moves packetsUnknownStream by one and nothing else: %s'
       % ', '.join('%s counters=%s' % (c.get('idx'), c.get('counters')) for c in unknown))
 
 # A served call that answered no events moves packetsSelected and adds no cues: the counter counts cues that appeared,
 # not calls served.
 check('keeps-the-selected-counter-and-cues-appeared',
-      ev and all(counters_of(c) == ({'packetsSelected': 1, 'cuesAppeared': int(c['events'])}
+      ev and all(counters_of(c)[0] == ({'packetsSelected': 1, 'cuesAppeared': int(c['events'])}
                                     if (c.get('events') or '0') != '0' else {'packetsSelected': 1}) for c in served),
       'a served call moves packetsSelected, and moves cuesAppeared by exactly the events it answered: %s'
       % ', '.join('%s events=%s counters=%s' % (c.get('idx'), c.get('events'), c.get('counters')) for c in served))
@@ -181,6 +184,18 @@ check('keeps-a-served-call-carries-its-streams-identity',
       'every served call carries the identity the capture declares for the stream it resolved to: %s%s'
       % ('; '.join(identity_bad) or 'each row matches its declaration',
          '' if declared else ' (the capture declares no identity at all)'))
+
+# One counter, one token: the field says which counters moved, so a row that names the same counter twice says nothing
+# about it that a single token does not, and a reader that keeps one of the two would report a movement the row did not
+# make.
+twice_bad = []
+for c in calls:
+    _values, twice = counters_of(c)
+    if twice:
+        twice_bad.append('%s names %s more than once' % (c.get('idx'), ','.join(sorted(set(twice)))))
+check('keeps-each-counter-named-once',
+      ev and not twice_bad,
+      'every counter a row names is named once: %s' % ('; '.join(twice_bad) or 'no counter is named twice'))
 
 check('keeps-the-card-names-its-base-by-bytes',
       ev and '6d314aaf3daaef67aced52b4c789f143a6095e8081a60ce45f9bbc38b5b533ae' in spec,

@@ -11,4 +11,5 @@ arm9	keeps-a-served-call-consumes-its-own-slot
 arm10	keeps-a-served-call-carries-its-streams-identity
 arm11	keeps-the-unselected-counter-still-counts
 arm12	keeps-a-served-call-carries-its-streams-identity
-arm13	keeps-the-unselected-counter-still-counts
+arm13	keeps-each-counter-named-once
+arm14	keeps-each-counter-named-once
