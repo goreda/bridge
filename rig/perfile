@@ -388,6 +388,34 @@ def main():
                 print("perfile:   %s: %s" % (kind, ", ".join(classes[kind])))
     print("perfile: files=%d clean=%d red=%d objc-files=%d objc-sites=%d cascade=%d platform=%d platform-files=%d errors=%d first=%s" % (
         len(files), clean, red, objc_files, len(objc_sites), cascade, platform, platform_files, total, first or "-"))
+    # Provenance, on every run: a count without the tree and the stub set it was measured against
+    # reads as a contradiction the moment someone else measures a different tree (2026-12-22).
+    def _tree_id():
+        rc_t, out_t = (0, ""), None
+        import subprocess as _sp
+        try:
+            p = _sp.run(["git", "-C", str(args.tree), "rev-parse", "--short=12", "HEAD"],
+                        capture_output=True, text=True, timeout=20)
+            if p.returncode == 0 and p.stdout.strip():
+                return p.stdout.strip()
+        except Exception:
+            pass
+        return str(args.tree)
+
+    def _stub_id():
+        import hashlib as _h
+        h = _h.sha1()
+        base = Path(args.stubs)
+        if base.is_dir():
+            for f in sorted(base.rglob("*")):
+                if f.is_file():
+                    st = f.stat()
+                    h.update(("%s\x00%d\x00" % (f.relative_to(base), st.st_size)).encode())
+        return "%d files, sha1 %s" % (len(list(base.rglob("*/*.swift"))) if base.is_dir() else 0, h.hexdigest()[:12])
+
+    print("perfile: provenance tree=%s stubs=%s (%s) stub-modules=%s modules=%s" % (
+        _tree_id(), args.stubs, _stub_id(), args.stub_modules or (str(work / "stubmod")),
+        args.modules or (str(work / "appmod"))))
     print("perfile: boundary: primary-file typecheck against stub surfaces on Linux, not a Mac build; "
           "objc sites are outside what this gate can check.")
     return 0 if red == 0 else 1
