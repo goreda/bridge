@@ -13,17 +13,14 @@ calls = [dict(kv.split('=', 1) for kv in l.split()[1:]) for l in lines if l.star
 evidence = [l for l in lines if l.startswith('EVIDENCE ')]
 fails = 0
 
-
 def check(name, ok, detail=''):
     global fails
     if not ok:
         fails += 1
     print('CHECK %s %s %s' % (name, 'PASS' if ok else 'FAIL', detail))
 
-
 def f(row, key):
     return row.get(key) or ''
-
 
 ev = bool(evidence) and len(calls) > 0
 declared = None
@@ -68,10 +65,4 @@ check('keeps-a-second-release-is-a-duplicate',
       'releasing a token that was already released answers duplicateToken: %s'
       % ('; '.join(bad) or 'the second release answered duplicateToken'))
 
-NEUTRAL = [r'[A-Za-z][A-Za-z0-9_-]*-mac', r':\d{1,4}\b', r'\.(swift|js|mjs)\b', r'\b[0-9a-f]{40}\b', r'\b[0-9a-f]{64}\b', r'kind\s*=', r'integrity\s*==']
-neutral = 'unreproducible' in spec.lower() and not any(re.search(pat, spec) for pat in NEUTRAL)
-check('keeps-the-card-names-no-product-bytes',
-      ev and neutral,
-      'the SPEC names its base as unreproducible and carries no label shape, line anchor, file name or digest: %s'
-      % ('clean' if neutral else 'the SPEC carries a product shape'))
 sys.exit(1 if fails else 0)

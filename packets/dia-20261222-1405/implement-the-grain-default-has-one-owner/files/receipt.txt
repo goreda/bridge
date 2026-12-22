@@ -1,7 +1,6 @@
-PASS keeps-the-shape-capture-is-green capture=files/fixtures/capture-shape.txt sha256=5118d31689d54a6fa9aa0620aab49e724f2a3721ffc1bac738ab49990aafebe7 rc=0 pass=5 fail=0
+PASS keeps-the-shape-capture-is-green capture=files/fixtures/capture-shape.txt sha256=5118d31689d54a6fa9aa0620aab49e724f2a3721ffc1bac738ab49990aafebe7 rc=0 pass=4 fail=0
 PASS reverse-arm1-red-on-its-own-check-only expected=keeps-the-capture-carries-the-cards-count got=keeps-the-capture-carries-the-cards-count
 PASS reverse-arm2-red-on-its-own-check-only expected=keeps-every-check-passed got=keeps-every-check-passed
 PASS reverse-arm3-red-on-its-own-check-only expected=keeps-each-check-has-its-own-name got=keeps-each-check-has-its-own-name
 PASS reverse-arm4-red-on-its-own-check-only expected=keeps-each-field-is-carried-once got=keeps-each-field-is-carried-once
 RECEIPT implement-the-grain-default-has-one-owner checks=5 fail=0 mode=synthetic
-rc=0

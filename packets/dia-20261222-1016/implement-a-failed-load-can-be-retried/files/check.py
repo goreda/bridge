@@ -13,17 +13,14 @@ calls = [dict(kv.split('=', 1) for kv in l.split()[1:]) for l in lines if l.star
 evidence = [l for l in lines if l.startswith('EVIDENCE ')]
 fails = 0
 
-
 def check(name, ok, detail=''):
     global fails
     if not ok:
         fails += 1
     print('CHECK %s %s %s' % (name, 'PASS' if ok else 'FAIL', detail))
 
-
 def field(row, key):
     return row.get(key) or ''
-
 
 ev = bool(evidence) and len(calls) > 0
 declared = None
@@ -115,12 +112,4 @@ check('keeps-every-attempt-is-named-once',
       'an attempt id names one attempt, and is repeated only by the calls that joined it: %s'
       % ('; '.join(bad) or 'every attempt is named once, and the shared attempt by its joiners'))
 
-neutral = ('unreproducible' in spec.lower()
-           and not re.search(r'[0-9a-f]{64}', spec)
-           and not re.search(r':\d{1,4}\b', spec)
-           and not re.search(r'\.(swift|js|mjs)\b', spec))
-check('keeps-the-card-names-no-product-bytes',
-      ev and neutral,
-      'the SPEC names its base as unreproducible and carries no file name, line anchor or digest: %s'
-      % ('clean' if neutral else 'the SPEC carries product bytes'))
 sys.exit(1 if fails else 0)

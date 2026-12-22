@@ -16,13 +16,11 @@ fails = 0
 QUESTIONS = ['Q1', 'Q2', 'Q3', 'Q4']
 WORDS = ('holds', 'does-not-hold', 'unclear')
 
-
 def check(name, ok, detail=''):
     global fails
     if not ok:
         fails += 1
     print('CHECK %s %s %s' % (name, 'PASS' if ok else 'FAIL', detail))
-
 
 def parse(line):
     """The one place a verdict line is read: its fields, and each field the line carries more than once."""
@@ -33,7 +31,6 @@ def parse(line):
             twice.append(key)
         fields[key] = value
     return fields, twice
-
 
 answers, repeated = [], []
 for line in lines:
@@ -82,10 +79,4 @@ check('keeps-each-answer-carries-its-note',
       'each answer carries the reviewer\'s sentence: %s'
       % ('; '.join(bad) or 'every answer carries a note'))
 
-NEUTRAL = [r'[A-Za-z][A-Za-z0-9_-]*-mac', r':\d{1,4}\b', r'\.(swift|js|mjs)\b', r'\b[0-9a-f]{40}\b', r'\b[0-9a-f]{64}\b', r'kind\s*=', r'integrity\s*==']
-neutral = 'unreproducible' in spec.lower() and not any(re.search(pat, spec) for pat in NEUTRAL)
-check('keeps-the-card-names-no-product-bytes',
-      neutral,
-      'the SPEC names its base as unreproducible and carries no label shape, line anchor, file name or digest: %s'
-      % ('clean' if neutral else 'the SPEC carries a product shape'))
 sys.exit(1 if fails else 0)

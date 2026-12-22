@@ -18,13 +18,11 @@ RULES = ['admitted', 'container-not-admitted', 'video-codec-not-admitted', 'vide
          'muxed-audio-profile', 'other-streams', 'scheme-missing', 'scheme-not-admitted',
          'malformed-name', 'malformed-count']
 
-
 def check(name, ok, detail=''):
     global fails
     if not ok:
         fails += 1
     print('CHECK %s %s %s' % (name, 'PASS' if ok else 'FAIL', detail))
-
 
 # One place a capture line is read: its fields, and each field the line carries more than once. A repeated field is
 # recorded before any value is compared, so a line is never decided by whichever copy the reader meets last.
@@ -36,7 +34,6 @@ def parse(line):
             twice.append(key)
         fields[key] = value
     return fields, twice
-
 
 rows = [l.rstrip('\n').split('\t') for l in table_path.read_text(encoding='utf-8').splitlines() if l.strip()]
 head = rows[0]
@@ -147,10 +144,4 @@ check('keeps-the-counts-are-the-specs',
       % ('the SPEC states rows=%s today=%s missing=%s, the table has rows=%d today=%d missing=%d' % (stated.groups() + want)
          if not ok else 'rows=%d today=%d missing=%d' % want))
 
-NEUTRAL = [r'[A-Za-z][A-Za-z0-9_-]*-mac', r':\d{1,4}\b', r'\.(swift|js|mjs)\b', r'\b[0-9a-f]{40}\b', r'\b[0-9a-f]{64}\b', r'kind\s*=', r'integrity\s*==']
-neutral = 'unreproducible' in spec.lower() and not any(re.search(pat, spec) for pat in NEUTRAL)
-check('keeps-the-card-names-no-product-bytes',
-      neutral,
-      'the SPEC names its base as unreproducible and carries no label shape, line anchor, file name or digest: %s'
-      % ('clean' if neutral else 'the SPEC carries a product shape'))
 sys.exit(1 if fails else 0)

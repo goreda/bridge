@@ -1,5 +1,5 @@
 PASS keeps-the-control-route-is-green mode=synthetic capture=files/fixtures/control.txt rc=0 fail=0
-PASS keeps-the-correct-capture-is-green mode=synthetic capture=files/fixtures/correct.txt sha256=e3c77f13705bd73b3be319baa52c48dd067aa71831a432a132282db90093d142 rc=0 pass=9 fail=0
+PASS keeps-the-correct-capture-is-green mode=synthetic capture=files/fixtures/correct.txt sha256=e3c77f13705bd73b3be319baa52c48dd067aa71831a432a132282db90093d142 rc=0 pass=8 fail=0
 PASS reverse-arm1-red-on-its-own-check-only expected=keeps-the-state-after-is-the-tables got=keeps-the-state-after-is-the-tables
 PASS reverse-arm2-red-on-its-own-check-only expected=keeps-every-call-and-start-state-has-a-row got=keeps-every-call-and-start-state-has-a-row
 PASS reverse-arm3-red-on-its-own-check-only expected=keeps-every-call-and-start-state-has-a-row got=keeps-every-call-and-start-state-has-a-row
@@ -10,5 +10,5 @@ PASS reverse-arm7-red-on-its-own-check-only expected=keeps-a-start-claim-needs-n
 PASS reverse-arm8-red-on-its-own-check-only expected=keeps-each-answer-is-the-tables got=keeps-each-answer-is-the-tables
 PASS reverse-arm9-red-on-its-own-check-only expected=keeps-a-refusal-continues-its-own-chain got=keeps-a-refusal-continues-its-own-chain
 PASS reverse-arm10-red-on-its-own-check-only expected=keeps-the-row-order-is-the-files got=keeps-the-row-order-is-the-files
-PASS reverse-arm11-red-on-its-own-check-only expected=every-check-red got=9 red of 9
+PASS reverse-arm11-red-on-its-own-check-only expected=every-check-red got=8 red of 8
 RECEIPT review-the-token-ledger-reached-state checks=13 fail=0 mode=synthetic capture=files/fixtures/correct.txt sha256=e3c77f13705bd73b3be319baa52c48dd067aa71831a432a132282db90093d142

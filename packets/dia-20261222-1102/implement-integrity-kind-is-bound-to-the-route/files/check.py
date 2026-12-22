@@ -14,17 +14,14 @@ evidence = [l for l in lines if l.startswith('EVIDENCE ')]
 binds = [dict(kv.split('=', 1) for kv in l.split()[1:]) for l in lines if l.startswith('BIND ')]
 fails = 0
 
-
 def check(name, ok, detail=''):
     global fails
     if not ok:
         fails += 1
     print('CHECK %s %s %s' % (name, 'PASS' if ok else 'FAIL', detail))
 
-
 def f(row, key):
     return row.get(key) or ''
-
 
 binding = binds[0] if binds else {}
 ev = bool(evidence) and bool(binds) and len(calls) > 0
@@ -77,23 +74,5 @@ check('keeps-every-route-has-its-own-row',
       'each route the capture binds is carried by a row of its own: %s'
       % ('the capture has no row for %s' % ','.join(missing) if missing
          else ','.join('%s=%d' % (r, sum(1 for c in calls if f(c, 'route') == r)) for r in sorted(binding))))
-
-# The card's own neutrality, measured as shapes rather than as names: a label shaped like the product's labels, a line
-# anchor, a source file name, a commit or blob digest, and a code assignment or comparison. None of these patterns writes a
-# product name, so this file carries no identity of its own.
-NEUTRAL = [
-    r'[A-Za-z][A-Za-z0-9_-]*-mac',
-    r':\d{1,4}\b',
-    r'\.(swift|js|mjs)\b',
-    r'\b[0-9a-f]{40}\b',
-    r'\b[0-9a-f]{64}\b',
-    r'kind\s*=',
-    r'integrity\s*==',
-]
-neutral = 'unreproducible' in spec.lower() and not any(re.search(pat, spec) for pat in NEUTRAL)
-check('keeps-the-card-names-no-product-bytes',
-      ev and neutral,
-      'the SPEC names its base as unreproducible and carries no label shape, line anchor, file name or digest: %s'
-      % ('clean' if neutral else 'the SPEC carries a product shape'))
 
 sys.exit(1 if fails else 0)

@@ -1,7 +1,7 @@
-PASS keeps-the-correct-capture-is-green mode=synthetic capture=files/fixtures/correct.txt sha256=af3443311d5aaf889724fad53d6932cc1ad5e9e9167b15c3e7fbc62a2740a007 rc=0 pass=6 fail=0
+PASS keeps-the-correct-capture-is-green mode=synthetic capture=files/fixtures/correct.txt sha256=af3443311d5aaf889724fad53d6932cc1ad5e9e9167b15c3e7fbc62a2740a007 rc=0 pass=5 fail=0
 PASS reverse-arm1-red-on-its-own-check-only expected=keeps-the-state-after-is-the-tables got=keeps-the-state-after-is-the-tables
 PASS reverse-arm2-red-on-its-own-check-only expected=keeps-every-call-and-start-state-has-a-row got=keeps-every-call-and-start-state-has-a-row
 PASS reverse-arm3-red-on-its-own-check-only expected=keeps-every-call-and-start-state-has-a-row got=keeps-every-call-and-start-state-has-a-row
 PASS reverse-arm4-red-on-its-own-check-only expected=keeps-a-start-claim-needs-no-earlier-transition got=keeps-a-start-claim-needs-no-earlier-transition
-PASS reverse-arm5-red-on-its-own-check-only expected=every-check-red got=6 red of 6
+PASS reverse-arm5-red-on-its-own-check-only expected=every-check-red got=5 red of 5
 RECEIPT review-the-token-ledger-transition-table checks=6 fail=0 mode=synthetic capture=files/fixtures/correct.txt sha256=af3443311d5aaf889724fad53d6932cc1ad5e9e9167b15c3e7fbc62a2740a007

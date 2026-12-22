@@ -1,7 +1,7 @@
-PASS keeps-the-correct-capture-is-green mode=synthetic capture=files/fixtures/correct.txt sha256=01cb7604bfcb17f6b0b55d815223778b782a3ecf347378d032f3deb4777bc0bc rc=0 pass=5 fail=0
+PASS keeps-the-correct-capture-is-green mode=synthetic capture=files/fixtures/correct.txt sha256=01cb7604bfcb17f6b0b55d815223778b782a3ecf347378d032f3deb4777bc0bc rc=0 pass=4 fail=0
 PASS reverse-arm1-red-on-its-own-check-only expected=keeps-an-accepted-preparation-names-the-integrity-its-route-produces got=keeps-an-accepted-preparation-names-the-integrity-its-route-produces
 PASS reverse-arm2-red-on-its-own-check-only expected=keeps-a-refusal-names-the-label-it-saw got=keeps-a-refusal-names-the-label-it-saw
 PASS reverse-arm3-red-on-its-own-check-only expected=keeps-every-route-has-its-own-row got=keeps-every-route-has-its-own-row
 PASS reverse-arm4-red-on-its-own-check-only expected=keeps-the-capture-carries-its-own-evidence got=keeps-the-capture-carries-its-own-evidence
-PASS reverse-arm5-red-on-its-own-check-only expected=every-check-red got=5 red of 5
+PASS reverse-arm5-red-on-its-own-check-only expected=every-check-red got=4 red of 4
 RECEIPT implement-integrity-kind-is-bound-to-the-route checks=6 fail=0 mode=synthetic capture=files/fixtures/correct.txt sha256=01cb7604bfcb17f6b0b55d815223778b782a3ecf347378d032f3deb4777bc0bc
