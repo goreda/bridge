@@ -1,0 +1,37 @@
+# DISPATCH.tsv - the columns and what each one promises
+
+`docs/DISPATCH.tsv` is the dispatch ledger: one row per card the desk cut and pointed at a lab. It is read by
+`tools/verify-croupier.py`, `tools/check-placed.py`, `tools/check-receipt-manifests.py` and `tools/flow-ledger.py`,
+and by anyone asking what a lab was given and what came back.
+
+| # | column | promise |
+| --- | --- | --- |
+| 1 | `card` | the card name; the join key to `docs/CROUPIER.tsv`, the queue files and the RETURNS files |
+| 2 | `lab` | the lab the card was pointed at (`1ns`, `in2`, or a named team) |
+| 3 | `dispatched_at` | when the desk pointed it there |
+| 4 | `packet_commit` | the commit that carried the packet the lab was pointed at |
+| 5 | `superseded_packet_commit` | the earlier commit this one replaced, when it did |
+| 6 | `status` | the row's own record: what happened, when, and the manifest digest it happened to |
+| 7 | `verdict_source` | where the verdict came from, and the deltas later events added. The earlier measurement is never overwritten; a later one is appended |
+
+## The five columns added on the owner's order of 2026-12-22 (a return is not done until it is in a tree)
+
+| # | column | promise |
+| --- | --- | --- |
+| 8 | `return_kind` | `implement` or `report`, on every return row. The value comes from the card's own demand line: a card that asks for a patch is `implement`; a card that says read-only, no patch, or no LEDGER row is `report` |
+| 9 | `integrator` | who took the change into a tree. Filled only on `implement` rows |
+| 10 | `target_tree` | the tree the change lands in. Filled only on `implement` rows |
+| 11 | `landing_commit` | the commit the change landed as. Filled only on `implement` rows |
+| 12 | `verified_at` | when the landing was verified. Filled only on `implement` rows |
+
+Rules that go with them:
+
+- On a `report` row the four implement columns stay empty and are never filled later: a report has nothing to land.
+- `landing_commit` and `verified_at` are two different moments. One is never written when the other happens.
+- A `report` return does not enter the integration queue. It closes at "read" and its finding lives in its own record.
+- The number to count and report is implement returns with an empty `integrator`.
+
+## What this file does not do
+
+A row whose `return_kind` is empty says so rather than guessing: the older cards carry no standard demand line, so their
+kind is not derivable from the card itself. An empty cell here is a measured gap, not a `report`.
