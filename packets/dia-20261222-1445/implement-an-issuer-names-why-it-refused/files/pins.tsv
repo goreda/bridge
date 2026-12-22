@@ -1,4 +1,4 @@
 source	shipped_file	lines	bytes	sha256	what
-the card carries no base bytes: the behaviour, the question, the acceptance and the count travel with this packet and nothing is applied to any tree	files/fixtures/capture-shape.txt	-	479	ddfc102e5367e086b5607f781d0904007d8aa845cd90400ff5d6900345aab863	exactly the record the witness prints on a green path: header, claim, one CHECK line per assertion
+the card carries no base bytes: the behaviour, the question, the acceptance and the count travel with this packet and nothing is applied to any tree	files/fixtures/capture-shape.txt	-	587	faaffd26c0a78f323c71500ae5920c50d70531605be57d6882b71dc89a421bca	the record the witness prints on a green path, shape only: header, claim, one CHECK line per assertion
 desk, the five arms applied to a capture	files/mutate.py	-	1626	08ef55c8a1ad9bd193b4aa14cc2ee34814ccb29e840d7fbfb6247dba8acbd000	each arm as one field edit
 desk, the arm map	files/arms.tsv	-	213	c77000c06e2b939a33fa92f1836a0876344fa89ada1a5fd5a568ca37690bd480	which rule each arm breaks

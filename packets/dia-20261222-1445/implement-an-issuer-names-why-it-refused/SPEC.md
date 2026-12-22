@@ -58,8 +58,9 @@ above. A change that also rewrites the surrounding code is not this card.
 
 ## What the packet carries
 
-`files/check.py` measures a returned capture, `files/fixtures/capture-shape.txt` is a well-formed capture with placeholder
-names (the shape, not a run), `files/arms.tsv` says which rule each arm breaks, and `files/mutate.py` applies an arm.
+`files/check.py` measures a returned capture, `files/fixtures/capture-shape.txt` is the record the witness prints on a green
+path - shape only, not a run, and without the closing `ALL_CHECKS_PASS` line the checker does not read - `files/arms.tsv` says
+which rule each arm breaks, and `files/mutate.py` applies an arm.
 `bash run.sh` measures the shape capture green and each arm red on its own check alone. Run `bash run.sh <capture>` to
 measure a capture of your own.
 

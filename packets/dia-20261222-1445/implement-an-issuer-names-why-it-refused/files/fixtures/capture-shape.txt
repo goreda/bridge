@@ -1,4 +1,4 @@
-# exactly the record the witness prints on a green path: header, claim, one CHECK line per assertion.
+# exactly the record the witness prints on a green path: header, claim, one CHECK line per assertion. Shape only: a complete green run also prints a final ALL_CHECKS_PASS line, which the checker does not read.
 EVIDENCE n=7
 CLAIM existing-api=unchanged additions=issueOutcome,IssueRefusal
 CHECK name=issues-via-issue result=PASS
