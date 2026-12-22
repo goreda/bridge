@@ -15348,3 +15348,7 @@ packets/dia-20261222-1400/review-the-witness-scope-lines/run.sh	bridge@da9cc79de
 packets/dia-20261222-1400/review-the-malformed-guards-order/files/claim-fields.txt	bridge@42c5aed830a51cf48e3ca6dff1158bef29eeacb8	review-the-malformed-guards-order	2026-12-22T14:06:30+03:00				
 packets/dia-20261222-1400/review-the-witness-scope-lines/MANIFEST.tsv	bridge@42c5aed830a51cf48e3ca6dff1158bef29eeacb8	review-the-witness-scope-lines	2026-12-22T14:06:30+03:00				
 packets/dia-20261222-1400/review-the-witness-scope-lines/files/check.py	bridge@42c5aed830a51cf48e3ca6dff1158bef29eeacb8	review-the-witness-scope-lines	2026-12-22T14:06:30+03:00				
+packets/dia-20261222-1400/review-the-chapter-publish-commit-proof/files/claim-fields.txt	bridge@c52ed7c83f7b080cf5d453e666418481e60aa7ea	review-the-chapter-publish-commit-proof	2026-12-22T14:14:00+03:00				
+packets/dia-20261222-1400/review-the-observation-surface-publish-sites/files/claim-fields.txt	bridge@c52ed7c83f7b080cf5d453e666418481e60aa7ea	review-the-observation-surface-publish-sites	2026-12-22T14:14:00+03:00				
+packets/dia-20261222-1400/review-the-witness-scope-lines/files/claim-fields.txt	bridge@c52ed7c83f7b080cf5d453e666418481e60aa7ea	review-the-witness-scope-lines	2026-12-22T14:14:00+03:00				
+packets/dia-20261222-1400/review-the-one-tree-reference/files/claim-fields.txt	bridge@c52ed7c83f7b080cf5d453e666418481e60aa7ea	review-the-one-tree-reference	2026-12-22T14:14:00+03:00				
