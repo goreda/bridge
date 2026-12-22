@@ -1,6 +1,0 @@
-# desk synthetic transcript: arm3, the unclassified branch dropped - an unlocated failure is reported as a plain error.
-RUN capture=clean verdict=TEMIZ clean rc=0
-RUN capture=warn-only verdict=WARNS 1 warn rc=0
-RUN capture=error verdict=GATE ERROR error rc=1
-RUN capture=unclassified-error verdict=GATE ERROR unclassified rc=1
-RUN capture=progress-only verdict=GATE compiler-said-something progress rc=1

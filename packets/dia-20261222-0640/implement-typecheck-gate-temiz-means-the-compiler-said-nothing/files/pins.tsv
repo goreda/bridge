@@ -1,5 +1,0 @@
-source	shipped_file	lines	bytes	sha256	what
-desk edb5472be95c, the synthetic base this card is cut from (files/base/typecheck-gate.sh; full sha256 in the sha256 column); the desk patch and the three arms travel in the separate private bundle, and the product gate travels by the private channel and is out of scope for this card	files/base/typecheck-gate.sh	38	1228	edb5472be95c0d0544f83d6191c9538b0d0ffdd30a6c3cb50e7ec198aaf892f9	the synthetic base, the desk's model of the gate contract, no product bytes
-desk, the five compiler captures the rules are stated over	files/fixtures/warn-only.txt	1	103	6e4a274d9a2266c71f5f879b01bd384400c950d4f483886e28137cc07eb3da75	one warning, no error
-desk, the five compiler captures the rules are stated over	files/fixtures/progress-only.txt	1	23	e79b0ea5b3bf2d7636ec0ba7c99db1e0c6d0648d2d71102f15a0c5195c6666e1	one build-progress line, no error and no warning
-desk, the four verdict transcripts	files/fixtures/verdict-correct.txt	7	488	9c4cd8947f695059d94262e932e03d994edc1262c0bdf7cabcb95c4400f67f4f	the transcript a correct gate prints

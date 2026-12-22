@@ -1,1 +1,0 @@
-error: compile command failed due to signal 9 (use -v to see invocation)
