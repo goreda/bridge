@@ -76,8 +76,24 @@ def main():
                 head = line.split('"')[1]
                 break
         cflags += ["-Xcc", "-fmodule-map-file=%s" % mm]
-        if head:
+        if head and os.path.isabs(head):
             cflags += ["-Xcc", "-I%s" % os.path.dirname(head)]
+        # A shipped module map names its header relatively: the target dir, its include/ and the vendored
+        # ffmpeg include tree are what the shim needs to resolve.
+        for sub in ("", "include"):
+            cand = Path(args.tree) / "Sources" / mm.stem / sub if sub else Path(args.tree) / "Sources" / mm.stem
+            if cand.is_dir():
+                cflags += ["-Xcc", "-I%s" % cand]
+    # C targets that ship their own module map (CFFmpeg) live in the tree, not in appmod.
+    for d in sorted(Path(args.tree).glob("Sources/*")):
+        mm = d / "module.modulemap"
+        if mm.is_file():
+            cflags += ["-Xcc", "-fmodule-map-file=%s" % mm, "-Xcc", "-I%s" % d]
+            if (d / "include").is_dir():
+                cflags += ["-Xcc", "-I%s" % (d / "include")]
+    ffinc = work / "ffmpeg-include" / ".ok"
+    if ffinc.is_file():
+        cflags += ["-Xcc", "-I%s" % ffinc.read_text().strip()]
     cflags += ["-Xcc", "-fmodule-map-file=%s" % (Path(args.stubs) / "IOKit/module.modulemap"),
                "-Xcc", "-I%s" % (Path(args.stubs) / "IOKit")]
 

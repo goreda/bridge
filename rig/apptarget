@@ -110,8 +110,9 @@ def main():
     work = Path(args.work)
     stubmod = work / "stubmod"
     modout = work / "appmod"
+    stubout = work / "stubout"
     cache = work / "module-cache"
-    for d in (stubmod, modout, cache):
+    for d in (stubmod, modout, stubout, cache):
         d.mkdir(parents=True, exist_ok=True)
     if not (stubmod / "AppKit.swiftmodule").is_file():
         print("apptarget: stub modules absent; run rig/swiftcheck on any file once to build them", file=sys.stderr)
@@ -195,7 +196,7 @@ def main():
             # One broken body must not hide the rest: without this the frontend stops typechecking the
             # files after the first failure, and a target with three errors reports one file.
             "-Xfrontend", "-continue-building-after-errors",
-            "-module-cache-path", str(cache), "-I", str(stubmod), "-I", str(modout)] + cflags
+            "-module-cache-path", str(cache), "-I", str(stubmod), "-I", str(modout), "-I", str(stubout)] + cflags
 
     # Every Swift module in the tree, except executables/tests (hyphenated target names are not
     # importable module names, so they are not part of the app's dependency graph).
@@ -208,6 +209,7 @@ def main():
 
     built, failed, waiting, excluded = [], {}, {}, {}
     shimmed = []
+    cycle_broken = []
     # A file that gates on `canImport(Darwin)` takes the Darwin branch here, because rig/swift-check
     # carries a Darwin stub. On Linux the field it reads is spelled differently, so the module gets a
     # shim compiled beside it. The shim is rig code and never touches the tree.
@@ -255,6 +257,30 @@ def main():
                 out = out2
                 errs = [l for l in out.splitlines() if ": error: " in l]
             need = set(NO_MODULE.findall(out)) | set(REQUIRED.findall(out))
+            cycle = re.search(r"circular dependency between modules '([^']+)' and '([^']+)'", out)
+            if cycle:
+                # A real cycle in the tree. Break it at the edge the compiler named second: build that
+                # module empty, build the first one against it, then rebuild the second for real against
+                # the real first. The break is reported, so nobody reads a stubbed edge as a clean graph.
+                first, second = cycle.group(1), cycle.group(2)
+                if second in mods and not (modout / (second + ".swiftmodule")).with_suffix(".broken").exists():
+                    empty = modout / ("empty-%s.swift" % second)
+                    empty.write_text("// stub: cycle break, see apptarget; the real module is rebuilt after.\n")
+                    rc2, _ = run([str(swiftc), "-emit-module", "-parse-as-library", "-module-name", second,
+                                  "-emit-module-path", str(modout / (second + ".swiftmodule")), str(empty)])
+                    if rc2 == 0:
+                        (modout / (second + ".swiftmodule")).with_suffix(".broken").write_text(first)
+                        cycle_broken.append("%s<-%s" % (second, first))
+                        # Rebuild the first module now that its dependency resolves.
+                        rc3, out3 = run([str(swiftc), "-emit-module", "-parse-as-library"] + base +
+                                        ["-module-name", first,
+                                         "-emit-module-path", str(modout / (first + ".swiftmodule"))] + mods[first])
+                        if rc3 == 0 and first not in built:
+                            built.append(first)
+                            if first in todo:
+                                todo.remove(first)
+                        progress = True
+                        continue
             if need and not (need & set(built)):
                 waiting.setdefault(m, set()).update(need)
                 continue
@@ -267,10 +293,10 @@ def main():
     stubbed = []
     if args.stub_missing:
         for m in list(todo):
-            empty = modout / ("empty-%s.swift" % m)
+            empty = stubout / ("empty-%s.swift" % m)
             empty.write_text("// stub: the real module did not build; its symbols are gaps, not defects.\n")
             rc2, _ = run([str(swiftc), "-emit-module", "-parse-as-library", "-module-name", m,
-                          "-emit-module-path", str(modout / (m + ".swiftmodule")), str(empty)])
+                          "-emit-module-path", str(stubout / (m + ".swiftmodule")), str(empty)])
             if rc2 == 0:
                 stubbed.append(m)
                 todo.remove(m)
