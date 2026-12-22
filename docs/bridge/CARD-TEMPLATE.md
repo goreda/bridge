@@ -79,3 +79,14 @@ another place.
    green after it.
 5. The queue row carries the handover (rule 159): `lands at main`, `croupier places`, and "am-clean on `<base>`" rather
    than a quoted sha.
+
+## A return arrives as bytes (owner, 2026-12-22 18:15)
+
+A return is the work, not a message about the work. It arrives as bytes into a place the bridge holds - an archive, a patch, a
+capture - and the ledger records where they are: `return_bytes=held:<path>+<sha256>`, `sha-only:<the sha the lab reported>`,
+or `none`. A return with `sha-only` or `none` is `returned-no-bytes`, not `returned`, and only `held` enters the integration
+queue, because nobody can apply a sha. Measured 2026-12-22: of 44 implement returns, 5 hold the lab's bytes and 39 do not, and
+none of 43,597 peer messages in the record carried an attachment. That is why nothing was in the tree.
+
+The card form says it to the lab in the same breath as the dispatch: a return has to arrive as bytes into a place we hold, or it
+is a message about work rather than the work.
