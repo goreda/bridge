@@ -26,6 +26,7 @@ import sys
 from pathlib import Path
 
 DIAG = re.compile(r"^(.*?):(\d+):(\d+): (error|warning): (.*)$")
+CASCADE = re.compile(r"cannot infer contextual base|cannot infer type of closure parameter|requires a contextual type|cannot infer type of expression")
 OBJC = re.compile(r"#selector'? can only be used with the Objective-C runtime"
                   r"|Objective-C interoperability is disabled"
                   r"|cannot find type 'Selector'")
@@ -113,6 +114,7 @@ def main():
               "-I", str(stubmod), "-I", str(modout)] + cflags
 
     clean = red = objc_files = 0
+    cascade = 0
     all_errors = []
     total = 0
     first = ""
@@ -142,6 +144,15 @@ def main():
                 text = src[line_no - 1] if 0 < line_no <= len(src) else ""
                 sel = SELECTOR.search(text)
                 objc_sites.append((f, line_no, sel.group(1).strip() if sel else "(not a #selector line)"))
+        # A #selector site cannot compile on Linux, and its error poisons the whole expression, so the
+        # frontend then reports inference failures downstream of it ("cannot infer contextual base",
+        # "requires a contextual type"). Those are counted as CASCADE, never as product errors: the
+        # cause is the Objective-C site, which is reported as its own class.
+        if objc and real:
+            casc = [e for e in real if CASCADE.search(e)]
+            if casc:
+                real = [e for e in real if e not in casc]
+                cascade += len(casc)
         if not real and not objc and hard and p.returncode != 0:
             # The frontend failed before it could say anything about this file (a module that will not
             # load, a module map redefinition). Counting that as clean would be a false green.
@@ -197,8 +208,8 @@ def main():
         for kind in ("product", "stub", "context"):
             if classes[kind]:
                 print("perfile:   %s: %s" % (kind, ", ".join(classes[kind])))
-    print("perfile: files=%d clean=%d red=%d objc-files=%d objc-sites=%d errors=%d first=%s" % (
-        len(files), clean, red, objc_files, len(objc_sites), total, first or "-"))
+    print("perfile: files=%d clean=%d red=%d objc-files=%d objc-sites=%d cascade=%d errors=%d first=%s" % (
+        len(files), clean, red, objc_files, len(objc_sites), cascade, total, first or "-"))
     print("perfile: boundary: primary-file typecheck against stub surfaces on Linux, not a Mac build; "
           "objc sites are outside what this gate can check.")
     return 0 if red == 0 else 1

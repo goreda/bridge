@@ -1195,3 +1195,23 @@ open class NSStackView: NSView {
     open func removeArrangedSubview(_ view: NSView) {}
     public enum Distribution: Int { case fill = 0, fillEqually, fillProportionally, equalSpacing, equalCentering }
 }
+
+// Apple AppKit: NSApplication.currentEvent, helpMenu, reply(toApplicationShouldTerminate:) and the
+// NSApplication.TerminateReply answer; NSMenu.index(of:).
+extension NSApplication {
+    open var currentEvent: NSEvent? { nil }
+    open var helpMenu: NSMenu? {
+        get { nil }
+        set { }
+    }
+    open func reply(toApplicationShouldTerminate shouldTerminate: Bool) {}
+    public enum TerminateReply: UInt {
+        case terminateCancel = 0
+        case terminateNow = 1
+        case terminateLater = 2
+    }
+}
+
+extension NSMenu {
+    open func index(of item: NSMenuItem) -> Int { -1 }
+}
