@@ -78,11 +78,16 @@ def number_in(value):
 # Format line and a clean one. A capture that carries less is red on every rule below, not green on the rules it did
 # not have to test. Until 2026-12-22 this file wrapped each rule in a helper that answered True whenever `ev` was
 # false, so a partial or empty capture came back with five greens and one red: a green about nothing.
-ev = len(calls) >= 9 and len(refused) >= 4 and len(parsed) >= 2 and bool(header)
+categories = set()
+for c in refused:
+    categories |= set(r for r in (c.get('violates') or '').split(',') if r)
+ev = (len(calls) >= 9 and len(refused) >= 4 and len(parsed) >= 2 and bool(header)
+      and set(CASE_OF_RULE) <= categories)
 
 
 check('keeps-the-capture-carries-its-own-evidence', ev,
-      'calls=%d refused=%d parsed=%d header=%d' % (len(calls), len(refused), len(parsed), len(header)))
+      'calls=%d refused=%d parsed=%d header=%d categories=%s'
+      % (len(calls), len(refused), len(parsed), len(header), ','.join(sorted(categories)) or 'none'))
 
 # Each refusal names the guard that refused, read off the rule the payload broke: one guard may refuse two different
 # payloads, so "no two refusals share a case" is not the rule - the rule is that a refusal's case is the case of the guard
@@ -108,14 +113,15 @@ check('keeps-the-shipped-read-answers-nil',
               and all(c.get('shipped') == 'cues(%s)' % c.get('cues', '') for c in parsed),
       'parseASS answers nil for a refusal and the cues for a parsed payload')
 
+# The guard that fired is read off the rules the payload breaks, for every refusal and not only the ones that break two:
+# a single-rule row whose fired field named another guard used to pass. The comparison is the case name exactly, not a
+# prefix, so a value that merely starts with the model's answer is not that answer.
 order_bad = []
-for c in calls:
+for c in refused:
     v = c.get('violates', '')
-    if ',' not in v:
-        continue
     run = subprocess.run([sys.executable, str(MODEL), v], capture_output=True, text=True)
     want = run.stdout.strip() if run.returncode == 0 else 'MODEL_FAILED'
-    if not c.get('fired', '').startswith(want):
+    if case_name(c.get('fired')) != want:
         order_bad.append('%s fired %s, the model says %s' % (v, c.get('fired', ''), want))
 check('keeps-a-missing-format-parses-with-the-default',
       ev and all(c.get('outcome') == 'parsed' and (c.get('cues') or '').isdigit() and int(c['cues']) > 0
@@ -139,8 +145,12 @@ for c in refused:
     if why:
         checked_bad.append('%s: %s' % (c.get('case') or c.get('idx'), why))
         continue
-    if case_name(c.get('checked')) != want:
-        checked_bad.append('%s answers %s, the model says %s' % (c.get('case') or c.get('idx'), c.get('checked'), want))
+    got = c.get('checked') or ''
+    wrapped = got == 'notUTF8' if want == 'notUTF8' else (
+        got.startswith('assRefused(') and got.endswith(')') and case_name(got) == want)
+    if not wrapped:
+        checked_bad.append('%s answers %s, the decode entry reports assRefused(%s) or notUTF8'
+                           % (c.get('case') or c.get('idx'), got, want))
 check('keeps-the-decode-entry-names-ass-refusals',
       ev and not checked_bad
       and all(c.get('checked') == 'assAccepted' for c in parsed),

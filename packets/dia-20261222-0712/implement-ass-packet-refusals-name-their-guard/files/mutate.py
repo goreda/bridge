@@ -9,7 +9,7 @@ import pathlib
 import subprocess
 import sys
 
-USAGE = 'usage: mutate.py <arm> <capture>  (arm = arm1..arm8, arm4 empties the capture)'
+USAGE = 'usage: mutate.py <arm> <capture>  (arm = arm1..arm12, arm4 empties the capture)'
 HERE = pathlib.Path(__file__).resolve().parent
 MODEL = HERE / 'model' / 'guards.py'
 
@@ -53,6 +53,12 @@ def main(argv):
 
     def case_of(kvs):
         return get(kvs, 'reason') or ''
+
+    def case_name(value):
+        v = value or ''
+        if v.startswith('assRefused(') and v.endswith(')'):
+            v = v[len('assRefused('):-1]
+        return v.split('(', 1)[0]
 
     def other_case(than):
         for _i, _h, kvs in rows:
@@ -119,6 +125,22 @@ def main(argv):
             lines[i] = join(head, put(kvs, reason=wrong))
         else:
             lines[i] = join(head, put(kvs, reason=wrong, checked='assRefused(%s)' % wrong))
+    elif arm == 'arm9':                    # a single-rule refusal names a guard other than the one its rule gives
+        i, head, kvs = need('refusal that breaks one rule', lambda k: (get(k, 'violates') or '') == 'text')
+        lines[i] = join(head, put(kvs, fired='moreThanOneEvent'))
+    elif arm == 'arm10':                   # the fired value only starts with the model's answer
+        i, head, kvs = need('payload that breaks two rules', lambda k: ',' in (get(k, 'violates') or ''))
+        lines[i] = join(head, put(kvs, fired=model_answer(get(kvs, 'violates')) + 'Extra'))
+    elif arm == 'arm11':                   # the decode entry answers the bare case, without the refusal wrapper
+        i, head, kvs = need('refusal other than the decode entry\'s own',
+                            lambda k: get(k, 'outcome') == 'refused' and case_of(k) != 'notUTF8')
+        lines[i] = join(head, put(kvs, checked=case_name(case_of(kvs))))
+    elif arm == 'arm12':                   # a whole category is missing from the capture
+        drop = [j for j, l in enumerate(lines)
+                if l.strip().startswith('CALL ') and (get(split(l)[1], 'violates') or '') == 'reparse']
+        if not drop:
+            unsatisfiable('the capture carries no reparse row to drop')
+        del lines[drop[0]]
     else:
         print(USAGE, file=sys.stderr)
         return 2

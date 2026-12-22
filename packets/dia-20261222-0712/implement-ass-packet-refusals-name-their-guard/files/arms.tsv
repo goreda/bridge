@@ -7,3 +7,7 @@ arm5	adds-the-ass-refusals-have-their-own-cases
 arm6	keeps-a-missing-format-parses-with-the-default
 arm7	keeps-the-field-count-is-the-count-the-payload-had
 arm8	keeps-the-field-count-is-the-count-the-payload-had
+arm9	keeps-the-guard-order-is-the-shipped-one
+arm10	keeps-the-guard-order-is-the-shipped-one
+arm11	keeps-the-decode-entry-names-ass-refusals
+arm12	all

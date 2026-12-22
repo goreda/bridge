@@ -12,5 +12,6 @@ PASS reverse-arm9-red-on-its-own-check-only expected=keeps-a-served-call-consume
 PASS reverse-arm10-red-on-its-own-check-only expected=keeps-a-served-call-carries-its-streams-identity got=keeps-a-served-call-carries-its-streams-identity
 PASS reverse-arm11-red-on-its-own-check-only expected=keeps-the-unselected-counter-still-counts got=keeps-the-unselected-counter-still-counts
 PASS reverse-arm12-red-on-its-own-check-only expected=keeps-a-served-call-carries-its-streams-identity got=keeps-a-served-call-carries-its-streams-identity
-RECEIPT implement-packet-outcome-names-why-no-cue checks=13 fail=0 mode=synthetic capture=files/fixtures/correct.txt sha256=88bbb322d00f8916599b4bbfada4efc50bba0cdb74a57f454a8b316b509abffb
+PASS reverse-arm13-red-on-its-own-check-only expected=keeps-the-unselected-counter-still-counts got=keeps-the-unselected-counter-still-counts
+RECEIPT implement-packet-outcome-names-why-no-cue checks=14 fail=0 mode=synthetic capture=files/fixtures/correct.txt sha256=88bbb322d00f8916599b4bbfada4efc50bba0cdb74a57f454a8b316b509abffb
 rc=0

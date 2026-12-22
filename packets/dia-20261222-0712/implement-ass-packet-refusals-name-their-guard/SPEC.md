@@ -70,7 +70,7 @@ whole checker red, and an empty or partial capture leaves the arms red as well.
 A patch against the base bytes at `3d3be705` that adds `AssPacketRefusal`, adds `parseASSOutcome`, routes `parseASS`
 through it, adds `.assRefused` to `CueDecodeRefusal` and reports it from `cuesChecked` - rebasing and naming the new
 sha256 if the base bytes have moved - plus an in-module witness the lab writes and runs itself,
-the eight negative arms in the shape this package uses, and one LEDGER row. The witness is the lab's evidence that each of
+the twelve negative arms in the shape this package uses, and one LEDGER row. The witness is the lab's evidence that each of
 the five refusal facts reaches its own case, that a payload without a Format line is parsed with the default, and that
 the two-rule payloads are refused by the guard that tests first: it prints `WITNESS CLEAN 5`, and the desk does not
 accept a capture without it.

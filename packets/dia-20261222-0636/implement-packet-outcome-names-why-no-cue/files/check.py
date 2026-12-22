@@ -34,7 +34,12 @@ def counters_of(row):
         if not part:
             continue
         name, sep, n = part.rpartition('+')
-        out[name if sep else part] = int(n) if sep and n.isdigit() else None
+        if not sep or not n.isdigit():
+            out[part] = None
+            continue
+        # Two tokens for one counter add up. A dict that kept the last one would read `packetsUnselected+1` written twice
+        # as one increment, and the row would pass a rule that says the counter moved once.
+        out[name] = (out.get(name) or 0) + int(n)
     return out
 
 

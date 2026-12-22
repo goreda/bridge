@@ -8,7 +8,7 @@ and names the row it wanted: an arm that silently did nothing would report a gre
 import pathlib
 import sys
 
-USAGE = 'usage: mutate.py <arm> <capture>  (arm = arm1..arm12, arm4 empties the capture)'
+USAGE = 'usage: mutate.py <arm> <capture>  (arm = arm1..arm13, arm4 empties the capture)'
 
 
 def split(line):
@@ -146,6 +146,9 @@ def main(argv):
         if hit < 2:
             print('MUTATION-UNSATISFIABLE arm12: the capture declares no identity for %s' % stream, file=sys.stderr)
             raise SystemExit(3)
+    elif arm == 'arm13':                   # one counter is written twice, so a reader that keeps the last token sees one
+        i, head, kvs = need('registered but not selected', unselected)
+        lines[i] = join(head, put(kvs, counters='packetsUnselected+1,packetsUnselected+1'))
     else:
         print(USAGE, file=sys.stderr)
         return 2
