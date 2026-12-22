@@ -10,7 +10,7 @@ bridge cannot verify a gorav commit, so the card does not ask it to - the privat
 captures and the checker, and needs neither the private bundle nor the tree this card is cut against.
 
 This packet carries no diff and no source from the tree this card is cut against. No file here is a patch against the
-base file, and no line of it is copied into this packet. The base bytes, the desk's own patch, the six negative arms and the
+base file, and no line of it is copied into this packet. The base material, the desk's own patch, the six negative arms and the
 witness travel in one separate bundle on the private channel; the in2 channel may carry that bundle, and the
 1ns channel receives no file from that tree out of this desk.
 

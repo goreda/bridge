@@ -1,5 +1,5 @@
 source	shipped_file	lines	bytes	sha256	what
-gorav 3d3be705, the base this card is cut against (the base bytes, the desk patch, the arms and the witness travel in one separate bundle on the private channel, not in this packet)	files/fixtures/correct.txt	8	932	e8b7e273813e927481bc223c40248fcf57d0a327e77f5158cf39eb3b93d252d9	the correct synthetic capture the acceptance measures
+gorav 3d3be705, the base this card is cut against (the base material, the desk patch, the arms and the witness travel in one separate bundle on the private channel, not in this packet)	files/fixtures/correct.txt	8	932	e8b7e273813e927481bc223c40248fcf57d0a327e77f5158cf39eb3b93d252d9	the correct synthetic capture the acceptance measures
 desk, the nine captures over the same protocol	files/fixtures/correct.txt	8	932	e8b7e273813e927481bc223c40248fcf57d0a327e77f5158cf39eb3b93d252d9	the correct capture
 desk, the nine captures over the same protocol	files/fixtures/arm1.txt	8	929	427aa73aa5f9cb68cf2023043cb36525102e69d19c4faa09b064e9480fa0557a	arm1: a refusal answers the other case
 desk, the nine captures over the same protocol	files/fixtures/arm2.txt	8	917	ef1b7fed895a6b1088067c53d1f53f5184ad6413598e779f311f1c744ef8b80d	arm2: the unselected counter does not move

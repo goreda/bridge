@@ -8,7 +8,7 @@ Base bytes: sha256 `6d314aaf3daaef67aced52b4c789f143a6095e8081a60ce45f9bbc38b5b5
 commit, so the card does not ask it to - the private bundle carries these exact bytes and `git apply --check` runs on them.
 
 This packet carries no diff and no source from the tree this card is cut against. No file here is a patch against the base
-file, and no line of it is copied into this packet. The base bytes, the desk's own patch, the nine negative arms and
+file, and no line of it is copied into this packet. The base material, the desk's own patch, the nine negative arms and
 the witness travel in a separate bundle on the private channel; the in2 channel may carry that bundle, the 1ns channel
 receives no file from that tree out of this desk.
 

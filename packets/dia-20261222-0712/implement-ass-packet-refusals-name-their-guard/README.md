@@ -1,7 +1,7 @@
 # implement-ass-packet-refusals-name-their-guard
 
 What this image is: the ask and the acceptance for one behaviour in the ASS packet path, cut against gorav
-`3d3be705`. The packet carries no diff: the base bytes, the desk's patch, the six arms and the witness are one separate
+`3d3be705`. The packet carries no diff: the base material, the desk's patch, the six arms and the witness are one separate
 bundle on the private channel. What is here is the ask, the arms in words, and a
 synthetic capture the acceptance measures. NOT_RUN here: nothing from the tree this card is cut against was run. Evidence for this card is a run held privately; see the separate evidence artifact, not in this packet.
 
