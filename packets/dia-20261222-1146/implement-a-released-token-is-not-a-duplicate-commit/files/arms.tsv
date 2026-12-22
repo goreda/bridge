@@ -1,0 +1,5 @@
+arm1	keeps-a-commit-of-a-released-token-is-its-own-answer
+arm2	keeps-a-second-commit-is-a-duplicate
+arm3	keeps-a-second-release-is-a-duplicate
+arm4	keeps-the-capture-carries-its-own-evidence
+arm5	all

@@ -1,0 +1,7 @@
+PASS keeps-the-correct-capture-is-green mode=synthetic capture=files/fixtures/correct.txt sha256=52c2370f1193c7569a2fa78c4061c84706ff993d0698ddf3801ffa258d956674 rc=0 pass=5 fail=0
+PASS reverse-arm1-red-on-its-own-check-only expected=keeps-a-commit-of-a-released-token-is-its-own-answer got=keeps-a-commit-of-a-released-token-is-its-own-answer
+PASS reverse-arm2-red-on-its-own-check-only expected=keeps-a-second-commit-is-a-duplicate got=keeps-a-second-commit-is-a-duplicate
+PASS reverse-arm3-red-on-its-own-check-only expected=keeps-a-second-release-is-a-duplicate got=keeps-a-second-release-is-a-duplicate
+PASS reverse-arm4-red-on-its-own-check-only expected=keeps-the-capture-carries-its-own-evidence got=keeps-the-capture-carries-its-own-evidence
+PASS reverse-arm5-red-on-its-own-check-only expected=every-check-red got=5 red of 5
+RECEIPT implement-a-released-token-is-not-a-duplicate-commit checks=6 fail=0 mode=synthetic capture=files/fixtures/correct.txt sha256=52c2370f1193c7569a2fa78c4061c84706ff993d0698ddf3801ffa258d956674

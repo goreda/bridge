@@ -1,0 +1,7 @@
+# implement-a-released-token-is-not-a-duplicate-commit: the desk's synthetic capture of one token ledger.
+# One CALL line is one call: the state the token was in, the operation the caller asked for, and the answer the ledger gave.
+EVIDENCE rows=3
+CALL idx=1 state=reserved op=commit answer=committed
+CALL idx=2 state=committed op=commit answer=duplicateToken
+CALL idx=3 state=released op=commit answer=releasedToken
+CALL idx=4 state=released op=release answer=duplicateToken
