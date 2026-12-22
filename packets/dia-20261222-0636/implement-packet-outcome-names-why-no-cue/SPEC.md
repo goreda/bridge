@@ -1,25 +1,22 @@
 # implement-packet-outcome-names-why-no-cue
 
-Project: gorav. Kind: change (one behaviour in `Sources/GorAVSubtitles/EmbeddedCueSession.swift`).
+Project: gorav. Kind: change (one behaviour in the embedded cue session's packet path).
 
 Base: gorav 3d3be705
 
-The base file: `Sources/GorAVSubtitles/EmbeddedCueSession.swift`, 118 lines, 6,245 bytes, blob `5f35410b`, sha256
-`6d314aaf3daaef67aced52b4c789f143a6095e8081a60ce45f9bbc38b5b533ae`.
+Base bytes: sha256 `6d314aaf3daaef67aced52b4c789f143a6095e8081a60ce45f9bbc38b5b533ae`. That digest is the identity this card is held to: the bridge cannot verify a gorav
+commit, so the card does not ask it to - the private bundle carries these exact bytes and `git apply --check` runs on them.
 
 This packet carries no diff and no source from the tree this card is cut against. No file here is a patch against the base
-file, and no line of it is copied into this packet: the desk measured the overlap at 0 of the base's 96 non-empty lines,
-and the same measurement against that file is what the public-side gate repeats for every cut. The base bytes, the desk's
-own patch, the nine negative arms and the witness travel in a separate bundle on the private channel; the in2 channel may
-carry that bundle, the 1ns channel receives no file from that tree out of this desk.
+file, and no line of it is copied into this packet. The base bytes, the desk's own patch, the nine negative arms and
+the witness travel in a separate bundle on the private channel; the in2 channel may carry that bundle, the 1ns channel
+receives no file from that tree out of this desk.
 
 The ask: `packet(streamIndex:payload:pts:duration:)` answers `[]` for two different facts - no stream with that index is
 registered, and a stream that is registered but not selected - and the only trace of which one happened is a counter a
 later packet overwrites. This base has no decoder-refusal surface of its own: `cues` on the selected decoder answers
 events, so the two facts above are the whole of it.
 
-Pre-check, as each cut carries one: at these bytes `grep -n 'PacketRefusal\|PacketOutcome\|packetOutcome' Sources/GorAVSubtitles`
-answers nothing, and the shipped `packet` has one answer for both facts.
 
 ## What the change must do
 

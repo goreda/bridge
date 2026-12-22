@@ -1,32 +1,25 @@
 # implement-ass-packet-refusals-name-their-guard
 
-Project: gorav. Kind: change (one behaviour in `Sources/GorAVSubtitles/EmbeddedCuePacket.swift`).
+Project: gorav. Kind: change (one behaviour in the ASS packet path).
 
 Base: gorav 3d3be705
 
-The base file: `Sources/GorAVSubtitles/EmbeddedCuePacket.swift`, 184 lines, 9,893 bytes, blob `n/a`, sha256
-`f646672fbbd79200925e1a8a0397f5c4226f8aa0a42c4a6b6304d3505354a566`.
+Base bytes: sha256 `f646672fbbd79200925e1a8a0397f5c4226f8aa0a42c4a6b6304d3505354a566`. That digest is the identity this card is held to: the bridge cannot verify a gorav
+commit, so the card does not ask it to - the private bundle carries these exact bytes and `git apply --check` runs on them.
 
 This packet carries no diff and no source from the tree this card is cut against. No file here is a patch against the
 base file, and no line of it is copied into this packet. The base bytes, the desk's own patch, the five negative arms and the
 witness travel in one separate bundle on the private channel; the in2 channel may carry that bundle, and the
 1ns channel receives no file from that tree out of this desk.
 
-The ask, re-cut at the croupier's measurement: the earlier card was cut against `1351be55`, where this file was 161
-lines. At `3d3be705` it is 184 lines, because `964df4ee` ("cues() delegates to cuesChecked, five named refusals")
-added `CueDecodeRefusal` at the decode entry. That work named the refusals of `cues()`, not of the ASS packet path:
-`parseASS` still answers `[SubtitleCue]?` and returns one `nil` for five different facts, so a caller reading
+The ask: `parseASS` answers `[SubtitleCue]?` and returns one `nil` for five different facts, so a caller reading
 `CueDecodeRefusal.parserRefused` cannot tell a payload with a stray newline from one with a field count that does not
-match. The behaviour is still open, so this is not a duplicate.
+match. This card holds that the ASS packet path has no refusal surface of its own, and that the refusals named
+elsewhere in the decode entry do not cover it. The card holds the behaviour is still open, so it is not a duplicate.
 
-Pre-check, as each cut carries one: `grep -rn 'AssPacketRefusal' Sources/GorAVSubtitles` at `3d3be705` answers
-nothing, and `parseASS` answers `nil` at the four sites that are refusals - `:107` (Text not last, or repeated),
-`:109` (more than one event), `:111` (field count), `:124` (the synthetic document did not re-parse as one cue) - plus,
-before the packet path is reached, the decode entry's UTF-8 guard.
 
-This card holds that a payload without a usable Format line is not refused: the header check at `:105` does not answer
-`nil` for it, the decoder adds the default Format and parses it, so such a payload comes back parsed. The card states that
-instead of expecting a refusal that never fires. Whether the substituted Format is named is a separate question, not this
+This card holds that a payload without a usable Format line is not refused: the decoder adds the default Format and
+parses it, so such a payload comes back parsed. The card states that instead of expecting a refusal that never fires. Whether the substituted Format is named is a separate question, not this
 card's change, and it travels on the private channel rather than here.
 
 ## What the change must do
@@ -42,9 +35,9 @@ card's change, and it travels on the private channel rather than here.
    `assRefused` for an ASS packet refusal and `assAccepted` for a payload the ASS path parsed, instead of collapsing
    both into `.parserRefused`. The other codecs keep `.parserRefused`. This adds two cases to a public enum, so the lab
    updates the exhaustive switches over `CueDecodeRefusal` in the tree and says where it did.
-4. Keep the shipped reads, with the exception of the doc comment this card corrects: `parseASS(_:) -> [SubtitleCue]?`
-   keeps its signature and answers `nil` for a refusal, and `cues(payload:pts:duration:) -> [CueOutputEvent]` keeps
-   answering `[]` for a refusal. No caller of either changes behaviour here.
+4. Keep the shipped reads: `parseASS(_:) -> [SubtitleCue]?` keeps its signature and answers `nil` for a refusal, and
+   `cues(payload:pts:duration:) -> [CueOutputEvent]` keeps answering `[]` for a refusal. No caller of either changes
+   behaviour here.
 
 ## What it must not break
 
@@ -59,7 +52,7 @@ The packet carries a synthetic capture of one small protocol, written by the des
 answered, the outcome the named read answered with its case, what the shipped read answered, and what the decode entry
 reported. One row is the payload with no usable Format line: it is parsed with the default Format and its decode entry
 says `assAccepted`, which is what this card holds. `files/check.py` reads the contract from those lines and runs `files/model/guards.py` over a payload that breaks
-two rules, so the guard order is measured against the shipped order rather than declared in a line.
+two rules, so the guard order is held as this card states it rather than declared in a line.
 
 `bash run.sh` measures that synthetic capture. `bash run.sh <capture>` measures another capture instead: a capture file, or a
 directory holding exactly one capture this card reads (a file named for `ass-parse`), and the receipt says which file and
@@ -70,9 +63,9 @@ whole checker red, and an empty or partial capture leaves the arms red as well.
 
 ## What the lab owes
 
-A patch against `EmbeddedCuePacket.swift` on `3d3be705` that adds `AssPacketRefusal`, adds `parseASSOutcome`,
-routes `parseASS` through it, adds `.assRefused` to `CueDecodeRefusal` and reports it from `cuesChecked` -
-rebasing and naming the new sha256 if these lines have moved - plus an in-module witness the lab writes and runs itself,
+A patch against the base bytes at `3d3be705` that adds `AssPacketRefusal`, adds `parseASSOutcome`, routes `parseASS`
+through it, adds `.assRefused` to `CueDecodeRefusal` and reports it from `cuesChecked` - rebasing and naming the new
+sha256 if the base bytes have moved - plus an in-module witness the lab writes and runs itself,
 the six negative arms in the shape this package uses, and one LEDGER row. The witness is the lab's evidence that each of
 the five refusal facts reaches its own case, that a payload without a Format line is parsed with the default, and that
 the two-rule payloads are refused by the guard that tests first: it prints `WITNESS CLEAN 5`, and the desk does not

@@ -1,31 +1,26 @@
 # implement-scale-refusal-names-which-bound
 
-Project: gorav. Kind: change (one behaviour in `Sources/GorAVSubtitles/SubtitleTypography.swift`).
+Project: gorav. Kind: change (one behaviour in the subtitle scale surface).
 
 Base: gorav 4b651d8d
 
-The target is the file at these bytes: `Sources/GorAVSubtitles/SubtitleTypography.swift`, 219 lines, 10,736 bytes, sha256
-`937c3bcebf997ff3c3300bfcb14fe90b54af3c8f25f8ecaa8e734728f2eb1c2b`. That digest is the identity this card is held to: the
+Base bytes: sha256 `937c3bcebf997ff3c3300bfcb14fe90b54af3c8f25f8ecaa8e734728f2eb1c2b`. That digest is the identity this card is held to: the
 bridge cannot verify a gorav commit, so the card does not ask it to - the private bundle carries these exact bytes and
-`git apply --check` runs on them. The packet is auditable on its own: `bash run.sh` reads the SPEC, the four
+`git apply --check` runs on them. The packet is auditable on its own: `bash run.sh` reads the SPEC, the six
 captures and the checker, and needs neither the private bundle nor the tree this card is cut against.
 
 This packet carries no diff and no source from the tree this card is cut against. No file here is a patch against the
-base file, and no line of it is copied into this packet. The base bytes, the desk's own patch, the four negative arms and the
+base file, and no line of it is copied into this packet. The base bytes, the desk's own patch, the six negative arms and the
 witness travel in one separate bundle on the private channel; the in2 channel may carry that bundle, and the
 1ns channel receives no file from that tree out of this desk.
 
-The ask, from the pool row `cand-1ns-345` (`SubtitleTypography.swift:23`, `nil-for-failure`, 19 consumers):
+The ask, from the pool row `cand-1ns-345`:
 `adjustedScale(current:delta:reset:)` answers `Double?`, so four different facts arrive as one `nil` - a non-finite
-input, a target that overflowed to a non-finite number, a target below `minScale` and a target above `maxScale`. The
-file's own doc comment already promises a typed refusal ("Anything outside (or non-finite) is a typed refusal, not a
-silent clamp"), but the refusal it returns names no bound, so the size control cannot tell the viewer which bound it hit.
+input, a target that overflowed to a non-finite number, a target below `minScale` and a target above `maxScale`. The refusal
+it returns names no bound, so the size control cannot tell the viewer which bound it hit.
 
-Pre-check, as each cut carries one: `grep -rn 'ScaleRefusal\|ScaleOutcome\|adjustedScaleOutcome'
-Sources/GorAVSubtitles` on `4b651d8d` answers nothing, and `adjustedScale` has one answer for the four facts. The desk
-withdrew its previous 1ns card (`implement-unreadable-directory-is-not-an-empty-folder`) at 06:00 because gorav tip
-`13e08b42` already carries `DiscoveryRefusal`; croupier should flag this card the same way if the tip already carries a
-scale refusal.
+Croupier should flag this card if the tip already carries a scale refusal: the desk withdrew its previous 1ns card
+(`implement-unreadable-directory-is-not-an-empty-folder`) on that same question.
 
 ## What the change must do
 
@@ -68,9 +63,9 @@ whole checker red, and an empty or partial capture leaves the arms red as well.
 
 ## What the lab owes
 
-A patch against `SubtitleTypography.swift` on `4b651d8d` that adds `ScaleRefusal` and `ScaleOutcome`, adds
-`adjustedScaleOutcome`, routes `adjustedScale` through it without changing its signature or its answers, and
-corrects the doc comment - rebasing and naming the new sha256 if these lines have moved - plus a witness target the
+A patch against the base bytes at `4b651d8d` that adds `ScaleRefusal` and `ScaleOutcome`, adds `adjustedScaleOutcome`,
+routes `adjustedScale` through it without changing its signature or its answers, and corrects the doc comment -
+rebasing and naming the new sha256 if the base bytes have moved - plus a witness target the
 lab builds and runs on its own toolchain, the six negative arms in the shape this package uses, and one LEDGER row.
 
 Executable acceptance: the desk runs `bash run.sh`, which reads the synthetic capture or the capture it is given as its first argument, finds that capture green on every check and each arm red on its own check alone, and prints a receipt with zero failures; the lab's patch lands on the base bytes the card names with its in-module witness green and one LEDGER row.

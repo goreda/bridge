@@ -1,8 +1,8 @@
 # implement-packet-outcome-names-why-no-cue
 
-What this image is: the ask and the acceptance for one behaviour in `Sources/GorAVSubtitles/EmbeddedCueSession.swift` at
-gorav `3d3be705` (sha256 `6d314aaf...`, 118 lines, 6,245 bytes). The packet carries no diff: the base bytes, the desk's
-patch, the nine arms and the witness are one separate bundle on the private channel. What is here is the ask, the arms in
+What this image is: the ask and the acceptance for one behaviour in the embedded cue session's packet path, cut
+against gorav `3d3be705`. The packet carries no diff: the base bytes, the desk's patch, the nine arms and the witness are
+one separate bundle on the private channel. What is here is the ask, the arms in
 words, and a synthetic capture the acceptance measures. NOT_RUN here: nothing from the tree this card is cut against was run. Evidence for this card is a run held privately; see the separate evidence artifact, not in this packet.
 
 Run it with `bash run.sh`; it needs nothing outside this directory. Run `bash run.sh <capture>` to measure another capture

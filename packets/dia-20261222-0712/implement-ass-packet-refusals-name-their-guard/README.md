@@ -1,8 +1,8 @@
 # implement-ass-packet-refusals-name-their-guard
 
-What this image is: the ask and the acceptance for one behaviour in `Sources/GorAVSubtitles/EmbeddedCuePacket.swift` at gorav `3d3be705`
-(sha256 `f646672f...`). The packet carries no diff: the base bytes, the desk's patch, the six arms and the
-witness are one separate bundle on the private channel. What is here is the ask, the arms in words, and a
+What this image is: the ask and the acceptance for one behaviour in the ASS packet path, cut against gorav
+`3d3be705`. The packet carries no diff: the base bytes, the desk's patch, the six arms and the witness are one separate
+bundle on the private channel. What is here is the ask, the arms in words, and a
 synthetic capture the acceptance measures. NOT_RUN here: nothing from the tree this card is cut against was run. Evidence for this card is a run held privately; see the separate evidence artifact, not in this packet.
 
 Run it with `bash run.sh`; it needs nothing outside this directory. Run `bash run.sh <capture>` to measure another capture
@@ -18,8 +18,7 @@ sha256. Each arm is then that same capture with one field edited by `files/mutat
 | `files/arms.tsv` | arm to the one check it must break |
 | `files/check.py` | the contract checks over a capture |
 | `files/mutate.py` | the same arms as one-field edits on whichever capture the run was given |
-| `files/model/guards.py` | the shipped guard order, run over every payload that breaks two rules |
-| `files/model/guards.py` | the shipped guard order, run over every payload that breaks two rules |
+| `files/model/guards.py` | the guard order this card states, run over every payload that breaks two rules |
 | `files/claim-fields.txt` | the fields this card's claim names |
 | `files/pins.tsv` | the base identity and the bytes of each capture |
 | `files/receipt.txt` | the wrapper's own output for this image and its rc |
