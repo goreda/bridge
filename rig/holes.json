@@ -1,0 +1,22 @@
+{
+  "stub_set": "gor-stubs-20261222d",
+  "stub_set_sha256": "8f2be5a4a223eb6d0635f2f80100d940bc8faac5fda3c6adf45211669c357f3a",
+  "declared_by": "the appkit stub agent, 2026-12-22, when it published the set",
+  "boundary": "a declared hole is a type surface without an execution surface; the rig refuses to run a scenario that depends on one",
+  "holes": [
+    {
+      "symbol": "SCStream.updateConfiguration(_:completionHandler:)",
+      "kind": "callback-never-fires",
+      "effect": "the completion handler is never called",
+      "why_refused": "a scenario that waits on that handler would hang, and a hang reads as a slow run rather than a defect",
+      "waits": true
+    },
+    {
+      "symbol": "VNRequest.cancel()",
+      "kind": "no-op",
+      "effect": "cancel returns without cancelling; the request runs to completion",
+      "why_refused": "a scenario asserting that cancel stopped the work would pass on a lie",
+      "waits": false
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+#!/usr/bin/env python3
+"""testtarget - typecheck the tree's test targets, which the per-file gate cannot see.
+
+A test target is an executable module: its files hold top-level code and XCTest cases, and the
+per-file gate compiles a primary file as a library, which is why pointing it at a test file reads
+"statements are not allowed at the top level" and nothing else. That is a rig failure, not a test
+defect, and it leaves the second half of a delivery invisible: test files that no longer match the
+code make CI red while the app builds fine.
+
+This compiles each test target as one module with -parse-as-library, its own module name, XCTest and
+the modules the tree already built, and prints one line per target:
+
+  testtarget: CLEAN target=<name> files=<n>
+  testtarget: RED   target=<name> files=<n> errors=<n> first=<file>:<line>:<col>: <text>
+
+Exit: 0 every target typechecks, 1 any target red, 2 a target could not be loaded at all (a rig
+failure: missing module, not a test defect).
+
+  rig/testtarget --tree DIR --tests DIR --stubs DIR --stub-modules DIR --modules DIR [--only NAME]
+
+Boundary: a typecheck against stub surfaces on Linux, not a Mac build and not a test run. A target that
+typechecks says its files still match the code's declarations; it says nothing about whether the tests
+pass, and nothing about Apple's behaviour.
+"""
+from __future__ import annotations
+
+import argparse
+import os
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+BOUNDARY = ("a typecheck against stub surfaces on Linux, not a Mac build and not a test run: a target "
+            "that typechecks says its files still match the code's declarations, nothing about whether "
+            "the tests pass")
+DIAG = re.compile(r"^(.*?):(\d+):(\d+): error: (.*)$")
+
+
+def targets(tests: Path, only: str = ""):
+    out = []
+    for d in sorted(p for p in tests.iterdir() if p.is_dir()):
+        files = sorted(str(f) for f in d.rglob("*.swift"))
+        if not files:
+            continue
+        if only and only not in d.name:
+            continue
+        out.append((d.name, files))
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--tree", required=True)
+    ap.add_argument("--tests", required=True, help="directory holding one subdirectory per test target")
+    ap.add_argument("--stubs", required=True)
+    ap.add_argument("--stub-modules", required=True)
+    ap.add_argument("--modules", default="")
+    ap.add_argument("--swift-home", default=os.environ.get(
+        "SWIFT_HOME", str(Path.home() / ".swift-check" / "swift-6.0.3-RELEASE-ubuntu22.04")))
+    ap.add_argument("--work", default="")
+    ap.add_argument("--only", default="")
+    a = ap.parse_args()
+
+    swiftc = str(Path(a.swift_home) / "usr" / "bin" / "swiftc")
+    work = Path(a.work or (Path(a.tree) / ".testtarget"))
+    cache = work / "module-cache"
+    cache.mkdir(parents=True, exist_ok=True)
+    stubs = Path(a.stubs)
+    stubmod = Path(a.stub_modules)
+    mods = [str(stubmod)]
+    if a.modules and Path(a.modules).is_dir():
+        mods.append(a.modules)
+        mods += [str(d) for d in sorted(Path(a.modules).iterdir()) if d.is_dir()]
+    inc = [x for m in mods for x in ("-I", m)]
+    cflags = ["-Xcc", "-fmodule-map-file=%s" % (stubs / "IOKit/module.modulemap"),
+              "-Xcc", "-I%s" % (stubs / "IOKit")]
+    if (stubs / "OpenGL/module.modulemap").is_file():
+        cflags += ["-Xcc", "-fmodule-map-file=%s" % (stubs / "OpenGL/module.modulemap"),
+                   "-Xcc", "-I%s" % (stubs / "OpenGL")]
+    if (stubs / "IOKit/ps").is_dir():
+        cflags += ["-Xcc", "-I%s" % (stubs / "IOKit/ps")]
+    # C targets that ship their own module map live in the tree (GorAVCAtomics, CFFmpeg). The map names
+    # its header relative to its own directory, so the directory and its include/ ride along.
+    tree = Path(a.tree)
+    for d in sorted(list(tree.glob("Sources/*")) + list(tree.glob("Packages/*/Sources/*"))):
+        if list(d.glob("*.swift")):
+            continue
+        mm = d / "module.modulemap"
+        if not mm.is_file():
+            continue
+        cflags += ["-Xcc", "-fmodule-map-file=%s" % mm, "-Xcc", "-I%s" % d]
+        if (d / "include").is_dir():
+            cflags += ["-Xcc", "-I%s" % (d / "include")]
+
+    red = loadfail = 0
+    for name, files in targets(Path(a.tests), a.only):
+        cmd = [swiftc, "-typecheck", "-parse-as-library", "-module-name", name.replace("-", "_"),
+               "-swift-version", "5", "-suppress-warnings", "-module-cache-path", str(cache)] + \
+              inc + cflags + files
+        env = dict(os.environ)
+        env["SWIFT_DETERMINISTIC_HASHING"] = "1"
+        p = subprocess.run(cmd, capture_output=True, text=True, env=env)
+        errs = [l for l in p.stdout.splitlines() + p.stderr.splitlines() if ": error: " in l]
+        if not errs and p.returncode == 0:
+            print("testtarget: CLEAN target=%s files=%d" % (name, len(files)))
+            continue
+        if not errs:
+            print("testtarget: LOADFAIL target=%s files=%d rc=%d" % (name, len(files), p.returncode))
+            loadfail += 1
+            continue
+        red += 1
+        print("testtarget: RED target=%s files=%d errors=%d first=%s"
+              % (name, len(files), len(errs), errs[0].split(": error: ", 1)[0].replace(a.tree + "/", "")
+                 + ": " + errs[0].split(": error: ", 1)[-1][:120]))
+    print("testtarget: boundary: %s" % BOUNDARY)
+    return 0 if (red == 0 and loadfail == 0) else (1 if red else 2)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

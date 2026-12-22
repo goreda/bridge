@@ -10,6 +10,17 @@ prints one line.
 Green only when: every prove-red seed was caught, the witness went red, the baseline has no stale
 entries, and no diagnostic falls outside the baseline. Anything else is red with the reason.
 
+Two properties of the baseline, both learned the hard way:
+
+  A baseline is bound to a tree path, not to a tree. Its keys carry absolute paths, so the same content
+  at another path makes every entry stale (measured: stale=7, used=0). Move a tree and its baseline is
+  worthless; regenerate it, do not carry it.
+
+  A green that rests on accepted diagnostics will accept the next one too. Every accepted entry is a
+  stub gap that has not been declared yet, and the honest fix is to declare it - VR.swift carried 7
+  accepted entries until the seven declarations that removed them were found, and the eighth would have
+  been tonight's sha.
+
 Boundary: a typecheck against stubbed platform surfaces; it cannot see what the Mac sees.
 """
 from __future__ import annotations
@@ -32,8 +43,14 @@ def main():
     ap.add_argument("--perfile", required=True)
     ap.add_argument("--manifest", required=True)
     ap.add_argument("--baseline", default="")
+    ap.add_argument("--stub-set", default=None,
+                    help="name of the stub set being measured (gor-stubs-20261222d); printed in the "
+                         "provenance line and compared with the declared holes so two sets are never "
+                         "read as one")
     a = ap.parse_args()
 
+    if a.stub_set:
+        a.perfile = a.perfile + " --stub-set " + a.stub_set
     rc_pr, out_pr = run([sys.executable, HERE + "/prove-red", "--tree", a.tree, "--perfile", a.perfile])
     caught = next((l for l in out_pr.splitlines() if l.startswith("prove-red caught ")), "prove-red caught ?")
 
@@ -48,6 +65,7 @@ def main():
     summary = next((l for l in out.splitlines() if l.startswith("perfile: files=")), "")
     base = next((l for l in out.splitlines() if l.startswith("perfile: baseline ")), "")
     prov = next((l for l in out.splitlines() if l.startswith("perfile: provenance ")), "")
+    stubset = next((l for l in out.splitlines() if l.startswith("perfile: stub-set ")), "")
     witness = "red" if "witness=red" in prov else "unknown"
     import re as _re
     m = _re.search(r"prove-red caught (\d+)/(\d+)", out_pr)
@@ -56,8 +74,23 @@ def main():
     print("rig gate: %s %s witness=%s %s %s" % ("GREEN" if green else "RED", caught, witness,
                                                 summary.replace("perfile: ", ""),
                                                 base.replace("perfile: ", "")))
-    print("rig gate: provenance %s" % prov.replace("perfile: provenance ", ""))
+    print("rig gate: provenance %s%s" % (prov.replace("perfile: provenance ", ""),
+          (" " + stubset.replace("perfile: ", "")) if stubset else ""))
     print("rig gate: boundary: a typecheck against stubbed platform surfaces; it cannot see what the Mac sees.")
+    try:
+        import os as _os
+        import sys as _sys
+        _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "lib"))
+        import holes as _holes
+        _data = _holes.load()
+        print("rig gate: %s" % _holes.summary(_data))
+        _declared = _data.get("stub_set")
+        _measured = a.stub_set or "unrecorded"
+        if _declared and _measured != _declared:
+            print("rig gate: holes declared for %s, this run measured %s: the holes above are that "
+                  "set's declaration, not a finding of this run" % (_declared, _measured))
+    except Exception as _e:  # a missing holes file must not pass silently
+        print("rig gate: holes: UNKNOWN (%s)" % _e)
     if not green:
         for l in out.splitlines():
             if l.startswith("perfile: FAIL") or l.startswith("prove-red: MISS"):

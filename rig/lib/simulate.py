@@ -12,7 +12,8 @@ A scenario is one surface plus the range we expect it to land in. Three states:
   python3 tools/simulate.py scenarios/export.json
   python3 tools/simulate.py --coverage           # coverage table only
 
-Exit: 0 all pass, 1 any RED, 2 any GAP (no red), 3 both.
+Exit: 0 all pass, 1 any RED, 2 any GAP (no red), 3 both, 4 any REFUSED (a scenario that depends on
+a declared hole in the stub surface; refused by name rather than run, never counted as pass or gap).
 
 Boundary: the simulator speaks from recorded observations; it is not Apple's behaviour.
 """
@@ -24,6 +25,9 @@ import glob
 import json
 import os
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import holes as holes_mod
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -78,9 +82,17 @@ def check(rec, expect):
     return None, f"{value} {unit}"
 
 
-def run_scenarios(scenarios, index, use_all):
+def run_scenarios(scenarios, index, use_all, holes=None):
     results = []
+    holes = holes or []
     for sc in scenarios:
+        hit = holes_mod.refused(sc, holes)
+        if hit:
+            results.append({"id": sc.get("id", sc.get("surface")), "surface": sc.get("surface"),
+                            "state": "REFUSED", "detail": holes_mod.detail(hit, holes_mod.STUB_SET),
+                            "scenario": sc, "expect": sc.get("expect", {}),
+                            "hole": hit.get("symbol"), "hole_kind": hit.get("kind")})
+            continue
         surface = sc["surface"]
         recs = index.get(surface, [])
         if not recs:
@@ -136,7 +148,12 @@ def main(argv=None):
     ap.add_argument("--all", action="store_true", help="check every record, not only the latest")
     ap.add_argument("--coverage", action="store_true", help="print the coverage table only")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--holes", default=None, help="declared-holes file (default: rig/holes.json)")
+    ap.add_argument("--stub-set", default=None, help="name of the stub set in this run")
     args = ap.parse_args(argv)
+
+    hole_data = holes_mod.load(args.holes)
+    holes_mod.STUB_SET = hole_data.get("stub_set", "unknown")
 
     rows = load_corpus(args.corpus_dir)
     index = by_surface(rows)
@@ -150,7 +167,7 @@ def main(argv=None):
             data = data.get("scenarios", [])
         scenarios.extend(data)
 
-    results = [] if args.coverage else run_scenarios(scenarios, index, args.all)
+    results = [] if args.coverage else run_scenarios(scenarios, index, args.all, hole_data.get("holes"))
     cov = coverage(index, [s["surface"] for s in scenarios])
 
     if args.json:
@@ -159,7 +176,7 @@ def main(argv=None):
         if results:
             width = max(len(r["id"]) for r in results)
             for r in results:
-                mark = {"PASS": "PASS", "RED": "RED ", "GAP": "GAP "}[r["state"]]
+                mark = {"PASS": "PASS", "RED": "RED ", "GAP": "GAP ", "REFUSED": "REFUSED"}[r["state"]]
                 want = r.get("expect", {})
                 if "min" in want or "max" in want:
                     rng = f"in [{want.get('min', '-')}, {want.get('max', '-')}]"
@@ -176,13 +193,23 @@ def main(argv=None):
             print(f"{row['surface']:<34} {row['records']:>7}  {row['last'] or '-':<25} {builds}")
         print()
         print(f"boundary: {BOUNDARY}")
+        print("stub set in this run: %s" % (args.stub_set or "unrecorded"))
+        print(holes_mod.summary(hole_data))
+        if args.stub_set and hole_data.get("stub_set") and args.stub_set != hole_data.get("stub_set"):
+            print("holes declared for %s, this run measured %s: a refusal above is that set's "
+                  "declaration, not a finding of this run" % (hole_data.get("stub_set"), args.stub_set))
         if results:
             red = sum(1 for r in results if r["state"] == "RED")
             gap = sum(1 for r in results if r["state"] == "GAP")
-            print(f"scenarios {len(results)}  pass {len(results) - red - gap}  red {red}  no coverage {gap}")
+            refused = sum(1 for r in results if r["state"] == "REFUSED")
+            print(f"scenarios {len(results)}  pass {len(results) - red - gap - refused}  red {red}  "
+                  f"no coverage {gap}  refused {refused}")
 
     red = any(r["state"] == "RED" for r in results)
     gap = any(r["state"] == "GAP" for r in results)
+    refused = any(r["state"] == "REFUSED" for r in results)
+    if refused:
+        return holes_mod.REFUSED_EXIT
     return 3 if (red and gap) else 1 if red else 2 if gap else 0
 
 

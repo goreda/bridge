@@ -1,0 +1,23 @@
+{
+  "boundary": "these two scenarios exist to be refused, not run: they depend on behaviour the stub set declares it does not have.",
+  "scenarios": [
+    {
+      "id": "capture.stream.update_configuration.completes",
+      "surface": "capture.stream.update_configuration",
+      "waits_on": ["SCStream.updateConfiguration(_:completionHandler:)"],
+      "expect": {
+        "equals": "applied"
+      },
+      "why": "changing a running stream's configuration and continuing when the handler says it applied. A producer that waits for that handler would never return."
+    },
+    {
+      "id": "vision.request.cancel.stops_work",
+      "surface": "vision.request.cancel",
+      "calls": ["VNRequest.cancel()"],
+      "expect": {
+        "equals": "cancelled"
+      },
+      "why": "cancelling an in-flight Vision request and asserting nothing more arrives. In the stub cancel does nothing, so this would pass on a lie."
+    }
+  ]
+}

@@ -150,6 +150,9 @@ def main():
     ap.add_argument("--witness-fixture", default="",
                     help="file to use as the witness (default: a generated fixture with a type error); "
                          "point it at a clean file to prove the INVALID branch")
+    ap.add_argument("--stub-set", default=None,
+                    help="name of the stub set these files are (gor-stubs-20261222d); the tree sha1 "
+                         "in the provenance line is the identity, this is the label a reader knows")
     ap.add_argument("--baseline", default="",
                     help="accepted diagnostics, one per line, 'path: message'; the file may only lose "
                          "entries - stale entries fail the run")
@@ -536,6 +539,7 @@ def main():
         _tool = (_p.stdout or _p.stderr).splitlines()[0].strip()
     except Exception:
         pass
+    print("perfile: stub-set %s" % (getattr(args, "stub_set", None) or "unrecorded"))
     print("perfile: provenance tree=%s stubs=%s (%s) stub-modules=%s modules=%s cache=%s "
           "toolchain=%r locale=%r tz=%r hashing=deterministic witness=%s" % (
               _tree_id(), args.stubs, _stub_id(), args.stub_modules or (str(work / "stubmod")),
