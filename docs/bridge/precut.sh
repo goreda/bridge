@@ -26,6 +26,26 @@ echo "== trailing whitespace in the queue"
 if grep -n ' $' QUEUE-IN2TINCT.md; then echo "FAIL: trailing whitespace above" >&2; fail=1; else echo "ok   no trailing whitespace"; fi
 echo "== file names are free (rule 71)"
 if [ "$#" -gt 0 ]; then sh docs/bridge/precut-file-check.sh "$@" || fail=1; fi
+echo "== a card patch carries the change, not the private base (main, 2026-12-22)"
+# in2 stopped a card whose public card.patch was a full-file replacement: 204 of its base's 219 lines carried back out,
+# so a "source-free" packet published the owner's file line by line. The threshold: changed lines that already exist in
+# the base must stay under 30%, and a patch that deletes more than half the base is a rewrite whatever its percentage says.
+# The base bytes are never in a public packet, so this needs them from outside: set PATCH_BASE_DIR to a directory holding
+# them (the desk's private drop) and every card.patch in the cut is measured; without it the line says UNMEASURED, which
+# is not a pass and must be said in the report.
+if [ -n "${PATCH_BASE_DIR:-}" ] && [ -n "$PKT_DIRS" ]; then
+  ovl=0
+  for d in $PKT_DIRS; do
+    [ -f "$d/files/card.patch" ] || continue
+    base=$(awk -F'\t' 'NR==2{print $1}' "$d/files/pins.tsv" 2>/dev/null | grep -oE '[A-Za-z0-9_./-]+\.(swift|sh)' | head -1)
+    bf="$PATCH_BASE_DIR/$(basename "${base:-none}")"
+    python3 tools/check-patch-overlap.py --base "$bf" "$d/files/card.patch"
+    case $? in 1) ovl=1 ;; 2) echo "PATCH_OVERLAP_UNMEASURED_NOTE $d (no base bytes for $base)" ;; esac
+  done
+  [ "$ovl" -eq 0 ] || fail=1
+else
+  echo "PATCH_OVERLAP_UNMEASURED PATCH_BASE_DIR is not set, so no card.patch was measured against its base"
+fi
 echo "== card shape (rules 160-164)"
 python3 tools/check-card-shape.py || fail=1
 echo "== card privacy on the card text this cut adds or changes (rule 100.4)"

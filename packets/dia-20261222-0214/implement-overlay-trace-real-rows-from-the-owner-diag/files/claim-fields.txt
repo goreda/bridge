@@ -1,4 +1,0 @@
-# Rule 177: the fields this card's claim names, and the literal strings files/check.py reads for each.
-# The behaviour side - which edge each real row leaves - is run by run.sh over files/trace/gor-diag-rects.tsv.
-overlay_x
-window_w

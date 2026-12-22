@@ -1,4 +1,0 @@
-arm	expected_check
-arm1	adds-names-the-edge-a-box-leaves
-arm2	keeps-a-box-that-covers-the-window-is-inside
-arm3	adds-names-every-edge-it-leaves
