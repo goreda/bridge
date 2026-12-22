@@ -37,7 +37,7 @@ while [ $# -gt 0 ]; do case "$1" in
   *) echo "usage: run.sh --manifest LIST [--mode parse|typecheck] [--root DIR] [--asm] [--swift-home DIR] [--names N] [--gaps] [--jobs N]" >&2; exit 2;;
 esac; done
 [ -n "$MANIFEST" ] && [ -f "$MANIFEST" ] || { echo "swift-check: --manifest LIST is required" >&2; exit 2; }
-SWIFTC="$SWIFT_HOME/usr/bin/swiftc"
+SWIFTC="${SWIFTC:-$SWIFT_HOME/usr/bin/swiftc}"
 if [ ! -x "$SWIFTC" ]; then
   echo "swift-check: toolchain absent at $SWIFT_HOME; fetching the pinned 6.0.3 (linux x86_64)" >&2
   mkdir -p "$(dirname "$SWIFT_HOME")" || exit 2
@@ -58,18 +58,50 @@ if [ "$MODE" = typecheck ]; then
 fi
 mapfile -t FILES < <(grep -vE '^[[:space:]]*(#|$)' "$MANIFEST")
 [ "${#FILES[@]}" -gt 0 ] || { echo "swift-check: manifest is empty" >&2; exit 2; }
-ERRORS=0; FAILED=0; FIRST=()
+
+# Parse mode's own classification, the same rule as swift-typecheck-gate.sh and as swiftcheck.py's
+# error classes: a clean file is a compiler that exited 0 and said nothing at all. Counting only
+# ": error:" rows made a progress line, a note or a warning-only run read as errors=0 exit 0, so the
+# summary could not tell clean from output nobody looked at. Warnings are counted and named and stay
+# green; noise, an unlocated error and a non-zero exit with nothing to explain it are each red.
+located='^.+:[0-9]+:[0-9]+: (fatal )?error:([[:space:]]|$)'
+warned='^.+:[0-9]+:[0-9]+: warning:([[:space:]]|$)'
+unlocated='(^|[[:space:]])(fatal )?error:'
+
+# classify CAPTURE STATUS -> "errors warnings noise unclassified silent", one count each.
+classify() {
+  local capture=$1 status=$2 e w noise uncl silent
+  e=$(grep -cE "$located" -- "$capture")
+  w=0; noise=0; uncl=0; silent=0
+  if [ "$e" -eq 0 ] && grep -qE "$unlocated" -- "$capture"; then uncl=1; fi
+  if [ "$e" -eq 0 ] && [ "$uncl" -eq 0 ] && [ "$status" -ne 0 ]; then silent=1; fi
+  if [ "$e" -eq 0 ] && [ "$uncl" -eq 0 ] && [ "$silent" -eq 0 ]; then
+    w=$(grep -cE "$warned" -- "$capture")
+    if [ "$w" -eq 0 ] && [ -s "$capture" ]; then noise=1; fi
+  fi
+  printf '%s %s %s %s %s\n' "$e" "$w" "$noise" "$uncl" "$silent"
+}
+
+capture=$(mktemp) || exit 2
+trap 'rm -f -- "$capture"' EXIT
+ERRORS=0; WARNS=0; NOISE=0; UNCL=0; SILENT=0; FAILED=0; FIRST=(); NOISECLASS=()
 for f in "${FILES[@]}"; do
   path="$f"; [ -f "$path" ] || path="$ROOT/$f"
   [ -f "$path" ] || { FAILED=$((FAILED+1)); continue; }
-  out=$("$SWIFTC" -parse "$path" 2>&1)
-  if [ -n "$out" ]; then
-    n=$(printf '%s\n' "$out" | grep -cE ': error:')
-    ERRORS=$((ERRORS+n)); [ "$n" -gt 0 ] && [ "${#FIRST[@]}" -lt 5 ] && FIRST+=("$(printf '%s\n' "$out" | grep -E ': error:' | head -1 | sed 's/.*: error: //')")
+  status=0
+  "$SWIFTC" -parse "$path" >"$capture" 2>&1 || status=$?
+  read -r e w noise uncl silent <<<"$(classify "$capture" "$status")"
+  ERRORS=$((ERRORS+e)); WARNS=$((WARNS+w)); NOISE=$((NOISE+noise)); UNCL=$((UNCL+uncl)); SILENT=$((SILENT+silent))
+  if [ "$e" -gt 0 ] && [ "${#FIRST[@]}" -lt 5 ]; then
+    FIRST+=("$(grep -E "$located" -- "$capture" | head -1 | sed 's/.*error: //' | cut -c1-90)")
+  fi
+  if [ "$noise" -gt 0 ] && [ "${#NOISECLASS[@]}" -lt 2 ]; then
+    NOISECLASS+=("$(head -1 -- "$capture" | cut -c1-90)")
   fi
 done
-echo "swift-check: mode=$MODE files=${#FILES[@]} missing=$FAILED errors=$ERRORS"
-i=0; for e in "${FIRST[@]:-}"; do [ -n "$e" ] && { i=$((i+1)); echo "swift-check:   first-error-$i class: $(printf '%s' "$e" | cut -c1-90)"; }; done
+echo "swift-check: mode=$MODE files=${#FILES[@]} missing=$FAILED errors=$ERRORS warnings=$WARNS noise=$NOISE unclassified=$UNCL silent=$SILENT"
+i=0; for e in "${FIRST[@]:-}"; do [ -n "$e" ] && { i=$((i+1)); echo "swift-check:   first-error-$i class: $e"; }; done
+i=0; for e in "${NOISECLASS[@]:-}"; do [ -n "$e" ] && { i=$((i+1)); echo "swift-check:   first-noise-$i class: $e"; }; done
 if [ "$ASM" = 1 ]; then
   # Four measured lines. A missing build prints "not built" rather than a guess: a version line that was
   # not read from a binary is the claim this whole step exists to replace.
@@ -91,5 +123,5 @@ if [ "$ASM" = 1 ]; then
   n=0; for d in "$HERE"/tools/*.asm.o "$HERE"/tools/*/*.asm.o; do [ -f "$d" ] && n=$((n+1)); done
   echo "swift-check: asm objects: $n .asm.o"
 fi
-[ "$ERRORS" -eq 0 ] && [ "$FAILED" -eq 0 ] && exit 0
+[ "$ERRORS" -eq 0 ] && [ "$FAILED" -eq 0 ] && [ "$NOISE" -eq 0 ] && [ "$UNCL" -eq 0 ] && [ "$SILENT" -eq 0 ] && exit 0
 exit 1
