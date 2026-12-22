@@ -53,6 +53,11 @@ tokens right and changes the status, arm7 repeats a row's id, arm8 changes only 
 an edge token to a row that leaves nothing. `expected-empty.txt` is a header-only transcript: it is red on every rule. `files/check.py` recomputes the overflow from the rects and reads a line set against it; `files/arms.tsv` says
 which check each arm line set must break and no other.
 
+The wrapper's own receipt sits in the packet and records the run: the command, the sha256 of every input the
+checker read, the environment, the full output and the rc. It writes nothing about this packet's own bytes - a
+packet that hashed itself would change the digest it wrote - and the authoritative rig evidence is a separate
+artifact, produced after the rig's push, which the receipt names instead of standing in for.
+
 ## What the lab owes
 
 A patch that adds the scenario to the rig at release point `393251f23` - reading the same trace shape and answering the
