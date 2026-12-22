@@ -1,0 +1,14 @@
+R1	line 1 (in2-facade-surface-01): resolves or not, and the rule in files/gate.py that decides it
+R2	line 2 (in2-facade-regen-01): resolves or not, and the rule in files/gate.py that decides it
+R3	line 3 (in2-facade-ledger-01): resolves or not, and the rule in files/gate.py that decides it
+R4	line 4 (1ns-harness-17): resolves or not, and the rule in files/gate.py that decides it
+R5	line 5 (report-what-cleanup-left): resolves or not, and the rule in files/gate.py that decides it
+R6	line 6 (implement-hls-state-recovery): resolves or not, and the rule in files/gate.py that decides it
+R7	line 7 (implement-recoverable-fence-refusal): resolves or not, and the rule in files/gate.py that decides it
+R8	line 8 (report-what-cleanup-left): resolves or not, and the rule in files/gate.py that decides it
+R9	line 9 (199bx-standing-queues): resolves or not, and the rule in files/gate.py that decides it
+R10	line 10 (199by-standing-queues): resolves or not, and the rule in files/gate.py that decides it
+R11	line 11 (COUNTING-RUNNER.md): resolves or not, and the rule in files/gate.py that decides it
+R12	line 12 (README): resolves or not, and the rule in files/gate.py that decides it
+V1	how many of the twelve lines the gate would refuse, and which
+V2	the line whose reference is private rather than a digest, and what the gate does with it
