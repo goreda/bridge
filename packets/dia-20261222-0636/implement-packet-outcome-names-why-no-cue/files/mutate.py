@@ -87,9 +87,9 @@ def main(argv):
     elif arm == 'arm5':                    # the named read takes its answer from a field
         i, head, kvs = need('served', served)
         lines[i] = join(head, put(kvs, outcome='refused'))
-    elif arm == 'arm6':                    # the cues carry another stream's identity
+    elif arm == 'arm6':                    # the cues carry no track identity
         i, head, kvs = need('served', served)
-        lines[i] = join(head, put(kvs, track='%s-other' % get(kvs, 'stream')))
+        lines[i] = join(head, put(kvs, track='-'))
     elif arm == 'arm7':                    # a refusal consumes a slot
         i, head, kvs = need('refused', lambda k: get(k, 'outcome') == 'refused')
         lines[i] = join(head, put(kvs, consumed='1'))

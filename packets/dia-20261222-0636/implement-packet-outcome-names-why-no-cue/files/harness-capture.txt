@@ -1,0 +1,17 @@
+# The harness capture this card was measured on (main, 2026-12-22 08:28). The capture itself is not in this
+# packet: it is the product run, and this file records which run was read and what the wrapper answered.
+harness commit 41034ffefa1da563afcb7f9b9d62a660a8738a02  swift 6.0.3  platform linux-x86_64  module_platform foundation-only
+capture capture-cue-session-971f4c6b.tsv  sha256 f8ea567100fef02e96b626294476a7392811f855bfc83afabd946db3e26e86fc
+command $ bash run.sh <the directory holding the harness captures>
+PASS keeps-the-correct-capture-is-green mode=capture capture=/tmp/capdir/capture-cue-session-971f4c6b.tsv sha256=f8ea567100fef02e96b626294476a7392811f855bfc83afabd946db3e26e86fc rc=0 pass=12 fail=0
+PASS reverse-arm1-red-on-its-own-check-only expected=adds-both-refusals-have-their-own-case got=adds-both-refusals-have-their-own-case
+PASS reverse-arm2-red-on-its-own-check-only expected=keeps-the-unselected-counter-still-counts got=keeps-the-unselected-counter-still-counts
+PASS reverse-arm3-red-on-its-own-check-only expected=keeps-the-shipped-read-answers-the-events got=keeps-the-shipped-read-answers-the-events
+PASS reverse-arm4-red-on-its-own-check-only expected=every-check-red got=12 red of 12
+PASS reverse-arm5-red-on-its-own-check-only expected=keeps-the-named-read-answers-the-facts got=keeps-the-named-read-answers-the-facts
+PASS reverse-arm6-red-on-its-own-check-only expected=keeps-a-served-call-names-the-selected-stream got=keeps-a-served-call-names-the-selected-stream
+PASS reverse-arm7-red-on-its-own-check-only expected=keeps-a-refusal-consumes-no-slot got=keeps-a-refusal-consumes-no-slot
+PASS reverse-arm8-red-on-its-own-check-only expected=keeps-the-sequence-total-is-the-sum-of-the-calls got=keeps-the-sequence-total-is-the-sum-of-the-calls
+PASS reverse-arm9-red-on-its-own-check-only expected=keeps-a-served-call-consumes-its-own-slot got=keeps-a-served-call-consumes-its-own-slot
+RECEIPT implement-packet-outcome-names-why-no-cue checks=10 fail=0 mode=capture capture=/tmp/capdir/capture-cue-session-971f4c6b.tsv sha256=f8ea567100fef02e96b626294476a7392811f855bfc83afabd946db3e26e86fc
+rc=0

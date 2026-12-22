@@ -1,14 +1,14 @@
 source	shipped_file	lines	bytes	sha256	what
-gorav 3d3be705 Sources/GorAVSubtitles/EmbeddedCueSession.swift, the base this card is cut against (the base bytes, the desk patch, the arms and the witness travel in one separate bundle on the private channel, not in this packet)	files/fixtures/correct.txt	8	932	e92fd988f4013791040ef98a7cbba9c5818657c7c8e5916d2fd04f0d21edad2e	the correct synthetic capture the acceptance measures
-desk, the nine captures over the same protocol	files/fixtures/correct.txt	8	932	e92fd988f4013791040ef98a7cbba9c5818657c7c8e5916d2fd04f0d21edad2e	the correct capture
-desk, the nine captures over the same protocol	files/fixtures/arm1.txt	8	929	23843432ca01638f5bc197fa9e9a2ab46b7aceb9a140069168aaa779c90c0deb	arm1: a refusal answers the other case
-desk, the nine captures over the same protocol	files/fixtures/arm2.txt	8	917	ad4fe0b42ff816a3acf8a66203c6392fbd8f2b6e5515b05eefed356ea26d6bda	arm2: the unselected counter does not move
-desk, the nine captures over the same protocol	files/fixtures/arm3.txt	8	932	eb3c26769c726d090a0c9eb0124a77d23b86a847bd723507da4a5c4c445aada5	arm3: the shipped read answers other events
+gorav 3d3be705 Sources/GorAVSubtitles/EmbeddedCueSession.swift, the base this card is cut against (the base bytes, the desk patch, the arms and the witness travel in one separate bundle on the private channel, not in this packet)	files/fixtures/correct.txt	8	932	e8b7e273813e927481bc223c40248fcf57d0a327e77f5158cf39eb3b93d252d9	the correct synthetic capture the acceptance measures
+desk, the nine captures over the same protocol	files/fixtures/correct.txt	8	932	e8b7e273813e927481bc223c40248fcf57d0a327e77f5158cf39eb3b93d252d9	the correct capture
+desk, the nine captures over the same protocol	files/fixtures/arm1.txt	8	929	427aa73aa5f9cb68cf2023043cb36525102e69d19c4faa09b064e9480fa0557a	arm1: a refusal answers the other case
+desk, the nine captures over the same protocol	files/fixtures/arm2.txt	8	917	ef1b7fed895a6b1088067c53d1f53f5184ad6413598e779f311f1c744ef8b80d	arm2: the unselected counter does not move
+desk, the nine captures over the same protocol	files/fixtures/arm3.txt	8	932	81143fe05c084bcaed2e794aa58d10c8aa8a3e742adf6db8577b5da3270365c6	arm3: the shipped read answers other events
 desk, the nine captures over the same protocol	files/fixtures/arm4.txt	0	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	arm4: the capture emptied, so every check has to be red on its own evidence condition
-desk, the nine captures over the same protocol	files/fixtures/arm5.txt	8	930	7fdfed679bd7d1ad16ae329c18f648e59fcb1bd59c164c60db0967eebdd327ea	arm5: the named read takes its answer from a field
-desk, the nine captures over the same protocol	files/fixtures/arm6.txt	8	932	0949fe873be5a4d3a491b8864afa9d1973cd62c02dc3c1b1b1716ba54d935b9d	arm6: the cues carry another stream's identity
-desk, the nine captures over the same protocol	files/fixtures/arm7.txt	8	932	596cdfa7da43d4bfecf6fe1b8b245079bcee054e959839b334181641015b34c7	arm7: a refusal consumes a slot
-desk, the nine captures over the same protocol	files/fixtures/arm8.txt	8	932	d18786a2fcffbef6995667f85e8666aed83c2d0caf9e29fd78775e403637a2d3	arm8: the sequence total is not the sum of the calls
-desk, the nine captures over the same protocol	files/fixtures/arm9.txt	8	932	ff06f9f22b3cf96950388b912a6acbda2f2ef0b34a13603299bcf801da05bcdd	arm9: a served call consumes fewer slots than it answered
+desk, the nine captures over the same protocol	files/fixtures/arm5.txt	8	930	aae647fc995731bda98bae3c8f11a3e7fbe584751ed1a30754c75a9626bfbe3a	arm5: the named read takes its answer from a field
+desk, the nine captures over the same protocol	files/fixtures/arm6.txt	8	928	f36c7c2916f602c6435e875d29991ef9eb102e94bbd3e52b450ced60dc77df33	arm6: the cues carry another stream's identity
+desk, the nine captures over the same protocol	files/fixtures/arm7.txt	8	932	d82092562d47e668473d44ffa4e8b6a5d38d1da32295373c4f2962a51554bacf	arm7: a refusal consumes a slot
+desk, the nine captures over the same protocol	files/fixtures/arm8.txt	8	932	4d982caa747682082db5f3c0dd0924dcb3bc973e5cf7f46064d076b6ee17bbe6	arm8: the sequence total is not the sum of the calls
+desk, the nine captures over the same protocol	files/fixtures/arm9.txt	8	932	d472f15b8c19494b2a667154da3fcdb63266a9c6835c2bb4153b060cef9a2bce	arm9: a served call consumes fewer slots than it answered
 desk, the nine captures over the same protocol	files/fixtures/empty.txt	0	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	no row at all: every check is red
-desk, the nine arms applied to whichever capture the run was given	files/mutate.py	120	4980	781494a1690e79a0ee94c0f32930abecf38fec72c31250a5aca8de0570e18b52	the same nine arms as one-field edits, so a product capture can be measured without a second packet
+desk, the nine arms applied to whichever capture the run was given	files/mutate.py	120	4944	6921c8988698daf7f34b3ae22cd85f29c05d7b227316e4167a9b1541a193e837	the same nine arms as one-field edits, so a product capture can be measured without a second packet

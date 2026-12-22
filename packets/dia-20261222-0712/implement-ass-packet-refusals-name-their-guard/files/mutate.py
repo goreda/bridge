@@ -82,8 +82,12 @@ def main(argv):
         wrong = 'notUTF8' if answer != 'notUTF8' else 'headerFormatUnavailable'
         lines[i] = join(head, put(kvs, fired=wrong))
     elif arm == 'arm6':                    # the payload without a Format line parses to nothing
+        # The desk's synthetic capture marks the row in `violates=header`, the harness capture names it in `case`
+        # (events-without-format, empty-header); the same reading as the checker.
         i, head, kvs = need('payload with no usable Format line',
-                            lambda k: 'header' in (get(k, 'violates') or '').split(','))
+                            lambda k: 'header' in (get(k, 'violates') or '').split(',')
+                            or 'format' in (get(k, 'case') or '').lower()
+                            or 'header' in (get(k, 'case') or '').lower())
         lines[i] = join(head, put(kvs, cues='0', shipped='cues(0)'))
     elif arm == 'arm5':                    # one guard's case goes missing and another is claimed twice
         # The row has to be the only one that answers its case, or the case would survive in another row and the

@@ -3,6 +3,6 @@
 # ("-" when it refused); outcome/reason = what packetOutcome answered; shipped = what packet() answered; track = the
 # trackContentID the cues carry; consumed = the sequence slots this call consumed; counters = which counters moved.
 CALL idx=3 registered=no selected=no stream=- outcome=refused reason=unknownStream(3) shipped=[] track=- consumed=0 counters=packetsUnknownStream+1
-CALL idx=1 registered=yes selected=no stream=sub-0 outcome=refused reason=unselectedStream(1) shipped=[] track=- consumed=0 counters=packetsUnselected+1
+CALL idx=1 registered=yes selected=no stream=sub-1 outcome=refused reason=unselectedStream(1) shipped=[] track=- consumed=0 counters=packetsUnselected+1
 CALL idx=0 registered=yes selected=yes stream=sub-0 events=2 track=sub-0 outcome=events(2) shipped=events(2) consumed=2 counters=packetsSelected+1,cuesAppeared+2
 SEQ consumed=2

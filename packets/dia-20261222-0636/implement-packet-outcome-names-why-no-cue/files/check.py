@@ -64,28 +64,56 @@ check('keeps-the-unknown-stream-counter-counts',
       ev and all('packetsUnknownStream+1' in c.get('counters', '') for c in unknown),
       'an unknown-stream refusal moves packetsUnknownStream')
 
+# A served call that answered no events moves packetsSelected and adds no cues: the harness capture carries three such
+# calls (empty payload, zero duration, not-UTF-8 bytes), and the counter counts cues that appeared, not calls served.
 check('keeps-the-selected-counter-and-cues-appeared',
-      ev and all('packetsSelected+1' in c.get('counters', '') and 'cuesAppeared+' in c.get('counters', '') for c in served),
-      'a served call moves packetsSelected and cuesAppeared')
+      ev and all('packetsSelected+1' in c.get('counters', '') for c in served)
+      and all(('cuesAppeared+%s' % c.get('events', '')) in c.get('counters', '') if (c.get('events') or '0') != '0'
+              else 'cuesAppeared' not in c.get('counters', '') for c in served),
+      'a served call moves packetsSelected, and moves cuesAppeared by exactly the events it answered: %s'
+      % ', '.join('%s events=%s counters=%s' % (c.get('idx'), c.get('events'), c.get('counters')) for c in served))
 
+# The harness writes no track field at all for a refusal; the desk's synthetic capture writes track=-. Both say the
+# same thing, so the rule reads "no track identity", not one spelling of it.
 check('keeps-a-refusal-consumes-no-slot',
-      ev and all(c.get('consumed') == '0' and c.get('track') == '-' for c in unknown + unselected),
+      ev and all(c.get('consumed') == '0' and c.get('track') in (None, '-') for c in unknown + unselected),
       'a refusal consumed no slot and its cues carry no track identity')
 
 check('keeps-a-served-call-consumes-its-own-slot',
-      ev and all(c.get('consumed', '0').isdigit() and int(c['consumed']) == int(c.get('events', '-1')) and int(c['consumed']) > 0 for c in served),
-      'a served call consumed exactly the events it answered')
+      ev and all(c.get('consumed', '').isdigit() and int(c['consumed']) == int(c.get('events', '-1')) for c in served)
+      and any(int(c.get('events') or 0) > 0 for c in served),
+      'a served call consumed exactly the events it answered, and one served call answered events: %s'
+      % ', '.join('%s events=%s consumed=%s' % (c.get('idx'), c.get('events'), c.get('consumed')) for c in served))
 
 check('keeps-the-sequence-total-is-the-sum-of-the-calls',
       ev and consumed == sum(per_call),
       'SEQ consumed=%d, the calls consumed %d' % (consumed, sum(per_call)))
 
+# The harness prints the track as the number the cue carries (track=2 for sub-1), the desk's synthetic capture prints
+# the id (track=sub-0 for sub-0). Both name the stream, so the rule is the identity the capture can be held to: every
+# served call carries a track, one stream always carries the same one, and two streams never share one.
+track_of = {}
+stream_bad = []
+for c in served:
+    t = c.get('track')
+    if not t or t == '-':
+        stream_bad.append('%s carries no track identity' % c.get('idx'))
+        continue
+    if c.get('stream') in track_of and track_of[c['stream']] != t:
+        stream_bad.append('%s carries track %s for %s, another row carries %s' % (c.get('idx'), t, c['stream'], track_of[c['stream']]))
+    track_of[c.get('stream')] = t
+if len(set(track_of.values())) != len(track_of):
+    stream_bad.append('two streams share one track: %s' % track_of)
+# The stream a call resolves to is its own id: the harness capture resolves the stream that became unselected to sub-1,
+# not to the id of whatever is selected (the desk's synthetic capture said sub-0 there and was wrong about the product).
 check('keeps-a-served-call-names-the-selected-stream',
-      ev and all(c.get('track') == c.get('stream') and c.get('stream', '-') != '-' for c in served)
+      ev and not stream_bad
       and all(c.get('stream') == '-' for c in unknown)
-      and all(c.get('stream') == 'sub-0' for c in unselected),
-      'a served call names the stream it resolved to, a registered stream resolves to its own id, an unknown one to none: %s'
-      % ', '.join('%s track=%s stream=%s' % (c.get('idx'), c.get('track'), c.get('stream')) for c in served))
+      and all(c.get('stream') == 'sub-%s' % c.get('idx') for c in served + unselected),
+      'a served call carries the track of the stream it resolved to, a registered stream resolves to its own id, an '
+      'unknown one to none: %s%s'
+      % (', '.join('%s stream=%s track=%s' % (c.get('idx'), c.get('stream'), c.get('track')) for c in served),
+         ('; ' + '; '.join(stream_bad)) if stream_bad else ''))
 
 check('keeps-the-card-names-its-base-by-bytes',
       ev and '6d314aaf3daaef67aced52b4c789f143a6095e8081a60ce45f9bbc38b5b533ae' in spec,

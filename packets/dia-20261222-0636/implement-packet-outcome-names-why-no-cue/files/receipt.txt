@@ -1,5 +1,5 @@
 $ bash run.sh
-PASS keeps-the-correct-capture-is-green mode=synthetic capture=files/fixtures/correct.txt sha256=e92fd988f4013791040ef98a7cbba9c5818657c7c8e5916d2fd04f0d21edad2e rc=0 pass=12 fail=0
+PASS keeps-the-correct-capture-is-green mode=synthetic capture=files/fixtures/correct.txt sha256=e8b7e273813e927481bc223c40248fcf57d0a327e77f5158cf39eb3b93d252d9 rc=0 pass=12 fail=0
 PASS reverse-arm1-red-on-its-own-check-only expected=adds-both-refusals-have-their-own-case got=adds-both-refusals-have-their-own-case
 PASS reverse-arm2-red-on-its-own-check-only expected=keeps-the-unselected-counter-still-counts got=keeps-the-unselected-counter-still-counts
 PASS reverse-arm3-red-on-its-own-check-only expected=keeps-the-shipped-read-answers-the-events got=keeps-the-shipped-read-answers-the-events
@@ -9,5 +9,5 @@ PASS reverse-arm6-red-on-its-own-check-only expected=keeps-a-served-call-names-t
 PASS reverse-arm7-red-on-its-own-check-only expected=keeps-a-refusal-consumes-no-slot got=keeps-a-refusal-consumes-no-slot
 PASS reverse-arm8-red-on-its-own-check-only expected=keeps-the-sequence-total-is-the-sum-of-the-calls got=keeps-the-sequence-total-is-the-sum-of-the-calls
 PASS reverse-arm9-red-on-its-own-check-only expected=keeps-a-served-call-consumes-its-own-slot got=keeps-a-served-call-consumes-its-own-slot
-RECEIPT implement-packet-outcome-names-why-no-cue checks=10 fail=0 mode=synthetic capture=files/fixtures/correct.txt sha256=e92fd988f4013791040ef98a7cbba9c5818657c7c8e5916d2fd04f0d21edad2e
+RECEIPT implement-packet-outcome-names-why-no-cue checks=10 fail=0 mode=synthetic capture=files/fixtures/correct.txt sha256=e8b7e273813e927481bc223c40248fcf57d0a327e77f5158cf39eb3b93d252d9
 rc=0
