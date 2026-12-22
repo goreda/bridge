@@ -119,3 +119,185 @@ public struct CGBitmapInfo: OptionSet {
 public enum CGImageAlphaInfo: UInt32 {
     case noneSkipLast = 5
 }
+
+// MARK: - Fonts and paths
+// Established by: Apple's Core Graphics documentation, CGFont.h and CGPath.h:
+//   CGFontRef CGFontCreateWithDataProvider(CGDataProviderRef provider); CGFontRef CGFontCreateWithFontName(CFStringRef);
+//   CGPathRef CGPathCreateMutable(void); void CGPathAddRect(CGPathRef, const CGAffineTransform *, CGRect);
+//   void CGPathApply(CGPathRef path, void *info, CGPathApplierFunction function);
+//   CGPathRef CGPathCreateCopy(CGPathRef path);
+public class CGFont: NSObject {
+    public init?(_ provider: CGDataProvider) { super.init() }
+    public init?(name: CFString) { super.init() }
+    public var numberOfGlyphs: Int { 0 }
+    public var fullName: CFString? { nil }
+}
+
+public class CGPath: NSObject {
+    public override init() { super.init() }
+    public var isEmpty: Bool { true }
+    public var boundingBox: CGRect { .zero }
+    public func copy() -> CGPath? { nil }
+    public func applyWithBlock(_ block: @escaping (UnsafePointer<CGPathElement>) -> Void) {}
+}
+
+// Established by: CGPath.h - CGPathElement { CGPathElementType type; CGPoint *points; } and
+// CGPathElementType (moveToPoint = 0, addLineToPoint = 1, addQuadCurveToPoint = 2, addCurveToPoint = 3,
+// closeSubpath = 4).
+public enum CGPathElementType: Int32 {
+    case moveToPoint = 0
+    case addLineToPoint = 1
+    case addQuadCurveToPoint = 2
+    case addCurveToPoint = 3
+    case closeSubpath = 4
+}
+
+public struct CGPathElement {
+    public var type: CGPathElementType
+    public var points: UnsafeMutablePointer<CGPoint>
+}
+
+public func CGPathCreateMutable() -> CGMutablePath { CGMutablePath() }
+
+public class CGMutablePath: CGPath {
+    public func addRect(_ rect: CGRect, transform: UnsafePointer<CGAffineTransform>? = nil) {}
+    public func addRoundedRect(in rect: CGRect, cornerWidth: CGFloat, cornerHeight: CGFloat,
+                               transform: UnsafePointer<CGAffineTransform>? = nil) {}
+    public func addEllipse(in rect: CGRect, transform: UnsafePointer<CGAffineTransform>? = nil) {}
+    public func move(to point: CGPoint, transform: UnsafePointer<CGAffineTransform>? = nil) {}
+    public func addLine(to point: CGPoint, transform: UnsafePointer<CGAffineTransform>? = nil) {}
+    public func addCurve(to end: CGPoint, control1: CGPoint, control2: CGPoint,
+                         transform: UnsafePointer<CGAffineTransform>? = nil) {}
+    public func closeSubpath() {}
+}
+
+// MARK: - Window list
+// Established by: CGWindow.h -
+//   CFArrayRef CGWindowListCopyWindowInfo(CGWindowListOption option, CGWindowID relativeToWindow);
+//   CGImageRef CGWindowListCreateImage(CGRect screenBounds, CGWindowListOption listOption,
+//                                      CGWindowID windowID, CGWindowImageOption imageOption);
+//   int32_t CGWindowLevelForKey(CGWindowLevelKey key);
+// CGWindowID is uint32; kCGNullWindowID is 0.
+public typealias CGWindowID = UInt32
+public typealias CGWindowLevel = Int32
+public let kCGNullWindowID: CGWindowID = 0
+
+// Established by: CGWindow.h - CGWindowListOption is an option set: kCGWindowListOptionAll = 0,
+// kCGWindowListOptionOnScreenOnly = (1 << 0), kCGWindowListExcludeDesktopElements = (1 << 4).
+public struct CGWindowListOption: OptionSet {
+    public let rawValue: UInt32
+    public init(rawValue: UInt32) { self.rawValue = rawValue }
+    public static let optionAll = CGWindowListOption(rawValue: 0)
+    public static let optionOnScreenOnly = CGWindowListOption(rawValue: 1 << 0)
+    public static let optionOnScreenAboveWindow = CGWindowListOption(rawValue: 1 << 1)
+    public static let optionOnScreenBelowWindow = CGWindowListOption(rawValue: 1 << 2)
+    public static let optionIncludingWindow = CGWindowListOption(rawValue: 1 << 3)
+    public static let excludeDesktopElements = CGWindowListOption(rawValue: 1 << 4)
+}
+
+// Established by: CGWindow.h - CGWindowImageOption: kCGWindowImageDefault = 0, boundsIgnoreFraming = (1 << 0),
+// shouldBeOpaque = (1 << 1), onlyShadows = (1 << 2), bestResolution = (1 << 3).
+public struct CGWindowImageOption: OptionSet {
+    public let rawValue: UInt32
+    public init(rawValue: UInt32) { self.rawValue = rawValue }
+    public static let `default` = CGWindowImageOption(rawValue: 0)
+    public static let boundsIgnoreFraming = CGWindowImageOption(rawValue: 1 << 0)
+    public static let shouldBeOpaque = CGWindowImageOption(rawValue: 1 << 1)
+    public static let onlyShadows = CGWindowImageOption(rawValue: 1 << 2)
+    public static let bestResolution = CGWindowImageOption(rawValue: 1 << 3)
+}
+
+public enum CGWindowLevelKey: Int32 {
+    case baseWindow = 0
+    case desktopWindow = 1
+    case normalWindow = 4
+    case floatingWindow = 5
+    case statusWindow = 6
+    case mainMenuWindow = 24
+    case screenSaverWindow = 17
+}
+
+public func CGWindowListCopyWindowInfo(_ option: CGWindowListOption,
+                                       _ relativeToWindow: CGWindowID) -> CFArray? { nil }
+public func CGWindowListCreateImage(_ screenBounds: CGRect, _ listOption: CGWindowListOption,
+                                    _ windowID: CGWindowID,
+                                    _ imageOption: CGWindowImageOption) -> CGImage? { nil }
+public func CGWindowLevelForKey(_ key: CGWindowLevelKey) -> CGWindowLevel { 0 }
+
+// Established by: CGWindow.h - the CFString keys of a CGWindowList row.
+public let kCGWindowNumber: CFString = CFStringCreateWithCString(nil, "kCGWindowNumber", 0x08000100)!
+public let kCGWindowOwnerPID: CFString = CFStringCreateWithCString(nil, "kCGWindowOwnerPID", 0x08000100)!
+public let kCGWindowBounds: CFString = CFStringCreateWithCString(nil, "kCGWindowBounds", 0x08000100)!
+public let kCGWindowName: CFString = CFStringCreateWithCString(nil, "kCGWindowName", 0x08000100)!
+public let kCGWindowOwnerName: CFString = CFStringCreateWithCString(nil, "kCGWindowOwnerName", 0x08000100)!
+public let kCGWindowLayer: CFString = CFStringCreateWithCString(nil, "kCGWindowLayer", 0x08000100)!
+public let kCGWindowAlpha: CFString = CFStringCreateWithCString(nil, "kCGWindowAlpha", 0x08000100)!
+
+// MARK: - Event sources and events
+// Established by: CGEventSource.h and CGEventTypes.h -
+//   CGEventFlags CGEventSourceFlagsState(CGEventSourceStateID stateID) (Swift: CGEventSource.flagsState(_:)),
+//   CGEventFlags is an option set (kCGEventFlagMaskShift = 1 << 17, kCGEventFlagMaskControl = 1 << 18,
+//   kCGEventFlagMaskAlternate = 1 << 19, kCGEventFlagMaskCommand = 1 << 20, kCGEventFlagMaskSecondaryFn = 1 << 23),
+//   CGEventSourceStateID (kCGEventSourceStatePrivate = -1, kCGEventSourceStateCombinedSessionState = 0,
+//   kCGEventSourceStateHIDSystemState = 1).
+public struct CGEventFlags: OptionSet, Hashable {
+    public let rawValue: UInt64
+    public init(rawValue: UInt64) { self.rawValue = rawValue }
+    public static let maskAlphaShift = CGEventFlags(rawValue: 1 << 16)
+    public static let maskShift = CGEventFlags(rawValue: 1 << 17)
+    public static let maskControl = CGEventFlags(rawValue: 1 << 18)
+    public static let maskAlternate = CGEventFlags(rawValue: 1 << 19)
+    public static let maskCommand = CGEventFlags(rawValue: 1 << 20)
+    public static let maskHelp = CGEventFlags(rawValue: 1 << 21)
+    public static let maskSecondaryFn = CGEventFlags(rawValue: 1 << 23)
+    public static let maskNumericPad = CGEventFlags(rawValue: 1 << 22)
+    public static let maskNonCoalesced = CGEventFlags(rawValue: 1 << 8)
+}
+
+public enum CGEventSourceStateID: Int32 {
+    case `private` = -1
+    case combinedSessionState = 0
+    case hidSystemState = 1
+}
+
+public class CGEventSource: NSObject {
+    public init?(stateID: CGEventSourceStateID) { super.init() }
+    public class func flagsState(_ stateID: CGEventSourceStateID) -> CGEventFlags { [] }
+    public var keyboardType: Int32 = 0
+}
+
+public class CGEvent: NSObject {
+    public enum Tap: UInt32 {
+        case cghidEventTap = 0
+        case cgSessionEventTap = 1
+        case cgAnnotatedSessionEventTap = 2
+    }
+    public init?(keyboardEventSource source: CGEventSource?, virtualKey: UInt16, keyDown: Bool) { super.init() }
+    public init?(mouseEventSource source: CGEventSource?, mouseType: CGEventType, mouseCursorPosition: CGPoint,
+                 mouseButton: CGMouseButton) { super.init() }
+    public var flags: CGEventFlags {
+        get { [] }
+        set {}
+    }
+    public func post(tap: Tap) {}
+    public var location: CGPoint { .zero }
+}
+
+// Established by: CGEventTypes.h - CGEventType (uint32): leftMouseDown = 1 ... and CGMouseButton (uint32).
+public enum CGEventType: UInt32 {
+    case leftMouseDown = 1
+    case leftMouseUp = 2
+    case rightMouseDown = 3
+    case rightMouseUp = 4
+    case mouseMoved = 5
+    case leftMouseDragged = 6
+    case rightMouseDragged = 7
+    case keyDown = 10
+    case keyUp = 11
+    case flagsChanged = 12
+    case scrollWheel = 22
+    case otherMouseDown = 25
+    case otherMouseUp = 26
+    case otherMouseDragged = 27
+}
+public typealias CGMouseButton = UInt32

@@ -10,11 +10,3 @@
 // what makes the rig measure the Darwin call site.
 public let RUSAGE_SELF: Int32 = 0
 public func getrusage(_ who: Int32, _ usage: UnsafeMutablePointer<rusage>?) -> Int32 { 0 }
-
-// Established by: the macOS SDK, where `struct stat` carries `st_mtimespec` (a `timespec`); Linux
-// carries the same field under the name `st_mtim`. A Darwin-targeted file that reads st_mtimespec is
-// not wrong, it spells a field this platform names differently, so the macOS name is mapped here
-// instead of the file being excluded from every measurement.
-public extension stat {
-    var st_mtimespec: timespec { st_mtim }
-}
