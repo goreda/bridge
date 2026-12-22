@@ -22,7 +22,7 @@ while IFS="$(printf '\t')" read -r arm expect; do
         rc=1
     fi
 done < files/arms.tsv
-n=$(grep -o 'expect("[a-z-]*"' files/witness/main.swift | sort -u | wc -l)
+n=$(grep -o 'expect("[a-z0-9-]*"' files/witness/main.swift | sort -u | wc -l)
 [ "$n" -eq 6 ] && c1=0 || c1=1
 chk keeps-the-witness-names-six-checks $c1 "the witness carries six checks"
 echo "RECEIPT implement-ass-packet-refusals-name-their-guard checks=4 fail=$fails"

@@ -20,9 +20,10 @@ guard text governs if a line number drifts.
 
 ## What the change must do
 
-1. Name the refusal. `EmbeddedCueDecoder.AssPacketRefusal` separates `headerFormatUnavailable`,
-   `textFieldNotLastOrRepeated`, `moreThanOneEvent`, `fieldCountMismatch(Int)` (carrying the count it saw) and
-   `reparseNotOneCue`.
+1. Name the refusal. The ASS path carries six refusal facts and the patch names them: the five guards in
+   `EmbeddedCueDecoder.AssPacketRefusal` - `headerFormatUnavailable`, `textFieldNotLastOrRepeated`, `moreThanOneEvent`,
+   `fieldCountMismatch(Int)` (carrying the count it saw) and `reparseNotOneCue` - and, before the packet path is reached,
+   bytes that are not UTF-8, which the decode entry refuses as `CueDecodeRefusal.notUTF8`.
 2. `parseASSOutcome(_:) -> Result<[SubtitleCue], AssPacketRefusal>` is the named read: each guard refuses with its own case,
    at the guard that failed.
 3. `CueDecodeRefusal` gains `.assRefused(AssPacketRefusal)`, and `cuesChecked` reports that case for the ASS codec instead of
@@ -41,9 +42,10 @@ slot, the identity or which payload decodes.
 ## The package
 
 `files/candidate/EmbeddedCuePacket.swift` is the tip file with the named outcome added and `parseASS` routed through it.
-`files/witness/main.swift` is the in-module witness: a well-formed packet decodes and the shipped read returns its cue, the
-one-event guard names itself, the field-count guard names itself with the count it saw, a Format line that repeats `text`
-names itself, and the shipped read answers `[]` for the refusals. `files/fixture/arm1..arm3` are the three negative arms,
+`files/witness/main.swift` is the in-module witness with six assertions: a well-formed packet decodes, the one-event guard
+names itself, the field-count guard names itself with the count it saw, a Format line that repeats `text` names itself, bytes
+that are not UTF-8 are refused as `notUTF8`, and the shipped read answers `[]` for the refusals. The header and reparse
+guards are carried in the type and left to the lab's own in-module test, which can build those headers directly. `files/fixture/arm1..arm3` are the three negative arms,
 `files/check.py` reads the candidate for the three text properties, `files/arms.tsv` says which check each arm must break.
 
 ## What the lab owes
@@ -53,4 +55,4 @@ A patch against `EmbeddedCuePacket.swift` on `3d3be705` that adds `AssPacketRefu
 these lines have moved - plus a witness target the lab builds and runs in-module, the three negative arms in the shape this
 package uses, and one LEDGER row.
 
-Executable acceptance: the desk runs `bash run.sh` here and its output stands alone - three text checks green with each arm red on its own check only; the lab builds and runs `files/witness/main.swift` in-module and prints `WITNESS CLEAN 5`; the patch lands on `3d3be705` with its LEDGER row, and the tree's own suite stays green.
+Executable acceptance: the desk runs `bash run.sh` here and its output stands alone - three text checks green with each arm red on its own check only; the lab builds and runs `files/witness/main.swift` in-module and prints `WITNESS CLEAN 6`; the patch lands on `3d3be705` with its LEDGER row, and the tree's own suite stays green.

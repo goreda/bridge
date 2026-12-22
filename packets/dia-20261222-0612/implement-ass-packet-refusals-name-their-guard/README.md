@@ -12,7 +12,7 @@ Run it with `bash run.sh`. It prints one `TEXT CHECK` line per check, one `REVER
 | --- | --- |
 | `SPEC.md` | the ask, the four rules, the package and the acceptance sentence |
 | `files/candidate/EmbeddedCuePacket.swift` | the candidate: the tip file with the named ASS refusals |
-| `files/witness/main.swift` | the in-module witness (six checks) |
+| `files/witness/main.swift` | the in-module witness (six assertions) |
 | `files/fixture/arm1/` | `reparseNotOneCue` collapses into the header case |
 | `files/fixture/arm2/` | the shipped read answers `[]` where it used to answer `nil` |
 | `files/fixture/arm3/` | the one-event guard stops guarding the newline |

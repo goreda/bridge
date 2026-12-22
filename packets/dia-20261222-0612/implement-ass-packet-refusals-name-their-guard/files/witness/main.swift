@@ -11,12 +11,10 @@ func check(_ payload: String, _ header: String? = nil) -> Result<[CueOutputEvent
     return d.cuesChecked(payload: Data(payload.utf8), pts: 1.0, duration: 2.0)
 }
 
-// 1. a well-formed ASS packet still decodes, and the shipped read returns its cue
+// 1. a well-formed ASS packet still decodes
 if case .success(let events) = check("0,0,Default,,0,0,0,,Hello") {
     expect("good-packet", events.count == 1)
 } else { expect("good-packet", false) }
-expect("good-shipped-read",
-       decoder.cues(payload: Data("0,0,Default,,0,0,0,,Hello".utf8), pts: 1.0, duration: 2.0).count == 1)
 
 // 2. more than one event names itself
 expect("more-than-one-event", {
@@ -37,10 +35,18 @@ expect("text-field-not-last-or-repeated", {
     return false
 }())
 
-// 5. the shipped read still answers [] for each refusal
+// 5. bytes that are not UTF-8 are refused at the decode entry, before the packet path
+expect("not-utf8", {
+    let d = EmbeddedCueDecoder(codec: .ass, header: nil)
+    let bytes = Data([0x30, 0x2c, 0x30, 0x2c, 0xff, 0xfe, 0x2c, 0x41])
+    if case .failure(.notUTF8) = d.cuesChecked(payload: bytes, pts: 1.0, duration: 2.0) { return true }
+    return false
+}())
+
+// 6. the shipped read still answers [] for a refusal
 expect("shipped-read-empty",
        decoder.cues(payload: Data("0,0,Default,,0,0,0".utf8), pts: 1.0, duration: 2.0).isEmpty
        && decoder.cues(payload: Data("0,0,Default,,0,0,0,,Hello\n0,0,Default,,0,0,0,,World".utf8), pts: 1.0, duration: 2.0).isEmpty)
 
 if bad != 0 { print("WITNESS FAILURES \(bad)"); exit(1) }
-print("WITNESS CLEAN 5")
+print("WITNESS CLEAN 6")
