@@ -53,6 +53,29 @@ if [ ! -x "$SWIFTC" ]; then
 fi
 if [ "$MODE" = typecheck ]; then
   command -v python3 >/dev/null 2>&1 || { echo "swift-check: typecheck needs python3 (stdlib only)" >&2; exit 2; }
+  # ONE classifier for both lanes (owner's ask, 2026-12-22): with --per-file the run goes through
+  # rig/perfile, the same primary-file attribution the app-target lane uses, so the two lanes cannot
+  # report different numbers for the same tree. --app names the source root; it defaults to the app
+  # target's directory when there is one, else the manifest's own directory.
+  if [[ " ${EXTRA[*]-} " == *" --per-file "* ]]; then
+    APP="${SWIFT_CHECK_APP:-}"
+    if [ -z "$APP" ]; then
+      for cand in "$ROOT/Sources/gor" "$ROOT/Sources" "$ROOT"; do
+        [ -d "$cand" ] && { APP="$cand"; break; }
+      done
+    fi
+    BUILD="$HERE/../.swiftcheck"
+    if [ ! -d "$BUILD/appmod" ] || [ ! -d "$BUILD/stubmod" ]; then
+      echo "swift-check: no module set yet - running the module pass once (stub set + the tree's modules)" >&2
+      python3 "$HERE/../apptarget" --tree "$ROOT" --module-pass --stub-missing >&2 ||
+        { echo "swift-check: module pass failed" >&2; exit 2; }
+    fi
+    PF=()
+    for a in "${EXTRA[@]-}"; do [ "$a" = "--per-file" ] || PF+=("$a"); done
+    exec python3 "$HERE/../perfile" --tree "$ROOT" --app "$APP" --stubs "$HERE/stubs" \
+      --manifest "$MANIFEST" --stub-modules "$BUILD/stubmod" --modules "$BUILD/appmod" \
+      --work "$BUILD" ${PF[@]+"${PF[@]}"}
+  fi
   exec python3 "$HERE/swiftcheck.py" --manifest "$MANIFEST" --root "$ROOT" \
     --swift-home "$SWIFT_HOME" "${EXTRA[@]}"
 fi

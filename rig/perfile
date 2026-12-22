@@ -69,6 +69,19 @@ def platform_override(err, idx):
 AMBIGUOUS = re.compile(r"ambiguous use of '([^']+)'|'([^']+)' is ambiguous for type lookup")
 
 
+
+def ctype_declared_in_glibc(name, swiftc, common, cache):
+    key = "glibc:" + name
+    if key in cache:
+        return cache[key]
+    src = "import Glibc\nlet _probe_type: %s? = nil\n" % name
+    path = "/tmp/rig-glibc-%s.swift" % name
+    Path(path).write_text(src)
+    probe = subprocess.run([str(swiftc), "-typecheck", "-swift-version", "5"] + common + [path],
+                           capture_output=True, text=True)
+    cache[key] = probe.returncode == 0
+    return cache[key]
+
 def ambiguous_modules(name, swiftc, common, cache):
     """Which modules declare this name: evidence that a collision is between two C modules."""
     if name in cache:
@@ -91,6 +104,19 @@ def ambiguous_modules(name, swiftc, common, cache):
     cache[name] = found
     return found
 
+
+# macOS-only Foundation API: Linux Foundation has the type, not the member. Each entry carries the
+# API it is and where it is established, so the platform claim names the member and its source.
+MACOS_ONLY = {
+    "volumeAvailableCapacityForImportantUsageKey":
+        "URLResourceKey, macOS 10.13+ (Apple Foundation); Linux Foundation has no such key",
+    "volumeAvailableCapacityForOpportunisticUsageKey":
+        "URLResourceKey, macOS 10.13+ (Apple Foundation); Linux Foundation has no such key",
+}
+
+UNWRAP = re.compile(r"value of optional type '[^']*' \(aka 'Optional<([A-Za-z_][A-Za-z0-9_]*)>'\) must be unwrapped")
+MEMBER_GAP = re.compile(r"type '([A-Za-z_][A-Za-z0-9_.]*)' has no member '([A-Za-z_][A-Za-z0-9_]*)'")
+
 CASCADE = re.compile(r"cannot infer contextual base|cannot infer type of closure parameter|requires a contextual type|cannot infer type of expression")
 OBJC = re.compile(r"#selector'? can only be used with the Objective-C runtime"
                   r"|Objective-C interoperability is disabled"
@@ -105,12 +131,18 @@ def main():
     ap.add_argument("--app", required=True)
     ap.add_argument("--stubs", default=str(Path(__file__).resolve().parent / "swift-check" / "stubs"))
     ap.add_argument("--work", default=str(Path(__file__).resolve().parent / ".swiftcheck"))
+    ap.add_argument("--stub-modules", default="",
+                    help="directory holding the built stub modules (default: <work>/stubmod)")
+    ap.add_argument("--modules", default="",
+                    help="directory holding the tree's built modules (default: <work>/appmod)")
     ap.add_argument("--swift-home", default=os.environ.get(
         "SWIFT_HOME", str(Path.home() / ".swift-check" / "swift-6.0.3-RELEASE-ubuntu22.04")))
     ap.add_argument("--start", type=int, default=0)
     ap.add_argument("--count", type=int, default=0, help="0 means every file from --start")
     ap.add_argument("--names", action="store_true")
     ap.add_argument("--only", default="", help="a path substring: check only the files whose path contains it")
+    ap.add_argument("--manifest", default="",
+                    help="a list of repo-relative paths, one per line: check only those files")
     ap.add_argument("--classify", action="store_true",
                     help="attribute every undefined name: product, stub or context")
     ap.add_argument("--search", action="append", default=[],
@@ -119,8 +151,12 @@ def main():
 
     swiftc = Path(args.swift_home) / "usr" / "bin" / "swiftc"
     work = Path(args.work)
-    stubmod, modout, cache = work / "stubmod", work / "appmod", work / "module-cache"
-    for d in (stubmod, modout, cache):
+    stubmod = Path(args.stub_modules) if args.stub_modules else work / "stubmod"
+    modout = Path(args.modules) if args.modules else work / "appmod"
+    cache = work / "module-cache"
+    submods = [d for d in sorted(modout.glob("*")) if d.is_dir()
+               and list(d.glob("*.swiftmodule"))] if modout.is_dir() else []
+    for d in (stubmod, modout, cache, *submods):
         d.mkdir(parents=True, exist_ok=True)
     if not (stubmod / "AppKit.swiftmodule").is_file():
         print("perfile: stub modules absent in %s" % stubmod, file=sys.stderr)
@@ -176,8 +212,21 @@ def main():
 
     common = ["-module-name", app.name, "-package-name", "gorav", "-swift-version", "5",
               "-suppress-warnings", "-module-cache-path", str(cache),
-              "-I", str(stubmod), "-I", str(modout)] + cflags
+              "-I", str(stubmod), "-I", str(modout)] + \
+             [a for d in submods for a in ("-I", str(d))] + cflags
 
+    if args.manifest:
+        want = set()
+        for line in Path(args.manifest).read_text(errors="replace").splitlines():
+            line = line.strip()
+            if not line or line.startswith("#"):
+                continue
+            want.add(str(Path(line).resolve()))
+            want.add(str((Path(args.tree) / line).resolve()))
+        files = [f for f in files if str(Path(f).resolve()) in want]
+        if not files:
+            print("perfile: manifest names no file under %s" % args.app)
+            return 2
     stubidx = stub_member_index(args.stubs)
     ambig_cache = {}
     clean = red = objc_files = 0
@@ -230,6 +279,24 @@ def main():
             amb = []
             keep2 = []
             for e in real:
+                u = UNWRAP.search(e)
+                if u:
+                    ctype = u.group(1)
+                    if ctype_declared_in_glibc(ctype, swiftc, common, ambig_cache):
+                        d = DIAG.match(e)
+                        print("perfile: platform %s:%s:%s member=%s stub=Glibc (Linux'ta pointer, macOS'ta struct)" % (
+                            f, d.group(2) if d else "", d.group(3) if d else "", ctype))
+                        amb.append(e)
+                        platform += 1
+                        continue
+                g = MEMBER_GAP.search(e)
+                if g and g.group(2) in MACOS_ONLY:
+                    d = DIAG.match(e)
+                    print("perfile: platform %s:%s:%s member=%s.%s stub=Foundation (macOS-only: %s)" % (
+                        f, d.group(2) if d else "", d.group(3) if d else "", g.group(1), g.group(2), MACOS_ONLY[g.group(2)]))
+                    amb.append(e)
+                    platform += 1
+                    continue
                 m = AMBIGUOUS.search(e)
                 if m:
                     name = m.group(1) or m.group(2)
