@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """implement-ass-packet-refusals-name-their-guard: the negative arms, applied to whichever capture the acceptance was given.
 
-Every arm is one field edit on the capture's own rows, so the same arm measures the packet's synthetic capture and a
-product run given to `bash run.sh`. An arm that cannot be applied - the capture carries no row the edit needs - exits 3
+Every arm is one field edit on the capture's own rows, so the same arm measures the packet's synthetic capture and any
+capture given to `bash run.sh`. An arm that cannot be applied - the capture carries no row the edit needs - exits 3
 and names the row it wanted: an arm that silently did nothing would report a green it did not earn.
 """
 import pathlib
@@ -82,8 +82,8 @@ def main(argv):
         wrong = 'notUTF8' if answer != 'notUTF8' else 'headerFormatUnavailable'
         lines[i] = join(head, put(kvs, fired=wrong))
     elif arm == 'arm6':                    # the payload without a Format line parses to nothing
-        # The desk's synthetic capture marks the row in `violates=header`, the harness capture names it in `case`
-        # (events-without-format, empty-header); the same reading as the checker.
+        # The desk's synthetic capture marks the row in `violates=header`, and a capture may name it in `case`; the same
+        # reading as the checker.
         i, head, kvs = need('payload with no usable Format line',
                             lambda k: 'header' in (get(k, 'violates') or '').split(',')
                             or 'format' in (get(k, 'case') or '').lower()
@@ -91,7 +91,7 @@ def main(argv):
         lines[i] = join(head, put(kvs, cues='0', shipped='cues(0)'))
     elif arm == 'arm5':                    # one guard's case goes missing and another is claimed twice
         # The row has to be the only one that answers its case, or the case would survive in another row and the
-        # capture would still carry all four (measured on the 08:28 fixture: a two-rule row also answered it).
+        # capture would still carry all four (a two-rule row can answer the same case).
         seen_cases = [case_of(k) for _i, _h, k in rows
                       if get(k, 'outcome') == 'refused' and case_of(k) != 'notUTF8']
         i, head, kvs = need('refusal whose case no other row answers',

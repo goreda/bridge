@@ -19,10 +19,9 @@ def check(name, ok, detail=''):
     print('CHECK %s %s %s' % (name, 'PASS' if ok else 'FAIL', detail))
 
 
-# The four guards the product refuses at, and the case each of them answers. `header` is not one of them: measured at
-# the base bytes, a payload with no usable Format line is parsed with the default Format the decoder adds, so this card
-# claims that behaviour instead of a refusal that never fires (main, 2026-12-22 08:27; the product-side item - the
-# default is unnamed - is not this card).
+# The four guards this card names, and the case each of them answers. `header` is not one of them: the card holds that a
+# payload with no usable Format line is parsed with the default Format the decoder adds, so it claims that behaviour
+# instead of a refusal that never fires.
 CASE_OF_RULE = {
     'text': 'textFieldNotLastOrRepeated',
     'two-events': 'moreThanOneEvent',
@@ -32,8 +31,8 @@ CASE_OF_RULE = {
 }
 refused = [c for c in calls if c.get('outcome') == 'refused']
 parsed = [c for c in calls if c.get('outcome') == 'parsed']
-# A payload whose header carries no usable Format line: the desk's synthetic capture marks it in `violates`, the
-# harness capture names it in `case` (events-without-format, empty-header). Both are read here.
+# A payload whose header carries no usable Format line: the desk's synthetic capture marks it in `violates`, and a
+# capture may name it in `case`. Both are read here.
 header = [c for c in parsed
           if 'header' in (c.get('violates') or '').split(',')
           or 'format' in (c.get('case') or '').lower() or 'header' in (c.get('case') or '').lower()]
@@ -49,9 +48,9 @@ ev = len(calls) >= 9 and len(refused) >= 4 and len(parsed) >= 2 and bool(header)
 check('keeps-the-capture-carries-its-own-evidence', ev,
       'calls=%d refused=%d parsed=%d header=%d' % (len(calls), len(refused), len(parsed), len(header)))
 
-# Each refusal names the guard that refused, read off the rule the payload broke: the harness capture refuses two
-# different payloads at the same guard (text-not-last, text-twice), so "no two refusals share a case" is not the rule -
-# the rule is that a refusal's case is the case of the guard its own row broke.
+# Each refusal names the guard that refused, read off the rule the payload broke: one guard may refuse two different
+# payloads, so "no two refusals share a case" is not the rule - the rule is that a refusal's case is the case of the guard
+# its own row broke.
 case_bad = []
 for c in refused:
     rules = [r for r in (c.get('violates') or '').split(',') if r]
@@ -108,8 +107,8 @@ check('keeps-the-decode-entry-names-ass-refusals',
       'cuesChecked reports assRefused for a packet refusal, keeps the decode entry\'s own notUTF8, and reports '
       'assAccepted for a payload the ASS path parsed')
 
-# A clean payload is a parsed row that is not the header-less-Format case: the harness capture marks its header cases
-# in `case` only, so reading `violates=none` alone would count them as clean and one arm would break two rules.
+# A clean payload is a parsed row that is not the header-less-Format case: a capture may mark its header cases in `case`
+# only, so reading `violates=none` alone could count them as clean and one arm would break two rules.
 clean = [c for c in parsed if c not in header]
 check('keeps-the-clean-payload-parses',
       ev and bool(clean) and (clean[0].get('cues') or '').isdigit() and int(clean[0]['cues']) > 0,

@@ -1,5 +1,7 @@
 arm	expected_check
 arm1	adds-each-bound-refusal-has-its-own-case
-arm2	keeps-the-shipped-read-answers-nil
+arm2	keeps-the-shipped-read-answers-the-recomputed-value
 arm3	keeps-the-accepted-target-is-the-same-arithmetic
 arm4	all
+arm5	keeps-every-target-is-the-operands-arithmetic
+arm6	keeps-the-answer-follows-the-operands

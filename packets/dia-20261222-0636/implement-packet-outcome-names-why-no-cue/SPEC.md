@@ -45,18 +45,18 @@ registered and selected, the outcome the named read answered with its reason, wh
 counters moved. A `SEQ` line says how many sequence indices the stream consumed. `files/check.py` reads the contract from
 those lines.
 
-`bash run.sh` measures that synthetic capture. `bash run.sh <capture>` measures a product run instead: a capture file, or
-a directory holding exactly one capture this card reads (a file named for `cue-session`), and the receipt says which file
-and which sha256 it measured. An arm is then that same capture with one field edited by `files/mutate.py`, so one run
-carries the product's own verdict beside the red evidence for a rule: an arm has to add its own check to the capture's
+`bash run.sh` measures that synthetic capture. `bash run.sh <capture>` measures another capture instead: a capture file,
+or a directory holding exactly one capture this card reads (a file named for `cue-session`), and the receipt says which
+file and which sha256 it measured. An arm is then that same capture with one field edited by `files/mutate.py`, so one run
+carries that capture's own verdict beside the red evidence for a rule: an arm has to add its own check to the capture's
 failures and clear none of them. `files/arms.tsv` says which check each arm breaks, `arm4` empties the capture and has to
 leave the whole checker red, and an empty or partial capture leaves the arms red as well.
 
-A product capture prints the cue's track identity in the harness's own spelling - the number the cue carries rather than
-the stream id - while the desk's synthetic capture prints the stream id. The rule measured here is the identity, not its
-spelling: a served call carries one, one stream keeps the same one across its calls, two streams do not share one, and a
-refusal carries none. Measured on a product run, a served call that answers no events moves `packetsSelected` and adds no
-cues, and a stream that became unselected still resolves to its own id.
+A capture may print the cue's track identity in its own spelling - the number the cue carries rather than the stream id -
+while the desk's synthetic capture prints the stream id. The rule this card holds to is the identity, not its spelling: a
+served call carries one, one stream keeps the same one across its calls, two streams do not share one, and a refusal
+carries none. The card holds as well that a served call which answers no events moves `packetsSelected` and adds no cues,
+and that a stream that became unselected resolves to its own id.
 
 ## What the lab owes
 
@@ -66,4 +66,4 @@ LEDGER row. The witness is the lab's evidence that the refusal state, the counte
 index are what the capture says: it prints `WITNESS CLEAN 5`, one line per fact, and the desk does not accept a capture
 without it.
 
-Executable acceptance: the desk runs `bash run.sh`, which reads the synthetic capture or the product capture it is given as its first argument, finds that capture green on every check and each arm red on its own check alone, and prints a receipt with zero failures; the lab's patch lands on the base bytes the card names, its own in-module witness prints `WITNESS CLEAN 5`, and one LEDGER row lands with it.
+Executable acceptance: the desk runs `bash run.sh`, which reads the synthetic capture or the capture it is given as its first argument, finds that capture green on every check and each arm red on its own check alone, and prints a receipt with zero failures; the lab's patch lands on the base bytes the card names, its own in-module witness prints `WITNESS CLEAN 5`, and one LEDGER row lands with it.

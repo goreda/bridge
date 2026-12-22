@@ -4,8 +4,8 @@
 The acceptance runs this: a capture that claims a different guard fired is a capture that does not match the shipped order,
 so the checker runs the model for every payload that breaks more than one rule instead of trusting the capture's `fired=`.
 
-`header` is not a guard here: measured at the base bytes, a payload with no usable Format line is parsed with the default
-Format the decoder adds, so it never reaches a refusal (main, 2026-12-22 08:27).
+`header` is not a guard here: a payload with no usable Format line is parsed with the default Format the decoder adds,
+so it never reaches a refusal.
 """
 import sys
 

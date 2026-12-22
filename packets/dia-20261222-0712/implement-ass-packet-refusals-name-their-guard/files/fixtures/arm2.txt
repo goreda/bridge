@@ -1,8 +1,8 @@
 # desk synthetic capture: one run of the ASS packet path. Each CALL line is one payload and what the code answered:
 # violates = the rules the payload breaks; fired = the guard that answered; outcome/reason = parseASSOutcome; shipped =
 # parseASS; checked = cuesChecked. No row is labelled: the checks read the values only.
-# A payload with no usable Format line is not a refusal: measured at the base bytes the decoder adds the default
-# Format and parses, so that row is parsed with the default and the decode entry reports assAccepted for it.
+# A payload with no usable Format line is not a refusal: the decoder adds the default Format and parses it, so that row
+# is parsed with the default and the decode entry reports assAccepted for it.
 CALL violates=header cues=2 outcome=parsed shipped=cues(2) checked=assAccepted
 CALL violates=text fired=textFieldNotLastOrRepeated outcome=refused reason=textFieldNotLastOrRepeated shipped=cues(1) checked=assRefused(textFieldNotLastOrRepeated)
 CALL violates=two-events fired=moreThanOneEvent outcome=refused reason=moreThanOneEvent shipped=nil checked=assRefused(moreThanOneEvent)

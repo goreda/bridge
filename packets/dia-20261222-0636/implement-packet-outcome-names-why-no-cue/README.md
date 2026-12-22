@@ -5,7 +5,7 @@ gorav `3d3be705` (sha256 `6d314aaf...`, 118 lines, 6,245 bytes). The packet carr
 patch, the nine arms and the witness are one separate bundle on the private channel. What is here is the ask, the arms in
 words, and a synthetic capture the acceptance measures. The product is NOT_RUN here. Evidence for this card is a product run held privately; see the separate evidence artifact, not in this packet.
 
-Run it with `bash run.sh`; it needs nothing outside this directory. Run `bash run.sh <capture>` to measure a product run
+Run it with `bash run.sh`; it needs nothing outside this directory. Run `bash run.sh <capture>` to measure another capture
 instead: the capture is a file, or a directory holding one `cue-session` capture, and the receipt names the file and its
 sha256. Each arm is then that same capture with one field edited by `files/mutate.py`.
 

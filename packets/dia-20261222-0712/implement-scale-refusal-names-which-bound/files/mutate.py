@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """implement-scale-refusal-names-which-bound: the negative arms, applied to whichever capture the acceptance was given.
 
-Every arm is one field edit on the capture's own rows, so the same arm measures the packet's synthetic capture and a
-product run given to `bash run.sh`. An arm that cannot be applied - the capture carries no row the edit needs - exits 3
-and names the row it wanted: an arm that silently did nothing would report a green it did not earn.
+Every arm is one field edit on the capture's own rows, so the same arm measures the packet's synthetic capture and any
+capture given to `bash run.sh`. An arm that cannot be applied - the capture carries no row the edit needs - exits 3 and
+names the row it wanted: an arm that silently did nothing would report a green it did not earn.
 """
 import pathlib
 import sys
 
-USAGE = 'usage: mutate.py <arm> <capture>  (arm = arm1..arm4, arm4 empties the capture)'
+USAGE = 'usage: mutate.py <arm> <capture>  (arm = arm1..arm6, arm4 empties the capture)'
 CLAMP = 'ARITHMETIC target = max(minScale, min(maxScale, target))'
 
 
@@ -61,16 +61,36 @@ def main(argv):
         lines[i] = join(head, put(kvs, reason='belowMinimum(%s)' % get(kvs, 'target')))
     elif arm == 'arm2':                    # the shipped read answers a value of its own
         i, head, kvs = need('accepted', is_accepted)
-        value = get(kvs, 'outcome')[len('scale('):-1]
+        value = get(kvs, 'shipped')
         try:
             other = '%g' % (float(value) + 0.05)
-        except ValueError:
-            unsatisfiable('the accepted row carries no numeric outcome=%r' % get(kvs, 'outcome'))
+        except (TypeError, ValueError):
+            unsatisfiable('the accepted row carries no numeric shipped=%r' % value)
         lines[i] = join(head, put(kvs, shipped=other))
     elif arm == 'arm3':                    # the accepted target is a clamp, not the shipped arithmetic
         if not arith:
             unsatisfiable('the capture carries no ARITHMETIC line')
         lines[arith[-1]] = CLAMP
+    elif arm == 'arm5':                    # the recorded target is not the number the operands give
+        i, head, kvs = need('accepted', is_accepted)
+        try:
+            off = float(get(kvs, 'target')) + 0.5
+        except (TypeError, ValueError):
+            unsatisfiable('the accepted row carries no numeric target=%r' % get(kvs, 'target'))
+        lines[i] = join(head, put(kvs, target='%g' % off))
+    elif arm == 'arm6':                    # an accepted row whose operands land outside the limits
+        i, head, kvs = need('accepted', is_accepted)
+        limits = {}
+        for l in lines:
+            if l.strip().startswith('LIMITS '):
+                limits = dict(kv.split('=', 1) for kv in l.split()[1:])
+        try:
+            over = float(limits['maxScale']) + 1.0
+        except (KeyError, ValueError):
+            unsatisfiable('the capture declares no maxScale to step over')
+        lines[i] = join(head, put(kvs, current='%g' % (over - 1.0), delta='1', reset='0',
+                                  target='%g' % over, reason='aboveMaximum(%g)' % over,
+                                  outcome='scale(%g)' % over, shipped='nil'))
     else:
         print(USAGE, file=sys.stderr)
         return 2

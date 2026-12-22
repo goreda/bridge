@@ -1,8 +1,10 @@
 $ bash run.sh
-PASS keeps-the-correct-capture-is-green mode=synthetic capture=files/fixtures/correct.txt sha256=dcb15b33ae88f32d47e437e6a7d45372399ec3d20dcdf5b728d6c92dc01bc166 rc=0 pass=7 fail=0
+PASS keeps-the-correct-capture-is-green mode=synthetic capture=files/fixtures/correct.txt sha256=a12e0ca08d2dd32bdbc187e136297a0ca110b0a2f66c992727b6742d06fc05ee rc=0 pass=9 fail=0
 PASS reverse-arm1-red-on-its-own-check-only expected=adds-each-bound-refusal-has-its-own-case got=adds-each-bound-refusal-has-its-own-case
-PASS reverse-arm2-red-on-its-own-check-only expected=keeps-the-shipped-read-answers-nil got=keeps-the-shipped-read-answers-nil
+PASS reverse-arm2-red-on-its-own-check-only expected=keeps-the-shipped-read-answers-the-recomputed-value got=keeps-the-shipped-read-answers-the-recomputed-value
 PASS reverse-arm3-red-on-its-own-check-only expected=keeps-the-accepted-target-is-the-same-arithmetic got=keeps-the-accepted-target-is-the-same-arithmetic
-PASS reverse-arm4-red-on-its-own-check-only expected=every-check-red got=7 red of 7
-RECEIPT implement-scale-refusal-names-which-bound checks=5 fail=0 mode=synthetic capture=files/fixtures/correct.txt sha256=dcb15b33ae88f32d47e437e6a7d45372399ec3d20dcdf5b728d6c92dc01bc166
+PASS reverse-arm4-red-on-its-own-check-only expected=every-check-red got=9 red of 9
+PASS reverse-arm5-red-on-its-own-check-only expected=keeps-every-target-is-the-operands-arithmetic got=keeps-every-target-is-the-operands-arithmetic
+PASS reverse-arm6-red-on-its-own-check-only expected=keeps-the-answer-follows-the-operands got=keeps-the-answer-follows-the-operands
+RECEIPT implement-scale-refusal-names-which-bound checks=7 fail=0 mode=synthetic capture=files/fixtures/correct.txt sha256=a12e0ca08d2dd32bdbc187e136297a0ca110b0a2f66c992727b6742d06fc05ee
 rc=0

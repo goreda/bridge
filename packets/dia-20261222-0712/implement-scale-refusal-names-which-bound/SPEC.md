@@ -49,14 +49,20 @@ An accepted scale stays the shipped number for the same inputs. A refusal does n
 ## The capture the acceptance measures
 
 The packet carries a synthetic capture of one small protocol, written by the desk, containing no product source:
-`files/fixtures/correct.txt` is a correct run. Each `CALL` line is one call: the case it exercises, the target it saw, the
-outcome the named read answered with its reason, and what the shipped read answered. The `ARITHMETIC` line is the
-accepted-target expression the change keeps. `files/check.py` reads the contract from those lines.
+`files/fixtures/correct.txt` is a correct run. A `LIMITS` line carries the configured operands the run was held to -
+`minScale`, `maxScale` and `defaultScale`. Each `CALL` line is one call and carries the operands it saw - `current`,
+`delta`, `reset` - beside the target the run recorded, the outcome the named read answered with its reason, and what the
+shipped read answered. The `ARITHMETIC` line is the accepted-target expression the change keeps.
 
-`bash run.sh` measures that synthetic capture. `bash run.sh <capture>` measures a product run instead: a capture file, or a
-directory holding exactly one capture this card reads (a file named for `scale`), and the receipt says which file and
+Two recorded answers agreeing with each other are not evidence: they can both be wrong. `files/check.py` recomputes
+`reset ? defaultScale : current + delta` from each row's own operands, classifies the number against the limits, and holds
+the row's recorded target, reason, outcome and shipped answer to that derived number. A row that records the same wrong
+number twice is red here.
+
+`bash run.sh` measures that synthetic capture. `bash run.sh <capture>` measures another capture instead: a capture file, or
+a directory holding exactly one capture this card reads (a file named for `scale`), and the receipt says which file and
 which sha256 it measured. An arm is then that same capture with one field edited by `files/mutate.py`, so one run carries
-the product's own verdict beside the red evidence for a rule: an arm has to add its own check to the capture's failures and
+that capture's own verdict beside the red evidence for a rule: an arm has to add its own check to the capture's failures and
 clear none of them. `files/arms.tsv` says which check each arm breaks, `arm4` empties the capture and has to leave the
 whole checker red, and an empty or partial capture leaves the arms red as well.
 
@@ -65,6 +71,6 @@ whole checker red, and an empty or partial capture leaves the arms red as well.
 A patch against `SubtitleTypography.swift` on `4b651d8d` that adds `ScaleRefusal` and `ScaleOutcome`, adds
 `adjustedScaleOutcome`, routes `adjustedScale` through it without changing its signature or its answers, and
 corrects the doc comment - rebasing and naming the new sha256 if these lines have moved - plus a witness target the
-lab builds and runs on its own toolchain, the four negative arms in the shape this package uses, and one LEDGER row.
+lab builds and runs on its own toolchain, the six negative arms in the shape this package uses, and one LEDGER row.
 
-Executable acceptance: the desk runs `bash run.sh`, which reads the synthetic capture or the product capture it is given as its first argument, finds that capture green on every check and each arm red on its own check alone, and prints a receipt with zero failures; the lab's patch lands on the base bytes the card names with its in-module witness green and one LEDGER row.
+Executable acceptance: the desk runs `bash run.sh`, which reads the synthetic capture or the capture it is given as its first argument, finds that capture green on every check and each arm red on its own check alone, and prints a receipt with zero failures; the lab's patch lands on the base bytes the card names with its in-module witness green and one LEDGER row.

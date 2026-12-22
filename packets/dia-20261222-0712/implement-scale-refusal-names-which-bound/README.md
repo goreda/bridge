@@ -17,7 +17,7 @@ the checker recomputes them without the private bundle.
 | --- | --- |
 | `SPEC.md` | the base identity, the change, the acceptance and the sentence |
 | `files/fixtures/correct.txt` | the correct synthetic capture |
-| `files/fixtures/arm1.txt` `arm2.txt` `arm3.txt` | the three field arms as captures |
+| `files/fixtures/arm1.txt` `arm2.txt` `arm3.txt` `arm5.txt` `arm6.txt` | the five field arms as captures |
 | `files/fixtures/arm4.txt` | the emptied capture: every check has to be red on its own |
 | `files/arms.tsv` | arm to the one check it must break |
 | `files/check.py` | the contract checks over a capture |

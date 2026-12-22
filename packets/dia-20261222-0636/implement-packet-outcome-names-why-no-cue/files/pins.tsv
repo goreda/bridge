@@ -11,4 +11,4 @@ desk, the nine captures over the same protocol	files/fixtures/arm7.txt	8	932	d82
 desk, the nine captures over the same protocol	files/fixtures/arm8.txt	8	932	4d982caa747682082db5f3c0dd0924dcb3bc973e5cf7f46064d076b6ee17bbe6	arm8: the sequence total is not the sum of the calls
 desk, the nine captures over the same protocol	files/fixtures/arm9.txt	8	932	d472f15b8c19494b2a667154da3fcdb63266a9c6835c2bb4153b060cef9a2bce	arm9: a served call consumes fewer slots than it answered
 desk, the nine captures over the same protocol	files/fixtures/empty.txt	0	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	no row at all: every check is red
-desk, the nine arms applied to whichever capture the run was given	files/mutate.py	120	4944	6921c8988698daf7f34b3ae22cd85f29c05d7b227316e4167a9b1541a193e837	the same nine arms as one-field edits, so a product capture can be measured without a second packet
+desk, the nine arms applied to whichever capture the run was given	files/mutate.py	120	4942	349a2c9f49ff21b9f7c3ac84a10f63748059c3fd95999bb19fca3dc75681a917	the same nine arms as one-field edits, so a product capture can be measured without a second packet

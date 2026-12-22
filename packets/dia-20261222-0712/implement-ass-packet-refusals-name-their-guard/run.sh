@@ -1,7 +1,7 @@
 #!/bin/bash
-# implement-ass-packet-refusals-name-their-guard: the acceptance measures a capture - the packet's own synthetic one when it is run bare, or the product run given
+# implement-ass-packet-refusals-name-their-guard: the acceptance measures a capture - the packet's own synthetic one when it is run bare, or the capture given
 # as the first argument (a capture file, or a directory holding one capture this card reads). Each arm is that same
-# capture with one field edited, so a product run and its red evidence are measured here.
+# capture with one field edited, so a capture and its red evidence are measured here.
 set -uo pipefail
 cd "$(dirname "$0")" || exit 1
 CARD=implement-ass-packet-refusals-name-their-guard

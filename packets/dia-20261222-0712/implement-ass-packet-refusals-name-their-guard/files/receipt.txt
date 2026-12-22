@@ -1,10 +1,10 @@
 $ bash run.sh
-PASS keeps-the-correct-capture-is-green mode=synthetic capture=files/fixtures/correct.txt sha256=c0584b4bc60b79df539726cdf4118f15d1dfe9711d4ae9458045718d597bb5f5 rc=0 pass=8 fail=0
+PASS keeps-the-correct-capture-is-green mode=synthetic capture=files/fixtures/correct.txt sha256=77c69ca543778e41432b64b288fdbd2467774fa1774e2e8c81ed1c696af1b5b2 rc=0 pass=8 fail=0
 PASS reverse-arm1-red-on-its-own-check-only expected=keeps-the-decode-entry-names-ass-refusals got=keeps-the-decode-entry-names-ass-refusals
 PASS reverse-arm2-red-on-its-own-check-only expected=keeps-the-shipped-read-answers-nil got=keeps-the-shipped-read-answers-nil
 PASS reverse-arm3-red-on-its-own-check-only expected=keeps-the-guard-order-is-the-shipped-one got=keeps-the-guard-order-is-the-shipped-one
 PASS reverse-arm4-red-on-its-own-check-only expected=every-check-red got=8 red of 8
 PASS reverse-arm5-red-on-its-own-check-only expected=adds-the-ass-refusals-have-their-own-cases got=adds-the-ass-refusals-have-their-own-cases
 PASS reverse-arm6-red-on-its-own-check-only expected=keeps-a-missing-format-parses-with-the-default got=keeps-a-missing-format-parses-with-the-default
-RECEIPT implement-ass-packet-refusals-name-their-guard checks=7 fail=0 mode=synthetic capture=files/fixtures/correct.txt sha256=c0584b4bc60b79df539726cdf4118f15d1dfe9711d4ae9458045718d597bb5f5
+RECEIPT implement-ass-packet-refusals-name-their-guard checks=7 fail=0 mode=synthetic capture=files/fixtures/correct.txt sha256=77c69ca543778e41432b64b288fdbd2467774fa1774e2e8c81ed1c696af1b5b2
 rc=0

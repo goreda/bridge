@@ -1,8 +1,12 @@
-# desk synthetic capture: one correct run of the scale contract. case = the fact exercised; target = what the call
-# saw; outcome/reason = what adjustedScaleOutcome answered; shipped = what adjustedScale answered.
-CALL case=non-finite-input target=nan outcome=refused reason=nonFiniteInput shipped=nil
-CALL case=non-finite-target target=inf outcome=refused reason=nonFiniteTarget shipped=nil
-CALL case=below-minimum target=0.25 outcome=refused reason=belowMinimum(0.25) shipped=nil
-CALL case=above-maximum target=9.5 outcome=refused reason=aboveMaximum(9.5) shipped=nil
-CALL case=accepted target=1.75 outcome=scale(1.75) shipped=1.75
+# desk synthetic capture: one correct run of the scale contract. The LIMITS line carries the configured operands the
+# run was held to; each CALL line carries the operands it saw (current, delta, reset), the target the run recorded, what
+# the named read answered with its reason, and what the shipped read answered. Nothing here is compared with another
+# recorded output: files/check.py recomputes the target from the operands and holds every line to that number.
+LIMITS minScale=0.5 maxScale=8.0 defaultScale=1.0
 ARITHMETIC target = max(minScale, min(maxScale, target))
+CALL case=accepted current=1.0 delta=0.25 reset=0 target=1.25 outcome=scale(1.25) reason=none shipped=1.25
+CALL case=below-minimum current=1.0 delta=-1.0 reset=0 target=0.0 outcome=refused reason=belowMinimum(0.0) shipped=nil
+CALL case=above-maximum current=5.0 delta=6.0 reset=0 target=11.0 outcome=refused reason=aboveMaximum(11.0) shipped=nil
+CALL case=non-finite-input current=nan delta=0.1 reset=0 target=nan outcome=refused reason=nonFiniteInput shipped=nil
+CALL case=non-finite-target current=1e308 delta=1e308 reset=0 target=inf outcome=refused reason=nonFiniteTarget shipped=nil
+CALL case=accepted-reset current=0.7 delta=0.0 reset=1 target=1.0 outcome=scale(1.0) reason=none shipped=1.0

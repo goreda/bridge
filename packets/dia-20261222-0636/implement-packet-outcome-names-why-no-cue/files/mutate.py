@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """implement-packet-outcome-names-why-no-cue: the negative arms, applied to whichever capture the acceptance was given.
 
-Every arm is one field edit on the capture's own rows, so the same arm measures the packet's synthetic capture and a
-product run given to `bash run.sh`. An arm that cannot be applied - the capture carries no row the edit needs - exits 3
+Every arm is one field edit on the capture's own rows, so the same arm measures the packet's synthetic capture and any
+capture given to `bash run.sh`. An arm that cannot be applied - the capture carries no row the edit needs - exits 3
 and names the row it wanted: an arm that silently did nothing would report a green it did not earn.
 """
 import pathlib

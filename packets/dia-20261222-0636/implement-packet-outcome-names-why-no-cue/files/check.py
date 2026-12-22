@@ -64,8 +64,8 @@ check('keeps-the-unknown-stream-counter-counts',
       ev and all('packetsUnknownStream+1' in c.get('counters', '') for c in unknown),
       'an unknown-stream refusal moves packetsUnknownStream')
 
-# A served call that answered no events moves packetsSelected and adds no cues: the harness capture carries three such
-# calls (empty payload, zero duration, not-UTF-8 bytes), and the counter counts cues that appeared, not calls served.
+# A served call that answered no events moves packetsSelected and adds no cues: the counter counts cues that appeared,
+# not calls served.
 check('keeps-the-selected-counter-and-cues-appeared',
       ev and all('packetsSelected+1' in c.get('counters', '') for c in served)
       and all(('cuesAppeared+%s' % c.get('events', '')) in c.get('counters', '') if (c.get('events') or '0') != '0'
@@ -73,8 +73,8 @@ check('keeps-the-selected-counter-and-cues-appeared',
       'a served call moves packetsSelected, and moves cuesAppeared by exactly the events it answered: %s'
       % ', '.join('%s events=%s counters=%s' % (c.get('idx'), c.get('events'), c.get('counters')) for c in served))
 
-# The harness writes no track field at all for a refusal; the desk's synthetic capture writes track=-. Both say the
-# same thing, so the rule reads "no track identity", not one spelling of it.
+# A refusal may carry no track field at all, or the placeholder the desk's synthetic capture writes. Both say the same
+# thing, so the rule reads "no track identity", not one spelling of it.
 check('keeps-a-refusal-consumes-no-slot',
       ev and all(c.get('consumed') == '0' and c.get('track') in (None, '-') for c in unknown + unselected),
       'a refusal consumed no slot and its cues carry no track identity')
@@ -89,9 +89,9 @@ check('keeps-the-sequence-total-is-the-sum-of-the-calls',
       ev and consumed == sum(per_call),
       'SEQ consumed=%d, the calls consumed %d' % (consumed, sum(per_call)))
 
-# The harness prints the track as the number the cue carries (track=2 for sub-1), the desk's synthetic capture prints
-# the id (track=sub-0 for sub-0). Both name the stream, so the rule is the identity the capture can be held to: every
-# served call carries a track, one stream always carries the same one, and two streams never share one.
+# A capture may print the track as the number the cue carries or as the stream id; both name the stream, so the rule is
+# the identity the capture can be held to: every served call carries a track, one stream keeps the same one, and two
+# streams do not share one.
 track_of = {}
 stream_bad = []
 for c in served:
@@ -104,8 +104,7 @@ for c in served:
     track_of[c.get('stream')] = t
 if len(set(track_of.values())) != len(track_of):
     stream_bad.append('two streams share one track: %s' % track_of)
-# The stream a call resolves to is its own id: the harness capture resolves the stream that became unselected to sub-1,
-# not to the id of whatever is selected (the desk's synthetic capture said sub-0 there and was wrong about the product).
+# The stream a call resolves to is its own id, not the id of whatever is selected.
 check('keeps-a-served-call-names-the-selected-stream',
       ev and not stream_bad
       and all(c.get('stream') == '-' for c in unknown)

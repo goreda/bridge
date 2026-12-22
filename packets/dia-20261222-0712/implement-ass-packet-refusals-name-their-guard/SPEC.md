@@ -24,11 +24,10 @@ nothing, and `parseASS` answers `nil` at the four sites that are refusals - `:10
 `:109` (more than one event), `:111` (field count), `:124` (the synthetic document did not re-parse as one cue) - plus,
 before the packet path is reached, the decode entry's UTF-8 guard.
 
-Measured at these bytes, and this card claims the measured behaviour rather than the reading the earlier cut took:
-the header check at `:105` does not refuse a payload without a usable Format line. The decoder adds the default Format
-and parses it, so such a payload comes back parsed, and the card states that instead of expecting a refusal that never
-fires. FINDING, product side and not this card's change: the default Format the decoder substitutes is unnamed at these
-bytes, so a caller cannot tell a payload that carried its own Format from one that was given the default.
+This card holds that a payload without a usable Format line is not refused: the header check at `:105` does not answer
+`nil` for it, the decoder adds the default Format and parses it, so such a payload comes back parsed. The card states that
+instead of expecting a refusal that never fires. Whether the substituted Format is named is a separate question about the
+product, not this card's change, and it travels on the private channel rather than here.
 
 ## What the change must do
 
@@ -59,13 +58,13 @@ The packet carries a synthetic capture of one small protocol, written by the des
 `files/fixtures/correct.txt` is a correct run. Each `CALL` line is one call: the rules the payload breaks, the guard that
 answered, the outcome the named read answered with its case, what the shipped read answered, and what the decode entry
 reported. One row is the payload with no usable Format line: it is parsed with the default Format and its decode entry
-says `assAccepted`, which is the measured behaviour this card claims. `files/check.py` reads the contract from those lines and runs `files/model/guards.py` over a payload that breaks
+says `assAccepted`, which is what this card holds. `files/check.py` reads the contract from those lines and runs `files/model/guards.py` over a payload that breaks
 two rules, so the guard order is measured against the shipped order rather than declared in a line.
 
-`bash run.sh` measures that synthetic capture. `bash run.sh <capture>` measures a product run instead: a capture file, or a
+`bash run.sh` measures that synthetic capture. `bash run.sh <capture>` measures another capture instead: a capture file, or a
 directory holding exactly one capture this card reads (a file named for `ass-parse`), and the receipt says which file and
 which sha256 it measured. An arm is then that same capture with one field edited by `files/mutate.py`, so one run carries
-the product's own verdict beside the red evidence for a rule: an arm has to add its own check to the capture's failures and
+that capture's own verdict beside the red evidence for a rule: an arm has to add its own check to the capture's failures and
 clear none of them. `files/arms.tsv` says which check each arm breaks, `arm4` empties the capture and has to leave the
 whole checker red, and an empty or partial capture leaves the arms red as well.
 
@@ -79,4 +78,4 @@ the five refusal facts reaches its own case, that a payload without a Format lin
 the two-rule payloads are refused by the guard that tests first: it prints `WITNESS CLEAN 5`, and the desk does not
 accept a capture without it.
 
-Executable acceptance: the desk runs `bash run.sh`, which reads the synthetic capture or the product capture it is given as its first argument, finds that capture green on every check and each arm red on its own check alone, and prints a receipt with zero failures; the lab's patch lands on the base bytes the card names with its in-module witness green and one LEDGER row.
+Executable acceptance: the desk runs `bash run.sh`, which reads the synthetic capture or the capture it is given as its first argument, finds that capture green on every check and each arm red on its own check alone, and prints a receipt with zero failures; the lab's patch lands on the base bytes the card names with its in-module witness green and one LEDGER row.
