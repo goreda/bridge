@@ -11920,7 +11920,7 @@ rig/tests/fixtures/sample/VERDICTS.txt	goreda/bridge@02da71ddebf79f5a92f6de841b3
 rig/tests/fixtures/sample/gor_diag.log	goreda/bridge@02da71ddebf79f5a92f6de841b3992416b24ee5b	no card (tool)	2026-12-19T21:51:38+03:00				
 rig/tests/fixtures/sample/mpv.log	goreda/bridge@c11af692e4f5901c4e4115c08cb6f97b18175a95	no card (tool)	2026-12-19T21:07:14+03:00				
 rig/tests/test_parser.py	goreda/bridge@11f5d570c8bd3a72f2ee07efa859de069d6675be	no card (tool)	2026-12-19T21:39:03+03:00				
-swift-check/README.md	goreda/bridge@77bdad7542b583d169a450e8e184d80d7b879082	no card (tool)	2026-12-19T21:03:44+03:00				
+swift-check/README.md	goreda/bridge@9ee4b9543cd755d7e393992223d54405814181a6	no card (tool)	2026-12-19T21:03:44+03:00				2026-12-22T07:47:32+03:00
 swift-check/cards/lab-card-template.md	goreda/bridge@77bdad7542b583d169a450e8e184d80d7b879082	no card (tool)	2026-12-19T21:03:44+03:00				
 swift-check/run.sh	goreda/bridge@77bdad7542b583d169a450e8e184d80d7b879082	no card (tool)	2026-12-19T21:03:44+03:00				
 swift-check/stubs/README.md	goreda/bridge@77bdad7542b583d169a450e8e184d80d7b879082	no card (tool)	2026-12-19T21:03:44+03:00				
