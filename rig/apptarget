@@ -32,7 +32,6 @@ PLATFORM = [re.compile(p) for p in (
     r"has moved to the FoundationNetworking module",
     r"has moved to the FoundationXML module",
     r"has no member 'thermalState'",
-    r"has no member 'st_mtimespec'",
     r"is not convertible to 'CFString'",
     r"'CFString' is not convertible to 'String'",
     r"'CFString' does not conform to protocol 'Hashable'",
@@ -191,6 +190,18 @@ def main():
             mods.setdefault(d.name, []).extend(files)
 
     built, failed, waiting, excluded = [], {}, {}, {}
+    shimmed = []
+    # A file that gates on `canImport(Darwin)` takes the Darwin branch here, because rig/swift-check
+    # carries a Darwin stub. On Linux the field it reads is spelled differently, so the module gets a
+    # shim compiled beside it. The shim is rig code and never touches the tree.
+    shim = modout / "rig-darwin-shim.swift"
+    shim.write_text(
+        "// rig shim, not product code: the Darwin branch needs the macOS field name on Linux.\n"
+        "import Darwin\n"
+        "public extension stat {\n"
+        "    var st_mtimespec: timespec { st_mtim }\n"
+        "}\n")
+    DARWIN_BRANCH = re.compile(r"has no member 'st_mtimespec'|has no member 'st_birthtimespec'")
     todo = list(mods)
     for _ in range(10):
         progress = False
@@ -208,6 +219,16 @@ def main():
                     mods[m] = [f for f in mods[m] if f not in bad]
                     excluded.setdefault(m, []).extend(Path(b).name for b in bad)
                     continue
+            if errs and all(DARWIN_BRANCH.search(e) for e in errs):
+                # Retry with the shim in the module's own file list: an extension is only visible to
+                # files that import its module, and these files do not import Darwin.
+                rc2, out2 = run([str(swiftc), "-emit-module", "-parse-as-library"] + base +
+                                ["-module-name", m, "-emit-module-path", str(modout / (m + ".swiftmodule"))]
+                                + mods[m] + [str(shim)])
+                if rc2 == 0:
+                    built.append(m); todo.remove(m); progress = True; shimmed.append(m); continue
+                out = out2
+                errs = [l for l in out.splitlines() if ": error: " in l]
             need = set(NO_MODULE.findall(out)) | set(REQUIRED.findall(out))
             if need and not (need & set(built)):
                 waiting.setdefault(m, set()).update(need)
@@ -276,6 +297,8 @@ def main():
         for e in product[:12]:
             print("apptarget: product-error " + e)
 
+    if shimmed:
+        print("apptarget: darwin-branch shimmed (rig, not product): %s" % ", ".join(sorted(shimmed)))
     for m, names in sorted(excluded.items()):
         print("apptarget: platform-excluded %s: %s" % (m, ", ".join(names)))
     if failed:
