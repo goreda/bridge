@@ -1,8 +1,0 @@
-row	mode	fs	zoom	overlay_x	overlay_y	overlay_w	overlay_h	window_origin_x	window_origin_y	window_w	window_h	what
-real-26	2D	0	1.0000	1.0	0.0	817.0	460.0	614.0	410.0	819.0	460.0	real: gor_diag.log line 26
-real-360	3D	0	1.0000	0.0	0.3	498.4	310.4	522.0	485.0	1003.0	310.0	real: gor_diag.log line 360
-real-387	3D	1	1.0000	0.0	323.1	1017.6	633.9	0.0	0.0	2048.0	1280.0	real: gor_diag.log line 387
-real-788	3D	0	1.0000	0.1	0.0	407.8	254.0	4.0	5.0	820.0	253.0	real: gor_diag.log line 788
-real-2227	2D	1	1.0000	0.0	0.0	2048.0	1280.0	0.0	0.0	2048.0	1280.0	real: gor_diag.log line 2227
-real-2231	2D	1	1.0000	0.0	64.0	2048.0	1152.0	0.0	0.0	2048.0	1280.0	real: gor_diag.log line 2231
-real-2438	3D	0	4.1148	0.0	-104.3	325.5	409.6	0.0	0.0	655.0	201.0	real: gor_diag.log line 2438
