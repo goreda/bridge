@@ -15330,3 +15330,7 @@ packets/dia-20261222-1256/review-the-malformed-fact-precheck/run.sh	bridge@fb309
 packets/dia-20261222-1400/review-the-malformed-guards-order/SPEC.md	bridge@57065e044762be901a84cc7555e7ea7e741dbbf2	review-the-malformed-guards-order	2026-12-22T13:58:00+03:00				
 packets/dia-20261222-1400/review-the-malformed-guards-order/files/check.py	bridge@57065e044762be901a84cc7555e7ea7e741dbbf2	review-the-malformed-guards-order	2026-12-22T13:58:00+03:00				
 packets/dia-20261222-1400/review-the-malformed-guards-order/run.sh	bridge@57065e044762be901a84cc7555e7ea7e741dbbf2	review-the-malformed-guards-order	2026-12-22T13:58:00+03:00				
+packets/dia-20261222-1400/review-the-chapter-publish-commit-proof/SPEC.md	bridge@90bbf03cd86e5ad304c38cad61f4dfd41d442e68	review-the-chapter-publish-commit-proof	2026-12-22T14:00:00+03:00				
+packets/dia-20261222-1400/review-the-chapter-publish-commit-proof/files/check.py	bridge@90bbf03cd86e5ad304c38cad61f4dfd41d442e68	review-the-chapter-publish-commit-proof	2026-12-22T14:00:00+03:00				
+packets/dia-20261222-1400/review-the-chapter-publish-commit-proof/run.sh	bridge@90bbf03cd86e5ad304c38cad61f4dfd41d442e68	review-the-chapter-publish-commit-proof	2026-12-22T14:00:00+03:00				
+packets/dia-20261222-1400/review-the-malformed-guards-order/MANIFEST.tsv	bridge@90bbf03cd86e5ad304c38cad61f4dfd41d442e68	review-the-malformed-guards-order	2026-12-22T14:00:00+03:00				
