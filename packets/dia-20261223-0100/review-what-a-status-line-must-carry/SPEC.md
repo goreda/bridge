@@ -8,16 +8,18 @@ Base: bridge 87b904e00
 Revision reviewed: the bridge's own tree at 87b904e00 - the three files this card ships are that tree's own bytes, and
 nothing else is needed to answer it.
 
-Not shipped: nothing is withheld. The packet carries the gate, the twelve lines and the earlier answer; no product source
-and no private path is involved.
+Not shipped: the 0030 answer itself. It is the lab's own return, held privately and never published - the card names it by
+file name and sha256 instead. Nothing else is withheld: the gate and the twelve lines are in the packet, and the claims are
+answerable from those two files alone.
 
 ## Surface
 
 - `files/gate.py` - 19507 B, sha256 `2cbe28fef419712bdbf4bfbb81e9fe980560e184d3c7de65ece7813a08386bf6` - the receipt gate as the bridge serves it at 87b904e00
 - `files/receipt-lines.tsv` - 12 lines, sha256 `e09d1c56bceffc4914d61a206b78d1fab757ffc4595533ef2db2de5a3ee91676` - the same twelve status cells the 0030 card carried,
   copied unedited from `docs/DISPATCH.tsv`, one per line, each with the card it belongs to
-- `files/answer-0030.txt` - 5547 B, sha256 `a6bd911336636e3b2c338f0e69e18e4620c36de3cf4391b0837b06b94723b4a2` - the lab's own answer to the 0030 card, shipped
-  unedited. Its finding is narrower than a verdict on the original lines: it says what these extracts cannot carry, not
+- the 0030 answer (`answers.txt` from the 0030 card) - 5547 B, sha256 `a6bd911336636e3b2c338f0e69e18e4620c36de3cf4391b0837b06b94723b4a2` - NOT shipped: it is the lab's return,
+  held privately. The card names it so a reader knows what the earlier finding was and can ask for it, and it is not needed
+  to answer this card. Its finding is narrower than a verdict on the original lines: it says what these extracts cannot carry, not
   that the work they describe did not happen. Read it that way.
 
 ## Question

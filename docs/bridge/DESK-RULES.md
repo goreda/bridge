@@ -2534,3 +2534,13 @@ The rule, so that a reset can never be the reason a row is missing:
   could not be resolved. A private-looking reference with no matching status reference, on a row whose packet does
   resolve, stays red - the first version of this checker accepted any private-looking string and stopped asking
   whether the packet was public at all, which is the same defect as a rule applied to work it was never about.
+
+## 185. A packet never carries a lab's return bytes (main, 2026-12-23 00:32)
+
+- A return is the lab's work and the lab's property. The bridge is public, so a packet may name a return - file name and
+  sha256 - and may not ship its bytes, whatever the return is and whoever asked for it. On 2026-12-23 the 0100 card was
+  placed with `files/answer-0030.txt` inside it; the file was removed in `8a8a3638` and the ledger recorded the removal.
+- The reference carries the digest so a reader can prove which return is meant and ask for it through the private route.
+  The bytes travel privately, like product source under rule 183, and for the same reason.
+- This holds for anything a lab sends us privately, not only for returns: a message, an archive, a log. The card cites it;
+  the packet does not carry it.
