@@ -1,0 +1,12 @@
+--- a/Sources/GorAVSubtitles/SubtitleTypography.swift	2026-12-22 07:12:01.137175172 +0300
++++ b/Sources/GorAVSubtitles/SubtitleTypography.swift	2026-12-22 07:12:01.140091013 +0300
+@@ -36,7 +36,8 @@
+     /// current value (same rule as embedded delay state).
+     public static func adjustedScaleOutcome(current: Double, delta: Double, reset: Bool) -> ScaleOutcome {
+         guard current.isFinite, delta.isFinite else { return .refused(.nonFiniteInput) }
+-        let target = reset ? defaultScale : current + delta
++        let raw = reset ? defaultScale : current + delta
++        let target = min(max(raw, minScale), maxScale)
+         guard target.isFinite else { return .refused(.nonFiniteTarget) }
+         guard target >= minScale else { return .refused(.belowMinimum(target)) }
+         guard target <= maxScale else { return .refused(.aboveMaximum(target)) }

@@ -1,0 +1,6 @@
+source	shipped_file	lines	bytes	sha256	what
+gorav 3d3be705 Sources/GorAVSubtitles/EmbeddedCuePacket.swift (base bytes travel by private channel, not in the packet)	files/card.patch	93	5245	ad138ba5448951cb1a9368f0b40ae343e7d39db9eb89acf430ece096f225e017	the card patch
+desk witness over the real case	files/witness/main.swift	52	2384	5a44ed5f410deb4de362e08d2340710d8006ec5306d1b9a8e8bf1fcc93b96416	the witness, built by the lab
+desk arm over the post-image	files/arm1.patch	20	1048	ff4025c9d9498bda344205ff05c0de336530a0a60d22eb130bdc12f89aeb8a57	arm1
+desk arm over the post-image	files/arm2.patch	11	442	07d37b7dcb2a7be615b151568423cee67b93046e16a36226e39b49c7f98f6176	arm2
+desk arm over the post-image	files/arm3.patch	11	979	bed79bcad76633a89892f37c28d66b464874e38b15f5d7f3b62b2f364273c978	arm3

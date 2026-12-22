@@ -1,0 +1,93 @@
+--- a/Sources/GorAVSubtitles/EmbeddedCuePacket.swift	2026-12-22 07:12:01.131618480 +0300
++++ b/Sources/GorAVSubtitles/EmbeddedCuePacket.swift	2026-12-22 07:12:01.131655190 +0300
+@@ -51,6 +51,8 @@
+         case emptyPayload
+         case notUTF8
+         case parserRefused
++        /// The ASS path refused, naming the guard that refused it.
++        case assRefused(AssPacketRefusal)
+     }
+ 
+     /// The same decode, with the refusal named. `cues` is this function's empty answer.
+@@ -60,7 +62,16 @@
+         guard duration > 0 else { return .failure(.nonPositiveDuration) }
+         guard !payload.isEmpty else { return .failure(.emptyPayload) }
+         guard let text = String(data: payload, encoding: .utf8) else { return .failure(.notUTF8) }
+-        guard let parsed = parse(text) else { return .failure(.parserRefused) }
++        let parsed: [SubtitleCue]
++        if codec == .ass {
++            switch parseASSOutcome(text) {
++            case .success(let cues): parsed = cues
++            case .failure(let refusal): return .failure(.assRefused(refusal))
++            }
++        } else {
++            guard let cues = parse(text) else { return .failure(.parserRefused) }
++            parsed = cues
++        }
+         let events: [CueOutputEvent] = parsed.map { cue in
+             let out = SubtitleCue(index: cue.index, startSeconds: pts, endSeconds: pts + duration,
+                                   lines: cue.lines, styleName: cue.styleName)
+@@ -93,7 +104,24 @@
+         return lines.isEmpty ? nil : lines.joined(separator: "\n")
+     }
+ 
+-    private func parseASS(_ payload: String) -> [SubtitleCue]? {
++    /// Why an ASS packet produced no cue. The ASS path answers one `nil` for six
++    /// different facts, so a caller reading `.parserRefused` cannot tell a header
++    /// without a usable Format line from a payload with a stray newline.
++    public enum AssPacketRefusal: Error, Equatable, Sendable {
++        /// The header carried no Format line and one could not be supplied.
++        case headerFormatUnavailable
++        /// The Format line's last field is not `text`, or it names `text` twice.
++        case textFieldNotLastOrRepeated
++        /// The payload held more than one event; a packet is one event.
++        case moreThanOneEvent
++        /// The payload split into a different number of fields than the ASS shape; carries what it saw.
++        case fieldCountMismatch(Int)
++        /// The synthetic one-cue document did not re-parse as exactly one cue.
++        case reparseNotOneCue
++    }
++
++    /// The ASS packet decode, with the refusal named. `parseASS` is this function's nil answer.
++    private func parseASSOutcome(_ payload: String) -> Result<[SubtitleCue], AssPacketRefusal> {
+         var headerText = Self.headerText(header)
+         guard let fields = Self.eventsFormatFields(headerText) ?? {
+             if Self.hasEventsSection(headerText) {
+@@ -102,13 +130,12 @@
+                 headerText += "\n[Events]\n\(Self.defaultEventsFormat)\n"
+             }
+             return Self.eventsFormatFields(headerText)
+-        }() else { return nil }
+-        // ASSParser splits a Dialogue row with maxSplits = fields - 1, so only a LAST Text field can hold commas, and it reads only the first Text field, so Text must appear exactly once.
+-        guard fields.last == "text", fields.filter({ $0 == "text" }).count == 1 else { return nil }
++        }() else { return .failure(.headerFormatUnavailable) }
++        guard fields.last == "text", fields.filter({ $0 == "text" }).count == 1 else { return .failure(.textFieldNotLastOrRepeated) }
+         let line = payload.replacingOccurrences(of: "\r\n", with: "\n").replacingOccurrences(of: "\r", with: "\n")
+-        guard !line.contains("\n") else { return nil } // one event per packet
++        guard !line.contains("\n") else { return .failure(.moreThanOneEvent) }
+         let parts = line.split(separator: ",", maxSplits: Self.matroskaASSFields.count - 1, omittingEmptySubsequences: false).map(String.init)
+-        guard parts.count == Self.matroskaASSFields.count else { return nil }
++        guard parts.count == Self.matroskaASSFields.count else { return .failure(.fieldCountMismatch(parts.count)) }
+         var byName: [String: String] = [:]
+         for (k, v) in zip(Self.matroskaASSFields, parts) { byName[k] = v }
+         let values = fields.map { f -> String in
+@@ -119,10 +146,16 @@
+             }
+         }
+         let row = "Dialogue: " + values.joined(separator: ",") + "\n"
+-        // The row goes at the end of the last [Events] section (ASSParser reads a row in whatever section it sits in).
+         let doc = Self.insertAtEndOfEvents(headerText, row) ?? headerText + row
+-        guard let d = try? ASSParser.parse(doc), d.cues.count == 1 else { return nil }
+-        return d.cues
++        guard let d = try? ASSParser.parse(doc), d.cues.count == 1 else { return .failure(.reparseNotOneCue) }
++        return .success(d.cues)
++    }
++
++    private func parseASS(_ payload: String) -> [SubtitleCue]? {
++        switch parseASSOutcome(payload) {
++        case .success(let cues): return cues
++        case .failure: return nil
++        }
+     }
+ 
+     private static func headerText(_ data: Data?) -> String {
