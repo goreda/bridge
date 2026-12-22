@@ -12,3 +12,13 @@ not re-pointed per rig commit, only when the rig makes a new release and the des
 
 When the rig ships again, the new commit goes in this table and the rows move once, to the new point. A commit inside a
 release is not a pin: the unit of verification is the release, because one release is one meaningful state of the checker.
+
+## Open item, queued 2026-12-22 22:07: one stub set instead of two
+
+The rig now carries two stub sets: `rig/swift-check/stubs` (the default) and `rig/swift-check/stubs-e` (the set that
+makes one app-target file measure clean with no baseline). One set is the right end state, and getting there is a
+measurement, not a merge: merge the two, then prove nothing lost per module, with the declaration counts before and
+after - because set e is not a superset, and three modules carry fewer declarations than the default set today
+(Vision, ScreenCaptureKit, CoreGraphics; the full table is `rig/swift-check/stubs-e/SET-E-DELTA.txt`). Until that
+measurement exists, both sets stay, every run names the one it measured in its provenance line, and the delta table is
+the record that stops someone simplifying the two into one by hand.
