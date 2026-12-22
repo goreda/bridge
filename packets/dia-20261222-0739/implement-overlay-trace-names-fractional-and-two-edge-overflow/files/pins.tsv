@@ -1,0 +1,6 @@
+source	shipped_file	lines	bytes	sha256	what
+gor 1fc31c611e, the rig release point this card is cut against (the desk reference scenario and the three arms travel in one separate bundle on the private channel, not in this packet)	files/fixture/rects.tsv	8	788	0a38acbce022021d738218b882e31a7f59903d064d07301cc106a97dfc070cf6	the seven synthetic rects rows, fractional values and two two-edge rows
+desk, the seven lines a correct scenario prints	files/fixture/expected.txt	7	267	0f5d1c42175d94f3a972ad9ff30b3b0abeb398b5443daaa7982ed4840cd05aff	the expected answer over the rects
+desk, the three negative arms as line sets	files/fixture/expected-arm1.txt	7	267	23b1bddad708ed9d059b7bc18b0033696da2c59e016f354a5ef678a1c6662bda	arm1: the edge is named wrong
+desk, the three negative arms as line sets	files/fixture/expected-arm2.txt	7	276	ebb0a29e2465bd90b9842860b7ad466eee1bef8a04b93a3f90c6c52f752fdaa0	arm2: a touching boundary counts as outside
+desk, the three negative arms as line sets	files/fixture/expected-arm3.txt	7	247	28aac5442be41e23fe1485e56db3c7ea3b440c8c134a905715f97ec2f1aeee1e	arm3: only the first edge is named
