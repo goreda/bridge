@@ -338,3 +338,4 @@ review-the-token-ledger-refusal-chain	1ns	packets/dia-20261222-1207/review-the-t
 review-the-token-ledger-reached-state	1ns	packets/dia-20261222-1214/review-the-token-ledger-reached-state	2026-12-22T12:14:00+0300	9d8e60a6537a6e42af461a99bafbcb76e8a41f23e99d24dd4a9486f0cbfe553f		
 review-the-token-ledger-each-field-once	1ns	packets/dia-20261222-1219/review-the-token-ledger-each-field-once	2026-12-22T12:19:00+0300	6140cb98fbe027294215eb15eafc62880b3f6245d70046d8439fe0a03cdc2478		
 review-the-token-ledger-the-headers-scope	1ns	packets/dia-20261222-1224/review-the-token-ledger-the-headers-scope	2026-12-22T12:24:00+0300	7835c773619107e7d55d6ba8d05b4c3932503a2d9774f7509f4682354b867ade		
+implement-the-admission-table-refuses-malformed-facts	in2	packets/dia-20261222-1236/implement-the-admission-table-refuses-malformed-facts	2026-12-22T12:36:00+0300	9def432a379ac9676719ca19c1be22226894b96ed1d1b370bc6e735b3495c891		
