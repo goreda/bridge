@@ -1,0 +1,5 @@
+arm	expected_check
+arm1	keeps-every-case-appears-once
+arm2	keeps-the-sequence-consumption-is-real
+arm3	keeps-a-refusal-carries-no-identity-and-no-consumption
+arm4	keeps-the-guard-order-was-run

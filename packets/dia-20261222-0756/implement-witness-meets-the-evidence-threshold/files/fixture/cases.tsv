@@ -1,0 +1,7 @@
+case	violates	what
+c1-utf8	utf8	a payload that breaks utf8
+c2-header	header	a payload that breaks header
+c3-text-and-field-count	text,field-count	a payload that breaks text and field-count
+c4-two-events-and-field-count	two-events,field-count	a payload that breaks two-events and field-count
+c5-clean	none	a payload that breaks none
+c6-field-count	field-count	a payload that breaks field-count

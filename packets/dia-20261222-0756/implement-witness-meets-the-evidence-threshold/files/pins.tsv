@@ -1,0 +1,6 @@
+source	shipped_file	lines	bytes	sha256	what
+desk, the six synthetic cases the threshold is stated over (no product file, no product base)	files/fixture/cases.tsv	7	393	cde26962196f1f25df109028850b2bbd0b42eab10c2979b3f6979f26c73b4a9a	the cases and the rules each payload breaks
+desk, the correct transcript	files/fixture/witness-correct.txt	11	1384	e40c8b554bc5eca718e122fa2736166303804488c8ce132b3f1aae30b70eafd2	a transcript that meets the threshold
+desk, the guard-order model the acceptance runs	files/model/guards.py	26	717	07b72592167cb120b550e9d245ddabcc90644cd934df819275026114f6c8c2a6	prints the guard that answers a payload that breaks several rules
+desk, the four negative transcripts	files/fixture/witness-arm1.txt	10	1220	fd24d27561b2cc0b98ae76b3c6b160b9aa1eb94a9a9f28ff02fd703284b1390e	arm1: a case is dropped
+desk, the four negative transcripts	files/fixture/witness-arm4.txt	11	1374	cd3b82a3944ad4e026aa4013e54236adde1bdea85045827e1ca0c3adc64bf1d3	arm4: a two-rule payload names the other guard
