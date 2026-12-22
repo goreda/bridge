@@ -15628,13 +15628,13 @@ packets/dia-20261223-0030/review-the-receipt-line-resolves/files/gate.py	bridge@
 packets/dia-20261223-0030/review-the-receipt-line-resolves/files/pins.tsv	bridge@a48edbd2d75d238a68752bb68cdbf430e433ecd8	review-the-receipt-line-resolves	2026-12-23T00:21:16+03:00				
 packets/dia-20261223-0030/review-the-receipt-line-resolves/files/receipt-lines.tsv	bridge@a48edbd2d75d238a68752bb68cdbf430e433ecd8	review-the-receipt-line-resolves	2026-12-23T00:21:16+03:00				
 packets/dia-20261223-0030/review-the-receipt-line-resolves/run.sh	bridge@a48edbd2d75d238a68752bb68cdbf430e433ecd8	review-the-receipt-line-resolves	2026-12-23T00:21:16+03:00				
-packets/dia-20261223-0100/review-what-a-status-line-must-carry/MANIFEST.tsv	bridge@6c1a95feac5a1483ba81ebbdf140edbfac7fb2c4	review-what-a-status-line-must-carry	2026-12-23T00:30:01+03:00				2026-12-23T00:42:46+03:00
+packets/dia-20261223-0100/review-what-a-status-line-must-carry/MANIFEST.tsv	bridge@c7a31cf2c6de2df97e802cbf055bbc7467c0e241	review-what-a-status-line-must-carry	2026-12-23T00:30:01+03:00				2026-12-23T00:50:44+03:00
 packets/dia-20261223-0100/review-what-a-status-line-must-carry/SPEC.md	bridge@6c1a95feac5a1483ba81ebbdf140edbfac7fb2c4	review-what-a-status-line-must-carry	2026-12-23T00:30:01+03:00				2026-12-23T00:42:46+03:00
 packets/dia-20261223-0100/review-what-a-status-line-must-carry/files/answer-0030.txt	bridge@1a0bdfebf0f388568ee89ccd5d31d9874be07801	review-what-a-status-line-must-carry	2026-12-23T00:30:01+03:00		2026-12-23T00:33:00+03:00		
 packets/dia-20261223-0100/review-what-a-status-line-must-carry/files/check.py	bridge@1a0bdfebf0f388568ee89ccd5d31d9874be07801	review-what-a-status-line-must-carry	2026-12-23T00:30:01+03:00				
 packets/dia-20261223-0100/review-what-a-status-line-must-carry/files/claim-fields.txt	bridge@1a0bdfebf0f388568ee89ccd5d31d9874be07801	review-what-a-status-line-must-carry	2026-12-23T00:30:01+03:00				
 packets/dia-20261223-0100/review-what-a-status-line-must-carry/files/claims.tsv	bridge@1a0bdfebf0f388568ee89ccd5d31d9874be07801	review-what-a-status-line-must-carry	2026-12-23T00:30:01+03:00				
 packets/dia-20261223-0100/review-what-a-status-line-must-carry/files/gate.py	bridge@1a0bdfebf0f388568ee89ccd5d31d9874be07801	review-what-a-status-line-must-carry	2026-12-23T00:30:01+03:00				
-packets/dia-20261223-0100/review-what-a-status-line-must-carry/files/pins.tsv	bridge@6c1a95feac5a1483ba81ebbdf140edbfac7fb2c4	review-what-a-status-line-must-carry	2026-12-23T00:30:01+03:00				2026-12-23T00:42:46+03:00
+packets/dia-20261223-0100/review-what-a-status-line-must-carry/files/pins.tsv	bridge@c7a31cf2c6de2df97e802cbf055bbc7467c0e241	review-what-a-status-line-must-carry	2026-12-23T00:30:01+03:00				2026-12-23T00:50:44+03:00
 packets/dia-20261223-0100/review-what-a-status-line-must-carry/files/receipt-lines.tsv	bridge@1a0bdfebf0f388568ee89ccd5d31d9874be07801	review-what-a-status-line-must-carry	2026-12-23T00:30:01+03:00				
 packets/dia-20261223-0100/review-what-a-status-line-must-carry/run.sh	bridge@1a0bdfebf0f388568ee89ccd5d31d9874be07801	review-what-a-status-line-must-carry	2026-12-23T00:30:01+03:00				
