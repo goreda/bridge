@@ -114,6 +114,15 @@ def main():
     cache = work / "module-cache"
     for d in (stubmod, modout, stubout, cache):
         d.mkdir(parents=True, exist_ok=True)
+    # stubout holds the empty modules of a module that never built. Those are per-run: a module that
+    # was stubbed last time must be attempted for real now, otherwise its empty stub sits on the import
+    # path and every importer fails with "cannot find type ... in scope" - a defect this lane reported
+    # as product code on 2026-12-22 before the cause was found.
+    for stale in list(stubout.glob("empty-*.swift")) + list(stubout.glob("*.swiftmodule")):
+        try:
+            stale.unlink()
+        except OSError:
+            pass
     if not (stubmod / "AppKit.swiftmodule").is_file():
         # The stub set is built here when it is missing, so one command is enough on a cold machine:
         # each stubs/<Module>/<Module>.swift is compiled to a .swiftmodule, retried in rounds because a
