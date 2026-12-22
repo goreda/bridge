@@ -344,7 +344,7 @@ def main():
             print("perfile: RED %s errors=%d first=%s" % (
                 f, len(real), real[0].split(": error: ", 1)[-1][:120]))
             if args.names:
-                for e in real[:5]:
+                for e in real[:40]:
                     print("perfile:   " + e)
         elif objc:
             pass

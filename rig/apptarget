@@ -18,6 +18,7 @@ with files=0/97 is a rig failure and prints that way. Nothing here is a Mac buil
 against stub surfaces.
 """
 import argparse
+import hashlib
 import os
 import re
 import subprocess
@@ -82,7 +83,6 @@ def main():
     tree = Path(args.tree).resolve()
     # A tarball is accepted so a delivery tree can be dropped in and measured without unpacking by hand.
     if tree.is_file():
-        import hashlib
         digest = hashlib.sha256(tree.name.encode() + str(tree.stat().st_size).encode()).hexdigest()[:12]
         unpacked = Path(args.work).resolve() / ("tree-" + digest)
         if not unpacked.is_dir():
@@ -115,8 +115,35 @@ def main():
     for d in (stubmod, modout, stubout, cache):
         d.mkdir(parents=True, exist_ok=True)
     if not (stubmod / "AppKit.swiftmodule").is_file():
-        print("apptarget: stub modules absent; run rig/swiftcheck on any file once to build them", file=sys.stderr)
-        return 2
+        # The stub set is built here when it is missing, so one command is enough on a cold machine:
+        # each stubs/<Module>/<Module>.swift is compiled to a .swiftmodule, retried in rounds because a
+        # framework stub may import another one.
+        stub_files = sorted(Path(args.stubs).glob("*/*.swift"))
+        pending = [(f.stem, [str(f)]) for f in stub_files if f.stem == f.parent.name]
+        built_stubs, failed_stubs = [], []
+        for _ in range(8):
+            if not pending:
+                break
+            progress = False
+            rest = []
+            for name, files in pending:
+                rc_s, out_s = run([str(swiftc), "-emit-module", "-parse-as-library",
+                                   "-module-name", name,
+                                   "-emit-module-path", str(stubmod / (name + ".swiftmodule")),
+                                   "-I", str(stubmod), "-module-cache-path", str(cache)] + files)
+                if rc_s == 0:
+                    built_stubs.append(name); progress = True
+                else:
+                    rest.append((name, files))
+            pending = rest
+            if not progress:
+                break
+        failed_stubs = [n for n, _ in pending]
+        if not (stubmod / "AppKit.swiftmodule").is_file():
+            print("apptarget: stub set failed to build: %s" % ", ".join(failed_stubs[:8]), file=sys.stderr)
+            return 2
+        print("apptarget: stub set built %d module(s)%s" % (
+            len(built_stubs), (", failed: " + ", ".join(failed_stubs)) if failed_stubs else ""), file=sys.stderr)
 
     # Vendored ffmpeg: a tarball is extracted once, because CFFmpeg's shim includes avformat.h from it.
     ffinc = None
@@ -207,6 +234,25 @@ def main():
         if files and "-" not in d.name:
             mods.setdefault(d.name, []).extend(files)
 
+    def module_stamp(files, stub_stamp):
+        h = hashlib.sha1()
+        h.update(stub_stamp.encode())
+        h.update(str(swiftc).encode())
+        for f in files:
+            st = Path(f).stat()
+            h.update(("%s\x00%d\x00%d\x00" % (Path(f).resolve(), st.st_size, int(st.st_mtime))).encode())
+        return h.hexdigest()
+
+    def tree_stub_stamp():
+        h = hashlib.sha1()
+        for f in sorted(Path(args.stubs).rglob("*")) if Path(args.stubs).is_dir() else []:
+            if f.is_file():
+                st = f.stat()
+                h.update(("%s\x00%d\x00%d\x00" % (f.relative_to(args.stubs), st.st_size, int(st.st_mtime))).encode())
+        return h.hexdigest()
+
+    stub_stamp = tree_stub_stamp()
+
     built, failed, waiting, excluded = [], {}, {}, {}
     shimmed = []
     cycle_broken = []
@@ -229,13 +275,20 @@ def main():
             # the tree decide the result, not the clock, and a second run over the same tree should not
             # pay for the first one again.
             built_path = modout / (m + ".swiftmodule")
-            if built_path.is_file() and mods[m]:
-                newest = max(Path(f).stat().st_mtime for f in mods[m])
-                if built_path.stat().st_mtime > newest:
+            stamp_path = modout / (m + ".stamp")
+            if built_path.is_file() and mods[m] and stamp_path.is_file():
+                # Reuse only when the module was built from THIS source set and THIS stub set. An
+                # mtime comparison alone is not enough: copying a tree preserves source mtimes, so a
+                # module built from another checkout looks newer than every source and gets reused -
+                # measured 2026-12-22, a stale GorAVPlaybackCore made PPController.swift report
+                # "cannot find 'MediaTitleRead' in scope" for a type its own package declares.
+                want = module_stamp(mods[m], stub_stamp)
+                if stamp_path.read_text() == want:
                     built.append(m); todo.remove(m); progress = True; continue
             rc, out = run([str(swiftc), "-emit-module", "-parse-as-library"] + base +
                           ["-module-name", m, "-emit-module-path", str(modout / (m + ".swiftmodule"))] + mods[m])
             if rc == 0:
+                stamp_path.write_text(module_stamp(mods[m], stub_stamp))
                 built.append(m); todo.remove(m); progress = True; continue
             errs = [l for l in out.splitlines() if ": error: " in l]
             if errs and all(any(p.search(e) for p in PLATFORM) for e in errs):
@@ -289,6 +342,7 @@ def main():
                         progress = True
                         continue
             if need and not (need & set(built)):
+                (work / ("module-%s.wait.log" % m)).write_text(out)
                 waiting.setdefault(m, set()).update(need)
                 continue
             (work / ("module-%s.log" % m)).write_text(out)

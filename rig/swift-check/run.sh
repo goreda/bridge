@@ -67,8 +67,15 @@ if [ "$MODE" = typecheck ]; then
     BUILD="$HERE/../.swiftcheck"
     if [ ! -d "$BUILD/appmod" ] || [ ! -d "$BUILD/stubmod" ]; then
       echo "swift-check: no module set yet - running the module pass once (stub set + the tree's modules)" >&2
-      python3 "$HERE/../apptarget" --tree "$ROOT" --module-pass --stub-missing >&2 ||
-        { echo "swift-check: module pass failed" >&2; exit 2; }
+      MP="$(python3 "$HERE/../apptarget" --tree "$ROOT" --module-pass --stub-missing \
+              ${SWIFT_CHECK_FFMPEG:+--ffmpeg "$SWIFT_CHECK_FFMPEG"} 2>&1)" ||
+        { printf '%s\n' "$MP" >&2; echo "swift-check: module pass failed" >&2; exit 2; }
+      printf '%s\n' "$MP" >&2
+      # A module the pass had to stub is a hole in the surface: every name it would have exported reads
+      # as "cannot find ... in scope" and the lane would call product code a defect. Refuse to measure.
+      case "$MP" in
+        *stubbed=*) echo "swift-check: refusing to measure - the module pass left modules stubbed: $(printf '%s\n' "$MP" | sed -n 's/.*stubbed=\([^ ]*\).*/\1/p' | head -1)" >&2; exit 2;;
+      esac
     fi
     PF=()
     for a in "${EXTRA[@]-}"; do [ "$a" = "--per-file" ] || PF+=("$a"); done
