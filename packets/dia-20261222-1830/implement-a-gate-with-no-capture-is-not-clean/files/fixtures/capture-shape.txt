@@ -1,0 +1,8 @@
+CHECK name=no-capture-when-the-file-is-absent result=PASS
+CHECK name=no-capture-when-the-path-is-a-directory result=PASS
+CHECK name=an-empty-capture-is-clean result=PASS
+CHECK name=a-diagnostic-is-reported-at-its-line result=PASS
+CHECK name=an-unclassified-error-is-not-clean result=PASS
+CHECK name=no-compiler-is-not-clean result=PASS
+EVIDENCE n=6
+CLAIM existing-api=unchanged additions=GATE-no-capture,GATE-no-compiler

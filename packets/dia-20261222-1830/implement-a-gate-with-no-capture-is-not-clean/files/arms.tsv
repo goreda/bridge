@@ -1,0 +1,5 @@
+arm	expected_check
+arm1	no-capture-when-the-path-is-a-directory
+arm2	an-empty-capture-is-clean
+arm3	no-compiler-is-not-clean
+arm4	a-diagnostic-is-reported-at-its-line
