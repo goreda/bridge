@@ -2544,3 +2544,21 @@ The rule, so that a reset can never be the reason a row is missing:
   The bytes travel privately, like product source under rule 183, and for the same reason.
 - This holds for anything a lab sends us privately, not only for returns: a message, an archive, a log. The card cites it;
   the packet does not carry it.
+
+## 186. A copied cell is the cell, whole (main, 2026-12-23 00:47)
+
+A card that quotes a ledger row is making a claim about that row's text, so the copy has to be the row's own bytes.
+
+- On 2026-12-23 the 0030 card copied twelve `DISPATCH` status cells into `files/receipt-lines.tsv` and cut every
+  receipt cell at about 300 characters. The four source rows carry full manifest digests - `90814906`, `1a645c74`,
+  `5d909290`, `e3084e03` - and none of them survived into the copy: the reader of the card had the claim without the
+  image it belongs to. The 0100 card copied the same twelve cells the same way.
+- Nothing was red when it happened, because no gate read a copy. The gate that reads receipts read the rows on the
+  surfaces, where the digests are, and the card carried a file no gate opened. A copy is evidence only when a gate
+  reads the copy.
+- `tools/copy-cells.py` emits a cell verbatim, refuses a card the surface does not hold, and refuses a card with two
+  rows unless the caller picks the line. `tools/check-cell-copies.py` reads every `files/*-lines.tsv` in the packets a
+  cut writes and refuses a cell that does not equal a source cell exactly - a cell that is a prefix of the source, or
+  that ends in an ellipsis the source does not have, is a cut copy. It runs in `docs/bridge/precut.sh`.
+- The two landed packets that carry cut cells (0030, 0100) are a finding, not a licence: repairing either one is a
+  re-cut that changes the packet's MANIFEST digest and the receipt rows that name it.

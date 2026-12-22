@@ -91,5 +91,19 @@ check("a claim whose origin row is not in the baseline is refused",
 check("another surface gets no grandfather", not G.same_claim_with_appended_columns('RETURNS-1NS.md', appended, base))
 G._ORIGIN = None
 
+G._CLOSED[0] = 0
+head = __import__('subprocess').run(['git', 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
+closed = ('returned 2026-12-23: no measured-image manifest digest exists in this repository: the packet commit '
+          '0123456789abcdef0123456789abcdef01234567 is not in this tree (`git cat-file -e` exits 128), so the image '
+          'cannot be named and the original evidence is not here.')
+check("a closed row whose commit is not here passes", G.unrepairable_close(closed) == [])
+resolved = closed.replace('0123456789abcdef0123456789abcdef01234567', head)
+ok = G.unrepairable_close(resolved)
+check("a closed row whose commit IS here is refused", bool(ok), ok)
+check("a row with no close marker is not read as one", G.unrepairable_close('returned - nothing here') is None)
+row = '\t'.join(['a-card', '1ns', '2026-12-23T00:00:00+0300', '0123456789abcdef0123456789abcdef01234567', '', closed, '-'])
+problems, _ = G.check_line('docs/DISPATCH.tsv', row)
+check("the closed row is counted, not failed", problems == [] and G._CLOSED[0] == 1, (problems, G._CLOSED[0]))
+
 print("RECEIPT_MANIFEST_TEST %s fails=%d" % ("OK" if fails == 0 else "RED", fails))
 sys.exit(1 if fails else 0)

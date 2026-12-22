@@ -85,6 +85,16 @@ if [ -n "$CLAIM_DIRS" ]; then
 else
   echo "CLAIM_FIELDS_NO_CUT_PENDING no pending packet, so no claim to read"
 fi
+echo "== a copied cell is the cell, whole (rule 186)"
+# 2026-12-23: the 0030 and 0100 cards copied twelve ledger cells each and cut every receipt cell at about 300
+# characters, so the manifest digests their source rows carry were gone from the copy - and the copy is what the
+# reader measures the card against. Nothing was red, because no gate read the copy. This reads the packets this cut
+# writes; the two landed packets that carry cut cells are a finding, not a reason to stop every later cut.
+if [ -n "$PKT_DIRS" ]; then
+  python3 tools/check-cell-copies.py $PKT_DIRS || fail=1
+else
+  echo "CELL_COPY_NO_CUT_PENDING no pending packet, so no cell to read"
+fi
 echo "== a receipt names the image it measured (acceptance side, 2026-12-21 14:23)"
 # A receipt belongs to a byte image, not to a card name. 1355 interval-walk was re-cut inside the hour after its
 # acceptance, and that acceptance only holds against the new bytes; unreadable-status was re-cut too but its bytes

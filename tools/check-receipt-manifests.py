@@ -171,6 +171,30 @@ def digest_roles(line):
     return out
 
 
+UNREPAIRABLE = re.compile(r'no measured-image manifest digest exists in this repository: the packet commit '
+                        r'([0-9a-f]{7,40})', re.I)
+_CLOSED = [0]
+
+
+def unrepairable_close(line):
+    """Rule 186: a receipt that cannot be repaired says so, and the gate holds it to its proof.
+
+    Eight rows on 2026-12-23 record cards whose packet commit is not in this repository at all (the cards belong to
+    the gorav and kni lanes), so there is no MANIFEST to name and no image to measure. That is a different statement
+    from "the digest is missing", and a gate that cannot read it leaves a closed row red forever, which is how a red
+    stops meaning anything. The escape is checked, not declared: the commit the row names must not resolve here. If it
+    ever does, the row has an image to name and this says so.
+    """
+    m = UNREPAIRABLE.search(line)
+    if not m:
+        return None
+    sha = m.group(1)
+    if git('cat-file', '-e', sha + '^{commit}') is not None:
+        return ('says no image exists, but commit %s is in this repository - name the MANIFEST digest it carries'
+                % sha[:9])
+    return []
+
+
 PRIVATE_REF = re.compile(r'return-evidence=ledger-([a-z0-9-]+)#(\d+)')
 PRIVATE_SRC = re.compile(r'^private ledger ([a-z0-9-]+)#(\d+)$')
 
@@ -208,6 +232,11 @@ def private_evidence(line):
 def check_line(path, line):
     """([problems], packet_resolved)."""
     packets = packets_for_row(path, line)
+    closed = unrepairable_close(line)
+    if closed is not None:
+        if not closed:
+            _CLOSED[0] += 1
+        return closed, bool(packets)
     if packets and PRIVATE_REF.search(line):
         problem = private_evidence(line)
         return ([problem] if problem else []), True
@@ -426,11 +455,13 @@ def main(argv):
             for pr in problems:
                 print('RECEIPT_MANIFEST_FAIL %s:%d %s: %s' % (f, n, card_of(f, t), pr))
     if fail:
-        print('RECEIPT_MANIFEST_RED mode=%s receipts=%d fail=%d packets_resolved=%d baselined=%d'
-              % (mode, len(receipts), fail, resolved, baselined))
+        print('RECEIPT_MANIFEST_RED mode=%s receipts=%d fail=%d packets_resolved=%d baselined=%d '
+              'closed_unrepairable=%d'
+              % (mode, len(receipts), fail, resolved, baselined, _CLOSED[0]))
         return 1
-    print('RECEIPT_MANIFEST_OK mode=%s receipts=%d fail=0 packets_resolved=%d baselined=%d'
-          % (mode, len(receipts), resolved, baselined))
+    print('RECEIPT_MANIFEST_OK mode=%s receipts=%d fail=0 packets_resolved=%d baselined=%d '
+          'closed_unrepairable=%d'
+          % (mode, len(receipts), resolved, baselined, _CLOSED[0]))
     return 0
 
 
