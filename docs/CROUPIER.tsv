@@ -15315,3 +15315,15 @@ packets/dia-20261222-1236/implement-the-admission-table-refuses-malformed-facts/
 packets/dia-20261222-1236/implement-the-admission-table-refuses-malformed-facts/files/receipt.txt	bridge@ad4ed8601b7462a6ff8e3b0ec057ebf5eb2a6963	implement-the-admission-table-refuses-malformed-facts	2026-12-22T12:38:00+03:00				
 packets/dia-20261222-1236/implement-the-admission-table-refuses-malformed-facts/files/table.tsv	bridge@ad4ed8601b7462a6ff8e3b0ec057ebf5eb2a6963	implement-the-admission-table-refuses-malformed-facts	2026-12-22T12:38:00+03:00				
 packets/dia-20261222-1236/implement-the-admission-table-refuses-malformed-facts/run.sh	bridge@ad4ed8601b7462a6ff8e3b0ec057ebf5eb2a6963	implement-the-admission-table-refuses-malformed-facts	2026-12-22T12:38:00+03:00				
+packets/dia-20261222-1256/review-the-malformed-fact-precheck/MANIFEST.tsv	bridge@fb309fa1dcc381e5a519c592083856ac997b443a	review-the-malformed-fact-precheck	2026-12-22T12:58:00+03:00				
+packets/dia-20261222-1256/review-the-malformed-fact-precheck/README.md	bridge@fb309fa1dcc381e5a519c592083856ac997b443a	review-the-malformed-fact-precheck	2026-12-22T12:58:00+03:00				
+packets/dia-20261222-1256/review-the-malformed-fact-precheck/SPEC.md	bridge@fb309fa1dcc381e5a519c592083856ac997b443a	review-the-malformed-fact-precheck	2026-12-22T12:58:00+03:00				
+packets/dia-20261222-1256/review-the-malformed-fact-precheck/files/arms.tsv	bridge@fb309fa1dcc381e5a519c592083856ac997b443a	review-the-malformed-fact-precheck	2026-12-22T12:58:00+03:00				
+packets/dia-20261222-1256/review-the-malformed-fact-precheck/files/check.py	bridge@fb309fa1dcc381e5a519c592083856ac997b443a	review-the-malformed-fact-precheck	2026-12-22T12:58:00+03:00				
+packets/dia-20261222-1256/review-the-malformed-fact-precheck/files/claim-fields.txt	bridge@fb309fa1dcc381e5a519c592083856ac997b443a	review-the-malformed-fact-precheck	2026-12-22T12:58:00+03:00				
+packets/dia-20261222-1256/review-the-malformed-fact-precheck/files/fixtures/verdict-shape.txt	bridge@fb309fa1dcc381e5a519c592083856ac997b443a	review-the-malformed-fact-precheck	2026-12-22T12:58:00+03:00				
+packets/dia-20261222-1256/review-the-malformed-fact-precheck/files/mutate.py	bridge@fb309fa1dcc381e5a519c592083856ac997b443a	review-the-malformed-fact-precheck	2026-12-22T12:58:00+03:00				
+packets/dia-20261222-1256/review-the-malformed-fact-precheck/files/pins.tsv	bridge@fb309fa1dcc381e5a519c592083856ac997b443a	review-the-malformed-fact-precheck	2026-12-22T12:58:00+03:00				
+packets/dia-20261222-1256/review-the-malformed-fact-precheck/files/receipt.txt	bridge@fb309fa1dcc381e5a519c592083856ac997b443a	review-the-malformed-fact-precheck	2026-12-22T12:58:00+03:00				
+packets/dia-20261222-1256/review-the-malformed-fact-precheck/files/verdict-template.txt	bridge@fb309fa1dcc381e5a519c592083856ac997b443a	review-the-malformed-fact-precheck	2026-12-22T12:58:00+03:00				
+packets/dia-20261222-1256/review-the-malformed-fact-precheck/run.sh	bridge@fb309fa1dcc381e5a519c592083856ac997b443a	review-the-malformed-fact-precheck	2026-12-22T12:58:00+03:00				
