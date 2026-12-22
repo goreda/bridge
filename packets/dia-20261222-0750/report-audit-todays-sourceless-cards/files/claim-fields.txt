@@ -1,0 +1,6 @@
+# Rule 177: the fields this report card's claim names, and the literal strings files/check.py reads for each.
+# The audit reads synthetic mini-cards, never product source.
+bad-arm
+claim-mismatch
+tautology
+honest

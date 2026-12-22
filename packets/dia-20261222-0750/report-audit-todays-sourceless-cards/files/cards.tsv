@@ -1,0 +1,5 @@
+card	packet	product	what to read
+implement-packet-outcome-names-why-no-cue	packets/dia-20261222-0636/implement-packet-outcome-names-why-no-cue	gorav	SPEC.md, files/arms.tsv, files/check.py, the fixtures it names
+implement-ass-packet-refusals-name-their-guard	packets/dia-20261222-0712/implement-ass-packet-refusals-name-their-guard	gorav	SPEC.md, files/arms.tsv, files/check.py, the fixtures it names
+implement-scale-refusal-names-which-bound	packets/dia-20261222-0744/implement-scale-refusal-names-which-bound	gorav	SPEC.md, files/arms.tsv, files/check.py, the fixtures it names
+implement-overlay-trace-reports-the-edge-it-leaves	packets/dia-20261222-0214/implement-overlay-trace-reports-the-edge-it-leaves	in2	SPEC.md, files/arms.tsv, files/check.py, the fixtures it names

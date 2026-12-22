@@ -1,0 +1,3 @@
+source	shipped_file	lines	bytes	sha256	what
+gorav 3d3be705 (the tree the audited cards were cut from; the packet carries no product source)	files/cards.tsv	5	775	3869c74900922bac9e6864db91019897d36b138eb364fcf3eb359d5b6c74d186	the four cards and where to read them
+desk audit over synthetic mini-cards	files/check.py	46	2117	508faf32a022d1f0539842d935e00e4b2f8b6a9ea7d632c762fdba2184b02f8a	the four questions, executable
