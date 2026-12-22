@@ -16,12 +16,10 @@ This reads TSV geometry only. It does not query displays or replay AppKit.
 
 ## Where the rig's coverage stops
 
-`GorAVEmbeddedShell` imports AppKit and Metal and is macOS-only: the rig cannot typecheck it, and a
-green rig must never be read as covering it. Tonight's one real escape was exactly that class - a
-`Double?` passed into a `Double` parameter at `GorAVEmbeddedSession.swift:1317-1318` - and it was
-reported as landed off a text gate because nothing in the chain compiled the file. A rig that says
-where its coverage stops is worth more than a rig that is silent, because the silence gets read as
-coverage. The hole is named here rather than papered over: do not claim the shell is covered.
+The macOS-only shell target imports AppKit and Metal, so this rig cannot typecheck it, and a green rig
+must never be read as covering it. A rig that says where its coverage stops is worth more than a rig that
+is silent, because the silence gets read as coverage. The gap is named here rather than papered over: do
+not claim the shell is covered, and the count of declared gaps travels with every verdict.
 
 ## A green is green only for what it declares
 
