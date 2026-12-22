@@ -51,7 +51,10 @@ The packet carries a synthetic capture of one small protocol, written by the des
 A payload the field-count guard refused carries its own evidence (protocol `/3`): a `PAYLOAD row=<n> text=<fields>` line
 and a `FIELDS row=<n> count=<n>` line, keyed by the call's ordinal. The checker counts the payload itself and holds the
 declared count, the guard's report, the named read's answer and the decode entry's report to that number; a capture that
-carries no payload for such a call cannot measure that rule.
+carries no payload for such a call cannot measure that rule. A capture that carries fewer categories than this card
+names - the five rule categories, the payload with no usable Format line and a clean one - is insufficient for this
+acceptance: the card cannot measure it, and it says so instead of reading green on the rules the capture did not have
+to test.
 `files/fixtures/correct.txt` is a correct run. Each `CALL` line is one call: the rules the payload breaks, the guard that
 answered, the outcome the named read answered with its case, what the shipped read answered, and what the decode entry
 reported. One row is the payload with no usable Format line: it is parsed with the default Format and its decode entry
