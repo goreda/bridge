@@ -1,0 +1,6 @@
+path	bytes	sha256	role
+SPEC.md	1859	e7be057526ee57e7190a2a880b40c1f891b3de8922f4c7fd5093a83c2f8fc5f3	payload
+run.sh	1118	ffee0a37f4fbe885f67eb76f70f5dbe4ba28eec4950b7dd57e1c1ca275ba30a8	payload
+files/case.py	1488	b934204b144356b7f631769d04843e3bc9f5f372edaa43768f99e723011fb011	evidence
+files/claim-fields.txt	219	f67a4e586aac8ffd96456dee2b173bb9a9e7e3a5c2364ea36c18e1092e0a80cf	evidence
+files/check.py	2753	9e33aa190ef6fff3256b2bdec2c4dbdd535ac01a8a5671fbff44dbf926500533	evidence
