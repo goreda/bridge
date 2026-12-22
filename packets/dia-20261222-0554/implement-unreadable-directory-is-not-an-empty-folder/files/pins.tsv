@@ -1,0 +1,6 @@
+source	shipped_file	lines	bytes	sha256	what
+gorav 4b651d8d Sources/GorAVSubtitles/SubtitleAutoLoad.swift:31-96	files/candidate/SubtitleAutoLoadDiscovery.swift	92	4483	8b8d5392ae6388f38f7daefea9fc505d8711f138fc545624c3d60c1b5958307c	the candidate: the shipped discovery with the named refusal
+desk witness over real folders	files/witness/main.swift	39	2193	66cf789722c2f9470e7409f6b30f6f6e1074c231753769a83c18fed870823d6f	seven checks, compiled by the lab
+desk arm over the candidate	files/fixture/arm1/SubtitleAutoLoadDiscovery.swift	92	4412	3fe3e44fdc86133a66661dd3eb6a548a735e6c555f2d2aa7d92af1789634d34d	the catch answers .found([]) again
+desk arm over the candidate	files/fixture/arm2/SubtitleAutoLoadDiscovery.swift	92	4524	8592699d302dc7061202c09d5624eae6d4e3d0f2cd7a5e15dd701002c2e0ceb9	the shipped read invents a candidate
+desk arm over the candidate	files/fixture/arm3/SubtitleAutoLoadDiscovery.swift	92	4425	ea5f3421d99a835870f1ec8344499cd91fd8d622b09bfcd213fa575c480172c7	the deterministic order is dropped
