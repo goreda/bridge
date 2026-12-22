@@ -1,0 +1,5 @@
+# desk synthetic capture: arm3, the shipped read answers events for a refusal - the named read is right, the old one lies.
+CALL idx=3 registered=no selected=no outcome=refused reason=unknownStream(3) shipped=events(1) counters=packetsUnknownStream+1
+CALL idx=1 registered=yes selected=no outcome=refused reason=unselectedStream(1) shipped=[] counters=packetsUnselected+1
+CALL idx=0 registered=yes selected=yes events=2 outcome=events(2) shipped=events(2) counters=packetsSelected+1,cuesAppeared+2
+SEQ consumed=2

@@ -1,0 +1,54 @@
+# implement-packet-outcome-names-why-no-cue
+
+Project: gorav. Kind: change (one behaviour in `Sources/GorAVSubtitles/EmbeddedCueSession.swift`).
+
+Base: gorav 3d3be705
+
+The base file: `Sources/GorAVSubtitles/EmbeddedCueSession.swift`, 118 lines, 6,245 bytes, blob `5f35410b`, sha256
+`6d314aaf3daaef67aced52b4c789f143a6095e8081a60ce45f9bbc38b5b533ae`.
+
+This packet carries no diff and no product source. No file here is a patch against the product file, and no line of the
+base file is copied into it: the desk measured the overlap at 0 of the base's 96 non-empty lines, and the same measurement
+against the product file is what the public-side gate repeats for every cut. The base bytes, the desk's own patch, the
+three negative arms and the witness travel in a separate bundle on the private channel; the in2 channel may carry that
+bundle, the 1ns channel receives no product source from this desk.
+
+The ask: `packet(streamIndex:payload:pts:duration:)` answers `[]` for two different facts - no stream with that index is
+registered, and a stream that is registered but not selected - and the only trace of which one happened is a counter a
+later packet overwrites. This base has no decoder-refusal surface of its own: `cues` on the selected decoder answers
+events, so the two facts above are the whole of it.
+
+Pre-check, as each cut carries one: at these bytes `grep -n 'PacketRefusal\|PacketOutcome\|packetOutcome' Sources/GorAVSubtitles`
+answers nothing, and the shipped `packet` has one answer for both facts.
+
+## What the change must do
+
+1. Name the refusal. `EmbeddedCueSession.PacketRefusal` separates `unknownStream(Int)` and `unselectedStream(Int)`, each
+   carrying the index it was asked for.
+2. `packetOutcome(streamIndex:payload:pts:duration:) -> PacketOutcome` is the named read: `.events([CueOutputEvent])` or
+   `.refused(PacketRefusal)`, refusing at the guard that failed rather than inferring a reason afterwards.
+3. Keep the shipped read: `packet(streamIndex:payload:pts:duration:) -> [CueOutputEvent]` keeps its signature, answers the
+   same events and answers `[]` for a refusal.
+4. Keep the counters counting what they count today: `packetsUnknownStream`, `packetsUnselected`, `packetsSelected` and
+   `cuesAppeared`, at the same places.
+
+## What it must not break
+
+The cue identity rule stays: a packet-fed cue still takes its index from that stream's `SubtitlePacketSequencer`, under the
+selected slot, with the stream's own `trackContentID`. A refusal does not consume a sequence index.
+
+## The capture the acceptance measures
+
+The packet carries four synthetic captures of one small protocol, written by the desk, containing no product source.
+`files/fixtures/correct.txt` is a correct run; `files/fixtures/arm1.txt`, `arm2.txt` and `arm3.txt` are the three negative
+arms as captures. Each `CALL` line is one call: the index asked, whether that stream is registered and selected, the
+outcome the named read answered with its reason, what the shipped read answered, and which counters moved. A `SEQ` line
+says how many sequence indices the stream consumed. `files/check.py` reads the contract from those lines, and
+`files/arms.tsv` says which check each arm capture must break and no other.
+
+## What the lab owes
+
+A patch against those base bytes - rebasing and naming the new sha256 if the bytes have moved - that carries the change and
+the lab's own in-module witness, plus the three negative arms in the shape this package uses and one LEDGER row.
+
+Executable acceptance: the desk runs `bash run.sh`, which reads the four captures, finds the correct one green on every check and each arm capture red on its own check alone, and prints a receipt with zero failures; the lab's patch lands on the base bytes the card names with its in-module witness green and one LEDGER row.

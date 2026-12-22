@@ -1,0 +1,5 @@
+source	shipped_file	lines	bytes	sha256	what
+gorav 3d3be705 Sources/GorAVSubtitles/EmbeddedCueSession.swift, the base this card is cut against (the base bytes, the desk patch, the arms and the witness travel in one separate bundle on the private channel, not in this packet)	files/fixtures/correct.txt	7	678	e6257f73b0870f14d65c7f71c0b942294541a3e06131a3265f7e779cc5703242	the correct synthetic capture the acceptance measures
+desk, the three negative captures over the same protocol	files/fixtures/arm1.txt	5	500	d754c0119a048f68f8d02c0f80a68280e747c0dc91df84b0eecf62cd8f0dd462	arm1: both refusal facts share one case
+desk, the three negative captures over the same protocol	files/fixtures/arm2.txt	5	483	c8d144419426727826b6f134edfcc6cad779fc0ddae6abf60729e37f13b01cec	arm2: the unselected counter no longer counts
+desk, the three negative captures over the same protocol	files/fixtures/arm3.txt	5	512	932ad9a285ef37e0ce236dfec21ea3e9191cdf216aac9e9ba860f8a4df7409e4	arm3: the shipped read answers events for a refusal

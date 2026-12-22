@@ -1,0 +1,8 @@
+# desk synthetic capture: one correct run of the scale contract. case = the fact exercised; target = what the call
+# saw; outcome/reason = what adjustedScaleOutcome answered; shipped = what adjustedScale answered.
+CALL case=non-finite-input target=nan outcome=refused reason=nonFiniteInput shipped=nil
+CALL case=non-finite-target target=inf outcome=refused reason=nonFiniteTarget shipped=nil
+CALL case=below-minimum target=0.25 outcome=refused reason=belowMinimum(0.25) shipped=nil
+CALL case=above-maximum target=9.5 outcome=refused reason=belowMinimum(9.5) shipped=nil
+CALL case=accepted target=1.75 outcome=scale(1.75) shipped=1.75
+ARITHMETIC target = reset ? defaultScale : current + delta

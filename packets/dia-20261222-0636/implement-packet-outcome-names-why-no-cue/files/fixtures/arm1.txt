@@ -1,0 +1,5 @@
+# desk synthetic capture: arm1, the two refusal facts share one case - the unselected stream is named as an unknown one.
+CALL idx=3 registered=no selected=no outcome=refused reason=unknownStream(3) shipped=[] counters=packetsUnknownStream+1
+CALL idx=1 registered=yes selected=no outcome=refused reason=unknownStream(1) shipped=[] counters=packetsUnselected+1
+CALL idx=0 registered=yes selected=yes events=2 outcome=events(2) shipped=events(2) counters=packetsSelected+1,cuesAppeared+2
+SEQ consumed=2

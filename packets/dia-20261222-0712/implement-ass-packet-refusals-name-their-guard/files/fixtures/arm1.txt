@@ -1,0 +1,10 @@
+# desk synthetic capture: one correct run of the ASS packet path. fact = the payload fact; outcome/reason = what
+# parseASSOutcome answered; shipped = what parseASS answered; checked = what cuesChecked reported.
+CALL fact=header-format outcome=refused reason=headerFormatUnavailable shipped=nil checked=assRefused(headerFormatUnavailable)
+CALL fact=text-not-last outcome=refused reason=textFieldNotLastOrRepeated shipped=nil checked=assRefused(textFieldNotLastOrRepeated)
+CALL fact=more-than-one-event outcome=refused reason=moreThanOneEvent shipped=nil checked=assRefused(moreThanOneEvent)
+CALL fact=field-count-5 outcome=refused reason=headerFormatUnavailable shipped=nil checked=assRefused(headerFormatUnavailable)
+CALL fact=reparse-not-one outcome=refused reason=reparseNotOneCue shipped=nil checked=assRefused(reparseNotOneCue)
+CALL fact=not-utf8 outcome=refused reason=notUTF8 shipped=nil checked=notUTF8
+CALL fact=clean cues=2 outcome=parsed shipped=cues(2) checked=events(2)
+ORDER text-not-last < more-than-one-event < field-count

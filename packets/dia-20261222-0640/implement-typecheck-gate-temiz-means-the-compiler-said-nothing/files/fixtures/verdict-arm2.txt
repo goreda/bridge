@@ -1,0 +1,6 @@
+# desk synthetic transcript: arm2, a build-progress line treated as silence - it answers TEMIZ and exits 0.
+RUN capture=clean verdict=TEMIZ clean rc=0
+RUN capture=warn-only verdict=WARNS 1 warn rc=0
+RUN capture=error verdict=GATE ERROR error rc=1
+RUN capture=unclassified-error verdict=GATE unclassified-error unclassified rc=1
+RUN capture=progress-only verdict=TEMIZ progress-only rc=0

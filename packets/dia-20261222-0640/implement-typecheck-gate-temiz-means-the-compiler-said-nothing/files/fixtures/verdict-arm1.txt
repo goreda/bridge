@@ -1,0 +1,6 @@
+# desk synthetic transcript: arm1, the warning branch dropped - a warning-only run still answers TEMIZ.
+RUN capture=clean verdict=TEMIZ clean rc=0
+RUN capture=warn-only verdict=TEMIZ warn-only rc=0
+RUN capture=error verdict=GATE ERROR error rc=1
+RUN capture=unclassified-error verdict=GATE unclassified-error unclassified rc=1
+RUN capture=progress-only verdict=GATE compiler-said-something progress rc=1
