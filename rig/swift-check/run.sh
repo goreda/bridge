@@ -67,7 +67,8 @@ if [ "$MODE" = typecheck ]; then
     BUILD="$HERE/../.swiftcheck"
     if [ ! -d "$BUILD/appmod" ] || [ ! -d "$BUILD/stubmod" ]; then
       echo "swift-check: no module set yet - running the module pass once (stub set + the tree's modules)" >&2
-      MP="$(python3 "$HERE/../apptarget" --tree "$ROOT" --module-pass --stub-missing 2>&1)" ||
+      MP="$(python3 "$HERE/../apptarget" --tree "$ROOT" --module-pass --stub-missing \
+              ${SWIFT_CHECK_FFMPEG:+--ffmpeg "$SWIFT_CHECK_FFMPEG"} 2>&1)" ||
         { printf '%s\n' "$MP" >&2; echo "swift-check: module pass failed" >&2; exit 2; }
       printf '%s\n' "$MP" >&2
       # A module the pass had to stub is a hole in the surface: every name it would have exported reads
