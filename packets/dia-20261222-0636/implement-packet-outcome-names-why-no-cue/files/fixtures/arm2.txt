@@ -1,5 +1,7 @@
-# desk synthetic capture: arm2, the unselected counter no longer counts - the refusal is named but leaves no trace.
+# desk synthetic capture: one run of the packet contract. One CALL line per call, then the sequence state.
+# idx = the stream asked for; registered/selected = that stream's state; outcome/reason = what packetOutcome answered;
+# shipped = what packet() answered; counters = which counters moved; track = the stream's own trackContentID on a served call.
 CALL idx=3 registered=no selected=no outcome=refused reason=unknownStream(3) shipped=[] counters=packetsUnknownStream+1
 CALL idx=1 registered=yes selected=no outcome=refused reason=unselectedStream(1) shipped=[] counters=none
-CALL idx=0 registered=yes selected=yes events=2 outcome=events(2) shipped=events(2) counters=packetsSelected+1,cuesAppeared+2
+CALL idx=0 registered=yes selected=yes events=2 outcome=events(2) shipped=events(2) counters=packetsSelected+1,cuesAppeared+2 track=sub-0
 SEQ consumed=2

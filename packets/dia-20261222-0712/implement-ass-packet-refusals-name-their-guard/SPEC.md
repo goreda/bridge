@@ -59,7 +59,9 @@ lines, and `files/arms.tsv` says which check each arm capture must break and no 
 
 A patch against `EmbeddedCuePacket.swift` on `3d3be705` that adds `AssPacketRefusal`, adds `parseASSOutcome`,
 routes `parseASS` through it, adds `.assRefused` to `CueDecodeRefusal` and reports it from `cuesChecked` -
-rebasing and naming the new sha256 if these lines have moved - plus a witness target the lab builds and runs
-in-module, the three negative arms in the shape this package uses, and one LEDGER row.
+rebasing and naming the new sha256 if these lines have moved - plus an in-module witness the lab writes and runs itself,
+the three negative arms in the shape this package uses, and one LEDGER row. The witness is the lab's evidence that each of
+the six refusal facts reaches its own case and that the two-rule payloads are refused by the guard that tests first: it
+prints `WITNESS CLEAN 6`, and the desk does not accept a capture without it.
 
 Executable acceptance: the desk runs `bash run.sh`, which reads the four synthetic captures, finds the correct one green on every check and each arm capture red on its own check alone, and prints a receipt with zero failures; the lab's patch lands on the base bytes the card names with its in-module witness green and one LEDGER row.

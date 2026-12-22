@@ -31,8 +31,9 @@ new branch.
 
 ## The fixture the acceptance measures
 
-`files/fixture/rects.tsv` holds seven synthetic rows - id, the box rect, the screen rect, and the row's source - with
-fractional values in three of them and two rows that leave two edges at once. `files/fixture/expected.txt` is the seven
+`files/fixture/rects.tsv` holds seven synthetic rows - id, the box rect, the screen rect - with fractional values in
+three of them and two rows that leave two edges at once. The rows carry no provenance label and no path: every row is
+constructed from rect arithmetic, and the card makes no claim about any owner trace or diag bundle. `files/fixture/expected.txt` is the seven
 lines a correct scenario prints over those rows, and `expected-arm1.txt`, `expected-arm2.txt` and `expected-arm3.txt` are the
 three negative arms as line sets: arm1 names the wrong edge, arm2 counts a touching boundary as outside, arm3 names only the
 first edge. `files/check.py` recomputes the overflow from the rects and reads a line set against it; `files/arms.tsv` says

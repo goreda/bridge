@@ -1,8 +1,8 @@
-id	box_x	box_y	box_w	box_h	screen_x	screen_y	screen_w	screen_h	source
-0039-zoom-rail-fov6	120.5	-270.0	960.0	540.0	0	0	1920	1080	the desk's isolated 0039 measurement: the zoom rail at fov 6 leaves the top
-0039-zoom-rail-centred	480	270	960	540	0	0	1920	1080	the same rail centred: it fits
-pip-exit-right	1740.5	300	400	225	0	0	1920	1080	a PiP exit frame past the right edge, fractional
-windowed-restore-bottom	200	900.25	800	450	0	0	1920	1080	a windowed restore past the bottom, fractional
-touch-right-exactly	1520	100	400	300	0	0	1920	1080	a frame that touches the right edge exactly
-two-edge-top-right	1400	-40	600	300	0	0	1920	1080	a frame past the top and the right at once
-two-edge-left-bottom	-12.5	800	500	400	0	0	1920	1080	a frame past the left and the bottom at once, fractional
+id	box_x	box_y	box_w	box_h	screen_x	screen_y	screen_w	screen_h
+0039-zoom-rail-fov6	120.5	-270.0	960.0	540.0	0	0	1920	1080
+0039-zoom-rail-centred	480	270	960	540	0	0	1920	1080
+pip-exit-right	1740.5	300	400	225	0	0	1920	1080
+windowed-restore-bottom	200	900.25	800	450	0	0	1920	1080
+touch-right-exactly	1520	100	400	300	0	0	1920	1080
+two-edge-top-right	1400	-40	600	300	0	0	1920	1080
+two-edge-left-bottom	-12.5	800	500	400	0	0	1920	1080

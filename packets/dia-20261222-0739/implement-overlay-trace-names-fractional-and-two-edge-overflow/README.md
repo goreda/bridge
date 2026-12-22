@@ -9,7 +9,7 @@ Run it with `bash run.sh`; it needs nothing outside this directory.
 | file | what it is |
 | --- | --- |
 | `SPEC.md` | the ask, the four rules, the fixture and the acceptance sentence |
-| `files/fixture/rects.tsv` | seven synthetic rows: box rect, screen rect, source |
+| `files/fixture/rects.tsv` | seven synthetic rows: id, box rect, screen rect - no provenance label |
 | `files/fixture/expected.txt` | the seven lines a correct scenario prints |
 | `files/fixture/expected-arm1.txt` `expected-arm2.txt` `expected-arm3.txt` | the three arms as line sets |
 | `files/arms.tsv` | arm to the one check it must break |

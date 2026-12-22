@@ -4,8 +4,10 @@ Project: gorav. Kind: change (one behaviour in `Sources/GorAVSubtitles/SubtitleT
 
 Base: gorav 4b651d8d
 
-The base file: `Sources/GorAVSubtitles/SubtitleTypography.swift`, 219 lines, 10,736 bytes, blob `n/a`, sha256
-`937c3bcebf997ff3c3300bfcb14fe90b54af3c8f25f8ecaa8e734728f2eb1c2b`.
+The target is the file at these bytes: `Sources/GorAVSubtitles/SubtitleTypography.swift`, 219 lines, 10,736 bytes, sha256
+`937c3bcebf997ff3c3300bfcb14fe90b54af3c8f25f8ecaa8e734728f2eb1c2b`. That digest is the identity this card is held to: the
+bridge cannot verify a gorav commit, so the card does not ask it to - the private bundle carries these exact bytes and
+`git apply --check` runs on them.
 
 This packet carries no diff and no product source. No file here is a patch against the product file, and no
 line of the base file is copied into it. The base bytes, the desk's own patch, the three negative arms and the

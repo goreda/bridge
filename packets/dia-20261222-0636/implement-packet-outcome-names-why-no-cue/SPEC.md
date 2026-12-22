@@ -48,7 +48,10 @@ says how many sequence indices the stream consumed. `files/check.py` reads the c
 
 ## What the lab owes
 
-A patch against those base bytes - rebasing and naming the new sha256 if the bytes have moved - that carries the change and
-the lab's own in-module witness, plus the three negative arms in the shape this package uses and one LEDGER row.
+A patch against those base bytes - rebasing and naming the new sha256 if the bytes have moved - that carries the change, an
+in-module witness the lab writes and runs itself, and the three negative arms in the shape this package uses, plus one
+LEDGER row. The witness is the lab's evidence that the refusal state, the counters, the track identity and the consumed
+index are what the capture says: it prints `WITNESS CLEAN 5`, one line per fact, and the desk does not accept a capture
+without it.
 
-Executable acceptance: the desk runs `bash run.sh`, which reads the four captures, finds the correct one green on every check and each arm capture red on its own check alone, and prints a receipt with zero failures; the lab's patch lands on the base bytes the card names with its in-module witness green and one LEDGER row.
+Executable acceptance: the desk runs `bash run.sh`, which reads the four captures, finds the correct one green on every check and each arm capture red on its own check alone, and prints a receipt with zero failures; the lab's patch lands on the base bytes the card names, its own in-module witness prints `WITNESS CLEAN 5`, and one LEDGER row lands with it.
