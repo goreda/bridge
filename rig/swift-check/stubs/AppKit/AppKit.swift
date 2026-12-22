@@ -1,3 +1,4 @@
+@_exported import ApplicationServices
 // AppKit: the declarations the gor app's own call sites require.
 //
 // SOURCE OF EVERY SIGNATURE. Each group below names what established it. The rule for this file: a
@@ -72,6 +73,8 @@ open class NSResponder: NSObject {
 // errors the owner's Mac does not have.
 @preconcurrency @MainActor
 open class NSView: NSResponder {
+    // Apple AppKit: NSView() is available; the designated init stays init(frame:).
+    public override init() { super.init() }
     public init(frame frameRect: NSRect) { super.init() }
     public required init?(coder: NSCoder) { super.init() }
     // Established by: Apple's AppKit documentation, NSView.makeBackingLayer() -> CALayer.
@@ -82,6 +85,10 @@ open class NSView: NSResponder {
     open var isOpaque: Bool { false }
     open var isHidden: Bool = false
     open var alphaValue: CGFloat = 1
+    // NSAnimatablePropertyContainer: animator() returns the proxy that carries an animation for a
+    // property. AppKit's proxy is a private NSView subclass; here it is the view itself, which keeps
+    // the property types identical, which is all a typecheck needs.
+    open func animator() -> Self { self }
     open var wantsLayer: Bool = false
     // Established by: Apple's AppKit documentation, NSView.layerContentsRedrawPolicy:
     // NSView.LayerContentsRedrawPolicy and NSView.convertToBacking(_ size: NSSize) -> NSSize.
@@ -381,6 +388,11 @@ open class NSWindow: NSResponder {
     public required init?(coder: NSCoder) { super.init() }
 
     open var title: String = ""
+    // Apple AppKit: NSWindow.alphaValue: CGFloat, NSWindow.ignoresMouseEvents: Bool, and the
+    // NSAnimatablePropertyContainer proxy NSWindow inherits from NSResponder.
+    open var alphaValue: CGFloat = 1
+    open var ignoresMouseEvents: Bool = false
+    open func animator() -> Self { self }
     // Established by: Apple's AppKit documentation, NSWindow.performClose(_ sender: Any?) and
     // NSWindow.isReleasedWhenClosed: Bool { get set }. The close itself is not performed here.
     open func performClose(_ sender: Any?) {}
@@ -555,7 +567,11 @@ public var NSApp: NSApplication { NSApplication.shared }
 
 open class NSMenu: NSObject {
     public init(title: String) { super.init() }
+    public override init() { super.init() }
     open var title: String = ""
+    open weak var delegate: NSMenuDelegate?
+    open func cancelTracking() {}
+    open func cancelTrackingWithoutAnimation() {}
     open var items: [NSMenuItem] { [] }
     open var numberOfItems: Int { 0 }
     open var autoenablesItems: Bool = true
@@ -575,6 +591,7 @@ open class NSMenuItem: NSObject {
     public init(title string: String, action selector: Selector?, keyEquivalent charCode: String) { super.init() }
     public override init() { super.init() }
     open var title: String = ""
+    open var toolTip: String?
     open var action: Selector?
     open var target: AnyObject?
     open var keyEquivalent: String = ""
@@ -601,7 +618,7 @@ public enum ControlState: Int { case off = 0, on = 1, mixed = -1 }
 // errors the owner's Mac does not have.
 @preconcurrency @MainActor
 open class NSControl: NSView {
-    public convenience init() { self.init(frame: .zero) }
+    public override convenience init() { self.init(frame: .zero) }
     open var target: AnyObject?
     open var action: Selector?
     open var isEnabled: Bool = true
@@ -1055,4 +1072,254 @@ open class NSPasteboardItem: NSObject {
     open func data(forType type: NSPasteboard.PasteboardType) -> Data? { nil }
     open func setString(_ string: String, forType type: NSPasteboard.PasteboardType) -> Bool { false }
     open func setData(_ data: Data, forType type: NSPasteboard.PasteboardType) -> Bool { false }
+}
+
+// NSMenuItemValidation and NSMenuDelegate: AppKit declares these as Objective-C protocols whose
+// methods are optional. There is no Objective-C runtime on Linux, so they are plain protocols here
+// and every requirement carries a default, which reproduces "optional" for a conforming class.
+// Established by: Apple's AppKit documentation, NSMenuItemValidation.validateMenuItem(_:) -> Bool
+// and NSMenuDelegate's menuWillOpen/menuDidClose/menuNeedsUpdate.
+public protocol NSMenuItemValidation: AnyObject {
+    func validateMenuItem(_ menuItem: NSMenuItem) -> Bool
+}
+public extension NSMenuItemValidation {
+    func validateMenuItem(_ menuItem: NSMenuItem) -> Bool { true }
+}
+public protocol NSMenuDelegate: AnyObject {
+    func menuWillOpen(_ menu: NSMenu)
+    func menuDidClose(_ menu: NSMenu)
+    func menuNeedsUpdate(_ menu: NSMenu)
+}
+public extension NSMenuDelegate {
+    func menuWillOpen(_ menu: NSMenu) {}
+    func menuDidClose(_ menu: NSMenu) {}
+    func menuNeedsUpdate(_ menu: NSMenu) {}
+}
+
+// AppKit function-key constants, as AppKit declares them (unichar values 0xF700-0xF703).
+public let NSUpArrowFunctionKey: Int = 0xF700
+public let NSDownArrowFunctionKey: Int = 0xF701
+public let NSLeftArrowFunctionKey: Int = 0xF702
+public let NSRightArrowFunctionKey: Int = 0xF703
+
+// Apple AppKit: NSFont.systemFontSize is a class property (13 pt on macOS).
+public extension NSFont {
+    class var systemFontSize: CGFloat { 13 }
+}
+
+// Apple AppKit: NSAttributedString.Key.font, the key for the font attribute.
+public extension NSAttributedString.Key {
+    static let font = NSAttributedString.Key("NSFont")
+}
+
+// DistributedNotificationCenter is Foundation's cross-process notification centre, re-exported by
+// AppKit. Apple: DistributedNotificationCenter.default(), addObserver(forName:object:queue:using:),
+// removeObserver(_:), postNotificationName(_:object:userInfo:deliverImmediately:).
+public class DistributedNotificationCenter: NSObject {
+    public static func `default`() -> DistributedNotificationCenter { DistributedNotificationCenter() }
+    public func addObserver(forName name: Notification.Name?, object: String?, queue: OperationQueue?,
+                            using block: @escaping (Notification) -> Void) -> NSObjectProtocol {
+        NSObject()
+    }
+    public func removeObserver(_ observer: Any) {}
+    public func postNotificationName(_ name: Notification.Name, object: String?,
+                                     userInfo: [AnyHashable: Any]? = nil,
+                                     deliverImmediately: Bool) {}
+}
+
+// Apple Foundation: ProcessInfo.beginActivity(options:reason:) -> NSObjectProtocol and
+// endActivity(_:) exist on macOS only, so the Linux Foundation has no such members. Declared here so
+// the typecheck sees the macOS surface.
+public extension ProcessInfo {
+    func endActivity(_ activity: NSObjectProtocol) {}
+}
+
+// Apple AppKit: NSWindowController: NSResponder, the controller that owns a window.
+// init(window:), var window, showWindow(_:), close(), loadWindow(), windowDidLoad().
+open class NSWindowController: NSResponder {
+    public init(window: NSWindow?) { super.init() }
+    public required init?(coder: NSCoder) { super.init() }
+    open var window: NSWindow?
+    open var contentViewController: NSViewController?
+    open var isWindowLoaded: Bool { window != nil }
+    open func showWindow(_ sender: Any?) {}
+    open func close() {}
+    open func loadWindow() {}
+    open func windowDidLoad() {}
+}
+
+// Apple AppKit: NSSlider: NSControl, with floatValue/doubleValue/minValue/maxValue/isVertical and
+// init(value:minValue:maxValue:target:action:).
+open class NSSlider: NSControl {
+    open var floatValue: Float = 0
+    open var minValue: Double = 0
+    open var maxValue: Double = 1
+    open var isVertical: Bool = false
+    public convenience init(value: Double, minValue: Double, maxValue: Double,
+                            target: AnyObject?, action: Selector?) {
+        self.init(frame: .zero)
+    }
+}
+
+// Apple AppKit: NSWindow.contentAspectRatio and contentResizeIncrements are NSSize.
+extension NSWindow {
+    open var contentAspectRatio: NSSize {
+        get { .zero }
+        set { }
+    }
+    open var contentResizeIncrements: NSSize {
+        get { NSSize(width: 1, height: 1) }
+        set { }
+    }
+}
+
+// Apple AppKit: NSWindowCollectionBehaviorFullScreenNone = 1 << 9.
+extension NSWindow.CollectionBehavior {
+    public static let fullScreenNone = NSWindow.CollectionBehavior(rawValue: 1 << 9)
+}
+
+// Apple AppKit: NSMenu.popUp(positioning:at:in:) -> Bool.
+extension NSMenu {
+    open func popUp(positioning item: NSMenuItem?, at location: NSPoint, in view: NSView?) -> Bool { false }
+}
+
+// Apple AppKit: NSStackView: NSView, with init(views:), orientation, alignment, spacing.
+public enum NSUserInterfaceLayoutOrientation: Int { case horizontal = 0, vertical = 1 }
+open class NSStackView: NSView {
+    public convenience init(views: [NSView]) { self.init(frame: .zero) }
+    open var orientation: NSUserInterfaceLayoutOrientation = .horizontal
+    open var alignment: NSLayoutConstraint.Attribute = .leading
+    open var spacing: CGFloat = 8
+    open var distribution: Distribution = .fill
+    open func addArrangedSubview(_ view: NSView) {}
+    open func removeArrangedSubview(_ view: NSView) {}
+    public enum Distribution: Int { case fill = 0, fillEqually, fillProportionally, equalSpacing, equalCentering }
+}
+
+// Apple AppKit: NSApplication.currentEvent, helpMenu, reply(toApplicationShouldTerminate:) and the
+// NSApplication.TerminateReply answer; NSMenu.index(of:).
+extension NSApplication {
+    open var currentEvent: NSEvent? { nil }
+    open var helpMenu: NSMenu? {
+        get { nil }
+        set { }
+    }
+    open func reply(toApplicationShouldTerminate shouldTerminate: Bool) {}
+    public enum TerminateReply: UInt {
+        case terminateCancel = 0
+        case terminateNow = 1
+        case terminateLater = 2
+    }
+}
+
+extension NSMenu {
+    open func index(of item: NSMenuItem) -> Int { -1 }
+}
+
+// Apple AppKit: NSWindow.convertToScreen(_ rect: NSRect) -> NSRect, NSColor.systemRed.
+extension NSWindow {
+    open func convertToScreen(_ rect: NSRect) -> NSRect { rect }
+}
+extension NSColor {
+    open class var systemRed: NSColor { NSColor(white: 1, alpha: 1) }
+}
+
+// Apple AppKit: NSDragOperation is an OptionSet (copy = 1, link = 2, generic = 4, private = 8,
+// move = 16, delete = 32), and the NSDraggingDestination requirements NSView implements are declared
+// on NSView here (a subclass overrides them the way it does on macOS).
+public struct NSDragOperation: OptionSet {
+    public let rawValue: UInt
+    public init(rawValue: UInt) { self.rawValue = rawValue }
+    public static let none: NSDragOperation = []
+    public static let copy = NSDragOperation(rawValue: 1)
+    public static let link = NSDragOperation(rawValue: 2)
+    public static let generic = NSDragOperation(rawValue: 4)
+    public static let `private` = NSDragOperation(rawValue: 8)
+    public static let move = NSDragOperation(rawValue: 16)
+    public static let delete = NSDragOperation(rawValue: 32)
+    public static let every = NSDragOperation(rawValue: UInt.max)
+}
+
+extension NSView {
+    open func draggingEntered(_ sender: NSDraggingInfo) -> NSDragOperation { [] }
+    open func draggingUpdated(_ sender: NSDraggingInfo) -> NSDragOperation { [] }
+    open func draggingExited(_ sender: NSDraggingInfo?) {}
+    open func prepareForDragOperation(_ sender: NSDraggingInfo) -> Bool { false }
+    open func performDragOperation(_ sender: NSDraggingInfo) -> Bool { false }
+    open func concludeDragOperation(_ sender: NSDraggingInfo?) {}
+    open func draggingEnded(_ sender: NSDraggingInfo) {}
+    open func wantsPeriodicDraggingUpdates() -> Bool { true }
+}
+
+// Apple AppKit: NSWindow.frameRect(forContentRect:styleMask:) is a class method.
+extension NSWindow {
+    open class func frameRect(forContentRect contentRect: NSRect, styleMask style: StyleMask) -> NSRect { contentRect }
+}
+
+// A file that imports CoreFoundation and Darwin sees two stat types: the CoreFoundation Clang module
+// vendors its own sys/stat.h. The Darwin field is declared on that type too, so the tree's
+// `#if canImport(Darwin)` branch typechecks whichever stat it resolved.
+import CoreFoundation
+extension CoreFoundation.stat {
+    public var st_birthtimespec: timespec { st_mtim }
+}
+
+// Apple AppKit: NSEvent.rotation: CGFloat (gesture rotation, in degrees).
+extension NSEvent {
+    open var rotation: CGFloat { 0 }
+}
+
+// Apple AppKit: NSView.isDescendant(of:) -> Bool.
+extension NSView {
+    open func isDescendant(of aView: NSView) -> Bool { false }
+}
+
+// Apple AppKit: NSWindow.attachedSheet / makeFirstResponder(_:), NSApplication.modalWindow,
+// NSMenu.popUpContextMenu(_:with:for:), NSOpenPanel.
+extension NSWindow {
+    open var attachedSheet: NSWindow? { nil }
+    open func makeFirstResponder(_ responder: NSResponder?) -> Bool { false }
+}
+extension NSApplication {
+    open var modalWindow: NSWindow? { nil }
+}
+extension NSMenu {
+    // Apple AppKit: popUpContextMenu(_:with:for:) is a CLASS method on NSMenu.
+    open class func popUpContextMenu(_ menu: NSMenu, with event: NSEvent, for view: NSView) {}
+}
+open class NSOpenPanel: NSSavePanel {
+    open class func openPanel() -> NSOpenPanel { NSOpenPanel() }
+}
+
+// Apple AppKit: NSSavePanel: NSPanel, the base of NSOpenPanel.
+open class NSSavePanel: NSPanel {
+    public convenience init() { self.init(contentRect: .zero, styleMask: [], backing: .buffered, defer: false) }
+    open class func savePanel() -> NSSavePanel { NSSavePanel() }
+    open var url: URL? { nil }
+    open var urls: [URL] { [] }
+    open func runModal() -> NSApplication.ModalResponse { .OK }
+}
+
+// Apple AppKit: NSApplication.ModalResponse (rawValue 1 = OK), the answer a modal panel returns.
+extension NSApplication {
+    public struct ModalResponse: RawRepresentable, Hashable {
+        public let rawValue: Int
+        public init(rawValue: Int) { self.rawValue = rawValue }
+        public static let OK = ModalResponse(rawValue: 1)
+        public static let cancel = ModalResponse(rawValue: 0)
+        public static let `continue` = ModalResponse(rawValue: 2)
+        public static let stop = ModalResponse(rawValue: 3)
+        public static let abort = ModalResponse(rawValue: 4)
+    }
+}
+
+// macOS Foundation carries URLRequest and URLSession; on Linux they live in FoundationNetworking, so a
+// file that imports AppKit (and so Foundation) sees them here the way it does on the owner's Mac.
+@_exported import FoundationNetworking
+
+// Apple AppKit: NSSavePanel.begin(completionHandler:) and beginSheetModal(for:completionHandler:).
+extension NSSavePanel {
+    open func begin(completionHandler handler: @escaping (NSApplication.ModalResponse) -> Void) {}
+    open func beginSheetModal(for window: NSWindow,
+                              completionHandler handler: @escaping (NSApplication.ModalResponse) -> Void) {}
 }

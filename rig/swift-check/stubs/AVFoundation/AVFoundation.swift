@@ -435,3 +435,8 @@ public let AVFormatIDKey: String = "AVFormatIDKey"
 public let AVEncoderBitRateKey: String = "AVEncoderBitRateKey"
 public let AVLinearPCMBitDepthKey: String = "AVLinearPCMBitDepthKey"
 public let AVLinearPCMIsFloatKey: String = "AVLinearPCMIsFloatKey"
+
+// Apple AVFoundation: AVCaptureDevice.DeviceType.externalUnknown (macOS 10.15+).
+extension AVCaptureDevice.DeviceType {
+    public static let externalUnknown = AVCaptureDevice.DeviceType(rawValue: "AVCaptureDeviceTypeExternalUnknown")
+}

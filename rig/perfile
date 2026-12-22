@@ -26,10 +26,77 @@ import sys
 from pathlib import Path
 
 DIAG = re.compile(r"^(.*?):(\d+):(\d+): (error|warning): (.*)$")
+
+OBJC_OVERRIDE = re.compile(r"(?:instance method|method|property) '([^']+)' (?:declared in '([^']+)' cannot be overridden from extension|is declared in extension of '([^']+)' and cannot be overridden)")
+NO_SUPER_METHOD = re.compile(r"method '([^']+)' does not override any method from its superclass")
+NO_SUPER_PROP = re.compile(r"property '([^']+)' does not override any property from its superclass")
+
+
+def stub_member_index(stubs_dir):
+    """(type, member) -> stub file name, for every member our stubs declare."""
+    idx = {}
+    cur = None
+    for f in sorted(Path(stubs_dir).rglob("*.swift")):
+        for ln in f.read_text(errors="replace").splitlines():
+            m = re.match(r"\s*(?:@\w+ )*(?:open |public |internal )?(?:final )?(?:class|struct|extension) (\w+)", ln)
+            if m:
+                cur = m.group(1)
+                continue
+            m2 = re.match(r"\s*(?:@\w+ )*(?:open |public |private |internal )?(?:override )?(?:class )?(?:func|var|let) (\w+)", ln)
+            if m2 and cur:
+                idx.setdefault((cur, m2.group(1)), f.name)
+    return idx
+
+
+def platform_override(err, idx):
+    """The stub member that makes this diagnostic a Linux limit, or None."""
+    m = OBJC_OVERRIDE.search(err)
+    if m:
+        member, typ = m.group(1).split("(")[0], (m.group(2) or m.group(3))
+        if (typ, member) in idx:
+            return "%s.%s stub=%s" % (typ, member, idx[(typ, member)])
+        return None
+    for pat in (NO_SUPER_METHOD, NO_SUPER_PROP):
+        m = pat.search(err)
+        if m:
+            member = m.group(1).split("(")[0]
+            hits = [k for k in idx if k[1] == member]
+            if len(hits) == 1:
+                return "%s.%s stub=%s" % (hits[0][0], member, idx[hits[0]])
+    return None
+
+
+AMBIGUOUS = re.compile(r"ambiguous use of '([^']+)'|'([^']+)' is ambiguous for type lookup")
+
+
+def ambiguous_modules(name, swiftc, common, cache):
+    """Which modules declare this name: evidence that a collision is between two C modules."""
+    if name in cache:
+        return cache[name]
+    found = []
+    for module in ("Glibc", "CoreFoundation"):
+        declared = False
+        for form in ("let _probe_value = %s" % name, "let _probe_type: %s? = nil" % name):
+            src = "import %s\n%s\n" % (module, form)
+            path = "/tmp/rig-ambig-%s-%s.swift" % (module, name)
+            Path(path).write_text(src)
+            probe = subprocess.run([str(swiftc), "-typecheck", "-swift-version", "5"] + common + [path],
+                                   capture_output=True, text=True)
+            rc = probe.returncode
+            if rc == 0:
+                declared = True
+                break
+        if declared:
+            found.append(module)
+    cache[name] = found
+    return found
+
+CASCADE = re.compile(r"cannot infer contextual base|cannot infer type of closure parameter|requires a contextual type|cannot infer type of expression")
 OBJC = re.compile(r"#selector'? can only be used with the Objective-C runtime"
                   r"|Objective-C interoperability is disabled"
                   r"|cannot find type 'Selector'")
 SELECTOR = re.compile(r"#selector\(([^)]*)\)")
+CANNOT = re.compile(r"cannot find (?:type )?'([^']+)' in scope")
 
 
 def main():
@@ -43,6 +110,11 @@ def main():
     ap.add_argument("--start", type=int, default=0)
     ap.add_argument("--count", type=int, default=0, help="0 means every file from --start")
     ap.add_argument("--names", action="store_true")
+    ap.add_argument("--only", default="", help="a path substring: check only the files whose path contains it")
+    ap.add_argument("--classify", action="store_true",
+                    help="attribute every undefined name: product, stub or context")
+    ap.add_argument("--search", action="append", default=[],
+                    help="tree to search for a declaration (repeatable; default: --tree)")
     args = ap.parse_args()
 
     swiftc = Path(args.swift_home) / "usr" / "bin" / "swiftc"
@@ -57,6 +129,8 @@ def main():
     app = Path(args.app).resolve()
     every = sorted(str(f) for f in app.rglob("*.swift"))
     files = every[args.start:args.start + args.count] if args.count else every[args.start:]
+    if args.only:
+        files = [f for f in files if args.only in f]
 
     # C modules ride in as -Xcc module maps. The map names its header by absolute path, so the include
     # dir comes from the map: a C target in a sibling tree (GorAVCAtomics lives in gorav) stays usable.
@@ -68,8 +142,35 @@ def main():
                 head = line.split('"')[1]
                 break
         cflags += ["-Xcc", "-fmodule-map-file=%s" % mm]
-        if head:
+        if head and os.path.isabs(head):
             cflags += ["-Xcc", "-I%s" % os.path.dirname(head)]
+        # A shipped module map names its header relatively: the target dir, its include/ and the vendored
+        # ffmpeg include tree are what the shim needs to resolve.
+        for sub in ("", "include"):
+            cand = Path(args.tree) / "Sources" / mm.stem / sub if sub else Path(args.tree) / "Sources" / mm.stem
+            if cand.is_dir():
+                cflags += ["-Xcc", "-I%s" % cand]
+    # C targets that ship their own module map (CFFmpeg) live in the tree, not in appmod.
+    seen_maps = set()
+    for d in sorted(list(Path(args.tree).glob("Sources/*")) + list(Path(args.tree).glob("Packages/*/Sources/*"))):
+        if d.resolve() in seen_maps:
+            continue
+        seen_maps.add(d.resolve())
+        if list(d.glob("*.swift")):
+            continue
+        if (modout / (d.name + ".modulemap")).exists() or (stubmod / (d.name + ".modulemap")).exists():
+            continue
+        if (modout / (d.name + ".swiftmodule")).exists() or (stubmod / (d.name + ".swiftmodule")).exists():
+            # A Swift module of the same name is already built; a C map here would redefine it.
+            continue
+        mm = d / "module.modulemap"
+        if mm.is_file():
+            cflags += ["-Xcc", "-fmodule-map-file=%s" % mm, "-Xcc", "-I%s" % d]
+            if (d / "include").is_dir():
+                cflags += ["-Xcc", "-I%s" % (d / "include")]
+    ffinc = work / "ffmpeg-include" / ".ok"
+    if ffinc.is_file():
+        cflags += ["-Xcc", "-I%s" % ffinc.read_text().strip()]
     cflags += ["-Xcc", "-fmodule-map-file=%s" % (Path(args.stubs) / "IOKit/module.modulemap"),
                "-Xcc", "-I%s" % (Path(args.stubs) / "IOKit")]
 
@@ -77,7 +178,13 @@ def main():
               "-suppress-warnings", "-module-cache-path", str(cache),
               "-I", str(stubmod), "-I", str(modout)] + cflags
 
+    stubidx = stub_member_index(args.stubs)
+    ambig_cache = {}
     clean = red = objc_files = 0
+    cascade = 0
+    platform = 0
+    platform_files = 0
+    all_errors = []
     total = 0
     first = ""
     objc_sites = []
@@ -91,10 +198,12 @@ def main():
             print("perfile: RED %s TIMEOUT" % f)
             red += 1
             continue
+        hard = [l for l in out.splitlines() if ": error: " in l and not l.startswith(f + ":")]
         own = [l for l in out.splitlines()
                if DIAG.match(l) and ": error: " in l and l.startswith(f + ":")]
         objc = [l for l in own if OBJC.search(l)]
         real = [l for l in own if l not in objc]
+        all_errors.extend(real)
         if objc:
             objc_files += 1
             src = Path(f).read_text(errors="replace").splitlines()
@@ -104,6 +213,62 @@ def main():
                 text = src[line_no - 1] if 0 < line_no <= len(src) else ""
                 sel = SELECTOR.search(text)
                 objc_sites.append((f, line_no, sel.group(1).strip() if sel else "(not a #selector line)"))
+        # A #selector site cannot compile on Linux, and its error poisons the whole expression, so the
+        # frontend then reports inference failures downstream of it ("cannot infer contextual base",
+        # "requires a contextual type"). Those are counted as CASCADE, never as product errors: the
+        # cause is the Objective-C site, which is reported as its own class.
+        if objc and real:
+            casc = [e for e in real if CASCADE.search(e)]
+            if casc:
+                real = [e for e in real if e not in casc]
+                cascade += len(casc)
+        # A platform limit (owner decision 2026-12-22): a framework member our stub declares, that
+        # Linux cannot mark @objc, so an extension may not override it here although a Mac build can.
+        # Counted only when the stub really declares that member; the member and its stub file are
+        # printed, and the count stays visible in the summary.
+        if real:
+            amb = []
+            keep2 = []
+            for e in real:
+                m = AMBIGUOUS.search(e)
+                if m:
+                    name = m.group(1) or m.group(2)
+                    mods = ambiguous_modules(name, swiftc, common, ambig_cache)
+                    if len(mods) > 1:
+                        d = DIAG.match(e)
+                        print("perfile: platform %s:%s:%s member=%s stub=%s (iki Clang modulu)" % (
+                            f, d.group(2) if d else "", d.group(3) if d else "", name, "+".join(mods)))
+                        amb.append(e)
+                        platform += 1
+                        continue
+                keep2.append(e)
+            real = keep2
+        if real:
+            plat = []
+            keep = []
+            for e in real:
+                why = platform_override(e, stubidx)
+                if why:
+                    plat.append((e, why))
+                else:
+                    keep.append(e)
+            if plat:
+                for e, why in plat:
+                    m = DIAG.match(e)
+                    print("perfile: platform %s:%s:%s member=%s" % (f, m.group(2) if m else "", m.group(3) if m else "", why))
+                platform += len(plat)
+                platform_files += 1
+                real = keep
+        if not real and not objc and hard and p.returncode != 0:
+            # The frontend failed before it could say anything about this file (a module that will not
+            # load, a module map redefinition). Counting that as clean would be a false green.
+            red += 1
+            total += len(hard)
+            if not first:
+                first = hard[0].split(": error: ", 1)[-1][:140]
+            print("perfile: RED %s MODULE-LOAD errors=%d first=%s" % (
+                f, len(hard), hard[0].split(": error: ", 1)[-1][:120]))
+            continue
         if real:
             red += 1
             total += len(real)
@@ -114,13 +279,47 @@ def main():
             if args.names:
                 for e in real[:5]:
                     print("perfile:   " + e)
-        elif not objc:
+        elif objc:
+            pass
+        elif platform_files and plat and not real:
+            pass
+        else:
             clean += 1
 
     for f, line_no, sym in objc_sites[:40]:
         print("perfile: objc-site %s:%d symbol=%s" % (f, line_no, sym))
-    print("perfile: files=%d clean=%d red=%d objc-files=%d objc-sites=%d errors=%d first=%s" % (
-        len(files), clean, red, objc_files, len(objc_sites), total, first or "-"))
+
+    if args.classify:
+        # The rule: a name declared somewhere in our own trees is a CONTEXT gap (a module this run could
+        # not compile), a name with an Apple prefix is a STUB gap, and a name declared nowhere is a
+        # PRODUCT error. Measured by searching the trees, not by asking the compiler twice.
+        roots = [Path(r) for r in (args.search or [args.tree])]
+        names = sorted({m.group(1) for m in (CANNOT.search(e) for e in all_errors) if m})
+        classes = {"product": [], "stub": [], "context": []}
+        for name in names:
+            found = False
+            for root in roots:
+                if root.is_dir():
+                    hit = subprocess.run(["grep", "-rlE",
+                                          r"(class|struct|enum|protocol|typealias|actor) %s\b" % name,
+                                          str(root)], capture_output=True, text=True)
+                    if hit.returncode == 0 and hit.stdout.strip():
+                        found = True
+                        break
+            if found:
+                classes["context"].append(name)
+            elif name.startswith(("NS", "CG", "CA", "CT", "CV", "CM", "CI", "MTK", "MTL", "AV",
+                                  "VT", "AX", "CF", "UT", "VN", "GL", "UI", "PDF", "SC", "CL")):
+                classes["stub"].append(name)
+            else:
+                classes["product"].append(name)
+        print("perfile: classify product=%d stub=%d context=%d" % (
+            len(classes["product"]), len(classes["stub"]), len(classes["context"])))
+        for kind in ("product", "stub", "context"):
+            if classes[kind]:
+                print("perfile:   %s: %s" % (kind, ", ".join(classes[kind])))
+    print("perfile: files=%d clean=%d red=%d objc-files=%d objc-sites=%d cascade=%d platform=%d platform-files=%d errors=%d first=%s" % (
+        len(files), clean, red, objc_files, len(objc_sites), cascade, platform, platform_files, total, first or "-"))
     print("perfile: boundary: primary-file typecheck against stub surfaces on Linux, not a Mac build; "
           "objc sites are outside what this gate can check.")
     return 0 if red == 0 else 1

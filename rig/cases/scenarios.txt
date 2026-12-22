@@ -24,3 +24,5 @@ cases/clean.swift	0	(no diagnostics)
 # stub gap (owner's red build 03:52, SidebarUI.swift:42:9). If this case ever reports a gap or silence,
 # the gate is lying about the tree.
 cases/undeclared-symbol.swift	42	cannot find 'applySmoothToSubviews' in scope
+cases/objc-override-platform.swift	9	cannot be overridden from extension
+cases/objc-override-wrong.swift	9	method does not override any method from its superclass

@@ -301,3 +301,53 @@ public enum CGEventType: UInt32 {
     case otherMouseDragged = 27
 }
 public typealias CGMouseButton = UInt32
+
+// CFMachPort is a CoreFoundation type; CoreGraphics re-exports CoreFoundation, so it is declared
+// here. Apple: CFMachPort.h.
+public class CFMachPort: NSObject {}
+public func CFMachPortCreateRunLoopSource(_ allocator: CFAllocator?, _ port: CFMachPort,
+                                          _ order: CFIndex) -> CFRunLoopSource? { nil }
+
+// Apple: CGEvent.tapEnable(tap:enable:) / tapDisable(tap:) are class methods on CGEvent.
+public enum CGEventTapLocation: UInt32 {
+    case cghidEventTap = 0
+    case cgSessionEventTap = 1
+    case cgAnnotatedSessionEventTap = 2
+}
+
+public extension CGEvent {
+    // Apple: CGEventTapEnable(CGEventTapRef tap, bool enable) - the tap is a CFMachPort, not a
+    // CGEventTapLocation (that one is only the argument of tapCreate).
+    class func tapEnable(tap: CFMachPort, enable: Bool) {}
+    class func tapDisable(tap: CFMachPort) {}
+}
+
+// Apple CoreGraphics: CGMutablePath.addPath(_:) and addPath(_:transform:).
+extension CGMutablePath {
+    public func addPath(_ path: CGPath) {}
+    public func addPath(_ path: CGPath, transform: CGAffineTransform) {}
+}
+
+// Apple CoreGraphics/Foundation: CGRect.debugDescription, the CustomDebugStringConvertible form the
+// tree prints. Linux's Foundation CGRect does not carry it.
+import Foundation
+extension CGRect {
+    public var debugDescription: String { "({{x}}, {{y}}, {{w}}, {{h}})" }
+}
+
+// Apple CoreGraphics: CGError and the cursor calls (CGDisplayHideCursor / CGDisplayShowCursor take a
+// CGDirectDisplayID and answer a CGError).
+public enum CGError: Int32 {
+    case success = 0
+    case failure = 1000
+    case illegalArgument = 1001
+    case invalidConnection = 1002
+    case invalidContext = 1003
+    case cannotComplete = 1004
+    case notImplemented = 1006
+}
+public func CGDisplayHideCursor(_ display: CGDirectDisplayID) -> CGError { .success }
+public func CGDisplayShowCursor(_ display: CGDirectDisplayID) -> CGError { .success }
+
+// Apple CoreGraphics: CGMainDisplayID() -> CGDirectDisplayID.
+public func CGMainDisplayID() -> CGDirectDisplayID { 0 }

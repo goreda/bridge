@@ -10,3 +10,13 @@
 // what makes the rig measure the Darwin call site.
 public let RUSAGE_SELF: Int32 = 0
 public func getrusage(_ who: Int32, _ usage: UnsafeMutablePointer<rusage>?) -> Int32 { 0 }
+
+// Apple Darwin: thread_t is a Mach thread port (mach_port_t, a UInt32).
+public typealias thread_t = UInt32
+
+// Apple Darwin: struct stat carries st_birthtimespec, the file's creation time. Glibc's stat has no
+// such field, so it is declared here with the Darwin name.
+extension stat {
+    public var st_birthtimespec: timespec { st_mtim }
+}
+

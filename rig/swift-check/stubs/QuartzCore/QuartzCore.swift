@@ -90,6 +90,11 @@ open class CATextLayer: CALayer {
 }
 
 public struct CATransform3D {
+    // Apple QuartzCore: the 4x4 matrix's sixteen CGFloat fields (m41/m42/m43 are the translation).
+    public var m11: CGFloat = 1, m12: CGFloat = 0, m13: CGFloat = 0, m14: CGFloat = 0
+    public var m21: CGFloat = 0, m22: CGFloat = 1, m23: CGFloat = 0, m24: CGFloat = 0
+    public var m31: CGFloat = 0, m32: CGFloat = 0, m33: CGFloat = 1, m34: CGFloat = 0
+    public var m41: CGFloat = 0, m42: CGFloat = 0, m43: CGFloat = 0, m44: CGFloat = 1
     public init() {}
 }
 public let CATransform3DIdentity = CATransform3D()
@@ -218,3 +223,22 @@ open class CAReplicatorLayer: CALayer {
 // Established by: Apple's QuartzCore documentation - CATextLayer's remaining members the tree sets
 // (truncationMode, allowsFontSubpixelQuantization, contentsScale is on CALayer).
 // Nothing added here: the members the call sites use are already declared above.
+
+// Apple QuartzCore: CALayer.presentation() returns the layer's current presentation copy.
+extension CALayer {
+    open func presentation() -> Self? { self }
+}
+
+// Apple QuartzCore: CATransform3DMakeTranslation, CATransaction.flush(), CALayer.sublayerTransform.
+public func CATransform3DMakeTranslation(_ tx: CGFloat, _ ty: CGFloat, _ tz: CGFloat) -> CATransform3D {
+    var t = CATransform3DIdentity; t.m41 = tx; t.m42 = ty; t.m43 = tz; return t
+}
+extension CATransaction {
+    open class func flush() {}
+}
+extension CALayer {
+    open var sublayerTransform: CATransform3D {
+        get { CATransform3DIdentity }
+        set { }
+    }
+}
