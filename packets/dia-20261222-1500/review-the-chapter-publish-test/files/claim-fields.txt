@@ -1,0 +1,17 @@
+# Rule 177: the fields this card's claim names, and the literal strings files/check.py reads for each.
+B1
+B2
+B3
+B4
+B5
+verdict
+evidence
+reason
+CLAIM
+settled
+not-settled
+not-applicable
+RECEIPT
+claims=
+answered=
+failures=
