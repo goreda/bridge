@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""implement-a-released-token-is-not-a-duplicate-commit: the capture must show the token ledger - what state a token was in,
-what the caller asked for, and which answer came back."""
+"""review-the-released-token-refusal-spec: the capture must show the token ledger - what state a token was in, what the
+caller asked for, and which answer came back."""
 import pathlib
 import re
 import sys
@@ -68,18 +68,7 @@ check('keeps-a-second-release-is-a-duplicate',
       'releasing a token that was already released answers duplicateToken: %s'
       % ('; '.join(bad) or 'the second release answered duplicateToken'))
 
-# The card's own neutrality, measured as shapes rather than as names: a label shaped like a product label, a line anchor, a
-# source file name, a commit or blob digest, and a code assignment or comparison. No pattern writes a product name, so this
-# file carries no identity of its own.
-NEUTRAL = [
-    r'[A-Za-z][A-Za-z0-9_-]*-mac',
-    r':\d{1,4}\b',
-    r'\.(swift|js|mjs)\b',
-    r'\b[0-9a-f]{40}\b',
-    r'\b[0-9a-f]{64}\b',
-    r'kind\s*=',
-    r'integrity\s*==',
-]
+NEUTRAL = [r'[A-Za-z][A-Za-z0-9_-]*-mac', r':\d{1,4}\b', r'\.(swift|js|mjs)\b', r'\b[0-9a-f]{40}\b', r'\b[0-9a-f]{64}\b', r'kind\s*=', r'integrity\s*==']
 neutral = 'unreproducible' in spec.lower() and not any(re.search(pat, spec) for pat in NEUTRAL)
 check('keeps-the-card-names-no-product-bytes',
       ev and neutral,

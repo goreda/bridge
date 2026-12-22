@@ -1,0 +1,9 @@
+source	shipped_file	lines	bytes	sha256	what
+the card carries no base bytes: the statement under review travels with this packet and nothing is applied to any tree	files/fixtures/correct.txt	-	461	4a97951892ce184fab26a38ee798ef7f67f05c91fcd2188170a5ca6885b684f8	the correct synthetic capture the acceptance measures
+desk, the four field arms over the same protocol	files/fixtures/arm1.txt	-	462	e9aa23f6edf37f986ad4a92b221f42ed015aec1c4cda3283cd25071825d89432	arm1: one field edited on one call
+desk, the four field arms over the same protocol	files/fixtures/arm2.txt	-	460	4937e877bb52658018620697a24b034aba3c3904d39a4bed7ae6a069f29cec77	arm2: one field edited on one call
+desk, the four field arms over the same protocol	files/fixtures/arm3.txt	-	460	eb7647ba84ff4114adcca89461946b63f7144cda73636c357a6c4b566250d8a9	arm3: one field edited on one call
+desk, the four field arms over the same protocol	files/fixtures/arm4.txt	-	461	72248bbf86eb5c51c8daf6e2eabbd3a0d168266bf385a511e79a2d3d7269d9fd	arm4: one field edited on one call
+desk, the arm that empties the capture	files/fixtures/arm5.txt	-	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	arm5: the capture emptied, so every rule has to be red on its own evidence condition
+desk, the five arms applied to whichever capture the run was given	files/mutate.py	-	1511	86ccec7ff3a3810c2b9d5d253af2955ebd5e5c1285566e7bce5667ec0c11505a	the same five arms as one-field edits, so any capture can be measured
+desk, the arm map	files/arms.tsv	-	200	8d42076d241d0e6cb124b2c26f837927e66e8ef83e74153864fb0c4a64ad00a5	which rule each arm breaks

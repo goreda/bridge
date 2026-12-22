@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The five arms of implement-a-released-token-is-not-a-duplicate-commit as one-field edits.
+"""The five arms of review-the-released-token-refusal-spec as one-field edits.
 
 usage: mutate.py <arm> <capture>
 """
