@@ -27,3 +27,38 @@ A green that rests on undeclared stub gaps accepts the next one. So a target's g
 the diagnostics that are declared: the accepted baseline and the declared stub holes are the full list
 of what the run did not check, and the count of declared gaps travels with the result - a verdict
 without that count is not a verdict, it is a number.
+
+## Reproducing the gate on one file
+
+A gate run is worth what its preconditions are worth, so here is the whole recipe rather than the command alone.
+
+1. **Toolchain.** Swift 6.0.3 RELEASE for Ubuntu 22.04, unpacked in the Swift tarball layout. `perfile` resolves
+   `swiftc` as `<swift-home>/usr/bin/swiftc`, defaulting to `$SWIFT_HOME` or
+   `~/.swift-check/swift-6.0.3-RELEASE-ubuntu22.04`. It is not looked up on `PATH`, and looking for it there is how a
+   run gets reported as "no toolchain" when the toolchain is present.
+2. **Stub set.** `rig/swift-check/stubs-e`, built by its own builder: `rig/swift-check/stubs-e/build-all-stubs.sh
+   <work>/stubmod` prints `swift modules: 33` and the two Clang modules' flags, and the printed flags are checked - a
+   file importing both Clang modules typechecks with them as printed. This set is **not** the tree's default set, and
+   it is **not** a superset of it: `rig/swift-check/stubs-e/SET-E-DELTA.txt` is the difference file by file, with the
+   counts. A run's provenance line names which set it measured, so the two are never confused.
+3. **App modules.** `rig/apptarget --tree <tree> --app <tree>/Sources/gor --stubs rig/swift-check/stubs-e --work <work>
+   --stub-missing --ffmpeg <ffmpeg include dir>`. It prints module-failure lines for the Mac-only modules and still
+   writes empty stubs for them into `<work>/stubout`; that is the designed path, not a failure to work around.
+   **Precondition:** an ffmpeg 7.1 include tree (the `libav*` directories). It is not in this repository, and a clean
+   clone does not have one. Named here so a run without it fails at the module pass instead of measuring nothing and
+   calling the result clean.
+4. **Manifest.** One line: the tree-relative path of the file being measured.
+5. **The gate.** `rig/gate --tree <tree> --perfile "rig/perfile --stubs rig/swift-check/stubs-e --stub-modules
+   <work>/stubmod --modules <work>/appmod --work <work> --prepend-import Darwin --prepend-import FoundationNetworking
+   --xcc-flag=-fmodule-map-file=rig/swift-check/stubs-e/OpenGL/module.modulemap --xcc-flag=-Irig/swift-check/stubs-e/OpenGL"
+   --manifest <list> --stub-set gor-stubs-20261222e`
+   The provenance line names the tree, the stub set and its sha1, the modules, the cache, the toolchain, the locale and
+   the timezone. A run that does not print it is not comparable with one that does.
+6. **Two properties of the environment, both measured.** The module cache is bound to its absolute path, and so are
+   baseline keys: move or recreate the work directory and every file fails with a PCH-path error that reads like a
+   whole-target regression. And a green that rests on accepted diagnostics accepts the next one, which is why the
+   accepted count travels with the verdict.
+
+A stub set that makes one file measure clean can make another file measure clean for the wrong reason. The defence is
+that every run names its set and every set's delta from the default is written down, not that the sets are kept in step
+by hand.
