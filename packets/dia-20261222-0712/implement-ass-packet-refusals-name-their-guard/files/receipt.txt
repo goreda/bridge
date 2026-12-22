@@ -1,11 +1,12 @@
 $ bash run.sh
-PASS keeps-the-correct-capture-is-green mode=synthetic capture=files/fixtures/correct.txt sha256=77c69ca543778e41432b64b288fdbd2467774fa1774e2e8c81ed1c696af1b5b2 rc=0 pass=8 fail=0
+PASS keeps-the-correct-capture-is-green mode=synthetic capture=files/fixtures/correct.txt sha256=007488aa94237c45ab4101722f452a95a1075861bcf6e31e1ecbae5edb0a6026 rc=0 pass=9 fail=0
 PASS reverse-arm1-red-on-its-own-check-only expected=keeps-the-decode-entry-names-ass-refusals got=keeps-the-decode-entry-names-ass-refusals
 PASS reverse-arm2-red-on-its-own-check-only expected=keeps-the-shipped-read-answers-nil got=keeps-the-shipped-read-answers-nil
 PASS reverse-arm3-red-on-its-own-check-only expected=keeps-the-guard-order-is-the-shipped-one got=keeps-the-guard-order-is-the-shipped-one
-PASS reverse-arm4-red-on-its-own-check-only expected=every-check-red got=8 red of 8
+PASS reverse-arm4-red-on-its-own-check-only expected=every-check-red got=9 red of 9
 PASS reverse-arm5-red-on-its-own-check-only expected=adds-the-ass-refusals-have-their-own-cases got=adds-the-ass-refusals-have-their-own-cases
 PASS reverse-arm6-red-on-its-own-check-only expected=keeps-a-missing-format-parses-with-the-default got=keeps-a-missing-format-parses-with-the-default
-PASS reverse-arm7-red-on-its-own-check-only expected=adds-the-ass-refusals-have-their-own-cases got=adds-the-ass-refusals-have-their-own-cases
-RECEIPT implement-ass-packet-refusals-name-their-guard checks=8 fail=0 mode=synthetic capture=files/fixtures/correct.txt sha256=77c69ca543778e41432b64b288fdbd2467774fa1774e2e8c81ed1c696af1b5b2
+PASS reverse-arm7-red-on-its-own-check-only expected=keeps-the-field-count-is-the-count-the-payload-had got=keeps-the-field-count-is-the-count-the-payload-had
+PASS reverse-arm8-red-on-its-own-check-only expected=keeps-the-field-count-is-the-count-the-payload-had got=keeps-the-field-count-is-the-count-the-payload-had
+RECEIPT implement-ass-packet-refusals-name-their-guard checks=9 fail=0 mode=synthetic capture=files/fixtures/correct.txt sha256=007488aa94237c45ab4101722f452a95a1075861bcf6e31e1ecbae5edb0a6026
 rc=0

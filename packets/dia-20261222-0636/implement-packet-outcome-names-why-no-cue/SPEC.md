@@ -42,8 +42,7 @@ The packet carries a synthetic capture of one small protocol, written by the des
 (protocol `/3`): a served call's track is held to the declaration for the stream it resolved to, and this card's own
 synthetic capture is held to the mapping the card declares - `sub-0` carries `1` and `sub-1` carries `2` - so an identity
 that agrees with itself but not with the card is red as well. A `/2` capture carries no `STREAM` line, and this rule is
-then red on it: `capture-cue-session-48c31ab4` is a `/2` capture, so that one rule is red there until a `/3` capture is
-taken. Each `CALL` line is one call: the index asked, whether that stream is
+then red on it: an older private `/2` capture lacks stream declarations and is insufficient for this rule. Each `CALL` line is one call: the index asked, whether that stream is
 registered and selected, the outcome the named read answered with its reason, what the shipped read answered, and which
 counters moved. A `SEQ` line says how many sequence indices the stream consumed. `files/check.py` reads the contract from
 those lines.

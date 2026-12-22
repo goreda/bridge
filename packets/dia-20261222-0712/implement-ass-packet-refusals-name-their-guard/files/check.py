@@ -49,18 +49,30 @@ def model_case(row):
 
 
 def expected_case(row):
-    """The case a refusal has to answer: the model's guard, and for the field-count guard the number the guard itself
-    reported. A count read off the row's own reason would let a wrong number stand as long as it was a number."""
+    """The case a refusal has to answer: the guard model's answer for the rules this row breaks, by name. The number a
+    count-carrying case brings with it is not read here - it is counted from the payload in the field-count rule below,
+    because a number taken from the row itself can agree with itself and still be wrong."""
     want = model_case(row)
     if want is None:
         return None, 'the guard model could not answer for violates=%r' % row.get('violates', '')
-    if want != 'fieldCountMismatch':
-        return want, ''
-    fired = row.get('fired', '')
-    inner = fired[len('fieldCountMismatch('):-1] if fired.startswith('fieldCountMismatch(') and fired.endswith(')') else ''
-    if not inner.isdigit():
-        return None, 'the row breaks field-count and its guard reported no count (%r)' % fired
-    return 'fieldCountMismatch(%s)' % inner, ''
+    return want, ''
+
+
+def case_name(value):
+    """A field's case without the number a count-carrying case carries: `assRefused(fieldCountMismatch(5))` and
+    `fieldCountMismatch(5)` both answer `fieldCountMismatch`."""
+    v = value or ''
+    if v.startswith('assRefused(') and v.endswith(')'):
+        v = v[len('assRefused('):-1]
+    return v.split('(', 1)[0]
+
+
+def number_in(value):
+    """The number inside a case, or None when the case carries none."""
+    v = value or ''
+    if v.startswith('assRefused(') and v.endswith(')'):
+        v = v[len('assRefused('):-1]
+    return v[v.index('(') + 1:-1] if v.endswith(')') and '(' in v else None
 
 # The evidence condition: the capture carries the whole protocol - nine calls, six refusals, the payload without a
 # Format line and a clean one. A capture that carries less is red on every rule below, not green on the rules it did
@@ -83,7 +95,7 @@ for c in refused:
     got = c.get('reason', '')
     if why:
         case_bad.append('%s: %s' % (c.get('case') or c.get('idx'), why))
-    elif got != want:
+    elif case_name(got) != want:
         case_bad.append('%s breaks %s and answers %s, the model says %s'
                         % (c.get('case') or c.get('idx'), c.get('violates'), got, want))
 check('adds-the-ass-refusals-have-their-own-cases',
@@ -127,9 +139,8 @@ for c in refused:
     if why:
         checked_bad.append('%s: %s' % (c.get('case') or c.get('idx'), why))
         continue
-    expected = 'notUTF8' if want == 'notUTF8' else 'assRefused(%s)' % want
-    if c.get('checked') != expected:
-        checked_bad.append('%s answers %s, the model says %s' % (c.get('case') or c.get('idx'), c.get('checked'), expected))
+    if case_name(c.get('checked')) != want:
+        checked_bad.append('%s answers %s, the model says %s' % (c.get('case') or c.get('idx'), c.get('checked'), want))
 check('keeps-the-decode-entry-names-ass-refusals',
       ev and not checked_bad
       and all(c.get('checked') == 'assAccepted' for c in parsed),
@@ -142,6 +153,43 @@ clean = [c for c in parsed if c not in header]
 check('keeps-the-clean-payload-parses',
       ev and bool(clean) and (clean[0].get('cues') or '').isdigit() and int(clean[0]['cues']) > 0,
       'a clean payload still parses to its cues')
+
+# The number a field-count refusal names is the number of fields its payload had, counted from the payload the capture
+# carries for that call. The guard's report, the named read's answer and the decode entry's report are each held to that
+# count, so a capture cannot pass by agreeing with itself: a wrong number has to disagree with the payload.
+payload_of = {}
+declared_count = {}
+for l in lines:
+    if l.startswith('PAYLOAD ') or l.startswith('FIELDS '):
+        kv = dict(t.split('=', 1) for t in l.split()[1:] if '=' in t)
+        if l.startswith('PAYLOAD '):
+            payload_of[kv.get('row')] = kv.get('text', '')
+        else:
+            declared_count[kv.get('row')] = kv.get('count', '')
+count_bad = []
+for ordinal, c in enumerate(calls, 1):
+    want, why = expected_case(c)
+    if want != 'fieldCountMismatch':
+        continue
+    text = payload_of.get(str(ordinal))
+    declared = declared_count.get(str(ordinal))
+    if text is None:
+        count_bad.append('row %d breaks field-count and the capture carries no payload to count' % ordinal)
+        continue
+    counted = len(text.split(','))
+    if declared is None or not declared.isdigit() or int(declared) != counted:
+        count_bad.append('row %d: the payload has %d fields and the capture declares %r' % (ordinal, counted, declared))
+    for field in ('fired', 'reason', 'checked'):
+        value = c.get(field)
+        if case_name(value) != want:
+            continue  # a wrong case name is the case rule's finding; this rule owns the number
+        got = number_in(value)
+        if got != str(counted):
+            count_bad.append('row %d: the payload has %d fields and %s names %s' % (ordinal, counted, field, got))
+check('keeps-the-field-count-is-the-count-the-payload-had',
+      ev and not count_bad,
+      'the count a field-count refusal names is the number of fields the payload had: %s'
+      % ('; '.join(count_bad) or 'every report is the counted number'))
 
 check('keeps-the-card-names-its-base-by-bytes',
       ev and 'f646672fbbd79200925e1a8a0397f5c4226f8aa0a42c4a6b6304d3505354a566' in spec,

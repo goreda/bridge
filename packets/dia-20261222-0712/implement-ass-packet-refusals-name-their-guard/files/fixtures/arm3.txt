@@ -3,9 +3,14 @@
 # parseASS; checked = cuesChecked. No row is labelled: the checks read the values only.
 # A payload with no usable Format line is not a refusal: the decoder adds the default Format and parses it, so that row
 # is parsed with the default and the decode entry reports assAccepted for it.
+# Protocol /3: a payload the field-count guard refused carries its own evidence, keyed by the CALL's ordinal row= - the
+# payload text, and the count the capture declares for it. The checker counts the payload itself and holds the declared
+# count, the guard's report, the named read's answer and the decode entry's report to that number.
 CALL violates=header cues=2 outcome=parsed shipped=cues(2) checked=assAccepted
 CALL violates=text fired=textFieldNotLastOrRepeated outcome=refused reason=textFieldNotLastOrRepeated shipped=nil checked=assRefused(textFieldNotLastOrRepeated)
 CALL violates=two-events fired=moreThanOneEvent outcome=refused reason=moreThanOneEvent shipped=nil checked=assRefused(moreThanOneEvent)
+PAYLOAD row=4 text=one,two,three,four,five
+FIELDS row=4 count=5
 CALL violates=field-count fired=fieldCountMismatch(5) outcome=refused reason=fieldCountMismatch(5) shipped=nil checked=assRefused(fieldCountMismatch(5))
 CALL violates=reparse fired=reparseNotOneCue outcome=refused reason=reparseNotOneCue shipped=nil checked=assRefused(reparseNotOneCue)
 CALL violates=utf8 fired=notUTF8 outcome=refused reason=notUTF8 shipped=nil checked=notUTF8

@@ -9,7 +9,7 @@ import pathlib
 import subprocess
 import sys
 
-USAGE = 'usage: mutate.py <arm> <capture>  (arm = arm1..arm7, arm4 empties the capture)'
+USAGE = 'usage: mutate.py <arm> <capture>  (arm = arm1..arm8, arm4 empties the capture)'
 HERE = pathlib.Path(__file__).resolve().parent
 MODEL = HERE / 'model' / 'guards.py'
 
@@ -99,15 +99,26 @@ def main(argv):
                             and case_of(k) != 'notUTF8' and seen_cases.count(case_of(k)) == 1)
         taken = other_case(case_of(kvs))
         lines[i] = join(head, put(kvs, reason=taken))
-    elif arm == 'arm7':                    # the field-count refusal names a number that is not the count its guard reported
+    elif arm in ('arm7', 'arm8'):
+        # The field-count refusal's number is moved off the count of the payload's own fields. arm7 moves the named read
+        # alone; arm8 moves the named read and the decode entry together, so the capture agrees with itself and only the
+        # payload can say both are wrong.
         i, head, kvs = need('payload the field-count guard refused',
-                            lambda k: 'field-count' in (get(k, 'violates') or '').split(',')
-                            and (get(k, 'fired') or '').startswith('fieldCountMismatch('))
-        fired = get(kvs, 'fired')
-        n = fired[len('fieldCountMismatch('):-1]
-        if not n.isdigit():
-            unsatisfiable('the field-count guard reported no number (%r)' % fired)
-        lines[i] = join(head, put(kvs, reason='fieldCountMismatch(%d)' % (int(n) + 4)))
+                            lambda k: (get(k, 'fired') or '').startswith('fieldCountMismatch('))
+        ordinal = [j for j, l in enumerate(lines) if l.strip().startswith('CALL ')].index(i) + 1
+        text = None
+        for l in lines:
+            if l.strip().startswith('PAYLOAD '):
+                kv = dict(t.split('=', 1) for t in l.split()[1:] if '=' in t)
+                if kv.get('row') == str(ordinal):
+                    text = kv.get('text', '')
+        if text is None:
+            unsatisfiable('the capture carries no payload for the field-count row, so its count cannot be moved off one')
+        wrong = 'fieldCountMismatch(%d)' % (len(text.split(',')) + 4)
+        if arm == 'arm7':
+            lines[i] = join(head, put(kvs, reason=wrong))
+        else:
+            lines[i] = join(head, put(kvs, reason=wrong, checked='assRefused(%s)' % wrong))
     else:
         print(USAGE, file=sys.stderr)
         return 2

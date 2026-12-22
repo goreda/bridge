@@ -47,7 +47,11 @@ here changes cue times, the slot, the identity or which payload decodes.
 
 ## The capture the acceptance measures
 
-The packet carries a synthetic capture of one small protocol, written by the desk, containing no file from that tree:
+The packet carries a synthetic capture of one small protocol, written by the desk, containing no file from that tree.
+A payload the field-count guard refused carries its own evidence (protocol `/3`): a `PAYLOAD row=<n> text=<fields>` line
+and a `FIELDS row=<n> count=<n>` line, keyed by the call's ordinal. The checker counts the payload itself and holds the
+declared count, the guard's report, the named read's answer and the decode entry's report to that number; a capture that
+carries no payload for such a call cannot measure that rule.
 `files/fixtures/correct.txt` is a correct run. Each `CALL` line is one call: the rules the payload breaks, the guard that
 answered, the outcome the named read answered with its case, what the shipped read answered, and what the decode entry
 reported. One row is the payload with no usable Format line: it is parsed with the default Format and its decode entry
@@ -66,7 +70,7 @@ whole checker red, and an empty or partial capture leaves the arms red as well.
 A patch against the base bytes at `3d3be705` that adds `AssPacketRefusal`, adds `parseASSOutcome`, routes `parseASS`
 through it, adds `.assRefused` to `CueDecodeRefusal` and reports it from `cuesChecked` - rebasing and naming the new
 sha256 if the base bytes have moved - plus an in-module witness the lab writes and runs itself,
-the seven negative arms in the shape this package uses, and one LEDGER row. The witness is the lab's evidence that each of
+the eight negative arms in the shape this package uses, and one LEDGER row. The witness is the lab's evidence that each of
 the five refusal facts reaches its own case, that a payload without a Format line is parsed with the default, and that
 the two-rule payloads are refused by the guard that tests first: it prints `WITNESS CLEAN 5`, and the desk does not
 accept a capture without it.
