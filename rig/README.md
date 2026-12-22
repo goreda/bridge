@@ -53,6 +53,9 @@ A gate run is worth what its preconditions are worth, so here is the whole recip
    `<out-dir>/MANIFEST.txt` with the file count, the byte size, the tree sha256 and the licence note, and prints the
    directory to pass to `--ffmpeg`. Measured: staged from a 7.1 source checkout, the module pass then runs with no
    `file not found` lines. A run without it fails at the module pass, which is the honest failure.
+   The script was proved by running it, not by reading it: the first version staged only `libav*`, and the module pass
+   then failed on `swscale.h` - which is why `libsw*` is staged too. A staging script that has never been run is a
+   promise about a header tree, and this one is a measurement of one.
 4. **Manifest.** One line: the tree-relative path of the file being measured.
 5. **The gate.** `rig/gate --tree <tree> --perfile "rig/perfile --stubs rig/swift-check/stubs-e --stub-modules
    <work>/stubmod --modules <work>/appmod --work <work> --prepend-import Darwin --prepend-import FoundationNetworking
