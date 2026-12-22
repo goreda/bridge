@@ -328,3 +328,4 @@ implement-overlay-trace-names-fractional-and-two-edge-overflow	in2	packets/dia-2
 report-audit-todays-sourceless-cards	1ns	packets/dia-20261222-0750/report-audit-todays-sourceless-cards	2026-12-22T07:50:00+0300	4818343619259a86fae5827fefb5e9b0bd8676d779d39a6fba69bb6e260e332d		
 implement-witness-meets-the-evidence-threshold	1ns	packets/dia-20261222-0756/implement-witness-meets-the-evidence-threshold	2026-12-22T07:56:00+0300	9584509456b04af16d79251358fb051b1371350e699ea39b6700d7403b10a5f2		
 implement-a-failed-load-can-be-retried	in2	packets/dia-20261222-1016/implement-a-failed-load-can-be-retried	2026-12-22T10:24:00+0300	3553bcaa06715d51a2eccc3b6b5db066ad54f9a50b9cb1c88e6c60629019d7ae	76d3a5bf4d196c20b14fdf741ac30f22fc30a88e808310819c30dfc3c843389b	
+implement-integrity-kind-is-bound-to-the-route	1ns	packets/dia-20261222-1102/implement-integrity-kind-is-bound-to-the-route	2026-12-22T11:02:00+0300	bc262f8f63d4f34c71fa97b22457f555fd76eef67ef7e857c67ad8016b7dc3f4		
