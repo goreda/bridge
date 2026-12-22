@@ -131,12 +131,18 @@ def main():
     ap.add_argument("--app", required=True)
     ap.add_argument("--stubs", default=str(Path(__file__).resolve().parent / "swift-check" / "stubs"))
     ap.add_argument("--work", default=str(Path(__file__).resolve().parent / ".swiftcheck"))
+    ap.add_argument("--stub-modules", default="",
+                    help="directory holding the built stub modules (default: <work>/stubmod)")
+    ap.add_argument("--modules", default="",
+                    help="directory holding the tree's built modules (default: <work>/appmod)")
     ap.add_argument("--swift-home", default=os.environ.get(
         "SWIFT_HOME", str(Path.home() / ".swift-check" / "swift-6.0.3-RELEASE-ubuntu22.04")))
     ap.add_argument("--start", type=int, default=0)
     ap.add_argument("--count", type=int, default=0, help="0 means every file from --start")
     ap.add_argument("--names", action="store_true")
     ap.add_argument("--only", default="", help="a path substring: check only the files whose path contains it")
+    ap.add_argument("--manifest", default="",
+                    help="a list of repo-relative paths, one per line: check only those files")
     ap.add_argument("--classify", action="store_true",
                     help="attribute every undefined name: product, stub or context")
     ap.add_argument("--search", action="append", default=[],
@@ -145,8 +151,12 @@ def main():
 
     swiftc = Path(args.swift_home) / "usr" / "bin" / "swiftc"
     work = Path(args.work)
-    stubmod, modout, cache = work / "stubmod", work / "appmod", work / "module-cache"
-    for d in (stubmod, modout, cache):
+    stubmod = Path(args.stub_modules) if args.stub_modules else work / "stubmod"
+    modout = Path(args.modules) if args.modules else work / "appmod"
+    cache = work / "module-cache"
+    submods = [d for d in sorted(modout.glob("*")) if d.is_dir()
+               and list(d.glob("*.swiftmodule"))] if modout.is_dir() else []
+    for d in (stubmod, modout, cache, *submods):
         d.mkdir(parents=True, exist_ok=True)
     if not (stubmod / "AppKit.swiftmodule").is_file():
         print("perfile: stub modules absent in %s" % stubmod, file=sys.stderr)
@@ -202,8 +212,21 @@ def main():
 
     common = ["-module-name", app.name, "-package-name", "gorav", "-swift-version", "5",
               "-suppress-warnings", "-module-cache-path", str(cache),
-              "-I", str(stubmod), "-I", str(modout)] + cflags
+              "-I", str(stubmod), "-I", str(modout)] + \
+             [a for d in submods for a in ("-I", str(d))] + cflags
 
+    if args.manifest:
+        want = set()
+        for line in Path(args.manifest).read_text(errors="replace").splitlines():
+            line = line.strip()
+            if not line or line.startswith("#"):
+                continue
+            want.add(str(Path(line).resolve()))
+            want.add(str((Path(args.tree) / line).resolve()))
+        files = [f for f in files if str(Path(f).resolve()) in want]
+        if not files:
+            print("perfile: manifest names no file under %s" % args.app)
+            return 2
     stubidx = stub_member_index(args.stubs)
     ambig_cache = {}
     clean = red = objc_files = 0
