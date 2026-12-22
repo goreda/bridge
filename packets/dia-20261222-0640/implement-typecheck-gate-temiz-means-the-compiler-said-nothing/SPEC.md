@@ -51,8 +51,10 @@ check each arm transcript must break and no other.
 
 ## What the lab owes
 
-A patch against the product gate that lands the same five rules - rebasing and naming the new sha256 if its bytes have
-moved - plus the three negative arms in the shape this package uses and one LEDGER row. The gate is bash; the lab runs it on
-its own toolchain and says which parts it could not run.
+The delivery on this channel is a patch against the synthetic base in this packet - the same five rules over the same five
+captures, rebasing and naming the new sha256 if that base has moved - plus the three negative arms in the shape this package
+uses and the lab's own witness, built and run against the synthetic model. The measurement is on the synthetic model:
+`bash run.sh` over the four transcripts. There is no product landing here and no product measurement here - product landing
+and product acceptance are ours, not the lab's, and the product gate's bytes are out of scope for this packet.
 
-Executable acceptance: the desk runs `bash run.sh`, which reads the four transcripts, finds the correct one green on every check and each arm transcript red on its own check alone, and prints a receipt with zero failures; the lab's patch lands on the product gate with its three arms and one LEDGER row.
+Executable acceptance: the desk runs `bash run.sh`, which reads the four transcripts, finds the correct one green on every check and each arm transcript red on its own check alone, and prints a receipt with zero failures; the lab's patch applies to the synthetic base named here with its own witness green on the synthetic model and one LEDGER row, and product landing and product acceptance are ours, not the lab's.
