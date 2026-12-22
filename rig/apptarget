@@ -308,12 +308,11 @@ def main():
     MEMBER = re.compile(r"value of type '([^']+)' has no member")
 
     def is_framework_gap(err):
-        m = CANNOT.search(err)
-        if m:
-            return m.group(1).startswith(FRAMEWORK_PREFIX)
+        # The owner's rule, in force: a name that is undefined in our own sources is a PRODUCT ERROR,
+        # never a stub gap, so `cannot find X in scope` is never reclassified here - not for a framework
+        # prefix, not for anything else. Only a missing MEMBER on a framework type is attributed to the
+        # stub surface, because that is a hole in stubs/ rather than a name the tree should declare.
         m = MEMBER.search(err)
-        # A member missing from a framework type is a hole in stubs/, not a defect in the tree. A name
-        # the file's own target should declare stays a product error.
         return bool(m) and m.group(1).split(".")[-1].startswith(FRAMEWORK_PREFIX)
 
     for app_dir in apps:
