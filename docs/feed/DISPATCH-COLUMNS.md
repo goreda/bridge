@@ -35,3 +35,12 @@ Rules that go with them:
 
 A row whose `return_kind` is empty says so rather than guessing: the older cards carry no standard demand line, so their
 kind is not derivable from the card itself. An empty cell here is a measured gap, not a `report`.
+
+## The two columns added after the five (2026-12-22, later the same evening)
+
+| # | column | promise |
+| --- | --- | --- |
+| 13 | `arms_present` | joined by card from `docs/feed/ARMS-PRESENT.tsv`: does the packet carry `files/arms.tsv`. Empty means the card is absent from that table, which is a packet with no card text, not a failed packet |
+| 14 | `pin_update` | `PIN-UPDATE` on a row whose manifest digest moved without the card being re-sent. A pin update is not a release: it does not lift a hold, and it is not a new dispatch to the lab. Empty on a row that is a dispatch |
+
+A list of new manifest shas reads like a fresh dispatch to anyone who did not write it. That is why the column exists: the row has to say whether it is a release or a pin move.
