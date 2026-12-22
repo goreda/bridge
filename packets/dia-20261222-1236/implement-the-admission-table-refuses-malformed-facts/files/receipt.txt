@@ -1,0 +1,12 @@
+PASS keeps-the-baseline-capture-is-green-in-its-phase capture=files/fixtures/before.txt sha256=7ae656eb09336604740f9a9f91286035802ee4f3454f139f89cca18f54120f7f rc=0 pass=10 fail=0
+PASS keeps-the-target-capture-is-green-in-its-phase capture=files/fixtures/after.txt sha256=d71d879e6e55973b79c4b53dae60fd76ef3272e5dcb7f2de09c0e691999dfb0d rc=0 pass=10 fail=0
+PASS reverse-arm1-red-on-its-own-check-only expected=keeps-each-row-names-the-tables-rule got=keeps-each-row-names-the-tables-rule
+PASS reverse-arm2-red-on-its-own-check-only expected=keeps-each-field-is-carried-once got=keeps-each-field-is-carried-once
+PASS reverse-arm3-red-on-its-own-check-only expected=keeps-the-capture-carries-its-own-evidence got=keeps-the-capture-carries-its-own-evidence
+PASS reverse-arm4-red-on-its-own-check-only expected=keeps-every-row-in-the-table-is-in-the-capture got=keeps-every-row-in-the-table-is-in-the-capture
+PASS reverse-arm5-red-on-its-own-check-only expected=keeps-the-table-marks-a-row-missing-exactly-where-the-answers-differ got=keeps-the-table-marks-a-row-missing-exactly-where-the-answers-differ
+PASS reverse-arm6-red-on-its-own-check-only expected=keeps-the-table-has-no-row-twice got=keeps-the-table-has-no-row-twice
+PASS reverse-arm7-red-on-its-own-check-only expected=keeps-the-counts-are-the-specs got=keeps-the-counts-are-the-specs
+PASS reverse-arm8-red-on-its-own-check-only expected=keeps-each-row-names-the-tables-rule keeps-every-row-in-the-table-is-in-the-capture keeps-the-capture-carries-its-own-evidence keeps-the-capture-names-its-phase got=keeps-each-row-names-the-tables-rule keeps-every-row-in-the-table-is-in-the-capture keeps-the-capture-carries-its-own-evidence keeps-the-capture-names-its-phase
+RECEIPT implement-the-admission-table-refuses-malformed-facts checks=10 fail=0 mode=synthetic
+rc=0

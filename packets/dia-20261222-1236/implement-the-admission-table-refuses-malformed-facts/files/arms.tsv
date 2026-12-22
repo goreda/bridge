@@ -1,0 +1,9 @@
+arm	breaks	where
+arm1	keeps-each-row-names-the-tables-rule	capture
+arm2	keeps-each-field-is-carried-once	capture
+arm3	keeps-the-capture-carries-its-own-evidence	capture
+arm4	keeps-every-row-in-the-table-is-in-the-capture	capture
+arm5	keeps-the-table-marks-a-row-missing-exactly-where-the-answers-differ	table
+arm6	keeps-the-table-has-no-row-twice	table
+arm7	keeps-the-counts-are-the-specs	spec
+arm8	keeps-each-row-names-the-tables-rule keeps-every-row-in-the-table-is-in-the-capture keeps-the-capture-carries-its-own-evidence keeps-the-capture-names-its-phase	capture

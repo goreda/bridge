@@ -1,0 +1,22 @@
+# the baseline capture: the answers the base gives today, one line per row of the table
+PHASE before
+EVIDENCE rows=19
+ROW id=R1 verdict=admit rule=admitted
+ROW id=R2 verdict=admit rule=admitted
+ROW id=R3 verdict=admit rule=admitted
+ROW id=R4 verdict=reject rule=container-not-admitted
+ROW id=R5 verdict=reject rule=video-codec-not-admitted
+ROW id=R6 verdict=reject rule=video-count
+ROW id=R7 verdict=reject rule=audio-count
+ROW id=R8 verdict=reject rule=muxed-audio-profile
+ROW id=R9 verdict=reject rule=other-streams
+ROW id=R10 verdict=reject rule=scheme-missing
+ROW id=R11 verdict=reject rule=scheme-not-admitted
+ROW id=M1 verdict=reject rule=container-not-admitted
+ROW id=M2 verdict=reject rule=container-not-admitted
+ROW id=M3 verdict=reject rule=video-codec-not-admitted
+ROW id=M4 verdict=reject rule=muxed-audio-profile
+ROW id=M5 verdict=reject rule=video-count
+ROW id=M6 verdict=reject rule=audio-count
+ROW id=M7 verdict=reject rule=other-streams
+ROW id=M8 verdict=admit rule=admitted

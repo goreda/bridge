@@ -1,0 +1,24 @@
+# Rule 177: the fields this card's claim names, and the literal strings files/check.py reads for each.
+row
+container
+videoCodec
+videoCount
+audioCount
+otherCount
+subtitleCount
+audioCodec
+source
+url
+verdict
+rule
+rule_today
+rule_after
+status
+today
+missing
+PHASE
+EVIDENCE
+ROW
+malformed-name
+malformed-count
+admitted

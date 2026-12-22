@@ -1,0 +1,6 @@
+source	shipped_file	lines	bytes	sha256	what
+the card carries no base bytes: the table and the two captures travel with this packet and nothing is applied to any tree	files/table.tsv	-	1909	6d442762bb34a7d54be02a0b7d20ddf6dc5f73c18f32ea702d9596268b88b31f	the admission table: nineteen rows, eleven answered today, eight missing
+desk, the baseline capture read off the base bytes	files/fixtures/before.txt	-	992	7ae656eb09336604740f9a9f91286035802ee4f3454f139f89cca18f54120f7f	the answers the base gives today, one line per table row, phase before
+desk, the target capture the change owes	files/fixtures/after.txt	-	975	d71d879e6e55973b79c4b53dae60fd76ef3272e5dcb7f2de09c0e691999dfb0d	the answers the change must give, one line per table row, phase after
+desk, the eight arms applied to a capture or to the table	files/mutate.py	-	4573	5c96717aee07da3f1b2739c9d7308eda8e7827583775ba5fc76f7eaa295839fc	each arm as one edit, so any capture can be measured
+desk, the arm map	files/arms.tsv	-	568	051767b0d754ebef734f846ee1ffebc12a38e49ddebb15b062a079a13584118f	which rule each arm breaks, and which file it edits
