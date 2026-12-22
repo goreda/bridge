@@ -270,17 +270,50 @@ def same_claim_without_retired(f, t, base):
     return line_key(f, old) in base
 
 
+def dispatch_header(text=None):
+    """The column names of docs/DISPATCH.tsv, for this tree or for origin/main's copy."""
+    if text is None:
+        text = (ROOT / 'docs' / 'DISPATCH.tsv').read_text(encoding='utf-8').splitlines()[0]
+    return text.split('\t')
+
+
+CLAIM_COLUMNS = ['card', 'lab', 'dispatched_at', 'packet_commit', 'superseded_packet_commit', 'status', 'verdict_source']
+
+
+def claim_signature(cells, header):
+    """The seven claim columns of a DISPATCH row, read by header name.
+
+    By name, not by index: the file has grown twice tonight (five columns on 2026-12-22, then arms_present), and an
+    index-counted signature would compare a status cell against a column that did not exist when the row was written.
+    """
+    out = []
+    for k in CLAIM_COLUMNS:
+        i = header.index(k) if k in header else None
+        out.append(cells[i] if i is not None and i < len(cells) else '')
+    return tuple(out)
+
+
+_ORIGIN_HEAD = None
+
+
+def origin_dispatch_header():
+    global _ORIGIN_HEAD
+    if _ORIGIN_HEAD is None:
+        text = git('show', 'origin/main:docs/DISPATCH.tsv') or ''
+        _ORIGIN_HEAD = dispatch_header(text.splitlines()[0]) if text.splitlines() else dispatch_header()
+    return _ORIGIN_HEAD
+
+
 def same_claim_with_appended_columns(f, t, base):
     """True when a DISPATCH line differs from its origin/main row only by cells appended after the claim.
 
-    2026-12-22: five columns (`return_kind`, `integrator`, `target_tree`, `landing_commit`, `verified_at`) were
-    appended to docs/DISPATCH.tsv, so every row's text moved. This gate keys a receipt on its own text, so it read
-    the whole ledger as new claims and refused 395 pre-gate rows for a digest they never had - the same shape as the
-    retired `landed_at` cell above, one column over. A row whose seven claim columns are unchanged and which only
-    gained trailing cells is the same claim: the appended cells carry no outcome (docs/feed/DISPATCH-COLUMNS.md says
-    so and the row's status and verdict_source are what a claim lives in), so they cannot turn a row that was not a
-    receipt into one. As with the retired cell, the older text still has to be in the baseline - a row cannot be
-    reworded and keep the pass.
+    2026-12-22: five columns (`return_kind`, `integrator`, `target_tree`, `landing_commit`, `verified_at`) were appended
+    to docs/DISPATCH.tsv, and later `arms_present`, so every row's text moved. This gate keys a receipt on its own text,
+    so it read the whole ledger as new claims and refused 395 pre-gate rows for a digest they never had - the same shape
+    as the retired `landed_at` cell, one column over. A row whose seven claim columns are unchanged and which only gained
+    trailing cells is the same claim: the appended cells carry no outcome (docs/feed/DISPATCH-COLUMNS.md says so, and a
+    claim lives in status and verdict_source), so they cannot turn a row that was not a receipt into one. As with the
+    retired cell, the older text still has to be in the baseline - a row cannot be reworded and keep the pass.
     """
     if f != 'docs/DISPATCH.tsv':
         return False
@@ -291,10 +324,7 @@ def same_claim_with_appended_columns(f, t, base):
     if not old:
         return False
     o = old.split('\t')
-    if len(o) < 7:
-        return False
-    oo = o[:5] + o[6:] if len(o) >= 8 else o
-    if oo != c[:7]:
+    if claim_signature(o, origin_dispatch_header()) != claim_signature(c, dispatch_header()):
         return False
     return line_key(f, old) in base
 
