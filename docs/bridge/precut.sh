@@ -75,7 +75,11 @@ echo "== the claim's fields are read by the checker (rule 177)"
 # Rule 177 is a gate, and this is where it runs: every packet this cut adds or changes must carry
 # files/claim-fields.txt, and every field on that list must appear in the card's own checker. A field the claim
 # names and the checker never reads is the shape that cost nine re-cut rounds on 2026-12-21.
-CLAIM_DIRS=$( { git diff HEAD --name-only --diff-filter=ACMR; git diff origin/main...HEAD --name-only --diff-filter=ACMR; git ls-files --others --exclude-standard; } | awk -F/ '$1=="packets" && NF>=3 {print $1"/"$2"/"$3}' | sort -u )
+# 2026-12-22 (main's ruling): rule 177 binds a card the cut CREATES, or one whose CLAIM TEXT the cut changes.
+# A packet whose manifest was re-measured, and whose card text was not touched, is not a card this cut is making
+# a claim about - the same defect as a receipt gate that read every row as a new claim. So this list is the
+# packets whose SPEC.md this cut adds or changes, and a manifest-only repair does not enter it.
+CLAIM_DIRS=$( { git diff --name-only --diff-filter=AM HEAD -- 'packets/*/SPEC.md'; git diff --name-only --diff-filter=AM origin/main...HEAD -- 'packets/*/SPEC.md'; git ls-files --others --exclude-standard -- 'packets/*/SPEC.md'; } | awk -F/ '$1=="packets" && NF>=3 {print $1"/"$2"/"$3}' | sort -u )
 if [ -n "$CLAIM_DIRS" ]; then
   python3 tools/check-claim-fields.py $CLAIM_DIRS || fail=1
 else
