@@ -15327,3 +15327,6 @@ packets/dia-20261222-1256/review-the-malformed-fact-precheck/files/pins.tsv	brid
 packets/dia-20261222-1256/review-the-malformed-fact-precheck/files/receipt.txt	bridge@fb309fa1dcc381e5a519c592083856ac997b443a	review-the-malformed-fact-precheck	2026-12-22T12:58:00+03:00				
 packets/dia-20261222-1256/review-the-malformed-fact-precheck/files/verdict-template.txt	bridge@fb309fa1dcc381e5a519c592083856ac997b443a	review-the-malformed-fact-precheck	2026-12-22T12:58:00+03:00				
 packets/dia-20261222-1256/review-the-malformed-fact-precheck/run.sh	bridge@fb309fa1dcc381e5a519c592083856ac997b443a	review-the-malformed-fact-precheck	2026-12-22T12:58:00+03:00				
+packets/dia-20261222-1400/review-the-malformed-guards-order/SPEC.md	bridge@57065e044762be901a84cc7555e7ea7e741dbbf2	review-the-malformed-guards-order	2026-12-22T13:58:00+03:00				
+packets/dia-20261222-1400/review-the-malformed-guards-order/files/check.py	bridge@57065e044762be901a84cc7555e7ea7e741dbbf2	review-the-malformed-guards-order	2026-12-22T13:58:00+03:00				
+packets/dia-20261222-1400/review-the-malformed-guards-order/run.sh	bridge@57065e044762be901a84cc7555e7ea7e741dbbf2	review-the-malformed-guards-order	2026-12-22T13:58:00+03:00				
