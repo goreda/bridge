@@ -15619,3 +15619,12 @@ packets/dia-20261222-1400/review-the-malformed-guards-order/files/pins.tsv	bridg
 packets/dia-20261222-1400/review-the-observation-surface-publish-sites/files/pins.tsv	bridge@161a4b9a01811098475bde880235414e7292b36f	review-the-observation-surface-publish-sites	2026-12-22T21:30:35+03:00				
 packets/dia-20261222-1400/review-the-one-tree-reference/files/pins.tsv	bridge@161a4b9a01811098475bde880235414e7292b36f	review-the-one-tree-reference	2026-12-22T21:30:35+03:00				
 packets/dia-20261222-1400/review-the-witness-scope-lines/files/pins.tsv	bridge@161a4b9a01811098475bde880235414e7292b36f	review-the-witness-scope-lines	2026-12-22T21:30:35+03:00				
+packets/dia-20261223-0030/review-the-receipt-line-resolves/MANIFEST.tsv	bridge@a48edbd2d75d238a68752bb68cdbf430e433ecd8	review-the-receipt-line-resolves	2026-12-23T00:21:15+03:00				
+packets/dia-20261223-0030/review-the-receipt-line-resolves/SPEC.md	bridge@a48edbd2d75d238a68752bb68cdbf430e433ecd8	review-the-receipt-line-resolves	2026-12-23T00:21:15+03:00				
+packets/dia-20261223-0030/review-the-receipt-line-resolves/files/check.py	bridge@a48edbd2d75d238a68752bb68cdbf430e433ecd8	review-the-receipt-line-resolves	2026-12-23T00:21:15+03:00				
+packets/dia-20261223-0030/review-the-receipt-line-resolves/files/claim-fields.txt	bridge@a48edbd2d75d238a68752bb68cdbf430e433ecd8	review-the-receipt-line-resolves	2026-12-23T00:21:15+03:00				
+packets/dia-20261223-0030/review-the-receipt-line-resolves/files/claims.tsv	bridge@a48edbd2d75d238a68752bb68cdbf430e433ecd8	review-the-receipt-line-resolves	2026-12-23T00:21:15+03:00				
+packets/dia-20261223-0030/review-the-receipt-line-resolves/files/gate.py	bridge@a48edbd2d75d238a68752bb68cdbf430e433ecd8	review-the-receipt-line-resolves	2026-12-23T00:21:15+03:00				
+packets/dia-20261223-0030/review-the-receipt-line-resolves/files/pins.tsv	bridge@a48edbd2d75d238a68752bb68cdbf430e433ecd8	review-the-receipt-line-resolves	2026-12-23T00:21:16+03:00				
+packets/dia-20261223-0030/review-the-receipt-line-resolves/files/receipt-lines.tsv	bridge@a48edbd2d75d238a68752bb68cdbf430e433ecd8	review-the-receipt-line-resolves	2026-12-23T00:21:16+03:00				
+packets/dia-20261223-0030/review-the-receipt-line-resolves/run.sh	bridge@a48edbd2d75d238a68752bb68cdbf430e433ecd8	review-the-receipt-line-resolves	2026-12-23T00:21:16+03:00				
