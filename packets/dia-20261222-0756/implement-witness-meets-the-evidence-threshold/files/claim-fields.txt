@@ -1,8 +1,0 @@
-# Rule 177: the fields this card's claim names, and the literal strings files/check.py reads for each.
-CALL 
-SEQ 
-kind
-fired
-violates
-track
-consumed
