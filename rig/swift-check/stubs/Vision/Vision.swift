@@ -1,17 +1,8 @@
-// Vision: the request surface the camera helpers, the depth runner and the effects path use
-// (Camera/Runtime.swift, Camera/GorEffects.swift, ThreeD/Depth.swift, ScreenCapture).
+// Vision: the request and observation surface used by gor's camera, effects, and depth paths.
 //
-// SOURCE OF EVERY SIGNATURE. Each class and function is Vision's documented Swift API: request
-// initialisers, VNImageRequestHandler's three initialisers and perform(_:), and the observation
-// properties each call site reads. Bodies are empty; nothing is analysed here.
-//
-// KNOWN LIMIT (stated so it is not mistaken for coverage): Apple types each request's `results` with
-// its own observation class, and Swift does not allow a property to be overridden with a different
-// type. One VNObservation class therefore carries every observation member and the concrete names are
-// typealiases of it. A call site that confuses a face observation with a hand observation still
-// typechecks; every label, arity and type around it does not.
-//
-// This proves signatures and types, not what Vision detects.
+// This module is a typecheck shim only. It has no Vision implementation. Result observations are
+// type-erased to VNObservation because pure-Swift Linux shims cannot express Apple's Objective-C
+// covariant results properties. That limitation is kept explicit rather than assigning fake results.
 
 @_exported import Foundation
 @_exported import CoreGraphics
@@ -21,126 +12,217 @@
 
 public typealias VNConfidence = Float
 
-// MARK: - Observations
-// Established by: VNFaceObservation (boundingBox: CGRect, landmarks: VNFaceLandmarks2D?, roll/yaw: NSNumber?),
-// VNHumanHandPoseObservation (recognizedPoints(_:)), VNPixelBufferObservation (pixelBuffer: CVPixelBuffer),
-// VNObservation (uuid, confidence).
+@inline(never)
+private func unavailable(_ member: StaticString = #function) -> Never {
+    fatalError("Vision typecheck shim has no runtime implementation: \(member)")
+}
+
+// MARK: - Observation types
+
 open class VNObservation: NSObject {
-    public override init() { super.init() }
-    open var confidence: VNConfidence { 0 }
-    open var uuid: UUID { UUID() }
-    // face
-    open var boundingBox: CGRect { .zero }
-    open var landmarks: VNFaceLandmarks2D? { nil }
-    open var roll: NSNumber? { nil }
-    open var yaw: NSNumber? { nil }
-    open var pitch: NSNumber? { nil }
-    // hand pose
-    open func recognizedPoints(_ region: VNHumanHandPoseObservation.JointName) throws -> [VNHumanHandPoseObservation.JointName: VNRecognizedPoint] { [:] }
-    open var availableJointNames: [VNHumanHandPoseObservation.JointName] { [] }
-    // pixel buffer
-    open var pixelBuffer: CVPixelBuffer { fatalError("shim: not compiled on Linux") }
+    public override init() { unavailable() }
+
+    open var confidence: VNConfidence { unavailable() }
+    open var uuid: UUID { unavailable() }
+
+    // The concrete Vision observation classes expose these on separate subclasses. The shared surface
+    // here is only the documented type-erasure boundary described above.
+    open var boundingBox: CGRect { unavailable() }
+    open var landmarks: VNFaceLandmarks2D? { unavailable() }
+    open var roll: NSNumber? { unavailable() }
+    open var yaw: NSNumber? { unavailable() }
+    open var pitch: NSNumber? { unavailable() }
+    open var pixelBuffer: CVPixelBuffer { unavailable() }
+
+    open func recognizedPoints(_ groupName: JointsGroupName) throws -> [JointName: VNRecognizedPoint] {
+        unavailable()
+    }
+    open var availableJointNames: [JointName] { unavailable() }
 }
 
 public typealias VNFaceObservation = VNObservation
 public typealias VNPixelBufferObservation = VNObservation
 public typealias VNHumanHandPoseObservation = VNObservation
 
-// Established by: VNRecognizedPoint - location: CGPoint, confidence: VNConfidence.
-open class VNRecognizedPoint: NSObject {
-    open var location: CGPoint { .zero }
-    open var confidence: VNConfidence { 0 }
+open class VNFaceLandmarks: NSObject {
+    public override init() { unavailable() }
+    open var confidence: VNConfidence { unavailable() }
 }
 
-// Established by: VNFaceLandmarks2D - allPoints: VNFaceLandmarkRegion2D?, leftEye, rightEye, nose...
-open class VNFaceLandmarks2D: NSObject {
-    open var allPoints: VNFaceLandmarkRegion2D? { nil }
+open class VNFaceLandmarks2D: VNFaceLandmarks {
+    open var allPoints: VNFaceLandmarkRegion2D? { unavailable() }
+    open var faceContour: VNFaceLandmarkRegion2D? { unavailable() }
+    open var leftEye: VNFaceLandmarkRegion2D? { unavailable() }
+    open var rightEye: VNFaceLandmarkRegion2D? { unavailable() }
+    open var leftEyebrow: VNFaceLandmarkRegion2D? { unavailable() }
+    open var rightEyebrow: VNFaceLandmarkRegion2D? { unavailable() }
+    open var nose: VNFaceLandmarkRegion2D? { unavailable() }
+    open var noseCrest: VNFaceLandmarkRegion2D? { unavailable() }
+    open var medianLine: VNFaceLandmarkRegion2D? { unavailable() }
+    open var outerLips: VNFaceLandmarkRegion2D? { unavailable() }
+    open var innerLips: VNFaceLandmarkRegion2D? { unavailable() }
+    open var leftPupil: VNFaceLandmarkRegion2D? { unavailable() }
+    open var rightPupil: VNFaceLandmarkRegion2D? { unavailable() }
 }
 
-// Established by: VNFaceLandmarkRegion2D - normalizedPoints: [CGPoint], pointCount: Int.
-open class VNFaceLandmarkRegion2D: NSObject {
-    open var normalizedPoints: [CGPoint] { [] }
-    open var pointCount: Int { 0 }
+open class VNFaceLandmarkRegion: NSObject {
+    public override init() { unavailable() }
+    open var pointCount: Int { unavailable() }
 }
-public typealias VNFaceLandmarkRegion = VNFaceLandmarkRegion2D
 
-extension VNHumanHandPoseObservation {
-    // Established by: VNHumanHandPoseObservation.JointName - a struct wrapping a raw joint name
-    // (wrist, thumbTip, indexTip, ...). The tree passes members of it to recognizedPoints(_:).
-    public struct JointName: Hashable, RawRepresentable {
-        public let rawValue: String
-        public init(rawValue: String) { self.rawValue = rawValue }
-        public static let wrist = JointName(rawValue: "wrist")
-        public static let thumbTip = JointName(rawValue: "thumbTip")
-        public static let indexTip = JointName(rawValue: "indexTip")
-        public static let middleTip = JointName(rawValue: "middleTip")
-        public static let ringTip = JointName(rawValue: "ringTip")
-        public static let littleTip = JointName(rawValue: "littleTip")
+open class VNFaceLandmarkRegion2D: VNFaceLandmarkRegion {
+    open var normalizedPoints: [CGPoint] { unavailable() }
+}
+
+open class VNPoint: NSObject {
+    public override init() { unavailable() }
+    open var location: CGPoint { unavailable() }
+}
+
+open class VNDetectedPoint: VNPoint {
+    open var confidence: VNConfidence { unavailable() }
+}
+
+open class VNRecognizedPoint: VNDetectedPoint {}
+
+public struct VNRecognizedPointKey: RawRepresentable, Hashable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+}
+
+public struct VNRecognizedPointGroupKey: RawRepresentable, Hashable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+}
+
+public extension VNObservation {
+    struct JointName: RawRepresentable, Hashable {
+        public let rawValue: VNRecognizedPointKey
+        public init(rawValue: VNRecognizedPointKey) { self.rawValue = rawValue }
+
+        public static var wrist: JointName { unavailable() }
+        public static var thumbCMC: JointName { unavailable() }
+        public static var thumbMP: JointName { unavailable() }
+        public static var thumbIP: JointName { unavailable() }
+        public static var thumbTip: JointName { unavailable() }
+        public static var indexMCP: JointName { unavailable() }
+        public static var indexPIP: JointName { unavailable() }
+        public static var indexDIP: JointName { unavailable() }
+        public static var indexTip: JointName { unavailable() }
+        public static var middleMCP: JointName { unavailable() }
+        public static var middlePIP: JointName { unavailable() }
+        public static var middleDIP: JointName { unavailable() }
+        public static var middleTip: JointName { unavailable() }
+        public static var ringMCP: JointName { unavailable() }
+        public static var ringPIP: JointName { unavailable() }
+        public static var ringDIP: JointName { unavailable() }
+        public static var ringTip: JointName { unavailable() }
+        public static var littleMCP: JointName { unavailable() }
+        public static var littlePIP: JointName { unavailable() }
+        public static var littleDIP: JointName { unavailable() }
+        public static var littleTip: JointName { unavailable() }
+    }
+
+    struct JointsGroupName: RawRepresentable, Hashable {
+        public let rawValue: VNRecognizedPointGroupKey
+        public init(rawValue: VNRecognizedPointGroupKey) { self.rawValue = rawValue }
+        public static var all: JointsGroupName { unavailable() }
     }
 }
 
-// MARK: - Requests
-// Established by: VNRequest - init(completionHandler: VNRequestCompletionHandler?), var revision: Int,
-// var results: [VNObservation]?. VNImageBasedRequest adds regionOfInterest: CGRect.
+// MARK: - Request types
+
 public typealias VNRequestCompletionHandler = (VNRequest, Error?) -> Void
 
 open class VNRequest: NSObject {
     public init(completionHandler: VNRequestCompletionHandler? = nil) { super.init() }
     public override init() { super.init() }
-    open var revision: Int = 1
-    open var results: [VNObservation]? { nil }
-    open var usesCPUOnly: Bool = false
+
+    open var completionHandler: VNRequestCompletionHandler? {
+        get { unavailable() }
+        set { unavailable() }
+    }
+    open var preferBackgroundProcessing: Bool {
+        get { unavailable() }
+        set { unavailable() }
+    }
+    open var results: [VNObservation]? { unavailable() }
+    open var revision: Int {
+        get { unavailable() }
+        set { unavailable() }
+    }
+    open var usesCPUOnly: Bool {
+        get { unavailable() }
+        set { unavailable() }
+    }
 }
 
 open class VNImageBasedRequest: VNRequest {
-    open var regionOfInterest: CGRect = CGRect(x: 0, y: 0, width: 1, height: 1)
+    open var regionOfInterest: CGRect {
+        get { unavailable() }
+        set { unavailable() }
+    }
 }
 
+open class VNStatefulRequest: VNImageBasedRequest {}
 open class VNDetectFaceRectanglesRequest: VNImageBasedRequest {}
 open class VNDetectFaceLandmarksRequest: VNImageBasedRequest {}
 
-// Established by: VNDetectHumanHandPoseRequest - var maximumHandCount: Int.
 open class VNDetectHumanHandPoseRequest: VNImageBasedRequest {
-    open var maximumHandCount: Int = 1
+    open var maximumHandCount: Int {
+        get { unavailable() }
+        set { unavailable() }
+    }
 }
 
-// Established by: VNGeneratePersonSegmentationRequest - qualityLevel: QualityLevel,
-// outputPixelFormat: OSType.
-open class VNGeneratePersonSegmentationRequest: VNImageBasedRequest {
+open class VNGeneratePersonSegmentationRequest: VNStatefulRequest {
     public enum QualityLevel: Int {
         case accurate = 0
         case balanced = 1
         case fast = 2
     }
-    open var qualityLevel: QualityLevel = .accurate
-    open var outputPixelFormat: OSType = 0
+
+    open var qualityLevel: QualityLevel {
+        get { unavailable() }
+        set { unavailable() }
+    }
+    open var outputPixelFormat: OSType {
+        get { unavailable() }
+        set { unavailable() }
+    }
 }
 
-// Established by: VNCoreMLRequest - init(model: VNCoreMLModel, completionHandler: VNRequestCompletionHandler?),
-// var imageCropAndScaleOption: ImageCropAndScaleOption.
+open class VNCoreMLModel: NSObject {
+    public init(for model: MLModel) throws { unavailable() }
+}
+
 open class VNCoreMLRequest: VNImageBasedRequest {
     public enum ImageCropAndScaleOption: UInt {
         case centerCrop = 0
         case scaleFit = 1
         case scaleFill = 2
     }
-    public init(model: VNCoreMLModel, completionHandler: VNRequestCompletionHandler? = nil) {
+
+    public override init(completionHandler: VNRequestCompletionHandler? = nil) {
         super.init(completionHandler: completionHandler)
-        self.model = model
     }
-    public override init() { super.init() }
-    open private(set) var model: VNCoreMLModel?
-    open var imageCropAndScaleOption: ImageCropAndScaleOption = .centerCrop
+
+    public init(model: VNCoreMLModel, completionHandler: VNRequestCompletionHandler? = nil) {
+        unavailable()
+    }
+
+    open private(set) var model: VNCoreMLModel? {
+        get { unavailable() }
+        set { unavailable() }
+    }
+    open var imageCropAndScaleOption: ImageCropAndScaleOption {
+        get { unavailable() }
+        set { unavailable() }
+    }
 }
 
-// Established by: VNCoreMLModel - init(for model: MLModel) throws.
-open class VNCoreMLModel: NSObject {
-    public init(for model: MLModel) throws { super.init() }
-}
+// MARK: - Image request handling
 
-// Established by: VNImageRequestHandler -
-//   init(cvPixelBuffer:options:), init(cvPixelBuffer:orientation:options:), init(cgImage:options:),
-//   init(url:options:), func perform(_ requests: [VNRequest]) throws.
 public struct VNImageOption: Hashable, RawRepresentable {
     public let rawValue: String
     public init(rawValue: String) { self.rawValue = rawValue }
@@ -150,10 +232,15 @@ public struct VNImageOption: Hashable, RawRepresentable {
 }
 
 open class VNImageRequestHandler: NSObject {
-    public init(cvPixelBuffer pixelBuffer: CVPixelBuffer, options: [VNImageOption: Any] = [:]) { super.init() }
-    public init(cvPixelBuffer pixelBuffer: CVPixelBuffer, orientation: CGImagePropertyOrientation,
-                options: [VNImageOption: Any] = [:]) { super.init() }
-    public init(cgImage image: CGImage, options: [VNImageOption: Any] = [:]) { super.init() }
-    public init(url: URL, options: [VNImageOption: Any] = [:]) { super.init() }
-    open func perform(_ requests: [VNRequest]) throws {}
+    public init(cvPixelBuffer: CVPixelBuffer, options: [VNImageOption: Any] = [:]) { unavailable() }
+    public init(cvPixelBuffer: CVPixelBuffer, orientation: CGImagePropertyOrientation,
+                options: [VNImageOption: Any] = [:]) { unavailable() }
+    public init(cgImage: CGImage, options: [VNImageOption: Any] = [:]) { unavailable() }
+    public init(url: URL, options: [VNImageOption: Any] = [:]) { unavailable() }
+
+    open func perform(_ requests: [VNRequest]) throws { unavailable() }
 }
+
+// The app uses revision 3 explicitly for face rectangles. Its value is owned by Vision and is not
+// guessed in this shim.
+public var VNDetectFaceRectanglesRequestRevision3: Int { unavailable() }
