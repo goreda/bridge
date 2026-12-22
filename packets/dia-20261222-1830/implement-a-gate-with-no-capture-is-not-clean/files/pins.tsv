@@ -1,8 +1,5 @@
 source	shipped_file	lines	bytes	sha256	what
-desk gate model, the base of this card	files/gate/swift-typecheck-gate.sh	53	1740	12622336e69c3e2704d07e5f90f9cbf18c9adbf6570e9057f620299b82802cf5	the gate with this card's change applied; its base is the same file without the two refusals
-desk, the six situations	files/witness.sh	-	2752	83d8ca4f5d802ad90c903a36f954517059beed1a8a6164393e0ac8c7c2c5b228	one CHECK line per situation, then EVIDENCE and the closing line
-desk, the captures	files/fixture/empty.txt	-	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	the readable-and-empty capture, which is the clean case
-desk, the captures	files/fixture/error.txt	-	126	77257be6ed234dce31860c2002a2113aeb3911b6ce772ed0d26171af76f5f4e0	a capture carrying one diagnostic at :12:9
-desk, the captures	files/fixture/unclassified.txt	-	78	8764bf3c35add87e7d771a3e1db4ca2ab0c74e9ecfebadd8269ad09e0cad398f	a capture carrying an error the gate cannot classify
-desk, the compiler-absent case	files/fixture/clean.swift	-	67	3192a2cdb2ccf760f80aa75dca84292516ef067fdead444635b8dc00f250a9cc	the file the sixth situation names, run with SWIFTC pointing nowhere
+private payload, named not carried	files/PRIVATE-PAYLOAD.tsv	-	449	05e0f9a161557857f88218a9c9fb36c78673ae4134c8b2c68b45909287ccc8a8	the manifest of the payload: the tarball's name, bytes and digest
 the packet carries the shape capture the witness prints on a green path	files/fixtures/capture-shape.txt	-	421	fa0c303aae1b807edde5cc04f6db62c95cf46475f86f87b7c0ac21572369e3fd	shape only: claim, one CHECK line per situation
+desk, the five arms applied to the capture	files/mutate.py	-	1633	d8c786b1aee99fb611ae7e6982c9c6e63e4400aae561fb2e13450108026b51c7	each arm as one field edit
+desk, the arm map	files/arms.tsv	-	213	c77000c06e2b939a33fa92f1836a0876344fa89ada1a5fd5a568ca37690bd480	which rule each arm breaks

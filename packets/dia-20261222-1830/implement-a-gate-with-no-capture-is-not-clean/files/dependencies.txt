@@ -1,5 +1,5 @@
 # the exact inputs this card's witness needs.
-runtime	bash 5 with coreutils (grep, cat, printf)	the gate is a shell script and the witness drives it; no compiler is needed for the six situations
-compiler-under-test	swiftc, only in the direct path	not needed: the card's sixth situation runs the gate with SWIFTC set to a path that does not exist
-test-run	bash files/witness.sh [gate]	prints EVIDENCE, one CHECK line per situation, then ALL_CHECKS_PASS
+runtime	bash 5 with coreutils	the witness is a shell script; it needs no compiler for the six situations
+compiler-under-test	swiftc, only in the direct path	not needed: the sixth situation runs the gate with SWIFTC set to a path that does not exist
+test-run	bash files/witness.sh [gate]	inside the private payload; prints EVIDENCE, one CHECK line per situation, then ALL_CHECKS_PASS
 capture-checker	python3 files/check.py <capture>	measures a returned capture: count, every check passed, one name each, one field each, the claim

@@ -1,0 +1,4 @@
+path	bytes	sha256	what
+gate-payload-1830.tar.gz	2307	c225c76fd208df47252144caaa8ff944b24d76707efa572e8cfa511899ca0a11	the whole private payload: the gate model this card changes, the six-situation witness, the captures it runs over and the four broken-gate arms - one tarball, this digest
+files/gate/swift-typecheck-gate.sh	-	-	inside the tarball: the gate with this card's change applied
+files/witness.sh	-	-	inside the tarball: the six situations

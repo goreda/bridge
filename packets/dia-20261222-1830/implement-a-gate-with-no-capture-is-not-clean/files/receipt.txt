@@ -1,0 +1,7 @@
+PASS keeps-the-shape-capture-is-green capture=files/fixtures/capture-shape.txt sha256=fa0c303aae1b807edde5cc04f6db62c95cf46475f86f87b7c0ac21572369e3fd rc=0 pass=5 fail=0
+PASS reverse-arm1-red-on-its-own-check-only expected=keeps-the-capture-carries-the-cards-count got=keeps-the-capture-carries-the-cards-count
+PASS reverse-arm2-red-on-its-own-check-only expected=keeps-every-check-passed got=keeps-every-check-passed
+PASS reverse-arm3-red-on-its-own-check-only expected=keeps-each-check-has-its-own-name got=keeps-each-check-has-its-own-name
+PASS reverse-arm4-red-on-its-own-check-only expected=keeps-each-field-is-carried-once got=keeps-each-field-is-carried-once
+PASS reverse-arm5-red-on-its-own-check-only expected=keeps-the-claim-is-literal-and-falsifiable got=keeps-the-claim-is-literal-and-falsifiable
+RECEIPT implement-a-gate-with-no-capture-is-not-clean wrapper_checks=6 capture_expected=6 fail=0 mode=synthetic

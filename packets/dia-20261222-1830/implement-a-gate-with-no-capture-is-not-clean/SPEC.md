@@ -1,9 +1,14 @@
 # implement-a-gate-with-no-capture-is-not-clean
 
-Kind: change. The gate this card is about travels inside this packet (`files/gate/swift-typecheck-gate.sh`): it is the desk's own model of the checker, and the
-card's change is measured on it.
+Kind: change. The gate this card is about travels in the **private payload** (one tarball, named by digest in
+`files/PRIVATE-PAYLOAD.tsv`); the public side of this packet carries that manifest and the capture the witness prints, not the
+gate itself. The authority it rests on is the recipient grant: 1ns's grant for product source is on record as of the owner's
+18:13:50 word, and it does not depend on where the source sits.
 
-Base: gate unreproducible (the gate this card changes is the desk's own model of the checker, carried here at files/gate/swift-typecheck-gate.sh; its base is that file before the two refusals, and the ground is the sha256 in files/pins.tsv)
+Public placement of product source on the bridge is under the owner's review and no approval for it is recorded; that question
+does not block this card, because the payload travels privately.
+
+Base: gate unreproducible (the gate this card changes is the desk's own model of the checker; it travels in the private payload, named by digest in files/PRIVATE-PAYLOAD.tsv, and the public side of this packet carries that manifest rather than the files)
 
 Integrator: the gorav architect. Target tree: goreda/gorav main. A return goes into that queue the day it comes back, and the
 DISPATCH row gains the landing sha when the change is in the tree - "returned" and "integrated" are two different states.
@@ -70,9 +75,10 @@ above.
 
 ## What the packet carries
 
-`files/gate/swift-typecheck-gate.sh` (the gate with the change), `files/witness.sh` (the six situations), `files/fixture/` (the captures and the one Swift file
-the compiler-absent case names), `files/arms/` and `files/arms.tsv` (one broken gate per rule), `files/check.py` (measures a
-returned capture), `files/fixtures/capture-shape.txt` (the record the witness prints on a green path), `files/pins.tsv`,
-`files/claim-fields.txt`, `files/dependencies.txt`, `files/SECRET-SCAN.txt`.
+`files/PRIVATE-PAYLOAD.tsv` (the payload tarball's name, byte count and sha256; the gate, the witness, the captures and the four
+broken-gate arms are inside it), `files/fixtures/capture-shape.txt` (the record the witness prints on a green path - shape only),
+`files/check.py` (measures a returned capture), `files/arms.tsv` and `files/mutate.py` (one arm per rule, over that capture),
+`files/pins.tsv`, `files/claim-fields.txt`, `files/dependencies.txt`, `files/SECRET-SCAN.txt`.
+`bash run.sh` measures the shape capture green and each arm red on its own check alone.
 
 Executable acceptance: the desk runs `bash run.sh`, which finds the witness green, the shape capture green and each arm red on its own check alone, and prints a receipt with zero failures; the lab applies the patch to its gate, runs the witness, prints `ALL_CHECKS_PASS n=6`, and the capture it returns is measured by `files/check.py`; the change carries one LEDGER row recording the behaviour.
