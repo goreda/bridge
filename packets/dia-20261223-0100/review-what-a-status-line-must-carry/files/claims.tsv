@@ -1,0 +1,7 @@
+S1	the fields a status line must carry for the gate to resolve the image, each named with the rule in files/gate.py that requires it
+S2	the corroborating field the private-reference lines omit, and the rule that needs it
+S3	for lines 1-4 (status-only or truncated): repairable by adding what is missing, or must be re-taken, and why from the packet's own files
+S4	for lines 5-8 (private references): repairable or must be re-taken, and why
+S5	for lines 9-12: whether any repair applies at all, and why not
+S6	the one-line rule the ledger should follow from now on, stated so another desk can apply it without this card
+V1	how many of the twelve are repairable from what this packet holds, and which
