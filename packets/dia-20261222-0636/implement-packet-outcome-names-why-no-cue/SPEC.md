@@ -52,11 +52,11 @@ carries the product's own verdict beside the red evidence for a rule: an arm has
 failures and clear none of them. `files/arms.tsv` says which check each arm breaks, `arm4` empties the capture and has to
 leave the whole checker red, and an empty or partial capture leaves the arms red as well.
 
-A product capture prints the cue's track identity in the harness's own spelling - the number the cue carries, `track=2`
-for `sub-1` - while the desk's synthetic capture prints the stream id. The rule measured here is the identity, not its
+A product capture prints the cue's track identity in the harness's own spelling - the number the cue carries rather than
+the stream id - while the desk's synthetic capture prints the stream id. The rule measured here is the identity, not its
 spelling: a served call carries one, one stream keeps the same one across its calls, two streams do not share one, and a
-refusal carries none. Measured on the harness capture at `41034ffefa`, a served call that answers no events moves
-`packetsSelected` and adds no cues, and a stream that became unselected still resolves to its own id.
+refusal carries none. Measured on a product run, a served call that answers no events moves `packetsSelected` and adds no
+cues, and a stream that became unselected still resolves to its own id.
 
 ## What the lab owes
 

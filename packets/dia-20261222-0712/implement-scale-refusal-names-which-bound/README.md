@@ -4,7 +4,7 @@ What this image is: the ask and the acceptance for one behaviour in `Sources/Gor
 (219 lines, 10,736 bytes, sha256
 `937c3bcebf997ff3c3300bfcb14fe90b54af3c8f25f8ecaa8e734728f2eb1c2b`). The packet carries no diff: the base bytes, the desk's patch, the four arms and the
 witness are one separate bundle on the private channel. What is here is the ask, the arms in words, and a
-synthetic capture the acceptance measures. The product is NOT_RUN here.
+synthetic capture the acceptance measures. The product is NOT_RUN here. Evidence for this card is a product run held privately; see the separate evidence artifact, not in this packet.
 
 Run it with `bash run.sh`; it needs nothing outside this directory, so the packet is auditable on its own. Run
 `bash run.sh <capture>` to measure a product run instead: the capture is a file, or a directory holding one `scale`
