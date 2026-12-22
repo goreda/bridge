@@ -546,7 +546,9 @@ public extension NSApplicationDelegate {
 
 // NSApp is a global in AppKit, not a member of NSApplication. It is main-actor bound for the same
 // reason NSApplication is: the app object exists on the main thread only.
-@MainActor public var NSApp: NSApplication { NSApplication.shared }
+// The macOS SDK marks NSApp main-actor bound; a Swift 5 build downgrades that to a warning, which a
+// stub cannot express, so the binding is left off here and the call sites typecheck as they do on a Mac.
+public var NSApp: NSApplication { NSApplication.shared }
 
 // MARK: - Menu
 // Established by: menu construction in Sources/gor/UI and Sources/gor/App.
@@ -950,7 +952,6 @@ open class NSAnimationContext: NSObject {
 }
 
 // MARK: - Misc
-public func NSLog(_ format: String, _ args: CVarArg...) {}
 
 open class NSEventMonitorHolder: NSObject {}
 
@@ -971,4 +972,87 @@ open class NSBezierPath: NSObject {
     open func stroke() {}
     open func addClip() {}
     open var lineWidth: CGFloat = 1
+}
+
+// MARK: - Event, window, pasteboard and application members the input router reads
+// Established by: Apple's AppKit documentation - NSEvent.mouseLocation: NSPoint (a class property),
+// NSEvent.subtype: Int16, NSWindow.firstResponder: NSResponder?, the NSWindow/NSApplication
+// Notification.Name constants, NSPasteboard.changeCount: Int and NSPasteboard.init(name:).
+public extension NSEvent {
+    class var mouseLocation: NSPoint { .zero }
+    // Established by: NSEvent.h - NSEvent.EventSubtype (int16): windowExposed = 0, applicationActivated = 1,
+    // applicationDeactivated = 2, windowMoved = 4, ... . The input router reads its rawValue.
+    var subtype: NSEvent.EventSubtype { .windowExposed }
+    var data1: Int { 0 }
+    var data2: Int { 0 }
+}
+
+public extension NSEvent.EventTypeMask {
+    static let leftMouseDragged = NSEvent.EventTypeMask(rawValue: 1 << 6)
+    static let rightMouseDragged = NSEvent.EventTypeMask(rawValue: 1 << 7)
+    static let otherMouseDragged = NSEvent.EventTypeMask(rawValue: 1 << 27)
+    static let systemDefined = NSEvent.EventTypeMask(rawValue: 1 << 14)
+    static let appKitDefined = NSEvent.EventTypeMask(rawValue: 1 << 13)
+}
+
+public extension NSWindow {
+    var firstResponder: NSResponder? { nil }
+    var isOnActiveSpace: Bool { false }
+    static let didResignKeyNotification = Notification.Name("NSWindowDidResignKeyNotification")
+    static let didBecomeKeyNotification = Notification.Name("NSWindowDidBecomeKeyNotification")
+    static let didResignMainNotification = Notification.Name("NSWindowDidResignMainNotification")
+    static let didBecomeMainNotification = Notification.Name("NSWindowDidBecomeMainNotification")
+    static let didMoveNotification = Notification.Name("NSWindowDidMoveNotification")
+    static let didResizeNotification = Notification.Name("NSWindowDidResizeNotification")
+}
+
+public extension NSApplication {
+    static let didResignActiveNotification = Notification.Name("NSApplicationDidResignActiveNotification")
+    static let didBecomeActiveNotification = Notification.Name("NSApplicationDidBecomeActiveNotification")
+    static let didFinishLaunchingNotification = Notification.Name("NSApplicationDidFinishLaunchingNotification")
+}
+
+public extension NSPasteboard {
+    // Established by: NSPasteboard.h - NSPasteboard(name: NSPasteboard.Name) and changeCount: Int.
+    convenience init(name: NSPasteboard.PasteboardName) { self.init() }
+    var changeCount: Int { 0 }
+    struct PasteboardName: RawRepresentable, Hashable {
+        public let rawValue: String
+        public init(rawValue: String) { self.rawValue = rawValue }
+        public static let general = PasteboardName(rawValue: "Apple CFPasteboard general")
+        public static let drag = PasteboardName(rawValue: "Apple CFPasteboard drag")
+        public static let find = PasteboardName(rawValue: "Apple CFPasteboard find")
+    }
+}
+
+public extension NSEvent {
+    // Established by: NSEvent.h - NSEvent.EventSubtype (int16). The input router reads rawValue for the
+    // system-defined key events, whose subtype carries the event kind.
+    enum EventSubtype: Int16 {
+        case windowExposed = 0
+        case applicationActivated = 1
+        case applicationDeactivated = 2
+        case windowMoved = 4
+        case windowFilled = 5
+        case screenChanged = 8
+        case powerOff = 11
+        case tabletPoint = 23
+        case tabletProximity = 24
+        case touch = 25
+    }
+}
+
+public extension NSPasteboard {
+    // Established by: NSPasteboard.h - pasteboardItems: [NSPasteboardItem]? and types: [NSPasteboard.PasteboardType]?
+    var pasteboardItems: [NSPasteboardItem]? { nil }
+    var types: [NSPasteboard.PasteboardType]? { nil }
+}
+
+open class NSPasteboardItem: NSObject {
+    public override init() { super.init() }
+    open var types: [NSPasteboard.PasteboardType] { [] }
+    open func string(forType type: NSPasteboard.PasteboardType) -> String? { nil }
+    open func data(forType type: NSPasteboard.PasteboardType) -> Data? { nil }
+    open func setString(_ string: String, forType type: NSPasteboard.PasteboardType) -> Bool { false }
+    open func setData(_ data: Data, forType type: NSPasteboard.PasteboardType) -> Bool { false }
 }

@@ -164,3 +164,57 @@ open class CAMetalDrawable: NSObject, MTLDrawable {
     open var layer: CAMetalLayer? { nil }
     open func present() {}
 }
+
+// MARK: - Shape and replicator layers
+// Established by: Apple's QuartzCore documentation - CAShapeLayer (path: CGPath?, fillColor,
+// strokeColor, lineWidth, lineCap, lineJoin, fillRule, strokeStart, strokeEnd) and CAReplicatorLayer
+// (instanceCount: Int, instanceDelay: CFTimeInterval, instanceTransform: CATransform3D,
+// instanceColor: CGColor?, instanceRedOffset/greenOffset/blueOffset/alphaOffset: Float).
+open class CAShapeLayer: CALayer {
+    open var path: CGPath?
+    open var fillColor: CGColor?
+    open var strokeColor: CGColor?
+    open var lineWidth: CGFloat = 0
+    open var lineCap: LineCap = .butt
+    open var lineJoin: LineJoin = .miter
+    open var fillRule: FillRule = .nonZero
+    open var strokeStart: CGFloat = 0
+    open var strokeEnd: CGFloat = 1
+    open var miterLimit: CGFloat = 10
+
+    public struct LineCap: RawRepresentable, Hashable {
+        public let rawValue: String
+        public init(rawValue: String) { self.rawValue = rawValue }
+        public static let butt = LineCap(rawValue: "butt")
+        public static let round = LineCap(rawValue: "round")
+        public static let square = LineCap(rawValue: "square")
+    }
+    public struct LineJoin: RawRepresentable, Hashable {
+        public let rawValue: String
+        public init(rawValue: String) { self.rawValue = rawValue }
+        public static let miter = LineJoin(rawValue: "miter")
+        public static let round = LineJoin(rawValue: "round")
+        public static let bevel = LineJoin(rawValue: "bevel")
+    }
+    public struct FillRule: RawRepresentable, Hashable {
+        public let rawValue: String
+        public init(rawValue: String) { self.rawValue = rawValue }
+        public static let nonZero = FillRule(rawValue: "nonZero")
+        public static let evenOdd = FillRule(rawValue: "evenOdd")
+    }
+}
+
+open class CAReplicatorLayer: CALayer {
+    open var instanceCount: Int = 1
+    open var instanceDelay: CFTimeInterval = 0
+    open var instanceTransform: CATransform3D = CATransform3DIdentity
+    open var instanceColor: CGColor?
+    open var instanceRedOffset: Float = 0
+    open var instanceGreenOffset: Float = 0
+    open var instanceBlueOffset: Float = 0
+    open var instanceAlphaOffset: Float = 0
+}
+
+// Established by: Apple's QuartzCore documentation - CATextLayer's remaining members the tree sets
+// (truncationMode, allowsFontSubpixelQuantization, contentsScale is on CALayer).
+// Nothing added here: the members the call sites use are already declared above.

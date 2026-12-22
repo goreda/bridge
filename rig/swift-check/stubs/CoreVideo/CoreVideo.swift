@@ -107,3 +107,29 @@ public func CVPixelBufferGetWidthOfPlane(_ pixelBuffer: CVPixelBuffer, _ planeIn
 public func CVPixelBufferGetWidth(_ pixelBuffer: CVPixelBuffer) -> Int { 0 }
 public func CVPixelBufferGetHeight(_ pixelBuffer: CVPixelBuffer) -> Int { 0 }
 public func CVPixelBufferGetPixelFormatType(_ pixelBuffer: CVPixelBuffer) -> OSType { 0 }
+
+// MARK: - Pixel format constants and accessors the camera and effects paths use
+// Established by: CVPixelBuffer.h - the kCVPixelFormatType_* OSType constants and the accessors
+//   void *CVPixelBufferGetBaseAddress(CVPixelBufferRef), size_t CVPixelBufferGetBytesPerRow(CVPixelBufferRef),
+//   size_t CVPixelBufferGetDataSize(CVPixelBufferRef).
+public let kCVPixelFormatType_OneComponent8: OSType = 0x4C303038      // 'L008'
+public let kCVPixelFormatType_OneComponent16Half: OSType = 0x4C303068 // 'L00h'
+public let kCVPixelFormatType_OneComponent32Float: OSType = 0x4C303066 // 'L00f'
+public let kCVPixelFormatType_32ARGB: OSType = 0x00000020
+public let kCVPixelFormatType_422YpCbCr8: OSType = 0x32767579
+
+public func CVPixelBufferGetBaseAddress(_ pixelBuffer: CVPixelBuffer) -> UnsafeMutableRawPointer? { nil }
+public func CVPixelBufferGetBytesPerRow(_ pixelBuffer: CVPixelBuffer) -> Int { 0 }
+public func CVPixelBufferGetDataSize(_ pixelBuffer: CVPixelBuffer) -> Int { 0 }
+
+// Established by: CVPixelBuffer.h - the CFString attribute keys an adaptor's source attributes use,
+// and CVPixelBufferPool.
+public let kCVPixelBufferPixelFormatTypeKey: CFString = CFStringCreateWithCString(nil, "PixelFormatType", 0x08000100)!
+public let kCVPixelBufferWidthKey: CFString = CFStringCreateWithCString(nil, "Width", 0x08000100)!
+public let kCVPixelBufferHeightKey: CFString = CFStringCreateWithCString(nil, "Height", 0x08000100)!
+public let kCVPixelBufferBytesPerRowAlignmentKey: CFString = CFStringCreateWithCString(nil, "BytesPerRowAlignment", 0x08000100)!
+public let kCVPixelBufferExtendedPixelsRightKey: CFString = CFStringCreateWithCString(nil, "ExtendedPixelsRight", 0x08000100)!
+
+open class CVPixelBufferPool: NSObject {}
+public func CVPixelBufferPoolCreatePixelBuffer(_ allocator: CFAllocator?, _ pixelBufferPool: CVPixelBufferPool,
+                                               _ pixelBufferOut: UnsafeMutablePointer<CVPixelBuffer?>) -> CVReturn { 0 }

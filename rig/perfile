@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""perfile: typecheck an app target file by file, each file as the compiler's primary file.
+
+    perfile --tree DIR --app DIR [--stubs DIR] [--work DIR] [--start N] [--count N] [--names]
+
+Why per file: a module typechecked in one pass stops attributing diagnostics once one file fails hard,
+so a defect in file B is hidden behind 234 stub-gap diagnostics in file A. With `-frontend -typecheck
+-primary-file`, every file is checked as the file the compiler is working on, with the rest of the module
+as context, and every diagnostic that comes back is that file's own.
+
+Output: one line per file that has diagnostics, then a summary with clean/red counts and the error total.
+Exit 0 when every file in the range is clean, 1 when any file has an error, 2 on setup trouble.
+"""
+import argparse
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+DIAG = re.compile(r"^(.*?):(\d+):(\d+): (error|warning): (.*)$")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--tree", required=True)
+    ap.add_argument("--app", required=True)
+    ap.add_argument("--stubs", default=str(Path(__file__).resolve().parent / "swift-check" / "stubs"))
+    ap.add_argument("--work", default=str(Path(__file__).resolve().parent / ".swiftcheck"))
+    ap.add_argument("--swift-home", default=os.environ.get(
+        "SWIFT_HOME", str(Path.home() / ".swift-check" / "swift-6.0.3-RELEASE-ubuntu22.04")))
+    ap.add_argument("--start", type=int, default=0)
+    ap.add_argument("--count", type=int, default=0, help="0 means every file from --start")
+    ap.add_argument("--names", action="store_true")
+    args = ap.parse_args()
+
+    swiftc = Path(args.swift_home) / "usr" / "bin" / "swiftc"
+    work = Path(args.work)
+    stubmod, modout, cache = work / "stubmod", work / "appmod", work / "module-cache"
+    for d in (stubmod, modout, cache):
+        d.mkdir(parents=True, exist_ok=True)
+    if not (stubmod / "AppKit.swiftmodule").is_file():
+        print("perfile: stub modules absent in %s" % stubmod, file=sys.stderr)
+        return 2
+
+    app = Path(args.app).resolve()
+    every = sorted(str(f) for f in app.rglob("*.swift"))
+    files = every[args.start:args.start + args.count] if args.count else every[args.start:]
+
+    # C modules ride in as -Xcc module maps. The map names its header by absolute path, so the include
+    # dir comes from the map itself: a C target that lives in a sibling tree (GorAVCAtomics is in gorav,
+    # not in the app tree) stays usable.
+    cflags = []
+    for mm in sorted(modout.glob("*.modulemap")):
+        head = ""
+        for line in mm.read_text().splitlines():
+            if 'header "' in line:
+                head = line.split('"')[1]
+                break
+        cflags += ["-Xcc", "-fmodule-map-file=%s" % mm]
+        if head:
+            cflags += ["-Xcc", "-I%s" % os.path.dirname(head)]
+    cflags += ["-Xcc", "-fmodule-map-file=%s" % (Path(args.stubs) / "IOKit/module.modulemap"),
+               "-Xcc", "-I%s" % (Path(args.stubs) / "IOKit")]
+
+    common = ["-module-name", app.name, "-package-name", "gorav", "-swift-version", "5",
+              "-suppress-warnings", "-module-cache-path", str(cache),
+              "-I", str(stubmod), "-I", str(modout)] + cflags
+
+    clean = red = total = 0
+    for f in files:
+        others = [x for x in every if x != f]
+        cmd = [str(swiftc), "-frontend", "-typecheck", "-primary-file", f] + others + common
+        try:
+            p = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
+            out = p.stdout + p.stderr
+        except subprocess.TimeoutExpired:
+            print("perfile: RED %s TIMEOUT" % f)
+            red += 1
+            continue
+        # Only diagnostics about the primary file belong to it: notes and errors for secondary files are
+        # the context's, not this file's verdict.
+        own = [l for l in out.splitlines()
+               if DIAG.match(l) and ": error: " in l and l.startswith(f + ":")]
+        if own:
+            red += 1
+            total += len(own)
+            print("perfile: RED %s errors=%d first=%s" % (
+                f, len(own), own[0].split(": error: ", 1)[-1][:120]))
+            if args.names:
+                for e in own[:5]:
+                    print("perfile:   " + e)
+        else:
+            clean += 1
+    print("perfile: files=%d clean=%d red=%d errors=%d" % (len(files), clean, red, total))
+    print("perfile: boundary: primary-file typecheck against stub surfaces on Linux, not a Mac build.")
+    return 0 if red == 0 else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
