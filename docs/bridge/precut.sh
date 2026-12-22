@@ -36,6 +36,18 @@ echo "== card privacy on the card text this cut adds or changes (rule 100.4)"
 # there is a red about nothing; a pending cut path with no card text is red, because that is a cut that forgot its
 # card (rule 129); a pending packet is scanned normally.
 python3 tools/check-card-privacy.py --changed || fail=1
+echo "== every file in the packet is the bytes its own MANIFEST.tsv names (main, 2026-12-22)"
+# in2 measured this gap on 7ba42402: a green gate set proved the queue rows agreed with the manifest, not that the
+# manifest agreed with the bytes on disk. tools/check-packet-manifest.py reads every row (byte count and sha256) and
+# refuses a packet with an unlisted file - but it had no caller and no argument, so with none it passed in silence.
+# It now runs on the packets this cut writes. A packet whose manifest lists product source removed later (every
+# 2026-12-19 packet) would fail here, which is why this reads the cut's own directories, not the whole tree.
+PKT_DIRS=$( { git diff HEAD --name-only --diff-filter=ACMR; git diff origin/main...HEAD --name-only --diff-filter=ACMR; git ls-files --others --exclude-standard; } | awk -F/ '$1=="packets" && NF>=3 {print $1"/"$2"/"$3}' | sort -u )
+if [ -n "$PKT_DIRS" ]; then
+  python3 tools/check-packet-manifest.py $PKT_DIRS || fail=1
+else
+  echo "PACKET_MANIFEST_NO_CUT_PENDING no pending packet, so no bytes to read"
+fi
 echo "== the claim's fields are read by the checker (rule 177)"
 # Rule 177 is a gate, and this is where it runs: every packet this cut adds or changes must carry
 # files/claim-fields.txt, and every field on that list must appear in the card's own checker. A field the claim
