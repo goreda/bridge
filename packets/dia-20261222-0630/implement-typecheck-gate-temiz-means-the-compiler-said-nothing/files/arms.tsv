@@ -1,0 +1,4 @@
+arm	expected_check
+arm1	adds-a-warning-only-run-is-not-temiz
+arm2	keeps-a-warning-is-not-a-failure
+arm3	keeps-an-unclassified-error-names-itself

@@ -1,0 +1,6 @@
+# Rule 177: the fields this card's claim names, and the literal strings run.sh reads for each.
+# The behaviour side is executed here: the gate is run over four captured compiler outputs.
+WARNS
+WARN
+TEMIZ
+unclassified-error
