@@ -1,0 +1,18 @@
+# Rule 177: the fields this card's claim names, and the literal strings files/check.py reads for each.
+R1
+R2
+R3
+R4
+R5
+verdict
+evidence
+reason
+CLAIM
+settled
+not-settled
+not-applicable
+RECEIPT
+card=review-the-one-tree-reference
+claims=
+answered=
+failures=

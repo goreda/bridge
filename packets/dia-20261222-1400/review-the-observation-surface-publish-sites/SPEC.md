@@ -1,8 +1,8 @@
 # review-the-observation-surface-publish-sites
 
-Kind: review. Read-only: no product source writes, no patch, no LEDGER row, no base commit.
+Kind: review. This card is review only: the lab reports a reading, the work is read-only, and nothing is written into product source. No patch, no LEDGER row.
 
-Lab: 1ns. Tree under review: the current main of the gorav package, which the lab can read.
+Base: gorav unreproducible (the tree this card is cut against is served privately and is not named in this packet; the lab reads the tree it can see)
 
 ## Surface
 
@@ -28,12 +28,13 @@ Behaviour, mpv parity beyond the surface's own cases.
 - S4: the two counts: properties in the surface, properties with both a site and a check
 - S5: the gap list: properties missing a site, missing a check, or carrying more than one site
 
+## Dispatch
+
+- Command: bash run.sh
+- Expected line: RECEIPT card=review-the-observation-surface-publish-sites checks=3 fail=0
+- Where the answer goes: files/answers.txt in this packet, returned as one file
+- Expected line on the returned answer: RECEIPT claims=5 answered=5 failures=0
+
 ## Acceptance
 
-Run bash run.sh: it must print three PASS lines and RECEIPT card=review-the-observation-surface-publish-sites checks=3 fail=0, which measures the checker and not the tree. Then write the answer to files/answers.txt, one line per claim:
-
-    CLAIM <id> verdict=<settled|not-settled|not-applicable> evidence=<file:line[;file:line]> [reason=<text>]
-
-and run python3 files/check.py files/answers.txt, which must print RECEIPT claims=5 answered=5 failures=0.
-
-A settled claim without a file:line citation is not an answer. A claim the reader could not settle is answered not-settled with the reason, and that is a legitimate answer: this card asks what the tree says, not for a verdict the tree does not support.
+Write one line per claim to files/answers.txt in the form CLAIM <id> verdict=<settled|not-settled|not-applicable> evidence=<file:line[;file:line]> [reason=<text>], a settled claim always carrying a file:line citation, and answer the card by returning that file: bash run.sh prints three PASS lines and RECEIPT card=review-the-observation-surface-publish-sites checks=3 fail=0, and python3 files/check.py files/answers.txt prints RECEIPT claims=5 answered=5 failures=0 on the returned answer.

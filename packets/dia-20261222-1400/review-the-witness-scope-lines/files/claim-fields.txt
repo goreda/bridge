@@ -1,0 +1,20 @@
+# Rule 177: the fields this card's claim names, and the literal strings files/check.py reads for each.
+W1
+W2
+W3
+W4
+W5
+W6
+W7
+verdict
+evidence
+reason
+CLAIM
+settled
+not-settled
+not-applicable
+RECEIPT
+card=review-the-witness-scope-lines
+claims=
+answered=
+failures=

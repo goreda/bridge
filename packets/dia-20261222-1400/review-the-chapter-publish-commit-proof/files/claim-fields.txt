@@ -1,0 +1,18 @@
+# Rule 177: the fields this card's claim names, and the literal strings files/check.py reads for each.
+G1
+G2
+G3
+G4
+G5
+verdict
+evidence
+reason
+CLAIM
+settled
+not-settled
+not-applicable
+RECEIPT
+card=review-the-chapter-publish-commit-proof
+claims=
+answered=
+failures=
