@@ -11,7 +11,7 @@ bridge cannot verify a gorav commit, so the card does not ask it to - the privat
 captures and the checker, and needs neither the private bundle nor the product tree.
 
 This packet carries no diff and no product source. No file here is a patch against the product file, and no
-line of the base file is copied into it. The base bytes, the desk's own patch, the three negative arms and the
+line of the base file is copied into it. The base bytes, the desk's own patch, the four negative arms and the
 witness travel in one separate bundle on the private channel; the in2 channel may carry that bundle, and the
 1ns channel receives no product source from this desk.
 
@@ -48,18 +48,23 @@ An accepted scale stays the shipped number for the same inputs. A refusal does n
 
 ## The capture the acceptance measures
 
-The packet carries four synthetic captures of one small protocol, written by the desk, containing no product
-source. `files/fixtures/correct.txt` is a correct run; `files/fixtures/arm1.txt`, `arm2.txt` and `arm3.txt` are
-the three negative arms as captures. Each `CALL` line is one call: the case it exercises, the target it saw, the
-outcome the named read answered with its reason, and what the shipped read answered. The `ARITHMETIC` line is
-the accepted-target expression the change keeps. `files/check.py` reads the contract from those lines, and
-`files/arms.tsv` says which check each arm capture must break and no other.
+The packet carries a synthetic capture of one small protocol, written by the desk, containing no product source:
+`files/fixtures/correct.txt` is a correct run. Each `CALL` line is one call: the case it exercises, the target it saw, the
+outcome the named read answered with its reason, and what the shipped read answered. The `ARITHMETIC` line is the
+accepted-target expression the change keeps. `files/check.py` reads the contract from those lines.
+
+`bash run.sh` measures that synthetic capture. `bash run.sh <capture>` measures a product run instead: a capture file, or a
+directory holding exactly one capture this card reads (a file named for `scale`), and the receipt says which file and
+which sha256 it measured. An arm is then that same capture with one field edited by `files/mutate.py`, so one run carries
+the product's own verdict beside the red evidence for a rule: an arm has to add its own check to the capture's failures and
+clear none of them. `files/arms.tsv` says which check each arm breaks, `arm4` empties the capture and has to leave the
+whole checker red, and an empty or partial capture leaves the arms red as well.
 
 ## What the lab owes
 
 A patch against `SubtitleTypography.swift` on `4b651d8d` that adds `ScaleRefusal` and `ScaleOutcome`, adds
 `adjustedScaleOutcome`, routes `adjustedScale` through it without changing its signature or its answers, and
 corrects the doc comment - rebasing and naming the new sha256 if these lines have moved - plus a witness target the
-lab builds and runs on its own toolchain, the three negative arms in the shape this package uses, and one LEDGER row.
+lab builds and runs on its own toolchain, the four negative arms in the shape this package uses, and one LEDGER row.
 
-Executable acceptance: the desk runs `bash run.sh`, which reads the four synthetic captures, finds the correct one green on every check and each arm capture red on its own check alone, and prints a receipt with zero failures; the lab's patch lands on the base bytes the card names with its in-module witness green and one LEDGER row.
+Executable acceptance: the desk runs `bash run.sh`, which reads the synthetic capture or the product capture it is given as its first argument, finds that capture green on every check and each arm red on its own check alone, and prints a receipt with zero failures; the lab's patch lands on the base bytes the card names with its in-module witness green and one LEDGER row.

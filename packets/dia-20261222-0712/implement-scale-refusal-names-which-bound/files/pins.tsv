@@ -1,5 +1,8 @@
 source	shipped_file	lines	bytes	sha256	what
 gorav 4b651d8d Sources/GorAVSubtitles/SubtitleTypography.swift, the base this card is cut against (the base bytes, the desk patch, the arms and the witness travel in one separate bundle on the private channel, not in this packet)	files/fixtures/correct.txt	8	693	dcb15b33ae88f32d47e437e6a7d45372399ec3d20dcdf5b728d6c92dc01bc166	the correct synthetic capture the acceptance measures
+desk, the four negative captures over the same protocol	files/fixtures/correct.txt	8	693	dcb15b33ae88f32d47e437e6a7d45372399ec3d20dcdf5b728d6c92dc01bc166	the correct synthetic capture the acceptance measures
 desk, the three negative captures over the same protocol	files/fixtures/arm1.txt	8	693	3b0d6d4eb13076d4d0bea434d639547619f8f5dccfc80fd4a82637bf0ec61907	arm1: the maximum answers the minimum's case
 desk, the three negative captures over the same protocol	files/fixtures/arm2.txt	8	692	56083d605cf8c6e2a592fac9ecf378f9fb407fee091a0dde25e90e3255509747	arm2: the accepted read answers a different number
 desk, the three negative captures over the same protocol	files/fixtures/arm3.txt	8	691	f86a65030f15a079da63d88d6e3fab84b0fd067f978ee31b28fc56ec70556085	arm3: the accepted target is a clamp, not the shipped arithmetic
+desk, the four negative captures over the same protocol	files/fixtures/arm4.txt	0	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	arm4: the capture emptied, so every check has to be red on its own evidence condition
+desk, the four arms applied to whichever capture the run was given	files/mutate.py	83	3176	21cf37e35ddc3b51d356fe85779b4d18ea22338a3c19c2ad8a05d9e986e13df6	the same four arms as one-field edits, so a product capture can be measured without a second packet

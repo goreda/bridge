@@ -1,0 +1,8 @@
+$ bash run.sh
+PASS keeps-the-correct-capture-is-green mode=synthetic capture=files/fixtures/correct.txt sha256=dcb15b33ae88f32d47e437e6a7d45372399ec3d20dcdf5b728d6c92dc01bc166 rc=0 pass=7 fail=0
+PASS reverse-arm1-red-on-its-own-check-only expected=adds-each-bound-refusal-has-its-own-case got=adds-each-bound-refusal-has-its-own-case
+PASS reverse-arm2-red-on-its-own-check-only expected=keeps-the-shipped-read-answers-nil got=keeps-the-shipped-read-answers-nil
+PASS reverse-arm3-red-on-its-own-check-only expected=keeps-the-accepted-target-is-the-same-arithmetic got=keeps-the-accepted-target-is-the-same-arithmetic
+PASS reverse-arm4-red-on-its-own-check-only expected=every-check-red got=7 red of 7
+RECEIPT implement-scale-refusal-names-which-bound checks=5 fail=0 mode=synthetic capture=files/fixtures/correct.txt sha256=dcb15b33ae88f32d47e437e6a7d45372399ec3d20dcdf5b728d6c92dc01bc166
+rc=0

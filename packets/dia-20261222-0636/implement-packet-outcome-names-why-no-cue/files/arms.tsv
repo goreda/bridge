@@ -2,6 +2,7 @@ arm	expected_check
 arm1	adds-both-refusals-have-their-own-case
 arm2	keeps-the-unselected-counter-still-counts
 arm3	keeps-the-shipped-read-answers-the-events
+arm4	all
 arm5	keeps-the-named-read-answers-the-facts
 arm6	keeps-a-served-call-names-the-selected-stream
 arm7	keeps-a-refusal-consumes-no-slot

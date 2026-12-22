@@ -2,5 +2,5 @@ arm	expected_check
 arm1	keeps-the-decode-entry-names-ass-refusals
 arm2	keeps-the-shipped-read-answers-nil
 arm3	keeps-the-guard-order-is-the-shipped-one
-arm4	keeps-the-capture-carries-its-own-evidence
+arm4	all
 arm5	adds-the-ass-refusals-have-their-own-cases

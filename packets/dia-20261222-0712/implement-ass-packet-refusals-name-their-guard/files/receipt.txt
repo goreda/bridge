@@ -1,0 +1,9 @@
+$ bash run.sh
+PASS keeps-the-correct-capture-is-green mode=synthetic capture=files/fixtures/correct.txt sha256=fbdc52b7e536d21e20897dc23f177bd3f613fa6eb61ee005fc47d89981e3ed22 rc=0 pass=7 fail=0
+PASS reverse-arm1-red-on-its-own-check-only expected=keeps-the-decode-entry-names-ass-refusals got=keeps-the-decode-entry-names-ass-refusals
+PASS reverse-arm2-red-on-its-own-check-only expected=keeps-the-shipped-read-answers-nil got=keeps-the-shipped-read-answers-nil
+PASS reverse-arm3-red-on-its-own-check-only expected=keeps-the-guard-order-is-the-shipped-one got=keeps-the-guard-order-is-the-shipped-one
+PASS reverse-arm4-red-on-its-own-check-only expected=every-check-red got=7 red of 7
+PASS reverse-arm5-red-on-its-own-check-only expected=adds-the-ass-refusals-have-their-own-cases got=adds-the-ass-refusals-have-their-own-cases
+RECEIPT implement-ass-packet-refusals-name-their-guard checks=6 fail=0 mode=synthetic capture=files/fixtures/correct.txt sha256=fbdc52b7e536d21e20897dc23f177bd3f613fa6eb61ee005fc47d89981e3ed22
+rc=0

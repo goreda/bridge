@@ -10,7 +10,7 @@ The base file: `Sources/GorAVSubtitles/EmbeddedCueSession.swift`, 118 lines, 6,2
 This packet carries no diff and no product source. No file here is a patch against the product file, and no line of the
 base file is copied into it: the desk measured the overlap at 0 of the base's 96 non-empty lines, and the same measurement
 against the product file is what the public-side gate repeats for every cut. The base bytes, the desk's own patch, the
-three negative arms and the witness travel in a separate bundle on the private channel; the in2 channel may carry that
+nine negative arms and the witness travel in a separate bundle on the private channel; the in2 channel may carry that
 bundle, the 1ns channel receives no product source from this desk.
 
 The ask: `packet(streamIndex:payload:pts:duration:)` answers `[]` for two different facts - no stream with that index is
@@ -39,19 +39,25 @@ selected slot, with the stream's own `trackContentID`. A refusal does not consum
 
 ## The capture the acceptance measures
 
-The packet carries four synthetic captures of one small protocol, written by the desk, containing no product source.
-`files/fixtures/correct.txt` is a correct run; `files/fixtures/arm1.txt`, `arm2.txt` and `arm3.txt` are the three negative
-arms as captures. Each `CALL` line is one call: the index asked, whether that stream is registered and selected, the
-outcome the named read answered with its reason, what the shipped read answered, and which counters moved. A `SEQ` line
-says how many sequence indices the stream consumed. `files/check.py` reads the contract from those lines, and
-`files/arms.tsv` says which check each arm capture must break and no other.
+The packet carries a synthetic capture of one small protocol, written by the desk, containing no product source:
+`files/fixtures/correct.txt` is a correct run. Each `CALL` line is one call: the index asked, whether that stream is
+registered and selected, the outcome the named read answered with its reason, what the shipped read answered, and which
+counters moved. A `SEQ` line says how many sequence indices the stream consumed. `files/check.py` reads the contract from
+those lines.
+
+`bash run.sh` measures that synthetic capture. `bash run.sh <capture>` measures a product run instead: a capture file, or
+a directory holding exactly one capture this card reads (a file named for `cue-session`), and the receipt says which file
+and which sha256 it measured. An arm is then that same capture with one field edited by `files/mutate.py`, so one run
+carries the product's own verdict beside the red evidence for a rule: an arm has to add its own check to the capture's
+failures and clear none of them. `files/arms.tsv` says which check each arm breaks, `arm4` empties the capture and has to
+leave the whole checker red, and an empty or partial capture leaves the arms red as well.
 
 ## What the lab owes
 
 A patch against those base bytes - rebasing and naming the new sha256 if the bytes have moved - that carries the change, an
-in-module witness the lab writes and runs itself, and the three negative arms in the shape this package uses, plus one
+in-module witness the lab writes and runs itself, and the nine negative arms in the shape this package uses, plus one
 LEDGER row. The witness is the lab's evidence that the refusal state, the counters, the track identity and the consumed
 index are what the capture says: it prints `WITNESS CLEAN 5`, one line per fact, and the desk does not accept a capture
 without it.
 
-Executable acceptance: the desk runs `bash run.sh`, which reads the four captures, finds the correct one green on every check and each arm capture red on its own check alone, and prints a receipt with zero failures; the lab's patch lands on the base bytes the card names, its own in-module witness prints `WITNESS CLEAN 5`, and one LEDGER row lands with it.
+Executable acceptance: the desk runs `bash run.sh`, which reads the synthetic capture or the product capture it is given as its first argument, finds that capture green on every check and each arm red on its own check alone, and prints a receipt with zero failures; the lab's patch lands on the base bytes the card names, its own in-module witness prints `WITNESS CLEAN 5`, and one LEDGER row lands with it.

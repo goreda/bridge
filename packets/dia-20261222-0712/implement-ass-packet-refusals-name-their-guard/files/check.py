@@ -27,23 +27,23 @@ refused = [c for c in calls if c.get('outcome') == 'refused']
 parsed = [c for c in calls if c.get('outcome') == 'parsed']
 reasons = [c.get('reason', '') for c in refused if c.get('reason') != 'notUTF8']
 
+# The evidence condition: the capture carries the whole protocol - nine calls, six refusals and one parsed payload.
+# A capture that carries less is red on every rule below, not green on the rules it did not have to test. Until
+# 2026-12-22 this file wrapped each rule in a helper that answered True whenever `ev` was false, so a partial or empty
+# capture came back with five greens and one red: a green about nothing.
 ev = len(calls) >= 9 and len(refused) >= 6 and len(parsed) >= 1
-
-
-def guarded(ok):
-    return (not ev) or ok
 
 
 check('keeps-the-capture-carries-its-own-evidence', ev,
       'calls=%d refused=%d parsed=%d' % (len(calls), len(refused), len(parsed)))
 
 check('adds-the-ass-refusals-have-their-own-cases',
-      guarded(set(reasons) == set(PACKET_CASES) and len(reasons) >= len(PACKET_CASES)),
+      ev and set(reasons) == set(PACKET_CASES) and len(reasons) >= len(PACKET_CASES),
       'the five packet guards answer five distinct cases and no other: %s' % ','.join(sorted(set(reasons))))
 
 check('keeps-the-shipped-read-answers-nil',
-      guarded(all(c.get('shipped') == 'nil' for c in refused)
-              and all(c.get('shipped') == 'cues(%s)' % c.get('cues', '') for c in parsed)),
+      ev and all(c.get('shipped') == 'nil' for c in refused)
+              and all(c.get('shipped') == 'cues(%s)' % c.get('cues', '') for c in parsed),
       'parseASS answers nil for a refusal and the cues for a parsed payload')
 
 MODEL = here / 'model' / 'guards.py'
@@ -57,19 +57,19 @@ for c in calls:
     if not c.get('fired', '').startswith(want):
         order_bad.append('%s fired %s, the model says %s' % (v, c.get('fired', ''), want))
 check('keeps-the-guard-order-is-the-shipped-one',
-      guarded(not order_bad and any(',' in c.get('violates', '') for c in calls) and MODEL.is_file()),
+      ev and not order_bad and any(',' in c.get('violates', '') for c in calls) and MODEL.is_file(),
       'the model was run over every payload that breaks two rules and the capture agrees: %s' % (', '.join(order_bad) or 'the shipped order held'))
 
 check('keeps-the-decode-entry-names-ass-refusals',
-      guarded(all(c.get('checked') == 'assRefused(%s)' % c.get('reason', '') for c in refused if c.get('reason') != 'notUTF8')
-              and all(c.get('checked') == 'notUTF8' for c in refused if c.get('reason') == 'notUTF8')),
+      ev and all(c.get('checked') == 'assRefused(%s)' % c.get('reason', '') for c in refused if c.get('reason') != 'notUTF8')
+              and all(c.get('checked') == 'notUTF8' for c in refused if c.get('reason') == 'notUTF8'),
       'cuesChecked reports assRefused for the packet path and keeps the decode entry\'s own notUTF8')
 
 check('keeps-the-clean-payload-parses',
-      guarded(bool(parsed) and parsed[0].get('cues', '').isdigit() and int(parsed[0]['cues']) > 0),
+      ev and bool(parsed) and parsed[0].get('cues', '').isdigit() and int(parsed[0]['cues']) > 0,
       'a clean payload still parses to its cues')
 
 check('keeps-the-card-names-its-base-by-bytes',
-      'f646672fbbd79200925e1a8a0397f5c4226f8aa0a42c4a6b6304d3505354a566' in spec,
+      ev and 'f646672fbbd79200925e1a8a0397f5c4226f8aa0a42c4a6b6304d3505354a566' in spec,
       'the SPEC names the base file by sha256, not by a version number')
 sys.exit(1 if fails else 0)

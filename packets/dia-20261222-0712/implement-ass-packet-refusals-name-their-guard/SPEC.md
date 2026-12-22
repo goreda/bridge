@@ -8,7 +8,7 @@ The base file: `Sources/GorAVSubtitles/EmbeddedCuePacket.swift`, 184 lines, 9,89
 `f646672fbbd79200925e1a8a0397f5c4226f8aa0a42c4a6b6304d3505354a566`.
 
 This packet carries no diff and no product source. No file here is a patch against the product file, and no
-line of the base file is copied into it. The base bytes, the desk's own patch, the three negative arms and the
+line of the base file is copied into it. The base bytes, the desk's own patch, the five negative arms and the
 witness travel in one separate bundle on the private channel; the in2 channel may carry that bundle, and the
 1ns channel receives no product source from this desk.
 
@@ -48,20 +48,26 @@ here changes cue times, the slot, the identity or which payload decodes.
 
 ## The capture the acceptance measures
 
-The packet carries four synthetic captures of one small protocol, written by the desk, containing no product
-source. `files/fixtures/correct.txt` is a correct run; `files/fixtures/arm1.txt`, `arm2.txt` and `arm3.txt` are
-the three negative arms as captures. Each `CALL` line is one call: the fact the payload carries, the outcome the
-named read answered with its case, what the shipped read answered, and what the decode entry reported. The
-`ORDER` line says the order the three payload guards test in. `files/check.py` reads the contract from those
-lines, and `files/arms.tsv` says which check each arm capture must break and no other.
+The packet carries a synthetic capture of one small protocol, written by the desk, containing no product source:
+`files/fixtures/correct.txt` is a correct run. Each `CALL` line is one call: the rules the payload breaks, the guard that
+answered, the outcome the named read answered with its case, what the shipped read answered, and what the decode entry
+reported. `files/check.py` reads the contract from those lines and runs `files/model/guards.py` over a payload that breaks
+two rules, so the guard order is measured against the shipped order rather than declared in a line.
+
+`bash run.sh` measures that synthetic capture. `bash run.sh <capture>` measures a product run instead: a capture file, or a
+directory holding exactly one capture this card reads (a file named for `ass-parse`), and the receipt says which file and
+which sha256 it measured. An arm is then that same capture with one field edited by `files/mutate.py`, so one run carries
+the product's own verdict beside the red evidence for a rule: an arm has to add its own check to the capture's failures and
+clear none of them. `files/arms.tsv` says which check each arm breaks, `arm4` empties the capture and has to leave the
+whole checker red, and an empty or partial capture leaves the arms red as well.
 
 ## What the lab owes
 
 A patch against `EmbeddedCuePacket.swift` on `3d3be705` that adds `AssPacketRefusal`, adds `parseASSOutcome`,
 routes `parseASS` through it, adds `.assRefused` to `CueDecodeRefusal` and reports it from `cuesChecked` -
 rebasing and naming the new sha256 if these lines have moved - plus an in-module witness the lab writes and runs itself,
-the three negative arms in the shape this package uses, and one LEDGER row. The witness is the lab's evidence that each of
+the five negative arms in the shape this package uses, and one LEDGER row. The witness is the lab's evidence that each of
 the six refusal facts reaches its own case and that the two-rule payloads are refused by the guard that tests first: it
 prints `WITNESS CLEAN 6`, and the desk does not accept a capture without it.
 
-Executable acceptance: the desk runs `bash run.sh`, which reads the four synthetic captures, finds the correct one green on every check and each arm capture red on its own check alone, and prints a receipt with zero failures; the lab's patch lands on the base bytes the card names with its in-module witness green and one LEDGER row.
+Executable acceptance: the desk runs `bash run.sh`, which reads the synthetic capture or the product capture it is given as its first argument, finds that capture green on every check and each arm red on its own check alone, and prints a receipt with zero failures; the lab's patch lands on the base bytes the card names with its in-module witness green and one LEDGER row.

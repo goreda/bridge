@@ -4,9 +4,11 @@ desk, the nine captures over the same protocol	files/fixtures/correct.txt	8	932	
 desk, the nine captures over the same protocol	files/fixtures/arm1.txt	8	929	23843432ca01638f5bc197fa9e9a2ab46b7aceb9a140069168aaa779c90c0deb	arm1: a refusal answers the other case
 desk, the nine captures over the same protocol	files/fixtures/arm2.txt	8	917	ad4fe0b42ff816a3acf8a66203c6392fbd8f2b6e5515b05eefed356ea26d6bda	arm2: the unselected counter does not move
 desk, the nine captures over the same protocol	files/fixtures/arm3.txt	8	932	eb3c26769c726d090a0c9eb0124a77d23b86a847bd723507da4a5c4c445aada5	arm3: the shipped read answers other events
+desk, the nine captures over the same protocol	files/fixtures/arm4.txt	0	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	arm4: the capture emptied, so every check has to be red on its own evidence condition
 desk, the nine captures over the same protocol	files/fixtures/arm5.txt	8	930	7fdfed679bd7d1ad16ae329c18f648e59fcb1bd59c164c60db0967eebdd327ea	arm5: the named read takes its answer from a field
 desk, the nine captures over the same protocol	files/fixtures/arm6.txt	8	932	0949fe873be5a4d3a491b8864afa9d1973cd62c02dc3c1b1b1716ba54d935b9d	arm6: the cues carry another stream's identity
 desk, the nine captures over the same protocol	files/fixtures/arm7.txt	8	932	596cdfa7da43d4bfecf6fe1b8b245079bcee054e959839b334181641015b34c7	arm7: a refusal consumes a slot
 desk, the nine captures over the same protocol	files/fixtures/arm8.txt	8	932	d18786a2fcffbef6995667f85e8666aed83c2d0caf9e29fd78775e403637a2d3	arm8: the sequence total is not the sum of the calls
 desk, the nine captures over the same protocol	files/fixtures/arm9.txt	8	932	ff06f9f22b3cf96950388b912a6acbda2f2ef0b34a13603299bcf801da05bcdd	arm9: a served call consumes fewer slots than it answered
 desk, the nine captures over the same protocol	files/fixtures/empty.txt	0	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	no row at all: every check is red
+desk, the nine arms applied to whichever capture the run was given	files/mutate.py	120	4980	781494a1690e79a0ee94c0f32930abecf38fec72c31250a5aca8de0570e18b52	the same nine arms as one-field edits, so a product capture can be measured without a second packet

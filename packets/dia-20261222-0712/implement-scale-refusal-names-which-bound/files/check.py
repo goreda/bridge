@@ -22,9 +22,21 @@ def check(name, ok, detail=''):
 by_case = dict((c['case'], c) for c in calls)
 refused = [c for c in calls if c.get('outcome') == 'refused']
 accepted = [c for c in calls if c.get('outcome', '').startswith('scale(')]
+# The evidence condition: the capture carries the whole protocol - the four refusal cases, one accepted call and the
+# arithmetic line. A capture that carries less is red on every rule below, not green on the rules it did not have to
+# test: before 2026-12-22 the two `all(...)` rules here answered True over an empty call list, so an empty capture came
+# back with three greens - a green about nothing.
+cases = set(c.get('case', '') for c in calls)
+ev = (len(calls) >= 5
+      and set(['below-minimum', 'above-maximum', 'non-finite-input', 'non-finite-target']) <= cases
+      and bool(accepted) and bool(arith))
+
+check('keeps-the-capture-carries-every-case', ev,
+      'calls=%d cases=%s accepted=%d arithmetic=%d'
+      % (len(calls), ','.join(sorted(cases)) or 'none', len(accepted), len(arith)))
 
 check('adds-each-bound-refusal-has-its-own-case',
-      by_case.get('below-minimum', {}).get('reason') == 'belowMinimum(%s)' % by_case.get('below-minimum', {}).get('target', '')
+      ev and by_case.get('below-minimum', {}).get('reason') == 'belowMinimum(%s)' % by_case.get('below-minimum', {}).get('target', '')
       and by_case.get('above-maximum', {}).get('reason') == 'aboveMaximum(%s)' % by_case.get('above-maximum', {}).get('target', '')
       and by_case.get('non-finite-input', {}).get('reason') == 'nonFiniteInput'
       and by_case.get('non-finite-target', {}).get('reason') == 'nonFiniteTarget'
@@ -32,23 +44,23 @@ check('adds-each-bound-refusal-has-its-own-case',
       'the four facts are four cases and each bound case carries the target it saw')
 
 check('keeps-the-shipped-read-answers-nil',
-      all(c.get('shipped') == 'nil' for c in refused)
+      ev and all(c.get('shipped') == 'nil' for c in refused)
       and all(c.get('shipped') == c.get('outcome', '')[len('scale('):-1] for c in accepted),
       'adjustedScale answers nil for a refusal and the accepted value otherwise')
 
 check('keeps-the-accepted-target-is-the-same-arithmetic',
-      bool(arith) and arith[-1] == 'ARITHMETIC target = reset ? defaultScale : current + delta',
+      ev and bool(arith) and arith[-1] == 'ARITHMETIC target = reset ? defaultScale : current + delta',
       'the accepted target is the shipped arithmetic, not a clamp')
 
 check('keeps-the-refusal-type-is-named',
-      'ScaleRefusal' in spec and 'adjustedScaleOutcome' in spec,
+      ev and 'ScaleRefusal' in spec and 'adjustedScaleOutcome' in spec,
       'the change names the refusal type and the named read that answers it')
 
 check('keeps-a-refusal-does-not-become-a-value',
-      all(c.get('shipped') == 'nil' and not c.get('outcome', '').startswith('scale(') for c in refused),
+      ev and all(c.get('shipped') == 'nil' and not c.get('outcome', '').startswith('scale(') for c in refused),
       'no refusal line carries a scale value')
 
 check('keeps-the-card-names-its-base-by-bytes',
-      '937c3bcebf997ff3c3300bfcb14fe90b54af3c8f25f8ecaa8e734728f2eb1c2b' in spec,
+      ev and '937c3bcebf997ff3c3300bfcb14fe90b54af3c8f25f8ecaa8e734728f2eb1c2b' in spec,
       'the SPEC names the base file by sha256, not by a version number')
 sys.exit(1 if fails else 0)
