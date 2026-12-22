@@ -1,5 +1,6 @@
 # the shape of a capture: the count the card asks for, every check passed, placeholder names.
 EVIDENCE n=17
+CLAIM public-api=unchanged
 CHECK name=check-01 result=PASS
 CHECK name=check-02 result=PASS
 CHECK name=check-03 result=PASS

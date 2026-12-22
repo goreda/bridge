@@ -76,6 +76,14 @@ check('keeps-each-field-is-carried-once',
       'a line carries each field once, so no field is decided by whichever copy is read last: %s'
       % ('; '.join(repeated) or 'each field is carried once in each line'))
 
+claims = [l for l in lines if l.startswith('CLAIM ')]
+api_ok = (len(claims) == 1 and parse(claims[0])[0].get('public-api') == 'unchanged'
+          and not parse(claims[0])[1])
+check('keeps-the-public-api-is-claimed-unchanged',
+      api_ok,
+      'the capture carries one CLAIM line saying the shipped public API did not move: %s'
+      % ('carried: %s' % claims[0] if len(claims) == 1 else '%d CLAIM line(s)' % len(claims)))
+
 NEUTRAL = [r'[A-Za-z][A-Za-z0-9_-]*-mac', r':\d{1,4}\b', r'\.(swift|js|mjs)\b', r'\b[0-9a-f]{40}\b', r'\b[0-9a-f]{64}\b', r'kind\s*=', r'integrity\s*==']
 neutral = 'unreproducible' in spec.lower() and not any(re.search(pat, spec) for pat in NEUTRAL)
 check('keeps-the-card-names-no-product-bytes',

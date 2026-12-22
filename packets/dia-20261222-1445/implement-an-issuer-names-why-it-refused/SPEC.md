@@ -27,9 +27,21 @@ The run prints one `CHECK name=<name> result=PASS` line per check and ends with 
 
 ## What the capture carries
 
-A capture is `EVIDENCE n=17` followed by one `CHECK name=<name> result=PASS` line per check. A line carries each field
-once; a field carried twice is a malformed line whatever its two values are. The check names are the lab's own: this card
-does not name them, because naming them would name the tree's internals on a public path. The count is the contract.
+A capture is `EVIDENCE n=17`, one `CLAIM public-api=unchanged` line, and one `CHECK name=<name> result=PASS` line per check.
+A line carries each field once; a field carried twice is a malformed line whatever its two values are. The check names are
+the lab's own: this card does not name them, because naming them would name the tree's internals on a public path. The count
+is the contract.
+
+The CLAIM line is the card's second claim and the checker refuses a capture without it: the shipped public API did not move.
+The seam the test drives is internal to the module and the test reaches it with `@testable import`; a patch that widens the
+public surface to make its own test reach a symbol does not answer this card.
+
+## What the test links against
+
+The module under test declares one dependency of its own, an atomic-cell target the package declares as a target with a
+public headers path. That target exists in the package at the base commit, the base file imports it, and the test's package
+must link it exactly as the base file's import names it. The private addendum names the target, its path and the package
+line that declares it.
 
 The payload travels on the private channel: the base bytes at the commit the addendum names, and nothing else. This packet
 carries no product source, no patch bytes and no patched-input file.

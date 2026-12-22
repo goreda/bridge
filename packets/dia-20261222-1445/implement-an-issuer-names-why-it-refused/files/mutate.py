@@ -19,7 +19,10 @@ def main(argv):
             index += 1
             if not first_name:
                 first_name = line.split()[1]
-        if arm == 'arm1' and line.startswith('EVIDENCE '):
+        if arm == 'arm5' and line.startswith('CLAIM '):
+            line = line.replace('public-api=unchanged', 'public-api=moved')
+            touched += 1
+        elif arm == 'arm1' and line.startswith('EVIDENCE '):
             line = 'EVIDENCE n=1'
             touched += 1
         elif arm == 'arm2' and index == 2 and line.startswith('CHECK '):
