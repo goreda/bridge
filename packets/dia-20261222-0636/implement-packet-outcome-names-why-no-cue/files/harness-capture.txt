@@ -1,9 +1,9 @@
-# The harness capture this card was measured on (main, 2026-12-22 08:28). The capture itself is not in this
+# The harness capture this card was measured on (main, 2026-12-22 08:32). The capture itself is not in this
 # packet: it is the product run, and this file records which run was read and what the wrapper answered.
-harness commit 41034ffefa1da563afcb7f9b9d62a660a8738a02  swift 6.0.3  platform linux-x86_64  module_platform foundation-only
-capture capture-cue-session-971f4c6b.tsv  sha256 f8ea567100fef02e96b626294476a7392811f855bfc83afabd946db3e26e86fc
+harness commit 2e4dec35fd9da698431d7e4e170078e8d41e6e94  swift 6.0.3  platform linux-x86_64  module_platform foundation-only
+capture capture-cue-session-48c31ab4.tsv  sha256 8f7100c77ec605c0ff037985150e4740740d0f24767244418d5e7f0c9d8e0bec
 command $ bash run.sh <the directory holding the harness captures>
-PASS keeps-the-correct-capture-is-green mode=capture capture=/tmp/capdir/capture-cue-session-971f4c6b.tsv sha256=f8ea567100fef02e96b626294476a7392811f855bfc83afabd946db3e26e86fc rc=0 pass=12 fail=0
+PASS keeps-the-correct-capture-is-green mode=capture capture=/tmp/capdir2/capture-cue-session-48c31ab4.tsv sha256=8f7100c77ec605c0ff037985150e4740740d0f24767244418d5e7f0c9d8e0bec rc=0 pass=12 fail=0
 PASS reverse-arm1-red-on-its-own-check-only expected=adds-both-refusals-have-their-own-case got=adds-both-refusals-have-their-own-case
 PASS reverse-arm2-red-on-its-own-check-only expected=keeps-the-unselected-counter-still-counts got=keeps-the-unselected-counter-still-counts
 PASS reverse-arm3-red-on-its-own-check-only expected=keeps-the-shipped-read-answers-the-events got=keeps-the-shipped-read-answers-the-events
@@ -13,5 +13,5 @@ PASS reverse-arm6-red-on-its-own-check-only expected=keeps-a-served-call-names-t
 PASS reverse-arm7-red-on-its-own-check-only expected=keeps-a-refusal-consumes-no-slot got=keeps-a-refusal-consumes-no-slot
 PASS reverse-arm8-red-on-its-own-check-only expected=keeps-the-sequence-total-is-the-sum-of-the-calls got=keeps-the-sequence-total-is-the-sum-of-the-calls
 PASS reverse-arm9-red-on-its-own-check-only expected=keeps-a-served-call-consumes-its-own-slot got=keeps-a-served-call-consumes-its-own-slot
-RECEIPT implement-packet-outcome-names-why-no-cue checks=10 fail=0 mode=capture capture=/tmp/capdir/capture-cue-session-971f4c6b.tsv sha256=f8ea567100fef02e96b626294476a7392811f855bfc83afabd946db3e26e86fc
+RECEIPT implement-packet-outcome-names-why-no-cue checks=10 fail=0 mode=capture capture=/tmp/capdir2/capture-cue-session-48c31ab4.tsv sha256=8f7100c77ec605c0ff037985150e4740740d0f24767244418d5e7f0c9d8e0bec
 rc=0

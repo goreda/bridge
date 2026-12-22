@@ -1,12 +1,12 @@
-# The harness capture this card was measured on (main, 2026-12-22 08:28). The capture itself is not in this
+# The harness capture this card was measured on (main, 2026-12-22 08:32). The capture itself is not in this
 # packet: it is the product run, and this file records which run was read and what the wrapper answered.
-harness commit 41034ffefa1da563afcb7f9b9d62a660a8738a02  swift 6.0.3  platform linux-x86_64  module_platform foundation-only
-capture capture-scale-bb32f388.tsv  sha256 1a94c9ac51f126696371dd413728746b016c250bc9d1cd04a40a6fc43fa4a412
+harness commit 2e4dec35fd9da698431d7e4e170078e8d41e6e94  swift 6.0.3  platform linux-x86_64  module_platform foundation-only
+capture capture-scale-984c9acd.tsv  sha256 9a2b695a04f3b61d72c449a02743f1774cce55483278494ab6490a04b9223a27
 command $ bash run.sh <the directory holding the harness captures>
-PASS keeps-the-correct-capture-is-green mode=capture capture=/tmp/capdir/capture-scale-bb32f388.tsv sha256=1a94c9ac51f126696371dd413728746b016c250bc9d1cd04a40a6fc43fa4a412 rc=0 pass=7 fail=0
+PASS keeps-the-correct-capture-is-green mode=capture capture=/tmp/capdir2/capture-scale-984c9acd.tsv sha256=9a2b695a04f3b61d72c449a02743f1774cce55483278494ab6490a04b9223a27 rc=0 pass=7 fail=0
 PASS reverse-arm1-red-on-its-own-check-only expected=adds-each-bound-refusal-has-its-own-case got=adds-each-bound-refusal-has-its-own-case
 PASS reverse-arm2-red-on-its-own-check-only expected=keeps-the-shipped-read-answers-nil got=keeps-the-shipped-read-answers-nil
 PASS reverse-arm3-red-on-its-own-check-only expected=keeps-the-accepted-target-is-the-same-arithmetic got=keeps-the-accepted-target-is-the-same-arithmetic
 PASS reverse-arm4-red-on-its-own-check-only expected=every-check-red got=7 red of 7
-RECEIPT implement-scale-refusal-names-which-bound checks=5 fail=0 mode=capture capture=/tmp/capdir/capture-scale-bb32f388.tsv sha256=1a94c9ac51f126696371dd413728746b016c250bc9d1cd04a40a6fc43fa4a412
+RECEIPT implement-scale-refusal-names-which-bound checks=5 fail=0 mode=capture capture=/tmp/capdir2/capture-scale-984c9acd.tsv sha256=9a2b695a04f3b61d72c449a02743f1774cce55483278494ab6490a04b9223a27
 rc=0
