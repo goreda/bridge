@@ -1,0 +1,12 @@
+# review-the-token-ledger-each-field-once: the desk's synthetic capture of one token ledger.
+# One CALL line is one call: the reservation it belongs to, whether it declares the start state, the state it starts from,
+# the operation, the answer the ledger gave and the state the token is in afterwards.
+EVIDENCE rows=8
+CALL idx=1 res=r1 start=yes state=reserved op=commit answer=committed after=committed
+CALL idx=2 res=r1 start=no state=committed op=commit answer=duplicateToken after=committed
+CALL idx=3 res=r1 start=yes state=committed op=release answer=released after=released
+CALL idx=4 res=r1 start=no state=released op=commit answer=releasedToken after=released
+CALL idx=5 res=r1 start=no state=released op=release answer=duplicateToken after=released
+CALL idx=6 res=r2 start=yes state=reserved op=release answer=released after=released
+CALL idx=7 res=r3 start=yes state=reserved op=commit answer=committed after=committed
+CALL idx=8 res=r3 start=no state=committed op=release answer=released after=released
