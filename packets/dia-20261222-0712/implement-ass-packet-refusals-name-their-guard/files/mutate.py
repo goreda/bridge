@@ -9,7 +9,7 @@ import pathlib
 import subprocess
 import sys
 
-USAGE = 'usage: mutate.py <arm> <capture>  (arm = arm1..arm5, arm4 empties the capture)'
+USAGE = 'usage: mutate.py <arm> <capture>  (arm = arm1..arm6, arm4 empties the capture)'
 HERE = pathlib.Path(__file__).resolve().parent
 MODEL = HERE / 'model' / 'guards.py'
 
@@ -81,10 +81,18 @@ def main(argv):
         answer = model_answer(get(kvs, 'violates'))
         wrong = 'notUTF8' if answer != 'notUTF8' else 'headerFormatUnavailable'
         lines[i] = join(head, put(kvs, fired=wrong))
+    elif arm == 'arm6':                    # the payload without a Format line parses to nothing
+        i, head, kvs = need('payload with no usable Format line',
+                            lambda k: 'header' in (get(k, 'violates') or '').split(','))
+        lines[i] = join(head, put(kvs, cues='0', shipped='cues(0)'))
     elif arm == 'arm5':                    # one guard's case goes missing and another is claimed twice
-        i, head, kvs = need('refusal that breaks one rule',
+        # The row has to be the only one that answers its case, or the case would survive in another row and the
+        # capture would still carry all four (measured on the 08:28 fixture: a two-rule row also answered it).
+        seen_cases = [case_of(k) for _i, _h, k in rows
+                      if get(k, 'outcome') == 'refused' and case_of(k) != 'notUTF8']
+        i, head, kvs = need('refusal whose case no other row answers',
                             lambda k: get(k, 'outcome') == 'refused' and ',' not in (get(k, 'violates') or '')
-                            and case_of(k) != 'notUTF8')
+                            and case_of(k) != 'notUTF8' and seen_cases.count(case_of(k)) == 1)
         taken = other_case(case_of(kvs))
         lines[i] = join(head, put(kvs, reason=taken, checked='assRefused(%s)' % taken, fired=taken))
     else:

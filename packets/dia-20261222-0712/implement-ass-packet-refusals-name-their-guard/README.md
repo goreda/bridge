@@ -1,7 +1,7 @@
 # implement-ass-packet-refusals-name-their-guard
 
 What this image is: the ask and the acceptance for one behaviour in `Sources/GorAVSubtitles/EmbeddedCuePacket.swift` at gorav `3d3be705`
-(sha256 `f646672f...`). The packet carries no diff: the base bytes, the desk's patch, the five arms and the
+(sha256 `f646672f...`). The packet carries no diff: the base bytes, the desk's patch, the six arms and the
 witness are one separate bundle on the private channel. What is here is the ask, the arms in words, and a
 synthetic capture the acceptance measures. The product is NOT_RUN here.
 
@@ -13,11 +13,12 @@ sha256. Each arm is then that same capture with one field edited by `files/mutat
 | --- | --- |
 | `SPEC.md` | the base identity, the change, the acceptance and the sentence |
 | `files/fixtures/correct.txt` | the correct synthetic capture |
-| `files/fixtures/arm1.txt` `arm2.txt` `arm3.txt` `arm5.txt` | the four field arms as captures |
+| `files/fixtures/arm1.txt` `arm2.txt` `arm3.txt` `arm5.txt` `arm6.txt` | the five field arms as captures |
 | `files/fixtures/arm4.txt` | the emptied capture: every check has to be red on its own |
 | `files/arms.tsv` | arm to the one check it must break |
 | `files/check.py` | the contract checks over a capture |
 | `files/mutate.py` | the same arms as one-field edits on whichever capture the run was given |
+| `files/model/guards.py` | the shipped guard order, run over every payload that breaks two rules |
 | `files/model/guards.py` | the shipped guard order, run over every payload that breaks two rules |
 | `files/claim-fields.txt` | the fields this card's claim names |
 | `files/pins.tsv` | the base identity and the bytes of each capture |
