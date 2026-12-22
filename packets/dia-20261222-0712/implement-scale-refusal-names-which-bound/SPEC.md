@@ -31,7 +31,7 @@ Croupier should flag this card if the tip already carries a scale refusal: the d
    afterwards.
 3. Keep the shipped read, with one exception this card names: `adjustedScale(current:delta:reset:) -> Double?` keeps
    its signature and answers the same accepted value and the same `nil`, so no shipped caller changes behaviour here;
-   the exception is the doc comment above it, which today promises a typed refusal the type does not carry and must
+   the exception is the doc comment above it, which promises a typed refusal the type does not carry and must
    stop saying so.
 4. Keep the arithmetic: the accepted target is `reset ? defaultScale : current + delta`, tested against `minScale`
    and `maxScale` as shipped. No clamp, no rounding, no substitution of a nearby value.

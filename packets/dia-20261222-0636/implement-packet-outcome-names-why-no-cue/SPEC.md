@@ -26,8 +26,9 @@ events, so the two facts above are the whole of it.
    `.refused(PacketRefusal)`, refusing at the guard that failed rather than inferring a reason afterwards.
 3. Keep the shipped read: `packet(streamIndex:payload:pts:duration:) -> [CueOutputEvent]` keeps its signature, answers the
    same events and answers `[]` for a refusal.
-4. Keep the counters counting what they count today: `packetsUnknownStream`, `packetsUnselected`, `packetsSelected` and
-   `cuesAppeared`, at the same places.
+4. The card changes no counter: `packetsUnknownStream`, `packetsUnselected`, `packetsSelected` and
+   `cuesAppeared` keep their names and their places, and the acceptance's synthetic capture is the measure of
+   what each counts.
 
 ## What it must not break
 

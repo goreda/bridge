@@ -28,7 +28,7 @@ card's change, and it travels on the private channel rather than here.
    `textFieldNotLastOrRepeated`, `moreThanOneEvent`, `fieldCountMismatch(Int)` (carrying the count it saw) and
    `reparseNotOneCue` - and bytes that are not UTF-8 stay the decode entry's own refusal, `CueDecodeRefusal.notUTF8`.
    A payload without a usable Format line is not one of these: it keeps parsing with the default Format the decoder
-   adds, exactly as it does today.
+   adds, and the acceptance's synthetic capture is the measure of that default.
 2. `parseASSOutcome(_:) -> Result<[SubtitleCue], AssPacketRefusal>` is the named read: each guard refuses with its
    own case, at the guard that failed rather than by inferring a reason afterwards.
 3. `CueDecodeRefusal` gains `.assRefused(AssPacketRefusal)` and `.assAccepted`, and `cuesChecked` reports
