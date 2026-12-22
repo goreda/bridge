@@ -337,3 +337,4 @@ review-the-token-ledger-chain	1ns	packets/dia-20261222-1204/review-the-token-led
 review-the-token-ledger-refusal-chain	1ns	packets/dia-20261222-1207/review-the-token-ledger-refusal-chain	2026-12-22T12:07:00+0300	2f12a1384ebc79f353b6f6259873662ebf7d3c1e944994d79c26fcdcbc1714b9		
 review-the-token-ledger-reached-state	1ns	packets/dia-20261222-1214/review-the-token-ledger-reached-state	2026-12-22T12:14:00+0300	9d8e60a6537a6e42af461a99bafbcb76e8a41f23e99d24dd4a9486f0cbfe553f		
 review-the-token-ledger-each-field-once	1ns	packets/dia-20261222-1219/review-the-token-ledger-each-field-once	2026-12-22T12:19:00+0300	6140cb98fbe027294215eb15eafc62880b3f6245d70046d8439fe0a03cdc2478		
+review-the-token-ledger-the-headers-scope	1ns	packets/dia-20261222-1224/review-the-token-ledger-the-headers-scope	2026-12-22T12:24:00+0300	7835c773619107e7d55d6ba8d05b4c3932503a2d9774f7509f4682354b867ade		
