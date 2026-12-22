@@ -1,10 +1,12 @@
 # Rule 177: the fields this card's claim names, and the literal strings files/check.py reads for each.
 EVIDENCE
 n
+CLAIM
+existing-api
+unchanged
+additions
+issueOutcome,IssueRefusal
 CHECK
 name
 result
 PASS
-CLAIM
-public-api
-unchanged

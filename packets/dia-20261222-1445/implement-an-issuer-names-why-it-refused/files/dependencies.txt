@@ -1,0 +1,8 @@
+# the package, the targets and the build configuration this card's test links against.
+# every line below is quoted from the product's Package.swift at the base commit, except the
+# shipping configuration, which the product's own README records.
+package	Package.swift	swift-tools-version: 5.9
+module-under-test	GorAVCore	.target(name: "GorAVCore", dependencies: ["GorAVCAtomics"], path: "Sources/GorAVCore", sources: [...])
+dependency	GorAVCAtomics	.target(name: "GorAVCAtomics", path: "Sources/GorAVCAtomics", publicHeadersPath: ".")
+test-target	the lab's own executable target	depends on GorAVCore and on GorAVCAtomics exactly as GorAVCore declares it
+shipping-configuration	release	swift build -c release (the product README records release as its build configuration)

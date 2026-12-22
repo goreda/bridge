@@ -13,7 +13,7 @@ spec = (here.parent / 'SPEC.md').read_text(encoding='utf-8')
 cap = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else here / 'fixtures' / 'capture-shape.txt'
 lines = [l.strip() for l in cap.read_text(encoding='utf-8').splitlines() if l.strip() and not l.startswith('#')]
 fails = 0
-EXPECTED = 17
+EXPECTED = 7
 
 
 def check(name, ok, detail=''):
@@ -77,11 +77,12 @@ check('keeps-each-field-is-carried-once',
       % ('; '.join(repeated) or 'each field is carried once in each line'))
 
 claims = [l for l in lines if l.startswith('CLAIM ')]
-api_ok = (len(claims) == 1 and parse(claims[0])[0].get('public-api') == 'unchanged'
-          and not parse(claims[0])[1])
-check('keeps-the-public-api-is-claimed-unchanged',
-      api_ok,
-      'the capture carries one CLAIM line saying the shipped public API did not move: %s'
+claim = parse(claims[0])[0] if len(claims) == 1 else {}
+claim_ok = (len(claims) == 1 and claim.get('existing-api') == 'unchanged'
+            and claim.get('additions') == 'issueOutcome,IssueRefusal' and not parse(claims[0])[1])
+check('keeps-the-claim-is-literal-and-falsifiable',
+      claim_ok,
+      'the capture carries one CLAIM line: the existing public API is unchanged and the additions are issueOutcome and IssueRefusal: %s'
       % ('carried: %s' % claims[0] if len(claims) == 1 else '%d CLAIM line(s)' % len(claims)))
 
 NEUTRAL = [r'[A-Za-z][A-Za-z0-9_-]*-mac', r':\d{1,4}\b', r'\.(swift|js|mjs)\b', r'\b[0-9a-f]{40}\b', r'\b[0-9a-f]{64}\b', r'kind\s*=', r'integrity\s*==']

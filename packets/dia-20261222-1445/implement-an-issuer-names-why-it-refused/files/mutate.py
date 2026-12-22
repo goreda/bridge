@@ -20,7 +20,7 @@ def main(argv):
             if not first_name:
                 first_name = line.split()[1]
         if arm == 'arm5' and line.startswith('CLAIM '):
-            line = line.replace('public-api=unchanged', 'public-api=moved')
+            line = line.replace('additions=issueOutcome,IssueRefusal', 'additions=none')
             touched += 1
         elif arm == 'arm1' and line.startswith('EVIDENCE '):
             line = 'EVIDENCE n=1'

@@ -53,6 +53,9 @@ while IFS="$(printf '\t')" read -r arm breaks; do
     if [ "$got" = "$breaks" ]; then r=0; else r=1; fi
     chk $r "reverse-$arm-red-on-its-own-check-only" "expected=$breaks got=$got"
 done < files/arms.tsv
-echo "RECEIPT $CARD checks=$checks fail=$fails mode=$mode"
+# the wrapper counts its own measurements (the shape capture and one per arm); the capture's own
+# assertion count is a different number and is named here so a receipt can never be read as undercounting it.
+CAPTURE_N=$(sed -n 's/^EVIDENCE n=//p' files/fixtures/capture-shape.txt | head -1)
+echo "RECEIPT $CARD wrapper_checks=$checks capture_expected=${CAPTURE_N:-unknown} fail=$fails mode=$mode"
 [ "$fails" -eq 0 ] && exit 0
 exit 1

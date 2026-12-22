@@ -22,29 +22,34 @@ The lab builds the module with its own change and runs its own test target:
 cd files && swift run run
 ```
 
-The run prints one `CHECK name=<name> result=PASS` line per check and ends with `ALL_CHECKS_PASS n=17`. A run that prints
-`n=0`, or a count that is not 17, is not a pass. The lab returns that output as the capture this card measures.
+The run prints one `CHECK name=<name> result=PASS` line per check and ends with `ALL_CHECKS_PASS n=7`. A run that prints
+`n=0`, or a count that is not 7, is not a pass. The lab returns that output as the capture this card measures.
 
 ## What the capture carries
 
-A capture is `EVIDENCE n=17`, one `CLAIM public-api=unchanged` line, and one `CHECK name=<name> result=PASS` line per check.
+A capture is `EVIDENCE n=7`, one `CLAIM public-api=unchanged` line, and one `CHECK name=<name> result=PASS` line per check.
 A line carries each field once; a field carried twice is a malformed line whatever its two values are. The check names are
 the lab's own: this card does not name them, because naming them would name the tree's internals on a public path. The count
 is the contract.
 
-The CLAIM line is the card's second claim and the checker refuses a capture without it: the shipped public API did not move.
-The seam the test drives is internal to the module and the test reaches it with `@testable import`; a patch that widens the
-public surface to make its own test reach a symbol does not answer this card.
+The CLAIM line is the card's second claim and the checker refuses a capture without it, and it is written to be literally
+true and falsifiable: the existing public API is unchanged - same signatures, nothing removed, nothing altered - and the
+additions are `issueOutcome()` and `IssueRefusal`, which are this card's subject.
+
+## What this card does not test, and says so
+
+Two states are not reachable through the public surface, so this card does not test them and does not claim them: the
+unallocated-cell refusal, because the cell is created by a private initializer, and exhaustion of the epoch space, because
+reaching it would take 2^64 issues. The capture's count is 7 rather than the 17 an earlier revision asked for, and it fell
+because the seeded cases that reached those two states needed a construction seam, and this card does not move the
+construction boundary at all. A smaller honest count beats a larger one that cannot be proved.
 
 ## What the test links against
 
-The module under test declares one dependency of its own, an atomic-cell target the package declares as a target with a
-public headers path. That target exists in the package at the base commit, the base file imports it, and the test's package
-must link it exactly as the base file's import names it. The private addendum names the target, its path and the package
-line that declares it.
-
-The payload travels on the private channel: the base bytes at the commit the addendum names, and nothing else. This packet
-carries no product source, no patch bytes and no patched-input file.
+The package, the module under test, its one dependency, the test target and the shipping build configuration are listed in
+`files/dependencies.txt`, with the package lines that declare each of them. They are not repeated here because this packet is
+neutral on its public path by construction; the file is part of the packet, and a card whose dependencies are not pointable at
+is not startable.
 
 ## Out of scope
 
@@ -58,4 +63,4 @@ names (the shape, not a run), `files/arms.tsv` says which rule each arm breaks, 
 `bash run.sh` measures the shape capture green and each arm red on its own check alone. Run `bash run.sh <capture>` to
 measure a capture of your own.
 
-Executable acceptance: the desk runs `bash run.sh`, which finds the shape capture green and each arm red on its own check alone, and prints a receipt with zero failures; the lab's patch lands on the base bytes the private bundle carries, its own test target prints `ALL_CHECKS_PASS n=17`, and the capture it returns is measured by `files/check.py`; the change carries one LEDGER row recording the behaviour.
+Executable acceptance: the desk runs `bash run.sh`, which finds the shape capture green and each arm red on its own check alone, and prints a receipt with zero failures; the lab's patch lands on the base bytes the private bundle carries, its own test target prints `ALL_CHECKS_PASS n=7`, and the capture it returns is measured by `files/check.py`; the change carries one LEDGER row recording the behaviour.
