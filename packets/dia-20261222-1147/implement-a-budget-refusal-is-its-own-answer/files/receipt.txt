@@ -1,0 +1,7 @@
+PASS keeps-the-correct-capture-is-green mode=synthetic capture=files/fixtures/correct.txt sha256=30ffcf5cc415f16f97c1ccdd7ccdf3858c967aa24afb7eebaa71909f27d46fd4 rc=0 pass=5 fail=0
+PASS reverse-arm1-red-on-its-own-check-only expected=keeps-a-budget-refusal-is-named got=keeps-a-budget-refusal-is-named
+PASS reverse-arm2-red-on-its-own-check-only expected=keeps-a-budget-refusal-is-not-retried got=keeps-a-budget-refusal-is-not-retried
+PASS reverse-arm3-red-on-its-own-check-only expected=keeps-an-unread-refusal-is-retried got=keeps-an-unread-refusal-is-retried
+PASS reverse-arm4-red-on-its-own-check-only expected=keeps-the-capture-carries-its-own-evidence got=keeps-the-capture-carries-its-own-evidence
+PASS reverse-arm5-red-on-its-own-check-only expected=every-check-red got=5 red of 5
+RECEIPT implement-a-budget-refusal-is-its-own-answer checks=6 fail=0 mode=synthetic capture=files/fixtures/correct.txt sha256=30ffcf5cc415f16f97c1ccdd7ccdf3858c967aa24afb7eebaa71909f27d46fd4

@@ -1,0 +1,5 @@
+arm1	keeps-a-budget-refusal-is-named
+arm2	keeps-a-budget-refusal-is-not-retried
+arm3	keeps-an-unread-refusal-is-retried
+arm4	keeps-the-capture-carries-its-own-evidence
+arm5	all

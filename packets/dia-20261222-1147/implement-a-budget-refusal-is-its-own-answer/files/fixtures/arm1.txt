@@ -1,0 +1,7 @@
+# implement-a-budget-refusal-is-its-own-answer: the desk's synthetic capture of one probe's answers.
+# One CALL line is one call: the status the server answered, what the probe reported, and whether it retried.
+EVIDENCE rows=4
+CALL idx=1 status=200 answer=allowed throttled=no retried=no
+CALL idx=2 status=500 answer=refused throttled=no retried=yes
+CALL idx=3 status=429 answer=refused throttled=no retried=no
+CALL idx=4 status=418 answer=refused throttled=no retried=yes
