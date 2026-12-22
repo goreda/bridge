@@ -1316,3 +1316,10 @@ extension NSApplication {
 // macOS Foundation carries URLRequest and URLSession; on Linux they live in FoundationNetworking, so a
 // file that imports AppKit (and so Foundation) sees them here the way it does on the owner's Mac.
 @_exported import FoundationNetworking
+
+// Apple AppKit: NSSavePanel.begin(completionHandler:) and beginSheetModal(for:completionHandler:).
+extension NSSavePanel {
+    open func begin(completionHandler handler: @escaping (NSApplication.ModalResponse) -> Void) {}
+    open func beginSheetModal(for window: NSWindow,
+                              completionHandler handler: @escaping (NSApplication.ModalResponse) -> Void) {}
+}
