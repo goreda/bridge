@@ -333,3 +333,4 @@ implement-a-budget-refusal-is-its-own-answer	in2	packets/dia-20261222-1147/imple
 implement-a-released-token-is-not-a-duplicate-commit	1ns	packets/dia-20261222-1146/implement-a-released-token-is-not-a-duplicate-commit	2026-12-22T11:51:00+0300	165a10dec4e0eeff386ea6908c00e486d7ed036f10a199a2fa4edffd2c0e1608		
 review-the-released-token-refusal-spec	1ns	packets/dia-20261222-1153/review-the-released-token-refusal-spec	2026-12-22T11:53:00+0300	be2bc37c9b8765de182d24ce065f3241b9676315407fce5f411e479dde0f5ffc		
 review-the-token-ledger-transition-table	1ns	packets/dia-20261222-1158/review-the-token-ledger-transition-table	2026-12-22T11:58:00+0300	a5ab15dba47ba82974cb0d97ff1e96bd2f01d65286dfdcd6ed2c9d9728d9f1ab		
+review-the-token-ledger-chain	1ns	packets/dia-20261222-1204/review-the-token-ledger-chain	2026-12-22T12:04:00+0300	2822c53bfeeee362a3b4526ad10baade6978676617f9e32af8e6797b188c8bb7		
