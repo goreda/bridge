@@ -23,16 +23,28 @@ import sys
 import tempfile
 
 SEEDS = [
-    ("product-undefined-name", "Sources/gor/Core/Build.swift",
+    ("unresolved-name", "Sources/gor/Core/Build.swift",
      "\nfunc rigProbeUndefinedName() { _ = RigProbeNoSuchTypeAnywhere() }\n",
      2, "cannot find 'RigProbeNoSuchTypeAnywhere' in scope"),
-    ("product-use-before-declaration", "Sources/gor/Core/Build.swift",
+    ("use-before-declaration", "Sources/gor/Core/Build.swift",
      "\nfunc rigProbeUseBefore() { print(rigProbeLocal); let rigProbeLocal = 1 }\n",
      2, "before its declaration"),
-    ("stub-gap-framework-member", "Sources/gor/App/AppDelegate-Menu.swift",
+    ("out-of-scope", "Sources/gor/Core/Build.swift",
+     "\nfunc rigProbeOutOfScope() { do { let rigProbeScoped = 1; _ = rigProbeScoped }; _ = rigProbeScoped }\n",
+     2, "cannot find 'rigProbeScoped' in scope"),
+    ("argument-label", "Sources/gor/Core/Build.swift",
+     "\nfunc rigProbeLabel() { _ = String(repeating: \"a\", countx: 2) }\n",
+     2, "incorrect argument label in call"),
+    ("argument-arity", "Sources/gor/Core/Build.swift",
+     "\nfunc rigProbeArity() { _ = String(repeating: \"a\") }\n",
+     2, "missing argument for parameter 'count' in call"),
+    ("type-mismatch", "Sources/gor/Core/Build.swift",
+     "\nfunc rigProbeType() { let rigProbeInt: Int = \"not an int\"; _ = rigProbeInt }\n",
+     2, "cannot convert value of type 'String' to specified type 'Int'"),
+    ("missing-stub-member", "Sources/gor/App/AppDelegate-Menu.swift",
      "\nfunc rigProbeStubGap() { _ = NSFont.menuFont }\n",
      2, "has no member 'menuFont'"),
-    ("bridging-cfstring", "Sources/gor/Controller/PPController.swift",
+    ("platform-bridging", "Sources/gor/Controller/PPController.swift",
      "\nfunc rigProbeBridging() { let a: CFString = \"x\" as CFString; let b: String = a; _ = b }\n",
      2, "is not convertible to 'String'"),
 ]
@@ -93,7 +105,9 @@ def main(argv=None):
                 print(out[-300:])
         shutil.rmtree(work, ignore_errors=True)
 
-    print("prove-red caught %d/%d" % (caught, total))
+    print("prove-red caught %d/%d classes=%s" % (caught, total,
+          ",".join(n for n, *_ in SEEDS if not a.only or a.only in n)))
+    print("prove-red: boundary: a typecheck against stubbed platform surfaces; it cannot see what the Mac sees.")
     if total and caught == 0 and no_diags_seen:
         print("prove-red: INVALID - the gate produced no diagnostics at all")
         return 2

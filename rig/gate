@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+"""gate - one entry point for the Mac-adjacent typecheck, so its guarantees run when the rig runs.
+
+Until now prove-red, the run-validity witness and the shrinking baseline were things the lane had to
+remember to invoke. A guarantee you have to remember is not a guarantee. This runs all three and
+prints one line.
+
+  rig/gate --tree DIR --perfile "<perfile cmd>" --manifest LIST [--baseline FILE]
+
+Green only when: every prove-red seed was caught, the witness went red, the baseline has no stale
+entries, and no diagnostic falls outside the baseline. Anything else is red with the reason.
+
+Boundary: a typecheck against stubbed platform surfaces; it cannot see what the Mac sees.
+"""
+from __future__ import annotations
+
+import argparse
+import subprocess
+import sys
+
+HERE = __file__.rsplit("/", 1)[0]
+
+
+def run(cmd):
+    p = subprocess.run(cmd, capture_output=True, text=True)
+    return p.returncode, p.stdout + p.stderr
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--tree", required=True)
+    ap.add_argument("--perfile", required=True)
+    ap.add_argument("--manifest", required=True)
+    ap.add_argument("--baseline", default="")
+    a = ap.parse_args()
+
+    rc_pr, out_pr = run([sys.executable, HERE + "/prove-red", "--tree", a.tree, "--perfile", a.perfile])
+    caught = next((l for l in out_pr.splitlines() if l.startswith("prove-red caught ")), "prove-red caught ?")
+
+    pf = a.perfile.split() + ["--tree", a.tree, "--app", a.tree + "/Sources/gor",
+                              "--manifest", a.manifest, "--witness", "--names"]
+    if a.baseline:
+        pf += ["--baseline", a.baseline]
+    rc, out = run(pf)
+    if "INVALID RUN" in out:
+        print("rig gate: RED - INVALID RUN (the witness fixture compiled clean); nothing measured")
+        return 2
+    summary = next((l for l in out.splitlines() if l.startswith("perfile: files=")), "")
+    base = next((l for l in out.splitlines() if l.startswith("perfile: baseline ")), "")
+    prov = next((l for l in out.splitlines() if l.startswith("perfile: provenance ")), "")
+    witness = "red" if "witness=red" in prov else "unknown"
+    import re as _re
+    m = _re.search(r"prove-red caught (\d+)/(\d+)", out_pr)
+    seeds_ok = bool(m) and m.group(1) == m.group(2)
+    green = rc == 0 and rc_pr == 0 and seeds_ok and witness == "red"
+    print("rig gate: %s %s witness=%s %s %s" % ("GREEN" if green else "RED", caught, witness,
+                                                summary.replace("perfile: ", ""),
+                                                base.replace("perfile: ", "")))
+    print("rig gate: provenance %s" % prov.replace("perfile: provenance ", ""))
+    print("rig gate: boundary: a typecheck against stubbed platform surfaces; it cannot see what the Mac sees.")
+    if not green:
+        for l in out.splitlines():
+            if l.startswith("perfile: FAIL") or l.startswith("prove-red: MISS"):
+                print("rig gate: reason %s" % l)
+    return 0 if green else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
