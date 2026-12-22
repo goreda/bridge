@@ -1,6 +1,6 @@
 id	box_x	box_y	box_w	box_h	screen_x	screen_y	screen_w	screen_h
-0039-zoom-rail-fov6	120.5	-270.0	960.0	540.0	0	0	1920	1080
-0039-zoom-rail-centred	480	270	960	540	0	0	1920	1080
+zoom-rail-fov6	120.5	-270.0	960.0	540.0	0	0	1920	1080
+zoom-rail-centred	480	270	960	540	0	0	1920	1080
 pip-exit-right	1740.5	300	400	225	0	0	1920	1080
 windowed-restore-bottom	200	900.25	800	450	0	0	1920	1080
 touch-right-exactly	1520	100	400	300	0	0	1920	1080
