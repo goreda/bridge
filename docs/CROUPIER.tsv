@@ -15630,7 +15630,7 @@ packets/dia-20261223-0030/review-the-receipt-line-resolves/files/receipt-lines.t
 packets/dia-20261223-0030/review-the-receipt-line-resolves/run.sh	bridge@a48edbd2d75d238a68752bb68cdbf430e433ecd8	review-the-receipt-line-resolves	2026-12-23T00:21:16+03:00				
 packets/dia-20261223-0100/review-what-a-status-line-must-carry/MANIFEST.tsv	bridge@1a0bdfebf0f388568ee89ccd5d31d9874be07801	review-what-a-status-line-must-carry	2026-12-23T00:30:01+03:00				
 packets/dia-20261223-0100/review-what-a-status-line-must-carry/SPEC.md	bridge@1a0bdfebf0f388568ee89ccd5d31d9874be07801	review-what-a-status-line-must-carry	2026-12-23T00:30:01+03:00				
-packets/dia-20261223-0100/review-what-a-status-line-must-carry/files/answer-0030.txt	bridge@1a0bdfebf0f388568ee89ccd5d31d9874be07801	review-what-a-status-line-must-carry	2026-12-23T00:30:01+03:00				
+packets/dia-20261223-0100/review-what-a-status-line-must-carry/files/answer-0030.txt	bridge@1a0bdfebf0f388568ee89ccd5d31d9874be07801	review-what-a-status-line-must-carry	2026-12-23T00:30:01+03:00		2026-12-23T00:33:00+03:00		
 packets/dia-20261223-0100/review-what-a-status-line-must-carry/files/check.py	bridge@1a0bdfebf0f388568ee89ccd5d31d9874be07801	review-what-a-status-line-must-carry	2026-12-23T00:30:01+03:00				
 packets/dia-20261223-0100/review-what-a-status-line-must-carry/files/claim-fields.txt	bridge@1a0bdfebf0f388568ee89ccd5d31d9874be07801	review-what-a-status-line-must-carry	2026-12-23T00:30:01+03:00				
 packets/dia-20261223-0100/review-what-a-status-line-must-carry/files/claims.tsv	bridge@1a0bdfebf0f388568ee89ccd5d31d9874be07801	review-what-a-status-line-must-carry	2026-12-23T00:30:01+03:00				
