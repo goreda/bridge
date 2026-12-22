@@ -1,0 +1,4 @@
+arm	expected_check
+arm1	adds-every-refusal-has-its-own-case
+arm2	keeps-the-shipped-read-still-answers-nil
+arm3	keeps-the-accepted-value-is-unchanged

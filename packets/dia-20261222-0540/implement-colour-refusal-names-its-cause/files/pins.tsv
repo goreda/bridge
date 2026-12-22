@@ -1,0 +1,6 @@
+source	shipped_file	lines	bytes	sha256	what
+gorav 4b651d8d Sources/GorAVSubtitles/ASSParser.swift:357-371	files/candidate/ASSParserColour.swift	42	1839	6dcef11cf3c9235864ac88fa6df4e664c769bb2e4452e044acb3bb31c499e7f8	the candidate: the shipped parse with the named refusals
+desk witness over the real cases	files/witness/main.swift	23	1184	a4b5e0365a7e915dc0182c12a1279d41d2bb420ac95f9f17f027a149e0aabdcd	seven cases, compiled by the lab
+desk arm over the candidate	files/fixture/arm1/ASSParserColour.swift	42	1836	865123de2d348f443e8a4adc067eae04445e930c5e797d8d420b6e39f6fb1173	every refusal is one case
+desk arm over the candidate	files/fixture/arm2/ASSParserColour.swift	42	1837	c66449f741b9fdf406600fb5079ff3e25f4f63b34a3bc890d27392022ffec28f	the shipped read answers 0
+desk arm over the candidate	files/fixture/arm3/ASSParserColour.swift	42	1805	cffc7cea884c1664d1c6b3e12630fc200ed3bc3f4112833196f485d1aa7eaa50	alpha dropped from the value
