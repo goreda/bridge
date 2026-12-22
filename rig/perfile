@@ -30,6 +30,7 @@ OBJC = re.compile(r"#selector'? can only be used with the Objective-C runtime"
                   r"|Objective-C interoperability is disabled"
                   r"|cannot find type 'Selector'")
 SELECTOR = re.compile(r"#selector\(([^)]*)\)")
+CANNOT = re.compile(r"cannot find (?:type )?'([^']+)' in scope")
 
 
 def main():
@@ -44,6 +45,10 @@ def main():
     ap.add_argument("--count", type=int, default=0, help="0 means every file from --start")
     ap.add_argument("--names", action="store_true")
     ap.add_argument("--only", default="", help="a path substring: check only the files whose path contains it")
+    ap.add_argument("--classify", action="store_true",
+                    help="attribute every undefined name: product, stub or context")
+    ap.add_argument("--search", action="append", default=[],
+                    help="tree to search for a declaration (repeatable; default: --tree)")
     args = ap.parse_args()
 
     swiftc = Path(args.swift_home) / "usr" / "bin" / "swiftc"
@@ -81,6 +86,7 @@ def main():
               "-I", str(stubmod), "-I", str(modout)] + cflags
 
     clean = red = objc_files = 0
+    all_errors = []
     total = 0
     first = ""
     objc_sites = []
@@ -98,6 +104,7 @@ def main():
                if DIAG.match(l) and ": error: " in l and l.startswith(f + ":")]
         objc = [l for l in own if OBJC.search(l)]
         real = [l for l in own if l not in objc]
+        all_errors.extend(real)
         if objc:
             objc_files += 1
             src = Path(f).read_text(errors="replace").splitlines()
@@ -122,6 +129,36 @@ def main():
 
     for f, line_no, sym in objc_sites[:40]:
         print("perfile: objc-site %s:%d symbol=%s" % (f, line_no, sym))
+
+    if args.classify:
+        # The rule: a name declared somewhere in our own trees is a CONTEXT gap (a module this run could
+        # not compile), a name with an Apple prefix is a STUB gap, and a name declared nowhere is a
+        # PRODUCT error. Measured by searching the trees, not by asking the compiler twice.
+        roots = [Path(r) for r in (args.search or [args.tree])]
+        names = sorted({m.group(1) for m in (CANNOT.search(e) for e in all_errors) if m})
+        classes = {"product": [], "stub": [], "context": []}
+        for name in names:
+            found = False
+            for root in roots:
+                if root.is_dir():
+                    hit = subprocess.run(["grep", "-rlE",
+                                          r"(class|struct|enum|protocol|typealias|actor) %s\b" % name,
+                                          str(root)], capture_output=True, text=True)
+                    if hit.returncode == 0 and hit.stdout.strip():
+                        found = True
+                        break
+            if found:
+                classes["context"].append(name)
+            elif name.startswith(("NS", "CG", "CA", "CT", "CV", "CM", "CI", "MTK", "MTL", "AV",
+                                  "VT", "AX", "CF", "UT", "VN", "GL", "UI", "PDF", "SC", "CL")):
+                classes["stub"].append(name)
+            else:
+                classes["product"].append(name)
+        print("perfile: classify product=%d stub=%d context=%d" % (
+            len(classes["product"]), len(classes["stub"]), len(classes["context"])))
+        for kind in ("product", "stub", "context"):
+            if classes[kind]:
+                print("perfile:   %s: %s" % (kind, ", ".join(classes[kind])))
     print("perfile: files=%d clean=%d red=%d objc-files=%d objc-sites=%d errors=%d first=%s" % (
         len(files), clean, red, objc_files, len(objc_sites), total, first or "-"))
     print("perfile: boundary: primary-file typecheck against stub surfaces on Linux, not a Mac build; "
