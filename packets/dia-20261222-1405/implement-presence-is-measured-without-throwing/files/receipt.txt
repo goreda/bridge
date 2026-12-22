@@ -1,0 +1,7 @@
+PASS keeps-the-shape-capture-is-green capture=files/fixtures/capture-shape.txt sha256=be2003d1cb110577a56c1a2612e8c9306e6f1caeac7029f297c6525d4e7a8de7 rc=0 pass=5 fail=0
+PASS reverse-arm1-red-on-its-own-check-only expected=keeps-the-capture-carries-the-cards-count got=keeps-the-capture-carries-the-cards-count
+PASS reverse-arm2-red-on-its-own-check-only expected=keeps-every-check-passed got=keeps-every-check-passed
+PASS reverse-arm3-red-on-its-own-check-only expected=keeps-each-check-has-its-own-name got=keeps-each-check-has-its-own-name
+PASS reverse-arm4-red-on-its-own-check-only expected=keeps-each-field-is-carried-once got=keeps-each-field-is-carried-once
+RECEIPT implement-presence-is-measured-without-throwing checks=5 fail=0 mode=synthetic
+rc=0

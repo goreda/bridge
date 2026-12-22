@@ -1,0 +1,4 @@
+source	shipped_file	lines	bytes	sha256	what
+the card carries no base bytes: the behaviour, the question, the acceptance and the count travel with this packet and nothing is applied to any tree	files/fixtures/capture-shape.txt	-	492	500741adee83a32e5813730ddcd8214ceb194f180256fd12c653b7afa7f1dc2a	the shape of a capture: the card's count, every check passed, placeholder names
+desk, the four arms applied to a capture	files/mutate.py	-	1454	d3a738fffb2b0e7a847d68a02d9a07816907291dfe9704d401029b3ec9b29502	each arm as one field edit
+desk, the arm map	files/arms.tsv	-	165	b8397ede3523cdda12ebedcc4f849e4419998acc2ba85b93a9120d9675887b78	which rule each arm breaks

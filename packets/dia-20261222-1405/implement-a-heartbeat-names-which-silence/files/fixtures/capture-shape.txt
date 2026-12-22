@@ -1,0 +1,33 @@
+# the shape of a capture: the count the card asks for, every check passed, placeholder names.
+EVIDENCE n=31
+CHECK name=check-01 result=PASS
+CHECK name=check-02 result=PASS
+CHECK name=check-03 result=PASS
+CHECK name=check-04 result=PASS
+CHECK name=check-05 result=PASS
+CHECK name=check-06 result=PASS
+CHECK name=check-07 result=PASS
+CHECK name=check-08 result=PASS
+CHECK name=check-09 result=PASS
+CHECK name=check-10 result=PASS
+CHECK name=check-11 result=PASS
+CHECK name=check-12 result=PASS
+CHECK name=check-13 result=PASS
+CHECK name=check-14 result=PASS
+CHECK name=check-15 result=PASS
+CHECK name=check-16 result=PASS
+CHECK name=check-17 result=PASS
+CHECK name=check-18 result=PASS
+CHECK name=check-19 result=PASS
+CHECK name=check-20 result=PASS
+CHECK name=check-21 result=PASS
+CHECK name=check-22 result=PASS
+CHECK name=check-23 result=PASS
+CHECK name=check-24 result=PASS
+CHECK name=check-25 result=PASS
+CHECK name=check-26 result=PASS
+CHECK name=check-27 result=PASS
+CHECK name=check-28 result=PASS
+CHECK name=check-29 result=PASS
+CHECK name=check-30 result=PASS
+CHECK name=check-31 result=PASS
