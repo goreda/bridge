@@ -1,0 +1,8 @@
+# the exact inputs this card's test target needs.
+module-under-test	GorAVCore
+linked-dependency	GorAVCAtomics	the module the patched file imports; the test target links it as the module declares it
+test-target	name=run kind=executableTarget depends=GorAVCore,GorAVCAtomics	the packet's witness file is the only source in it
+debug-build	swift build	the configuration the test runs in
+test-run	swift run run	prints EVIDENCE, one CHECK line per assertion, then ALL_CHECKS_PASS
+shipping-build	swift build -c release	the configuration the product ships in
+toolchain	Swift 6.0.3 on Linux	the lab's own seat reports its version; the desk host has no Swift toolchain

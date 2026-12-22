@@ -1,0 +1,9 @@
+# exactly the record the witness prints on a green path: header, claim, one CHECK line per assertion. Shape only: a complete green run also prints a final ALL_CHECKS_PASS line, which the checker does not read.
+EVIDENCE n=6
+CLAIM existing-api=unchanged additions=LabSwrBackendRefusal
+CHECK name=naming-refusal-keeps-its-code result=PASS
+CHECK name=plain-error-still-unsupported result=PASS
+CHECK name=nil-backend-is-nomem result=PASS
+CHECK name=version-gate-unchanged result=PASS
+CHECK name=argument-gate-unchanged result=PASS
+CHECK name=good-backend-still-ok result=PASS

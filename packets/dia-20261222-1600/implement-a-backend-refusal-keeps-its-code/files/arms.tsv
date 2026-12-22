@@ -1,0 +1,6 @@
+arm	breaks
+arm1	keeps-the-capture-carries-the-cards-count
+arm2	keeps-every-check-passed
+arm3	keeps-each-check-has-its-own-name
+arm4	keeps-each-field-is-carried-once
+arm5	keeps-the-claim-is-literal-and-falsifiable
