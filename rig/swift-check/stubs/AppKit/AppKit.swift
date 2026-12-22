@@ -73,6 +73,8 @@ open class NSResponder: NSObject {
 // errors the owner's Mac does not have.
 @preconcurrency @MainActor
 open class NSView: NSResponder {
+    // Apple AppKit: NSView() is available; the designated init stays init(frame:).
+    public override init() { super.init() }
     public init(frame frameRect: NSRect) { super.init() }
     public required init?(coder: NSCoder) { super.init() }
     // Established by: Apple's AppKit documentation, NSView.makeBackingLayer() -> CALayer.
@@ -616,7 +618,7 @@ public enum ControlState: Int { case off = 0, on = 1, mixed = -1 }
 // errors the owner's Mac does not have.
 @preconcurrency @MainActor
 open class NSControl: NSView {
-    public convenience init() { self.init(frame: .zero) }
+    public override convenience init() { self.init(frame: .zero) }
     open var target: AnyObject?
     open var action: Selector?
     open var isEnabled: Bool = true
@@ -1130,4 +1132,66 @@ public class DistributedNotificationCenter: NSObject {
 // the typecheck sees the macOS surface.
 public extension ProcessInfo {
     func endActivity(_ activity: NSObjectProtocol) {}
+}
+
+// Apple AppKit: NSWindowController: NSResponder, the controller that owns a window.
+// init(window:), var window, showWindow(_:), close(), loadWindow(), windowDidLoad().
+open class NSWindowController: NSResponder {
+    public init(window: NSWindow?) { super.init() }
+    public required init?(coder: NSCoder) { super.init() }
+    open var window: NSWindow?
+    open var contentViewController: NSViewController?
+    open var isWindowLoaded: Bool { window != nil }
+    open func showWindow(_ sender: Any?) {}
+    open func close() {}
+    open func loadWindow() {}
+    open func windowDidLoad() {}
+}
+
+// Apple AppKit: NSSlider: NSControl, with floatValue/doubleValue/minValue/maxValue/isVertical and
+// init(value:minValue:maxValue:target:action:).
+open class NSSlider: NSControl {
+    open var floatValue: Float = 0
+    open var minValue: Double = 0
+    open var maxValue: Double = 1
+    open var isVertical: Bool = false
+    public convenience init(value: Double, minValue: Double, maxValue: Double,
+                            target: AnyObject?, action: Selector?) {
+        self.init(frame: .zero)
+    }
+}
+
+// Apple AppKit: NSWindow.contentAspectRatio and contentResizeIncrements are NSSize.
+extension NSWindow {
+    open var contentAspectRatio: NSSize {
+        get { .zero }
+        set { }
+    }
+    open var contentResizeIncrements: NSSize {
+        get { NSSize(width: 1, height: 1) }
+        set { }
+    }
+}
+
+// Apple AppKit: NSWindowCollectionBehaviorFullScreenNone = 1 << 9.
+extension NSWindow.CollectionBehavior {
+    public static let fullScreenNone = NSWindow.CollectionBehavior(rawValue: 1 << 9)
+}
+
+// Apple AppKit: NSMenu.popUp(positioning:at:in:) -> Bool.
+extension NSMenu {
+    open func popUp(positioning item: NSMenuItem?, at location: NSPoint, in view: NSView?) -> Bool { false }
+}
+
+// Apple AppKit: NSStackView: NSView, with init(views:), orientation, alignment, spacing.
+public enum NSUserInterfaceLayoutOrientation: Int { case horizontal = 0, vertical = 1 }
+open class NSStackView: NSView {
+    public convenience init(views: [NSView]) { self.init(frame: .zero) }
+    open var orientation: NSUserInterfaceLayoutOrientation = .horizontal
+    open var alignment: NSLayoutConstraint.Attribute = .leading
+    open var spacing: CGFloat = 8
+    open var distribution: Distribution = .fill
+    open func addArrangedSubview(_ view: NSView) {}
+    open func removeArrangedSubview(_ view: NSView) {}
+    public enum Distribution: Int { case fill = 0, fillEqually, fillProportionally, equalSpacing, equalCentering }
 }
