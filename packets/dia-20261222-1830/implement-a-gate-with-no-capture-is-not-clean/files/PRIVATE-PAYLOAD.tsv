@@ -1,4 +1,4 @@
 path	bytes	sha256	what
-gate-payload-1830.tar.gz	2307	c225c76fd208df47252144caaa8ff944b24d76707efa572e8cfa511899ca0a11	the whole private payload: the gate model this card changes, the six-situation witness, the captures it runs over and the four broken-gate arms - one tarball, this digest
+gate-payload-1830.tar.gz	2307	c225c76fd208df47252144caaa8ff944b24d76707efa572e8cfa511899ca0a11	the whole private payload: the gate model this card changes, the six-situation witness, the captures it runs over and the four broken-gate arms - one tarball, this digest. NOT HELD ON THE BRIDGE and not in the desk's drop as of 19:30: it is produced by the rig on request and its digest above is what proves the bytes when it arrives. Until it does, the two files below are absent from both the packet and our hands, so this card cannot be worked - the public side is verifiably source-free and the private side is not yet anywhere we can reach.
 files/gate/swift-typecheck-gate.sh	-	-	inside the tarball: the gate with this card's change applied
 files/witness.sh	-	-	inside the tarball: the six situations

@@ -7,7 +7,8 @@ Public placement of product source on the bridge is **under the owner's review a
 17:58 remark was a question he was asking, which he said himself at 18:03 ("soru sordum"), and a block recording it as
 settled is that block's reading, not his words. The re-cut plan until that is settled: the public side carries a manifest of
 the private payload rather than the files, and the source travels in the private payload. This record states the plan; it
-will state it as the current state once the re-cut is verified.
+will state it as the current state once the re-cut is verified. **The re-cut described here has not been
+performed: these cards are source-bearing on main today.**
 
 Base: gorav 4b651d8d8ff6ae24b576a7ca4522f1fafb867bce
 
