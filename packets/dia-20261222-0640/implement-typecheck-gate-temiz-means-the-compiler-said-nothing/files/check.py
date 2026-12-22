@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""implement-typecheck-gate-temiz-means-the-compiler-said-nothing: TEMIZ only when the compiler said nothing."""
+"""implement-typecheck-gate-temiz-means-the-compiler-said-nothing: the patch makes TEMIZ mean silence, and names its base by bytes."""
 import pathlib
 import sys
 
-root = pathlib.Path(__file__).resolve().parent.parent
-gate = (root / 'files' / 'gate' / 'typecheck-gate.sh').read_text(encoding='utf-8')
+here = pathlib.Path(__file__).resolve().parent
+patch = (here / 'card.patch').read_text(encoding='utf-8')
+spec = (here.parent / 'SPEC.md').read_text(encoding='utf-8')
 fails = 0
 
 
@@ -15,15 +16,23 @@ def check(name, ok, detail=''):
     print('CHECK %s %s %s' % (name, 'PASS' if ok else 'FAIL', detail))
 
 
-check('adds-warnings-are-reported-and-counted',
-      'WARN=' in gate and 'WARNS %s %s' in gate and 'WARNS' in gate,
-      'a warning line is matched and the run reports WARNS <n> <tag>')
+check('adds-a-warning-only-run-is-not-temiz',
+      "printf 'WARNS %s %s" in patch and "grep -c ." in patch,
+      'the warning branch reports the warnings and the count, and returns before TEMIZ')
 
-check('keeps-temiz-only-on-silence',
-      'echo "TEMIZ $tag"' in gate and 'if [ -n "$warns" ]; then\n        return 0\n    fi' in gate,
-      'TEMIZ is reached only when there is no warning and no error')
+check('adds-a-non-empty-benign-run-is-not-temiz',
+      'GATE compiler-said-something' in patch,
+      'a capture that carries neither an error nor a warning is not proof of silence')
 
-check('keeps-an-unclassified-error-names-itself',
-      'GATE unclassified-error $tag' in gate,
-      'an error with no location still names itself')
+check('adds-an-unclassified-failure-still-fails',
+      'GATE unclassified-error' in patch,
+      'an error with no location still names itself and still fails')
+
+check('keeps-temiz-is-printed-once-and-last',
+      patch.count('echo "TEMIZ $tag"') == 1 and 'echo "TEMIZ $tag"' in patch.split('GATE compiler-said-something')[1],
+      'one TEMIZ site, reachable only after the silence test')
+
+check('keeps-the-card-names-its-base-by-bytes',
+      '88a15228e17419468f3a36c7610d1bcc0c8c839c6b8432755c478ca13883719b' in spec,
+      'the SPEC names the base gate by sha256, not by a version number')
 sys.exit(1 if fails else 0)

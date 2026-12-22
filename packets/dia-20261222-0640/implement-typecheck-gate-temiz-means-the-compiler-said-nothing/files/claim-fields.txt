@@ -1,6 +1,5 @@
-# Rule 177: the fields this card's claim names, and the literal strings run.sh reads for each.
-# The behaviour side is executed here: the gate is run over four captured compiler outputs.
+# Rule 177: the fields this card's claim names, and the literal strings files/check.py reads for each.
+# The behaviour side - the post-image gate over five captures - is run by run.sh with --base.
 WARNS
-WARN
-TEMIZ
-unclassified-error
+GATE compiler-said-something
+GATE unclassified-error

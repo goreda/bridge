@@ -1,6 +1,8 @@
---- a/Sources/GorAVSubtitles/EmbeddedCueSession.swift	2026-12-22 06:28:38.453884673 +0300
-+++ b/Sources/GorAVSubtitles/EmbeddedCueSession.swift	2026-12-22 06:28:38.453918623 +0300
-@@ -74,17 +74,34 @@
+diff --git a/Sources/GorAVSubtitles/EmbeddedCueSession.swift b/Sources/GorAVSubtitles/EmbeddedCueSession.swift
+index 5f35410..53401a1 100644
+--- a/Sources/GorAVSubtitles/EmbeddedCueSession.swift
++++ b/Sources/GorAVSubtitles/EmbeddedCueSession.swift
+@@ -71,10 +71,25 @@ public final class EmbeddedCueSession {
          return true
      }
  
@@ -8,15 +10,13 @@
 -    public func packet(streamIndex: Int, payload: Data, pts: Double, duration: Double) -> [CueOutputEvent] {
 -        guard let decoder = decoders[streamIndex] else { counters.packetsUnknownStream += 1; return [] }
 -        guard streamIndex == selectedStream else { counters.packetsUnselected += 1; return [] }
-+    /// Why a tapped packet produced no cue. Three different facts, three cases, so a caller
-+    /// never has to read the counters to learn which one happened.
++    /// Why a tapped packet produced no cue. The session has two such facts today, and a caller that
++    /// wants to know which one happened should not have to read a counter a later packet overwrites.
 +    public enum PacketRefusal: Equatable, Sendable {
 +        /// No stream with that index is registered on this session.
 +        case unknownStream(Int)
 +        /// The stream is registered but is not the selected one.
 +        case unselectedStream(Int)
-+        /// The selected stream's decoder refused the packet, with the decoder's own reason.
-+        case decoder(EmbeddedCueDecoder.CueDecodeRefusal)
 +    }
 +
 +    /// A tapped packet's answer: the events to route, or the refusal that says why there are none.
@@ -30,17 +30,9 @@
 +        guard let decoder = decoders[streamIndex] else { counters.packetsUnknownStream += 1; return .refused(.unknownStream(streamIndex)) }
 +        guard streamIndex == selectedStream else { counters.packetsUnselected += 1; return .refused(.unselectedStream(streamIndex)) }
          counters.packetsSelected += 1
-         let decoded: [CueOutputEvent]
-         switch decoder.cuesChecked(payload: payload, pts: pts, duration: duration) {
-         case .failure(let why):
-             counters.cuesRefused += 1
-             lastRefusal = why
--            return []
-+            return .refused(.decoder(why))
-         case .success(let events):
-             lastRefusal = nil
-             decoded = events
-@@ -108,7 +125,15 @@
+         let decoded = decoder.cues(payload: payload, pts: pts, duration: duration)
+         var events: [CueOutputEvent] = []
+@@ -96,7 +111,15 @@ public final class EmbeddedCueSession {
              }
          }
          counters.cuesAppeared += events.count

@@ -1,9 +1,2 @@
 source	shipped_file	lines	bytes	sha256	what
-desk reference gate, no product tree (carried from the 0213 card)	files/gate/typecheck-gate.sh	46	1425	951e246bb40a0bb5f2b28ad8b18251894208451c43adc554f80a9befdd5a2055	the candidate gate
-desk fixture over a real compiler warning shape	files/fixture/warn-only.txt	2	126	8fd9e6c751c7532792445ad98254584c50097316d5a4607dff908979c35f1231	a warning-only run
-desk fixture over a build failure of this shape	files/fixture/error.txt	1	77	2f8a063e8e011fdc6b8e018ecee7c9da6a335e5634adb166bb436f30c67edced	an error with a location
-desk fixture	files/fixture/clean.txt	1	23	e79b0ea5b3bf2d7636ec0ba7c99db1e0c6d0648d2d71102f15a0c5195c6666e1	a silent compiler
-gor 1fc31c611e (the recorded build failure)	files/fixture/unclassified-error.txt	1	73	3de53e8c3725a623b0c5c95df31d78b6fcec533be155d572d41339cbe39fe27a	an error with no location
-desk arm over the candidate	files/fixture/arm1/typecheck-gate.sh	43	1372	cb347bd8495ad2dd7a05c6ca613f8aaf66ab79afffec3eccc95f9235e250d70b	warnings fall through to TEMIZ
-desk arm over the candidate	files/fixture/arm2/typecheck-gate.sh	46	1425	b97f00597a1d40636226b466eb397a4e586b171bae7c18d6ffd52f972ae5334c	warnings fail the run
-desk arm over the candidate	files/fixture/arm3/typecheck-gate.sh	45	1381	c6bcf9a4bcac997ff44b1407e78f28269df3e3af3848cd45724f2d1f55270ba2	an unclassified error loses its name
+gor 1fc31c611e, the tree this card is against; the base gate file and its sha256 are named in the SPEC, and the base bytes travel by the private channel	files/card.patch	110	3682	35c3b8f9db934e09283233b988c22a6b93cbe1eecf5e7711eee7f6c23e7fe15a	the card patch, which `git apply --check` accepts on those bytes

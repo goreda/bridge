@@ -1,6 +1,2 @@
 source	shipped_file	lines	bytes	sha256	what
-gorav 3d3be705 Sources/GorAVSubtitles/EmbeddedCueSession.swift (base travels by private channel, not in the packet)	files/card.patch	59	3059	6375ff49274e7d9c51aae0a26943b6ea53eff181ffbf5a0d9b13a10edf2e3cc2	the card patch, applicable to the tip file
-desk witness over the real packet path	files/witness/main.swift	42	1983	7e891f2329d40d3c4aaa5d2ff5251c3182d753b131867831a025630c598ffc7e	eight checks, built in-module by the lab
-desk arm over the post-image	files/arm1.patch	11	909	7ab8d19a88e848c1c60f9c6e7f12fd660406ed9bc6f2f8e225c0a7077ea5d67b	an unknown stream answers as unselected
-desk arm over the post-image	files/arm2.patch	11	951	07b308afde2ea535137d4f007a5e2db841e0c27b373d4f4d696404d242c58848	the unselected counter stops counting
-desk arm over the post-image	files/arm3.patch	11	651	6a1cdea990bb8d061fbdba261d407d35b4e11f04c4ec5a3746b969bf601d39ba	the shipped read answers [] for events too
+gorav 3d3be705, the tree this card is against; the base file and its sha256 are named in the SPEC, and the base bytes travel by the private channel	files/card.patch	51	2831	adfb01c3dbf615d450261c58ddcb096d03f7a9bc5a2524c70f8b7fadf18b3f14	the card patch, which `git apply --check` accepts on those bytes

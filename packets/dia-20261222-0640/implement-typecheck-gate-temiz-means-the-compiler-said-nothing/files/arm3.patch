@@ -1,0 +1,16 @@
+diff --git a/swift-check/swift-typecheck-gate.sh b/swift-check/swift-typecheck-gate.sh
+index 801f19e..a2f56de 100644
+--- a/swift-check/swift-typecheck-gate.sh
++++ b/swift-check/swift-typecheck-gate.sh
+@@ -17,11 +17,6 @@ classify() {
+         printf '%s\n' "$errs"
+         return 1
+     fi
+-    if printf '%s\n' "$text" | grep -qE "$UNLOCATED"; then
+-        printf '%s\n' "$text"
+-        echo "GATE unclassified-error $tag"
+-        return 1
+-    fi
+     if [ -n "$warns" ]; then
+         printf '%s\n' "$warns"
+         printf 'WARNS %s %s\n' "$(printf '%s\n' "$warns" | grep -c .)" "$tag"
