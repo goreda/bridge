@@ -1,4 +1,4 @@
 source	shipped_file	lines	bytes	sha256	what
 goreda/bridge@87b904e00 tools/check-receipt-manifests.py	files/gate.py	1-438	19507	2cbe28fef419712bdbf4bfbb81e9fe980560e184d3c7de65ece7813a08386bf6	the receipt gate as the bridge serves it
 goreda/bridge@87b904e00 docs/DISPATCH.tsv	files/receipt-lines.tsv	1-12	2675	e09d1c56bceffc4914d61a206b78d1fab757ffc4595533ef2db2de5a3ee91676	the twelve status cells, copied unedited
-goreda/bridge@87b904e00 the 0030 card answer (not shipped, referenced by digest)	-	1-14	5547	a6bd911336636e3b2c338f0e69e18e4620c36de3cf4391b0837b06b94723b4a2	the lab's own answer to the 0030 card; not shipped, referenced by digest
+goreda/bridge@87b904e00 the 0030 card answer (not shipped)	-	-	-	-	the lab's own answer to the 0030 card; not shipped, and nothing of it is reproduced or fingerprinted here
