@@ -1,0 +1,6 @@
+arm	breaks
+arm1	keeps-the-verdict-answers-each-question
+arm2	keeps-each-answer-is-one-of-the-three-words
+arm3	keeps-each-answer-names-what-it-is-about
+arm4	keeps-each-answer-carries-its-note
+arm5	keeps-each-field-is-carried-once

@@ -1,0 +1,9 @@
+PASS keeps-the-shape-fixture-is-green verdict=files/fixtures/verdict-shape.txt sha256=9ba81ef52afc8aca352ee90107829f6cda70ae6f662696fae289a157f1d50cc9 rc=0 pass=6 fail=0
+PASS keeps-the-unfilled-template-is-not-a-verdict expected=keeps-each-answer-carries-its-note keeps-each-answer-is-one-of-the-three-words keeps-each-answer-names-what-it-is-about got=keeps-each-answer-carries-its-note keeps-each-answer-is-one-of-the-three-words keeps-each-answer-names-what-it-is-about
+PASS reverse-arm1-red-on-its-own-check-only expected=keeps-the-verdict-answers-each-question got=keeps-the-verdict-answers-each-question
+PASS reverse-arm2-red-on-its-own-check-only expected=keeps-each-answer-is-one-of-the-three-words got=keeps-each-answer-is-one-of-the-three-words
+PASS reverse-arm3-red-on-its-own-check-only expected=keeps-each-answer-names-what-it-is-about got=keeps-each-answer-names-what-it-is-about
+PASS reverse-arm4-red-on-its-own-check-only expected=keeps-each-answer-carries-its-note got=keeps-each-answer-carries-its-note
+PASS reverse-arm5-red-on-its-own-check-only expected=keeps-each-field-is-carried-once got=keeps-each-field-is-carried-once
+RECEIPT review-the-malformed-fact-precheck checks=7 fail=0 mode=synthetic
+rc=0

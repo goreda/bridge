@@ -1,0 +1,7 @@
+# in2-7-r4-review verdict template. One block per question. Fill answer= with one of: holds | does-not-hold | unclear
+# names= says what the answer is about: the line the rule sits on, the rule name, or the witness check, in your own words.
+# note= is your sentence: what you read and what it means. A block left as it is here is not a verdict, and the checker says so.
+Q1 answer= names= note=
+Q2 answer= names= note=
+Q3 answer= names= note=
+Q4 answer= names= note=
