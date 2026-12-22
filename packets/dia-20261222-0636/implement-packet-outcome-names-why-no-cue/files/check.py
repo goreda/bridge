@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""implement-packet-outcome-names-why-no-cue: the capture carries its own evidence; both refusals are their own case."""
+"""implement-packet-outcome-names-why-no-cue: the capture must carry every category, and the named read must answer the facts."""
 import pathlib
 import sys
 
@@ -21,25 +21,44 @@ def check(name, ok, detail=''):
 
 unknown = [c for c in calls if c.get('registered') == 'no']
 unselected = [c for c in calls if c.get('registered') == 'yes' and c.get('selected') == 'no']
-served = [c for c in calls if c.get('outcome', '').startswith('events(')]
+served = [c for c in calls if c.get('registered') == 'yes' and c.get('selected') == 'yes']
 consumed = int(seq[-1].split('=')[1]) if seq and seq[-1].split('=')[1].isdigit() else -1
 served_events = sum(int(c['events']) for c in served if c.get('events', '').isdigit())
 
-# An empty capture, a capture with no SEQ line, a zero consumption or no served call is not evidence:
-# every rule below would otherwise be satisfied by a transcript that says nothing at all.
-ev = bool(calls) and bool(seq) and consumed > 0 and bool(served)
+# Every category must be present: a capture missing one of the two refusal kinds, or missing a
+# served call, is not evidence about it, and a rule that only quantifies over the rows it finds
+# would pass by saying nothing.
+ev = bool(calls) and bool(seq) and consumed > 0 and bool(unknown) and bool(unselected) and bool(served)
 
 
 def guarded(ok):
     return (not ev) or ok
 
 
-check('keeps-the-capture-carries-its-own-evidence', ev,
-      'calls=%d seq=%s consumed=%d served=%d' % (len(calls), bool(seq), consumed, len(served)))
+check('keeps-the-capture-carries-every-category',
+      ev,
+      'calls=%d unknown=%d unselected=%d served=%d seq=%s consumed=%d'
+      % (len(calls), len(unknown), len(unselected), len(served), bool(seq), consumed))
+
+# Rule 2 is asserted here, not taken from the capture's own outcome field: the named read's answer
+# has to follow from the row's facts - a stream that is not registered or not selected is refused,
+# a selected one answers its events.
+read_bad = []
+for c in calls:
+    reg, sel = c.get('registered'), c.get('selected')
+    if reg == 'no' or sel == 'no':
+        if c.get('outcome') != 'refused':
+            read_bad.append('%s says %s' % (c.get('idx'), c.get('outcome')))
+    elif reg == 'yes' and sel == 'yes':
+        want = 'events(%s)' % c.get('events', '')
+        if c.get('outcome') != want:
+            read_bad.append('%s says %s want %s' % (c.get('idx'), c.get('outcome'), want))
+check('keeps-the-named-read-answers-the-facts',
+      guarded(bool(calls) and not read_bad),
+      'packetOutcome answers the facts, not a field: %s' % (', '.join(read_bad) or 'every answer follows its row'))
 
 check('adds-both-refusals-have-their-own-case',
-      guarded(bool(unknown) and bool(unselected)
-              and all(c.get('reason') == 'unknownStream(%s)' % c['idx'] for c in unknown)
+      guarded(all(c.get('reason') == 'unknownStream(%s)' % c['idx'] for c in unknown)
               and all(c.get('reason') == 'unselectedStream(%s)' % c['idx'] for c in unselected)
               and len(set(c.get('reason') for c in unknown + unselected)) == len(unknown) + len(unselected)),
       'each refusal is the case for its own fact, carries the index asked, and no two refusals share a case')
@@ -67,7 +86,7 @@ check('keeps-a-refusal-consumes-no-sequence-index',
       'the sequence consumed %d indices for %d served events, and no refusal carries a track identity' % (consumed, served_events))
 
 check('keeps-a-served-call-carries-its-track-identity',
-      guarded(bool(served) and all(c.get('track', '') for c in served)
+      guarded(all(c.get('track', '') for c in served)
               and len(set(c.get('track') for c in served)) == 1),
       'every served call carries the one stream\'s trackContentID: %s' % ','.join(sorted(set(c.get('track', '') for c in served))))
 

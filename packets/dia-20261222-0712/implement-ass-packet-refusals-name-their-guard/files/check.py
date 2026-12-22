@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """implement-ass-packet-refusals-name-their-guard: the capture must show the run - which guard fired, what each read answered."""
 import pathlib
+import subprocess
 import sys
 
 here = pathlib.Path(__file__).resolve().parent
@@ -45,29 +46,19 @@ check('keeps-the-shipped-read-answers-nil',
               and all(c.get('shipped') == 'cues(%s)' % c.get('cues', '') for c in parsed)),
       'parseASS answers nil for a refusal and the cues for a parsed payload')
 
-def first_applicable(violates):
-    for rule in ORDER:
-        for v in violates.split(','):
-            if v == 'utf8' and rule == 'notUTF8': return 'notUTF8'
-            if v == 'header' and rule == 'headerFormatUnavailable': return 'headerFormatUnavailable'
-            if v == 'text' and rule == 'textFieldNotLastOrRepeated': return 'textFieldNotLastOrRepeated'
-            if v == 'two-events' and rule == 'moreThanOneEvent': return 'moreThanOneEvent'
-            if v == 'field-count' and rule == 'fieldCountMismatch': return 'fieldCountMismatch'
-            if v == 'reparse' and rule == 'reparseNotOneCue': return 'reparseNotOneCue'
-    return None
-
+MODEL = here / 'model' / 'guards.py'
 order_bad = []
 for c in calls:
     v = c.get('violates', '')
     if ',' not in v:
         continue
-    want = first_applicable(v)
-    fired = c.get('fired', '')
-    if want and not fired.startswith(want):
-        order_bad.append('%s fired %s want %s' % (v, fired, want))
+    run = subprocess.run([sys.executable, str(MODEL), v], capture_output=True, text=True)
+    want = run.stdout.strip() if run.returncode == 0 else 'MODEL_FAILED'
+    if not c.get('fired', '').startswith(want):
+        order_bad.append('%s fired %s, the model says %s' % (v, c.get('fired', ''), want))
 check('keeps-the-guard-order-is-the-shipped-one',
-      guarded(not order_bad and any(',' in c.get('violates', '') for c in calls)),
-      'a payload that breaks two rules is refused by the guard that tests first: %s' % (', '.join(order_bad) or 'the shipped order held'))
+      guarded(not order_bad and any(',' in c.get('violates', '') for c in calls) and MODEL.is_file()),
+      'the model was run over every payload that breaks two rules and the capture agrees: %s' % (', '.join(order_bad) or 'the shipped order held'))
 
 check('keeps-the-decode-entry-names-ass-refusals',
       guarded(all(c.get('checked') == 'assRefused(%s)' % c.get('reason', '') for c in refused if c.get('reason') != 'notUTF8')

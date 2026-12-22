@@ -6,3 +6,5 @@ packetsSelected+1
 cuesAppeared+
 track
 SEQ
+registered
+selected

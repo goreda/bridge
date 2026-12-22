@@ -7,7 +7,8 @@ Base: gorav 4b651d8d
 The target is the file at these bytes: `Sources/GorAVSubtitles/SubtitleTypography.swift`, 219 lines, 10,736 bytes, sha256
 `937c3bcebf997ff3c3300bfcb14fe90b54af3c8f25f8ecaa8e734728f2eb1c2b`. That digest is the identity this card is held to: the
 bridge cannot verify a gorav commit, so the card does not ask it to - the private bundle carries these exact bytes and
-`git apply --check` runs on them.
+`git apply --check` runs on them. The packet is auditable on its own: `bash run.sh` reads the SPEC, the four
+captures and the checker, and needs neither the private bundle nor the product tree.
 
 This packet carries no diff and no product source. No file here is a patch against the product file, and no
 line of the base file is copied into it. The base bytes, the desk's own patch, the three negative arms and the
