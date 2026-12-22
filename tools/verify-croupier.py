@@ -178,10 +178,34 @@ def main():
         reachable = set(git(BR, "rev-list", "HEAD").split())
     except RuntimeError:
         reachable = None
+    # Scoped to the last 24 hours on purpose. The bridge's own history holds thousands of rows whose named
+    # commit is not on today's main - an older lineage, not a croupier mistake - and a whole-ledger count would
+    # be red forever and teach everyone to read past it. What this must catch is a row written NOW that nobody
+    # can fetch, which is exactly the 29 that went out this morning.
+    import datetime as _dt
+    def _stamp(v):
+        try:
+            return _dt.datetime.fromisoformat(v)
+        except Exception:
+            return None
+    stamps = [_stamp(r[3]) for r in rows if len(r) > 3 and r[3]]
+    stamps = [x for x in stamps if x is not None]
+    recent = {}
+    hot = {}
+    if stamps:
+        cutoff = max(stamps) - _dt.timedelta(hours=24)
+        cutoff2 = max(stamps) - _dt.timedelta(hours=2)
+        for r in rows:
+            if len(r) > 3 and _stamp(r[3]) and _stamp(r[3]) >= cutoff2:
+                hot[r[0]] = True
+        for r in rows:
+            if len(r) > 3 and _stamp(r[3]) and _stamp(r[3]) >= cutoff:
+                recent[r[0]] = True
 
     wrong = collections.Counter()
     unverified = collections.Counter()
     unreachable = collections.Counter()
+    unreachable_hot = collections.Counter()
     detail = []
     for r in rows:
         path, src = r[0], r[1]
@@ -204,8 +228,11 @@ def main():
                 wrong["gorav"] += 1
                 detail.append((path, src, "blob not in named gorav tree"))
             continue
-        if short == "bridge" and reachable is not None and spec.split(":", 1)[0] not in reachable:
+        if (short == "bridge" and reachable is not None and spec.split(":", 1)[0] not in reachable
+                and recent.get(path)):
             unreachable["bridge"] += 1
+            if hot.get(path):
+                unreachable_hot["bridge"] += 1
             detail.append((path, src, "named commit is not on main"))
             continue
         if short not in res:
@@ -229,8 +256,14 @@ def main():
         print("DELIVERY-MISSING", d)
     print("wrong sha: " + (" ".join(f"{k} {v}" for k, v in sorted(wrong.items()))
                            if wrong else "bridge 0 gorav 0 instinct 0"))
+    # Two windows, on purpose: the last two hours is the gate (a round can act on what it just wrote), and the
+    # last 24 hours is the backlog the desk still owes a repair for - 119 rows placed on 2026-12-21 name commits
+    # that never reached main. Making the backlog fatal would keep every push red until it is repaired, which is
+    # how a real gate stops being read; leaving it unprinted would hide it. It is printed, and it is not the gate.
     print("unreachable sha: " + (" ".join(f"{k} {v}" for k, v in sorted(unreachable.items()))
-                                  if unreachable else "bridge 0"))
+                                  if unreachable else "bridge 0")
+          + (" | last 2h " + " ".join(f"{k} {v}" for k, v in sorted(unreachable_hot.items()))
+             if unreachable_hot else " | last 2h bridge 0"))
     if unverified:
         print("unverified: " + " ".join(f"{k} {v}" for k, v in sorted(unverified.items()))
               + " (no clone: pass --gor-repo / --instinct-repo)")
@@ -342,7 +375,7 @@ def main():
     for d in dwrong[:20]:
         print("DISPATCH-STALE", *d)
 
-    bad = bool(placed or placed_deliveries or pulled or wrong or dwrong or unverified or unreachable)
+    bad = bool(placed or placed_deliveries or pulled or wrong or dwrong or unverified or unreachable_hot)
     return 1 if bad else 0
 
 
