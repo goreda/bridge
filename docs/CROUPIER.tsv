@@ -15533,3 +15533,15 @@ packets/dia-20261222-1500/report-the-witness-scope-test-blind-to-scope/files/pin
 packets/dia-20261222-1500/report-the-witness-scope-test-blind-to-scope/files/probe_fail.py	bridge@5ea95b46d4a0e02ee01696a1c59fe6429ad604c2	report-the-witness-scope-test-blind-to-scope	2026-12-22T15:13:00+03:00				
 packets/dia-20261222-1500/report-the-witness-scope-test-blind-to-scope/files/weak.py	bridge@5ea95b46d4a0e02ee01696a1c59fe6429ad604c2	report-the-witness-scope-test-blind-to-scope	2026-12-22T15:13:00+03:00				
 packets/dia-20261222-1500/report-the-witness-scope-test-blind-to-scope/run.sh	bridge@5ea95b46d4a0e02ee01696a1c59fe6429ad604c2	report-the-witness-scope-test-blind-to-scope	2026-12-22T15:13:00+03:00				
+packets/dia-20261222-1533/implement-a-refused-selection-names-why/MANIFEST.tsv	bridge@d4d703acd71ea58576beb7064389fabd76d51f3a	implement-a-refused-selection-names-why	2026-12-22T15:35:00+03:00				
+packets/dia-20261222-1533/implement-a-refused-selection-names-why/README.md	bridge@d4d703acd71ea58576beb7064389fabd76d51f3a	implement-a-refused-selection-names-why	2026-12-22T15:35:00+03:00				
+packets/dia-20261222-1533/implement-a-refused-selection-names-why/SPEC.md	bridge@d4d703acd71ea58576beb7064389fabd76d51f3a	implement-a-refused-selection-names-why	2026-12-22T15:35:00+03:00				
+packets/dia-20261222-1533/implement-a-refused-selection-names-why/files/arms.tsv	bridge@d4d703acd71ea58576beb7064389fabd76d51f3a	implement-a-refused-selection-names-why	2026-12-22T15:35:00+03:00				
+packets/dia-20261222-1533/implement-a-refused-selection-names-why/files/check.py	bridge@d4d703acd71ea58576beb7064389fabd76d51f3a	implement-a-refused-selection-names-why	2026-12-22T15:35:00+03:00				
+packets/dia-20261222-1533/implement-a-refused-selection-names-why/files/claim-fields.txt	bridge@d4d703acd71ea58576beb7064389fabd76d51f3a	implement-a-refused-selection-names-why	2026-12-22T15:35:00+03:00				
+packets/dia-20261222-1533/implement-a-refused-selection-names-why/files/dependencies.txt	bridge@d4d703acd71ea58576beb7064389fabd76d51f3a	implement-a-refused-selection-names-why	2026-12-22T15:35:00+03:00				
+packets/dia-20261222-1533/implement-a-refused-selection-names-why/files/fixtures/capture-shape.txt	bridge@d4d703acd71ea58576beb7064389fabd76d51f3a	implement-a-refused-selection-names-why	2026-12-22T15:35:00+03:00				
+packets/dia-20261222-1533/implement-a-refused-selection-names-why/files/mutate.py	bridge@d4d703acd71ea58576beb7064389fabd76d51f3a	implement-a-refused-selection-names-why	2026-12-22T15:35:00+03:00				
+packets/dia-20261222-1533/implement-a-refused-selection-names-why/files/pins.tsv	bridge@d4d703acd71ea58576beb7064389fabd76d51f3a	implement-a-refused-selection-names-why	2026-12-22T15:35:00+03:00				
+packets/dia-20261222-1533/implement-a-refused-selection-names-why/files/receipt.txt	bridge@d4d703acd71ea58576beb7064389fabd76d51f3a	implement-a-refused-selection-names-why	2026-12-22T15:35:00+03:00				
+packets/dia-20261222-1533/implement-a-refused-selection-names-why/run.sh	bridge@d4d703acd71ea58576beb7064389fabd76d51f3a	implement-a-refused-selection-names-why	2026-12-22T15:35:00+03:00				
