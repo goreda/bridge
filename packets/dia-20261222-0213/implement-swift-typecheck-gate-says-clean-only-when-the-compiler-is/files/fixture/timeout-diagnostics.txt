@@ -1,3 +1,0 @@
-/tmp/gorci/PPController-Crop.swift:1570:20: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
-1570 |         GeomTrace.logChanged("zoomRail", String(format: "[3D-ZOOM-RAIL] fullscreen=%d picture=%.1f,%.1f,%.1fx%.1f railClip=%.1fx%.1f rail=%.1f,%.1f,%.1fx%.1f layoutScale=%.6f seq=%d",
-     |                    `- error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
