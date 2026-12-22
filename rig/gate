@@ -85,10 +85,14 @@ def main():
         _data = _holes.load()
         print("rig gate: %s" % _holes.summary(_data))
         _declared = _data.get("stub_set")
+        # A hole is a property of the framework surface, not of one dated set: the same two holes are declared by both
+        # sets this tree carries, so the mismatch line is about a set nobody declared rather than about a set that
+        # disagrees (2026-12-22, when set e landed beside the default set).
+        _declared_sets = _data.get("stub_sets") or ([_declared] if _declared else [])
         _measured = a.stub_set or "unrecorded"
-        if _declared and _measured != _declared:
+        if _declared_sets and _measured not in _declared_sets:
             print("rig gate: holes declared for %s, this run measured %s: the holes above are that "
-                  "set's declaration, not a finding of this run" % (_declared, _measured))
+                  "set's declaration, not a finding of this run" % (", ".join(_declared_sets), _measured))
     except Exception as _e:  # a missing holes file must not pass silently
         print("rig gate: holes: UNKNOWN (%s)" % _e)
     if not green:
