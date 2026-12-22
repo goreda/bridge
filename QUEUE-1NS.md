@@ -2727,6 +2727,9 @@ Packet `packets/dia-20261222-1800/implement-a-fontsize-refusal-names-its-cause`:
 file it changes (`Sources/GorAVSubtitles/ASSParser.swift`, gorav 4b651d8d) travels inside the packet. `bash run.sh` ->
 `wrapper_checks=6 capture_expected=7 fail=0`: a shape green. The implementation is NOT_RUN; its evidence is the lab's own run.
 
+Integrator: the gorav architect; target tree goreda/gorav main. A return enters that queue the day it comes back and the
+DISPATCH row gains the landing sha when the change is in the tree.
+
 **Held - pending the block, not pending a permission.** The card is complete and it does not wait on anything the owner still
 has to grant. At 17:59 he gave the instruction that the next block carries the product-source policy to the labs, and 1ns's
 access follows that block. This card waits for that instruction to be carried out in the order he gave it; when the block

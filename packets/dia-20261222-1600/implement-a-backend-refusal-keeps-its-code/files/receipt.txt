@@ -5,4 +5,3 @@ PASS reverse-arm3-red-on-its-own-check-only expected=keeps-each-check-has-its-ow
 PASS reverse-arm4-red-on-its-own-check-only expected=keeps-each-field-is-carried-once got=keeps-each-field-is-carried-once
 PASS reverse-arm5-red-on-its-own-check-only expected=keeps-the-claim-is-literal-and-falsifiable got=keeps-the-claim-is-literal-and-falsifiable
 RECEIPT implement-a-backend-refusal-keeps-its-code wrapper_checks=6 capture_expected=6 fail=0 mode=synthetic
-rc=0

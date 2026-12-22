@@ -7,6 +7,10 @@ about the change is hidden from the lab that builds it.
 
 Base: gorav 4b651d8d8ff6ae24b576a7ca4522f1fafb867bce
 
+Integrator: the gorav architect. Target tree: goreda/gorav main. A return goes into that queue the day it comes back,
+and the DISPATCH row gains the landing sha when the change is in the tree - "returned" and "integrated" are two
+different states, and this card is not integrated until that sha exists.
+
 The file in `files/Sources/GorAVSubtitles/ASSParser.swift` is that commit's bytes with this card's change applied.
 
 **What is being changed.** A style row's fontsize field is read by `ASSParser.parseFontSize` (line 339 at the base): it
