@@ -40,7 +40,8 @@ def run(cmd, timeout=600):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--tree", default=os.environ.get("GOR_TREE", ""), help="checkout of the product tree")
+    ap.add_argument("--tree", default=os.environ.get("GOR_TREE", ""),
+                    help="product tree: a checkout/directory, or a .tar/.tar.gz/.tar.xz of it")
     ap.add_argument("--app", default="", help="app target source dir (default: <tree>/Sources/gor)")
     ap.add_argument("--stubs", default=str(Path(__file__).resolve().parent / "swift-check" / "stubs"))
     ap.add_argument("--work", default=str(Path(__file__).resolve().parent / ".swiftcheck"))
@@ -50,9 +51,29 @@ def main():
     args = ap.parse_args()
 
     if not args.tree:
-        print("apptarget: no --tree (or GOR_TREE) given; refusing to measure nothing", file=sys.stderr)
-        return 2
+        # Nothing named: take the tree that was dropped into /workspace, if there is exactly one.
+        cands = sorted(p for p in Path("/workspace").glob("*")
+                       if p.is_dir() and (p / "Sources" / "gor").is_dir())
+        cands += sorted(p for p in Path("/workspace").glob("*.tar*") if p.is_file())
+        if len(cands) != 1:
+            print("apptarget: no --tree (or GOR_TREE) given and %d candidate trees in /workspace; "
+                  "name one with --tree" % len(cands), file=sys.stderr)
+            return 2
+        args.tree = str(cands[0])
     tree = Path(args.tree).resolve()
+    # A tarball is accepted so a delivery tree can be dropped in and measured without unpacking by hand.
+    if tree.is_file():
+        import hashlib
+        digest = hashlib.sha256(tree.name.encode() + str(tree.stat().st_size).encode()).hexdigest()[:12]
+        unpacked = Path(args.work).resolve() / ("tree-" + digest)
+        if not unpacked.is_dir():
+            unpacked.mkdir(parents=True, exist_ok=True)
+            rc, out = run(["tar", "-xf", str(tree), "-C", str(unpacked)])
+            if rc != 0:
+                print("apptarget: could not unpack %s: %s" % (tree, out.strip()[:200]), file=sys.stderr)
+                return 2
+        kids = [d for d in unpacked.iterdir() if d.is_dir()]
+        tree = kids[0] if len(kids) == 1 else unpacked
     app = Path(args.app).resolve() if args.app else tree / "Sources" / "gor"
     if not app.is_dir():
         print("apptarget: no app target at %s" % app, file=sys.stderr)
@@ -113,8 +134,15 @@ def main():
     for d in sorted(src_roots):
         if list(d.glob("*.swift")):
             continue
+        # A shipped module map is used only when its header sits beside it; SwiftPM puts the header
+        # under include/, so a map naming "x.h" would resolve nowhere. Then the map is rewritten here.
         mm = d / "module.modulemap"
-        if not mm.is_file():
+        shipped = mm.is_file()
+        if shipped:
+            named = [ln.split('"')[1] for ln in mm.read_text().splitlines() if 'header "' in ln]
+            if named and not (d / named[0]).is_file():
+                shipped = False
+        if not shipped:
             hs = sorted(d.glob("*.h")) or sorted(d.glob("include/*.h"))
             if not hs:
                 continue
@@ -169,7 +197,7 @@ def main():
     # import measures nothing; that is counted as 0, not as 97 clean files.
     measured = 0 if (errs and any("no such module" in e for e in errs)) else len(app_files)
 
-    line = "apptarget: sha=%s " % sha
+    line = "apptarget: tree=%s sha=%s " % (tree, sha)
     if not errs:
         line += "verdict=compiled "
     else:
