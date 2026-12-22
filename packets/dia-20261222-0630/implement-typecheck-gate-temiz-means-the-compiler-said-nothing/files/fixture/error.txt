@@ -1,1 +1,0 @@
-Sources/GorAVSubtitles/ASSParser.swift:3:12: error: cannot find 'win' in scope

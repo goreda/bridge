@@ -1,10 +1,10 @@
 # implement-typecheck-gate-temiz-means-the-compiler-said-nothing
 
-Project: gor. Kind: change (one behaviour in the type-check gate the desk and the owner both run).
+Project: gor. Kind: change (one behaviour in the type-check gate this desk runs).
 
 Base: gor 1fc31c611e
 
-The ask, from the gate this desk carries (`files/gate/typecheck-gate.sh`, the reference gate cut for the owner's build
+The ask, from the gate this desk carries (`files/gate/typecheck-gate.sh`, the reference gate cut for a build failure of this shape
 failure): the gate prints `TEMIZ <file>` whenever it finds no `file:line:col: error:` line, so a compiler run that emitted
 warnings is reported as clean. `TEMIZ` then means "no error I could parse", not "the compiler said nothing" - the same
 substitution this card family exists to remove, one level up. The gate's own header already promises the stricter meaning:

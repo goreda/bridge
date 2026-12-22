@@ -1,0 +1,2 @@
+Sources/Example/Widget.swift:12:9: warning: variable 'x' was never mutated; consider changing to 'let'
+Compiling Widget.swift

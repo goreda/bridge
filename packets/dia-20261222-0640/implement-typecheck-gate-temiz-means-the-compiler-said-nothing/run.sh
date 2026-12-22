@@ -18,7 +18,7 @@ printf '%s\n' "$w" | grep -q '^WARN' && printf '%s\n' "$w" | grep -q '^WARNS 1 '
 chk adds-a-warning-only-run-is-not-temiz $c1 "a warning is reported and the run is not TEMIZ"
 [ "$wrc" -eq 0 ] && c2=0 || c2=1
 chk keeps-a-warning-is-not-a-failure $c2 "warnings alone do not fail the run"
-[ "$erc" -ne 0 ] && printf '%s\n' "$e" | grep -q "error: cannot find 'win'" && c3=0 || c3=1
+[ "$erc" -ne 0 ] && printf '%s\n' "$e" | grep -q "error: cannot find 'colourSpace'" && c3=0 || c3=1
 chk keeps-an-error-still-fails $c3 "an error is still reported and still fails the run"
 [ "$urc" -ne 0 ] && printf '%s\n' "$u" | grep -q '^GATE unclassified-error ' && c4=0 || c4=1
 chk keeps-an-unclassified-error-names-itself $c4 "an error with no location is GATE unclassified-error"

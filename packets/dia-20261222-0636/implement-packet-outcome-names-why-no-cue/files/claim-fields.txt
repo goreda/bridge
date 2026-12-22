@@ -1,0 +1,7 @@
+# Rule 177: the fields this card's claim names, and the literal strings files/check.py reads for each.
+# The behaviour side - the eight witness checks - is compiled and run by the lab in-module.
+PacketRefusal
+PacketOutcome
+unknownStream
+unselectedStream
+packetOutcome
