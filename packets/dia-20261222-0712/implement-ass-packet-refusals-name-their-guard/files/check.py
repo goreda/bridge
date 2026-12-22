@@ -35,7 +35,8 @@ ARGUMENTLESS = {'textFieldNotLastOrRepeated', 'moreThanOneEvent', 'reparseNotOne
 
 def grammar_ok(value, want):
     """The shape a case may take: an argumentless guard carries its name and nothing else, and the one guard that
-    counts carries one number in its parentheses. A fabricated argument on an argumentless guard is not that case."""
+    counts carries one number in its parentheses. A fabricated argument on an argumentless guard is not that case.
+    The decode wrapper is not read here; the two raw-case rules and the decode rule own it."""
     v = value or ''
     if v.startswith('assRefused(') and v.endswith(')'):
         v = v[len('assRefused('):-1]
@@ -251,8 +252,23 @@ for c in refused:
                                   want, 'no argument' if want in ARGUMENTLESS else 'one number'))
 check('keeps-a-guard-carries-only-its-own-argument',
       ev and not grammar_bad,
-      'every case a row names is the case the guard answers, with its own argument and no other: %s'
+      'every case a row names is the raw case, with its own argument and no other: %s'
       % ('; '.join(grammar_bad) or 'every named case carries exactly its own argument'))
+
+# `fired` and `reason` answer the raw case; the decode entry's `assRefused(..)` wrapper belongs to `checked` alone, whose
+# only unwrapped value is `notUTF8`. Each of the two raw fields is held by its own rule, so a wrapper on one of them is
+# named as that field's finding and not as the other's.
+for field, rule in (('fired', 'keeps-a-fired-case-is-raw'), ('reason', 'keeps-a-reason-case-is-raw')):
+    wrapped = []
+    for c in refused:
+        want, _why = expected_case(c)
+        value = c.get(field) or ''
+        if case_name(value) == want and value.startswith('assRefused('):
+            wrapped.append('%s %s=%s' % (c.get('case') or c.get('idx'), field, value))
+    check(rule,
+          ev and not wrapped,
+          '`%s` answers the raw case, with the decode wrapper on `checked` alone: %s'
+          % (field, '; '.join(wrapped) or 'every %s is the raw case' % field))
 
 check('keeps-the-card-names-its-base-by-bytes',
       ev and 'f646672fbbd79200925e1a8a0397f5c4226f8aa0a42c4a6b6304d3505354a566' in spec,

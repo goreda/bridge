@@ -9,7 +9,7 @@ import pathlib
 import subprocess
 import sys
 
-USAGE = 'usage: mutate.py <arm> <capture>  (arm = arm1..arm17, arm4 empties the capture)'
+USAGE = 'usage: mutate.py <arm> <capture>  (arm = arm1..arm19, arm4 empties the capture)'
 HERE = pathlib.Path(__file__).resolve().parent
 MODEL = HERE / 'model' / 'guards.py'
 
@@ -174,6 +174,13 @@ def main(argv):
         i, head, kvs = need('payload the field-count guard refused',
                             lambda k: (get(k, 'fired') or '').startswith('fieldCountMismatch('))
         lines[i] = join(head, put(kvs, fired='fieldCountMismatch(x)'))
+    elif arm in ('arm18', 'arm19'):
+        # The decode entry's wrapper is written onto a field that answers the raw case: arm18 on the guard that fired,
+        # arm19 on the named read's answer.
+        i, head, kvs = need('refusal whose guard takes no argument',
+                            lambda k: (get(k, 'violates') or '') == 'text')
+        field = 'fired' if arm == 'arm18' else 'reason'
+        lines[i] = join(head, put(kvs, **{field: 'assRefused(%s)' % get(kvs, field)}))
     else:
         print(USAGE, file=sys.stderr)
         return 2

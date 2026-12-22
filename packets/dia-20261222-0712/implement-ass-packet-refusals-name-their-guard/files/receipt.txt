@@ -17,5 +17,7 @@ PASS reverse-arm14-red-on-its-own-check-only expected=keeps-the-field-count-is-t
 PASS reverse-arm15-red-on-its-own-check-only expected=keeps-every-category-has-its-own-row got=keeps-every-category-has-its-own-row
 PASS reverse-arm16-red-on-its-own-check-only expected=keeps-a-guard-carries-only-its-own-argument got=keeps-a-guard-carries-only-its-own-argument
 PASS reverse-arm17-red-on-its-own-check-only expected=keeps-a-guard-carries-only-its-own-argument got=keeps-a-guard-carries-only-its-own-argument
-RECEIPT implement-ass-packet-refusals-name-their-guard checks=18 fail=0 mode=synthetic capture=files/fixtures/correct.txt sha256=007488aa94237c45ab4101722f452a95a1075861bcf6e31e1ecbae5edb0a6026
+PASS reverse-arm18-red-on-its-own-check-only expected=keeps-a-guard-carries-only-its-own-argument got=keeps-a-guard-carries-only-its-own-argument
+PASS reverse-arm19-red-on-its-own-check-only expected=keeps-a-guard-carries-only-its-own-argument got=keeps-a-guard-carries-only-its-own-argument
+RECEIPT implement-ass-packet-refusals-name-their-guard checks=20 fail=0 mode=synthetic capture=files/fixtures/correct.txt sha256=007488aa94237c45ab4101722f452a95a1075861bcf6e31e1ecbae5edb0a6026
 rc=0

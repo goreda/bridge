@@ -16,3 +16,5 @@ arm14	keeps-the-field-count-is-the-count-the-payload-had
 arm15	keeps-every-category-has-its-own-row
 arm16	keeps-a-guard-carries-only-its-own-argument
 arm17	keeps-a-guard-carries-only-its-own-argument
+arm18	keeps-a-fired-case-is-raw
+arm19	keeps-a-reason-case-is-raw
