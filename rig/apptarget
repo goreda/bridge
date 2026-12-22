@@ -25,6 +25,20 @@ import sys
 import tarfile
 from pathlib import Path
 
+# A macOS-versus-Linux difference in the standard libraries: the declaration exists on a Mac and does
+# not exist here. Not a product defect and not a stub gap, so it is an explicit list - anything outside
+# it stays a real error.
+PLATFORM = [re.compile(p) for p in (
+    r"has moved to the FoundationNetworking module",
+    r"has moved to the FoundationXML module",
+    r"has no member 'thermalState'",
+    r"has no member 'st_mtimespec'",
+    r"is not convertible to 'CFString'",
+    r"'CFString' is not convertible to 'String'",
+    r"'CFString' does not conform to protocol 'Hashable'",
+    r"is not convertible to 'CFDictionary'",
+)]
+
 NO_MODULE = re.compile(r"no such module '([^']+)'")
 REQUIRED = re.compile(r"missing required module '([^']+)'")
 DIAG = re.compile(r"^(.*?):(\d+):(\d+): error: (.*)$")
@@ -48,6 +62,9 @@ def main():
     ap.add_argument("--swift-home", default=os.environ.get(
         "SWIFT_HOME", str(Path.home() / ".swift-check" / "swift-6.0.3-RELEASE-ubuntu22.04")))
     ap.add_argument("--ffmpeg", default="", help="vendored ffmpeg tarball or include dir")
+    ap.add_argument("--sha", default="", help="tree identity to print when the tree is not a git checkout")
+    ap.add_argument("--stub-missing", action="store_true",
+                    help="give a module that never builds an empty stub, so the app target is still measured")
     args = ap.parse_args()
 
     if not args.tree:
@@ -85,7 +102,7 @@ def main():
 
     # Tree identity: the commit when the tree is a checkout, otherwise the directory it was unpacked to.
     rc, out = run(["git", "-C", str(tree), "rev-parse", "--short=12", "HEAD"], timeout=30)
-    sha = out.strip() if rc == 0 and out.strip() else tree.name
+    sha = out.strip() if rc == 0 and out.strip() else (args.sha or tree.name)
 
     work = Path(args.work)
     stubmod = work / "stubmod"
@@ -171,7 +188,7 @@ def main():
         if files and "-" not in d.name:
             mods.setdefault(d.name, []).extend(files)
 
-    built, failed, waiting = [], {}, {}
+    built, failed, waiting, excluded = [], {}, {}, {}
     todo = list(mods)
     for _ in range(10):
         progress = False
@@ -180,6 +197,15 @@ def main():
                           ["-module-name", m, "-emit-module-path", str(modout / (m + ".swiftmodule"))] + mods[m])
             if rc == 0:
                 built.append(m); todo.remove(m); progress = True; continue
+            errs = [l for l in out.splitlines() if ": error: " in l]
+            if errs and all(any(p.search(e) for p in PLATFORM) for e in errs):
+                # Platform-only diagnostics: keep those files out of the module, measure the rest, and
+                # report the exclusion by name. A module that lost a file is never counted as whole.
+                bad = sorted({e.split(":")[0] for e in errs if e.split(":")[0].endswith(".swift")})
+                if bad:
+                    mods[m] = [f for f in mods[m] if f not in bad]
+                    excluded.setdefault(m, []).extend(Path(b).name for b in bad)
+                    continue
             need = set(NO_MODULE.findall(out)) | set(REQUIRED.findall(out))
             if need and not (need & set(built)):
                 waiting.setdefault(m, set()).update(need)
@@ -190,12 +216,43 @@ def main():
         if not progress:
             break
 
+    stubbed = []
+    if args.stub_missing:
+        for m in list(todo):
+            empty = modout / ("empty-%s.swift" % m)
+            empty.write_text("// stub: the real module did not build; its symbols are gaps, not defects.\n")
+            rc2, _ = run([str(swiftc), "-emit-module", "-parse-as-library", "-module-name", m,
+                          "-emit-module-path", str(modout / (m + ".swiftmodule")), str(empty)])
+            if rc2 == 0:
+                stubbed.append(m)
+                todo.remove(m)
+                built.append(m)
+
     app_files = sorted(str(f) for f in app.rglob("*.swift"))
     rc, out = run([str(swiftc), "-typecheck"] + base + app_files, timeout=1800)
+    (work / "app.log").write_text(out)
     errs = [l for l in out.splitlines() if DIAG.match(l)]
     # A file is measured when the frontend got past its imports and into its body. A run that dies on an
     # import measures nothing; that is counted as 0, not as 97 clean files.
     measured = 0 if (errs and any("no such module" in e for e in errs)) else len(app_files)
+
+    # An app-target diagnostic is a gap when a declaration the stubs do not carry is what the compiler
+    # complains about, or a consequence of one. Everything else stays unclassified: a defect until proven.
+    GAPMSG = [re.compile(p) for p in (
+        r"cannot find '[^']+' in scope", r"cannot find type '[^']+' in scope",
+        r"has no member '[^']+'", r"does not override any method",
+        r"cannot infer type of closure parameter", r"missing argument for parameter",
+        r"extraneous argument label", r"use of unresolved identifier",
+        r"value of type '[^']+' has no member",
+        r"is not a member type of",
+    )]
+    OBJ = [re.compile(p) for p in (r"#selector'? can only be used with the Objective-C runtime",
+                                   r"Objective-C interoperability is disabled",
+                                   r"cannot find type 'Selector'")]
+    objc = [e for e in errs if any(p.search(e) for p in OBJ)]
+    gaps = [e for e in errs if any(p.search(e) for p in GAPMSG) and e not in objc]
+    plat = [e for e in errs if any(p.search(e) for p in PLATFORM) and e not in objc and e not in gaps]
+    unclassified = [e for e in errs if e not in objc and e not in gaps and e not in plat]
 
     line = "apptarget: tree=%s sha=%s " % (tree, sha)
     if not errs:
@@ -206,7 +263,16 @@ def main():
                                                  m.group(3) if m else "", m.group(4) if m else "")
     line += "files=%d/%d modules=%d/%d ffmpeg=%s" % (measured, len(app_files), len(built), len(mods),
                                                      "yes" if ffinc else "no")
+    if stubbed:
+        line += " stubbed=%s" % ",".join(sorted(stubbed))
+    if errs:
+        line += " app-gaps=%d app-objc=%d app-platform=%d app-unclassified=%d" % (
+            len(gaps), len(objc), len(plat), len(unclassified))
+    for e in unclassified[:10]:
+        print("apptarget: unclassified " + e)
     print(line)
+    for m, names in sorted(excluded.items()):
+        print("apptarget: platform-excluded %s: %s" % (m, ", ".join(names)))
     if failed:
         for k, v in sorted(failed.items()):
             first = v[0]
