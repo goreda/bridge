@@ -2475,3 +2475,25 @@ accepts both forms, so a peer-sourced verdict does not have to be faked into a f
 `tools/check-receipt-manifests.py` found the status by counting to index 6, which the removal would have turned
 into `verdict_source`: every DISPATCH receipt would have stopped being a receipt without the gate going red. It
 now takes the index from the header, so a column added or removed is not a silent loss of coverage.
+
+## 182. A rewrite of the bridge may not delete a ledger row (main, 2026-12-22)
+
+A `git reset --hard` in a lane's clone took the tree back past commits that had already carried ledger rows, and
+the lane read that as two cards' `DISPATCH` and `QUEUE` rows having been deleted. The rows were never on this
+bridge: `issue-outcome` and `revision-outcome` do not appear in `docs/DISPATCH.tsv` or `QUEUE-IN2TINCT.md` in any
+commit reachable from any ref, and not in any of the 233 distinct blobs those two paths hold across the 649
+unreachable commits either. What the reset destroyed was the lane's unpushed work, not the ledger.
+
+The rule, so that a reset can never be the reason a row is missing:
+
+1. A ledger row leaves `docs/CROUPIER.tsv`, `docs/DISPATCH.tsv`, `docs/feed/placed.tsv` or a queue file in exactly
+   one way: the DELETE procedure for a card that closed from now on, which removes that card's files and stamps
+   `deleted_at` on the rows. A reset, a rebase, a squash or a force-push is never a reason to drop a row.
+2. After any rewrite - `reset --hard`, `rebase`, `filter-branch`, a force-push - and before the next push, the
+   lane compares its ledger with the tip it rewrote from, row for row, and names both counts in its report:
+   `rows before <n>, after <m>`. A row that is present before and absent after, and is not covered by item 1, is a
+   lost row and the push does not happen.
+3. A row that was never pushed is not a lost row and is not restored from memory. It is written again from the
+   patch or commit that carried it, and the report says which commit that was. `git reset --hard` discards work;
+   it does not delete what is on main, and a lane that reports a deletion should be asked for the row's text and
+   the commit it was written in before anyone restores anything.
