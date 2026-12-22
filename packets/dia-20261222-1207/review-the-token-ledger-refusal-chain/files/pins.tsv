@@ -1,0 +1,15 @@
+source	shipped_file	lines	bytes	sha256	what
+the card carries no base bytes: the statement under review travels with this packet and nothing is applied to any tree	files/fixtures/correct.txt	-	1004	e3c77f13705bd73b3be319baa52c48dd067aa71831a432a132282db90093d142	the correct synthetic capture the acceptance measures
+desk, the ten field arms over the same protocol	files/fixtures/arm1.txt	-	1004	f35f15523c836ffd0ce6e9ac4db0cea73df3f1c6a0de4892f26a84c29095a11b	arm1: one field edited, one row removed, one order reversed or one row detached
+desk, the ten field arms over the same protocol	files/fixtures/arm2.txt	-	919	32d6e1c9cb96593881daa09f56b4c77a0865140616aee52e8c6868fe1987b0d2	arm2: one field edited, one row removed, one order reversed or one row detached
+desk, the ten field arms over the same protocol	files/fixtures/arm3.txt	-	735	51a4f049a28ccfc9e47e6620da691b309aae12282abc0f578890fb8106e50960	arm3: one field edited, one row removed, one order reversed or one row detached
+desk, the ten field arms over the same protocol	files/fixtures/arm4.txt	-	1005	8cd8414ed130106f2174b9b988ee827f9bf6addb1424e0456f6181d608f71215	arm4: one field edited, one row removed, one order reversed or one row detached
+desk, the ten field arms over the same protocol	files/fixtures/arm5.txt	-	1007	df921e11cb4e94c79115a74f981e1adf2c6792c045857f639029acb2dd0614db	arm5: one field edited, one row removed, one order reversed or one row detached
+desk, the ten field arms over the same protocol	files/fixtures/arm6.txt	-	1004	8fd660dbccb64d889eec0e33780dea6fd2e83c68ff8a917c5f880ca06dcadfe5	arm6: one field edited, one row removed, one order reversed or one row detached
+desk, the ten field arms over the same protocol	files/fixtures/arm7.txt	-	1003	f1e31c5580fe9ac9f6b27127e0338cf90200533962f3d0ab1353dc178a17a770	arm7: one field edited, one row removed, one order reversed or one row detached
+desk, the ten field arms over the same protocol	files/fixtures/arm8.txt	-	1005	108a63a75c21caef9d9500a61a5107f42615889644d8be5c99d546ba411f7cd1	arm8: one field edited, one row removed, one order reversed or one row detached
+desk, the ten field arms over the same protocol	files/fixtures/arm9.txt	-	1005	be268de1b2e6e8bf282b14bc52f365b814bd0779c5294495893fa9c874380a2c	arm9: one field edited, one row removed, one order reversed or one row detached
+desk, the ten field arms over the same protocol	files/fixtures/arm10.txt	-	1003	b89fd686d0eeff53d20b52d20f10da9c90c66d85d2eee3433b17cd447828959b	arm10: one field edited, one row removed, one order reversed or one row detached
+desk, the arm that empties the capture	files/fixtures/arm11.txt	-	0	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855	arm11: the capture emptied, so every rule has to be red on its own evidence condition
+desk, the eleven arms applied to whichever capture the run was given	files/mutate.py	-	2388	4e8c287e1f66cdc396b18600e5b87492f8540211c7f2d482a3c702167cd51be8	the same eleven arms as one-field edits, so any capture can be measured
+desk, the arm map	files/arms.tsv	-	451	99d0b373ebea55e8ace718df8153cc3e417d86a5ef32fd3729fc50991068a9dc	which rule each arm breaks
