@@ -19,3 +19,8 @@ cases/typecheck-budget.swift	30	unable to type-check this expression in reasonab
 
 # case: clean — the same two defects placed and split correctly must come back with nothing.
 cases/clean.swift	0	(no diagnostics)
+
+# case: undeclared-symbol — a shipped file calling a name nothing declares is a product error, never a
+# stub gap (owner's red build 03:52, SidebarUI.swift:42:9). If this case ever reports a gap or silence,
+# the gate is lying about the tree.
+cases/undeclared-symbol.swift	42	cannot find 'applySmoothToSubviews' in scope
