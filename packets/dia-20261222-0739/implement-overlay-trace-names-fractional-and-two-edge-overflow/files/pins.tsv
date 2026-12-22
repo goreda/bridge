@@ -12,3 +12,4 @@ desk, the nine negative arms and the empty transcript as line sets	files/fixture
 desk, the nine negative arms and the empty transcript as line sets	files/fixture/expected-arm9.txt	7	265	a27221410f92cc119176d971947f93f730bdb449fe5a3d95874f055732329d92	arm9: an extra token on a row that leaves nothing
 desk, the nine negative arms and the empty transcript as line sets	files/fixture/expected-empty.txt	1	48	e2e038bf851e68bd2268b3e1e688e2fb521edc9ef79e1112e4e73d1ade406f6e	a header-only transcript, red on every rule
 desk, the run of this packet's own wrapper	files/receipt.txt	15	1525	a0f842a60e4a85cce8e02adbf0031f9f152e6c260cab4c6c8c1c600d8a1373d5	bash run.sh output and rc, captured verbatim
+desk, the doc sweep over this packet	files/doc-grep.txt	45	722	0c3b463df7f7053ac1bb05387a76e21194d74d84f0a5a098c6e7b1c037c817cd	the counts grep and the file-list/arms.tsv comparison, captured verbatim

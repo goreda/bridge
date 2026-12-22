@@ -11,10 +11,10 @@ Run it with `bash run.sh`; it needs nothing outside this directory.
 | `SPEC.md` | the ask, the seven rules, the fixture and the acceptance sentence |
 | `files/fixture/rects.tsv` | seven synthetic rows: id, box rect, screen rect - no provenance label |
 | `files/fixture/expected.txt` | the seven lines a correct scenario prints |
-| `files/fixture/expected-arm1.txt` .. `expected-arm7.txt` | the nine arms as line sets |
+| `files/fixture/expected-arm1.txt` .. `expected-arm9.txt` | the nine arms as line sets, one file per arm |
 | `files/fixture/expected-empty.txt` | a header-only transcript: red on every rule |
 | `files/arms.tsv` | arm to the one check it must break |
-| `files/check.py` | the six checks: it recomputes the overflow from the rects |
+| `files/check.py` | the seven checks: it recomputes the overflow from the rects |
 | `files/claim-fields.txt` | the fields this card's claim names |
 | `files/pins.tsv` | the base identity and the bytes of the fixture |
 | `MANIFEST.tsv` | every file above with its bytes and sha256 |
