@@ -359,3 +359,8 @@ review-the-chapter-publish-test	1ns	packets/dia-20261222-1500/review-the-chapter
 review-the-malformed-guard-test	1ns	packets/dia-20261222-1500/review-the-malformed-guard-test	2026-12-22T15:00:00+0300	4ce4d138697fff85fd9189f9e8fd563b0d903c8d3a0e58cc7152ea1ae2d0976f		
 review-the-publish-site-test	1ns	packets/dia-20261222-1500/review-the-publish-site-test	2026-12-22T15:00:00+0300	a02ac66763e212b4fb0f2b1b13e6461fa0cda4278883648e6e601766d516bc50		
 review-the-witness-scope-test	1ns	packets/dia-20261222-1500/review-the-witness-scope-test	2026-12-22T15:00:00+0300	ce3c3daa0cc238397cb15e4aa7bad286ecf3e822573ee937f9df02756f7958fc		
+report-the-chapter-publish-test-blind-to-publish	1ns	packets/dia-20261222-1500/report-the-chapter-publish-test-blind-to-publish	2026-12-22T15:05:00+0300	b6011c9a641a9845de3e81af2e5c634cbd5be88c021bc13f7c3772b9935b4ebc		
+report-the-malformed-guard-test-borrowed-verdict	1ns	packets/dia-20261222-1500/report-the-malformed-guard-test-borrowed-verdict	2026-12-22T15:05:00+0300	a81fc74e43f9e13c858b16813994d38b5498198ed71f6d6493f2476cba8b1695		
+report-the-publish-site-test-counts-one	1ns	packets/dia-20261222-1500/report-the-publish-site-test-counts-one	2026-12-22T15:05:00+0300	e3558c8dae9b5b128ca925efa390d169edd5b9bf9b638a021c3cd2598971585d		
+report-the-witness-scope-test-blind-to-scope	1ns	packets/dia-20261222-1500/report-the-witness-scope-test-blind-to-scope	2026-12-22T15:05:00+0300	dd5aa66c4f018df8f88f2e3cc7f7143d68cc39d7bff02b03773e0286b1e3952a		
+report-the-one-tree-test-subset-only	1ns	packets/dia-20261222-1500/report-the-one-tree-test-subset-only	2026-12-22T15:05:00+0300	6e07aff3105fc9e749cd253f24eedd13249171b119fc6a8563dab412a8b2ada6		
