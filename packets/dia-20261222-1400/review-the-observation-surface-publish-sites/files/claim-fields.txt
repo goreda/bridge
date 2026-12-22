@@ -1,0 +1,18 @@
+# Rule 177: the fields this card's claim names, and the literal strings files/check.py reads for each.
+S1
+S2
+S3
+S4
+S5
+verdict
+evidence
+reason
+CLAIM
+settled
+not-settled
+not-applicable
+RECEIPT
+card=review-the-observation-surface-publish-sites
+claims=
+answered=
+failures=
