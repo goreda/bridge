@@ -81,7 +81,24 @@ def check_packet(pdir):
 
     base = [ln for ln in lines if re.match(r"^Base:\s*[a-z]+\s+`?[0-9a-f]{7,40}`?\s*$", ln.strip())]
     unresolved = [ln for ln in lines if re.match(r"^Base:\s*[a-z]+\s+unreproducible\s*\(.+\)\s*$", ln.strip())]
-    if unresolved:
+    no_slice = [ln for ln in unresolved if re.match(r"^Base:\s*[a-z]+\s+unreproducible\s*\(\s*no slice:", ln.strip())]
+    if no_slice:
+        # Rule 163, third form (main, 2026-12-22): a card that ships no product slice declares that, and the
+        # declaration is the state - not a pass on a slice it does not have. A digest row here is the failure:
+        # hashing the packet's own harness files and calling them pins is how a slice-less card was painted green.
+        product = re.split(r"\s+", no_slice[0].split(":", 1)[1].strip())[0]
+        pins_probe = os.path.join(pdir, "files", "pins.tsv")
+        claimed = 0
+        if os.path.isfile(pins_probe):
+            with open(pins_probe, encoding="utf-8") as fh:
+                fh.readline()
+                for row in fh:
+                    cells = row.rstrip("\n").split("\t")
+                    if len(cells) >= 5 and re.match(r"^[0-9a-f]{64}$", cells[4].strip()):
+                        claimed += 1
+        if claimed:
+            fail(name, "163 Base declares %s ships no slice, and %d pins row(s) carry a digest: a card that ships no slice cannot pin one" % (product, claimed))
+    elif unresolved:
         # Rule 163, second form (main, 2026-12-21): a card cut from a tree state no commit carries names that
         # fact instead of a sha. Forcing a sha here produced a wrong ref on the 0752 card - a ref that resolves
         # nowhere is worse than a card that says so. The card's ground is the digests its pins carry.
@@ -127,6 +144,9 @@ def check_packet(pdir):
                 if len(cells) < 5 or cells[1] == "-" or not cells[1]:
                     continue
                 shipped, nbytes, digest = cells[1], cells[3], cells[4]
+                source = cells[0].strip()
+                if source and os.path.isfile(os.path.join(pdir, source)):
+                    fail(name, "163 pins row %s takes its source from a file the packet itself ships, not a slice path" % shipped)
                 path = os.path.join(pdir, shipped)
                 if not os.path.isfile(path):
                     fail(name, "163 pins names %s, the packet does not carry it" % shipped)

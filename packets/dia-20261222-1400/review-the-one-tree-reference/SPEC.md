@@ -2,7 +2,7 @@
 
 Kind: review. This card is review only: the lab reports a reading, the work is read-only, and nothing is written into product source. No patch, no LEDGER row.
 
-Base: gorav unreproducible (the tree this card is cut against is served privately and is not named in this packet; the lab reads the tree it can see)
+Base: gorav unreproducible (no slice: this card ships none; checked on main at af9e5f9b6: SPEC.md is 2193 B and never moved, the MANIFEST row had written 2192)
 
 ## Surface
 
@@ -38,3 +38,5 @@ Changing either tree, product behaviour, any list of which files differ.
 ## Acceptance
 
 Write one line per claim to files/answers.txt in the form CLAIM <id> verdict=<settled|not-settled|not-applicable> evidence=<file:line[;file:line]> [reason=<text>], a settled claim always carrying a file:line citation, and answer the card by returning that file: bash run.sh prints three PASS lines and RECEIPT card=review-the-one-tree-reference checks=3 fail=0, and python3 files/check.py files/answers.txt prints RECEIPT claims=5 answered=5 failures=0 on the returned answer.
+
+Executable acceptance: the desk runs `bash run.sh` in this packet and its output stands alone: three PASS lines and `RECEIPT card=review-the-one-tree-reference checks=3 fail=0`, which measures the checker on a complete placeholder answer and on an empty one and proves the checker, not the tree; on the returned `files/answers.txt`, `python3 files/check.py files/answers.txt` prints `RECEIPT claims=5 answered=5 failures=0`.

@@ -16,7 +16,6 @@ settled
 not-settled
 not-applicable
 RECEIPT
-card=review-the-malformed-guards-order
 claims=
 answered=
 failures=

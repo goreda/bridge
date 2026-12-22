@@ -2162,6 +2162,21 @@ both cards came back as verdicts. Nothing about the labs was wrong; the cards we
   `mail-status-answer` lesson: a lab that says "the slice is the same as an older version" means the card was cut on a
   stale base, and the card is wrong however well the lab read it.
 
+Amended (main, 2026-12-22 20:30), effective on the five 1400 review cards and after:
+
+- **Third form: a card that ships no product slice declares it.** The line reads
+  `Base: <product> unreproducible (no slice: this card ships none; <one line: what was checked and what it showed>)`,
+  and `files/pins.tsv` is either absent or a single row carrying `none-shipped` in the sha256 cell and `0` in the byte
+  cell. "No slice" is a state a card can declare, not a gap it can paper over.
+- **The gate separates the two kinds.** For a packet that declares a slice, a digest row passes only if its
+  `shipped_file` exists in the packet and its `source` names a slice path rather than a file the packet itself ships.
+  For a packet that declares it ships none, any row carrying a digest is red. Without that split, a card with no slice
+  is painted green by hashing the packet's own harness files and calling them pins - which is what the 1400 five did
+  before this amendment.
+- **The ground is not the same for both.** The sentence "the card's ground is the digests its pins carry" applies only
+  where a slice is shipped. For a no-slice card the ground is the declaration itself: the card says what it checked,
+  and the declaration is what a reviewer reads.
+
 ## 164. A card's name and its demand line ask for the same thing, and the gate measures it at the cut (main, 2026-12-21)
 
 - `python3 tools/check-card-shape.py` runs inside `docs/bridge/precut.sh`. With no argument it takes every packet directory

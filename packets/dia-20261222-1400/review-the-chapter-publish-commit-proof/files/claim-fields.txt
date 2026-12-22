@@ -12,7 +12,6 @@ settled
 not-settled
 not-applicable
 RECEIPT
-card=review-the-chapter-publish-commit-proof
 claims=
 answered=
 failures=

@@ -14,7 +14,6 @@ settled
 not-settled
 not-applicable
 RECEIPT
-card=review-the-witness-scope-lines
 claims=
 answered=
 failures=
