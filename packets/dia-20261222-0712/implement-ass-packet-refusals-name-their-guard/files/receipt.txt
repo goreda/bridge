@@ -1,9 +1,9 @@
 $ bash run.sh
-PASS keeps-the-correct-capture-is-green mode=synthetic capture=files/fixtures/correct.txt sha256=007488aa94237c45ab4101722f452a95a1075861bcf6e31e1ecbae5edb0a6026 rc=0 pass=11 fail=0
+PASS keeps-the-correct-capture-is-green mode=synthetic capture=files/fixtures/correct.txt sha256=007488aa94237c45ab4101722f452a95a1075861bcf6e31e1ecbae5edb0a6026 rc=0 pass=13 fail=0
 PASS reverse-arm1-red-on-its-own-check-only expected=keeps-the-decode-entry-names-ass-refusals got=keeps-the-decode-entry-names-ass-refusals
 PASS reverse-arm2-red-on-its-own-check-only expected=keeps-the-shipped-read-answers-nil got=keeps-the-shipped-read-answers-nil
 PASS reverse-arm3-red-on-its-own-check-only expected=keeps-the-guard-order-is-the-shipped-one got=keeps-the-guard-order-is-the-shipped-one
-PASS reverse-arm4-red-on-its-own-check-only expected=every-check-red got=11 red of 11
+PASS reverse-arm4-red-on-its-own-check-only expected=every-check-red got=13 red of 13
 PASS reverse-arm5-red-on-its-own-check-only expected=adds-the-ass-refusals-have-their-own-cases got=adds-the-ass-refusals-have-their-own-cases
 PASS reverse-arm6-red-on-its-own-check-only expected=keeps-a-missing-format-parses-with-the-default got=keeps-a-missing-format-parses-with-the-default
 PASS reverse-arm7-red-on-its-own-check-only expected=keeps-the-field-count-is-the-count-the-payload-had got=keeps-the-field-count-is-the-count-the-payload-had
@@ -11,13 +11,13 @@ PASS reverse-arm8-red-on-its-own-check-only expected=keeps-the-field-count-is-th
 PASS reverse-arm9-red-on-its-own-check-only expected=keeps-the-guard-order-is-the-shipped-one got=keeps-the-guard-order-is-the-shipped-one
 PASS reverse-arm10-red-on-its-own-check-only expected=keeps-the-guard-order-is-the-shipped-one got=keeps-the-guard-order-is-the-shipped-one
 PASS reverse-arm11-red-on-its-own-check-only expected=keeps-the-decode-entry-names-ass-refusals got=keeps-the-decode-entry-names-ass-refusals
-PASS reverse-arm12-red-on-its-own-check-only expected=every-check-red got=11 red of 11
+PASS reverse-arm12-red-on-its-own-check-only expected=every-check-red got=13 red of 13
 PASS reverse-arm13-red-on-its-own-check-only expected=keeps-the-field-count-is-the-count-the-payload-had got=keeps-the-field-count-is-the-count-the-payload-had
 PASS reverse-arm14-red-on-its-own-check-only expected=keeps-the-field-count-is-the-count-the-payload-had got=keeps-the-field-count-is-the-count-the-payload-had
 PASS reverse-arm15-red-on-its-own-check-only expected=keeps-every-category-has-its-own-row got=keeps-every-category-has-its-own-row
 PASS reverse-arm16-red-on-its-own-check-only expected=keeps-a-guard-carries-only-its-own-argument got=keeps-a-guard-carries-only-its-own-argument
 PASS reverse-arm17-red-on-its-own-check-only expected=keeps-a-guard-carries-only-its-own-argument got=keeps-a-guard-carries-only-its-own-argument
-PASS reverse-arm18-red-on-its-own-check-only expected=keeps-a-guard-carries-only-its-own-argument got=keeps-a-guard-carries-only-its-own-argument
-PASS reverse-arm19-red-on-its-own-check-only expected=keeps-a-guard-carries-only-its-own-argument got=keeps-a-guard-carries-only-its-own-argument
+PASS reverse-arm18-red-on-its-own-check-only expected=keeps-a-fired-case-is-raw got=keeps-a-fired-case-is-raw
+PASS reverse-arm19-red-on-its-own-check-only expected=keeps-a-reason-case-is-raw got=keeps-a-reason-case-is-raw
 RECEIPT implement-ass-packet-refusals-name-their-guard checks=20 fail=0 mode=synthetic capture=files/fixtures/correct.txt sha256=007488aa94237c45ab4101722f452a95a1075861bcf6e31e1ecbae5edb0a6026
 rc=0
