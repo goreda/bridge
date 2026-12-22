@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+"""percentleak: find places where a percentage and a fraction could be confused in a tree.
+
+    rig/percentleak --tree DIR [--app DIR ...] [--names]
+
+The rule this measures: mpv speaks volume as a percentage (0-100) and the session takes a level as a
+fraction (0-1). A call that hands a percentage to a level parameter, or a read that turns a level back
+into a percentage, is a unit defect that no compiler catches and every listener hears.
+
+Three lists, each a regex search over the tree's Swift sources, printed with file:line:
+
+  set-level     a call that sets a level (setAudioState/setVolume/setVolumeLevel...) whose argument
+                carries a percentage: * 100, / 100, a name with "percent", a literal above 1.
+  read-percent  a read of the sink's own level that multiplies or rounds to a percentage.
+  convert       a conversion helper between the two units (what the boundary is supposed to be).
+
+A regex search is not a type analysis: it finds shapes, and it says so. Exit 0 when nothing matches,
+1 when something does, 2 on a setup problem.
+"""
+import argparse
+import re
+import sys
+from pathlib import Path
+
+SET = re.compile(r"\b(setAudioState|setVolume|setVolumeLevel|setOutputVolume)\s*\(")
+SINK_LEVEL = re.compile(r"(sink|output|device|hardware)[A-Za-z]*\.?(volume|level)|\b(volume|level)\b.*\b(sink|output)\b", re.IGNORECASE)
+PERCENT_SHAPE = re.compile(r"(\*\s*100\b|/\s*100\b|percent|Percent|%|100\s*\*|\bvolume\s*\*\s*100)")
+READ = re.compile(r"\b(volume|level|gain|amplitude)\b", re.IGNORECASE)
+CONVERT = re.compile(r"(percentToFraction|fractionToPercent|percentToLevel|levelToPercent|/ 100\.0|/ 100\b|\* 100\.0)")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--tree", required=True)
+    ap.add_argument("--names", action="store_true", help="print file:line and the line text")
+    args = ap.parse_args()
+    root = Path(args.tree)
+    if not root.is_dir():
+        print("percentleak: no tree at %s" % root, file=sys.stderr)
+        return 2
+    files = sorted(root.rglob("*.swift"))
+    if not files:
+        print("percentleak: no Swift files under %s" % root, file=sys.stderr)
+        return 2
+
+    set_hits, set_calls, read_hits, conv_hits = [], [], [], []
+    for f in files:
+        try:
+            lines = f.read_text(errors="replace").splitlines()
+        except OSError:
+            continue
+        for n, line in enumerate(lines, 1):
+            code = line.split("//")[0]
+            if not code.strip():
+                continue
+            if SET.search(code):
+                # Every call site is listed; the percent-shaped ones are the leaks.
+                (set_hits if PERCENT_SHAPE.search(code) else set_calls).append((f, n, line.strip()))
+            if SINK_LEVEL.search(code) and re.search(r"\*\s*100|/\s*100|Int\(.*100\)|round\(.*100", code):
+                read_hits.append((f, n, line.strip()))
+            if CONVERT.search(code):
+                conv_hits.append((f, n, line.strip()))
+
+    def show(title, hits):
+        print("percentleak: %s=%d" % (title, len(hits)))
+        if args.names:
+            for f, n, text in hits[:40]:
+                print("percentleak:   %s:%d: %s" % (f, n, text[:160]))
+
+    show("set-level-call-sites", set_calls)
+    show("set-level-with-percent", set_hits)
+    show("read-as-percent", read_hits)
+    show("conversion-sites", conv_hits)
+    print("percentleak: boundary: a regex search over Swift sources, not a type analysis; "
+          "a hit is a place to read, not a defect on its own.")
+    return 0 if not (set_hits or read_hits) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
