@@ -13,3 +13,6 @@ arm11	keeps-the-decode-entry-names-ass-refusals
 arm12	all
 arm13	keeps-the-field-count-is-the-count-the-payload-had
 arm14	keeps-the-field-count-is-the-count-the-payload-had
+arm15	keeps-every-category-has-its-own-row
+arm16	keeps-a-guard-carries-only-its-own-argument
+arm17	keeps-a-guard-carries-only-its-own-argument

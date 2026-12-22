@@ -9,7 +9,7 @@ import pathlib
 import subprocess
 import sys
 
-USAGE = 'usage: mutate.py <arm> <capture>  (arm = arm1..arm14, arm4 empties the capture)'
+USAGE = 'usage: mutate.py <arm> <capture>  (arm = arm1..arm17, arm4 empties the capture)'
 HERE = pathlib.Path(__file__).resolve().parent
 MODEL = HERE / 'model' / 'guards.py'
 
@@ -158,6 +158,22 @@ def main(argv):
                     hit += 1
         if not hit:
             unsatisfiable('the capture carries no payload for the field-count row')
+    elif arm == 'arm15':                   # the only row the field-count guard wins is replaced by a copy of another row
+        drop = [j for j, l in enumerate(lines)
+                if l.strip().startswith('CALL ') and (get(split(l)[1], 'violates') or '') == 'field-count']
+        copy = [l for l in lines
+                if l.strip().startswith('CALL ') and (get(split(l)[1], 'violates') or '') == 'text,field-count']
+        if not drop or not copy:
+            unsatisfiable('the capture carries no single field-count row or no two-rule row to copy')
+        lines[drop[0]] = copy[0]
+    elif arm == 'arm16':                   # an argumentless guard is given an argument
+        i, head, kvs = need('refusal whose guard takes no argument',
+                            lambda k: (get(k, 'violates') or '') == 'text')
+        lines[i] = join(head, put(kvs, fired='textFieldNotLastOrRepeated(1)'))
+    elif arm == 'arm17':                   # the counting guard is given an argument that is not a number
+        i, head, kvs = need('payload the field-count guard refused',
+                            lambda k: (get(k, 'fired') or '').startswith('fieldCountMismatch('))
+        lines[i] = join(head, put(kvs, fired='fieldCountMismatch(x)'))
     else:
         print(USAGE, file=sys.stderr)
         return 2

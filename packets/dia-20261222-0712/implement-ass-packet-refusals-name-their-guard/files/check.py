@@ -30,6 +30,22 @@ CASE_OF_RULE = {
     'reparse': 'reparseNotOneCue',
     'utf8': 'notUTF8',
 }
+ARGUMENTLESS = {'textFieldNotLastOrRepeated', 'moreThanOneEvent', 'reparseNotOneCue', 'notUTF8'}
+
+
+def grammar_ok(value, want):
+    """The shape a case may take: an argumentless guard carries its name and nothing else, and the one guard that
+    counts carries one number in its parentheses. A fabricated argument on an argumentless guard is not that case."""
+    v = value or ''
+    if v.startswith('assRefused(') and v.endswith(')'):
+        v = v[len('assRefused('):-1]
+    if want in ARGUMENTLESS:
+        return v == want
+    if want == 'fieldCountMismatch':
+        return v.startswith('fieldCountMismatch(') and v.endswith(')') and v[len('fieldCountMismatch('):-1].isdigit()
+    return False
+
+
 refused = [c for c in calls if c.get('outcome') == 'refused']
 parsed = [c for c in calls if c.get('outcome') == 'parsed']
 # A payload whose header carries no usable Format line: the desk's synthetic capture marks it in `violates`, and a
@@ -198,12 +214,45 @@ for ordinal, c in enumerate(calls, 1):
         if case_name(value) != want:
             continue  # a wrong case name is the case rule's finding; this rule owns the number
         got = number_in(value)
+        if got is not None and not got.isdigit():
+            continue  # a malformed argument is the grammar rule's finding
         if got != str(counted):
             count_bad.append('row %d: the payload has %d fields and %s names %s' % (ordinal, counted, field, got))
 check('keeps-the-field-count-is-the-count-the-payload-had',
       ev and not count_bad,
       'the count a field-count refusal names is the number of fields the payload had: %s'
       % ('; '.join(count_bad) or 'every report is the counted number'))
+
+# A category is covered when a row carries it and that row's guard is the one that answers: a payload that breaks
+# field-count beside a rule that fires first does not cover the field-count guard, and a copy of another row does not
+# cover anything new.
+winning = {}
+for c in refused:
+    want, _why = expected_case(c)
+    for rule in (c.get('violates') or '').split(','):
+        if rule and CASE_OF_RULE.get(rule) == want:
+            winning.setdefault(rule, []).append(c.get('case') or c.get('idx'))
+missing = sorted(r for r in CASE_OF_RULE if not winning.get(r))
+check('keeps-every-category-has-its-own-row',
+      ev and not missing,
+      'each category is carried by a row whose guard is the one that answers: %s'
+      % ('the capture has no such row for %s' % ','.join(missing) if missing
+         else ','.join('%s=%d' % (r, len(v)) for r, v in sorted(winning.items()))))
+
+grammar_bad = []
+for c in refused:
+    want, _why = expected_case(c)
+    for field in ('fired', 'reason', 'checked'):
+        if case_name(c.get(field)) != want:
+            continue  # a wrong case name is the case rule's finding; this rule owns the argument
+        if not grammar_ok(c.get(field), want):
+            grammar_bad.append('%s %s=%s, and %s takes %s'
+                               % (c.get('case') or c.get('idx'), field, c.get(field),
+                                  want, 'no argument' if want in ARGUMENTLESS else 'one number'))
+check('keeps-a-guard-carries-only-its-own-argument',
+      ev and not grammar_bad,
+      'every case a row names is the case the guard answers, with its own argument and no other: %s'
+      % ('; '.join(grammar_bad) or 'every named case carries exactly its own argument'))
 
 check('keeps-the-card-names-its-base-by-bytes',
       ev and 'f646672fbbd79200925e1a8a0397f5c4226f8aa0a42c4a6b6304d3505354a566' in spec,

@@ -51,7 +51,9 @@ The packet carries a synthetic capture of one small protocol, written by the des
 A payload the field-count guard refused carries its own evidence (protocol `/3`): a `PAYLOAD row=<n> text=<fields>` line
 and a `FIELDS row=<n> count=<n>` line, keyed by the call's ordinal. `fields` is the comma-separated fields in the payload,
 and the guard's reported count must equal that number: a payload of ten fields beside a guard that reported three is red,
-and so is a payload of three beside a guard that reported ten. The checker counts the payload itself and holds the
+and so is a payload of three beside a guard that reported ten. A category is covered by a row whose guard is the one
+that answers it, so a copy of another row covers nothing new; and each case carries its own argument and no other - the
+guards that take none carry none, and the counting guard carries one number. The checker counts the payload itself and holds the
 declared count, the guard's report, the named read's answer and the decode entry's report to that number; a capture that
 carries no payload for such a call cannot measure that rule. A capture that carries fewer categories than this card
 names - the five rule categories, the payload with no usable Format line and a clean one - is insufficient for this
@@ -75,7 +77,7 @@ whole checker red, and an empty or partial capture leaves the arms red as well.
 A patch against the base bytes at `3d3be705` that adds `AssPacketRefusal`, adds `parseASSOutcome`, routes `parseASS`
 through it, adds `.assRefused` to `CueDecodeRefusal` and reports it from `cuesChecked` - rebasing and naming the new
 sha256 if the base bytes have moved - plus an in-module witness the lab writes and runs itself,
-the fourteen negative arms in the shape this package uses, and one LEDGER row. The witness is the lab's evidence that each of
+the seventeen negative arms in the shape this package uses, and one LEDGER row. The witness is the lab's evidence that each of
 the five refusal facts reaches its own case, that a payload without a Format line is parsed with the default, and that
 the two-rule payloads are refused by the guard that tests first: it prints `WITNESS CLEAN 5`, and the desk does not
 accept a capture without it.
