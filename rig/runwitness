@@ -1,0 +1,75 @@
+#!/usr/bin/env bash
+# runwitness: build a gorav pure-logic witness target on Linux and RUN it.
+#
+#   runwitness TREE TARGET [TARGET...]
+#
+# The rig typechecks against stub surfaces; this goes one step further for targets whose whole point is
+# arithmetic and decisions: it builds the module chain as real libraries (the stub modules are built as
+# libraries too, because a stub only typechecks until something has to link), links the target, and runs
+# it. Nothing here is a Mac build: the frameworks are stubs, so anything that touches AppKit or Metal
+# cannot run, and a target that does is refused rather than faked.
+set -uo pipefail
+TREE="${1:?usage: runwitness TREE TARGET...}"; shift
+HERE="$(cd "$(dirname "$0")" && pwd)"
+S="$HERE/swift-check/stubs"; O="$HERE/.swiftcheck/stubmod"
+SWIFTC="${SWIFT_HOME:-$HOME/.swift-check/swift-6.0.3-RELEASE-ubuntu22.04}/usr/bin/swiftc"
+L="${WITNESS_LIB:-/tmp/rig-witness-lib}"; mkdir -p "$L"
+CF="-Xcc -fmodule-map-file=$L/GorAVCAtomics.modulemap -Xcc -I$TREE/Sources/GorAVCAtomics"
+CF="$CF -Xcc -fmodule-map-file=$S/IOKit/module.modulemap -Xcc -I$S/IOKit"
+CACHE="$HERE/.swiftcheck/module-cache"
+
+[ -x "$SWIFTC" ] || { echo "runwitness: no compiler at $SWIFTC" >&2; exit 2; }
+
+# C targets and the Darwin-branch shim: both are rig furniture, neither touches the tree.
+for d in "$TREE"/Sources/*/; do
+  n="$(basename "$d")"
+  h=$(ls "$d"/*.h 2>/dev/null | head -1); c=$(ls "$d"/*.c 2>/dev/null | head -1)
+  if [ -n "$h" ] && [ -z "$(ls "$d"/*.swift 2>/dev/null)" ]; then
+    printf 'module %s { header "%s" export * }\n' "$n" "$h" > "$L/$n.modulemap"
+    CF="$CF -Xcc -fmodule-map-file=$L/$n.modulemap -Xcc -I$d"
+    [ -n "$c" ] && { clang -shared -fPIC -o "$L/lib$n.so" "$c" 2>/dev/null || true; }
+  fi
+done
+cat > "$L/rig-darwin-shim.swift" <<'SHIM'
+// rig shim, not product code: the Darwin branch needs the macOS field name on Linux.
+import Darwin
+public extension stat {
+    var st_mtimespec: timespec { st_mtim }
+}
+SHIM
+
+build_stub_lib() {
+  local n="$1" d="$1"
+  [ -f "$L/lib$n.so" ] && return 0
+  "$SWIFTC" -emit-library -module-name "$n" -swift-version 5 -suppress-warnings \
+    -I "$O" -I "$L" -L "$L" -module-cache-path "$CACHE" -o "$L/lib$n.so" "$S/$n/$n.swift" >/dev/null 2>&1
+}
+for d in "$S"/*/; do build_stub_lib "$(basename "$d")"; done
+
+# Module order: keep trying until a round builds nothing new, so dependencies resolve themselves.
+MODS="GorAVCore GorAVNativeProbeKit GorAVSubtitles GorAVPlaybackCore"
+for r in 1 2 3; do
+  for m in $MODS; do
+    [ -f "$L/lib$m.so" ] && continue
+    [ -d "$TREE/Sources/$m" ] || continue
+    F=$(find "$TREE/Sources/$m" -name '*.swift' | grep -v "PlatformHeatSources.swift" | tr '\n' ' ')
+    "$SWIFTC" -emit-library -emit-module -module-name "$m" -swift-version 5 -package-name gorav \
+      -suppress-warnings -module-cache-path "$CACHE" -I "$O" -I "$L" -L "$L" $CF \
+      -emit-module-path "$L/$m.swiftmodule" -o "$L/lib$m.so" $F "$L/rig-darwin-shim.swift" >/dev/null 2>&1
+  done
+done
+
+rc=0
+for t in "$@"; do
+  LIBS=$(ls "$L"/lib*.so | sed 's|.*/lib||; s|\.so$||' | sed 's/^/-l/' | tr '\n' ' ')
+  "$SWIFTC" -I "$O" -I "$L" -L "$L" $LIBS $CF -Xlinker -rpath -Xlinker "$L" \
+    -o "$L/bin-$t" "$TREE/Sources/$t"/*.swift > "$L/link-$t.log" 2>&1
+  if [ $? -ne 0 ]; then echo "runwitness: $t LINK FAILED: $(grep -m1 error "$L/link-$t.log" | cut -c1-160)"; rc=1; continue; fi
+  out=$(LD_LIBRARY_PATH="$L" "$L/bin-$t" 2>&1); st=$?
+  pass=$(printf '%s\n' "$out" | grep -c '^ALL_CHECKS_PASS')
+  fail=$(printf '%s\n' "$out" | grep -c '^FAIL ')
+  echo "runwitness: $t exit=$st failed-checks=$fail $(printf '%s\n' "$out" | tail -1 | cut -c1-100)"
+  printf '%s\n' "$out" | grep '^FAIL ' | sed 's/^/runwitness:   /'
+  [ $st -eq 0 ] || rc=1
+done
+exit $rc
