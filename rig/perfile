@@ -145,6 +145,22 @@ def main():
                     help="a list of repo-relative paths, one per line: check only those files")
     ap.add_argument("--classify", action="store_true",
                     help="attribute every undefined name: product, stub or context")
+    ap.add_argument("--xcc-flag", action="append", default=[],
+                    help="extra -Xcc flag for the frontend (Clang stub module maps: IOKit, OpenGL)")
+    ap.add_argument("--witness-fixture", default="",
+                    help="file to use as the witness (default: a generated fixture with a type error); "
+                         "point it at a clean file to prove the INVALID branch")
+    ap.add_argument("--baseline", default="",
+                    help="accepted diagnostics, one per line, 'path: message'; the file may only lose "
+                         "entries - stale entries fail the run")
+    ap.add_argument("--witness", action="store_true",
+                    help="compile a deliberately broken fixture in the same run; a run that cannot "
+                         "go red on it is INVALID and exits 2")
+    ap.add_argument("--progress", action="store_true",
+                    help="print one line per finished file, so a run cut short still reports what it measured")
+    ap.add_argument("--prepend-import", action="append", default=[],
+                    help="prepend 'import <module>' to a mirrored copy of the app sources "
+                         "(macOS's Foundation umbrella hides Darwin and FoundationNetworking)")
     ap.add_argument("--search", action="append", default=[],
                     help="tree to search for a declaration (repeatable; default: --tree)")
     args = ap.parse_args()
@@ -154,6 +170,26 @@ def main():
     stubmod = Path(args.stub_modules) if args.stub_modules else work / "stubmod"
     modout = Path(args.modules) if args.modules else work / "appmod"
     cache = work / "module-cache"
+    # The module cache carries a path-bound PCH: a cache built under one absolute path, then reused
+    # under another (a restored sandbox, a moved work dir), makes every file fail with "PCH was
+    # compiled with module cache path ... but the path is currently ...". That reads as a whole-target
+    # regression and it is purely environmental, so the cache is bound to its path here and dropped
+    # when the path changes.
+    cache_marker = cache / ".rig-cache-path"
+    _want = str(cache.resolve())
+    if cache.is_dir() and cache_marker.is_file():
+        try:
+            _have = cache_marker.read_text().strip()
+        except OSError:
+            _have = ""
+        if _have and _have != _want:
+            import shutil as _sh
+            _sh.rmtree(cache, ignore_errors=True)
+    cache.mkdir(parents=True, exist_ok=True)
+    try:
+        cache_marker.write_text(_want)
+    except OSError:
+        pass
     stubout = work / "stubout"
     submods = [d for d in sorted(modout.glob("*")) if d.is_dir()
                and list(d.glob("*.swiftmodule"))] if modout.is_dir() else []
@@ -211,6 +247,10 @@ def main():
     cflags += ["-Xcc", "-fmodule-map-file=%s" % (Path(args.stubs) / "IOKit/module.modulemap"),
                "-Xcc", "-I%s" % (Path(args.stubs) / "IOKit")]
 
+    for _x in args.xcc_flag or []:
+        cflags += ["-Xcc", _x]
+    COMPILE_ENV = dict(os.environ)
+    COMPILE_ENV["SWIFT_DETERMINISTIC_HASHING"] = "1"
     common = ["-module-name", app.name, "-package-name", "gorav", "-swift-version", "5",
               "-suppress-warnings", "-module-cache-path", str(cache),
               "-I", str(stubmod), "-I", str(modout), "-I", str(stubout)] + \
@@ -228,6 +268,66 @@ def main():
         if not files:
             print("perfile: manifest names no file under %s" % args.app)
             return 2
+    prepend = list(args.prepend_import or [])
+    rev = {}
+    line_offset = len(prepend)
+    if prepend:
+        header = "".join("import %s\n" % m for m in prepend)
+        mirror_root = work / "prepend-src"
+        for src_path in every:
+            rel = Path(src_path).relative_to(app)
+            dst = mirror_root / rel
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            dst.write_text(header + Path(src_path).read_text(errors="replace"))
+            rev[str(dst)] = src_path
+        every = [str(mirror_root / Path(p).relative_to(app)) for p in every]
+        files = [str(mirror_root / Path(p).relative_to(app)) for p in files]
+
+    def _map_back(out):
+        if not line_offset:
+            return out
+        lines = []
+        for l in out.splitlines():
+            m = DIAG.match(l)
+            if m and m.group(1) in rev:
+                lines.append("%s:%d:%s: %s: %s" % (rev[m.group(1)],
+                                                   max(1, int(m.group(2)) - line_offset),
+                                                   m.group(3), m.group(4), m.group(5)))
+            else:
+                lines.append(l)
+        return "\n".join(lines)
+
+    WITNESS_STATE = ["off"]
+    if args.witness:
+        if args.witness_fixture:
+            wf = Path(args.witness_fixture)
+        else:
+            wf = work / "witness.swift"
+            wf.write_text("let rigWitnessValue: Int = \"this is not an Int\"\n")
+        wp = None
+        try:
+            wp = subprocess.run([str(swiftc), "-frontend", "-typecheck", str(wf)] + common,
+                                capture_output=True, text=True, timeout=300, env=COMPILE_ENV)
+            wout = wp.stdout + wp.stderr
+        except subprocess.TimeoutExpired:
+            wout = ""
+        if wp is None or ": error: " not in wout:
+            print("perfile: INVALID RUN - the witness fixture compiled clean; this gate cannot go red",
+                  file=sys.stderr)
+            return 2
+        WITNESS_STATE[0] = "red"
+
+    def _norm(e):
+        parts = e.split(":", 3)
+        return parts[0].strip() + ": " + parts[3].replace("error: ", "", 1).strip()
+
+    BASE_SET = set()
+    if args.baseline:
+        BASE_SET = {l.strip() for l in Path(args.baseline).read_text().splitlines()
+                    if l.strip() and not l.strip().startswith("#")}
+    accepted_total = 0
+    seen_norms = set()
+
     stubidx = stub_member_index(args.stubs)
     ambig_cache = {}
     clean = red = objc_files = 0
@@ -239,24 +339,35 @@ def main():
     first = ""
     objc_sites = []
     for f in files:
+        f_orig = rev.get(f, f)
         others = [x for x in every if x != f]
         cmd = [str(swiftc), "-frontend", "-typecheck", "-primary-file", f] + others + common
         try:
-            p = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
-            out = p.stdout + p.stderr
+            p = subprocess.run(cmd, capture_output=True, text=True, timeout=300, env=COMPILE_ENV)
+            out = _map_back(p.stdout + p.stderr)
         except subprocess.TimeoutExpired:
             print("perfile: RED %s TIMEOUT" % f)
             red += 1
             continue
-        hard = [l for l in out.splitlines() if ": error: " in l and not l.startswith(f + ":")]
+        hard = [l for l in out.splitlines() if ": error: " in l and not l.startswith(f_orig + ":")]
         own = [l for l in out.splitlines()
-               if DIAG.match(l) and ": error: " in l and l.startswith(f + ":")]
+               if DIAG.match(l) and ": error: " in l and l.startswith(f_orig + ":")]
         objc = [l for l in own if OBJC.search(l)]
         real = [l for l in own if l not in objc]
+        if BASE_SET:
+            kept = []
+            for e in real:
+                n = _norm(e)
+                seen_norms.add(n)
+                if n in BASE_SET:
+                    accepted_total += 1
+                else:
+                    kept.append(e)
+            real = kept
         all_errors.extend(real)
         if objc:
             objc_files += 1
-            src = Path(f).read_text(errors="replace").splitlines()
+            src = Path(f_orig).read_text(errors="replace").splitlines()
             for e in objc:
                 m = DIAG.match(e)
                 line_no = int(m.group(2)) if m else 0
@@ -335,7 +446,7 @@ def main():
             if not first:
                 first = hard[0].split(": error: ", 1)[-1][:140]
             print("perfile: RED %s MODULE-LOAD errors=%d first=%s" % (
-                f, len(hard), hard[0].split(": error: ", 1)[-1][:120]))
+                f_orig, len(hard), hard[0].split(": error: ", 1)[-1][:120]))
             continue
         if real:
             red += 1
@@ -343,7 +454,7 @@ def main():
             if not first:
                 first = real[0].split(": error: ", 1)[-1][:140]
             print("perfile: RED %s errors=%d first=%s" % (
-                f, len(real), real[0].split(": error: ", 1)[-1][:120]))
+                f_orig, len(real), real[0].split(": error: ", 1)[-1][:120]))
             if args.names:
                 for e in real[:40]:
                     print("perfile:   " + e)
@@ -353,6 +464,10 @@ def main():
             pass
         else:
             clean += 1
+        if args.progress:
+            print("perfile: file %s %s errors=%d" % (
+                f_orig, "red" if (real or objc or (hard and p.returncode != 0)) else "clean",
+                len(real) if real else 0), flush=True)
 
     for f, line_no, sym in objc_sites[:40]:
         print("perfile: objc-site %s:%d symbol=%s" % (f, line_no, sym))
@@ -386,8 +501,10 @@ def main():
         for kind in ("product", "stub", "context"):
             if classes[kind]:
                 print("perfile:   %s: %s" % (kind, ", ".join(classes[kind])))
-    print("perfile: files=%d clean=%d red=%d objc-files=%d objc-sites=%d cascade=%d platform=%d platform-files=%d errors=%d first=%s" % (
-        len(files), clean, red, objc_files, len(objc_sites), cascade, platform, platform_files, total, first or "-"))
+    print("perfile: files=%d population=%d clean=%d red=%d objc-files=%d objc-sites=%d cascade=%d platform=%d platform-files=%d errors=%d accepted=%d owners[real=%d platform=%d objc=%d cascade=%d] first=%s" % (
+        len(files), len(every), clean, red, objc_files, len(objc_sites), cascade, platform, platform_files,
+        total, accepted_total, max(0, total - platform - cascade - len(objc_sites)), platform,
+        len(objc_sites), cascade, first or "-"))
     # Provenance, on every run: a count without the tree and the stub set it was measured against
     # reads as a contradiction the moment someone else measures a different tree (2026-12-22).
     def _tree_id():
@@ -413,9 +530,28 @@ def main():
                     h.update(("%s\x00%d\x00" % (f.relative_to(base), st.st_size)).encode())
         return "%d files, sha1 %s" % (len(list(base.rglob("*/*.swift"))) if base.is_dir() else 0, h.hexdigest()[:12])
 
-    print("perfile: provenance tree=%s stubs=%s (%s) stub-modules=%s modules=%s" % (
-        _tree_id(), args.stubs, _stub_id(), args.stub_modules or (str(work / "stubmod")),
-        args.modules or (str(work / "appmod"))))
+    _tool = "?"
+    try:
+        _p = subprocess.run([str(swiftc), "--version"], capture_output=True, text=True, timeout=30)
+        _tool = (_p.stdout or _p.stderr).splitlines()[0].strip()
+    except Exception:
+        pass
+    print("perfile: provenance tree=%s stubs=%s (%s) stub-modules=%s modules=%s cache=%s "
+          "toolchain=%r locale=%r tz=%r hashing=deterministic witness=%s" % (
+              _tree_id(), args.stubs, _stub_id(), args.stub_modules or (str(work / "stubmod")),
+              args.modules or (str(work / "appmod")), str(cache.resolve()), _tool,
+              os.environ.get("LC_ALL") or os.environ.get("LANG") or "unset",
+              os.environ.get("TZ") or "unset", WITNESS_STATE[0]))
+    if args.baseline:
+        base = sorted(BASE_SET)
+        used = sum(1 for b in base if b in seen_norms)
+        stale = [b for b in base if b not in seen_norms]
+        print("perfile: baseline entries=%d used=%d stale=%d" % (len(base), used, len(stale)))
+        for b in stale[:10]:
+            print("perfile: baseline STALE %s" % b)
+        if stale:
+            print("perfile: FAIL - the baseline has %d stale entries; it may only shrink" % len(stale))
+            return 1
     print("perfile: boundary: primary-file typecheck against stub surfaces on Linux, not a Mac build; "
           "objc sites are outside what this gate can check.")
     return 0 if red == 0 else 1

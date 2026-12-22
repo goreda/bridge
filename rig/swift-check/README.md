@@ -136,10 +136,7 @@ Pinned input: the stub set is a dated zip (gor-stubs-20261222c, zip sha256 0f8d2
 Version by that sha and the source hashes in its MANIFEST.md, never by .swiftmodule hashes - Swift
 embeds paths and timestamps, so two identical builds differ by hash while behaving identically.
 
-On 2026-12-22 this lane went red on a real source error - ScreenCaptureEngine.swift:560, a local used
-before its declaration, the defect that blocked three installs that day - and green on the same defect
-once fixed (tip c7370e041): bucket 3 went 1 -> 0 with the same stub set, the same flags and the same
-75 files. That is the sentence the lane is worth: it catches real source errors, and it caught that one.
+On 2026-12-22 this lane went red on a real source error that had blocked three installs that day, and green on the same tree once it was fixed: bucket 3 went 1 -> 0 with the same stub set, the same flags and the same 75 files. That is the sentence the lane is worth: it catches real source errors, and it caught that one.
 
 Bucket 3 is the only bucket that matters for the product. Bridging (CFString/CFDictionary, 65) and
 missing framework members (746) are Linux's own limits. The 43 "is a get-only property" diagnostics are
