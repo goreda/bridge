@@ -154,6 +154,7 @@ def main():
     stubmod = Path(args.stub_modules) if args.stub_modules else work / "stubmod"
     modout = Path(args.modules) if args.modules else work / "appmod"
     cache = work / "module-cache"
+    stubout = work / "stubout"
     submods = [d for d in sorted(modout.glob("*")) if d.is_dir()
                and list(d.glob("*.swiftmodule"))] if modout.is_dir() else []
     for d in (stubmod, modout, cache, *submods):
@@ -212,7 +213,7 @@ def main():
 
     common = ["-module-name", app.name, "-package-name", "gorav", "-swift-version", "5",
               "-suppress-warnings", "-module-cache-path", str(cache),
-              "-I", str(stubmod), "-I", str(modout)] + \
+              "-I", str(stubmod), "-I", str(modout), "-I", str(stubout)] + \
              [a for d in submods for a in ("-I", str(d))] + cflags
 
     if args.manifest:
