@@ -1,10 +1,13 @@
 source	shipped_file	lines	bytes	sha256	what
 gor 1fc31c611e, the rig release point this card is cut against (the desk reference scenario and the three arms travel in one separate bundle on the private channel, not in this packet)	files/fixture/rects.tsv	8	424	08f162a17f8614893fb9683d10d6c95c256f4ac6e17e7f8c6d002ae734cc805f	the seven synthetic rects rows, fractional values and two two-edge rows
 desk, the seven lines a correct scenario prints	files/fixture/expected.txt	7	257	d0cf04301de0722419bddfef248f7d6743704b8d2bc837103e891488f2ca2dd7	the expected answer over the rects
-desk, the three negative arms as line sets	files/fixture/expected-arm1.txt	7	257	8d6e11599ad95bb0022e6d792f40d2a51bf39941e065cbd0145c0505b1471053	arm1: the edge is named wrong
-desk, the three negative arms as line sets	files/fixture/expected-arm2.txt	7	266	365ecaa7687d3d53c18740a72e943e31778c337c7e7999f379f003ca94c3f0b7	arm2: a touching boundary counts as outside
-desk, the three negative arms as line sets	files/fixture/expected-arm3.txt	7	237	029331aca3d2c134ca61966c1d3ee047fe5451b02b94498060e7ebcce6b4f27b	arm3: only the first edge is named
-desk, the seven negative arms and the empty transcript as line sets	files/fixture/expected-arm5.txt	7	255	ab12b57949c2fb7c4c4461d42d9b195508df633163035bbcd6f1fb35966f85e1	arm5: names an edge the box does not leave
-desk, the seven negative arms and the empty transcript as line sets	files/fixture/expected-arm6.txt	7	256	cd8df3de7dd7690d6f32a31f74c5c43f92cf7fa12322543d8027acd4370aa510	arm6: edge tokens right, status changed
-desk, the seven negative arms and the empty transcript as line sets	files/fixture/expected-arm7.txt	8	284	45c61e062962584b6b0050c1e62e7ba92d00047490a8f6720d052d45484ef530	arm7: a row id repeated
-desk, the seven negative arms and the empty transcript as line sets	files/fixture/expected-empty.txt	1	48	e2e038bf851e68bd2268b3e1e688e2fb521edc9ef79e1112e4e73d1ade406f6e	a header-only transcript, red on every rule
+desk, the nine negative arms and the empty transcript as line sets	files/fixture/expected-arm1.txt	7	257	8d6e11599ad95bb0022e6d792f40d2a51bf39941e065cbd0145c0505b1471053	arm1: a whole amount off by one
+desk, the nine negative arms and the empty transcript as line sets	files/fixture/expected-arm2.txt	7	258	30ad76b50d6024cac66db0b47eb5cf43d7dc1b434140a355a853c2d42441eb38	arm2: a touching boundary called outside
+desk, the nine negative arms and the empty transcript as line sets	files/fixture/expected-arm3.txt	7	237	029331aca3d2c134ca61966c1d3ee047fe5451b02b94498060e7ebcce6b4f27b	arm3: only the first edge named
+desk, the nine negative arms and the empty transcript as line sets	files/fixture/expected-arm4.txt	7	250	c8e0951c945c79a4d6f07f9632a1f9795d5e884a4b6bebbb1d342bfc762d6af3	arm4: a fractional amount rounded
+desk, the nine negative arms and the empty transcript as line sets	files/fixture/expected-arm5.txt	7	255	ab12b57949c2fb7c4c4461d42d9b195508df633163035bbcd6f1fb35966f85e1	arm5: an edge the box does not leave
+desk, the nine negative arms and the empty transcript as line sets	files/fixture/expected-arm6.txt	7	256	cd8df3de7dd7690d6f32a31f74c5c43f92cf7fa12322543d8027acd4370aa510	arm6: tokens right, status changed
+desk, the nine negative arms and the empty transcript as line sets	files/fixture/expected-arm7.txt	8	284	45c61e062962584b6b0050c1e62e7ba92d00047490a8f6720d052d45484ef530	arm7: a row id repeated
+desk, the nine negative arms and the empty transcript as line sets	files/fixture/expected-arm8.txt	7	257	bd81ba816191836e7e4ddb8ac84201354f90c254fc2170ed424eb5b2a10789ac	arm8: only the whole part changed on a mixed row
+desk, the nine negative arms and the empty transcript as line sets	files/fixture/expected-arm9.txt	7	265	a27221410f92cc119176d971947f93f730bdb449fe5a3d95874f055732329d92	arm9: an extra token on a row that leaves nothing
+desk, the nine negative arms and the empty transcript as line sets	files/fixture/expected-empty.txt	1	48	e2e038bf851e68bd2268b3e1e688e2fb521edc9ef79e1112e4e73d1ade406f6e	a header-only transcript, red on every rule

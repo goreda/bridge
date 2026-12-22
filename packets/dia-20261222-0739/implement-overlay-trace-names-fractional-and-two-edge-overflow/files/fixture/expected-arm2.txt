@@ -2,6 +2,6 @@ OUTSIDE zoom-rail-fov6 top=270
 INSIDE zoom-rail-centred
 OUTSIDE pip-exit-right right=220.5
 OUTSIDE windowed-restore-bottom bottom=270.25
-OUTSIDE touch-right-exactly right=0
+OUTSIDE touch-right-exactly
 OUTSIDE two-edge-top-right top=40 right=80
 OUTSIDE two-edge-left-bottom left=12.5 bottom=120

@@ -4,7 +4,7 @@ unselectedStream(
 packetsUnselected+1
 packetsSelected+1
 cuesAppeared+
+stream
 track
+consumed
 SEQ
-registered
-selected

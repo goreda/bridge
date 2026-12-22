@@ -1,5 +1,6 @@
 source	shipped_file	lines	bytes	sha256	what
 gorav 3d3be705 Sources/GorAVSubtitles/EmbeddedCuePacket.swift, the base this card is cut against (the base bytes, the desk patch, the arms and the witness travel in one separate bundle on the private channel, not in this packet)	files/fixtures/correct.txt	12	1552	fbdc52b7e536d21e20897dc23f177bd3f613fa6eb61ee005fc47d89981e3ed22	the correct synthetic capture the acceptance measures
-desk, the three negative captures over the same protocol	files/fixtures/arm1.txt	12	1573	ae6d5943e4b54ae0a411dfd8a6d67811ceff7c1f2754e351df4f0d2b80ea52e8	arm1: one packet guard answers another guard's case
+desk, the three negative captures over the same protocol	files/fixtures/arm1.txt	12	1559	0eff5d1f9a92a3371fc40feaa67115fa12e92462a4543540b7c6653e22ebf74b	arm1: one packet guard answers another guard's case
 desk, the three negative captures over the same protocol	files/fixtures/arm2.txt	12	1556	c12a5422924d9a70d509d4680598584a3492acc551ff8fa10f3731cfd1136653	arm2: the shipped read answers cues for a refusal
 desk, the three negative captures over the same protocol	files/fixtures/arm3.txt	12	1547	31cc1c4c6d8be74255557c4db3d8dfa33cd234f98f3cc88a96347a4c5bc9b061	arm3: the payload guards test in a different order
+desk, the negative captures over the same protocol	files/fixtures/arm5.txt	12	1573	ae6d5943e4b54ae0a411dfd8a6d67811ceff7c1f2754e351df4f0d2b80ea52e8	arm5: a packet guard answers another guard's case

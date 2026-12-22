@@ -34,7 +34,7 @@ Pre-check, as each cut carries one: the rig's scenarios at release point `393251
 7. Give no answer on no evidence: a transcript that drops a row is red on every rule here, not green on the rules it did
    not have to check.
 
-Seven rules, seven negative arms: one arm per rule, and `files/arms.tsv` names the check each one must break.
+Seven rules and nine negative arms: every mutation a rule allows has an arm - the whole-number amount and the fractional amount are measured per edge, so a mixed row is covered on both - and `files/arms.tsv` names the check each one must break.
 
 ## What it must not break
 
@@ -46,11 +46,11 @@ new branch.
 `files/fixture/rects.tsv` holds seven synthetic rows - id, the box rect, the screen rect - with fractional values in
 three of them and two rows that leave two edges at once. The rows carry no provenance label and no path: every row is
 constructed from rect arithmetic, and no row carries a provenance label. `files/fixture/expected.txt` is the seven
-lines a correct scenario prints over those rows, and `expected-arm1.txt` .. `expected-arm7.txt` are the seven negative arms as
-line sets: arm1 puts an integer amount off by one, arm2 counts a touching boundary as outside, arm3 names only the first
+lines a correct scenario prints over those rows, and `expected-arm1.txt` .. `expected-arm9.txt` are the nine negative arms as
+line sets: arm1 puts a whole-number amount off by one, arm2 calls a touching boundary outside, arm3 names only the first
 edge, arm4 rounds a fractional amount to a whole number, arm5 names an edge the box does not leave, arm6 leaves the edge
-tokens right and changes the status, arm7 repeats a row's id. `expected-empty.txt` is a header-only transcript: it is red on
-every rule. `files/check.py` recomputes the overflow from the rects and reads a line set against it; `files/arms.tsv` says
+tokens right and changes the status, arm7 repeats a row's id, arm8 changes only the whole part on a mixed row, and arm9 adds
+an edge token to a row that leaves nothing. `expected-empty.txt` is a header-only transcript: it is red on every rule. `files/check.py` recomputes the overflow from the rects and reads a line set against it; `files/arms.tsv` says
 which check each arm line set must break and no other.
 
 ## What the lab owes
