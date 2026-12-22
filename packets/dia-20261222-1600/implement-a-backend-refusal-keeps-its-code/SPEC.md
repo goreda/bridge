@@ -1,8 +1,14 @@
 # implement-a-backend-refusal-keeps-its-code
 
-Kind: change. The product source this card is about travels **inside this packet** (`files/Sources/`), by the owner's
-2026-12-22 bridge decision: the bridge may carry product source, and this card's lab holds a standing product-development
-grant. Nothing about the change is hidden from the lab that has to build it.
+Kind: change. The product source this card is about travels **inside this packet** (`files/Sources/`). The authority it rests on
+is the recipient grant: in2's 6 December product-development grant is explicit and standing, and it does not depend on where the
+source sits.
+
+Public placement of product source on the bridge is **under the owner's review and no approval for it is recorded**: the
+17:58 remark was a question he was asking, which he said himself at 18:03 ("soru sordum"), and a block recording it as
+settled is that block's reading, not his words. The re-cut plan until that is settled: the public side carries a manifest of
+the private payload rather than the files, and the source travels in the private payload. This record states the plan; it
+will state it as the current state once the re-cut is verified.
 
 Base: gorav 4b651d8d8ff6ae24b576a7ca4522f1fafb867bce
 

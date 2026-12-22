@@ -1,9 +1,13 @@
 # implement-a-fontsize-refusal-names-its-cause
 
-Kind: change. The product source this card is about travels **inside this packet** (`files/Sources/`), by the owner's
-2026-12-22 bridge decision: the bridge may carry product source. This card is **held for a grant**: 1ns has no
-product-source permission on record, so the packet is cut and complete and ships the moment that grant exists. Nothing
-about the change is hidden from the lab that builds it.
+Kind: change. The product source this card is about travels **inside this packet** (`files/Sources/`). No recipient grant is
+recorded for 1ns, so the card is held for that reason and not for the placement question.
+
+Public placement of product source on the bridge is **under the owner's review and no approval for it is recorded**: the
+17:58 remark was a question he was asking, which he said himself at 18:03 ("soru sordum"), and a block recording it as
+settled is that block's reading, not his words. The re-cut plan until that is settled: the public side carries a manifest of
+the private payload rather than the files, and the source travels in the private payload. This record states the plan; it
+will state it as the current state once the re-cut is verified.
 
 Base: gorav 4b651d8d8ff6ae24b576a7ca4522f1fafb867bce
 

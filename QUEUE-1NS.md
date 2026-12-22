@@ -2730,7 +2730,7 @@ file it changes (`Sources/GorAVSubtitles/ASSParser.swift`, gorav 4b651d8d) trave
 Integrator: the gorav architect; target tree goreda/gorav main. A return enters that queue the day it comes back and the
 DISPATCH row gains the landing sha when the change is in the tree.
 
-**Held - pending the block, not pending a permission.** The card is complete and it does not wait on anything the owner still
+**Held, and the reason is a recipient grant, not the placement question.** The card is complete and it does not wait on anything the owner still
 has to grant. At 17:59 he gave the instruction that the next block carries the product-source policy to the labs, and 1ns's
 access follows that block. This card waits for that instruction to be carried out in the order he gave it; when the block
 lands the card goes without another word from anyone. This line does not read "ready for 1ns".
