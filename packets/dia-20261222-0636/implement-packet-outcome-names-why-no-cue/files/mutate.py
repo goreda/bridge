@@ -53,7 +53,7 @@ def main(argv):
         return get(k, 'registered') == 'yes' and get(k, 'selected') == 'no'
 
     def resequence():
-        # read the calls back off the lines, not off the parse taken before the edit: a total computed from the
+        # read the calls back off the calls, not off the parse taken before the edit: a total computed from the
         # capture as it was would leave the sum check red beside the arm's own check, and the arm would measure two.
         total = 0
         for line in lines:
