@@ -301,3 +301,23 @@ public enum CGEventType: UInt32 {
     case otherMouseDragged = 27
 }
 public typealias CGMouseButton = UInt32
+
+// CFMachPort is a CoreFoundation type; CoreGraphics re-exports CoreFoundation, so it is declared
+// here. Apple: CFMachPort.h.
+public class CFMachPort: NSObject {}
+public func CFMachPortCreateRunLoopSource(_ allocator: CFAllocator?, _ port: CFMachPort,
+                                          _ order: CFIndex) -> CFRunLoopSource? { nil }
+
+// Apple: CGEvent.tapEnable(tap:enable:) / tapDisable(tap:) are class methods on CGEvent.
+public enum CGEventTapLocation: UInt32 {
+    case cghidEventTap = 0
+    case cgSessionEventTap = 1
+    case cgAnnotatedSessionEventTap = 2
+}
+
+public extension CGEvent {
+    // Apple: CGEventTapEnable(CGEventTapRef tap, bool enable) - the tap is a CFMachPort, not a
+    // CGEventTapLocation (that one is only the argument of tapCreate).
+    class func tapEnable(tap: CFMachPort, enable: Bool) {}
+    class func tapDisable(tap: CFMachPort) {}
+}

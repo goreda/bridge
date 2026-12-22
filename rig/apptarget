@@ -279,6 +279,13 @@ def main():
                             built.append(first)
                             if first in todo:
                                 todo.remove(first)
+                            # Now the first module exists for real, so the second one can build against it:
+                            # drop the empty stub and put it back in the queue.
+                            stub_path = modout / (second + ".swiftmodule")
+                            if stub_path.exists():
+                                stub_path.unlink()
+                            if second not in todo:
+                                todo.append(second)
                         progress = True
                         continue
             if need and not (need & set(built)):
@@ -359,13 +366,18 @@ def main():
         line = "apptarget: tree=%s sha=%s app=%s " % (tree, sha, app_dir.name)
         if not errs:
             line += "verdict=compiled "
+        elif not product and not plat:
+            # The gate decision (owner, 2026-12-22): green means no product error and no platform
+            # error. A stub-surface hole and an Objective-C selector site are reported on the same
+            # line but do not redden the gate.
+            line += "verdict=green "
         else:
-            first = product[0] if product else errs[0]
+            first = (product or plat or errs)[0]
             m = DIAG.match(first)
             line += "verdict=error %s:%s:%s: %s " % (
                 Path(m.group(1)).name if m else first, m.group(2) if m else "",
                 m.group(3) if m else "", m.group(4) if m else "")
-        line += "files=%d/%d modules=%d/%d ffmpeg=%s" % (measured, len(app_files), len(built), len(mods),
+        line += "files=%d/%d modules=%d/%d ffmpeg=%s" % (measured, len(app_files), len([m for m in built if m not in stubbed]), len(mods),
                                                          "yes" if ffinc else "no")
         if stubbed:
             line += " stubbed=%s" % ",".join(sorted(stubbed))
