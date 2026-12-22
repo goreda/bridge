@@ -4,6 +4,10 @@ In force from 2026-12-21 02:45 (main's five points after the 02:29 cards came ba
 this template is `tools/check-card-shape.py`, run by `docs/bridge/precut.sh`; rules 160-164 in `DESK-RULES.md` carry the
 reasons.
 
+Every count a card, a receipt or a dispatch line prints names its counter - `7 capture assertions on the green path, 6
+wrapper measurements`, never `7 checks` on its own. A number without its counter is the defect class that cost three rounds
+on one card (2026-12-22): two counters counted two different things and only one of them was written down.
+
 ## 1. The name says what the card wants
 
 | prefix | the card wants | its demand line |

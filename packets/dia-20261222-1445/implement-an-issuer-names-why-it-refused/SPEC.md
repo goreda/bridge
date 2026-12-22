@@ -27,7 +27,7 @@ The run prints one `CHECK name=<name> result=PASS` line per check and ends with 
 
 ## What the capture carries
 
-A capture is `EVIDENCE n=7`, one `CLAIM public-api=unchanged` line, and one `CHECK name=<name> result=PASS` line per check.
+A capture is `EVIDENCE n=7`, one `CLAIM existing-api=unchanged additions=issueOutcome,IssueRefusal` line, and one `CHECK name=<name> result=PASS` line per check.
 A line carries each field once; a field carried twice is a malformed line whatever its two values are. The check names are
 the lab's own: this card does not name them, because naming them would name the tree's internals on a public path. The count
 is the contract.
