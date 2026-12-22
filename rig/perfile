@@ -43,6 +43,7 @@ def main():
     ap.add_argument("--start", type=int, default=0)
     ap.add_argument("--count", type=int, default=0, help="0 means every file from --start")
     ap.add_argument("--names", action="store_true")
+    ap.add_argument("--only", default="", help="a path substring: check only the files whose path contains it")
     args = ap.parse_args()
 
     swiftc = Path(args.swift_home) / "usr" / "bin" / "swiftc"
@@ -57,6 +58,8 @@ def main():
     app = Path(args.app).resolve()
     every = sorted(str(f) for f in app.rglob("*.swift"))
     files = every[args.start:args.start + args.count] if args.count else every[args.start:]
+    if args.only:
+        files = [f for f in files if args.only in f]
 
     # C modules ride in as -Xcc module maps. The map names its header by absolute path, so the include
     # dir comes from the map: a C target in a sibling tree (GorAVCAtomics lives in gorav) stays usable.
