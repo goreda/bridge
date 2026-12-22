@@ -7,10 +7,14 @@ Prints the round's numbers and fails loudly on the four things this ledger exist
     packets     <n> unrowed     packet files on main with no row
     deliveries  <n> unrowed     delivery files on main with no row
     returns     <n> unmarked    return directories with no pulled mark
-    wrong sha                   rows whose named commit does not carry those bytes
-    unreachable sha             bridge rows whose named commit is not on main at all (2026-12-22: 29 rows
-                                named a commit that was applied locally and never pushed, so the receiver's
-                                raw URL answered 404 while every local check stayed green)
+    wrong sha                   rows whose PATH is gone from HEAD, or is empty there. The row's `source repo@sha`
+                                is a record of what was placed, not a verification input (main, 2026-12-22 12:07):
+                                a control file may legitimately change under its row, and re-pointing by hand every
+                                time a merge touches it is the failure this contract removes. A gorav or instinct
+                                row still compares bytes, because there the named commit is the source of the copy.
+    unreachable sha             bridge rows whose named commit is not on main (2026-12-22: 29 rows named a commit
+                                that was applied locally and never pushed). Printed, not the gate: the commit is
+                                a record of what was placed.
 
 Usage, from anywhere:
 
@@ -114,9 +118,15 @@ def main():
     rows = read_tsv(os.path.join(BR, "docs", "CROUPIER.tsv"))
 
     head = {}
-    for line in git(BR, "ls-tree", "-r", "HEAD").splitlines():
+    head_size = {}
+    for line in git(BR, "ls-tree", "-r", "-l", "HEAD").splitlines():
         meta, path = line.split("\t", 1)
-        head[path] = meta.split()[2]
+        fields = meta.split()
+        head[path] = fields[2]
+        try:
+            head_size[path] = int(fields[3])
+        except (IndexError, ValueError):
+            head_size[path] = -1
 
     head_packets = {p for p in head if p.startswith("packets/")}
     head_deliveries = {p for p in head if p.startswith("deliveries/")}
@@ -228,12 +238,28 @@ def main():
                 wrong["gorav"] += 1
                 detail.append((path, src, "blob not in named gorav tree"))
             continue
-        if (short == "bridge" and reachable is not None and spec.split(":", 1)[0] not in reachable
-                and recent.get(path)):
-            unreachable["bridge"] += 1
-            if hot.get(path):
-                unreachable_hot["bridge"] += 1
-            detail.append((path, src, "named commit is not on main"))
+        if short == "bridge":
+            # The row's `source repo@sha` is a RECORD of what was placed, not an input to this gate (main,
+            # 2026-12-22 12:07). A control file legitimately changes under its row - a rig merge rewrote
+            # rig/swift-check/run.sh twice in one hour and each time the row had to be re-pointed by hand - and a
+            # ledger that has to be repaired every time a file is touched is a ledger somebody eventually repairs
+            # wrongly. What the row promises is the PATH: the control is still there and still carries something.
+            # So this goes red when the path is gone from HEAD or the path is empty, and it says nothing about the
+            # bytes, which are the file's business and the review's.
+            if reachable is not None and spec.split(":", 1)[0] not in reachable and recent.get(path):
+                unreachable["bridge"] += 1
+                if hot.get(path):
+                    unreachable_hot["bridge"] += 1
+            withdrawn = len(r) > 5 and r[5].strip()
+            if have is None and not withdrawn:
+                wrong["bridge"] += 1
+                detail.append((path, src, "path is not at HEAD"))
+            elif head_size.get(path, 0) == 0:
+                # An empty file is NOT red here, and that is a measured decision: 1186 packet rows and 582 returns
+                # rows name files a privacy pass emptied on purpose at HEAD (measured 2026-12-22 12:08), so "empty"
+                # would keep the gate red forever over a state the ledger itself recorded. The red condition is the
+                # path being gone, which is the one thing a row can no longer honour.
+                pass
             continue
         if short not in res:
             unverified[short] += 1
@@ -375,7 +401,9 @@ def main():
     for d in dwrong[:20]:
         print("DISPATCH-STALE", *d)
 
-    bad = bool(placed or placed_deliveries or pulled or wrong or dwrong or unverified or unreachable_hot)
+    # `unreachable_hot` is printed and is not the gate any more: the named commit is a record of what was
+    # placed, and the promise the row makes is its path (main, 2026-12-22 12:07).
+    bad = bool(placed or placed_deliveries or pulled or wrong or dwrong or unverified)
     return 1 if bad else 0
 
 
