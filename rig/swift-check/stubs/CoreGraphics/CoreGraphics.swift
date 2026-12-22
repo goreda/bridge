@@ -321,3 +321,9 @@ public extension CGEvent {
     class func tapEnable(tap: CFMachPort, enable: Bool) {}
     class func tapDisable(tap: CFMachPort) {}
 }
+
+// Apple CoreGraphics: CGMutablePath.addPath(_:) and addPath(_:transform:).
+extension CGMutablePath {
+    public func addPath(_ path: CGPath) {}
+    public func addPath(_ path: CGPath, transform: CGAffineTransform) {}
+}

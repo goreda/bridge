@@ -26,6 +26,45 @@ import sys
 from pathlib import Path
 
 DIAG = re.compile(r"^(.*?):(\d+):(\d+): (error|warning): (.*)$")
+
+OBJC_OVERRIDE = re.compile(r"(?:instance method|method|property) '([^']+)' (?:declared in '([^']+)' cannot be overridden from extension|is declared in extension of '([^']+)' and cannot be overridden)")
+NO_SUPER_METHOD = re.compile(r"method '([^']+)' does not override any method from its superclass")
+NO_SUPER_PROP = re.compile(r"property '([^']+)' does not override any property from its superclass")
+
+
+def stub_member_index(stubs_dir):
+    """(type, member) -> stub file name, for every member our stubs declare."""
+    idx = {}
+    cur = None
+    for f in sorted(Path(stubs_dir).rglob("*.swift")):
+        for ln in f.read_text(errors="replace").splitlines():
+            m = re.match(r"\s*(?:@\w+ )*(?:open |public |internal )?(?:final )?(?:class|struct|extension) (\w+)", ln)
+            if m:
+                cur = m.group(1)
+                continue
+            m2 = re.match(r"\s*(?:@\w+ )*(?:open |public |private |internal )?(?:override )?(?:class )?(?:func|var|let) (\w+)", ln)
+            if m2 and cur:
+                idx.setdefault((cur, m2.group(1)), f.name)
+    return idx
+
+
+def platform_override(err, idx):
+    """The stub member that makes this diagnostic a Linux limit, or None."""
+    m = OBJC_OVERRIDE.search(err)
+    if m:
+        member, typ = m.group(1).split("(")[0], (m.group(2) or m.group(3))
+        if (typ, member) in idx:
+            return "%s.%s stub=%s" % (typ, member, idx[(typ, member)])
+        return None
+    for pat in (NO_SUPER_METHOD, NO_SUPER_PROP):
+        m = pat.search(err)
+        if m:
+            member = m.group(1).split("(")[0]
+            hits = [k for k in idx if k[1] == member]
+            if len(hits) == 1:
+                return "%s.%s stub=%s" % (hits[0][0], member, idx[hits[0]])
+    return None
+
 CASCADE = re.compile(r"cannot infer contextual base|cannot infer type of closure parameter|requires a contextual type|cannot infer type of expression")
 OBJC = re.compile(r"#selector'? can only be used with the Objective-C runtime"
                   r"|Objective-C interoperability is disabled"
@@ -113,8 +152,11 @@ def main():
               "-suppress-warnings", "-module-cache-path", str(cache),
               "-I", str(stubmod), "-I", str(modout)] + cflags
 
+    stubidx = stub_member_index(args.stubs)
     clean = red = objc_files = 0
     cascade = 0
+    platform = 0
+    platform_files = 0
     all_errors = []
     total = 0
     first = ""
@@ -153,6 +195,26 @@ def main():
             if casc:
                 real = [e for e in real if e not in casc]
                 cascade += len(casc)
+        # A platform limit (owner decision 2026-12-22): a framework member our stub declares, that
+        # Linux cannot mark @objc, so an extension may not override it here although a Mac build can.
+        # Counted only when the stub really declares that member; the member and its stub file are
+        # printed, and the count stays visible in the summary.
+        if real:
+            plat = []
+            keep = []
+            for e in real:
+                why = platform_override(e, stubidx)
+                if why:
+                    plat.append((e, why))
+                else:
+                    keep.append(e)
+            if plat:
+                for e, why in plat:
+                    m = DIAG.match(e)
+                    print("perfile: platform %s:%s:%s member=%s" % (f, m.group(2) if m else "", m.group(3) if m else "", why))
+                platform += len(plat)
+                platform_files += 1
+                real = keep
         if not real and not objc and hard and p.returncode != 0:
             # The frontend failed before it could say anything about this file (a module that will not
             # load, a module map redefinition). Counting that as clean would be a false green.
@@ -173,7 +235,11 @@ def main():
             if args.names:
                 for e in real[:5]:
                     print("perfile:   " + e)
-        elif not objc:
+        elif objc:
+            pass
+        elif platform_files and plat and not real:
+            pass
+        else:
             clean += 1
 
     for f, line_no, sym in objc_sites[:40]:
@@ -208,8 +274,8 @@ def main():
         for kind in ("product", "stub", "context"):
             if classes[kind]:
                 print("perfile:   %s: %s" % (kind, ", ".join(classes[kind])))
-    print("perfile: files=%d clean=%d red=%d objc-files=%d objc-sites=%d cascade=%d errors=%d first=%s" % (
-        len(files), clean, red, objc_files, len(objc_sites), cascade, total, first or "-"))
+    print("perfile: files=%d clean=%d red=%d objc-files=%d objc-sites=%d cascade=%d platform=%d platform-files=%d errors=%d first=%s" % (
+        len(files), clean, red, objc_files, len(objc_sites), cascade, platform, platform_files, total, first or "-"))
     print("perfile: boundary: primary-file typecheck against stub surfaces on Linux, not a Mac build; "
           "objc sites are outside what this gate can check.")
     return 0 if red == 0 else 1

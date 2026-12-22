@@ -104,3 +104,8 @@ open class CIBlendWithMask: CIFilter {
     open var inputBackgroundImage: CIImage?
     open var inputMaskImage: CIImage?
 }
+
+// Apple CoreImage: CIContextOption.cacheIntermediates.
+extension CIContextOption {
+    public static let cacheIntermediates = CIContextOption(rawValue: "CIContextCacheIntermediates")
+}

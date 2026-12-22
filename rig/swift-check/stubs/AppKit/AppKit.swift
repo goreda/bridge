@@ -1215,3 +1215,43 @@ extension NSApplication {
 extension NSMenu {
     open func index(of item: NSMenuItem) -> Int { -1 }
 }
+
+// Apple AppKit: NSWindow.convertToScreen(_ rect: NSRect) -> NSRect, NSColor.systemRed.
+extension NSWindow {
+    open func convertToScreen(_ rect: NSRect) -> NSRect { rect }
+}
+extension NSColor {
+    open class var systemRed: NSColor { NSColor(white: 1, alpha: 1) }
+}
+
+// Apple AppKit: NSDragOperation is an OptionSet (copy = 1, link = 2, generic = 4, private = 8,
+// move = 16, delete = 32), and the NSDraggingDestination requirements NSView implements are declared
+// on NSView here (a subclass overrides them the way it does on macOS).
+public struct NSDragOperation: OptionSet {
+    public let rawValue: UInt
+    public init(rawValue: UInt) { self.rawValue = rawValue }
+    public static let none: NSDragOperation = []
+    public static let copy = NSDragOperation(rawValue: 1)
+    public static let link = NSDragOperation(rawValue: 2)
+    public static let generic = NSDragOperation(rawValue: 4)
+    public static let `private` = NSDragOperation(rawValue: 8)
+    public static let move = NSDragOperation(rawValue: 16)
+    public static let delete = NSDragOperation(rawValue: 32)
+    public static let every = NSDragOperation(rawValue: UInt.max)
+}
+
+extension NSView {
+    open func draggingEntered(_ sender: NSDraggingInfo) -> NSDragOperation { [] }
+    open func draggingUpdated(_ sender: NSDraggingInfo) -> NSDragOperation { [] }
+    open func draggingExited(_ sender: NSDraggingInfo?) {}
+    open func prepareForDragOperation(_ sender: NSDraggingInfo) -> Bool { false }
+    open func performDragOperation(_ sender: NSDraggingInfo) -> Bool { false }
+    open func concludeDragOperation(_ sender: NSDraggingInfo?) {}
+    open func draggingEnded(_ sender: NSDraggingInfo) {}
+    open func wantsPeriodicDraggingUpdates() -> Bool { true }
+}
+
+// Apple AppKit: NSWindow.frameRect(forContentRect:styleMask:) is a class method.
+extension NSWindow {
+    open class func frameRect(forContentRect contentRect: NSRect, styleMask style: StyleMask) -> NSRect { contentRect }
+}
