@@ -65,6 +65,32 @@ def platform_override(err, idx):
                 return "%s.%s stub=%s" % (hits[0][0], member, idx[hits[0]])
     return None
 
+
+AMBIGUOUS = re.compile(r"ambiguous use of '([^']+)'|'([^']+)' is ambiguous for type lookup")
+
+
+def ambiguous_modules(name, swiftc, common, cache):
+    """Which modules declare this name: evidence that a collision is between two C modules."""
+    if name in cache:
+        return cache[name]
+    found = []
+    for module in ("Glibc", "CoreFoundation"):
+        declared = False
+        for form in ("let _probe_value = %s" % name, "let _probe_type: %s? = nil" % name):
+            src = "import %s\n%s\n" % (module, form)
+            path = "/tmp/rig-ambig-%s-%s.swift" % (module, name)
+            Path(path).write_text(src)
+            probe = subprocess.run([str(swiftc), "-typecheck", "-swift-version", "5"] + common + [path],
+                                   capture_output=True, text=True)
+            rc = probe.returncode
+            if rc == 0:
+                declared = True
+                break
+        if declared:
+            found.append(module)
+    cache[name] = found
+    return found
+
 CASCADE = re.compile(r"cannot infer contextual base|cannot infer type of closure parameter|requires a contextual type|cannot infer type of expression")
 OBJC = re.compile(r"#selector'? can only be used with the Objective-C runtime"
                   r"|Objective-C interoperability is disabled"
@@ -153,6 +179,7 @@ def main():
               "-I", str(stubmod), "-I", str(modout)] + cflags
 
     stubidx = stub_member_index(args.stubs)
+    ambig_cache = {}
     clean = red = objc_files = 0
     cascade = 0
     platform = 0
@@ -199,6 +226,23 @@ def main():
         # Linux cannot mark @objc, so an extension may not override it here although a Mac build can.
         # Counted only when the stub really declares that member; the member and its stub file are
         # printed, and the count stays visible in the summary.
+        if real:
+            amb = []
+            keep2 = []
+            for e in real:
+                m = AMBIGUOUS.search(e)
+                if m:
+                    name = m.group(1) or m.group(2)
+                    mods = ambiguous_modules(name, swiftc, common, ambig_cache)
+                    if len(mods) > 1:
+                        d = DIAG.match(e)
+                        print("perfile: platform %s:%s:%s member=%s stub=%s (iki Clang modulu)" % (
+                            f, d.group(2) if d else "", d.group(3) if d else "", name, "+".join(mods)))
+                        amb.append(e)
+                        platform += 1
+                        continue
+                keep2.append(e)
+            real = keep2
         if real:
             plat = []
             keep = []
