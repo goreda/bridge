@@ -1,6 +1,6 @@
-arm1	verdict-names-one-side	CLAIM verdict=measured-path-wrong -> verdict=both
-arm2	the-expected-value-was-not-moved	CLAIM expected=0.65 -> expected=0.8375
-arm3	the-measured-value-keeps-its-digits	CLAIM measured=0.8374999999999999 -> measured=0.8375
-arm4	the-run-is-named	CLAIM run=51086608225 -> run=unknown
-arm5	the-family-count-is-carried	CLAIM basis=the-arith -> basis=
+arm1	verdict-names-one-side	CLAIM verdict=expected-value-wrong -> verdict=both
+arm2	the-expected-value-is-carried	CLAIM expected=1.5 -> the field is dropped
+arm3	the-tolerance-is-carried	CLAIM tolerance=1e-6 -> the field is dropped
+arm4	the-measured-value-is-carried	CLAIM measured=2.25 -> the field is dropped
+arm5	the-run-is-named	CLAIM run=demo-000 -> run=
 arm6	a-case-that-fails-today-is-named	CLAIM case=fails-today -> case=already-passes

@@ -17,6 +17,7 @@ What it fails on:
 """
 import hashlib
 import os
+import pathlib
 import re
 import subprocess
 import sys
@@ -115,6 +116,31 @@ def check_packet(pdir):
             fail(name, "163 Base says %s unreproducible, and no pins row carries a slice digest to stand on" % product)
     elif not base:
         fail(name, "163 no `Base: <product> <sha>` line naming the tree this card was cut from, and no `Base: <product> unreproducible (<reason>)` line either")
+
+    # A card that declares its coordinates private must not publish them. On 2026-12-23 a card said in its SPEC
+    # that its coordinates "travel to the lab through the private channel" and still carried the source path, the
+    # line, the two measured values and the run id in SPEC, TASK and its own fixture - and this gate passed it,
+    # because shape was all it measured. A card is not neutral because its sections are in the right order.
+    # "private channel" alone is not the marker: a public card legitimately sends its base FILE privately while its
+    # coordinates stay public. The marker is the coordinates themselves being private.
+    if any(mark in "\n".join(lines).lower() for mark in ("held privately", "private assignment", "travel in the private")):
+        blob = ""
+        for f in sorted(pathlib.Path(pdir).rglob("*")):
+            if f.is_file() and f.name != "MANIFEST.tsv":
+                blob += f.read_text(encoding="utf-8", errors="replace") + "\n"
+        found = []
+        if re.search(r"\b[0-9a-f]{40}\b", blob):
+            found.append("a 40-hex commit sha")
+        if re.search(r"\b[0-9a-f]{64}\b", blob):
+            found.append("a 64-hex digest")
+        # the packet's own files are named by the card on purpose (files/check.py and so on); a source path is
+        # one outside the packet.
+        if re.search(r"\b(?!files/)[\w-]+/[\w./-]*\.(swift|py|js|mjs|ts|rs|cpp|c|h|m)\b", blob):
+            found.append("a source path")
+        if re.search(r"\b(?!files/)[\w-]+/[\w./-]*\.(swift|py|js|mjs|ts|rs):\d+\b", blob):
+            found.append("a file:line reference")
+        if found:
+            fail(name, "a card whose coordinates are private carries %s in its public files" % ", ".join(sorted(set(found))))
     else:
         product, got = re.split(r"\s+", base[0].split(":", 1)[1].strip())
         got = got.strip("`")

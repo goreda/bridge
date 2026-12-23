@@ -1,2 +1,0 @@
-source	shipped_file	lines	bytes	sha256	what
-instinct 005aea57fc40b1b7371ae6e4c7e2dc8639300c60	-	886	57630	f8cfccf652ea3c1180ec82db58ee00067ffdfde745f0b99f2889f5f09502494a	the base this card is read against: archive/gor/Tests/gorTests/CameraWireframeChecks.swift at 005aea57fc, 886 lines, 57,630 bytes, file sha256 f8cfccf6; the assertion at :570 expects 0.65 at accuracy 1e-9 and fails measuring 0.8374999999999999, and the seven other red runs in the family are at :605. The bytes travel to the lab in its own clone (rule 196)

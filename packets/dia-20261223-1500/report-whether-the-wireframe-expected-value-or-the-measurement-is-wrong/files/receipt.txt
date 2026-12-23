@@ -1,1 +1,1 @@
-desk run: bash run.sh -> RECEIPT report-whether-the-wireframe-expected-value-or-the-measurement-is-wrong wrapper_checks=7 capture_expected=6 fail=0 mode=synthetic
+desk run: pending - written from run.sh's own line
