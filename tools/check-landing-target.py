@@ -6,7 +6,13 @@ the tree" with nothing to grep for, and the answer comes back "belirsiz", which 
 So the intake refuses the packet instead of the reader guessing later.
 
 A target is three things in the packet text: a repo name (gorav, gor, middots, in2tinct, bridge), a file
-path with an extension, and a symbol (a backticked identifier). A card in the private-card format has no public card text,
+path with an extension, and a symbol (a backticked identifier). A landing target has three states and only the third is a fault: visible (the row names its own path and symbol),
+private-declared (the row names a desk:card reference, so the requirement is met and following the reference is the
+desk's verification rather than this checker's), and absent (no target at all, which is the violation). The
+private-declared count prints on every run with the references named, because a number that only appears when it is
+zero is a number nobody reads.
+
+A card in the private-card format has no public card text,
 so its DISPATCH row carries the declaration instead: `Landing target: private assignment <file>`, resolved by existence and
 identity in the desk's private directory - the file is there and it names the same card. A bridge target is resolved rather than
 matched: the path must be in the bridge tree and the symbol must be in that file, so a bridge card with an
@@ -314,6 +320,9 @@ def main():
     dropped_by_exceptions = []
     shape2_unchecked = []
     shape2_missing = []
+    # A private-declared row is the third state: the requirement is met and the verification cannot happen here. It is
+    # counted and named on every run so the number never goes invisible; only an absent target is a violation.
+    shape2_declared = []
     in_scope = scoped_lines(a.dispatch)
     # A scope nobody can resolve is not an empty scope. Printing the commit and the row count is what makes that visible; a green
     # with a zero in it is an empty result standing in for a pass, which is the fault this whole night has been about.
@@ -336,6 +345,7 @@ def main():
             # A shape-2 target is a record, not a sentence: resolve the reference the row names.
             ref = PRIVATE_REF.search(row_text)
             if PRIVATE_LANDING.search(row_text) and ref:
+                shape2_declared.append((card, 'desk:card/' + ref.group(1)))
                 verdict = card_record_check(ref.group(1), repo)
                 if verdict is None:
                     shape2_unchecked.append(card)
@@ -380,6 +390,10 @@ def main():
     # could not be determined rather than a plausible word.
     where = card_record_dir()
     # A state, not a path: the directory can be inside the private tree, and a diagnostic is not the place for it.
+    # Three states, and only the third is a fault: visible (the row names its own target), private-declared (the row names a
+    # reference, the requirement is met, and following it is not this checker's to do), absent (no target at all).
+    print("landing_target_private_declared=%d%s" % (len(shape2_declared),
+          (" refs=" + " ".join(ref for _, ref in shape2_declared)) if shape2_declared else ""))
     print(f"landing_target_desk_card_records={'visible' if where else 'NOT_VISIBLE'}"
           + f" unchecked={len(shape2_unchecked)}" + (f" {' '.join(shape2_unchecked)}" if shape2_unchecked else ""))
     if bad:
