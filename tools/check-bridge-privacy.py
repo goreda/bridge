@@ -79,6 +79,61 @@ MESSAGE_ID = re.compile(r'\b' + MSG_PREFIX + r'-[0-9A-Z]{20,}\b'
                         r'|\bwamid[-.][A-Za-z0-9+/=_-]{4,}(?:…|\.\.\.)'
                         r'|\bagent-01[0-9A-Z]{20,}\b')
 
+# A restricted return, rule 198: the public row says that something is withheld. The moment the same row also
+# names a value - a base, a digest, a measurement, a description of what the return contained, a route, a locator,
+# or where the filing sits - the class is present whatever the value is. That is why this half needs no list of
+# values and can run tree-wide on every push: structure does not leak.
+RESTRICT_MARK = re.compile(r'(?i)\b(?:restricted (?:to|return)|held privately|no publication approval)')
+SHA256_LIKE = re.compile(r'\b[0-9a-f]{64}\b')
+SHA40_LIKE = re.compile(r'\b[0-9a-f]{40}\b')
+SHA_SHORT_LIKE = re.compile(r'\b[0-9a-f]{8,12}\b')
+COUNT_PAIR = re.compile(r'\b\d{1,3}/\d{1,3}\b')
+# What a restricted row may not describe: the kinds of file the return carried. The classes a correction names
+# ("the base, the measurements, the mechanism, the route") are permitted by rule 198 part 3 and are not here.
+CONTENT_WORDS = re.compile(r'(?i)(?:a patch applicable|\ba patch and\b|test output|the swift file|'
+                           r'the returned file|the isolated swift)')
+# A locator is legal where rule 184 wrote it. What rule 198 part 1 forbids is a locator into a private ledger.
+LOCATOR_FORM = re.compile(r'\breturn-evidence=\S*(?:restricted|private)\S*')
+# The filing state of a restricted return is the private ledger's. Both forms a public row has carried: with the
+# time it was filed, and the plain "not yet filed" that says the same thing by negation.
+FILING_FORM = re.compile(r'(?i)\b(?:NOT YET FILED|FILED) in [A-Za-z0-9_.-]+\.md(?:\s+at\s+\d{2}:\d{2})?')
+ROUTE_FORM = re.compile(r'(?i)(?:\borigin/lane/|\blands? on\b|\btip [0-9a-f]{7,40}\b)')
+
+
+def _has_letter_hex(m):
+    """An abbreviated sha carries a letter; an eight-digit stamp is a date, not a digest."""
+    return any(c in 'abcdef' for c in m.group(0))
+
+
+NOT_YET_FILED = re.compile(r'(?i)\bNOT YET FILED in [A-Za-z0-9_.-]+\.md')
+FILED_IN = re.compile(r'(?i)\bFILED in [A-Za-z0-9_.-]+\.md')
+
+
+def classify_restricted(text):
+    """The restricted-return class, from structure alone. Returns a kind or None.
+
+    "NOT YET FILED in <record>" is a fact about a return still held, and no public row needs it, so it stands
+    alone. "FILED in <record>" is ordinary bookkeeping on an unrestricted return, so that form only counts on a
+    row that already says the return was restricted.
+    """
+    if LOCATOR_FORM.search(text):
+        return 'RESTRICTED_LOCATOR'
+    if NOT_YET_FILED.search(text):
+        return 'RESTRICTED_FILING'
+    if not RESTRICT_MARK.search(text):
+        return None
+    if FILED_IN.search(text):
+        return 'RESTRICTED_FILING'
+    # A digest alone is not the class: a restricted row legitimately names the packet it was dispatched from,
+    # and that manifest digest and packet commit are public. What it may not carry is a measurement, a
+    # description of the files the return held, or a route into a tree.
+    if COUNT_PAIR.search(text) or CONTENT_WORDS.search(text):
+        return 'RESTRICTED_ROW'
+    if ROUTE_FORM.search(text):
+        return 'RESTRICTED_ROUTE'
+    return None
+
+
 SOURCE_EXT = ('.swift', '.rs', '.c', '.h', '.m', '.mm', '.py', '.lua', '.js', '.mjs', '.ts', '.yml', '.yaml',
               '.sh', '.toml', '.pbxproj', '.cpp', '.hpp', '.json', '.plist', '.strings', '.xcconfig')
 SOURCE_DIRS = ('snapshots/', 'native/', 'inputs/', 'artifacts/', 'evidence/', 'receipts/', 'tools/')
@@ -186,6 +241,41 @@ def file_hits(root):
     return p.stdout.splitlines()
 
 
+def restricted_hits(root):
+    """Lines that carry the restricted-return class, found by structure. One git grep, then the classifier."""
+    prefilter = r'restricted|held privately|no publication approval|return-evidence=|NOT YET FILED|FILED in '
+    p = subprocess.run(['git', '-C', root, 'grep', '-n', '-I', '-P', '-e', prefilter, '--'],
+                       capture_output=True, text=True)
+    if p.returncode not in (0, 1):
+        sys.stderr.write(p.stderr[:400])
+    return p.stdout.splitlines()
+
+
+def value_hits(root, values):
+    """Lines carrying a value from the private list. The list is never printed, and neither is the value."""
+    args = ['git', '-C', root, 'grep', '-n', '-I', '-F']
+    for v in values:
+        args += ['-e', v]
+    args += ['--']
+    p = subprocess.run(args, capture_output=True, text=True)
+    if p.returncode not in (0, 1):
+        sys.stderr.write(p.stderr[:400])
+    return p.stdout.splitlines()
+
+
+def read_values(path):
+    """The private list: one value per line, `#` comments and blank lines skipped. None when it cannot be read."""
+    if not path:
+        return None
+    try:
+        with open(path, encoding='utf-8') as f:
+            # value <TAB> card <TAB> class. The first field is the value; the rest is for the reader.
+            return [ln.split('\t')[0].strip() for ln in f
+                    if ln.strip() and not ln.lstrip().startswith('#') and ln.split('\t')[0].strip()]
+    except OSError:
+        return None
+
+
 def commit_hits(root):
     """Every commit message, all refs."""
     out = subprocess.run(['git', '-C', root, 'log', '--all', '--format=%x01%H%x02%B'], capture_output=True,
@@ -200,6 +290,9 @@ def commit_hits(root):
             kind = classify(line)
             if kind:
                 rows.append((sha[:8], kind, line.strip()[:110]))
+            rkind = classify_restricted(line)
+            if rkind:
+                rows.append((sha[:8], 'commit_' + rkind, 'the line carries the class; the value is not printed'))
     return rows
 
 
@@ -287,6 +380,9 @@ def main():
     ap.add_argument('--as', dest='dest', default='',
                     help='the path the payload will land at, which decides the surface')
     ap.add_argument('--message', default=None, help='a proposed commit message, judged on the commit surface')
+    ap.add_argument('--values', default='',
+                    help='the private restricted-value list (one value per line); never printed, never in this repo. '
+                         'Falls back to BRIDGE_PRIVACY_VALUES. Without it only the structural half runs.')
     a = ap.parse_args()
     if a.incoming or a.message is not None:
         return incoming_mode(a)
@@ -323,9 +419,61 @@ def main():
         if not a.quiet and printed < a.limit:
             print('%s:%s: %s %s: %s' % (path, num, sev, kind, text.strip()[:110]))
             printed += 1
+    # The restricted-return class, rule 198, from structure alone: tree-wide on every run, no list needed.
+    for raw in restricted_hits(a.root):
+        parts = raw.split(':', 2)
+        if len(parts) < 3:
+            continue
+        path, num, text = parts
+        if path in EXEMPT_FILES:
+            continue
+        kind = classify_restricted(text)
+        if not kind:
+            continue
+        if path.startswith('snapshots/'):
+            # A snapshot is a byte copy of a named commit; its lines are residue, never a refusal (rule 199's
+            # exception is the same argument: editing text inside a snapshot changes the snapshot's identity).
+            total += 1
+            by_kind['RESIDUE_RESTRICTED'] = by_kind.get('RESIDUE_RESTRICTED', 0) + 1
+            continue
+        sev = 'FAIL' if surface(path) in ('authored', 'source') else 'WARN'
+        total += 1
+        if sev == 'FAIL':
+            fails += 1
+        by_kind[kind] = by_kind.get(kind, 0) + 1
+        if not a.quiet and printed < a.limit:
+            print('%s:%s: %s %s: the line carries the class; the value is not printed' % (path, num, sev, kind))
+            printed += 1
+
+    # The second line of defence: the values themselves, which live outside this repository.
+    values_path = a.values or os.environ.get('BRIDGE_PRIVACY_VALUES', '')
+    values = read_values(values_path)
+    if values is None:
+        by_kind['RESTRICTED_VALUES_UNAVAILABLE'] = 1
+        if not a.quiet:
+            print('RESTRICTED_VALUES_UNAVAILABLE path=%s - the list is not readable, so only the structural half ran. '
+                  'The list lives in goreda/instinct (private) at returns/RESTRICTED-VALUES.tsv, held by the desk and '
+                  'by the seat that pushes; the bridge never carries it.' % (values_path or '(unset)'))
+    else:
+        seen = set()
+        for raw in value_hits(a.root, values):
+            parts = raw.split(':', 2)
+            if len(parts) < 3:
+                continue
+            path, num = parts[0], parts[1]
+            if path in EXEMPT_FILES or (path, num) in seen:
+                continue
+            seen.add((path, num))
+            total += 1
+            fails += 1
+            by_kind['RESTRICTED_VALUE'] = by_kind.get('RESTRICTED_VALUE', 0) + 1
+            if not a.quiet and printed < a.limit:
+                print('%s:%s: FAIL RESTRICTED_VALUE: a value on the private restricted list, not printed here' % (path, num))
+                printed += 1
+
     if not a.no_commits:
         for sha, kind, text in commit_hits(a.root):
-            sev = severity(kind, 'commit')
+            sev = 'WARN' if kind.startswith('commit_RESTRICTED') else severity(kind, 'commit')
             total += 1
             if sev == 'FAIL':
                 fails += 1

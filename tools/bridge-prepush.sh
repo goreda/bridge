@@ -19,5 +19,16 @@ if [ -z "$guard" ]; then
 fi
 echo "PREPUSH ledger/queue/rules push touches:"
 printf '  %s\n' $guard
-python3 tools/check-bridge-privacy.py || { echo "PREPUSH_REFUSED check-bridge-privacy.py found a hit; a hit is a stop"; exit 1; }
+# The restricted-value list is the second line of defence and it lives outside this repository: a checker that
+# carries the values it looks for is the next disclosure. A ledger push without it is refused, because the class
+# this push can carry is the class the list knows about - and a gate that silently ran only half its checks on
+# the surface where the leak happened is the gate that printed fail=0 tonight.
+values="${BRIDGE_PRIVACY_VALUES:-${INSTINCT_CLONE:-/home/sandbox/work/instinct}/returns/RESTRICTED-VALUES.tsv}"
+if [ ! -r "$values" ]; then
+    echo "PREPUSH_REFUSED the private restricted-value list is not readable at $values"
+    echo "  It lives in goreda/instinct (private) at returns/RESTRICTED-VALUES.tsv; the desk and the seat that pushes hold it."
+    echo "  Set BRIDGE_PRIVACY_VALUES to a readable copy, or check out goreda/instinct, and run again."
+    exit 1
+fi
+BRIDGE_PRIVACY_VALUES="$values" python3 tools/check-bridge-privacy.py || { echo "PREPUSH_REFUSED check-bridge-privacy.py found a hit; a hit is a stop"; exit 1; }
 echo "PREPUSH_OK"

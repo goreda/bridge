@@ -2704,3 +2704,23 @@ So the desk owes two things on every re-cut, and both are obligations on the des
 2. the dispatch row says which path is current, in the row itself. A row that still shows the superseded path, with the correction living somewhere else, is a row a reader will trust and be wrong.
 
 A superseded packet directory also carries its own `SUPERSEDED.md` naming the re-cut (rule 197's marker), so a reader who lands there by path learns why it is there. `tools/check-packet-no-base-bytes.py` refuses to treat that marker as an exclusion while a queue or dispatch row still calls the packet the card.
+
+## 203. A checker that carries the values it looks for is the next disclosure (main, 2026-12-23 07:30)
+
+The bridge is public, so the list of values a restricted return must not publish cannot live here. A gate whose
+source carries them would be a worse leak than the row it was written for: deliberate, permanent, and indexed in
+the same history that keeps everything else. The knowledge lives in goreda/instinct, which is private, at
+`returns/RESTRICTED-VALUES.tsv`, one value per line with its card and its class; `tools/check-bridge-privacy.py`
+asks for it by path (`--values`, or `BRIDGE_PRIVACY_VALUES`) and `tools/bridge-prepush.sh` points at it. A hit
+names the class and the file and never prints the value.
+
+The half that needs no list is the one that would have caught the 0419 row, and it runs tree-wide on every push:
+a line that says a return is restricted or held privately and also describes the files it held, or carries a
+count pair, is the class; so is a locator into a private ledger, a filing-state statement, and a route into a
+tree. Structure does not leak, so this half is not scoped to the ledger files - the same row in a packet README
+or in this file is the same leak.
+
+A ledger push with no readable list is refused, and the refusal names the path it wanted and who holds it. The
+cost is named rather than hidden: a courier without the private checkout cannot push ledger work until it has
+one. The alternative is the state this rule was written in - a gate that printed `fail=0` over a tree carrying
+four live values, because the class it did not know about was in a bucket it accepted.
