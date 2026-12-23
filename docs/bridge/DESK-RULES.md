@@ -2927,14 +2927,26 @@ still unrouted, and it cannot drift from the truth in either direction.
 
 ## 209. A row records where a card went, and the product content already on the rows is counted until the owner answers (main, 2026-12-23 11:06)
 
-Four rows carried three things that do not belong on a public row: a product source path with a symbol name in the status
-cell, `landed in gorav main at <sha>` with the same product sha in `landing_commit`, and a supersession reason that
-described the owner's decision and its design content. They were fixed on 2026-12-23, and the rule that came out of them is
-that a DISPATCH row records where a card went and what happened to it - not what the product contains, where in the product
-it lives, which product commit carried it, or why anyone decided anything. The supersession column is the one that keeps
-breaking this, because a supersession always has a reason and the reason is always somebody's thinking. His reasoning is
-never public whatever he decides about source: the owner's 2026-12-22 17:58 decision sanctions product source on this
-bridge, and it is not a decision that his own words about why a change was made may travel here.
+A DISPATCH row records where a card went and what happened to it. It does not record what the product contains, where in the
+product it lives, which product commit carried it, or why anyone decided anything. The supersession column is the one that keeps
+breaking this, because a supersession always has a reason and the reason is always somebody's thinking.
+
+**The permission question is not settled, in either direction.** Whether product source belongs on this public bridge is a
+question he raised on 2026-12-22 and corrected our own reading of in the same minute, and the placement question that followed
+it is unanswered. Nothing in this file is permission to place product content here, and the rows and packets that already carry
+it stay where they are until he answers. A rule that read as approval would not describe a permission, it would manufacture one.
+
+Four rows were changed on 2026-12-23 - file lines 1012, 1013, 1016 and 1017 of `docs/DISPATCH.tsv`. The lab that read this file
+at `9ff3c1baa` named four different lines, 1011, 1012, 1015 and 1016, and its read is right about what it found: line 1011 and
+line 1015, both `implement-lease-acquire-refusal-names-its-reason`, still carry a product source path with a symbol name and a
+product sha in the status cell and the same sha in `landing_commit`, and line 1016 still carries the design sentence "four
+refusal reasons in the order the SPEC writes them". Those three were never among the four changed, and they are not changed
+now: removing them is a deletion on his repository that only he can authorise, and the answer to his question is not ours to
+write.
+
+The count in the commit message of `d0e2caa24` - 22 rows with a product path, 18 with a landing sha, 40 in total - is
+withdrawn here: it came from a filter that was not written down and it does not reproduce. The table below is the count,
+and the filter that produces it is the sentence after this one.
 
 **The rest of the rows were measured and are left in place, by main's decision at 11:06.** Measured on `d0e2caa2456f2c5be858a0e6b923f97959e548d9`, and the filter is written here because a count without its filter is a number nobody can
 check: a path in the status cell means a token shaped like a path ending in `swift`, `py`, `lua`, `ts`, `m`, `h`, `json`,
@@ -2962,3 +2974,28 @@ The four fixed rows are not the whole of their cards. `implement-a-backend-refus
 (dispatched 2026-12-22T16:00) that still carries a product path and two product shas in its status cell; it is counted in the
 42 and it is not fixed, because the fix was scoped to the four rows and this one was not among them.
 
+**The table is a filter's count, not authority.** It says what this filter found on that tree. It does not say that any of it
+may be placed again, and it does not say that the rows are correct: they are counted, and they stay.
+
+## 210. A push that bypassed the required check is recorded as a near miss, in the platform's own words (desk, 2026-12-23 11:11)
+
+On 2026-12-23 the desk pushed `9ff3c1baa` to bridge main and the push succeeded with the required check not run. GitHub's own
+line on that push, verbatim: `remote: - Required status check "privacy" is expected.` The gate was then run by hand on the tree
+that was already public and returned `BRIDGE_PRIVACY files=35167 findings=7908 fail=0 untracked=0`. That is not a clean pass and
+it is not recorded as one: the check ran after delivery, so it is a report about a tree anyone could already read.
+
+**Why it did not run.** Two reasons, and the second is the one that matters. `bridge-privacy.yml` triggers on `push`, so its
+verdict lands after the bytes do - the workflow file says so itself. And branch protection on main has `enforce_admins` off while
+the delivery path pushes with an agent token that is an admin, so the required check is not enforced against that token at all.
+Every push the desk makes through that path has the same hole, and the hand-run gate is not a substitute for the check: the next
+push will not be checked by hand either. The fix is a repository setting, which is the owner's, not a file in this tree; until
+it changes, a desk push carries the bypass in the same report that carries the sha.
+
+**What the 7,908 findings are, and why none of them fails.** They are the gate's class counters, printed on every run: media
+file names 5,453, resolution words 1,061, eight-digit stamps 488, residue message ids 884, residue restricted values 14, release
+tags 3, restricted values unavailable 1, plus the commit-message surface, which the gate counts on its own counters at the end of
+the line. `fail` counts only the FAIL classes of the severity table in `docs/bridge/SECURITY.md` section 3 - a real home
+directory, a session id, a media name or a resolution word in an authored record or in product source - and every class above is
+WARN or residue in the surface where it was found. So `findings=7908 fail=0` says the tree holds 7,908 warn-class hits and no
+fail-class hit. A counter printed next to a pass is only evidence when it says which classes it counted, which is what this
+paragraph is for.
