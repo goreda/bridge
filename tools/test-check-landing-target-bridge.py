@@ -18,23 +18,39 @@ HONEST = "Landing target: bridge `RETURNS-1NS.md`, the row named in `held-privat
 INVENTED_PATH = "Landing target: bridge `NO-SUCH-RECORD.md`, the row named in `held-privately`."
 INVENTED_SYMBOL = "Landing target: bridge `RETURNS-1NS.md`, the row named in `no_such_symbol_here`."
 PRODUCT = "Landing target: gorav `Sources/GorAVNativeProbeKit/PacketFeedMachine.swift`, `feed`."
-PRIVATE = "Landing target: private assignment (held by the desk; the public SPEC names no path, commit, line or symbol)."
+CARD = "implement-a-discard-that-cannot-be-accepted-is-counted"
+PRIVATE = "Landing target: private assignment `PRIVATE-ASSIGNMENT-implement-a-discard-that-cannot-be-accepted-is-counted.md`."
+PRIVATE_INVENTED = "Landing target: private assignment `NO-SUCH-ASSIGNMENT.md`."
+PRIVATE_OTHER_CARD = "Landing target: private assignment `PRIVATE-ASSIGNMENT-a-different-card.md`."
 
 
 def main():
+    # the fixture the three private cases resolve against, written where the gate looks and removed afterwards
+    desk = gate.PRIVATE_DIR
+    desk.mkdir(parents=True, exist_ok=True)
+    made = []
+    for name, card in ((CARD, CARD), ("PRIVATE-ASSIGNMENT-a-different-card.md", "some-other-card")):
+        f = desk / name if name.endswith(".md") else desk / (name + ".md")
+        f.write_text("card: %s\n" % card, encoding="utf-8")
+        made.append(f)
     checks = [
         ("honest-bridge-target-resolves", gate.has_target(HONEST), True),
         ("invented-path-is-not-a-target", gate.has_target(INVENTED_PATH), False),
         ("invented-symbol-is-not-a-target", gate.has_target(INVENTED_SYMBOL), False),
         ("product-target-is-unchanged", gate.has_target(PRODUCT), True),
         ("no-repo-is-not-a-target", gate.has_target("Landing target: `RETURNS-1NS.md` `state`."), False),
-        ("private-assignment-is-a-target", gate.has_target(PRIVATE), True),
+        ("private-assignment-resolves", gate.has_target(PRIVATE, CARD), True),
+        ("private-assignment-missing-file-is-not-a-target", gate.has_target(PRIVATE_INVENTED, CARD), False),
+        ("private-assignment-of-another-card-is-not-a-target", gate.has_target(PRIVATE_OTHER_CARD, CARD), False),
+        ("private-assignment-without-a-card-name-is-not-a-target", gate.has_target(PRIVATE, None), False),
     ]
     bad = 0
     for name, got, want in checks:
         ok = got == want
         print("%s %s got=%s want=%s" % (name, "PASS" if ok else "FAIL", got, want))
         bad += 0 if ok else 1
+    for f in made:
+        f.unlink(missing_ok=True)
     print("TEST_CHECK_LANDING_TARGET_BRIDGE_" + ("OK" if not bad else "FAILED"))
     return 1 if bad else 0
 

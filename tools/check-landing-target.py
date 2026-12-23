@@ -14,6 +14,7 @@ red unless its card is named in tools/no-landing-target-baseline.txt, the frozen
 rule went in; that file shrinks each melt round and the gate is fully red at zero.
 """
 import argparse
+import os
 import pathlib
 import re
 import subprocess
@@ -29,7 +30,10 @@ SYM = re.compile(r"`([A-Za-z_][A-Za-z0-9_.]{3,40})`")
 NOT_A_SYMBOL = (".swift", ".py", ".ts", ".md", ".json", ".tsv", ".sh")
 # A bridge record names its rows and its files, and those carry hyphens: `returned-accepted`, `packets/...`. The
 # product symbol form stays as it was; this wider form is used only where a bridge target is resolved.
-PRIVATE_DECL = re.compile(r"(?i)landing target:\s*private assignment")
+PRIVATE_DECL = re.compile(r"(?i)landing target:\s*private assignment\s+`?([A-Za-z0-9_./-]+)`?")
+# Where the desk keeps a card's private half. The gate does not read the contents for secrets; it checks that the file the
+# declaration names exists and that it names the same card. A declaration that cannot be false is not a check.
+PRIVATE_DIR = pathlib.Path(os.environ.get("DESK_PRIVATE_DIR", str(pathlib.Path.home() / "desk-private")))
 BRIDGE_SYM = re.compile(r"`([A-Za-z_][A-Za-z0-9_.-]{3,60})`")
 
 
@@ -89,12 +93,25 @@ def bridge_resolves(paths, syms):
     return False
 
 
-def has_target(text):
-    # A card whose private half carries the target declares it in one line. The desk cannot verify another seat's private
-    # material from here, so the declaration is reported rather than resolved - and it is a target only in that form, so a
-    # card that names nothing at all still fails.
-    if PRIVATE_DECL.search(text):
-        return True
+def private_assignment_resolves(card, name):
+    """The declared private assignment exists in the desk's private directory and names this card."""
+    if not card or not name:
+        return False
+    for cand in (PRIVATE_DIR / name, PRIVATE_DIR / (name + ".md")):
+        if cand.is_file():
+            try:
+                return card in cand.read_text(encoding="utf-8", errors="replace")
+            except OSError:
+                return False
+    return False
+
+
+def has_target(text, card=None):
+    # A card whose private half carries the target declares the file it lives in, and the gate checks that the file exists
+    # and names the same card. Any card can write the sentence; only a card with a real private half passes it.
+    decl = PRIVATE_DECL.search(text)
+    if decl:
+        return private_assignment_resolves(card, decl.group(1))
     paths = [p for p in PATH.findall(text) if not p.startswith(("packets/", "files/"))]
     syms = [s for s in SYM.findall(text) if not s.endswith(NOT_A_SYMBOL)]
     if not paths or not REPO.search(text):
@@ -126,7 +143,7 @@ def main():
         first = (row[idx["status"]].strip().split() or [""])[0].strip(";,")
         if first not in LIVE:
             continue
-        if has_target(packet_text(card)):
+        if has_target(packet_text(card), card):
             with_t += 1
             continue
         no_t += 1

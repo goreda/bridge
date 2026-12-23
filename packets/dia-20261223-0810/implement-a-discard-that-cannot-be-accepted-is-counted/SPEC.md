@@ -65,6 +65,6 @@ carry this one - that is a separate decision about the public surface.
 `files/check.py`, `files/fixtures/capture-shape.txt`, `files/arms.tsv`, `files/mutate.py`, `files/pins.tsv`,
 `files/claim-fields.txt`, `files/dependencies.txt`, `files/SECRET-SCAN.txt`, `files/receipt.txt`.
 
-Landing target: private assignment (held by the desk; the public SPEC names no path, commit, line or symbol).
+Landing target: private assignment `PRIVATE-ASSIGNMENT-implement-a-discard-that-cannot-be-accepted-is-counted.md` (held by the desk, not published here; the public SPEC names no path, commit, line or symbol).
 
 Executable acceptance: `bash run.sh` measures the shape capture green and each arm red on its own check alone, and the patch this card asks for is the one named above.
