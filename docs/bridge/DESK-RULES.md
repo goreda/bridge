@@ -2618,3 +2618,9 @@ The first run generated 415 rows for 1ns and 300 for in2, and it turned three ex
 The 03:20 packet shipped `FrameCadence.swift` at 6.943 B, sha 5c62b0d3 - the file with this card's change already in it. A card that carries its own answer cannot be measured: whatever the lab does, the packet already showed the fixed file. The croupier put the base bytes back (6.267 B, sha c23a71f6, gorav 7a3532387's own blob), and only then does the packet agree with its own SPEC and pins.
 
 So a packet ships the file as the base commit has it. The card names the base commit and the base blob sha256; the shipped bytes are those bytes. `tools/check-packet-carries-base.py` compares each shipped source file's own sha256 with the base digest the packet names, and says the difference by name and digest when they disagree; a packet that ships a source file and names no base digest is red too, because then there is nothing to check against. `tools/test-check-packet-carries-base.py` holds both directions: base bytes green, the same file with a change applied red.
+
+## 195. A verdict names a target the workflow executes, and the run printed its own line for it (main, 2026-12-23 03:47)
+
+The T9 card named `hdr-presenter-tests`, and that target was not in `gor-full-tests`' exec-target list at all: the block never ran on that runner, and the card stood as measured anyway. Ops found it and added the target (`bd8a8c3a`). The gap between a workflow's list and a verdict's targets is `NOT_RUN`, never `pass`.
+
+So every target a verdict names is in the workflow's exec-target list, and the run's own output carries a line for it (`TARGET <name>`). `tools/check-verdict-targets.py` refuses both gaps by name and says the word `NOT_RUN`; `tools/test-check-verdict-targets.py` adds a target to the list and removes its output line, and the verdict goes red.
