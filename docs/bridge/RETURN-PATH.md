@@ -26,6 +26,20 @@ returns/inbox/<lab>/<return-id>/
 - `RETURN.md` carries the line `waiting on: <id> since <time>` or `engel yok`, per 2355-add F.
 - The desk mirrors a consumed directory to `returns/<return-id>/` with its `DESK-NOTE.txt` as it always has, so the archive keeps its shape; the inbox is the landing zone, not the archive.
 
+## A return carries its bytes, or a route the desk can fetch (2026-12-23)
+
+Measured four times today, one pattern: a record that reads as a citation which resolves, and resolves to nothing. A
+DISPATCH cell citing a packet commit that exists in no clone. A `verdict_source` citing a returns row that was never
+written. A status cell asserting a return that never happened. And eight RETURNS rows citing archive sha256s whose
+bytes never reached this desk - `7a55a8c9`, `e4059186`, `a1164c23`, `89c6582f`, `5f7f645a`, `29b234d6` and two more
+named in their own rows.
+
+So the shape above gains one line, folded into it rather than numbered: **a return carries its bytes, or a route the
+desk can actually fetch - a URL, not a hash.** `SHA256SUMS` verifies bytes that arrived; it does not stand in for
+them, and a hash is proof the bytes existed, never a way to obtain them. A return whose only artifact is a digest is
+not a return yet: its row stays in the returned family with the reason word `awaiting-bytes`, and the desk asks for
+the bytes instead of recording a landing it cannot perform.
+
 ## How the desk reads it, every round
 
 1. `git fetch origin` and read `returns/inbox/` from the fetched tree, not from a working copy.
