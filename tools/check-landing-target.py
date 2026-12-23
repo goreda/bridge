@@ -93,6 +93,16 @@ def card_record_dir():
     return None
 
 
+def card_record_display(d):
+    """The directory as a reader may see it: relative to this repo, or its own last name. Never an absolute path - this gate
+    prints into a public CI log, and a machine path is a private identifier at every length."""
+    top = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True).stdout.strip()
+    if top and str(d).startswith(top + "/"):
+        return str(d)[len(top) + 1:]
+    # Not in this repo: the last two components name the place (private/card-records) and nothing above it.
+    return "/".join(pathlib.Path(d).parts[-2:])
+
+
 def card_record_check(card, repo):
     """None when this run cannot see the records; "ok"; or the reason the reference does not resolve.
 
@@ -348,7 +358,7 @@ def main():
     # A shape-2 row whose record this run cannot see is printed, not passed: a field that cannot be right on some path says it
     # could not be determined rather than a plausible word.
     where = card_record_dir()
-    print(f"landing_target_desk_card_records={where if where else 'NOT_VISIBLE'}"
+    print(f"landing_target_desk_card_records={card_record_display(where) if where else 'NOT_VISIBLE'}"
           + f" unchecked={len(shape2_unchecked)}" + (f" {' '.join(shape2_unchecked)}" if shape2_unchecked else ""))
     if bad:
         print("LANDING_TARGET_RED")

@@ -2635,6 +2635,10 @@ The honest reading of 684 is not "684 bad cards": it is that the desk wrote card
    exists, and a reference to a record that is not there is the same as no target. A run that cannot see the record directory
    prints the directory as NOT_VISIBLE and the rows it could not check, rather than a plausible word.
 
+   What that verifies, said exactly: the record exists, it names the card, and its repo matches the row's `target_tree`. It does not
+   verify that the record is about the card - the card line inside the record is a declaration, one step past reading the filename
+   and no further. A reader who thinks the gate proves more than that is the reader this rule exists to protect.
+
    The pattern behind the three gate faults found on the night of 2026-12-23, written here once: **a gate that can only answer "does
    the thing exist somewhere" will pass everything that exists anywhere, and the row it passes is read by someone who then looks in
    the wrong place.** A field that is answerable and answered wrongly is worse than a field that says it could not be determined.
