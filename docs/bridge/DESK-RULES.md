@@ -2655,3 +2655,13 @@ Rule 184 said where the evidence lives; it did not say what may be said about a 
 Rule 198, amended (main, 2026-12-23 06:33): the row names who holds the substance, not where it is. Part 1 first required rule 184's locator form, and a locator in a public file is a map even when the destination is locked, so part 1 above now asks for the holder and no address. Rule 184's form still governs the private-evidence rows that were written to it before this amendment, and `tools/check-receipt-manifests.py` still holds those to it.
 
 Rule 198, amended again (main, 2026-12-23 06:37): the rule carries no value from the return that produced it. The first version used that return as its worked example and named its counts, which re-published inside the rule what the rows had just withdrawn - the third document in the same night, and the worst of the three because a rule file is public, indexed, and the first thing a later reader quotes. A rule teaches a shape; where it needs a case, the case is synthetic, with invented names and no numbers that belong to anyone's real return.
+
+## 199. No public bridge file carries a pointer into the owner's private channels (desk, 2026-12-23 06:42)
+
+A correction on this bridge cited the owner's own WhatsApp message identifier as the proof that he had said yes to something. The identifier is not a digest of a public artifact: it names one message in his private conversation, and anyone holding it can point at that message. The i2i seat had refused to forward the same identifier to a lab an hour earlier; the desk published it to a public repository instead. That is the fourth pass at one paragraph in one night, and the reason is not care: there was no check for the class.
+
+No public bridge file carries an owner message identifier, a quotation of his words, or any other pointer into his private channels - not in a status cell, a correction, a rule, a packet README, a queue row or a receipt. A permission the owner gave is cited as existing, with the date it was given, and the evidence is held privately. A timestamp precise enough to single out one message counts as a pointer.
+
+1. What a public record may say: that the owner gave a decision, what the decision was, and the date. Nothing that identifies the message.
+2. The evidence lives in the desk's private record, and the private record is marked with which fields may leave it. A private note that mixes what may be published with what may not is how an identifier reaches a public file.
+3. This is a class check, not a name check: a sweep looks for the shape of a message identifier on every platform and for quoted owner text, not for the one identifier that was caught.
