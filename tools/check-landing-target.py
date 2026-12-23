@@ -328,6 +328,8 @@ def main():
     if bp.exists():
         frozen = {l.split("\t")[0].strip() for l in bp.read_text(encoding="utf-8").split("\n") if l.strip() and not l.startswith("#")}
     with_t = no_t = 0
+    no_target_in_scope = 0
+    live_in_scope = 0
     bad = []
     named_without = []
     dropped_by_exceptions = []
@@ -341,6 +343,13 @@ def main():
     # A scope nobody can resolve is not an empty scope. Printing the commit and the row count is what makes that visible; a green
     # with a zero in it is an empty result standing in for a pass, which is the fault this whole night has been about.
     print(f"landing_target_scope_commit={(SCOPE['commit'] or 'UNRESOLVED')[:12]} state={SCOPE['state']} rows_in_scope={len(in_scope)}")
+    # The rule prints beside the count, because a count without its rule is not comparable with tomorrow's: the number can
+    # move because the debt grew or because the definition moved, and only the rule tells them apart.
+    rule = ("a row is in scope when the last commit that touched it (git blame) is at or after the commit that introduced "
+            "the private-landing format; rows touched earlier are measured and named, not failed")
+    if os.environ.get("LANDING_IN_SCOPE_LINES"):
+        rule = ("a row is in scope when its line number is in LANDING_IN_SCOPE_LINES, which overrides the blame rule")
+    print("landing_target_scope_rule=" + rule)
     if SCOPE["state"] in ("no-history", "commit-not-in-clone", "no-blame"):
         print("LANDING_TARGET_NO_HISTORY this clone cannot say which rows were written under the format, so this run does not pass")
         return 1
@@ -351,6 +360,8 @@ def main():
         if first not in LIVE:
             continue
         row_text = row[idx["status"]] if idx.get("status") is not None and len(row) > idx["status"] else ""
+        if line_no in in_scope:
+            live_in_scope += 1
         repo = row[idx["target_tree"]].strip() if "target_tree" in idx and len(row) > idx["target_tree"] else ""
         # The row is the only source of a target. A packet directory carries prose that happens to contain paths,
         # symbol-shaped words and a repo name, and reading it here counted rows in as having a target they never had.
@@ -373,6 +384,8 @@ def main():
         if has_target_without_the_exception_list(row_text, card, repo):
             dropped_by_exceptions.append(card)
         no_t += 1
+        if line_no in in_scope:
+            no_target_in_scope += 1
         # A report card lands nothing, so the requirement does not apply to it. Read the kind the packet declares rather than
         # inferring it from the card's name or the row's prose, and exempt only a card that says "report".
         kind = card_kind(card)
@@ -394,7 +407,22 @@ def main():
     # The verdict and the debt print on one line: a reader who sees violations=0 alone learns something false when the
     # scope is three rows, and a green that gets quieter by getting narrower is the class this file exists to expose.
     print(f"landing_target live_rows={with_t + no_t} with_target={with_t} without_target={no_t} "
-          f"baselined={no_t - len(named_without)} in_scope={len(in_scope)} violations={len(bad)}")
+          f"baselined={no_t - len(named_without)} closed={len(in_scope) - live_in_scope} "
+          f"in_scope={live_in_scope} violations={len(bad)}")
+    # in_scope counts every line the format touched; only the live ones are rows this run evaluated. Printed apart so the
+    # line adds up: in_scope = with_target + in-scope-without-a-target, and a closed line is named as skipped rather than
+    # silently inflating the scope.
+    print("landing_target_not_evaluated=two doors, and both are printed: baselined=%d rows in the frozen list, closed=%d rows "
+          "whose status stops them being a live row; %d of the %d lines touched under the format are the closed ones"
+          % (no_t - len(named_without), len(in_scope) - live_in_scope, len(in_scope) - live_in_scope, len(in_scope)))
+    # What the verdict does not cover, in the same breath: without this, violations=3 reads as "the debt is three" when
+    # it is 807 rows without a target of which this checker is licensed to look at eight.
+    print("landing_target_not_covered=%d of the %d rows without a target are outside the scope the rule licenses this "
+          "checker to fail; they are named, not passed" % (no_t - no_target_in_scope, no_t))
+    # And what a baseline is, because 443 is otherwise a place rows go to stop being looked at.
+    print("landing_target_baseline_rule=baselined rows are the frozen list in tools/no-landing-target-baseline.txt, "
+          "counted when the rule went in; the list may only shrink and the gate is fully red at zero, but nothing expires "
+          "a row automatically - a row leaves it when someone routes it, so a row that stays there stays unread")
     # Printed on every run, whether or not it changed, and not a baseline: the number of live rows with no landing target
     # is a debt with a size. A number that only appears when someone opens a file is the failure this line exists to avoid.
     print(f"landing_target_named_without_a_target={len(named_without)} (live rows with no landing target; rows written "
