@@ -373,3 +373,4 @@ review-the-receipt-line-resolves	1ns	packets/dia-20261223-0030/review-the-receip
 review-what-a-status-line-must-carry	1ns	packets/dia-20261223-0100/review-what-a-status-line-must-carry	2026-12-23T01:00:00+0300	76bca262e0f96199ff5b06c38d838ff983fd8834061e36b64f83e7ee2d6ccfd6		46c909d39d7542bd1d4e1b8403f37cf9157c6c6389a04825a162cfe530cb767c
 implement-expire-trims-the-cadence-samples	1ns	packets/dia-20261223-0320/implement-expire-trims-the-cadence-samples	2026-12-23T03:20:00+0300	288cf19ea62e6a68b8f54723ab001fc33bc081df255ff99f2bf1cef59f762551		
 implement-fetch-calls-carry-their-deadline	in2	packets/dia-20261223-0345/implement-fetch-calls-carry-their-deadline	2026-12-23T03:45:00+0300	567e71b58c1ac786dd4d1502973cdbc063161720f18997a368db436dc8d57cfe		
+implement-expire-is-idempotent	1ns	packets/dia-20261223-0419/implement-expire-is-idempotent	2026-12-23T04:19:00+0300	b1196947f9bfc0a1eed6af296222ac47b7982b667fd69fd923d718f9927893cf		
