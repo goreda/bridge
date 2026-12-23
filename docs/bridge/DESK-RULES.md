@@ -2887,3 +2887,35 @@ So the count is part of the rebase, not a second opinion about it. After any reb
 file, count before the push: the tip's rows plus what this round adds, against what the file holds, and per path
 where the change was additive. A count that agrees is the evidence the rebase is sound. A count that was never
 taken is not evidence of anything, and a rebase that reports success is not a count.
+
+## 208. A return that carries bytes carries the tree and the integrator at the moment it returns, and words alone are not a return (main, 2026-12-23 09:23)
+
+Measured on 2026-12-23 at 09:14 from `docs/DISPATCH.tsv`: 112 rows said `returned-unlanded awaiting-tree`, 111 of
+them older than 24 hours, the oldest 105 hours, and every one of them named neither a target tree nor an integrator.
+The same measurement says what they are. Not one of the 112 held a patch, a diff or a file: the peer record carries
+43,752 messages and none has an attachment, the private returns ledger records `no returned file held` or `no file
+returned` on all 44 of its implement returns, and no packet under `packets/` carries a diff. Of the 65 that name a
+commit at all, one names a commit that exists in a product tree; 47 name no commit; 64 name a commit that is not in
+the tree that could be checked. So the backlog was not 112 cards waiting for four lanes. It was 47 returns that
+carried words, 64 that carried a claim about a commit, and one that carried work an integrator could pick up.
+
+Two rules come out of that, and the first one is why nothing failed.
+
+A row that comes back carrying bytes carries `target_tree` and `integrator` at the moment it returns. Not later: a
+row that arrives without them cannot be routed by anything downstream, and an empty cell fails nothing. The tree is
+where the bytes belong; the integrator is who will put them there. If the landing is private, rule 187 governs the
+naming and the row is counted separately rather than routed, because a private landing has no public tree to write.
+
+A row that comes back carrying words and no artifact is not a return in the sense an integrator can act on. It says
+`words-only <reason>` - `words-only awaiting-artifact` - and it leaves the `returned` family, so that no queue, no
+count of returns and no integrator reads it as work waiting for a slot. A words-only row without a reason is red.
+The word is main's (2026-12-23 09:23): "the lab answered" is already carried by the status column, so a word that
+repeats it would make two fields say one thing and neither say the new thing; what the record holds is the fact.
+
+The enforcement is `tools/check-return-route.py`, run by `docs/bridge/precut.sh`. The rows already in the ledger
+when the rule landed are listed by name in `docs/bridge/RETURN-ROUTE-GRANDFATHERED.tsv`, and that file is not a
+baseline. A baseline hides: the count goes into a file, the check goes green and nobody reads the number again. This
+one prints `RETURN_ROUTE returned_rows= missing= grandfathered= new= stale= words_only= private_landing=` on every
+run, and the list may only shrink - a grandfathered row that has since been routed, or that has left the ledger, is
+a stale entry and the check is red until somebody removes it. The printed number is therefore the number of cards
+still unrouted, and it cannot drift from the truth in either direction.

@@ -127,6 +127,14 @@ python3 tools/test-check-landing-target.py >/dev/null || fail=1
 python3 tools/test-check-landing-target-bridge.py >/dev/null || fail=1
 python3 tools/check-returns-row-shape.py || fail=1
 python3 tools/test-check-returns-row-shape.py >/dev/null || fail=1
+
+echo "== a return names its tree and its integrator, and words alone are not a return (rule 208)"
+# 2026-12-23: 112 rows had returned and named no tree and no integrator; 111 of them were over 24 hours old and the
+# oldest 105 hours, and nothing had failed, because nothing reads a cell that is empty. This reads it. The rows that
+# were already there are listed by name in docs/bridge/RETURN-ROUTE-GRANDFATHERED.tsv and printed on every run, and
+# that list may only shrink - a row that has been routed or has left the ledger makes this red until its entry goes.
+python3 tools/check-return-route.py || fail=1
+python3 tools/test-check-return-route.py >/dev/null || fail=1
 echo "== recorded / taken (rule 72)"
 # This one is a GATE, not a report: if the counter itself cannot run, the cut does not happen. It used to
 # end in `|| true`, which made the fourth gate a comment - the same mistake rule 75 names, one line down.
