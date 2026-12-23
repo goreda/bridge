@@ -4,7 +4,7 @@ Kind: change. The file this card is about, the lines it sits on and what it does
 assignment (rule 196). This public half states the question and the shape of a return, and nothing about where the
 change goes or what the code does now. Return: one patch and one LEDGER row.
 
-Base: gor 0b5de6e7fb
+Base: gor unreproducible (no slice: the coordinates travel in the private assignment)
 
 Integrator: the in2 seat. Target tree: goreda/gor main. The seat returns a patch and a row; it does not integrate and
 does not push - the product tree is written by the desk, and a return is not a landing. The base file itself is not

@@ -1,2 +1,2 @@
 source	shipped_file	lines	bytes	sha256	what
-gor 0b5de6e7fb	-	-	-	-	the base this card is read against; the file, its bytes, its line ranges and its present behaviour travel over the private channel (rule 196), and the site the capture names is the one the private assignment gives
+gor unreproducible	-	-	-	-	no slice: the base this card is read against, the file, its bytes, its line ranges and its present behaviour travel over the private channel (rule 196)
