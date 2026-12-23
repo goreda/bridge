@@ -22,8 +22,11 @@ import re
 import subprocess
 import sys
 
+# A row written under the private-landing format is in scope whether it is dispatched or landed: the rule's value is highest
+# after a card lands, because that is when someone wants to find what it became. Rows written before the format are the
+# baseline's business, not this set's.
 LIVE = {"dispatched", "placed", "sent", "ready", "held", "returned", "returned-unlanded",
-        "landed", "accepted", "parked", ""}
+        "landed", "accepted", "parked", "returned-accepted", "landed-verified", ""}
 REPO = re.compile(r"\b(gorav|middots|in2tinct|gor|bridge)\b")
 PRODUCT_REPO = re.compile(r"\b(gorav|middots|in2tinct|gor)\b")
 BRIDGE_REPO = re.compile(r"\bbridge\b")
@@ -38,7 +41,7 @@ PRIVATE_DECL = re.compile(r"(?i)landing target:\s*private assignment(?:\s+`?([A-
 # the private record the desk holds, and records why the target is not public. The gate cannot verify a shape-2 landing - that
 # is the guarantee a shape-2 card gives up - so it checks the three things it can: a repo, a reference, and a reason.
 PRIVATE_LANDING = re.compile(r"(?i)landing target:\s*private\b(?!\s+assignment)")
-PRIVATE_REF = re.compile(r"`([A-Za-z0-9_.\-]+\.md)`")
+PRIVATE_REF = re.compile(r"`desk:card/([A-Za-z0-9_.\-]+)`")
 PRIVATE_REASON = re.compile(r"(?i)\breason:\s*\S")
 # Where the desk keeps a card's private half. The gate does not read the contents for secrets; it checks that the file the
 # declaration names exists and that it names the same card. A declaration that cannot be false is not a check.
@@ -121,7 +124,11 @@ def has_target(text, card=None, repo=None):
     if PRIVATE_LANDING.search(text):
         # Shape 2. It counts only with a repo, a reference the desk holds, and a reason on the row: no path, no symbol, no
         # hash of either. An empty repo makes it a sentence rather than a declaration, so it does not count.
-        return bool((repo or "").strip() and PRIVATE_REF.search(text) and PRIVATE_REASON.search(text))
+        ref = PRIVATE_REF.search(text)
+        # The reference has one legal form, desk:card/<card-name>, and it must name the card whose row this is: a reference
+        # that points at some other record, or at a bare filename that may correspond to nothing, is not a reference.
+        return bool((repo or "").strip() and ref and (card is None or ref.group(1) == card)
+                    and PRIVATE_REASON.search(text))
     decl = PRIVATE_DECL.search(text)
     if decl:
         named = decl.group(1)

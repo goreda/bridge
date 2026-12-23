@@ -2586,16 +2586,24 @@ The honest reading of 684 is not "684 bad cards": it is that the desk wrote card
    **Shape 1, a public landing.** A repo, a file path with an extension, and a symbol - all three, because a symbol without a
    path cannot be grepped in the tree and a path without a symbol cannot be grepped in the commit log. Or the private
    assignment file whose contents carry all three, resolved by existence and identity.
-   **Shape 2, a private landing.** The row names the repo, refers to the private record the desk actually holds, and records
-   the reason the target is not public. No path, no symbol, and no hash of either. The gate checks the three things it can see:
-   an empty repo field makes it a sentence rather than a declaration and it does not count; a missing reference or a missing
-   reason likewise.
+   **Shape 2, a private landing.** The row names the repo, refers to the private record in the one form the gate accepts -
+   `desk:card/<card-name>` - and records the reason the target is not public. No path, no symbol, and no hash of either, and no
+   bare filename: a filename ending in `.md` can name a record that does not exist, so it is not a reference to anything. The
+   gate checks the four things it can see: an empty repo field makes it a sentence rather than a declaration and it does not
+   count; a missing reference or a missing reason likewise; and a reference that names a card other than the row's own is not a
+   reference to this card's record.
    **What shape 2 gives up, said plainly:** a stranger cannot verify a shape-2 landing. Shape 1 lets any reader open the tree
    and find the target; shape 2 asks them to believe the desk. That is a real loss of the guarantee this rule exists to give,
    and it is the reason for the next sentence.
    **Shape 2 may be used only when the target genuinely cannot be published, and the reason goes on the row.** A card that
    could use shape 1 and uses shape 2 instead is in violation, not expressing a preference - publishing a target to close a
    gate is one disclosure, and hiding a publishable one behind shape 2 is another.
+
+7. A row written under this format is in scope whether it is dispatched or landed. The rule's value is highest after a card
+   lands, because that is when someone wants to find what it became, so a landed row carries the reference too. Rows written
+   before this format are the baseline's business and are not the work: if bringing landed rows into scope turns an old row red,
+   that row is old, not newly broken, and the baseline covers it. A row written from this format onward cannot be covered that
+   way.
 
 ## 188. The receipt-manifest gate audits image claims, and an image claim is a row with a landing_commit (main, 2026-12-23 03:24)
 
