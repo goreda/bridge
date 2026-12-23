@@ -30,3 +30,17 @@ What a reader can derive, and should state when quoting it:
 A number in a rule document is a claim that goes stale silently, and this one was already wrong by the time it was written
 down. The rules above do not depend on it: a rebuild that is announced, and a cut that stops rather than reaching into
 history, are both true whether the session cut nine cards or sixteen.
+## The questions asked before a card ships
+
+From the i2i reader's own pre-dispatch checklist, in its words, because it is the list that actually rejected two cards tonight:
+
+1. What can a stranger infer from the actual public row, the notes and the files - across all of them, not one at a time?
+   The answer is a list, one inference per line; "nothing" is an answer that is shown, not asserted.
+2. Does the assigned lab have the exact base bytes, not just a description of them?
+3. Do the operative examples and the inventory match the shipped fixture and the tree?
+4. Were the removed documents runtime dependencies before the tooling was called ready?
+
+And one more, from main: has anyone other than the person who cut the card read it, and can they name one thing they checked
+that the cutter had not? Both defects tonight were found by a reader, not by a check, and every check we ran passed both
+versions. "Someone looked at it" is not an answer to this question: a reader who found nothing still has to say what they
+read, because a question a nod can satisfy is the same failure as a count that is really a cap.
