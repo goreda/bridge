@@ -70,6 +70,8 @@ Archive: 31, 51, 52, 72, 74, 83, 84, 138, 139.
 
 ## 9. Placement is a queue row plus an i2i push, and the row says it was sent
 
+A row may not say a card was never sent without a check of the peer record behind it. "Held - no lab dispatch" is a claim about an event that either happened or did not, and the ledger is the last place that knows: on 2026-12-23 two rows said a card had never left the desk while the peer record held its send, its HOLD and a later reply, and the only reason the card was not sent a second time is that someone checked. So the claim is written after the check, and the check is named in the row.
+
 A placed card without a queue line is not placed: twelve cards sat in the labs' inboxes with every ledger row correct and no queue line, and 249 stalls traced to that pattern. A queue line alone is also not placement, because the labs read their messages rather than the queue files: 47 cards had a queue line and a claim count of zero. The row says whether the card was sent and when. A hand-edited queue stops closing, and the queue file is generated from the ledger. One queue row per card identity, a re-cut names the packet path it replaced, and a cut is not complete until its card is a row in the lab's queue. A card is cut when croupier's placement row exists, not when the patch is made. Whether a card was pushed is not measured by its name in an outbound message, and queue rows travel as data rather than as a patch.
 
 Archive: 82, 97, 116, 117, 120, 124, 125, 144, 189, 192, 201, 202.
