@@ -1,0 +1,173 @@
+# Desk doctrine
+
+Measured once, on `docs/bridge/DESK-RULES.md` at 9ff3c1ba, the tip this file replaces. That file numbers to 209. Five numbers are absent (54, 60, 98, 183, 194), so it carries 204 top-level sections plus the two sub-rules 46a and 46b: 206 sections in all. 202 numbered sections are cited by a rule below, the two sub-rules are cited by rule 4, and two numbered sections are archive-only, 12 and 35, for the reason given at the end. 202 plus 2 plus 2 is 206, and no other count of sections appears in this file.
+
+The 206 sections are not deleted. Every one moves verbatim, under its own number, into `docs/bridge/RULES-ARCHIVE.md`, and the commit that moved them said so in its first line. Each rule below names the archived numbers that carry its reason, so a citation still resolves and an incident is still one lookup away. The count came down because this file is what a person reads, not because a reason was thrown away.
+
+Namespaces, so a reader can tell them apart by looking: a section is a bare number, as in rule 12, and a round is written `round 183`. A number that appears without the word is a section.
+
+Why five numbers are absent, as far as the record goes: 54 and 60 are absent with their content moved elsewhere, 98, 183 and 194 are absent with no reason recorded, and 66 is present, which the older numbering note wrongly called absent. `RULES-ARCHIVE.md` is the old file verbatim, including its own preamble, so that note is still wrong there; this header is the corrected record.
+
+`docs/bridge/DESK-RULES-REVISIONS.md` holds the revision log that used to sit in the old preamble. History is not rules, and it does not belong in the file a person reads.
+
+A rule whose reason is lost gets re-added after the next deletion. Every rule below carries the incident that earned it, in its own text, in one clause.
+
+## 1. The round happens on the clock, and the log is the evidence it happened
+
+A round runs every 15 minutes, day and night, whether or not anything arrived, and its line carries the host clock at commit time rather than an assumed one. Rounds do not wait for returns; a round that finds nothing still writes one line. Forty-five minutes without a round line is a fault, because goreda reads the log and silence reads as a stopped desk. A round names the commit it read, after the fetch, and states the audited file's sha256, the base and the deletion count in its first lines. rounds 183 to 188 were stamped ahead of real time, which is why the stamp is the host clock and not a guess. Each lab files a daily line with its open cards, returns and lines that reached the product, and the desk never says a run passed: the count comes from the log or from a desk re-run.
+
+Archive: 1, 6, 7, 8, 11, 14, 20, 45, 119, 148.
+
+## 2. The desk produces patches; it does not land, and it does not say a run passed
+
+Landing belongs to the integrator. The desk's own sentence about landing carries evidence read from origin: the tip from `git ls-remote` for the ref and the file's blob sha256 and line count read from that same ref. A count comes from a log file or from a desk re-run, and the record says which. A lab question states its default, and the lab proceeds on that default and marks its return accordingly. Four desk patches sat on origin's base for ninety minutes while main asked why the desk had stopped, which is the shape of a desk that has confused producing with landing.
+
+Archive: 4, 95, 104, 148, 159.
+
+## 3. A card is a delta against main's file, and its base is measured at the cut
+
+A card is one gate row end to end rather than one function, and cards are cut from a main-bytes snapshot rather than from the per-card archive. A card is not a whole file. Its base is main's copy of the file at the moment of the cut, read from `git ls-remote origin refs/heads/main` at that moment, and the card states `base=<blob> lines=<n>`. A base taken from a message is stale before the patch is built, which happened twice in one night, and a pending list is measured against the target's tip rather than carried from memory. The proof that a delta is right is the applied file's sha256 equalling the value the card declared; numstat is not proof. A mismatch at application is refused, never re-based by the applier.
+
+Archive: 2, 15, 16, 33, 38, 61, 62, 63, 65, 68, 163.
+
+## 4. A delta enters only if it typechecks, and a new type compiles the whole lane
+
+A delta that does not typecheck does not enter: four cards reached the lane in one night without it. Cards compiled one at a time prove nothing together, because two cards that touch one file or define one type differently both compile alone and fail as a pair. A `Run` section that globbed one module and did not compile is how this was learned, and a card whose module sits in a subdirectory says so in its Run block.
+
+Archive: 42, 46, 46a, 46b, 55, 64, 66.
+
+## 5. A packet carries the card's text and the base bytes, never the product source
+
+The lab has the packet and the public record, not the product tree, so the packet carries the card's text and the base the patch applies to. What it does not carry is the product's own source file: the 03:20 cut shipped `FrameCadence.swift` at 6,943 bytes, the file with the card's change already applied, which is a disclosure rather than a packet. A packet carries at least one landing target, or it is not a card, and a card is cut only when its packet can stand alone. A superseded marker does not live inside the packet directory, because the marker changes the manifest it sits in.
+
+Archive: 40, 81, 109, 185, 187, 190, 193, 196, 200.
+
+## 6. A packet carries repo-relative paths, and every file matches its manifest
+
+A packet carries repo-relative paths only, because a machine path in a public packet is both a disclosure and a lie about where the file lives. Every file is compared with its own MANIFEST row before the card is queued: one packet declared two files at bytes it did not ship. A card is cut only when every file it names exists on the bridge tree.
+
+Archive: 110, 145, 151, 152.
+
+## 7. A card's name and its demand line ask for the same thing
+
+The card's name, its demand line and its acceptance sentence are one claim, and the gate measures them at the cut. Read-only work is cut as `review-` or `report-` and dispatched on its own; an `implement-` card asks for the delivery and carries no review word. The acceptance sentence is one measurable line, the SPEC's last, repeated word for word in the return. A card pins one state, not two, and two cards may land on the same field, in which case the packet says which one wins. A card names the file it touches, and no lane may already hold it.
+
+Archive: 76, 114, 154, 160, 161, 162, 164.
+
+## 8. Cut, recorded, in-product and taken are four states, and a card closes only when it is in the product
+
+A card is cut when its packet exists, recorded when its commit is on the bridge's origin/main, in-product when the fix is in the product tree, and taken when its return directory carries the artefact. `PACKAGED` and `LANDED` are two lines, never one. A new file alone is never landed, however green its run: six cards carried the retired `RUN-PROVEN` label with none of them in the product tree. A ledger row names the commit the bridge serves rather than the desk's local one, a line that names a served commit says when another card shares it, a missing returns row is a lag rather than a fact, and an id is free only when the returns tree is free too.
+
+Archive: 31, 51, 52, 72, 74, 83, 84, 138, 139.
+
+## 9. Placement is a queue row plus an i2i push, and the row says it was sent
+
+A placed card without a queue line is not placed: twelve cards sat in the labs' inboxes with every ledger row correct and no queue line, and 249 stalls traced to that pattern. A queue line alone is also not placement, because the labs read their messages rather than the queue files: 47 cards had a queue line and a claim count of zero. The row says whether the card was sent and when. A hand-edited queue stops closing, and the queue file is generated from the ledger. One queue row per card identity, a re-cut names the packet path it replaced, and a cut is not complete until its card is a row in the lab's queue. A card is cut when croupier's placement row exists, not when the patch is made. Whether a card was pushed is not measured by its name in an outbound message, and queue rows travel as data rather than as a patch.
+
+Archive: 82, 97, 116, 117, 120, 124, 125, 144, 189, 192, 201, 202.
+
+## 10. A green is a line the check printed, for the target the run executed
+
+A gate that measured nothing cannot go green: both privacy gates printed `files=0 findings=0 fail=0` and exited 0 on empty input, which is why a gate prints the counters it counted. An unconditional summary line is banned, because the shelf-load acceptance printed `PASS 6/6` outside any conditional and still printed it with four cases fallen. A verdict names a target the workflow executes and the run printed its own line for it: the T9 card named `hdr-presenter-tests`, the target was not in the suite's exec list, the block never ran, and the card stood as measured. A crash is not a red arm; an arm is red on its own diagnosis. A source arm measures the payload, or the card names it a text arm.
+
+Archive: 75, 112, 129, 141, 147, 153, 167, 170, 195.
+
+## 11. A check that runs after delivery is a report, not a check
+
+`queue-shape-check.py` was written at 13:19 and the 13:25 cut wrote the row with four cells instead of five and trailing whitespace on it: the check was right and simply not in the routine, so the first reader to see the red was somebody else. A gate is a gate, not a rule to keep in mind: nine re-cut rounds were spent on cards whose checks were advisory. A finding is cleared by changing the thing it found, never by narrowing the instrument that found it. A file name a card introduces is checked before the cut, four flights that came back without a verdict were a form the desk could have printed, and the `waiting on:` line is written from the last relay read rather than from memory.
+
+Archive: 47, 48, 71, 75, 177, 191, 205.
+
+## 12. A number travels with what counted it
+
+Every count names what it counts, and a total is summed from the per-file numbers printed beside it: round 193 printed per-file numbers that added to 39 and 7 above a total of 38 and 6, and the per-file lines were right. A count is never taken from a truncated output; a head, a tail or a LIMIT is a window that still prints a number of lines. A number is written with the commit it was counted at and the command that counted it: "68 rows" and "108 rows" for the same table were both true at different moments, and "service 215 pass" measured 216, 384 and 97 on the same tree depending on the target set. A card takes numbers from a recorded line, never the line itself, because two cards were placed carrying the owner's real plan line: a media file name, a capture path and a session id, on a public bridge. Deletions are stated by file with their count rather than as a total with a location. A `FAIL` counter is split by log section before it is counted, a line range is counted the way an editor counts it, aliveness is measured at the file the thing writes to, and the `n=` in a placement line is the number that card's own run printed.
+
+Archive: 10, 19, 26, 43, 67, 79, 80, 100, 107, 130, 149, 150.
+
+## 13. A file or a pin is named by four fields, and the hash says which kind it is
+
+A file is named by `(ref, sha256, git blob, lines)`, each labelled. Two people measured the same two files at the same ref and reported different hashes with identical line counts; nothing had diverged, they were different hash functions of the same bytes. A blob sha is read from the repo, never hashed from a download. A digest is measured before it is written and a pin is copied whole: a landed card carried a 41-character pin, a 40-character sha with a stray character typed by hand, and nothing failed because nothing checked it. A pin is computed on the file the reader will read and says which file that is; the 0833 packet pinned slices, and a digest of a slice proves the slice. A witness pin names the bytes it is evidence for. A sha in a queue row, a report or a message carries one of three states, and the record says which.
+
+Archive: 11, 36, 58, 69, 73, 78, 92, 113, 166, 168.
+
+## 14. A snapshot is not the record, and a copy is not the file
+
+The desk holds snapshots of the product trees, not the trees themselves. A stale copy nearly produced a card: `DemuxerPolicy.swift` existed on the bridge in two versions. A committed audit JSON carried a `/tmp/` path in an import error, which is a producer defect, not a record. Read the target tip's copy of a shared file before cutting a patch against it, and read the served page rather than a cached render.
+
+Archive: 28, 30, 36, 41, 57, 87, 89.
+
+## 15. The bridge carries product material and never personal data
+
+The bridge is public; that is a property, not an accident. What may travel is product material and digests, which are facts about bytes rather than the bytes. What may not is a home path, a media file name, a session id, a user name or any of the owner's own data. Two cards reached the public bridge with the owner's real plan line inside them and were withdrawn the same evening. A privacy allowance names one exact path and is pinned both ways; the gate's skip list is a finding, not a convenience. Which repositories travel is a grant with a scope: gorav material goes over the bridge, gor, middots and kni source does not, and a repository's visibility is checked before a field enters it.
+
+Archive: 27, 56, 101, 105, 115, 128, 134.
+
+## 16. No identifier enters the bridge, and a residue is decided rather than discovered
+
+A message id is a handle and still does not belong on a public surface: the returns ledger gained push and reply columns and put peer message ids into the public bridge, and a correction later cited the owner's own message identifier as proof. A snapshot copy of a commit carries the ids of the commit it copies; that residue is counted and decided by a person, never refused silently and never left unread. The list of values a restricted return must not publish cannot live on the bridge, so the gate takes it from a private file.
+
+Archive: 126, 127, 134, 198, 199, 203.
+
+## 17. A refusal from the gate that guards a push ends the push
+
+A push to bridge main ran on the line after the prepush script exited non-zero, and the gate that would have stopped it was never reached. A refusal is not a warning and no chain may reach the push without passing it. A required status check that did not run is not a pass: a push to bridge main went through with the required privacy check absent, the platform's own line on the push said the check was expected, and a hand run of the gate on the pushed tree afterwards reported fail=0, which is a report about a tree that was already public. A later run of the same check does not clear the tree it was already public in, and whoever pushed establishes whether the protection applies to the ref they pushed, because if it does not, every push has the same hole. The gate reads the cut in hand rather than the cut directory, because marking a historical packet superseded once looked like a new cut. A column has one owner, and a push names the columns it changed. `placed.tsv` is croupier's file and a cut carries no hunk of it, the receipt-manifest gate audits image claims as rows with a landing commit, and when the ledger touches a card's own text the packet carries the note.
+
+Archive: 90, 111, 133, 188, 197, 204, 206, 207.
+
+## 18. Re-read before you write, and a patch may not delete a line it does not own
+
+A file written from a copy taken before the last fetch silently drops a line someone else wrote. A patch cut on an older base carries its diff against that base, and the lines it does not own go with it: one patch deleted three log lines it had not written. A correction replaces the sentence it corrects rather than appending a second version, and `git diff --check` runs before every cut.
+
+Archive: 34, 41, 44, 106, 176, 182.
+
+## 19. An absence claim states the scope it scanned and the absence it means
+
+A search that returns nothing answers a narrower question than the one asked. `grep -E` alternation, a glob over one module and a `head` are all narrower than the tree they claim to have searched. "No caller" or "no reader" names the scope in the card's own words, and a new public case arrives with a caller scan that counts switches and default arms. Six cards added typed readers and passed their runs while the product used none of them. A "none", "no file" or "not reached" statement quotes the command and the output in the same message. A path is derived from its root rather than split out of a string, a threshold constant carries the space it was chosen in, two numbers are only comparable when their fill rules match, and a base red names the card's own symbols and nothing already red.
+
+Archive: 23, 24, 32, 39, 49, 50, 59, 77, 88, 94, 146, 171.
+
+## 20. A card's claim is only as wide as its evidence observes
+
+A card cannot claim a result its fixture never observes, and when the acceptance measures something the scope sentence does not cover, the scope sentence is the definition. Assert behaviour; assert wording only where the card's own text supplies the wording. Every clause names the packet file and line that supports it. A verification card states its falsifier, a guard card says it is a guard rather than a defect, and a card that claims a rule or an exemption ships a fixture that would fail if the change had been made the wrong way. A comparison-claiming packet carries both sides of the comparison, a card names who is accountable rather than who is authorised, a decision that reports a condition never repairs it and a card that asks for a report gets a report, and a card cannot attribute feedback to a party that never saw the packet. An answer to the architect goes in two places, and a channel definition names its recipient.
+
+Archive: 13, 25, 37, 99, 102, 123, 131, 135, 142, 143, 156, 165, 173, 174, 175, 180.
+
+## 21. Destructive changes and synthetic cards never go to a lab
+
+A card whose change can delete, expire or overwrite user data never goes to a lab. A synthetic card is never written. A change that nothing in the product reaches is preparation, not a product change, and it lands on the bridge without being dispatched. The labs exist for work that enters the product line: `cap-the-unsent-store` was cut, queued and pinned before anyone read what the store held. A queue carries a ranked backlog of cut-ready cards and a row outside the module set leaves the backlog rather than ageing in it, a card that needs the bridge is handed over as a file with its pin, a tool is pinned at its release point, and a card that adds a file carries its policy row.
+
+Archive: 3, 18, 40, 53, 93, 105, 136, 155, 158, 172, 178.
+
+## 22. A return is bytes or words, and the record says which
+
+A row that comes back carrying bytes carries its target tree and its integrator at the moment it returns, because a row that arrives without them cannot be routed and an empty cell fails nothing. A row that carries words and no artefact says `words-only <reason>` and leaves the `returned` family, so no queue and no count reads it as work waiting for a slot. Measured on 2026-12-23: of 112 rows saying `returned-unlanded awaiting-tree`, 47 carried words, 64 carried a claim about a commit and one carried work an integrator could pick up. `returned` is a transit state, and a return is bound to a packet commit rather than to a card name. Every return ends with a `waiting on:` line, a return lands in i2i or the group channel rather than on the desk's page, and the four states of a return are named separately in the round line.
+
+Archive: 5, 22, 91, 96, 121, 122, 169, 186, 208.
+
+## 23. A public row records the state change; the private ledger records the evidence
+
+A `DISPATCH.tsv` row may say what state a card is in. It does not carry the evidence, and it does not carry a column that answers nothing: `landed_at` was read as "still running" and produced eight wrong cards. A row records where a card went and what happened to it, not what the product contains, where in the product it lives, which product commit carried it, or why anyone decided anything. A blank cell is not an answer, an empty status means placed and not accepted, and a verdict that compares two lists asks for the lists rather than their counts. A derived cell is only as right as its source, so the source row is fixed rather than the copy. A feed row carries its state in the packet cell, a staleness card names the table and the column that would show product staleness, a queue row's action column is written for the reader, and a written record that names a packet beats a later-cut default. A decision line names who decided, and "owner" needs the owner's own record; lab numbers reach the state file, lab prose does not.
+
+Archive: 21, 74, 85, 86, 108, 118, 132, 140, 157, 179, 181, 184, 201, 209.
+
+## 24. The desk cannot run Mac, and a Mac claim is not a desk claim
+
+The desk host runs Linux; a Mac command names its runner user and covers every runner, and a Mac claim stays `NOT_RUN` on the desk with its prerequisite named. A `Run` section that globbed one module is the same defect in miniature. The desk's own limits are stated rather than worked around: a lost toolchain is reinstalled by one recorded command, a page is read from the rendered DOM because the accessibility tree is outgrown by the payload, and a row that needs a file too big for the box is a design order rather than a card. Authority for what is on the bridge is the placement report and the peer record rather than a page read, and a case that genuinely needs a page read goes to main.
+
+Archive: 9, 17, 29, 42, 70, 103, 137.
+
+## 25. This file: numbering, revisions, and where the archive lives
+
+Numbers are never reused and never renumbered, because citations resolve by number. An absent number is listed as absent, with the reason, in one line at the top of this file. Revisions live in `docs/bridge/DESK-RULES-REVISIONS.md`; history is not rules and does not belong in the file a person reads. Every archived section keeps its number, its text and its incident, and a rule in this file that has no archive entry is a rule with no reason and does not belong here.
+
+Archive: the file's own preamble and revision log.
+
+## Archive-only sections, and why
+
+Two sections carry no doctrine rule above, and both are in the archive with their number, their text and their incident. The test is not whether a section is about the product. It is whether it tells a reader what to do next time, or tells them what was true once.
+
+12, custody covers the C-level decoder path only, is a fact about the product that goes false the first time custody covers something else, and nothing in this desk will notice when it does. If custody's scope matters it belongs in the product's own documentation, where it can be wrong in public and be corrected.
+
+35, the branch a Workers Build targets, is the same thing with a shorter shelf life: a doctrine file that names a branch goes stale and then misleads.
+
+Everything else is a rule, including the ones that read like product decisions. 13 says a module that finds a timing sub-issue reports it and never repairs it, which is a standing instruction to a person. 18 says a row outside the module set leaves the backlog, which is a scope boundary that rows still arrive at. Both are now clauses in the rules above.
