@@ -6,8 +6,22 @@ card answers itself and nothing the lab does can be measured. So the bytes a pac
 commit has at that path: the packet names the base blob sha256 in its SPEC or pins, and the shipped file's own
 sha256 has to equal it. When they differ the gate says so by name and digest.
 
-Usage: check-packet-carries-base.py [packet dir ...]   (default: the cut directories this tree adds)
+Usage: check-packet-carries-base.py [packet dir ...]
+       check-packet-carries-base.py --all [--baseline PATH]
+       check-packet-carries-base.py --emit-baseline
+
+A gate is only as good as the file set it reads, so each mode says which one it read:
+  (no argument)  the cut directories this tree adds or changes, against origin/main and against the working tree.
+                 Nothing pending is PACKET_BASE_NO_CUT and green: a tools-only round cuts nothing.
+  --all          the whole packets/ corpus. This is the only mode that reads old packets. A packet that predates
+                 rule 193 and names no base blob is listed in tools/packet-base-baseline.txt, one packet directory
+                 per line, and the corpus scan counts it as baselined so the list can shrink while it is green.
+                 Two findings are never baselined: a shipped file whose bytes are not the base the packet names
+                 (PACKET_CARRIES_CHANGE) is red in every mode, in an old packet as much as in a new one.
+  --emit-baseline  print what --all would count as baselined, then exit 0: the packet directories whose unnamed
+                   findings are baselined, and the exact finding lines that are.
 """
+import argparse
 import hashlib
 import os
 import pathlib
@@ -17,8 +31,17 @@ import sys
 
 ROOT = pathlib.Path(os.environ.get("CUT_ROOT") or pathlib.Path(__file__).resolve().parent.parent)
 SHA = re.compile(r"\b([0-9a-f]{64})\b")
-HARNESS = re.compile(r"^(check\.py|mutate\.py|arm-gate\.py|check_[a-z0-9_]+\.py|witness-[a-z0-9_-]+\.swift|run\.sh|README\.md|SPEC\.md|SECRET-SCAN\.txt|dependencies\.txt|receipt\.txt|claim-fields\.txt|arms\.tsv|pins\.tsv|MANIFEST\.tsv)$")
+HARNESS = re.compile(r"^(check\.py|check\.mjs|mutate\.py|arm-gate\.py|check_[a-z0-9_]+\.py|weak\.py|probe_fail\.py|witness-[a-z0-9_-]+\.swift|run\.sh|README\.md|SPEC\.md|SECRET-SCAN\.txt|dependencies\.txt|receipt\.txt|claim-fields\.txt|arms\.tsv|pins\.tsv|MANIFEST\.tsv)$")
+# an arm's payload sits beside the base file: files/fixture/, files/fixtures/, files/slices/, files/arms/
+ARM_DIRS = {"fixture", "fixtures", "slices", "arms"}
 TEXT_EXT = {".md", ".tsv", ".txt"}
+
+CUT_GIT_DIFFS = (
+    ("diff", "--name-only", "origin/main...HEAD", "--", "packets/"),
+    ("diff", "--name-only", "--", "packets/"),
+    ("diff", "--name-only", "--cached", "--", "packets/"),
+    ("ls-files", "--others", "--exclude-standard", "--", "packets/"),
+)
 
 
 def declared_base(packet):
@@ -35,33 +58,118 @@ def declared_base(packet):
 
 
 def shipped(packet):
+    """The files a packet ships as the bytes under test. An arm's own fixture is the change applied by design."""
     for f in sorted(packet.rglob("*")):
         if not f.is_file() or f.suffix.lower() in TEXT_EXT or HARNESS.match(f.name):
             continue
-        if "fixtures" in f.parts:
+        if ARM_DIRS & set(f.parts):
             continue
         yield f
 
 
-def main(argv):
-    dirs = [pathlib.Path(a) for a in argv] or [pathlib.Path("packets")]
-    bad = checked = 0
+def cut_dirs_this_tree():
+    """The cut directories this tree adds or changes: committed against origin/main, plus the working tree."""
+    names = set()
+    for args in CUT_GIT_DIFFS:
+        r = subprocess.run(["git", *args], capture_output=True, text=True, cwd=str(ROOT))
+        if r.returncode != 0:
+            continue
+        for line in r.stdout.split("\n"):
+            parts = line.strip().split("/")
+            if len(parts) >= 2 and parts[0] == "packets":
+                names.add("/".join(parts[:2]))
+    return sorted(names)
+
+
+def all_cut_dirs():
+    """Every cut directory under packets/, so --all reads packet directories and not cut directories as packets."""
+    root = ROOT / "packets"
+    return [pathlib.Path("packets") / d.name for d in sorted(root.iterdir()) if d.is_dir()]
+
+
+def findings(dirs):
+    """([(kind, packet_dir, line)], files_checked): every shipped file that is not the base its packet names."""
+    out = []
+    checked = 0
     for d in dirs:
         for packet in sorted(p for p in (ROOT / d).glob("*") if p.is_dir()):
+            rel_packet = str(packet.relative_to(ROOT))
             base = declared_base(packet)
             for f in shipped(packet):
                 checked += 1
                 digest = hashlib.sha256(f.read_bytes()).hexdigest()
                 rel = str(f.relative_to(packet))
                 if base and digest not in base:
-                    print(f"PACKET_CARRIES_CHANGE {packet.name}/{rel} sha256={digest[:12]} base_named={','.join(sorted(x[:12] for x in base))}")
-                    bad += 1
+                    out.append(("PACKET_CARRIES_CHANGE", rel_packet,
+                                f"PACKET_CARRIES_CHANGE {packet.name}/{rel} sha256={digest[:12]} "
+                                f"base_named={','.join(sorted(x[:12] for x in base))}"))
                 elif not base:
-                    print(f"PACKET_BASE_UNNAMED {packet.name}/{rel}: the packet names no base blob sha256 to check against")
-                    bad += 1
-    print(f"packet_carries_base files={checked} violations={bad}")
-    print("PACKET_BASE_RED" if bad else "PACKET_BASE_OK")
-    return 1 if bad else 0
+                    out.append(("PACKET_BASE_UNNAMED", rel_packet,
+                                f"PACKET_BASE_UNNAMED {packet.name}/{rel}: the packet names no base blob sha256 "
+                                f"to check against"))
+    return out, checked
+
+
+def read_baseline(path):
+    """(packet dirs whose unnamed findings are baselined, exact finding lines that are baselined)."""
+    p = ROOT / path
+    dirs, lines = set(), set()
+    if not p.is_file():
+        return dirs, lines
+    for l in p.read_text(encoding="utf-8").split("\n"):
+        l = l.strip()
+        if not l or l.startswith("#"):
+            continue
+        (dirs if l.startswith("packets/") else lines).add(l)
+    return dirs, lines
+
+
+def main(argv):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("dirs", nargs="*")
+    ap.add_argument("--all", action="store_true", help="scan the whole packets/ corpus, with the baseline")
+    ap.add_argument("--baseline", default="tools/packet-base-baseline.txt")
+    ap.add_argument("--emit-baseline", action="store_true", help="print the packet dirs --all counts as baselined")
+    a = ap.parse_args(argv)
+
+    if a.dirs and (a.all or a.emit_baseline):
+        ap.error("give dirs, --all or --emit-baseline, not two of them")
+
+    if a.emit_baseline:
+        found, checked = findings(all_cut_dirs())
+        dirs = sorted({p for kind, p, _ in found if kind == "PACKET_BASE_UNNAMED"})
+        lines = sorted(line for kind, _, line in found if kind == "PACKET_CARRIES_CHANGE")
+        print("# packet directories whose unnamed findings are baselined")
+        for d in dirs:
+            print(d)
+        print("# exact finding lines that are baselined: an old packet that ships bytes other than the base it names")
+        for line in lines:
+            print(line)
+        print(f"packet_carries_base files={checked} baseline_dirs={len(dirs)} baseline_lines={len(lines)}")
+        return 0
+
+    if a.all:
+        found, checked = findings(all_cut_dirs())
+        frozen_dirs, frozen_lines = read_baseline(a.baseline)
+        bad = [(kind, p, line) for kind, p, line in found
+               if not ((kind == "PACKET_BASE_UNNAMED" and p in frozen_dirs) or line in frozen_lines)]
+        for _, _, line in bad:
+            print(line)
+        print(f"packet_carries_base files={checked} baselined={len(found) - len(bad)} violations={len(bad)}")
+        print("PACKET_BASE_RED" if bad else "PACKET_BASE_OK")
+        return 1 if bad else 0
+
+    dirs = [pathlib.Path(d) for d in a.dirs] if a.dirs else cut_dirs_this_tree()
+    if not dirs:
+        print("PACKET_BASE_NO_CUT no cut directory this tree adds or changes")
+        print("PACKET_BASE_OK")
+        return 0
+    found, checked = findings(dirs)
+    for _, _, line in found:
+        print(line)
+    print(f"packet_carries_base files={checked} violations={len(found)}")
+    print("PACKET_BASE_RED" if found else "PACKET_BASE_OK")
+    return 1 if found else 0
 
 
 if __name__ == "__main__":
