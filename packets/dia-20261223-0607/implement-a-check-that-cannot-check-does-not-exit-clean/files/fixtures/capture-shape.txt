@@ -1,5 +1,5 @@
 EVIDENCE n=5
-CLAIM public-surface=unchanged additions=unmeasuredstatus site=check-structure.sh:280
+CLAIM public-surface=unchanged additions=unmeasuredstatus site=PRIVATE-SITE
 CHECK name=the-unmeasurable-drift-has-its-own-exit result=PASS
 CHECK name=a-matching-lock-still-passes result=PASS
 CHECK name=a-drifted-lock-still-fails result=PASS

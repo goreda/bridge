@@ -1,2 +1,2 @@
 source	shipped_file	lines	bytes	sha256	what
-gor 2ddfc14e	-	-	-	-	the base this card is read against: tools/check-structure.sh at gor 2ddfc14e, the vendor-drift branch at :271-295, the missing-lock lines at :279-280 and the exit block at :300-304; the bytes travel over the private channel (rule 196)
+gor 0b5de6e7fb	-	-	-	-	the base this card is read against; the file, its bytes, its line ranges and its present behaviour travel over the private channel (rule 196), and the site the capture names is the one the private assignment gives

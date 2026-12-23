@@ -5,7 +5,7 @@ import sys
 arm, src = sys.argv[1], sys.argv[2]
 lines = open(src, encoding="utf-8").read().splitlines()
 if arm == "arm1":
-    lines = [l.replace("site=check-structure.sh:280", "site=check-structure.sh:297") for l in lines]
+    lines = [l.replace("site=PRIVATE-SITE", "site=OTHER-SITE") for l in lines]
 elif arm == "arm2":
     lines = [l.replace("public-surface=unchanged", "public-surface=changed") for l in lines]
 elif arm == "arm3":

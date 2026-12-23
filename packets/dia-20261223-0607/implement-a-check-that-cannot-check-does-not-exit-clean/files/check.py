@@ -13,7 +13,7 @@ def measure(path):
     checks = [l for l in lines if l.startswith("CHECK ")]
     body = claim[0] if len(claim) == 1 else ""
     out = {}
-    out[NAMES[0]] = ("site=check-structure.sh:280" in body and "additions=unmeasuredstatus" in body, "claim names the site and the addition")
+    out[NAMES[0]] = ("site=PRIVATE-SITE" in body and "additions=unmeasuredstatus" in body, "claim names the site and the addition")
     out[NAMES[1]] = ("public-surface=unchanged" in body, "claim says the surface beside it is unchanged")
     declared = None
     if len(ev) == 1:

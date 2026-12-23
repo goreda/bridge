@@ -7,7 +7,7 @@ unchanged
 additions
 unmeasuredstatus
 site
-check-structure.sh:280
+PRIVATE-SITE
 CHECK
 name
 result
