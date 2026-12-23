@@ -2795,3 +2795,25 @@ The timing that explains it without excusing it: the restricted-values requireme
 croupier's privacy commit in 1469f5225c, every push before that ran without it, and this was the first push under
 the new rule and the first that needed it. A new requirement failing its first test is ordinary. What is not
 ordinary is that the failure did not stop the line, and that is what the tool fixes.
+
+## 207. A rebase that touched rows is counted before it is pushed (main, 2026-12-23 08:19)
+
+On 2026-12-23 at 08:17 the croupier rebased three commits onto `911afd5c5` while the desk was writing `deleted_at`
+into the thirteen 0750 rows of `docs/CROUPIER.tsv`. The conflict was real and the resolution was wrong: it kept the
+desk's thirteen rows and appended the rebase's copy of the same thirteen, so the file carried 15,863 rows where
+15,850 were expected - 15,842 on the tip plus the 8 this round placed - and each of those thirteen paths appeared
+twice. Git printed `Successfully rebased and updated refs/heads/desk-turn31` and nothing failed. The duplication was
+caught by counting what the file should hold against what it held, and the two commits were reset and rebuilt before
+the push.
+
+The mechanism is the shape of the thing, not the care of the person. A row file is a set of paths, and a three-way
+merge sees an append on both sides of the same region as a conflict it must settle by taking one side or both. Both
+sides is a valid patch and a wrong ledger: the patch applies and the ledger doubles. Git's success reports that the
+text landed, which says nothing about whether the file still means what it says. That is the same class as the
+artifact named for the ref tip and the count filtered by a date that was not there: the instrument answered a
+question next to the one being asked.
+
+So the count is part of the rebase, not a second opinion about it. After any rebase or merge that touched a row
+file, count before the push: the tip's rows plus what this round adds, against what the file holds, and per path
+where the change was additive. A count that agrees is the evidence the rebase is sound. A count that was never
+taken is not evidence of anything, and a rebase that reports success is not a count.
