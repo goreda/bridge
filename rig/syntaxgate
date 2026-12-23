@@ -63,13 +63,22 @@ def main():
     ap.add_argument("--manifest", required=True)
     ap.add_argument("--swift-home", default=os.environ.get(
         "SWIFT_HOME", str(Path.home() / ".swift-check" / "swift-6.0.3-RELEASE-ubuntu22.04")))
+    ap.add_argument("--swiftc", default=None,
+                    help="the compiler to run; default is the toolchain home, then PATH")
     ap.add_argument("--selfcheck", action="store_true",
                     help="seed a syntax error into a scratch copy and require this gate to catch it")
     a = ap.parse_args()
 
-    swiftc = str(Path(a.swift_home) / "usr" / "bin" / "swiftc")
+    # Where the compiler is, in the order that cannot lie: an explicit --swiftc, then a toolchain home, then PATH. A runner
+    # with swiftc on PATH is the ordinary case on a Mac, and a gate that called that INVALID would be reporting the shape of
+    # its own configuration rather than the tree.
+    swiftc = a.swiftc or str(Path(a.swift_home) / "usr" / "bin" / "swiftc")
     if not Path(swiftc).is_file():
-        print("syntaxgate: INVALID - no swiftc at %s" % swiftc)
+        found = shutil.which("swiftc")
+        if found:
+            swiftc = found
+    if not Path(swiftc).is_file():
+        print("syntaxgate: INVALID - no swiftc at %s, in %s, or on PATH" % (swiftc, a.swift_home))
         return 2
 
     tree = Path(a.tree)
