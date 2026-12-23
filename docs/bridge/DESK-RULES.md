@@ -2624,3 +2624,9 @@ So a packet ships the file as the base commit has it. The card names the base co
 The T9 card named `hdr-presenter-tests`, and that target was not in `gor-full-tests`' exec-target list at all: the block never ran on that runner, and the card stood as measured anyway. Ops found it and added the target (`bd8a8c3a`). The gap between a workflow's list and a verdict's targets is `NOT_RUN`, never `pass`.
 
 So every target a verdict names is in the workflow's exec-target list, and the run's own output carries a line for it (`TARGET <name>`). `tools/check-verdict-targets.py` refuses both gaps by name and says the word `NOT_RUN`; `tools/test-check-verdict-targets.py` adds a target to the list and removes its output line, and the verdict goes red.
+
+## 196. A packet carries the card's text, never the base file (main, 2026-12-23 03:48)
+
+The base file goes to the lab over its own private channel. On the public bridge it raises the disclosure argument and the question of whether the lab builds its own clone, and neither is settled by putting the bytes there. So a packet carries the card's text, the wanted behaviour and the acceptance, and names the base commit and the base blob sha256 so the lab can check the bytes it already has.
+
+Rule 193's requirement that a packet ship the base bytes is superseded by this: the digest is named, the bytes travel privately. `tools/check-packet-no-base-bytes.py` is the gate and `tools/test-check-packet-no-base-bytes.py` its negative test: a packet carrying a base source file is red, a text-only packet is green.
