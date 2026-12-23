@@ -371,3 +371,4 @@ implement-a-missing-transfer-is-not-an-out-of-route-value	in2	packets/dia-202612
 implement-a-gate-with-no-capture-is-not-clean	1ns	packets/dia-20261222-1830/implement-a-gate-with-no-capture-is-not-clean	2026-12-22T18:30:00+0300	1134a34d4ddd3d9ef1c59fd8f0a8e28737348151bd6e4490906f748cdf254f44		
 review-the-receipt-line-resolves	1ns	packets/dia-20261223-0030/review-the-receipt-line-resolves	2026-12-23T00:30:00+0300	0061888dba61035b8af67b544e030e0981f13694e04b457e040d12059a00ec23		
 review-what-a-status-line-must-carry	1ns	packets/dia-20261223-0100/review-what-a-status-line-must-carry	2026-12-23T01:00:00+0300	76bca262e0f96199ff5b06c38d838ff983fd8834061e36b64f83e7ee2d6ccfd6		46c909d39d7542bd1d4e1b8403f37cf9157c6c6389a04825a162cfe530cb767c
+implement-expire-trims-the-cadence-samples	1ns	packets/dia-20261223-0320/implement-expire-trims-the-cadence-samples	2026-12-23T03:20:00+0300	fc8f2c1816634179e000f6c128d3a743f5e83bb134fe0056bf2e073f3cca4745		
