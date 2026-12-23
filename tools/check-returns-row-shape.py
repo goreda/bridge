@@ -51,6 +51,16 @@ def changed_rows(files):
 
 def main(argv):
     all_mode = "--all" in argv
+    # An argument this gate does not understand is refused, never ignored. `--ref HEAD` was read as a cut
+    # directory named HEAD and printed CUT_QUEUED_OK with cards=0, and a typo like `--change` for `--changed`
+    # would run the whole-tree mode in silence. A gate that reports success about an argument it never
+    # understood is worse than one that fails, because the green is the thing people act on (main, 2026-12-23 13:06).
+    _known = {'--all'}
+    _unknown = [a for a in argv if a.startswith("--") and a.split("=")[0] not in _known]
+    if _unknown:
+        print("BAD_ARG %s: this gate does not understand %s, so it did not run"
+              % (__file__.rsplit("/", 1)[-1], ", ".join(_unknown)))
+        sys.exit(2)
     argv = [a for a in argv if not a.startswith("--")]
     files = argv or [str(p.relative_to(ROOT)) for p in sorted(ROOT.glob("RETURNS-*.md"))]
     bad = checked = 0
