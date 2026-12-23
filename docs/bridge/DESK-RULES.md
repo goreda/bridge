@@ -2769,3 +2769,29 @@ green by moving the instrument, and each one leaves the defect in place with a s
 The instance behind the rule is small; the class is not. The 0419 row went public three times in one night, and
 twice the reason was that a check either did not exist or did not run on the path where the work happened. A
 check narrowed to clear its own finding would have made the third time quiet instead of loud.
+
+## 206. A refusal from the gate that guards a push ends the push, and no chain can reach the push without it (main, 2026-12-23 08:05)
+
+On 2026-12-23 at 07:58 a push to bridge main ran on the line after `tools/bridge-prepush.sh` exited non-zero. The
+gate had printed its refusal - `Set BRIDGE_PRIVACY_VALUES to a readable copy, or check out goreda/instinct, and run
+again` - and the next line of the same shell chain pushed anyway. What went public was two restricted locations in
+`RETURNS-1NS.md` and `docs/bridge/RETURN-TRANSFER-GAP.md`; they were live for four minutes and were removed in
+commit f1b2423d8, and the removal is not the point of this rule.
+
+The point is the mechanism. A gate that declines to certify has not passed, and a shell chain that reads its
+non-zero exit as a line in the scrollback is a mechanism in which the failure is invisible to the thing that
+depends on it. That is the same class as the artifact named for the ref tip, the count filtered by a date that was
+not there, and the gate that printed PASS while a class was NOT_RUN: each one reported something other than the
+thing it was guarding, and each one let a person proceed.
+
+So the shape is mechanical, not disciplinary. The push is not a bare `git push` any more: `tools/bridge-push.sh`
+is the path, and it cannot reach the push unless prepush exited zero. It refuses, before any push runs, when the
+restricted-values file is unset (prepush could not certify), when the worktree is not at the revision being pushed
+(prepush would measure a different tree), and when prepush exits non-zero for any reason. A reader who finds
+themselves typing `git push` in a chain after a checker has found the defect this rule is about; the answer is the
+tool, not more care.
+
+The timing that explains it without excusing it: the restricted-values requirement entered main with the
+croupier's privacy commit in 1469f5225c, every push before that ran without it, and this was the first push under
+the new rule and the first that needed it. A new requirement failing its first test is ordinary. What is not
+ordinary is that the failure did not stop the line, and that is what the tool fixes.
