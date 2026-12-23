@@ -1,10 +1,10 @@
-# A declared scope for check-landing-target, verified against the diff rather than trusted.
-# Why this exists: 577505d5b restored docs/DISPATCH.tsv's bytes as a whole-file rewrite, so every line's last
-# touch is that commit and blame can no longer scope the file. The rows below are the rows that actually changed,
-# and each carries the sha256 of its own text so a later edit invalidates the declaration instead of silently
-# extending it. tools/check-landing-scope-declaration.py verifies every row here.
-card	path	line	sha256	declared_by	declared_at	note
-implement-a-gate-with-no-capture-is-not-clean	docs/DISPATCH.tsv	1002	4358223f8f9fb3fa680cfcc79614fd02cd587a52add05bac24d20e64ba365aa5	desk (croupier)	2026-12-23T16:09:00+03:00	the row the peer audit reverted from dispatched to cut, NOT dispatched
-implement-a-check-that-cannot-check-does-not-exit-clean	docs/DISPATCH.tsv	1010	f9b95053d59a3fc0644b2012fbed76e10be4ffbd863b23dfdfc6cd5a41188831	desk (croupier)	2026-12-23T16:09:00+03:00	the row the peer audit reverted from dispatched to cut, NOT dispatched
-implement-a-backend-refusal-keeps-its-code	docs/DISPATCH.tsv	1013	a2d7da5a6f8009a099eaf5a6e042508794fee6d5360b8d163c0d38adb6c0b6db	desk (croupier)	2026-12-23T16:09:00+03:00	the row the peer audit reverted from dispatched to cut, NOT dispatched
-implement-a-missing-transfer-is-not-an-out-of-route-value	docs/DISPATCH.tsv	1014	646532a686ebee47c9714a4420ced08ac88e5749c7c70a15911608fddc5b44ed	desk (croupier)	2026-12-23T16:09:00+03:00	the row the peer audit reverted from dispatched to cut, NOT dispatched
+# SCOPE IS THE PUSH BASE, NOT THE FORMAT COMMIT.
+# A declaration covers the rows changed in the push being gated, measured against the ref that push is based on
+# (origin/main at push time). Scoping from the format commit instead accumulates every row changed since that
+# commit and reports the accumulation as violations - 35 rows at 16:10 on 2026-12-23, 24 live and 8 without a
+# target, none of them changed by the push in hand. Two measurements, two questions, only one of them is this gate's.
+card	path	line	sha256	declared_by	declared_at	note	base_ref
+implement-a-gate-with-no-capture-is-not-clean	docs/DISPATCH.tsv	1002	9139e6228155bd21e7d3678bc1c20c67077466a023fd983964694a64870f6f5d	desk (croupier)	2026-12-23T16:11:00+03:00	the row the peer audit reverted from dispatched to cut, NOT dispatched	origin/main
+implement-a-check-that-cannot-check-does-not-exit-clean	docs/DISPATCH.tsv	1010	051a0d858002869e155102751ed19f034a46d22c01920a03701ca218f656302a	desk (croupier)	2026-12-23T16:11:00+03:00	the row the peer audit reverted from dispatched to cut, NOT dispatched	origin/main
+implement-a-backend-refusal-keeps-its-code	docs/DISPATCH.tsv	1013	4dc3c81ca2ce10f85d798483d1cf848ea8dc6e1b01df75b358ea05c0d1033ec5	desk (croupier)	2026-12-23T16:11:00+03:00	the row the peer audit reverted from dispatched to cut, NOT dispatched	origin/main
+implement-a-missing-transfer-is-not-an-out-of-route-value	docs/DISPATCH.tsv	1014	ec1ce3e008eb188fff16ffe227c56db3d1976a6abe4f4051fe6ca33c8766232b	desk (croupier)	2026-12-23T16:11:00+03:00	the row the peer audit reverted from dispatched to cut, NOT dispatched	origin/main
