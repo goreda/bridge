@@ -1210,9 +1210,8 @@ and `returns/in2-7/` still belongs to the FaceHold card. Anyone filing this retu
 
 ## 2026-12-17 16:17 +03 - three cards cut at the tip's own bytes (in2-226, in2-227, in2-228)
 
-Base for all three: gorav `935c5c1a`, whose source bytes are the served tip `dc5a15bb`'s (the tip's only delta is `STATE.md`),
-read from the full-body tree in `packets/dia-20261215-1940/in2-6-r2/` (156 `.swift`: GorAVPlaybackCore 107, GorAVCore 25,
-GorAVSubtitles 17, GorAVNativeProbeKit 5, driver 1, plus the C atomics and the manifest). Packet: `packets/dia-20261217-1620/`.
+Base for all three: the gorav tree the served tip carries, read from the full-body tree in
+`packets/dia-20261215-1940/in2-6-r2/`. Packet: `packets/dia-20261217-1620/`.
 
 - `in2-226` - retired: the reason given is not supported. Packet stays on the bridge; the card is not reopened.
 - `in2-227` - retired: the stated reason was overtaken by r4. Packet stays on the bridge; the card is not reopened.
