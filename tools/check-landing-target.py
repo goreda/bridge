@@ -174,6 +174,19 @@ def packet_text(card):
 _BRIDGE_TREE = None
 
 
+KIND = re.compile(r"^\s*Kind:\s*([A-Za-z][A-Za-z-]*)", re.M)
+
+
+def card_kind(card):
+    """The kind the packet declares for itself. A report card asks for a reading, and a reading has no landing target.
+
+    This is the fourth state, and unlike the other three it is checkable from the tree: the packet says what it is. A card that
+    declares no kind gets no exemption - an unstated kind is not a report, it is a card nobody classified.
+    """
+    m = KIND.search(packet_text(card) or "")
+    return m.group(1).lower() if m else None
+
+
 def bridge_tree():
     global _BRIDGE_TREE
     if _BRIDGE_TREE is None:
@@ -319,6 +332,7 @@ def main():
     named_without = []
     dropped_by_exceptions = []
     shape2_unchecked = []
+    not_applicable = []
     shape2_missing = []
     # A private-declared row is the third state: the requirement is met and the verification cannot happen here. It is
     # counted and named on every run so the number never goes invisible; only an absent target is a violation.
@@ -359,6 +373,12 @@ def main():
         if has_target_without_the_exception_list(row_text, card, repo):
             dropped_by_exceptions.append(card)
         no_t += 1
+        # A report card lands nothing, so the requirement does not apply to it. Read the kind the packet declares rather than
+        # inferring it from the card's name or the row's prose, and exempt only a card that says "report".
+        kind = card_kind(card)
+        if kind == "report":
+            not_applicable.append(card)
+            continue
         if card in frozen:
             continue
         named_without.append(card)
@@ -394,6 +414,9 @@ def main():
     # reference, the requirement is met, and following it is not this checker's to do), absent (no target at all).
     print("landing_target_private_declared=%d%s" % (len(shape2_declared),
           (" refs=" + " ".join(ref for _, ref in shape2_declared)) if shape2_declared else ""))
+    print(f"landing_target_not_applicable={len(not_applicable)} kind=report"
+          + (f" {' '.join(not_applicable)}" if not_applicable else "")
+          + " (the packet declares itself a report: a reading lands nothing, so it has no target to have)")
     print(f"landing_target_desk_card_records={'visible' if where else 'NOT_VISIBLE'}"
           + f" unchecked={len(shape2_unchecked)}" + (f" {' '.join(shape2_unchecked)}" if shape2_unchecked else ""))
     if bad:
