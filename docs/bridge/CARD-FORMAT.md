@@ -28,3 +28,8 @@ is in, and does not see what it asked for. That is the correct trade: the record
 **Where the private material lives.** With the desk, and it travels with the bundle that declares it - never in the tree, and
 never to a lab except through the private channel. A gate that resolves a private-assignment declaration checks that the file
 exists in the desk's private directory and names the same card; a bundle that declares one carries the file.
+
+**The row declares its target.** A card in this format has no public card text, so rule 187 is answered by the DISPATCH row:
+`Landing target: private assignment <file>`. The check resolves it by existence and identity - the file is in the desk's
+private directory and it names the same card - so the row passes because the target is real, not because the check was told
+to look away.

@@ -6,7 +6,9 @@ the tree" with nothing to grep for, and the answer comes back "belirsiz", which 
 So the intake refuses the packet instead of the reader guessing later.
 
 A target is three things in the packet text: a repo name (gorav, gor, middots, in2tinct, bridge), a file
-path with an extension, and a symbol (a backticked identifier). A bridge target is resolved rather than
+path with an extension, and a symbol (a backticked identifier). A card in the private-card format has no public card text,
+so its DISPATCH row carries the declaration instead: `Landing target: private assignment <file>`, resolved by existence and
+identity in the desk's private directory - the file is there and it names the same card. A bridge target is resolved rather than
 matched: the path must be in the bridge tree and the symbol must be in that file, so a bridge card with an
 invented target fails the same way a product card with no target does. The product repos are not cloned
 here, so for those the triple is matched and the owner answers it. A row whose packet has no such triple is
@@ -143,7 +145,8 @@ def main():
         first = (row[idx["status"]].strip().split() or [""])[0].strip(";,")
         if first not in LIVE:
             continue
-        if has_target(packet_text(card), card):
+        row_text = row[idx["status"]] if idx.get("status") is not None and len(row) > idx["status"] else ""
+        if has_target(packet_text(card) + "\n" + row_text, card):
             with_t += 1
             continue
         no_t += 1
