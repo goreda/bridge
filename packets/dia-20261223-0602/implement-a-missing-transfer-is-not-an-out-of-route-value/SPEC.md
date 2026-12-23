@@ -11,7 +11,7 @@ here under another name.
 
 **What is being changed.** `ExportColourEvidence.probe(from:decoded:contract:)` at
 `Sources/gor/Picture/ExportColour.swift:69` states a transfer at `:73`. When the decoded probe carries no tag
-(`decoded.sourceTag == nil`) the line falls back to `decoded.transfer` and answers a value, so a transfer that was never
+(`decoded.sourceTag == nil`) the line falls back to `decoded.transfer` and answers a value, so a transfer that was not
 read arrives as one that was.
 
 The comment above the function, at `:61`-`:63`, says `transferIsProbed` is the caller's proof that the value was read and
