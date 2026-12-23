@@ -14,7 +14,7 @@ violation whose text is `drift unmeasurable`, and the exit block at `:300`-`:304
 it could not check reports the same answer as a check that checked and found nothing.
 
 The measurement behind this card is on the snapshot, not in the packet: the exported mirror `gorav/` carries no
-`source-lock.json` at all, while `archive/gor/Packages/gorav/source-lock.json` exists and names
+`source-lock.json`, while `archive/gor/Packages/gorav/source-lock.json` exists and names
 `Sources/GorAVSubtitles/SubtitleTypography.swift`; and the mirror's `Package.swift` has lost the `sources:` list of the
 `GorAVSubtitles` target where `archive/gor/Packages/gorav/Package.swift:66` names thirteen files. Same gap, seen from the
 package side. The tool that produces the mirror is not on this side: its path and bytes are unknown here, and finding it
@@ -57,7 +57,7 @@ Nothing else in the script changes.
 
 ## Out of scope
 
-The export tool itself, which is not in this tree, and whether the mirror is supposed to carry the file at all.
+The export tool itself, which is not in this tree, and whether the mirror is supposed to carry the file.
 
 ## What the packet carries
 
