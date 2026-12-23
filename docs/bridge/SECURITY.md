@@ -69,6 +69,20 @@ permissions bug. And protection on a repository where the only workflow is the p
 thing being required: it reads for personal data, it does not run the structure suites, the vendor manifest check, or a
 compile. Requiring a check is not the same as requiring the right checks.
 
+### A deliberate failure belongs on a branch of its own
+
+The first thing anyone does when proving that protection works is push a change that must be refused. Measured
+2026-12-23, and it cost an unrelated pull request its green: a deliberately failing fixture was put on main to prove the
+privacy check refuses it, the check refused it correctly, and a second pull request that had nothing to do with it went red
+- because main is in every open pull request's merge ref. The merge of main and that branch carried the fixture, the run
+read it, and the refusal landed on a change that never contained it. The fixture was then reverted, and the red stayed
+attached to the other pull request's history.
+
+So: prove a gate with a branch and a pull request that carry nothing else. Never put a deliberately failing file on main,
+and never on a branch anyone else is working from. A refusal is only evidence about the change it is attached to, and a
+merge ref is not that change - it is main plus the change, so anything red on main is red on every open pull request until
+somebody reverts it and rebuilds every merge ref.
+
 ## 4. Masking happens at the source
 
 A gate that finds a private value locates it and never quotes it. The report carries the file, the line, the kind and the
