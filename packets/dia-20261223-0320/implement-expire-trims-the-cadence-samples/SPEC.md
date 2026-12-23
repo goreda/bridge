@@ -1,13 +1,15 @@
 # implement-expire-trims-the-cadence-samples
 
-Kind: change. The product source this card is about travels inside this packet at
-`files/Sources/GorAVMetalPresenter/core/FrameCadence.swift`. The authority it rests on is the gorav lane's
-standing product-development grant, and the lane's own map of 2026-12-23 03:18 names the module.
+Kind: change. This card is the claim and its lines, not the file: product source does not enter the bridge in any
+form (rule 190, the owner's rule), so the reader opens the base commit in its own clone and reads the lines named
+below. The authority it rests on is the gorav lane's standing product-development grant, and
+the lane's own map of 2026-12-23 03:18 names the module.
 
 Base: gorav 7a353238743367701e7d84fc97eee1791b5d6ffe
 
-The base file is `snapshots/main-bytes/gorav-7a3532387-modules/Sources/GorAVMetalPresenter/core/FrameCadence.swift`
-at that sha, blob sha256 `c23a71f6ea1ec4cb63aa8c6bd30e2748abc9bae74879acd01f5b194c65cf0561`. The file in `files/Sources/` is those bytes with this card's change applied.
+The base file is `Sources/GorAVMetalPresenter/core/FrameCadence.swift` at that sha, blob sha256
+`c23a71f6ea1ec4cb63aa8c6bd30e2748abc9bae74879acd01f5b194c65cf0561`. That digest is how a reader checks the bytes
+are the ones this card was cut from; the bytes themselves are not in this packet.
 
 Integrator: the gorav architect. Target tree: goreda/gorav main. A return goes into that queue the day it comes
 back, and the DISPATCH row gains the landing sha when the change is in the tree - "returned" and "integrated" are
@@ -62,7 +64,7 @@ The line and its result are in `files/SECRET-SCAN.txt`.
 
 ## The patch this card wants delivered
 
-A patch to `Sources/GorAVMetalPresenter/core/FrameCadence.swift`: a private `ptsTimes` array beside
+A patch to `Sources/GorAVMetalPresenter/core/FrameCadence.swift` in the reader's own clone: a private `ptsTimes` array beside
 `ptsDeltas`, appended where a delta is appended, and a trim of `ptsDeltas` inside `expire(now:)` against the
 same `cutoff` the interval walk uses. Nothing else in the file changes.
 
@@ -73,7 +75,6 @@ question above.
 
 ## What the packet carries
 
-`files/Sources/GorAVMetalPresenter/core/FrameCadence.swift` (the product file with the change),
 `files/witness-main.swift` (the test), `files/check.py` (measures a returned capture),
 `files/fixtures/capture-shape.txt` (the record the witness prints on a green path), `files/arms.tsv` and
 `files/mutate.py` (one arm per rule), `files/pins.tsv`, `files/claim-fields.txt`, `files/dependencies.txt`,

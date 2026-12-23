@@ -1,4 +1,3 @@
 source	shipped_file	lines	bytes	sha256	what
-gorav 7a353238743367701e7d84fc97eee1791b5d6ffe	files/Sources/GorAVMetalPresenter/core/FrameCadence.swift	153	6943	5c62b0d35269e51eb5b1a8118b9b46001e515e9378df27465a649627d02024dd	the product file this card changes, its bytes at the base commit with this card's change applied
-the packet carries the product file this card changes; the shape capture is the record the witness prints on a green path	files/fixtures/capture-shape.txt	-	299	a47639cf2fc85c979c8b69c927524649ee89da92dfc5b2cdc3381c954e186380	shape only: header, claim, one CHECK line per assertion
+gorav 7a353238743367701e7d84fc97eee1791b5d6ffe	-	-	-	-	the base this card is read against: Sources/GorAVMetalPresenter/core/FrameCadence.swift at that sha, blob sha256 c23a71f6ea1ec4cb63aa8c6bd30e2748abc9bae74879acd01f5b194c65cf0561
 desk, the five arms applied to a capture	files/mutate.py	-	1148	01dee6664fbf194bbc509cc2a44e6317193d312eda6fd675ccc582cb91aa75d7	each arm as one field edit

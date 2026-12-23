@@ -2588,3 +2588,11 @@ The 03:20 cut was placed - 15 CROUPIER rows, a DISPATCH row, a patch - and the c
 So a cut is finished when the card is a row in the queue file of the lab the DISPATCH row names: `QUEUE-1NS.md` for `1ns`, `QUEUE-IN2TINCT.md` for `in2`. The row carries the card name, the packet path and one sentence naming the claim with its file and line, so the lab can start from the row alone.
 
 `tools/check-cut-is-queued.py` is the gate and `tools/test-check-cut-is-queued.py` its negative test: the same cut with an empty queue is red, with the row it is green. A cut whose card has no DISPATCH lab is red too, because then there is no queue that could have received it.
+
+## 190. A card packet does not carry a product source file (main, 2026-12-23 03:33)
+
+The 03:20 cut shipped `files/Sources/GorAVMetalPresenter/core/FrameCadence.swift` - the product's own bytes, in the public tree. The owner's rule is that product source stays off the bridge in any form, and the card did not need it: "FrameCadence.swift:74 trims `intervalSamples`, :33/:55 append `ptsDeltas` and :89 reads them whole, so the ratios are divided by a cadence measured over the session" is a complete card. The file was the desk being helpful in the one way it is not allowed to be.
+
+So a card names the file, the line and the base blob sha256, and the reader opens the base commit in its own clone. The digest is how the reader checks the bytes are the ones the card was cut from; the bytes do not travel.
+
+`tools/check-no-product-source.py` refuses anything under a packet's `files/Sources/`, any `.mjs .js .ts .tsx .lua .c .h .rs` file under `packets/`, and any `.swift` or `.py` that is not the desk's own harness (`check.py`, `mutate.py`, `arm-gate.py`, `check_*.py`, `witness-*.swift`). `tools/test-check-no-product-source.py` holds both directions. In `precut` it runs over the cut directories this tree adds, not the whole tree: the historical sweep of `packets/` is the croupier's, and on 2026-12-23 that sweep's size was **3951 files** (`no_product_source files=9226 violations=3951` over `packets/`).
