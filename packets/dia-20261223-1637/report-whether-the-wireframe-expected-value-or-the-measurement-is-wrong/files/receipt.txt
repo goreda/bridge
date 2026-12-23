@@ -1,1 +1,2 @@
-desk run: pending - written from run.sh's own line
+RECEIPT report-whether-the-wireframe-expected-value-or-the-measurement-is-wrong wrapper_checks=7 capture_expected=6 fail=0 mode=synthetic
+this packet measures the SHAPE of a return; the product's behaviour is the return's claim

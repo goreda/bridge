@@ -47,5 +47,9 @@ while IFS=$'\t' read -r arm name desc; do
     fi
 done < files/arms.tsv
 
-echo "RECEIPT $CARD wrapper_checks=$checks capture_expected=6 fail=$fails mode=$mode"
+{
+    echo "RECEIPT $CARD wrapper_checks=$checks capture_expected=6 fail=$fails mode=$mode"
+    echo "this packet measures the SHAPE of a return; the product's behaviour is the return's claim"
+} > files/receipt.txt
+cat files/receipt.txt
 [ "$fails" -eq 0 ]
