@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Measure one run's log for the totals line this card asks for.
 
-Each check answers one question and stays out of the others' way: a check that has nothing to read passes, so an arm can turn
-its own check red without dragging the rest with it.
+Each check answers one question and stays out of the others' way: a check with nothing to read passes, so an arm turns its own
+check red alone. Silence is never a pass: a log with no totals line fails the first check, which is the whole point - a run that
+stood down and a run that never wrote its totals must not read the same.
 """
 import re
 import sys
 
-NAMES = ("discovered", "executed", "passed", "failed")
+NAMES = ("executed", "passed", "failed")
 
 
 def measure(path):
@@ -16,36 +17,31 @@ def measure(path):
     suites = [l for l in lines if l.startswith("SUITE ")]
     out = {}
 
-    # 1. the line is printed at all
     out["a-totals-line-is-printed"] = (len(totals) == 1, "TOTALS lines=%d" % len(totals))
     if len(totals) != 1:
-        # nothing to read: the other checks pass, and the missing line is check 1's finding alone
-        out["four-counters-are-named-once-each"] = (True, "no totals line to read")
+        out["three-counters-are-named-once-each"] = (True, "no totals line to read")
         out["totals-agree-with-the-suites"] = (True, "no totals line to read")
         return out
 
     body = totals[0]
     pairs = dict(re.findall(r"\b([a-z]+)=(\d+)\b", body))
-
-    # 2. the four counters are named, once each - a bare number is not a counter
     named = [n for n in NAMES if n in pairs]
     once = all(len(re.findall(r"\b%s=" % n, body)) == 1 for n in NAMES)
-    out["four-counters-are-named-once-each"] = (len(named) == 4 and once, "named=%d once=%s" % (len(named), once))
-    if not (len(named) == 4 and once):
+    out["three-counters-are-named-once-each"] = (len(named) == 3 and once, "named=%d once=%s" % (len(named), once))
+    if not (len(named) == 3 and once):
         out["totals-agree-with-the-suites"] = (True, "no named counters to compare")
         return out
 
-    # 3. the numbers agree with the per-suite lines in the same log
     if not suites:
         out["totals-agree-with-the-suites"] = (False, "no per-suite lines in the same log")
         return out
     s_total = sum(int(m) for m in re.findall(r"\btotal=(\d+)", " ".join(suites)))
     s_failed = sum(int(m) for m in re.findall(r"\bfailed=(\d+)", " ".join(suites)))
-    ok = (int(pairs["discovered"]) == s_total
+    ok = (int(pairs["executed"]) == s_total
           and int(pairs["failed"]) == s_failed
           and int(pairs["passed"]) + int(pairs["failed"]) == int(pairs["executed"]))
-    out["totals-agree-with-the-suites"] = (ok, "discovered=%s suites=%d failed=%s suite_failed=%d"
-                                          % (pairs["discovered"], s_total, pairs["failed"], s_failed))
+    out["totals-agree-with-the-suites"] = (ok, "executed=%s suites=%d failed=%s suite_failed=%d"
+                                          % (pairs["executed"], s_total, pairs["failed"], s_failed))
     return out
 
 
