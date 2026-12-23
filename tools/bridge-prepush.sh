@@ -1,30 +1,49 @@
 #!/usr/bin/env bash
-# Run before a push that touches a ledger, queue or rules file.
-# The guard covers the two croupier ledgers as well: a placement push writes docs/CROUPIER.tsv and
-# docs/feed/placed.tsv, and leaving them out made a ledger push skip the privacy gate entirely (2026-12-23).
+# Run before every push. There is no skip.
 #
-# Why this exists: tools/check-bridge-privacy.py already had a MESSAGE_ID class, a negative test, and a rule saying a
-# hit is a stop - and it was wired only into tools/mirror-return.sh, which guards incoming returns. Nothing ran it on
-# the path that writes RETURNS-*, QUEUE-*, docs/DISPATCH.tsv or DESK-RULES.md, so four passes over one paragraph
-# looked at rows and never at the tree, and the owner's private message identifier reached a public file.
+# Why this exists: tools/check-bridge-privacy.py had a MESSAGE_ID class, a negative test and a rule saying a hit is
+# a stop, and it was wired only into tools/mirror-return.sh. Nothing ran it on the path that writes RETURNS-*,
+# QUEUE-*, docs/DISPATCH.tsv or DESK-RULES.md, so four passes over one paragraph looked at rows and never at the
+# tree, and the owner's private message identifier reached a public file.
 #
-# A rule in a file is not a check that runs. This is the check that runs.
+# Then this script decided whether to run by matching a list of ledger files, and on 2026-12-23 a placement push
+# that wrote docs/CROUPIER.tsv printed PREPUSH_SKIP and ran nothing - a ledger push skipping the check the ledger
+# rule exists for, with a line that reads like a status rather than a refusal.
+#
+# So the default is inverted. Every push is checked. The only paths that can pass unread are named exactly in
+# EXEMPT_PATHS with the reason, and the list is printed on every run so it has to be defended. A push whose
+# changed set cannot be determined is refused: nothing measured is not a pass (rule 129).
 set +e +u +o pipefail
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$root" || exit 2
 
-touched=$(git diff --name-only origin/main...HEAD 2>/dev/null; git diff --name-only 2>/dev/null)
-guard=$(printf '%s\n' "$touched" | grep -E '^(RETURNS-[A-Z0-9]+\.md|QUEUE-[A-Z0-9]+\.md|docs/DISPATCH\.tsv|docs/CROUPIER\.tsv|docs/feed/placed\.tsv|docs/bridge/DESK-RULES\.md)$' | sort -u)
-if [ -z "$guard" ]; then
-    echo "PREPUSH_SKIP no ledger, queue or rules file in this push"
-    exit 0
+# Exact paths, one per line, each with its reason. No prefixes: a prefix would hide every new file under it.
+EXEMPT_PATHS=""
+
+git rev-parse --verify origin/main >/dev/null 2>&1 || {
+    echo "PREPUSH_REFUSED origin/main does not resolve, so this push cannot say what it carries"
+    exit 1
+}
+touched=$( { git diff --name-only origin/main...HEAD; git diff --name-only; git ls-files --others --exclude-standard; } | sort -u )
+if [ -z "$touched" ]; then
+    echo "PREPUSH_REFUSED no changed path: a push that measured nothing has not passed"
+    exit 1
 fi
-echo "PREPUSH ledger/queue/rules push touches:"
-printf '  %s\n' $guard
+
+exempt_hit=""
+while IFS= read -r p; do
+    [ -z "$p" ] && continue
+    if printf '%s\n' "$EXEMPT_PATHS" | grep -Fxq "$p"; then exempt_hit="$exempt_hit $p"; fi
+done <<< "$touched"
+
+echo "PREPUSH checking $(printf '%s\n' "$touched" | wc -l | tr -d ' ') changed path(s)"
+if [ -n "$exempt_hit" ]; then
+    echo "PREPUSH exempt by name:$exempt_hit"
+fi
+
 # The restricted-value list is the second line of defence and it lives outside this repository: a checker that
-# carries the values it looks for is the next disclosure. A ledger push without it is refused, because the class
-# this push can carry is the class the list knows about - and a gate that silently ran only half its checks on
-# the surface where the leak happened is the gate that printed fail=0 tonight.
+# carries the values it looks for is the next disclosure. A push without it is refused, because the class this
+# push can carry is the class the list knows about.
 values="${BRIDGE_PRIVACY_VALUES:-${INSTINCT_CLONE:-/home/sandbox/work/instinct}/returns/RESTRICTED-VALUES.tsv}"
 if [ ! -r "$values" ]; then
     echo "PREPUSH_REFUSED the private restricted-value list is not readable at $values"
