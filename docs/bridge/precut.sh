@@ -92,7 +92,49 @@ python3 rig/syntaxgate --tree . --manifest rig/syntaxgate-manifest.txt --check-m
 if command -v swiftc >/dev/null 2>&1 || [ -n "${SWIFT_HOME:-}" ]; then
   python3 rig/syntaxgate --tree . --manifest rig/syntaxgate-manifest.txt --selfcheck || fail=1
 else
-  echo "SYNTAXGATE_NOT_RUN no swiftc and no SWIFT_HOME on this box - the parse gate did not run, and that is not a pass"
+  # The product parse gate has a home on gdb-mac and writes its verdict into the tree it measures, goreda/instinct, at
+  # docs/bridge/SYNTAX-GATE.txt. This box may hold no route to that file, and a box with no route is not a gate that did not
+  # run: it is a record this box cannot read. Three states, three sentences - a record that is missing is red, a record this
+  # box cannot reach is not this run's verdict, and either way the line names the route that would read it. The route is also
+  # in docs/bridge/GATE-ARTEFACTS.tsv, so the next reader does not have to guess which repo to look in.
+  SG_REPO="${INSTINCT_REPO:-/home/sandbox/work/instinct}"
+  # 2026-12-23: absence in a working tree is not absence at the ref. A clone that exists but is behind reports the record
+  # missing and turns a green gate red - a box reading a stale checkout is reporting on its checkout, not on the tree. So
+  # the record is read from the ref first, and only a ref that carries no record at all is a record never written.
+  SG_FILE="$SG_REPO/docs/bridge/SYNTAX-GATE.txt"
+  SG_TMP=""
+  if [ -d "$SG_REPO/.git" ]; then
+    SG_TMP=$(mktemp)
+    if git -C "$SG_REPO" show origin/main:docs/bridge/SYNTAX-GATE.txt > "$SG_TMP" 2>/dev/null; then
+      SG_FILE="$SG_TMP"
+    else
+      rm -f "$SG_TMP"; SG_TMP=""
+    fi
+  fi
+  if [ -n "$SG_FILE" ] && [ -f "$SG_FILE" ]; then
+    SG=$(grep -m1 -E '^SYNTAXGATE_(RAN|NOT_RUN)' "$SG_FILE" 2>/dev/null || true)
+    if [ -z "$SG" ]; then
+      echo "SYNTAXGATE_NOT_RUN the record at $SG_FILE carries no verdict line, so no parse was reported"
+      fail=1
+    else
+      echo "$SG"
+      case "$SG" in
+        SYNTAXGATE_NOT_RUN*)
+          echo "SYNTAXGATE_RED the product parse gate ran and did not parse - the line above is the verdict, not this box's excuse"
+          fail=1 ;;
+        *errors=0*) : ;;
+        *)
+          echo "SYNTAXGATE_RED the product parse gate reported parse errors - the line above is the verdict"
+          fail=1 ;;
+      esac
+    fi
+  elif [ -d "$SG_REPO/.git" ]; then
+    echo "SYNTAXGATE_NOT_RUN no verdict record at $SG_REPO/docs/bridge/SYNTAX-GATE.txt, in the working tree or at origin/main: the gate has written none at this ref"
+    fail=1
+  else
+    echo "SYNTAXGATE_UNREADABLE_HERE the product parse gate writes docs/bridge/SYNTAX-GATE.txt on goreda/instinct main; this box has no clone at $SG_REPO and no content surface, so it cannot read the record. Not a gate that did not run, and not this run's verdict."
+  fi
+  [ -n "$SG_TMP" ] && rm -f "$SG_TMP"
 fi
 echo "== the claim's fields are read by the checker (rule 177)"
 # Rule 177 is a gate, and this is where it runs: every packet this cut adds or changes must carry
