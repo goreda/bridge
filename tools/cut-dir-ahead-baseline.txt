@@ -1,0 +1,2 @@
+# Rule 191: cut directories named for a time later than the clock at the cut. Kept by name, not renamed.
+packets/dia-20261223-0345	named 03:45, cut at 03:33; placed on main 798e351b8 before the rule, and the CROUPIER rows name the path.

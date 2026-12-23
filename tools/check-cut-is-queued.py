@@ -6,9 +6,14 @@ The gate takes a cut directory (packets/<dia>-<hhmm>), finds the lab each card w
 docs/DISPATCH.tsv, and requires a queue row for that card in QUEUE-1NS.md (lab 1ns) or
 QUEUE-IN2TINCT.md (lab in2).
 
-Usage: check-cut-is-queued.py [cut dir ...]   (default: the newest cut dir this tree adds or changes)
+Usage: check-cut-is-queued.py [--ref] [cut dir ...]
+
+--ref reads the cut directories origin/main...HEAD adds or changes, so the gate still sees a cut after it is
+committed. Without it the gate reads only the uncommitted tree, which is how a cut reached main with no queue
+row on 2026-12-23 03:39. Rule 191 rides here too: a cut directory named for a time later than now is red.
 Exit 0 green, 1 red.
 """
+import datetime
 import os
 import pathlib
 import re
@@ -33,6 +38,14 @@ def labs():
     return {r.split("\t")[ci].strip(): r.split("\t")[li].strip() for r in lines[1:]}
 
 
+def ahead_frozen():
+    """Rule 191: cut directories named for a time later than the clock at the cut, kept by name and not renamed."""
+    p = ROOT / "tools/cut-dir-ahead-baseline.txt"
+    if not p.exists():
+        return set()
+    return {l.split("\t")[0].strip() for l in p.read_text(encoding="utf-8").split("\n") if l.strip() and not l.startswith("#")}
+
+
 def queued(card, queue):
     p = ROOT / queue
     if not p.exists():
@@ -40,9 +53,33 @@ def queued(card, queue):
     return any(m.group(1).strip() == card for m in (ROW.match(l) for l in p.read_text(encoding="utf-8").split("\n")) if m)
 
 
-def cut_dirs(argv):
+def stamp_ok(d):
+    """Rule 191: the directory name is the local clock at the cut, never a time that has not happened."""
+    m = re.search(r"dia-(\d{8})-(\d{4})$", d.name)
+    if not m:
+        return True, ""
+    try:
+        when = datetime.datetime.strptime(m.group(1) + m.group(2), "%Y%m%d%H%M")
+    except ValueError:
+        return False, "unreadable stamp"
+    now = datetime.datetime.now()
+    if when > now:
+        return False, f"named {when:%Y-%m-%d %H:%M} but the clock reads {now:%H:%M}"
+    return True, ""
+
+
+def ref_dirs():
+    base = os.environ.get("CUT_REF_RANGE", "origin/main...HEAD")
+    out = subprocess.run(["git", "diff", "--name-only", base, "--", "packets/"], capture_output=True, text=True).stdout
+    dirs = {"/".join(l.split("/")[:2]) for l in out.split("\n") if l.strip()}
+    return [pathlib.Path(d) for d in sorted(dirs)]
+
+
+def cut_dirs(argv, use_ref=False):
     if argv:
         return [pathlib.Path(a) for a in argv]
+    if use_ref:
+        return ref_dirs()
     out = subprocess.run(["git", "status", "--porcelain", "packets"], capture_output=True, text=True).stdout
     dirs = {"/".join(l.split()[-1].split("/")[:2]) for l in out.split("\n") if l.strip()}
     newest = sorted(d for d in dirs if d.startswith("packets/"))
@@ -51,12 +88,21 @@ def cut_dirs(argv):
 
 def main(argv):
     lab = labs()
-    dirs = cut_dirs(argv)
+    use_ref = "--ref" in argv
+    argv = [a for a in argv if not a.startswith("--")]
+    dirs = cut_dirs(argv, use_ref)
     if not dirs:
         print("CUT_QUEUED_NO_CUT no cut directory this tree adds or changes")
         return 0
     cards = bad = 0
     for d in dirs:
+        ok, why = stamp_ok(d)
+        if not ok and str(d) in ahead_frozen():
+            print(f"CUT_DIR_AHEAD_BASELINED {d}: {why}")
+            ok = True
+        if not ok:
+            print(f"CUT_DIR_AHEAD {d}: {why}")
+            bad += 1
         for sub in sorted(p for p in (ROOT / d).glob("*") if p.is_dir()):
             cards += 1
             card = sub.name
