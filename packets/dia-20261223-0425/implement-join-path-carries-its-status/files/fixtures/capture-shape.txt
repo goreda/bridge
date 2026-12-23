@@ -1,0 +1,7 @@
+EVIDENCE n=5
+CLAIM public-surface=unchanged additions=statusline site=sync.js:511
+CHECK name=the-join-path-carries-its-status result=PASS
+CHECK name=the-two-paths-beside-it-are-unchanged result=PASS
+CHECK name=capture-count-is-the-cards-count result=PASS
+CHECK name=each-check-has-its-own-name result=PASS
+CHECK name=each-field-is-carried-once result=PASS
