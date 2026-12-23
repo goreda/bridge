@@ -102,11 +102,8 @@ python3 tools/check-landing-target.py || fail=1
 python3 tools/check-packet-no-base-bytes.py || fail=1
 python3 tools/test-check-packet-no-base-bytes.py >/dev/null || fail=1
 python3 tools/check-packet-no-base-bytes.py --all | tail -1
-if [ -f docs/rig/VERDICTS.tsv ] && [ -f docs/rig/EXEC-TARGETS.tsv ] && [ -f docs/rig/RUN-OUTPUT.log ]; then
-  python3 tools/check-verdict-targets.py --verdict docs/rig/VERDICTS.tsv --targets docs/rig/EXEC-TARGETS.tsv --output docs/rig/RUN-OUTPUT.log || fail=1
-else
-  echo "VERDICT_TARGETS_NO_INPUT docs/rig/{VERDICTS.tsv,EXEC-TARGETS.tsv,RUN-OUTPUT.log} are not in the tree yet"
-fi
+RUN_LOG=${RIG_RUN_LOG:-ci-logs/run.log}
+python3 tools/check-verdict-targets.py --verdict "$RUN_LOG" --workflow .github/workflows/gor-full-tests.yml --ci-logs ci-logs || fail=1
 python3 tools/check-packet-carries-base.py $CLAIM_DIRS || fail=1
 python3 tools/test-check-packet-carries-base.py >/dev/null || fail=1
 python3 tools/check-cut-is-queued.py --ref || fail=1

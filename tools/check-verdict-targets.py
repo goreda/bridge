@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
-"""Rule 195: every target a verdict names is in the workflow's exec-target list and printed its own line.
+"""Rule 195: a target a verdict names is in the workflow and printed its own ci-log line.
 
-A verdict that names a target the runner never executes is not a verdict about that target: the T9 card named
-hdr-presenter-tests while gor-full-tests' exec-target list did not contain it, so the block never ran on that runner
-and the card still stood as measured. The gap between the list and the verdict is NOT_RUN, not pass.
+Ops' measurement, not a made-up format:
+  verdict      a run log carrying machine-readable `COMPILE_GATE ... target=<name> ...` lines
+  targets      the `run_target` blocks inside .github/workflows/gor-full-tests.yml (there is no separate tsv)
+  output       the gorav work area's ci-logs/: exec-<target>-<sha12>.log per target
 
-Usage: check-verdict-targets.py --verdict FILE --targets FILE --output FILE
-  verdict  one line per named target: `target=<name> result=<PASS|FAIL|NOT_RUN>`
-  targets  the workflow's exec-target list, one name per line
-  output   the run's own log; a target must print `TARGET <name>` on a line of its own
-Exit 1 when a verdict names a target that is absent from the list or absent from the output.
+For each target the verdict names: the workflow carries a run_target line for it, and ci-logs/exec-<target>-<sha12>.log
+exists and carries its own line. Either gap is NOT_RUN, never pass. When the three inputs are absent (the run has not
+finished) the gate says NO_INPUT and does not block - not blocking, but not silent either.
+
+Usage: check-verdict-targets.py --verdict LOG --workflow YML --ci-logs DIR [--sha SHA12]
 """
 import argparse
 import pathlib
@@ -17,27 +18,57 @@ import re
 import sys
 
 
+def workflow_targets(path):
+    text = pathlib.Path(path).read_text(encoding="utf-8", errors="replace")
+    out = set()
+    lines = text.split("\n")
+    for n, line in enumerate(lines):
+        if "run_target" not in line:
+            continue
+        rest = line.split("run_target", 1)[1].strip(": \t")
+        if rest and not rest.startswith("-"):
+            out.update(re.findall(r"[A-Za-z0-9][A-Za-z0-9_-]{2,}", rest))
+            continue
+        indent = len(line) - len(line.lstrip())
+        for nxt in lines[n + 1:]:
+            if not nxt.strip():
+                continue
+            if len(nxt) - len(nxt.lstrip()) <= indent and not nxt.strip().startswith("-"):
+                break
+            m = re.match(r"\s*-\s*([A-Za-z0-9][A-Za-z0-9_-]*)", nxt)
+            if m:
+                out.add(m.group(1))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--verdict", required=True)
-    ap.add_argument("--targets", required=True)
-    ap.add_argument("--output", required=True)
+    ap.add_argument("--workflow", required=True)
+    ap.add_argument("--ci-logs", required=True)
+    ap.add_argument("--sha", default="")
     a = ap.parse_args()
-    targets = {l.strip() for l in pathlib.Path(a.targets).read_text(encoding="utf-8").split("\n") if l.strip() and not l.startswith("#")}
-    out = pathlib.Path(a.output).read_text(encoding="utf-8")
+    if not (pathlib.Path(a.verdict).is_file() and pathlib.Path(a.workflow).is_file() and pathlib.Path(a.ci_logs).is_dir()):
+        print("VERDICT_TARGETS_NO_INPUT one of the three inputs is not there yet (verdict log, workflow, ci-logs)")
+        print("VERDICT_TARGETS_NO_INPUT")
+        return 0
+    named = set()
+    for line in pathlib.Path(a.verdict).read_text(encoding="utf-8", errors="replace").split("\n"):
+        if line.startswith("COMPILE_GATE"):
+            named.update(re.findall(r"target=([A-Za-z0-9_-]+)", line))
+    listed = workflow_targets(a.workflow)
+    logs = pathlib.Path(a.ci_logs)
     bad = 0
-    for line in pathlib.Path(a.verdict).read_text(encoding="utf-8").split("\n"):
-        m = re.search(r"target=(\S+)", line)
-        if not m:
+    for t in sorted(named):
+        if t not in listed:
+            print(f"VERDICT_TARGET_NOT_IN_WORKFLOW {t}: no run_target line in the workflow, so the gap is NOT_RUN")
+            bad += 1
             continue
-        name = m.group(1).strip()
-        if name not in targets:
-            print(f"VERDICT_TARGET_NOT_IN_WORKFLOW {name}: the exec-target list does not carry it, so the gap is NOT_RUN")
+        cand = sorted(logs.glob(f"exec-{t}-*.log")) if not a.sha else sorted(logs.glob(f"exec-{t}-{a.sha}.log"))
+        if not cand or not any(re.search(rf"^{re.escape(t)}\b|\bTARGET {re.escape(t)}\b", p.read_text(encoding="utf-8", errors="replace"), re.M) for p in cand):
+            print(f"VERDICT_TARGET_NO_LOG {t}: listed but ci-logs carries no exec-{t}-<sha12>.log line of its own, so the gap is NOT_RUN")
             bad += 1
-        elif not re.search(rf"^TARGET {re.escape(name)}$", out, re.M):
-            print(f"VERDICT_TARGET_NO_OUTPUT {name}: listed but the run printed no line of its own for it, so the gap is NOT_RUN")
-            bad += 1
-    print(f"verdict_targets violations={bad}")
+    print(f"verdict_targets named={len(named)} violations={bad}")
     print("VERDICT_TARGETS_RED" if bad else "VERDICT_TARGETS_OK")
     return 1 if bad else 0
 
