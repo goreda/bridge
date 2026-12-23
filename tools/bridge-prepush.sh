@@ -52,4 +52,8 @@ if [ ! -r "$values" ]; then
     exit 1
 fi
 BRIDGE_PRIVACY_VALUES="$values" python3 tools/check-bridge-privacy.py || { echo "PREPUSH_REFUSED check-bridge-privacy.py found a hit; a hit is a stop"; exit 1; }
+# A rule may not illustrate itself with a real coordinate (2026-12-23, three times in one day). The gate runs its own
+# proof first, so a gate that stopped being able to go red is caught here rather than trusted.
+python3 tools/test-check-rule-examples.py >/dev/null 2>&1 || { echo "PREPUSH_REFUSED the rule-example gate's own proof fails"; exit 1; }
+python3 tools/check-rule-examples.py || { echo "PREPUSH_REFUSED check-rule-examples.py found a rule illustrated with a real coordinate; a hit is a stop"; exit 1; }
 echo "PREPUSH_OK"
