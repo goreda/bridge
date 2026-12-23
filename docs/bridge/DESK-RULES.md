@@ -2940,9 +2940,13 @@ Four rows were changed on 2026-12-23 - file lines 1012, 1013, 1016 and 1017 of `
 at `9ff3c1baa` named four different lines, 1011, 1012, 1015 and 1016, and its read is right about what it found: line 1011 and
 line 1015, both `implement-lease-acquire-refusal-names-its-reason`, still carry a product source path with a symbol name and a
 product sha in the status cell and the same sha in `landing_commit`, and line 1016 still carries the design sentence "four
-refusal reasons in the order the SPEC writes them". Those three were never among the four changed, and they are not changed
-now: removing them is a deletion on his repository that only he can authorise, and the answer to his question is not ours to
-write.
+refusal reasons in the order the SPEC writes them". Those three were never among the four changed. **They are corrected now, and the correction is ours: it does not wait on him.**
+A routing cell is not product content, so cleaning one needs nobody's permission; only the packets carrying product content wait on
+his answer. Rows 1011 and 1015 lose the product path, the symbol name and both shas - the one in the status cell and the one in
+`landing_commit` - and row 1016 loses the design sentence. In each case the state change stays public and the sha moves to the
+private record the row now cites, `desk:card/<card>`, so the landing is still evidenced and the public tree no longer carries it.
+The earlier reading of this paragraph - that removing them needed his word - was this file asserting a block that does not exist,
+the same fault as the consent sentence above, in the other direction.
 
 The count in the commit message of `d0e2caa24` - 22 rows with a product path, 18 with a landing sha, 40 in total - is
 withdrawn here: it came from a filter that was not written down and it does not reproduce. The table below is the count,
