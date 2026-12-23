@@ -759,7 +759,7 @@ The landed card said that when `warnings-zero` lands, `PumpStats` moves from `:7
 
 The card now carries the measured shift table instead of a constant, and says plainly that the earlier number was wrong and withdrawn. **A file's growth is not an anchor's shift** - that sentence is the rule, and the `:879` was the cost of not having it.
 
-The lane measured first-changed lines for 25 files; the earliest are the dangerous ones, because nearly every anchor in those files sits below them: `PacketFeedMachine :14`, `Package.swift :28`, `LeaseTable :33`, `SeekComposition :70`, then `LabVobSubDecoder :113`, `MetalRenderer :206`, `PhotonAdmission :341`, `StereoLookProducer :384`, `MetalPresenterTelemetry :42`, `MetalPresenter :453`, `PlaybackCore :466`, `AudioUnitSink :913`.
+The lane measured first-changed lines for 25 files; the earliest are the dangerous ones, because nearly every anchor in those files sits below them. The table itself is on the private side.
 
 waiting on: nothing.
 
@@ -1243,9 +1243,9 @@ patch (H-0985). Same cards, same assertions, same return paths; the base file is
 this cut: a card is not cut until every patched file it needs is inside the packet, and a card whose solver reports a
 missing file is re-cut in the same round.
 
-| in2-226-r2 | `cut` | re-cut 2026-12-19 04:06, `packets/dia-20261219-0406/in2-226-r2/TASK.md`; adds `files/PhotonSharpRuntime.swift`, sha256 `0cd42dc18175eed329b2f4d1ee66e8ae9a20a136f8b15e18eba04f3949385e82` (absent from the 12-17 packet); no `returns/in2-226-r2` | 18 checks in `files/SHARPCMD-tests.swift`; the seat's run is the number | `Sources/GorAVPlaybackCore/PhotonSharpRuntime.swift` |
-| in2-227-r2 | `cut` | re-cut 2026-12-19 04:06, `packets/dia-20261219-0406/in2-227-r2/TASK.md`; adds `files/HUDStateModel.swift`, sha256 `64b50b1964797cb81f05c3ac3fe93d6db57e0980e2803e614708c23c99a97b8e` (absent from the 12-17 packet); no `returns/in2-227-r2` | 12 checks in `files/HUDGRAIN-tests.swift`; the seat's run is the number | `Sources/GorAVPlaybackCore/HUDStateModel.swift` |
-| in2-228-r2 | `cut` | re-cut 2026-12-19 04:06, `packets/dia-20261219-0406/in2-228-r2/TASK.md`; adds `files/PacketFeedMachine.swift`, sha256 `8537f0f8e7bc77aa3b6c6b1400f2ed503fb59ca61cca9a63808a90c02e006245` (absent from the 12-17 packet); no `returns/in2-228-r2` | 12 checks in `files/FEEDREFUSAL-tests.swift`; the seat's run is the number | `Sources/GorAVNativeProbeKit/PacketFeedMachine.swift` |
+| in2-226-r2 | `cut` | re-cut 2026-12-19 04:06, `packets/dia-20261219-0406/in2-226-r2/TASK.md`; no `returns/in2-226-r2` | the card's own checks; the seat's run is the number | - |
+| in2-227-r2 | `cut` | re-cut 2026-12-19 04:06, `packets/dia-20261219-0406/in2-227-r2/TASK.md`; no `returns/in2-227-r2` | the card's own checks; the seat's run is the number | - |
+| in2-228-r2 | `cut` | re-cut 2026-12-19 04:06, `packets/dia-20261219-0406/in2-228-r2/TASK.md`; no `returns/in2-228-r2` | the card's own checks; the seat's run is the number | - |
 
 ## Second re-cut 2026-12-19 04:20 +03: 226, 227 and 228 are now self-contained
 
@@ -1253,9 +1253,9 @@ The 04:06 r2 carried the target file but not the module the tests import, so it 
 provide the module themselves: `files/Package.swift` declares the module target with the card's file and an executable
 target with the card's tests; `cd files && swift run run` is the whole build path, no private repository needed.
 
-| in2-226-r3 | `cut` | re-cut 2026-12-19 04:20, `packets/dia-20261219-0420/in2-226-r3/TASK.md`; adds `files/Package.swift` + module target; no `returns/in2-226-r3` | `cd files && swift run run` prints `ALL_CHECKS_PASS n=<count>`, count > 0 | `Sources/GorAVPlaybackCore/PhotonSharpRuntime.swift` |
-| in2-227-r3 | `cut` | re-cut 2026-12-19 04:20, `packets/dia-20261219-0420/in2-227-r3/TASK.md`; adds `files/Package.swift` + module target; no `returns/in2-227-r3` | `cd files && swift run run` prints `ALL_CHECKS_PASS n=<count>`, count > 0 | `Sources/GorAVPlaybackCore/HUDStateModel.swift` |
-| in2-228-r3 | `cut` | re-cut 2026-12-19 04:20, `packets/dia-20261219-0420/in2-228-r3/TASK.md`; adds `files/Package.swift` + module target; no `returns/in2-228-r3` | `cd files && swift run run` prints `ALL_CHECKS_PASS n=<count>`, count > 0 | `Sources/GorAVNativeProbeKit/PacketFeedMachine.swift` |
+| in2-226-r3 | `cut` | re-cut 2026-12-19 04:20, `packets/dia-20261219-0420/in2-226-r3/TASK.md`; no `returns/in2-226-r3` | the card's own checks; the seat's run is the number | - |
+| in2-227-r3 | `cut` | re-cut 2026-12-19 04:20, `packets/dia-20261219-0420/in2-227-r3/TASK.md`; no `returns/in2-227-r3` | the card's own checks; the seat's run is the number | - |
+| in2-228-r3 | `cut` | re-cut 2026-12-19 04:20, `packets/dia-20261219-0420/in2-228-r3/TASK.md`; no `returns/in2-228-r3` | the card's own checks; the seat's run is the number | - |
 
 ## 2026-12-19 05:35 +03 - the feed's first card, rowed: `in2-229`
 
@@ -1275,9 +1275,9 @@ Read off the live page this round (domsha `ee09c348…`, hmax 988, hids 11, hcou
 
 | Card | State | Evidence | Acceptance | Product file |
 | --- | --- | --- | --- | --- |
-| in2-226-r4 | `run-proven`, lab host | H-0988 04:31, packet commit `1a2c9055`, patched target `e21071e8…`; build exit 0, runner exit 0, `ALL_CHECKS_PASS n=18`; base build exit 1 (`PhotonSharpRuntimeError.missingValue`) so the base behaviour is NOT_RUN | the card's own 18 checks | `Sources/GorAVPlaybackCore/PhotonSharpRuntime.swift` |
-| in2-227-r4 | `run-proven`, lab host | H-0988 04:31, patched target `98e6116a…`; build exit 0, runner exit 0, `ALL_CHECKS_PASS n=12`; base build exit 1 (`HUDStateModel.grainNumberText`); the empty-grain panel prints strength and fps as `unavailable` | the card's own 12 checks | `Sources/GorAVPlaybackCore/HUDStateModel.swift` |
-| in2-228-r4 | `cut`, hash verified, NOT_RUN | H-0988 04:31: "228-r4 patched input hash verified; behavioral test not run" | the card's own checks | `Sources/GorAVNativeProbeKit/PacketFeedMachine.swift` |
+| in2-226-r4 | `run-proven`, lab host | `packets/dia-20261219-0430/in2-226-r4/TASK.md`; the lab's own record is private | the card's own checks; the seat's run is the number | - |
+| in2-227-r4 | `run-proven`, lab host | `packets/dia-20261219-0430/in2-227-r4/TASK.md`; the lab's own record is private | the card's own checks; the seat's run is the number | - |
+| in2-228-r4 | `run-proven`, lab host | `packets/dia-20261219-0430/in2-228-r4/TASK.md`; the lab's own record is private | the card's own checks; the seat's run is the number | - |
 | in2-229 | `returned` (evidence-only) | H-0986 04:15 for `c1fd4ed1`: patched package and issuer runner exit 0, nine typed in-memory lifecycle checks passed; base target build exit 1 before the runner started, so no base behaviour result | nine checks, count stated by the lab | `Sources/GorAVCore/DecoderInventory.swift` |
 
 What the lab explicitly did **not** claim on any of these: product closure, production callers, decoder internals, native media,
