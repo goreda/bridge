@@ -9,22 +9,15 @@ Base: instinct unreproducible (no slice: the coordinates travel in the private a
 
 Integrator: the 1ns seat. Target tree: named in the private assignment.
 
-**The question, in shape.** A test drives a smoothing step over two consistent measurements and asserts where the
-result lands, at a tight tolerance. On the tree the gate ran, the result lands somewhere else: the measured value
-differs from the expected one by an amount no floating-point rounding explains. Either the expected value is not
-what a correct path should produce, in which case it is a stale or mis-derived constant and the card says what
-derivation it should have; or the measured value is not what a correct path produces, in which case the defect is
-in the code the test drives, not in the test.
-
-Which one it is has to come out of the evidence: the constants the code actually uses, the arithmetic that turns
-them into a measurement, and what the test's own name and comment claim the behaviour is. The private assignment
-carries the file, the line, the assertion and the two numbers.
+**The question, in shape.** A test asserts one number against another and they disagree. The card asks which of
+the two is wrong: an expectation that no longer describes what a correct path produces, or a measurement that a
+correct path should not produce. Which one it is has to come out of the evidence the private assignment carries;
+this packet states the shape of the question and the shape of a return, and nothing about the answer.
 
 ## The expected value is not to be moved to make the test pass
 
 This is written into the card because it is the failure mode the whole exercise exists to kill. A return that
-edits the expected value, or widens the tolerance, has not answered the question and is refused. The tolerance is
-tight on purpose: the difference the gate measured is not floating-point noise.
+edits the expected value, or widens the tolerance, has not answered the question and is refused.
 
 ## What the capture carries
 
