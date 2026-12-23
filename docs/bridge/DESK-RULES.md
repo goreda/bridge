@@ -2924,3 +2924,41 @@ one prints `RETURN_ROUTE returned_rows= missing= grandfathered= new= stale= word
 run, and the list may only shrink - a grandfathered row that has since been routed, or that has left the ledger, is
 a stale entry and the check is red until somebody removes it. The printed number is therefore the number of cards
 still unrouted, and it cannot drift from the truth in either direction.
+
+## 209. A row records where a card went, and the product content already on the rows is counted until the owner answers (main, 2026-12-23 11:06)
+
+Four rows carried three things that do not belong on a public row: a product source path with a symbol name in the status
+cell, `landed in gorav main at <sha>` with the same product sha in `landing_commit`, and a supersession reason that
+described the owner's decision and its design content. They were fixed on 2026-12-23, and the rule that came out of them is
+that a DISPATCH row records where a card went and what happened to it - not what the product contains, where in the product
+it lives, which product commit carried it, or why anyone decided anything. The supersession column is the one that keeps
+breaking this, because a supersession always has a reason and the reason is always somebody's thinking. His reasoning is
+never public whatever he decides about source: the owner's 2026-12-22 17:58 decision sanctions product source on this
+bridge, and it is not a decision that his own words about why a change was made may travel here.
+
+**The rest of the rows were measured and are left in place, by main's decision at 11:06.** Measured on `d0e2caa2456f2c5be858a0e6b923f97959e548d9`, and the filter is written here because a count without its filter is a number nobody can
+check: a path in the status cell means a token shaped like a path ending in `swift`, `py`, `lua`, `ts`, `m`, `h`, `json`,
+`sh`, `md` or `tsv`; a landing sha means a non-empty `landing_commit`; a path is called product when it contains
+`Sources/` or begins `core/` or `gorav/`, and harness otherwise.
+
+| shape | rows | cards |
+| --- | --- | --- |
+| a path in the status cell | 31 | 29 |
+| - of those, a product source path | 16 | 16 |
+| - of those, a harness path (`files/check.py`, `answers/test.py`, `tools/*.sh`) | 15 | 13 |
+| a non-empty `landing_commit` | 16 | 15 |
+| either shape, distinct cards | - | 42 |
+
+They stay because the question underneath them is the owner's and it is open: whether product content belongs on this
+public bridge. Removing 42 cards' worth of it is a deletion on his repository that only he can authorise, and doing it while
+his answer is outstanding would answer his question for him. So the rows are counted, listed by card in
+`docs/bridge/DISPATCH-PRODUCT-RESIDUE-20261223.tsv`, and tied to the question. When he answers, that list is the work: 42
+rows in one commit if he says remove, one line saying the state is known and deliberate if he says leave.
+
+The list names cards and shapes only. It does not repeat the product paths it counts, because a list of what is wrong with
+the rows would otherwise be one more place the same content sits.
+
+The four fixed rows are not the whole of their cards. `implement-a-backend-refusal-keeps-its-code` has an older row
+(dispatched 2026-12-22T16:00) that still carries a product path and two product shas in its status cell; it is counted in the
+42 and it is not fixed, because the fix was scoped to the four rows and this one was not among them.
+
