@@ -204,6 +204,7 @@ def main():
     # Group each row's spec by the repo it names.
     specs = {"bridge": [], "gorav": [], "instinct": []}
     row_spec = {}
+    tombstones = collections.Counter()
     for r in rows:
         path, src = r[0], r[1]
         if "@" not in src:
@@ -283,6 +284,13 @@ def main():
     detail = []
     for r in rows:
         path, src = r[0], r[1]
+        # A tombstone is a row for a file that is gone, carrying no ref at all and a deleted_at stamp (2026-12-23).
+        # It exists so the index says the file left without pointing a reader at the revision that held it - the
+        # withdrawn wireframe card's pins.tsv held the card's coordinates, and naming that sha in a public index
+        # republishes them. There are no bytes to check, so the row is counted and printed, never silently passed.
+        if src.strip() == "-" and len(r) > 5 and r[5].strip():
+            tombstones[path] += 1
+            continue
         if "@" not in src:
             wrong["unparsed"] += 1
             detail.append((path, src, "no repo@sha"))
@@ -352,6 +360,8 @@ def main():
           f"returns {len(ret_dirs)} unmarked {len(pulled)}")
     for d in placed_deliveries:
         print("DELIVERY-MISSING", d)
+    if tombstones:
+        print("TOMBSTONE rows=%d (no ref, deleted_at set: the file is gone and the row names no revision)" % len(tombstones))
     print("wrong sha: " + (" ".join(f"{k} {v}" for k, v in sorted(wrong.items()))
                            if wrong else "bridge 0 gorav 0 instinct 0"))
     # A row whose path has left HEAD but was there at the sha the row names is a true delivery record and the file
