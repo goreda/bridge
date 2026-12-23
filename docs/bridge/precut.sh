@@ -108,6 +108,7 @@ python3 tools/test-check-packet-carries-base.py >/dev/null || fail=1
 python3 tools/check-cut-is-queued.py --ref || fail=1
 python3 tools/test-check-cut-is-queued.py >/dev/null || fail=1
 python3 tools/test-check-landing-target.py >/dev/null || fail=1
+python3 tools/test-check-landing-target-bridge.py >/dev/null || fail=1
 python3 tools/check-returns-row-shape.py || fail=1
 python3 tools/test-check-returns-row-shape.py >/dev/null || fail=1
 echo "== recorded / taken (rule 72)"

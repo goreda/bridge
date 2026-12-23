@@ -5,8 +5,11 @@ A card without a landing target cannot be answered by anyone: the tree owner is 
 the tree" with nothing to grep for, and the answer comes back "belirsiz", which is not an answer.
 So the intake refuses the packet instead of the reader guessing later.
 
-A target is three things in the packet text: a repo name (gorav, gor, middots, in2tinct), a file path
-with an extension, and a symbol (a backticked identifier). A row whose packet has no such triple is
+A target is three things in the packet text: a repo name (gorav, gor, middots, in2tinct, bridge), a file
+path with an extension, and a symbol (a backticked identifier). A bridge target is resolved rather than
+matched: the path must be in the bridge tree and the symbol must be in that file, so a bridge card with an
+invented target fails the same way a product card with no target does. The product repos are not cloned
+here, so for those the triple is matched and the owner answers it. A row whose packet has no such triple is
 red unless its card is named in tools/no-landing-target-baseline.txt, the frozen set counted when the
 rule went in; that file shrinks each melt round and the gate is fully red at zero.
 """
@@ -18,10 +21,15 @@ import sys
 
 LIVE = {"dispatched", "placed", "sent", "ready", "held", "returned", "returned-unlanded",
         "landed", "accepted", "parked", ""}
-REPO = re.compile(r"\b(gorav|middots|in2tinct|gor)\b")
+REPO = re.compile(r"\b(gorav|middots|in2tinct|gor|bridge)\b")
+PRODUCT_REPO = re.compile(r"\b(gorav|middots|in2tinct|gor)\b")
+BRIDGE_REPO = re.compile(r"\bbridge\b")
 PATH = re.compile(r"(?:Sources/)?[A-Za-z0-9_][A-Za-z0-9_./-]*\.(?:swift|py|ts|tsx|js|json|md|tsv)")
 SYM = re.compile(r"`([A-Za-z_][A-Za-z0-9_.]{3,40})`")
 NOT_A_SYMBOL = (".swift", ".py", ".ts", ".md", ".json", ".tsv", ".sh")
+# A bridge record names its rows and its files, and those carry hyphens: `returned-accepted`, `packets/...`. The
+# product symbol form stays as it was; this wider form is used only where a bridge target is resolved.
+BRIDGE_SYM = re.compile(r"`([A-Za-z_][A-Za-z0-9_.-]{3,60})`")
 
 
 _TREE = None
@@ -55,10 +63,40 @@ def packet_text(card):
     return text
 
 
+_BRIDGE_TREE = None
+
+
+def bridge_tree():
+    global _BRIDGE_TREE
+    if _BRIDGE_TREE is None:
+        out = subprocess.run(["git", "ls-tree", "-r", "--name-only", "origin/main"],
+                             capture_output=True, text=True).stdout
+        _BRIDGE_TREE = set(out.split("\n"))
+    return _BRIDGE_TREE
+
+
+def bridge_resolves(paths, syms):
+    """A bridge target the bridge cannot answer is not a target: the path is in the tree and the symbol is in the file."""
+    tree = bridge_tree()
+    for path in paths:
+        if path not in tree:
+            continue
+        text = subprocess.run(["git", "show", "origin/main:" + path], capture_output=True, text=True).stdout
+        for sym in syms:
+            if sym in text:
+                return True
+    return False
+
+
 def has_target(text):
     paths = [p for p in PATH.findall(text) if not p.startswith(("packets/", "files/"))]
     syms = [s for s in SYM.findall(text) if not s.endswith(NOT_A_SYMBOL)]
-    return bool(paths) and bool(REPO.search(text)) and bool(syms)
+    if not paths or not REPO.search(text):
+        return False
+    if PRODUCT_REPO.search(text):
+        return bool(syms)
+    bridge_syms = [s for s in BRIDGE_SYM.findall(text) if not s.endswith(NOT_A_SYMBOL)]
+    return bridge_resolves(paths, bridge_syms)
 
 
 def main():
