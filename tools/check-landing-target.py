@@ -36,7 +36,7 @@ LIVE = {"dispatched", "placed", "sent", "ready", "held", "returned", "returned-u
 REPO = re.compile(r"\b(gorav|middots|in2tinct|gor|bridge)\b")
 PRODUCT_REPO = re.compile(r"\b(gorav|middots|in2tinct|gor)\b")
 BRIDGE_REPO = re.compile(r"\bbridge\b")
-PATH = re.compile(r"(?:Sources/)?[A-Za-z0-9_][A-Za-z0-9_./-]*\.(?:swift|py|ts|tsx|js|json|md|tsv)")
+PATH = re.compile(r"(?:Sources/)?[A-Za-z0-9_][A-Za-z0-9_./-]*\.(?:swift|py|ts|tsx|mjs|js|json|md|tsv)")
 # A symbol is a name that exists in a tree: it carries a dot or an underscore, or it is a call form. A backticked ordinary
 # word from prose (`executed`, `failed`) is not a symbol, and accepting it made the matcher read English as code.
 SYM = re.compile(r"`([A-Za-z_][A-Za-z0-9_]*(?:[._][A-Za-z0-9_]+)+|[A-Za-z_][A-Za-z0-9_]*\(\)?)`")
