@@ -40,6 +40,19 @@ them, and a hash is proof the bytes existed, never a way to obtain them. A retur
 not a return yet: its row stays in the returned family with the reason word `awaiting-bytes`, and the desk asks for
 the bytes instead of recording a landing it cannot perform.
 
+### Where the bytes are kept, once they arrive (2026-12-23)
+
+This is the fifth instance of the same pattern as the four above: a place that looks like a shelf and is a table.
+`/downloads` and `/tmp` are wiped on every reinstall, and the desk kept returned archives there. Eight returned
+archives were received, re-hashed or applied by this desk, and then lost when the box was rebuilt; the digests survived
+in the record, which is how the loss was found - and which is why the digests read as delivery.
+
+So: anything that has to survive the next reset goes to the repository or to a durable store, and a returned archive
+that is in neither of those two places is not received - it is borrowed.
+
+The order is: receive, copy into the durable store, verify `SHA256SUMS` there, and only then write the row. A row
+written from bytes that live only in a scratch path is a row that will cite nothing by the next rebuild.
+
 ## How the desk reads it, every round
 
 1. `git fetch origin` and read `returns/inbox/` from the fetched tree, not from a working copy.
