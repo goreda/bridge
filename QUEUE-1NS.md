@@ -2748,7 +2748,7 @@ lands the card goes without another word from anyone. This line does not read "r
 
 ## Packet pairs, settled 2026-12-23
 
-Two packet directories exist for each of these cards. The rule is 200: a written record that names a packet beats the later-cut default, and the default only settles pairs where nothing was written. One pair is not here because it is still open - `implement-interval-walk-starts-at-the-window-edge`, where this file names the earlier packet twice and `docs/DISPATCH.tsv:916` records the later as its replacement; it goes to whoever cut that card with both lines, and both rows stay as they are until they answer.
+Two packet directories exist for each of these cards. The rule is 201: a written record that names a packet beats the later-cut default, and the default only settles pairs where nothing was written. One pair is not here because it is still open - `implement-interval-walk-starts-at-the-window-edge`, where this file names the earlier packet twice and `docs/DISPATCH.tsv:916` records the later as its replacement; it goes to whoever cut that card with both lines, and both rows stay as they are until they answer.
 
 Settled by the default (later cut current, earlier superseded), 15:
 

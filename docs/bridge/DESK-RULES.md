@@ -2670,7 +2670,7 @@ Rule 199, exception recorded (main, 2026-12-23 06:43): a snapshot may keep his w
 
 Rule 199, made mechanical (main, 2026-12-23 06:43): `tools/bridge-prepush.sh` runs `tools/check-bridge-privacy.py` before any push that touches `RETURNS-*`, `QUEUE-*`, `docs/DISPATCH.tsv` or this file. The check existed, had a negative test, and carried a rule saying a hit is a stop; it was wired only into `tools/mirror-return.sh`, which guards incoming returns, so nothing looked at the tree when a ledger was edited. A rule in a file is not a check that runs.
 
-## 200. A written record that names a packet beats the later-cut default (main, 2026-12-23 07:01)
+## 201. A written record that names a packet beats the later-cut default (main, 2026-12-23 07:01)
 
 Twenty-two cards have two packet directories on the bridge, and the queue was silent about most of them: 13 pairs where it named neither, 7 where it named one and not the other, one where it named both, one where it named one as superseded. A pair with no rule is not twenty-two questions for a cut owner; it is a queue with no default.
 
