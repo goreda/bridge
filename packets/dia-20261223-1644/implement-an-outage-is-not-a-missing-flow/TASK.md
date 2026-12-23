@@ -1,14 +1,13 @@
 # implement-an-outage-is-not-a-missing-flow
 
-Project: the app service tree. Kind: change.
+Project: the tree the private assignment names. Kind: change.
 
-Base: private unreproducible (no slice: the two file contents travel in the private assignment)
+Base: private unreproducible (no slice: the inputs travel in the private assignment)
 
-Make the route answer two different things for the two different situations: the install has no such flow, and a request
-inside the route threw. The first answer does not change; the second stops pretending to be the first. The routes that
-already answer specifically are left alone.
+Open the private assignment first: it carries the question, the inputs with their base, and the acceptance. This packet
+carries the route only.
 
-Run `bash run.sh` first: it needs nothing outside this directory and measures the shape of a capture, not the product. The
-product evidence is your own run, and the return names the run it came from.
+Run `bash run.sh` before anything else: it needs nothing outside this directory and measures the shape of a capture, not the
+product. The product evidence is your own run, and the return names the run it came from.
 
-Return the shape `files/claim-fields.txt` names, with a verdict for each of the two cases.
+Return the shape `files/claim-fields.txt` names, with a verdict for each case the private assignment states.

@@ -1,5 +1,5 @@
 EVIDENCE n=4
-CLAIM verdict=not-configured-unchanged expected=unavailable measured=unavailable run=demo-000 case=not-configured basis=the-route-already-answers-this-and-the-card-does-not-change-it
-CLAIM verdict=interrupted-answers-differently expected=differently measured=differently run=demo-001 case=interrupted basis=the-request-threw-and-the-answer-must-not-be-byte-identical-to-the-not-configured-one
+CLAIM verdict=alpha-holds expected=value-a measured=value-a run=demo-000 case=alpha basis=the-first-case-is-carried-and-its-own-answer-with-it
+CLAIM verdict=beta-holds expected=value-b measured=value-b run=demo-001 case=beta basis=the-second-case-is-carried-and-its-own-answer-with-it
 CHECK name=both-cases-are-carried result=PASS
 CHECK name=each-case-names-its-own-answer result=PASS
