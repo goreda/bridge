@@ -2630,3 +2630,11 @@ So every target a verdict names is in the workflow's exec-target list, and the r
 The base file goes to the lab over its own private channel. On the public bridge it raises the disclosure argument and the question of whether the lab builds its own clone, and neither is settled by putting the bytes there. So a packet carries the card's text, the wanted behaviour and the acceptance, and names the base commit and the base blob sha256 so the lab can check the bytes it already has.
 
 Rule 193's requirement that a packet ship the base bytes is superseded by this: the digest is named, the bytes travel privately. `tools/check-packet-no-base-bytes.py` is the gate and `tools/test-check-packet-no-base-bytes.py` its negative test: a packet carrying a base source file is red, a text-only packet is green.
+
+## 197. A gate was narrowed once, on the record, and the narrowing cannot be switched off by the thing it checks (main, 2026-12-23 06:12)
+
+Rule 196's gate read the cut directory as the cut in hand, so marking a historical packet superseded (the marker has to live inside the packet directory) put that packet's own pre-196 bytes back in scope and turned the gate red on the honest fix. The response to that red would have been to delete the marker, which is how a record gets lost.
+
+So `tools/check-packet-no-base-bytes.py` now works at packet level rather than cut-directory level, and skips a packet whose only change is `SUPERSEDED.md` and its `MANIFEST.tsv` row. Main's condition is part of the rule: the skip applies only when no `QUEUE-*.md` row and no `docs/DISPATCH.tsv` row still names that packet without saying `superseded` or `closed`. When one does, the gate prints `MARKER_ONLY_REFUSED <packet>` and scans the packet anyway - a packet cannot be both marked done and still the card. Every skip and every refusal prints the packet path, not just the word.
+
+`tools/test-check-packet-no-base-bytes.py` holds four arms: a packet with a base file red, a text-only packet green, a marked packet a queue row still calls the card red with `MARKER_ONLY_REFUSED`, and a marked packet whose row says superseded green with `MARKER_ONLY_EXCLUDED`.

@@ -19,27 +19,53 @@ SOURCE_EXT = {".swift", ".js", ".mjs", ".ts", ".py"}
 HARNESS = re.compile(r"^((check|mutate|gate|arm|run|gen|verify)[-_a-z0-9]*\.py|witness-[a-z0-9_-]+\.swift)$")
 
 
+def _names_current(packet):
+    """True when a queue row or a dispatch row still names this packet as the card.
+
+    Main, 2026-12-23 06:12: a SUPERSEDED.md marker must not become a way to switch this check off. A packet cannot be
+    both marked done and still the card: if QUEUE-*.md or docs/DISPATCH.tsv names it without saying superseded or
+    closed, the marker buys nothing and the packet is scanned like any other.
+    """
+    needle = str(packet)
+    for name in ("docs/DISPATCH.tsv",):
+        f = ROOT / name
+        if f.is_file():
+            for line in f.read_text(encoding="utf-8", errors="replace").splitlines():
+                if needle in line and "superseded" not in line.lower() and "closed" not in line.lower():
+                    return True
+    for f in sorted(ROOT.glob("QUEUE*.md")):
+        for line in f.read_text(encoding="utf-8", errors="replace").splitlines():
+            if needle in line and "superseded" not in line.lower() and "closed" not in line.lower():
+                return True
+    return False
+
+
 def changed_dirs():
     """Only the cut directories this tree adds or changes: the historical corpus does not block a new cut."""
     out = subprocess.run(["git", "diff", "--name-only", "origin/main...HEAD", "--", "packets/"], capture_output=True, text=True).stdout
     dirty = subprocess.run(["git", "status", "--porcelain", "packets"], capture_output=True, text=True).stdout
     paths = [l for l in out.split("\n") if l.strip()]
     paths += [l.split()[-1] for l in dirty.split("\n") if l.strip()]
-    dirs = {"/".join(l.split("/")[:2]) for l in paths}
-    # 2026-12-23: a historical packet that gains only its superseded marker is not a cut in hand. Without this,
-    # marking an old packet (main's order: the marker lives inside the packet directory) turns the whole gate red on
-    # bytes that were sent before rule 196 existed, and the honest response to a red like that is to delete the
-    # marker - which is how the record gets lost. Narrow on purpose: one file name, and only when it is the sole
-    # change in that directory.
-    marker_only = set()
+    # packet level, not cut level: a cut directory holds several packets and touching one of them must not put its
+    # neighbours in scope. (Learned on 2026-12-23: the marker on one 1157 packet pulled the other 1157 packet's
+    # twelve pre-rule-196 base-byte files into the cut in hand.)
+    dirs = {"/".join(l.split("/")[:3]) for l in paths if l.startswith("packets/") and len(l.split("/")) >= 3}
+    # 2026-12-23: a historical packet that gains only its superseded marker is not a cut in hand - but only when no
+    # queue or dispatch row still calls it the card. A gate that can be switched off by the thing it checks is not a
+    # gate; this is the one narrow exception and it says so by name in the log.
+    marker_only, refused = set(), set()
     for d in dirs:
         changed_here = [l for l in paths if l.startswith(d + "/")]
         marker = [l for l in changed_here if l.endswith("/SUPERSEDED.md")]
         rest = [l for l in changed_here if not (l.endswith("/SUPERSEDED.md") or l.endswith("/MANIFEST.tsv"))]
-        if marker and not rest:
+        if not marker or rest:
+            continue
+        if _names_current(d):
+            refused.add(d)
+            print("MARKER_ONLY_REFUSED %s (a queue or dispatch row still names this packet as the card: scanned anyway)" % d)
+        else:
             marker_only.add(d)
-    for d in sorted(marker_only):
-        print("MARKER_ONLY_EXCLUDED %s (only a SUPERSEDED.md marker and its MANIFEST row changed: not a cut in hand)" % d)
+            print("MARKER_ONLY_EXCLUDED %s (only a SUPERSEDED.md marker and its MANIFEST row changed: not a cut in hand)" % d)
     return [pathlib.Path(d) for d in sorted(dirs - marker_only)]
 
 
