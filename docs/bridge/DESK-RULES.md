@@ -74,6 +74,13 @@ A placed card without a queue line is not placed: twelve cards sat in the labs' 
 
 Archive: 82, 97, 116, 117, 120, 124, 125, 144, 189, 192, 201, 202.
 
+This section carries what was rule 29: The public half of a card is read for leaks by the intake seat before a lab is told the card is theirs, and the clearance is written as its own record, `docs/bridge/CLEARANCE.tsv`, naming the card, the exact public ref cleared, who cleared it and when, and whether the result was CLEAR or HOLD with the path or field to remove. It is a record of its own rather than a column on the row because a clearance is invalidated by any change to the ref it covers - a clearance cannot survive a re-cut - and a column on the row cannot say that. Clearance permits the send but is not the send: only the actual peer send result moves a row to dispatched, with the peer receipt id kept in the private record. A dispatch row without both is a draft, whatever its status word says, and `tools/check-dispatch-clearance.py` refuses it. Clearing a card also means confirming that the commit the row pins still carries the acceptance the row describes: a pin written at cut time goes stale the moment the acceptance text is revised, and nothing in the row notices. The review already happened; what was missing was making it a required step with a name and a timestamp on it, instead of a catch that arrives after the lab has been told the card is theirs. Incident: 2026-12-23, the intake seat caught four leaks on three cards - a card's numbers, its SPEC prose, its fixture example, and a SPEC that described the private workflow while its TASK claimed neutral tooling - and all four were caught after the cut and none by a gate, which means the control had been one seat reading carefully.
+
+The split that makes this hold is an order, not a discipline. The public half is written from a template plus the card's one-line question - the template carries which artifact changes, what observable outcome counts as done, the return shape and the refusal rules - and the private inputs are opened only afterwards, at the clearance read. A complete template leaves no reason to open them earlier, so the order stops depending on anyone remembering it.
+
+The clearance read has three verdicts, and each names the fix: CLEAR, HOLD-UNANSWERABLE when a competent stranger could not answer the card without the private inputs, HOLD-NAMES-PRIVATE when the public half names something only the private side knows, and HOLD-RECOVERABLE-ANSWER when the public half is answerable and still lets a reader recover the private answer without doing the work - the rule 27 failure, which a stranger's-eye read catches and a marker scan never will.
+
+This section carries what was rule 28: The row records the dispatch; it does not create it. A DISPATCH cell that says "dispatched" while no assignment has reached the lab is the same defect as a gate that prints green without looking: the record describes what happened and cannot stand in for it. So a dispatch row is written after the assignment goes, and it names how it went - through which seat, and when the lab acknowledged it - or it says "cut, held" and names what it is waiting for. Incident: 2026-12-23, a card was marked dispatched at 15:51 with no assignment sent; the lab said at 15:54 that it would not start without one, and was right.
 ## 10. A green is a line the check printed, for the target the run executed
 
 A gate that measured nothing cannot go green: both privacy gates printed `files=0 findings=0 fail=0` and exited 0 on empty input, which is why a gate prints the counters it counted. An unconditional summary line is banned, because the shelf-load acceptance printed `PASS 6/6` outside any conditional and still printed it with four cases fallen. A verdict names a target the workflow executes and the run printed its own line for it: the T9 card named `fixture-target-tests`, the target was not in the suite's exec list, the block never ran, and the card stood as measured. A crash is not a red arm; an arm is red on its own diagnosis. A source arm measures the payload, or the card names it a text arm.
@@ -86,6 +93,9 @@ Archive: 75, 112, 129, 141, 147, 153, 167, 170, 195.
 
 Archive: 47, 48, 71, 75, 177, 191, 205.
 
+This section carries what was rule 30: Why this is a rule of its own: it is about instruments, not cards or rows, and it is the only rule that says a partial view must be reported as partial rather than as a fact about the whole.
+
+Every instrument says which part of the world it actually read, and a view that is partial, stale, shallow or unreachable is reported as exactly that rather than as a fact about the whole. A gate that could not read its input is not a passing gate; a gate that read a stale copy is not reporting on the tree; a box with no route to a repo is reporting on its own reach. The shape appeared five times on 2026-12-23, in five unrelated instruments: a compile gate reporting a red compile because it read the wrong file, a ledger exiting green after failing to read its input, a concurrency group keyed per run so it bounded nothing, a queue read from the first page and reported as complete, and a checkout's missing file reported as a missing gate. One failure, five costumes: a local or partial view presented as a fact about the whole. So the three answers are fixed - read, could not read (named, and not this run's verdict), and read and it failed - and no instrument may collapse the middle one into either neighbour. Incident: the same afternoon, a scope that could not be computed was reported as 332 violations until the gate learned to say LANDING_TARGET_SCOPE_REDATED and blame no row.
 ## 12. A number travels with what counted it
 
 Every count names what it counts, and a total is summed from the per-file numbers printed beside it: round 193 printed per-file numbers that added to 39 and 7 above a total of 38 and 6, and the per-file lines were right. A count is never taken from a truncated output; a head, a tail or a LIMIT is a window that still prints a number of lines. A number is written with the commit it was counted at and the command that counted it: "68 rows" and "108 rows" for the same table were both true at different moments, and "service 215 pass" measured 216, 384 and 97 on the same tree depending on the target set. A card takes numbers from a recorded line, never the line itself, because two cards were placed carrying the owner's real plan line: a media file name, a capture path and a session id, on a public bridge. Deletions are stated by file with their count rather than as a total with a location. A `FAIL` counter is split by log section before it is counted, a line range is counted the way an editor counts it, aliveness is measured at the file the thing writes to, and the `n=` in a placement line is the number that card's own run printed.
@@ -130,6 +140,22 @@ A file written from a copy taken before the last fetch silently drops a line som
 
 Archive: 34, 41, 44, 106, 176, 182.
 
+This section carries what was rule 31: Why this is a rule of its own: it governs stamps and the repair of a record, and its subject - a number chosen because a gate compares it - is not covered by the instrument rule, which is about what an instrument may claim.
+
+A stamp records when a thing happened, not when it would be convenient for it to have happened, so a gate may refuse a stamp
+that is ahead of the clock and that refusal is the gate working. The repair is to wait for the clock or to re-stamp the thing
+forward; it is never to edit the rows a gate reads so that the gate goes green. Editing rows to pass a gate is the same
+failure as a run that reads its input wrong and reports zero: the record stops describing the work and starts describing the
+check.
+
+The shape cost twice in one afternoon. `place-row.py` refused one command and accepted the same command a minute later,
+because the stamp on it was written ahead of the clock. Then a cut directory was named 16:51 while the clock read 16:44, and
+the cut-is-queued gate refused it; the repair taken was to let the clock arrive rather than to re-point twelve rows that
+pointed at those bytes, because a re-point would have made the ledger agree with a name that was wrong when it was written.
+
+This does not make a stamp immutable. A stamp corrected because it recorded the wrong minute is a record corrected; the
+correction says what the earlier stamp claimed and why it was wrong. What it may never be is a number chosen because a gate
+compares it to something.
 ## 19. An absence claim states the scope it scanned and the absence it means
 
 A search that returns nothing answers a narrower question than the one asked. `grep -E` alternation, a glob over one module and a `head` are all narrower than the tree they claim to have searched. "No caller" or "no reader" names the scope in the card's own words, and a new public case arrives with a caller scan that counts switches and default arms. Six cards added typed readers and passed their runs while the product used none of them. A "none", "no file" or "not reached" statement quotes the command and the output in the same message. A path is derived from its root rather than split out of a string, a threshold constant carries the space it was chosen in, two numbers are only comparable when their fill rules match, and a base red names the card's own symbols and nothing already red.
@@ -142,6 +168,9 @@ A card cannot claim a result its fixture never observes, and when the acceptance
 
 Archive: 13, 25, 37, 99, 102, 123, 131, 135, 142, 143, 156, 165, 173, 174, 175, 180.
 
+This section carries what was rule 27: Why this is a rule of its own: it is the only rule about what a public half may say, and no earlier rule governs the shape of an example or a description - folding it into the card-shape gates would put a judgment where a pattern match belongs.
+
+An example that shows one side of a two-sided question is an answer key with the numbers filed off, and it teaches the answer without the reader noticing, which is worse than telling them. A public example therefore shows both sides side by side, symmetrically, so that neither the answer nor its negation can be recovered from the format; a description says what the card asks, never what the difference means. The incident that earned this rule is recorded in the private card record, not here, because an incident written into a public rule can leak what the rule forbids - a rule whose example names the side a card did not take is itself the answer key.
 ## 21. Destructive changes and synthetic cards never go to a lab
 
 A card whose change can delete, expire or overwrite user data never goes to a lab. A synthetic card is never written. A change that nothing in the product reaches is preparation, not a product change, and it lands on the bridge without being dispatched. The labs exist for work that enters the product line: `cap-the-unsent-store` was cut, queued and pinned before anyone read what the store held. A queue carries a ranked backlog of cut-ready cards and a row outside the module set leaves the backlog rather than ageing in it, a card that needs the bridge is handed over as a file with its pin, a tool is pinned at its release point, and a card that adds a file carries its policy row.
@@ -168,59 +197,13 @@ Archive: 9, 17, 29, 42, 70, 103, 137.
 
 ## 25. This file: numbering, revisions, and where the archive lives
 
+A new rule enters only by absorbing an older one. The file does not grow by appending: if a subject is already governed, the new sentence goes into the rule that governs it, and a numbered section is added only when no existing rule could carry the obligation without becoming two rules. When a rule does absorb another, the absorbing section says which number it took in, so a citation of the older number still lands somewhere that explains it.
+
 Numbers are never reused and never renumbered, because citations resolve by number. An absent number is listed as absent, with the reason, in one line at the top of this file. Revisions live in `docs/bridge/DESK-RULES-REVISIONS.md`; history is not rules and does not belong in the file a person reads. Every archived section keeps its number, its text and its incident, and a rule in this file that has no archive entry is a rule with no reason and does not belong here.
 
 Archive: the file's own preamble and revision log.
 
 This section carries what was rule 26: A record corrected because something leaked says plainly what the earlier revision carried and what became of it: what was public, when it was removed, and that the history was not rewritten. Silence about a past revision is not a fix, and "never public" is a claim about history that no gate can check, so a row may only deny a disclosure when a check that could have found one was run and came back empty, and the row names that check. Incident: 2026-12-23, the wireframe card's withdrawal row said its coordinates "were never public" when the card's first revision, its first rows and its first packet had carried the source path, the digests and both values, and the lab had read them at 15:02 and reported it. A row that denies a disclosure we made is worse than the disclosure, because the next reader uses it to decide whether to trust the rest of the ledger, and the lab that caught it correctly is told it misread something it did not misread.
-## 27. A card's public half must be answerable without being answered: its examples and descriptions state the shape of the question and of a return, never the outcome
-
-Why this is a rule of its own: it is the only rule about what a public half may say, and no earlier rule governs the shape of an example or a description - folding it into the card-shape gates would put a judgment where a pattern match belongs.
-
-An example that shows one side of a two-sided question is an answer key with the numbers filed off, and it teaches the answer without the reader noticing, which is worse than telling them. A public example therefore shows both sides side by side, symmetrically, so that neither the answer nor its negation can be recovered from the format; a description says what the card asks, never what the difference means. The incident that earned this rule is recorded in the private card record, not here, because an incident written into a public rule can leak what the rule forbids - a rule whose example names the side a card did not take is itself the answer key.
-
-Archive: none - this rule is new on 2026-12-23 and has no archived section.
-
-## 29. No card is dispatched until the intake seat has cleared its public half, and the dispatch row names who cleared it and when
-
-The public half of a card is read for leaks by the intake seat before a lab is told the card is theirs, and the clearance is written as its own record, `docs/bridge/CLEARANCE.tsv`, naming the card, the exact public ref cleared, who cleared it and when, and whether the result was CLEAR or HOLD with the path or field to remove. It is a record of its own rather than a column on the row because a clearance is invalidated by any change to the ref it covers - a clearance cannot survive a re-cut - and a column on the row cannot say that. Clearance permits the send but is not the send: only the actual peer send result moves a row to dispatched, with the peer receipt id kept in the private record. A dispatch row without both is a draft, whatever its status word says, and `tools/check-dispatch-clearance.py` refuses it. Clearing a card also means confirming that the commit the row pins still carries the acceptance the row describes: a pin written at cut time goes stale the moment the acceptance text is revised, and nothing in the row notices. The review already happened; what was missing was making it a required step with a name and a timestamp on it, instead of a catch that arrives after the lab has been told the card is theirs. Incident: 2026-12-23, the intake seat caught four leaks on three cards - a card's numbers, its SPEC prose, its fixture example, and a SPEC that described the private workflow while its TASK claimed neutral tooling - and all four were caught after the cut and none by a gate, which means the control had been one seat reading carefully.
-
-The split that makes this hold is an order, not a discipline. The public half is written from a template plus the card's one-line question - the template carries which artifact changes, what observable outcome counts as done, the return shape and the refusal rules - and the private inputs are opened only afterwards, at the clearance read. A complete template leaves no reason to open them earlier, so the order stops depending on anyone remembering it.
-
-The clearance read has three verdicts, and each names the fix: CLEAR, HOLD-UNANSWERABLE when a competent stranger could not answer the card without the private inputs, HOLD-NAMES-PRIVATE when the public half names something only the private side knows, and HOLD-RECOVERABLE-ANSWER when the public half is answerable and still lets a reader recover the private answer without doing the work - the rule 27 failure, which a stranger's-eye read catches and a marker scan never will.
-
-Archive: none - this rule is new on 2026-12-23 and has no archived section.
-
-This section carries what was rule 28: The row records the dispatch; it does not create it. A DISPATCH cell that says "dispatched" while no assignment has reached the lab is the same defect as a gate that prints green without looking: the record describes what happened and cannot stand in for it. So a dispatch row is written after the assignment goes, and it names how it went - through which seat, and when the lab acknowledged it - or it says "cut, held" and names what it is waiting for. Incident: 2026-12-23, a card was marked dispatched at 15:51 with no assignment sent; the lab said at 15:54 that it would not start without one, and was right.
-## 30. An instrument must state what it could see, and a partial view is never a verdict
-
-Why this is a rule of its own: it is about instruments, not cards or rows, and it is the only rule that says a partial view must be reported as partial rather than as a fact about the whole.
-
-Every instrument says which part of the world it actually read, and a view that is partial, stale, shallow or unreachable is reported as exactly that rather than as a fact about the whole. A gate that could not read its input is not a passing gate; a gate that read a stale copy is not reporting on the tree; a box with no route to a repo is reporting on its own reach. The shape appeared five times on 2026-12-23, in five unrelated instruments: a compile gate reporting a red compile because it read the wrong file, a ledger exiting green after failing to read its input, a concurrency group keyed per run so it bounded nothing, a queue read from the first page and reported as complete, and a checkout's missing file reported as a missing gate. One failure, five costumes: a local or partial view presented as a fact about the whole. So the three answers are fixed - read, could not read (named, and not this run's verdict), and read and it failed - and no instrument may collapse the middle one into either neighbour. Incident: the same afternoon, a scope that could not be computed was reported as 332 violations until the gate learned to say LANDING_TARGET_SCOPE_REDATED and blame no row.
-
-Archive: none - this rule is new on 2026-12-23 and has no archived section.
-
-## 31. A stamp names the minute the thing happened, and no row is edited to satisfy a gate
-
-Why this is a rule of its own: it governs stamps and the repair of a record, and its subject - a number chosen because a gate compares it - is not covered by the instrument rule, which is about what an instrument may claim.
-
-A stamp records when a thing happened, not when it would be convenient for it to have happened, so a gate may refuse a stamp
-that is ahead of the clock and that refusal is the gate working. The repair is to wait for the clock or to re-stamp the thing
-forward; it is never to edit the rows a gate reads so that the gate goes green. Editing rows to pass a gate is the same
-failure as a run that reads its input wrong and reports zero: the record stops describing the work and starts describing the
-check.
-
-The shape cost twice in one afternoon. `place-row.py` refused one command and accepted the same command a minute later,
-because the stamp on it was written ahead of the clock. Then a cut directory was named 16:51 while the clock read 16:44, and
-the cut-is-queued gate refused it; the repair taken was to let the clock arrive rather than to re-point twelve rows that
-pointed at those bytes, because a re-point would have made the ledger agree with a name that was wrong when it was written.
-
-This does not make a stamp immutable. A stamp corrected because it recorded the wrong minute is a record corrected; the
-correction says what the earlier stamp claimed and why it was wrong. What it may never be is a number chosen because a gate
-compares it to something.
-
-Archive: none - this rule is new on 2026-12-23 and has no archived section.
-
 ## Archive-only sections, and why
 
 Two sections carry no doctrine rule above, and both are in the archive with their number, their text and their incident. The test is not whether a section is about the product. It is whether it tells a reader what to do next time, or tells them what was true once.
