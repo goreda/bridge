@@ -1277,7 +1277,7 @@ Read off the live page this round (domsha `ee09c348…`, hmax 988, hids 11, hcou
 | --- | --- | --- | --- | --- |
 | in2-226-r4 | `run-proven`, lab host | `packets/dia-20261219-0430/in2-226-r4/TASK.md`; the lab's own record is private | the card's own checks; the seat's run is the number | - |
 | in2-227-r4 | `run-proven`, lab host | `packets/dia-20261219-0430/in2-227-r4/TASK.md`; the lab's own record is private | the card's own checks; the seat's run is the number | - |
-| in2-228-r4 | `retired` | retired: superseded by r4; no behaviour run was made on the lab host; the card is not reopened. `packets/dia-20261219-0430/in2-228-r4/TASK.md` | - | - |
+| in2-228-r4 | `cut` | static hash verification only; no behaviour run was made on the lab host; no new run requested. `packets/dia-20261219-0430/in2-228-r4/TASK.md` | - | - |
 | in2-229 | `returned` (evidence-only) | H-0986 04:15 for `c1fd4ed1`: patched package and issuer runner exit 0, nine typed in-memory lifecycle checks passed; base target build exit 1 before the runner started, so no base behaviour result | nine checks, count stated by the lab | `Sources/GorAVCore/DecoderInventory.swift` |
 
 What the lab explicitly did **not** claim on any of these: product closure, production callers, decoder internals, native media,
