@@ -34,7 +34,7 @@ def read_rows(path):
 
 def word(row, idx, n):
     parts = row[idx[STATUS]].strip().split()
-    return parts[n] if len(parts) > n else ""
+    return parts[n].strip(";,") if len(parts) > n else ""
 
 
 def check(path, baseline):
