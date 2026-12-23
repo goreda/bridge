@@ -1,0 +1,10 @@
+arm	expected_check
+arm1	adds-names-the-edge-a-box-leaves
+arm2	keeps-a-box-on-the-boundary-is-inside
+arm3	adds-names-every-edge-it-leaves
+arm4	keeps-a-fractional-amount-keeps-its-fraction
+arm5	keeps-a-named-edge-is-one-the-box-leaves
+arm6	keeps-the-status-matches-the-rects
+arm7	keeps-every-row-appears-once
+arm8	adds-names-the-edge-a-box-leaves
+arm9	keeps-a-named-edge-is-one-the-box-leaves

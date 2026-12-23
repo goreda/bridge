@@ -1,0 +1,45 @@
+$ grep -icE 'four|three|dört|üç' SPEC.md README.md
+SPEC.md:0
+README.md:0
+rc=1
+
+$ grep -nE 'expected-arm[0-9]+' README.md
+14:| `files/fixture/expected-arm1.txt` .. `expected-arm9.txt` | the nine arms as line sets, one file per arm |
+rc=0
+
+$ ls files/fixture/expected-arm*.txt | sed 's#.*/##' | sort
+expected-arm1.txt
+expected-arm2.txt
+expected-arm3.txt
+expected-arm4.txt
+expected-arm5.txt
+expected-arm6.txt
+expected-arm7.txt
+expected-arm8.txt
+expected-arm9.txt
+rc=0
+
+$ tail -n +2 files/arms.tsv | cut -f1 | sort
+arm1
+arm2
+arm3
+arm4
+arm5
+arm6
+arm7
+arm8
+arm9
+rc=0
+
+$ grep -c '| `files/fixture/expected-arm' README.md
+1
+rc=0
+
+$ ls files/fixture/expected-arm*.txt | wc -l
+9
+rc=0
+
+$ tail -n +2 files/arms.tsv | wc -l
+9
+rc=0
+

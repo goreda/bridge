@@ -80,7 +80,10 @@ def check_packet(pdir):
         if others:
             fail(name, "162 SPEC carries %d acceptance sentences; the dispatch carries one" % (len(others) + 1))
 
-    base = [ln for ln in lines if re.match(r"^Base:\s*[a-z]+\s+`?[0-9a-f]{7,40}`?\s*$", ln.strip())]
+    # A base line may name the repo the tree lives in, not only a bare product word (2026-12-23): the gor tree is
+    # vendored inside goreda/instinct at archive/gor, so "gor <sha>" needs a reader who already knows that. The
+    # product token is now any word, path or repo-qualified name; the sha is still required.
+    base = [ln for ln in lines if re.match(r"^Base:\s*[\w./-]+\s+`?[0-9a-f]{7,40}`?\s*$", ln.strip())]
     unresolved = [ln for ln in lines if re.match(r"^Base:\s*[a-z]+\s+unreproducible\s*\(.+\)\s*$", ln.strip())]
     no_slice = [ln for ln in unresolved if re.match(r"^Base:\s*[a-z]+\s+unreproducible\s*\(\s*no slice:", ln.strip())]
     if no_slice:
