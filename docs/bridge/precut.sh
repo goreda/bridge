@@ -44,6 +44,13 @@ echo "== every file in the packet is the bytes its own MANIFEST.tsv names (main,
 # 2026-12-19 packet) would fail here, which is why this reads the cut's own directories, not the whole tree.
 PKT_DIRS=$( { git diff HEAD --name-only --diff-filter=ACMR; git diff origin/main...HEAD --name-only --diff-filter=ACMR; git ls-files --others --exclude-standard; } | awk -F/ '$1=="packets" && NF>=3 {print $1"/"$2"/"$3}' | sort -u )
 if [ -n "$PKT_DIRS" ]; then
+  # The secret-scan receipt is derived from the packet, never written by hand: a hand-written list cannot disagree with
+  # the tree it describes, it can only go stale, and this packet's receipt went on naming files that had left it. The scan
+  # runs here, before the manifest is read, because it rewrites the receipt and that receipt's own row.
+  for d in $PKT_DIRS; do
+    [ -d "$d" ] || continue
+    python3 tools/scan-packet-secrets.py "$d" --update-manifest || fail=1
+  done
   python3 tools/check-packet-manifest.py $PKT_DIRS || fail=1
 else
   echo "PACKET_MANIFEST_NO_CUT_PENDING no pending packet, so no bytes to read"

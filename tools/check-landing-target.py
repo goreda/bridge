@@ -32,7 +32,7 @@ SYM = re.compile(r"`([A-Za-z_][A-Za-z0-9_.]{3,40})`")
 NOT_A_SYMBOL = (".swift", ".py", ".ts", ".md", ".json", ".tsv", ".sh")
 # A bridge record names its rows and its files, and those carry hyphens: `returned-accepted`, `packets/...`. The
 # product symbol form stays as it was; this wider form is used only where a bridge target is resolved.
-PRIVATE_DECL = re.compile(r"(?i)landing target:\s*private assignment\s+`?([A-Za-z0-9_./-]+)`?")
+PRIVATE_DECL = re.compile(r"(?i)landing target:\s*private assignment(?:\s+`?([A-Za-z0-9_./-]+)`?)?")
 # Where the desk keeps a card's private half. The gate does not read the contents for secrets; it checks that the file the
 # declaration names exists and that it names the same card. A declaration that cannot be false is not a check.
 PRIVATE_DIR = pathlib.Path(os.environ.get("DESK_PRIVATE_DIR", str(pathlib.Path.home() / "desk-private")))
@@ -113,7 +113,13 @@ def has_target(text, card=None):
     # and names the same card. Any card can write the sentence; only a card with a real private half passes it.
     decl = PRIVATE_DECL.search(text)
     if decl:
-        return private_assignment_resolves(card, decl.group(1))
+        named = decl.group(1)
+        if named:
+            return private_assignment_resolves(card, named)
+        # The row names no file, which rule 187 allows when the name would not be derivable from public material. The gate
+        # still has something to check: the standard names a card produces must exist and must name this card.
+        return any(private_assignment_resolves(card, cand)
+                   for cand in ("PRIVATE-CARD-%s.md" % card, "PRIVATE-ASSIGNMENT-%s.md" % card))
     paths = [p for p in PATH.findall(text) if not p.startswith(("packets/", "files/"))]
     syms = [s for s in SYM.findall(text) if not s.endswith(NOT_A_SYMBOL)]
     if not paths or not REPO.search(text):

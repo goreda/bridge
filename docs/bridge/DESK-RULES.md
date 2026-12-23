@@ -2573,6 +2573,15 @@ So a card packet carries at least one landing target, and a target is three thin
 
 The honest reading of 684 is not "684 bad cards": it is that the desk wrote cards for weeks without asking itself whether the person on the other side could search for the answer.
 
+5. A held-privately row declares a landing target without publishing one. The declaration names the private assignment
+   file only when that name is derivable from public material - the standard prefix plus the card name the row already
+   carries, which a stranger can reconstruct - and otherwise says only that a private assignment exists and is held with
+   the card. The test is not taste: put the name in the row and ask whether a stranger could have written it from the card
+   name alone. If they could, it adds nothing and may stay; if they could not, it is a private identifier in a public cell
+   and it comes out. The gate derives the standard names (`PRIVATE-CARD-<card>.md`, `PRIVATE-ASSIGNMENT-<card>.md`) when
+   the row gives none, so the nameless form is still a check: the file must exist under a name the card produces, and it
+   must name the same card.
+
 ## 188. The receipt-manifest gate audits image claims, and an image claim is a row with a landing_commit (main, 2026-12-23 03:24)
 
 The melt rounds filled 50 old rows with `dispatched ... no landing record` and the receipt gate read each of them as a fresh claim: it demanded the sha256 of the MANIFEST of the image the row measured, and those 50 packet directories never had a `MANIFEST.tsv` at any commit. So the rows could not go green by writing anything true, and the gate's red said nothing about a card.
