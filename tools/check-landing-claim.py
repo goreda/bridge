@@ -16,6 +16,10 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CLAIM = re.compile(r"landed (in|as|on|and verified)\b", re.I)
 PRIVATE = re.compile(r"landing target:\s*private", re.I)
+# A row that hands the card on to a later revision ("superseded by r4") and names the packet is telling the
+# reader where the work went, not that anything landed (main, 2026-12-24).
+SUPERSEDED = re.compile(r"superseded by r\w+", re.I)
+PACKET_PATH = re.compile(r"packets/[\w.-]+/[\w.-]+")
 
 
 def main():
@@ -28,7 +32,10 @@ def main():
         c = line.split("\t")
         if len(c) != len(head):
             continue
-        if c[idx["landing_commit"]].strip() or PRIVATE.search(c[idx["status"]]):
+        st = c[idx["status"]]
+        if c[idx["landing_commit"]].strip() or PRIVATE.search(st):
+            continue
+        if SUPERSEDED.search(st) and PACKET_PATH.search(st):
             continue
         if CLAIM.search(c[idx["status"]]):
             warn += 1
