@@ -22,6 +22,10 @@ echo "== queue rows read their packet's manifest (count and digest)"
 # the packet holds), scoped with --changed to the cut in hand so four drifted 2026-12-20 packets do not make
 # every later cut red; the whole-tree run reports them as a finding instead.
 python3 tools/check-queue-manifest-counts.py --changed || fail=1
+# Where each gate's verdict lives, and that precut runs nothing without a row saying so. The syntax gate writes into the tree
+# it measures (goreda/instinct), every other gate prints to this run, and a reader should never have to guess which.
+python3 tools/check-gate-artefacts.py || fail=1
+python3 tools/test-check-gate-artefacts.py >/dev/null || fail=1
 echo "== trailing whitespace in the queue"
 if grep -n ' $' QUEUE-IN2TINCT.md; then echo "FAIL: trailing whitespace above" >&2; fail=1; else echo "ok   no trailing whitespace"; fi
 echo "== file names are free (rule 71)"

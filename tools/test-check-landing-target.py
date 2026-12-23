@@ -54,8 +54,16 @@ def main():
     no_base = run(["--baseline", "/dev/null"])
     with_base = run([])
     a, b = count_of(no_base), count_of(with_base)
-    step_ok = (no_base.returncode == 0 and with_base.returncode == 0 and a is not None and b is not None
-               and b < a and "LANDING_TARGET_OK" in with_base.stdout and "LANDING_TARGET_OK" in no_base.stdout)
+    # The verdict is the same with and without the baseline - that is the point - but which verdict it is belongs to the tree,
+    # not to this test: on a tree whose ledger was re-dated the run is red for a scope it cannot compute, and the count still
+    # has to move. So compare the two verdicts to each other rather than to a word.
+    def verdict(out):
+        for w in ("LANDING_TARGET_OK", "LANDING_TARGET_SCOPE_REDATED", "LANDING_TARGET_RED"):
+            if w in out:
+                return w
+        return None
+    step_ok = (a is not None and b is not None and b < a
+               and verdict(no_base.stdout) is not None and verdict(no_base.stdout) == verdict(with_base.stdout))
     print(("PASS" if step_ok else "FAIL") + f" baseline-lowers-the-count-without-a-verdict "
           f"no-baseline={a} with-baseline={b}")
     ok = ok and step_ok
@@ -84,6 +92,36 @@ def main():
         step_ok = (red.returncode == 1 and named and "a-card-with-a-record" not in red.stdout.split("landing_target live_rows")[0]
                    and good.returncode == 0 and "LANDING_TARGET_OK" in good.stdout)
         print(("PASS" if step_ok else "FAIL") + f" shape-2-record-resolves={red.returncode} ({count_of(red)}) with-record-green={good.returncode}")
+        ok = ok and step_ok
+
+    # Direction 5: a whole-file rewrite must not re-date every row into scope. Two rows, then a commit that adds a column to
+    # both: blame puts every line on the rewrite, which is not the format commit, so the run says the scope is unresolved and
+    # fails without naming a row. A gate that answered "332 rows without a target" there would be reporting its own blindness
+    # as a finding.
+    with tempfile.TemporaryDirectory() as d:
+        def git(*a):
+            subprocess.run(["git", "-C", d, *a], capture_output=True, text=True,
+                           env={**os.environ, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t",
+                                "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@t"})
+        git("init", "-q", ".")
+        f = pathlib.Path(d) / "DISPATCH.tsv"
+        f.write_text("card\tstatus\ttarget_tree\n"
+                     "card-a\tdispatched, no target\t\n"
+                     "card-b\tdispatched, no target\t\n")
+        git("add", "-A"); git("commit", "-qm", "rule 187 gets a private-landing shape")
+        f.write_text("card\tstatus\ttarget_tree\tcleared_by\n"
+                     "card-a\tdispatched, no target\t\t-\n"
+                     "card-b\tdispatched, no target\t\t-\n")
+        git("add", "-A"); git("commit", "-qm", "a column is added to every row")
+        e = dict(os.environ); e.pop("LANDING_IN_SCOPE_LINES", None); e.pop("LANDING_FORMAT_COMMIT", None)
+        r = subprocess.run([sys.executable, os.path.abspath(CHECK), "--dispatch", str(f), "--baseline", "/dev/null"],
+                           capture_output=True, text=True, env=e, cwd=d)
+        step_ok = (r.returncode == 1 and "LANDING_TARGET_SCOPE_REDATED" in r.stdout
+                   and "NO_LANDING_TARGET" not in r.stdout and "LANDING_TARGET_OK" not in r.stdout
+                   and "landing_target_named_without_a_target=2" in r.stdout)
+        print(("PASS" if step_ok else "FAIL") + f" a-rewrite-does-not-re-date-the-scope rc={r.returncode} "
+              + ("redated" if "SCOPE_REDATED" in r.stdout else "not-redated")
+              + (" rows-failed" if "NO_LANDING_TARGET" in r.stdout else " no-row-failed"))
         ok = ok and step_ok
 
     print("TEST_CHECK_LANDING_TARGET_" + ("OK" if ok else "FAILED"))

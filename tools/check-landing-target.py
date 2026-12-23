@@ -5,6 +5,12 @@ A card without a landing target cannot be answered by anyone: the tree owner is 
 the tree" with nothing to grep for, and the answer comes back "belirsiz", which is not an answer.
 So the intake refuses the packet instead of the reader guessing later.
 
+The scope this checker judges is the push's, not the format's. A row is in scope when the push being gated changed it,
+relative to the ref that push is based on; the commit that introduced the format is a starting point only when no base is
+named. Scoping from the format commit measures every row written since, across every push, and then reports the
+accumulation as violations: measured on 2026-12-23, 47 rows in scope became 1026 and 0 violations became 332, on rewrites
+that changed no row's meaning. A gate whose ruler is the format will always end up reporting history as debt.
+
 A target is three things in the packet text: a repo name (gorav, gor, middots, in2tinct, bridge), a file
 path with an extension, and a symbol (a backticked identifier). A landing target has three states and only the third is a fault: visible (the row names its own path and symbol),
 private-declared (the row names a desk:card reference, so the requirement is met and following the reference is the
@@ -99,7 +105,7 @@ def card_record_dir():
     return None
 
 
-SCOPE = {"commit": None, "state": "unknown"}
+SCOPE = {"commit": None, "state": "unknown", "redated_by": None, "redated_share": None}
 
 
 def card_record_display(d):
@@ -257,16 +263,37 @@ def scoped_lines(dispatch_path):
     found = set()
     line_no = 0
     cache = {}
+    owners = {}
+    total = 0
     for row in blame.split("\n"):
         m = re.match(r"^([0-9a-f]{40}) \d+ (\d+)", row)
         if not m:
             continue
         commit, line_no = m.group(1), int(m.group(2))
+        owners[commit] = owners.get(commit, 0) + 1
+        total += 1
         if commit not in cache:
             cache[commit] = subprocess.run(["git", "merge-base", "--is-ancestor", fmt, commit],
                                            capture_output=True).returncode == 0
         if cache[commit]:
             found.add(line_no)
+    # A whole-file rewrite re-dates every row into scope without a single row being written under the format. Measured
+    # 2026-12-23: a commit that added a column to every row took rows_in_scope from 47 to 1026 and the violations from 0 to
+    # 332, none of them new. Blame cannot see through that (--ignore-rev only reattributes lines the commit left unchanged,
+    # and a column added to every row leaves none), so the gate says the scope cannot be computed instead of failing rows
+    # that were never in scope. It stays red: an unmeasurable scope is not a pass.
+    if owners:
+        top, share = max(((c, n / max(total, 1)) for c, n in owners.items()), key=lambda x: x[1])
+        if top != fmt and share > 0.5 and len(found) > 0.9 * max(total, 1):
+            SCOPE["state"] = "re-dated"
+            SCOPE["redated_by"] = top
+            SCOPE["redated_share"] = share
+            return set()
+    # The share is kept whatever the state, because it is what tells a reader whether a scope number is a measurement or the
+    # ledger's age. A rewrite that touches every line is invisible in the count and obvious in this one.
+    if owners:
+        top, share = max(((c, n / max(total, 1)) for c, n in owners.items()), key=lambda x: x[1])
+        SCOPE["top_owner"], SCOPE["top_share"] = top, share
     SCOPE["state"] = "ok"
     return found
 
@@ -350,9 +377,33 @@ def main():
     if os.environ.get("LANDING_IN_SCOPE_LINES"):
         rule = ("a row is in scope when its line number is in LANDING_IN_SCOPE_LINES, which overrides the blame rule")
     print("landing_target_scope_rule=" + rule)
+    # The ruler, printed beside the rule it measures with. The base is the push, not the format: a gate that scopes from the
+    # commit that introduced a format accumulates every row written since and then reports the accumulation as violations,
+    # which is what happened twice on 2026-12-23 from two directions. A reader who sees a scope number should see which
+    # question it answers.
+    print("landing_target_scope_ruler=the push's base, not the format commit: a row is in scope when the push being gated "
+          "changed it relative to the ref that push is based on; the format commit is a starting point only when no base is "
+          "named, and a scope taken from it is a measurement of history rather than of this push")
+    # The number below is only as good as the scope it is counted in. When one commit that is not the format commit owns most
+    # of the ledger's lines, the scope is the ledger's age rather than the rule's reach, and a reader who takes the violation
+    # count as debt is reading a rewrite as a finding. Measured 2026-12-23: 47 rows in scope became 1026, and 0 violations
+    # became 332, on a commit that added a column to every row - and stayed so after the restore that followed.
+    if (SCOPE.get("top_share") or 0) > 0.5 and SCOPE.get("top_owner") != SCOPE["commit"]:
+        print("LANDING_TARGET_SCOPE_SUSPECT %s owns %.0f%% of the ledger's lines and is not the commit that introduced the "
+              "format: rows this run fails may have been re-dated into scope by a rewrite rather than written under the rule, "
+              "so read the violation count beside this line and not on its own"
+              % (SCOPE["top_owner"][:12], 100 * SCOPE["top_share"]))
     if SCOPE["state"] in ("no-history", "commit-not-in-clone", "no-blame"):
         print("LANDING_TARGET_NO_HISTORY this clone cannot say which rows were written under the format, so this run does not pass")
         return 1
+    if SCOPE["state"] == "re-dated":
+        # Name the rewrite and the share, and say plainly that no row was failed: the number a reader would otherwise carry
+        # away is "332 rows without a target", which this run did not measure.
+        # The run continues so the counters still print: a red that carries no numbers is a red nobody can act on. The verdict
+        # is red at the end, and the line above says no row was failed, so violations=0 here cannot be read as a pass.
+        print("LANDING_TARGET_SCOPE_REDATED %s owns %.0f%% of the ledger's lines and is not the commit that introduced the "
+              "format, so blame cannot tell which rows were written under it: no row is failed in this run, and the scope "
+              "is unresolved rather than empty" % (SCOPE["redated_by"][:12], 100 * SCOPE["redated_share"]))
     for line_no, line in enumerate(lines[1:], start=2):
         row = line.split("\t")
         card = row[idx["card"]].strip()
@@ -448,6 +499,9 @@ def main():
     print(f"landing_target_desk_card_records={'visible' if where else 'NOT_VISIBLE'}"
           + f" unchecked={len(shape2_unchecked)}" + (f" {' '.join(shape2_unchecked)}" if shape2_unchecked else ""))
     if bad:
+        print("LANDING_TARGET_RED")
+        return 1
+    if SCOPE["state"] == "re-dated":
         print("LANDING_TARGET_RED")
         return 1
     print("LANDING_TARGET_OK")
