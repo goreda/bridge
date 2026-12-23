@@ -2753,3 +2753,19 @@ rather than merging. Merging is what produced tonight's 55-line rewrite of `docs
 message was about where a rule sits, and the rewrite carried a pre-correction row back into a public file.
 
 Not retroactive: rows written before this rule stay as they are, and nothing is renumbered to make room for it.
+
+## 205. A finding is cleared by changing the thing it found, never by narrowing the instrument that found it (main, 2026-12-23 07:51)
+
+`verify-croupier` reported `VERDICT_NO_SOURCE` on a row whose status is `returned-unlanded` and whose
+`verdict_source` is empty. The tempting fix is to teach the checker that an unlanded return needs no source,
+because that makes the red go away in one line. It is refused: an unlanded return still has a verdict somewhere,
+and the row that says it has not landed is exactly the row that owes the place it was read.
+
+The test for a reader: if the fix to a red check is a change to the check, the fix is wrong until someone with
+authority says the check itself was wrong - and that authority is not the person holding the red. This is the
+same class as a gate that is red forever being switched off, and as a baseline of known defects: each one buys a
+green by moving the instrument, and each one leaves the defect in place with a signature saying it was seen.
+
+The instance behind the rule is small; the class is not. The 0419 row went public three times in one night, and
+twice the reason was that a check either did not exist or did not run on the path where the work happened. A
+check narrowed to clear its own finding would have made the third time quiet instead of loud.
