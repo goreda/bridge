@@ -15,7 +15,7 @@ prints in one commit is how a reader loses the ability to say which one moved th
 The desk's copy at /home/sandbox/work/verify.py should be retired in favour of this one; two copies of one instrument
 is the divergence this move exists to prevent.
 """
-import subprocess, collections
+import re, subprocess, collections
 
 BR = "/home/sandbox/work/bridge"
 GOR = "/home/sandbox/work/gorav"
@@ -192,11 +192,11 @@ for card, p, pc in dspecs:
         dwrong.append((card, p, pc, "commit does not carry the path"))
     elif oid != head[p]:
         dwrong.append((card, p, pc, "packet_commit is stale"))
-# Rows with no state are counted, not interpreted. A DISPATCH row whose status cell is empty, or names only
-# `invalid-packet`, records that a card exists without recording what became of it. That is an absence, not a
-# state, and it gets its own column so the number stays honest without anyone deciding what those cards are
-# (main, 2026-12-23 12:04: an empty status and invalid-packet are absences, and inventing a status for them is
-# how a bookkeeping number becomes a lie).
+# Rows whose status cell is empty, or names only `invalid-packet`, are counted, not interpreted. They record
+# that a card exists without recording what became of it, which is an absence and never a state to be filled in
+# (main, 2026-12-23 12:04). The label says where the state actually lives, because a column called "no state"
+# reads as 705 broken cards, and the point of the column is to stop a number being read as something it is not
+# (main, 2026-12-23 12:22: DISPATCH records dispatches, the queue files carry state).
 def _nostate(r):
     cell = r[5].strip() if len(r) > 5 else ""
     return (not cell) or cell.startswith("invalid-packet")
@@ -205,6 +205,56 @@ def _nostate(r):
 _nstate = sum(1 for r in disp if _nostate(r))
 _cards = {r[0] for r in disp}
 _cards_live = {r[0] for r in disp if not _nostate(r)}
-print(f"dispatch rows {len(disp)} checked {len(dspecs)} skipped {dskip} wrong {len(dwrong)} | rows with no state {_nstate} | cards with no state anywhere in DISPATCH {len(_cards) - len(_cards_live)} of {len(_cards)} | commit {_commit()}")
+print(f"dispatch rows {len(disp)} checked {len(dspecs)} skipped {dskip} wrong {len(dwrong)} | state held in the queue file, not in DISPATCH: {_nstate} rows, {len(_cards) - len(_cards_live)} of {len(_cards)} cards | commit {_commit()}")
 for d in dwrong[:20]:
     print("DISPATCH-STALE", *d)
+
+
+# Stopped in DISPATCH while the queue row is silent about it. This is a disagreement between two records, and it
+# is counted rather than edited away: the queue file is the desk's narrative and not a state table, so appending
+# the machine word would produce a record that reads like neither (main, 2026-12-23 12:22). If a lab asks why a
+# card in the queue looks live, the DISPATCH row is the answer, and this line says how often that will come up.
+_STOPPED = {"withdrawn", "dropped", "retired", "superseded"}
+
+
+def _queue_silent(path):
+    """Cards whose every DISPATCH row is stopped, against the queue row that names them.
+
+    A card counts as stopped only when all of its rows are withdrawn, dropped, retired or superseded, so a card
+    with one stopped row and one live row is not counted here. A card counts as silent when none of its stopped
+    words appears in its queue row, which is the prose that speaks for it.
+    """
+    rows = {}
+    try:
+        with open(f"{BR}/{path}", encoding="utf-8") as f:
+            for line in f:
+                if not line.lstrip().startswith("|"):
+                    continue
+                m = re.match(r"\|\s*`([^`]+)`\s*\|", line)
+                if m:
+                    rows.setdefault(m.group(1).strip(), line.lower())
+    except OSError:
+        return None
+    by_card = {}
+    for r in disp:
+        cell = r[5].strip() if len(r) > 5 else ""
+        word = cell.split()[0].strip(';,"').strip() if cell else ""
+        by_card.setdefault(r[0], set()).add(word)
+    stopped = silent = 0
+    for card, words in by_card.items():
+        if not words or not words <= _STOPPED:
+            continue
+        text = rows.get(card)
+        if text is None:
+            continue
+        stopped += 1
+        if not any(w in text for w in words):
+            silent += 1
+    return silent, stopped
+
+
+_lns = _queue_silent("QUEUE-1NS.md")
+_in2 = _queue_silent("QUEUE-IN2TINCT.md")
+print("queue vs DISPATCH: stopped in DISPATCH while the queue row is silent: %s | commit %s"
+      % (" | ".join("%s %s" % (lab, "unreadable" if v is None else "%d of %d" % v)
+                    for lab, v in (("1ns", _lns), ("in2", _in2))), _commit()))
