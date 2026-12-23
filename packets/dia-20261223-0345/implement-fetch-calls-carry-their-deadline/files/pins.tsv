@@ -1,2 +1,2 @@
 source	shipped_file	lines	bytes	sha256	what
-middots 9148d1f8deb3e85b0c8d4a7dd55007b285e8937b	-	-	-	-	the base this card is read against: app.js at that sha, the two fetch call sites the claim names
+middots 9148d1f8deb3e85b0c8d4a7dd55007b285e8937b	-	-	-	-	the base this card is read against: app.js at that sha, blob sha256 288fbaa11cf3c0ec48daf7f10e39a8b16d04b7befb0b3cb4920afff430c99473, the two fetch call sites the claim names
