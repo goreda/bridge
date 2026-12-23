@@ -1,5 +1,5 @@
 path	bytes	sha256	role
-SPEC.md	2388	d3561a68d2d5109ac70b1150ca9026a1a6a9e054bec302157e0752cf4a64646b	payload
+SPEC.md	2388	8cc05f971b76ad59f4bc60e59cf4a0f4fc3884437bcbd8f0fe098b4dccc28bb1	payload
 TASK.md	780	03d8017b3dc47c3e1da3bd3d89d246f824d63ce8f829ac44270c5ea909213a36	payload
 files/SECRET-SCAN.txt	327	47a20635d5fbb92ee4ea7ff6a7a656a4d12305a10bac203997d77b2b9319058c	evidence
 files/arms.tsv	302	0ae7afba2836ca70cc16b8ff309d3f01f7a411211a587812d445029f5ba3da25	evidence

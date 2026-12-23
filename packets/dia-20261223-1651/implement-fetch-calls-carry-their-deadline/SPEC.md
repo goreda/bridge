@@ -38,5 +38,4 @@ check the return ran. The values in this packet are invented and state the shape
 `files/claim-fields.txt`, `files/check.py`, `files/fixtures/`, `files/arms.tsv`, `files/mutate.py`, `files/dependencies.txt`,
 `files/SECRET-SCAN.txt`, `files/receipt.txt`.
 
-Executable acceptance: `bash run.sh` measures the fixture capture green and each arm red on its own check alone, and the
-return is a patch that gives the two calls a bound of their own plus one LEDGER row.
+Executable acceptance: `bash run.sh` measures the fixture capture green and each arm red on its own check alone, and the return is a patch that gives the two calls a bound of their own plus one LEDGER row.
