@@ -14,7 +14,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 QUEUES = {"1ns": "QUEUE-1NS.md", "in2": "QUEUE-IN2TINCT.md"}
-CLOSED = {"returned", "returned-unlanded", "dropped", "withdrawn", "retired", "superseded", "placed", "not-a-card", "invalid-packet:"}
+OPEN = {"dispatched", "placed", "ready", "held"}
 HEAD = {
  "1ns": "# QUEUE-1NS (generated from docs/DISPATCH.tsv by tools/gen-queue.py - do not edit by hand)\n\n"
         "> Every row below is a card the ledger holds open for 1ns: its status cell does not begin with a closed word.\n"
@@ -38,7 +38,7 @@ def rows():
             continue
         status = c[idx["status"]].strip()
         first = (status.split() or [""])[0].strip(";,")
-        if first in CLOSED:
+        if first not in OPEN:
             continue
         card = c[idx["card"]].strip()
         lab = c[idx["lab"]].strip()
