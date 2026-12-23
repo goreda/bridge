@@ -26,8 +26,10 @@ treats as read?
 ## Acceptance, written one by one
 
 1. a missing transfer tag answers unresolved, and the answer does not fall back to a value;
-2. a tag that was read still decides the transfer, unchanged, including the case where the tag and mpv's trc disagree;
-3. the comment at `:61`-`:63` and the code agree: either the proof it names exists, or the comment stops claiming it;
+2. the comment at `:61`-`:63` stops promising a check that was never written: it either describes what the code does
+   now, or it goes. A comment that names a guard nobody wrote is worse than no comment, because it stops the next
+   reader from looking;
+3. a tag that was read still decides the transfer, unchanged, including the case where the tag and mpv's trc disagree;
 4. a test that is red without the change and green with it, and the base file is not in the packet (rule 196).
 
 ## What the capture carries
