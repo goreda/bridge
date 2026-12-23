@@ -1213,8 +1213,8 @@ and `returns/in2-7/` still belongs to the FaceHold card. Anyone filing this retu
 Base for all three: the gorav tree the served tip carries, read from the full-body tree in
 `packets/dia-20261215-1940/in2-6-r2/`. Packet: `packets/dia-20261217-1620/`.
 
-- `in2-226` - retired: the reason given is not supported. Packet stays on the bridge; the card is not reopened.
-- `in2-227` - retired: the stated reason was overtaken by r4. Packet stays on the bridge; the card is not reopened.
+- `in2-226` - retired: the reason given is not supported; the card is not reopened.
+- `in2-227` - retired: the stated reason was overtaken; the card is not reopened.
 - `in2-228` - retired: superseded by r4. Packet stays on the bridge; nothing deleted.
 
 Why not the backlogs: both are stale records (BACKLOG-1NS's last written state is round 382, 2026-12-12; BACKLOG-IN2TINCT's is
