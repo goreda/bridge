@@ -94,6 +94,12 @@ def main(argv):
                 print(f"PACKET_BASE_BYTES {rel}")
                 bad += 1
     print(f"packet_no_base_bytes files={checked} violations={bad}")
+    # A cut in hand with no packet file in it has not been checked, and saying OK about it is the same green about
+    # nothing as a scan of a directory that is not there (main, 2026-12-23 13:11). It is named as a nothing, the
+    # way CARD_PRIVACY_NO_CUT_PENDING and PACKET_BASE_NO_CUT already are, so a skip never reads like a pass.
+    if checked == 0 and not all_mode:
+        print("PACKET_NO_BASE_BYTES_NOTHING files=0 no packet file in the cut in hand, so this gate did not run")
+        return 0
     if all_mode:
         print("PACKET_NO_BASE_BYTES_ALL_REPORT (historical corpus: reported, not blocking)")
         return 0

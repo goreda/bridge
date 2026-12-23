@@ -92,6 +92,9 @@ def main(argv):
     if bad:
         print("RETURNS_ROW_SHAPE_RED rows_checked=%d bad=%d" % (checked, bad))
         return 1
+    if checked == 0:
+        print("RETURNS_ROW_SHAPE_NOTHING rows_checked=0 no returns row in the cut in hand, so this gate did not run")
+        return 0
     print("RETURNS_ROW_SHAPE_OK rows_checked=%d" % checked)
     return 0
 

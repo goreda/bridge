@@ -39,6 +39,14 @@ def main(argv):
               % (__file__.rsplit("/", 1)[-1], ", ".join(_bad)))
         sys.exit(2)
     dirs = [pathlib.Path(a) for a in argv] or [pathlib.Path("packets")]
+    # A directory that is not there is not an empty one: the flag half of this defect was refused above, and this
+    # is the other half. Scanning a path that does not exist read zero files and printed a clean line, which is
+    # green about nothing whether the path was a typo or a misconfiguration (main, 2026-12-23 13:11).
+    missing = [str(d) for d in dirs if not (ROOT / d).is_dir()]
+    if missing:
+        print("NO_PRODUCT_SOURCE_NO_DIR %s: not a directory, so this gate read nothing"
+              % ", ".join(missing))
+        return 1
     frozen = baseline()
     bad = checked = 0
     for d in dirs:
@@ -55,6 +63,12 @@ def main(argv):
                     continue
                 print(f"PRODUCT_SOURCE {rel}")
                 bad += 1
+    # A scan that read nothing has not passed. The same rule the Lua step holds (a skip is not a pass) and the
+    # same shape as every acceptance line on this bridge: a check that did not look at anything has not passed.
+    if checked == 0:
+        print("NO_PRODUCT_SOURCE_EMPTY %s: 0 files under the paths it was given, so it looked at nothing and has "
+              "not passed" % ", ".join(str(d) for d in dirs))
+        return 1
     print(f"no_product_source files={checked} violations={bad} baselined={len(frozen)}")
     print("NO_PRODUCT_SOURCE_RED" if bad else "NO_PRODUCT_SOURCE_OK")
     return 1 if bad else 0
