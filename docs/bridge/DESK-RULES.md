@@ -1278,7 +1278,7 @@ Owner instruction, 2026-12-19 22:31. A sentence that says something landed - "it
 
 ## 105. No synthetic card. No exception
 
-Owner's absolute rule, 2026-12-19 22:42, in his words: a synthetic card is never to be written - "katiyyen yasak, zinhar, ASLAAA" (absolutely forbidden, under no circumstances, never).
+Owner's absolute rule, 2026-12-19 22:42: a synthetic card is never to be written. He stated it absolutely and without exception, and his words are in the private record rather than here.
 
 1. **No synthetic card exists.** The exception in rule 102 item 3 is deleted: a card without a pin is not re-cut as a synthetic card, and there is no shape in which one goes out. The wording that allowed it is replaced, not left standing beside this rule.
 2. **Every card asks a product question and carries a real pin.** A card that reaches a lab asks a real product behaviour question and is pinned to a real line - file, line range, and the caller, as rule 102 says.
@@ -2326,8 +2326,7 @@ the presenter path calls the hand-off.
 ## 173. A fixture reads the surface the claim names (main, 2026-12-21)
 
 A fixture that reads a private getter, a derived series, or the pins agreeing with themselves proves only that the
-patch matches the SPEC. It does not prove the behaviour the card claims. The owner's words: "bir kartin fixture'i,
-iddianin adnamesini verdigi yuzeyi okumak zorunda."
+patch matches the SPEC. It does not prove the behaviour the card claims. What he requires: a card's fixture must read the surface the claim names. His words are in the private record.
 
 So a card's fixture reads the surface its claim names: the printed value, the public reader, the published field -
 whatever a caller or a reader outside the file would see. Where the desk cannot run that surface (no Swift toolchain,
