@@ -1,0 +1,6 @@
+arm	breaks
+arm1	capture-count-is-the-cards-count
+arm2	each-check-passed
+arm3	each-check-has-its-own-name
+arm4	each-field-is-carried-once
+arm5	the-claim-is-literal

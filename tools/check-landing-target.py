@@ -37,6 +37,15 @@ def packet_text(card):
         out = subprocess.run(["git", "ls-tree", "-r", "--name-only", "origin/main"], capture_output=True, text=True).stdout
         _TREE = out.split("\n")
     picks = sorted(f for f in _TREE if f.endswith(f"/{card}/TASK.md") or f.endswith(f"/{card}/pins.tsv") or f.endswith(f"/{card}/MANIFEST.tsv"))[-6:]
+    if not picks:
+        # a packet cut in the working tree is not on origin yet; read it from disk so a pre-cut row is measurable
+        local = sorted(pathlib.Path("packets").glob(f"*/{card}/TASK.md")) + sorted(pathlib.Path("packets").glob(f"*/{card}/SPEC.md")) + sorted(pathlib.Path("packets").glob(f"*/{card}/pins.tsv"))
+        if local:
+            text = ""
+            for f in local[-6:]:
+                text += f.read_text(encoding="utf-8", errors="replace")
+            _TEXTS[card] = text
+            return text
     text = ""
     if picks:
         want = "".join(f"origin/main:{f}\n" for f in picks)
