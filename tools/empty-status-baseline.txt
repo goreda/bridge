@@ -1,1 +1,1 @@
-672 rows of DISPATCH.tsv carry a packet commit and no status cell, counted 2026-12-23 on b7365e2c; the count may not grow.
+622 rows of DISPATCH.tsv carry a packet commit and no status cell, counted 2026-12-23 on b7365e2c after melt round 1 (50 rows: 1ns-001a .. 1ns-13); the count may not grow.
