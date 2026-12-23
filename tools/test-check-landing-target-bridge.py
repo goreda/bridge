@@ -29,7 +29,7 @@ def main():
     desk = gate.PRIVATE_DIR
     desk.mkdir(parents=True, exist_ok=True)
     made = []
-    for name, card in ((CARD, CARD), ("PRIVATE-ASSIGNMENT-a-different-card.md", "some-other-card")):
+    for name, card in (("PRIVATE-ASSIGNMENT-implement-a-discard-that-cannot-be-accepted-is-counted.md", CARD), ("PRIVATE-ASSIGNMENT-a-different-card.md", "some-other-card")):
         f = desk / name if name.endswith(".md") else desk / (name + ".md")
         f.write_text("card: %s\n" % card, encoding="utf-8")
         made.append(f)

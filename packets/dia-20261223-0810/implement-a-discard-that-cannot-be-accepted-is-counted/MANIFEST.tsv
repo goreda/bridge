@@ -1,4 +1,5 @@
 path	bytes	sha256	role
+TASK.md	401	31631d561c47bfa798d98eed0d8b876cbb00a07ce87f78870a7db92f89e04bd0	card
 files/SECRET-SCAN.txt	239	82437b28b01ea94ea613d100a573e213f2dd335dafbb36bf15fa580bcb65d296	evidence
 files/arms.tsv	189	496dcf662258532826b4c9061479828255ba56af78e706c79492998a5a0686ec	evidence
 files/check.py	1572	a5131bb70b73363ae8a346cd6dc8a0575675bc9d49bf31fd4db565048e1e8b1d	evidence
