@@ -50,6 +50,12 @@ def main():
     if not a.quiet:
         print('RULE_NUMBERS rules=%d highest=%d duplicates=%d known=%d new=%d'
               % (len(rs), max((r[0] for r in rs), default=0), len(dups), len(dups) - len(new), len(new)))
+        # What this number counts, said in the output rather than in a commit message. On 2026-12-23 the numbered
+        # rules moved to docs/bridge/RULES-ARCHIVE.md and then to a private repository, and a doctrine file replaced
+        # them; a count whose denominator a reader cannot open is a number nobody outside can check, so the scope
+        # travels with it (main, 2026-12-23 11:46).
+        print('RULE_NUMBERS scope: public doctrine only (%s); the private archive is not counted'
+              % a.file)
     for num, title, line, title2, line2 in dups:
         tag = 'KNOWN' if num in known else 'DUPLICATE'
         print('RULE_NUMBERS %s %d: %r (line %d) and %r (line %d)' % (tag, num, title, line, title2, line2))
