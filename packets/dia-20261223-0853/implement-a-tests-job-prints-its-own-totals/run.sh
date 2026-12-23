@@ -12,6 +12,10 @@ out=$(python3 files/check.py files/fixtures/log-shape.txt); orc=$?
 printf '%s\n' "$out"
 if [ "$orc" -eq 0 ]; then c=0; else c=1; fi
 chk shape-log-passes $c "the shape log passes every check"
+out2=$(python3 files/check.py files/fixtures/log-standdown.txt); orc2=$?
+printf '%s\n' "$out2"
+if [ "$orc2" -eq 0 ]; then c2=0; else c2=1; fi
+chk standdown-log-passes $c2 "the stand-down log passes: executed=0 with its marker, nothing to agree with"
 
 while IFS=$'\t' read -r arm breaks mutation; do
   [ "$arm" = "arm" ] && continue

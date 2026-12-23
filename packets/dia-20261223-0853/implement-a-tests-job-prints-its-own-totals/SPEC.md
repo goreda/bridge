@@ -32,6 +32,12 @@ end before the tests step?
    whose log carries no line is not acceptance for this card, and neither is a log where a counter cannot be checked against a
    per-suite line in the same run.
 
+**The third path, spelled out.** A run that stands down executes nothing, so its log has no per-suite lines by construction and
+there is nothing for the counters to agree with. Such a log is acceptance when the totals line is present with `executed=0` and
+the log carries the run's own stand-down line, `STANDDOWN <reason>`. That is the marker and it is required: without it, a run
+that silently did nothing would pass as a stand-down, which is the defect this card exists to close. So the agreement check
+applies only when per-suite lines exist, and the stand-down path is accepted only by name.
+
 `discovered` is not part of acceptance. The counter's source is a name pattern that reports a different number from the test
 count the workflow's own comment states, so a green measured on it could drift; the card asks for a line whose numbers agree with
 the run's own per-suite lines instead.
