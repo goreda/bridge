@@ -2720,6 +2720,12 @@ count pair, is the class; so is a locator into a private ledger, a filing-state 
 tree. Structure does not leak, so this half is not scoped to the ledger files - the same row in a packet README
 or in this file is the same leak.
 
+One distinction in that half is deliberate and must not be widened later: "NOT YET FILED in <record>" stands
+alone, because no public row needs to say a return is still held, while "FILED in <record>" only counts on a row
+that already says the return was restricted. Four unrestricted rows say a return was filed - ordinary
+bookkeeping - and they are green. A pattern widened to catch one more case would turn those four red and teach
+the next seat to read past the gate, which is the failure this rule exists to end.
+
 A ledger push with no readable list is refused, and the refusal names the path it wanted and who holds it. The
 cost is named rather than hidden: a courier without the private checkout cannot push ledger work until it has
 one. The alternative is the state this rule was written in - a gate that printed `fail=0` over a tree carrying
