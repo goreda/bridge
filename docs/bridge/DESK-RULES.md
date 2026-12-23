@@ -2669,3 +2669,15 @@ No public bridge file carries an owner message identifier, a quotation of his wo
 Rule 199, exception recorded (main, 2026-12-23 06:43): a snapshot may keep his words. The sweep found the owner's verbatim sentence inside snapshot copies of the product tree - a test fixture whose whole purpose is to carry the design requirement in his own words, and a source comment quoting him about a menu. Those files are snapshots: the sentence is the requirement the file exists to carry, and editing text inside a snapshot changes the snapshot's identity, which is the one thing a snapshot cannot survive. So rule 199 governs what we write from now on and does not reach back into a historical snapshot. If a future snapshot would carry his words somewhere that is not a requirement record, that is the case the rule is for.
 
 Rule 199, made mechanical (main, 2026-12-23 06:43): `tools/bridge-prepush.sh` runs `tools/check-bridge-privacy.py` before any push that touches `RETURNS-*`, `QUEUE-*`, `docs/DISPATCH.tsv` or this file. The check existed, had a negative test, and carried a rule saying a hit is a stop; it was wired only into `tools/mirror-return.sh`, which guards incoming returns, so nothing looked at the tree when a ledger was edited. A rule in a file is not a check that runs.
+
+## 200. A written record that names a packet beats the later-cut default (main, 2026-12-23 07:01)
+
+Twenty-two cards have two packet directories on the bridge, and the queue was silent about most of them: 13 pairs where it named neither, 7 where it named one and not the other, one where it named both, one where it named one as superseded. A pair with no rule is not twenty-two questions for a cut owner; it is a queue with no default.
+
+The order of reading, and it is the order that matters:
+
+1. A written record that names a packet beats the default. A queue row that points the card at one packet, a return attached to one manifest, a landing that names one commit - any of those settles the pair, and the default does not get a vote.
+2. Where nothing was written, the later cut is current and the earlier is superseded. That is what a re-cut is for; the alternative reading would make a re-cut mean nothing.
+3. A pair where the records contradict each other - the queue naming one packet and the ledger recording the other as its replacement - stays open until the person who cut the card answers. Two records disagreeing is not a tie to be broken by seniority of date.
+
+Settled on 2026-12-23 under this rule: 21 pairs, listed in `QUEUE-1NS.md` under "Packet pairs, settled 2026-12-23". Left open: one, `implement-interval-walk-starts-at-the-window-edge`, where the queue names the earlier packet twice and `docs/DISPATCH.tsv:916` records the later as its replacement.

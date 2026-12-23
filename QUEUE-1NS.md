@@ -2745,3 +2745,34 @@ lands the card goes without another word from anyone. This line does not read "r
 | `implement-expire-is-idempotent` | `packets/dia-20261223-0419/implement-expire-is-idempotent` | `private` | ready for 1ns: `expire(now:)` is not idempotent - the cut walks from `firstCompleted`, which never advances, so the same `now` applied twice walks the same cumulative distance twice and the interval count drops 9 -> 1 (architect's measurement, `FrameCadence.swift:44`, `:65`). The pts path is unaffected because it filters on absolute completion time. Acceptance: the patch does not touch the pts lines, composes after 0320 (order 0320 then 0419), and the rig's Swift run with `interval_count_after_repeat == before` is the product side's; 1ns owes the patch and its own isolated Linux test. `PACKET_MANIFEST_OK rows=13 sha256=e77f01177a22c1e51f1ff2de62e4dcea5d3d9656165acc75e6f5ee31c39d046a` |
 | `implement-lease-acquire-refusal-names-its-reason` | `packets/dia-20261223-0557/implement-lease-acquire-refusal-names-its-reason` | `private` | ready for 1ns: the re-cut of the 21 Dec card of the same name, which carried the base file and seven fixtures and so cannot go out under rule 196 today. `LeaseTable.acquire` at `Sources/GorAVNativeProbeKit/LeaseTable.swift:34` answers with a `Bool`, so three different refusals leave it as the same `false` - a negative byte count at `:37`, a handle already in the table at `:38`, and a byte-sum overflow at `:41`, where the entry the call just inserted is removed again before the answer goes out. The card asks that the answer name which condition refused it, with the accepted path unchanged; base gorav 052d96f6f7af (blob abdc3c430cc6), the same bytes are unchanged in today's snapshot (source_commit 2ddfc14e), and the base file is not in the packet (rule 196). `PACKET_MANIFEST_OK rows=12 sha256=c0dc01d0e003d046d3f79e7b70af165b6d9ba1e359146231dfafe6cae8117374` |
 | `implement-scale-refusal-names-which-bound` | `packets/dia-20261223-0602/implement-scale-refusal-names-which-bound` | `private` | ready for 1ns: the re-cut of the 22 Dec card, confirmed at today's tree - `SubtitleTypography.adjustedScale(current:delta:reset:)` at `Sources/GorAVSubtitles/SubtitleTypography.swift:20` still answers `Double?`, and the two guards at `:21` (non-finite input) and `:23` (target below 0.1, above 10.0 or non-finite) still turn four facts into one `nil`. Base gorav 2ddfc14e; the file is in the archive copy of the tree, which is the copy the package lists at `Package.swift:66` and the one `GorAVEmbeddedSession.swift:411`/`:441` and `MetalPresenter.swift:77` call, and it is not in the packet (rule 196). `PACKET_MANIFEST_OK rows=12 sha256=3217a433e1b72e1a4f1b87436bb2a604236d9cf9ae5bbf66d08eb3c082b18435` |
+
+## Packet pairs, settled 2026-12-23
+
+Two packet directories exist for each of these cards. The rule is 200: a written record that names a packet beats the later-cut default, and the default only settles pairs where nothing was written. One pair is not here because it is still open - `implement-interval-walk-starts-at-the-window-edge`, where this file names the earlier packet twice and `docs/DISPATCH.tsv:916` records the later as its replacement; it goes to whoever cut that card with both lines, and both rows stay as they are until they answer.
+
+Settled by the default (later cut current, earlier superseded), 15:
+
+- `1ns-200` - current `packets/dia-20261210-0100`; superseded `packets/dia-20261207-1415`.
+- `equal-sum-two-populations` - current `packets/dia-20261220-1558`; superseded `packets/dia-20261220-1255`.
+- `gor-cut-gamma-nit-01` - current `packets/dia-20261219-2245`; superseded `packets/dia-20261219-2225`.
+- `gor-export-speed-01` - current `packets/dia-20261219-2230`; superseded `packets/dia-20261219-2225`.
+- `gor-hdr-ramp-callers-01` - current `packets/dia-20261220-0335`; superseded `packets/dia-20261220-0320`.
+- `gor-hud-grain-state-01` - current `packets/dia-20261219-2245`; superseded `packets/dia-20261219-2225`.
+- `gor-q-clamp-01` - current `packets/dia-20261219-2245`; superseded `packets/dia-20261219-2225`.
+- `gor-sdr-gamma-write-01` - current `packets/dia-20261219-2245`; superseded `packets/dia-20261219-2225`.
+- `gor-toggle-keys-01` - current `packets/dia-20261219-2245`; superseded `packets/dia-20261219-2225`.
+- `gorav-kit-01` - current `packets/dia-20261212-1501`; superseded `packets/dia-20261212-1452`.
+- `implement-a-backend-refusal-keeps-its-code` - current `packets/dia-20261223-0602`; superseded `packets/dia-20261222-1600`.
+- `implement-a-missing-transfer-is-not-an-out-of-route-value` - current `packets/dia-20261223-0602`; superseded `packets/dia-20261222-1805`.
+- `implement-lease-acquire-refusal-names-its-reason` - current `packets/dia-20261223-0557`; superseded `packets/dia-20261221-1157`.
+- `implement-scale-refusal-names-which-bound` - current `packets/dia-20261223-0602`; superseded `packets/dia-20261222-0712`.
+- `in2-7` - current `packets/dia-20261215-2310`; superseded `packets/dia-20261207-1415`.
+
+Settled by the written record (it names the earlier packet, so the earlier is current), 6:
+
+- `1ns-203` - current `packets/dia-20261210-1150` (this file names it at line 43); `packets/dia-20261210-1200-revise` was a revise that was not taken.
+- `1ns-206` - current `packets/dia-20261210-1150` (line 46); `packets/dia-20261210-1200-revise` was a revise that was not taken.
+- `1ns-207` - current `packets/dia-20261210-1150` (line 47); `packets/dia-20261210-1200-revise` was a revise that was not taken.
+- `1ns-401-r2` - current `packets/dia-20261219-0544` (lines 2076 and 2145, and the return is attached to it); `packets/dia-20261219-0637` superseded.
+- `1ns-403-r2` - current `packets/dia-20261219-0539` (lines 2054 and 2137, and the 05:47 return is attached to it); `packets/dia-20261219-0637` superseded.
+- `report-what-cleanup-left` - current `packets/dia-20261220-1920`, which landed at `85b69cc`; `packets/dia-20261220-2335` was dropped as a duplicate, which is a different fact from being replaced.
