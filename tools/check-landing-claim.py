@@ -1,0 +1,41 @@
+#!/usr/bin/env python3
+"""A row may not claim a card landed while its landing_commit is empty.
+
+Main, 2026-12-24 02:21: the claim and the evidence live on the same row. A status that says "landed in gorav main"
+with an empty `landing_commit` tells the next reader the card is in the product and gives them nothing to check it
+against, which is the shape that produced four rows on 2026-12-24 (0557 and 0602, two rows each).
+
+This is a control, not a count: it prints one warning per row and exits 0, so a row written wrong is visible on every
+precut run instead of passing silently. A row that declares `landing target: private` is exempt - a private landing has
+no public commit to name (rule 187).
+"""
+import pathlib
+import re
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+CLAIM = re.compile(r"landed (in|as|on|and verified)\b", re.I)
+PRIVATE = re.compile(r"landing target:\s*private", re.I)
+
+
+def main():
+    path = ROOT / "docs" / "DISPATCH.tsv"
+    lines = [l for l in path.read_text(encoding="utf-8").split("\n") if l.strip()]
+    head = lines[0].split("\t")
+    idx = {name: n for n, name in enumerate(head)}
+    warn = 0
+    for n, line in enumerate(lines[1:], 2):
+        c = line.split("\t")
+        if len(c) != len(head):
+            continue
+        if c[idx["landing_commit"]].strip() or PRIVATE.search(c[idx["status"]]):
+            continue
+        if CLAIM.search(c[idx["status"]]):
+            warn += 1
+            print("LANDING_CLAIM_NO_COMMIT %s (row %d)" % (c[0], n))
+    print("LANDING_CLAIM rows=%d warnings=%d" % (len(lines) - 1, warn))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
