@@ -1214,9 +1214,9 @@ Base for all three: gorav `935c5c1a`, whose source bytes are the served tip `dc5
 read from the full-body tree in `packets/dia-20261215-1940/in2-6-r2/` (156 `.swift`: GorAVPlaybackCore 107, GorAVCore 25,
 GorAVSubtitles 17, GorAVNativeProbeKit 5, driver 1, plus the C atomics and the manifest). Packet: `packets/dia-20261217-1620/`.
 
-- `in2-226` - `Sources/GorAVPlaybackCore/PhotonSharpRuntime.swift`, base `0cd42dc1` (9,259 B, 142 L) -> post-image `e21071e8` (9,994 B, 144 L).
-- `in2-227` - `Sources/GorAVPlaybackCore/HUDStateModel.swift`, base `64b50b19` (39,732 B, 754 L) -> post-image `98e6116a` (40,251 B, 762 L).
-- `in2-228` - `Sources/GorAVNativeProbeKit/PacketFeedMachine.swift`, base `8537f0f8` (5,366 B, 117 L) -> post-image `0a1e1d4b` (7,062 B, 151 L).
+- `in2-226` - retired: the reason given is not supported. Packet stays on the bridge; the card is not reopened.
+- `in2-227` - retired: the stated reason was overtaken by r4. Packet stays on the bridge; the card is not reopened.
+- `in2-228` - retired: superseded by r4. Packet stays on the bridge; nothing deleted.
 
 Why not the backlogs: both are stale records (BACKLOG-1NS's last written state is round 382, 2026-12-12; BACKLOG-IN2TINCT's is
 2026-12-11 15:33), and the row this desk had proposed out of them - rank 30, `SubtitleSchedule.insert` silently returning on
