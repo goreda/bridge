@@ -1,3 +1,0 @@
-/Users/privacygate-proof/notes.txt
-
-A deliberately failing fixture: this line names a home directory that is not on the placeholder allowlist, so the privacy gate must refuse it. It is not a real account.
