@@ -99,6 +99,8 @@ python3 tools/test-check-receipt-manifests-rule188.py >/dev/null || fail=1
 python3 tools/test-check-returned-landing.py >/dev/null || fail=1
 echo "== a card packet carries a landing target (rule 187, 2026-12-23 03:15)"
 python3 tools/check-landing-target.py || fail=1
+python3 tools/check-packet-carries-base.py $CLAIM_DIRS || fail=1
+python3 tools/test-check-packet-carries-base.py >/dev/null || fail=1
 python3 tools/check-cut-is-queued.py --ref || fail=1
 python3 tools/test-check-cut-is-queued.py >/dev/null || fail=1
 python3 tools/test-check-landing-target.py >/dev/null || fail=1

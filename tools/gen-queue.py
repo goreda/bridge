@@ -14,7 +14,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 QUEUES = {"1ns": "QUEUE-1NS.md", "in2": "QUEUE-IN2TINCT.md"}
-CLOSED = {"returned", "returned-unlanded", "landed", "dropped", "withdrawn", "retired", "not-a-card", "superseded", "invalid-packet:"}
+CLOSED = {"returned", "returned-unlanded", "dropped", "withdrawn", "retired", "superseded", "placed", "not-a-card", "invalid-packet:"}
 HEAD = {
  "1ns": "# QUEUE-1NS (generated from docs/DISPATCH.tsv by tools/gen-queue.py - do not edit by hand)\n\n"
         "> Every row below is a card the ledger holds open for 1ns: its status cell does not begin with a closed word.\n"
@@ -75,7 +75,9 @@ def main(argv):
                 bad += 1
         else:
             p.write_text(want, encoding="utf-8")
-            print(f"wrote {path} rows={sum(1 for l in want.split(chr(10)) if l.startswith('| `'))}")
+            n = sum(1 for l in want.split(chr(10)) if l.startswith("| `"))
+            nempty = sum(1 for l, c, pk, cl in rows() if l == lab and cl == "cut, no status recorded yet")
+            print(f"wrote {path} open={n} ({lab}) of which no-status={nempty}")
     if check:
         print("QUEUE_DRIFT" if bad else "QUEUE_IN_SYNC")
         return 1 if bad else 0

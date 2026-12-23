@@ -42,7 +42,7 @@ import subprocess
 import sys
 
 ROOT = pathlib.Path(os.environ.get("RECEIPT_ROOT") or pathlib.Path(__file__).resolve().parent.parent)
-SURFACES = ['RETURNS-1NS.md', 'RETURNS-IN2TINCT.md', 'docs/DISPATCH.tsv', 'QUEUE-1NS.md', 'QUEUE-IN2TINCT.md']
+SURFACES = ['RETURNS-1NS.md', 'RETURNS-IN2TINCT.md', 'docs/DISPATCH.tsv']
 RECEIPTS = ['RETURNS-1NS.md', 'RETURNS-IN2TINCT.md']
 QUEUES = ['QUEUE-1NS.md', 'QUEUE-IN2TINCT.md']
 BASELINE = 'docs/bridge/receipt-manifest-baseline.txt'
