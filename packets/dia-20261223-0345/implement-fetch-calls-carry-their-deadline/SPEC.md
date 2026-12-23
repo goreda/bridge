@@ -13,12 +13,23 @@ two different states.
 which two carry no deadline: `app.js:1389` (the counters request) and `app.js:2452` (the `/state` request). A
 call with no `AbortSignal` has no local bound: if the peer stalls, the request waits until the platform gives up,
 and the caller cannot cancel it when the view it belongs to goes away. The change gives both calls an
-`AbortController` and passes its `signal`, so a slow peer costs a bounded wait and a departing view cancels.
+`AbortController` with its own timeout, so each call ends on its own after a bounded wait even when no view ever
+tears down, and passes the `signal` so a departing view cancels the same controller.
 
 ## The question this card answers
 
-do the counters call at `app.js:1389` and the `/state` call at `app.js:2452` carry an abort signal, and does the
-caller cancel it when the view goes away, while the five call sites that already carry a deadline keep theirs?
+do the counters call at `app.js:1389` and the `/state` call at `app.js:2452` end on their own after a bounded wait,
+does the caller cancel the same controller when the view goes away, and do the five call sites that already carry a
+deadline keep theirs?
+
+## The two halves of the acceptance, and why both
+
+A signal alone is not a deadline. If the controller is only aborted by the view's teardown, a call made by a view
+that stays open still waits for the peer forever, which is the defect this card is about. So the acceptance has two
+halves and a return that shows one is not a return on this card:
+
+1. each of the two calls ends on its own after a bounded wait, with the timeout armed at the call site;
+2. a departing view aborts the same controller, so teardown cancels a call that is still waiting.
 
 ## Acceptance
 
@@ -55,8 +66,9 @@ in `files/SECRET-SCAN.txt`.
 
 ## The patch this card wants delivered
 
-A patch to `app.js` in the reader's own clone: an `AbortController` per call at line 1389 and line 2452, the
-`signal` passed in the fetch options, and the abort wired to the view's teardown. Nothing else in the file changes.
+A patch to `app.js` in the reader's own clone: an `AbortController` per call at line 1389 and line 2452, a timeout
+armed on each controller at the call site, the `signal` passed in the fetch options, and the abort wired to the
+view's teardown. Nothing else in the file changes.
 
 ## Out of scope
 
