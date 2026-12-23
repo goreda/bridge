@@ -1,0 +1,6 @@
+arm	breaks
+arm1	repeat-expire-keeps-the-count
+arm2	pts-filter-is-absolute
+arm3	capture-count-is-the-cards-count
+arm4	each-check-has-its-own-name
+arm5	each-field-is-carried-once
