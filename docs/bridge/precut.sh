@@ -78,6 +78,15 @@ elif [ -z "$PKT_DIRS" ]; then
 else
   echo "PATCH_OVERLAP_UNMEASURED PATCH_BASE_DIR is not set, so no card.patch was measured against its base"
 fi
+echo "== the parse gate, and the sentence that keeps it from being read as a typecheck"
+# rig/syntaxgate needs a Swift toolchain and nothing else - no SDK, no Apple frameworks - so it can run on a box that cannot
+# build the product. It prints what it catches, what it cannot catch, and that a parse pass is not a typecheck, with every
+# verdict. When there is no toolchain it says so; a gate that did not run is not a pass.
+if command -v swiftc >/dev/null 2>&1 || [ -n "${SWIFT_HOME:-}" ]; then
+  python3 rig/syntaxgate --tree . --manifest rig/syntaxgate-manifest.txt --selfcheck || fail=1
+else
+  echo "SYNTAXGATE_NOT_RUN no swiftc and no SWIFT_HOME on this box - the parse gate did not run, and that is not a pass"
+fi
 echo "== the claim's fields are read by the checker (rule 177)"
 # Rule 177 is a gate, and this is where it runs: every packet this cut adds or changes must carry
 # files/claim-fields.txt, and every field on that list must appear in the card's own checker. A field the claim

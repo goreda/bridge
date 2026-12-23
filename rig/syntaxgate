@@ -1,0 +1,135 @@
+#!/usr/bin/env python3
+"""syntaxgate - a parse gate, and the sentence that keeps it from being read as a typecheck.
+
+  rig/syntaxgate --tree DIR --manifest LIST [--swift-home DIR] [--selfcheck]
+
+It runs `swiftc -frontend -parse` on every file in the manifest. Parse needs no SDK and no stub set, so
+this runs anywhere a Swift toolchain exists - including a box with no Apple frameworks at all.
+
+What it catches, printed with every verdict rather than written in a document beside it:
+
+  catches:      a file that does not parse - unbalanced or stray tokens, a malformed declaration, a
+                statement outside a body, a truncated expression.
+  cannot catch: anything that needs names or types - 'cannot find X in scope', a wrong argument label,
+                a wrong arity, a type mismatch, a member that does not exist. Those need a typecheck
+                against the framework surfaces; this gate has none, so it is blind to them by
+                construction, not by accident.
+
+A parse pass is not a typecheck. It is the cheapest class of error caught before a Mac dispatch, and it
+is nothing more than that.
+
+  rig/syntaxgate --tree DIR --manifest LIST --selfcheck
+
+--selfcheck seeds a syntax error into a scratch copy of the first green manifest file and requires the
+same run to go red on it, and requires the file to have been green before the seed. A parse gate that
+cannot be made to fail on a file that does not parse is not a gate; a tree that is already red makes the
+selfcheck INVALID rather than passed.
+
+Exit: 0 every file parses, 1 a file does not parse, 2 invalid run (no files, toolchain missing, or the
+selfcheck could not establish a green baseline).
+"""
+from __future__ import annotations
+
+import argparse
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+CATCHES = ("catches: a file that does not parse - unbalanced or stray tokens, a malformed declaration, a "
+           "statement outside a body, a truncated expression")
+CANNOT = ("cannot catch: anything that needs names or types - 'cannot find X in scope', a wrong argument "
+          "label, a wrong arity, a type mismatch, a member that does not exist; those need a typecheck "
+          "against the framework surfaces and this gate has none")
+NOT_A_TYPECHECK = ("a parse pass is not a typecheck and must never be read as one; it catches the "
+                   "cheapest class of error before a Mac dispatch and nothing more")
+
+
+def parse(swiftc, path):
+    env = dict(os.environ)
+    env["SWIFT_DETERMINISTIC_HASHING"] = "1"
+    p = subprocess.run([swiftc, "-frontend", "-parse", str(path)],
+                       capture_output=True, text=True, env=env)
+    out = p.stdout.splitlines() + p.stderr.splitlines()
+    return p.returncode, [l for l in out if ": error: " in l], out
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--tree", required=True)
+    ap.add_argument("--manifest", required=True)
+    ap.add_argument("--swift-home", default=os.environ.get(
+        "SWIFT_HOME", str(Path.home() / ".swift-check" / "swift-6.0.3-RELEASE-ubuntu22.04")))
+    ap.add_argument("--selfcheck", action="store_true",
+                    help="seed a syntax error into a scratch copy and require this gate to catch it")
+    a = ap.parse_args()
+
+    swiftc = str(Path(a.swift_home) / "usr" / "bin" / "swiftc")
+    if not Path(swiftc).is_file():
+        print("syntaxgate: INVALID - no swiftc at %s" % swiftc)
+        return 2
+
+    tree = Path(a.tree)
+    files = []
+    for line in Path(a.manifest).read_text(errors="replace").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        cand = Path(line)
+        if not cand.is_absolute():
+            cand = tree / line
+        files.append(cand)
+    if not files:
+        print("syntaxgate: INVALID - the manifest names no file")
+        return 2
+
+    fails = 0
+    green = []
+    for f in files:
+        if not f.is_file():
+            print("syntaxgate: MISSING %s" % f)
+            fails += 1
+            continue
+        rc, errs, out = parse(swiftc, f)
+        if errs or rc != 0:
+            fails += 1
+            if errs:
+                for e in errs[:5]:
+                    print("syntaxgate: FAIL %s" % e.replace(str(tree) + "/", ""))
+            else:
+                print("syntaxgate: FAIL %s rc=%d %s" % (f, rc, (out[0] if out else "")[:120]))
+        else:
+            green.append(f)
+            print("syntaxgate: PASS %s" % str(f).replace(str(tree) + "/", ""))
+
+    print("syntaxgate: files=%d pass=%d fail=%d" % (len(files), len(green), fails))
+    print("syntaxgate: %s" % CATCHES)
+    print("syntaxgate: %s" % CANNOT)
+    print("syntaxgate: %s" % NOT_A_TYPECHECK)
+
+    if a.selfcheck:
+        if fails or not green:
+            print("syntaxgate: selfcheck INVALID - the tree is already red; seed on a green file")
+            return 2
+        target = green[0]
+        scratch_dir = Path(tempfile.mkdtemp(prefix="syntaxseed-"))
+        scratch = scratch_dir / target.name
+        shutil.copy2(target, scratch)
+        with open(scratch, "a") as fh:
+            fh.write("\nfunc rigProbeUnbalanced( { let x = \n")
+        rc, errs, _ = parse(swiftc, scratch)
+        shutil.rmtree(scratch_dir, ignore_errors=True)
+        if errs or rc != 0:
+            print("syntaxgate: selfcheck ok - the seeded file %s went red (%s)"
+                  % (target.name, (errs[0].split(": error: ", 1)[-1][:90] if errs else "rc=%d" % rc)))
+            return 0
+        print("syntaxgate: selfcheck FAILED - a seeded syntax error was not caught")
+        return 1
+    return 0 if fails == 0 else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
