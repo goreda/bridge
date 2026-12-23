@@ -16,13 +16,14 @@ back, and the DISPATCH row gains the landing sha when the change is in the tree.
 subtracting `windowSeconds`. `firstCompleted` is set once, at the first accepted present (line 44), and never
 advances, so the walk is cumulative from a fixed origin. Applying the same `now` twice walks the same cumulative
 distance twice: on the architect's measurement the interval count drops 9 -> 1 on the second call with the same
-cutoff. The pts path is unaffected because it filters on an absolute completion time, not on the walk. The change
+cutoff. At this base the pts path has no window filter at all: `ptsTimes` and the `completed >= cutoff` filter are the 0320
+patch's addition, not the base's, so this card says only that it leaves those lines alone. The change
 makes the cut idempotent: the same `now` leaves the same samples, and a later `now` still drops what has aged out.
 
 ## The question this card answers
 
-does calling `expire(now:)` twice with the same `now` leave the interval count unchanged, and does the pts path
-answer as it did?
+does calling `expire(now:)` twice with the same `now` leave the interval count unchanged, and does the patch leave the
+pts lines exactly as it found them (at this base, unfiltered; on a tree carrying 0320, filtered)?
 
 ## Acceptance, written one by one
 
@@ -62,7 +63,9 @@ in `files/SECRET-SCAN.txt`.
 ## The patch this card wants delivered
 
 A patch to `Sources/GorAVMetalPresenter/core/FrameCadence.swift` in the lab's own clone: the interval cut walks from
-the window's own origin so a repeated `now` is a no-op, with the pts filter untouched. Nothing else in the file
+the window's own origin so a repeated `now` is a no-op. The patch touches neither `ptsDeltas` nor `ptsTimes`: at this base
+there is no `ptsTimes` and no cutoff filter to preserve - the 0320 patch adds them - so the diff shows those lines
+untouched rather than a filter kept. Nothing else in the file
 changes.
 
 ## Out of scope
