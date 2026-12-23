@@ -172,21 +172,12 @@ Numbers are never reused and never renumbered, because citations resolve by numb
 
 Archive: the file's own preamble and revision log.
 
-## 26. A corrected row states what was there before, and no row claims a thing was never public without a check that could have found otherwise
-
-A record corrected because something leaked says plainly what the earlier revision carried and what became of it: what was public, when it was removed, and that the history was not rewritten. Silence about a past revision is not a fix, and "never public" is a claim about history that no gate can check, so a row may only deny a disclosure when a check that could have found one was run and came back empty, and the row names that check. Incident: 2026-12-23, the wireframe card's withdrawal row said its coordinates "were never public" when the card's first revision, its first rows and its first packet had carried the source path, the digests and both values, and the lab had read them at 15:02 and reported it. A row that denies a disclosure we made is worse than the disclosure, because the next reader uses it to decide whether to trust the rest of the ledger, and the lab that caught it correctly is told it misread something it did not misread.
-
-Archive: none - this rule is new on 2026-12-23 and has no archived section.
-
+This section carries what was rule 26: A record corrected because something leaked says plainly what the earlier revision carried and what became of it: what was public, when it was removed, and that the history was not rewritten. Silence about a past revision is not a fix, and "never public" is a claim about history that no gate can check, so a row may only deny a disclosure when a check that could have found one was run and came back empty, and the row names that check. Incident: 2026-12-23, the wireframe card's withdrawal row said its coordinates "were never public" when the card's first revision, its first rows and its first packet had carried the source path, the digests and both values, and the lab had read them at 15:02 and reported it. A row that denies a disclosure we made is worse than the disclosure, because the next reader uses it to decide whether to trust the rest of the ledger, and the lab that caught it correctly is told it misread something it did not misread.
 ## 27. A card's public half must be answerable without being answered: its examples and descriptions state the shape of the question and of a return, never the outcome
 
+Why this is a rule of its own: it is the only rule about what a public half may say, and no earlier rule governs the shape of an example or a description - folding it into the card-shape gates would put a judgment where a pattern match belongs.
+
 An example that shows one side of a two-sided question is an answer key with the numbers filed off, and it teaches the answer without the reader noticing, which is worse than telling them. A public example therefore shows both sides side by side, symmetrically, so that neither the answer nor its negation can be recovered from the format; a description says what the card asks, never what the difference means. The incident that earned this rule is recorded in the private card record, not here, because an incident written into a public rule can leak what the rule forbids - a rule whose example names the side a card did not take is itself the answer key.
-
-Archive: none - this rule is new on 2026-12-23 and has no archived section.
-
-## 28. A card is dispatched when the private assignment has been sent and acknowledged, not when a row says so
-
-The row records the dispatch; it does not create it. A DISPATCH cell that says "dispatched" while no assignment has reached the lab is the same defect as a gate that prints green without looking: the record describes what happened and cannot stand in for it. So a dispatch row is written after the assignment goes, and it names how it went - through which seat, and when the lab acknowledged it - or it says "cut, held" and names what it is waiting for. Incident: 2026-12-23, a card was marked dispatched at 15:51 with no assignment sent; the lab said at 15:54 that it would not start without one, and was right.
 
 Archive: none - this rule is new on 2026-12-23 and has no archived section.
 
@@ -200,13 +191,18 @@ The clearance read has three verdicts, and each names the fix: CLEAR, HOLD-UNANS
 
 Archive: none - this rule is new on 2026-12-23 and has no archived section.
 
+This section carries what was rule 28: The row records the dispatch; it does not create it. A DISPATCH cell that says "dispatched" while no assignment has reached the lab is the same defect as a gate that prints green without looking: the record describes what happened and cannot stand in for it. So a dispatch row is written after the assignment goes, and it names how it went - through which seat, and when the lab acknowledged it - or it says "cut, held" and names what it is waiting for. Incident: 2026-12-23, a card was marked dispatched at 15:51 with no assignment sent; the lab said at 15:54 that it would not start without one, and was right.
 ## 30. An instrument must state what it could see, and a partial view is never a verdict
+
+Why this is a rule of its own: it is about instruments, not cards or rows, and it is the only rule that says a partial view must be reported as partial rather than as a fact about the whole.
 
 Every instrument says which part of the world it actually read, and a view that is partial, stale, shallow or unreachable is reported as exactly that rather than as a fact about the whole. A gate that could not read its input is not a passing gate; a gate that read a stale copy is not reporting on the tree; a box with no route to a repo is reporting on its own reach. The shape appeared five times on 2026-12-23, in five unrelated instruments: a compile gate reporting a red compile because it read the wrong file, a ledger exiting green after failing to read its input, a concurrency group keyed per run so it bounded nothing, a queue read from the first page and reported as complete, and a checkout's missing file reported as a missing gate. One failure, five costumes: a local or partial view presented as a fact about the whole. So the three answers are fixed - read, could not read (named, and not this run's verdict), and read and it failed - and no instrument may collapse the middle one into either neighbour. Incident: the same afternoon, a scope that could not be computed was reported as 332 violations until the gate learned to say LANDING_TARGET_SCOPE_REDATED and blame no row.
 
 Archive: none - this rule is new on 2026-12-23 and has no archived section.
 
 ## 31. A stamp names the minute the thing happened, and no row is edited to satisfy a gate
+
+Why this is a rule of its own: it governs stamps and the repair of a record, and its subject - a number chosen because a gate compares it - is not covered by the instrument rule, which is about what an instrument may claim.
 
 A stamp records when a thing happened, not when it would be convenient for it to have happened, so a gate may refuse a stamp
 that is ahead of the clock and that refusal is the gate working. The repair is to wait for the clock or to re-stamp the thing

@@ -54,3 +54,5 @@ Revision 16, 2026-12-23 15:57: rule 29 added, out of four intake catches in one 
 Revision 17, 2026-12-23 16:25: rule 30 added, the sentence the day's five fixes hang from: an instrument must state what it could see, and a partial view is never a verdict.
 
 Revision 18, 2026-12-23 16:44: rule 31 added, out of the two stamps written ahead of the clock in one afternoon: a stamp names the minute the thing happened, a gate may refuse a stamp ahead of the clock, and the repair is to wait or re-stamp forward - never to edit rows so a gate passes.
+
+Revision 19, 2026-12-23 18:30: the file is back to what the consolidation gave it plus only what earned its place. Rule 26 (a corrected row states what was there before) is folded into 25, the rule about this file and its revisions; rule 28 (a card is dispatched when the assignment was sent and acknowledged) is folded into 29, which already governs when a dispatch row may be written. 27, 30 and 31 stay, each with a line saying why it is not folded. 31 sections become 29, and 26 and 28 stay absent rather than being reused.
