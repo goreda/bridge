@@ -231,7 +231,83 @@ def private_assignment_resolves(card, name):
 FORMAT_COMMIT_ENV = "LANDING_FORMAT_COMMIT"
 
 
-def scoped_lines(dispatch_path):
+DECLARATION_TSV = pathlib.Path(os.environ.get(
+    "LANDING_SCOPE_DECLARATIONS", str(pathlib.Path(__file__).resolve().parent / "landing-scope-declarations.tsv")))
+DECLARATION_CHECKER = pathlib.Path(os.environ.get(
+    "LANDING_SCOPE_CHECKER", str(pathlib.Path(__file__).resolve().parent / "check-landing-scope-declaration.py")))
+DEFAULT_BASE = os.environ.get("LANDING_SCOPE_BASE", "origin/main")
+
+
+def lines_changed_since(base, path):
+    """The lines of `path` this push changed, relative to the ref it is based on.
+
+    Scope belongs to the push. A gate that scopes from the commit that introduced a format measures every row written since,
+    across every push, and then reports the accumulation as violations; measured on 2026-12-23, 47 rows in scope became 1026
+    and 0 violations became 332, on rewrites that changed no row's meaning. The diff against the base is small by nature, so
+    it is the ruler.
+    """
+    if subprocess.run(["git", "rev-parse", "--verify", "-q", base + "^{commit}"], capture_output=True).returncode != 0:
+        return None, "%s does not resolve to a commit in this clone" % base
+    out = subprocess.run(["git", "diff", "--unified=0", base, "HEAD", "--", str(path)],
+                         capture_output=True, text=True)
+    if out.returncode != 0:
+        return None, "git diff against %s failed: %s" % (base, out.stderr.strip()[:120])
+    changed = set()
+    for line in out.stdout.split("\n"):
+        m = re.match(r"^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@", line)
+        if not m:
+            continue
+        start = int(m.group(1))
+        count = int(m.group(2)) if m.group(2) is not None else 1
+        for n in range(start, start + count):
+            changed.add(n)
+    return changed, ""
+
+
+def declared_lines(base, path):
+    """What the declaration says, and whether its refusal is a fault in the push or only a stale file.
+
+    The verifier owns the verification; this reads its verdict and does not repeat it. Two kinds of refusal are not the same
+    thing: a changed line the declaration does not cover means the declaration was narrowed to skip work, and that is a red;
+    a declared line that no longer differs means the declaration outlived the push it described, which is a file to prune, not
+    a push to block. Treating the second like the first makes every landing leave the gate red, and a gate that is red after
+    every landing is a gate people learn to route around.
+    """
+    if not DECLARATION_TSV.exists():
+        return None, "", ""
+    if not DECLARATION_CHECKER.exists():
+        return None, ("the declaration file exists and its verifier %s does not, so nothing here can say the declaration "
+                      "is honest" % DECLARATION_CHECKER.name), ""
+    run = subprocess.run([sys.executable, str(DECLARATION_CHECKER), "--base", base],
+                         capture_output=True, text=True)
+    lines = [l for l in run.stdout.split("\n") if l.startswith("SCOPE_")]
+    if run.returncode != 0:
+        blocking = [l for l in lines if l.startswith(("SCOPE_UNDECLARED_CHANGE", "SCOPE_LINE_GONE", "SCOPE_UNREADABLE"))]
+        stale = [l for l in lines if l.startswith(("SCOPE_DECLARATION_UNCHANGED", "SCOPE_DECLARATION_STALE"))]
+        if blocking:
+            return None, ("the verifier refused the declaration (%s): a changed line outside the declaration is how a "
+                          "declaration is narrowed to skip work" % " ".join(blocking[:4])), ""
+        if stale:
+            return None, "", ("the declaration outlived its push: %d declared line(s) no longer differ from %s, so they are "
+                              "not in this push's scope; the file is for the desk to prune" % (len(stale), base))
+        return None, ("the verifier refused the declaration with no finding this gate can read (exit %d): %s"
+                      % (run.returncode, " ".join(lines[:3]) or "no SCOPE_ line")), ""
+    want = str(path)
+    found = set()
+    for line in DECLARATION_TSV.read_text(encoding="utf-8").split("\n"):
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        cells = line.split("\t")
+        if len(cells) < 3 or cells[0].strip() == "card":
+            continue
+        if cells[1].strip() != want:
+            continue
+        if cells[2].strip().isdigit():
+            found.add(int(cells[2].strip()))
+    return found, "", ""
+
+
+def scoped_lines(dispatch_path, base=None):
     """Line numbers whose last touch is at or after the commit that introduced the private-landing format.
 
     A row written under a rule is held to it; a row written before it is measured and named rather than failed. The alternative -
@@ -239,7 +315,33 @@ def scoped_lines(dispatch_path):
     """
     stated = os.environ.get("LANDING_IN_SCOPE_LINES")
     if stated is not None:
+        # A hand-set scope, used by tests and by a manual measurement. It is not verified here and the run says so, because an
+        # unchecked scope is the escape hatch this whole file exists to close.
+        SCOPE["state"] = "stated-unverified"
+        SCOPE["commit"] = "(none: the scope was stated on the command line)"
         return {int(n) for n in stated.replace(",", " ").split() if n.strip().isdigit()}
+    base = DEFAULT_BASE if base is None else base
+    declared, why, stale = declared_lines(base, dispatch_path)
+    if why:
+        SCOPE["state"] = "declaration-refused"
+        SCOPE["declaration_problem"] = why
+        SCOPE["commit"] = base
+        return set()
+    SCOPE["declaration_stale"] = stale
+    if declared is not None:
+        SCOPE["state"] = "declared"
+        SCOPE["commit"] = base
+        return declared
+    if base:
+        changed, why = lines_changed_since(base, dispatch_path)
+        if changed is None:
+            SCOPE["state"] = "base-unreadable"
+            SCOPE["base_problem"] = why
+            SCOPE["commit"] = base
+            return set()
+        SCOPE["state"] = "base-diff"
+        SCOPE["commit"] = base
+        return changed
     SCOPE["state"] = "stated"
     fmt = os.environ.get(FORMAT_COMMIT_ENV)
     if not fmt:
@@ -343,6 +445,8 @@ def has_target_without_the_exception_list(text, card=None, repo=None):
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--base", default=DEFAULT_BASE,
+                    help="the ref this push is based on; scope is the rows this push changed against it")
     ap.add_argument("--dispatch", default="docs/DISPATCH.tsv")
     ap.add_argument("--baseline", default="tools/no-landing-target-baseline.txt")
     a = ap.parse_args()
@@ -366,17 +470,31 @@ def main():
     # A private-declared row is the third state: the requirement is met and the verification cannot happen here. It is
     # counted and named on every run so the number never goes invisible; only an absent target is a violation.
     shape2_declared = []
-    in_scope = scoped_lines(a.dispatch)
+    in_scope = scoped_lines(a.dispatch, getattr(a, "base", None))
     # A scope nobody can resolve is not an empty scope. Printing the commit and the row count is what makes that visible; a green
     # with a zero in it is an empty result standing in for a pass, which is the fault this whole night has been about.
-    print(f"landing_target_scope_commit={(SCOPE['commit'] or 'UNRESOLVED')[:12]} state={SCOPE['state']} rows_in_scope={len(in_scope)}")
+    print(f"landing_target_scope_commit={(SCOPE['commit'] or 'UNRESOLVED')[:12]} state={SCOPE['state']} "
+          f"rows_in_scope={len(in_scope)}")
     # The rule prints beside the count, because a count without its rule is not comparable with tomorrow's: the number can
     # move because the debt grew or because the definition moved, and only the rule tells them apart.
-    rule = ("a row is in scope when the last commit that touched it (git blame) is at or after the commit that introduced "
-            "the private-landing format; rows touched earlier are measured and named, not failed")
-    if os.environ.get("LANDING_IN_SCOPE_LINES"):
-        rule = ("a row is in scope when its line number is in LANDING_IN_SCOPE_LINES, which overrides the blame rule")
+    rule = ("a row is in scope when this push changed it, relative to the ref the push is based on (%s); the commit that "
+            "introduced the format is the ruler only when no base is named" % (getattr(a, "base", "") or "(no base named)"))
+    if SCOPE["state"] == "declared":
+        rule = ("a row is in scope when it is declared in tools/landing-scope-declarations.tsv for this file and the "
+                "declaration verifier accepts it against the base (%s)" % (getattr(a, "base", "") or "(no base named)"))
+    elif SCOPE["state"] == "stated-unverified":
+        rule = "a row is in scope when its line number is in LANDING_IN_SCOPE_LINES, which is unchecked and says so"
+    elif SCOPE["state"] in ("stated", "ok", "re-dated"):
+        rule = ("a row is in scope when the last commit that touched it (git blame) is at or after the commit that introduced "
+                "the private-landing format; this is the fallback used only when no base is named")
     print("landing_target_scope_rule=" + rule)
+    if not in_scope:
+        # Zero is not a pass and it is not a failure: it is this push not touching this file. Said out loud, because a green
+        # with a zero in it is otherwise read as "everything was checked".
+        print("landing_target_scope_empty=this push changed no row of %s against %s, so this run judged no row; the verdict is "
+              "about nothing, not about everything" % (a.dispatch, getattr(a, "base", "") or "(no base named)"))
+    if SCOPE.get("declaration_stale"):
+        print("LANDING_TARGET_SCOPE_DECLARATION_STALE_IGNORED " + SCOPE["declaration_stale"])
     # The ruler, printed beside the rule it measures with. The base is the push, not the format: a gate that scopes from the
     # commit that introduced a format accumulates every row written since and then reports the accumulation as violations,
     # which is what happened twice on 2026-12-23 from two directions. A reader who sees a scope number should see which
@@ -393,6 +511,17 @@ def main():
               "format: rows this run fails may have been re-dated into scope by a rewrite rather than written under the rule, "
               "so read the violation count beside this line and not on its own"
               % (SCOPE["top_owner"][:12], 100 * SCOPE["top_share"]))
+    if SCOPE["state"] == "base-unreadable":
+        print("LANDING_TARGET_SCOPE_BASE_UNREADABLE %s: the scope is the rows this push changed against its base, and without "
+              "that ref this run cannot say which rows those are. No row is failed here, and the verdict stays red."
+              % SCOPE.get("base_problem", ""))
+        print("LANDING_TARGET_RED")
+        return 1
+    if SCOPE["state"] == "declaration-refused":
+        print("LANDING_TARGET_SCOPE_DECLARATION_REFUSED %s. The declaration is the scope and the verifier refused it, so this "
+              "run judges nothing and passes nothing." % SCOPE.get("declaration_problem", ""))
+        print("LANDING_TARGET_RED")
+        return 1
     if SCOPE["state"] in ("no-history", "commit-not-in-clone", "no-blame"):
         print("LANDING_TARGET_NO_HISTORY this clone cannot say which rows were written under the format, so this run does not pass")
         return 1
