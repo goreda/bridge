@@ -10,8 +10,18 @@ name: bridge privacy gate
 #   - it stops a merge only where branch protection requires this check. That is a repository setting, not a file
 #     in this tree, and it is the only half that keeps a finding off the branch at all.
 #   - the tree is read from a clean checkout, so there is no untracked file here. A local run names its own.
+# Protection on main, set by the runner watcher, and the thing that will bite someone later: protection requires the privacy
+# check, requires a pull request, zero required approvals, enforce_admins off, force pushes and deletions off, strict=false so a
+# branch need not be up to date. Our own delivery path pushes directly to bridge main from an agent token, and it works after this
+# change only because enforce_admins is off and that token is an admin. The gate therefore binds gdb and any future collaborator,
+# and binds us only when we choose not to bypass. Anyone who later tightens enforce_admins to on will break the delivery path
+# silently and the symptom will look like a permissions bug.
 on:
   push:
+  # A required check that never runs on a pull request leaves the protection pending forever and blocks every merge, including
+  # ours - which is why the trigger lands before the protection is switched on, not after.
+  pull_request:
+    branches: [main]
   workflow_dispatch:
   schedule:
     - cron: '17 * * * *'
