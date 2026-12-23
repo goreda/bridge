@@ -1039,7 +1039,8 @@ implement-fetch-calls-carry-their-deadline	in2		d715b3046b2bf191d051baf982bd14a3
 
 
 
-implement-a-device-failure-is-not-a-missing-flow	in2	2026-12-23T17:47:00+03:00	fccd4ea4bead2eb9db72b70f214b1534318d7a9b		sent 2026-12-23 17:47 to in2, acknowledged on receipt: both attachments arrived and both sha256 values matched. This is a receipt, not acceptance and not a return - the card stays open until the lab returns a patch and the target tree's own architecture seat lands it. The peer record id is in the desk's private record, not in this cell. Landing target: private, held by the desk in desk:card/implement-a-device-failure-is-not-a-missing-flow; reason: the card is cut down, so the landing coordinate is private and travels with the assignment.			in2	middots			yes			
+implement-a-device-failure-is-not-a-missing-flow	in2	2026-12-23T17:47:00+03:00	fccd4ea4bead2eb9db72b70f214b1534318d7a9b		returned 2026-12-23 17:55, NOT closed - the i2i agent verified the return; custody was taken and is held privately, and this row does not say where. The card does not close on the return: closing is working code in the target tree, and the product review belongs to that tree's architecture seat. Landing target: private, held by the desk in desk:card/implement-a-device-failure-is-not-a-missing-flow; reason: the card is cut down, so the landing coordinate is private and travels with the assignment.	peer record 17:48:48 (relayed by the i2i agent 17:48; the material is held privately by the desk)	implement	in2	middots			yes			
+
 
 
 
