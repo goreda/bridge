@@ -172,6 +172,12 @@ Numbers are never reused and never renumbered, because citations resolve by numb
 
 Archive: the file's own preamble and revision log.
 
+## 26. A corrected row states what was there before, and no row claims a thing was never public without a check that could have found otherwise
+
+A record corrected because something leaked says plainly what the earlier revision carried and what became of it: what was public, when it was removed, and that the history was not rewritten. Silence about a past revision is not a fix, and "never public" is a claim about history that no gate can check, so a row may only deny a disclosure when a check that could have found one was run and came back empty, and the row names that check. Incident: 2026-12-23, the wireframe card's withdrawal row said its coordinates "were never public" when the card's first revision, its first rows and its first packet had carried the source path, the digests and both values, and the lab had read them at 15:02 and reported it. A row that denies a disclosure we made is worse than the disclosure, because the next reader uses it to decide whether to trust the rest of the ledger, and the lab that caught it correctly is told it misread something it did not misread.
+
+Archive: none - this rule is new on 2026-12-23 and has no archived section.
+
 ## Archive-only sections, and why
 
 Two sections carry no doctrine rule above, and both are in the archive with their number, their text and their incident. The test is not whether a section is about the product. It is whether it tells a reader what to do next time, or tells them what was true once.
