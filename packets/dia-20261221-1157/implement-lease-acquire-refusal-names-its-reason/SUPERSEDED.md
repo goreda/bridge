@@ -1,0 +1,1 @@
+SUPERSEDED 2026-12-23: this packet was cut before rule 196 and carries the base file (`files/slices/LeaseTable.swift`) and seven fixtures, which it must not carry now. The card is the re-cut at `packets/dia-20261223-0557/implement-lease-acquire-refusal-names-its-reason`. This directory stays as the record of what was sent to the lab.
