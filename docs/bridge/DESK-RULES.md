@@ -72,7 +72,7 @@ A gate that measured nothing cannot go green: both privacy gates printed `files=
 
 Archive: 75, 112, 129, 141, 147, 153, 167, 170, 195.
 
-## 11. A check that runs after delivery is a report, not a check
+## 11. A check that does not stand in front of the thing it guards is not a check
 
 `queue-shape-check.py` was written at 13:19 and the 13:25 cut wrote the row with four cells instead of five and trailing whitespace on it: the check was right and simply not in the routine, so the first reader to see the red was somebody else. A gate is a gate, not a rule to keep in mind: nine re-cut rounds were spent on cards whose checks were advisory. A finding is cleared by changing the thing it found, never by narrowing the instrument that found it. A file name a card introduces is checked before the cut, four flights that came back without a verdict were a form the desk could have printed, and the `waiting on:` line is written from the last relay read rather than from memory.
 
