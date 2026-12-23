@@ -206,6 +206,25 @@ Every instrument says which part of the world it actually read, and a view that 
 
 Archive: none - this rule is new on 2026-12-23 and has no archived section.
 
+## 31. A stamp names the minute the thing happened, and no row is edited to satisfy a gate
+
+A stamp records when a thing happened, not when it would be convenient for it to have happened, so a gate may refuse a stamp
+that is ahead of the clock and that refusal is the gate working. The repair is to wait for the clock or to re-stamp the thing
+forward; it is never to edit the rows a gate reads so that the gate goes green. Editing rows to pass a gate is the same
+failure as a run that reads its input wrong and reports zero: the record stops describing the work and starts describing the
+check.
+
+The shape cost twice in one afternoon. `place-row.py` refused one command and accepted the same command a minute later,
+because the stamp on it was written ahead of the clock. Then a cut directory was named 16:51 while the clock read 16:44, and
+the cut-is-queued gate refused it; the repair taken was to let the clock arrive rather than to re-point twelve rows that
+pointed at those bytes, because a re-point would have made the ledger agree with a name that was wrong when it was written.
+
+This does not make a stamp immutable. A stamp corrected because it recorded the wrong minute is a record corrected; the
+correction says what the earlier stamp claimed and why it was wrong. What it may never be is a number chosen because a gate
+compares it to something.
+
+Archive: none - this rule is new on 2026-12-23 and has no archived section.
+
 ## Archive-only sections, and why
 
 Two sections carry no doctrine rule above, and both are in the archive with their number, their text and their incident. The test is not whether a section is about the product. It is whether it tells a reader what to do next time, or tells them what was true once.
