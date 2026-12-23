@@ -8,7 +8,7 @@ import sys
 arm, src = sys.argv[1], sys.argv[2]
 lines = open(src, encoding="utf-8").read().splitlines()
 if arm == "arm1":
-    lines = [l.replace("verdict=expected-value-wrong", "verdict=both") for l in lines]
+    lines = [l.replace("verdict=measured-path-wrong", "verdict=both") for l in lines]
 elif arm == "arm2":
     lines = [l.replace("expected=1.5 ", "") for l in lines]
 elif arm == "arm3":
