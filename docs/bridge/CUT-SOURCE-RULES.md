@@ -1,0 +1,32 @@
+# Two rules about where a cut comes from
+
+2026-12-23, learned on the discard card.
+
+**A rebuild mid-cut is announced in the turn it happens.** If the workspace is reset while an artifact is being cut, the turn
+that follows says so, out loud, and names what was rebuilt and from what. A rebuild that goes unmentioned is a re-cut nobody
+agreed to: the artifact still looks correct, its bytes are different, and the difference only surfaces when two copies can no
+longer be compared. Silence is what turned a rebuild into a silent re-cut.
+
+**A cut that cannot reach the current SPEC stops and asks.** History holds the version someone already decided against, so
+taking a card from it reverts a decision while the file still reads as finished. If the current SPEC is not in the workspace,
+stop and ask; reaching back into history is not a way to keep cutting.
+
+Both are the same failure in two shapes: the artifact was regenerated from something other than the source the cut was decided
+against, and nothing in the record said so.
+
+## The count, as a query rather than a figure
+
+An earlier draft of this file carried a count: nine cards, eleven cut events, nine of nine with a named source, one cut
+from history. It is not here, because it cannot be derived from this repository by anyone except the desk that kept it. A
+stranger counting cut events for the same day counts packet directories and gets sixteen, plus one that was deleted from the
+tip and survives only in history; nothing in the tree records whose cut a packet directory was or which session it belonged
+to, so no query separates the desk's eleven from the rest.
+
+What a reader can derive, and should state when quoting it:
+
+    ls -d packets/dia-<date>-*                                  # packet directories the tree holds for that day
+    git log --since=<date> --format=%h -- packets/ | wc -l      # commits that wrote packet bytes that day
+
+A number in a rule document is a claim that goes stale silently, and this one was already wrong by the time it was written
+down. The rules above do not depend on it: a rebuild that is announced, and a cut that stops rather than reaching into
+history, are both true whether the session cut nine cards or sixteen.
