@@ -8,6 +8,7 @@ gate resolves it instead, and this test writes both the honest and the invented 
 import importlib.util
 import pathlib
 import sys
+import tempfile
 
 GATE = pathlib.Path(__file__).resolve().parent / "check-landing-target.py"
 spec = importlib.util.spec_from_file_location("gate", GATE)
@@ -29,7 +30,11 @@ PRIVATE_LANDING_NO_REF = "Landing target: private, held by the desk; reason: the
 
 def main():
     # the fixture the three private cases resolve against, written where the gate looks and removed afterwards
-    desk = gate.PRIVATE_DIR
+    # The fixtures go in a directory this test owns, not in the desk's real private directory: a test that writes into
+    # ~/desk-private makes the gate's verdict depend on what is in the runner's home, and leaves fake private files behind
+    # if it dies. The resolver reads gate.PRIVATE_DIR, so pointing that at a temporary directory is enough.
+    desk = pathlib.Path(tempfile.mkdtemp(prefix="desk-private-fixture-"))
+    gate.PRIVATE_DIR = desk
     desk.mkdir(parents=True, exist_ok=True)
     made = []
     for name, card in (("PRIVATE-ASSIGNMENT-implement-a-discard-that-cannot-be-accepted-is-counted.md", CARD), ("PRIVATE-ASSIGNMENT-a-different-card.md", "some-other-card")):
