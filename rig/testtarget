@@ -12,6 +12,13 @@ the modules the tree already built, and prints one line per target:
 
   testtarget: CLEAN target=<name> files=<n>
   testtarget: RED   target=<name> files=<n> errors=<n> first=<file>:<line>:<col>: <text>
+  testtarget: SKIP  target=<name> files=<n> (C target: no Swift sources)
+
+A SKIP is not a pass and never counts as one: a C target that ships its own module map has no Swift
+sources to typecheck, so the lane says so and compiles nothing. CFFmpeg is the standing example. That is
+the opposite of a stubout module in the app lane, which exists and is empty: a SKIP is a target that was
+not measured at all, and a reader who takes the red list as coverage needs to know which of the two they
+are looking at.
 
 Exit: 0 every target typechecks, 1 any target red, 2 a target could not be loaded at all (a rig
 failure: missing module, not a test defect).

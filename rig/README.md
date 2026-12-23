@@ -21,6 +21,11 @@ must never be read as covering it. A rig that says where its coverage stops is w
 is silent, because the silence gets read as coverage. The gap is named here rather than papered over: do
 not claim the shell is covered, and the count of declared gaps travels with every verdict.
 
+The test lane declares its own stop in the same spirit: a C target with no Swift sources is printed as
+`testtarget: SKIP` and compiled not at all - CFFmpeg is the standing example - and a SKIP never counts as a pass.
+A stubout module and a SKIP are opposite states that read alike in a summary: one exists and is empty, the other was
+never measured.
+
 ## A green is green only for what it declares
 
 A green that rests on undeclared stub gaps accepts the next one. So a target's green is only green for
@@ -44,6 +49,11 @@ A gate run is worth what its preconditions are worth, so here is the whole recip
 3. **App modules.** `rig/apptarget --tree <tree> --app <tree>/Sources/gor --stubs rig/swift-check/stubs-e --work <work>
    --stub-missing --ffmpeg <ffmpeg include dir>`. It prints module-failure lines for the Mac-only modules and still
    writes empty stubs for them into `<work>/stubout`; that is the designed path, not a failure to work around.
+   **The set is a result of the run, not a constant:** the lane does not stub named modules, it stubs every module that
+   did not build, writing one empty module per name with the note that its symbols are gaps and not defects. In the
+   measured run behind the 189-target sweep `<work>/stubout` held four - GorAVEmbeddedShell, GorAVMetalHarness,
+   GorAVMetalPresenter and `gor` - and the last is the app target module itself, so a target that imports `gor` sees an
+   empty module. The two Clang modules in step 2 (IOKit and OpenGL) belong to the stub set and are not these.
    **Precondition, and how to meet it:** an ffmpeg 7.1 include tree (the `libav*` and `libsw*` directories). It is not
    vendored here - 4,771 files and about 69 MB of third-party headers, LGPL 2.1 or later, not this repository's to
    license - and it is not fetched here either: the machine this was written on has no route to the network, and a
