@@ -16,6 +16,8 @@ Why five numbers are absent, as far as the record goes: 54 and 60 are absent wit
 
 A rule whose reason is lost gets re-added after the next deletion. Every rule below carries the incident that earned it, in its own text, in one clause.
 
+The `Archive:` line under each rule cites numbers in an archive held privately, at `docs/bridge/RULES-ARCHIVE.md` in `goreda/instinct`. Those numbers resolve for us and not for a reader of this file, so each rule's own text is written to stand without them: a citation is where the reason lives, not where the rule's meaning lives.
+
 ## 1. The round happens on the clock, and the log is the evidence it happened
 
 A round runs every 15 minutes, day and night, whether or not anything arrived, and its line carries the host clock at commit time rather than an assumed one. Rounds do not wait for returns; a round that finds nothing still writes one line. Forty-five minutes without a round line is a fault, because goreda reads the log and silence reads as a stopped desk. A round names the commit it read, after the fetch, and states the audited file's sha256, the base and the deletion count in its first lines. rounds 183 to 188 were stamped ahead of real time, which is why the stamp is the host clock and not a guess. Each lab files a daily line with its open cards, returns and lines that reached the product, and the desk never says a run passed: the count comes from the log or from a desk re-run.
@@ -179,17 +181,3 @@ Two sections carry no doctrine rule above, and both are in the archive with thei
 35, the branch a Workers Build targets, is the same thing with a shorter shelf life: a doctrine file that names a branch goes stale and then misleads.
 
 Everything else is a rule, including the ones that read like product decisions. 13 says a module that finds a timing sub-issue reports it and never repairs it, which is a standing instruction to a person. 18 says a row outside the module set leaves the backlog, which is a scope boundary that rows still arrive at. Both are now clauses in the rules above.
-
-## 211. The hook layer is not a gate layer (main, 2026-12-23 11:28)
-
-A gate that lives in `.git/hooks` does not run here: git executes with hooks disabled in this environment, so a pre-push hook is
-decorative. Two seats found this independently on the same day. The desk installed a correct pre-push hook for the `desk:card` pointer
-check, pushed a branch carrying a deliberately dangling pointer, and watched the push go through; the hook was right and never
-executed. The block/resume gate has the same shape from the other side: it matches `docs/blocks/block-*.md` while every block since
-about 2500 is filed as `docs/blocks/<N>.md`, so it has been passing on a filename that never exists.
-
-What follows from it, and it is the part that changes work already queued: an item that reads "consolidate the hooks into a tool" is
-not tidying four hooks. It is moving the only enforcement that exists off a layer that does not run. Enforcement that matters belongs
-where the push actually happens - `private/tools/desk-push.sh` on the desk side, which runs and refuses - and a hook may stay only
-where it is a convenience, never where it is the control. A file that looks like coverage and never executes is worse than no file,
-because the next reader stops looking.
