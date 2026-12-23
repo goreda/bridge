@@ -8,15 +8,13 @@ Base: gorav unreproducible (no slice: this card changes the tests workflow, not 
 
 Integrator: the 1ns seat. Target tree: goreda/gorav main.
 
-**This is new behaviour, not a name for something that exists.** Today the workflow prints a totals line at the end of the tests
-step, and that line is reached only when the build and the provider steps pass. Every path that leaves earlier prints its own
-token and exits non-zero, and prints nothing about the run: the stand-down job prints its own marker with a busy value and two
-sentences, and the provider and build paths print their own tokens. So a run that never reached the tests step says nothing
-about what the suite did, and its silence reads exactly like a totals line that was never written. That is how a suite cut came
-to be misread as a compile failure.
+**This is new behaviour, not a name for something that exists.** Today the workflow can leave before the step that prints its
+totals line, and a run that leaves early says nothing about what the suite did: its silence reads exactly like a totals line
+that was never written. That is how a suite cut came to be misread as a compile failure. Which paths leave early, what each of
+them prints today and the names it prints travel in the private assignment.
 
-The change: **the workflow prints exactly one totals line per run before its exit status is decided, on each path** - the stand-down path,
-the provider-missing path, the build-failure path, and the tests path. Where nothing ran, the counters are zero.
+The change: **the workflow prints exactly one totals line per run before its exit status is decided, on each path it can
+take.** Where nothing ran, the counters are zero.
 
 ## The question this card answers
 
@@ -25,14 +23,14 @@ agreeing with the per-suite lines when suites ran and reading zero when they did
 
 ## Acceptance, written one by one
 
-1. the workflow prints exactly one totals line per run, before the run's exit status is decided - including a run that stands down, a run
-   that exits for a missing provider, and a run that stops at the build step;
+1. the workflow prints exactly one totals line per run, before the run's exit status is decided - including a run that leaves
+   before the suite runs, for the reasons the private assignment names;
 2. the line carries `executed`, `passed` and `failed`, each named, not as a bare number;
 3. it prints on a red run as well as a green one, because the run that fails is the run whose totals are read;
 4. when per-suite lines exist in the same log, the three counters agree with them;
 5. when no per-suite lines exist, the counters read zero and the log carries the path's own marker, so a run that silently did
-   nothing cannot pass as a path that legitimately ran nothing. The markers are the ones the workflow prints today: `STAND_DOWN`
-   with its `busy=` value on the stand-down path, `PROVIDER_MISSING` on the provider path, `BUILD_FAIL` on the build path.
+   nothing cannot pass as a path that legitimately ran nothing. Which markers the workflow prints today travel in the private
+   assignment.
 
 `discovered` is not part of acceptance: its source reports a different number from the test count the workflow's own comment
 states, so a green measured on it could drift.
@@ -45,7 +43,7 @@ numbers either agree with the per-suite lines or read zero alongside a path mark
 
 ## What this card does not test, and says so
 
-What the suite runs, the shape of any per-suite reporter, the workflow's other jobs, the exit codes of the early paths, and the
+What the suite runs, the shape of any per-suite reporter, the workflow's other paths, the exit codes of the early paths, and the
 `discovered` counter are not exercised.
 
 ## Secret scan
@@ -56,12 +54,12 @@ user datum is present. No product source is carried here. The line and its resul
 ## The patch this card wants delivered
 
 A patch to the workflow named in the private record, in the lab's own clone: the totals line is printed on every path before the
-run's exit status is decided, with zero counters where nothing ran, and the workflow's existing early-exit behaviour, tokens and
+run's exit status is decided, with zero counters where nothing ran, and the workflow's existing early-exit behaviour, markers and
 exit codes are unchanged.
 
 ## Out of scope
 
-Changing what the workflow runs, changing the exit codes or the tokens of the early paths, the shape of any per-suite reporter,
+Changing what the workflow runs, changing the exit codes or the markers of the early paths, the shape of any per-suite reporter,
 and the `discovered` counter.
 
 ## What the packet carries

@@ -1,11 +1,11 @@
 # implement-seek-leg-does-not-mute-on-a-teardown-nil
 
-Project: gorav (the gor tree as vendored in goreda/instinct, `archive/gor`). Kind: change - one seek leg.
+Project: gorav. Kind: change - one seek leg.
 
-Base: goreda/instinct 4482418fbd
+Base: unreproducible for recipients (private coordinates withheld)
 
-The gor tree is vendored in that repo at `archive/gor`; every rig path in this packet is relative to that subtree, so the
-base line needs no inference about which repo a bare tree name means.
+The base, the file the change sits in and the lines it touches travel in the private assignment; the public half states the
+question and the shape of a return, and nothing about where the change goes (rule 196).
 
 The ask: a seek that ends with the frame-0 gate reporting a TEARDOWN while frames have already entered the pipeline is not
 a timeout. Today that case is classified as one and the audio is muted. It must instead re-arm through the supported
@@ -35,7 +35,7 @@ the gate reports a teardown with frames in flight, and what that outcome does to
 
 ## What the return delivers
 
-A patch that adds the classification to the seek leg in the gorav package at the base above - the same gate observation
+A patch that adds the classification to the seek leg in the gorav package in the private assignment's base - the same gate observation
 shape, answering the two cases - and one LEDGER row.
 
 ## What the packet carries

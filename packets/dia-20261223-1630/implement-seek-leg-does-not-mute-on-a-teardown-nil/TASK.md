@@ -1,8 +1,8 @@
 # implement-seek-leg-does-not-mute-on-a-teardown-nil
 
-Project: gorav (the gor tree as vendored in goreda/instinct, `archive/gor`). Kind: change.
+Project: gorav. Kind: change.
 
-Base: goreda/instinct 4482418fbd
+Base: unreproducible for recipients (private coordinates withheld)
 
 Make the seek leg treat a frame-0 gate teardown with frames already in flight as something to re-arm through, not as a
 timeout, and leave the audio alone in that case. A genuine timeout, with nothing in flight and the window elapsed, keeps

@@ -1,4 +1,4 @@
-source	shipped_file	lines	bytes	sha256	what
-goreda/instinct 4482418fbd, archive/gor subtree, the base this card is cut against	files/fixtures/capture-shape.txt	5	440	c2b21649dd378480a2e49e3f438920aacd8b3daa031773cb0caec99f6b701887	the two cases as an example capture
-desk, the two outcomes the leg must take	files/arms.tsv	4	311	03639cda59a2aa7d3014edf9a70cd32e6a44d70a27a6e115a64e5233c60d9da5	the four arms, one per claim field
-desk, the checker that reads the shape	files/check.py	55	2365	9bce9ce3ff80762e1d341c53c22f0cef1042520b1e149dcd353a59d4faa5e0db	the shape checker
+base_pin	shipped_file	lines	bytes	self_sha256	what
+-	files/fixtures/capture-shape.txt	5	440	c2b21649dd378480a2e49e3f438920aacd8b3daa031773cb0caec99f6b701887	the two cases as an example capture
+-	files/arms.tsv	4	311	03639cda59a2aa7d3014edf9a70cd32e6a44d70a27a6e115a64e5233c60d9da5	the four arms, one per claim field
+-	files/check.py	55	2365	9bce9ce3ff80762e1d341c53c22f0cef1042520b1e149dcd353a59d4faa5e0db	the shape checker

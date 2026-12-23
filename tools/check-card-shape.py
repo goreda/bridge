@@ -12,6 +12,19 @@ What it fails on:
        `Executable acceptance:` or names no command in backticks.
   163  no `Base: <product> <sha>` line, a base the packet's own pins do not name, or a pins row whose
        shipped slice does not match the sha256 and byte count the row states.
+
+Two columns, and they answer different questions (main, 2026-12-23, rule 163's fourth form):
+  base_pin     the commit the card is cut against. Empty when the base is private; when it is filled it
+               names a public repository and its commit, and the SPEC's Base line must name the same sha.
+  self_sha256  the digest of a file this packet carries. Required for every row that ships a file, and
+               verified byte for byte below.
+
+Why the split: the gate used to read any 64-hex value as a claim about a base, so a card that ships its own
+checker and fixtures could not both declare a private base and carry their digests - and the two ways out
+were a false base line or stripped digests. Neither is needed: a digest of a file inside the packet is
+derivable by anyone holding the packet and discloses nothing, while a base pin is a coordinate. So a card
+with `Base: unreproducible for recipients (private coordinates withheld)` is legal with self digests, and
+its base_pin column stays empty.
   164  a name whose prefix and whose demand line ask for different things (the 02:29 failure: named
        `implement-`, last line asked for an independent read-only review).
 """
@@ -84,9 +97,26 @@ def check_packet(pdir):
     # vendored inside goreda/instinct at archive/gor, so "gor <sha>" needs a reader who already knows that. The
     # product token is now any word, path or repo-qualified name; the sha is still required.
     base = [ln for ln in lines if re.match(r"^Base:\s*[\w./-]+\s+`?[0-9a-f]{7,40}`?\s*$", ln.strip())]
+    withheld = [ln for ln in lines if re.match(r"^Base:\s*unreproducible for recipients\s*\(.+\)\s*$", ln.strip())]
     unresolved = [ln for ln in lines if re.match(r"^Base:\s*[a-z]+\s+unreproducible\s*\(.+\)\s*$", ln.strip())]
     no_slice = [ln for ln in unresolved if re.match(r"^Base:\s*[a-z]+\s+unreproducible\s*\(\s*no slice:", ln.strip())]
-    if no_slice:
+    if withheld:
+        # Fourth form: the base is withheld from recipients on purpose, and the card's ground is the digests of
+        # the files it carries. A withheld base with no self digest is a card nobody can check, so it is refused.
+        pins_probe = os.path.join(pdir, "files", "pins.tsv")
+        selfs = 0
+        if os.path.isfile(pins_probe):
+            with open(pins_probe, encoding="utf-8") as fh:
+                fh.readline()
+                for row in fh:
+                    cells = row.rstrip("\n").split("\t")
+                    if len(cells) >= 5 and re.match(r"^[0-9a-f]{64}$", cells[4].strip()):
+                        selfs += 1
+                    if len(cells) >= 1 and cells[0].strip() and cells[0].strip() != "-":
+                        fail(name, "163 a withheld base cannot carry a base_pin: %s" % cells[0].strip()[:60])
+        if not selfs:
+            fail(name, "163 Base is withheld for recipients and no pins row carries a self_sha256 to stand on")
+    elif no_slice:
         # Rule 163, third form (main, 2026-12-22): a card that ships no product slice declares that, and the
         # declaration is the state - not a pass on a slice it does not have. A digest row here is the failure:
         # hashing the packet's own harness files and calling them pins is how a slice-less card was painted green.
@@ -131,6 +161,28 @@ def check_packet(pdir):
         for f in sorted(pathlib.Path(pdir).rglob("*")):
             if f.is_file() and f.name != "MANIFEST.tsv":
                 blob += f.read_text(encoding="utf-8", errors="replace") + "\n"
+        # A digest of a file the packet itself carries is derivable by any holder and discloses nothing, so the
+        # self_sha256 values are taken out of the blob before it is read for coordinates.
+        pins_path = os.path.join(pdir, "files", "pins.tsv")
+        self_digests = set()
+        if os.path.isfile(pins_path):
+            with open(pins_path, encoding="utf-8") as fh:
+                fh.readline()
+                for row in fh:
+                    cells = row.rstrip("\n").split("\t")
+                    if len(cells) >= 5 and re.match(r"^[0-9a-f]{64}$", cells[4].strip()):
+                        if cells[1].strip() and os.path.isfile(os.path.join(pdir, cells[1].strip())):
+                            self_digests.add(cells[4].strip())
+        for d in self_digests:
+            blob = blob.replace(d, "<self_sha256>")
+        # A private-marked card's public half may state the question and the shape of a return, and may not
+        # describe how the private artifact is built inside: its control flow, its branch distinctions or the
+        # marker names it prints. A list of three or more distinct ALL-CAPS tokens is that description in the
+        # cheapest form it takes - one token is a field name, three is the map (main, 2026-12-23).
+        caps = {c for c in re.findall(r"`([A-Z][A-Z0-9_]{7,})`", blob) if "_" in c}
+        if len(caps) >= 3:
+            fail(name, "private-marked card publishes %d marker names (%s): the private workflow's internal structure stays private"
+                 % (len(caps), ", ".join(sorted(caps)[:5])))
         found = []
         if re.search(r"\b[0-9a-f]{40}\b", blob):
             found.append("a 40-hex commit sha")
@@ -168,6 +220,10 @@ def check_packet(pdir):
     if os.path.isfile(pins):
         with open(pins, encoding="utf-8") as fh:
             head = fh.readline()
+            if withheld:
+                cols = [c.strip() for c in head.rstrip("\n").split("\t")]
+                if not cols or cols[0] != "base_pin" or len(cols) < 5 or cols[4] != "self_sha256":
+                    fail(name, "163 a withheld base needs the two columns: base_pin first and self_sha256 fifth (header: %s)" % "|".join(cols))
             for row in fh:
                 cells = row.rstrip("\n").split("\t")
                 if len(cells) < 5 or cells[1] == "-" or not cells[1]:
