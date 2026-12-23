@@ -1,0 +1,4 @@
+arm1	the-two-cases-are-distinguished	CLAIM case=teardown-nil-in-flight -> case=genuine-timeout
+arm2	the-expected-outcome-is-carried	CLAIM expected=landed -> the field is dropped
+arm3	the-measured-outcome-is-carried	CLAIM measured=timeout -> the field is dropped
+arm4	the-run-is-named	CLAIM run=demo-000 -> run=

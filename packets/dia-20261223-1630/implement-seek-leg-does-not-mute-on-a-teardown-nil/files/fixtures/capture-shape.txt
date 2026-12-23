@@ -1,0 +1,5 @@
+EVIDENCE n=4
+CLAIM verdict=teardown-nil-lands expected=landed measured=landed run=demo-000 case=teardown-nil-in-flight basis=the-gate-reported-a-teardown-with-frames-in-flight
+CLAIM verdict=genuine-timeout-times-out expected=timeout measured=timeout run=demo-001 case=genuine-timeout basis=the-gate-produced-no-frame-and-nothing-was-in-flight
+CHECK name=both-cases-are-carried result=PASS
+CHECK name=each-case-names-its-outcome result=PASS

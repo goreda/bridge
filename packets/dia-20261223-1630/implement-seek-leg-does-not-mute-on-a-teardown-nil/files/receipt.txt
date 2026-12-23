@@ -1,0 +1,2 @@
+RECEIPT implement-seek-leg-does-not-mute-on-a-teardown-nil wrapper_checks=6 fail=0 mode=synthetic
+this packet measures the SHAPE of a return; the product's behaviour is the return's claim
