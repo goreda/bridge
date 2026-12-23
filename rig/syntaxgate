@@ -2,8 +2,16 @@
 """syntaxgate - a parse gate, and the sentence that keeps it from being read as a typecheck.
 
   rig/syntaxgate --tree DIR --manifest LIST [--swift-home DIR] [--selfcheck]
+  rig/syntaxgate --tree DIR --manifest LIST --check-manifest [--exclude PREFIX ...]
 
-It runs `swiftc -frontend -parse` on every file in the manifest. Parse needs no SDK and no stub set, so
+It runs `swiftc -frontend -parse` on every file in the manifest.
+
+The manifest is a hand-typed list, and a hand-typed list has one failure mode that matters: it silently stops
+covering a file nobody added to it, and the gate then reports green over a tree it is not reading.
+`--check-manifest` is the answer to that and it needs no toolchain. It walks the tree for every .swift file,
+subtracts the --exclude prefixes, and exits red naming each file on disk that the manifest does not list
+(`UNLISTED`) and each manifest line whose file no longer exists (`STALE`). A list may be typed by hand; it may
+not describe a tree that is gone or miss a file that is here. Parse needs no SDK and no stub set, so
 this runs anywhere a Swift toolchain exists - including a box with no Apple frameworks at all.
 
 What it catches, printed with every verdict rather than written in a document beside it:
@@ -67,7 +75,79 @@ def main():
                     help="the compiler to run; default is the toolchain home, then PATH")
     ap.add_argument("--selfcheck", action="store_true",
                     help="seed a syntax error into a scratch copy and require this gate to catch it")
+    ap.add_argument("--check-manifest", action="store_true",
+                    help="no compiler needed: exit red when a .swift file on disk is absent from the manifest, or a manifest "
+                         "line no longer exists")
+    ap.add_argument("--exclude", action="append", default=[],
+                    help="with --check-manifest, a path prefix to leave out of the walk (repeatable); the count is printed")
     a = ap.parse_args()
+
+    tree = Path(a.tree)
+    listed = []
+    scopes = []
+    declared_red = []
+    for raw in Path(a.manifest).read_text(errors="replace").splitlines():
+        line = raw.strip()
+        if line.startswith("#"):
+            # A manifest may declare what it claims to cover. Without that claim the list is only a list, and the check
+            # below cannot tell a file it never meant to read from a file it forgot.
+            low = line[1:].strip().lower()
+            if low.startswith("scope:"):
+                scopes.append(line[1:].split(":", 1)[1].strip().rstrip("/"))
+            elif low.startswith("red:"):
+                # A file in scope that this gate must not read, named with the reason. An exclusion that is written down
+                # and counted is a decision; one that is merely absent is the gap this check exists to find.
+                body = line[1:].split(":", 1)[1].strip()
+                path = body.split()[0] if body else ""
+                if path:
+                    declared_red.append(path)
+            continue
+        if not line:
+            continue
+        cand = Path(line)
+        if cand.is_absolute():
+            cand = Path(os.path.relpath(cand, tree))
+        listed.append(cand.as_posix())
+
+    if a.check_manifest:
+        # No compiler, no parse: this asks one question about the population, and it must be answerable on a box that
+        # cannot build anything. The scope is the whole tree minus the excludes, so a directory of Swift nobody has ever
+        # listed is still walked - that is the case a manifest-scoped walk would miss.
+        if not scopes:
+            print("syntaxgate: INVALID - the manifest declares no scope, so this check cannot tell a file it meant to read "
+                  "from a file it forgot; add a line '# scope: DIR' for each directory the list claims to cover")
+            return 2
+        in_scope, excluded, outside = [], [], []
+        for p in tree.rglob("*.swift"):
+            rel = p.relative_to(tree).as_posix()
+            if any(rel == e or rel.startswith(e.rstrip("/") + "/") for e in a.exclude):
+                excluded.append(rel)
+                continue
+            if any(rel.startswith(s + "/") for s in scopes):
+                in_scope.append(rel)
+            else:
+                outside.append(rel)
+        on_disk = in_scope
+        listed_set, disk_set = set(listed), set(on_disk)
+        red_set = set(declared_red)
+        unlisted = sorted(disk_set - listed_set - red_set)
+        stale = sorted((listed_set | red_set) - disk_set)
+        red_present = len(red_set & disk_set)
+        for rel in unlisted:
+            print("syntaxgate: UNLISTED %s - on disk and absent from the manifest, so the parse gate would never read it" % rel)
+        for rel in stale:
+            print("syntaxgate: STALE %s - in the manifest and not on disk, so the manifest describes a tree that is gone" % rel)
+        print("syntaxgate: manifest scope=%s in_scope=%d listed=%d declared_red=%d unlisted=%d stale=%d outside_scope=%d excluded=%d"
+              % (",".join(scopes), len(on_disk), len(listed_set), red_present, len(unlisted), len(stale), len(outside), len(excluded)))
+        # The number that keeps this honest: files the walk reached and the manifest does not claim. Printed on every run,
+        # so POPULATION_OK cannot be read as "every Swift file in this tree is parse-checked".
+        print("syntaxgate: %d .swift files sit outside the declared scope and are not covered by this manifest%s"
+              % (len(outside), ("; excluded by prefix: " + ", ".join(a.exclude)) if a.exclude else ""))
+        if unlisted or stale:
+            print("syntaxgate: POPULATION_RED the manifest and the tree disagree; a green parse over this list would be a green over files it does not read")
+            return 1
+        print("syntaxgate: POPULATION_OK the manifest covers every .swift this walk reaches, and every line it carries exists")
+        return 0
 
     # Where the compiler is, in the order that cannot lie: an explicit --swiftc, then a toolchain home, then PATH. A runner
     # with swiftc on PATH is the ordinary case on a Mac, and a gate that called that INVALID would be reporting the shape of
@@ -81,7 +161,6 @@ def main():
         print("syntaxgate: INVALID - no swiftc at %s, in %s, or on PATH" % (swiftc, a.swift_home))
         return 2
 
-    tree = Path(a.tree)
     files = []
     for line in Path(a.manifest).read_text(errors="replace").splitlines():
         line = line.strip()

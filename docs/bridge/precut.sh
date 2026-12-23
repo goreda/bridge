@@ -79,6 +79,9 @@ else
   echo "PATCH_OVERLAP_UNMEASURED PATCH_BASE_DIR is not set, so no card.patch was measured against its base"
 fi
 echo "== the parse gate, and the sentence that keeps it from being read as a typecheck"
+# The population check first, and it needs nothing: a manifest that has stopped covering a file is the one failure a parse
+# gate cannot report, because it passes over exactly the files it does not read. This runs whether or not a toolchain exists.
+python3 rig/syntaxgate --tree . --manifest rig/syntaxgate-manifest.txt --check-manifest --exclude snapshots || fail=1
 # rig/syntaxgate needs a Swift toolchain and nothing else - no SDK, no Apple frameworks - so it can run on a box that cannot
 # build the product. It prints what it catches, what it cannot catch, and that a parse pass is not a typecheck, with every
 # verdict. When there is no toolchain it says so; a gate that did not run is not a pass.
