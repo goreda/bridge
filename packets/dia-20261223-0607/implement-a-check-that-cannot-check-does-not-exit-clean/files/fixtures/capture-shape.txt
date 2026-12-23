@@ -1,0 +1,7 @@
+EVIDENCE n=5
+CLAIM public-surface=unchanged additions=unmeasuredstatus site=check-structure.sh:280
+CHECK name=the-unmeasurable-drift-has-its-own-exit result=PASS
+CHECK name=a-matching-lock-still-passes result=PASS
+CHECK name=a-drifted-lock-still-fails result=PASS
+CHECK name=capture-count-is-the-cards-count result=PASS
+CHECK name=each-check-has-its-own-name result=PASS

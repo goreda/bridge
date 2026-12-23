@@ -1,0 +1,6 @@
+arm	breaks
+arm1	the-unmeasurable-drift-has-its-own-exit
+arm2	a-matching-lock-still-passes
+arm3	a-drifted-lock-still-fails
+arm4	capture-count-is-the-cards-count
+arm5	each-check-has-its-own-name
