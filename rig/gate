@@ -97,7 +97,8 @@ def main():
         print("rig gate: holes: UNKNOWN (%s)" % _e)
     if not green:
         for l in out.splitlines():
-            if l.startswith("perfile: FAIL") or l.startswith("prove-red: MISS"):
+            if l.startswith("perfile: FAIL") or l.startswith("prove-red: MISS") or \
+                    l.startswith("perfile: RED") or l.startswith("perfile: baseline STALE"):
                 print("rig gate: reason %s" % l)
     return 0 if green else 1
 
