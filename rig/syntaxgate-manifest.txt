@@ -1,4 +1,9 @@
 # Files the bridge can parse-check with no SDK: the rig cases. Product Swift lives in goreda/instinct under
 # archive/gor/ and is checked there by the tests job, which has a toolchain.
+# scope: rig/cases
 rig/cases/clean.swift
 rig/cases/undeclared-symbol.swift
+# red: rig/cases/crop-scope-red.swift a seeded crop-scope defect; it is meant to be red, so it is not parsed here
+# red: rig/cases/objc-override-platform.swift a case that only means anything to the typecheck, not to a parse
+# red: rig/cases/objc-override-wrong.swift a seeded override defect; red by construction
+# red: rig/cases/typecheck-budget.swift a budget case for the typecheck, not a parse fixture
