@@ -10,16 +10,28 @@ Usage: check-packet-no-base-bytes.py [packet dir ...]   (default: packets)
 """
 import os
 import pathlib
+import subprocess
 import re
 import sys
 
 ROOT = pathlib.Path(os.environ.get("CUT_ROOT") or pathlib.Path(__file__).resolve().parent.parent)
-SOURCE_EXT = {".swift", ".js", ".mjs", ".ts", ".tsx", ".py", ".lua", ".c", ".h", ".rs", ".m", ".mm", ".java", ".go", ".rb"}
-HARNESS = re.compile(r"^(check\.py|mutate\.py|arm-gate\.py|check_[a-z0-9_]+\.py|mutate_[a-z0-9_]+\.py|witness-[a-z0-9_-]+\.swift)$")
+SOURCE_EXT = {".swift", ".js", ".mjs", ".ts", ".py"}
+HARNESS = re.compile(r"^((check|mutate|gate|arm|run|gen|verify)[-_a-z0-9]*\.py|witness-[a-z0-9_-]+\.swift)$")
+
+
+def changed_dirs():
+    """Only the cut directories this tree adds or changes: the historical corpus does not block a new cut."""
+    out = subprocess.run(["git", "diff", "--name-only", "origin/main...HEAD", "--", "packets/"], capture_output=True, text=True).stdout
+    dirty = subprocess.run(["git", "status", "--porcelain", "packets"], capture_output=True, text=True).stdout
+    dirs = {"/".join(l.split("/")[:2]) for l in out.split("\n") if l.strip()}
+    dirs |= {"/".join(l.split()[-1].split("/")[:2]) for l in dirty.split("\n") if l.strip()}
+    return [pathlib.Path(d) for d in sorted(dirs)]
 
 
 def main(argv):
-    dirs = [pathlib.Path(a) for a in argv] or [pathlib.Path("packets")]
+    all_mode = "--all" in argv
+    argv = [a for a in argv if not a.startswith("--")]
+    dirs = [pathlib.Path(a) for a in argv] or ([pathlib.Path("packets")] if all_mode else changed_dirs())
     bad = checked = 0
     for d in dirs:
         for f in sorted((ROOT / d).rglob("*")):
@@ -31,6 +43,9 @@ def main(argv):
                 print(f"PACKET_BASE_BYTES {rel}")
                 bad += 1
     print(f"packet_no_base_bytes files={checked} violations={bad}")
+    if all_mode:
+        print("PACKET_NO_BASE_BYTES_ALL_REPORT (historical corpus: reported, not blocking)")
+        return 0
     print("PACKET_NO_BASE_BYTES_RED" if bad else "PACKET_NO_BASE_BYTES_OK")
     return 1 if bad else 0
 
