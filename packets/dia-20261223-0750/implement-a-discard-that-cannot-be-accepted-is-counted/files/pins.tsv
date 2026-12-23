@@ -1,2 +1,0 @@
-source	shipped_file	lines	bytes	sha256	what
-gorav 97dd3dfdb4	-	188	10952	96a02c6cf05f6a348e6528f1c76fd4b40105a97fcdf5dd03b624e26cbc975c26	the base this card is read against: Sources/GorAVNativeProbeKit/NativeProbe.swift at gorav 97dd3dfdb4 (post-0557), read from the module archive taken at that commit; handedToPresenter at :64 with its comment at :69-70, discardRequested at :75-79, the violation counters at :101 and :103, leaks at :104; the bytes travel over the private channel (rule 196)
