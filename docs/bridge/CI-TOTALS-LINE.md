@@ -1,10 +1,9 @@
 # The totals line a green suite must print
 
-2026-12-23, card `implement-a-feed-refusal-names-which-refusal`: the suite run 51251845530 on gorav `5069fcd` is the
-run that verifies the landing, and it is green. What it does not print is its own totals. The verdict gate says
-green and the discovery count says 146; executed, passed and failed are not printed anywhere on main. The architect
-read 146 test names and every per-suite line it could find and still could not produce a totals line, because the
-log viewer is virtualised and the raw log endpoint 404s from its seat.
+A run whose own totals were unreadable is why this note exists. A suite that goes green without printing its own
+totals cannot be audited after the fact: the only way to read the result is to trust the gate that produced it. The
+count that is missing is the one that tells a reader whether the run executed what it discovered, and whether anything
+failed quietly inside a suite whose per-test lines never rendered.
 
 That is a defect in the tests job and not a caveat about this card. A suite that goes green without printing its own
 totals cannot be audited after the fact: the only way to read the result is to trust the gate that produced it. The
