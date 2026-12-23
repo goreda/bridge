@@ -1,0 +1,8 @@
+EVIDENCE n=6
+CLAIM verdict=measured-path-wrong expected=0.65 tolerance=1e-09 measured=0.8374999999999999 run=51086608225 case=fails-today basis=the-arith
+CHECK name=verdict-names-one-side result=PASS
+CHECK name=the-expected-value-was-not-moved result=PASS
+CHECK name=the-measured-value-keeps-its-digits result=PASS
+CHECK name=the-run-is-named result=PASS
+CHECK name=the-family-count-is-carried result=PASS
+CHECK name=a-case-that-fails-today-is-named result=PASS

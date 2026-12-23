@@ -1,0 +1,2 @@
+python3 (3.8 or later), bash
+no network, no toolchain: this packet measures the shape of a capture, not the product
