@@ -1,5 +1,5 @@
 EVIDENCE n=5
-CLAIM public-surface=unchanged additions=none repeat=9->9 pts=absolute
+CLAIM public-surface=unchanged additions=none repeat=9->9 pts=untouched compose=0320-then-0419
 CHECK name=repeat-expire-keeps-the-count result=PASS
 CHECK name=pts-filter-is-absolute result=PASS
 CHECK name=capture-count-is-the-cards-count result=PASS

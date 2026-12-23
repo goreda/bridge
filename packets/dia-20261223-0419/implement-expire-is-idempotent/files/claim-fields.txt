@@ -9,7 +9,9 @@ none
 repeat
 9->9
 pts
-absolute
+untouched
+compose
+0320-then-0419
 CHECK
 name
 result

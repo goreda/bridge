@@ -26,18 +26,25 @@ answer as it did?
 
 ## Acceptance, written one by one
 
-1. the rig runs the Swift target and the assertion `interval_count_after_repeat == before` holds on it (9 -> 9 on
-   the architect's measurement);
-2. the pts behaviour does not change: `measuredCadence()` still filters on absolute completion time, and the
-   capture records that;
-3. the base file is not in the packet, and the patch touches `FrameCadence.swift` only.
+1. the rig runs the Swift target on the product side and the assertion `interval_count_after_repeat == before` holds
+   on it (9 -> 9 on the architect's measurement);
+2. the patch does not touch the pts lines: its hunks leave `ptsDeltas` and `ptsTimes` as they are, and the returned
+   diff shows that. (The absolute completion-time filter is not in the base at 7a3532387 - the 0320 patch adds it - so
+   this card claims that it does not touch those lines, not that it preserves a filter the base does not have.);
+3. composition: on a tree that carries the 0320 patch (`ptsTimes` + cutoff), 0419 applies cleanly, and the order is
+   0320 then 0419 - two patches on one file are verified in that order and not assumed;
+4. the base file is not in the packet, and the patch touches `FrameCadence.swift` only.
+
+Who owns which half: the rig's Swift run is the product side's (ours). 1ns owes the patch and its own isolated Linux
+test; the rig clause is not theirs to satisfy, and a return without it is not a missing piece of their work.
 
 A model run of the shipped source is not this acceptance: the architect measured the algorithm as a model, and the
 card asks for the Swift target on the rig. A return that shows only a model run is not a return on this card.
 
 ## What the capture carries
 
-A capture is `EVIDENCE n=5`, one `CLAIM public-surface=unchanged additions=none repeat=9->9 pts=absolute` line, and
+A capture is `EVIDENCE n=5`, one `CLAIM public-surface=unchanged additions=none repeat=9->9 pts=untouched
+compose=0320-then-0419` line, and
 one `CHECK name=<name> result=PASS` line per check. A line carries each field once, and a check name is a single
 token because the checker reads the first whitespace-delimited token as the name. The count is the contract.
 
@@ -69,5 +76,8 @@ Whether the change is the right one for the product, and behaviour beyond the qu
 `files/mutate.py` (one arm per rule), `files/pins.tsv` (the base), `files/claim-fields.txt`,
 `files/dependencies.txt`, `files/SECRET-SCAN.txt`. `bash run.sh` measures the shape capture green and each arm red
 on its own check alone.
+
+Landing note: 0320 has not landed. If 0419 lands while 0320 has not, the two patches travel together and in that
+order, and the DISPATCH row says so.
 
 Executable acceptance: the desk runs `bash run.sh`, which finds the shape capture green and each arm red on its own check alone, and prints a receipt with zero failures; the rig runs the Swift target with the returned patch and prints `ALL_CHECKS_PASS n=5` with `interval_count_after_repeat == before`; the change carries one LEDGER row recording the behaviour.

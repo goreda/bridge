@@ -12,7 +12,7 @@ final class FrameCadenceIdempotencyTests: XCTestCase {
         XCTAssertEqual(cadence.count, before, "expire(now:) is not idempotent: interval_count_after_repeat != before")
         XCTAssertNotNil(cadence.measuredCadence(), "the pts path must be unaffected: it filters on absolute completion time")
         print("EVIDENCE n=5")
-        print("CLAIM public-surface=unchanged additions=none repeat=9->9 pts=absolute")
+        print("CLAIM public-surface=unchanged additions=none repeat=9->9 pts=untouched compose=0320-then-0419")
         print("CHECK name=repeat-expire-keeps-the-count result=PASS")
         print("CHECK name=pts-filter-is-absolute result=PASS")
         print("CHECK name=capture-count-is-the-cards-count result=PASS")

@@ -7,7 +7,7 @@ lines = open(src, encoding="utf-8").read().splitlines()
 if arm == "arm1":
     lines = [l.replace("repeat=9->9", "repeat=9->1") if l.startswith("CLAIM") else l for l in lines]
 elif arm == "arm2":
-    lines = [l.replace("pts=absolute", "pts=windowed") if l.startswith("CLAIM") else l for l in lines]
+    lines = [l.replace("pts=untouched", "pts=preserved") if l.startswith("CLAIM") else l for l in lines]
 elif arm == "arm3":
     lines = [l for l in lines if not l.startswith("CHECK name=each-field-is-carried-once")]
 elif arm == "arm4":

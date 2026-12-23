@@ -15,7 +15,7 @@ def measure(path):
     body = claim[0] if len(claim) == 1 else ""
     out = {}
     out[NAMES[0]] = ("repeat=9->9" in body and "public-surface=unchanged" in body and "additions=none" in body, "claim names the repeat count 9 -> 9, the public surface and the additions")
-    out[NAMES[1]] = ("pts=absolute" in body and "repeat=" in body, "claim keeps the absolute pts filter")
+    out[NAMES[1]] = ("pts=untouched" in body and "compose=0320-then-0419" in body, "claim says the pts lines are untouched and names the composition order")
     declared = None
     if len(ev) == 1:
         m = re.fullmatch(r"EVIDENCE n=(\d+)", ev[0].strip())
