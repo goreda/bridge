@@ -1,6 +1,0 @@
-line	what
-226	the PlayResX caller, an if-let that cannot see why the answer is nil
-229	the PlayResY caller, the same shape
-268	the function this card measures
-269	the guard that answers nil for both situations
-271	the value the function answers when the prefix matches

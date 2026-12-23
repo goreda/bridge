@@ -1,0 +1,5 @@
+CHECK claim_fields_are_listed PASS
+CHECK no_product_source_in_the_packet PASS
+CHECK spec_states_no_product_coordinate PASS
+CHECK spec_uses_the_withheld_base_form PASS
+RECEIPT report-an-info-line-that-misses-its-key-is-not-an-absent-key wrapper_checks=4 fail=0
