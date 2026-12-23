@@ -18,8 +18,8 @@ failures?
 
 ## Acceptance, written one by one
 
-1. the absent-input case exits with its own non-zero status and prints a token that names it, under the softening flag
-   as well;
+1. each control path that cannot evaluate its input exits with its own non-zero status and prints a token that names it,
+   under the softening flag as well;
 2. the matching case still exits 0 and prints PASS;
 3. the mismatched case still exits with its own violation;
 4. a test that is red without the change and green with it, and the base file is not in the packet (rule 196).
@@ -29,10 +29,10 @@ failures?
 A capture is `EVIDENCE n=5`, one `CLAIM public-surface=unchanged additions=unmeasuredstatus site=<the site the private
 assignment names>` line, and one `CHECK name=<name> result=PASS` line per check.
 
-## What this card does not test, and says so
+## What the public half leaves to the private assignment
 
-The other checks in the same script are not exercised: this card is about the absent-input branch and the exit status it
-produces.
+Which control paths those are, where they sit and what the tool does today travel in the private assignment. The public
+half states the shape of the answer and nothing of the enumeration.
 
 ## Secret scan
 
@@ -42,8 +42,9 @@ string or user datum is present. No product source is carried here (rule 196). T
 
 ## The patch this card wants delivered
 
-A patch in the lab's own clone: the absent-input case exits with its own non-zero status and names itself, the softening
-flag does not soften it, and the matching and mismatched cases keep their statuses. Nothing else in the script changes.
+A patch in the lab's own clone: each control path that cannot evaluate its input exits with its own non-zero status and
+names itself, the softening flag does not soften them, and the matching and mismatched cases keep their statuses.
+Nothing else in the script changes.
 
 ## Out of scope
 
