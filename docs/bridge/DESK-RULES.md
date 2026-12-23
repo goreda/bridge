@@ -2694,6 +2694,14 @@ The T9 card named `hdr-presenter-tests`, and that target was not in `gor-full-te
 
 So every target a verdict names is in the workflow's exec-target list, and the run's own output carries a line for it (`TARGET <name>`). `tools/check-verdict-targets.py` refuses both gaps by name and says the word `NOT_RUN`; `tools/test-check-verdict-targets.py` adds a target to the list and removes its output line, and the verdict goes red.
 
+A verdict also separates the states a single red word used to fold together: a build that failed, a suite that failed, and a run that
+produced no verdict at all. `compiled=` is derived from the build evidence and never from the overall verdict, so `compiled=red` on a
+green build cannot be printed; a suite that ran is proof the tree built, a missing provider is its own word (`red-environment`), and
+only a build with neither a suite nor a crash is `red-compile`. The compile step does run the suite, so it prints the suite's own
+totals rather than zeros: a `tests=0` beside a suite that ran is the same fault as `compiled=red` on a green build, one field
+reporting a fact it did not measure. (Measured on `mac-source-sync-20261103` at `e2119929a`, 2026-12-23: `COMPILE_GATE compiled=...
+suite=ran|none|crashed tests=... verdict=green|red-compile|red-suite|suite-crashed|red-environment`.)
+
 ## 196. A packet carries the card's text, never the base file (main, 2026-12-23 03:48)
 
 The base file goes to the lab over its own private channel. On the public bridge it raises the disclosure argument and the question of whether the lab builds its own clone, and neither is settled by putting the bytes there. So a packet carries the card's text, the wanted behaviour and the acceptance, and names the base commit and the base blob sha256 so the lab can check the bytes it already has.
