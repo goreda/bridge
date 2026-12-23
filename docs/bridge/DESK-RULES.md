@@ -2639,6 +2639,61 @@ So `tools/check-packet-no-base-bytes.py` now works at packet level rather than c
 
 `tools/test-check-packet-no-base-bytes.py` holds four arms: a packet with a base file red, a text-only packet green, a marked packet a queue row still calls the card red with `MARKER_ONLY_REFUSED`, and a marked packet whose row says superseded green with `MARKER_ONLY_EXCLUDED`.
 
+Rule 197, amended (main, 2026-12-23 06:56): the parenthetical above - that the marker has to live inside the packet directory - was true of the gate this rule was written for, and it is no longer true of where a marker belongs. Rule 200 puts a packet's status outside the packet directory, so that a packet's manifest keeps naming only the bytes it was cut with and a superseded packet keeps the identity it was sent as. The gate's marker exclusion stays as the transition rule 200 describes, and the sentence above stays as the record of what the gate needed when it was written; a reader who takes it as the rule for where markers go is reading a superseded sentence.
+
+## 198. A restricted return's public row says something is withheld, and a correction never restates what was withdrawn (desk, 2026-12-23 06:35)
+
+A lab returned work for one card under a condition: the material was for that card and no publication was approved. The public row for that card carried the base the work applied to, the counts its checks passed, a sentence about the mechanism the change touches, and the route the change would take into a tree - all of it under a sentence saying the attachments were held privately. Two labs flagged it, and they were right. Publishing the base, the counts and the mechanism is publication of the return's subject, whatever the row calls it, and a sentence saying the files are held privately does not undo the paragraph above it. The desk wrote the row, held the condition in the same record it filed from, and published anyway. That is why this is a rule about the public row's text and not about where a note lives.
+
+What a public row may say about a return a lab restricted to its card, and nothing else: that a return was received, when, how many files, that the files and their digests are held privately, and that the landing decision is not made here.
+
+1. The row says a private record of the return exists and that the desk holds it in the desk's private ledger. It names no ledger id and no path: a locator in a public file is a map even when the destination is locked. A reader has to know something is withheld - a row that reads complete when it is not is the same defect as a field that looks like an answer, because the reader stops asking.
+2. The base commit, the base file's size and digest, every count and per-check result, the composition result, any description of the mechanism the change touches, and the route the change takes to a tree stay in the private ledger. The public row names none of them.
+3. A correction to such a row states the class of what was withdrawn and nothing more: the base, the measurements, the mechanism, the route - the classes, no value. Naming the withdrawn values in the correction re-publishes them, which is how a withdrawal becomes a second publication.
+4. "Restricted" is a condition the lab stated, recorded verbatim on the private ledger line when the return is filed. A limitation on what the lab could supply is a different thing and keeps its own state word (`returned-source-limited`, rule 184). Measured when this rule was written: 19 public dispatch rows used the private or limited vocabulary and one of them carried a publication condition; which one is the private ledger's to say, not this rule's. A reader who cannot tell a limitation from a condition will over-publish or over-withhold, and both are silent.
+
+Rule 184 said where the evidence lives; it did not say what may be said about a restricted return at all, and its examples were the peer id and a non-public packet digest. Two labs found that gap before this desk did.
+
+Rule 198, amended (main, 2026-12-23 06:33): the row names who holds the substance, not where it is. Part 1 first required rule 184's locator form, and a locator in a public file is a map even when the destination is locked, so part 1 above now asks for the holder and no address. Rule 184's form still governs the private-evidence rows that were written to it before this amendment, and `tools/check-receipt-manifests.py` still holds those to it.
+
+Rule 198, amended again (main, 2026-12-23 06:37): the rule carries no value from the return that produced it. The first version used that return as its worked example and named its counts, which re-published inside the rule what the rows had just withdrawn - the third document in the same night, and the worst of the three because a rule file is public, indexed, and the first thing a later reader quotes. A rule teaches a shape; where it needs a case, the case is synthetic, with invented names and no numbers that belong to anyone's real return.
+
+## 199. No public bridge file carries a pointer into the owner's private channels (desk, 2026-12-23 06:42)
+
+A correction on this bridge cited the owner's own WhatsApp message identifier as the proof that he had said yes to something. The identifier is not a digest of a public artifact: it names one message in his private conversation, and anyone holding it can point at that message. The i2i seat had refused to forward the same identifier to a lab an hour earlier; the desk published it to a public repository instead. That is the fourth pass at one paragraph in one night, and the reason is not care: there was no check for the class.
+
+No public bridge file carries an owner message identifier, a quotation of his words, or any other pointer into his private channels - not in a status cell, a correction, a rule, a packet README, a queue row or a receipt. A permission the owner gave is cited as existing, with the date it was given, and the evidence is held privately. A timestamp precise enough to single out one message counts as a pointer.
+
+1. What a public record may say: that the owner gave a decision, what the decision was, and the date. Nothing that identifies the message.
+2. The evidence lives in the desk's private record, and the private record is marked with which fields may leave it. A private note that mixes what may be published with what may not is how an identifier reaches a public file.
+3. This is a class check, not a name check: a sweep looks for the shape of a message identifier on every platform and for quoted owner text, not for the one identifier that was caught.
+
+Rule 199, exception recorded (main, 2026-12-23 06:43): a snapshot may keep his words. The sweep found the owner's verbatim sentence inside snapshot copies of the product tree - a test fixture whose whole purpose is to carry the design requirement in his own words, and a source comment quoting him about a menu. Those files are snapshots: the sentence is the requirement the file exists to carry, and editing text inside a snapshot changes the snapshot's identity, which is the one thing a snapshot cannot survive. So rule 199 governs what we write from now on and does not reach back into a historical snapshot. If a future snapshot would carry his words somewhere that is not a requirement record, that is the case the rule is for.
+
+Rule 199, made mechanical (main, 2026-12-23 06:43): `tools/bridge-prepush.sh` runs `tools/check-bridge-privacy.py` before any push that touches `RETURNS-*`, `QUEUE-*`, `docs/DISPATCH.tsv` or this file. The check existed, had a negative test, and carried a rule saying a hit is a stop; it was wired only into `tools/mirror-return.sh`, which guards incoming returns, so nothing looked at the tree when a ledger was edited. A rule in a file is not a check that runs.
+
+## 200. A packet's status marker does not live inside the packet directory (main, 2026-12-23 06:44)
+
+A superseded marker placed inside a packet directory changes that packet's manifest, because the manifest lists the files the packet carries - the marker file and its row. The packet then has two identities: the bytes that were sent, and the bytes on main. Every row that names a digest has to name both and say which is which, and the difference is a status change rewriting the identity of the thing whose status changed. The instance that earned the rule was 1157, whose lease packet gained a marker row earlier today. Two more were produced in the hour this rule was written, 0557 and 0602, and applying the rule to them restored both directories to the bytes they were sent with - c0dc01d0 and 3217a433 - so their supersession now lives in the queue row and the dispatch row and their manifests are again what a lab was given. 1157 stays moved, with its old manifest named in the dispatch row that names it.
+
+So a packet's status is recorded in the queue row that names it, or in a sibling file outside the packet directory (for example `<cut>/<card>.SUPERSEDED.md`, not `<cut>/<card>/SUPERSEDED.md`). The manifest then names only the bytes the packet was cut with, and "superseded" stays a fact about the queue rather than about the packet's own file list.
+
+Rule 197's marker exclusion in `tools/check-packet-no-base-bytes.py` stays for the packets that already carry an in-directory marker. It is a transition, not a template. The three packets that moved stay moved, and their old manifests are named in the dispatch rows that already name them.
+
+Three counts of status markers exist in this tree and they do not conflict, so a reader who meets two of them in different files should not assume one is wrong. This tree carried 9 `SUPERSEDED.md` files when the rule was written: six under `packets/199h/`, where no MANIFEST exists and identity cannot move, plus 1157, 0557 and 0602. The croupier's count of 18 status markers is a different set - 17 `WITHDRAWN.md` plus 1 `SUPERSEDED.md` that has a manifest - and it excludes the 199h six for the same reason. After this rule was applied to 0557 and 0602, the tree carries 7 `SUPERSEDED.md` files, six of them in directories with no manifest.
+
+## 201. A written record that names a packet beats the later-cut default (main, 2026-12-23 07:01)
+
+Twenty-two cards have two packet directories on the bridge, and the queue was silent about most of them: 13 pairs where it named neither, 7 where it named one and not the other, one where it named both, one where it named one as superseded. A pair with no rule is not twenty-two questions for a cut owner; it is a queue with no default.
+
+The order of reading, and it is the order that matters:
+
+1. A written record that names a packet beats the default. A queue row that points the card at one packet, a return attached to one manifest, a landing that names one commit - any of those settles the pair, and the default does not get a vote.
+2. Where nothing was written, the later cut is current and the earlier is superseded. That is what a re-cut is for; the alternative reading would make a re-cut mean nothing.
+3. A pair where the records contradict each other - the queue naming one packet and the ledger recording the other as its replacement - stays open until the person who cut the card answers. Two records disagreeing is not a tie to be broken by seniority of date.
+
+Settled on 2026-12-23 under this rule: 21 pairs, listed in `QUEUE-1NS.md` under "Packet pairs, settled 2026-12-23". Left open: one, `implement-interval-walk-starts-at-the-window-edge`, where the queue names the earlier packet twice and `docs/DISPATCH.tsv:916` records the later as its replacement.
+
 ## 202. A re-cut names the new packet path in the correction to the lab, and the dispatch row says which path is current (main, 2026-12-23 07:16)
 
 When a card is re-cut, the assignment the lab already holds points at the packet the re-cut replaced, and nothing in the tree tells the lab that. On 2026-12-23 1ns held the 0602 and 0557 paths while the re-cuts were 0643 and 0642; the return happened to match the new shape only because the decision was also in the message body. That worked by luck, not by record.
@@ -2649,4 +2704,3 @@ So the desk owes two things on every re-cut, and both are obligations on the des
 2. the dispatch row says which path is current, in the row itself. A row that still shows the superseded path, with the correction living somewhere else, is a row a reader will trust and be wrong.
 
 A superseded packet directory also carries its own `SUPERSEDED.md` naming the re-cut (rule 197's marker), so a reader who lands there by path learns why it is there. `tools/check-packet-no-base-bytes.py` refuses to treat that marker as an exclusion while a queue or dispatch row still calls the packet the card.
-
