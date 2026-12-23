@@ -2730,3 +2730,26 @@ A ledger push with no readable list is refused, and the refusal names the path i
 cost is named rather than hidden: a courier without the private checkout cannot push ledger work until it has
 one. The alternative is the state this rule was written in - a gate that printed `fail=0` over a tree carrying
 four live values, because the class it did not know about was in a bucket it accepted.
+
+## 204. A column has one owner, a push names the columns it changed, and two pushes re-cut rather than merge (main, 2026-12-23 07:41)
+
+`docs/DISPATCH.tsv` and `RETURNS-1NS.md` are edited by four seats - the desk, the courier, the push seat and the
+acceptance architect - and until this rule nobody owned a column. Three collisions in one hour came from two
+seats editing one row for different reasons: a desk commit that rewrote status text also carried an older copy of
+the whole file, a restore rewrote rows an architect had filled, and a bundle landed on top of both. Each cost a
+stop-and-ask, and one of them put a restricted return's values back on a public branch.
+
+One, column ownership. In `docs/DISPATCH.tsv` and `RETURNS-1NS.md` the desk owns the narrative columns - status,
+verdict, notes, reasons. The acceptance architect owns the reference columns - `packet_commit`, the lab pin, the
+landing commit. Nobody writes a column they do not own. A value that looks wrong in someone else's column is
+reported to them, never corrected in passing: the correction is the edit that loses the other seat's work.
+
+Two, a push that touches either file says in its own push line which columns it changed. Not which rows - which
+columns. A push that cannot name its columns has not looked at what it is changing, and a push that changed a
+column it does not own has already broken the first part of this rule.
+
+Three, when two pushes are in flight against the same file, the later one re-cuts against the earlier one's result
+rather than merging. Merging is what produced tonight's 55-line rewrite of `docs/DISPATCH.tsv` in a commit whose
+message was about where a rule sits, and the rewrite carried a pre-correction row back into a public file.
+
+Not retroactive: rows written before this rule stay as they are, and nothing is renumbered to make room for it.
