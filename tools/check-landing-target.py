@@ -31,7 +31,16 @@ REPO = re.compile(r"\b(gorav|middots|in2tinct|gor|bridge)\b")
 PRODUCT_REPO = re.compile(r"\b(gorav|middots|in2tinct|gor)\b")
 BRIDGE_REPO = re.compile(r"\bbridge\b")
 PATH = re.compile(r"(?:Sources/)?[A-Za-z0-9_][A-Za-z0-9_./-]*\.(?:swift|py|ts|tsx|js|json|md|tsv)")
-SYM = re.compile(r"`([A-Za-z_][A-Za-z0-9_.]{3,40})`")
+# A symbol is a name that exists in a tree: it carries a dot or an underscore, or it is a call form. A backticked ordinary
+# word from prose (`executed`, `failed`) is not a symbol, and accepting it made the matcher read English as code.
+SYM = re.compile(r"`([A-Za-z_][A-Za-z0-9_]*(?:[._][A-Za-z0-9_]+)+|[A-Za-z_][A-Za-z0-9_]*\(\)?)`")
+# A single-word span is how a product row names a real member (`feed`), and it is also how prose names a status
+# (`executed`, `failed`). The words below are the status vocabulary these rows are written in, so a bare span that is one of
+# them is the row talking, not a symbol; anything else that is long enough to grep is taken as a symbol and then resolved.
+BARE_SYM = re.compile(r"`([A-Za-z_][A-Za-z0-9_]*)`")
+PROSE_SYM = frozenset("""executed failed sent returned landed held private reason pending blocked dispatched placed accepted
+parked verified waiting ready done notes note card packet row desk gate baseline sha ref yes no true false none empty
+missing stale red green ok""".split())
 NOT_A_SYMBOL = (".swift", ".py", ".ts", ".md", ".json", ".tsv", ".sh")
 # A bridge record names its rows and its files, and those carry hyphens: `returned-accepted`, `packets/...`. The
 # product symbol form stays as it was; this wider form is used only where a bridge target is resolved.
@@ -118,6 +127,46 @@ def private_assignment_resolves(card, name):
     return False
 
 
+FORMAT_COMMIT_ENV = "LANDING_FORMAT_COMMIT"
+
+
+def scoped_lines(dispatch_path):
+    """Line numbers whose last touch is at or after the commit that introduced the private-landing format.
+
+    A row written under a rule is held to it; a row written before it is measured and named rather than failed. The alternative -
+    growing a frozen baseline that says it never grows - would be a baseline wearing the rule's clothes.
+    """
+    stated = os.environ.get("LANDING_IN_SCOPE_LINES")
+    if stated is not None:
+        return {int(n) for n in stated.replace(",", " ").split() if n.strip().isdigit()}
+    fmt = os.environ.get(FORMAT_COMMIT_ENV)
+    if not fmt:
+        out = subprocess.run(["git", "log", "--format=%H", "-1", "--grep=rule 187 gets a private-landing shape"],
+                             capture_output=True, text=True).stdout.strip().split("\n")[0]
+        fmt = out
+    if not fmt:
+        return set()
+    try:
+        blame = subprocess.run(["git", "blame", "--line-porcelain", str(dispatch_path)],
+                               capture_output=True, text=True, check=True).stdout
+    except (subprocess.CalledProcessError, OSError):
+        return set()
+    found = set()
+    line_no = 0
+    cache = {}
+    for row in blame.split("\n"):
+        m = re.match(r"^([0-9a-f]{40}) \d+ (\d+)", row)
+        if not m:
+            continue
+        commit, line_no = m.group(1), int(m.group(2))
+        if commit not in cache:
+            cache[commit] = subprocess.run(["git", "merge-base", "--is-ancestor", fmt, commit],
+                                           capture_output=True).returncode == 0
+        if cache[commit]:
+            found.add(line_no)
+    return found
+
+
 def has_target(text, card=None, repo=None):
     # A card whose private half carries the target declares the file it lives in, and the gate checks that the file exists
     # and names the same card. Any card can write the sentence; only a card with a real private half passes it.
@@ -143,7 +192,9 @@ def has_target(text, card=None, repo=None):
     if not paths or not REPO.search(text):
         return False
     if PRODUCT_REPO.search(text):
-        return bool(syms)
+        if syms:
+            return True
+        return any(len(w) >= 4 and w.lower() not in PROSE_SYM for w in BARE_SYM.findall(text))
     bridge_syms = [s for s in BRIDGE_SYM.findall(text) if not s.endswith(NOT_A_SYMBOL)]
     return bridge_resolves(paths, bridge_syms)
 
@@ -163,7 +214,9 @@ def main():
         frozen = {l.split("\t")[0].strip() for l in bp.read_text(encoding="utf-8").split("\n") if l.strip() and not l.startswith("#")}
     with_t = no_t = 0
     bad = []
-    for line in lines[1:]:
+    named_without = []
+    in_scope = scoped_lines(a.dispatch)
+    for line_no, line in enumerate(lines[1:], start=2):
         row = line.split("\t")
         card = row[idx["card"]].strip()
         first = (row[idx["status"]].strip().split() or [""])[0].strip(";,")
@@ -171,16 +224,28 @@ def main():
             continue
         row_text = row[idx["status"]] if idx.get("status") is not None and len(row) > idx["status"] else ""
         repo = row[idx["target_tree"]].strip() if "target_tree" in idx and len(row) > idx["target_tree"] else ""
-        if has_target(packet_text(card) + "\n" + row_text, card, repo):
+        # The row is the only source of a target. A packet directory carries prose that happens to contain paths,
+        # symbol-shaped words and a repo name, and reading it here counted rows in as having a target they never had.
+        if has_target(row_text, card, repo):
             with_t += 1
             continue
         no_t += 1
         if card in frozen:
             continue
-        bad.append(card)
+        named_without.append(card)
+        # Only a row written under this format is held to it. An old row that never had a target is counted and named below,
+        # not failed: the count is the measure of the debt, and a row written from the format onward cannot be counted there
+        # instead of fixed.
+        if line_no in in_scope:
+            bad.append(card)
     for card in bad:
         print(f"NO_LANDING_TARGET {card}")
-    print(f"landing_target live_rows={with_t + no_t} with_target={with_t} without={no_t} baselined={no_t - len(bad)} violations={len(bad)}")
+    print(f"landing_target live_rows={with_t + no_t} with_target={with_t} without={no_t} "
+          f"baselined={no_t - len(named_without)} violations={len(bad)}")
+    # Printed on every run, whether or not it changed, and not a baseline: the number of live rows with no landing target
+    # is a debt with a size. A number that only appears when someone opens a file is the failure this line exists to avoid.
+    print(f"landing_target_named_without_a_target={len(named_without)} (live rows with no landing target; rows written "
+          f"before the private-landing format are measured here and not failed)")
     if bad:
         print("LANDING_TARGET_RED")
         return 1

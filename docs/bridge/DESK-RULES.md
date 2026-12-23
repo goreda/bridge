@@ -2605,6 +2605,19 @@ The honest reading of 684 is not "684 bad cards": it is that the desk wrote card
    that row is old, not newly broken, and the baseline covers it. A row written from this format onward cannot be covered that
    way.
 
+8. The gate names the debt it measures, on every run. It prints `landing_target_named_without_a_target=364` today, whether or
+   not the number moved, because a count that only appears when someone opens a file is the failure this rule was written
+   after. What those rows are: rows that never had a target because nobody assigned one - the same debt as the unintegrated
+   cards, measured at row level rather than at card level. They are not exceptions and they are not the baseline: the baseline
+   file is untouched and still does not grow, while a named count outside it is a debt with a size and a baseline is a debt
+   with a lid. If this number and the unintegrated-card count move apart in opposite directions, one of them is lying and the
+   desk should say which.
+
+   Which rows the rule holds to is not a list anyone maintains. The gate asks git which lines of the dispatch were last touched
+   at or after the commit that introduced this format (`LANDING_FORMAT_COMMIT`, else the commit whose message carries the rule),
+   so the scope moves with the history instead of with a file someone has to remember to edit. A row written under this format
+   is held to it; a row written before it is named in the count and not failed.
+
 ## 188. The receipt-manifest gate audits image claims, and an image claim is a row with a landing_commit (main, 2026-12-23 03:24)
 
 The melt rounds filled 50 old rows with `dispatched ... no landing record` and the receipt gate read each of them as a fresh claim: it demanded the sha256 of the MANIFEST of the image the row measured, and those 50 packet directories never had a `MANIFEST.tsv` at any commit. So the rows could not go green by writing anything true, and the gate's red said nothing about a card.
