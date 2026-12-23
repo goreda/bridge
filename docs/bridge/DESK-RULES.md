@@ -2,7 +2,11 @@
 
 Measured once, on `docs/bridge/DESK-RULES.md` at 8f537f20b, the tip this branch is cut from. That file is 294,427 characters and numbers to 210. Five numbers are absent (54, 60, 98, 183, 194), so it carries 205 top-level sections plus the two sub-rules 46a and 46b: 207 sections in all. 203 numbered sections are cited by a rule below, the two sub-rules are cited by rule 4, and two numbered sections are archive-only, 12 and 35, for the reason given at the end. 203 plus 2 plus 2 is 207, and no other count of sections appears in this file.
 
-The 207 sections are not deleted. Every one moves verbatim, under its own number, into `docs/bridge/RULES-ARCHIVE.md`, and the commit that moved them said so in its first line. Each rule below names the archived numbers that carry its reason, so a citation still resolves and an incident is still one lookup away. The count came down because this file is what a person reads, not because a reason was thrown away.
+The 207 sections are not deleted. Every one moved verbatim, under its own number, into the archive - and the archive is held privately, at
+`docs/bridge/RULES-ARCHIVE.md` in `goreda/instinct`, not on this bridge. It moved there on 2026-12-23 because almost every reason in it points at
+a tree a public reader cannot open, and by rule 19 a coordinate that a reader can only look up in a private tree does not belong in a public file.
+Nothing was edited or removed on the way: the bytes are the ones this file had at bridge a21c5d9d1, 294,427 characters. The numbers below resolve
+there for us; a lab reading this doctrine does not need them, because the labs cite the doctrine. Each rule below names the archived numbers that carry its reason, so a citation still resolves and an incident is still one lookup away. The count came down because this file is what a person reads, not because a reason was thrown away.
 
 Namespaces, so a reader can tell them apart by looking: a section is a bare number, as in rule 12, and a round is written `round 183`. A number that appears without the word is a section.
 
@@ -38,7 +42,9 @@ Archive: 42, 46, 46a, 46b, 55, 64, 66.
 
 ## 5. A packet carries the card's text and the base bytes, never the product source
 
-The lab has the packet and the public record, not the product tree, so the packet carries the card's text and the base the patch applies to. What it does not carry is the product's own source file: the 03:20 cut shipped `FrameCadence.swift` at 6,943 bytes, the file with the card's change already applied, which is a disclosure rather than a packet. A packet carries at least one landing target, or it is not a card, and a card is cut only when its packet can stand alone. A superseded marker does not live inside the packet directory, because the marker changes the manifest it sits in.
+The lab has the packet and the public record, not the product tree, so the packet carries the card's text and the base the patch applies to. What it does not carry is the product's own source file: a cut shipped a product file at a real byte count, the file with the card's change already applied, which is a disclosure rather than a
+packet. The illustration here is invented on purpose - `PresenterShim.swift`, 5,112 bytes, a name in none of our trees - because a rule that
+forbids naming the product must not illustrate itself by naming it. Read an invented example as a format, never as a citation. A packet carries at least one landing target, or it is not a card, and a card is cut only when its packet can stand alone. A superseded marker does not live inside the packet directory, because the marker changes the manifest it sits in.
 
 Archive: 40, 81, 109, 185, 187, 190, 193, 196, 200.
 
@@ -68,7 +74,7 @@ Archive: 82, 97, 116, 117, 120, 124, 125, 144, 189, 192, 201, 202.
 
 ## 10. A green is a line the check printed, for the target the run executed
 
-A gate that measured nothing cannot go green: both privacy gates printed `files=0 findings=0 fail=0` and exited 0 on empty input, which is why a gate prints the counters it counted. An unconditional summary line is banned, because the shelf-load acceptance printed `PASS 6/6` outside any conditional and still printed it with four cases fallen. A verdict names a target the workflow executes and the run printed its own line for it: the T9 card named `hdr-presenter-tests`, the target was not in the suite's exec list, the block never ran, and the card stood as measured. A crash is not a red arm; an arm is red on its own diagnosis. A source arm measures the payload, or the card names it a text arm.
+A gate that measured nothing cannot go green: both privacy gates printed `files=0 findings=0 fail=0` and exited 0 on empty input, which is why a gate prints the counters it counted. An unconditional summary line is banned, because the shelf-load acceptance printed `PASS 6/6` outside any conditional and still printed it with four cases fallen. A verdict names a target the workflow executes and the run printed its own line for it: the T9 card named `fixture-target-tests`, the target was not in the suite's exec list, the block never ran, and the card stood as measured. A crash is not a red arm; an arm is red on its own diagnosis. A source arm measures the payload, or the card names it a text arm.
 
 Archive: 75, 112, 129, 141, 147, 153, 167, 170, 195.
 
@@ -92,7 +98,9 @@ Archive: 11, 36, 58, 69, 73, 78, 92, 113, 166, 168.
 
 ## 14. A snapshot is not the record, and a copy is not the file
 
-The desk holds snapshots of the product trees, not the trees themselves. A stale copy nearly produced a card: `DemuxerPolicy.swift` existed on the bridge in two versions. A committed audit JSON carried a `/tmp/` path in an import error, which is a producer defect, not a record. Read the target tip's copy of a shared file before cutting a patch against it, and read the served page rather than a cached render.
+The desk holds snapshots of the product trees, not the trees themselves. A stale copy nearly produced a card: the file existed on the bridge in two versions. The name is left out and the illustration is invented
+(`CacheLanePolicy.swift`, in none of our trees) for the same reason rule 5 gives: a real product name in a rule is a coordinate of a real
+event, and this rule is about the shape of the mistake, not about which file it happened to. A committed audit JSON carried a `/tmp/` path in an import error, which is a producer defect, not a record. Read the target tip's copy of a shared file before cutting a patch against it, and read the served page rather than a cached render.
 
 Archive: 28, 30, 36, 41, 57, 87, 89.
 
