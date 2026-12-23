@@ -108,7 +108,11 @@ looking up a private tree. A document whose subject is a measurement, a command,
 because without it the document stops being evidence and becomes an assertion - an audit without the sha it audited is a claim.
 
 The coordinate goes in when the reader can check it and it carries the claim, and it comes out when the reader can only look up a
-private tree. Measured 2026-12-23: two documents were wrong on the public bridge and both were prose where the coordinate was
+private tree.
+Invented coordinates settle the case where the two halves meet: they belong only where the document's subject is a format, never
+where its subject is an event. A format needs something in the field, so an obviously synthetic value shows the shape without
+pointing at anything. An event needs the reader to be able to check what happened, and an invented coordinate there is a claim
+nobody can verify, dressed as evidence. Measured 2026-12-23: two documents were wrong on the public bridge and both were prose where the coordinate was
 decorative - a DISPATCH status cell carrying a lab's verdict and basis, and a section naming four product commits by sha to explain
 an interface problem. The same sweep found seven prose documents and one twenty-two-row measurement table where the coordinate is
 the evidence, and those stay: the owner has sanctioned product material on this bridge, and a document whose subject is the product
