@@ -157,6 +157,9 @@ EXEMPT_FILES = {
     'tools/tests/card-privacy/bad-media.md': 'fixture: a media name that must be refused',
     'tools/tests/card-privacy/bad-path.md': 'fixture: a private path that must be refused',
     'tools/tests/card-privacy/bad-session.md': 'fixture: a session id that must be refused',
+    # this test's whole purpose is to build the rows the restricted class must refuse, so scanning it would only
+    # report its fixtures back as findings; the values it uses are sourced from the tree at run time, never here
+    'tools/test-check-bridge-restricted.py': 'fixture: the rows and forms the restricted class must refuse',
 }
 
 
