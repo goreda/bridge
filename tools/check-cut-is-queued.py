@@ -46,6 +46,22 @@ def ahead_frozen():
     return {l.split("\t")[0].strip() for l in p.read_text(encoding="utf-8").split("\n") if l.strip() and not l.startswith("#")}
 
 
+def closed_now(card):
+    """A card that came back has left the queue by design: rule 192 generates the queue, and a returned card is not open."""
+    p = ROOT / "docs" / "DISPATCH.tsv"
+    if not p.exists():
+        return False
+    lines = [l for l in p.read_text(encoding="utf-8").split("\n") if l.strip()]
+    head = lines[0].split("\t")
+    ci, si = head.index("card"), head.index("status")
+    for line in lines[1:]:
+        c = line.split("\t")
+        if c[ci].strip() == card:
+            first = (c[si].strip().split() or [""])[0].strip(";,")
+            return first in {"returned", "returned-unlanded", "landed", "dropped", "withdrawn", "retired", "superseded", "not-a-card", "invalid-packet:"}
+    return False
+
+
 def queued(card, queue):
     p = ROOT / queue
     if not p.exists():
@@ -110,7 +126,7 @@ def main(argv):
             if not want:
                 print(f"CUT_QUEUED_UNLABELLED {card}: no DISPATCH row names a lab, so there is no queue to check")
                 bad += 1
-            elif not queued(card, want):
+            elif not queued(card, want) and not closed_now(card):
                 print(f"CUT_QUEUED_MISSING {card}: no row in {want} (cut in {d})")
                 bad += 1
     print(f"cut_queued cards={cards} violations={bad}")

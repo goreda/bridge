@@ -40,6 +40,8 @@ def rows():
         first = (status.split() or [""])[0].strip(";,")
         if first not in OPEN:
             continue
+        if "no return record and no landing record" in status:
+            continue
         card = c[idx["card"]].strip()
         lab = c[idx["lab"]].strip()
         pkt = next((p for p in sorted((ROOT / "packets").glob(f"*/{card}")) if p.is_dir()), None)
