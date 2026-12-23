@@ -1,0 +1,7 @@
+EVIDENCE n=4
+CLAIM verdict=cannot-tell
+ROUTE static
+ANSWER q=1 the payload counters the assertion sums, and where each comes from
+ANSWER q=2 the comparison the assertion makes, written out
+ANSWER q=3 the input under which the sum can exceed the file size, or why it cannot
+ANSWER q=4 the verdict and the evidence it rests on
