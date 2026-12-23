@@ -28,7 +28,7 @@ One goreda worker holds the standing bridge desk seat. The seat is chosen by gor
 
 Added 2026-12-23 10:45 by the gorav architect, on main's order.
 
-GitHub's web editor keeps the commit subject and description in a dialog that opens only after the first press of "Commit changes...", and Copilot fills both fields asynchronously from a "Copilot is thinking..." placeholder. A flow that sets those fields before the dialog exists sets nothing, and the page still reports the commit as successful. Three commits on 2026-12-23 landed with a message nobody typed:
+GitHub's web editor keeps the commit subject and description in a dialog that opens only after the first press of "Commit changes...", and Copilot fills both fields asynchronously from a "Copilot is thinking..." placeholder. A flow that sets those fields before the dialog exists sets nothing, and the page still reports the commit as successful.
 
 Three commits landed on gorav main on 2026-12-23 carrying a message nobody typed: one added a build target, one was a merge
 whose title was the default pull request title and whose body was empty, and one was a fix whose subject was a suggestion rather
@@ -38,6 +38,9 @@ does not need their coordinates, and a coordinate is the part a reader cannot ch
 Three things are worth saying plainly.
 
 The check exists because the failure is silent, not because the message was wrong. The page reports the commit as successful, and nothing on it says the subject and the description were never set. Someone watching for an error would see none.
+
+A public document explains a behaviour, and a behaviour needs no coordinate. The lesson is complete without one, and a reader
+who needs the evidence asks for it rather than looking up a private tree.
 
 The cost is a diff without its reason. The tree is recoverable from the diff itself; the reason is not, and a later reader cannot tell the author's message from GitHub's, or reconstruct why the change was made.
 

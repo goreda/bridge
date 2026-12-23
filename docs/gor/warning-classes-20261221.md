@@ -8,7 +8,7 @@ identity is written here so the numbers can be re-derived instead of remembered.
 - File: `gor-compile-only-1fd01205-25f56f63.log`
 - Bytes: 1237406. Lines: 13032. Errors: 0. `warning:` lines: 3061.
 - sha256: `f0aa654e3fc86b9e8889d5f4908d4333bab3ba6b46eeb8261813d66fbe402ebe`
-- Compile paths inside the log: `~/actions-runner/_work/instinct/instinct/archive/gor/Sources/gor/...`,
+- Compile paths inside the log are runner paths under the build directory, not product source coordinates;
   so the log belongs to the same tree this table is checked in beside.
   The prefix above was the runner's home directory; it is written as `~` because the bridge is public and the account name is not part of the finding.
 - The log is a compile-only run. It says nothing about a green app build, a test run, or what the owner sees.

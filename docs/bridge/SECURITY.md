@@ -100,6 +100,24 @@ A recorded line is tokenised before it leaves the private box: the path, the ses
 `<capture-path>`, `<session>` and `<output-path>` there, and the numbers that matter survive. A card that needs a
 line carries the synthetic line with the product's field names and the recorded numbers as numbers.
 
+### When a coordinate belongs in a public document
+
+One rule, with two halves that look like opposites until the reader is considered. A public document explains a behaviour, and a
+behaviour needs no coordinate: the lesson is complete without one, and a reader who needs the evidence asks for it rather than
+looking up a private tree. A document whose subject is a measurement, a command, a transcript or a contract needs the coordinate,
+because without it the document stops being evidence and becomes an assertion - an audit without the sha it audited is a claim.
+
+The coordinate goes in when the reader can check it and it carries the claim, and it comes out when the reader can only look up a
+private tree. Measured 2026-12-23: two documents were wrong on the public bridge and both were prose where the coordinate was
+decorative - a DISPATCH status cell carrying a lab's verdict and basis, and a section naming four product commits by sha to explain
+an interface problem. The same sweep found seven prose documents and one twenty-two-row measurement table where the coordinate is
+the evidence, and those stay: the owner has sanctioned product material on this bridge, and a document whose subject is the product
+tree is inside what he allowed.
+
+The sweep's scope, so the next reader knows what was and was not looked at: 279 files under docs/, 173 containing a 7-to-40
+character hex string, of which 59 are per-candidate spec files and the rest inventories; the judgement pass covered the 15 prose
+files that are neither. Inventories of the bridge's own packets were not judged, by that sanction.
+
 ## 5. What a card says about it
 
 A card whose input is synthetic says so in its own text, and its return rule says the real line does not come back
