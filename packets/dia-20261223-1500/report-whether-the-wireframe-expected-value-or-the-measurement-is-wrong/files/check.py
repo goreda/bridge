@@ -35,7 +35,9 @@ def measure(path):
     results = [t for l in lines if l.startswith("CHECK ") for t in l.split() if t.startswith("result=")]
     out = {}
     # A verdict that names both sides, or neither, has not decided anything.
-    out[NAMES[0]] = (f.get("verdict") in VERDICTS, f"verdict={f.get('verdict')}")
+    # the verdict must name one side AND rest on something: 'basis' is the reasoning claim-fields.txt names
+    out[NAMES[0]] = (f.get("verdict") in VERDICTS and bool(f.get("basis")),
+                     f"verdict={f.get('verdict')} basis={f.get('basis')}")
     out[NAMES[1]] = (bool(f.get("expected")), f"expected={f.get('expected')}")
     out[NAMES[2]] = (bool(f.get("tolerance")), f"tolerance={f.get('tolerance')}")
     out[NAMES[3]] = (bool(f.get("measured")), f"measured={f.get('measured')}")
