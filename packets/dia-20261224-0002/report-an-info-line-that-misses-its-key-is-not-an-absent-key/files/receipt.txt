@@ -1,0 +1,6 @@
+CHECK anchors_stay_inside_the_file PASS
+CHECK claim_fields_are_listed PASS
+CHECK no_product_source_in_the_packet PASS
+CHECK spec_names_the_base PASS
+CHECK spec_names_the_file_and_its_size PASS
+RECEIPT report-an-info-line-that-misses-its-key-is-not-an-absent-key wrapper_checks=5 fail=0
