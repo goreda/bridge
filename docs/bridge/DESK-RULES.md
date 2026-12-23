@@ -2629,6 +2629,16 @@ The honest reading of 684 is not "684 bad cards": it is that the desk wrote card
    name on it - which row does the word keep honest - because a list that grows to keep rows green is the baseline problem
    wearing a different hat.
 
+   A shape-2 reference is resolved, not read. `desk:card/<name>` is `private/card-records/<name>.md`, the record names its card on
+   its first line and the repo its artefact is in, and the row fails when the record is missing, names another card, or names a
+   different repo from the row's own `target_tree`. The reason in one clause: a private card is a target because a record of it
+   exists, and a reference to a record that is not there is the same as no target. A run that cannot see the record directory
+   prints the directory as NOT_VISIBLE and the rows it could not check, rather than a plausible word.
+
+   The pattern behind the three gate faults found on the night of 2026-12-23, written here once: **a gate that can only answer "does
+   the thing exist somewhere" will pass everything that exists anywhere, and the row it passes is read by someone who then looks in
+   the wrong place.** A field that is answerable and answered wrongly is worse than a field that says it could not be determined.
+
 ## 188. The receipt-manifest gate audits image claims, and an image claim is a row with a landing_commit (main, 2026-12-23 03:24)
 
 The melt rounds filled 50 old rows with `dispatched ... no landing record` and the receipt gate read each of them as a fresh claim: it demanded the sha256 of the MANIFEST of the image the row measured, and those 50 packet directories never had a `MANIFEST.tsv` at any commit. So the rows could not go green by writing anything true, and the gate's red said nothing about a card.

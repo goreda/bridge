@@ -60,6 +60,32 @@ def main():
           f"no-baseline={a} with-baseline={b}")
     ok = ok and step_ok
 
+    # Direction 3: a shape-2 reference resolves to a record that names its card, and fails when it does not.
+    with tempfile.TemporaryDirectory() as d:
+        recs = pathlib.Path(d) / "card-records"
+        recs.mkdir()
+        (recs / "a-card-with-a-record.md").write_text("card: a-card-with-a-record\nrepo: gorav\n")
+        (recs / "a-card-with-a-stolen-record.md").write_text("card: some-other-card\nrepo: gorav\n")
+        (recs / "a-card-in-the-wrong-tree.md").write_text("card: a-card-in-the-wrong-tree\nrepo: gor\n")
+        p = pathlib.Path(d) / "DISPATCH.tsv"
+        shape2 = "returned-accepted; landing target: private, held by the desk in `desk:card/%s`; reason: the landing is private"
+        p.write_text("card\tstatus\ttarget_tree\n"
+                     + "a-card-with-a-record\t" + (shape2 % "a-card-with-a-record") + "\tgorav\n"
+                     + "a-card-with-a-stolen-record\t" + (shape2 % "a-card-with-a-stolen-record") + "\tgorav\n"
+                     + "a-card-with-no-record\t" + (shape2 % "a-card-with-no-record") + "\tgorav\n"
+                     + "a-card-in-the-wrong-tree\t" + (shape2 % "a-card-in-the-wrong-tree") + "\tgorav\n")
+        env = {"DESK_CARD_RECORDS": str(recs), "LANDING_IN_SCOPE_LINES": "2 3 4 5"}
+        red = run(["--dispatch", str(p), "--baseline", "/dev/null"], env)
+        good = run(["--dispatch", str(p), "--baseline", "/dev/null"],
+                   {"DESK_CARD_RECORDS": str(recs), "LANDING_IN_SCOPE_LINES": "2"})
+        named = all(f"DESK_CARD_RECORD_UNRESOLVED {c}" in red.stdout
+                    for c in ("a-card-with-a-stolen-record", "a-card-with-no-record", "a-card-in-the-wrong-tree")) \
+                and "repo-mismatch" in red.stdout
+        step_ok = (red.returncode == 1 and named and "a-card-with-a-record" not in red.stdout.split("landing_target live_rows")[0]
+                   and good.returncode == 0 and "LANDING_TARGET_OK" in good.stdout)
+        print(("PASS" if step_ok else "FAIL") + f" shape-2-record-resolves={red.returncode} ({count_of(red)}) with-record-green={good.returncode}")
+        ok = ok and step_ok
+
     print("TEST_CHECK_LANDING_TARGET_" + ("OK" if ok else "FAILED"))
     return 0 if ok else 1
 

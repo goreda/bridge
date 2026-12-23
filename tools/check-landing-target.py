@@ -77,6 +77,46 @@ PRIVATE_REASON = re.compile(r"(?i)\breason:\s*\S")
 # Where the desk keeps a card's private half. The gate does not read the contents for secrets; it checks that the file the
 # declaration names exists and that it names the same card. A declaration that cannot be false is not a check.
 PRIVATE_DIR = pathlib.Path(os.environ.get("DESK_PRIVATE_DIR", str(pathlib.Path.home() / "desk-private")))
+# Where the desk keeps a card's record. A shape-2 row is a target because a record of it exists, so the gate resolves the
+# reference instead of reading it: desk:card/<name> is private/card-records/<name>.md. The records live in the private tree, so
+# a run that cannot see them says so rather than printing a plausible word - a verdict that depends on which machine ran it is
+# not a verdict about the tree.
+CARD_RECORD_DIRS = [os.environ.get("DESK_CARD_RECORDS", ""),
+                    str(pathlib.Path.home() / "card-records"),
+                    "/home/sandbox/work/instinct/private/card-records"]
+
+
+def card_record_dir():
+    for cand in CARD_RECORD_DIRS:
+        if cand and pathlib.Path(cand).is_dir():
+            return pathlib.Path(cand)
+    return None
+
+
+def card_record_check(card, repo):
+    """None when this run cannot see the records; "ok"; or the reason the reference does not resolve.
+
+    A shape-2 row is a target because a record of it exists, so the record is read rather than the filename trusted: it names its
+    card on its first line, and it names the repo the artefact is in. A row whose target_tree disagrees with its own record sends
+    the reader to a tree where the file is not there, which is the same fault as a gate that passes anything that exists anywhere.
+    """
+    d = card_record_dir()
+    if d is None:
+        return None
+    for cand in (d / f"{card}.md", d / f"{card}"):
+        if cand.is_file():
+            lines = cand.read_text(encoding="utf-8", errors="replace").split("\n")
+            if not lines or lines[0].strip() != f"card: {card}":
+                return "names-another-card"
+            rec_repo = ""
+            for line in lines[1:]:
+                if line.lower().startswith("repo:"):
+                    rec_repo = line.split(":", 1)[1].strip()
+                    break
+            if repo and rec_repo and rec_repo.lower() != repo.lower():
+                return f"repo-mismatch: record says {rec_repo}, row says {repo}"
+            return "ok"
+    return "missing"
 BRIDGE_SYM = re.compile(r"`([A-Za-z_][A-Za-z0-9_.-]{3,60})`")
 
 
@@ -221,6 +261,17 @@ def has_target(text, card=None, repo=None):
     return bridge_resolves(paths, bridge_syms)
 
 
+def has_target_without_the_exception_list(text, card=None, repo=None):
+    """The same question with the exception list switched off: used only to count what the list swallows."""
+    if PRIVATE_LANDING.search(text) or PRIVATE_DECL.search(text):
+        return has_target(text, card, repo)
+    paths = [p for p in PATH.findall(text) if not p.startswith(("packets/", "files/"))]
+    if not paths or not REPO.search(text) or not PRODUCT_REPO.search(text):
+        return False
+    syms = [x for x in SYM.findall(text) if not x.endswith(NOT_A_SYMBOL)]
+    return bool(syms) or any(len(w) >= 4 for w in BARE_SYM.findall(text))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dispatch", default="docs/DISPATCH.tsv")
@@ -237,6 +288,9 @@ def main():
     with_t = no_t = 0
     bad = []
     named_without = []
+    dropped_by_exceptions = []
+    shape2_unchecked = []
+    shape2_missing = []
     in_scope = scoped_lines(a.dispatch)
     for line_no, line in enumerate(lines[1:], start=2):
         row = line.split("\t")
@@ -250,7 +304,21 @@ def main():
         # symbol-shaped words and a repo name, and reading it here counted rows in as having a target they never had.
         if has_target(row_text, card, repo):
             with_t += 1
+            # A shape-2 target is a record, not a sentence: resolve the reference the row names.
+            ref = PRIVATE_REF.search(row_text)
+            if PRIVATE_LANDING.search(row_text) and ref:
+                verdict = card_record_check(ref.group(1), repo)
+                if verdict is None:
+                    shape2_unchecked.append(card)
+                elif verdict != "ok":
+                    shape2_missing.append((card, verdict))
+                    if line_no in in_scope:
+                        bad.append(card)
             continue
+        # Did the exception list swallow this row? A word doing honest work and a word swallowing a real target look identical
+        # from outside; the only way to tell them apart is to see how much falls through, on every run.
+        if has_target_without_the_exception_list(row_text, card, repo):
+            dropped_by_exceptions.append(card)
         no_t += 1
         if card in frozen:
             continue
@@ -262,6 +330,8 @@ def main():
             bad.append(card)
     for card in bad:
         print(f"NO_LANDING_TARGET {card}")
+    for card, why in shape2_missing:
+        print(f"DESK_CARD_RECORD_UNRESOLVED {card} ({why})")
     print(f"landing_target live_rows={with_t + no_t} with_target={with_t} without={no_t} "
           f"baselined={no_t - len(named_without)} violations={len(bad)}")
     # Printed on every run, whether or not it changed, and not a baseline: the number of live rows with no landing target
@@ -272,6 +342,14 @@ def main():
     # how a gate stops measuring. A word added here shows up in every run's output and in the diff of a file whose header says
     # what an addition means.
     print(f"landing_target_symbol_exceptions={len(PROSE_SYM)} {' '.join(sorted(PROSE_SYM))}")
+    print(f"landing_target_dropped_by_symbol_exceptions={len(dropped_by_exceptions)}"
+          + (f" {' '.join(dropped_by_exceptions)}" if dropped_by_exceptions else "")
+          + " (live rows with a path, a repo and only a word the exception list calls prose; these are the rows the list swallows)")
+    # A shape-2 row whose record this run cannot see is printed, not passed: a field that cannot be right on some path says it
+    # could not be determined rather than a plausible word.
+    where = card_record_dir()
+    print(f"landing_target_desk_card_records={where if where else 'NOT_VISIBLE'}"
+          + f" unchecked={len(shape2_unchecked)}" + (f" {' '.join(shape2_unchecked)}" if shape2_unchecked else ""))
     if bad:
         print("LANDING_TARGET_RED")
         return 1
