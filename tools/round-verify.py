@@ -192,6 +192,19 @@ for card, p, pc in dspecs:
         dwrong.append((card, p, pc, "commit does not carry the path"))
     elif oid != head[p]:
         dwrong.append((card, p, pc, "packet_commit is stale"))
-print(f"dispatch rows {len(disp)} checked {len(dspecs)} skipped {dskip} wrong {len(dwrong)}")
+# Rows with no state are counted, not interpreted. A DISPATCH row whose status cell is empty, or names only
+# `invalid-packet`, records that a card exists without recording what became of it. That is an absence, not a
+# state, and it gets its own column so the number stays honest without anyone deciding what those cards are
+# (main, 2026-12-23 12:04: an empty status and invalid-packet are absences, and inventing a status for them is
+# how a bookkeeping number becomes a lie).
+def _nostate(r):
+    cell = r[5].strip() if len(r) > 5 else ""
+    return (not cell) or cell.startswith("invalid-packet")
+
+
+_nstate = sum(1 for r in disp if _nostate(r))
+_cards = {r[0] for r in disp}
+_cards_live = {r[0] for r in disp if not _nostate(r)}
+print(f"dispatch rows {len(disp)} checked {len(dspecs)} skipped {dskip} wrong {len(dwrong)} | rows with no state {_nstate} | cards with no state anywhere in DISPATCH {len(_cards) - len(_cards_live)} of {len(_cards)} | commit {_commit()}")
 for d in dwrong[:20]:
     print("DISPATCH-STALE", *d)
