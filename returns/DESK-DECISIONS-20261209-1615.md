@@ -7,4 +7,5 @@ Mirror: returns/in2-138, 1ns-163. 1ns-163 bytes and sha256 equal the page text (
 | 1ns-163 (second reader of in2-137) | INTEGRATE as a review | The reissue holds. M0, M1, M5 byte-identical to in2-133; M6 commands identical, its note line gains a NOT_RUN disclaimer. Open: convertToBacking without a window is unverified; M5 build; both need a Mac or the product tree. |
 
 No new cards. Defect log, 16:17: both labs have run out of reading and plan work that does not need a Mac or the product tree; every remaining open item is an owner decision (D1 to D7) or a Mac run (in2-137 sheet, 1ns-159 sheet). A new card would only restate a settled return. Open: in2 0 of 3, 1ns 2 of 3 (152, 155, both unanswered for many hours).
+Provenance: attributed to the owner, 2026-12-09, source not recorded in the tree.
 Not run by the desk: Swift, macOS, PyAV, ffmpeg.

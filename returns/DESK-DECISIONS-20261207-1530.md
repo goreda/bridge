@@ -9,6 +9,7 @@ Mirror: returns/1ns-7..10 are the files of bundle queue-1ns-returns-2 (G1020). T
 | 1ns-8 | LEDGER-PATCH.tsv + README | INTEGRATE the 12 patched rows (9 EmbeddedSession->GorAVEmbeddedSession, CMD-sub-add, CAP-host-geometry-gate, PROP-geometry). Other rows stay: check on main. Evidence text only, no state value touched. |
 | 1ns-9 | CameraWireframeChecks.swift, CameraPipLayoutChecks.swift | REVISE (hold): NOT_COMPILED, and the lab flagged one repair at line 92 without saying what. Row 1ns-15 reviews it; goreda compiles on the Mac after that. |
 | 1ns-10 | TAG-SITES.md | INTEGRATE | Finding 0: nothing calls the state machine yet. Feed it from seekCounter (E:1001), never tracker.generation. Needs a tag: rows 1, 4, 5, 15, 17, 19, 21. Rows 3, 8, 20 untaggable. Owner decision R5: audio-track re-anchor in or out of M1b. Lines are from the snapshot; recheck on 48ebddc. |
+Provenance: attributed to the owner, 2026-12-07, source not recorded in the tree.
 
 ## in2 returns (H-0797..H-0803)
 | Row | Return | Decision |

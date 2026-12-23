@@ -9,4 +9,5 @@ Mirror: returns/in2-124, in2-125, in2-126, 1ns-157. 1ns-157 bytes and sha256 equ
 | 1ns-157 (second reader in2-121, 122, 123) | INTEGRATE as a review | All sha checks and twelve sheet cells verify; no defect. Three small notes (S1 R2 cell carried from O1; no three-region row for the sorted-id claim; files column not recountable because the throwaway copies are not shipped). |
 
 Cards: in2-127 (read: Darwin and Foundation divergences in the module files), in2-128 (second reader of the Mac run sheet 1ns-153 against in2-102); 1ns-158 (second reader of in2-124, 125, 126). Open: in2 2 of 3, 1ns 3 of 3 (152, 155, 158). The third in2 slot is empty at 12:40: no queue row fits and an invented counted row is not allowed; defect logged here, cause: the in2 queue holds only owner decisions and Mac runs.
+Provenance: attributed to the owner, 2026-12-09, source not recorded in the tree.
 Not run by the desk: Swift, macOS, PyAV, ffmpeg.

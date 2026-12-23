@@ -6,6 +6,7 @@ Rule: a lab claim is not acceptance. Mirror: returns/1ns-1..6 are the six files 
 | Row | Return | Decision | Reason |
 | --- | --- | --- | --- |
 | 1ns-1 | AUDIT.md | INTEGRATE as the audit of record | Its verdicts become the revise rows in2-1r3, in2-P1r2, in2-P2r2. in2-3 integrate. in2-2 v2: GLSL part now, MSL after goreda's compile check. P3: two one-line owner decisions (torrentStopped bucket; >= vs >). |
+Provenance: attributed to the owner, 2026-12-07, source not recorded in the tree.
 | 1ns-2 | STALE.md | INTEGRATE | Desk re-read Wireframe.swift at the tip: storeKeys has 5 keys (line 535), initial/showAll/save follow storeKeys, faces<T> is generic (line 573). #1-#6 confirmed. Port goes to row 1ns-9. #7 and #8-#14 need the file that declares ThreeDDiskLine / CameraPipFormat, not in the packet. |
 | 1ns-3 | RECITE.md | INTEGRATE with a revise note | 14 verdicts, 8 TRUE, 6 STALE. Several TRUE rows carry UNKNOWN symbols because the cards name none. Row 1ns-7 asks for the symbols and retargets. Sha and blob checks are useful as written. |
 | 1ns-4 | LEDGER-CHECK.md | INTEGRATE | Desk grep of the snapshot LEDGER.tsv confirms the cited rows (PROP-eof-reached cites markEndOfStream; CAP-metal-stage-list and ENGINE-E3-render-order cite RenderStageList). The patch is row 1ns-8. Findings stay "checked on the snapshot, main not read". |

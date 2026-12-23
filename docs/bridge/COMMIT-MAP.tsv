@@ -1,0 +1,7 @@
+desk_sha	main_sha	how_verified
+37512bac	b6e23973	not applied verbatim: main b6e23973 carries the applying seat's own text for the same two filings (0557, 0602 returns); main's 0602 row reads differently from the desk's and names the private record without digests
+57cc01ed	(not on main)	the desk's card-text correction for 0557 and 0602: main's 0602 SPEC does not yet carry the module-internal acceptance sentence
+33575aae	(not on main)	the desk's relabel of the 0602 row from an owner decision to our own API decision; main's RETURNS-1NS.md carries no owner-decision label at all, so the mislabel never reached main
+8b902be7	970131958	main's mapping, relayed 2026-12-23 07:14
+821b43b5	b6e23973f	main's mapping, relayed 2026-12-23 07:14
+b475b5ce	1eb54d06b	main's mapping, relayed 2026-12-23 07:14
