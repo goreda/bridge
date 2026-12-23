@@ -1,0 +1,5 @@
+# The sample marker list the wrapper measures itself with. The workflow this card names supplies its own list in the
+# private assignment; these names are placeholders and carry no meaning outside this packet.
+MARKERA
+MARKERB
+MARKERC

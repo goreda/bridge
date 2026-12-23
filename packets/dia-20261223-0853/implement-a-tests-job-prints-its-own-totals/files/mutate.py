@@ -4,8 +4,8 @@ import sys
 
 WHICH = sys.argv[1]
 base = {
-    "standdown-without-marker": "files/fixtures/log-standdown.txt",
-    "standdown-with-counts": "files/fixtures/log-standdown.txt",
+    "early-without-marker": "files/fixtures/log-early1.txt",
+    "early-with-counts": "files/fixtures/log-early1.txt",
     "two-totals": "files/fixtures/log-tests.txt",
 }.get(WHICH, "files/fixtures/log-tests.txt")
 text = open(base, encoding="utf-8").read().splitlines()
@@ -17,9 +17,9 @@ elif WHICH == "named-twice":
     text = [("TOTALS executed=146 executed=146 passed=146 failed=0" if l.startswith("TOTALS ") else l) for l in text]
 elif WHICH == "disagree":
     text = ["TOTALS executed=150 passed=150 failed=0" if l.startswith("TOTALS ") else l for l in text]
-elif WHICH == "standdown-without-marker":
-    text = [l for l in text if not l.startswith("STAND_DOWN ")]
-elif WHICH == "standdown-with-counts":
+elif WHICH == "early-without-marker":
+    text = [l for l in text if not l.startswith("MARKERA")]
+elif WHICH == "early-with-counts":
     text = ["TOTALS executed=4 passed=4 failed=0" if l.startswith("TOTALS ") else l for l in text]
 elif WHICH == "two-totals":
     text = text + ["TOTALS executed=146 passed=146 failed=0"]

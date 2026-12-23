@@ -4,5 +4,5 @@ arm2	exactly-one-totals-line	two-totals
 arm3	three-counters-are-named-once-each	bare-numbers
 arm4	three-counters-are-named-once-each	named-twice
 arm5	totals-agree-or-read-zero-with-a-path-marker	disagree
-arm6	totals-agree-or-read-zero-with-a-path-marker	standdown-without-marker
-arm7	totals-agree-or-read-zero-with-a-path-marker	standdown-with-counts
+arm6	totals-agree-or-read-zero-with-a-path-marker	early-without-marker
+arm7	totals-agree-or-read-zero-with-a-path-marker	early-with-counts

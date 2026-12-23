@@ -1,9 +1,7 @@
 # Rule 177: the fields this card's claim names, and the literal strings files/check.py reads for each.
+# The path markers are not listed here: they are read at run time from the markers file the private assignment supplies.
 TOTALS
 executed
 passed
 failed
 SUITE
-STAND_DOWN
-PROVIDER_MISSING
-BUILD_FAIL
