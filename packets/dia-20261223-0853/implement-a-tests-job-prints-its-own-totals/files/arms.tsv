@@ -1,0 +1,5 @@
+arm	breaks	mutation
+arm1	a-totals-line-is-printed	no-line
+arm2	four-counters-are-named-once-each	bare-numbers
+arm3	four-counters-are-named-once-each	named-twice
+arm4	totals-agree-with-the-suites	disagree

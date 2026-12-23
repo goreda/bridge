@@ -1,0 +1,3 @@
+TOTALS discovered=146 executed=146 passed=146 failed=0
+SUITE name=alpha total=100 passed=100 failed=0
+SUITE name=beta total=46 passed=46 failed=0

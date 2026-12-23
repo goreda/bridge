@@ -1,0 +1,1 @@
+RECEIPT implement-a-tests-job-prints-its-own-totals checks=4 fail=0
