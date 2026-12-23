@@ -16,6 +16,10 @@ import re
 import sys
 
 STATUS, CARD = "status", "card"
+# Rule 209's shape, applied here: a row may carry the landing's evidence as a pointer instead of as a sha. The public tree
+# cannot see the private record, so this check asks only that the pointer names THIS card; whether the record behind it holds
+# the sha is the desk-side check's question, because a public check that asks it is an absence claim with the wrong scope.
+POINTER = re.compile(r"desk:card/([A-Za-z0-9._-]+)")
 THREE = ("landing_commit", "integrator", "target_tree")
 # Rule 186 as amended 2026-12-23 03:13: a row that did not land says why in one of four words.
 # "no-landing-record" is a measurement gap, not a reason, and the gate refuses it.
@@ -43,18 +47,19 @@ def word(row, idx, n):
 def check(path, baseline):
     idx, rows = read_rows(path)
     bad, empty, unlanded = [], [], 0
+    pointed_rows = []
     for row in rows:
         card = row[idx[CARD]].strip()
         first = word(row, idx, 0)
         filled = [f for f in THREE if row[idx[f]].strip()]
         if not row[idx[STATUS]].strip():
             empty.append(card)
-        elif first == "returned":
-            if len(filled) != 3:
-                bad.append(f"{card}: returned but {', '.join(f for f in THREE if f not in filled)} empty")
-        elif first == "landed":
-            if len(filled) != 3:
-                bad.append(f"{card}: landed but {', '.join(f for f in THREE if f not in filled)} empty")
+        elif first in ("returned", "landed"):
+            pointed = [m for m in POINTER.findall(row[idx[STATUS]]) if m == card]
+            if len(filled) != 3 and not pointed:
+                bad.append(f"{card}: {first} but {', '.join(f for f in THREE if f not in filled)} empty and no desk:card/{card} pointer")
+            elif len(filled) != 3:
+                pointed_rows.append(card)
         elif first == "returned-unlanded":
             unlanded += 1
             reason = word(row, idx, 1)
@@ -76,7 +81,9 @@ def check(path, baseline):
         allowed = int(btext[0])
         if len(empty) > allowed:
             bad.append(f"empty status grew: {len(empty)} > baseline {allowed}")
-    print(f"returned_landing rows={len(rows)} returned_unlanded={unlanded} empty_status={len(empty)} violations={len(bad)}")
+    for card in pointed_rows:
+        print(f"POINTED {card} (landing evidence held privately; the desk-side check resolves it)")
+    print(f"returned_landing pointed={len(pointed_rows)} rows={len(rows)} returned_unlanded={unlanded} empty_status={len(empty)} violations={len(bad)}")
     allowed = int(btext[0]) if btext else 0
     grew = len(empty) > allowed
     if bad or grew:
