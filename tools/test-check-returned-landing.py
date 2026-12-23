@@ -29,6 +29,8 @@ def main():
     good = True
     good &= run(row("a-card", "landed", "in2", "gorav", "3788b9d7"), 0)
     good &= run(row("b-card", "returned-unlanded awaiting-tree"), 0)
+    good &= run(row("b-card", "returned-unlanded awaiting-us"), 0)
+    good &= run(row("b-card", "returned-unlanded in-repair"), 0)
     good &= run(row("c-card", "returned", "in2", "gorav", ""), 1)          # returned, no commit
     good &= run(row("d-card", "returned"), 1)                              # returned, nothing filled
     good &= run(row("e-card", "returned-unlanded", "in2", "gorav", ""), 1)  # unlanded, no reason

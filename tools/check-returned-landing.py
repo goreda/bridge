@@ -19,7 +19,9 @@ STATUS, CARD = "status", "card"
 THREE = ("landing_commit", "integrator", "target_tree")
 # Rule 186 as amended 2026-12-23 03:13: a row that did not land says why in one of four words.
 # "no-landing-record" is a measurement gap, not a reason, and the gate refuses it.
-REASONS = ("awaiting-tree", "awaiting-owner", "awaiting-lab", "rejected")
+# awaiting-owner was the only word for "someone still owes something", which forced every returned card to look like the
+# owner's debt - including the ones that are ours. awaiting-us is our own queue, in-repair is work actively on it.
+REASONS = ("awaiting-tree", "awaiting-owner", "awaiting-lab", "awaiting-us", "in-repair", "rejected")
 
 
 def read_rows(path):
