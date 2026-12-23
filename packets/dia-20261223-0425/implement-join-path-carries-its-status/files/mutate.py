@@ -13,7 +13,7 @@ elif arm == "arm3":
 elif arm == "arm4":
     lines = [l.replace("name=each-check-has-its-own-name", "name=capture-count-is-the-cards-count") for l in lines]
 elif arm == "arm5":
-    lines = [l + " name=again" if l.startswith("CHECK name=the-join-path-carries-its-status") else l for l in lines]
+    lines = [l + " name=again" if l.startswith("CHECK name=change-code-path-carries-its-status") else l for l in lines]
 else:
     sys.stderr.write(f"unknown arm {arm}\n")
     sys.exit(2)

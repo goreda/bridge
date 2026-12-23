@@ -3,7 +3,7 @@
 import re
 import sys
 
-NAMES = ["the-join-path-carries-its-status", "the-two-paths-beside-it-are-unchanged", "capture-count-is-the-cards-count",
+NAMES = ["change-code-path-carries-its-status", "the-join-neighbours-are-unchanged", "capture-count-is-the-cards-count",
          "each-check-has-its-own-name", "each-field-is-carried-once"]
 
 

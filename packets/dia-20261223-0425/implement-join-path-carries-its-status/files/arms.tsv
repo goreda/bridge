@@ -1,6 +1,6 @@
 arm	breaks
-arm1	the-join-path-carries-its-status
-arm2	the-two-paths-beside-it-are-unchanged
+arm1	change-code-path-carries-its-status
+arm2	the-join-neighbours-are-unchanged
 arm3	capture-count-is-the-cards-count
 arm4	each-check-has-its-own-name
 arm5	each-field-is-carried-once

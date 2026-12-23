@@ -8,21 +8,25 @@ Base: middots 9148d1f8deb3e85b0c8d4a7dd55007b285e8937b
 Integrator: the middots seat. Target tree: goreda/middots main. A return goes into that queue the day it comes back,
 and the DISPATCH row gains the landing sha when the change is in the tree.
 
-**What is being changed.** The middots seat measured the app's join paths on 2026-12-23: two of them carry their own
-state - `authMode` and a status plus message at `sync.js:288-295` and `sync.js:398` - and one does not. The join path
-at `sync.js:511` returns without a status, so a caller cannot tell a failed join from a join that did not run. The change
-gives that path the same state the two beside it already carry, and leaves those two as they are.
+**What is being changed.** The same capability failure answers two ways. In `join()`, `sync.js:398` returns
+`{ok:false, error:..., status:(capability.status===undefined?0:capability.status)}` - it carries a status. In
+`changeCode()`, `sync.js:511` returns `{ok:false, error:"the sync service did not answer"}` - it carries none. A caller
+of `changeCode()` cannot tell which failure it hit. The change gives `:511` the status field `:398` already carries (0
+when the capability has none), and leaves `:398` and `:288-295` as they are. This is not a failed join: `:511` is the
+capability check of the code-change path.
 
 ## The question this card answers
 
-does the join path at `sync.js:511` carry its own status and message after a failed join, while the two paths at
-`sync.js:288-295` and `sync.js:398` answer as they did?
+does the capability failure at `sync.js:511` (in `changeCode()`) carry a status the way its join neighbour at
+`sync.js:398` does, while `:398` and `:288-295` answer as they did?
 
 ## Acceptance, written one by one
 
-1. the join path at `sync.js:511` carries a status and a message, in the shape the two paths beside it use;
-2. the two paths at `sync.js:288-295` and `sync.js:398` are unchanged - the returned diff touches neither;
-3. the lab's own test shows the state after a failed join, and the base file is not in the packet (rule 196).
+1. `sync.js:511` carries a `status` field in the shape `:398` uses - `0` when the capability has none, the capability's
+   own status otherwise;
+2. `sync.js:398` and `sync.js:288-295` are unchanged - the returned diff touches neither;
+3. the lab's own test shows that a failed `changeCode()` carries a status, and the base file is not in the packet
+   (rule 196).
 
 Who owns which half: the lab returns the patch and its own test output. The product-side run is ours, and a return
 without it is not a missing piece of the lab's work.
@@ -35,7 +39,7 @@ A capture is `EVIDENCE n=5`, one `CLAIM public-surface=unchanged additions=statu
 ## What this card does not test, and says so
 
 The mail and admin surfaces, the browser's storage layer and the recovery store are not exercised: this card is about
-one join path's answer. A capture that also drove them would be measuring a different card.
+one capability return's shape. A capture that also drove them would be measuring a different card.
 
 ## Secret scan
 
@@ -45,8 +49,8 @@ string or user datum is present. No product source is carried here (rule 196). T
 
 ## The patch this card wants delivered
 
-A patch to `sync.js` in the lab's own clone: the join path at line 511 returns the status and message the two paths
-beside it return, and nothing else in the file changes.
+A patch to `sync.js` in the lab's own clone: the capability return at line 511 gains the `status` field `:398` carries
+(0 when undefined), and nothing else in the file changes.
 
 ## Out of scope
 
