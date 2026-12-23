@@ -10,9 +10,13 @@ For each target the verdict names: the workflow carries a run_target line for it
 exists and carries its own line. Either gap is NOT_RUN, never pass. When the three inputs are absent (the run has not
 finished) the gate says NO_INPUT and does not block - not blocking, but not silent either.
 
-Usage: check-verdict-targets.py --verdict LOG --workflow YML --ci-logs DIR [--sha SHA12]
+Usage: check-verdict-targets.py [--verdict LOG] [--workflow YML] [--ci-logs DIR] [--sha SHA12]
+The three paths default to RIG_RUN_LOG, RIG_WORKFLOW and RIG_CI_LOGS. Its real home is the run's verdict step, where
+the targets are defined, the logs are on the runner and the verdict line is written; precut calls it too, and there it
+says NO_INPUT until a run has happened.
 """
 import argparse
+import os
 import pathlib
 import re
 import sys
@@ -43,9 +47,9 @@ def workflow_targets(path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--verdict", required=True)
-    ap.add_argument("--workflow", required=True)
-    ap.add_argument("--ci-logs", required=True)
+    ap.add_argument("--verdict", default=os.environ.get("RIG_RUN_LOG", "ci-logs/run.log"))
+    ap.add_argument("--workflow", default=os.environ.get("RIG_WORKFLOW", ".github/workflows/gor-full-tests.yml"))
+    ap.add_argument("--ci-logs", default=os.environ.get("RIG_CI_LOGS", "ci-logs"))
     ap.add_argument("--sha", default="")
     a = ap.parse_args()
     if not (pathlib.Path(a.verdict).is_file() and pathlib.Path(a.workflow).is_file() and pathlib.Path(a.ci_logs).is_dir()):

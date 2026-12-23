@@ -102,8 +102,7 @@ python3 tools/check-landing-target.py || fail=1
 python3 tools/check-packet-no-base-bytes.py || fail=1
 python3 tools/test-check-packet-no-base-bytes.py >/dev/null || fail=1
 python3 tools/check-packet-no-base-bytes.py --all | tail -1
-RUN_LOG=${RIG_RUN_LOG:-ci-logs/run.log}
-python3 tools/check-verdict-targets.py --verdict "$RUN_LOG" --workflow .github/workflows/gor-full-tests.yml --ci-logs ci-logs || fail=1
+python3 tools/check-verdict-targets.py || fail=1
 python3 tools/check-packet-carries-base.py $CLAIM_DIRS || fail=1
 python3 tools/test-check-packet-carries-base.py >/dev/null || fail=1
 python3 tools/check-cut-is-queued.py --ref || fail=1
