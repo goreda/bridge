@@ -184,6 +184,18 @@ An example that shows one side of a two-sided question is an answer key with the
 
 Archive: none - this rule is new on 2026-12-23 and has no archived section.
 
+## 28. A card is dispatched when the private assignment has been sent and acknowledged, not when a row says so
+
+The row records the dispatch; it does not create it. A DISPATCH cell that says "dispatched" while no assignment has reached the lab is the same defect as a gate that prints green without looking: the record describes what happened and cannot stand in for it. So a dispatch row is written after the assignment goes, and it names how it went - through which seat, and when the lab acknowledged it - or it says "cut, held" and names what it is waiting for. Incident: 2026-12-23, a card was marked dispatched at 15:51 with no assignment sent; the lab said at 15:54 that it would not start without one, and was right.
+
+Archive: none - this rule is new on 2026-12-23 and has no archived section.
+
+## 29. No card is dispatched until the intake seat has cleared its public half, and the dispatch row names who cleared it and when
+
+The public half of a card is read for leaks by the intake seat before a lab is told the card is theirs, and the clearance is written into the row as `cleared_by` and `cleared_at`. A dispatch row without both is a draft, whatever its status word says, and `tools/check-dispatch-clearance.py` refuses it. Clearing a card also means confirming that the commit the row pins still carries the acceptance the row describes: a pin written at cut time goes stale the moment the acceptance text is revised, and nothing in the row notices. The review already happened; what was missing was making it a required step with a name and a timestamp on it, instead of a catch that arrives after the lab has been told the card is theirs. Incident: 2026-12-23, the intake seat caught four leaks on three cards - a card's numbers, its SPEC prose, its fixture example, and a SPEC that described the private workflow while its TASK claimed neutral tooling - and all four were caught after the cut and none by a gate, which means the control had been one seat reading carefully.
+
+Archive: none - this rule is new on 2026-12-23 and has no archived section.
+
 ## Archive-only sections, and why
 
 Two sections carry no doctrine rule above, and both are in the archive with their number, their text and their incident. The test is not whether a section is about the product. It is whether it tells a reader what to do next time, or tells them what was true once.

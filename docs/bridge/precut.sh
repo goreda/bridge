@@ -151,6 +151,8 @@ echo "== every row's named commit carries its bytes, and every DISPATCH verdict 
 # and precut did not run this gate, so precut said GREEN over a row it had just written wrong. A check that only one
 # seat runs is not a gate in front of the desk (main, 2026-12-23 12:51).
 # Cost, measured at 4282a902b: about 9-12 s, almost all of it reading the three repositories' blobs.
+echo "== a dispatched row names who cleared its public half, and when (rule 29, 2026-12-23)"
+python3 tools/check-dispatch-clearance.py || fail=1
 python3 tools/verify-croupier.py --gor-repo "${GOR_REPO:-/home/sandbox/work/gorav}" --instinct-repo "${INSTINCT_REPO:-/home/sandbox/work/instinct}" || fail=1
 echo "== recorded / taken (rule 72)"
 # This one is a GATE, not a report: if the counter itself cannot run, the cut does not happen. It used to
