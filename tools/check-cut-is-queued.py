@@ -6,11 +6,18 @@ The gate takes a cut directory (packets/<dia>-<hhmm>), finds the lab each card w
 docs/DISPATCH.tsv, and requires a queue row for that card in QUEUE-1NS.md (lab 1ns) or
 QUEUE-IN2TINCT.md (lab in2).
 
-Usage: check-cut-is-queued.py [--ref] [cut dir ...]
+Usage: check-cut-is-queued.py [--ref] [--window HOURS] [cut dir ...]
 
 --ref reads the cut directories origin/main...HEAD adds or changes, so the gate still sees a cut after it is
 committed. Without it the gate reads only the uncommitted tree, which is how a cut reached main with no queue
 row on 2026-12-23 03:39. Rule 191 rides here too: a cut directory named for a time later than now is red.
+
+--window HOURS reads every cut directory stamped inside that window, whether or not this tree added it. --ref
+alone reads the diff in front of the tree, and the desk commits its cuts straight to main, so a desk-side cut is
+never in that diff: on 2026-12-23 09:43 a card was cut, dispatched the same minute, and had no row in
+QUEUE-1NS.md while this gate was green about it (main, 2026-12-23 12:57). A window is the shape that sees the
+cut wherever it was committed. A card that has already come back is exempt as before (closed_now), so the window
+flags a fresh cut that nobody queued, not the history of every cut that has since returned.
 Exit 0 green, 1 red.
 """
 import datetime
@@ -54,11 +61,21 @@ def closed_now(card):
     lines = [l for l in p.read_text(encoding="utf-8").split("\n") if l.strip()]
     head = lines[0].split("\t")
     ci, si = head.index("card"), head.index("status")
-    for line in lines[1:]:
+    # The LAST row for the card is the one that says where it stands: this returned on the first matching row, so
+    # a card whose earlier row said "placed" and whose later row says "closed 2026-12-23" was read as open and
+    # flagged CUT_QUEUED_MISSING (2026-12-23 12:58, implement-a-fontsize-refusal-names-its-cause).
+    for line in reversed([l for l in lines[1:] if l.split("\t")[ci].strip() == card]):
         c = line.split("\t")
-        if c[ci].strip() == card:
-            first = (c[si].strip().split() or [""])[0].strip(";,")
-            return first in {"returned", "returned-unlanded", "landed", "dropped", "withdrawn", "retired", "superseded", "not-a-card", "invalid-packet:"}
+        if True:
+            # A status cell that begins with a quote is a quoted status, not a different one: a cell reading
+            # "closed 2026-12-23 gave the word "closed and never matched the terminal set (2026-12-23 12:59).
+            first = (c[si].strip().split() or [""])[0].strip('";,')
+            # "closed" and "accepted" were missing from this set, so a card the desk had closed came back as
+            # CUT_QUEUED_MISSING once the window read it: implement-a-fontsize-refusal-names-its-cause is
+            # "closed 2026-12-23 - defect not present at 2ddfc14e" and the gate called it unqueued work
+            # (2026-12-23 12:58). A closed card is not open work, which is what this predicate means.
+            return first in {"returned", "returned-unlanded", "landed", "dropped", "withdrawn", "retired",
+                             "superseded", "not-a-card", "invalid-packet:", "closed", "accepted"}
     return False
 
 
@@ -91,11 +108,47 @@ def ref_dirs():
     return [pathlib.Path(d) for d in sorted(dirs)]
 
 
-def cut_dirs(argv, use_ref=False):
+def window_dirs(hours):
+    """Every packets/dia-<date>-<hhmm> stamped inside the window, committed by anyone."""
+    if hours <= 0:
+        return []
+    now = datetime.datetime.now()
+    out = []
+    for d in sorted((ROOT / "packets").glob("dia-*")):
+        if not d.is_dir():
+            continue
+        m = re.search(r"dia-(\d{8})-(\d{4})$", d.name)
+        if not m:
+            continue
+        try:
+            when = datetime.datetime.strptime(m.group(1) + m.group(2), "%Y%m%d%H%M")
+        except ValueError:
+            continue
+        if (now - when).total_seconds() <= hours * 3600:
+            out.append(pathlib.Path("packets") / d.name)
+    return out
+
+
+def cut_dirs(argv, use_ref=False, window=0):
     if argv:
+        bad = [a for a in argv if not (ROOT / a).is_dir()]
+        if bad:
+            # A positional that is not a directory used to be accepted in silence, and the run then found no
+            # packet under it and printed cards=0 violations=0 CUT_QUEUED_OK. That is a green about nothing:
+            # `--ref HEAD` was read as a cut directory named HEAD for as long as this gate has existed.
+            raise SystemExit("CUT_QUEUED_BAD_DIR %s: not a cut directory (--ref takes no value)" % ", ".join(bad))
         return [pathlib.Path(a) for a in argv]
+    dirs = []
     if use_ref:
-        return ref_dirs()
+        dirs += ref_dirs()
+    dirs += window_dirs(window)
+    seen, out = set(), []
+    for d in dirs:
+        if str(d) not in seen:
+            seen.add(str(d))
+            out.append(d)
+    if use_ref or window:
+        return out
     out = subprocess.run(["git", "status", "--porcelain", "packets"], capture_output=True, text=True).stdout
     dirs = {"/".join(l.split()[-1].split("/")[:2]) for l in out.split("\n") if l.strip()}
     newest = sorted(d for d in dirs if d.startswith("packets/"))
@@ -105,10 +158,21 @@ def cut_dirs(argv, use_ref=False):
 def main(argv):
     lab = labs()
     use_ref = "--ref" in argv
+    window = 0
+    for i, a in enumerate(argv):
+        if a == "--window" and i + 1 < len(argv):
+            try:
+                window = int(argv[i + 1])
+            except ValueError:
+                print("CUT_QUEUED_BAD_WINDOW --window needs a number of hours")
+                return 1
     argv = [a for a in argv if not a.startswith("--")]
-    dirs = cut_dirs(argv, use_ref)
+    if window:
+        skip = {str(window)}
+        argv = [a for a in argv if a not in skip]
+    dirs = cut_dirs(argv, use_ref, window)
     if not dirs:
-        print("CUT_QUEUED_NO_CUT no cut directory this tree adds or changes")
+        print("CUT_QUEUED_NO_CUT no cut directory in this tree's diff and none stamped inside the window")
         return 0
     cards = bad = 0
     for d in dirs:

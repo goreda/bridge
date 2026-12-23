@@ -126,7 +126,11 @@ python3 tools/check-packet-no-base-bytes.py --all | tail -1
 python3 tools/check-verdict-targets.py || fail=1
 python3 tools/check-packet-carries-base.py $CLAIM_DIRS || fail=1
 python3 tools/test-check-packet-carries-base.py >/dev/null || fail=1
-python3 tools/check-cut-is-queued.py --ref || fail=1
+# 2026-12-23: --ref reads origin/main...HEAD, and the desk commits its cuts straight to main, so a desk-side
+# cut is never in that diff and this gate printed CUT_QUEUED_NO_CUT over one that had no queue row. --window 24
+# reads every cut directory stamped inside the last day, wherever it was committed. At 48 h it is also green;
+# at 168 h it reports 85 historical rows, which is why the window is a day and not a week.
+python3 tools/check-cut-is-queued.py --ref --window 24 || fail=1
 python3 tools/test-check-cut-is-queued.py >/dev/null || fail=1
 python3 tools/test-check-landing-target.py >/dev/null || fail=1
 python3 tools/test-check-landing-target-bridge.py >/dev/null || fail=1
