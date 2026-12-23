@@ -1,4 +1,4 @@
-Numbering note: rule 54 is absent. Rule 9 appeared twice until 2026-12-20: the second one, "Runs: ops runs them", is now 148 (main's order, 2026-12-20), and the first 9 keeps its number so older citations still resolve; rule 58's concern was met by leaving the cited number in place rather than by moving both.
+Numbering note: rule 54 is absent. Rule 9 appeared twice until 2026-12-20: the second one, "Runs: ops runs them", is now 148 (main's order, 2026-12-20), and the first 9 keeps its number so older citations still resolve; rule 58's concern was met by leaving the cited number in place rather than by moving both. Rule 66 is absent and was never a rule - a return cited "534 controls" and a search of the gorav lane tip found no rule 66, no control set; the clause that recorded this lived in rule 60, which was a note rather than a rule and has moved to where its two halves belong (main, 2026-12-23 09:49). Rule 60 is therefore absent as well.
 # Desk rules
 
 In force from 2026-12-11 00:05. Sources: architect blocks dia-20261210-2355 (C, D, E, F, G), dia-20261210-2355-add (H, I, J, K) and dia-20261211-0005 (clock, trigger, service times, STATE line). The seat is named in `docs/SEATS.md`.
@@ -543,12 +543,6 @@ Seen the same night: `0e5131d` was amended to `f3b40f3` to fix a wrong count in 
 The signature that made it possible is the tell: `_scan_imports(path, ...)` never received `root`, so the expression could not see the root it was supposed to be relative to.
 
 So: **a path under the tree is derived from the root (`os.path.relpath`, separators normalised), never by string surgery on a directory name; and a path that falls outside the root raises rather than being guessed.** The same file already had the right tool for text (`_portable(text, root)` strips the root prefix from an error message); the path builder was the one place that did not use it.
-
-## 60. There is no rule 66, and the 534 is a run protocol, not a set in the tree (ops, 2026-12-12 09:48)
-
-A return cited "534 controls, `^FAIL` 0". A search of all 3,107 files at the gorav lane tip for `rule.?66`, `control.?set` and `kontrol`, by name and by content, returns no match. What exists is `Tests/1ns-deltas/` (nine files: COMMIT, DARK, FEED, LEASE, LOAD, LOOK, REPLACE, SAMPLE, STUBS) and `scripts/check-audit-call-receivers.py`, `scripts/check-package-arg-order.py`, `scripts/gate1-receipt.sh`, `ci/run-l8.py`.
-
-**So a number like 534 is a count from someone's run, not an artefact anyone can open.** A return that cites it must name the command and the tree it ran on, or the number is unverifiable by the next reader - and unverifiable numbers are what this page exists for.
 
 ## 61. A card is a delta, and its base is main's file at that moment (main, 2026-12-12 08:04)
 
