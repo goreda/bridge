@@ -1,0 +1,2 @@
+python3 3.9 or later, standard library only: files/check.py and files/mutate.py read and write text.
+No node toolchain is needed for the desk run; the lab runs its own tests against the product.

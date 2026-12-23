@@ -1,0 +1,7 @@
+EVIDENCE n=5
+CLAIM public-surface=unchanged additions=abortsignal sites=app.js:1389,app.js:2452
+CHECK name=both-call-sites-are-named result=PASS
+CHECK name=the-claim-names-a-signal result=PASS
+CHECK name=capture-count-is-the-cards-count result=PASS
+CHECK name=each-check-has-its-own-name result=PASS
+CHECK name=each-field-is-carried-once result=PASS
