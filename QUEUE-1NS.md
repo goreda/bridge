@@ -2764,9 +2764,15 @@ Settled by the default (later cut current, earlier superseded), 15:
 - `gorav-kit-01` - current `packets/dia-20261212-1501`; superseded `packets/dia-20261212-1452`.
 - `implement-a-backend-refusal-keeps-its-code` - current `packets/dia-20261223-0602`; superseded `packets/dia-20261222-1600`.
 - `implement-a-missing-transfer-is-not-an-out-of-route-value` - current `packets/dia-20261223-0602`; superseded `packets/dia-20261222-1805`.
-- `implement-lease-acquire-refusal-names-its-reason` - current `packets/dia-20261223-0557`; superseded `packets/dia-20261221-1157`.
-- `implement-scale-refusal-names-which-bound` - current `packets/dia-20261223-0602`; superseded `packets/dia-20261222-0712`.
+- `implement-lease-acquire-refusal-names-its-reason` - current `packets/dia-20261223-0642` (the re-cut at main `970131958`, PACKET_MANIFEST sha256 `e4eb68ec5a9db74563420402c32ab26537506622a121da79453c7d0ed7271cd4`, 12 rows); superseded `packets/dia-20261223-0557` (sent as MANIFEST `c0dc01d0`, 12 rows) and `packets/dia-20261221-1157`.
+- `implement-scale-refusal-names-which-bound` - current `packets/dia-20261223-0643` (the re-cut at main `970131958`, PACKET_MANIFEST sha256 `e4a4e5f04a654290d81c38029914bad205d470f93b38d0690bec92bc27352369`, 12 rows); superseded `packets/dia-20261223-0602` (sent as MANIFEST `3217a433`, 12 rows) and `packets/dia-20261222-0712`.
 - `in2-7` - current `packets/dia-20261215-2310`; superseded `packets/dia-20261207-1415`.
+
+Patch-level provenance for the two re-cuts, stated once so nobody has to work it out again: the desk's patch shas
+`8b902be7`, `821b43b5` and `b475b5ce` are not on this branch and never will be - a format-patch carries the author and
+the message but not the committer object, so the seat that applied it wrote new commits. The mapping is: patch
+`8b902be7` applied as `970131958` (the two re-cuts), `821b43b5` applied as `b6e23973f` (rules and returns), `b475b5ce`
+applied as `1eb54d06b` (0602 SPEC and claim field). Cite the main commits; the patch shas are provenance, not addresses.
 
 Settled by the written record (it names the earlier packet, so the earlier is current), 6:
 
