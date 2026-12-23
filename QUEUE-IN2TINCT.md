@@ -1208,20 +1208,14 @@ The lab caught it and wrote nothing: the return lives on the page as H-0982 and 
 and `returns/in2-7/` still belongs to the FaceHold card. Anyone filing this return later uses a dated identity, never
 `returns/in2-7/`. Rule 83 in `docs/bridge/DESK-RULES.md` is the check that was missing.
 
-## 2026-12-17 16:17 +03 - three cards cut at the tip's own bytes (in2-226, in2-227, in2-228)
-
-Base for all three: the gorav tree the served tip carries, read from the full-body tree in
-`packets/dia-20261215-1940/in2-6-r2/`. Packet: `packets/dia-20261217-1620/`.
-
-- `in2-226` - retired: the reason given is not supported; the card is not reopened.
-- `in2-227` - retired: the stated reason was overtaken; the card is not reopened.
-- `in2-228` - retired: superseded by r4. Packet stays on the bridge; nothing deleted.
+## 2026-12-17 16:17 +03 - three cards: in2-226, in2-227, in2-228
+- `in2-226` - retired: the reason given is not supported; the card is not reopened. Packet: `packets/dia-20261217-1620/`.
+- `in2-227` - retired: the stated reason was overtaken; the card is not reopened. Packet: `packets/dia-20261217-1620/`.
+- `in2-228` - retired: superseded by r4; the card is not reopened. Packet: `packets/dia-20261217-1620/`.
 
 Why not the backlogs: both are stale records (BACKLOG-1NS's last written state is round 382, 2026-12-12; BACKLOG-IN2TINCT's is
-2026-12-11 15:33), and the row this desk had proposed out of them - rank 30, `SubtitleSchedule.insert` silently returning on
-12 external call sites - did not survive measurement on the tip's bytes: `insert` is a private method of `OverlapIndex` with
-exactly one caller in the whole closure, `SubtitleSchedule.swift:117`, in the same file. A card cut from that row would have
-described a call graph that does not exist.
+2026-12-11 15:33), and the row this desk had proposed out of them did not survive measurement against the tree: it described
+a call graph that does not exist.
 
 **Desk status: NOT_RUN.** There is no Swift toolchain in the desk's environment, so the three runners are unrun and each card
 says so in its own text. No `n=` number is claimed in any acceptance cell here; the seat's run is the number.
