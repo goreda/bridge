@@ -1200,7 +1200,9 @@ in them were the point; the line was not.
    stays home.
 3. **No home path, no media name, no session id.** `/Users/`, a release tag, a file extension in a media name, or
    a `YYYYMMDD-HHMMSS` session id in a card stops the cut.
-4. **`tools/check-card-privacy.py` runs before every cut.** It refuses `HOME_PATH`, `SESSION_ID`, `SESSION_FIELD`,
+4. **`tools/check-card-privacy.py` runs before every cut.** It locates a private value and never quotes it: one line per
+   finding carries the file, the line, the kind and the length of what it found, and never the value itself, because a finding
+   printed into a log is the leak the gate exists to refuse. It refuses `HOME_PATH`, `SESSION_ID`, `SESSION_FIELD`,
    `MEDIA_TAG` and `MEDIA_FILE` with one line per finding, and `tools/test-check-card-privacy.py` proves the
    refusal on four fixtures. Cards already on the bridge keep their text; the ones that carried a line were
    withdrawn, not rewritten.

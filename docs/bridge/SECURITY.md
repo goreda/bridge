@@ -49,6 +49,10 @@ names, so its ids are counted as `RESIDUE_MESSAGE_ID` and never refused - measur
 
 ## 4. Masking happens at the source
 
+A gate that finds a private value locates it and never quotes it. The report carries the file, the line, the kind and the
+length; the value stays where it was found. This applies to the gate's own diagnostics before it applies to anything else:
+`check-card-privacy.py` refused the value it was looking for, in its own output, until 2026-12-23 09:34.
+
 A recorded line is tokenised before it leaves the private box: the path, the session id and the media name become
 `<capture-path>`, `<session>` and `<output-path>` there, and the numbers that matter survive. A card that needs a
 line carries the synthetic line with the product's field names and the recorded numbers as numbers.
