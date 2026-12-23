@@ -45,4 +45,4 @@ Revision 11, 2026-12-21 14:09: rules 176-177 arrived with the 1366 patch - a pat
 
 Revision 13, 2026-12-23 15:28: rule 26 added, the corrected-row rule the wireframe card's withdrawal earned. A record corrected because something leaked states the earlier state plainly, and no row may claim that something was never public without a check that could have found otherwise. The withdrawal row and the packet's own notice already carry the same text; the number is added so the next card author reads it in the list they read.
 
-Revision 14, 2026-12-23 15:33: rule 27 added, next to 26 and out of the same card: a card's public half must be answerable without being answered, so its examples show the shape of the question and never one side of the answer.
+Revision 14, 2026-12-23 15:33: rule 27 added, next to 26 and out of the same card: a card's public half must be answerable without being answered, so its examples show both sides symmetrically and never one side of the answer. The incident is in the private card record, not in the rule: a public rule that names the side a card did not take is the answer key it forbids.

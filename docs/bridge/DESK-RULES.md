@@ -180,7 +180,7 @@ Archive: none - this rule is new on 2026-12-23 and has no archived section.
 
 ## 27. A card's public half must be answerable without being answered: its examples and descriptions state the shape of the question and of a return, never the outcome
 
-An example that shows one side of a two-sided question is an answer key with the numbers filed off, and it teaches the answer without the reader noticing, which is worse than telling them. A public example shows both sides side by side or shows the side the card is not asking about, and a description says what the card asks, never what the difference means. Incident: 2026-12-23, the wireframe card was re-cut with invented numbers and its fixture still carried `verdict=expected-value-wrong`, on a card whose entire question was which of the two was wrong; the same packet had already lost its real numbers and a SPEC sentence ("not floating-point noise") for the same reason. Found by the i2i seat, not by the gates.
+An example that shows one side of a two-sided question is an answer key with the numbers filed off, and it teaches the answer without the reader noticing, which is worse than telling them. A public example therefore shows both sides side by side, symmetrically, so that neither the answer nor its negation can be recovered from the format; a description says what the card asks, never what the difference means. The incident that earned this rule is recorded in the private card record, not here, because an incident written into a public rule can leak what the rule forbids - a rule whose example names the side a card did not take is itself the answer key.
 
 Archive: none - this rule is new on 2026-12-23 and has no archived section.
 
