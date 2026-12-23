@@ -30,9 +30,10 @@ Added 2026-12-23 10:45 by the gorav architect, on main's order.
 
 GitHub's web editor keeps the commit subject and description in a dialog that opens only after the first press of "Commit changes...", and Copilot fills both fields asynchronously from a "Copilot is thinking..." placeholder. A flow that sets those fields before the dialog exists sets nothing, and the page still reports the commit as successful. Three commits on 2026-12-23 landed with a message nobody typed:
 
-- `989402d5`, gorav main: the frame-lease-ledger-0810 target in Package.swift.
-- `5087cf1c`, gorav main: the T9 merge, which arrived as the default pull request title with no body.
-- `1b179fb`, gorav main: the grep-under-`-e` class fix, which arrived as "Improve error handling in test logging".
+Three commits landed on gorav main on 2026-12-23 carrying a message nobody typed: one added a build target, one was a merge
+whose title was the default pull request title and whose body was empty, and one was a fix whose subject was a suggestion rather
+than a description. Which commits they were is in the desk's private record; a public section explaining an interface problem
+does not need their coordinates, and a coordinate is the part a reader cannot check from here.
 
 Three things are worth saying plainly.
 
@@ -40,6 +41,6 @@ The check exists because the failure is silent, not because the message was wron
 
 The cost is a diff without its reason. The tree is recoverable from the diff itself; the reason is not, and a later reader cannot tell the author's message from GitHub's, or reconstruct why the change was made.
 
-`ad52ae6d`, gorav main, is the proof that the check works. It is not proof that the flow was fixed. The flow is the same flow; only the first of those two claims is measured.
+The first commit made after the check went in is the proof that the check works. It is not proof that the flow was fixed. The flow is the same flow; only the first of those two claims is measured.
 
 The check is two seconds and it is not optional. Open the dialog, let the suggestion settle, type the subject and the description, read both fields back off the page, then press the button. Read the commit's own page after, and if the message did not take, write the reason into the file itself so it survives the message.
