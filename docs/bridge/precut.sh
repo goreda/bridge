@@ -108,6 +108,8 @@ python3 tools/test-check-packet-carries-base.py >/dev/null || fail=1
 python3 tools/check-cut-is-queued.py --ref || fail=1
 python3 tools/test-check-cut-is-queued.py >/dev/null || fail=1
 python3 tools/test-check-landing-target.py >/dev/null || fail=1
+python3 tools/check-returns-row-shape.py || fail=1
+python3 tools/test-check-returns-row-shape.py >/dev/null || fail=1
 echo "== recorded / taken (rule 72)"
 # This one is a GATE, not a report: if the counter itself cannot run, the cut does not happen. It used to
 # end in `|| true`, which made the fourth gate a comment - the same mistake rule 75 names, one line down.

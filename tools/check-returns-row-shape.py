@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+"""Every RETURNS row this cut writes has as many cells as its header says.
+
+2026-12-23: a return row was written with the lab's own LEDGER line quoted inside the verdict cell. That line carries
+pipes, the pipes are the table's delimiter, and the row silently became thirteen cells where the header asks for eight.
+Nobody noticed until a gate that reads the row by column index refused it - and a row read by the wrong column is worse
+than a row that fails, because it reads as a row.
+
+Scope: the rows this cut adds or changes, compared with origin/main. The historical corpus is malformed in places (50
+rows at 2026-12-23), and a gate that is red forever teaches the desk to read past it, so the whole-tree count is
+reported as a finding and only the cut in hand fails. `--all` fails on the whole tree for the repair work.
+
+Usage: check-returns-row-shape.py [--all] [file ...]
+"""
+import os
+import pathlib
+import subprocess
+import sys
+
+ROOT = pathlib.Path(os.environ.get("CUT_ROOT") or pathlib.Path(__file__).resolve().parent.parent)
+
+
+def cells(line):
+    return len(line.split("|")) - 2
+
+
+def header_cells(path):
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.startswith("|"):
+            return cells(line)
+    return None
+
+
+def changed_rows(files):
+    """(file, line text) for every table row this cut adds, from the diff against origin/main plus the working tree."""
+    out = []
+    diff = subprocess.run(["git", "diff", "-U0", "origin/main...HEAD", "--"] + files,
+                          capture_output=True, text=True, cwd=str(ROOT)).stdout
+    diff += subprocess.run(["git", "diff", "-U0", "--cached", "--"] + files,
+                           capture_output=True, text=True, cwd=str(ROOT)).stdout
+    diff += subprocess.run(["git", "diff", "-U0", "--"] + files,
+                           capture_output=True, text=True, cwd=str(ROOT)).stdout
+    current = None
+    for line in diff.splitlines():
+        if line.startswith("+++ b/"):
+            current = line[6:]
+        elif line.startswith("+") and not line.startswith("+++") and line[1:].startswith("|"):
+            out.append((current, line[1:]))
+    return out
+
+
+def main(argv):
+    all_mode = "--all" in argv
+    argv = [a for a in argv if not a.startswith("--")]
+    files = argv or [str(p.relative_to(ROOT)) for p in sorted(ROOT.glob("RETURNS-*.md"))]
+    bad = checked = 0
+    if all_mode:
+        for f in files:
+            path = ROOT / f
+            if not path.is_file():
+                continue
+            head = header_cells(path)
+            for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+                if not line.startswith("|"):
+                    continue
+                if n == 1 or cells(line) == head:
+                    continue
+                print("ROW_SHAPE_FAIL %s:%d has %d cells, the header has %d" % (f, n, cells(line), head))
+                bad += 1
+                checked += 1
+    else:
+        for f, line in changed_rows(files):
+            if not f:
+                continue
+            head = header_cells(ROOT / f)
+            if head is None:
+                continue
+            checked += 1
+            if cells(line) != head:
+                print("ROW_SHAPE_FAIL %s has %d cells, the header has %d: %s" % (f, cells(line), head, line[:90]))
+                bad += 1
+    if bad:
+        print("RETURNS_ROW_SHAPE_RED rows_checked=%d bad=%d" % (checked, bad))
+        return 1
+    print("RETURNS_ROW_SHAPE_OK rows_checked=%d" % checked)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
