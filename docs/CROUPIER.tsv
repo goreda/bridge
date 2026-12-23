@@ -15841,3 +15841,11 @@ packets/dia-20261223-0750/implement-a-discard-that-cannot-be-accepted-is-counted
 packets/dia-20261223-0750/implement-a-discard-that-cannot-be-accepted-is-counted/files/pins.tsv	goreda/bridge@2933f67f09963c55868dd08499bc8f4359895f65	implement-a-discard-that-cannot-be-accepted-is-counted	2026-12-23T08:05:04+03:00		2026-12-23T08:16:00+03:00		
 packets/dia-20261223-0750/implement-a-discard-that-cannot-be-accepted-is-counted/files/receipt.txt	goreda/bridge@2933f67f09963c55868dd08499bc8f4359895f65	implement-a-discard-that-cannot-be-accepted-is-counted	2026-12-23T08:05:04+03:00		2026-12-23T08:16:00+03:00		
 packets/dia-20261223-0750/implement-a-discard-that-cannot-be-accepted-is-counted/run.sh	goreda/bridge@2933f67f09963c55868dd08499bc8f4359895f65	implement-a-discard-that-cannot-be-accepted-is-counted	2026-12-23T08:05:04+03:00		2026-12-23T08:16:00+03:00		
+packets/dia-20261223-0759/report-returns-rows-read-back-into-their-columns/MANIFEST.tsv	bridge@6881b01ef	report-returns-rows-read-back-into-their-columns	2026-12-23T08:10:49+03:00				
+packets/dia-20261223-0759/report-returns-rows-read-back-into-their-columns/README.md	bridge@6881b01ef	report-returns-rows-read-back-into-their-columns	2026-12-23T08:10:49+03:00				
+packets/dia-20261223-0759/report-returns-rows-read-back-into-their-columns/SPEC.md	bridge@6881b01ef	report-returns-rows-read-back-into-their-columns	2026-12-23T08:10:49+03:00				
+packets/dia-20261223-0759/report-returns-rows-read-back-into-their-columns/files/check.py	bridge@6881b01ef	report-returns-rows-read-back-into-their-columns	2026-12-23T08:10:49+03:00				
+packets/dia-20261223-0759/report-returns-rows-read-back-into-their-columns/files/claim-fields.txt	bridge@6881b01ef	report-returns-rows-read-back-into-their-columns	2026-12-23T08:10:49+03:00				
+packets/dia-20261223-0759/report-returns-rows-read-back-into-their-columns/files/pins.tsv	bridge@6881b01ef	report-returns-rows-read-back-into-their-columns	2026-12-23T08:10:49+03:00				
+packets/dia-20261223-0759/report-returns-rows-read-back-into-their-columns/files/rows.tsv	bridge@6881b01ef	report-returns-rows-read-back-into-their-columns	2026-12-23T08:10:49+03:00				
+packets/dia-20261223-0759/report-returns-rows-read-back-into-their-columns/run.sh	bridge@6881b01ef	report-returns-rows-read-back-into-their-columns	2026-12-23T08:10:49+03:00				
