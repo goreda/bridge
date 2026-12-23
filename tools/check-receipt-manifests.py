@@ -37,15 +37,17 @@ import argparse
 import hashlib
 import pathlib
 import re
+import os
 import subprocess
 import sys
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
+ROOT = pathlib.Path(os.environ.get("RECEIPT_ROOT") or pathlib.Path(__file__).resolve().parent.parent)
 SURFACES = ['RETURNS-1NS.md', 'RETURNS-IN2TINCT.md', 'docs/DISPATCH.tsv', 'QUEUE-1NS.md', 'QUEUE-IN2TINCT.md']
 RECEIPTS = ['RETURNS-1NS.md', 'RETURNS-IN2TINCT.md']
 QUEUES = ['QUEUE-1NS.md', 'QUEUE-IN2TINCT.md']
 BASELINE = 'docs/bridge/receipt-manifest-baseline.txt'
 _HAD = {}
+_LANDING_I = None
 DIGEST = re.compile(r'sha256[= ]\s*`?([0-9a-f]{64})`?')
 LABELLED = re.compile(r'(?:PACKET_)?MANIFEST[^`|\t]{0,40}?sha256[= ]\s*`?[0-9a-f]{64}', re.I)
 CLAIM = re.compile(r'dispatch|accept|returned|landed|placed|refused', re.I)
@@ -111,6 +113,15 @@ def dispatch_status_index():
     return _STATUS_I
 
 
+def dispatch_landing_index():
+    """Rule 188: an image claim is a row whose landing_commit is filled. Read from the header, not counted."""
+    global _LANDING_I
+    if _LANDING_I is None:
+        head = (ROOT / 'docs' / 'DISPATCH.tsv').read_text(encoding='utf-8').splitlines()[0].split('\t')
+        _LANDING_I = head.index('landing_commit') if 'landing_commit' in head else -1
+    return _LANDING_I
+
+
 def card_of(path, line):
     if path == 'docs/DISPATCH.tsv':
         return line.split('\t')[0].strip()
@@ -141,6 +152,13 @@ def is_receipt(path, line):
     if path == 'docs/DISPATCH.tsv':
         cells = line.split('\t')
         i = dispatch_status_index()
+        j = dispatch_landing_index()
+        # Rule 188 (main, 2026-12-23 03:24): this gate audits rows that carry an image claim, and an image claim
+        # is a row with a landing_commit. A row that never landed has no image to name; its proof is rules 186
+        # and 187, not this one. Without this, every melt-round row was read as a fresh claim and refused for
+        # not naming a MANIFEST that never existed in its packet.
+        if j < 0 or len(cells) <= j or not cells[j].strip():
+            return False
         return len(cells) > i and bool(CLAIM.search(cells[i]))
     if path in QUEUES:
         if not line.startswith('|'):

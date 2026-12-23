@@ -2572,3 +2572,11 @@ So a card packet carries at least one landing target, and a target is three thin
 4. The desk keeps the count: how many packets arrive with a target and how many without. The number of withouts is the week's own measure of whether intake is getting better, and it has to fall.
 
 The honest reading of 684 is not "684 bad cards": it is that the desk wrote cards for weeks without asking itself whether the person on the other side could search for the answer.
+
+## 188. The receipt-manifest gate audits image claims, and an image claim is a row with a landing_commit (main, 2026-12-23 03:24)
+
+The melt rounds filled 50 old rows with `dispatched ... no landing record` and the receipt gate read each of them as a fresh claim: it demanded the sha256 of the MANIFEST of the image the row measured, and those 50 packet directories never had a `MANIFEST.tsv` at any commit. So the rows could not go green by writing anything true, and the gate's red said nothing about a card.
+
+The gate's subject is narrower than "a row with a status cell". It is the row that claims an image: the row whose `landing_commit` is filled. A row that never landed has no image to name, and its proof is rules 186 and 187 - the landing fields and the intake target - not this one. Reading a row that says "no landing record" as a claim about an image is the gate inventing a claim to refuse.
+
+`tools/test-check-receipt-manifests-rule188.py` holds both directions: a row pointing at a packet with no `MANIFEST.tsv` and an empty `landing_commit` is green, and the same row with a `landing_commit` is red.

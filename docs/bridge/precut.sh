@@ -95,6 +95,7 @@ python3 tools/check-receipt-manifests.py --changed || fail=1
 python3 tools/check-spec-absolutes.py --changed || fail=1
 echo "== a returned row names where it landed (rule 186, 2026-12-23 03:10)"
 python3 tools/check-returned-landing.py || fail=1
+python3 tools/test-check-receipt-manifests-rule188.py >/dev/null || fail=1
 python3 tools/test-check-returned-landing.py >/dev/null || fail=1
 echo "== a card packet carries a landing target (rule 187, 2026-12-23 03:15)"
 python3 tools/check-landing-target.py || fail=1
