@@ -1,0 +1,11 @@
+EVIDENCE n=6
+CLAIM site=service/src/magic-link-routes.mjs:216 outage-status=503 outage-error=authority-unavailable outage-cause=authority outage-retry=true config-status=503 config-error=email-flow-unavailable config-retry=absent fault-status=500 fault-error=route-fault
+ROUTE name=register answer=authority-unavailable
+ROUTE name=consume answer=authority-unavailable
+ROUTE name=login answer=authority-unavailable
+CHECK name=outage-answer-differs-from-the-configuration result=PASS
+CHECK name=outage-names-the-authority result=PASS
+CHECK name=the-configuration-answer-is-unchanged result=PASS
+CHECK name=the-outage-carries-a-retry-flag result=PASS
+CHECK name=a-fault-is-not-a-configuration result=PASS
+CHECK name=the-three-routes-answer-alike result=PASS
