@@ -374,3 +374,4 @@ review-what-a-status-line-must-carry	1ns	packets/dia-20261223-0100/review-what-a
 implement-expire-trims-the-cadence-samples	1ns	packets/dia-20261223-0320/implement-expire-trims-the-cadence-samples	2026-12-23T03:20:00+0300	288cf19ea62e6a68b8f54723ab001fc33bc081df255ff99f2bf1cef59f762551		
 implement-fetch-calls-carry-their-deadline	in2	packets/dia-20261223-0345/implement-fetch-calls-carry-their-deadline	2026-12-23T03:45:00+0300	567e71b58c1ac786dd4d1502973cdbc063161720f18997a368db436dc8d57cfe		
 implement-expire-is-idempotent	1ns	packets/dia-20261223-0419/implement-expire-is-idempotent	2026-12-23T04:19:00+0300	ccc61e8d296ea24ca2613dd8f52901f8989b3f546747835cd3ce8ac389c56144		
+implement-join-path-carries-its-status	in2	packets/dia-20261223-0425/implement-join-path-carries-its-status	2026-12-23T04:25:00+0300	20d8070f60afdde74ecde49588e732a006cbd1bf83296bb30dd91bc194619d0d		
