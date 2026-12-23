@@ -1,0 +1,45 @@
+# Words that are the vocabulary of these rows rather than symbols in a tree.
+# The gate prints this list on every run, next to the count, so an addition is visible as an addition.
+# Adding a word here is a decision with a name on it: say which row the word keeps honest, or leave it out and
+# write the symbol the row actually names. A list that grows to keep rows green is the baseline problem wearing
+# a different hat.
+#
+accepted	a card state
+baseline	what the old rows are in
+blocked	a state word
+card	the thing the row is about
+desk	who holds the private half
+dispatched	a card state
+done	a state word
+empty	an answer, not a name
+executed	the past tense these rows use for a job that ran
+failed	the status word for a red run
+false	an answer, not a name
+gate	what reads the row
+green	a verdict word
+held	a card state
+landed	a card state
+missing	an answer, not a name
+no	an answer, not a name
+none	an answer, not a name
+note	the same, singular
+notes	the column these rows are written in
+ok	a verdict word
+packet	the thing the row is about
+parked	a card state
+pending	a state word
+placed	a card state
+private	names the shape-2 case itself
+ready	a card state
+reason	the label shape 2 requires on the row
+red	a verdict word
+ref	a reference, named by its own column
+returned	a card state
+row	the thing the row is
+sent	a dispatch verb
+sha	a digest, named by its own column
+stale	an answer, not a name
+true	an answer, not a name
+verified	a state word
+waiting	a state word
+yes	an answer, not a name

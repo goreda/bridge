@@ -35,12 +35,34 @@ PATH = re.compile(r"(?:Sources/)?[A-Za-z0-9_][A-Za-z0-9_./-]*\.(?:swift|py|ts|ts
 # word from prose (`executed`, `failed`) is not a symbol, and accepting it made the matcher read English as code.
 SYM = re.compile(r"`([A-Za-z_][A-Za-z0-9_]*(?:[._][A-Za-z0-9_]+)+|[A-Za-z_][A-Za-z0-9_]*\(\)?)`")
 # A single-word span is how a product row names a real member (`feed`), and it is also how prose names a status
-# (`executed`, `failed`). The words below are the status vocabulary these rows are written in, so a bare span that is one of
-# them is the row talking, not a symbol; anything else that is long enough to grep is taken as a symbol and then resolved.
+# (`executed`, `failed`). The words in tools/landing-symbol-exceptions.txt are the vocabulary these rows are written in, so a
+# bare span that is one of them is the row talking, not a symbol; anything else that is long enough to grep is a symbol.
+# The list lives in a file of its own, with a reason on every line, so adding a word is a deliberate edit that names the row it
+# keeps honest - not a tweak inside a filter, which is how a baseline grows.
 BARE_SYM = re.compile(r"`([A-Za-z_][A-Za-z0-9_]*)`")
-PROSE_SYM = frozenset("""executed failed sent returned landed held private reason pending blocked dispatched placed accepted
-parked verified waiting ready done notes note card packet row desk gate baseline sha ref yes no true false none empty
-missing stale red green ok""".split())
+EXCEPTIONS_FILE = pathlib.Path(os.environ.get("LANDING_SYMBOL_EXCEPTIONS",
+                                              str(pathlib.Path(__file__).resolve().parent / "landing-symbol-exceptions.txt")))
+
+
+def symbol_exceptions():
+    """The words, each with the reason it is prose. A word without a reason is refused rather than skipped."""
+    words, bare = [], []
+    for line in EXCEPTIONS_FILE.read_text(encoding="utf-8").split("\n"):
+        if not line.strip() or line.startswith("#"):
+            continue
+        word, _, why = line.partition("\t")
+        word = word.strip()
+        if not word:
+            continue
+        if not why.strip():
+            bare.append(word)
+        words.append(word)
+    if bare:
+        raise SystemExit(f"landing_symbol_exceptions_without_a_reason={' '.join(bare)}")
+    return frozenset(words)
+
+
+PROSE_SYM = symbol_exceptions()
 NOT_A_SYMBOL = (".swift", ".py", ".ts", ".md", ".json", ".tsv", ".sh")
 # A bridge record names its rows and its files, and those carry hyphens: `returned-accepted`, `packets/...`. The
 # product symbol form stays as it was; this wider form is used only where a bridge target is resolved.
@@ -246,6 +268,10 @@ def main():
     # is a debt with a size. A number that only appears when someone opens a file is the failure this line exists to avoid.
     print(f"landing_target_named_without_a_target={len(named_without)} (live rows with no landing target; rows written "
           f"before the private-landing format are measured here and not failed)")
+    # The exception list prints beside the count for the same reason the count does: a filter that changes without a reader is
+    # how a gate stops measuring. A word added here shows up in every run's output and in the diff of a file whose header says
+    # what an addition means.
+    print(f"landing_target_symbol_exceptions={len(PROSE_SYM)} {' '.join(sorted(PROSE_SYM))}")
     if bad:
         print("LANDING_TARGET_RED")
         return 1

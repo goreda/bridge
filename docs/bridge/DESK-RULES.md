@@ -2618,6 +2618,17 @@ The honest reading of 684 is not "684 bad cards": it is that the desk wrote card
    so the scope moves with the history instead of with a file someone has to remember to edit. A row written under this format
    is held to it; a row written before it is named in the count and not failed.
 
+   The proportion is the finding, and it belongs here rather than only in a run log: **three of 809 live rows carry a landing
+   target at all**, and all three of those are shape-2 declarations, which the gate can check only for a repo, a reference and a
+   reason. The dispatch table has no landing targets, so nothing in it can be integrated by a machine. That is the arithmetic
+   behind 112 returned-but-unintegrated rows and zero bytes of code: it is not a lab problem, it is this number.
+
+   The one exception the symbol filter makes is a single backticked word, and the words it accepts are listed by name in
+   `tools/landing-symbol-exceptions.txt`, each with the reason it is the row's vocabulary rather than a name in a tree. The gate
+   prints that list on every run beside the count, and a line without a reason is refused. Adding a word is a decision with a
+   name on it - which row does the word keep honest - because a list that grows to keep rows green is the baseline problem
+   wearing a different hat.
+
 ## 188. The receipt-manifest gate audits image claims, and an image claim is a row with a landing_commit (main, 2026-12-23 03:24)
 
 The melt rounds filled 50 old rows with `dispatched ... no landing record` and the receipt gate read each of them as a fresh claim: it demanded the sha256 of the MANIFEST of the image the row measured, and those 50 packet directories never had a `MANIFEST.tsv` at any commit. So the rows could not go green by writing anything true, and the gate's red said nothing about a card.
