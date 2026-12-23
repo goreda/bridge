@@ -1,0 +1,7 @@
+source	shipped_file	lines	bytes	sha256	what
+desk classification over synthetic mini-rows	README.md	18	1254	03800163ed31634082a58e543b5c28b91cb066026647e330d08103bf5cc49e72	what this image is
+desk classification over synthetic mini-rows	SPEC.md	52	3972	3792e3984a56b772d87a61ec4de3964b62c3ac1575661009eb0265df1c0a6ad9	the ask
+desk classification over synthetic mini-rows	files/check.py	40	1641	5dc4e1ac38e98b1254ad538d729169f3f769dfc4ec3a54a12530e7e924aefa14	the classification rule, executable
+desk classification over synthetic mini-rows	files/claim-fields.txt	7	212	d8f5014473a7f9a99d18feec6e23a9350be1bafa86ab4d2e4f317e3325765aec	the fields the claim names
+bridge 1469f5225c (the tree the rows were measured in; the packet carries the measurement, not the record's bytes)	files/rows.tsv	46	3602	1144c322e89bd376590dacdef71117cb5e4d23b46f384c69676b48afa0120ed8	the 45 rows, measured at the desk's head
+desk classification over synthetic mini-rows	run.sh	20	901	560582836aa39aa7f63855cc0c3baf7a14b0e01ecf7579edbab4fd6cf2afc6a7	the check the desk runs

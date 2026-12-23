@@ -1,0 +1,7 @@
+# Rule 177: the fields this report card's claim names, and the literal strings files/check.py prints for each.
+# The check reads synthetic mini-rows, never the record's bytes.
+widened
+short
+legacy
+honest
+no-date
