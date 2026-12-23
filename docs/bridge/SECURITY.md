@@ -47,6 +47,28 @@ in a commit message, because history is not rewritten (rule 127). A `snapshots/`
 names, so its ids are counted as `RESIDUE_MESSAGE_ID` and never refused - measured 2026-12-20, 211 snapshot files carry
 884 such lines with 59 distinct ids, all copies of 50 source files across 13 snapshots; deleting them is the owner's call.
 
+### What protection main actually had
+
+Measured 2026-12-23: main had no branch protection at all for the first 59 days 12 hours of this repository's life.
+The repository was created 2026-10-24T19:10:44Z, the measurement was taken at 2026-12-23T07:23Z, and 406 workflow runs
+had executed in that window with no required check and no review requirement on any of them.
+
+The privacy check is not new - it ran on every one of those pushes. What did not exist was anything that required it.
+A red privacy run was a line in a log that a person could choose to read, not a refusal, and a push that failed it
+landed exactly like a push that passed. In one sentence, for whoever reads this next: **the privacy check was advisory
+for the entire life of the repository until protection was set on 2026-12-23.**
+
+That is the reason the trigger in `.github/workflows/bridge-privacy.yml` now includes `pull_request`. A required check
+that never runs on a pull request stays pending forever and blocks every merge; the trigger had to exist before
+protection could require it, not after.
+
+Two things follow, and both are worth knowing before anyone tightens this further. Protection requires the `privacy`
+check, a pull request, zero approvals, and has `enforce_admins` off, because the delivery path pushes to main directly
+from an agent token. Turning `enforce_admins` on would break that path silently and the symptom would look like a
+permissions bug. And protection on a repository where the only workflow is the privacy gate means the gate is the only
+thing being required: it reads for personal data, it does not run the structure suites, the vendor manifest check, or a
+compile. Requiring a check is not the same as requiring the right checks.
+
 ## 4. Masking happens at the source
 
 A gate that finds a private value locates it and never quotes it. The report carries the file, the line, the kind and the
