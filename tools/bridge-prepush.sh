@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 # Run before a push that touches a ledger, queue or rules file.
+# The guard covers the two croupier ledgers as well: a placement push writes docs/CROUPIER.tsv and
+# docs/feed/placed.tsv, and leaving them out made a ledger push skip the privacy gate entirely (2026-12-23).
 #
 # Why this exists: tools/check-bridge-privacy.py already had a MESSAGE_ID class, a negative test, and a rule saying a
 # hit is a stop - and it was wired only into tools/mirror-return.sh, which guards incoming returns. Nothing ran it on
@@ -12,7 +14,7 @@ root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$root" || exit 2
 
 touched=$(git diff --name-only origin/main...HEAD 2>/dev/null; git diff --name-only 2>/dev/null)
-guard=$(printf '%s\n' "$touched" | grep -E '^(RETURNS-[A-Z0-9]+\.md|QUEUE-[A-Z0-9]+\.md|docs/DISPATCH\.tsv|docs/bridge/DESK-RULES\.md)$' | sort -u)
+guard=$(printf '%s\n' "$touched" | grep -E '^(RETURNS-[A-Z0-9]+\.md|QUEUE-[A-Z0-9]+\.md|docs/DISPATCH\.tsv|docs/CROUPIER\.tsv|docs/feed/placed\.tsv|docs/bridge/DESK-RULES\.md)$' | sort -u)
 if [ -z "$guard" ]; then
     echo "PREPUSH_SKIP no ledger, queue or rules file in this push"
     exit 0
