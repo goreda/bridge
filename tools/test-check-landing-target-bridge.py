@@ -18,6 +18,7 @@ HONEST = "Landing target: bridge `RETURNS-1NS.md`, the row named in `held-privat
 INVENTED_PATH = "Landing target: bridge `NO-SUCH-RECORD.md`, the row named in `held-privately`."
 INVENTED_SYMBOL = "Landing target: bridge `RETURNS-1NS.md`, the row named in `no_such_symbol_here`."
 PRODUCT = "Landing target: gorav `Sources/GorAVNativeProbeKit/PacketFeedMachine.swift`, `feed`."
+PRIVATE = "Landing target: private assignment (held by the desk; the public SPEC names no path, commit, line or symbol)."
 
 
 def main():
@@ -27,6 +28,7 @@ def main():
         ("invented-symbol-is-not-a-target", gate.has_target(INVENTED_SYMBOL), False),
         ("product-target-is-unchanged", gate.has_target(PRODUCT), True),
         ("no-repo-is-not-a-target", gate.has_target("Landing target: `RETURNS-1NS.md` `state`."), False),
+        ("private-assignment-is-a-target", gate.has_target(PRIVATE), True),
     ]
     bad = 0
     for name, got, want in checks:

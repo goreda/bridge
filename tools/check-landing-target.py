@@ -29,6 +29,7 @@ SYM = re.compile(r"`([A-Za-z_][A-Za-z0-9_.]{3,40})`")
 NOT_A_SYMBOL = (".swift", ".py", ".ts", ".md", ".json", ".tsv", ".sh")
 # A bridge record names its rows and its files, and those carry hyphens: `returned-accepted`, `packets/...`. The
 # product symbol form stays as it was; this wider form is used only where a bridge target is resolved.
+PRIVATE_DECL = re.compile(r"(?i)landing target:\s*private assignment")
 BRIDGE_SYM = re.compile(r"`([A-Za-z_][A-Za-z0-9_.-]{3,60})`")
 
 
@@ -89,6 +90,11 @@ def bridge_resolves(paths, syms):
 
 
 def has_target(text):
+    # A card whose private half carries the target declares it in one line. The desk cannot verify another seat's private
+    # material from here, so the declaration is reported rather than resolved - and it is a target only in that form, so a
+    # card that names nothing at all still fails.
+    if PRIVATE_DECL.search(text):
+        return True
     paths = [p for p in PATH.findall(text) if not p.startswith(("packets/", "files/"))]
     syms = [s for s in SYM.findall(text) if not s.endswith(NOT_A_SYMBOL)]
     if not paths or not REPO.search(text):
