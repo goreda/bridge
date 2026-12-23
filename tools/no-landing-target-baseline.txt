@@ -1,53 +1,6 @@
 # Cards dispatched before rule 187 whose packet carries no landing target (repo + path + symbol).
-# Counted 2026-12-23 on b7365e2c: 684 live rows without a target, 204 with one. The list shrinks each
-# melt round and the gate is fully red at zero; a new row that lands here is a red row.
-1ns-001a
-1ns-001a-hiza
-1ns-001b-r3
-1ns-001c
-1ns-002
-1ns-002-t1
-1ns-002-t2
-1ns-006-r5
-1ns-006a
-1ns-006b
-1ns-007-r2
-1ns-007-r3
-1ns-008-r6
-1ns-1
-1ns-10
-1ns-100
-1ns-101
-1ns-102
-1ns-103
-1ns-104
-1ns-105
-1ns-106
-1ns-107
-1ns-108
-1ns-109
-1ns-11
-1ns-110
-1ns-111
-1ns-112
-1ns-113
-1ns-114
-1ns-115
-1ns-116
-1ns-117
-1ns-118
-1ns-119
-1ns-12
-1ns-121
-1ns-122
-1ns-123
-1ns-124
-1ns-125
-1ns-126
-1ns-127
-1ns-128
-1ns-129
-1ns-13
+# Counted 2026-12-23 on b7365e2c, after target-melt round 1 (50 oldest rows: 48 invalid-packet, 2 given a target):
+# 840 live rows, 203 with a target, 637 without. The list shrinks each round and the gate is fully red at zero.
 1ns-130
 1ns-131
 1ns-132
