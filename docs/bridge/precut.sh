@@ -99,6 +99,8 @@ python3 tools/test-check-receipt-manifests-rule188.py >/dev/null || fail=1
 python3 tools/test-check-returned-landing.py >/dev/null || fail=1
 echo "== a card packet carries a landing target (rule 187, 2026-12-23 03:15)"
 python3 tools/check-landing-target.py || fail=1
+python3 tools/check-cut-is-queued.py || fail=1
+python3 tools/test-check-cut-is-queued.py >/dev/null || fail=1
 python3 tools/test-check-landing-target.py >/dev/null || fail=1
 echo "== recorded / taken (rule 72)"
 # This one is a GATE, not a report: if the counter itself cannot run, the cut does not happen. It used to

@@ -2580,3 +2580,11 @@ The melt rounds filled 50 old rows with `dispatched ... no landing record` and t
 The gate's subject is narrower than "a row with a status cell". It is the row that claims an image: the row whose `landing_commit` is filled. A row that never landed has no image to name, and its proof is rules 186 and 187 - the landing fields and the intake target - not this one. Reading a row that says "no landing record" as a claim about an image is the gate inventing a claim to refuse.
 
 `tools/test-check-receipt-manifests-rule188.py` holds both directions: a row pointing at a packet with no `MANIFEST.tsv` and an empty `landing_commit` is green, and the same row with a `landing_commit` is red.
+
+## 189. A cut is not complete until its card is a row in the target lab's queue file (main, 2026-12-23 03:31)
+
+The 03:20 cut was placed - 15 CROUPIER rows, a DISPATCH row, a patch - and the card was in no queue file at all: not QUEUE-1NS.md, not QUEUE-1NSTINCT.md, not QUEUE.md, not QUEUE-IN2TINCT.md. The desk had done the part it could see and stopped, and the lab it was cut for never learned the card existed. A card that exists only under `packets/` is a card nobody works on.
+
+So a cut is finished when the card is a row in the queue file of the lab the DISPATCH row names: `QUEUE-1NS.md` for `1ns`, `QUEUE-IN2TINCT.md` for `in2`. The row carries the card name, the packet path and one sentence naming the claim with its file and line, so the lab can start from the row alone.
+
+`tools/check-cut-is-queued.py` is the gate and `tools/test-check-cut-is-queued.py` its negative test: the same cut with an empty queue is red, with the row it is green. A cut whose card has no DISPATCH lab is red too, because then there is no queue that could have received it.
