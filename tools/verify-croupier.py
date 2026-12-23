@@ -279,6 +279,8 @@ def main():
     replaced = collections.Counter()
     skipped = collections.Counter()
     unverified = collections.Counter()
+    no_route = collections.Counter()
+    unreadable_here = collections.Counter()
     unreachable = collections.Counter()
     unreachable_hot = collections.Counter()
     detail = []
@@ -303,7 +305,7 @@ def main():
         have = head.get(path)
         if short == "gorav":
             if not GOR:
-                unverified["gorav"] += 1
+                no_route["gorav"] += 1
                 continue
             sha = spec.split(":", 1)[0]
             if have is not None and have not in gorav_blobs.get(sha, set()):
@@ -342,11 +344,11 @@ def main():
                 pass
             continue
         if short not in res:
-            unverified[short] += 1
+            no_route[short] += 1
             continue
         want = res[short].get(spec)
         if want is None and shallow:
-            unverified[short] += 1
+            unreadable_here[short] += 1
             continue
         if want is None:
             wrong[short] += 1
@@ -381,9 +383,12 @@ def main():
                                   if unreachable else "bridge 0")
           + (" | last 2h " + " ".join(f"{k} {v}" for k, v in sorted(unreachable_hot.items()))
              if unreachable_hot else " | last 2h bridge 0"))
-    if unverified:
-        print("unverified: " + " ".join(f"{k} {v}" for k, v in sorted(unverified.items()))
-              + " (no clone: pass --gor-repo / --instinct-repo)")
+    if no_route:
+        print("VERIFY_NO_ROUTE " + " ".join(f"{k}={v}" for k, v in sorted(no_route.items()))
+              + " (this box has no clone of that repo; pass --gor-repo / --instinct-repo. Not a finding about the tree.)")
+    if unreadable_here:
+        print("VERIFY_UNREADABLE_HERE " + " ".join(f"{k}={v}" for k, v in sorted(unreadable_here.items()))
+              + " (the clone exists but cannot read those commits - shallow or unfetched. Not a finding about the tree.)")
     for d in placed[:20]:
         print("PLACED-MISSING", d)
     for d in pulled[:20]:

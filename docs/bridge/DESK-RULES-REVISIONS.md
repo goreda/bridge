@@ -50,3 +50,5 @@ Revision 14, 2026-12-23 15:33: rule 27 added, next to 26 and out of the same car
 Revision 15, 2026-12-23 15:56: rule 28 added, out of the card that was marked dispatched with no assignment sent: a card is dispatched when the private assignment has been sent and acknowledged, not when a row says so.
 
 Revision 16, 2026-12-23 15:57: rule 29 added, out of four intake catches in one day: no card is dispatched until the intake seat has cleared its public half, the row carries cleared_by and cleared_at, and clearing includes re-checking that the pinned commit still carries the acceptance the row describes.
+
+Revision 17, 2026-12-23 16:25: rule 30 added, the sentence the day's five fixes hang from: an instrument must state what it could see, and a partial view is never a verdict.

@@ -200,6 +200,12 @@ The clearance read has three verdicts, and each names the fix: CLEAR, HOLD-UNANS
 
 Archive: none - this rule is new on 2026-12-23 and has no archived section.
 
+## 30. An instrument must state what it could see, and a partial view is never a verdict
+
+Every instrument says which part of the world it actually read, and a view that is partial, stale, shallow or unreachable is reported as exactly that rather than as a fact about the whole. A gate that could not read its input is not a passing gate; a gate that read a stale copy is not reporting on the tree; a box with no route to a repo is reporting on its own reach. The shape appeared five times on 2026-12-23, in five unrelated instruments: a compile gate reporting a red compile because it read the wrong file, a ledger exiting green after failing to read its input, a concurrency group keyed per run so it bounded nothing, a queue read from the first page and reported as complete, and a checkout's missing file reported as a missing gate. One failure, five costumes: a local or partial view presented as a fact about the whole. So the three answers are fixed - read, could not read (named, and not this run's verdict), and read and it failed - and no instrument may collapse the middle one into either neighbour. Incident: the same afternoon, a scope that could not be computed was reported as 332 violations until the gate learned to say LANDING_TARGET_SCOPE_REDATED and blame no row.
+
+Archive: none - this rule is new on 2026-12-23 and has no archived section.
+
 ## Archive-only sections, and why
 
 Two sections carry no doctrine rule above, and both are in the archive with their number, their text and their incident. The test is not whether a section is about the product. It is whether it tells a reader what to do next time, or tells them what was true once.
