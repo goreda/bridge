@@ -178,6 +178,12 @@ A record corrected because something leaked says plainly what the earlier revisi
 
 Archive: none - this rule is new on 2026-12-23 and has no archived section.
 
+## 27. A card's public half must be answerable without being answered: its examples and descriptions state the shape of the question and of a return, never the outcome
+
+An example that shows one side of a two-sided question is an answer key with the numbers filed off, and it teaches the answer without the reader noticing, which is worse than telling them. A public example shows both sides side by side or shows the side the card is not asking about, and a description says what the card asks, never what the difference means. Incident: 2026-12-23, the wireframe card was re-cut with invented numbers and its fixture still carried `verdict=expected-value-wrong`, on a card whose entire question was which of the two was wrong; the same packet had already lost its real numbers and a SPEC sentence ("not floating-point noise") for the same reason. Found by the i2i seat, not by the gates.
+
+Archive: none - this rule is new on 2026-12-23 and has no archived section.
+
 ## Archive-only sections, and why
 
 Two sections carry no doctrine rule above, and both are in the archive with their number, their text and their incident. The test is not whether a section is about the product. It is whether it tells a reader what to do next time, or tells them what was true once.
