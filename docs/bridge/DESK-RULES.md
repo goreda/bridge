@@ -2634,6 +2634,9 @@ The honest reading of 684 is not "684 bad cards": it is that the desk wrote card
    different repo from the row's own `target_tree`. The reason in one clause: a private card is a target because a record of it
    exists, and a reference to a record that is not there is the same as no target. A run that cannot see the record directory
    prints the directory as NOT_VISIBLE and the rows it could not check, rather than a plausible word.
+   A scope that cannot be resolved is not an empty scope: the gate prints the scope commit, its state and the number of rows in
+   scope on every run, and a clone too shallow to say which rows were written under the format fails with LANDING_TARGET_NO_HISTORY
+   rather than passing with a zero.
 
    What that verifies, said exactly: the record exists, it names the card, and its repo matches the row's `target_tree`. It does not
    verify that the record is about the card - the card line inside the record is a declaration, one step past reading the filename
