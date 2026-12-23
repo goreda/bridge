@@ -22,11 +22,11 @@ def first_only(lines, old, new):
 
 
 if arm == "arm1":
-    lines = first_only(lines, "case=not-configured", "case=interrupted")
+    lines = first_only(lines, "case=alpha", "case=beta")
 elif arm == "arm2":
-    lines = first_only(lines, "expected=unavailable ", "")
+    lines = first_only(lines, "expected=value-a ", "")
 elif arm == "arm3":
-    lines = first_only(lines, "measured=unavailable ", "")
+    lines = first_only(lines, "measured=value-a ", "")
 elif arm == "arm4":
     lines = first_only(lines, "run=demo-000", "run=")
 else:

@@ -1,5 +1,5 @@
 EVIDENCE n=4
-CLAIM verdict=without-deadline-now-bounded expected=bounded measured=bounded run=demo-000 case=without-deadline basis=the-call-ended-on-its-own-with-no-teardown-and-the-caller-cancelled-the-same-bound
-CLAIM verdict=with-deadline-unchanged expected=unchanged measured=unchanged run=demo-001 case=with-deadline basis=the-calls-that-already-carried-a-deadline-keep-theirs-and-are-not-re-timed
+CLAIM verdict=alpha-holds expected=value-a measured=value-a run=demo-000 case=alpha basis=the-first-case-is-carried-and-its-own-answer-with-it
+CLAIM verdict=beta-holds expected=value-b measured=value-b run=demo-001 case=beta basis=the-second-case-is-carried-and-its-own-answer-with-it
 CHECK name=both-cases-are-carried result=PASS
-CHECK name=each-case-names-its-own-bound result=PASS
+CHECK name=each-case-names-its-own-answer result=PASS

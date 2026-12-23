@@ -5,8 +5,8 @@ import sys
 NAMES = ['the-two-cases-are-distinguished', 'the-expected-answer-is-carried',
          'the-measured-answer-is-carried', 'the-run-is-named']
 
-CASES = ("not-configured", "interrupted")
-VERDICTS = ("not-configured-unchanged", "interrupted-answers-differently")
+CASES = ("alpha", "beta")
+VERDICTS = ("alpha-holds", "beta-holds")
 
 
 def fields(lines):
