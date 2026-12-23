@@ -12,6 +12,7 @@ Exit 0 green, 1 red. Violations are printed by card name, one per line.
 """
 import argparse
 import pathlib
+import re
 import sys
 
 STATUS, CARD = "status", "card"
@@ -59,6 +60,9 @@ def check(path, baseline):
                 bad.append(f"{card}: returned-unlanded with no reason word")
             elif reason not in REASONS:
                 bad.append(f"{card}: returned-unlanded reason '{reason}' is not one of {', '.join(REASONS)}")
+            cell = row[idx[STATUS]]
+            if re.search(r"not[- ]in[- ]the tree|agacta yok", cell, re.I) and "checked:" not in cell:
+                bad.append(f"{card}: says it is not in the tree with no 'checked:' search behind it")
             if row[idx["landing_commit"]].strip():
                 bad.append(f"{card}: returned-unlanded carries landing_commit {row[idx['landing_commit']].strip()[:12]}")
     for card in empty:

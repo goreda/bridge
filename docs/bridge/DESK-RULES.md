@@ -2559,3 +2559,16 @@ The three fields are one fact told three ways: where it landed (commit), who int
 `tools/check-returned-landing.py` is the gate and `tools/test-check-returned-landing.py` is its negative test: seven fixtures, the four that must go red are a `returned` row with no commit, a `returned` row with nothing filled, a `returned-unlanded` with no reason word, a `returned-unlanded` carrying a commit, and an empty status. A gate whose negative test has not been run is a gate nobody has seen refuse anything.
 
 Rule 186, amended (main, 2026-12-23 03:13): a row that did not land names its reason in one of four words - `awaiting-tree` (the place in the tree is ready, the commit is not), `awaiting-owner`, `awaiting-lab`, `rejected`. `no-landing-record` is banned as a reason: it says a measurement is missing, not why the row is where it is. The gate refuses any other word. Rows the desk closed itself (`desk-closed`), read-only rows (`review-only`) and a second row for the same card (`duplicate`) carry no product change, so there is nothing that can land: they are `dropped`, not held.
+
+## 187. A card packet carries at least one landing target, or it is not a card (main, 2026-12-23 03:15)
+
+The 22 gor rows came back from the tree owner as four commits, one "not in the tree" and seventeen "belirsiz", and the "belirsiz" ones were not the owner's fault: the packets named no product file, so "is this in the tree" had nothing to grep for. A card that cannot be searched for in the tree is not a question, it is a card that will come back as a word that is not an answer.
+
+So a card packet carries at least one landing target, and a target is three things together: a repo (`gorav`, `gor`, `middots`, `in2tinct`), a file path with an extension, and a symbol. Two of three is not a target: a path without a symbol cannot be grepped in a commit log, a symbol without a path cannot be grepped in a tree.
+
+1. A packet without a target does not get dispatched. Its row says `invalid-packet: no landing target` and it stays there; the row may not say `dispatched`, because nothing was dispatched that anyone can answer.
+2. `tools/check-landing-target.py` is the gate: it reads each live row's packet text and fails, naming the card, on a row whose packet carries no target. `tools/test-check-landing-target.py` is its negative test - the same tree with the frozen list removed must go red.
+3. The rows dispatched before this rule are frozen by name in `tools/no-landing-target-baseline.txt`: counted on b7365e2c, 888 live rows, 204 with a target, 684 without. The list shrinks each melt round, never grows, and the gate is fully red at zero. A card added to that file is a red row, not a quiet one.
+4. The desk keeps the count: how many packets arrive with a target and how many without. The number of withouts is the week's own measure of whether intake is getting better, and it has to fall.
+
+The honest reading of 684 is not "684 bad cards": it is that the desk wrote cards for weeks without asking itself whether the person on the other side could search for the answer.
