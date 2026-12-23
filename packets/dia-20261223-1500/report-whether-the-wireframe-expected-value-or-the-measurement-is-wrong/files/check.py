@@ -14,20 +14,25 @@ VERDICTS = ("expected-value-wrong", "measured-path-wrong")
 
 
 def fields(lines):
-    out = {}
+    """One dict per CLAIM line, in order. A capture may carry more than one example, and every one of them is a
+    claim: merging them into one dict lets a second example overwrite the first, so an example could be reversed and
+    the checker would never see it."""
+    out = []
     for line in lines:
         if not line.startswith("CLAIM "):
             continue
+        f = {}
         for tok in line.split()[1:]:
             if "=" in tok:
                 key, value = tok.split("=", 1)
-                out[key] = value
+                f[key] = value
+        out.append(f)
     return out
 
 
 def measure(path):
     lines = open(path, encoding="utf-8").read().splitlines()
-    f = fields(lines)
+    claims = fields(lines) or [{}]
     ev = [l for l in lines if l.startswith("EVIDENCE ")]
     declared = None
     if len(ev) == 1 and ev[0].split()[-1].startswith("n="):
@@ -36,13 +41,22 @@ def measure(path):
     out = {}
     # A verdict that names both sides, or neither, has not decided anything.
     # the verdict must name one side AND rest on something: 'basis' is the reasoning claim-fields.txt names
-    out[NAMES[0]] = (f.get("verdict") in VERDICTS and bool(f.get("basis")),
-                     f"verdict={f.get('verdict')} basis={f.get('basis')}")
-    out[NAMES[1]] = (bool(f.get("expected")), f"expected={f.get('expected')}")
-    out[NAMES[2]] = (bool(f.get("tolerance")), f"tolerance={f.get('tolerance')}")
-    out[NAMES[3]] = (bool(f.get("measured")), f"measured={f.get('measured')}")
-    out[NAMES[4]] = (bool(f.get("run")) and f.get("run").replace("-", "").isalnum(), f"run={f.get('run')}")
-    out[NAMES[5]] = (f.get("case") == "fails-today", f"case={f.get('case')} evidence_n={declared} results={len(results)}")
+    def every(fn):
+        return all(fn(f) for f in claims)
+
+    out[NAMES[0]] = (every(lambda f: f.get("verdict") in VERDICTS and bool(f.get("basis"))),
+                     "verdicts=" + ",".join(str(f.get("verdict")) for f in claims))
+    out[NAMES[1]] = (every(lambda f: bool(f.get("expected"))),
+                     "expected=" + ",".join(str(f.get("expected")) for f in claims))
+    out[NAMES[2]] = (every(lambda f: bool(f.get("tolerance"))),
+                     "tolerance=" + ",".join(str(f.get("tolerance")) for f in claims))
+    out[NAMES[3]] = (every(lambda f: bool(f.get("measured"))),
+                     "measured=" + ",".join(str(f.get("measured")) for f in claims))
+    out[NAMES[4]] = (every(lambda f: bool(f.get("run")) and f.get("run").replace("-", "").isalnum()),
+                     "run=" + ",".join(str(f.get("run")) for f in claims))
+    out[NAMES[5]] = (every(lambda f: f.get("case") == "fails-today"),
+                     "case=" + ",".join(str(f.get("case")) for f in claims)
+                     + f" evidence_n={declared} results={len(results)}")
     fails = 0
     for name in NAMES:
         ok, why = out[name]
