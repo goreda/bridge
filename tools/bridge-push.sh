@@ -10,6 +10,7 @@
 # it is this script, and this script cannot reach the push unless prepush exited zero.
 #
 #   tools/bridge-push.sh <rev> [ref]        ref defaults to main
+#   BRIDGE_PUSH_URL=<url>                   push target when the clone has no configured remote
 #
 # It refuses in three cases, all before any push runs:
 #   - BRIDGE_PRIVACY_VALUES is unset, so prepush could not certify the restricted class;
@@ -38,4 +39,6 @@ if ! bash tools/bridge-prepush.sh; then
   exit 1
 fi
 
-git push origin "$rev:$ref"
+# The target is $BRIDGE_PUSH_URL when set, otherwise origin. A seat whose clone carries the push URL out of band
+# (the croupier clone has no configured remote) sets it; the URL is never echoed, because it carries a token.
+git push "${BRIDGE_PUSH_URL:-origin}" "$rev:$ref"
