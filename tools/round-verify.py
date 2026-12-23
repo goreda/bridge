@@ -216,6 +216,13 @@ for d in dwrong[:20]:
 # card in the queue looks live, the DISPATCH row is the answer, and this line says how often that will come up.
 _STOPPED = {"withdrawn", "dropped", "retired", "superseded"}
 
+# The queue file speaks its own vocabulary for a closed card, and matching only the DISPATCH word read a real
+# close as a silence: RETURNED against dropped, SUPERSEDED against withdrawn. A line that means "these seven
+# words differ" gets read as "seven cards are broken", so the test is for any terminal state in the desk's
+# words, and the label says what it measures (main, 2026-12-23 12:51).
+_CLOSED_IN_QUEUE = re.compile(r"superseded|withdrawn|dropped|retired|closed|landed|returned|accepted"
+                              r"|not a card|no landing target|invalid packet")
+
 
 def _queue_silent(path):
     """Cards whose every DISPATCH row is stopped, against the queue row that names them.
@@ -248,13 +255,13 @@ def _queue_silent(path):
         if text is None:
             continue
         stopped += 1
-        if not any(w in text for w in words):
+        if not _CLOSED_IN_QUEUE.search(text):
             silent += 1
     return silent, stopped
 
 
 _lns = _queue_silent("QUEUE-1NS.md")
 _in2 = _queue_silent("QUEUE-IN2TINCT.md")
-print("queue vs DISPATCH: stopped in DISPATCH while the queue row is silent: %s | commit %s"
+print("queue vs DISPATCH: stopped in DISPATCH while the queue row names no terminal state: %s | commit %s"
       % (" | ".join("%s %s" % (lab, "unreadable" if v is None else "%d of %d" % v)
                     for lab, v in (("1ns", _lns), ("in2", _in2))), _commit()))
