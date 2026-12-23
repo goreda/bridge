@@ -343,7 +343,11 @@ def main():
     # A row whose path has left HEAD but was there at the sha the row names is a true delivery record and the file
     # has since been replaced. Counted, printed, and not red (main, 2026-12-23 09:26). `skipped` is the case where
     # that sha cannot be read in this clone, which is said plainly rather than failed.
-    print("replaced since the row's sha: bridge %d | skipped, sha unreadable here: bridge %d"
+    # The label says the whole fact, because the round tool counts a different one under a different name:
+    # "changed-since" there is bytes that moved at HEAD while the path is still there; this is a path that has left
+    # HEAD and is present at the sha the row names. Two tools using one word for two facts is the defect this line
+    # exists to avoid (main, 2026-12-23 09:36).
+    print("gone from HEAD, present at its own sha: bridge %d | skipped, sha unreadable here: bridge %d"
           % (replaced["bridge"], skipped["bridge"]))
     # Two windows, on purpose: the last two hours is the gate (a round can act on what it just wrote), and the
     # last 24 hours is the backlog the desk still owes a repair for - 119 rows placed on 2026-12-21 name commits
