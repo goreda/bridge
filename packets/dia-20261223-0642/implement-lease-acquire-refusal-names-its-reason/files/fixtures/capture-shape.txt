@@ -1,0 +1,8 @@
+EVIDENCE n=6
+CLAIM public-surface=unchanged additions=refusalreason site=LeaseTable.swift:34 typed-path=internal bool-answer=unchanged accepted-path=unchanged overflow-answer=overflow red-on-base=yes green-with-patch=yes
+CHECK name=the-three-refusals-name-their-reason result=PASS
+CHECK name=the-bool-answer-is-false-for-all-three result=PASS
+CHECK name=the-accepted-path-is-unchanged result=PASS
+CHECK name=the-overflow-is-its-own-answer result=PASS
+CHECK name=the-test-is-red-then-green result=PASS
+CHECK name=the-capture-counts-and-names-its-own-checks result=PASS

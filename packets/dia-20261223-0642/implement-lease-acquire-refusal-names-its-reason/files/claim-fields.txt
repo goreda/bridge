@@ -1,0 +1,26 @@
+# Rule 177: the fields this card's claim names, and the literal strings files/check.py reads for each.
+EVIDENCE
+n
+CLAIM
+public-surface
+unchanged
+additions
+refusalreason
+site
+LeaseTable.swift:34
+typed-path
+internal
+bool-answer
+unchanged
+accepted-path
+unchanged
+overflow-answer
+overflow
+red-on-base
+yes
+green-with-patch
+yes
+CHECK
+name
+result
+PASS

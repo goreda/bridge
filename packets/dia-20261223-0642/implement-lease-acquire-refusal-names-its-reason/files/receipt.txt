@@ -1,0 +1,2 @@
+desk run: bash run.sh -> RECEIPT implement-lease-acquire-refusal-names-its-reason wrapper_checks=7 capture_expected=6 fail=0 mode=synthetic
+lab run: its own test target -> ALL_CHECKS_PASS n=6

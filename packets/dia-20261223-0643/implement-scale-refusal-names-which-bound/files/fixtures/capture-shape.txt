@@ -1,0 +1,9 @@
+EVIDENCE n=6
+CLAIM public-surface=unchanged additions=boundnamed site=SubtitleTypography.swift:20 typed-path=internal reason-order=nonfinite-input,target-nonfinite,below-min,above-max reset=finite-only constants=1.0/0.1/10.0 red-on-base=yes green-with-patch=yes
+CASE name=computed-target-nonfinite current=1e308 delta=1e308 target=inf reason=2
+CHECK name=the-four-refusals-name-their-reason result=PASS
+CHECK name=the-computed-target-has-its-own-reason result=PASS
+CHECK name=the-public-surface-is-unchanged result=PASS
+CHECK name=reset-and-the-constants-are-unchanged result=PASS
+CHECK name=the-test-is-red-then-green result=PASS
+CHECK name=the-capture-counts-and-names-its-own-checks result=PASS

@@ -1,0 +1,7 @@
+arm	breaks
+arm1	the-four-refusals-name-their-reason
+arm2	the-computed-target-has-its-own-reason
+arm3	the-public-surface-is-unchanged
+arm4	reset-and-the-constants-are-unchanged
+arm5	the-test-is-red-then-green
+arm6	the-capture-counts-and-names-its-own-checks
