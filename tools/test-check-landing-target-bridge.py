@@ -22,6 +22,9 @@ CARD = "implement-a-discard-that-cannot-be-accepted-is-counted"
 PRIVATE = "Landing target: private assignment `PRIVATE-ASSIGNMENT-implement-a-discard-that-cannot-be-accepted-is-counted.md`."
 PRIVATE_INVENTED = "Landing target: private assignment `NO-SUCH-ASSIGNMENT.md`."
 PRIVATE_OTHER_CARD = "Landing target: private assignment `PRIVATE-ASSIGNMENT-a-different-card.md`."
+PRIVATE_LANDING = "Landing target: private, held by the desk in `PRIVATE-CARD-implement-a-discard-that-cannot-be-accepted-is-counted.md`; reason: the landing target is in a private tree."
+PRIVATE_LANDING_NO_REASON = "Landing target: private, held by the desk in `PRIVATE-CARD-implement-a-discard-that-cannot-be-accepted-is-counted.md`."
+PRIVATE_LANDING_NO_REF = "Landing target: private, held by the desk; reason: the landing target is in a private tree."
 
 
 def main():
@@ -43,6 +46,10 @@ def main():
         ("private-assignment-missing-file-is-not-a-target", gate.has_target(PRIVATE_INVENTED, CARD), False),
         ("private-assignment-of-another-card-is-not-a-target", gate.has_target(PRIVATE_OTHER_CARD, CARD), False),
         ("private-assignment-without-a-card-name-is-not-a-target", gate.has_target(PRIVATE, None), False),
+        ("private-landing-with-a-repo-is-a-target", gate.has_target(PRIVATE_LANDING, CARD, "gorav"), True),
+        ("private-landing-with-an-empty-repo-is-not-a-target", gate.has_target(PRIVATE_LANDING, CARD, ""), False),
+        ("private-landing-without-a-reason-is-not-a-target", gate.has_target(PRIVATE_LANDING_NO_REASON, CARD, "gorav"), False),
+        ("private-landing-without-a-reference-is-not-a-target", gate.has_target(PRIVATE_LANDING_NO_REF, CARD, "gorav"), False),
     ]
     bad = 0
     for name, got, want in checks:

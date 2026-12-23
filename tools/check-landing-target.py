@@ -33,6 +33,13 @@ NOT_A_SYMBOL = (".swift", ".py", ".ts", ".md", ".json", ".tsv", ".sh")
 # A bridge record names its rows and its files, and those carry hyphens: `returned-accepted`, `packets/...`. The
 # product symbol form stays as it was; this wider form is used only where a bridge target is resolved.
 PRIVATE_DECL = re.compile(r"(?i)landing target:\s*private assignment(?:\s+`?([A-Za-z0-9_./-]+)`?)?")
+# Rule 187 has two legal shapes. Shape 1 publishes the target: a repo, a path and a symbol, or the private assignment file
+# whose contents carry them. Shape 2 is for a card whose target cannot be published at all: the row names the repo, refers to
+# the private record the desk holds, and records why the target is not public. The gate cannot verify a shape-2 landing - that
+# is the guarantee a shape-2 card gives up - so it checks the three things it can: a repo, a reference, and a reason.
+PRIVATE_LANDING = re.compile(r"(?i)landing target:\s*private\b(?!\s+assignment)")
+PRIVATE_REF = re.compile(r"`([A-Za-z0-9_.\-]+\.md)`")
+PRIVATE_REASON = re.compile(r"(?i)\breason:\s*\S")
 # Where the desk keeps a card's private half. The gate does not read the contents for secrets; it checks that the file the
 # declaration names exists and that it names the same card. A declaration that cannot be false is not a check.
 PRIVATE_DIR = pathlib.Path(os.environ.get("DESK_PRIVATE_DIR", str(pathlib.Path.home() / "desk-private")))
@@ -108,9 +115,13 @@ def private_assignment_resolves(card, name):
     return False
 
 
-def has_target(text, card=None):
+def has_target(text, card=None, repo=None):
     # A card whose private half carries the target declares the file it lives in, and the gate checks that the file exists
     # and names the same card. Any card can write the sentence; only a card with a real private half passes it.
+    if PRIVATE_LANDING.search(text):
+        # Shape 2. It counts only with a repo, a reference the desk holds, and a reason on the row: no path, no symbol, no
+        # hash of either. An empty repo makes it a sentence rather than a declaration, so it does not count.
+        return bool((repo or "").strip() and PRIVATE_REF.search(text) and PRIVATE_REASON.search(text))
     decl = PRIVATE_DECL.search(text)
     if decl:
         named = decl.group(1)
@@ -152,7 +163,8 @@ def main():
         if first not in LIVE:
             continue
         row_text = row[idx["status"]] if idx.get("status") is not None and len(row) > idx["status"] else ""
-        if has_target(packet_text(card) + "\n" + row_text, card):
+        repo = row[idx["target_tree"]].strip() if "target_tree" in idx and len(row) > idx["target_tree"] else ""
+        if has_target(packet_text(card) + "\n" + row_text, card, repo):
             with_t += 1
             continue
         no_t += 1
