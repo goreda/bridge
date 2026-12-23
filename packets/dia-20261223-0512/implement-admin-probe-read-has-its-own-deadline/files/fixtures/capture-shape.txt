@@ -1,0 +1,7 @@
+EVIDENCE n=5
+CLAIM public-surface=unchanged additions=scopeddeadline site=app.js:1358
+CHECK name=the-probe-read-is-wrapped result=PASS
+CHECK name=the-callers-abort-still-wins result=PASS
+CHECK name=capture-count-is-the-cards-count result=PASS
+CHECK name=each-check-has-its-own-name result=PASS
+CHECK name=each-field-is-carried-once result=PASS

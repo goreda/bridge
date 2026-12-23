@@ -1,0 +1,6 @@
+arm	breaks
+arm1	the-probe-read-is-wrapped
+arm2	the-callers-abort-still-wins
+arm3	capture-count-is-the-cards-count
+arm4	each-check-has-its-own-name
+arm5	each-field-is-carried-once
