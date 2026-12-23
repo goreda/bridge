@@ -1,0 +1,2 @@
+source	shipped_file	lines	bytes	sha256	what
+gorav 052d96f6f7af	-	-	-	-	the base this card is read against: Sources/GorAVNativeProbeKit/LeaseTable.swift at that sha (blob abdc3c430cc6); the same digest is what snapshots/LATEST (source_commit 2ddfc14e) carries at gorav/Sources/GorAVNativeProbeKit/LeaseTable.swift, so the line numbers are read against today's tree; the bytes travel over the private channel (rule 196)
