@@ -1,0 +1,2 @@
+desk run: bash run.sh -> RECEIPT implement-scale-refusal-names-which-bound wrapper_checks=6 capture_expected=5 fail=0 mode=synthetic
+lab run: its own test target -> ALL_CHECKS_PASS n=5

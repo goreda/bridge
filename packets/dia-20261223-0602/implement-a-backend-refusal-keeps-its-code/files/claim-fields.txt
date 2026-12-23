@@ -1,0 +1,14 @@
+# Rule 177: the fields this card's claim names, and the literal strings files/check.py reads for each.
+EVIDENCE
+n
+CLAIM
+public-surface
+unchanged
+additions
+codepreserved
+site
+LabSwrConverter.swift:101
+CHECK
+name
+result
+PASS
