@@ -12,10 +12,9 @@ deadline of its own, so a stalled peer leaves the probe waiting as long as that 
 that read a scoped deadline of its own, and the caller's own abort still wins: the deadline is an upper bound, not a
 replacement for the caller's signal.
 
-The reads at `app.js:1409` and `:2491` are out of scope here, and this base is why: at 4bbfd36d none of the three reads
-is inside `withScopedReadDeadline`. Those two get their own deadline from the 0345 card, which has not landed and whose
-patch sits behind the retention decision. This card therefore makes no claim about them and its acceptance does not
-depend on 0345 landing first or after.
+On this base - release/session-denial at 4bbfd36d - the reads at `app.js:1409` and `:2491` are both inside
+`withScopedReadDeadline`; `:1358` is not, and that is the defect this card names. The two neighbours are out of scope
+because this card does not own them: they already carry their deadline, and this card's patch touches neither.
 
 ## The question this card answers
 
