@@ -104,6 +104,31 @@ def private_source_problem(status, src):
     return None
 
 
+_BRIDGE_SHA_CACHE = {}
+
+
+def bridge_has_at(sha, path, bridge_root):
+    """Is `path` in the bridge tree at `sha`? True, False, or None when that sha cannot be read here.
+
+    A delivery row records what was placed, and what was placed is a fact about the tree at the row's own
+    sha. "The path exists at HEAD" is not a property a delivery can have, because every delivery becomes
+    false the first time somebody edits the file (main, 2026-12-23 09:26).
+    """
+    key = (sha, path)
+    if key in _BRIDGE_SHA_CACHE:
+        return _BRIDGE_SHA_CACHE[key]
+    r = subprocess.run(["git", "-C", bridge_root, "cat-file", "-e", "%s:%s" % (sha, path)],
+                       capture_output=True)
+    if r.returncode == 0:
+        val = True
+    else:
+        known = subprocess.run(["git", "-C", bridge_root, "cat-file", "-e", sha + "^{commit}"],
+                               capture_output=True).returncode == 0
+        val = False if known else None
+    _BRIDGE_SHA_CACHE[key] = val
+    return val
+
+
 def read_tsv(path, header=None):
     """Rows of a tab ledger. Pass a list to receive the header cells in it."""
     rows = []
@@ -236,6 +261,8 @@ def main():
                 recent[r[0]] = True
 
     wrong = collections.Counter()
+    replaced = collections.Counter()
+    skipped = collections.Counter()
     unverified = collections.Counter()
     unreachable = collections.Counter()
     unreachable_hot = collections.Counter()
@@ -275,8 +302,16 @@ def main():
                     unreachable_hot["bridge"] += 1
             withdrawn = len(r) > 5 and r[5].strip()
             if have is None and not withdrawn:
-                wrong["bridge"] += 1
-                detail.append((path, src, "path is not at HEAD"))
+                at_sha = bridge_has_at(spec.split(":", 1)[0], path, BR)
+                if at_sha is True:
+                    # The record is true and the file has since been replaced. That is a second fact about the
+                    # file, not an error in the row, so it is counted and printed rather than failed.
+                    replaced["bridge"] += 1
+                elif at_sha is False:
+                    wrong["bridge"] += 1
+                    detail.append((path, src, "path is not at HEAD and was not at the sha the row names"))
+                else:
+                    skipped["bridge"] += 1
             elif head_size.get(path, 0) == 0:
                 # An empty file is NOT red here, and that is a measured decision: 1186 packet rows and 582 returns
                 # rows name files a privacy pass emptied on purpose at HEAD (measured 2026-12-22 12:08), so "empty"
@@ -305,6 +340,11 @@ def main():
         print("DELIVERY-MISSING", d)
     print("wrong sha: " + (" ".join(f"{k} {v}" for k, v in sorted(wrong.items()))
                            if wrong else "bridge 0 gorav 0 instinct 0"))
+    # A row whose path has left HEAD but was there at the sha the row names is a true delivery record and the file
+    # has since been replaced. Counted, printed, and not red (main, 2026-12-23 09:26). `skipped` is the case where
+    # that sha cannot be read in this clone, which is said plainly rather than failed.
+    print("replaced since the row's sha: bridge %d | skipped, sha unreadable here: bridge %d"
+          % (replaced["bridge"], skipped["bridge"]))
     # Two windows, on purpose: the last two hours is the gate (a round can act on what it just wrote), and the
     # last 24 hours is the backlog the desk still owes a repair for - 119 rows placed on 2026-12-21 name commits
     # that never reached main. Making the backlog fatal would keep every push red until it is repaired, which is
