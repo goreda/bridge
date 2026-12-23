@@ -171,3 +171,17 @@ Two sections carry no doctrine rule above, and both are in the archive with thei
 35, the branch a Workers Build targets, is the same thing with a shorter shelf life: a doctrine file that names a branch goes stale and then misleads.
 
 Everything else is a rule, including the ones that read like product decisions. 13 says a module that finds a timing sub-issue reports it and never repairs it, which is a standing instruction to a person. 18 says a row outside the module set leaves the backlog, which is a scope boundary that rows still arrive at. Both are now clauses in the rules above.
+
+## 211. The hook layer is not a gate layer (main, 2026-12-23 11:28)
+
+A gate that lives in `.git/hooks` does not run here: git executes with hooks disabled in this environment, so a pre-push hook is
+decorative. Two seats found this independently on the same day. The desk installed a correct pre-push hook for the `desk:card` pointer
+check, pushed a branch carrying a deliberately dangling pointer, and watched the push go through; the hook was right and never
+executed. The block/resume gate has the same shape from the other side: it matches `docs/blocks/block-*.md` while every block since
+about 2500 is filed as `docs/blocks/<N>.md`, so it has been passing on a filename that never exists.
+
+What follows from it, and it is the part that changes work already queued: an item that reads "consolidate the hooks into a tool" is
+not tidying four hooks. It is moving the only enforcement that exists off a layer that does not run. Enforcement that matters belongs
+where the push actually happens - `private/tools/desk-push.sh` on the desk side, which runs and refuses - and a hook may stay only
+where it is a convenience, never where it is the control. A file that looks like coverage and never executes is worse than no file,
+because the next reader stops looking.
