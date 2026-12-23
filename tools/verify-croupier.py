@@ -345,19 +345,49 @@ def main():
             continue
         dspecs.append((card, cand[0], pc))
     dout = batch_check(BR, [f"{pc}:{p}" for _, p, pc in dspecs])
+    # A spec that resolves to nothing is the CLONE's blindness until proven otherwise, not the row's error. On
+    # 2026-12-23 this counted 544 rows as "commit does not carry the path" and four of five sampled were green once
+    # the commit was fetched: the clone does not carry every historical commit, and the tool reported that as the
+    # row lying. So a missing object is fetched once, in batches, and re-read; what is still missing after that is
+    # the commit nobody can reach, which is a real finding and is counted apart from a wrong path.
+    dmissing = [spec for spec in dout if dout[spec] is None]
+    dfetched = 0
+    if dmissing:
+        shas = sorted({spec.split(":", 1)[0] for spec in dmissing})
+        for i in range(0, len(shas), 20):
+            chunk = shas[i:i + 20]
+            try:
+                subprocess.run(["git", "-C", BR, "fetch", "--no-tags", "--quiet", "origin"] + chunk,
+                               capture_output=True, text=True, timeout=120)
+            except subprocess.TimeoutExpired:
+                pass
+        refetched = batch_check(BR, dmissing)
+        for spec in dmissing:
+            if refetched.get(spec) is not None:
+                dout[spec] = refetched[spec]
+                dfetched += 1
     dwrong = []
     dunverified = 0
+    dabsent = []
     for card, p, pc in dspecs:
         oid = dout.get(f"{pc}:{p}")
         if oid is None and shallow:
             dunverified += 1
             continue
         if oid is None:
-            dwrong.append((card, p, pc, "commit does not carry the path"))
-        elif oid != head[p]:
+            # Not "does not carry the path": the commit itself is not on origin, so nothing was read at all.
+            dabsent.append((card, p, pc))
+            dunverified += 1
+            continue
+        if oid != head[p]:
             dwrong.append((card, p, pc, "packet_commit is stale"))
+    for card, p, pc in dabsent[:20]:
+        print(f"UNVERIFIED {card} {pc} commit not on origin")
     print(f"dispatch rows {len(disp)} checked {len(dspecs)} skipped {dskip} wrong {len(dwrong)}"
-          + (f" unverified {dunverified}" if dunverified else ""))
+          + (f" unverified {dunverified}" if dunverified else "")
+          + (f" (fetched {dfetched} commits this clone did not carry)" if dfetched else ""))
+    if dabsent:
+        print(f"commits not on origin: {len(dabsent)}")
 
     # A verdict is a claim about what a return said, so it carries where it was read. The status column holds both
     # dispatch states and verdicts; a verdict is the one that starts with `returned`, and it must name a returns file
