@@ -2699,8 +2699,7 @@ produced no verdict at all. `compiled=` is derived from the build evidence and n
 green build cannot be printed; a suite that ran is proof the tree built, a missing provider is its own word (`red-environment`), and
 only a build with neither a suite nor a crash is `red-compile`. The compile step does run the suite, so it prints the suite's own
 totals rather than zeros: a `tests=0` beside a suite that ran is the same fault as `compiled=red` on a green build, one field
-reporting a fact it did not measure. (Measured on `mac-source-sync-20261103` at `e2119929a`, 2026-12-23: `COMPILE_GATE compiled=...
-suite=ran|none|crashed tests=... verdict=green|red-compile|red-suite|suite-crashed|red-environment`.)
+reporting a fact it did not measure. (The shape of that line, with invented coordinates: `COMPILE_GATE compiled=... suite=ran|none|crashed tests=... verdict=green|red-compile|red-suite|suite-crashed|red-environment`, read on `example-branch-that-does-not-exist` at `0123456789abcdef0123456789abcdef01234567`. The branch and the sha are synthetic on purpose: this document is public, a real branch and revision are a coordinate a stranger can follow, and the shape is what the rule needs - not the run.)
 
 ## 196. A packet carries the card's text, never the base file (main, 2026-12-23 03:48)
 

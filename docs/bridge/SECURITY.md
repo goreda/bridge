@@ -53,6 +53,13 @@ A gate that finds a private value locates it and never quotes it. The report car
 length; the value stays where it was found. This applies to the gate's own diagnostics before it applies to anything else:
 `check-card-privacy.py` refused the value it was looking for, in its own output, until 2026-12-23 09:34.
 
+The same rule governs examples. No real branch, sha, run id, receipt path or machine path appears in a public example, ever - including
+an example whose whole purpose is to show a measurement, and including one whose verifiability was the reason it was quoted. A real
+coordinate in a public page links a product branch to a revision to a claim, and a stranger needs nothing else. Verifiability and public
+exposure pull in opposite directions here; in a public document the shape of the line is the thing worth showing, and invented
+coordinates that are obviously invented show it without the link. (Added 2026-12-23 after a rule quoted a real branch and revision in a
+public clause; the coordinates were replaced with synthetic ones and this line is the checklist entry for the next writer.)
+
 A recorded line is tokenised before it leaves the private box: the path, the session id and the media name become
 `<capture-path>`, `<session>` and `<output-path>` there, and the numbers that matter survive. A card that needs a
 line carries the synthetic line with the product's field names and the recorded numbers as numbers.
