@@ -2992,7 +2992,13 @@ it is not recorded as one: the check ran after delivery, so it is a report about
 verdict lands after the bytes do - the workflow file says so itself. And branch protection on main has `enforce_admins` off while
 the delivery path pushes with an agent token that is an admin, so the required check is not enforced against that token at all.
 Every push the desk makes through that path has the same hole, and the hand-run gate is not a substitute for the check: the next
-push will not be checked by hand either. The fix is a repository setting, which is the owner's, not a file in this tree; until
+push will not be checked by hand either.
+
+**Said plainly, because "enforce_admins is off" reads like a switch somebody could flip:** a check that runs on `push` cannot gate
+a direct push in this repository at all. It is structurally a report on bytes that already exist, not a door in front of them. Turning
+`enforce_admins` on would not turn that workflow into a gate; it would only refuse every direct push, because the check it requires can
+never exist before the push that produces it. A real gate here means a pre-receive hook, a check on a pull request, or a push path that
+does not land bytes before the verdict - not a repository setting, and not a file in this tree. The fix is a repository setting, which is the owner's, not a file in this tree; until
 it changes, a desk push carries the bypass in the same report that carries the sha.
 
 **What the 7,908 findings are, and why none of them fails.** They are the gate's class counters, printed on every run: media
