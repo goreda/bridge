@@ -1,0 +1,5 @@
+EVIDENCE n=4
+CLAIM verdict=not-configured-unchanged expected=unavailable measured=unavailable run=demo-000 case=not-configured basis=the-route-already-answers-this-and-the-card-does-not-change-it
+CLAIM verdict=interrupted-answers-differently expected=differently measured=differently run=demo-001 case=interrupted basis=the-request-threw-and-the-answer-must-not-be-byte-identical-to-the-not-configured-one
+CHECK name=both-cases-are-carried result=PASS
+CHECK name=each-case-names-its-own-answer result=PASS
