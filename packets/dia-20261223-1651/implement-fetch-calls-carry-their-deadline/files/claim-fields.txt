@@ -1,0 +1,6 @@
+verdict
+expected
+measured
+run
+case
+basis

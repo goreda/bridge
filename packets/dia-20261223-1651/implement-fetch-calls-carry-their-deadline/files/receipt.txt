@@ -1,0 +1,2 @@
+RECEIPT implement-fetch-calls-carry-their-deadline wrapper_checks=6 fail=5 mode=synthetic
+this packet measures the SHAPE of a return; the product's behaviour is the return's claim

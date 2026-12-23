@@ -1,0 +1,4 @@
+arm1	the-two-cases-are-distinguished	CLAIM case=without-deadline -> case=with-deadline
+arm2	the-expected-answer-is-carried	CLAIM expected=bounded -> the field is dropped
+arm3	the-measured-answer-is-carried	CLAIM measured=bounded -> the field is dropped
+arm4	the-run-is-named	CLAIM run=demo-000 -> run=
