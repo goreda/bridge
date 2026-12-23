@@ -25,7 +25,22 @@ Exit 0 green, 1 red.
 import argparse
 import pathlib
 import re
+import subprocess
 import sys
+
+def _commit():
+    """The commit this count was read at, printed beside it.
+
+    Rule 12 says a number travels with what counted it; a rule that says it and a line that prints it are different
+    things, and only one of them catches the message that quotes a count from a tree it did not measure (main,
+    2026-12-23 11:54).
+    """
+    try:
+        out = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True)
+        return out.stdout.strip() or "unknown"
+    except Exception:
+        return "unknown"
+
 
 STATUS, CARD, WHEN = "status", "card", "dispatched_at"
 ROUTE = ("target_tree", "integrator")
@@ -120,8 +135,8 @@ def check(dispatch, grandfathered, emit=False):
             print("WORDS_ONLY_NO_REASON %s %s (a words-only row says why it carries no artifact)"
                   % (key_of(r, idx)[0], key_of(r, idx)[1]))
     bad_words = [r for r in words if not tail(r, idx)]
-    print("RETURN_ROUTE returned_rows=%d missing=%d grandfathered=%d new=%d stale=%d words_only=%d private_landing=%d"
-          % (len(returned), len(missing_keys), len(missing_keys & grand_set), len(new), len(stale), len(words), len(private)))
+    print("RETURN_ROUTE commit=%s returned_rows=%d missing=%d grandfathered=%d new=%d stale=%d words_only=%d private_landing=%d"
+          % (_commit(), len(returned), len(missing_keys), len(missing_keys & grand_set), len(new), len(stale), len(words), len(private)))
     return 1 if (new or stale or bad_words) else 0
 
 

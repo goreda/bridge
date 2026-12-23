@@ -39,6 +39,20 @@ import sys
 ROUTING = re.compile(r'\b(?:run them|run these|run it|report each|report back|report the verdict|yours now|in that order|here are|hand(?:ed)? over|execute them|place them)\b', re.I)
 
 
+def _commit():
+    """The commit this count was read at, printed beside it.
+
+    Rule 12 says a number travels with what counted it; a rule that says it and a line that prints it are different
+    things, and only one of them catches the message that quotes a count from a tree it did not measure (main,
+    2026-12-23 11:54).
+    """
+    try:
+        out = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True)
+        return out.stdout.strip() or "unknown"
+    except Exception:
+        return "unknown"
+
+
 def git(repo, *args):
     p = subprocess.run(["git", "-C", repo] + list(args), capture_output=True, text=True)
     if p.returncode != 0:
@@ -333,7 +347,7 @@ def main():
             wrong[short] += 1
             detail.append((path, src, "blob differs from bridge HEAD"))
 
-    print(f"rows {len(rows)} | packets {len(head_packets)} unrowed {len(placed)} | "
+    print(f"commit {_commit()} | rows {len(rows)} | packets {len(head_packets)} unrowed {len(placed)} | "
           f"deliveries {len(head_deliveries)} unrowed {len(placed_deliveries)} | "
           f"returns {len(ret_dirs)} unmarked {len(pulled)}")
     for d in placed_deliveries:
