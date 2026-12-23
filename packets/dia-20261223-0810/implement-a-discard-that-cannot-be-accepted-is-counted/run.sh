@@ -3,11 +3,7 @@
 # argument, it measures that capture instead.
 set -uo pipefail
 cd "$(dirname "$0")" || exit 1
-CARD=$(python3 - <<'PY'
-import pathlib
-print(pathlib.Path('SPEC.md').read_text(encoding='utf-8').splitlines()[0].lstrip('# ').strip())
-PY
-)
+CARD=$(basename "$(pwd)")   # the packet directory names the card; the description is not in this packet
 fails=0; checks=0
 chk() { checks=$((checks+1)); if [ "$1" -eq 0 ]; then echo "PASS $2 $3"; else echo "FAIL $2 $3"; fails=$((fails+1)); fi; }
 work=$(mktemp -d "${TMPDIR:-/tmp}/card.XXXXXX") || exit 1

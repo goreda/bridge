@@ -1,0 +1,30 @@
+# The card format: private material, public record
+
+2026-12-23. The bridge is public and the repositories are not, so a card that needs to describe private behaviour does not put
+that description in a public file at all.
+
+**The card is private.** The full card - the SPEC, the assignment, the paths, the lines, the pins, the behaviour and the
+acceptance - is produced as private material and travels through the private channel to the lab.
+
+**The bridge carries the record and the machinery.** For a card in this format the public tree carries one DISPATCH row - the
+card, the lab, the date and the state - and the packet's tooling, because a lab that cannot check itself is a lab we have to
+check.
+
+Public, because it is machinery and names nothing private: `run.sh`, `files/check.py`, `files/mutate.py`, the fixtures,
+`files/arms.tsv`, `files/claim-fields.txt`, `files/dependencies.txt`, `files/receipt.txt`, `files/SECRET-SCAN.txt`,
+`MANIFEST.tsv`. The card name comes from the packet directory, so `run.sh` names its own card without a description file.
+
+Private, because it describes a private repository: the SPEC, the README, the pins, the base fingerprint, and the capture's
+site field. Those travel through the private channel with the card.
+
+**Why the abstraction failed.** Three rounds of rewriting one card's SPEC still named the private repository and branch, quoted
+a private source comment, identified a predecessor module change and described how the private ledger handles stages. That is
+not carelessness: a description written by the person who knows the code will describe the code. Wording cannot fix that, so the
+format does.
+
+**What this costs.** The public record becomes thinner. A reader of the bridge sees that a card went to a lab and what state it
+is in, and does not see what it asked for. That is the correct trade: the record is ours, the repository is the owner's.
+
+**Where the private material lives.** With the desk, and it travels with the bundle that declares it - never in the tree, and
+never to a lab except through the private channel. A gate that resolves a private-assignment declaration checks that the file
+exists in the desk's private directory and names the same card; a bundle that declares one carries the file.
