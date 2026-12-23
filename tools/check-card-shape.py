@@ -177,9 +177,13 @@ def check_packet(pdir):
             blob = blob.replace(d, "<self_sha256>")
         # A private-marked card's public half may state the question and the shape of a return, and may not
         # describe how the private artifact is built inside: its control flow, its branch distinctions or the
-        # marker names it prints. A list of three or more distinct ALL-CAPS tokens is that description in the
-        # cheapest form it takes - one token is a field name, three is the map (main, 2026-12-23).
-        caps = {c for c in re.findall(r"`([A-Z][A-Z0-9_]{7,})`", blob) if "_" in c}
+        # marker names it prints. The scan is over every file the card carries, not its SPEC alone - the 0853 card
+        # was trimmed in SPEC and still published the real names in its checker, its mutator, its arm list, its
+        # claim fields and three fixtures, and this gate read the SPEC and passed it (main, 2026-12-23, third
+        # return of the same card for the same class). Real markers in these workflows carry an underscore; a
+        # placeholder a card invents for its own wrapper does not, so the shape that fails is three or more
+        # distinct underscore-bearing ALL-CAPS tokens, in backticks or in quotes.
+        caps = {c for c in re.findall(r"[`\"']([A-Z][A-Z0-9_]{7,})[`\"']", blob) if "_" in c}
         if len(caps) >= 3:
             fail(name, "private-marked card publishes %d marker names (%s): the private workflow's internal structure stays private"
                  % (len(caps), ", ".join(sorted(caps)[:5])))

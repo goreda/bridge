@@ -1,0 +1,2 @@
+MARKERC placeholder early-exit marker C
+TOTALS executed=0 passed=0 failed=0
