@@ -1,0 +1,2 @@
+RECEIPT implement-a-device-failure-is-not-a-missing-flow wrapper_checks=6 fail=0 mode=synthetic
+this packet measures the SHAPE of a return; the product's behaviour is the return's claim
