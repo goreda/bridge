@@ -1,5 +1,18 @@
 # STATE
 
+state, 2026-12-23 04:35 +03 (append block. Every line below the next heading is history: the newest dated block under it is 2026-12-14 12:50, and nothing here is a measurement older than today's rounds.)
+
+NOW, measured on main 270c75d47 (croupier round):
+
+| card | lab | stage | evidence | next |
+| --- | --- | --- | --- | --- |
+| `implement-expire-is-idempotent` | 1ns | dispatched 2026-12-23 04:29:41, packet `packets/dia-20261223-0419/`, packet_commit `c1468d4fc`, MANIFEST `e77f0117` (13 rows), 14 ledger rows placed | the packet carries the card text only, no base file (rule 196); the acceptance is `interval_count_after_repeat` 9 to 9 in the rig's own Swift run, the patch does not touch the `ptsDeltas`/`ptsTimes` rows and shows the diff, and the `0320 -> 0419` composition is its own item | the rig run is ours; 1ns owes the patch plus its isolated Linux test |
+| `implement-join-path-carries-its-status` | in2 | cut 2026-12-23 04:32:11, packet `packets/dia-20261223-0425/`, packet_commit `7e75bdd87`, MANIFEST `1321cf61` (13 rows), 14 ledger rows placed | the acceptance is `sync.js:511` `changeCode()` carrying the status (0 when undefined), `:398` and `:288-295` unchanged, and the lab's own test showing the failed `changeCode` carries the status; no base file in the packet | distribution when the base file (`sync.js` at middots `9148d1f8`) goes over the private channel |
+
+Rules landed today and their measured state: 193 (a packet carries the base bytes), 195 (a verdict names a target the workflow executes and the run printed its own line for it), 196 (a packet carries the card's text, never the base file). `tools/check-packet-no-base-bytes.py` in its blocking mode reads the cut directories this tree adds or changes and reports 0 violations; `--all` names the 3,743 shipped source files the historical corpus still carries and does not block, and there is no exemption file. `tools/check-verdict-targets.py` is wired into `docs/bridge/precut.sh` and prints VERDICT_TARGETS_NO_INPUT while one of its three inputs is missing, which is green and is not the same as a pass.
+
+What this block is not: the older text under it is the 2026-12-11 line and the 2026-12-14 open card, both left as history rather than rewritten.
+
 labs: 1ns budget: reported to desk / in2 budget: reported to desk, 16 returns (last count taken 2026-12-11 13:30; intake dark since, so this number is unverified, not current), 2 lines integrated and 0 in product. Intake is down: nine returns (1ns-227 v2, 1ns-230 to 236, in2-185 to 187 r2) are not in `returns/` because the desk's only reader was the lab pages and they stopped rendering at 13:30, so no new return has been counted since; the fix is the repository path in `docs/bridge/RETURN-PATH.md` and it needs a write-access decision above the desk
 
 2026-12-11 00:05, from both labs' channels and the desk's own records.
