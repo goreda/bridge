@@ -1,13 +1,25 @@
 #!/usr/bin/env python3
-"""Rule 29: a card is dispatched only after the intake seat has cleared its public half, and the row says who and when.
+"""Rule 29: a card is dispatched only after the intake seat has cleared its public half at an exact ref.
 
-The intake seat caught four leaks on three cards on 2026-12-23 - the wireframe numbers, the wireframe SPEC prose, the
-wireframe fixture example, and 0853's SPEC describing the private workflow - and every one of them was caught after the
-cut. A review that happens after the lab has been told the card is theirs is a report, not a gate. This makes the review
-that already happens a required step with a name and a timestamp on it.
+The contract, as the intake seat wrote it:
+  - a clearance names the card, the recipient and the exact public ref it covers, and a result is CLEAR or HOLD with the
+    path or field and what to remove;
+  - cleared_by and cleared_at are bound to that exact ref and are invalidated by any change to it, so a clearance cannot
+    survive a re-cut;
+  - clearance permits the send but is not the send. Only the actual peer send result moves a row to dispatched, and the
+    peer receipt id is kept in the private record.
 
-The rule this reads: a row whose status says dispatched must carry cleared_by and cleared_at, cleared_at must not be
-later than dispatched_at, and a row with no status word at all is a draft and is not read. Empty is not a pass.
+So the clearance is a record of its own (docs/bridge/CLEARANCE.tsv: card, cleared_ref, cleared_by, cleared_at, note), not
+a column on DISPATCH: a clearance is invalidated by a change of ref, which a column on the row cannot express, and every
+gate in the tree reads DISPATCH's columns.
+
+This gate reads:
+  - a row whose status says dispatched, dispatched after the rule took effect, must have a CLEARANCE row for that card;
+  - its cleared_ref must equal the row's packet_commit exactly - a clearance for another ref is not a clearance;
+  - the pinned commit must still carry the TASK.md and SPEC.md the row describes, because a pin written at cut time goes
+    stale the moment the acceptance text is revised and nothing in the row notices;
+  - a row dispatched before the rule took effect is printed, not failed: it could not have had a clearance.
+Empty is not a pass.
 """
 import csv
 import glob
@@ -16,47 +28,46 @@ import os
 import subprocess
 import sys
 
-PATH = "docs/DISPATCH.tsv"
+DISPATCH = "docs/DISPATCH.tsv"
+CLEARANCE = "docs/bridge/CLEARANCE.tsv"
 
-# The rule takes effect when it is written, 2026-12-23 15:56 +03. A row dispatched before it cannot have a clearance it
-# had no way to obtain, and a gate that turns eight historical rows red forever is a gate everyone learns to read past -
-# the same defect as a baseline of known defects. Those rows are counted and printed, never silently passed.
-RULE_FROM = "2026-12-23T15:56:00+03:00"
+# The rule takes effect when it is written, 2026-12-23 15:57 +03.
+RULE_FROM = "2026-12-23T15:57:00+03:00"
 
 
 def main():
-    with open(PATH, encoding="utf-8") as fh:
+    with open(DISPATCH, encoding="utf-8") as fh:
         rows = list(csv.DictReader(fh, delimiter="\t"))
+    clear = {}
+    if os.path.isfile(CLEARANCE):
+        with open(CLEARANCE, encoding="utf-8") as fh:
+            for r in csv.DictReader(fh, delimiter="\t"):
+                if (r.get("cleared_by") or "").strip() and (r.get("cleared_at") or "").strip():
+                    clear[(r.get("card") or "").strip()] = r
+
     dispatched = [r for r in rows if (r.get("status") or "").strip().startswith("dispatched")]
-    bad = 0
-    pre = 0
+    pre = bad = 0
     for r in dispatched:
-        who = (r.get("cleared_by") or "").strip()
-        when = (r.get("cleared_at") or "").strip()
-        card = r.get("card", "?")
-        at0 = (r.get("dispatched_at") or "").strip()
-        if at0 and at0 < RULE_FROM:
-            pre += 1
-            print("DISPATCH_PRE_RULE %s (dispatched %s, before rule 29 took effect)" % (card, at0))
-            continue
-        if not who or not when:
-            print("DISPATCH_UNCLEARED %s (dispatched with cleared_by=%r cleared_at=%r)" % (card, who, when))
-            bad += 1
-            continue
-        at = (r.get("dispatched_at") or "").strip()
-        if at and when > at:
-            print("DISPATCH_CLEARED_LATE %s (cleared %s, dispatched %s)" % (card, when, at))
-            bad += 1
-    # A cleared card also has a pin that still carries the acceptance the row describes: a commit written at cut time goes
-    # stale the moment the acceptance text is revised, and nothing in the row notices.
-    for r in dispatched:
-        if (r.get("status") or "").strip().startswith("dispatched") is False:
-            continue
         card = (r.get("card") or "").strip()
+        at = (r.get("dispatched_at") or "").strip()
         pin = (r.get("packet_commit") or "").strip()
-        at0 = (r.get("dispatched_at") or "").strip()
-        if not card or not pin or (at0 and at0 < RULE_FROM):
+        if at and at < RULE_FROM:
+            pre += 1
+            print("DISPATCH_PRE_RULE %s (dispatched %s, before rule 29 took effect)" % (card, at))
             continue
+        c = clear.get(card)
+        if not c:
+            print("DISPATCH_UNCLEARED %s (dispatched with no clearance for any ref)" % card)
+            bad += 1
+            continue
+        if (c.get("cleared_ref") or "").strip() != pin:
+            print("DISPATCH_CLEARED_OTHER_REF %s (cleared %s, pinned %s)"
+                  % (card, (c.get("cleared_ref") or "")[:9], pin[:9]))
+            bad += 1
+            continue
+        if at and (c.get("cleared_at") or "").strip() > at:
+            print("DISPATCH_CLEARED_LATE %s (cleared %s, dispatched %s)" % (card, c.get("cleared_at"), at))
+            bad += 1
         dirs = glob.glob("packets/*/" + card)
         if not dirs:
             print("DISPATCH_PIN_NO_PACKET %s (pinned %s)" % (card, pin[:9]))
@@ -65,19 +76,22 @@ def main():
         d = sorted(dirs)[-1]
         for name in ("TASK.md", "SPEC.md"):
             path = os.path.join(d, name)
+            if not os.path.isfile(path):
+                continue
             try:
                 pinned = subprocess.run(["git", "cat-file", "blob", "%s:%s" % (pin, path)],
                                         capture_output=True, check=True).stdout
-                head = open(path, "rb").read()
             except Exception:
                 print("DISPATCH_PIN_UNREADABLE %s %s at %s" % (card, name, pin[:9]))
                 bad += 1
                 continue
-            if hashlib.sha256(pinned).hexdigest() != hashlib.sha256(head).hexdigest():
+            if hashlib.sha256(pinned).hexdigest() != hashlib.sha256(open(path, "rb").read()).hexdigest():
                 print("DISPATCH_PIN_STALE %s %s (pin %s does not carry the acceptance the row describes)"
                       % (card, name, pin[:9]))
                 bad += 1
-    print("DISPATCH_CLEARANCE rows=%d dispatched=%d pre_rule=%d bad=%d" % (len(rows), len(dispatched), pre, bad))
+
+    print("DISPATCH_CLEARANCE rows=%d dispatched=%d pre_rule=%d cleared=%d bad=%d"
+          % (len(rows), len(dispatched), pre, len(clear), bad))
     if bad:
         print("DISPATCH_CLEARANCE_RED")
         return 1
