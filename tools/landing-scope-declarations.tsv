@@ -1,0 +1,10 @@
+# A declared scope for check-landing-target, verified against the diff rather than trusted.
+# Why this exists: 577505d5b restored docs/DISPATCH.tsv's bytes as a whole-file rewrite, so every line's last
+# touch is that commit and blame can no longer scope the file. The rows below are the rows that actually changed,
+# and each carries the sha256 of its own text so a later edit invalidates the declaration instead of silently
+# extending it. tools/check-landing-scope-declaration.py verifies every row here.
+card	path	line	sha256	declared_by	declared_at	note
+implement-a-gate-with-no-capture-is-not-clean	docs/DISPATCH.tsv	1002	4358223f8f9fb3fa680cfcc79614fd02cd587a52add05bac24d20e64ba365aa5	desk (croupier)	2026-12-23T16:09:00+03:00	the row the peer audit reverted from dispatched to cut, NOT dispatched
+implement-a-check-that-cannot-check-does-not-exit-clean	docs/DISPATCH.tsv	1010	f9b95053d59a3fc0644b2012fbed76e10be4ffbd863b23dfdfc6cd5a41188831	desk (croupier)	2026-12-23T16:09:00+03:00	the row the peer audit reverted from dispatched to cut, NOT dispatched
+implement-a-backend-refusal-keeps-its-code	docs/DISPATCH.tsv	1013	a2d7da5a6f8009a099eaf5a6e042508794fee6d5360b8d163c0d38adb6c0b6db	desk (croupier)	2026-12-23T16:09:00+03:00	the row the peer audit reverted from dispatched to cut, NOT dispatched
+implement-a-missing-transfer-is-not-an-out-of-route-value	docs/DISPATCH.tsv	1014	646532a686ebee47c9714a4420ced08ac88e5749c7c70a15911608fddc5b44ed	desk (croupier)	2026-12-23T16:09:00+03:00	the row the peer audit reverted from dispatched to cut, NOT dispatched
