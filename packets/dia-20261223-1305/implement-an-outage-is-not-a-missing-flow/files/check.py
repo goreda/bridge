@@ -1,57 +1,43 @@
 #!/usr/bin/env python3
-"""Measure a capture of the outage-answer card: one answer per cause, not one per route."""
+"""Measure the shape of a return for this card: two cases, each with its own answer, and the run that measured it."""
 import sys
 
-NAMES = ['outage-answer-differs-from-the-configuration', 'outage-names-the-authority',
-         'the-configuration-answer-is-unchanged', 'the-outage-carries-a-retry-flag',
-         'a-fault-is-not-a-configuration', 'the-three-routes-answer-alike']
+NAMES = ['the-two-cases-are-distinguished', 'the-expected-answer-is-carried',
+         'the-measured-answer-is-carried', 'the-run-is-named']
+
+CASES = ("alpha", "beta")
+VERDICTS = ("alpha-holds", "beta-holds")
 
 
 def fields(lines):
-    out = {}
+    out = []
     for line in lines:
         if not line.startswith("CLAIM "):
             continue
+        f = {}
         for tok in line.split()[1:]:
             if "=" in tok:
-                key, value = tok.split("=", 1)
-                out[key] = value
+                k, v = tok.split("=", 1)
+                f[k] = v
+        out.append(f)
     return out
-
-
-def routes(lines):
-    got = []
-    for line in lines:
-        if not line.startswith("ROUTE "):
-            continue
-        d = dict(t.split("=", 1) for t in line.split()[1:] if "=" in t)
-        got.append((d.get("name"), d.get("answer")))
-    return got
 
 
 def measure(path):
     lines = open(path, encoding="utf-8").read().splitlines()
-    f = fields(lines)
-    r = routes(lines)
+    claims = fields(lines) or [{}]
     ev = [l for l in lines if l.startswith("EVIDENCE ")]
-    declared = None
-    if len(ev) == 1 and ev[0].split()[-1].startswith("n="):
-        declared = ev[0].split()[-1][2:]
-    results = [t for l in lines if l.startswith("CHECK ") for t in l.split() if t.startswith("result=")]
+    declared = ev[0].split()[-1][2:] if len(ev) == 1 and ev[0].split()[-1].startswith("n=") else None
     out = {}
-    out[NAMES[0]] = (bool(f.get("outage-error")) and bool(f.get("config-error")) and f.get("outage-error") != f.get("config-error"),
-                     f"outage-error={f.get('outage-error')} config-error={f.get('config-error')}")
-    out[NAMES[1]] = (f.get("outage-cause") == "authority", f"outage-cause={f.get('outage-cause')}")
-    out[NAMES[2]] = (f.get("config-status") == "503" and f.get("config-error") == "email-flow-unavailable" and f.get("config-retry") == "absent",
-                     f"config-status={f.get('config-status')} config-error={f.get('config-error')} config-retry={f.get('config-retry')}")
-    out[NAMES[3]] = (f.get("outage-status") == "503" and f.get("outage-retry") == "true",
-                     f"outage-status={f.get('outage-status')} outage-retry={f.get('outage-retry')}")
-    out[NAMES[4]] = (f.get("fault-status") == "500" and f.get("fault-error") != f.get("config-error"),
-                     f"fault-status={f.get('fault-status')} fault-error={f.get('fault-error')}")
-    names = sorted(n for n, _ in r)
-    answers = sorted({a for _, a in r})
-    out[NAMES[5]] = (names == ["consume", "login", "register"] and len(answers) == 1,
-                     f"routes={names} answers={answers} evidence_n={declared} results={len(results)}")
+    out[NAMES[0]] = (len(claims) >= 2 and {c.get("case") for c in claims} == set(CASES)
+                     and all(c.get("verdict") in VERDICTS and bool(c.get("basis")) for c in claims),
+                     "cases=" + ",".join(str(c.get("case")) for c in claims))
+    out[NAMES[1]] = (all(bool(c.get("expected")) for c in claims),
+                     "expected=" + ",".join(str(c.get("expected")) for c in claims))
+    out[NAMES[2]] = (all(bool(c.get("measured")) for c in claims),
+                     "measured=" + ",".join(str(c.get("measured")) for c in claims))
+    out[NAMES[3]] = (all(bool(c.get("run")) and c.get("run").replace("-", "").isalnum() for c in claims),
+                     "run=" + ",".join(str(c.get("run")) for c in claims) + f" evidence_n={declared}")
     fails = 0
     for name in NAMES:
         ok, why = out[name]

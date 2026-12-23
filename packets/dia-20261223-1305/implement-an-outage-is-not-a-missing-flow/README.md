@@ -1,5 +1,8 @@
 # implement-an-outage-is-not-a-missing-flow
 
-A card for in2: `service/src/magic-link-routes.mjs` answers `email flow unavailable` twice - once when the deployment is not configured (`:134`) and once from the catch that ends every route (`:216`), byte-identical. A registry outage, and any fault thrown inside a route, therefore reach the caller as a deployment that has no email flow. Base middots 6db9794; the base file is not in this packet (rule 196).
+Superseded 2026-12-23 16:44 by `packets/dia-20261223-1644/implement-an-outage-is-not-a-missing-flow`; kept as the record of what was cut at 13:05, not dispatchable.
+
+The public half is a route: what a return delivers, the capture shape, the acceptance command and the refusals. The question and
+the inputs travel in the private assignment. Nothing here names the product's behaviour, a source path, a line or a digest.
 
 Run `bash run.sh` for the synthetic capture, or `bash run.sh <capture>` for a capture the lab supplies.

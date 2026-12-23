@@ -1,19 +1,6 @@
-# Rule 177: the fields this card's claim names, and the literal strings files/check.py reads for each.
-EVIDENCE
-n
-CLAIM
-outage-status
-outage-error
-outage-cause
-outage-retry
-config-status
-config-error
-config-retry
-fault-status
-fault-error
-ROUTE
-answer
-CHECK
-name
-result
-PASS
+verdict
+expected
+measured
+run
+case
+basis

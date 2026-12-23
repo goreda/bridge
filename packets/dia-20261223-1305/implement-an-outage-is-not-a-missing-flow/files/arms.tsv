@@ -1,7 +1,4 @@
-arm	breaks
-arm1	outage-answer-differs-from-the-configuration
-arm2	outage-names-the-authority
-arm3	the-configuration-answer-is-unchanged
-arm4	the-outage-carries-a-retry-flag
-arm5	a-fault-is-not-a-configuration
-arm6	the-three-routes-answer-alike
+arm1	the-two-cases-are-distinguished	CLAIM case=alpha -> case=beta
+arm2	the-expected-answer-is-carried	CLAIM expected=value-a -> the field is dropped
+arm3	the-measured-answer-is-carried	CLAIM measured=value-a -> the field is dropped
+arm4	the-run-is-named	CLAIM run=demo-000 -> run=
