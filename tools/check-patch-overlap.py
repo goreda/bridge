@@ -46,7 +46,8 @@ def main(argv):
     a = ap.parse_args(argv)
     base = pathlib.Path(a.base)
     if not base.is_file():
-        print('PATCH_OVERLAP_UNMEASURED %s no base file at %s' % (' '.join(a.patches), a.base))
+        # The base lives in a private tree and PATCH_BASE_DIR is a path to it: name the file, never the path.
+        print('PATCH_OVERLAP_UNMEASURED %s no base file named %s' % (' '.join(a.patches), base.name))
         return 2
     base_lines = [l.rstrip() for l in base.read_text(encoding='utf-8', errors='replace').splitlines() if l.strip()]
     bset = set(base_lines)

@@ -93,6 +93,9 @@ def card_record_dir():
     return None
 
 
+SCOPE = {"commit": None, "state": "unknown"}
+
+
 def card_record_display(d):
     """The directory as a reader may see it: relative to this repo, or its own last name. Never an absolute path - this gate
     prints into a public CI log, and a machine path is a private identifier at every length."""
@@ -124,7 +127,8 @@ def card_record_check(card, repo):
                     rec_repo = line.split(":", 1)[1].strip()
                     break
             if repo and rec_repo and rec_repo.lower() != repo.lower():
-                return f"repo-mismatch: record says {rec_repo}, row says {repo}"
+                # The record's own repo came out of the private tree: the kind of fault is printed, its value is not.
+                return "repo-mismatch"
             return "ok"
     return "missing"
 BRIDGE_SYM = re.compile(r"`([A-Za-z_][A-Za-z0-9_.-]{3,60})`")
@@ -211,17 +215,25 @@ def scoped_lines(dispatch_path):
     stated = os.environ.get("LANDING_IN_SCOPE_LINES")
     if stated is not None:
         return {int(n) for n in stated.replace(",", " ").split() if n.strip().isdigit()}
+    SCOPE["state"] = "stated"
     fmt = os.environ.get(FORMAT_COMMIT_ENV)
     if not fmt:
         out = subprocess.run(["git", "log", "--format=%H", "-1", "--grep=rule 187 gets a private-landing shape"],
                              capture_output=True, text=True).stdout.strip().split("\n")[0]
         fmt = out
+    SCOPE["commit"] = fmt
     if not fmt:
+        # No commit in this clone introduced the format. That is not "no rows are in scope", it is "this clone cannot say".
+        SCOPE["state"] = "no-history"
+        return set()
+    if subprocess.run(["git", "cat-file", "-e", fmt + "^{commit}"], capture_output=True).returncode != 0:
+        SCOPE["state"] = "commit-not-in-clone"
         return set()
     try:
         blame = subprocess.run(["git", "blame", "--line-porcelain", str(dispatch_path)],
                                capture_output=True, text=True, check=True).stdout
     except (subprocess.CalledProcessError, OSError):
+        SCOPE["state"] = "no-blame"
         return set()
     found = set()
     line_no = 0
@@ -236,6 +248,7 @@ def scoped_lines(dispatch_path):
                                            capture_output=True).returncode == 0
         if cache[commit]:
             found.add(line_no)
+    SCOPE["state"] = "ok"
     return found
 
 
@@ -302,6 +315,12 @@ def main():
     shape2_unchecked = []
     shape2_missing = []
     in_scope = scoped_lines(a.dispatch)
+    # A scope nobody can resolve is not an empty scope. Printing the commit and the row count is what makes that visible; a green
+    # with a zero in it is an empty result standing in for a pass, which is the fault this whole night has been about.
+    print(f"landing_target_scope_commit={(SCOPE['commit'] or 'UNRESOLVED')[:12]} state={SCOPE['state']} rows_in_scope={len(in_scope)}")
+    if SCOPE["state"] in ("no-history", "commit-not-in-clone", "no-blame"):
+        print("LANDING_TARGET_NO_HISTORY this clone cannot say which rows were written under the format, so this run does not pass")
+        return 1
     for line_no, line in enumerate(lines[1:], start=2):
         row = line.split("\t")
         card = row[idx["card"]].strip()
@@ -358,7 +377,8 @@ def main():
     # A shape-2 row whose record this run cannot see is printed, not passed: a field that cannot be right on some path says it
     # could not be determined rather than a plausible word.
     where = card_record_dir()
-    print(f"landing_target_desk_card_records={card_record_display(where) if where else 'NOT_VISIBLE'}"
+    # A state, not a path: the directory can be inside the private tree, and a diagnostic is not the place for it.
+    print(f"landing_target_desk_card_records={'visible' if where else 'NOT_VISIBLE'}"
           + f" unchecked={len(shape2_unchecked)}" + (f" {' '.join(shape2_unchecked)}" if shape2_unchecked else ""))
     if bad:
         print("LANDING_TARGET_RED")

@@ -128,7 +128,10 @@ def main():
         for n, kind, text in scan(f):
             bad += 1
             if not a.quiet:
-                print('%s:%d: %s: %s' % (f, n, kind, text))
+                # The finding is located, not quoted. A gate whose job is to find a private value in card text must not put
+                # that value in a diagnostic: a diagnostic is a log, a log is a file, and this gate runs where the tree and the
+                # log may not have the same audience. File and line open the finding; the value stays where it was found.
+                print('%s:%d: %s: <redacted %d chars>' % (f, n, kind, len(text)))
     print('CARD_PRIVACY files=%d findings=%d' % (len(files), bad))
     return 1 if bad else 0
 
