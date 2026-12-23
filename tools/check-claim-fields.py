@@ -36,6 +36,14 @@ def check(packet):
 
 
 def main(argv):
+    # An argument this gate does not understand is refused, never interpreted (rule 17, main 2026-12-23 13:09):
+    # this gate has no flags, so a -- argument is a caller's mistake and reading it as a path either fails with
+    # a confusing message or, worse, scans a directory that does not exist and reports clean.
+    _bad = [a for a in argv if a.startswith("--")]
+    if _bad:
+        print("BAD_ARG %s: this gate takes no flags and does not understand %s, so it did not run"
+              % (__file__.rsplit("/", 1)[-1], ", ".join(_bad)))
+        sys.exit(2)
     if len(argv) < 2:
         print('usage: check-claim-fields.py <packet dir> [...]', file=sys.stderr)
         return 2

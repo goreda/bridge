@@ -46,6 +46,12 @@ def check(packet: pathlib.Path) -> int:
     return 0
 
 rc = 0
+# An argument this gate does not understand is refused, never interpreted (rule 17, main 2026-12-23 13:09).
+_bad = [a for a in sys.argv[1:] if a.startswith("--")]
+if _bad:
+    print("BAD_ARG %s: this gate takes no flags and does not understand %s, so it did not run"
+          % (__file__.rsplit("/", 1)[-1], ", ".join(_bad)))
+    sys.exit(2)
 for arg in sys.argv[1:]:
     rc |= check(pathlib.Path(arg))
 sys.exit(rc)
