@@ -1,0 +1,2 @@
+source	shipped_file	lines	bytes	sha256	what
+gorav 97dd3dfdb4	-	117	5366	8537f0f8e7bc77aa3b6c6b1400f2ed503fb59ca61cca9a63808a90c02e006245	the base this card is read against: Sources/GorAVNativeProbeKit/PacketFeedMachine.swift at gorav 97dd3dfdb4 (post-0557), read from the module archive taken at that commit; the refusals are at :53, :54, :56, :58 and :59-61, the unused FeedError at :11; the bytes travel over the private channel (rule 196)
