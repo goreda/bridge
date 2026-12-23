@@ -1,0 +1,9 @@
+EVIDENCE n=6
+CLAIM verdict=expected-value-wrong expected=1.5 tolerance=1e-6 measured=2.25 run=demo-000 case=fails-today basis=the-arithmetic-in-the-private-assignment
+CLAIM verdict=measured-path-wrong expected=1.5 tolerance=1e-6 measured=2.25 run=demo-001 case=fails-today basis=the-arithmetic-in-the-private-assignment
+CHECK name=verdict-names-one-side result=PASS
+CHECK name=the-expected-value-is-carried result=PASS
+CHECK name=the-tolerance-is-carried result=PASS
+CHECK name=the-measured-value-is-carried result=PASS
+CHECK name=the-run-is-named result=PASS
+CHECK name=a-case-that-fails-today-is-named result=PASS
