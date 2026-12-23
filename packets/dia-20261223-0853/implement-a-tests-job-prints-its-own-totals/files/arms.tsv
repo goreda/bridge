@@ -1,7 +1,8 @@
 arm	breaks	mutation
-arm1	a-totals-line-is-printed	no-line
-arm2	three-counters-are-named-once-each	bare-numbers
-arm3	three-counters-are-named-once-each	named-twice
-arm4	totals-agree-or-the-run-says-it-stood-down	disagree
-arm5	totals-agree-or-the-run-says-it-stood-down	standdown-without-marker
-arm6	totals-agree-or-the-run-says-it-stood-down	standdown-with-counts
+arm1	exactly-one-totals-line	no-line
+arm2	exactly-one-totals-line	two-totals
+arm3	three-counters-are-named-once-each	bare-numbers
+arm4	three-counters-are-named-once-each	named-twice
+arm5	totals-agree-or-read-zero-with-a-path-marker	disagree
+arm6	totals-agree-or-read-zero-with-a-path-marker	standdown-without-marker
+arm7	totals-agree-or-read-zero-with-a-path-marker	standdown-with-counts

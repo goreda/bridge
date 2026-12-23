@@ -1,2 +1,3 @@
-STANDDOWN reason=no provider configured for this run
+STAND_DOWN busy=true
+The suite did not start because another run held the machine.
 TOTALS executed=0 passed=0 failed=0

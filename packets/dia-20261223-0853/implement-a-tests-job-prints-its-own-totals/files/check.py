@@ -1,28 +1,28 @@
 #!/usr/bin/env python3
 """Measure one run's log for the totals line this card asks for.
 
-Three questions, each answered on its own so an arm turns one check red alone. The third one has two shapes, because a run that
-stands down executes nothing and therefore has no per-suite lines to agree with: either the numbers agree with the per-suite
-lines in the same log, or the run says in its own words that it stood down and executed nothing. Silence satisfies neither.
+Three questions, each answered on its own so an arm turns one check red alone. The third has two shapes: when per-suite lines
+exist the counters must agree with them; when none exist the counters must read zero and the log must carry the path's own
+marker, so a run that silently did nothing cannot pass as a path that legitimately ran nothing.
 """
 import re
 import sys
 
 NAMES = ("executed", "passed", "failed")
-STANDDOWN = re.compile(r"^STANDDOWN\b")
+PATH_MARKERS = (re.compile(r"^STAND_DOWN\b"), re.compile(r"^PROVIDER_MISSING\b"), re.compile(r"^BUILD_FAIL\b"))
 
 
 def measure(path):
     lines = open(path, encoding="utf-8").read().splitlines()
     totals = [l for l in lines if l.startswith("TOTALS ")]
     suites = [l for l in lines if l.startswith("SUITE ")]
-    standdown = [l for l in lines if STANDDOWN.search(l)]
+    markers = [l for l in lines if any(m.search(l) for m in PATH_MARKERS)]
     out = {}
 
-    out["a-totals-line-is-printed"] = (len(totals) == 1, "TOTALS lines=%d" % len(totals))
+    out["exactly-one-totals-line"] = (len(totals) == 1, "TOTALS lines=%d" % len(totals))
     if len(totals) != 1:
         out["three-counters-are-named-once-each"] = (True, "no totals line to read")
-        out["totals-agree-or-the-run-says-it-stood-down"] = (True, "no totals line to read")
+        out["totals-agree-or-read-zero-with-a-path-marker"] = (True, "no totals line to read")
         return out
 
     body = totals[0]
@@ -31,7 +31,7 @@ def measure(path):
     once = all(len(re.findall(r"\b%s=" % n, body)) == 1 for n in NAMES)
     out["three-counters-are-named-once-each"] = (len(named) == 3 and once, "named=%d once=%s" % (len(named), once))
     if not (len(named) == 3 and once):
-        out["totals-agree-or-the-run-says-it-stood-down"] = (True, "no named counters to compare")
+        out["totals-agree-or-read-zero-with-a-path-marker"] = (True, "no named counters to compare")
         return out
 
     if suites:
@@ -40,25 +40,25 @@ def measure(path):
         ok = (int(pairs["executed"]) == s_total
               and int(pairs["failed"]) == s_failed
               and int(pairs["passed"]) + int(pairs["failed"]) == int(pairs["executed"]))
-        out["totals-agree-or-the-run-says-it-stood-down"] = (
+        out["totals-agree-or-read-zero-with-a-path-marker"] = (
             ok, "executed=%s suites=%d failed=%s suite_failed=%d" % (pairs["executed"], s_total, pairs["failed"], s_failed))
         return out
 
-    # no per-suite lines: this is only a pass when the run stood down and says so, and executed nothing
-    if not standdown:
-        out["totals-agree-or-the-run-says-it-stood-down"] = (
-            False, "no per-suite lines and no stand-down marker: a run that did nothing cannot pass as a stand-down")
+    if not markers:
+        out["totals-agree-or-read-zero-with-a-path-marker"] = (
+            False, "no per-suite lines and no path marker: a run that did nothing cannot pass as a path that ran nothing")
         return out
-    if int(pairs["executed"]) != 0:
-        out["totals-agree-or-the-run-says-it-stood-down"] = (
-            False, "no per-suite lines but executed=%s: a stand-down executes nothing" % pairs["executed"])
+    if any(int(pairs[n]) != 0 for n in NAMES):
+        out["totals-agree-or-read-zero-with-a-path-marker"] = (
+            False, "no per-suite lines but executed=%s passed=%s failed=%s: a path that ran nothing counts zero"
+            % (pairs["executed"], pairs["passed"], pairs["failed"]))
         return out
-    out["totals-agree-or-the-run-says-it-stood-down"] = (True, "stood down, executed=0, marker present")
+    out["totals-agree-or-read-zero-with-a-path-marker"] = (True, "path marker present, counters zero")
     return out
 
 
 def main(argv):
-    path = argv[0] if argv else "files/fixtures/log-shape.txt"
+    path = argv[0] if argv else "files/fixtures/log-tests.txt"
     result = measure(path)
     bad = 0
     for name, (ok, why) in result.items():

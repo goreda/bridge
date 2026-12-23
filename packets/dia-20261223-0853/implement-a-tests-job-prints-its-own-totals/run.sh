@@ -1,5 +1,5 @@
 #!/bin/bash
-# the acceptance measures the shape log green and each arm red on its own check alone
+# the acceptance measures each of the four path fixtures green, then each arm red on its own check alone
 set -uo pipefail
 cd "$(dirname "$0")" || exit 1
 CARD=$(basename "$(pwd)")
@@ -8,14 +8,12 @@ chk() { checks=$((checks+1)); if [ "${2:-1}" = "0" ]; then echo "PASS $1 $3"; el
 work=$(mktemp -d "${TMPDIR:-/tmp}/card.XXXXXX") || exit 1
 trap 'rm -rf "$work"' EXIT
 
-out=$(python3 files/check.py files/fixtures/log-shape.txt); orc=$?
-printf '%s\n' "$out"
-if [ "$orc" -eq 0 ]; then c=0; else c=1; fi
-chk shape-log-passes $c "the shape log passes every check"
-out2=$(python3 files/check.py files/fixtures/log-standdown.txt); orc2=$?
-printf '%s\n' "$out2"
-if [ "$orc2" -eq 0 ]; then c2=0; else c2=1; fi
-chk standdown-log-passes $c2 "the stand-down log passes: executed=0 with its marker, nothing to agree with"
+for f in log-tests log-standdown log-provider log-buildfail; do
+  out=$(python3 files/check.py "files/fixtures/$f.txt"); rc=$?
+  printf '%s\n' "$out" | sed "s/^/[$f] /"
+  if [ "$rc" -eq 0 ]; then c=0; else c=1; fi
+  chk "path-$f-passes" $c "$f passes: its own path marker or suites, and one totals line"
+done
 
 while IFS=$'\t' read -r arm breaks mutation; do
   [ "$arm" = "arm" ] && continue
