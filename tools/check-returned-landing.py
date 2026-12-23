@@ -1,0 +1,92 @@
+#!/usr/bin/env python3
+"""Rule 186: a row that says `returned` names where the change landed.
+
+A return is not a landing. A row whose status cell begins with `returned`
+must fill landing_commit, integrator and target_tree, all three; a row that
+cannot fill them is `returned-unlanded <reason>` and carries no landing
+commit at all. `landed` carries the same three fields. An empty status cell
+is not free either: it is counted, and the count may not grow past the
+baseline the desk recorded when it started counting.
+
+Exit 0 green, 1 red. Violations are printed by card name, one per line.
+"""
+import argparse
+import pathlib
+import sys
+
+STATUS, CARD = "status", "card"
+THREE = ("landing_commit", "integrator", "target_tree")
+# Rule 186 as amended 2026-12-23 03:13: a row that did not land says why in one of four words.
+# "no-landing-record" is a measurement gap, not a reason, and the gate refuses it.
+REASONS = ("awaiting-tree", "awaiting-owner", "awaiting-lab", "rejected")
+
+
+def read_rows(path):
+    text = pathlib.Path(path).read_text(encoding="utf-8")
+    lines = [l for l in text.split("\n") if l.strip()]
+    head = lines[0].split("\t")
+    idx = {name: n for n, name in enumerate(head)}
+    missing = [c for c in (CARD, STATUS, *THREE) if c not in idx]
+    if missing:
+        raise SystemExit(f"RETURNED_LANDING_RED header lacks {', '.join(missing)}")
+    return idx, [l.split("\t") for l in lines[1:]]
+
+
+def word(row, idx, n):
+    parts = row[idx[STATUS]].strip().split()
+    return parts[n] if len(parts) > n else ""
+
+
+def check(path, baseline):
+    idx, rows = read_rows(path)
+    bad, empty, unlanded = [], [], 0
+    for row in rows:
+        card = row[idx[CARD]].strip()
+        first = word(row, idx, 0)
+        filled = [f for f in THREE if row[idx[f]].strip()]
+        if not row[idx[STATUS]].strip():
+            empty.append(card)
+        elif first == "returned":
+            if len(filled) != 3:
+                bad.append(f"{card}: returned but {', '.join(f for f in THREE if f not in filled)} empty")
+        elif first == "landed":
+            if len(filled) != 3:
+                bad.append(f"{card}: landed but {', '.join(f for f in THREE if f not in filled)} empty")
+        elif first == "returned-unlanded":
+            unlanded += 1
+            reason = word(row, idx, 1)
+            if not reason:
+                bad.append(f"{card}: returned-unlanded with no reason word")
+            elif reason not in REASONS:
+                bad.append(f"{card}: returned-unlanded reason '{reason}' is not one of {', '.join(REASONS)}")
+            if row[idx["landing_commit"]].strip():
+                bad.append(f"{card}: returned-unlanded carries landing_commit {row[idx['landing_commit']].strip()[:12]}")
+    for card in empty:
+        print(f"EMPTY_STATUS {card}")
+    for line in bad:
+        print(f"VIOLATION {line}")
+    btext = pathlib.Path(baseline).read_text(encoding="utf-8").strip().split() if baseline and pathlib.Path(baseline).exists() else []
+    if btext:
+        allowed = int(btext[0])
+        if len(empty) > allowed:
+            bad.append(f"empty status grew: {len(empty)} > baseline {allowed}")
+    print(f"returned_landing rows={len(rows)} returned_unlanded={unlanded} empty_status={len(empty)} violations={len(bad)}")
+    allowed = int(btext[0]) if btext else 0
+    grew = len(empty) > allowed
+    if bad or grew:
+        print("RETURNED_LANDING_RED")
+        return 1
+    print("RETURNED_LANDING_OK")
+    return 0
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dispatch", default="docs/DISPATCH.tsv")
+    ap.add_argument("--baseline", default="tools/empty-status-baseline.txt")
+    a = ap.parse_args()
+    return check(a.dispatch, a.baseline)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

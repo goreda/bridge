@@ -2544,3 +2544,18 @@ The rule, so that a reset can never be the reason a row is missing:
   The bytes travel privately, like product source under rule 183, and for the same reason.
 - This holds for anything a lab sends us privately, not only for returns: a message, an archive, a log. The card cites it;
   the packet does not carry it.
+
+## 186. A row that says `returned` names where the change landed, or it says it did not land (main, 2026-12-23 03:10)
+
+A return is not a landing, and the table could not tell the two apart: on b7365e2c the whole of `docs/DISPATCH.tsv` carried **zero** filled `landing_commit` cells across 1003 rows, while 145 rows whose status cell began `returned` had no landing commit, no integrator and no target tree. A card that came back and entered the product and a card that came back and entered nothing read the same word. That is the hole this rule closes.
+
+The three fields are one fact told three ways: where it landed (commit), who integrated it (integrator) and which tree it entered (target tree). So:
+
+1. A row whose status cell begins `returned` fills `landing_commit`, `integrator` and `target_tree`, all three. Two of three is not a landing; it is a hole with a commit in it.
+2. A row that cannot fill all three does not say `returned`. It says `returned-unlanded <reason>`, one word of reason after the verdict, and carries **no** landing commit. A row cannot be both unlanded and carrying the commit it did not reach.
+3. A row whose status cell begins `landed` fills the same three fields. `landed` is the stronger word and it is not cheaper.
+4. An empty status cell is not free. It is counted, printed by card name, and the count may not grow past `tools/empty-status-baseline.txt` (672 rows at b7365e2c, all 672 with a packet commit, 668 with a `packets/<dia>/<card>` directory in the tree and 4 without). Freezing a debt is not closing it: the baseline line says the debt is named and carried, not that it is right.
+
+`tools/check-returned-landing.py` is the gate and `tools/test-check-returned-landing.py` is its negative test: seven fixtures, the four that must go red are a `returned` row with no commit, a `returned` row with nothing filled, a `returned-unlanded` with no reason word, a `returned-unlanded` carrying a commit, and an empty status. A gate whose negative test has not been run is a gate nobody has seen refuse anything.
+
+Rule 186, amended (main, 2026-12-23 03:13): a row that did not land names its reason in one of four words - `awaiting-tree` (the place in the tree is ready, the commit is not), `awaiting-owner`, `awaiting-lab`, `rejected`. `no-landing-record` is banned as a reason: it says a measurement is missing, not why the row is where it is. The gate refuses any other word. Rows the desk closed itself (`desk-closed`), read-only rows (`review-only`) and a second row for the same card (`duplicate`) carry no product change, so there is nothing that can land: they are `dropped`, not held.

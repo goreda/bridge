@@ -93,6 +93,9 @@ echo "== a receipt names the image it measured (acceptance side, 2026-12-21 14:2
 # measured, or that carries a digest this packet's MANIFEST.tsv has never had.
 python3 tools/check-receipt-manifests.py --changed || fail=1
 python3 tools/check-spec-absolutes.py --changed || fail=1
+echo "== a returned row names where it landed (rule 186, 2026-12-23 03:10)"
+python3 tools/check-returned-landing.py || fail=1
+python3 tools/test-check-returned-landing.py >/dev/null || fail=1
 echo "== recorded / taken (rule 72)"
 # This one is a GATE, not a report: if the counter itself cannot run, the cut does not happen. It used to
 # end in `|| true`, which made the fourth gate a comment - the same mistake rule 75 names, one line down.
