@@ -140,6 +140,14 @@ echo "== a return names its tree and its integrator, and words alone are not a r
 # that list may only shrink - a row that has been routed or has left the ledger makes this red until its entry goes.
 python3 tools/check-return-route.py || fail=1
 python3 tools/test-check-return-route.py >/dev/null || fail=1
+echo "== every row's named commit carries its bytes, and every DISPATCH verdict names where it came from"
+# 2026-12-23: commit 59c608467 rewrote a DISPATCH row so it would start with its state, and the verdict_source cell
+# became a sentence ("see the returns ledger row for this card in the private record") instead of the sanctioned
+# shape, either <file>:<line> or `private ledger <id>#<line>` coupled to a return-evidence= cell. This gate caught it
+# and precut did not run this gate, so precut said GREEN over a row it had just written wrong. A check that only one
+# seat runs is not a gate in front of the desk (main, 2026-12-23 12:51).
+# Cost, measured at 4282a902b: about 9-12 s, almost all of it reading the three repositories' blobs.
+python3 tools/verify-croupier.py --gor-repo "${GOR_REPO:-/home/sandbox/work/gorav}" --instinct-repo "${INSTINCT_REPO:-/home/sandbox/work/instinct}" || fail=1
 echo "== recorded / taken (rule 72)"
 # This one is a GATE, not a report: if the counter itself cannot run, the cut does not happen. It used to
 # end in `|| true`, which made the fourth gate a comment - the same mistake rule 75 names, one line down.
