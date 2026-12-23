@@ -42,10 +42,11 @@ def measure(path):
             inputs_finite = math.isfinite(cur) and math.isfinite(dlt)
         except Exception:
             inputs_finite = False
+        named = has("name", "computed-target-nonfinite", c)
         target_inf = has("target", "inf", c) or has("target", "-inf", c)
         reason = (re.search(r"(?<!\S)reason=(\d+)", c) or [None, None])[1]
-        case_ok = inputs_finite and target_inf and reason == "2"
-        why = f"inputs_finite={inputs_finite} target_inf={target_inf} reason={reason}"
+        case_ok = named and inputs_finite and target_inf and reason == "2"
+        why = f"named={named} inputs_finite={inputs_finite} target_inf={target_inf} reason={reason}"
     out[NAMES[1]] = (case_ok, why)
     out[NAMES[2]] = (has("public-surface", "unchanged") and has("typed-path", "internal"),
                      "claim says the public surface is unchanged and the typed result is internal")

@@ -36,7 +36,8 @@ back as the accepted scale?
 
 The four refusal reasons below are acceptance, in this order:
 
-1. the four refusals come back distinguishable through the internal typed result, and each names itself: (a) non-finite
+1. the four refusals come back distinguishable through the internal typed result, each names itself, and the accepted
+   path stays unchanged: (a) non-finite
    input, rejected before anything else is evaluated, as the base does; (b) a computed target that is not finite,
    rejected after the addition and before any bound check - two finite inputs can produce a non-finite target, and today
    that collapses into a bound failure, so it gets its own reason; (c) a target below `minScale`; (d) a target above
