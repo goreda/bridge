@@ -1031,4 +1031,5 @@ report-whether-the-wireframe-expected-value-or-the-measurement-is-wrong	1ns		bbb
 
 implement-an-outage-is-not-a-missing-flow	in2		075d3804ad52c6fe1436dd4ee5041c0f823ba03b		cut 2026-12-23 16:44, NOT dispatched - re-cut down for in2: the public half states the question and the two cases and names no path, line or value; the two file contents travel in the private assignment with their base. Waits on the intake seat's clearance (rule 29).			in2	middots			yes			
 
-implement-fetch-calls-carry-their-deadline	in2		8dcc97633adc4231fb7dff4e91391d81b2ffb87a		cut 2026-12-23 16:44, NOT dispatched - re-cut down for in2: the public half states the question and the two cases and names no path, line or value; the two file contents travel in the private assignment with their base. Waits on the intake seat's clearance (rule 29).			in2	middots			yes			
+implement-fetch-calls-carry-their-deadline	in2		a485a0e172d908bd3f175e88e8c7661a625b5127		cut 2026-12-23 16:44, NOT dispatched - re-cut down for in2: the public half states the question and the two cases and names no path, line or value; the two file contents travel in the private assignment with their base. Waits on the intake seat's clearance (rule 29).			in2	middots			yes			
+
