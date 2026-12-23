@@ -34,6 +34,12 @@ GitHub's web editor keeps the commit subject and description in a dialog that op
 - `5087cf1c`, gorav main: the T9 merge, which arrived as the default pull request title with no body.
 - `1b179fb`, gorav main: the grep-under-`-e` class fix, which arrived as "Improve error handling in test logging".
 
-The diff always lands and the message does not. That asymmetry is the cost: the tree is recoverable, the reason is not, and a later reader cannot tell the author's message from GitHub's.
+Three things are worth saying plainly.
 
-The check is two seconds and it is not optional. Open the dialog, let the suggestion settle, type the subject and the description, read both fields back off the page, then press the button. Read the commit's own page after, and if the message did not take, write the reason into the file itself so it survives the message. The first commit made after this check went in with its message: `ad52ae6d`, gorav main.
+The check exists because the failure is silent, not because the message was wrong. The page reports the commit as successful, and nothing on it says the subject and the description were never set. Someone watching for an error would see none.
+
+The cost is a diff without its reason. The tree is recoverable from the diff itself; the reason is not, and a later reader cannot tell the author's message from GitHub's, or reconstruct why the change was made.
+
+`ad52ae6d`, gorav main, is the proof that the check works. It is not proof that the flow was fixed. The flow is the same flow; only the first of those two claims is measured.
+
+The check is two seconds and it is not optional. Open the dialog, let the suggestion settle, type the subject and the description, read both fields back off the page, then press the button. Read the commit's own page after, and if the message did not take, write the reason into the file itself so it survives the message.
