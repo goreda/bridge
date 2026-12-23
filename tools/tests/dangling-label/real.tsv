@@ -1,0 +1,2 @@
+card	lab	dispatched_at	packet_commit	superseded_packet_commit	status	verdict_source	return_kind	integrator	target_tree	landing_commit	verified_at	arms_present	pin_update
+c-one	1ns	2026-12-23			returned; landing target: private, held by the desk in `desk:card/c-one`; reason: private				gorav				

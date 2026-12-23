@@ -118,6 +118,8 @@ python3 tools/test-check-receipt-manifests-rule188.py >/dev/null || fail=1
 python3 tools/test-check-returned-landing.py >/dev/null || fail=1
 echo "== a card packet carries a landing target (rule 187, 2026-12-23 03:15)"
 python3 tools/check-landing-target.py || fail=1
+python3 tools/check-dangling-landing-label.py || fail=1
+bash tools/tests/dangling-label/run.sh >/dev/null || fail=1
 python3 tools/check-packet-no-base-bytes.py || fail=1
 python3 tools/test-check-packet-no-base-bytes.py >/dev/null || fail=1
 python3 tools/check-packet-no-base-bytes.py --all | tail -1

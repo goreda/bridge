@@ -361,8 +361,10 @@ def main():
         print(f"NO_LANDING_TARGET {card}")
     for card, why in shape2_missing:
         print(f"DESK_CARD_RECORD_UNRESOLVED {card} ({why})")
-    print(f"landing_target live_rows={with_t + no_t} with_target={with_t} without={no_t} "
-          f"baselined={no_t - len(named_without)} violations={len(bad)}")
+    # The verdict and the debt print on one line: a reader who sees violations=0 alone learns something false when the
+    # scope is three rows, and a green that gets quieter by getting narrower is the class this file exists to expose.
+    print(f"landing_target live_rows={with_t + no_t} with_target={with_t} without_target={no_t} "
+          f"baselined={no_t - len(named_without)} in_scope={len(in_scope)} violations={len(bad)}")
     # Printed on every run, whether or not it changed, and not a baseline: the number of live rows with no landing target
     # is a debt with a size. A number that only appears when someone opens a file is the failure this line exists to avoid.
     print(f"landing_target_named_without_a_target={len(named_without)} (live rows with no landing target; rows written "
