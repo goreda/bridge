@@ -7,11 +7,15 @@ Base: middots 4bbfd36dd711
 
 Integrator: the middots seat. Target tree: goreda/middots main.
 
-**What is being changed.** The 0345 patch gave two of the app's three reads a scoped deadline: the calls at
-`app.js:1409` and `app.js:2491` now run inside `withScopedReadDeadline`. The admin probe's fetch at `app.js:1358` does
-not: it passes the signal its caller supplied and has no deadline of its own, so a stalled peer leaves the probe waiting
-as long as the caller never aborts. This card wraps that read the same way, and the caller's own abort still wins - the
-scoped deadline is an upper bound, not a replacement for the caller's signal.
+**What is being changed.** The admin probe's fetch at `app.js:1358` passes the signal its caller supplied and has no
+deadline of its own, so a stalled peer leaves the probe waiting as long as that caller does not abort. This card gives
+that read a scoped deadline of its own, and the caller's own abort still wins: the deadline is an upper bound, not a
+replacement for the caller's signal.
+
+The reads at `app.js:1409` and `:2491` are out of scope here, and this base is why: at 4bbfd36d none of the three reads
+is inside `withScopedReadDeadline`. Those two get their own deadline from the 0345 card, which has not landed and whose
+patch sits behind the retention decision. This card therefore makes no claim about them and its acceptance does not
+depend on 0345 landing first or after.
 
 ## The question this card answers
 
@@ -20,7 +24,8 @@ does the admin probe read at `app.js:1358` end on its own after a bounded wait t
 
 ## Acceptance, written one by one
 
-1. the fetch at `app.js:1358` runs inside `withScopedReadDeadline`, with the same bound the two reads beside it use;
+1. the fetch at `app.js:1358` acquires a scoped deadline of its own - it ends after a bounded wait on a stalled peer
+   even when its caller never aborts;
 2. the caller's abort still wins: when the caller aborts, the read ends then, not at the bound;
 3. a test that is red without the wrap and green with it, and the base file is not in the packet (rule 196).
 
@@ -31,8 +36,8 @@ one `CHECK name=<name> result=PASS` line per check.
 
 ## What this card does not test, and says so
 
-The other two reads, the mail and admin surfaces and the storage layer are not exercised: this card is about the one
-read the 0345 patch did not wrap.
+The other two reads (`:1409`, `:2491`), the mail and admin surfaces and the storage layer are not exercised: this card
+is about the one read, and the other two belong to the 0345 card.
 
 ## Secret scan
 
