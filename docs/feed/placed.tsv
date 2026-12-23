@@ -372,3 +372,4 @@ implement-a-gate-with-no-capture-is-not-clean	1ns	packets/dia-20261222-1830/impl
 review-the-receipt-line-resolves	1ns	packets/dia-20261223-0030/review-the-receipt-line-resolves	2026-12-23T00:30:00+0300	0061888dba61035b8af67b544e030e0981f13694e04b457e040d12059a00ec23		
 review-what-a-status-line-must-carry	1ns	packets/dia-20261223-0100/review-what-a-status-line-must-carry	2026-12-23T01:00:00+0300	76bca262e0f96199ff5b06c38d838ff983fd8834061e36b64f83e7ee2d6ccfd6		46c909d39d7542bd1d4e1b8403f37cf9157c6c6389a04825a162cfe530cb767c
 implement-expire-trims-the-cadence-samples	1ns	packets/dia-20261223-0320/implement-expire-trims-the-cadence-samples	2026-12-23T03:20:00+0300	70e54caafcb819d9093d1e2f43e71ba85366271816519548844a69377be3ff33		
+implement-fetch-calls-carry-their-deadline	in2	packets/dia-20261223-0345/implement-fetch-calls-carry-their-deadline	2026-12-23T03:45:00+0300	4f1554e278617dda2d11331343a1a6cc9ae30b1deeac0f9d1222a32dffb5102e		
