@@ -1,16 +1,18 @@
-# Returns whose attachments did not arrive
+# Returns whose attachment bytes do not reach this side
 
-2026-12-23, 0735 (`implement-a-feed-refusal-names-which-refusal`): the lab reports it sent three files at 07:41:53,
-07:42:13 and 07:42:50. On this side all three messages carry an empty `media_urls` and no attachment reached
-`/downloads`, so the desk has the lab's text and none of its bytes. The same happened to the 0419 return at 04:31:02
-and to the 0557 and 0602 returns at 06:42 and 06:43: every one of those messages is text-only here.
+2026-12-23, 0735 (`implement-a-feed-refusal-names-which-refusal`): the return was filed at 07:57, fifteen minutes
+after the first peer message that reported it, at 07:41:53. The messages this desk receives carry no attachment
+bytes - `media_urls` is empty on every one of them - so the bytes a return describes are never on this side.
 
-This is recorded, not blamed: either the sender wrote paths without attaching them, or the attachments did not transfer.
-The desk cannot tell which from this side, and it cannot verify a return it does not hold. The rule that follows: a return
-is not "received" for the desk until its bytes are on this side; until then the row says the return is reported and names
-the files as held elsewhere, which is what RETURNS-1NS.md does.
+That is a fact about our own routing, and it is recorded as one. It is not a statement about what a sender
+attached. This seat cannot see a sender's outbox, so it cannot tell a file that was never attached from one that
+did not transfer, and it does not try to tell them apart.
 
-For 0735 the bytes exist elsewhere: goreda/gorav main 98c1a014 under `evidence/witness/0735/`. That repository is private
-and this seat has no credentials for it (measured 2026-12-23 07:50: `git clone https://github.com/goreda/gorav` ->
-`could not read Username for 'https://github.com'`), so the desk runs the witness when the two files are forwarded to it,
-and names the ref and sha it ran against.
+What follows is a rule rather than a finding: a return is not "received" for this desk until the bytes it names
+are readable here. Until then the row says the return is reported, says the files are held elsewhere, and names
+who holds them - never where. For 0735 the desk measured the landed copy in the product tree instead, and said so
+in the row.
+
+No path, ref or file inside a private repository belongs in this document. When one was written here it was
+removed the same night, and the rule that follows is that a private location is named by its holder and never by
+its address.
