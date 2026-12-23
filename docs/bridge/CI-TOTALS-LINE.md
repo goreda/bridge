@@ -5,10 +5,7 @@ totals cannot be audited after the fact: the only way to read the result is to t
 count that is missing is the one that tells a reader whether the run executed what it discovered, and whether anything
 failed quietly inside a suite whose per-test lines never rendered.
 
-That is a defect in the tests job and not a caveat about this card. A suite that goes green without printing its own
-totals cannot be audited after the fact: the only way to read the result is to trust the gate that produced it. The
-count that is missing is the one that tells a reader whether the run executed what it discovered, and whether
-anything failed quietly inside a suite whose per-test lines never rendered.
+That is a defect in the tests job and not a caveat about one card.
 
 This is a card request, not a card. No packet was cut for it, it has no queue row and no DISPATCH row, and no lab
 will return a verdict on it. The cut belongs to the desk that cuts cards.
@@ -22,5 +19,5 @@ What the card should ask for, in the shape the bridge already uses for a card de
   log. A green run whose log carries no such line is not acceptance for this card, which is the whole point of it.
 
 Until the line exists, a green suite verdict is recorded with the gap inside it: verdict green, discovery count as
-printed, and the executed/passed/failed split written as not printed rather than inferred. `docs/DISPATCH.tsv` row
-`implement-a-feed-refusal-names-which-refusal` carries the first such `verified_at` cell.
+printed, and the executed/passed/failed split written as not printed rather than inferred. The public row for such a
+card carries card, lab, date and state only; the values behind it are held by the desk.
