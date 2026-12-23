@@ -1,0 +1,44 @@
+# Desk rules: revision log
+
+Moved out of the rules file on 2026-12-23, when `docs/bridge/DESK-RULES.md` became doctrine and the sections it carried moved to `docs/bridge/RULES-ARCHIVE.md`. History is not rules: this is the record of what was added when, kept so a reader can date a rule without reading the archive.
+
+The entries are reproduced as they stood at a39a1f66. The file began recording revisions at 4; the desk's earlier revision numbers were kept in its own notes.
+
+Revision 4, 2026-12-21 09:31: rules 165-167 added, the three witness rules the shelf-load card paid for. This file begins recording its
+revisions here; the desk's earlier revision numbers were kept in its own notes, not in this file. The desk's addition sheet numbered these
+158-160, which were already in force (158 release point, 159 cut handover, 160 implement- delivery), so they are placed as 165-167 after 164
+and nothing else was renumbered.
+
+Revision 5, 2026-12-21 10:35: rule 168 added, the pin-digest rule the 0833 packet's one-byte slice defect earns - a pin is
+computed on the file the lab will read and says which file that is. Placed from the desk's addition sheet, numbered 168
+after 167; nothing else was renumbered.
+
+Revision 6, 2026-12-21 11:10: rule 169 added, the attribution rule the two 1048 returns rows earned - a returns row
+names the seat that measured and carries its receipt or zip digest plus the tool version, never a bare "desk".
+
+Revision 7, 2026-12-21 12:15: rule 170 added, the payload rule the accepted 1157 lease card earned - main ran two
+mutants that moved a value instead of a word (`.negativeBytes(handle: handle, bytes: 0)`, `.duplicateHandle(handle: 0)`)
+and both passed the source checker 7/7, so the card's "every refusal carries the handle" claim was measured only by the
+lab's Swift harness. Placed from main's order, numbered 170 after 169; nothing else was renumbered.
+
+Revision 8, 2026-12-21 13:24: rules 171-172 added. 171 is the caller-scan rule a new public enum case earns - an
+exhaustive switch over that enum stops compiling and a default arm absorbs the new case without a word, so the
+acceptance turn carries the scan with switch and default counts, file:line for each, every other use of the type
+outside its own file, and the scan's named scope, and the card does not close while an exhaustive switch in the
+scanned tree is unupdated. 172 is the preparation rule a card earns when nothing calls the code it changes - it is
+accepted as preparation, never as a product change, and the desk picks the reachable card when it chooses between two.
+Placed from the desk's 13:24 sheet after 170, numbered 171 and 172; nothing else was renumbered and no rule number
+collided. The sheet's header called itself revision 7, which rule 170 has held since 12:15, so this entry is revision 8.
+
+Revision 9, 2026-12-21 13:52: rule 173 added, the reader rule the two rejected 1349 cards earned - a fixture that
+reads a private getter, a derived series or the pinned bytes' own self-consistency proves the patch matches the SPEC,
+not that the card's visible result is right. Placed from main's order, numbered 173 after 172; nothing else renumbered.
+It arrived in the re-cut patch as revision 8, which rules 171-172 already hold since 13:24, so it is placed here as revision 9 after them.
+
+Revision 10, 2026-12-21 14:01: rules 174-175 added. 174 says a card's claim is only as wide as what its fixture
+observes; 175 says a card cannot attribute feedback to a party that never saw the packet. Placed from the desk's 1363
+patch after 173; 174 is the next free number and nothing else was renumbered. That patch also deleted rule 173 and its
+revision line, which it had not meant to touch, so 173 is restored here unchanged from the 1353 patch and keeps its text.
+
+Revision 12, 2026-12-21 15:11: rules 179-180 added. 179 says a derived cell is only as right as its source, so the source row is fixed, not just the copy; 180 says a card's acceptance must not assert behaviour outside the scope the card states, and that session close, sign-out, access control and data loss are never "only a sentence". Rule 179 is placed here now rather than when it was written, so its absence between 178 and today is a placement lag, not a gap in the numbering.
+Revision 11, 2026-12-21 14:09: rules 176-177 arrived with the 1366 patch - a patch may not delete a line it does not own, and a card's claim fields are listed and proved read by a gate - and rule 178 is recorded here from main's order the same hour: a preparation card is placed and waits, it does not go to a lab.
