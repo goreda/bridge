@@ -7,12 +7,18 @@
 # and they are not this repository's to license. Why it is not fetched here with a hash check: the machine this script
 # was written on has no route to the network, so a pin written here would be a number nobody verified - the exact
 # artifact this rig refuses elsewhere. So the script takes the tree the caller has, verifies its identity by version
-# (libavutil major 60 = ffmpeg 7.1) instead of trusting a directory name, stages it with a manifest, and says what the
-# headers are and under what licence.
+# instead of trusting a directory name, stages it with a manifest, and says what the headers are and under what licence.
+#
+# The version is 59, not 60. ffmpeg 7.1's libavutil is major 59; major 60 is ffmpeg 8.0. Measured 2026-12-24 against
+# the release tarballs: ffmpeg-7.1.tar.xz (sha256 40973d44970dbc83ef302b0609f2e74982be2d85916dd2ee7472d30678a7abe6,
+# the tarball the gor tree's own Packages/gorav-provider/ffmpeg-provider-source-lock-7.1.json names) carries
+# LIBAVUTIL_VERSION_MAJOR 59, and ffmpeg-8.0.tar.xz carries 60. This script previously demanded 60 and called it
+# "ffmpeg 7.1", so it refused the exact source the provider is built from. Refusing a major that is not the
+# provider's is still the point: the check exists so a different header tree cannot be measured by accident.
 set -uo pipefail
 SRC=${1:?usage: ffmpeg-include.sh <ffmpeg-source-or-dev-dir> <out-dir>}
 OUT=${2:?usage: ffmpeg-include.sh <ffmpeg-source-or-dev-dir> <out-dir>}
-WANT_MAJOR=60
+WANT_MAJOR=59
 fail=0
 
 find_dir() {
