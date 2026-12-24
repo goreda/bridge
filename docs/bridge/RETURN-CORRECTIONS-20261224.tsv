@@ -11,3 +11,4 @@ card	state	date	evidence
 `implement-a-check-your-mail-must-be-true`	silent - never sent	2026-12-24 11:09	no peer record exists; the silence is the finding
 `report-an-info-line-that-misses-its-key-is-not-an-absent-key`	silent - never sent	2026-12-24 00:02	no peer record exists; blocked on the owner's install
 `report-returns-rows-read-back-into-their-columns`	silent - never sent	2026-12-23 08:04	no peer record exists; off the lab queue, the desk owns it
+`implement-lease-acquire-refusal-names-its-reason`	returned and acknowledged, bytes not in custody	2026-12-23 06:42:48	peer record held privately; receipt confirmed by us at 07:59:45; recovery by digest in progress
