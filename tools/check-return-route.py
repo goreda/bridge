@@ -24,6 +24,7 @@ Exit 0 green, 1 red.
 """
 import argparse
 import pathlib
+import datetime
 import re
 import subprocess
 import sys
@@ -46,6 +47,14 @@ STATUS, CARD, WHEN = "status", "card", "dispatched_at"
 ROUTE = ("target_tree", "integrator")
 RETURNED = ("returned", "returned-accepted", "returned-unlanded")
 WORDS = "words-only"
+# 2026-12-24 (main): `blocked` is a state, not a failure. A card can be returned, unlanded, and waiting on something
+# outside the desk's hands - the owner's freeze is the common one - and a red for that blocks every other push and
+# hides the difference between our defect and his decision. A blocked row carries a reason from this set and the date
+# it became blocked. It is printed by name on every run so it is never invisible, and a block older than BLOCK_DAYS
+# turns red, because a block that lasts a week has stopped being a block and become an omission.
+BLOCKED = "blocked"
+BLOCK_REASONS = ("awaiting-owner-freeze", "awaiting-integrator", "awaiting-landing-check", "premise-disproved")
+BLOCK_DAYS = 7
 
 
 def read_tsv(path):
@@ -58,6 +67,18 @@ def read_tsv(path):
 
 def key_of(row, idx):
     return (row[idx[CARD]].strip(), row[idx[WHEN]].strip())
+
+
+def block_of(row, idx):
+    """(reason, date) for a blocked row whose reason is in the closed set, else ("", "")."""
+    parts = row[idx[STATUS]].strip().split()
+    if len(parts) < 2 or parts[0].strip(";,") != BLOCKED:
+        return "", ""
+    reason = parts[1].strip(";,")
+    if reason not in BLOCK_REASONS:
+        return "", ""
+    m = re.search(r"(\d{4}-\d{2}-\d{2})", row[idx[STATUS]])
+    return reason, (m.group(1) if m else "")
 
 
 def first_word(row, idx):
@@ -105,7 +126,9 @@ def check(dispatch, grandfathered, emit=False):
     idx, rows = read_tsv(dispatch)
     returned = [r for r in rows if is_returned(r, idx)]
     private = [r for r in returned if private_landing(r, idx)]
-    missing = [r for r in returned if not routed(r, idx) and not private_landing(r, idx)]
+    blocked_rows = [(r, block_of(r, idx)) for r in rows if block_of(r, idx)[0]]
+    missing = [r for r in returned if not routed(r, idx) and not private_landing(r, idx)
+               and not block_of(r, idx)[0]]
     words = [r for r in rows if is_words(r, idx)]
     missing_keys = {key_of(r, idx) for r in missing}
     grand = read_grandfathered(grandfathered)
@@ -135,9 +158,22 @@ def check(dispatch, grandfathered, emit=False):
             print("WORDS_ONLY_NO_REASON %s %s (a words-only row says why it carries no artifact)"
                   % (key_of(r, idx)[0], key_of(r, idx)[1]))
     bad_words = [r for r in words if not tail(r, idx)]
+    today = datetime.date.today()
+    blocked_bad = []
+    for r, (reason, when) in blocked_rows:
+        print("RETURN_ROUTE_BLOCKED %s %s %s" % (key_of(r, idx)[0], reason, when or "no date"))
+        try:
+            age = (today - datetime.date.fromisoformat(when)).days
+        except ValueError:
+            blocked_bad.append((key_of(r, idx)[0], "no date"))
+            continue
+        if age > BLOCK_DAYS:
+            blocked_bad.append((key_of(r, idx)[0], "%d days" % age))
+    for card, why in blocked_bad:
+        print("RETURN_ROUTE_BLOCK_STALE %s blocked for %s (a block older than %d days is an omission)" % (card, why, BLOCK_DAYS))
     print("RETURN_ROUTE commit=%s returned_rows=%d missing=%d grandfathered=%d new=%d stale=%d words_only=%d private_landing=%d"
           % (_commit(), len(returned), len(missing_keys), len(missing_keys & grand_set), len(new), len(stale), len(words), len(private)))
-    return 1 if (new or stale or bad_words) else 0
+    return 1 if (new or stale or bad_words or blocked_bad) else 0
 
 
 def main():
