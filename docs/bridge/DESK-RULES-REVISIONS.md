@@ -60,3 +60,17 @@ Revision 19, 2026-12-23 18:30: the file is back to what the consolidation gave i
 Revision 20, 2026-12-23 19:29: the file is 25 sections again, and the rule that keeps it there is now written in 25 itself: a new rule enters only by absorbing an older one. Four sections are folded into the rules that already governed their subject - 27 into 20 (a card's claim is only as wide as its evidence observes), 29 into 9 (placement is a queue row plus an i2i push), 30 into 11 (a check that does not stand in front of the thing it guards), 31 into 18 (re-read before you write). Each absorbing section says which number it took in, so a citation of 27, 29, 30 or 31 still lands where the obligation is explained. The numbers are not reused and nothing a reader needs was deleted.
 
 Revision 21, 2026-12-23 20:07: no section added. Rule 23 gained the private-card sentence, because it already governs what a public row may carry and a card marked private is the case where the row carries the outcome instead of the evidence: the verdict, the reasoning, the relay timing and the return's shape stay in custody, and the row says the state change, the integrator and the tree. Rule 9 gained the mirror of the claim it already refused - a row may not say a card was cut and not sent until the peer record shows no send - after the 16:37 queue row said "NOT dispatched" for a card the peer record shows was sent at 17:19 and acknowledged at 17:19:55. Incident for both: the wireframe card's `DISPATCH.tsv` row at `55e5bc3b` printed the private outcome and its reasoning, which the lab reported at 20:06.
+
+Revision 22, 2026-12-24 11:15: no section added. Rule 12 gained the box, because the command alone was not enough. Main
+restated the command half the same hour ("any suite result either of you reports carries the exact command it came from"),
+and that half was already rule 12 plus rule 130's canonical gate; what the day added is that the command does not travel
+either. Incident: the marker card for the middots tree, base `7400a73a5e`. The architect measured 413 tests / 395 pass /
+18 red before and after the patch; the desk measured 508 / 491 / 17 before and 509 / 492 / 17 after, with
+`node --test service/test/*.test.mjs` on node v22.24.0, both counts taken on one box against two trees. The failing sets
+were identical line for line - thirteen environment files plus the prune entries - and the only disagreement was that one
+prune entry fails on the architect's box and passes on the desk's, which is why the totals differ by 95 tests and one red.
+The patch was held for one round trip while two seats quoted two counts at each other, and the delta they both already had
+was the whole claim. Main's ruling: the absolute counts were never comparable, the delta measured twice on one box is the
+strongest form, and a suite whose totals move by box is a check whose signal cannot distinguish anything - 17 against 18
+reds means a new red is invisible. Recorded here rather than in the rule's archive list because rule 12 already carried the
+number-with-its-command obligation and this is the sentence that obligation was missing.
