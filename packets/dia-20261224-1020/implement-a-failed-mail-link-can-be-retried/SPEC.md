@@ -26,7 +26,7 @@ in this packet and not in this repository.
 
 ## Why it is unmet at that base
 
-1. The consume runs once, from a mount effect with empty dependencies, and nothing re-runs it: it has exactly one caller.
+1. The consume runs once, from a page-mount effect that depends on nothing, and nothing re-runs it: it has exactly one caller.
 2. The key is taken out of the URL before the call, on purpose, so neither a re-render nor a page reload can retry it - it
    survives only in memory for the length of that call.
 3. The panel has one word for the failure and no way to trigger another attempt: the failure answer carries no control.
