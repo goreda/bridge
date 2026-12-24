@@ -50,6 +50,13 @@ RET_ADD = re.compile(r'^\+\|\s*`([^`]+)`\s*\|\s*(?:1ns|in2)\s*\|\s*\d{4}-\d{2}-\
 RET_DEL = re.compile(r'^-\|\s*`([^`]+)`\s*\|\s*(?:1ns|in2)\s*\|\s*\d{4}-\d{2}-\d{2}\s*\|')
 TOUCHED = re.compile(r'^(\+\+\+|---) [ab]/((?:QUEUE|RETURNS)-[^ ]+\.md)$')
 RULE_DEL = re.compile(r'^-## (\d+)\.')
+# docs/DISPATCH.tsv is the same kind of ledger, and it was the blind spot: on 2026-12-24 a release patch rewrote 25
+# DISPATCH rows of other cards, stripping their quoted evidence and their target_tree/integrator, and this check said
+# nothing because it only read the queue and returns files. A DISPATCH row is a tab-separated line whose first cell is
+# the card; the columns read here are status (5), integrator (8) and target_tree (9).
+DISPATCH = 'docs/DISPATCH.tsv'
+DISP_LINE = re.compile(r'^([+-])([^\t\s][^\t]*)\t')
+DISP_COLS = {'status': 5, 'integrator': 8, 'target_tree': 9}
 REV_DEL = re.compile(r'^-Revision (\d+)')
 
 
@@ -59,7 +66,11 @@ def parse(path):
     lines = open(path, encoding='utf-8', errors='replace').read().splitlines()
     added, deleted = [], []
     seen_files = set()
+    cur = None
+    disp_del, disp_add = {}, {}
     for ln in lines:
+        if ln.startswith('+++ b/'):
+            cur = ln[6:].strip()
         m = PACKET.match(ln)
         if m:
             own.add(m.group(2))
@@ -73,6 +84,10 @@ def parse(path):
             deleted.append((ln[1:], RET_DEL.match(ln).group(1)))
         if RULE_DEL.match(ln) or REV_DEL.match(ln):
             deleted_rules.append(ln[1:].strip()[:70])
+        if cur == DISPATCH:
+            m = DISP_LINE.match(ln)
+            if m and m.group(2).strip() and m.group(2) != 'card':
+                (disp_add if m.group(1) == '+' else disp_del).setdefault(m.group(2), []).append(ln[1:])
         f = FILE.match(ln)
         if f:
             seen_files.add(f.group(1))
@@ -85,7 +100,33 @@ def parse(path):
     for text, card in deleted:
         if card not in own:
             foreign.setdefault(card, set()).add('deleted')
-    return own, seen_files, added, deleted, foreign, deleted_rules
+    return own, seen_files, added, deleted, foreign, deleted_rules, disp_del, disp_add
+
+
+def dispatch_findings(own, disp_del, disp_add):
+    """(foreign_cards, stripped) for the DISPATCH hunks: whose rows, and what a surviving row lost."""
+    foreign = set()
+    stripped = []
+    for card in set(disp_del) | set(disp_add):
+        if own and card not in own:
+            foreign.add(card)
+        if card not in disp_del or card not in disp_add:
+            continue
+        def cells(text):
+            return text.split('\t')
+        before = cells(disp_del[card][0])
+        after = cells(disp_add[card][0])
+        for name, idx in DISP_COLS.items():
+            b = before[idx].strip() if len(before) > idx else ''
+            a = after[idx].strip() if len(after) > idx else ''
+            if b and not a:
+                stripped.append((card, name))
+        b_status = before[DISP_COLS['status']] if len(before) > DISP_COLS['status'] else ''
+        a_status = after[DISP_COLS['status']] if len(after) > DISP_COLS['status'] else ''
+        if b_status.count('"') > a_status.count('"'):
+            stripped.append((card, 'quoted evidence (%d -> %d quotes)'
+                             % (b_status.count('"'), a_status.count('"'))))
+    return foreign, stripped
 
 
 def main(argv):
@@ -101,11 +142,22 @@ def main(argv):
         print('usage: tools/check-patch-queue-hunks.py <patch> [<patch> ...]')
         return 2
     bad = 0
-    totals = {'foreign_rows': 0, 'foreign_deleted': 0, 'deleted_rules': 0}
+    totals = {'foreign_rows': 0, 'foreign_deleted': 0, 'deleted_rules': 0, 'dispatch_foreign': 0,
+              'dispatch_stripped': 0}
     for path in argv:
-        own, files, added, deleted, foreign, deleted_rules = parse(path)
+        own, files, added, deleted, foreign, deleted_rules, disp_del, disp_add = parse(path)
         name = path.rsplit('/', 1)[-1]
-        if not files:
+        d_foreign, d_stripped = dispatch_findings(own, disp_del, disp_add)
+        for card in sorted(d_foreign):
+            print('QUEUE_HUNK_FOREIGN_DISPATCH %s: a DISPATCH row names card `%s`, the patch\'s own cards are `%s`'
+                  % (name, card, ','.join(sorted(own)) or '-'))
+            bad += 1
+            totals['dispatch_foreign'] += 1
+        for card, what in sorted(set(d_stripped)):
+            print('QUEUE_HUNK_DISPATCH_STRIPPED %s: card `%s` loses its %s in this patch' % (name, card, what))
+            bad += 1
+            totals['dispatch_stripped'] += 1
+        if not files and not d_foreign and not d_stripped:
             print('QUEUE_HUNK_NONE %s (no queue or returns hunk)' % name)
             continue
         print('QUEUE_HUNK_PATCH %s files=%s added_rows=%d deleted_rows=%d own_card=%s'
@@ -125,8 +177,10 @@ def main(argv):
                   % (name, text))
             bad += 1
             totals['deleted_rules'] += 1
-    print('QUEUE_HUNK_CHECK patches=%d foreign_rows=%d foreign_deleted_rows=%d deleted_rule_lines=%d'
-          % (len(argv), totals['foreign_rows'], totals['foreign_deleted'], totals['deleted_rules']))
+    print('QUEUE_HUNK_CHECK patches=%d foreign_rows=%d foreign_deleted_rows=%d deleted_rule_lines=%d '
+          'dispatch_foreign=%d dispatch_stripped=%d'
+          % (len(argv), totals['foreign_rows'], totals['foreign_deleted'], totals['deleted_rules'],
+             totals['dispatch_foreign'], totals['dispatch_stripped']))
     return 1 if bad else 0
 
 

@@ -9,6 +9,11 @@ them apart, so neither direction rests on the day it was written.
 checks: an append passes; an append that drops the file's trailing blank line passes; a card correcting its
 own row passes (queue-only patch, own card read from the row it adds); a patch that rewrites a foreign row
 fails and names both cards; two foreign rows are both named.
+
+2026-12-24, the DISPATCH blind spot: a release patch rewrote 25 docs/DISPATCH.tsv rows of other cards - their
+quoted evidence, target_tree and integrator gone - and this check said nothing, because it read only the queue
+and returns files. Cases 8-10 cover that file: a foreign DISPATCH row fails, a row stripped of its quoted
+evidence fails even when the card is the patch's own, and a card correcting its own DISPATCH row passes.
 """
 import os
 import subprocess
@@ -105,6 +110,32 @@ check("a three-card queue-only patch with compacted rows passes", rc == 0, out)
 # 7. compaction is not an exemption: a foreign row is still named with the rows compacted
 rc, out = run(write(queue_hunk(added=[compact(a1)], removed=[a2])))
 check("a foreign row is still caught when the rows are compacted", rc == 1 and "card-b" in out, out)
+
+# 8-10. docs/DISPATCH.tsv is the same ledger and the same rule
+def dispatch_hunk(added=(), removed=()):
+    body = "diff --git a/docs/DISPATCH.tsv b/docs/DISPATCH.tsv\n--- a/docs/DISPATCH.tsv\n+++ b/docs/DISPATCH.tsv\n"
+    body += "@@ -10,%d +10,%d @@\n \n" % (len(added) + len(removed) + 1, len(added) + len(removed) + 1)
+    for r in removed:
+        body += "-" + r + "\n"
+    for a in added:
+        body += "+" + a + "\n"
+    return body
+
+
+def drow(card, status='returned - the lab "reproduced our numbers" and filed it', integrator="in2 seat", tree="gorav"):
+    cells = [card, "in2", "2026-12-19T11:37:00+0300", "abc1234", "", status, "", "", integrator, tree]
+    return "\t".join(cells)
+
+
+rc, out = run(write(packet_hunk("card-alpha") + dispatch_hunk(removed=[drow("card-beta")], added=[drow("card-beta", status="returned")])))
+check("a foreign DISPATCH row rewritten fails", rc == 1 and "FOREIGN_DISPATCH" in out, out)
+
+rc, out = run(write(packet_hunk("card-alpha") + dispatch_hunk(removed=[drow("card-alpha")], added=[drow("card-alpha", status="returned")])))
+check("a row stripped of its quoted evidence fails even when it is the patch's own",
+      rc == 1 and "DISPATCH_STRIPPED" in out, out)
+
+rc, out = run(write(packet_hunk("card-alpha") + dispatch_hunk(removed=[drow("card-alpha")], added=[drow("card-alpha", status='cut - the desk re-cut it and the lab "has it"')])))
+check("a card correcting its own DISPATCH row passes", rc == 0, out)
 
 print("QUEUE_HUNK_TEST %s fails=%d" % ("OK" if fails == 0 else "RED", fails))
 sys.exit(1 if fails else 0)
