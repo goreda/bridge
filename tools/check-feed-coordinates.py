@@ -15,7 +15,7 @@ The pool is migrated, so it is not in the baseline and any flagged row there fai
 ledgers are baselined at the counts measured when the gate went in; a baselined file may only shrink,
 and a file that is not in the baseline must be clean.
 
-Usage: tools/check-feed-coordinates.py [--write-baseline]
+Usage: tools/check-feed-coordinates.py [--write-baseline] [--no-baseline]
 """
 import os
 import re
@@ -75,7 +75,9 @@ def read_baseline():
 
 def main(argv):
     write_baseline = "--write-baseline" in argv
-    base = read_baseline()
+    # --no-baseline: judge every ledger as if nothing were excused. Run once after the last migration
+    # to prove the classifier reports zero on its own, instead of proving the baseline is empty.
+    base = {} if "--no-baseline" in argv else read_baseline()
     rows_out = []
     problems = []
     for path in ledgers():

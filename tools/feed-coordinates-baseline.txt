@@ -1,13 +1,14 @@
-# Feed ledgers that still carry product coordinates on the public bridge (2026-12-24).
+# Feed ledgers that still carry product coordinates on the public bridge.
 # One line per ledger: path, rows flagged today, rows in the ledger, and the change that takes it
-# private. The count may only shrink and a ledger not named here must carry none. This list is a debt
-# with a date, not a resting state: each line names the change that ends it, and a ledger whose change
-# has landed leaves the list.
-# done: docs/feed/pool.tsv (turn134, coordinates in .private/pool-coordinates.tsv)
-# done: docs/feed/mined.tsv (turn135, whole file in .private/mined.tsv)
-# done: docs/feed/placed.tsv (turn136, the placement record stays public; the three sha256 columns
-#       moved to .private/placed-digests.tsv keyed by card and packet)
-# done: docs/feed/returns.tsv (turn137, eight failed-verification notes named the files a return
-#       directory was missing; the lists moved to .private/returns-missing.tsv, the rows count them)
-docs/feed/rounds.tsv	2	2	turn139: product_ref moves to .private/rounds-product-ref.tsv keyed by round and lab
-docs/feed/area-debt.tsv	2	2	turn139: the two rows name a path in their note; the path moves private with rounds
+# private. The count may only shrink and a ledger not named here must carry none; this list is a debt
+# with a date, not a resting state.
+#
+# Empty on 2026-12-24: all seven ledgers are done, and the last four changes ran
+# tools/migrate-feed-ledger.py, which fails the step when any column loses a non-empty value.
+# done: docs/feed/pool.tsv      turn134  coordinates -> .private/pool-coordinates.tsv
+# done: docs/feed/mined.tsv     turn135  whole file -> .private/mined.tsv
+# done: docs/feed/placed.tsv    turn136  three sha256 columns -> .private/placed-digests.tsv
+# done: docs/feed/returns.tsv   turn137  eight file lists -> .private/returns-missing.tsv
+# done: docs/feed/apply.tsv     turn138  file, three sha256, head, build, note -> .private/apply-sha.tsv
+# done: docs/feed/rounds.tsv    turn139  product_ref -> .private/rounds-product-ref.tsv
+# done: docs/feed/area-debt.tsv turn139  ref -> .private/area-debt-ref.tsv

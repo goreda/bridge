@@ -1,3 +1,3 @@
-round	ts	lab	pool	placed	claimed	returned	applied	stalls	product_ref
-33	2026-12-19T05:56:12+0300	1ns	40	360	10	265	0		snapshot:gorav-4b651d8d-modules
-33	2026-12-19T05:56:12+0300	in2	92	250	22	179	0		snapshot:gorav-4b651d8d-modules
+round	ts	lab	pool	placed	claimed	returned	applied	stalls
+33	2026-12-19T05:56:12+0300	1ns	40	360	10	265	0	
+33	2026-12-19T05:56:12+0300	in2	92	250	22	179	0	

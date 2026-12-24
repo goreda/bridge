@@ -148,8 +148,19 @@ beside the private assignments:
     .private/returns-missing.tsv         which expected files a return directory was missing, keyed by
                                          card and directory; the public row counts them
                                          (git-ignored; $FEED_RETURNS_MISSING overrides the path)
-    .private/apply-sha.tsv               the file a card is about and its base, live and post sha256,
-                                         keyed by card (git-ignored; $FEED_APPLY_SHA overrides the path)
+    .private/apply-sha.tsv               the file a card is about, its base, live and post sha256, the
+                                         landing head and build, and the landing note, keyed by card
+                                         (git-ignored; $FEED_APPLY_SHA overrides the path)
+    .private/rounds-product-ref.tsv      the product tree each round measured, keyed by round and lab
+                                         (git-ignored; $FEED_ROUNDS_PRODUCT_REF overrides the path)
+    .private/area-debt-ref.tsv           the product revision each area-debt row was opened against,
+                                         keyed by target and test (git-ignored; $FEED_DEBT_REF)
+
+A split is done by `tools/migrate-feed-ledger.py`, not by hand: it takes the ledger file as it was
+before the split, writes both halves, and then compares the non-empty value count of every column
+before and after - a column that loses one value fails the step. That mechanism exists because the
+apply.tsv split wrote its private store from the already-narrowed public file and blanked the three
+landing shas and five notes; only attention caught it.
 
 `docs/feed/poolstore.py` joins the two on `card`, so `read_pool()` returns the row a caller already
 knew and `write_pool(rows)` splits it again. A clone without the private half cannot cut - it is not a

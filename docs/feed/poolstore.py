@@ -107,6 +107,50 @@ def write_apply(rows):
     write_tsv(apply_sha_path(), APPLY_PRIVATE_COLS, rows)
 
 
+ROUND_PUBLIC_COLS = ["round", "ts", "lab", "pool", "placed", "claimed", "returned", "applied", "stalls"]
+ROUND_PRIVATE_COLS = ["round", "lab", "product_ref"]
+ROUND_ALL_COLS = ROUND_PUBLIC_COLS + ["product_ref"]
+
+
+def rounds_product_ref_path():
+    return os.environ.get("FEED_ROUNDS_PRODUCT_REF") or os.path.join(ROOT, ".private", "rounds-product-ref.tsv")
+
+
+def read_rounds():
+    rows = read_tsv(os.path.join(FEED, "rounds.tsv"), ROUND_PUBLIC_COLS)
+    private = {(r["round"], r["lab"]): r for r in read_tsv(rounds_product_ref_path(), ROUND_PRIVATE_COLS)}
+    for r in rows:
+        r["product_ref"] = private.get((r["round"], r["lab"]), {}).get("product_ref", "") or ""
+    return rows
+
+
+def write_rounds(rows):
+    write_tsv(os.path.join(FEED, "rounds.tsv"), ROUND_PUBLIC_COLS, rows)
+    write_tsv(rounds_product_ref_path(), ROUND_PRIVATE_COLS, rows)
+
+
+DEBT_PUBLIC_COLS = ["target", "test", "first_seen", "state"]
+DEBT_PRIVATE_COLS = ["target", "test", "ref"]
+DEBT_ALL_COLS = ["target", "test", "ref", "first_seen", "state"]
+
+
+def debt_ref_path():
+    return os.environ.get("FEED_DEBT_REF") or os.path.join(ROOT, ".private", "area-debt-ref.tsv")
+
+
+def read_debt():
+    rows = read_tsv(os.path.join(FEED, "area-debt.tsv"), DEBT_PUBLIC_COLS)
+    private = {(r["target"], r["test"]): r for r in read_tsv(debt_ref_path(), DEBT_PRIVATE_COLS)}
+    for r in rows:
+        r["ref"] = private.get((r["target"], r["test"]), {}).get("ref", "") or ""
+    return rows
+
+
+def write_debt(rows):
+    write_tsv(os.path.join(FEED, "area-debt.tsv"), DEBT_PUBLIC_COLS, rows)
+    write_tsv(debt_ref_path(), DEBT_PRIVATE_COLS, rows)
+
+
 RETURNS_MISSING_COLS = ["card", "dir", "missing"]
 
 

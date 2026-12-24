@@ -59,7 +59,7 @@ COLS = poolstore.APPLY_ALL_COLS  # the joined shape; the file and the digests li
 STATES = ["recut", "intake", "apply-conflict", "applied", "test-red", "tested", "landed",
           "delivered"]
 DEBT = os.path.join(FEED, "area-debt.tsv")
-DEBT_COLS = ["target", "test", "ref", "first_seen", "state"]
+DEBT_COLS = poolstore.DEBT_ALL_COLS
 ORDER = {s: i for i, s in enumerate(STATES)}
 
 
@@ -279,7 +279,7 @@ def merge3(live_path, base_bytes, post_bytes, work, tag):
 # --------------------------------------------------------------------------- steps
 
 def read_debt():
-    return read_tsv(DEBT, DEBT_COLS)
+    return poolstore.read_debt()
 
 
 def open_debt(module):
@@ -313,7 +313,7 @@ def record_debt(target, fails, ref):
                      "state": "open"})
         added += 1
     if added:
-        write_tsv(DEBT, DEBT_COLS, rows)
+        poolstore.write_debt(rows)
     return added
 
 

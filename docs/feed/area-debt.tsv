@@ -1,3 +1,3 @@
-target	test	ref	first_seen	state
-vtt-parser-tests	fixture err-missing-text.vtt	7a353238743367701e7d84fc97eee1791b5d6ffe	2026-12-19T04:27:12+0300	open
-vtt-parser-tests	fixture err-bad-setting.vtt	7a353238743367701e7d84fc97eee1791b5d6ffe	2026-12-19T04:27:12+0300	open
+target	test	first_seen	state
+vtt-parser-tests	fixture err-missing-text.vtt	2026-12-19T04:27:12+0300	open
+vtt-parser-tests	fixture err-bad-setting.vtt	2026-12-19T04:27:12+0300	open

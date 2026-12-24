@@ -66,8 +66,7 @@ PLACED = os.path.join(FEED, "placed.tsv")
 PLACED_COLS = poolstore.PLACED_ALL_COLS
 MINED_COLS = poolstore.MINED_COLS
 RETURN_COLS = ["card", "lab", "return_id", "dir", "state", "evidence", "note", "ts"]
-ROUND_COLS = ["round", "ts", "lab", "pool", "placed", "claimed", "returned", "applied",
-              "stalls", "product_ref"]
+ROUND_COLS = poolstore.ROUND_ALL_COLS
 APPLY_COLS = poolstore.APPLY_ALL_COLS
 
 LABS = ("1ns", "in2")
@@ -1054,7 +1053,7 @@ def parse_ts(text):
 
 
 def capacity(args):
-    rounds = read_tsv(ROUNDS, ROUND_COLS)
+    rounds = poolstore.read_rounds()
     rows = read_tsv(CAPACITY, CAPACITY_COLS)
     by_lab = {r["lab"]: r for r in rows}
     out = []
@@ -1716,7 +1715,7 @@ def measure(args):
     rows = expand_combined(recheck_evidence(read_tsv(RETURNS, RETURN_COLS)))
     write_tsv(RETURNS, RETURN_COLS, rows)
     placed = placed_cards()
-    rounds = read_tsv(ROUNDS, ROUND_COLS)
+    rounds = poolstore.read_rounds()
     rnd = (max(int(r["round"]) for r in rounds) + 1) if rounds else 1
     by_return = {}
     for r in rows:
@@ -1756,7 +1755,7 @@ def measure(args):
                        "placed": str(s["placed"]), "claimed": str(s["claimed"]),
                        "returned": str(s["returned"]), "applied": str(s["applied"]),
                        "stalls": "", "product_ref": label})
-    write_tsv(ROUNDS, ROUND_COLS, rounds)
+    poolstore.write_rounds(rounds)
     line = " | ".join(fmt_lab(lab, stats[lab]) for lab in LABS)
     print(f"MEASURE round {rnd} ({label}): {line}")
     print("LEDGER applied(feed) counts only cards this feed cut that reached `landed` in "
@@ -1938,11 +1937,11 @@ def round_(args):
     intake(args)
     round_no, stats = measure(args)
     found = stalls(args, stats, round_no, label)
-    rounds = read_tsv(ROUNDS, ROUND_COLS)
+    rounds = poolstore.read_rounds()
     for r in rounds:
         if r["round"] == str(round_no):
             r["stalls"] = str(len(found))
-    write_tsv(ROUNDS, ROUND_COLS, rounds)
+    poolstore.write_rounds(rounds)
     line = " | ".join(fmt_lab(lab, stats[lab]) for lab in LABS)
     if found:
         print(f"ROUND {round_no} NOT CLEAN: {len(found)} stall(s). {line}")
@@ -1982,7 +1981,7 @@ def print_local_state():
 
 
 def status(args):
-    rounds = read_tsv(ROUNDS, ROUND_COLS)
+    rounds = poolstore.read_rounds()
     pool = poolstore.read_pool()
     if not rounds:
         print("no rounds recorded yet")
