@@ -98,13 +98,14 @@ Measured on the first run that had a source: 32 files, all of them parsed clean,
 .swift files outside the declared scope rather than leaving them unmentioned. A parse needs no SDK, so no file is
 skipped for want of a framework; what it cannot catch is names and types, and it says so on every verdict.
 
-What this rig cannot see, measured at the gor crop tip e42e57d94650 (2026-12-25 00:17 +03) - the input to the next rig
-job: the typecheck built modules=9/17. Three modules never built, so their 37 files were never typechecked -
-GorAVDolbyVision (2 files, `avconfig.h` not found), GorAVFFmpegAdapter (15, the same), GorAVMetalPresenter (20, `type
-'MTLPixelFormat' has no member 'bgra8Unorm_srgb'`). Five more were replaced by stubs, 13 files behind them:
-GorAVEmbeddedShell (2), GorAVMacShell (9), GorAVMetalHarness (1), GorAVSeekComposition (1), and the gor app itself;
-GorAVEmbeddedShell's session file is never covered by a Linux typecheck at all. That is 50 gorav files outside the
-typecheck at that tip, and the 12 product errors it did report are all AppKit stub holes in App/AppDelegate-Menu.swift.
+What this rig cannot see, measured on the product tree it last typechecked (2026-12-25 00:17 +03) - the input to the
+next rig job: the typecheck built 9 of the 17 modules it needed. Three modules never built, so their 37 files were
+never typechecked; five more were replaced by stubs, 13 files behind them, and the app target itself is stubbed. That
+is 50 product files outside the typecheck at that tree. The boundary is the stub set, not the tree: a module whose
+build needs a framework header the stub set does not carry stops at the module build, and a file that imports the
+macOS UI and GPU frameworks is never covered by a Linux typecheck at all. Everything that needs those surfaces needs
+a Mac - AppKit and Metal types, the Objective-C interop, the macOS-only standard library - and every product error the
+run did report on that tree was of that kind, in the app target's own menu code.
 
 ## The bridge privacy gate was red before this push, measured (2026-12-25 01:12 +03)
 
