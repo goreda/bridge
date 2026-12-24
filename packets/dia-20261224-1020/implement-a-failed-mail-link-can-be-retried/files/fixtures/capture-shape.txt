@@ -1,0 +1,7 @@
+EVIDENCE n=5
+CLAIM public-surface=unchanged additions=retry-entry-point site=sync.js:372 key-stays-out-of-url=yes
+CHECK name=the-retry-entry-point-is-named result=PASS
+CHECK name=the-key-stays-out-of-the-url result=PASS
+CHECK name=capture-count-is-the-cards-count result=PASS
+CHECK name=each-check-has-its-own-name result=PASS
+CHECK name=each-field-is-carried-once result=PASS

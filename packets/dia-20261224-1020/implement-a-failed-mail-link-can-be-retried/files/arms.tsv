@@ -1,0 +1,6 @@
+arm	breaks
+arm1	the-retry-entry-point-is-named
+arm2	the-key-stays-out-of-the-url
+arm3	capture-count-is-the-cards-count
+arm4	each-check-has-its-own-name
+arm5	each-field-is-carried-once

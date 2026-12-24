@@ -1,0 +1,15 @@
+# Rule 177: the fields this card's claim names, and the literal strings files/check.py reads for each.
+EVIDENCE
+n
+CLAIM
+public-surface
+unchanged
+additions
+retry-entry-point
+site
+sync.js:372
+key-stays-out-of-url
+CHECK
+name
+result
+PASS
