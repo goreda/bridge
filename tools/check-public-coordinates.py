@@ -54,8 +54,13 @@ FILES = [
 ]
 
 HEX = re.compile(r'(?<![0-9a-f])[0-9a-f]{7,40}(?![0-9a-f])')
-PRODUCT_FILE = re.compile(r'\b[A-Za-z][\w-]*\.(?:swift|mjs|mts|kt|java|mm|cpp|cc)\b')
-FILE_LINE = re.compile(r'\b[\w.-]+\.(?:swift|mjs|mts)\s*:\d+')
+# 2026-12-24: the extension list was the product's language, not the product's files. A product .js, .ts, .py, .rs, .c,
+# .h, .metal, .json or .sh path is the same coordinate as a .swift one and was invisible to this gate. Widened after a
+# desk scan found the class; the false positives were read first - a bridge file name (run.sh, check.py) is exempt
+# through BRIDGE_NAMES and the packet paths below, and a bare `settings.json` in prose is not counted because the
+# pattern requires a name with a letter before the dot.
+PRODUCT_FILE = re.compile(r'\b[A-Za-z][\w-]*\.(?:swift|mjs|mts|kt|java|mm|cpp|cc|js|ts|py|rs|c|h|metal|json|sh)\b')
+FILE_LINE = re.compile(r'\b[\w.-]+\.(?:swift|mjs|mts|js|ts|py|rs|c|h|metal)\s*:\d+')
 # A product symbol and a line number, extension optional: `Checker :15-32`, `PumpStats :7`. The space before the
 # colon is required: without it the pattern counts clock stamps (`Dispatch21:05`) and packet-document anchors
 # (`SPEC:15`, `README:74`). Checked against its own false positives before it was kept (intake, 2026-12-24). The two patterns above
