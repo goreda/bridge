@@ -98,3 +98,14 @@ GorAVDolbyVision (2 files, `avconfig.h` not found), GorAVFFmpegAdapter (15, the 
 GorAVEmbeddedShell (2), GorAVMacShell (9), GorAVMetalHarness (1), GorAVSeekComposition (1), and the gor app itself;
 GorAVEmbeddedShell's session file is never covered by a Linux typecheck at all. That is 50 gorav files outside the
 typecheck at that tip, and the 12 product errors it did report are all AppKit stub holes in App/AppDelegate-Menu.swift.
+
+## The bridge privacy gate was red before this push, measured (2026-12-25 01:12 +03)
+
+The push that added the product manifest turned the bridge privacy gate red, and the first reading of that red said
+the new commit message had carried product file names. That reading was wrong, and it is written down here so it is
+not repeated. Measured both ways, same tool, same box: at 567e8681 (with the manifest) and at dd611cb9 (before it)
+the summary line is identical - `findings=7909 fail=2 ... commit_commit_RESTRICTED_FILING=1
+commit_commit_RESTRICTED_LOCATOR=1` - and the file count moves by one, 35410 to 35411. A commit-surface restricted
+finding is a WARN by this tool's own table ("history is not rewritten, so the commit surface can only be a record of
+what happened"); the two FAILs are `RESTRICTED_ROW` rows that were already there: RETURNS-IN2TINCT.md:98 and
+docs/DISPATCH.tsv:1006. So the red predates this work and the manifest did not cause it.

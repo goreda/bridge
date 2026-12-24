@@ -118,23 +118,27 @@ echo "== the parse gate, and the sentence that keeps it from being read as a typ
 # The population check first, and it needs nothing: a manifest that has stopped covering a file is the one failure a parse
 # gate cannot report, because it passes over exactly the files it does not read. This runs whether or not a toolchain exists.
 python3 rig/syntaxgate --tree . --manifest rig/syntaxgate-manifest.txt --check-manifest --exclude snapshots || fail=1
+# The product parse gate's home is this rig (owner order 2026-12-25 00:56: "derleme isleri icin kopru reposunda rig
+# yaptik"). Its list is generated from the instinct ref its header names, never typed by hand. This half needs no
+# compiler - a parse needs no SDK, and neither does counting the files - so it runs here, outside the toolchain test:
+# a box without swiftc still learns that the list and the tree disagree, which is the failure a parse cannot report
+# because it passes over exactly the files it does not read. A drift is red and names the file - UNLISTED for a file
+# on disk the list never covered, STALE for a line whose file is gone - and the fix is to regenerate with the command
+# in the list's header, not to edit the list.
+PR="${INSTINCT_REPO:-/home/sandbox/work/instinct}"
+if [ -d "$PR/.git" ]; then
+  python3 rig/syntaxgate --tree "$PR" --manifest rig/syntaxgate-instinct-archive-gor.txt --check-manifest || fail=1
+else
+  echo "SYNTAXGATE_PRODUCT_NOT_RUN no instinct clone at $PR, so the product population was not checked"
+  fail=1
+fi
 # rig/syntaxgate needs a Swift toolchain and nothing else - no SDK, no Apple frameworks - so it can run on a box that cannot
 # build the product. It prints what it catches, what it cannot catch, and that a parse pass is not a typecheck, with every
 # verdict. When there is no toolchain it says so; a gate that did not run is not a pass.
 if command -v swiftc >/dev/null 2>&1 || [ -n "${SWIFT_HOME:-}" ]; then
   python3 rig/syntaxgate --tree . --manifest rig/syntaxgate-manifest.txt --selfcheck || fail=1
-  # The product parse gate's home is this rig (owner order 2026-12-25 00:56: "derleme isleri icin kopru reposunda rig
-  # yaptik"). The list it reads is generated from the instinct ref its header names, never typed by hand. A drift is red
-  # and names the file - UNLISTED for a file on disk the list never covered, STALE for a line whose file is gone - and
-  # the fix is to regenerate with the command in the list's header, not to edit the list.
-  PR="${INSTINCT_REPO:-/home/sandbox/work/instinct}"
-  if [ -d "$PR/.git" ]; then
-    python3 rig/syntaxgate --tree "$PR" --manifest rig/syntaxgate-instinct-archive-gor.txt --check-manifest || fail=1
-    python3 rig/syntaxgate --tree "$PR" --manifest rig/syntaxgate-instinct-archive-gor.txt --selfcheck || fail=1
-  else
-    echo "SYNTAXGATE_PRODUCT_NOT_RUN no instinct clone at $PR, so the product parse gate did not run"
-    fail=1
-  fi
+  # The parse itself needs a toolchain, so it lives here and not with the population check above.
+  [ -d "$PR/.git" ] && { python3 rig/syntaxgate --tree "$PR" --manifest rig/syntaxgate-instinct-archive-gor.txt --selfcheck || fail=1; }
 else
   # The product parse gate has a home on gdb-mac and writes its verdict into the tree it measures, goreda/instinct, at
   # docs/bridge/SYNTAX-GATE.txt. This box may hold no route to that file, and a box with no route is not a gate that did not
