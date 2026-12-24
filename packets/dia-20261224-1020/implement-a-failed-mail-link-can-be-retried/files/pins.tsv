@@ -1,2 +1,2 @@
 source	shipped_file	lines	bytes	sha256	what
-middots c60ae9be	-	-	-	-	the base this card is read against: sync.js 46095 B and account.js 47319 B at that sha, hashes in SPEC.md; the bytes travel over the private channel (rule 196)
+middots base	-	-	-	-	the base revision, its two files and their hashes travel in the private assignment (rule 196); nothing about them is in this packet

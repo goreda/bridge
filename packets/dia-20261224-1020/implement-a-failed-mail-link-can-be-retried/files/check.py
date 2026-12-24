@@ -15,7 +15,7 @@ def measure(path):
     checks = [l for l in lines if l.startswith("CHECK ")]
     body = claim[0] if len(claim) == 1 else ""
     out = {}
-    out[NAMES[0]] = ("additions=retry-entry-point" in body and "site=sync.js:372" in body, "claim names the addition and its site")
+    out[NAMES[0]] = ("additions=retry-entry-point" in body and "site=consume-path" in body, "claim names the addition and its site")
     out[NAMES[1]] = ("key-stays-out-of-url=yes" in body, "claim says the key never returns to the URL")
     declared = None
     if len(ev) == 1:

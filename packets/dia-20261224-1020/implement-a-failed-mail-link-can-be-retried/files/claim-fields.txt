@@ -5,7 +5,7 @@ CLAIM
 additions
 retry-entry-point
 site
-sync.js:372
+consume-path
 key-stays-out-of-url
 CHECK
 name
