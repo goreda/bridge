@@ -57,3 +57,11 @@ a description of private behaviour, and it belongs in the private assignment, no
 passed the lexical lint with zero findings and was still refused: it described the router's read, its empty-path fallback
 and that the parse failure became a value nowhere else, and none of those words are on any list (main, 2026-12-24). The
 intake seat asks the same question independently; two readings of the meaning, not one regex read twice.
+
+## returns/ holds notices and pointers, never artifacts (2026-12-24)
+
+A lab's change, its harness, its logs and its receipts are delivered privately and are held in private custody. The
+public returns directory records that a return exists, its state and its routing, and nothing that only the private
+channel should know: no bytes, no digests of the lab's files, no file names, line references or symbols from the change.
+This directory was built as a place to put things and it is a public place - the same mistake as the packets, one
+directory over. A return that arrives with artifacts gets a notice in their place, and the artifacts stay in custody.
