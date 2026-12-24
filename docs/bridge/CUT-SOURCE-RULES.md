@@ -65,3 +65,11 @@ public returns directory records that a return exists, its state and its routing
 channel should know: no bytes, no digests of the lab's files, no file names, line references or symbols from the change.
 This directory was built as a place to put things and it is a public place - the same mistake as the packets, one
 directory over. A return that arrives with artifacts gets a notice in their place, and the artifacts stay in custody.
+
+### The receipt rule is not bureaucracy (proven 2026-12-24, twice)
+
+A return row must name the packet MANIFEST digest of the image the lab measured. That looked like paperwork for two hours
+tonight while the desk built a row by hand and could not get the gate to read it. Then 1ns, told the rule once, wrote a row
+that passed untouched, and in2, told the same rule, wrote one that passed on its first attempt with no help from us. Two
+labs, one rule, no corrections. The gate is what made both possible: it refused every row that did not say which image it
+measured, which is the one fact a return cannot be reconstructed without a week later.
