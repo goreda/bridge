@@ -1,0 +1,6 @@
+# Cards whose public prose already carried a private-code fingerprint or location language when this
+# gate went in (2026-12-24). Reported on every run, not failed: the list may only shrink.
+# Measured at the live set: 7 packets, 3 cards, 11 findings (9 fingerprint, 2 location).
+implement-a-backend-refusal-keeps-its-code
+in2-325
+implement-a-subtitle-whose-size-cannot-be-read-is-refused

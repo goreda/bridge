@@ -215,6 +215,10 @@ python3 tools/check-landing-claim.py || fail=1
 # volume, but the status is now read from the command, not from tail.
 pc_out=$(python3 tools/check-public-coordinates.py); [ $? -eq 0 ] || fail=1; printf '%s\n' "$pc_out" | tail -1
 python3 tools/check-pin-follows.py || fail=1
+echo "== a card's public prose may not fingerprint the private code or place the change (2026-12-24)"
+# SPEC.md was covered by check-spec-location.py; README.md and files/dependencies.txt were not, and the
+# two holds of 2026-12-24 06:37 both lived there. Baselines may only shrink.
+python3 tools/check-packet-public-language.py || fail=1
 echo "== recorded / taken (rule 72)"
 # This one is a GATE, not a report: if the counter itself cannot run, the cut does not happen. It used to
 # end in `|| true`, which made the fourth gate a comment - the same mistake rule 75 names, one line down.
