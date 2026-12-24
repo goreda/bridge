@@ -1,0 +1,10 @@
+# Feed ledgers that already carried product coordinates when the gate went in (2026-12-24).
+# One line per ledger: path, the rows flagged today, and what the coordinates are. The count may
+# only shrink; a ledger not named here must have none, and docs/feed/pool.tsv is the one already
+# migrated (its coordinates moved to the private store, see docs/feed/poolstore.py).
+docs/feed/apply.tsv	5	5 rows; coordinates carried since before the gate
+docs/feed/area-debt.tsv	2	2 rows; coordinates carried since before the gate
+docs/feed/mined.tsv	336	336 rows; coordinates carried since before the gate
+docs/feed/placed.tsv	369	382 rows; coordinates carried since before the gate
+docs/feed/returns.tsv	8	489 rows; coordinates carried since before the gate
+docs/feed/rounds.tsv	2	2 rows; coordinates carried since before the gate

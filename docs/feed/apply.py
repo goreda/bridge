@@ -50,6 +50,8 @@ APPLY = os.path.join(FEED, "apply.tsv")
 ARTIFACTS = os.path.join(FEED, "artifacts")
 PLACED = os.path.join(FEED, "placed.tsv")
 POOL = os.path.join(FEED, "pool.tsv")
+sys.path.insert(0, FEED)
+import poolstore  # noqa: E402  (the public/private split of the pool; see poolstore.py)
 SPECS = os.path.join(FEED, "specs")
 
 COLS = ["card", "lab", "state", "target", "module", "base_sha256", "live_sha256",
@@ -170,9 +172,7 @@ def packet_dir(card):
     for r in read_tsv(PLACED, ["card", "lab", "packet", "cut_ts", "post_sha256"]):
         if r["card"] == card and r["packet"]:
             return os.path.join(ROOT, r["packet"])
-    for r in read_tsv(POOL, ["card", "lab", "state", "file", "line_no", "line_sha1",
-                             "pattern", "base_sha256", "post_sha256", "packet",
-                             "product_ref", "updated", "note", "consumers"]):
+    for r in poolstore.read_pool():
         if r["card"] == card and r.get("packet"):
             return os.path.join(ROOT, r["packet"])
     return None

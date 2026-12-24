@@ -53,9 +53,10 @@ STALLS = os.path.join(FEED, "STALLS.md")
 SPECS = os.path.join(FEED, "specs")
 ANSWERS = os.path.join(FEED, "answers")
 
-POOL_COLS = ["card", "lab", "state", "file", "line_no", "line_sha1", "pattern",
-             "base_sha256", "post_sha256", "packet", "product_ref", "updated", "note",
-             "consumers", "miner"]
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import poolstore  # noqa: E402  (the public/private split of the pool; see poolstore.py)
+
+POOL_COLS = poolstore.ALL_COLS
 CAPACITY = os.path.join(FEED, "capacity.tsv")
 CAPACITY_COLS = ["lab", "target", "source", "stated_max", "stated_hours", "stated_at",
                  "words", "derived_max", "derived_note", "updated"]
@@ -424,7 +425,7 @@ def mine(args):
         print("MINE: no product tree; nothing mined")
         return 1
     targets = parse_package(root)
-    pool = read_tsv(POOL, POOL_COLS)
+    pool = poolstore.read_pool()
     mined = read_tsv(MINED, MINED_COLS)
     repaired = repair_line_identity(root, pool, mined)
     if repaired:
@@ -495,7 +496,7 @@ def mine(args):
             if stop:
                 break
     doc_stats = mine_documented_refusals(root, label, pool, mined, seen, files, added, per_file)
-    write_tsv(POOL, POOL_COLS, pool)
+    poolstore.write_pool(pool)
     write_tsv(MINED, MINED_COLS, mined)
     print(f"MINE class2 documented-refusal: {doc_stats['found']} candidate(s), "
           f"{doc_stats['killed']} killed with the caller that surfaces them")
@@ -1129,7 +1130,7 @@ def propose(args):
     if not root:
         print("PROPOSE: no product tree")
         return 1
-    pool = read_tsv(POOL, POOL_COLS)
+    pool = poolstore.read_pool()
     targets = parse_package(root)
     made = []
     for row in pool:
@@ -1191,7 +1192,7 @@ def reject(args):
     if not reason:
         print("REJECT refused: a kill without a reason is not a kill")
         return 1
-    pool = read_tsv(POOL, POOL_COLS)
+    pool = poolstore.read_pool()
     mined = read_tsv(MINED, MINED_COLS)
     hit = False
     for r in pool:
@@ -1214,7 +1215,7 @@ def reject(args):
     spec = os.path.join(SPECS, args.card)
     if os.path.isdir(spec):
         shutil.rmtree(spec)
-    write_tsv(POOL, POOL_COLS, pool)
+    poolstore.write_pool(pool)
     write_tsv(MINED, MINED_COLS, mined)
     print(f"REJECT {args.card}: {reason}")
     return 0
@@ -1258,7 +1259,7 @@ def cut(args):
     if not root:
         print("CUT: no product tree")
         return 1
-    pool = read_tsv(POOL, POOL_COLS)
+    pool = poolstore.read_pool()
     mined = read_tsv(MINED, MINED_COLS)
     specs = load_specs()
     built = []
@@ -1356,7 +1357,7 @@ def cut(args):
                 m["state"] = "cut"
                 m["card"] = card
         built.append(card)
-    write_tsv(POOL, POOL_COLS, pool)
+    poolstore.write_pool(pool)
     write_tsv(MINED, MINED_COLS, mined)
     print(f"CUT {label}: {len(built)} packet(s) built" + (": " + ", ".join(built) if built else ""))
     if waiting:
@@ -1373,7 +1374,7 @@ def recut(args):
     revision directory is written beside the old one; the old packet is left untouched.
     """
     card = args.recut
-    pool = read_tsv(POOL, POOL_COLS)
+    pool = poolstore.read_pool()
     row = next((r for r in pool if r["card"] == card), None)
     if row is None:
         print(f"RECUT {card}: no pool row")
@@ -1425,7 +1426,7 @@ def recut(args):
     row["state"] = "cut"
     row["updated"] = stamp()
     row["note"] = note
-    write_tsv(POOL, POOL_COLS, pool)
+    poolstore.write_pool(pool)
     print(f"RECUT {card}: {note}")
     return 0
 
@@ -1496,7 +1497,7 @@ def verify_sums(d):
 
 
 def intake(args):
-    pool = read_tsv(POOL, POOL_COLS)
+    pool = poolstore.read_pool()
     rows = read_tsv(RETURNS, RETURN_COLS)
     known = {r["return_id"]: r for r in rows}
     new = []
@@ -1536,7 +1537,7 @@ def intake(args):
     # the pool, or one placed inside the stall window.  The 588 archived returns are the baseline
     # record and do not each get a letter.
     os.makedirs(ANSWERS, exist_ok=True)
-    live_cards = {r["card"] for r in read_tsv(POOL, POOL_COLS)}
+    live_cards = {r["card"] for r in poolstore.read_pool()}
     placed = placed_cards()
     answered = 0
     for r in rows:
@@ -1641,7 +1642,7 @@ def placed_cards():
     out = {}
     for r in read_tsv(PLACED, PLACED_COLS):
         out[r["card"]] = (r["lab"], r["cut_ts"])
-    for r in read_tsv(POOL, POOL_COLS):
+    for r in poolstore.read_pool():
         if r["state"] in ("cut", "applied") and r["card"] not in out:
             out[r["card"]] = (r["lab"], r["updated"])
     path = os.path.join(ROOT, "docs", "DISPATCH.tsv")
@@ -1707,7 +1708,7 @@ def recheck_evidence(rows):
 def measure(args):
     root, label, sha = product_tree(args.product)
     apply_rows = read_tsv(os.path.join(FEED, "apply.tsv"), APPLY_COLS)
-    pool = read_tsv(POOL, POOL_COLS)
+    pool = poolstore.read_pool()
     rows = expand_combined(recheck_evidence(read_tsv(RETURNS, RETURN_COLS)))
     write_tsv(RETURNS, RETURN_COLS, rows)
     placed = placed_cards()
@@ -1812,7 +1813,7 @@ def manifest_names_sha(card, sha):
 
 
 def stalls(args, stats, round_no, label):
-    pool = read_tsv(POOL, POOL_COLS)
+    pool = poolstore.read_pool()
     rows = read_tsv(RETURNS, RETURN_COLS)
     placed = placed_cards()
     found = []
@@ -1978,7 +1979,7 @@ def print_local_state():
 
 def status(args):
     rounds = read_tsv(ROUNDS, ROUND_COLS)
-    pool = read_tsv(POOL, POOL_COLS)
+    pool = poolstore.read_pool()
     if not rounds:
         print("no rounds recorded yet")
         return 0

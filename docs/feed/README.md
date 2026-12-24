@@ -131,6 +131,22 @@ capped at 40, and the full list is in `STALLS.md`.
 - The product tree the round reads is named in every row it writes. A round run from a snapshot says
   so in `product_ref`, and its candidates must be re-read at the live tip before a cut.
 
+## The pool's two halves
+
+The bridge is public, so `pool.tsv` carries identity and state and nothing else: `card`, `lab`, `state`,
+`title` (the failure class the candidate was mined for, never a location), `updated`. The coordinates a
+cut needs - the product path, the line number, the line's sha1, the base and post sha256, the
+`product_ref`, the note, the consumer count and the miner that found it - live in the private store
+beside the private assignments:
+
+    .private/pool-coordinates.tsv        (git-ignored; $FEED_POOL_COORDS overrides the path)
+
+`docs/feed/poolstore.py` joins the two on `card`, so `read_pool()` returns the row a caller already
+knew and `write_pool(rows)` splits it again. A clone without the private half cannot cut - it is not a
+clone that publishes. `tools/check-feed-coordinates.py` fails the cut when a public feed ledger names a
+path, a line, a digest or a product reference; the ledgers that carried them before the gate went in
+are counted in `tools/feed-coordinates-baseline.txt` and may only shrink.
+
 ## Card ids: the feed owns 1ns-4xx and in2-3xx
 
 The desk keeps `1ns-3xx` and `in2-2xx`. The feed issues only `1ns-400+` and `in2-300+`, and `cut`
@@ -140,7 +156,8 @@ renamed to a free id in the feed's block; the refusal names the next free one.
 ## Files
 
     feed.py        the program (Python 3 standard library only)
-    pool.tsv       standing candidates, one row per candidate
+    pool.tsv       standing candidates, one row per candidate: card, lab, state, title, updated
+    poolstore.py   the pool's two halves: the row above on the bridge, its coordinates off it
     mined.tsv      every product line ever judged, so nothing is judged twice
     returns.tsv    every return directory, with its state and its path
     rounds.tsv     the measurement, one row per lab per round
