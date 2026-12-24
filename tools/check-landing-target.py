@@ -34,6 +34,14 @@ import re
 import subprocess
 import sys
 
+try:
+    import git_depth
+except ImportError:  # run from another directory: the module sits beside this file
+    import os as _os, sys as _sys
+    _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+    import git_depth
+
+
 # A row written under the private-landing format is in scope whether it is dispatched or landed: the rule's value is highest
 # after a card lands, because that is when someone wants to find what it became. Rows written before the format are the
 # baseline's business, not this set's.
@@ -447,6 +455,9 @@ def has_target_without_the_exception_list(text, card=None, repo=None):
 
 
 def main():
+    _refused = git_depth.refuse_if_shallow("check-landing-target")
+    if _refused:
+        return _refused
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", default=DEFAULT_BASE,
                     help="the ref this push is based on; scope is the rows this push changed against it")

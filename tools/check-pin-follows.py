@@ -32,6 +32,14 @@ import re
 import subprocess
 import sys
 
+try:
+    import git_depth
+except ImportError:  # run from another directory: the module sits beside this file
+    import os as _os, sys as _sys
+    _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+    import git_depth
+
+
 TODAY = "2026-12-24"
 DISPATCH = "docs/DISPATCH.tsv"
 CLEARANCE = "docs/bridge/CLEARANCE.tsv"
@@ -112,6 +120,20 @@ def repo_named_by_packet(packet_dir, pin):
     return ""
 
 
+def repos_asked():
+    """The repositories this run actually asked, and the ones it could not.
+
+    A line that names a repository it never read is the same blindness as a gate that measures its own
+    absence (main, 2026-12-25): the message said "not reachable at any ref in repos=bridge,gorav,instinct"
+    while gorav and instinct were never named in the box, so nothing in them was read at all.
+    """
+    named, missing = ["bridge"], []
+    for n, e, d in PRODUCT_REPOS:
+        path = os.environ.get(e, d)
+        (named if (path and pathlib.Path(path).is_dir()) else missing).append(n)
+    return named, missing
+
+
 def resolve_where(pin, packet_dir=""):
     """(repo, ok) for a pin, asked of the repo the packet names first, then this tree, then the products."""
     named = repo_named_by_packet(packet_dir, pin)
@@ -180,9 +202,13 @@ def queue_rows(known_path):
                 # repositories that were asked and the date, and it never counts as a pass (2026-12-24).
                 named_state = "pin-unresolvable" in note.lower()
                 out["unresolvable_named" if named_state else "unresolvable"] += 1
+                asked, missing = repos_asked()
+                where_txt = ",".join([where] if where else asked)
+                if missing and not where:
+                    where_txt += " (%s NOT NAMED in this box: nothing in %s was read)" % (
+                        ",".join(missing), "them" if len(missing) > 1 else "it")
                 print("PIN_UNRESOLVABLE %s line %d %s: pins %s, which is not reachable at any ref in "
-                      "repos=%s (checked %s)%s" % (f, i, card, pin, ",".join(
-                          [where] if where else []) or "bridge,gorav,instinct", TODAY,
+                      "repos=%s (checked %s)%s" % (f, i, card, pin, where_txt, TODAY,
                           " - the row names this state itself, so it is printed and is not a pass" if named_state
                           else " - the row names no such state, so it is red"))
                 continue
@@ -218,6 +244,9 @@ def queue_rows(known_path):
 
 
 def main(argv=None):
+    _refused = git_depth.refuse_if_shallow("check-pin-follows")
+    if _refused:
+        return _refused
     ap = argparse.ArgumentParser()
     ap.add_argument("--dispatch", default=DISPATCH)
     ap.add_argument("--clearance", default=CLEARANCE)

@@ -39,6 +39,14 @@ import subprocess
 import sys
 from pathlib import Path
 
+try:
+    import git_depth
+except ImportError:  # run from another directory: the module sits beside this file
+    import os as _os, sys as _sys
+    _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+    import git_depth
+
+
 ROOT = Path(__file__).resolve().parent.parent
 FILES = [
     'docs/DISPATCH.tsv',
@@ -164,6 +172,9 @@ def packets():
 
 
 def main():
+    _refused = git_depth.refuse_if_shallow("check-public-coordinates")
+    if _refused:
+        return _refused
     totals = {'product_sha': 0, 'product_file': 0, 'file_line': 0, 'symbol_line': 0, 'sources_path': 0,
               'code_case': 0}
     red_lines = 0

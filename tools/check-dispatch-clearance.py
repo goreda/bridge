@@ -28,6 +28,14 @@ import os
 import subprocess
 import sys
 
+try:
+    import git_depth
+except ImportError:  # run from another directory: the module sits beside this file
+    import os as _os, sys as _sys
+    _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+    import git_depth
+
+
 DISPATCH = "docs/DISPATCH.tsv"
 CLEARANCE = "docs/bridge/CLEARANCE.tsv"
 
@@ -36,6 +44,9 @@ RULE_FROM = "2026-12-23T15:57:00+03:00"
 
 
 def main():
+    _refused = git_depth.refuse_if_shallow("check-dispatch-clearance")
+    if _refused:
+        return _refused
     with open(DISPATCH, encoding="utf-8") as fh:
         rows = list(csv.DictReader(fh, delimiter="\t"))
     clear = {}

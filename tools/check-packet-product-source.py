@@ -25,6 +25,14 @@ import re
 import subprocess
 import sys
 
+try:
+    import git_depth
+except ImportError:  # run from another directory: the module sits beside this file
+    import os as _os, sys as _sys
+    _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+    import git_depth
+
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASELINE = ROOT / "tools" / "packet-product-source-baseline.txt"
 # A baseline is only comparable against the population it was measured over, and this population depends on a tree
@@ -119,6 +127,9 @@ def read_tsv(path):
 
 
 def main(argv=None):
+    _refused = git_depth.refuse_if_shallow("check-packet-product-source")
+    if _refused:
+        return _refused
     ap = argparse.ArgumentParser()
     ap.add_argument("--write-baseline", action="store_true")
     # 2026-12-25: no default local working-copy path in a public repository; the tree is named by the run.

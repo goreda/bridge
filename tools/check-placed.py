@@ -52,6 +52,14 @@ import os
 import subprocess
 import sys
 
+try:
+    import git_depth
+except ImportError:  # run from another directory: the module sits beside this file
+    import os as _os, sys as _sys
+    _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+    import git_depth
+
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PLACED = os.path.join(ROOT, "docs", "feed", "placed.tsv")
 DISPATCH = os.path.join(ROOT, "docs", "DISPATCH.tsv")
@@ -189,6 +197,9 @@ def has_packet(ref, packet):
 
 
 def main(argv):
+    _refused = git_depth.refuse_if_shallow("check-placed")
+    if _refused:
+        return _refused
     ap = argparse.ArgumentParser(description="every placed row names a packet that exists")
     ap.add_argument("--ref", default="origin/main")
     ap.add_argument("--prune", action="store_true",

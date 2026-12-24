@@ -35,6 +35,14 @@ import re
 import subprocess
 import sys
 
+try:
+    import git_depth
+except ImportError:  # run from another directory: the module sits beside this file
+    import os as _os, sys as _sys
+    _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+    import git_depth
+
+
 # Words that mark a quoted message as an instruction to the desk rather than an answer from the lab.
 ROUTING = re.compile(r'\b(?:run them|run these|run it|report each|report back|report the verdict|yours now|in that order|here are|hand(?:ed)? over|execute them|place them)\b', re.I)
 
@@ -177,6 +185,9 @@ def need(header, name, ledger):
 
 
 def main():
+    _refused = git_depth.refuse_if_shallow("verify-croupier")
+    if _refused:
+        return _refused
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", default="", help="bridge checkout (default: this file's repo)")
     ap.add_argument("--gor-repo", default="", help="goreda/gorav clone, for gorav rows")
