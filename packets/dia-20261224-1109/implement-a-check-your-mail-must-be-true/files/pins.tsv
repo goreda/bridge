@@ -1,0 +1,2 @@
+source	shipped_file	lines	bytes	sha256	what
+middots base	-	-	-	-	the base revision, its files and their hashes travel in the private assignment (rule 196); nothing about them is in this packet

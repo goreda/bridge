@@ -1,0 +1,6 @@
+arm	breaks
+arm1	the-send-failure-is-stated
+arm2	the-page-discloses-no-account
+arm3	capture-count-is-the-cards-count
+arm4	each-check-has-its-own-name
+arm5	each-field-is-carried-once
