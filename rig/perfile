@@ -212,14 +212,6 @@ def main():
     except OSError:
         pass
     stubout = work / "stubout"
-    # The module pass writes stubout beside the modules it stubs. When --work and --stub-modules name two
-    # different directories (a gate that reuses one work dir for several trees does), reading stubout from
-    # --work alone finds nothing and every file reports "no such module" for each stubbed module: a gate
-    # that measures nothing and prints red (main, 2026-12-25).
-    if not stubout.is_dir():
-        alt = Path(args.stub_modules).parent / "stubout" if args.stub_modules else None
-        if alt and alt.is_dir():
-            stubout = alt
     submods = [d for d in sorted(modout.glob("*")) if d.is_dir()
                and list(d.glob("*.swiftmodule"))] if modout.is_dir() else []
     for d in (stubmod, modout, cache, *submods):

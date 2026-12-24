@@ -46,6 +46,39 @@ else
   exit 1
 fi
 
+# One push at a time. Two seats pushing at once used to race: each ran a ~70 s prepush, and whichever
+# finished second got a non-fast-forward and started again - a queue that pretended to be luck. The
+# lock covers the whole path (fetch, rebase, prepush, push), so a second seat waits instead of racing.
+# flock is util-linux; the lock file lives in the git dir, so it is per-clone and never committed.
+lock_wait="${BRIDGE_PUSH_LOCK_WAIT:-900}"
+gitdir="$(git rev-parse --git-dir)" || { echo "bridge-push: REFUSED - cannot resolve the git dir for the lock."; exit 1; }
+lockfile="$gitdir/bridge-push.lock"
+exec 9>"$lockfile" || { echo "bridge-push: REFUSED - cannot open $lockfile"; exit 1; }
+if [ -s "$lockfile" ]; then
+  echo "bridge-push: waiting for the push lock; holder: $(cat "$lockfile" 2>/dev/null || echo unknown)"
+fi
+if ! flock -w "$lock_wait" 9; then
+  echo "bridge-push: REFUSED - the push lock was held for ${lock_wait}s; holder: $(cat "$lockfile" 2>/dev/null || echo unknown)"
+  echo "  Nothing was pushed. Re-run when the other seat has finished."
+  exit 1
+fi
+printf 'pid=%s host=%s since=%s\n' "$$" "$(hostname 2>/dev/null || echo -)" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$lockfile"
+
+# Fetch and rebase under the lock, so the tree prepush measures is the tree that will push. A conflict
+# stops here rather than at the push, and says so.
+if [ "${BRIDGE_PUSH_NO_REBASE:-0}" != "1" ]; then
+  if git fetch -q origin "$ref" 2>/dev/null; then
+    if ! git merge-base --is-ancestor "origin/$ref" HEAD 2>/dev/null; then
+      echo "bridge-push: HEAD is behind origin/$ref; rebasing onto it before prepush."
+      if ! git -c user.name=goreda -c user.email=goreda@users.noreply.github.com rebase "origin/$ref" >/dev/null 2>&1; then
+        git rebase --abort >/dev/null 2>&1 || true
+        echo "bridge-push: REFUSED - the rebase onto origin/$ref conflicted and was aborted. Nothing was pushed."
+        exit 1
+      fi
+    fi
+  fi
+fi
+
 head="$(git rev-parse HEAD)"
 want="$(git rev-parse "$rev")"
 if [ "$head" != "$want" ]; then
