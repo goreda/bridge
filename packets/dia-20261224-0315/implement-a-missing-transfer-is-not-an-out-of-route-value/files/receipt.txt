@@ -1,0 +1,13 @@
+PASS claim_fields_are_listed
+PASS no_product_coordinate_in_the_public_half
+PASS no_product_source_in_the_packet
+PASS pins_carry_no_base
+PASS spec_uses_the_withheld_base_form
+COORD_SCAN files=12 excluded=2 hits=0
+PASS keeps-the-shape-capture-is-green capture=files/fixtures/capture-shape.txt rc=0 pass=5 fail=0
+PASS reverse-arm1-red-on-its-own-check-only expected=the-site-field-is-carried got=the-site-field-is-carried
+PASS reverse-arm2-red-on-its-own-check-only expected=the-read-tag-still-wins got=the-read-tag-still-wins
+PASS reverse-arm3-red-on-its-own-check-only expected=capture-count-is-the-cards-count got=capture-count-is-the-cards-count
+PASS reverse-arm4-red-on-its-own-check-only expected=each-check-has-its-own-name got=each-check-has-its-own-name
+PASS reverse-arm5-red-on-its-own-check-only expected=each-field-is-carried-once got=each-field-is-carried-once
+RECEIPT implement-a-missing-transfer-is-not-an-out-of-route-value wrapper_checks=11 capture_expected=5 fail=0 mode=synthetic
