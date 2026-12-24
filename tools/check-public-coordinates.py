@@ -14,7 +14,8 @@ pointer to a bridge directory, not a coordinate of the private tree - and any he
 (`git cat-file -t`), because that is a bridge pin written in a queue row rather than a digest of the private tree.
 
 A gate limits its count to what it actually measured. A gate that over-counts is as wrong as one that under-counts
-(main, 2026-12-24). Two corrections came from intake against the first version: 846 of its sha hits were this repo's own
+Before a pattern is kept, its false positives are read first - a clock stamp and a packet-document anchor were the
+first two. Two corrections came from intake against the first version: 846 of its sha hits were this repo's own
 commits, now exempt through `git cat-file -t`, and the extension-less `Symbol :123` shape was invisible to it.
 """
 import re
@@ -39,10 +40,11 @@ FILES = [
 HEX = re.compile(r'(?<![0-9a-f])[0-9a-f]{7,40}(?![0-9a-f])')
 PRODUCT_FILE = re.compile(r'\b[A-Za-z][\w-]*\.(?:swift|mjs|mts|kt|java|mm|cpp|cc)\b')
 FILE_LINE = re.compile(r'\b[\w.-]+\.(?:swift|mjs|mts)\s*:\d+')
-# A product symbol and a line number, extension optional: `Checker :15-32`, `PumpStats :7`, `SPEC:15`. The
-# space before the colon is a writing difference, not a class difference (main, 2026-12-24). The two patterns above
+# A product symbol and a line number, extension optional: `Checker :15-32`, `PumpStats :7`. The space before the
+# colon is required: without it the pattern counts clock stamps (`Dispatch21:05`) and packet-document anchors
+# (`SPEC:15`, `README:74`). Checked against its own false positives before it was kept (intake, 2026-12-24). The two patterns above
 # both require a file extension, so this shape was invisible to the first version of this gate (intake, 2026-12-24).
-SYMBOL_LINE = re.compile(r'\b[A-Z][A-Za-z0-9_]+\s*:\d+(?:-\d+)?')
+SYMBOL_LINE = re.compile(r'\b[A-Z][A-Za-z0-9_]+\s+:\d+(?:-\d+)?')
 SOURCES_PATH = re.compile(r'\bSources/[\w./-]+')
 PACKET = re.compile(r'packets/[\w./-]+')
 PACKET_STAMP = re.compile(r'dia-\d{8}-\d{4}')
