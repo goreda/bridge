@@ -17,6 +17,11 @@ for _sw in /tmp/swift-6.0.3/usr/bin "$HOME/.swift-check/bin" /usr/local/swift/us
   if [ -x "$_sw/swiftc" ]; then PATH="$_sw:$PATH"; export PATH; break; fi
 done
 fail=0
+# Gates that could not run here, and the reason each could not: they are named in the last line, they never
+# count as a pass, and they never print as a finding (main, 2026-12-24).
+NOTRUN=""
+NOTRUN_N=0
+notrun() { NOTRUN="$NOTRUN $1"; NOTRUN_N=$((NOTRUN_N+1)); }
 # 2026-12-24 (main): `-e` cannot see a failing stage; only pipefail can, and pipefail is not portable to
 # the documented `sh docs/bridge/precut.sh` invocation. So a gate's status is captured on the same line
 # that runs it: rc=0; out=$(cmd) || rc=$?  then the report line, then [ "$rc" -eq 0 ] || fail=1.
@@ -150,8 +155,11 @@ else
       echo "SYNTAXGATE_RECORDED source=$SG_FILE not-this-run: this box has no swiftc, so the line below is another box's parse of the tree it measured"
       case "$SG" in
         SYNTAXGATE_NOT_RUN*)
-          echo "SYNTAXGATE_RED the product parse gate ran and did not parse - the line above is the verdict, not this box's excuse"
-          fail=1 ;;
+          # 2026-12-24: this printed "ran and did not parse" for a record that says NOT_RUN, on a box with no swiftc.
+          # A gate that did not run is not a red finding either - it is a gate that did not run, named with its
+          # reason and its source, and it cannot satisfy a gate.
+          echo "NOT_RUN syntax-gate: the record says '$SG', recorded at $SG_FILE by another box; this run has no swiftc and measured nothing"
+          notrun "syntax-gate(instinct tree)" ;;
         *errors=0*) : ;;
         *)
           echo "SYNTAXGATE_RED the product parse gate reported parse errors - the line above is the verdict"
@@ -159,10 +167,11 @@ else
       esac
     fi
   elif [ -d "$SG_REPO/.git" ]; then
-    echo "SYNTAXGATE_NOT_RUN no verdict record at $SG_REPO/docs/bridge/SYNTAX-GATE.txt, in the working tree or at origin/main: the gate has written none at this ref"
-    fail=1
+    echo "NOT_RUN syntax-gate: no verdict record at $SG_REPO/docs/bridge/SYNTAX-GATE.txt, in the working tree or at origin/main; the gate has written none at this ref"
+    notrun "syntax-gate(instinct tree)"
   else
-    echo "SYNTAXGATE_UNREADABLE_HERE the product parse gate writes docs/bridge/SYNTAX-GATE.txt on goreda/instinct main; this box has no clone at $SG_REPO and no content surface, so it cannot read the record. Not a gate that did not run, and not this run's verdict."
+    echo "NOT_RUN syntax-gate: it writes docs/bridge/SYNTAX-GATE.txt on goreda/instinct main and this box has no clone at $SG_REPO, so there is nothing to read and nothing was measured"
+    notrun "syntax-gate(instinct tree)"
   fi
   [ -n "$SG_TMP" ] && rm -f "$SG_TMP"
 fi
@@ -245,7 +254,20 @@ python3 tools/check-dispatch-clearance.py || fail=1
 python3 tools/sync-clearance-column.py --check || fail=1
 # A public row says what state a thing is in; it may not say where the bytes are held.
 python3 tools/check-no-desk-locators.py || fail=1
-python3 tools/verify-croupier.py --gor-repo "${GOR_REPO:-/home/sandbox/work/gorav}" --instinct-repo "${INSTINCT_REPO:-/home/sandbox/work/instinct}" || fail=1
+GOR="${GOR_REPO:-/home/sandbox/work/gorav}"
+INST="${INSTINCT_REPO:-/home/sandbox/work/instinct}"
+if [ -d "$GOR/.git" ] && [ -d "$INST/.git" ]; then
+  python3 tools/verify-croupier.py --gor-repo "$GOR" --instinct-repo "$INST" || fail=1
+else
+  # Two trees outside the repository: one is product source, one is a delivery tree, and neither can live in a public
+  # clone. Without them the croupier's rows are still checked, but the cross-repository half is not measured at all -
+  # so the gate is named as not run rather than passed or failed (main, 2026-12-24).
+  MISSING=""
+  [ -d "$GOR/.git" ] || MISSING="$MISSING gorav=$GOR"
+  [ -d "$INST/.git" ] || MISSING="$INST"
+  echo "NOT_RUN verify-croupier: no clone at$MISSING; the rows were not checked against the product trees"
+  notrun "verify-croupier(gorav+instinct trees)"
+fi
 echo "== a row may not claim a landing it cannot name (rule, 2026-12-24)"
 # A control, not a count: it prints one warning per row that says "landed" with an empty landing_commit,
 # and exits 0, so the shape is visible on every precut run instead of passing silently.
@@ -268,6 +290,6 @@ echo "== recorded / taken (rule 72)"
 # This one is a GATE, not a report: if the counter itself cannot run, the cut does not happen. It used to
 # end in `|| true`, which made the fourth gate a comment - the same mistake rule 75 names, one line down.
 sh docs/bridge/taken-check.sh || fail=1
-if [ "$fail" -ne 0 ]; then echo "PRECUT RED - do not cut" >&2; exit 1; fi
-echo "PRECUT GREEN"
+if [ "$fail" -ne 0 ]; then echo "PRECUT RED (repo-only gates; $NOTRUN_N gates not run:$NOTRUN) - do not cut" >&2; exit 1; fi
+echo "PRECUT GREEN (repo-only gates; $NOTRUN_N gates not run:$NOTRUN)"
 

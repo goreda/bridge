@@ -1,0 +1,5 @@
+# The corpus the baseline was measured over (main, 2026-12-24). A run whose counts differ is not comparable:
+# the population depends on a tree outside this repository, so a difference is a different corpus, not a finding.
+packets_carrying=695
+files=4065
+bytes=38135578

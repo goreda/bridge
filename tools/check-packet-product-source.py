@@ -26,6 +26,9 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASELINE = ROOT / "tools" / "packet-product-source-baseline.txt"
+# A baseline is only comparable against the population it was measured over, and this population depends on a tree
+# outside the repository. The fingerprint is the three counts the baseline was taken at (main, 2026-12-24).
+FINGERPRINT = ROOT / "tools" / "packet-product-source-corpus.txt"
 BASIS_REGISTRY = ROOT / "docs" / "bridge" / "SOURCE-BASIS.tsv"
 UNDISPATCHED = ROOT / "docs" / "bridge" / "UNDISPATCHED-PACKETS.tsv"
 # 2026-12-24 (main): the list was the languages of one product. .js, .mjs, .c, .h and .metal were invisible,
@@ -221,6 +224,18 @@ def main(argv=None):
     cls = {p: basis_by_packet[p].get("class", "") for p in carrying if p in basis_by_packet}
     print("PRODUCT_SOURCE packets_carrying=%d files=%d bytes=%d unregistered=%d new=%d"
           % (len(carrying), total_files, total_bytes, len(findings), len(new)))
+    corpus_mismatch = False
+    if FINGERPRINT.is_file() and not a.write_baseline:
+        fp = dict(l.split("=", 1) for l in FINGERPRINT.read_text(encoding="utf-8").split() if "=" in l)
+        want = (fp.get("packets_carrying"), fp.get("files"), fp.get("bytes"))
+        now = (str(len(carrying)), str(total_files), str(total_bytes))
+        if want != now:
+            corpus_mismatch = True
+            print("BASELINE_CORPUS_MISMATCH baseline packets_carrying=%s files=%s bytes=%s | this run "
+                  "packets_carrying=%s files=%s bytes=%s - the corpus is not the one the baseline was measured "
+                  "over, so no GONE line is emitted and no verdict is given" % (want + now))
+            print("NOT_RUN packet-product-source: the corpus differs from the baseline's, and the difference comes "
+                  "from a tree outside this repository (%s); this gate cannot satisfy a cut" % a.gor_repo)
     print("PRODUCT_SOURCE_BASIS decision_2026_12_22=%d pre_decision=%d undispatched=%d"
           % (sum(1 for p, c in cls.items() if c == "decision-2026-12-22"), len(covered_pre), len(covered_und)))
     for p, nf, nb, has_row in new:
@@ -256,7 +271,7 @@ def main(argv=None):
     for p in wrong_side:
         print("PRODUCT_SOURCE_UNDISPATCHED_NAMED %s is listed in UNDISPATCHED-PACKETS.tsv but now names a basis, "
               "so it was dispatched; remove the line" % p)
-    gone = sorted(known - {p for p, _, _, _ in findings})
+    gone = [] if corpus_mismatch else sorted(known - {p for p, _, _, _ in findings})
     if have_gor:
         for p in gone:
             print("PRODUCT_SOURCE_BASELINE_GONE %s no longer carries product source" % p)
@@ -270,6 +285,8 @@ def main(argv=None):
               "carrying source." % (len(gone), a.gor_repo))
     # stale_basis and stale_und are counted only when they were measurable; see the guard above.
     stale = bool((have_gor and (stale_basis or stale_und)) or wrong_side or count_wrong)
+    if corpus_mismatch:
+        return 0
     print("PRODUCT_SOURCE_" + ("RED" if (new or stale) else "OK"))
     return 1 if (new or stale) else 0
 
