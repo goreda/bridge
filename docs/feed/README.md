@@ -140,6 +140,8 @@ cut needs - the product path, the line number, the line's sha1, the base and pos
 beside the private assignments:
 
     .private/pool-coordinates.tsv        (git-ignored; $FEED_POOL_COORDS overrides the path)
+    .private/mined.tsv                   every product line ever judged, so nothing is judged twice
+                                         (git-ignored; $FEED_MINED_PATH overrides the path)
 
 `docs/feed/poolstore.py` joins the two on `card`, so `read_pool()` returns the row a caller already
 knew and `write_pool(rows)` splits it again. A clone without the private half cannot cut - it is not a
@@ -158,7 +160,6 @@ renamed to a free id in the feed's block; the refusal names the next free one.
     feed.py        the program (Python 3 standard library only)
     pool.tsv       standing candidates, one row per candidate: card, lab, state, title, updated
     poolstore.py   the pool's two halves: the row above on the bridge, its coordinates off it
-    mined.tsv      every product line ever judged, so nothing is judged twice
     returns.tsv    every return directory, with its state and its path
     rounds.tsv     the measurement, one row per lab per round
     STALLS.md      appended stall lines: link, subject, detail, fix attempted

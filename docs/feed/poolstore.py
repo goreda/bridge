@@ -28,6 +28,10 @@ ROOT = os.path.dirname(os.path.dirname(FEED))
 POOL = os.path.join(FEED, "pool.tsv")
 
 PUBLIC_COLS = ["card", "lab", "state", "title", "updated"]
+# `mined.tsv` is the second ledger that is all coordinates: every product line ever judged, keyed by
+# the line's own sha1. It has no public half worth keeping - a row without its file and line cannot
+# stop a line being judged twice - so the whole file lives off the bridge.
+MINED_COLS = ["file", "line_sha1", "line_no", "card", "state", "note"]
 PRIVATE_COLS = ["card", "file", "line_no", "line_sha1", "pattern", "base_sha256",
                 "post_sha256", "packet", "product_ref", "note", "consumers", "miner"]
 # The joined shape the rest of the feed code reads. Kept in one place so a new column is added here
@@ -39,6 +43,18 @@ ALL_COLS = ["card", "lab", "state", "file", "line_no", "line_sha1", "pattern",
 
 def coords_path():
     return os.environ.get("FEED_POOL_COORDS") or os.path.join(ROOT, ".private", "pool-coordinates.tsv")
+
+
+def mined_path():
+    return os.environ.get("FEED_MINED_PATH") or os.path.join(ROOT, ".private", "mined.tsv")
+
+
+def read_mined():
+    return read_tsv(mined_path(), MINED_COLS)
+
+
+def write_mined(rows):
+    write_tsv(mined_path(), MINED_COLS, rows)
 
 
 def read_tsv(path, cols):

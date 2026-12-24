@@ -64,7 +64,7 @@ INBOX = {"1ns": "INBOX-1NS.md", "in2": "INBOX-IN2TINCT.md"}
 DEFAULT_TARGET = 20                     # until a lab states a number, supply well above what it runs
 PLACED = os.path.join(FEED, "placed.tsv")
 PLACED_COLS = ["card", "lab", "packet", "cut_ts", "post_sha256"]
-MINED_COLS = ["file", "line_sha1", "line_no", "card", "state", "note"]
+MINED_COLS = poolstore.MINED_COLS
 RETURN_COLS = ["card", "lab", "return_id", "dir", "state", "evidence", "note", "ts"]
 ROUND_COLS = ["round", "ts", "lab", "pool", "placed", "claimed", "returned", "applied",
               "stalls", "product_ref"]
@@ -426,7 +426,10 @@ def mine(args):
         return 1
     targets = parse_package(root)
     pool = poolstore.read_pool()
-    mined = read_tsv(MINED, MINED_COLS)
+    mined = poolstore.read_mined()
+    if not os.path.isfile(poolstore.mined_path()):
+        print(f"MINED: no private mined store at {poolstore.mined_path()} - every line is unjudged here, "
+              f"so this run can judge a line twice. Set FEED_MINED_PATH or place the file.")
     repaired = repair_line_identity(root, pool, mined)
     if repaired:
         print(f"MINE identity: {repaired} documented-refusal row(s) re-keyed to the line they point at")
@@ -497,7 +500,7 @@ def mine(args):
                 break
     doc_stats = mine_documented_refusals(root, label, pool, mined, seen, files, added, per_file)
     poolstore.write_pool(pool)
-    write_tsv(MINED, MINED_COLS, mined)
+    poolstore.write_mined(mined)
     print(f"MINE class2 documented-refusal: {doc_stats['found']} candidate(s), "
           f"{doc_stats['killed']} killed with the caller that surfaces them")
     print(f"MINE {label}: new candidates 1ns={added['1ns']} in2={added['in2']}; "
@@ -1193,7 +1196,7 @@ def reject(args):
         print("REJECT refused: a kill without a reason is not a kill")
         return 1
     pool = poolstore.read_pool()
-    mined = read_tsv(MINED, MINED_COLS)
+    mined = poolstore.read_mined()
     hit = False
     for r in pool:
         if r["card"] == args.card:
@@ -1216,7 +1219,7 @@ def reject(args):
     if os.path.isdir(spec):
         shutil.rmtree(spec)
     poolstore.write_pool(pool)
-    write_tsv(MINED, MINED_COLS, mined)
+    poolstore.write_mined(mined)
     print(f"REJECT {args.card}: {reason}")
     return 0
 
@@ -1260,7 +1263,10 @@ def cut(args):
         print("CUT: no product tree")
         return 1
     pool = poolstore.read_pool()
-    mined = read_tsv(MINED, MINED_COLS)
+    mined = poolstore.read_mined()
+    if not os.path.isfile(poolstore.mined_path()):
+        print(f"MINED: no private mined store at {poolstore.mined_path()} - every line is unjudged here, "
+              f"so this run can judge a line twice. Set FEED_MINED_PATH or place the file.")
     specs = load_specs()
     built = []
     waiting = []
@@ -1358,7 +1364,7 @@ def cut(args):
                 m["card"] = card
         built.append(card)
     poolstore.write_pool(pool)
-    write_tsv(MINED, MINED_COLS, mined)
+    poolstore.write_mined(mined)
     print(f"CUT {label}: {len(built)} packet(s) built" + (": " + ", ".join(built) if built else ""))
     if waiting:
         print(f"CUT: {len(waiting)} spec(s) waiting for their acceptance test "
@@ -1967,7 +1973,7 @@ def print_local_state():
         return
     # The round writes these itself every time; they are not evidence of unlanded work.
     generated = {"docs/feed/STALLS.md", "docs/feed/rounds.tsv", "docs/feed/capacity.tsv",
-                 "docs/feed/returns.tsv", "docs/feed/mined.tsv", "docs/feed/pool.tsv"}
+                 "docs/feed/returns.tsv", "docs/feed/pool.tsv"}
     files = [f for f in out.stdout.split() if f and f not in generated]
     if not files:
         print("LOCAL: clean - docs/feed matches origin/main")

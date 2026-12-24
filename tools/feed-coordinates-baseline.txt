@@ -1,10 +1,12 @@
-# Feed ledgers that already carried product coordinates when the gate went in (2026-12-24).
-# One line per ledger: path, the rows flagged today, and what the coordinates are. The count may
-# only shrink; a ledger not named here must have none, and docs/feed/pool.tsv is the one already
-# migrated (its coordinates moved to the private store, see docs/feed/poolstore.py).
-docs/feed/apply.tsv	5	5 rows; coordinates carried since before the gate
-docs/feed/area-debt.tsv	2	2 rows; coordinates carried since before the gate
-docs/feed/mined.tsv	336	336 rows; coordinates carried since before the gate
-docs/feed/placed.tsv	369	382 rows; coordinates carried since before the gate
-docs/feed/returns.tsv	8	489 rows; coordinates carried since before the gate
-docs/feed/rounds.tsv	2	2 rows; coordinates carried since before the gate
+# Feed ledgers that still carry product coordinates on the public bridge (2026-12-24).
+# One line per ledger: path, rows flagged today, rows in the ledger, and the change that takes it
+# private. The count may only shrink and a ledger not named here must carry none. This list is a debt
+# with a date, not a resting state: each line names the change that ends it, and a ledger whose change
+# has landed leaves the list.
+# done: docs/feed/pool.tsv (turn134, coordinates in .private/pool-coordinates.tsv)
+# done: docs/feed/mined.tsv (turn135, whole file in .private/mined.tsv)
+docs/feed/placed.tsv	369	382	turn136: the whole file moves to .private/placed.tsv, its readers to poolstore
+docs/feed/returns.tsv	8	489	turn137: the paths its note column carries move to the private return store
+docs/feed/apply.tsv	5	5	turn138: the sha256 columns move to .private/apply-sha.tsv keyed by card
+docs/feed/rounds.tsv	2	2	turn139: product_ref moves to .private/rounds-product-ref.tsv keyed by round and lab
+docs/feed/area-debt.tsv	2	2	turn139: the two rows name a path in their note; the path moves private with rounds
