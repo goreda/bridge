@@ -255,6 +255,30 @@ def stage_replay():
     return "FAIL", "scenario replay exit %d: %s" % (rc, (counts or first(out, "rig:") or "no output"))
 
 
+def update_path_state(tree):
+    """The update path's own test: the tree's record test, run the way the install runs it.
+
+    A delivery criterion that stops at --integrity-only describes a record that is internally consistent and says
+    nothing about whether the update path will accept the tree. On 2026-12-22 an install refused on the owner's Mac
+    for exactly that gap, and on 2026-12-25 a tree whose manifest rows were 19 counts stale read as deliverable
+    because no arm ran the test that catches it. So the test runs here, and a tree that fails it is not
+    deliverable whatever the other arms say.
+
+    The test exits 0 even when a check fails (it prints FAIL), so the verdict reads its output, not only its exit.
+    """
+    test = Path(tree) / "Tests" / "Architecture" / "manifest_tree_test.py"
+    if not test.is_file():
+        return "NOTRUN", "the tree carries no Tests/Architecture/manifest_tree_test.py: the update path was not checked"
+    rc, out = run([sys.executable, test], cwd=tree, timeout=1800)
+    if rc == 0 and not re.search(r"^FAIL", out, re.M):
+        return "PASS", "the tree's own record test passes"
+    bad = [l for l in out.splitlines() if l.startswith("FAIL") or "mismatch" in l]
+    if bad:
+        return "FAIL", bad[0][:220]
+    tail = [l for l in out.strip().splitlines() if l.strip()]
+    return "FAIL", "the test exited %d and its last line is: %s" % (rc, tail[-1][:200] if tail else "no output")
+
+
 def delivery_disposition(stages, results, context):
     """(ready, blocking, not_run) under the delivery criterion, from the numbers the stages already printed.
 
@@ -274,6 +298,11 @@ def delivery_disposition(stages, results, context):
     A stage that is not PASS and does not fit one of those is blocking, and it is named with its own line.
     """
     blocking, not_run = [], []
+    update_status, update_detail = context.get("update_path", ("NOTRUN", "the update path was not measured"))
+    if update_status == "FAIL":
+        blocking.append("update-path: %s" % update_detail)
+    elif update_status != "PASS":
+        not_run.append("update-path: %s" % update_detail)
     for s in stages:
         status, detail = results.get(s, ("NOTRUN", "stage not run"))
         if status == "PASS":
@@ -529,8 +558,11 @@ def main():
     for s in stages:
         st, det = results.get(s, ("NOTRUN", "stage not run"))
         lines.append("stage %s %s %s" % (s, st, det))
+    update_status, update_detail = update_path_state(tree)
     ready, blocking, not_run = delivery_disposition(
-        stages, results, {"appmod": work / "appmod", "testtarget_reds": testtarget_reds})
+        stages, results, {"appmod": work / "appmod", "testtarget_reds": testtarget_reds,
+                          "update_path": (update_status, update_detail)})
+    lines.append("update-path %s %s" % (update_status, update_detail))
     lines.append("delivery %s" % ("READY" if ready else "NOT_READY"))
     lines.append("delivery-criterion %s" % DELIVERY_CRITERION)
     for item in blocking:
@@ -550,6 +582,7 @@ def main():
         print("verdict:   %-12s %-7s %s" % (s, st, det))
     if red:
         print("verdict: red because %s" % ", ".join(red))
+    print("verdict:   update-path %s %s" % (update_status, update_detail))
     print("verdict: delivery %s%s" % ("READY" if ready else "NOT_READY",
                                       "" if ready else " - blocking: " + blocking[0]))
     for item in not_run:

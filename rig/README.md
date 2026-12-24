@@ -53,6 +53,25 @@ What each clause is answered by:
   NOT_RUN with the corpus named as the reason; a red scenario blocks.
 - **the NOT_RUN list written out** - one `not-run` line per arm, with the stage's own measured line, so a reader
   of the verdict knows what the rig did not check rather than inferring it from a colour.
+- **the update path's own test** - the tree's `Tests/Architecture/manifest_tree_test.py`, run the way the install
+  runs it, is a fifth clause and the strictest: a tree that fails it is NOT_READY whatever the other arms say.
+  2026-12-22 is the precedent (an install refused on the owner's Mac while every arm here was quiet) and
+  2026-12-25 is the second (a tree with 19 stale manifest counts read as deliverable until this clause existed).
+  It exits 0 even when a check fails, so the verdict reads its FAIL line, not only its exit code.
+
+## The toolchain has to be on PATH, and the line belongs here
+
+The tree's own `tools/architecture.py` resolves `swift` from PATH (`ARCH_SWIFT` overrides it) to read the target
+graph. With no `swift` on PATH the graph is NOT_RUN, and the message it prints is `swift unavailable:
+PermissionError` - which reads like a denied binary and is really an absent one. On 2026-12-25 that line held a
+delivery for half an hour and turned the manifest into a stale record, on two seats at once. A gate that needs a
+tool must say where the tool is:
+
+    export PATH="$HOME/swift-6.0.3-RELEASE-ubuntu22.04/usr/bin:$PATH"
+    export ARCH_SWIFT="$HOME/swift-6.0.3-RELEASE-ubuntu22.04/usr/bin/swift"   # optional; PATH is enough
+
+With that on PATH the same run prints `ARCHITECTURE assessment=PASS graph=PASS findings=0` and
+`python3 tools/architecture.py --write` regenerates the manifest rows properly instead of failing closed.
 
 The exit code stays the verdict's, never the delivery line's: no flag turns a red verdict into exit 0. A caller
 that wants the delivery answer reads the `delivery` line, and two instincts comparing verdicts compare it too
