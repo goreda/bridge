@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Rule 195's negative test with ops' three inputs: listed+log green, listed+no log red, not listed red, no input NO_INPUT."""
+"""Rule 195's negative test with ops' three inputs: listed+log green, listed+no log red, not listed red, no input NO_INPUT.
+
+2026-12-24: the no-input case asserted exit 0 - the gate printed NO_INPUT and reported success while it could not read
+any of its three inputs, which is the same shape as a gate behind a pipe. The post-image from the ops seat returns 3
+there and its own proof shows both NO_INPUT lines with exit 3 when all three inputs are missing and VERDICT_TARGETS_OK
+with exit 0 when they are present. This test now asserts the stronger contract; it was written to the old one.
+"""
 import pathlib
 import subprocess
 import sys
@@ -28,7 +34,7 @@ def main():
     no_input = case(WF, [], [], inputs=False)
     ok = (green.returncode == 0 and no_log.returncode == 1 and "VERDICT_TARGET_NO_LOG beta" in no_log.stdout
           and not_listed.returncode == 1 and "VERDICT_TARGET_NOT_IN_WORKFLOW gamma" in not_listed.stdout
-          and no_input.returncode == 0 and "VERDICT_TARGETS_NO_INPUT" in no_input.stdout)
+          and no_input.returncode == 3 and "VERDICT_TARGETS_NO_INPUT" in no_input.stdout)
     print(("PASS" if ok else "FAIL") + f" listed+log={green.returncode} listed-no-log={no_log.returncode} not-listed={not_listed.returncode} no-input={no_input.returncode}")
     print("TEST_VERDICT_TARGETS_" + ("OK" if ok else "FAILED"))
     return 0 if ok else 1
