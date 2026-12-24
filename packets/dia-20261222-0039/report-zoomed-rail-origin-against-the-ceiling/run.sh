@@ -25,6 +25,11 @@ while IFS="$(printf '\t')" read -r arm expect; do
         echo "REVERSE $arm RED on its own diagnosis only ($expect), $afails of $checks"
     else
         echo "REVERSE $arm did not isolate its own diagnosis ($expect, $afails failed)"
+        # 2026-12-25: this set rc=1 and did not count the failure, so the RECEIPT line printed fail=0 while the script
+        # exited 1 - the verdict and the exit code disagreed, and a reader of the receipt saw a green. An arm that did
+        # not isolate its diagnosis is a failed check, so it is counted where the receipt reads it. Measured on a box
+        # with no swiftc: every arm lands here, which is how the disagreement became visible.
+        tfails=$((tfails+1))
         rc=1
     fi
 done < files/arms.tsv
