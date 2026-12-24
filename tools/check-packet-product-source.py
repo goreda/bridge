@@ -138,8 +138,17 @@ def main(argv=None):
         if p in known and p not in {f[0] for f in findings}:
             continue
     gone = sorted(known - {p for p, _, _, _ in findings})
-    for p in gone:
-        print("PRODUCT_SOURCE_BASELINE_GONE %s no longer carries product source" % p)
+    if have_gor:
+        for p in gone:
+            print("PRODUCT_SOURCE_BASELINE_GONE %s no longer carries product source" % p)
+    elif gone:
+        # In paths-only mode a baselined packet can drop out of the corpus because the run could not look at the
+        # product tree, not because it stopped carrying source. Reporting those as GONE would be a claim this run
+        # cannot support, and a reader could shrink the baseline on it - the damage the --write-baseline refusal
+        # already exists to prevent. So the claim is not made; the fact that it was not measured is printed.
+        print("PRODUCT_SOURCE_GONE_UNMEASURED %d baselined packet(s) are not compared in this mode: gone-detection "
+              "needs the product tree for basename matching, and %s is absent. Nothing here says they stopped "
+              "carrying source." % (len(gone), a.gor_repo))
     print("PRODUCT_SOURCE_" + ("RED" if new else "OK"))
     return 1 if new else 0
 
