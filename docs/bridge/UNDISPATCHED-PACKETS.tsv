@@ -1,0 +1,23 @@
+# Packets on this bridge that carry product source and have no DISPATCH row. They never went through
+# the desk, so no row was reconstructed for them: a row would be a record of a dispatch that did not
+# happen. The gate keeps this list honest in both directions - a source-bearing packet with no row
+# and no line here is red, and a line here whose packet no longer carries source is red too.
+packet	source_path	found_at	sweep
+packets/199ef/W-gdb-199eb-01	packets/199ef/W-gdb-199eb-01/PPController.swift	2026-12-24	product-source gate, four-tree default
+packets/199ef/W-gdb-199eb-02	packets/199ef/W-gdb-199eb-02/Source.swift	2026-12-24	product-source gate, four-tree default
+packets/199ef/W-gdb-199eb-04	packets/199ef/W-gdb-199eb-04/CropDetector.swift	2026-12-24	product-source gate, four-tree default
+packets/199ef/W-gdb-199eb-08	packets/199ef/W-gdb-199eb-08/PPController.swift	2026-12-24	product-source gate, four-tree default
+packets/199ef/W-gdb-199eb-10	packets/199ef/W-gdb-199eb-10/Viewport.swift	2026-12-24	product-source gate, four-tree default
+packets/199ef/W-gdb-199eb-11	packets/199ef/W-gdb-199eb-11/wt_server.mjs	2026-12-24	product-source gate, four-tree default
+packets/199ef/W-gdb-199eb-12	packets/199ef/W-gdb-199eb-12/wt_server.mjs	2026-12-24	product-source gate, four-tree default
+packets/199ef/W-gdb-199eb-13	packets/199ef/W-gdb-199eb-13/MagnetBrowser.swift	2026-12-24	product-source gate, four-tree default
+packets/199ef/W-gdb-199eb-14	packets/199ef/W-gdb-199eb-14/MagnetBrowser.swift	2026-12-24	product-source gate, four-tree default
+packets/199ef/W-gdb-199eb-15	packets/199ef/W-gdb-199eb-15/MagnetBrowser.swift	2026-12-24	product-source gate, four-tree default
+packets/199u-goreda-review/4d8ba0c6	packets/199u-goreda-review/4d8ba0c6/Resources/vendor/webtorrent-cli/node_modules/webtorrent/lib/torrent.js	2026-12-24	product-source gate, four-tree default
+packets/199u-goreda-review/7f44c420	packets/199u-goreda-review/7f44c420/Resources/vendor/webtorrent-cli/node_modules/webtorrent/lib/torrent.js	2026-12-24	product-source gate, four-tree default
+packets/W-gdb-ops-p23-001-inputs/lua	packets/W-gdb-ops-p23-001-inputs/lua/photon-grain.lua	2026-12-24	product-source gate, four-tree default
+packets/w-0218-photon-source-noise/product-root-2030	packets/w-0218-photon-source-noise/product-root-2030/photon.lua	2026-12-24	product-source gate, four-tree default
+packets/w-0218-photon-source-noise/source	packets/w-0218-photon-source-noise/source/photon-common.lua	2026-12-24	product-source gate, four-tree default
+packets/w-0219-photon-sharp-upscale-curve/source	packets/w-0219-photon-sharp-upscale-curve/source/photon-common.lua	2026-12-24	product-source gate, four-tree default
+packets/w-0222-middots-115-storeset-acceptremote-boundary/source	packets/w-0222-middots-115-storeset-acceptremote-boundary/source/account.js	2026-12-24	product-source gate, four-tree default
+packets/w-0224-single-glyph-calibration/source	packets/w-0224-single-glyph-calibration/source/kni_clear/intake.py	2026-12-24	product-source gate, four-tree default

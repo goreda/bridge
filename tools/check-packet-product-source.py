@@ -26,6 +26,8 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASELINE = ROOT / "tools" / "packet-product-source-baseline.txt"
+BASIS_REGISTRY = ROOT / "docs" / "bridge" / "SOURCE-BASIS.tsv"
+UNDISPATCHED = ROOT / "docs" / "bridge" / "UNDISPATCHED-PACKETS.tsv"
 # 2026-12-24 (main): the list was the languages of one product. .js, .mjs, .c, .h and .metal were invisible,
 # and a middots .js is as much the product's source as a gorav .swift. Widened; nothing removed.
 EXT = (".swift", ".py", ".ts", ".mjs", ".lua", ".sh", ".js", ".c", ".h", ".metal")
@@ -96,6 +98,22 @@ def dispatch_rows():
     return rows
 
 
+def read_tsv(path):
+    """Rows of a bridge registry as dicts, comment and header lines dropped."""
+    if not path.is_file():
+        return []
+    rows, header = [], None
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.strip() or line.startswith("#"):
+            continue
+        cells = line.split("\t")
+        if header is None:
+            header = cells
+            continue
+        rows.append(dict(zip(header, cells)))
+    return rows
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--write-baseline", action="store_true")
@@ -151,6 +169,24 @@ def main(argv=None):
                 break
         if not basis:
             findings.append((p, len(carried_files), sum(s for _, s, _t in carried_files), card in rows))
+    # 2026-12-24 (main): a packet that carries source and names no basis is not one thing. Two classes are
+    # registered in the bridge, and each is checked in both directions so neither can absorb a new packet
+    # quietly:
+    #   pre-decision - listed in SOURCE-BASIS.tsv: the source was placed before the 2026-12-22 decision
+    #                  existed. The class says what we hold and when it arrived, not why somebody chose it.
+    #   undispatched - listed in UNDISPATCHED-PACKETS.tsv: there is no DISPATCH row at all. No row was
+    #                  reconstructed, because a row would record a dispatch that never happened.
+    # A line whose packet no longer carries source is red, and so is a line for a packet that now names a
+    # basis: the lists may only shrink to match the tree.
+    predec = {r["packet"]: r for r in read_tsv(BASIS_REGISTRY) if r.get("class") == "pre-decision"}
+    registered = {r["packet"]: r for r in read_tsv(UNDISPATCHED)}
+    carried_by = {p: carried(p, index) for p in packets}
+    covered_pre = sorted(p for p in predec if carried_by.get(p))
+    covered_und = sorted(p for p in registered if carried_by.get(p))
+    stale_basis = sorted(p for p in predec if not carried_by.get(p))
+    stale_und = sorted(p for p in registered if not carried_by.get(p))
+    wrong_side = sorted(p for p in registered if carried_by.get(p) and p not in {f[0] for f in findings})
+    named = [f for f in findings if f[0] not in predec and f[0] not in registered]
     known = set()
     if BASELINE.is_file():
         known = {l.strip() for l in BASELINE.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")}
@@ -168,7 +204,7 @@ def main(argv=None):
             + "".join(p + "\n" for p, _, _, _ in findings), encoding="utf-8")
         print("PRODUCT_SOURCE_BASELINE_WRITTEN packets=%d" % len(findings))
         return 0
-    new = [f for f in findings if f[0] not in known]
+    new = [f for f in named if f[0] not in known]
     print("PRODUCT_SOURCE_MODE %s" % mode)
     if not have_gor:
         print("PRODUCT_SOURCE_NO_GOR %s absent, so basename matching did not run; the counts below cover the "
@@ -183,12 +219,24 @@ def main(argv=None):
     print("PRODUCT_SOURCE_BY_TREE " + " ".join("%s=%d/%dB" % (k, v[0], v[1]) for k, v in sorted(by_tree.items())))
     print("PRODUCT_SOURCE packets_carrying=%d files=%d bytes=%d findings=%d baselined=%d new=%d"
           % (len([p for p in packets if carried(p, index)]), total_files, total_bytes,
-             len(findings), len(findings) - len(new), len(new)))
+             len(findings), len(findings) - len(covered_pre) - len(covered_und), len(new)))
+    print("PRODUCT_SOURCE_BASIS named=%d pre_decision=%d undispatched=%d"
+          % (len(named), len(covered_pre), len(covered_und)))
     for p, nf, nb, has_row in new:
         print("PRODUCT_SOURCE_NO_BASIS %s files=%d bytes=%d row=%s" % (p, nf, nb, "yes" if has_row else "no"))
-    for p, _, _, _ in findings:
-        if p in known and p not in {f[0] for f in findings}:
-            continue
+    for p in covered_und:
+        r = registered[p]
+        print("PRODUCT_SOURCE_UNDISPATCHED %s source=%s found_at=%s no_row=yes"
+              % (p, r.get("source_path", "?"), r.get("found_at", "?")))
+    for p in stale_basis:
+        print("PRODUCT_SOURCE_BASIS_STALE %s is listed in SOURCE-BASIS.tsv and no longer carries product source; "
+              "remove the line" % p)
+    for p in stale_und:
+        print("PRODUCT_SOURCE_UNDISPATCHED_STALE %s is listed in UNDISPATCHED-PACKETS.tsv and no longer carries "
+              "product source; remove the line" % p)
+    for p in wrong_side:
+        print("PRODUCT_SOURCE_UNDISPATCHED_NAMED %s is listed in UNDISPATCHED-PACKETS.tsv but now names a basis, "
+              "so it was dispatched; remove the line" % p)
     gone = sorted(known - {p for p, _, _, _ in findings})
     if have_gor:
         for p in gone:
@@ -201,8 +249,9 @@ def main(argv=None):
         print("PRODUCT_SOURCE_GONE_UNMEASURED %d baselined packet(s) are not compared in this mode: gone-detection "
               "needs the product tree for basename matching, and %s is absent. Nothing here says they stopped "
               "carrying source." % (len(gone), a.gor_repo))
-    print("PRODUCT_SOURCE_" + ("RED" if new else "OK"))
-    return 1 if new else 0
+    stale = bool(stale_basis or stale_und or wrong_side)
+    print("PRODUCT_SOURCE_" + ("RED" if (new or stale) else "OK"))
+    return 1 if (new or stale) else 0
 
 
 if __name__ == "__main__":
