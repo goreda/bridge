@@ -47,7 +47,7 @@ lost on the way, or never attempted is not established, and the card does not ne
 
 ## Base
 
-The base revision, the files it holds and their byte counts and hashes travel in the private assignment. They are not in this
+The base revision and its byte counts and hashes travel in the private assignment. They are not in this
 packet and not in this repository.
 
 ## What the capture carries
@@ -67,7 +67,7 @@ or user datum is present. No product source is carried here (rule 196). The line
 
 ## The patch this card wants delivered
 
-A patch to the files named in the private assignment, in the lab's own clone: the page states that the mail did not go out, in
+A patch, in the lab's own clone, to what the private assignment names: the page states that the mail did not go out, in
 words of its own, and offers a way forward that does not depend on a mail arriving. Nothing else changes.
 
 ## Out of scope
