@@ -329,6 +329,10 @@ python3 tools/check-landing-claim.py || fail=1
 # a gate wired in as a comment, the same mistake rule 75 names. The pipe still trims the coordinate report's
 # volume, but the status is now read from the command, not from tail.
 pc_out=$(python3 tools/check-public-coordinates.py); [ $? -eq 0 ] || fail=1; printf '%s\n' "$pc_out" | tail -1
+# 2026-12-25: the gate resolves a pin only in a repository the run names, so a run with no trees reports the pins it
+# could not check and goes red. This line says which trees it was given, so that red is read as "no trees here" and
+# not as a new defect in the rows (main, 2026-12-25 01:19).
+echo "PIN_FOLLOWS trees GOR_REPO=${GOR_REPO:-<unset>} INSTINCT_REPO=${INSTINCT_REPO:-<unset>}"
 python3 tools/check-pin-follows.py || fail=1
 echo "== a card's public prose may not fingerprint the private code or place the change (2026-12-24)"
 # SPEC.md was covered by check-spec-location.py; README.md and files/dependencies.txt were not, and the

@@ -4,7 +4,7 @@
 Prints: commit, rows, placed (packets without a row), pulled (returns directories without a pulled mark), and the
 wrong-sha count per repository.
 
-This began life at /home/sandbox/work/verify.py, outside the versioned tree, which is the same failure in a quieter
+This began life as a copy outside the versioned tree, which is the same failure in a quieter
 form as a hook git never executes: the number it printed had a provenance nobody could look up, and a change to the
 instrument left no trace in the history of the numbers it produced. If the round line is what gets quoted, the thing
 that prints it belongs where its own changes are visible (main, 2026-12-23 11:57).
@@ -12,7 +12,7 @@ that prints it belongs where its own changes are visible (main, 2026-12-23 11:57
 Moved here as its own commit, with nothing else changed in it, because moving an instrument and changing what it
 prints in one commit is how a reader loses the ability to say which one moved the number.
 
-The desk's copy at /home/sandbox/work/verify.py should be retired in favour of this one; two copies of one instrument
+The desk's older out-of-tree copy should be retired in favour of this one; two copies of one instrument
 is the divergence this move exists to prevent.
 """
 import os, re, subprocess, collections
