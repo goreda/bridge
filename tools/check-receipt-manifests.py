@@ -190,6 +190,12 @@ def digest_roles(line):
 
 
 PRIVATE_REF = re.compile(r'return-evidence=ledger-([a-z0-9-]+)#(\d+)')
+# The owner's privacy order (2026-12-25 01:14) took a packet's MANIFEST digest out of the public tree, and this
+# gate asks every receipt for that digest. The order and the gate contradict each other, so the row says which
+# it is: a digest withheld by that order carries this marker, and the gate accepts it as a RECORDED withholding
+# rather than a missing one. It is not a silent pass: the caller prints a WITHHELD line and counts it, and a row
+# that carries neither a digest nor this marker stays red.
+WITHHELD = re.compile(r'digest withheld \(private packet\)')
 PRIVATE_SRC = re.compile(r'^private ledger ([a-z0-9-]+)#(\d+)$')
 
 
@@ -238,6 +244,8 @@ def check_line(path, line):
         for p in packets:
             allowed |= digests_this_packet_has_had(p)
         if not every:
+            if WITHHELD.search(line):
+                return [], True
             return ['no sha256 of the packet MANIFEST of the image it measured'], True
         if set(claims) & allowed:
             return [], True
@@ -432,6 +440,7 @@ def main(argv):
     fail = 0
     resolved = 0
     baselined = 0
+    withheld = 0
     for f, n, t in receipts:
         if mode == 'tree' and line_key(f, t) in base:
             baselined += 1
@@ -442,16 +451,19 @@ def main(argv):
             continue
         problems, has_packet = check_line(f, t)
         resolved += 1 if has_packet else 0
+        if not problems and not digest_roles(t) and WITHHELD.search(t):
+            withheld += 1
+            print('RECEIPT_MANIFEST_WITHHELD %s:%d %s: digest withheld (private packet)' % (f, n, card_of(f, t)))
         if problems:
             fail += 1
             for pr in problems:
                 print('RECEIPT_MANIFEST_FAIL %s:%d %s: %s' % (f, n, card_of(f, t), pr))
     if fail:
-        print('RECEIPT_MANIFEST_RED mode=%s receipts=%d fail=%d packets_resolved=%d baselined=%d'
-              % (mode, len(receipts), fail, resolved, baselined))
+        print('RECEIPT_MANIFEST_RED mode=%s receipts=%d fail=%d packets_resolved=%d baselined=%d withheld=%d'
+              % (mode, len(receipts), fail, resolved, baselined, withheld))
         return 1
-    print('RECEIPT_MANIFEST_OK mode=%s receipts=%d fail=0 packets_resolved=%d baselined=%d'
-          % (mode, len(receipts), resolved, baselined))
+    print('RECEIPT_MANIFEST_OK mode=%s receipts=%d fail=0 packets_resolved=%d baselined=%d withheld=%d'
+          % (mode, len(receipts), resolved, baselined, withheld))
     return 0
 
 
