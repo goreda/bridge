@@ -4,6 +4,29 @@ The bridge is public. That is a property, not an accident: a lab with no account
 commit. The price is that no personal data may travel through it. This file says what may, what may not, and what
 stops a push.
 
+### The sandbox turned every hook off, and no seat did it
+
+Measured 2026-12-25 02:22 +03. `git config --show-origin --get core.hooksPath` answered `command line: /dev/null`, while the
+clone's own `.git/config` says `core.hooksPath=.git/hooks`. A command-line setting is not a file: it comes from the
+environment, and the environment carries
+
+    GIT_CONFIG_PARAMETERS='core.hookspath'='/dev/null' 'core.fsmonitor'='false' 'core.sshcommand'='ssh'
+
+on every git command in this box. No seat set it, no clone file carries it, and it is not a preference anyone expressed:
+it is the sandbox. The consequence is what matters. From some point before tonight until 02:22 on 2026-12-25,
+`core.hooksPath` was `/dev/null` for every git command run here, so **no push from this clone ran any hook at all** - not the
+desk pointer gate, not `tools/bridge-prepush.sh`. Every landing described as gated in that window ran with zero local gates.
+What actually ran was the gate a seat chose to call by hand, and nothing enforced that choice.
+
+The fix that works in this box is per command, because the setting arrives per command:
+
+    git -c core.hooksPath=.git/hooks push origin HEAD:main
+
+Proved at 02:22: the chained hook ran on a real push and printed `DESK_CARD_RECORDS_OK`, then
+`PREPUSH_REFUSED no changed path: a push that measured nothing has not passed`, and the push was refused - an empty
+commit has no changed path, and a gate that refuses to measure nothing is doing its job. Anyone who needs the hook has to
+pass it on the command line, and a seat that does not is pushing with the gates off.
+
 ## 1. The bridge carries product material, and no personal data
 
 Product source may stay on the bridge: the owner's 123a decision allows it, and `snapshots/` and `native/` hold it
