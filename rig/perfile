@@ -357,6 +357,29 @@ def main():
     cascade = 0
     platform = 0
     stubgap = 0
+    context = 0
+    product_names, context_names, stub_names = set(), set(), set()
+    _decl = {}
+    roots = [Path(r) for r in (args.search or [args.tree])]
+
+    def name_declared_in_tree(name):
+        """A name the tree declares but this run cannot see: one file at a time is the gate's shape, not the
+        tree's defect. Cached, because the same name repeats across files."""
+        if name in _decl:
+            return _decl[name]
+        ok = False
+        for root in roots:
+            if root.is_dir():
+                hit = subprocess.run(["grep", "-rlE",
+                                      r"(class|struct|enum|protocol|typealias|actor) %s\b" % name,
+                                      str(root)], capture_output=True, text=True)
+                if hit.returncode == 0 and hit.stdout.strip():
+                    ok = True
+                    break
+        _decl[name] = ok
+        return ok
+    printed = 0
+    omitted = 0
     platform_files = 0
     all_errors = []
     total = 0
@@ -423,12 +446,14 @@ def main():
                 g = MEMBER_GAP.match(text) or MEMBER_GAP.search(text)
                 if g and (g.group(1) in stub_types or APPLE_TYPE.match(g.group(1))):
                     gaps.append((e, g.group(1), g.group(2)))
+                    stub_names.add(g.group(1) + "." + g.group(2))
                     continue
                 # A stub that declares a property get-only makes an assignment to it a stub gap: the
                 # tree assigns it on a Mac, and the stub is what refuses here (alphaValue, ignoresMouseEvents).
                 go = GET_ONLY.match(text)
                 if go and (go.group(1) in stub_types or APPLE_TYPE.match(go.group(1))):
                     gaps.append((e, go.group(1), go.group(2)))
+                    stub_names.add(go.group(1) + "." + go.group(2))
                     continue
                 keep0.append(e)
             if gaps:
@@ -511,6 +536,23 @@ def main():
                 f_orig, len(hard), hard[0].split(": error: ", 1)[-1][:120]))
             continue
         if real:
+            # The last two classes, decided HERE so there is one rule and one number: a name the tree
+            # declares but this run cannot see (the gate typechecks one file at a time) is CONTEXT, and a
+            # name declared nowhere is PRODUCT. --classify prints this breakdown; it never judges again
+            # (main, 2026-12-25: two classifiers gave product=36 and real=0 on the same three files).
+            prod, ctx = [], []
+            for e in real:
+                m = CANNOT.search(e)
+                if m and name_declared_in_tree(m.group(1)):
+                    ctx.append(e)
+                    context_names.add(m.group(1))
+                else:
+                    prod.append(e)
+                    if m:
+                        product_names.add(m.group(1))
+            context += len(ctx)
+            real = prod
+        if real:
             red += 1
             total += len(real)
             if not first:
@@ -520,6 +562,9 @@ def main():
             if args.names:
                 for e in real[:40]:
                     print("perfile:   " + e)
+                    printed += 1
+                if len(real) > 40:
+                    omitted += len(real) - 40
         elif objc:
             pass
         elif platform_files and plat and not real:
@@ -535,38 +580,40 @@ def main():
         print("perfile: objc-site %s:%d symbol=%s" % (f, line_no, sym))
 
     if args.classify:
-        # The rule: a name declared somewhere in our own trees is a CONTEXT gap (a module this run could
-        # not compile), a name with an Apple prefix is a STUB gap, and a name declared nowhere is a
-        # PRODUCT error. Measured by searching the trees, not by asking the compiler twice.
-        roots = [Path(r) for r in (args.search or [args.tree])]
-        names = sorted({m.group(1) for m in (CANNOT.search(e) for e in all_errors) if m})
-        classes = {"product": [], "stub": [], "context": []}
-        for name in names:
-            found = False
-            for root in roots:
-                if root.is_dir():
-                    hit = subprocess.run(["grep", "-rlE",
-                                          r"(class|struct|enum|protocol|typealias|actor) %s\b" % name,
-                                          str(root)], capture_output=True, text=True)
-                    if hit.returncode == 0 and hit.stdout.strip():
-                        found = True
-                        break
-            if found:
-                classes["context"].append(name)
-            elif name.startswith(("NS", "CG", "CA", "CT", "CV", "CM", "CI", "MTK", "MTL", "AV",
-                                  "VT", "AX", "CF", "UT", "VN", "GL", "UI", "PDF", "SC", "CL")):
-                classes["stub"].append(name)
-            else:
-                classes["product"].append(name)
-        print("perfile: classify product=%d stub=%d context=%d" % (
-            len(classes["product"]), len(classes["stub"]), len(classes["context"])))
-        for kind in ("product", "stub", "context"):
-            if classes[kind]:
-                print("perfile:   %s: %s" % (kind, ", ".join(classes[kind])))
-    print("perfile: files=%d population=%d clean=%d red=%d objc-files=%d objc-sites=%d cascade=%d platform=%d platform-files=%d errors=%d accepted=%d owners[real=%d platform=%d objc=%d cascade=%d] stub-gaps=%d first=%s" % (
+        # A breakdown of the owners block, not a second judgement: every number below was decided in the
+        # loop above, by the same rule the block uses, and the check underneath refuses to print two
+        # numbers that disagree.
+        print("perfile: classify product=%d stub=%d context=%d symbols (a breakdown of owners[...], same rule, "
+              "same run; these are SYMBOLS, the diagnostic counts are the block above)"
+              % (len(product_names), len(stub_names), len(context_names)))
+        for kind, names in (("product", product_names), ("stub", stub_names), ("context", context_names)):
+            if names:
+                print("perfile:   %s: %s" % (kind, ", ".join(sorted(names))))
+        if platform + cascade + stubgap + context + len(objc_sites) > total:
+            print("perfile: CLASSIFY-MISMATCH the classes bill more diagnostics than the run saw "
+                  "(classes=%d billed=%d); the block and the breakdown have drifted apart and no number "
+                  "here is safe" % (platform + cascade + stubgap + context + len(objc_sites), total))
+            return 3
+    # The billed set is every diagnostic this run saw, not the ones left after the carve-outs: the block
+    # below subtracts each class from it, and subtracting a class from a total that already excluded it is
+    # how the block came to report real=0 while --classify named 36 product symbols (main, 2026-12-25).
+    # The billed set is every diagnostic this run saw, and the objc sites are diagnostics of their own
+    # class: they are collected apart from all_errors, so a total of len(all_errors) alone would leave 172
+    # of them outside the arithmetic - and then a reader adds owners[objc] to errors and gets a number
+    # nobody stands behind (measured 2026-12-25: sites 172, all_errors 156).
+    total = len(all_errors) + len(objc_sites)
+
+    # The printed set and the billed set are two different numbers, and a reader who quotes the first as
+    # the second reports nearly three times what this gate attributes (measured 2026-12-25: 875 printed
+    # lines against 331 billed). So the line says which is which, and how many lines were left out.
+    print("perfile: printed-diagnostics=%d omitted=%d (the printed set is the first 40 of each red file; the "
+          "count this gate stands behind is errors=%d, and the classes below; objc-sites are diagnostics of "
+          "their own class and are already inside errors, so do not add them again)" % (printed, omitted, total))
+    print("perfile: files=%d population=%d clean=%d red=%d objc-files=%d objc-sites=%d cascade=%d platform=%d platform-files=%d errors=%d accepted=%d owners[real=%d platform=%d objc=%d cascade=%d] stub-gaps=%d context=%d first=%s" % (
         len(files), len(every), clean, red, objc_files, len(objc_sites), cascade, platform, platform_files,
-        total, accepted_total, max(0, total - platform - cascade - stubgap - len(objc_sites)), platform,
-        len(objc_sites), cascade, stubgap, first or "-"))
+        total, accepted_total, max(0, total - platform - cascade - stubgap - context - len(objc_sites)), platform,
+        len(objc_sites), cascade, stubgap,
+        context, first or "-"))
     # Provenance, on every run: a count without the tree and the stub set it was measured against
     # reads as a contradiction the moment someone else measures a different tree (2026-12-22).
     def _tree_id():
