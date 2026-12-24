@@ -11,6 +11,11 @@
 #
 # Exit 0 = green, cut. Anything else = do not cut.
 set -e
+# The product parse gate needs a Swift toolchain and nothing else. This box keeps one at a known path that is not on
+# PATH by default, and a gate that only runs for the person who remembers the path has a missing input (main, 2026-12-24).
+for _sw in /tmp/swift-6.0.3/usr/bin "$HOME/.swift-check/bin" /usr/local/swift/usr/bin; do
+  if [ -x "$_sw/swiftc" ]; then PATH="$_sw:$PATH"; export PATH; break; fi
+done
 fail=0
 # 2026-12-24 (main): `-e` cannot see a failing stage; only pipefail can, and pipefail is not portable to
 # the documented `sh docs/bridge/precut.sh` invocation. So a gate's status is captured on the same line

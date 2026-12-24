@@ -70,7 +70,7 @@ c60ae9be40316a170b376306a83ede0eef24cf11
 
 ## Exclusion
 
-This requirement is unmet at c60ae9be, and the lines above are the measurement. Do not cut it again as work already done,
+This requirement is unmet at c60ae9be, and the measurements above are the record. Do not cut it again as work already done,
 and do not close it against an older base: 1644 (an outage is not a missing flow) and 1726 (a device failure is not a
 missing flow) already landed in this family, and neither of them touches this path. This card is the only open item in the
 family.

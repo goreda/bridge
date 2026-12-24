@@ -2,8 +2,6 @@
 EVIDENCE
 n
 CLAIM
-public-surface
-unchanged
 additions
 retry-entry-point
 site
