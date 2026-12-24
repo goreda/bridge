@@ -42,7 +42,7 @@ A gate run is worth what its preconditions are worth, so here is the whole recip
    `~/.swift-check/swift-6.0.3-RELEASE-ubuntu22.04`. It is not looked up on `PATH`, and looking for it there is how a
    run gets reported as "no toolchain" when the toolchain is present.
 2. **Stub set.** `rig/swift-check/stubs-e`, built by its own builder: `rig/swift-check/stubs-e/build-all-stubs.sh
-   <work>/stubmod` prints `swift modules: 34` and the two Clang modules' flags, and the printed flags are checked - a
+   <work>/stubmod` prints `swift modules: <n>` - n is the number of modules this set built, not a constant to keep in step by hand; count them with `ls <work>/stubmod/*.swiftmodule | wc -l` - and the two Clang modules' flags, and the printed flags are checked - a
    file importing both Clang modules typechecks with them as printed. This set is **not** the tree's default set, and
    it is **not** a superset of it: `rig/swift-check/stubs-e/SET-E-DELTA.txt` is the difference file by file, with the
    counts. A run's provenance line names which set it measured, so the two are never confused.
