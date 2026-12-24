@@ -139,13 +139,18 @@ def stage_syntax(tree, manifest, swift_home, jobs):
     return "FAIL", "parse gate red: " + (parse.replace("syntaxgate: ", "") or first(out, "syntaxgate:"))
 
 
-def stage_typecheck(tree, manifest, stubset, work, stub_set_name, jobs, ffmpeg=""):
+def stage_typecheck(tree, manifest, stubset, work, stub_set_name, jobs, ffmpeg="", swift_home=""):
     """The module pass, then the gate. Both are needed: perfile cannot attribute a file whose module
     never built, and a module pass alone cannot attribute a diagnostic to one file."""
     work = Path(work)
     work.mkdir(parents=True, exist_ok=True)
     mp_cmd = [sys.executable, HERE / "apptarget", "--tree", tree, "--module-pass", "--stub-missing",
               "--work", work]
+    # The module pass compiles, so it needs the same toolchain the syntax stage was given: without this the
+    # pass silently falls back to apptarget's default (~/.swift-check/...) and a missing toolchain there reads
+    # as "modules=?/?" - a rig gap wearing the shape of a tree that would not compile.
+    if swift_home:
+        mp_cmd += ["--swift-home", str(swift_home)]
     if ffmpeg:
         mp_cmd += ["--ffmpeg", ffmpeg]
     rc, out = run(mp_cmd, timeout=3600)
@@ -164,6 +169,7 @@ def stage_typecheck(tree, manifest, stubset, work, stub_set_name, jobs, ffmpeg="
                             "--stub-modules", str(work / "stubmod"),
                             "--modules", str(work / "appmod"),
                             "--work", str(work),
+                            "--swift-home", str(swift_home),
                             "--prepend-import", "Darwin",
                             "--prepend-import", "FoundationNetworking",
                             "--xcc-flag=-fmodule-map-file=%s" % (stubset / "OpenGL" / "module.modulemap"),
@@ -316,6 +322,11 @@ def main():
         "SWIFT_HOME", str(Path.home() / ".swift-check" / "swift-6.0.3-RELEASE-ubuntu22.04")))
     ap.add_argument("--compare", nargs=2, metavar=("A", "B"), default=None)
     a = ap.parse_args()
+    # One toolchain for every stage: the gate chain (rig/gate -> prove-red -> rig/runwitness) resolves
+    # swiftc from SWIFT_HOME, not from a flag, so a --swift-home that reached only the stages taking the
+    # flag left the witness with no compiler, which read as prove-red 0/8 witness=unknown - a rig gap
+    # wearing the shape of a tree that would not compile.
+    os.environ["SWIFT_HOME"] = str(a.swift_home)
 
     if a.compare:
         return compare(Path(a.compare[0]), Path(a.compare[1]))
@@ -371,7 +382,7 @@ def main():
     if "syntax" in stages:
         results["syntax"] = stage_syntax(tree, manifest, a.swift_home, a.jobs)
     if "typecheck" in stages:
-        status, detail, extra = stage_typecheck(tree, manifest, stubset, work, a.stub_set, a.jobs, a.ffmpeg)
+        status, detail, extra = stage_typecheck(tree, manifest, stubset, work, a.stub_set, a.jobs, a.ffmpeg, a.swift_home)
         results["typecheck"] = (status, detail)
         stubbed_modules = extra.get("stub-modules", [])
         provenance = extra.get("provenance", "")
