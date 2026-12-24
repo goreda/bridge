@@ -25,6 +25,12 @@ name: bridge privacy gate
 # rather than behind it - which is what this workflow could never do, since it runs after the push landed.
 # Kept as workflow_dispatch only; nothing is deleted.
 on:
+  # push restored 2026-12-25 02:04 (desk decision, reversing 095729e1's removal): this workflow runs on a
+  # GitHub-hosted runner, never on the owner's Mac, so it costs him nothing - and leaving the protection to the
+  # hourly run means a push with a finding lands and turns red up to an hour later. The push-time check belongs in
+  # front of the door as well as behind it: tools/bridge-prepush.sh refuses the push, this workflow catches what
+  # bypassed it. rig-swift-check.yml stays dispatch-only; the heavy gate is the rig now.
+  push:
   # schedule restored 2026-12-25: this workflow runs on a GitHub-hosted runner (ubuntu-latest), never on the
   # owner's Mac, so the hourly gate costs him nothing and its loss bought nothing.
   schedule:
