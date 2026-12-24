@@ -52,6 +52,34 @@ BRIDGE_PREFIXES = ("packets/", "docs/feed/", "docs/bridge/", "returns/", "snapsh
                    "install-receipts/", ".private/")
 
 
+ADDRESS = [
+    # a revision: a hex run long enough to be a commit id
+    (re.compile(r"\b[0-9a-f]{7,40}\b"), "revision"),
+    # a digest
+    (re.compile(r"\bsha256\b|\b[0-9a-f]{64}\b", re.I), "digest"),
+    # a line reference
+    # a line reference, but not a clock time: 05:47 is not a line and never was
+    (re.compile(r"(?<![\d:])[:]\d{1,4}(?:-\d{1,4})?(?![:\d])|\blines? \d{1,4}\b", re.I), "line-reference"),
+    # a byte count stated as a measurement of a file
+    (re.compile(r"\b\d{4,6} bytes\b", re.I), "byte-count"),
+]
+
+
+def addresses(path):
+    """The whole file, sanctioned frames included: a revision, a digest, a line reference or a byte count is an address
+    wherever it sits. The frames were excusing the header and the packet inventory from the word list, and a revision in a
+    Base line used that excuse to sit in the public half for two cuts (main, 2026-12-24)."""
+    found = []
+    for n, line in enumerate(path.read_text(encoding="utf-8").split("\n"), 1):
+        low = line
+        for prefix in BRIDGE_PREFIXES:
+            low = re.sub(r"[\w./-]*" + re.escape(prefix) + r"[\w./-]*", " ", low)
+        for rx, kind in ADDRESS:
+            for m in rx.finditer(low):
+                found.append((n, kind, m.group(0), line.strip()[:100]))
+    return found
+
+
 def frame(lines):
     """The SPEC with its sanctioned frames blanked: the header block and the packet-inventory section."""
     out, in_header, in_inventory = [], True, False
@@ -274,11 +302,24 @@ def main(argv):
     caught, failed = [], []
     for card, path in specs:
         h = hits(path)
-        if not h:
+        addr = addresses(path)
+        if not h and not addr:
             continue
-        caught.append((card, h))
-        if card not in base:
-            failed.append((card, h))
+        if addr:
+            # an address is not baselined: a revision, a digest, a line reference or a byte count is a measurement of the
+            # private tree wherever it sits, and the baseline exists for word-list language that was written before the rule.
+            for n, kind, val, line in addr[:8]:
+                tag = "SPEC_ADDRESS_BASELINED" if card in base else "SPEC_ADDRESS"
+                print("%s %s:%d %s %r %s" % (tag, card, n, kind, val, line))
+            # A cut is checked; history is reported. The full-tree pass names every address it can see so the size of the
+            # backlog is visible, and only the cut-scoped pass fails on one (main, 2026-12-24: new cuts must not slip
+            # through; rewriting a year of packets is not this gate's job).
+            if card not in base and changed_only:
+                failed.append((card, addr))
+        if h:
+            caught.append((card, h))
+            if card not in base:
+                failed.append((card, h))
     if report_all or failed:
         for card, h in caught:
             tag = "BASELINED" if card in base else "SPEC_LOCATION"
