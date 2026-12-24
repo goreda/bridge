@@ -1,6 +1,12 @@
 # gor stub set - versioned input for rig/swift-check
 
-Set: gor-stubs-20261222e. 33 Swift modules + 2 Clang modules (IOKit, OpenGL).
+Set: gor-stubs-20261222e plus `os`, added 2026-12-24. 34 Swift modules + 2 Clang modules (IOKit, OpenGL).
+
+`os` was added on 2026-12-24 to both this set and the default set, with the same bytes, because
+`Sources/gor/Core/Diag.swift` imports it and, with no `os` module at all, every one of the 75 manifest files
+read as `blocked-by-module: os` and the typecheck lane measured nothing (0 of 75, measured 04:20Z on tree
+8bf5b58745). The delta table below is unchanged for every file that was already here: the module is new, not
+altered.
 
 This set is not the default one in this tree. `rig/swift-check/stubs` is the default; this directory is the
 set that makes the one file named in the rig README's reproduce section measure clean with no baseline. A run
@@ -49,6 +55,7 @@ a file importing IOKit and OpenGL typechecks with it as printed.
 | ObjectiveC | Swift | ObjectiveC/ObjectiveC.swift | 720 | df1042063405f5d09e9be6b18f5410c7d09326b0bf7fc1d8e99009257de71ecd |
 | OpenGL | Clang | OpenGL/gl3.h | 1896 | 20c9390c50db08338371e7c4a5467a41fdb5d90554b7f2b2e20dd2c97d208184 |
 | OpenGL | Clang | OpenGL/module.modulemap | 268 | 1162e3379a393d2013ae0283e7cb7f4b868aef056828e199978ff9fb44cd62c9 |
+| os | Swift | os/os.swift | 4921 | 3c25f5a00ce5badb5b390ba5d35b267fe773102818808e33700fa1da4d618502 |
 | PDFKit | Swift | PDFKit/PDFKit.swift | 1545 | dfc3be0cb8e9fbb771fecd92d34ebc9a392293b3c80429988afd39db559f232c |
 | QuartzCore | Swift | QuartzCore/QuartzCore.swift | 13554 | 92d902f4875158b1e20a0951f946cfb4848c371d14c4d61e27b0f379efa37a55 |
 | README.md | Swift | README.md | 485 | b1410734cad55316a53d553f7ccdb9e32be4fc29af5cc4b46c39592074297387 |

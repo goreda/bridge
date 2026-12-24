@@ -6,6 +6,10 @@ default set and in set e. Files whose only difference is a comment are marked (c
 Read this table before merging or replacing either set: a smaller number in set e is a declaration the default set has
 and set e does not, which weakens the instrument for any file that needs it.
 
+`os` (added 2026-12-24) is in both sets with identical bytes - 55 declaration lines each - so it is not a
+delta and does not appear in the table below. It was added to both at once: a module present in one set and
+not the other would make the two lanes disagree about the same tree.
+
 | file | default set | set e |
 |---|---|---|
 | AVFoundation/AVFoundation.swift | 188 | 205 |
