@@ -73,5 +73,7 @@ prune entry fails on the architect's box and passes on the desk's, which is why 
 The patch was held for one round trip while two seats quoted two counts at each other, and the delta they both already had
 was the whole claim. Main's ruling: the absolute counts were never comparable, the delta measured twice on one box is the
 strongest form, and a suite whose totals move by box is a check whose signal cannot distinguish anything - 17 against 18
-reds means a new red is invisible. Recorded here rather than in the rule's archive list because rule 12 already carried the
+reds means a new red is invisible. Measured again the same morning on a second card, same command and the same node version,
+from two boxes: 556 tests / 522 pass / 34 fail on the desk's box and 415 / 397 / 18 on the architect's - one command, 141
+tests apart, and the same red set line for line on each box. The same comparison then found a third form: the second card's new test file runs, but it asserts at the top level, so the suite counts it as a single test and its five legs are invisible in the totals - a test whose failures are anonymous is the same defect as a receipt that prints and continues, and nobody reading the suite would have seen it. Recorded here rather than in the rule's archive list because rule 12 already carried the
 number-with-its-command obligation and this is the sentence that obligation was missing.
