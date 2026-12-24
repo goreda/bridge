@@ -69,6 +69,34 @@ permissions bug. And protection on a repository where the only workflow is the p
 thing being required: it reads for personal data, it does not run the structure suites, the vendor manifest check, or a
 compile. Requiring a check is not the same as requiring the right checks.
 
+### What protection main actually does, measured 2026-12-25 02:21 +03
+
+The section above says what protection main had. This one says what it does, because the two are not the same and the
+difference was measured on a real push tonight. A push of a one-line DISPATCH row printed:
+
+    remote: Bypassed rule violations for refs/heads/main:
+    remote: - Changes must be made through a pull request.
+    remote: - Required status check "privacy" is expected.
+
+Three facts, in the words they need:
+
+- **bridge main is push-only for our token**: no pull request is required in practice, and the required check `privacy`
+  is bypassed on every push.
+- **so the privacy workflow is an audit that runs after the fact, not a gate that can stop anything.** It reports; it
+  cannot refuse.
+- **the only real prevention is the pre-push check, and a hook can be skipped**, so it is prevention by discipline plus
+  audit afterwards.
+
+Read `privacy` as an audit wherever it is written, and do not describe it as required. Changing branch protection is an
+accounts change on the owner's repository: it is his gate, and no seat asks him for it as part of a landing.
+
+#### Does the pre-push check run for our pushes?
+
+Measured, not assumed. `tools/bridge-prepush.sh` is invoked by `tools/bridge-push.sh:56` and by nothing else; this
+clone's `.git/hooks/pre-push` runs a different gate (the desk `desk:card/<card>` pointer resolver, read from the private
+repository's main). A push made with a bare `git push` therefore runs the desk hook and does **not** run
+`tools/bridge-prepush.sh`. The pre-push check exists as a script a seat calls, not as something the transport enforces.
+
 ### A deliberate failure belongs on a branch of its own
 
 The first thing anyone does when proving that protection works is push a change that must be refused. Measured
