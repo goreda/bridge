@@ -9,35 +9,34 @@ Integrator: the in2 seat. Target tree: goreda/gorav main. This is the re-cut of 
 moved between two source directories since that cut, and the defect moved with it. Which file and which lines is in the
 private assignment.
 
-**What is being changed.** The converter's create entry answers with a code value, and one catch inside it turns every
-error thrown by the backend into `.unsupported`. The code type carries nine distinct codes; the values are named in the
-private assignment, and a backend that refuses with one of them is reported as the generic one instead, so the caller
-cannot act on the difference.
+**What is being changed.** The converter's entry for a backend answers with a code value, and one catch inside it turns
+every error thrown by the backend into the one generic refusal. The code type carries nine distinct codes; the values are
+named in the private assignment, and a backend that refuses with one of them is reported as the one generic refusal
+instead, so the caller cannot act on the difference.
 
 On this base that catch is the only place where a thrown error is swallowed into a code; the guards beside it return their
 own codes directly and are not part of this change.
 
 ## The question this card answers
 
-when the backend's `make` throws, does the returned code keep the code the backend named, instead of arriving as
-`.unsupported`?
+when the backend's factory throws, does the returned code keep the code the backend named, instead of arriving as the one
+generic refusal?
 
 ## Acceptance, written one by one
 
-1. a thrown backend error that carries a `LabSwrCode` comes back as that code;
+1. a thrown backend error that carries a code of its own comes back as that code;
 2. a thrown error that carries none still comes back as a refusal, and it is not reported as success;
-3. the accepted path is unchanged: a successful `make` still returns the converter with `.ok`;
+3. the accepted path is unchanged: a successful call still returns the converter with success;
 4. a test that is red without the change and green with it, and the base file is not in the packet (rule 196).
 
 ## What the capture carries
 
-A capture is `EVIDENCE n=5`, one `CLAIM public-surface=unchanged additions=codepreserved site=the-site-the-private-assignment-names`
-line, and one `CHECK name=<name> result=PASS` line per check.
+The shape of a capture is the one the packet's own checker reads; this card does not restate it.
 
 ## What this card does not test, and says so
 
-`reset`, `convert`, the flush path and the Swift/FFmpeg backend that throws are not exercised: this card is about the
-one catch the private assignment names and the code it returns.
+The other entry points and the backend that throws are not exercised: this card is about the one catch the private
+assignment names and the code it returns.
 
 ## Secret scan
 
@@ -60,4 +59,4 @@ above.
 `files/check.py`, `files/fixtures/capture-shape.txt`, `files/arms.tsv`, `files/mutate.py`, `files/pins.tsv`,
 `files/claim-fields.txt`, `files/dependencies.txt`, `files/SECRET-SCAN.txt`, `files/receipt.txt`.
 
-Executable acceptance: `bash run.sh` measures the shape capture green and each arm red on its own check alone, and the patch this card asks for is the one named above.
+Executable acceptance: `bash run.sh` in the packet directory. The patch this card asks for is the one named above.

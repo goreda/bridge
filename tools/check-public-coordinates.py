@@ -27,6 +27,12 @@ pin). A bare camelCase token was kept (`code_case`): the shape is a product symb
 12 in the packets' own SPEC/README, and those are the class the rule forbids in a public half. A lower-case case name
 (`nomem`, `nospc`, `flushed`) has no shape of its own - `flushed` is an English word - so this gate cannot catch that
 one, and the desk holds the card's private name list and scans the packet's public half against it before every cut.
+
+The packet section counts symbol lines, not names: a line that names a product symbol at all. Three shapes, each read
+against its false positives first: a bare camelCase token; a dotted code value (`.unsupported`, in backticks or not),
+which no ordinary sentence carries; and a backticked bare identifier (`make`, `LabSwrCode`). The packet's own file names
+(`run.sh`, `files/check.py`) are exempt, since a card naming its own packet is not a coordinate of the private tree. A
+card may call itself clean only when this section reports zero for it (main, 2026-12-24).
 """
 import re
 import subprocess
@@ -58,6 +64,13 @@ SYMBOL_LINE = re.compile(r'\b[A-Z][A-Za-z0-9_]+\s+:\d+(?:-\d+)?')
 # A bare product symbol in public prose: camelCase, no path and no line. A lower-case case name has no shape of its
 # own and is caught by the desk's private name list instead (see the docstring).
 CODE_CASE = re.compile(r'\b[a-z][a-z0-9]*[A-Z][A-Za-z0-9]*\b')
+# A dotted code value: `.unsupported`, `.ok`, in backticks or bare. The lookbehind keeps `x.swift`, `files/check.py`
+# and `packets/a` out; a backtick before the dot does not, because a backticked code value is the shape that leaked.
+DOT_VALUE = re.compile(r'(?<![\w./-])\.[a-z][A-Za-z0-9]{1,}')
+BACKTICKED = re.compile(r'`([^`\s]+)`')
+BRIDGE_NAMES = {'run.sh', 'check.py', 'mutate.py', 'pins.tsv', 'arms.tsv', 'claim-fields.txt', 'dependencies.txt',
+                'receipt.txt', 'SECRET-SCAN.txt', 'capture-shape.txt', 'SPEC.md', 'README.md', 'MANIFEST.tsv'}
+BARE_IDENT = re.compile(r'[A-Za-z_][A-Za-z0-9_]*')
 SOURCES_PATH = re.compile(r'\bSources/[\w./-]+')
 PACKET = re.compile(r'packets/[\w./-]+')
 PACKET_STAMP = re.compile(r'dia-\d{8}-\d{4}')
@@ -112,20 +125,23 @@ def packets():
     counting them here would add a migration's worth of noise to a number that is about names (see the docstring).
     """
     files = sorted(ROOT.glob('packets/*/SPEC.md')) + sorted(ROOT.glob('packets/*/README.md'))
-    total = 0
-    red = 0
+    total = sym_total = 0
     for path in files:
-        n_hits = 0
         for n, line in enumerate(path.read_text(encoding='utf-8').split('\n'), 1):
-            found = CODE_CASE.findall(masked(line))
-            if not found:
+            m = masked(line)
+            found = CODE_CASE.findall(m)
+            values = DOT_VALUE.findall(m)
+            idents = [t for t in BACKTICKED.findall(m)
+                      if t not in BRIDGE_NAMES and not t.endswith(tuple(BRIDGE_NAMES)) and BARE_IDENT.fullmatch(t)]
+            symbols = len(found) + len(values) + len(idents)
+            if not symbols:
                 continue
-            n_hits += len(found)
-            red += 1
-            print('PUBLIC_COORDINATES_PACKET %s:%d code_case=%d %s'
-                  % (path.relative_to(ROOT), n, len(found), ','.join(found[:4])))
-        total += n_hits
-    print('PUBLIC_COORDINATES_PACKETS files=%d code_case=%d' % (len(files), total))
+            total += len(found)
+            sym_total += symbols
+            print('PUBLIC_COORDINATES_PACKET %s:%d code_case=%d code_value=%d backticked_ident=%d %s'
+                  % (path.relative_to(ROOT), n, len(found), len(values), len(idents),
+                     ','.join((found + values + idents)[:4])))
+    print('PUBLIC_COORDINATES_PACKETS files=%d code_case=%d symbol_lines=%d' % (len(files), total, sym_total))
     return 0
 
 
