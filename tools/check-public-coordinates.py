@@ -39,9 +39,10 @@ FILES = [
 HEX = re.compile(r'(?<![0-9a-f])[0-9a-f]{7,40}(?![0-9a-f])')
 PRODUCT_FILE = re.compile(r'\b[A-Za-z][\w-]*\.(?:swift|mjs|mts|kt|java|mm|cpp|cc)\b')
 FILE_LINE = re.compile(r'\b[\w.-]+\.(?:swift|mjs|mts)\s*:\d+')
-# A product symbol and a line number, extension optional: `Checker :15-32`, `PumpStats :7`. The two patterns above
+# A product symbol and a line number, extension optional: `Checker :15-32`, `PumpStats :7`, `SPEC:15`. The
+# space before the colon is a writing difference, not a class difference (main, 2026-12-24). The two patterns above
 # both require a file extension, so this shape was invisible to the first version of this gate (intake, 2026-12-24).
-SYMBOL_LINE = re.compile(r'\b[A-Z][A-Za-z0-9_]+\s+:\d+(?:-\d+)?')
+SYMBOL_LINE = re.compile(r'\b[A-Z][A-Za-z0-9_]+\s*:\d+(?:-\d+)?')
 SOURCES_PATH = re.compile(r'\bSources/[\w./-]+')
 PACKET = re.compile(r'packets/[\w./-]+')
 PACKET_STAMP = re.compile(r'dia-\d{8}-\d{4}')
