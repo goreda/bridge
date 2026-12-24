@@ -21,6 +21,7 @@ and by anyone asking what a lab was given and what came back.
 | 8 | `return_kind` | `implement` or `report`, on every return row. The value comes from the card's own demand line: a card that asks for a patch is `implement`; a card that says read-only, no patch, or no LEDGER row is `report` |
 | 9 | `integrator` | who took the change into a tree. Filled only on `implement` rows |
 | 10 | `target_tree` | the tree the change lands in. Filled only on `implement` rows |
+| | **interim, 2026-12-24** | A public row carries the attributed status, the routing, the card name and the tree. It does not carry a product landing revision, in prose or in `landing_commit`, while the bridge's public/private question is open with the owner: we do not publish an identifier whose public approval we cannot show, and the exact revision belongs in the desk's own record. A packet path or manifest digest stays only when that packet's presence in the public bridge is itself sanctioned - resolving in the public tree is not the criterion, because a successful lookup proves visibility, not approval. A line reference into an already-public ledger stays. This is interim: it ends when the owner answers the public/private question. |
 | 11 | `landing_commit` | the commit the change landed as. Filled only on `implement` rows |
 | 12 | `verified_at` | when the landing was verified. Filled only on `implement` rows |
 

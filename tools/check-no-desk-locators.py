@@ -53,10 +53,16 @@ def main(argv):
                 if rx.search(line):
                     print("DESK_LOCATOR %s:%d %s: %s" % (path, i, what, rx.search(line).group(0)))
                     bad += 1
+    # The verdict names its own scope, because a bare OK reads as "no private reference at all" and this gate looks
+    # for four things only (main, 2026-12-24). It does not cover product-side references - a landing revision, a
+    # packet path, a manifest digest, a return-ledger line - which the bridge carries by design.
+    scope = ("looked for: a desk card key, the custody store's name, the held-by-desk phrase, a byte size, and a "
+             "path:line whose file is not in this tree. NOT covered: product landing revisions, packet paths, "
+             "manifest digests, return-ledger line references")
     if bad:
-        print("NO_DESK_LOCATORS_RED lines=%d findings=%d" % (seen, bad))
+        print("NO_DESK_LOCATORS_RED lines=%d findings=%d (%s)" % (seen, bad, scope))
         return 1
-    print("NO_DESK_LOCATORS_OK lines=%d findings=0" % seen)
+    print("NO_DESK_LOCATORS_OK lines=%d findings=0 (%s)" % (seen, scope))
     return 0
 
 
