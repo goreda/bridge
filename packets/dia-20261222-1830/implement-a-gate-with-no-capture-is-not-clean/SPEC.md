@@ -1,14 +1,14 @@
 # implement-a-gate-with-no-capture-is-not-clean
 
-Kind: change. The gate this card is about travels in the **private payload** (one tarball, named by digest in
-`files/PRIVATE-PAYLOAD.tsv`); the public side of this packet carries that manifest and the capture the witness prints, not the
-gate itself. The authority it rests on is the recipient grant: 1ns's grant for product source is on record as of the owner's
-18:13:50 word, and it does not depend on where the source sits.
+Kind: change. The gate this card is about travels in the **private payload**, delivered with the card and named nowhere on a
+public surface; the public side of this packet carries the capture the witness prints, not the gate itself. It needs private product source, and it travels to **in2**: in2 takes source-bearing work, and 1ns declined that
+class in its own scope statement of 2026-12-19 21:26. Routing source-bearing work to the lab that accepts it is the desk's
+call on that rule, not an owner grant - no grant is needed for it and none is claimed here.
 
 Public placement of product source on the bridge is under the owner's review and no approval for it is recorded; that question
 does not block this card, because the payload travels privately.
 
-Base: gate unreproducible (the gate this card changes is the desk's own model of the checker; it travels in the private payload, named by digest in files/PRIVATE-PAYLOAD.tsv, and the public side of this packet carries that manifest rather than the files)
+Base: gate unreproducible (the gate this card changes is the desk's own model of the checker; it travels in the private payload, and the public side of this packet does not carry it)
 
 Integrator: the gorav architect. Target tree: goreda/gorav main. A return goes into that queue the day it comes back, and the
 DISPATCH row gains the landing sha when the change is in the tree - "returned" and "integrated" are two different states.
