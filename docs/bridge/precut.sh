@@ -249,6 +249,11 @@ echo "== a card's public prose may not fingerprint the private code or place the
 # SPEC.md was covered by check-spec-location.py; README.md and files/dependencies.txt were not, and the
 # two holds of 2026-12-24 06:37 both lived there. Baselines may only shrink.
 python3 tools/check-packet-public-language.py || fail=1
+echo "== a packet that carries product source says which basis it travels under (2026-12-24)"
+# The bridge is public and the product tree is not, so carrying source is publishing it. The owner's
+# 2026-12-22 decision allows source with a lab card; this gate makes each new packet name that basis.
+# Existing packets are baselined and the list may only shrink.
+python3 tools/check-packet-product-source.py || fail=1
 echo "== recorded / taken (rule 72)"
 # This one is a GATE, not a report: if the counter itself cannot run, the cut does not happen. It used to
 # end in `|| true`, which made the fourth gate a comment - the same mistake rule 75 names, one line down.
