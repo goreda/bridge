@@ -15,7 +15,7 @@ did not move, so its acceptance stood unchanged. A line that names only the card
 With the digest in the line, a re-cut is readable from the receipt itself: the image changed, or it did not.
 
 Two modes:
-  --changed   only the lines this working tree adds or changes, against origin/main and against HEAD. This is
+  --changed   only the lines this working tree adds or changes, read from one diff against origin/main. This is
               how docs/bridge/precut.sh runs it, and the baseline does not apply: a cut that rewrites an old
               row's state cell to claim a new outcome is making a new claim and must name the image.
 A DIGEST HAS A ROLE (2026-12-21). The gate used to read every 64-hex value after `sha256` as a claim about
@@ -259,10 +259,13 @@ def added_lines(paths):
     """(file, new-lineno, text) for every line this tree adds or changes on the surfaces."""
     out = []
     diffs = []
-    for args in (['diff', '-U0', 'origin/main...HEAD'], ['diff', '-U0', 'HEAD'], ['diff', '-U0', '--cached']):
-        d = git(*(args + ['--'] + list(paths)))
-        if d:
-            diffs.append(d)
+    # ONE diff, against origin/main, reading the WORKING TREE. It used to be three (origin/main...HEAD, HEAD,
+    # --cached), which reported an edited row twice: once in its committed form and once as it now stands. The
+    # committed form is not in the tree being pushed, so a row that could not pass was refused for text nobody
+    # would ship, and a row fixed in the working tree stayed red for its own old self (2026-12-24).
+    d = git(*('diff', '-U0', 'origin/main', '--') + tuple(paths))
+    if d:
+        diffs.append(d)
     for d in diffs:
         cur = None
         n = 0

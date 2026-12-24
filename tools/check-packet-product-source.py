@@ -233,12 +233,23 @@ def main(argv=None):
         actual = len(carried_by[p])
         print("PRODUCT_SOURCE_UNDISPATCHED %s source_files=%s found_at=%s no_row=yes"
               % (p, stated or "?", r.get("found_at", "?")))
-    for p in stale_basis:
-        print("PRODUCT_SOURCE_BASIS_STALE %s is listed in SOURCE-BASIS.tsv and no longer carries product source; "
-              "remove the line" % p)
-    for p in stale_und:
-        print("PRODUCT_SOURCE_UNDISPATCHED_STALE %s is listed in UNDISPATCHED-PACKETS.tsv and no longer carries "
-              "product source; remove the line" % p)
+    # The same absence that makes `gone` unmeasurable makes these two unmeasurable: in paths-only mode a
+    # registered packet can carry no path-rule source because the run could not look at the product tree, not
+    # because it lost its source. Removing the line on that reading would delete the only record that the packet
+    # holds undispatched source. So the claim is made only when the product tree was read, and otherwise the
+    # fact that it was not measured is printed - the guard `gone` already carries, applied to the lists that
+    # can shrink the register.
+    if have_gor:
+        for p in stale_basis:
+            print("PRODUCT_SOURCE_BASIS_STALE %s is listed in SOURCE-BASIS.tsv and no longer carries product source; "
+                  "remove the line" % p)
+        for p in stale_und:
+            print("PRODUCT_SOURCE_UNDISPATCHED_STALE %s is listed in UNDISPATCHED-PACKETS.tsv and no longer carries "
+                  "product source; remove the line" % p)
+    else:
+        for p in stale_basis + stale_und:
+            print("PRODUCT_SOURCE_STALE_UNMEASURED %s is listed but carries no path-rule source; without the product "
+                  "tree this is not evidence that it lost its source, and the line is not removed on it" % p)
     for p in count_wrong:
         print("PRODUCT_SOURCE_UNDISPATCHED_COUNT %s register says %s, the tree has %d; correct the number"
               % (p, registered[p].get("source_files", "?"), len(carried_by[p])))
@@ -257,7 +268,8 @@ def main(argv=None):
         print("PRODUCT_SOURCE_GONE_UNMEASURED %d baselined packet(s) are not compared in this mode: gone-detection "
               "needs the product tree for basename matching, and %s is absent. Nothing here says they stopped "
               "carrying source." % (len(gone), a.gor_repo))
-    stale = bool(stale_basis or stale_und or wrong_side or count_wrong)
+    # stale_basis and stale_und are counted only when they were measurable; see the guard above.
+    stale = bool((have_gor and (stale_basis or stale_und)) or wrong_side or count_wrong)
     print("PRODUCT_SOURCE_" + ("RED" if (new or stale) else "OK"))
     return 1 if (new or stale) else 0
 
