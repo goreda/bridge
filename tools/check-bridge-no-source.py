@@ -12,10 +12,20 @@ What may stay public: cards, states, routing, interface descriptions, file paths
 numbers and verdicts. The bridge's own tools and gates are not product source, and neither is a fixture that exists to
 test this gate; both are named in tools/bridge-no-source-allow.tsv with the reason each is there.
 
-  python3 tools/check-bridge-no-source.py                  # every tracked file at HEAD
-  python3 tools/check-bridge-no-source.py --incoming DIR    # the files a change would add, before it lands
+Two modes (block 2536 item 6, main 2026-12-25 01:28):
 
-Exit: 0 nothing found, 1 a finding, 2 the run could not read its input.
+  full tree   python3 tools/check-bridge-no-source.py
+              every tracked file at HEAD. The report mode: it prints the whole number and exits 1 while the tree still
+              carries product source. That red is the true state of this repository, not a defect.
+
+  pre-push    python3 tools/check-bridge-no-source.py --changed
+              only the paths this push changes. It refuses when a changed file is a whole source file, a product diff
+              or a long code block; otherwise it passes and prints the full-tree count as one note. A full-tree red the
+              owner's decision has not yet cleared must not block an unrelated push, and must never be silent either.
+
+  incoming    python3 tools/check-bridge-no-source.py --incoming DIR   the files a change would add
+
+Exit: 0 nothing found in what this run measured, 1 a finding, 2 the run could not read its input.
 """
 import argparse
 import pathlib
@@ -84,11 +94,60 @@ def judge(path, text):
     return None
 
 
+def changed_paths(root):
+    """The paths this push changes: since origin/main, staged, unstaged and untracked."""
+    out = []
+    for args in (['diff', '--name-only', 'origin/main...HEAD'], ['diff', '--name-only', 'HEAD'],
+                 ['ls-files', '--others', '--exclude-standard']):
+        p = subprocess.run(['git', '-C', root] + args, capture_output=True, text=True)
+        if p.returncode == 0:
+            out.extend(x for x in p.stdout.splitlines() if x.strip())
+    seen, keep = set(), []
+    for path in out:
+        if path in seen:
+            continue
+        seen.add(path)
+        keep.append(path)
+    return keep
+
+
+def full_tree_count(root, allow):
+    """How many files in the whole tree this gate would refuse. One number, so the pre-push mode can never be quiet."""
+    n = 0
+    for rel in tracked(root):
+        low = rel.lower()
+        if low.endswith(SOURCE_EXT) or (low.endswith('.py') and PRODUCT_PATH.search(rel)):
+            if PRODUCT_PATH.search(rel):
+                n += 1
+                continue
+            try:
+                with open(root / rel, 'r', errors='replace') as fh:
+                    head = fh.read(8192)
+            except Exception:
+                continue
+            if PRODUCT_PATH.search(head):
+                n += 1
+            continue
+        if low.endswith(('.md', '.txt', '.patch', '.diff')):
+            if rel in allow:
+                continue
+            try:
+                with open(root / rel, 'r', errors='replace') as fh:
+                    text = fh.read(512 * 1024)
+            except Exception:
+                continue
+            if judge(rel, text):
+                n += 1
+    return n
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument('--root', default='.')
     ap.add_argument('--incoming', default=None,
                     help='a directory whose files are judged as if they were about to be added')
+    ap.add_argument('--changed', action='store_true',
+                    help='pre-push mode: judge only the paths this push changes, and report the full-tree count as a note')
     a = ap.parse_args(argv)
     root = pathlib.Path(a.root)
     allow = allow_list()
@@ -100,6 +159,9 @@ def main(argv=None):
             return 2
         targets = [str(p.relative_to(inc)) for p in sorted(inc.rglob('*')) if p.is_file()]
         base = inc
+    elif a.changed:
+        targets = [p for p in changed_paths(root) if (root / p).is_file()]
+        base = root
     else:
         targets = tracked(root)
         base = root
@@ -138,6 +200,11 @@ def main(argv=None):
         if got:
             findings += 1
             print('NO_SOURCE_REFUSED %s: %s: %s' % (rel, got[0], got[1]))
+    if a.changed:
+        # The pre-push mode never goes quiet about the tree: the full count rides along as one note, so a push that
+        # passed still says how much product source the public tree carries.
+        print('BRIDGE_NO_SOURCE_PREPUSH changed=%d findings=%d full_tree=%d' % (len(targets), findings, full_tree_count(root, allow)))
+        return 1 if findings else 0
     print('BRIDGE_NO_SOURCE files=%d findings=%d allow=%d' % (len(targets), findings, len(allow)))
     return 1 if findings else 0
 
