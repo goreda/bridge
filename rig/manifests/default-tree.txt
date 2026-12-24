@@ -1,0 +1,6 @@
+# tree: 8bf5b58745b7d56e44c3f41d0a1910ad555762fe
+# The delivery-ref tree the scheduled (weekly, assembly-on) run measures. The first line is the one parser for
+# every manifest in this directory: "# tree: <sha>". A push that changes a manifest here measures that manifest,
+# file by file, against the tree it names.
+# delivery ref: mac-source-sync-20261103, pushed 2026-12-24 00:41:31Z
+8bf5b58745b7d56e44c3f41d0a1910ad555762fe

@@ -1,0 +1,176 @@
+name: rig swift-check
+
+# Evidence produced on our side. Every job here runs on a hosted ubuntu-22.04 runner: no self-hosted runner,
+# no Mac, and nothing this file can start on the owner's machine. (Owner, 2026-12-24 04:12, through main:
+# "kanıt kendi tarafımızda üretilecek, sahibin Mac'inde hiçbir koşu yok".)
+#
+# WHAT THIS PROVES, and what it does not:
+#   parse      - swiftc -parse on every manifest file. Catches syntax the compiler rejects. Mandatory: a parse
+#                error fails the job.
+#   typecheck  - swiftc -emit-module per SwiftPM target in dependency order, against rig/swift-check/stubs-e.
+#                Catches a wrong signature, a missing import, a wrong type, a wrong argument order. Reported,
+#                never blocking: on Linux the AppKit/Metal shell, @objc interop and the macOS-only standard
+#                library surfaces cannot be checked, and rig/README.md declares those stops by name.
+#   asm        - builds x265 and x264 with assembly on and prints their version lines. Weekly, not per push.
+#
+# A clean run here is a Linux approximation, never a green build: the job always prints the boundary line, and
+# a surface with no measurement is reported as a gap, not as a pass.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tree_sha:
+        description: 'instinct tree to measure: 40-hex or a unique prefix (empty = the sha in rig/manifests/tree.txt)'
+        required: false
+        default: ''
+      manifest:
+        description: 'manifest inside the tree, one repo-relative path per line (empty = every Swift file under Sources/gor)'
+        required: false
+        default: ''
+      per_file:
+        description: 'print one line per manifest file instead of counts only'
+        required: false
+        type: boolean
+        default: false
+      asm:
+        description: 'also build x265/x264 with assembly on (slow; weekly by schedule)'
+        required: false
+        type: boolean
+        default: false
+  push:
+    # A push that carries a manifest is a request to measure that manifest, file by file. The manifest's first
+    # line names its tree: "# tree: <40-hex or prefix>".
+    paths:
+      - 'rig/manifests/**'
+  schedule:
+    - cron: '0 4 * * 1'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rig-swift-check-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  swift-check:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    env:
+      SWIFT_HOME: /opt/swift-6.0.3-RELEASE-ubuntu22.04
+    steps:
+      - name: Check out the rig
+        uses: actions/checkout@v4
+
+      - name: Resolve the tree and the manifest
+        id: target
+        shell: bash
+        run: |
+          set -euo pipefail
+          manifest_input="${{ inputs.manifest }}"
+          sha_input="${{ inputs.tree_sha }}"
+          # Every manifest names its tree on a first line "# tree: <sha>"; the default manifest does the same, so
+          # one parser reads both and there is no second convention to keep in step.
+          tree_from() { sed -n 's/^#[[:space:]]*tree:[[:space:]]*\([0-9a-fA-F]\{7,40\}\).*/\1/p' "$1" | head -1; }
+          if [ -z "$sha_input" ] && [ -f rig/manifests/default-tree.txt ]; then
+            sha_input="$(tree_from rig/manifests/default-tree.txt)"
+          fi
+          if [ -z "$manifest_input" ] && [ -n "${{ github.event_name }}" ] && [ "${{ github.event_name }}" = push ]; then
+            changed="$(git diff --name-only "${{ github.event.before }}" "${{ github.sha }}" -- 'rig/manifests/*.txt' | head -1)"
+            if [ -n "$changed" ]; then
+              manifest_input="$changed"
+              sha_from_file="$(tree_from "$changed")"
+              [ -n "$sha_from_file" ] && sha_input="$sha_from_file"
+            fi
+          fi
+          echo "sha=$sha_input" >> "$GITHUB_OUTPUT"
+          echo "manifest=$manifest_input" >> "$GITHUB_OUTPUT"
+          echo "TARGET sha=${sha_input:-EMPTY} manifest=${manifest_input:-ALL-SWIFT-UNDER-Sources-gor}"
+
+      - name: Fetch the tree under test
+        id: fetch
+        shell: bash
+        env:
+          TREE_TOKEN: ${{ secrets.TREE_TOKEN }}
+        run: |
+          set -uo pipefail
+          sha="${{ steps.target.outputs.sha }}"
+          if [ -z "$sha" ]; then
+            echo "::error::no tree to measure: pass tree_sha, or commit rig/manifests/tree.txt with the sha on its first line"
+            exit 2
+          fi
+          # A token is required because goreda/instinct is private and this repository is public: the workflow's own
+          # GITHUB_TOKEN cannot read it. Without the secret this step says so and stops; it never continues and
+          # reports a clean result for a tree it did not read.
+          if [ -z "${TREE_TOKEN:-}" ]; then
+            echo "::error::secret TREE_TOKEN is not set on goreda/bridge. Add a fine-grained token with contents:read on goreda/instinct, then re-run. No tree was read, so nothing was measured."
+            exit 2
+          fi
+          mkdir -p "$RUNNER_TEMP/tree"
+          git -C "$RUNNER_TEMP/tree" init -q
+          git -C "$RUNNER_TEMP/tree" remote add origin "https://x-access-token:${TREE_TOKEN}@github.com/goreda/instinct.git"
+          for attempt in 1 2 3; do
+            if git -C "$RUNNER_TEMP/tree" fetch -q --depth 1 origin "$sha"; then break; fi
+            echo "fetch attempt $attempt of 3 failed"; sleep 5
+          done
+          git -C "$RUNNER_TEMP/tree" checkout -q FETCH_HEAD || { echo "::error::the tree $sha could not be checked out"; exit 2; }
+          got="$(git -C "$RUNNER_TEMP/tree" rev-parse HEAD)"
+          echo "TREE_CHECKOUT sha=$got"
+          echo "tree=$RUNNER_TEMP/tree" >> "$GITHUB_OUTPUT"
+
+      - name: Manifest for this run
+        id: manifest
+        shell: bash
+        run: |
+          set -uo pipefail
+          tree="${{ steps.fetch.outputs.tree }}"
+          want="${{ steps.target.outputs.manifest }}"
+          out="$RUNNER_TEMP/manifest.txt"
+          if [ -n "$want" ]; then
+            [ -f "$tree/$want" ] || { echo "::error::manifest $want is not in tree ${{ steps.target.outputs.sha }}"; exit 2; }
+            cp "$tree/$want" "$out"
+          else
+            find "$tree/archive/gor/Sources/gor" -name '*.swift' -type f 2>/dev/null | sed "s|^$tree/||" | sort > "$out"
+          fi
+          echo "MANIFEST files=$(grep -cve '^\s*$' -e '^#' "$out" || true) source=${want:-every Swift file under archive/gor/Sources/gor}"
+
+      - name: Parse (mandatory)
+        shell: bash
+        run: |
+          set -uo pipefail
+          bash rig/swift-check/run.sh --root "${{ steps.fetch.outputs.tree }}/archive/gor" \
+            --manifest "$RUNNER_TEMP/manifest.txt" --mode parse --jobs 4
+          rc=$?
+          echo "PARSE_RC=$rc"
+          exit "$rc"
+
+      - name: Typecheck (reported, never blocking)
+        shell: bash
+        continue-on-error: true
+        run: |
+          set -uo pipefail
+          flags=()
+          [ "${{ inputs.per_file }}" = "true" ] && flags+=(--per-file)
+          bash rig/swift-check/run.sh --root "${{ steps.fetch.outputs.tree }}/archive/gor" \
+            --manifest "$RUNNER_TEMP/manifest.txt" --mode typecheck --gaps --jobs 4 "${flags[@]}"
+          echo "TYPECHECK_RC=$?"
+
+      - name: Assembly evidence (weekly, or on request)
+        if: ${{ github.event_name == 'schedule' || inputs.asm == true || inputs.asm == 'true' }}
+        shell: bash
+        continue-on-error: true
+        run: |
+          set -uo pipefail
+          bash rig/swift-check/run.sh --root "${{ steps.fetch.outputs.tree }}/archive/gor" \
+            --manifest "$RUNNER_TEMP/manifest.txt" --mode parse --asm
+          echo "ASM_RC=$?"
+
+      - name: What this run is and is not
+        if: always()
+        shell: bash
+        run: |
+          echo "RIG_BOUNDARY not-a-green-build: parse proves syntax only; typecheck is a Linux approximation of a Mac"
+          echo "RIG_BOUNDARY the AppKit/Metal shell, @objc interop, the macOS-only standard library and every"
+          echo "RIG_BOUNDARY application surface (UI, camera, wire lines) are not measured here. A surface with no"
+          echo "RIG_BOUNDARY record is a gap, never a pass. rig/README.md declares each stop by name."
+          echo "RIG_BOUNDARY tree=${{ steps.target.outputs.sha }} manifest=${{ steps.target.outputs.manifest || 'all Swift under Sources/gor' }}"
