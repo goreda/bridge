@@ -44,7 +44,18 @@ fi
 # The restricted-value list is the second line of defence and it lives outside this repository: a checker that
 # carries the values it looks for is the next disclosure. A push without it is refused, because the class this
 # push can carry is the class the list knows about.
-values="${BRIDGE_PRIVACY_VALUES:-${INSTINCT_CLONE:-/home/sandbox/work/instinct}/returns/RESTRICTED-VALUES.tsv}"
+# 2026-12-25: no default local working-copy path in a public repository. The list is named by the run
+# (BRIDGE_PRIVACY_VALUES, or INSTINCT_CLONE with the list inside it); with neither the push is refused and the
+# reason is the missing name, not a path that happened to be empty.
+values="${BRIDGE_PRIVACY_VALUES:-}"
+if [ -z "$values" ] && [ -n "${INSTINCT_CLONE:-}" ]; then
+    values="$INSTINCT_CLONE/returns/RESTRICTED-VALUES.tsv"
+fi
+if [ -z "$values" ]; then
+    echo "PREPUSH_REFUSED no private restricted-value list given (BRIDGE_PRIVACY_VALUES, or INSTINCT_CLONE holding it)"
+    echo "  It lives in goreda/instinct (private) at returns/RESTRICTED-VALUES.tsv; the desk and the seat that pushes hold it."
+    exit 1
+fi
 if [ ! -r "$values" ]; then
     echo "PREPUSH_REFUSED the private restricted-value list is not readable at $values"
     echo "  It lives in goreda/instinct (private) at returns/RESTRICTED-VALUES.tsv; the desk and the seat that pushes hold it."

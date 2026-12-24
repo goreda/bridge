@@ -18,6 +18,7 @@ Scope and shape:
 
 Usage: tools/check-packet-product-source.py [--write-baseline] [--gor-repo PATH]
 """
+import os
 import argparse
 import pathlib
 import re
@@ -120,18 +121,25 @@ def read_tsv(path):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--write-baseline", action="store_true")
-    ap.add_argument("--gor-repo", default="/home/sandbox/work/gorav")
+    # 2026-12-25: no default local working-copy path in a public repository; the tree is named by the run.
+    ap.add_argument("--gor-repo", default=os.environ.get("GOR_REPO", ""))
     ap.add_argument("--product-repo", action="append", default=[],
                     metavar="LABEL=PATH",
                     help="another product tree whose file names count as the product's: label=path, repeatable")
     ap.add_argument("--no-default-trees", action="store_true",
                     help="measure the gorav tree alone; the four-tree default is the measurement of record")
     a = ap.parse_args(argv)
+    if not a.gor_repo:
+        print("PRODUCT_SOURCE_NOT_RUN no product tree given (--gor-repo or GOR_REPO names the gorav tree), so no "
+              "file name was measured against the product")
+        raise SystemExit(2)
     # 2026-12-24 (main): the four trees are the default, because a gate that knew one tree by default reported a floor
     # as a total and let the gor tree sit invisible while the precut stayed green. The green was the problem, not the red.
-    DEFAULT_TREES = [("gor", "/home/sandbox/work/instinct-delivery/archive/gor"),
-                     ("middots", "/home/sandbox/work/middots"),
-                     ("kni", "/home/sandbox/work/kni")]
+    # The four trees are still the default measurement, but each is named by the run: GOR_TREE, MIDDOTS_REPO, KNI_REPO.
+    # An unnamed tree is absent, which the gate already reports, so a run with none of them measures paths only and says so.
+    DEFAULT_TREES = [("gor", os.environ.get("GOR_TREE", "")),
+                     ("middots", os.environ.get("MIDDOTS_REPO", "")),
+                     ("kni", os.environ.get("KNI_REPO", ""))]
     repos = [("gorav", a.gor_repo)]
     absent = []
     if not a.no_default_trees:

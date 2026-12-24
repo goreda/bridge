@@ -304,8 +304,11 @@ python3 tools/check-dispatch-clearance.py || fail=1
 python3 tools/sync-clearance-column.py --check || fail=1
 # A public row says what state a thing is in; it may not say where the bytes are held.
 python3 tools/check-no-desk-locators.py || fail=1
-GOR="${GOR_REPO:-/home/sandbox/work/gorav}"
-INST="${INSTINCT_REPO:-/home/sandbox/work/instinct}"
+# 2026-12-25: no default local working-copy path in a public repository. The two product trees are named by the run
+# (GOR_REPO, INSTINCT_REPO); a run that names neither gets the NOT_RUN line below with its reason, never a
+# measurement of whatever tree happens to sit at a path written down here.
+GOR="${GOR_REPO:-}"
+INST="${INSTINCT_REPO:-}"
 if [ -d "$GOR/.git" ] && [ -d "$INST/.git" ]; then
   python3 tools/verify-croupier.py --gor-repo "$GOR" --instinct-repo "$INST" || fail=1
 else

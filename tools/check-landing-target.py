@@ -93,9 +93,12 @@ PRIVATE_DIR = pathlib.Path(os.environ.get("DESK_PRIVATE_DIR", str(pathlib.Path.h
 # reference instead of reading it: desk:card/<name> is private/card-records/<name>.md. The records live in the private tree, so
 # a run that cannot see them says so rather than printing a plausible word - a verdict that depends on which machine ran it is
 # not a verdict about the tree.
+# 2026-12-25: no default local private path in a public repository. The records directory is named by the run
+# (DESK_CARD_RECORDS, or CARD_RECORDS_HOME as the parent to look under); with neither, card_record_dir() is None and the
+# three states below say so instead of reading whatever sits at a path written down here.
 CARD_RECORD_DIRS = [os.environ.get("DESK_CARD_RECORDS", ""),
-                    str(pathlib.Path.home() / "card-records"),
-                    "/home/sandbox/work/instinct/private/card-records"]
+                    str(pathlib.Path(os.environ["CARD_RECORDS_HOME"]) / "card-records")
+                    if os.environ.get("CARD_RECORDS_HOME") else ""]
 
 
 def card_record_dir():

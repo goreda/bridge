@@ -15,11 +15,17 @@ prints in one commit is how a reader loses the ability to say which one moved th
 The desk's copy at /home/sandbox/work/verify.py should be retired in favour of this one; two copies of one instrument
 is the divergence this move exists to prevent.
 """
-import re, subprocess, collections
+import os, re, subprocess, collections
 
-BR = "/home/sandbox/work/bridge"
-GOR = "/home/sandbox/work/gorav"
-INS = "/home/sandbox/work/instinct"
+# 2026-12-25: no default local working-copy path in a public repository. The three trees are named by the run
+# (BRIDGE_REPO, GOR_REPO, INSTINCT_REPO); with any of them missing this prints a named refusal and measures nothing.
+BR = os.environ.get("BRIDGE_REPO", "")
+GOR = os.environ.get("GOR_REPO", "")
+INS = os.environ.get("INSTINCT_REPO", "")
+if not (BR and GOR and INS):
+    print("ROUND_VERIFY_NOT_RUN no tree given (BRIDGE_REPO, GOR_REPO, INSTINCT_REPO name the three trees this reads), "
+          "so no round was measured")
+    raise SystemExit(2)
 
 def git(repo, *args):
     p = subprocess.run(["git", "-C", repo] + list(args), capture_output=True, text=True)

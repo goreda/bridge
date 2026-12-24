@@ -60,13 +60,15 @@ Q_HISTORY = ("returned", "withdrawn", "superseded", "killed", "retired", "placed
              "merged", "closed", "sent", "dispatched", "delivered", "abandoned")
 
 
-PRODUCT_REPOS = (("gorav", "GOR_REPO", "/home/sandbox/work/gorav"),
-                 ("instinct", "INSTINCT_REPO", "/home/sandbox/work/instinct"))
+# 2026-12-25: no default local working-copy path in a public repository. A repository is read only when the run names
+# it (GOR_REPO, INSTINCT_REPO); an unnamed one resolves nothing, so a pin it cannot check stays unresolved and named.
+PRODUCT_REPOS = (("gorav", "GOR_REPO", ""),
+                 ("instinct", "INSTINCT_REPO", ""))
 
 
 def resolves_in_product(ref):
     """A product (gorav) commit is a legitimate col3 for a packet that carries no pins.tsv."""
-    repo = os.environ.get("GOR_REPO", "/home/sandbox/work/gorav")
+    repo = os.environ.get("GOR_REPO", "")
     if not pathlib.Path(repo).is_dir():
         return False
     return subprocess.run(["git", "-C", repo, "cat-file", "-e", ref + "^{commit}"],
