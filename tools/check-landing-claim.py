@@ -14,7 +14,13 @@ import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-CLAIM = re.compile(r"landed (in|as|on|and verified)\b", re.I)
+# 2026-12-25: the pattern had no left boundary and no negation, so it read two honest rows as claims:
+# "Not landed on main" (row 1009) matched "landed on", and "returned-unlanded in-repair" (row 1022) matched
+# "landed in" inside the word "unlanded". Both were printed as LANDING_CLAIM_NO_COMMIT, which is a false
+# accusation against a row that says the opposite. The claim is a whole word, and it is not a claim when the
+# word before it negates it - so the boundary is explicit and a match preceded by not/never/no is skipped.
+CLAIM = re.compile(r"\blanded (in|as|on|and verified)\b", re.I)
+NEGATED = re.compile(r"\b(not|never|no|nothing|nor)\s+(\w+\s+){0,2}$", re.I)
 PRIVATE = re.compile(r"landing target:\s*private", re.I)
 # A row that hands the card on to a later revision ("superseded by r4") and names the packet is telling the
 # reader where the work went, not that anything landed (main, 2026-12-24).
@@ -37,7 +43,8 @@ def main():
             continue
         if SUPERSEDED.search(st) and PACKET_PATH.search(st):
             continue
-        if CLAIM.search(c[idx["status"]]):
+        claim = CLAIM.search(st)
+        if claim and not NEGATED.search(st[:claim.start()]):
             warn += 1
             print("LANDING_CLAIM_NO_COMMIT %s (row %d)" % (c[0], n))
     print("LANDING_CLAIM rows=%d warnings=%d" % (len(lines) - 1, warn))
