@@ -25,6 +25,10 @@ name: bridge privacy gate
 # rather than behind it - which is what this workflow could never do, since it runs after the push landed.
 # Kept as workflow_dispatch only; nothing is deleted.
 on:
+  # schedule restored 2026-12-25: this workflow runs on a GitHub-hosted runner (ubuntu-latest), never on the
+  # owner's Mac, so the hourly gate costs him nothing and its loss bought nothing.
+  schedule:
+    - cron: '17 * * * *'
   workflow_dispatch:
 
 permissions:

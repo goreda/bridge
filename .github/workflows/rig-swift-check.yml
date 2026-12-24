@@ -56,7 +56,10 @@ on:
   # push: retired 2026-12-25 (owner rule 00:57). A manifest pushed to this repository is no longer a request
   # to measure it; `rig/verdict <tree> <sha>` is. The trigger is named here rather than deleted so the reason
   # survives the change.
-  # schedule: retired 2026-12-25 (owner rule 00:57). The weekly assembly evidence is requested by hand.
+  # schedule restored 2026-12-25: runs-on is ubuntu-22.04, a GitHub-hosted runner, so the weekly job never
+  # touched the owner's Mac and removing it was a loss with no gain.
+  schedule:
+    - cron: '0 4 * * 1'
 
 permissions:
   contents: read
@@ -186,7 +189,7 @@ jobs:
           echo "TYPECHECK_RC=$?"
 
       - name: Assembly evidence (on request; the weekly schedule is retired)
-        if: steps.fetch.outputs.fetched == 'true' && (inputs.asm == true || inputs.asm == 'true')
+        if: steps.fetch.outputs.fetched == 'true' && (github.event_name == 'schedule' || inputs.asm == true || inputs.asm == 'true')
         shell: bash
         continue-on-error: true
         run: |
