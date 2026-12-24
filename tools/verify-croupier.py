@@ -146,16 +146,34 @@ def bridge_has_at(sha, path, bridge_root):
 
 
 def read_tsv(path, header=None):
-    """Rows of a tab ledger. Pass a list to receive the header cells in it."""
+    """Rows of a tab ledger. Pass a list to receive the header cells in it.
+
+    A leading `#` line is a note about the ledger, not its header. DISPATCH.tsv grew one on 2026-12-25 and this
+    read the note as the header, so every column index came back empty and the dispatch check crashed instead of
+    reporting. A comment is skipped, and the first line that is not a comment is the header.
+    """
     rows = []
     with open(path, encoding="utf-8") as f:
-        head = f.readline().rstrip("\n").split("\t")
-        if header is not None:
+        head = None
+        for line in f:
+            if not line.strip() or line.lstrip().startswith("#"):
+                continue
+            head = line.rstrip("\n").split("\t")
+            break
+        if header is not None and head is not None:
             header.extend(head)
         for line in f:
             if line.strip():
                 rows.append(line.rstrip("\n").split("\t"))
     return rows
+
+
+def need(header, name, ledger):
+    """A column the check cannot do without. A missing one is named and fails the run, never a traceback."""
+    if name not in header:
+        print("HEADER_MISSING %s no %r column (header: %s)" % (ledger, name, ",".join(header)))
+        sys.exit(1)
+    return header.index(name)
 
 
 def main():
@@ -449,8 +467,8 @@ def main():
     # is not looking. That is the same failure this file already carries a note about for TASK.md and SPEC.md.
     dhead = []
     disp = read_tsv(os.path.join(BR, "docs", "DISPATCH.tsv"), dhead)
-    d_card, d_pc = dhead.index("card"), dhead.index("packet_commit")
-    d_status = dhead.index("status")
+    d_card, d_pc = need(dhead, "card", "docs/DISPATCH.tsv"), need(dhead, "packet_commit", "docs/DISPATCH.tsv")
+    d_status = need(dhead, "status", "docs/DISPATCH.tsv")
     d_src = dhead.index("verdict_source") if "verdict_source" in dhead else len(dhead)
     dspecs = []
     dskip = 0
