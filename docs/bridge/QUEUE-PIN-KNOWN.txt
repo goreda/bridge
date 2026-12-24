@@ -2,5 +2,5 @@
 # could land without the desk editing rows another seat owns. One entry per row, <file>:<card>:<packet>.
 # This list may only shrink. A row that is repointed or leaves the queue prints QUEUE_PIN_KNOWN_GONE on
 # the next run and its entry comes out; a new stale row is PIN_STALE_QUEUE and red.
-QUEUE-IN2TINCT.md:implement-overlay-trace-names-fractional-and-two-edge-overflow:packets/dia-20261223-1548/implement-overlay-trace-names-fractional-and-two-edge-overflow
-QUEUE-IN2TINCT.md:implement-a-missing-transfer-is-not-an-out-of-route-value:packets/dia-20261224-0315/implement-a-missing-transfer-is-not-an-out-of-route-value
+# Empty on 2026-12-24: the three rows the first run found are fixed - backend-refusal and
+# missing-transfer repointed to the commit that carries their bytes, overlay-trace to c3bad5c67.

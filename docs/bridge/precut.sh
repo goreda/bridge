@@ -162,7 +162,8 @@ echo "== a receipt names the image it measured (acceptance side, 2026-12-21 14:2
 python3 tools/check-receipt-manifests.py --changed || fail=1
 python3 tools/check-spec-absolutes.py --changed || fail=1
 python3 tools/check-spec-location.py --changed || fail=1
-python3 tools/check-spec-location.py --all | tail -1
+# A count that cannot fail is a count nobody reads: the status is read, the volume is still trimmed.
+sc_out=$(python3 tools/check-spec-location.py --all); [ $? -eq 0 ] || fail=1; printf '%s\n' "$sc_out" | tail -1
 python3 tools/check-spec-location.py --packet || fail=1
 python3 tools/check-feed-coordinates.py || fail=1
 echo "== a returned row names where it landed (rule 186, 2026-12-23 03:10)"
@@ -175,7 +176,7 @@ python3 tools/check-dangling-landing-label.py || fail=1
 bash tools/tests/dangling-label/run.sh >/dev/null || fail=1
 python3 tools/check-packet-no-base-bytes.py || fail=1
 python3 tools/test-check-packet-no-base-bytes.py >/dev/null || fail=1
-python3 tools/check-packet-no-base-bytes.py --all | tail -1
+nb_out=$(python3 tools/check-packet-no-base-bytes.py --all); [ $? -eq 0 ] || fail=1; printf '%s\n' "$nb_out" | tail -1
 python3 tools/check-verdict-targets.py || fail=1
 python3 tools/check-packet-carries-base.py $CLAIM_DIRS || fail=1
 python3 tools/test-check-packet-carries-base.py >/dev/null || fail=1
