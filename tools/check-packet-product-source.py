@@ -26,7 +26,9 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASELINE = ROOT / "tools" / "packet-product-source-baseline.txt"
-EXT = (".swift", ".py", ".ts", ".mjs", ".lua", ".sh")
+# 2026-12-24 (main): the list was the languages of one product. .js, .mjs, .c, .h and .metal were invisible,
+# and a middots .js is as much the product's source as a gorav .swift. Widened; nothing removed.
+EXT = (".swift", ".py", ".ts", ".mjs", ".lua", ".sh", ".js", ".c", ".h", ".metal")
 BASIS = re.compile(r"2026-12-22|owner.{0,20}decision|decision.{0,30}(source|travel)", re.I)
 
 
@@ -34,13 +36,30 @@ def git(*args):
     return subprocess.run(["git"] + list(args), cwd=str(ROOT), capture_output=True, text=True).stdout
 
 
-def product_basenames(gor_repo):
-    out = subprocess.run(["git", "-C", gor_repo, "ls-tree", "-r", "--name-only", "HEAD"],
+def product_basenames(repo, only_ext=False):
+    out = subprocess.run(["git", "-C", repo, "ls-tree", "-r", "--name-only", "HEAD"],
                          capture_output=True, text=True).stdout.splitlines()
+    if only_ext:
+        out = [p for p in out if p.endswith(EXT)]
     return {p.rsplit("/", 1)[-1] for p in out}
 
 
-def carried(packet, gor_base):
+def product_index(repos):
+    """basename -> the trees that carry it, in the order the trees are given.
+
+    The basename rule knew one product tree and therefore certified one tree while guessing at the rest: a middots
+    .js could never match a gorav basename, so the gate reported a floor as if it were a total. Every tree now
+    contributes its own names and every hit says which tree it came from, so the number can be read per tree
+    instead of as one anonymous total (main, 2026-12-24).
+    """
+    index = {}
+    for label, path in repos:
+        for base in product_basenames(path, only_ext=(label != "gorav")):
+            index.setdefault(base, []).append(label)
+    return index
+
+
+def carried(packet, index):
     """[(path, size)] of the product-source files a packet carries."""
     listing = git("ls-tree", "-r", "-l", "HEAD", "--", packet)
     out = []
@@ -51,12 +70,15 @@ def carried(packet, gor_base):
         if not path.endswith(EXT):
             continue
         base = path.rsplit("/", 1)[-1]
-        if "/Sources/" in path or "/gorav-tree/" in path or base in gor_base:
-            out.append((path, size))
+        if "/Sources/" in path or "/gorav-tree/" in path:
+            out.append((path, size, "sources-path"))
+            continue
+        if base in index:
+            out.append((path, size, index[base][0]))
             continue
         text = git("cat-file", "-p", blob)
         if re.search(r"import\s+GorAV|GorAVCore|GorAV[A-Z][A-Za-z]+", text):
-            out.append((path, size))
+            out.append((path, size, "gorav-text"))
     return out
 
 
@@ -78,8 +100,16 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--write-baseline", action="store_true")
     ap.add_argument("--gor-repo", default="/home/sandbox/work/gorav")
+    ap.add_argument("--product-repo", action="append", default=[],
+                    metavar="LABEL=PATH",
+                    help="another product tree whose file names count as the product's: label=path, repeatable")
     a = ap.parse_args(argv)
+    repos = [("gorav", a.gor_repo)]
+    for spec in a.product_repo:
+        label, _, path = spec.partition("=")
+        repos.append((label, path))
     gor = product_basenames(a.gor_repo)
+    index = product_index(repos)
     # 2026-12-24 (main): this gate still measures something without the product tree - the /Sources/ and
     # /gorav-tree/ path rules - but it measures less, and until now the two runs printed the same word. The
     # mode is named on every run so a green on a runner and a green on the desk are not the same word for
@@ -93,11 +123,11 @@ def main(argv=None):
     findings = []
     total_files = total_bytes = 0
     for p in packets:
-        carried_files = carried(p, gor)
+        carried_files = carried(p, index)
         if not carried_files:
             continue
         total_files += len(carried_files)
-        total_bytes += sum(s for _, s in carried_files)
+        total_bytes += sum(s for _, s, _t in carried_files)
         card = p.split("/")[-1]
         basis = ""
         for cells in rows.get(card, []):
@@ -106,7 +136,7 @@ def main(argv=None):
                 basis = "named"
                 break
         if not basis:
-            findings.append((p, len(carried_files), sum(s for _, s in carried_files), card in rows))
+            findings.append((p, len(carried_files), sum(s for _, s, _t in carried_files), card in rows))
     known = set()
     if BASELINE.is_file():
         known = {l.strip() for l in BASELINE.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")}
@@ -129,8 +159,14 @@ def main(argv=None):
     if not have_gor:
         print("PRODUCT_SOURCE_NO_GOR %s absent, so basename matching did not run; the counts below cover the "
               "path-rule corpus only" % a.gor_repo)
+    by_tree = {}
+    for p in packets:
+        for _path, _size, tree in carried(p, index):
+            n, b = by_tree.get(tree, (0, 0))
+            by_tree[tree] = (n + 1, b + _size)
+    print("PRODUCT_SOURCE_BY_TREE " + " ".join("%s=%d/%dB" % (k, v[0], v[1]) for k, v in sorted(by_tree.items())))
     print("PRODUCT_SOURCE packets_carrying=%d files=%d bytes=%d findings=%d baselined=%d new=%d"
-          % (len([p for p in packets if carried(p, gor)]), total_files, total_bytes,
+          % (len([p for p in packets if carried(p, index)]), total_files, total_bytes,
              len(findings), len(findings) - len(new), len(new)))
     for p, nf, nb, has_row in new:
         print("PRODUCT_SOURCE_NO_BASIS %s files=%d bytes=%d row=%s" % (p, nf, nb, "yes" if has_row else "no"))
