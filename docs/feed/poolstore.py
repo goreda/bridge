@@ -76,6 +76,37 @@ def write_placed(rows):
     write_tsv(placed_path(), PLACED_PRIVATE_COLS, rows)
 
 
+APPLY_PUBLIC_COLS = ["card", "lab", "state", "module", "merge", "test_line", "area", "updated",
+                     "stuck"]
+APPLY_PRIVATE_COLS = ["card", "target", "base_sha256", "live_sha256", "post_sha256", "head",
+                      "build", "note"]
+APPLY_ALL_COLS = ["card", "lab", "state", "target", "module", "base_sha256", "live_sha256",
+                  "post_sha256", "merge", "test_line", "area", "head", "build", "updated",
+                  "stuck", "note"]
+
+
+def apply_sha_path():
+    return os.environ.get("FEED_APPLY_SHA") or os.path.join(ROOT, ".private", "apply-sha.tsv")
+
+
+def read_apply():
+    """The application line's rows: what each card is (public) joined with the file and bytes it is about."""
+    rows = read_tsv(os.path.join(FEED, "apply.tsv"), APPLY_PUBLIC_COLS)
+    private = {r["card"]: r for r in read_tsv(apply_sha_path(), APPLY_PRIVATE_COLS)}
+    for r in rows:
+        for k, v in private.get(r["card"], {}).items():
+            if k != "card" and v:
+                r[k] = v
+        for c in APPLY_ALL_COLS:
+            r.setdefault(c, "")
+    return rows
+
+
+def write_apply(rows):
+    write_tsv(os.path.join(FEED, "apply.tsv"), APPLY_PUBLIC_COLS, rows)
+    write_tsv(apply_sha_path(), APPLY_PRIVATE_COLS, rows)
+
+
 RETURNS_MISSING_COLS = ["card", "dir", "missing"]
 
 

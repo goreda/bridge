@@ -68,9 +68,7 @@ MINED_COLS = poolstore.MINED_COLS
 RETURN_COLS = ["card", "lab", "return_id", "dir", "state", "evidence", "note", "ts"]
 ROUND_COLS = ["round", "ts", "lab", "pool", "placed", "claimed", "returned", "applied",
               "stalls", "product_ref"]
-APPLY_COLS = ["card", "lab", "state", "target", "module", "base_sha256", "live_sha256",
-              "post_sha256", "merge", "test_line", "area", "head", "build", "updated",
-              "stuck", "note"]
+APPLY_COLS = poolstore.APPLY_ALL_COLS
 
 LABS = ("1ns", "in2")
 
@@ -1713,7 +1711,7 @@ def recheck_evidence(rows):
 
 def measure(args):
     root, label, sha = product_tree(args.product)
-    apply_rows = read_tsv(os.path.join(FEED, "apply.tsv"), APPLY_COLS)
+    apply_rows = poolstore.read_apply()
     pool = poolstore.read_pool()
     rows = expand_combined(recheck_evidence(read_tsv(RETURNS, RETURN_COLS)))
     write_tsv(RETURNS, RETURN_COLS, rows)
@@ -1824,7 +1822,7 @@ def stalls(args, stats, round_no, label):
     placed = placed_cards()
     found = []
     # a card the application line is holding is a stall with a name: its stuck link
-    for r in read_tsv(os.path.join(FEED, "apply.tsv"), APPLY_COLS):
+    for r in poolstore.read_apply():
         if r.get("state") in ("landed", "delivered", ""):
             continue
         age = minutes_since(r.get("updated", "")) or 0
@@ -1837,7 +1835,7 @@ def stalls(args, stats, round_no, label):
     # A tested row whose bytes are nowhere on the bridge is a stall at `land`, not a card
     # waiting: 1ns-400-r2 claimed e0b01053 from a work dir under /tmp and no reader could
     # reproduce it, so the Mac receipt had nothing to compile. The artifact is part of the claim.
-    for r in read_tsv(os.path.join(FEED, "apply.tsv"), APPLY_COLS):
+    for r in poolstore.read_apply():
         if r.get("state") not in ("tested", "landed", "delivered"):
             continue
         post_sha = r.get("post_sha256") or ""

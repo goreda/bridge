@@ -9,6 +9,5 @@
 #       moved to .private/placed-digests.tsv keyed by card and packet)
 # done: docs/feed/returns.tsv (turn137, eight failed-verification notes named the files a return
 #       directory was missing; the lists moved to .private/returns-missing.tsv, the rows count them)
-docs/feed/apply.tsv	5	5	turn138: the sha256 columns move to .private/apply-sha.tsv keyed by card
 docs/feed/rounds.tsv	2	2	turn139: product_ref moves to .private/rounds-product-ref.tsv keyed by round and lab
 docs/feed/area-debt.tsv	2	2	turn139: the two rows name a path in their note; the path moves private with rounds

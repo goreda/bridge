@@ -54,9 +54,7 @@ sys.path.insert(0, FEED)
 import poolstore  # noqa: E402  (the public/private split of the pool; see poolstore.py)
 SPECS = os.path.join(FEED, "specs")
 
-COLS = ["card", "lab", "state", "target", "module", "base_sha256", "live_sha256",
-        "post_sha256", "merge", "test_line", "area", "head", "build", "updated",
-        "stuck", "note"]
+COLS = poolstore.APPLY_ALL_COLS  # the joined shape; the file and the digests live in the private store
 
 STATES = ["recut", "intake", "apply-conflict", "applied", "test-red", "tested", "landed",
           "delivered"]
@@ -108,7 +106,7 @@ def write_tsv(path, cols, rows):
 
 
 def load_rows():
-    return read_tsv(APPLY, COLS)
+    return poolstore.read_apply()
 
 
 def row_for(rows, card):
@@ -367,7 +365,7 @@ def step_intake(card, args):
             if os.path.isfile(os.path.join(args.product, r["target"])) else ""
         r["note"] = refusal
         set_state(r, "recut", "intake")
-        write_tsv(APPLY, COLS, rows)
+        poolstore.write_apply(rows)
         print(f"INTAKE {card}: REFUSED - {refusal}")
         return False
 
@@ -381,7 +379,7 @@ def step_intake(card, args):
                          f"{d['first_seen'][:16]} at {d['ref'][:9]}) - resolve the debt before the "
                          f"card is carried, it is not this card's fault")
             set_state(r, "recut", "intake")
-            write_tsv(APPLY, COLS, rows)
+            poolstore.write_apply(rows)
             print(f"INTAKE {card}: HELD - {r['note']}")
             return False
 
@@ -403,7 +401,7 @@ def step_intake(card, args):
         if ok is False:
             set_state(r, "intake", "intake")
             r["note"] = f"packet manifest failed: {detail}"
-            write_tsv(APPLY, COLS, rows)
+            poolstore.write_apply(rows)
             print(f"INTAKE {card}: FAILED - packet manifest: {detail}")
             return False
         notes.append(f"packet {detail}")
@@ -413,7 +411,7 @@ def step_intake(card, args):
         if ok is False:
             set_state(r, "intake", "intake")
             r["note"] = f"return sums failed: {detail}"
-            write_tsv(APPLY, COLS, rows)
+            poolstore.write_apply(rows)
             print(f"INTAKE {card}: FAILED - return sums: {detail}")
             return False
         if ok is None:
@@ -432,7 +430,7 @@ def step_intake(card, args):
     r["note"] = "; ".join(notes)[:400]
     if ORDER.get(r.get("state", ""), -1) < ORDER["intake"]:
         set_state(r, "intake", "apply")
-    write_tsv(APPLY, COLS, rows)
+    poolstore.write_apply(rows)
     print(f"INTAKE {card}: ok - " + "; ".join(notes))
     return True
 
@@ -450,7 +448,7 @@ def step_apply(card, args):
     if not os.path.isfile(post_path):
         r["note"] = f"no patched file at {target}"
         set_state(r, "apply-conflict", "apply")
-        write_tsv(APPLY, COLS, rows)
+        poolstore.write_apply(rows)
         print(f"APPLY {card}: REFUSED - no patched file for {target}")
         return False
     post_bytes = open(post_path, "rb").read()
@@ -458,7 +456,7 @@ def step_apply(card, args):
     if not live:
         r["note"] = f"{target} is not in the product at {args.ref}"
         set_state(r, "apply-conflict", "apply")
-        write_tsv(APPLY, COLS, rows)
+        poolstore.write_apply(rows)
         print(f"APPLY {card}: REFUSED - {target} not in product {args.ref}")
         return False
     live_bytes = open(live, "rb").read()
@@ -492,7 +490,7 @@ def step_apply(card, args):
             r["note"] = (f"base {base_sha[:12]} is not the live file ({live_sha[:12]}) and the "
                          f"card carries no bytes at that base - re-cut against the live tip")
             set_state(r, "apply-conflict", "apply")
-            write_tsv(APPLY, COLS, rows)
+            poolstore.write_apply(rows)
             print(f"APPLY {card}: RECUT - {r['note']}")
             return False
         how, merged, detail = merge3(live, base_bytes, post_bytes, args.work, card)
@@ -500,14 +498,14 @@ def step_apply(card, args):
             r["merge"] = "conflict"
             r["note"] = f"base {base_sha[:12]} != live {live_sha[:12]}; {detail}"
             set_state(r, "apply-conflict", "apply")
-            write_tsv(APPLY, COLS, rows)
+            poolstore.write_apply(rows)
             print(f"APPLY {card}: RECUT - {r['note']}")
             return False
         if how != "3way":
             r["merge"] = "error"
             r["note"] = detail
             set_state(r, "apply-conflict", "apply")
-            write_tsv(APPLY, COLS, rows)
+            poolstore.write_apply(rows)
             print(f"APPLY {card}: RECUT - merge error: {detail}")
             return False
 
@@ -531,7 +529,7 @@ def step_apply(card, args):
     r["note"] = (f"{detail}; base {base_sha[:12]} vs live {live_sha[:12]}; "
                  f"post {r['post_sha256'][:12]}")
     set_state(r, "applied", "test")
-    write_tsv(APPLY, COLS, rows)
+    poolstore.write_apply(rows)
     print(f"APPLY {card}: applied ({how}) - post {r['post_sha256'][:12]} on live {live_sha[:12]}")
     return True
 
@@ -588,12 +586,12 @@ def step_test(card, args):
             r["note"] = (f"test evidence from the lane's run, not this host: {ev}; "
                          f"post {r['post_sha256'][:12]}; landing still needs the Mac build receipt")
             set_state(r, "tested", "land")
-            write_tsv(APPLY, COLS, rows)
+            poolstore.write_apply(rows)
             print(f"TEST {card}: tested on the lane's run ({ev}) - next link is land")
             return True
         r["note"] = "no Swift toolchain on this host: the acceptance test cannot run here"
         set_state(r, "applied", "test")
-        write_tsv(APPLY, COLS, rows)
+        poolstore.write_apply(rows)
         print(f"TEST {card}: BLOCKED - {r['note']}")
         return False
 
@@ -668,12 +666,12 @@ def step_test(card, args):
         if not red_ok:
             r["note"] = f"{replaced} live module file(s); {line.strip()}{claim}; {arm}"[:400]
             set_state(r, "applied", "test")
-            write_tsv(APPLY, COLS, rows)
+            poolstore.write_apply(rows)
             print(f"TEST {card}: NOT COUNTED - {arm}")
             return False
         r["note"] = f"{replaced} live module file(s) + post-image; {line.strip()}{claim}; {arm}"[:400]
         set_state(r, "tested", "land")
-        write_tsv(APPLY, COLS, rows)
+        poolstore.write_apply(rows)
         print(f"TEST {card}: GREEN - {line.strip()}{claim}; {arm}")
         area = run_area_tests(args, card, module, tree, base_tree, swift, env)
         if area:
@@ -681,16 +679,16 @@ def step_test(card, args):
             print(f"AREA {card}: {area}")
             if "NEW-RED" in area:
                 set_state(r, "applied", "test")
-                write_tsv(APPLY, COLS, rows)
+                poolstore.write_apply(rows)
                 print(f"TEST {card}: NOT COUNTED - the patch turns an area test red")
                 return False
-            write_tsv(APPLY, COLS, rows)
+            poolstore.write_apply(rows)
         return True
 
     r["note"] = ("compile or run failed: " + (" | ".join(fails[:3]) if fails else
                  " | ".join(tail[-4:])))[:400]
     set_state(r, "test-red", "test")
-    write_tsv(APPLY, COLS, rows)
+    poolstore.write_apply(rows)
     print(f"TEST {card}: RED - {r['note']}")
     return False
 
@@ -933,13 +931,13 @@ def step_land(card, args):
         r["note"] = ("tested on this host; landing needs the Mac compile receipt for the same "
                      "post-image sha and the merge queue's own run")
         set_state(r, "tested", "land")
-        write_tsv(APPLY, COLS, rows)
+        poolstore.write_apply(rows)
         print(f"LAND {card}: BLOCKED - no Mac compile receipt named for {r['post_sha256'][:12]}")
         return False
     r["build"] = args.receipt
     r["head"] = args.head or ""
     set_state(r, "landed", "deliver")
-    write_tsv(APPLY, COLS, rows)
+    poolstore.write_apply(rows)
     print(f"LAND {card}: landed at {r['head'] or 'unknown head'} (receipt {args.receipt})")
     return True
 
@@ -952,12 +950,12 @@ def step_deliver(card, args):
         return False
     if not args.build:
         set_state(r, "landed", "deliver")
-        write_tsv(APPLY, COLS, rows)
+        poolstore.write_apply(rows)
         print(f"DELIVER {card}: BLOCKED - no green build named that carries {r['post_sha256'][:12]}")
         return False
     r["build"] = args.build
     set_state(r, "delivered", "")
-    write_tsv(APPLY, COLS, rows)
+    poolstore.write_apply(rows)
     print(f"DELIVER {card}: delivered in build {args.build}")
     return True
 
