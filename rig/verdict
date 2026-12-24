@@ -296,18 +296,28 @@ def delivery_disposition(stages, results, context):
                                % (errors.group(1) if errors else "?", modules.group(0) if modules else "modules=?"))
             continue
         if s == "testtarget":
+            # A test target that cannot be built because the rig could not construct a module it imports has not
+            # been measured, and the module is the reason. Everything else - a type error, a wrong signature, a
+            # test that no longer matches the code - is the test's own defect and blocks. The three shapes a
+            # module wall takes here: the module was never built, the module map names a dependency that is not
+            # there, or clang refused to build a C module (the provider wall).
             reds = context.get("testtarget_reds") or []
             gaps, other = [], []
             for line in reds:
-                m = re.search(r"no such module '([^']+)'", line)
-                built = m and (Path(context.get("appmod", "")) / (m.group(1) + ".swiftmodule")).exists()
-                (other if (not m or built) else gaps).append(line)
+                m = re.search(r"(no such module|missing required module|could not build C module) '([^']+)'", line)
+                if not m:
+                    other.append(line)
+                elif m.group(1) == "no such module" and \
+                        (Path(context.get("appmod", "")) / (m.group(2) + ".swiftmodule")).exists():
+                    other.append(line)
+                else:
+                    gaps.append((m.group(1), m.group(2)))
             if other:
                 blocking.append("testtarget: %s" % other[0][:200])
             elif gaps:
-                mods = sorted({re.search(r"no such module '([^']+)'", l).group(1) for l in gaps})
-                not_run.append("testtarget: %d target(s) red only on a module the module pass did not build (%s); %s"
-                               % (len(gaps), ", ".join(mods), detail))
+                mods = sorted({"%s (%s)" % (name, why) for why, name in gaps})
+                not_run.append("testtarget: %d target(s) red only on a module the rig could not build - %s; %s"
+                               % (len(reds), ", ".join(mods), detail))
             else:
                 not_run.append("testtarget %s: %s" % (status, detail[:200]))
             continue

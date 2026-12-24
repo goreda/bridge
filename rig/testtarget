@@ -113,6 +113,12 @@ def main():
                    "-Xcc", "-I%s" % (stubs / "OpenGL")]
     if (stubs / "IOKit/ps").is_dir():
         cflags += ["-Xcc", "-I%s" % (stubs / "IOKit/ps")]
+    # The module pass writes a map for every C target it read, header by absolute path, and a test target imports
+    # those modules exactly as the app does. Without these the C module is "missing required module"; with the
+    # tree's own map beside them it is a redefinition (both measured 2026-12-25 on 513be14ff1).
+    if a.modules and Path(a.modules).is_dir():
+        for mm in sorted(Path(a.modules).glob("*.modulemap")):
+            cflags += ["-Xcc", "-fmodule-map-file=%s" % mm]
     # C targets that ship their own module map live in the tree (GorAVCAtomics, CFFmpeg). The map names
     # its header relative to its own directory, so the directory and its include/ ride along.
     tree = Path(a.tree)
@@ -121,6 +127,14 @@ def main():
             continue
         mm = d / "module.modulemap"
         if not mm.is_file():
+            continue
+        # The module pass already writes a map for every C target it read, at <modules>/<name>.modulemap with the
+        # header by absolute path. Passing the tree's own map beside it is a redefinition of the same module: clang
+        # answers "redefinition of module 'GorAVAudioClock'" and swiftc reports it as
+        # "<unknown>:0: error: could not build C module", which this stage then printed as a red test target.
+        # Measured 2026-12-25 on the delivery tree at 513be14ff1: gorTests files=93 errors=2 on that line, while
+        # `import GorAVAudioClock` typechecks rc=0 with the generated map alone.
+        if a.modules and (Path(a.modules) / (d.name + ".modulemap")).is_file():
             continue
         cflags += ["-Xcc", "-fmodule-map-file=%s" % mm, "-Xcc", "-I%s" % d]
         if (d / "include").is_dir():
