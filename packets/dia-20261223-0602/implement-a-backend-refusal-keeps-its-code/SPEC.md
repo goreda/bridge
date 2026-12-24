@@ -10,9 +10,9 @@ moved between two source directories since that cut, and the defect moved with i
 private assignment.
 
 **What is being changed.** The converter's create entry answers with a code value, and one catch inside it turns every
-error thrown by the backend into `.unsupported`. The code type carries nine distinct codes - arg, nomem, nospc, unsupported,
-stale, version, swr, flushed, range - so a backend that refuses with a specific code is reported as one generic code and the
-caller cannot act on the difference.
+error thrown by the backend into `.unsupported`. The code type carries nine distinct codes; the values are named in the
+private assignment, and a backend that refuses with one of them is reported as the generic one instead, so the caller
+cannot act on the difference.
 
 On this base that catch is the only place where a thrown error is swallowed into a code; the guards beside it return their
 own codes directly and are not part of this change.

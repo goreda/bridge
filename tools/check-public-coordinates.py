@@ -17,6 +17,16 @@ A gate limits its count to what it actually measured. A gate that over-counts is
 Before a pattern is kept, its false positives are read first - a clock stamp and a packet-document anchor were the
 first two. Two corrections came from intake against the first version: 846 of its sha hits were this repo's own
 commits, now exempt through `git cat-file -t`, and the extension-less `Symbol :123` shape was invisible to it.
+
+The card's private names are a class this gate was blind to: on 2026-12-24 a re-cut still carried three enum case names
+in its SPEC after every path, line and hex had been removed (intake, 2026-12-24). Three shapes were read against their
+false positives before one was kept. A run of three or more comma-separated bare words was rejected: 60 desk hits, and
+the ones read were ordinary English (`fidelity, refusal, rollback`; `count, content, full`), so it cannot tell a case
+name from prose. A backticked bare word was rejected for the same reason at scale (1202 hits: `open`, `evidence`, a hex
+pin). A bare camelCase token was kept (`code_case`): the shape is a product symbol and nothing else, 1425 desk hits and
+12 in the packets' own SPEC/README, and those are the class the rule forbids in a public half. A lower-case case name
+(`nomem`, `nospc`, `flushed`) has no shape of its own - `flushed` is an English word - so this gate cannot catch that
+one, and the desk holds the card's private name list and scans the packet's public half against it before every cut.
 """
 import re
 import subprocess
@@ -45,6 +55,9 @@ FILE_LINE = re.compile(r'\b[\w.-]+\.(?:swift|mjs|mts)\s*:\d+')
 # (`SPEC:15`, `README:74`). Checked against its own false positives before it was kept (intake, 2026-12-24). The two patterns above
 # both require a file extension, so this shape was invisible to the first version of this gate (intake, 2026-12-24).
 SYMBOL_LINE = re.compile(r'\b[A-Z][A-Za-z0-9_]+\s+:\d+(?:-\d+)?')
+# A bare product symbol in public prose: camelCase, no path and no line. A lower-case case name has no shape of its
+# own and is caught by the desk's private name list instead (see the docstring).
+CODE_CASE = re.compile(r'\b[a-z][a-z0-9]*[A-Z][A-Za-z0-9]*\b')
 SOURCES_PATH = re.compile(r'\bSources/[\w./-]+')
 PACKET = re.compile(r'packets/[\w./-]+')
 PACKET_STAMP = re.compile(r'dia-\d{8}-\d{4}')
@@ -88,11 +101,37 @@ def hits(line):
         'file_line': FILE_LINE.findall(m),
         'symbol_line': SYMBOL_LINE.findall(m),
         'sources_path': SOURCES_PATH.findall(m),
+        'code_case': CODE_CASE.findall(m),
     }
 
 
+def packets():
+    """The cards' public half: `packets/*/SPEC.md` and `packets/*/README.md` carry a claim, not a coordinate.
+
+    Only `code_case` is counted here. The five coordinate patterns above predate rule 196 in the older packets, and
+    counting them here would add a migration's worth of noise to a number that is about names (see the docstring).
+    """
+    files = sorted(ROOT.glob('packets/*/SPEC.md')) + sorted(ROOT.glob('packets/*/README.md'))
+    total = 0
+    red = 0
+    for path in files:
+        n_hits = 0
+        for n, line in enumerate(path.read_text(encoding='utf-8').split('\n'), 1):
+            found = CODE_CASE.findall(masked(line))
+            if not found:
+                continue
+            n_hits += len(found)
+            red += 1
+            print('PUBLIC_COORDINATES_PACKET %s:%d code_case=%d %s'
+                  % (path.relative_to(ROOT), n, len(found), ','.join(found[:4])))
+        total += n_hits
+    print('PUBLIC_COORDINATES_PACKETS files=%d code_case=%d' % (len(files), total))
+    return 0
+
+
 def main():
-    totals = {'product_sha': 0, 'product_file': 0, 'file_line': 0, 'symbol_line': 0, 'sources_path': 0}
+    totals = {'product_sha': 0, 'product_file': 0, 'file_line': 0, 'symbol_line': 0, 'sources_path': 0,
+              'code_case': 0}
     red_lines = 0
     for name in FILES:
         path = ROOT / name
@@ -107,10 +146,11 @@ def main():
             print('PUBLIC_COORDINATES %s:%d %s' % (name, n, found))
             for k, v in h.items():
                 totals[k] += len(v)
-    print('PUBLIC_COORDINATES_TOTALS lines=%d product_sha=%d product_file=%d file_line=%d symbol_line=%d sources_path=%d files=%d'
+    print('PUBLIC_COORDINATES_TOTALS lines=%d product_sha=%d product_file=%d file_line=%d symbol_line=%d sources_path=%d files=%d code_case=%d'
           % (red_lines, totals['product_sha'], totals['product_file'], totals['file_line'],
-             totals['symbol_line'], totals['sources_path'], len(FILES)))
-    return 0
+             totals['symbol_line'], totals['sources_path'], len(FILES), totals['code_case']))
+    return packets()
+
 
 
 if __name__ == '__main__':
