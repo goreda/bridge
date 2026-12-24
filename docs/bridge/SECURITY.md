@@ -136,7 +136,7 @@ withdrawal is recorded in `returns/`, with the reason and the lab's own measurem
 
 The product's build source names one shared store outside the home directory, the artifact store
 `/Users/Shared/gor-artifacts` (`snapshots/bea7bd8d.../archive/gor/build.sh:6061` and `:6764`,
-`archive/gor/tools/gor-artifact-publish.sh:25`). It names no person. The gate substitutes that one exact path
+one named path in the delivery repository). It names no person. The gate substitutes that one exact path
 before it matches, and the five findings those lines produced pass.
 
 The allowance is the whole path, never the token. The directory name alone is not allowed: allowing it would pass

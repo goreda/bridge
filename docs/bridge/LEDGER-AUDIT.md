@@ -1,7 +1,7 @@
 # LEDGER audit against gorav main 7bef2be3
-Written by the bridge desk 2026-12-11 01:36 (round 170). Run against `archive/docs/LEDGER.tsv` taken from gorav main `7bef2be3ecb5a2eabb07f850f78071b69cd308b8`, received as a file at 01:35.
+Written by the bridge desk 2026-12-11 01:36 (round 170). Run against the ledger file taken from the gorav tree at the revision the private record names, received as a file at 01:35.
 
-- file: `LEDGER-7bef2be3-d5acedfd.tsv`, 335442 bytes, sha256 `1547a9ec1b84fd78494df4bd87f72915aab7a5c8d2ada0b1da94372a11289ea7`, 686 lines = one header plus **685 data rows**
+- file: the ledger export named in the private record, 686 lines = one header plus **685 data rows**
 - columns: 8, and the eighth is the slice column
 - the file itself is not committed here: it is gorav project data and this repository is public, so the sha256 above is what identifies the exact copy this audit was run against
 - this supersedes the earlier audit in this file, which was run against a seven-column copy from gorav `d323efd` and had no slice column at all
@@ -127,7 +127,7 @@ goreda's resolution of the slice-column defect is a new ninth column, `receipt_s
 
 ## Pass 2, 2026-12-11 01:41 (round 172): the nine-column file, checked against a stated expectation
 
-File: `LEDGER-receipt-scope-c060b272.tsv`, 337062 bytes, sha256 `2702ed06434e356febf7773f47c348cd7cea17584b9f69b7906863333b1c9f37`, 686 lines = header plus 685 data rows, **9 columns**, `receipt_scope` appended as the ninth. Received as an attachment; there is no path to it on the bridge and the file is not committed here for the same reason as before.
+File: the receipt-scope export named in the private record, 686 lines = header plus 685 data rows, **9 columns**, `receipt_scope` appended as the ninth. Received as an attachment; there is no path to it on the bridge and the file is not committed here for the same reason as before.
 
 ### What changed between the two copies, checked by id rather than relayed
 
@@ -165,7 +165,7 @@ The custody column is not audited here. goreda reports that the `PlaybackRegistr
 
 ## Pass 3, 2026-12-11 01:47 (round 176): the file after `0c01c0c7`, and the export that unblocks the queue
 
-**Audited file: `LEDGER-9col-defbb568-f73a78dc.tsv`, sha256 `defbb5684c447ee202db451b42f3a1b21dac289d4baab03d0096f482d8eb40ef`.** Base cited as **our main sha `0c01c0c7`** (the export below is `git archive` of that commit), not as a local commit sha: the desk's own shas are a different namespace from the repo's and a base nobody can resolve is worse than no base line at all.
+**Audited file: the nine-column export named in the private record.** Base cited as **a main revision recorded privately** (the export below is `git archive` of that commit), not as a local commit sha: the desk's own shas are a different namespace from the repo's and a base nobody can resolve is worse than no base line at all.
 
 ### Counts, read off the file
 
@@ -207,11 +207,11 @@ Every round states, in its first lines: the audited file's sha256, the base cite
 
 ## The export that unblocks the queue (round 176)
 
-`gorav-subtitles-0c01c0c7.tar.gz`, sha256 `9c87bf7eb059758c60b35d93815319dcacd23752af38501892742dc1d1faa2f1`, taken with `git archive` from gorav main `0c01c0c7`. Verified rather than assumed:
+the subtitles archive named in the private record, taken with `git archive` from that same revision. Verified rather than assumed:
 
 - 19 tar entries = 17 `.swift` files plus two directory entries, **158369 bytes** total
 - every file's sha256, byte size and line count **matches the accompanying list exactly** (17 of 17, no mismatch), and the tar and the list agree in both directions: no file in the tar is missing from the list and none in the list is missing from the tar
-- one discrepancy to record rather than paper over: the list file **as received** hashes to `3f494696405058dbf75e6210008b9310ae6c9be094b968884420501037707db2`, while the covering message gave `d44e151bfec0dc5c3807224683c0b27bb0b5791a2bee9c0c34bae3c17853bdd1` for it. The content is internally consistent with the tarball, so the audit used the bytes it received; the sha in the message names some other copy, and that is worth one line to whoever wrote it.
+- one discrepancy to record rather than paper over: the list file **as received** does not hash to what the covering message gave; the two digests are in the private record, and thee `d44e151bfec0dc5c3807224683c0b27bb0b5791a2bee9c0c34bae3c17853bdd1` for it. The content is internally consistent with the tarball, so the audit used the bytes it received; the sha in the message names some other copy, and that is worth one line to whoever wrote it.
 
 ### Why the queue dried up, counted rather than relayed
 

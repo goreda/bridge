@@ -5,8 +5,8 @@ behaviour.
 
 ## The client slice is superseded
 
-`client-main-d21c205c.patch` (apply-order item 11, touching `20261212-admin-surfaces-r1/admin-probe.js`,
-`20261212-admin-surfaces-r1/app.js` and `index.html`) targeted `20261212-admin-surfaces-r1`, whose
+`client-main-d21c205c.patch` (apply-order item 11, touching the admin probe, the app client and the page)
+targeted that release directory, whose
 state was **superseded by `20261212-transcribe-client-r1`**. That cut already carries the same content:
 
 - `admin-probe.js` 3,668 B, sha256 `56a6d63d295ac8be...` (the patched file)
