@@ -119,77 +119,111 @@ echo "== the parse gate, and the sentence that keeps it from being read as a typ
 # gate cannot report, because it passes over exactly the files it does not read. This runs whether or not a toolchain exists.
 python3 rig/syntaxgate --tree . --manifest rig/syntaxgate-manifest.txt --check-manifest --exclude snapshots || fail=1
 # The product parse gate's home is this rig (owner order 2026-12-25 00:56: "derleme isleri icin kopru reposunda rig
-# yaptik"). Its list is generated from the instinct ref its header names, never typed by hand. This half needs no
-# compiler - a parse needs no SDK, and neither does counting the files - so it runs here, outside the toolchain test:
-# a box without swiftc still learns that the list and the tree disagree, which is the failure a parse cannot report
-# because it passes over exactly the files it does not read. A drift is red and names the file - UNLISTED for a file
-# on disk the list never covered, STALE for a line whose file is gone - and the fix is to regenerate with the command
-# in the list's header, not to edit the list.
-PR="${INSTINCT_REPO:-/home/sandbox/work/instinct}"
-if [ -d "$PR/.git" ]; then
-  python3 rig/syntaxgate --tree "$PR" --manifest rig/syntaxgate-instinct-archive-gor.txt --check-manifest || fail=1
-else
-  echo "SYNTAXGATE_PRODUCT_NOT_RUN no instinct clone at $PR, so the product population was not checked"
+# yaptik"). Its population is generated here, at run time, from the ref of the tree this run is handed: a file list
+# kept in this repository would be the product's own layout copied into a public tree, and a list typed by hand
+# silently stops covering a file nobody added to it. Both the tree and the scope it is measured over come from the
+# run, never from a path written down here; a run with no product source says so and goes red rather than measuring
+# whatever tree happens to sit at some path. The list is read from the ref while the parse walks the working tree, so
+# an uncommitted file is UNLISTED and a line whose file is gone is STALE - a drift is red and names the file, and the
+# fix is to look at the drift, not to edit the list.
+PR="${INSTINCT_REPO:-}"
+PS="${INSTINCT_SCOPE:-}"
+if [ -z "$PR" ] || [ -z "$PS" ]; then
+  echo "SYNTAXGATE_PRODUCT_NOT_RUN no product source given (INSTINCT_REPO and INSTINCT_SCOPE name the tree and the scope it is measured over), so the product parse gate did not run"
   fail=1
+elif [ ! -d "$PR/.git" ]; then
+  echo "SYNTAXGATE_PRODUCT_NOT_RUN INSTINCT_REPO is not a git clone, so no ref could be read and the product parse gate did not run"
+  fail=1
+else
+  PM=$(mktemp)
+  # syntaxgate refuses a list that declares no scope, because a list without one cannot tell a file it meant to read
+  # from a file it forgot. The scope line is the one the run was given, and the tree is named by the path the run was
+  # given - neither is written down in this repository.
+  { printf '# scope: %s\n' "$PS"; git -C "$PR" ls-tree -r --name-only HEAD -- "$PS" 2>/dev/null | grep '\.swift$' || true; } > "$PM"
+  PN=$(grep -vc '^#' "$PM" 2>/dev/null || true)
+  if [ "${PN:-0}" -eq 0 ]; then
+    echo "SYNTAXGATE_PRODUCT_NOT_RUN the scope INSTINCT_SCOPE names carries no .swift file at that tree's HEAD, so the product parse gate did not run"
+    fail=1
+  else
+    python3 rig/syntaxgate --tree "$PR" --manifest "$PM" --check-manifest || fail=1
+  fi
 fi
+# The list is removed after the parse above has had it. A run with no product source leaves PM empty, the parse half
+# is skipped, and the population half has already gone red, so the run cannot pass with nothing measured.
+[ -n "${PM:-}" ] && rm -f "$PM"
 # rig/syntaxgate needs a Swift toolchain and nothing else - no SDK, no Apple frameworks - so it can run on a box that cannot
 # build the product. It prints what it catches, what it cannot catch, and that a parse pass is not a typecheck, with every
 # verdict. When there is no toolchain it says so; a gate that did not run is not a pass.
 if command -v swiftc >/dev/null 2>&1 || [ -n "${SWIFT_HOME:-}" ]; then
   python3 rig/syntaxgate --tree . --manifest rig/syntaxgate-manifest.txt --selfcheck || fail=1
-  # The parse itself needs a toolchain, so it lives here and not with the population check above.
-  [ -d "$PR/.git" ] && { python3 rig/syntaxgate --tree "$PR" --manifest rig/syntaxgate-instinct-archive-gor.txt --selfcheck || fail=1; }
+  # The parse itself needs a toolchain, so it lives here and not with the population check above. The list is the one
+  # that check generated from the ref, so the parse measures exactly the population just verified.
+  if [ -n "${PM:-}" ]; then
+    python3 rig/syntaxgate --tree "$PR" --manifest "$PM" --selfcheck || fail=1
+  fi
 else
   # The product parse gate has a home on gdb-mac and writes its verdict into the tree it measures, goreda/instinct, at
   # docs/bridge/SYNTAX-GATE.txt. This box may hold no route to that file, and a box with no route is not a gate that did not
   # run: it is a record this box cannot read. Three states, three sentences - a record that is missing is red, a record this
   # box cannot reach is not this run's verdict, and either way the line names the route that would read it. The route is also
   # in docs/bridge/GATE-ARTEFACTS.tsv, so the next reader does not have to guess which repo to look in.
-  SG_REPO="${INSTINCT_REPO:-/home/sandbox/work/instinct}"
-  # 2026-12-23: absence in a working tree is not absence at the ref. A clone that exists but is behind reports the record
-  # missing and turns a green gate red - a box reading a stale checkout is reporting on its checkout, not on the tree. So
-  # the record is read from the ref first, and only a ref that carries no record at all is a record never written.
-  SG_FILE="$SG_REPO/docs/bridge/SYNTAX-GATE.txt"
-  SG_TMP=""
-  if [ -d "$SG_REPO/.git" ]; then
-    SG_TMP=$(mktemp)
-    if git -C "$SG_REPO" show origin/main:docs/bridge/SYNTAX-GATE.txt > "$SG_TMP" 2>/dev/null; then
-      SG_FILE="$SG_TMP"
-    else
-      rm -f "$SG_TMP"; SG_TMP=""
-    fi
-  fi
-  if [ -n "$SG_FILE" ] && [ -f "$SG_FILE" ]; then
-    SG=$(grep -m1 -E '^SYNTAXGATE_(RAN|NOT_RUN)' "$SG_FILE" 2>/dev/null || true)
-    if [ -z "$SG" ]; then
-      echo "SYNTAXGATE_NOT_RUN the record at $SG_FILE carries no verdict line, so no parse was reported"
-      fail=1
-    else
-      # A recorded verdict is not this run's verdict (main, 2026-12-24). Printed bare, "SYNTAXGATE_RAN swiftc=..."
-      # reads as a parse that happened here; it did not - this box has no toolchain and is quoting another box's
-      # record. So the line names itself as recorded and names where it came from, and the verdict is still read.
-      echo "SYNTAXGATE_RECORDED source=$SG_FILE not-this-run: this box has no swiftc, so the line below is another box's parse of the tree it measured"
-      case "$SG" in
-        SYNTAXGATE_NOT_RUN*)
-          # 2026-12-24: this printed "ran and did not parse" for a record that says NOT_RUN, on a box with no swiftc.
-          # A gate that did not run is not a red finding either - it is a gate that did not run, named with its
-          # reason and its source, and it cannot satisfy a gate.
-          echo "NOT_RUN syntax-gate: the record says '$SG', recorded at $SG_FILE by another box; this run has no swiftc and measured nothing"
-          notrun "syntax-gate(instinct tree)" ;;
-        *errors=0*) : ;;
-        *)
-          echo "SYNTAXGATE_RED the product parse gate reported parse errors - the line above is the verdict"
-          fail=1 ;;
-      esac
-    fi
-  elif [ -d "$SG_REPO/.git" ]; then
-    echo "NOT_RUN syntax-gate: no verdict record at $SG_REPO/docs/bridge/SYNTAX-GATE.txt, in the working tree or at origin/main; the gate has written none at this ref"
+  # 2026-12-25 (desk order): no default path. A gate that falls back to a local working copy measures whatever tree
+  # sits at that path, and on a box without one it reads a route nobody chose and reports it as the record. The product
+  # source is given by the run or the gate goes red with its reason.
+  SG_REPO="${INSTINCT_REPO:-}"
+  if [ -z "$SG_REPO" ]; then
+    echo "SYNTAXGATE_NOT_RUN no product source given (INSTINCT_REPO unset), so there is no record route to read and nothing was measured"
+    # Red, and still counted as a gate that did not run: a reader who sees the red must not lose the fact that nothing
+    # was measured, and the summary line is where this tree says how many gates that was.
     notrun "syntax-gate(instinct tree)"
+    fail=1
   else
-    echo "NOT_RUN syntax-gate: it writes docs/bridge/SYNTAX-GATE.txt on goreda/instinct main and this box has no clone at $SG_REPO, so there is nothing to read and nothing was measured"
-    notrun "syntax-gate(instinct tree)"
+    # 2026-12-23: absence in a working tree is not absence at the ref. A clone that exists but is behind reports the
+    # record missing and turns a green gate red - a box reading a stale checkout is reporting on its checkout, not on
+    # the tree. So the record is read from the ref first, and only a ref that carries no record at all is a record
+    # never written.
+    SG_FILE="$SG_REPO/docs/bridge/SYNTAX-GATE.txt"
+    SG_TMP=""
+    if [ -d "$SG_REPO/.git" ]; then
+      SG_TMP=$(mktemp)
+      if git -C "$SG_REPO" show origin/main:docs/bridge/SYNTAX-GATE.txt > "$SG_TMP" 2>/dev/null; then
+        SG_FILE="$SG_TMP"
+      else
+        rm -f "$SG_TMP"; SG_TMP=""
+      fi
+    fi
+    if [ -n "$SG_FILE" ] && [ -f "$SG_FILE" ]; then
+      SG=$(grep -m1 -E '^SYNTAXGATE_(RAN|NOT_RUN)' "$SG_FILE" 2>/dev/null || true)
+      if [ -z "$SG" ]; then
+        echo "SYNTAXGATE_NOT_RUN the record at $SG_FILE carries no verdict line, so no parse was reported"
+        fail=1
+      else
+        # A recorded verdict is not this run's verdict (main, 2026-12-24). Printed bare, "SYNTAXGATE_RAN swiftc=..."
+        # reads as a parse that happened here; it did not - this box has no toolchain and is quoting another box's
+        # record. So the line names itself as recorded and names where it came from, and the verdict is still read.
+        echo "SYNTAXGATE_RECORDED source=$SG_FILE not-this-run: this box has no swiftc, so the line below is another box's parse of the tree it measured"
+        case "$SG" in
+          SYNTAXGATE_NOT_RUN*)
+            # 2026-12-24: this printed "ran and did not parse" for a record that says NOT_RUN, on a box with no swiftc.
+            # A gate that did not run is not a red finding either - it is a gate that did not run, named with its
+            # reason and its source, and it cannot satisfy a gate.
+            echo "NOT_RUN syntax-gate: the record says '$SG', recorded at $SG_FILE by another box; this run has no swiftc and measured nothing"
+            notrun "syntax-gate(instinct tree)" ;;
+          *errors=0*) : ;;
+          *)
+            echo "SYNTAXGATE_RED the product parse gate reported parse errors - the line above is the verdict"
+            fail=1 ;;
+        esac
+      fi
+    elif [ -d "$SG_REPO/.git" ]; then
+      echo "NOT_RUN syntax-gate: no verdict record at $SG_REPO/docs/bridge/SYNTAX-GATE.txt, in the working tree or at origin/main; the gate has written none at this ref"
+      notrun "syntax-gate(instinct tree)"
+    else
+      echo "NOT_RUN syntax-gate: it writes docs/bridge/SYNTAX-GATE.txt on goreda/instinct main and this box has no clone at $SG_REPO, so there is nothing to read and nothing was measured"
+      notrun "syntax-gate(instinct tree)"
+    fi
+    [ -n "$SG_TMP" ] && rm -f "$SG_TMP"
   fi
-  [ -n "$SG_TMP" ] && rm -f "$SG_TMP"
 fi
 echo "== the claim's fields are read by the checker (rule 177)"
 # Rule 177 is a gate, and this is where it runs: every packet this cut adds or changes must carry

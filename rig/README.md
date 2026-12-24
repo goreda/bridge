@@ -84,12 +84,19 @@ by hand.
 
 ## The product parse gate lives here (2026-12-25 00:56)
 
-`syntaxgate` was written for the rig cases, and the product parse ran on the owner's Mac instead. It runs here now.
-`rig/syntaxgate-instinct-archive-gor.txt` is the population, generated from the instinct ref its own header names, and
-`docs/bridge/precut.sh` runs the population check and the parse against it. Measured 2026-12-25 01:01 +03 at
-goreda/instinct ebd25c9a: `files=32 pass=32 fail=0` in 1.3 s, and `scope=archive/gor/Sources in_scope=32 listed=32
-unlisted=0 stale=0` with 2119 .swift files outside the declared scope, named as such on every run. A parse needs no SDK,
-so no file is skipped for want of a framework; what it cannot catch is names and types, and it says so on every verdict.
+`syntaxgate` was written for the rig cases, and the product parse ran on the owner's Mac instead. It runs here now,
+driven by `docs/bridge/precut.sh`.
+
+The population is not stored in this repository. The run is handed a product tree and the scope it is measured over,
+and it generates the file list from that tree's ref at run time. A list kept here would be the product's own layout
+copied into a public tree, and a list typed by hand silently stops covering a file nobody added to it. The list is read
+from the ref while the parse walks the working tree, so an uncommitted file is `UNLISTED` and a line whose file is gone
+is `STALE`, and either one is red. With no product source given, the gate says so and goes red; it does not fall back to
+a path written down here, because that measures whatever tree happens to sit at that path.
+
+Measured on the first run that had a source: 32 files, all of them parsed clean, in 1.3 s, and the run named 2119
+.swift files outside the declared scope rather than leaving them unmentioned. A parse needs no SDK, so no file is
+skipped for want of a framework; what it cannot catch is names and types, and it says so on every verdict.
 
 What this rig cannot see, measured at the gor crop tip e42e57d94650 (2026-12-25 00:17 +03) - the input to the next rig
 job: the typecheck built modules=9/17. Three modules never built, so their 37 files were never typechecked -
