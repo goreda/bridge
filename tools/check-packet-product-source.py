@@ -152,6 +152,7 @@ def main(argv=None):
     mode = "paths+basenames" if have_gor else "paths-only"
     packets = sorted({"/".join(p.split("/")[:3]) for p in git("ls-tree", "-r", "--name-only", "HEAD", "--", "packets/").splitlines()})
     rows = dispatch_rows()
+    basis_by_packet = {r["packet"]: r for r in read_tsv(BASIS_REGISTRY)}
     findings = []
     total_files = total_bytes = 0
     for p in packets:
@@ -161,12 +162,10 @@ def main(argv=None):
         total_files += len(carried_files)
         total_bytes += sum(s for _, s, _t in carried_files)
         card = p.split("/")[-1]
-        basis = ""
-        for cells in rows.get(card, []):
-            joined = " ".join(cells)
-            if BASIS.search(joined):
-                basis = "named"
-                break
+        # 2026-12-24 (main): the basis is a value in SOURCE-BASIS.tsv, never prose in a row. A gate that read the
+        # words "2026-12-22" out of a DISPATCH row went green because a sentence was there and red when the
+        # sentence changed, and the sentence was never the fact. No gate may decide anything from free prose.
+        basis = "named" if p in basis_by_packet else ""
         if not basis:
             findings.append((p, len(carried_files), sum(s for _, s, _t in carried_files), card in rows))
     # 2026-12-24 (main): a packet that carries source and names no basis is not one thing. Two classes are
@@ -218,11 +217,12 @@ def main(argv=None):
     for label, path in absent:
         print("PRODUCT_SOURCE_TREE_ABSENT %s=%s, so that tree was not measured and the counts below are a floor" % (label, path))
     print("PRODUCT_SOURCE_BY_TREE " + " ".join("%s=%d/%dB" % (k, v[0], v[1]) for k, v in sorted(by_tree.items())))
-    print("PRODUCT_SOURCE packets_carrying=%d files=%d bytes=%d findings=%d baselined=%d new=%d"
-          % (len([p for p in packets if carried(p, index)]), total_files, total_bytes,
-             len(findings), len(findings) - len(covered_pre) - len(covered_und), len(new)))
-    print("PRODUCT_SOURCE_BASIS named=%d pre_decision=%d undispatched=%d"
-          % (len(named), len(covered_pre), len(covered_und)))
+    carrying = [p for p in packets if carried(p, index)]
+    cls = {p: basis_by_packet[p].get("class", "") for p in carrying if p in basis_by_packet}
+    print("PRODUCT_SOURCE packets_carrying=%d files=%d bytes=%d unregistered=%d new=%d"
+          % (len(carrying), total_files, total_bytes, len(findings), len(new)))
+    print("PRODUCT_SOURCE_BASIS decision_2026_12_22=%d pre_decision=%d undispatched=%d"
+          % (sum(1 for p, c in cls.items() if c == "decision-2026-12-22"), len(covered_pre), len(covered_und)))
     for p, nf, nb, has_row in new:
         print("PRODUCT_SOURCE_NO_BASIS %s files=%d bytes=%d row=%s" % (p, nf, nb, "yes" if has_row else "no"))
     for p in covered_und:

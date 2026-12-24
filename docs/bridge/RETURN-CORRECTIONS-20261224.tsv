@@ -1,0 +1,13 @@
+# One line per DISPATCH row corrected on 2026-12-24 against the peer records. The peer message ids are held
+# privately and are named in no public row: an opaque id in a public file is still a disclosure. What is public
+# is the state, the date, and the fact that the evidence exists.
+card	state	date	evidence
+`implement-admin-probe-read-has-its-own-deadline`	returned-unlanded awaiting-us	2026-12-23 05:19	peer record held privately; original ZIP recovered
+`implement-a-check-that-cannot-check-does-not-exit-clean`	returned-unlanded rejected	2026-12-23 18:59:51	peer record held privately; not accepted
+`implement-a-failed-mail-link-can-be-retried`	returned-unlanded awaiting-us	2026-12-24 11:00:47	peer record held privately; the return is held, this file says nothing about where
+`implement-an-unparseable-link-is-refused-rather-than-handed-on`	returned-unlanded awaiting-us	2026-12-24 07:25:34	peer record held privately; the return is held, this file says nothing about where
+`implement-mail-failure-keeps-its-own-answer`	returned-unlanded awaiting-owner	2026-12-21	peer record held privately; in2 confirmed no work pending 2026-12-24
+`implement-a-tests-job-prints-its-own-totals`	returned-unlanded rejected	2026-12-23 23:37:28	peer record held privately; told not needed 2026-12-23 23:49
+`implement-a-check-your-mail-must-be-true`	silent - never sent	2026-12-24 11:09	no peer record exists; the silence is the finding
+`report-an-info-line-that-misses-its-key-is-not-an-absent-key`	silent - never sent	2026-12-24 00:02	no peer record exists; blocked on the owner's install
+`report-returns-rows-read-back-into-their-columns`	silent - never sent	2026-12-23 08:04	no peer record exists; off the lab queue, the desk owns it
