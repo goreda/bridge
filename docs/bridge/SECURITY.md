@@ -92,10 +92,18 @@ accounts change on the owner's repository: it is his gate, and no seat asks him 
 
 #### Does the pre-push check run for our pushes?
 
-Measured, not assumed. `tools/bridge-prepush.sh` is invoked by `tools/bridge-push.sh:56` and by nothing else; this
-clone's `.git/hooks/pre-push` runs a different gate (the desk `desk:card/<card>` pointer resolver, read from the private
-repository's main). A push made with a bare `git push` therefore runs the desk hook and does **not** run
-`tools/bridge-prepush.sh`. The pre-push check exists as a script a seat calls, not as something the transport enforces.
+Measured on 2026-12-25 before anything was changed, not assumed. `tools/bridge-prepush.sh` was invoked by
+`tools/bridge-push.sh:56` and by nothing else; the clone's `.git/hooks/pre-push` ran a different gate (the desk
+`desk:card/<card>` pointer resolver, read from the private repository's main). A push made with a bare `git push`
+therefore ran the desk hook and did **not** run `tools/bridge-prepush.sh` - which is how every push that night went out.
+
+The hook is chained now, and it is versioned rather than folklore: `tools/git-hooks/pre-push` runs the desk gate and
+then `tools/bridge-prepush.sh`, refusing the push if either refuses, and `tools/install-git-hooks.sh` installs it into a
+clone (`--force` to replace a different hook). `tools/bridge-push.sh` stays the documented path.
+
+The hook can still be skipped with `git push --no-verify`, and a push from an API, a web edit or another machine never
+runs it at all. So the true sentence is the one to write and the one to say: **two local gates a seat can skip, and an
+audit afterwards.** Never "a push is checked".
 
 ### A deliberate failure belongs on a branch of its own
 

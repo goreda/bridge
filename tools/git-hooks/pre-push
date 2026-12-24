@@ -1,0 +1,31 @@
+#!/bin/sh
+# The bridge's pre-push hook: the desk-pointer gate, then the pre-push gate, in that order.
+# A push is refused if either refuses.
+#
+# Installed by tools/install-git-hooks.sh, one run per clone. This file is the source of truth;
+# .git/hooks/ is not, because a hook that lives only in someone's clone is folklore.
+#
+# What this is worth, said plainly: a local hook can be skipped with `git push --no-verify`, and a
+# push from anywhere else (an API, a web edit, another machine) never runs it. It raises the floor.
+# It is not the claim that a push is checked. The privacy workflow is an audit after the fact.
+set -u
+root=$(git rev-parse --show-toplevel) || exit 0
+
+# 1. desk gate (rule 209's split): every desk:card/<card> pointer in the public DISPATCH rows must
+#    resolve to a private record that names the landing evidence. Read from the private repo's main,
+#    not from a working tree, so the gate cannot be satisfied by an uncommitted edit.
+priv=${DESK_PRIVATE_REPO:-/home/sandbox/work/instinct}
+work=$(mktemp -d) || exit 1
+trap 'rm -rf "$work"' EXIT
+git -C "$priv" show origin/main:private/tools/check-desk-card-records.py > "$work/resolver.py" 2>/dev/null || {
+  echo "desk gate: cannot read the resolver from $priv origin/main - refusing the push rather than passing it unchecked"; exit 1; }
+git -C "$priv" archive origin/main private/card-records 2>/dev/null | tar -x -C "$work" 2>/dev/null || {
+  echo "desk gate: cannot read the card records from $priv origin/main - refusing the push"; exit 1; }
+python3 "$work/resolver.py" --dispatch "$root/docs/DISPATCH.tsv" --records "$work/private/card-records" || {
+  echo "desk gate: a desk:card pointer does not resolve; the push is refused"; exit 1; }
+
+# 2. pre-push gate: the same script tools/bridge-push.sh calls, so the documented path and the hook
+#    run one gate and not two definitions of it.
+cd "$root" || exit 1
+bash tools/bridge-prepush.sh || { echo "pre-push gate: prepush did not exit zero; the push is refused"; exit 1; }
+exit 0
