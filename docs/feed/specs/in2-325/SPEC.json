@@ -1,0 +1,25 @@
+{
+  "card": "in2-325",
+  "lab": "in2",
+  "title": "a link whose components cannot be parsed is handed on as a direct remote instead of refused",
+  "files": [
+    "Sources/GorAVCore/OpenURLRouter.swift"
+  ],
+  "tests": [
+    "ACCEPTANCE-tests.swift"
+  ],
+  "include_modules": [
+    "GorAVCore"
+  ],
+  "module": "GorAVCore",
+  "acceptance": [
+    "a link the router admits by its scheme but whose components do not parse is refused, and the refusal says it could not be parsed",
+    "a well-formed admitted link still routes as a direct remote, a .torrent path still goes to the bridge, and an empty link is still refused"
+  ],
+  "expect": "the test prints ALL_CHECKS_PASS n=<count> with count > 0",
+  "gap": "a missing value becomes a plausible default: let pathOnly = URLComponents(string: url)?.path ?? \"\" [in ok]",
+  "base_ref": "snapshot:gorav-4b651d8d-modules@4b651d8d",
+  "base_sha256": "1f42c5b5614ca1e099b695aa647fdbeac35ae73ef91903f68546a2ebf0ad0a32",
+  "consumer_call_sites": "13",
+  "candidate": "cand-in2-235"
+}

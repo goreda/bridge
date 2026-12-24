@@ -1,0 +1,2 @@
+source	shipped_file	lines	bytes	sha256	what
+-	-	-	-	-	the base, the file and the lines travel over the private channel (rule 196); nothing about the private tree is pinned here
