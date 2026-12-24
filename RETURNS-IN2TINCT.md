@@ -89,8 +89,8 @@ Written 2026-12-20 09:58 on `74313283`: 7 rows, all 7 with the lab's pin equal t
 > without a return row, these are the three in2 ones: read against the product, one was a real change and two asked
 > for what the product already did. The returns record said open about three cards that were not open - the queue
 > rows for two of them still read ready for the lab with no state, and the state board still listed one as cut and
-> waiting - and the desk carried them as lab capacity in use for three days. That, not the cards, is the defect
-> this block records.
+> waiting - and the desk carried them as lab capacity in use for as long as three days on the oldest. That, not the
+> cards, is the defect this block records.
 
 | `implement-mail-failure-keeps-its-own-answer` | in2 | 2026-12-21 | Private return received 2026-12-21, as in2 stated it: syntax 2/2, baseline 4/4, candidate 10/10, both arms 9/10. No product run recorded. PACKET_MANIFEST sha256=5ef3eb6b9adec7ceff2d240d6ca661cff2906282d7b3c4a34ffb90bc94120f95 | `3777cb67d` | `3777cb67d` | - | - | closed 2026-12-24 - already satisfied before the card was cut |
 | `implement-join-path-carries-its-status` | in2 | 2026-12-23 | Private return received 2026-12-23, as in2 stated it: the card was answered and returned privately. No product run recorded. PACKET_MANIFEST sha256=1321cf61df450c269c4c01e3f3ab2594f17c5fd9fcb52fb9ee548ad58834627a | `7e75bdd87` | `7e75bdd87` | - | - | closed 2026-12-24 - landed in the target tree |
