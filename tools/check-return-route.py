@@ -53,7 +53,7 @@ WORDS = "words-only"
 # it became blocked. It is printed by name on every run so it is never invisible, and a block older than BLOCK_DAYS
 # turns red, because a block that lasts a week has stopped being a block and become an omission.
 BLOCKED = "blocked"
-BLOCK_REASONS = ("awaiting-owner-freeze", "awaiting-integrator", "awaiting-landing-check", "premise-disproved")
+BLOCK_REASONS = ("awaiting-external-decision", "awaiting-integrator", "awaiting-landing-check", "premise-disproved")
 BLOCK_DAYS = 7
 
 
