@@ -34,7 +34,23 @@ Three rules this file inherits and does not soften:
   A green is green only for what it declares: the boundary lines print with every verdict, and the
   coverage numbers print beside the green.
 
-Exit: 0 every stage passed, 1 any stage failed or could not run, 2 invalid invocation or no tree.
+The delivery question is asked separately, in the `delivery` line, because a gate that can never pass is not a
+gate. The verdict stays red on any stage that is not PASS - a stage that did not measure is never a pass - but a
+tree whose remaining reds are the stub set, the Linux platform surface and a replay corpus with no records yet
+would never ship under that reading, and a red that mixes those with a real defect teaches a reader nothing. The
+delivery criterion is four clauses, printed with every verdict, and the NOT_RUN list is written out so a reader
+knows what the rig did not check:
+
+  zero real product errors       typecheck's own owners[real] count, the number that separates a stub, platform,
+                                 objc or cascade error from a product one
+  architecture integrity clean   the tree's own tools/architecture.py --integrity-only, which measures this tree
+                                 and not a gap
+  every other arm PASS or NOT_RUN with a named reason
+  the NOT_RUN list written out   one `not-run` line per arm that did not measure the product, with its reason
+
+Exit: 0 every stage passed, 1 any stage failed or could not run, 2 invalid invocation or no tree. The exit is the
+verdict's, not the delivery line's: a caller that wants the delivery answer reads the `delivery` line, and no
+flag can turn a red verdict into exit 0.
 """
 from __future__ import annotations
 
@@ -58,6 +74,11 @@ BOUNDARY = (
     "a typecheck and a parse against stub surfaces on Linux, plus the tree's own structural checks; "
     "not a Mac build, not a test run, and not Apple's behaviour. A surface with no measurement is a gap, "
     "never a pass."
+)
+
+DELIVERY_CRITERION = (
+    "zero real product errors; architecture integrity clean; every other arm PASS or NOT_RUN with a named "
+    "reason; the NOT_RUN list written out so a reader knows what the rig did not check"
 )
 
 
@@ -194,7 +215,7 @@ def stage_typecheck(tree, manifest, stubset, work, stub_set_name, jobs, ffmpeg="
 def stage_testtarget(tree, stubset, work):
     tests = Path(tree) / "Tests"
     if not tests.is_dir():
-        return "NOTRUN", "the tree has no Tests/ directory: no test target was measured"
+        return "NOTRUN", "the tree has no Tests/ directory: no test target was measured", []
     rc, out = run([sys.executable, HERE / "testtarget", "--tree", tree, "--tests", tests,
                    "--stubs", stubset, "--stub-modules", Path(work) / "stubmod",
                    "--modules", Path(work) / "appmod", "--work", Path(work) / "testtarget"], timeout=3600)
@@ -203,11 +224,12 @@ def stage_testtarget(tree, stubset, work):
     skip = len(re.findall(r"^testtarget: SKIP ", out, re.M))
     load = len(re.findall(r"^testtarget: LOADFAIL ", out, re.M))
     detail = "targets clean=%d red=%d skip=%d loadfail=%d" % (clean, red, skip, load)
+    reds = [l for l in out.splitlines() if l.startswith("testtarget: RED")]
     if rc == 0 and red == 0 and load == 0:
-        return "PASS", detail
+        return "PASS", detail, reds
     if rc == 2 or load:
-        return "NOTRUN", detail + " (a target could not be loaded at all: a rig failure, not a test defect)"
-    return "FAIL", detail + " first=" + (first(out, "testtarget: RED") or "")
+        return "NOTRUN", detail + " (a target could not be loaded at all: a rig failure, not a test defect)", reds
+    return "FAIL", detail + " first=" + (first(out, "testtarget: RED") or ""), reds
 
 
 def stage_architecture(tree):
@@ -231,6 +253,72 @@ def stage_replay():
     if counts and re.search(r"no coverage (\d+)", counts) and not re.search(r"red [1-9]", counts):
         return "FAIL", counts + " - no scenario had a record; grow the corpus (rig feed) rather than read this as a pass"
     return "FAIL", "scenario replay exit %d: %s" % (rc, (counts or first(out, "rig:") or "no output"))
+
+
+def delivery_disposition(stages, results, context):
+    """(ready, blocking, not_run) under the delivery criterion, from the numbers the stages already printed.
+
+    Each clause is answered by a measurement that is already in the verdict, never by a second opinion:
+
+      architecture   must be PASS. It is the tree's own record check, it measures this tree, and a gap cannot
+                     make it pass.
+      syntax         must be PASS. A file that does not parse is a product defect, not a rig gap.
+      typecheck      owners[real] must be 0 and must be present. The gate already separates a stub, platform,
+                     objc or cascade error from a product one; that count is the whole question. A line without
+                     it does not establish zero, so it blocks rather than passing quietly.
+      testtarget     a red target counts as NOT_RUN only when its diagnostic is "no such module 'X'" and no
+                     module X was built; anything else is a test defect and blocks.
+      replay         a run whose scenarios have no records is NOT_RUN with the corpus named as the reason; a red
+                     scenario blocks.
+
+    A stage that is not PASS and does not fit one of those is blocking, and it is named with its own line.
+    """
+    blocking, not_run = [], []
+    for s in stages:
+        status, detail = results.get(s, ("NOTRUN", "stage not run"))
+        if status == "PASS":
+            continue
+        if s in ("architecture", "syntax"):
+            blocking.append("%s %s: %s" % (s, status, detail[:200]))
+            continue
+        if s == "typecheck":
+            real = re.search(r"owners\[real=(\d+)", detail)
+            errors = re.search(r"errors=(\d+)", detail)
+            modules = re.search(r"modules=\S+", detail)
+            if not real:
+                blocking.append("typecheck %s and its line carries no real-error count, so zero real product "
+                                "errors is not established: %s" % (status, detail[:160]))
+            elif int(real.group(1)) > 0:
+                blocking.append("typecheck: real product errors=%s of %s: %s"
+                                % (real.group(1), errors.group(1) if errors else "?", detail[:160]))
+            else:
+                not_run.append("typecheck: real=0; its %s errors are stub, platform, objc or cascade (%s)"
+                               % (errors.group(1) if errors else "?", modules.group(0) if modules else "modules=?"))
+            continue
+        if s == "testtarget":
+            reds = context.get("testtarget_reds") or []
+            gaps, other = [], []
+            for line in reds:
+                m = re.search(r"no such module '([^']+)'", line)
+                built = m and (Path(context.get("appmod", "")) / (m.group(1) + ".swiftmodule")).exists()
+                (other if (not m or built) else gaps).append(line)
+            if other:
+                blocking.append("testtarget: %s" % other[0][:200])
+            elif gaps:
+                mods = sorted({re.search(r"no such module '([^']+)'", l).group(1) for l in gaps})
+                not_run.append("testtarget: %d target(s) red only on a module the module pass did not build (%s); %s"
+                               % (len(gaps), ", ".join(mods), detail))
+            else:
+                not_run.append("testtarget %s: %s" % (status, detail[:200]))
+            continue
+        if s == "replay":
+            if re.search(r"no coverage (\d+)", detail) and not re.search(r"red [1-9]", detail):
+                not_run.append("replay: %s" % detail[:200])
+            else:
+                blocking.append("replay %s: %s" % (status, detail[:200]))
+            continue
+        blocking.append("%s %s: %s" % (s, status, detail[:200]))
+    return (not blocking), blocking, not_run
 
 
 def resolve_stubset(name):
@@ -286,6 +374,8 @@ def compare(a: Path, b: Path):
                 d["stub-set"] = line.split(None, 2)[1]
             elif line.startswith("verdict "):
                 d["verdict"] = line.split(None, 1)[1].strip()
+            elif line.startswith("delivery "):
+                d["delivery"] = line.split(None, 1)[1].strip()
         return d
 
     da, db = read(a), read(b)
@@ -300,6 +390,10 @@ def compare(a: Path, b: Path):
             print("verdict compare: DISAGREE stage=%s a=%s b=%s" % (s, da["stages"].get(s, "absent"),
                                                                     db["stages"].get(s, "absent")))
         print("verdict compare: DISAGREE tree=%s stages-differ=%d" % (da.get("tree"), len(diff)))
+        return 1
+    if da.get("delivery") != db.get("delivery"):
+        print("verdict compare: DISAGREE delivery a=%s b=%s"
+              % (da.get("delivery", "absent"), db.get("delivery", "absent")))
         return 1
     same_set = "same-stub-set" if da.get("stub-set") == db.get("stub-set") else \
         "different-stub-sets (%s vs %s)" % (da.get("stub-set"), db.get("stub-set"))
@@ -379,6 +473,7 @@ def main():
             holes = 0
 
     results = {}
+    testtarget_reds = []
     if "syntax" in stages:
         results["syntax"] = stage_syntax(tree, manifest, a.swift_home, a.jobs)
     if "typecheck" in stages:
@@ -389,7 +484,8 @@ def main():
     else:
         stubbed_modules, provenance = [], ""
     if "testtarget" in stages:
-        results["testtarget"] = stage_testtarget(tree, stubset, work)
+        tt_status, tt_detail, testtarget_reds = stage_testtarget(tree, stubset, work)
+        results["testtarget"] = (tt_status, tt_detail)
     if "architecture" in stages:
         results["architecture"] = stage_architecture(tree)
     if "replay" in stages:
@@ -423,6 +519,14 @@ def main():
     for s in stages:
         st, det = results.get(s, ("NOTRUN", "stage not run"))
         lines.append("stage %s %s %s" % (s, st, det))
+    ready, blocking, not_run = delivery_disposition(
+        stages, results, {"appmod": work / "appmod", "testtarget_reds": testtarget_reds})
+    lines.append("delivery %s" % ("READY" if ready else "NOT_READY"))
+    lines.append("delivery-criterion %s" % DELIVERY_CRITERION)
+    for item in blocking:
+        lines.append("delivery-blocking %s" % item)
+    for item in not_run:
+        lines.append("not-run %s" % item)
     lines += [
         "verdict %s" % verdict,
         "provenance %s" % (provenance or "not measured"),
@@ -436,6 +540,10 @@ def main():
         print("verdict:   %-12s %-7s %s" % (s, st, det))
     if red:
         print("verdict: red because %s" % ", ".join(red))
+    print("verdict: delivery %s%s" % ("READY" if ready else "NOT_READY",
+                                      "" if ready else " - blocking: " + blocking[0]))
+    for item in not_run:
+        print("verdict:   not-run %s" % item)
     return 0 if verdict == "GREEN" else 1
 
 

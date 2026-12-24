@@ -26,6 +26,38 @@ Three things the command will not do. A stage whose input is missing is `NOTRUN`
 for the same reason. And a stub set with no `DECLARED-GAPS.txt` makes the typecheck stage red even when every
 file typechecks, because a green resting on undeclared gaps accepts the next gap.
 
+## The delivery criterion, separate from the verdict
+
+A gate that can never pass is not a gate. The verdict is red whenever a stage is not PASS, and that must stay
+true - a stage that did not measure is never a pass. But a tree whose only remaining reds are the stub set, the
+Linux platform surface and a replay corpus that has no records yet would never ship under that reading, and a red
+that mixes those with a real defect teaches a reader nothing. So every verdict file also carries a `delivery`
+line, asked on the same measurements:
+
+    delivery READY | NOT_READY
+    delivery-criterion zero real product errors; architecture integrity clean; every other arm PASS or NOT_RUN
+                       with a named reason; the NOT_RUN list written out so a reader knows what the rig did not check
+    delivery-blocking <the line that blocks, with its numbers>     (only when NOT_READY)
+    not-run <arm>: <what it did not measure and why>               (one line per arm)
+
+What each clause is answered by:
+
+- **zero real product errors** - `typecheck`'s own `owners[real]` count, the number that separates a stub,
+  platform, objc or cascade error from a product one. `real=0` satisfies it; `real>0` blocks; a line with no
+  `real=` count blocks too, because a count that is absent has not established zero.
+- **architecture integrity clean** - the `architecture` stage must PASS. It is the tree's own record check and a
+  gap cannot make it pass.
+- **every other arm PASS or NOT_RUN with a named reason** - `syntax` must PASS, because a file that does not
+  parse is a product defect. A `testtarget` red counts as NOT_RUN only when its diagnostic is `no such module
+  'X'` and no module `X` was built; any other red is a test defect and blocks. A `replay` with no coverage is
+  NOT_RUN with the corpus named as the reason; a red scenario blocks.
+- **the NOT_RUN list written out** - one `not-run` line per arm, with the stage's own measured line, so a reader
+  of the verdict knows what the rig did not check rather than inferring it from a colour.
+
+The exit code stays the verdict's, never the delivery line's: no flag turns a red verdict into exit 0. A caller
+that wants the delivery answer reads the `delivery` line, and two instincts comparing verdicts compare it too
+(`verdict compare: DISAGREE delivery a=READY b=NOT_READY`).
+
 Measured 2026-12-25 01:47 on the 2ddfc14e tree (the last full snapshot in `snapshots/LATEST`): syntax PASS
 97 files; testtarget RED - the package declares one test target and the tree carries 46 directories under
 `Tests/`, so the lane had been measuring 45 populations the package does not have; architecture FAIL - the
