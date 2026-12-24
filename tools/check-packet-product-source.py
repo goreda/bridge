@@ -183,6 +183,7 @@ def main(argv=None):
     carried_by = {p: carried(p, index) for p in packets}
     covered_pre = sorted(p for p in predec if carried_by.get(p))
     covered_und = sorted(p for p in registered if carried_by.get(p))
+    count_wrong = sorted(p for p in registered if carried_by.get(p) and registered[p].get("source_files", "").strip() not in ("", str(len(carried_by[p]))))
     stale_basis = sorted(p for p in predec if not carried_by.get(p))
     stale_und = sorted(p for p in registered if not carried_by.get(p))
     wrong_side = sorted(p for p in registered if carried_by.get(p) and p not in {f[0] for f in findings})
@@ -226,14 +227,21 @@ def main(argv=None):
         print("PRODUCT_SOURCE_NO_BASIS %s files=%d bytes=%d row=%s" % (p, nf, nb, "yes" if has_row else "no"))
     for p in covered_und:
         r = registered[p]
-        print("PRODUCT_SOURCE_UNDISPATCHED %s source=%s found_at=%s no_row=yes"
-              % (p, r.get("source_path", "?"), r.get("found_at", "?")))
+        # The register carries the count, not a path: the gate recomputes the count from the tree, so the
+        # number is checkable and the file stays free of product coordinates.
+        stated = r.get("source_files", "")
+        actual = len(carried_by[p])
+        print("PRODUCT_SOURCE_UNDISPATCHED %s source_files=%s found_at=%s no_row=yes"
+              % (p, stated or "?", r.get("found_at", "?")))
     for p in stale_basis:
         print("PRODUCT_SOURCE_BASIS_STALE %s is listed in SOURCE-BASIS.tsv and no longer carries product source; "
               "remove the line" % p)
     for p in stale_und:
         print("PRODUCT_SOURCE_UNDISPATCHED_STALE %s is listed in UNDISPATCHED-PACKETS.tsv and no longer carries "
               "product source; remove the line" % p)
+    for p in count_wrong:
+        print("PRODUCT_SOURCE_UNDISPATCHED_COUNT %s register says %s, the tree has %d; correct the number"
+              % (p, registered[p].get("source_files", "?"), len(carried_by[p])))
     for p in wrong_side:
         print("PRODUCT_SOURCE_UNDISPATCHED_NAMED %s is listed in UNDISPATCHED-PACKETS.tsv but now names a basis, "
               "so it was dispatched; remove the line" % p)
@@ -249,7 +257,7 @@ def main(argv=None):
         print("PRODUCT_SOURCE_GONE_UNMEASURED %d baselined packet(s) are not compared in this mode: gone-detection "
               "needs the product tree for basename matching, and %s is absent. Nothing here says they stopped "
               "carrying source." % (len(gone), a.gor_repo))
-    stale = bool(stale_basis or stale_und or wrong_side)
+    stale = bool(stale_basis or stale_und or wrong_side or count_wrong)
     print("PRODUCT_SOURCE_" + ("RED" if (new or stale) else "OK"))
     return 1 if (new or stale) else 0
 
