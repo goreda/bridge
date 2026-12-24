@@ -42,7 +42,7 @@ A gate run is worth what its preconditions are worth, so here is the whole recip
    `~/.swift-check/swift-6.0.3-RELEASE-ubuntu22.04`. It is not looked up on `PATH`, and looking for it there is how a
    run gets reported as "no toolchain" when the toolchain is present.
 2. **Stub set.** `rig/swift-check/stubs-e`, built by its own builder: `rig/swift-check/stubs-e/build-all-stubs.sh
-   <work>/stubmod` prints `swift modules: 33` and the two Clang modules' flags, and the printed flags are checked - a
+   <work>/stubmod` prints `swift modules: 34` and the two Clang modules' flags, and the printed flags are checked - a
    file importing both Clang modules typechecks with them as printed. This set is **not** the tree's default set, and
    it is **not** a superset of it: `rig/swift-check/stubs-e/SET-E-DELTA.txt` is the difference file by file, with the
    counts. A run's provenance line names which set it measured, so the two are never confused.
@@ -59,7 +59,9 @@ A gate run is worth what its preconditions are worth, so here is the whole recip
    license - and it is not fetched here either: the machine this was written on has no route to the network, and a
    checksum nobody verified is the artifact this rig refuses elsewhere. Stage it from a tree you already have:
    `rig/swift-check/ffmpeg-include.sh <ffmpeg-7.1-source-or-dev-dir> <out-dir>`. The script reads `libavutil/version.h`
-   and refuses anything whose major is not 60, so a wrong tree fails loudly instead of being measured; it writes
+   and refuses anything whose major is not 59 (ffmpeg 7.1's libavutil is 59; 60 is 8.0), so a wrong tree fails
+   loudly instead of being measured - measured 2026-12-24: the 7.1 source the gor provider lock names stages,
+   an 8.0 source exits 3; it writes
    `<out-dir>/MANIFEST.txt` with the file count, the byte size, the tree sha256 and the licence note, and prints the
    directory to pass to `--ffmpeg`. Measured: staged from a 7.1 source checkout, the module pass then runs with no
    `file not found` lines. A run without it fails at the module pass, which is the honest failure.
