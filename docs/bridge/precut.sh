@@ -240,6 +240,11 @@ echo "== every row's named commit carries its bytes, and every DISPATCH verdict 
 # Cost, measured at 4282a902b: about 9-12 s, almost all of it reading the three repositories' blobs.
 echo "== a dispatched row names who cleared its public half, and when (rule 29, 2026-12-23)"
 python3 tools/check-dispatch-clearance.py || fail=1
+# The tool that DERIVES the clearance column is the tool that CHECKS it. Until 2026-12-24 precut ran the
+# reader and never the writer, so a cell that disagreed with the table passed because nobody looked.
+python3 tools/sync-clearance-column.py --check || fail=1
+# A public row says what state a thing is in; it may not say where the bytes are held.
+python3 tools/check-no-desk-locators.py || fail=1
 python3 tools/verify-croupier.py --gor-repo "${GOR_REPO:-/home/sandbox/work/gorav}" --instinct-repo "${INSTINCT_REPO:-/home/sandbox/work/instinct}" || fail=1
 echo "== a row may not claim a landing it cannot name (rule, 2026-12-24)"
 # A control, not a count: it prints one warning per row that says "landed" with an empty landing_commit,
