@@ -1690,3 +1690,10 @@ os.text
 os.trace
 os.warning
 
+# NEEDED, NOT CARRIED (added 2026-12-25 on the desk's decision: record them here, do not invent them in
+# the stub). These two are symbols the gor tree asks its macOS-only modules for and this stub set does not
+# declare. They are listed because a gap nobody wrote down is what a green rests on; they are NOT stubbed,
+# so the typecheck error each one causes stays red - the entry records the gap, it does not close it.
+# Writing the symbol into the stub instead would assert an Apple API shape nobody here verified.
+CoreAudio.CoreAudioOutputWatch
+Metal.MTLCommandBuffer.commandQueue
