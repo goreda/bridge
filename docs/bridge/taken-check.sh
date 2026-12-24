@@ -11,6 +11,7 @@
 # The gate the return is judged by is tools/check-return-evidence.py; this script only counts what that
 # gate would accept, so the two cannot disagree.
 set -e
+[ -s QUEUE-IN2TINCT.md ] || { echo "TAKEN_NO_QUEUE QUEUE-IN2TINCT.md is missing or empty, so every count below would be zero over nothing" >&2; exit 1; }
 RETURNS=${1:-returns}
 CUT=0
 TAKEN=0
@@ -62,3 +63,4 @@ if [ -f docs/bridge/CLAIMS.tsv ]; then
   done
 fi
 echo "claimed=$CLAIMED_N landed-on-main=$LANDED_ON_MAIN mislabelled=$MISLABELLED not-on-main=$NOT_LANDED recorded=$CUT taken=$TAKEN recorded-but-unrun=$OPEN_SILENT stale=$STALE"
+

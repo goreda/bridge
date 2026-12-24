@@ -129,6 +129,14 @@ def window_dirs(hours):
     return out
 
 
+def worktree_dirs():
+    """Cut directories this tree is holding, oldest first: the working tree's own changes under packets/."""
+    out = subprocess.run(["git", "status", "--porcelain", "packets"], capture_output=True, text=True,
+                         cwd=str(ROOT)).stdout
+    dirs = {"/".join(l.split()[-1].split("/")[:2]) for l in out.split("\n") if l.strip()}
+    return [pathlib.Path(d) for d in sorted(d for d in dirs if d.startswith("packets/"))]
+
+
 def cut_dirs(argv, use_ref=False, window=0):
     if argv:
         bad = [a for a in argv if not (ROOT / a).is_dir()]
@@ -142,6 +150,12 @@ def cut_dirs(argv, use_ref=False, window=0):
     if use_ref:
         dirs += ref_dirs()
     dirs += window_dirs(window)
+    if use_ref or window:
+        # 2026-12-24 (main): an uncommitted cut is in neither ref_dirs() (it is not in origin/main...HEAD) nor
+        # window_dirs() (it is not a packets/dia-* stamped inside the window), so with --ref --window this gate
+        # printed NO_CUT and returned 0 while precut's own PKT_DIRS was non-empty: green with a cut in hand.
+        # The newest working-tree cut is unioned here, the same rule the fallback below uses.
+        dirs += worktree_dirs()[-1:]
     seen, out = set(), []
     for d in dirs:
         if str(d) not in seen:
@@ -149,10 +163,7 @@ def cut_dirs(argv, use_ref=False, window=0):
             out.append(d)
     if use_ref or window:
         return out
-    out = subprocess.run(["git", "status", "--porcelain", "packets"], capture_output=True, text=True).stdout
-    dirs = {"/".join(l.split()[-1].split("/")[:2]) for l in out.split("\n") if l.strip()}
-    newest = sorted(d for d in dirs if d.startswith("packets/"))
-    return [pathlib.Path(newest[-1])] if newest else []
+    return worktree_dirs()[-1:]
 
 
 def main(argv):
@@ -200,3 +211,4 @@ def main(argv):
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))
+

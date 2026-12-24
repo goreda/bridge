@@ -12,6 +12,18 @@
 # Exit 0 = green, cut. Anything else = do not cut.
 set -e
 fail=0
+# 2026-12-24 (main): `-e` cannot see a failing stage; only pipefail can, and pipefail is not portable to
+# the documented `sh docs/bridge/precut.sh` invocation. So a gate's status is captured on the same line
+# that runs it: rc=0; out=$(cmd) || rc=$?  then the report line, then [ "$rc" -eq 0 ] || fail=1.
+# A pipeline whose last stage is tail/head/grep reports that stage's status, never the gate's.
+#
+# Every gate below reads one of these inputs. A gate whose input vanished prints a line and exits 0, so
+# the inputs are asserted once, here, before the first gate runs (main, 2026-12-24: gates were green
+# tonight with nothing read). CLAIMS.tsv is not in this list because taken-check.sh treats it as optional.
+for _f in QUEUE-IN2TINCT.md; do
+  [ -s "$_f" ] || { echo "PRECUT_NO_INPUT $_f is missing or empty, so no gate below has anything to read" >&2; exit 1; }
+done
+[ -d packets ] || { echo "PRECUT_NO_INPUT packets/ is missing, so no gate below has anything to read" >&2; exit 1; }
 echo "== queue shape"
 python3 docs/bridge/queue-shape-check.py QUEUE-IN2TINCT.md || fail=1
 echo "== queue rows read their packet's manifest (count and digest)"
@@ -46,7 +58,17 @@ echo "== every file in the packet is the bytes its own MANIFEST.tsv names (main,
 # refuses a packet with an unlisted file - but it had no caller and no argument, so with none it passed in silence.
 # It now runs on the packets this cut writes. A packet whose manifest lists product source removed later (every
 # 2026-12-19 packet) would fail here, which is why this reads the cut's own directories, not the whole tree.
+# Deliberate tolerance (main, 2026-12-24): the `git diff origin/main...HEAD` below fails in a tree with no
+# origin/main, and the pipeline's status is sort's, so the failure is absorbed and the cut is derived from the
+# other two queries. A tree with no origin/main has to be able to run; the cost is that a broken git reads as
+# "no cut", which the cut-in-hand guard below refuses when args name a cut.
 PKT_DIRS=$( { git diff HEAD --name-only --diff-filter=ACMR; git diff origin/main...HEAD --name-only --diff-filter=ACMR; git ls-files --others --exclude-standard; } | awk -F/ '$1=="packets" && NF>=3 {print $1"/"$2"/"$3}' | sort -u )
+# A cut named on the command line that derives no packet directory means every gate below that reports
+# NO_CUT or NOTHING is green over nothing. Refuse the shape instead of printing it (main, 2026-12-24).
+if [ "$#" -gt 0 ] && [ -z "$PKT_DIRS" ]; then
+  echo "PRECUT_NO_CUT_IN_HAND args named a cut but no packets/<card>/<cut> directory was derived, so a NO_CUT green below would measure nothing" >&2
+  exit 1
+fi
 if [ -n "$PKT_DIRS" ]; then
   # The secret-scan receipt is derived from the packet, never written by hand: a hand-written list cannot disagree with
   # the tree it describes, it can only go stale, and this packet's receipt went on naming files that had left it. The scan
@@ -162,8 +184,9 @@ echo "== a receipt names the image it measured (acceptance side, 2026-12-21 14:2
 python3 tools/check-receipt-manifests.py --changed || fail=1
 python3 tools/check-spec-absolutes.py --changed || fail=1
 python3 tools/check-spec-location.py --changed || fail=1
-# A count that cannot fail is a count nobody reads: the status is read, the volume is still trimmed.
-sc_out=$(python3 tools/check-spec-location.py --all); [ $? -eq 0 ] || fail=1; printf '%s\n' "$sc_out" | tail -1
+sl_rc=0; sl_out=$(python3 tools/check-spec-location.py --all) || sl_rc=$?
+printf '%s\n' "$sl_out" | tail -1
+[ "$sl_rc" -eq 0 ] || fail=1
 python3 tools/check-spec-location.py --packet || fail=1
 python3 tools/check-feed-coordinates.py || fail=1
 echo "== a returned row names where it landed (rule 186, 2026-12-23 03:10)"
@@ -176,8 +199,13 @@ python3 tools/check-dangling-landing-label.py || fail=1
 bash tools/tests/dangling-label/run.sh >/dev/null || fail=1
 python3 tools/check-packet-no-base-bytes.py || fail=1
 python3 tools/test-check-packet-no-base-bytes.py >/dev/null || fail=1
-nb_out=$(python3 tools/check-packet-no-base-bytes.py --all); [ $? -eq 0 ] || fail=1; printf '%s\n' "$nb_out" | tail -1
-python3 tools/check-verdict-targets.py || fail=1
+nb_rc=0; nb_out=$(python3 tools/check-packet-no-base-bytes.py --all) || nb_rc=$?
+printf '%s\n' "$nb_out" | tail -1
+[ "$nb_rc" -eq 0 ] || fail=1
+# check-verdict-targets.py is out of precut until the right workflow path is named (main, 2026-12-24).
+# Its default input is .github/workflows/gor-full-tests.yml, which does not exist in this repo, so every
+# run would print VERDICT_TARGETS_NO_INPUT; it returns 3 on a missing input now and goes back in when
+# the path is known.
 python3 tools/check-packet-carries-base.py $CLAIM_DIRS || fail=1
 python3 tools/test-check-packet-carries-base.py >/dev/null || fail=1
 # 2026-12-23: --ref reads origin/main...HEAD, and the desk commits its cuts straight to main, so a desk-side
@@ -227,3 +255,4 @@ echo "== recorded / taken (rule 72)"
 sh docs/bridge/taken-check.sh || fail=1
 if [ "$fail" -ne 0 ]; then echo "PRECUT RED - do not cut" >&2; exit 1; fi
 echo "PRECUT GREEN"
+

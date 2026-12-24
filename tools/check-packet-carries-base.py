@@ -73,6 +73,9 @@ def cut_dirs_this_tree():
     for args in CUT_GIT_DIFFS:
         r = subprocess.run(["git", *args], capture_output=True, text=True, cwd=str(ROOT))
         if r.returncode != 0:
+            # Deliberate tolerance (main, 2026-12-24): a tree with no origin/main cannot answer the first query,
+            # and forcing that red would break the fixture path. The cost is that a broken git reads as "no cut";
+            # it is named here so the next reader sees a choice, not an oversight.
             continue
         for line in r.stdout.split("\n"):
             parts = line.strip().split("/")
@@ -174,3 +177,4 @@ def main(argv):
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))
+

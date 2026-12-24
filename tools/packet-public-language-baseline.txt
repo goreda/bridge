@@ -1,3 +1,4 @@
 # Cards whose public prose already carried a private-code fingerprint or location language when this
 # gate went in (2026-12-24). Reported on every run, not failed: the list may only shrink.
 # Emptied 2026-12-24 06:48: the three cards that were on it were re-cut at d488bb479 and now measure 0.
+# Emptied 2026-12-24 06:48: the three cards that were on it were re-cut at d488bb479 and now measure 0.
