@@ -7,6 +7,11 @@ A packet that lists a base source file is red; a packet that carries only the ca
 the acceptance is green.
 
 Usage: check-packet-no-base-bytes.py [packet dir ...]   (default: packets)
+
+This gate and rule 193 (tools/check-packet-carries-base.py) are a pair, and they are meant to fire together on a
+withheld-base card that ships the base: this one refuses the bytes in the packet, that one refuses a packet that
+names no base blob sha256. Neither alone says what the card must look like - name the base, never ship it (main,
+2026-12-24, on the 0315 re-cut).
 """
 import os
 import pathlib
