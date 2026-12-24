@@ -5,9 +5,9 @@ channel (rule 196).
 
 Integrator: the middots seat. Target tree: goreda/middots main.
 
-**What is being changed.** A mailed sign-in link whose consume fails cannot be tried again from inside the page: the key is
-taken out of the URL before the call and the effect that calls it runs once, so the only way back is the mail and a second
-click. This card gives the page a second attempt of its own, with the key held in memory and the failure word unchanged.
+**What is being changed.** A mailed sign-in link whose consume fails leaves the page with no way to try again: the person has
+to go back to the mail and click the link a second time. This card gives the page a second attempt of its own, so a failed
+consume can be retried where it failed, with the failure word unchanged.
 
 ## The question this card answers
 
@@ -24,16 +24,15 @@ clicking the link a second time.
 The base revision, the two files it holds and their byte counts and hashes travel in the private assignment. They are not
 in this packet and not in this repository.
 
-## Why it is unmet at that base
+## Why it is unmet
 
-1. The consume runs once, from a page-mount effect that depends on nothing, and nothing re-runs it: it has exactly one caller.
-2. The key is taken out of the URL before the call, on purpose, so neither a re-render nor a page reload can retry it - it
-   survives only in memory for the length of that call.
-3. The panel has one word for the failure and no way to trigger another attempt: the failure answer carries no control.
+After a failed consume the page offers no second attempt, and reloading does not recover it: the failure word stays, and the
+only route back is a second click in the mail. The link the first call consumed cannot be re-sent from the page, and the panel
+carries no control that would try again. Seen from outside: one failure, one word, and nothing to press.
 
 ## What would have to exist for the requirement to be met
 
-- the key held in memory after the URL is cleared, so a second attempt has something to send;
+- the link held by the page after the URL is cleared, so a second attempt has something to send;
 - an entry point that re-runs a failed consume with that held key (not a page reload, not a second mail click);
 - a word or control in the panel that triggers it, shown only on a failed consume.
 
