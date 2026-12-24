@@ -107,12 +107,30 @@ def ambiguous_modules(name, swiftc, common, cache):
 
 # macOS-only Foundation API: Linux Foundation has the type, not the member. Each entry carries the
 # API it is and where it is established, so the platform claim names the member and its source.
+# The same class apptarget already excludes, kept in step here (2026-12-25): a diagnostic that says a
+# macOS-only Foundation surface is missing is a platform limit, not a product defect. The two lanes
+# disagreed about ProcessInfo.thermalState - perfile counted it real, apptarget counted it platform - and a
+# disagreement about the class of a diagnostic is a disagreement about what the stub set must grow.
 MACOS_ONLY = {
+    "thermalState": "ProcessInfo.thermalState, macOS-only (Apple Foundation)",
     "volumeAvailableCapacityForImportantUsageKey":
         "URLResourceKey, macOS 10.13+ (Apple Foundation); Linux Foundation has no such key",
     "volumeAvailableCapacityForOpportunisticUsageKey":
         "URLResourceKey, macOS 10.13+ (Apple Foundation); Linux Foundation has no such key",
 }
+
+# Foundation splits on Linux exactly as apptarget's PLATFORM list says; a conversion Apple's Foundation
+# allows and Linux's does not is the same class.
+# Rule (b) of main's classification (2026-12-25): the diagnostic names a MEMBER, not the type, so a
+# framework-prefix test on the member's own name misses every one of them (NSFont.menuFont, CGEvent.tapEnable,
+# ProcessInfo.endActivity, DistributedNotificationCenter). The test belongs on the base type.
+APPLE_TYPE = re.compile(r"^(NS|CG|CA|CT|CV|CM|CI|MTK|MTL|AV|VT|AX|CF|UI|SC|VN|IO|OS|Sec|QL)[A-Z]")
+GET_ONLY = re.compile(r"cannot assign to property: '([A-Za-z_][A-Za-z0-9_]*)' is a get-only property|"
+                      r"cannot assign to property: '([A-Za-z_][A-Za-z0-9_]*)' is a let constant")
+
+MOVED = re.compile(r"has moved to the FoundationNetworking module|has moved to the FoundationXML module"
+                   r"|is not convertible to 'CFString'|'CFString' is not convertible to 'String'"
+                   r"|'CFString' does not conform to protocol 'Hashable'|is not convertible to 'CFDictionary'")
 
 UNWRAP = re.compile(r"value of optional type '[^']*' \(aka 'Optional<([A-Za-z_][A-Za-z0-9_]*)>'\) must be unwrapped")
 MEMBER_GAP = re.compile(r"type '([A-Za-z_][A-Za-z0-9_.]*)' has no member '([A-Za-z_][A-Za-z0-9_]*)'")
@@ -194,6 +212,14 @@ def main():
     except OSError:
         pass
     stubout = work / "stubout"
+    # The module pass writes stubout beside the modules it stubs. When --work and --stub-modules name two
+    # different directories (a gate that reuses one work dir for several trees does), reading stubout from
+    # --work alone finds nothing and every file reports "no such module" for each stubbed module: a gate
+    # that measures nothing and prints red (main, 2026-12-25).
+    if not stubout.is_dir():
+        alt = Path(args.stub_modules).parent / "stubout" if args.stub_modules else None
+        if alt and alt.is_dir():
+            stubout = alt
     submods = [d for d in sorted(modout.glob("*")) if d.is_dir()
                and list(d.glob("*.swiftmodule"))] if modout.is_dir() else []
     for d in (stubmod, modout, cache, *submods):
@@ -332,10 +358,13 @@ def main():
     seen_norms = set()
 
     stubidx = stub_member_index(args.stubs)
+    stub_types = {typ for (typ, _m) in stubidx}
+    stub_member_index_file = {k: v for k, v in stubidx.items()}
     ambig_cache = {}
     clean = red = objc_files = 0
     cascade = 0
     platform = 0
+    stubgap = 0
     platform_files = 0
     all_errors = []
     total = 0
@@ -390,6 +419,44 @@ def main():
         # Linux cannot mark @objc, so an extension may not override it here although a Mac build can.
         # Counted only when the stub really declares that member; the member and its stub file are
         # printed, and the count stays visible in the summary.
+        if real:
+            # A member the stub set itself declares a type to have is a gap in the stub, not a defect in
+            # the tree: NSFont is AppKit's type and the rig defines it, so "NSFont has no member menuFont"
+            # says the stub is thin, not that the owner's Mac cannot build this tree. Counting it as a
+            # product error opens work in the wrong lane (main, 2026-12-25).
+            gaps = []
+            keep0 = []
+            for e in real:
+                text = e.split(": error: ", 1)[-1]
+                g = MEMBER_GAP.match(text) or MEMBER_GAP.search(text)
+                if g and (g.group(1) in stub_types or APPLE_TYPE.match(g.group(1))):
+                    gaps.append((e, g.group(1), g.group(2)))
+                    continue
+                # A stub that declares a property get-only makes an assignment to it a stub gap: the
+                # tree assigns it on a Mac, and the stub is what refuses here (alphaValue, ignoresMouseEvents).
+                go = GET_ONLY.match(text)
+                if go and (go.group(1) in stub_types or APPLE_TYPE.match(go.group(1))):
+                    gaps.append((e, go.group(1), go.group(2)))
+                    continue
+                keep0.append(e)
+            if gaps:
+                for e, typ, member in gaps:
+                    d = DIAG.match(e)
+                    print("perfile: stub-gap %s:%s:%s symbol=%s.%s stub=%s" % (
+                        f, d.group(2) if d else "", d.group(3) if d else "", typ, member,
+                        stub_member_index_file.get((typ, member), "stubs")))
+                real = keep0
+                stubgap += len(gaps)
+        if real:
+            moved = [e for e in real if MOVED.search(e)]
+            if moved:
+                for e in moved:
+                    d = DIAG.match(e)
+                    print("perfile: platform %s:%s:%s member=%s stub=Foundation (Linux'te yok, macOS'ta var)" % (
+                        f, d.group(2) if d else "", d.group(3) if d else "",
+                        (MOVED.search(e).group(0) if MOVED.search(e) else "")[:60]))
+                real = [e for e in real if e not in moved]
+                platform += len(moved)
         if real:
             amb = []
             keep2 = []
@@ -504,10 +571,10 @@ def main():
         for kind in ("product", "stub", "context"):
             if classes[kind]:
                 print("perfile:   %s: %s" % (kind, ", ".join(classes[kind])))
-    print("perfile: files=%d population=%d clean=%d red=%d objc-files=%d objc-sites=%d cascade=%d platform=%d platform-files=%d errors=%d accepted=%d owners[real=%d platform=%d objc=%d cascade=%d] first=%s" % (
+    print("perfile: files=%d population=%d clean=%d red=%d objc-files=%d objc-sites=%d cascade=%d platform=%d platform-files=%d errors=%d accepted=%d owners[real=%d platform=%d objc=%d cascade=%d] stub-gaps=%d first=%s" % (
         len(files), len(every), clean, red, objc_files, len(objc_sites), cascade, platform, platform_files,
-        total, accepted_total, max(0, total - platform - cascade - len(objc_sites)), platform,
-        len(objc_sites), cascade, first or "-"))
+        total, accepted_total, max(0, total - platform - cascade - stubgap - len(objc_sites)), platform,
+        len(objc_sites), cascade, stubgap, first or "-"))
     # Provenance, on every run: a count without the tree and the stub set it was measured against
     # reads as a contradiction the moment someone else measures a different tree (2026-12-22).
     def _tree_id():
