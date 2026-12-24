@@ -4,7 +4,7 @@ item	state	reason	since	note
 implement-export-line-failure-names-itself	ready to land	awaiting-owner-freeze	2026-12-24	acceptance measured locally; the landing push reaches the owner's machines
 implement-present-record-refusal-names-its-reason	ready to land	awaiting-owner-freeze	2026-12-24	acceptance measured locally
 implement-srt-missing-end-is-not-a-bad-timestamp	ready to land	awaiting-owner-freeze	2026-12-24	acceptance measured locally
-implement-lease-acquire-refusal-names-its-reason	bytes missing after acknowledged receipt	awaiting-owner-freeze	2026-12-24	nothing to land yet: the return came back and we confirmed it, and the bytes are now nowhere we can read
+implement-lease-acquire-refusal-names-its-reason	ready to land	awaiting-owner-freeze	2026-12-24	acceptance measured locally; the bytes were recovered at 13:29 by size and digest
 implement-scale-refusal-names-which-bound	ready to land	awaiting-owner-freeze	2026-12-24	acceptance measured locally
 implement-termination-reason-snapshots-its-exit-decision	ready to land	awaiting-owner-freeze	2026-12-24	acceptance measured locally
 implement-a-subtitle-whose-size-cannot-be-read-is-refused	ready to land	awaiting-owner-freeze	2026-12-24	acceptance measured locally
