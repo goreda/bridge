@@ -276,6 +276,19 @@ def main():
         "    var st_mtimespec: timespec { st_mtim }\n"
         "}\n")
     DARWIN_BRANCH = re.compile(r"has no member 'st_mtimespec'|has no member 'st_birthtimespec'")
+    def module_flags(files):
+        """An executable target carries top-level code and is NOT a library.
+
+        -parse-as-library turns its main.swift into "statements are not allowed at the top level", which is
+        the rig failing to compile the target the way the package declares it - the same class of rig shape
+        error rig/testtarget documents for test targets with a main.swift. The flag is chosen per module from
+        the file list itself, so a module carrying a main.swift is compiled as the executable it is and every
+        other module keeps the library parse it needs.
+        """
+        if any(Path(f).name == "main.swift" for f in files):
+            return ["-emit-module"]
+        return ["-emit-module", "-parse-as-library"]
+
     todo = list(mods)
     for _ in range(10):
         progress = False
@@ -294,7 +307,7 @@ def main():
                 want = module_stamp(mods[m], stub_stamp)
                 if stamp_path.read_text() == want:
                     built.append(m); todo.remove(m); progress = True; continue
-            rc, out = run([str(swiftc), "-emit-module", "-parse-as-library"] + base +
+            rc, out = run([str(swiftc)] + module_flags(mods[m]) + base +
                           ["-module-name", m, "-emit-module-path", str(modout / (m + ".swiftmodule"))] + mods[m])
             if rc == 0:
                 stamp_path.write_text(module_stamp(mods[m], stub_stamp))
@@ -311,7 +324,7 @@ def main():
             if errs and all(DARWIN_BRANCH.search(e) for e in errs):
                 # Retry with the shim in the module's own file list: an extension is only visible to
                 # files that import its module, and these files do not import Darwin.
-                rc2, out2 = run([str(swiftc), "-emit-module", "-parse-as-library"] + base +
+                rc2, out2 = run([str(swiftc)] + module_flags(mods[m]) + base +
                                 ["-module-name", m, "-emit-module-path", str(modout / (m + ".swiftmodule"))]
                                 + mods[m] + [str(shim)])
                 if rc2 == 0:
