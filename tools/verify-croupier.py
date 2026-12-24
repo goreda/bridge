@@ -195,7 +195,38 @@ def main():
     head_packets = {p for p in head if p.startswith("packets/")}
     head_deliveries = {p for p in head if p.startswith("deliveries/")}
     rowed = {r[0] for r in rows}
-    placed = sorted(head_packets - rowed)
+
+    # A product path in the ledger became a package id, a file count and a date (2026-12-25 02:06). A grouped row
+    # names a directory and the number of product files it stands for, so a file under that directory is rowed by
+    # the row that covers it - but only when the count agrees with the tree. A count that disagrees is its own
+    # finding, because a group that names the wrong number is a row nobody can trust to be covering what it says
+    # (main, 2026-12-25 02:08: grouped coverage, not "stop counting product files").
+    grouped = collections.defaultdict(list)
+    for r in rows:
+        if len(r) > 8 and r[8].strip().isdigit():
+            grouped[r[0].rstrip("/")].append(int(r[8]))
+    prod_re = re.compile(r"/(Sources|Tests|apps|archive)/")
+    # Placed areas the ledger covers. A grouped row may sit in any of them, not only under packets/.
+    area_files = {p for p in head
+                  if p.split("/")[0] in ("packets", "deliveries", "returns", "inputs") and prod_re.search(p)}
+    covered_files = set()
+    mismatched = []
+    dup_rows = []
+    # Longest path first: a nested package dir is its own package, so a parent row is measured over the files the
+    # nested row does not already account for. Counting a nested tree twice would invent a mismatch in the parent.
+    for d in sorted(grouped, key=lambda x: -x.count("/")):
+        if len(grouped[d]) > 1:
+            dup_rows.append((d, sorted(grouped[d])))
+        declared = sum(grouped[d])
+        under = [p for p in area_files
+                 if p.startswith(d + "/") and p not in covered_files and p not in rowed]
+        if declared == len(under):
+            covered_files.update(under)
+        else:
+            mismatched.append((d, declared, len(under)))
+    placed = sorted({p for p in head_packets if prod_re.search(p)} - rowed - covered_files)
+    grouped_ok = len(grouped) - len(mismatched)
+    files_under_mismatch = sum(meas for _d, _dec, meas in mismatched)
     placed_deliveries = sorted(head_deliveries - rowed)
 
     ret_dirs = {p.split("/")[1] for p in head if p.startswith("returns/") and p.count("/") >= 2}
@@ -362,6 +393,17 @@ def main():
     print(f"commit {_commit()} | rows {len(rows)} | packets {len(head_packets)} unrowed {len(placed)} | "
           f"deliveries {len(head_deliveries)} unrowed {len(placed_deliveries)} | "
           f"returns {len(ret_dirs)} unmarked {len(pulled)}")
+    print("GROUPED_COVERAGE groups=%d counts_agree=%d mismatch=%d files_covered=%d files_under_mismatch=%d dup_rows=%d"
+          % (len(grouped), grouped_ok, len(mismatched), len(covered_files), files_under_mismatch, len(dup_rows)))
+    for d, decls in dup_rows:
+        print("DUP-GROUP-ROWS %s declared=%s" % (d, ",".join(str(x) for x in decls)))
+    if mismatched:
+        dist = {}
+        for _d, dec, meas in mismatched:
+            dist[abs(dec - meas)] = dist.get(abs(dec - meas), 0) + 1
+        print("COUNT-MISMATCH_SPREAD " + " ".join("off_by=%d:%d" % (k, dist[k]) for k in sorted(dist)))
+    for d, dec, meas in mismatched[:20]:
+        print("COUNT-MISMATCH", d, "declared=%d measured=%d" % (dec, meas))
     for d in placed_deliveries:
         print("DELIVERY-MISSING", d)
     if tombstones:
