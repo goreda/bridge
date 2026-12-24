@@ -73,6 +73,12 @@ CODE_CASE = re.compile(r'\b[a-z][a-z0-9]*[A-Z][A-Za-z0-9]*\b')
 # and `packets/a` out; a backtick before the dot does not, because a backticked code value is the shape that leaked.
 DOT_VALUE = re.compile(r'(?<![\w./-])\.[a-z][A-Za-z0-9]{1,}')
 BACKTICKED = re.compile(r'`([^`\s]+)`')
+# 2026-12-24: a product-file hit is exempt when the same basename is a file this repository carries - `promotable.py`
+# and `verify-croupier.py` are the desk's own tools, and counting them made the queue look dirtier than it is. The test is
+# the same one the hex tokens use: does this name take a reader into the private tree, or into this one? A bare file name
+# in prose is deliberately NOT counted either way: a name without a path does not take a reader to a location.
+BRIDGE_FILES = {p.name for p in ROOT.rglob('*') if p.is_file() and '.git' not in p.parts}
+
 BRIDGE_NAMES = {'run.sh', 'check.py', 'mutate.py', 'pins.tsv', 'arms.tsv', 'claim-fields.txt', 'dependencies.txt',
                 'receipt.txt', 'SECRET-SCAN.txt', 'capture-shape.txt', 'SPEC.md', 'README.md', 'MANIFEST.tsv'}
 BARE_IDENT = re.compile(r'[A-Za-z_][A-Za-z0-9_]*')
@@ -115,7 +121,7 @@ def hits(line):
     shas = [s for s in HEX.findall(m) if not is_bridge_object(s)]
     return {
         'product_sha': shas,
-        'product_file': PRODUCT_FILE.findall(m),
+        'product_file': [f for f in PRODUCT_FILE.findall(m) if f not in BRIDGE_FILES],
         'file_line': FILE_LINE.findall(m),
         'symbol_line': SYMBOL_LINE.findall(m),
         'sources_path': SOURCES_PATH.findall(m),
