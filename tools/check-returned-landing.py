@@ -55,11 +55,13 @@ def check(path, baseline):
         if not row[idx[STATUS]].strip():
             empty.append(card)
         elif first in ("returned", "landed"):
-            pointed = [m for m in POINTER.findall(row[idx[STATUS]]) if m == card]
-            if len(filled) != 3 and not pointed:
-                bad.append(f"{card}: {first} but {', '.join(f for f in THREE if f not in filled)} empty and no desk:card/{card} pointer")
-            elif len(filled) != 3:
-                pointed_rows.append(card)
+            # 2026-12-24: this used to require a `desk:card/<card>` pointer on the row, so the only way to satisfy
+            # the gate was to write a private record's name into a public cell. A gate may never require something
+            # the public surface cannot carry. A returned row that is not fully landed is restated as
+            # `returned-unlanded <reason>`, which is the same fact with no locator, and that state is checked above.
+            if len(filled) != 3:
+                bad.append(f"{card}: {first} but {', '.join(f for f in THREE if f not in filled)} empty - fill the "
+                           f"three landing fields, or restate the row as `returned-unlanded <reason>`")
         elif first == "returned-unlanded":
             unlanded += 1
             reason = word(row, idx, 1)
