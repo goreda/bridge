@@ -1,0 +1,7 @@
+# Live queue rows whose col3 pin does not follow the packet's bytes, recorded 2026-12-24 so the gate
+# could land without the desk editing rows another seat owns. One entry per row, <file>:<card>:<packet>.
+# This list may only shrink. A row that is repointed or leaves the queue prints QUEUE_PIN_KNOWN_GONE on
+# the next run and its entry comes out; a new stale row is PIN_STALE_QUEUE and red.
+QUEUE-IN2TINCT.md:implement-overlay-trace-names-fractional-and-two-edge-overflow:packets/dia-20261223-1548/implement-overlay-trace-names-fractional-and-two-edge-overflow
+QUEUE-IN2TINCT.md:implement-a-backend-refusal-keeps-its-code:packets/dia-20261223-0602/implement-a-backend-refusal-keeps-its-code
+QUEUE-IN2TINCT.md:implement-a-missing-transfer-is-not-an-out-of-route-value:packets/dia-20261224-0315/implement-a-missing-transfer-is-not-an-out-of-route-value

@@ -210,8 +210,11 @@ echo "== a row may not claim a landing it cannot name (rule, 2026-12-24)"
 # A control, not a count: it prints one warning per row that says "landed" with an empty landing_commit,
 # and exits 0, so the shape is visible on every precut run instead of passing silently.
 python3 tools/check-landing-claim.py || fail=1
-python3 tools/check-public-coordinates.py | tail -1
-python3 tools/check-pin-follows.py | tail -1
+# 2026-12-24: both of these ended in `| tail -1`, so precut saw tail's exit status and never the gate's -
+# a gate wired in as a comment, the same mistake rule 75 names. The pipe still trims the coordinate report's
+# volume, but the status is now read from the command, not from tail.
+pc_out=$(python3 tools/check-public-coordinates.py); [ $? -eq 0 ] || fail=1; printf '%s\n' "$pc_out" | tail -1
+python3 tools/check-pin-follows.py || fail=1
 echo "== recorded / taken (rule 72)"
 # This one is a GATE, not a report: if the counter itself cannot run, the cut does not happen. It used to
 # end in `|| true`, which made the fourth gate a comment - the same mistake rule 75 names, one line down.

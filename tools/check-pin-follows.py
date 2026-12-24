@@ -26,6 +26,7 @@ Exit 0 green, 1 red.
 """
 import argparse
 import csv
+import os
 import pathlib
 import re
 import subprocess
@@ -51,10 +52,101 @@ def last_touch(path):
     return p.stdout.strip()
 
 
+QUEUES = ("QUEUE.md", "QUEUE-1NS.md", "QUEUE-IN2TINCT.md", "QUEUE-1NSTINCT.md")
+Q_PIN = re.compile(r"^`?([0-9a-f]{7,40})`?$")
+Q_NEG = re.compile(r"not dispatched|not sent|not yet dispatched|never sent|not returned|undispatched")
+Q_HISTORY = ("returned", "withdrawn", "superseded", "killed", "retired", "placed", "landed",
+             "merged", "closed", "sent", "dispatched", "delivered", "abandoned")
+
+
+def resolves_in_product(ref):
+    """A product (gorav) commit is a legitimate col3 for a packet that carries no pins.tsv."""
+    repo = os.environ.get("GOR_REPO", "/home/sandbox/work/gorav")
+    if not pathlib.Path(repo).is_dir():
+        return False
+    return subprocess.run(["git", "-C", repo, "cat-file", "-e", ref + "^{commit}"],
+                          capture_output=True).returncode == 0
+
+
+def queue_rows(known_path):
+    """The third place a live pointer lives: the queue tables themselves.
+
+    A queue row is | card | packet | col3 | note |. col3 is the pin the packet's bytes name. A live row is
+    one whose note does not record a state that ends the row's currency - and "NOT dispatched" is a live
+    row, the same negation the DISPATCH reader has to undo. A row whose col3 is `private` or `-` carries
+    no public pin by design (the privacy rule took the coordinates out of the public half); it is counted
+    and not judged. An unresolvable pin or one that is not the last commit touching the packet is
+    PIN_STALE_QUEUE. Findings already recorded are named in --queue-known; the list may only shrink and a
+    gone entry is printed, not red, so a row repointed by another seat is not blocked by this file.
+    """
+    known = set()
+    if pathlib.Path(known_path).is_file():
+        for line in pathlib.Path(known_path).read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if line and not line.startswith("#"):
+                known.add(line)
+    out = {"live": 0, "pinned": 0, "bad": 0, "known": 0, "unpinned": 0, "base": 0}
+    seen = set()
+    for f in QUEUES:
+        if not pathlib.Path(f).is_file():
+            continue
+        for i, line in enumerate(open(f, encoding="utf-8"), 1):
+            if not line.startswith("|"):
+                continue
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if len(cells) < 4:
+                continue
+            dirs = sorted({m.group(0) for m in PACKET.finditer(" ".join(cells))})
+            if not dirs:
+                continue
+            note = cells[-1]
+            if any(w in Q_NEG.sub("", note.lower()) for w in Q_HISTORY):
+                continue
+            out["live"] += 1
+            pin = ""
+            for c in cells[1:3]:
+                m = Q_PIN.match(c.strip())
+                if m:
+                    pin = m.group(1)
+                    break
+            if not pin:
+                out["unpinned"] += 1
+                continue
+            out["pinned"] += 1
+            card = cells[0].strip("`")
+            key = "%s:%s:%s" % (f, card, dirs[0])
+            why = ""
+            if not resolves(pin):
+                if resolves_in_product(pin):
+                    # col3's other documented form: a packet with no pins.tsv names the commit it was cut
+                    # from, which is a product commit and cannot be followed in this repository.
+                    out["base"] += 1
+                    continue
+                why = "pins %s, which is not a commit in this tree or in the product" % pin
+            else:
+                d = dirs[0]
+                last = last_touch(d)
+                if last and not (last.startswith(pin) or pin.startswith(last)):
+                    why = "pins %s but %s last changed at %s" % (pin[:9], d, last[:9])
+            if not why:
+                continue
+            if key in known:
+                out["known"] += 1
+                seen.add(key)
+                continue
+            out["bad"] += 1
+            print("PIN_STALE_QUEUE %s line %d %s: the row is live and %s" % (f, i, card, why))
+    for key in sorted(known - seen):
+        print("QUEUE_PIN_KNOWN_GONE %s: no longer found; the entry may go" % key)
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--dispatch", default=DISPATCH)
     ap.add_argument("--clearance", default=CLEARANCE)
+    ap.add_argument("--queue-known", default="docs/bridge/QUEUE-PIN-KNOWN.txt",
+                    help="findings already recorded in the queues, one <file>:<card> per line")
     a = ap.parse_args(argv)
     rows = list(csv.DictReader(open(a.dispatch, encoding="utf-8"), delimiter="\t"))
     clear = {}
@@ -122,8 +214,11 @@ def main(argv=None):
                 print("CLEARANCE_PIN_DISAGREES %s: DISPATCH pins %s, CLEARANCE names %s"
                       % (r["card"], pin[:9], cref[:9]))
                 bad += 1
-    print("PIN_FOLLOWS live_rows=%d findings=%d" % (checked, bad))
-    return 1 if bad else 0
+    q = queue_rows(a.queue_known)
+    print("PIN_FOLLOWS live_rows=%d findings=%d queue_live=%d queue_pinned=%d queue_stale=%d "
+          "queue_known=%d queue_unpinned=%d queue_base_pin=%d"
+          % (checked, bad, q["live"], q["pinned"], q["bad"], q["known"], q["unpinned"], q["base"]))
+    return 1 if (bad or q["bad"]) else 0
 
 
 if __name__ == "__main__":
