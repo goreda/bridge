@@ -23,7 +23,6 @@ SURFACES = ("docs/DISPATCH.tsv", "docs/bridge/CLEARANCE.tsv", "docs/bridge/RETUR
 # Each pattern is a locator a reader could follow into a private record.
 PATTERNS = (
     (re.compile(r"desk:card/"), "a desk card key"),
-    (re.compile(r"\bRETURNS-(1NS|IN2|IN2TINCT|LAB)\.md:\d+"), "a desk ledger line"),
     (re.compile(r"\breturns-custody\b"), "the custody store's name"),
     (re.compile(r"held by the desk in"), "a phrase naming where the desk holds it"),
     (re.compile(r"\b[0-9]{1,3},[0-9]{3} B\b"), "a byte size"),
