@@ -55,7 +55,9 @@ def main():
     if not (pathlib.Path(a.verdict).is_file() and pathlib.Path(a.workflow).is_file() and pathlib.Path(a.ci_logs).is_dir()):
         print("VERDICT_TARGETS_NO_INPUT one of the three inputs is not there yet (verdict log, workflow, ci-logs)")
         print("VERDICT_TARGETS_NO_INPUT")
-        return 0
+        # 2026-12-24 (main): a run that could not read its input never exits zero. This returned 0, so precut's
+        # `|| fail=1` could never fire and the gate's only verdict on every run was NO_INPUT.
+        return 3
     named = set()
     for line in pathlib.Path(a.verdict).read_text(encoding="utf-8", errors="replace").split("\n"):
         if line.startswith("COMPILE_GATE"):

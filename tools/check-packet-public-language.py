@@ -58,6 +58,11 @@ ALLOWED = [
     "which file and which lines is in the private assignment",
     "the file the private assignment names",
     "nothing outside this directory",
+    # The withholding sentence has several wordings in the tree; all of them say the file, the lines and
+    # what the code does today travel privately, which is the opposite of describing them.
+    "the file this card is about",
+    "the lines it sits on",
+    "what it does today travel in the private assignment",
 ]
 
 # Rule FINGERPRINT: naming the module, its imports, or its dependencies beyond the toolchain line.

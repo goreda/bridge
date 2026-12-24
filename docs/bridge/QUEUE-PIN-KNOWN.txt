@@ -4,3 +4,8 @@
 # the next run and its entry comes out; a new stale row is PIN_STALE_QUEUE and red.
 # Empty on 2026-12-24: the three rows the first run found are fixed - backend-refusal and
 # missing-transfer repointed to the commit that carries their bytes, overlay-trace to c3bad5c67.
+# 2026-12-24 06:56: the two live queue rows on product base pins - QUEUE-1NS.md ed616158 and
+# QUEUE-IN2TINCT.md d323efd5 - stay as they are. Two seats disagree about the product clone: the
+# intake seat measured them resolving nowhere on 5186b7b9, the desk measured both resolving in
+# /home/sandbox/work/gorav at b967ddd51, and the desk's clone is the one this gate measures
+# against. They are base pins under col3's legend, not stale pins; the rows are not changed.
