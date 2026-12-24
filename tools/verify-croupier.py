@@ -97,6 +97,8 @@ PEER_SOURCE = re.compile(r'^(peer record|desk run) \d{2}:\d{2}(:\d{2})?\b')
 # carries the same reference in its status. The reference is allowed because the evidence was deliberately moved out of
 # the public tree, not because the row could not be resolved - so the two cells must agree on the id and the line.
 PRIVATE_SRC = re.compile(r'^private ledger ([a-z0-9-]+)#(\d+)$')
+# A named measurement: what was measured and when, and no path anywhere in the cell.
+NAMED_MEASUREMENT = re.compile(r'^(measured|desk run|peer record)\b[^/:]*$')
 PRIVATE_STATUS = re.compile(r'return-evidence=ledger-([a-z0-9-]+)#(\d+)')
 
 
@@ -493,8 +495,15 @@ def main():
         if PRIVATE_SRC.match(src.strip()):
             vchecked += 1
             continue
+        # A verdict's provenance is either a citation that resolves in the public tree or a named measurement
+        # with no path. It is never a private file name in a public cell: a path:line a reader cannot resolve
+        # tells a stranger the shape of our tooling and nothing about the row (main, 2026-12-24). A named
+        # measurement says what was measured - `measured 2026-12-23 08:54`, `desk run 22:08` - and names nothing.
+        if NAMED_MEASUREMENT.match(src.strip()):
+            vchecked += 1
+            continue
         if ':' not in src or not src.rpartition(':')[2].isdigit():
-            print('VERDICT_SOURCE_SHAPE', card, src, '(expected <file>:<line>)')
+            print('VERDICT_SOURCE_SHAPE', card, src, '(expected <file>:<line> or a named measurement)')
             vbad += 1
             continue
         name, _, num = src.rpartition(':')

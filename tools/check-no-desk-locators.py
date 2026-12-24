@@ -14,6 +14,7 @@ private record, and the public row says "held privately" and nothing more.
 Reads the public surfaces only, line by line, and names every match with its file and line number.
 Exit 0 green, 1 red.
 """
+import pathlib
 import re
 import sys
 
@@ -21,6 +22,11 @@ SURFACES = ("docs/DISPATCH.tsv", "docs/bridge/CLEARANCE.tsv", "docs/bridge/RETUR
             "docs/bridge/SOURCE-BASIS.tsv", "docs/bridge/UNDISPATCHED-PACKETS.tsv", "docs/bridge/BLOCKED-ON-FREEZE.tsv")
 
 # Each pattern is a locator a reader could follow into a private record.
+# "Public" is read from the tree, not from a list of filenames: a citation is public when the file it names is in
+# this repository. A path:line whose file is not in the tree is a name only we can resolve, which is what a locator
+# is - it tells a stranger the shape of our tooling and nothing about the row (2026-12-24).
+CITATION = re.compile(r"\b([A-Za-z0-9_./-]+\.(?:md|tsv|txt|py|sh)):(\d+)")
+
 PATTERNS = (
     (re.compile(r"desk:card/"), "a desk card key"),
     (re.compile(r"\breturns-custody\b"), "the custody store's name"),
@@ -39,6 +45,10 @@ def main(argv):
             continue
         for i, line in enumerate(lines, 1):
             seen += 1
+            for m in CITATION.finditer(line):
+                if not pathlib.Path(m.group(1)).is_file():
+                    print("DESK_LOCATOR %s:%d cites %s, which is not a file in this tree" % (path, i, m.group(0)))
+                    bad += 1
             for rx, what in PATTERNS:
                 if rx.search(line):
                     print("DESK_LOCATOR %s:%d %s: %s" % (path, i, what, rx.search(line).group(0)))
