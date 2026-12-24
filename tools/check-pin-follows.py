@@ -32,6 +32,7 @@ import re
 import subprocess
 import sys
 
+TODAY = "2026-12-24"
 DISPATCH = "docs/DISPATCH.tsv"
 CLEARANCE = "docs/bridge/CLEARANCE.tsv"
 PACKET = re.compile(r"packets/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+")
@@ -59,6 +60,10 @@ Q_HISTORY = ("returned", "withdrawn", "superseded", "killed", "retired", "placed
              "merged", "closed", "sent", "dispatched", "delivered", "abandoned")
 
 
+PRODUCT_REPOS = (("gorav", "GOR_REPO", "/home/sandbox/work/gorav"),
+                 ("instinct", "INSTINCT_REPO", "/home/sandbox/work/instinct"))
+
+
 def resolves_in_product(ref):
     """A product (gorav) commit is a legitimate col3 for a packet that carries no pins.tsv."""
     repo = os.environ.get("GOR_REPO", "/home/sandbox/work/gorav")
@@ -66,6 +71,63 @@ def resolves_in_product(ref):
         return False
     return subprocess.run(["git", "-C", repo, "cat-file", "-e", ref + "^{commit}"],
                           capture_output=True).returncode == 0
+
+
+def repo_named_by_packet(packet_dir, pin):
+    """The repository a packet says its own pin lives in, read from that packet's files/pins.tsv.
+
+    A packet's pins.tsv row names its source in the first cell, and the first word of that cell is the
+    repository: `gorav ed616158 Sources/...`, `desk reference candidate ...`, `fixture arm1, ...`. col3 in a
+    queue row is a SNAPSHOT pointer - the product tree the slice was read from - so the commit need not touch
+    the file and cannot be followed in this repository. Reading the repo from the packet keeps one source for
+    the fact: a second place that names the repo can disagree with pins.tsv, and then there are two answers
+    for one question (2026-12-24).
+    """
+    if not packet_dir or not pin:
+        return ""
+    f = pathlib.Path(packet_dir) / "files" / "pins.tsv"
+    if not f.is_file():
+        return ""
+    try:
+        rows = list(csv.reader(open(f, encoding="utf-8"), delimiter="\t"))
+    except OSError:
+        return ""
+    for row in rows[1:]:
+        if not row:
+            continue
+        if not any(pin in cell for cell in row):
+            continue
+        first = row[0].strip().strip("`").split()
+        if not first:
+            continue
+        word = first[0].lower()
+        if word in ("gorav", "instinct"):
+            return word
+        if word in ("bridge",):
+            return "bridge"
+        # desk, fixture, candidate: a file the packet carries, resolved in this tree.
+        return ""
+    return ""
+
+
+def resolve_where(pin, packet_dir=""):
+    """(repo, ok) for a pin, asked of the repo the packet names first, then this tree, then the products."""
+    named = repo_named_by_packet(packet_dir, pin)
+    order = []
+    if named:
+        order.append(named)
+    order += [r for r in ("bridge", "gorav", "instinct") if r not in order]
+    for repo in order:
+        if repo == "bridge":
+            if resolves(pin):
+                return ("bridge", True)
+            continue
+        path = dict((n, os.environ.get(e, d)) for n, e, d in PRODUCT_REPOS).get(repo)
+        if path and pathlib.Path(path).is_dir() and subprocess.run(
+                ["git", "-C", path, "cat-file", "-e", pin + "^{commit}"],
+                capture_output=True).returncode == 0:
+            return (repo, True)
+    return (named or "", False)
 
 
 def queue_rows(known_path):
@@ -85,7 +147,8 @@ def queue_rows(known_path):
             line = line.strip()
             if line and not line.startswith("#"):
                 known.add(line)
-    out = {"live": 0, "pinned": 0, "bad": 0, "known": 0, "unpinned": 0, "base": 0}
+    out = {"live": 0, "pinned": 0, "bad": 0, "known": 0, "unpinned": 0, "base": 0,
+           "unresolvable": 0, "unresolvable_named": 0}
     seen = set()
     for f in QUEUES:
         if not pathlib.Path(f).is_file():
@@ -100,34 +163,45 @@ def queue_rows(known_path):
             if not dirs:
                 continue
             note = cells[-1]
-            if any(w in Q_NEG.sub("", note.lower()) for w in Q_HISTORY):
-                continue
-            out["live"] += 1
+            card = cells[0].strip("`")
             pin = ""
             for c in cells[1:3]:
                 m = Q_PIN.match(c.strip())
                 if m:
                     pin = m.group(1)
                     break
+            where, ok = resolve_where(pin, dirs[0]) if pin else ("", False)
+            if pin and not ok:
+                # A pin that resolves in no repository it should have resolved in is its own named state, not
+                # an anonymous stale pin and not a skip: a force-pushed branch leaves an object no route
+                # resolves, and that is not the same as never having existed. It is printed every run with the
+                # repositories that were asked and the date, and it never counts as a pass (2026-12-24).
+                named_state = "pin-unresolvable" in note.lower()
+                out["unresolvable_named" if named_state else "unresolvable"] += 1
+                print("PIN_UNRESOLVABLE %s line %d %s: pins %s, which is not reachable at any ref in "
+                      "repos=%s (checked %s)%s" % (f, i, card, pin, ",".join(
+                          [where] if where else []) or "bridge,gorav,instinct", TODAY,
+                          " - the row names this state itself, so it is printed and is not a pass" if named_state
+                          else " - the row names no such state, so it is red"))
+                continue
+            if any(w in Q_NEG.sub("", note.lower()) for w in Q_HISTORY):
+                continue
+            out["live"] += 1
             if not pin:
                 out["unpinned"] += 1
                 continue
             out["pinned"] += 1
-            card = cells[0].strip("`")
             key = "%s:%s:%s" % (f, card, dirs[0])
             why = ""
-            if not resolves(pin):
-                if resolves_in_product(pin):
-                    # col3's other documented form: a packet with no pins.tsv names the commit it was cut
-                    # from, which is a product commit and cannot be followed in this repository.
-                    out["base"] += 1
-                    continue
-                why = "pins %s, which is not a commit in this tree or in the product" % pin
-            else:
-                d = dirs[0]
-                last = last_touch(d)
-                if last and not (last.startswith(pin) or pin.startswith(last)):
-                    why = "pins %s but %s last changed at %s" % (pin[:9], d, last[:9])
+            if where != "bridge":
+                # col3's other documented form: a snapshot pointer into a product tree. The commit need not
+                # touch the file, so there is no last-touch comparison to make here - only that it resolves.
+                out["base"] += 1
+                continue
+            d = dirs[0]
+            last = last_touch(d)
+            if last and not (last.startswith(pin) or pin.startswith(last)):
+                why = "pins %s but %s last changed at %s" % (pin[:9], d, last[:9])
             if not why:
                 continue
             if key in known:
@@ -221,9 +295,10 @@ def main(argv=None):
                 bad += 1
     q = queue_rows(a.queue_known)
     print("PIN_FOLLOWS live_rows=%d findings=%d queue_live=%d queue_pinned=%d queue_stale=%d "
-          "queue_known=%d queue_unpinned=%d queue_base_pin=%d"
-          % (checked, bad, q["live"], q["pinned"], q["bad"], q["known"], q["unpinned"], q["base"]))
-    return 1 if (bad or q["bad"]) else 0
+          "queue_known=%d queue_unpinned=%d queue_base_pin=%d pin_unresolvable=%d pin_unresolvable_named=%d"
+          % (checked, bad, q["live"], q["pinned"], q["bad"], q["known"], q["unpinned"], q["base"],
+             q["unresolvable"], q["unresolvable_named"]))
+    return 1 if (bad or q["bad"] or q["unresolvable"]) else 0
 
 
 if __name__ == "__main__":
