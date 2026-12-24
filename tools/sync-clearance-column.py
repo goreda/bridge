@@ -51,8 +51,13 @@ def table():
     return {k: s for k, (_w, s) in latest.items()}
 
 
-ASKING = re.compile(r"wait(?:s|ing)?\s+(?:on|for)\s+clearance|await(?:s|ing)?\s+clearance|asks?\s+for\s+clearance|"
-                    r"waits on (?:a )?clearance|pending clearance|clearance pending", re.I)
+# A row asks for clearance in more shapes than one: a qualifier can sit between the preposition and the word, and
+# "awaits" is a different verb from "waits". The first version of this pattern missed both, and the sentence it missed
+# was the one in the tree (2026-12-24). The five sentences it is tested against are in the tool's own test.
+ASKING = re.compile(r"wait(?:s|ing)?\s+(?:on|for)\s+(?:\S+\s+){0,4}clearance"
+                    r"|await(?:s|ing)?\s+(?:\S+\s+){0,4}clearance"
+                    r"|asks?\s+for\s+(?:\S+\s+){0,4}clearance"
+                    r"|pending\s+clearance|clearance\s+pending", re.I)
 
 
 def state_for(state, card, pin):
