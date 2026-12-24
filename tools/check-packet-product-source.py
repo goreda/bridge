@@ -103,8 +103,22 @@ def main(argv=None):
     ap.add_argument("--product-repo", action="append", default=[],
                     metavar="LABEL=PATH",
                     help="another product tree whose file names count as the product's: label=path, repeatable")
+    ap.add_argument("--no-default-trees", action="store_true",
+                    help="measure the gorav tree alone; the four-tree default is the measurement of record")
     a = ap.parse_args(argv)
+    # 2026-12-24 (main): the four trees are the default, because a gate that knew one tree by default reported a floor
+    # as a total and let the gor tree sit invisible while the precut stayed green. The green was the problem, not the red.
+    DEFAULT_TREES = [("gor", "/home/sandbox/work/instinct-delivery/archive/gor"),
+                     ("middots", "/home/sandbox/work/middots"),
+                     ("kni", "/home/sandbox/work/kni")]
     repos = [("gorav", a.gor_repo)]
+    absent = []
+    if not a.no_default_trees:
+        for label, path in DEFAULT_TREES:
+            if pathlib.Path(path).is_dir():
+                repos.append((label, path))
+            else:
+                absent.append((label, path))
     for spec in a.product_repo:
         label, _, path = spec.partition("=")
         repos.append((label, path))
@@ -164,6 +178,8 @@ def main(argv=None):
         for _path, _size, tree in carried(p, index):
             n, b = by_tree.get(tree, (0, 0))
             by_tree[tree] = (n + 1, b + _size)
+    for label, path in absent:
+        print("PRODUCT_SOURCE_TREE_ABSENT %s=%s, so that tree was not measured and the counts below are a floor" % (label, path))
     print("PRODUCT_SOURCE_BY_TREE " + " ".join("%s=%d/%dB" % (k, v[0], v[1]) for k, v in sorted(by_tree.items())))
     print("PRODUCT_SOURCE packets_carrying=%d files=%d bytes=%d findings=%d baselined=%d new=%d"
           % (len([p for p in packets if carried(p, index)]), total_files, total_bytes,
