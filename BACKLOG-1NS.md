@@ -896,3 +896,15 @@ every part carries one and name the part that does not.
 Not cut under rule 110: the string `CLEAN-MACHINE INSTALL LINE` does not occur in any snapshot on the bridge, and the
 product tree carries `archive/gor/architecture/manifest.tsv`, not the vendor manifest with the `notes` field. The card
 waits for a tree that carries it.
+
+## Cards from the owner's install log, 2026-12-24 (delivery c9e99ca988dc)
+
+Three measured cards, written here without coordinates: what a reader can act on, and what would show it fixed. The
+full records - the paths, the line numbers, the manifest rows - are held in custody, because the bridge is public and
+those records name the product's own files. Source for all three: owner install log 2026-12-24, delivery c9e99ca988dc.
+
+| Card | What is wrong | Acceptance |
+| --- | --- | --- |
+| The install path's doctor reports six manifest mismatches and six missing payload rows | On a clean install the doctor counts 190 rows, 169 ok, 6 mismatch, 6 missing, 9 unverifiable and 4 required failures, and exits 3. The same log also says the vendor payload matches its manifest, so two different manifests are being compared. | One Mac command that names the four rows the doctor marks as required failures and states which manifest each check used. |
+| The provider link gate reports 868 external symbols it cannot place | The gate returns GAP with 868 unmapped names against its own provider table, so it is neither green nor blocking. The count tracks the provider archives built on his machine, so it moves with the vendor refresh without a defect. | A Mac install run that prints verdict=PASS, or a recorded named exception list, with the unmapped names closed by extending the provider table. |
+| The install path runs no architecture assessment, so every receipt says INCOMPLETE | The install path does not run the architecture assessment, and its receipt therefore says qualification=INCOMPLETE even when nothing else is wrong. The same line is in every recent capture, so it is by design rather than a regression. | One owner run of the update with the architecture gate enabled, whose receipt qualification is not INCOMPLETE. |
