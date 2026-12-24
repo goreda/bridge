@@ -1,0 +1,5 @@
+# Exact paths this gate must not refuse, each with its reason (block 2536 item 6). One path per line, tab, reason.
+# An entry is exact: it covers that path and nothing under it. A path is added only when the file is not product
+# source and cannot be rewritten to avoid the shape - a fixture, or the gate's own source.
+tools/check-bridge-no-source.py	fixture: this gate's own source, which names the extensions and patterns it refuses
+tools/test-check-bridge-no-source.py	fixture: the test that proves this gate refuses a whole source file, a product diff and a long code block

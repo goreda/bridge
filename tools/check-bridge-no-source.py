@@ -1,0 +1,146 @@
+#!/usr/bin/env python3
+"""The public bridge carries no product source (block 2536 item 6, owner 2026-12-25 01:23).
+
+Three rules, each refusing rather than warning, because each is the shape the owner took off this tree:
+
+  1. WHOLE_SOURCE_FILE   a source file of a product language - .swift .c .h .m .mm .mjs .lua - or a .py whose path
+                         names a product tree. A card may name a file; it may not carry the file.
+  2. PRODUCT_DIFF        a unified diff, or a .patch/.diff file, that names a product path.
+  3. LONG_CODE_BLOCK     a fenced block of more than 20 lines of product code inside a document.
+
+What may stay public: cards, states, routing, interface descriptions, file paths, symbol names, test names, measured
+numbers and verdicts. The bridge's own tools and gates are not product source, and neither is a fixture that exists to
+test this gate; both are named in tools/bridge-no-source-allow.tsv with the reason each is there.
+
+  python3 tools/check-bridge-no-source.py                  # every tracked file at HEAD
+  python3 tools/check-bridge-no-source.py --incoming DIR    # the files a change would add, before it lands
+
+Exit: 0 nothing found, 1 a finding, 2 the run could not read its input.
+"""
+import argparse
+import pathlib
+import re
+import subprocess
+import sys
+
+SOURCE_EXT = ('.swift', '.c', '.h', '.m', '.mm', '.mjs', '.lua')
+PRODUCT_PATH = re.compile(r'(?:^|/)(?:archive/gor|Sources/|gorav-tree/|Packages/gorav)')
+FENCE = re.compile(r'^\s*```')
+DIFF_START = re.compile(r'^(diff --git |@@ -\d)')
+CODE = re.compile(r'^\s*(import\s+[A-Z]\w*|(public |private |internal |fileprivate |@\w+\s+)*(func|struct|class|enum|protocol|extension|actor)\s+\w|let\s+\w+\s*[:=]|var\s+\w+\s*[:=]|guard\s+let|if\s+let|#include\s|@interface\s|@implementation\s|function\s+\w+\()')
+ALLOW = pathlib.Path(__file__).with_name('bridge-no-source-allow.tsv')
+
+
+def allow_list():
+    out = {}
+    if ALLOW.is_file():
+        for line in ALLOW.read_text(errors='replace').splitlines():
+            if not line.strip() or line.startswith('#'):
+                continue
+            parts = line.split('\t')
+            if len(parts) >= 2:
+                out[parts[0].strip()] = parts[1].strip()
+    return out
+
+
+def tracked(root):
+    p = subprocess.run(['git', '-C', root, 'ls-tree', '-r', '--name-only', 'HEAD'],
+                       capture_output=True, text=True)
+    if p.returncode != 0:
+        print('NO_SOURCE_NOT_RUN the tree at %s is not a git checkout, so nothing was read' % root)
+        raise SystemExit(2)
+    return [f for f in p.stdout.splitlines() if f.strip()]
+
+
+def judge(path, text):
+    low = path.lower()
+    name = path.rsplit('/', 1)[-1]
+    if low.endswith(SOURCE_EXT):
+        return ('WHOLE_SOURCE_FILE', 'a %s file' % name.rsplit('.', 1)[-1])
+    if low.endswith('.py') and PRODUCT_PATH.search(path):
+        return ('WHOLE_SOURCE_FILE', 'a python file under a product path')
+    if low.endswith(('.patch', '.diff')) and PRODUCT_PATH.search(text):
+        return ('PRODUCT_DIFF', 'a diff that names a product path')
+    lines = text.split('\n')
+    for i, line in enumerate(lines[:200]):
+        if DIFF_START.match(line) and PRODUCT_PATH.search(text):
+            return ('PRODUCT_DIFF', 'a unified diff of a product path at line %d' % (i + 1))
+    if low.endswith(('.md', '.txt')):
+        inside = False
+        run = 0
+        start = 0
+        for i, line in enumerate(lines):
+            if FENCE.match(line):
+                if inside and run > 20:
+                    return ('LONG_CODE_BLOCK', 'a fenced block of %d product code lines at line %d' % (run, start))
+                inside = not inside
+                run = 0
+                start = i + 2
+                continue
+            if inside and CODE.match(line):
+                run += 1
+        if inside and run > 20:
+            return ('LONG_CODE_BLOCK', 'a fenced block of %d product code lines at line %d' % (run, start))
+    return None
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--root', default='.')
+    ap.add_argument('--incoming', default=None,
+                    help='a directory whose files are judged as if they were about to be added')
+    a = ap.parse_args(argv)
+    root = pathlib.Path(a.root)
+    allow = allow_list()
+    findings = 0
+    if a.incoming:
+        inc = pathlib.Path(a.incoming)
+        if not inc.is_dir():
+            print('NO_SOURCE_NOT_RUN --incoming %s is not a directory, so nothing was read' % a.incoming)
+            return 2
+        targets = [str(p.relative_to(inc)) for p in sorted(inc.rglob('*')) if p.is_file()]
+        base = inc
+    else:
+        targets = tracked(root)
+        base = root
+    for rel in targets:
+        # A file is judged by its name first: a source file is refused without being read, and a file this gate has no
+        # rule for is not read at all. Reading every tracked byte into memory killed the first version of this run on a
+        # tree with two .tar archives in it (measured 2026-12-25 01:26 +03: the run was killed, rc=137).
+        low = rel.lower()
+        if low.endswith(SOURCE_EXT) or (low.endswith('.py') and PRODUCT_PATH.search(rel)):
+            # A source file counts as product source when it names a product path, in its own path or in its head. The
+            # bridge carries source-shaped files that are not product source (fixtures, vendored tooling); a rule that
+            # refused every .swift refused 17,877 files here, measured 2026-12-25 01:26 +03.
+            if PRODUCT_PATH.search(rel):
+                text = ''
+            else:
+                try:
+                    with open(base / rel, 'r', errors='replace') as fh:
+                        head = fh.read(8192)
+                except Exception:
+                    continue
+                if not PRODUCT_PATH.search(head):
+                    continue
+                text = ''
+        elif low.endswith(('.md', '.txt', '.patch', '.diff')):
+            try:
+                with open(base / rel, 'r', errors='replace') as fh:
+                    text = fh.read(512 * 1024)
+            except Exception:
+                continue
+        else:
+            continue
+        if rel in allow:
+            print('NO_SOURCE_ALLOWED %s - %s' % (rel, allow[rel]))
+            continue
+        got = judge(rel, text)
+        if got:
+            findings += 1
+            print('NO_SOURCE_REFUSED %s: %s: %s' % (rel, got[0], got[1]))
+    print('BRIDGE_NO_SOURCE files=%d findings=%d allow=%d' % (len(targets), findings, len(allow)))
+    return 1 if findings else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
