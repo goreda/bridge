@@ -198,7 +198,8 @@ def main(argv=None):
                 print("PIN_MISSING %s: the row is live and names no packet_commit; %s last changed at %s"
                       % (r["card"], d, last[:9]))
                 bad += 1
-            elif last and last != pin and not pin.startswith(last):
+            elif last and last != pin and not pin.startswith(last) and not last.startswith(pin):
+                # A short pin and the full sha it abbreviates are the same commit, not a stale pin.
                 # Only a directory the pin already carries can go stale: its last change must be the pin itself.
                 # A directory last changed BEFORE the pin is an older cut of the same card, not a stale pin.
                 anc = subprocess.run(["git", "merge-base", "--is-ancestor", pin, last],
@@ -208,7 +209,11 @@ def main(argv=None):
                           % (r["card"], pin[:9], d, last[:9]))
                     bad += 1
         c = clear.get(r["card"])
-        if c is not None:
+        # Only a row that still claims a clearance has to agree with the CLEARANCE ledger. A re-cut row whose
+        # cleared_by was emptied is saying it has no clearance for these bytes, and the older row is then the
+        # record of a verdict about bytes that no longer exist - not a disagreement.
+        claims = bool((r.get("cleared_by") or "").strip() or (r.get("cleared_at") or "").strip())
+        if c is not None and claims:
             cref = (c.get("cleared_ref") or "").strip()
             if pin and cref and not (cref.startswith(pin) or pin.startswith(cref)):
                 print("CLEARANCE_PIN_DISAGREES %s: DISPATCH pins %s, CLEARANCE names %s"
