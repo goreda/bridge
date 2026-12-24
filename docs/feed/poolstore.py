@@ -76,6 +76,21 @@ def write_placed(rows):
     write_tsv(placed_path(), PLACED_PRIVATE_COLS, rows)
 
 
+RETURNS_MISSING_COLS = ["card", "dir", "missing"]
+
+
+def returns_missing_path():
+    return os.environ.get("FEED_RETURNS_MISSING") or os.path.join(ROOT, ".private", "returns-missing.tsv")
+
+
+def read_returns_missing():
+    return read_tsv(returns_missing_path(), RETURNS_MISSING_COLS)
+
+
+def write_returns_missing(rows):
+    write_tsv(returns_missing_path(), RETURNS_MISSING_COLS, rows)
+
+
 def read_mined():
     return read_tsv(mined_path(), MINED_COLS)
 

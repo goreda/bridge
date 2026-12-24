@@ -7,7 +7,8 @@
 # done: docs/feed/mined.tsv (turn135, whole file in .private/mined.tsv)
 # done: docs/feed/placed.tsv (turn136, the placement record stays public; the three sha256 columns
 #       moved to .private/placed-digests.tsv keyed by card and packet)
-docs/feed/returns.tsv	8	489	turn137: the paths its note column carries move to the private return store
+# done: docs/feed/returns.tsv (turn137, eight failed-verification notes named the files a return
+#       directory was missing; the lists moved to .private/returns-missing.tsv, the rows count them)
 docs/feed/apply.tsv	5	5	turn138: the sha256 columns move to .private/apply-sha.tsv keyed by card
 docs/feed/rounds.tsv	2	2	turn139: product_ref moves to .private/rounds-product-ref.tsv keyed by round and lab
 docs/feed/area-debt.tsv	2	2	turn139: the two rows name a path in their note; the path moves private with rounds

@@ -145,6 +145,9 @@ beside the private assignments:
     .private/placed-digests.tsv          the bytes each placement carried: post, legacy payload and
                                          superseded manifest sha256, keyed by card and packet
                                          (git-ignored; $FEED_PLACED_DIGESTS overrides the path)
+    .private/returns-missing.tsv         which expected files a return directory was missing, keyed by
+                                         card and directory; the public row counts them
+                                         (git-ignored; $FEED_RETURNS_MISSING overrides the path)
 
 `docs/feed/poolstore.py` joins the two on `card`, so `read_pool()` returns the row a caller already
 knew and `write_pool(rows)` splits it again. A clone without the private half cannot cut - it is not a
