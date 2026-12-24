@@ -316,7 +316,10 @@ def main(argv):
     for rule, card, ft, rel, n, word, line in rows:
         tag = "BASELINED" if card in base else rule
         print("%s %s %s:%d %r %s" % (tag, card, rel, n, word, line))
-    print("PUBLIC_LANGUAGE packets=%d cards_with_findings=%d cards_failed=%d files_read=%d findings=%d "
+    # The set is named because two different counts were both true tonight: 7 live DISPATCH rows and 5 packet
+    # directories. This gate counts the second - the directories a live row resolves to - and says so.
+    print("PUBLIC_LANGUAGE packets=%d (packet directories a live DISPATCH row resolves to) "
+          "cards_with_findings=%d cards_failed=%d files_read=%d findings=%d "
           "fingerprint=%d location=%d"
           % (len(packets), cards, len(failed_cards), files_read, len(rows),
              per_rule["FINGERPRINT"], per_rule["LOCATION"]))
