@@ -247,12 +247,28 @@ def check_packet(pdir):
                     fail(name, "163 %s sha256 does not match its pins row" % shipped)
 
 
+WITHHELD = pathlib.Path(ROOT) / "tools" / "withheld-packets.txt"
+
+
+def withheld():
+    """Tombstone directories: a packet whose public copy was emptied into a withheld line (main, 2026-12-24)."""
+    if not WITHHELD.is_file():
+        return set()
+    return {l.strip() for l in WITHHELD.read_text(encoding="utf-8").splitlines()
+            if l.strip() and not l.startswith("#")}
+
+
 def discover():
     out = subprocess.run(["git", "ls-files", "--others", "--exclude-standard", "--", "packets"],
                          cwd=ROOT, capture_output=True, text=True).stdout.split()
     # packets/<stamp>/<card> is three components: the card is the directory that carries SPEC.md, not the stamp
     dirs = sorted({os.path.join(*p.split("/")[:3]) for p in out if p.startswith("packets/") and p.count("/") >= 3})
-    return dirs
+    skip = withheld()
+    kept = [d for d in dirs if d not in skip]
+    if len(kept) != len(dirs):
+        print("CARD_SHAPE_SKIPPED %d withheld packet director%s" % (len(dirs) - len(kept),
+              "y" if len(dirs) - len(kept) == 1 else "ies"))
+    return kept
 
 
 def main():
@@ -265,6 +281,13 @@ def main():
               % (__file__.rsplit("/", 1)[-1], ", ".join(_bad)))
         sys.exit(2)
     dirs = sys.argv[1:] or discover()
+    skip = withheld()
+    if sys.argv[1:]:
+        kept = [d for d in dirs if d.rstrip("/") not in skip]
+        if len(kept) != len(dirs):
+            print("CARD_SHAPE_SKIPPED %d withheld packet director%s"
+                  % (len(dirs) - len(kept), "y" if len(dirs) - len(kept) == 1 else "ies"))
+        dirs = kept
     if not dirs:
         print("CARD_SHAPE_NOTHING no untracked packet directory under packets/")
         return 0

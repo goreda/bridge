@@ -1,0 +1,5 @@
+# Packet directories that are tombstones, not cards. Their content travels in the private assignment and the public
+# copy says so in one line per file; there is no SPEC to shape-check, no run.sh to run and no card to cut. A gate that
+# reads packet directories skips these by name and prints how many it skipped, so the list can shrink but never hide
+# a real card (main, 2026-12-24).
+packets/dia-20261223-0602/implement-a-missing-transfer-is-not-an-out-of-route-value
