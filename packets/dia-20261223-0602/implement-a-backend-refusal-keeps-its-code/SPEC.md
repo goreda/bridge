@@ -9,13 +9,10 @@ Integrator: the in2 seat. Target tree: goreda/gorav main. This is the re-cut of 
 moved between two source directories since that cut, and the defect moved with it. Which file and which lines is in the
 private assignment.
 
-**What is being changed.** The converter's entry for a backend answers with a code value, and one catch inside it turns
-every error thrown by the backend into the one generic refusal. The code type carries nine distinct codes; the values are
-named in the private assignment, and a backend that refuses with one of them is reported as the one generic refusal
-instead, so the caller cannot act on the difference.
-
-On this base that catch is the only place where a thrown error is swallowed into a code; the guards beside it return their
-own codes directly and are not part of this change.
+**What this card asks for.** A refusal that carries its own code keeps that code when it reaches the caller. Today a
+backend that refuses for a reason it can name arrives as one generic refusal, so the caller cannot tell the two apart;
+this card asks for the named code to survive. A refusal that names no code comes back as a refusal rather than as a
+success.
 
 ## The question this card answers
 
@@ -35,8 +32,8 @@ The shape of a capture is the one the packet's own checker reads; this card does
 
 ## What this card does not test, and says so
 
-The other entry points and the backend that throws are not exercised: this card is about the one catch the private
-assignment names and the code it returns.
+The other entry points and the backend that throws are not exercised: this card is about the refusal the private
+assignment names and the code it carries back.
 
 ## Secret scan
 
