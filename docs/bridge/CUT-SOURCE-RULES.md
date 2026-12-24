@@ -49,3 +49,11 @@ read, because a question a nod can satisfy is the same failure as a count that i
   `catch`, `guard`, `function`, no definite `the file` / `the lines`, and no path fragment. `tools/check-spec-location.py`
   fails the cut on one, and precut runs it; if a requirement cannot be stated without those words, it is not a requirement
   yet (main, 2026-12-24).
+
+**A cut asks the question the lint cannot ask: does any sentence here describe what the code does today?** Before a public
+half goes out, the cutter reads the requirement paragraph and the "what is being changed" paragraph and answers that one
+question sentence by sentence. A sentence that says what the code currently does - even with no forbidden word in it - is
+a description of private behaviour, and it belongs in the private assignment, not in the SPEC. This is here because a SPEC
+passed the lexical lint with zero findings and was still refused: it described the router's read, its empty-path fallback
+and that the parse failure became a value nowhere else, and none of those words are on any list (main, 2026-12-24). The
+intake seat asks the same question independently; two readings of the meaning, not one regex read twice.

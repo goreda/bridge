@@ -8,13 +8,10 @@ Base: gorav unreproducible (no slice: the base, the file and the lines travel ov
 Integrator: the in2 seat. Target tree: goreda/gorav main. Cut by the desk at 2026-12-24 05:47 against the vendored tree
 the product builds; which file and which lines is in the private assignment.
 
-**What is being changed.** The router admits a link by its scheme and then reads the link's own components to decide
-whether the link names a stream the bridge must fetch. When those components do not parse, the read answers nothing,
-and the router treats that nothing as an empty path: the link is handed on to the engine as a direct remote, seekable,
-and the caller is told nothing. A link that could not be parsed is refused, and the refusal says it could not be parsed.
-
-On this base that read is the only place where a parse failure becomes a value; every other refusal in the router is
-typed and named, and those are not part of this change.
+**What is being changed.** A link that is admitted by its scheme but whose components cannot be parsed is refused, and
+the refusal says it could not be parsed. It is not handed on to the engine as a direct remote with the caller told
+nothing: the parse failure reaches the caller as a refusal. A link whose components do parse keeps its route, and every
+other refusal keeps its own answer; neither is part of this change.
 
 ## The question this card answers
 
@@ -46,8 +43,8 @@ string or user datum is present. No product source is carried here (rule 196). T
 
 ## The patch this card wants delivered
 
-A patch to the file the private assignment names, in the lab's own clone: the read that answers nothing is refused
-instead of being turned into an empty path, and a link that parses is routed as it is. Nothing else changes.
+A patch to the file the private assignment names, in the lab's own clone: a link whose components cannot be parsed is
+refused instead of being routed on, and a link that parses keeps its route. Nothing else changes.
 
 ## Out of scope
 
