@@ -27,6 +27,23 @@ Proved at 02:22: the chained hook ran on a real push and printed `DESK_CARD_RECO
 commit has no changed path, and a gate that refuses to measure nothing is doing its job. Anyone who needs the hook has to
 pass it on the command line, and a seat that does not is pushing with the gates off.
 
+#### The push command, and the variables the pre-push gate needs
+
+Because the environment overrides the clone's config on every git command, no clone-level fix survives. The documented
+push command is therefore:
+
+    INSTINCT_CLONE=$HOME/work/instinct git -c core.hooksPath=.git/hooks push origin HEAD:main
+
+The pre-push gate reads two variables. One line each, with what happens when it is absent:
+
+| variable | what it is for | when it is absent |
+|---|---|---|
+| `INSTINCT_CLONE` | a clone of the private instinct repository, so the gate can read `returns/RESTRICTED-VALUES.tsv` and the restricted-value list it refuses on | the gate refuses: `PREPUSH_REFUSED no private restricted-value list given (BRIDGE_PRIVACY_VALUES, or INSTINCT_CLONE holding it)` - a push that cannot be checked is not passed |
+| `BRIDGE_PRIVACY_VALUES` | the path to that same list, for a box with no instinct clone | same refusal; either one satisfies the gate |
+
+A refusal for a missing variable is the gate working: it will not certify a tree it could not read. The fix is the
+command above, not an unset and not `--no-verify`.
+
 ## 1. The bridge carries product material, and no personal data
 
 Product source may stay on the bridge: the owner's 123a decision allows it, and `snapshots/` and `native/` hold it
