@@ -328,3 +328,10 @@ Sources/GorAVSubtitles/SubtitleCueOutput.swift	5c5ca797983165d8616b237a1d7830cb1
 Sources/GorAVSubtitles/SubtitleSchedule.swift	2fb594aa4e27ce52b006723c900afd3e6a72f95a	128		rejected	documented refusal activeCue: a caller surfaces it at Sources/GorAVPlaybackCore/SubtitleRecord.swift:22
 Sources/GorAVSubtitles/SubtitleSidecarPlan.swift	64a2dbbfbf298c837865ea00814616dd63baaa9e	172		rejected	documented refusal issue: a caller surfaces it at Sources/GorAVCore/Boundary.swift:33
 Sources/GorAVSubtitles/SubtitleTypography.swift	b7950057d68c2d92808936115853f29b6ca5e83c	20		rejected	documented refusal adjustedScale: a caller surfaces it at Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift:748
+Sources/GorAVSubtitles/ASSParser.swift	9c9d48ac5f92acb10fc7209f0a351950b048f29a	363	cand-1ns-420	candidate	nil-for-failure
+Sources/GorAVSubtitles/EmbeddedCuePacket.swift	db22f2f020d755dc72ee59c6b63a7b53c315e949	86	cand-1ns-421	candidate	nil-for-failure
+Sources/GorAVSubtitles/SRTParser.swift	42c005a54decbcf302989d806090f9edca3108a7	105	cand-1ns-422	candidate	nil-for-failure
+Sources/GorAVSubtitles/SubtitleAutoLoad.swift	ebe7fa3de0dbb9bcc35a37d6cdc6e5602e331633	147	cand-1ns-423	candidate	discarded-throw
+Sources/GorAVSubtitles/SubtitleCueDelivery.swift	b8cf5b0af6739eb0c2a80d91654a43095f3cd516	145	cand-1ns-424	candidate	nil-for-failure
+Sources/GorAVSubtitles/SubtitleTrack.swift	ceeab4f0051a25145b764ce23aebf9cdaa6ac18a	63	cand-1ns-425	candidate	discarded-throw
+Sources/GorAVSubtitles/VTTParser.swift	707d6fd435d51362b1bfb04a78219a9b44999fd7	257	cand-1ns-426	candidate	refusal-no-reason
