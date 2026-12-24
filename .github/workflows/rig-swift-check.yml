@@ -15,6 +15,12 @@ name: rig swift-check
 #
 # A clean run here is a Linux approximation, never a green build: the job always prints the boundary line, and
 # a surface with no measurement is reported as a gap, not as a pass.
+#
+# No credential lives in this repository (main, 2026-12-24 04:16: identity is not moved between repositories).
+# So the tree fetch is optional: with no TREE_TOKEN the job says the tree was not measured, says that this is not
+# a pass, and ends green-on-purpose only in the sense that nothing failed - it never prints a result. The rig
+# itself runs in our own box against a tree that is already checked out there; this workflow is the same lane for
+# the day a tree is reachable without carrying a credential into a public repository.
 
 on:
   workflow_dispatch:
@@ -94,32 +100,44 @@ jobs:
           TREE_TOKEN: ${{ secrets.TREE_TOKEN }}
         run: |
           set -uo pipefail
+          echo "fetched=false" >> "$GITHUB_OUTPUT"
           sha="${{ steps.target.outputs.sha }}"
           if [ -z "$sha" ]; then
-            echo "::error::no tree to measure: pass tree_sha, or commit rig/manifests/tree.txt with the sha on its first line"
-            exit 2
+            echo "TREE_NOT_MEASURED no tree to measure: pass tree_sha, or commit rig/manifests/default-tree.txt with a"
+            echo "TREE_NOT_MEASURED '# tree: <sha>' line. Nothing was measured. This is not a pass."
+            exit 0
           fi
-          # A token is required because goreda/instinct is private and this repository is public: the workflow's own
-          # GITHUB_TOKEN cannot read it. Without the secret this step says so and stops; it never continues and
-          # reports a clean result for a tree it did not read.
+          # goreda/instinct is private and this repository is public, so the workflow's own GITHUB_TOKEN cannot read
+          # it, and no credential is stored here by decision. Without a token the run says so and stops measuring;
+          # it does not fail and it does not report a result.
           if [ -z "${TREE_TOKEN:-}" ]; then
-            echo "::error::secret TREE_TOKEN is not set on goreda/bridge. Add a fine-grained token with contents:read on goreda/instinct, then re-run. No tree was read, so nothing was measured."
-            exit 2
+            echo "TREE_NOT_MEASURED TREE_TOKEN yok, agac olculmedi, bu bir pass degil (sha=$sha)."
+            echo "TREE_NOT_MEASURED the rig runs in our own box against a tree already checked out there; see rig/README.md."
+            exit 0
           fi
           mkdir -p "$RUNNER_TEMP/tree"
           git -C "$RUNNER_TEMP/tree" init -q
           git -C "$RUNNER_TEMP/tree" remote add origin "https://x-access-token:${TREE_TOKEN}@github.com/goreda/instinct.git"
+          ok=0
           for attempt in 1 2 3; do
-            if git -C "$RUNNER_TEMP/tree" fetch -q --depth 1 origin "$sha"; then break; fi
+            if git -C "$RUNNER_TEMP/tree" fetch -q --depth 1 origin "$sha"; then ok=1; break; fi
             echo "fetch attempt $attempt of 3 failed"; sleep 5
           done
-          git -C "$RUNNER_TEMP/tree" checkout -q FETCH_HEAD || { echo "::error::the tree $sha could not be checked out"; exit 2; }
-          got="$(git -C "$RUNNER_TEMP/tree" rev-parse HEAD)"
-          echo "TREE_CHECKOUT sha=$got"
+          if [ "$ok" != 1 ]; then
+            echo "TREE_NOT_MEASURED the tree $sha could not be fetched after three attempts. Nothing was measured."
+            echo "TREE_NOT_MEASURED This is not a pass."
+            exit 0
+          fi
+          git -C "$RUNNER_TEMP/tree" checkout -q FETCH_HEAD || {
+            echo "TREE_NOT_MEASURED the tree $sha could not be checked out. Nothing was measured. This is not a pass."
+            exit 0; }
+          echo "TREE_CHECKOUT sha=$(git -C "$RUNNER_TEMP/tree" rev-parse HEAD)"
           echo "tree=$RUNNER_TEMP/tree" >> "$GITHUB_OUTPUT"
+          echo "fetched=true" >> "$GITHUB_OUTPUT"
 
       - name: Manifest for this run
         id: manifest
+        if: steps.fetch.outputs.fetched == 'true'
         shell: bash
         run: |
           set -uo pipefail
@@ -130,11 +148,15 @@ jobs:
             [ -f "$tree/$want" ] || { echo "::error::manifest $want is not in tree ${{ steps.target.outputs.sha }}"; exit 2; }
             cp "$tree/$want" "$out"
           else
-            find "$tree/archive/gor/Sources/gor" -name '*.swift' -type f 2>/dev/null | sed "s|^$tree/||" | sort > "$out"
+            # run.sh resolves a manifest entry against --root, so every path here is relative to archive/gor.
+            # The first local run of this lane listed archive/gor/Sources/... while --root was archive/gor, and
+            # every one of the 75 files read as missing; measured 2026-12-24 04:17 in our own box.
+            find "$tree/archive/gor/Sources/gor" -name '*.swift' -type f 2>/dev/null | sed "s|^$tree/archive/gor/||" | sort > "$out"
           fi
           echo "MANIFEST files=$(grep -cve '^\s*$' -e '^#' "$out" || true) source=${want:-every Swift file under archive/gor/Sources/gor}"
 
       - name: Parse (mandatory)
+        if: steps.fetch.outputs.fetched == 'true'
         shell: bash
         run: |
           set -uo pipefail
@@ -145,6 +167,7 @@ jobs:
           exit "$rc"
 
       - name: Typecheck (reported, never blocking)
+        if: steps.fetch.outputs.fetched == 'true'
         shell: bash
         continue-on-error: true
         run: |
@@ -156,7 +179,7 @@ jobs:
           echo "TYPECHECK_RC=$?"
 
       - name: Assembly evidence (weekly, or on request)
-        if: ${{ github.event_name == 'schedule' || inputs.asm == true || inputs.asm == 'true' }}
+        if: steps.fetch.outputs.fetched == 'true' && (github.event_name == 'schedule' || inputs.asm == true || inputs.asm == 'true')
         shell: bash
         continue-on-error: true
         run: |
@@ -174,3 +197,6 @@ jobs:
           echo "RIG_BOUNDARY application surface (UI, camera, wire lines) are not measured here. A surface with no"
           echo "RIG_BOUNDARY record is a gap, never a pass. rig/README.md declares each stop by name."
           echo "RIG_BOUNDARY tree=${{ steps.target.outputs.sha }} manifest=${{ steps.target.outputs.manifest || 'all Swift under Sources/gor' }}"
+          if [ "${{ steps.fetch.outputs.fetched }}" != "true" ]; then
+            echo "RIG_BOUNDARY nothing-was-measured: this run printed no result, and no result is not a pass."
+          fi
