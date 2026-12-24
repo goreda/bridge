@@ -16,6 +16,12 @@ The scope is the live cards, and it is printed with the verdict:
 Rows that are history (superseded, returned, dispatched, placed) are out of scope: their pins describe what was
 true then, and re-pointing them would rewrite a record rather than follow bytes.
 
+An unresolvable pin is red, never a skip (2026-12-24): git ls-tree on a commit that is not in the tree prints
+nothing and exits non-zero, so a row whose pin had been rebased away fell through the directory comparison and the
+gate reported green on exactly the rows it exists for. A live pin that does not resolve is PIN_UNRESOLVED, a pin
+that resolves but carries no packet directory for its card is PIN_NAMES_NO_PACKET, and a live row with no pin at
+all is PIN_MISSING - each of them red and each of them counted.
+
 Exit 0 green, 1 red.
 """
 import argparse
@@ -30,6 +36,14 @@ CLEARANCE = "docs/bridge/CLEARANCE.tsv"
 PACKET = re.compile(r"packets/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+")
 LIVE = ("cut", "cleared", "released")
 HISTORY = ("superseded", "returned", "dispatched", "placed", "withdrawn", "retired", "killed")
+
+
+def resolves(ref):
+    """A pin is only followable if it names a commit this tree actually has."""
+    if not ref:
+        return False
+    return subprocess.run(["git", "cat-file", "-e", ref + "^{commit}"],
+                          capture_output=True).returncode == 0
 
 
 def last_touch(path):
@@ -57,7 +71,19 @@ def main(argv=None):
             continue
         dirs = sorted({m.group(0) for m in PACKET.finditer(" ".join(v for v in r.values() if v))})
         pin = (r.get("packet_commit") or "").strip()
-        if not dirs and pin:
+        checked += 1
+        if not pin:
+            print("PIN_MISSING %s: the row is live and names no packet_commit" % r["card"])
+            bad += 1
+            continue
+        if not resolves(pin):
+            # The hole this closes: an unresolvable pin used to make ls-tree return nothing, leave dirs empty, and
+            # skip the row before any comparison - a green verdict on the rows the gate exists for.
+            print("PIN_UNRESOLVED %s: the row is live and pins %s, which is not a commit in this tree; the pin "
+                  "cannot be followed, so the row is red rather than skipped" % (r["card"], pin))
+            bad += 1
+            continue
+        if not dirs:
             # A row may name only a pin. The directory it means is the one the pin itself carries for this card -
             # read from the pin, never guessed from the card name.
             out = subprocess.run(["git", "ls-tree", "-r", "--name-only", pin, "--", "packets/"],
@@ -68,8 +94,10 @@ def main(argv=None):
                     dirs.append("/".join(parts[:3]))
             dirs = sorted(set(dirs))
         if not dirs:
+            print("PIN_NAMES_NO_PACKET %s: the row is live and pins %s, which resolves but carries no "
+                  "packets/<date>/%s directory" % (r["card"], pin[:9], r["card"]))
+            bad += 1
             continue
-        checked += 1
         for d in dirs:
             if not pathlib.Path(d).is_dir():
                 continue
