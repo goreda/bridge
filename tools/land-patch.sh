@@ -26,7 +26,44 @@ git rev-parse --git-dir >/dev/null 2>&1 || { echo "land-patch: not inside a git 
 
 if ! git apply --check "$PATCH"; then echo "land-patch: git apply --check refused the patch"; exit 2; fi
 git apply "$PATCH" || { echo "land-patch: git apply failed"; exit 2; }
+# A patch's own index lines are the post-image it promises. `git apply` can print "Skipped patch" and exit 0
+# while changing nothing - measured on gor-photon-settle-family-rho at 0c8de563, where the paths were
+# root-relative and the tree carried them one directory down. A zero exit is not evidence; the blob is.
+targets="$(awk '
+  /^diff --git / { path = $4; sub(/^b\//, "", path) }
+  /^new file mode/ { newfile = 1 }
+  /^index [0-9a-f]+\.\./ {
+    split($2, a, "\\.\\."); post = a[2]
+    print path "\t" post "\t" (newfile ? "new" : "existing"); newfile = 0
+  }' "$PATCH")"
+if [ -z "$targets" ]; then
+  echo "land-patch: the patch carries no index lines, so the post-image cannot be verified. Refusing."
+  exit 2
+fi
+while IFS="$(printf '\t')" read -r path post kind; do
+  [ -n "$path" ] || continue
+  if [ "$kind" = "existing" ] && [ ! -f "$path" ]; then
+    echo "PATCH-PATH-MISSING $path - the patch names it relative to the directory it is applied from, and it is not there"
+    echo "land-patch: refusing rather than applying a patch whose paths do not resolve from here."
+    exit 2
+  fi
+  if [ ! -f "$path" ]; then
+    echo "PATCH-NOT-APPLIED $path - the file does not exist after apply"
+    exit 3
+  fi
+  got="$(git hash-object "$path")"
+  if [ "${got:0:${#post}}" != "$post" ]; then
+    echo "PATCH-NOT-APPLIED $path expected post-image $post got $got"
+    echo "land-patch: git apply exited zero but the file is not the post-image the patch names. Nothing is committed."
+    exit 3
+  fi
+done <<EOF
+$targets
+EOF
+echo "PATCH-POSTIMAGE-OK $(printf '%s' "$targets" | grep -c . ) file(s) match their index lines"
 git add -A || { echo "land-patch: git add -A failed"; exit 2; }
+
+
 
 expected="$(git apply --numstat "$PATCH" | awk -F'\t' '{a+=$1; d+=$2; n++} END{printf "%d files +%d -%d", n, a, d}')"
 actual="$(git diff --cached --numstat | awk -F'\t' '{a+=$1; d+=$2; n++} END{printf "%d files +%d -%d", n, a, d}')"
