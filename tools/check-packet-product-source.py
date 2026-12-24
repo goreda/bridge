@@ -80,6 +80,14 @@ def main(argv=None):
     ap.add_argument("--gor-repo", default="/home/sandbox/work/gorav")
     a = ap.parse_args(argv)
     gor = product_basenames(a.gor_repo)
+    # 2026-12-24 (main): this gate still measures something without the product tree - the /Sources/ and
+    # /gorav-tree/ path rules - but it measures less, and until now the two runs printed the same word. The
+    # mode is named on every run so a green on a runner and a green on the desk are not the same word for
+    # two different measurements. Measured at bebad35a1: with the tree 651 packets / 3613 files / 24424498
+    # bytes / 579 findings; without it 334 / 2726 / 21176773 / 324. 317 packets and 255 findings leave the
+    # check without changing the verdict.
+    have_gor = bool(gor)
+    mode = "paths+basenames" if have_gor else "paths-only"
     packets = sorted({"/".join(p.split("/")[:3]) for p in git("ls-tree", "-r", "--name-only", "HEAD", "--", "packets/").splitlines()})
     rows = dispatch_rows()
     findings = []
@@ -103,6 +111,12 @@ def main(argv=None):
     if BASELINE.is_file():
         known = {l.strip() for l in BASELINE.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")}
     if a.write_baseline:
+        # Writing the baseline from a corpus that lost its basename-matched half would bake that loss in, and
+        # the list may only shrink, so the packets would never come back. Refuse rather than write it.
+        if not have_gor:
+            print("PRODUCT_SOURCE_NO_GOR %s absent, so the corpus is paths-only and a baseline written now "
+                  "would drop every basename-matched packet for good" % a.gor_repo)
+            return 3
         BASELINE.write_text(
             "# Packets that carried product source on the public bridge when the gate went in (2026-12-24).\n"
             "# One line per packet directory. The list may only shrink: a new packet must name the basis its\n"
@@ -111,6 +125,10 @@ def main(argv=None):
         print("PRODUCT_SOURCE_BASELINE_WRITTEN packets=%d" % len(findings))
         return 0
     new = [f for f in findings if f[0] not in known]
+    print("PRODUCT_SOURCE_MODE %s" % mode)
+    if not have_gor:
+        print("PRODUCT_SOURCE_NO_GOR %s absent, so basename matching did not run; the counts below cover the "
+              "path-rule corpus only" % a.gor_repo)
     print("PRODUCT_SOURCE packets_carrying=%d files=%d bytes=%d findings=%d baselined=%d new=%d"
           % (len([p for p in packets if carried(p, gor)]), total_files, total_bytes,
              len(findings), len(findings) - len(new), len(new)))
