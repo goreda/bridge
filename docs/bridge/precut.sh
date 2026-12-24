@@ -163,6 +163,7 @@ python3 tools/check-receipt-manifests.py --changed || fail=1
 python3 tools/check-spec-absolutes.py --changed || fail=1
 python3 tools/check-spec-location.py --changed || fail=1
 python3 tools/check-spec-location.py --all | tail -1
+python3 tools/check-spec-location.py --packet || fail=1
 python3 tools/check-feed-coordinates.py || fail=1
 echo "== a returned row names where it landed (rule 186, 2026-12-23 03:10)"
 python3 tools/check-returned-landing.py || fail=1

@@ -41,7 +41,15 @@ ALLOWED = [
     "the line and its result are in",
     "which file and which lines is in the private assignment",
     "the file the private assignment names",
+    "the base, the file and the lines travel in the private assignment",
+    "the base, the file, the lines and the code values travel in the private assignment",
+    "the base file is not in this packet (rule 196)",
 ]
+# A path on the bridge is not a product coordinate: the packet, the feed, the bridge records, the return
+# directories and the snapshots are all named by paths that are public by design. A product path - `Sources/`,
+# a `.swift` file - is the finding.
+BRIDGE_PREFIXES = ("packets/", "docs/feed/", "docs/bridge/", "returns/", "snapshots/",
+                   "install-receipts/", ".private/")
 
 
 def frame(lines):
@@ -77,9 +85,158 @@ def hits(path):
             found.append((n, m.group(0), line.strip()[:100]))
         for m in DEFINITE.finditer(low):
             found.append((n, m.group(0), line.strip()[:100]))
+        for prefix in BRIDGE_PREFIXES:
+            low = re.sub(r"[\w./-]*" + re.escape(prefix) + r"[\w./-]*", " ", low)
         for m in PATHY.finditer(low):
             found.append((n, m.group(0), line.strip()[:100]))
     return found
+
+
+PACKET_BASELINE = Path(__file__).resolve().parent / "packet-location-baseline.txt"
+
+
+def scan_text(text):
+    found = []
+    for n, line in enumerate(text.split("\n"), 1):
+        low = line
+        for phrase in ALLOWED:
+            low = re.sub(re.escape(phrase), " ", low, flags=re.I)
+        for m in WORDS.finditer(low):
+            found.append((n, m.group(0), line.strip()[:100]))
+        for m in DEFINITE.finditer(low):
+            found.append((n, m.group(0), line.strip()[:100]))
+        for prefix in BRIDGE_PREFIXES:
+            low = re.sub(r"[\w./-]*" + re.escape(prefix) + r"[\w./-]*", " ", low)
+        for m in PATHY.finditer(low):
+            found.append((n, m.group(0), line.strip()[:100]))
+    return found
+
+
+def packet_surfaces():
+    """Every public file a packet carries that speaks, and the rows that speak for it.
+
+    A packet is public as a whole: the rule that refuses a SPEC which locates the change refuses a README that
+    describes the code it sits in, a dependencies file that fingerprints the module, a queue row and a feed
+    entry. MANIFEST.tsv is judged structurally instead (manifest_problems), because its rows are the packet's
+    own inventory.
+    """
+    out = []
+    for pdir in sorted(ROOT.glob("packets/*/*")):
+        if not pdir.is_dir() or pdir.name.endswith("-tombstone"):
+            continue
+        rel = str(pdir.relative_to(ROOT))
+        for name, kind in (("SPEC.md", "spec"), ("README.md", "readme"),
+                           ("files/dependencies.txt", "dependencies")):
+            f = pdir / name
+            if f.is_file():
+                # The key carries the kind: one packet can have a clean README and a dependencies file that
+                # fingerprints the module, and a key that named only the packet would excuse both.
+                out.append((f"{rel}:{kind}", kind, f, None))
+    for qname in ("QUEUE-1NS.md", "QUEUE-IN2TINCT.md"):
+        q = ROOT / qname
+        if not q.is_file():
+            continue
+        for i, line in enumerate(q.read_text(encoding="utf-8").split("\n"), 1):
+            if not (line.startswith("|") and "packets/" in line):
+                continue
+            cells = [c.strip().strip("`") for c in line.split("|")]
+            card = cells[1] if len(cells) > 1 else f"line{i}"
+            packet = cells[2] if len(cells) > 2 else ""
+            # Keyed by the card and the packet it names, not by the line number: a queue row moves when rows are
+            # added above it, and a card can have several rows (each cut of it) that are judged separately.
+            out.append((f"{qname}:{card}:{packet}", "queue row", None, line))
+    for f in sorted((ROOT / "docs" / "feed" / "specs").glob("*/*")):
+        if f.is_file() and f.suffix in (".md", ".json"):
+            out.append((str(f.relative_to(ROOT)), "feed entry", f, None))
+    return out
+
+
+def manifest_problems(pdir):
+    """A MANIFEST row is the packet's own inventory: every path in it must be one of the packet's files."""
+    man = pdir / "MANIFEST.tsv"
+    if not man.is_file():
+        return []
+    problems = []
+    own = {"README.md", "SPEC.md", "run.sh"}
+    for i, line in enumerate(man.read_text(encoding="utf-8").split("\n")[1:], 2):
+        if not line.strip():
+            continue
+        rel = line.split("\t")[0]
+        if rel.startswith("files/") or rel in own:
+            continue
+        problems.append((i, rel, line.strip()[:100]))
+    return problems
+
+
+def packet_baseline():
+    if not PACKET_BASELINE.is_file():
+        return set()
+    return {l.strip() for l in PACKET_BASELINE.read_text().splitlines() if l.strip() and not l.startswith("#")}
+
+
+def write_packet_baseline(entries):
+    with open(PACKET_BASELINE, "w", encoding="utf-8") as fh:
+        fh.write("# Public packet surfaces that already carried location or current-behaviour language when the\n")
+        fh.write("# packet-wide pass went in (2026-12-24). One line per surface: the packet directory, the queue row\n")
+        fh.write("# keyed by its card, or the feed entry path. Reported on every run, not failed: the list may only\n")
+        fh.write("# shrink, and a surface that is not on it fails the cut.\n")
+        for key in sorted(entries):
+            fh.write(key + "\n")
+
+
+def packet_pass(report_all):
+    """The packet-wide pass: counts per kind, the findings, and a baseline that may only shrink."""
+    base = packet_baseline()
+    write = "--write-packet-baseline" in sys.argv
+    counts, flagged, failed, baselined = {}, {}, [], 0
+    seen_flagged = set()
+    for where, kind, path, row in packet_surfaces():
+        counts[kind] = counts.get(kind, 0) + 1
+        if kind == "spec":
+            h = hits(path)
+        elif row is not None:
+            h = scan_text(row)
+        else:
+            h = scan_text(path.read_text(encoding="utf-8"))
+        if not h:
+            continue
+        flagged[kind] = flagged.get(kind, 0) + 1
+        seen_flagged.add(where)
+        if where in base:
+            baselined += 1
+        elif not write:
+            failed.append((where, kind, h))
+    for pdir in sorted(ROOT.glob("packets/*/*")):
+        if not pdir.is_dir() or pdir.name.endswith("-tombstone"):
+            continue
+        counts["manifest"] = counts.get("manifest", 0) + 1
+        probs = manifest_problems(pdir)
+        if not probs:
+            continue
+        flagged["manifest"] = flagged.get("manifest", 0) + 1
+        key = str(pdir.relative_to(ROOT)) + "/MANIFEST.tsv"
+        seen_flagged.add(key)
+        if key in base:
+            baselined += 1
+        elif not write:
+            failed.append((key, "manifest", probs))
+    if write:
+        write_packet_baseline(seen_flagged)
+        print(f"PACKET_LOCATION_BASELINE_WRITTEN {len(seen_flagged)} surfaces")
+        return 0
+    if report_all or failed:
+        for where, kind, h in failed:
+            for n, word, line in h[:4]:
+                print("PACKET_LOCATION %s %s:%d %r %s" % (kind, where, n, word, line))
+    for kind in sorted(counts):
+        print("PACKET_LOCATION_KIND %-12s files=%4d flagged=%4d" % (kind, counts[kind], flagged.get(kind, 0)))
+    print("PACKET_LOCATION surfaces=%d flagged=%d baselined=%d failed=%d"
+          % (sum(counts.values()), sum(flagged.values()), baselined, len(failed)))
+    if failed:
+        print("PACKET_LOCATION_RED")
+        return 1
+    print("PACKET_LOCATION_OK")
+    return 0
 
 
 def live_specs():
@@ -101,6 +258,10 @@ def baseline():
 def main(argv):
     changed_only = "--changed" in argv
     report_all = "--all" in argv
+    # --packet: the packet-wide pass on its own, gated. precut runs it as its own line so a red packet surface
+    # stops the cut even when no SPEC changed.
+    if "--packet" in argv:
+        return packet_pass(True)
     base = baseline()
     specs = live_specs()
     changed = set()
@@ -125,11 +286,12 @@ def main(argv):
                 print("%s %s:%d %r %s" % (tag, card, n, word, line))
     print("SPEC_LOCATION specs=%d caught=%d baselined=%d failed=%d"
           % (len(specs), len(caught), len([c for c, _ in caught if c in base]), len(failed)))
+    packet_rc = 0 if changed_only else packet_pass(report_all)
     if failed:
         print("SPEC_LOCATION_RED")
         return 1
     print("SPEC_LOCATION_OK")
-    return 0
+    return packet_rc
 
 
 if __name__ == "__main__":

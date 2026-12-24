@@ -381,3 +381,4 @@ implement-lease-acquire-refusal-names-its-reason	1ns	packets/dia-20261223-0557/i
 implement-lease-acquire-refusal-names-its-reason	1ns	packets/dia-20261223-0642/implement-lease-acquire-refusal-names-its-reason	2026-12-23T06:42:00+0300
 implement-scale-refusal-names-which-bound	1ns	packets/dia-20261223-0643/implement-scale-refusal-names-which-bound	2026-12-23T06:44:00+0300
 in2-325	in2	packets/dia-20261224-0547/in2-325	2026-12-24T05:47:12+0300
+implement-an-unparseable-link-is-refused-rather-than-handed-on	in2	packets/dia-20261224-0547/implement-an-unparseable-link-is-refused-rather-than-handed-on	2026-12-24T06:37:00+0300			

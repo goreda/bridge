@@ -1,4 +1,4 @@
-# in2-325
+# implement-an-unparseable-link-is-refused-rather-than-handed-on
 
 Kind: change. This card is the claim and its line, not the file: the base, the file the change sits in and the lines it
 touches travel to the lab over its own private channel (rule 196). Return: one patch to that file and one LEDGER row.
@@ -59,4 +59,4 @@ above.
 `files/check.py`, `files/fixtures/capture-shape.txt`, `files/arms.tsv`, `files/mutate.py`, `files/pins.tsv`,
 `files/claim-fields.txt`, `files/dependencies.txt`, `files/SECRET-SCAN.txt`, `files/receipt.txt`.
 
-Executable acceptance: `bash run.sh` in the packet directory.
+Executable acceptance: `bash run.sh` in the packet directory. The patch this card asks for is the one named above.

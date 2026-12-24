@@ -56,4 +56,4 @@ above.
 `files/check.py`, `files/fixtures/capture-shape.txt`, `files/arms.tsv`, `files/mutate.py`, `files/pins.tsv`,
 `files/claim-fields.txt`, `files/dependencies.txt`, `files/SECRET-SCAN.txt`, `files/receipt.txt`.
 
-Executable acceptance: `bash run.sh` in the packet directory.
+Executable acceptance: `bash run.sh` in the packet directory. The patch this card asks for is the one named above.
