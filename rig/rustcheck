@@ -1,0 +1,273 @@
+#!/usr/bin/env python3
+"""rustcheck - build a Rust workspace on Linux with a pinned toolchain, and say what the build covers.
+
+The rig grew on the Mac's side of the house: swiftcheck typechecks Swift against stubs, and the diag
+corpus replays what the Mac recorded. A Rust target has neither problem. It builds from source on
+Linux with a toolchain that is a version number, not a platform, so the honest thing to do with it is
+build it and name what the build did and did not reach.
+
+  rig/rustcheck --tree <engine-tree>                       # whole workspace, default profile
+  rig/rustcheck --tree <engine-tree> --package kni-pipeline --release
+  rig/rustcheck --tree <engine-tree> --vendor ~/.rust-check/vendor --offline
+  rig/rustcheck --tree <engine-tree> --lane paul136 --manifest core/tests/fixtures/paul136/run-iou.txt \
+                --style-id PaulNew-Regular
+
+What it proves: every crate in the workspace's declared member list compiles with the pinned compiler,
+and the crates that were not built are named in the verdict instead of being counted as green. What it
+does NOT prove: that the workspace's tests pass (a build is not a test run), that a target outside the
+member list exists or builds, that the build is reproducible off this toolchain version, or anything
+about a Mac. A green here is a Linux build of the declared members and nothing wider.
+
+Exit 0 green, 1 red, 2 setup failure (no toolchain, no tree, no lockfile, unreadable manifest).
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tarfile
+import urllib.request
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+
+# The toolchain is a pin, not a lookup. `cargo` on PATH is not this rig's cargo: the same source under
+# two compiler versions is two results, and a run that does not name its compiler is not comparable
+# with one that does. 1.100.1 is the version the KNI engine was measured with on 2026-12-24.
+RUST_VERSION_PIN = "1.100.1"
+TARGET_TRIPLE = "x86_64-unknown-linux-gnu"
+RUSTUP_URL = "https://static.rust-lang.org/rustup/dist/%s/rustup-init" % TARGET_TRIPLE
+RUSTUP_INIT_SHA256 = ""  # filled by --pin-rustup-init; empty means the download is unverified
+
+
+def fail(msg: str, code: int = 2) -> "NoReturn":  # type: ignore[name-defined]
+    print("rustcheck: %s" % msg, file=sys.stderr)
+    sys.exit(code)
+
+
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def sha256_tree(root: Path, skip: tuple) -> tuple:
+    """Hash a source tree: the sorted relative paths and their bytes.
+
+    The tree hash is the run's identity, so it must not move when a build directory or a target
+    directory appears inside it. Everything under `skip` is excluded by name.
+    """
+    h = hashlib.sha256()
+    files = 0
+    for path in sorted(root.rglob("*")):
+        if not path.is_file():
+            continue
+        rel = path.relative_to(root)
+        if any(part in skip for part in rel.parts):
+            continue
+        h.update(rel.as_posix().encode())
+        h.update(b"\0")
+        h.update(sha256_file(path).encode())
+        files += 1
+    return h.hexdigest(), files
+
+
+def ensure_toolchain(rust_home: Path) -> Path:
+    cargo = rust_home / "bin" / "cargo"
+    if cargo.is_file() and os.access(cargo, os.X_OK):
+        return cargo
+    print("rustcheck: toolchain absent at %s; fetching pinned %s (%s)" % (rust_home, RUST_VERSION_PIN, TARGET_TRIPLE),
+          file=sys.stderr)
+    rust_home.parent.mkdir(parents=True, exist_ok=True)
+    init = rust_home.parent / ("rustup-init-%s" % RUST_VERSION_PIN)
+    try:
+        urllib.request.urlretrieve(RUSTUP_URL, init)
+    except Exception as exc:  # noqa: BLE001 - any fetch failure is a setup failure
+        fail("toolchain download failed: %s" % exc)
+    if RUSTUP_INIT_SHA256:
+        got = sha256_file(init)
+        if got != RUSTUP_INIT_SHA256:
+            fail("rustup-init sha256 %s does not match the pin %s" % (got, RUSTUP_INIT_SHA256))
+    os.chmod(init, 0o755)
+    env = dict(os.environ, RUSTUP_HOME=str(rust_home.parent / "rustup"), CARGO_HOME=str(rust_home.parent / "cargo"))
+    run = subprocess.run([str(init), "-y", "--profile", "minimal", "--no-modify-path",
+                          "--default-toolchain", RUST_VERSION_PIN],
+                         env=env, capture_output=True, text=True)
+    if run.returncode != 0:
+        fail("toolchain install failed: %s" % (run.stdout + run.stderr)[-400:])
+    installed = rust_home.parent / "cargo" / "bin" / "cargo"
+    if not installed.is_file():
+        fail("installer reported success but no cargo at %s" % installed)
+    return installed
+
+
+def vendor_manifest(vendor: Path) -> str:
+    man = vendor / "MANIFEST.txt"
+    return sha256_file(man) if man.is_file() else "none"
+
+
+def build(cargo: Path, tree: Path, packages: list, profile: str, jobs: int, offline: bool, vendor: Path | None) -> dict:
+    cmd = [str(cargo), "build", "--message-format=json-render-diagnostics"]
+    if profile == "release":
+        cmd.append("--release")
+    if packages:
+        for p in packages:
+            cmd += ["--package", p]
+    else:
+        cmd.append("--workspace")
+    if jobs:
+        cmd += ["--jobs", str(jobs)]
+    if offline:
+        cmd.append("--offline")
+    if vendor:
+        cmd += ["--config", "source.crates-io.replace-with=\"vendored-sources\"",
+                "--config", "source.vendored-sources.directory=\"%s\"" % vendor]
+    print("rustcheck: %s" % " ".join(cmd), file=sys.stderr)
+    run = subprocess.run(cmd, cwd=str(tree), capture_output=True, text=True)
+    built, warnings, errors, dirs = [], 0, [], set()
+    for line in run.stdout.splitlines():
+        line = line.strip()
+        if not line.startswith("{"):
+            continue
+        try:
+            ev = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if ev.get("reason") == "compiler-artifact":
+            pkg = ev.get("package_id", "")
+            pkg = pkg.split("#", 1)[1] if "#" in pkg else pkg
+            pkg = pkg.split("@", 1)[0]
+            built.append(pkg)
+            mp = ev.get("manifest_path", "")
+            if mp:
+                dirs.add(str(Path(mp).resolve().parent))
+        elif ev.get("reason") == "compiler-message":
+            msg = ev.get("message", {})
+            if msg.get("level") == "warning":
+                warnings += 1
+            elif msg.get("level") == "error":
+                errors.append(msg.get("rendered", msg.get("message", ""))[:400])
+    if run.returncode != 0 and not errors:
+        errors.append((run.stdout + run.stderr)[-800:])
+    return {"returncode": run.returncode, "built": built, "dirs": dirs, "warnings": warnings, "errors": errors}
+
+
+def declared_members(tree: Path) -> list:
+    """Read the workspace member list from the root Cargo.toml without a TOML parser."""
+    root = tree / "Cargo.toml"
+    if not root.is_file():
+        fail("no Cargo.toml at %s" % root)
+    text = root.read_text(encoding="utf-8", errors="replace")
+    members = []
+    in_block = False
+    for raw in text.splitlines():
+        line = raw.split("#", 1)[0].strip()
+        if line.startswith("members"):
+            in_block = True
+            line = line.split("=", 1)[1] if "=" in line else ""
+        if in_block:
+            for token in line.replace("[", " ").replace("]", " ").replace(",", " ").split():
+                token = token.strip().strip('"').strip("'")
+                if token and token not in ("members",):
+                    members.append(token)
+            if "]" in raw:
+                in_block = False
+    return members
+
+
+def run_lane(tree: Path, lane: str, manifest: str, style_id: str, out_dir: Path, jobs: int) -> dict:
+    if lane != "paul136":
+        fail("unknown lane %r; this rig knows paul136" % lane)
+    binary = tree / "target" / "release" / "kni-pipeline"
+    if not binary.is_file():
+        fail("no kni-pipeline at %s; build it first (--package kni-pipeline --release)" % binary)
+    man = Path(manifest)
+    if not man.is_absolute():
+        man = tree / manifest
+    if not man.is_file():
+        fail("no lane manifest at %s" % man)
+    if out_dir.exists():
+        fail("output dir exists (the engine refuses to overwrite): %s" % out_dir)
+    cmd = [str(binary), str(man), str(out_dir), "--style-id", style_id, "--jobs", str(jobs), "--allow-partial"]
+    print("rustcheck: %s" % " ".join(cmd), file=sys.stderr)
+    run = subprocess.run(cmd, cwd=str(tree), capture_output=True, text=True)
+    summary = None
+    for line in (run.stdout + run.stderr).splitlines():
+        if line.startswith("iou summary all "):
+            summary = line
+    return {"returncode": run.returncode, "summary": summary, "tail": (run.stdout + run.stderr)[-600:]}
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(add_help=True)
+    ap.add_argument("--tree", required=True, help="Rust workspace root (the directory holding Cargo.toml)")
+    ap.add_argument("--package", action="append", default=[], help="package to build; repeatable; default whole workspace")
+    ap.add_argument("--profile", choices=("debug", "release"), default="release")
+    ap.add_argument("--jobs", type=int, default=2)
+    ap.add_argument("--vendor", default="", help="vendored crate directory (built by rig/rust-check/vendor.sh)")
+    ap.add_argument("--offline", action="store_true", help="refuse the network; requires --vendor")
+    ap.add_argument("--rust-home", default=os.environ.get("RUST_CHECK_HOME", str(Path.home() / ".rust-check" / ("rust-%s" % RUST_VERSION_PIN))))
+    ap.add_argument("--lane", default="", help="scenario to run after the build (paul136)")
+    ap.add_argument("--manifest", default="", help="lane manifest file, relative to --tree")
+    ap.add_argument("--style-id", default="PaulNew-Regular")
+    ap.add_argument("--out", default="", help="lane output dir (must not exist)")
+    ap.add_argument("--skip-tree-hash", action="store_true", help="skip the tree hash (large trees); the verdict then says so")
+    args = ap.parse_args()
+
+    tree = Path(args.tree).resolve()
+    if not (tree / "Cargo.toml").is_file():
+        fail("no Cargo.toml in %s" % tree)
+    lock = tree / "Cargo.lock"
+    if not lock.is_file():
+        fail("no Cargo.lock in %s; a build without a lock is not a reproducible build" % tree)
+
+    rust_home = Path(args.rust_home)
+    cargo = ensure_toolchain(rust_home)
+    rustc = rust_home / "bin" / "rustc"
+    version = subprocess.run([str(rustc), "-V"], capture_output=True, text=True).stdout.strip()
+
+    if args.skip_tree_hash:
+        tree_hash, tree_files = "skipped", 0
+    else:
+        tree_hash, tree_files = sha256_tree(tree, ("target", ".git", "kni-run-heartbeat.txt"))
+    vendor = Path(args.vendor).resolve() if args.vendor else None
+    if args.offline and vendor is None:
+        fail("--offline without --vendor would measure an empty registry")
+
+    result = build(cargo, tree, args.package, args.profile, args.jobs, args.offline, vendor)
+    members = declared_members(tree)
+    built_names = sorted(set(result["built"]))
+    skipped = [m for m in members if str((tree / m).resolve()) not in result["dirs"]]
+
+    lane = None
+    if args.lane:
+        out_dir = Path(args.out).resolve() if args.out else Path("/tmp/rustcheck-lane-%s" % args.lane)
+        lane = run_lane(tree, args.lane, args.manifest, args.style_id, out_dir, args.jobs)
+
+    print("rustcheck provenance tree=%s files=%d sha256=%s lock=%s vendor=%s toolchain=%s target=%s jobs=%d profile=%s"
+          % (tree, tree_files, tree_hash[:16], sha256_file(lock)[:16], vendor_manifest(vendor) if vendor else "none",
+             version.replace(" ", "-"), TARGET_TRIPLE, args.jobs, args.profile))
+    print("rustcheck verdict built_pkgs=%d members=%d built_members=%d skipped=%d warnings=%d errors=%d%s"
+          % (len(built_names), len(members), len(members) - len(skipped), len(skipped), result["warnings"],
+             len(result["errors"]), (" skipped_names=" + ",".join(skipped)) if skipped else ""))
+    for err in result["errors"][:5]:
+        print("rustcheck error: %s" % err.replace("\n", " ")[:300])
+    print("rustcheck boundary a green here is a Linux build of the declared members; it is not a test run, "
+          "not a Mac build, and not a measurement of any glyph")
+    if lane is not None:
+        if lane["summary"]:
+            print("rustcheck lane %s %s" % (args.lane, lane["summary"]))
+        else:
+            print("rustcheck lane %s FAILED rc=%d %s" % (args.lane, lane["returncode"], lane["tail"].replace("\n", " ")[:400]))
+    ok = result["returncode"] == 0 and (lane is None or (lane["returncode"] == 0 and lane["summary"]))
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
