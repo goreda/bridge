@@ -63,7 +63,7 @@ CAPACITY_COLS = ["lab", "target", "source", "stated_max", "stated_hours", "state
 INBOX = {"1ns": "INBOX-1NS.md", "in2": "INBOX-IN2TINCT.md"}
 DEFAULT_TARGET = 20                     # until a lab states a number, supply well above what it runs
 PLACED = os.path.join(FEED, "placed.tsv")
-PLACED_COLS = ["card", "lab", "packet", "cut_ts", "post_sha256"]
+PLACED_COLS = poolstore.PLACED_ALL_COLS
 MINED_COLS = poolstore.MINED_COLS
 RETURN_COLS = ["card", "lab", "return_id", "dir", "state", "evidence", "note", "ts"]
 ROUND_COLS = ["round", "ts", "lab", "pool", "placed", "claimed", "returned", "applied",
@@ -1352,12 +1352,12 @@ def cut(args):
         row["packet"] = os.path.relpath(packet_dir, ROOT)
         row["post_sha256"] = sha256_file(os.path.join(specdir, "patched", rels[0]))
         row["updated"] = stamp()
-        placed_rows = read_tsv(PLACED, PLACED_COLS)
+        placed_rows = poolstore.read_placed()
         if not any(p["card"] == card for p in placed_rows):
             placed_rows.append({"card": card, "lab": row["lab"],
                                 "packet": row["packet"], "cut_ts": stamp(),
                                 "post_sha256": row["post_sha256"]})
-            write_tsv(PLACED, PLACED_COLS, placed_rows)
+            poolstore.write_placed(placed_rows)
         for m in mined:
             if m["card"] == cand_id:
                 m["state"] = "cut"
@@ -1646,7 +1646,7 @@ def superseded_cards():
 def placed_cards():
     """card -> (lab, placed_at): the feed's own placements plus the dispatch ledger."""
     out = {}
-    for r in read_tsv(PLACED, PLACED_COLS):
+    for r in poolstore.read_placed():
         out[r["card"]] = (r["lab"], r["cut_ts"])
     for r in poolstore.read_pool():
         if r["state"] in ("cut", "applied") and r["card"] not in out:

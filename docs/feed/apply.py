@@ -169,7 +169,7 @@ def spec(card):
 
 
 def packet_dir(card):
-    for r in read_tsv(PLACED, ["card", "lab", "packet", "cut_ts", "post_sha256"]):
+    for r in poolstore.read_placed():
         if r["card"] == card and r["packet"]:
             return os.path.join(ROOT, r["packet"])
     for r in poolstore.read_pool():

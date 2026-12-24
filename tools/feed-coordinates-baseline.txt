@@ -5,7 +5,8 @@
 # has landed leaves the list.
 # done: docs/feed/pool.tsv (turn134, coordinates in .private/pool-coordinates.tsv)
 # done: docs/feed/mined.tsv (turn135, whole file in .private/mined.tsv)
-docs/feed/placed.tsv	369	382	turn136: the whole file moves to .private/placed.tsv, its readers to poolstore
+# done: docs/feed/placed.tsv (turn136, the placement record stays public; the three sha256 columns
+#       moved to .private/placed-digests.tsv keyed by card and packet)
 docs/feed/returns.tsv	8	489	turn137: the paths its note column carries move to the private return store
 docs/feed/apply.tsv	5	5	turn138: the sha256 columns move to .private/apply-sha.tsv keyed by card
 docs/feed/rounds.tsv	2	2	turn139: product_ref moves to .private/rounds-product-ref.tsv keyed by round and lab

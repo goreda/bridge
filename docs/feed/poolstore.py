@@ -49,6 +49,33 @@ def mined_path():
     return os.environ.get("FEED_MINED_PATH") or os.path.join(ROOT, ".private", "mined.tsv")
 
 
+PLACED_PUBLIC_COLS = ["card", "lab", "packet", "cut_ts"]
+PLACED_PRIVATE_COLS = ["card", "packet", "post_sha256", "legacy_payload_sha", "superseded_manifest_sha"]
+PLACED_ALL_COLS = PLACED_PUBLIC_COLS + PLACED_PRIVATE_COLS[2:]
+
+
+def placed_path():
+    return os.environ.get("FEED_PLACED_DIGESTS") or os.path.join(ROOT, ".private", "placed-digests.tsv")
+
+
+def read_placed():
+    """The placement record the feed reads: what was placed (public) joined with the bytes it placed."""
+    rows = read_tsv(os.path.join(FEED, "placed.tsv"), PLACED_PUBLIC_COLS)
+    private = {(r["card"], r["packet"]): r for r in read_tsv(placed_path(), PLACED_PRIVATE_COLS)}
+    for r in rows:
+        for k, v in private.get((r["card"], r["packet"]), {}).items():
+            if k not in ("card", "packet") and v:
+                r[k] = v
+        for c in PLACED_ALL_COLS:
+            r.setdefault(c, "")
+    return rows
+
+
+def write_placed(rows):
+    write_tsv(os.path.join(FEED, "placed.tsv"), PLACED_PUBLIC_COLS, rows)
+    write_tsv(placed_path(), PLACED_PRIVATE_COLS, rows)
+
+
 def read_mined():
     return read_tsv(mined_path(), MINED_COLS)
 

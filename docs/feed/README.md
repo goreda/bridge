@@ -142,6 +142,9 @@ beside the private assignments:
     .private/pool-coordinates.tsv        (git-ignored; $FEED_POOL_COORDS overrides the path)
     .private/mined.tsv                   every product line ever judged, so nothing is judged twice
                                          (git-ignored; $FEED_MINED_PATH overrides the path)
+    .private/placed-digests.tsv          the bytes each placement carried: post, legacy payload and
+                                         superseded manifest sha256, keyed by card and packet
+                                         (git-ignored; $FEED_PLACED_DIGESTS overrides the path)
 
 `docs/feed/poolstore.py` joins the two on `card`, so `read_pool()` returns the row a caller already
 knew and `write_pool(rows)` splits it again. A clone without the private half cannot cut - it is not a
