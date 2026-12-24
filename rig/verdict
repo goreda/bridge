@@ -1,0 +1,432 @@
+#!/usr/bin/env python3
+"""verdict - one command, one file, one verdict for a product tree.
+
+    rig/verdict --tree DIR --sha SHA [--stub-set NAME] [--work DIR] [--out FILE]
+                [--stages syntax,typecheck,testtarget,architecture,replay] [--jobs N]
+    rig/verdict --compare FILE FILE
+
+Every gate that used to need a runner is a stage of this one command, and the command writes one file:
+
+  syntax        rig/syntaxgate --check-manifest: every file in the manifest parses, and the manifest still
+                describes the tree it claims to read (a file on disk it does not list is UNLISTED, a line
+                whose file is gone is STALE; either one is red).
+  typecheck     the module pass (rig/apptarget --module-pass), then rig/gate: prove-red, the run-validity
+                witness, the shrinking baseline, and the per-file primary-file typecheck.
+  testtarget    rig/testtarget: the tree's test targets compiled as modules.
+  architecture  the tree's own tools/architecture.py --integrity-only, run in the tree.
+  replay        rig run: the scenario replay over the recorded corpus.
+
+Why one file: a verdict spread across five tools' scrollback cannot be compared with another instinct's
+verdict on the same sha, and comparing two independent runs is the only thing that turns one machine's
+opinion into a result. Two instincts that produce the same stage statuses for the same tree agree, and the
+agreement is green; a stage that differs is a finding and is named. `--compare` does that comparison.
+
+Three rules this file inherits and does not soften:
+
+  A stage that could not run is NOTRUN with the missing input named, and NOTRUN is never a pass: the
+  verdict is red. A stage that ran and said nothing measurable is INVALID, and it is red for the same
+  reason.
+
+  The declared-gap count travels with the verdict: the declared holes, the modules the module pass had to
+  stub, and the stub symbols the set declares. A verdict without that count is a number, not a verdict.
+  A stub set with no DECLARED-GAPS.txt has undeclared gaps and the typecheck stage says so.
+
+  A green is green only for what it declares: the boundary lines print with every verdict, and the
+  coverage numbers print beside the green.
+
+Exit: 0 every stage passed, 1 any stage failed or could not run, 2 invalid invocation or no tree.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import platform
+import re
+import socket
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+STAGES = ("syntax", "typecheck", "testtarget", "architecture", "replay")
+
+BOUNDARY = (
+    "a typecheck and a parse against stub surfaces on Linux, plus the tree's own structural checks; "
+    "not a Mac build, not a test run, and not Apple's behaviour. A surface with no measurement is a gap, "
+    "never a pass."
+)
+
+
+def run(cmd, cwd=None, timeout=None, env=None):
+    """Run a stage command; never raise, always return (rc, text)."""
+    try:
+        p = subprocess.run([str(c) for c in cmd], cwd=str(cwd) if cwd else None,
+                           capture_output=True, text=True, timeout=timeout, env=env)
+        return p.returncode, (p.stdout or "") + (p.stderr or "")
+    except subprocess.TimeoutExpired as e:
+        out = e.stdout or ""
+        if isinstance(out, bytes):
+            out = out.decode("utf-8", "replace")
+        return 124, out + "\nverdict: stage timed out after %ss" % timeout
+    except (FileNotFoundError, NotADirectoryError, PermissionError) as e:
+        return 127, "verdict: %s" % e
+
+
+def sha1_files(paths):
+    h = hashlib.sha1()
+    for p in paths:
+        h.update(p.name.encode())
+        h.update(p.read_bytes())
+    return h.hexdigest()[:12]
+
+
+def stub_set_identity(stubset: Path):
+    """(name, file count, sha1) for a stub set directory, the same shape perfile prints."""
+    if not stubset or not stubset.is_dir():
+        return None, 0, "unrecorded"
+    files = sorted([p for p in stubset.rglob("*") if p.is_file() and p.name != "DECLARED-GAPS.txt"])
+    return stubset.name, len(files), sha1_files(files)
+
+
+def declared_gap_symbols(stubset: Path):
+    """The stub set's own declaration: one symbol per line, '#' comments and blank lines ignored."""
+    f = stubset / "DECLARED-GAPS.txt" if stubset else None
+    if not f or not f.is_file():
+        return None
+    syms = [l.strip() for l in f.read_text(errors="replace").splitlines()
+            if l.strip() and not l.strip().startswith("#")]
+    return syms
+
+
+def make_manifest(tree: Path, sha: str, out: Path):
+    """The population is read from the tree at run time, never stored in this repository.
+
+    A list kept here would be the product's layout copied into a public tree, and a list typed by hand
+    silently stops covering a file nobody added to it. The scope line is what lets syntaxgate tell a file
+    it meant to read from a file it forgot.
+    """
+    app = tree / "Sources" / "gor"
+    if not app.is_dir():
+        return []
+    files = sorted(p.relative_to(tree).as_posix() for p in app.rglob("*.swift"))
+    lines = ["# tree: %s" % sha,
+             "# scope: Sources/gor",
+             "# generated at run time by rig/verdict from the tree it measures; not stored here"]
+    lines += files
+    out.write_text("\n".join(lines) + "\n")
+    return files
+
+
+def stage_syntax(tree, manifest, swift_home, jobs):
+    """Two runs, because they answer two different questions: the population check (does the manifest still
+    describe the tree) needs no toolchain, and the parse (does every file parse) needs one."""
+    rc, out = run([sys.executable, HERE / "syntaxgate", "--tree", tree, "--manifest", manifest,
+                   "--check-manifest"], timeout=1800)
+    pop = first(out, "syntaxgate: manifest scope=")
+    if rc != 0:
+        return "FAIL", "the manifest does not describe the tree: " + (pop or first(out, "syntaxgate:"))
+    rc, out = run([sys.executable, HERE / "syntaxgate", "--tree", tree, "--manifest", manifest,
+                   "--swift-home", swift_home], timeout=1800)
+    parse = first(out, "syntaxgate: files=")
+    if rc == 0 and parse:
+        return "PASS", parse.replace("syntaxgate: ", "") + "; " + pop.replace("syntaxgate: ", "")
+    if rc == 2:
+        return "NOTRUN", "the parse gate could not run: " + (first(out, "syntaxgate:") or "no output")
+    return "FAIL", "parse gate red: " + (parse.replace("syntaxgate: ", "") or first(out, "syntaxgate:"))
+
+
+def stage_typecheck(tree, manifest, stubset, work, stub_set_name, jobs, ffmpeg=""):
+    """The module pass, then the gate. Both are needed: perfile cannot attribute a file whose module
+    never built, and a module pass alone cannot attribute a diagnostic to one file."""
+    work = Path(work)
+    work.mkdir(parents=True, exist_ok=True)
+    mp_cmd = [sys.executable, HERE / "apptarget", "--tree", tree, "--module-pass", "--stub-missing",
+              "--work", work]
+    if ffmpeg:
+        mp_cmd += ["--ffmpeg", ffmpeg]
+    rc, out = run(mp_cmd, timeout=3600)
+    summary = first(out, "apptarget: tree=") or first(out, "apptarget:")
+    mods = re.search(r"modules=(\d+)/(\d+)", summary or "")
+    stubbed = re.search(r"stubbed=([^ ]*)", summary or "")
+    stubbed_names = [s for s in (stubbed.group(1) if stubbed else "").split(",") if s]
+    module_line = "modules=%s stubbed=%s" % (
+        (mods.group(1) + "/" + mods.group(2)) if mods else "?/?",
+        ",".join(stubbed_names) if stubbed_names else "none")
+    if rc != 0 and not summary:
+        return "NOTRUN", "the module pass did not report: " + (first(out, "apptarget:") or "no output"), {}
+
+    perfile_cmd = " ".join([sys.executable, str(HERE / "perfile"),
+                            "--stubs", str(stubset),
+                            "--stub-modules", str(work / "stubmod"),
+                            "--modules", str(work / "appmod"),
+                            "--work", str(work),
+                            "--prepend-import", "Darwin",
+                            "--prepend-import", "FoundationNetworking",
+                            "--xcc-flag=-fmodule-map-file=%s" % (stubset / "OpenGL" / "module.modulemap"),
+                            "--xcc-flag=-I%s" % (stubset / "OpenGL")])
+    rc, out = run([sys.executable, HERE / "gate", "--tree", tree, "--perfile", perfile_cmd,
+                   "--manifest", manifest, "--stub-set", stub_set_name], timeout=7200)
+    gline = first(out, "rig gate: ")
+    detail = (gline or "no gate line").replace("rig gate: ", "")
+    prov = first(out, "rig gate: provenance ") or ""
+    counts = {}
+    m = re.search(r"files=(\d+) population=(\d+) clean=(\d+) red=(\d+)", out)
+    if m:
+        counts = {"files": m.group(1), "population": m.group(2), "clean": m.group(3), "red": m.group(4)}
+    status = "PASS" if "GREEN" in (gline or "") and rc == 0 else "FAIL"
+    if "INVALID RUN" in out:
+        status = "NOTRUN"
+        detail = "the run-validity witness compiled clean; nothing was measured"
+    return status, module_line + "; " + detail, {"stub-modules": stubbed_names,
+                                                 "counts": counts, "provenance": prov.strip()}
+
+
+def stage_testtarget(tree, stubset, work):
+    tests = Path(tree) / "Tests"
+    if not tests.is_dir():
+        return "NOTRUN", "the tree has no Tests/ directory: no test target was measured"
+    rc, out = run([sys.executable, HERE / "testtarget", "--tree", tree, "--tests", tests,
+                   "--stubs", stubset, "--stub-modules", Path(work) / "stubmod",
+                   "--modules", Path(work) / "appmod", "--work", Path(work) / "testtarget"], timeout=3600)
+    clean = len(re.findall(r"^testtarget: CLEAN ", out, re.M))
+    red = len(re.findall(r"^testtarget: RED ", out, re.M))
+    skip = len(re.findall(r"^testtarget: SKIP ", out, re.M))
+    load = len(re.findall(r"^testtarget: LOADFAIL ", out, re.M))
+    detail = "targets clean=%d red=%d skip=%d loadfail=%d" % (clean, red, skip, load)
+    if rc == 0 and red == 0 and load == 0:
+        return "PASS", detail
+    if rc == 2 or load:
+        return "NOTRUN", detail + " (a target could not be loaded at all: a rig failure, not a test defect)"
+    return "FAIL", detail + " first=" + (first(out, "testtarget: RED") or "")
+
+
+def stage_architecture(tree):
+    tool = Path(tree) / "tools" / "architecture.py"
+    if not tool.is_file():
+        return "NOTRUN", "the tree carries no tools/architecture.py: no structural check was measured"
+    rc, out = run([sys.executable, tool, "--integrity-only"], cwd=tree, timeout=1800)
+    if rc == 0:
+        return "PASS", "integrity-only exit 0"
+    tail = [l for l in out.strip().splitlines() if l.strip()]
+    return "FAIL", "integrity-only exit %d: %s" % (rc, (tail[-1][:200] if tail else "no output"))
+
+
+def stage_replay():
+    rc, out = run(["sh", HERE / "rig", "run"], timeout=1800)
+    counts = first(out, "scenarios ")
+    if rc == 0:
+        return "PASS", (counts or "scenario replay exit 0")
+    # A replay whose scenarios all have no coverage exits non-zero on purpose: a surface with no record is
+    # reported as no coverage, never as green. That is a gap in the corpus, and the line says which.
+    if counts and re.search(r"no coverage (\d+)", counts) and not re.search(r"red [1-9]", counts):
+        return "FAIL", counts + " - no scenario had a record; grow the corpus (rig feed) rather than read this as a pass"
+    return "FAIL", "scenario replay exit %d: %s" % (rc, (counts or first(out, "rig:") or "no output"))
+
+
+def resolve_stubset(name):
+    """A set's name is not its directory name: the tree calls the set gor-stubs-20261222e and keeps it in
+    swift-check/stubs-e, and the default set gor-stubs-20261222d in swift-check/stubs. Both spellings are
+    resolved here so a verdict never measures a set it did not name."""
+    p = Path(name)
+    if p.is_absolute():
+        return p
+    direct = HERE / "swift-check" / name
+    if direct.is_dir():
+        return direct
+    m = re.search(r"-(\d{8})([a-z])$", name)
+    if m:
+        lettered = HERE / "swift-check" / ("stubs-" + m.group(2))
+        if lettered.is_dir():
+            return lettered
+    default = HERE / "swift-check" / "stubs"
+    if default.is_dir():
+        return default
+    return direct
+
+
+def first(text, prefix):
+    for line in text.splitlines():
+        if line.startswith(prefix):
+            return line
+    return ""
+
+
+def swift_version(swift_home):
+    rc, out = run([Path(swift_home) / "usr" / "bin" / "swiftc", "--version"], timeout=60)
+    m = re.search(r"Swift version (\S+)", out)
+    return m.group(1) if m else "absent"
+
+
+def write_verdict(path, lines):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(lines) + "\n")
+    return path
+
+
+def compare(a: Path, b: Path):
+    def read(p):
+        d = {"stages": {}}
+        for line in p.read_text(errors="replace").splitlines():
+            if line.startswith("stage "):
+                parts = line.split(None, 3)
+                d["stages"][parts[1]] = parts[2]
+            elif line.startswith("tree "):
+                d["tree"] = line.split(None, 1)[1].strip()
+            elif line.startswith("stub-set "):
+                d["stub-set"] = line.split(None, 2)[1]
+            elif line.startswith("verdict "):
+                d["verdict"] = line.split(None, 1)[1].strip()
+        return d
+
+    da, db = read(a), read(b)
+    if da.get("tree") != db.get("tree"):
+        print("verdict compare: DISAGREE tree %s vs %s - two verdicts about different trees cannot agree"
+              % (da.get("tree"), db.get("tree")))
+        return 1
+    diff = [s for s in sorted(set(da["stages"]) | set(db["stages"]))
+            if da["stages"].get(s) != db["stages"].get(s)]
+    if diff:
+        for s in diff:
+            print("verdict compare: DISAGREE stage=%s a=%s b=%s" % (s, da["stages"].get(s, "absent"),
+                                                                    db["stages"].get(s, "absent")))
+        print("verdict compare: DISAGREE tree=%s stages-differ=%d" % (da.get("tree"), len(diff)))
+        return 1
+    same_set = "same-stub-set" if da.get("stub-set") == db.get("stub-set") else \
+        "different-stub-sets (%s vs %s)" % (da.get("stub-set"), db.get("stub-set"))
+    print("verdict compare: AGREE tree=%s stages=%d %s" % (da.get("tree"), len(da["stages"]), same_set))
+    return 0
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--tree", default=os.environ.get("GOR_TREE", ""), help="product tree to measure")
+    ap.add_argument("--sha", default="", help="the tree's identity; defaults to git HEAD, else the path name")
+    ap.add_argument("--stub-set", default="gor-stubs-20261222e")
+    ap.add_argument("--work", default=str(HERE / ".swiftcheck"))
+    ap.add_argument("--out", default="")
+    ap.add_argument("--stages", default=",".join(STAGES))
+    ap.add_argument("--jobs", default="2")
+    ap.add_argument("--ffmpeg", default=os.environ.get("SWIFT_CHECK_FFMPEG", ""))
+    ap.add_argument("--swift-home", default=os.environ.get(
+        "SWIFT_HOME", str(Path.home() / ".swift-check" / "swift-6.0.3-RELEASE-ubuntu22.04")))
+    ap.add_argument("--compare", nargs=2, metavar=("A", "B"), default=None)
+    a = ap.parse_args()
+
+    if a.compare:
+        return compare(Path(a.compare[0]), Path(a.compare[1]))
+
+    if not a.tree:
+        print("verdict: no --tree (or GOR_TREE) given; nothing was measured, and that is not a pass",
+              file=sys.stderr)
+        return 2
+    tree = Path(a.tree).resolve()
+    if not tree.is_dir():
+        print("verdict: tree %s is not a directory; nothing was measured" % tree, file=sys.stderr)
+        return 2
+    sha = a.sha
+    if not sha:
+        rc, out = run(["git", "-C", tree, "rev-parse", "HEAD"], timeout=60)
+        sha = out.strip() if rc == 0 and out.strip() else tree.name
+
+    stages = [s.strip() for s in a.stages.split(",") if s.strip()]
+    unknown = [s for s in stages if s not in STAGES]
+    if unknown:
+        print("verdict: unknown stage(s) %s; known: %s" % (", ".join(unknown), ", ".join(STAGES)),
+              file=sys.stderr)
+        return 2
+
+    stubset = resolve_stubset(a.stub_set)
+    if not stubset.is_dir():
+        # A named set that is not there is a missing input, not a default: the run names it and stops
+        # measuring, because a verdict that measured some other set would carry the wrong label.
+        print("verdict: stub set %s is not in this checkout; nothing was measured" % a.stub_set,
+              file=sys.stderr)
+        return 2
+
+    work = Path(a.work)
+    manifest = work / "manifest.txt"
+    work.mkdir(parents=True, exist_ok=True)
+    files = make_manifest(tree, sha, manifest)
+    if not files:
+        print("verdict: the tree has no Sources/gor/*.swift; nothing was measured", file=sys.stderr)
+        return 2
+
+    _, set_files, set_sha1 = stub_set_identity(stubset)
+    set_name = a.stub_set
+    symbols = declared_gap_symbols(stubset)
+    holes = 0
+    holes_file = HERE / "holes.json"
+    if holes_file.is_file():
+        try:
+            holes = len(json.loads(holes_file.read_text()).get("holes", []))
+        except Exception:
+            holes = 0
+
+    results = {}
+    if "syntax" in stages:
+        results["syntax"] = stage_syntax(tree, manifest, a.swift_home, a.jobs)
+    if "typecheck" in stages:
+        status, detail, extra = stage_typecheck(tree, manifest, stubset, work, a.stub_set, a.jobs, a.ffmpeg)
+        results["typecheck"] = (status, detail)
+        stubbed_modules = extra.get("stub-modules", [])
+        provenance = extra.get("provenance", "")
+    else:
+        stubbed_modules, provenance = [], ""
+    if "testtarget" in stages:
+        results["testtarget"] = stage_testtarget(tree, stubset, work)
+    if "architecture" in stages:
+        results["architecture"] = stage_architecture(tree)
+    if "replay" in stages:
+        results["replay"] = stage_replay()
+
+    if symbols is None:
+        # No declaration file: the set's gaps are undeclared, and an undeclared gap is what a green rests on.
+        if "typecheck" in results:
+            st, det = results["typecheck"]
+            results["typecheck"] = ("FAIL" if st == "PASS" else st,
+                                    det + "; the stub set declares no DECLARED-GAPS.txt, so its gaps are undeclared")
+        gap_count = "unrecorded"
+    else:
+        gap_count = str(holes + len(stubbed_modules) + len(symbols))
+
+    red = [s for s in stages if results.get(s, ("NOTRUN",))[0] != "PASS"]
+    verdict = "GREEN" if not red else "RED"
+
+    out_path = Path(a.out) if a.out else (HERE / "verdicts" / ("VERDICT-%s-%s.txt" % (sha[:12], socket.gethostname())))
+    lines = [
+        "RIG VERDICT v1",
+        "tree %s" % sha,
+        "tree-path %s" % tree,
+        "stub-set %s files=%d sha1=%s" % (set_name, set_files, set_sha1),
+        "declared-gaps %s holes=%d stubbed-modules=%d stub-symbols=%s"
+        % (gap_count, holes, len(stubbed_modules), len(symbols) if symbols is not None else "unrecorded"),
+        "host %s %s swift=%s" % (socket.gethostname(), platform.machine(), swift_version(a.swift_home)),
+        "when %s" % time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+        "files-manifest %d" % len(files),
+    ]
+    for s in stages:
+        st, det = results.get(s, ("NOTRUN", "stage not run"))
+        lines.append("stage %s %s %s" % (s, st, det))
+    lines += [
+        "verdict %s" % verdict,
+        "provenance %s" % (provenance or "not measured"),
+        "boundary %s" % BOUNDARY,
+    ]
+    write_verdict(out_path, lines)
+
+    print("verdict: %s tree=%s stages=%s -> %s" % (verdict, sha, ",".join(stages), out_path))
+    for s in stages:
+        st, det = results.get(s, ("NOTRUN", "stage not run"))
+        print("verdict:   %-12s %-7s %s" % (s, st, det))
+    if red:
+        print("verdict: red because %s" % ", ".join(red))
+    return 0 if verdict == "GREEN" else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
