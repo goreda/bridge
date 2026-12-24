@@ -78,18 +78,35 @@ def main(argv):
     print(receipt.read_text().strip())
     if "--update-manifest" in argv[1:]:
         manifest = packet / "MANIFEST.tsv"
+        if not manifest.is_file():
+            print("no MANIFEST.tsv in %s, so the receipt it wrote is not declared" % packet.as_posix())
+            return 1
         data = receipt.read_bytes()
-        rows = manifest.read_text().split("\n")
+        digest = hashlib.sha256(data).hexdigest()
         new = []
-        for row in rows:
+        declared = False
+        for row in manifest.read_text().split("\n"):
             cells = row.split("\t")
             if cells and cells[0] == RECEIPT:
-                cells[1] = str(len(data))
-                cells[2] = hashlib.sha256(data).hexdigest()
+                cells[1], cells[2] = str(len(data)), digest
                 row = "\t".join(cells)
+                declared = True
             new.append(row)
+        if not declared:
+            # Writing the receipt and declaring it are one action: a file this tool creates is a file this tool
+            # lists. Until 2026-12-25 this only updated a row that was already there, so a packet without one got a
+            # receipt that the next gate read as UNLISTED (packet 0039), and no edit to the packet could fix it -
+            # the defect was the tool's, not the packet's.
+            row = "\t".join([RECEIPT, str(len(data)), digest, "evidence"])
+            if new and new[-1] == "":
+                new.insert(len(new) - 1, row)
+            else:
+                new.append(row)
         manifest.write_text("\n".join(new))
-        print("manifest row for %s: %d bytes, sha256 %s" % (RECEIPT, len(data), hashlib.sha256(data).hexdigest()))
+        # The packet is named because this line was read as one file written twice when it was two packets whose
+        # receipts are different sizes (0039: 418 bytes, 1830: 372 bytes, 2026-12-25 02:09).
+        print("manifest row for %s/%s: %s, %d bytes, sha256 %s"
+              % (packet.as_posix(), RECEIPT, "updated" if declared else "added", len(data), digest))
     return 1 if findings else 0
 
 

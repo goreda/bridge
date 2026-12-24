@@ -88,6 +88,9 @@ if [ -n "$PKT_DIRS" ]; then
     python3 tools/scan-packet-secrets.py "$d" --update-manifest || fail=1
   done
   python3 tools/check-packet-manifest.py $PKT_DIRS || fail=1
+  # The receipt a tool writes is a receipt the tool declares: a packet with no receipt row used to get the file and
+  # no row, so the gate above read its own chain's output as UNLISTED (packet 0039, 2026-12-25 02:24).
+  python3 tools/test-scan-packet-secrets.py >/dev/null || fail=1
 else
   echo "PACKET_MANIFEST_NO_CUT_PENDING no pending packet, so no bytes to read"
 fi
