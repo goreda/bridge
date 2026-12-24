@@ -16,13 +16,16 @@ name: bridge privacy gate
 # because enforce_admins is off and that token is an admin. So the gate binds gdb and any future collaborator, and
 # it binds us only when we choose not to bypass. Anyone who later tightens enforce_admins to on will break the
 # delivery path silently, and the symptom will look like a permissions bug.
+# RETIRED TRIGGERS (owner rule 2026-12-25 00:57): no push and no pull_request trigger, and no schedule.
+# The gate this workflow was is now run before the push instead of after it, by one command:
+#
+#     tools/bridge-prepush.sh
+#
+# tools/bridge-push.sh refuses to push unless prepush exited zero, so the check sits in front of the door
+# rather than behind it - which is what this workflow could never do, since it runs after the push landed.
+# Kept as workflow_dispatch only; nothing is deleted.
 on:
-  push:
-  pull_request:
-    branches: [main]
   workflow_dispatch:
-  schedule:
-    - cron: '17 * * * *'
 
 permissions:
   contents: read

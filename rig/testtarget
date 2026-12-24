@@ -7,8 +7,12 @@ per-file gate compiles a primary file as a library, which is why pointing it at 
 defect, and it leaves the second half of a delivery invisible: test files that no longer match the
 code make CI red while the app builds fine.
 
-This compiles each test target as one module with -parse-as-library, its own module name, XCTest and
-the modules the tree already built, and prints one line per target:
+This compiles each test target as one module, its own module name, XCTest and the modules the tree
+already built, and prints one line per target. A library target is compiled with -parse-as-library; a
+target that carries a `main.swift` is an executable and is compiled without it, because -parse-as-library
+turns its top-level code into "statements are not allowed at the top level" - a rig failure read as a test
+defect (measured 2026-12-25: 41 of 46 targets on one tree red for exactly that, and every one of them had
+a main.swift):
 
   testtarget: CLEAN target=<name> files=<n>
   testtarget: RED   target=<name> files=<n> errors=<n> first=<file>:<line>:<col>: <text>
@@ -45,16 +49,36 @@ BOUNDARY = ("a typecheck against stub surfaces on Linux, not a Mac build and not
 DIAG = re.compile(r"^(.*?):(\d+):(\d+): error: (.*)$")
 
 
-def targets(tests: Path, only: str = ""):
-    out = []
+def declared(tree: Path):
+    """The test targets the package actually declares, from its own manifest.
+
+    A directory listing is not a target list. Measured 2026-12-25: one tree declared exactly one testTarget
+    and carried 46 directories under Tests/, so the lane invented 45 targets the package does not have and
+    read 41 of them red for top-level code that belongs to standalone scripts (and, in one case, to
+    JavaScript). A lane that measures a population it invented reports its own model as a test defect.
+    """
+    names = set()
+    pkg = tree / "Package.swift"
+    if pkg.is_file():
+        text = pkg.read_text(errors="replace")
+        for m in re.finditer(r"\.testTarget\s*\(\s*name:\s*\"([^\"]+)\"", text):
+            names.add(m.group(1))
+    return names
+
+
+def targets(tests: Path, only: str = "", names=None):
+    out, other = [], []
     for d in sorted(p for p in tests.iterdir() if p.is_dir()):
         files = sorted(str(f) for f in d.rglob("*.swift"))
         if not files:
             continue
         if only and only not in d.name:
             continue
+        if names is not None and d.name not in names:
+            other.append((d.name, len(files)))
+            continue
         out.append((d.name, files))
-    return out
+    return out, other
 
 
 def main():
@@ -102,15 +126,29 @@ def main():
         if (d / "include").is_dir():
             cflags += ["-Xcc", "-I%s" % (d / "include")]
 
+    names = declared(tree)
+    wanted, other = targets(Path(a.tests), a.only, names)
     red = loadfail = 0
-    for name, files in targets(Path(a.tests), a.only):
-        cmd = [swiftc, "-typecheck", "-parse-as-library", "-module-name", name.replace("-", "_"),
+    for name, files in wanted:
+        # An executable target has top-level code; -parse-as-library is only right for a library module.
+        library = not any(os.path.basename(f) == "main.swift" for f in files)
+        cmd = [swiftc, "-typecheck"] + (["-parse-as-library"] if library else []) + \
+              ["-module-name", name.replace("-", "_"),
                "-swift-version", "5", "-suppress-warnings", "-module-cache-path", str(cache)] + \
               inc + cflags + files
         env = dict(os.environ)
         env["SWIFT_DETERMINISTIC_HASHING"] = "1"
         p = subprocess.run(cmd, capture_output=True, text=True, env=env)
         errs = [l for l in p.stdout.splitlines() + p.stderr.splitlines() if ": error: " in l]
+        # A target whose only complaint is top-level code is an executable, whatever its files are called.
+        # Retry it the way the compiler asked for rather than reporting the flag as a test defect (measured
+        # 2026-12-25: 41 of 46 targets on one tree, and only some of them carried a main.swift).
+        top = re.compile(r"(statements|expressions|declarations) are not allowed at the top level")
+        if errs and all(top.search(e) for e in errs) and library:
+            rc2 = subprocess.run([c for c in cmd if c != "-parse-as-library"], capture_output=True,
+                                 text=True, env=env)
+            p = rc2
+            errs = [l for l in p.stdout.splitlines() + p.stderr.splitlines() if ": error: " in l]
         if not errs and p.returncode == 0:
             print("testtarget: CLEAN target=%s files=%d" % (name, len(files)))
             continue
@@ -122,6 +160,9 @@ def main():
         print("testtarget: RED target=%s files=%d errors=%d first=%s"
               % (name, len(files), len(errs), errs[0].split(": error: ", 1)[0].replace(a.tree + "/", "")
                  + ": " + errs[0].split(": error: ", 1)[-1][:120]))
+    for name, n in other:
+        print("testtarget: NOT-A-TARGET dir=%s swift-files=%d (the package declares no test target here; "
+              "measured not at all, and that is a gap, not a pass)" % (name, n))
     print("testtarget: boundary: %s" % BOUNDARY)
     return 0 if (red == 0 and loadfail == 0) else (1 if red else 2)
 

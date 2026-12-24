@@ -2,6 +2,36 @@
 
 Every gor diag package from the owner's Mac is turned into typed records (surface, input, observed value and unit, session, build, source line) kept in `corpus/records.jsonl`; `./rig feed <package>` grows the corpus one package at a time, `./rig run` replays scenario files (a surface plus the range we expect) against it and prints one line per scenario and the coverage table, and one rule holds everywhere: **the simulator speaks from recorded observations; it is not Apple's behaviour** — a surface with no record is reported as no coverage, never as green, and no value is ever guessed.
 
+## One command, one verdict (2026-12-25)
+
+Every gate that used to need a runner is one command now, and it is the same command on every instinct's own
+machine:
+
+    rig/verdict --tree DIR --sha SHA [--stub-set NAME] [--work DIR] [--out FILE] [--stages ...]
+    rig/verdict --compare VERDICT-A VERDICT-B
+
+Five stages, each named in the verdict file: `syntax` (`syntaxgate --check-manifest`, then the parse),
+`typecheck` (the module pass, then `rig/gate`: prove-red, the witness, the baseline, per-file typecheck),
+`testtarget`, `architecture` (the tree's own `tools/architecture.py --integrity-only`) and `replay` (`rig run`).
+The file carries the tree, the stub set with its sha1, the declared-gap count, one line per stage, the
+provenance line and the boundary. It is committed where `SYNTAX-GATE.txt` is committed, beside the tree it
+measured.
+
+Two instincts run it on the same sha and `--compare` says whether they agree. Agreement is the green; a stage
+that differs is the finding and is named (`verdict compare: DISAGREE stage=typecheck a=PASS b=FAIL`). One
+machine's verdict is an opinion; two agreeing verdicts are a result.
+
+Three things the command will not do. A stage whose input is missing is `NOTRUN` with the input named, and
+`NOTRUN` is never a pass - the verdict is red. A run that cannot be shown to go red is `INVALID`, and it is red
+for the same reason. And a stub set with no `DECLARED-GAPS.txt` makes the typecheck stage red even when every
+file typechecks, because a green resting on undeclared gaps accepts the next gap.
+
+Measured 2026-12-25 01:47 on the 2ddfc14e tree (the last full snapshot in `snapshots/LATEST`): syntax PASS
+97 files; testtarget RED - the package declares one test target and the tree carries 46 directories under
+`Tests/`, so the lane had been measuring 45 populations the package does not have; architecture FAIL - the
+tree's own pinned-bytes assertion, which a snapshot archive cannot satisfy; replay FAIL - 19 scenarios, no
+corpus record, and no coverage is not a pass.
+
 ## Overlay rectangle trace
 
 Run `python3 rig/scenarios/overlay-trace.py TRACE.tsv` from the repository root.

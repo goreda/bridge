@@ -1,5 +1,15 @@
 name: rig swift-check
 
+# RETIRED TRIGGERS (owner rule 2026-12-25 00:57): this workflow no longer starts on a push and no longer
+# runs on a schedule. The gate it used to be is now one command, run by the instincts on their own machines:
+#
+#     rig/verdict <tree> <sha>
+#
+# It writes one verdict file (tree, stub set, declared-gap count, pass/fail per stage, provenance) and two
+# instincts agreeing on the same sha is the green. Nothing is dispatched to a self-hosted macOS runner, and
+# nothing in this file starts a job on the owner's Mac. What remains here is the manual lane for a tree that
+# is reachable from a hosted runner, kept as workflow_dispatch only.
+#
 # Evidence produced on our side. Every job here runs on a hosted ubuntu-22.04 runner: no self-hosted runner,
 # no Mac, and nothing this file can start on the owner's machine. (Owner, 2026-12-24 04:12, through main:
 # "kanıt kendi tarafımızda üretilecek, sahibin Mac'inde hiçbir koşu yok".)
@@ -43,13 +53,10 @@ on:
         required: false
         type: boolean
         default: false
-  push:
-    # A push that carries a manifest is a request to measure that manifest, file by file. The manifest's first
-    # line names its tree: "# tree: <40-hex or prefix>".
-    paths:
-      - 'rig/manifests/**'
-  schedule:
-    - cron: '0 4 * * 1'
+  # push: retired 2026-12-25 (owner rule 00:57). A manifest pushed to this repository is no longer a request
+  # to measure it; `rig/verdict <tree> <sha>` is. The trigger is named here rather than deleted so the reason
+  # survives the change.
+  # schedule: retired 2026-12-25 (owner rule 00:57). The weekly assembly evidence is requested by hand.
 
 permissions:
   contents: read
@@ -178,8 +185,8 @@ jobs:
             --manifest "$RUNNER_TEMP/manifest.txt" --mode typecheck --gaps --jobs 4 "${flags[@]}"
           echo "TYPECHECK_RC=$?"
 
-      - name: Assembly evidence (weekly, or on request)
-        if: steps.fetch.outputs.fetched == 'true' && (github.event_name == 'schedule' || inputs.asm == true || inputs.asm == 'true')
+      - name: Assembly evidence (on request; the weekly schedule is retired)
+        if: steps.fetch.outputs.fetched == 'true' && (inputs.asm == true || inputs.asm == 'true')
         shell: bash
         continue-on-error: true
         run: |
