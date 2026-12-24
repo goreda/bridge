@@ -121,7 +121,7 @@ A gate run is worth what its preconditions are worth, so here is the whole recip
    license - and it is not fetched here either: the machine this was written on has no route to the network, and a
    checksum nobody verified is the artifact this rig refuses elsewhere. Stage it from a tree you already have:
    `rig/swift-check/ffmpeg-include.sh <ffmpeg-7.1-source-or-dev-dir> <out-dir>`. The script reads `libavutil/version.h`
-   and refuses anything whose major is not 60, so a wrong tree fails loudly instead of being measured; it writes
+   and refuses anything whose major is not 59, so a wrong tree fails loudly instead of being measured; it writes
    `<out-dir>/MANIFEST.txt` with the file count, the byte size, the tree sha256 and the licence note, and prints the
    directory to pass to `--ffmpeg`. Measured: staged from a 7.1 source checkout, the module pass then runs with no
    `file not found` lines. A run without it fails at the module pass, which is the honest failure.

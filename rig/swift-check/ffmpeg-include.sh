@@ -7,12 +7,17 @@
 # and they are not this repository's to license. Why it is not fetched here with a hash check: the machine this script
 # was written on has no route to the network, so a pin written here would be a number nobody verified - the exact
 # artifact this rig refuses elsewhere. So the script takes the tree the caller has, verifies its identity by version
-# (libavutil major 60 = ffmpeg 7.1) instead of trusting a directory name, stages it with a manifest, and says what the
+# (libavutil major 59 = ffmpeg 7.1) instead of trusting a directory name, stages it with a manifest, and says what the
 # headers are and under what licence.
-set -uo pipefail
+# No pipefail: this script is run as `sh rig/swift-check/ffmpeg-include.sh` in the documented recipe, and
+# dash has no -o pipefail, so the whole file died at this line before any check ran - a version check that
+# could not fail because it never started (measured 2026-12-25).
+set -u
 SRC=${1:?usage: ffmpeg-include.sh <ffmpeg-source-or-dev-dir> <out-dir>}
 OUT=${2:?usage: ffmpeg-include.sh <ffmpeg-source-or-dev-dir> <out-dir>}
-WANT_MAJOR=60
+# ffmpeg 7.1 carries libavutil major 59. The pin said 60, which is ffmpeg 8.x: the check would have refused
+# the very tree the product vendors (Packages/gorav-provider/ffmpeg-7.1.tar.xz) had it ever run.
+WANT_MAJOR=59
 fail=0
 
 find_dir() {
@@ -24,8 +29,11 @@ find_dir() {
 INC=$(find_dir) || { echo "ffmpeg-include: no libavcodec under $SRC (looked in $SRC/include and $SRC)" >&2; exit 2; }
 
 VH="$INC/libavutil/version.h"
+VM="$INC/libavutil/version_major.h"
 [ -f "$VH" ] || { echo "ffmpeg-include: no libavutil/version.h under $INC - this is not an ffmpeg include tree" >&2; exit 2; }
-MAJOR=$(sed -n 's/^#define LIBAVUTIL_VERSION_MAJOR[[:space:]]*\([0-9]\+\).*/\1/p' "$VH" | head -1)
+# Newer ffmpeg keeps the major in version_major.h and includes it from version.h; read both, take the first
+# answer, and never fall back to a default - an unreadable version is a refusal, not a pass.
+MAJOR=$(sed -n 's/^#define LIBAVUTIL_VERSION_MAJOR[[:space:]]*\([0-9]\+\).*/\1/p' "$VH" "$VM" 2>/dev/null | head -1)
 if [ "$MAJOR" != "$WANT_MAJOR" ]; then
   echo "ffmpeg-include: libavutil major is ${MAJOR:-unknown}, this rig is pinned to $WANT_MAJOR (ffmpeg 7.1)" >&2
   echo "ffmpeg-include: a different major changes the headers the C shim compiles against, so it is refused rather than measured" >&2
