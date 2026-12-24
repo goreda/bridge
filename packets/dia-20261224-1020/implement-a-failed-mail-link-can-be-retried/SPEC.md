@@ -48,11 +48,11 @@ c60ae9be40316a170b376306a83ede0eef24cf11
 
 ## Acceptance, written one by one
 
-1. Simulate a failure on the consume (network error or a 503 from POST /auth/consume) on a page loaded from a valid link,
-   then trigger a second attempt from the page. The run passes only if a second POST /auth/consume with the same key appears
+1. Simulate a failure on the consume (a network error, or a 503 from the consume endpoint) on a page loaded from a valid link,
+   then trigger a second attempt from the page. The run passes only if a second consume request with the same key appears
    in the request log and its outcome is one of: success, the session adopted (token installed, recovery rescoped, profile
    joined) and the failure word cleared; or a different reason than the first, e.g. the registry refuses the now-consumed
-   link and the panel says the link word (account.js:134/159), which is a true statement about a link the first call
+   link and the panel says the link word, which is a true statement about a link the first call
    consumed.
 2. It fails if the second attempt never leaves the page, if the page still shows the same network-failure word without a
    request, if it needs a reload or a second mail click, or if the panel goes blank.
@@ -64,7 +64,7 @@ c60ae9be40316a170b376306a83ede0eef24cf11
 - A failed consume still shows the user the same failure word for the same cause: a network failure reads "down"
   (WORDS.down), not a blank panel and not a new word.
 - The retry is the person's, one press one request: no timer, no loop. The registry consumes a link once
-  (magic-link-registry.mjs:366 refuses a consumed link), so a silent automatic retry would either double-consume the link or
+  (the registry refuses a link that has already been consumed), so a silent automatic retry would either double-consume the link or
   hide the first failure.
 - A failed consume never claims the profile is joined, and never clears or overwrites what is already on the device.
 
