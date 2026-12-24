@@ -53,7 +53,11 @@ FILES = [
     'INBOX-IN2TINCT.md',
 ]
 
-HEX = re.compile(r'(?<![0-9a-f])[0-9a-f]{7,40}(?![0-9a-f])')
+# 2026-12-24: the lookarounds were hex-only, so `embeddedfonts` matched as the hex token `beddedf` and every dated packet
+# name matched as `20261210`. A hex token is now bounded by non-alphanumerics, and a bare date is not a revision: the
+# date shape is excluded after the match, because a queue row legitimately names the day a card was cut.
+HEX = re.compile(r'(?<![0-9A-Za-z])[0-9a-f]{7,40}(?![0-9A-Za-z])')
+DATE = re.compile(r'^(?:19|20)\d{6}$')
 # 2026-12-24: the extension list was the product's language, not the product's files. A product .js, .ts, .py, .rs, .c,
 # .h, .metal, .json or .sh path is the same coordinate as a .swift one and was invisible to this gate. Widened after a
 # desk scan found the class; the false positives were read first - a bridge file name (run.sh, check.py) is exempt
@@ -69,6 +73,9 @@ SYMBOL_LINE = re.compile(r'\b[A-Z][A-Za-z0-9_]+\s+:\d+(?:-\d+)?')
 # A bare product symbol in public prose: camelCase, no path and no line. A lower-case case name has no shape of its
 # own and is caught by the desk's private name list instead (see the docstring).
 CODE_CASE = re.compile(r'\b[a-z][a-z0-9]*[A-Z][A-Za-z0-9]*\b')
+# Platform names are not product symbols: `macOS` was counted 1000+ times and is the operating system the whole
+# queue is written about. The allowlist is deliberately short and names only spellings that cannot be a case name.
+PLATFORMS = {'macOS', 'iOS', 'iPadOS', 'watchOS', 'tvOS', 'macCatalyst', 'GitHub'}
 # A dotted code value: `.unsupported`, `.ok`, in backticks or bare. The lookbehind keeps `x.swift`, `files/check.py`
 # and `packets/a` out; a backtick before the dot does not, because a backticked code value is the shape that leaked.
 DOT_VALUE = re.compile(r'(?<![\w./-])\.[a-z][A-Za-z0-9]{1,}')
@@ -118,14 +125,14 @@ def is_bridge_object(token):
 
 def hits(line):
     m = masked(line)
-    shas = [s for s in HEX.findall(m) if not is_bridge_object(s)]
+    shas = [s for s in HEX.findall(m) if not DATE.match(s) and not is_bridge_object(s)]
     return {
         'product_sha': shas,
         'product_file': [f for f in PRODUCT_FILE.findall(m) if f not in BRIDGE_FILES],
         'file_line': FILE_LINE.findall(m),
         'symbol_line': SYMBOL_LINE.findall(m),
         'sources_path': SOURCES_PATH.findall(m),
-        'code_case': CODE_CASE.findall(m),
+        'code_case': [c for c in CODE_CASE.findall(m) if c not in PLATFORMS],
     }
 
 
