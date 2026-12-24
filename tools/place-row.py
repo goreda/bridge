@@ -22,6 +22,14 @@ Usage:
     tools/place-row.py --action repoint --path <path> --source <repo@sha> --again   # a second re-point
 
 --now <stamp> fixes the clock, for the test. Exit 1 on a refusal, and the refusal names its reason.
+
+A value that would break the table is refused, not written. A field carrying a tab becomes two cells and a
+field carrying a line break becomes two lines, and either one makes the file say something no reader asked
+for. On 2026-12-23 the source of a row was built from `git rev-parse HEAD -- <path>`, which prints the commit,
+then `--`, then the path; the newlines went into the row, the ledger gained two lines, and the next re-point
+of that path read two rows for a path that had one (STAMP_TWO_ROWS) and then accepted the identical command
+a minute later once the file had been restored. The count was right about the file and the tool was wrong
+about its own input, so the input is checked before it can reach the file.
 """
 import argparse
 import os
@@ -39,6 +47,22 @@ def stamp(explicit):
     return datetime.now().astimezone().replace(microsecond=0).isoformat()
 
 
+FIELD_BREAKERS = {"\t": "a tab", "\n": "a newline", "\r": "a carriage return"}
+
+
+def clean(name, value):
+    """Refuse a value that would split into more than one cell or more than one line.
+
+    Not repaired and not stripped: a caller who passes a value with a line break in it has built it wrong,
+    and quietly removing the break would write a different value from the one asked for.
+    """
+    for ch, what in FIELD_BREAKERS.items():
+        if ch in value:
+            print("STAMP_BAD_VALUE %s carries %s; a field cannot hold a tab or a line break" % (name, what))
+            raise SystemExit(1)
+    return value
+
+
 def read_ledger(path):
     lines = open(path, encoding="utf-8").read().splitlines()
     if not lines:
@@ -49,10 +73,19 @@ def read_ledger(path):
     if missing:
         print("STAMP_FAIL %s has no %s column" % (path, ", ".join(missing)))
         raise SystemExit(1)
-    rows = [ln.split("\t") for ln in lines[1:] if ln.strip()]
-    for r in rows:
+    rows = []
+    for n, ln in enumerate(lines[1:], start=2):
+        if not ln.strip():
+            continue
+        r = ln.split("\t")
+        if len(r) > len(head):
+            print("STAMP_BAD_LEDGER %s line %d has %d fields; the header has %d - a row with more cells "
+                  "than the header is a field that broke, and this tool will not write around it"
+                  % (path, n, len(r), len(head)))
+            raise SystemExit(1)
         while len(r) < len(head):
             r.append("")
+        rows.append(r)
     return head, rows
 
 
@@ -72,6 +105,10 @@ def main(argv):
     ap.add_argument("--again", action="store_true", help="a second re-point of a row that already has one")
     ap.add_argument("--ledger", default=LEDGER)
     a = ap.parse_args(argv)
+    clean("--path", a.path)
+    clean("--source", a.source)
+    clean("--card", a.card)
+    clean("--now", a.now)
 
     head, rows = read_ledger(a.ledger)
     i = {c: head.index(c) for c in COLS}
