@@ -64,9 +64,10 @@ Revision 21, 2026-12-23 20:07: no section added. Rule 23 gained the private-card
 Revision 22, 2026-12-24 11:15: no section added. Rule 12 gained the box, because the command alone was not enough. Main
 restated the command half the same hour ("any suite result either of you reports carries the exact command it came from"),
 and that half was already rule 12 plus rule 130's canonical gate; what the day added is that the command does not travel
-either. Incident: the marker card for the middots tree, base `7400a73a5e`. The architect measured 413 tests / 395 pass /
-18 red before and after the patch; the desk measured 508 / 491 / 17 before and 509 / 492 / 17 after, with
-`node --test service/test/*.test.mjs` on node v22.24.0, both counts taken on one box against two trees. The failing sets
+either. Incident: the marker card cut against the middots tree, at the revision its private assignment names. The architect
+measured 413 tests / 395 pass / 18 red before and after the patch; the desk measured 508 / 491 / 17 before and 509 / 492 /
+17 after, with the product's whole service suite run with `node --test` on node v22.24.0, both counts taken on one box
+against two trees. The failing sets
 were identical line for line - thirteen environment files plus the prune entries - and the only disagreement was that one
 prune entry fails on the architect's box and passes on the desk's, which is why the totals differ by 95 tests and one red.
 The patch was held for one round trip while two seats quoted two counts at each other, and the delta they both already had
