@@ -1,14 +1,1 @@
-# Rule 177: the fields this card's claim names, and the literal strings files/check.py reads for each.
-EVIDENCE
-n
-CLAIM
-public-surface
-unchanged
-additions
-unresolvednamed
-site
-ExportColour.swift:73
-CHECK
-name
-result
-PASS
+withheld: this packet's content travels in the private assignment; the public copy carried no material and is not a packet.

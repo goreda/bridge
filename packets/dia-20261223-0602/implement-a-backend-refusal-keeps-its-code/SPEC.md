@@ -1,21 +1,21 @@
 # implement-a-backend-refusal-keeps-its-code
 
-Kind: change. This card is the claim and its line, not the file: the base file travels to the lab over its own private
-channel (rule 196). Return: one patch to `Sources/GorAVPlaybackCore/LabSwrConverter.swift` and one LEDGER row.
+Kind: change. This card is the claim and its line, not the file: the base, the file the change sits in and the lines it
+touches travel to the lab over its own private channel (rule 196). Return: one patch to that file and one LEDGER row.
 
-Base: gorav 2ddfc14e
+Base: gorav unreproducible (no slice: the base, the file and the lines travel over the private channel)
 
-Integrator: the in2 seat. Target tree: goreda/gorav main. This is the re-cut of the 22 Dec card of the same name: the
-file moved from `Sources/GorAVCore/` to `Sources/GorAVPlaybackCore/`, and the defect moved with it.
+Integrator: the in2 seat. Target tree: goreda/gorav main. This is the re-cut of the 22 Dec card of the same name; the file
+moved between two source directories since that cut, and the defect moved with it. Which file and which lines is in the
+private assignment.
 
-**What is being changed.** `LabSwrConverter.create(in:out:backend:)` at `Sources/GorAVPlaybackCore/LabSwrConverter.swift:94`
-answers with a `LabSwrCode`, and the catch at `:101` turns every error thrown by the backend's `make` into `.unsupported`.
-The code enum at `:17`-`:19` carries nine distinct codes - arg, nomem, nospc, unsupported, stale, version, swr, flushed,
-range - so a backend that refuses with a specific code is reported as one generic code and the caller cannot act on the
-difference.
+**What is being changed.** The converter's create entry answers with a code value, and one catch inside it turns every
+error thrown by the backend into `.unsupported`. The code type carries nine distinct codes - arg, nomem, nospc, unsupported,
+stale, version, swr, flushed, range - so a backend that refuses with a specific code is reported as one generic code and the
+caller cannot act on the difference.
 
-On this base - gorav 2ddfc14e - `:101` is the only place where a thrown error is swallowed into a code; the guards at
-`:96`-`:99` return their own codes directly and are not part of this change.
+On this base that catch is the only place where a thrown error is swallowed into a code; the guards beside it return their
+own codes directly and are not part of this change.
 
 ## The question this card answers
 
@@ -31,13 +31,13 @@ when the backend's `make` throws, does the returned code keep the code the backe
 
 ## What the capture carries
 
-A capture is `EVIDENCE n=5`, one `CLAIM public-surface=unchanged additions=codepreserved site=LabSwrConverter.swift:101`
+A capture is `EVIDENCE n=5`, one `CLAIM public-surface=unchanged additions=codepreserved site=the-site-the-private-assignment-names`
 line, and one `CHECK name=<name> result=PASS` line per check.
 
 ## What this card does not test, and says so
 
 `reset`, `convert`, the flush path and the Swift/FFmpeg backend that throws are not exercised: this card is about the
-one catch at `:101` and the code it returns.
+one catch the private assignment names and the code it returns.
 
 ## Secret scan
 
@@ -47,8 +47,8 @@ string or user datum is present. No product source is carried here (rule 196). T
 
 ## The patch this card wants delivered
 
-A patch to `Sources/GorAVPlaybackCore/LabSwrConverter.swift` in the lab's own clone: the catch at `:101` keeps the code
-the backend named, and an error that names none still returns a refusal. Nothing else in the file changes.
+A patch to the file the private assignment names, in the lab's own clone: the catch keeps the code the backend named, and an
+error that names none still returns a refusal. Nothing else in the file changes.
 
 ## Out of scope
 

@@ -13,7 +13,8 @@ def measure(path):
     checks = [l for l in lines if l.startswith("CHECK ")]
     body = claim[0] if len(claim) == 1 else ""
     out = {}
-    out[NAMES[0]] = ('site=LabSwrConverter.swift:101' in body and 'additions=codepreserved' in body, "claim names the site and the addition")
+    fields = dict(tok.split("=", 1) for tok in body.split()[1:] if "=" in tok)
+    out[NAMES[0]] = (fields.get("site") == "the-site-the-private-assignment-names" and fields.get("additions") == "codepreserved", "claim names the site and the addition")
     out[NAMES[1]] = ("public-surface=unchanged" in body, "claim says the surface beside it is unchanged")
     declared = None
     if len(ev) == 1:

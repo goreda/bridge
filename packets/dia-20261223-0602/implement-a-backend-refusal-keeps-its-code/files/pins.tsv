@@ -1,2 +1,2 @@
 source	shipped_file	lines	bytes	sha256	what
-gorav 2ddfc14e	-	-	-	-	the base this card is read against: Sources/GorAVPlaybackCore/LabSwrConverter.swift at gorav 2ddfc14e, the code enum at :17-19 and the catch at :101; the bytes travel over the private channel (rule 196)
+-	-	-	-	-	the base, the file and the lines travel over the private channel (rule 196); nothing about the private tree is pinned here

@@ -5,7 +5,7 @@ import sys
 arm, src = sys.argv[1], sys.argv[2]
 lines = open(src, encoding="utf-8").read().splitlines()
 if arm == "arm1":
-    lines = [l.replace("site=LabSwrConverter.swift:101", "site=LabSwrConverter.swift:94") for l in lines]
+    lines = [l.replace("site=the-site-the-private-assignment-names", "site=the-site-the-private-assignment-names-altered") for l in lines]
 elif arm == "arm2":
     lines = [l.replace("public-surface=unchanged", "public-surface=changed") for l in lines]
 elif arm == "arm3":

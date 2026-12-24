@@ -1,1 +1,1 @@
-python3 3.9 or later, standard library only for the desk run; the lab runs its own test target.
+withheld: this packet's content travels in the private assignment; the public copy carried no material and is not a packet.

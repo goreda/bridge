@@ -1,5 +1,5 @@
 EVIDENCE n=5
-CLAIM public-surface=unchanged additions=codepreserved site=LabSwrConverter.swift:101
+CLAIM public-surface=unchanged additions=codepreserved site=the-site-the-private-assignment-names
 CHECK name=the-thrown-code-is-kept result=PASS
 CHECK name=the-accepted-path-is-unchanged result=PASS
 CHECK name=capture-count-is-the-cards-count result=PASS
