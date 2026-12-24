@@ -1,0 +1,22 @@
+# Packets whose public SPEC already carried location or current-implementation language when the lint went in
+# (2026-12-24). Reported on every run, not failed: the list may only shrink. A card not on it fails.
+packets/dia-20261222-1600/implement-a-backend-refusal-keeps-its-code
+packets/dia-20261222-1800/implement-a-fontsize-refusal-names-its-cause
+packets/dia-20261222-1805/implement-a-missing-transfer-is-not-an-out-of-route-value
+packets/dia-20261222-1830/implement-a-gate-with-no-capture-is-not-clean
+packets/dia-20261223-0320/implement-expire-trims-the-cadence-samples
+packets/dia-20261223-0345/implement-fetch-calls-carry-their-deadline
+packets/dia-20261223-0419/implement-expire-is-idempotent
+packets/dia-20261223-0425/implement-join-path-carries-its-status
+packets/dia-20261223-0512/implement-admin-probe-read-has-its-own-deadline
+packets/dia-20261223-0557/implement-lease-acquire-refusal-names-its-reason
+packets/dia-20261223-0602/implement-scale-refusal-names-which-bound
+packets/dia-20261223-0607/implement-a-check-that-cannot-check-does-not-exit-clean
+packets/dia-20261223-0642/implement-lease-acquire-refusal-names-its-reason
+packets/dia-20261223-0643/implement-scale-refusal-names-which-bound
+packets/dia-20261223-0729/implement-a-leak-is-named-not-counted
+packets/dia-20261223-0735/implement-a-feed-refusal-names-which-refusal
+packets/dia-20261223-0853/implement-a-tests-job-prints-its-own-totals
+packets/dia-20261223-1500/report-whether-the-wireframe-expected-value-or-the-measurement-is-wrong
+packets/dia-20261223-1637/report-whether-the-wireframe-expected-value-or-the-measurement-is-wrong
+packets/dia-20261224-0315/implement-a-missing-transfer-is-not-an-out-of-route-value

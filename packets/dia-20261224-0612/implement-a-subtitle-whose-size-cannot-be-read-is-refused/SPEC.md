@@ -8,10 +8,9 @@ Base: gorav unreproducible (no slice: the base, the file and the lines travel ov
 Integrator: the 1ns seat. Target tree: goreda/gorav main. Cut by the desk at 2026-12-24 06:13 against the vendored tree the
 product builds; which file and which lines is in the private assignment.
 
-**What this card asks for.** A subtitle file whose size cannot be read is refused, instead of being read whole as though it
-were small. Today the size bound that protects the reader is applied only when the file's attributes can be read: when they
-cannot, the bound is skipped and the whole file is loaded anyway. A file under the limit loads as it does today, and a file
-over the limit is still refused for its size.
+**What this card asks for.** A subtitle whose size cannot be read is refused, instead of being read whole as though it were
+small. The bound that protects the reader holds for every subtitle, whether or not its size can be measured: a source under
+the limit still loads, and one over the limit is still refused for its size.
 
 ## The question this card answers
 
@@ -20,10 +19,10 @@ small?
 
 ## Acceptance, written one by one
 
-1. a file whose size cannot be read comes back refused, with the refusal that says the file could not be read;
+1. a subtitle whose size cannot be read comes back refused, with the refusal that says it could not be read;
 2. a file under the limit still loads, with its cues unchanged;
 3. a file over the limit is still refused for its size;
-4. a file that does not exist is still refused as unreadable;
+4. a source that does not exist is still refused as unreadable;
 5. a test that is red without the change and green with it, and the base file is not in the packet (rule 196).
 
 ## What the capture carries
@@ -44,7 +43,7 @@ string or user datum is present. No product source is carried here (rule 196). T
 ## The patch this card wants delivered
 
 A patch to the file the private assignment names, in the lab's own clone: a size that cannot be read is refused, and the
-three behaviours beside it - under the limit, over the limit, missing file - keep what they do today. Nothing else in the
+three behaviours beside it - under the limit, over the limit, a source that does not exist - keep their behaviour. Nothing else in the
 file changes.
 
 ## Out of scope

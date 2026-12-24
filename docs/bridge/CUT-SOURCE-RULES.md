@@ -44,3 +44,8 @@ And one more, from main: has anyone other than the person who cut the card read 
 that the cutter had not? Both defects tonight were found by a reader, not by a check, and every check we ran passed both
 versions. "Someone looked at it" is not an answer to this question: a reader who found nothing still has to say what they
 read, because a question a nod can satisfy is the same failure as a count that is really a cap.
+
+- **A public SPEC states a requirement, never a location.** No `existing`, `current`, `today`, `moved`, `directory`,
+  `catch`, `guard`, `function`, no definite `the file` / `the lines`, and no path fragment. `tools/check-spec-location.py`
+  fails the cut on one, and precut runs it; if a requirement cannot be stated without those words, it is not a requirement
+  yet (main, 2026-12-24).

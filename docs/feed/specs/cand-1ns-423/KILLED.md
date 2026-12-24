@@ -1,8 +1,8 @@
-# cand-1ns-423 killed: the same line, judged twice
+# cand-1ns-423 killed
 
-Measured 2026-12-24 06:11 +03 by the desk, against `vendored:gor@bea7bd8d`, on
-`Sources/GorAVSubtitles/SubtitleAutoLoad.swift:147`.
+Status: dead, 2026-12-24. Measured against the product tree by the desk; the premise did not hold. The failure the miner
+read as swallowed is answered to its caller as a typed refusal, so the candidate asks for no behaviour change and nothing
+is cut from it.
 
-This is the same seam class as `cand-1ns-419` (a `try?` the miner read as a discarded throw) at a second line in the
-same file, and it is answered the same way: the failure becomes a typed refusal the caller receives, not a value. The
-miner's `\btry\?` pattern is fixed the same day; this row stays as judged and nothing is cut from it.
+This record carries no revision, no path, no line and no quoted code: the bridge is public and the lane holds no grant
+that would let its coordinates travel here.

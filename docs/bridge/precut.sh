@@ -161,6 +161,8 @@ echo "== a receipt names the image it measured (acceptance side, 2026-12-21 14:2
 # measured, or that carries a digest this packet's MANIFEST.tsv has never had.
 python3 tools/check-receipt-manifests.py --changed || fail=1
 python3 tools/check-spec-absolutes.py --changed || fail=1
+python3 tools/check-spec-location.py --changed || fail=1
+python3 tools/check-spec-location.py --all | tail -1
 echo "== a returned row names where it landed (rule 186, 2026-12-23 03:10)"
 python3 tools/check-returned-landing.py || fail=1
 python3 tools/test-check-receipt-manifests-rule188.py >/dev/null || fail=1

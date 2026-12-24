@@ -5,14 +5,11 @@ touches travel to the lab over its own private channel (rule 196). Return: one p
 
 Base: gorav unreproducible (no slice: the base, the file and the lines travel over the private channel)
 
-Integrator: the in2 seat. Target tree: goreda/gorav main. This is the re-cut of the 22 Dec card of the same name; the file
-moved between two source directories since that cut, and the defect moved with it. Which file and which lines is in the
-private assignment.
+Integrator: the in2 seat. Target tree: goreda/gorav main. Which file and which lines is in the private assignment.
 
-**What this card asks for.** A refusal that carries its own code keeps that code when it reaches the caller. Today a
-backend that refuses for a reason it can name arrives as one generic refusal, so the caller cannot tell the two apart;
-this card asks for the named code to survive. A refusal that names no code comes back as a refusal rather than as a
-success.
+**What this card asks for.** A refusal that carries its own code keeps that code when it reaches the caller. A backend
+that refuses for a reason it can name must not arrive as one generic refusal, because the caller cannot tell the two
+apart; the named code has to survive. A refusal that names no code comes back as a refusal rather than as a success.
 
 ## The question this card answers
 
@@ -43,8 +40,8 @@ string or user datum is present. No product source is carried here (rule 196). T
 
 ## The patch this card wants delivered
 
-A patch to the file the private assignment names, in the lab's own clone: the catch keeps the code the backend named, and an
-error that names none still returns a refusal. Nothing else in the file changes.
+A patch to the target the private assignment names, in the lab's own clone: the code a backend names reaches the caller,
+and an error that names none still returns a refusal. Nothing else changes.
 
 ## Out of scope
 

@@ -47,8 +47,7 @@ string or user datum is present. No product source is carried here (rule 196). T
 ## The patch this card wants delivered
 
 A patch to the file the private assignment names, in the lab's own clone: the read that answers nothing is refused
-instead of being turned into an empty path, and a link that parses is routed exactly as it is today. Nothing else in
-the file changes.
+instead of being turned into an empty path, and a link that parses is routed as it is. Nothing else changes.
 
 ## Out of scope
 
