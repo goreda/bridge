@@ -29,3 +29,21 @@ What the fix should do, in the shape this desk asks for elsewhere:
   compared, the number that changed, and the lock it read.
 - a run that could not compare - a declared adaptation that upstream moved, a missing revision, an unreadable
   destination - says which of those it was and does not exit 0.
+
+## The field that reads as a guarantee and is a comparison
+
+The refresh receipt carries `p27_unchanged`, built from a hardcoded list of three paths - `Sources/GorAVMacShell/FrameTap.swift`,
+`Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift`, `Sources/GorAVMacShell/ShellFrameSource.swift` - as
+`{p: actual.get(p) == output.get(p) for p in protected if p in actual}`. Its name says "unchanged"; its value says "the tree's
+bytes for this path equal upstream's bytes at the revision being refreshed to". Those are different claims, and a reader meeting
+`false` in a report whose neighbour is a green exit reads a broken guarantee.
+
+It is a report and not a gate, on purpose. Nothing in the tool reads it: the refresh path exits 0 unless the refresh itself
+refused, and the only reader in the tree is the tool's own fixture test. A `false` there is expected whenever upstream has moved
+one of the three - it repeats what the `changed` list already says - and after a refresh it would read true for all three.
+
+It should be named for what it measures: tree bytes against upstream bytes at the revision being refreshed to. It should not be
+made to fail the run. Making it fail would block every legitimate move of those three paths, one of which is the file a current
+card exists to change, and a control that fires on the change you want is a control someone disables in a hurry - after which it
+protects nothing at all. A field named for what it measures, printed where a reader meets it, is worth more than a gate nobody
+can pass.
