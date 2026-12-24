@@ -9,9 +9,8 @@ Integrator: the in2 seat. Target tree: goreda/gorav main. Cut by the desk at 202
 the product builds; which file and which lines is in the private assignment.
 
 **What is being changed.** A link that is admitted by its scheme but whose components cannot be parsed is refused, and
-the refusal says it could not be parsed. It is not handed on to the engine as a direct remote with the caller told
-nothing: the parse failure reaches the caller as a refusal. A link whose components do parse keeps its route, and every
-other refusal keeps its own answer; neither is part of this change.
+the refusal says it could not be parsed. A link whose components do parse keeps its route, and every other refusal keeps
+its own answer; neither is part of this change.
 
 ## The question this card answers
 
@@ -32,8 +31,7 @@ The shape of a capture is the one the packet's own checker reads; this card does
 
 ## What this card does not test, and says so
 
-The resolver paths and the engine's own open are not exercised: this card is about the one read that turns a parse
-failure into a value, and the refusal that replaces it.
+The resolver paths and the engine's own open are not exercised; the private assignment names the read the change sits in.
 
 ## Secret scan
 
