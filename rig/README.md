@@ -81,3 +81,20 @@ A gate run is worth what its preconditions are worth, so here is the whole recip
 A stub set that makes one file measure clean can make another file measure clean for the wrong reason. The defence is
 that every run names its set and every set's delta from the default is written down, not that the sets are kept in step
 by hand.
+
+## The product parse gate lives here (2026-12-25 00:56)
+
+`syntaxgate` was written for the rig cases, and the product parse ran on the owner's Mac instead. It runs here now.
+`rig/syntaxgate-instinct-archive-gor.txt` is the population, generated from the instinct ref its own header names, and
+`docs/bridge/precut.sh` runs the population check and the parse against it. Measured 2026-12-25 01:01 +03 at
+goreda/instinct ebd25c9a: `files=32 pass=32 fail=0` in 1.3 s, and `scope=archive/gor/Sources in_scope=32 listed=32
+unlisted=0 stale=0` with 2119 .swift files outside the declared scope, named as such on every run. A parse needs no SDK,
+so no file is skipped for want of a framework; what it cannot catch is names and types, and it says so on every verdict.
+
+What this rig cannot see, measured at the gor crop tip e42e57d94650 (2026-12-25 00:17 +03) - the input to the next rig
+job: the typecheck built modules=9/17. Three modules never built, so their 37 files were never typechecked -
+GorAVDolbyVision (2 files, `avconfig.h` not found), GorAVFFmpegAdapter (15, the same), GorAVMetalPresenter (20, `type
+'MTLPixelFormat' has no member 'bgra8Unorm_srgb'`). Five more were replaced by stubs, 13 files behind them:
+GorAVEmbeddedShell (2), GorAVMacShell (9), GorAVMetalHarness (1), GorAVSeekComposition (1), and the gor app itself;
+GorAVEmbeddedShell's session file is never covered by a Linux typecheck at all. That is 50 gorav files outside the
+typecheck at that tip, and the 12 product errors it did report are all AppKit stub holes in App/AppDelegate-Menu.swift.
