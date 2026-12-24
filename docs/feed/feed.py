@@ -91,6 +91,10 @@ SEAMS = [
      "a call that did not run answers success"),
     ("refusal-no-reason", re.compile(r"else\s*\{\s*return\s+false\s*\}"),
      "a refusal is answered without a reason"),
+    # `try?` alone is not a discarded throw: measured 2026-12-24, the miner raised `SubtitleAutoLoad.swift:111` where the
+    # very next line answers the failure as a typed refusal (`.refused(.directoryUnreadable(listDir))`), and three of the
+    # candidates it produced that night had already been answered in the tree. The pattern now requires the failure to be
+    # swallowed: the guarded form is skipped by the answer check below.
     ("discarded-throw", re.compile(r"\btry\?"),
      "a thrown failure is discarded"),
     ("silent-catch", re.compile(r"\bcatch\s*\{"),
@@ -465,6 +469,8 @@ def mine(args):
             for name, rx, hidden in SEAMS:
                 if not rx.search(s):
                     continue
+                if name == "discarded-throw" and failure_is_answered(lines, i - 1):
+                    continue
                 if by_lab.get(lab, 0) + added[lab] >= target_for(lab):
                     stop = True
                     break
@@ -530,6 +536,23 @@ def doc_names_refusal(lines, idx):
 
 def surfaces_refusal(text):
     return bool(SURFACES.search(text))
+
+
+ANSWERS_FAILURE = re.compile(
+    r"else\s*\{\s*(?:return\s+(?:\.|Refusal|Self\.|Discovery\.)|throw\s)|"
+    r"\?\?\s*(?:\.refused|\.failure)|"
+    r"\.failure\(|\.refused\(")
+
+
+def failure_is_answered(lines, idx):
+    """True when the failure a seam line could discard is answered as a typed refusal just below it.
+
+    A `try?` whose nil is turned into `.refused(...)`, `.failure(...)` or a `throw` in the next three lines is not a
+    discarded throw: the caller is told. Measured against the two candidates that made this necessary
+    (`SubtitleAutoLoad.swift:111-113`) and against the ones that stayed real (a `try?` feeding a default or an `if let`).
+    """
+    window = " ".join(lines[idx:min(idx + 4, len(lines))])
+    return bool(ANSWERS_FAILURE.search(window))
 
 
 def mine_documented_refusals(root, label, pool, mined, seen, files, added, per_file):
