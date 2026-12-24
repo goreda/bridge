@@ -117,7 +117,10 @@ else
       echo "SYNTAXGATE_NOT_RUN the record at $SG_FILE carries no verdict line, so no parse was reported"
       fail=1
     else
-      echo "$SG"
+      # A recorded verdict is not this run's verdict (main, 2026-12-24). Printed bare, "SYNTAXGATE_RAN swiftc=..."
+      # reads as a parse that happened here; it did not - this box has no toolchain and is quoting another box's
+      # record. So the line names itself as recorded and names where it came from, and the verdict is still read.
+      echo "SYNTAXGATE_RECORDED source=$SG_FILE not-this-run: this box has no swiftc, so the line below is another box's parse of the tree it measured"
       case "$SG" in
         SYNTAXGATE_NOT_RUN*)
           echo "SYNTAXGATE_RED the product parse gate ran and did not parse - the line above is the verdict, not this box's excuse"
