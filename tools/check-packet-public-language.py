@@ -191,7 +191,83 @@ def baseline():
     return {l.strip() for l in BASELINE.read_text().splitlines() if l.strip() and not l.startswith("#")}
 
 
+SOURCE = re.compile(r"(?<![\w`])(?:[\w.-]+/)*[\w.-]+\.(?:swift|js|mjs|ts|m|h|cpp|cc|kt|java)(?![\w])(?::\d+(?:-\d+)?)?")
+
+
+def ledger_rows(path):
+    """Table rows of a queue file: the rows a reader takes as a card."""
+    for n, line in enumerate(open(path, encoding="utf-8", errors="replace"), 1):
+        if line.startswith("|"):
+            yield n, line
+
+
+LEDGER_BASELINE = Path(__file__).resolve().parent / "ledger-language-baseline.txt"
+
+
+def ledger_baseline():
+    if not LEDGER_BASELINE.is_file():
+        return set()
+    return {l.strip() for l in LEDGER_BASELINE.read_text().splitlines() if l.strip() and not l.startswith("#")}
+
+
+def measure_ledgers(argv):
+    """Queue rows and feed entries: the third place a card speaks, and the same two rules.
+
+    A queue row is a card's sentence to the desk, and a feed entry is the desk's own record. Neither is
+    a packet, so neither was read when the packet gate went in. The measure here is the product-source
+    coordinate - a source file, with or without its line - because that is what a queue row carries
+    when it names the private tree.
+    """
+    queues = sorted(ROOT.glob("QUEUE*.md"))
+    feed = sorted(ROOT.glob("docs/feed/*.tsv")) + sorted(ROOT.glob("docs/feed/*.md"))
+    base = ledger_baseline()
+    q_rows = q_hits = f_lines = f_hits = 0
+    per_queue, per_feed = [], []
+    found, new = set(), []
+    for f in queues:
+        rows = hits = 0
+        for n, line in ledger_rows(f):
+            rows += 1
+            if SOURCE.search(line):
+                hits += 1
+                found.add("%s:%d" % (f.name, n))
+                if "%s:%d" % (f.name, n) not in base:
+                    new.append(("%s:%d" % (f.name, n), SOURCE.search(line).group(0)))
+        q_rows += rows
+        q_hits += hits
+        per_queue.append((f.name, rows, hits))
+    for f in feed:
+        rel = str(f.relative_to(ROOT))
+        lines = hits = 0
+        for n, line in enumerate(open(f, encoding="utf-8", errors="replace"), 1):
+            lines += 1
+            if SOURCE.search(line):
+                hits += 1
+                found.add("%s:%d" % (rel, n))
+                if "%s:%d" % (rel, n) not in base:
+                    new.append(("%s:%d" % (rel, n), SOURCE.search(line).group(0)))
+        f_lines += lines
+        f_hits += hits
+        if hits:
+            per_feed.append((rel, lines, hits))
+    print("LEDGER_LANGUAGE queue_rows=%d queue_rows_with_source_coordinates=%d feed_lines=%d "
+          "feed_lines_with_source_coordinates=%d" % (q_rows, q_hits, f_lines, f_hits))
+    for name, rows, hits in per_queue:
+        print("LEDGER_LANGUAGE_QUEUE %s rows=%d with_source_coordinates=%d" % (name, rows, hits))
+    for name, lines, hits in per_feed:
+        print("LEDGER_LANGUAGE_FEED %s lines=%d with_source_coordinates=%d" % (name, lines, hits))
+    stale = sorted(base - found)
+    for where, tok in new[:40]:
+        print("LEDGER_LANGUAGE_NEW %s %r" % (where, tok))
+    print("LEDGER_LANGUAGE_BASELINE entries=%d new=%d baselined=%d no_longer_hit=%d"
+          % (len(base), len(new), len(base & found), len(stale)))
+    print("LEDGER_LANGUAGE_REPORT only - not a gate, not wired into precut, nothing cleaned")
+    return 1 if new else 0
+
+
 def main(argv):
+    if "--queues" in argv or "--feed" in argv:
+        return measure_ledgers(argv)
     report = "--report" in argv
     whole_tree = "--all" in argv
     only = None
