@@ -8,7 +8,10 @@ Four classes, and every row lands in exactly one of the first four or in `other`
                      (an empty pin is unbound-pin too: a row with no pin cannot bind its cut).
   unbound-path       a packet path is named and does not resolve at HEAD, or no packet path is named at all,
                      and the row is not in a terminal state.
-  placed-unaccepted  the status cell is empty - rule 23's "placed and not accepted".
+  cut-unrecorded     the status cell is empty, a packet directory exists on disk for this card id, and no
+                     returns/<card> directory exists: the card was cut and nothing records a send or a return.
+  placed-unaccepted  the status cell is empty and no packet directory exists for this card id - rule 23's
+                     "placed and not accepted".
   other              a terminal row (returned / closed / landed / superseded / retired / not-a-card-directory /
                      withdrawn / invalid-packet / unresolved-historical) or a row this run could not classify.
 
@@ -51,9 +54,24 @@ def exists(rev, path):
                           capture_output=True).returncode == 0
 
 
-def classify(r):
+def packet_dirs():
+    out = subprocess.run(['git', 'ls-tree', '-r', '--name-only', 'HEAD', '--', 'packets'],
+                         capture_output=True, text=True).stdout
+    return {p.split('/')[2] for p in out.split('\n') if p.count('/') >= 2}
+
+
+def return_dirs():
+    out = subprocess.run(['git', 'ls-tree', '-r', '--name-only', 'HEAD', '--', 'returns'],
+                         capture_output=True, text=True).stdout
+    return {p.split('/')[1] for p in out.split('\n') if p.startswith('returns/') and p.count('/') >= 2}
+
+
+def classify(r, pdirs, rdirs):
     status = get(r, 5).strip()
     if not status:
+        card = get(r, 0).strip()
+        if card in pdirs and card not in rdirs:
+            return 'cut-unrecorded'
         return 'placed-unaccepted'
     if status.lower().startswith(TERMINAL):
         return 'other'
@@ -76,18 +94,21 @@ def main():
         print('DISPATCH_STATUS_NOT_RUN no table at ' + a.dispatch)
         return 2
     rows = [cells(l) for l in open(a.dispatch, encoding='utf-8')][1:]
-    counts = {'bound': 0, 'unbound-pin': 0, 'unbound-path': 0, 'placed-unaccepted': 0, 'other': 0}
+    counts = {'bound': 0, 'unbound-pin': 0, 'unbound-path': 0, 'cut-unrecorded': 0,
+              'placed-unaccepted': 0, 'other': 0}
+    pdirs, rdirs = packet_dirs(), return_dirs()
     detail = {k: [] for k in counts}
     for r in rows:
-        c = classify(r)
+        c = classify(r, pdirs, rdirs)
         counts[c] += 1
         detail[c].append((get(r, 0), get(r, 3).strip()[:9], packet(r) or '-', get(r, 5).strip()[:60]))
     if a.rows:
         for d in detail.get(a.rows, []):
             print('\t'.join(d))
-    print('DISPATCH_STATUS rows=%d bound=%d unbound-pin=%d unbound-path=%d placed-unaccepted=%d other=%d'
+    print('DISPATCH_STATUS rows=%d bound=%d unbound-pin=%d unbound-path=%d cut-unrecorded=%d '
+          'placed-unaccepted=%d other=%d'
           % (len(rows), counts['bound'], counts['unbound-pin'], counts['unbound-path'],
-             counts['placed-unaccepted'], counts['other']))
+             counts['cut-unrecorded'], counts['placed-unaccepted'], counts['other']))
     if a.json:
         print(json.dumps({'rows': len(rows), **counts}))
     return 0

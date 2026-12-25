@@ -19,7 +19,8 @@ python3 tools/dispatch-status.py --rows unbound-pin   # the rows of one class, c
 | `bound` | the status cell is not empty and does not start with a terminal word; a packet path is named in any cell (first match of `packets/[A-Za-z0-9._/-]+`); that path resolves at `HEAD` (`git cat-file -e HEAD:<path>`); and the row's `packet_commit` cell matches `^[0-9a-f]{7,40}$` and resolves that same path (`git cat-file -e <pin>:<path>`). |
 | `unbound-pin` | a packet path is named and resolves at `HEAD`, but the pin cell is empty, is not a hex sha, or does not resolve that path. |
 | `unbound-path` | a packet path is named and does not resolve at `HEAD`, or no packet path is named at all - and the row is not terminal and its status cell is not empty. |
-| `placed-unaccepted` | the status cell is empty. Rule 23: an empty status means placed and not accepted. This class is decided **before** the path is looked at, because a row with no state has not been dispatched whatever its other cells say. |
+| `cut-unrecorded` | the status cell is empty, a directory `packets/<stamp>/<card_id>` exists at `HEAD`, and no `returns/<card_id>` directory exists. The card was cut and nothing in the record says it was sent or came back - so the row says neither, and the class carries that fact instead of inventing a state. |
+| `placed-unaccepted` | the status cell is empty and no packet directory exists for the card id. Rule 23: an empty status means placed and not accepted. Both empty-status classes are decided **before** the path is looked at, because a row with no state has not been dispatched whatever its other cells say. |
 | `other` | the status cell starts with `returned`, `closed`, `landed`, `superseded`, `retired`, `not-a-card-directory`, `withdrawn`, `invalid-packet` or `unresolved-historical`. Terminal, and counted separately so it can never be read as a pass. |
 
 A row lands in exactly one class, and the four non-terminal classes sum with `other` to the row count of the table. If a
@@ -28,8 +29,13 @@ run's numbers do not add up, the run is wrong, not the table.
 ## Measured 2026-12-25, `docs/DISPATCH.tsv` at 1,050 rows
 
 ```
-DISPATCH_STATUS rows=1050 bound=81 unbound-pin=1 unbound-path=37 placed-unaccepted=616 other=315
+DISPATCH_STATUS rows=1050 bound=81 unbound-pin=1 unbound-path=37 cut-unrecorded=198 placed-unaccepted=418 other=315
 ```
+
+The six classes sum to the row count. `cut-unrecorded` was added on 2026-12-25 after the measurement below: 144 of the
+empty-status rows are cards whose packet sits on disk and which no queue line, no clearance row and no returns directory
+mentions - cut, and never recorded as sent. Of the 198, 144 are named nowhere and 54 are named in `QUEUE-IN2TINCT.md`
+without a dispatch line; both carry no send record, which is why the class is one class and not two.
 
 `unbound-pin` is in2-222, whose pin was cleared on purpose when its cut was replaced: the row names the new packet and
 says the pin follows that landing. `unbound-path` is 37 rows whose status is non-empty, non-terminal and whose packet path
@@ -38,12 +44,15 @@ asks whether a row binds to a path and to a pin, and croupier asked whether a ro
 and neither replaces the other; what this page adds is that the next reader can say which one they are looking at, and a
 run of the command above reproduces this line exactly.
 
-## The 616 placed-unaccepted rows
+## The 616 empty-status rows, measured
 
-These carry no status and almost none carries a packet path: 616 of the 617 name no packet directory. Measured against the
-rest of the record, of their 617 distinct card ids: 216 appear in `QUEUE-IN2TINCT.md`, 4 appear in
-`docs/bridge/CLEARANCE.tsv`, 416 have a `returns/<card>` directory, and 148 appear in none of the three. That is the
-shape of a dead record rather than of work in flight - a row that was never given a state, for a card the record
-elsewhere has already finished with. It is a separate pass, not this wave's work, and it is named here so it stops being
-invisible: the question is not how many rows have an empty status but how many of them describe a card anyone is still
-waiting on.
+Of the 616 rows whose status cell was empty before the class was added, 616 named no packet path in their own cells.
+Measured against the rest of the record by card id: 216 appear in `QUEUE-IN2TINCT.md`, 4 in `docs/bridge/CLEARANCE.tsv`,
+416 have a `returns/<card>` directory, and 154 appear in none of the three - and of those 154, 144 have a packet
+directory on disk (lab split: 1ns 133, in2 21) and 10 have nothing at all. So the empty status is not mostly a dead
+record: it is mostly a cut whose send was never written down. The 10 with no trace are named in the desk's own report of
+2026-12-25 10:06; two of them, `1ns-321` and `1ns-322`, appear in the 17 December resend list, which makes them real
+cards rather than leftovers.
+
+The class does not close these rows. It makes the table say what is true - cut, and no send recorded - and the closing is
+a separate pass: each row is either found in a send record or sent.
