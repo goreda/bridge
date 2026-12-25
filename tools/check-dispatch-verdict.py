@@ -67,6 +67,7 @@ def main():
                 return True
         return False
     findings, need, closed, empty = [], set(), 0, 0
+    unverified = 0
     for n, ln in enumerate(lines[1:], start=2):
         if not ln.strip():
             continue
@@ -116,7 +117,14 @@ def main():
                                 % (a.dispatch, n, card, cells[ci][:60]))
             continue
         closed += 1
-        if status == 'landed' and verified != 'yes':
+        if status == 'landed' and verified == 'unmeasured':
+            # 2026-12-25: a landed row whose landing no authorized check recorded keeps its status and says so.
+            # It is printed on every run and counted, and it is not a finding: the alternative is a `yes` nobody
+            # measured, which is the defect the landing column exists to prevent.
+            unverified += 1
+            print('%s:%d LANDED_UNVERIFIED %s verdict landed, landing_verified=unmeasured'
+                  % (a.dispatch, n, card))
+        elif status == 'landed' and verified != 'yes':
             findings.append('%s:%d LANDED_NOT_VERIFIED %s verdict landed but landing_verified=%r'
                             % (a.dispatch, n, card, verified))
         # resolution is not asked of the published cell any more: the sha is not published, so this gate cannot

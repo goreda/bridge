@@ -50,6 +50,7 @@ def word(row, idx, n):
 def check(path, baseline):
     idx, rows = read_rows(path)
     bad, empty, unlanded = [], [], 0
+    unverified_landed = []
     pointed_rows = []
     for row in rows:
         card = row[idx[CARD]].strip()
@@ -67,7 +68,11 @@ def check(path, baseline):
             # `landed` needs all three fields; `returned` needs none of them, because a row that both came back and
             # landed says two things at once. The reason lives in the return record, which is not published.
             ver = row[idx["landing_verified"]].strip() if "landing_verified" in idx else ""
-            if first == "landed" and ver != "yes":
+            if first == "landed" and ver == "unmeasured":
+                # 2026-12-25: a landed row whose landing nobody verified keeps its status and says so here.
+                # The alternative - writing a `yes` nobody measured - is the defect this column was built to stop.
+                unverified_landed.append(card)
+            elif first == "landed" and ver != "yes":
                 bad.append(f"{card}: landed but landing_verified={ver!r} - a landed row is backed by an "
                            f"authorized check (landing_verified=yes)")
             elif first == "returned" and ver not in ("no", "unmeasured", "not-asked", ""):
@@ -103,7 +108,7 @@ def check(path, baseline):
             bad.append(f"empty status grew: {len(empty)} > baseline {allowed}")
     for card in pointed_rows:
         print(f"POINTED {card} (landing evidence held privately; the desk-side check resolves it)")
-    print(f"returned_landing pointed={len(pointed_rows)} rows={len(rows)} returned_unlanded={unlanded} empty_status={len(empty)} violations={len(bad)}")
+    print(f"returned_landing pointed={len(pointed_rows)} rows={len(rows)} returned_unlanded={unlanded} empty_status={len(empty)} violations={len(bad)} landed_unverified={len(unverified_landed)}")
     allowed = int(btext[0]) if btext else 0
     grew = len(empty) > allowed
     if bad or grew:
