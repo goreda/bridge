@@ -224,6 +224,18 @@ name changed, why, and that nothing was sent from the old path; a directory that
 naming its real minute and the fact that its name does not. Incident: 2026-12-25, the 1130 directory held one card
 (`in2-228-r4`) that had not been sent, and the only thing its name had measured was a time the desk had not yet reached.
 
+## 27. A card that does not name its base is not a card
+
+A card's SPEC.md carries a `Base:` line naming the tree and the commit the work sits on, because a return that names no
+tree cannot be routed: the reader has to guess where the work belongs, and a guess is what this desk exists not to do.
+The line is required at cut time, not at return time - a card cut without it is invalid and goes back to the cutter
+before it is sent, because the base is a fact about the cut that nobody can recover afterwards. Nine cards returned
+on 2026-12-20 and 2026-12-21 (`gorav-absence-claim`, `gorav-atomics-export-use`, `gorav-declared-count`,
+`gorav-look-count`, `gorav-maxdim-inconsistency`, `gorav-playbackcore-blob`, `middots-manifest-row`,
+`middots-main-sha-ref-binding`, and the ones cut beside them) say `Project: gorav` or `Project: middots` and name no
+base; their dispatch rows stay red for a missing target tree, and the fix is the card schema, not the gate. Writing the
+project name into the tree cell would be the desk answering a question the card did not answer.
+
 ## Archive-only sections, and why
 
 Two sections carry no doctrine rule above, and both are in the archive with their number, their text and their incident. The test is not whether a section is about the product. It is whether it tells a reader what to do next time, or tells them what was true once.
