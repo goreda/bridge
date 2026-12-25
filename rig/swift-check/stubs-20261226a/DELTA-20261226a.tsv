@@ -1,0 +1,4 @@
+symbol	module_opened	derived_from	evidence
+NSApplication.TerminateReply	gor	"first='TerminateReply' is not a member type of class 'AppKit.NSApplication'"	AppKit.swift declares NSApplication (line 603) and had no nested TerminateReply; the string had 0 hits in stubs-20261225a
+MTLPixelFormat.bgra8Unorm_srgb	GorAVMetalPresenter	"apptarget: module-failure GorAVMetalPresenter: PhotonExportReadbackBinding.swift:125: type 'MTLPixelFormat' has no member 'bgra8Unorm_srgb'"	stubs-20261225a/Metal carried bgra8Unorm = 80 and no sRGB variant
+NOT-ADDED: CoreAudioOutputWatch	(none)	"apptarget: module-failure GorAVMacShell: AudioUnitSink.swift:185: cannot find type 'CoreAudioOutputWatch' in scope"	NOT a stub gap: CoreAudioOutputInventory.swift, declared by the product at line 87 of that file, same module; adding it to a stub would put product API in the stub set

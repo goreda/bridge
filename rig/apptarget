@@ -111,6 +111,28 @@ def stamp_stubmod(stubmod: Path, status: str, stubs: Path, modules: str, note: s
         print("apptarget: could not stamp %s: %s" % (stubmod, e), file=sys.stderr)
 
 
+def record_module_command(work: Path, name: str, cmd, files):
+    """The command this module was compiled with, the files it compiled, and each file's sha256.
+
+    Without this record the question "why is this type not in scope" cannot be answered from evidence: on
+    2026-12-25 GorAVMacShell failed on a type its own Package.swift declares, in a file the manifest carries,
+    with every guard satisfied - and there was no way to see which files the compiler was actually given,
+    because the only thing written was the error. A number without its command is a number nobody can check
+    (main, 2026-12-25: "sebebi olcmek icin gereken kayit yok").
+
+    The list is sorted and each file carries its sha256, so two runs can be told apart as "same command,
+    different result" or "different command, different result" - the distinction this whole night turned on.
+    """
+    try:
+        (work / ("module-%s.cmd.txt" % name)).write_text(
+            "module %s\nbuilt %s\ncommand %s\nfiles %d\n%s\n" % (
+                name, time.strftime("%Y-%m-%dT%H:%M:%S%z"), " ".join(str(c) for c in cmd), len(files),
+                "\n".join("%s\t%s" % (f, hashlib.sha1(Path(f).read_bytes()).hexdigest()[:12])
+                          for f in sorted(files))))
+    except OSError as e:
+        print("apptarget: could not record the command for %s: %s" % (name, e), file=sys.stderr)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tree", default=os.environ.get("GOR_TREE", ""),
@@ -396,8 +418,10 @@ def main():
                 want = module_stamp(mods[m], stub_stamp)
                 if stamp_path.read_text() == want:
                     built.append(m); todo.remove(m); progress = True; continue
-            rc, out = run([str(swiftc)] + module_flags(mods[m]) + base +
-                          ["-module-name", m, "-emit-module-path", str(modout / (m + ".swiftmodule"))] + mods[m])
+            cmd = [str(swiftc)] + module_flags(mods[m]) + base + \
+                  ["-module-name", m, "-emit-module-path", str(modout / (m + ".swiftmodule"))] + mods[m]
+            record_module_command(work, m, cmd, mods[m])
+            rc, out = run(cmd)
             if rc == 0:
                 stamp_path.write_text(module_stamp(mods[m], stub_stamp))
                 built.append(m); todo.remove(m); progress = True; continue

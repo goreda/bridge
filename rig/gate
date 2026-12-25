@@ -56,6 +56,15 @@ def main():
     if a.stub_set:
         a.perfile = a.perfile + " --stub-set " + a.stub_set
     rc_pr, out_pr = run([sys.executable, HERE + "/prove-red", "--tree", a.tree, "--perfile", a.perfile])
+    if a.out:
+        # "prove-red caught 6/8" is a number with no name: the two seeds it missed are in this output and
+        # nowhere else, so a verdict that keeps the count and drops the output leaves a defect nobody can
+        # fix (main, 2026-12-25: "adi olmayan sayi duzeltilemez").
+        try:
+            with open(os.path.join(os.path.dirname(a.out), "prove-red.log"), "w") as fh:
+                fh.write(out_pr)
+        except OSError:
+            pass
     caught = next((l for l in out_pr.splitlines() if l.startswith("prove-red caught ")), "prove-red caught ?")
 
     pf = a.perfile.split() + ["--tree", a.tree, "--app", a.tree + "/Sources/gor",
