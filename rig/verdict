@@ -2,7 +2,7 @@
 """verdict - one command, one file, one verdict for a product tree.
 
     rig/verdict --tree DIR --sha SHA [--stub-set NAME] [--work DIR] [--out FILE]
-                [--stages syntax,typecheck,testtarget,architecture,replay] [--jobs N]
+                [--stages syntax,typecheck,testtarget,architecture,portable,replay] [--jobs N]
     rig/verdict --compare FILE FILE
 
 Every gate that used to need a runner is a stage of this one command, and the command writes one file:
@@ -68,7 +68,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-STAGES = ("syntax", "typecheck", "testtarget", "architecture", "replay")
+STAGES = ("syntax", "typecheck", "testtarget", "architecture", "portable", "replay")
 
 BOUNDARY = (
     "a typecheck and a parse against stub surfaces on Linux, plus the tree's own structural checks; "
@@ -232,6 +232,175 @@ def stage_testtarget(tree, stubset, work):
     return "FAIL", detail + " first=" + (first(out, "testtarget: RED") or ""), reds
 
 
+def stage_portable(tree, swift_home="", jobs=1, sha=""):
+    """The tree's own portable suites: Tests/portable/run-all.sh, every sub-directory, one line each.
+
+    These suites compile real product sources and run them on Linux; the source-wiring checks among them say so
+    in their own header. The runner is the tree's own, not this rig's: the stage calls it and reads its verdict
+    rather than re-implementing the suites, so a suite added to the tree is measured without a change here.
+
+    The tree's runner takes ROOT from its working directory, so the stage runs it with the tree as cwd, and it
+    needs a Swift toolchain on PATH - a missing toolchain makes every suite FAIL, which the stage reports as red
+    rather than as a suite defect (the reason line names the toolchain).
+    """
+    d = Path(tree) / "Tests" / "portable"
+    runner = d / "run-all.sh"
+    if not runner.is_file():
+        return "NOTRUN", "the tree has no Tests/portable/run-all.sh: no portable suite was measured", {}
+    env = dict(os.environ)
+    if swift_home:
+        env["PATH"] = str(Path(swift_home) / "usr" / "bin") + os.pathsep + env.get("PATH", "")
+    t0 = time.time()
+    # stderr merged into stdout, not captured apart: the runner writes its suite lines to stdout and every
+    # suite's own failure detail to stderr, and concatenating the two streams puts each failure outside the
+    # suite block it belongs to (measured 2026-12-25: 16 failing suites all read as "no property count").
+    try:
+        _p = subprocess.run(["sh", str(runner)], cwd=str(tree), stdout=subprocess.PIPE,
+                            stderr=subprocess.STDOUT, text=True, timeout=7200, env=env)
+        rc, out = _p.returncode, (_p.stdout or "")
+    except subprocess.TimeoutExpired as e:
+        rc, out = 124, "portable: the runner did not finish within 7200s\n" + str(getattr(e, "output", "") or "")
+    elapsed = time.time() - t0
+    suites = re.findall(r"^portable/(\w+): (PASS|FAIL)$", out, re.M)
+    expected = sorted(p.name for p in d.iterdir() if (p / "run.sh").is_file())
+    missing = [s for s in expected if s not in [x for x, _ in suites]]
+    props = sum(int(n) for n in re.findall(r"\((\d+) propert", out))
+    mutants = sum(int(n) for n in re.findall(r"(\d+) mutants? caught", out))
+    # A suite that could not run because the tree does not carry a product file is NOT a failing suite:
+    # calling it red bills a partial tree as a product defect, which is the wrong red this gate exists to
+    # avoid (main, 2026-12-25). It is NOT_RUN with the reason, and only a suite that ran and went red is FAIL.
+    verdicts = classify_suites(out, suites)
+    passed = [s for s, v in verdicts if v == "PASS"]
+    failed = [s for s, v in verdicts if v == "FAIL"]
+    notrun = [s for s, v in verdicts if v == "NOT_RUN"]
+    sources = len(list((Path(tree) / "Sources" / "gor").rglob("*.swift")))
+    partial = "yes" if notrun else "no"
+    detail = ("suites=%d pass=%d fail=%d notrun=%d properties=%d mutants=%d elapsed=%.0fs tree-sources=%d partial=%s"
+              % (len(suites), len(passed), len(failed), len(notrun), props, mutants, elapsed, sources, partial))
+    if missing:
+        detail += " unaccounted=%s" % ",".join(missing)
+    receipt = write_suite_receipt(tree, out, verdicts, expected, sha, elapsed, sources)
+    detail += " receipt=%s rows=%d" % (receipt[0], receipt[1])
+    if failed or missing:
+        if failed:
+            detail += " red=%s" % ",".join(failed)
+        if swift_home and not (Path(swift_home) / "usr" / "bin" / "swiftc").exists():
+            detail += " (the toolchain named by --swift-home is not on this host)"
+        return "FAIL", detail, {"suites": verdicts}
+    if notrun:
+        return "NOTRUN", detail + " (no suite failed: %d could not run because the tree does not carry their inputs)" % len(notrun), {"suites": verdicts}
+    return "PASS", detail, {"suites": verdicts}
+
+
+ABSENT_INPUT = re.compile(r"(No such file or directory|error opening input file|cannot open file .* for reading|"
+                          r"for reading: No such file)")
+
+
+def suite_blocks(out):
+    """The runner's output split per suite: `== portable/<name>` starts a block, the next one ends it."""
+    blocks, current = {}, None
+    for line in out.splitlines():
+        m = re.match(r"^== portable/(\w+)$", line)
+        if m:
+            current = m.group(1)
+            blocks[current] = []
+            continue
+        if current is not None:
+            blocks[current].append(line)
+    return blocks
+
+
+def classify_suites(out, suites):
+    """(suite, PASS|FAIL|NOT_RUN) per suite: absent input is NOT_RUN, a red run is FAIL."""
+    blocks = suite_blocks(out)
+    verdicts = []
+    for name, verdict in suites:
+        if verdict == "PASS":
+            verdicts.append((name, "PASS"))
+            continue
+        body = blocks.get(name, [])
+        verdicts.append((name, "NOT_RUN" if any(ABSENT_INPUT.search(l) for l in body) else "FAIL"))
+    return verdicts
+
+
+def write_suite_receipt(tree, out, verdicts, expected, sha="", elapsed=0.0, sources=0):
+    """One row per suite in the tree's architecture/rig-suites.tsv: suite, runner, receipt, note.
+
+    The run writes the row; nothing here is filled in by hand. The file exists so the tree's own record can say
+    "run by the rig" instead of "not run by the install", and only a run can make that claim. A row carries the
+    tree's sha, the suite's own result, the property and mutant counts the suite printed (or `-` when it states
+    none, which is a source-wiring check rather than a runtime suite), the time the whole runner took, and the
+    suite's first failure line as the note.
+    """
+    import datetime as _dt
+    if not sha:
+        try:
+            p = subprocess.run(["git", "-C", str(tree), "rev-parse", "HEAD"], capture_output=True, text=True, timeout=20)
+            sha = p.stdout.strip() if p.returncode == 0 else ""
+        except Exception:
+            sha = ""
+    if not sha:
+        sha = (os.environ.get("RIG_TREE_SHA") or "").strip()
+    # The suite's own block in the runner's output: everything between its `== portable/<name>` line and the
+    # next one. Counts and the failure line come from there, never from the whole run.
+    blocks, current = {}, None
+    for line in out.splitlines():
+        m = re.match(r"^== portable/(\w+)$", line)
+        if m:
+            current = m.group(1)
+            blocks[current] = []
+            continue
+        if current is not None:
+            blocks[current].append(line)
+    rows = []
+    for name, verdict in verdicts:
+        body = "\n".join(blocks.get(name, []))
+        props = re.search(r"\((\d+) propert", body)
+        muts = re.search(r"(\d+) mutants? caught", body)
+        # The note names the cause, and an absent input is a different sentence from a failed assertion:
+        # a suite that cannot find a product file was never able to run, and a reader has to see which.
+        absent = next((l for l in blocks.get(name, []) if "No such file or directory" in l
+                       or "error opening input file" in l), "")
+        fail = next((l for l in blocks.get(name, []) if l.startswith("FAIL")), "")
+        if verdict == "NOT_RUN":
+            note = ("product-file-absent: " + (absent or fail))[:140]
+        elif verdict == "FAIL":
+            note = (fail or absent or "FAIL (the suite printed no FAIL: line)")[:140]
+        else:
+            note = ("source-wiring check (states no property count)" if not props
+                    else "compiles real product sources")
+        rows.append((("portable/%s" % name), "rig",
+                     "tree=%s %s p=%s m=%s t=%ss" % (sha[:12] or "unrecorded", verdict,
+                                                     props.group(1) if props else "-",
+                                                     muts.group(1) if muts else "-", "%.0f" % elapsed),
+                     note))
+    for name in expected:
+        if name not in [s for s, _ in verdicts]:
+            rows.append((("portable/%s" % name), "rig", "tree=%s NOT_REPORTED p=- m=- t=-" % (sha[:12] or "unrecorded"),
+                         "the runner did not report this suite"))
+    # One row for the whole runner as well: the tree's own record reads `portable`, not the 19 names, and the
+    # sentence it supports is "run by the rig" - about who ran it, whatever the result was.
+    n_pass = sum(1 for _n, v in verdicts if v == "PASS")
+    n_fail = sum(1 for _n, v in verdicts if v == "FAIL")
+    n_notrun = sum(1 for _n, v in verdicts if v == "NOT_RUN")
+    rows.insert(0, ("portable", "rig",
+                    "tree=%s suites=%d pass=%d fail=%d notrun=%d elapsed=%.0fs"
+                    % (sha[:12] or "unrecorded", len(verdicts), n_pass, n_fail, n_notrun, elapsed),
+                    ("partial tree: %d product .swift files, %d suite(s) reference files this tree does not carry"
+                     % (sources, n_notrun)) if n_notrun else "every suite ran"))
+    path = Path(tree) / "architecture" / "rig-suites.tsv"
+    header = "suite\trunner\treceipt\tnote"
+    kept = []
+    if path.is_file():
+        for line in path.read_text(errors="replace").splitlines():
+            if not line.strip() or line.split("\t", 1)[0] in [r[0] for r in rows] or line == header:
+                continue
+            kept.append(line)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join([header] + kept + ["\t".join(r) for r in rows]) + "\n")
+    return (str(path), len(rows))
+
+
 def stage_architecture(tree):
     tool = Path(tree) / "tools" / "architecture.py"
     if not tool.is_file():
@@ -292,6 +461,9 @@ def delivery_disposition(stages, results, context):
                      it does not establish zero, so it blocks rather than passing quietly.
       testtarget     a red target counts as NOT_RUN only when its diagnostic is "no such module 'X'" and no
                      module X was built; anything else is a test defect and blocks.
+      portable       a suite that FAILs, or a suite the runner never reported, blocks: these are the tree's own
+                     suites compiling real product sources. A tree with no Tests/portable/run-all.sh is NOT_RUN
+                     with that named as the reason, because a missing runner is not a failing suite.
       replay         a run whose scenarios have no records is NOT_RUN with the corpus named as the reason; a red
                      scenario blocks.
 
@@ -349,6 +521,12 @@ def delivery_disposition(stages, results, context):
                                % (len(reds), ", ".join(mods), detail))
             else:
                 not_run.append("testtarget %s: %s" % (status, detail[:200]))
+            continue
+        if s == "portable":
+            if status == "NOTRUN":
+                not_run.append("portable %s: %s" % (status, detail[:200]))
+            else:
+                blocking.append("portable %s: %s" % (status, detail[:200]))
             continue
         if s == "replay":
             if re.search(r"no coverage (\d+)", detail) and not re.search(r"red [1-9]", detail):
@@ -527,6 +705,9 @@ def main():
         results["testtarget"] = (tt_status, tt_detail)
     if "architecture" in stages:
         results["architecture"] = stage_architecture(tree)
+    if "portable" in stages:
+        po_status, po_detail, _po_extra = stage_portable(tree, a.swift_home, a.jobs, sha)
+        results["portable"] = (po_status, po_detail)
     if "replay" in stages:
         results["replay"] = stage_replay()
 

@@ -10,9 +10,10 @@ machine:
     rig/verdict --tree DIR --sha SHA [--stub-set NAME] [--work DIR] [--out FILE] [--stages ...]
     rig/verdict --compare VERDICT-A VERDICT-B
 
-Five stages, each named in the verdict file: `syntax` (`syntaxgate --check-manifest`, then the parse),
+Six stages, each named in the verdict file: `syntax` (`syntaxgate --check-manifest`, then the parse),
 `typecheck` (the module pass, then `rig/gate`: prove-red, the witness, the baseline, per-file typecheck),
-`testtarget`, `architecture` (the tree's own `tools/architecture.py --integrity-only`) and `replay` (`rig run`).
+`testtarget`, `architecture` (the tree's own `tools/architecture.py --integrity-only`), `portable` (the tree's
+own `Tests/portable/run-all.sh`, every sub-suite, one line each) and `replay` (`rig run`).
 The file carries the tree, the stub set with its sha1, the declared-gap count, one line per stage, the
 provenance line and the boundary. It is committed where `SYNTAX-GATE.txt` is committed, beside the tree it
 measured.
@@ -198,3 +199,35 @@ commit_commit_RESTRICTED_LOCATOR=1` - and the file count moves by one, 35410 to 
 finding is a WARN by this tool's own table ("history is not rewritten, so the commit surface can only be a record of
 what happened"); the two FAILs are `RESTRICTED_ROW` rows that were already there: RETURNS-IN2TINCT.md:98 and
 docs/DISPATCH.tsv:1006. So the red predates this work and the manifest did not cause it.
+
+## The portable stage writes its own receipt
+
+`portable` runs the tree's runner, not a copy of its suites: a suite added to the tree is measured without a
+change here. The stage line carries `suites=N/M pass= fail= properties= mutants= elapsed=`, and the run also
+writes one row per suite into the tree's `architecture/rig-suites.tsv`:
+
+    suite                     runner  receipt                                       note
+    portable/FilmMaskRect     rig     tree=05f37acd0589 PASS p=16 m=4 t=32s        compiles real product sources
+
+The columns are suite, runner, receipt and note. The receipt is the tree's sha, the suite's own result, the
+property and mutant counts the suite printed (`-` when it states none, which is a source-wiring check rather
+than a runtime suite) and the runner's total time. The note names the cause: an absent input is a different
+sentence from a failed assertion, and a suite that cannot find a product file was never able to run.
+
+Nothing fills that file in by hand. It exists so the tree's own record can say "run by the rig" instead of "not
+run by the install", and only a run can make that claim. A row for a suite is replaced by the next run; rows for
+suites the run did not cover are left alone.
+
+A suite that could not run because the tree does not carry one of its inputs is `NOT_RUN` with the reason, never
+`FAIL`: a partial tree billed as a product defect is the wrong red this gate exists to avoid. Only a suite that
+ran and went red is `FAIL`. The stage line therefore carries three counts and the tree's own size:
+
+    portable FAIL suites=19 pass=3 fail=3 notrun=13 properties=34 mutants=7 elapsed=32s tree-sources=76 partial=yes
+
+Measured 2026-12-25 on the delivery package at `05f37acd05` (859 files, 76 app sources): 13 suites name a product
+file the package does not carry (`grep: ./Sources/gor/Stereo/Source.swift: No such file or directory` and the
+like) and are NOT_RUN. The three reds are the package's own gaps, not missing files: `SelectionOwner` compiles
+`EmbeddedVolumeState.swift` without the file that declares `ObservationStore` (the declaration is in the tree, the
+suite's compile line does not include it), and `ExportContainerPlanTS` and `MagnetZeroMag` extract a block whose
+declarations no longer match the tree (`ExportSourceStream` has no member `evidence`; `MagnetResult` is private).
+Those are suite-versus-tree mismatches to look at, and the stage names them instead of hiding them.
