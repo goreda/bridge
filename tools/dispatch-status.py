@@ -8,6 +8,10 @@ Four classes, and every row lands in exactly one of the first four or in `other`
                      (an empty pin is unbound-pin too: a row with no pin cannot bind its cut).
   unbound-path       a packet path is named and does not resolve at HEAD, or no packet path is named at all,
                      and the row is not in a terminal state.
+  returned-not-verified
+                     the card's row in `QUEUE-1NS.md` (or its own status cell) says `returned-not-verified`: the lab
+                     returned a read-only verdict and the executable acceptance was never run. A return that was not
+                     verified is not a return, and it is not "never sent" either.
   cut-unrecorded     the status cell is empty, a packet directory exists on disk for this card id, and no
                      returns/<card> directory exists: the card was cut and nothing records a send or a return.
   placed-unaccepted  the status cell is empty and no packet directory exists for this card id - rule 23's
@@ -66,8 +70,24 @@ def return_dirs():
     return {p.split('/')[1] for p in out.split('\n') if p.startswith('returns/') and p.count('/') >= 2}
 
 
-def classify(r, pdirs, rdirs):
+def rnv_cards():
+    try:
+        text = open('QUEUE-1NS.md', encoding='utf-8').read()
+    except OSError:
+        return set()
+    out = set()
+    for line in text.splitlines():
+        if 'returned-not-verified' not in line:
+            continue
+        for tok in re.findall(r'`([A-Za-z0-9][\w.-]{3,})`', line):
+            out.add(tok)
+    return out
+
+
+def classify(r, pdirs, rdirs, rnv):
     status = get(r, 5).strip()
+    if status.startswith('returned-not-verified') or (not status and get(r, 0).strip() in rnv):
+        return 'returned-not-verified'
     if not status:
         card = get(r, 0).strip()
         if card in pdirs and card not in rdirs:
@@ -94,21 +114,22 @@ def main():
         print('DISPATCH_STATUS_NOT_RUN no table at ' + a.dispatch)
         return 2
     rows = [cells(l) for l in open(a.dispatch, encoding='utf-8')][1:]
-    counts = {'bound': 0, 'unbound-pin': 0, 'unbound-path': 0, 'cut-unrecorded': 0,
-              'placed-unaccepted': 0, 'other': 0}
-    pdirs, rdirs = packet_dirs(), return_dirs()
+    counts = {'bound': 0, 'unbound-pin': 0, 'unbound-path': 0, 'returned-not-verified': 0,
+              'cut-unrecorded': 0, 'placed-unaccepted': 0, 'other': 0}
+    pdirs, rdirs, rnv = packet_dirs(), return_dirs(), rnv_cards()
     detail = {k: [] for k in counts}
     for r in rows:
-        c = classify(r, pdirs, rdirs)
+        c = classify(r, pdirs, rdirs, rnv)
         counts[c] += 1
         detail[c].append((get(r, 0), get(r, 3).strip()[:9], packet(r) or '-', get(r, 5).strip()[:60]))
     if a.rows:
         for d in detail.get(a.rows, []):
             print('\t'.join(d))
-    print('DISPATCH_STATUS rows=%d bound=%d unbound-pin=%d unbound-path=%d cut-unrecorded=%d '
-          'placed-unaccepted=%d other=%d'
+    print('DISPATCH_STATUS rows=%d bound=%d unbound-pin=%d unbound-path=%d returned-not-verified=%d '
+          'cut-unrecorded=%d placed-unaccepted=%d other=%d'
           % (len(rows), counts['bound'], counts['unbound-pin'], counts['unbound-path'],
-             counts['cut-unrecorded'], counts['placed-unaccepted'], counts['other']))
+             counts['returned-not-verified'], counts['cut-unrecorded'], counts['placed-unaccepted'],
+             counts['other']))
     if a.json:
         print(json.dumps({'rows': len(rows), **counts}))
     return 0
