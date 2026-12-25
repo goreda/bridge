@@ -443,6 +443,7 @@ def main():
     notreal_files = []
     cascade = 0
     cascade_after_platform = 0
+    cascade_sites = []
     first_platform_line = ""
     platform = 0
     stubgap = 0
@@ -596,6 +597,15 @@ def main():
             if casc:
                 real = [e for e in real if e not in casc]
                 cascade += len(casc)
+                # A cascade is a RELATION, not a class: the diagnostic only means something next to the site it
+                # is behind. This filter used to drop the string and keep the count, so 57 of 63 cascades were
+                # counted and never named (main, 2026-12-25: "cascade tek basina bir sinif degil bir ILISKI").
+                for e in casc:
+                    d = DIAG.match(e)
+                    cause = DIAG.match(objc[0]) if objc else None
+                    behind = "%s:%s" % (Path(cause.group(1)).name if cause else "unrecorded",
+                                        cause.group(2) if cause else "?")
+                    cascade_sites.append((f_orig, d.group(2) if d else "?", behind, e))
         # A platform limit (owner decision 2026-12-22): a framework member our stub declares, that
         # Linux cannot mark @objc, so an extension may not override it here although a Mac build can.
         # Counted only when the stub really declares that member; the member and its stub file are
@@ -731,6 +741,7 @@ def main():
                 why = first_platform_line
                 for e in amb:
                     d = DIAG.match(e)
+                    pcls("cascade")
                     print("perfile: cascade-after-platform %s:%s:%s - this file carries a platform diagnostic, "
                           "so an ambiguity here is downstream of it: %s"
                           % (f_orig, d.group(2) if d else "", d.group(3) if d else "", why[:110]))
@@ -824,6 +835,13 @@ def main():
     for f, line_no, sym in objc_sites:
         pcls("objc-site")
         print("perfile: objc-site %s:%d symbol=%s" % (f, line_no, sym))
+    for cf, cline, behind, ce in cascade_sites:
+        pcls("cascade")
+        print("perfile: cascade %s:%s behind %s %s" % (cf, cline, behind, ce))
+    for cname in sorted(context_names):
+        pcls("context")
+        print("perfile: context %s - declared in this tree; this run typechecks one file at a time, so the "
+              "declaration is outside what a primary-file pass can see" % cname)
 
     if args.classify:
         # A breakdown of the owners block, not a second judgement: every number below was decided in the
@@ -888,13 +906,25 @@ def main():
     # The check the printer owes the number: a class whose count is printed must have that many lines with
     # its name on them. "Sayi var ad yok" and "ad var sayi yok" are the same defect seen from two sides, and
     # this line refuses both (main, 2026-12-25).
+    # The check is only meaningful when this run printed class lines at all. Without --names nothing is
+    # printed, so comparing printed against declared would report every class as unnamed - a defect of the
+    # comparison, not of the run. The skip says which it is (measured 2026-12-25: real=0/1 on a run without
+    # --names, which reads as a missing name and is a missing flag).
+    if not args.names:
+        print("perfile: printed-class skipped (no --names: this run prints no class lines, so nothing is "
+              "unnamed and nothing is named)")
+        printed_real = PRINTED_CLASSES.get("real", 0)
     printed_real = PRINTED_CLASSES.get("real", 0)
     named = {"real": printed_real, "platform": PRINTED_CLASSES.get("platform", 0),
-             "stub-gaps": PRINTED_CLASSES.get("stub-gap", 0), "objc": PRINTED_CLASSES.get("objc-site", 0)}
-    declared = {"real": real_billed, "platform": platform, "stub-gaps": stubgap, "objc": len(objc_sites)}
-    mismatch = [(k, named[k], declared[k]) for k in named if named[k] != declared[k]]
-    print("perfile: printed-class %s" % " ".join(
-        "%s=%d/%d" % (k, named[k], declared[k]) for k in ("real", "platform", "stub-gaps", "objc")))
+             "stub-gaps": PRINTED_CLASSES.get("stub-gap", 0), "objc": PRINTED_CLASSES.get("objc-site", 0),
+             "cascade": PRINTED_CLASSES.get("cascade", 0), "context": PRINTED_CLASSES.get("context", 0)}
+    declared = {"real": real_billed, "platform": platform, "stub-gaps": stubgap, "objc": len(objc_sites),
+                "cascade": cascade, "context": context}
+    mismatch = [] if not args.names else [(k, named[k], declared[k]) for k in named if named[k] != declared[k]]
+    if args.names:
+        print("perfile: printed-class %s" % " ".join(
+            "%s=%d/%d" % (k, named[k], declared[k])
+            for k in ("real", "platform", "stub-gaps", "objc", "cascade", "context")))
     if mismatch:
         print("perfile: FAIL - a class was counted without being named: %s"
               % ", ".join("%s printed=%d declared=%d" % m for m in mismatch))
