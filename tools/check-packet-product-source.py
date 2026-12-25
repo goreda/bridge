@@ -305,7 +305,10 @@ def main(argv=None):
     # stale_basis and stale_und are counted only when they were measurable; see the guard above.
     stale = bool((have_gor and (stale_basis or stale_und)) or wrong_side or count_wrong)
     if corpus_mismatch:
-        return 0
+        # A run that could not read its input is not a pass (main, 2026-12-25). This branch printed NOT_RUN and
+        # returned 0, so a corpus the gate could not satisfy read as a green: the same fault as a gate that never
+        # ran wearing the name of one that did. It exits 2 now, which is "could not measure", not "measured clean".
+        return 2
     print("PRODUCT_SOURCE_" + ("RED" if (new or stale) else "OK"))
     return 1 if (new or stale) else 0
 
