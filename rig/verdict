@@ -272,6 +272,41 @@ def red_class(stage, status, detail, excluded):
     return "product"
 
 
+def tree_state(tree):
+    """The measured tree's own git state, so a run can be asked whether it wrote into what it measured.
+
+    On 2026-12-25 the portable stage wrote architecture/rig-suites.tsv (22 rows against 2 committed) and
+    architecture/rig-unmeasured-sources.tsv (not committed at all) into the tree it was measuring. The
+    manifest check caught the first and could not see the second, because an uncommitted file has no row to
+    compare: the file that is invisible is the dangerous one (main, 2026-12-25). The rule is now that the
+    measured tree is read-only for the duration of a run.
+    """
+    rc, out = run(["git", "-C", str(tree), "status", "--porcelain"], timeout=120)
+    if rc != 0:
+        return None
+    return sorted(l[3:].strip() for l in out.splitlines() if l.strip())
+
+
+def tree_writes(before, after):
+    if before is None or after is None:
+        return []
+    return [p for p in after if p not in before]
+
+
+def scrub_paths(line, tree, work):
+    """No absolute path leaves this file: a verdict carries identities, not the machine it ran on.
+
+    A bridge prepush rejected a verdict that carried `/tmp/dv/archive/gor` with PRODUCT_PATH_IN_RECORD, and it
+    was right: that string says nothing on another machine and everything about the box it ran on. The tree is
+    named by its sha and the work directory by `<work>/` (main, 2026-12-25: "verdikt bir YOL degil bir KIMLIK
+    tasir").
+    """
+    for prefix, name in ((str(work), "<work>"), (str(tree), "<tree>"), (str(Path(tree).parent), "<tree-parent>")):
+        if prefix and prefix != "/":
+            line = line.replace(prefix, name)
+    return re.sub(r"(?<![<\w])/(?:home|tmp|Users|var/folders)/\S+", "<abs-path>", line)
+
+
 def make_manifest(tree: Path, sha: str, out: Path):
     """The population is read from the tree at run time, never stored in this repository.
 
@@ -440,8 +475,12 @@ def stage_syntax(tree, manifest, swift_home, jobs):
     rc, out = run([sys.executable, HERE / "syntaxgate", "--tree", tree, "--manifest", manifest,
                    "--swift-home", swift_home], timeout=1800)
     parse = first(out, "syntaxgate: files=")
+    # The counts say how far the gate reached; they do not say what it reached. A reader who sees
+    # in_scope=77 outside_scope=1168 has to guess whether that is a scope or a hole, so the line names it.
+    scope = ("scope=app-target(Sources/gor) only: the Swift files outside it are covered by testtarget "
+             "and portable, not by this stage")
     if rc == 0 and parse:
-        return "PASS", parse.replace("syntaxgate: ", "") + "; " + pop.replace("syntaxgate: ", "")
+        return "PASS", parse.replace("syntaxgate: ", "") + "; " + pop.replace("syntaxgate: ", "") + "; " + scope
     if rc == 2:
         return "NOTRUN", "the parse gate could not run: " + (first(out, "syntaxgate:") or "no output")
     return "FAIL", "parse gate red: " + (parse.replace("syntaxgate: ", "") or first(out, "syntaxgate:"))
@@ -1509,6 +1548,10 @@ def main():
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--tree", default=os.environ.get("GOR_TREE", ""), help="product tree to measure")
     ap.add_argument("--sha", default="", help="the subject this verdict is about (a commit, a delivery id)")
+    ap.add_argument("--instrument-stale", action="append", default=[],
+                    help="stage=sha256[:ref] for a stage that is red because the instrument in the measured "
+                         "tree has a known fix in a lane. Not an excuse: every use carries a sha256 of the "
+                         "instrument that was measured, so the claim can be checked")
     ap.add_argument("--instrument-note", default="",
                     help="what produced this verdict, in the verdict: the patch, its sha256, its base, "
                          "and what it was and was not tested on - a verdict that cannot be attributed "
@@ -1593,6 +1636,7 @@ def main():
 
     results = {}
     testtarget_reds = []
+    tree_before = tree_state(tree)
     if "syntax" in stages:
         results["syntax"] = stage_syntax(tree, manifest, a.swift_home, a.jobs)
     if "typecheck" in stages:
@@ -1667,15 +1711,40 @@ def main():
         lines.append("delivery-blocking %s" % item)
     for item in not_run:
         lines.append("not-run %s" % item)
+    # Anything the run put into the tree it measured, named. An empty list is the only clean answer.
+    tree_after = tree_state(tree)
+    writes = tree_writes(tree_before, tree_after)
+    for w in writes:
+        lines.append("tree-write %s" % w)
+    if writes:
+        lines.append("tree-write-count %d (the measured tree is read-only for the duration of a run; a "
+                     "record file is committed after the run, not written during it)" % len(writes))
     # One word per red stage, so "RED" is not read as six defects when three are the packet's shape.
     excl_rows = []
     excl_file = Path(a.excluded_tsv) if a.excluded_tsv else (Path(tree).parent / "EXCLUDED-SOURCE.tsv")
     if excl_file.is_file():
         excl_rows = [l.split("\t")[0] for l in excl_file.read_text(errors="replace").splitlines()[1:]
                      if l.strip()]
+    # A stage can be red because the instrument it measured with is stale, and the fix is already in a lane.
+    # That is a named reason, not an excuse: it is only usable when the caller names the instrument's sha256,
+    # and the verdict prints it, so the next reader can check which version was measured (main, 2026-12-25:
+    # "instrument-stale bir mazeret degil, adi konmus bir sebep - ve her kullanimda bir sha ile birlikte
+    # gelir"). The word names the instrument, not its kind: the same case will come up for a stub set and
+    # for a gate tool, and a word per kind would need a new word each time.
+    stale = {}
+    for item in a.instrument_stale:
+        stage_name, _, spec = item.partition("=")
+        sha, _, ref = spec.partition(":")
+        stale[stage_name.strip()] = (sha.strip(), ref.strip())
     for s in stages:
         st, det = results.get(s, ("NOTRUN", "stage not run"))
-        if st != "PASS":
+        if st == "PASS":
+            continue
+        if s in stale:
+            sha, ref = stale[s]
+            lines.append("red-class %s instrument-stale instrument-sha256=%s%s" % (
+                s, sha or "unrecorded", (" ref=" + ref) if ref else ""))
+        else:
             lines.append("red-class %s %s" % (s, red_class(s, st, det, excl_rows)))
     lines += [
         measure_tree_source(a.source_root, tree),
@@ -1699,6 +1768,9 @@ def main():
     tree_out = Path(out_path) if inside_out else None
     if inside_out:
         out_path = Path(work) / Path(out_path).name
+    # Every line is scrubbed of machine paths on the way out, so a verdict can travel without carrying the
+    # box it was produced on.
+    lines = [scrub_paths(l, tree, work) for l in lines]
     write_verdict(out_path, lines)
     if verdict == "GREEN":
         TREE_KEEP = True
@@ -1716,21 +1788,26 @@ def main():
     # pre-run tree. Its name carries the TREE sha, not a commit sha, so it can be produced before the commit
     # exists: the delivery tree has been a tree with no verdict of its own since 02:35Z on 2026-12-25, which is
     # how "which gate ran on this sha" became unanswerable (main, 2026-12-25).
-    record = Path(tree) / "architecture" / ("gor-perfile-verdict-%s-%s.txt"
-                                            % ((tree_sha if tree_sha != "unrecorded" else sha)[:10] or "unrecorded",
-                                               socket.gethostname()))
+    # The record lives OUTSIDE the measured tree. Writing it inside was a deliberate decision on 2026-12-25
+    # and it was wrong in practice: ops found the tree dirty after a run and deleted the file, and a run that
+    # leaves debris in what it measured is the defect this whole night was about. The record is produced
+    # beside the verdict and committed separately, by a person, when it is wanted (main, 2026-12-25:
+    # "verdikt dosyasi agacin DISINDA uretilir; agaca yalniz ayri bir adimda, bilerek commit edilir").
+    record = Path(out_path).parent / ("gor-perfile-verdict-%s-%s.txt"
+                                      % ((tree_sha if tree_sha != "unrecorded" else sha)[:10] or "unrecorded",
+                                         socket.gethostname()))
     try:
-        record.parent.mkdir(parents=True, exist_ok=True)
         record.write_text("\n".join(lines) + "\n")
-        print("verdict: record %s (deliberate: commit this file with the landing; it is not part of the "
-              "pre-run tree)" % record)
+        print("verdict: record %s (outside the measured tree; commit it separately if it is wanted)"
+              % scrub_paths(str(record), tree, work))
     except OSError as e:
         print("verdict: record NOT written: %s" % e)
 
-    print("verdict: %s tree=%s stages=%s -> %s" % (verdict, sha, ",".join(stages), out_path))
+    print("verdict: %s tree=%s stages=%s -> %s" % (
+        verdict, sha, ",".join(stages), scrub_paths(str(out_path), tree, work)))
     for s in stages:
         st, det = results.get(s, ("NOTRUN", "stage not run"))
-        print("verdict:   %-12s %-7s %s" % (s, st, det))
+        print("verdict:   %-12s %-7s %s" % (s, st, scrub_paths(det, tree, work)))
     if red:
         print("verdict: red because %s" % ", ".join(red))
     print("verdict:   update-path %s %s" % (update_status, update_detail))
