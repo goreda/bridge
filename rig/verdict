@@ -838,14 +838,35 @@ def update_path_state(tree):
     if rc_git != 0:
         return "NOTRUN", ("the tree is not a git checkout, so the update path was not checked: the test resolves "
                           "the repository root with git rev-parse and this tree has none")
+    # The test runs the tree's own tools/architecture.py, and Python writes __pycache__ next to it. That is a
+    # write into the tree the rig is measuring, made by a subprocess the rig started, so it is the rig's to undo:
+    # on 2026-12-25 a packet cut from a working tree carried tools/__pycache__/architecture.cpython-310.pyc, a
+    # file the test itself had produced, and a run left the tree different from how it found it (main,
+    # 2026-12-25). Only .pyc files that did not exist before the run are removed, and the count is printed.
+    pycache_before = set(Path(tree).rglob("*.pyc"))
     rc, out = run([sys.executable, test], cwd=tree, timeout=1800)
+    pycache_after = set(Path(tree).rglob("*.pyc"))
+    new_pyc = sorted(pycache_after - pycache_before)
+    for p in new_pyc:
+        try:
+            p.unlink()
+        except OSError:
+            pass
+    for d in sorted({p.parent for p in new_pyc}, key=lambda d: -len(d.parts)):
+        try:
+            if d.is_dir() and not any(d.iterdir()):
+                d.rmdir()
+        except OSError:
+            pass
+    note = ("; removed %d .pyc the test wrote into the tree" % len(new_pyc)) if new_pyc else ""
     if rc == 0 and not re.search(r"^FAIL", out, re.M):
-        return "PASS", "the tree's own record test passes"
+        return "PASS", "the tree's own record test passes" + note
     bad = [l for l in out.splitlines() if l.startswith("FAIL") or "mismatch" in l]
     if bad:
-        return "FAIL", bad[0][:220]
+        return "FAIL", bad[0][:220] + note
     tail = [l for l in out.strip().splitlines() if l.strip()]
-    return "FAIL", "the test exited %d and its last line is: %s" % (rc, tail[-1][:200] if tail else "no output")
+    return "FAIL", ("the test exited %d and its last line is: %s"
+                    % (rc, tail[-1][:200] if tail else "no output")) + note
 
 
 def delivery_disposition(stages, results, context):
