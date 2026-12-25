@@ -1052,3 +1052,4 @@ implement-subtitle-cue-delivery-names-its-nil	1ns	2026-12-25T03:59:00+03:00	3e33
 implement-a-ledger-pin-that-does-not-resolve-is-red	desk				unrecorded			the desk	goreda/bridge								not-asked	-		unrecorded
 implement-the-landing-helper-can-land-a-move	desk	2026-12-25T08:01:00+03:00	afe6de60293d058bdbda73bdfcb4bf223428be85		unrecorded															unrecorded
 implement-the-landing-helper-cannot-land-a-pure-move	desk	2026-12-25T14:46:00+03:00			unrecorded	the desk		desk	bridge											unrecorded
+implement-a-gate-must-not-report-against-a-ref-it-cannot-resolve	desk	2026-12-25T14:37:00+03:00			unrecorded	the desk		desk	bridge											unrecorded
