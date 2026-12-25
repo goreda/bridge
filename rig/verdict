@@ -311,6 +311,16 @@ def stage_portable(tree, swift_home="", jobs=1, sha=""):
     env = dict(os.environ)
     if swift_home:
         env["PATH"] = str(Path(swift_home) / "usr" / "bin") + os.pathsep + env.get("PATH", "")
+    try:
+        return _stage_portable(tree, runner, d, swift_home, sha)
+    except ValueError as e:
+        return "NOTRUN", "the tree's suite-path mapping cannot be read: %s" % e, {}
+
+
+def _stage_portable(tree, runner, d, swift_home, sha):
+    env = dict(os.environ)
+    if swift_home:
+        env["PATH"] = str(Path(swift_home) / "usr" / "bin") + os.pathsep + env.get("PATH", "")
     t0 = time.time()
     # stderr merged into stdout, not captured apart: the runner writes its suite lines to stdout and every
     # suite's own failure detail to stderr, and concatenating the two streams puts each failure outside the
@@ -354,9 +364,11 @@ def stage_portable(tree, swift_home="", jobs=1, sha=""):
         detail += " unaccounted=%s" % ",".join(missing)
     unmeasured = write_unmeasured_sources(tree, sha)
     if unmeasured[1]:
-        detail += " unmeasured-sources=%d (resolved-by-path=%d resolved-by-mark=%d no-counterpart=%d) %s" % (
-            unmeasured[1], unmeasured[2], unmeasured[3], unmeasured[4], unmeasured[0])
-    receipt = write_suite_receipt(tree, out, verdicts, expected, sha, elapsed, sources)
+        detail += (" unmeasured-sources=%d (resolved-by-path=%d resolved-by-mark=%d macos-only=%d "
+                   "no-counterpart=%d) %s" % (unmeasured[1], unmeasured[2], unmeasured[3], unmeasured[4],
+                                              unmeasured[5], unmeasured[0]))
+    receipt = write_suite_receipt(tree, out, verdicts, expected, sha, elapsed, sources,
+                                  unmeasured[6] if len(unmeasured) > 6 else set())
     detail += " receipt=%s rows=%d" % (receipt[0], receipt[1])
     if failed or missing:
         if failed:
@@ -459,6 +471,27 @@ def prove_mismatch(tree, body):
     return False, ""
 
 
+APPKIT_BASE = ("NSObject", "NSView", "NSWindow", "NSViewController", "NSWindowController", "NSResponder",
+               "NSApplication", "NSTextField", "NSButton", "NSPanel", "NSMenu", "NSScrollView")
+
+
+def _appkit_type(tree, type_name):
+    """`(name, declaration line)` when the tree declares this type against AppKit, else None.
+
+    A type that inherits from an AppKit class cannot be measured on this host at all, whether or not the file a
+    suite names exists. The evidence is the declaration itself, read from the tree.
+    """
+    d = _tree_declaration(tree, type_name)
+    if not d:
+        return None
+    for line in d[1].splitlines():
+        if re.search(r"\b(class|struct|actor)\s+%s\b" % re.escape(type_name), line) and ":" in line:
+            for base in APPKIT_BASE:
+                if re.search(r"[:,\s]%s\b" % re.escape(base), line):
+                    return (type_name, line.strip()[:120])
+    return None
+
+
 def write_unmeasured_sources(tree, sha=""):
     """One row per product file the tree's own suites require and the tree does not carry.
 
@@ -475,14 +508,27 @@ def write_unmeasured_sources(tree, sha=""):
             wanted.setdefault(m.group(1), set()).add(f.parent.name)
     # A rename is product knowledge, so it lives in the tree, not in this rig: architecture/rig-suite-paths.tsv
     # (suite-path <TAB> real-path, or `-` for a name this tree has no counterpart for) is read when present.
+    # Five columns: suite-path, real-path, mark, state, reason. Three is the older shape and reads as `-` for
+    # the two it lacks; anything longer, or a state this rig does not know, is a format this run cannot judge,
+    # and it says so by name rather than reading half a file (main, 2026-12-25).
     mapping = {}
     mapfile = root / "architecture" / "rig-suite-paths.tsv"
     if mapfile.is_file():
-        for line in mapfile.read_text(errors="replace").splitlines():
+        for n, line in enumerate(mapfile.read_text(errors="replace").splitlines(), 1):
+            if not line.strip() or line.startswith("suite-path") or line.startswith("path"):
+                continue
             parts = [x.strip() for x in line.split("\t")]
-            if len(parts) >= 2 and not line.startswith("path"):
-                mapping[parts[0]] = (parts[1], parts[2] if len(parts) >= 3 else "")
-    rows, n_path, n_mark, n_none = [], 0, 0, 0
+            if len(parts) > 5:
+                raise ValueError("%s:%d has %d columns; the mapping has five (suite-path, real-path, mark, "
+                                 "state, reason)" % (mapfile.name, n, len(parts)))
+            while len(parts) < 5:
+                parts.append("-")
+            state = parts[3]
+            if state not in ("-", "", "macos-only"):
+                raise ValueError("%s:%d state=%r is not one this rig knows (- or macos-only)" % (mapfile.name, n, state))
+            mapping[parts[0]] = {"real": parts[1], "mark": parts[2], "state": state, "reason": parts[4]}
+    rows, n_path, n_mark, n_macos, n_none = [], 0, 0, 0, 0
+    macos_suites = set()
     for path, suites in sorted(wanted.items()):
         if (root / path).is_file():
             continue
@@ -491,12 +537,27 @@ def write_unmeasured_sources(tree, sha=""):
         # measured 2026-12-25, `Input.swift` is `Controller/Input.swift` and `MenuActions.swift` is
         # `App/MenuActions.swift`. Only a name that is nowhere in the tree is a real absence.
         base = Path(path).name
-        mapped, mark = mapping.get(path, ("", ""))
+        entry = mapping.get(path, {})
+        mapped, mark, state = entry.get("real", ""), entry.get("mark", ""), entry.get("state", "")
+        if state == "macos-only":
+            cls = "macos-only"
+            evidence = entry.get("reason") or "the mapping declares this entry macOS-only"
+            n_macos += 1
+            macos_suites.update(suites)
+            rows.append((path, ",".join(sorted(suites)), cls, evidence))
+            continue
         if mapped and mapped != "-" and (root / mapped).is_file():
             # The tree keeps a logical name as a MARK section inside a bigger file, so the name resolves to
             # (file, MARK line). A declared MARK that is not in the file is an error with its own name, never a
             # silent empty read: the rig does not extract, it only checks the section is there.
-            want = mark or base[:-len(".swift")]
+            if mark in ("", "-"):
+                # The whole file, not a section: the mapping resolved this name to a real path and nothing else.
+                cls = "resolved-by-path"
+                evidence = "real path: %s" % mapped
+                n_path += 1
+                rows.append((path, ",".join(sorted(suites)), cls, evidence))
+                continue
+            want = mark
             hit = None
             for i, line in enumerate((root / mapped).read_text(errors="replace").splitlines(), 1):
                 if line.lstrip("/ ").startswith("MARK") and want in line:
@@ -510,13 +571,28 @@ def write_unmeasured_sources(tree, sha=""):
                 cls = "no-counterpart"
                 evidence = "no such MARK: %s does not appear as a MARK in %s" % (want, mapped)
                 n_none += 1
-        elif mapped == "-":
-            cls = "no-counterpart"
-            evidence = "no counterpart in this tree (declared by the tree's own mapping)"
-            n_none += 1
+        elif mapped == "-" or not mapped:
+            # Not every name this tree lacks is missing: a type declared against AppKit cannot be measured on a
+            # Linux host at all, and that is a coverage fact rather than a gap (main, 2026-12-25). Proven from
+            # the declaration, not assumed from the name.
+            mac = _appkit_type(tree, base[:-len(".swift")])
+            if mac:
+                cls = "macos-only"
+                evidence = "%s is declared %s; AppKit is not available on this host" % mac
+                n_macos += 1
+            else:
+                cls = "no-counterpart"
+                evidence = ("no counterpart in this tree (declared by the tree's own mapping)" if mapped == "-"
+                            else "no counterpart in this tree")
+                n_none += 1
         else:
+            mac = _appkit_type(tree, base[:-len(".swift")])
             near = sorted(str(f.relative_to(root)) for f in (root / "Sources" / "gor").rglob(base))
-            if near:
+            if mac and not near:
+                cls = "macos-only"
+                evidence = "%s is declared %s; AppKit is not available on this host" % mac
+                n_macos += 1
+            elif near:
                 cls = "resolved-by-path"
                 evidence = "nearest real path: %s" % ", ".join(near[:2])
                 n_path += 1
@@ -530,10 +606,10 @@ def write_unmeasured_sources(tree, sha=""):
     if rows or out.is_file():
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text("\n".join([header] + ["\t".join(r) for r in rows]) + "\n")
-    return (str(out), len(rows), n_path, n_mark, n_none)
+    return (str(out), len(rows), n_path, n_mark, n_macos, n_none, macos_suites)
 
 
-def write_suite_receipt(tree, out, verdicts, expected, sha="", elapsed=0.0, sources=0):
+def write_suite_receipt(tree, out, verdicts, expected, sha="", elapsed=0.0, sources=0, macos_suites=None):
     """One row per suite in the tree's architecture/rig-suites.tsv: suite, runner, receipt, note.
 
     The run writes the row; nothing here is filled in by hand. The file exists so the tree's own record can say
@@ -574,6 +650,8 @@ def write_suite_receipt(tree, out, verdicts, expected, sha="", elapsed=0.0, sour
         fail = next((l for l in blocks.get(name, []) if l.startswith("FAIL")), "")
         if verdict == "NOT_RUN":
             note = ("product-file-absent: " + (absent or fail))[:140]
+            if macos_suites and name in macos_suites:
+                note = "macos-only: this suite's input is declared macOS-only, so it cannot be measured on this host"
         elif verdict == "MISMATCH":
             note = ("suite-coverage: " + prove_mismatch(tree, blocks.get(name, []))[1])[:200]
         elif verdict == "FAIL":

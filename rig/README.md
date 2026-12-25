@@ -240,22 +240,31 @@ is `Controller/Input.swift`, `UI/MenuActions.swift` is `App/MenuActions.swift`, 
 counterpart.
 
 A rename is product knowledge, so the mapping lives in the tree, not in this rig:
-`architecture/rig-suite-paths.tsv`, three columns - `suite-path`, `real-path`, `mark`. An empty or `-` mark means
-the whole file; a filled one means the MARK section of that name inside it, and the row carries the MARK's NAME,
-never a line number, because a line moves and a name does not. A declared MARK that is not in the file is
-`no-counterpart` with `no such MARK: <name> does not appear as a MARK in <file>` - an error with its own name, not
-a silent empty read. Without a mapping the rig falls back to matching by file name.
+`architecture/rig-suite-paths.tsv`, five columns - `suite-path`, `real-path`, `mark`, `state`, `reason`. An empty
+or `-` mark means the whole file; a filled one means the MARK section of that name inside it, and the row carries
+the MARK's NAME, never a line number, because a line moves and a name does not. `state` is `-` or `macos-only`, and
+`reason` says why in the tree's own words. A declared MARK that is not in the file is `no-counterpart` with
+`no such MARK: <name> does not appear as a MARK in <file>` - an error with its own name, not a silent empty read.
+A three-column file still reads (the two missing columns are `-`); a longer one, or a `state` this rig does not
+know, is a mapping it cannot judge: the stage is NOTRUN, the reason names the file, the line and the column count,
+and the command exits 2. A format that changes quietly is two sides reading different files.
 
 Every row is one of three classes, and the stage line counts them apart:
 
-    unmeasured-sources=15 (resolved-by-path=5 resolved-by-mark=8 no-counterpart=2)
+    unmeasured-sources=15 (resolved-by-path=5 resolved-by-mark=9 macos-only=1 no-counterpart=0)
 
 `resolved-by-path` is the same file under another directory, `resolved-by-mark` is a logical name the tree keeps
-as a MARK section, and `no-counterpart` is a name this tree does not hold at all. Measured 2026-12-25 on the
-delivery package: 8 names are MARK sections (`MPVCommand` and `PhotonLoadGeneration` in `Playback/MPV.swift`,
-`PhotonLookEnvelope`/`Capture`/`Snapshot` in `Export/Colour.swift`, `StereoDetection` and `StereoGeometry` in
-`ThreeD/Source.swift`, `VR180Controller` in `ThreeD/VR.swift`), 5 are files under another directory, and 2 have
-no counterpart.
+as a MARK section, `macos-only` is an entry the tree declares unmeasurable on a Linux host, and `no-counterpart` is
+a name this tree does not hold at all. Measured 2026-12-25 on the delivery package with the tree's own mapping: 9
+names are MARK sections (`MPVCommand` and `PhotonLoadGeneration` in `Playback/MPV.swift`, `PhotonLookEnvelope`/
+`Capture`/`Snapshot` in `Export/Colour.swift`, `StereoDetection` and `StereoGeometry` in `ThreeD/Source.swift`,
+`VR180Controller` in `ThreeD/VR.swift`, `MagnetBrowser` in `Media/Torrent.swift`), 5 are files under another
+directory, and 1 is macOS-only (`GorAVHostWindow`, declared against `NSWindowDelegate`).
+
+`macos-only` is not a red: it is a coverage fact, and it is written down so the thing that has to run on a Mac one
+day stays recorded. The suite that wanted it is marked in the receipt as
+`macos-only: this suite's input is declared macOS-only, so it cannot be measured on this host`, not as a missing
+file.
 
 The rig does not extract a section itself. The extraction idiom belongs to the tree's own portable suites (the
 same four lines `PhotonWire/run.sh` already uses), and when that idiom becomes one shared script the rig calls it:
