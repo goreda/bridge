@@ -770,8 +770,12 @@ def main():
             total += len(real)
             if not first:
                 first = real[0].split(": error: ", 1)[-1][:140]
-            print("perfile: RED %s errors=%d first=%s" % (
-                f_orig, len(real), real[0].split(": error: ", 1)[-1][:120]))
+            # unresolved=N on the RED line: a total of 205 unresolved diagnostics with no per-file split is a
+            # number nobody can use, and the class is already computed right here (unres). Printed even when it
+            # is 0, so a reader can tell "this file has no unresolved names" from "this build did not say"
+            # (main, 2026-12-25).
+            print("perfile: RED %s errors=%d unresolved=%d first=%s" % (
+                f_orig, len(real), len(unres), real[0].split(": error: ", 1)[-1][:120]))
             if args.names:
                 for e in real[:40]:
                     print("perfile:   " + e)
