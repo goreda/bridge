@@ -3,7 +3,7 @@
 Set: gor-stubs-20261222e plus `os`, added 2026-12-24. 34 Swift modules + 2 Clang modules (IOKit, OpenGL).
 
 `os` was added on 2026-12-24 to both this set and the default set, with the same bytes, because
-`Sources/gor/Core/Diag.swift` imports it and, with no `os` module at all, every one of the 75 manifest files
+`Diag.swift` imports it and, with no `os` module at all, every one of the 75 manifest files
 read as `blocked-by-module: os` and the typecheck lane measured nothing (0 of 75, measured 04:20Z on tree
 8bf5b58745). The delta table below is unchanged for every file that was already here: the module is new, not
 altered.
