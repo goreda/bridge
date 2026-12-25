@@ -583,10 +583,13 @@ def main():
                 m = CANNOT.search(e)
                 name = m.group(1) if m else ""
                 if m and (APPLE_TYPE.match(name) or APPLE_MODULE.match(name)):
-                    # An Apple symbol in a form the stub set does not carry: a stub gap, never a product
-                    # defect (WKWebView, CACurrentMediaTime, kCVPixelFormatType_*, Darwin).
+                    # An Apple symbol in a form the stub set does not carry: never a product defect
+                    # (WKWebView, CACurrentMediaTime, kCVPixelFormatType_*, Darwin). It is UNRESOLVED and
+                    # only unresolved: adding it to stub_names as well put one diagnostic in two counters,
+                    # so the classify line could print unresolved=0 while the guard billed eight of them
+                    # (measured 2026-12-25).
                     unres.append(e)
-                    stub_names.add(name)
+                    unresolved_names.add(name)
                 elif m and name_declared_in_tree(name):
                     ctx.append(e)
                     context_names.add(name)
@@ -600,6 +603,15 @@ def main():
                     if m:
                         product_names.add(m.group(1))
                         product_counts[m.group(1)] += 1
+            # Every diagnostic that reached this point goes into exactly one of the three lists, so the
+            # lists must add back up to what came in. This is the check a counter cannot make: a counter
+            # can be moved without moving a diagnostic, a list cannot (measured 2026-12-25).
+            if len(prod) + len(ctx) + len(unres) != len(real):
+                print("perfile: CLASSIFY-MISMATCH %s: %d diagnostic(s) in, %d classified (product %d, "
+                      "context %d, unresolved %d); a diagnostic was counted twice or lost, so no number "
+                      "here is safe" % (f_orig, len(real), len(prod) + len(ctx) + len(unres),
+                                         len(prod), len(ctx), len(unres)))
+                return 3
             unresolved += len(unres)
             context += len(ctx)
             real = prod
@@ -642,11 +654,6 @@ def main():
         for kind, names in (("product", product_names), ("stub", stub_names), ("context", context_names)):
             if names:
                 print("perfile:   %s: %s" % (kind, ", ".join(sorted(names))))
-        if platform + cascade + stubgap + context + unresolved + len(objc_sites) > total:
-            print("perfile: CLASSIFY-MISMATCH the classes bill more diagnostics than the run saw "
-                  "(classes=%d billed=%d); the block and the breakdown have drifted apart and no number "
-                  "here is safe" % (platform + cascade + stubgap + context + unresolved + len(objc_sites), total))
-            return 3
     # The billed set is every diagnostic this run saw, not the ones left after the carve-outs: the block
     # below subtracts each class from it, and subtracting a class from a total that already excluded it is
     # how the block came to report real=0 while --classify named 36 product symbols (main, 2026-12-25).
@@ -655,6 +662,19 @@ def main():
     # of them outside the arithmetic - and then a reader adds owners[objc] to errors and gets a number
     # nobody stands behind (measured 2026-12-25: sites 172, all_errors 156).
     total = len(all_errors) + len(objc_sites)
+
+    # The guard belongs here, after the full count, and not inside the --classify block where it was: there
+    # `total` still held the loop's product remainder, so it compared the carve-outs against a total that
+    # already excluded them and refused a run whose numbers agreed (measured 2026-12-25: classes=42,
+    # billed=35, on a run that saw 77 = 35 product + 17 platform + 17 stub-gaps + 8 unresolved). A
+    # diagnostic is billed once: every class plus the remainder must sum to the count this run saw.
+    carve = platform + cascade + stubgap + context + unresolved + len(objc_sites)
+    real_billed = total - carve
+    if real_billed < 0:
+        print("perfile: CLASSIFY-MISMATCH the classes bill more diagnostics than the run saw (classes=%d "
+              "billed=%d); the block and the breakdown have drifted apart and no number here is safe"
+              % (carve, total))
+        return 3
 
     # The printed set and the billed set are two different numbers, and a reader who quotes the first as
     # the second reports nearly three times what this gate attributes (measured 2026-12-25: 875 printed
@@ -667,6 +687,10 @@ def main():
         total, accepted_total, max(0, total - platform - cascade - stubgap - context - unresolved - len(objc_sites)), platform,
         len(objc_sites), cascade, stubgap,
         context, unresolved, first or "-"))
+    print("perfile: classify-sum real=%d + platform=%d + objc=%d + cascade=%d + stub-gaps=%d + context=%d "
+          "+ unresolved=%d = %d = errors=%d" % (
+              real_billed, platform, len(objc_sites), cascade, stubgap, context, unresolved,
+              real_billed + carve, total))
     # Provenance, on every run: a count without the tree and the stub set it was measured against
     # reads as a contradiction the moment someone else measures a different tree (2026-12-22).
     def _tree_id():
