@@ -48,6 +48,18 @@ import sys
 
 ROOT = pathlib.Path(os.environ.get("CUT_ROOT") or pathlib.Path(__file__).resolve().parent.parent)
 SOURCE_EXT = {".mjs", ".js", ".ts", ".tsx", ".lua", ".c", ".h", ".rs"}
+
+# A source extension over bytes that are not text is a media file wearing the extension, and the class is named
+# rather than excused (2026-12-26). The tree carried 24 of them: an FFmpeg return's HLS segments are `.ts`, and
+# `.ts` is TypeScript here, so 24 transport streams sat in the debt list as product source for a day. The rule is
+# the bytes, not the name: a NUL byte in the first 8000 means this is not source, and the path is printed as
+# MEDIA_BYTES so a reader can disagree with the judgement rather than with a mystery.
+def binary_source_named(path):
+    try:
+        with open(path, "rb") as h:
+            return b"\x00" in h.read(8000)
+    except OSError:
+        return False
 GUARDED = {".swift", ".py"}
 HARNESS = re.compile(r"^(check\.py|mutate\.py|arm-gate\.py|check_[a-z0-9_]+\.py|mutate_[a-z0-9_]+\.py|witness-[a-z0-9_-]+\.swift)$")
 BASELINE = "tools/no-product-source-baseline.txt"
@@ -267,13 +279,13 @@ def code_block_of_product(text):
     return None
 
 
-def is_product_source(rel, name):
+def is_product_source(rel, name, root):
     parts = rel.split("/")
     if "files" in parts and "Sources" in parts:
         return True
     ext = pathlib.Path(name).suffix.lower()
     if ext in SOURCE_EXT:
-        return True
+        return not binary_source_named(pathlib.Path(root) / rel)
     return ext in GUARDED and not HARNESS.match(name)
 
 
@@ -285,6 +297,7 @@ def scan(dirs, root):
     errors = errors + allow_errors
     lines, bad = list(errors), len(errors)
     checked = excused = changed = violations = allowlisted = 0
+    media_bytes = 0
     diff_findings = block_findings = 0
     findings = []
     seen = set()
@@ -325,7 +338,13 @@ def scan(dirs, root):
                     findings.append(("CODE_BLOCK_OF_PRODUCT", rel,
                                      "holds a fenced block of %d lines of code (%r): more than 20 lines of product "
                                      "code may not be public" % (n_lines, marker)))
-            if not is_product_source(rel, f.name):
+            if binary_source_named(f) and pathlib.Path(rel).suffix.lower() in SOURCE_EXT:
+                media_bytes += 1
+                lines.append("MEDIA_BYTES %s a source extension over bytes that are not text (a NUL byte in the "
+                             "first 8000): a media file, counted and named, not product source and not excused"
+                             % rel)
+                continue
+            if not is_product_source(rel, f.name, root):
                 # Content, not path: a fixture-shaped name over product bytes is the exact shape this gate exists
                 # for, so the markers are read out of any file small enough to be text.
                 if f.stat().st_size <= 2_000_000:
@@ -403,7 +422,7 @@ def scan(dirs, root):
               "debt_carried": carried, "debt_fixed": len(fixed), "debt_rows": len(debt),
               "debt_declared": declared if declared is not None else -1,
               "allowlisted": allowlisted, "diff_findings": diff_findings, "block_findings": block_findings,
-              "unseen": len(unseen), "table_rows": len(table), "bad": bad,
+              "unseen": len(unseen), "table_rows": len(table), "bad": bad, "media_bytes": media_bytes,
               "provenance_checked": prov_checked, "provenance_failed": prov_failed,
               "provenance_not_checked": prov_not_checked}
     return counts, lines, (1 if bad else 0)
@@ -545,12 +564,12 @@ def main(argv):
               "not passed" % ", ".join(str(d) for d in dirs))
         return 1
     print("no_product_source files=%d violations=%d excused=%d changed=%d unseen=%d table_rows=%d "
-          "allowlisted=%d diffs=%d blocks=%d debt_carried=%d debt_rows=%d debt_declared=%d "
+          "allowlisted=%d diffs=%d blocks=%d media_bytes=%d debt_carried=%d debt_rows=%d debt_declared=%d "
           "debt_fixed=%d "
           "provenance_checked=%d provenance_failed=%d provenance_not_checked=%d"
           % (counts["files"], counts["violations"], counts["excused"], counts["changed"], counts["unseen"],
              counts["table_rows"], counts["allowlisted"], counts["diff_findings"], counts["block_findings"],
-             counts["debt_carried"], counts["debt_rows"], counts["debt_declared"], counts["debt_fixed"],
+             counts["media_bytes"], counts["debt_carried"], counts["debt_rows"], counts["debt_declared"], counts["debt_fixed"],
              counts["provenance_checked"], counts["provenance_failed"],
              counts["provenance_not_checked"]))
     if rc:
