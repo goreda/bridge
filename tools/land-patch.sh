@@ -92,12 +92,25 @@ echo "STAT-OK $actual"
 NO_SOURCE=tools/check-bridge-no-source.py
 if [ -f "$NO_SOURCE" ]; then
   mapfile -t staged_paths < <(git diff --cached --name-only)
-  if [ "${#staged_paths[@]}" -gt 0 ]; then
-    if ! python3 "$NO_SOURCE" --paths "${staged_paths[@]}"; then
+  # A deletion carries no content, so there is nothing for this check to read: it is passed by name, not by a
+  # silence. Only the paths that still exist are judged, and a commit of nothing but deletions says so.
+  present=()
+  for staged in "${staged_paths[@]}"; do
+    [ -f "$staged" ] && present+=("$staged")
+  done
+  if [ "${#present[@]}" -gt 0 ]; then
+    python3 "$NO_SOURCE" --paths "${present[@]}"
+    ns=$?
+    if [ "$ns" -eq 1 ]; then
       echo "land-patch: NO-SOURCE GATE REFUSED this commit - a path above carries product source or a product path in a record; nothing was committed, nothing was pushed"
       exit 5
+    elif [ "$ns" -ne 0 ]; then
+      echo "land-patch: NO-SOURCE GATE DID NOT MEASURE (checker exit $ns) - a run that could not read its input is a stop, not a pass; nothing was committed"
+      exit 5
     fi
-    echo "NO-SOURCE GATE PASS ${#staged_paths[@]} path(s)"
+    echo "NO-SOURCE GATE PASS ${#present[@]} path(s)"
+  elif [ "${#staged_paths[@]}" -gt 0 ]; then
+    echo "NO-SOURCE GATE SKIP - all ${#staged_paths[@]} path(s) in this commit are deletions, so there is no content to judge"
   fi
 else
   echo "land-patch: NO-SOURCE GATE NOT RUN - $NO_SOURCE is not in this repository, so this is not the bridge"
