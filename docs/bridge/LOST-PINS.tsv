@@ -1,0 +1,6 @@
+# pins that are unrecoverable from this record, one line each, so every run says them once.
+# Measured 2026-12-25 07:10: absent from the desk clone, and the bridge answered 'upload-pack: not our ref'.
+# A row here is a loss, not a warning: it is printed on every run so the day someone finds the commit
+# elsewhere, its place in the record is known.
+# sha	card	what_is_known
+7e9446b5ad60f754163ac6e1a0139277cc252b42	1ns-001c	pin 7e9446b5a cannot be recovered: not in any clone, origin answers 'not our ref'; the card's packet is unrecoverable from this record

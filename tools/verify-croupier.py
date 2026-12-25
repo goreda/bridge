@@ -152,6 +152,49 @@ def pinned_by_asset(repo, sha):
     return False
 
 
+def fetch_url():
+    """A URL to fetch single commits from, when this clone has no origin remote."""
+    return os.environ.get("BRIDGE_FETCH_URL", "").strip()
+
+
+def fetch_commit(repo, sha):
+    """Try to bring one commit in. Returns 'fetched', 'not-on-origin', 'no-remote' or 'failed'."""
+    url = fetch_url()
+    args = ["git", "-C", repo, "fetch", "--no-tags", "--quiet"]
+    args += [url, sha] if url else ["origin", sha]
+    cp = subprocess.run(args, capture_output=True, text=True)
+    if cp.returncode == 0:
+        return "fetched"
+    err = (cp.stderr or "") + (cp.stdout or "")
+    if "not our ref" in err or "couldn't find remote ref" in err:
+        return "not-on-origin"
+    if "does not appear to be a git repository" in err:
+        return "no-remote"
+    return "failed"
+
+
+def lost_pins(repo):
+    """Rows of docs/bridge/LOST-PINS.tsv: pins that are unrecoverable, said once on every run."""
+    text = None
+    cp = subprocess.run(["git", "-C", repo, "show", "HEAD:docs/bridge/LOST-PINS.tsv"],
+                        capture_output=True, text=True)
+    if cp.returncode == 0:
+        text = cp.stdout
+    else:
+        path = os.path.join(repo, "docs", "bridge", "LOST-PINS.tsv")
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as f:
+                text = f.read()
+    rows = []
+    for line in (text or "").splitlines():
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        cells = line.split("\t")
+        if len(cells) >= 3 and cells[0].strip():
+            rows.append((cells[0].strip(), cells[1].strip(), cells[2].strip()))
+    return rows
+
+
 def find_root(explicit):
     if explicit:
         return os.path.abspath(explicit)
@@ -735,8 +778,21 @@ def main():
     # a pass. The path cannot be checked (the card file is gone), but the pin can: is it here, is it pre-rewrite, and
     # is it carried by a ref or by PIN-ASSETS.tsv (main, 2026-12-25 07:09).
     dskipped_measured = []
+    dsk_not_origin = []
+    dsk_no_remote = []
     for card, pc in dskipped:
         present = commit_present(BR, pc)
+        if not present:
+            # Two different facts, two sentences: a commit this clone never fetched, and a commit nobody can fetch.
+            # The first is the box's gap and a fetch closes it; the second is a loss in the record (main, 2026-12-25
+            # 07:10, after seven of eight "absent" pins arrived by URL).
+            outcome = fetch_commit(BR, pc)
+            if outcome == "fetched":
+                present = commit_present(BR, pc)
+            elif outcome == "not-on-origin":
+                dsk_not_origin.append((card, pc))
+            else:
+                dsk_no_remote.append((card, pc))
         pre = on_origin_line(pc) if present else None
         held = (pin_ref_present(BR, pc) or pinned_by_asset(BR, pc)) if present else None
         dskipped_measured.append((card, pc, present, pre, held))
@@ -746,12 +802,18 @@ def main():
         print(f"skipped pins: {len(dskipped_measured)} rows carry a commit and no card file; "
               f"in-this-clone {len(dskipped_measured) - len(dsk_absent)}, "
               f"pre-rewrite {sum(1 for x in dskipped_measured if x[3] is False)}, "
-              f"unpinned {len(dsk_unpinned)}, unmeasured {len(dsk_absent)}")
+              f"unpinned {len(dsk_unpinned)}, not-on-origin {len(dsk_not_origin)}, "
+              f"reachability-unmeasured {len(dsk_no_remote)}")
     for card, pc, _p, _pre, _h in dsk_unpinned[:20]:
         print(f"DISPATCH_SKIPPED_PIN_UNPINNED {card} {pc} carried by no ref and not named in PIN-ASSETS.tsv")
-    for card, pc, _p, _pre, _h in dsk_absent[:20]:
-        print(f"DISPATCH_SKIPPED_PIN_UNMEASURED {card} {pc} not-in-this-clone "
-              f"(the fetch remedy needs an origin remote; measured 2026-12-25: two of eight arrived by URL)")
+    for card, pc in dsk_not_origin[:20]:
+        print(f"PIN_NOT_ON_ORIGIN {card} {pc} absent from this clone and origin answers \"not our ref\"")
+    for card, pc in dsk_no_remote[:20]:
+        print(f"PIN_UNMEASURED_NO_ORIGIN {card} {pc} not in this clone; no origin remote or "
+              f"BRIDGE_FETCH_URL here, so reachability was not measured")
+    lost = lost_pins(BR)
+    for sha, card, why in lost:
+        print(f"LOST_PIN {sha} {card} {why}")
     dpre = []
     for card, p, pc in dspecs:
         oid = dout.get(f"{pc}:{p}")
@@ -820,6 +882,7 @@ def main():
           f"cut_unreadable={len(cut_unreadable)} "
           f"first: {', '.join(dskip_names) or '-'}) wrong {len(dwrong)}"
           + (f" pre_rewrite_pin {len(dpre)}" if dpre else "")
+          + (f" lost_pin {len(lost)}" if lost else "")
           + (f" no_path {len(dpathless)}" if dpathless else "")
           + (f" unverified {dunverified}" if dunverified else "")
           + (f" (fetched {dfetched} commits this clone did not carry)" if dfetched else ""))
