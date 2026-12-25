@@ -24,6 +24,7 @@ import re
 import subprocess
 import sys
 import tarfile
+import time
 from pathlib import Path
 
 # A macOS-versus-Linux difference in the standard libraries: the declaration exists on a Mac and does
@@ -76,6 +77,40 @@ def run(cmd, timeout=600):
         return 124, (e.stdout or "") if isinstance(e.stdout, str) else ""
 
 
+STAMP = "BUILD-STAMP"
+STALE = "STALE"
+
+
+def stamp_stubmod(stubmod: Path, status: str, stubs: Path, modules: str, note: str = ""):
+    """The stub module directory's own record of how it was built.
+
+    A directory of .swiftmodules is an instrument, and the instrument a recorded measurement used is
+    evidence: its numbers cannot be re-derived once the directory is rebuilt in place. On 2026-12-25 a
+    failed compile was written over AppKit.swiftmodule in the directory a recorded run had used, and that
+    run's number could not be reproduced afterwards (main, 2026-12-25: "kayitli bir olcumde kullanilan
+    enstruman dizini kanittir").
+
+    So the directory carries a stamp, and freshness is read from the stamp and never from an exit code: the
+    build loop below can exit 0 over a set that was only partly built, because a module already present is
+    not attempted again, and a caller that read that exit code called it "compiled" (main, 2026-12-25). A
+    build that fails outright also leaves a STALE marker: a half-built directory that still holds
+    AppKit.swiftmodule passes the is_file() test that decides whether to build at all, so it would be reused
+    as if it were whole.
+    """
+    body = "built=%s\nstatus=%s\nstubs=%s\nmodules=%s\nnote=%s\n" % (
+        time.strftime("%Y-%m-%dT%H:%M:%S%z"), status, stubs, modules, note)
+    try:
+        stubmod.mkdir(parents=True, exist_ok=True)
+        (stubmod / STAMP).write_text(body)
+        marker = stubmod / STALE
+        if status == "failed":
+            marker.write_text(body)
+        elif marker.is_file():
+            marker.unlink()
+    except OSError as e:
+        print("apptarget: could not stamp %s: %s" % (stubmod, e), file=sys.stderr)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tree", default=os.environ.get("GOR_TREE", ""),
@@ -84,6 +119,9 @@ def main():
                     help="app target source dir, repeatable (default: <tree>/Sources/gor)")
     ap.add_argument("--stubs", default=str(Path(__file__).resolve().parent / "swift-check" / "stubs"))
     ap.add_argument("--work", default=str(Path(__file__).resolve().parent / ".swiftcheck"))
+    ap.add_argument("--stub-modules", default="",
+                    help="directory the stub set is built into (default: <work>/stubmod); a caller that "
+                         "keeps recorded runs as evidence points this at a fresh directory per run")
     ap.add_argument("--swift-home", default=os.environ.get(
         "SWIFT_HOME", str(Path.home() / ".swift-check" / "swift-6.0.3-RELEASE-ubuntu22.04")))
     ap.add_argument("--ffmpeg", default="", help="vendored ffmpeg tarball or include dir")
@@ -132,7 +170,7 @@ def main():
     sha = out.strip() if rc == 0 and out.strip() else (args.sha or tree.name)
 
     work = Path(args.work)
-    stubmod = work / "stubmod"
+    stubmod = Path(args.stub_modules) if args.stub_modules else work / "stubmod"
     modout = work / "appmod"
     stubout = work / "stubout"
     cache = work / "module-cache"
@@ -153,6 +191,12 @@ def main():
                 stale.unlink()
             except OSError:
                 pass
+    if (stubmod / STALE).is_file():
+        # A directory whose build failed is unusable, and it must not be reused because the failure left
+        # AppKit.swiftmodule behind: the number it would produce is a number about a half-built set.
+        print("apptarget: REFUSED - the stub module directory %s is marked STALE: %s" % (
+            stubmod, " ".join((stubmod / STALE).read_text(errors="replace").split())), file=sys.stderr)
+        return 2
     if not (stubmod / "AppKit.swiftmodule").is_file():
         # The stub set is built here when it is missing, so one command is enough on a cold machine:
         # each stubs/<Module>/<Module>.swift is compiled to a .swiftmodule, retried in rounds because a
@@ -180,9 +224,16 @@ def main():
         failed_stubs = [n for n, _ in pending]
         if not (stubmod / "AppKit.swiftmodule").is_file():
             print("apptarget: stub set failed to build: %s" % ", ".join(failed_stubs[:8]), file=sys.stderr)
+            stamp_stubmod(stubmod, "failed", Path(args.stubs),
+                          "%d/%d" % (len(built_stubs), len(built_stubs) + len(failed_stubs)),
+                          "stub set did not build: " + ", ".join(failed_stubs[:8]))
             return 2
         print("apptarget: stub set built %d module(s)%s" % (
             len(built_stubs), (", failed: " + ", ".join(failed_stubs)) if failed_stubs else ""), file=sys.stderr)
+        stamp_stubmod(stubmod, "partial" if failed_stubs else "ok", Path(args.stubs),
+                      "%d/%d" % (len(built_stubs), len(built_stubs) + len(failed_stubs)),
+                      ("stub set built; failed: " + ", ".join(failed_stubs)) if failed_stubs
+                      else "stub set built")
 
     # Vendored ffmpeg: a tarball is extracted once, because CFFmpeg's shim includes avformat.h from it.
     ffinc = None
@@ -491,8 +542,8 @@ def main():
             line += "verdict=error %s:%s:%s: %s " % (
                 Path(m.group(1)).name if m else first, m.group(2) if m else "",
                 m.group(3) if m else "", m.group(4) if m else "")
-        line += "files=%d/%d modules=%d/%d ffmpeg=%s" % (measured, len(app_files), len([m for m in built if m not in stubbed]), len(mods),
-                                                         "yes" if ffinc else "no")
+        line += "files=%d/%d modules=%d/%d ffmpeg=%s stubmod=%s" % (measured, len(app_files), len([m for m in built if m not in stubbed]), len(mods),
+                                                         "yes" if ffinc else "no", stubmod)
         if stubbed:
             line += " stubbed=%s" % ",".join(sorted(stubbed))
         if errs:

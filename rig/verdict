@@ -139,6 +139,62 @@ def declared_gap_symbols(stubset: Path):
     return syms
 
 
+def fresh_stubmod_dir(work: Path):
+    """A stub module directory that does not exist yet.
+
+    The instrument a recorded measurement used is evidence, so a run never rebuilds into the directory an
+    earlier run's numbers came from: it takes the next free name (<work>/stubmod, stubmod-2, stubmod-3...).
+    On 2026-12-25 a failed compile was written over AppKit.swiftmodule in the directory a recorded run had
+    used, and that run's number could not be reproduced afterwards - 16 became 11, then 12 with a fresh
+    module, and the module the 16 came from no longer existed (main, 2026-12-25: "kayitli bir olcumde
+    kullanilan enstruman dizini kanittir. Yeniden derleme onun UZERINE YAZMAZ, yeni bir dizine yazar").
+    """
+    work = Path(work)
+    cand = work / "stubmod"
+    n = 1
+    while cand.exists():
+        n += 1
+        cand = work / ("stubmod-%d" % n)
+    return cand
+
+
+def instrument_line(diag, set_sha1, stubmod, built, stub_build=""):
+    """The instrument that produced a diagnostic count, on the same line as the count.
+
+    "Ayni dosya, ayni set, farkli modul durumlari: 16, 11, 12. Fark olculmedi; sebep modul durumu, sembol
+    degil" (main, 2026-12-25). A count without the module it was measured against cannot be checked or
+    reproduced, so every typecheck line carries diag=, stubset=, stubmod= and built=.
+    """
+    parts = ["diag=%s" % (diag or "unrecorded"), "stubset=%s" % (set_sha1 or "unrecorded"),
+             "stubmod=%s" % stubmod, "built=%s" % built]
+    if stub_build and stub_build != "ok":
+        parts.append("stub-build=%s" % stub_build)
+    return " ".join(parts)
+
+
+def read_stub_build(stubmod):
+    """The stub set build's own status, read from the directory's stamp - never from an exit code."""
+    f = Path(stubmod) / "BUILD-STAMP"
+    if not f.is_file():
+        return "unstamped"
+    for line in f.read_text(errors="replace").splitlines():
+        if line.startswith("status="):
+            return line.split("=", 1)[1].strip() or "unrecorded"
+    return "unstamped"
+
+
+def stamp_run(stubmod, status, stubset, modules, diag):
+    """Write this run's own record into the instrument directory it used."""
+    try:
+        Path(stubmod).mkdir(parents=True, exist_ok=True)
+        (Path(stubmod) / "RUN-STAMP").write_text(
+            "built=%s\nstatus=%s\nstubset=%s\nmodule-pass=%s\ndiag=%s\nhost=%s\n" % (
+                time.strftime("%Y-%m-%dT%H:%M:%S%z"), status, stubset, modules, diag,
+                socket.gethostname()))
+    except OSError as e:
+        print("verdict: could not stamp %s: %s" % (stubmod, e), file=sys.stderr)
+
+
 def make_manifest(tree: Path, sha: str, out: Path):
     """The population is read from the tree at run time, never stored in this repository.
 
@@ -314,13 +370,17 @@ def stage_syntax(tree, manifest, swift_home, jobs):
     return "FAIL", "parse gate red: " + (parse.replace("syntaxgate: ", "") or first(out, "syntaxgate:"))
 
 
-def stage_typecheck(tree, manifest, stubset, work, stub_set_name, jobs, ffmpeg="", swift_home=""):
+def stage_typecheck(tree, manifest, stubset, work, stub_set_name, jobs, ffmpeg="", swift_home="",
+                    set_sha1=""):
     """The module pass, then the gate. Both are needed: perfile cannot attribute a file whose module
     never built, and a module pass alone cannot attribute a diagnostic to one file."""
     work = Path(work)
     work.mkdir(parents=True, exist_ok=True)
+    # A fresh stub module directory per run: the directory a recorded number came from is evidence, and
+    # rebuilding into it destroys the instrument that number belongs to.
+    stubmod = fresh_stubmod_dir(work)
     mp_cmd = [sys.executable, HERE / "apptarget", "--tree", tree, "--module-pass", "--stub-missing",
-              "--work", work]
+              "--work", work, "--stub-modules", str(stubmod)]
     # The module pass compiles, so it needs the same toolchain the syntax stage was given: without this the
     # pass silently falls back to apptarget's default (~/.swift-check/...) and a missing toolchain there reads
     # as "modules=?/?" - a rig gap wearing the shape of a tree that would not compile.
@@ -330,6 +390,9 @@ def stage_typecheck(tree, manifest, stubset, work, stub_set_name, jobs, ffmpeg="
         mp_cmd += ["--ffmpeg", ffmpeg]
     rc, out = run(mp_cmd, timeout=3600)
     summary = first(out, "apptarget: tree=") or first(out, "apptarget:")
+    used = re.search(r"stubmod=(\S+)", summary or "")
+    stubmod_used = used.group(1) if used else str(stubmod)
+    built_at = time.strftime("%Y-%m-%dT%H:%M:%S%z")
     mods = re.search(r"modules=(\d+)/(\d+)", summary or "")
     stubbed = re.search(r"stubbed=([^ ]*)", summary or "")
     stubbed_names = [s for s in (stubbed.group(1) if stubbed else "").split(",") if s]
@@ -337,11 +400,17 @@ def stage_typecheck(tree, manifest, stubset, work, stub_set_name, jobs, ffmpeg="
         (mods.group(1) + "/" + mods.group(2)) if mods else "?/?",
         ",".join(stubbed_names) if stubbed_names else "none")
     if rc != 0 and not summary:
-        return "NOTRUN", "the module pass did not report: " + (first(out, "apptarget:") or "no output"), {}
+        # No report at all: killed (the sandbox, or the kernel), not measured. The directory says so, so the
+        # next reader cannot take it for a finished instrument.
+        stamp_run(stubmod_used, "killed", stubset, "module-pass=no-report", "unrecorded")
+        return "NOTRUN", ("the module pass did not report: " + (first(out, "apptarget:") or "no output")
+                          + "; " + instrument_line("unrecorded", set_sha1, stubmod_used, "oom-killed",
+                                                   read_stub_build(stubmod_used))), \
+               {"stubmod": stubmod_used}
 
     perfile_cmd = " ".join([sys.executable, str(HERE / "perfile"),
                             "--stubs", str(stubset),
-                            "--stub-modules", str(work / "stubmod"),
+                            "--stub-modules", stubmod_used,
                             "--modules", str(work / "appmod"),
                             "--work", str(work),
                             "--swift-home", str(swift_home),
@@ -368,16 +437,26 @@ def stage_typecheck(tree, manifest, stubset, work, stub_set_name, jobs, ffmpeg="
     if "INVALID RUN" in out:
         status = "NOTRUN"
         detail = "the run-validity witness compiled clean; nothing was measured"
-    return status, module_line + "; " + detail, {"stub-modules": stubbed_names,
-                                                 "counts": counts, "provenance": prov.strip()}
+    # The count and the instrument that produced it, on one line: the gate's own summary carries errors=, and
+    # the stub module directory carries its build stamp. Neither is read from an exit code.
+    diag = ""
+    m2 = re.search(r"\berrors=(\d+)", gline or "")
+    if m2:
+        diag = m2.group(1)
+    stub_build = read_stub_build(stubmod_used)
+    stamp_run(stubmod_used, "ok" if diag else "unreported", stubset, module_line, diag or "unrecorded")
+    instr = instrument_line(diag, set_sha1, stubmod_used, built_at, stub_build)
+    return status, module_line + "; " + detail + "; " + instr, {"stub-modules": stubbed_names,
+                                                                "counts": counts, "provenance": prov.strip(),
+                                                                "stubmod": stubmod_used}
 
 
-def stage_testtarget(tree, stubset, work):
+def stage_testtarget(tree, stubset, work, stubmod=None):
     tests = Path(tree) / "Tests"
     if not tests.is_dir():
         return "NOTRUN", "the tree has no Tests/ directory: no test target was measured", []
     rc, out = run([sys.executable, HERE / "testtarget", "--tree", tree, "--tests", tests,
-                   "--stubs", stubset, "--stub-modules", Path(work) / "stubmod",
+                   "--stubs", stubset, "--stub-modules", Path(stubmod) if stubmod else Path(work) / "stubmod",
                    "--modules", Path(work) / "appmod", "--work", Path(work) / "testtarget"], timeout=3600)
     clean = len(re.findall(r"^testtarget: CLEAN ", out, re.M))
     red = len(re.findall(r"^testtarget: RED ", out, re.M))
@@ -1347,17 +1426,19 @@ def main():
     if "typecheck" in stages:
         if set_defect:
             results["typecheck"] = ("NOTRUN", set_defect)
-            stubbed_modules, provenance = [], ""
+            stubbed_modules, provenance, typecheck_stubmod = [], "", ""
         else:
             status, detail, extra = stage_typecheck(tree, manifest, stubset, work, a.stub_set, a.jobs,
-                                                    a.ffmpeg, a.swift_home)
+                                                    a.ffmpeg, a.swift_home, set_sha1)
             results["typecheck"] = (status, detail)
             stubbed_modules = extra.get("stub-modules", [])
             provenance = extra.get("provenance", "")
+            typecheck_stubmod = extra.get("stubmod", "")
     else:
-        stubbed_modules, provenance = [], ""
+        stubbed_modules, provenance, typecheck_stubmod = [], "", ""
     if "testtarget" in stages:
-        tt_status, tt_detail, testtarget_reds = stage_testtarget(tree, stubset, work)
+        tt_status, tt_detail, testtarget_reds = stage_testtarget(tree, stubset, work,
+                                                                 typecheck_stubmod or None)
         results["testtarget"] = (tt_status, tt_detail)
     if "architecture" in stages:
         results["architecture"] = stage_architecture(tree)
