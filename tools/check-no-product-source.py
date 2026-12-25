@@ -27,6 +27,9 @@ BASELINE = ROOT / "tools/no-product-source-baseline.txt"
 # pins its row count: raising it is a visible act in a diff, and a run over the pin goes red instead of quietly
 # excusing more of the tree.
 BASELINE_MAX_ROWS = 145
+# Rows are the cheap thing and paths are the harm (main, 2026-12-25): one broad glob row passes a row ceiling while
+# excusing a thousand files. Both are bounded, and the run prints both.
+BASELINE_MAX_PATHS = 578
 
 
 def baseline():
@@ -105,10 +108,15 @@ def main(argv):
         print("NO_PRODUCT_SOURCE_EMPTY %s: 0 files under the paths it was given, so it looked at nothing and has "
               "not passed" % ", ".join(str(d) for d in dirs))
         return 1
-    print(f"no_product_source files={checked} violations={bad} baselined={len(frozen)}")
+    excused_paths = sum(used.values())
+    print(f"no_product_source files={checked} violations={bad} baselined={len(frozen)} rows / {excused_paths} paths")
     if len(frozen) > BASELINE_MAX_ROWS:
         print("BASELINE_CEILING_EXCEEDED %d row(s) against a pinned ceiling of %d: a baseline may only fall"
               % (len(frozen), BASELINE_MAX_ROWS))
+        bad += 1
+    if excused_paths > BASELINE_MAX_PATHS:
+        print("BASELINE_CEILING_EXCEEDED %d path(s) excused against a pinned ceiling of %d: a baseline may only "
+              "fall, and a row is not the unit the harm is measured in" % (excused_paths, BASELINE_MAX_PATHS))
         bad += 1
     # A shape that excused nothing is a stale claim, and a baseline nobody re-reads is how an excuse outlives its
     # reason. Printed with its count; the count is the proof the row is doing work.
