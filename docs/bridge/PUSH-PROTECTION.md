@@ -52,8 +52,8 @@ exits 0. Measured on 2026-12-25 by running the workflow's own command in a clean
 source, commit messages, media, release tags, residue ids, resolution and stamps - and the restricted-value class
 is measured only where the private list exists: on the desk's machine, by `tools/bridge-prepush.sh`.
 
-The second workflow, `rig swift-check`, is `workflow_dispatch` only. It does not run on a push. A green there is a
-manual run of the parse and typecheck lane, not a standing gate.
+The second workflow, `rig swift-check`, is `workflow_dispatch` only. It is a manual lane, not a standing gate: it
+does not run on a push, so nothing about it is a check on what lands.
 
 ## What a seat must do
 
