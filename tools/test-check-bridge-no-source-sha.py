@@ -44,6 +44,18 @@ def main():
         (root / 'docs' / 'bridge').mkdir(parents=True)
         (root / 'docs' / 'bridge' / 'sha-fail.md').write_text(FAIL, encoding='utf-8')
         (root / 'docs' / 'bridge' / 'sha-pass.md').write_text(PASS, encoding='utf-8')
+        # 2026-12-25 (main): the gate reads the tree through git, so a fixture root that is not a git checkout makes
+        # both cases come back NO_SOURCE_NOT_RUN and the test failed for the environment rather than for the rule
+        # (bridge_no_source_sha_cases=2 fail=2 on the tip). The fixture is a real repository now: the two cases
+        # measure the rule, and a case that cannot run would have to say so by name rather than fail as if it had.
+        for cmd in (['git', 'init', '-q', '-b', 'main'],
+                    ['git', 'add', '-A'],
+                    ['git', '-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-qm', 'fixture']):
+            r = subprocess.run(cmd, cwd=str(root), capture_output=True, text=True)
+            if r.returncode != 0:
+                print('bridge_no_source_sha_fixture=NOT_RUN the fixture repository could not be built: %s'
+                      % (r.stderr.strip().splitlines()[:1] or r.stdout.strip().splitlines()[:1]))
+                return 2
 
         # 1. MUST FAIL: a sha with no path and no pin word is evidence of a private byte.
         r = run(root, 'docs/bridge/sha-fail.md')
