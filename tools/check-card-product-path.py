@@ -28,10 +28,26 @@ PRIVATE_MARKERS = ("the coordinates travel in the private", "private assignment"
 
 
 def card_text(pdir):
+    """(name, text) for the card this packet carries: at the packet root, or one directory down.
+
+    A packet holds its cards in card directories - packets/<stamp>/<card>/TASK.md - and the first version of this gate
+    looked only at the packet root, so it refused a valid packet with "no SPEC.md and no TASK.md" while the TASK.md sat
+    one level down (measured 2026-12-25 on packets/dia-20261225-0722/in2-222). A gate that cannot find the card it is
+    judging reports a defect in the packet that is a defect in the gate.
+    """
     for name in ("SPEC.md", "TASK.md"):
         p = os.path.join(pdir, name)
         if os.path.isfile(p):
             return name, open(p, encoding="utf-8", errors="replace").read()
+    if os.path.isdir(pdir):
+        for sub in sorted(os.listdir(pdir)):
+            subdir = os.path.join(pdir, sub)
+            if not os.path.isdir(subdir):
+                continue
+            for name in ("SPEC.md", "TASK.md"):
+                p = os.path.join(subdir, name)
+                if os.path.isfile(p):
+                    return name, open(p, encoding="utf-8", errors="replace").read()
     return "", ""
 
 
