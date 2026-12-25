@@ -616,3 +616,17 @@ second is that the same shape test would have caught this at the moment of the e
 `verify-croupier.py`, which is a round-time measurement, not a prepush gate, so a cell can be rewritten at 00:50 and not
 be read by anything until the next round. That is the "which mode does the routine path call" question again, one file
 over.
+
+round 351 | 2026-12-26 01:56 +03 | desk seat (croupier) | **the red I opened at round 350 is closed, and the cell that opened it now points at the row it describes.**
+
+Base `8a36131a9`. packets 6005 unrowed 0, deliveries 22 unrowed 0, returns 494 unmarked 0, wrong sha 0, unbound_pin 0/0,
+acceptance rows=1056 accepted=261 not-accepted=0 disputed=6 unrecorded=789, `dispatch verdicts checked=99 unresolved=11
+bad=0 unrecorded=0` (round 350 read checked=98 bad=1), cuts_last_2h=0 (newest `packets/dia-20261225-1615`, age 581 min),
+cut: 0 cards - `QUEUE-DESK.md` carries 6 rows and every one of their packet directories exists, and
+`check-cut-is-queued --window 24` reads cards=9 violations=0.
+
+The fix is `15f0ec0d6`: the cell is `RETURNS-IN2TINCT.md:99`, which resolves and names the card, and the disposition stays
+in the returns row. The class is closed by `8a36131a9`: `tools/check-verdict-source.py --changed` runs in prepush on the
+rows `docs/DISPATCH.tsv` changes and imports the round gate's own regexes rather than restating them. Put back the prose
+cell from 00:50 and it refuses at the push, naming the card and the cell; that is the answer to whether the routine path
+would have caught it five hours earlier than the round did.
