@@ -55,6 +55,9 @@ import subprocess
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
+from stubset import verify_stubmod  # noqa: E402  (the modules answer which set they were built from)
+
 DIAG = re.compile(r"^(.*?):(\d+):(\d+): (error|warning): (.*)$")
 
 OBJC_OVERRIDE = re.compile(r"(?:instance method|method|property) '([^']+)' (?:declared in '([^']+)' cannot be overridden from extension|is declared in extension of '([^']+)' and cannot be overridden)")
@@ -294,6 +297,15 @@ def main():
     if not (stubmod / "AppKit.swiftmodule").is_file():
         print("perfile: stub modules absent in %s" % stubmod, file=sys.stderr)
         return 2
+    # WHICH SET DID THESE MODULES COME FROM? The argument is a claim; the stamp is the record. On 2026-12-25
+    # this run was handed modules compiled from gor-stubs-20261226a while --stubs named 20261226b, and it
+    # printed the new set's name and sha1 beside a number that belonged to the old set. The answer has to come
+    # from the compiled modules (main, 2026-12-25).
+    _ok, _why = verify_stubmod(stubmod, args.stubs)
+    if not _ok:
+        print("perfile: REFUSED - %s" % _why, file=sys.stderr)
+        return 2
+    print("perfile: stub modules %s" % _why)
 
     app = Path(args.app).resolve()
     every = sorted(str(f) for f in app.rglob("*.swift"))

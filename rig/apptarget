@@ -27,6 +27,9 @@ import tarfile
 import time
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
+from stubset import set_identity  # noqa: E402  (the set's identity, shared with rig/perfile)
+
 # A macOS-versus-Linux difference in the standard libraries: the declaration exists on a Mac and does
 # not exist here. Not a product defect and not a stub gap, so it is an explicit list - anything outside
 # it stays a real error.
@@ -153,8 +156,13 @@ def stamp_stubmod(stubmod: Path, status: str, stubs: Path, modules: str, note: s
     AppKit.swiftmodule passes the is_file() test that decides whether to build at all, so it would be reused
     as if it were whole.
     """
-    body = "built=%s\nstatus=%s\nstubs=%s\nmodules=%s\nnote=%s\n" % (
-        time.strftime("%Y-%m-%dT%H:%M:%S%z"), status, stubs, modules, note)
+    # The stamp carries the set's IDENTITY, not only its path: a path is a name, and a name can point at two
+    # sets (2026-12-25: gor-stubs-20261226a was ff9326511ffb in one clone and 430ae91a73f5 in the landed
+    # tree). A reader that compares paths can be fooled by a rebuild in place; a reader that compares this
+    # sha1 cannot.
+    _files, _sha1 = set_identity(stubs)
+    body = "built=%s\nstatus=%s\nstubs=%s\nstubs_files=%d\nstubs_sha1=%s\nmodules=%s\nnote=%s\n" % (
+        time.strftime("%Y-%m-%dT%H:%M:%S%z"), status, stubs, _files, _sha1, modules, note)
     try:
         stubmod.mkdir(parents=True, exist_ok=True)
         (stubmod / STAMP).write_text(body)
@@ -189,6 +197,64 @@ def record_module_command(work: Path, name: str, cmd, files):
         print("apptarget: could not record the command for %s: %s" % (name, e), file=sys.stderr)
 
 
+def build_stub_set(stubs, stubmod, swiftc, cache):
+    """Build a stub set into `stubmod`, in the order its own imports resolve, and stamp the directory.
+
+    Returns (built, failed). A cycle is refused here by name and stamped as a failure, because a set whose
+    imports form a cycle cannot be built by ordering at all, and building it in whatever order the walk
+    produced would hide that.
+    """
+    stub_files = sorted(Path(stubs).glob("*/*.swift"))
+    # The stub set is built here when it is missing, so one command is enough on a cold machine:
+    # each stubs/<Module>/<Module>.swift is compiled to a .swiftmodule, retried in rounds because a
+    # framework stub may import another one.
+    stub_files = sorted(Path(stubs).glob("*/*.swift"))
+    pending = {f.stem: [str(f)] for f in stub_files if f.stem == f.parent.name}
+    # The order comes from the set's own declarations, never from a list kept here: a stub set is
+    # data, and the next one has a different shape. What holds for any set is the property, not a
+    # sequence - "any set whose imports form a DAG builds" (main, 2026-12-25: the new set
+    # @_exported-imports across modules, so a fixed walk put AppKit before CoreGraphics and the
+    # build failed on a set that was fine).
+    imports = {name: declared_imports(files) & set(pending) - {name}
+               for name, files in pending.items()}
+    order, cycle = stub_build_order(imports)
+    if cycle:
+        print("apptarget: REFUSED - the stub set's imports form a cycle: %s" % " -> ".join(cycle),
+              file=sys.stderr)
+        for name in cycle[:-1]:
+            print("apptarget:   %s imports %s" % (name, ", ".join(sorted(imports[name]))),
+                  file=sys.stderr)
+        stamp_stubmod(stubmod, "failed", Path(stubs), "0/%d" % len(pending),
+                      "stub set imports form a cycle: " + " -> ".join(cycle))
+        return 2
+    built_stubs, failed_stubs = [], []
+    for name in order:
+        rc_s, out_s = run([str(swiftc), "-emit-module", "-parse-as-library",
+                           "-module-name", name,
+                           "-emit-module-path", str(stubmod / (name + ".swiftmodule")),
+                           "-I", str(stubmod), "-module-cache-path", str(cache)] + pending[name])
+        if rc_s == 0:
+            built_stubs.append(name)
+        else:
+            failed_stubs.append(name)
+            # Its imports were built first, so this is the module's own error, not a missing order.
+            first = next((ln for ln in out_s.splitlines() if ": error:" in ln),
+                         (out_s.strip().splitlines() or [""])[0])
+            print("apptarget: stub module %s failed after its in-set imports (%s): %s" % (
+                name, ", ".join(sorted(imports[name])) or "none", first.strip()[:200]),
+                file=sys.stderr)
+    if not (stubmod / "AppKit.swiftmodule").is_file():
+        print("apptarget: stub set failed to build: %s" % ", ".join(failed_stubs[:8]), file=sys.stderr)
+        stamp_stubmod(stubmod, "failed", Path(stubs),
+                      "%d/%d" % (len(built_stubs), len(built_stubs) + len(failed_stubs)),
+                      "stub set did not build: " + ", ".join(failed_stubs[:8]))
+        return 2
+    print("apptarget: stub set built %d/%d module(s) in the order their imports resolve%s" % (
+        len(built_stubs), len(pending),
+        (", failed: " + ", ".join(failed_stubs)) if failed_stubs else ""), file=sys.stderr)
+    return built_stubs, failed_stubs
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tree", default=os.environ.get("GOR_TREE", ""),
@@ -204,12 +270,33 @@ def main():
         "SWIFT_HOME", str(Path.home() / ".swift-check" / "swift-6.0.3-RELEASE-ubuntu22.04")))
     ap.add_argument("--ffmpeg", default="", help="vendored ffmpeg tarball or include dir")
     ap.add_argument("--sha", default="", help="tree identity to print when the tree is not a git checkout")
+    ap.add_argument("--stubs-only", action="store_true",
+                    help="build the stub set and its modules, stamp them, and stop: the standalone proof "
+                         "that a set builds, with no tree and no app target needed")
     ap.add_argument("--module-pass", action="store_true",
                     help="typecheck the whole module in one pass (diagnostics only; per-file is the gate)")
     ap.add_argument("--stub-missing", action="store_true",
                     help="give a module that never builds an empty stub, so the app target is still measured")
     args = ap.parse_args()
 
+    if args.stubs_only:
+        # No tree, no app target: build the set, stamp it, say what it was, stop.
+        _work = Path(args.work)
+        _stubmod = Path(args.stub_modules) if args.stub_modules else _work / "stubmod"
+        _stubmod.mkdir(parents=True, exist_ok=True)
+        _swiftc = Path(args.swift_home) / "usr" / "bin" / "swiftc"
+        if not _swiftc.is_file():
+            print("apptarget: no compiler at %s (run rig/swift-check/bootstrap.sh)" % _swiftc, file=sys.stderr)
+            return 2
+        _built, _failed = build_stub_set(Path(args.stubs), _stubmod, _swiftc, _work / "module-cache")
+        _files, _sha1 = set_identity(Path(args.stubs))
+        stamp_stubmod(_stubmod, "partial" if _failed else "ok", Path(args.stubs),
+                      "%d/%d" % (len(_built), len(_built) + len(_failed)),
+                      ("stub set built; failed: " + ", ".join(_failed)) if _failed else "stub set built")
+        print("apptarget: stubs-only set=%s files=%d sha1=%s built=%d/%d%s" % (
+            Path(args.stubs).name, _files, _sha1, len(_built), len(_built) + len(_failed),
+            (", failed: " + ", ".join(_failed)) if _failed else ""))
+        return 0 if not _failed else 1
     if not args.tree:
         # Nothing named: take the tree that was dropped into /workspace, if there is exactly one.
         cands = sorted(p for p in Path("/workspace").glob("*")
@@ -233,9 +320,9 @@ def main():
                 return 2
         kids = [d for d in unpacked.iterdir() if d.is_dir()]
         tree = kids[0] if len(kids) == 1 else unpacked
-    apps = [Path(a).resolve() for a in args.app] or [tree / "Sources" / "gor"]
-    app = apps[0]
-    if not app.is_dir():
+    apps = [Path(a).resolve() for a in args.app] or ([] if args.stubs_only else [tree / "Sources" / "gor"])
+    app = apps[0] if apps else Path(".")
+    if not args.stubs_only and not app.is_dir():
         print("apptarget: no app target at %s" % app, file=sys.stderr)
         return 2
     swiftc = Path(args.swift_home) / "usr" / "bin" / "swiftc"
@@ -276,44 +363,8 @@ def main():
             stubmod, " ".join((stubmod / STALE).read_text(errors="replace").split())), file=sys.stderr)
         return 2
     if not (stubmod / "AppKit.swiftmodule").is_file():
-        # The stub set is built here when it is missing, so one command is enough on a cold machine:
-        # each stubs/<Module>/<Module>.swift is compiled to a .swiftmodule, retried in rounds because a
-        # framework stub may import another one.
-        stub_files = sorted(Path(args.stubs).glob("*/*.swift"))
-        pending = {f.stem: [str(f)] for f in stub_files if f.stem == f.parent.name}
-        # The order comes from the set's own declarations, never from a list kept here: a stub set is
-        # data, and the next one has a different shape. What holds for any set is the property, not a
-        # sequence - "any set whose imports form a DAG builds" (main, 2026-12-25: the new set
-        # @_exported-imports across modules, so a fixed walk put AppKit before CoreGraphics and the
-        # build failed on a set that was fine).
-        imports = {name: declared_imports(files) & set(pending) - {name}
-                   for name, files in pending.items()}
-        order, cycle = stub_build_order(imports)
-        if cycle:
-            print("apptarget: REFUSED - the stub set's imports form a cycle: %s" % " -> ".join(cycle),
-                  file=sys.stderr)
-            for name in cycle[:-1]:
-                print("apptarget:   %s imports %s" % (name, ", ".join(sorted(imports[name]))),
-                      file=sys.stderr)
-            stamp_stubmod(stubmod, "failed", Path(args.stubs), "0/%d" % len(pending),
-                          "stub set imports form a cycle: " + " -> ".join(cycle))
-            return 2
-        built_stubs, failed_stubs = [], []
-        for name in order:
-            rc_s, out_s = run([str(swiftc), "-emit-module", "-parse-as-library",
-                               "-module-name", name,
-                               "-emit-module-path", str(stubmod / (name + ".swiftmodule")),
-                               "-I", str(stubmod), "-module-cache-path", str(cache)] + pending[name])
-            if rc_s == 0:
-                built_stubs.append(name)
-            else:
-                failed_stubs.append(name)
-                # Its imports were built first, so this is the module's own error, not a missing order.
-                first = next((ln for ln in out_s.splitlines() if ": error:" in ln),
-                             (out_s.strip().splitlines() or [""])[0])
-                print("apptarget: stub module %s failed after its in-set imports (%s): %s" % (
-                    name, ", ".join(sorted(imports[name])) or "none", first.strip()[:200]),
-                    file=sys.stderr)
+        # The stub set is built here when it is missing, so one command is enough on a cold machine.
+        built_stubs, failed_stubs = build_stub_set(Path(args.stubs), stubmod, swiftc, cache)
         if not (stubmod / "AppKit.swiftmodule").is_file():
             print("apptarget: stub set failed to build: %s" % ", ".join(failed_stubs[:8]), file=sys.stderr)
             stamp_stubmod(stubmod, "failed", Path(args.stubs),
@@ -321,12 +372,22 @@ def main():
                           "stub set did not build: " + ", ".join(failed_stubs[:8]))
             return 2
         print("apptarget: stub set built %d/%d module(s) in the order their imports resolve%s" % (
-            len(built_stubs), len(pending),
+            len(built_stubs), len(built_stubs) + len(failed_stubs),
             (", failed: " + ", ".join(failed_stubs)) if failed_stubs else ""), file=sys.stderr)
         stamp_stubmod(stubmod, "partial" if failed_stubs else "ok", Path(args.stubs),
                       "%d/%d" % (len(built_stubs), len(built_stubs) + len(failed_stubs)),
                       ("stub set built; failed: " + ", ".join(failed_stubs)) if failed_stubs
                       else "stub set built")
+        stamp_stubmod(stubmod, "partial" if failed_stubs else "ok", Path(args.stubs),
+                      "%d/%d" % (len(built_stubs), len(built_stubs) + len(failed_stubs)),
+                      ("stub set built; failed: " + ", ".join(failed_stubs)) if failed_stubs
+                      else "stub set built")
+    if args.stubs_only:
+        # One command, one sentence: the set built or it did not, and the stamp says which set that was.
+        _files, _sha1 = set_identity(Path(args.stubs))
+        print("apptarget: stubs-only set=%s files=%d sha1=%s modules=%s" % (
+            Path(args.stubs).name, _files, _sha1, len(list(stubmod.glob("*.swiftmodule")))))
+        return 0 if not (stubmod / STALE).is_file() else 1
 
     # Vendored ffmpeg: a tarball is extracted once, because CFFmpeg's shim includes avformat.h from it.
     ffinc = None
