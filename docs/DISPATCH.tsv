@@ -751,14 +751,14 @@ transcode-manifest-digests	1ns	2026-12-20T04:32:00+0300	a85db27cacd5170b9a842560
 gorav-named-type-lines	1ns	2026-12-20T04:35:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	4483a36d4b7397e827c4c44ccdf3039e3b70b30f	returned	RETURNS-1NS.md:50		gorav-mimari	gorav				no				not-asked	-
 gorav-return-shape	1ns	2026-12-20T04:35:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	4483a36d4b7397e827c4c44ccdf3039e3b70b30f	returned	RETURNS-1NS.md:51		gorav-mimari	gorav				no				not-asked	-
 middots-short-ref	in2	2026-12-20T04:35:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	07c6f1caea4a7654ffb4c194433abe30cfdddfa6	superseded	record							no				not-asked	-
-gorav-absence-claim	1ns	2026-12-20T05:23:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	a41bc9f9d046b1777256e154be001d9bb48877bb	returned												not-asked	-
-gorav-atomics-export-use	1ns	2026-12-20T05:23:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	a41bc9f9d046b1777256e154be001d9bb48877bb	returned												not-asked	-
-gorav-declared-count	1ns	2026-12-20T05:23:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	a41bc9f9d046b1777256e154be001d9bb48877bb	returned												not-asked	-
-gorav-look-count	1ns	2026-12-20T05:23:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	a41bc9f9d046b1777256e154be001d9bb48877bb	returned												not-asked	-
-gorav-maxdim-inconsistency	1ns	2026-12-20T05:23:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	a41bc9f9d046b1777256e154be001d9bb48877bb	returned												not-asked	-
-gorav-playbackcore-blob	1ns	2026-12-20T05:23:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	a41bc9f9d046b1777256e154be001d9bb48877bb	returned												not-asked	-
-middots-manifest-row	1ns	2026-12-20T05:23:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	a41bc9f9d046b1777256e154be001d9bb48877bb	returned												not-asked	-
-middots-main-sha-ref-binding	1ns	2026-12-20T05:23:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	a41bc9f9d046b1777256e154be001d9bb48877bb	returned												not-asked	-
+gorav-absence-claim	1ns	2026-12-20T05:23:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	a41bc9f9d046b1777256e154be001d9bb48877bb	returned						no						not-asked	-
+gorav-atomics-export-use	1ns	2026-12-20T05:23:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	a41bc9f9d046b1777256e154be001d9bb48877bb	returned						no						not-asked	-
+gorav-declared-count	1ns	2026-12-20T05:23:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	a41bc9f9d046b1777256e154be001d9bb48877bb	returned						no						not-asked	-
+gorav-look-count	1ns	2026-12-20T05:23:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	a41bc9f9d046b1777256e154be001d9bb48877bb	returned						no						not-asked	-
+gorav-maxdim-inconsistency	1ns	2026-12-20T05:23:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	a41bc9f9d046b1777256e154be001d9bb48877bb	returned						no						not-asked	-
+gorav-playbackcore-blob	1ns	2026-12-20T05:23:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	a41bc9f9d046b1777256e154be001d9bb48877bb	returned						no						not-asked	-
+middots-manifest-row	1ns	2026-12-20T05:23:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	a41bc9f9d046b1777256e154be001d9bb48877bb	returned						no						not-asked	-
+middots-main-sha-ref-binding	1ns	2026-12-20T05:23:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	a41bc9f9d046b1777256e154be001d9bb48877bb	returned						no						not-asked	-
 gorav-import-order	1ns	2026-12-20T05:25:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	eb2554c0e57de77c4289a6be51ed77dcc88d99d0	returned	RETURNS-1NS.md:60		gorav-mimari	gorav				no				not-asked	-
 gorav-atomics-triplet	1ns	2026-12-20T05:25:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	e0ff26ece7d34061b12818e699d175d7ce38af15	returned	RETURNS-1NS.md:61		gorav-mimari	gorav				no				not-asked	-
 gorav-manifest-coverage	1ns	2026-12-20T05:25:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	e0ff26ece7d34061b12818e699d175d7ce38af15	returned	RETURNS-1NS.md:62		gorav-mimari	gorav				no				not-asked	-
