@@ -61,7 +61,7 @@ The quoted removal list, `LAB-BOARD.md` line by line, in the form `line: removed
 - `LAB-BOARD.md:757`: `Free438/500used,62left,expected6-8min/cap15.`
 - `LAB-BOARD.md:773`: `Free423/500used,65mincap,oneM2,paidNEVER.`
 
-What stays, and why: the build identifiers (`build6aff...`, `index24`, carrier and source shas) are provenance and remain; the `singlefreeM2 cap` and `cap20`/`cap15` lines are the plan's limits and remain; `subscriptionOFF` sentences that carried no number remain where they stood; and `snapshots/*/archive/gor/Tests/Runner/README.md:13`'s `>=85% included usage` stays untouched, because it is a routing threshold, not a measured value, and the tree is byte-identical.
+What stays, and why: the build identifiers (`build6aff...`, `index24`, carrier and source shas) are provenance and remain; the `singlefreeM2 cap` and `cap20`/`cap15` lines are the plan's limits and remain; `subscriptionOFF` sentences that carried no number remain where they stood; and `snapshots/*README.md:13`'s `>=85% included usage` stays untouched, because it is a routing threshold, not a measured value, and the tree is byte-identical.
 
 ## Second pass, the fragments the first rule missed
 

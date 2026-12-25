@@ -215,7 +215,7 @@ the subtitles archive named in the private record, taken with `git archive` from
 
 ### Why the queue dried up, counted rather than relayed
 
-Scoped the way the comparison must be scoped, to files under a `Sources/GorAVSubtitles` path (188 such files on the bridge at `ef2b391`):
+Scoped the way the comparison must be scoped, to files under a `GorAVSubtitles` path (188 such files on the bridge at `ef2b391`):
 
 | Result | Files |
 | --- | --- |
