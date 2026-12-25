@@ -129,6 +129,8 @@ Archive: 90, 111, 133, 188, 197, 204, 206, 207, 210.
 
 A file written from a copy taken before the last fetch silently drops a line someone else wrote. A patch cut on an older base carries its diff against that base, and the lines it does not own go with it: one patch deleted three log lines it had not written. A correction replaces the sentence it corrects rather than appending a second version, and `git diff --check` runs before every cut.
 
+A table is never rewritten through a parser. A round-trip - read every row, write every row - has changed every cell it did not mean to touch, and quoting is the first thing it loses: a cell quoted because it carries a quote or a newline comes back bare, so one cell spanning lines becomes several and every reader that takes a column by name is reading a different file. Edit the row in place, or restore the file's blob from before the edit and then edit the row in place, and prove it by diffing against that earlier version: the diff is the rows you meant and nothing else. Incident: 2026-12-25, closing one card rewrote `docs/DISPATCH.tsv` through a csv round-trip and unquoted thirty cells in a 30-line commit where a single row should have changed; the repair was to restore the blob the file had before that commit and edit the one row in place, and the proof was a two-line diff against the pre-damage file.
+
 Archive: 34, 41, 44, 106, 176, 182.
 
 This section carries what was rule 31: Why this is a rule of its own: it governs stamps and the repair of a record, and its subject - a number chosen because a gate compares it - is not covered by the instrument rule, which is about what an instrument may claim.
