@@ -70,6 +70,41 @@ def window_case(with_row):
                       capture_output=True, text=True, env=e, cwd=str(root))
 
 
+def plain_row_case():
+    """The card cell is written without backticks in both queue files: `| a-card | `open` | ...`.
+
+    2026-12-25: ROW required a backtick right after the pipe, so no current row in either queue matched, and a
+    window run reported cards as unqueued while their rows sat in the file.
+    """
+    with tempfile.TemporaryDirectory() as d:
+        root = pathlib.Path(d)
+        (root / "docs").mkdir()
+        (root / "docs" / "DISPATCH.tsv").write_text(HEAD + "a-card\t1ns\t2026-12-23\tx\t\tdispatched\t\t\t\t\t\t\t\t\n", encoding="utf-8")
+        (root / "packets" / "dia-20261223-0320" / "a-card").mkdir(parents=True)
+        (root / "QUEUE-1NS.md").write_text("# QUEUE-1NS\n\n| a-card | `open` | cut 2026-12-23 | - |\n", encoding="utf-8")
+        env = dict(os.environ, CUT_ROOT=str(root))
+        return subprocess.run([sys.executable, str(pathlib.Path(__file__).resolve().parent / "check-cut-is-queued.py"), "packets/dia-20261223-0320"],
+                              capture_output=True, text=True, env=env, cwd=str(root))
+
+
+def no_lab_queue_case(lab):
+    """A lab with no queue file is bridge-internal, not unlabelled; a card with no row at all stays red.
+
+    2026-12-25: the desk cut two bridge-internal cards, both with a DISPATCH row naming lab `desk`, and the gate
+    called them CUT_QUEUED_UNLABELLED with the sentence "no DISPATCH row names a lab". The row did name a lab.
+    """
+    with tempfile.TemporaryDirectory() as d:
+        root = pathlib.Path(d)
+        (root / "docs").mkdir()
+        row = "" if not lab else "a-card\t%s\t2026-12-25\tx\t\tunrecorded\t\t\t\t\t\t\t\n" % lab
+        (root / "docs" / "DISPATCH.tsv").write_text(HEAD + row, encoding="utf-8")
+        (root / "packets" / "dia-20261225-0320" / "a-card").mkdir(parents=True)
+        (root / "QUEUE-1NS.md").write_text("# QUEUE-1NS\n", encoding="utf-8")
+        env = dict(os.environ, CUT_ROOT=str(root))
+        return subprocess.run([sys.executable, str(pathlib.Path(__file__).resolve().parent / "check-cut-is-queued.py"), "packets/dia-20261225-0320"],
+                              capture_output=True, text=True, env=env, cwd=str(root))
+
+
 def bad_dir_case():
     """A positional that is not a directory must be refused, not read as a cut that holds no cards."""
     with tempfile.TemporaryDirectory() as d:
@@ -89,10 +124,19 @@ def main():
     w_red, w_green = window_case(False), window_case(True)
     w_ok = w_red.returncode == 1 and "CUT_QUEUED_MISSING" in w_red.stdout and w_green.returncode == 0
     print(("PASS" if w_ok else "FAIL") + f" cut-on-main-without-row={w_red.returncode} with-row={w_green.returncode}")
+    plain = plain_row_case()
+    plain_ok = plain.returncode == 0 and "CUT_QUEUED_OK" in plain.stdout
+    print(("PASS" if plain_ok else "FAIL") + f" plain-row-shape={plain.returncode} ({plain.stdout.strip().splitlines()[0] if plain.stdout.strip() else ''})")
+    desk = no_lab_queue_case("desk")
+    desk_ok = desk.returncode == 0 and "CUT_QUEUED_NO_LAB_QUEUE" in desk.stdout
+    print(("PASS" if desk_ok else "FAIL") + f" desk-lab-no-queue={desk.returncode} ({desk.stdout.strip().splitlines()[0] if desk.stdout.strip() else ''})")
+    none = no_lab_queue_case("")
+    none_ok = none.returncode == 1 and "CUT_QUEUED_UNLABELLED" in none.stdout
+    print(("PASS" if none_ok else "FAIL") + f" no-dispatch-row={none.returncode} ({none.stdout.strip().splitlines()[0] if none.stdout.strip() else ''})")
     b = bad_dir_case()
     b_ok = b.returncode != 0 and "CUT_QUEUED_BAD_DIR" in (b.stdout + b.stderr)
     print(("PASS" if b_ok else "FAIL") + f" positional-not-a-dir={b.returncode}")
-    ok = red.returncode == 1 and "CUT_QUEUED_MISSING" in red.stdout and green.returncode == 0 and "CUT_QUEUED_OK" in green.stdout and c_ok and w_ok and b_ok
+    ok = red.returncode == 1 and "CUT_QUEUED_MISSING" in red.stdout and green.returncode == 0 and "CUT_QUEUED_OK" in green.stdout and c_ok and w_ok and b_ok and desk_ok and none_ok and plain_ok
     print(("PASS" if ok else "FAIL") + f" empty-queue={red.returncode} ({red.stdout.strip().splitlines()[0] if red.stdout.strip() else ''}) with-row={green.returncode}")
     print("TEST_CUT_QUEUED_" + ("OK" if ok else "FAILED"))
     return 0 if ok else 1

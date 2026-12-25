@@ -71,4 +71,11 @@ BRIDGE_PRIVACY_VALUES="$values" python3 tools/check-bridge-privacy.py || { echo 
 # proof first, so a gate that stopped being able to go red is caught here rather than trusted.
 python3 tools/test-check-rule-examples.py >/dev/null 2>&1 || { echo "PREPUSH_REFUSED the rule-example gate's own proof fails"; exit 1; }
 python3 tools/check-rule-examples.py || { echo "PREPUSH_REFUSED check-rule-examples.py found a rule illustrated with a real coordinate; a hit is a stop"; exit 1; }
+# Rule 189 (2026-12-25): a cut is not complete until its card is a row in the target lab's queue file, and
+# nothing on this path asked. Two cards were cut at 07:22 and 07:39, dispatched the same minutes, and pushed
+# with this script green: the gates above read the tree for product source, restricted values and rule
+# examples, and none of them reads packets/ for a card nobody queued. --ref is the flag that makes the gate
+# read the cut directories THIS push adds (bridge-push.sh has already fetched and rebased onto origin/main,
+# so origin/main...HEAD is exactly this push), and a push that carries a cut carries its queue row or stops.
+python3 tools/check-cut-is-queued.py --ref || { echo "PREPUSH_REFUSED check-cut-is-queued.py --ref found a cut in this push whose card has no queue row; a card nobody queued is a card nobody is working on"; exit 1; }
 echo "PREPUSH_OK"

@@ -29,7 +29,12 @@ import sys
 
 ROOT = pathlib.Path(os.environ.get("CUT_ROOT") or pathlib.Path(__file__).resolve().parent.parent)
 QUEUES = {"1ns": "QUEUE-1NS.md", "in2": "QUEUE-IN2TINCT.md"}
-ROW = re.compile(r"^\|\s*`([^`]+)`")
+# 2026-12-25: this pattern required a backtick right after the pipe, and neither queue file writes one - the rows
+# read `| in2-222 | `recorded` | ...` and `| 1ns-278 | `open` | ...`, with the backticks on the STATE cell. So
+# every current row in QUEUE-IN2TINCT.md and QUEUE-1NS.md was invisible to this gate, and the two cards queued at
+# 14:05 the same morning came back CUT_QUEUED_MISSING with their rows in the file: a false red about a whole lab,
+# not a missing row. Both shapes are read now; the header row (`| Row |`) matches and never equals a card name.
+ROW = re.compile(r"^\|\s*`?([^`|\s]+)`?\s*\|")
 
 
 def labs():
@@ -183,9 +188,20 @@ def main(argv):
         argv = [a for a in argv if a not in skip]
     dirs = cut_dirs(argv, use_ref, window)
     if not dirs:
-        print("CUT_QUEUED_NO_CUT no cut directory in this tree's diff and none stamped inside the window")
+        # 2026-12-25 (main): this line read "no cut directory in this tree's diff and none stamped inside the
+        # window", and on the desk it was read as "no cut" while two cut directories named 07:22 and 07:39 sat in
+        # the tree. The sentence was true about the diff and the window and silent about the tree, which is the
+        # half the reader supplied. What the run did not look at is now counted with it: the accusation a reader
+        # needs is "packet var, queue row yok", and a green about a narrower scope must not read as a green about
+        # the tree (rule 129: nothing measured is not a pass).
+        held = sorted(p.name for p in (ROOT / "packets").glob("dia-*") if p.is_dir())
+        unseen = ""
+        if held:
+            unseen = "; the tree holds %d cut director%s this run did not read (newest %s)" % (
+                len(held), "y" if len(held) == 1 else "ies", held[-1])
+        print("CUT_QUEUED_NO_CUT no cut in this run's diff and none stamped inside the window" + unseen)
         return 0
-    cards = bad = 0
+    cards = bad = internal = 0
     for d in dirs:
         ok, why = stamp_ok(d)
         if not ok and str(d) in ahead_frozen():
@@ -197,14 +213,28 @@ def main(argv):
         for sub in sorted(p for p in (ROOT / d).glob("*") if p.is_dir()):
             cards += 1
             card = sub.name
-            want = QUEUES.get(lab.get(card, ""), "")
+            lab_name = lab.get(card, "")
+            want = QUEUES.get(lab_name, "")
             if not want:
-                print(f"CUT_QUEUED_UNLABELLED {card}: no DISPATCH row names a lab, so there is no queue to check")
-                bad += 1
+                if lab_name:
+                    # 2026-12-25: this line said "no DISPATCH row names a lab" about a card whose row named the
+                    # lab `desk` (implement-the-landing-helper-can-land-a-move, DISPATCH line 1053, and
+                    # implement-a-ledger-pin-that-does-not-resolve-is-red on line 1052). A bridge-internal card
+                    # has no lab queue by design, so it is not unqueued work; the sentence was wrong about the
+                    # row, and two such cards made a window run red for a reason that is not this gate's rule.
+                    # The class is printed and counted, and a card with NO row at all is still red below, which
+                    # is the shape rule 189 exists for.
+                    print(f"CUT_QUEUED_NO_LAB_QUEUE {card}: DISPATCH names lab {lab_name!r}, which has no queue "
+                          f"file; a bridge-internal card, not unqueued work")
+                    internal += 1
+                else:
+                    print(f"CUT_QUEUED_UNLABELLED {card}: no DISPATCH row names this card, so there is no lab "
+                          f"and no queue to check")
+                    bad += 1
             elif not queued(card, want) and not closed_now(card):
                 print(f"CUT_QUEUED_MISSING {card}: no row in {want} (cut in {d})")
                 bad += 1
-    print(f"cut_queued cards={cards} violations={bad}")
+    print(f"cut_queued cards={cards} violations={bad} no_lab_queue={internal}")
     print("CUT_QUEUED_RED" if bad else "CUT_QUEUED_OK")
     return 1 if bad else 0
 
