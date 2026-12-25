@@ -123,7 +123,16 @@ for arg in dirs:
 if sweep:
     # The sweep is the number the pass line could not give before: how many packets the tree holds and how many
     # manifest rows they carry, beside whatever directory was named on the command line.
-    packets = sorted({p.parent for p in (root / 'packets').rglob('MANIFEST.tsv')})
+    # What counts as a packet (2026-12-25, main): a directory at a packet path, `packets/dia-<date>-<hhmm>/<card>`,
+    # and not a MANIFEST.tsv that happens to sit inside one. The sweep used to rglob for every MANIFEST.tsv, so a
+    # fixture tree shaped like packets (1ns-bridge-ledger-audit-01's own files/audit/fixture/tree/packets/dia-1/pk-a
+    # and pk-b) and a nested card directory (cards/middots-main-sha-ref-binding) were counted as packets and failed
+    # against their own inner manifests - a MISSING and an UNLISTED that belong to the fixture's shape, not to a
+    # broken record. The population is the same two-level glob the regenerator writes, so the two tools count the
+    # same packets; anything deeper is named on its own line rather than dropped in silence.
+    packets = sorted(p for p in (root / 'packets').glob('dia-*/*') if p.is_dir() and (p / 'MANIFEST.tsv').is_file())
+    nested = sorted(str(m.relative_to(root)) for m in (root / 'packets').rglob('MANIFEST.tsv')
+                    if m.parent not in packets)
     bad_packets = 0
     rows_tree = 0
     present_tree = removed_tree = missing_tree = never_carried_tree = 0
@@ -151,6 +160,9 @@ if sweep:
             sys.stdout.write(_buf.getvalue())
     print("PACKET_MANIFEST_STATES scope=tree present=%d removed_by_rule=%d never_carried=%d missing_unexplained=%d"
           % (present_tree, removed_tree, never_carried_tree, missing_tree))
+    if nested:
+        print("PACKET_MANIFEST_NOT_A_PACKET %d manifest(s) sit inside a packet rather than at a packet path and are "
+              "not counted as packets: %s" % (len(nested), ", ".join(nested)))
     if bad_packets:
         print("PACKET_MANIFEST_FAIL scope=tree packets=%d rows=%d bad_packets=%d root=%s"
               % (len(packets), rows_tree, bad_packets, root))

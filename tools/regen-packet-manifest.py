@@ -77,7 +77,10 @@ def removal_of(root, rel):
     one state the regenerator refuses, because a manifest may say a file was removed by a rule and may not say it was
     there when it never was.
     """
-    out = subprocess.run(["git", "log", "--diff-filter=D", "--format=%h\t%s", "--", str(rel)],
+    # --abbrev=9: `%h` alone is as long as the clone's object count says it must be, so the same commit came out as
+    # 07174882 in one clone and 071748820 in another and a regeneration rewrote 582 removed rows for a spelling. A
+    # fixed length makes the cell the same everywhere and still resolves (checked with git cat-file -t on the tip).
+    out = subprocess.run(["git", "log", "--abbrev=9", "--diff-filter=D", "--format=%h\t%s", "--", str(rel)],
                          capture_output=True, text=True, cwd=str(root)).stdout.strip().splitlines()
     if not out:
         return None, None
@@ -101,8 +104,14 @@ def role_for(rel, known):
 
 
 def files_of(packet):
+    """Every file the packet holds except its own MANIFEST.tsv.
+
+    A MANIFEST.tsv deeper in the tree is payload, not this packet's record: 1ns-bridge-ledger-audit-01 carries a
+    fixture tree shaped like packets, and its two inner manifests are files that packet holds. Skipping every file
+    named MANIFEST.tsv left them unlisted and made the gate red about a packet whose record was right (2026-12-25).
+    """
     return sorted(str(f.relative_to(packet)) for f in packet.rglob("*")
-                  if f.is_file() and f.name != "MANIFEST.tsv")
+                  if f.is_file() and str(f.relative_to(packet)) != "MANIFEST.tsv")
 
 
 def main(argv):
