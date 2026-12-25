@@ -71,6 +71,16 @@ BRIDGE_PRIVACY_VALUES="$values" python3 tools/check-bridge-privacy.py || { echo 
 # proof first, so a gate that stopped being able to go red is caught here rather than trusted.
 python3 tools/test-check-rule-examples.py >/dev/null 2>&1 || { echo "PREPUSH_REFUSED the rule-example gate's own proof fails"; exit 1; }
 python3 tools/check-rule-examples.py || { echo "PREPUSH_REFUSED check-rule-examples.py found a rule illustrated with a real coordinate; a hit is a stop"; exit 1; }
+# The rig's decision functions (red_class, delivery_disposition) decide every verdict, and their tests run on Linux
+# with no toolchain - but until 2026-12-25 nothing invoked them, so a broken rule and a passing rule had the same
+# output: nothing. A runnable thing nobody runs is indistinguishable from a passing one (main, 2026-12-25). Wired
+# here and in .github/workflows/rig-swift-check.yml; the commit records the negative control - make TYPECHECK_NO_OWNERS
+# non-blocking in rig/lib/decisions.py and this line refuses the push, restore it and the line is green.
+if ! _rig_decisions_out=$(python3 rig/tests/test_decisions.py 2>&1); then
+    echo "PREPUSH_REFUSED rig/tests/test_decisions.py fails: a decision rule changed without its test, or the test was changed to agree with a broken rule"
+    echo "$_rig_decisions_out" | tail -12
+    exit 1
+fi
 # Rule 189 (2026-12-25): a cut is not complete until its card is a row in the target lab's queue file, and
 # nothing on this path asked. Two cards were cut at 07:22 and 07:39, dispatched the same minutes, and pushed
 # with this script green: the gates above read the tree for product source, restricted values and rule
