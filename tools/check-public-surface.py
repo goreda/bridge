@@ -19,6 +19,11 @@ list stops at .mjs. A packet's own desk tools (run.sh, check.py, check.mjs, muta
 source: they are written by the desk for the card and are named in DESK_TOOLS.
 
 A file whose pin resolves in no commit is printed as PIN_UNRESOLVED and counted as its own number, never as a pass.
+
+Every measurement here is of a COMMIT - the row's pin, or HEAD when the row has none. It never measures the working tree:
+on 2026-12-25 this gate was given a working-tree mode for convenience, and the same tree then measured 91/0/24/1 with the
+changes uncommitted and 65/0/50/1 once they were committed. A count that depends on whether someone had committed yet is
+not a count, and the mode was removed the hour it was found.
 """
 import argparse
 import collections
@@ -66,11 +71,6 @@ def tree(rev, path):
 
 
 def blob(rev, path):
-    if rev == 'WORKTREE':
-        try:
-            return open(path, encoding='utf-8', errors='replace').read()
-        except OSError:
-            return ''
     p = subprocess.run(['git', 'show', f'{rev}:{path}'], capture_output=True, text=True)
     return p.stdout if p.returncode == 0 else ''
 
@@ -118,14 +118,7 @@ def main():
         rev = get(r, 3).strip()
         if not re.fullmatch(r'[0-9a-f]{7,40}', rev):
             rev = 'HEAD'
-        dirty = subprocess.run(['git', 'status', '--porcelain', '--', path],
-                               capture_output=True, text=True).stdout.strip()
-        if dirty:
-            files = [os.path.join(dp, fn) for dp, _, fns in os.walk(path) for fn in fns]
-            files = [f for f in files if f.endswith('.md') or f.endswith('.tsv') or is_source(f) or f.endswith('.sh')]
-            rev = 'WORKTREE'
-        else:
-            files = tree(rev, path)
+        files = tree(rev, path)
         if files is None:
             counts['PIN_UNRESOLVED'] += 1
             print(f'PUBLIC_SURFACE_PIN_UNRESOLVED {get(r, 0)} pin {rev} does not resolve for {path}')
