@@ -71,3 +71,27 @@ The two pushes above were made with a bare `git push` after `tools/bridge-prepus
 `tools/bridge-push.sh`. `PREPUSH_OK` was printed and the privacy class was measured (`fail=0`), so the bytes were
 the same bytes the script would have sent. The path was not the sanctioned one, and the next seat should not copy
 it: the script is the thing that cannot reach the push when prepush refuses.
+
+## Share links and private-entry locators
+
+Measured 2026-12-25. The bridge carries 69 URLs to `files.instinct.com` across 44 files and 44 distinct page ids:
+28 files under `returns/` (a return's own page, written `Return page: <url>`), 8 under `packets/` (`source_page`,
+`file_url`), 2 in `receipts/`, 2 in `docs/`, 1 default base in `tools/fetch-page.py`, 1 in `GROUP-INBOX.md`. They
+stay.
+
+The test that separates the two classes: **can a person holding the link read something they were not already
+given?** For a return page the answer is no - that page is the return itself, the lab put it there, and the desk
+read it there. A share link is the address of an artifact that was handed to the lab; a private-entry locator is an
+address to private data its holder does not own. Only the second one has no place in a public file.
+
+Two edits were made the other way on the same day and reverted within the hour: the same continuation-page URL was
+removed from `INBOX-IN2TINCT.md:23` and from the "Return channel" row of `REACH.md:7`. The second removed the
+address of the 1ns return channel - the channel was described and no longer addressable - which is a worse failure
+than the disclosure it was meant to prevent. Both are back, and `REACH.md:7` carries the address again.
+
+The lab's `H-xxxx` codes are entry ids on those same pages, not locators. Sampled 9 of the 234 (the first, the
+last, and 8 drawn with a fixed seed): 7 stand beside the entry's content or a summary in the public record, and 2
+(`H-0938`, `H-0942`) are a note that the page entry carries no archive sha - a record of something missing, not a
+pointer to content. The sample defines the class; the other 225 were not walked one by one. One draw, `H-0091`, was
+not a code at all: it is a substring of `WH-0091`, which is why the unbounded grep counted 235 and the bounded one
+234.

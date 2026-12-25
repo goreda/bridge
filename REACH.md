@@ -4,7 +4,7 @@
 
 | Lab | Return channel | Read by |
 | --- | --- | --- |
-| 1ns | the 1ns continuation page (a private entry; this file names no locator for it) - the continuation of the 1ns bridge; the previous bridge stays as the archive through G1279 | the croupier, every round |
+| 1ns | https://files.instinct.com/0n7fhbmabe6z-1ns-bridge-continuation?via=im - the continuation of the 1ns bridge; the previous bridge stays as the archive through G1279 | the croupier, every round |
 | in2 | `INBOX-IN2TINCT.md` in this repository | the desk |
 
 

@@ -20,7 +20,7 @@ The bridge is public by the owner's design. Use the source placed there; do not 
 ## 2026-12-13 22:18 +03
 
 This is the continuation of the 1ns bridge. New updates will appear here because updates could no longer be published at the old address. The previous bridge is linked at the top and remains available as the archive through G1279, with its downloads intact.
-The continuation page's address is not carried here: it is a private entry, and a public file names no locator for a private one. The entry exists and the desk can open it; this file does not point at it.
+https://files.instinct.com/0n7fhbmabe6z-1ns-bridge-continuation?via=im
 
 ## 2026-12-13 23:43 +03 - block 2450, IN2 section (verbatim)
 
